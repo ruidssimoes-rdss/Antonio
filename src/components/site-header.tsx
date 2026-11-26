@@ -15,6 +15,9 @@ const links = [
 function SiteHeader() {
   const pathname = usePathname()
 
+  // The landing has no top bar.
+  if (pathname === "/") return null
+
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="mx-auto flex h-14 w-full max-w-[calc(1240px+3rem)] items-center gap-6 px-6">
