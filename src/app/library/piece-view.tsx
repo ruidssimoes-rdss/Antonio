@@ -28,7 +28,7 @@ type Neighbour = { href: string; name: string }
 const widths: Record<Width, string> = {
   phone: "w-[390px] border-x border-dashed border-border",
   tablet: "w-[768px] border-x border-dashed border-border",
-  desktop: "w-[652px]",
+  desktop: "w-fit max-w-[652px]",
 }
 
 // Copies text and says so for 1.5s.
@@ -221,13 +221,12 @@ function PieceView({
       <div className="relative mt-10 min-h-0 flex-1 rounded-xl border border-border">
         <div className="h-full overflow-auto px-5">
           {view === "preview" ? (
-            <div
-              className={cn(
-                "mx-auto flex min-h-full max-w-full flex-col gap-6 pt-10 pb-10",
-                widths[width]
-              )}
-            >
-              {children}
+            // Centred both ways when the demo is shorter than the stage;
+            // a taller demo starts at the top and scrolls.
+            <div className="flex min-h-full flex-col py-10">
+              <div className={cn("m-auto flex max-w-full flex-col gap-6", widths[width])}>
+                {children}
+              </div>
             </div>
           ) : (
             <pre className="py-5 font-mono text-[12px] leading-5">

@@ -1,3 +1,4 @@
+27 Nov 2026. Piece pages: the demo sits in the centre of the stage, both ways, when it is shorter than the stage.
 27 Nov 2026. Report for pieces-01 in docs/briefs/REPORT-pieces-01.md.
 27 Nov 2026. Piece pages after Rui's frame: three columns (sidebar 240, main 1000, empty 240 from 1600px), one screen high, name / description row, toolbar (preview or code, phone, tablet or desktop width, copy, open, previous and next with Option+arrows), stage, when to use it in one line. Bare demo at /library/<slug>/preview. Top bar has no border and lines up with the main column; Foundations and the Library overview are 1000px wide, the overview without the sidebar.
 27 Nov 2026. Every piece has its own iconmcp icon (68 new icons vendored, including the piece page toolbar's).
