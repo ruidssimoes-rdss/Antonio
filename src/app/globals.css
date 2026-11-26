@@ -24,7 +24,10 @@
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
+  --color-ring: var(--field-focus);
+  --color-control-edge: var(--control-edge);
+  --color-field-focus: var(--field-focus);
+  --color-halo: var(--halo);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
@@ -54,7 +57,10 @@
    350 #d9d9d8  400 #cccccb  450 #bebebd  500 #adadac  550 #9b9c9b  600 #8e8e8d
    650 #808080  700 #747574  750 #696968  800 #5e5e5d  825 #525352  850 #494948
    875 #40403f  900 #353535  950 #2b2b2b  975 #1f1f1e  990 #191918
-   Steps 975 and 990 added for Night. Ring, red and corners stay stock. */
+   Steps 975 and 990 added for Night. Red stays stock.
+   Focus E: --ring is the keyboard outline on buttons, marks and tabs;
+   --field-focus is the darker field edge, --halo the soft ring outside it.
+   Stock border-ring and ring-ring utilities point at --field-focus. */
 :root,
 .light {
   --background: #fcfcfb;
@@ -74,7 +80,10 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: #eaeae9;
   --input: #eaeae9;
-  --ring: oklch(0.708 0 0);
+  --ring: #353535;
+  --field-focus: #8e8e8d;
+  --halo: rgb(53 53 53 / 9%);
+  --control-edge: #cccccb;
   --chart-1: #cccccb;
   --chart-2: #9b9c9b;
   --chart-3: #747574;
@@ -88,7 +97,7 @@
   --sidebar-accent: #efefee;
   --sidebar-accent-foreground: #353535;
   --sidebar-border: #eaeae9;
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-ring: #353535;
 }
 
 .dark {
@@ -109,7 +118,10 @@
   --destructive: oklch(0.704 0.191 22.216);
   --border: #353535;
   --input: #353535;
-  --ring: oklch(0.556 0 0);
+  --ring: #f8f8f7;
+  --field-focus: #747574;
+  --halo: rgb(248 248 247 / 9%);
+  --control-edge: #40403f;
   --chart-1: #f8f8f7;
   --chart-2: #d9d9d8;
   --chart-3: #adadac;
@@ -122,7 +134,7 @@
   --sidebar-accent: #2b2b2b;
   --sidebar-accent-foreground: #f8f8f7;
   --sidebar-border: #353535;
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar-ring: #f8f8f7;
 }
 
 @layer base {
@@ -135,4 +147,37 @@
   html {
     @apply font-sans;
   }
+}
+
+/*
+  Focus E. Outside any layer so it wins over the stock ring utilities.
+*/
+
+/* Buttons, marks, switch, tabs, links: a crisp outline, keyboard only. */
+:is(button, a, [role="checkbox"], [role="radio"], [role="switch"], [role="tab"]):focus-visible:not(
+    [data-slot="select-trigger"],
+    [data-slot="combobox-trigger"],
+    [data-slot="native-select"]
+  ) {
+  outline: 1.5px solid var(--ring);
+  outline-offset: 1px;
+  --tw-ring-shadow: 0 0 #0000;
+}
+
+/* Text fields: the stock edge darkens (--field-focus) and the halo goes soft. */
+:is(
+    [data-slot="input"],
+    [data-slot="textarea"],
+    [data-slot="select-trigger"],
+    [data-slot="native-select"],
+    [data-slot="input-group"],
+    [data-slot="combobox-chips"]
+  ):not([aria-invalid="true"], :has([aria-invalid="true"])) {
+  --tw-ring-color: var(--halo);
+}
+
+/* A Select opened with the mouse looks focused too. */
+[data-slot="select-trigger"][data-popup-open]:not([aria-invalid="true"]) {
+  border-color: var(--field-focus);
+  box-shadow: 0 0 0 3px var(--halo);
 }
