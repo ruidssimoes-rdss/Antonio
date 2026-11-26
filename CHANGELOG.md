@@ -1,3 +1,4 @@
+27 Nov 2026. Landing tiles removed: the 30 tile programs, the grid, docs/landing/reference and the shots all-30-04.png and redo-03.png (git history keeps them).
 27 Nov 2026. Landing right column is one generated panel: a mountain range in vertical lines (seed 21779, ported from docs/landing/mountains-prototype.html), light swinging slowly, drifting mist, pointer steers the light. Night ink #8e8e8d with lines at 0.62 width. Below 1280px the panel is full width, 70vh, at least 420px.
 26 Nov 2026. Report for landing-04 in docs/briefs/REPORT-landing-04.md.
 26 Nov 2026. Nine new landing tiles replace 02, 03, 09, 11, 12, 17, 19, 27 and 29: interference rings, halftone field, Hilbert curve, harmonograph, circuit board, ripple dunes, radial burst, stacked arcs, Delaunay mesh. Contact sheet of all 30 in docs/landing/shots/all-30-04.png.
