@@ -35,7 +35,7 @@ function TileGrid() {
     <div aria-hidden className="lg:min-w-0 lg:flex-1 lg:[container-type:size]">
       <div
         onPointerLeave={() => setHovered(null)}
-        className="grid grid-cols-5 gap-3 lg:grid-cols-[repeat(5,var(--tile))] lg:auto-rows-[var(--tile)] lg:justify-end lg:gap-5 lg:[--tile:min((100cqw_-_80px)/5,(100cqh_-_100px)/6)]"
+        className="grid grid-cols-5 gap-3 lg:grid-cols-[repeat(5,var(--tile))] lg:auto-rows-[var(--tile)] lg:justify-end lg:gap-5 lg:[--tile:max(0px,min((100cqw_-_80px)/5,(100cqh_-_100px)/6))]"
       >
         {tiles.map((i) => {
           const state = lift(i, hovered)
