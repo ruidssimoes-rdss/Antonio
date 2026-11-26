@@ -1,3 +1,4 @@
+26 Nov 2026. Report for landing-04 in docs/briefs/REPORT-landing-04.md.
 26 Nov 2026. Nine new landing tiles replace 02, 03, 09, 11, 12, 17, 19, 27 and 29: interference rings, halftone field, Hilbert curve, harmonograph, circuit board, ripple dunes, radial burst, stacked arcs, Delaunay mesh. Contact sheet of all 30 in docs/landing/shots/all-30-04.png.
 26 Nov 2026. Report for landing-03 in docs/briefs/REPORT-landing-03.md.
 26 Nov 2026. Night landing tiles rest quieter (10%, neighbours 22%); Day unchanged. Below 1280px the landing stacks: wordmark, 32px sentence and list (the sentence wraps above the list when they do not fit), actions, full-width 5-column tiles, credit. The tile size clamp is gone.
