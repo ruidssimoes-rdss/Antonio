@@ -49,7 +49,7 @@ export default async function PiecePage({ params }: PageProps<"/library/[slug]">
       </Part>
 
       <Part title="When to use it">
-        <ul className="flex list-disc flex-col gap-1.5 pl-5 text-muted-foreground marker:text-label">
+        <ul className="flex list-disc flex-col gap-1.5 pl-5 text-muted-foreground">
           {use.map((line) => (
             <li key={line}>{line}</li>
           ))}

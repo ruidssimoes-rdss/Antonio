@@ -40,7 +40,7 @@ import { Button } from "@/components/ui/button"
 </Button>`,
     use: [
       "Primary for the one main action on a screen. One per view.",
-      "Secondary for everything else, including Cancel, written as the word.",
+      "Secondary or Outline for everything else, like Cancel.",
       "Ghost inside rows, title pills and toolbars, where a fill would be loud.",
       "Destructive only for actions that delete or cannot be undone.",
     ],
@@ -48,17 +48,20 @@ import { Button } from "@/components/ui/button"
   {
     slug: "field",
     name: "Field",
-    description: "A text input with its label inside the box, and an error line when needed.",
+    description: "A label, an input, and optional help or error text, stacked.",
     Demo: FieldDemo,
-    code: `import { Field } from "@/components/ui/field"
+    code: `import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 
-<Field label="Name" htmlFor="name">
+<Field>
+  <FieldLabel htmlFor="name">Name</FieldLabel>
   <Input id="name" />
 </Field>
 
-<Field label="Name" htmlFor="name" error="Names cannot have spaces.">
-  <Input id="name" aria-invalid="true" aria-describedby="name-error" />
+<Field data-invalid>
+  <FieldLabel htmlFor="name">Name</FieldLabel>
+  <Input id="name" aria-invalid="true" />
+  <FieldError>Names cannot have spaces.</FieldError>
 </Field>`,
     use: [
       "Any value someone types: names, numbers, colours.",
@@ -69,20 +72,20 @@ import { Input } from "@/components/ui/input"
   {
     slug: "select",
     name: "Select",
-    description: "Picks one value from a short list. Opens 4 below its box, same width.",
+    description: "Picks one value from a short list.",
     Demo: SelectDemo,
     code: `import {
   Select,
   SelectContent,
-  SelectFieldTrigger,
   SelectItem,
+  SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
 
 <Select defaultValue="Day">
-  <SelectFieldTrigger id="mode" label="Mode">
+  <SelectTrigger id="mode">
     <SelectValue />
-  </SelectFieldTrigger>
+  </SelectTrigger>
   <SelectContent>
     <SelectItem value="Day">Day</SelectItem>
     <SelectItem value="Night">Night</SelectItem>
@@ -90,14 +93,14 @@ import { Input } from "@/components/ui/input"
 </Select>`,
     use: [
       "One choice from about 3 to 10 options.",
-      "In a form, use SelectFieldTrigger so it matches a Field.",
+      "In a form, put it in a Field with a FieldLabel.",
       "For 2 options that switch something on or off, use a Switch.",
     ],
   },
   {
     slug: "checkbox",
     name: "Checkbox",
-    description: "Turns one option on or off in a list or form. Checked is the solid square.",
+    description: "Turns one option on or off in a list or form.",
     Demo: CheckboxDemo,
     code: `import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
@@ -115,7 +118,7 @@ import { Label } from "@/components/ui/label"
   {
     slug: "switch",
     name: "Switch",
-    description: "Turns a setting on or off, straight away. A rounded rectangle, no tick.",
+    description: "Turns a setting on or off, straight away.",
     Demo: SwitchDemo,
     code: `import { Switch } from "@/components/ui/switch"
 import { Label } from "@/components/ui/label"
@@ -200,7 +203,7 @@ import { Label } from "@/components/ui/label"
   {
     slug: "card",
     name: "Card",
-    description: "A white box with a grey title pill, plain body text and optional actions.",
+    description: "A box with a header, content and optional footer actions.",
     Demo: CardDemo,
     code: `import {
   Card,
@@ -224,14 +227,14 @@ import { Label } from "@/components/ui/label"
 </Card>`,
     use: [
       "One thing with a title: a summary, a setting group, a record.",
-      "The action in the pill is for the card itself, like a more menu.",
+      "The header action is for the card itself, like a more menu.",
       "Footer actions sit at the end, Secondary before Primary.",
     ],
   },
   {
     slug: "dialog",
     name: "Dialog",
-    description: "A Card that floats over the page, for a short task or a confirmation.",
+    description: "A window over the page, for a short task.",
     Demo: DialogDemo,
     code: `import {
   Dialog,
@@ -258,7 +261,7 @@ import { Label } from "@/components/ui/label"
 </Dialog>`,
     use: [
       "A task of a few fields that should not leave the page.",
-      "Confirming something that cannot be undone: size sm, no close button.",
+      "Confirming something that cannot be undone: use Alert Dialog.",
       "Not for long forms or reading. Those get their own page.",
     ],
   },
@@ -288,13 +291,13 @@ import { Label } from "@/components/ui/label"
     use: [
       "Actions that do not need to be on screen all the time.",
       "Delete goes last, after a separator.",
-      "Explanations go in a tooltip, not in the menu.",
+      "Explanations go in a Tooltip, not in the menu.",
     ],
   },
   {
     slug: "nav-item",
     name: "Nav item",
-    description: "A link in a side list. The current page sits on the grey pill.",
+    description: "A link in a side list. Not a shadcn piece: the Sidebar covers this for apps.",
     Demo: NavItemDemo,
     code: `<a
   href="/library"

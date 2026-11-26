@@ -36,16 +36,7 @@ function readTheme() {
 }
 
 function formatValue(value: string | undefined) {
-  if (!value) return ""
-  const rgba = value.match(/rgb\((\d+) (\d+) (\d+) \/ ([\d.]+%)\)/)
-  if (rgba) {
-    const hex = rgba
-      .slice(1, 4)
-      .map((n) => Number(n).toString(16).padStart(2, "0"))
-      .join("")
-    return `#${hex.toUpperCase()} at ${rgba[4]}`
-  }
-  return value.toUpperCase()
+  return value ?? ""
 }
 
 const colourGroups: {
@@ -55,113 +46,105 @@ const colourGroups: {
   {
     group: "Text",
     rows: [
-      { token: "foreground", name: "Text", use: "Headings, values, everything that must be read first. The one black." },
-      { token: "muted-foreground", name: "Body grey", use: "Body copy, descriptions, secondary lines." },
-      { token: "label", name: "Label grey", use: "Field labels and small captions." },
+      { token: "foreground", name: "Text", use: "Headings, values and body copy." },
+      { token: "muted-foreground", name: "Muted text", use: "Descriptions, labels, placeholders, secondary lines." },
     ],
   },
   {
     group: "Surfaces",
     rows: [
-      { token: "background", name: "Ground", use: "Page, cards, dialogs and menus. One surface colour." },
-      { token: "muted", name: "Pill", use: "Title pill in cards and dialogs, quiet fills." },
-      { token: "accent", name: "Hover", use: "Hover on Ghost and Outline buttons, menu rows, nav items." },
+      { token: "background", name: "Background", use: "The page." },
+      { token: "card", name: "Card", use: "Cards. Same as the page in Day, a step lighter in Night." },
+      { token: "popover", name: "Popover", use: "Menus, select lists, popovers, dialogs." },
+      { token: "muted", name: "Muted", use: "Quiet fills, Ghost and Outline hover." },
+      { token: "accent", name: "Accent", use: "Highlighted rows in menus and lists." },
     ],
   },
   {
-    group: "Primary",
+    group: "Actions",
     rows: [
-      { token: "primary", name: "Primary", use: "Primary button, checked Checkbox, on Switch, chosen marks." },
-      { token: "primary-hover", name: "Primary hover", use: "Primary button under the pointer." },
-      { token: "primary-pressed", name: "Primary pressed", use: "Primary button while held down." },
-      { token: "primary-foreground", name: "On primary", use: "Text and icons on a Primary fill." },
+      { token: "primary", name: "Primary", use: "Primary button, checked Checkbox, on Switch." },
+      { token: "primary-foreground", name: "On primary", use: "Text and icons on Primary." },
+      { token: "secondary", name: "Secondary", use: "Secondary button." },
+      { token: "secondary-foreground", name: "On secondary", use: "Text on Secondary." },
+      { token: "accent-foreground", name: "On accent", use: "Text on Accent rows." },
     ],
   },
   {
-    group: "Secondary",
+    group: "Edges and focus",
     rows: [
-      { token: "secondary", name: "Secondary", use: "Secondary button at rest, including Cancel." },
-      { token: "secondary-hover", name: "Secondary hover", use: "Secondary button under the pointer." },
-      { token: "secondary-pressed", name: "Secondary pressed", use: "Secondary button while held down." },
-    ],
-  },
-  {
-    group: "Edges",
-    rows: [
-      { token: "border", name: "Edge", use: "Card edge, menu edge, table lines, dividers." },
-      { token: "input", name: "Field edge", use: "The box around a field at rest." },
-      { token: "control-edge", name: "Control edge", use: "Unchecked Checkbox and off Switch track." },
-    ],
-  },
-  {
-    group: "Focus",
-    rows: [
-      { token: "ring", name: "Focus ring", use: "Keyboard focus on buttons, checkboxes, switches, tabs, links." },
-      { token: "field-focus", name: "Field focus", use: "Field edge while typing in it." },
-      { token: "halo", name: "Halo", use: "Soft glow around a focused field." },
+      { token: "border", name: "Border", use: "Dividers, table lines, outline buttons." },
+      { token: "input", name: "Input", use: "The edge of fields and selects." },
+      { token: "ring", name: "Ring", use: "Keyboard focus ring, drawn at 50 percent." },
     ],
   },
   {
     group: "Danger",
-    rows: [
-      { token: "destructive", name: "Danger", use: "Danger text, error edges and error messages." },
-      { token: "destructive-soft", name: "Danger fill", use: "Destructive button and danger badges." },
-    ],
+    rows: [{ token: "destructive", name: "Destructive", use: "Destructive button at 10 percent, error text and edges." }],
   },
   {
-    group: "Overlay",
-    rows: [{ token: "scrim", name: "Scrim", use: "Dims the page behind an open dialog." }],
+    group: "Charts",
+    rows: [1, 2, 3, 4, 5].map((n) => ({
+      token: `chart-${n}`,
+      name: `Chart ${n}`,
+      use: n === 1 ? "Series colours for charts, in order." : "",
+    })),
+  },
+  {
+    group: "Sidebar",
+    rows: [
+      { token: "sidebar", name: "Sidebar", use: "The app sidebar's ground." },
+      { token: "sidebar-foreground", name: "Sidebar text", use: "Text in the sidebar." },
+      { token: "sidebar-primary", name: "Sidebar primary", use: "Active or main item in the sidebar." },
+      { token: "sidebar-accent", name: "Sidebar accent", use: "Hover and selected rows in the sidebar." },
+      { token: "sidebar-border", name: "Sidebar border", use: "Edges in the sidebar." },
+    ],
   },
 ]
 
 const typeStyles = [
-  { name: "Title", spec: "24 / 32, weight 500", className: "text-2xl font-medium tracking-tight", sample: "Foundations", use: "Page titles. One per page." },
-  { name: "Strong", spec: "13 / 16, weight 500", className: "text-sm font-medium", sample: "Section headings and titles in pills", use: "Section headings, card and dialog titles, table headers." },
-  { name: "Body", spec: "13 / 16, weight 400", className: "text-sm", sample: "Every control, value and line of copy sits at 13.", use: "Buttons, fields, menus, table cells, body copy." },
-  { name: "Body grey", spec: "13 / 16, weight 400, body grey", className: "text-sm text-muted-foreground", sample: "Descriptions and supporting lines.", use: "Descriptions under titles, card and dialog body." },
-  { name: "Label", spec: "12 / 16, weight 400, label grey", className: "text-xs text-label", sample: "Name", use: "Field labels and small captions." },
+  { name: "Title", spec: "24 / 32, weight 500", className: "text-2xl font-medium tracking-tight", sample: "Foundations", use: "Page titles." },
+  { name: "Medium", spec: "14 / 20, weight 500", className: "text-sm font-medium", sample: "Buttons, card titles, labels", use: "Buttons, card and dialog titles, field labels, table headers." },
+  { name: "Body", spec: "14 / 20, weight 400", className: "text-sm", sample: "Fields, menus, cells and copy sit at 14.", use: "Fields, menus, table cells, body copy." },
+  { name: "Muted", spec: "14 / 20, weight 400, muted", className: "text-sm text-muted-foreground", sample: "Descriptions and supporting lines.", use: "Descriptions, helper text." },
+  { name: "Small", spec: "12 / 16, weight 500", className: "text-xs font-medium", sample: "Badge", use: "Badges and extra small buttons." },
 ]
 
 const heights = [
-  { px: 24, name: "Small", use: "Small buttons, tight rows." },
-  { px: 28, name: "Default", use: "Buttons, plain fields, title pills, menu rows." },
-  { px: 32, name: "Large", use: "Large buttons." },
+  { px: 24, name: "Extra small", use: "xs buttons, small inputs." },
+  { px: 28, name: "Small", use: "sm buttons." },
+  { px: 32, name: "Default", use: "Buttons, inputs, selects." },
+  { px: 36, name: "Large", use: "lg buttons." },
 ]
 
 const radii = [
-  { px: 4, use: "Badges, checkbox, swatches." },
-  { px: 6, use: "Buttons, fields, title pills, menu rows." },
-  { px: 8, use: "Menus and select lists." },
-  { px: 12, use: "Cards and dialogs." },
+  { px: 6, use: "radius-sm." },
+  { px: 8, use: "radius-md: menu rows, small buttons." },
+  { px: 10, use: "radius-lg: buttons, inputs, selects." },
+  { px: 14, use: "radius-xl: cards, dialogs." },
 ]
 
 const spacing = [
-  { px: 4, use: "Menu and select list gap below their trigger." },
-  { px: 6, use: "Between buttons and between icon and label." },
-  { px: 10, use: "Inside a button or pill, left and right." },
-  { px: 12, use: "Between pieces in a row." },
-  { px: 16, use: "Between the parts of a card or dialog." },
-  { px: 20, use: "Inside a card or dialog." },
-  { px: 24, use: "Between groups in a section." },
+  { px: 4, use: "Tightest gaps inside menus." },
+  { px: 6, use: "Icon to label inside a button." },
+  { px: 8, use: "Between small parts, menu padding." },
+  { px: 12, use: "Small cards inside." },
+  { px: 16, use: "Inside cards and dialogs, between their parts." },
+  { px: 24, use: "Between groups." },
   { px: 40, use: "Between sections of a page." },
 ]
 
 const buttons = [
-  { variant: "default", name: "Primary", hover: "bg-primary-hover", pressed: "bg-primary-pressed" },
-  { variant: "secondary", name: "Secondary", hover: "bg-secondary-hover", pressed: "bg-secondary-pressed" },
-  { variant: "ghost", name: "Ghost", hover: "bg-accent", pressed: "bg-accent" },
-  { variant: "outline", name: "Outline", hover: "bg-accent", pressed: "bg-accent" },
-  {
-    variant: "destructive",
-    name: "Destructive",
-    hover: "bg-[color-mix(in_oklch,var(--destructive-soft),var(--destructive)_8%)]",
-    pressed: "bg-[color-mix(in_oklch,var(--destructive-soft),var(--destructive)_16%)]",
-  },
+  { variant: "default", name: "Primary", hover: "bg-primary/80", pressed: "bg-primary/80 translate-y-px" },
+  { variant: "secondary", name: "Secondary", hover: "bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]", pressed: "bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] translate-y-px" },
+  { variant: "ghost", name: "Ghost", hover: "bg-muted dark:bg-muted/50", pressed: "bg-muted dark:bg-muted/50 translate-y-px" },
+  { variant: "outline", name: "Outline", hover: "bg-muted dark:bg-input/50", pressed: "bg-muted dark:bg-input/50 translate-y-px" },
+  { variant: "destructive", name: "Destructive", hover: "bg-destructive/20 dark:bg-destructive/30", pressed: "bg-destructive/20 dark:bg-destructive/30 translate-y-px" },
 ] as const
 
 const states = ["Rest", "Hover", "Pressed", "Focus", "Disabled"] as const
 
-const focusRing = "outline-solid outline-[1.5px] outline-ring outline-offset-1"
+const focusRing = "border-ring ring-3 ring-ring/50"
 
 function Section({
   number,
@@ -190,7 +173,7 @@ function Section({
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2.5">
-      <p className="text-xs text-label">{label}</p>
+      <p className="text-xs text-muted-foreground">{label}</p>
       {children}
     </div>
   )
@@ -200,7 +183,7 @@ function Swatch({ token, night }: { token: string; night?: boolean }) {
   return (
     <div className={night ? "dark rounded-[4px]" : "light rounded-[4px]"}>
       <div
-        className="size-5 rounded-[4px] border border-control-edge"
+        className="size-5 rounded-[4px] border border-border"
         style={{ background: `var(--${token})` }}
       />
     </div>
@@ -258,7 +241,7 @@ export default function Foundations() {
           <TableBody>
             {colourGroups.map(({ group, rows }) => [
               <TableRow key={group} className="hover:bg-transparent">
-                <TableCell colSpan={6} className="pt-6 pb-2 text-xs text-label">
+                <TableCell colSpan={6} className="pt-6 pb-2 text-xs text-muted-foreground">
                   {group}
                 </TableCell>
               </TableRow>,
@@ -289,7 +272,7 @@ export default function Foundations() {
       <Section
         number={2}
         title="Type"
-        intro="One family, Inter. Two weights, 400 and 500. Everything stays close to 13."
+        intro="Geist, stock. Two weights, 400 and 500. Most text sits at 14."
       >
         <Table className="table-fixed">
           <TableHeader>
@@ -318,14 +301,14 @@ export default function Foundations() {
       <Section
         number={3}
         title="Sizes"
-        intro="Three control heights, four corner sizes and one spacing scale. Nothing outside these."
+        intro="Four control heights, four corner sizes, and the common steps of Tailwind's 4px spacing scale."
       >
         <Row label="Control heights">
           <div className="flex flex-wrap items-start gap-3">
             {heights.map(({ px, name, use }) => (
               <div key={px} className="flex w-56 flex-col gap-2.5">
-                <div className="flex h-8 items-end">
-                  <div className="w-full rounded-md border border-control-edge bg-muted" style={{ height: px }} />
+                <div className="flex h-9 items-end">
+                  <div className="w-full rounded-md border border-border bg-muted" style={{ height: px }} />
                 </div>
                 <p className="text-sm font-medium">
                   {name}, {px}
@@ -339,7 +322,7 @@ export default function Foundations() {
           <div className="flex flex-wrap items-start gap-3">
             {radii.map(({ px, use }) => (
               <div key={px} className="flex w-56 flex-col gap-2.5">
-                <div className="h-16 border border-control-edge bg-muted" style={{ borderRadius: px }} />
+                <div className="h-16 border border-border bg-muted" style={{ borderRadius: px }} />
                 <p className="text-sm font-medium">{px}</p>
                 <p className="text-sm text-muted-foreground">{use}</p>
               </div>
@@ -366,20 +349,20 @@ export default function Foundations() {
       <Section
         number={4}
         title="Button states"
-        intro="Every button in every state, Day above Night. States change tone only. Focus shows for the keyboard only."
+        intro="Every button in every state, Day above Night. Pressed nudges the button down 1px. Focus shows a soft ring for the keyboard."
       >
         <ModePanels stacked>
           {() => (
             <div className="grid grid-cols-[120px_repeat(5,minmax(0,1fr))] items-center gap-x-3 gap-y-3">
               <span />
               {states.map((state) => (
-                <span key={state} className="text-xs text-label">
+                <span key={state} className="text-xs text-muted-foreground">
                   {state}
                 </span>
               ))}
               {buttons.map(({ variant, name, hover, pressed }) => (
                 <div key={variant} className="contents">
-                  <span className="text-xs text-label">{name}</span>
+                  <span className="text-xs text-muted-foreground">{name}</span>
                   <div>
                     <Button variant={variant} tabIndex={-1}>
                       {name}
@@ -414,9 +397,10 @@ export default function Foundations() {
           <ModePanels>
             {() => (
               <div className="flex flex-wrap items-center gap-3">
-                <Button size="sm" tabIndex={-1}>Small, 24</Button>
-                <Button tabIndex={-1}>Default, 28</Button>
-                <Button size="lg" tabIndex={-1}>Large, 32</Button>
+                <Button size="xs" tabIndex={-1}>Extra small, 24</Button>
+                <Button size="sm" tabIndex={-1}>Small, 28</Button>
+                <Button tabIndex={-1}>Default, 32</Button>
+                <Button size="lg" tabIndex={-1}>Large, 36</Button>
                 <Button variant="secondary" size="icon" aria-label="View" tabIndex={-1}>
                   <EyeIcon />
                 </Button>

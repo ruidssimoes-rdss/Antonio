@@ -32,13 +32,18 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Field } from "@/components/ui/field"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {
   Select,
   SelectContent,
-  SelectFieldTrigger,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -79,7 +84,7 @@ const navItems = ["Overview", "Foundations", "Library", "Releases", "Settings"]
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2.5">
-      <p className="text-xs text-label">{label}</p>
+      <p className="text-xs text-muted-foreground">{label}</p>
       <div className="flex flex-wrap items-start gap-3">{children}</div>
     </div>
   )
@@ -126,46 +131,28 @@ function ButtonDemo() {
 function FieldDemo() {
   return (
     <>
-    <Row label="Label inside">
-      <Field label="Name" htmlFor="field-name" className="w-80">
-        <Input id="field-name" defaultValue="neutral/control-hover" />
-      </Field>
-      <Field label="Name" htmlFor="field-disabled" className="w-80">
-        <Input
-          id="field-disabled"
-          defaultValue="neutral/control-hover"
-          disabled
-        />
-      </Field>
-    </Row>
-    <Row label="Error">
-      <Field
-        label="Name"
-        htmlFor="field-error"
-        error="Names cannot have spaces. Use a hyphen."
-        className="w-80"
-      >
-        <Input
-          id="field-error"
-          defaultValue="neutral/control hover"
-          aria-invalid="true"
-          aria-describedby="field-error-error"
-        />
-      </Field>
-    </Row>
-    <Row label="No label">
-      <Input
-        aria-label="Search tokens"
-        placeholder="Search tokens"
-        className="w-80"
-      />
-      <Input
-        aria-label="Search tokens, disabled"
-        placeholder="Search tokens"
-        className="w-80"
-        disabled
-      />
-    </Row>
+      <Row label="With a label">
+        <Field className="w-80">
+          <FieldLabel htmlFor="field-name">Name</FieldLabel>
+          <Input id="field-name" defaultValue="neutral/control-hover" />
+          <FieldDescription>Lowercase, with slashes for groups.</FieldDescription>
+        </Field>
+        <Field className="w-80" data-disabled>
+          <FieldLabel htmlFor="field-disabled">Name</FieldLabel>
+          <Input id="field-disabled" defaultValue="neutral/control-hover" disabled />
+        </Field>
+      </Row>
+      <Row label="Error">
+        <Field className="w-80" data-invalid>
+          <FieldLabel htmlFor="field-error">Name</FieldLabel>
+          <Input id="field-error" defaultValue="neutral/control hover" aria-invalid="true" />
+          <FieldError>Names cannot have spaces. Use a hyphen.</FieldError>
+        </Field>
+      </Row>
+      <Row label="No label">
+        <Input aria-label="Search tokens" placeholder="Search tokens" className="w-80" />
+        <Input aria-label="Search tokens, disabled" placeholder="Search tokens" className="w-80" disabled />
+      </Row>
     </>
   )
 }
@@ -173,46 +160,49 @@ function FieldDemo() {
 function SelectDemo() {
   return (
     <>
-    <Row label="In a Field">
-      <Select defaultValue="Day">
-        <SelectFieldTrigger id="select-field" label="Mode" className="w-80">
-          <SelectValue />
-        </SelectFieldTrigger>
-        <SelectContent>
-          {modes.map((mode) => (
-            <SelectItem key={mode} value={mode}>
-              {mode}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </Row>
-    <Row label="Plain">
-      <Select defaultValue="Day">
-        <SelectTrigger aria-label="Mode" className="w-80">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {modes.map((mode) => (
-            <SelectItem key={mode} value={mode}>
-              {mode}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-      <Select defaultValue="Day" disabled>
-        <SelectTrigger aria-label="Mode, disabled" className="w-80">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {modes.map((mode) => (
-            <SelectItem key={mode} value={mode}>
-              {mode}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </Row>
+      <Row label="With a label">
+        <Field className="w-80">
+          <FieldLabel htmlFor="select-mode">Mode</FieldLabel>
+          <Select defaultValue="Day">
+            <SelectTrigger id="select-mode" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {modes.map((mode) => (
+                <SelectItem key={mode} value={mode}>
+                  {mode}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+      </Row>
+      <Row label="Plain and disabled">
+        <Select defaultValue="Day">
+          <SelectTrigger aria-label="Mode" className="w-80">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {modes.map((mode) => (
+              <SelectItem key={mode} value={mode}>
+                {mode}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select defaultValue="Day" disabled>
+          <SelectTrigger aria-label="Mode, disabled" className="w-80">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {modes.map((mode) => (
+              <SelectItem key={mode} value={mode}>
+                {mode}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </Row>
     </>
   )
 }
@@ -379,26 +369,29 @@ function CardDemo() {
 function DialogDemo() {
   return (
     <>
-    <Row label="Default, 400 wide">
+    <Row label="With a form">
       <Dialog>
         <DialogTrigger render={<Button />}>New token</DialogTrigger>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>New token</DialogTitle>
           </DialogHeader>
-          <div className="flex flex-col gap-1.5">
-            <Field label="Name" htmlFor="token-name">
+          <FieldGroup>
+            <Field>
+              <FieldLabel htmlFor="token-name">Name</FieldLabel>
               <Input id="token-name" defaultValue="neutral/control-hover" />
             </Field>
-            <div className="grid grid-cols-2 gap-1.5">
-              <Field label="Day" htmlFor="token-day">
+            <div className="grid grid-cols-2 gap-4">
+              <Field>
+                <FieldLabel htmlFor="token-day">Day</FieldLabel>
                 <Input id="token-day" defaultValue="#E1E1E1" />
               </Field>
-              <Field label="Night" htmlFor="token-night">
+              <Field>
+                <FieldLabel htmlFor="token-night">Night</FieldLabel>
                 <Input id="token-night" defaultValue="#353535" />
               </Field>
             </div>
-          </div>
+          </FieldGroup>
           <DialogFooter>
             <DialogClose render={<Button variant="secondary" />}>
               Cancel
@@ -408,13 +401,13 @@ function DialogDemo() {
         </DialogContent>
       </Dialog>
     </Row>
-    <Row label="Small, 320 wide, no close button">
+    <Row label="Confirmation, no close button">
       <Dialog>
         <DialogTrigger render={<Button variant="secondary" />}>
           Delete variant
         </DialogTrigger>
-        <DialogContent size="sm">
-          <DialogHeader showCloseButton={false}>
+        <DialogContent showCloseButton={false} className="sm:max-w-sm">
+          <DialogHeader>
             <DialogTitle>Delete variant?</DialogTitle>
           </DialogHeader>
           <DialogDescription>
