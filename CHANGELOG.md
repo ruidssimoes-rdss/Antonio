@@ -1,3 +1,4 @@
+26 Nov 2026. Tweaks 2 to 4: controls 28px (every control one step down), Rui's corners (controls 6px, cards 12px), Inter.
 26 Nov 2026. Tweak 1: greys from Rui's warm antonio scale (surfaces, text, borders, sidebar, charts), two darker steps added for Night. Ring, red and corners stay stock.
 26 Nov 2026. Library pages for every installed shadcn piece, one demo file per piece.
 26 Nov 2026. Back to pure stock shadcn: all 63 pieces, stock theme, Geist, lucide. Old look saved at tag antonio-look-26nov. Foundations and Library rewritten for stock.
