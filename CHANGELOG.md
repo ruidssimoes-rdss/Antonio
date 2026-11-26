@@ -1,3 +1,4 @@
+26 Nov 2026. Library: sidebar, overview, one page per piece with kinds and states, code and when to use it (shadcn docs layout).
 26 Nov 2026. Theme remembers the choice and follows the Mac until one is made (next-themes). Day samples stay Day on a dark page.
 26 Nov 2026. Site top bar (António, Foundations, Library, theme). Core pieces page moved to /library; / opens the Library until a landing exists.
 26 Nov 2026. Foundations page at /foundations: colour roles, type, sizes, button states in Day and Night, built from existing pieces.
