@@ -1,5 +1,72 @@
 import type { ComponentType } from "react"
 
+import {
+  AccordionOpenIcon,
+  AlertDialogIcon,
+  BarChartIcon,
+  BellIcon,
+  BoldIcon,
+  BreadcrumbIcon,
+  ButtonGroupIcon,
+  ButtonIcon,
+  CarouselIcon,
+  CheckboxCheckedIcon,
+  CheckboxGroupIcon,
+  CodeSquareIcon,
+  ComboboxIcon,
+  CommandIcon,
+  CommandPaletteIcon,
+  ContextMenuIcon,
+  CropRatioIcon,
+  DatePickerIcon,
+  DrawerIcon,
+  DropdownIcon,
+  FeedLayoutIcon,
+  HighlighterIcon,
+  HorizontalRuleIcon,
+  InboxIcon,
+  LabelPillIcon,
+  LayoutCardsIcon,
+  LayoutHeaderIcon,
+  LayoutListIcon,
+  LayoutSplitIcon,
+  LinkIcon,
+  LoaderCircleIcon,
+  MenuSquareIcon,
+  MessageIcon,
+  MessagesIcon,
+  ModalIcon,
+  MouseScrollIcon,
+  OtpIcon,
+  OverlayLayoutIcon,
+  PageDotsIcon,
+  PanelTopIcon,
+  PaperclipIcon,
+  PopoverIcon,
+  QuotaBarIcon,
+  RadioGroupIcon,
+  RequiredFieldIcon,
+  SearchFieldIcon,
+  SegmentedControlIcon,
+  SelectBoxIcon,
+  SideSheetIcon,
+  SidebarLeftIcon,
+  SkeletonLoaderIcon,
+  SliderHorizontalIcon,
+  TableIcon,
+  TabsIcon,
+  TextInputIcon,
+  TextareaIcon,
+  ToggleListIcon,
+  ToggleOnIcon,
+  TooltipIcon,
+  TopBannerIcon,
+  TypeIcon,
+  UserCircleIcon,
+  VerticalTimelineIcon,
+  type IconComponent,
+} from "@/components/icons"
+
 import { AccordionDemo } from "./demos/accordion"
 import { AlertDemo } from "./demos/alert"
 import { AlertDialogDemo } from "./demos/alert-dialog"
@@ -67,6 +134,7 @@ import { TraceDemo } from "./demos/trace"
 type Piece = {
   slug: string
   name: string
+  icon: IconComponent
   description: string
   Demo: ComponentType
   code: string
@@ -78,6 +146,7 @@ const pieces: Piece[] = [
   {
     slug: "accordion",
     name: "Accordion",
+    icon: AccordionOpenIcon,
     description: "A stack of headings that each open to show more text.",
     Demo: AccordionDemo,
     code: `import {
@@ -106,6 +175,7 @@ const pieces: Piece[] = [
   {
     slug: "alert",
     name: "Alert",
+    icon: TopBannerIcon,
     description: "A boxed message on the page, with an optional icon, title and action.",
     Demo: AlertDemo,
     code: `import { InfoIcon } from "@/components/icons"
@@ -134,6 +204,7 @@ import { Button } from "@/components/ui/button"
   {
     slug: "alert-dialog",
     name: "Alert Dialog",
+    icon: AlertDialogIcon,
     description: "A modal that asks for a yes or no before something important happens.",
     Demo: AlertDialogDemo,
     code: `import {
@@ -171,6 +242,7 @@ import { Button } from "@/components/ui/button"
   {
     slug: "aspect-ratio",
     name: "Aspect Ratio",
+    icon: CropRatioIcon,
     description: "A box that keeps a fixed width to height ratio at any size.",
     Demo: AspectRatioDemo,
     code: `import { AspectRatio } from "@/components/ui/aspect-ratio"
@@ -191,6 +263,7 @@ import { Button } from "@/components/ui/button"
   {
     slug: "attachment",
     name: "Attachment",
+    icon: PaperclipIcon,
     description: "A file tile with an icon, name, details and actions, in five upload states.",
     Demo: AttachmentDemo,
     code: `import { FileTextIcon, XIcon } from "@/components/icons"
@@ -228,6 +301,7 @@ import {
   {
     slug: "avatar",
     name: "Avatar",
+    icon: UserCircleIcon,
     description: "A round picture or initials that stand for a person.",
     Demo: AvatarDemo,
     code: `import {
@@ -258,6 +332,7 @@ import {
   {
     slug: "badge",
     name: "Badge",
+    icon: LabelPillIcon,
     description: "A short status or label next to something else.",
     Demo: BadgeDemo,
     code: `import { Badge } from "@/components/ui/badge"
@@ -273,6 +348,7 @@ import {
   {
     slug: "breadcrumb",
     name: "Breadcrumb",
+    icon: BreadcrumbIcon,
     description: "A trail of links that shows where a page sits and how to go back up.",
     Demo: BreadcrumbDemo,
     code: `import {
@@ -308,6 +384,7 @@ import {
   {
     slug: "bubble",
     name: "Bubble",
+    icon: MessageIcon,
     description: "A chat message bubble in seven kinds, aligned to either side.",
     Demo: BubbleDemo,
     code: `import { Bubble, BubbleContent, BubbleGroup } from "@/components/ui/bubble"
@@ -329,6 +406,7 @@ import {
   {
     slug: "button",
     name: "Button",
+    icon: ButtonIcon,
     description: "Starts an action. Five kinds, three sizes, and an icon only form.",
     Demo: ButtonDemo,
     code: `import { EyeIcon } from "@/components/icons"
@@ -349,6 +427,7 @@ import { Button } from "@/components/ui/button"
   {
     slug: "button-group",
     name: "Button Group",
+    icon: ButtonGroupIcon,
     description: "Buttons joined into one control, side by side or stacked.",
     Demo: ButtonGroupDemo,
     code: `import { ChevronDownIcon } from "@/components/icons"
@@ -378,6 +457,7 @@ import { Input } from "@/components/ui/input"
   {
     slug: "calendar",
     name: "Calendar",
+    icon: DatePickerIcon,
     description: "A month grid for picking one date or a range of dates.",
     Demo: CalendarDemo,
     code: `"use client"
@@ -403,6 +483,7 @@ const [date, setDate] = useState<Date | undefined>(new Date(2026, 11, 4))
   {
     slug: "card",
     name: "Card",
+    icon: LayoutCardsIcon,
     description: "A box with a header, content and optional footer actions.",
     Demo: CardDemo,
     code: `import {
@@ -434,6 +515,7 @@ const [date, setDate] = useState<Date | undefined>(new Date(2026, 11, 4))
   {
     slug: "carousel",
     name: "Carousel",
+    icon: CarouselIcon,
     description: "A row of slides people move through with arrows, swipe or the arrow keys.",
     Demo: CarouselDemo,
     code: `import { Card, CardHeader, CardTitle } from "@/components/ui/card"
@@ -466,6 +548,7 @@ import {
   {
     slug: "chart",
     name: "Chart",
+    icon: BarChartIcon,
     description: "Bar, line and other charts built on recharts, coloured by the theme chart tokens.",
     Demo: ChartDemo,
     code: `import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
@@ -498,6 +581,7 @@ const config = {
   {
     slug: "checkbox",
     name: "Checkbox",
+    icon: CheckboxCheckedIcon,
     description: "Turns one option on or off in a list or form.",
     Demo: CheckboxDemo,
     code: `import { Checkbox } from "@/components/ui/checkbox"
@@ -516,6 +600,7 @@ import { Label } from "@/components/ui/label"
   {
     slug: "code-block",
     name: "Code Block",
+    icon: CodeSquareIcon,
     description: "A box for showing code, with an optional title, copy button, line numbers and highlighting.",
     Demo: CodeBlockDemo,
     code: `import {
@@ -545,6 +630,7 @@ import { Label } from "@/components/ui/label"
   {
     slug: "collapsible",
     name: "Collapsible",
+    icon: ToggleListIcon,
     description: "A section people can open and close to show or hide extra content.",
     Demo: CollapsibleDemo,
     code: `import { ChevronsUpDownIcon } from "@/components/icons"
@@ -572,6 +658,7 @@ import {
   {
     slug: "combobox",
     name: "Combobox",
+    icon: ComboboxIcon,
     description: "A text field that filters a list as people type, for picking one or several options.",
     Demo: ComboboxDemo,
     code: `import {
@@ -603,6 +690,7 @@ import {
   {
     slug: "command",
     name: "Command",
+    icon: CommandPaletteIcon,
     description: "A searchable list of commands and destinations, shown inline or in a dialog.",
     Demo: CommandDemo,
     code: `import {
@@ -633,6 +721,7 @@ import {
   {
     slug: "context-menu",
     name: "Context Menu",
+    icon: ContextMenuIcon,
     description: "A menu that opens on right click or long press over an area.",
     Demo: ContextMenuDemo,
     code: `import {
@@ -661,6 +750,7 @@ import {
   {
     slug: "dialog",
     name: "Dialog",
+    icon: ModalIcon,
     description: "A window over the page, for a short task.",
     Demo: DialogDemo,
     code: `import {
@@ -695,6 +785,7 @@ import {
   {
     slug: "drawer",
     name: "Drawer",
+    icon: DrawerIcon,
     description: "A panel that slides in from an edge of the screen and can be swiped away.",
     Demo: DrawerDemo,
     code: `import { Button } from "@/components/ui/button"
@@ -729,6 +820,7 @@ import {
   {
     slug: "empty",
     name: "Empty",
+    icon: InboxIcon,
     description: "The message shown where content would be, when there is none yet or nothing matches.",
     Demo: EmptyDemo,
     code: `import { PaletteIcon } from "@/components/icons"
@@ -762,6 +854,7 @@ import {
   {
     slug: "field",
     name: "Field",
+    icon: RequiredFieldIcon,
     description: "A label, an input, and optional help or error text, stacked.",
     Demo: FieldDemo,
     code: `import { Field, FieldError, FieldLabel } from "@/components/ui/field"
@@ -786,6 +879,7 @@ import { Input } from "@/components/ui/input"
   {
     slug: "hover-card",
     name: "Hover Card",
+    icon: OverlayLayoutIcon,
     description: "A small card of extra detail that appears when the pointer rests on a link or button.",
     Demo: HoverCardDemo,
     code: `import { Button } from "@/components/ui/button"
@@ -812,6 +906,7 @@ import {
   {
     slug: "input",
     name: "Input",
+    icon: TextInputIcon,
     description: "A single line text field.",
     Demo: InputDemo,
     code: `import { Field, FieldLabel } from "@/components/ui/field"
@@ -833,6 +928,7 @@ import { Input } from "@/components/ui/input"
   {
     slug: "input-group",
     name: "Input Group",
+    icon: SearchFieldIcon,
     description: "An input or textarea with icons, text, buttons or shortcuts attached inside the same frame.",
     Demo: InputGroupDemo,
     code: `import { CopyIcon, SearchIcon } from "@/components/icons"
@@ -864,6 +960,7 @@ import {
   {
     slug: "input-otp",
     name: "Input OTP",
+    icon: OtpIcon,
     description: "A row of single character slots for typing a one time code.",
     Demo: InputOtpDemo,
     code: `import {
@@ -895,6 +992,7 @@ import {
   {
     slug: "item",
     name: "Item",
+    icon: LayoutListIcon,
     description: "A row with optional media, a title, a description and actions.",
     Demo: ItemDemo,
     code: `import { PaletteIcon } from "@/components/icons"
@@ -930,6 +1028,7 @@ import {
   {
     slug: "kbd",
     name: "Kbd",
+    icon: CommandIcon,
     description: "A small key cap that shows a keyboard key or shortcut.",
     Demo: KbdDemo,
     code: `import { Kbd, KbdGroup } from "@/components/ui/kbd"
@@ -950,6 +1049,7 @@ import {
   {
     slug: "label",
     name: "Label",
+    icon: TypeIcon,
     description: "The text name for a form control, tied to it by id.",
     Demo: LabelDemo,
     code: `import { Checkbox } from "@/components/ui/checkbox"
@@ -969,6 +1069,7 @@ import { Label } from "@/components/ui/label"
   {
     slug: "marker",
     name: "Marker",
+    icon: HighlighterIcon,
     description: "A quiet inline note for events and status, like who joined, what is loading or where a day starts.",
     Demo: MarkerDemo,
     code: `import { CheckIcon } from "@/components/icons"
@@ -995,6 +1096,7 @@ import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
   {
     slug: "menu",
     name: "Menu",
+    icon: MenuSquareIcon,
     description: "A list of actions that opens from a button.",
     Demo: MenuDemo,
     code: `import {
@@ -1024,6 +1126,7 @@ import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
   {
     slug: "menubar",
     name: "Menubar",
+    icon: PanelTopIcon,
     description: "A horizontal bar of menus, like the File and View menus in a desktop app.",
     Demo: MenubarDemo,
     code: `import {
@@ -1055,6 +1158,7 @@ import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
   {
     slug: "message",
     name: "Message",
+    icon: MessagesIcon,
     description: "One turn in a conversation, with optional avatar, header and footer around a bubble.",
     Demo: MessageDemo,
     code: `import { Bubble, BubbleContent } from "@/components/ui/bubble"
@@ -1083,6 +1187,7 @@ import { Message, MessageContent } from "@/components/ui/message"
   {
     slug: "message-scroller",
     name: "Message Scroller",
+    icon: FeedLayoutIcon,
     description: "A scrolling chat area that keeps the latest message in view, with a button to jump to the end.",
     Demo: MessageScrollerDemo,
     code: `import { Message, MessageContent } from "@/components/ui/message"
@@ -1121,6 +1226,7 @@ import {
   {
     slug: "native-select",
     name: "Native Select",
+    icon: SelectBoxIcon,
     description: "A styled version of the browser's own select menu.",
     Demo: NativeSelectDemo,
     code: `import {
@@ -1149,6 +1255,7 @@ import {
   {
     slug: "navigation-menu",
     name: "Navigation Menu",
+    icon: LayoutHeaderIcon,
     description: "A row of top level links where some open a panel of further links.",
     Demo: NavigationMenuDemo,
     code: `import {
@@ -1186,6 +1293,7 @@ import {
   {
     slug: "pagination",
     name: "Pagination",
+    icon: PageDotsIcon,
     description: "Links for moving between pages of a long list.",
     Demo: PaginationDemo,
     code: `import {
@@ -1217,6 +1325,7 @@ import {
   {
     slug: "popover",
     name: "Popover",
+    icon: PopoverIcon,
     description: "A small panel that opens next to a button and stays open until dismissed.",
     Demo: PopoverDemo,
     code: `import { Button } from "@/components/ui/button"
@@ -1247,6 +1356,7 @@ import {
   {
     slug: "progress",
     name: "Progress",
+    icon: QuotaBarIcon,
     description: "A bar that shows how far a task has got.",
     Demo: ProgressDemo,
     code: `import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress"
@@ -1264,6 +1374,7 @@ import {
   {
     slug: "questionnaire",
     name: "Questionnaire",
+    icon: CheckboxGroupIcon,
     description: "A form that asks one question at a time, with choices and next and previous steps.",
     Demo: QuestionnaireDemo,
     code: `import {
@@ -1308,6 +1419,7 @@ import {
   {
     slug: "radio-group",
     name: "Radio Group",
+    icon: RadioGroupIcon,
     description: "A set of options where only one can be picked.",
     Demo: RadioGroupDemo,
     code: `import { Field, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field"
@@ -1335,6 +1447,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
   {
     slug: "resizable",
     name: "Resizable",
+    icon: LayoutSplitIcon,
     description: "Panels side by side or stacked, with a divider you drag to resize them.",
     Demo: ResizableDemo,
     code: `import {
@@ -1357,6 +1470,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
   {
     slug: "scroll-area",
     name: "Scroll Area",
+    icon: MouseScrollIcon,
     description: "A box with its own scrollbar for content taller or wider than the space.",
     Demo: ScrollAreaDemo,
     code: `import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
@@ -1378,6 +1492,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
   {
     slug: "select",
     name: "Select",
+    icon: DropdownIcon,
     description: "Picks one value from a short list.",
     Demo: SelectDemo,
     code: `import {
@@ -1406,6 +1521,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
   {
     slug: "separator",
     name: "Separator",
+    icon: HorizontalRuleIcon,
     description: "A thin line that divides content, across or upright.",
     Demo: SeparatorDemo,
     code: `import { Separator } from "@/components/ui/separator"
@@ -1426,6 +1542,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
   {
     slug: "sheet",
     name: "Sheet",
+    icon: SideSheetIcon,
     description: "A panel that slides in from an edge of the screen over the page.",
     Demo: SheetDemo,
     code: `import { Button } from "@/components/ui/button"
@@ -1462,6 +1579,7 @@ import {
   {
     slug: "sidebar",
     name: "Sidebar",
+    icon: SidebarLeftIcon,
     description: "The main side navigation for an app, with a header, menu groups and a footer. It can collapse.",
     Demo: SidebarDemo,
     code: `import {
@@ -1507,6 +1625,7 @@ import {
   {
     slug: "skeleton",
     name: "Skeleton",
+    icon: SkeletonLoaderIcon,
     description: "A grey placeholder that shows the shape of content while it loads.",
     Demo: SkeletonDemo,
     code: `import { Skeleton } from "@/components/ui/skeleton"
@@ -1527,6 +1646,7 @@ import {
   {
     slug: "slider",
     name: "Slider",
+    icon: SliderHorizontalIcon,
     description: "A track with one or more handles for picking a value or a range.",
     Demo: SliderDemo,
     code: `import { Slider } from "@/components/ui/slider"
@@ -1544,6 +1664,7 @@ import {
   {
     slug: "spinner",
     name: "Spinner",
+    icon: LoaderCircleIcon,
     description: "A small spinning icon that shows something is in progress.",
     Demo: SpinnerDemo,
     code: `import { Button } from "@/components/ui/button"
@@ -1562,6 +1683,7 @@ import { Spinner } from "@/components/ui/spinner"
   {
     slug: "switch",
     name: "Switch",
+    icon: ToggleOnIcon,
     description: "Turns a setting on or off, straight away.",
     Demo: SwitchDemo,
     code: `import { Switch } from "@/components/ui/switch"
@@ -1579,6 +1701,7 @@ import { Label } from "@/components/ui/label"
   {
     slug: "table",
     name: "Table",
+    icon: TableIcon,
     description: "Rows of records with the same columns.",
     Demo: TableDemo,
     code: `import {
@@ -1612,6 +1735,7 @@ import { Label } from "@/components/ui/label"
   {
     slug: "tabs",
     name: "Tabs",
+    icon: TabsIcon,
     description: "Switches between views of the same thing, in place.",
     Demo: TabsDemo,
     code: `import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -1632,6 +1756,7 @@ import { Label } from "@/components/ui/label"
   {
     slug: "textarea",
     name: "Textarea",
+    icon: TextareaIcon,
     description: "A text field for several lines of text that grows with its content.",
     Demo: TextareaDemo,
     code: `import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
@@ -1653,6 +1778,7 @@ import { Textarea } from "@/components/ui/textarea"
   {
     slug: "toast",
     name: "Toast",
+    icon: BellIcon,
     description: "A short message that appears in a corner after an action, then goes away on its own.",
     Demo: ToastDemo,
     code: `import { Button } from "@/components/ui/button"
@@ -1671,6 +1797,7 @@ import { Toaster, toast } from "@/components/ui/toast"
   {
     slug: "toggle",
     name: "Toggle",
+    icon: BoldIcon,
     description: "A button that stays pressed or unpressed, for turning one option on or off.",
     Demo: ToggleDemo,
     code: `import { BoldIcon } from "@/components/icons"
@@ -1691,6 +1818,7 @@ import { Toggle } from "@/components/ui/toggle"
   {
     slug: "toggle-group",
     name: "Toggle Group",
+    icon: SegmentedControlIcon,
     description: "A row of toggles where people pick one option or several.",
     Demo: ToggleGroupDemo,
     code: `import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -1709,6 +1837,7 @@ import { Toggle } from "@/components/ui/toggle"
   {
     slug: "tooltip",
     name: "Tooltip",
+    icon: TooltipIcon,
     description: "A small label that appears on hover or focus to explain a control.",
     Demo: TooltipDemo,
     code: `import { InfoIcon } from "@/components/icons"
@@ -1731,6 +1860,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
   {
     slug: "trace",
     name: "Trace",
+    icon: VerticalTimelineIcon,
     description: "A list of steps an agent or process took, each with a status and optional detail.",
     Demo: TraceDemo,
     code: `import { TerminalIcon } from "@/components/icons"
@@ -1768,6 +1898,7 @@ import {
   {
     slug: "nav-item",
     name: "Nav item",
+    icon: LinkIcon,
     description: "A link in a side list. Not a shadcn piece: the Sidebar covers this for apps.",
     Demo: NavItemDemo,
     code: `<a
