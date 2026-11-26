@@ -1,3 +1,4 @@
+26 Nov 2026. Theme remembers the choice and follows the Mac until one is made (next-themes). Day samples stay Day on a dark page.
 26 Nov 2026. Site top bar (António, Foundations, Library, theme). Core pieces page moved to /library; / opens the Library until a landing exists.
 26 Nov 2026. Foundations page at /foundations: colour roles, type, sizes, button states in Day and Night, built from existing pieces.
 26 Nov 2026. Fix 02: dark hover one step past the pill (#262626).

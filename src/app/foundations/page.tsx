@@ -32,7 +32,7 @@ function readTheme() {
     }
     return values
   }
-  return { day: block(":root"), night: block(".dark") }
+  return { day: block(":root,\n.light"), night: block(".dark") }
 }
 
 function formatValue(value: string | undefined) {
@@ -198,7 +198,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 
 function Swatch({ token, night }: { token: string; night?: boolean }) {
   return (
-    <div className={night ? "dark rounded-[4px]" : "rounded-[4px]"}>
+    <div className={night ? "dark rounded-[4px]" : "light rounded-[4px]"}>
       <div
         className="size-5 rounded-[4px] border border-control-edge"
         style={{ background: `var(--${token})` }}
@@ -217,7 +217,7 @@ function ModePanels({
   return (
     <div className={stacked ? "grid grid-cols-1 gap-3" : "grid grid-cols-1 gap-3 xl:grid-cols-2"}>
       {(["Day", "Night"] as const).map((mode) => (
-        <div key={mode} className={mode === "Night" ? "dark" : undefined}>
+        <div key={mode} className={mode === "Night" ? "dark" : "light"}>
           <Card className="bg-background text-foreground">
             <CardHeader>
               <CardTitle>{mode}</CardTitle>
