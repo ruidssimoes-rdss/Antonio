@@ -1,3 +1,4 @@
+26 Nov 2026. Tweaks 6 to 8: focus E (keyboard outline on buttons, marks and tabs; fields darken with a soft halo), mark C (checkbox and radio edge #cccccb, Night #40403f), Switch B (6px track, 4px thumb, visible off track).
 26 Nov 2026. Tweak 5: every icon from iconmcp, vendored in src/components/icons.tsx; lucide-react removed.
 26 Nov 2026. Tweaks 2 to 4: controls 28px (every control one step down), Rui's corners (controls 6px, cards 12px), Inter.
 26 Nov 2026. Tweak 1: greys from Rui's warm antonio scale (surfaces, text, borders, sidebar, charts), two darker steps added for Night. Ring, red and corners stay stock.
