@@ -1,4 +1,4 @@
-import { CheckIcon, PlusIcon, UserIcon } from "lucide-react"
+import { CheckIcon, PlusIcon, UserIcon } from "@/components/icons"
 
 import {
   Avatar,

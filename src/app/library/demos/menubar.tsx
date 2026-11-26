@@ -1,4 +1,4 @@
-import { CopyIcon, FileIcon, TrashIcon } from "lucide-react"
+import { CopyIcon, FileIcon, TrashIcon } from "@/components/icons"
 
 import {
   Menubar,

@@ -1,4 +1,4 @@
-import { ArrowUpIcon, CopyIcon, InfoIcon, SearchIcon } from "lucide-react"
+import { ArrowUpIcon, CopyIcon, InfoIcon, SearchIcon } from "@/components/icons"
 
 import {
   InputGroup,

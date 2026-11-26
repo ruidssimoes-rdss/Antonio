@@ -1,4 +1,4 @@
-import { CopyIcon, RefreshCcwIcon } from "lucide-react"
+import { CopyIcon, RefreshCcwIcon } from "@/components/icons"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"

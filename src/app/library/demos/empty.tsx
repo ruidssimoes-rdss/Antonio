@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, PaletteIcon, PlusIcon } from "lucide-react"
+import { ArrowUpRightIcon, PaletteIcon, PlusIcon } from "@/components/icons"
 
 import { Button } from "@/components/ui/button"
 import {

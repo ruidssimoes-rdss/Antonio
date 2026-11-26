@@ -7,7 +7,7 @@ import {
   FileWarningIcon,
   RefreshCwIcon,
   XIcon,
-} from "lucide-react"
+} from "@/components/icons"
 
 import {
   Attachment,

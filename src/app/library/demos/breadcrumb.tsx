@@ -1,4 +1,4 @@
-import { SlashIcon } from "lucide-react"
+import { SlashIcon } from "@/components/icons"
 
 import {
   Breadcrumb,

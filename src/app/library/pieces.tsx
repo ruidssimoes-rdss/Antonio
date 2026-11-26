@@ -108,7 +108,7 @@ const pieces: Piece[] = [
     name: "Alert",
     description: "A boxed message on the page, with an optional icon, title and action.",
     Demo: AlertDemo,
-    code: `import { InfoIcon } from "lucide-react"
+    code: `import { InfoIcon } from "@/components/icons"
 
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -193,7 +193,7 @@ import { Button } from "@/components/ui/button"
     name: "Attachment",
     description: "A file tile with an icon, name, details and actions, in five upload states.",
     Demo: AttachmentDemo,
-    code: `import { FileTextIcon, XIcon } from "lucide-react"
+    code: `import { FileTextIcon, XIcon } from "@/components/icons"
 
 import {
   Attachment,
@@ -351,7 +351,7 @@ import { Button } from "@/components/ui/button"
     name: "Button Group",
     description: "Buttons joined into one control, side by side or stacked.",
     Demo: ButtonGroupDemo,
-    code: `import { ChevronDownIcon } from "lucide-react"
+    code: `import { ChevronDownIcon } from "@/components/icons"
 
 import { Button } from "@/components/ui/button"
 import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group"
@@ -547,7 +547,7 @@ import { Label } from "@/components/ui/label"
     name: "Collapsible",
     description: "A section people can open and close to show or hide extra content.",
     Demo: CollapsibleDemo,
-    code: `import { ChevronsUpDownIcon } from "lucide-react"
+    code: `import { ChevronsUpDownIcon } from "@/components/icons"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -731,7 +731,7 @@ import {
     name: "Empty",
     description: "The message shown where content would be, when there is none yet or nothing matches.",
     Demo: EmptyDemo,
-    code: `import { PaletteIcon } from "lucide-react"
+    code: `import { PaletteIcon } from "@/components/icons"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -835,7 +835,7 @@ import { Input } from "@/components/ui/input"
     name: "Input Group",
     description: "An input or textarea with icons, text, buttons or shortcuts attached inside the same frame.",
     Demo: InputGroupDemo,
-    code: `import { CopyIcon, SearchIcon } from "lucide-react"
+    code: `import { CopyIcon, SearchIcon } from "@/components/icons"
 
 import {
   InputGroup,
@@ -897,7 +897,7 @@ import {
     name: "Item",
     description: "A row with optional media, a title, a description and actions.",
     Demo: ItemDemo,
-    code: `import { PaletteIcon } from "lucide-react"
+    code: `import { PaletteIcon } from "@/components/icons"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -971,7 +971,7 @@ import { Label } from "@/components/ui/label"
     name: "Marker",
     description: "A quiet inline note for events and status, like who joined, what is loading or where a day starts.",
     Demo: MarkerDemo,
-    code: `import { CheckIcon } from "lucide-react"
+    code: `import { CheckIcon } from "@/components/icons"
 
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
 
@@ -1673,7 +1673,7 @@ import { Toaster, toast } from "@/components/ui/toast"
     name: "Toggle",
     description: "A button that stays pressed or unpressed, for turning one option on or off.",
     Demo: ToggleDemo,
-    code: `import { BoldIcon } from "lucide-react"
+    code: `import { BoldIcon } from "@/components/icons"
 
 import { Toggle } from "@/components/ui/toggle"
 
@@ -1711,7 +1711,7 @@ import { Toggle } from "@/components/ui/toggle"
     name: "Tooltip",
     description: "A small label that appears on hover or focus to explain a control.",
     Demo: TooltipDemo,
-    code: `import { InfoIcon } from "lucide-react"
+    code: `import { InfoIcon } from "@/components/icons"
 
 import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
@@ -1733,7 +1733,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
     name: "Trace",
     description: "A list of steps an agent or process took, each with a status and optional detail.",
     Demo: TraceDemo,
-    code: `import { TerminalIcon } from "lucide-react"
+    code: `import { TerminalIcon } from "@/components/icons"
 
 import {
   Trace,

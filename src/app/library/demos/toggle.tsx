@@ -1,4 +1,4 @@
-import { BoldIcon, BookmarkIcon, ItalicIcon, UnderlineIcon } from "lucide-react"
+import { BoldIcon, BookmarkIcon, ItalicIcon, UnderlineIcon } from "@/components/icons"
 
 import { Toggle } from "@/components/ui/toggle"
 

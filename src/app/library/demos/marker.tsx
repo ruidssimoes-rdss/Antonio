@@ -1,4 +1,4 @@
-import { CheckIcon, CircleUserIcon, FileTextIcon, GitBranchIcon, SearchIcon } from "lucide-react"
+import { CheckIcon, CircleUserIcon, FileTextIcon, GitBranchIcon, SearchIcon } from "@/components/icons"
 
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
 import { Spinner } from "@/components/ui/spinner"

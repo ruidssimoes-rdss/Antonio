@@ -1,4 +1,4 @@
-import { BoxIcon, ChevronRightIcon, PaletteIcon, TagIcon } from "lucide-react"
+import { BoxIcon, ChevronRightIcon, PaletteIcon, TagIcon } from "@/components/icons"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"

@@ -1,4 +1,4 @@
-import { CircleAlertIcon, InfoIcon } from "lucide-react"
+import { CircleAlertIcon, InfoIcon } from "@/components/icons"
 
 import {
   Alert,

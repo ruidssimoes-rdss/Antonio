@@ -1,7 +1,7 @@
 "use client"
 
 import type { ComponentProps } from "react"
-import { CircleCheckIcon, CircleDashedIcon, CircleDotIcon } from "lucide-react"
+import { CircleCheckIcon, CircleDashedIcon, CircleDotIcon } from "@/components/icons"
 
 import {
   NavigationMenu,

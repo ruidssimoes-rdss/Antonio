@@ -1,4 +1,4 @@
-import { CopyIcon, PencilIcon, TrashIcon } from "lucide-react"
+import { CopyIcon, PencilIcon, TrashIcon } from "@/components/icons"
 
 import {
   Card,
