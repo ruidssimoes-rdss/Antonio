@@ -1,3 +1,4 @@
+26 Nov 2026. Landing wheel rolls on its own every 2.4s (pauses on the left column, on focus and with the palette open) and scrolls one word per 60px over the whole left column. Sentence and list 32px from 1024 up; actions at the column's left edge, 32px below the list.
 26 Nov 2026. Landing tiles are generated: 30 small canvas programs after Rui's artwork, still at rest, alive on hover (neighbours at a third of the speed), ink from the theme. Tiles are square, 5 by 6, top right. Reference PNGs moved to docs/landing/reference.
 26 Nov 2026. Landing at /: rolling list, 30 tiles from Rui's artwork with hover lift, Search and Cmd+K palette. Top bar hidden on the landing only.
 26 Nov 2026. Tweaks 9 and 10: label inside fields (InputGroup with a Label in a block-start addon, 10px padding, 12px label; CSS in globals.css), Card title pill (28px grey title, action on its end, description and body lined up with the title text, 6px between footer buttons).

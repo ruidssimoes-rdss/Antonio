@@ -25,6 +25,11 @@ const fade = [
   "text-muted-foreground opacity-0",
 ]
 
+const autoplayEvery = 2400
+const resumeAfter = 1200
+const wheelStep = 60
+const wheelQuiet = 200
+
 function wrap(n: number) {
   return ((n % words.length) + words.length) % words.length
 }
@@ -32,28 +37,96 @@ function wrap(n: number) {
 // "A system built for cohesion with" and a wrapping list of words. The row
 // pitch comes from --pitch, set by the parent. The list position is an
 // unbounded counter so every row keeps its key while it slides.
+// The list steps on its own every 2.4s, and pauses while the pointer is over
+// the left column (the nearest [data-landing-column]), while the list has
+// focus, and while a dialog (the command palette) is open.
 function RollingList() {
   const id = React.useId()
   const [position, setPosition] = React.useState(0)
   const ref = React.useRef<HTMLDivElement>(null)
 
   React.useEffect(() => {
-    const node = ref.current
-    if (!node) return
-    let lastEvent = 0
+    const list = ref.current
+    if (!list) return
+    const column = list.closest<HTMLElement>("[data-landing-column]") ?? list
+    const wide = window.matchMedia("(min-width: 1024px)")
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
 
-    // One step per gesture: a step fires only after 150ms with no wheel event.
+    // Scroll: one word per 60px of accumulated delta. The remainder resets
+    // after 200ms without a wheel event. From lg the whole column listens;
+    // below lg only the list does, so the page can still scroll.
+    let delta = 0
+    let quiet = 0
     function onWheel(event: WheelEvent) {
+      if (!wide.matches && !list?.contains(event.target as Node)) return
       event.preventDefault()
-      const now = performance.now()
-      const quiet = now - lastEvent >= 150
-      lastEvent = now
-      if (!quiet || event.deltaY === 0) return
-      setPosition((p) => p + Math.sign(event.deltaY))
+      const lines = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1
+      delta += event.deltaY * lines
+      const steps = Math.trunc(delta / wheelStep)
+      if (steps) {
+        delta -= steps * wheelStep
+        setPosition((p) => p + steps)
+      }
+      window.clearTimeout(quiet)
+      quiet = window.setTimeout(() => (delta = 0), wheelQuiet)
     }
 
-    node.addEventListener("wheel", onWheel, { passive: false })
-    return () => node.removeEventListener("wheel", onWheel)
+    // Autoplay. timer is 0 whenever nothing is scheduled.
+    let hovering = false
+    let timer = 0
+    const paused = () =>
+      hovering || document.activeElement === list || document.querySelector('[data-slot="dialog-content"]') !== null
+
+    function stop() {
+      window.clearTimeout(timer)
+      timer = 0
+    }
+    function schedule(delay: number) {
+      stop()
+      if (reduce.matches) return
+      timer = window.setTimeout(() => {
+        timer = 0
+        if (paused()) return
+        setPosition((p) => p + 1)
+        schedule(autoplayEvery)
+      }, delay)
+    }
+
+    function onEnter() {
+      hovering = true
+      stop()
+    }
+    function onLeave() {
+      hovering = false
+      schedule(resumeAfter)
+    }
+    function onBlur() {
+      if (!hovering) schedule(autoplayEvery)
+    }
+
+    // The palette can open and close without the pointer moving (Cmd+K), so
+    // a slow check restarts autoplay once nothing holds it.
+    const watch = window.setInterval(() => {
+      if (!timer && !paused()) schedule(autoplayEvery)
+    }, 600)
+
+    column.addEventListener("wheel", onWheel, { passive: false })
+    column.addEventListener("pointerenter", onEnter)
+    column.addEventListener("pointerleave", onLeave)
+    list.addEventListener("focus", stop)
+    list.addEventListener("blur", onBlur)
+    schedule(autoplayEvery)
+
+    return () => {
+      stop()
+      window.clearTimeout(quiet)
+      window.clearInterval(watch)
+      column.removeEventListener("wheel", onWheel)
+      column.removeEventListener("pointerenter", onEnter)
+      column.removeEventListener("pointerleave", onLeave)
+      list.removeEventListener("focus", stop)
+      list.removeEventListener("blur", onBlur)
+    }
   }, [])
 
   function onKeyDown(event: React.KeyboardEvent) {
@@ -92,7 +165,7 @@ function RollingList() {
   }
 
   return (
-    <div className="flex flex-col text-2xl leading-7 tracking-[-0.02em] sm:flex-row sm:gap-x-[0.25em] xl:text-[32px] xl:leading-9">
+    <div className="flex flex-col text-2xl leading-7 tracking-[-0.02em] sm:flex-row sm:gap-x-[0.25em] lg:text-[32px] lg:leading-9">
       <p className="text-foreground">A system built for cohesion with</p>
       <div
         ref={ref}
