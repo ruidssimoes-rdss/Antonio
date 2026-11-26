@@ -3,7 +3,7 @@
 - Every shadcn piece is installed. New pieces outside shadcn only when a screen needs them.
 - Filling a gap: stock shadcn first, then Rui's tweaks once they are back, then the closest existing piece. Ask Rui only for product calls (what goes where, copy) and looks with no precedent.
 - Since 26 Nov evening: pure stock shadcn (all 63 pieces, stock theme, Geist, lucide icons). Rui's look comes back later as deliberate tweaks; the old look is saved at git tag antonio-look-26nov.
-- Tweaks done: 1 greys (warm antonio scale, 26 Nov, scale noted in globals.css). Still to bring back when Rui says: 28 control height, his corners, Inter, iconmcp icons, focus E, mark C, Switch B, label inside fields, Card title pill.
+- Tweaks done (26 Nov): 1 greys (warm antonio scale, noted in globals.css), 2 controls 28px (component sizes stepped down one notch), 3 corners (controls 6px, cards 12px, in theme), 4 Inter. Still to bring back when Rui says: iconmcp icons, focus E, mark C, Switch B, label inside fields, Card title pill.
 - Weights 400 and 500 only. No pure black. Light and dark, always.
 - No em or en dashes in copy, comments or docs.
 - Every change gets one dated line at the top of CHANGELOG.md.
