@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function Library() {
   return (
-    <>
+    <main className="mx-auto w-full max-w-[calc(1000px+3rem)] px-6 pb-24">
       <header className="flex flex-col gap-1.5 py-10">
         <h1 className="text-2xl font-medium tracking-tight">Library</h1>
         <p className="text-muted-foreground">
@@ -26,6 +26,6 @@ export default function Library() {
           </Link>
         ))}
       </div>
-    </>
+    </main>
   )
 }

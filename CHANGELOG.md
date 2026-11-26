@@ -1,3 +1,4 @@
+27 Nov 2026. Piece pages after Rui's frame: three columns (sidebar 240, main 1000, empty 240 from 1600px), one screen high, name / description row, toolbar (preview or code, phone, tablet or desktop width, copy, open, previous and next with Option+arrows), stage, when to use it in one line. Bare demo at /library/<slug>/preview. Top bar has no border and lines up with the main column; Foundations and the Library overview are 1000px wide, the overview without the sidebar.
 27 Nov 2026. Every piece has its own iconmcp icon (68 new icons vendored, including the piece page toolbar's).
 26 Nov 2026. Report for landing-04 in docs/briefs/REPORT-landing-04.md.
 26 Nov 2026. Nine new landing tiles replace 02, 03, 09, 11, 12, 17, 19, 27 and 29: interference rings, halftone field, Hilbert curve, harmonograph, circuit board, ripple dunes, radial burst, stacked arcs, Delaunay mesh. Contact sheet of all 30 in docs/landing/shots/all-30-04.png.
