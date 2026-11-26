@@ -4,7 +4,6 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 
 import { EyeIcon } from "@/components/icons"
-import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
@@ -17,7 +16,7 @@ import {
 } from "@/components/ui/table"
 
 export const metadata: Metadata = {
-  title: "António: foundations",
+  title: "Foundations",
   description: "Colour, type, sizes and button states in António.",
 }
 
@@ -236,9 +235,8 @@ export default function Foundations() {
 
   return (
     <main className="mx-auto w-full max-w-[calc(1240px+3rem)] px-6 pb-24">
-      <header className="flex items-center justify-between py-10">
+      <header className="py-10">
         <h1 className="text-2xl font-medium tracking-tight">Foundations</h1>
-        <ThemeToggle />
       </header>
 
       <Section
