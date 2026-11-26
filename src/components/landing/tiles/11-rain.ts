@@ -1,16 +1,26 @@
 import { random, range, type Program } from "./lib"
 
-// Thin steep diagonal strokes, ink on ground, close and crossing now and
-// then. Alive: they drift sideways at their own pace and slowly lean.
+// Dense steep rain, ink on ground: close parallel diagonal strokes that
+// lean a little differently, so neighbours meet and part, and some stop
+// short inside the tile. Alive: they drift sideways at their own pace and
+// slowly lean.
 export default function rain(seed: number): Program {
   const r = random(seed)
-  type Stroke = { x: number; lean: number; v: number; phase: number }
-  const strokes: Stroke[] = Array.from({ length: 46 }, (_, k) => ({
-    x: -0.5 + (k / 46) * 1.75 + range(r, -0.012, 0.012),
-    lean: range(r, 0.3, 0.42),
-    v: range(r, 0.008, 0.02),
-    phase: r() * Math.PI * 2,
-  }))
+  const count = 64
+  const span = 1.8
+  type Stroke = { x: number; lean: number; v: number; phase: number; top: number; bottom: number }
+  const strokes: Stroke[] = Array.from({ length: count }, (_, k) => {
+    const short = r() < 0.2
+    return {
+      x: -0.55 + (k / count) * span + range(r, -0.01, 0.01),
+      lean: range(r, 0.34, 0.5),
+      v: range(r, 0.008, 0.02),
+      phase: r() * Math.PI * 2,
+      // Where the stroke runs, 0 at the bottom edge to 1 at the top.
+      top: short ? range(r, 0.45, 1.02) : 1.02,
+      bottom: short ? range(r, -0.02, 0.4) : -0.02,
+    }
+  })
   let t = 0
 
   return {
@@ -18,17 +28,18 @@ export default function rain(seed: number): Program {
       t += dt
       for (const s of strokes) {
         s.x += s.v * dt
-        if (s.x > 1.25) s.x -= 1.75
+        if (s.x > 1.25) s.x -= span
       }
     },
     draw(ctx) {
-      ctx.lineWidth = 0.008
+      ctx.lineWidth = 0.0095
+      ctx.lineCap = "round"
       ctx.beginPath()
       for (const s of strokes) {
         const lean = s.lean + Math.sin(t * 0.3 + s.phase) * 0.03
-        // Bottom at (x, 1.02), rising to the right.
-        ctx.moveTo(s.x, 1.02)
-        ctx.lineTo(s.x + lean * 1.04, -0.02)
+        // The line leaves (x, 1) and rises to the right by lean.
+        ctx.moveTo(s.x + lean * s.bottom, 1 - s.bottom)
+        ctx.lineTo(s.x + lean * s.top, 1 - s.top)
       }
       ctx.stroke()
     },

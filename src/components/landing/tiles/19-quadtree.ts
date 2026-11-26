@@ -10,8 +10,10 @@ export default function quadtree(seed: number): Program {
   const clock = new Clock(0.09)
   const minSize = 1 / 64
 
+  // Big squares are mostly light; the finest specks are mostly ink.
   function node(x: number, y: number, s: number): Node {
-    return { x, y, s, on: r() < 0.62, kids: null, born: time }
+    const p = s >= 0.25 ? 0.55 : s >= 0.125 ? 0.6 : s >= 1 / 16 ? 0.5 : 0.36
+    return { x, y, s, on: r() < p, kids: null, born: time }
   }
 
   function split(nd: Node) {
@@ -21,7 +23,9 @@ export default function quadtree(seed: number): Program {
 
   function grow(nd: Node, depth: number) {
     if (nd.s <= minSize) return
-    const p = depth < 2 ? 1 : depth === 2 ? 0.5 : 0.62
+    // Always down to a 4 by 4 grid; half of those divide, and once a
+    // square divides small, it tends to keep going into fine specks.
+    const p = depth < 2 ? 1 : depth === 2 ? 0.55 : depth === 3 ? 0.45 : 0.72
     if (r() < p) {
       split(nd)
       for (const k of nd.kids ?? []) grow(k, depth + 1)
@@ -38,6 +42,9 @@ export default function quadtree(seed: number): Program {
     return out
   }
 
+  // Keeps the count of squares near where it started.
+  const limit = leaves(root, []).length + 40
+
   // Parents whose children are all leaves, below the fixed 4 by 4 level.
   function folds(nd: Node, out: Node[]) {
     if (!nd.kids) return out
@@ -51,7 +58,7 @@ export default function quadtree(seed: number): Program {
       time += dt
       for (let t = clock.ticks(dt); t > 0; t--) {
         const all = leaves(root, [])
-        if (all.length < 220 && r() < 0.6) {
+        if (all.length < limit && r() < 0.6) {
           const options = all.filter((l) => l.s > minSize && l.on)
           if (options.length) {
             const l = options[int(r, options.length)]
@@ -76,7 +83,7 @@ export default function quadtree(seed: number): Program {
         if (!l.on) continue
         const grow = Math.min(1, (time - l.born) / 0.5)
         const e = grow * grow * (3 - 2 * grow)
-        const gap = Math.max(0.0045, l.s * 0.035)
+        const gap = Math.max(0.0028, l.s * 0.04)
         const size = (l.s - gap * 2) * e
         if (size <= 0) continue
         ctx.rect(l.x + (l.s - size) / 2, l.y + (l.s - size) / 2, size, size)

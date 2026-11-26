@@ -1,87 +1,91 @@
-import { inkGround, random, range, type Program } from "./lib"
+import { inkGround, noise, random, range, type Program } from "./lib"
 
-// Steep diagonal hatching, light on ink, with gaps, and short crossing
-// strokes laid over it. Alive: the crossings grow, hold and fade back.
+// Regular diagonal hatching, light on ink: steep parallel lines with a few
+// breaks, crossed in patches by a second, nearly flat set of lines on a
+// regular pitch, with small star crossings here and there. Alive: the
+// patches of crossing lines and the stars spread, shrink and move.
 export default function hatching(seed: number): Program {
   const r = random(seed)
+  const n = noise(seed + 9)
   // Main direction: up and to the right, steep.
   const dx = Math.cos(-Math.PI / 3)
   const dy = Math.sin(-Math.PI / 3)
-  // Crossing direction: nearly flat, rising a little.
-  const cx = Math.cos(-0.22)
-  const cy = Math.sin(-0.22)
+  const pitch = 0.075
+  // Crossing direction: nearly flat, rising a little to the right.
+  const cy = Math.tan(-0.16)
+  const rowPitch = 0.062
+  // Star strokes cross the main lines the other way.
+  const sx = Math.cos(1.2)
+  const sy = Math.sin(1.2)
 
   type Line = { o: number; gaps: [number, number][] }
   const lines: Line[] = []
-  for (let o = -0.9; o < 1.1; o += 0.08) {
+  for (let o = -0.95; o < 1.05; o += pitch) {
     const gaps: [number, number][] = []
-    const count = r() < 0.5 ? 1 : 2
-    for (let k = 0; k < count; k++) {
-      const at = range(r, 0, 1.6)
-      gaps.push([at, at + range(r, 0.04, 0.2)])
+    if (r() < 0.45) {
+      const at = range(r, 0, 1.4)
+      gaps.push([at, at + range(r, 0.03, 0.12)])
     }
-    lines.push({ o, gaps: gaps.sort((a, b) => a[0] - b[0]) })
+    lines.push({ o, gaps })
   }
 
-  type Cross = { x: number; y: number; len: number; age: number; life: number; steep: boolean }
-  const crosses: Cross[] = []
-  function spawn(c: Cross) {
-    c.x = range(r, -0.05, 1.05)
-    c.y = range(r, -0.05, 1.05)
-    c.steep = r() < 0.25
-    c.len = c.steep ? range(r, 0.06, 0.12) : range(r, 0.14, 0.42)
-    c.life = range(r, 5, 9)
-  }
-  for (let k = 0; k < 52; k++) {
-    const c = { x: 0, y: 0, len: 0, age: 0, life: 0, steep: false }
-    spawn(c)
-    c.age = r() * c.life
-    crosses.push(c)
-  }
+  // Crossing rows are cut into cells one main pitch long; a cell is drawn
+  // where the slow field is high, so cells join into patches.
+  const cell = pitch
+  let z = r() * 50
 
   return {
     step(dt) {
-      for (const c of crosses) {
-        c.age += dt
-        if (c.age > c.life) {
-          spawn(c)
-          c.age = 0
-        }
-      }
+      z += dt * 0.12
     },
     draw(ctx) {
       inkGround(ctx)
-      ctx.lineWidth = 0.015
       ctx.lineCap = "butt"
+      ctx.lineWidth = 0.017
       ctx.beginPath()
       // Each main line starts below the tile at (o, 1.05) and runs 1.6 long.
       for (const l of lines) {
-        const sx = l.o
-        const sy = 1.05
         let from = 0
         for (const [a, b] of [...l.gaps, [1.6, 1.6] as [number, number]]) {
           if (a > from) {
-            ctx.moveTo(sx + dx * from, sy + dy * from)
-            ctx.lineTo(sx + dx * a, sy + dy * a)
+            ctx.moveTo(l.o + dx * from, 1.05 + dy * from)
+            ctx.lineTo(l.o + dx * a, 1.05 + dy * a)
           }
           from = b
         }
       }
       ctx.stroke()
 
-      ctx.lineWidth = 0.011
-      ctx.lineCap = "round"
+      ctx.lineWidth = 0.012
       ctx.beginPath()
-      for (const c of crosses) {
-        const p = c.age / c.life
-        const grow = Math.min(1, p / 0.3, (1 - p) / 0.3)
-        const e = grow * grow * (3 - 2 * grow)
-        const h = (c.len / 2) * e
-        if (h < 0.002) continue
-        const ux = c.steep ? Math.cos(-2.1) : cx
-        const uy = c.steep ? Math.sin(-2.1) : cy
-        ctx.moveTo(c.x - ux * h, c.y - uy * h)
-        ctx.lineTo(c.x + ux * h, c.y + uy * h)
+      const stars: [number, number][] = []
+      for (let k = -2; k * rowPitch < 1.3; k++) {
+        // Row k passes through (0, y0) and rises cy per unit of x.
+        const y0 = k * rowPitch
+        let run = -1
+        for (let m = -2; m * cell < 1.25; m++) {
+          const px = m * cell + cell / 2
+          const py = y0 + cy * px
+          const on = n(px * 5, py * 5, z) > 0.5
+          if (on && run < 0) run = m
+          if ((!on || (m + 1) * cell >= 1.25) && run >= 0) {
+            const end = on ? m + 1 : m
+            ctx.moveTo(run * cell, y0 + cy * run * cell)
+            ctx.lineTo(end * cell, y0 + cy * end * cell)
+            run = -1
+          }
+          if (on && n(px * 9, py * 9, z * 1.6 + 30) > 0.68) stars.push([px, py])
+        }
+      }
+      ctx.stroke()
+
+      // Stars: a short stroke the other way through a crossing.
+      ctx.lineWidth = 0.011
+      ctx.beginPath()
+      for (const [px, py] of stars) {
+        const h = 0.04
+        ctx.moveTo(px - sx * h, py - sy * h)
+        ctx.lineTo(px + sx * h, py + sy * h)
       }
       ctx.stroke()
     },
