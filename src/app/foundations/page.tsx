@@ -217,7 +217,7 @@ export default function Foundations() {
   const theme = readTheme()
 
   return (
-    <main className="mx-auto w-full max-w-[calc(1240px+3rem)] px-6 pb-24">
+    <main className="mx-auto w-full max-w-[calc(1000px+3rem)] px-6 pb-24">
       <header className="py-10">
         <h1 className="text-2xl font-medium tracking-tight">Foundations</h1>
       </header>
