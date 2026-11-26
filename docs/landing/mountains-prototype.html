@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Line mountains</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, editorial, one object on the page, like António itself.
+   IDEA: a pen plotter print: a mountain range drawn only with vertical lines.
+   PICTURE: one tall panel, generated each visit, light moving over the rock, mist in the valley.
+   COLOUR and TYPE: António's warm greys (#f5f5f4 ground, #353535 ink; Night #191918 and #f8f8f7), Inter 400 and 500.
+   LAYOUT: the panel centred, two small controls and one line of notes under it. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f5f5f4,#191918);--panel:light-dark(#efefee,#1f1f1e);--ink:light-dark(#353535,#f8f8f7);
+  --muted:light-dark(#696968,#9b9c9b);--edge:light-dark(#eaeae9,#353535)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.night{color-scheme:dark}:root.day{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:13px/16px Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px}
+.panel{position:relative;height:min(84vh,900px);aspect-ratio:760/900;max-width:100%;border-radius:12px;overflow:hidden;background:var(--panel);border:1px solid var(--edge)}
+.panel canvas{position:absolute;inset:0;width:100%;height:100%;display:block;color:light-dark(#353535,#8e8e8d)}
+.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
+button{font:500 13px/16px Inter,system-ui,sans-serif;height:28px;padding:0 12px;border-radius:6px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel)}
+button:focus-visible{outline:1.5px solid var(--ink);outline-offset:1px}
+.note{color:var(--muted);text-align:center;max-width:60ch}
+</style>
+</head>
+<body>
+<main>
+  <div class="panel" id="panel"><canvas id="cv" aria-label="A generated mountain range drawn with vertical lines" role="img"></canvas></div>
+  <div class="bar">
+    <button type="button" data-seed="31224">31224</button>
+    <button type="button" data-seed="21779">21779</button>
+    <button id="back" type="button">Previous</button>
+    <button id="again" type="button">New range</button>
+    <span class="note" id="num"></span>
+    <button id="mode" type="button">Night</button>
+  </div>
+  <p class="note">Generated in the browser, a new range each time. Each range has a number: tell Claude the number of one you like and it can be kept. The light drifts across the rock and mist moves through the valley; move the pointer over the panel to steer the light.</p>
+</main>
+<script>
+{
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),panel=document.getElementById('panel');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P=3.2,R=2; // column pitch and row step, CSS px
+const fromHash=/^#r-(\d+)$/.exec(location.hash);
+let W=0,H=0,cols=0,rows=0,seed=fromHash?+fromHash[1]:31224;
+const seen=[];
+let perm=new Float32Array(1024);
+let layer,nx,ny,nz,base,snow,vpos;
+
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash(i,j){let h=Math.imul(i,374761393)^Math.imul(j,668265263);h=Math.imul(h^h>>>13,1274126177);return perm[(h^h>>>16)&1023]}
+const fade=t=>t*t*(3-2*t);
+function n2(x,y){const xi=Math.floor(x),yi=Math.floor(y),u=fade(x-xi),v=fade(y-yi);
+  const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);
+  return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function fbm(x,y,o){let s=0,a=.5,f=1,n=0;for(let i=0;i<o;i++){s+=a*n2(x*f,y*f);n+=a;a*=.5;f*=2.03}return s/n}
+function ridged(x,y,o){let s=0,a=.5,f=1,n=0;for(let i=0;i<o;i++){const v=1-Math.abs(2*n2(x*f,y*f)-1);s+=a*v*v;n+=a;a*=.5;f*=2.1}return s/n}
+
+// Back to front: far range, the massif, foothills, the near slope.
+let L=[];
+function build(){
+  const r=rng(seed);for(let i=0;i<1024;i++)perm[i]=r();
+  const peak=.3+r()*.4, lean=r()<.5?-1:1;
+  // First version's look, the one Rui picked: fine, textured rock everywhere.
+  L=[{base:.47,amp:.17,f:2.4,o:5,tone:.30,relief:28,zf:5,zo:4,env:u=>.7+.3*n2(u*3,9)},
+     {base:.66,amp:.46,f:1.5,o:6,tone:.62,relief:70,zf:5,zo:4,env:u=>.25+.75*Math.exp(-(((u-peak)/.30)**2))},
+     {base:.80,amp:.11,f:2.8,o:4,tone:.74,relief:34,zf:5,zo:4,env:()=>1},
+     {base:.93,amp:.10,f:.9,o:3,tone:.92,relief:18,zf:5,zo:4,env:u=>.6+.4*(lean>0?u:1-u)}];
+  cols=Math.ceil(W/P);rows=Math.ceil(H/R);const n=cols*rows;
+  layer=new Int8Array(n);nx=new Float32Array(n);ny=new Float32Array(n);nz=new Float32Array(n);
+  base=new Float32Array(n);snow=new Uint8Array(n);vpos=new Float32Array(rows);
+  for(let rr=0;rr<rows;rr++)vpos[rr]=rr*R/H;
+  const top=L.map(()=>new Float32Array(cols));
+  for(let c=0;c<cols;c++){const u=c*P/W;
+    L.forEach((l,i)=>{top[i][c]=l.base-l.amp*ridged(u*l.f+i*11.7,i*3.3,l.o)*l.env(u)})}
+  const e=.004;
+  for(let c=0;c<cols;c++){const u=c*P/W,snowLine=.05+.13*fbm(u*7,3.3,3),haze=.015+.04*fbm(u*9,1.1,3);
+    for(let rr=0;rr<rows;rr++){const v=vpos[rr],k=c*rows+rr;let li=-1;
+      for(let i=L.length-1;i>=0;i--)if(v>=top[i][c]){li=i;break}
+      layer[k]=li;
+      if(li<0){base[k]=.10+.05*v;continue}
+      const l=L[li],z=(a,b)=>fbm(a*l.zf+li*7.3,b*l.zf+li*3.1,l.zo);
+      const dx=(z(u+e,v)-z(u-e,v))*l.relief,dy=(z(u,v+e)-z(u,v-e))*l.relief,m=Math.hypot(dx,dy,1);
+      nx[k]=-dx/m;ny[k]=-dy/m;nz[k]=1/m;base[k]=l.tone;
+      const d=v-top[li][c];
+      if((li===1&&d<snowLine&&nz[k]>.55)||(li===0&&d<haze))snow[k]=1;
+    }}
+}
+
+const Q=[0,.14,.3,.48,.66,.84];
+let lightT=0,lightGoal=null,last=0;
+function draw(t){
+  const ink=getComputedStyle(cv).color||'#353535';
+  // Night: same drawing, lines a third thinner and in a soft grey, so it stays calm.
+  const thin=document.documentElement.classList.contains('night')||(!document.documentElement.classList.contains('day')&&matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light')||document.documentElement.dataset.theme==='dark'?.62:1;
+  ctx.clearRect(0,0,W,H);ctx.fillStyle=ink;
+  const swing=lightGoal===null?.75*Math.sin(t/11000):lightGoal;
+  lightT+=(swing-lightT)*.04;
+  let lx=Math.sin(lightT)*.85,ly=-.35,lz=.55;const lm=Math.hypot(lx,ly,lz);lx/=lm;ly/=lm;lz/=lm;
+  for(let c=0;c<cols;c++){
+    const u=c*P/W,x=c*P,mist=fbm(u*2.4+t*.000035,5.5,3),mk=Math.max(0,Math.min(1,(mist-.42)/.3));
+    let runW=-1,runY=0;
+    for(let rr=0;rr<rows;rr++){const k=c*rows+rr,v=vpos[rr],li=layer[k];let tone;
+      if(li<0)tone=base[k];
+      else if(snow[k])tone=0;
+      else{const lam=Math.max(0,nx[k]*lx+ny[k]*ly+nz[k]*lz);tone=Math.min(1,base[k]*(1.3-.95*lam));
+        if(li<3){const fog=Math.exp(-(((v-.76)/.055)**2))*mk;tone=tone*(1-.8*fog)+.06*fog}}
+      const w=Q[Math.min(5,Math.round(tone*5.6))]*P*thin;
+      if(w!==runW){if(runW>0)ctx.fillRect(x,runY,runW,rr*R-runY);runW=w;runY=rr*R}
+    }
+    if(runW>0)ctx.fillRect(x,runY,runW,H-runY);
+  }
+}
+
+function size(){
+  const b=panel.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);
+  W=Math.round(b.width);H=Math.round(b.height);cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  build();draw(performance.now());
+}
+function loop(t){if(!document.hidden&&t-last>33){draw(t);last=t}requestAnimationFrame(loop)}
+
+panel.addEventListener('pointermove',e=>{const b=panel.getBoundingClientRect();lightGoal=((e.clientX-b.left)/b.width-.5)*1.8});
+panel.addEventListener('pointerleave',()=>{lightGoal=null});
+const num=document.getElementById('num');
+function show(){num.textContent='Range '+seed;try{history.replaceState(null,'','#r-'+seed)}catch(e){}build();draw(performance.now())}
+document.getElementById('again').addEventListener('click',()=>{seen.push(seed);seed=((seed*16807+11)%2147483647)%100000;show()});
+for(const b of document.querySelectorAll('[data-seed]'))b.addEventListener('click',()=>{seen.push(seed);seed=+b.dataset.seed;show()});
+document.getElementById('back').addEventListener('click',()=>{if(seen.length){seed=seen.pop();show()}});
+num.textContent='Range '+seed;try{history.replaceState(null,'','#r-'+seed)}catch(e){}
+const modeBtn=document.getElementById('mode');
+modeBtn.addEventListener('click',()=>{const root=document.documentElement,night=!root.classList.contains('night');
+  root.classList.toggle('night',night);root.classList.toggle('day',!night);modeBtn.textContent=night?'Day':'Night';draw(performance.now())});
+
+new ResizeObserver(size).observe(panel);
+if(!reduce)requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
