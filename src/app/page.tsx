@@ -39,6 +39,7 @@ import { Label } from "@/components/ui/label"
 import {
   Select,
   SelectContent,
+  SelectFieldTrigger,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -191,20 +192,18 @@ export default function Home() {
 
       <Section number={3} title="Select">
         <Row label="In a Field">
-          <Field label="Mode" htmlFor="select-field" className="w-80">
-            <Select defaultValue="Day">
-              <SelectTrigger id="select-field">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {modes.map((mode) => (
-                  <SelectItem key={mode} value={mode}>
-                    {mode}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Field>
+          <Select defaultValue="Day">
+            <SelectFieldTrigger id="select-field" label="Mode" className="w-80">
+              <SelectValue />
+            </SelectFieldTrigger>
+            <SelectContent>
+              {modes.map((mode) => (
+                <SelectItem key={mode} value={mode}>
+                  {mode}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </Row>
         <Row label="Plain">
           <Select defaultValue="Day">

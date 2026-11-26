@@ -11,6 +11,7 @@
   --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
+  --color-control-edge: var(--control-edge);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
   --color-destructive-soft: var(--destructive-soft);
@@ -72,6 +73,7 @@
   --destructive-soft: #fde6e6;
   --border: #ebebeb;
   --input: #ebebeb;
+  --control-edge: #cecece;
   --field-focus: #878787;
   --ring: #333333;
   --halo: rgb(51 51 51 / 9%);
@@ -95,7 +97,7 @@
   --secondary-hover: #353535;
   --secondary-pressed: #434343;
   --secondary-foreground: #f1f1f1;
-  --muted: #0e0e0e;
+  --muted: #212121;
   --muted-foreground: #9e9e9e;
   --label: #9e9e9e;
   --accent: #212121;
@@ -104,6 +106,7 @@
   --destructive-soft: #311613;
   --border: #2a2a2a;
   --input: #2a2a2a;
+  --control-edge: #434343;
   --field-focus: #717171;
   --ring: #f1f1f1;
   --halo: rgb(241 241 241 / 9%);
@@ -153,20 +156,20 @@
 [data-slot="input"]:focus,
 [data-slot="select-trigger"]:focus,
 [data-slot="select-trigger"][data-popup-open],
-[data-slot="field"]:focus-within,
-[data-slot="field"]:has([data-popup-open]) {
+[data-slot="field"]:focus-within {
   border-color: var(--field-focus);
   box-shadow: 0 0 0 3px var(--halo);
   outline: none;
 }
 
 [data-slot="input"][aria-invalid="true"],
+[data-slot="select-trigger"][aria-invalid="true"],
 [data-slot="field"][data-invalid] {
   border-color: var(--destructive);
 }
 
 /* Inside a Field the box carries the edge and the focus, so the control goes bare. */
-[data-slot="field"] :is([data-slot="input"], [data-slot="select-trigger"]) {
+[data-slot="field"] [data-slot="input"] {
   width: 100%;
   height: 1rem;
   padding: 0;

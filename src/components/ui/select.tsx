@@ -55,14 +55,56 @@ function SelectTrigger({
   )
 }
 
+// The Field look with the whole box as the trigger: label row, then the value
+// row with the chevron at its end. The list opens under the box, as wide as it.
+function SelectFieldTrigger({
+  label,
+  error,
+  className,
+  children,
+  ...props
+}: SelectPrimitive.Trigger.Props & {
+  label: string
+  error?: string
+}) {
+  const errorId = React.useId()
+
+  return (
+    <div className={cn("flex flex-col gap-1.5", className)}>
+      <SelectPrimitive.Trigger
+        data-slot="select-trigger"
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
+        className="flex w-full flex-col gap-2.5 rounded-md border border-input bg-transparent p-2.5 text-left text-sm whitespace-nowrap text-foreground outline-none select-none disabled:cursor-not-allowed disabled:opacity-50 data-placeholder:text-muted-foreground *:data-[slot=select-value]:line-clamp-1 [&_svg]:pointer-events-none [&_svg]:shrink-0"
+        {...props}
+      >
+        <span className="text-xs font-medium text-label">{label}</span>
+        <span className="flex items-center justify-between gap-1.5">
+          {children}
+          <SelectPrimitive.Icon
+            render={
+              <ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground" />
+            }
+          />
+        </span>
+      </SelectPrimitive.Trigger>
+      {error ? (
+        <p id={errorId} className="px-2.5 text-xs text-destructive">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
 function SelectContent({
   className,
   children,
   side = "bottom",
   sideOffset = 4,
-  align = "center",
+  align = "start",
   alignOffset = 0,
-  alignItemWithTrigger = true,
+  alignItemWithTrigger = false,
   ...props
 }: SelectPrimitive.Popup.Props &
   Pick<
@@ -195,6 +237,7 @@ export {
   SelectScrollDownButton,
   SelectScrollUpButton,
   SelectSeparator,
+  SelectFieldTrigger,
   SelectTrigger,
   SelectValue,
 }

@@ -3,9 +3,9 @@
 import * as React from "react"
 import { cn } from "cn"
 
-// A field with its label inside the box. Use it with Input or with a Select
-// trigger, and give the control the same id as `htmlFor`.
-// A field with no visible label uses plain Input instead.
+// A field with its label inside the box. Use it with Input, and give the
+// Input the same id as `htmlFor`. A Select with the same look uses
+// SelectFieldTrigger. A field with no visible label uses plain Input.
 function Field({
   label,
   htmlFor,
@@ -20,11 +20,9 @@ function Field({
 }) {
   function focusControl(event: React.MouseEvent<HTMLDivElement>) {
     const target = event.target as HTMLElement
-    if (target.closest("input, button, label")) return
+    if (target.closest("input, label")) return
     event.currentTarget
-      .querySelector<HTMLElement>(
-        "[data-slot='input'], [data-slot='select-trigger']"
-      )
+      .querySelector<HTMLElement>("[data-slot='input']")
       ?.focus()
   }
 
