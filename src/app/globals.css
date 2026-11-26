@@ -52,6 +52,14 @@
   --radius-4xl: 24px;
 }
 
+/* Tweak 11, type: Rui's 13px small size, as at tag antonio-look-26nov. */
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13px;
+  --text-sm--line-height: 16px;
+}
+
 /* Greys come from Rui's antonio warm scale (light to dark):
    50 #fcfcfb  100 #f8f8f7  150 #f5f5f4  200 #efefee  250 #eaeae9  300 #e2e2e1
    350 #d9d9d8  400 #cccccb  450 #bebebd  500 #adadac  550 #9b9c9b  600 #8e8e8d
