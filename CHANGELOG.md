@@ -1,3 +1,4 @@
+26 Nov 2026. Library pages for every installed shadcn piece, one demo file per piece.
 26 Nov 2026. Back to pure stock shadcn: all 63 pieces, stock theme, Geist, lucide. Old look saved at tag antonio-look-26nov. Foundations and Library rewritten for stock.
 26 Nov 2026. Library: sidebar, overview, one page per piece with kinds and states, code and when to use it (shadcn docs layout).
 26 Nov 2026. Theme remembers the choice and follows the Mac until one is made (next-themes). Day samples stay Day on a dark page.

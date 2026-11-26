@@ -1,0 +1,72 @@
+import { ArrowLeftIcon, ArrowRightIcon, SaveIcon, SearchIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
+import { Kbd, KbdGroup } from "@/components/ui/kbd"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+
+import { Row } from "./row"
+
+function KbdDemo() {
+  return (
+    <>
+      <Row label="Single keys">
+        <Kbd>⌘</Kbd>
+        <Kbd>⇧</Kbd>
+        <Kbd>Ctrl</Kbd>
+        <Kbd>Esc</Kbd>
+        <Kbd>⌘K</Kbd>
+      </Row>
+      <Row label="Group">
+        <KbdGroup>
+          <Kbd>Ctrl</Kbd>
+          <Kbd>Shift</Kbd>
+          <Kbd>P</Kbd>
+        </KbdGroup>
+      </Row>
+      <Row label="With icons">
+        <KbdGroup>
+          <Kbd>
+            <ArrowLeftIcon />
+          </Kbd>
+          <Kbd>
+            <ArrowRightIcon />
+          </Kbd>
+        </KbdGroup>
+        <Kbd>
+          <ArrowLeftIcon />
+          Previous piece
+        </Kbd>
+      </Row>
+      <Row label="In an input group">
+        <InputGroup className="w-80">
+          <InputGroupInput aria-label="Search the Library" placeholder="Search the Library" />
+          <InputGroupAddon>
+            <SearchIcon />
+          </InputGroupAddon>
+          <InputGroupAddon align="inline-end">
+            <Kbd>⌘K</Kbd>
+          </InputGroupAddon>
+        </InputGroup>
+      </Row>
+      <Row label="In a tooltip">
+        <Tooltip>
+          <TooltipTrigger render={<Button variant="outline" size="icon-sm" aria-label="Save token" />}>
+            <SaveIcon />
+          </TooltipTrigger>
+          <TooltipContent>
+            <div className="flex items-center gap-2">
+              Save token <Kbd>⌘S</Kbd>
+            </div>
+          </TooltipContent>
+        </Tooltip>
+      </Row>
+    </>
+  )
+}
+
+export { KbdDemo }
