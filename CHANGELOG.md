@@ -1,3 +1,4 @@
+26 Nov 2026. Tweak 11, type: text-sm 13px/16px and text-xs 12px/16px in the theme, as in Rui's old look. Every small text on the site follows.
 26 Nov 2026. Landing wheel rolls on its own every 2.4s (pauses on the left column, on focus and with the palette open) and scrolls one word per 60px over the whole left column. Sentence and list 32px from 1024 up; actions at the column's left edge, 32px below the list.
 26 Nov 2026. Landing tiles are generated: 30 small canvas programs after Rui's artwork, still at rest, alive on hover (neighbours at a third of the speed), ink from the theme. Tiles are square, 5 by 6, top right. Reference PNGs moved to docs/landing/reference.
 26 Nov 2026. Landing at /: rolling list, 30 tiles from Rui's artwork with hover lift, Search and Cmd+K palette. Top bar hidden on the landing only.
