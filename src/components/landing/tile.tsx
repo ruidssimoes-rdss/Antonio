@@ -127,10 +127,12 @@ function Tile({ index, mode }: { index: number; mode: Mode }) {
     }
   }, [mode])
 
+  // Night rests quieter (10%, neighbours 22%) so it reads as calm as Day.
+  // The dark variant outweighs the lift ones, so Night repeats them.
   return (
     <canvas
       ref={ref}
-      className="absolute inset-0 size-full opacity-16 transition-opacity duration-200 ease-out group-data-[lift=near]:opacity-32 group-data-[lift=self]:opacity-100"
+      className="absolute inset-0 size-full opacity-16 transition-opacity duration-200 ease-out group-data-[lift=near]:opacity-32 group-data-[lift=self]:opacity-100 dark:opacity-10 dark:group-data-[lift=near]:opacity-22 dark:group-data-[lift=self]:opacity-100"
     />
   )
 }

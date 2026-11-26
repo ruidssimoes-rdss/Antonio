@@ -43,18 +43,33 @@ function wrap(n: number) {
 function RollingList() {
   const id = React.useId()
   const [position, setPosition] = React.useState(0)
+  const [wrapped, setWrapped] = React.useState(false)
   const ref = React.useRef<HTMLDivElement>(null)
+  const sentence = React.useRef<HTMLParagraphElement>(null)
+
+  // When the sentence does not fit beside the list, the list wraps below it
+  // and its faded rows move into margins of their own, as on a phone.
+  React.useEffect(() => {
+    const list = ref.current
+    const text = sentence.current
+    const root = list?.parentElement
+    if (!list || !text || !root) return
+    const check = () => setWrapped(list.offsetTop > text.offsetTop + 1)
+    const resize = new ResizeObserver(check)
+    resize.observe(root)
+    return () => resize.disconnect()
+  }, [])
 
   React.useEffect(() => {
     const list = ref.current
     if (!list) return
     const column = list.closest<HTMLElement>("[data-landing-column]") ?? list
-    const wide = window.matchMedia("(min-width: 1024px)")
+    const wide = window.matchMedia("(min-width: 1280px)")
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
 
     // Scroll: one word per 60px of accumulated delta. The remainder resets
-    // after 200ms without a wheel event. From lg the whole column listens;
-    // below lg only the list does, so the page can still scroll.
+    // after 200ms without a wheel event. From xl the whole column listens;
+    // below xl only the list does, so the page can still scroll.
     let delta = 0
     let quiet = 0
     function onWheel(event: WheelEvent) {
@@ -165,15 +180,22 @@ function RollingList() {
   }
 
   return (
-    <div className="flex flex-col text-2xl leading-7 tracking-[-0.02em] sm:flex-row sm:gap-x-[0.25em] lg:text-[32px] lg:leading-9">
-      <p className="text-foreground">A system built for cohesion with</p>
+    // From sm the block holds the four faded rows above and below the list
+    // as padding; once wrapped (or on a phone) the list keeps them as margin.
+    <div
+      data-wrapped={wrapped || undefined}
+      className="group/roll flex flex-col text-2xl leading-7 tracking-[-0.02em] sm:flex-row sm:flex-wrap sm:gap-x-[0.25em] sm:py-[calc(var(--pitch)*4)] sm:text-[32px] sm:leading-9 sm:data-wrapped:py-0"
+    >
+      <p ref={sentence} className="text-foreground">
+        A system built for cohesion with
+      </p>
       <div
         ref={ref}
         tabIndex={0}
         role="listbox"
         aria-label="What António covers"
         aria-activedescendant={`${id}-${position}`}
-        className="relative inline-grid self-start rounded-md outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 max-sm:my-[calc(var(--pitch)*4)]"
+        className="relative inline-grid self-start rounded-md outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 max-sm:my-[calc(var(--pitch)*4)] group-data-wrapped/roll:my-[calc(var(--pitch)*4)]"
         onKeyDown={onKeyDown}
       >
         {/* Holds the width of the longest word. */}
