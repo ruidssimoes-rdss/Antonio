@@ -1,3 +1,4 @@
+26 Nov 2026. Tweaks 9 and 10: label inside fields (InputGroup with a Label in a block-start addon, 10px padding, 12px label; CSS in globals.css), Card title pill (28px grey title, action on its end, description and body lined up with the title text, 6px between footer buttons).
 26 Nov 2026. Tweaks 6 to 8: focus E (keyboard outline on buttons, marks and tabs; fields darken with a soft halo), mark C (checkbox and radio edge #cccccb, Night #40403f), Switch B (6px track, 4px thumb, visible off track; Night off thumb #9b9c9b).
 26 Nov 2026. Tweak 5: every icon from iconmcp, vendored in src/components/icons.tsx; lucide-react removed.
 26 Nov 2026. Tweaks 2 to 4: controls 28px (every control one step down), Rui's corners (controls 6px, cards 12px), Inter.
