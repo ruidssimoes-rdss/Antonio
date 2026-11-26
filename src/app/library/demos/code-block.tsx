@@ -1,6 +1,6 @@
 "use client"
 
-import { FileCodeIcon, TerminalIcon } from "lucide-react"
+import { FileCodeIcon, TerminalIcon } from "@/components/icons"
 
 import {
   CodeBlock,

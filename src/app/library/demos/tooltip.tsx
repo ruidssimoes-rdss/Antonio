@@ -1,4 +1,4 @@
-import { InfoIcon, SaveIcon } from "lucide-react"
+import { InfoIcon, SaveIcon } from "@/components/icons"
 
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"

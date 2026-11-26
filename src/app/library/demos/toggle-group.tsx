@@ -4,7 +4,7 @@ import {
   BoldIcon,
   ItalicIcon,
   UnderlineIcon,
-} from "lucide-react"
+} from "@/components/icons"
 
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 

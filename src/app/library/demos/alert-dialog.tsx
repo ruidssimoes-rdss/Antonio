@@ -1,4 +1,4 @@
-import { RocketIcon, Trash2Icon } from "lucide-react"
+import { RocketIcon, Trash2Icon } from "@/components/icons"
 
 import {
   AlertDialog,
