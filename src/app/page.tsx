@@ -1,14 +1,14 @@
 import Link from "next/link"
 
+import { MountainPanel } from "@/components/landing/mountain-panel"
 import { RollingList } from "@/components/landing/rolling-list"
 import { SearchPalette } from "@/components/landing/search-palette"
-import { TileGrid } from "@/components/landing/tile-grid"
 import { Button } from "@/components/ui/button"
 import { pieces } from "./library/pieces"
 
 // The landing: wordmark, rolling list, actions and credit on the left,
-// Rui's tiles on the right. Below xl it stacks: wordmark, list, actions,
-// tiles, credit. No top bar here.
+// the mountain panel on the right. Below xl it stacks: wordmark, list,
+// actions, panel, credit. No top bar here.
 export default function Home() {
   const searchable = pieces.map(({ slug, name }) => ({ slug, name }))
 
@@ -16,7 +16,7 @@ export default function Home() {
     <main className="flex min-h-dvh flex-col gap-12 bg-accent p-6 xl:flex-row xl:gap-[100px] xl:p-20 dark:bg-sidebar">
       {/* From xl the column is never narrower than its 32px sentence and
           list. Below xl it steps aside (contents), so its pieces join the
-          page's stack and the credit can go after the tiles. The rolling
+          page's stack and the credit can go after the panel. The rolling
           list listens for the wheel and the pointer on this column. */}
       <div
         data-landing-column
@@ -44,7 +44,7 @@ export default function Home() {
         </p>
       </div>
 
-      <TileGrid />
+      <MountainPanel />
     </main>
   )
 }
