@@ -181,3 +181,25 @@
   border-color: var(--field-focus);
   box-shadow: 0 0 0 3px var(--halo);
 }
+
+/*
+  Label inside a field: shadcn's InputGroup with a Label in a block-start
+  addon. The box keeps 10px padding, the label sits small on top, the value
+  below it. Field focus and errors come from the InputGroup as usual.
+*/
+[data-slot="input-group-addon"][data-align="block-start"]:has(> label) {
+  padding: 10px 10px 0;
+}
+
+[data-slot="input-group-addon"][data-align="block-start"] > label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+[data-slot="input-group"]:has(> [data-align="block-start"] > label) > [data-slot="input-group-control"] {
+  height: auto;
+  padding: 10px;
+  line-height: 16px;
+}
