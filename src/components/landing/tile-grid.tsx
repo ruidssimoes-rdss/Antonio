@@ -1,10 +1,11 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
+
+import { Tile, type Mode } from "./tile"
 
 const columns = 5
-const tiles = Array.from({ length: 30 }, (_, i) => `/landing/tile-${String(i + 1).padStart(2, "0")}.png`)
+const tiles = Array.from({ length: 30 }, (_, i) => i)
 
 // The hovered tile and the up to four tiles sharing an edge with it.
 function lift(i: number, hovered: number | null) {
@@ -17,8 +18,12 @@ function lift(i: number, hovered: number | null) {
   return near ? "near" : undefined
 }
 
-// Rui's 30 tiles. Decorative: hover lifts a tile and its neighbours, on
-// devices that can hover only.
+const modes: Record<string, Mode> = { self: "active", near: "neighbour" }
+
+// Rui's 30 generated tiles. Decorative: hover brings a tile to life and
+// ripples to its neighbours, on devices that can hover only. From lg the
+// column is a size container and every tile is the largest square that
+// fits 5 across and 6 down, set at the top right.
 function TileGrid() {
   const [hovered, setHovered] = React.useState<number | null>(null)
 
@@ -27,27 +32,25 @@ function TileGrid() {
   }
 
   return (
-    <div
-      aria-hidden
-      onPointerLeave={() => setHovered(null)}
-      className="grid grid-cols-5 gap-3 lg:flex-1 lg:grid-rows-6 lg:gap-5"
-    >
-      {tiles.map((src, i) => (
-        <div
-          key={src}
-          data-lift={lift(i, hovered)}
-          onPointerEnter={() => onEnter(i)}
-          className="group relative aspect-square overflow-hidden rounded-md border border-border bg-secondary transition-colors duration-200 ease-out data-[lift=self]:border-foreground lg:aspect-auto dark:bg-muted"
-        >
-          <Image
-            src={src}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 10vw, 20vw"
-            className="object-cover opacity-16 transition-opacity duration-200 ease-out group-data-[lift=near]:opacity-32 group-data-[lift=self]:opacity-100 dark:invert"
-          />
-        </div>
-      ))}
+    <div aria-hidden className="lg:min-w-0 lg:flex-1 lg:[container-type:size]">
+      <div
+        onPointerLeave={() => setHovered(null)}
+        className="grid grid-cols-5 gap-3 lg:grid-cols-[repeat(5,var(--tile))] lg:auto-rows-[var(--tile)] lg:justify-end lg:gap-5 lg:[--tile:min((100cqw_-_80px)/5,(100cqh_-_100px)/6)]"
+      >
+        {tiles.map((i) => {
+          const state = lift(i, hovered)
+          return (
+            <div
+              key={i}
+              data-lift={state}
+              onPointerEnter={() => onEnter(i)}
+              className="group relative aspect-square overflow-hidden rounded-md border border-border bg-secondary transition-colors duration-200 ease-out data-[lift=self]:border-foreground dark:bg-muted"
+            >
+              <Tile index={i} mode={(state && modes[state]) || "rest"} />
+            </div>
+          )
+        })}
+      </div>
     </div>
   )
 }

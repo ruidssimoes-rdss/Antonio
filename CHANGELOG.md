@@ -1,3 +1,4 @@
+26 Nov 2026. Landing tiles are generated: 30 small canvas programs after Rui's artwork, still at rest, alive on hover (neighbours at a third of the speed), ink from the theme. Tiles are square, 5 by 6, top right. Reference PNGs moved to docs/landing/reference.
 26 Nov 2026. Landing at /: rolling list, 30 tiles from Rui's artwork with hover lift, Search and Cmd+K palette. Top bar hidden on the landing only.
 26 Nov 2026. Tweaks 9 and 10: label inside fields (InputGroup with a Label in a block-start addon, 10px padding, 12px label; CSS in globals.css), Card title pill (28px grey title, action on its end, description and body lined up with the title text, 6px between footer buttons).
 26 Nov 2026. Tweaks 6 to 8: focus E (keyboard outline on buttons, marks and tabs; fields darken with a soft halo), mark C (checkbox and radio edge #cccccb, Night #40403f), Switch B (6px track, 4px thumb, visible off track; Night off thumb #9b9c9b).
