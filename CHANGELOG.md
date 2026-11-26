@@ -1,3 +1,4 @@
+26 Nov 2026. Landing tiles 02, 03, 09, 11, 12, 17, 19, 27 and 29 redone closer to Rui's artwork: heavy packed rings, denser pills, a regular crossing hatch with stars, dense rain, a meandering tangle, wild torn ink strands, a quadtree with more ink and fine specks, laid-out worms that slither in place, sharp wedges. Side by side sheet in docs/landing/shots/redo-03.png.
 26 Nov 2026. Landing tile size never goes below zero when the left column takes the room (around 1024px wide).
 26 Nov 2026. Tweak 11, type: text-sm 13px/16px and text-xs 12px/16px in the theme, as in Rui's old look. Every small text on the site follows.
 26 Nov 2026. Landing wheel rolls on its own every 2.4s (pauses on the left column, on focus and with the palette open) and scrolls one word per 60px over the whole left column. Sentence and list 32px from 1024 up; actions at the column's left edge, 32px below the list.
