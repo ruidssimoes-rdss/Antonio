@@ -1,0 +1,53 @@
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field"
+import { Textarea } from "@/components/ui/textarea"
+
+import { Row } from "./row"
+
+function TextareaDemo() {
+  return (
+    <>
+    <Row label="Default">
+      <Textarea
+        className="max-w-sm"
+        placeholder="What changed in this release?"
+        aria-label="Release notes"
+      />
+    </Row>
+    <Row label="With label and description">
+      <Field className="max-w-sm">
+        <FieldLabel htmlFor="textarea-notes">Release notes</FieldLabel>
+        <Textarea
+          id="textarea-notes"
+          rows={4}
+          defaultValue="Release 1.0 adds Day and Night modes to every piece in the Library."
+        />
+        <FieldDescription>Shown on the Releases page.</FieldDescription>
+      </Field>
+    </Row>
+    <Row label="Invalid">
+      <Field className="max-w-sm" data-invalid>
+        <FieldLabel htmlFor="textarea-invalid">Token note</FieldLabel>
+        <Textarea id="textarea-invalid" aria-invalid placeholder="Add a note" />
+        <FieldError>Add a note before you save neutral/control-hover.</FieldError>
+      </Field>
+    </Row>
+    <Row label="Disabled">
+      <Field className="max-w-sm" data-disabled>
+        <FieldLabel htmlFor="textarea-disabled">Release notes</FieldLabel>
+        <Textarea
+          id="textarea-disabled"
+          disabled
+          defaultValue="Release 1.0 is tagged. Notes are locked."
+        />
+      </Field>
+    </Row>
+    </>
+  )
+}
+
+export { TextareaDemo }

@@ -1,0 +1,131 @@
+import {
+  AlignCenterIcon,
+  AlignLeftIcon,
+  AlignRightIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ChevronDownIcon,
+  MinusIcon,
+  PlusIcon,
+} from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import {
+  ButtonGroup,
+  ButtonGroupSeparator,
+  ButtonGroupText,
+} from "@/components/ui/button-group"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { Input } from "@/components/ui/input"
+
+import { Row } from "./row"
+
+function ButtonGroupDemo() {
+  return (
+    <>
+    <Row label="Default">
+      <ButtonGroup>
+        <Button variant="outline">Day</Button>
+        <Button variant="outline">Night</Button>
+        <Button variant="outline">Both</Button>
+      </ButtonGroup>
+    </Row>
+    <Row label="Icons">
+      <ButtonGroup aria-label="Text alignment">
+        <Button variant="outline" size="icon" aria-label="Align left">
+          <AlignLeftIcon />
+        </Button>
+        <Button variant="outline" size="icon" aria-label="Align centre">
+          <AlignCenterIcon />
+        </Button>
+        <Button variant="outline" size="icon" aria-label="Align right">
+          <AlignRightIcon />
+        </Button>
+      </ButtonGroup>
+    </Row>
+    <Row label="Small">
+      <ButtonGroup aria-label="Pages">
+        <Button variant="outline" size="sm">
+          <ArrowLeftIcon data-icon="inline-start" />
+          Previous
+        </Button>
+        <Button variant="outline" size="sm">
+          1
+        </Button>
+        <Button variant="outline" size="sm">
+          2
+        </Button>
+        <Button variant="outline" size="sm">
+          3
+        </Button>
+        <Button variant="outline" size="sm">
+          Next
+          <ArrowRightIcon data-icon="inline-end" />
+        </Button>
+      </ButtonGroup>
+    </Row>
+    <Row label="Split, with a menu">
+      <ButtonGroup>
+        <Button variant="outline">Publish</Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <Button variant="outline" size="icon" aria-label="More publish options" />
+            }
+          >
+            <ChevronDownIcon />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem>Publish as Release 1.0</DropdownMenuItem>
+            <DropdownMenuItem>Save as draft</DropdownMenuItem>
+            <DropdownMenuItem variant="destructive">Discard changes</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </ButtonGroup>
+    </Row>
+    <Row label="With a separator">
+      <ButtonGroup>
+        <Button variant="secondary">Copy code</Button>
+        <ButtonGroupSeparator />
+        <Button variant="secondary" size="icon" aria-label="More code options">
+          <ChevronDownIcon />
+        </Button>
+      </ButtonGroup>
+    </Row>
+    <Row label="With text and an input">
+      <ButtonGroup>
+        <ButtonGroupText>#</ButtonGroupText>
+        <Input aria-label="Hex value" defaultValue="E1E1E1" />
+        <Button variant="outline">Apply</Button>
+      </ButtonGroup>
+    </Row>
+    <Row label="Vertical">
+      <ButtonGroup orientation="vertical" aria-label="Zoom" className="h-fit">
+        <Button variant="outline" size="icon" aria-label="Zoom in">
+          <PlusIcon />
+        </Button>
+        <Button variant="outline" size="icon" aria-label="Zoom out">
+          <MinusIcon />
+        </Button>
+      </ButtonGroup>
+    </Row>
+    <Row label="Disabled">
+      <ButtonGroup>
+        <Button variant="outline" disabled>
+          Day
+        </Button>
+        <Button variant="outline" disabled>
+          Night
+        </Button>
+      </ButtonGroup>
+    </Row>
+    </>
+  )
+}
+
+export { ButtonGroupDemo }

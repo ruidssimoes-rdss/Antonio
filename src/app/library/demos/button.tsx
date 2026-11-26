@@ -1,0 +1,54 @@
+import { EyeIcon } from "@/components/icons"
+import { Button } from "@/components/ui/button"
+
+import { Row } from "./row"
+
+const buttonVariants = [
+  { variant: "default", name: "Primary" },
+  { variant: "secondary", name: "Secondary" },
+  { variant: "ghost", name: "Ghost" },
+  { variant: "outline", name: "Outline" },
+  { variant: "destructive", name: "Destructive" },
+] as const
+
+const buttonSizes = ["sm", "default", "lg"] as const
+
+function ButtonDemo() {
+  return (
+    <>
+    {buttonSizes.map((size) => (
+      <Row key={size} label={size === "default" ? "Default" : size === "sm" ? "Small" : "Large"}>
+        {buttonVariants.map(({ variant, name }) => (
+          <Button key={variant} variant={variant} size={size}>
+            {name}
+          </Button>
+        ))}
+      </Row>
+    ))}
+    <Row label="Disabled">
+      {buttonVariants.map(({ variant, name }) => (
+        <Button key={variant} variant={variant} disabled>
+          {name}
+        </Button>
+      ))}
+    </Row>
+    <Row label="Icon only">
+      {buttonVariants.map(({ variant, name }) => (
+        <Button
+          key={variant}
+          variant={variant}
+          size="icon"
+          aria-label={`View, ${name}`}
+        >
+          <EyeIcon />
+        </Button>
+      ))}
+      <Button size="icon" aria-label="View, disabled" disabled>
+        <EyeIcon />
+      </Button>
+    </Row>
+    </>
+  )
+}
+
+export { ButtonDemo }
