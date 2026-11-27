@@ -1,15 +1,18 @@
 "use client"
 
 import Link from "next/link"
-import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react"
+import { Fragment, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react"
 import { cn } from "cn"
 
 import { ArrowUpRightIcon, FilterLinesIcon, GridViewIcon, ListViewIcon } from "@/components/icons"
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
@@ -96,13 +99,17 @@ function ViewSwitch() {
   )
 }
 
+type GroupIcons = Record<Group | "all", ReactNode>
+
 function TypeFilter({
   groups,
+  icons,
   items,
   value,
   onChange,
 }: {
   groups: Group[]
+  icons: GroupIcons
   items: OverviewItem[]
   value: Group | "all"
   onChange: (value: Group | "all") => void
@@ -132,15 +139,22 @@ function TypeFilter({
           <FilterLinesIcon className="size-4" />
         </span>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-48">
-        <DropdownMenuRadioGroup value={value} onValueChange={(next: Group | "all") => onChange(next)}>
-          {options.map((option) => (
-            <DropdownMenuRadioItem key={option.value} value={option.value}>
-              {option.name}
-              <span className="ml-auto text-muted-foreground">{option.count}</span>
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
+      <DropdownMenuContent className="w-64">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Type</DropdownMenuLabel>
+          <DropdownMenuRadioGroup value={value} onValueChange={(next: Group | "all") => onChange(next)}>
+            {options.map((option) => (
+              <Fragment key={option.value}>
+                <DropdownMenuRadioItem value={option.value}>
+                  {icons[option.value]}
+                  {option.name}
+                  <span className="ml-auto text-muted-foreground tabular-nums">{option.count}</span>
+                </DropdownMenuRadioItem>
+                {option.value === "all" && <DropdownMenuSeparator />}
+              </Fragment>
+            ))}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   )
@@ -192,7 +206,15 @@ function GridView({ items }: { items: OverviewItem[] }) {
   )
 }
 
-function LibraryOverview({ items, groups }: { items: OverviewItem[]; groups: Group[] }) {
+function LibraryOverview({
+  items,
+  groups,
+  groupIcons,
+}: {
+  items: OverviewItem[]
+  groups: Group[]
+  groupIcons: GroupIcons
+}) {
   const [filter, setFilter] = useState<Group | "all">("all")
   const shown = filter === "all" ? items : items.filter((item) => item.group === filter)
 
@@ -203,7 +225,7 @@ function LibraryOverview({ items, groups }: { items: OverviewItem[]; groups: Gro
         <ViewSwitch />
       </div>
       <div className="mt-10">
-        <TypeFilter groups={groups} items={items} value={filter} onChange={setFilter} />
+        <TypeFilter groups={groups} icons={groupIcons} items={items} value={filter} onChange={setFilter} />
       </div>
       <div className="mt-6">
         <ListView items={shown} />

@@ -22,6 +22,7 @@ import {
   ContextMenuSubTrigger,
   ContextMenuTrigger,
 } from "@/components/ui/context-menu"
+import { Kbd } from "@/components/ui/kbd"
 
 import { Row } from "./row"
 
@@ -47,12 +48,18 @@ function ContextMenuDemo() {
             <ContextMenuItem>
               <PencilIcon />
               Rename
-              <ContextMenuShortcut>⌘R</ContextMenuShortcut>
+              <ContextMenuShortcut>
+                <Kbd>⌘</Kbd>
+                <Kbd>R</Kbd>
+              </ContextMenuShortcut>
             </ContextMenuItem>
             <ContextMenuItem>
               <CopyIcon />
               Duplicate
-              <ContextMenuShortcut>⌘D</ContextMenuShortcut>
+              <ContextMenuShortcut>
+                <Kbd>⌘</Kbd>
+                <Kbd>D</Kbd>
+              </ContextMenuShortcut>
             </ContextMenuItem>
             <ContextMenuItem disabled>Move to Foundations</ContextMenuItem>
           </ContextMenuGroup>

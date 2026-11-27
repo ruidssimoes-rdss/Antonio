@@ -1,3 +1,4 @@
+27 Nov 2026. Pages 04: Menu B, Slider C with ticks while sliding, Foundations as an index and twelve pages.
 27 Nov 2026. Merged landing (Homepage E) and piece-pages (piece pages, Library overview, Scroll Progress, audit fixes) into main. rolling-list.tsx removed.
 27 Nov 2026. Pages 03: Library overview by Rui, graded scroll ticks, Night ceiling at 300.
 27 Nov 2026. Pages 02: selected fill, bordered tooltip with hint form, Scroll Progress piece, fitted workbench, audit fixes.

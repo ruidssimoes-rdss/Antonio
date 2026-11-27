@@ -48,6 +48,12 @@
   --color-tooltip-foreground: var(--tooltip-foreground);
   --color-tooltip-border: var(--tooltip-border);
   --color-track: var(--track);
+  --color-popover-border: var(--popover-border);
+  --color-popover-accent: var(--popover-accent);
+  --color-popover-selected: var(--popover-selected);
+  --color-range: var(--range);
+  --shadow-paper: var(--paper-shadow);
+  --shadow-thumb: var(--thumb-shadow);
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 6px;
@@ -65,11 +71,8 @@
   --text-sm--line-height: 16px;
 }
 
-/* Greys come from Rui's antonio warm scale (light to dark):
-   50 #fcfcfb  100 #f8f8f7  150 #f5f5f4  200 #efefee  250 #eaeae9  300 #e2e2e1
-   350 #d9d9d8  400 #cccccb  450 #bebebd  500 #adadac  550 #9b9c9b  600 #8e8e8d
-   650 #808080  700 #747574  750 #696968  800 #5e5e5d  825 #525352  850 #494948
-   875 #40403f  900 #353535  950 #2b2b2b  975 #1f1f1e  990 #191918
+/* Greys come from Rui's antonio warm scale (light to dark), which lives in
+   the --antonio-50 to --antonio-990 variables in the :root block below.
    Steps 975 and 990 added for Night. Red stays stock.
    Focus E: --ring is the keyboard outline on buttons, marks and tabs;
    --field-focus is the darker field edge, --halo the soft ring outside it.
@@ -77,8 +80,39 @@
    --selected is the fill for every selected or pressed state, a step
    stronger than the muted hover. --tooltip, --tooltip-foreground and
    --tooltip-border are the bordered tooltip. --track is the empty part of
-   Progress and Slider, and Skeleton blocks.
+   Progress and Slider, and Skeleton blocks; --range is the Slider's filled part.
+   Paper: menus and select lists sit on --popover with the --popover-border
+   edge and the paper shadow; rows inside use --popover-accent on hover and
+   --popover-selected when chosen.
    Night ceiling: no Night value is lighter than 300 #e2e2e1, so text and Primary never glare. */
+
+/* The antonio scale, the same in Day and Night. */
+:root {
+  --antonio-50: #fcfcfb;
+  --antonio-100: #f8f8f7;
+  --antonio-150: #f5f5f4;
+  --antonio-200: #efefee;
+  --antonio-250: #eaeae9;
+  --antonio-300: #e2e2e1;
+  --antonio-350: #d9d9d8;
+  --antonio-400: #cccccb;
+  --antonio-450: #bebebd;
+  --antonio-500: #adadac;
+  --antonio-550: #9b9c9b;
+  --antonio-600: #8e8e8d;
+  --antonio-650: #808080;
+  --antonio-700: #747574;
+  --antonio-750: #696968;
+  --antonio-800: #5e5e5d;
+  --antonio-825: #525352;
+  --antonio-850: #494948;
+  --antonio-875: #40403f;
+  --antonio-900: #353535;
+  --antonio-950: #2b2b2b;
+  --antonio-975: #1f1f1e;
+  --antonio-990: #191918;
+}
+
 :root,
 .light {
   --background: #fcfcfb;
@@ -121,6 +155,12 @@
   --tooltip-foreground: #353535;
   --tooltip-border: #e2e2e1;
   --track: #efefee;
+  --popover-border: #e2e2e1;
+  --popover-accent: #f5f5f4;
+  --popover-selected: #efefee;
+  --paper-shadow: 0 1px 2px rgb(53 53 53 / 6%), 0 10px 28px -8px rgb(53 53 53 / 16%);
+  --thumb-shadow: 0 0 0 0.5px rgb(0 0 0 / 10%), 0 1px 2px rgb(0 0 0 / 12%), 0 3px 8px rgb(0 0 0 / 10%);
+  --range: #353535;
 }
 
 .dark {
@@ -128,7 +168,7 @@
   --foreground: #e2e2e1;
   --card: #1f1f1e;
   --card-foreground: #e2e2e1;
-  --popover: #1f1f1e;
+  --popover: #2b2b2b;
   --popover-foreground: #e2e2e1;
   --primary: #e2e2e1;
   --primary-foreground: #1f1f1e;
@@ -163,6 +203,12 @@
   --tooltip-foreground: #e2e2e1;
   --tooltip-border: #40403f;
   --track: #353535;
+  --popover-border: #40403f;
+  --popover-accent: #353535;
+  --popover-selected: #40403f;
+  --paper-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 12px 32px -8px rgb(0 0 0 / 55%);
+  --thumb-shadow: 0 0 0 0.5px rgb(0 0 0 / 40%), 0 1px 2px rgb(0 0 0 / 40%), 0 3px 8px rgb(0 0 0 / 35%);
+  --range: #bebebd;
 }
 
 @layer base {
