@@ -15,8 +15,10 @@ const words = [
 
 const sentence = "A system built for cohesion with"
 
-// Opacity by distance from the active word. Further than three is hidden.
+// Opacity and soft focus by distance from the active word. Further than
+// three is hidden.
 const fade = [1, 0.45, 0.25, 0.1]
+const blur = [0, 1.2, 2.4, 3.6]
 const every = 2200
 
 // Offset of word i from the active word, in -4..3 for eight words.
@@ -27,17 +29,19 @@ function offsetOf(i: number, active: number) {
   return o
 }
 
-function place(el: HTMLElement, offset: number) {
+function place(el: HTMLElement, offset: number, focus = true) {
   const distance = Math.abs(offset)
   el.style.transform = `translateY(calc(var(--lh) * 1.1 * ${offset})) rotateX(${-24 * offset}deg)`
   el.style.opacity = String(distance <= 3 ? fade[distance] : 0)
+  el.style.filter = focus ? `blur(${blur[Math.min(distance, 3)]}px)` : ""
   el.toggleAttribute("data-active", offset === 0)
 }
 
 // "A system built for cohesion with" and a drum of words that rolls one word
 // every 2.2s. The timer only touches the drum's own elements through refs,
 // so nothing else on the page re-renders. The drum pauses while hovered.
-// With reduced motion only the active word shows and nothing moves.
+// Words further from the active one sit softer, up to a 3.6px blur.
+// With reduced motion only the active word shows, nothing moves, no blur.
 // Screen readers get one plain sentence instead.
 // From lg the drum sits on the sentence's line; below lg, or when the line
 // does not fit, it drops into its own block under the sentence.
@@ -79,7 +83,7 @@ function WordDrum() {
           void el.offsetHeight
           el.style.transition = ""
         }
-        place(el, reduce.matches && offset !== 0 ? 4 : offset)
+        place(el, reduce.matches && offset !== 0 ? 4 : offset, !reduce.matches)
       })
       if (spoken.current) spoken.current.textContent = `${sentence} ${words[active]}.`
     }
@@ -136,7 +140,7 @@ function WordDrum() {
             }}
             data-active={i === 0 || undefined}
             style={{ opacity: i === 0 ? 1 : 0 }}
-            className="absolute top-0 left-0 origin-left whitespace-nowrap text-muted-foreground transition-[transform,opacity] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] data-active:text-foreground motion-reduce:transition-none"
+            className="absolute top-0 left-0 origin-left whitespace-nowrap text-muted-foreground transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] data-active:text-foreground motion-reduce:transition-none"
           >
             {word}
           </span>

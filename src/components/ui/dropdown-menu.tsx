@@ -4,6 +4,7 @@ import * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { cn } from "cn"
 import { ChevronRightIcon } from "@/components/icons"
+import { useGlideHighlight } from "@/components/ui/use-glide-highlight"
 
 // Menu B, shared by Dropdown Menu, Context Menu and Menubar.
 // Paper: the popover surface, a 1px paper edge, 12px corners, 6px padding.
@@ -14,11 +15,29 @@ const menuPaper =
 const menuMotion =
   "duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95"
 
-// Rows: 30 tall, 8px sides, 10px gap, a 14px muted leading icon, the paper
-// hover. Destructive rows carry the destructive token on a red tint; their
-// key caps take the red text always, and a red fill while the row is highlighted.
+// Rows: 30 tall, 8px sides, 10px gap, a 14px muted leading icon. The paper
+// hover is one highlight per open menu (MenuGlide) that glides between rows.
+// Destructive rows carry the destructive token, and the highlight takes a red
+// tint on them; their key caps take the red text always, and a red fill while
+// the row is highlighted.
 const menuRow =
-  "relative flex h-[30px] cursor-default items-center gap-2.5 rounded-md px-2 text-sm outline-hidden select-none data-highlighted:bg-popover-accent data-inset:pl-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5 *:[svg]:text-muted-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:*:[svg]:text-destructive data-[variant=destructive]:data-highlighted:bg-destructive/10 dark:data-[variant=destructive]:data-highlighted:bg-destructive/20 [&[data-variant=destructive]_[data-slot=kbd]]:text-destructive [&[data-variant=destructive][data-highlighted]_[data-slot=kbd]]:bg-destructive/15 dark:[&[data-variant=destructive][data-highlighted]_[data-slot=kbd]]:bg-destructive/25"
+  "relative flex h-[30px] cursor-default items-center gap-2.5 rounded-md px-2 text-sm outline-hidden select-none data-inset:pl-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5 *:[svg]:text-muted-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:*:[svg]:text-destructive [&[data-variant=destructive]_[data-slot=kbd]]:text-destructive [&[data-variant=destructive][data-highlighted]_[data-slot=kbd]]:bg-destructive/15 dark:[&[data-variant=destructive][data-highlighted]_[data-slot=kbd]]:bg-destructive/25"
+
+// The one hover highlight inside a menu's paper: 150ms on the drum curve
+// between rows, placed at once on the first row, a 100ms fade on leaving.
+function useMenuGlide<C extends HTMLElement>() {
+  return useGlideHighlight<C>({ attribute: "data-highlighted", duration: "var(--duration-quick)", fade: true })
+}
+
+function MenuGlide() {
+  return (
+    <span
+      aria-hidden="true"
+      data-glide-highlight=""
+      className="pointer-events-none absolute top-0 left-0 rounded-md bg-popover-accent opacity-0 data-[variant=destructive]:bg-destructive/10 dark:data-[variant=destructive]:bg-destructive/20"
+    />
+  )
+}
 
 // A chosen radio row: the selected fill, weight 500, its icon in the text token.
 const menuRadioRow =
@@ -68,12 +87,14 @@ function DropdownMenuContent({
   side = "bottom",
   sideOffset = 4,
   className,
+  children,
   ...props
 }: MenuPrimitive.Popup.Props &
   Pick<
     MenuPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
+  const glide = useMenuGlide<HTMLDivElement>()
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner
@@ -84,16 +105,20 @@ function DropdownMenuContent({
         sideOffset={sideOffset}
       >
         <MenuPrimitive.Popup
+          ref={glide}
           data-slot="dropdown-menu-content"
           className={cn(
-            "z-50 max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto",
+            "relative z-50 max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto",
             menuPaper,
             menuMotion,
             menuWidth(className),
             className
           )}
           {...props}
-        />
+        >
+          <MenuGlide />
+          {children}
+        </MenuPrimitive.Popup>
       </MenuPrimitive.Positioner>
     </MenuPrimitive.Portal>
   )
@@ -283,6 +308,8 @@ export {
   DropdownMenuSubTrigger,
   DropdownMenuSubContent,
   MenuSwitchMark,
+  MenuGlide,
+  useMenuGlide,
   menuPaper,
   menuMotion,
   menuRow,

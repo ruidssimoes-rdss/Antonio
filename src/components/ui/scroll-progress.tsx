@@ -84,24 +84,38 @@ function tickClass(distance: number) {
   return "w-[7px] bg-muted-foreground/60"
 }
 
+// Ripple: ticks arrive from where the user is, 20ms per step outward, and
+// leave from the far ends inward. The delay rides on the same render as the
+// change, so it is in place when the fade starts.
+const rippleStep = 20
+
+function rippleDelay(distance: number, farthest: number, visible: boolean) {
+  return `${(visible ? distance : farthest - distance) * rippleStep}ms`
+}
+
 // Right aligned, so the current tick grows to the left.
 function Ticks({ count, index, visible, className }: { count: number; index: number; visible: boolean; className?: string }) {
+  const farthest = Math.max(index, count - 1 - index)
   return (
     <div
       aria-hidden="true"
       data-slot="scroll-progress-ticks"
-      className={cn(
-        "pointer-events-none flex flex-col items-end gap-[11px] transition-opacity motion-reduce:transition-none",
-        visible ? "opacity-100 duration-150" : "opacity-0 duration-300",
-        className
-      )}
+      className={cn("pointer-events-none flex flex-col items-end gap-[11px]", className)}
     >
-      {Array.from({ length: count }, (_, i) => (
-        <span
-          key={i}
-          className={cn("h-0.5 rounded-full", tickClass(Math.abs(i - index)))}
-        />
-      ))}
+      {Array.from({ length: count }, (_, i) => {
+        const distance = Math.abs(i - index)
+        return (
+          <span
+            key={i}
+            style={{ transitionDelay: rippleDelay(distance, farthest, visible) }}
+            className={cn(
+              "h-0.5 rounded-full transition-opacity motion-reduce:transition-none",
+              visible ? "opacity-100 duration-150" : "opacity-0 duration-300",
+              tickClass(distance)
+            )}
+          />
+        )
+      })}
     </div>
   )
 }
@@ -226,4 +240,4 @@ function PageScrollProgress() {
   )
 }
 
-export { ScrollProgress, PageScrollProgress }
+export { ScrollProgress, PageScrollProgress, rippleDelay }
