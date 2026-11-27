@@ -1,3 +1,4 @@
+27 Nov 2026. Library sidebar: Overview and the pieces one row apart, the old 100px block gone.
 27 Nov 2026. Piece pages: sidebar, workbench with closable code, preview theme, dock header.
 27 Nov 2026. Piece pages: the demo sits in the centre of the stage, both ways, when it is shorter than the stage.
 27 Nov 2026. Report for pieces-01 in docs/briefs/REPORT-pieces-01.md.
