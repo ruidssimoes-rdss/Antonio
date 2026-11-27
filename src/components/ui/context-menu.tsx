@@ -5,6 +5,7 @@ import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu
 import { cn } from "cn"
 import { ChevronRightIcon } from "@/components/icons"
 import {
+  MenuGlide,
   MenuSwitchMark,
   menuLabel,
   menuMotion,
@@ -14,6 +15,7 @@ import {
   menuSeparator,
   menuShortcut,
   menuWidth,
+  useMenuGlide,
 } from "@/components/ui/dropdown-menu"
 
 function ContextMenu({ ...props }: ContextMenuPrimitive.Root.Props) {
@@ -45,12 +47,14 @@ function ContextMenuContent({
   alignOffset = 4,
   side = "right",
   sideOffset = 0,
+  children,
   ...props
 }: ContextMenuPrimitive.Popup.Props &
   Pick<
     ContextMenuPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
+  const glide = useMenuGlide<HTMLDivElement>()
   return (
     <ContextMenuPrimitive.Portal>
       <ContextMenuPrimitive.Positioner
@@ -61,16 +65,20 @@ function ContextMenuContent({
         sideOffset={sideOffset}
       >
         <ContextMenuPrimitive.Popup
+          ref={glide}
           data-slot="context-menu-content"
           className={cn(
-            "z-50 max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto",
+            "relative z-50 max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto",
             menuPaper,
             menuMotion,
             menuWidth(className),
             className
           )}
           {...props}
-        />
+        >
+          <MenuGlide />
+          {children}
+        </ContextMenuPrimitive.Popup>
       </ContextMenuPrimitive.Positioner>
     </ContextMenuPrimitive.Portal>
   )

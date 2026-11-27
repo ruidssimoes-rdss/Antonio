@@ -38,3 +38,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ## Credits
 
 Slider: motion idea from the Elastic Slider by Elia Kuratli, Arc (uiarc.dev/components/elastic-slider), MIT licence.
+
+Day and Night reveal after Magic UI's Animated Theme Toggler (magicui.design).
+
+Switch: squish after React Bits SquishSwitch.

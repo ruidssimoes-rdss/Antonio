@@ -1,20 +1,63 @@
 "use client"
 
+// Day and Night reveal after Magic UI's Animated Theme Toggler
+// (magicui.design), circle variant.
+
+import { flushSync } from "react-dom"
 import { useTheme } from "next-themes"
 
 import { Button } from "@/components/ui/button"
 import { MoonIcon, SunIcon } from "@/components/icons"
+import { motionMs } from "@/components/ui/use-glide-highlight"
+
+// The classes the ThemeProvider puts on <html> for each theme.
+const themeClass = { light: "theme-light", dark: "dark" }
 
 // Remembers the choice; follows the Mac's setting until one is made.
+// The new theme grows as a circle from the button to the farthest corner,
+// 400ms. Without view transitions, or with reduced motion, it swaps at once.
 function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
+
+  function toggle(button: HTMLButtonElement) {
+    const next = resolvedTheme === "dark" ? "light" : "dark"
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (!document.startViewTransition || reduce) {
+      setTheme(next)
+      return
+    }
+
+    const root = document.documentElement
+    const transition = document.startViewTransition(() => {
+      flushSync(() => setTheme(next))
+      // The new snapshot must already be the new theme.
+      root.classList.remove(themeClass.light, themeClass.dark)
+      root.classList.add(themeClass[next])
+      root.style.colorScheme = next
+    })
+
+    transition.ready.then(() => {
+      const { top, left, width, height } = button.getBoundingClientRect()
+      const x = left + width / 2
+      const y = top + height / 2
+      const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        {
+          duration: motionMs("--duration-theme", 400),
+          easing: "ease-in-out",
+          pseudoElement: "::view-transition-new(root)",
+        }
+      )
+    })
+  }
 
   return (
     <Button
       variant="ghost"
       size="icon"
       aria-label="Switch between light and dark"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      onClick={(event) => toggle(event.currentTarget)}
     >
       <MoonIcon className="size-3.5 dark:hidden" />
       <SunIcon className="hidden size-3.5 dark:block" />
