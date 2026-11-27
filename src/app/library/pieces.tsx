@@ -1770,10 +1770,26 @@ import {
     description: "The main side navigation for an app, with a header, menu groups and a footer. It can collapse.",
     Demo: SidebarDemo,
     code: `import {
+  BookOpenIcon,
+  ChevronDownIcon,
+  ClockIcon,
+  FileTextIcon,
+  HomeIcon,
+  LayersIcon,
+  MenuSquareIcon,
+  TagIcon,
+} from "@/components/icons"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
+  SidebarGroupContent,
   SidebarGroupLabel,
   SidebarHeader,
   SidebarInset,
@@ -1781,8 +1797,37 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
+  SidebarRail,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
+
+// Projects, Library and Recents fold the same way. Recents starts closed.
+const groups = [
+  {
+    title: "Projects",
+    open: true,
+    items: [
+      { title: "Release 1.0", icon: TagIcon },
+      { title: "Docs site", icon: BookOpenIcon },
+    ],
+  },
+  {
+    title: "Library",
+    open: true,
+    items: [
+      { title: "Forms", icon: FileTextIcon },
+      { title: "Menus", icon: MenuSquareIcon },
+    ],
+  },
+  {
+    title: "Recents",
+    open: false,
+    items: [
+      { title: "Slider", icon: ClockIcon },
+      { title: "Tabs", icon: LayersIcon },
+    ],
+  },
+]
 
 <SidebarProvider>
   <Sidebar>
@@ -1790,17 +1835,50 @@ import {
     <SidebarContent>
       <SidebarGroup>
         <SidebarGroupLabel>Design kit</SidebarGroupLabel>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton render={<a href="#" />} isActive>Overview</SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
+        <SidebarGroupContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton render={<a href="#" />} isActive>
+                <HomeIcon />
+                <span>Overview</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroupContent>
       </SidebarGroup>
+      {groups.map((group) => (
+        <Collapsible key={group.title} defaultOpen={group.open}>
+          <SidebarGroup>
+            <SidebarGroupLabel render={<CollapsibleTrigger />}>
+              {group.title}
+              <ChevronDownIcon className="ml-auto size-3.5" />
+            </SidebarGroupLabel>
+            <CollapsibleContent>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {group.items.map((item) => (
+                    <SidebarMenuItem key={item.title}>
+                      <SidebarMenuButton render={<a href="#" />}>
+                        <item.icon />
+                        <span>{item.title}</span>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </CollapsibleContent>
+          </SidebarGroup>
+        </Collapsible>
+      ))}
     </SidebarContent>
     <SidebarFooter>Tomás Amaro</SidebarFooter>
+    <SidebarRail />
   </Sidebar>
   <SidebarInset>
-    <SidebarTrigger />
+    <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
+      <SidebarTrigger className="-ml-1" />
+      <span className="text-sm font-medium">Overview</span>
+    </header>
   </SidebarInset>
 </SidebarProvider>`,
     use: [
