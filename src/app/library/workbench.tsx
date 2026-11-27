@@ -1,13 +1,20 @@
 "use client"
 
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactElement, type ReactNode } from "react"
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactElement,
+  type ReactNode,
+} from "react"
 import { useTheme } from "next-themes"
 import { cn } from "cn"
 
 import {
   ArrowUpRightIcon,
   CheckIcon,
-  CloseIcon,
   CodeIcon,
   CopyIcon,
   MonitorIcon,
@@ -22,6 +29,7 @@ import { Separator } from "@/components/ui/separator"
 import { Toggle } from "@/components/ui/toggle"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { motionMs } from "@/components/ui/use-glide-highlight"
 
 type Width = "phone" | "tablet" | "full"
 
@@ -156,14 +164,19 @@ function PreviewBar({
   )
 }
 
-function CodePanel({ previewHref, code }: { previewHref: string | null; code: string }) {
+// From lg the panel sits still at the right; the preview slides over it.
+// Once closed it is hidden and inert after the 300ms, so it leaves the tab
+// order; opening shows it at once. Below lg it stacks under the preview and
+// a closed panel is simply gone. The html attribute hides a closed panel
+// before paint, so it never flashes open.
+function CodePanel({ previewHref, code, open }: { previewHref: string | null; code: string; open: boolean }) {
   const { copied, copy } = useCopy(code)
   const copyLabel = copied ? "Copied" : "Copy code"
   return (
-    // Hidden by the html attribute, so a closed panel never flashes open.
     <section
       aria-label="Code"
-      className="flex max-h-[360px] min-h-0 flex-col border-t border-border bg-muted in-data-[code-panel=closed]:hidden lg:max-h-none lg:w-[42%] lg:shrink-0 lg:border-t-0 lg:border-l"
+      inert={!open}
+      className="flex max-h-[360px] min-h-0 flex-col border-t border-border bg-muted in-data-[code-panel=closed]:max-lg:hidden lg:absolute lg:inset-y-0 lg:right-0 lg:max-h-none lg:w-[42%] lg:border-t-0 lg:transition-[visibility] lg:duration-0 lg:in-data-[code-panel=closed]:invisible lg:in-data-[code-panel=closed]:delay-(--duration-move) motion-reduce:transition-none"
     >
       <div className="flex h-11 shrink-0 items-center gap-0.5 border-b border-border pr-3 pl-5">
         <h2 className="mr-auto text-sm font-medium">Code</h2>
@@ -185,12 +198,6 @@ function CodePanel({ previewHref, code }: { previewHref: string | null; code: st
             {copied ? <CheckIcon {...icon} /> : <CopyIcon {...icon} />}
           </Button>
         </Tip>
-        <Separator orientation="vertical" className="mx-1.5 my-auto h-4" />
-        <Tip label="Close code">
-          <Button variant="ghost" size="icon-sm" aria-label="Close code" onClick={() => setCodePanelOpen(false)}>
-            <CloseIcon {...icon} />
-          </Button>
-        </Tip>
       </div>
       {/* Soft wraps at the panel width: no sideways scroll. */}
       <ScrollProgress className="min-h-0 flex-1">
@@ -202,13 +209,49 @@ function CodePanel({ previewHref, code }: { previewHref: string | null; code: st
   )
 }
 
+// The preview frame's width moves between phone, tablet and full over 300ms
+// on the even curve, from its centre. Full is the demo's own width, so the
+// frame is measured before and after the change and the width animated
+// between the two; afterwards it is left to the layout again. Only on a
+// change the user makes; reduced motion jumps.
+function useFrameResize(width: Width) {
+  const frame = useRef<HTMLDivElement>(null)
+  const before = useRef<number | null>(null)
+
+  function measure() {
+    before.current = frame.current?.offsetWidth ?? null
+  }
+
+  useLayoutEffect(() => {
+    const el = frame.current
+    const from = before.current
+    before.current = null
+    if (!el || from === null) return
+    const to = el.offsetWidth
+    if (from === to || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const styles = getComputedStyle(document.documentElement)
+    el.getAnimations().forEach((animation) => animation.cancel())
+    el.animate(
+      // The max width lets go while it moves, so a narrower step can shrink smoothly.
+      { width: [`${from}px`, `${to}px`], maxWidth: ["none", "none"] },
+      {
+        duration: motionMs("--duration-move", 300),
+        easing: styles.getPropertyValue("--ease-even").trim() || "ease",
+      }
+    )
+  }, [width])
+
+  return { frame, measure }
+}
+
 // One box: the preview at the left, the code at the right (about 42%).
 // From lg it fills the window under the title row, leaving room for the
 // Previous and Next row: 56 top bar, 40 top padding, 16 title, 28 gap above;
 // 28 gap, 16 row and 24 bottom padding below. Never under 640px. Below lg the
 // code stacks under the preview.
 // The preview's theme puts .dark or .light on the preview alone, never on
-// html. Closing the code gives the preview the full width.
+// html. Closing the code slides the preview over the panel to the full width
+// (300ms, ease-in-out), with the Code toggle riding on its right edge.
 // A null previewHref hides the Open in a new tab button.
 function Workbench({
   previewHref,
@@ -224,6 +267,7 @@ function Workbench({
   const { resolvedTheme } = useTheme()
   const [previewDark, setPreviewDark] = useState<boolean | null>(null)
   const [width, setWidth] = useState<Width>("full")
+  const { frame, measure } = useFrameResize(width)
 
   // The page theme is only known in the browser, so the theme button and the
   // preview's class follow it after mount; the server render stays Day.
@@ -231,9 +275,27 @@ function Workbench({
   const maxWidth = maxWidths[width]
 
   return (
-    <div className="mt-7 flex flex-col overflow-hidden rounded-xl border border-border bg-background lg:h-[max(640px,calc(100dvh-208px))] lg:flex-row">
-      <section aria-label="Preview" className="flex min-h-[480px] min-w-0 flex-1 flex-col lg:min-h-0">
-        <PreviewBar dark={dark} onDark={setPreviewDark} width={width} onWidth={setWidth} codeOpen={codeOpen} />
+    <div className="relative mt-7 flex flex-col overflow-hidden rounded-xl border border-border bg-background lg:h-[max(640px,calc(100dvh-208px))] lg:flex-row">
+      {/* From lg the preview sits over the code panel, its right edge a 1px
+          line. Closed, it is 1px wider than the box, so that line tucks under
+          the box's own border. The slide is only switched on after mount. */}
+      <section
+        aria-label="Preview"
+        className={cn(
+          "flex min-h-[480px] min-w-0 flex-1 flex-col lg:relative lg:z-10 lg:min-h-0 lg:w-[58%] lg:flex-none lg:border-r lg:border-border lg:bg-background lg:in-data-[code-panel=closed]:w-[calc(100%+1px)]",
+          mounted && "lg:transition-[width] lg:duration-move lg:ease-in-out motion-reduce:transition-none"
+        )}
+      >
+        <PreviewBar
+          dark={dark}
+          onDark={setPreviewDark}
+          width={width}
+          onWidth={(next) => {
+            measure()
+            setWidth(next)
+          }}
+          codeOpen={codeOpen}
+        />
         <ScrollProgress
           className={cn("min-h-0 flex-1 bg-background text-foreground", mounted && (dark ? "dark" : "light"))}
         >
@@ -241,6 +303,7 @@ function Workbench({
               a taller demo starts at the top and scrolls. */}
           <div className="flex min-h-full flex-col p-10">
             <div
+              ref={frame}
               style={{ maxWidth }}
               className={cn("m-auto flex flex-col gap-6", maxWidth ? "w-full" : "w-fit max-w-full")}
             >
@@ -249,7 +312,7 @@ function Workbench({
           </div>
         </ScrollProgress>
       </section>
-      <CodePanel previewHref={previewHref} code={code} />
+      <CodePanel previewHref={previewHref} code={code} open={codeOpen} />
     </div>
   )
 }

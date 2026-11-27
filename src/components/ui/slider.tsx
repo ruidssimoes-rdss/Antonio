@@ -4,6 +4,8 @@ import * as React from "react"
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 import { cn } from "cn"
 
+import { rippleDelay } from "@/components/ui/scroll-progress"
+
 type SliderMark = { value: number; label: string }
 
 type SliderProps = Omit<SliderPrimitive.Root.Props, "format"> & {
@@ -404,16 +406,22 @@ function Slider({
             <div
               aria-hidden="true"
               data-slot="slider-ruler"
-              className={cn(
-                "pointer-events-none absolute inset-x-0 top-5 h-3.5 transition-opacity motion-reduce:transition-none",
-                rulerOn ? "opacity-100 duration-150" : "opacity-0 duration-300"
-              )}
+              className="pointer-events-none absolute inset-x-0 top-5 h-3.5"
             >
+              {/* Ripple, as Scroll Progress: out from the thumb's nearest
+                  tick on show, in from the ends on hide. */}
               {ticks.map((tick, i) => (
                 <span
                   key={i}
-                  style={{ left: `calc(${tick.at}% - 0.5px)` }}
-                  className={cn("absolute top-0 w-px", tickClass(rulerOn ? Math.abs(i - current) : undefined, tick.major))}
+                  style={{
+                    left: `calc(${tick.at}% - 0.5px)`,
+                    transitionDelay: rippleDelay(Math.abs(i - current), Math.max(current, ticks.length - 1 - current), rulerOn),
+                  }}
+                  className={cn(
+                    "absolute top-0 w-px transition-opacity motion-reduce:transition-none",
+                    rulerOn ? "opacity-100 duration-150" : "opacity-0 duration-300",
+                    tickClass(rulerOn ? Math.abs(i - current) : undefined, tick.major)
+                  )}
                 />
               ))}
             </div>

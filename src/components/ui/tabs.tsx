@@ -1,18 +1,33 @@
 "use client"
 
+import * as React from "react"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+// One indicator (Base UI's Tabs.Indicator) moves to the active tab: 300ms on
+// the drum curve. The default list shows it as the raised pill, the line list
+// as the line under (or beside) the tab. Text colour changes over 150ms and a
+// new panel rises 4px into place over 150ms. Nothing moves on load or resize:
+// the panel only rises after the user has changed tab, and the indicator jumps
+// while the list is resizing. Reduced motion: the indicator jumps, panels fade.
+
 function Tabs({
   className,
   orientation = "horizontal",
+  onValueChange,
   ...props
 }: TabsPrimitive.Root.Props) {
+  const [changed, setChanged] = React.useState(false)
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
       data-orientation={orientation}
+      data-changed={changed || undefined}
+      onValueChange={(value, details) => {
+        setChanged(true)
+        onValueChange?.(value, details)
+      }}
       className={cn(
         "group/tabs flex gap-2 data-horizontal:flex-col",
         className
@@ -37,18 +52,52 @@ const tabsListVariants = cva(
   }
 )
 
+// While the list resizes, the indicator follows without gliding.
+function useResizing<E extends HTMLElement>() {
+  const [list, setList] = React.useState<E | null>(null)
+  React.useEffect(() => {
+    if (!list) return
+    let timer: number | undefined
+    const resize = new ResizeObserver(() => {
+      list.setAttribute("data-resizing", "")
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => list.removeAttribute("data-resizing"), 120)
+    })
+    resize.observe(list)
+    return () => {
+      resize.disconnect()
+      window.clearTimeout(timer)
+    }
+  }, [list])
+  return setList
+}
+
 function TabsList({
   className,
   variant = "default",
+  children,
   ...props
 }: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
+  const ref = useResizing<HTMLDivElement>()
   return (
     <TabsPrimitive.List
+      ref={ref}
       data-slot="tabs-list"
       data-variant={variant}
-      className={cn(tabsListVariants({ variant }), className)}
+      className={cn("relative", tabsListVariants({ variant }), className)}
       {...props}
-    />
+    >
+      <TabsPrimitive.Indicator
+        data-slot="tabs-indicator"
+        className={cn(
+          "pointer-events-none absolute top-0 left-0 transition-[translate,width,height] duration-move ease-drum group-data-resizing/tabs-list:transition-none motion-reduce:transition-none",
+          variant === "line"
+            ? "bg-foreground group-data-horizontal/tabs:h-0.5 group-data-horizontal/tabs:w-(--active-tab-width) group-data-horizontal/tabs:translate-x-(--active-tab-left) group-data-horizontal/tabs:translate-y-[calc(var(--active-tab-top)+var(--active-tab-height)+3px)] group-data-vertical/tabs:h-(--active-tab-height) group-data-vertical/tabs:w-0.5 group-data-vertical/tabs:translate-x-[calc(var(--active-tab-left)+var(--active-tab-width)+2px)] group-data-vertical/tabs:translate-y-(--active-tab-top)"
+            : "h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) rounded-md border border-transparent bg-background shadow-sm dark:border-input dark:bg-input/30"
+        )}
+      />
+      {children}
+    </TabsPrimitive.List>
   )
 }
 
@@ -57,10 +106,8 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
       className={cn(
-        "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent",
-        "data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground",
-        "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
+        "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-foreground/60 transition-colors duration-quick group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 motion-reduce:transition-none dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "data-active:text-foreground dark:data-active:text-foreground",
         className
       )}
       {...props}
@@ -72,7 +119,10 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
   return (
     <TabsPrimitive.Panel
       data-slot="tabs-content"
-      className={cn("flex-1 text-sm outline-none", className)}
+      className={cn(
+        "flex-1 text-sm outline-none group-data-changed/tabs:animate-in group-data-changed/tabs:fade-in-0 group-data-changed/tabs:duration-quick group-data-changed/tabs:ease-drum motion-safe:group-data-changed/tabs:slide-in-from-bottom-1",
+        className
+      )}
       {...props}
     />
   )

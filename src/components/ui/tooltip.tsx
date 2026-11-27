@@ -40,11 +40,11 @@ function TooltipBeak() {
         className="shrink-0 group-data-[side=bottom]/beak:rotate-180 group-data-[side=inline-end]/beak:rotate-90 group-data-[side=inline-start]/beak:-rotate-90 group-data-[side=left]/beak:-rotate-90 group-data-[side=right]/beak:rotate-90"
       >
         <path
-          className="fill-tooltip"
+          className="fill-[color-mix(in_oklab,var(--tooltip)_55%,var(--background))]"
           d="M 30.547 1 C 28.932 1 24.337 1.419 20.217 5 C 19.05 6.012 17.983 7.134 17.031 8.35 C 16.241 9.363 14.567 9.363 13.777 8.35 C 12.825 7.134 11.758 6.012 10.591 5 C 6.47 1.419 2.339 1 0.424 1 L 0.424 0 L 30.547 0 Z"
         />
         <path
-          className="fill-tooltip-border"
+          className="fill-[color-mix(in_oklab,var(--tooltip-border)_80%,var(--background))]"
           d="M 0.398 1 C 2.314 1 6.446 1.42 10.565 5 C 11.732 6.013 12.799 7.135 13.752 8.352 C 14.517 9.332 16.112 9.363 16.93 8.443 L 17.006 8.352 C 17.958 7.135 19.025 6.013 20.192 5 C 24.312 1.42 28.907 1 30.522 1 L 30.522 2 C 29.039 2 24.718 2.392 20.849 5.755 C 19.731 6.725 18.708 7.8 17.795 8.965 C 16.605 10.492 14.153 10.492 12.963 8.965 C 12.05 7.8 11.027 6.725 9.909 5.755 C 6.271 2.593 2.645 2.059 0.753 2.005 L 0.398 2 Z"
         />
       </svg>
@@ -52,6 +52,10 @@ function TooltipBeak() {
   )
 }
 
+// Glass: the tooltip colour at 55 percent over a 6px backdrop blur, the grain
+// on top, and the border at 80 percent. The beak takes the same fill and edge
+// as they show over the page background, mixed solid, so it still covers the
+// border where it opens and reads as one piece with the body.
 // Plain: one line with a beak. With a hint: the name in weight 500 and the
 // hint on a second line in muted text, no beak, closer to the trigger.
 function TooltipContent({
@@ -80,7 +84,9 @@ function TooltipContent({
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"
           className={cn(
-            "z-50 w-fit max-w-xs origin-(--transform-origin) rounded-lg border border-tooltip-border bg-tooltip px-2.5 text-xs text-tooltip-foreground shadow-2xs dark:shadow-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm **:data-[slot=kbd]:bg-muted! **:data-[slot=kbd]:text-muted-foreground! data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+            "z-50 w-fit max-w-xs origin-(--transform-origin) rounded-lg border border-tooltip-border/80 bg-tooltip/55 bg-(image:--grain) px-2.5 text-xs text-tooltip-foreground shadow-2xs backdrop-blur-[6px] dark:shadow-none **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm **:data-[slot=kbd]:bg-muted! **:data-[slot=kbd]:text-muted-foreground!",
+            // In: 150ms, a 4px drop toward the trigger on the drum curve. Out: a 100ms fade.
+            "data-open:animate-in data-open:fade-in-0 data-open:duration-quick data-open:ease-drum data-closed:animate-out data-closed:fade-out-0 data-closed:duration-overlay data-closed:ease-even motion-safe:data-[side=bottom]:slide-in-from-top-1 motion-safe:data-[side=inline-end]:slide-in-from-left-1 motion-safe:data-[side=inline-start]:slide-in-from-right-1 motion-safe:data-[side=left]:slide-in-from-right-1 motion-safe:data-[side=right]:slide-in-from-left-1 motion-safe:data-[side=top]:slide-in-from-bottom-1",
             hint
               ? "flex flex-col py-[7px]"
               : "inline-flex items-center gap-1.5 py-[5px] has-data-[slot=kbd]:pr-1.5",
