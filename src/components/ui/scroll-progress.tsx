@@ -77,6 +77,13 @@ function useTickVisibility() {
   return { visible, scrolled, enter, leave }
 }
 
+// Graded peak: the current tick 14px, its neighbours 10px, the rest 7px.
+function tickClass(distance: number) {
+  if (distance === 0) return "w-3.5 bg-foreground"
+  if (distance === 1) return "w-2.5 bg-muted-foreground/60"
+  return "w-[7px] bg-muted-foreground/60"
+}
+
 // Right aligned, so the current tick grows to the left.
 function Ticks({ count, index, visible, className }: { count: number; index: number; visible: boolean; className?: string }) {
   return (
@@ -92,10 +99,7 @@ function Ticks({ count, index, visible, className }: { count: number; index: num
       {Array.from({ length: count }, (_, i) => (
         <span
           key={i}
-          className={cn(
-            "h-0.5 rounded-full",
-            i === index ? "w-3.5 bg-foreground" : "w-[7px] bg-muted-foreground/60"
-          )}
+          className={cn("h-0.5 rounded-full", tickClass(Math.abs(i - index)))}
         />
       ))}
     </div>
