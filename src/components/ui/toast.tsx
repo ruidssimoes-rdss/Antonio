@@ -132,14 +132,11 @@ function ToastClose({
   )
 }
 
-// Status tones for the icon only. António has no success, info or warning
-// tokens yet, so those three are --destructive turned to another hue at a
-// softer chroma: they keep its lightness in Day and Night. Error is
-// --destructive itself.
+// Status tones for the icon only, from the status tokens in globals.css.
 const statusTone = {
-  success: "text-[oklch(from_var(--destructive)_l_calc(c*0.6)_150)]",
-  info: "text-[oklch(from_var(--destructive)_l_calc(c*0.6)_250)]",
-  warning: "text-[oklch(from_var(--destructive)_l_calc(c*0.6)_70)]",
+  success: "text-success",
+  info: "text-info",
+  warning: "text-warning",
   error: "text-destructive",
 }
 

@@ -13,6 +13,8 @@ import {
   CheckboxCheckedIcon,
   CheckboxGroupIcon,
   CircleAlertIcon,
+  CircleDotIcon,
+  ClockIcon,
   CodeSquareIcon,
   ComboboxIcon,
   CommandIcon,
@@ -22,7 +24,10 @@ import {
   DatePickerIcon,
   DrawerIcon,
   DropdownIcon,
+  EyeIcon,
   FeedLayoutIcon,
+  FileIcon,
+  FileTextIcon,
   HighlighterIcon,
   HorizontalRuleIcon,
   InboxIcon,
@@ -33,6 +38,7 @@ import {
   LayoutSplitIcon,
   LibraryIcon,
   LinkIcon,
+  ListViewIcon,
   LoaderCircleIcon,
   MenuSquareIcon,
   MessageIcon,
@@ -44,11 +50,14 @@ import {
   PageDotsIcon,
   PanelTopIcon,
   PaperclipIcon,
+  PencilIcon,
+  PlusIcon,
   PopoverIcon,
   QuotaBarIcon,
   RadioGroupIcon,
   RequiredFieldIcon,
   SearchFieldIcon,
+  SearchIcon,
   SegmentedControlIcon,
   SelectBoxIcon,
   SideSheetIcon,
@@ -57,6 +66,7 @@ import {
   SliderHorizontalIcon,
   TableIcon,
   TabsIcon,
+  TagIcon,
   TextInputIcon,
   TextareaIcon,
   ToggleListIcon,
@@ -74,6 +84,7 @@ import { AlertDemo } from "./demos/alert"
 import { AlertDialogDemo } from "./demos/alert-dialog"
 import { AspectRatioDemo } from "./demos/aspect-ratio"
 import { AttachmentDemo } from "./demos/attachment"
+import { AutocompleteDemo } from "./demos/autocomplete"
 import { AvatarDemo } from "./demos/avatar"
 import { BadgeDemo } from "./demos/badge"
 import { BreadcrumbDemo } from "./demos/breadcrumb"
@@ -90,11 +101,15 @@ import { CollapsibleDemo } from "./demos/collapsible"
 import { ComboboxDemo } from "./demos/combobox"
 import { CommandDemo } from "./demos/command"
 import { ContextMenuDemo } from "./demos/context-menu"
+import { DatePickerDemo } from "./demos/date-picker"
 import { DialogDemo } from "./demos/dialog"
 import { DrawerDemo } from "./demos/drawer"
 import { EmptyDemo } from "./demos/empty"
 import { FieldDemo } from "./demos/field"
+import { FileUploadDemo } from "./demos/file-upload"
+import { FormDemo } from "./demos/form"
 import { HoverCardDemo } from "./demos/hover-card"
+import { InlineEditDemo } from "./demos/inline-edit"
 import { InputDemo } from "./demos/input"
 import { InputGroupDemo } from "./demos/input-group"
 import { InputOtpDemo } from "./demos/input-otp"
@@ -109,14 +124,20 @@ import { MessageScrollerDemo } from "./demos/message-scroller"
 import { NativeSelectDemo } from "./demos/native-select"
 import { NavItemDemo } from "./demos/nav-item"
 import { NavigationMenuDemo } from "./demos/navigation-menu"
+import { NumberFieldDemo } from "./demos/number-field"
 import { PaginationDemo } from "./demos/pagination"
+import { PasswordInputDemo } from "./demos/password-input"
 import { PopoverDemo } from "./demos/popover"
 import { ProgressDemo } from "./demos/progress"
 import { QuestionnaireDemo } from "./demos/questionnaire"
 import { RadioGroupDemo } from "./demos/radio-group"
+import { RangeSliderDemo } from "./demos/range-slider"
+import { RatingDemo } from "./demos/rating"
 import { ResizableDemo } from "./demos/resizable"
 import { ScrollAreaDemo } from "./demos/scroll-area"
 import { ScrollProgressDemo } from "./demos/scroll-progress"
+import { SearchInputDemo } from "./demos/search-input"
+import { SegmentedControlDemo } from "./demos/segmented-control"
 import { SelectDemo } from "./demos/select"
 import { SeparatorDemo } from "./demos/separator"
 import { SheetDemo } from "./demos/sheet"
@@ -127,7 +148,9 @@ import { SpinnerDemo } from "./demos/spinner"
 import { SwitchDemo } from "./demos/switch"
 import { TableDemo } from "./demos/table"
 import { TabsDemo } from "./demos/tabs"
+import { TagsInputDemo } from "./demos/tags-input"
 import { TextareaDemo } from "./demos/textarea"
+import { TimePickerDemo } from "./demos/time-picker"
 import { ToastDemo } from "./demos/toast"
 import { ToggleDemo } from "./demos/toggle"
 import { ToggleGroupDemo } from "./demos/toggle-group"
@@ -323,6 +346,47 @@ import {
       "Files someone has added or is uploading, in a form or a message.",
       "Set state to idle, uploading, processing, error or done so people see progress.",
       "Group several in AttachmentGroup. Use Item for list rows that are not files.",
+    ],
+  },
+  {
+    slug: "autocomplete",
+    name: "Autocomplete",
+    group: "Inputs",
+    icon: ListViewIcon,
+    description: "A text field that suggests matches as it is typed in, and keeps whatever is typed.",
+    Demo: AutocompleteDemo,
+    code: `import { SearchIcon } from "@/components/icons"
+import {
+  Autocomplete,
+  AutocompleteContent,
+  AutocompleteEmpty,
+  AutocompleteHighlight,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+} from "@/components/ui/autocomplete"
+
+const [query, setQuery] = React.useState("")
+
+<Autocomplete items={pieces} value={query} onValueChange={setQuery}>
+  <AutocompleteInput aria-label="Piece" placeholder="Name a piece">
+    <SearchIcon />
+  </AutocompleteInput>
+  <AutocompleteContent>
+    <AutocompleteEmpty>No piece matches. The text stays as typed.</AutocompleteEmpty>
+    <AutocompleteList>
+      {(item: string) => (
+        <AutocompleteItem key={item} value={item}>
+          <AutocompleteHighlight text={item} query={query} />
+        </AutocompleteItem>
+      )}
+    </AutocompleteList>
+  </AutocompleteContent>
+</Autocomplete>`,
+    use: [
+      "Free text with help, like a city, a name or a search, where any answer is allowed.",
+      "The matched part of each suggestion shows in weight 500.",
+      "When the answer must be one of the options, use Combobox or Select.",
     ],
   },
   {
@@ -815,6 +879,45 @@ import { Kbd } from "@/components/ui/kbd"
     ],
   },
   {
+    slug: "date-picker",
+    name: "Date Picker",
+    group: "Inputs",
+    icon: DatePickerIcon,
+    description: "A field that opens a calendar to pick one date or a range, with optional presets.",
+    Demo: DatePickerDemo,
+    code: `import { DatePicker, DateRangePicker } from "@/components/ui/date-picker"
+
+<DatePicker aria-label="Tag due" defaultValue={new Date(2026, 11, 4)} className="w-64" />
+
+<DateRangePicker
+  aria-label="Release week"
+  defaultValue={{ from: new Date(2026, 10, 30), to: new Date(2026, 11, 4) }}
+/>
+
+<DatePicker
+  aria-label="Review on"
+  // A function, so Today is read when the picker opens.
+  presets={() => [
+    { label: "Today", date: startOfToday() },
+    { label: "Tomorrow", date: addDays(startOfToday(), 1) },
+  ]}
+/>
+
+<DatePicker
+  aria-label="Handover"
+  disabledDays={[{ dayOfWeek: [0, 6] }, { before: new Date(2026, 11, 1) }]}
+/>
+
+<DatePicker label="Tag due" defaultValue={new Date(2026, 11, 4)} />
+<DatePicker aria-label="Tag due" invalid />
+<DatePicker aria-label="Tag due" disabled />`,
+    use: [
+      "Dates people pick rather than type, like a due date or a booking.",
+      "Add presets for the dates people pick most. Disable days that cannot be chosen.",
+      "For a whole month on the page, use Calendar. For a time, add Time Picker.",
+    ],
+  },
+  {
     slug: "dialog",
     name: "Dialog",
     group: "Overlays",
@@ -948,6 +1051,75 @@ import { Input } from "@/components/ui/input"
     ],
   },
   {
+    slug: "file-upload",
+    name: "File Upload",
+    group: "Inputs",
+    icon: FileIcon,
+    description: "A drop zone and file list with size, progress and errors, or a compact button for one file.",
+    Demo: FileUploadDemo,
+    code: `import { FileDropZone, FileList, FileListItem, FileUploadButton } from "@/components/ui/file-upload"
+
+<FileDropZone onFiles={add} accept=".pdf,.png,.jpg" hint="PDF, PNG or JPG, up to 10 MB each" />
+
+<FileList aria-label="Attached files">
+  <FileListItem name="Brand guide.pdf" size={2516582} progress={100} onRemove={remove} />
+  <FileListItem name="Tomás Amaro headshot.jpg" size={845000} progress={64} onRemove={remove} />
+  <FileListItem name="Site map.png" size={14890000} error="Over the 10 MB limit." onRemove={remove} />
+</FileList>
+
+<FileUploadButton file={file} onFile={setFile} accept=".pdf" />`,
+    use: [
+      "Attaching documents or images. The drop zone is also a button that opens the file picker.",
+      "Show each file's progress and its own error; one bad file never blocks the others.",
+      "For one file in a form, use the compact button.",
+    ],
+  },
+  {
+    slug: "form",
+    name: "Form",
+    group: "Inputs",
+    icon: FileTextIcon,
+    description: "A form in fieldsets with legends, help text, errors shown on submit, and its actions.",
+    Demo: FormDemo,
+    code: `import { Button } from "@/components/ui/button"
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
+import { Fieldset, FieldsetLegend, Form, FormActions } from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
+
+<Form
+  aria-label="Request access"
+  onSubmit={(event) => {
+    event.preventDefault()
+    setErrors(check(Object.fromEntries(new FormData(event.currentTarget))))
+  }}
+>
+  <Fieldset>
+    <FieldsetLegend>Contact</FieldsetLegend>
+    <FieldGroup>
+      <Field data-invalid={!!errors.name || undefined}>
+        <FieldLabel htmlFor="name">Full name</FieldLabel>
+        <Input id="name" name="name" placeholder="Tomás Amaro" aria-invalid={!!errors.name || undefined} />
+        <FieldError>{errors.name}</FieldError>
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="email">Work email</FieldLabel>
+        <Input id="email" name="email" type="email" />
+        <FieldDescription>Release notes go to this address.</FieldDescription>
+      </Field>
+    </FieldGroup>
+  </Fieldset>
+  <FormActions>
+    <Button type="reset" variant="outline">Cancel</Button>
+    <Button type="submit">Request access</Button>
+  </FormActions>
+</Form>`,
+    use: [
+      "Any set of fields sent together. Group related fields in a fieldset with a legend.",
+      "Check on submit, show each error under its field and move focus to the first one.",
+      "Put the main action last, with Cancel beside it.",
+    ],
+  },
+  {
     slug: "hover-card",
     name: "Hover Card",
     group: "Overlays",
@@ -973,6 +1145,29 @@ import {
       "A preview of a person or a piece behind a link, for those who want it.",
       "It does not open on touch, so never put something essential inside.",
       "Use Tooltip for a short label. Use Popover when the content has buttons or fields.",
+    ],
+  },
+  {
+    slug: "inline-edit",
+    name: "Inline Edit",
+    group: "Inputs",
+    icon: PencilIcon,
+    description: "Text that turns into a field on click or Enter, saves with Enter and cancels with Escape.",
+    Demo: InlineEditDemo,
+    code: `import { InlineEdit } from "@/components/ui/inline-edit"
+
+<InlineEdit aria-label="Release name" size="title" defaultValue="Release 1.0" onSave={save} />
+<InlineEdit aria-label="Owner" defaultValue="Tomás Amaro" onSave={save} />
+
+// onSave can be async; return a message to keep the field open with an error.
+async function save(value: string) {
+  const result = await rename(value)
+  if (!result.ok) return "A name is needed."
+}`,
+    use: [
+      "Renaming in place, like a page title or a row's name, where a whole form is too much.",
+      "Leaving the field saves too. Escape puts the old text back.",
+      "For several fields at once, use a Form or a Dialog.",
     ],
   },
   {
@@ -1477,6 +1672,35 @@ import { NavItem, NavItemChildren, NavItemTrailing } from "@/components/ui/nav-i
     ],
   },
   {
+    slug: "number-field",
+    name: "Number Field",
+    group: "Inputs",
+    icon: PlusIcon,
+    description: "A field for numbers with steppers, limits, steps and an optional currency or percent sign.",
+    Demo: NumberFieldDemo,
+    code: `import { NumberField } from "@/components/ui/number-field"
+
+<NumberField aria-label="Seats" defaultValue={5} min={1} max={20} />
+<NumberField aria-label="Page size" defaultValue={25} step={5} />
+
+<NumberField
+  aria-label="Budget in euros"
+  prefix="€"
+  locale="pt-PT"
+  format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
+  defaultValue={1250}
+/>
+
+<NumberField aria-label="Discount" suffix="%" defaultValue={15} min={0} max={100} />
+<NumberField aria-label="Seats" disabled />
+<NumberField aria-label="Seats" invalid />`,
+    use: [
+      "Counts, amounts and percentages. Arrow keys step; Shift steps by ten.",
+      "Set min and max so the steppers stop at the limits.",
+      "For a rough value on a scale, use Slider.",
+    ],
+  },
+  {
     slug: "pagination",
     name: "Pagination",
     group: "Navigation",
@@ -1507,6 +1731,27 @@ import { NavItem, NavItemChildren, NavItemTrailing } from "@/components/ui/nav-i
       "Under a table or list when people need to jump to a known page or share a link to one.",
       "For feeds people just read through, load more as they scroll instead.",
       "Keep it with the list it controls.",
+    ],
+  },
+  {
+    slug: "password-input",
+    name: "Password Input",
+    group: "Inputs",
+    icon: EyeIcon,
+    description: "A password field with a Show and Hide button and an optional strength hint.",
+    Demo: PasswordInputDemo,
+    code: `import { FieldError } from "@/components/ui/field"
+import { PasswordInput } from "@/components/ui/password-input"
+
+<PasswordInput aria-label="Password" />
+<PasswordInput aria-label="New password" strength />
+
+<PasswordInput aria-label="Password" invalid />
+<FieldError>Use 8 or more characters.</FieldError>`,
+    use: [
+      "Signing in and choosing a password.",
+      "Add the strength hint only when a new password is being chosen.",
+      "Say the rules up front, under the field, rather than only after a failed try.",
     ],
   },
   {
@@ -1636,6 +1881,49 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     ],
   },
   {
+    slug: "range-slider",
+    name: "Range Slider",
+    group: "Inputs",
+    icon: SliderHorizontalIcon,
+    description: "A slider with two thumbs for a low and a high value, with an optional minimum gap.",
+    Demo: RangeSliderDemo,
+    code: `import { RangeSlider } from "@/components/ui/range-slider"
+
+<RangeSlider label="Price" defaultValue={[20, 80]} format={(v) => "€" + v} />
+
+<RangeSlider
+  label="Office hours"
+  min={6}
+  max={22}
+  minGap={2}
+  defaultValue={[9, 11]}
+  format={(v) => v + ":00"}
+/>`,
+    use: [
+      "Filtering by a span, like a price or a time window.",
+      "Set minGap when the two ends must stay apart.",
+      "For exact numbers, pair it with two Number Fields or use them instead.",
+    ],
+  },
+  {
+    slug: "rating",
+    name: "Rating",
+    group: "Inputs",
+    icon: CircleDotIcon,
+    description: "Five marks to give a score, or to show one read only, halves included.",
+    Demo: RatingDemo,
+    code: `import { Rating, RatingDisplay } from "@/components/ui/rating"
+
+<Rating aria-label="Rate Date Picker" value={score} onValueChange={setScore} />
+
+<RatingDisplay value={4.5} />`,
+    use: [
+      "A quick score from 1 to 5. Arrow keys move it, like any radio group.",
+      "Read only shows averages, with halves, next to the number of reviews.",
+      "For a precise score, use Number Field or Slider.",
+    ],
+  },
+  {
     slug: "resizable",
     name: "Resizable",
     group: "Layout",
@@ -1703,6 +1991,49 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
       "Any box or panel that scrolls on its own, like a side list, a preview or a code panel.",
       "Give it a height or a max height. Padding goes on the content inside.",
       "Use PageScrollProgress once on a page to track the window.",
+    ],
+  },
+  {
+    slug: "search-input",
+    name: "Search Input",
+    group: "Inputs",
+    icon: SearchIcon,
+    description: "A search field with a clear button, a loading state and a shortcut key cap.",
+    Demo: SearchInputDemo,
+    code: `import { SearchInput } from "@/components/ui/search-input"
+
+<SearchInput aria-label="Search the Library" placeholder="Search the Library" shortcut="⌘K" />
+<SearchInput aria-label="Search tokens" defaultValue="control-hover" />
+<SearchInput aria-label="Search releases" value={query} onValueChange={setQuery} loading={loading} />`,
+    use: [
+      "Searching or filtering a page or list. Escape and the clear button empty it.",
+      "Show the spinner while results load, in place of the clear button.",
+      "To search the whole site from anywhere, use Command.",
+    ],
+  },
+  {
+    slug: "segmented-control",
+    name: "Segmented Control",
+    group: "Inputs",
+    icon: SegmentedControlIcon,
+    description: "A few options on one track where exactly one is on, like a view or a theme.",
+    Demo: SegmentedControlDemo,
+    code: `import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
+
+<SegmentedControl aria-label="Theme" defaultValue="day">
+  <SegmentedControlItem value="day">Day</SegmentedControlItem>
+  <SegmentedControlItem value="night">Night</SegmentedControlItem>
+  <SegmentedControlItem value="system">System</SegmentedControlItem>
+</SegmentedControl>
+
+<SegmentedControl aria-label="Period" defaultValue="month" fullWidth size="sm">
+  <SegmentedControlItem value="week">Week</SegmentedControlItem>
+  <SegmentedControlItem value="month">Month</SegmentedControlItem>
+</SegmentedControl>`,
+    use: [
+      "Two to five short options that switch a view or a setting at once.",
+      "One is always on. For on and off buttons where several can be on, use Toggle Group.",
+      "For more options, or ones with long names, use Select or Tabs.",
     ],
   },
   {
@@ -2088,6 +2419,24 @@ import { Label } from "@/components/ui/label"
     ],
   },
   {
+    slug: "tags-input",
+    name: "Tags Input",
+    group: "Inputs",
+    icon: TagIcon,
+    description: "A field that turns typed words into removable chips, with an optional limit and suggestions.",
+    Demo: TagsInputDemo,
+    code: `import { TagsInput } from "@/components/ui/tags-input"
+
+<TagsInput aria-label="Labels" placeholder="Add a label" defaultValue={["Release 1.0", "Night"]} />
+<TagsInput aria-label="Reviewers" max={3} />
+<TagsInput aria-label="Pieces" suggestions={["Button", "Card", "Dialog"]} />`,
+    use: [
+      "Free labels, keywords or email addresses. Enter adds, Backspace removes the last.",
+      "Add suggestions when there is a known list; free text is still allowed.",
+      "When only listed options are allowed, use Combobox with multiple.",
+    ],
+  },
+  {
     slug: "textarea",
     name: "Textarea",
     group: "Inputs",
@@ -2114,6 +2463,32 @@ import { Textarea } from "@/components/ui/textarea"
       "Notes, descriptions and messages that run past one line.",
       "Wrap it in Field for a label and help text.",
       "For a name, a value or anything short, use Input.",
+    ],
+  },
+  {
+    slug: "time-picker",
+    name: "Time Picker",
+    group: "Inputs",
+    icon: ClockIcon,
+    description: "A time field with hour and minute segments, 24 or 12 hour, stepped by arrow keys.",
+    Demo: TimePickerDemo,
+    code: `import { DateTimePicker, TimePicker } from "@/components/ui/time-picker"
+
+<TimePicker aria-label="Standup" defaultValue="14:30" />
+<TimePicker aria-label="Review call" hourCycle={12} defaultValue="09:00" />
+<TimePicker aria-label="Slot" step={15} defaultValue="10:15" />
+<TimePicker aria-label="Standup" disabled />
+
+<DateTimePicker
+  aria-label="Release tag"
+  defaultDate={new Date(2026, 11, 4)}
+  defaultTime="16:00"
+  step={15}
+/>`,
+    use: [
+      "A time of day. Type the digits, or step with the arrow keys; Left and Right move between parts.",
+      "Set step for slots, like every 15 minutes. A time off the step shows as invalid.",
+      "Use Date Time Picker when the date and time are one moment.",
     ],
   },
   {
