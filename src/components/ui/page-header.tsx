@@ -1,0 +1,128 @@
+"use client"
+
+import * as React from "react"
+import { cn } from "cn"
+
+import { MoreHorizontalIcon, type IconComponent } from "@/components/icons"
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
+// Page Header: an optional Breadcrumb, the page title, a subtitle and the
+// page's actions. It is a size container, so it answers its own width, not
+// the window's: below 448px the secondary actions fold into a More menu and
+// only the primary action stays on screen.
+
+function PageHeader({ className, ...props }: React.ComponentProps<"header">) {
+  return (
+    <header
+      data-slot="page-header"
+      className={cn("@container/page-header flex w-full min-w-0 flex-col gap-3", className)}
+      {...props}
+    />
+  )
+}
+
+// The title row: title and subtitle on the start side, actions on the end.
+function PageHeaderRow({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="page-header-row"
+      className={cn("flex min-w-0 items-start justify-between gap-4", className)}
+      {...props}
+    />
+  )
+}
+
+function PageHeaderContent({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="page-header-content" className={cn("flex min-w-0 flex-col gap-1", className)} {...props} />
+}
+
+function PageHeaderTitle({ className, ...props }: React.ComponentProps<"h1">) {
+  return (
+    <h1
+      data-slot="page-header-title"
+      className={cn("truncate text-xl font-medium tracking-tight text-foreground", className)}
+      {...props}
+    />
+  )
+}
+
+function PageHeaderDescription({ className, ...props }: React.ComponentProps<"p">) {
+  return <p data-slot="page-header-description" className={cn("text-sm text-muted-foreground", className)} {...props} />
+}
+
+type PageHeaderAction = {
+  label: string
+  onClick?: () => void
+  icon?: IconComponent
+  variant?: "destructive"
+}
+
+// Secondary actions sit before the primary one, as in a Card footer. When
+// the header is narrow they move into the More menu, in the same order.
+function PageHeaderActions({
+  primary,
+  secondary = [],
+  className,
+}: {
+  primary?: PageHeaderAction
+  secondary?: PageHeaderAction[]
+  className?: string
+}) {
+  return (
+    <div data-slot="page-header-actions" className={cn("flex shrink-0 items-center gap-2", className)}>
+      {secondary.length > 0 && (
+        <>
+          <div className="hidden items-center gap-2 @md/page-header:flex">
+            {secondary.map((action) => (
+              <Button
+                key={action.label}
+                variant={action.variant === "destructive" ? "destructive" : "outline"}
+                onClick={action.onClick}
+              >
+                {action.icon && <action.icon data-icon="inline-start" />}
+                {action.label}
+              </Button>
+            ))}
+          </div>
+          <div className="@md/page-header:hidden">
+            <DropdownMenu>
+              <DropdownMenuTrigger render={<Button variant="outline" size="icon" aria-label="More actions" />}>
+                <MoreHorizontalIcon />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                {secondary.map((action) => (
+                  <DropdownMenuItem key={action.label} variant={action.variant} onClick={action.onClick}>
+                    {action.icon && <action.icon />}
+                    {action.label}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </>
+      )}
+      {primary && (
+        <Button onClick={primary.onClick}>
+          {primary.icon && <primary.icon data-icon="inline-start" />}
+          {primary.label}
+        </Button>
+      )}
+    </div>
+  )
+}
+
+export {
+  PageHeader,
+  PageHeaderRow,
+  PageHeaderContent,
+  PageHeaderTitle,
+  PageHeaderDescription,
+  PageHeaderActions,
+  type PageHeaderAction,
+}
