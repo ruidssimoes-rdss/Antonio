@@ -16,8 +16,8 @@ function ThemeToggle() {
       aria-label="Switch between light and dark"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
-      <MoonIcon className="dark:hidden" />
-      <SunIcon className="hidden dark:block" />
+      <MoonIcon className="size-3.5 dark:hidden" strokeWidth={16 / 14} />
+      <SunIcon className="hidden size-3.5 dark:block" strokeWidth={16 / 14} />
     </Button>
   )
 }
