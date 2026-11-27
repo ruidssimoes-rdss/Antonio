@@ -1,3 +1,4 @@
+27 Nov 2026. Homepage E: regular headline, word drum, release card.
 27 Nov 2026. Report for landing-06 in docs/briefs/REPORT-landing-06.md.
 27 Nov 2026. Landing layout: fixed wordmark and fixed mountain panel (10px strip on phones, 80px from 640px, the --field width from 1024px), one content column left of it, hero margins that put the active line at mid height, actions after the hero, credit 40px below. The 1280px stacking is gone. The list's wheel takes over the column only while the page fits the window.
 27 Nov 2026. Report for landing-05 in docs/briefs/REPORT-landing-05.md.

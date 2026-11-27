@@ -1,0 +1,149 @@
+"use client"
+
+import * as React from "react"
+
+const words = [
+  "Command menu",
+  "Buttons",
+  "Day & Night",
+  "Forms",
+  "Data display",
+  "Any space",
+  "Selection",
+  "Any interface",
+]
+
+const sentence = "A system built for cohesion with"
+
+// Opacity by distance from the active word. Further than three is hidden.
+const fade = [1, 0.45, 0.25, 0.1]
+const every = 2200
+
+// Offset of word i from the active word, in -4..3 for eight words.
+function offsetOf(i: number, active: number) {
+  const n = words.length
+  let o = (((i - active) % n) + n) % n
+  if (o > n / 2 - 1) o -= n
+  return o
+}
+
+function place(el: HTMLElement, offset: number) {
+  const distance = Math.abs(offset)
+  el.style.transform = `translateY(calc(var(--lh) * 1.1 * ${offset})) rotateX(${-24 * offset}deg)`
+  el.style.opacity = String(distance <= 3 ? fade[distance] : 0)
+  el.toggleAttribute("data-active", offset === 0)
+}
+
+// "A system built for cohesion with" and a drum of words that rolls one word
+// every 2.2s. The timer only touches the drum's own elements through refs,
+// so nothing else on the page re-renders. The drum pauses while hovered.
+// With reduced motion only the active word shows and nothing moves.
+// Screen readers get one plain sentence instead.
+// From lg the drum sits on the sentence's line; below lg, or when the line
+// does not fit, it drops into its own block under the sentence.
+function WordDrum() {
+  const items = React.useRef<(HTMLSpanElement | null)[]>([])
+  const spoken = React.useRef<HTMLParagraphElement>(null)
+  const box = React.useRef<HTMLSpanElement>(null)
+  const line = React.useRef<HTMLSpanElement>(null)
+  const [wrapped, setWrapped] = React.useState(false)
+
+  // Wrapped when the drum box falls below the sentence's first line.
+  React.useEffect(() => {
+    const drum = box.current
+    const text = line.current
+    const root = drum?.parentElement
+    if (!drum || !text || !root) return
+    const check = () => setWrapped(drum.offsetTop > text.offsetTop + 1)
+    const resize = new ResizeObserver(check)
+    resize.observe(root)
+    return () => resize.disconnect()
+  }, [])
+
+  React.useEffect(() => {
+    const drum = box.current
+    if (!drum) return
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
+    let active = 0
+    let hovering = false
+
+    function render(previous?: number) {
+      items.current.forEach((el, i) => {
+        if (!el) return
+        const offset = offsetOf(i, active)
+        // A word that wraps from the top to the bottom jumps there unseen,
+        // one step below, then slides in like the rest.
+        if (previous !== undefined && offset - offsetOf(i, previous) > 1) {
+          el.style.transition = "none"
+          place(el, offset + 1)
+          void el.offsetHeight
+          el.style.transition = ""
+        }
+        place(el, reduce.matches && offset !== 0 ? 4 : offset)
+      })
+      if (spoken.current) spoken.current.textContent = `${sentence} ${words[active]}.`
+    }
+
+    render()
+    if (reduce.matches) return
+
+    const timer = window.setInterval(() => {
+      if (hovering) return
+      const previous = active
+      active = (active + 1) % words.length
+      render(previous)
+    }, every)
+    const onEnter = () => (hovering = true)
+    const onLeave = () => (hovering = false)
+    drum.addEventListener("pointerenter", onEnter)
+    drum.addEventListener("pointerleave", onLeave)
+    return () => {
+      window.clearInterval(timer)
+      drum.removeEventListener("pointerenter", onEnter)
+      drum.removeEventListener("pointerleave", onLeave)
+    }
+  }, [])
+
+  return (
+    <div
+      data-wrapped={wrapped || undefined}
+      className="group/drum flex flex-col text-2xl leading-7 tracking-[-0.02em] [--lh:28px] sm:text-[32px] sm:leading-9 sm:[--lh:36px] lg:flex-row lg:flex-wrap lg:gap-x-[0.25em]"
+    >
+      <p ref={spoken} className="sr-only">
+        {sentence} {words[0]}.
+      </p>
+      <span ref={line} aria-hidden className="text-foreground">
+        {sentence}
+      </span>
+      {/* Below lg, or wrapped: one row of space under the sentence, then
+          room for the three faded words above the active one, and below. */}
+      <span
+        ref={box}
+        aria-hidden
+        className="relative inline-grid self-start perspective-[600px] select-none max-lg:mt-[calc(var(--lh)*4.3)] max-lg:mb-[calc(var(--lh)*3.3)] group-data-wrapped/drum:mt-[calc(var(--lh)*4.3)] group-data-wrapped/drum:mb-[calc(var(--lh)*3.3)]"
+      >
+        {/* Invisible copies hold the widest word's width and the baseline. */}
+        {words.map((word) => (
+          <span key={word} className="invisible col-start-1 row-start-1 whitespace-nowrap">
+            {word}
+          </span>
+        ))}
+        {words.map((word, i) => (
+          <span
+            key={`${word}-drum`}
+            ref={(el) => {
+              items.current[i] = el
+            }}
+            data-active={i === 0 || undefined}
+            style={{ opacity: i === 0 ? 1 : 0 }}
+            className="absolute top-0 left-0 origin-left whitespace-nowrap text-muted-foreground transition-[transform,opacity] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] data-active:text-foreground motion-reduce:transition-none"
+          >
+            {word}
+          </span>
+        ))}
+      </span>
+    </div>
+  )
+}
+
+export { WordDrum }
