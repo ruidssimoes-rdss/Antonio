@@ -202,7 +202,7 @@ function LibraryOverview({ items, groups }: { items: OverviewItem[]; groups: Gro
         <h1 className="text-sm font-medium">Library</h1>
         <ViewSwitch />
       </div>
-      <div className="mt-3">
+      <div className="mt-10">
         <TypeFilter groups={groups} items={items} value={filter} onChange={setFilter} />
       </div>
       <div className="mt-6">
