@@ -225,7 +225,7 @@ const foundations: Foundation[] = [
     slug: "motion",
     name: "Motion",
     icon: SliderHorizontalIcon,
-    why: "Short fades. Springs on the Slider only.",
+    why: "Short fades. Springs on the Slider and Switch.",
     Art: MotionArt,
     Specimen: MotionSpecimen,
     code: motionCode,

@@ -1,3 +1,4 @@
+27 Nov 2026. Motion 02: Motion timing table and Sidebar code sample match Motion 01; Motion subtitle names the Switch.
 27 Nov 2026. Motion 01: code panel slides away, screen size resizes with a sliding highlight, Day and Night reveal from the toggle, drum soft focus, tooltip drop in on glass, ticks ripple, one moving highlight per control, squish Switch, Sidebar gives its space back.
 27 Nov 2026. Pages 04b: red key caps on destructive rows, Display type matches the landing, key caps in Menubar and Context Menu samples, tile gap.
 27 Nov 2026. Pages 04: Menu B, Slider C with ticks while sliding, Foundations as an index and twelve pages.
