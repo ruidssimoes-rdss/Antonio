@@ -132,31 +132,34 @@ function ToastClose({
   )
 }
 
+// Status tones for the icon only. António has no success, info or warning
+// tokens yet, so those three are --destructive turned to another hue at a
+// softer chroma: they keep its lightness in Day and Night. Error is
+// --destructive itself.
+const statusTone = {
+  success: "text-[oklch(from_var(--destructive)_l_calc(c*0.6)_150)]",
+  info: "text-[oklch(from_var(--destructive)_l_calc(c*0.6)_250)]",
+  warning: "text-[oklch(from_var(--destructive)_l_calc(c*0.6)_70)]",
+  error: "text-destructive",
+}
+
 function ToastIcon({ type }: { type: string | undefined }) {
   let icon: React.ReactNode = null
 
   if (type === "success") {
-    icon = (
-      <CircleCheckIcon aria-hidden="true" />
-    )
+    icon = <CircleCheckIcon className={statusTone.success} aria-hidden="true" />
   }
 
   if (type === "info") {
-    icon = (
-      <InfoIcon aria-hidden="true" />
-    )
+    icon = <InfoIcon className={statusTone.info} aria-hidden="true" />
   }
 
   if (type === "warning") {
-    icon = (
-      <TriangleAlertIcon aria-hidden="true" />
-    )
+    icon = <TriangleAlertIcon className={statusTone.warning} aria-hidden="true" />
   }
 
   if (type === "error") {
-    icon = (
-      <OctagonXIcon className="text-destructive" aria-hidden="true" />
-    )
+    icon = <OctagonXIcon className={statusTone.error} aria-hidden="true" />
   }
 
   if (type === "loading") {

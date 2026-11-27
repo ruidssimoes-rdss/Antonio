@@ -29,12 +29,26 @@ function offsetOf(i: number, active: number) {
   return o
 }
 
+// Each word is two spans: the outer one takes the fade and the blur, the
+// inner one the turn of the drum. A filter runs before its own element's
+// transform, so a blur on the turned span was squashed with it, and on the
+// outer words its soft edge was cut down to a sliver. On the outer span the
+// blur runs on the turned word as it is seen. The perspective is in the
+// transform (the box's 600px, seen from the box's middle, as before), since
+// a filtered span flattens the 3D of what is inside it.
 function place(el: HTMLElement, offset: number, focus = true) {
   const distance = Math.abs(offset)
-  el.style.transform = `translateY(calc(var(--lh) * 1.1 * ${offset})) rotateX(${-24 * offset}deg)`
+  const turn = el.firstElementChild as HTMLElement | null
+  if (turn) turn.style.transform = `perspective(600px) translateY(calc(var(--lh) * 1.1 * ${offset})) rotateX(${-24 * offset}deg)`
   el.style.opacity = String(distance <= 3 ? fade[distance] : 0)
   el.style.filter = focus ? `blur(${blur[Math.min(distance, 3)]}px)` : ""
   el.toggleAttribute("data-active", offset === 0)
+}
+
+function setTransition(el: HTMLElement, value: string) {
+  el.style.transition = value
+  const turn = el.firstElementChild as HTMLElement | null
+  if (turn) turn.style.transition = value
 }
 
 // "A system built for cohesion with" and a drum of words that rolls one word
@@ -78,10 +92,10 @@ function WordDrum() {
         // A word that wraps from the top to the bottom jumps there unseen,
         // one step below, then slides in like the rest.
         if (previous !== undefined && offset - offsetOf(i, previous) > 1) {
-          el.style.transition = "none"
+          setTransition(el, "none")
           place(el, offset + 1)
           void el.offsetHeight
-          el.style.transition = ""
+          setTransition(el, "")
         }
         place(el, reduce.matches && offset !== 0 ? 4 : offset, !reduce.matches)
       })
@@ -124,7 +138,7 @@ function WordDrum() {
       <span
         ref={box}
         aria-hidden
-        className="relative inline-grid self-start perspective-[600px] select-none max-lg:mt-[calc(var(--lh)*4.3)] max-lg:mb-[calc(var(--lh)*3.3)] group-data-wrapped/drum:mt-[calc(var(--lh)*4.3)] group-data-wrapped/drum:mb-[calc(var(--lh)*3.3)]"
+        className="relative inline-grid self-start select-none max-lg:mt-[calc(var(--lh)*4.3)] max-lg:mb-[calc(var(--lh)*3.3)] group-data-wrapped/drum:mt-[calc(var(--lh)*4.3)] group-data-wrapped/drum:mb-[calc(var(--lh)*3.3)]"
       >
         {/* Invisible copies hold the widest word's width and the baseline. */}
         {words.map((word) => (
@@ -140,9 +154,13 @@ function WordDrum() {
             }}
             data-active={i === 0 || undefined}
             style={{ opacity: i === 0 ? 1 : 0 }}
-            className="absolute top-0 left-0 origin-left whitespace-nowrap text-muted-foreground transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] data-active:text-foreground motion-reduce:transition-none"
+            className="absolute inset-x-0 top-0 whitespace-nowrap text-muted-foreground transition-[opacity,filter] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] data-active:text-foreground motion-reduce:transition-none"
           >
-            {word}
+            {/* Full box width, turning about its middle: the same point the
+                box's perspective used to look from. */}
+            <span className="block origin-center transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none">
+              {word}
+            </span>
           </span>
         ))}
       </span>
