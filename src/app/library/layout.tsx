@@ -1,20 +1,25 @@
-import { LibrarySidebar } from "./sidebar"
+import { LayoutDashboardIcon } from "@/components/icons"
+import { LibraryShell } from "./shell"
 import { pieces } from "./pieces"
 
 const links = [
-  { href: "/library", name: "Overview" },
-  ...pieces.map(({ slug, name }) => ({ href: `/library/${slug}`, name })),
+  { href: "/library", name: "Overview", icon: <LayoutDashboardIcon /> },
+  ...pieces.map(({ slug, name, icon: Icon }) => ({ href: `/library/${slug}`, name, icon: <Icon /> })),
 ]
+
+// Runs before the first paint: a closed code panel stays closed on load,
+// with no flash of it open. The workbench keeps the attribute in step.
+const codePanelScript = `try{if(localStorage.getItem("antonio:code-panel")==="closed")document.documentElement.dataset.codePanel="closed"}catch(e){}`
+
+// The same for the overview's List or Grid choice: Grid shows Grid at once.
+const libraryViewScript = `try{if(localStorage.getItem("antonio:library-view")==="grid")document.documentElement.dataset.libraryView="grid"}catch(e){}`
 
 export default function LibraryLayout({ children }: LayoutProps<"/library">) {
   return (
-    <div className="mx-auto grid w-full max-w-[calc(1240px+3rem)] grid-cols-1 gap-10 px-6 md:grid-cols-[200px_minmax(0,1fr)]">
-      <aside className="hidden md:block">
-        <div className="sticky top-14 py-10">
-          <LibrarySidebar links={links} />
-        </div>
-      </aside>
-      <main className="min-w-0 pb-24">{children}</main>
-    </div>
+    <>
+      <script dangerouslySetInnerHTML={{ __html: codePanelScript }} />
+      <script dangerouslySetInnerHTML={{ __html: libraryViewScript }} />
+      <LibraryShell links={links}>{children}</LibraryShell>
+    </>
   )
 }

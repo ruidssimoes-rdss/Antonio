@@ -1,3 +1,12 @@
+27 Nov 2026. Merged landing (Homepage E) and piece-pages (piece pages, Library overview, Scroll Progress, audit fixes) into main. rolling-list.tsx removed.
+27 Nov 2026. Pages 03: Library overview by Rui, graded scroll ticks, Night ceiling at 300.
+27 Nov 2026. Pages 02: selected fill, bordered tooltip with hint form, Scroll Progress piece, fitted workbench, audit fixes.
+27 Nov 2026. Library sidebar: Overview and the pieces one row apart, the old 100px block gone.
+27 Nov 2026. Piece pages: sidebar, workbench with closable code, preview theme, dock header.
+27 Nov 2026. Piece pages: the demo sits in the centre of the stage, both ways, when it is shorter than the stage.
+27 Nov 2026. Report for pieces-01 in docs/briefs/REPORT-pieces-01.md.
+27 Nov 2026. Piece pages after Rui's frame: three columns (sidebar 240, main 1000, empty 240 from 1600px), one screen high, name / description row, toolbar (preview or code, phone, tablet or desktop width, copy, open, previous and next with Option+arrows), stage, when to use it in one line. Bare demo at /library/<slug>/preview. Top bar has no border and lines up with the main column; Foundations and the Library overview are 1000px wide, the overview without the sidebar.
+27 Nov 2026. Every piece has its own iconmcp icon (68 new icons vendored, including the piece page toolbar's).
 27 Nov 2026. Homepage E: regular headline, word drum, release card.
 27 Nov 2026. Report for landing-06 in docs/briefs/REPORT-landing-06.md.
 27 Nov 2026. Landing layout: fixed wordmark and fixed mountain panel (10px strip on phones, 80px from 640px, the --field width from 1024px), one content column left of it, hero margins that put the active line at mid height, actions after the hero, credit 40px below. The 1280px stacking is gone. The list's wheel takes over the column only while the page fits the window.

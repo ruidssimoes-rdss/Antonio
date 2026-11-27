@@ -1,8 +1,58 @@
+"use client"
+
+import { useId, useRef, useState } from "react"
+
+import { DatePickerIcon, PaperclipIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 
 import { Row } from "./row"
+
+// A file field: an Outline button drives a visually hidden file input, and
+// the quiet text beside it names the picked file.
+function FilePicker() {
+  const input = useRef<HTMLInputElement>(null)
+  const status = useId()
+  const [file, setFile] = useState<string | null>(null)
+  return (
+    <div className="flex w-80 items-center gap-3">
+      <Button variant="outline" aria-describedby={status} onClick={() => input.current?.click()}>
+        <PaperclipIcon />
+        Choose file
+      </Button>
+      <span id={status} className="min-w-0 truncate text-sm text-muted-foreground">
+        {file ?? "No file yet"}
+      </span>
+      <input
+        ref={input}
+        type="file"
+        aria-label="Release notes file"
+        tabIndex={-1}
+        className="sr-only"
+        onChange={(event) => setFile(event.target.files?.[0]?.name ?? null)}
+      />
+    </div>
+  )
+}
+
+// The browser's own picker icon is see-through and stretched over the
+// DatePickerIcon at the right end, so clicking the icon still opens it.
+function DateField() {
+  return (
+    <InputGroup className="w-80">
+      <InputGroupInput
+        aria-label="Tag date"
+        type="date"
+        className="[&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-y-0 [&::-webkit-calendar-picker-indicator]:right-0 [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:w-8 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0"
+      />
+      <InputGroupAddon align="inline-end" className="pointer-events-none">
+        <DatePickerIcon />
+      </InputGroupAddon>
+    </InputGroup>
+  )
+}
 
 function InputDemo() {
   return (
@@ -20,8 +70,8 @@ function InputDemo() {
       </Row>
       <Row label="Types">
         <Input aria-label="Search the Library" type="search" placeholder="Search the Library" className="w-80" />
-        <Input aria-label="Tag date" type="date" className="w-80" />
-        <Input aria-label="Release notes file" type="file" className="w-80" />
+        <DateField />
+        <FilePicker />
       </Row>
       <Row label="With a button">
         <div className="flex w-80 gap-2">
