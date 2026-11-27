@@ -20,7 +20,7 @@ const pages = [
   { href: "/library", name: "Library" },
 ]
 
-// The Search button and the command palette it opens. Cmd+K or Ctrl+K opens
+// The Search icon button and the command palette it opens. Cmd+K or Ctrl+K opens
 // it too, only while the landing is on screen.
 function SearchPalette({ pieces }: { pieces: { slug: string; name: string }[] }) {
   const [open, setOpen] = React.useState(false)
@@ -44,9 +44,8 @@ function SearchPalette({ pieces }: { pieces: { slug: string; name: string }[] })
 
   return (
     <>
-      <Button variant="outline" onClick={() => setOpen(true)}>
-        <SearchIcon data-icon="inline-start" />
-        Search
+      <Button variant="outline" size="icon" aria-label="Search" onClick={() => setOpen(true)}>
+        <SearchIcon />
       </Button>
       <CommandDialog
         open={open}
