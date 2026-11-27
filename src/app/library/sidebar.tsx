@@ -9,7 +9,7 @@ type SidebarLink = { href: string; name: string; icon: ReactNode }
 
 // The Library's side list, built from the Nav item. Overview sits on its own
 // row, level with the page title; the pieces follow after one row of space.
-// Only the active link shows its icon, in weight 500 on the muted fill, which
+// Only the active link shows its icon, in weight 500 on the selected fill, which
 // moves the text to 36px.
 function LibrarySidebar({ links }: { links: SidebarLink[] }) {
   const pathname = usePathname()
@@ -24,7 +24,7 @@ function LibrarySidebar({ links }: { links: SidebarLink[] }) {
         aria-current={active ? "page" : undefined}
         className={cn(
           "flex h-7 items-center gap-2.5 rounded-md px-2.5 text-sm text-foreground hover:bg-muted",
-          active && "bg-muted font-medium"
+          active && "bg-selected font-medium hover:bg-selected"
         )}
       >
         {active && icon}

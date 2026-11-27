@@ -1,3 +1,4 @@
+27 Nov 2026. Pages 02: selected fill, bordered tooltip with hint form, Scroll Progress piece, fitted workbench, audit fixes.
 27 Nov 2026. Library sidebar: Overview and the pieces one row apart, the old 100px block gone.
 27 Nov 2026. Piece pages: sidebar, workbench with closable code, preview theme, dock header.
 27 Nov 2026. Piece pages: the demo sits in the centre of the stage, both ways, when it is shorter than the stage.
