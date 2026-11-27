@@ -19,7 +19,7 @@ export default function LibraryLayout({ children }: LayoutProps<"/library">) {
     <>
       <script dangerouslySetInnerHTML={{ __html: codePanelScript }} />
       <script dangerouslySetInnerHTML={{ __html: libraryViewScript }} />
-      <LibraryShell links={links}>{children}</LibraryShell>
+      <LibraryShell links={links} label="Library">{children}</LibraryShell>
     </>
   )
 }

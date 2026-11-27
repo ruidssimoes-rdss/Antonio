@@ -15,9 +15,10 @@ const sections = [
   { href: "/foundations", name: "Foundations", hint: "Colour, type, size and shape", Icon: LayersIcon },
 ]
 
-// A piece page is /library/<slug>, not the overview and not a preview.
+// A piece page is /library/<slug> or /foundations/<slug>, not an overview
+// and not a preview.
 function isPiecePage(pathname: string) {
-  return /^\/library\/[^/]+$/.test(pathname)
+  return /^\/(library|foundations)\/[^/]+$/.test(pathname)
 }
 
 // 56px tall, full width, a hairline below: the wordmark, a dock of icon

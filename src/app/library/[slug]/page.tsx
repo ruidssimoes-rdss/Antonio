@@ -29,7 +29,7 @@ export default async function PiecePage({ params }: PageProps<"/library/[slug]">
 
   return (
     <PieceView
-      slug={slug}
+      previewHref={`/library/${slug}/preview`}
       name={name}
       description={description}
       code={code}

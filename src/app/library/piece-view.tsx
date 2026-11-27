@@ -11,7 +11,7 @@ type Neighbour = { href: string; name: string }
 // One piece page: a title row (name / description), the workbench with the
 // preview and its code, then the previous and next pieces.
 function PieceView({
-  slug,
+  previewHref,
   name,
   description,
   code,
@@ -19,7 +19,7 @@ function PieceView({
   next,
   children,
 }: {
-  slug: string
+  previewHref: string | null
   name: string
   description: string
   code: string
@@ -57,7 +57,7 @@ function PieceView({
         <span className="text-muted-foreground">{description}</span>
       </h1>
 
-      <Workbench slug={slug} code={code}>
+      <Workbench previewHref={previewHref} code={code}>
         {children}
       </Workbench>
 
