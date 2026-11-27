@@ -1,0 +1,41 @@
+import { Fragment } from "react"
+
+import { ScrollProgress } from "@/components/ui/scroll-progress"
+import { Separator } from "@/components/ui/separator"
+
+import { Row } from "./row"
+
+const tags = Array.from({ length: 40 }, (_, i) => `release-0.${40 - i}`)
+
+function TagList({ items }: { items: string[] }) {
+  return (
+    <div className="p-4">
+      <h4 className="mb-4 text-sm leading-none font-medium">Tags</h4>
+      {items.map((tag, i) => (
+        <Fragment key={tag}>
+          {i > 0 && <Separator className="my-2" />}
+          <div className="text-sm">{tag}</div>
+        </Fragment>
+      ))}
+    </div>
+  )
+}
+
+function ScrollProgressDemo() {
+  return (
+    <>
+      <Row label="Long list">
+        <ScrollProgress className="h-80 w-48 rounded-md border">
+          <TagList items={tags} />
+        </ScrollProgress>
+      </Row>
+      <Row label="Fits, so no ticks and no fade">
+        <ScrollProgress className="max-h-80 w-48 rounded-md border">
+          <TagList items={tags.slice(0, 3)} />
+        </ScrollProgress>
+      </Row>
+    </>
+  )
+}
+
+export { ScrollProgressDemo }

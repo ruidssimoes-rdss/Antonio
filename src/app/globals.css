@@ -43,6 +43,11 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-selected: var(--selected);
+  --color-tooltip: var(--tooltip);
+  --color-tooltip-foreground: var(--tooltip-foreground);
+  --color-tooltip-border: var(--tooltip-border);
+  --color-track: var(--track);
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 6px;
@@ -68,7 +73,12 @@
    Steps 975 and 990 added for Night. Red stays stock.
    Focus E: --ring is the keyboard outline on buttons, marks and tabs;
    --field-focus is the darker field edge, --halo the soft ring outside it.
-   Stock border-ring and ring-ring utilities point at --field-focus. */
+   Stock border-ring and ring-ring utilities point at --field-focus.
+   --selected is the fill for every selected or pressed state, a step
+   stronger than the muted hover. --tooltip, --tooltip-foreground and
+   --tooltip-border are the bordered tooltip. --track is the empty part of
+   Progress and Slider, and Skeleton blocks.
+   Night ceiling: no Night value is lighter than 300 #e2e2e1, so text and Primary never glare. */
 :root,
 .light {
   --background: #fcfcfb;
@@ -106,43 +116,53 @@
   --sidebar-accent-foreground: #353535;
   --sidebar-border: #eaeae9;
   --sidebar-ring: #353535;
+  --selected: #efefee;
+  --tooltip: #fcfcfb;
+  --tooltip-foreground: #353535;
+  --tooltip-border: #e2e2e1;
+  --track: #efefee;
 }
 
 .dark {
   --background: #1f1f1e;
-  --foreground: #f8f8f7;
+  --foreground: #e2e2e1;
   --card: #1f1f1e;
-  --card-foreground: #f8f8f7;
+  --card-foreground: #e2e2e1;
   --popover: #1f1f1e;
-  --popover-foreground: #f8f8f7;
-  --primary: #f8f8f7;
+  --popover-foreground: #e2e2e1;
+  --primary: #e2e2e1;
   --primary-foreground: #1f1f1e;
   --secondary: #353535;
-  --secondary-foreground: #f8f8f7;
+  --secondary-foreground: #e2e2e1;
   --muted: #2b2b2b;
   --muted-foreground: #9b9c9b;
   --accent: #2b2b2b;
-  --accent-foreground: #f8f8f7;
+  --accent-foreground: #e2e2e1;
   --destructive: oklch(0.704 0.191 22.216);
   --border: #353535;
   --input: #353535;
-  --ring: #f8f8f7;
+  --ring: #e2e2e1;
   --field-focus: #747574;
-  --halo: rgb(248 248 247 / 9%);
+  --halo: rgb(226 226 225 / 9%);
   --control-edge: #40403f;
-  --chart-1: #f8f8f7;
-  --chart-2: #d9d9d8;
-  --chart-3: #adadac;
-  --chart-4: #808080;
-  --chart-5: #5e5e5d;
+  --chart-1: #e2e2e1;
+  --chart-2: #bebebd;
+  --chart-3: #9b9c9b;
+  --chart-4: #747574;
+  --chart-5: #525352;
   --sidebar: #191918;
-  --sidebar-foreground: #f8f8f7;
-  --sidebar-primary: #f8f8f7;
+  --sidebar-foreground: #e2e2e1;
+  --sidebar-primary: #e2e2e1;
   --sidebar-primary-foreground: #1f1f1e;
   --sidebar-accent: #2b2b2b;
-  --sidebar-accent-foreground: #f8f8f7;
+  --sidebar-accent-foreground: #e2e2e1;
   --sidebar-border: #353535;
-  --sidebar-ring: #f8f8f7;
+  --sidebar-ring: #e2e2e1;
+  --selected: #353535;
+  --tooltip: #2b2b2b;
+  --tooltip-foreground: #e2e2e1;
+  --tooltip-border: #40403f;
+  --track: #353535;
 }
 
 @layer base {
@@ -155,6 +175,20 @@
   html {
     @apply font-sans;
   }
+}
+
+/* The page scrolls with no native bar; Page Scroll Progress shows its ticks. */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+/* Icon strokes draw at 1 CSS px at any icon size. */
+.icon * {
+  vector-effect: non-scaling-stroke;
 }
 
 /*

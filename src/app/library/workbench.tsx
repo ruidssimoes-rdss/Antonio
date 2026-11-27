@@ -1,0 +1,246 @@
+"use client"
+
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactElement, type ReactNode } from "react"
+import { useTheme } from "next-themes"
+import { cn } from "cn"
+
+import {
+  ArrowUpRightIcon,
+  CheckIcon,
+  CloseIcon,
+  CodeIcon,
+  CopyIcon,
+  MonitorIcon,
+  MoonIcon,
+  SmartphoneIcon,
+  SunIcon,
+  TabletIcon,
+} from "@/components/icons"
+import { Button, buttonVariants } from "@/components/ui/button"
+import { ScrollProgress } from "@/components/ui/scroll-progress"
+import { Separator } from "@/components/ui/separator"
+import { Toggle } from "@/components/ui/toggle"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+
+type Width = "phone" | "tablet" | "full"
+
+const maxWidths: Record<Width, number | undefined> = { phone: 390, tablet: 768, full: undefined }
+
+// Chrome icons: 14px.
+const icon = { className: "size-3.5" }
+
+// The code panel's open or closed choice lives on <html data-code-panel>,
+// set before paint by the Library layout, and in localStorage.
+const codePanelKey = "antonio:code-panel"
+const listeners = new Set<() => void>()
+
+function codePanelOpen() {
+  const root = document.documentElement
+  if (root.dataset.codePanel === undefined) {
+    let stored: string | null = null
+    try {
+      stored = localStorage.getItem(codePanelKey)
+    } catch {}
+    root.dataset.codePanel = stored === "closed" ? "closed" : "open"
+  }
+  return root.dataset.codePanel !== "closed"
+}
+
+function setCodePanelOpen(open: boolean) {
+  const value = open ? "open" : "closed"
+  document.documentElement.dataset.codePanel = value
+  try {
+    localStorage.setItem(codePanelKey, value)
+  } catch {}
+  listeners.forEach((listener) => listener())
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+const noop = () => () => {}
+
+// Copies text and says so for 1.5s.
+function useCopy(text: string) {
+  const [copied, setCopied] = useState(false)
+  const timer = useRef<number | undefined>(undefined)
+
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  function copy() {
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true)
+      window.clearTimeout(timer.current)
+      timer.current = window.setTimeout(() => setCopied(false), 1500)
+    })
+  }
+
+  return { copied, copy }
+}
+
+// Every icon control has a name in its tooltip and its aria-label.
+function Tip({ label, children }: { label: string; children: ReactElement }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger render={children} />
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
+  )
+}
+
+// The preview's own bar: its theme, its width, and the code toggle.
+function PreviewBar({
+  dark,
+  onDark,
+  width,
+  onWidth,
+  codeOpen,
+}: {
+  dark: boolean
+  onDark: (dark: boolean) => void
+  width: Width
+  onWidth: (width: Width) => void
+  codeOpen: boolean
+}) {
+  const themeLabel = dark ? "Preview in Day" : "Preview in Night"
+  return (
+    <div className="flex h-11 shrink-0 items-center gap-2 border-b border-border px-3">
+      <Tip label={themeLabel}>
+        <Button variant="ghost" size="icon-sm" aria-label={themeLabel} onClick={() => onDark(!dark)}>
+          {dark ? <SunIcon {...icon} /> : <MoonIcon {...icon} />}
+        </Button>
+      </Tip>
+      <Separator orientation="vertical" className="my-auto h-4" />
+      <ToggleGroup
+        aria-label="Preview width"
+        size="sm"
+        spacing={0.5}
+        value={[width]}
+        onValueChange={(value) => {
+          const picked = value[0]
+          if (picked === "phone" || picked === "tablet" || picked === "full") onWidth(picked)
+        }}
+      >
+        <Tip label="Phone">
+          <ToggleGroupItem value="phone" aria-label="Phone">
+            <SmartphoneIcon {...icon} />
+          </ToggleGroupItem>
+        </Tip>
+        <Tip label="Tablet">
+          <ToggleGroupItem value="tablet" aria-label="Tablet">
+            <TabletIcon {...icon} />
+          </ToggleGroupItem>
+        </Tip>
+        <Tip label="Full width">
+          <ToggleGroupItem value="full" aria-label="Full width">
+            <MonitorIcon {...icon} />
+          </ToggleGroupItem>
+        </Tip>
+      </ToggleGroup>
+
+      <Tip label={codeOpen ? "Hide code" : "Show code"}>
+        <Toggle
+          size="sm"
+          aria-label="Code"
+          pressed={codeOpen}
+          onPressedChange={setCodePanelOpen}
+          className="ml-auto"
+        >
+          <CodeIcon {...icon} />
+        </Toggle>
+      </Tip>
+    </div>
+  )
+}
+
+function CodePanel({ slug, code }: { slug: string; code: string }) {
+  const { copied, copy } = useCopy(code)
+  const copyLabel = copied ? "Copied" : "Copy code"
+  return (
+    // Hidden by the html attribute, so a closed panel never flashes open.
+    <section
+      aria-label="Code"
+      className="flex max-h-[360px] min-h-0 flex-col border-t border-border bg-muted in-data-[code-panel=closed]:hidden lg:max-h-none lg:w-[42%] lg:shrink-0 lg:border-t-0 lg:border-l"
+    >
+      <div className="flex h-11 shrink-0 items-center gap-0.5 border-b border-border pr-3 pl-5">
+        <h2 className="mr-auto text-sm font-medium">Code</h2>
+        <Tip label="Open in a new tab">
+          <a
+            href={`/library/${slug}/preview`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open in a new tab"
+            className={buttonVariants({ variant: "ghost", size: "icon-sm" })}
+          >
+            <ArrowUpRightIcon {...icon} />
+          </a>
+        </Tip>
+        <Tip label={copyLabel}>
+          <Button variant="ghost" size="icon-sm" aria-label={copyLabel} onClick={copy}>
+            {copied ? <CheckIcon {...icon} /> : <CopyIcon {...icon} />}
+          </Button>
+        </Tip>
+        <Separator orientation="vertical" className="mx-1.5 my-auto h-4" />
+        <Tip label="Close code">
+          <Button variant="ghost" size="icon-sm" aria-label="Close code" onClick={() => setCodePanelOpen(false)}>
+            <CloseIcon {...icon} />
+          </Button>
+        </Tip>
+      </div>
+      {/* Soft wraps at the panel width: no sideways scroll. */}
+      <ScrollProgress className="min-h-0 flex-1">
+        <pre className="p-5 font-mono text-xs leading-5 wrap-anywhere whitespace-pre-wrap">
+          <code>{code}</code>
+        </pre>
+      </ScrollProgress>
+    </section>
+  )
+}
+
+// One box: the preview at the left, the code at the right (about 42%).
+// From lg it fills the window under the title row, leaving room for the
+// Previous and Next row: 56 top bar, 40 top padding, 16 title, 28 gap above;
+// 28 gap, 16 row and 24 bottom padding below. Never under 640px. Below lg the
+// code stacks under the preview.
+// The preview's theme puts .dark or .light on the preview alone, never on
+// html. Closing the code gives the preview the full width.
+function Workbench({ slug, code, children }: { slug: string; code: string; children: ReactNode }) {
+  const codeOpen = useSyncExternalStore(subscribe, codePanelOpen, () => true)
+  const mounted = useSyncExternalStore(noop, () => true, () => false)
+  const { resolvedTheme } = useTheme()
+  const [previewDark, setPreviewDark] = useState<boolean | null>(null)
+  const [width, setWidth] = useState<Width>("full")
+
+  // The page theme is only known in the browser, so the theme button and the
+  // preview's class follow it after mount; the server render stays Day.
+  const dark = previewDark ?? (mounted && resolvedTheme === "dark")
+  const maxWidth = maxWidths[width]
+
+  return (
+    <div className="mt-7 flex flex-col overflow-hidden rounded-xl border border-border bg-background lg:h-[max(640px,calc(100dvh-208px))] lg:flex-row">
+      <section aria-label="Preview" className="flex min-h-[480px] min-w-0 flex-1 flex-col lg:min-h-0">
+        <PreviewBar dark={dark} onDark={setPreviewDark} width={width} onWidth={setWidth} codeOpen={codeOpen} />
+        <ScrollProgress
+          className={cn("min-h-0 flex-1 bg-background text-foreground", mounted && (dark ? "dark" : "light"))}
+        >
+          {/* Centred both ways when the demo is shorter than the preview;
+              a taller demo starts at the top and scrolls. */}
+          <div className="flex min-h-full flex-col p-10">
+            <div
+              style={{ maxWidth }}
+              className={cn("m-auto flex flex-col gap-6", maxWidth ? "w-full" : "w-fit max-w-full")}
+            >
+              {children}
+            </div>
+          </div>
+        </ScrollProgress>
+      </section>
+      <CodePanel slug={slug} code={code} />
+    </div>
+  )
+}
+
+export { Workbench }
