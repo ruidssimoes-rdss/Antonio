@@ -777,16 +777,35 @@ import {
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuSeparator,
+  ContextMenuShortcut,
   ContextMenuTrigger,
 } from "@/components/ui/context-menu"
+import { Kbd } from "@/components/ui/kbd"
 
 <ContextMenu>
   <ContextMenuTrigger>neutral/control-hover</ContextMenuTrigger>
   <ContextMenuContent>
-    <ContextMenuItem>Rename</ContextMenuItem>
-    <ContextMenuItem>Duplicate</ContextMenuItem>
+    <ContextMenuItem>
+      <PencilIcon />
+      Rename
+      <ContextMenuShortcut>
+        <Kbd>⌘</Kbd>
+        <Kbd>R</Kbd>
+      </ContextMenuShortcut>
+    </ContextMenuItem>
+    <ContextMenuItem>
+      <CopyIcon />
+      Duplicate
+      <ContextMenuShortcut>
+        <Kbd>⌘</Kbd>
+        <Kbd>D</Kbd>
+      </ContextMenuShortcut>
+    </ContextMenuItem>
     <ContextMenuSeparator />
-    <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
+    <ContextMenuItem variant="destructive">
+      <TrashIcon />
+      Delete
+    </ContextMenuItem>
   </ContextMenuContent>
 </ContextMenu>`,
     use: [
@@ -1254,15 +1273,28 @@ import { Kbd } from "@/components/ui/kbd"
   MenubarShortcut,
   MenubarTrigger,
 } from "@/components/ui/menubar"
+import { Kbd } from "@/components/ui/kbd"
 
 <Menubar>
   <MenubarMenu>
     <MenubarTrigger>File</MenubarTrigger>
     <MenubarContent>
       <MenubarItem>
-        New token <MenubarShortcut>⌘N</MenubarShortcut>
+        <FileIcon />
+        New token
+        <MenubarShortcut>
+          <Kbd>⌘</Kbd>
+          <Kbd>N</Kbd>
+        </MenubarShortcut>
       </MenubarItem>
-      <MenubarItem>Duplicate</MenubarItem>
+      <MenubarItem>
+        <CopyIcon />
+        Duplicate
+        <MenubarShortcut>
+          <Kbd>⌘</Kbd>
+          <Kbd>D</Kbd>
+        </MenubarShortcut>
+      </MenubarItem>
     </MenubarContent>
   </MenubarMenu>
 </Menubar>`,

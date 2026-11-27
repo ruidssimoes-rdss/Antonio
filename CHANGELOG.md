@@ -1,3 +1,4 @@
+27 Nov 2026. Pages 04b: red key caps on destructive rows, Display type matches the landing, key caps in Menubar and Context Menu samples, tile gap.
 27 Nov 2026. Pages 04: Menu B, Slider C with ticks while sliding, Foundations as an index and twelve pages.
 27 Nov 2026. Merged landing (Homepage E) and piece-pages (piece pages, Library overview, Scroll Progress, audit fixes) into main. rolling-list.tsx removed.
 27 Nov 2026. Pages 03: Library overview by Rui, graded scroll ticks, Night ceiling at 300.

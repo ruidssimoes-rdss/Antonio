@@ -153,7 +153,7 @@ function TypeSpecimen() {
     { name: "Medium", spec: `${sm} 500`, className: "text-sm font-medium", use: "Buttons, titles, labels." },
     { name: "Small", spec: `${xs} 400`, className: "text-xs", use: "Captions, hints, mark labels." },
     { name: "Small medium", spec: `${xs} 500`, className: "text-xs font-medium", use: "Badges, key caps, labels inside fields." },
-    { name: "Display", spec: "32/40 500", className: "text-[32px] leading-10 font-medium", use: "The landing headline only." },
+    { name: "Display", spec: "32/36 400", className: "text-[32px] leading-9 tracking-[-0.02em]", use: "The landing headline only." },
   ]
 
   return (
