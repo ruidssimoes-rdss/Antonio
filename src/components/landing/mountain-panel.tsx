@@ -239,7 +239,7 @@ function draw(
   return lightT
 }
 
-// The landing's right column: one tall panel, a mountain range drawn only
+// The landing's right panel: one tall panel, a mountain range drawn only
 // with vertical lines. The light swings slowly, mist drifts, the pointer
 // steers the light. Night uses a softer ink and lines at 0.62 width.
 function MountainPanel() {
@@ -318,6 +318,8 @@ function MountainPanel() {
     const onVisibility = () => (document.hidden ? stop() : start())
     const onMove = (e: PointerEvent) => {
       const b = panel.getBoundingClientRect()
+      // The 10px and 80px strips are too narrow to steer.
+      if (b.width <= 80) return
       lightGoal = ((e.clientX - b.left) / b.width - 0.5) * 1.8
     }
     const onLeave = () => {
@@ -338,13 +340,13 @@ function MountainPanel() {
     }
   }, [])
 
-  // Below xl the panel sits where the grid was: full width, 70vh, at least
-  // 420px. From xl it fills the right column. Day ground #efefee, Night
-  // #1f1f1e; ink #353535, Night #8e8e8d.
+  // Fixed to the right edge, 12px in, full height. A 10px strip on phones,
+  // 80px from sm, the --field width (set on the landing) from lg. Day
+  // ground #efefee, Night #1f1f1e; ink #353535, Night #8e8e8d.
   return (
     <div
       ref={panelRef}
-      className="relative h-[70vh] min-h-[420px] w-full overflow-hidden rounded-xl border border-border bg-secondary xl:h-auto xl:min-h-0 xl:w-auto xl:min-w-0 xl:flex-1 dark:bg-card"
+      className="fixed top-3 right-3 z-20 h-[calc(100dvh-24px)] w-[10px] overflow-hidden rounded-[14px] border border-border bg-secondary sm:w-20 sm:rounded-l-[8px] lg:w-[calc(var(--field)-24px)] lg:rounded-l-[14px] dark:bg-card"
     >
       <canvas
         ref={canvasRef}
