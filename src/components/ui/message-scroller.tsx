@@ -10,6 +10,7 @@ import {
 import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
+import { ScrollTicks } from "@/components/ui/scroll-progress"
 import { ArrowDownIcon } from "@/components/icons"
 
 function MessageScrollerProvider(
@@ -34,19 +35,35 @@ function MessageScroller({
   )
 }
 
+// Scrolls with António's ticks (Scroll Progress) in place of the native bar,
+// with 8px of room for them while it overflows.
 function MessageScrollerViewport({
   className,
+  ref,
   ...props
 }: React.ComponentProps<typeof MessageScrollerPrimitive.Viewport>) {
+  const [viewport, setViewport] = React.useState<HTMLDivElement | null>(null)
+  const setRefs = React.useCallback(
+    (el: HTMLDivElement | null) => {
+      setViewport(el)
+      if (typeof ref === "function") ref(el)
+      else if (ref) ref.current = el
+    },
+    [ref]
+  )
   return (
-    <MessageScrollerPrimitive.Viewport
-      data-slot="message-scroller-viewport"
-      className={cn(
-        "size-full min-h-0 min-w-0 scroll-fade-b scrollbar-thin scrollbar-gutter-stable overflow-y-auto overscroll-contain contain-content data-autoscrolling:scrollbar-thumb-transparent data-autoscrolling:scrollbar-track-transparent data-pending-scroll:invisible",
-        className
-      )}
-      {...props}
-    />
+    <>
+      <MessageScrollerPrimitive.Viewport
+        ref={setRefs}
+        data-slot="message-scroller-viewport"
+        className={cn(
+          "no-scrollbar size-full min-h-0 min-w-0 scroll-fade-b overflow-y-auto overscroll-contain contain-content data-overflowing:pr-2 data-pending-scroll:invisible",
+          className
+        )}
+        {...props}
+      />
+      <ScrollTicks target={viewport} className="absolute top-1/2 right-1 -translate-y-1/2" />
+    </>
   )
 }
 

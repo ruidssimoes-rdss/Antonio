@@ -23,7 +23,7 @@ function TraceDemo() {
   return (
     <>
     <Row label="Rows and states">
-      <Trace className="max-w-md">
+      <Trace className="w-md max-w-full">
         <TraceLine>
           <TraceIcon>
             <FileTextIcon />
@@ -52,7 +52,7 @@ function TraceDemo() {
       </Trace>
     </Row>
     <Row label="Collapsible">
-      <Trace className="max-w-md">
+      <Trace className="w-md max-w-full">
         <TraceCollapsible>
           <TraceCollapsibleTrigger>
             <TraceLine>

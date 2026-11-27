@@ -18,6 +18,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
+import { NavItem, NavItemTrailing } from "@/components/ui/nav-item"
 import {
   Sidebar,
   SidebarContent,
@@ -28,7 +29,6 @@ import {
   SidebarHeader,
   SidebarInset,
   SidebarMenu,
-  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
@@ -42,7 +42,7 @@ const navItems = [
   { title: "Overview", icon: HomeIcon, isActive: true },
   { title: "Foundations", icon: PaletteIcon },
   { title: "Library", icon: LibraryIcon },
-  { title: "Releases", icon: TagIcon, badge: "1" },
+  { title: "Releases", icon: TagIcon, count: "1" },
 ]
 
 // Groups that fold. Recents starts closed.
@@ -103,16 +103,11 @@ function SidebarDemo() {
                   <SidebarMenu>
                     {navItems.map((item) => (
                       <SidebarMenuItem key={item.title}>
-                        <SidebarMenuButton
-                          render={<a href="#" />}
-                          isActive={item.isActive}
-                        >
+                        <NavItem href="#" active={item.isActive}>
                           <item.icon />
-                          <span>{item.title}</span>
-                        </SidebarMenuButton>
-                        {item.badge && (
-                          <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>
-                        )}
+                          {item.title}
+                          {item.count && <NavItemTrailing>{item.count}</NavItemTrailing>}
+                        </NavItem>
                       </SidebarMenuItem>
                     ))}
                   </SidebarMenu>
@@ -130,10 +125,10 @@ function SidebarDemo() {
                         <SidebarMenu>
                           {group.items.map((item) => (
                             <SidebarMenuItem key={item.title}>
-                              <SidebarMenuButton render={<a href="#" />}>
+                              <NavItem href="#">
                                 <item.icon />
-                                <span>{item.title}</span>
-                              </SidebarMenuButton>
+                                {item.title}
+                              </NavItem>
                             </SidebarMenuItem>
                           ))}
                         </SidebarMenu>

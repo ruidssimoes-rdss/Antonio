@@ -163,7 +163,7 @@ type Piece = {
   use: string[]
 }
 
-// Alphabetical by name. Nav item stays last: it is not a shadcn piece.
+// Alphabetical by name.
 const pieces: Piece[] = [
   {
     slug: "accordion",
@@ -1405,6 +1405,39 @@ import {
     ],
   },
   {
+    slug: "nav-item",
+    name: "Nav item",
+    group: "Navigation",
+    icon: LinkIcon,
+    description: "A link in a side list, with an optional icon, count and nested links. Not a shadcn piece.",
+    Demo: NavItemDemo,
+    code: `import { LibraryIcon, PaletteIcon } from "@/components/icons"
+
+import { NavItem, NavItemChildren, NavItemTrailing } from "@/components/ui/nav-item"
+
+<nav aria-label="Design kit" className="flex w-60 flex-col gap-0.5">
+  <NavItem href="/foundations">
+    <PaletteIcon />
+    Foundations
+    <NavItemTrailing>12</NavItemTrailing>
+  </NavItem>
+  <NavItem href="/library">
+    <LibraryIcon />
+    Library
+    <NavItemTrailing>68</NavItemTrailing>
+  </NavItem>
+  <NavItemChildren aria-label="Library">
+    <NavItem href="/library/inputs">Inputs</NavItem>
+    <NavItem href="/library/navigation" active>Navigation</NavItem>
+  </NavItemChildren>
+</nav>`,
+    use: [
+      "Moving between pages in a side list, like this Library. Inside a Sidebar, put it in SidebarMenuItem.",
+      "The current page gets active: aria-current and the selected fill.",
+      "Trailing counts and text stay short. Nest one level at most.",
+    ],
+  },
+  {
     slug: "navigation-menu",
     name: "Navigation Menu",
     group: "Navigation",
@@ -1784,6 +1817,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
+import { NavItem, NavItemTrailing } from "@/components/ui/nav-item"
 import {
   Sidebar,
   SidebarContent,
@@ -1794,7 +1828,6 @@ import {
   SidebarHeader,
   SidebarInset,
   SidebarMenu,
-  SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
   SidebarRail,
@@ -1838,10 +1871,17 @@ const groups = [
         <SidebarGroupContent>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton render={<a href="#" />} isActive>
+              <NavItem href="#" active>
                 <HomeIcon />
-                <span>Overview</span>
-              </SidebarMenuButton>
+                Overview
+              </NavItem>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <NavItem href="#">
+                <TagIcon />
+                Releases
+                <NavItemTrailing>1</NavItemTrailing>
+              </NavItem>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarGroupContent>
@@ -1858,10 +1898,10 @@ const groups = [
                 <SidebarMenu>
                   {group.items.map((item) => (
                     <SidebarMenuItem key={item.title}>
-                      <SidebarMenuButton render={<a href="#" />}>
+                      <NavItem href="#">
                         <item.icon />
-                        <span>{item.title}</span>
-                      </SidebarMenuButton>
+                        {item.title}
+                      </NavItem>
                     </SidebarMenuItem>
                   ))}
                 </SidebarMenu>
@@ -1988,6 +2028,7 @@ import { Label } from "@/components/ui/label"
   Table,
   TableBody,
   TableCell,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
@@ -1997,19 +2038,30 @@ import { Label } from "@/components/ui/label"
   <TableHeader>
     <TableRow>
       <TableHead>Piece</TableHead>
-      <TableHead>Status</TableHead>
+      <TableHead className="text-right">Tokens</TableHead>
     </TableRow>
   </TableHeader>
   <TableBody>
     <TableRow>
       <TableCell>Button</TableCell>
-      <TableCell><Badge>Built</Badge></TableCell>
+      <TableCell className="text-right tabular-nums">14</TableCell>
+    </TableRow>
+    <TableRow data-state="selected">
+      <TableCell>Card</TableCell>
+      <TableCell className="text-right tabular-nums">7</TableCell>
     </TableRow>
   </TableBody>
+  <TableFooter>
+    <TableRow>
+      <TableCell>Total</TableCell>
+      <TableCell className="text-right tabular-nums">21</TableCell>
+    </TableRow>
+  </TableFooter>
 </Table>`,
     use: [
       "Lists that people scan, compare or sort.",
-      "Numbers align right. Secondary columns in body grey.",
+      "Numbers align right in tabular figures. Secondary columns in body grey.",
+      "A footer row holds totals. Mark a chosen row with data-state=\"selected\".",
     ],
   },
   {
@@ -2021,7 +2073,8 @@ import { Label } from "@/components/ui/label"
     Demo: TabsDemo,
     code: `import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
-<Tabs defaultValue="overview">
+// A set width, so nothing moves when the panel changes.
+<Tabs defaultValue="overview" className="w-96">
   <TabsList>
     <TabsTrigger value="overview">Overview</TabsTrigger>
     <TabsTrigger value="tokens">Tokens</TabsTrigger>
@@ -2039,10 +2092,16 @@ import { Label } from "@/components/ui/label"
     name: "Textarea",
     group: "Inputs",
     icon: TextareaIcon,
-    description: "A text field for several lines of text that grows with its content.",
+    description: "A text field for several lines of text, at a fixed height or growing with its content.",
     Demo: TextareaDemo,
     code: `import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Textarea } from "@/components/ui/textarea"
+
+// Fixed: holds its height, with a resize handle.
+<Textarea mode="fixed" aria-label="Release notes" />
+
+// Auto grow: grows to 160px, then scrolls with ticks. No handle.
+<Textarea mode="grow" aria-label="Release notes" />
 
 <Field>
   <FieldLabel htmlFor="notes">Release notes</FieldLabel>
@@ -2104,7 +2163,7 @@ import { Toggle } from "@/components/ui/toggle"
     name: "Toggle Group",
     group: "Actions",
     icon: SegmentedControlIcon,
-    description: "A row of toggles where people pick one option or several.",
+    description: "A row of on and off buttons where several can be on, like formatting or filters.",
     Demo: ToggleGroupDemo,
     code: `import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
@@ -2186,28 +2245,6 @@ import {
       "The steps behind a result, like an agent's tool calls or a build log, with running, error and pending states.",
       "Steps with output can open.",
       "For a plain ordered list of tasks, use Item or Table instead.",
-    ],
-  },
-  {
-    slug: "nav-item",
-    name: "Nav item",
-    group: "Navigation",
-    icon: LinkIcon,
-    description: "A link in a side list. Not a shadcn piece: the Sidebar covers this for apps.",
-    Demo: NavItemDemo,
-    code: `<a
-  href="/library"
-  aria-current="page"
-  className="flex h-7 items-center rounded-md bg-selected px-2.5 text-sm font-medium"
->
-  Library
-</a>
-<a href="/foundations" className="flex h-7 items-center rounded-md px-2.5 text-sm hover:bg-muted">
-  Foundations
-</a>`,
-    use: [
-      "Moving between pages in a side list, like this Library.",
-      "The current page gets aria-current and the selected fill.",
     ],
   },
 ]
