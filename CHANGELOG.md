@@ -1,3 +1,4 @@
+27 Nov 2026. Landing laid out with superlogical.com's rules: fixed wordmark and fixed mountain panel (10px strip on phones, 80px from 640px, the --field width from 1024px), one content column left of it, hero margins that put the active line at mid height, actions after the hero, credit 40px below. The 1280px stacking is gone. The list's wheel takes over the column only while the page fits the window.
 27 Nov 2026. Report for landing-05 in docs/briefs/REPORT-landing-05.md.
 27 Nov 2026. Landing tiles removed: the 30 tile programs, the grid, docs/landing/reference and the shots all-30-04.png and redo-03.png (git history keeps them).
 27 Nov 2026. Landing right column is one generated panel: a mountain range in vertical lines (seed 21779, ported from docs/landing/mountains-prototype.html), light swinging slowly, drifting mist, pointer steers the light. Night ink #8e8e8d with lines at 0.62 width. Below 1280px the panel is full width, 70vh, at least 420px.

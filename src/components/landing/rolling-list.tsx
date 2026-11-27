@@ -64,16 +64,17 @@ function RollingList() {
     const list = ref.current
     if (!list) return
     const column = list.closest<HTMLElement>("[data-landing-column]") ?? list
-    const wide = window.matchMedia("(min-width: 1280px)")
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
 
     // Scroll: one word per 60px of accumulated delta. The remainder resets
-    // after 200ms without a wheel event. From xl the whole column listens;
-    // below xl only the list does, so the page can still scroll.
+    // after 200ms without a wheel event. While the page fits the window the
+    // whole column listens; once it scrolls only the list does, so the page
+    // can still scroll.
     let delta = 0
     let quiet = 0
     function onWheel(event: WheelEvent) {
-      if (!wide.matches && !list?.contains(event.target as Node)) return
+      const fits = document.documentElement.scrollHeight <= window.innerHeight
+      if (!fits && !list?.contains(event.target as Node)) return
       event.preventDefault()
       const lines = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1
       delta += event.deltaY * lines
@@ -180,11 +181,12 @@ function RollingList() {
   }
 
   return (
-    // From sm the block holds the four faded rows above and below the list
-    // as padding; once wrapped (or on a phone) the list keeps them as margin.
+    // Side by side, the four faded rows above and below the list overflow
+    // the block, so its top is the active line. Once wrapped (or on a
+    // phone) the list keeps them as margin, clear of the sentence.
     <div
       data-wrapped={wrapped || undefined}
-      className="group/roll flex flex-col text-2xl leading-7 tracking-[-0.02em] sm:flex-row sm:flex-wrap sm:gap-x-[0.25em] sm:py-[calc(var(--pitch)*4)] sm:text-[32px] sm:leading-9 sm:data-wrapped:py-0"
+      className="group/roll flex flex-col text-2xl leading-7 tracking-[-0.02em] sm:flex-row sm:flex-wrap sm:gap-x-[0.25em] sm:text-[32px] sm:leading-9"
     >
       <p ref={sentence} className="text-foreground">
         A system built for cohesion with
