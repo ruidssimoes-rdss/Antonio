@@ -1,82 +1,51 @@
 "use client"
 
-import * as React from "react"
-
-import { Label } from "@/components/ui/label"
 import { Slider } from "@/components/ui/slider"
 
 import { Row } from "./row"
 
-function SliderDemo() {
-  const [value, setValue] = React.useState([0.3, 0.7])
+const sizes = [
+  { value: 0, label: "XS" },
+  { value: 25, label: "S" },
+  { value: 50, label: "M" },
+  { value: 75, label: "L" },
+  { value: 100, label: "XL" },
+]
 
+function SliderDemo() {
   return (
     <>
-    <Row label="Default">
-      <div className="w-full max-w-sm">
-        <Slider defaultValue={50} max={100} step={1} aria-label="Volume" />
-      </div>
-    </Row>
-    <Row label="Range">
-      <div className="w-full max-w-sm">
-        <Slider defaultValue={[25, 50]} max={100} step={5} aria-label="Range" />
-      </div>
-    </Row>
-    <Row label="Multiple thumbs">
-      <div className="w-full max-w-sm">
-        <Slider
-          defaultValue={[10, 20, 70]}
-          max={100}
-          step={10}
-          aria-label="Stops"
-        />
-      </div>
-    </Row>
-    <Row label="Controlled">
-      <div className="grid w-full max-w-sm gap-3">
-        <div className="flex items-center justify-between gap-2">
-          <Label htmlFor="slider-control-hover">
-            neutral/control-hover opacity
-          </Label>
-          <span className="text-sm text-muted-foreground">
-            {value.join(", ")}
-          </span>
+      <Row label="Default">
+        <div className="w-80">
+          <Slider label="Volume" defaultValue={64} />
         </div>
-        <Slider
-          id="slider-control-hover"
-          value={value}
-          onValueChange={(next) => setValue(next as number[])}
-          min={0}
-          max={1}
-          step={0.1}
-        />
-      </div>
-    </Row>
-    <Row label="Vertical">
-      <div className="flex items-center gap-6">
-        <Slider
-          defaultValue={[50]}
-          max={100}
-          step={1}
-          orientation="vertical"
-          className="h-40"
-          aria-label="Day"
-        />
-        <Slider
-          defaultValue={[25]}
-          max={100}
-          step={1}
-          orientation="vertical"
-          className="h-40"
-          aria-label="Night"
-        />
-      </div>
-    </Row>
-    <Row label="Disabled">
-      <div className="w-full max-w-sm">
-        <Slider defaultValue={[50]} max={100} step={1} disabled aria-label="Disabled" />
-      </div>
-    </Row>
+      </Row>
+      <Row label="Marks">
+        <div className="w-80">
+          <Slider label="Text size" marks={sizes} defaultValue={50} />
+        </div>
+      </Row>
+      <Row label="At the end">
+        <div className="w-80">
+          <Slider label="Brightness" defaultValue={100} />
+        </div>
+      </Row>
+      <Row label="Range">
+        <div className="w-80">
+          <Slider label="Price" defaultValue={[20, 80]} />
+        </div>
+      </Row>
+      <Row label="Disabled">
+        <div className="w-80">
+          <Slider label="Volume" defaultValue={40} disabled />
+        </div>
+      </Row>
+      <Row label="Vertical">
+        <div className="flex h-40 items-center gap-6">
+          <Slider defaultValue={50} orientation="vertical" aria-label="Day" />
+          <Slider defaultValue={25} orientation="vertical" aria-label="Night" />
+        </div>
+      </Row>
     </>
   )
 }
