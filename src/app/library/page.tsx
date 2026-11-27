@@ -1,9 +1,10 @@
 import type { Metadata } from "next"
+import type { ReactNode } from "react"
 
 import { PageScrollProgress } from "@/components/ui/scroll-progress"
 
 import { LibraryOverview } from "./overview"
-import { groups, pieces } from "./pieces"
+import { groupIcons, groups, pieces } from "./pieces"
 
 export const metadata: Metadata = {
   title: "Library",
@@ -17,9 +18,13 @@ export default function Library() {
     .sort((a, b) => a.name.localeCompare(b.name))
     .map(({ slug, name, group, icon: Icon }) => ({ slug, name, group, icon: <Icon /> }))
 
+  const icons = Object.fromEntries(
+    Object.entries(groupIcons).map(([group, Icon]) => [group, <Icon key={group} />])
+  ) as Record<keyof typeof groupIcons, ReactNode>
+
   return (
     <main className="mx-auto w-full max-w-[calc(1280px+3rem)] px-6 pt-10 pb-24">
-      <LibraryOverview items={items} groups={[...groups]} />
+      <LibraryOverview items={items} groups={[...groups]} groupIcons={icons} />
       <PageScrollProgress />
     </main>
   )

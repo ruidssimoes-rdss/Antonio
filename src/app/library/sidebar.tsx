@@ -7,11 +7,11 @@ import { cn } from "cn"
 
 type SidebarLink = { href: string; name: string; icon: ReactNode }
 
-// The Library's side list, built from the Nav item. Overview sits on its own
+// The side list for the Library and Foundations, built from the Nav item. Overview sits on its own
 // row, level with the page title; the pieces follow after one row of space.
 // Only the active link shows its icon, in weight 500 on the selected fill, which
 // moves the text to 36px.
-function LibrarySidebar({ links }: { links: SidebarLink[] }) {
+function LibrarySidebar({ links, label }: { links: SidebarLink[]; label: string }) {
   const pathname = usePathname()
   const [overview, ...rest] = links
 
@@ -34,7 +34,7 @@ function LibrarySidebar({ links }: { links: SidebarLink[] }) {
   }
 
   return (
-    <nav aria-label="Library">
+    <nav aria-label={label}>
       <div className="flex flex-col pt-[34px]">{item(overview)}</div>
       <div className="mt-4 flex flex-col gap-0.5">{rest.map(item)}</div>
     </nav>

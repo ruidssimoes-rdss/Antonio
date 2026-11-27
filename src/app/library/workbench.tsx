@@ -156,7 +156,7 @@ function PreviewBar({
   )
 }
 
-function CodePanel({ slug, code }: { slug: string; code: string }) {
+function CodePanel({ previewHref, code }: { previewHref: string | null; code: string }) {
   const { copied, copy } = useCopy(code)
   const copyLabel = copied ? "Copied" : "Copy code"
   return (
@@ -167,17 +167,19 @@ function CodePanel({ slug, code }: { slug: string; code: string }) {
     >
       <div className="flex h-11 shrink-0 items-center gap-0.5 border-b border-border pr-3 pl-5">
         <h2 className="mr-auto text-sm font-medium">Code</h2>
-        <Tip label="Open in a new tab">
-          <a
-            href={`/library/${slug}/preview`}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Open in a new tab"
-            className={buttonVariants({ variant: "ghost", size: "icon-sm" })}
-          >
-            <ArrowUpRightIcon {...icon} />
-          </a>
-        </Tip>
+        {previewHref && (
+          <Tip label="Open in a new tab">
+            <a
+              href={previewHref}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Open in a new tab"
+              className={buttonVariants({ variant: "ghost", size: "icon-sm" })}
+            >
+              <ArrowUpRightIcon {...icon} />
+            </a>
+          </Tip>
+        )}
         <Tip label={copyLabel}>
           <Button variant="ghost" size="icon-sm" aria-label={copyLabel} onClick={copy}>
             {copied ? <CheckIcon {...icon} /> : <CopyIcon {...icon} />}
@@ -207,7 +209,16 @@ function CodePanel({ slug, code }: { slug: string; code: string }) {
 // code stacks under the preview.
 // The preview's theme puts .dark or .light on the preview alone, never on
 // html. Closing the code gives the preview the full width.
-function Workbench({ slug, code, children }: { slug: string; code: string; children: ReactNode }) {
+// A null previewHref hides the Open in a new tab button.
+function Workbench({
+  previewHref,
+  code,
+  children,
+}: {
+  previewHref: string | null
+  code: string
+  children: ReactNode
+}) {
   const codeOpen = useSyncExternalStore(subscribe, codePanelOpen, () => true)
   const mounted = useSyncExternalStore(noop, () => true, () => false)
   const { resolvedTheme } = useTheme()
@@ -238,7 +249,7 @@ function Workbench({ slug, code, children }: { slug: string; code: string; child
           </div>
         </ScrollProgress>
       </section>
-      <CodePanel slug={slug} code={code} />
+      <CodePanel previewHref={previewHref} code={code} />
     </div>
   )
 }

@@ -17,6 +17,7 @@ import {
   MenubarSubTrigger,
   MenubarTrigger,
 } from "@/components/ui/menubar"
+import { Kbd } from "@/components/ui/kbd"
 
 import { Row } from "./row"
 
@@ -31,11 +32,19 @@ function MenubarDemo() {
               <MenubarGroup>
                 <MenubarItem>
                   <FileIcon />
-                  New token <MenubarShortcut>⌘N</MenubarShortcut>
+                  New token
+                  <MenubarShortcut>
+                    <Kbd>⌘</Kbd>
+                    <Kbd>N</Kbd>
+                  </MenubarShortcut>
                 </MenubarItem>
                 <MenubarItem>
                   <CopyIcon />
-                  Duplicate <MenubarShortcut>⌘D</MenubarShortcut>
+                  Duplicate
+                  <MenubarShortcut>
+                    <Kbd>⌘</Kbd>
+                    <Kbd>D</Kbd>
+                  </MenubarShortcut>
                 </MenubarItem>
                 <MenubarItem disabled>Publish Release 1.0</MenubarItem>
               </MenubarGroup>
@@ -75,10 +84,18 @@ function MenubarDemo() {
             <MenubarTrigger>Library</MenubarTrigger>
             <MenubarContent>
               <MenubarItem>
-                Button <MenubarShortcut>⌘1</MenubarShortcut>
+                Button
+                <MenubarShortcut>
+                  <Kbd>⌘</Kbd>
+                  <Kbd>1</Kbd>
+                </MenubarShortcut>
               </MenubarItem>
               <MenubarItem>
-                Card <MenubarShortcut>⌘2</MenubarShortcut>
+                Card
+                <MenubarShortcut>
+                  <Kbd>⌘</Kbd>
+                  <Kbd>2</Kbd>
+                </MenubarShortcut>
               </MenubarItem>
               <MenubarItem inset>All pieces</MenubarItem>
             </MenubarContent>

@@ -12,6 +12,7 @@ import {
   CarouselIcon,
   CheckboxCheckedIcon,
   CheckboxGroupIcon,
+  CircleAlertIcon,
   CodeSquareIcon,
   ComboboxIcon,
   CommandIcon,
@@ -30,6 +31,7 @@ import {
   LayoutHeaderIcon,
   LayoutListIcon,
   LayoutSplitIcon,
+  LibraryIcon,
   LinkIcon,
   LoaderCircleIcon,
   MenuSquareIcon,
@@ -136,6 +138,19 @@ import { TraceDemo } from "./demos/trace"
 const groups = ["Actions", "Inputs", "Overlays", "Navigation", "Display", "Feedback", "Conversation", "Layout"] as const
 
 type Group = (typeof groups)[number]
+
+// Each group's icon in the filter menu; All Types has its own.
+const groupIcons: Record<Group | "all", IconComponent> = {
+  all: LibraryIcon,
+  Actions: ButtonIcon,
+  Inputs: TextInputIcon,
+  Overlays: PopoverIcon,
+  Navigation: BreadcrumbIcon,
+  Display: LayoutCardsIcon,
+  Feedback: CircleAlertIcon,
+  Conversation: MessagesIcon,
+  Layout: LayoutSplitIcon,
+}
 
 type Piece = {
   slug: string
@@ -1147,20 +1162,75 @@ import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
     Demo: MenuDemo,
     code: `import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
+  DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { Kbd } from "@/components/ui/kbd"
 
 <DropdownMenu>
   <DropdownMenuTrigger render={<Button variant="secondary" />}>
-    Options
+    Token options
   </DropdownMenuTrigger>
   <DropdownMenuContent>
-    <DropdownMenuItem>Rename</DropdownMenuItem>
+    <DropdownMenuGroup>
+      <DropdownMenuLabel>Token</DropdownMenuLabel>
+      <DropdownMenuItem>
+        <PencilIcon />
+        Rename
+        <DropdownMenuShortcut>
+          <Kbd>⌘</Kbd>
+          <Kbd>R</Kbd>
+        </DropdownMenuShortcut>
+      </DropdownMenuItem>
+      <DropdownMenuItem>
+        <CopyIcon />
+        Duplicate
+        <DropdownMenuShortcut>
+          <Kbd>⌘</Kbd>
+          <Kbd>D</Kbd>
+        </DropdownMenuShortcut>
+      </DropdownMenuItem>
+    </DropdownMenuGroup>
     <DropdownMenuSeparator />
-    <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+    <DropdownMenuCheckboxItem defaultChecked>
+      <EyeIcon />
+      Show in Library
+    </DropdownMenuCheckboxItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuGroup>
+      <DropdownMenuLabel>Theme</DropdownMenuLabel>
+      <DropdownMenuRadioGroup defaultValue="Day">
+        <DropdownMenuRadioItem value="Day">
+          <SunIcon />
+          Day
+        </DropdownMenuRadioItem>
+        <DropdownMenuRadioItem value="Night">
+          <MoonIcon />
+          Night
+        </DropdownMenuRadioItem>
+        <DropdownMenuRadioItem value="Both">
+          <MonitorIcon />
+          Both
+        </DropdownMenuRadioItem>
+      </DropdownMenuRadioGroup>
+    </DropdownMenuGroup>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem variant="destructive">
+      <TrashIcon />
+      Delete
+      <DropdownMenuShortcut>
+        <Kbd>⌘</Kbd>
+        <Kbd>⌫</Kbd>
+      </DropdownMenuShortcut>
+    </DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>`,
     use: [
@@ -1738,10 +1808,20 @@ import {
     Demo: SliderDemo,
     code: `import { Slider } from "@/components/ui/slider"
 
-<Slider defaultValue={[50]} max={100} step={1} />
-<Slider defaultValue={[25, 50]} max={100} step={5} />
-<Slider defaultValue={[50]} orientation="vertical" className="h-40" />
-<Slider defaultValue={[50]} disabled />`,
+const sizes = [
+  { value: 0, label: "XS" },
+  { value: 25, label: "S" },
+  { value: 50, label: "M" },
+  { value: 75, label: "L" },
+  { value: 100, label: "XL" },
+]
+
+<Slider label="Volume" defaultValue={64} />
+<Slider label="Text size" marks={sizes} defaultValue={50} />
+<Slider label="Brightness" defaultValue={100} />
+<Slider label="Price" defaultValue={[20, 80]} />
+<Slider label="Volume" defaultValue={40} disabled />
+<Slider defaultValue={50} orientation="vertical" aria-label="Day" />`,
     use: [
       "When a rough value is fine and seeing the position helps, like opacity or volume.",
       "Two handles pick a range.",
@@ -2026,5 +2106,5 @@ function getPiece(slug: string) {
   return pieces.find((piece) => piece.slug === slug)
 }
 
-export { pieces, groups, getPiece }
+export { pieces, groups, groupIcons, getPiece }
 export type { Piece, Group }
