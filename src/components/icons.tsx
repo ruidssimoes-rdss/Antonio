@@ -587,6 +587,16 @@ function FileWarningIcon(props: IconProps) {
   )
 }
 
+function FilterLinesIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <line x1="2.75" y1="3.75" x2="13.25" y2="3.75" />
+      <line x1="2.75" y1="7.75" x2="13.25" y2="7.75" />
+      <line x1="2.75" y1="11.75" x2="8.25" y2="11.75" />
+    </Icon>
+  )
+}
+
 function GitBranchIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -594,6 +604,17 @@ function GitBranchIcon(props: IconProps) {
       <circle cx="4.75" cy="11.25" r="1.75" />
       <circle cx="11.25" cy="4.75" r="1.75" />
       <path d="M11.25 6.5 A4.75 4.75 0 0 1 6.5 11.25" />
+    </Icon>
+  )
+}
+
+function GridViewIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2.25" y="2.25" width="4.25" height="4.25" rx="1" />
+      <rect x="9.5" y="2.25" width="4.25" height="4.25" rx="1" />
+      <rect x="2.25" y="9.5" width="4.25" height="4.25" rx="1" />
+      <rect x="9.5" y="9.5" width="4.25" height="4.25" rx="1" />
     </Icon>
   )
 }
@@ -748,6 +769,16 @@ function LinkIcon(props: IconProps) {
         <path d="M9 5.75 H11.25 A2.25 2.25 0 0 1 11.25 10.25 H9" />
         <line x1="5.75" y1="8" x2="10.25" y2="8" />
       </g>
+    </Icon>
+  )
+}
+
+function ListViewIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <line x1="2.75" y1="3.75" x2="13.25" y2="3.75" />
+      <line x1="2.75" y1="8" x2="13.25" y2="8" />
+      <line x1="2.75" y1="12.25" x2="13.25" y2="12.25" />
     </Icon>
   )
 }
@@ -1402,7 +1433,9 @@ export {
   FileSearchIcon,
   FileTextIcon,
   FileWarningIcon,
+  FilterLinesIcon,
   GitBranchIcon,
+  GridViewIcon,
   HighlighterIcon,
   HomeIcon,
   HorizontalRuleIcon,
@@ -1418,6 +1451,7 @@ export {
   LayoutSplitIcon,
   LibraryIcon,
   LinkIcon,
+  ListViewIcon,
   Loader2Icon,
   LoaderCircleIcon,
   MenuSquareIcon,

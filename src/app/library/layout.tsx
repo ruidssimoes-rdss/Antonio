@@ -11,10 +11,14 @@ const links = [
 // with no flash of it open. The workbench keeps the attribute in step.
 const codePanelScript = `try{if(localStorage.getItem("antonio:code-panel")==="closed")document.documentElement.dataset.codePanel="closed"}catch(e){}`
 
+// The same for the overview's List or Grid choice: Grid shows Grid at once.
+const libraryViewScript = `try{if(localStorage.getItem("antonio:library-view")==="grid")document.documentElement.dataset.libraryView="grid"}catch(e){}`
+
 export default function LibraryLayout({ children }: LayoutProps<"/library">) {
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: codePanelScript }} />
+      <script dangerouslySetInnerHTML={{ __html: libraryViewScript }} />
       <LibraryShell links={links}>{children}</LibraryShell>
     </>
   )
