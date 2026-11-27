@@ -2,6 +2,7 @@ import type { ComponentType } from "react"
 
 import {
   AccordionOpenIcon,
+  AlignLeftIcon,
   AlertDialogIcon,
   BarChartIcon,
   BellIcon,
@@ -28,11 +29,15 @@ import {
   FeedLayoutIcon,
   FileIcon,
   FileTextIcon,
+  GitBranchIcon,
+  GridViewIcon,
   HighlighterIcon,
   HorizontalRuleIcon,
   InboxIcon,
   LabelPillIcon,
+  LayersIcon,
   LayoutCardsIcon,
+  LayoutDashboardIcon,
   LayoutHeaderIcon,
   LayoutListIcon,
   LayoutSplitIcon,
@@ -44,6 +49,8 @@ import {
   MessageIcon,
   MessagesIcon,
   ModalIcon,
+  MonitorIcon,
+  MoreHorizontalIcon,
   MouseScrollIcon,
   OtpIcon,
   OverlayLayoutIcon,
@@ -101,8 +108,11 @@ import { CollapsibleDemo } from "./demos/collapsible"
 import { ComboboxDemo } from "./demos/combobox"
 import { CommandDemo } from "./demos/command"
 import { ContextMenuDemo } from "./demos/context-menu"
+import { DataTableDemo } from "./demos/data-table"
 import { DatePickerDemo } from "./demos/date-picker"
+import { DescriptionListDemo } from "./demos/description-list"
 import { DialogDemo } from "./demos/dialog"
+import { DiffDemo } from "./demos/diff"
 import { DrawerDemo } from "./demos/drawer"
 import { EmptyDemo } from "./demos/empty"
 import { FieldDemo } from "./demos/field"
@@ -116,6 +126,7 @@ import { InputOtpDemo } from "./demos/input-otp"
 import { ItemDemo } from "./demos/item"
 import { KbdDemo } from "./demos/kbd"
 import { LabelDemo } from "./demos/label"
+import { LightboxDemo } from "./demos/lightbox"
 import { MarkerDemo } from "./demos/marker"
 import { MenuDemo } from "./demos/menu"
 import { MenubarDemo } from "./demos/menubar"
@@ -145,17 +156,21 @@ import { SidebarDemo } from "./demos/sidebar"
 import { SkeletonDemo } from "./demos/skeleton"
 import { SliderDemo } from "./demos/slider"
 import { SpinnerDemo } from "./demos/spinner"
+import { StatCardDemo } from "./demos/stat-card"
 import { SwitchDemo } from "./demos/switch"
 import { TableDemo } from "./demos/table"
 import { TabsDemo } from "./demos/tabs"
 import { TagsInputDemo } from "./demos/tags-input"
 import { TextareaDemo } from "./demos/textarea"
 import { TimePickerDemo } from "./demos/time-picker"
+import { TimelineDemo } from "./demos/timeline"
 import { ToastDemo } from "./demos/toast"
 import { ToggleDemo } from "./demos/toggle"
 import { ToggleGroupDemo } from "./demos/toggle-group"
 import { TooltipDemo } from "./demos/tooltip"
 import { TraceDemo } from "./demos/trace"
+import { TreeViewDemo } from "./demos/tree-view"
+import { TruncateDemo } from "./demos/truncate"
 
 // The filter's groups, in menu order.
 const groups = ["Actions", "Inputs", "Overlays", "Navigation", "Display", "Feedback", "Conversation", "Layout"] as const
@@ -879,6 +894,52 @@ import { Kbd } from "@/components/ui/kbd"
     ],
   },
   {
+    slug: "data-table",
+    name: "Data Table",
+    group: "Display",
+    icon: GridViewIcon,
+    description: "A Table that sorts, filters, selects rows, hides columns and pages, on TanStack Table.",
+    Demo: DataTableDemo,
+    code: `import {
+  DataTable,
+  DataTableColumnHeader,
+  createDataTableColumns,
+  dataTableSelectColumn,
+} from "@/components/ui/data-table"
+
+type Piece = { id: string; name: string; tokens: number }
+
+const helper = createDataTableColumns<Piece>()
+
+const columns = helper.columns([
+  dataTableSelectColumn<Piece>(),
+  helper.accessor("name", {
+    header: ({ column }) => <DataTableColumnHeader column={column} title="Piece" />,
+    meta: { label: "Piece" },
+    filterFn: "includesString",
+  }),
+  helper.accessor("tokens", {
+    header: ({ column }) => <DataTableColumnHeader column={column} title="Tokens" align="end" />,
+    meta: { label: "Tokens" },
+    cell: ({ getValue }) => <div className="text-right tabular-nums">{getValue()}</div>,
+  }),
+])
+
+<DataTable
+  columns={columns}
+  data={pieces}
+  getRowId={(piece) => piece.id}
+  filterColumn="name"
+  filterPlaceholder="Filter pieces"
+  empty={<Empty>{/* No piece matches */}</Empty>}
+/>`,
+    use: [
+      "Records people sort, filter, pick and act on in bulk, more than one page long.",
+      "Keep columns, data and getRowId stable, outside the render or in state.",
+      "For a short fixed list with nothing to sort, use Table.",
+    ],
+  },
+  {
     slug: "date-picker",
     name: "Date Picker",
     group: "Inputs",
@@ -918,6 +979,45 @@ import { Kbd } from "@/components/ui/kbd"
     ],
   },
   {
+    slug: "description-list",
+    name: "Description List",
+    group: "Display",
+    icon: AlignLeftIcon,
+    description: "Label and value pairs for one record, stacked or in two columns.",
+    Demo: DescriptionListDemo,
+    code: `import { Badge } from "@/components/ui/badge"
+import {
+  DescriptionCopy,
+  DescriptionDetails,
+  DescriptionItem,
+  DescriptionList,
+  DescriptionTerm,
+} from "@/components/ui/description-list"
+
+<DescriptionList layout="columns">
+  <DescriptionItem>
+    <DescriptionTerm>Owner</DescriptionTerm>
+    <DescriptionDetails>Tomás Amaro</DescriptionDetails>
+  </DescriptionItem>
+  <DescriptionItem>
+    <DescriptionTerm>Status</DescriptionTerm>
+    <DescriptionDetails><Badge variant="secondary">In review</Badge></DescriptionDetails>
+  </DescriptionItem>
+  <DescriptionItem>
+    <DescriptionTerm>Token</DescriptionTerm>
+    <DescriptionDetails>
+      <code>--control-edge</code>
+      <DescriptionCopy value="--control-edge" label="token" />
+    </DescriptionDetails>
+  </DescriptionItem>
+</DescriptionList>`,
+    use: [
+      "The facts about one thing: a record's owner, status, dates and ids.",
+      "Vertical for narrow spaces like a side panel, two columns where there is width.",
+      "Many records with the same fields belong in a Table.",
+    ],
+  },
+  {
     slug: "dialog",
     name: "Dialog",
     group: "Overlays",
@@ -951,6 +1051,29 @@ import { Kbd } from "@/components/ui/kbd"
       "A task of a few fields that should not leave the page.",
       "Confirming something that cannot be undone: use Alert Dialog.",
       "Not for long forms or reading. Those get their own page.",
+    ],
+  },
+  {
+    slug: "diff",
+    name: "Diff",
+    group: "Display",
+    icon: LayersIcon,
+    description: "What changed between two texts, inline or side by side, and a single value's change.",
+    Demo: DiffDemo,
+    code: `import { Diff, DiffValue } from "@/components/ui/diff"
+
+<Diff
+  before="Controls are 32px high with 8px corners."
+  after="Controls are 28px high with 6px corners."
+/>
+
+<Diff before={before} after={after} layout="split" />
+
+<DiffValue from="32px" to="28px" />`,
+    use: [
+      "Reviewing an edit: a changed description, a setting, a note.",
+      "Inline for short text, side by side when the before and after both need reading.",
+      "DiffValue for one field in a history or an audit list.",
     ],
   },
   {
@@ -1337,6 +1460,35 @@ import { Label } from "@/components/ui/label"
       "Naming a checkbox, input or textarea, so clicking the text focuses the control.",
       "Always point htmlFor at the control's id.",
       "Inside a full form field, use FieldLabel from Field. It also follows the field's disabled and invalid states.",
+    ],
+  },
+  {
+    slug: "lightbox",
+    name: "Lightbox",
+    group: "Display",
+    icon: MonitorIcon,
+    description: "An image or a document page at full size, with a caption and Previous and Next.",
+    Demo: LightboxDemo,
+    code: `import { Lightbox, LightboxTrigger, type LightboxItem } from "@/components/ui/lightbox"
+
+const items: LightboxItem[] = [
+  {
+    id: "dawn",
+    title: "Dawn over the ridge",
+    caption: "Cover for the Day theme.",
+    content: <img src="/dawn.jpg" alt="Hills at dawn" />,
+  },
+]
+
+<Lightbox items={items}>
+  <LightboxTrigger index={0} aria-label="Open Dawn over the ridge">
+    <img src="/dawn-thumb.jpg" alt="" />
+  </LightboxTrigger>
+</Lightbox>`,
+    use: [
+      "Looking closely at images or pages from a set: attachments, covers, scans.",
+      "The arrow keys step through the set and Escape closes it.",
+      "For a form or a choice over the page, use Dialog.",
     ],
   },
   {
@@ -2330,6 +2482,34 @@ import { Spinner } from "@/components/ui/spinner"
     ],
   },
   {
+    slug: "stat-card",
+    name: "Stat Card",
+    group: "Display",
+    icon: LayoutDashboardIcon,
+    description: "One number with its label, its change and an optional sparkline.",
+    Demo: StatCardDemo,
+    code: `import { StatCard } from "@/components/ui/stat-card"
+
+<StatCard
+  label="Pieces built"
+  value="104"
+  change={{ value: "35", direction: "up" }}
+  caption="since Monday"
+  sparkline={[41, 44, 52, 63, 68, 81, 104]}
+/>
+
+<StatCard
+  label="Open issues"
+  value="12"
+  change={{ value: "8", direction: "down", good: "down" }}
+/>`,
+    use: [
+      "A dashboard's headline numbers, three or four in a row.",
+      "Only the change takes a status colour. Set good to \"down\" when a fall is good news.",
+      "For a trend that needs reading, use Chart.",
+    ],
+  },
+  {
     slug: "switch",
     name: "Switch",
     group: "Inputs",
@@ -2492,6 +2672,51 @@ import { Textarea } from "@/components/ui/textarea"
     ],
   },
   {
+    slug: "timeline",
+    name: "Timeline",
+    group: "Display",
+    icon: VerticalTimelineIcon,
+    description: "An activity feed grouped by day: who did what, status changes and when.",
+    Demo: TimelineDemo,
+    code: `import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import {
+  Timeline,
+  TimelineContent,
+  TimelineDot,
+  TimelineGroup,
+  TimelineItem,
+  TimelineMark,
+  TimelineTime,
+  TimelineTitle,
+} from "@/components/ui/timeline"
+
+<Timeline>
+  <TimelineGroup label="Today">
+    <TimelineItem>
+      <TimelineMark>
+        <Avatar size="sm"><AvatarFallback>TA</AvatarFallback></Avatar>
+      </TimelineMark>
+      <TimelineContent>
+        <TimelineTitle><strong>Tomás Amaro</strong> added Diff to the Library</TimelineTitle>
+        <TimelineTime dateTime="2026-11-27T16:40">16:40</TimelineTime>
+      </TimelineContent>
+    </TimelineItem>
+    <TimelineItem>
+      <TimelineMark><TimelineDot tone="success" /></TimelineMark>
+      <TimelineContent>
+        <TimelineTitle><strong>Card</strong> moved from In review to Built</TimelineTitle>
+        <TimelineTime dateTime="2026-11-27T15:05">15:05</TimelineTime>
+      </TimelineContent>
+    </TimelineItem>
+  </TimelineGroup>
+</Timeline>`,
+    use: [
+      "The history of a record or a project: edits, comments and status changes, newest first.",
+      "A person's change gets their Avatar; a status change gets a dot in the new status's tone.",
+      "For the steps of one running process, use Trace.",
+    ],
+  },
+  {
     slug: "toast",
     name: "Toast",
     group: "Overlays",
@@ -2620,6 +2845,58 @@ import {
       "The steps behind a result, like an agent's tool calls or a build log, with running, error and pending states.",
       "Steps with output can open.",
       "For a plain ordered list of tasks, use Item or Table instead.",
+    ],
+  },
+  {
+    slug: "tree-view",
+    name: "Tree View",
+    group: "Display",
+    icon: GitBranchIcon,
+    description: "Nested folders and files that open and close, with keyboard moves between rows.",
+    Demo: TreeViewDemo,
+    code: `import { FileCodeIcon } from "@/components/icons"
+import { TreeView, type TreeNode } from "@/components/ui/tree-view"
+
+const files: TreeNode[] = [
+  {
+    id: "src",
+    name: "src",
+    children: [
+      { id: "page", name: "page.tsx", icon: FileCodeIcon },
+      { id: "layout", name: "layout.tsx", icon: FileCodeIcon },
+    ],
+  },
+  { id: "changelog", name: "CHANGELOG.md" },
+]
+
+<TreeView
+  aria-label="Project files"
+  items={files}
+  defaultExpanded={["src"]}
+  defaultSelected="page"
+/>`,
+    use: [
+      "Hierarchies people browse and pick from: files, folders, nested categories.",
+      "Arrow keys move and open, Home and End jump, Enter picks.",
+      "For two levels of links in an app's navigation, use Sidebar with Nav item.",
+    ],
+  },
+  {
+    slug: "truncate",
+    name: "Truncate",
+    group: "Display",
+    icon: MoreHorizontalIcon,
+    description: "Long text cut to a few lines with Show more, or to one line with the rest in a Tooltip.",
+    Demo: TruncateDemo,
+    code: `import { Truncate, TruncateLine } from "@/components/ui/truncate"
+
+<Truncate lines={3}>{releaseNote}</Truncate>
+
+<TruncateLine>src/app/library/demos/description-list.tsx</TruncateLine>`,
+    use: [
+      "Notes and descriptions that would push the rest of a view down.",
+      "TruncateLine for names and paths in tight columns. Its Tooltip shows only when the text is cut.",
+      "Never cut text people must read in full to act, like an error.",
     ],
   },
 ]
