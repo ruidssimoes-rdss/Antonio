@@ -1,0 +1,74 @@
+import * as React from "react"
+import { cn } from "cn"
+
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+
+// Error State: Empty's sibling, with the same layout, for when content could
+// not load or does not exist. Panel fills the space of the part that failed;
+// page fills a whole page with a larger title. The media icon takes the
+// destructive tone for a failure, or stays neutral for not found.
+
+function ErrorState({
+  size = "panel",
+  className,
+  ...props
+}: React.ComponentProps<"div"> & { size?: "panel" | "page" }) {
+  return (
+    <Empty
+      data-slot="error-state"
+      data-size={size}
+      className={cn("group/error-state", size === "page" && "min-h-80 gap-5 p-10", className)}
+      {...props}
+    />
+  )
+}
+
+const ErrorStateHeader = EmptyHeader
+
+function ErrorStateMedia({
+  tone = "destructive",
+  className,
+  ...props
+}: React.ComponentProps<"div"> & { tone?: "destructive" | "neutral" }) {
+  return (
+    <EmptyMedia
+      variant="icon"
+      data-tone={tone}
+      className={cn(
+        tone === "destructive" && "bg-destructive/10 text-destructive dark:bg-destructive/20",
+        "group-data-[size=page]/error-state:size-10 group-data-[size=page]/error-state:[&_svg:not([class*='size-'])]:size-5",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function ErrorStateTitle({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <EmptyTitle
+      role="heading"
+      aria-level={2}
+      className={cn("group-data-[size=page]/error-state:text-xl", className)}
+      {...props}
+    />
+  )
+}
+
+const ErrorStateDescription = EmptyDescription
+const ErrorStateContent = EmptyContent
+
+// A small muted code above the title, like 404 or 503.
+function ErrorStateCode({ className, ...props }: React.ComponentProps<"p">) {
+  return <p data-slot="error-state-code" className={cn("text-xs text-muted-foreground tabular-nums", className)} {...props} />
+}
+
+export {
+  ErrorState,
+  ErrorStateHeader,
+  ErrorStateMedia,
+  ErrorStateTitle,
+  ErrorStateDescription,
+  ErrorStateContent,
+  ErrorStateCode,
+}
