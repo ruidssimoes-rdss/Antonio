@@ -7,6 +7,15 @@ const links = [
   ...pieces.map(({ slug, name, icon: Icon }) => ({ href: `/library/${slug}`, name, icon: <Icon /> })),
 ]
 
+// Runs before the first paint: a closed code panel stays closed on load,
+// with no flash of it open. The workbench keeps the attribute in step.
+const codePanelScript = `try{if(localStorage.getItem("antonio:code-panel")==="closed")document.documentElement.dataset.codePanel="closed"}catch(e){}`
+
 export default function LibraryLayout({ children }: LayoutProps<"/library">) {
-  return <LibraryShell links={links}>{children}</LibraryShell>
+  return (
+    <>
+      <script dangerouslySetInnerHTML={{ __html: codePanelScript }} />
+      <LibraryShell links={links}>{children}</LibraryShell>
+    </>
+  )
 }

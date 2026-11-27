@@ -24,7 +24,7 @@ function neighbour(index: number) {
 export default async function PiecePage({ params }: PageProps<"/library/[slug]">) {
   const piece = getPiece((await params).slug)
   if (!piece) notFound()
-  const { slug, name, description, Demo, code, use } = piece
+  const { slug, name, description, Demo, code } = piece
   const index = pieces.indexOf(piece)
 
   return (
@@ -33,7 +33,6 @@ export default async function PiecePage({ params }: PageProps<"/library/[slug]">
       name={name}
       description={description}
       code={code}
-      use={use}
       prev={neighbour(index - 1)}
       next={neighbour(index + 1)}
     >
