@@ -15,9 +15,10 @@ const menuMotion =
   "duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95"
 
 // Rows: 30 tall, 8px sides, 10px gap, a 14px muted leading icon, the paper
-// hover. Destructive rows carry the destructive token on a red tint.
+// hover. Destructive rows carry the destructive token on a red tint; their
+// key caps take the red text always, and a red fill while the row is highlighted.
 const menuRow =
-  "relative flex h-[30px] cursor-default items-center gap-2.5 rounded-md px-2 text-sm outline-hidden select-none data-highlighted:bg-popover-accent data-inset:pl-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5 *:[svg]:text-muted-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:*:[svg]:text-destructive data-[variant=destructive]:data-highlighted:bg-destructive/10 dark:data-[variant=destructive]:data-highlighted:bg-destructive/20"
+  "relative flex h-[30px] cursor-default items-center gap-2.5 rounded-md px-2 text-sm outline-hidden select-none data-highlighted:bg-popover-accent data-inset:pl-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5 *:[svg]:text-muted-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:*:[svg]:text-destructive data-[variant=destructive]:data-highlighted:bg-destructive/10 dark:data-[variant=destructive]:data-highlighted:bg-destructive/20 [&[data-variant=destructive]_[data-slot=kbd]]:text-destructive [&[data-variant=destructive][data-highlighted]_[data-slot=kbd]]:bg-destructive/15 dark:[&[data-variant=destructive][data-highlighted]_[data-slot=kbd]]:bg-destructive/25"
 
 // A chosen radio row: the selected fill, weight 500, its icon in the text token.
 const menuRadioRow =

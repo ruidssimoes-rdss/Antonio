@@ -31,7 +31,7 @@ export default function Foundations() {
               <span className="truncate">{name}</span>
               <ArrowUpRightIcon className="size-3.5 shrink-0 opacity-0 group-hover:opacity-100 group-has-[a:focus-visible]:opacity-100" />
             </div>
-            <p className="text-sm text-muted-foreground">{why}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{why}</p>
             <Link href={`/foundations/${slug}`} aria-label={name} className="absolute inset-0 rounded-xl" />
           </li>
         ))}
