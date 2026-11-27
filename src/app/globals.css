@@ -61,6 +61,30 @@
   --radius-2xl: 16px;
   --radius-3xl: 20px;
   --radius-4xl: 24px;
+  --ease-drum: var(--ease-drum);
+  --ease-even: var(--ease-even);
+}
+
+/* Tailwind has no theme namespace for durations, so the motion durations
+   get their own utilities: duration-overlay, -quick, -move and -theme. */
+@utility duration-overlay {
+  --tw-duration: var(--duration-overlay);
+  transition-duration: var(--duration-overlay);
+}
+
+@utility duration-quick {
+  --tw-duration: var(--duration-quick);
+  transition-duration: var(--duration-quick);
+}
+
+@utility duration-move {
+  --tw-duration: var(--duration-move);
+  transition-duration: var(--duration-move);
+}
+
+@utility duration-theme {
+  --tw-duration: var(--duration-theme);
+  transition-duration: var(--duration-theme);
 }
 
 /* Tweak 11, type: Rui's 13px small size, as at tag antonio-look-26nov. */
@@ -111,6 +135,22 @@
   --antonio-950: #2b2b2b;
   --antonio-975: #1f1f1e;
   --antonio-990: #191918;
+}
+
+/* Motion, the same in Day and Night. The drum curve is for things
+   arriving (fast start, long settle), the even curve for things resizing or
+   leaving. 100 overlays leaving and the tooltip out; 150 colour, content
+   entering, the tooltip in and ticks in; 300 anything that travels or
+   resizes, and ticks out; 400 the Day and Night reveal only.
+   --grain is the fine noise laid over glass surfaces, tiled at 120px. */
+:root {
+  --ease-drum: cubic-bezier(.2, .7, .2, 1);
+  --ease-even: cubic-bezier(.4, 0, .2, 1);
+  --duration-overlay: 100ms;
+  --duration-quick: 150ms;
+  --duration-move: 300ms;
+  --duration-theme: 400ms;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='.14'/%3E%3C/svg%3E");
 }
 
 :root,
@@ -230,6 +270,14 @@ html {
 
 html::-webkit-scrollbar {
   display: none;
+}
+
+/* Day and Night reveal: the theme toggle grows the new theme as a circle,
+   so the browser's own cross fade on the root is off. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* Icon strokes draw at 1 CSS px at any icon size. */

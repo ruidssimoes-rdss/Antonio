@@ -99,11 +99,25 @@ Night: --paper-shadow: ${night["paper-shadow"]};
 /* Overlay, the Dialog */
 className="bg-popover ring-1 ring-foreground/10"`
 
-const motionCode = `/* Fades */
-Overlays           duration-100
-Hover and colour   transition-colors (150ms)
-Ticks in           duration-150
-Ticks out          duration-300, 800ms after the last change
+const motionCode = `/* Motion variables, in globals.css (Day and Night alike) */
+--ease-drum: cubic-bezier(.2,.7,.2,1);   /* arriving: fast start, long settle */
+--ease-even: cubic-bezier(.4,0,.2,1);    /* resizing or leaving */
+--duration-overlay: 100ms;  /* overlays leaving, tooltip out */
+--duration-quick: 150ms;    /* colour, content entering, tooltip in, ticks in */
+--duration-move: 300ms;     /* anything that travels or resizes, ticks out */
+--duration-theme: 400ms;    /* the Day and Night reveal only */
+--grain: url(...);          /* fine noise over glass surfaces */
+
+/* Utilities */
+ease-drum  ease-even  duration-overlay  duration-quick  duration-move
+
+/* The rule */
+Fades, short transitions and one moving highlight per control.
+Springy: only the Slider (thumb spring, swaying tag, rubber stretch)
+and the Switch (squish).
+Day and Night is a circle reveal from the toggle.
+Nothing moves on page load or resize, only on a change the user makes.
+Reduced motion: highlights jump, content only fades, the theme swaps at once.
 
 /* The Slider spring, in slider.tsx */
 ${code.springs}`

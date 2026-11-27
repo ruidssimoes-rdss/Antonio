@@ -218,7 +218,12 @@ function Sidebar({
       <div
         data-slot="sidebar-gap"
         className={cn(
-          "relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-linear",
+          "relative w-(--sidebar-width) bg-transparent transition-[width]",
+          // Offcanvas gives its space back: the gap closes over 300ms and the
+          // page slides over the panel, which never moves.
+          collapsible === "offcanvas"
+            ? "duration-move ease-in-out motion-reduce:transition-none"
+            : "duration-200 ease-linear",
           "group-data-[collapsible=offcanvas]:w-0",
           "group-data-[side=right]:rotate-180",
           variant === "floating" || variant === "inset"
@@ -229,8 +234,13 @@ function Sidebar({
       <div
         data-slot="sidebar-container"
         data-side={side}
+        inert={collapsible === "offcanvas" && state === "collapsed"}
         className={cn(
-          "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex",
+          "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) data-[side=left]:left-0 data-[side=right]:right-0 md:flex",
+          // Offcanvas: hidden once the page has covered it, shown at once on open.
+          collapsible === "offcanvas"
+            ? "transition-[visibility] duration-0 group-data-[collapsible=offcanvas]:invisible group-data-[collapsible=offcanvas]:delay-(--duration-move) motion-reduce:transition-none"
+            : "transition-[left,right,width] duration-200 ease-linear",
           // Adjust the padding for floating and inset variants.
           variant === "floating" || variant === "inset"
             ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
@@ -307,7 +317,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
     <main
       data-slot="sidebar-inset"
       className={cn(
-        "relative flex w-full flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
+        "relative z-[11] flex w-full flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
         className
       )}
       {...props}
@@ -379,12 +389,23 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// A group inside a Collapsible folds: its CollapsibleContent goes from one
+// grid row to none (0fr to 1fr) with a fade, 200ms on the even curve, and the
+// last icon in the trigger (the chevron) turns with it. The clip margin keeps
+// focus outlines visible. Reduced motion: it opens and closes at once.
+const groupFold = cn(
+  "[&>[data-slot=collapsible-content]]:grid [&>[data-slot=collapsible-content]]:grid-rows-[1fr] [&>[data-slot=collapsible-content]]:transition-[grid-template-rows,opacity] [&>[data-slot=collapsible-content]]:duration-200 [&>[data-slot=collapsible-content]]:ease-even motion-reduce:[&>[data-slot=collapsible-content]]:transition-none",
+  "[&>[data-slot=collapsible-content][data-starting-style]]:grid-rows-[0fr] [&>[data-slot=collapsible-content][data-starting-style]]:opacity-0 [&>[data-slot=collapsible-content][data-ending-style]]:grid-rows-[0fr] [&>[data-slot=collapsible-content][data-ending-style]]:opacity-0",
+  "[&>[data-slot=collapsible-content]>*]:min-h-0 [&>[data-slot=collapsible-content]>*]:overflow-clip [&>[data-slot=collapsible-content]>*]:[overflow-clip-margin:4px]",
+  "[&>[aria-expanded]>svg:last-child]:transition-transform [&>[aria-expanded]>svg:last-child]:duration-200 [&>[aria-expanded]>svg:last-child]:ease-even motion-reduce:[&>[aria-expanded]>svg:last-child]:transition-none [&>[aria-expanded=true]>svg:last-child]:rotate-180"
+)
+
 function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-group"
       data-sidebar="group"
-      className={cn("relative flex w-full min-w-0 flex-col p-2", className)}
+      className={cn("relative flex w-full min-w-0 flex-col p-2", groupFold, className)}
       {...props}
     />
   )
