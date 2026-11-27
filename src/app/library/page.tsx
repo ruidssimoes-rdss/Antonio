@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
+import { PageScrollProgress } from "@/components/ui/scroll-progress"
+
 import { pieces } from "./pieces"
 
 export const metadata: Metadata = {
@@ -26,6 +28,7 @@ export default function Library() {
           </Link>
         ))}
       </div>
+      <PageScrollProgress />
     </main>
   )
 }

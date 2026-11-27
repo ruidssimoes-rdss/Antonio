@@ -11,8 +11,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 
 // The dock's segments. More can follow (Motion is coming).
 const sections = [
-  { href: "/library", name: "Library", Icon: LibraryIcon },
-  { href: "/foundations", name: "Foundations", Icon: LayersIcon },
+  { href: "/library", name: "Library", hint: "Every piece, A to Z", Icon: LibraryIcon },
+  { href: "/foundations", name: "Foundations", hint: "Colour, type, size and shape", Icon: LayersIcon },
 ]
 
 // A piece page is /library/<slug>, not the overview and not a preview.
@@ -49,16 +49,16 @@ function SiteHeaderBar({ pieces }: { pieces: SearchPiece[] }) {
           }}
           className="absolute left-1/2 -translate-x-1/2 rounded-lg border border-border p-0.5"
         >
-          {sections.map(({ href, name, Icon }) => (
+          {sections.map(({ href, name, hint, Icon }) => (
             <Tooltip key={href}>
               <TooltipTrigger
                 render={
                   <ToggleGroupItem value={href} aria-label={name}>
-                    <Icon className="size-3.5" strokeWidth={16 / 14} />
+                    <Icon className="size-3.5" />
                   </ToggleGroupItem>
                 }
               />
-              <TooltipContent>{name}</TooltipContent>
+              <TooltipContent hint={hint}>{name}</TooltipContent>
             </Tooltip>
           ))}
         </ToggleGroup>

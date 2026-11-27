@@ -54,12 +54,12 @@ function PieceSearch({ pieces, current }: { pieces: SearchPiece[]; current?: str
         onClick={() => setOpen(true)}
         className="hidden w-60 justify-start gap-2 px-2 font-normal text-muted-foreground md:inline-flex"
       >
-        <SearchIcon className="size-3.5" strokeWidth={16 / 14} />
+        <SearchIcon className="size-3.5" />
         Search pieces
         <Kbd className="ml-auto">⌘K</Kbd>
       </Button>
       <Button variant="ghost" size="icon" aria-label="Search pieces" onClick={() => setOpen(true)} className="md:hidden">
-        <SearchIcon className="size-3.5" strokeWidth={16 / 14} />
+        <SearchIcon className="size-3.5" />
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen} title="Search" description="Search pages and pieces.">
         <Command>

@@ -38,6 +38,14 @@ function TooltipDemo() {
         </Tooltip>
       ))}
     </Row>
+    <Row label="With a hint">
+      <Tooltip>
+        <TooltipTrigger render={<Button variant="outline" />}>
+          Library
+        </TooltipTrigger>
+        <TooltipContent hint="Every piece, A to Z">Library</TooltipContent>
+      </Tooltip>
+    </Row>
     <Row label="On an icon button">
       <Tooltip>
         <TooltipTrigger

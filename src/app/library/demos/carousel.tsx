@@ -22,63 +22,70 @@ const pieces = [
   { name: "Table", note: "Rows of tokens" },
 ]
 
+// Each card sits in 4px of inner padding, as in stock shadcn, so its border
+// and corners stay inside the carousel's clip.
 function PieceCard({ name, note }: { name: string; note: string }) {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{name}</CardTitle>
-        <CardDescription>{note}</CardDescription>
-      </CardHeader>
-    </Card>
+    <div className="p-1">
+      <Card>
+        <CardHeader>
+          <CardTitle>{name}</CardTitle>
+          <CardDescription>{note}</CardDescription>
+        </CardHeader>
+      </Card>
+    </div>
   )
 }
 
+// The arrows sit 48px outside each carousel, so each one gets 48px of room.
 function CarouselDemo() {
   return (
     <>
-    <Row label="One at a time">
-      <Carousel className="mx-12 w-full max-w-xs">
-        <CarouselContent>
-          {pieces.map((piece) => (
-            <CarouselItem key={piece.name}>
-              <PieceCard {...piece} />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
-      </Carousel>
-    </Row>
-    <Row label="Several at once">
-      <Carousel className="mx-12 w-full max-w-xl" opts={{ align: "start" }}>
-        <CarouselContent>
-          {pieces.map((piece) => (
-            <CarouselItem key={piece.name} className="basis-1/2 md:basis-1/3">
-              <PieceCard {...piece} />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
-      </Carousel>
-    </Row>
-    <Row label="Vertical">
-      <Carousel
-        orientation="vertical"
-        className="mx-12 my-12 w-full max-w-xs"
-        opts={{ align: "start" }}
-      >
-        <CarouselContent className="h-56">
-          {pieces.map((piece) => (
-            <CarouselItem key={piece.name} className="basis-1/2">
-              <PieceCard {...piece} />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
-      </Carousel>
-    </Row>
+      <Row label="One at a time">
+        <div className="px-12">
+          <Carousel className="w-xs max-w-full">
+            <CarouselContent>
+              {pieces.map((piece) => (
+                <CarouselItem key={piece.name}>
+                  <PieceCard {...piece} />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious />
+            <CarouselNext />
+          </Carousel>
+        </div>
+      </Row>
+      <Row label="Several at once">
+        <div className="px-12">
+          <Carousel className="w-lg max-w-full" opts={{ align: "start" }}>
+            <CarouselContent>
+              {pieces.map((piece) => (
+                <CarouselItem key={piece.name} className="basis-1/2">
+                  <PieceCard {...piece} />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious />
+            <CarouselNext />
+          </Carousel>
+        </div>
+      </Row>
+      <Row label="Vertical">
+        <div className="px-12 py-12">
+          <Carousel orientation="vertical" className="w-xs max-w-full" opts={{ align: "start" }}>
+            <CarouselContent className="h-[216px]">
+              {pieces.map((piece) => (
+                <CarouselItem key={piece.name} className="basis-1/2">
+                  <PieceCard {...piece} />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious />
+            <CarouselNext />
+          </Carousel>
+        </div>
+      </Row>
     </>
   )
 }

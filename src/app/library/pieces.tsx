@@ -114,6 +114,7 @@ import { QuestionnaireDemo } from "./demos/questionnaire"
 import { RadioGroupDemo } from "./demos/radio-group"
 import { ResizableDemo } from "./demos/resizable"
 import { ScrollAreaDemo } from "./demos/scroll-area"
+import { ScrollProgressDemo } from "./demos/scroll-progress"
 import { SelectDemo } from "./demos/select"
 import { SeparatorDemo } from "./demos/separator"
 import { SheetDemo } from "./demos/sheet"
@@ -530,10 +531,14 @@ import {
 <Carousel className="w-full max-w-xs">
   <CarouselContent>
     <CarouselItem>
-      <Card><CardHeader><CardTitle>Button</CardTitle></CardHeader></Card>
+      <div className="p-1">
+        <Card><CardHeader><CardTitle>Button</CardTitle></CardHeader></Card>
+      </div>
     </CarouselItem>
     <CarouselItem>
-      <Card><CardHeader><CardTitle>Card</CardTitle></CardHeader></Card>
+      <div className="p-1">
+        <Card><CardHeader><CardTitle>Card</CardTitle></CardHeader></Card>
+      </div>
     </CarouselItem>
   </CarouselContent>
   <CarouselPrevious />
@@ -541,6 +546,7 @@ import {
 </Carousel>`,
     use: [
       "A set of similar items where seeing one or a few at a time is enough, like featured pieces.",
+      "Wrap each slide's content in 4px of padding so card edges stay inside the clip.",
       "Anything people must compare or must not miss belongs in a grid or a Table instead.",
       "Use Tabs when the slides are different views of the same thing.",
     ],
@@ -1456,14 +1462,16 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
   ResizablePanelGroup,
 } from "@/components/ui/resizable"
 
-<ResizablePanelGroup orientation="horizontal" className="h-48 max-w-md rounded-lg border">
-  <ResizablePanel defaultSize="30%">Library</ResizablePanel>
-  <ResizableHandle withHandle />
-  <ResizablePanel defaultSize="70%">Button</ResizablePanel>
-</ResizablePanelGroup>`,
+<div className="h-48 w-md max-w-full">
+  <ResizablePanelGroup orientation="horizontal" className="rounded-lg border">
+    <ResizablePanel defaultSize="30%" minSize={128}>Library</ResizablePanel>
+    <ResizableHandle withHandle />
+    <ResizablePanel defaultSize="70%" minSize={128}>Button</ResizablePanel>
+  </ResizablePanelGroup>
+</div>`,
     use: [
       "Work screens where people choose how much room each pane gets, like a preview next to code.",
-      "Give the group a fixed height.",
+      "The group fills its parent, so give the parent a fixed height. Give panels a minimum size in px so their content stays whole.",
       "For fixed layouts use a plain grid. For a collapsing app menu use Sidebar.",
     ],
   },
@@ -1487,6 +1495,26 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
       "A list that must stay inside a fixed box, like a panel or popover, with a scrollbar that matches the theme.",
       "Add a horizontal ScrollBar for wide rows.",
       "If the whole page can scroll, let it scroll normally.",
+    ],
+  },
+  {
+    slug: "scroll-progress",
+    name: "Scroll Progress",
+    icon: MouseScrollIcon,
+    description: "A scroll area whose scrollbar is a column of ticks that shows while in use. Not a shadcn piece.",
+    Demo: ScrollProgressDemo,
+    code: `import { PageScrollProgress, ScrollProgress } from "@/components/ui/scroll-progress"
+
+<ScrollProgress className="h-80 w-48 rounded-md border">
+  <div className="p-4">{/* long list of tags */}</div>
+</ScrollProgress>
+
+// Once per page, for the window's own scroll.
+<PageScrollProgress />`,
+    use: [
+      "Any box or panel that scrolls on its own, like a side list, a preview or a code panel.",
+      "Give it a height or a max height. Padding goes on the content inside.",
+      "Use PageScrollProgress once on a page to track the window.",
     ],
   },
   {
@@ -1850,9 +1878,15 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
     <InfoIcon />
   </TooltipTrigger>
   <TooltipContent side="top">#E1E1E1 in Day mode</TooltipContent>
+</Tooltip>
+
+<Tooltip>
+  <TooltipTrigger render={<Button variant="outline" />}>Library</TooltipTrigger>
+  <TooltipContent hint="Every piece, A to Z">Library</TooltipContent>
 </Tooltip>`,
     use: [
       "Naming an icon button or showing a shortcut. Keep it to a few words.",
+      "Add a hint for a second line that says what is behind a control. The hint form has no beak.",
       "Never put anything people need only in a tooltip.",
       "For richer content, use Hover Card or Popover.",
     ],
@@ -1904,16 +1938,16 @@ import {
     code: `<a
   href="/library"
   aria-current="page"
-  className="flex h-7 items-center rounded-md bg-muted px-2.5 font-medium"
+  className="flex h-7 items-center rounded-md bg-selected px-2.5 text-sm font-medium"
 >
   Library
 </a>
-<a href="/foundations" className="flex h-7 items-center rounded-md px-2.5 hover:bg-accent">
+<a href="/foundations" className="flex h-7 items-center rounded-md px-2.5 text-sm hover:bg-muted">
   Foundations
 </a>`,
     use: [
       "Moving between pages in a side list, like this Library.",
-      "The current page gets aria-current and the pill.",
+      "The current page gets aria-current and the selected fill.",
     ],
   },
 ]

@@ -1,11 +1,12 @@
 import type { JSX, SVGProps } from "react"
 
-// Vendored from iconmcp. 16 grid, 1.25 stroke, currentColor.
+// Vendored from iconmcp. 16 grid, currentColor. The .icon class gives every
+// child a non-scaling stroke (globals.css), so strokes draw at 1px at any size.
 type IconProps = SVGProps<SVGSVGElement>
 
 type IconComponent = (props: IconProps) => JSX.Element
 
-function Icon({ children, ...props }: IconProps) {
+function Icon({ children, className, ...props }: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -14,7 +15,8 @@ function Icon({ children, ...props }: IconProps) {
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.25"
+      strokeWidth="1"
+      className={className ? `icon ${className}` : "icon"}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"

@@ -2,10 +2,12 @@ import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
+import { cn } from "cn"
 
 import { EyeIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { PageScrollProgress } from "@/components/ui/scroll-progress"
 import {
   Table,
   TableBody,
@@ -150,15 +152,18 @@ function Section({
   number,
   title,
   intro,
+  wide,
   children,
 }: {
   number: number
   title: string
   intro: string
+  wide?: boolean
   children: ReactNode
 }) {
+  // A wide section puts its content under the intro, across the full width.
   return (
-    <section className="grid grid-cols-1 gap-6 border-t border-border py-10 md:grid-cols-[240px_1fr]">
+    <section className={cn("grid grid-cols-1 gap-6 border-t border-border py-10", !wide && "md:grid-cols-[240px_1fr]")}>
       <div className="flex flex-col gap-1.5">
         <h2 className="text-sm font-medium">
           {number}. {title}
@@ -225,17 +230,18 @@ export default function Foundations() {
       <Section
         number={1}
         title="Colour"
+        wide
         intro="Every colour in the theme, what it is called and what it is for. Values come straight from the theme file."
       >
         <Table className="table-fixed">
           <TableHeader>
             <TableRow className="hover:bg-transparent">
-              <TableHead className="w-[88px]">Day, Night</TableHead>
-              <TableHead className="w-[150px]">Name</TableHead>
+              <TableHead className="w-[72px]">Day, Night</TableHead>
+              <TableHead className="w-[140px]">Name</TableHead>
               <TableHead className="w-[170px]">Token</TableHead>
               <TableHead className="w-[150px]">Day</TableHead>
               <TableHead className="w-[150px]">Night</TableHead>
-              <TableHead>Used for</TableHead>
+              <TableHead className="min-w-[280px]">Used for</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -412,6 +418,7 @@ export default function Foundations() {
           </ModePanels>
         </Row>
       </Section>
+      <PageScrollProgress />
     </main>
   )
 }

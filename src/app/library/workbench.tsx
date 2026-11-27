@@ -17,6 +17,7 @@ import {
   TabletIcon,
 } from "@/components/icons"
 import { Button, buttonVariants } from "@/components/ui/button"
+import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { Separator } from "@/components/ui/separator"
 import { Toggle } from "@/components/ui/toggle"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -26,8 +27,8 @@ type Width = "phone" | "tablet" | "full"
 
 const maxWidths: Record<Width, number | undefined> = { phone: 390, tablet: 768, full: undefined }
 
-// Chrome icons: 14px with the stroke drawn at exactly 1px.
-const icon = { className: "size-3.5", strokeWidth: 16 / 14 }
+// Chrome icons: 14px.
+const icon = { className: "size-3.5" }
 
 // The code panel's open or closed choice lives on <html data-code-panel>,
 // set before paint by the Library layout, and in localStorage.
@@ -189,15 +190,21 @@ function CodePanel({ slug, code }: { slug: string; code: string }) {
           </Button>
         </Tip>
       </div>
-      <pre className="min-h-0 flex-1 overflow-auto p-5 font-mono text-xs leading-5">
-        <code>{code}</code>
-      </pre>
+      {/* Soft wraps at the panel width: no sideways scroll. */}
+      <ScrollProgress className="min-h-0 flex-1">
+        <pre className="p-5 font-mono text-xs leading-5 wrap-anywhere whitespace-pre-wrap">
+          <code>{code}</code>
+        </pre>
+      </ScrollProgress>
     </section>
   )
 }
 
 // One box: the preview at the left, the code at the right (about 42%).
-// From lg it is 640px tall; below lg the code stacks under the preview.
+// From lg it fills the window under the title row, leaving room for the
+// Previous and Next row: 56 top bar, 40 top padding, 16 title, 28 gap above;
+// 28 gap, 16 row and 24 bottom padding below. Never under 640px. Below lg the
+// code stacks under the preview.
 // The preview's theme puts .dark or .light on the preview alone, never on
 // html. Closing the code gives the preview the full width.
 function Workbench({ slug, code, children }: { slug: string; code: string; children: ReactNode }) {
@@ -207,18 +214,17 @@ function Workbench({ slug, code, children }: { slug: string; code: string; child
   const [previewDark, setPreviewDark] = useState<boolean | null>(null)
   const [width, setWidth] = useState<Width>("full")
 
-  const dark = previewDark ?? resolvedTheme === "dark"
+  // The page theme is only known in the browser, so the theme button and the
+  // preview's class follow it after mount; the server render stays Day.
+  const dark = previewDark ?? (mounted && resolvedTheme === "dark")
   const maxWidth = maxWidths[width]
 
   return (
-    <div className="mt-7 flex flex-col overflow-hidden rounded-xl border border-border bg-background lg:h-[640px] lg:flex-row">
+    <div className="mt-7 flex flex-col overflow-hidden rounded-xl border border-border bg-background lg:h-[max(640px,calc(100dvh-208px))] lg:flex-row">
       <section aria-label="Preview" className="flex min-h-[480px] min-w-0 flex-1 flex-col lg:min-h-0">
         <PreviewBar dark={dark} onDark={setPreviewDark} width={width} onWidth={setWidth} codeOpen={codeOpen} />
-        <div
-          className={cn(
-            "min-h-0 flex-1 overflow-auto bg-background text-foreground",
-            mounted && (dark ? "dark" : "light")
-          )}
+        <ScrollProgress
+          className={cn("min-h-0 flex-1 bg-background text-foreground", mounted && (dark ? "dark" : "light"))}
         >
           {/* Centred both ways when the demo is shorter than the preview;
               a taller demo starts at the top and scrolls. */}
@@ -230,7 +236,7 @@ function Workbench({ slug, code, children }: { slug: string; code: string; child
               {children}
             </div>
           </div>
-        </div>
+        </ScrollProgress>
       </section>
       <CodePanel slug={slug} code={code} />
     </div>
