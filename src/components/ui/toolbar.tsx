@@ -5,38 +5,179 @@ import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar"
 import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 // Toolbar: Base UI Toolbar with António's buttons and Toggle Groups inside.
 // One Tab stop for the whole bar; the arrow keys move between its items.
 // Put a ToolbarButton in a ToggleGroupItem's
 // place with render, and use a ToolbarButton as a menu's trigger.
+// variant="dock": the button under the pointer grows (see useDock).
 
-function Toolbar({ className, ...props }: ToolbarPrimitive.Root.Props) {
+// Dock magnification. The button under the pointer grows to 1.25 and lifts
+// 4px; each step of one button further away keeps 40 percent of that (about
+// 1.1 and 2px, then 1.04), a smooth falloff by distance. Buttons grow from
+// their bottom edge and move apart so they never overlap; the bar widens by
+// the same amount on both sides. Following the pointer: 150 on the drum
+// curve; settling back: 300 on the drum curve.
+const dockScale = 0.25
+const dockLift = 4
+const dockFalloff = 0.4
+
+const DockContext = React.createContext(false)
+
+function useDock(root: React.RefObject<HTMLDivElement | null>, enabled: boolean) {
+  React.useEffect(() => {
+    const bar = root.current
+    if (!enabled || !bar) return
+    const backdrop = bar.querySelector<HTMLElement>("[data-slot=toolbar-dock-backdrop]")
+    const items = () => Array.from(bar.querySelectorAll<HTMLElement>("[data-slot=toolbar-button]"))
+    const hoverless = window.matchMedia("(hover: none)")
+
+    const apply = (x: number | null, duration: string) => {
+      const buttons = items()
+      const transition = `transform var(${duration}) var(--ease-drum)`
+      if (x === null) {
+        buttons.forEach((button) => {
+          button.style.transition = transition
+          button.style.transform = ""
+        })
+        if (backdrop) {
+          backdrop.style.transition = `left var(${duration}) var(--ease-drum), right var(${duration}) var(--ease-drum)`
+          backdrop.style.left = "0px"
+          backdrop.style.right = "0px"
+        }
+        return
+      }
+      // Rest positions: offsetLeft ignores transforms, so they never drift.
+      const centres = buttons.map((button) => button.offsetLeft + button.offsetWidth / 2)
+      const pitch = centres.length > 1 ? centres[1] - centres[0] : (buttons[0]?.offsetWidth ?? 28)
+      const strengths = centres.map((centre) => dockFalloff ** (Math.abs(x - centre) / pitch))
+      const extras = buttons.map((button, index) => strengths[index] * dockScale * button.offsetWidth)
+      const total = extras.reduce((sum, extra) => sum + extra, 0)
+      let before = 0
+      buttons.forEach((button, index) => {
+        const shift = before + extras[index] / 2 - total / 2
+        before += extras[index]
+        const strength = strengths[index]
+        button.style.transition = transition
+        button.style.transform = `translate(${shift}px, ${-dockLift * strength}px) scale(${1 + dockScale * strength})`
+      })
+      if (backdrop) {
+        backdrop.style.transition = `left var(${duration}) var(--ease-drum), right var(${duration}) var(--ease-drum)`
+        backdrop.style.left = `${-total / 2}px`
+        backdrop.style.right = `${-total / 2}px`
+      }
+    }
+
+    const still = () => hoverless.matches || prefersReducedMotion(bar)
+
+    let hovering = false
+    const move = (event: PointerEvent) => {
+      if (event.pointerType === "touch" || still()) return
+      hovering = true
+      apply(event.clientX - bar.getBoundingClientRect().left, "--duration-quick")
+    }
+    const leave = () => {
+      hovering = false
+      const focused = document.activeElement
+      if (focused instanceof HTMLElement && bar.contains(focused) && focused.matches(":focus-visible") && !still()) {
+        apply(focused.offsetLeft + focused.offsetWidth / 2, "--duration-move")
+      } else {
+        apply(null, "--duration-move")
+      }
+    }
+    // Keyboard focus gives the focused button the hovered size.
+    const focusIn = (event: FocusEvent) => {
+      const target = event.target
+      if (hovering || still() || !(target instanceof HTMLElement) || !target.matches(":focus-visible")) return
+      const button = target.closest<HTMLElement>("[data-slot=toolbar-button]")
+      if (button) apply(button.offsetLeft + button.offsetWidth / 2, "--duration-quick")
+    }
+    const focusOut = (event: FocusEvent) => {
+      if (hovering) return
+      if (!(event.relatedTarget instanceof Node) || !bar.contains(event.relatedTarget)) apply(null, "--duration-move")
+    }
+
+    bar.addEventListener("pointermove", move)
+    bar.addEventListener("pointerleave", leave)
+    bar.addEventListener("focusin", focusIn)
+    bar.addEventListener("focusout", focusOut)
+    return () => {
+      bar.removeEventListener("pointermove", move)
+      bar.removeEventListener("pointerleave", leave)
+      bar.removeEventListener("focusin", focusIn)
+      bar.removeEventListener("focusout", focusOut)
+    }
+  }, [root, enabled])
+}
+
+function Toolbar({
+  className,
+  variant = "default",
+  children,
+  ref,
+  ...props
+}: ToolbarPrimitive.Root.Props & { variant?: "default" | "dock" }) {
+  const root = React.useRef<HTMLDivElement | null>(null)
+  const dock = variant === "dock"
+  useDock(root, dock)
   return (
     <ToolbarPrimitive.Root
+      ref={(element: HTMLDivElement | null) => {
+        root.current = element
+        if (typeof ref === "function") ref(element)
+        else if (ref) ref.current = element
+      }}
       data-slot="toolbar"
+      data-variant={variant}
       className={cn(
-        "flex w-fit items-center gap-1 rounded-lg border bg-background p-1 data-[orientation=vertical]:flex-col",
+        "flex w-fit items-center gap-1 rounded-lg p-1 data-[orientation=vertical]:flex-col",
+        // The dock draws its bar on a layer behind the buttons, so the bar
+        // can widen while they grow.
+        dock ? "relative isolate items-end" : "border bg-background",
         className
       )}
       {...props}
-    />
+    >
+      {dock && (
+        <span
+          aria-hidden="true"
+          data-slot="toolbar-dock-backdrop"
+          className="absolute inset-y-0 left-0 right-0 -z-10 rounded-lg border bg-background"
+        />
+      )}
+      <DockContext value={dock}>{children}</DockContext>
+    </ToolbarPrimitive.Root>
   )
 }
 
 // A ghost Button at control height by default; render swaps in a Toggle
-// Group item, a menu trigger or any other António control.
+// Group item, a menu trigger or any other António control. tooltip shows
+// the label above the button, as the header dock does.
 function ToolbarButton({
   render,
   size,
+  tooltip,
+  className,
   ...props
-}: ToolbarPrimitive.Button.Props & { size?: "default" | "icon" }) {
-  return (
+}: ToolbarPrimitive.Button.Props & { size?: "default" | "icon"; tooltip?: string }) {
+  const dock = React.use(DockContext)
+  const button = (
     <ToolbarPrimitive.Button
       data-slot="toolbar-button"
       render={render ?? <Button variant="ghost" size={size} />}
+      className={cn("origin-bottom", className)}
       {...props}
     />
+  )
+  if (!tooltip) return button
+  return (
+    <Tooltip>
+      <TooltipTrigger render={button} />
+      {/* In a dock, clear of the grown button: 7px taller and 4px higher. */}
+      <TooltipContent sideOffset={dock ? 20 : undefined}>{tooltip}</TooltipContent>
+    </Tooltip>
   )
 }
 

@@ -1050,44 +1050,44 @@ import { Kbd } from "@/components/ui/kbd"
     group: "Display",
     added: "2026-11-27",
     icon: SortColumnIcon,
-    description: "A Table that sorts, filters, selects rows, hides columns and pages, on TanStack Table.",
+    description: "A Table that sorts, filters, resizes, reorders and hides columns, selects rows and pages.",
     Demo: DataTableDemo,
-    code: `import {
-  DataTable,
-  DataTableColumnHeader,
-  createDataTableColumns,
-  dataTableSelectColumn,
-} from "@/components/ui/data-table"
+    code: `import { DataTable, createDataTableColumns, dataTableSelectColumn } from "@/components/ui/data-table"
 
-type Piece = { id: string; name: string; tokens: number }
+type Booking = { id: string; student: string; date: string; status: string; amount: number }
 
-const helper = createDataTableColumns<Piece>()
+const helper = createDataTableColumns<Booking>()
 
 const columns = helper.columns([
-  dataTableSelectColumn<Piece>(),
-  helper.accessor("name", {
-    header: ({ column }) => <DataTableColumnHeader column={column} title="Piece" />,
-    meta: { label: "Piece" },
-    filterFn: "includesString",
-  }),
-  helper.accessor("tokens", {
-    header: ({ column }) => <DataTableColumnHeader column={column} title="Tokens" align="end" />,
-    meta: { label: "Tokens" },
-    cell: ({ getValue }) => <div className="text-right tabular-nums">{getValue()}</div>,
+  dataTableSelectColumn<Booking>(),
+  helper.accessor("student", { header: "Student", meta: { kind: "person" } }),
+  helper.accessor("date", { header: "Date", meta: { kind: "date" } }),
+  helper.accessor("status", { header: "Status", meta: { kind: "status" } }),
+  helper.accessor("amount", {
+    header: "Amount",
+    meta: { kind: "number", align: "end" },
+    cell: ({ getValue }) => <div className="text-right tabular-nums">{euros.format(getValue())}</div>,
   }),
 ])
 
+// Every header opens a menu (sort, filter, move, hide), drags to reorder
+// and resizes from its edge. The id keeps widths, order and hidden columns.
 <DataTable
+  id="mare-bookings"
   columns={columns}
-  data={pieces}
-  getRowId={(piece) => piece.id}
-  filterColumn="name"
-  filterPlaceholder="Filter pieces"
-  empty={<Empty>{/* No piece matches */}</Empty>}
-/>`,
+  data={bookings}
+  getRowId={(booking) => booking.id}
+  filterColumn="student"
+  filterPlaceholder="Filter students"
+  empty={<Empty>{/* No booking matches */}</Empty>}
+/>
+
+// A small icon for each column's kind in the header row.
+<DataTable columns={columns} data={bookings} headerIcons />`,
     use: [
       "Records people sort, filter, pick and act on in bulk, more than one page long.",
-      "Keep columns, data and getRowId stable, outside the render or in state.",
+      "Drag a header edge to resize, double click it to fit, or focus it and use the arrow keys. Drag a header to move its column.",
+      "Keep columns, data and getRowId stable, outside the render or in state. Give the table an id to keep its layout between visits.",
       "For a short fixed list with nothing to sort, use Table.",
     ],
   },
@@ -3239,9 +3239,9 @@ import { Toggle } from "@/components/ui/toggle"
     group: "Actions",
     added: "2026-11-28",
     icon: FloatingToolbarIcon,
-    description: "A row of buttons, toggles and menus with one Tab stop and arrow keys between them.",
+    description: "A row of buttons, toggles and menus with one Tab stop and arrow keys between them, or a dock that grows under the pointer.",
     Demo: ToolbarDemo,
-    code: `import { BoldIcon, ItalicIcon, LinkIcon } from "@/components/icons"
+    code: `import { BoldIcon, CalendarCheckIcon, ItalicIcon, LinkIcon, SchoolIcon } from "@/components/icons"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Toolbar, ToolbarButton, ToolbarSeparator } from "@/components/ui/toolbar"
 
@@ -3263,10 +3263,22 @@ import { Toolbar, ToolbarButton, ToolbarSeparator } from "@/components/ui/toolba
   <ToolbarButton size="icon" aria-label="Add link">
     <LinkIcon />
   </ToolbarButton>
+</Toolbar>
+
+// Dock: the button under the pointer grows, its neighbours a little less.
+<Toolbar variant="dock" aria-label="Maré">
+  <ToolbarButton size="icon" aria-label="Bookings" tooltip="Bookings">
+    <CalendarCheckIcon />
+  </ToolbarButton>
+  <ToolbarButton size="icon" aria-label="Schools" tooltip="Schools">
+    <SchoolIcon />
+  </ToolbarButton>
+  {/* Instructors, Payouts, Messages, Settings */}
 </Toolbar>`,
     use: [
       "Tools for an editor or a canvas, grouped by job with separators.",
       "One Tab stop: Tab reaches the bar, the arrow keys move inside it.",
+      "The dock is for a short row of icon only places or tools, each with a tooltip. It stays still on touch and with reduced motion.",
       "For a few page actions, plain Buttons are simpler.",
     ],
   },
