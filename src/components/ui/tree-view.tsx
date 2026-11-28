@@ -5,6 +5,7 @@ import { cn } from "cn"
 
 import { ChevronRightIcon, FileIcon, FolderIcon, FolderOpenIcon, type IconComponent } from "@/components/icons"
 import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible"
+import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
 
 // Tree View: nested rows on the ARIA tree pattern, each folder a Collapsible.
 // One row is in the Tab order at a time. Up and Down move between visible
@@ -147,9 +148,19 @@ function TreeView({
     [expanded, selected, tabStop, toggle, select, onKey, register]
   )
 
+  // Hover is António's fluid hover down every visible row, nested ones too.
+  const hover = useFluidHover<HTMLUListElement>({ rows: "[data-slot=tree-view-row]" })
+
   return (
     <TreeContext.Provider value={context}>
-      <ul data-slot="tree-view" role="tree" className={cn("flex flex-col gap-px text-sm", className)} {...props}>
+      <ul
+        ref={hover}
+        data-slot="tree-view"
+        role="tree"
+        className={cn("relative flex flex-col gap-px text-sm", className)}
+        {...props}
+      >
+        <li aria-hidden="true" role="none" data-fluid-mark="hover" className={cn(fluidMark, "bg-muted")} />
         {items.map((node, index) => (
           <TreeRow key={node.id} node={node} level={1} position={index + 1} size={items.length} />
         ))}
@@ -191,7 +202,7 @@ function TreeRow({ node, level, position, size }: { node: TreeNode; level: numbe
           tree.setFocused(node.id)
         }}
         style={{ paddingInlineStart: `calc(var(--spacing) * ${2 + (level - 1) * 5})` }}
-        className="flex h-7 cursor-default items-center gap-1.5 rounded-md pr-2 text-foreground transition-colors duration-quick select-none hover:bg-muted data-selected:bg-selected"
+        className="relative flex h-7 cursor-default items-center gap-1.5 rounded-md pr-2 text-foreground transition-colors duration-quick select-none data-selected:bg-selected"
       >
         {isFolder ? (
           <ChevronRightIcon

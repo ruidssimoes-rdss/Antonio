@@ -27,7 +27,8 @@ const pages = [
 
 // The header's search: a 240px field with Cmd+K at its end, or an icon
 // button on phones. Either, or Cmd+K (Ctrl+K), opens a command dialog with
-// every page and piece; the current piece says "This page".
+// every page and piece; the current piece says "This page". Cmd+Enter
+// (Ctrl+Enter) opens the picked result in a new tab.
 function PieceSearch({ pieces, current }: { pieces: SearchPiece[]; current?: string }) {
   const [open, setOpen] = React.useState(false)
   const router = useRouter()
@@ -69,14 +70,14 @@ function PieceSearch({ pieces, current }: { pieces: SearchPiece[]; current?: str
             <CommandEmpty>Nothing matches that.</CommandEmpty>
             <CommandGroup heading="Pages">
               {pages.map(({ href, name }) => (
-                <CommandItem key={href} onSelect={() => go(href)}>
+                <CommandItem key={href} data-href={href} onSelect={() => go(href)}>
                   {name}
                 </CommandItem>
               ))}
             </CommandGroup>
             <CommandGroup heading="Pieces">
               {pieces.map(({ slug, name }) => (
-                <CommandItem key={slug} value={name} onSelect={() => go(`/library/${slug}`)}>
+                <CommandItem key={slug} value={name} data-href={`/library/${slug}`} onSelect={() => go(`/library/${slug}`)}>
                   {name}
                   {slug === current && <CommandShortcut className="tracking-normal">This page</CommandShortcut>}
                 </CommandItem>

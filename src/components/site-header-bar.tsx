@@ -1,13 +1,15 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname } from "next/navigation"
+import { cn } from "cn"
 
 import { LayersIcon, LibraryIcon, MotionPathIcon } from "@/components/icons"
 import { PieceSearch, type SearchPiece } from "@/components/piece-search"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
+import { useMergedRefs } from "@/components/ui/use-genie"
 
 // The dock's segments.
 const sections = [
@@ -24,9 +26,19 @@ function isPiecePage(pathname: string) {
 
 // 56px tall, full width, a hairline below: the wordmark, a dock of icon
 // segments in the centre, then search and the page theme at the right.
+// The dock's segments are links. The selected fill glides to the current
+// section (300 on the drum curve); hover is António's fluid hover on top of
+// the strip, under the selected fill.
 function SiteHeaderBar({ pieces }: { pieces: SearchPiece[] }) {
   const pathname = usePathname()
-  const router = useRouter()
+  const selected = useFluidHover<HTMLElement>({
+    follow: "[aria-current=page]",
+    duration: "var(--duration-move)",
+    fade: false,
+    mark: "selected",
+  })
+  const hover = useFluidHover<HTMLElement>({ rows: "a", axis: "x" })
+  const dock = useMergedRefs(selected, hover)
 
   // The landing and the bare piece previews have no top bar.
   if (pathname === "/" || /^\/library\/[^/]+\/preview$/.test(pathname)) return null
@@ -41,29 +53,31 @@ function SiteHeaderBar({ pieces }: { pieces: SearchPiece[] }) {
           António
         </Link>
 
-        <ToggleGroup
+        <nav
+          ref={dock}
           aria-label="Sections"
-          size="sm"
-          spacing={0.5}
-          value={active ? [active] : []}
-          onValueChange={(value) => {
-            if (value[0]) router.push(value[0])
-          }}
-          className="absolute left-1/2 -translate-x-1/2 rounded-lg border border-border p-0.5"
+          className="absolute left-1/2 flex -translate-x-1/2 items-center gap-0.5 rounded-lg border border-border p-0.5"
         >
+          <span aria-hidden="true" data-fluid-mark="hover" className={cn(fluidMark, "bg-muted")} />
+          <span aria-hidden="true" data-fluid-mark="selected" className={cn(fluidMark, "bg-selected")} />
           {sections.map(({ href, name, hint, Icon }) => (
             <Tooltip key={href}>
               <TooltipTrigger
                 render={
-                  <ToggleGroupItem value={href} aria-label={name}>
+                  <Link
+                    href={href}
+                    aria-label={name}
+                    aria-current={active === href ? "page" : undefined}
+                    className="relative inline-flex h-6 min-w-6 items-center justify-center rounded-[min(var(--radius-md),12px)] px-2.5 text-foreground"
+                  >
                     <Icon className="size-3.5" />
-                  </ToggleGroupItem>
+                  </Link>
                 }
               />
               <TooltipContent hint={hint}>{name}</TooltipContent>
             </Tooltip>
           ))}
-        </ToggleGroup>
+        </nav>
 
         <div className="ml-auto flex items-center gap-2">
           <PieceSearch pieces={pieces} current={current} />

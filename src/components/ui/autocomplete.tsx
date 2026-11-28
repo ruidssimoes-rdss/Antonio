@@ -5,6 +5,7 @@ import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomple
 import { cn } from "cn"
 
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+import { MenuGlide, useMenuGlide } from "@/components/ui/dropdown-menu"
 import { useGenie, useMergedRefs } from "@/components/ui/use-genie"
 
 // Base UI Autocomplete: a text field whose suggestions filter as it is typed
@@ -54,16 +55,18 @@ function AutocompleteContent({
   )
 }
 
+// The list scrolls inside a box that also holds the menus' one gliding
+// highlight (António's fluid hover), so the highlight scrolls with the rows.
 function AutocompleteList({ className, ...props }: AutocompletePrimitive.List.Props) {
+  const glide = useMenuGlide<HTMLDivElement>()
   return (
-    <AutocompletePrimitive.List
-      data-slot="autocomplete-list"
-      className={cn(
-        "no-scrollbar max-h-[min(--spacing(72),var(--available-height))] scroll-py-1.5 overflow-y-auto overscroll-contain p-1.5 data-empty:p-0",
-        className
-      )}
-      {...props}
-    />
+    <div
+      ref={glide}
+      className="no-scrollbar relative max-h-[min(--spacing(72),var(--available-height))] scroll-py-1.5 overflow-y-auto overscroll-contain p-1.5 has-data-empty:p-0"
+    >
+      <MenuGlide />
+      <AutocompletePrimitive.List data-slot="autocomplete-list" className={className} {...props} />
+    </div>
   )
 }
 
@@ -72,7 +75,7 @@ function AutocompleteItem({ className, ...props }: AutocompletePrimitive.Item.Pr
     <AutocompletePrimitive.Item
       data-slot="autocomplete-item"
       className={cn(
-        "flex h-[30px] w-full cursor-default items-center gap-2.5 rounded-md px-2 text-sm outline-hidden select-none data-highlighted:bg-popover-accent data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+        "relative flex h-[30px] w-full cursor-default items-center gap-2.5 rounded-md px-2 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
         className
       )}
       {...props}

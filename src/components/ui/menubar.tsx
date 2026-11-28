@@ -5,6 +5,9 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { Menubar as MenubarPrimitive } from "@base-ui/react/menubar"
 import { cn } from "cn"
 
+import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
+import { useMergedRefs } from "@/components/ui/use-genie"
+
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -24,16 +27,22 @@ import {
   menuRow,
 } from "@/components/ui/dropdown-menu"
 
-function Menubar({ className, ...props }: MenubarPrimitive.Props) {
+// The triggers share one fluid hover across the bar.
+function Menubar({ className, children, ref, ...props }: MenubarPrimitive.Props) {
+  const hover = useFluidHover<HTMLDivElement>({ rows: "[data-slot=menubar-trigger]", axis: "x" })
   return (
     <MenubarPrimitive
+      ref={useMergedRefs(hover, ref)}
       data-slot="menubar"
       className={cn(
-        "flex h-7 items-center gap-0.5 rounded-lg border p-[3px]",
+        "relative flex h-7 items-center gap-0.5 rounded-lg border p-[3px]",
         className
       )}
       {...props}
-    />
+    >
+      <span aria-hidden="true" data-fluid-mark="hover" className={cn(fluidMark, "rounded-sm bg-muted")} />
+      {children}
+    </MenubarPrimitive>
   )
 }
 
@@ -61,7 +70,7 @@ function MenubarTrigger({
     <DropdownMenuTrigger
       data-slot="menubar-trigger"
       className={cn(
-        "flex items-center rounded-sm px-1.5 py-[2px] text-sm font-medium outline-hidden select-none hover:bg-muted aria-expanded:bg-muted",
+        "relative flex items-center rounded-sm px-1.5 py-[2px] text-sm font-medium outline-hidden select-none aria-expanded:bg-muted",
         className
       )}
       {...props}

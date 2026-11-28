@@ -19,7 +19,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Kbd } from "@/components/ui/kbd"
-import { NavItem } from "@/components/ui/nav-item"
+import { NavItem, NavList } from "@/components/ui/nav-item"
 import {
   Popover,
   PopoverContent,
@@ -51,7 +51,7 @@ import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { motionMs } from "@/components/ui/use-glide-highlight"
+import { motionMs } from "@/components/ui/use-fluid-hover"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 import { useReplay, useStage } from "./stage"
@@ -160,23 +160,68 @@ function CurvesStage() {
 
 const tabs = ["Overview", "Activity", "Settings"]
 const ranges = ["Day", "Week", "Month"]
+const hoverRows = ["Bookings", "Lessons", "Schools", "Instructors", "Payouts"]
+
+// A mouse pointer resting on the middle of each element in turn, every
+// `step` ms from `at`, then leaving the list: the pieces' own hover runs.
+function playHover(elements: Element[], step: number, at = 0) {
+  const box = elements[0]?.closest("[data-fluid]")
+  const send = (target: Element, type: string) => {
+    const { left, top, width, height } = target.getBoundingClientRect()
+    target.dispatchEvent(
+      new PointerEvent(type, {
+        bubbles: type === "pointermove",
+        clientX: left + width / 2,
+        clientY: top + height / 2,
+        pointerId: 1,
+        pointerType: "mouse",
+        isPrimary: true,
+      })
+    )
+  }
+  return schedule([
+    ...elements.map((element, i): [number, () => void] => [at + i * step, () => send(element, "pointermove")]),
+    [at + elements.length * step + 200, () => box && send(box, "pointerleave")],
+  ])
+}
 
 function MovingHighlightStage() {
   const [tab, setTab] = useState(tabs[0])
   const [range, setRange] = useState(ranges[1])
+  const nav = useRef<HTMLDivElement>(null)
+  const strip = useRef<HTMLDivElement>(null)
 
-  useReplay(() =>
-    schedule([
-      [0, () => (setTab(tabs[1]), setRange(ranges[2]))],
-      [500, () => (setTab(tabs[2]), setRange(ranges[0]))],
-      [1000, () => (setTab(tabs[0]), setRange(ranges[1]))],
-    ])
-  )
+  // The chosen tab and range move first; then a pointer runs down the nav
+  // list and across the tab strip, and the fluid hover follows it.
+  useReplay(() => {
+    const rows = (box: HTMLElement | null, selector: string) => [...(box?.querySelectorAll(selector) ?? [])]
+    const stops = [
+      schedule([
+        [0, () => (setTab(tabs[1]), setRange(ranges[2]))],
+        [500, () => (setTab(tabs[2]), setRange(ranges[0]))],
+        [1000, () => (setTab(tabs[0]), setRange(ranges[1]))],
+      ]),
+      playHover(rows(nav.current, "[data-slot=nav-item]"), 260, 1400),
+      playHover(rows(strip.current, "[data-slot=tabs-trigger]"), 260, 3200),
+    ]
+    return () => stops.forEach((stop) => stop())
+  })
 
   return (
     <>
-      <Part label="Tabs">
-        <Tabs value={tab} onValueChange={(value) => setTab(String(value))}>
+      <Part label="Nav list: hover glides down the rows">
+        <div ref={nav} className="w-60">
+          <NavList>
+            {hoverRows.map((name) => (
+              <NavItem key={name} href="#" active={name === "Bookings"} onClick={(event) => event.preventDefault()}>
+                {name}
+              </NavItem>
+            ))}
+          </NavList>
+        </div>
+      </Part>
+      <Part label="Tabs: the indicator moves on a pick, hover glides across the strip">
+        <Tabs ref={strip} value={tab} onValueChange={(value) => setTab(String(value))}>
           <TabsList>
             {tabs.map((name) => (
               <TabsTrigger key={name} value={name}>
