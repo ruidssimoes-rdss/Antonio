@@ -4,11 +4,8 @@ import * as React from "react"
 import { cn } from "cn"
 
 import { CheckIcon, ChevronRightIcon } from "@/components/icons"
+import { rubber, Spring } from "@/components/ui/slider"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
-
-// The Slider's rubber spring (slider.tsx): damping ratio about 0.55, one soft
-// overshoot. Semi-implicit Euler in small steps, steady at any frame rate.
-const rubber = { stiffness: 300, damping: 19 }
 
 const keyStep = 25
 
@@ -37,8 +34,9 @@ function SlideToConfirm({
 }) {
   const track = React.useRef<HTMLDivElement>(null)
   const thumb = React.useRef<HTMLDivElement>(null)
-  // Progress from 0 to 1, read and written outside React while it moves.
-  const live = React.useRef({ value: 0, velocity: 0, target: 0, frame: 0, last: 0 })
+  // Progress from 0 to 1 on the Slider's rubber spring, read and written
+  // outside React while it moves.
+  const live = React.useRef({ spring: new Spring(0, rubber.stiffness, rubber.damping, 0.001), frame: 0, last: 0 })
   const [progress, setProgress] = React.useState(0)
   const [grabbed, setGrabbed] = React.useState(false)
   const [done, setDone] = React.useState(false)
@@ -51,46 +49,40 @@ function SlideToConfirm({
   }
 
   const paint = React.useCallback((value: number) => {
-    live.current.value = value
+    live.current.spring.value = value
     setProgress(value)
   }, [])
 
   const confirm = React.useCallback(() => {
     cancelAnimationFrame(live.current.frame)
-    live.current.velocity = 0
+    live.current.spring.velocity = 0
     paint(1)
     setGrabbed(false)
     setDone(true)
     onConfirm?.()
   }, [onConfirm, paint])
 
-  // Runs the spring toward live.target.
+  // Runs the spring toward its target.
   const settle = React.useCallback(() => {
     const state = live.current
+    const { spring } = state
     cancelAnimationFrame(state.frame)
     if (prefersReducedMotion(track.current)) {
-      state.velocity = 0
-      paint(state.target)
+      spring.velocity = 0
+      paint(spring.target)
       return
     }
     state.last = performance.now()
     const tick = (now: number) => {
-      let left = Math.min(0.05, (now - state.last) / 1000)
+      spring.step(Math.min(0.05, (now - state.last) / 1000))
       state.last = now
-      while (left > 0) {
-        const h = Math.min(left, 1 / 240)
-        const force = rubber.stiffness * (state.target - state.value) - rubber.damping * state.velocity
-        state.velocity += force * h
-        state.value += state.velocity * h
-        left -= h
-      }
       // The track's start is a wall: the overshoot stops there.
-      if (state.value < 0) {
-        state.value = 0
-        state.velocity = 0
+      if (spring.value < 0) {
+        spring.value = 0
+        spring.velocity = 0
       }
-      const still = Math.abs(state.target - state.value) < 0.001 && Math.abs(state.velocity) < 0.01
-      paint(still ? state.target : Math.min(1, state.value))
+      const still = spring.settled
+      paint(still ? spring.target : Math.min(1, spring.value))
       if (!still) state.frame = requestAnimationFrame(tick)
     }
     state.frame = requestAnimationFrame(tick)
@@ -99,7 +91,7 @@ function SlideToConfirm({
   React.useEffect(() => () => cancelAnimationFrame(live.current.frame), [])
 
   function release() {
-    live.current.target = 0
+    live.current.spring.target = 0
     settle()
   }
 
@@ -117,7 +109,7 @@ function SlideToConfirm({
     if (!hold || hold.id !== event.pointerId || !t) return
     const start = t.getBoundingClientRect().left + 2
     const value = Math.max(0, Math.min(1, (event.clientX - hold.offset - start) / span()))
-    live.current.velocity = 0
+    live.current.spring.velocity = 0
     paint(value)
     if (value >= 1) {
       drag.current = null
@@ -149,12 +141,12 @@ function SlideToConfirm({
     const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0
     if (!step) return
     event.preventDefault()
-    const next = Math.max(0, Math.min(100, Math.round(live.current.target * 100) + step * keyStep))
+    const next = Math.max(0, Math.min(100, Math.round(live.current.spring.target * 100) + step * keyStep))
     if (next >= 100) {
       confirm()
       return
     }
-    live.current.target = next / 100
+    live.current.spring.target = next / 100
     settle()
   }
 

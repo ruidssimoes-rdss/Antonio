@@ -16,7 +16,7 @@ type SliderProps = Omit<SliderPrimitive.Root.Props, "format"> & {
   showValue?: boolean
 }
 
-// The one spring in António. Semi-implicit Euler in small steps, so it stays
+// The one spring in António, shared with Slide to Confirm. Semi-implicit Euler in small steps, so it stays
 // steady at any frame rate. Settles to the target exactly.
 class Spring {
   value: number
@@ -487,5 +487,5 @@ function Slider({
   )
 }
 
-export { Slider }
+export { Slider, Spring, rubber }
 export type { SliderMark, SliderProps }
