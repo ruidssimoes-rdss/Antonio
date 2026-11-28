@@ -1,38 +1,117 @@
 import type { Metadata } from "next"
-import Link from "next/link"
+import type { ReactNode } from "react"
 
 import { TerminalIcon } from "@/components/icons"
-import { Button } from "@/components/ui/button"
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia } from "@/components/ui/empty"
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockHeader,
+  CodeBlockTitle,
+} from "@/components/ui/code-block"
+import { Link } from "@/components/ui/link"
 import { PageTransition } from "@/app/page-transition"
+
+import { install } from "./install"
 
 export const metadata: Metadata = {
   title: "Get started",
-  description: "How to add António to a project.",
+  description: "How to add António to a project, its pieces, a brand and agents.",
 }
 
-// A holding page in the overview layout, until the registry lands.
+function Commands({ title, lines }: { title: string; lines: string[] }) {
+  const value = lines.join("\n")
+  return (
+    <CodeBlock size="sm">
+      <CodeBlockHeader>
+        <CodeBlockTitle>
+          <TerminalIcon />
+          {title}
+        </CodeBlockTitle>
+        <CodeBlockActions>
+          <CodeBlockCopyButton value={value} />
+        </CodeBlockActions>
+      </CodeBlockHeader>
+      <CodeBlockContent>{value}</CodeBlockContent>
+    </CodeBlock>
+  )
+}
+
+const brandTokens = `:root, .light {
+  --brand: #0f766e;
+  --brand-foreground: #fcfcfb;
+}
+
+.dark {
+  --brand: #5fb8ac;
+  --brand-foreground: #1f1f1e;
+}`
+
+function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
+  return (
+    <section className="flex min-w-0 flex-col gap-3">
+      <h2 className="flex items-baseline gap-2 text-sm font-medium">
+        <span className="text-muted-foreground tabular-nums">{n}</span>
+        {title}
+      </h2>
+      {children}
+    </section>
+  )
+}
+
+const prose = "max-w-prose text-sm text-muted-foreground"
+
+// Four steps in the overview layout, two by two from 1024.
 export default function GetStarted() {
   return (
     <PageTransition>
       <main data-page-content className="mx-auto w-full max-w-[calc(1280px+3rem)] px-6 pt-10 pb-24">
         <h1 className="text-sm font-medium">Get started</h1>
-        <Empty className="mt-10 border py-16">
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <TerminalIcon />
-            </EmptyMedia>
-            <EmptyDescription>
-              One command to add António to a project lands with the registry. Until then, every piece page has Copy
-              prompt in its code panel.
-            </EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
-            <Button variant="outline" nativeButton={false} render={<Link href="/library" />}>
-              Explore library
-            </Button>
-          </EmptyContent>
-        </Empty>
+        <div className="mt-10 grid gap-x-10 gap-y-12 lg:grid-cols-2">
+          <Step n={1} title="Add António">
+            <p className={prose}>
+              In a Next.js app with Tailwind CSS 4: set up shadcn on Base UI, add the António registry, then the theme.
+              The theme brings every token, Day and Night, the motion variables and Inter.
+            </p>
+            <Commands title="Terminal" lines={[install.init, install.registry, install.theme]} />
+          </Step>
+          <Step n={2} title="Add pieces">
+            <p className={prose}>
+              A piece brings what it imports: other pieces, the icons and the hooks.
+            </p>
+            <Commands title="One piece" lines={[install.example]} />
+            <Commands title="Or every piece" lines={[install.all]} />
+          </Step>
+          <Step n={3} title="Set the brand">
+            <p className={prose}>
+              An app sets two tokens, Day and Night: its accent and the text on it. They carry Primary, the focus
+              outline, the Slider range and today in calendars. Nothing else is set by an app. The starter brand.css
+              lists the contrast checks; import it after globals.css.
+            </p>
+            <Commands title="Terminal" lines={[install.brand]} />
+            <CodeBlock size="sm">
+              <CodeBlockHeader>
+                <CodeBlockTitle>brand.css</CodeBlockTitle>
+                <CodeBlockActions>
+                  <CodeBlockCopyButton value={brandTokens} />
+                </CodeBlockActions>
+              </CodeBlockHeader>
+              <CodeBlockContent>{brandTokens}</CodeBlockContent>
+            </CodeBlock>
+          </Step>
+          <Step n={4} title="For agents">
+            <p className={prose}>
+              <Link href="/llms.txt">/llms.txt</Link> says what António is, how to install it,
+              the rules to follow and every page. Every page is also plain Markdown at its address plus .md, like{" "}
+              <Link href="/library/button.md">/library/button.md</Link>.
+            </p>
+            <p className={prose}>
+              On every Library, Foundations and Motion page, Copy prompt in the code panel copies a ready prompt: the
+              install command, the imports, when to use the piece, its code and the one rule, tokens and pieces only.
+            </p>
+          </Step>
+        </div>
       </main>
     </PageTransition>
   )
