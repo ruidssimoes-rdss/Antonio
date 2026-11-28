@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline",
+  "title": "Timeline",
+  "description": "An activity feed grouped by day: who did what, status changes and when.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/timeline.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Timeline: an activity feed grouped by day. Each entry has a mark (an\n// Avatar, or a Status Dot for a status change), a line of text and a time.\n// A thin line joins the marks of one day.\n\nfunction Timeline({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"timeline\" className={cn(\"flex flex-col gap-6 text-sm\", className)} {...props} />\n}\n\nfunction TimelineGroup({\n  label,\n  className,\n  children,\n  ...props\n}: React.ComponentProps<\"section\"> & { label: string }) {\n  const id = React.useId()\n  return (\n    <section data-slot=\"timeline-group\" aria-labelledby={id} className={cn(\"flex flex-col gap-3\", className)} {...props}>\n      <h3 id={id} className=\"text-xs font-medium text-muted-foreground\">\n        {label}\n      </h3>\n      <ol className=\"flex flex-col\">{children}</ol>\n    </section>\n  )\n}\n\nfunction TimelineItem({ className, ...props }: React.ComponentProps<\"li\">) {\n  return (\n    <li\n      data-slot=\"timeline-item\"\n      className={cn(\n        // The joining line runs from below this mark to the next one.\n        \"relative flex gap-3 pb-4 last:pb-0 before:absolute before:top-7 before:bottom-1 before:left-3 before:w-px before:-translate-x-1/2 before:bg-border last:before:hidden\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\n// The mark column: 24px wide, so an Avatar size sm and a Status Dot line up.\nfunction TimelineMark({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"timeline-mark\"\n      aria-hidden=\"true\"\n      className={cn(\"flex size-6 shrink-0 items-center justify-center\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction TimelineContent({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"timeline-content\"\n      className={cn(\"flex min-h-6 min-w-0 flex-1 items-baseline justify-between gap-4 pt-1\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction TimelineTitle({ className, ...props }: React.ComponentProps<\"p\">) {\n  return (\n    <p\n      data-slot=\"timeline-title\"\n      className={cn(\"min-w-0 text-muted-foreground *:[strong]:font-medium *:[strong]:text-foreground\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction TimelineTime({ className, ...props }: React.ComponentProps<\"time\">) {\n  return (\n    <time\n      data-slot=\"timeline-time\"\n      className={cn(\"shrink-0 text-xs text-muted-foreground tabular-nums\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Timeline, TimelineGroup, TimelineItem, TimelineMark, TimelineContent, TimelineTitle, TimelineTime }\n",
+      "type": "registry:ui",
+      "target": "@ui/timeline.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

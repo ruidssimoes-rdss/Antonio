@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meter",
+  "title": "Meter",
+  "description": "How much of a known amount is used, like storage or a quota, with tones at high use.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/meter.tsx",
+      "content": "\"use client\"\n\nimport { Meter as MeterPrimitive } from \"@base-ui/react/meter\"\nimport { cn } from \"cn\"\n\n// Meter: how much of a known amount is used, like storage or a quota, on\n// Base UI Meter (role meter). It has Progress's track. The fill is the\n// primary colour until the value reaches `warning`, then the warning tone,\n// and the destructive tone from `danger`. Only the fill changes tone; the\n// label and value stay neutral.\n\nfunction Meter({\n  label,\n  valueText,\n  warning,\n  danger,\n  value,\n  min = 0,\n  max = 100,\n  className,\n  ...props\n}: Omit<MeterPrimitive.Root.Props, \"children\"> & {\n  label?: React.ReactNode\n  valueText?: string\n  warning?: number\n  danger?: number\n}) {\n  const tone =\n    danger !== undefined && value >= danger ? \"danger\" : warning !== undefined && value >= warning ? \"warning\" : \"normal\"\n  return (\n    <MeterPrimitive.Root\n      data-slot=\"meter\"\n      data-tone={tone}\n      value={value}\n      min={min}\n      max={max}\n      getAriaValueText={valueText ? () => valueText : undefined}\n      className={cn(\"flex w-full flex-wrap items-baseline gap-x-3 gap-y-2\", className)}\n      {...props}\n    >\n      {label && <MeterPrimitive.Label className=\"text-sm font-medium\">{label}</MeterPrimitive.Label>}\n      {label && (\n        <MeterPrimitive.Value className=\"ml-auto text-sm text-muted-foreground tabular-nums\">\n          {valueText ? () => valueText : undefined}\n        </MeterPrimitive.Value>\n      )}\n      <MeterPrimitive.Track className=\"relative h-1 w-full overflow-hidden rounded-full bg-track\">\n        <MeterPrimitive.Indicator\n          className={cn(\n            \"h-full transition-[width,background-color] duration-quick ease-even\",\n            tone === \"normal\" && \"bg-primary\",\n            tone === \"warning\" && \"bg-warning\",\n            tone === \"danger\" && \"bg-destructive\"\n          )}\n        />\n      </MeterPrimitive.Track>\n    </MeterPrimitive.Root>\n  )\n}\n\nexport { Meter }\n",
+      "type": "registry:ui",
+      "target": "@ui/meter.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

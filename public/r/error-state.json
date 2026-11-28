@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "error-state",
+  "title": "Error State",
+  "description": "Empty's sibling for when content fails to load or does not exist, in a panel or across a page.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/empty"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/error-state.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from \"@/components/ui/empty\"\n\n// Error State: Empty's sibling, with the same layout, for when content could\n// not load or does not exist. Panel fills the space of the part that failed;\n// page fills a whole page with a larger title. The media icon takes the\n// destructive tone for a failure, or stays neutral for not found.\n\nfunction ErrorState({\n  size = \"panel\",\n  className,\n  ...props\n}: React.ComponentProps<\"div\"> & { size?: \"panel\" | \"page\" }) {\n  return (\n    <Empty\n      data-slot=\"error-state\"\n      data-size={size}\n      className={cn(\"group/error-state\", size === \"page\" && \"min-h-80 gap-5 p-10\", className)}\n      {...props}\n    />\n  )\n}\n\nconst ErrorStateHeader = EmptyHeader\n\nfunction ErrorStateMedia({\n  tone = \"destructive\",\n  className,\n  ...props\n}: React.ComponentProps<\"div\"> & { tone?: \"destructive\" | \"neutral\" }) {\n  return (\n    <EmptyMedia\n      variant=\"icon\"\n      data-tone={tone}\n      className={cn(\n        tone === \"destructive\" && \"bg-destructive/10 text-destructive dark:bg-destructive/20\",\n        \"group-data-[size=page]/error-state:size-10 group-data-[size=page]/error-state:[&_svg:not([class*='size-'])]:size-5\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction ErrorStateTitle({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <EmptyTitle\n      role=\"heading\"\n      aria-level={2}\n      className={cn(\"group-data-[size=page]/error-state:text-xl\", className)}\n      {...props}\n    />\n  )\n}\n\nconst ErrorStateDescription = EmptyDescription\nconst ErrorStateContent = EmptyContent\n\n// A small muted code above the title, like 404 or 503.\nfunction ErrorStateCode({ className, ...props }: React.ComponentProps<\"p\">) {\n  return <p data-slot=\"error-state-code\" className={cn(\"text-xs text-muted-foreground tabular-nums\", className)} {...props} />\n}\n\nexport {\n  ErrorState,\n  ErrorStateHeader,\n  ErrorStateMedia,\n  ErrorStateTitle,\n  ErrorStateDescription,\n  ErrorStateContent,\n  ErrorStateCode,\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/error-state.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

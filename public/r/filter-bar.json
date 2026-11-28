@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "filter-bar",
+  "title": "Filter Bar",
+  "description": "The filters on a list as removable chips, with Add filter and Clear all.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/badge",
+    "@antonio/button",
+    "@antonio/popover"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/filter-bar.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { PlusIcon, XIcon } from \"@/components/icons\"\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { Popover, PopoverContent, PopoverTrigger } from \"@/components/ui/popover\"\n\n// Filter Bar: the filters on a list as removable chips, an Add filter\n// button that opens a Popover of choices, and Clear all once anything is on.\n// The bar is a labelled group; each chip's remove button names its filter.\n\nfunction FilterBar({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      role=\"group\"\n      data-slot=\"filter-bar\"\n      className={cn(\"flex min-h-7 flex-wrap items-center gap-2\", className)}\n      {...props}\n    />\n  )\n}\n\n// A chip: \"Status: Built\" on a secondary Badge, with a small remove button.\nfunction FilterChip({\n  field,\n  value,\n  onRemove,\n  className,\n}: {\n  field: string\n  value: string\n  onRemove: () => void\n  className?: string\n}) {\n  return (\n    <Badge variant=\"secondary\" data-slot=\"filter-chip\" className={cn(\"h-6 gap-1 pr-0.5 pl-2 text-xs font-normal\", className)}>\n      <span className=\"text-muted-foreground\">{field}:</span>\n      <span className=\"font-medium\">{value}</span>\n      <Button\n        variant=\"ghost\"\n        size=\"icon-xs\"\n        aria-label={`Remove filter ${field} ${value}`}\n        onClick={onRemove}\n        className=\"size-5 rounded-full text-muted-foreground hover:bg-selected hover:text-foreground\"\n      >\n        <XIcon />\n      </Button>\n    </Badge>\n  )\n}\n\n// Add filter: an outline button that opens the choices in a Popover.\nfunction FilterAdd({\n  children,\n  open,\n  onOpenChange,\n  triggerRef,\n}: {\n  children: React.ReactNode\n  open?: boolean\n  onOpenChange?: (open: boolean) => void\n  triggerRef?: React.Ref<HTMLButtonElement>\n}) {\n  return (\n    <Popover open={open} onOpenChange={onOpenChange}>\n      <PopoverTrigger\n        ref={triggerRef}\n        render={<Button variant=\"outline\" size=\"sm\" className=\"h-6 border-dashed\" />}\n      >\n        <PlusIcon data-icon=\"inline-start\" />\n        Add filter\n      </PopoverTrigger>\n      <PopoverContent align=\"start\" className=\"w-56 gap-3 p-2\">\n        {children}\n      </PopoverContent>\n    </Popover>\n  )\n}\n\n// One set of choices inside Add filter: a small heading and its values as\n// pressed or unpressed buttons.\nfunction FilterOptions({\n  field,\n  options,\n  selected,\n  onToggle,\n}: {\n  field: string\n  options: string[]\n  selected: string[]\n  onToggle: (value: string) => void\n}) {\n  const id = React.useId()\n  return (\n    <div role=\"group\" aria-labelledby={id} className=\"flex flex-col gap-0.5\">\n      <p id={id} className=\"px-2 pb-1 text-xs text-muted-foreground\">\n        {field}\n      </p>\n      {options.map((option) => {\n        const on = selected.includes(option)\n        return (\n          <button\n            key={option}\n            type=\"button\"\n            aria-pressed={on}\n            onClick={() => onToggle(option)}\n            className=\"flex h-7 items-center rounded-md px-2 text-left text-sm transition-colors duration-quick outline-none hover:bg-popover-accent aria-pressed:bg-popover-selected aria-pressed:font-medium\"\n          >\n            {option}\n          </button>\n        )\n      })}\n    </div>\n  )\n}\n\nfunction FilterClear({ className, ...props }: React.ComponentProps<typeof Button>) {\n  return (\n    <Button variant=\"ghost\" size=\"sm\" className={cn(\"h-6 text-muted-foreground\", className)} {...props}>\n      Clear all\n    </Button>\n  )\n}\n\nexport { FilterBar, FilterChip, FilterAdd, FilterOptions, FilterClear }\n",
+      "type": "registry:ui",
+      "target": "@ui/filter-bar.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

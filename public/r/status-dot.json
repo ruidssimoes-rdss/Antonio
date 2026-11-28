@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-dot",
+  "title": "Status Dot",
+  "description": "A small dot in a status tone, alone or with a label. It never pulses.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/status-dot.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Status Dot: an 8px dot in one of the four status tones or neutral, alone\n// or with a label. It never pulses (António's motion rules). A dot without a\n// label needs an aria-label, since the colour alone says nothing to a screen\n// reader.\n\nconst tones = {\n  neutral: \"bg-muted-foreground\",\n  success: \"bg-success\",\n  info: \"bg-info\",\n  warning: \"bg-warning\",\n  destructive: \"bg-destructive\",\n} as const\n\ntype StatusTone = keyof typeof tones\n\nfunction StatusDot({\n  tone = \"neutral\",\n  className,\n  children,\n  ...props\n}: React.ComponentProps<\"span\"> & { tone?: StatusTone }) {\n  const dot = <span aria-hidden=\"true\" className={cn(\"size-2 shrink-0 rounded-full\", tones[tone])} />\n  if (!children) {\n    return (\n      <span\n        role=\"img\"\n        data-slot=\"status-dot\"\n        data-tone={tone}\n        className={cn(\"inline-flex size-2 shrink-0\", className)}\n        {...props}\n      >\n        {dot}\n      </span>\n    )\n  }\n  return (\n    <span\n      data-slot=\"status-dot\"\n      data-tone={tone}\n      className={cn(\"inline-flex items-center gap-1.5 text-sm text-foreground\", className)}\n      {...props}\n    >\n      {dot}\n      {children}\n    </span>\n  )\n}\n\nexport { StatusDot, type StatusTone }\n",
+      "type": "registry:ui",
+      "target": "@ui/status-dot.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}
