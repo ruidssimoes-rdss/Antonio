@@ -6,6 +6,7 @@ import {
   GenieLampIcon,
   LoaderIcon,
   MagnetIcon,
+  PauseCircleIcon,
   PushTransitionIcon,
   RulerIcon,
   SpringIcon,
@@ -24,6 +25,7 @@ import {
   GenieArt,
   MovingHighlightArt,
   PageTransitionsArt,
+  ReducedMotionArt,
   ResizableArt,
   SidebarArt,
   SpinnersArt,
@@ -39,6 +41,7 @@ import {
   GenieStage,
   MovingHighlightStage,
   PageTransitionsStage,
+  ReducedMotionStage,
   ResizableStage,
   SidebarStage,
   SpinnersStage,
@@ -418,6 +421,36 @@ ${src.favourite}
 /* Cycles: ticks 1s, ring .7s, dots 1s, bars 1s, pixels 1.2s,
    arc 1.4s. Reduced motion: the same look on a 3s cycle. */`,
     usedBy: ["spinner", "toast", "attachment", "error-state", "input-group", "marker", "inline-edit", "search-input"],
+  },
+  {
+    slug: "reduced-motion",
+    name: "Reduced motion",
+    added: "2026-11-28",
+    icon: PauseCircleIcon,
+    why: "With reduced motion on, nothing travels, springs or slides; changes still fade so they stay visible.",
+    Art: ReducedMotionArt,
+    Stage: ReducedMotionStage,
+    code: `/* use-reduced-motion.ts: on when the Mac asks for it, or inside a
+   scope marked data-reduced-motion (a Motion stage's switch). */
+import { prefersReducedMotion, useReducedMotion } from "@/components/ui/use-reduced-motion"
+
+// While rendering
+const reduce = useReducedMotion()
+thumb.animate(frames, { duration: reduce ? 0 : 300 /* --duration-move */ })
+
+// On an event, for one element
+const reduce = prefersReducedMotion(button)
+if (reduce) setTheme(next)
+
+/* In CSS: the motion-reduce and motion-safe variants read both
+   the Mac's setting and the data-reduced-motion scope. */
+<span className="transition-[translate] duration-move ease-drum motion-reduce:transition-none" />
+<span className="group-hover:motion-safe:scale-110" />
+
+/* Highlights jump, content only fades, the theme swaps at once,
+   spinners slow to 3s, springs are off, page slides become fades,
+   Library tiles do not wake. */`,
+    usedBy: ["switch", "select", "toggle-group", "slider", "spinner", "tooltip", { href: "/library", name: "Library tiles" }],
   },
 ]
 
