@@ -4,6 +4,7 @@ import * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { cn } from "cn"
 import { ChevronRightIcon } from "@/components/icons"
+import { useGenie, useMergedRefs } from "@/components/ui/use-genie"
 import { useGlideHighlight } from "@/components/ui/use-glide-highlight"
 
 // Menu B, shared by Dropdown Menu, Context Menu and Menubar.
@@ -11,7 +12,8 @@ import { useGlideHighlight } from "@/components/ui/use-glide-highlight"
 const menuPaper =
   "rounded-xl border border-popover-border bg-popover p-1.5 text-popover-foreground shadow-paper"
 
-// The open and close animation, as stock.
+// The open and close animation, as stock: Context Menu, which opens at the
+// pointer. Dropdown Menu and Menubar pour out of their trigger instead (Genie).
 const menuMotion =
   "duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95"
 
@@ -88,6 +90,7 @@ function DropdownMenuContent({
   sideOffset = 4,
   className,
   children,
+  ref,
   ...props
 }: MenuPrimitive.Popup.Props &
   Pick<
@@ -95,6 +98,7 @@ function DropdownMenuContent({
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
   const glide = useMenuGlide<HTMLDivElement>()
+  const popup = useMergedRefs(glide, useGenie<HTMLDivElement>(), ref)
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner
@@ -105,12 +109,11 @@ function DropdownMenuContent({
         sideOffset={sideOffset}
       >
         <MenuPrimitive.Popup
-          ref={glide}
+          ref={popup}
           data-slot="dropdown-menu-content"
           className={cn(
-            "relative z-50 max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto",
+            "relative z-50 max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none",
             menuPaper,
-            menuMotion,
             menuWidth(className),
             className
           )}

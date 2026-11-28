@@ -760,7 +760,6 @@ function LibraryIcon(props: IconProps) {
   )
 }
 
-// The spinner. Spinner adds the spin class through className.
 function LinkIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -779,14 +778,6 @@ function ListViewIcon(props: IconProps) {
       <line x1="2.75" y1="3.75" x2="13.25" y2="3.75" />
       <line x1="2.75" y1="8" x2="13.25" y2="8" />
       <line x1="2.75" y1="12.25" x2="13.25" y2="12.25" />
-    </Icon>
-  )
-}
-
-function Loader2Icon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M14 8 A6 6 0 1 1 8 2" />
     </Icon>
   )
 }
@@ -1452,7 +1443,6 @@ export {
   LibraryIcon,
   LinkIcon,
   ListViewIcon,
-  Loader2Icon,
   LoaderCircleIcon,
   MenuSquareIcon,
   MessageIcon,
