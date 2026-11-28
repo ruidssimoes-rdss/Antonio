@@ -106,6 +106,9 @@ import {
   BeforeAfterIcon,
   NumberFormatIcon,
   SlideToStopIcon,
+  ContextWindowIcon,
+  PointerIcon,
+  PromptComposerIcon,
   type IconComponent,
 } from "@/components/icons"
 
@@ -134,6 +137,7 @@ import { ComboboxDemo } from "./demos/combobox"
 import { CommandDemo } from "./demos/command"
 import { ConfirmPopoverDemo } from "./demos/confirm-popover"
 import { ContextMenuDemo } from "./demos/context-menu"
+import { ContextMeterDemo } from "./demos/context-meter"
 import { CopyButtonDemo } from "./demos/copy-button"
 import { DataTableDemo } from "./demos/data-table"
 import { DatePickerDemo } from "./demos/date-picker"
@@ -173,7 +177,9 @@ import { PageHeaderDemo } from "./demos/page-header"
 import { PaginationDemo } from "./demos/pagination"
 import { PasswordInputDemo } from "./demos/password-input"
 import { PopoverDemo } from "./demos/popover"
+import { PopupDemo } from "./demos/popup"
 import { ProgressDemo } from "./demos/progress"
+import { PromptBoxDemo } from "./demos/prompt-box"
 import { QuestionnaireDemo } from "./demos/questionnaire"
 import { RadioGroupDemo } from "./demos/radio-group"
 import { RangeSliderDemo } from "./demos/range-slider"
@@ -1030,6 +1036,30 @@ import { Kbd } from "@/components/ui/kbd"
       "Shortcuts on an object, like a booking or a row, for people who expect right click.",
       "Nothing should live only here, because many people never right click.",
       "Put the same actions in a Menu on a visible button.",
+    ],
+  },
+  {
+    slug: "context-meter",
+    name: "Context Meter",
+    group: "Conversation",
+    added: "2026-11-28",
+    icon: ContextWindowIcon,
+    description: "How full an AI model's context window is, split into what fills it, with a compact ring for toolbars.",
+    Demo: ContextMeterDemo,
+    code: `import { ContextMeter, ContextMeterRing } from "@/components/ui/context-meter"
+
+const segments = [
+  { label: "System", value: 12_000 },
+  { label: "Files", value: 31_000 },
+  { label: "History", value: 41_000 },
+]
+
+<ContextMeter segments={segments} total={200_000} warning={150_000} danger={180_000} />
+<ContextMeterRing segments={segments} total={200_000} warning={150_000} danger={180_000} />`,
+    use: [
+      "Showing how much room an agent session has left, and what is taking it.",
+      "Set warning and danger as for Meter: the steps turn tone as it fills. Free is the empty track.",
+      "Use the ring where space is tight; its tooltip carries the breakdown. For other quotas, use Meter.",
     ],
   },
   {
@@ -2315,6 +2345,33 @@ import {
     ],
   },
   {
+    slug: "popup",
+    name: "Popup",
+    group: "Inputs",
+    added: "2026-11-28",
+    icon: PointerIcon,
+    description: "A short list that opens where it is clicked, with the current choice right under the pointer, for picking a value in place.",
+    Demo: PopupDemo,
+    code: `import { Popup, PopupContent, PopupItem, PopupTrigger, PopupValue } from "@/components/ui/popup"
+
+<Popup value={level} onValueChange={setLevel}>
+  <PopupTrigger aria-label="Lesson level">
+    <PopupValue />
+  </PopupTrigger>
+  <PopupContent>
+    <PopupItem value="Beginner">Beginner</PopupItem>
+    <PopupItem value="Improver">Improver</PopupItem>
+    <PopupItem value="Intermediate">Intermediate</PopupItem>
+    <PopupItem value="Advanced">Advanced</PopupItem>
+  </PopupContent>
+</Popup>`,
+    use: [
+      "Changing one value where it is read: a cell in a table, a word in a sentence.",
+      "Keep the list short, up to about seven. Enter, Space or Arrow keys open it with the current choice focused.",
+      "In a form, use Select. For a long list people search, use Combobox.",
+    ],
+  },
+  {
     slug: "progress",
     name: "Progress",
     group: "Feedback",
@@ -2332,6 +2389,31 @@ import {
       "When the amount done is known, like an upload or a checklist.",
       "Give it a label so people know what is filling up.",
       "When the end is unknown, use Spinner. To let people set a value, use Slider.",
+    ],
+  },
+  {
+    slug: "prompt-box",
+    name: "Prompt Box",
+    group: "Conversation",
+    added: "2026-11-28",
+    icon: PromptComposerIcon,
+    description: "The composer for an AI chat, with a tray above it that says what the model is doing, step by step.",
+    Demo: PromptBoxDemo,
+    code: `import { PromptBox } from "@/components/ui/prompt-box"
+
+<PromptBox
+  aria-label="Message the Maré assistant"
+  running={running}
+  steps={steps}
+  onSend={ask}
+  onStop={stop}
+  attach={<Button variant="ghost" size="icon" aria-label="Attach files"><PaperclipIcon /></Button>}
+  model={modelPopup}
+/>`,
+    use: [
+      "The input at the foot of an assistant or agent chat.",
+      "Enter sends, Shift Enter breaks the line. Pass each step as it starts; the tray folds away when running ends.",
+      "For a plain message thread between people, use Textarea with a Button.",
     ],
   },
   {
