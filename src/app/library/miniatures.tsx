@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useRef, useState, type ComponentType, type FocusEvent, type ReactNode } from "react"
 import { cn } from "cn"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
-import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon, ArrowLeftIcon, BoldIcon, BookOpenIcon, BookmarkIcon, BoxIcon, CalendarIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon, CircleCheckIcon, CircleDashedIcon, CircleDotIcon, CircleUserIcon, CopyIcon, DownloadIcon, FileCodeIcon, FileIcon, FileTextIcon, FileWarningIcon, HomeIcon, InfoIcon, ItalicIcon, LayersIcon, LibraryIcon, MoreHorizontalIcon, PaletteIcon, PencilIcon, PlusIcon, RefreshCwIcon, SchoolIcon, SearchIcon, TagIcon, TrashIcon, TriangleAlertIcon, UnderlineIcon, UserIcon, WalletIcon, XIcon } from "@/components/icons"
+import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon, ArrowLeftIcon, BoldIcon, BookOpenIcon, BookmarkIcon, BoxIcon, CalendarIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon, CircleCheckIcon, CircleDashedIcon, CircleDotIcon, CircleUserIcon, CopyIcon, DownloadIcon, FileCodeIcon, FileIcon, FileTextIcon, FileWarningIcon, HomeIcon, InfoIcon, ItalicIcon, LayersIcon, LibraryIcon, MoreHorizontalIcon, PaletteIcon, PencilIcon, PlusIcon, RefreshCwIcon, SchoolIcon, SearchIcon, TagIcon, TrashIcon, Trash2Icon, TriangleAlertIcon, UnderlineIcon, UserIcon, WalletIcon, XIcon } from "@/components/icons"
 import { Tile, TileIcon } from "@/components/tile"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -11,7 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { menuLabel, menuPaper, menuRow, menuSeparator, menuShortcut } from "@/components/ui/dropdown-menu"
 import { Label } from "@/components/ui/label"
-import { Slider } from "@/components/ui/slider"
+import { rubber, Slider, Spring } from "@/components/ui/slider"
 import { Spinner } from "@/components/ui/spinner"
 import { Switch } from "@/components/ui/switch"
 import { useReducedMotion } from "@/components/ui/use-reduced-motion"
@@ -31,6 +31,7 @@ import { Calendar } from "@/components/ui/calendar"
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { ChartContainer, ChartLegend, ChartLegendContent, type ChartConfig } from "@/components/ui/chart"
 import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockTitle } from "@/components/ui/code-block"
+import { ContextMeter } from "@/components/ui/context-meter"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Combobox, ComboboxInput } from "@/components/ui/combobox"
 import { ConfirmPopover, ConfirmPopoverTrigger } from "@/components/ui/confirm-popover"
@@ -69,7 +70,9 @@ import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress
 import { Questionnaire, QuestionnaireChoice, QuestionnaireChoices, QuestionnaireItem, QuestionnaireTitle } from "@/components/ui/questionnaire"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { RangeSlider } from "@/components/ui/range-slider"
+import { PromptBox } from "@/components/ui/prompt-box"
 import { Rating } from "@/components/ui/rating"
+import { RollingCounter } from "@/components/ui/rolling-counter"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { SearchInput } from "@/components/ui/search-input"
@@ -2754,6 +2757,251 @@ const miniaturesD: Record<string, ComponentType<{ awake: boolean }>> = {
   truncate: TruncateMini,
 }
 
+// Batch 05: the pieces added in Batch 04 -----------------------------------------
+
+// Bookings today. Awake: the units roll one step, 128 to 129.
+function RollingCounterMini({ awake }: MiniatureProps) {
+  return (
+    <div className="flex flex-col gap-1">
+      <span className="text-sm text-muted-foreground">Bookings today</span>
+      <RollingCounter value={awake ? 129 : 128} className="text-3xl font-medium" />
+    </div>
+  )
+}
+
+// The lesson photo, raw and graded, a smaller copy of the demo's Ericeira.
+function BeachMini({ graded }: { graded: boolean }) {
+  const id = graded ? "mini-graded" : "mini-raw"
+  return (
+    <svg
+      viewBox="0 0 300 200"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+      style={graded ? undefined : { filter: "grayscale(1) contrast(0.7) brightness(1.08)" }}
+    >
+      <defs>
+        <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="var(--cobalt)" stopOpacity="0.55" />
+          <stop offset="1" stopColor="var(--warning)" stopOpacity="0.35" />
+        </linearGradient>
+        <linearGradient id={`${id}-sea`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="var(--info)" />
+          <stop offset="1" stopColor="var(--cobalt)" />
+        </linearGradient>
+      </defs>
+      <rect width="300" height="200" fill="var(--background)" />
+      <rect width="300" height="120" fill={`url(#${id}-sky)`} />
+      <circle cx="210" cy="92" r="18" fill="var(--warning)" opacity="0.85" />
+      <rect y="110" width="300" height="50" fill={`url(#${id}-sea)`} />
+      <path d="M0 160 Q 80 148 160 158 T 300 152 L 300 200 L 0 200 Z" fill="var(--warning)" opacity="0.45" />
+      <path d="M0 172 Q 90 162 170 170 T 300 166 L 300 200 L 0 200 Z" fill="var(--warning)" opacity="0.35" />
+    </svg>
+  )
+}
+
+// Drawn with the classes from image-compare.tsx (the real one only moves
+// under a hand). Awake: the handle and the cut move from 40 to 68 percent,
+// 300 on the drum curve.
+function ImageCompareMini({ awake }: MiniatureProps) {
+  const position = awake ? 68 : 40
+  const move = "duration-move ease-drum"
+  const label = "absolute rounded-md bg-background/80 px-2 py-0.5 text-xs text-foreground backdrop-blur-[6px]"
+  return (
+    <div className="relative isolate aspect-[3/2] w-72 overflow-hidden rounded-xl border">
+      <div className="absolute inset-0 [&>*]:size-full">
+        <BeachMini graded />
+      </div>
+      <div
+        className={cn("absolute inset-0 transition-[clip-path] [&>*]:size-full", move)}
+        style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
+      >
+        <BeachMini graded={false} />
+      </div>
+      <span className={cn(label, "top-2 left-2")}>Raw</span>
+      <span className={cn(label, "top-2 right-2")}>Graded</span>
+      <div
+        style={{ left: `${position}%` }}
+        className={cn("absolute inset-y-0 w-px -translate-x-1/2 bg-background shadow-thumb transition-[left] dark:bg-foreground", move)}
+      />
+      <div
+        style={{ left: `${position}%` }}
+        className={cn("absolute top-1/2 flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center transition-[left]", move)}
+      >
+        <span className="flex h-[22px] w-3.5 items-center justify-center rounded-[5px] bg-background shadow-thumb dark:bg-foreground">
+          <span className="h-2 w-px bg-control-edge" />
+        </span>
+      </div>
+    </div>
+  )
+}
+
+// Drawn with the classes from slide-to-confirm.tsx (the real one only moves
+// under a hand). Awake: the thumb travels just past halfway, then is let go
+// and springs back on the Slider's rubber spring, as the real one does.
+function SlideToConfirmMini({ awake }: MiniatureProps) {
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    if (!awake) return
+    const spring = new Spring(0, rubber.stiffness, rubber.damping, 0.001)
+    const reach = 0.55
+    const travel = 450
+    const start = performance.now()
+    let last = start
+    let letGo = false
+    let frame = 0
+    const tick = (now: number) => {
+      if (!letGo) {
+        const t = Math.min(1, (now - start) / travel)
+        spring.value = reach * (1 - (1 - t) ** 3)
+        setProgress(spring.value)
+        // A short hold at the far point, then the hand lets go.
+        if (now - start >= travel + 150) {
+          letGo = true
+          spring.target = 0
+          last = now
+        }
+      } else {
+        spring.step(Math.min(0.05, (now - last) / 1000))
+        last = now
+        // The track's start is a wall, as in the real one.
+        if (spring.value < 0) {
+          spring.value = 0
+          spring.velocity = 0
+        }
+        setProgress(spring.settled ? 0 : spring.value)
+        if (spring.settled) return
+      }
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [awake])
+
+  return (
+    <div className="relative h-7 w-72 overflow-hidden rounded-md bg-muted">
+      <span
+        style={{ width: `calc(${progress} * (100% - 36px) + 36px)` }}
+        className="absolute inset-y-0 left-0 rounded-md bg-selected"
+      />
+      <span
+        style={{ opacity: Math.max(0, 1 - progress * 1.6) }}
+        className="absolute inset-0 flex items-center justify-center gap-1.5 pl-7 text-sm text-muted-foreground"
+      >
+        Slide to send the payouts
+      </span>
+      <div
+        style={{ left: `calc(2px + ${progress} * (100% - 36px))` }}
+        className="absolute top-0.5 z-10 flex h-6 w-8 items-center justify-center rounded-[5px] bg-background shadow-thumb dark:bg-foreground"
+      >
+        <ChevronRightIcon className="size-4 text-muted-foreground dark:text-background" />
+      </div>
+    </div>
+  )
+}
+
+// Drawn with the classes from hold-to-confirm.tsx on the real Button (the
+// real one only fills under a held press). Awake: the fill sweeps half way
+// at the hold's even pace (1.2s for all of it), then drains, 300 on the
+// even curve, as when let go early.
+function HoldToConfirmMini({ awake }: MiniatureProps) {
+  const [drained, setDrained] = useState(false)
+  const held = awake && !drained
+  const sweep = 600
+
+  useEffect(() => {
+    if (!awake) return
+    const timer = window.setTimeout(() => setDrained(true), sweep)
+    return () => window.clearTimeout(timer)
+  }, [awake])
+
+  const timing = held
+    ? { transitionDuration: `${sweep}ms`, transitionTimingFunction: "linear" }
+    : { transitionDuration: "var(--duration-move)", transitionTimingFunction: "var(--ease-even)" }
+
+  return (
+    <Button variant="destructive" tabIndex={-1} className="relative overflow-hidden">
+      <span
+        style={{ ...timing, transform: `scaleX(${held ? 0.5 : 0})` }}
+        className="absolute inset-0 origin-left bg-destructive/20 transition-transform dark:bg-destructive/30"
+      />
+      <span className="relative inline-flex items-center gap-1.5">
+        <Trash2Icon /> Hold to delete booking
+      </span>
+    </Button>
+  )
+}
+
+// A Maré team agent session. Awake: History grows a step, 84k to 110k of
+// 200k, on the meter's own 150 width change.
+function ContextMeterMini({ awake }: MiniatureProps) {
+  return (
+    <ContextMeter
+      label="Context"
+      total={200_000}
+      warning={150_000}
+      danger={180_000}
+      segments={[
+        { label: "System", value: 12_000 },
+        { label: "Files", value: 31_000 },
+        { label: "History", value: awake ? 67_000 : 41_000 },
+      ]}
+      className="w-72"
+    />
+  )
+}
+
+// Drawn open, static: a booking row with its level trigger at the end (the
+// classes from popup.tsx), and the list opened on it with Select's rows, the
+// current level's row centred on the trigger, as the real one opens under
+// the pointer.
+function PopupMini() {
+  const row = "relative flex h-[30px] w-full items-center gap-2.5 rounded-md pr-8 pl-2 text-sm"
+  const levels = ["Beginner", "Improver", "Intermediate", "Advanced"]
+  return (
+    <div className="relative h-40 w-[352px]">
+      {/* The row ends 32 short, so the list has room past its end. */}
+      <div className="absolute top-10 right-8 left-0 flex items-center gap-4 rounded-lg border px-3 py-2 text-sm">
+        <span className="font-medium">Tomás Amaro</span>
+        <span className="text-muted-foreground">Sat 5 Dec</span>
+        <span className="relative ml-auto inline-flex h-6 items-center gap-1 rounded-md bg-muted px-1">
+          <span className="underline decoration-control-edge decoration-dotted underline-offset-4">Improver</span>
+          <ChevronsUpDownIcon className="size-3 text-muted-foreground" />
+          {/* Improver's centre (1 + 6 + 30 + 15 down the list) on the trigger's. */}
+          <span className="absolute top-[-40px] left-1/2 w-36 -translate-x-1/2 rounded-xl border border-popover-border bg-popover p-1.5 text-popover-foreground shadow-paper">
+            {levels.map((level) => (
+              <span key={level} className={cn(row, level === "Improver" && "bg-popover-selected")}>
+                {level}
+                {level === "Improver" && (
+                  <span className="absolute right-2 flex size-4 items-center justify-center">
+                    <CheckIcon />
+                  </span>
+                )}
+              </span>
+            ))}
+          </span>
+        </span>
+      </div>
+    </div>
+  )
+}
+
+// The composer, idle at rest. Awake: the model starts, and the tray opens
+// above the field with its first step (300 on the even curve) without
+// moving it. Room is kept above for the tray.
+function PromptBoxMini({ awake }: MiniatureProps) {
+  return (
+    <div className="w-80 pt-8">
+      <PromptBox
+        onSend={() => {}}
+        running={awake}
+        steps={["Checking Saturday's swell"]}
+        placeholder="Ask about Saturday's lessons"
+      />
+    </div>
+  )
+}
+
 const miniatures: Record<string, Miniature> = {
   ...miniaturesA,
   ...miniaturesB,
@@ -2767,6 +3015,13 @@ const miniatures: Record<string, Miniature> = {
   slider: SliderMini,
   spinner: SpinnerMini,
   switch: SwitchMini,
+  "rolling-counter": RollingCounterMini,
+  "image-compare": ImageCompareMini,
+  "slide-to-confirm": SlideToConfirmMini,
+  "hold-to-confirm": HoldToConfirmMini,
+  "context-meter": ContextMeterMini,
+  popup: PopupMini,
+  "prompt-box": PromptBoxMini,
 }
 
 export { LiveTile, miniatures }
