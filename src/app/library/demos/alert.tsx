@@ -17,17 +17,17 @@ function AlertDemo() {
       <div className="flex w-full max-w-lg flex-col gap-3">
         <Alert>
           <InfoIcon />
-          <AlertTitle>Release 1.0 is in review</AlertTitle>
+          <AlertTitle>Maré 2.4 is in review</AlertTitle>
           <AlertDescription>
-            The tag is due Fri 4 Dec. Pieces still change until then.
+            The tag is due Fri 4 Dec. The booking flow still changes until then.
           </AlertDescription>
         </Alert>
         <Alert>
-          <AlertTitle>Theme saved to globals.css</AlertTitle>
+          <AlertTitle>Payout of €1,240.00 sent to Ericeira</AlertTitle>
         </Alert>
         <Alert>
           <AlertDescription>
-            Night mode uses the same tokens as Day, with its own values.
+            Weather holds move lessons to the next free slot at the same school.
           </AlertDescription>
         </Alert>
       </div>
@@ -36,10 +36,10 @@ function AlertDemo() {
       <div className="flex w-full max-w-lg flex-col gap-3">
         <Alert variant="destructive">
           <CircleAlertIcon />
-          <AlertTitle>Token not found</AlertTitle>
+          <AlertTitle>Payout failed</AlertTitle>
           <AlertDescription>
-            neutral/control-hover is missing from Night. Add a value before the
-            release.
+            The bank details for Baleal are missing. Add them before the next
+            payout.
           </AlertDescription>
         </Alert>
       </div>
@@ -48,7 +48,7 @@ function AlertDemo() {
       <div className="flex w-full max-w-lg flex-col gap-3">
         <Alert>
           <InfoIcon />
-          <AlertTitle>Button moved to Library</AlertTitle>
+          <AlertTitle>Lesson moved to Sun 6 Dec</AlertTitle>
           <AlertAction>
             <Button size="xs">Undo</Button>
           </AlertAction>

@@ -14,8 +14,8 @@ function CheckboxDemo() {
     </Row>
     <Row label="With a label">
       <div className="flex items-center gap-2">
-        <Checkbox id="checkbox-night" defaultChecked />
-        <Label htmlFor="checkbox-night">Include Night values</Label>
+        <Checkbox id="checkbox-wetsuit" defaultChecked />
+        <Label htmlFor="checkbox-wetsuit">Include wetsuit hire</Label>
       </div>
     </Row>
     </>

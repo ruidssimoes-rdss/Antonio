@@ -27,32 +27,32 @@ function SheetDemo() {
     <Row label="With a form">
       <Sheet>
         <SheetTrigger render={<Button variant="outline" />}>
-          Edit token
+          Edit lesson
         </SheetTrigger>
         <SheetContent>
           <SheetHeader>
-            <SheetTitle>Edit token</SheetTitle>
+            <SheetTitle>Edit lesson</SheetTitle>
             <SheetDescription>
-              Changes apply to Day and Night after saving.
+              Changes apply to new bookings after saving.
             </SheetDescription>
           </SheetHeader>
           <div className="px-4">
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor="sheet-token-name">Name</FieldLabel>
+                <FieldLabel htmlFor="sheet-lesson-name">Name</FieldLabel>
                 <Input
-                  id="sheet-token-name"
-                  defaultValue="neutral/control-hover"
+                  id="sheet-lesson-name"
+                  defaultValue="Beginner, Ericeira"
                 />
               </Field>
               <Field>
-                <FieldLabel htmlFor="sheet-token-day">Day</FieldLabel>
-                <Input id="sheet-token-day" defaultValue="#E1E1E1" />
+                <FieldLabel htmlFor="sheet-lesson-price">Price</FieldLabel>
+                <Input id="sheet-lesson-price" defaultValue="€45.00" />
               </Field>
             </FieldGroup>
           </div>
           <SheetFooter>
-            <Button type="submit">Save token</Button>
+            <Button type="submit">Save lesson</Button>
             <SheetClose render={<Button variant="outline" />}>Cancel</SheetClose>
           </SheetFooter>
         </SheetContent>
@@ -65,9 +65,9 @@ function SheetDemo() {
         </SheetTrigger>
         <SheetContent showCloseButton={false}>
           <SheetHeader>
-            <SheetTitle>Release 1.0</SheetTitle>
+            <SheetTitle>Maré 2.4</SheetTitle>
             <SheetDescription>
-              Tag due Fri 4 Dec. Foundations and Library ship together.
+              Tag due Fri 4 Dec. Web and iOS ship together.
             </SheetDescription>
           </SheetHeader>
           <SheetFooter>
@@ -82,9 +82,9 @@ function SheetDemo() {
           <SheetTrigger render={<Button variant="outline" />}>{name}</SheetTrigger>
           <SheetContent side={side}>
             <SheetHeader>
-              <SheetTitle>Foundations</SheetTitle>
+              <SheetTitle>Tide and swell</SheetTitle>
               <SheetDescription>
-                Colour, type and spacing tokens used by every piece.
+                Heights and times for Ericeira, updated every hour.
               </SheetDescription>
             </SheetHeader>
           </SheetContent>

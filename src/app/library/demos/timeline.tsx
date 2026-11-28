@@ -28,9 +28,9 @@ function TimelineDemo() {
           <Person initials="TA" />
           <TimelineContent>
             <TimelineTitle>
-              <strong>Tomás Amaro</strong> added Diff to the Library
+              <strong>Tomás Amaro</strong> booked a Beginner lesson in Ericeira
             </TimelineTitle>
-            <TimelineTime dateTime="2026-11-27T16:40">16:40</TimelineTime>
+            <TimelineTime dateTime="2026-11-28T16:40">16:40</TimelineTime>
           </TimelineContent>
         </TimelineItem>
         <TimelineItem>
@@ -39,9 +39,9 @@ function TimelineDemo() {
           </TimelineMark>
           <TimelineContent>
             <TimelineTitle>
-              <strong>Card</strong> moved from In review to Built
+              <strong>Booking MR-4820</strong> moved from Pending to Confirmed
             </TimelineTitle>
-            <TimelineTime dateTime="2026-11-27T15:05">15:05</TimelineTime>
+            <TimelineTime dateTime="2026-11-28T15:05">15:05</TimelineTime>
           </TimelineContent>
         </TimelineItem>
         <TimelineItem>
@@ -50,18 +50,18 @@ function TimelineDemo() {
           </TimelineMark>
           <TimelineContent>
             <TimelineTitle>
-              <strong>Lightbox</strong> moved from Draft to In review
+              <strong>Peniche</strong> lessons moved to a weather hold
             </TimelineTitle>
-            <TimelineTime dateTime="2026-11-27T11:30">11:30</TimelineTime>
+            <TimelineTime dateTime="2026-11-28T11:30">11:30</TimelineTime>
           </TimelineContent>
         </TimelineItem>
         <TimelineItem>
-          <Person initials="ID" />
+          <Person initials="IC" />
           <TimelineContent>
             <TimelineTitle>
-              <strong>Inês Duarte</strong> commented on Tree View
+              <strong>Inês Carvalho</strong> commented on the booking screen
             </TimelineTitle>
-            <TimelineTime dateTime="2026-11-27T09:12">09:12</TimelineTime>
+            <TimelineTime dateTime="2026-11-28T09:12">09:12</TimelineTime>
           </TimelineContent>
         </TimelineItem>
       </TimelineGroup>
@@ -72,9 +72,9 @@ function TimelineDemo() {
           </TimelineMark>
           <TimelineContent>
             <TimelineTitle>
-              <strong>Build 212</strong> failed on Night contrast
+              <strong>Payout 212</strong> to Sagres failed at the bank
             </TimelineTitle>
-            <TimelineTime dateTime="2026-11-26T18:02">18:02</TimelineTime>
+            <TimelineTime dateTime="2026-11-27T18:02">18:02</TimelineTime>
           </TimelineContent>
         </TimelineItem>
         <TimelineItem>
@@ -83,18 +83,18 @@ function TimelineDemo() {
           </TimelineMark>
           <TimelineContent>
             <TimelineTitle>
-              <strong>Release 1.0</strong> scheduled for Fri 4 Dec
+              <strong>Maré 2.4</strong> scheduled for Fri 4 Dec
             </TimelineTitle>
-            <TimelineTime dateTime="2026-11-26T14:45">14:45</TimelineTime>
+            <TimelineTime dateTime="2026-11-27T14:45">14:45</TimelineTime>
           </TimelineContent>
         </TimelineItem>
         <TimelineItem>
-          <Person initials="TA" />
+          <Person initials="BL" />
           <TimelineContent>
             <TimelineTitle>
-              <strong>Tomás Amaro</strong> renamed Stat to Stat Card
+              <strong>Beatriz Lopes</strong> added Sagres to the schools
             </TimelineTitle>
-            <TimelineTime dateTime="2026-11-26T10:20">10:20</TimelineTime>
+            <TimelineTime dateTime="2026-11-27T10:20">10:20</TimelineTime>
           </TimelineContent>
         </TimelineItem>
       </TimelineGroup>

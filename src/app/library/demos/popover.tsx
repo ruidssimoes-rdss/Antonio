@@ -21,13 +21,13 @@ function PopoverDemo() {
       <Row label="Title and description">
         <Popover>
           <PopoverTrigger render={<Button variant="outline" />}>
-            Release 1.0
+            Maré 2.4
           </PopoverTrigger>
           <PopoverContent align="start">
             <PopoverHeader>
-              <PopoverTitle>Release 1.0</PopoverTitle>
+              <PopoverTitle>Maré 2.4</PopoverTitle>
               <PopoverDescription>
-                Tag due Fri 4 Dec. Foundations and all 63 Library pieces.
+                Tag due Fri 4 Dec. In review, with tide alerts and group bookings.
               </PopoverDescription>
             </PopoverHeader>
           </PopoverContent>
@@ -36,25 +36,25 @@ function PopoverDemo() {
       <Row label="With a form">
         <Popover>
           <PopoverTrigger render={<Button variant="outline" />}>
-            Edit token
+            Edit lesson
           </PopoverTrigger>
           <PopoverContent className="w-64" align="start">
             <PopoverHeader>
-              <PopoverTitle>neutral/control-hover</PopoverTitle>
-              <PopoverDescription>Set the value for each mode.</PopoverDescription>
+              <PopoverTitle>Beginner, Ericeira</PopoverTitle>
+              <PopoverDescription>Set the times for Sat 5 Dec.</PopoverDescription>
             </PopoverHeader>
             <FieldGroup className="gap-4">
               <Field orientation="horizontal">
                 <FieldLabel htmlFor="popover-day" className="w-1/2">
-                  Day
+                  Start
                 </FieldLabel>
-                <Input id="popover-day" defaultValue="#E1E1E1" />
+                <Input id="popover-day" defaultValue="09:00" />
               </Field>
               <Field orientation="horizontal">
                 <FieldLabel htmlFor="popover-night" className="w-1/2">
-                  Night
+                  End
                 </FieldLabel>
-                <Input id="popover-night" defaultValue="#353535" />
+                <Input id="popover-night" defaultValue="10:30" />
               </Field>
             </FieldGroup>
           </PopoverContent>

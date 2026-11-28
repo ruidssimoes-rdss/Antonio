@@ -15,27 +15,27 @@ import { useHighlightedCode } from "@/hooks/use-highlighted-code"
 
 import { Row } from "./row"
 
-const install = "npx shadcn@latest add button"
+const install = "mare release 2.4 --tag"
 
 const source = `import { Button } from "@/components/ui/button"
 
-export function ReleaseBanner() {
+export function BookLessonButton() {
   return (
     <Button variant="secondary" size="sm">
-      Tag Release 1.0
+      Book a lesson
     </Button>
   )
 }`
 
 const diff = [
-  { variant: "default", text: ":root {" },
-  { variant: "removed", text: "  --control-hover: #EBEBEB;" },
-  { variant: "added", text: "  --control-hover: #E1E1E1;" },
+  { variant: "default", text: ".school-card {" },
+  { variant: "removed", text: "  padding: 16px;" },
+  { variant: "added", text: "  padding: 12px;" },
   { variant: "default", text: "}" },
 ] as const
 
-const error = `Type error: "primary" is not a variant of Button.
-Use default, secondary, ghost, outline or destructive.`
+const error = `Type error: "Advanced" is not a lesson level in app/bookings.
+Use Beginner, Improver or Private.`
 
 function CodeBlockDemo() {
   const lines = useHighlightedCode(source, "tsx")
@@ -56,7 +56,7 @@ function CodeBlockDemo() {
         <CodeBlockHeader>
           <CodeBlockTitle>
             <FileCodeIcon />
-            components/release-banner.tsx
+            app/bookings/book-lesson-button.tsx
           </CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={source} />
@@ -72,7 +72,7 @@ function CodeBlockDemo() {
     <Row label="Diff">
       <CodeBlock className="max-w-xl">
         <CodeBlockHeader>
-          <CodeBlockTitle>app/globals.css</CodeBlockTitle>
+          <CodeBlockTitle>app/schools/schools.css</CodeBlockTitle>
         </CodeBlockHeader>
         <CodeBlockContent lineNumbers>
           {diffLines.map((line, index) => (

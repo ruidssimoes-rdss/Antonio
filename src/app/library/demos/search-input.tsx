@@ -6,7 +6,7 @@ import { SearchInput } from "@/components/ui/search-input"
 
 import { Row } from "./row"
 
-const names = ["Autocomplete", "Date Picker", "File Upload", "Number Field", "Password Input", "Rating", "Search Input", "Tags Input", "Time Picker"]
+const names = ["Beginner, Ericeira", "Beginner, Carcavelos", "Beginner, Costa da Caparica", "Improver, Ericeira", "Improver, Peniche", "Improver, Sagres", "Private, Nazaré", "Private, Ericeira", "Private, Carcavelos"]
 
 // Results arrive 600ms after the last key, so the spinner shows while typing.
 function LiveSearch() {
@@ -20,8 +20,8 @@ function LiveSearch() {
   return (
     <div className="flex w-80 flex-col gap-2">
       <SearchInput
-        aria-label="Search new pieces"
-        placeholder="Search new pieces"
+        aria-label="Search lessons"
+        placeholder="Search lessons"
         value={query}
         loading={loading}
         onValueChange={(next) => {
@@ -41,7 +41,7 @@ function LiveSearch() {
         className="w-full"
       />
       <p aria-live="polite" className="h-4 text-xs text-muted-foreground">
-        {results === null || loading ? "" : results === 1 ? "1 piece" : `${results} pieces`}
+        {results === null || loading ? "" : results === 1 ? "1 lesson" : `${results} lessons`}
       </p>
     </div>
   )
@@ -51,19 +51,19 @@ function SearchInputDemo() {
   return (
     <>
       <Row label="Empty, with a shortcut">
-        <SearchInput aria-label="Search the Library" placeholder="Search the Library" shortcut="⌘K" />
+        <SearchInput aria-label="Search bookings" placeholder="Search bookings" shortcut="⌘K" />
       </Row>
       <Row label="Filled, with clear">
-        <SearchInput aria-label="Search tokens" placeholder="Search tokens" defaultValue="control-hover" />
+        <SearchInput aria-label="Search instructors" placeholder="Search instructors" defaultValue="Miguel Costa" />
       </Row>
       <Row label="Loading">
-        <SearchInput aria-label="Search releases" defaultValue="Release 1.0" loading />
+        <SearchInput aria-label="Search releases" defaultValue="Maré 2.4" loading />
       </Row>
       <Row label="Live">
         <LiveSearch />
       </Row>
       <Row label="Disabled">
-        <SearchInput aria-label="Search, disabled" placeholder="Search the Library" disabled />
+        <SearchInput aria-label="Search, disabled" placeholder="Search bookings" disabled />
       </Row>
     </>
   )

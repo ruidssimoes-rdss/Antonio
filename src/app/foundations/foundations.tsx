@@ -57,7 +57,7 @@ type Foundation = {
 
 const { code, day, night } = theme()
 
-const spacingCode = `/* Tailwind steps of 4px: the class number times 4. */
+const spacingCode = `/* Steps of 4px: the class number times 4. */
 0.5   2px
 1     4px
 1.5   6px
@@ -121,7 +121,7 @@ const foundations: Foundation[] = [
     slug: "type",
     name: "Type",
     icon: TypeIcon,
-    why: "Inter, two sizes, two weights. Nothing else in app UI.",
+    why: "One typeface, two sizes, two weights. Nothing else in app UI.",
     Art: TypeArt,
     Specimen: TypeSpecimen,
     code: code.type,
@@ -184,7 +184,7 @@ const foundations: Foundation[] = [
     slug: "icons",
     name: "Icons",
     icon: GridViewIcon,
-    why: "iconmcp only, 16 grid, strokes always 1px.",
+    why: "One icon set, 16 grid, strokes always 1px.",
     Art: IconsArt,
     Specimen: IconsSpecimen,
     code: iconsCode,

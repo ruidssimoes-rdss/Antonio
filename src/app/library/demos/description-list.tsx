@@ -13,20 +13,20 @@ function Pairs() {
   return (
     <>
       <DescriptionItem>
-        <DescriptionTerm>Owner</DescriptionTerm>
+        <DescriptionTerm>Student</DescriptionTerm>
         <DescriptionDetails>Tomás Amaro</DescriptionDetails>
       </DescriptionItem>
       <DescriptionItem>
         <DescriptionTerm>Status</DescriptionTerm>
         <DescriptionDetails>
-          <Badge variant="secondary">In review</Badge>
+          <Badge variant="secondary">Confirmed</Badge>
         </DescriptionDetails>
       </DescriptionItem>
       <DescriptionItem>
-        <DescriptionTerm>Token</DescriptionTerm>
+        <DescriptionTerm>Booking</DescriptionTerm>
         <DescriptionDetails>
-          <code className="font-mono text-xs">--control-edge</code>
-          <CopyButton value="--control-edge" label="Copy token" size="icon-xs" />
+          <code className="font-mono text-xs">MR-2054</code>
+          <CopyButton value="MR-2054" label="Copy booking ref" size="icon-xs" />
         </DescriptionDetails>
       </DescriptionItem>
       <DescriptionItem>

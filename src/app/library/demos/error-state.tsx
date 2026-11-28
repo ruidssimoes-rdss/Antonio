@@ -47,7 +47,7 @@ function ErrorStateDemo() {
             <ErrorStateMedia>
               <TriangleAlertIcon />
             </ErrorStateMedia>
-            <ErrorStateTitle>Activity did not load</ErrorStateTitle>
+            <ErrorStateTitle>Bookings did not load</ErrorStateTitle>
             <ErrorStateDescription>The server took too long to answer. Nothing was lost.</ErrorStateDescription>
           </ErrorStateHeader>
           <ErrorStateContent>
@@ -62,9 +62,9 @@ function ErrorStateDemo() {
               <TriangleAlertIcon />
             </ErrorStateMedia>
             <ErrorStateCode>Error 503</ErrorStateCode>
-            <ErrorStateTitle>The Library is not available</ErrorStateTitle>
+            <ErrorStateTitle>Maré is not available</ErrorStateTitle>
             <ErrorStateDescription>
-              António is being updated. Try again in a few minutes, or check the status page.
+              Maré is being updated. Try again in a few minutes, or check the status page.
             </ErrorStateDescription>
           </ErrorStateHeader>
           <ErrorStateContent>
@@ -84,12 +84,12 @@ function ErrorStateDemo() {
               <FileSearchIcon />
             </ErrorStateMedia>
             <ErrorStateCode>Error 404</ErrorStateCode>
-            <ErrorStateTitle>No piece called Gauge</ErrorStateTitle>
-            <ErrorStateDescription>It may have been renamed. Search the Library or go back to the overview.</ErrorStateDescription>
+            <ErrorStateTitle>No school called Baleal Norte</ErrorStateTitle>
+            <ErrorStateDescription>It may have been renamed. Search the schools or go back to the overview.</ErrorStateDescription>
           </ErrorStateHeader>
           <ErrorStateContent>
             <Button render={<a href="#" />} nativeButton={false}>
-              Back to the Library
+              Back to schools
             </Button>
           </ErrorStateContent>
         </ErrorState>

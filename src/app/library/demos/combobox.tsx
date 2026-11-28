@@ -18,12 +18,12 @@ import {
 
 import { Row } from "./row"
 
-const pieces = ["Button", "Card", "Dialog", "Select", "Table", "Tabs"]
+const schools = ["Baleal", "Carcavelos", "Costa da Caparica", "Ericeira", "Nazaré", "Sagres"]
 
-function PieceList() {
+function SchoolList() {
   return (
     <ComboboxContent>
-      <ComboboxEmpty>No pieces found.</ComboboxEmpty>
+      <ComboboxEmpty>No schools found.</ComboboxEmpty>
       <ComboboxList>
         {(item: string) => (
           <ComboboxItem key={item} value={item}>
@@ -41,23 +41,23 @@ function ComboboxDemo() {
   return (
     <>
     <Row label="Default">
-      <Combobox items={pieces}>
-        <ComboboxInput placeholder="Find a piece" />
-        <PieceList />
+      <Combobox items={schools}>
+        <ComboboxInput placeholder="Find a school" />
+        <SchoolList />
       </Combobox>
     </Row>
     <Row label="With clear button">
-      <Combobox items={pieces} defaultValue="Button">
-        <ComboboxInput placeholder="Find a piece" showClear />
-        <PieceList />
+      <Combobox items={schools} defaultValue="Ericeira">
+        <ComboboxInput placeholder="Find a school" showClear />
+        <SchoolList />
       </Combobox>
     </Row>
     <Row label="Multiple">
       <Combobox
         multiple
         autoHighlight
-        items={pieces}
-        defaultValue={["Button", "Card"]}
+        items={schools}
+        defaultValue={["Ericeira", "Baleal"]}
       >
         <ComboboxChips ref={anchor} className="w-full max-w-sm">
           <ComboboxValue>
@@ -66,13 +66,13 @@ function ComboboxDemo() {
                 {values.map((value) => (
                   <ComboboxChip key={value}>{value}</ComboboxChip>
                 ))}
-                <ComboboxChipsInput placeholder="Add a piece" />
+                <ComboboxChipsInput placeholder="Add a school" />
               </React.Fragment>
             )}
           </ComboboxValue>
         </ComboboxChips>
         <ComboboxContent anchor={anchor}>
-          <ComboboxEmpty>No pieces found.</ComboboxEmpty>
+          <ComboboxEmpty>No schools found.</ComboboxEmpty>
           <ComboboxList>
             {(item: string) => (
               <ComboboxItem key={item} value={item}>
@@ -84,15 +84,15 @@ function ComboboxDemo() {
       </Combobox>
     </Row>
     <Row label="Disabled">
-      <Combobox items={pieces}>
-        <ComboboxInput placeholder="Find a piece" disabled />
-        <PieceList />
+      <Combobox items={schools}>
+        <ComboboxInput placeholder="Find a school" disabled />
+        <SchoolList />
       </Combobox>
     </Row>
     <Row label="Invalid">
-      <Combobox items={pieces}>
-        <ComboboxInput placeholder="Find a piece" aria-invalid="true" />
-        <PieceList />
+      <Combobox items={schools}>
+        <ComboboxInput placeholder="Find a school" aria-invalid="true" />
+        <SchoolList />
       </Combobox>
     </Row>
     </>

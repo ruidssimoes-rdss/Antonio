@@ -3,7 +3,7 @@
 import { useRef, useState, type ReactNode } from "react"
 import { flushSync } from "react-dom"
 
-import { BoxIcon, CopyIcon, HomeIcon, LibraryIcon, PaletteIcon, PencilIcon, TagIcon, TrashIcon } from "@/components/icons"
+import { BoxIcon, CalendarIcon, CopyIcon, HomeIcon, PencilIcon, SchoolIcon, TagIcon, TrashIcon } from "@/components/icons"
 import { WordDrum } from "@/components/landing/word-drum"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Badge } from "@/components/ui/badge"
@@ -158,7 +158,7 @@ function CurvesStage() {
 
 // Moving highlight -----------------------------------------------------------
 
-const tabs = ["Overview", "Activity", "Settings"]
+const tabs = ["Upcoming", "Past", "Cancelled"]
 const ranges = ["Day", "Week", "Month"]
 const hoverRows = ["Bookings", "Lessons", "Schools", "Instructors", "Payouts"]
 
@@ -249,7 +249,7 @@ function MovingHighlightStage() {
       </Part>
       <Part label="Menu: move along the rows">
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="secondary" />}>Token options</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="secondary" />}>Booking options</DropdownMenuTrigger>
           <MenuRows />
         </DropdownMenu>
       </Part>
@@ -261,10 +261,10 @@ function MenuRows() {
   return (
     <DropdownMenuContent>
       <DropdownMenuGroup>
-        <DropdownMenuLabel>Token</DropdownMenuLabel>
+        <DropdownMenuLabel>Booking</DropdownMenuLabel>
         <DropdownMenuItem>
           <PencilIcon />
-          Rename
+          Edit
         </DropdownMenuItem>
         <DropdownMenuItem>
           <CopyIcon />
@@ -307,11 +307,11 @@ function SpringsStage() {
   return (
     <>
       <Part label="Switch">
-        <Switch aria-label="Publish" checked={on} onCheckedChange={setOn} />
+        <Switch aria-label="Weather hold" checked={on} onCheckedChange={setOn} />
       </Part>
       <Part label="Slider: hold the thumb, drag past the end">
         <div ref={slider} className="w-80">
-          <Slider label="Volume" defaultValue={40} />
+          <Slider label="Tide" defaultValue={40} />
         </div>
       </Part>
     </>
@@ -341,17 +341,17 @@ function GenieStage() {
     <>
       <Part label="Dropdown Menu, opening below">
         <DropdownMenu open={menu} onOpenChange={setMenu}>
-          <DropdownMenuTrigger render={<Button variant="secondary" />}>Token options</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="secondary" />}>Booking options</DropdownMenuTrigger>
           <MenuRows />
         </DropdownMenu>
       </Part>
       <Part label="Popover, opening above">
         <Popover open={popover} onOpenChange={setPopover}>
-          <PopoverTrigger render={<Button variant="outline" />}>Release 1.0</PopoverTrigger>
+          <PopoverTrigger render={<Button variant="outline" />}>Maré 2.4</PopoverTrigger>
           <PopoverContent side="top" align="start">
             <PopoverHeader>
-              <PopoverTitle>Release 1.0</PopoverTitle>
-              <PopoverDescription>64 pieces, tagged Fri 4 Dec.</PopoverDescription>
+              <PopoverTitle>Maré 2.4</PopoverTitle>
+              <PopoverDescription>In review, tag due Fri 4 Dec.</PopoverDescription>
             </PopoverHeader>
           </PopoverContent>
         </Popover>
@@ -377,9 +377,9 @@ function DayAndNightStage() {
       </span>
       <Card size="sm" className="w-64">
         <CardHeader>
-          <CardTitle>Release 1.0</CardTitle>
+          <CardTitle>Maré 2.4</CardTitle>
         </CardHeader>
-        <CardContent className="text-sm text-muted-foreground">64 pieces, tagged Fri 4 Dec.</CardContent>
+        <CardContent className="text-sm text-muted-foreground">In review, tag due Fri 4 Dec.</CardContent>
       </Card>
     </Part>
   )
@@ -485,7 +485,7 @@ function TooltipStage() {
     <Part label="Tooltip, with a hint">
       <Tooltip open={open} onOpenChange={setOpen}>
         <TooltipTrigger render={<Button variant="outline" />}>Copy link</TooltipTrigger>
-        <TooltipContent hint="Anyone with the link can view">
+        <TooltipContent hint="Anyone with the link can see the booking">
           Copy link <Kbd>⌘C</Kbd>
         </TooltipContent>
       </Tooltip>
@@ -528,8 +528,8 @@ function TicksStage({ names }: { names: string[] }) {
 
 const navRows = [
   { title: "Overview", icon: HomeIcon, active: true },
-  { title: "Foundations", icon: PaletteIcon },
-  { title: "Library", icon: LibraryIcon },
+  { title: "Bookings", icon: CalendarIcon },
+  { title: "Schools", icon: SchoolIcon },
   { title: "Releases", icon: TagIcon },
 ]
 
@@ -553,8 +553,8 @@ function SidebarStage() {
                 <SidebarMenuButton size="lg">
                   <BoxIcon />
                   <div className="flex flex-col">
-                    <span className="font-medium">António</span>
-                    <span className="text-xs text-muted-foreground">Release 1.0</span>
+                    <span className="font-medium">Maré</span>
+                    <span className="text-xs text-muted-foreground">Lisbon, Santos</span>
                   </div>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -562,7 +562,7 @@ function SidebarStage() {
           </SidebarHeader>
           <SidebarContent>
             <SidebarGroup>
-              <SidebarGroupLabel>Design kit</SidebarGroupLabel>
+              <SidebarGroupLabel>Maré app</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   {navRows.map((row) => (
@@ -584,8 +584,8 @@ function SidebarStage() {
             <span className="text-sm font-medium">Overview</span>
           </header>
           <div className="flex flex-col gap-1 p-4">
-            <p className="text-sm font-medium">Release 1.0</p>
-            <p className="text-sm text-muted-foreground">64 pieces, tagged Fri 4 Dec.</p>
+            <p className="text-sm font-medium">Maré 2.4</p>
+            <p className="text-sm text-muted-foreground">In review, tag due Fri 4 Dec.</p>
           </div>
         </SidebarInset>
       </SidebarProvider>
@@ -597,7 +597,7 @@ function SidebarStage() {
 
 const snapGroup = "motion-resizable-snap"
 
-const threads = ["Spaces weekly sync", "Onboarding review", "Customer call", "Q1 planning", "Release notes", "1:1 with Tomás Amaro"]
+const threads = ["Ericeira weekly sync", "Maré 2.4 review", "Baleal school call", "December payouts", "Weather hold, Nazaré", "Refund for Tomás Amaro"]
 
 // Replay forgets, lets go near 250px three times (2.6s apart, since a let go
 // within 2s replaces the one before), then drags back through the learned
@@ -655,7 +655,7 @@ function ResizableStage() {
           </SplitViewList>
           <SplitViewDetail>
             <h3 className="text-base font-medium">{picked}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">Threads ship on Monday.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Last reply Fri 27 Nov, 17:40.</p>
           </SplitViewDetail>
         </SplitView>
       </div>

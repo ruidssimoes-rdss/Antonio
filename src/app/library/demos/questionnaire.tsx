@@ -22,19 +22,19 @@ import {
 
 import { Row } from "./row"
 
-const releaseItems = [
+const bookingItems = [
   {
-    choices: [{ value: "day" }, { value: "night" }, { value: "system" }],
-    name: "mode",
+    choices: [{ value: "beginner" }, { value: "improver" }, { value: "private" }],
+    name: "lesson",
     required: true,
   },
   {
-    choices: [{ value: "pieces" }, { value: "tokens" }, { value: "fixes" }],
-    name: "notes",
+    choices: [{ value: "board" }, { value: "wetsuit" }, { value: "photos" }],
+    name: "extras",
   },
   {
-    choices: [{ value: "friday" }, { value: "next-week" }, { value: "later" }],
-    name: "tag",
+    choices: [{ value: "saturday" }, { value: "next-week" }, { value: "later" }],
+    name: "date",
     required: true,
   },
 ] as const
@@ -42,11 +42,11 @@ const releaseItems = [
 const startItems = [
   {
     choices: [
-      { value: "foundations" },
-      { value: "library" },
-      { value: "old-look", disabled: true },
+      { value: "ericeira" },
+      { value: "caparica" },
+      { value: "nazare", disabled: true },
     ],
-    name: "start",
+    name: "school",
     required: true,
   },
 ] as const
@@ -75,57 +75,57 @@ function QuestionnaireDemo() {
       <Row label="Several questions, one at a time">
         <Questionnaire
           className="max-w-lg"
-          defaultItem="mode"
-          items={releaseItems}
+          defaultItem="lesson"
+          items={bookingItems}
           shortcuts="letters"
           onSubmit={handleSubmit}
         >
           <QuestionnaireProgress />
-          <QuestionnaireItem name="mode" required>
-            <QuestionnaireTitle>Which mode should the Library open in?</QuestionnaireTitle>
+          <QuestionnaireItem name="lesson" required>
+            <QuestionnaireTitle>Which lesson suits the group best?</QuestionnaireTitle>
             <QuestionnaireDescription>
               Choose one, or write another answer.
             </QuestionnaireDescription>
             <QuestionnaireChoices>
-              <QuestionnaireChoice value="day">
-                <span className="font-medium">Day</span>
+              <QuestionnaireChoice value="beginner">
+                <span className="font-medium">Beginner</span>
                 <QuestionnaireChoiceDescription>
-                  Light surfaces, neutral/control-hover at #E1E1E1.
+                  Foam boards and waist deep water, 90 minutes.
                 </QuestionnaireChoiceDescription>
               </QuestionnaireChoice>
-              <QuestionnaireChoice value="night">
-                <span className="font-medium">Night</span>
+              <QuestionnaireChoice value="improver">
+                <span className="font-medium">Improver</span>
                 <QuestionnaireChoiceDescription>
-                  Dark surfaces, never pure black.
+                  Green waves, coached from the water.
                 </QuestionnaireChoiceDescription>
               </QuestionnaireChoice>
-              <QuestionnaireChoice value="system">
-                <span className="font-medium">Follow the system</span>
+              <QuestionnaireChoice value="private">
+                <span className="font-medium">Private</span>
                 <QuestionnaireChoiceDescription>
-                  Match the setting on the device.
+                  One instructor for one student.
                 </QuestionnaireChoiceDescription>
               </QuestionnaireChoice>
-              <QuestionnaireInput aria-label="Another mode" placeholder="Another answer" />
+              <QuestionnaireInput aria-label="Another lesson" placeholder="Another answer" />
             </QuestionnaireChoices>
             <QuestionnaireError />
           </QuestionnaireItem>
-          <QuestionnaireItem name="notes" multiple>
-            <QuestionnaireTitle>What should every release note include?</QuestionnaireTitle>
+          <QuestionnaireItem name="extras" multiple>
+            <QuestionnaireTitle>What should the booking include?</QuestionnaireTitle>
             <QuestionnaireDescription>
               Select all that apply, or skip this question.
             </QuestionnaireDescription>
             <QuestionnaireChoices>
-              <QuestionnaireChoice value="pieces">New pieces</QuestionnaireChoice>
-              <QuestionnaireChoice value="tokens">Changed tokens</QuestionnaireChoice>
-              <QuestionnaireChoice value="fixes">Fixes</QuestionnaireChoice>
+              <QuestionnaireChoice value="board">Board hire</QuestionnaireChoice>
+              <QuestionnaireChoice value="wetsuit">Wetsuit hire</QuestionnaireChoice>
+              <QuestionnaireChoice value="photos">Photos</QuestionnaireChoice>
             </QuestionnaireChoices>
             <QuestionnaireError />
           </QuestionnaireItem>
-          <QuestionnaireItem name="tag" required>
-            <QuestionnaireTitle>When should Release 1.0 be tagged?</QuestionnaireTitle>
-            <QuestionnaireDescription>The tag is due Fri 4 Dec.</QuestionnaireDescription>
+          <QuestionnaireItem name="date" required>
+            <QuestionnaireTitle>When should the lesson be booked?</QuestionnaireTitle>
+            <QuestionnaireDescription>The swell looks best on Sat 5 Dec.</QuestionnaireDescription>
             <QuestionnaireChoices>
-              <QuestionnaireChoice value="friday">Fri 4 Dec</QuestionnaireChoice>
+              <QuestionnaireChoice value="saturday">Sat 5 Dec</QuestionnaireChoice>
               <QuestionnaireChoice value="next-week">Next week</QuestionnaireChoice>
               <QuestionnaireChoice value="later">Later</QuestionnaireChoice>
             </QuestionnaireChoices>
@@ -138,32 +138,32 @@ function QuestionnaireDemo() {
       <Row label="With a disabled choice">
         <Questionnaire
           className="max-w-lg"
-          defaultItem="start"
+          defaultItem="school"
           items={startItems}
           onSubmit={handleSubmit}
         >
-          <QuestionnaireItem name="start" required>
-            <QuestionnaireTitle>Where should Tomás Amaro start?</QuestionnaireTitle>
+          <QuestionnaireItem name="school" required>
+            <QuestionnaireTitle>Where should Tomás Amaro surf first?</QuestionnaireTitle>
             <QuestionnaireDescription>
-              The old look is saved at a tag and is not available yet.
+              Nazaré is closed to lessons and opens again in spring.
             </QuestionnaireDescription>
             <QuestionnaireChoices>
-              <QuestionnaireChoice value="foundations">
-                <span className="font-medium">Foundations</span>
+              <QuestionnaireChoice value="ericeira">
+                <span className="font-medium">Ericeira</span>
                 <QuestionnaireChoiceDescription>
-                  Tokens, type and spacing
+                  Beach break at Foz do Lizandro
                 </QuestionnaireChoiceDescription>
               </QuestionnaireChoice>
-              <QuestionnaireChoice value="library">
-                <span className="font-medium">Library</span>
+              <QuestionnaireChoice value="caparica">
+                <span className="font-medium">Costa da Caparica</span>
                 <QuestionnaireChoiceDescription>
-                  All 63 pieces
+                  Long sandy beach near Lisbon
                 </QuestionnaireChoiceDescription>
               </QuestionnaireChoice>
-              <QuestionnaireChoice value="old-look" disabled>
-                <span className="font-medium">Old look</span>
+              <QuestionnaireChoice value="nazare" disabled>
+                <span className="font-medium">Nazaré</span>
                 <QuestionnaireChoiceDescription>
-                  Comes back later
+                  Opens again in spring
                 </QuestionnaireChoiceDescription>
               </QuestionnaireChoice>
             </QuestionnaireChoices>

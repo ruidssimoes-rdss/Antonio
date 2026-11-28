@@ -16,16 +16,16 @@ import {
 
 import { Row } from "./row"
 
-const pieces = [
-  { id: "button", name: "Button", status: "Built" },
-  { id: "card", name: "Card", status: "Built" },
-  { id: "dialog", name: "Dialog", status: "In review" },
-  { id: "meter", name: "Meter", status: "Draft" },
-  { id: "toolbar", name: "Toolbar", status: "Draft" },
+const lessons = [
+  { id: "ericeira", name: "Ericeira, Beginner", status: "Confirmed" },
+  { id: "baleal", name: "Baleal, Improver", status: "Confirmed" },
+  { id: "caparica", name: "Costa da Caparica, Private", status: "Weather hold" },
+  { id: "carcavelos", name: "Carcavelos, Beginner", status: "Pending" },
+  { id: "sagres", name: "Sagres, Improver", status: "Pending" },
 ]
 
 function ActionBarDemo() {
-  const [picked, setPicked] = React.useState<string[]>(["dialog", "meter"])
+  const [picked, setPicked] = React.useState<string[]>(["caparica", "carcavelos"])
   const list = React.useRef<HTMLUListElement>(null)
 
   // Clearing hides the bar, so focus goes back to the first row's box.
@@ -37,11 +37,11 @@ function ActionBarDemo() {
   return (
     <Row label="Pick rows to show the bar; close or Escape clears the selection">
       <div className="relative h-80 w-lg max-w-full overflow-hidden rounded-xl border">
-        <ul ref={list} aria-label="Pieces" className="flex flex-col p-1.5">
-          {pieces.map((piece) => {
-            const on = picked.includes(piece.id)
+        <ul ref={list} aria-label="Lessons" className="flex flex-col p-1.5">
+          {lessons.map((lesson) => {
+            const on = picked.includes(lesson.id)
             return (
-              <li key={piece.id}>
+              <li key={lesson.id}>
                 <label
                   data-selected={on || undefined}
                   className="flex h-10 items-center gap-3 rounded-md px-2.5 text-sm transition-colors duration-quick hover:bg-muted data-selected:bg-selected"
@@ -49,18 +49,18 @@ function ActionBarDemo() {
                   <Checkbox
                     checked={on}
                     onCheckedChange={(checked) =>
-                      setPicked((current) => (checked ? [...current, piece.id] : current.filter((id) => id !== piece.id)))
+                      setPicked((current) => (checked ? [...current, lesson.id] : current.filter((id) => id !== lesson.id)))
                     }
                   />
-                  <span className="flex-1">{piece.name}</span>
-                  <span className="text-muted-foreground">{piece.status}</span>
+                  <span className="flex-1">{lesson.name}</span>
+                  <span className="text-muted-foreground">{lesson.status}</span>
                 </label>
               </li>
             )
           })}
         </ul>
         <ActionBar count={picked.length} onClear={clear}>
-          <Button variant="secondary">Move to review</Button>
+          <Button variant="secondary">Reschedule</Button>
           <Button variant="ghost">
             <DownloadIcon data-icon="inline-start" />
             Export

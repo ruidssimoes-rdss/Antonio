@@ -7,8 +7,8 @@ function LinkDemo() {
     <div className="flex w-lg max-w-full flex-col gap-8">
       <Row label="Inline, in running text">
         <p className="text-sm leading-5 text-muted-foreground">
-          Every piece follows the <Link href="#">Foundations</Link>, so a change to a token reaches the whole{" "}
-          <Link href="#">Library</Link> at once.
+          Every lesson follows the <Link href="#">weather policy</Link>, so a hold at one beach reaches every{" "}
+          <Link href="#">booked student</Link> at once.
         </p>
       </Row>
       <Row label="Standalone, with an arrow">
@@ -17,21 +17,21 @@ function LinkDemo() {
             Read the release notes
           </Link>
           <Link variant="standalone" href="#">
-            See all 104 pieces
+            See all 104 bookings
           </Link>
         </div>
       </Row>
       <Row label="External: opens a new tab">
         <div className="flex flex-col gap-3 text-sm">
           <p className="leading-5 text-muted-foreground">
-            The icons come from{" "}
-            <Link href="https://iconmcp.com" external>
-              IconMCP
+            Tide times come from{" "}
+            <Link href="https://tides.mare.pt" external>
+              tides.mare.pt
             </Link>
-            , vendored into the kit.
+            , updated every hour.
           </p>
-          <Link variant="standalone" href="https://ui.shadcn.com" external>
-            shadcn/ui docs
+          <Link variant="standalone" href="https://status.mare.pt" external>
+            Maré status page
           </Link>
         </div>
       </Row>

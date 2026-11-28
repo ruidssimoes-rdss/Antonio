@@ -9,10 +9,10 @@ function SegmentedControlDemo() {
   return (
     <>
       <Row label="Text">
-        <SegmentedControl aria-label="Theme" defaultValue="day">
-          <SegmentedControlItem value="day">Day</SegmentedControlItem>
-          <SegmentedControlItem value="night">Night</SegmentedControlItem>
-          <SegmentedControlItem value="system">System</SegmentedControlItem>
+        <SegmentedControl aria-label="Lesson" defaultValue="beginner">
+          <SegmentedControlItem value="beginner">Beginner</SegmentedControlItem>
+          <SegmentedControlItem value="improver">Improver</SegmentedControlItem>
+          <SegmentedControlItem value="private">Private</SegmentedControlItem>
         </SegmentedControl>
       </Row>
       <Row label="Icon and text">
@@ -50,10 +50,10 @@ function SegmentedControlDemo() {
         </div>
       </Row>
       <Row label="Small">
-        <SegmentedControl aria-label="Section" size="sm" defaultValue="library">
-          <SegmentedControlItem value="overview">Overview</SegmentedControlItem>
-          <SegmentedControlItem value="foundations">Foundations</SegmentedControlItem>
-          <SegmentedControlItem value="library">Library</SegmentedControlItem>
+        <SegmentedControl aria-label="Section" size="sm" defaultValue="payouts">
+          <SegmentedControlItem value="bookings">Bookings</SegmentedControlItem>
+          <SegmentedControlItem value="schools">Schools</SegmentedControlItem>
+          <SegmentedControlItem value="payouts">Payouts</SegmentedControlItem>
         </SegmentedControl>
         <SegmentedControl aria-label="Layout, small" size="sm" defaultValue="grid">
           <SegmentedControlItem value="list" aria-label="List">
@@ -65,10 +65,10 @@ function SegmentedControlDemo() {
         </SegmentedControl>
       </Row>
       <Row label="Disabled">
-        <SegmentedControl aria-label="Theme, disabled" defaultValue="night" disabled>
-          <SegmentedControlItem value="day">Day</SegmentedControlItem>
-          <SegmentedControlItem value="night">Night</SegmentedControlItem>
-          <SegmentedControlItem value="system">System</SegmentedControlItem>
+        <SegmentedControl aria-label="Lesson, disabled" defaultValue="improver" disabled>
+          <SegmentedControlItem value="beginner">Beginner</SegmentedControlItem>
+          <SegmentedControlItem value="improver">Improver</SegmentedControlItem>
+          <SegmentedControlItem value="private">Private</SegmentedControlItem>
         </SegmentedControl>
       </Row>
     </>

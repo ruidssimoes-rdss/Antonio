@@ -15,8 +15,8 @@ function check(values: Record<string, unknown>): Errors {
   const errors: Errors = {}
   if (!text("name")) errors.name = "A full name is needed."
   if (!text("email")) errors.email = "A work email is needed."
-  else if (!/^\S+@\S+\.\S+$/.test(text("email"))) errors.email = "Use an address like name@studio.pt."
-  if (!text("team")) errors.team = "A team name is needed."
+  else if (!/^\S+@\S+\.\S+$/.test(text("email"))) errors.email = "Use an address like name@mare.pt."
+  if (!text("team")) errors.team = "A school name is needed."
   return errors
 }
 
@@ -67,29 +67,29 @@ function FormDemo() {
                 id="form-email"
                 name="email"
                 type="email"
-                placeholder="tomas@studio.pt"
+                placeholder="tomas@mare.pt"
                 aria-invalid={!!errors.email || undefined}
                 aria-describedby="form-email-help"
               />
               {errors.email ? (
                 <FieldError>{errors.email}</FieldError>
               ) : (
-                <FieldDescription id="form-email-help">Release notes go to this address.</FieldDescription>
+                <FieldDescription id="form-email-help">Booking alerts go to this address.</FieldDescription>
               )}
             </Field>
           </FieldGroup>
         </Fieldset>
         <Fieldset>
-          <FieldsetLegend>Workspace</FieldsetLegend>
+          <FieldsetLegend>School</FieldsetLegend>
           <FieldGroup>
             <Field data-invalid={!!errors.team || undefined}>
-              <FieldLabel htmlFor="form-team">Team name</FieldLabel>
-              <Input id="form-team" name="team" placeholder="Studio Amaro" aria-invalid={!!errors.team || undefined} />
+              <FieldLabel htmlFor="form-team">School name</FieldLabel>
+              <Input id="form-team" name="team" placeholder="Maré Peniche" aria-invalid={!!errors.team || undefined} />
               <FieldError>{errors.team}</FieldError>
             </Field>
             <Field>
               <FieldLabel htmlFor="form-notes">Notes</FieldLabel>
-              <Textarea id="form-notes" name="notes" mode="fixed" placeholder="What the team plans to build" />
+              <Textarea id="form-notes" name="notes" mode="fixed" placeholder="Lessons, levels and beaches" />
               <FieldDescription>Optional.</FieldDescription>
             </Field>
           </FieldGroup>

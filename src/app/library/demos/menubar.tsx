@@ -32,7 +32,7 @@ function MenubarDemo() {
               <MenubarGroup>
                 <MenubarItem>
                   <FileIcon />
-                  New token
+                  New booking
                   <MenubarShortcut>
                     <Kbd>⌘</Kbd>
                     <Kbd>N</Kbd>
@@ -46,20 +46,20 @@ function MenubarDemo() {
                     <Kbd>D</Kbd>
                   </MenubarShortcut>
                 </MenubarItem>
-                <MenubarItem disabled>Publish Release 1.0</MenubarItem>
+                <MenubarItem disabled>Publish Maré 2.4</MenubarItem>
               </MenubarGroup>
               <MenubarSeparator />
               <MenubarSub>
                 <MenubarSubTrigger>Export</MenubarSubTrigger>
                 <MenubarSubContent>
-                  <MenubarItem>CSS variables</MenubarItem>
-                  <MenubarItem>JSON tokens</MenubarItem>
+                  <MenubarItem>CSV for schools</MenubarItem>
+                  <MenubarItem>PDF invoices</MenubarItem>
                 </MenubarSubContent>
               </MenubarSub>
               <MenubarSeparator />
               <MenubarItem variant="destructive">
                 <TrashIcon />
-                Delete token
+                Delete booking
               </MenubarItem>
             </MenubarContent>
           </MenubarMenu>
@@ -67,8 +67,8 @@ function MenubarDemo() {
             <MenubarTrigger>View</MenubarTrigger>
             <MenubarContent>
               <MenubarGroup>
-                <MenubarCheckboxItem defaultChecked>Show Foundations</MenubarCheckboxItem>
-                <MenubarCheckboxItem>Show hex values</MenubarCheckboxItem>
+                <MenubarCheckboxItem defaultChecked>Show weather holds</MenubarCheckboxItem>
+                <MenubarCheckboxItem>Show tide times</MenubarCheckboxItem>
               </MenubarGroup>
               <MenubarSeparator />
               <MenubarGroup>
@@ -81,23 +81,23 @@ function MenubarDemo() {
             </MenubarContent>
           </MenubarMenu>
           <MenubarMenu>
-            <MenubarTrigger>Library</MenubarTrigger>
+            <MenubarTrigger>Schools</MenubarTrigger>
             <MenubarContent>
               <MenubarItem>
-                Button
+                Ericeira
                 <MenubarShortcut>
                   <Kbd>⌘</Kbd>
                   <Kbd>1</Kbd>
                 </MenubarShortcut>
               </MenubarItem>
               <MenubarItem>
-                Card
+                Peniche
                 <MenubarShortcut>
                   <Kbd>⌘</Kbd>
                   <Kbd>2</Kbd>
                 </MenubarShortcut>
               </MenubarItem>
-              <MenubarItem inset>All pieces</MenubarItem>
+              <MenubarItem inset>All schools</MenubarItem>
             </MenubarContent>
           </MenubarMenu>
         </Menubar>

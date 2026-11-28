@@ -18,9 +18,9 @@ import {
 import { Row } from "./row"
 
 const smallCards = [
-  { title: "Foundations", body: "Colour, type, sizes and states." },
-  { title: "Library", body: "14 components, built on the foundations." },
-  { title: "Releases", body: "Release 1.0 is next. Tag due Fri 4 Dec." },
+  { title: "Bookings", body: "312 lessons booked for December." },
+  { title: "Schools", body: "Six schools, from Ericeira to Sagres." },
+  { title: "Releases", body: "Maré 2.4 is next. Tag due Fri 4 Dec." },
 ]
 
 function CardDemo() {
@@ -29,7 +29,7 @@ function CardDemo() {
     <Row label="With action and footer">
       <Card className="w-[400px]">
         <CardHeader>
-          <CardTitle>Release 1.0</CardTitle>
+          <CardTitle>Maré 2.4</CardTitle>
           <CardAction>
             <DropdownMenu>
               <DropdownMenuTrigger
@@ -37,7 +37,7 @@ function CardDemo() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label="Release 1.0 actions"
+                    aria-label="Maré 2.4 actions"
                   />
                 }
               >
@@ -54,7 +54,7 @@ function CardDemo() {
           </CardAction>
         </CardHeader>
         <CardContent>
-          14 components and the foundations. Tag due Fri 4 Dec.
+          New booking flow and weather holds. Tag due Fri 4 Dec.
         </CardContent>
         <CardFooter>
           <Button variant="secondary" size="icon" aria-label="View">

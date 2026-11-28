@@ -12,9 +12,9 @@ const limit = 10 * 1024 * 1024
 const allowed = /\.(pdf|png|jpe?g)$/i
 
 const startFiles: Upload[] = [
-  { id: 1, name: "Brand guide.pdf", size: 2_516_582, progress: 100 },
-  { id: 2, name: "Tomás Amaro headshot.jpg", size: 845_000, progress: 64 },
-  { id: 3, name: "Site map.png", size: 14_890_000, progress: 0, error: "Over the 10 MB limit." },
+  { id: 1, name: "Surf school licence.pdf", size: 2_516_582, progress: 100 },
+  { id: 2, name: "Miguel Costa headshot.jpg", size: 845_000, progress: 64 },
+  { id: 3, name: "Baleal beach map.png", size: 14_890_000, progress: 0, error: "Over the 10 MB limit." },
 ]
 
 // Uploads are pretend: each file gains 8 percent every 150ms.
@@ -74,7 +74,7 @@ function UploadQueue() {
 function FileUploadDemo() {
   const [files, setFiles] = React.useState(startFiles)
   const [single, setSingle] = React.useState<{ name: string; size: number } | null>({
-    name: "Release notes.pdf",
+    name: "Instructor insurance.pdf",
     size: 182_000,
   })
 

@@ -61,10 +61,10 @@ function PaginationDemo() {
           </PaginationContent>
         </Pagination>
       </Row>
-      <Row label="With tokens per page">
+      <Row label="With bookings per page">
         <div className="flex w-full max-w-md items-center justify-between gap-4">
           <Field orientation="horizontal" className="w-fit">
-            <FieldLabel htmlFor="pagination-per-page">Tokens per page</FieldLabel>
+            <FieldLabel htmlFor="pagination-per-page">Bookings per page</FieldLabel>
             <Select defaultValue="25">
               <SelectTrigger className="w-20" id="pagination-per-page">
                 <SelectValue />

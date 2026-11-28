@@ -16,12 +16,12 @@ function InlineEditDemo() {
     <>
       <Row label="Title size, click or press Enter to edit">
         <div className="w-96 px-2">
-          <InlineEdit aria-label="Release name" size="title" defaultValue="Release 1.0" onSave={save} />
+          <InlineEdit aria-label="Release name" size="title" defaultValue="Maré 2.4" onSave={save} />
         </div>
       </Row>
       <Row label="Body size">
         <div className="w-96 px-2">
-          <InlineEdit aria-label="Owner" defaultValue="Tomás Amaro" onSave={save} />
+          <InlineEdit aria-label="Instructor" defaultValue="Miguel Costa" onSave={save} />
         </div>
       </Row>
       <Row label="Empty">
@@ -31,12 +31,12 @@ function InlineEditDemo() {
       </Row>
       <Row label="Saving">
         <div className="w-96 px-2">
-          <InlineEdit aria-label="Release name, saving" size="title" defaultValue="Release 1.0" defaultEditing saving />
+          <InlineEdit aria-label="Release name, saving" size="title" defaultValue="Maré 2.4" defaultEditing saving />
         </div>
       </Row>
       <Row label="Error">
         <div className="w-96 px-2">
-          <InlineEdit aria-label="Owner, error" placeholder="Add an owner" defaultEditing error="A name is needed." />
+          <InlineEdit aria-label="Instructor, error" placeholder="Add an instructor" defaultEditing error="A name is needed." />
         </div>
       </Row>
     </>

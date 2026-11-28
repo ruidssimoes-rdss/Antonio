@@ -7,12 +7,12 @@ import {
 
 import { Row } from "./row"
 
-const modes = ["Day", "Night", "Both"]
+const modes = ["Beginner", "Improver", "Private"]
 
 function ModeOptions() {
   return (
     <>
-      <NativeSelectOption value="">Choose a mode</NativeSelectOption>
+      <NativeSelectOption value="">Choose a lesson</NativeSelectOption>
       {modes.map((mode) => (
         <NativeSelectOption key={mode} value={mode}>
           {mode}
@@ -27,43 +27,43 @@ function NativeSelectDemo() {
     <>
       <Row label="With a label">
         <Field className="w-80">
-          <FieldLabel htmlFor="native-select-mode">Mode</FieldLabel>
-          <NativeSelect id="native-select-mode" defaultValue="Day" className="w-full">
+          <FieldLabel htmlFor="native-select-mode">Lesson</FieldLabel>
+          <NativeSelect id="native-select-mode" defaultValue="Beginner" className="w-full">
             <ModeOptions />
           </NativeSelect>
-          <FieldDescription>Night follows the same tokens.</FieldDescription>
+          <FieldDescription>Private lessons are one to one.</FieldDescription>
         </Field>
       </Row>
       <Row label="With groups">
-        <NativeSelect aria-label="Piece" defaultValue="">
-          <NativeSelectOption value="">Choose a piece</NativeSelectOption>
-          <NativeSelectOptGroup label="Foundations">
-            <NativeSelectOption value="colour">Colour</NativeSelectOption>
-            <NativeSelectOption value="type">Type</NativeSelectOption>
-            <NativeSelectOption value="spacing">Spacing</NativeSelectOption>
+        <NativeSelect aria-label="School" defaultValue="">
+          <NativeSelectOption value="">Choose a school</NativeSelectOption>
+          <NativeSelectOptGroup label="Near Lisbon">
+            <NativeSelectOption value="ericeira">Ericeira</NativeSelectOption>
+            <NativeSelectOption value="carcavelos">Carcavelos</NativeSelectOption>
+            <NativeSelectOption value="caparica">Costa da Caparica</NativeSelectOption>
           </NativeSelectOptGroup>
-          <NativeSelectOptGroup label="Library">
-            <NativeSelectOption value="button">Button</NativeSelectOption>
-            <NativeSelectOption value="card">Card</NativeSelectOption>
-            <NativeSelectOption value="select" disabled>
-              Select
+          <NativeSelectOptGroup label="Further out">
+            <NativeSelectOption value="peniche">Peniche (Baleal)</NativeSelectOption>
+            <NativeSelectOption value="nazare">Nazaré</NativeSelectOption>
+            <NativeSelectOption value="sagres" disabled>
+              Sagres
             </NativeSelectOption>
           </NativeSelectOptGroup>
         </NativeSelect>
       </Row>
       <Row label="Sizes">
-        <NativeSelect size="sm" aria-label="Mode, small" defaultValue="Day">
+        <NativeSelect size="sm" aria-label="Lesson, small" defaultValue="Beginner">
           <ModeOptions />
         </NativeSelect>
-        <NativeSelect aria-label="Mode, default" defaultValue="Day">
+        <NativeSelect aria-label="Lesson, default" defaultValue="Beginner">
           <ModeOptions />
         </NativeSelect>
       </Row>
       <Row label="Disabled and invalid">
-        <NativeSelect aria-label="Mode, disabled" defaultValue="Day" disabled>
+        <NativeSelect aria-label="Lesson, disabled" defaultValue="Beginner" disabled>
           <ModeOptions />
         </NativeSelect>
-        <NativeSelect aria-label="Mode, invalid" defaultValue="" aria-invalid="true">
+        <NativeSelect aria-label="Lesson, invalid" defaultValue="" aria-invalid="true">
           <ModeOptions />
         </NativeSelect>
       </Row>

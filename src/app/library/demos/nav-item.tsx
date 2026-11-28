@@ -4,7 +4,7 @@ import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components
 
 import { Row } from "./row"
 
-const plain = ["Overview", "Foundations", "Library", "Releases", "Settings"]
+const plain = ["Overview", "Bookings", "Schools", "Payouts", "Settings"]
 
 function NavItemDemo() {
   return (
@@ -21,7 +21,7 @@ function NavItemDemo() {
         </nav>
       </Row>
       <Row label="Leading icon, trailing count and text, nested items">
-        <nav aria-label="Design kit" className="w-60">
+        <nav aria-label="Maré admin" className="w-60">
           <NavList>
             <NavItem href="#">
               <HomeIcon />
@@ -29,20 +29,20 @@ function NavItemDemo() {
             </NavItem>
             <NavItem href="#">
               <PaletteIcon />
-              Foundations
+              Instructors
               <NavItemTrailing>12</NavItemTrailing>
             </NavItem>
             <NavItem href="#">
               <LibraryIcon />
-              Library
+              Bookings
               <NavItemTrailing>68</NavItemTrailing>
             </NavItem>
-            <NavItemChildren aria-label="Library">
-              <NavItem href="#">Inputs</NavItem>
+            <NavItemChildren aria-label="Bookings">
+              <NavItem href="#">Beginner</NavItem>
               <NavItem href="#" active>
-                Navigation
+                Improver
               </NavItem>
-              <NavItem href="#">Overlays</NavItem>
+              <NavItem href="#">Private</NavItem>
             </NavItemChildren>
             <NavItem href="#">
               <TagIcon />
