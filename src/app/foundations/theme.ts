@@ -29,10 +29,9 @@ function between(source: string, from: string, to: string) {
 }
 
 function readTheme() {
-  // Fixed paths, so the build traces only these three files.
+  // Fixed paths, so the build traces only these two files.
   const css = readFileSync(join(process.cwd(), "src/app/globals.css"), "utf8")
   const button = readFileSync(join(process.cwd(), "src/components/ui/button.tsx"), "utf8")
-  const slider = readFileSync(join(process.cwd(), "src/components/ui/slider.tsx"), "utf8")
 
   const dayBody = blockBody(css, ":root,\n.light")
   const nightBody = blockBody(css, ".dark")
@@ -72,7 +71,6 @@ function readTheme() {
       variants: between(button, "      variant: {", "\n      },"),
       focus: between(css, "/* Buttons, marks, switch, tabs, links", "/* A Select opened"),
       icons: between(css, "/* Icon strokes", "/*\n  Focus E."),
-      springs: [...slider.matchAll(/^const (firm|rubber|sway) = .*$/gm)].map((match) => match[0]).join("\n"),
     },
   }
 }

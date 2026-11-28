@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 
 import { PageScrollProgress } from "@/components/ui/scroll-progress"
+import { PageTransition } from "@/app/page-transition"
 
 import { LibraryOverview } from "./overview"
 import { groupIcons, groups, pieces } from "./pieces"
@@ -23,9 +24,11 @@ export default function Library() {
   ) as Record<keyof typeof groupIcons, ReactNode>
 
   return (
-    <main className="mx-auto w-full max-w-[calc(1280px+3rem)] px-6 pt-10 pb-24">
-      <LibraryOverview items={items} groups={[...groups]} groupIcons={icons} />
-      <PageScrollProgress />
-    </main>
+    <PageTransition>
+      <main data-page-content className="mx-auto w-full max-w-[calc(1280px+3rem)] px-6 pt-10 pb-24">
+        <LibraryOverview items={items} groups={[...groups]} groupIcons={icons} />
+        <PageScrollProgress />
+      </main>
+    </PageTransition>
   )
 }

@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cn } from "cn"
 
-import { BoxIcon, ChevronRightIcon, FileIcon, type IconComponent } from "@/components/icons"
+import { ChevronRightIcon, FileIcon, FolderIcon, FolderOpenIcon, type IconComponent } from "@/components/icons"
 import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible"
 
 // Tree View: nested rows on the ARIA tree pattern, each folder a Collapsible.
@@ -163,7 +163,7 @@ function TreeRow({ node, level, position, size }: { node: TreeNode; level: numbe
   const isFolder = Boolean(node.children)
   const open = tree.expanded.has(node.id)
   const isSelected = tree.selected === node.id
-  const Icon = node.icon ?? (isFolder ? BoxIcon : FileIcon)
+  const Icon = node.icon ?? (isFolder ? (open ? FolderOpenIcon : FolderIcon) : FileIcon)
 
   return (
     <li

@@ -1,10 +1,5 @@
-"use client"
-
 import * as React from "react"
 import { cn } from "cn"
-
-import { CheckIcon, CopyIcon } from "@/components/icons"
-import { Button } from "@/components/ui/button"
 
 // Description List: label and value pairs on dl markup. Vertical puts each
 // label above its value; columns puts the labels in one column and the values
@@ -56,35 +51,4 @@ function DescriptionDetails({ className, ...props }: React.ComponentProps<"dd">)
   )
 }
 
-// A copy button for a value: the icon turns to a tick for 1.5 seconds and a
-// polite live region says it was copied.
-function DescriptionCopy({ value, label }: { value: string; label: string }) {
-  const [copied, setCopied] = React.useState(false)
-  const timer = React.useRef<number | undefined>(undefined)
-
-  React.useEffect(() => () => window.clearTimeout(timer.current), [])
-
-  return (
-    <>
-      <Button
-        variant="ghost"
-        size="icon-xs"
-        aria-label={`Copy ${label}`}
-        className="text-muted-foreground hover:text-foreground"
-        onClick={() => {
-          void navigator.clipboard?.writeText(value)
-          setCopied(true)
-          window.clearTimeout(timer.current)
-          timer.current = window.setTimeout(() => setCopied(false), 1500)
-        }}
-      >
-        {copied ? <CheckIcon /> : <CopyIcon />}
-      </Button>
-      <span aria-live="polite" className="sr-only">
-        {copied ? `${label} copied` : ""}
-      </span>
-    </>
-  )
-}
-
-export { DescriptionList, DescriptionItem, DescriptionTerm, DescriptionDetails, DescriptionCopy }
+export { DescriptionList, DescriptionItem, DescriptionTerm, DescriptionDetails }

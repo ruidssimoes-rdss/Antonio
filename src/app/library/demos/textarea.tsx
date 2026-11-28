@@ -42,7 +42,7 @@ function TextareaDemo() {
       <Field className="max-w-sm" data-invalid>
         <FieldLabel htmlFor="textarea-invalid">Token note</FieldLabel>
         <Textarea id="textarea-invalid" aria-invalid placeholder="Add a note" />
-        <FieldError>Add a note before you save neutral/control-hover.</FieldError>
+        <FieldError>Add a note before saving neutral/control-hover.</FieldError>
       </Field>
     </Row>
     <Row label="Disabled">

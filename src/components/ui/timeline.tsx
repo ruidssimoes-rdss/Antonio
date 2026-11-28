@@ -2,7 +2,7 @@ import * as React from "react"
 import { cn } from "cn"
 
 // Timeline: an activity feed grouped by day. Each entry has a mark (an
-// Avatar, or a status dot for a status change), a line of text and a time.
+// Avatar, or a Status Dot for a status change), a line of text and a time.
 // A thin line joins the marks of one day.
 
 function Timeline({ className, ...props }: React.ComponentProps<"div">) {
@@ -40,7 +40,7 @@ function TimelineItem({ className, ...props }: React.ComponentProps<"li">) {
   )
 }
 
-// The mark column: 24px wide, so an Avatar size sm and a status dot line up.
+// The mark column: 24px wide, so an Avatar size sm and a Status Dot line up.
 function TimelineMark({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -49,23 +49,6 @@ function TimelineMark({ className, ...props }: React.ComponentProps<"div">) {
       className={cn("flex size-6 shrink-0 items-center justify-center", className)}
       {...props}
     />
-  )
-}
-
-const tones = {
-  neutral: "bg-muted-foreground",
-  success: "bg-success",
-  info: "bg-info",
-  warning: "bg-warning",
-  destructive: "bg-destructive",
-} as const
-
-// A status dot: 8px in a status tone, centred in the 24px mark.
-function TimelineDot({ tone = "neutral", className }: { tone?: keyof typeof tones; className?: string }) {
-  return (
-    <span data-slot="timeline-dot" data-tone={tone} className={cn("flex size-6 items-center justify-center", className)}>
-      <span className={cn("size-2 rounded-full", tones[tone])} />
-    </span>
   )
 }
 
@@ -99,4 +82,4 @@ function TimelineTime({ className, ...props }: React.ComponentProps<"time">) {
   )
 }
 
-export { Timeline, TimelineGroup, TimelineItem, TimelineMark, TimelineDot, TimelineContent, TimelineTitle, TimelineTime }
+export { Timeline, TimelineGroup, TimelineItem, TimelineMark, TimelineContent, TimelineTitle, TimelineTime }

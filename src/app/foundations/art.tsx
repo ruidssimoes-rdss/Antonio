@@ -110,14 +110,6 @@ function ElevationArt() {
   )
 }
 
-function MotionArt() {
-  return (
-    <svg viewBox="0 0 120 64" className="icon h-16 w-[120px] text-foreground" fill="none" aria-hidden="true">
-      <path d="M2 62 C 40 62, 52 2, 118 2" stroke="currentColor" strokeWidth={1} />
-    </svg>
-  )
-}
-
 function DayAndNightArt() {
   return (
     <div className="flex h-20 w-40 overflow-hidden rounded-xl ring-1 ring-foreground/10">
@@ -143,6 +135,5 @@ export {
   MarksArt,
   IconsArt,
   ElevationArt,
-  MotionArt,
   DayAndNightArt,
 }

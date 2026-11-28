@@ -4,6 +4,8 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, type ReactNode } from "react"
 
+import { PageTransition } from "@/app/page-transition"
+
 import { Workbench } from "./workbench"
 
 type Neighbour = { href: string; name: string }
@@ -49,27 +51,30 @@ function PieceView({
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [router, prev.href, next.href])
 
+  // The page's content leaves and arrives as one on a page change.
   return (
-    <>
-      <h1 className="truncate text-sm" title={`${name} / ${description}`}>
-        <span className="font-medium text-foreground">{name}</span>
-        <span className="mx-2 text-muted-foreground">/</span>
-        <span className="text-muted-foreground">{description}</span>
-      </h1>
+    <PageTransition key={name}>
+      <div data-page-content className="flex flex-col">
+        <h1 className="truncate text-sm" title={`${name} / ${description}`}>
+          <span className="font-medium text-foreground">{name}</span>
+          <span className="mx-2 text-muted-foreground">/</span>
+          <span className="text-muted-foreground">{description}</span>
+        </h1>
 
-      <Workbench previewHref={previewHref} code={code}>
-        {children}
-      </Workbench>
+        <Workbench previewHref={previewHref} code={code}>
+          {children}
+        </Workbench>
 
-      <nav aria-label="Pieces" className="mt-7 flex items-center justify-between gap-4 text-sm">
-        <Link href={prev.href} rel="prev" className="rounded-md text-muted-foreground hover:text-foreground">
-          ‹ {prev.name}
-        </Link>
-        <Link href={next.href} rel="next" className="rounded-md text-muted-foreground hover:text-foreground">
-          {next.name} ›
-        </Link>
-      </nav>
-    </>
+        <nav aria-label="Pieces" className="mt-7 flex items-center justify-between gap-4 text-sm">
+          <Link href={prev.href} rel="prev" className="rounded-md text-muted-foreground hover:text-foreground">
+            ‹ {prev.name}
+          </Link>
+          <Link href={next.href} rel="next" className="rounded-md text-muted-foreground hover:text-foreground">
+            {next.name} ›
+          </Link>
+        </nav>
+      </div>
+    </PageTransition>
   )
 }
 

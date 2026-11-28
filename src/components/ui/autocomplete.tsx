@@ -5,6 +5,7 @@ import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomple
 import { cn } from "cn"
 
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+import { useGenie, useMergedRefs } from "@/components/ui/use-genie"
 
 // Base UI Autocomplete: a text field whose suggestions filter as it is typed
 // in. The text stays as typed; a suggestion only fills it in. The list sits on
@@ -30,16 +31,20 @@ function AutocompleteContent({
   className,
   sideOffset = 6,
   align = "start",
+  ref,
   ...props
 }: AutocompletePrimitive.Popup.Props &
   Pick<AutocompletePrimitive.Positioner.Props, "sideOffset" | "align">) {
+  // Opens out of its field and pours back in (use-genie.ts).
+  const popup = useMergedRefs(useGenie<HTMLDivElement>(), ref)
   return (
     <AutocompletePrimitive.Portal>
       <AutocompletePrimitive.Positioner sideOffset={sideOffset} align={align} className="isolate z-50">
         <AutocompletePrimitive.Popup
+          ref={popup}
           data-slot="autocomplete-content"
           className={cn(
-            "group/autocomplete-content max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-xl border border-popover-border bg-popover text-popover-foreground shadow-paper duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:animate-none",
+            "group/autocomplete-content max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-xl border border-popover-border bg-popover text-popover-foreground shadow-paper",
             className
           )}
           {...props}
