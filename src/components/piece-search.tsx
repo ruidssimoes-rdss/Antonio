@@ -29,12 +29,22 @@ const pages: { href: string; name: string; added?: string; updated?: string }[] 
 // The header's search: a 240px field with Cmd+K at its end, or an icon
 // button on phones. Either, or Cmd+K (Ctrl+K), opens a command dialog with
 // every page and piece; the current piece says "This page". Cmd+Enter
-// (Ctrl+Enter) opens the picked result in a new tab.
-function PieceSearch({ pieces, current }: { pieces: SearchPiece[]; current?: string }) {
+// (Ctrl+Enter) opens the picked result in a new tab. hotkey false leaves
+// Cmd+K to another search on the same page (the header lab).
+function PieceSearch({
+  pieces,
+  current,
+  hotkey = true,
+}: {
+  pieces: SearchPiece[]
+  current?: string
+  hotkey?: boolean
+}) {
   const [open, setOpen] = React.useState(false)
   const router = useRouter()
 
   React.useEffect(() => {
+    if (!hotkey) return
     function onKeyDown(event: KeyboardEvent) {
       if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
         event.preventDefault()
@@ -43,7 +53,7 @@ function PieceSearch({ pieces, current }: { pieces: SearchPiece[]; current?: str
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
-  }, [])
+  }, [hotkey])
 
   function go(href: string) {
     setOpen(false)
