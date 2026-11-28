@@ -19,6 +19,7 @@ import {
   CopyIcon,
   MonitorIcon,
   MoonIcon,
+  PromptIcon,
   SmartphoneIcon,
   SunIcon,
   TabletIcon,
@@ -171,9 +172,21 @@ function PreviewBar({
 // order; opening shows it at once. Below xl it stacks under the preview and
 // a closed panel is simply gone. The html attribute hides a closed panel
 // before paint, so it never flashes open.
-function CodePanel({ previewHref, code, open }: { previewHref: string | null; code: string; open: boolean }) {
+function CodePanel({
+  previewHref,
+  code,
+  prompt,
+  open,
+}: {
+  previewHref: string | null
+  code: string
+  prompt: string
+  open: boolean
+}) {
   const { copied, copy } = useCopy(code)
   const copyLabel = copied ? "Copied" : "Copy code"
+  const promptCopy = useCopy(prompt)
+  const promptLabel = promptCopy.copied ? "Copied" : "Copy prompt"
   return (
     <section
       aria-label="Code"
@@ -195,6 +208,11 @@ function CodePanel({ previewHref, code, open }: { previewHref: string | null; co
             </a>
           </Tip>
         )}
+        <Tip label={promptLabel}>
+          <Button variant="ghost" size="icon-sm" aria-label={promptLabel} onClick={promptCopy.copy}>
+            {promptCopy.copied ? <CheckIcon {...icon} /> : <PromptIcon {...icon} />}
+          </Button>
+        </Tip>
         <Tip label={copyLabel}>
           <Button variant="ghost" size="icon-sm" aria-label={copyLabel} onClick={copy}>
             {copied ? <CheckIcon {...icon} /> : <CopyIcon {...icon} />}
@@ -254,14 +272,17 @@ function useFrameResize(width: Width) {
 // The preview's theme puts .dark or .light on the preview alone, never on
 // html, and passes it to the popups the demo opens (StageThemeProvider). Closing the code slides the preview over the panel to the full width
 // (300ms, ease-in-out), with the Code toggle riding on its right edge.
-// A null previewHref hides the Open in a new tab button.
+// A null previewHref hides the Open in a new tab button. Copy prompt, next
+// to Copy code, copies the prompt the page built from its own fields.
 function Workbench({
   previewHref,
   code,
+  prompt,
   children,
 }: {
   previewHref: string | null
   code: string
+  prompt: string
   children: ReactNode
 }) {
   const codeOpen = useSyncExternalStore(subscribe, codePanelOpen, () => false)
@@ -314,7 +335,7 @@ function Workbench({
           </div>
         </ScrollProgress>
       </section>
-      <CodePanel previewHref={previewHref} code={code} open={codeOpen} />
+      <CodePanel previewHref={previewHref} code={code} prompt={prompt} open={codeOpen} />
     </div>
   )
 }

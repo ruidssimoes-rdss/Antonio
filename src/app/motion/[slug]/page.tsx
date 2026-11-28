@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+import { buildPrompt } from "@/app/library/prompt"
 import { PieceView } from "@/app/library/piece-view"
 
 import { behaviours, getBehaviour, usedByLinks } from "../motion"
@@ -33,6 +34,7 @@ export default async function BehaviourPage({ params }: PageProps<"/motion/[slug
       name={name}
       description={why}
       code={code}
+      prompt={buildPrompt({ name, use: [why], code })}
       prev={neighbour(index - 1)}
       next={neighbour(index + 1)}
     >
