@@ -5,6 +5,7 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
+import { useStageTheme, withStageTheme } from "@/components/ui/stage-theme"
 import { XIcon } from "@/components/icons"
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
@@ -15,8 +16,9 @@ function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
 }
 
-function DialogPortal({ ...props }: DialogPrimitive.Portal.Props) {
-  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
+function DialogPortal({ className, ...props }: DialogPrimitive.Portal.Props) {
+  const stage = useStageTheme()
+  return <DialogPrimitive.Portal data-slot="dialog-portal" className={withStageTheme(stage, className)} {...props} />
 }
 
 function DialogClose({ ...props }: DialogPrimitive.Close.Props) {

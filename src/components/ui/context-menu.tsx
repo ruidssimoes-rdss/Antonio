@@ -17,14 +17,20 @@ import {
   menuWidth,
   useMenuGlide,
 } from "@/components/ui/dropdown-menu"
+import { useStageTheme, withStageTheme } from "@/components/ui/stage-theme"
 
 function ContextMenu({ ...props }: ContextMenuPrimitive.Root.Props) {
   return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />
 }
 
-function ContextMenuPortal({ ...props }: ContextMenuPrimitive.Portal.Props) {
+function ContextMenuPortal({ className, ...props }: ContextMenuPrimitive.Portal.Props) {
+  const stage = useStageTheme()
   return (
-    <ContextMenuPrimitive.Portal data-slot="context-menu-portal" {...props} />
+    <ContextMenuPrimitive.Portal
+      data-slot="context-menu-portal"
+      className={withStageTheme(stage, className)}
+      {...props}
+    />
   )
 }
 
@@ -55,8 +61,9 @@ function ContextMenuContent({
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
   const glide = useMenuGlide<HTMLDivElement>()
+  const stage = useStageTheme()
   return (
-    <ContextMenuPrimitive.Portal>
+    <ContextMenuPrimitive.Portal className={stage}>
       <ContextMenuPrimitive.Positioner
         className="isolate z-50 outline-none"
         align={align}

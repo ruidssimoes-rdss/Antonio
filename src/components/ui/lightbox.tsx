@@ -6,6 +6,7 @@ import { cn } from "cn"
 
 import { ChevronLeftIcon, ChevronRightIcon, XIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
+import { useStageTheme } from "@/components/ui/stage-theme"
 
 // Lightbox: a Dialog that shows one item of a set at full size, with a
 // caption, a count and Previous and Next. The arrow keys step through the
@@ -44,11 +45,12 @@ function Lightbox({ items, children }: { items: LightboxItem[]; children: React.
     []
   )
 
+  const stage = useStageTheme()
   return (
     <LightboxContext.Provider value={context}>
       {children}
       <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
-        <DialogPrimitive.Portal>
+        <DialogPrimitive.Portal className={stage}>
           <DialogPrimitive.Backdrop
             data-slot="lightbox-overlay"
             className="fixed inset-0 z-50 bg-background/90 duration-quick supports-backdrop-filter:backdrop-blur-sm data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 data-closed:duration-overlay"
