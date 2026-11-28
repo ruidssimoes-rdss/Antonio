@@ -102,6 +102,10 @@ import {
   TypeIcon,
   UserCircleIcon,
   VerticalTimelineIcon,
+  HoldToRecordIcon,
+  BeforeAfterIcon,
+  NumberFormatIcon,
+  SlideToStopIcon,
   type IconComponent,
 } from "@/components/icons"
 
@@ -143,7 +147,9 @@ import { FieldDemo } from "./demos/field"
 import { FileUploadDemo } from "./demos/file-upload"
 import { FilterBarDemo } from "./demos/filter-bar"
 import { FormDemo } from "./demos/form"
+import { HoldToConfirmDemo } from "./demos/hold-to-confirm"
 import { HoverCardDemo } from "./demos/hover-card"
+import { ImageCompareDemo } from "./demos/image-compare"
 import { InlineEditDemo } from "./demos/inline-edit"
 import { InputDemo } from "./demos/input"
 import { InputGroupDemo } from "./demos/input-group"
@@ -173,6 +179,7 @@ import { RadioGroupDemo } from "./demos/radio-group"
 import { RangeSliderDemo } from "./demos/range-slider"
 import { RatingDemo } from "./demos/rating"
 import { ResizableDemo } from "./demos/resizable"
+import { RollingCounterDemo } from "./demos/rolling-counter"
 import { ScrollAreaDemo } from "./demos/scroll-area"
 import { ScrollProgressDemo } from "./demos/scroll-progress"
 import { SearchInputDemo } from "./demos/search-input"
@@ -183,6 +190,7 @@ import { SeparatorWithLabelDemo } from "./demos/separator-with-label"
 import { SheetDemo } from "./demos/sheet"
 import { SidebarDemo } from "./demos/sidebar"
 import { SkeletonDemo } from "./demos/skeleton"
+import { SlideToConfirmDemo } from "./demos/slide-to-confirm"
 import { SliderDemo } from "./demos/slider"
 import { SpinnerDemo } from "./demos/spinner"
 import { SplitViewDemo } from "./demos/split-view"
@@ -1471,6 +1479,30 @@ import { Input } from "@/components/ui/input"
     ],
   },
   {
+    slug: "hold-to-confirm",
+    name: "Hold to Confirm",
+    group: "Actions",
+    added: "2026-11-28",
+    icon: HoldToRecordIcon,
+    description: "A button that acts only after it is held, with a fill that sweeps across while held and drains back if let go early.",
+    Demo: HoldToConfirmDemo,
+    code: `import { HoldToConfirm } from "@/components/ui/hold-to-confirm"
+
+<HoldToConfirm
+  tone="danger"
+  aria-label="Hold to delete booking"
+  doneLabel="Booking deleted"
+  onConfirm={deleteBooking}
+>
+  <Trash2Icon /> Hold to delete booking
+</HoldToConfirm>`,
+    use: [
+      "A destructive action in a place where a dialog would be too much, like deleting one booking from a list.",
+      "Say hold in the label and in aria-label. Space or Enter held down does the same as a press held down.",
+      "1.2s by default. For a step that must be read first, use Alert Dialog.",
+    ],
+  },
+  {
     slug: "hover-card",
     name: "Hover Card",
     group: "Overlays",
@@ -1496,6 +1528,30 @@ import {
       "A preview of a person or a school behind a link, for those who want it.",
       "It does not open on touch, so never put something essential inside.",
       "Use Tooltip for a short label. Use Popover when the content has buttons or fields.",
+    ],
+  },
+  {
+    slug: "image-compare",
+    name: "Image Compare",
+    group: "Display",
+    added: "2026-11-28",
+    icon: BeforeAfterIcon,
+    description: "Two images, before and after, with a handle to drag between them.",
+    Demo: ImageCompareDemo,
+    code: `import { ImageCompare } from "@/components/ui/image-compare"
+
+<ImageCompare
+  aria-label="Lesson photo, raw and graded"
+  beforeLabel="Raw"
+  afterLabel="Graded"
+  before={<img src={raw} alt="" />}
+  after={<img src={graded} alt="" />}
+/>
+<ImageCompare orientation="vertical" before={before} after={after} />`,
+    use: [
+      "Showing what an edit changed: a photo grade, a redesigned screen, a cleaned up map.",
+      "Drag anywhere on it. On the handle, Arrow keys move it 5 percent, Home and End go to either edge.",
+      "Both images should share a size and framing, or the comparison misleads.",
     ],
   },
   {
@@ -2428,6 +2484,25 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     ],
   },
   {
+    slug: "rolling-counter",
+    name: "Rolling Counter",
+    group: "Display",
+    added: "2026-11-28",
+    icon: NumberFormatIcon,
+    description: "A number whose digits roll like an odometer when it changes. Only the digits that change move.",
+    Demo: RollingCounterDemo,
+    code: `import { RollingCounter } from "@/components/ui/rolling-counter"
+
+<RollingCounter value={bookingsToday} />
+<RollingCounter value={45} format={{ style: "currency", currency: "EUR" }} />
+<RollingCounter value={0.62} format={{ style: "percent" }} />`,
+    use: [
+      "A live figure people watch change: bookings today, a running total, a price that follows a choice.",
+      "format takes number format options, so thousands, currency and percent come out right for the locale.",
+      "Screen readers hear the final value once. For a figure that never changes, use plain text.",
+    ],
+  },
+  {
     slug: "scroll-area",
     name: "Scroll Area",
     group: "Layout",
@@ -2785,6 +2860,28 @@ const groups = [
       "When the layout of what is loading is known, like a card, a list or a table.",
       "Match the real shape so nothing jumps when it arrives.",
       "For a short wait on a single action, use Spinner instead.",
+    ],
+  },
+  {
+    slug: "slide-to-confirm",
+    name: "Slide to Confirm",
+    group: "Actions",
+    added: "2026-11-28",
+    icon: SlideToStopIcon,
+    description: "A track with a thumb to drag to the end, to confirm an action that should not happen by a slip.",
+    Demo: SlideToConfirmDemo,
+    code: `import { SlideToConfirm } from "@/components/ui/slide-to-confirm"
+
+<SlideToConfirm
+  tone="danger"
+  label="Slide to cancel the lesson"
+  doneLabel="Lesson cancelled"
+  onConfirm={cancelLesson}
+/>`,
+    use: [
+      "A risky action on touch screens, where a tap could be a slip: cancelling a lesson, sending payouts.",
+      "Let go short of the end and it springs back. Keyboard: Enter or Space takes hold, then Arrow Right to the end.",
+      "Keep the label a full instruction. For desktop first screens, Hold to Confirm or Alert Dialog read more plainly.",
     ],
   },
   {
