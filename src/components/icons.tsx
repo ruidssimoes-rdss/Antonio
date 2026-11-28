@@ -27,6 +27,16 @@ function Icon({ children, className, ...props }: IconProps) {
   )
 }
 
+// ai-sparkle, filled: the outline with a fill added (iconmcp has no solid
+// style). The New mark.
+function AiSparkleFilledIcon(props: IconProps) {
+  return (
+    <Icon fill="currentColor" {...props}>
+      <path d="M8 1.75 C8.625 5.813 10.188 7.375 14.25 8 C10.188 8.625 8.625 10.188 8 14.25 C7.375 10.188 5.813 8.625 1.75 8 C5.813 7.375 7.375 5.813 8 1.75 Z" />
+    </Icon>
+  )
+}
+
 function AccordionOpenIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -2019,6 +2029,7 @@ function SettingsIcon(props: IconProps) {
 export type { IconComponent, IconProps }
 
 export {
+  AiSparkleFilledIcon,
   ArrowLeftToLineIcon,
   ArrowRightToLineIcon,
   CalendarCheckIcon,

@@ -8,8 +8,8 @@ import { pieces } from "./library/pieces"
 
 // The landing, laid out with superlogical.com's rules: a fixed wordmark,
 // a fixed mountain panel on the right, and one column of content left of
-// it (hero, release card, credit). --field is the panel's share of the width
-// from lg. Below lg the panel follows the text, full width. No top bar here.
+// it (hero with its two buttons, credit). --field is the panel's share of
+// the width from lg. Below lg the panel follows the text, full width. No top bar here.
 export default function Home() {
   const searchable = pieces.map(({ slug, name, added, updated }) => ({ slug, name, added, updated }))
 
@@ -28,27 +28,20 @@ export default function Home() {
           </p>
         </div>
 
-        {/* The hero. From md its margins put the active line at the middle
-            of the viewport, lifted on short screens. From lg the drum's
-            faded words overflow the block. */}
-        <div className="mt-44 mb-16 md:[--hero-half-height:max(21.25rem,50svh)] md:[--hero-lift:max(0px,calc(25.5rem_-_var(--hero-half-height)))] md:mt-[max(0px,calc(var(--hero-half-height)_-_3.75rem_-_var(--hero-lift)))] md:mb-[max(calc(1rem_+_var(--hero-lift)),calc(var(--hero-half-height)_-_13.75rem_+_var(--hero-lift)))] lg:[--hero-lift:max(0px,calc(26rem_-_var(--hero-half-height)))] lg:mt-[max(0px,calc(var(--hero-half-height)_-_4.5rem_-_var(--hero-lift)))] lg:mb-[max(calc(1rem_+_var(--hero-lift)),calc(var(--hero-half-height)_-_13.5rem_+_var(--hero-lift)))]">
-          <WordDrum />
-        </div>
-
-        {/* The release bar: the version, then the way in. */}
-        <div className="flex items-center gap-2.5 self-start rounded-xl border border-border bg-card p-2.5">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-sm font-medium text-secondary-foreground">
-            1.0
-          </div>
-          <div className="flex gap-1.5">
-            <Button nativeButton={false} render={<Link href="/library" />}>
-              Open library
+        {/* The hero, with the two buttons under the drum. From md its
+            margins put the active line at the middle of the viewport,
+            lifted on short screens. From lg the drum's faded words overflow
+            the block. */}
+        <div className="mt-44 mb-16 md:[--hero-half-height:max(21.25rem,50svh)] md:[--hero-lift:max(0px,calc(25.5rem_-_var(--hero-half-height)))] md:mt-[max(0px,calc(var(--hero-half-height)_-_3.75rem_-_var(--hero-lift)))] md:mb-[max(calc(1rem_+_var(--hero-lift)),calc(var(--hero-half-height)_-_13.75rem_+_var(--hero-lift)))] lg:[--hero-lift:max(0px,calc(26rem_-_var(--hero-half-height)))] lg:mt-[max(0px,calc(var(--hero-half-height)_-_4.5rem_-_var(--hero-lift)))] lg:mb-[max(calc(1rem_+_var(--hero-lift)),calc(var(--hero-half-height)_-_21.25rem_+_var(--hero-lift)))]">
+          <WordDrum>
+            <Button size="lg" nativeButton={false} render={<Link href="/library" />}>
+              Explore library
             </Button>
             <SearchPalette pieces={searchable} />
-          </div>
+          </WordDrum>
         </div>
 
-        <p className="mt-10 text-xs leading-4 text-muted-foreground">Built by Rui Simoes with the António library.</p>
+        <p className="mt-10 text-xs leading-4 text-muted-foreground">Built by Rui Simoes with the António library, 1.0</p>
       </div>
 
       <MountainPanel />

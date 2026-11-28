@@ -7,6 +7,7 @@ import { cn } from "cn"
 
 import { ChangeTag } from "@/components/change-tag"
 import { SearchInput } from "@/components/ui/search-input"
+import { TruncateLine } from "@/components/ui/truncate"
 import { fluidMark, motionMs, useFluidHover } from "@/components/ui/use-fluid-hover"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
@@ -111,13 +112,14 @@ function Rows({ links, className }: { links: SidebarLink[]; className?: string }
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
+            data-change-row
             className={cn(
               "relative flex h-7 items-center gap-2.5 rounded-md px-2.5 text-sm text-foreground",
               active && "bg-selected font-medium"
             )}
           >
             {active && icon}
-            {name}
+            <TruncateLine>{name}</TruncateLine>
             <ChangeTag added={added} updated={updated} className="ml-auto" />
           </Link>
         )
@@ -130,7 +132,8 @@ function Rows({ links, className }: { links: SidebarLink[]; className?: string }
 // item. A filter sits on top, level with the page title, and stays at the top
 // while the rows scroll under it; Overview follows, then the pages after one
 // row of space. Only the active link shows its icon, in weight 500 on the
-// selected fill, which moves the text to 36px.
+// selected fill, which moves the text to 36px. A name too long for the row
+// (none today) is cut with an ellipsis and shows in full in a tooltip.
 // The filter keeps rows whose name holds the text. Enter opens the first
 // match, Escape clears and a second Escape leaves the field, Arrow Down moves
 // into the rows.
