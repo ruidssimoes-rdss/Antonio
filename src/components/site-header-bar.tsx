@@ -3,22 +3,23 @@
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 
-import { LayersIcon, LibraryIcon } from "@/components/icons"
+import { LayersIcon, LibraryIcon, SliderHorizontalIcon } from "@/components/icons"
 import { PieceSearch, type SearchPiece } from "@/components/piece-search"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
-// The dock's segments. More can follow (Motion is coming).
+// The dock's segments.
 const sections = [
   { href: "/library", name: "Library", hint: "Every piece, A to Z", Icon: LibraryIcon },
   { href: "/foundations", name: "Foundations", hint: "Colour, type, size and shape", Icon: LayersIcon },
+  { href: "/motion", name: "Motion", hint: "Curves, springs and timings", Icon: SliderHorizontalIcon },
 ]
 
-// A piece page is /library/<slug> or /foundations/<slug>, not an overview
-// and not a preview.
+// A piece page is /library/<slug>, /foundations/<slug> or /motion/<slug>,
+// not an overview and not a preview.
 function isPiecePage(pathname: string) {
-  return /^\/(library|foundations)\/[^/]+$/.test(pathname)
+  return /^\/(library|foundations|motion)\/[^/]+$/.test(pathname)
 }
 
 // 56px tall, full width, a hairline below: the wordmark, a dock of icon
@@ -34,7 +35,7 @@ function SiteHeaderBar({ pieces }: { pieces: SearchPiece[] }) {
   const current = pieces.find(({ slug }) => pathname === `/library/${slug}`)?.slug
 
   return (
-    <header className="sticky top-0 z-40 h-14 border-b border-border bg-background">
+    <header data-site-header className="sticky top-0 z-40 h-14 border-b border-border bg-background">
       <div className="relative flex h-full items-center gap-2 px-5">
         <Link href="/" className="rounded-md text-sm font-medium">
           António

@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
+
 const words = [
   "Command menu",
   "Buttons",
@@ -81,7 +83,7 @@ function WordDrum() {
   React.useEffect(() => {
     const drum = box.current
     if (!drum) return
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const reduced = prefersReducedMotion(drum)
     let active = 0
     let hovering = false
 
@@ -97,13 +99,13 @@ function WordDrum() {
           void el.offsetHeight
           setTransition(el, "")
         }
-        place(el, reduce.matches && offset !== 0 ? 4 : offset, !reduce.matches)
+        place(el, reduced && offset !== 0 ? 4 : offset, !reduced)
       })
       if (spoken.current) spoken.current.textContent = `${sentence} ${words[active]}.`
     }
 
     render()
-    if (reduce.matches) return
+    if (reduced) return
 
     const timer = window.setInterval(() => {
       if (hovering) return

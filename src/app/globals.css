@@ -5,6 +5,26 @@
 /* .light inside a dark page brings Day back for a sample. */
 @custom-variant dark (&:is(.dark *):not(.light *));
 
+/* Reduced motion: the Mac's setting, or a scope marked data-reduced-motion
+   (a Motion page stage with its Reduced motion switch on, and the popups it
+   opens). Every motion-reduce and motion-safe class reads both. */
+@custom-variant motion-reduce {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+  &:where([data-reduced-motion], [data-reduced-motion] *) {
+    @slot;
+  }
+}
+
+@custom-variant motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(:not([data-reduced-motion], [data-reduced-motion] *)) {
+      @slot;
+    }
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -289,6 +309,87 @@ html::-webkit-scrollbar {
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* Page transitions. While a page change runs, <html data-page-nav> says
+   how (src/app/page-transition.tsx): forward or back inside a section, from
+   the two pages' order in its sidebar, or fade between sections, to or from
+   the landing, and with reduced motion. Only the page moves: the header is
+   pinned above it for the change, and the sidebar stays as it is. The old
+   page leaves in 100 on the even curve, 8px toward the far side; the new one
+   arrives after it from 12px, 300 on the drum curve. A fade moves nothing
+   and the new page arrives in 150. */
+html[data-page-nav] [data-site-header] {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 2;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+html[data-page-nav] {
+  --page-out: 0px;
+  --page-in: 0px;
+  --page-in-duration: var(--duration-quick);
+}
+
+html[data-page-nav="forward"] {
+  --page-out: -8px;
+  --page-in: 12px;
+  --page-in-duration: var(--duration-move);
+}
+
+html[data-page-nav="back"] {
+  --page-out: 8px;
+  --page-in: -12px;
+  --page-in-duration: var(--duration-move);
+}
+
+::view-transition-old(.page) {
+  animation: page-out var(--duration-overlay) var(--ease-even) both;
+}
+
+::view-transition-new(.page) {
+  animation: page-in var(--page-in-duration) var(--ease-drum) var(--duration-overlay) both;
+}
+
+/* The sidebar only fades, when it comes or goes with its section. */
+::view-transition-old(.page-side) {
+  animation: page-out var(--duration-overlay) var(--ease-even) both;
+  --page-out: 0px;
+}
+
+::view-transition-new(.page-side) {
+  animation: page-in var(--duration-quick) var(--ease-drum) var(--duration-overlay) both;
+  --page-in: 0px;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    translate: var(--page-out) 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: var(--page-in) 0;
+  }
+}
+
+/* Clicks go to the live page while a change runs. */
+::view-transition {
+  pointer-events: none;
 }
 
 /* Icon strokes draw at 1 CSS px at any icon size. */

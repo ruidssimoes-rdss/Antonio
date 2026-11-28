@@ -22,6 +22,7 @@ type SearchPiece = { slug: string; name: string }
 const pages = [
   { href: "/library", name: "Library overview" },
   { href: "/foundations", name: "Foundations" },
+  { href: "/motion", name: "Motion" },
 ]
 
 // The header's search: a 240px field with Cmd+K at its end, or an icon

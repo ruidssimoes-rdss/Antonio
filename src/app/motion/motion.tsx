@@ -1,0 +1,375 @@
+import type { ComponentType } from "react"
+
+import {
+  ArrowRightIcon,
+  ClockIcon,
+  DropdownIcon,
+  LayoutSplitIcon,
+  LoaderCircleIcon,
+  MoonIcon,
+  MouseScrollIcon,
+  SegmentedControlIcon,
+  SidebarLeftIcon,
+  ToggleOnIcon,
+  TooltipIcon,
+  TypeIcon,
+  type IconComponent,
+} from "@/components/icons"
+import { getPiece, pieces } from "@/app/library/pieces"
+
+import {
+  CurvesArt,
+  DayAndNightArt,
+  DrumArt,
+  GenieArt,
+  MovingHighlightArt,
+  PageTransitionsArt,
+  ResizableArt,
+  SidebarArt,
+  SpinnersArt,
+  SpringsArt,
+  TicksArt,
+  TooltipArt,
+} from "./art"
+import { source } from "./source"
+import {
+  CurvesStage,
+  DayAndNightStage,
+  DrumStage,
+  GenieStage,
+  MovingHighlightStage,
+  PageTransitionsStage,
+  ResizableStage,
+  SidebarStage,
+  SpinnersStage,
+  SpringsStage,
+  TicksStage,
+  TooltipStage,
+} from "./stages"
+import { TimingTable } from "./timings"
+
+// The Motion section: one page per behaviour, in the sidebar's order. Every
+// fact comes from globals.css, CLAUDE.md, REPORT-motion-01.md,
+// REPORT-motion-02.md, the Batch 02 Part 2 report and the code.
+type Behaviour = {
+  slug: string
+  name: string
+  icon: IconComponent
+  why: string
+  Art: ComponentType
+  Stage: ComponentType
+  code: string
+  // Library slugs, or a page of the site for behaviours no piece uses.
+  usedBy: (string | { href: string; name: string })[]
+}
+
+const src = source()
+
+// The board's five pieces, with their descriptions from the Library.
+function PageTransitionsDemo() {
+  const picked = ["accordion", "badge", "button", "calendar", "dialog"]
+  const pages = picked.flatMap((slug) => {
+    const piece = getPiece(slug)
+    return piece ? [{ name: piece.name, description: piece.description }] : []
+  })
+  return <PageTransitionsStage pages={pages} />
+}
+
+function TicksDemo() {
+  const names = [...pieces]
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .slice(0, 24)
+    .map(({ name }) => name)
+  return <TicksStage names={names} />
+}
+
+function CurvesDemo() {
+  return (
+    <>
+      <CurvesStage />
+      <TimingTable />
+    </>
+  )
+}
+
+const behaviours: Behaviour[] = [
+  {
+    slug: "curves-and-timings",
+    name: "Curves and timings",
+    icon: ClockIcon,
+    why: "Two curves and four durations, the same in Day and Night.",
+    Art: CurvesArt,
+    Stage: CurvesDemo,
+    code: `/* Motion variables, in globals.css (Day and Night alike) */
+${src.variables}
+
+/* The drum curve is for things arriving (fast start, long
+   settle), the even curve for things resizing or leaving.
+   100 overlays leaving and the tooltip out; 150 colour,
+   content entering, the tooltip in and ticks in; 300
+   anything that travels or resizes, and ticks out; 400 the
+   Day and Night reveal only. */
+
+/* Utilities */
+ease-drum  ease-even
+duration-overlay  duration-quick  duration-move  duration-theme
+
+/* In use */
+<span className="transition-[translate] duration-move ease-drum motion-reduce:transition-none" />`,
+    usedBy: ["tabs", "toggle-group", "menu", "tooltip", "scroll-progress", "switch", "sidebar"],
+  },
+  {
+    slug: "moving-highlight",
+    name: "Moving highlight",
+    icon: SegmentedControlIcon,
+    why: "One highlight per control travels to the chosen item.",
+    Art: MovingHighlightArt,
+    Stage: MovingHighlightStage,
+    code: `/* Tabs: Base UI's Tabs.Indicator, in tabs.tsx */
+transition-[translate,width,height] duration-move ease-drum motion-reduce:transition-none
+
+/* Toggle Group, pick one: use-glide-highlight.ts */
+useGlideHighlight({ attribute: "data-pressed", duration: "var(--duration-move)" })
+
+/* Menus: the same hook, a 100 fade on leaving the paper */
+useGlideHighlight({ attribute: "data-highlighted", duration: "var(--duration-quick)", fade: true })
+
+/* Glides only on a change the user makes. On mount and
+   on resize it is placed at once. Reduced motion: it jumps. */`,
+    usedBy: ["tabs", "toggle-group", "segmented-control", "menu", "context-menu", "menubar"],
+  },
+  {
+    slug: "springs",
+    name: "Springs (Slider and Switch)",
+    icon: ToggleOnIcon,
+    why: "The Slider's thumb springs and its tag sways; the Switch squishes.",
+    Art: SpringsArt,
+    Stage: SpringsStage,
+    code: `/* The Slider's springs, in slider.tsx (mass 1) */
+${src.springs}
+
+/* Thumb grows while held, the value tag sways against the
+   drag, the track stretches past either end (rubber). */
+
+/* The Switch's squish, in switch.tsx: Web Animations */
+thumb.animate([
+  { translate: start, scale: "1 1" },
+  { translate: mid, scale: "1.4 1", offset: 0.5 },
+  { translate: end, scale: "0.9 1", offset: 0.8 },
+  { translate: end, scale: "1 1" },
+], { duration: 300 /* --duration-move */, easing: "var(--ease-drum)" })
+
+/* Track colour 320, hover 1.035 over --duration-quick.
+   Reduced motion: no springs, no stretch, no squish. */`,
+    usedBy: ["slider", "range-slider", "switch"],
+  },
+  {
+    slug: "genie",
+    name: "Genie",
+    icon: DropdownIcon,
+    why: "Menus, popovers, selects and comboboxes pour out of their trigger.",
+    Art: GenieArt,
+    Stage: GenieStage,
+    code: `/* Two springs, mass 1, in use-genie.ts. k is stiffness, c damping. */
+${src.genie}
+
+/* The front edge is the popup's edge far from the trigger,
+   the back edge the one nearest it. The back spring also
+   drives the cross axis, from half the trigger's size at its
+   centre to the popup's full size. Content fades in between
+   back progress .45 and .75, out between .7 and 1. */
+
+/* In a popup */
+const popup = useMergedRefs(useGenie<HTMLDivElement>(), ref)
+<MenuPrimitive.Popup ref={popup} />
+
+/* Reduced motion: no shape; in 150 on the drum curve,
+   out 100 on the even curve. */`,
+    usedBy: [
+      "menu",
+      "menubar",
+      "popover",
+      "date-picker",
+      "confirm-popover",
+      "filter-bar",
+      "time-picker",
+      "select",
+      "combobox",
+      "autocomplete",
+      "tags-input",
+    ],
+  },
+  {
+    slug: "day-and-night",
+    name: "Day and Night",
+    icon: MoonIcon,
+    why: "The new theme grows as a circle from the toggle.",
+    Art: DayAndNightArt,
+    Stage: DayAndNightStage,
+    code: `/* theme-toggle.tsx, after Magic UI's Animated Theme Toggler */
+const transition = document.startViewTransition(() => {
+  flushSync(() => setTheme(next))
+})
+
+transition.ready.then(() => {
+  root.animate(
+    { clipPath: [\`circle(0px at \${x}px \${y}px)\`, \`circle(\${radius}px at \${x}px \${y}px)\`] },
+    { duration: 400 /* --duration-theme */, easing: "ease-in-out",
+      pseudoElement: "::view-transition-new(root)" }
+  )
+})
+
+/* From the button's centre to the farthest corner.
+   No view transitions, or reduced motion: the theme swaps at once. */`,
+    usedBy: [{ href: "/", name: "The header" }],
+  },
+  {
+    slug: "page-transitions",
+    name: "Page transitions",
+    icon: ArrowRightIcon,
+    why: "Pages slide in from the side they sit on in their section's list.",
+    Art: PageTransitionsArt,
+    Stage: PageTransitionsDemo,
+    code: `/* globals.css. <html data-page-nav> is forward, back or fade
+   (page-transition.tsx), from the two pages' sidebar order. */
+${src.pageTransitions}
+
+/* A page's content, in React's ViewTransition */
+<ViewTransition enter="page" exit="page" default="none">
+  {children}
+</ViewTransition>
+
+/* Between sections, to or from the landing, and with reduced
+   motion: fades only. Without view transitions: no animation. */`,
+    usedBy: [
+      { href: "/library", name: "Library" },
+      { href: "/foundations", name: "Foundations" },
+      { href: "/motion", name: "Motion" },
+    ],
+  },
+  {
+    slug: "drum",
+    name: "Drum",
+    icon: TypeIcon,
+    why: "Words roll, fade and soften by their distance from the active one.",
+    Art: DrumArt,
+    Stage: DrumStage,
+    code: `/* word-drum.tsx: opacity and blur by distance, one word every 2.2s */
+${src.drum}
+
+/* Each word, 700 on the drum curve */
+transition-[opacity,filter] duration-700 ease-[cubic-bezier(.2,.7,.2,1)]
+
+/* Pauses while hovered. Reduced motion: only the active
+   word shows, nothing moves, no blur. */`,
+    usedBy: [{ href: "/", name: "The landing" }],
+  },
+  {
+    slug: "tooltip-drop-in",
+    name: "Tooltip drop in",
+    icon: TooltipIcon,
+    why: "Fades in and drops 4px toward its trigger, on glass.",
+    Art: TooltipArt,
+    Stage: TooltipStage,
+    code: `/* tooltip.tsx. In: 150, a 4px drop toward the trigger on the
+   drum curve. Out: a 100 fade on the even curve. */
+data-open:animate-in data-open:fade-in-0 data-open:duration-quick data-open:ease-drum
+data-closed:animate-out data-closed:fade-out-0 data-closed:duration-overlay data-closed:ease-even
+motion-safe:data-[side=top]:slide-in-from-bottom-1
+
+/* Glass */
+bg-tooltip/55 bg-(image:--grain) backdrop-blur-[6px] border-tooltip-border/80
+
+/* Reduced motion: the fade stays, the drop goes. */`,
+    usedBy: ["tooltip", "truncate", "sidebar"],
+  },
+  {
+    slug: "ticks-ripple",
+    name: "Ticks ripple",
+    icon: MouseScrollIcon,
+    why: "Scroll ticks arrive from where the reader is and leave from the ends.",
+    Art: TicksArt,
+    Stage: TicksDemo,
+    code: `/* scroll-progress.tsx */
+${src.ripple}
+
+/* Each tick fades on its own: 150 in, 300 out, hidden 800ms
+   after the last change. The Slider ruler does the same from
+   the thumb's nearest tick. Reduced motion: no transition. */`,
+    usedBy: ["scroll-progress", "scroll-area", "command", "message-scroller", "textarea", "split-view", "slider"],
+  },
+  {
+    slug: "sidebar-give-back",
+    name: "Sidebar give back",
+    icon: SidebarLeftIcon,
+    why: "The page takes the sidebar's space back as it closes.",
+    Art: SidebarArt,
+    Stage: SidebarStage,
+    code: `/* sidebar.tsx, offcanvas. The panel stays at left 0; the gap
+   closes and the inset slides over it (z 11 over 10). */
+transition-[width] duration-move ease-in-out motion-reduce:transition-none
+
+/* The panel is invisible after the 300 and inert at once,
+   shown at once on open. */
+group-data-[collapsible=offcanvas]:invisible group-data-[collapsible=offcanvas]:delay-(--duration-move)
+
+/* Folding groups: grid rows and opacity, 200 on the even
+   curve, the chevron turns 180 degrees. */`,
+    usedBy: ["sidebar"],
+  },
+  {
+    slug: "resizable-snap",
+    name: "Resizable snap",
+    icon: LayoutSplitIcon,
+    why: "Resizable learns the widths it is let go at, and holds there.",
+    Art: ResizableArt,
+    Stage: ResizableStage,
+    code: `/* resizable.tsx */
+${src.resizable}
+
+${src.favourite}
+
+/* Within HOLD px of the learned width the edge holds and the
+   line thickens; still for STILL_MS (hand under STILL_PX) lets
+   go for the rest of that drag. A dashed marker shows the
+   learned width while dragging only. Arrow keys move STEP px
+   and never snap. Reduced motion: nothing animates, so no change. */`,
+    usedBy: ["resizable", "split-view"],
+  },
+  {
+    slug: "spinners",
+    name: "Spinners",
+    icon: LoaderCircleIcon,
+    why: "Six looks, Dots by default, in the colour of the text around them.",
+    Art: SpinnersArt,
+    Stage: SpinnersStage,
+    code: `import { Spinner } from "@/components/ui/spinner"
+
+<Spinner />
+<Spinner variant="ticks" />
+<Spinner variant="ring" />
+<Spinner variant="bars" />
+<Spinner variant="pixels" />
+<Spinner variant="arc" />
+
+/* Cycles: ticks 1s, ring .7s, dots 1s, bars 1s, pixels 1.2s,
+   arc 1.4s. Reduced motion: the same look on a 3s cycle. */`,
+    usedBy: ["spinner", "toast", "attachment", "error-state", "input-group", "marker", "inline-edit", "search-input"],
+  },
+]
+
+function getBehaviour(slug: string) {
+  return behaviours.find((behaviour) => behaviour.slug === slug)
+}
+
+// Used by, as links: Library pages by slug, or the page given.
+function usedByLinks({ usedBy }: Behaviour) {
+  return usedBy.flatMap((entry) => {
+    if (typeof entry !== "string") return [entry]
+    const piece = getPiece(entry)
+    return piece ? [{ href: `/library/${piece.slug}`, name: piece.name }] : []
+  })
+}
+
+export { behaviours, getBehaviour, usedByLinks }
+export type { Behaviour }
