@@ -224,12 +224,10 @@ function LibraryOverview({
 
   return (
     <div className="flex flex-col">
-      <div className="flex items-center justify-between">
-        <h1 className="text-sm font-medium">Library</h1>
-        <ViewSwitch />
-      </div>
-      <div className="mt-10">
+      <h1 className="text-sm font-medium">Library</h1>
+      <div className="mt-10 flex items-center gap-2">
         <TypeFilter groups={groups} icons={groupIcons} items={items} value={filter} onChange={setFilter} />
+        <ViewSwitch />
       </div>
       <div className="mt-6">
         <ListView items={shown} />
