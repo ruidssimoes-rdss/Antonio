@@ -6,6 +6,7 @@ import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
 import { MoonIcon, SunIcon } from "@/components/icons"
 import { motionMs } from "@/components/ui/use-glide-highlight"
+import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 // The classes the ThemeProvider puts on <html> for each theme.
 const themeClass = { light: "theme-light", dark: "dark" }
@@ -18,7 +19,7 @@ function ThemeToggle() {
 
   function toggle(button: HTMLButtonElement) {
     const next = resolvedTheme === "dark" ? "light" : "dark"
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const reduce = prefersReducedMotion(button)
     if (!document.startViewTransition || reduce) {
       setTheme(next)
       return

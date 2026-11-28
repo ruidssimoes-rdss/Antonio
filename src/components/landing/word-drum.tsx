@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
+
 const words = [
   "Command menu",
   "Buttons",
@@ -81,7 +83,7 @@ function WordDrum() {
   React.useEffect(() => {
     const drum = box.current
     if (!drum) return
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const reduced = prefersReducedMotion(drum)
     let active = 0
     let hovering = false
 
@@ -97,13 +99,13 @@ function WordDrum() {
           void el.offsetHeight
           setTransition(el, "")
         }
-        place(el, reduce.matches && offset !== 0 ? 4 : offset, !reduce.matches)
+        place(el, reduced && offset !== 0 ? 4 : offset, !reduced)
       })
       if (spoken.current) spoken.current.textContent = `${sentence} ${words[active]}.`
     }
 
     render()
-    if (reduce.matches) return
+    if (reduced) return
 
     const timer = window.setInterval(() => {
       if (hovering) return
@@ -146,23 +148,29 @@ function WordDrum() {
             {word}
           </span>
         ))}
-        {words.map((word, i) => (
-          <span
-            key={`${word}-drum`}
-            ref={(el) => {
-              items.current[i] = el
-            }}
-            data-active={i === 0 || undefined}
-            style={{ opacity: i === 0 ? 1 : 0 }}
-            className="absolute inset-x-0 top-0 whitespace-nowrap text-muted-foreground transition-[opacity,filter] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] data-active:text-foreground motion-reduce:transition-none"
-          >
-            {/* Full box width, turning about its middle: the same point the
-                box's perspective used to look from. */}
-            <span className="block origin-center transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none">
-              {word}
+        {/* The mask: three lines above and below the box, 16px either side
+            for the blur. The third word out, turned almost flat, left a faint
+            line above and below the drum; the mask fades to nothing before
+            it, so the drum ends in the page background. */}
+        <span className="pointer-events-none absolute inset-x-[-16px] top-[calc(var(--lh)*-3)] bottom-[calc(var(--lh)*-3)] [mask-image:linear-gradient(to_bottom,transparent_calc(var(--lh)*0.4),black_calc(var(--lh)*0.9),black_calc(100%_-_var(--lh)*0.9),transparent_calc(100%_-_var(--lh)*0.4))]">
+          {words.map((word, i) => (
+            <span
+              key={`${word}-drum`}
+              ref={(el) => {
+                items.current[i] = el
+              }}
+              data-active={i === 0 || undefined}
+              style={{ opacity: i === 0 ? 1 : 0 }}
+              className="pointer-events-auto absolute inset-x-4 top-[calc(var(--lh)*3)] whitespace-nowrap text-muted-foreground transition-[opacity,filter] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] data-active:text-foreground motion-reduce:transition-none"
+            >
+              {/* Full box width, turning about its middle: the same point the
+                  box's perspective used to look from. */}
+              <span className="block origin-center transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none">
+                {word}
+              </span>
             </span>
-          </span>
-        ))}
+          ))}
+        </span>
       </span>
     </div>
   )

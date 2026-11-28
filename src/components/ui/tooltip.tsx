@@ -3,6 +3,8 @@
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "cn"
 
+import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
+
 function TooltipProvider({
   delay = 0,
   ...props
@@ -72,6 +74,7 @@ function TooltipContent({
     TooltipPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
   > & { hint?: string }) {
+  const reducedScope = useReducedMotionAttribute()
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Positioner
@@ -82,6 +85,7 @@ function TooltipContent({
         className="isolate z-50"
       >
         <TooltipPrimitive.Popup
+          {...reducedScope}
           data-slot="tooltip-content"
           className={cn(
             "z-50 w-fit max-w-xs origin-(--transform-origin) rounded-lg border border-tooltip-border/80 bg-tooltip/55 bg-(image:--grain) px-2.5 text-xs text-tooltip-foreground shadow-2xs backdrop-blur-[6px] dark:shadow-none **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm **:data-[slot=kbd]:bg-muted! **:data-[slot=kbd]:text-muted-foreground!",

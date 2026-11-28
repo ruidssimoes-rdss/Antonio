@@ -1,8 +1,8 @@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { StatusDot } from "@/components/ui/status-dot"
 import {
   Timeline,
   TimelineContent,
-  TimelineDot,
   TimelineGroup,
   TimelineItem,
   TimelineMark,
@@ -35,7 +35,7 @@ function TimelineDemo() {
         </TimelineItem>
         <TimelineItem>
           <TimelineMark>
-            <TimelineDot tone="success" />
+            <StatusDot tone="success" />
           </TimelineMark>
           <TimelineContent>
             <TimelineTitle>
@@ -46,7 +46,7 @@ function TimelineDemo() {
         </TimelineItem>
         <TimelineItem>
           <TimelineMark>
-            <TimelineDot tone="warning" />
+            <StatusDot tone="warning" />
           </TimelineMark>
           <TimelineContent>
             <TimelineTitle>
@@ -68,7 +68,7 @@ function TimelineDemo() {
       <TimelineGroup label="Yesterday">
         <TimelineItem>
           <TimelineMark>
-            <TimelineDot tone="destructive" />
+            <StatusDot tone="destructive" />
           </TimelineMark>
           <TimelineContent>
             <TimelineTitle>
@@ -79,7 +79,7 @@ function TimelineDemo() {
         </TimelineItem>
         <TimelineItem>
           <TimelineMark>
-            <TimelineDot tone="info" />
+            <StatusDot tone="info" />
           </TimelineMark>
           <TimelineContent>
             <TimelineTitle>

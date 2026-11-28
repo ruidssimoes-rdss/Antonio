@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowDownIcon, CopyIcon, PlusIcon, TrashIcon } from "@/components/icons"
+import { CopyIcon, DownloadIcon, PlusIcon, TrashIcon } from "@/components/icons"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -50,7 +50,7 @@ function PageHeaderDemo() {
             <PageHeaderActions
               secondary={[
                 { label: "Duplicate", icon: CopyIcon },
-                { label: "Export", icon: ArrowDownIcon },
+                { label: "Export", icon: DownloadIcon },
               ]}
               primary={{ label: "Tag release" }}
             />

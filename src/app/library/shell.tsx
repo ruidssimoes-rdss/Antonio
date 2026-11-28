@@ -3,15 +3,23 @@
 import { usePathname } from "next/navigation"
 import type { ReactNode } from "react"
 
+import { PageTransition, SidebarTransition } from "@/app/page-transition"
 import { isPiecePage } from "@/components/site-header-bar"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { LibrarySidebar, type SidebarLink } from "./sidebar"
 
-// Piece pages and foundation pages get the sidebar, 240px with a hairline at its right, which
+// Piece, foundation and motion pages get the sidebar, 240px with a hairline at its right, which
 // stays put and scrolls on its own, with Scroll Progress ticks. The content
 // is at most 1280px wide, centred in the space right of the sidebar, 40px
 // below the top bar, 24px above the bottom from lg.
-// The overview and the bare previews pass straight through.
+// The overview sits in the same row without the sidebar; the bare previews
+// pass straight through.
+// Page transitions: React animates a ViewTransition only when it is itself
+// the thing added or removed, so the row stays mounted across the section,
+// and the sidebar and the main column each carry their own: between an
+// overview and a page the sidebar fades and the column slides. From page to
+// page the column stays and the page inside it slides (PieceView). The whole
+// row comes and goes with its section.
 function LibraryShell({
   links,
   label,
@@ -22,21 +30,34 @@ function LibraryShell({
   children: ReactNode
 }) {
   const pathname = usePathname()
-  if (!isPiecePage(pathname)) return children
+  if (pathname.endsWith("/preview")) return children
+  const piecePage = isPiecePage(pathname)
 
   return (
-    <div className="flex flex-1">
-      <aside className="sticky top-14 hidden h-[calc(100dvh-56px)] w-60 shrink-0 border-r border-border md:block">
-        <ScrollProgress className="h-full">
-          <div className="px-3 pb-10">
-            <LibrarySidebar links={links} label={label} />
-          </div>
-        </ScrollProgress>
-      </aside>
-      <main className="min-w-0 flex-1 px-6 pt-10 pb-10 md:px-10 lg:pb-6">
-        <div className="mx-auto flex w-full max-w-[1280px] flex-col">{children}</div>
-      </main>
-    </div>
+    <PageTransition>
+      <div className="flex flex-1">
+        {piecePage && (
+          <SidebarTransition>
+            <aside className="sticky top-14 hidden h-[calc(100dvh-56px)] w-60 shrink-0 border-r border-border md:block">
+              <ScrollProgress className="h-full">
+                <div className="px-3 pb-10">
+                  <LibrarySidebar links={links} label={label} />
+                </div>
+              </ScrollProgress>
+            </aside>
+          </SidebarTransition>
+        )}
+        {piecePage ? (
+          <PageTransition>
+            <main className="min-w-0 flex-1 px-6 pt-10 pb-10 md:px-10 lg:pb-6">
+              <div className="mx-auto flex w-full max-w-[1280px] flex-col">{children}</div>
+            </main>
+          </PageTransition>
+        ) : (
+          children
+        )}
+      </div>
+    </PageTransition>
   )
 }
 

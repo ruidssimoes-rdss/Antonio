@@ -5,6 +5,7 @@ import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 import { cn } from "cn"
 
 import { rippleDelay } from "@/components/ui/scroll-progress"
+import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 
 type SliderMark = { value: number; label: string }
 
@@ -93,18 +94,6 @@ function nearestIndex(points: number[], value: number) {
   return best
 }
 
-function usePrefersReducedMotion() {
-  return React.useSyncExternalStore(
-    (onChange) => {
-      const query = window.matchMedia("(prefers-reduced-motion: reduce)")
-      query.addEventListener("change", onChange)
-      return () => query.removeEventListener("change", onChange)
-    },
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    () => false
-  )
-}
-
 // Ruler ticks: minor 4px in the control edge, major 7px in muted text. While
 // sliding, the tick nearest the thumb grows to 14px in the text token and its
 // neighbours to 10px, graded like Scroll Progress.
@@ -142,7 +131,7 @@ function Slider({
   const [active, setActive] = React.useState(0)
   const [held, setHeld] = React.useState(false)
   const [rulerOn, setRulerOn] = React.useState(false)
-  const reduced = usePrefersReducedMotion()
+  const reduced = useReducedMotion()
 
   const percent = (v: number) => ((v - min) / (max - min)) * 100
   const markFor = (v: number) => sortedMarks?.find((mark) => mark.value === v)

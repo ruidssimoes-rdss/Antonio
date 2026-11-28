@@ -5,26 +5,28 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 import { cn } from "cn"
 
+import { StarIcon } from "@/components/icons"
+
 // Five marks on a Base UI radio group: arrow keys move the rating, hovering
 // previews it. Read only shows any value, halves included, as an image with a
-// text label. Marks are dots: filled in the text colour when on, an outline
+// text label. Marks are stars: filled in the text colour when on, an outline
 // in the control edge when off.
 
 const marks = [1, 2, 3, 4, 5]
 
-function Dot({ fill, preview }: { fill: number; preview?: boolean }) {
+function Star({ fill, preview }: { fill: number; preview?: boolean }) {
   return (
-    <span
-      aria-hidden="true"
-      className="relative block size-3 overflow-hidden rounded-full border border-control-edge transition-colors duration-quick motion-reduce:transition-none"
-    >
-      <span
-        style={{ width: `${fill * 100}%` }}
-        className={cn(
-          "absolute inset-y-0 left-0 transition-colors duration-quick motion-reduce:transition-none",
-          preview ? "bg-muted-foreground" : "bg-foreground"
-        )}
-      />
+    <span aria-hidden="true" className="relative block size-4">
+      <StarIcon className="absolute inset-0 size-4 text-control-edge" />
+      <span style={{ width: `${fill * 100}%` }} className="absolute inset-y-0 left-0 overflow-hidden">
+        <StarIcon
+          fill="currentColor"
+          className={cn(
+            "size-4 max-w-none transition-colors duration-quick motion-reduce:transition-none",
+            preview ? "text-muted-foreground" : "text-foreground"
+          )}
+        />
+      </span>
     </span>
   )
 }
@@ -71,7 +73,7 @@ function Rating({
           onPointerEnter={() => setHover(mark)}
           className="flex size-7 items-center justify-center rounded-md outline-none"
         >
-          <Dot fill={mark <= shown ? 1 : 0} preview={hover !== null && mark <= hover && mark > current} />
+          <Star fill={mark <= shown ? 1 : 0} preview={hover !== null && mark <= hover && mark > current} />
         </RadioPrimitive.Root>
       ))}
     </RadioGroupPrimitive>
@@ -89,7 +91,7 @@ function RatingDisplay({ value, className }: { value: number; className?: string
       className={cn("flex w-fit items-center gap-2", className)}
     >
       {marks.map((mark) => (
-        <Dot key={mark} fill={Math.max(0, Math.min(1, rounded - (mark - 1)))} />
+        <Star key={mark} fill={Math.max(0, Math.min(1, rounded - (mark - 1)))} />
       ))}
     </span>
   )

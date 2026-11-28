@@ -3,8 +3,6 @@ import type { ComponentType } from "react"
 import {
   AccordionOpenIcon,
   AlertDialogIcon,
-  AlignLeftIcon,
-  ArrowUpRightIcon,
   BarChartIcon,
   BellIcon,
   BoldIcon,
@@ -15,10 +13,6 @@ import {
   CheckboxCheckedIcon,
   CheckboxGroupIcon,
   CircleAlertIcon,
-  CircleCheckIcon,
-  CircleDotIcon,
-  CircleIcon,
-  ClockIcon,
   CodeSquareIcon,
   ComboboxIcon,
   CommandIcon,
@@ -26,72 +20,85 @@ import {
   ContextMenuIcon,
   CopyIcon,
   CropRatioIcon,
+  DateFieldIcon,
   DatePickerIcon,
+  DiffIcon,
+  DividerOrnamentIcon,
   DrawerIcon,
   DropdownIcon,
-  EyeIcon,
+  ErrorStateIcon,
   FeedLayoutIcon,
-  FileIcon,
-  FileTextIcon,
+  FileUpIcon,
   FilterLinesIcon,
-  GitBranchIcon,
-  GridViewIcon,
+  FloatingToolbarIcon,
+  FormFieldsIcon,
+  GaugeIcon,
+  HeadingIcon,
   HighlighterIcon,
+  HistoryIcon,
   HorizontalRuleIcon,
+  ImageZoomIcon,
   InboxIcon,
-  InfoIcon,
+  ItalicIcon,
+  KeyValueIcon,
+  KpiCardIcon,
   LabelPillIcon,
-  LayersIcon,
   LayoutCardsIcon,
-  LayoutDashboardIcon,
   LayoutHeaderIcon,
   LayoutListIcon,
   LayoutSplitIcon,
   LibraryIcon,
   LinkIcon,
-  ListViewIcon,
+  ListDetailIcon,
+  ListSearchIcon,
   LoaderCircleIcon,
+  MegaphoneIcon,
   MenuSquareIcon,
   MessageIcon,
+  MessageQuestionIcon,
   MessagesIcon,
-  MinusIcon,
   ModalIcon,
-  MonitorIcon,
-  MoreHorizontalIcon,
   MouseScrollIcon,
+  NumberFieldIcon,
   OtpIcon,
   OverlayLayoutIcon,
   PageDotsIcon,
-  PanelLeftIcon,
   PanelTopIcon,
   PaperclipIcon,
-  PencilIcon,
-  PlusIcon,
+  PasswordFieldIcon,
   PopoverIcon,
   QuotaBarIcon,
   RadioGroupIcon,
+  RangeSliderIcon,
   RequiredFieldIcon,
+  SearchCircleIcon,
   SearchFieldIcon,
-  SearchIcon,
   SegmentedControlIcon,
+  SelectAllIcon,
   SelectBoxIcon,
+  SelectedRowIcon,
   SideSheetIcon,
   SidebarLeftIcon,
   SkeletonLoaderIcon,
   SliderHorizontalIcon,
+  SolutionStepsIcon,
+  SortColumnIcon,
+  StarIcon,
   TableIcon,
   TabsIcon,
-  TagIcon,
+  TagInputIcon,
+  TextCursorIcon,
   TextInputIcon,
+  TextTruncateIcon,
   TextareaIcon,
+  TimeFieldIcon,
   ToggleListIcon,
   ToggleOnIcon,
   TooltipIcon,
   TopBannerIcon,
-  TrashIcon,
-  TriangleAlertIcon,
+  TourHotspotIcon,
+  TreeViewIcon,
   TypeIcon,
-  UnderlineIcon,
   UserCircleIcon,
   VerticalTimelineIcon,
   type IconComponent,
@@ -262,7 +269,7 @@ const pieces: Piece[] = [
     slug: "action-bar",
     name: "Action Bar",
     group: "Actions",
-    icon: CheckboxGroupIcon,
+    icon: SelectAllIcon,
     description: "A bar that floats at the bottom of a list while rows are picked, with the count and their actions.",
     Demo: ActionBarDemo,
     code: `import { ActionBar } from "@/components/ui/action-bar"
@@ -417,7 +424,7 @@ import {
     slug: "autocomplete",
     name: "Autocomplete",
     group: "Inputs",
-    icon: ListViewIcon,
+    icon: ListSearchIcon,
     description: "A text field that suggests matches as it is typed in, and keeps whatever is typed.",
     Demo: AutocompleteDemo,
     code: `import { SearchIcon } from "@/components/icons"
@@ -507,7 +514,7 @@ const [query, setQuery] = React.useState("")
     slug: "banner",
     name: "Banner",
     group: "Feedback",
-    icon: InfoIcon,
+    icon: MegaphoneIcon,
     description: "A full width notice across a page, with an optional action and a dismiss button.",
     Demo: BannerDemo,
     code: `import { Banner, BannerAction, BannerText } from "@/components/ui/banner"
@@ -921,8 +928,8 @@ import {
   {
     slug: "confirm-popover",
     name: "Confirm Popover",
-    group: "Actions",
-    icon: TrashIcon,
+    group: "Overlays",
+    icon: MessageQuestionIcon,
     description: "A small ask next to a delete button, with Cancel and a destructive button. Focus starts on Cancel.",
     Demo: ConfirmPopoverDemo,
     code: `import { TrashIcon } from "@/components/icons"
@@ -1022,7 +1029,7 @@ import { Kbd } from "@/components/ui/kbd"
     slug: "data-table",
     name: "Data Table",
     group: "Display",
-    icon: GridViewIcon,
+    icon: SortColumnIcon,
     description: "A Table that sorts, filters, selects rows, hides columns and pages, on TanStack Table.",
     Demo: DataTableDemo,
     code: `import {
@@ -1068,7 +1075,7 @@ const columns = helper.columns([
     slug: "date-picker",
     name: "Date Picker",
     group: "Inputs",
-    icon: DatePickerIcon,
+    icon: DateFieldIcon,
     description: "A field that opens a calendar to pick one date or a range, with optional presets.",
     Demo: DatePickerDemo,
     code: `import { DatePicker, DateRangePicker } from "@/components/ui/date-picker"
@@ -1107,12 +1114,12 @@ const columns = helper.columns([
     slug: "description-list",
     name: "Description List",
     group: "Display",
-    icon: AlignLeftIcon,
+    icon: KeyValueIcon,
     description: "Label and value pairs for one record, stacked or in two columns.",
     Demo: DescriptionListDemo,
     code: `import { Badge } from "@/components/ui/badge"
+import { CopyButton } from "@/components/ui/copy-button"
 import {
-  DescriptionCopy,
   DescriptionDetails,
   DescriptionItem,
   DescriptionList,
@@ -1132,7 +1139,7 @@ import {
     <DescriptionTerm>Token</DescriptionTerm>
     <DescriptionDetails>
       <code>--control-edge</code>
-      <DescriptionCopy value="--control-edge" label="token" />
+      <CopyButton value="--control-edge" label="Copy token" size="icon-xs" />
     </DescriptionDetails>
   </DescriptionItem>
 </DescriptionList>`,
@@ -1182,7 +1189,7 @@ import {
     slug: "diff",
     name: "Diff",
     group: "Display",
-    icon: LayersIcon,
+    icon: DiffIcon,
     description: "What changed between two texts, inline or side by side, and a single value's change.",
     Demo: DiffDemo,
     code: `import { Diff, DiffValue } from "@/components/ui/diff"
@@ -1276,7 +1283,7 @@ import {
     slug: "error-state",
     name: "Error State",
     group: "Feedback",
-    icon: TriangleAlertIcon,
+    icon: ErrorStateIcon,
     description: "Empty's sibling for when content fails to load or does not exist, in a panel or across a page.",
     Demo: ErrorStateDemo,
     code: `import { RefreshCwIcon, TriangleAlertIcon } from "@/components/icons"
@@ -1338,7 +1345,7 @@ import { Input } from "@/components/ui/input"
     slug: "file-upload",
     name: "File Upload",
     group: "Inputs",
-    icon: FileIcon,
+    icon: FileUpIcon,
     description: "A drop zone and file list with size, progress and errors, or a compact button for one file.",
     Demo: FileUploadDemo,
     code: `import { FileDropZone, FileList, FileListItem, FileUploadButton } from "@/components/ui/file-upload"
@@ -1391,7 +1398,7 @@ import { Input } from "@/components/ui/input"
     slug: "form",
     name: "Form",
     group: "Inputs",
-    icon: FileTextIcon,
+    icon: FormFieldsIcon,
     description: "A form in fieldsets with legends, help text, errors shown on submit, and its actions.",
     Demo: FormDemo,
     code: `import { Button } from "@/components/ui/button"
@@ -1401,8 +1408,12 @@ import { Input } from "@/components/ui/input"
 
 <Form
   aria-label="Request access"
+  onChange={(event) => {
+    if (submitted) setErrors(check(Object.fromEntries(new FormData(event.currentTarget))))
+  }}
   onSubmit={(event) => {
     event.preventDefault()
+    setSubmitted(true)
     setErrors(check(Object.fromEntries(new FormData(event.currentTarget))))
   }}
 >
@@ -1428,7 +1439,7 @@ import { Input } from "@/components/ui/input"
 </Form>`,
     use: [
       "Any set of fields sent together. Group related fields in a fieldset with a legend.",
-      "Check on submit, show each error under its field and move focus to the first one.",
+      "Check on submit, show each error under its field and move focus to the first one. After that, recheck each field as it changes.",
       "Put the main action last, with Cancel beside it.",
     ],
   },
@@ -1464,7 +1475,7 @@ import {
     slug: "inline-edit",
     name: "Inline Edit",
     group: "Inputs",
-    icon: PencilIcon,
+    icon: TextCursorIcon,
     description: "Text that turns into a field on click or Enter, saves with Enter and cancels with Escape.",
     Demo: InlineEditDemo,
     code: `import { InlineEdit } from "@/components/ui/inline-edit"
@@ -1656,7 +1667,7 @@ import { Label } from "@/components/ui/label"
     slug: "lightbox",
     name: "Lightbox",
     group: "Display",
-    icon: MonitorIcon,
+    icon: ImageZoomIcon,
     description: "An image or a document page at full size, with a caption and Previous and Next.",
     Demo: LightboxDemo,
     code: `import { Lightbox, LightboxTrigger, type LightboxItem } from "@/components/ui/lightbox"
@@ -1685,7 +1696,7 @@ const items: LightboxItem[] = [
     slug: "link",
     name: "Link",
     group: "Navigation",
-    icon: ArrowUpRightIcon,
+    icon: LinkIcon,
     description: "A styled anchor: inline in text, standalone with an arrow, or external with its own icon.",
     Demo: LinkDemo,
     code: `import { Link } from "@/components/ui/link"
@@ -1938,7 +1949,7 @@ import {
     slug: "meter",
     name: "Meter",
     group: "Feedback",
-    icon: QuotaBarIcon,
+    icon: GaugeIcon,
     description: "How much of a known amount is used, like storage or a quota, with tones at high use.",
     Demo: MeterDemo,
     code: `import { Meter } from "@/components/ui/meter"
@@ -1985,7 +1996,7 @@ import {
     slug: "nav-item",
     name: "Nav item",
     group: "Navigation",
-    icon: LinkIcon,
+    icon: SelectedRowIcon,
     description: "A link in a side list, with an optional icon, count and nested links. Not a shadcn piece.",
     Demo: NavItemDemo,
     code: `import { LibraryIcon, PaletteIcon } from "@/components/icons"
@@ -2057,7 +2068,7 @@ import { NavItem, NavItemChildren, NavItemTrailing } from "@/components/ui/nav-i
     slug: "number-field",
     name: "Number Field",
     group: "Inputs",
-    icon: PlusIcon,
+    icon: NumberFieldIcon,
     description: "A field for numbers with steppers, limits, steps and an optional currency or percent sign.",
     Demo: NumberFieldDemo,
     code: `import { NumberField } from "@/components/ui/number-field"
@@ -2086,7 +2097,7 @@ import { NavItem, NavItemChildren, NavItemTrailing } from "@/components/ui/nav-i
     slug: "page-header",
     name: "Page Header",
     group: "Layout",
-    icon: LayoutHeaderIcon,
+    icon: HeadingIcon,
     description: "The top of a page: an optional Breadcrumb, the title, a subtitle and the page's actions.",
     Demo: PageHeaderDemo,
     code: `import {
@@ -2106,7 +2117,7 @@ import { NavItem, NavItemChildren, NavItemTrailing } from "@/components/ui/nav-i
       <PageHeaderDescription>Owned by Tomás Amaro. Tag due Fri 4 Dec.</PageHeaderDescription>
     </PageHeaderContent>
     <PageHeaderActions
-      secondary={[{ label: "Duplicate", icon: CopyIcon }, { label: "Export", icon: ArrowDownIcon }]}
+      secondary={[{ label: "Duplicate", icon: CopyIcon }, { label: "Export", icon: DownloadIcon }]}
       primary={{ label: "Tag release" }}
     />
   </PageHeaderRow>
@@ -2154,7 +2165,7 @@ import { NavItem, NavItemChildren, NavItemTrailing } from "@/components/ui/nav-i
     slug: "password-input",
     name: "Password Input",
     group: "Inputs",
-    icon: EyeIcon,
+    icon: PasswordFieldIcon,
     description: "A password field with a Show and Hide button and an optional strength hint.",
     Demo: PasswordInputDemo,
     code: `import { FieldError } from "@/components/ui/field"
@@ -2217,7 +2228,7 @@ import {
   <ProgressValue />
 </Progress>`,
     use: [
-      "When you know how much of a task is done, like an upload or a checklist.",
+      "When the amount done is known, like an upload or a checklist.",
       "Give it a label so people know what is filling up.",
       "When the end is unknown, use Spinner. To let people set a value, use Slider.",
     ],
@@ -2301,7 +2312,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     slug: "range-slider",
     name: "Range Slider",
     group: "Inputs",
-    icon: SliderHorizontalIcon,
+    icon: RangeSliderIcon,
     description: "A slider with two thumbs for a low and a high value, with an optional minimum gap.",
     Demo: RangeSliderDemo,
     code: `import { RangeSlider } from "@/components/ui/range-slider"
@@ -2326,7 +2337,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     slug: "rating",
     name: "Rating",
     group: "Inputs",
-    icon: CircleDotIcon,
+    icon: StarIcon,
     description: "Five marks to give a score, or to show one read only, halves included.",
     Demo: RatingDemo,
     code: `import { Rating, RatingDisplay } from "@/components/ui/rating"
@@ -2345,7 +2356,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     name: "Resizable",
     group: "Layout",
     icon: LayoutSplitIcon,
-    description: "Panels side by side or stacked, with a divider you drag to resize them.",
+    description: "Panels side by side or stacked, with a divider that drags to resize them.",
     Demo: ResizableDemo,
     code: `import {
   ResizableHandle,
@@ -2353,8 +2364,10 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
   ResizablePanelGroup,
 } from "@/components/ui/resizable"
 
+// Every handle learns the widths it is let go at. With an id, the group
+// keeps them in this browser; forgetLearnedWidths(id) clears them.
 <div className="h-48 w-md max-w-full">
-  <ResizablePanelGroup orientation="horizontal" className="rounded-lg border">
+  <ResizablePanelGroup id="library" orientation="horizontal" className="rounded-lg border">
     <ResizablePanel defaultSize="30%" minSize={128}>Library</ResizablePanel>
     <ResizableHandle withHandle />
     <ResizablePanel defaultSize="70%" minSize={128}>Button</ResizablePanel>
@@ -2414,7 +2427,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     slug: "search-input",
     name: "Search Input",
     group: "Inputs",
-    icon: SearchIcon,
+    icon: SearchCircleIcon,
     description: "A search field with a clear button, a loading state and a shortcut key cap.",
     Demo: SearchInputDemo,
     code: `import { SearchInput } from "@/components/ui/search-input"
@@ -2509,7 +2522,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     slug: "separator-with-label",
     name: "Separator with label",
     group: "Layout",
-    icon: MinusIcon,
+    icon: DividerOrnamentIcon,
     description: "A Separator with short text on the line, centred or at the start.",
     Demo: SeparatorWithLabelDemo,
     code: `import { Separator } from "@/components/ui/separator"
@@ -2549,7 +2562,7 @@ import {
   <SheetContent side="right">
     <SheetHeader>
       <SheetTitle>Edit token</SheetTitle>
-      <SheetDescription>Changes apply to Day and Night after you save.</SheetDescription>
+      <SheetDescription>Changes apply to Day and Night after saving.</SheetDescription>
     </SheetHeader>
     <SheetFooter>
       <Button type="submit">Save token</Button>
@@ -2712,7 +2725,7 @@ const groups = [
   </div>
 </div>`,
     use: [
-      "When you know the layout of what is loading, like a card, a list or a table.",
+      "When the layout of what is loading is known, like a card, a list or a table.",
       "Match the real shape so nothing jumps when it arrives.",
       "For a short wait on a single action, use Spinner instead.",
     ],
@@ -2751,26 +2764,36 @@ const sizes = [
     name: "Spinner",
     group: "Feedback",
     icon: LoaderCircleIcon,
-    description: "A small spinning icon that shows something is in progress.",
+    description: "A small looping mark that shows something is in progress.",
     Demo: SpinnerDemo,
     code: `import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 
-<Spinner />
-<Button disabled>
+<Spinner variant="ticks" className="size-7" />
+<Spinner variant="ring" className="size-7" />
+<Spinner variant="dots" className="size-7" />
+<Spinner variant="bars" className="size-7" />
+<Spinner variant="pixels" className="size-7" />
+<Spinner variant="arc" className="size-7" />
+
+<Button>
   <Spinner data-icon="inline-start" /> Saving
-</Button>`,
+</Button>
+
+<Spinner className="size-3" />
+<Spinner />
+<Spinner className="size-6" />`,
     use: [
       "Short waits tied to one action, inside a button, badge or field. Disable the button while it spins.",
       "For whole sections that are loading, use Skeleton.",
-      "For progress you can measure, use Progress.",
+      "For measurable progress, use Progress.",
     ],
   },
   {
     slug: "split-view",
     name: "Split View",
     group: "Layout",
-    icon: PanelLeftIcon,
+    icon: ListDetailIcon,
     description: "A list pane and a detail pane side by side, resizable, with an empty detail when nothing is picked.",
     Demo: SplitViewDemo,
     code: `import { SplitView, SplitViewDetail, SplitViewItem, SplitViewList } from "@/components/ui/split-view"
@@ -2799,7 +2822,7 @@ import { Spinner } from "@/components/ui/spinner"
     slug: "stat-card",
     name: "Stat Card",
     group: "Display",
-    icon: LayoutDashboardIcon,
+    icon: KpiCardIcon,
     description: "One number with its label, its change and an optional sparkline.",
     Demo: StatCardDemo,
     code: `import { StatCard } from "@/components/ui/stat-card"
@@ -2827,7 +2850,7 @@ import { Spinner } from "@/components/ui/spinner"
     slug: "status-dot",
     name: "Status Dot",
     group: "Feedback",
-    icon: CircleIcon,
+    icon: TourHotspotIcon,
     description: "A small dot in a status tone, alone or with a label. It never pulses.",
     Demo: StatusDotDemo,
     code: `import { StatusDot } from "@/components/ui/status-dot"
@@ -2849,7 +2872,7 @@ import { Spinner } from "@/components/ui/spinner"
     slug: "stepper",
     name: "Stepper",
     group: "Navigation",
-    icon: CircleCheckIcon,
+    icon: SolutionStepsIcon,
     description: "The steps of a flow, done, current, upcoming or in error, across or down.",
     Demo: StepperDemo,
     code: `import { Stepper, StepperItem } from "@/components/ui/stepper"
@@ -2963,7 +2986,7 @@ import { Label } from "@/components/ui/label"
     slug: "tags-input",
     name: "Tags Input",
     group: "Inputs",
-    icon: TagIcon,
+    icon: TagInputIcon,
     description: "A field that turns typed words into removable chips, with an optional limit and suggestions.",
     Demo: TagsInputDemo,
     code: `import { TagsInput } from "@/components/ui/tags-input"
@@ -3010,7 +3033,7 @@ import { Textarea } from "@/components/ui/textarea"
     slug: "time-picker",
     name: "Time Picker",
     group: "Inputs",
-    icon: ClockIcon,
+    icon: TimeFieldIcon,
     description: "A time field with hour and minute segments, 24 or 12 hour, stepped by arrow keys.",
     Demo: TimePickerDemo,
     code: `import { DateTimePicker, TimePicker } from "@/components/ui/time-picker"
@@ -3036,14 +3059,14 @@ import { Textarea } from "@/components/ui/textarea"
     slug: "timeline",
     name: "Timeline",
     group: "Display",
-    icon: VerticalTimelineIcon,
+    icon: HistoryIcon,
     description: "An activity feed grouped by day: who did what, status changes and when.",
     Demo: TimelineDemo,
     code: `import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { StatusDot } from "@/components/ui/status-dot"
 import {
   Timeline,
   TimelineContent,
-  TimelineDot,
   TimelineGroup,
   TimelineItem,
   TimelineMark,
@@ -3063,7 +3086,7 @@ import {
       </TimelineContent>
     </TimelineItem>
     <TimelineItem>
-      <TimelineMark><TimelineDot tone="success" /></TimelineMark>
+      <TimelineMark><StatusDot tone="success" /></TimelineMark>
       <TimelineContent>
         <TimelineTitle><strong>Card</strong> moved from In review to Built</TimelineTitle>
         <TimelineTime dateTime="2026-11-27T15:05">15:05</TimelineTime>
@@ -3073,7 +3096,7 @@ import {
 </Timeline>`,
     use: [
       "The history of a record or a project: edits, comments and status changes, newest first.",
-      "A person's change gets their Avatar; a status change gets a dot in the new status's tone.",
+      "A person's change gets their Avatar; a status change gets a Status Dot in the new status's tone.",
       "For the steps of one running process, use Trace.",
     ],
   },
@@ -3092,7 +3115,7 @@ import { Toaster, toast } from "@/components/ui/toast"
 </Button>
 <Toaster />`,
     use: [
-      "Confirming something just happened, like a save or a delete. Offer Undo when you can.",
+      "Confirming something just happened, like a save or a delete. Offer Undo where possible.",
       "Keep it to one line.",
       "If people must read or answer it, use Dialog or Alert instead. Mount one Toaster per app.",
     ],
@@ -3123,7 +3146,7 @@ import { Toggle } from "@/components/ui/toggle"
     slug: "toggle-group",
     name: "Toggle Group",
     group: "Actions",
-    icon: SegmentedControlIcon,
+    icon: ItalicIcon,
     description: "A row of on and off buttons where several can be on, like formatting or filters.",
     Demo: ToggleGroupDemo,
     code: `import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -3143,7 +3166,7 @@ import { Toggle } from "@/components/ui/toggle"
     slug: "toolbar",
     name: "Toolbar",
     group: "Actions",
-    icon: UnderlineIcon,
+    icon: FloatingToolbarIcon,
     description: "A row of buttons, toggles and menus with one Tab stop and arrow keys between them.",
     Demo: ToolbarDemo,
     code: `import { BoldIcon, ItalicIcon, LinkIcon } from "@/components/icons"
@@ -3248,7 +3271,7 @@ import {
     slug: "tree-view",
     name: "Tree View",
     group: "Display",
-    icon: GitBranchIcon,
+    icon: TreeViewIcon,
     description: "Nested folders and files that open and close, with keyboard moves between rows.",
     Demo: TreeViewDemo,
     code: `import { FileCodeIcon } from "@/components/icons"
@@ -3282,7 +3305,7 @@ const files: TreeNode[] = [
     slug: "truncate",
     name: "Truncate",
     group: "Display",
-    icon: MoreHorizontalIcon,
+    icon: TextTruncateIcon,
     description: "Long text cut to a few lines with Show more, or to one line with the rest in a Tooltip.",
     Demo: TruncateDemo,
     code: `import { Truncate, TruncateLine } from "@/components/ui/truncate"

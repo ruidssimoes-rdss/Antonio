@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
+
 // One moving highlight for a control: a single element under the items that
 // travels to the one marked by `attribute` (data-highlighted in menus,
 // data-pressed in a toggle group). It glides only on a change the user makes.
@@ -18,8 +20,6 @@ type GlideOptions = {
   duration: string
   fade?: boolean
 }
-
-const reducedQuery = "(prefers-reduced-motion: reduce)"
 
 // A motion variable from globals.css in ms, for the Web Animations API. The
 // build may write 300ms as .3s, so both units are read.
@@ -53,7 +53,6 @@ function useGlideHighlight<C extends HTMLElement>({ attribute, duration, fade = 
   React.useLayoutEffect(() => {
     const mark = box?.querySelector<HTMLElement>(":scope > [data-glide-highlight]")
     if (!box || !mark) return
-    const reduce = window.matchMedia(reducedQuery)
     let shown = false
     let away = false
 
@@ -61,7 +60,7 @@ function useGlideHighlight<C extends HTMLElement>({ attribute, duration, fade = 
       away ? null : box.querySelector<HTMLElement>(`[${attribute}]:not([data-glide-highlight])`)
 
     const transition = (glide: boolean) => {
-      if (reduce.matches) return "none"
+      if (prefersReducedMotion(box)) return "none"
       const opacity = fade ? `opacity var(--duration-overlay) var(--ease-even)` : ""
       const move = glide
         ? `translate ${duration} var(--ease-drum), width ${duration} var(--ease-drum), height ${duration} var(--ease-drum), border-radius ${duration} var(--ease-drum)`

@@ -1,10 +1,15 @@
-import type { ReactNode } from "react"
+"use client"
 
+import { useState, type ReactNode } from "react"
+
+import { Button } from "@/components/ui/button"
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
+  forgetLearnedWidths,
 } from "@/components/ui/resizable"
+import { SplitView, SplitViewDetail, SplitViewItem, SplitViewList } from "@/components/ui/split-view"
 
 import { Row } from "./row"
 
@@ -25,9 +30,56 @@ function Frame({ children }: { children: ReactNode }) {
 const minWide = 128
 const minTall = 64
 
+const threads = [
+  "Spaces weekly sync",
+  "Onboarding review",
+  "Customer call",
+  "Q1 planning",
+  "Release notes",
+  "1:1 with Tomás Amaro",
+]
+
+// Learns: a list and detail on Split View, whose group has an id, so the
+// learned width is kept in this browser.
+function Learns() {
+  const [picked, setPicked] = useState(threads[0])
+  const [width, setWidth] = useState<number | null>(null)
+  return (
+    <div className="flex w-2xl max-w-full flex-col gap-2.5">
+      <div className="h-64">
+        <SplitView id="library-resizable-learns">
+          <SplitViewList label="Threads" onResize={(size) => setWidth(Math.round(size.inPixels))}>
+            {threads.map((thread) => (
+              <SplitViewItem key={thread} selected={thread === picked} onClick={() => setPicked(thread)}>
+                <span className="w-full truncate">{thread}</span>
+              </SplitViewItem>
+            ))}
+          </SplitViewList>
+          <SplitViewDetail>
+            <h3 className="text-base font-medium">{picked}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">Threads ship on Monday.</p>
+          </SplitViewDetail>
+        </SplitView>
+      </div>
+      <div className="flex items-center gap-3">
+        <p className="flex-1 text-xs text-muted-foreground">
+          Let go near the same width three times. The edge then holds there; a short pause lets go.
+        </p>
+        <span className="text-xs text-muted-foreground tabular-nums">{width === null ? "" : `${width}px`}</span>
+        <Button variant="ghost" size="sm" onClick={() => forgetLearnedWidths("library-resizable-learns")}>
+          Forget learned width
+        </Button>
+      </div>
+    </div>
+  )
+}
+
 function ResizableDemo() {
   return (
     <>
+      <Row label="Learns">
+        <Learns />
+      </Row>
       <Row label="Horizontal">
         <Frame>
           <ResizablePanelGroup orientation="horizontal" className="rounded-lg border">

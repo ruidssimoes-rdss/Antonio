@@ -3,6 +3,10 @@ import { Inter, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { SiteHeader } from "@/components/site-header";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { pieces } from "@/app/library/pieces";
+import { foundations } from "@/app/foundations/foundations";
+import { behaviours } from "@/app/motion/motion";
+import { PageNavMark, SiteTransition } from "@/app/page-transition";
 import "./globals.css";
 
 const inter = Inter({
@@ -18,6 +22,13 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: { default: "António", template: "%s · António" },
   description: "Stock shadcn/ui in Rui's look.",
+};
+
+// Each section's sidebar order, Overview first, for the page transitions.
+const sectionOrders = {
+  "/library": ["/library", ...pieces.map(({ slug }) => `/library/${slug}`)],
+  "/foundations": ["/foundations", ...foundations.map(({ slug }) => `/foundations/${slug}`)],
+  "/motion": ["/motion", ...behaviours.map(({ slug }) => `/motion/${slug}`)],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -36,8 +47,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           disableTransitionOnChange
         >
           <TooltipProvider>
+            <PageNavMark orders={sectionOrders} />
             <SiteHeader />
-            {children}
+            <SiteTransition>{children}</SiteTransition>
           </TooltipProvider>
         </ThemeProvider>
       </body>

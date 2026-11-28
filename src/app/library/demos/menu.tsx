@@ -88,6 +88,7 @@ function MenuDemo() {
         </DropdownMenuContent>
       </DropdownMenu>
     </Row>
+    <p className="text-xs text-muted-foreground">Opens out of its button and pours back in.</p>
     </>
   )
 }
