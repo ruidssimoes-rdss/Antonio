@@ -2357,8 +2357,10 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
   ResizablePanelGroup,
 } from "@/components/ui/resizable"
 
+// Every handle learns the widths it is let go at. With an id, the group
+// keeps them in this browser; forgetLearnedWidths(id) clears them.
 <div className="h-48 w-md max-w-full">
-  <ResizablePanelGroup orientation="horizontal" className="rounded-lg border">
+  <ResizablePanelGroup id="library" orientation="horizontal" className="rounded-lg border">
     <ResizablePanel defaultSize="30%" minSize={128}>Library</ResizablePanel>
     <ResizableHandle withHandle />
     <ResizablePanel defaultSize="70%" minSize={128}>Button</ResizablePanel>
@@ -2755,15 +2757,25 @@ const sizes = [
     name: "Spinner",
     group: "Feedback",
     icon: LoaderCircleIcon,
-    description: "A small spinning icon that shows something is in progress.",
+    description: "A small looping mark that shows something is in progress.",
     Demo: SpinnerDemo,
     code: `import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 
-<Spinner />
-<Button disabled>
+<Spinner variant="ticks" className="size-7" />
+<Spinner variant="ring" className="size-7" />
+<Spinner variant="dots" className="size-7" />
+<Spinner variant="bars" className="size-7" />
+<Spinner variant="pixels" className="size-7" />
+<Spinner variant="arc" className="size-7" />
+
+<Button>
   <Spinner data-icon="inline-start" /> Saving
-</Button>`,
+</Button>
+
+<Spinner className="size-3" />
+<Spinner />
+<Spinner className="size-6" />`,
     use: [
       "Short waits tied to one action, inside a button, badge or field. Disable the button while it spins.",
       "For whole sections that are loading, use Skeleton.",
