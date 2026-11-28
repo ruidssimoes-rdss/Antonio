@@ -2635,17 +2635,20 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     name: "Search Input",
     group: "Inputs",
     added: "2026-11-27",
+    updated: "2026-11-28",
     icon: SearchCircleIcon,
-    description: "A search field with a clear button, a loading state and a shortcut key cap.",
+    description: "A search field with a clear button, a loading state, a shortcut key cap, and a form that opens from an icon.",
     Demo: SearchInputDemo,
     code: `import { SearchInput } from "@/components/ui/search-input"
 
 <SearchInput aria-label="Search bookings" placeholder="Search bookings" shortcut="⌘K" />
 <SearchInput aria-label="Search instructors" defaultValue="Miguel Costa" />
-<SearchInput aria-label="Search releases" value={query} onValueChange={setQuery} loading={loading} />`,
+<SearchInput aria-label="Search releases" value={query} onValueChange={setQuery} loading={loading} />
+<SearchInput expandable aria-label="Search lessons" placeholder="Search lessons" />`,
     use: [
       "Searching or filtering a page or list. Escape and the clear button empty it.",
       "Show the spinner while results load, in place of the clear button.",
+      "expandable rests as a 28px icon in a crowded toolbar and opens to its full width on click or focus. Escape or leaving it empty closes it.",
       "To search the whole site from anywhere, use Command.",
     ],
   },
@@ -3365,7 +3368,7 @@ import { Toaster, toast } from "@/components/ui/toast"
 <Toaster />`,
     use: [
       "Confirming something just happened, like a save or a delete. Offer Undo where possible.",
-      "Keep it to one line.",
+      "Keep it to one line. Several stack as a deck; hovering or focusing the deck fans them out to read.",
       "If people must read or answer it, use Dialog or Alert instead. Mount one Toaster per app.",
     ],
   },

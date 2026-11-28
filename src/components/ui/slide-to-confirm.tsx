@@ -169,7 +169,7 @@ function SlideToConfirm({
       data-done={done ? "" : undefined}
       aria-disabled={disabled || undefined}
       className={cn(
-        "relative h-7 w-72 overflow-hidden rounded-md bg-secondary select-none aria-disabled:opacity-50",
+        "relative h-7 w-72 overflow-hidden rounded-md bg-muted select-none aria-disabled:opacity-50",
         className
       )}
       {...props}
