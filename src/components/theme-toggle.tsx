@@ -8,7 +8,7 @@ import { useTheme } from "next-themes"
 
 import { Button } from "@/components/ui/button"
 import { MoonIcon, SunIcon } from "@/components/icons"
-import { motionMs } from "@/components/ui/use-glide-highlight"
+import { motionMs } from "@/components/ui/use-fluid-hover"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 // The classes the ThemeProvider puts on <html> for each theme.

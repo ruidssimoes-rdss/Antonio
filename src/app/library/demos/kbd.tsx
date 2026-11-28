@@ -39,12 +39,12 @@ function KbdDemo() {
         </KbdGroup>
         <Kbd>
           <ArrowLeftIcon />
-          Previous piece
+          Previous booking
         </Kbd>
       </Row>
       <Row label="In an input group">
         <InputGroup className="w-80">
-          <InputGroupInput aria-label="Search the Library" placeholder="Search the Library" />
+          <InputGroupInput aria-label="Search bookings" placeholder="Search bookings" />
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
@@ -55,12 +55,12 @@ function KbdDemo() {
       </Row>
       <Row label="In a tooltip">
         <Tooltip>
-          <TooltipTrigger render={<Button variant="outline" size="icon-sm" aria-label="Save token" />}>
+          <TooltipTrigger render={<Button variant="outline" size="icon-sm" aria-label="Save booking" />}>
             <SaveIcon />
           </TooltipTrigger>
           <TooltipContent>
             <div className="flex items-center gap-2">
-              Save token <Kbd>⌘S</Kbd>
+              Save booking <Kbd>⌘S</Kbd>
             </div>
           </TooltipContent>
         </Tooltip>

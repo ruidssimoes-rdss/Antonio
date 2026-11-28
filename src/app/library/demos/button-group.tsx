@@ -30,9 +30,9 @@ function ButtonGroupDemo() {
     <>
     <Row label="Default">
       <ButtonGroup>
-        <Button variant="outline">Day</Button>
-        <Button variant="outline">Night</Button>
-        <Button variant="outline">Both</Button>
+        <Button variant="outline">Beginner</Button>
+        <Button variant="outline">Improver</Button>
+        <Button variant="outline">Private</Button>
       </ButtonGroup>
     </Row>
     <Row label="Icons">
@@ -81,7 +81,7 @@ function ButtonGroupDemo() {
             <ChevronDownIcon />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem>Publish as Release 1.0</DropdownMenuItem>
+            <DropdownMenuItem>Publish as Maré 2.4</DropdownMenuItem>
             <DropdownMenuItem>Save as draft</DropdownMenuItem>
             <DropdownMenuItem variant="destructive">Discard changes</DropdownMenuItem>
           </DropdownMenuContent>
@@ -90,18 +90,18 @@ function ButtonGroupDemo() {
     </Row>
     <Row label="With a separator">
       <ButtonGroup>
-        <Button variant="secondary">Copy code</Button>
+        <Button variant="secondary">Export bookings</Button>
         <ButtonGroupSeparator />
-        <Button variant="secondary" size="icon" aria-label="More code options">
+        <Button variant="secondary" size="icon" aria-label="More export options">
           <ChevronDownIcon />
         </Button>
       </ButtonGroup>
     </Row>
     <Row label="With text and an input">
       <ButtonGroup>
-        <ButtonGroupText>#</ButtonGroupText>
-        <Input aria-label="Hex value" defaultValue="E1E1E1" />
-        <Button variant="outline">Apply</Button>
+        <ButtonGroupText>€</ButtonGroupText>
+        <Input aria-label="Refund amount" defaultValue="45.00" />
+        <Button variant="outline">Refund</Button>
       </ButtonGroup>
     </Row>
     <Row label="Vertical">
@@ -117,10 +117,10 @@ function ButtonGroupDemo() {
     <Row label="Disabled">
       <ButtonGroup>
         <Button variant="outline" disabled>
-          Day
+          Web
         </Button>
         <Button variant="outline" disabled>
-          Night
+          iOS
         </Button>
       </ButtonGroup>
     </Row>

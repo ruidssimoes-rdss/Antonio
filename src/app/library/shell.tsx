@@ -49,7 +49,7 @@ function LibraryShell({
         )}
         {piecePage ? (
           <PageTransition>
-            <main className="min-w-0 flex-1 px-6 pt-10 pb-10 md:px-10 lg:pb-6">
+            <main className="min-w-0 flex-1 px-6 pt-10 pb-10 md:px-10 xl:pb-6">
               <div className="mx-auto flex w-full max-w-[1280px] flex-col">{children}</div>
             </main>
           </PageTransition>

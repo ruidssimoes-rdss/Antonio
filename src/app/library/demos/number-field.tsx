@@ -9,15 +9,15 @@ function NumberFieldDemo() {
   return (
     <>
       <Row label="Steppers, 1 to 20">
-        <NumberField aria-label="Seats" defaultValue={5} min={1} max={20} />
-        <NumberField aria-label="Seats at the limit" defaultValue={20} min={1} max={20} />
+        <NumberField aria-label="Students" defaultValue={5} min={1} max={20} />
+        <NumberField aria-label="Students at the limit" defaultValue={20} min={1} max={20} />
       </Row>
       <Row label="Step of 5">
         <NumberField aria-label="Page size" defaultValue={25} min={5} max={100} step={5} />
       </Row>
       <Row label="Currency, locale decimals">
         <NumberField
-          aria-label="Budget in euros"
+          aria-label="Payout in euros"
           prefix="€"
           locale="pt-PT"
           format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
@@ -27,7 +27,7 @@ function NumberFieldDemo() {
           className="w-48"
         />
         <NumberField
-          aria-label="Budget in pounds"
+          aria-label="Payout in pounds"
           prefix="£"
           locale="en-GB"
           format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
@@ -44,12 +44,12 @@ function NumberFieldDemo() {
         <NumberField aria-label="Build number" steppers={false} defaultValue={1042} />
       </Row>
       <Row label="Disabled">
-        <NumberField aria-label="Seats, disabled" defaultValue={5} disabled />
+        <NumberField aria-label="Students, disabled" defaultValue={5} disabled />
       </Row>
       <Row label="Invalid">
         <div className="flex flex-col gap-2">
-          <NumberField aria-label="Seats, invalid" defaultValue={0} min={0} invalid />
-          <FieldError>At least 1 seat.</FieldError>
+          <NumberField aria-label="Students, invalid" defaultValue={0} min={0} invalid />
+          <FieldError>At least 1 student.</FieldError>
         </div>
       </Row>
     </>

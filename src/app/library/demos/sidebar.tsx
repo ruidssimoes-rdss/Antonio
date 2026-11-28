@@ -1,14 +1,14 @@
 import {
   BookOpenIcon,
   BoxIcon,
+  CalendarIcon,
   ChevronDownIcon,
   ClockIcon,
   FileTextIcon,
   HomeIcon,
   LayersIcon,
-  LibraryIcon,
   MenuSquareIcon,
-  PaletteIcon,
+  SchoolIcon,
   TagIcon,
 } from "@/components/icons"
 
@@ -40,8 +40,8 @@ import { Row } from "./row"
 
 const navItems = [
   { title: "Overview", icon: HomeIcon, isActive: true },
-  { title: "Foundations", icon: PaletteIcon },
-  { title: "Library", icon: LibraryIcon },
+  { title: "Bookings", icon: CalendarIcon },
+  { title: "Schools", icon: SchoolIcon },
   { title: "Releases", icon: TagIcon, count: "1" },
 ]
 
@@ -51,24 +51,24 @@ const foldGroups = [
     title: "Projects",
     open: true,
     items: [
-      { title: "Release 1.0", icon: TagIcon },
-      { title: "Docs site", icon: BookOpenIcon },
+      { title: "Maré 2.4", icon: TagIcon },
+      { title: "Help centre", icon: BookOpenIcon },
     ],
   },
   {
-    title: "Library",
+    title: "Lessons",
     open: true,
     items: [
-      { title: "Forms", icon: FileTextIcon },
-      { title: "Menus", icon: MenuSquareIcon },
+      { title: "Lesson plans", icon: FileTextIcon },
+      { title: "Timetable", icon: MenuSquareIcon },
     ],
   },
   {
     title: "Recents",
     open: false,
     items: [
-      { title: "Slider", icon: ClockIcon },
-      { title: "Tabs", icon: LayersIcon },
+      { title: "Booking MR-4820", icon: ClockIcon },
+      { title: "Weather holds", icon: LayersIcon },
     ],
   },
 ]
@@ -87,9 +87,9 @@ function SidebarDemo() {
                   <SidebarMenuButton size="lg">
                     <BoxIcon />
                     <div className="flex flex-col">
-                      <span className="font-medium">António</span>
+                      <span className="font-medium">Maré</span>
                       <span className="text-xs text-muted-foreground">
-                        Release 1.0
+                        Maré 2.4 in review
                       </span>
                     </div>
                   </SidebarMenuButton>
@@ -98,7 +98,7 @@ function SidebarDemo() {
             </SidebarHeader>
             <SidebarContent>
               <SidebarGroup>
-                <SidebarGroupLabel>Design kit</SidebarGroupLabel>
+                <SidebarGroupLabel>Workspace</SidebarGroupLabel>
                 <SidebarGroupContent>
                   <SidebarMenu>
                     {navItems.map((item) => (
@@ -143,12 +143,12 @@ function SidebarDemo() {
                 <SidebarMenuItem>
                   <SidebarMenuButton size="lg">
                     <Avatar size="sm">
-                      <AvatarFallback>TA</AvatarFallback>
+                      <AvatarFallback>AF</AvatarFallback>
                     </Avatar>
                     <div className="flex flex-col">
-                      <span className="font-medium">Tomás Amaro</span>
+                      <span className="font-medium">António Ferreira</span>
                       <span className="text-xs text-muted-foreground">
-                        Day mode
+                        Head of Product
                       </span>
                     </div>
                   </SidebarMenuButton>
@@ -163,7 +163,7 @@ function SidebarDemo() {
               <span className="text-sm font-medium">Overview</span>
             </header>
             <div className="flex flex-1 flex-col gap-2 p-4 text-sm text-muted-foreground">
-              <p>63 pieces in the Library. Release 1.0 tag due Fri 4 Dec.</p>
+              <p>128 bookings this week. Maré 2.4 tag due Fri 4 Dec.</p>
             </div>
           </SidebarInset>
         </SidebarProvider>

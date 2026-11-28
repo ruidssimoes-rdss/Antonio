@@ -14,17 +14,17 @@ import {
 
 import { Row } from "./row"
 
-const pieces = [
-  { name: "Button", note: "5 variants, 3 sizes" },
-  { name: "Card", note: "Default and small" },
-  { name: "Dialog", note: "Form and confirmation" },
-  { name: "Select", note: "Single choice from a list" },
-  { name: "Table", note: "Rows of tokens" },
+const schools = [
+  { name: "Ericeira", note: "12 instructors, all levels" },
+  { name: "Baleal", note: "Beginner and Improver" },
+  { name: "Costa da Caparica", note: "Boards and wetsuits included" },
+  { name: "Carcavelos", note: "Lessons from 08:00" },
+  { name: "Sagres", note: "Private lessons only" },
 ]
 
-// Each card sits in 4px of inner padding, as in stock shadcn, so its border
-// and corners stay inside the carousel's clip.
-function PieceCard({ name, note }: { name: string; note: string }) {
+// Each card sits in 4px of inner padding, so its border and corners stay
+// inside the carousel's clip.
+function SchoolCard({ name, note }: { name: string; note: string }) {
   return (
     <div className="p-1">
       <Card>
@@ -45,9 +45,9 @@ function CarouselDemo() {
         <div className="px-12">
           <Carousel className="w-xs max-w-full">
             <CarouselContent>
-              {pieces.map((piece) => (
-                <CarouselItem key={piece.name}>
-                  <PieceCard {...piece} />
+              {schools.map((school) => (
+                <CarouselItem key={school.name}>
+                  <SchoolCard {...school} />
                 </CarouselItem>
               ))}
             </CarouselContent>
@@ -60,9 +60,9 @@ function CarouselDemo() {
         <div className="px-12">
           <Carousel className="w-lg max-w-full" opts={{ align: "start" }}>
             <CarouselContent>
-              {pieces.map((piece) => (
-                <CarouselItem key={piece.name} className="basis-1/2">
-                  <PieceCard {...piece} />
+              {schools.map((school) => (
+                <CarouselItem key={school.name} className="basis-1/2">
+                  <SchoolCard {...school} />
                 </CarouselItem>
               ))}
             </CarouselContent>
@@ -75,9 +75,9 @@ function CarouselDemo() {
         <div className="px-12 py-12">
           <Carousel orientation="vertical" className="w-xs max-w-full" opts={{ align: "start" }}>
             <CarouselContent className="h-[216px]">
-              {pieces.map((piece) => (
-                <CarouselItem key={piece.name} className="basis-1/2">
-                  <PieceCard {...piece} />
+              {schools.map((school) => (
+                <CarouselItem key={school.name} className="basis-1/2">
+                  <SchoolCard {...school} />
                 </CarouselItem>
               ))}
             </CarouselContent>

@@ -36,7 +36,7 @@ function InputOtpDemo() {
       </Row>
       <Row label="Digits only, four slots">
         <Field className="w-fit">
-          <FieldLabel htmlFor="otp-pin">Library PIN</FieldLabel>
+          <FieldLabel htmlFor="otp-pin">Check-in PIN</FieldLabel>
           <InputOTP id="otp-pin" maxLength={4} pattern={REGEXP_ONLY_DIGITS}>
             <InputOTPGroup>
               <InputOTPSlot index={0} />

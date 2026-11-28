@@ -58,32 +58,32 @@ function InputDemo() {
   return (
     <>
       <Row label="Default">
-        <Input aria-label="Token name" placeholder="neutral/control-hover" className="w-80" />
-        <Input aria-label="Token value" defaultValue="#E1E1E1" className="w-80" />
+        <Input aria-label="Token name" placeholder="sea/button-hover" className="w-80" />
+        <Input aria-label="Token value" defaultValue="#1F6F8B" className="w-80" />
       </Row>
       <Row label="With a label">
         <Field className="w-80">
-          <FieldLabel htmlFor="input-piece">Piece</FieldLabel>
-          <Input id="input-piece" placeholder="Button" />
-          <FieldDescription>The name shown in the Library.</FieldDescription>
+          <FieldLabel htmlFor="input-piece">School</FieldLabel>
+          <Input id="input-piece" placeholder="Baleal Surf School" />
+          <FieldDescription>The name shown in the app.</FieldDescription>
         </Field>
       </Row>
       <Row label="Types">
-        <Input aria-label="Search the Library" type="search" placeholder="Search the Library" className="w-80" />
+        <Input aria-label="Search lessons" type="search" placeholder="Search lessons" className="w-80" />
         <DateField />
         <FilePicker />
       </Row>
       <Row label="With a button">
         <div className="flex w-80 gap-2">
-          <Input aria-label="Release tag" placeholder="Release 1.0" />
+          <Input aria-label="Release tag" placeholder="Maré 2.4" />
           <Button>Tag</Button>
         </div>
       </Row>
       <Row label="Disabled">
-        <Input aria-label="Token name, disabled" defaultValue="neutral/control-hover" className="w-80" disabled />
+        <Input aria-label="Token name, disabled" defaultValue="sea/button-hover" className="w-80" disabled />
       </Row>
       <Row label="Invalid">
-        <Input aria-label="Token value, invalid" defaultValue="#E1E1E" aria-invalid="true" className="w-80" />
+        <Input aria-label="Token value, invalid" defaultValue="#1F6F8" aria-invalid="true" className="w-80" />
       </Row>
     </>
   )

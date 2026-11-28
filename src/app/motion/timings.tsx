@@ -1,9 +1,14 @@
+import NextLink from "next/link"
+
+import { Link } from "@/components/ui/link"
+
 // Moved here from the Motion foundation (src/app/foundations/specimens.tsx).
 
 // Each row as built in Motion 01: the variable from globals.css, or the literal
 // value listed in REPORT-motion-01.md. The Slider spring has no duration; about
-// 250 is how long the firm spring takes to settle (slider.tsx).
-const timings = [
+// 250 is how long the firm spring takes to settle (slider.tsx). Rows with an
+// href link to their own Motion page. Bars stop at 700.
+const timings: { name: string; ms: number; label: string; use: string; href?: string }[] = [
   { name: "Code panel", ms: 300, label: "300", use: "The Preview widens over the code panel. --duration-move, ease-in-out." },
   { name: "Screen size", ms: 300, label: "300", use: "The frame resizes to phone, tablet or full. --duration-move, --ease-even. The device toggle's highlight glides with it." },
   { name: "Day and Night", ms: 400, label: "400", use: "A circle reveal from the toggle. --duration-theme, ease-in-out." },
@@ -15,17 +20,27 @@ const timings = [
   { name: "Slider spring", ms: 250, label: "about 250", use: "Thumb grows, tag sways, track stretches. Springs, no set duration." },
   { name: "Sidebar give back", ms: 300, label: "300", use: "The page takes the sidebar's space back. --duration-move, ease-in-out." },
   { name: "Sidebar folding groups", ms: 200, label: "200", use: "Groups fold and fade, the chevron turns. 200ms on --ease-even." },
+  { name: "Genie", href: "/motion/genie", ms: 450, label: "about 450", use: "Menus, popovers, selects and comboboxes pour out of their trigger on two springs, settled by about 450. Springs, no set duration." },
+  { name: "Page transitions", href: "/motion/page-transitions", ms: 400, label: "100, 300", use: "The old page leaves in --duration-overlay on --ease-even, the new one slides in after it over --duration-move on --ease-drum. Between sections a fade, --duration-quick." },
+  { name: "Resizable", href: "/motion/resizable-snap", ms: 300, label: "300", use: "Holding still for 300ms lets go of the learned width. A let go within 2s of the last one replaces it. Nothing animates." },
+  { name: "Spinners", href: "/motion/spinners", ms: 1400, label: "700 to 1400", use: "Each look runs its own cycle: Ring 700; Dots, Ticks and Bars 1000; Pixels 1200; Arc 1400. Reduced motion slows every look to 3s." },
 ]
 
 function TimingTable() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col">
-        {timings.map(({ name, ms, label, use }) => (
+        {timings.map(({ name, ms, label, use, href }) => (
           <div key={name} className="grid grid-cols-[140px_160px_1fr] items-center gap-4 border-b border-border py-3 last:border-b-0">
-            <span className="text-sm font-medium">{name}</span>
+            {href ? (
+              <Link render={<NextLink href={href} />} className="w-fit text-sm font-medium">
+                {name}
+              </Link>
+            ) : (
+              <span className="text-sm font-medium">{name}</span>
+            )}
             <span className="flex items-center gap-2">
-              <span className="h-1.5 rounded-full bg-primary" style={{ width: `${(ms / 700) * 80}px` }} />
+              <span className="h-1.5 rounded-full bg-primary" style={{ width: `${(Math.min(ms, 700) / 700) * 80}px` }} />
               <span className="text-xs whitespace-nowrap text-muted-foreground tabular-nums">{label}</span>
             </span>
             <span className="text-sm text-muted-foreground">

@@ -21,19 +21,19 @@ function EmptyDemo() {
           <EmptyMedia variant="icon">
             <PaletteIcon />
           </EmptyMedia>
-          <EmptyTitle>No tokens yet</EmptyTitle>
+          <EmptyTitle>No lessons yet</EmptyTitle>
           <EmptyDescription>
-            Add a token to start Foundations. Day and Night values sit side by
-            side.
+            Add a lesson to open bookings at this school. Beginner and Improver
+            slots sit side by side.
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
           <div className="flex gap-2">
             <Button>
               <PlusIcon data-icon="inline-start" />
-              Add token
+              Add lesson
             </Button>
-            <Button variant="outline">Import tokens</Button>
+            <Button variant="outline">Import lessons</Button>
           </div>
           <Button
             variant="link"
@@ -49,9 +49,9 @@ function EmptyDemo() {
     <Row label="With border">
       <Empty className="max-w-xl border">
         <EmptyHeader>
-          <EmptyTitle>No pieces match &ldquo;Calendar&rdquo;</EmptyTitle>
+          <EmptyTitle>No schools match &ldquo;Sagres&rdquo;</EmptyTitle>
           <EmptyDescription>
-            Check the spelling, or browse the Library from the sidebar.
+            Check the spelling, or browse the schools from the sidebar.
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
@@ -62,9 +62,9 @@ function EmptyDemo() {
     <Row label="Text only">
       <Empty className="max-w-xl">
         <EmptyHeader>
-          <EmptyTitle>Nothing in review</EmptyTitle>
+          <EmptyTitle>No refunds waiting</EmptyTitle>
           <EmptyDescription>
-            Every piece for Release 1.0 has been signed off.
+            Every refund request for November has been paid out.
           </EmptyDescription>
         </EmptyHeader>
       </Empty>

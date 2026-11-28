@@ -4,6 +4,7 @@ import * as React from "react"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "cn"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "@/components/icons"
+import { MenuGlide, useMenuGlide } from "@/components/ui/dropdown-menu"
 import { useGenie, useMergedRefs } from "@/components/ui/use-genie"
 
 const Select = SelectPrimitive.Root
@@ -72,7 +73,9 @@ function SelectContent({
     "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
   >) {
   // Opens out of its trigger and pours back in (use-genie.ts).
-  const popup = useMergedRefs(useGenie<HTMLDivElement>(), ref)
+  // Rows share the menus' one gliding highlight (António's fluid hover).
+  const glide = useMenuGlide<HTMLDivElement>()
+  const popup = useMergedRefs(glide, useGenie<HTMLDivElement>(), ref)
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Positioner
@@ -90,6 +93,7 @@ function SelectContent({
           className={cn("relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl border border-popover-border bg-popover p-1.5 text-popover-foreground shadow-paper", className )}
           {...props}
         >
+          <MenuGlide />
           <SelectScrollUpButton />
           <SelectPrimitive.List>{children}</SelectPrimitive.List>
           <SelectScrollDownButton />
@@ -121,7 +125,7 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex h-[30px] w-full cursor-default items-center gap-2.5 rounded-md pr-8 pl-2 text-sm outline-hidden select-none data-highlighted:bg-popover-accent data-[selected]:bg-popover-selected data-[selected]:data-highlighted:bg-popover-selected data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        "relative flex h-[30px] w-full cursor-default items-center gap-2.5 rounded-md pr-8 pl-2 text-sm outline-hidden select-none data-[selected]:bg-popover-selected data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className
       )}
       {...props}

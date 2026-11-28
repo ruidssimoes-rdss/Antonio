@@ -15,7 +15,7 @@ import {
   TooltipInfoIcon,
   type IconComponent,
 } from "@/components/icons"
-import { getPiece, pieces } from "@/app/library/pieces"
+import { getPiece } from "@/app/library/pieces"
 
 import {
   CurvesArt,
@@ -54,6 +54,8 @@ import { TimingTable } from "./timings"
 type Behaviour = {
   slug: string
   name: string
+  // The day the page was added: its New tag shows for 30 days after it.
+  added: string
   icon: IconComponent
   why: string
   Art: ComponentType
@@ -75,12 +77,36 @@ function PageTransitionsDemo() {
   return <PageTransitionsStage pages={pages} />
 }
 
+// A day of Maré lessons, to scroll through.
+const lessons = [
+  "08:00 Beginner, Carcavelos",
+  "08:30 Beginner, Ericeira",
+  "08:30 Improver, Baleal",
+  "09:00 Private, Costa da Caparica",
+  "09:00 Beginner, Sagres",
+  "09:30 Improver, Ericeira",
+  "10:00 Beginner, Nazaré",
+  "10:00 Private, Carcavelos",
+  "10:30 Beginner, Baleal",
+  "11:00 Improver, Costa da Caparica",
+  "11:00 Beginner, Ericeira",
+  "11:30 Private, Sagres",
+  "12:00 Beginner, Carcavelos",
+  "13:30 Improver, Nazaré",
+  "14:00 Beginner, Costa da Caparica",
+  "14:00 Private, Ericeira",
+  "14:30 Improver, Baleal",
+  "15:00 Beginner, Sagres",
+  "15:00 Improver, Carcavelos",
+  "15:30 Private, Baleal",
+  "16:00 Beginner, Ericeira",
+  "16:00 Improver, Sagres",
+  "16:30 Beginner, Nazaré",
+  "17:00 Private, Costa da Caparica",
+]
+
 function TicksDemo() {
-  const names = [...pieces]
-    .sort((a, b) => a.name.localeCompare(b.name))
-    .slice(0, 24)
-    .map(({ name }) => name)
-  return <TicksStage names={names} />
+  return <TicksStage names={lessons} />
 }
 
 function CurvesDemo() {
@@ -96,6 +122,7 @@ const behaviours: Behaviour[] = [
   {
     slug: "curves-and-timings",
     name: "Curves and timings",
+    added: "2026-11-28",
     icon: EaseOutIcon,
     why: "Two curves and four durations, the same in Day and Night.",
     Art: CurvesArt,
@@ -121,26 +148,53 @@ duration-overlay  duration-quick  duration-move  duration-theme
   {
     slug: "moving-highlight",
     name: "Moving highlight",
+    added: "2026-11-28",
     icon: SwapSquareIcon,
-    why: "One highlight per control travels to the chosen item.",
+    why: "One highlight per control travels to the chosen item, and one per list glides to the row under the pointer.",
     Art: MovingHighlightArt,
     Stage: MovingHighlightStage,
-    code: `/* Tabs: Base UI's Tabs.Indicator, in tabs.tsx */
+    code: `/* Tabs: the indicator, in tabs.tsx */
 transition-[translate,width,height] duration-move ease-drum motion-reduce:transition-none
 
-/* Toggle Group, pick one: use-glide-highlight.ts */
-useGlideHighlight({ attribute: "data-pressed", duration: "var(--duration-move)" })
+/* Toggle Group, pick one: use-fluid-hover.ts */
+useFluidHover({ follow: "[data-pressed]", duration: "var(--duration-move)", mark: "selected" })
 
-/* Menus: the same hook, a 100 fade on leaving the paper */
-useGlideHighlight({ attribute: "data-highlighted", duration: "var(--duration-quick)", fade: true })
+/* Fluid hover: every list, one highlight under the rows */
+useFluidHover({ rows: "[data-slot=nav-item]" })          // a nav list, axis y
+useFluidHover({ rows: "[data-slot=tabs-trigger]", axis: "both" })
 
-/* Glides only on a change the user makes. On mount and
-   on resize it is placed at once. Reduced motion: it jumps. */`,
-    usedBy: ["tabs", "toggle-group", "segmented-control", "menu", "context-menu", "menubar"],
+/* Menus: the same hook follows the highlighted row */
+useFluidHover({ follow: "[data-highlighted]", fade: true })
+
+/* Lights the row nearest the pointer, so gaps never go dark.
+   Fades in fresh on entering (150), out on leaving (100).
+   Travels 150 on the drum curve, by transform only.
+   Never crosses a divider or group label.
+   Touch: none. Reduced motion: no travel, a fade in place. */`,
+    usedBy: [
+      "tabs",
+      "toggle-group",
+      "segmented-control",
+      "nav-item",
+      "sidebar",
+      "menu",
+      "context-menu",
+      "menubar",
+      "select",
+      "combobox",
+      "autocomplete",
+      "tags-input",
+      "command",
+      "navigation-menu",
+      "tree-view",
+      { href: "/library", name: "The Library list" },
+      { href: "/", name: "The header" },
+    ],
   },
   {
     slug: "springs",
     name: "Springs (Slider and Switch)",
+    added: "2026-11-28",
     icon: SpringIcon,
     why: "The Slider's thumb springs and its tag sways; the Switch squishes.",
     Art: SpringsArt,
@@ -166,6 +220,7 @@ thumb.animate([
   {
     slug: "genie",
     name: "Genie",
+    added: "2026-11-28",
     icon: GenieLampIcon,
     why: "Menus, popovers, selects and comboboxes pour out of their trigger.",
     Art: GenieArt,
@@ -202,11 +257,12 @@ const popup = useMergedRefs(useGenie<HTMLDivElement>(), ref)
   {
     slug: "day-and-night",
     name: "Day and Night",
+    added: "2026-11-28",
     icon: ThemeToggleIcon,
     why: "The new theme grows as a circle from the toggle.",
     Art: DayAndNightArt,
     Stage: DayAndNightStage,
-    code: `/* theme-toggle.tsx, after Magic UI's Animated Theme Toggler */
+    code: `/* theme-toggle.tsx */
 const transition = document.startViewTransition(() => {
   flushSync(() => setTheme(next))
 })
@@ -226,6 +282,7 @@ transition.ready.then(() => {
   {
     slug: "page-transitions",
     name: "Page transitions",
+    added: "2026-11-28",
     icon: PushTransitionIcon,
     why: "Pages slide in from the side they sit on in their section's list.",
     Art: PageTransitionsArt,
@@ -234,7 +291,7 @@ transition.ready.then(() => {
    (page-transition.tsx), from the two pages' sidebar order. */
 ${src.pageTransitions}
 
-/* A page's content, in React's ViewTransition */
+/* A page's content, in a ViewTransition */
 <ViewTransition enter="page" exit="page" default="none">
   {children}
 </ViewTransition>
@@ -250,6 +307,7 @@ ${src.pageTransitions}
   {
     slug: "drum",
     name: "Drum",
+    added: "2026-11-28",
     icon: TimePickerIcon,
     why: "Words roll, fade and soften by their distance from the active one.",
     Art: DrumArt,
@@ -267,6 +325,7 @@ transition-[opacity,filter] duration-700 ease-[cubic-bezier(.2,.7,.2,1)]
   {
     slug: "tooltip-drop-in",
     name: "Tooltip drop in",
+    added: "2026-11-28",
     icon: TooltipInfoIcon,
     why: "Fades in and drops 4px toward its trigger, on glass.",
     Art: TooltipArt,
@@ -286,6 +345,7 @@ bg-tooltip/55 bg-(image:--grain) backdrop-blur-[6px] border-tooltip-border/80
   {
     slug: "ticks-ripple",
     name: "Ticks ripple",
+    added: "2026-11-28",
     icon: RulerIcon,
     why: "Scroll ticks arrive from where the reader is and leave from the ends.",
     Art: TicksArt,
@@ -301,6 +361,7 @@ ${src.ripple}
   {
     slug: "sidebar-give-back",
     name: "Sidebar give back",
+    added: "2026-11-28",
     icon: CollapseLeftPanelIcon,
     why: "The page takes the sidebar's space back as it closes.",
     Art: SidebarArt,
@@ -320,6 +381,7 @@ group-data-[collapsible=offcanvas]:invisible group-data-[collapsible=offcanvas]:
   {
     slug: "resizable-snap",
     name: "Resizable snap",
+    added: "2026-11-28",
     icon: MagnetIcon,
     why: "Resizable learns the widths it is let go at, and holds there.",
     Art: ResizableArt,
@@ -339,6 +401,7 @@ ${src.favourite}
   {
     slug: "spinners",
     name: "Spinners",
+    added: "2026-11-28",
     icon: LoaderIcon,
     why: "Six looks, Dots by default, in the colour of the text around them.",
     Art: SpinnersArt,

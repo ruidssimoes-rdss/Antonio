@@ -46,6 +46,8 @@ import { theme } from "./theme"
 type Foundation = {
   slug: string
   name: string
+  // The day the page last changed visibly: its Updated tag shows for 30 days after it.
+  updated?: string
   icon: IconComponent
   why: string
   Art: ComponentType
@@ -55,7 +57,7 @@ type Foundation = {
 
 const { code, day, night } = theme()
 
-const spacingCode = `/* Tailwind steps of 4px: the class number times 4. */
+const spacingCode = `/* Steps of 4px: the class number times 4. */
 0.5   2px
 1     4px
 1.5   6px
@@ -108,8 +110,9 @@ const foundations: Foundation[] = [
   {
     slug: "colour",
     name: "Colour",
+    updated: "2026-11-28",
     icon: PaletteIcon,
-    why: "One warm grey scale, 50 to 990. Every token is a step on it; red is the only hue.",
+    why: "One warm grey scale, 50 to 990. Every token is a step on it, except the few that carry a hue: red, the status colours and cobalt.",
     Art: ColourArt,
     Specimen: ColourSpecimen,
     code: code.colour,
@@ -118,7 +121,7 @@ const foundations: Foundation[] = [
     slug: "type",
     name: "Type",
     icon: TypeIcon,
-    why: "Inter, two sizes, two weights. Nothing else in app UI.",
+    why: "One typeface, two sizes, two weights. Nothing else in app UI.",
     Art: TypeArt,
     Specimen: TypeSpecimen,
     code: code.type,
@@ -181,7 +184,7 @@ const foundations: Foundation[] = [
     slug: "icons",
     name: "Icons",
     icon: GridViewIcon,
-    why: "iconmcp only, 16 grid, strokes always 1px.",
+    why: "One icon set, 16 grid, strokes always 1px.",
     Art: IconsArt,
     Specimen: IconsSpecimen,
     code: iconsCode,

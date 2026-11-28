@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation"
 import { useEffect, useLayoutEffect, useRef, useState, ViewTransition, type ReactNode } from "react"
 
-import { motionMs } from "@/components/ui/use-glide-highlight"
+import { motionMs } from "@/components/ui/use-fluid-hover"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 // Each section's sidebar order, Overview first, keyed by the section's path.

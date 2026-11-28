@@ -16,12 +16,12 @@ import {
 import { Row } from "./row"
 
 const pieces = [
-  { title: "Button", description: "The one main action, and the quieter ones around it." },
-  { title: "Card", description: "A framed group of content with a title and actions." },
-  { title: "Select", description: "Pick one value from a short list of options." },
-  { title: "Dialog", description: "A focused task that sits above the page." },
-  { title: "Tabs", description: "Switch between views of the same subject." },
-  { title: "Table", description: "Rows of records to scan and compare." },
+  { title: "Ericeira", description: "Reef and point breaks, best for Improver lessons." },
+  { title: "Peniche (Baleal)", description: "Two sides of the bay, so one side is nearly always on." },
+  { title: "Costa da Caparica", description: "Long sandy beach, gentle waves for first lessons." },
+  { title: "Carcavelos", description: "Twenty minutes from Lisbon by train, lessons at dawn." },
+  { title: "Nazaré", description: "Private lessons on the calmer south beach only." },
+  { title: "Sagres", description: "Beaches facing west and south, open all winter." },
 ]
 
 function ListItem({
@@ -47,23 +47,23 @@ function NavigationMenuDemo() {
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Foundations</NavigationMenuTrigger>
+            <NavigationMenuTrigger>Lessons</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="w-96">
-                <ListItem title="Colour">
-                  Every token, from neutral/control-hover to the Night greys.
+                <ListItem title="Beginner">
+                  First time on a board, in white water, with a soft top.
                 </ListItem>
-                <ListItem title="Type">
-                  One family, two weights: 400 and 500.
+                <ListItem title="Improver">
+                  Green waves, turning and reading the line-up.
                 </ListItem>
-                <ListItem title="Spacing">
-                  The steps every gap and padding comes from.
+                <ListItem title="Private">
+                  One instructor, one student, any level.
                 </ListItem>
               </ul>
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Library</NavigationMenuTrigger>
+            <NavigationMenuTrigger>Schools</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="grid w-96 gap-2 md:w-[500px] md:grid-cols-2">
                 {pieces.map((piece) => (
@@ -75,7 +75,7 @@ function NavigationMenuDemo() {
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Release 1.0</NavigationMenuTrigger>
+            <NavigationMenuTrigger>Maré 2.4</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="grid w-48">
                 <li>

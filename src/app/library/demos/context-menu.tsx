@@ -26,11 +26,11 @@ import { Kbd } from "@/components/ui/kbd"
 
 import { Row } from "./row"
 
-function TokenCard({ hint }: { hint: string }) {
+function BookingCard({ hint }: { hint: string }) {
   return (
     <ContextMenuTrigger render={<Card className="w-full max-w-sm" />}>
       <CardHeader>
-        <CardTitle>neutral/control-hover</CardTitle>
+        <CardTitle>Tomás Amaro, Private lesson</CardTitle>
         <CardDescription>{hint}</CardDescription>
       </CardHeader>
     </ContextMenuTrigger>
@@ -42,12 +42,12 @@ function ContextMenuDemo() {
     <>
     <Row label="Icons, shortcuts and destructive">
       <ContextMenu>
-        <TokenCard hint="Right click for token actions" />
+        <BookingCard hint="Right click for booking actions" />
         <ContextMenuContent className="w-48">
           <ContextMenuGroup>
             <ContextMenuItem>
               <PencilIcon />
-              Rename
+              Reschedule
               <ContextMenuShortcut>
                 <Kbd>⌘</Kbd>
                 <Kbd>R</Kbd>
@@ -61,7 +61,7 @@ function ContextMenuDemo() {
                 <Kbd>D</Kbd>
               </ContextMenuShortcut>
             </ContextMenuItem>
-            <ContextMenuItem disabled>Move to Foundations</ContextMenuItem>
+            <ContextMenuItem disabled>Move to Sagres</ContextMenuItem>
           </ContextMenuGroup>
           <ContextMenuSeparator />
           <ContextMenuGroup>
@@ -75,20 +75,20 @@ function ContextMenuDemo() {
     </Row>
     <Row label="Checkboxes, radio and submenu">
       <ContextMenu>
-        <TokenCard hint="Right click to change how it shows" />
+        <BookingCard hint="Right click to change how it shows" />
         <ContextMenuContent className="w-48">
           <ContextMenuGroup>
             <ContextMenuCheckboxItem defaultChecked>
-              Show in Library
+              Show on calendar
             </ContextMenuCheckboxItem>
-            <ContextMenuCheckboxItem>Show hex value</ContextMenuCheckboxItem>
+            <ContextMenuCheckboxItem>Show tide times</ContextMenuCheckboxItem>
           </ContextMenuGroup>
           <ContextMenuSeparator />
           <ContextMenuGroup>
-            <ContextMenuLabel>Mode</ContextMenuLabel>
-            <ContextMenuRadioGroup defaultValue="day">
-              <ContextMenuRadioItem value="day">Day</ContextMenuRadioItem>
-              <ContextMenuRadioItem value="night">Night</ContextMenuRadioItem>
+            <ContextMenuLabel>Lesson</ContextMenuLabel>
+            <ContextMenuRadioGroup defaultValue="private">
+              <ContextMenuRadioItem value="private">Private</ContextMenuRadioItem>
+              <ContextMenuRadioItem value="group">Group</ContextMenuRadioItem>
             </ContextMenuRadioGroup>
           </ContextMenuGroup>
           <ContextMenuSeparator />
@@ -96,9 +96,9 @@ function ContextMenuDemo() {
             <ContextMenuSubTrigger>Copy as</ContextMenuSubTrigger>
             <ContextMenuSubContent>
               <ContextMenuGroup>
-                <ContextMenuItem>CSS variable</ContextMenuItem>
-                <ContextMenuItem>Hex, #E1E1E1</ContextMenuItem>
-                <ContextMenuItem>Tailwind class</ContextMenuItem>
+                <ContextMenuItem>Booking link</ContextMenuItem>
+                <ContextMenuItem>Booking ID, BK-2041</ContextMenuItem>
+                <ContextMenuItem>Student email</ContextMenuItem>
               </ContextMenuGroup>
             </ContextMenuSubContent>
           </ContextMenuSub>

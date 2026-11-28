@@ -27,7 +27,7 @@ function BannerDemo() {
       <Row label="Info, with an action">
         <Banner tone="info">
           <BannerText>
-            <strong>Release 1.0</strong> is in review. The tag is due Fri 4 Dec.
+            <strong>Maré 2.4</strong> is in review. The tag is due Fri 4 Dec.
           </BannerText>
           <BannerAction>Open release</BannerAction>
         </Banner>
@@ -35,8 +35,8 @@ function BannerDemo() {
       <Row label="Warning, with an action, dismissible">
         {shown ? (
           <Banner tone="warning" onDismiss={() => toggle(false)}>
-            <BannerText>Storage is 92 percent full. Old exports are removed after 30 days.</BannerText>
-            <BannerAction ref={action}>Manage storage</BannerAction>
+            <BannerText>Swell over 3 m in Nazaré on Sat 5 Dec. Lessons there may go on hold.</BannerText>
+            <BannerAction ref={action}>View lessons</BannerAction>
           </Banner>
         ) : (
           <Button ref={again} variant="outline" onClick={() => toggle(true)}>
@@ -46,7 +46,7 @@ function BannerDemo() {
       </Row>
       <Row label="Text only">
         <Banner tone="info">
-          <BannerText>Night mode samples now follow the Night ceiling.</BannerText>
+          <BannerText>Tide times now show in Lisbon time on every lesson.</BannerText>
         </Banner>
       </Row>
     </div>

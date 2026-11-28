@@ -5,18 +5,18 @@ import { Separator } from "@/components/ui/separator"
 
 import { Row } from "./row"
 
-const tags = Array.from({ length: 40 }, (_, i) => `release-0.${40 - i}`)
+const tags = Array.from({ length: 40 }, (_, i) => `Booking MR-${4820 - i}`)
 
-const pieces = [
-  "Button",
-  "Card",
-  "Select",
-  "Dialog",
-  "Tabs",
-  "Table",
-  "Badge",
-  "Switch",
-  "Checkbox",
+const spots = [
+  "Ericeira",
+  "Carcavelos",
+  "Caparica",
+  "Baleal",
+  "Nazaré",
+  "Sagres",
+  "Santa Cruz",
+  "Arrifana",
+  "Foz do Arelho",
 ]
 
 function ScrollAreaDemo() {
@@ -25,7 +25,7 @@ function ScrollAreaDemo() {
       <Row label="Vertical">
         <ScrollArea className="h-72 w-48 rounded-md border">
           <div className="p-4">
-            <h4 className="mb-4 text-sm leading-none font-medium">Tags</h4>
+            <h4 className="mb-4 text-sm leading-none font-medium">Bookings</h4>
             {tags.map((tag) => (
               <Fragment key={tag}>
                 <div className="text-sm">{tag}</div>
@@ -38,13 +38,13 @@ function ScrollAreaDemo() {
       <Row label="Horizontal">
         <ScrollArea className="w-full max-w-96 rounded-md border p-4">
           <div className="flex gap-4 pb-2">
-            {pieces.map((piece) => (
-              <figure key={piece} className="w-28 shrink-0">
+            {spots.map((spot) => (
+              <figure key={spot} className="w-28 shrink-0">
                 <div className="flex h-20 items-center justify-center rounded-md border text-sm">
-                  {piece}
+                  {spot}
                 </div>
                 <figcaption className="pt-2 text-xs text-muted-foreground">
-                  Library
+                  Surf spot
                 </figcaption>
               </figure>
             ))}

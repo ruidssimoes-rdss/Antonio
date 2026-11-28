@@ -15,24 +15,24 @@ import {
 
 import { Row } from "./row"
 
-const pieces = [
-  "Accordion", "Autocomplete", "Badge", "Button", "Calendar", "Card", "Checkbox", "Combobox", "Date Picker",
-  "Dialog", "File Upload", "Inline Edit", "Input", "Input Group", "Number Field", "Password Input", "Popover",
-  "Range Slider", "Rating", "Search Input", "Segmented Control", "Select", "Slider", "Table", "Tabs",
-  "Tags Input", "Time Picker", "Toast", "Tooltip",
+const topics = [
+  "Beginner lessons", "Board hire", "Booking changes", "Cancel a booking", "Change instructor", "Gift cards",
+  "Group lessons", "Improver lessons", "Instructors", "Invoices", "Lesson times", "Meeting point", "Payouts",
+  "Private lessons", "Refunds", "Reschedule a lesson", "Safety in the water", "Schools", "Surf levels",
+  "Swell forecast", "Tide times", "Weather holds", "Wetsuit sizes",
 ]
 
-const cities = ["Aveiro", "Braga", "Coimbra", "Évora", "Faro", "Funchal", "Lisboa", "Porto", "Setúbal", "Viseu"]
+const spots = ["Baleal", "Carcavelos", "Costa da Caparica", "Ericeira", "Nazaré", "Peniche", "Sagres"]
 
-function PieceAutocomplete({ defaultValue = "", label }: { defaultValue?: string; label: string }) {
+function TopicAutocomplete({ defaultValue = "", label }: { defaultValue?: string; label: string }) {
   const [query, setQuery] = React.useState(defaultValue)
   return (
-    <Autocomplete items={pieces} value={query} onValueChange={setQuery}>
-      <AutocompleteInput aria-label={label} placeholder="Name a piece">
+    <Autocomplete items={topics} value={query} onValueChange={setQuery}>
+      <AutocompleteInput aria-label={label} placeholder="Search help">
         <SearchIcon />
       </AutocompleteInput>
       <AutocompleteContent>
-        <AutocompleteEmpty>No piece matches. The text stays as typed.</AutocompleteEmpty>
+        <AutocompleteEmpty>No topic matches. The text stays as typed.</AutocompleteEmpty>
         <AutocompleteList>
           {(item: string) => (
             <AutocompleteItem key={item} value={item}>
@@ -45,13 +45,13 @@ function PieceAutocomplete({ defaultValue = "", label }: { defaultValue?: string
   )
 }
 
-function CityAutocomplete() {
+function SpotAutocomplete() {
   const [query, setQuery] = React.useState("")
   return (
-    <Autocomplete items={cities} value={query} onValueChange={setQuery} autoHighlight>
-      <AutocompleteInput aria-label="City" placeholder="City" className="w-64" />
+    <Autocomplete items={spots} value={query} onValueChange={setQuery} autoHighlight>
+      <AutocompleteInput aria-label="Spot" placeholder="Spot" className="w-64" />
       <AutocompleteContent>
-        <AutocompleteEmpty>No city matches. The text stays as typed.</AutocompleteEmpty>
+        <AutocompleteEmpty>No spot matches. The text stays as typed.</AutocompleteEmpty>
         <AutocompleteList>
           {(item: string) => (
             <AutocompleteItem key={item} value={item}>
@@ -68,17 +68,17 @@ function AutocompleteDemo() {
   return (
     <>
       <Row label="Suggestions filter as typed, the match in weight 500">
-        <PieceAutocomplete label="Piece" />
+        <TopicAutocomplete label="Help topic" />
       </Row>
       <Row label="Free text kept">
-        <PieceAutocomplete label="Piece, free text" defaultValue="Colour Wheel" />
+        <TopicAutocomplete label="Help topic, free text" defaultValue="Surf camp" />
       </Row>
       <Row label="First match highlighted, Enter fills it in">
-        <CityAutocomplete />
+        <SpotAutocomplete />
       </Row>
       <Row label="Disabled">
-        <Autocomplete items={pieces} disabled>
-          <AutocompleteInput aria-label="Piece, disabled" placeholder="Name a piece" disabled>
+        <Autocomplete items={topics} disabled>
+          <AutocompleteInput aria-label="Help topic, disabled" placeholder="Search help" disabled>
             <SearchIcon />
           </AutocompleteInput>
         </Autocomplete>

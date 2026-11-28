@@ -31,12 +31,12 @@ const minWide = 128
 const minTall = 64
 
 const threads = [
-  "Spaces weekly sync",
-  "Onboarding review",
-  "Customer call",
-  "Q1 planning",
-  "Release notes",
-  "1:1 with Tomás Amaro",
+  "Ericeira school sync",
+  "Refund, Sat lesson",
+  "Weather hold, Peniche",
+  "December payouts",
+  "Maré 2.4 review",
+  "1:1 with Inês Carvalho",
 ]
 
 // Learns: a list and detail on Split View, whose group has an id, so the
@@ -57,7 +57,7 @@ function Learns() {
           </SplitViewList>
           <SplitViewDetail>
             <h3 className="text-base font-medium">{picked}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">Threads ship on Monday.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Replies go out on Monday.</p>
           </SplitViewDetail>
         </SplitView>
       </div>
@@ -84,11 +84,11 @@ function ResizableDemo() {
         <Frame>
           <ResizablePanelGroup orientation="horizontal" className="rounded-lg border">
             <ResizablePanel defaultSize="30%" minSize={minWide}>
-              <Pane>Library</Pane>
+              <Pane>Bookings</Pane>
             </ResizablePanel>
             <ResizableHandle />
             <ResizablePanel defaultSize="70%" minSize={minWide}>
-              <Pane>Button</Pane>
+              <Pane>Lesson</Pane>
             </ResizablePanel>
           </ResizablePanelGroup>
         </Frame>
@@ -97,11 +97,11 @@ function ResizableDemo() {
         <Frame>
           <ResizablePanelGroup orientation="vertical" className="rounded-lg border">
             <ResizablePanel defaultSize="40%" minSize={minTall}>
-              <Pane>Preview</Pane>
+              <Pane>Tide chart</Pane>
             </ResizablePanel>
             <ResizableHandle />
             <ResizablePanel defaultSize="60%" minSize={minTall}>
-              <Pane>Code</Pane>
+              <Pane>Lessons</Pane>
             </ResizablePanel>
           </ResizablePanelGroup>
         </Frame>
@@ -110,11 +110,11 @@ function ResizableDemo() {
         <Frame>
           <ResizablePanelGroup orientation="horizontal" className="rounded-lg border">
             <ResizablePanel defaultSize="50%" minSize={minWide}>
-              <Pane>Day</Pane>
+              <Pane>Ericeira</Pane>
             </ResizablePanel>
             <ResizableHandle withHandle />
             <ResizablePanel defaultSize="50%" minSize={minWide}>
-              <Pane>Night</Pane>
+              <Pane>Peniche</Pane>
             </ResizablePanel>
           </ResizablePanelGroup>
         </Frame>
@@ -123,17 +123,17 @@ function ResizableDemo() {
         <Frame>
           <ResizablePanelGroup orientation="horizontal" className="rounded-lg border">
             <ResizablePanel defaultSize="40%" minSize={160}>
-              <Pane>Foundations</Pane>
+              <Pane>Schools</Pane>
             </ResizablePanel>
             <ResizableHandle />
             <ResizablePanel defaultSize="60%" minSize={minWide}>
               <ResizablePanelGroup orientation="vertical">
                 <ResizablePanel defaultSize="50%" minSize={minTall}>
-                  <Pane>Tokens</Pane>
+                  <Pane>Instructors</Pane>
                 </ResizablePanel>
                 <ResizableHandle />
                 <ResizablePanel defaultSize="50%" minSize={minTall}>
-                  <Pane>Type</Pane>
+                  <Pane>Boards</Pane>
                 </ResizablePanel>
               </ResizablePanelGroup>
             </ResizablePanel>

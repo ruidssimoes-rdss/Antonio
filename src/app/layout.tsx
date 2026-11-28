@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: { default: "António", template: "%s · António" },
-  description: "Stock shadcn/ui in Rui's look.",
+  description: "A component library: every piece with its code, the foundations and the motion, in Day and Night.",
 };
 
 // Each section's sidebar order, Overview first, for the page transitions.

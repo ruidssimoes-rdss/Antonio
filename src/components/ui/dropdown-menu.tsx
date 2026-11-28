@@ -5,7 +5,7 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { cn } from "cn"
 import { ChevronRightIcon } from "@/components/icons"
 import { useGenie, useMergedRefs } from "@/components/ui/use-genie"
-import { useGlideHighlight } from "@/components/ui/use-glide-highlight"
+import { useFluidHover } from "@/components/ui/use-fluid-hover"
 import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 
 // Menu B, shared by Dropdown Menu, Context Menu and Menubar.
@@ -26,17 +26,18 @@ const menuMotion =
 const menuRow =
   "relative flex h-[30px] cursor-default items-center gap-2.5 rounded-md px-2 text-sm outline-hidden select-none data-inset:pl-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5 *:[svg]:text-muted-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:*:[svg]:text-destructive [&[data-variant=destructive]_[data-slot=kbd]]:text-destructive [&[data-variant=destructive][data-highlighted]_[data-slot=kbd]]:bg-destructive/15 dark:[&[data-variant=destructive][data-highlighted]_[data-slot=kbd]]:bg-destructive/25"
 
-// The one hover highlight inside a menu's paper: 150ms on the drum curve
-// between rows, placed at once on the first row, a 100ms fade on leaving.
+// The one hover highlight inside a menu's paper (António's fluid hover): it
+// follows the highlighted row, pointer and keyboard both, 150ms on the drum
+// curve between rows, fresh on entering, a 100ms fade on leaving the paper.
 function useMenuGlide<C extends HTMLElement>() {
-  return useGlideHighlight<C>({ attribute: "data-highlighted", duration: "var(--duration-quick)", fade: true })
+  return useFluidHover<C>({ follow: "[data-highlighted]", fade: true })
 }
 
 function MenuGlide() {
   return (
     <span
       aria-hidden="true"
-      data-glide-highlight=""
+      data-fluid-mark="hover"
       className="pointer-events-none absolute top-0 left-0 rounded-md bg-popover-accent opacity-0 data-[variant=destructive]:bg-destructive/10 dark:data-[variant=destructive]:bg-destructive/20"
     />
   )
@@ -89,6 +90,7 @@ function DropdownMenuContent({
   alignOffset = 0,
   side = "bottom",
   sideOffset = 4,
+  anchor,
   className,
   children,
   ref,
@@ -96,7 +98,7 @@ function DropdownMenuContent({
 }: MenuPrimitive.Popup.Props &
   Pick<
     MenuPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset"
+    "align" | "alignOffset" | "side" | "sideOffset" | "anchor"
   >) {
   const glide = useMenuGlide<HTMLDivElement>()
   const popup = useMergedRefs(glide, useGenie<HTMLDivElement>(), ref)
@@ -109,6 +111,7 @@ function DropdownMenuContent({
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset}
+        anchor={anchor}
       >
         <MenuPrimitive.Popup
           ref={popup}

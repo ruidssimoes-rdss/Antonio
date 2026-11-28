@@ -3,8 +3,14 @@ import { LibraryShell } from "./shell"
 import { pieces } from "./pieces"
 
 const links = [
-  { href: "/library", name: "Overview", icon: <LayoutDashboardIcon /> },
-  ...pieces.map(({ slug, name, icon: Icon }) => ({ href: `/library/${slug}`, name, icon: <Icon /> })),
+  { href: "/library", name: "Overview", icon: <LayoutDashboardIcon />, updated: "2026-11-28" },
+  ...pieces.map(({ slug, name, icon: Icon, added, updated }) => ({
+    href: `/library/${slug}`,
+    name,
+    icon: <Icon />,
+    added,
+    updated,
+  })),
 ]
 
 // Runs before the first paint: a closed code panel stays closed on load,

@@ -7,10 +7,10 @@ function StatusDotDemo() {
     <>
       <Row label="With a label: four status tones and neutral">
         <div className="flex flex-col gap-3">
-          <StatusDot tone="success">Built</StatusDot>
-          <StatusDot tone="info">In review</StatusDot>
-          <StatusDot tone="warning">Needs a Night check</StatusDot>
-          <StatusDot tone="destructive">Build failed</StatusDot>
+          <StatusDot tone="success">Confirmed</StatusDot>
+          <StatusDot tone="info">Awaiting the school</StatusDot>
+          <StatusDot tone="warning">Weather hold</StatusDot>
+          <StatusDot tone="destructive">Payment failed</StatusDot>
           <StatusDot>Draft</StatusDot>
         </div>
       </Row>
@@ -26,9 +26,9 @@ function StatusDotDemo() {
       <Row label="In a list">
         <ul className="flex w-72 flex-col gap-2 text-sm">
           {[
-            { name: "Release 1.0", tone: "info", status: "In review" },
-            { name: "Docs site", tone: "success", status: "Live" },
-            { name: "Icons", tone: "destructive", status: "Failed" },
+            { name: "Maré 2.4", tone: "info", status: "In review" },
+            { name: "Help centre", tone: "success", status: "Live" },
+            { name: "Tide sync", tone: "destructive", status: "Failed" },
           ].map((row) => (
             <li key={row.name} className="flex items-center justify-between">
               <span>{row.name}</span>

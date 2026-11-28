@@ -37,14 +37,14 @@ function MenuDemo() {
     <Row label="Dropdown Menu">
       <DropdownMenu>
         <DropdownMenuTrigger render={<Button variant="secondary" />}>
-          Token options
+          Booking options
         </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuGroup>
-            <DropdownMenuLabel>Token</DropdownMenuLabel>
+            <DropdownMenuLabel>Booking</DropdownMenuLabel>
             <DropdownMenuItem>
               <PencilIcon />
-              Rename
+              Reschedule
               <DropdownMenuShortcut>
                 <Kbd>⌘</Kbd>
                 <Kbd>R</Kbd>
@@ -62,7 +62,7 @@ function MenuDemo() {
           <DropdownMenuSeparator />
           <DropdownMenuCheckboxItem defaultChecked>
             <EyeIcon />
-            Show in Library
+            Show on calendar
           </DropdownMenuCheckboxItem>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>

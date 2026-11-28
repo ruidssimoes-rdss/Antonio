@@ -88,7 +88,10 @@ function theme() {
 function stepOf(value: string | undefined) {
   if (!value) return ""
   const match = theme().scale.find(({ hex }) => hex === value.toLowerCase())
-  return match ? match.step : value.startsWith("oklch") ? "red" : ""
+  if (match) return match.step
+  // Destructive is the only red: an oklch value with a hue under 40.
+  const hue = /^oklch\([\d.]+ [\d.]+ ([\d.]+)\)$/.exec(value)?.[1]
+  return hue !== undefined && Number(hue) < 40 ? "red" : ""
 }
 
 export { theme, stepOf }

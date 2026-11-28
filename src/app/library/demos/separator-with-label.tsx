@@ -15,18 +15,18 @@ function SeparatorWithLabelDemo() {
       <Row label="Start aligned label">
         <div className="flex w-full flex-col gap-3 text-sm">
           <Separator label="Today" align="start" />
-          <p>Card moved from In review to Built.</p>
+          <p>Booking moved from Pending to Confirmed.</p>
           <Separator label="Yesterday" align="start" />
-          <p>Tomás Amaro added Diff to the Library.</p>
+          <p>Tomás Amaro booked a Beginner lesson in Ericeira.</p>
         </div>
       </Row>
       <Row label="Vertical, unchanged">
         <div className="flex h-5 items-center gap-4 text-sm">
-          <div>Foundations</div>
+          <div>Bookings</div>
           <Separator orientation="vertical" />
-          <div>Library</div>
+          <div>Schools</div>
           <Separator orientation="vertical" />
-          <div>Releases</div>
+          <div>Payouts</div>
         </div>
       </Row>
     </div>

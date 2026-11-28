@@ -11,7 +11,7 @@ function MarkerDemo() {
       <Row label="Default">
         <div className="flex w-full max-w-md flex-col gap-4">
           <Marker>
-            <MarkerContent>Release 1.0 notes updated</MarkerContent>
+            <MarkerContent>Maré 2.4 notes updated</MarkerContent>
           </Marker>
           <Marker>
             <MarkerIcon>
@@ -23,13 +23,13 @@ function MarkerDemo() {
             <MarkerIcon>
               <Spinner />
             </MarkerIcon>
-            <MarkerContent>Checking tokens in Night mode</MarkerContent>
+            <MarkerContent>Checking the swell at Ericeira</MarkerContent>
           </Marker>
           <Marker render={<a href="#" />}>
             <MarkerIcon>
               <FileTextIcon />
             </MarkerIcon>
-            <MarkerContent>Open the Foundations page</MarkerContent>
+            <MarkerContent>Open the booking policy</MarkerContent>
           </Marker>
         </div>
       </Row>
@@ -39,13 +39,13 @@ function MarkerDemo() {
             <MarkerIcon>
               <GitBranchIcon />
             </MarkerIcon>
-            <MarkerContent>Switched to library-pages</MarkerContent>
+            <MarkerContent>Switched to weather-holds</MarkerContent>
           </Marker>
           <Marker variant="border">
             <MarkerIcon>
               <SearchIcon />
             </MarkerIcon>
-            <MarkerContent>Reviewed 12 pieces in the Library</MarkerContent>
+            <MarkerContent>Reviewed 12 bookings in Peniche</MarkerContent>
           </Marker>
         </div>
       </Row>
@@ -58,7 +58,7 @@ function MarkerDemo() {
             <MarkerIcon>
               <CheckIcon />
             </MarkerIcon>
-            <MarkerContent>Release 1.0 tagged</MarkerContent>
+            <MarkerContent>Maré 2.4 tagged</MarkerContent>
           </Marker>
         </div>
       </Row>

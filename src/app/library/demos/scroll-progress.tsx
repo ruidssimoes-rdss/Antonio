@@ -5,12 +5,12 @@ import { Separator } from "@/components/ui/separator"
 
 import { Row } from "./row"
 
-const tags = Array.from({ length: 40 }, (_, i) => `release-0.${40 - i}`)
+const tags = Array.from({ length: 40 }, (_, i) => `Booking MR-${4820 - i}`)
 
 function TagList({ items }: { items: string[] }) {
   return (
     <div className="p-4">
-      <h4 className="mb-4 text-sm leading-none font-medium">Tags</h4>
+      <h4 className="mb-4 text-sm leading-none font-medium">Bookings</h4>
       {items.map((tag, i) => (
         <Fragment key={tag}>
           {i > 0 && <Separator className="my-2" />}

@@ -5,35 +5,35 @@ import { TreeView, type TreeNode } from "@/components/ui/tree-view"
 
 const files: TreeNode[] = [
   {
-    id: "src",
-    name: "src",
+    id: "app",
+    name: "app",
     children: [
       {
-        id: "app",
-        name: "app",
+        id: "bookings",
+        name: "bookings",
         children: [
-          { id: "globals", name: "globals.css", icon: FileCodeIcon },
-          { id: "layout", name: "layout.tsx", icon: FileCodeIcon },
-          { id: "page", name: "page.tsx", icon: FileCodeIcon },
+          { id: "bookings-page", name: "page.tsx", icon: FileCodeIcon },
+          { id: "booking-card", name: "booking-card.tsx", icon: FileCodeIcon },
+          { id: "refund", name: "refund.ts", icon: FileCodeIcon },
         ],
       },
       {
-        id: "ui",
-        name: "components/ui",
+        id: "schools",
+        name: "schools",
         children: [
-          { id: "button", name: "button.tsx", icon: FileCodeIcon },
-          { id: "data-table", name: "data-table.tsx", icon: FileCodeIcon },
-          { id: "tree-view", name: "tree-view.tsx", icon: FileCodeIcon },
+          { id: "schools-page", name: "page.tsx", icon: FileCodeIcon },
+          { id: "school-card", name: "school-card.tsx", icon: FileCodeIcon },
+          { id: "payouts", name: "payouts.ts", icon: FileCodeIcon },
         ],
       },
     ],
   },
   {
-    id: "docs",
-    name: "docs",
+    id: "tides",
+    name: "lib/tides",
     children: [
-      { id: "brief", name: "BRIEF-batch-01.md", icon: FileTextIcon },
-      { id: "report", name: "REPORT-batch01-part3.md", icon: FileTextIcon },
+      { id: "forecast", name: "forecast.ts", icon: FileCodeIcon },
+      { id: "weather-hold", name: "weather-hold.ts", icon: FileCodeIcon },
     ],
   },
   { id: "changelog", name: "CHANGELOG.md", icon: FileTextIcon },
@@ -43,10 +43,10 @@ const files: TreeNode[] = [
 function TreeViewDemo() {
   return (
     <TreeView
-      aria-label="Project files"
+      aria-label="mare-app files"
       items={files}
-      defaultExpanded={["src", "ui"]}
-      defaultSelected="tree-view"
+      defaultExpanded={["app", "schools"]}
+      defaultSelected="payouts"
       className="w-72"
     />
   )

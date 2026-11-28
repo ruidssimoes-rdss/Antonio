@@ -19,14 +19,14 @@ import {
 import { Row } from "./row"
 
 const messages = [
-  { id: "1", role: "user", text: "Which pieces are left for Release 1.0?" },
-  { id: "2", role: "assistant", text: "Card, Menubar and Message Scroller still need a Night mode check." },
-  { id: "3", role: "user", text: "And the tag date?" },
-  { id: "4", role: "assistant", text: "Fri 4 Dec. Foundations is already done." },
-  { id: "5", role: "user", text: "What does neutral/control-hover use in Day mode?" },
-  { id: "6", role: "assistant", text: "#E1E1E1. Button and Menubar both read it on hover." },
-  { id: "7", role: "user", text: "Good. Put Message Scroller in the Library today." },
-  { id: "8", role: "assistant", text: "Added. It has its own page next to Message." },
+  { id: "1", role: "user", text: "Is the Baleal lesson still on for Sun 29 Nov?" },
+  { id: "2", role: "assistant", text: "It is on a weather hold. The school checks the swell at 07:00." },
+  { id: "3", role: "user", text: "And if it is called off?" },
+  { id: "4", role: "assistant", text: "It moves to Sat 5 Dec, or €45.00 goes back to the card." },
+  { id: "5", role: "user", text: "What time is low tide at Baleal on Sat 5 Dec?" },
+  { id: "6", role: "assistant", text: "11:42. The Beginner lesson starts at 10:30, so it fits." },
+  { id: "7", role: "user", text: "Good. Move the booking to Sat 5 Dec, then." },
+  { id: "8", role: "assistant", text: "Done. The new date shows in the Maré app now." },
 ] as const
 
 function MessageScrollerDemo() {
@@ -36,7 +36,7 @@ function MessageScrollerDemo() {
         <Card className="h-80 w-full max-w-md">
           <CardHeader>
             <CardTitle>Tomás Amaro</CardTitle>
-            <CardDescription>Release 1.0 check</CardDescription>
+            <CardDescription>Booking MR-2048, Peniche</CardDescription>
           </CardHeader>
           <CardContent className="min-h-0 flex-1 p-0">
             <MessageScrollerProvider>

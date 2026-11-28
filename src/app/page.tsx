@@ -9,16 +9,16 @@ import { pieces } from "./library/pieces"
 // The landing, laid out with superlogical.com's rules: a fixed wordmark,
 // a fixed mountain panel on the right, and one column of content left of
 // it (hero, release card, credit). --field is the panel's share of the width
-// from lg. No top bar here.
+// from lg. Below lg the panel follows the text, full width. No top bar here.
 export default function Home() {
-  const searchable = pieces.map(({ slug, name }) => ({ slug, name }))
+  const searchable = pieces.map(({ slug, name, added, updated }) => ({ slug, name, added, updated }))
 
   return (
     <main className="flex min-h-dvh flex-col bg-accent [--field:clamp(30vw,calc(100vw_-_4rem_-_47.6rem_-_4rem),40vw)] dark:bg-sidebar">
       {/* The content column. Its right padding keeps clear of the fixed panel. */}
       <div
         data-landing-column
-        className="my-8 flex flex-col px-6 pr-[calc(10px+1.5rem)] sm:my-10 sm:px-10 sm:pr-[calc(80px+2.5rem)] lg:my-12 lg:px-16 lg:pr-[calc(var(--field)+4rem)]"
+        className="my-8 flex flex-col px-6 sm:my-10 sm:px-10 lg:my-12 lg:px-16 lg:pr-[calc(var(--field)+4rem)]"
       >
         {/* A 24px header row, as on superlogical.com. The wordmark is fixed
             at the same spot, so it stays put when the page scrolls. */}
@@ -35,23 +35,14 @@ export default function Home() {
           <WordDrum />
         </div>
 
-        {/* The release card. Below sm the buttons wrap under the text. */}
-        <div className="flex flex-wrap items-center gap-4 self-stretch rounded-xl border border-border bg-card pt-2.5 pr-2.5 pb-2.5 pl-3 sm:flex-nowrap sm:self-start">
-          <div className="flex items-center gap-4">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-sm font-medium text-secondary-foreground">
-              1.0
-            </div>
-            <div className="text-sm">
-              <p className="text-card-foreground">Release 1.0 lands on 4 December.</p>
-              {/* WIRE: changelog route */}
-              <a href="#" className="text-muted-foreground hover:text-foreground">
-                Read the changelog
-              </a>
-            </div>
+        {/* The release bar: the version, then the way in. */}
+        <div className="flex items-center gap-2.5 self-start rounded-xl border border-border bg-card p-2.5">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-sm font-medium text-secondary-foreground">
+            1.0
           </div>
-          <div className="flex gap-1.5 max-sm:basis-full sm:ml-auto">
+          <div className="flex gap-1.5">
             <Button nativeButton={false} render={<Link href="/library" />}>
-              Browse components
+              Open library
             </Button>
             <SearchPalette pieces={searchable} />
           </div>
