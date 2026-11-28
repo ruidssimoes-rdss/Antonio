@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore, type ComponentProps } from "react"
 import { cn } from "cn"
 
 import { AiSparkleFilledIcon } from "@/components/icons"
@@ -8,6 +8,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { changeOf, type Dated } from "@/lib/changes"
 
 const noop = () => () => {}
+
+// Where the tooltip opens, for a list that needs it somewhere else.
+type TipPlacement = Pick<ComponentProps<typeof TooltipContent>, "side" | "collisionAvoidance" | "collisionPadding">
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -70,7 +73,7 @@ function useRowOpen() {
 // row shows a tooltip, "New" or "Updated 28 Nov". Pages are built ahead of
 // time, where the date is not known, so the built page carries the mark for
 // anything with a date and the browser drops it once its 30 days are over.
-function ChangeTag({ added, updated, className }: Dated & { className?: string }) {
+function ChangeTag({ added, updated, className, tooltip }: Dated & { className?: string; tooltip?: TipPlacement }) {
   const change = useSyncExternalStore(
     noop,
     () => changeOf({ added, updated }, Date.now()),
@@ -79,10 +82,10 @@ function ChangeTag({ added, updated, className }: Dated & { className?: string }
   if (!change) return null
   const label = change === "new" ? "New" : "Updated"
   const tip = change === "updated" && updated ? `Updated ${shortDate(updated)}` : label
-  return <Mark label={label} tip={tip} className={className} />
+  return <Mark label={label} tip={tip} className={className} tooltip={tooltip} />
 }
 
-function Mark({ label, tip, className }: { label: string; tip: string; className?: string }) {
+function Mark({ label, tip, className, tooltip }: { label: string; tip: string; className?: string; tooltip?: TipPlacement }) {
   const { mark, open } = useRowOpen()
   return (
     <Tooltip open={open}>
@@ -98,7 +101,7 @@ function Mark({ label, tip, className }: { label: string; tip: string; className
           <span aria-hidden="true" className="size-1.5 rounded-full bg-cobalt" />
         )}
       </TooltipTrigger>
-      <TooltipContent>{tip}</TooltipContent>
+      <TooltipContent {...tooltip}>{tip}</TooltipContent>
     </Tooltip>
   )
 }

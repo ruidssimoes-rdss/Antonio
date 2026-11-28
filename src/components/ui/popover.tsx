@@ -5,6 +5,7 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { cn } from "cn"
 
 import { useGenie, useMergedRefs } from "@/components/ui/use-genie"
+import { useStageTheme } from "@/components/ui/stage-theme"
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />
@@ -29,8 +30,9 @@ function PopoverContent({
   >) {
   // Opens out of its trigger and pours back in (use-genie.ts).
   const popup = useMergedRefs(useGenie<HTMLDivElement>(), ref)
+  const stage = useStageTheme()
   return (
-    <PopoverPrimitive.Portal>
+    <PopoverPrimitive.Portal className={stage}>
       <PopoverPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}

@@ -51,9 +51,10 @@ function SearchPalette({
 
   return (
     <>
-      {/* Night: the border is --border, as in Day. */}
-      <Button variant="outline" size="lg" onClick={() => setOpen(true)} className="pr-1.5 dark:border-border">
-        <SearchIcon data-icon="inline-start" className="size-3.5" />
+      {/* Night: the border is --border, as in Day. 36px like Explore library,
+          the ⌘K hint 8px from the top, bottom and right edge. */}
+      <Button variant="outline" size="lg" onClick={() => setOpen(true)} className="h-9 pr-[7px] dark:border-border">
+        <SearchIcon data-icon="inline-start" className="size-4" />
         Search
         <Kbd className="ml-1">⌘K</Kbd>
       </Button>

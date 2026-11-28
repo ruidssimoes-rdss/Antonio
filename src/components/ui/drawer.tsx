@@ -4,6 +4,8 @@ import * as React from "react"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { cn } from "cn"
 
+import { useStageTheme, withStageTheme } from "@/components/ui/stage-theme"
+
 type DrawerContextProps = {
   hasSnapPoints: boolean
   modal: DrawerPrimitive.Root.Props["modal"]
@@ -55,8 +57,9 @@ function DrawerTrigger({ ...props }: DrawerPrimitive.Trigger.Props) {
   return <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />
 }
 
-function DrawerPortal({ ...props }: DrawerPrimitive.Portal.Props) {
-  return <DrawerPrimitive.Portal data-slot="drawer-portal" {...props} />
+function DrawerPortal({ className, ...props }: DrawerPrimitive.Portal.Props) {
+  const stage = useStageTheme()
+  return <DrawerPrimitive.Portal data-slot="drawer-portal" className={withStageTheme(stage, className)} {...props} />
 }
 
 function DrawerClose({ ...props }: DrawerPrimitive.Close.Props) {
