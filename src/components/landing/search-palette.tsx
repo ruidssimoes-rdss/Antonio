@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation"
 import { ChangeTag } from "@/components/change-tag"
 import { SearchIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
+import { Kbd } from "@/components/ui/kbd"
 import {
   Command,
   CommandDialog,
@@ -21,7 +22,7 @@ const pages: { href: string; name: string; added?: string; updated?: string }[] 
   { href: "/library", name: "Library", updated: "2026-11-28" },
 ]
 
-// The Search icon button and the command palette it opens. Cmd+K or Ctrl+K opens
+// The Search button (with its ⌘K hint) and the command palette it opens. Cmd+K or Ctrl+K opens
 // it too, only while the landing is on screen. Cmd+Enter (Ctrl+Enter) opens
 // the picked result in a new tab.
 function SearchPalette({
@@ -50,8 +51,11 @@ function SearchPalette({
 
   return (
     <>
-      <Button variant="outline" size="icon" aria-label="Search" onClick={() => setOpen(true)}>
-        <SearchIcon />
+      {/* Night: the border is --border, as in Day. */}
+      <Button variant="outline" size="lg" onClick={() => setOpen(true)} className="pr-1.5 dark:border-border">
+        <SearchIcon data-icon="inline-start" className="size-3.5" />
+        Search
+        <Kbd className="ml-1">⌘K</Kbd>
       </Button>
       <CommandDialog
         open={open}
@@ -65,7 +69,7 @@ function SearchPalette({
             <CommandEmpty>Nothing matches that.</CommandEmpty>
             <CommandGroup heading="Pages">
               {pages.map(({ href, name, added, updated }) => (
-                <CommandItem key={href} value={name} data-href={href} onSelect={() => go(href)}>
+                <CommandItem key={href} value={name} data-href={href} data-change-row onSelect={() => go(href)}>
                   {name}
                   <ChangeTag added={added} updated={updated} />
                 </CommandItem>
@@ -73,7 +77,7 @@ function SearchPalette({
             </CommandGroup>
             <CommandGroup heading="Pieces">
               {pieces.map(({ slug, name, added, updated }) => (
-                <CommandItem key={slug} value={name} data-href={`/library/${slug}`} onSelect={() => go(`/library/${slug}`)}>
+                <CommandItem key={slug} value={name} data-href={`/library/${slug}`} data-change-row onSelect={() => go(`/library/${slug}`)}>
                   {name}
                   <ChangeTag added={added} updated={updated} />
                 </CommandItem>

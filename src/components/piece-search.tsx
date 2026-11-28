@@ -71,7 +71,7 @@ function PieceSearch({ pieces, current }: { pieces: SearchPiece[]; current?: str
             <CommandEmpty>Nothing matches that.</CommandEmpty>
             <CommandGroup heading="Pages">
               {pages.map(({ href, name, added, updated }) => (
-                <CommandItem key={href} value={name} data-href={href} onSelect={() => go(href)}>
+                <CommandItem key={href} value={name} data-href={href} data-change-row onSelect={() => go(href)}>
                   {name}
                   <ChangeTag added={added} updated={updated} />
                 </CommandItem>
@@ -79,7 +79,7 @@ function PieceSearch({ pieces, current }: { pieces: SearchPiece[]; current?: str
             </CommandGroup>
             <CommandGroup heading="Pieces">
               {pieces.map(({ slug, name, added, updated }) => (
-                <CommandItem key={slug} value={name} data-href={`/library/${slug}`} onSelect={() => go(`/library/${slug}`)}>
+                <CommandItem key={slug} value={name} data-href={`/library/${slug}`} data-change-row onSelect={() => go(`/library/${slug}`)}>
                   {name}
                   <ChangeTag added={added} updated={updated} />
                   {slug === current && <CommandShortcut className="tracking-normal">This page</CommandShortcut>}
