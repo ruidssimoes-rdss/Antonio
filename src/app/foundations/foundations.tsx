@@ -11,7 +11,6 @@ import {
   LayersIcon,
   MoonIcon,
   PaletteIcon,
-  SliderHorizontalIcon,
   TypeIcon,
   type IconComponent,
 } from "@/components/icons"
@@ -24,7 +23,6 @@ import {
   FocusArt,
   IconsArt,
   MarksArt,
-  MotionArt,
   SizeArt,
   SpacingArt,
   StatesArt,
@@ -38,7 +36,6 @@ import {
   FocusSpecimen,
   IconsSpecimen,
   MarksSpecimen,
-  MotionSpecimen,
   SizeSpecimen,
   SpacingSpecimen,
   StatesSpecimen,
@@ -98,29 +95,6 @@ Night: --paper-shadow: ${night["paper-shadow"]};
 
 /* Overlay, the Dialog */
 className="bg-popover ring-1 ring-foreground/10"`
-
-const motionCode = `/* Motion variables, in globals.css (Day and Night alike) */
---ease-drum: cubic-bezier(.2,.7,.2,1);   /* arriving: fast start, long settle */
---ease-even: cubic-bezier(.4,0,.2,1);    /* resizing or leaving */
---duration-overlay: 100ms;  /* overlays leaving, tooltip out */
---duration-quick: 150ms;    /* colour, content entering, tooltip in, ticks in */
---duration-move: 300ms;     /* anything that travels or resizes, ticks out */
---duration-theme: 400ms;    /* the Day and Night reveal only */
---grain: url(...);          /* fine noise over glass surfaces */
-
-/* Utilities */
-ease-drum  ease-even  duration-overlay  duration-quick  duration-move
-
-/* The rule */
-Fades, short transitions and one moving highlight per control.
-Springy: only the Slider (thumb spring, swaying tag, rubber stretch)
-and the Switch (squish).
-Day and Night is a circle reveal from the toggle.
-Nothing moves on page load or resize, only on a change the user makes.
-Reduced motion: highlights jump, content only fades, the theme swaps at once.
-
-/* The Slider spring, in slider.tsx */
-${code.springs}`
 
 const dayAndNightCode = `/* Night ceiling: nothing lighter than 300. */
 .dark {
@@ -220,15 +194,6 @@ const foundations: Foundation[] = [
     Art: ElevationArt,
     Specimen: ElevationSpecimen,
     code: elevationCode,
-  },
-  {
-    slug: "motion",
-    name: "Motion",
-    icon: SliderHorizontalIcon,
-    why: "Short fades. Springs on the Slider and Switch.",
-    Art: MotionArt,
-    Specimen: MotionSpecimen,
-    code: motionCode,
   },
   {
     slug: "day-and-night",

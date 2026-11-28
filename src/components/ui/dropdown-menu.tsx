@@ -6,6 +6,7 @@ import { cn } from "cn"
 import { ChevronRightIcon } from "@/components/icons"
 import { useGenie, useMergedRefs } from "@/components/ui/use-genie"
 import { useGlideHighlight } from "@/components/ui/use-glide-highlight"
+import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 
 // Menu B, shared by Dropdown Menu, Context Menu and Menubar.
 // Paper: the popover surface, a 1px paper edge, 12px corners, 6px padding.
@@ -99,6 +100,7 @@ function DropdownMenuContent({
   >) {
   const glide = useMenuGlide<HTMLDivElement>()
   const popup = useMergedRefs(glide, useGenie<HTMLDivElement>(), ref)
+  const reducedScope = useReducedMotionAttribute()
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner
@@ -110,6 +112,7 @@ function DropdownMenuContent({
       >
         <MenuPrimitive.Popup
           ref={popup}
+          {...reducedScope}
           data-slot="dropdown-menu-content"
           className={cn(
             "relative z-50 max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none",

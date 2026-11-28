@@ -13,6 +13,7 @@ const spinnerCss = `
 [data-spinner=pixels]{--spinner-base:1.2}
 [data-spinner=arc]{--spinner-base:1.4}
 @media (prefers-reduced-motion: reduce){[data-slot=spinner]{--spinner-scale:calc(3 / var(--spinner-base))}}
+[data-reduced-motion] [data-slot=spinner]{--spinner-scale:calc(3 / var(--spinner-base))}
 [data-slot=spinner] i{display:block;background:currentColor}
 [data-spinner=ticks] i{position:absolute;left:46%;top:0;width:8%;height:28%;border-radius:2px;transform-origin:50% 178%;opacity:.15;animation:antonio-spinner-tick calc(var(--spinner-scale)*1s) linear infinite}
 [data-spinner=ring] svg{animation:antonio-spinner-turn calc(var(--spinner-scale)*.7s) linear infinite}

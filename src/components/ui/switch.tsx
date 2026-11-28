@@ -5,8 +5,7 @@ import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import { cn } from "cn"
 
 import { motionMs } from "@/components/ui/use-glide-highlight"
-
-const reducedQuery = "(prefers-reduced-motion: reduce)"
+import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 // Where the thumb rests, in px from the left of the track's inside.
 function restOf(thumb: HTMLElement, checked: boolean) {
@@ -27,13 +26,12 @@ function useSquish() {
   React.useEffect(() => {
     const thumb = root?.querySelector<HTMLElement>("[data-slot=switch-thumb]")
     if (!root || !thumb) return
-    const reduce = window.matchMedia(reducedQuery)
     let checked = root.hasAttribute("data-checked")
     // Set while a drag is in hand, so the flip it causes starts from the pointer.
     let from: number | null = null
 
     function squish(start: number, end: number) {
-      if (!thumb || reduce.matches) return
+      if (!thumb || prefersReducedMotion(root)) return
       const mid = (start + end) / 2
       const travel = Math.abs(end - start) > 0.5
       const origin = end > start ? "left center" : "right center"
@@ -68,7 +66,7 @@ function useSquish() {
     let swallow = false
 
     function onPointerDown(event: PointerEvent) {
-      if (!root || !thumb || event.button !== 0 || root.hasAttribute("data-disabled") || reduce.matches) return
+      if (!root || !thumb || event.button !== 0 || root.hasAttribute("data-disabled") || prefersReducedMotion(root)) return
       const track = thumb.parentElement
       if (!track) return
       const startX = event.clientX
