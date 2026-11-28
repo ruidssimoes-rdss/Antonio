@@ -39,7 +39,8 @@ const maxWidths: Record<Width, number | undefined> = { phone: 390, tablet: 768, 
 const icon = { className: "size-3.5" }
 
 // The code panel's open or closed choice lives on <html data-code-panel>,
-// set before paint by the Library layout, and in localStorage.
+// set before paint by the Library layout, and in localStorage. It starts
+// closed until someone opens it.
 const codePanelKey = "antonio:code-panel"
 const listeners = new Set<() => void>()
 
@@ -50,7 +51,7 @@ function codePanelOpen() {
     try {
       stored = localStorage.getItem(codePanelKey)
     } catch {}
-    root.dataset.codePanel = stored === "closed" ? "closed" : "open"
+    root.dataset.codePanel = stored === "open" ? "open" : "closed"
   }
   return root.dataset.codePanel !== "closed"
 }
@@ -262,7 +263,7 @@ function Workbench({
   code: string
   children: ReactNode
 }) {
-  const codeOpen = useSyncExternalStore(subscribe, codePanelOpen, () => true)
+  const codeOpen = useSyncExternalStore(subscribe, codePanelOpen, () => false)
   const mounted = useSyncExternalStore(noop, () => true, () => false)
   const { resolvedTheme } = useTheme()
   const [previewDark, setPreviewDark] = useState<boolean | null>(null)

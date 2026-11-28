@@ -8,8 +8,8 @@ const links = [
   ...behaviours.map(({ slug, name, icon: Icon, added }) => ({ href: `/motion/${slug}`, name, icon: <Icon />, added })),
 ]
 
-// The same pre-paint script as the Library's: a closed code panel stays closed.
-const codePanelScript = `try{if(localStorage.getItem("antonio:code-panel")==="closed")document.documentElement.dataset.codePanel="closed"}catch(e){}`
+// The same pre-paint script as the Library's: the code panel starts closed.
+const codePanelScript = `try{document.documentElement.dataset.codePanel=localStorage.getItem("antonio:code-panel")==="open"?"open":"closed"}catch(e){document.documentElement.dataset.codePanel="closed"}`
 
 export default function MotionLayout({ children }: LayoutProps<"/motion">) {
   return (

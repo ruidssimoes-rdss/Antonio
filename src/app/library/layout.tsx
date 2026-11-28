@@ -13,9 +13,9 @@ const links = [
   })),
 ]
 
-// Runs before the first paint: a closed code panel stays closed on load,
-// with no flash of it open. The workbench keeps the attribute in step.
-const codePanelScript = `try{if(localStorage.getItem("antonio:code-panel")==="closed")document.documentElement.dataset.codePanel="closed"}catch(e){}`
+// Runs before the first paint: the code panel starts closed unless it was
+// left open, with no flash. The workbench keeps the attribute in step.
+const codePanelScript = `try{document.documentElement.dataset.codePanel=localStorage.getItem("antonio:code-panel")==="open"?"open":"closed"}catch(e){document.documentElement.dataset.codePanel="closed"}`
 
 // The same for the overview's List or Grid choice: Grid shows Grid at once.
 const libraryViewScript = `try{if(localStorage.getItem("antonio:library-view")==="grid")document.documentElement.dataset.libraryView="grid"}catch(e){}`
