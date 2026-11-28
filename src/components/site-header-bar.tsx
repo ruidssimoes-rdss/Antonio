@@ -42,8 +42,8 @@ function SiteHeaderBar({ pieces }: { pieces: SearchPiece[] }) {
   const hover = useFluidHover<HTMLElement>({ rows: "a", axis: "x" })
   const dock = useMergedRefs(selected, hover)
 
-  // The landing and the bare piece previews have no top bar.
-  if (pathname === "/" || /^\/library\/[^/]+\/preview$/.test(pathname)) return null
+  // The landing, the bare piece previews and the lab pages have no top bar.
+  if (pathname === "/" || /^\/library\/[^/]+\/preview$/.test(pathname) || pathname.startsWith("/lab")) return null
 
   const active = sections.find(({ href }) => pathname.startsWith(href))?.href
   const current = pieces.find(({ slug }) => pathname === `/library/${slug}`)?.slug
@@ -96,4 +96,4 @@ function SiteHeaderBar({ pieces }: { pieces: SearchPiece[] }) {
   )
 }
 
-export { SiteHeaderBar, isPiecePage }
+export { SiteHeaderBar, isPiecePage, sections }
