@@ -5,6 +5,7 @@ import { Fragment, useState, useSyncExternalStore, type CSSProperties, type Reac
 import { cn } from "cn"
 
 import { ChangeTag } from "@/components/change-tag"
+import { Tile, TileIcon } from "@/components/tile"
 import { ArrowUpRightIcon, FilterLinesIcon, GridViewIcon, ListViewIcon } from "@/components/icons"
 import {
   DropdownMenu,
@@ -196,21 +197,12 @@ function ListView({ items }: { items: OverviewItem[] }) {
 // Five columns (three below 1024, two below 640), A to Z row by row.
 function GridView({ items }: { items: OverviewItem[] }) {
   return (
-    <ul className="hidden grid-cols-2 gap-x-5 gap-y-8 in-data-[library-view=grid]:grid sm:grid-cols-3 lg:grid-cols-5">
+    <ul className="hidden grid-cols-2 gap-5 in-data-[library-view=grid]:grid sm:grid-cols-3 lg:grid-cols-5">
       {items.map(({ slug, name, icon, added, updated }) => (
         <li key={slug} className="min-w-0">
-          <Link href={`/library/${slug}`} className="group flex flex-col gap-2.5 rounded-xl">
-            <span className="flex h-[150px] items-center justify-center rounded-xl bg-accent ring-foreground/15 ring-inset group-hover:ring-1 group-focus-visible:ring-1 [&_svg]:size-7">
-              {icon}
-            </span>
-            <span className="flex items-center justify-between gap-2 text-sm font-medium">
-              <span className="flex min-w-0 items-center gap-1.5">
-                <span className="truncate">{name}</span>
-                <ChangeTag added={added} updated={updated} />
-              </span>
-              <ArrowUpRightIcon className="size-3.5 shrink-0 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" />
-            </span>
-          </Link>
+          <Tile href={`/library/${slug}`} name={name} tag={<ChangeTag added={added} updated={updated} />}>
+            <TileIcon>{icon}</TileIcon>
+          </Tile>
         </li>
       ))}
     </ul>
