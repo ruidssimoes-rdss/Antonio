@@ -7,17 +7,17 @@ import { FilterAdd, FilterBar, FilterChip, FilterClear, FilterOptions } from "@/
 import { Row } from "./row"
 
 const fields = [
-  { field: "Status", options: ["Built", "In review", "Draft"] },
-  { field: "Group", options: ["Actions", "Inputs", "Layout"] },
-  { field: "Owner", options: ["Tomás Amaro", "Unassigned"] },
+  { field: "Status", options: ["Confirmed", "Weather hold", "Refunded"] },
+  { field: "Lesson", options: ["Beginner", "Improver", "Private"] },
+  { field: "Instructor", options: ["Miguel Costa", "Unassigned"] },
 ]
 
 type Filter = { field: string; value: string }
 
 function FilterBarDemo() {
   const [filters, setFilters] = React.useState<Filter[]>([
-    { field: "Status", value: "In review" },
-    { field: "Owner", value: "Tomás Amaro" },
+    { field: "Status", value: "Weather hold" },
+    { field: "Instructor", value: "Miguel Costa" },
   ])
   const add = React.useRef<HTMLButtonElement>(null)
 
@@ -38,7 +38,7 @@ function FilterBarDemo() {
     <div className="flex w-xl max-w-full flex-col gap-8">
       <Row label="Active filters, add filter, Clear all">
         <div className="flex w-full flex-col gap-3">
-          <FilterBar aria-label="Filters for pieces">
+          <FilterBar aria-label="Filters for bookings">
             {filters.map((filter) => (
               <FilterChip
                 key={`${filter.field}-${filter.value}`}
@@ -68,14 +68,14 @@ function FilterBarDemo() {
             )}
           </FilterBar>
           <p className="text-xs text-muted-foreground" aria-live="polite">
-            {filters.length === 0 ? "Showing all 104 pieces" : `${filters.length} ${filters.length === 1 ? "filter" : "filters"} on`}
+            {filters.length === 0 ? "Showing all 104 bookings" : `${filters.length} ${filters.length === 1 ? "filter" : "filters"} on`}
           </p>
         </div>
       </Row>
       <Row label="No filters yet">
-        <FilterBar aria-label="Filters for tokens">
+        <FilterBar aria-label="Filters for schools">
           <FilterAdd>
-            <FilterOptions field="Mode" options={["Day", "Night"]} selected={[]} onToggle={() => {}} />
+            <FilterOptions field="Place" options={["Ericeira", "Peniche"]} selected={[]} onToggle={() => {}} />
           </FilterAdd>
         </FilterBar>
       </Row>

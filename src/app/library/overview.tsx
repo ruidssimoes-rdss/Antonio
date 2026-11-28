@@ -4,6 +4,8 @@ import Link from "next/link"
 import { Fragment, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react"
 import { cn } from "cn"
 
+import { ChangeTag } from "@/components/change-tag"
+import { Tile, TileIcon } from "@/components/tile"
 import { ArrowUpRightIcon, FilterLinesIcon, GridViewIcon, ListViewIcon } from "@/components/icons"
 import {
   DropdownMenu,
@@ -16,10 +18,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
 
 import type { Group } from "./pieces"
 
-type OverviewItem = { slug: string; name: string; group: Group; icon: ReactNode }
+type OverviewItem = { slug: string; name: string; group: Group; icon: ReactNode; added?: string; updated?: string }
 
 type View = "list" | "grid"
 
@@ -162,21 +165,27 @@ function TypeFilter({
 
 // Six columns (three below 1024, two below 640), filled A to Z down each
 // column: the row count for each width is worked out from the item count.
+// Hover is António's fluid hover over the whole grid: the highlight glides to
+// the row nearest the pointer, across columns too.
 function ListView({ items }: { items: OverviewItem[] }) {
   const rows = (columns: number) => Math.max(1, Math.ceil(items.length / columns))
   const style = { "--rows-2": rows(2), "--rows-3": rows(3), "--rows-6": rows(6) } as CSSProperties
+  const hover = useFluidHover<HTMLUListElement>({ rows: "a", axis: "both" })
   return (
     <ul
+      ref={hover}
       style={style}
-      className="grid grid-flow-col grid-cols-2 grid-rows-[repeat(var(--rows-2),30px)] gap-x-1.5 gap-y-2.5 in-data-[library-view=grid]:hidden sm:grid-cols-3 sm:grid-rows-[repeat(var(--rows-3),30px)] lg:grid-cols-6 lg:grid-rows-[repeat(var(--rows-6),30px)]"
+      className="relative grid grid-flow-col grid-cols-2 grid-rows-[repeat(var(--rows-2),30px)] gap-x-1.5 gap-y-2.5 in-data-[library-view=grid]:hidden sm:grid-cols-3 sm:grid-rows-[repeat(var(--rows-3),30px)] lg:grid-cols-6 lg:grid-rows-[repeat(var(--rows-6),30px)]"
     >
-      {items.map(({ slug, name }) => (
+      <li aria-hidden="true" role="none" data-fluid-mark="hover" className={cn(fluidMark, "bg-muted")} />
+      {items.map(({ slug, name, added, updated }) => (
         <li key={slug} className="min-w-0">
           <Link
             href={`/library/${slug}`}
-            className="group relative flex h-[30px] items-center rounded-md pr-7 pl-2.5 text-sm hover:bg-muted focus-visible:bg-muted"
+            className="group relative flex h-[30px] items-center gap-1.5 rounded-md pr-7 pl-2.5 text-sm"
           >
             <span className="truncate">{name}</span>
+            <ChangeTag added={added} updated={updated} />
             <ArrowUpRightIcon className="absolute right-2.5 size-3.5 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" />
           </Link>
         </li>
@@ -188,18 +197,12 @@ function ListView({ items }: { items: OverviewItem[] }) {
 // Five columns (three below 1024, two below 640), A to Z row by row.
 function GridView({ items }: { items: OverviewItem[] }) {
   return (
-    <ul className="hidden grid-cols-2 gap-x-5 gap-y-8 in-data-[library-view=grid]:grid sm:grid-cols-3 lg:grid-cols-5">
-      {items.map(({ slug, name, icon }) => (
+    <ul className="hidden grid-cols-2 gap-5 in-data-[library-view=grid]:grid sm:grid-cols-3 lg:grid-cols-5">
+      {items.map(({ slug, name, icon, added, updated }) => (
         <li key={slug} className="min-w-0">
-          <Link href={`/library/${slug}`} className="group flex flex-col gap-2.5 rounded-xl">
-            <span className="flex h-[150px] items-center justify-center rounded-xl bg-accent ring-foreground/15 ring-inset group-hover:ring-1 group-focus-visible:ring-1 [&_svg]:size-7">
-              {icon}
-            </span>
-            <span className="flex items-center justify-between gap-2 text-sm font-medium">
-              <span className="truncate">{name}</span>
-              <ArrowUpRightIcon className="size-3.5 shrink-0 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" />
-            </span>
-          </Link>
+          <Tile href={`/library/${slug}`} name={name} tag={<ChangeTag added={added} updated={updated} />}>
+            <TileIcon>{icon}</TileIcon>
+          </Tile>
         </li>
       ))}
     </ul>

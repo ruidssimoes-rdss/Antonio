@@ -23,9 +23,9 @@ function TooltipDemo() {
     <Row label="Default">
       <Tooltip>
         <TooltipTrigger render={<Button variant="outline" />}>
-          Add to Library
+          Add to timetable
         </TooltipTrigger>
-        <TooltipContent>Adds Card to the Library page</TooltipContent>
+        <TooltipContent>Adds the Beginner lesson to Sat 5 Dec</TooltipContent>
       </Tooltip>
     </Row>
     <Row label="Sides">
@@ -34,26 +34,26 @@ function TooltipDemo() {
           <TooltipTrigger render={<Button variant="outline" />}>
             {name}
           </TooltipTrigger>
-          <TooltipContent side={side}>neutral/control-hover</TooltipContent>
+          <TooltipContent side={side}>Ericeira, 1.2 m swell</TooltipContent>
         </Tooltip>
       ))}
     </Row>
     <Row label="With a hint">
       <Tooltip>
         <TooltipTrigger render={<Button variant="outline" />}>
-          Library
+          Schools
         </TooltipTrigger>
-        <TooltipContent hint="Every piece, A to Z">Library</TooltipContent>
+        <TooltipContent hint="Every school, north to south">Schools</TooltipContent>
       </Tooltip>
     </Row>
     <Row label="On an icon button">
       <Tooltip>
         <TooltipTrigger
-          render={<Button variant="ghost" size="icon" aria-label="Token info" />}
+          render={<Button variant="ghost" size="icon" aria-label="Tide info" />}
         >
           <InfoIcon />
         </TooltipTrigger>
-        <TooltipContent>#E1E1E1 in Day mode</TooltipContent>
+        <TooltipContent>High tide at 14:20</TooltipContent>
       </Tooltip>
     </Row>
     <Row label="With a shortcut">
@@ -64,7 +64,7 @@ function TooltipDemo() {
           <SaveIcon />
         </TooltipTrigger>
         <TooltipContent>
-          Save token <Kbd>S</Kbd>
+          Save lesson <Kbd>S</Kbd>
         </TooltipContent>
       </Tooltip>
     </Row>
@@ -75,7 +75,7 @@ function TooltipDemo() {
             Tag release
           </Button>
         </TooltipTrigger>
-        <TooltipContent>Release 1.0 tag is due Fri 4 Dec</TooltipContent>
+        <TooltipContent>Maré 2.4 tag is due Fri 4 Dec</TooltipContent>
       </Tooltip>
     </Row>
     </>

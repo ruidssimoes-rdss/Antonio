@@ -1,7 +1,7 @@
 import {
   FileSearchIcon,
   FileTextIcon,
-  PaletteIcon,
+  FileWarningIcon,
   TagIcon,
   TerminalIcon,
 } from "@/components/icons"
@@ -28,26 +28,26 @@ function TraceDemo() {
           <TraceIcon>
             <FileTextIcon />
           </TraceIcon>
-          <TraceTitle>Read globals.css</TraceTitle>
+          <TraceTitle>Read lib/tides/forecast.ts</TraceTitle>
           <TraceDescription>0.4s</TraceDescription>
         </TraceLine>
         <TraceLine status="running">
           <TraceIcon>
             <FileSearchIcon />
           </TraceIcon>
-          <TraceTitle>Checking 63 pieces for Night mode</TraceTitle>
+          <TraceTitle>Checking 42 bookings for weather holds</TraceTitle>
         </TraceLine>
         <TraceLine status="error">
           <TraceIcon>
-            <PaletteIcon />
+            <FileWarningIcon />
           </TraceIcon>
-          <TraceTitle>Card has no Night border value</TraceTitle>
+          <TraceTitle>Peniche has no swell reading for Sat</TraceTitle>
         </TraceLine>
         <TraceLine status="pending">
           <TraceIcon>
             <TagIcon />
           </TraceIcon>
-          <TraceTitle>Tag Release 1.0</TraceTitle>
+          <TraceTitle>Tag Maré 2.4</TraceTitle>
         </TraceLine>
       </Trace>
     </Row>
@@ -59,24 +59,24 @@ function TraceDemo() {
               <TraceIcon>
                 <TerminalIcon />
               </TraceIcon>
-              <TraceTitle>Ran npx tsc --noEmit</TraceTitle>
+              <TraceTitle>Ran the type check on mare-app</TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
           <TraceCollapsibleContent>
-            No type errors in the Library.
+            No type errors in app/bookings.
           </TraceCollapsibleContent>
         </TraceCollapsible>
         <TraceCollapsible defaultOpen>
           <TraceCollapsibleTrigger>
             <TraceLine status="error">
               <TraceIcon>
-                <PaletteIcon />
+                <FileWarningIcon />
               </TraceIcon>
-              <TraceTitle>Checked neutral/control-hover, 1 issue</TraceTitle>
+              <TraceTitle>Checked Peniche payouts, 1 issue</TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
           <TraceCollapsibleContent>
-            Day is #E1E1E1. Night has no value yet.
+            November is €1,240.00. December has no invoice yet.
           </TraceCollapsibleContent>
         </TraceCollapsible>
       </Trace>

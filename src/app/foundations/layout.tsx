@@ -4,8 +4,13 @@ import { LibraryShell } from "@/app/library/shell"
 import { foundations } from "./foundations"
 
 const links = [
-  { href: "/foundations", name: "Overview", icon: <LayoutDashboardIcon /> },
-  ...foundations.map(({ slug, name, icon: Icon }) => ({ href: `/foundations/${slug}`, name, icon: <Icon /> })),
+  { href: "/foundations", name: "Overview", icon: <LayoutDashboardIcon />, updated: "2026-11-28" },
+  ...foundations.map(({ slug, name, icon: Icon, updated }) => ({
+    href: `/foundations/${slug}`,
+    name,
+    icon: <Icon />,
+    updated,
+  })),
 ]
 
 // The same pre-paint script as the Library's: a closed code panel stays closed.

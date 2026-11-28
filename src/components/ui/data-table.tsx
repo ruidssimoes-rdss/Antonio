@@ -4,12 +4,14 @@ import * as React from "react"
 import { cn } from "cn"
 import {
   columnFilteringFeature,
+  columnOrderingFeature,
   columnVisibilityFeature,
   createColumnHelper,
   createFilteredRowModel,
   createPaginatedRowModel,
   createSortedRowModel,
   filterFn_includesString,
+  functionalUpdate,
   metaHelper,
   rowPaginationFeature,
   rowSelectionFeature,
@@ -21,17 +23,33 @@ import {
   useTable,
   type Column,
   type ColumnDef,
+  type ColumnOrderState,
+  type ColumnVisibilityState,
   type Row,
   type ReactTable,
+  type Updater,
 } from "@tanstack/react-table"
 
 import {
   ArrowDownIcon,
+  ArrowLeftIcon,
+  ArrowLeftToLineIcon,
+  ArrowRightIcon,
+  ArrowRightToLineIcon,
   ArrowUpIcon,
+  CalendarIcon,
+  CheckIcon,
   ChevronDownIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   ChevronsUpDownIcon,
+  CircleDotIcon,
+  EyeOffIcon,
+  FilterLinesIcon,
+  HashIcon,
+  TypeIcon,
+  UserIcon,
+  XIcon,
 } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -40,9 +58,14 @@ import {
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuGroup,
+  DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import { SearchInput } from "@/components/ui/search-input"
 import {
   Table,
@@ -52,11 +75,15 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
-// Data Table: shadcn's Data Table recipe on TanStack Table v9 and António's
-// Table. Sorting, a text filter on one column (Search Input), row selection
-// with Checkbox, a column menu, pagination and an empty slot. The features are
-// fixed, so columns are typed against dataTableFeatures.
+// Data Table: shadcn's Data Table recipe on António's Table. Every table
+// sorts, filters, selects rows, pages, and lets people resize, reorder and
+// hide columns. Each column header is a button that opens a menu (sort,
+// filter that column, move, hide) and can be dragged sideways to reorder.
+// With an id, widths, order and hidden columns are kept in localStorage.
+
+type DataTableKind = "text" | "number" | "date" | "status" | "person"
 
 const dataTableFeatures = tableFeatures({
   rowSortingFeature,
@@ -67,51 +94,44 @@ const dataTableFeatures = tableFeatures({
   filterFns: { includesString: filterFn_includesString },
   rowSelectionFeature,
   columnVisibilityFeature,
+  columnOrderingFeature,
   rowPaginationFeature,
   paginatedRowModel: createPaginatedRowModel(),
-  // meta.label names a column in the column menu when its header is not text.
-  columnMeta: metaHelper<{ label?: string }>(),
+  // label names a column when its header is not text; align "end" for
+  // numbers; kind picks the header icon; fixed columns (selection, actions)
+  // do not resize, move or open a menu.
+  columnMeta: metaHelper<{ label?: string; align?: "start" | "end"; kind?: DataTableKind; fixed?: boolean }>(),
 })
 
 type DataTableFeatures = typeof dataTableFeatures
+type DataTableColumn<TData extends object> = Column<DataTableFeatures, TData>
+
+const kindIcons = {
+  text: TypeIcon,
+  number: HashIcon,
+  date: CalendarIcon,
+  status: CircleDotIcon,
+  person: UserIcon,
+} satisfies Record<DataTableKind, React.ComponentType<{ className?: string }>>
+
+// Columns are never narrower than this, by drag, keys or fit.
+const minWidth = 64
+// One Arrow key press on a resize edge.
+const keyStep = 8
+// The pointer travels this far on a header before it counts as a drag.
+const dragSlop = 4
 
 function createDataTableColumns<TData extends object>() {
   return createColumnHelper<DataTableFeatures, TData>()
 }
 
-// The column's name for the column menu: meta.label, else its header when
-// that is text, else its id.
-function columnName<TData extends object>(column: Column<DataTableFeatures, TData>) {
+// The column's name: meta.label, else its header when that is text, else its id.
+function columnName<TData extends object>(column: DataTableColumn<TData>) {
   const header = column.columnDef.header
   return column.columnDef.meta?.label ?? (typeof header === "string" ? header : column.id)
 }
 
-// A sortable heading: a ghost button that cycles ascending, descending and
-// off. aria-sort sits on the th (see DataTable).
-function DataTableColumnHeader<TData extends object, TValue>({
-  column,
-  title,
-  align = "start",
-}: {
-  column: Column<DataTableFeatures, TData, TValue>
-  title: string
-  align?: "start" | "end"
-}) {
-  if (!column.getCanSort()) return <span>{title}</span>
-  const sorted = column.getIsSorted()
-  const Icon = sorted === "asc" ? ArrowUpIcon : sorted === "desc" ? ArrowDownIcon : ChevronsUpDownIcon
-  return (
-    <Button
-      variant="ghost"
-      size="sm"
-      onClick={column.getToggleSortingHandler()}
-      className={cn("-mx-2 font-medium", align === "end" && "flex-row-reverse")}
-    >
-      {title}
-      <Icon className={cn(!sorted && "text-muted-foreground")} />
-    </Button>
-  )
-}
+const isFixed = <TData extends object>(column: DataTableColumn<TData>) => Boolean(column.columnDef.meta?.fixed)
 
 // The selection column: a select-all box for the page in the header and a
 // box per row.
@@ -120,6 +140,8 @@ function dataTableSelectColumn<TData extends object>(): ColumnDef<DataTableFeatu
     id: "select",
     enableSorting: false,
     enableHiding: false,
+    enableColumnFilter: false,
+    meta: { fixed: true },
     header: ({ table }) => (
       <Checkbox
         aria-label="Select all rows on this page"
@@ -138,29 +160,67 @@ function dataTableSelectColumn<TData extends object>(): ColumnDef<DataTableFeatu
   }
 }
 
-function DataTableColumnMenu<TData extends object>({ table }: { table: ReactTable<DataTableFeatures, TData> }) {
+// What an id keeps between visits.
+type Stored = { widths: Record<string, number>; order: ColumnOrderState; hidden: ColumnVisibilityState }
+
+const storageKey = (id: string) => `antonio:data-table:${id}`
+
+function readStored(id: string): Partial<Stored> {
+  try {
+    const raw = window.localStorage.getItem(storageKey(id))
+    const value: unknown = raw ? JSON.parse(raw) : null
+    return value && typeof value === "object" ? (value as Partial<Stored>) : {}
+  } catch {
+    return {}
+  }
+}
+
+function writeStored(id: string, stored: Stored) {
+  try {
+    window.localStorage.setItem(storageKey(id), JSON.stringify(stored))
+  } catch {
+    // Storage full or blocked: the layout lasts for this page only.
+  }
+}
+
+// Moves one column id before or after another in the full order.
+function moveColumn(order: string[], id: string, target: string, after: boolean) {
+  const next = order.filter((each) => each !== id)
+  const at = next.indexOf(target)
+  next.splice(after ? at + 1 : at, 0, id)
+  return next
+}
+
+function DataTableColumnMenu<TData extends object>({
+  table,
+  triggerRef,
+}: {
+  table: ReactTable<DataTableFeatures, TData>
+  triggerRef: React.Ref<HTMLButtonElement>
+}) {
+  const columns = table.getAllLeafColumns().filter((column) => column.getCanHide() && !isFixed(column))
+  const shown = columns.filter((column) => column.getIsVisible()).length
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" />}>
+      <DropdownMenuTrigger render={<Button ref={triggerRef} variant="outline" />}>
         Columns
         <ChevronDownIcon data-icon="inline-end" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-40">
+      <DropdownMenuContent align="end" className="w-44">
         <DropdownMenuGroup>
           <DropdownMenuLabel>Show columns</DropdownMenuLabel>
-          {table
-            .getAllLeafColumns()
-            .filter((column) => column.getCanHide())
-            .map((column) => (
-              <DropdownMenuCheckboxItem
-                key={column.id}
-                checked={column.getIsVisible()}
-                onCheckedChange={(checked) => column.toggleVisibility(checked)}
-                closeOnClick={false}
-              >
-                {columnName(column)}
-              </DropdownMenuCheckboxItem>
-            ))}
+          {columns.map((column) => (
+            <DropdownMenuCheckboxItem
+              key={column.id}
+              checked={column.getIsVisible()}
+              // At least one column stays on.
+              disabled={column.getIsVisible() && shown === 1}
+              onCheckedChange={(checked) => column.toggleVisibility(checked)}
+              closeOnClick={false}
+            >
+              {columnName(column)}
+            </DropdownMenuCheckboxItem>
+          ))}
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -205,117 +265,734 @@ function DataTablePagination<TData extends object>({ table }: { table: ReactTabl
   )
 }
 
+// A header drag in progress: the column, how far it has travelled, where it
+// started among the movable columns, where it would land, and the movable
+// headers' edges and the frame's left edge as they were when it started.
+type Edge = { left: number; right: number; width: number }
+type Drag = { id: string; dx: number; from: number; target: number; edges: Edge[]; frameLeft: number }
+
 function DataTable<TData extends object>({
+  id,
   columns,
   data,
   getRowId,
   filterColumn,
   filterPlaceholder = "Filter",
   pageSize = 5,
+  headerIcons = false,
   empty,
   className,
   bodyClassName,
 }: {
+  // Keeps widths, order and hidden columns between visits.
+  id?: string
   columns: ColumnDef<DataTableFeatures, TData>[]
   data: TData[]
   getRowId?: (row: TData) => string
   filterColumn?: string
   filterPlaceholder?: string
   pageSize?: number
+  // A small icon for each column's kind before its name.
+  headerIcons?: boolean
   empty?: React.ReactNode
   className?: string
   bodyClassName?: string
 }) {
+  const [columnOrder, setColumnOrder] = React.useState<ColumnOrderState>([])
+  const [columnVisibility, setColumnVisibility] = React.useState<ColumnVisibilityState>({})
+  // Widths people set, and widths measured from the first layout.
+  const [widths, setWidths] = React.useState<Record<string, number>>({})
+  const [measured, setMeasured] = React.useState<Record<string, number>>({})
+  const [loaded, setLoaded] = React.useState(false)
+  // Columns showing a filter field under the header row.
+  const [filtering, setFiltering] = React.useState<string[]>([])
+  const [focusFilter, setFocusFilter] = React.useState<string | null>(null)
+  const [menu, setMenu] = React.useState<string | null>(null)
+  const [drag, setDrag] = React.useState<Drag | null>(null)
+  const [reduced, setReduced] = React.useState(false)
+
+  // Every data column can be filtered from its menu, as text.
+  const allColumns = React.useMemo(
+    () =>
+      columns.map((column) =>
+        "accessorKey" in column || "accessorFn" in column ? { filterFn: "includesString" as const, ...column } : column
+      ),
+    [columns]
+  )
+
   const table = useTable({
     features: dataTableFeatures,
-    columns,
+    columns: allColumns,
     data,
     getRowId,
     initialState: { pagination: { pageIndex: 0, pageSize } },
+    state: { columnOrder, columnVisibility },
+    onColumnOrderChange: (updater: Updater<ColumnOrderState>) => setColumnOrder((old) => functionalUpdate(updater, old)),
+    onColumnVisibilityChange: (updater: Updater<ColumnVisibilityState>) =>
+      setColumnVisibility((old) => functionalUpdate(updater, old)),
   })
+
+  const tableRef = React.useRef<HTMLTableElement>(null)
+  const frameRef = React.useRef<HTMLDivElement>(null)
+  const columnsButton = React.useRef<HTMLButtonElement>(null)
+  const cols = React.useRef(new Map<string, HTMLTableColElement>())
+  const heads = React.useRef(new Map<string, HTMLTableCellElement>())
+  const buttons = React.useRef(new Map<string, HTMLButtonElement>())
+  const filterInputs = React.useRef(new Map<string, HTMLInputElement>())
+  // Where focus goes when the header menu closes.
+  const afterMenu = React.useRef<"header" | "filter" | "columns">("header")
+  const suppressClick = React.useRef(false)
 
   const filter = filterColumn ? table.getColumn(filterColumn) : undefined
   const rows = table.getRowModel().rows
-  const visible = table.getVisibleLeafColumns().length
+  const leaves = table.getVisibleLeafColumns()
+  const movable = leaves.filter((column) => !isFixed(column))
+  const width = (columnId: string) => widths[columnId] ?? measured[columnId]
+  // Fixed layout once every shown column has a width; until then the
+  // browser lays the table out and the missing widths are measured.
+  const fixed = loaded && leaves.every((column) => width(column.id) !== undefined)
+  const total = leaves.reduce((sum, column) => sum + (width(column.id) ?? 0), 0)
+
+  // The stored layout, before the first paint.
+  React.useLayoutEffect(() => {
+    if (id) {
+      const stored = readStored(id)
+      // Storage is read before the first paint, so the stored layout never flashes.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (stored.widths) setWidths(stored.widths)
+      if (Array.isArray(stored.order)) setColumnOrder(stored.order)
+      if (stored.hidden) setColumnVisibility(stored.hidden)
+    }
+    setLoaded(true)
+  }, [id])
+
+  // Measures the shown columns that have no width yet.
+  const missing = loaded ? leaves.filter((column) => width(column.id) === undefined).map((column) => column.id) : []
+  const missingKey = missing.join(" ")
+  React.useLayoutEffect(() => {
+    if (!missingKey) return
+    const next: Record<string, number> = {}
+    for (const columnId of missingKey.split(" ")) {
+      const head = heads.current.get(columnId)
+      const column = table.getColumn(columnId)
+      if (!head || !column) continue
+      // Rounded up: a fraction short would cut the text with an ellipsis.
+      const natural = Math.ceil(head.getBoundingClientRect().width)
+      // Fixed columns (selection, actions) keep their natural width.
+      next[columnId] = isFixed(column) ? natural : Math.max(minWidth, natural)
+    }
+    // Measured from the layout, before paint: the documented use of a layout effect.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMeasured((old) => ({ ...old, ...next }))
+  }, [missingKey, table])
+
+  // Widths measured before the web font arrived are too narrow: measure
+  // again once it has. Widths people set are kept.
+  React.useEffect(() => {
+    let live = true
+    document.fonts?.ready.then(() => {
+      if (live) setMeasured({})
+    })
+    return () => {
+      live = false
+    }
+  }, [])
+
+  React.useEffect(() => {
+    if (id && loaded) writeStored(id, { widths, order: columnOrder, hidden: columnVisibility })
+  }, [id, loaded, widths, columnOrder, columnVisibility])
+
+  // A filter field opened from a header menu takes focus.
+  React.useEffect(() => {
+    if (!focusFilter) return
+    const frame = requestAnimationFrame(() => {
+      filterInputs.current.get(focusFilter)?.focus()
+      setFocusFilter(null)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [focusFilter])
+
+  function setWidth(columnId: string, next: number) {
+    setWidths((old) => ({ ...old, [columnId]: Math.max(minWidth, Math.ceil(next)) }))
+  }
+
+  // Fits a column to its widest content on this page: for one synchronous
+  // layout the table is laid out at its natural size, then put back.
+  function fit(columnId: string) {
+    const element = tableRef.current
+    const col = cols.current.get(columnId)
+    const head = heads.current.get(columnId)
+    if (!element || !col || !head) return
+    const before = { layout: element.style.tableLayout, width: element.style.width, col: col.style.width }
+    element.style.tableLayout = "auto"
+    element.style.width = "max-content"
+    col.style.width = ""
+    const natural = head.getBoundingClientRect().width
+    element.style.tableLayout = before.layout
+    element.style.width = before.width
+    col.style.width = before.col
+    setWidth(columnId, natural)
+  }
+
+  function startResize(event: React.PointerEvent<HTMLElement>, columnId: string) {
+    if (event.button !== 0) return
+    event.preventDefault()
+    const handle = event.currentTarget
+    handle.setPointerCapture(event.pointerId)
+    const startX = event.clientX
+    const startWidth = width(columnId) ?? heads.current.get(columnId)?.getBoundingClientRect().width ?? minWidth
+    handle.dataset.dragging = ""
+    const move = (moveEvent: PointerEvent) => setWidth(columnId, startWidth + moveEvent.clientX - startX)
+    const end = () => {
+      delete handle.dataset.dragging
+      handle.removeEventListener("pointermove", move)
+      handle.removeEventListener("pointerup", end)
+      handle.removeEventListener("pointercancel", end)
+    }
+    handle.addEventListener("pointermove", move)
+    handle.addEventListener("pointerup", end)
+    handle.addEventListener("pointercancel", end)
+  }
+
+  function fullOrder() {
+    return columnOrder.length ? columnOrder : table.getAllLeafColumns().map((column) => column.id)
+  }
+
+  // Header drag: past a few pixels the header follows the pointer, the
+  // others make room and a marker shows where it lands.
+  function startDrag(event: React.PointerEvent<HTMLButtonElement>, columnId: string) {
+    if (event.button !== 0 || event.pointerType === "touch") return
+    const from = movable.findIndex((column) => column.id === columnId)
+    if (from < 0) return
+    const edges: Edge[] = []
+    for (const column of movable) {
+      const rect = heads.current.get(column.id)?.getBoundingClientRect()
+      if (!rect) return
+      edges.push({ left: rect.left, right: rect.right, width: rect.width })
+    }
+    const own = edges[from]
+    const frameLeft = frameRef.current?.getBoundingClientRect().left ?? 0
+    const startX = event.clientX
+    let current: Drag | null = null
+    const move = (moveEvent: PointerEvent) => {
+      const dx = moveEvent.clientX - startX
+      if (!current && Math.abs(dx) < dragSlop) return
+      if (!current) {
+        setMenu(null)
+        setReduced(prefersReducedMotion(tableRef.current))
+      }
+      const centre = own.left + own.width / 2 + dx
+      const target = edges.filter((edge, index) => index !== from && edge.left + edge.width / 2 < centre).length
+      current = { id: columnId, dx, from, target, edges, frameLeft }
+      setDrag(current)
+    }
+    const end = () => {
+      window.removeEventListener("pointermove", move)
+      window.removeEventListener("pointerup", end)
+      window.removeEventListener("pointercancel", end)
+      if (!current) return
+      suppressClick.current = true
+      const { from: start, target } = current
+      if (target !== start) {
+        setColumnOrder(moveColumn(fullOrder(), columnId, movable[target].id, target > start))
+      }
+      setDrag(null)
+    }
+    window.addEventListener("pointermove", move)
+    window.addEventListener("pointerup", end)
+    window.addEventListener("pointercancel", end)
+  }
+
+  // How far each header moves aside while another is dragged, and where
+  // the drop marker sits, from the frame's left edge.
+  function dragLayout() {
+    if (!drag) return null
+    const { from, target, edges } = drag
+    const dragged = edges[from]
+    const shifts = new Map<string, number>()
+    if (!reduced) {
+      movable.forEach((column, index) => {
+        if (index > from && index <= target) shifts.set(column.id, -dragged.width)
+        if (index >= target && index < from) shifts.set(column.id, dragged.width)
+      })
+    }
+    let marker: number | null = null
+    if (target !== from) {
+      // The far edge of the slot it lands in, in the direction it travels.
+      marker = (target > from ? edges[target].right : edges[target].left) - drag.frameLeft
+    }
+    return { shifts, marker }
+  }
+  const layout = dragLayout()
+
+  function moveTo(columnId: string, place: "left" | "right" | "start" | "end") {
+    const index = movable.findIndex((column) => column.id === columnId)
+    const order = fullOrder()
+    if (place === "left") setColumnOrder(moveColumn(order, columnId, movable[index - 1].id, false))
+    if (place === "right") setColumnOrder(moveColumn(order, columnId, movable[index + 1].id, true))
+    if (place === "start") setColumnOrder(moveColumn(order, columnId, movable[0].id, false))
+    if (place === "end") setColumnOrder(moveColumn(order, columnId, movable[movable.length - 1].id, true))
+  }
+
+  function openFilter(columnId: string) {
+    setFiltering((old) => (old.includes(columnId) ? old : [...old, columnId]))
+    setFocusFilter(columnId)
+  }
+
+  function closeFilter(columnId: string) {
+    table.getColumn(columnId)?.setFilterValue(undefined)
+    setFiltering((old) => old.filter((each) => each !== columnId))
+    buttons.current.get(columnId)?.focus()
+  }
+
+  const menuColumn = menu ? table.getColumn(menu) : undefined
+  const shownFilters = filtering.filter((columnId) => leaves.some((column) => column.id === columnId))
 
   return (
-    <div data-slot="data-table" className={cn("flex flex-col gap-3", className)}>
-      <div className="flex items-center justify-between gap-3">
-        {filter ? (
-          <SearchInput
-            aria-label={filterPlaceholder}
-            placeholder={filterPlaceholder}
-            value={String(filter.getFilterValue() ?? "")}
-            onValueChange={(value) => {
-              filter.setFilterValue(value || undefined)
-              table.setPageIndex(0)
-            }}
-            className="w-64"
-          />
-        ) : (
-          <span />
-        )}
-        <DataTableColumnMenu table={table} />
-      </div>
-      <div className={cn("rounded-xl ring-1 ring-border", bodyClassName)}>
-        <Table>
-          <TableHeader>
-            {table.getHeaderGroups().map((group) => (
-              <TableRow key={group.id} className="hover:bg-transparent">
-                {group.headers.map((header) => {
-                  const sorted = header.column.getIsSorted()
-                  return (
-                    <TableHead
-                      key={header.id}
-                      aria-sort={
-                        header.column.getCanSort()
-                          ? sorted === "asc"
-                            ? "ascending"
-                            : sorted === "desc"
-                              ? "descending"
-                              : "none"
-                          : undefined
-                      }
-                      className="px-3 first:pl-4 last:pr-4"
-                    >
-                      {header.isPlaceholder ? null : <table.FlexRender header={header} />}
-                    </TableHead>
-                  )
-                })}
-              </TableRow>
-            ))}
-          </TableHeader>
-          <TableBody>
-            {rows.length ? (
-              rows.map((row: Row<DataTableFeatures, TData>) => (
-                <TableRow key={row.id} data-state={row.getIsSelected() ? "selected" : undefined}>
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className="px-3 first:pl-4 last:pr-4">
-                      <table.FlexRender cell={cell} />
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            ) : (
-              <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={visible} className="p-0 whitespace-normal">
-                  {empty}
-                </TableCell>
-              </TableRow>
+    <>
+      <div data-slot="data-table" className={cn("flex flex-col gap-3", className)}>
+        <div className="flex items-center justify-between gap-3">
+          {filter ? (
+            <SearchInput
+              aria-label={filterPlaceholder}
+              placeholder={filterPlaceholder}
+              value={String(filter.getFilterValue() ?? "")}
+              onValueChange={(value) => {
+                filter.setFilterValue(value || undefined)
+                table.setPageIndex(0)
+              }}
+              className="w-64"
+            />
+          ) : (
+            <span />
+          )}
+          <DataTableColumnMenu table={table} triggerRef={columnsButton} />
+        </div>
+        <div ref={frameRef} className={cn("relative rounded-xl ring-1 ring-border", bodyClassName)}>
+          <Table
+            ref={tableRef}
+            style={fixed ? { tableLayout: "fixed", width: `max(100%, ${total}px)` } : undefined}
+          >
+            {fixed && (
+              <colgroup>
+                {leaves.map((column) => (
+                  <col
+                    key={column.id}
+                    ref={(element) => {
+                      if (element) cols.current.set(column.id, element)
+                      else cols.current.delete(column.id)
+                    }}
+                    style={{ width: width(column.id) }}
+                  />
+                ))}
+                {/* Takes up the room the columns leave. */}
+                <col />
+              </colgroup>
             )}
-          </TableBody>
-        </Table>
+            <TableHeader>
+              {table.getHeaderGroups().map((group) => (
+                <TableRow key={group.id} className="hover:bg-transparent">
+                  {group.headers.map((header) => {
+                    const column = header.column
+                    const sorted = column.getIsSorted()
+                    const dragged = drag?.id === column.id
+                    const shift = layout?.shifts.get(column.id) ?? 0
+                    return (
+                      <TableHead
+                        key={header.id}
+                        ref={(element) => {
+                          if (element) heads.current.set(column.id, element)
+                          else heads.current.delete(column.id)
+                        }}
+                        aria-sort={
+                          column.getCanSort()
+                            ? sorted === "asc"
+                              ? "ascending"
+                              : sorted === "desc"
+                                ? "descending"
+                                : "none"
+                            : undefined
+                        }
+                        data-dragging={dragged ? "" : undefined}
+                        style={
+                          dragged && !reduced
+                            ? { transform: `translateX(${drag.dx}px)` }
+                            : shift
+                              ? { transform: `translateX(${shift}px)` }
+                              : undefined
+                        }
+                        className={cn(
+                          "relative px-3 first:pl-4",
+                          fixed && "overflow-hidden",
+                          // The others make room on the move duration; the
+                          // dragged header rides on top in the selected fill.
+                          drag && !dragged && "transition-transform duration-move ease-drum",
+                          dragged && "z-10 bg-selected",
+                          dragged && !reduced && "rounded-md"
+                        )}
+                      >
+                        {header.isPlaceholder ? null : isFixed(column) ? (
+                          <table.FlexRender header={header} />
+                        ) : (
+                          <DataTableHeaderButton
+                            column={column}
+                            headerIcons={headerIcons}
+                            open={menu === column.id}
+                            buttonRef={(element) => {
+                              if (element) buttons.current.set(column.id, element)
+                              else buttons.current.delete(column.id)
+                            }}
+                            onPointerDown={(event) => startDrag(event, column.id)}
+                            onClick={() => {
+                              if (suppressClick.current) {
+                                suppressClick.current = false
+                                return
+                              }
+                              afterMenu.current = "header"
+                              setMenu((open) => (open === column.id ? null : column.id))
+                            }}
+                          />
+                        )}
+                        {fixed && !isFixed(column) && (
+                          <DataTableResizeEdge
+                            name={columnName(column)}
+                            width={width(column.id) ?? minWidth}
+                            onPointerDown={(event) => startResize(event, column.id)}
+                            onFit={() => fit(column.id)}
+                            onStep={(delta) => setWidth(column.id, (width(column.id) ?? minWidth) + delta)}
+                          />
+                        )}
+                      </TableHead>
+                    )
+                  })}
+                  {fixed && <TableHead aria-hidden="true" className="p-0" />}
+                </TableRow>
+              ))}
+              {shownFilters.length > 0 && (
+                <TableRow className="hover:bg-transparent">
+                  {leaves.map((column) => (
+                    <TableHead key={column.id} className="h-9 px-3 py-0 first:pl-4">
+                      {shownFilters.includes(column.id) && (
+                        <DataTableColumnFilter
+                          name={columnName(column)}
+                          value={String(column.getFilterValue() ?? "")}
+                          inputRef={(element) => {
+                            if (element) filterInputs.current.set(column.id, element)
+                            else filterInputs.current.delete(column.id)
+                          }}
+                          onChange={(value) => {
+                            column.setFilterValue(value || undefined)
+                            table.setPageIndex(0)
+                          }}
+                          onRemove={() => closeFilter(column.id)}
+                        />
+                      )}
+                    </TableHead>
+                  ))}
+                  {fixed && <TableHead aria-hidden="true" className="p-0" />}
+                </TableRow>
+              )}
+            </TableHeader>
+            <TableBody>
+              {rows.length ? (
+                rows.map((row: Row<DataTableFeatures, TData>) => (
+                  <TableRow key={row.id} data-state={row.getIsSelected() ? "selected" : undefined}>
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell
+                        key={cell.id}
+                        className={cn("px-3 first:pl-4", fixed && "overflow-hidden text-ellipsis")}
+                      >
+                        <table.FlexRender cell={cell} />
+                      </TableCell>
+                    ))}
+                    {fixed && <TableCell aria-hidden="true" className="p-0" />}
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow className="hover:bg-transparent">
+                  <TableCell colSpan={leaves.length + (fixed ? 1 : 0)} className="p-0 whitespace-normal">
+                    {empty}
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+          {layout?.marker != null && (
+            <span
+              aria-hidden="true"
+              data-slot="data-table-drop-marker"
+              className="pointer-events-none absolute inset-y-0 z-20 w-0.5 -translate-x-1/2 rounded-full bg-foreground"
+              style={{ left: layout.marker }}
+            />
+          )}
+        </div>
+        <DataTablePagination table={table} />
       </div>
-      <DataTablePagination table={table} />
+      {menuColumn && (
+        <DropdownMenu
+          open
+          onOpenChange={(open) => {
+            if (!open) setMenu(null)
+          }}
+        >
+          <DataTableHeaderMenu
+            column={menuColumn}
+            index={movable.findIndex((column) => column.id === menuColumn.id)}
+            count={movable.length}
+            canHide={movable.length > 1}
+            anchor={() => buttons.current.get(menuColumn.id) ?? null}
+            finalFocus={() =>
+              afterMenu.current === "filter"
+                ? false
+                : afterMenu.current === "columns"
+                  ? columnsButton.current
+                  : (buttons.current.get(menuColumn.id) ?? null)
+            }
+            onFilter={() => {
+              afterMenu.current = "filter"
+              openFilter(menuColumn.id)
+            }}
+            onMove={(place) => {
+              afterMenu.current = "header"
+              moveTo(menuColumn.id, place)
+            }}
+            onHide={() => {
+              afterMenu.current = "columns"
+              menuColumn.toggleVisibility(false)
+            }}
+          />
+        </DropdownMenu>
+      )}
+    </>
+  )
+}
+
+// The header itself: a button with the kind icon (headerIcons), the name, a
+// dot on its corner while the column is filtered and an arrow while it is
+// sorted. The arrow's room is kept while unsorted, so sorting never cuts the
+// name; end aligned columns keep it before the name, so the name lines up
+// with the numbers under it.
+function DataTableHeaderButton<TData extends object>({
+  column,
+  headerIcons,
+  open,
+  buttonRef,
+  onPointerDown,
+  onClick,
+}: {
+  column: DataTableColumn<TData>
+  headerIcons: boolean
+  open: boolean
+  buttonRef: React.Ref<HTMLButtonElement>
+  onPointerDown: (event: React.PointerEvent<HTMLButtonElement>) => void
+  onClick: () => void
+}) {
+  const meta = column.columnDef.meta
+  const sorted = column.getIsSorted()
+  const KindIcon = headerIcons && meta?.kind ? kindIcons[meta.kind] : null
+  const SortIcon = sorted === "desc" ? ArrowDownIcon : ArrowUpIcon
+  const end = meta?.align === "end"
+  const name = columnName(column)
+  const arrow = column.getCanSort() ? <SortIcon className={cn(!sorted && "invisible")} /> : null
+  return (
+    <div className={cn("flex", end && "justify-end")}>
+      <Button
+        ref={buttonRef}
+        variant="ghost"
+        size="sm"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={`${name}${column.getIsFiltered() ? ", filtered" : ""}`}
+        data-popup-open={open ? "" : undefined}
+        onPointerDown={onPointerDown}
+        onClick={onClick}
+        className="-mx-2 max-w-[calc(100%+1rem)] min-w-0 font-medium data-popup-open:bg-selected"
+      >
+        {end && arrow}
+        {KindIcon && <KindIcon className="text-muted-foreground" />}
+        <span className="relative flex min-w-0">
+          <span className="truncate">{name}</span>
+          {column.getIsFiltered() && (
+            <span
+              aria-hidden="true"
+              data-slot="data-table-filter-dot"
+              className="absolute top-0 -right-[5px] size-1 rounded-full bg-foreground"
+            />
+          )}
+        </span>
+        {!end && arrow}
+      </Button>
     </div>
   )
 }
 
-export {
-  DataTable,
-  DataTableColumnHeader,
-  createDataTableColumns,
-  dataTableFeatures,
-  dataTableSelectColumn,
+// The resize edge on a header's end: drag it, double click to fit the
+// content, or focus it and use the arrow keys (8px a press).
+function DataTableResizeEdge({
+  name,
+  width,
+  onPointerDown,
+  onFit,
+  onStep,
+}: {
+  name: string
+  width: number
+  onPointerDown: (event: React.PointerEvent<HTMLDivElement>) => void
+  onFit: () => void
+  onStep: (delta: number) => void
+}) {
+  return (
+    <div
+      role="separator"
+      aria-orientation="vertical"
+      aria-label={`Resize ${name}`}
+      aria-valuenow={Math.round(width)}
+      aria-valuemin={minWidth}
+      tabIndex={0}
+      data-slot="data-table-resize"
+      onPointerDown={onPointerDown}
+      onDoubleClick={onFit}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault()
+          onStep(event.key === "ArrowLeft" ? -keyStep : keyStep)
+        }
+      }}
+      className="group/resize absolute inset-y-0 right-0 z-10 flex w-2 cursor-col-resize touch-none justify-center outline-none"
+    >
+      {/* A hairline on hover, the 2px text colour line while held or focused. */}
+      <span className="h-full w-px bg-transparent transition-colors duration-quick group-hover/resize:bg-border group-focus-visible/resize:w-0.5 group-focus-visible/resize:bg-foreground group-data-dragging/resize:w-0.5 group-data-dragging/resize:bg-foreground" />
+    </div>
+  )
 }
-export type { DataTableFeatures }
+
+// The small filter field under a header: typing filters that column; Esc
+// or the clear button removes it.
+function DataTableColumnFilter({
+  name,
+  value,
+  inputRef,
+  onChange,
+  onRemove,
+}: {
+  name: string
+  value: string
+  inputRef: React.Ref<HTMLInputElement>
+  onChange: (value: string) => void
+  onRemove: () => void
+}) {
+  return (
+    <InputGroup className="h-6 font-normal">
+      <InputGroupAddon className="py-0">
+        <FilterLinesIcon className="size-3.5" />
+      </InputGroupAddon>
+      <InputGroupInput
+        ref={inputRef}
+        aria-label={`Filter ${name}`}
+        placeholder="Filter"
+        autoComplete="off"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault()
+            onRemove()
+          }
+        }}
+        className="h-6 text-sm"
+      />
+      <InputGroupAddon align="inline-end" className="py-0">
+        <InputGroupButton size="icon-xs" aria-label={`Remove ${name} filter`} onClick={onRemove}>
+          <XIcon />
+        </InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+  )
+}
+
+// The header menu, in four groups: sort, filter, move, hide.
+function DataTableHeaderMenu<TData extends object>({
+  column,
+  index,
+  count,
+  canHide,
+  anchor,
+  finalFocus,
+  onFilter,
+  onMove,
+  onHide,
+}: {
+  column: DataTableColumn<TData>
+  index: number
+  count: number
+  canHide: boolean
+  anchor: () => Element | null
+  finalFocus: () => HTMLElement | false | null
+  onFilter: () => void
+  onMove: (place: "left" | "right" | "start" | "end") => void
+  onHide: () => void
+}) {
+  const sorted = column.getIsSorted() || "none"
+  const canSort = column.getCanSort()
+  const sorts = [
+    { value: "asc", label: "Ascending", Icon: ArrowUpIcon },
+    { value: "desc", label: "Descending", Icon: ArrowDownIcon },
+    { value: "none", label: "No sorting", Icon: ChevronsUpDownIcon },
+  ] as const
+  return (
+    <DropdownMenuContent anchor={anchor} finalFocus={finalFocus} align="start" className="w-52">
+      <DropdownMenuRadioGroup
+        value={sorted}
+        onValueChange={(value) => {
+          if (value === "asc") column.toggleSorting(false)
+          else if (value === "desc") column.toggleSorting(true)
+          else column.clearSorting()
+        }}
+      >
+        {sorts.map(({ value, label, Icon }) => (
+          <DropdownMenuRadioItem key={value} value={value} disabled={!canSort} closeOnClick>
+            <Icon />
+            {label}
+            {sorted === value && <CheckIcon className="ml-auto text-foreground!" />}
+          </DropdownMenuRadioItem>
+        ))}
+      </DropdownMenuRadioGroup>
+      <DropdownMenuSeparator />
+      <DropdownMenuGroup>
+        <DropdownMenuItem disabled={!column.getCanFilter()} onClick={onFilter}>
+          <FilterLinesIcon />
+          Filter column
+        </DropdownMenuItem>
+      </DropdownMenuGroup>
+      <DropdownMenuSeparator />
+      <DropdownMenuGroup>
+        <DropdownMenuItem disabled={index >= count - 1} onClick={() => onMove("right")}>
+          <ArrowRightIcon />
+          Move right
+        </DropdownMenuItem>
+        <DropdownMenuItem disabled={index <= 0} onClick={() => onMove("left")}>
+          <ArrowLeftIcon />
+          Move left
+        </DropdownMenuItem>
+        <DropdownMenuItem disabled={index >= count - 1} onClick={() => onMove("end")}>
+          <ArrowRightToLineIcon />
+          Move to right end
+        </DropdownMenuItem>
+        <DropdownMenuItem disabled={index <= 0} onClick={() => onMove("start")}>
+          <ArrowLeftToLineIcon />
+          Move to left end
+        </DropdownMenuItem>
+      </DropdownMenuGroup>
+      <DropdownMenuSeparator />
+      <DropdownMenuGroup>
+        <DropdownMenuItem disabled={!column.getCanHide() || !canHide} onClick={onHide}>
+          <EyeOffIcon />
+          Hide column
+        </DropdownMenuItem>
+      </DropdownMenuGroup>
+    </DropdownMenuContent>
+  )
+}
+
+export { DataTable, createDataTableColumns, dataTableFeatures, dataTableSelectColumn }
+export type { DataTableFeatures, DataTableKind }

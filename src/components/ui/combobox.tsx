@@ -12,6 +12,7 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group"
 import { ChevronDownIcon, XIcon, CheckIcon } from "@/components/icons"
+import { MenuGlide, useMenuGlide } from "@/components/ui/dropdown-menu"
 import { useGenie, useMergedRefs } from "@/components/ui/use-genie"
 
 const Combobox = ComboboxPrimitive.Root
@@ -123,16 +124,18 @@ function ComboboxContent({
   )
 }
 
+// The list scrolls inside a box that also holds the menus' one gliding
+// highlight (António's fluid hover), so the highlight scrolls with the rows.
 function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
+  const glide = useMenuGlide<HTMLDivElement>()
   return (
-    <ComboboxPrimitive.List
-      data-slot="combobox-list"
-      className={cn(
-        "no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1.5 overflow-y-auto overscroll-contain p-1.5 data-empty:p-0",
-        className
-      )}
-      {...props}
-    />
+    <div
+      ref={glide}
+      className="no-scrollbar relative max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1.5 overflow-y-auto overscroll-contain p-1.5 has-data-empty:p-0"
+    >
+      <MenuGlide />
+      <ComboboxPrimitive.List data-slot="combobox-list" className={className} {...props} />
+    </div>
   )
 }
 
@@ -145,7 +148,7 @@ function ComboboxItem({
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
       className={cn(
-        "relative flex h-[30px] w-full cursor-default items-center gap-2.5 rounded-md pr-8 pl-2 text-sm outline-hidden select-none data-highlighted:bg-popover-accent data-[selected]:bg-popover-selected data-[selected]:data-highlighted:bg-popover-selected data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex h-[30px] w-full cursor-default items-center gap-2.5 rounded-md pr-8 pl-2 text-sm outline-hidden select-none data-[selected]:bg-popover-selected data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

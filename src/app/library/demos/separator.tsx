@@ -2,16 +2,16 @@ import { Separator } from "@/components/ui/separator"
 
 import { Row } from "./row"
 
-const tokens = [
-  { name: "neutral/control-hover", value: "#E1E1E1" },
-  { name: "neutral/control", value: "#EBEBEB" },
-  { name: "neutral/border", value: "#D4D4D4" },
+const prices = [
+  { name: "Beginner lesson", value: "€45.00" },
+  { name: "Improver lesson", value: "€55.00" },
+  { name: "Private lesson", value: "€90.00" },
 ]
 
 const sections = [
-  { name: "Foundations", description: "Tokens and type" },
-  { name: "Library", description: "All 63 pieces" },
-  { name: "Releases", description: "Release 1.0" },
+  { name: "Bookings", description: "128 this week" },
+  { name: "Schools", description: "6 on the coast" },
+  { name: "Payouts", description: "€1,240.00 due" },
 ]
 
 function SeparatorDemo() {
@@ -20,20 +20,20 @@ function SeparatorDemo() {
       <Row label="Horizontal">
         <div className="flex w-full max-w-md flex-col gap-4 text-sm">
           <div className="flex flex-col gap-1">
-            <div className="leading-none font-medium">António</div>
-            <div className="text-muted-foreground">The design kit, Day and Night</div>
+            <div className="leading-none font-medium">Maré</div>
+            <div className="text-muted-foreground">Surf lessons on the Portuguese coast</div>
           </div>
           <Separator />
-          <div>Foundations first, then the pieces that are built on them.</div>
+          <div>Book a lesson, pick a board, then check the tide.</div>
         </div>
       </Row>
       <Row label="Vertical">
         <div className="flex h-5 items-center gap-4 text-sm">
-          <div>Foundations</div>
+          <div>Bookings</div>
           <Separator orientation="vertical" />
-          <div>Library</div>
+          <div>Schools</div>
           <Separator orientation="vertical" />
-          <div>Releases</div>
+          <div>Payouts</div>
         </div>
       </Row>
       <Row label="Vertical, between blocks">
@@ -51,12 +51,12 @@ function SeparatorDemo() {
       </Row>
       <Row label="In a list">
         <div className="flex w-full max-w-md flex-col gap-2 text-sm">
-          {tokens.map((token, i) => (
-            <div key={token.name} className="flex flex-col gap-2">
+          {prices.map((price, i) => (
+            <div key={price.name} className="flex flex-col gap-2">
               {i > 0 && <Separator />}
               <dl className="flex items-center justify-between">
-                <dt>{token.name}</dt>
-                <dd className="text-muted-foreground">{token.value}</dd>
+                <dt>{price.name}</dt>
+                <dd className="text-muted-foreground">{price.value}</dd>
               </dl>
             </div>
           ))}

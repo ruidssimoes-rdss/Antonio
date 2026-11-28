@@ -33,14 +33,14 @@ function ReleaseDrawer({
       <DrawerTrigger render={<Button variant="outline" />}>{label}</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>Release 1.0</DrawerTitle>
+          <DrawerTitle>Maré 2.4</DrawerTitle>
           <DrawerDescription>
-            Tag due Fri 4 Dec. 3 pieces are still in review.
+            Tag due Fri 4 Dec. 3 fixes are still in review.
           </DrawerDescription>
         </DrawerHeader>
         <div className="flex flex-col gap-2 p-4 text-sm">
-          <p>Card, Dialog and Select need a last look in Day and Night.</p>
-          <p>Foundations and Library pages are ready.</p>
+          <p>Booking, Refund and Tide screens need a last look on iOS.</p>
+          <p>Schools and Payouts screens are ready on web.</p>
         </div>
         <DrawerFooter>
           <Button>Tag release</Button>

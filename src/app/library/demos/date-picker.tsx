@@ -43,13 +43,13 @@ function DatePickerDemo() {
         />
       </Row>
       <Row label="With presets">
-        <DatePicker aria-label="Review on" presets={dayPresets} placeholder="Pick a review day" className="w-64" />
-        <DateRangePicker aria-label="Freeze window" presets={rangePresets} placeholder="Pick a freeze window" className="w-64" />
+        <DatePicker aria-label="Lesson day" presets={dayPresets} placeholder="Pick a lesson day" className="w-64" />
+        <DateRangePicker aria-label="Surf trip" presets={rangePresets} placeholder="Pick surf trip dates" className="w-64" />
       </Row>
       <Row label="Disabled dates, weekdays from 1 Dec">
         <DatePicker
-          aria-label="Handover"
-          placeholder="Pick a handover day"
+          aria-label="Payout day"
+          placeholder="Pick a payout day"
           defaultMonth={december}
           disabledDays={[{ dayOfWeek: [0, 6] }, { before: december }]}
           className="w-64"

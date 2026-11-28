@@ -18,7 +18,7 @@ function InputGroupDemo() {
     <>
       <Row label="Icon and text addons">
         <InputGroup className="w-80">
-          <InputGroupInput aria-label="Search tokens" placeholder="Search tokens" />
+          <InputGroupInput aria-label="Search bookings" placeholder="Search bookings" />
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
@@ -28,7 +28,7 @@ function InputGroupDemo() {
           <InputGroupAddon>
             <InputGroupText>#</InputGroupText>
           </InputGroupAddon>
-          <InputGroupInput aria-label="Hex value" defaultValue="E1E1E1" />
+          <InputGroupInput aria-label="Hex value" defaultValue="1F6F8B" />
           <InputGroupAddon align="inline-end">
             <InfoIcon />
           </InputGroupAddon>
@@ -36,7 +36,7 @@ function InputGroupDemo() {
       </Row>
       <Row label="With a button">
         <InputGroup className="w-80">
-          <InputGroupInput aria-label="Token name" defaultValue="neutral/control-hover" />
+          <InputGroupInput aria-label="Token name" defaultValue="sea/button-hover" />
           <InputGroupAddon align="inline-end">
             <InputGroupButton size="icon-xs" aria-label="Copy token name">
               <CopyIcon />
@@ -44,7 +44,7 @@ function InputGroupDemo() {
           </InputGroupAddon>
         </InputGroup>
         <InputGroup className="w-80">
-          <InputGroupInput aria-label="Release tag" placeholder="Release 1.0" />
+          <InputGroupInput aria-label="Release tag" placeholder="Maré 2.4" />
           <InputGroupAddon align="inline-end">
             <InputGroupButton variant="secondary">Tag</InputGroupButton>
           </InputGroupAddon>
@@ -52,7 +52,7 @@ function InputGroupDemo() {
       </Row>
       <Row label="With a shortcut">
         <InputGroup className="w-80">
-          <InputGroupInput aria-label="Search the Library" placeholder="Search the Library" />
+          <InputGroupInput aria-label="Search Maré" placeholder="Search Maré" />
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
@@ -63,7 +63,7 @@ function InputGroupDemo() {
       </Row>
       <Row label="Textarea">
         <InputGroup className="w-80">
-          <InputGroupTextarea aria-label="Release notes" placeholder="What changed in Release 1.0?" />
+          <InputGroupTextarea aria-label="Release notes" placeholder="What changed in Maré 2.4?" />
           <InputGroupAddon align="block-end">
             <InputGroupText>0/280</InputGroupText>
             <InputGroupButton variant="default" size="icon-xs" className="ml-auto" aria-label="Send">
@@ -74,7 +74,7 @@ function InputGroupDemo() {
       </Row>
       <Row label="Loading">
         <InputGroup className="w-80" data-disabled="true">
-          <InputGroupInput aria-label="Token name, saving" defaultValue="neutral/control-hover" disabled />
+          <InputGroupInput aria-label="Token name, saving" defaultValue="sea/button-hover" disabled />
           <InputGroupAddon align="inline-end">
             <Spinner />
           </InputGroupAddon>
@@ -82,7 +82,7 @@ function InputGroupDemo() {
       </Row>
       <Row label="Disabled">
         <InputGroup className="w-80" data-disabled="true">
-          <InputGroupInput aria-label="Search tokens, disabled" placeholder="Search tokens" disabled />
+          <InputGroupInput aria-label="Search bookings, disabled" placeholder="Search bookings" disabled />
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
@@ -93,7 +93,7 @@ function InputGroupDemo() {
           <InputGroupAddon>
             <InputGroupText>#</InputGroupText>
           </InputGroupAddon>
-          <InputGroupInput aria-label="Hex value, invalid" defaultValue="E1E1E" aria-invalid="true" />
+          <InputGroupInput aria-label="Hex value, invalid" defaultValue="1F6F8" aria-invalid="true" />
         </InputGroup>
       </Row>
     </>

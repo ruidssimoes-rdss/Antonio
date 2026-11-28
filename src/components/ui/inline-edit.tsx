@@ -106,7 +106,7 @@ function InlineEdit({
         )}
       >
         <span className={cn("min-w-0 flex-1 truncate", !saved && "text-muted-foreground")}>{saved || placeholder}</span>
-        <PencilIcon className="size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity duration-quick group-hover/inline-edit:opacity-100 group-focus-visible/inline-edit:opacity-100 motion-reduce:transition-none" />
+        <PencilIcon className="size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity duration-quick group-hover/inline-edit:opacity-100 group-focus-visible/inline-edit:opacity-100 motion-reduce:transition-none [@media(hover:none)]:opacity-100" />
       </button>
     )
   }

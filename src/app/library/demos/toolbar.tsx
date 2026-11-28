@@ -5,11 +5,17 @@ import {
   AlignLeftIcon,
   AlignRightIcon,
   BoldIcon,
+  CalendarCheckIcon,
   ChevronDownIcon,
   CodeIcon,
   ItalicIcon,
   LinkIcon,
+  MessagesIcon,
+  SchoolIcon,
+  SettingsIcon,
   UnderlineIcon,
+  UsersIcon,
+  WalletIcon,
 } from "@/components/icons"
 import {
   DropdownMenu,
@@ -21,6 +27,15 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from "@/components/ui/toolbar"
 
 import { Row } from "./row"
+
+const dock = [
+  { label: "Bookings", Icon: CalendarCheckIcon },
+  { label: "Schools", Icon: SchoolIcon },
+  { label: "Instructors", Icon: UsersIcon },
+  { label: "Payouts", Icon: WalletIcon },
+  { label: "Messages", Icon: MessagesIcon },
+  { label: "Settings", Icon: SettingsIcon },
+]
 
 function ToolbarDemo() {
   return (
@@ -74,8 +89,27 @@ function ToolbarDemo() {
           </ToolbarGroup>
         </Toolbar>
       </Row>
+      <Row label="Dock: the button under the pointer grows, keyboard focus too">
+        {/* Room above for the grown buttons and their tooltip. */}
+        <div className="pt-10">
+          <Toolbar variant="dock" aria-label="Maré">
+            {dock.map(({ label, Icon }) => (
+              <ToolbarButton
+                key={label}
+                size="icon"
+                aria-label={label}
+                tooltip={label}
+                aria-current={label === "Bookings" ? "page" : undefined}
+                className="aria-[current=page]:bg-selected"
+              >
+                <Icon />
+              </ToolbarButton>
+            ))}
+          </Toolbar>
+        </div>
+      </Row>
       <Row label="With a disabled item">
-        <Toolbar aria-label="Review">
+        <Toolbar aria-label="Maré 2.4 review">
           <ToolbarButton>Approve</ToolbarButton>
           <ToolbarButton>Request changes</ToolbarButton>
           <ToolbarSeparator />

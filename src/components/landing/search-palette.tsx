@@ -3,6 +3,7 @@
 import * as React from "react"
 import { useRouter } from "next/navigation"
 
+import { ChangeTag } from "@/components/change-tag"
 import { SearchIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import {
@@ -15,14 +16,19 @@ import {
   CommandList,
 } from "@/components/ui/command"
 
-const pages = [
-  { href: "/foundations", name: "Foundations" },
-  { href: "/library", name: "Library" },
+const pages: { href: string; name: string; added?: string; updated?: string }[] = [
+  { href: "/foundations", name: "Foundations", updated: "2026-11-28" },
+  { href: "/library", name: "Library", updated: "2026-11-28" },
 ]
 
 // The Search icon button and the command palette it opens. Cmd+K or Ctrl+K opens
-// it too, only while the landing is on screen.
-function SearchPalette({ pieces }: { pieces: { slug: string; name: string }[] }) {
+// it too, only while the landing is on screen. Cmd+Enter (Ctrl+Enter) opens
+// the picked result in a new tab.
+function SearchPalette({
+  pieces,
+}: {
+  pieces: { slug: string; name: string; added?: string; updated?: string }[]
+}) {
   const [open, setOpen] = React.useState(false)
   const router = useRouter()
 
@@ -58,16 +64,18 @@ function SearchPalette({ pieces }: { pieces: { slug: string; name: string }[] })
           <CommandList>
             <CommandEmpty>Nothing matches that.</CommandEmpty>
             <CommandGroup heading="Pages">
-              {pages.map(({ href, name }) => (
-                <CommandItem key={href} onSelect={() => go(href)}>
+              {pages.map(({ href, name, added, updated }) => (
+                <CommandItem key={href} value={name} data-href={href} onSelect={() => go(href)}>
                   {name}
+                  <ChangeTag added={added} updated={updated} />
                 </CommandItem>
               ))}
             </CommandGroup>
             <CommandGroup heading="Pieces">
-              {pieces.map(({ slug, name }) => (
-                <CommandItem key={slug} onSelect={() => go(`/library/${slug}`)}>
+              {pieces.map(({ slug, name, added, updated }) => (
+                <CommandItem key={slug} value={name} data-href={`/library/${slug}`} onSelect={() => go(`/library/${slug}`)}>
                   {name}
+                  <ChangeTag added={added} updated={updated} />
                 </CommandItem>
               ))}
             </CommandGroup>

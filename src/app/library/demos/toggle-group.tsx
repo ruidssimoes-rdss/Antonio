@@ -11,16 +11,16 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Row } from "./row"
 
 const modes = [
-  { value: "day", name: "Day" },
-  { value: "night", name: "Night" },
-  { value: "system", name: "System" },
+  { value: "beginner", name: "Beginner" },
+  { value: "improver", name: "Improver" },
+  { value: "private", name: "Private" },
 ]
 
 const sections = [
   { value: "overview", name: "Overview" },
-  { value: "foundations", name: "Foundations" },
-  { value: "library", name: "Library" },
-  { value: "releases", name: "Releases" },
+  { value: "bookings", name: "Bookings" },
+  { value: "schools", name: "Schools" },
+  { value: "payouts", name: "Payouts" },
 ]
 
 function ToggleGroupDemo() {
@@ -40,7 +40,7 @@ function ToggleGroupDemo() {
       </ToggleGroup>
     </Row>
     <Row label="Outline, pick one">
-      <ToggleGroup variant="outline" spacing={0} defaultValue={["day"]}>
+      <ToggleGroup variant="outline" spacing={0} defaultValue={["beginner"]}>
         {modes.map(({ value, name }) => (
           <ToggleGroupItem key={value} value={value}>
             {name}
@@ -49,7 +49,7 @@ function ToggleGroupDemo() {
       </ToggleGroup>
     </Row>
     <Row label="Small">
-      <ToggleGroup variant="outline" size="sm" spacing={0} defaultValue={["library"]}>
+      <ToggleGroup variant="outline" size="sm" spacing={0} defaultValue={["schools"]}>
         {sections.map(({ value, name }) => (
           <ToggleGroupItem key={value} value={value}>
             {name}
@@ -58,7 +58,7 @@ function ToggleGroupDemo() {
       </ToggleGroup>
     </Row>
     <Row label="Large">
-      <ToggleGroup variant="outline" size="lg" spacing={0} defaultValue={["library"]}>
+      <ToggleGroup variant="outline" size="lg" spacing={0} defaultValue={["schools"]}>
         {sections.map(({ value, name }) => (
           <ToggleGroupItem key={value} value={value}>
             {name}
@@ -94,7 +94,7 @@ function ToggleGroupDemo() {
       </ToggleGroup>
     </Row>
     <Row label="Disabled">
-      <ToggleGroup variant="outline" spacing={0} defaultValue={["day"]} disabled>
+      <ToggleGroup variant="outline" spacing={0} defaultValue={["beginner"]} disabled>
         {modes.map(({ value, name }) => (
           <ToggleGroupItem key={value} value={value}>
             {name}

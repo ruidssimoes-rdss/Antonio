@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { motionMs } from "@/components/ui/use-glide-highlight"
+import { motionMs } from "@/components/ui/use-fluid-hover"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 // Genie (Rui's pick A): a popup pours out of its trigger on two springs and
@@ -182,6 +182,7 @@ function attachGenie(popup: HTMLElement) {
   let shape: HTMLDivElement | null = null
   let anchor: Element | null = null
   let frame = 0
+  let waited = 0
   let size = ""
 
   // Where the springs are now, read from the running animation's clock.
@@ -230,13 +231,28 @@ function attachGenie(popup: HTMLElement) {
 
   // `resized`: the popup changed size mid way (a list filtering as it opens),
   // so the springs go on from where they are towards the new shape.
-  const start = (open: boolean, resized = false) => {
-    if (target === open && !resized) return
-    const from = now()
+  const start = (open: boolean, resized = false, again = false) => {
+    if (target === open && !resized && !again) return
+    // A popup that waited to be placed opens from closed.
+    const from = again ? closed : now()
     target = open
     if (!resized && (open || !anchor?.isConnected)) {
       anchor = popup.parentElement ? findAnchor(popup, popup.parentElement) : null
     }
+    // Safari can mark a popup open a frame before it is placed (a Select):
+    // it stays hidden for up to three frames until there is a trigger to
+    // pour from, then falls back to the fade.
+    if (open && (!anchor || !popup.offsetWidth) && waited < 3 && !prefersReducedMotion(popup)) {
+      waited++
+      stop()
+      popup.style.setProperty("opacity", "0")
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        if (target) start(true, false, true)
+      })
+      return
+    }
+    waited = 0
     if (!anchor || prefersReducedMotion(anchor) || prefersReducedMotion(popup)) {
       fade(open)
       return

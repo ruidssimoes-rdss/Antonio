@@ -7,14 +7,14 @@ function StatCardDemo() {
     <>
       <Row label="With a sparkline: up, and down where down is good">
         <StatCard
-          label="Pieces built"
+          label="Bookings"
           value="104"
           change={{ value: "35", direction: "up" }}
           caption="since Monday"
           sparkline={[41, 44, 52, 63, 68, 81, 104]}
         />
         <StatCard
-          label="Open issues"
+          label="Open tickets"
           value="12"
           change={{ value: "8", direction: "down", good: "down" }}
           caption="since Monday"
@@ -22,8 +22,8 @@ function StatCardDemo() {
         />
       </Row>
       <Row label="Without a sparkline: down, and value only">
-        <StatCard label="Night contrast passes" value="96.4%" change={{ value: "1.2%", direction: "down" }} caption="since last build" />
-        <StatCard label="Tokens" value="1,248" />
+        <StatCard label="Lessons run" value="96.4%" change={{ value: "1.2%", direction: "down" }} caption="since last week" />
+        <StatCard label="Payouts due" value="€1,240.00" />
       </Row>
     </>
   )

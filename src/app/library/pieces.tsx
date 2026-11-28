@@ -59,6 +59,7 @@ import {
   MessagesIcon,
   ModalIcon,
   MouseScrollIcon,
+  ScrollDepthIcon,
   NumberFieldIcon,
   OtpIcon,
   OverlayLayoutIcon,
@@ -226,6 +227,10 @@ type Piece = {
   slug: string
   name: string
   group: Group
+  // When the piece was added or last visibly changed (yyyy-mm-dd): the
+  // New or Updated tag shows for 30 days after it.
+  added?: string
+  updated?: string
   icon: IconComponent
   description: string
   Demo: ComponentType
@@ -239,6 +244,7 @@ const pieces: Piece[] = [
     slug: "accordion",
     name: "Accordion",
     group: "Display",
+    updated: "2026-11-27",
     icon: AccordionOpenIcon,
     description: "A stack of headings that each open to show more text.",
     Demo: AccordionDemo,
@@ -249,13 +255,13 @@ const pieces: Piece[] = [
   AccordionTrigger,
 } from "@/components/ui/accordion"
 
-<Accordion defaultValue={["foundations"]}>
-  <AccordionItem value="foundations">
-    <AccordionTrigger>What is in Foundations?</AccordionTrigger>
-    <AccordionContent>Colour tokens, type sizes, corners and spacing.</AccordionContent>
+<Accordion defaultValue={["weather"]}>
+  <AccordionItem value="weather">
+    <AccordionTrigger>What happens on a weather hold?</AccordionTrigger>
+    <AccordionContent>The lesson moves to the next free slot at the same school.</AccordionContent>
   </AccordionItem>
   <AccordionItem value="release" disabled>
-    <AccordionTrigger>When does Release 1.0 ship?</AccordionTrigger>
+    <AccordionTrigger>When does Maré 2.4 ship?</AccordionTrigger>
     <AccordionContent>The tag is due Fri 4 Dec.</AccordionContent>
   </AccordionItem>
 </Accordion>`,
@@ -269,6 +275,7 @@ const pieces: Piece[] = [
     slug: "action-bar",
     name: "Action Bar",
     group: "Actions",
+    added: "2026-11-28",
     icon: SelectAllIcon,
     description: "A bar that floats at the bottom of a list while rows are picked, with the count and their actions.",
     Demo: ActionBarDemo,
@@ -279,7 +286,7 @@ import { Button } from "@/components/ui/button"
 <div className="relative h-80">
   {/* rows with checkboxes */}
   <ActionBar count={picked.length} onClear={() => setPicked([])}>
-    <Button variant="secondary">Move to review</Button>
+    <Button variant="secondary">Reschedule</Button>
     <Button variant="ghost">Export</Button>
     <DropdownMenu>{/* More actions, Delete last */}</DropdownMenu>
   </ActionBar>
@@ -304,7 +311,7 @@ import { Button } from "@/components/ui/button"
 
 <Alert>
   <InfoIcon />
-  <AlertTitle>Release 1.0 is in review</AlertTitle>
+  <AlertTitle>Maré 2.4 is in review</AlertTitle>
   <AlertDescription>The tag is due Fri 4 Dec.</AlertDescription>
   <AlertAction>
     <Button size="xs">Undo</Button>
@@ -312,7 +319,7 @@ import { Button } from "@/components/ui/button"
 </Alert>
 
 <Alert variant="destructive">
-  <AlertTitle>Token not found</AlertTitle>
+  <AlertTitle>Payout failed</AlertTitle>
 </Alert>`,
     use: [
       "A message that belongs to the page and stays until the problem is gone.",
@@ -341,10 +348,10 @@ import { Button } from "@/components/ui/button"
 import { Button } from "@/components/ui/button"
 
 <AlertDialog>
-  <AlertDialogTrigger render={<Button variant="destructive" />}>Delete token</AlertDialogTrigger>
+  <AlertDialogTrigger render={<Button variant="destructive" />}>Delete booking</AlertDialogTrigger>
   <AlertDialogContent size="sm">
     <AlertDialogHeader>
-      <AlertDialogTitle>Delete token?</AlertDialogTitle>
+      <AlertDialogTitle>Delete booking?</AlertDialogTitle>
       <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>
     </AlertDialogHeader>
     <AlertDialogFooter>
@@ -371,7 +378,7 @@ import { Button } from "@/components/ui/button"
 <div className="w-64">
   <AspectRatio ratio={16 / 9} className="rounded-lg bg-muted">
     <div className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
-      Release 1.0 cover
+      Ericeira cover
     </div>
   </AspectRatio>
 </div>`,
@@ -385,6 +392,7 @@ import { Button } from "@/components/ui/button"
     slug: "attachment",
     name: "Attachment",
     group: "Display",
+    updated: "2026-11-28",
     icon: PaperclipIcon,
     description: "A file tile with an icon, name, details and actions, in five upload states.",
     Demo: AttachmentDemo,
@@ -405,11 +413,11 @@ import {
     <FileTextIcon />
   </AttachmentMedia>
   <AttachmentContent>
-    <AttachmentTitle>release-1.0-notes.pdf</AttachmentTitle>
+    <AttachmentTitle>mare-2.4-notes.pdf</AttachmentTitle>
     <AttachmentDescription>PDF, 240 KB</AttachmentDescription>
   </AttachmentContent>
   <AttachmentActions>
-    <AttachmentAction aria-label="Remove release-1.0-notes.pdf">
+    <AttachmentAction aria-label="Remove mare-2.4-notes.pdf">
       <XIcon />
     </AttachmentAction>
   </AttachmentActions>
@@ -424,6 +432,7 @@ import {
     slug: "autocomplete",
     name: "Autocomplete",
     group: "Inputs",
+    added: "2026-11-27",
     icon: ListSearchIcon,
     description: "A text field that suggests matches as it is typed in, and keeps whatever is typed.",
     Demo: AutocompleteDemo,
@@ -440,12 +449,12 @@ import {
 
 const [query, setQuery] = React.useState("")
 
-<Autocomplete items={pieces} value={query} onValueChange={setQuery}>
-  <AutocompleteInput aria-label="Piece" placeholder="Name a piece">
+<Autocomplete items={topics} value={query} onValueChange={setQuery}>
+  <AutocompleteInput aria-label="Help topic" placeholder="Search help">
     <SearchIcon />
   </AutocompleteInput>
   <AutocompleteContent>
-    <AutocompleteEmpty>No piece matches. The text stays as typed.</AutocompleteEmpty>
+    <AutocompleteEmpty>No topic matches. The text stays as typed.</AutocompleteEmpty>
     <AutocompleteList>
       {(item: string) => (
         <AutocompleteItem key={item} value={item}>
@@ -497,12 +506,13 @@ const [query, setQuery] = React.useState("")
     slug: "badge",
     name: "Badge",
     group: "Display",
+    updated: "2026-11-28",
     icon: LabelPillIcon,
     description: "A short status or label next to something else.",
     Demo: BadgeDemo,
     code: `import { Badge } from "@/components/ui/badge"
 
-<Badge>Built</Badge>
+<Badge>Confirmed</Badge>
 <Badge variant="destructive">Failed</Badge>`,
     use: [
       "One or two words of status in a row, card or title.",
@@ -514,19 +524,20 @@ const [query, setQuery] = React.useState("")
     slug: "banner",
     name: "Banner",
     group: "Feedback",
+    added: "2026-11-28",
     icon: MegaphoneIcon,
     description: "A full width notice across a page, with an optional action and a dismiss button.",
     Demo: BannerDemo,
     code: `import { Banner, BannerAction, BannerText } from "@/components/ui/banner"
 
 <Banner tone="info">
-  <BannerText><strong>Release 1.0</strong> is in review. The tag is due Fri 4 Dec.</BannerText>
+  <BannerText><strong>Maré 2.4</strong> is in review. The tag is due Fri 4 Dec.</BannerText>
   <BannerAction>Open release</BannerAction>
 </Banner>
 
 <Banner tone="warning" onDismiss={() => setShown(false)}>
-  <BannerText>Storage is 92 percent full.</BannerText>
-  <BannerAction>Manage storage</BannerAction>
+  <BannerText>Swell over 3 m in Nazaré on Sat 5 Dec.</BannerText>
+  <BannerAction>View lessons</BannerAction>
 </Banner>`,
     use: [
       "News about the whole page or app that holds for a while, like a review or a limit.",
@@ -553,15 +564,15 @@ const [query, setQuery] = React.useState("")
 <Breadcrumb>
   <BreadcrumbList>
     <BreadcrumbItem>
-      <BreadcrumbLink href="/">António</BreadcrumbLink>
+      <BreadcrumbLink href="/">Maré</BreadcrumbLink>
     </BreadcrumbItem>
     <BreadcrumbSeparator />
     <BreadcrumbItem>
-      <BreadcrumbLink href="/library">Library</BreadcrumbLink>
+      <BreadcrumbLink href="/schools">Schools</BreadcrumbLink>
     </BreadcrumbItem>
     <BreadcrumbSeparator />
     <BreadcrumbItem>
-      <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+      <BreadcrumbPage>Ericeira</BreadcrumbPage>
     </BreadcrumbItem>
   </BreadcrumbList>
 </Breadcrumb>`,
@@ -575,6 +586,7 @@ const [query, setQuery] = React.useState("")
     slug: "bubble",
     name: "Bubble",
     group: "Conversation",
+    updated: "2026-11-28",
     icon: MessageIcon,
     description: "A chat message bubble in seven kinds, aligned to either side.",
     Demo: BubbleDemo,
@@ -582,10 +594,10 @@ const [query, setQuery] = React.useState("")
 
 <BubbleGroup>
   <Bubble variant="secondary">
-    <BubbleContent>Is the Button page ready?</BubbleContent>
+    <BubbleContent>Is the Ericeira schedule ready?</BubbleContent>
   </Bubble>
   <Bubble align="end">
-    <BubbleContent>Yes. All five kinds are in.</BubbleContent>
+    <BubbleContent>Yes. All three lesson kinds are in.</BubbleContent>
   </Bubble>
 </BubbleGroup>`,
     use: [
@@ -637,9 +649,9 @@ import { Input } from "@/components/ui/input"
 </ButtonGroup>
 
 <ButtonGroup>
-  <ButtonGroupText>#</ButtonGroupText>
-  <Input aria-label="Hex value" defaultValue="E1E1E1" />
-  <Button variant="outline">Apply</Button>
+  <ButtonGroupText>€</ButtonGroupText>
+  <Input aria-label="Refund amount" defaultValue="45.00" />
+  <Button variant="outline">Refund</Button>
 </ButtonGroup>`,
     use: [
       "Related actions that belong together, like a split button or pagination.",
@@ -651,6 +663,7 @@ import { Input } from "@/components/ui/input"
     slug: "calendar",
     name: "Calendar",
     group: "Inputs",
+    updated: "2026-11-28",
     icon: DatePickerIcon,
     description: "A month grid for picking one date or a range of dates.",
     Demo: CalendarDemo,
@@ -692,7 +705,7 @@ const [date, setDate] = useState<Date | undefined>(new Date(2026, 11, 4))
 
 <Card>
   <CardHeader>
-    <CardTitle>Release 1.0</CardTitle>
+    <CardTitle>Maré 2.4</CardTitle>
     <CardAction>{/* a Ghost icon button */}</CardAction>
   </CardHeader>
   <CardContent>Tag due Fri 4 Dec.</CardContent>
@@ -727,12 +740,12 @@ import {
   <CarouselContent>
     <CarouselItem>
       <div className="p-1">
-        <Card><CardHeader><CardTitle>Button</CardTitle></CardHeader></Card>
+        <Card><CardHeader><CardTitle>Ericeira</CardTitle></CardHeader></Card>
       </div>
     </CarouselItem>
     <CarouselItem>
       <div className="p-1">
-        <Card><CardHeader><CardTitle>Card</CardTitle></CardHeader></Card>
+        <Card><CardHeader><CardTitle>Baleal</CardTitle></CardHeader></Card>
       </div>
     </CarouselItem>
   </CarouselContent>
@@ -740,7 +753,7 @@ import {
   <CarouselNext />
 </Carousel>`,
     use: [
-      "A set of similar items where seeing one or a few at a time is enough, like featured pieces.",
+      "A set of similar items where seeing one or a few at a time is enough, like featured schools.",
       "Wrap each slide's content in 4px of padding so card edges stay inside the clip.",
       "Anything people must compare or must not miss belongs in a grid or a Table instead.",
       "Use Tabs when the slides are different views of the same thing.",
@@ -751,7 +764,7 @@ import {
     name: "Chart",
     group: "Display",
     icon: BarChartIcon,
-    description: "Bar, line and other charts built on recharts, coloured by the theme chart tokens.",
+    description: "Bar, line and other charts, coloured by the theme chart tokens.",
     Demo: ChartDemo,
     code: `import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 
@@ -763,15 +776,15 @@ import {
 } from "@/components/ui/chart"
 
 const config = {
-  built: { label: "Built", color: "var(--chart-1)" },
+  beginner: { label: "Beginner", color: "var(--chart-1)" },
 } satisfies ChartConfig
 
 <ChartContainer config={config} className="h-64 w-full">
-  <BarChart data={[{ month: "Nov", built: 23 }]}>
+  <BarChart data={[{ month: "Nov", beginner: 88 }]}>
     <CartesianGrid vertical={false} />
     <XAxis dataKey="month" tickLine={false} axisLine={false} />
     <ChartTooltip content={<ChartTooltipContent />} />
-    <Bar dataKey="built" fill="var(--color-built)" radius={4} />
+    <Bar dataKey="beginner" fill="var(--color-beginner)" radius={4} />
   </BarChart>
 </ChartContainer>`,
     use: [
@@ -784,6 +797,7 @@ const config = {
     slug: "checkbox",
     name: "Checkbox",
     group: "Inputs",
+    updated: "2026-11-27",
     icon: CheckboxCheckedIcon,
     description: "Turns one option on or off in a list or form.",
     Demo: CheckboxDemo,
@@ -791,8 +805,8 @@ const config = {
 import { Label } from "@/components/ui/label"
 
 <div className="flex items-center gap-2">
-  <Checkbox id="night" defaultChecked />
-  <Label htmlFor="night">Include Night values</Label>
+  <Checkbox id="wetsuit" defaultChecked />
+  <Label htmlFor="wetsuit">Include wetsuit hire</Label>
 </div>`,
     use: [
       "Choices that are saved later, with the rest of a form.",
@@ -820,10 +834,10 @@ import { Label } from "@/components/ui/label"
   <CodeBlockHeader>
     <CodeBlockTitle>Terminal</CodeBlockTitle>
     <CodeBlockActions>
-      <CodeBlockCopyButton value="npx shadcn@latest add button" />
+      <CodeBlockCopyButton value="mare release 2.4 --tag" />
     </CodeBlockActions>
   </CodeBlockHeader>
-  <CodeBlockContent>npx shadcn@latest add button</CodeBlockContent>
+  <CodeBlockContent>mare release 2.4 --tag</CodeBlockContent>
 </CodeBlock>`,
     use: [
       "Code, commands or logs someone will read or copy.",
@@ -848,11 +862,11 @@ import {
 } from "@/components/ui/collapsible"
 
 <Collapsible>
-  <p>Release 1.0, 4 pieces in review</p>
+  <p>Maré 2.4, 4 changes in review</p>
   <CollapsibleTrigger render={<Button variant="ghost" size="icon-sm" />}>
     <ChevronsUpDownIcon />
   </CollapsibleTrigger>
-  <CollapsibleContent>Card, Dialog, Select</CollapsibleContent>
+  <CollapsibleContent>Weather holds, Tide times on lessons, School payouts</CollapsibleContent>
 </Collapsible>`,
     use: [
       "One block of secondary detail that most people can skip.",
@@ -864,6 +878,7 @@ import {
     slug: "combobox",
     name: "Combobox",
     group: "Inputs",
+    updated: "2026-11-28",
     icon: ComboboxIcon,
     description: "A text field that filters a list as people type, for picking one or several options.",
     Demo: ComboboxDemo,
@@ -876,10 +891,10 @@ import {
   ComboboxList,
 } from "@/components/ui/combobox"
 
-<Combobox items={["Button", "Card", "Dialog"]}>
-  <ComboboxInput placeholder="Find a piece" />
+<Combobox items={["Baleal", "Ericeira", "Sagres"]}>
+  <ComboboxInput placeholder="Find a school" />
   <ComboboxContent>
-    <ComboboxEmpty>No pieces found.</ComboboxEmpty>
+    <ComboboxEmpty>No schools found.</ComboboxEmpty>
     <ComboboxList>
       {(item: string) => (
         <ComboboxItem key={item} value={item}>{item}</ComboboxItem>
@@ -897,6 +912,7 @@ import {
     slug: "command",
     name: "Command",
     group: "Overlays",
+    updated: "2026-11-28",
     icon: CommandPaletteIcon,
     description: "A searchable list of commands and destinations, shown inline or in a dialog.",
     Demo: CommandDemo,
@@ -910,12 +926,12 @@ import {
 } from "@/components/ui/command"
 
 <Command>
-  <CommandInput placeholder="Search pieces, tokens and actions" />
+  <CommandInput placeholder="Search bookings, schools and actions" />
   <CommandList>
     <CommandEmpty>Nothing matches that.</CommandEmpty>
     <CommandGroup heading="Go to">
-      <CommandItem>Library</CommandItem>
-      <CommandItem>Foundations</CommandItem>
+      <CommandItem>Bookings</CommandItem>
+      <CommandItem>Schools</CommandItem>
     </CommandGroup>
   </CommandList>
 </Command>`,
@@ -929,6 +945,7 @@ import {
     slug: "confirm-popover",
     name: "Confirm Popover",
     group: "Overlays",
+    added: "2026-11-28",
     icon: MessageQuestionIcon,
     description: "A small ask next to a delete button, with Cancel and a destructive button. Focus starts on Cancel.",
     Demo: ConfirmPopoverDemo,
@@ -941,13 +958,13 @@ import {
 } from "@/components/ui/confirm-popover"
 
 <ConfirmPopover>
-  <ConfirmPopoverTrigger render={<Button variant="ghost" size="icon" aria-label="Delete neutral/border" />}>
+  <ConfirmPopoverTrigger render={<Button variant="ghost" size="icon" aria-label="Delete WINTER26" />}>
     <TrashIcon />
   </ConfirmPopoverTrigger>
   <ConfirmPopoverContent
     align="end"
-    title="Delete neutral/border?"
-    description="Pieces that use it fall back to the default grey."
+    title="Delete WINTER26?"
+    description="Bookings that used it keep their price."
     onConfirm={remove}
   />
 </ConfirmPopover>`,
@@ -961,6 +978,7 @@ import {
     slug: "context-menu",
     name: "Context Menu",
     group: "Overlays",
+    updated: "2026-11-28",
     icon: ContextMenuIcon,
     description: "A menu that opens on right click or long press over an area.",
     Demo: ContextMenuDemo,
@@ -975,11 +993,11 @@ import {
 import { Kbd } from "@/components/ui/kbd"
 
 <ContextMenu>
-  <ContextMenuTrigger>neutral/control-hover</ContextMenuTrigger>
+  <ContextMenuTrigger>Tomás Amaro, Private lesson</ContextMenuTrigger>
   <ContextMenuContent>
     <ContextMenuItem>
       <PencilIcon />
-      Rename
+      Reschedule
       <ContextMenuShortcut>
         <Kbd>⌘</Kbd>
         <Kbd>R</Kbd>
@@ -1001,7 +1019,7 @@ import { Kbd } from "@/components/ui/kbd"
   </ContextMenuContent>
 </ContextMenu>`,
     use: [
-      "Shortcuts on an object, like a token or a row, for people who expect right click.",
+      "Shortcuts on an object, like a booking or a row, for people who expect right click.",
       "Nothing should live only here, because many people never right click.",
       "Put the same actions in a Menu on a visible button.",
     ],
@@ -1010,15 +1028,16 @@ import { Kbd } from "@/components/ui/kbd"
     slug: "copy-button",
     name: "Copy Button",
     group: "Actions",
+    added: "2026-11-28",
     icon: CopyIcon,
     description: "A button that copies a value and shows a tick for a moment, and Snippet, a one line command with copy.",
     Demo: CopyButtonDemo,
     code: `import { CopyButton, Snippet } from "@/components/ui/copy-button"
 
-<CopyButton value="--control-edge" label="Copy token name" />
-<CopyButton value="/library/copy-button" label="Copy link" showLabel variant="outline" />
+<CopyButton value="MR-2054" label="Copy booking ref" />
+<CopyButton value="/schools/ericeira" label="Copy link" showLabel variant="outline" />
 
-<Snippet command="npx shadcn@latest add button" />`,
+<Snippet command="mare release 2.4 --tag" />`,
     use: [
       "Ids, tokens, links and commands people paste somewhere else.",
       "Icon only needs a label for screen readers. The tick shows for 1.5 seconds.",
@@ -1029,45 +1048,46 @@ import { Kbd } from "@/components/ui/kbd"
     slug: "data-table",
     name: "Data Table",
     group: "Display",
+    added: "2026-11-27",
     icon: SortColumnIcon,
-    description: "A Table that sorts, filters, selects rows, hides columns and pages, on TanStack Table.",
+    description: "A Table that sorts, filters, resizes, reorders and hides columns, selects rows and pages.",
     Demo: DataTableDemo,
-    code: `import {
-  DataTable,
-  DataTableColumnHeader,
-  createDataTableColumns,
-  dataTableSelectColumn,
-} from "@/components/ui/data-table"
+    code: `import { DataTable, createDataTableColumns, dataTableSelectColumn } from "@/components/ui/data-table"
 
-type Piece = { id: string; name: string; tokens: number }
+type Booking = { id: string; student: string; date: string; status: string; amount: number }
 
-const helper = createDataTableColumns<Piece>()
+const helper = createDataTableColumns<Booking>()
 
 const columns = helper.columns([
-  dataTableSelectColumn<Piece>(),
-  helper.accessor("name", {
-    header: ({ column }) => <DataTableColumnHeader column={column} title="Piece" />,
-    meta: { label: "Piece" },
-    filterFn: "includesString",
-  }),
-  helper.accessor("tokens", {
-    header: ({ column }) => <DataTableColumnHeader column={column} title="Tokens" align="end" />,
-    meta: { label: "Tokens" },
-    cell: ({ getValue }) => <div className="text-right tabular-nums">{getValue()}</div>,
+  dataTableSelectColumn<Booking>(),
+  helper.accessor("student", { header: "Student", meta: { kind: "person" } }),
+  helper.accessor("date", { header: "Date", meta: { kind: "date" } }),
+  helper.accessor("status", { header: "Status", meta: { kind: "status" } }),
+  helper.accessor("amount", {
+    header: "Amount",
+    meta: { kind: "number", align: "end" },
+    cell: ({ getValue }) => <div className="text-right tabular-nums">{euros.format(getValue())}</div>,
   }),
 ])
 
+// Every header opens a menu (sort, filter, move, hide), drags to reorder
+// and resizes from its edge. The id keeps widths, order and hidden columns.
 <DataTable
+  id="mare-bookings"
   columns={columns}
-  data={pieces}
-  getRowId={(piece) => piece.id}
-  filterColumn="name"
-  filterPlaceholder="Filter pieces"
-  empty={<Empty>{/* No piece matches */}</Empty>}
-/>`,
+  data={bookings}
+  getRowId={(booking) => booking.id}
+  filterColumn="student"
+  filterPlaceholder="Filter students"
+  empty={<Empty>{/* No booking matches */}</Empty>}
+/>
+
+// A small icon for each column's kind in the header row.
+<DataTable columns={columns} data={bookings} headerIcons />`,
     use: [
       "Records people sort, filter, pick and act on in bulk, more than one page long.",
-      "Keep columns, data and getRowId stable, outside the render or in state.",
+      "Drag a header edge to resize, double click it to fit, or focus it and use the arrow keys. Drag a header to move its column.",
+      "Keep columns, data and getRowId stable, outside the render or in state. Give the table an id to keep its layout between visits.",
       "For a short fixed list with nothing to sort, use Table.",
     ],
   },
@@ -1075,6 +1095,7 @@ const columns = helper.columns([
     slug: "date-picker",
     name: "Date Picker",
     group: "Inputs",
+    added: "2026-11-27",
     icon: DateFieldIcon,
     description: "A field that opens a calendar to pick one date or a range, with optional presets.",
     Demo: DatePickerDemo,
@@ -1088,7 +1109,7 @@ const columns = helper.columns([
 />
 
 <DatePicker
-  aria-label="Review on"
+  aria-label="Lesson day"
   // A function, so Today is read when the picker opens.
   presets={() => [
     { label: "Today", date: startOfToday() },
@@ -1097,7 +1118,7 @@ const columns = helper.columns([
 />
 
 <DatePicker
-  aria-label="Handover"
+  aria-label="Payout day"
   disabledDays={[{ dayOfWeek: [0, 6] }, { before: new Date(2026, 11, 1) }]}
 />
 
@@ -1114,6 +1135,7 @@ const columns = helper.columns([
     slug: "description-list",
     name: "Description List",
     group: "Display",
+    added: "2026-11-27",
     icon: KeyValueIcon,
     description: "Label and value pairs for one record, stacked or in two columns.",
     Demo: DescriptionListDemo,
@@ -1128,18 +1150,18 @@ import {
 
 <DescriptionList layout="columns">
   <DescriptionItem>
-    <DescriptionTerm>Owner</DescriptionTerm>
+    <DescriptionTerm>Student</DescriptionTerm>
     <DescriptionDetails>Tomás Amaro</DescriptionDetails>
   </DescriptionItem>
   <DescriptionItem>
     <DescriptionTerm>Status</DescriptionTerm>
-    <DescriptionDetails><Badge variant="secondary">In review</Badge></DescriptionDetails>
+    <DescriptionDetails><Badge variant="secondary">Confirmed</Badge></DescriptionDetails>
   </DescriptionItem>
   <DescriptionItem>
-    <DescriptionTerm>Token</DescriptionTerm>
+    <DescriptionTerm>Booking</DescriptionTerm>
     <DescriptionDetails>
-      <code>--control-edge</code>
-      <CopyButton value="--control-edge" label="Copy token" size="icon-xs" />
+      <code>MR-2054</code>
+      <CopyButton value="MR-2054" label="Copy booking ref" size="icon-xs" />
     </DescriptionDetails>
   </DescriptionItem>
 </DescriptionList>`,
@@ -1167,15 +1189,15 @@ import {
 } from "@/components/ui/dialog"
 
 <Dialog>
-  <DialogTrigger render={<Button />}>New token</DialogTrigger>
+  <DialogTrigger render={<Button />}>New instructor</DialogTrigger>
   <DialogContent>
     <DialogHeader>
-      <DialogTitle>New token</DialogTitle>
+      <DialogTitle>New instructor</DialogTitle>
     </DialogHeader>
     {/* fields */}
     <DialogFooter>
       <DialogClose render={<Button variant="secondary" />}>Cancel</DialogClose>
-      <DialogClose render={<Button />}>Add token</DialogClose>
+      <DialogClose render={<Button />}>Add instructor</DialogClose>
     </DialogFooter>
   </DialogContent>
 </Dialog>`,
@@ -1189,6 +1211,7 @@ import {
     slug: "diff",
     name: "Diff",
     group: "Display",
+    added: "2026-11-27",
     icon: DiffIcon,
     description: "What changed between two texts, inline or side by side, and a single value's change.",
     Demo: DiffDemo,
@@ -1230,7 +1253,7 @@ import {
   <DrawerTrigger render={<Button variant="outline" />}>Open release</DrawerTrigger>
   <DrawerContent>
     <DrawerHeader>
-      <DrawerTitle>Release 1.0</DrawerTitle>
+      <DrawerTitle>Maré 2.4</DrawerTitle>
     </DrawerHeader>
     <DrawerFooter>
       <Button>Tag release</Button>
@@ -1266,11 +1289,11 @@ import {
 <Empty>
   <EmptyHeader>
     <EmptyMedia variant="icon"><PaletteIcon /></EmptyMedia>
-    <EmptyTitle>No tokens yet</EmptyTitle>
-    <EmptyDescription>Add a token to start Foundations.</EmptyDescription>
+    <EmptyTitle>No lessons yet</EmptyTitle>
+    <EmptyDescription>Add a lesson to open bookings at this school.</EmptyDescription>
   </EmptyHeader>
   <EmptyContent>
-    <Button>Add token</Button>
+    <Button>Add lesson</Button>
   </EmptyContent>
 </Empty>`,
     use: [
@@ -1283,6 +1306,7 @@ import {
     slug: "error-state",
     name: "Error State",
     group: "Feedback",
+    added: "2026-11-28",
     icon: ErrorStateIcon,
     description: "Empty's sibling for when content fails to load or does not exist, in a panel or across a page.",
     Demo: ErrorStateDemo,
@@ -1300,7 +1324,7 @@ import {
 <ErrorState className="border">
   <ErrorStateHeader>
     <ErrorStateMedia><TriangleAlertIcon /></ErrorStateMedia>
-    <ErrorStateTitle>Activity did not load</ErrorStateTitle>
+    <ErrorStateTitle>Bookings did not load</ErrorStateTitle>
     <ErrorStateDescription>The server took too long to answer. Nothing was lost.</ErrorStateDescription>
   </ErrorStateHeader>
   <ErrorStateContent>
@@ -1333,7 +1357,7 @@ import { Input } from "@/components/ui/input"
 <Field data-invalid>
   <FieldLabel htmlFor="name">Name</FieldLabel>
   <Input id="name" aria-invalid="true" />
-  <FieldError>Names cannot have spaces.</FieldError>
+  <FieldError>Names cannot have spaces. Use a hyphen.</FieldError>
 </Field>`,
     use: [
       "Any value someone types: names, numbers, colours.",
@@ -1345,6 +1369,7 @@ import { Input } from "@/components/ui/input"
     slug: "file-upload",
     name: "File Upload",
     group: "Inputs",
+    added: "2026-11-27",
     icon: FileUpIcon,
     description: "A drop zone and file list with size, progress and errors, or a compact button for one file.",
     Demo: FileUploadDemo,
@@ -1353,9 +1378,9 @@ import { Input } from "@/components/ui/input"
 <FileDropZone onFiles={add} accept=".pdf,.png,.jpg" hint="PDF, PNG or JPG, up to 10 MB each" />
 
 <FileList aria-label="Attached files">
-  <FileListItem name="Brand guide.pdf" size={2516582} progress={100} onRemove={remove} />
-  <FileListItem name="Tomás Amaro headshot.jpg" size={845000} progress={64} onRemove={remove} />
-  <FileListItem name="Site map.png" size={14890000} error="Over the 10 MB limit." onRemove={remove} />
+  <FileListItem name="Surf school licence.pdf" size={2516582} progress={100} onRemove={remove} />
+  <FileListItem name="Miguel Costa headshot.jpg" size={845000} progress={64} onRemove={remove} />
+  <FileListItem name="Baleal beach map.png" size={14890000} error="Over the 10 MB limit." onRemove={remove} />
 </FileList>
 
 <FileUploadButton file={file} onFile={setFile} accept=".pdf" />`,
@@ -1369,19 +1394,20 @@ import { Input } from "@/components/ui/input"
     slug: "filter-bar",
     name: "Filter Bar",
     group: "Actions",
+    added: "2026-11-28",
     icon: FilterLinesIcon,
     description: "The filters on a list as removable chips, with Add filter and Clear all.",
     Demo: FilterBarDemo,
     code: `import { FilterAdd, FilterBar, FilterChip, FilterClear, FilterOptions } from "@/components/ui/filter-bar"
 
-<FilterBar aria-label="Filters for pieces">
+<FilterBar aria-label="Filters for bookings">
   {filters.map((f) => (
     <FilterChip key={f.field + f.value} field={f.field} value={f.value} onRemove={() => toggle(f)} />
   ))}
   <FilterAdd>
     <FilterOptions
       field="Status"
-      options={["Built", "In review", "Draft"]}
+      options={["Confirmed", "Weather hold", "Refunded"]}
       selected={selectedStatus}
       onToggle={(value) => toggle({ field: "Status", value })}
     />
@@ -1398,6 +1424,7 @@ import { Input } from "@/components/ui/input"
     slug: "form",
     name: "Form",
     group: "Inputs",
+    added: "2026-11-27",
     icon: FormFieldsIcon,
     description: "A form in fieldsets with legends, help text, errors shown on submit, and its actions.",
     Demo: FormDemo,
@@ -1428,7 +1455,7 @@ import { Input } from "@/components/ui/input"
       <Field>
         <FieldLabel htmlFor="email">Work email</FieldLabel>
         <Input id="email" name="email" type="email" />
-        <FieldDescription>Release notes go to this address.</FieldDescription>
+        <FieldDescription>Booking alerts go to this address.</FieldDescription>
       </Field>
     </FieldGroup>
   </Fieldset>
@@ -1459,14 +1486,14 @@ import {
 
 <HoverCard>
   <HoverCardTrigger render={<Button variant="link" />}>
-    Tomás Amaro
+    Inês Carvalho
   </HoverCardTrigger>
   <HoverCardContent>
-    Building the António kit. Release 1.0 tag due Fri 4 Dec.
+    Design lead at Maré. Maré 2.4 tag due Fri 4 Dec.
   </HoverCardContent>
 </HoverCard>`,
     use: [
-      "A preview of a person or a piece behind a link, for those who want it.",
+      "A preview of a person or a school behind a link, for those who want it.",
       "It does not open on touch, so never put something essential inside.",
       "Use Tooltip for a short label. Use Popover when the content has buttons or fields.",
     ],
@@ -1475,13 +1502,14 @@ import {
     slug: "inline-edit",
     name: "Inline Edit",
     group: "Inputs",
+    added: "2026-11-27",
     icon: TextCursorIcon,
     description: "Text that turns into a field on click or Enter, saves with Enter and cancels with Escape.",
     Demo: InlineEditDemo,
     code: `import { InlineEdit } from "@/components/ui/inline-edit"
 
-<InlineEdit aria-label="Release name" size="title" defaultValue="Release 1.0" onSave={save} />
-<InlineEdit aria-label="Owner" defaultValue="Tomás Amaro" onSave={save} />
+<InlineEdit aria-label="Release name" size="title" defaultValue="Maré 2.4" onSave={save} />
+<InlineEdit aria-label="Instructor" defaultValue="Miguel Costa" onSave={save} />
 
 // onSave can be async; return a message to keep the field open with an error.
 async function save(value: string) {
@@ -1506,10 +1534,10 @@ import { Input } from "@/components/ui/input"
 
 <Field className="w-80">
   <FieldLabel htmlFor="token">Token name</FieldLabel>
-  <Input id="token" placeholder="neutral/control-hover" />
+  <Input id="token" placeholder="sea/button-hover" />
 </Field>
 
-<Input aria-label="Token value" defaultValue="#E1E1E" aria-invalid="true" />
+<Input aria-label="Token value" defaultValue="#1F6F8" aria-invalid="true" />
 <Input aria-label="Token name" disabled />`,
     use: [
       "One short line of text, like a name, a hex value or a search.",
@@ -1521,6 +1549,7 @@ import { Input } from "@/components/ui/input"
     slug: "input-group",
     name: "Input Group",
     group: "Inputs",
+    updated: "2026-11-28",
     icon: SearchFieldIcon,
     description: "An input or textarea with icons, text, buttons or shortcuts attached inside the same frame.",
     Demo: InputGroupDemo,
@@ -1534,7 +1563,7 @@ import {
 } from "@/components/ui/input-group"
 
 <InputGroup className="w-80">
-  <InputGroupInput aria-label="Search tokens" placeholder="Search tokens" />
+  <InputGroupInput aria-label="Search bookings" placeholder="Search bookings" />
   <InputGroupAddon>
     <SearchIcon />
   </InputGroupAddon>
@@ -1607,15 +1636,15 @@ import {
     <PaletteIcon />
   </ItemMedia>
   <ItemContent>
-    <ItemTitle>neutral/control-hover</ItemTitle>
-    <ItemDescription>#E1E1E1</ItemDescription>
+    <ItemTitle>sea/button-hover</ItemTitle>
+    <ItemDescription>#1F6F8B</ItemDescription>
   </ItemContent>
   <ItemActions>
     <Button variant="outline" size="sm">Edit</Button>
   </ItemActions>
 </Item>`,
     use: [
-      "One entry in a list: a token, a piece, a person or a release.",
+      "One entry in a list: a booking, a school, a person or a release.",
       "Group items with ItemGroup. Render it as a link when the whole row should open something.",
       "Use Table when entries are compared column by column, and Card when one entry needs a panel of its own.",
     ],
@@ -1654,8 +1683,8 @@ import { Field } from "@/components/ui/field"
 import { Label } from "@/components/ui/label"
 
 <Field orientation="horizontal">
-  <Checkbox id="night" />
-  <Label htmlFor="night">Show Night mode samples</Label>
+  <Checkbox id="holds" />
+  <Label htmlFor="holds">Show weather holds</Label>
 </Field>`,
     use: [
       "Naming a checkbox, input or textarea, so clicking the text focuses the control.",
@@ -1667,6 +1696,7 @@ import { Label } from "@/components/ui/label"
     slug: "lightbox",
     name: "Lightbox",
     group: "Display",
+    added: "2026-11-27",
     icon: ImageZoomIcon,
     description: "An image or a document page at full size, with a caption and Previous and Next.",
     Demo: LightboxDemo,
@@ -1675,14 +1705,14 @@ import { Label } from "@/components/ui/label"
 const items: LightboxItem[] = [
   {
     id: "dawn",
-    title: "Dawn over the ridge",
-    caption: "Cover for the Day theme.",
-    content: <img src="/dawn.jpg" alt="Hills at dawn" />,
+    title: "Dawn at Baleal",
+    caption: "Cover for the Peniche school page.",
+    content: <img src="/dawn.jpg" alt="Baleal beach at dawn" />,
   },
 ]
 
 <Lightbox items={items}>
-  <LightboxTrigger index={0} aria-label="Open Dawn over the ridge">
+  <LightboxTrigger index={0} aria-label="Open Dawn at Baleal">
     <img src="/dawn-thumb.jpg" alt="" />
   </LightboxTrigger>
 </Lightbox>`,
@@ -1696,19 +1726,20 @@ const items: LightboxItem[] = [
     slug: "link",
     name: "Link",
     group: "Navigation",
+    added: "2026-11-28",
     icon: LinkIcon,
     description: "A styled anchor: inline in text, standalone with an arrow, or external with its own icon.",
     Demo: LinkDemo,
     code: `import { Link } from "@/components/ui/link"
 
-<p>Every piece follows the <Link href="/foundations">Foundations</Link>.</p>
+<p>Every lesson follows the <Link href="/weather-policy">weather policy</Link>.</p>
 
 <Link variant="standalone" href="/releases">Read the release notes</Link>
 
-<Link href="https://ui.shadcn.com" external>shadcn/ui docs</Link>
+<Link href="https://status.mare.pt" external>Maré status page</Link>
 
-// With Next's Link
-<Link render={<NextLink href="/library" />}>Library</Link>`,
+// With the app's router link
+<Link render={<RouterLink href="/bookings" />}>Bookings</Link>`,
     use: [
       "Going somewhere: a page, a section or another site. For doing something, use Button.",
       "External links open a new tab and say so to screen readers.",
@@ -1719,6 +1750,7 @@ const items: LightboxItem[] = [
     slug: "marker",
     name: "Marker",
     group: "Display",
+    updated: "2026-11-28",
     icon: HighlighterIcon,
     description: "A quiet inline note for events and status, like who joined, what is loading or where a day starts.",
     Demo: MarkerDemo,
@@ -1727,14 +1759,14 @@ const items: LightboxItem[] = [
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
 
 <Marker>
-  <MarkerContent>Release 1.0 notes updated</MarkerContent>
+  <MarkerContent>Maré 2.4 notes updated</MarkerContent>
 </Marker>
 
 <Marker variant="separator">
   <MarkerIcon>
     <CheckIcon />
   </MarkerIcon>
-  <MarkerContent>Release 1.0 tagged</MarkerContent>
+  <MarkerContent>Maré 2.4 tagged</MarkerContent>
 </Marker>`,
     use: [
       "System notes between messages or steps: a status, an event or a date break.",
@@ -1747,6 +1779,7 @@ import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
     slug: "menu",
     name: "Menu",
     group: "Overlays",
+    updated: "2026-11-28",
     icon: MenuSquareIcon,
     description: "A list of actions that opens from a button.",
     Demo: MenuDemo,
@@ -1767,14 +1800,14 @@ import { Kbd } from "@/components/ui/kbd"
 
 <DropdownMenu>
   <DropdownMenuTrigger render={<Button variant="secondary" />}>
-    Token options
+    Booking options
   </DropdownMenuTrigger>
   <DropdownMenuContent>
     <DropdownMenuGroup>
-      <DropdownMenuLabel>Token</DropdownMenuLabel>
+      <DropdownMenuLabel>Booking</DropdownMenuLabel>
       <DropdownMenuItem>
         <PencilIcon />
-        Rename
+        Reschedule
         <DropdownMenuShortcut>
           <Kbd>⌘</Kbd>
           <Kbd>R</Kbd>
@@ -1792,7 +1825,7 @@ import { Kbd } from "@/components/ui/kbd"
     <DropdownMenuSeparator />
     <DropdownMenuCheckboxItem defaultChecked>
       <EyeIcon />
-      Show in Library
+      Show on calendar
     </DropdownMenuCheckboxItem>
     <DropdownMenuSeparator />
     <DropdownMenuGroup>
@@ -1833,6 +1866,7 @@ import { Kbd } from "@/components/ui/kbd"
     slug: "menubar",
     name: "Menubar",
     group: "Overlays",
+    updated: "2026-11-28",
     icon: PanelTopIcon,
     description: "A horizontal bar of menus, like the File and View menus in a desktop app.",
     Demo: MenubarDemo,
@@ -1852,7 +1886,7 @@ import { Kbd } from "@/components/ui/kbd"
     <MenubarContent>
       <MenubarItem>
         <FileIcon />
-        New token
+        New booking
         <MenubarShortcut>
           <Kbd>⌘</Kbd>
           <Kbd>N</Kbd>
@@ -1888,14 +1922,14 @@ import { Message, MessageContent } from "@/components/ui/message"
 <Message align="end">
   <MessageContent>
     <Bubble>
-      <BubbleContent>What is neutral/control-hover set to?</BubbleContent>
+      <BubbleContent>What time is the Ericeira lesson on Sun 29 Nov?</BubbleContent>
     </Bubble>
   </MessageContent>
 </Message>
 <Message>
   <MessageContent>
     <Bubble variant="muted">
-      <BubbleContent>#E1E1E1 in Day mode.</BubbleContent>
+      <BubbleContent>09:00 at Praia do Sul.</BubbleContent>
     </Bubble>
   </MessageContent>
 </Message>`,
@@ -1909,6 +1943,7 @@ import { Message, MessageContent } from "@/components/ui/message"
     slug: "message-scroller",
     name: "Message Scroller",
     group: "Conversation",
+    updated: "2026-11-28",
     icon: FeedLayoutIcon,
     description: "A scrolling chat area that keeps the latest message in view, with a button to jump to the end.",
     Demo: MessageScrollerDemo,
@@ -1929,7 +1964,7 @@ import {
         <MessageScrollerContent>
           <MessageScrollerItem messageId="1" scrollAnchor>
             <Message align="end">
-              <MessageContent>Which pieces are left for Release 1.0?</MessageContent>
+              <MessageContent>Is the Baleal lesson still on for Sun 29 Nov?</MessageContent>
             </Message>
           </MessageScrollerItem>
         </MessageScrollerContent>
@@ -1949,13 +1984,14 @@ import {
     slug: "meter",
     name: "Meter",
     group: "Feedback",
+    added: "2026-11-28",
     icon: GaugeIcon,
     description: "How much of a known amount is used, like storage or a quota, with tones at high use.",
     Demo: MeterDemo,
     code: `import { Meter } from "@/components/ui/meter"
 
 <Meter label="Storage" value={6.4} max={10} valueText="6.4 of 10 GB" warning={7.5} danger={9} />
-<Meter label="Seats" value={78} valueText="78 of 100" warning={75} danger={90} />`,
+<Meter label="Wetsuits out" value={78} valueText="78 of 100" warning={75} danger={90} />`,
     use: [
       "A level that is not a task in progress: storage, seats, a monthly quota.",
       "Set warning and danger so the fill turns tone as it gets full. The text stays neutral.",
@@ -1975,15 +2011,15 @@ import {
   NativeSelectOption,
 } from "@/components/ui/native-select"
 
-<NativeSelect aria-label="Piece" defaultValue="">
-  <NativeSelectOption value="">Choose a piece</NativeSelectOption>
-  <NativeSelectOptGroup label="Foundations">
-    <NativeSelectOption value="colour">Colour</NativeSelectOption>
-    <NativeSelectOption value="type">Type</NativeSelectOption>
+<NativeSelect aria-label="School" defaultValue="">
+  <NativeSelectOption value="">Choose a school</NativeSelectOption>
+  <NativeSelectOptGroup label="Near Lisbon">
+    <NativeSelectOption value="ericeira">Ericeira</NativeSelectOption>
+    <NativeSelectOption value="carcavelos">Carcavelos</NativeSelectOption>
   </NativeSelectOptGroup>
-  <NativeSelectOptGroup label="Library">
-    <NativeSelectOption value="button">Button</NativeSelectOption>
-    <NativeSelectOption value="card">Card</NativeSelectOption>
+  <NativeSelectOptGroup label="Further out">
+    <NativeSelectOption value="peniche">Peniche (Baleal)</NativeSelectOption>
+    <NativeSelectOption value="nazare">Nazaré</NativeSelectOption>
   </NativeSelectOptGroup>
 </NativeSelect>`,
     use: [
@@ -1996,31 +2032,34 @@ import {
     slug: "nav-item",
     name: "Nav item",
     group: "Navigation",
+    added: "2026-11-27",
     icon: SelectedRowIcon,
-    description: "A link in a side list, with an optional icon, count and nested links. Not a shadcn piece.",
+    description: "A link in a side list, with an optional icon, count and nested links.",
     Demo: NavItemDemo,
     code: `import { LibraryIcon, PaletteIcon } from "@/components/icons"
 
-import { NavItem, NavItemChildren, NavItemTrailing } from "@/components/ui/nav-item"
+import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components/ui/nav-item"
 
-<nav aria-label="Design kit" className="flex w-60 flex-col gap-0.5">
-  <NavItem href="/foundations">
-    <PaletteIcon />
-    Foundations
-    <NavItemTrailing>12</NavItemTrailing>
-  </NavItem>
-  <NavItem href="/library">
-    <LibraryIcon />
-    Library
-    <NavItemTrailing>68</NavItemTrailing>
-  </NavItem>
-  <NavItemChildren aria-label="Library">
-    <NavItem href="/library/inputs">Inputs</NavItem>
-    <NavItem href="/library/navigation" active>Navigation</NavItem>
-  </NavItemChildren>
+<nav aria-label="Maré admin" className="w-60">
+  <NavList>
+    <NavItem href="/instructors">
+      <PaletteIcon />
+      Instructors
+      <NavItemTrailing>12</NavItemTrailing>
+    </NavItem>
+    <NavItem href="/bookings">
+      <LibraryIcon />
+      Bookings
+      <NavItemTrailing>68</NavItemTrailing>
+    </NavItem>
+    <NavItemChildren aria-label="Bookings">
+      <NavItem href="/bookings/beginner">Beginner</NavItem>
+      <NavItem href="/bookings/improver" active>Improver</NavItem>
+    </NavItemChildren>
+  </NavList>
 </nav>`,
     use: [
-      "Moving between pages in a side list, like this Library. Inside a Sidebar, put it in SidebarMenuItem.",
+      "Moving between pages in a side list, like this Library. Rows go in a NavList, which gives them one gliding hover; inside a Sidebar, put each in SidebarMenuItem.",
       "The current page gets active: aria-current and the selected fill.",
       "Trailing counts and text stay short. Nest one level at most.",
     ],
@@ -2029,6 +2068,7 @@ import { NavItem, NavItemChildren, NavItemTrailing } from "@/components/ui/nav-i
     slug: "navigation-menu",
     name: "Navigation Menu",
     group: "Navigation",
+    updated: "2026-11-28",
     icon: LayoutHeaderIcon,
     description: "A row of top level links where some open a panel of further links.",
     Demo: NavigationMenuDemo,
@@ -2045,10 +2085,10 @@ import { NavItem, NavItemChildren, NavItemTrailing } from "@/components/ui/nav-i
 <NavigationMenu>
   <NavigationMenuList>
     <NavigationMenuItem>
-      <NavigationMenuTrigger>Foundations</NavigationMenuTrigger>
+      <NavigationMenuTrigger>Lessons</NavigationMenuTrigger>
       <NavigationMenuContent>
-        <NavigationMenuLink href="#">Colour</NavigationMenuLink>
-        <NavigationMenuLink href="#">Type</NavigationMenuLink>
+        <NavigationMenuLink href="#">Beginner</NavigationMenuLink>
+        <NavigationMenuLink href="#">Improver</NavigationMenuLink>
       </NavigationMenuContent>
     </NavigationMenuItem>
     <NavigationMenuItem>
@@ -2068,16 +2108,17 @@ import { NavItem, NavItemChildren, NavItemTrailing } from "@/components/ui/nav-i
     slug: "number-field",
     name: "Number Field",
     group: "Inputs",
+    added: "2026-11-27",
     icon: NumberFieldIcon,
     description: "A field for numbers with steppers, limits, steps and an optional currency or percent sign.",
     Demo: NumberFieldDemo,
     code: `import { NumberField } from "@/components/ui/number-field"
 
-<NumberField aria-label="Seats" defaultValue={5} min={1} max={20} />
+<NumberField aria-label="Students" defaultValue={5} min={1} max={20} />
 <NumberField aria-label="Page size" defaultValue={25} step={5} />
 
 <NumberField
-  aria-label="Budget in euros"
+  aria-label="Payout in euros"
   prefix="€"
   locale="pt-PT"
   format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
@@ -2085,8 +2126,8 @@ import { NavItem, NavItemChildren, NavItemTrailing } from "@/components/ui/nav-i
 />
 
 <NumberField aria-label="Discount" suffix="%" defaultValue={15} min={0} max={100} />
-<NumberField aria-label="Seats" disabled />
-<NumberField aria-label="Seats" invalid />`,
+<NumberField aria-label="Students" disabled />
+<NumberField aria-label="Students" invalid />`,
     use: [
       "Counts, amounts and percentages. Arrow keys step; Shift steps by ten.",
       "Set min and max so the steppers stop at the limits.",
@@ -2097,6 +2138,7 @@ import { NavItem, NavItemChildren, NavItemTrailing } from "@/components/ui/nav-i
     slug: "page-header",
     name: "Page Header",
     group: "Layout",
+    added: "2026-11-28",
     icon: HeadingIcon,
     description: "The top of a page: an optional Breadcrumb, the title, a subtitle and the page's actions.",
     Demo: PageHeaderDemo,
@@ -2110,11 +2152,11 @@ import { NavItem, NavItemChildren, NavItemTrailing } from "@/components/ui/nav-i
 } from "@/components/ui/page-header"
 
 <PageHeader>
-  <Breadcrumb>{/* Projects / António / Release 1.0 */}</Breadcrumb>
+  <Breadcrumb>{/* Releases / Maré app / Maré 2.4 */}</Breadcrumb>
   <PageHeaderRow>
     <PageHeaderContent>
-      <PageHeaderTitle>Release 1.0</PageHeaderTitle>
-      <PageHeaderDescription>Owned by Tomás Amaro. Tag due Fri 4 Dec.</PageHeaderDescription>
+      <PageHeaderTitle>Maré 2.4</PageHeaderTitle>
+      <PageHeaderDescription>Owned by Tiago Mendes. Tag due Fri 4 Dec.</PageHeaderDescription>
     </PageHeaderContent>
     <PageHeaderActions
       secondary={[{ label: "Duplicate", icon: CopyIcon }, { label: "Export", icon: DownloadIcon }]}
@@ -2165,6 +2207,7 @@ import { NavItem, NavItemChildren, NavItemTrailing } from "@/components/ui/nav-i
     slug: "password-input",
     name: "Password Input",
     group: "Inputs",
+    added: "2026-11-27",
     icon: PasswordFieldIcon,
     description: "A password field with a Show and Hide button and an optional strength hint.",
     Demo: PasswordInputDemo,
@@ -2186,6 +2229,7 @@ import { PasswordInput } from "@/components/ui/password-input"
     slug: "popover",
     name: "Popover",
     group: "Overlays",
+    updated: "2026-11-28",
     icon: PopoverIcon,
     description: "A small panel that opens next to a button and stays open until dismissed.",
     Demo: PopoverDemo,
@@ -2200,10 +2244,10 @@ import {
 } from "@/components/ui/popover"
 
 <Popover>
-  <PopoverTrigger render={<Button variant="outline" />}>Release 1.0</PopoverTrigger>
+  <PopoverTrigger render={<Button variant="outline" />}>Maré 2.4</PopoverTrigger>
   <PopoverContent align="start">
     <PopoverHeader>
-      <PopoverTitle>Release 1.0</PopoverTitle>
+      <PopoverTitle>Maré 2.4</PopoverTitle>
       <PopoverDescription>Tag due Fri 4 Dec.</PopoverDescription>
     </PopoverHeader>
   </PopoverContent>
@@ -2218,13 +2262,14 @@ import {
     slug: "progress",
     name: "Progress",
     group: "Feedback",
+    updated: "2026-11-28",
     icon: QuotaBarIcon,
     description: "A bar that shows how far a task has got.",
     Demo: ProgressDemo,
     code: `import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress"
 
 <Progress value={56}>
-  <ProgressLabel>Release 1.0</ProgressLabel>
+  <ProgressLabel>Maré 2.4</ProgressLabel>
   <ProgressValue />
 </Progress>`,
     use: [
@@ -2255,15 +2300,15 @@ import {
 } from "@/components/ui/questionnaire"
 
 <Questionnaire
-  defaultItem="mode"
-  items={[{ name: "mode", required: true, choices: [{ value: "day" }, { value: "night" }] }]}
+  defaultItem="lesson"
+  items={[{ name: "lesson", required: true, choices: [{ value: "beginner" }, { value: "improver" }] }]}
 >
   <QuestionnaireProgress />
-  <QuestionnaireItem name="mode" required>
-    <QuestionnaireTitle>Which mode should the Library open in?</QuestionnaireTitle>
+  <QuestionnaireItem name="lesson" required>
+    <QuestionnaireTitle>Which lesson suits the group best?</QuestionnaireTitle>
     <QuestionnaireChoices>
-      <QuestionnaireChoice value="day">Day</QuestionnaireChoice>
-      <QuestionnaireChoice value="night">Night</QuestionnaireChoice>
+      <QuestionnaireChoice value="beginner">Beginner</QuestionnaireChoice>
+      <QuestionnaireChoice value="improver">Improver</QuestionnaireChoice>
     </QuestionnaireChoices>
     <QuestionnaireError />
   </QuestionnaireItem>
@@ -2290,15 +2335,15 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 
 <FieldSet>
-  <FieldLegend>Mode</FieldLegend>
-  <RadioGroup defaultValue="Day">
+  <FieldLegend>Lesson</FieldLegend>
+  <RadioGroup defaultValue="Beginner">
     <Field orientation="horizontal">
-      <RadioGroupItem value="Day" id="mode-day" />
-      <FieldLabel htmlFor="mode-day" className="font-normal">Day</FieldLabel>
+      <RadioGroupItem value="Beginner" id="lesson-beginner" />
+      <FieldLabel htmlFor="lesson-beginner" className="font-normal">Beginner</FieldLabel>
     </Field>
     <Field orientation="horizontal">
-      <RadioGroupItem value="Night" id="mode-night" />
-      <FieldLabel htmlFor="mode-night" className="font-normal">Night</FieldLabel>
+      <RadioGroupItem value="Improver" id="lesson-improver" />
+      <FieldLabel htmlFor="lesson-improver" className="font-normal">Improver</FieldLabel>
     </Field>
   </RadioGroup>
 </FieldSet>`,
@@ -2312,15 +2357,16 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     slug: "range-slider",
     name: "Range Slider",
     group: "Inputs",
+    added: "2026-11-27",
     icon: RangeSliderIcon,
     description: "A slider with two thumbs for a low and a high value, with an optional minimum gap.",
     Demo: RangeSliderDemo,
     code: `import { RangeSlider } from "@/components/ui/range-slider"
 
-<RangeSlider label="Price" defaultValue={[20, 80]} format={(v) => "€" + v} />
+<RangeSlider label="Lesson price" defaultValue={[20, 80]} format={(v) => "€" + v} />
 
 <RangeSlider
-  label="Office hours"
+  label="Lesson hours"
   min={6}
   max={22}
   minGap={2}
@@ -2337,12 +2383,13 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     slug: "rating",
     name: "Rating",
     group: "Inputs",
+    added: "2026-11-27",
     icon: StarIcon,
     description: "Five marks to give a score, or to show one read only, halves included.",
     Demo: RatingDemo,
     code: `import { Rating, RatingDisplay } from "@/components/ui/rating"
 
-<Rating aria-label="Rate Date Picker" value={score} onValueChange={setScore} />
+<Rating aria-label="Rate the Beginner lesson" value={score} onValueChange={setScore} />
 
 <RatingDisplay value={4.5} />`,
     use: [
@@ -2355,6 +2402,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     slug: "resizable",
     name: "Resizable",
     group: "Layout",
+    updated: "2026-11-28",
     icon: LayoutSplitIcon,
     description: "Panels side by side or stacked, with a divider that drags to resize them.",
     Demo: ResizableDemo,
@@ -2367,10 +2415,10 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 // Every handle learns the widths it is let go at. With an id, the group
 // keeps them in this browser; forgetLearnedWidths(id) clears them.
 <div className="h-48 w-md max-w-full">
-  <ResizablePanelGroup id="library" orientation="horizontal" className="rounded-lg border">
-    <ResizablePanel defaultSize="30%" minSize={128}>Library</ResizablePanel>
+  <ResizablePanelGroup id="bookings" orientation="horizontal" className="rounded-lg border">
+    <ResizablePanel defaultSize="30%" minSize={128}>Bookings</ResizablePanel>
     <ResizableHandle withHandle />
-    <ResizablePanel defaultSize="70%" minSize={128}>Button</ResizablePanel>
+    <ResizablePanel defaultSize="70%" minSize={128}>Lesson</ResizablePanel>
   </ResizablePanelGroup>
 </div>`,
     use: [
@@ -2383,17 +2431,18 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     slug: "scroll-area",
     name: "Scroll Area",
     group: "Layout",
+    updated: "2026-11-27",
     icon: MouseScrollIcon,
     description: "A box with its own scrollbar for content taller or wider than the space.",
     Demo: ScrollAreaDemo,
     code: `import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 
 <ScrollArea className="h-72 w-48 rounded-md border">
-  <div className="p-4">{/* long list of tags */}</div>
+  <div className="p-4">{/* long list of bookings */}</div>
 </ScrollArea>
 
 <ScrollArea className="w-96 rounded-md border p-4">
-  <div className="flex gap-4">{/* wide row of pieces */}</div>
+  <div className="flex gap-4">{/* wide row of surf spots */}</div>
   <ScrollBar orientation="horizontal" />
 </ScrollArea>`,
     use: [
@@ -2406,13 +2455,14 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     slug: "scroll-progress",
     name: "Scroll Progress",
     group: "Layout",
-    icon: MouseScrollIcon,
-    description: "A scroll area whose scrollbar is a column of ticks that shows while in use. Not a shadcn piece.",
+    updated: "2026-11-28",
+    icon: ScrollDepthIcon,
+    description: "A scroll area whose scrollbar is a column of ticks that shows while in use.",
     Demo: ScrollProgressDemo,
     code: `import { PageScrollProgress, ScrollProgress } from "@/components/ui/scroll-progress"
 
 <ScrollProgress className="h-80 w-48 rounded-md border">
-  <div className="p-4">{/* long list of tags */}</div>
+  <div className="p-4">{/* long list of bookings */}</div>
 </ScrollProgress>
 
 // Once per page, for the window's own scroll.
@@ -2427,13 +2477,14 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     slug: "search-input",
     name: "Search Input",
     group: "Inputs",
+    added: "2026-11-27",
     icon: SearchCircleIcon,
     description: "A search field with a clear button, a loading state and a shortcut key cap.",
     Demo: SearchInputDemo,
     code: `import { SearchInput } from "@/components/ui/search-input"
 
-<SearchInput aria-label="Search the Library" placeholder="Search the Library" shortcut="⌘K" />
-<SearchInput aria-label="Search tokens" defaultValue="control-hover" />
+<SearchInput aria-label="Search bookings" placeholder="Search bookings" shortcut="⌘K" />
+<SearchInput aria-label="Search instructors" defaultValue="Miguel Costa" />
 <SearchInput aria-label="Search releases" value={query} onValueChange={setQuery} loading={loading} />`,
     use: [
       "Searching or filtering a page or list. Escape and the clear button empty it.",
@@ -2445,15 +2496,16 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     slug: "segmented-control",
     name: "Segmented Control",
     group: "Inputs",
+    added: "2026-11-27",
     icon: SegmentedControlIcon,
     description: "A few options on one track where exactly one is on, like a view or a theme.",
     Demo: SegmentedControlDemo,
     code: `import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 
-<SegmentedControl aria-label="Theme" defaultValue="day">
-  <SegmentedControlItem value="day">Day</SegmentedControlItem>
-  <SegmentedControlItem value="night">Night</SegmentedControlItem>
-  <SegmentedControlItem value="system">System</SegmentedControlItem>
+<SegmentedControl aria-label="Lesson" defaultValue="beginner">
+  <SegmentedControlItem value="beginner">Beginner</SegmentedControlItem>
+  <SegmentedControlItem value="improver">Improver</SegmentedControlItem>
+  <SegmentedControlItem value="private">Private</SegmentedControlItem>
 </SegmentedControl>
 
 <SegmentedControl aria-label="Period" defaultValue="month" fullWidth size="sm">
@@ -2470,6 +2522,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     slug: "select",
     name: "Select",
     group: "Inputs",
+    updated: "2026-11-28",
     icon: DropdownIcon,
     description: "Picks one value from a short list.",
     Demo: SelectDemo,
@@ -2481,13 +2534,13 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
   SelectValue,
 } from "@/components/ui/select"
 
-<Select defaultValue="Day">
-  <SelectTrigger id="mode">
+<Select defaultValue="Ericeira">
+  <SelectTrigger id="school">
     <SelectValue />
   </SelectTrigger>
   <SelectContent>
-    <SelectItem value="Day">Day</SelectItem>
-    <SelectItem value="Night">Night</SelectItem>
+    <SelectItem value="Ericeira">Ericeira</SelectItem>
+    <SelectItem value="Nazaré">Nazaré</SelectItem>
   </SelectContent>
 </Select>`,
     use: [
@@ -2506,11 +2559,11 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     code: `import { Separator } from "@/components/ui/separator"
 
 <div className="flex h-5 items-center gap-4 text-sm">
-  <div>Foundations</div>
+  <div>Bookings</div>
   <Separator orientation="vertical" />
-  <div>Library</div>
+  <div>Schools</div>
   <Separator orientation="vertical" />
-  <div>Releases</div>
+  <div>Payouts</div>
 </div>`,
     use: [
       "Splitting groups that sit close together, like links in a row or rows in a list.",
@@ -2522,6 +2575,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     slug: "separator-with-label",
     name: "Separator with label",
     group: "Layout",
+    added: "2026-11-28",
     icon: DividerOrnamentIcon,
     description: "A Separator with short text on the line, centred or at the start.",
     Demo: SeparatorWithLabelDemo,
@@ -2542,6 +2596,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     slug: "sheet",
     name: "Sheet",
     group: "Overlays",
+    updated: "2026-11-28",
     icon: SideSheetIcon,
     description: "A panel that slides in from an edge of the screen over the page.",
     Demo: SheetDemo,
@@ -2558,20 +2613,20 @@ import {
 } from "@/components/ui/sheet"
 
 <Sheet>
-  <SheetTrigger render={<Button variant="outline" />}>Edit token</SheetTrigger>
+  <SheetTrigger render={<Button variant="outline" />}>Edit lesson</SheetTrigger>
   <SheetContent side="right">
     <SheetHeader>
-      <SheetTitle>Edit token</SheetTitle>
-      <SheetDescription>Changes apply to Day and Night after saving.</SheetDescription>
+      <SheetTitle>Edit lesson</SheetTitle>
+      <SheetDescription>Changes apply to new bookings after saving.</SheetDescription>
     </SheetHeader>
     <SheetFooter>
-      <Button type="submit">Save token</Button>
+      <Button type="submit">Save lesson</Button>
       <SheetClose render={<Button variant="outline" />}>Cancel</SheetClose>
     </SheetFooter>
   </SheetContent>
 </Sheet>`,
     use: [
-      "Editing or inspecting something without leaving the page, like a token or a row in a table.",
+      "Editing or inspecting something without leaving the page, like a lesson or a row in a table.",
       "It suits longer forms and detail views.",
       "For a short question or a confirmation, use Dialog. For navigation that stays on screen, use Sidebar.",
     ],
@@ -2580,6 +2635,7 @@ import {
     slug: "sidebar",
     name: "Sidebar",
     group: "Navigation",
+    updated: "2026-11-28",
     icon: SidebarLeftIcon,
     description: "The main side navigation for an app, with a header, menu groups and a footer. It can collapse.",
     Demo: SidebarDemo,
@@ -2615,40 +2671,40 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar"
 
-// Projects, Library and Recents fold the same way. Recents starts closed.
+// Projects, Lessons and Recents fold the same way. Recents starts closed.
 const groups = [
   {
     title: "Projects",
     open: true,
     items: [
-      { title: "Release 1.0", icon: TagIcon },
-      { title: "Docs site", icon: BookOpenIcon },
+      { title: "Maré 2.4", icon: TagIcon },
+      { title: "Help centre", icon: BookOpenIcon },
     ],
   },
   {
-    title: "Library",
+    title: "Lessons",
     open: true,
     items: [
-      { title: "Forms", icon: FileTextIcon },
-      { title: "Menus", icon: MenuSquareIcon },
+      { title: "Lesson plans", icon: FileTextIcon },
+      { title: "Timetable", icon: MenuSquareIcon },
     ],
   },
   {
     title: "Recents",
     open: false,
     items: [
-      { title: "Slider", icon: ClockIcon },
-      { title: "Tabs", icon: LayersIcon },
+      { title: "Booking MR-4820", icon: ClockIcon },
+      { title: "Weather holds", icon: LayersIcon },
     ],
   },
 ]
 
 <SidebarProvider>
   <Sidebar>
-    <SidebarHeader>António</SidebarHeader>
+    <SidebarHeader>Maré</SidebarHeader>
     <SidebarContent>
       <SidebarGroup>
-        <SidebarGroupLabel>Design kit</SidebarGroupLabel>
+        <SidebarGroupLabel>Workspace</SidebarGroupLabel>
         <SidebarGroupContent>
           <SidebarMenu>
             <SidebarMenuItem>
@@ -2692,7 +2748,7 @@ const groups = [
         </Collapsible>
       ))}
     </SidebarContent>
-    <SidebarFooter>Tomás Amaro</SidebarFooter>
+    <SidebarFooter>António Ferreira</SidebarFooter>
     <SidebarRail />
   </Sidebar>
   <SidebarInset>
@@ -2712,6 +2768,7 @@ const groups = [
     slug: "skeleton",
     name: "Skeleton",
     group: "Feedback",
+    updated: "2026-11-28",
     icon: SkeletonLoaderIcon,
     description: "A grey placeholder that shows the shape of content while it loads.",
     Demo: SkeletonDemo,
@@ -2747,12 +2804,12 @@ const sizes = [
   { value: 100, label: "XL" },
 ]
 
-<Slider label="Volume" defaultValue={64} />
-<Slider label="Text size" marks={sizes} defaultValue={50} />
-<Slider label="Brightness" defaultValue={100} />
-<Slider label="Price" defaultValue={[20, 80]} />
-<Slider label="Volume" defaultValue={40} disabled />
-<Slider defaultValue={50} orientation="vertical" aria-label="Day" />`,
+<Slider label="Alert volume" defaultValue={64} />
+<Slider label="Wetsuit size" marks={sizes} defaultValue={50} />
+<Slider label="Lesson places filled" defaultValue={100} />
+<Slider label="Lesson price" defaultValue={[20, 80]} />
+<Slider label="Alert volume" defaultValue={40} disabled />
+<Slider defaultValue={50} orientation="vertical" aria-label="Swell, Ericeira" />`,
     use: [
       "When a rough value is fine and seeing the position helps, like opacity or volume.",
       "Two handles pick a range.",
@@ -2763,6 +2820,7 @@ const sizes = [
     slug: "spinner",
     name: "Spinner",
     group: "Feedback",
+    updated: "2026-11-28",
     icon: LoaderCircleIcon,
     description: "A small looping mark that shows something is in progress.",
     Demo: SpinnerDemo,
@@ -2793,6 +2851,7 @@ import { Spinner } from "@/components/ui/spinner"
     slug: "split-view",
     name: "Split View",
     group: "Layout",
+    added: "2026-11-28",
     icon: ListDetailIcon,
     description: "A list pane and a detail pane side by side, resizable, with an empty detail when nothing is picked.",
     Demo: SplitViewDemo,
@@ -2800,20 +2859,20 @@ import { Spinner } from "@/components/ui/spinner"
 
 <div className="h-80">
   <SplitView>
-    <SplitViewList label="Pieces">
-      {pieces.map((p) => (
-        <SplitViewItem key={p.id} selected={p.id === selected} onClick={() => setSelected(p.id)}>
-          {p.name}
+    <SplitViewList label="Tickets">
+      {tickets.map((t) => (
+        <SplitViewItem key={t.id} selected={t.id === selected} onClick={() => setSelected(t.id)}>
+          {t.name}
         </SplitViewItem>
       ))}
     </SplitViewList>
     <SplitViewDetail>
-      {piece ? <PieceDetails piece={piece} /> : <Empty>{/* No piece picked */}</Empty>}
+      {ticket ? <TicketDetails ticket={ticket} /> : <Empty>{/* No ticket picked */}</Empty>}
     </SplitViewDetail>
   </SplitView>
 </div>`,
     use: [
-      "Browsing records one at a time, like a mail list or a token list with its details.",
+      "Browsing records one at a time, like a mail list or support tickets with their details.",
       "Give the parent a height. Both panes scroll on their own with ticks.",
       "On a phone, show the list and the detail as two screens instead.",
     ],
@@ -2822,13 +2881,14 @@ import { Spinner } from "@/components/ui/spinner"
     slug: "stat-card",
     name: "Stat Card",
     group: "Display",
+    added: "2026-11-27",
     icon: KpiCardIcon,
     description: "One number with its label, its change and an optional sparkline.",
     Demo: StatCardDemo,
     code: `import { StatCard } from "@/components/ui/stat-card"
 
 <StatCard
-  label="Pieces built"
+  label="Bookings"
   value="104"
   change={{ value: "35", direction: "up" }}
   caption="since Monday"
@@ -2836,7 +2896,7 @@ import { Spinner } from "@/components/ui/spinner"
 />
 
 <StatCard
-  label="Open issues"
+  label="Open tickets"
   value="12"
   change={{ value: "8", direction: "down", good: "down" }}
 />`,
@@ -2850,15 +2910,16 @@ import { Spinner } from "@/components/ui/spinner"
     slug: "status-dot",
     name: "Status Dot",
     group: "Feedback",
+    added: "2026-11-28",
     icon: TourHotspotIcon,
     description: "A small dot in a status tone, alone or with a label. It never pulses.",
     Demo: StatusDotDemo,
     code: `import { StatusDot } from "@/components/ui/status-dot"
 
-<StatusDot tone="success">Built</StatusDot>
-<StatusDot tone="info">In review</StatusDot>
-<StatusDot tone="warning">Needs a Night check</StatusDot>
-<StatusDot tone="destructive">Build failed</StatusDot>
+<StatusDot tone="success">Confirmed</StatusDot>
+<StatusDot tone="info">Awaiting the school</StatusDot>
+<StatusDot tone="warning">Weather hold</StatusDot>
+<StatusDot tone="destructive">Payment failed</StatusDot>
 <StatusDot>Draft</StatusDot>
 
 <StatusDot tone="success" aria-label="Online" />`,
@@ -2872,6 +2933,7 @@ import { Spinner } from "@/components/ui/spinner"
     slug: "stepper",
     name: "Stepper",
     group: "Navigation",
+    added: "2026-11-28",
     icon: SolutionStepsIcon,
     description: "The steps of a flow, done, current, upcoming or in error, across or down.",
     Demo: StepperDemo,
@@ -2881,11 +2943,11 @@ import { Spinner } from "@/components/ui/spinner"
   <StepperItem status="done" title="Draft" description="Notes written" />
   <StepperItem status="done" title="Review" description="Two approvals" />
   <StepperItem status="current" title="Tag" description="Due Fri 4 Dec" />
-  <StepperItem status="upcoming" title="Publish" description="To the Library" />
+  <StepperItem status="upcoming" title="Publish" description="To web and iOS" />
 </Stepper>
 
 <Stepper orientation="vertical" aria-label="Setup steps">
-  <StepperItem status="error" title="Connect the icons" description="IconMCP did not answer." />
+  <StepperItem status="error" title="Connect payouts" description="The bank did not answer." />
 </Stepper>`,
     use: [
       "A flow of three to six steps, like a setup or an import, so people see how far they are.",
@@ -2904,8 +2966,8 @@ import { Spinner } from "@/components/ui/spinner"
 import { Label } from "@/components/ui/label"
 
 <div className="flex items-center gap-2">
-  <Switch id="library" defaultChecked />
-  <Label htmlFor="library">Show in Library</Label>
+  <Switch id="show-in-app" defaultChecked />
+  <Label htmlFor="show-in-app">Show in the app</Label>
 </div>`,
     use: [
       "Settings that take effect the moment they change.",
@@ -2916,6 +2978,7 @@ import { Label } from "@/components/ui/label"
     slug: "table",
     name: "Table",
     group: "Display",
+    updated: "2026-11-27",
     icon: TableIcon,
     description: "Rows of records with the same columns.",
     Demo: TableDemo,
@@ -2932,17 +2995,17 @@ import { Label } from "@/components/ui/label"
 <Table>
   <TableHeader>
     <TableRow>
-      <TableHead>Piece</TableHead>
-      <TableHead className="text-right">Tokens</TableHead>
+      <TableHead>School</TableHead>
+      <TableHead className="text-right">Students</TableHead>
     </TableRow>
   </TableHeader>
   <TableBody>
     <TableRow>
-      <TableCell>Button</TableCell>
+      <TableCell>Ericeira</TableCell>
       <TableCell className="text-right tabular-nums">14</TableCell>
     </TableRow>
     <TableRow data-state="selected">
-      <TableCell>Card</TableCell>
+      <TableCell>Peniche, Baleal</TableCell>
       <TableCell className="text-right tabular-nums">7</TableCell>
     </TableRow>
   </TableBody>
@@ -2963,6 +3026,7 @@ import { Label } from "@/components/ui/label"
     slug: "tabs",
     name: "Tabs",
     group: "Navigation",
+    updated: "2026-11-28",
     icon: TabsIcon,
     description: "Switches between views of the same thing, in place.",
     Demo: TabsDemo,
@@ -2972,10 +3036,10 @@ import { Label } from "@/components/ui/label"
 <Tabs defaultValue="overview" className="w-96">
   <TabsList>
     <TabsTrigger value="overview">Overview</TabsTrigger>
-    <TabsTrigger value="tokens">Tokens</TabsTrigger>
+    <TabsTrigger value="lessons">Lessons</TabsTrigger>
   </TabsList>
   <TabsContent value="overview">...</TabsContent>
-  <TabsContent value="tokens">...</TabsContent>
+  <TabsContent value="lessons">...</TabsContent>
 </Tabs>`,
     use: [
       "2 to 5 views of one subject, where only one shows at a time.",
@@ -2986,14 +3050,15 @@ import { Label } from "@/components/ui/label"
     slug: "tags-input",
     name: "Tags Input",
     group: "Inputs",
+    added: "2026-11-27",
     icon: TagInputIcon,
     description: "A field that turns typed words into removable chips, with an optional limit and suggestions.",
     Demo: TagsInputDemo,
     code: `import { TagsInput } from "@/components/ui/tags-input"
 
-<TagsInput aria-label="Labels" placeholder="Add a label" defaultValue={["Release 1.0", "Night"]} />
+<TagsInput aria-label="Labels" placeholder="Add a label" defaultValue={["Maré 2.4", "iOS"]} />
 <TagsInput aria-label="Reviewers" max={3} />
-<TagsInput aria-label="Pieces" suggestions={["Button", "Card", "Dialog"]} />`,
+<TagsInput aria-label="Surf spots" suggestions={["Ericeira", "Nazaré", "Peniche"]} />`,
     use: [
       "Free labels, keywords or email addresses. Enter adds, Backspace removes the last.",
       "Add suggestions when there is a known list; free text is still allowed.",
@@ -3004,6 +3069,7 @@ import { Label } from "@/components/ui/label"
     slug: "textarea",
     name: "Textarea",
     group: "Inputs",
+    updated: "2026-11-28",
     icon: TextareaIcon,
     description: "A text field for several lines of text, at a fixed height or growing with its content.",
     Demo: TextareaDemo,
@@ -3019,7 +3085,7 @@ import { Textarea } from "@/components/ui/textarea"
 <Field>
   <FieldLabel htmlFor="notes">Release notes</FieldLabel>
   <Textarea id="notes" rows={4} />
-  <FieldDescription>Shown on the Releases page.</FieldDescription>
+  <FieldDescription>Shown in the app after the update.</FieldDescription>
 </Field>
 <Textarea aria-invalid placeholder="Add a note" />
 <Textarea disabled />`,
@@ -3033,25 +3099,27 @@ import { Textarea } from "@/components/ui/textarea"
     slug: "time-picker",
     name: "Time Picker",
     group: "Inputs",
+    added: "2026-11-27",
     icon: TimeFieldIcon,
     description: "A time field with hour and minute segments, 24 or 12 hour, stepped by arrow keys.",
     Demo: TimePickerDemo,
     code: `import { DateTimePicker, TimePicker } from "@/components/ui/time-picker"
 
-<TimePicker aria-label="Standup" defaultValue="14:30" />
-<TimePicker aria-label="Review call" hourCycle={12} defaultValue="09:00" />
-<TimePicker aria-label="Slot" step={15} defaultValue="10:15" />
-<TimePicker aria-label="Standup" disabled />
+<TimePicker aria-label="Ericeira lesson" defaultValue="14:30" />
+<TimePicker aria-label="Call with Miguel Costa" hourCycle={12} defaultValue="09:00" />
+<TimePicker aria-label="Lesson slot" step={15} defaultValue="10:15" />
+<TimePicker aria-label="Tide check" step={5} defaultValue="07:35" />
+<TimePicker aria-label="Ericeira lesson" disabled />
 
 <DateTimePicker
-  aria-label="Release tag"
+  aria-label="Maré 2.4 tag"
   defaultDate={new Date(2026, 11, 4)}
   defaultTime="16:00"
   step={15}
 />`,
     use: [
       "A time of day. Type the digits, or step with the arrow keys; Left and Right move between parts.",
-      "Set step for slots, like every 15 minutes. A time off the step shows as invalid.",
+      "Set step in minutes: 1, 5, 10, 15, 30 or 60, 15 by default. The arrow keys move by it, and a typed time rounds to the nearest step on leaving the field.",
       "Use Date Time Picker when the date and time are one moment.",
     ],
   },
@@ -3059,6 +3127,7 @@ import { Textarea } from "@/components/ui/textarea"
     slug: "timeline",
     name: "Timeline",
     group: "Display",
+    added: "2026-11-27",
     icon: HistoryIcon,
     description: "An activity feed grouped by day: who did what, status changes and when.",
     Demo: TimelineDemo,
@@ -3081,15 +3150,15 @@ import {
         <Avatar size="sm"><AvatarFallback>TA</AvatarFallback></Avatar>
       </TimelineMark>
       <TimelineContent>
-        <TimelineTitle><strong>Tomás Amaro</strong> added Diff to the Library</TimelineTitle>
-        <TimelineTime dateTime="2026-11-27T16:40">16:40</TimelineTime>
+        <TimelineTitle><strong>Tomás Amaro</strong> booked a Beginner lesson in Ericeira</TimelineTitle>
+        <TimelineTime dateTime="2026-11-28T16:40">16:40</TimelineTime>
       </TimelineContent>
     </TimelineItem>
     <TimelineItem>
       <TimelineMark><StatusDot tone="success" /></TimelineMark>
       <TimelineContent>
-        <TimelineTitle><strong>Card</strong> moved from In review to Built</TimelineTitle>
-        <TimelineTime dateTime="2026-11-27T15:05">15:05</TimelineTime>
+        <TimelineTitle><strong>Booking MR-4820</strong> moved from Pending to Confirmed</TimelineTitle>
+        <TimelineTime dateTime="2026-11-28T15:05">15:05</TimelineTime>
       </TimelineContent>
     </TimelineItem>
   </TimelineGroup>
@@ -3104,14 +3173,15 @@ import {
     slug: "toast",
     name: "Toast",
     group: "Overlays",
+    updated: "2026-11-28",
     icon: BellIcon,
     description: "A short message that appears in a corner after an action, then goes away on its own.",
     Demo: ToastDemo,
     code: `import { Button } from "@/components/ui/button"
 import { Toaster, toast } from "@/components/ui/toast"
 
-<Button onClick={() => toast.add({ type: "success", title: "Token saved" })}>
-  Save token
+<Button onClick={() => toast.add({ type: "success", title: "Lesson saved" })}>
+  Save lesson
 </Button>
 <Toaster />`,
     use: [
@@ -3135,7 +3205,7 @@ import { Toggle } from "@/components/ui/toggle"
   <BoldIcon />
 </Toggle>
 <Toggle variant="outline" size="sm">Small</Toggle>
-<Toggle disabled>Night mode</Toggle>`,
+<Toggle disabled>Tide alerts</Toggle>`,
     use: [
       "A single on or off option in a toolbar, like bold or pin. Give icon only toggles an aria-label.",
       "For a setting in a form, use Switch or Checkbox.",
@@ -3146,18 +3216,19 @@ import { Toggle } from "@/components/ui/toggle"
     slug: "toggle-group",
     name: "Toggle Group",
     group: "Actions",
+    updated: "2026-11-28",
     icon: ItalicIcon,
     description: "A row of on and off buttons where several can be on, like formatting or filters.",
     Demo: ToggleGroupDemo,
     code: `import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
-<ToggleGroup variant="outline" spacing={0} defaultValue={["day"]}>
-  <ToggleGroupItem value="day">Day</ToggleGroupItem>
-  <ToggleGroupItem value="night">Night</ToggleGroupItem>
-  <ToggleGroupItem value="system">System</ToggleGroupItem>
+<ToggleGroup variant="outline" spacing={0} defaultValue={["beginner"]}>
+  <ToggleGroupItem value="beginner">Beginner</ToggleGroupItem>
+  <ToggleGroupItem value="improver">Improver</ToggleGroupItem>
+  <ToggleGroupItem value="private">Private</ToggleGroupItem>
 </ToggleGroup>`,
     use: [
-      "A few short options that change a view, like Day or Night, or sort order.",
+      "A few short options that change a view, like a lesson level or sort order.",
       "Add multiple when more than one can be on.",
       "To switch between whole panels of content, use Tabs. In a form, use Radio Group.",
     ],
@@ -3166,10 +3237,11 @@ import { Toggle } from "@/components/ui/toggle"
     slug: "toolbar",
     name: "Toolbar",
     group: "Actions",
+    added: "2026-11-28",
     icon: FloatingToolbarIcon,
-    description: "A row of buttons, toggles and menus with one Tab stop and arrow keys between them.",
+    description: "A row of buttons, toggles and menus with one Tab stop and arrow keys between them, or a dock that grows under the pointer.",
     Demo: ToolbarDemo,
-    code: `import { BoldIcon, ItalicIcon, LinkIcon } from "@/components/icons"
+    code: `import { BoldIcon, CalendarCheckIcon, ItalicIcon, LinkIcon, SchoolIcon } from "@/components/icons"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Toolbar, ToolbarButton, ToolbarSeparator } from "@/components/ui/toolbar"
 
@@ -3191,10 +3263,22 @@ import { Toolbar, ToolbarButton, ToolbarSeparator } from "@/components/ui/toolba
   <ToolbarButton size="icon" aria-label="Add link">
     <LinkIcon />
   </ToolbarButton>
+</Toolbar>
+
+// Dock: the button under the pointer grows, its neighbours a little less.
+<Toolbar variant="dock" aria-label="Maré">
+  <ToolbarButton size="icon" aria-label="Bookings" tooltip="Bookings">
+    <CalendarCheckIcon />
+  </ToolbarButton>
+  <ToolbarButton size="icon" aria-label="Schools" tooltip="Schools">
+    <SchoolIcon />
+  </ToolbarButton>
+  {/* Instructors, Payouts, Messages, Settings */}
 </Toolbar>`,
     use: [
       "Tools for an editor or a canvas, grouped by job with separators.",
       "One Tab stop: Tab reaches the bar, the arrow keys move inside it.",
+      "The dock is for a short row of icon only places or tools, each with a tooltip. It stays still on touch and with reduced motion.",
       "For a few page actions, plain Buttons are simpler.",
     ],
   },
@@ -3211,15 +3295,15 @@ import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
 <Tooltip>
-  <TooltipTrigger render={<Button variant="ghost" size="icon" aria-label="Token info" />}>
+  <TooltipTrigger render={<Button variant="ghost" size="icon" aria-label="Tide info" />}>
     <InfoIcon />
   </TooltipTrigger>
-  <TooltipContent side="top">#E1E1E1 in Day mode</TooltipContent>
+  <TooltipContent side="top">High tide at 14:20</TooltipContent>
 </Tooltip>
 
 <Tooltip>
-  <TooltipTrigger render={<Button variant="outline" />}>Library</TooltipTrigger>
-  <TooltipContent hint="Every piece, A to Z">Library</TooltipContent>
+  <TooltipTrigger render={<Button variant="outline" />}>Schools</TooltipTrigger>
+  <TooltipContent hint="Every school, north to south">Schools</TooltipContent>
 </Tooltip>`,
     use: [
       "Naming an icon button or showing a shortcut. Keep it to a few words.",
@@ -3232,6 +3316,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
     slug: "trace",
     name: "Trace",
     group: "Feedback",
+    updated: "2026-11-27",
     icon: VerticalTimelineIcon,
     description: "A list of steps an agent or process took, each with a status and optional detail.",
     Demo: TraceDemo,
@@ -3249,16 +3334,16 @@ import {
 
 <Trace>
   <TraceLine status="running">
-    <TraceTitle>Checking 63 pieces for Night mode</TraceTitle>
+    <TraceTitle>Checking 42 bookings for weather holds</TraceTitle>
   </TraceLine>
   <TraceCollapsible>
     <TraceCollapsibleTrigger>
       <TraceLine>
         <TraceIcon><TerminalIcon /></TraceIcon>
-        <TraceTitle>Ran npx tsc --noEmit</TraceTitle>
+        <TraceTitle>Ran the type check on mare-app</TraceTitle>
       </TraceLine>
     </TraceCollapsibleTrigger>
-    <TraceCollapsibleContent>No type errors in the Library.</TraceCollapsibleContent>
+    <TraceCollapsibleContent>No type errors in app/bookings.</TraceCollapsibleContent>
   </TraceCollapsible>
 </Trace>`,
     use: [
@@ -3271,6 +3356,7 @@ import {
     slug: "tree-view",
     name: "Tree View",
     group: "Display",
+    added: "2026-11-27",
     icon: TreeViewIcon,
     description: "Nested folders and files that open and close, with keyboard moves between rows.",
     Demo: TreeViewDemo,
@@ -3279,20 +3365,20 @@ import { TreeView, type TreeNode } from "@/components/ui/tree-view"
 
 const files: TreeNode[] = [
   {
-    id: "src",
-    name: "src",
+    id: "bookings",
+    name: "app/bookings",
     children: [
       { id: "page", name: "page.tsx", icon: FileCodeIcon },
-      { id: "layout", name: "layout.tsx", icon: FileCodeIcon },
+      { id: "refund", name: "refund.ts", icon: FileCodeIcon },
     ],
   },
   { id: "changelog", name: "CHANGELOG.md" },
 ]
 
 <TreeView
-  aria-label="Project files"
+  aria-label="mare-app files"
   items={files}
-  defaultExpanded={["src"]}
+  defaultExpanded={["bookings"]}
   defaultSelected="page"
 />`,
     use: [
@@ -3305,6 +3391,7 @@ const files: TreeNode[] = [
     slug: "truncate",
     name: "Truncate",
     group: "Display",
+    added: "2026-11-27",
     icon: TextTruncateIcon,
     description: "Long text cut to a few lines with Show more, or to one line with the rest in a Tooltip.",
     Demo: TruncateDemo,
@@ -3312,7 +3399,7 @@ const files: TreeNode[] = [
 
 <Truncate lines={3}>{releaseNote}</Truncate>
 
-<TruncateLine>src/app/library/demos/description-list.tsx</TruncateLine>`,
+<TruncateLine>mare-app/app/bookings/booking-card-actions.tsx</TruncateLine>`,
     use: [
       "Notes and descriptions that would push the rest of a view down.",
       "TruncateLine for names and paths in tight columns. Its Tooltip shows only when the text is cut.",

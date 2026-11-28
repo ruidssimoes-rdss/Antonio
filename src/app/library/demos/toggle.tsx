@@ -44,17 +44,17 @@ function ToggleDemo() {
     <Row label="With icon and text">
       <Toggle defaultPressed>
         <BookmarkIcon />
-        Pin to Library
+        Save the spot
       </Toggle>
       <Toggle variant="outline">
         <BookmarkIcon />
-        Pin to Library
+        Save the spot
       </Toggle>
     </Row>
     <Row label="Disabled">
-      <Toggle disabled>Night mode</Toggle>
+      <Toggle disabled>Tide alerts</Toggle>
       <Toggle variant="outline" disabled>
-        Night mode
+        Tide alerts
       </Toggle>
     </Row>
     </>

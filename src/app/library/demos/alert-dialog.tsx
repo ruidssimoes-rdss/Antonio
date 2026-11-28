@@ -22,19 +22,19 @@ function AlertDialogDemo() {
     <Row label="Default">
       <AlertDialog>
         <AlertDialogTrigger render={<Button variant="outline" />}>
-          Publish release
+          Release Maré 2.4
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Publish Release 1.0?</AlertDialogTitle>
+            <AlertDialogTitle>Release Maré 2.4?</AlertDialogTitle>
             <AlertDialogDescription>
-              This tags Release 1.0 and publishes every Library page. People
-              using the kit will see the change straight away.
+              This ships Maré 2.4 on web and iOS. Students booking a lesson
+              will see the new flow straight away.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction>Publish</AlertDialogAction>
+            <AlertDialogAction>Release</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -42,18 +42,18 @@ function AlertDialogDemo() {
     <Row label="Small">
       <AlertDialog>
         <AlertDialogTrigger render={<Button variant="outline" />}>
-          Switch to Night
+          Weather hold
         </AlertDialogTrigger>
         <AlertDialogContent size="sm">
           <AlertDialogHeader>
-            <AlertDialogTitle>Switch to Night?</AlertDialogTitle>
+            <AlertDialogTitle>Hold Saturday in Ericeira?</AlertDialogTitle>
             <AlertDialogDescription>
-              Every sample on this page changes to Night mode.
+              Every lesson on Sat 5 Dec moves to the next free slot.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Stay on Day</AlertDialogCancel>
-            <AlertDialogAction>Switch</AlertDialogAction>
+            <AlertDialogCancel>Keep lessons</AlertDialogCancel>
+            <AlertDialogAction>Hold</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -68,10 +68,10 @@ function AlertDialogDemo() {
             <AlertDialogMedia>
               <RocketIcon />
             </AlertDialogMedia>
-            <AlertDialogTitle>Tag Release 1.0 now?</AlertDialogTitle>
+            <AlertDialogTitle>Tag Maré 2.4 now?</AlertDialogTitle>
             <AlertDialogDescription>
-              The tag is due Fri 4 Dec. Tagging early locks Foundations and the
-              Library until the next release.
+              The tag is due Fri 4 Dec. Tagging early locks the booking flow
+              and payouts until the next release.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -84,16 +84,16 @@ function AlertDialogDemo() {
     <Row label="Destructive">
       <AlertDialog>
         <AlertDialogTrigger render={<Button variant="destructive" />}>
-          Delete token
+          Delete booking
         </AlertDialogTrigger>
         <AlertDialogContent size="sm">
           <AlertDialogHeader>
             <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20">
               <Trash2Icon />
             </AlertDialogMedia>
-            <AlertDialogTitle>Delete token?</AlertDialogTitle>
+            <AlertDialogTitle>Delete booking?</AlertDialogTitle>
             <AlertDialogDescription>
-              This deletes neutral/control-hover from Day and Night. This
+              This deletes the Private lesson for Tomás Amaro in Sagres. This
               cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
