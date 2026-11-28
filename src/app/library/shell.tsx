@@ -8,8 +8,8 @@ import { isPiecePage } from "@/components/site-header-bar"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { LibrarySidebar, type SidebarLink } from "./sidebar"
 
-// Piece, foundation and motion pages get the sidebar, 276px with a hairline at its right (the
-// widest row, Separator with label, active with its icon and an Updated tag, on one line), which
+// Piece, foundation and motion pages get the sidebar, 262px with a hairline at its right (the
+// widest row, Springs (Slider and Switch), active with its icon and a New mark, on one line), which
 // stays put and scrolls on its own, with Scroll Progress ticks. The content
 // is at most 1280px wide, centred in the space right of the sidebar, 40px
 // below the top bar, 24px above the bottom from lg.
@@ -39,7 +39,7 @@ function LibraryShell({
       <div className="flex flex-1">
         {piecePage && (
           <SidebarTransition>
-            <aside className="sticky top-14 hidden h-[calc(100dvh-56px)] w-[276px] shrink-0 border-r border-border md:block">
+            <aside className="sticky top-14 hidden h-[calc(100dvh-56px)] w-[262px] shrink-0 border-r border-border md:block">
               <ScrollProgress className="h-full">
                 <div className="px-3 pb-10">
                   <LibrarySidebar links={links} label={label} />
