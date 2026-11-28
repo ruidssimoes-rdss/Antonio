@@ -164,9 +164,9 @@ function PreviewBar({
   )
 }
 
-// From lg the panel sits still at the right; the preview slides over it.
+// From xl (1280) the panel sits still at the right; the preview slides over it.
 // Once closed it is hidden and inert after the 300ms, so it leaves the tab
-// order; opening shows it at once. Below lg it stacks under the preview and
+// order; opening shows it at once. Below xl it stacks under the preview and
 // a closed panel is simply gone. The html attribute hides a closed panel
 // before paint, so it never flashes open.
 function CodePanel({ previewHref, code, open }: { previewHref: string | null; code: string; open: boolean }) {
@@ -176,7 +176,7 @@ function CodePanel({ previewHref, code, open }: { previewHref: string | null; co
     <section
       aria-label="Code"
       inert={!open}
-      className="flex max-h-[360px] min-h-0 flex-col border-t border-border bg-muted in-data-[code-panel=closed]:max-lg:hidden lg:absolute lg:inset-y-0 lg:right-0 lg:max-h-none lg:w-[42%] lg:border-t-0 lg:transition-[visibility] lg:duration-0 lg:in-data-[code-panel=closed]:invisible lg:in-data-[code-panel=closed]:delay-(--duration-move) motion-reduce:transition-none"
+      className="flex max-h-[360px] min-h-0 flex-col border-t border-border bg-muted in-data-[code-panel=closed]:max-xl:hidden xl:absolute xl:inset-y-0 xl:right-0 xl:max-h-none xl:w-[42%] xl:border-t-0 xl:transition-[visibility] xl:duration-0 xl:in-data-[code-panel=closed]:invisible xl:in-data-[code-panel=closed]:delay-(--duration-move) motion-reduce:transition-none"
     >
       <div className="flex h-11 shrink-0 items-center gap-0.5 border-b border-border pr-3 pl-5">
         <h2 className="mr-auto text-sm font-medium">Code</h2>
@@ -245,9 +245,9 @@ function useFrameResize(width: Width) {
 }
 
 // One box: the preview at the left, the code at the right (about 42%).
-// From lg it fills the window under the title row, leaving room for the
+// From xl (1280) it fills the window under the title row, leaving room for the
 // Previous and Next row: 56 top bar, 40 top padding, 16 title, 28 gap above;
-// 28 gap, 16 row and 24 bottom padding below. Never under 640px. Below lg the
+// 28 gap, 16 row and 24 bottom padding below. Never under 640px. Below xl the
 // code stacks under the preview.
 // The preview's theme puts .dark or .light on the preview alone, never on
 // html. Closing the code slides the preview over the panel to the full width
@@ -275,15 +275,15 @@ function Workbench({
   const maxWidth = maxWidths[width]
 
   return (
-    <div className="relative mt-7 flex flex-col overflow-hidden rounded-xl border border-border bg-background lg:h-[max(640px,calc(100dvh-208px))] lg:flex-row">
-      {/* From lg the preview sits over the code panel, its right edge a 1px
+    <div className="relative mt-7 flex flex-col overflow-hidden rounded-xl border border-border bg-background xl:h-[max(640px,calc(100dvh-208px))] xl:flex-row">
+      {/* From xl the preview sits over the code panel, its right edge a 1px
           line. Closed, it is 1px wider than the box, so that line tucks under
           the box's own border. The slide is only switched on after mount. */}
       <section
         aria-label="Preview"
         className={cn(
-          "flex min-h-[480px] min-w-0 flex-1 flex-col lg:relative lg:z-10 lg:min-h-0 lg:w-[58%] lg:flex-none lg:border-r lg:border-border lg:bg-background lg:in-data-[code-panel=closed]:w-[calc(100%+1px)]",
-          mounted && "lg:transition-[width] lg:duration-move lg:ease-in-out motion-reduce:transition-none"
+          "flex min-h-[480px] min-w-0 flex-1 flex-col xl:relative xl:z-10 xl:min-h-0 xl:w-[58%] xl:flex-none xl:border-r xl:border-border xl:bg-background xl:in-data-[code-panel=closed]:w-[calc(100%+1px)]",
+          mounted && "xl:transition-[width] xl:duration-move xl:ease-in-out motion-reduce:transition-none"
         )}
       >
         <PreviewBar

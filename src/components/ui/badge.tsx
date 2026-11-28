@@ -18,6 +18,8 @@ const badgeVariants = cva(
         ghost:
           "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
         link: "text-primary underline-offset-4 hover:underline",
+        // New and Updated tags: cobalt text on a 10% cobalt fill.
+        new: "bg-cobalt/10 text-cobalt",
       },
     },
     defaultVariants: {

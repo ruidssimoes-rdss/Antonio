@@ -3,6 +3,7 @@
 import * as React from "react"
 import { useRouter } from "next/navigation"
 
+import { ChangeTag } from "@/components/change-tag"
 import { SearchIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import {
@@ -17,12 +18,12 @@ import {
 } from "@/components/ui/command"
 import { Kbd } from "@/components/ui/kbd"
 
-type SearchPiece = { slug: string; name: string }
+type SearchPiece = { slug: string; name: string; added?: string; updated?: string }
 
-const pages = [
-  { href: "/library", name: "Library overview" },
-  { href: "/foundations", name: "Foundations" },
-  { href: "/motion", name: "Motion" },
+const pages: { href: string; name: string; added?: string; updated?: string }[] = [
+  { href: "/library", name: "Library overview", updated: "2026-11-28" },
+  { href: "/foundations", name: "Foundations", updated: "2026-11-28" },
+  { href: "/motion", name: "Motion", added: "2026-11-28" },
 ]
 
 // The header's search: a 240px field with Cmd+K at its end, or an icon
@@ -69,16 +70,18 @@ function PieceSearch({ pieces, current }: { pieces: SearchPiece[]; current?: str
           <CommandList>
             <CommandEmpty>Nothing matches that.</CommandEmpty>
             <CommandGroup heading="Pages">
-              {pages.map(({ href, name }) => (
-                <CommandItem key={href} data-href={href} onSelect={() => go(href)}>
+              {pages.map(({ href, name, added, updated }) => (
+                <CommandItem key={href} value={name} data-href={href} onSelect={() => go(href)}>
                   {name}
+                  <ChangeTag added={added} updated={updated} />
                 </CommandItem>
               ))}
             </CommandGroup>
             <CommandGroup heading="Pieces">
-              {pieces.map(({ slug, name }) => (
+              {pieces.map(({ slug, name, added, updated }) => (
                 <CommandItem key={slug} value={name} data-href={`/library/${slug}`} onSelect={() => go(`/library/${slug}`)}>
                   {name}
+                  <ChangeTag added={added} updated={updated} />
                   {slug === current && <CommandShortcut className="tracking-normal">This page</CommandShortcut>}
                 </CommandItem>
               ))}

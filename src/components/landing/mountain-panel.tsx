@@ -318,8 +318,6 @@ function MountainPanel() {
     const onVisibility = () => (document.hidden ? stop() : start())
     const onMove = (e: PointerEvent) => {
       const b = panel.getBoundingClientRect()
-      // The 10px and 80px strips are too narrow to steer.
-      if (b.width <= 80) return
       lightGoal = ((e.clientX - b.left) / b.width - 0.5) * 1.8
     }
     const onLeave = () => {
@@ -340,13 +338,14 @@ function MountainPanel() {
     }
   }, [])
 
-  // Fixed to the right edge, 12px in, full height. A 10px strip on phones,
-  // 80px from sm, the --field width (set on the landing) from lg. Day
-  // ground #efefee, Night #1f1f1e; ink #353535, Night #8e8e8d.
+  // From lg: fixed to the right edge, 12px in, full height, the --field width
+  // (set on the landing). Below lg: under the text, full width, in the shape
+  // it has on a 1920 by 1080 window (about 7 wide to 10 tall). Day ground
+  // #efefee, Night #1f1f1e; ink #353535, Night #8e8e8d.
   return (
     <div
       ref={panelRef}
-      className="fixed top-3 right-3 z-20 h-[calc(100dvh-24px)] w-[10px] overflow-hidden rounded-[14px] border border-border bg-secondary sm:w-20 sm:rounded-l-[8px] lg:w-[calc(var(--field)-24px)] lg:rounded-l-[14px] dark:bg-card"
+      className="relative z-20 mx-6 mb-8 aspect-[7/10] overflow-hidden rounded-[14px] border border-border bg-secondary sm:mx-10 sm:mb-10 lg:fixed lg:top-3 lg:right-3 lg:m-0 lg:aspect-auto lg:h-[calc(100dvh-24px)] lg:w-[calc(var(--field)-24px)] dark:bg-card"
     >
       <canvas
         ref={canvasRef}

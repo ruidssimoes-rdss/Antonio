@@ -1161,6 +1161,17 @@ function MouseScrollIcon(props: IconProps) {
   )
 }
 
+function ScrollDepthIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2.25" y="2" width="11.5" height="12" rx="2" />
+      <line x1="6.75" y1="4.5" x2="6.75" y2="11.25" />
+      <path d="M4.75 9.25 L6.75 11.25 L8.75 9.25" />
+      <line x1="11" y1="4.5" x2="11" y2="7.5" />
+    </Icon>
+  )
+}
+
 function NumberFieldIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -2021,6 +2032,7 @@ export {
   MoreHorizontalIcon,
   MotionPathIcon,
   MouseScrollIcon,
+  ScrollDepthIcon,
   NumberFieldIcon,
   OctagonXIcon,
   OtpIcon,

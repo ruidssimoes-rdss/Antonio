@@ -5,10 +5,11 @@ import { usePathname, useRouter } from "next/navigation"
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { cn } from "cn"
 
+import { ChangeTag } from "@/components/change-tag"
 import { SearchInput } from "@/components/ui/search-input"
 import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
 
-type SidebarLink = { href: string; name: string; icon: ReactNode }
+type SidebarLink = { href: string; name: string; icon: ReactNode; added?: string; updated?: string }
 
 // The filter text lives in session storage with its section, so it stays
 // while moving between pages of one section and clears in another.
@@ -44,7 +45,7 @@ function Rows({ links, className }: { links: SidebarLink[]; className?: string }
   return (
     <div ref={hover} className={cn("relative flex flex-col gap-0.5", className)}>
       <span aria-hidden="true" data-fluid-mark="hover" className={cn(fluidMark, "bg-muted")} />
-      {links.map(({ href, name, icon }) => {
+      {links.map(({ href, name, icon, added, updated }) => {
         const active = pathname === href
         return (
           <Link
@@ -58,6 +59,7 @@ function Rows({ links, className }: { links: SidebarLink[]; className?: string }
           >
             {active && icon}
             {name}
+            <ChangeTag added={added} updated={updated} className="ml-auto" />
           </Link>
         )
       })}
