@@ -10,11 +10,16 @@ import { InputGroup, InputGroupAddon } from "@/components/ui/input-group"
 // A time field in Input Group: hour and minute segments (and AM or PM on a
 // 12 hour clock), each a spinbutton. Arrow Up and Down step a segment, Left
 // and Right move between them, digits type a value, Backspace clears it.
-// Minutes step by `step`; a typed minute off the step marks the field invalid.
-// The value is "HH:mm" in 24 hour time, or "" while a segment is empty.
+// Typing is the only input. `step` is in minutes (1, 5, 10, 15, 30 or 60,
+// 15 by default): Arrow Up and Down on the minutes move the whole time by the
+// step, and a typed time rounds to the nearest step when the field loses
+// focus. The value is "HH:mm" in 24 hour time, or "" while a segment is empty.
 
 type Parts = { h: number | null; m: number | null }
 type SegmentName = "hours" | "minutes" | "period"
+type TimeStep = 1 | 5 | 10 | 15 | 30 | 60
+
+const day = 24 * 60
 
 function parse(value: string | undefined): Parts {
   const match = value?.match(/^(\d{1,2}):(\d{2})$/)
@@ -35,7 +40,7 @@ function TimePicker({
   defaultValue,
   onValueChange,
   hourCycle = 24,
-  step = 1,
+  step = 15,
   invalid,
   disabled,
   name,
@@ -47,7 +52,7 @@ function TimePicker({
   defaultValue?: string
   onValueChange?: (value: string) => void
   hourCycle?: 12 | 24
-  step?: number
+  step?: TimeStep
   invalid?: boolean
   disabled?: boolean
   name?: string
@@ -59,8 +64,7 @@ function TimePicker({
   const parts = value === undefined ? inner : parse(value)
   const { h, m } = parts
   const twelve = hourCycle === 12
-  const offStep = m !== null && m % step !== 0
-  const isInvalid = invalid || offStep
+  const isInvalid = invalid
 
   const typed = React.useRef<{ segment: SegmentName | null; digits: string }>({ segment: null, digits: "" })
 
@@ -84,11 +88,20 @@ function TimePicker({
     return pm + (((h % 12) + by + 12) % 12)
   }
 
-  function stepMinutes(by: 1 | -1) {
-    if (m === null) return by > 0 ? 0 : 60 - step
-    if (by > 0) return ((Math.floor(m / step) + 1) * step) % 60
-    const down = m % step === 0 ? m - step : m - (m % step)
-    return (down + 60) % 60
+  // Moves the time to the next or previous step, carrying into the hour.
+  function stepTime(by: 1 | -1): Parts {
+    if (m === null) return { ...parts, m: by > 0 ? 0 : (60 - step) % 60 }
+    const total = (h ?? 0) * 60 + m
+    const next = by > 0 ? (Math.floor(total / step) + 1) * step : Math.ceil(total / step) * step - step
+    const wrapped = (next + day) % day
+    return { h: h === null ? null : Math.floor(wrapped / 60), m: wrapped % 60 }
+  }
+
+  // Leaving the field rounds a complete time to the nearest step.
+  function roundToStep() {
+    if (h === null || m === null) return
+    const total = (Math.round((h * 60 + m) / step) * step) % day
+    if (total !== h * 60 + m) commit({ h: Math.floor(total / 60), m: total % 60 })
   }
 
   function typeDigit(segment: "hours" | "minutes", digit: number, from: HTMLElement) {
@@ -138,7 +151,7 @@ function TimePicker({
       const by = key === "ArrowUp" ? 1 : -1
       typed.current = { segment: null, digits: "" }
       if (segment === "hours") commit({ ...parts, h: stepHours(by) })
-      else if (segment === "minutes") commit({ ...parts, m: stepMinutes(by) })
+      else if (segment === "minutes") commit(stepTime(by))
       else commit({ ...parts, h: h === null ? 12 : (h + 12) % 24 })
     } else if (key === "Backspace" || key === "Delete") {
       typed.current = { segment: null, digits: "" }
@@ -175,6 +188,9 @@ function TimePicker({
       id={id}
       aria-label={ariaLabel}
       data-disabled={disabled ? "true" : undefined}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) roundToStep()
+      }}
       onMouseDown={(event) => {
         if ((event.target as HTMLElement).closest("[data-slot=time-segment]") || disabled) return
         event.preventDefault()
@@ -257,7 +273,7 @@ function DateTimePicker({
   defaultTime?: string
   onTimeChange?: (value: string) => void
   hourCycle?: 12 | 24
-  step?: number
+  step?: TimeStep
   disabledDays?: React.ComponentProps<typeof DatePicker>["disabledDays"]
   className?: string
   "aria-label"?: string
