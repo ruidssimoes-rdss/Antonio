@@ -17,6 +17,7 @@ function PieceView({
   name,
   description,
   code,
+  prompt,
   prev,
   next,
   children,
@@ -25,6 +26,7 @@ function PieceView({
   name: string
   description: string
   code: string
+  prompt: string
   prev: Neighbour
   next: Neighbour
   children: ReactNode
@@ -61,7 +63,7 @@ function PieceView({
           <span className="text-muted-foreground">{description}</span>
         </h1>
 
-        <Workbench previewHref={previewHref} code={code}>
+        <Workbench previewHref={previewHref} code={code} prompt={prompt}>
           {children}
         </Workbench>
 

@@ -1288,6 +1288,16 @@ function PasswordFieldIcon(props: IconProps) {
   )
 }
 
+function PauseCircleIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="8" cy="8" r="6" />
+      <line x1="6.5" y1="5.5" x2="6.5" y2="10.5" />
+      <line x1="9.5" y1="5.5" x2="9.5" y2="10.5" />
+    </Icon>
+  )
+}
+
 function PencilIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1312,6 +1322,16 @@ function PopoverIcon(props: IconProps) {
       <path d="M3.625 5.25 L5 5.25 L6.75 3 L8.5 5.25 L11.75 5.25 C12.855 5.25 13.75 6.145 13.75 7.25 L13.75 11.25 C13.75 12.355 12.855 13.25 11.75 13.25 L4.25 13.25 C3.145 13.25 2.25 12.355 2.25 11.25 L2.25 6.625 C2.25 5.866 2.866 5.25 3.625 5.25 Z" />
       <line x1="5" y1="8.25" x2="11" y2="8.25" />
       <line x1="5" y1="10.75" x2="9" y2="10.75" />
+    </Icon>
+  )
+}
+
+function PromptIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="1.75" y="3.75" width="12.5" height="8.5" rx="2" />
+      <path d="M6 5.5 C6.25 7.125 6.875 7.75 8.5 8 C6.875 8.25 6.25 8.875 6 10.5 C5.75 8.875 5.125 8.25 3.5 8 C5.125 7.75 5.75 7.125 6 5.5 Z" />
+      <line x1="10.5" y1="5.5" x2="10.5" y2="10.5" />
     </Icon>
   )
 }
@@ -2161,9 +2181,11 @@ export {
   PanelTopIcon,
   PaperclipIcon,
   PasswordFieldIcon,
+  PauseCircleIcon,
   PencilIcon,
   PlusIcon,
   PopoverIcon,
+  PromptIcon,
   PushTransitionIcon,
   QuotaBarIcon,
   RadioGroupIcon,
