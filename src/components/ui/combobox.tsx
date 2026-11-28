@@ -14,6 +14,7 @@ import {
 import { ChevronDownIcon, XIcon, CheckIcon } from "@/components/icons"
 import { MenuGlide, useMenuGlide } from "@/components/ui/dropdown-menu"
 import { useGenie, useMergedRefs } from "@/components/ui/use-genie"
+import { useStageTheme } from "@/components/ui/stage-theme"
 
 const Combobox = ComboboxPrimitive.Root
 
@@ -102,8 +103,9 @@ function ComboboxContent({
   >) {
   // Opens out of its field and pours back in (use-genie.ts).
   const popup = useMergedRefs(useGenie<HTMLDivElement>(), ref)
+  const stage = useStageTheme()
   return (
-    <ComboboxPrimitive.Portal>
+    <ComboboxPrimitive.Portal className={stage}>
       <ComboboxPrimitive.Positioner
         side={side}
         sideOffset={sideOffset}

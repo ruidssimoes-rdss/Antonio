@@ -27,6 +27,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { Separator } from "@/components/ui/separator"
 import { Toggle } from "@/components/ui/toggle"
+import { StageThemeProvider } from "@/components/ui/stage-theme"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { motionMs } from "@/components/ui/use-fluid-hover"
@@ -251,7 +252,7 @@ function useFrameResize(width: Width) {
 // 28 gap, 16 row and 24 bottom padding below. Never under 640px. Below xl the
 // code stacks under the preview.
 // The preview's theme puts .dark or .light on the preview alone, never on
-// html. Closing the code slides the preview over the panel to the full width
+// html, and passes it to the popups the demo opens (StageThemeProvider). Closing the code slides the preview over the panel to the full width
 // (300ms, ease-in-out), with the Code toggle riding on its right edge.
 // A null previewHref hides the Open in a new tab button.
 function Workbench({
@@ -308,7 +309,7 @@ function Workbench({
               style={{ maxWidth }}
               className={cn("m-auto flex flex-col gap-6", maxWidth ? "w-full" : "w-fit max-w-full")}
             >
-              {children}
+              <StageThemeProvider theme={mounted ? (dark ? "dark" : "light") : null}>{children}</StageThemeProvider>
             </div>
           </div>
         </ScrollProgress>

@@ -97,13 +97,35 @@ function fold(text: string) {
   return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase()
 }
 
+// The scroll ticks take the sidebar's right 18px (4px in, 14px at their
+// widest) once the list scrolls. Then the rows end 10px before them, the same
+// as the text's inset on the left, so the hover and active fills never touch
+// a tick. Row tooltips open to the left, or above when there is no room
+// there, and never into the ticks' 18px.
+const tickRoom = 18
+
+const clearOfTicks = {
+  side: "left",
+  collisionAvoidance: { side: "flip", align: "shift", fallbackAxisSide: "start" },
+  collisionPadding: { top: 5, right: tickRoom, bottom: 5, left: 5 },
+} as const
+
+// A cut name's full text opens above, from the name's start, no wider than
+// the room left of the ticks.
+const fullNameClearOfTicks = {
+  ...clearOfTicks,
+  side: "top",
+  align: "start",
+  className: "max-w-(--available-width)",
+} as const
+
 // One group of rows with its own fluid hover: the highlight glides inside a
 // group and never crosses into the next.
 function Rows({ links, className }: { links: SidebarLink[]; className?: string }) {
   const pathname = usePathname()
   const hover = useFluidHover<HTMLDivElement>({ rows: "a" })
   return (
-    <div ref={hover} className={cn("relative flex flex-col gap-0.5", className)}>
+    <div ref={hover} className={cn("relative flex flex-col gap-0.5 [[data-overflowing]_&]:pr-4", className)}>
       <span aria-hidden="true" data-fluid-mark="hover" className={cn(fluidMark, "bg-accent")} />
       {links.map(({ href, name, icon, added, updated }) => {
         const active = pathname === href
@@ -119,8 +141,8 @@ function Rows({ links, className }: { links: SidebarLink[]; className?: string }
             )}
           >
             {active && icon}
-            <TruncateLine>{name}</TruncateLine>
-            <ChangeTag added={added} updated={updated} className="ml-auto" />
+            <TruncateLine tooltip={fullNameClearOfTicks}>{name}</TruncateLine>
+            <ChangeTag added={added} updated={updated} className="ml-auto" tooltip={clearOfTicks} />
           </Link>
         )
       })}

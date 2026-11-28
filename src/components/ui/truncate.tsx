@@ -69,7 +69,16 @@ function Truncate({
   )
 }
 
-function TruncateLine({ className, children, ...props }: Omit<React.ComponentProps<"span">, "children"> & { children: string }) {
+function TruncateLine({
+  className,
+  children,
+  tooltip,
+  ...props
+}: Omit<React.ComponentProps<"span">, "children"> & {
+  children: string
+  // Where the full text opens, for a list that needs it somewhere else.
+  tooltip?: Pick<React.ComponentProps<typeof TooltipContent>, "side" | "align" | "collisionAvoidance" | "collisionPadding" | "className">
+}) {
   const [ref, cut] = useIsCut<HTMLSpanElement>("x", children)
 
   // The Tooltip is always there and only switched off while the line fits,
@@ -92,7 +101,9 @@ function TruncateLine({ className, children, ...props }: Omit<React.ComponentPro
       >
         {children}
       </TooltipTrigger>
-      <TooltipContent className="max-w-sm">{children}</TooltipContent>
+      <TooltipContent {...tooltip} className={cn("max-w-sm", tooltip?.className)}>
+        {children}
+      </TooltipContent>
     </Tooltip>
   )
 }

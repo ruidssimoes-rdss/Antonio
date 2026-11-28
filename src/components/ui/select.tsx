@@ -6,6 +6,7 @@ import { cn } from "cn"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "@/components/icons"
 import { MenuGlide, useMenuGlide } from "@/components/ui/dropdown-menu"
 import { useGenie, useMergedRefs } from "@/components/ui/use-genie"
+import { useStageTheme } from "@/components/ui/stage-theme"
 
 const Select = SelectPrimitive.Root
 
@@ -76,8 +77,9 @@ function SelectContent({
   // Rows share the menus' one gliding highlight (António's fluid hover).
   const glide = useMenuGlide<HTMLDivElement>()
   const popup = useMergedRefs(glide, useGenie<HTMLDivElement>(), ref)
+  const stage = useStageTheme()
   return (
-    <SelectPrimitive.Portal>
+    <SelectPrimitive.Portal className={stage}>
       <SelectPrimitive.Positioner
         side={side}
         sideOffset={sideOffset}
