@@ -74,16 +74,14 @@ function PromptBox({
                 open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
               )}
             >
-              <ol className="min-h-0 overflow-hidden" aria-label="Steps">
-                {steps.map((step, i) => {
-                  const now = i === steps.length - 1
-                  return (
-                    <li key={`${i}${step}`} className="flex h-7 items-center gap-2 border-b px-2.5 text-muted-foreground">
-                      {now ? <Spinner className="size-3.5" aria-hidden="true" /> : <CheckIcon className="size-3.5" />}
-                      <span className={cn(now && "text-foreground")}>{step}</span>
-                    </li>
-                  )
-                })}
+              <ol className="min-h-0 overflow-hidden" aria-label="Steps done">
+                {/* The steps done so far; the current one is the line below. */}
+                {steps.slice(0, -1).map((step, i) => (
+                  <li key={`${i}${step}`} className="flex h-7 items-center gap-2 border-b px-2.5 text-muted-foreground">
+                    <CheckIcon className="size-3.5" />
+                    {step}
+                  </li>
+                ))}
               </ol>
             </div>
             <div className="flex h-7 items-center gap-2 px-2.5">
@@ -137,7 +135,14 @@ function PromptBox({
               <StopIcon />
             </Button>
           ) : (
-            <Button size="icon" aria-label="Send" disabled={!text.trim()} onClick={send} className="ml-auto">
+            // aria-disabled, not disabled: Input Group greys itself when it holds a disabled control.
+            <Button
+              size="icon"
+              aria-label="Send"
+              aria-disabled={!text.trim() || undefined}
+              onClick={send}
+              className="ml-auto aria-disabled:opacity-50"
+            >
               <ArrowUpIcon />
             </Button>
           )}
