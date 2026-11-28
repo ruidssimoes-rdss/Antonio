@@ -2026,6 +2026,92 @@ function SettingsIcon(props: IconProps) {
   )
 }
 
+function NumberFormatIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2 6.25 L2.75 5.75 C3.071 5.536 3.5 5.766 3.5 6.151 L3.5 10.75" />
+      <path d="M5.75 7 A1.5 1.5 0 0 1 8.75 7 C8.75 8.1 7.9 8.9 5.75 10.75 H8.75" />
+      <path d="M10.75 5.25 H13.75 L11.95 7.4 A1.6 1.6 0 1 1 10.85 10.3" />
+    </Icon>
+  )
+}
+
+function BeforeAfterIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2" y="2.75" width="12" height="10.5" rx="2" />
+      <line x1="8" y1="2.75" x2="8" y2="6.25" />
+      <line x1="8" y1="9.75" x2="8" y2="13.25" />
+      <circle cx="8" cy="8" r="1.75" />
+    </Icon>
+  )
+}
+
+function SlideToStopIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="8" cy="5.75" r="3" />
+      <line x1="4.25" y1="3.2" x2="5.6" y2="1.85" />
+      <line x1="11.75" y1="3.2" x2="10.4" y2="1.85" />
+      <path d="M8 4.25 L8 5.75 L8.866 6.25" />
+      <circle cx="3.75" cy="12" r="1.75" />
+      <line x1="7.05" y1="12" x2="13" y2="12" />
+      <path d="M11.75 10.5 L12.826 11.576 C13.06 11.81 13.06 12.19 12.826 12.424 L11.75 13.5" />
+    </Icon>
+  )
+}
+
+function HoldToRecordIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M8 2 A6 6 0 1 1 2 8" />
+      <circle cx="8" cy="8" r="3.25" />
+    </Icon>
+  )
+}
+
+function ContextWindowIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2 5 L2 3 C2 2.448 2.448 2 3 2 L5 2" />
+      <path d="M11 2 L13 2 C13.552 2 14 2.448 14 3 L14 5" />
+      <path d="M14 11 L14 13 C14 13.552 13.552 14 13 14 L11 14" />
+      <path d="M5 14 L3 14 C2.448 14 2 13.552 2 13 L2 11" />
+      <line x1="5" y1="5.25" x2="11" y2="5.25" />
+      <line x1="5" y1="8" x2="11" y2="8" />
+      <line x1="5" y1="10.75" x2="8.5" y2="10.75" />
+    </Icon>
+  )
+}
+
+function PointerIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3.042 3.824 L6.415 12.071 C6.623 12.578 7.345 12.565 7.534 12.051 L8.654 9.01 C8.715 8.845 8.845 8.715 9.01 8.654 L12.051 7.534 C12.565 7.345 12.578 6.623 12.071 6.415 L3.824 3.042 C3.332 2.84 2.84 3.332 3.042 3.824 Z" />
+      <line x1="8.793" y1="8.793" x2="13.25" y2="13.25" />
+    </Icon>
+  )
+}
+
+function PromptComposerIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="1.75" y="4" width="12.5" height="8" rx="2" />
+      <line x1="4.25" y1="8" x2="7.25" y2="8" />
+      <line x1="10.75" y1="10" x2="10.75" y2="6.25" />
+      <path d="M9.25 7.75 L10.75 6.25 L12.25 7.75" />
+    </Icon>
+  )
+}
+
+function StopIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="3" width="10" height="10" rx="1.5" />
+    </Icon>
+  )
+}
+
 export type { IconComponent, IconProps }
 
 export {
@@ -2223,4 +2309,12 @@ export {
   UserIcon,
   VerticalTimelineIcon,
   XIcon,
+  NumberFormatIcon,
+  BeforeAfterIcon,
+  SlideToStopIcon,
+  HoldToRecordIcon,
+  ContextWindowIcon,
+  PointerIcon,
+  PromptComposerIcon,
+  StopIcon,
 }
