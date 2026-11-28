@@ -11,11 +11,20 @@ import { Row } from "./row"
 function TextareaDemo() {
   return (
     <>
-    <Row label="Default">
+    <Row label="Fixed: holds its height, drag the corner to resize">
       <Textarea
+        mode="fixed"
         className="max-w-sm"
         placeholder="What changed in this release?"
-        aria-label="Release notes"
+        aria-label="Release notes, fixed height"
+      />
+    </Row>
+    <Row label="Auto grow: grows to 160px, then scrolls">
+      <Textarea
+        mode="grow"
+        className="max-w-sm"
+        aria-label="Release notes, grows with its text"
+        placeholder="Type a few lines. It grows to 160px, then scrolls."
       />
     </Row>
     <Row label="With label and description">

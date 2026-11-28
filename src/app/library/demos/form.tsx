@@ -1,0 +1,110 @@
+"use client"
+
+import * as React from "react"
+
+import { Button } from "@/components/ui/button"
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
+import { Fieldset, FieldsetLegend, Form, FormActions } from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+
+type Errors = Partial<Record<"name" | "email" | "team", string>>
+
+function check(values: Record<string, unknown>): Errors {
+  const text = (key: string) => String(values[key] ?? "").trim()
+  const errors: Errors = {}
+  if (!text("name")) errors.name = "A full name is needed."
+  if (!text("email")) errors.email = "A work email is needed."
+  else if (!/^\S+@\S+\.\S+$/.test(text("email"))) errors.email = "Use an address like name@studio.pt."
+  if (!text("team")) errors.team = "A team name is needed."
+  return errors
+}
+
+function FormDemo() {
+  const [errors, setErrors] = React.useState<Errors>({})
+  const [sent, setSent] = React.useState<string | null>(null)
+  const form = React.useRef<HTMLFormElement>(null)
+
+  return (
+    <div className="w-[420px]">
+      <Form
+        ref={form}
+        aria-label="Request access"
+        onSubmit={(event) => {
+          event.preventDefault()
+          const values = Object.fromEntries(new FormData(event.currentTarget))
+          const found = check(values)
+          setErrors(found)
+          const first = Object.keys(found)[0]
+          if (first) {
+            setSent(null)
+            form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
+            return
+          }
+          setSent(String(values.name))
+          form.current?.reset()
+        }}
+      >
+        <Fieldset>
+          <FieldsetLegend>Contact</FieldsetLegend>
+          <FieldGroup>
+            <Field data-invalid={!!errors.name || undefined}>
+              <FieldLabel htmlFor="form-name">Full name</FieldLabel>
+              <Input id="form-name" name="name" placeholder="Tomás Amaro" aria-invalid={!!errors.name || undefined} />
+              <FieldError>{errors.name}</FieldError>
+            </Field>
+            <Field data-invalid={!!errors.email || undefined}>
+              <FieldLabel htmlFor="form-email">Work email</FieldLabel>
+              <Input
+                id="form-email"
+                name="email"
+                type="email"
+                placeholder="tomas@studio.pt"
+                aria-invalid={!!errors.email || undefined}
+                aria-describedby="form-email-help"
+              />
+              {errors.email ? (
+                <FieldError>{errors.email}</FieldError>
+              ) : (
+                <FieldDescription id="form-email-help">Release notes go to this address.</FieldDescription>
+              )}
+            </Field>
+          </FieldGroup>
+        </Fieldset>
+        <Fieldset>
+          <FieldsetLegend>Workspace</FieldsetLegend>
+          <FieldGroup>
+            <Field data-invalid={!!errors.team || undefined}>
+              <FieldLabel htmlFor="form-team">Team name</FieldLabel>
+              <Input id="form-team" name="team" placeholder="Studio Amaro" aria-invalid={!!errors.team || undefined} />
+              <FieldError>{errors.team}</FieldError>
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="form-notes">Notes</FieldLabel>
+              <Textarea id="form-notes" name="notes" mode="fixed" placeholder="What the team plans to build" />
+              <FieldDescription>Optional.</FieldDescription>
+            </Field>
+          </FieldGroup>
+        </Fieldset>
+        <FormActions>
+          <p aria-live="polite" className="mr-auto text-sm text-muted-foreground">
+            {sent ? `Request sent for ${sent}.` : ""}
+          </p>
+          <Button
+            type="reset"
+            variant="outline"
+            onClick={() => {
+              setErrors({})
+              setSent(null)
+            }}
+          >
+            Cancel
+          </Button>
+          <Button type="submit">Request access</Button>
+        </FormActions>
+      </Form>
+    </div>
+  )
+}
+
+export { FormDemo }

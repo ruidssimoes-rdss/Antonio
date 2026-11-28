@@ -8,6 +8,8 @@ import * as React from "react"
 // On mount and on resize it is placed at once. With `fade`, a highlight that
 // has nowhere to go fades out over 100ms, and the next item it lands on gets
 // it instantly, with no glide from where it last was. Reduced motion: it jumps.
+// The highlight takes the item's own corners, so in a joined group it is
+// square where cells meet and rounded only at the outer ends.
 // The container must be positioned and hold the highlight as a direct child
 // marked data-glide-highlight; the hook returns the container's ref.
 
@@ -61,7 +63,9 @@ function useGlideHighlight<C extends HTMLElement>({ attribute, duration, fade = 
     const transition = (glide: boolean) => {
       if (reduce.matches) return "none"
       const opacity = fade ? `opacity var(--duration-overlay) var(--ease-even)` : ""
-      const move = glide ? `translate ${duration} var(--ease-drum), width ${duration} var(--ease-drum), height ${duration} var(--ease-drum)` : ""
+      const move = glide
+        ? `translate ${duration} var(--ease-drum), width ${duration} var(--ease-drum), height ${duration} var(--ease-drum), border-radius ${duration} var(--ease-drum)`
+        : ""
       return [move, opacity].filter(Boolean).join(", ") || "none"
     }
 
@@ -84,6 +88,7 @@ function useGlideHighlight<C extends HTMLElement>({ attribute, duration, fade = 
       mark.style.translate = `${x}px ${y}px`
       mark.style.width = `${item.offsetWidth}px`
       mark.style.height = `${item.offsetHeight}px`
+      mark.style.borderRadius = getComputedStyle(item).borderRadius
       const variant = item.getAttribute("data-variant")
       if (variant) mark.setAttribute("data-variant", variant)
       else mark.removeAttribute("data-variant")
