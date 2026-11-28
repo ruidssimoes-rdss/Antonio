@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { ArrowDownIcon, CopyIcon, MoreHorizontalIcon, TrashIcon } from "@/components/icons"
+import { CopyIcon, DownloadIcon, MoreHorizontalIcon, TrashIcon } from "@/components/icons"
 import { ActionBar } from "@/components/ui/action-bar"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -62,7 +62,7 @@ function ActionBarDemo() {
         <ActionBar count={picked.length} onClear={clear}>
           <Button variant="secondary">Move to review</Button>
           <Button variant="ghost">
-            <ArrowDownIcon data-icon="inline-start" />
+            <DownloadIcon data-icon="inline-start" />
             Export
           </Button>
           <DropdownMenu>

@@ -3,12 +3,13 @@
 import * as React from "react"
 import { cn } from "cn"
 
+import { EyeIcon, EyeOffIcon } from "@/components/icons"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 
-// An Input Group with a Show and Hide button. With `strength`, four bars and a
-// word under the field rate the password as it is typed: length, mixed case,
-// a number and a symbol each add one. Bars take a status tone; the word stays
-// in muted text.
+// An Input Group with a show and hide button: an eye, crossed out while the
+// password shows. With `strength`, four bars and a word under the field rate
+// the password as it is typed: length, mixed case, a number and a symbol each
+// add one. Bars take a status tone; the word stays in muted text.
 
 const levels = [
   { word: "Too short", tone: "bg-destructive" },
@@ -66,10 +67,10 @@ function PasswordInput({
             aria-label={shown ? "Hide password" : "Show password"}
             aria-pressed={shown}
             disabled={disabled}
+            size="icon-xs"
             onClick={() => setShown((now) => !now)}
-            className="w-10 justify-center"
           >
-            {shown ? "Hide" : "Show"}
+            {shown ? <EyeOffIcon /> : <EyeIcon />}
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>

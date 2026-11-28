@@ -1,18 +1,18 @@
 import type { ComponentType } from "react"
 
 import {
-  ArrowRightIcon,
-  ClockIcon,
-  DropdownIcon,
-  LayoutSplitIcon,
-  LoaderCircleIcon,
-  MoonIcon,
-  MouseScrollIcon,
-  SegmentedControlIcon,
-  SidebarLeftIcon,
-  ToggleOnIcon,
-  TooltipIcon,
-  TypeIcon,
+  CollapseLeftPanelIcon,
+  EaseOutIcon,
+  GenieLampIcon,
+  LoaderIcon,
+  MagnetIcon,
+  PushTransitionIcon,
+  RulerIcon,
+  SpringIcon,
+  SwapSquareIcon,
+  ThemeToggleIcon,
+  TimePickerIcon,
+  TooltipInfoIcon,
   type IconComponent,
 } from "@/components/icons"
 import { getPiece, pieces } from "@/app/library/pieces"
@@ -96,7 +96,7 @@ const behaviours: Behaviour[] = [
   {
     slug: "curves-and-timings",
     name: "Curves and timings",
-    icon: ClockIcon,
+    icon: EaseOutIcon,
     why: "Two curves and four durations, the same in Day and Night.",
     Art: CurvesArt,
     Stage: CurvesDemo,
@@ -121,7 +121,7 @@ duration-overlay  duration-quick  duration-move  duration-theme
   {
     slug: "moving-highlight",
     name: "Moving highlight",
-    icon: SegmentedControlIcon,
+    icon: SwapSquareIcon,
     why: "One highlight per control travels to the chosen item.",
     Art: MovingHighlightArt,
     Stage: MovingHighlightStage,
@@ -141,7 +141,7 @@ useGlideHighlight({ attribute: "data-highlighted", duration: "var(--duration-qui
   {
     slug: "springs",
     name: "Springs (Slider and Switch)",
-    icon: ToggleOnIcon,
+    icon: SpringIcon,
     why: "The Slider's thumb springs and its tag sways; the Switch squishes.",
     Art: SpringsArt,
     Stage: SpringsStage,
@@ -166,7 +166,7 @@ thumb.animate([
   {
     slug: "genie",
     name: "Genie",
-    icon: DropdownIcon,
+    icon: GenieLampIcon,
     why: "Menus, popovers, selects and comboboxes pour out of their trigger.",
     Art: GenieArt,
     Stage: GenieStage,
@@ -202,7 +202,7 @@ const popup = useMergedRefs(useGenie<HTMLDivElement>(), ref)
   {
     slug: "day-and-night",
     name: "Day and Night",
-    icon: MoonIcon,
+    icon: ThemeToggleIcon,
     why: "The new theme grows as a circle from the toggle.",
     Art: DayAndNightArt,
     Stage: DayAndNightStage,
@@ -226,7 +226,7 @@ transition.ready.then(() => {
   {
     slug: "page-transitions",
     name: "Page transitions",
-    icon: ArrowRightIcon,
+    icon: PushTransitionIcon,
     why: "Pages slide in from the side they sit on in their section's list.",
     Art: PageTransitionsArt,
     Stage: PageTransitionsDemo,
@@ -250,7 +250,7 @@ ${src.pageTransitions}
   {
     slug: "drum",
     name: "Drum",
-    icon: TypeIcon,
+    icon: TimePickerIcon,
     why: "Words roll, fade and soften by their distance from the active one.",
     Art: DrumArt,
     Stage: DrumStage,
@@ -267,7 +267,7 @@ transition-[opacity,filter] duration-700 ease-[cubic-bezier(.2,.7,.2,1)]
   {
     slug: "tooltip-drop-in",
     name: "Tooltip drop in",
-    icon: TooltipIcon,
+    icon: TooltipInfoIcon,
     why: "Fades in and drops 4px toward its trigger, on glass.",
     Art: TooltipArt,
     Stage: TooltipStage,
@@ -286,7 +286,7 @@ bg-tooltip/55 bg-(image:--grain) backdrop-blur-[6px] border-tooltip-border/80
   {
     slug: "ticks-ripple",
     name: "Ticks ripple",
-    icon: MouseScrollIcon,
+    icon: RulerIcon,
     why: "Scroll ticks arrive from where the reader is and leave from the ends.",
     Art: TicksArt,
     Stage: TicksDemo,
@@ -301,7 +301,7 @@ ${src.ripple}
   {
     slug: "sidebar-give-back",
     name: "Sidebar give back",
-    icon: SidebarLeftIcon,
+    icon: CollapseLeftPanelIcon,
     why: "The page takes the sidebar's space back as it closes.",
     Art: SidebarArt,
     Stage: SidebarStage,
@@ -320,7 +320,7 @@ group-data-[collapsible=offcanvas]:invisible group-data-[collapsible=offcanvas]:
   {
     slug: "resizable-snap",
     name: "Resizable snap",
-    icon: LayoutSplitIcon,
+    icon: MagnetIcon,
     why: "Resizable learns the widths it is let go at, and holds there.",
     Art: ResizableArt,
     Stage: ResizableStage,
@@ -339,7 +339,7 @@ ${src.favourite}
   {
     slug: "spinners",
     name: "Spinners",
-    icon: LoaderCircleIcon,
+    icon: LoaderIcon,
     why: "Six looks, Dots by default, in the colour of the text around them.",
     Art: SpinnersArt,
     Stage: SpinnersStage,
