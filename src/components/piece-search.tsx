@@ -24,27 +24,20 @@ const pages: { href: string; name: string; added?: string; updated?: string }[] 
   { href: "/library", name: "Library overview", updated: "2026-11-28" },
   { href: "/foundations", name: "Foundations", updated: "2026-11-28" },
   { href: "/motion", name: "Motion", added: "2026-11-28" },
+  { href: "/blocks", name: "Blocks" },
+  { href: "/get-started", name: "Get started" },
 ]
 
 // The header's search: a 240px field with Cmd+K at its end, or an icon
-// button on phones. Either, or Cmd+K (Ctrl+K), opens a command dialog with
-// every page and piece; the current piece says "This page". Cmd+Enter
-// (Ctrl+Enter) opens the picked result in a new tab. hotkey false leaves
-// Cmd+K to another search on the same page (the header lab).
-function PieceSearch({
-  pieces,
-  current,
-  hotkey = true,
-}: {
-  pieces: SearchPiece[]
-  current?: string
-  hotkey?: boolean
-}) {
+// button below 1024, where the field would meet the section switch. Either,
+// or Cmd+K (Ctrl+K), opens a command dialog with every page and piece; the
+// current piece says "This page". Cmd+Enter (Ctrl+Enter) opens the picked
+// result in a new tab.
+function PieceSearch({ pieces, current }: { pieces: SearchPiece[]; current?: string }) {
   const [open, setOpen] = React.useState(false)
   const router = useRouter()
 
   React.useEffect(() => {
-    if (!hotkey) return
     function onKeyDown(event: KeyboardEvent) {
       if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
         event.preventDefault()
@@ -53,7 +46,7 @@ function PieceSearch({
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
-  }, [hotkey])
+  }, [])
 
   function go(href: string) {
     setOpen(false)
@@ -65,13 +58,13 @@ function PieceSearch({
       <Button
         variant="outline"
         onClick={() => setOpen(true)}
-        className="hidden w-60 justify-start gap-2 px-2 font-normal text-muted-foreground md:inline-flex"
+        className="hidden w-60 justify-start gap-2 px-2 font-normal text-muted-foreground lg:inline-flex"
       >
         <SearchIcon className="size-3.5" />
         Search pieces
         <Kbd className="ml-auto">⌘K</Kbd>
       </Button>
-      <Button variant="ghost" size="icon" aria-label="Search pieces" onClick={() => setOpen(true)} className="md:hidden">
+      <Button variant="ghost" size="icon" aria-label="Search pieces" onClick={() => setOpen(true)} className="lg:hidden">
         <SearchIcon className="size-3.5" />
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen} title="Search" description="Search pages and pieces.">

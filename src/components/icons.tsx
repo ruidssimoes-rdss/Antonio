@@ -909,6 +909,17 @@ function LayersIcon(props: IconProps) {
   )
 }
 
+function LayoutBentoIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2.25" y="2.25" width="4.75" height="5.75" rx="1" />
+      <rect x="9.75" y="2.25" width="4" height="3.25" rx="1" />
+      <rect x="9.75" y="8.25" width="4" height="5.5" rx="1" />
+      <rect x="2.25" y="10.75" width="4.75" height="3" rx="1" />
+    </Icon>
+  )
+}
+
 function LayoutCardsIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -2231,6 +2242,7 @@ export {
   KpiCardIcon,
   LabelPillIcon,
   LayersIcon,
+  LayoutBentoIcon,
   LayoutCardsIcon,
   LayoutDashboardIcon,
   LayoutHeaderIcon,
