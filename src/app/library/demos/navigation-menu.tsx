@@ -21,7 +21,7 @@ const pieces = [
   { title: "Select", description: "Pick one value from a short list of options." },
   { title: "Dialog", description: "A focused task that sits above the page." },
   { title: "Tabs", description: "Switch between views of the same subject." },
-  { title: "Table", description: "Rows of records you can scan and compare." },
+  { title: "Table", description: "Rows of records to scan and compare." },
 ]
 
 function ListItem({

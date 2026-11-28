@@ -921,7 +921,7 @@ import {
   {
     slug: "confirm-popover",
     name: "Confirm Popover",
-    group: "Actions",
+    group: "Overlays",
     icon: TrashIcon,
     description: "A small ask next to a delete button, with Cancel and a destructive button. Focus starts on Cancel.",
     Demo: ConfirmPopoverDemo,
@@ -1111,8 +1111,8 @@ const columns = helper.columns([
     description: "Label and value pairs for one record, stacked or in two columns.",
     Demo: DescriptionListDemo,
     code: `import { Badge } from "@/components/ui/badge"
+import { CopyButton } from "@/components/ui/copy-button"
 import {
-  DescriptionCopy,
   DescriptionDetails,
   DescriptionItem,
   DescriptionList,
@@ -1132,7 +1132,7 @@ import {
     <DescriptionTerm>Token</DescriptionTerm>
     <DescriptionDetails>
       <code>--control-edge</code>
-      <DescriptionCopy value="--control-edge" label="token" />
+      <CopyButton value="--control-edge" label="Copy token" size="icon-xs" />
     </DescriptionDetails>
   </DescriptionItem>
 </DescriptionList>`,
@@ -1401,8 +1401,12 @@ import { Input } from "@/components/ui/input"
 
 <Form
   aria-label="Request access"
+  onChange={(event) => {
+    if (submitted) setErrors(check(Object.fromEntries(new FormData(event.currentTarget))))
+  }}
   onSubmit={(event) => {
     event.preventDefault()
+    setSubmitted(true)
     setErrors(check(Object.fromEntries(new FormData(event.currentTarget))))
   }}
 >
@@ -1428,7 +1432,7 @@ import { Input } from "@/components/ui/input"
 </Form>`,
     use: [
       "Any set of fields sent together. Group related fields in a fieldset with a legend.",
-      "Check on submit, show each error under its field and move focus to the first one.",
+      "Check on submit, show each error under its field and move focus to the first one. After that, recheck each field as it changes.",
       "Put the main action last, with Cancel beside it.",
     ],
   },
@@ -2217,7 +2221,7 @@ import {
   <ProgressValue />
 </Progress>`,
     use: [
-      "When you know how much of a task is done, like an upload or a checklist.",
+      "When the amount done is known, like an upload or a checklist.",
       "Give it a label so people know what is filling up.",
       "When the end is unknown, use Spinner. To let people set a value, use Slider.",
     ],
@@ -2345,7 +2349,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     name: "Resizable",
     group: "Layout",
     icon: LayoutSplitIcon,
-    description: "Panels side by side or stacked, with a divider you drag to resize them.",
+    description: "Panels side by side or stacked, with a divider that drags to resize them.",
     Demo: ResizableDemo,
     code: `import {
   ResizableHandle,
@@ -2549,7 +2553,7 @@ import {
   <SheetContent side="right">
     <SheetHeader>
       <SheetTitle>Edit token</SheetTitle>
-      <SheetDescription>Changes apply to Day and Night after you save.</SheetDescription>
+      <SheetDescription>Changes apply to Day and Night after saving.</SheetDescription>
     </SheetHeader>
     <SheetFooter>
       <Button type="submit">Save token</Button>
@@ -2712,7 +2716,7 @@ const groups = [
   </div>
 </div>`,
     use: [
-      "When you know the layout of what is loading, like a card, a list or a table.",
+      "When the layout of what is loading is known, like a card, a list or a table.",
       "Match the real shape so nothing jumps when it arrives.",
       "For a short wait on a single action, use Spinner instead.",
     ],
@@ -2763,7 +2767,7 @@ import { Spinner } from "@/components/ui/spinner"
     use: [
       "Short waits tied to one action, inside a button, badge or field. Disable the button while it spins.",
       "For whole sections that are loading, use Skeleton.",
-      "For progress you can measure, use Progress.",
+      "For measurable progress, use Progress.",
     ],
   },
   {
@@ -3040,10 +3044,10 @@ import { Textarea } from "@/components/ui/textarea"
     description: "An activity feed grouped by day: who did what, status changes and when.",
     Demo: TimelineDemo,
     code: `import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { StatusDot } from "@/components/ui/status-dot"
 import {
   Timeline,
   TimelineContent,
-  TimelineDot,
   TimelineGroup,
   TimelineItem,
   TimelineMark,
@@ -3063,7 +3067,7 @@ import {
       </TimelineContent>
     </TimelineItem>
     <TimelineItem>
-      <TimelineMark><TimelineDot tone="success" /></TimelineMark>
+      <TimelineMark><StatusDot tone="success" /></TimelineMark>
       <TimelineContent>
         <TimelineTitle><strong>Card</strong> moved from In review to Built</TimelineTitle>
         <TimelineTime dateTime="2026-11-27T15:05">15:05</TimelineTime>
@@ -3073,7 +3077,7 @@ import {
 </Timeline>`,
     use: [
       "The history of a record or a project: edits, comments and status changes, newest first.",
-      "A person's change gets their Avatar; a status change gets a dot in the new status's tone.",
+      "A person's change gets their Avatar; a status change gets a Status Dot in the new status's tone.",
       "For the steps of one running process, use Trace.",
     ],
   },
@@ -3092,7 +3096,7 @@ import { Toaster, toast } from "@/components/ui/toast"
 </Button>
 <Toaster />`,
     use: [
-      "Confirming something just happened, like a save or a delete. Offer Undo when you can.",
+      "Confirming something just happened, like a save or a delete. Offer Undo where possible.",
       "Keep it to one line.",
       "If people must read or answer it, use Dialog or Alert instead. Mount one Toaster per app.",
     ],

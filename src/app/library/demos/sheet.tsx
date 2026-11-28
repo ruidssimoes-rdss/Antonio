@@ -33,7 +33,7 @@ function SheetDemo() {
           <SheetHeader>
             <SheetTitle>Edit token</SheetTitle>
             <SheetDescription>
-              Changes apply to Day and Night modes after you save.
+              Changes apply to Day and Night after saving.
             </SheetDescription>
           </SheetHeader>
           <div className="px-4">

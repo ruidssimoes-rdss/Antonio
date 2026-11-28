@@ -67,6 +67,10 @@ function MessageScrollerViewport({
   )
 }
 
+// The bottom gap is always there, so nothing moves when the jump to end
+// button comes or goes: its 16px offset, its 24px height and the 8px step
+// (48px), so the last bubble's text never sits under it. Put side and top
+// padding on the content with px and pt, since a p- class would replace it.
 function MessageScrollerContent({
   className,
   ...props
@@ -74,7 +78,7 @@ function MessageScrollerContent({
   return (
     <MessageScrollerPrimitive.Content
       data-slot="message-scroller-content"
-      className={cn("flex h-max min-h-full flex-col gap-6", className)}
+      className={cn("flex h-max min-h-full flex-col gap-6 pb-12", className)}
       {...props}
     />
   )

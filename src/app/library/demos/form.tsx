@@ -22,6 +22,9 @@ function check(values: Record<string, unknown>): Errors {
 
 function FormDemo() {
   const [errors, setErrors] = React.useState<Errors>({})
+  // No errors before the first submit. After it, every change rechecks, so
+  // an error clears the moment its field is valid and returns if it is not.
+  const [submitted, setSubmitted] = React.useState(false)
   const [sent, setSent] = React.useState<string | null>(null)
   const form = React.useRef<HTMLFormElement>(null)
 
@@ -30,6 +33,9 @@ function FormDemo() {
       <Form
         ref={form}
         aria-label="Request access"
+        onChange={(event) => {
+          if (submitted) setErrors(check(Object.fromEntries(new FormData(event.currentTarget))))
+        }}
         onSubmit={(event) => {
           event.preventDefault()
           const values = Object.fromEntries(new FormData(event.currentTarget))
@@ -37,10 +43,12 @@ function FormDemo() {
           setErrors(found)
           const first = Object.keys(found)[0]
           if (first) {
+            setSubmitted(true)
             setSent(null)
             form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
             return
           }
+          setSubmitted(false)
           setSent(String(values.name))
           form.current?.reset()
         }}
@@ -95,6 +103,7 @@ function FormDemo() {
             variant="outline"
             onClick={() => {
               setErrors({})
+              setSubmitted(false)
               setSent(null)
             }}
           >

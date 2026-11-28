@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge"
+import { CopyButton } from "@/components/ui/copy-button"
 import {
-  DescriptionCopy,
   DescriptionDetails,
   DescriptionItem,
   DescriptionList,
@@ -26,7 +26,7 @@ function Pairs() {
         <DescriptionTerm>Token</DescriptionTerm>
         <DescriptionDetails>
           <code className="font-mono text-xs">--control-edge</code>
-          <DescriptionCopy value="--control-edge" label="token" />
+          <CopyButton value="--control-edge" label="Copy token" size="icon-xs" />
         </DescriptionDetails>
       </DescriptionItem>
       <DescriptionItem>
