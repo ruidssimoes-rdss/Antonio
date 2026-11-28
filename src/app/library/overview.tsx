@@ -4,6 +4,7 @@ import Link from "next/link"
 import { Fragment, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react"
 import { cn } from "cn"
 
+import { ChangeTag } from "@/components/change-tag"
 import { ArrowUpRightIcon, FilterLinesIcon, GridViewIcon, ListViewIcon } from "@/components/icons"
 import {
   DropdownMenu,
@@ -20,7 +21,7 @@ import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
 
 import type { Group } from "./pieces"
 
-type OverviewItem = { slug: string; name: string; group: Group; icon: ReactNode }
+type OverviewItem = { slug: string; name: string; group: Group; icon: ReactNode; added?: string; updated?: string }
 
 type View = "list" | "grid"
 
@@ -176,13 +177,14 @@ function ListView({ items }: { items: OverviewItem[] }) {
       className="relative grid grid-flow-col grid-cols-2 grid-rows-[repeat(var(--rows-2),30px)] gap-x-1.5 gap-y-2.5 in-data-[library-view=grid]:hidden sm:grid-cols-3 sm:grid-rows-[repeat(var(--rows-3),30px)] lg:grid-cols-6 lg:grid-rows-[repeat(var(--rows-6),30px)]"
     >
       <li aria-hidden="true" role="none" data-fluid-mark="hover" className={cn(fluidMark, "bg-muted")} />
-      {items.map(({ slug, name }) => (
+      {items.map(({ slug, name, added, updated }) => (
         <li key={slug} className="min-w-0">
           <Link
             href={`/library/${slug}`}
-            className="group relative flex h-[30px] items-center rounded-md pr-7 pl-2.5 text-sm"
+            className="group relative flex h-[30px] items-center gap-1.5 rounded-md pr-7 pl-2.5 text-sm"
           >
             <span className="truncate">{name}</span>
+            <ChangeTag added={added} updated={updated} />
             <ArrowUpRightIcon className="absolute right-2.5 size-3.5 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" />
           </Link>
         </li>
@@ -195,14 +197,17 @@ function ListView({ items }: { items: OverviewItem[] }) {
 function GridView({ items }: { items: OverviewItem[] }) {
   return (
     <ul className="hidden grid-cols-2 gap-x-5 gap-y-8 in-data-[library-view=grid]:grid sm:grid-cols-3 lg:grid-cols-5">
-      {items.map(({ slug, name, icon }) => (
+      {items.map(({ slug, name, icon, added, updated }) => (
         <li key={slug} className="min-w-0">
           <Link href={`/library/${slug}`} className="group flex flex-col gap-2.5 rounded-xl">
             <span className="flex h-[150px] items-center justify-center rounded-xl bg-accent ring-foreground/15 ring-inset group-hover:ring-1 group-focus-visible:ring-1 [&_svg]:size-7">
               {icon}
             </span>
             <span className="flex items-center justify-between gap-2 text-sm font-medium">
-              <span className="truncate">{name}</span>
+              <span className="flex min-w-0 items-center gap-1.5">
+                <span className="truncate">{name}</span>
+                <ChangeTag added={added} updated={updated} />
+              </span>
               <ArrowUpRightIcon className="size-3.5 shrink-0 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" />
             </span>
           </Link>

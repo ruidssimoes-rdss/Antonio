@@ -54,6 +54,7 @@
   --color-success: var(--success);
   --color-info: var(--info);
   --color-warning: var(--warning);
+  --color-cobalt: var(--cobalt);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -133,6 +134,10 @@
    --popover-selected when chosen.
    Status: --success, --info and --warning are --destructive's lightness at
    60 percent of its chroma, turned to hues 150, 250 and 70.
+   Cobalt: Rui's blue, #3373FF in Day, an accent for "look here, nothing
+   is wrong" (today in calendars, the New and Updated tags). Night keeps
+   its hue, lifted to 0.70 so it reads at 6:1 on the Night background.
+   --info stays the status colour.
    Night ceiling: no Night value is lighter than 300 #e2e2e1, so text and Primary never glare. */
 
 /* The antonio scale, the same in Day and Night. */
@@ -198,6 +203,7 @@
   --success: oklch(0.577 0.147 150);
   --info: oklch(0.577 0.147 250);
   --warning: oklch(0.577 0.147 70);
+  --cobalt: oklch(0.597 0.219 263);
   --border: #eaeae9;
   --input: #eaeae9;
   --ring: #353535;
@@ -250,6 +256,7 @@
   --success: oklch(0.704 0.115 150);
   --info: oklch(0.704 0.115 250);
   --warning: oklch(0.704 0.115 70);
+  --cobalt: oklch(0.70 0.15 263);
   --border: #353535;
   --input: #353535;
   --ring: #e2e2e1;

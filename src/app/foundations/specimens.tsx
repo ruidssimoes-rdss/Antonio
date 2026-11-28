@@ -62,6 +62,7 @@ const roles = [
   { role: "Track", token: "track", use: "The empty part of Progress and Slider." },
   { role: "Paper edge", token: "popover-border", use: "The edge of menus and select lists." },
   { role: "Destructive", token: "destructive", use: "Delete actions and errors." },
+  { role: "Cobalt", token: "cobalt", use: "Look here, nothing is wrong: today in calendars, New and Updated tags." },
 ]
 
 function Value({ value }: { value: string | undefined }) {
@@ -70,7 +71,7 @@ function Value({ value }: { value: string | undefined }) {
     <div className="flex items-center gap-2">
       <span className="size-4 shrink-0 rounded-sm ring-1 ring-foreground/10 ring-inset" style={{ background: value }} />
       <span className="flex flex-col">
-        <span className="tabular-nums">{value?.startsWith("#") ? value : step === "red" ? "Red" : value}</span>
+        <span className="whitespace-normal tabular-nums">{value?.startsWith("#") ? value : step === "red" ? "Red" : value}</span>
         {step && step !== "red" && <span className="text-xs text-muted-foreground tabular-nums">{step}</span>}
       </span>
     </div>

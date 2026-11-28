@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function Library() {
   const items = [...pieces]
     .sort((a, b) => a.name.localeCompare(b.name))
-    .map(({ slug, name, group, icon: Icon }) => ({ slug, name, group, icon: <Icon /> }))
+    .map(({ slug, name, group, icon: Icon, added, updated }) => ({ slug, name, group, icon: <Icon />, added, updated }))
 
   const icons = Object.fromEntries(
     Object.entries(groupIcons).map(([group, Icon]) => [group, <Icon key={group} />])

@@ -28,7 +28,9 @@ function isPiecePage(pathname: string) {
 // segments in the centre, then search and the page theme at the right.
 // The dock's segments are links. The selected fill glides to the current
 // section (300 on the drum curve); hover is António's fluid hover on top of
-// the strip, under the selected fill.
+// the strip, under the selected fill. On devices without hover each segment
+// shows its name beside its icon (below 640 only the current one does, so
+// the dock fits a phone); the tooltip is not needed there.
 function SiteHeaderBar({ pieces }: { pieces: SearchPiece[] }) {
   const pathname = usePathname()
   const selected = useFluidHover<HTMLElement>({
@@ -68,9 +70,15 @@ function SiteHeaderBar({ pieces }: { pieces: SearchPiece[] }) {
                     href={href}
                     aria-label={name}
                     aria-current={active === href ? "page" : undefined}
-                    className="relative inline-flex h-6 min-w-6 items-center justify-center rounded-[min(var(--radius-md),12px)] px-2.5 text-foreground"
+                    className="group relative inline-flex h-6 min-w-6 items-center justify-center gap-1.5 rounded-[min(var(--radius-md),12px)] px-2.5 text-foreground"
                   >
                     <Icon className="size-3.5" />
+                    <span
+                      aria-hidden="true"
+                      className="hidden text-sm [@media(hover:none)]:group-aria-[current=page]:inline [@media(hover:none)]:sm:inline"
+                    >
+                      {name}
+                    </span>
                   </Link>
                 }
               />
