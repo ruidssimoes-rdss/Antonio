@@ -5,7 +5,6 @@ import { Fragment, useState, useSyncExternalStore, type CSSProperties, type Reac
 import { cn } from "cn"
 
 import { ChangeTag } from "@/components/change-tag"
-import { Tile, TileIcon } from "@/components/tile"
 import { ArrowUpRightIcon, FilterLinesIcon, GridViewIcon, ListViewIcon } from "@/components/icons"
 import {
   DropdownMenu,
@@ -20,6 +19,7 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
 
+import { LiveTile } from "./miniatures"
 import type { Group } from "./pieces"
 
 type OverviewItem = { slug: string; name: string; group: Group; icon: ReactNode; added?: string; updated?: string }
@@ -195,15 +195,20 @@ function ListView({ items }: { items: OverviewItem[] }) {
   )
 }
 
-// Five columns (three below 1024, two below 640), A to Z row by row.
+// Five columns (three below 1024, two below 640), A to Z row by row. Each
+// tile shows a live miniature of its piece (miniatures.tsx), or its icon.
 function GridView({ items }: { items: OverviewItem[] }) {
   return (
     <ul className="hidden grid-cols-2 gap-5 in-data-[library-view=grid]:grid sm:grid-cols-3 lg:grid-cols-5">
       {items.map(({ slug, name, icon, added, updated }) => (
         <li key={slug} className="min-w-0">
-          <Tile href={`/library/${slug}`} name={name} tag={<ChangeTag added={added} updated={updated} />}>
-            <TileIcon>{icon}</TileIcon>
-          </Tile>
+          <LiveTile
+            slug={slug}
+            href={`/library/${slug}`}
+            name={name}
+            tag={<ChangeTag added={added} updated={updated} />}
+            icon={icon}
+          />
         </li>
       ))}
     </ul>
