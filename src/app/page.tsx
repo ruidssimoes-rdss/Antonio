@@ -34,7 +34,8 @@ export default function Home() {
             the block. */}
         <div className="mt-44 mb-16 md:[--hero-half-height:max(21.25rem,50svh)] md:[--hero-lift:max(0px,calc(25.5rem_-_var(--hero-half-height)))] md:mt-[max(0px,calc(var(--hero-half-height)_-_3.75rem_-_var(--hero-lift)))] md:mb-[max(calc(1rem_+_var(--hero-lift)),calc(var(--hero-half-height)_-_13.75rem_+_var(--hero-lift)))] lg:[--hero-lift:max(0px,calc(26rem_-_var(--hero-half-height)))] lg:mt-[max(0px,calc(var(--hero-half-height)_-_4.5rem_-_var(--hero-lift)))] lg:mb-[max(calc(1rem_+_var(--hero-lift)),calc(var(--hero-half-height)_-_21.25rem_+_var(--hero-lift)))]">
           <WordDrum>
-            <Button size="lg" nativeButton={false} render={<Link href="/library" />}>
+            {/* 36px, one step above lg: stock lg's height, padding and icon size. */}
+            <Button size="lg" nativeButton={false} render={<Link href="/library" />} className="h-9">
               Explore library
             </Button>
             <SearchPalette pieces={searchable} />

@@ -4,6 +4,7 @@ import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "cn"
 
 import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
+import { useStageTheme } from "@/components/ui/stage-theme"
 
 function TooltipProvider({
   delay = 0,
@@ -66,22 +67,27 @@ function TooltipContent({
   sideOffset,
   align = "center",
   alignOffset = 0,
+  collisionAvoidance,
+  collisionPadding,
   hint,
   children,
   ...props
 }: TooltipPrimitive.Popup.Props &
   Pick<
     TooltipPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset"
+    "align" | "alignOffset" | "side" | "sideOffset" | "collisionAvoidance" | "collisionPadding"
   > & { hint?: string }) {
   const reducedScope = useReducedMotionAttribute()
+  const stage = useStageTheme()
   return (
-    <TooltipPrimitive.Portal>
+    <TooltipPrimitive.Portal className={stage}>
       <TooltipPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset ?? (hint ? 6 : 9)}
+        collisionAvoidance={collisionAvoidance}
+        collisionPadding={collisionPadding}
         className="isolate z-50"
       >
         <TooltipPrimitive.Popup

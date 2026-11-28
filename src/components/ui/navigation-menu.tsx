@@ -6,6 +6,7 @@ import { cn } from "cn"
 import { ChevronDownIcon } from "@/components/icons"
 import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
 import { useMergedRefs } from "@/components/ui/use-genie"
+import { useStageTheme } from "@/components/ui/stage-theme"
 
 function NavigationMenu({
   align = "start",
@@ -121,8 +122,9 @@ function NavigationMenuPositioner({
   alignOffset = 0,
   ...props
 }: NavigationMenuPrimitive.Positioner.Props) {
+  const stage = useStageTheme()
   return (
-    <NavigationMenuPrimitive.Portal>
+    <NavigationMenuPrimitive.Portal className={stage}>
       <NavigationMenuPrimitive.Positioner
         side={side}
         sideOffset={sideOffset}

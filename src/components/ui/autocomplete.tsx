@@ -7,6 +7,7 @@ import { cn } from "cn"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { MenuGlide, useMenuGlide } from "@/components/ui/dropdown-menu"
 import { useGenie, useMergedRefs } from "@/components/ui/use-genie"
+import { useStageTheme } from "@/components/ui/stage-theme"
 
 // Base UI Autocomplete: a text field whose suggestions filter as it is typed
 // in. The text stays as typed; a suggestion only fills it in. The list sits on
@@ -38,8 +39,9 @@ function AutocompleteContent({
   Pick<AutocompletePrimitive.Positioner.Props, "sideOffset" | "align">) {
   // Opens out of its field and pours back in (use-genie.ts).
   const popup = useMergedRefs(useGenie<HTMLDivElement>(), ref)
+  const stage = useStageTheme()
   return (
-    <AutocompletePrimitive.Portal>
+    <AutocompletePrimitive.Portal className={stage}>
       <AutocompletePrimitive.Positioner sideOffset={sideOffset} align={align} className="isolate z-50">
         <AutocompletePrimitive.Popup
           ref={popup}

@@ -7,6 +7,7 @@ import { cn } from "cn"
 import { Button } from "@/components/ui/button"
 import { XIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon } from "@/components/icons"
 import { Spinner } from "@/components/ui/spinner"
+import { useStageTheme, withStageTheme } from "@/components/ui/stage-theme"
 
 const toast = ToastPrimitive.createToastManager()
 
@@ -14,8 +15,9 @@ function ToastProvider({ ...props }: ToastPrimitive.Provider.Props) {
   return <ToastPrimitive.Provider {...props} />
 }
 
-function ToastPortal({ ...props }: ToastPrimitive.Portal.Props) {
-  return <ToastPrimitive.Portal data-slot="toast-portal" {...props} />
+function ToastPortal({ className, ...props }: ToastPrimitive.Portal.Props) {
+  const stage = useStageTheme()
+  return <ToastPrimitive.Portal data-slot="toast-portal" className={withStageTheme(stage, className)} {...props} />
 }
 
 function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {

@@ -7,6 +7,7 @@ import { ChevronRightIcon } from "@/components/icons"
 import { useGenie, useMergedRefs } from "@/components/ui/use-genie"
 import { useFluidHover } from "@/components/ui/use-fluid-hover"
 import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
+import { useStageTheme, withStageTheme } from "@/components/ui/stage-theme"
 
 // Menu B, shared by Dropdown Menu, Context Menu and Menubar.
 // Paper: the popover surface, a 1px paper edge, 12px corners, 6px padding.
@@ -77,8 +78,9 @@ function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
   return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />
 }
 
-function DropdownMenuPortal({ ...props }: MenuPrimitive.Portal.Props) {
-  return <MenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props} />
+function DropdownMenuPortal({ className, ...props }: MenuPrimitive.Portal.Props) {
+  const stage = useStageTheme()
+  return <MenuPrimitive.Portal data-slot="dropdown-menu-portal" className={withStageTheme(stage, className)} {...props} />
 }
 
 function DropdownMenuTrigger({ ...props }: MenuPrimitive.Trigger.Props) {
@@ -103,8 +105,9 @@ function DropdownMenuContent({
   const glide = useMenuGlide<HTMLDivElement>()
   const popup = useMergedRefs(glide, useGenie<HTMLDivElement>(), ref)
   const reducedScope = useReducedMotionAttribute()
+  const stage = useStageTheme()
   return (
-    <MenuPrimitive.Portal>
+    <MenuPrimitive.Portal className={stage}>
       <MenuPrimitive.Positioner
         className="isolate z-50 outline-none"
         align={align}
