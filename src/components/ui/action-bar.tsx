@@ -1,0 +1,61 @@
+"use client"
+
+import * as React from "react"
+import { cn } from "cn"
+
+import { XIcon } from "@/components/icons"
+import { Button } from "@/components/ui/button"
+import { Separator } from "@/components/ui/separator"
+
+// Action Bar: floats at the bottom of its container while rows are picked.
+// It shows the count, the actions for the picked rows and a close button that
+// clears the selection. Escape inside the bar clears it too. The container
+// must be positioned (relative). It fades in over 150ms with a 4px rise and
+// out over 100ms; reduced motion keeps only the fade.
+
+function ActionBar({
+  count,
+  onClear,
+  noun = "selected",
+  className,
+  children,
+  ...props
+}: Omit<React.ComponentProps<"div">, "children"> & {
+  count: number
+  onClear: () => void
+  noun?: string
+  children?: React.ReactNode
+}) {
+  const open = count > 0
+  return (
+    <div
+      role="toolbar"
+      aria-label="Actions for the selected rows"
+      aria-hidden={!open || undefined}
+      inert={!open}
+      data-slot="action-bar"
+      data-open={open || undefined}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") onClear()
+      }}
+      className={cn(
+        "absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-xl border border-popover-border bg-popover p-1.5 pl-3 text-sm text-popover-foreground shadow-paper",
+        "invisible opacity-0 transition-[opacity,translate,visibility] duration-overlay ease-even motion-safe:not-data-open:translate-y-1",
+        "data-open:visible data-open:opacity-100 data-open:duration-quick data-open:ease-drum",
+        className
+      )}
+      {...props}
+    >
+      <span aria-live="polite" className="pr-1.5 whitespace-nowrap tabular-nums">
+        {open ? `${count} ${noun}` : ""}
+      </span>
+      <Separator orientation="vertical" className="my-1 data-vertical:self-stretch" />
+      {children}
+      <Button variant="ghost" size="icon" aria-label="Clear selection" onClick={onClear}>
+        <XIcon />
+      </Button>
+    </div>
+  )
+}
+
+export { ActionBar }

@@ -15,26 +15,34 @@ const tickHeight = 2
 const fade = 64
 const hideAfter = 800
 
-type Metrics = { height: number; scrollHeight: number; scrollTop: number }
+type Axis = "x" | "y"
 
-type TickState = { overflow: boolean; count: number; index: number; atTop: boolean; atBottom: boolean }
+type Metrics = { size: number; scrollSize: number; scroll: number }
 
-const resting: TickState = { overflow: false, count: 0, index: 0, atTop: true, atBottom: true }
+type TickState = { overflow: boolean; count: number; index: number; atStart: boolean; atEnd: boolean }
+
+const resting: TickState = { overflow: false, count: 0, index: 0, atStart: true, atEnd: true }
 
 // 30 ticks on a 13px pitch; a shorter area gets as many as fit with 20px clear
-// top and bottom.
-function measure({ height, scrollHeight, scrollTop }: Metrics): TickState {
-  const range = scrollHeight - height
+// at both ends.
+function measure({ size, scrollSize, scroll }: Metrics): TickState {
+  const range = scrollSize - size
   if (range <= 1) return resting
-  const count = Math.max(0, Math.min(maxTicks, Math.floor((height - 2 * clear - tickHeight) / pitch) + 1))
-  const progress = Math.min(1, Math.max(0, scrollTop / range))
+  const count = Math.max(0, Math.min(maxTicks, Math.floor((size - 2 * clear - tickHeight) / pitch) + 1))
+  const progress = Math.min(1, Math.max(0, scroll / range))
   return {
     overflow: true,
     count,
     index: Math.round(progress * (count - 1)),
-    atTop: scrollTop <= 1,
-    atBottom: scrollTop >= range - 1,
+    atStart: scroll <= 1,
+    atEnd: scroll >= range - 1,
   }
+}
+
+function metricsOf(el: HTMLElement, axis: Axis): Metrics {
+  return axis === "y"
+    ? { size: el.clientHeight, scrollSize: el.scrollHeight, scroll: el.scrollTop }
+    : { size: el.clientWidth, scrollSize: el.scrollWidth, scroll: Math.abs(el.scrollLeft) }
 }
 
 function same(a: TickState, b: TickState) {
@@ -42,8 +50,8 @@ function same(a: TickState, b: TickState) {
     a.overflow === b.overflow &&
     a.count === b.count &&
     a.index === b.index &&
-    a.atTop === b.atTop &&
-    a.atBottom === b.atBottom
+    a.atStart === b.atStart &&
+    a.atEnd === b.atEnd
   )
 }
 
@@ -78,10 +86,11 @@ function useTickVisibility() {
 }
 
 // Graded peak: the current tick 14px, its neighbours 10px, the rest 7px.
-function tickClass(distance: number) {
-  if (distance === 0) return "w-3.5 bg-foreground"
-  if (distance === 1) return "w-2.5 bg-muted-foreground/60"
-  return "w-[7px] bg-muted-foreground/60"
+// Across a vertical area the ticks are wide; along a horizontal one, tall.
+function tickClass(distance: number, axis: Axis) {
+  const tone = distance === 0 ? "bg-foreground" : "bg-muted-foreground/60"
+  if (axis === "x") return cn("w-0.5", distance === 0 ? "h-3.5" : distance === 1 ? "h-2.5" : "h-[7px]", tone)
+  return cn("h-0.5", distance === 0 ? "w-3.5" : distance === 1 ? "w-2.5" : "w-[7px]", tone)
 }
 
 // Ripple: ticks arrive from where the user is, 20ms per step outward, and
@@ -93,14 +102,31 @@ function rippleDelay(distance: number, farthest: number, visible: boolean) {
   return `${(visible ? distance : farthest - distance) * rippleStep}ms`
 }
 
-// Right aligned, so the current tick grows to the left.
-function Ticks({ count, index, visible, className }: { count: number; index: number; visible: boolean; className?: string }) {
+// Vertical ticks are right aligned, so the current tick grows to the left;
+// horizontal ones sit on the bottom edge and grow upward.
+function Ticks({
+  count,
+  index,
+  visible,
+  axis = "y",
+  className,
+}: {
+  count: number
+  index: number
+  visible: boolean
+  axis?: Axis
+  className?: string
+}) {
   const farthest = Math.max(index, count - 1 - index)
   return (
     <div
       aria-hidden="true"
       data-slot="scroll-progress-ticks"
-      className={cn("pointer-events-none flex flex-col items-end gap-[11px]", className)}
+      className={cn(
+        "pointer-events-none flex gap-[11px]",
+        axis === "y" ? "flex-col items-end" : "flex-row items-end",
+        className
+      )}
     >
       {Array.from({ length: count }, (_, i) => {
         const distance = Math.abs(i - index)
@@ -109,9 +135,9 @@ function Ticks({ count, index, visible, className }: { count: number; index: num
             key={i}
             style={{ transitionDelay: rippleDelay(distance, farthest, visible) }}
             className={cn(
-              "h-0.5 rounded-full transition-opacity motion-reduce:transition-none",
+              "rounded-full transition-opacity motion-reduce:transition-none",
               visible ? "opacity-100 duration-150" : "opacity-0 duration-300",
-              tickClass(distance)
+              tickClass(distance, axis)
             )}
           />
         )
@@ -122,31 +148,33 @@ function Ticks({ count, index, visible, className }: { count: number; index: num
 
 // Where content carries on past an edge, that edge fades over 64px. The mask
 // only reads alpha, so any opaque token does for the solid part.
-function edgeFade({ overflow, atTop, atBottom }: TickState): CSSProperties | undefined {
+function edgeFade({ overflow, atStart, atEnd }: TickState): CSSProperties | undefined {
   if (!overflow) return undefined
-  const top = atTop ? "var(--foreground) 0" : `transparent 0, var(--foreground) ${fade}px`
-  const bottom = atBottom ? "var(--foreground) 100%" : `var(--foreground) calc(100% - ${fade}px), transparent 100%`
+  const top = atStart ? "var(--foreground) 0" : `transparent 0, var(--foreground) ${fade}px`
+  const bottom = atEnd ? "var(--foreground) 100%" : `var(--foreground) calc(100% - ${fade}px), transparent 100%`
   const image = `linear-gradient(to bottom, ${top}, ${bottom})`
   return { maskImage: image, WebkitMaskImage: image }
 }
 
-// Wraps any scrolling area. className and props go on the outer box, which
-// takes the size; the scroll container inside fills it.
-function ScrollProgress({ className, children, onPointerEnter, onPointerLeave, ...props }: ComponentProps<"div">) {
-  const viewport = useRef<HTMLDivElement>(null)
+// Ticks for any element that scrolls: pass the element, get its state and
+// whether the ticks show. Listens to its scroll, its size and its children's
+// size, and to the pointer entering and leaving it.
+function useScrollTicks(el: HTMLElement | null, axis: Axis = "y") {
   const [state, setState] = useState<TickState>(resting)
   const { visible, scrolled, enter, leave } = useTickVisibility()
 
-  const update = useCallback(() => {
-    const el = viewport.current
-    if (!el) return
-    const next = measure({ height: el.clientHeight, scrollHeight: el.scrollHeight, scrollTop: el.scrollTop })
-    setState((prev) => (same(prev, next) ? prev : next))
-  }, [])
-
   useEffect(() => {
-    const el = viewport.current
     if (!el) return
+    // data-overflowing on the element lets it make room for the ticks.
+    const update = () => {
+      const next = measure(metricsOf(el, axis))
+      el.toggleAttribute("data-overflowing", next.overflow)
+      setState((prev) => (same(prev, next) ? prev : next))
+    }
+    const onScroll = () => {
+      update()
+      scrolled()
+    }
     const resize = new ResizeObserver(update)
     const observe = () => {
       resize.disconnect()
@@ -157,33 +185,41 @@ function ScrollProgress({ className, children, onPointerEnter, onPointerLeave, .
     observe()
     const mutation = new MutationObserver(observe)
     mutation.observe(el, { childList: true })
+    el.addEventListener("scroll", onScroll, { passive: true })
+    el.addEventListener("pointerenter", enter)
+    el.addEventListener("pointerleave", leave)
     return () => {
       resize.disconnect()
       mutation.disconnect()
+      el.removeAttribute("data-overflowing")
+      el.removeEventListener("scroll", onScroll)
+      el.removeEventListener("pointerenter", enter)
+      el.removeEventListener("pointerleave", leave)
     }
-  }, [update])
+  }, [el, axis, scrolled, enter, leave])
+
+  return { state, visible }
+}
+
+// The ticks for an element that scrolls, placed by the caller: inside a
+// positioned box that holds the element. Nothing shows while it fits.
+function ScrollTicks({ target, axis = "y", className }: { target: HTMLElement | null; axis?: Axis; className?: string }) {
+  const { state, visible } = useScrollTicks(target, axis)
+  if (!state.overflow) return null
+  return <Ticks count={state.count} index={state.index} visible={visible} axis={axis} className={className} />
+}
+
+// Wraps any scrolling area. className and props go on the outer box, which
+// takes the size; the scroll container inside fills it.
+function ScrollProgress({ className, children, ...props }: ComponentProps<"div">) {
+  const [viewport, setViewport] = useState<HTMLDivElement | null>(null)
+  const { state, visible } = useScrollTicks(viewport)
 
   return (
-    <div
-      data-slot="scroll-progress"
-      className={cn("relative flex min-h-0 flex-col", className)}
-      onPointerEnter={(event) => {
-        enter()
-        onPointerEnter?.(event)
-      }}
-      onPointerLeave={(event) => {
-        leave()
-        onPointerLeave?.(event)
-      }}
-      {...props}
-    >
+    <div data-slot="scroll-progress" className={cn("relative flex min-h-0 flex-col", className)} {...props}>
       <div
-        ref={viewport}
+        ref={setViewport}
         data-slot="scroll-progress-viewport"
-        onScroll={() => {
-          update()
-          scrolled()
-        }}
         style={edgeFade(state)}
         className="min-h-0 flex-1 overflow-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
@@ -210,7 +246,7 @@ function PageScrollProgress() {
   useEffect(() => {
     const update = () => {
       const root = document.documentElement
-      const next = measure({ height: window.innerHeight, scrollHeight: root.scrollHeight, scrollTop: window.scrollY })
+      const next = measure({ size: window.innerHeight, scrollSize: root.scrollHeight, scroll: window.scrollY })
       setState((prev) => (same(prev, next) ? prev : next))
     }
     const onScroll = () => {
@@ -240,4 +276,4 @@ function PageScrollProgress() {
   )
 }
 
-export { ScrollProgress, PageScrollProgress, rippleDelay }
+export { ScrollProgress, ScrollTicks, PageScrollProgress, rippleDelay }

@@ -15,6 +15,7 @@ import {
   InputGroup,
   InputGroupAddon,
 } from "@/components/ui/input-group"
+import { ScrollTicks } from "@/components/ui/scroll-progress"
 import { SearchIcon, CheckIcon } from "@/components/icons"
 
 function Command({
@@ -89,19 +90,26 @@ function CommandInput({
   )
 }
 
+// The list scrolls with António's ticks (Scroll Progress) at its right edge,
+// and gives them 8px of room while it overflows.
 function CommandList({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.List>) {
+  const [list, setList] = React.useState<HTMLDivElement | null>(null)
   return (
-    <CommandPrimitive.List
-      data-slot="command-list"
-      className={cn(
-        "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none",
-        className
-      )}
-      {...props}
-    />
+    <div data-slot="command-list-box" className="relative flex min-h-0 flex-col">
+      <CommandPrimitive.List
+        ref={setList}
+        data-slot="command-list"
+        className={cn(
+          "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none data-overflowing:pr-2",
+          className
+        )}
+        {...props}
+      />
+      <ScrollTicks target={list} className="absolute top-1/2 right-1 -translate-y-1/2" />
+    </div>
   )
 }
 

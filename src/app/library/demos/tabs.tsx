@@ -3,7 +3,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 function TabsDemo() {
   return (
     <>
-    <Tabs defaultValue="overview">
+    {/* A set width, so the bar and panel stay put when the panel's text changes. */}
+    <Tabs defaultValue="overview" className="w-96 max-w-full">
       <TabsList>
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="pieces">Pieces</TabsTrigger>

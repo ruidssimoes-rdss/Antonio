@@ -33,7 +33,7 @@ function AccordionDemo() {
   return (
     <>
     <Row label="One open at a time">
-      <Accordion defaultValue={["foundations"]} className="max-w-lg">
+      <Accordion defaultValue={["foundations"]} className="w-lg max-w-full">
         {items.map((item) => (
           <AccordionItem key={item.value} value={item.value}>
             <AccordionTrigger>{item.trigger}</AccordionTrigger>
@@ -43,7 +43,7 @@ function AccordionDemo() {
       </Accordion>
     </Row>
     <Row label="Several open">
-      <Accordion multiple defaultValue={["foundations", "library"]} className="max-w-lg">
+      <Accordion multiple defaultValue={["foundations", "library"]} className="w-lg max-w-full">
         {items.map((item) => (
           <AccordionItem key={item.value} value={item.value}>
             <AccordionTrigger>{item.trigger}</AccordionTrigger>
@@ -53,7 +53,7 @@ function AccordionDemo() {
       </Accordion>
     </Row>
     <Row label="Disabled item">
-      <Accordion className="max-w-lg">
+      <Accordion className="w-lg max-w-full">
         {items.map((item) => (
           <AccordionItem
             key={item.value}

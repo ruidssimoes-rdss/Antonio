@@ -3,6 +3,8 @@ import type { ComponentType } from "react"
 import {
   AccordionOpenIcon,
   AlertDialogIcon,
+  AlignLeftIcon,
+  ArrowUpRightIcon,
   BarChartIcon,
   BellIcon,
   BoldIcon,
@@ -13,42 +15,64 @@ import {
   CheckboxCheckedIcon,
   CheckboxGroupIcon,
   CircleAlertIcon,
+  CircleCheckIcon,
+  CircleDotIcon,
+  CircleIcon,
+  ClockIcon,
   CodeSquareIcon,
   ComboboxIcon,
   CommandIcon,
   CommandPaletteIcon,
   ContextMenuIcon,
+  CopyIcon,
   CropRatioIcon,
   DatePickerIcon,
   DrawerIcon,
   DropdownIcon,
+  EyeIcon,
   FeedLayoutIcon,
+  FileIcon,
+  FileTextIcon,
+  FilterLinesIcon,
+  GitBranchIcon,
+  GridViewIcon,
   HighlighterIcon,
   HorizontalRuleIcon,
   InboxIcon,
+  InfoIcon,
   LabelPillIcon,
+  LayersIcon,
   LayoutCardsIcon,
+  LayoutDashboardIcon,
   LayoutHeaderIcon,
   LayoutListIcon,
   LayoutSplitIcon,
   LibraryIcon,
   LinkIcon,
+  ListViewIcon,
   LoaderCircleIcon,
   MenuSquareIcon,
   MessageIcon,
   MessagesIcon,
+  MinusIcon,
   ModalIcon,
+  MonitorIcon,
+  MoreHorizontalIcon,
   MouseScrollIcon,
   OtpIcon,
   OverlayLayoutIcon,
   PageDotsIcon,
+  PanelLeftIcon,
   PanelTopIcon,
   PaperclipIcon,
+  PencilIcon,
+  PlusIcon,
   PopoverIcon,
   QuotaBarIcon,
   RadioGroupIcon,
   RequiredFieldIcon,
   SearchFieldIcon,
+  SearchIcon,
   SegmentedControlIcon,
   SelectBoxIcon,
   SideSheetIcon,
@@ -57,25 +81,32 @@ import {
   SliderHorizontalIcon,
   TableIcon,
   TabsIcon,
+  TagIcon,
   TextInputIcon,
   TextareaIcon,
   ToggleListIcon,
   ToggleOnIcon,
   TooltipIcon,
   TopBannerIcon,
+  TrashIcon,
+  TriangleAlertIcon,
   TypeIcon,
+  UnderlineIcon,
   UserCircleIcon,
   VerticalTimelineIcon,
   type IconComponent,
 } from "@/components/icons"
 
 import { AccordionDemo } from "./demos/accordion"
+import { ActionBarDemo } from "./demos/action-bar"
 import { AlertDemo } from "./demos/alert"
 import { AlertDialogDemo } from "./demos/alert-dialog"
 import { AspectRatioDemo } from "./demos/aspect-ratio"
 import { AttachmentDemo } from "./demos/attachment"
+import { AutocompleteDemo } from "./demos/autocomplete"
 import { AvatarDemo } from "./demos/avatar"
 import { BadgeDemo } from "./demos/badge"
+import { BannerDemo } from "./demos/banner"
 import { BreadcrumbDemo } from "./demos/breadcrumb"
 import { BubbleDemo } from "./demos/bubble"
 import { ButtonDemo } from "./demos/button"
@@ -89,50 +120,82 @@ import { CodeBlockDemo } from "./demos/code-block"
 import { CollapsibleDemo } from "./demos/collapsible"
 import { ComboboxDemo } from "./demos/combobox"
 import { CommandDemo } from "./demos/command"
+import { ConfirmPopoverDemo } from "./demos/confirm-popover"
 import { ContextMenuDemo } from "./demos/context-menu"
+import { CopyButtonDemo } from "./demos/copy-button"
+import { DataTableDemo } from "./demos/data-table"
+import { DatePickerDemo } from "./demos/date-picker"
+import { DescriptionListDemo } from "./demos/description-list"
 import { DialogDemo } from "./demos/dialog"
+import { DiffDemo } from "./demos/diff"
 import { DrawerDemo } from "./demos/drawer"
 import { EmptyDemo } from "./demos/empty"
+import { ErrorStateDemo } from "./demos/error-state"
 import { FieldDemo } from "./demos/field"
+import { FileUploadDemo } from "./demos/file-upload"
+import { FilterBarDemo } from "./demos/filter-bar"
+import { FormDemo } from "./demos/form"
 import { HoverCardDemo } from "./demos/hover-card"
+import { InlineEditDemo } from "./demos/inline-edit"
 import { InputDemo } from "./demos/input"
 import { InputGroupDemo } from "./demos/input-group"
 import { InputOtpDemo } from "./demos/input-otp"
 import { ItemDemo } from "./demos/item"
 import { KbdDemo } from "./demos/kbd"
 import { LabelDemo } from "./demos/label"
+import { LightboxDemo } from "./demos/lightbox"
+import { LinkDemo } from "./demos/link"
 import { MarkerDemo } from "./demos/marker"
 import { MenuDemo } from "./demos/menu"
 import { MenubarDemo } from "./demos/menubar"
 import { MessageDemo } from "./demos/message"
 import { MessageScrollerDemo } from "./demos/message-scroller"
+import { MeterDemo } from "./demos/meter"
 import { NativeSelectDemo } from "./demos/native-select"
 import { NavItemDemo } from "./demos/nav-item"
 import { NavigationMenuDemo } from "./demos/navigation-menu"
+import { NumberFieldDemo } from "./demos/number-field"
+import { PageHeaderDemo } from "./demos/page-header"
 import { PaginationDemo } from "./demos/pagination"
+import { PasswordInputDemo } from "./demos/password-input"
 import { PopoverDemo } from "./demos/popover"
 import { ProgressDemo } from "./demos/progress"
 import { QuestionnaireDemo } from "./demos/questionnaire"
 import { RadioGroupDemo } from "./demos/radio-group"
+import { RangeSliderDemo } from "./demos/range-slider"
+import { RatingDemo } from "./demos/rating"
 import { ResizableDemo } from "./demos/resizable"
 import { ScrollAreaDemo } from "./demos/scroll-area"
 import { ScrollProgressDemo } from "./demos/scroll-progress"
+import { SearchInputDemo } from "./demos/search-input"
+import { SegmentedControlDemo } from "./demos/segmented-control"
 import { SelectDemo } from "./demos/select"
 import { SeparatorDemo } from "./demos/separator"
+import { SeparatorWithLabelDemo } from "./demos/separator-with-label"
 import { SheetDemo } from "./demos/sheet"
 import { SidebarDemo } from "./demos/sidebar"
 import { SkeletonDemo } from "./demos/skeleton"
 import { SliderDemo } from "./demos/slider"
 import { SpinnerDemo } from "./demos/spinner"
+import { SplitViewDemo } from "./demos/split-view"
+import { StatCardDemo } from "./demos/stat-card"
+import { StatusDotDemo } from "./demos/status-dot"
+import { StepperDemo } from "./demos/stepper"
 import { SwitchDemo } from "./demos/switch"
 import { TableDemo } from "./demos/table"
 import { TabsDemo } from "./demos/tabs"
+import { TagsInputDemo } from "./demos/tags-input"
 import { TextareaDemo } from "./demos/textarea"
+import { TimePickerDemo } from "./demos/time-picker"
+import { TimelineDemo } from "./demos/timeline"
 import { ToastDemo } from "./demos/toast"
 import { ToggleDemo } from "./demos/toggle"
 import { ToggleGroupDemo } from "./demos/toggle-group"
+import { ToolbarDemo } from "./demos/toolbar"
 import { TooltipDemo } from "./demos/tooltip"
 import { TraceDemo } from "./demos/trace"
+import { TreeViewDemo } from "./demos/tree-view"
+import { TruncateDemo } from "./demos/truncate"
 
 // The filter's groups, in menu order.
 const groups = ["Actions", "Inputs", "Overlays", "Navigation", "Display", "Feedback", "Conversation", "Layout"] as const
@@ -163,7 +226,7 @@ type Piece = {
   use: string[]
 }
 
-// Alphabetical by name. Nav item stays last: it is not a shadcn piece.
+// Alphabetical by name.
 const pieces: Piece[] = [
   {
     slug: "accordion",
@@ -193,6 +256,31 @@ const pieces: Piece[] = [
       "Questions and answers, or long detail most people can skip.",
       "One open at a time by default. Add multiple when people compare sections.",
       "Use Tabs when the sections are views of the same thing, not a list to scan.",
+    ],
+  },
+  {
+    slug: "action-bar",
+    name: "Action Bar",
+    group: "Actions",
+    icon: CheckboxGroupIcon,
+    description: "A bar that floats at the bottom of a list while rows are picked, with the count and their actions.",
+    Demo: ActionBarDemo,
+    code: `import { ActionBar } from "@/components/ui/action-bar"
+import { Button } from "@/components/ui/button"
+
+// The container is relative; the bar shows while count is above 0.
+<div className="relative h-80">
+  {/* rows with checkboxes */}
+  <ActionBar count={picked.length} onClear={() => setPicked([])}>
+    <Button variant="secondary">Move to review</Button>
+    <Button variant="ghost">Export</Button>
+    <DropdownMenu>{/* More actions, Delete last */}</DropdownMenu>
+  </ActionBar>
+</div>`,
+    use: [
+      "Bulk actions on picked rows in a list or table, out of the way until something is picked.",
+      "Close and Escape clear the selection. Send focus back to the list when it closes.",
+      "Two or three actions at most; the rest go in its More menu.",
     ],
   },
   {
@@ -326,6 +414,47 @@ import {
     ],
   },
   {
+    slug: "autocomplete",
+    name: "Autocomplete",
+    group: "Inputs",
+    icon: ListViewIcon,
+    description: "A text field that suggests matches as it is typed in, and keeps whatever is typed.",
+    Demo: AutocompleteDemo,
+    code: `import { SearchIcon } from "@/components/icons"
+import {
+  Autocomplete,
+  AutocompleteContent,
+  AutocompleteEmpty,
+  AutocompleteHighlight,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+} from "@/components/ui/autocomplete"
+
+const [query, setQuery] = React.useState("")
+
+<Autocomplete items={pieces} value={query} onValueChange={setQuery}>
+  <AutocompleteInput aria-label="Piece" placeholder="Name a piece">
+    <SearchIcon />
+  </AutocompleteInput>
+  <AutocompleteContent>
+    <AutocompleteEmpty>No piece matches. The text stays as typed.</AutocompleteEmpty>
+    <AutocompleteList>
+      {(item: string) => (
+        <AutocompleteItem key={item} value={item}>
+          <AutocompleteHighlight text={item} query={query} />
+        </AutocompleteItem>
+      )}
+    </AutocompleteList>
+  </AutocompleteContent>
+</Autocomplete>`,
+    use: [
+      "Free text with help, like a city, a name or a search, where any answer is allowed.",
+      "The matched part of each suggestion shows in weight 500.",
+      "When the answer must be one of the options, use Combobox or Select.",
+    ],
+  },
+  {
     slug: "avatar",
     name: "Avatar",
     group: "Display",
@@ -372,6 +501,30 @@ import {
       "One or two words of status in a row, card or title.",
       "Destructive only for states that need attention.",
       "Never as a button. Badges do not do anything when clicked.",
+    ],
+  },
+  {
+    slug: "banner",
+    name: "Banner",
+    group: "Feedback",
+    icon: InfoIcon,
+    description: "A full width notice across a page, with an optional action and a dismiss button.",
+    Demo: BannerDemo,
+    code: `import { Banner, BannerAction, BannerText } from "@/components/ui/banner"
+
+<Banner tone="info">
+  <BannerText><strong>Release 1.0</strong> is in review. The tag is due Fri 4 Dec.</BannerText>
+  <BannerAction>Open release</BannerAction>
+</Banner>
+
+<Banner tone="warning" onDismiss={() => setShown(false)}>
+  <BannerText>Storage is 92 percent full.</BannerText>
+  <BannerAction>Manage storage</BannerAction>
+</Banner>`,
+    use: [
+      "News about the whole page or app that holds for a while, like a review or a limit.",
+      "The tone colours the icon only. One banner at a time.",
+      "For a message about one part of the page use Alert; for feedback after an action use Toast.",
     ],
   },
   {
@@ -766,6 +919,38 @@ import {
     ],
   },
   {
+    slug: "confirm-popover",
+    name: "Confirm Popover",
+    group: "Actions",
+    icon: TrashIcon,
+    description: "A small ask next to a delete button, with Cancel and a destructive button. Focus starts on Cancel.",
+    Demo: ConfirmPopoverDemo,
+    code: `import { TrashIcon } from "@/components/icons"
+import { Button } from "@/components/ui/button"
+import {
+  ConfirmPopover,
+  ConfirmPopoverContent,
+  ConfirmPopoverTrigger,
+} from "@/components/ui/confirm-popover"
+
+<ConfirmPopover>
+  <ConfirmPopoverTrigger render={<Button variant="ghost" size="icon" aria-label="Delete neutral/border" />}>
+    <TrashIcon />
+  </ConfirmPopoverTrigger>
+  <ConfirmPopoverContent
+    align="end"
+    title="Delete neutral/border?"
+    description="Pieces that use it fall back to the default grey."
+    onConfirm={remove}
+  />
+</ConfirmPopover>`,
+    use: [
+      "Deleting one small thing from a row, where a whole dialog is too much.",
+      "Focus starts on Cancel, so a stray Enter never deletes.",
+      "For something large or that cannot be undone, use Alert Dialog.",
+    ],
+  },
+  {
     slug: "context-menu",
     name: "Context Menu",
     group: "Overlays",
@@ -815,6 +1000,149 @@ import { Kbd } from "@/components/ui/kbd"
     ],
   },
   {
+    slug: "copy-button",
+    name: "Copy Button",
+    group: "Actions",
+    icon: CopyIcon,
+    description: "A button that copies a value and shows a tick for a moment, and Snippet, a one line command with copy.",
+    Demo: CopyButtonDemo,
+    code: `import { CopyButton, Snippet } from "@/components/ui/copy-button"
+
+<CopyButton value="--control-edge" label="Copy token name" />
+<CopyButton value="/library/copy-button" label="Copy link" showLabel variant="outline" />
+
+<Snippet command="npx shadcn@latest add button" />`,
+    use: [
+      "Ids, tokens, links and commands people paste somewhere else.",
+      "Icon only needs a label for screen readers. The tick shows for 1.5 seconds.",
+      "Snippet for one command. Longer code goes in a Code Block.",
+    ],
+  },
+  {
+    slug: "data-table",
+    name: "Data Table",
+    group: "Display",
+    icon: GridViewIcon,
+    description: "A Table that sorts, filters, selects rows, hides columns and pages, on TanStack Table.",
+    Demo: DataTableDemo,
+    code: `import {
+  DataTable,
+  DataTableColumnHeader,
+  createDataTableColumns,
+  dataTableSelectColumn,
+} from "@/components/ui/data-table"
+
+type Piece = { id: string; name: string; tokens: number }
+
+const helper = createDataTableColumns<Piece>()
+
+const columns = helper.columns([
+  dataTableSelectColumn<Piece>(),
+  helper.accessor("name", {
+    header: ({ column }) => <DataTableColumnHeader column={column} title="Piece" />,
+    meta: { label: "Piece" },
+    filterFn: "includesString",
+  }),
+  helper.accessor("tokens", {
+    header: ({ column }) => <DataTableColumnHeader column={column} title="Tokens" align="end" />,
+    meta: { label: "Tokens" },
+    cell: ({ getValue }) => <div className="text-right tabular-nums">{getValue()}</div>,
+  }),
+])
+
+<DataTable
+  columns={columns}
+  data={pieces}
+  getRowId={(piece) => piece.id}
+  filterColumn="name"
+  filterPlaceholder="Filter pieces"
+  empty={<Empty>{/* No piece matches */}</Empty>}
+/>`,
+    use: [
+      "Records people sort, filter, pick and act on in bulk, more than one page long.",
+      "Keep columns, data and getRowId stable, outside the render or in state.",
+      "For a short fixed list with nothing to sort, use Table.",
+    ],
+  },
+  {
+    slug: "date-picker",
+    name: "Date Picker",
+    group: "Inputs",
+    icon: DatePickerIcon,
+    description: "A field that opens a calendar to pick one date or a range, with optional presets.",
+    Demo: DatePickerDemo,
+    code: `import { DatePicker, DateRangePicker } from "@/components/ui/date-picker"
+
+<DatePicker aria-label="Tag due" defaultValue={new Date(2026, 11, 4)} className="w-64" />
+
+<DateRangePicker
+  aria-label="Release week"
+  defaultValue={{ from: new Date(2026, 10, 30), to: new Date(2026, 11, 4) }}
+/>
+
+<DatePicker
+  aria-label="Review on"
+  // A function, so Today is read when the picker opens.
+  presets={() => [
+    { label: "Today", date: startOfToday() },
+    { label: "Tomorrow", date: addDays(startOfToday(), 1) },
+  ]}
+/>
+
+<DatePicker
+  aria-label="Handover"
+  disabledDays={[{ dayOfWeek: [0, 6] }, { before: new Date(2026, 11, 1) }]}
+/>
+
+<DatePicker label="Tag due" defaultValue={new Date(2026, 11, 4)} />
+<DatePicker aria-label="Tag due" invalid />
+<DatePicker aria-label="Tag due" disabled />`,
+    use: [
+      "Dates people pick rather than type, like a due date or a booking.",
+      "Add presets for the dates people pick most. Disable days that cannot be chosen.",
+      "For a whole month on the page, use Calendar. For a time, add Time Picker.",
+    ],
+  },
+  {
+    slug: "description-list",
+    name: "Description List",
+    group: "Display",
+    icon: AlignLeftIcon,
+    description: "Label and value pairs for one record, stacked or in two columns.",
+    Demo: DescriptionListDemo,
+    code: `import { Badge } from "@/components/ui/badge"
+import {
+  DescriptionCopy,
+  DescriptionDetails,
+  DescriptionItem,
+  DescriptionList,
+  DescriptionTerm,
+} from "@/components/ui/description-list"
+
+<DescriptionList layout="columns">
+  <DescriptionItem>
+    <DescriptionTerm>Owner</DescriptionTerm>
+    <DescriptionDetails>Tomás Amaro</DescriptionDetails>
+  </DescriptionItem>
+  <DescriptionItem>
+    <DescriptionTerm>Status</DescriptionTerm>
+    <DescriptionDetails><Badge variant="secondary">In review</Badge></DescriptionDetails>
+  </DescriptionItem>
+  <DescriptionItem>
+    <DescriptionTerm>Token</DescriptionTerm>
+    <DescriptionDetails>
+      <code>--control-edge</code>
+      <DescriptionCopy value="--control-edge" label="token" />
+    </DescriptionDetails>
+  </DescriptionItem>
+</DescriptionList>`,
+    use: [
+      "The facts about one thing: a record's owner, status, dates and ids.",
+      "Vertical for narrow spaces like a side panel, two columns where there is width.",
+      "Many records with the same fields belong in a Table.",
+    ],
+  },
+  {
     slug: "dialog",
     name: "Dialog",
     group: "Overlays",
@@ -848,6 +1176,29 @@ import { Kbd } from "@/components/ui/kbd"
       "A task of a few fields that should not leave the page.",
       "Confirming something that cannot be undone: use Alert Dialog.",
       "Not for long forms or reading. Those get their own page.",
+    ],
+  },
+  {
+    slug: "diff",
+    name: "Diff",
+    group: "Display",
+    icon: LayersIcon,
+    description: "What changed between two texts, inline or side by side, and a single value's change.",
+    Demo: DiffDemo,
+    code: `import { Diff, DiffValue } from "@/components/ui/diff"
+
+<Diff
+  before="Controls are 32px high with 8px corners."
+  after="Controls are 28px high with 6px corners."
+/>
+
+<Diff before={before} after={after} layout="split" />
+
+<DiffValue from="32px" to="28px" />`,
+    use: [
+      "Reviewing an edit: a changed description, a setting, a note.",
+      "Inline for short text, side by side when the before and after both need reading.",
+      "DiffValue for one field in a history or an audit list.",
     ],
   },
   {
@@ -922,6 +1273,42 @@ import {
     ],
   },
   {
+    slug: "error-state",
+    name: "Error State",
+    group: "Feedback",
+    icon: TriangleAlertIcon,
+    description: "Empty's sibling for when content fails to load or does not exist, in a panel or across a page.",
+    Demo: ErrorStateDemo,
+    code: `import { RefreshCwIcon, TriangleAlertIcon } from "@/components/icons"
+import { Button } from "@/components/ui/button"
+import {
+  ErrorState,
+  ErrorStateContent,
+  ErrorStateDescription,
+  ErrorStateHeader,
+  ErrorStateMedia,
+  ErrorStateTitle,
+} from "@/components/ui/error-state"
+
+<ErrorState className="border">
+  <ErrorStateHeader>
+    <ErrorStateMedia><TriangleAlertIcon /></ErrorStateMedia>
+    <ErrorStateTitle>Activity did not load</ErrorStateTitle>
+    <ErrorStateDescription>The server took too long to answer. Nothing was lost.</ErrorStateDescription>
+  </ErrorStateHeader>
+  <ErrorStateContent>
+    <Button variant="outline"><RefreshCwIcon data-icon="inline-start" />Try again</Button>
+  </ErrorStateContent>
+</ErrorState>
+
+<ErrorState size="page">{/* ErrorStateCode, title, description, actions */}</ErrorState>`,
+    use: [
+      "A part of the page or a whole page that could not load, or a link to something that is gone.",
+      "Say what happened, whether anything was lost, and give a way on: Try again or a way back.",
+      "Not found keeps the icon neutral. Use Empty when the content is fine but there is none.",
+    ],
+  },
+  {
     slug: "field",
     name: "Field",
     group: "Inputs",
@@ -945,6 +1332,104 @@ import { Input } from "@/components/ui/input"
       "Any value someone types: names, numbers, colours.",
       "A plain Input with no visible label only for search, with an aria-label.",
       "The error line says what is wrong and how to fix it.",
+    ],
+  },
+  {
+    slug: "file-upload",
+    name: "File Upload",
+    group: "Inputs",
+    icon: FileIcon,
+    description: "A drop zone and file list with size, progress and errors, or a compact button for one file.",
+    Demo: FileUploadDemo,
+    code: `import { FileDropZone, FileList, FileListItem, FileUploadButton } from "@/components/ui/file-upload"
+
+<FileDropZone onFiles={add} accept=".pdf,.png,.jpg" hint="PDF, PNG or JPG, up to 10 MB each" />
+
+<FileList aria-label="Attached files">
+  <FileListItem name="Brand guide.pdf" size={2516582} progress={100} onRemove={remove} />
+  <FileListItem name="Tomás Amaro headshot.jpg" size={845000} progress={64} onRemove={remove} />
+  <FileListItem name="Site map.png" size={14890000} error="Over the 10 MB limit." onRemove={remove} />
+</FileList>
+
+<FileUploadButton file={file} onFile={setFile} accept=".pdf" />`,
+    use: [
+      "Attaching documents or images. The drop zone is also a button that opens the file picker.",
+      "Show each file's progress and its own error; one bad file never blocks the others.",
+      "For one file in a form, use the compact button.",
+    ],
+  },
+  {
+    slug: "filter-bar",
+    name: "Filter Bar",
+    group: "Actions",
+    icon: FilterLinesIcon,
+    description: "The filters on a list as removable chips, with Add filter and Clear all.",
+    Demo: FilterBarDemo,
+    code: `import { FilterAdd, FilterBar, FilterChip, FilterClear, FilterOptions } from "@/components/ui/filter-bar"
+
+<FilterBar aria-label="Filters for pieces">
+  {filters.map((f) => (
+    <FilterChip key={f.field + f.value} field={f.field} value={f.value} onRemove={() => toggle(f)} />
+  ))}
+  <FilterAdd>
+    <FilterOptions
+      field="Status"
+      options={["Built", "In review", "Draft"]}
+      selected={selectedStatus}
+      onToggle={(value) => toggle({ field: "Status", value })}
+    />
+  </FilterAdd>
+  {filters.length > 0 && <FilterClear onClick={() => setFilters([])} />}
+</FilterBar>`,
+    use: [
+      "Narrowing a list or table by a few fields, with what is on always in view.",
+      "Removing a chip sends focus to Add filter. Clear all shows only when a filter is on.",
+      "For one text filter, a Search Input is enough.",
+    ],
+  },
+  {
+    slug: "form",
+    name: "Form",
+    group: "Inputs",
+    icon: FileTextIcon,
+    description: "A form in fieldsets with legends, help text, errors shown on submit, and its actions.",
+    Demo: FormDemo,
+    code: `import { Button } from "@/components/ui/button"
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
+import { Fieldset, FieldsetLegend, Form, FormActions } from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
+
+<Form
+  aria-label="Request access"
+  onSubmit={(event) => {
+    event.preventDefault()
+    setErrors(check(Object.fromEntries(new FormData(event.currentTarget))))
+  }}
+>
+  <Fieldset>
+    <FieldsetLegend>Contact</FieldsetLegend>
+    <FieldGroup>
+      <Field data-invalid={!!errors.name || undefined}>
+        <FieldLabel htmlFor="name">Full name</FieldLabel>
+        <Input id="name" name="name" placeholder="Tomás Amaro" aria-invalid={!!errors.name || undefined} />
+        <FieldError>{errors.name}</FieldError>
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="email">Work email</FieldLabel>
+        <Input id="email" name="email" type="email" />
+        <FieldDescription>Release notes go to this address.</FieldDescription>
+      </Field>
+    </FieldGroup>
+  </Fieldset>
+  <FormActions>
+    <Button type="reset" variant="outline">Cancel</Button>
+    <Button type="submit">Request access</Button>
+  </FormActions>
+</Form>`,
+    use: [
+      "Any set of fields sent together. Group related fields in a fieldset with a legend.",
+      "Check on submit, show each error under its field and move focus to the first one.",
+      "Put the main action last, with Cancel beside it.",
     ],
   },
   {
@@ -973,6 +1458,29 @@ import {
       "A preview of a person or a piece behind a link, for those who want it.",
       "It does not open on touch, so never put something essential inside.",
       "Use Tooltip for a short label. Use Popover when the content has buttons or fields.",
+    ],
+  },
+  {
+    slug: "inline-edit",
+    name: "Inline Edit",
+    group: "Inputs",
+    icon: PencilIcon,
+    description: "Text that turns into a field on click or Enter, saves with Enter and cancels with Escape.",
+    Demo: InlineEditDemo,
+    code: `import { InlineEdit } from "@/components/ui/inline-edit"
+
+<InlineEdit aria-label="Release name" size="title" defaultValue="Release 1.0" onSave={save} />
+<InlineEdit aria-label="Owner" defaultValue="Tomás Amaro" onSave={save} />
+
+// onSave can be async; return a message to keep the field open with an error.
+async function save(value: string) {
+  const result = await rename(value)
+  if (!result.ok) return "A name is needed."
+}`,
+    use: [
+      "Renaming in place, like a page title or a row's name, where a whole form is too much.",
+      "Leaving the field saves too. Escape puts the old text back.",
+      "For several fields at once, use a Form or a Dialog.",
     ],
   },
   {
@@ -1142,6 +1650,58 @@ import { Label } from "@/components/ui/label"
       "Naming a checkbox, input or textarea, so clicking the text focuses the control.",
       "Always point htmlFor at the control's id.",
       "Inside a full form field, use FieldLabel from Field. It also follows the field's disabled and invalid states.",
+    ],
+  },
+  {
+    slug: "lightbox",
+    name: "Lightbox",
+    group: "Display",
+    icon: MonitorIcon,
+    description: "An image or a document page at full size, with a caption and Previous and Next.",
+    Demo: LightboxDemo,
+    code: `import { Lightbox, LightboxTrigger, type LightboxItem } from "@/components/ui/lightbox"
+
+const items: LightboxItem[] = [
+  {
+    id: "dawn",
+    title: "Dawn over the ridge",
+    caption: "Cover for the Day theme.",
+    content: <img src="/dawn.jpg" alt="Hills at dawn" />,
+  },
+]
+
+<Lightbox items={items}>
+  <LightboxTrigger index={0} aria-label="Open Dawn over the ridge">
+    <img src="/dawn-thumb.jpg" alt="" />
+  </LightboxTrigger>
+</Lightbox>`,
+    use: [
+      "Looking closely at images or pages from a set: attachments, covers, scans.",
+      "The arrow keys step through the set and Escape closes it.",
+      "For a form or a choice over the page, use Dialog.",
+    ],
+  },
+  {
+    slug: "link",
+    name: "Link",
+    group: "Navigation",
+    icon: ArrowUpRightIcon,
+    description: "A styled anchor: inline in text, standalone with an arrow, or external with its own icon.",
+    Demo: LinkDemo,
+    code: `import { Link } from "@/components/ui/link"
+
+<p>Every piece follows the <Link href="/foundations">Foundations</Link>.</p>
+
+<Link variant="standalone" href="/releases">Read the release notes</Link>
+
+<Link href="https://ui.shadcn.com" external>shadcn/ui docs</Link>
+
+// With Next's Link
+<Link render={<NextLink href="/library" />}>Library</Link>`,
+    use: [
+      "Going somewhere: a page, a section or another site. For doing something, use Button.",
+      "External links open a new tab and say so to screen readers.",
+      "Visited links look the same as the rest.",
     ],
   },
   {
@@ -1375,6 +1935,23 @@ import {
     ],
   },
   {
+    slug: "meter",
+    name: "Meter",
+    group: "Feedback",
+    icon: QuotaBarIcon,
+    description: "How much of a known amount is used, like storage or a quota, with tones at high use.",
+    Demo: MeterDemo,
+    code: `import { Meter } from "@/components/ui/meter"
+
+<Meter label="Storage" value={6.4} max={10} valueText="6.4 of 10 GB" warning={7.5} danger={9} />
+<Meter label="Seats" value={78} valueText="78 of 100" warning={75} danger={90} />`,
+    use: [
+      "A level that is not a task in progress: storage, seats, a monthly quota.",
+      "Set warning and danger so the fill turns tone as it gets full. The text stays neutral.",
+      "For how far a task has got, use Progress.",
+    ],
+  },
+  {
     slug: "native-select",
     name: "Native Select",
     group: "Inputs",
@@ -1402,6 +1979,39 @@ import {
       "When the phone's own picker matters more than looks, like long lists in forms used on mobile.",
       "It works with plain form posts and needs no JavaScript.",
       "Use Select when options need icons, custom styling or richer content.",
+    ],
+  },
+  {
+    slug: "nav-item",
+    name: "Nav item",
+    group: "Navigation",
+    icon: LinkIcon,
+    description: "A link in a side list, with an optional icon, count and nested links. Not a shadcn piece.",
+    Demo: NavItemDemo,
+    code: `import { LibraryIcon, PaletteIcon } from "@/components/icons"
+
+import { NavItem, NavItemChildren, NavItemTrailing } from "@/components/ui/nav-item"
+
+<nav aria-label="Design kit" className="flex w-60 flex-col gap-0.5">
+  <NavItem href="/foundations">
+    <PaletteIcon />
+    Foundations
+    <NavItemTrailing>12</NavItemTrailing>
+  </NavItem>
+  <NavItem href="/library">
+    <LibraryIcon />
+    Library
+    <NavItemTrailing>68</NavItemTrailing>
+  </NavItem>
+  <NavItemChildren aria-label="Library">
+    <NavItem href="/library/inputs">Inputs</NavItem>
+    <NavItem href="/library/navigation" active>Navigation</NavItem>
+  </NavItemChildren>
+</nav>`,
+    use: [
+      "Moving between pages in a side list, like this Library. Inside a Sidebar, put it in SidebarMenuItem.",
+      "The current page gets active: aria-current and the selected fill.",
+      "Trailing counts and text stay short. Nest one level at most.",
     ],
   },
   {
@@ -1444,6 +2054,70 @@ import {
     ],
   },
   {
+    slug: "number-field",
+    name: "Number Field",
+    group: "Inputs",
+    icon: PlusIcon,
+    description: "A field for numbers with steppers, limits, steps and an optional currency or percent sign.",
+    Demo: NumberFieldDemo,
+    code: `import { NumberField } from "@/components/ui/number-field"
+
+<NumberField aria-label="Seats" defaultValue={5} min={1} max={20} />
+<NumberField aria-label="Page size" defaultValue={25} step={5} />
+
+<NumberField
+  aria-label="Budget in euros"
+  prefix="€"
+  locale="pt-PT"
+  format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
+  defaultValue={1250}
+/>
+
+<NumberField aria-label="Discount" suffix="%" defaultValue={15} min={0} max={100} />
+<NumberField aria-label="Seats" disabled />
+<NumberField aria-label="Seats" invalid />`,
+    use: [
+      "Counts, amounts and percentages. Arrow keys step; Shift steps by ten.",
+      "Set min and max so the steppers stop at the limits.",
+      "For a rough value on a scale, use Slider.",
+    ],
+  },
+  {
+    slug: "page-header",
+    name: "Page Header",
+    group: "Layout",
+    icon: LayoutHeaderIcon,
+    description: "The top of a page: an optional Breadcrumb, the title, a subtitle and the page's actions.",
+    Demo: PageHeaderDemo,
+    code: `import {
+  PageHeader,
+  PageHeaderActions,
+  PageHeaderContent,
+  PageHeaderDescription,
+  PageHeaderRow,
+  PageHeaderTitle,
+} from "@/components/ui/page-header"
+
+<PageHeader>
+  <Breadcrumb>{/* Projects / António / Release 1.0 */}</Breadcrumb>
+  <PageHeaderRow>
+    <PageHeaderContent>
+      <PageHeaderTitle>Release 1.0</PageHeaderTitle>
+      <PageHeaderDescription>Owned by Tomás Amaro. Tag due Fri 4 Dec.</PageHeaderDescription>
+    </PageHeaderContent>
+    <PageHeaderActions
+      secondary={[{ label: "Duplicate", icon: CopyIcon }, { label: "Export", icon: ArrowDownIcon }]}
+      primary={{ label: "Tag release" }}
+    />
+  </PageHeaderRow>
+</PageHeader>`,
+    use: [
+      "Once at the top of each page, with the one main action on the end.",
+      "It answers its own width: under 448px the secondary actions fold into a More menu.",
+      "Leave the Breadcrumb out on top level pages.",
+    ],
+  },
+  {
     slug: "pagination",
     name: "Pagination",
     group: "Navigation",
@@ -1474,6 +2148,27 @@ import {
       "Under a table or list when people need to jump to a known page or share a link to one.",
       "For feeds people just read through, load more as they scroll instead.",
       "Keep it with the list it controls.",
+    ],
+  },
+  {
+    slug: "password-input",
+    name: "Password Input",
+    group: "Inputs",
+    icon: EyeIcon,
+    description: "A password field with a Show and Hide button and an optional strength hint.",
+    Demo: PasswordInputDemo,
+    code: `import { FieldError } from "@/components/ui/field"
+import { PasswordInput } from "@/components/ui/password-input"
+
+<PasswordInput aria-label="Password" />
+<PasswordInput aria-label="New password" strength />
+
+<PasswordInput aria-label="Password" invalid />
+<FieldError>Use 8 or more characters.</FieldError>`,
+    use: [
+      "Signing in and choosing a password.",
+      "Add the strength hint only when a new password is being chosen.",
+      "Say the rules up front, under the field, rather than only after a failed try.",
     ],
   },
   {
@@ -1603,6 +2298,49 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     ],
   },
   {
+    slug: "range-slider",
+    name: "Range Slider",
+    group: "Inputs",
+    icon: SliderHorizontalIcon,
+    description: "A slider with two thumbs for a low and a high value, with an optional minimum gap.",
+    Demo: RangeSliderDemo,
+    code: `import { RangeSlider } from "@/components/ui/range-slider"
+
+<RangeSlider label="Price" defaultValue={[20, 80]} format={(v) => "€" + v} />
+
+<RangeSlider
+  label="Office hours"
+  min={6}
+  max={22}
+  minGap={2}
+  defaultValue={[9, 11]}
+  format={(v) => v + ":00"}
+/>`,
+    use: [
+      "Filtering by a span, like a price or a time window.",
+      "Set minGap when the two ends must stay apart.",
+      "For exact numbers, pair it with two Number Fields or use them instead.",
+    ],
+  },
+  {
+    slug: "rating",
+    name: "Rating",
+    group: "Inputs",
+    icon: CircleDotIcon,
+    description: "Five marks to give a score, or to show one read only, halves included.",
+    Demo: RatingDemo,
+    code: `import { Rating, RatingDisplay } from "@/components/ui/rating"
+
+<Rating aria-label="Rate Date Picker" value={score} onValueChange={setScore} />
+
+<RatingDisplay value={4.5} />`,
+    use: [
+      "A quick score from 1 to 5. Arrow keys move it, like any radio group.",
+      "Read only shows averages, with halves, next to the number of reviews.",
+      "For a precise score, use Number Field or Slider.",
+    ],
+  },
+  {
     slug: "resizable",
     name: "Resizable",
     group: "Layout",
@@ -1673,6 +2411,49 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     ],
   },
   {
+    slug: "search-input",
+    name: "Search Input",
+    group: "Inputs",
+    icon: SearchIcon,
+    description: "A search field with a clear button, a loading state and a shortcut key cap.",
+    Demo: SearchInputDemo,
+    code: `import { SearchInput } from "@/components/ui/search-input"
+
+<SearchInput aria-label="Search the Library" placeholder="Search the Library" shortcut="⌘K" />
+<SearchInput aria-label="Search tokens" defaultValue="control-hover" />
+<SearchInput aria-label="Search releases" value={query} onValueChange={setQuery} loading={loading} />`,
+    use: [
+      "Searching or filtering a page or list. Escape and the clear button empty it.",
+      "Show the spinner while results load, in place of the clear button.",
+      "To search the whole site from anywhere, use Command.",
+    ],
+  },
+  {
+    slug: "segmented-control",
+    name: "Segmented Control",
+    group: "Inputs",
+    icon: SegmentedControlIcon,
+    description: "A few options on one track where exactly one is on, like a view or a theme.",
+    Demo: SegmentedControlDemo,
+    code: `import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
+
+<SegmentedControl aria-label="Theme" defaultValue="day">
+  <SegmentedControlItem value="day">Day</SegmentedControlItem>
+  <SegmentedControlItem value="night">Night</SegmentedControlItem>
+  <SegmentedControlItem value="system">System</SegmentedControlItem>
+</SegmentedControl>
+
+<SegmentedControl aria-label="Period" defaultValue="month" fullWidth size="sm">
+  <SegmentedControlItem value="week">Week</SegmentedControlItem>
+  <SegmentedControlItem value="month">Month</SegmentedControlItem>
+</SegmentedControl>`,
+    use: [
+      "Two to five short options that switch a view or a setting at once.",
+      "One is always on. For on and off buttons where several can be on, use Toggle Group.",
+      "For more options, or ones with long names, use Select or Tabs.",
+    ],
+  },
+  {
     slug: "select",
     name: "Select",
     group: "Inputs",
@@ -1722,6 +2503,26 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
       "Splitting groups that sit close together, like links in a row or rows in a list.",
       "Upright lines need a parent with a height.",
       "If spacing alone makes the groups clear, leave the line out.",
+    ],
+  },
+  {
+    slug: "separator-with-label",
+    name: "Separator with label",
+    group: "Layout",
+    icon: MinusIcon,
+    description: "A Separator with short text on the line, centred or at the start.",
+    Demo: SeparatorWithLabelDemo,
+    code: `import { Separator } from "@/components/ui/separator"
+
+<Separator label="or" />
+<Separator label="Today" align="start" />
+
+// Vertical separators take no label.
+<Separator orientation="vertical" />`,
+    use: [
+      "Centred for a choice between two ways, like a code or a passkey.",
+      "Start aligned for a heading over a run of items, like a day in a feed.",
+      "Keep the label to a word or two.",
     ],
   },
   {
@@ -1784,6 +2585,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
+import { NavItem, NavItemTrailing } from "@/components/ui/nav-item"
 import {
   Sidebar,
   SidebarContent,
@@ -1794,7 +2596,6 @@ import {
   SidebarHeader,
   SidebarInset,
   SidebarMenu,
-  SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
   SidebarRail,
@@ -1838,10 +2639,17 @@ const groups = [
         <SidebarGroupContent>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton render={<a href="#" />} isActive>
+              <NavItem href="#" active>
                 <HomeIcon />
-                <span>Overview</span>
-              </SidebarMenuButton>
+                Overview
+              </NavItem>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <NavItem href="#">
+                <TagIcon />
+                Releases
+                <NavItemTrailing>1</NavItemTrailing>
+              </NavItem>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarGroupContent>
@@ -1858,10 +2666,10 @@ const groups = [
                 <SidebarMenu>
                   {group.items.map((item) => (
                     <SidebarMenuItem key={item.title}>
-                      <SidebarMenuButton render={<a href="#" />}>
+                      <NavItem href="#">
                         <item.icon />
-                        <span>{item.title}</span>
-                      </SidebarMenuButton>
+                        {item.title}
+                      </NavItem>
                     </SidebarMenuItem>
                   ))}
                 </SidebarMenu>
@@ -1959,6 +2767,110 @@ import { Spinner } from "@/components/ui/spinner"
     ],
   },
   {
+    slug: "split-view",
+    name: "Split View",
+    group: "Layout",
+    icon: PanelLeftIcon,
+    description: "A list pane and a detail pane side by side, resizable, with an empty detail when nothing is picked.",
+    Demo: SplitViewDemo,
+    code: `import { SplitView, SplitViewDetail, SplitViewItem, SplitViewList } from "@/components/ui/split-view"
+
+<div className="h-80">
+  <SplitView>
+    <SplitViewList label="Pieces">
+      {pieces.map((p) => (
+        <SplitViewItem key={p.id} selected={p.id === selected} onClick={() => setSelected(p.id)}>
+          {p.name}
+        </SplitViewItem>
+      ))}
+    </SplitViewList>
+    <SplitViewDetail>
+      {piece ? <PieceDetails piece={piece} /> : <Empty>{/* No piece picked */}</Empty>}
+    </SplitViewDetail>
+  </SplitView>
+</div>`,
+    use: [
+      "Browsing records one at a time, like a mail list or a token list with its details.",
+      "Give the parent a height. Both panes scroll on their own with ticks.",
+      "On a phone, show the list and the detail as two screens instead.",
+    ],
+  },
+  {
+    slug: "stat-card",
+    name: "Stat Card",
+    group: "Display",
+    icon: LayoutDashboardIcon,
+    description: "One number with its label, its change and an optional sparkline.",
+    Demo: StatCardDemo,
+    code: `import { StatCard } from "@/components/ui/stat-card"
+
+<StatCard
+  label="Pieces built"
+  value="104"
+  change={{ value: "35", direction: "up" }}
+  caption="since Monday"
+  sparkline={[41, 44, 52, 63, 68, 81, 104]}
+/>
+
+<StatCard
+  label="Open issues"
+  value="12"
+  change={{ value: "8", direction: "down", good: "down" }}
+/>`,
+    use: [
+      "A dashboard's headline numbers, three or four in a row.",
+      "Only the change takes a status colour. Set good to \"down\" when a fall is good news.",
+      "For a trend that needs reading, use Chart.",
+    ],
+  },
+  {
+    slug: "status-dot",
+    name: "Status Dot",
+    group: "Feedback",
+    icon: CircleIcon,
+    description: "A small dot in a status tone, alone or with a label. It never pulses.",
+    Demo: StatusDotDemo,
+    code: `import { StatusDot } from "@/components/ui/status-dot"
+
+<StatusDot tone="success">Built</StatusDot>
+<StatusDot tone="info">In review</StatusDot>
+<StatusDot tone="warning">Needs a Night check</StatusDot>
+<StatusDot tone="destructive">Build failed</StatusDot>
+<StatusDot>Draft</StatusDot>
+
+<StatusDot tone="success" aria-label="Online" />`,
+    use: [
+      "A status next to a name in a list, a table or a header.",
+      "Always with a label or an aria-label. Colour alone does not say the status.",
+      "For a status people act on, a Badge reads louder.",
+    ],
+  },
+  {
+    slug: "stepper",
+    name: "Stepper",
+    group: "Navigation",
+    icon: CircleCheckIcon,
+    description: "The steps of a flow, done, current, upcoming or in error, across or down.",
+    Demo: StepperDemo,
+    code: `import { Stepper, StepperItem } from "@/components/ui/stepper"
+
+<Stepper aria-label="Release steps">
+  <StepperItem status="done" title="Draft" description="Notes written" />
+  <StepperItem status="done" title="Review" description="Two approvals" />
+  <StepperItem status="current" title="Tag" description="Due Fri 4 Dec" />
+  <StepperItem status="upcoming" title="Publish" description="To the Library" />
+</Stepper>
+
+<Stepper orientation="vertical" aria-label="Setup steps">
+  <StepperItem status="error" title="Connect the icons" description="IconMCP did not answer." />
+</Stepper>`,
+    use: [
+      "A flow of three to six steps, like a setup or an import, so people see how far they are.",
+      "Horizontal over a form, vertical beside it or for longer step names.",
+      "For one question at a time, use Questionnaire.",
+    ],
+  },
+  {
     slug: "switch",
     name: "Switch",
     group: "Inputs",
@@ -1988,6 +2900,7 @@ import { Label } from "@/components/ui/label"
   Table,
   TableBody,
   TableCell,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
@@ -1997,19 +2910,30 @@ import { Label } from "@/components/ui/label"
   <TableHeader>
     <TableRow>
       <TableHead>Piece</TableHead>
-      <TableHead>Status</TableHead>
+      <TableHead className="text-right">Tokens</TableHead>
     </TableRow>
   </TableHeader>
   <TableBody>
     <TableRow>
       <TableCell>Button</TableCell>
-      <TableCell><Badge>Built</Badge></TableCell>
+      <TableCell className="text-right tabular-nums">14</TableCell>
+    </TableRow>
+    <TableRow data-state="selected">
+      <TableCell>Card</TableCell>
+      <TableCell className="text-right tabular-nums">7</TableCell>
     </TableRow>
   </TableBody>
+  <TableFooter>
+    <TableRow>
+      <TableCell>Total</TableCell>
+      <TableCell className="text-right tabular-nums">21</TableCell>
+    </TableRow>
+  </TableFooter>
 </Table>`,
     use: [
       "Lists that people scan, compare or sort.",
-      "Numbers align right. Secondary columns in body grey.",
+      "Numbers align right in tabular figures. Secondary columns in body grey.",
+      "A footer row holds totals. Mark a chosen row with data-state=\"selected\".",
     ],
   },
   {
@@ -2021,7 +2945,8 @@ import { Label } from "@/components/ui/label"
     Demo: TabsDemo,
     code: `import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
-<Tabs defaultValue="overview">
+// A set width, so nothing moves when the panel changes.
+<Tabs defaultValue="overview" className="w-96">
   <TabsList>
     <TabsTrigger value="overview">Overview</TabsTrigger>
     <TabsTrigger value="tokens">Tokens</TabsTrigger>
@@ -2035,14 +2960,38 @@ import { Label } from "@/components/ui/label"
     ],
   },
   {
+    slug: "tags-input",
+    name: "Tags Input",
+    group: "Inputs",
+    icon: TagIcon,
+    description: "A field that turns typed words into removable chips, with an optional limit and suggestions.",
+    Demo: TagsInputDemo,
+    code: `import { TagsInput } from "@/components/ui/tags-input"
+
+<TagsInput aria-label="Labels" placeholder="Add a label" defaultValue={["Release 1.0", "Night"]} />
+<TagsInput aria-label="Reviewers" max={3} />
+<TagsInput aria-label="Pieces" suggestions={["Button", "Card", "Dialog"]} />`,
+    use: [
+      "Free labels, keywords or email addresses. Enter adds, Backspace removes the last.",
+      "Add suggestions when there is a known list; free text is still allowed.",
+      "When only listed options are allowed, use Combobox with multiple.",
+    ],
+  },
+  {
     slug: "textarea",
     name: "Textarea",
     group: "Inputs",
     icon: TextareaIcon,
-    description: "A text field for several lines of text that grows with its content.",
+    description: "A text field for several lines of text, at a fixed height or growing with its content.",
     Demo: TextareaDemo,
     code: `import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Textarea } from "@/components/ui/textarea"
+
+// Fixed: holds its height, with a resize handle.
+<Textarea mode="fixed" aria-label="Release notes" />
+
+// Auto grow: grows to 160px, then scrolls with ticks. No handle.
+<Textarea mode="grow" aria-label="Release notes" />
 
 <Field>
   <FieldLabel htmlFor="notes">Release notes</FieldLabel>
@@ -2055,6 +3004,77 @@ import { Textarea } from "@/components/ui/textarea"
       "Notes, descriptions and messages that run past one line.",
       "Wrap it in Field for a label and help text.",
       "For a name, a value or anything short, use Input.",
+    ],
+  },
+  {
+    slug: "time-picker",
+    name: "Time Picker",
+    group: "Inputs",
+    icon: ClockIcon,
+    description: "A time field with hour and minute segments, 24 or 12 hour, stepped by arrow keys.",
+    Demo: TimePickerDemo,
+    code: `import { DateTimePicker, TimePicker } from "@/components/ui/time-picker"
+
+<TimePicker aria-label="Standup" defaultValue="14:30" />
+<TimePicker aria-label="Review call" hourCycle={12} defaultValue="09:00" />
+<TimePicker aria-label="Slot" step={15} defaultValue="10:15" />
+<TimePicker aria-label="Standup" disabled />
+
+<DateTimePicker
+  aria-label="Release tag"
+  defaultDate={new Date(2026, 11, 4)}
+  defaultTime="16:00"
+  step={15}
+/>`,
+    use: [
+      "A time of day. Type the digits, or step with the arrow keys; Left and Right move between parts.",
+      "Set step for slots, like every 15 minutes. A time off the step shows as invalid.",
+      "Use Date Time Picker when the date and time are one moment.",
+    ],
+  },
+  {
+    slug: "timeline",
+    name: "Timeline",
+    group: "Display",
+    icon: VerticalTimelineIcon,
+    description: "An activity feed grouped by day: who did what, status changes and when.",
+    Demo: TimelineDemo,
+    code: `import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import {
+  Timeline,
+  TimelineContent,
+  TimelineDot,
+  TimelineGroup,
+  TimelineItem,
+  TimelineMark,
+  TimelineTime,
+  TimelineTitle,
+} from "@/components/ui/timeline"
+
+<Timeline>
+  <TimelineGroup label="Today">
+    <TimelineItem>
+      <TimelineMark>
+        <Avatar size="sm"><AvatarFallback>TA</AvatarFallback></Avatar>
+      </TimelineMark>
+      <TimelineContent>
+        <TimelineTitle><strong>Tomás Amaro</strong> added Diff to the Library</TimelineTitle>
+        <TimelineTime dateTime="2026-11-27T16:40">16:40</TimelineTime>
+      </TimelineContent>
+    </TimelineItem>
+    <TimelineItem>
+      <TimelineMark><TimelineDot tone="success" /></TimelineMark>
+      <TimelineContent>
+        <TimelineTitle><strong>Card</strong> moved from In review to Built</TimelineTitle>
+        <TimelineTime dateTime="2026-11-27T15:05">15:05</TimelineTime>
+      </TimelineContent>
+    </TimelineItem>
+  </TimelineGroup>
+</Timeline>`,
+    use: [
+      "The history of a record or a project: edits, comments and status changes, newest first.",
+      "A person's change gets their Avatar; a status change gets a dot in the new status's tone.",
+      "For the steps of one running process, use Trace.",
     ],
   },
   {
@@ -2104,7 +3124,7 @@ import { Toggle } from "@/components/ui/toggle"
     name: "Toggle Group",
     group: "Actions",
     icon: SegmentedControlIcon,
-    description: "A row of toggles where people pick one option or several.",
+    description: "A row of on and off buttons where several can be on, like formatting or filters.",
     Demo: ToggleGroupDemo,
     code: `import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
@@ -2117,6 +3137,42 @@ import { Toggle } from "@/components/ui/toggle"
       "A few short options that change a view, like Day or Night, or sort order.",
       "Add multiple when more than one can be on.",
       "To switch between whole panels of content, use Tabs. In a form, use Radio Group.",
+    ],
+  },
+  {
+    slug: "toolbar",
+    name: "Toolbar",
+    group: "Actions",
+    icon: UnderlineIcon,
+    description: "A row of buttons, toggles and menus with one Tab stop and arrow keys between them.",
+    Demo: ToolbarDemo,
+    code: `import { BoldIcon, ItalicIcon, LinkIcon } from "@/components/icons"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { Toolbar, ToolbarButton, ToolbarSeparator } from "@/components/ui/toolbar"
+
+<Toolbar aria-label="Text formatting">
+  <DropdownMenu>
+    <DropdownMenuTrigger render={<ToolbarButton />}>Body</DropdownMenuTrigger>
+    <DropdownMenuContent>{/* Title, Heading, Body */}</DropdownMenuContent>
+  </DropdownMenu>
+  <ToolbarSeparator />
+  <ToggleGroup multiple aria-label="Style">
+    <ToolbarButton render={<ToggleGroupItem value="bold" aria-label="Bold" />}>
+      <BoldIcon />
+    </ToolbarButton>
+    <ToolbarButton render={<ToggleGroupItem value="italic" aria-label="Italic" />}>
+      <ItalicIcon />
+    </ToolbarButton>
+  </ToggleGroup>
+  <ToolbarSeparator />
+  <ToolbarButton size="icon" aria-label="Add link">
+    <LinkIcon />
+  </ToolbarButton>
+</Toolbar>`,
+    use: [
+      "Tools for an editor or a canvas, grouped by job with separators.",
+      "One Tab stop: Tab reaches the bar, the arrow keys move inside it.",
+      "For a few page actions, plain Buttons are simpler.",
     ],
   },
   {
@@ -2189,25 +3245,55 @@ import {
     ],
   },
   {
-    slug: "nav-item",
-    name: "Nav item",
-    group: "Navigation",
-    icon: LinkIcon,
-    description: "A link in a side list. Not a shadcn piece: the Sidebar covers this for apps.",
-    Demo: NavItemDemo,
-    code: `<a
-  href="/library"
-  aria-current="page"
-  className="flex h-7 items-center rounded-md bg-selected px-2.5 text-sm font-medium"
->
-  Library
-</a>
-<a href="/foundations" className="flex h-7 items-center rounded-md px-2.5 text-sm hover:bg-muted">
-  Foundations
-</a>`,
+    slug: "tree-view",
+    name: "Tree View",
+    group: "Display",
+    icon: GitBranchIcon,
+    description: "Nested folders and files that open and close, with keyboard moves between rows.",
+    Demo: TreeViewDemo,
+    code: `import { FileCodeIcon } from "@/components/icons"
+import { TreeView, type TreeNode } from "@/components/ui/tree-view"
+
+const files: TreeNode[] = [
+  {
+    id: "src",
+    name: "src",
+    children: [
+      { id: "page", name: "page.tsx", icon: FileCodeIcon },
+      { id: "layout", name: "layout.tsx", icon: FileCodeIcon },
+    ],
+  },
+  { id: "changelog", name: "CHANGELOG.md" },
+]
+
+<TreeView
+  aria-label="Project files"
+  items={files}
+  defaultExpanded={["src"]}
+  defaultSelected="page"
+/>`,
     use: [
-      "Moving between pages in a side list, like this Library.",
-      "The current page gets aria-current and the selected fill.",
+      "Hierarchies people browse and pick from: files, folders, nested categories.",
+      "Arrow keys move and open, Home and End jump, Enter picks.",
+      "For two levels of links in an app's navigation, use Sidebar with Nav item.",
+    ],
+  },
+  {
+    slug: "truncate",
+    name: "Truncate",
+    group: "Display",
+    icon: MoreHorizontalIcon,
+    description: "Long text cut to a few lines with Show more, or to one line with the rest in a Tooltip.",
+    Demo: TruncateDemo,
+    code: `import { Truncate, TruncateLine } from "@/components/ui/truncate"
+
+<Truncate lines={3}>{releaseNote}</Truncate>
+
+<TruncateLine>src/app/library/demos/description-list.tsx</TruncateLine>`,
+    use: [
+      "Notes and descriptions that would push the rest of a view down.",
+      "TruncateLine for names and paths in tight columns. Its Tooltip shows only when the text is cut.",
+      "Never cut text people must read in full to act, like an error.",
     ],
   },
 ]
