@@ -341,15 +341,6 @@ function CircleDotIcon(props: IconProps) {
   )
 }
 
-// iconmcp's circle, drawn small and filled: the dot for radio items.
-function CircleIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <circle cx="8" cy="8" r="3" fill="currentColor" stroke="none" />
-    </Icon>
-  )
-}
-
 function CircleUserIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -394,6 +385,16 @@ function CodeSquareIcon(props: IconProps) {
       <rect x="2.25" y="2.25" width="11.5" height="11.5" rx="2" />
       <path d="M6.5 5.75 L4.75 8 L6.5 10.25" />
       <path d="M9.5 5.75 L11.25 8 L9.5 10.25" />
+    </Icon>
+  )
+}
+
+function CollapseLeftPanelIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2.25" y="2.75" width="11.5" height="10.5" rx="2" />
+      <line x1="6" y1="2.75" x2="6" y2="13.25" />
+      <path d="M10.75 5.75 L8.5 8 L10.75 10.25" />
     </Icon>
   )
 }
@@ -460,6 +461,18 @@ function CropRatioIcon(props: IconProps) {
   )
 }
 
+function DateFieldIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M9.25 12.25 L3.75 12.25 C2.645 12.25 1.75 11.355 1.75 10.25 L1.75 5.75 C1.75 4.645 2.645 3.75 3.75 3.75 L12.5 3.75 C13.466 3.75 14.25 4.534 14.25 5.5 L14.25 7.25" />
+      <line x1="4.25" y1="8" x2="8.25" y2="8" />
+      <rect x="9.25" y="10" width="5" height="4" rx="0.8" />
+      <line x1="10.75" y1="9" x2="10.75" y2="10" />
+      <line x1="12.75" y1="9" x2="12.75" y2="10" />
+    </Icon>
+  )
+}
+
 function DatePickerIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -468,6 +481,38 @@ function DatePickerIcon(props: IconProps) {
       <circle cx="4.75" cy="8.25" r="0.825" fill="currentColor" stroke="none" />
       <circle cx="4.75" cy="11" r="0.825" fill="currentColor" stroke="none" />
       <rect x="8.5" y="8" width="2.75" height="2.75" rx="0.8" />
+    </Icon>
+  )
+}
+
+function DiffIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2.25" y="2.25" width="11.5" height="11.5" rx="2" />
+      <line x1="8" y1="4.5" x2="8" y2="8" />
+      <line x1="6.25" y1="6.25" x2="9.75" y2="6.25" />
+      <line x1="6.25" y1="11" x2="9.75" y2="11" />
+    </Icon>
+  )
+}
+
+function DividerOrnamentIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <line x1="1.75" y1="8" x2="5.081" y2="8" />
+      <path d="M8.566 5.316 L10.684 7.434 C10.997 7.747 10.997 8.253 10.684 8.566 L8.566 10.684 C8.253 10.997 7.747 10.997 7.434 10.684 L5.316 8.566 C5.003 8.253 5.003 7.747 5.316 7.434 L7.434 5.316 C7.747 5.003 8.253 5.003 8.566 5.316 Z" />
+      <circle cx="8" cy="8" r="0.825" fill="currentColor" stroke="none" />
+      <line x1="10.919" y1="8" x2="14.25" y2="8" />
+    </Icon>
+  )
+}
+
+function DownloadIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <line x1="8" y1="2.25" x2="8" y2="9.25" />
+      <path d="M4.75 6 L8 9.25 L11.25 6" />
+      <path d="M2.5 10.5 L2.5 12 C2.5 12.828 3.172 13.5 4 13.5 L12 13.5 C12.828 13.5 13.5 12.828 13.5 12 L13.5 10.5" />
     </Icon>
   )
 }
@@ -493,6 +538,27 @@ function DropdownIcon(props: IconProps) {
   )
 }
 
+function EaseOutIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.75 13.25 C4.25 6.5 7.75 2.75 13.25 2.75" />
+      <circle cx="2.75" cy="13.25" r="1.25" />
+      <circle cx="13.25" cy="2.75" r="1.25" />
+    </Icon>
+  )
+}
+
+function ErrorStateIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2.25" y="2.75" width="11.5" height="10.5" rx="2" />
+      <circle cx="5.75" cy="6.75" r="0.825" fill="currentColor" stroke="none" />
+      <circle cx="10.25" cy="6.75" r="0.825" fill="currentColor" stroke="none" />
+      <path d="M5.25 11 A3.5 3.5 0 0 1 10.75 11" />
+    </Icon>
+  )
+}
+
 function ExternalLinkIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -508,6 +574,16 @@ function EyeIcon(props: IconProps) {
     <Icon {...props}>
       <path d="M2 8 C3.4 5.2 5.6 3.75 8 3.75 C10.4 3.75 12.6 5.2 14 8 C12.6 10.8 10.4 12.25 8 12.25 C5.6 12.25 3.4 10.8 2 8 Z" />
       <circle cx="8" cy="8" r="2.25" />
+    </Icon>
+  )
+}
+
+function EyeOffIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M6.908 3.853 C7.266 3.784 7.63 3.75 8 3.75 C10.4 3.75 12.6 5.2 14 8 C13.676 8.648 13.309 9.224 12.906 9.727 M9.092 12.147 C8.734 12.216 8.37 12.25 8 12.25 C5.6 12.25 3.4 10.8 2 8 C2.324 7.352 2.691 6.776 3.094 6.273" />
+      <path d="M7.336 10.15 A2.25 2.25 0 0 1 5.85 8.664 M8.664 5.85 A2.25 2.25 0 0 1 10.15 7.336" />
+      <line x1="2.75" y1="2.75" x2="13.25" y2="13.25" />
     </Icon>
   )
 }
@@ -576,6 +652,17 @@ function FileTextIcon(props: IconProps) {
   )
 }
 
+function FileUpIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M6.5 14 L4.875 14 C3.978 14 3.25 13.272 3.25 12.375 L3.25 4 C3.25 2.895 4.145 2 5.25 2 L9 2 L12.75 5.75 L12.75 7" />
+      <path d="M9 2 L9 4.75 C9 5.302 9.448 5.75 10 5.75 L12.75 5.75" />
+      <line x1="11.75" y1="14" x2="11.75" y2="10.25" />
+      <path d="M10 12 L11.75 10.25 L13.5 12" />
+    </Icon>
+  )
+}
+
 function FileWarningIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -593,6 +680,66 @@ function FilterLinesIcon(props: IconProps) {
       <line x1="2.75" y1="3.75" x2="13.25" y2="3.75" />
       <line x1="2.75" y1="7.75" x2="13.25" y2="7.75" />
       <line x1="2.75" y1="11.75" x2="8.25" y2="11.75" />
+    </Icon>
+  )
+}
+
+function FloatingToolbarIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.371 11.187 C2.293 10.973 2.25 10.741 2.25 10.5 L2.25 4.75 C2.25 3.645 3.145 2.75 4.25 2.75 L11.75 2.75 C12.855 2.75 13.75 3.645 13.75 4.75 L13.75 10.5 C13.75 10.741 13.707 10.973 13.629 11.187" />
+      <rect x="4.25" y="10.25" width="7.5" height="4" rx="2" />
+      <circle cx="6" cy="12.125" r="0.825" fill="currentColor" stroke="none" />
+      <circle cx="8" cy="12.25" r="0.825" fill="currentColor" stroke="none" />
+      <circle cx="10" cy="12.375" r="0.825" fill="currentColor" stroke="none" />
+    </Icon>
+  )
+}
+
+function FolderIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4.25 3.25 L5.33 3.25 C5.914 3.25 6.469 3.505 6.849 3.948 L7.151 4.302 C7.531 4.745 8.086 5 8.67 5 L11.75 5 C12.855 5 13.75 5.895 13.75 7 L13.75 10.75 C13.75 11.855 12.855 12.75 11.75 12.75 L4.25 12.75 C3.145 12.75 2.25 11.855 2.25 10.75 L2.25 5.25 C2.25 4.145 3.145 3.25 4.25 3.25 Z" />
+    </Icon>
+  )
+}
+
+function FolderOpenIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M1.609 13.188 L2.129 5.121 C2.197 4.069 3.071 3.25 4.125 3.25 L5.33 3.25 C5.914 3.25 6.469 3.505 6.849 3.948 L7.151 4.302 C7.531 4.745 8.086 5 8.67 5 L11.25 5 C11.802 5 12.25 5.448 12.25 6 L12.25 7" />
+      <path d="M5.183 7 L12.785 7 C13.489 7 13.973 7.709 13.716 8.364 L12.249 12.114 C12.099 12.498 11.729 12.75 11.317 12.75 L3.715 12.75 C3.011 12.75 2.527 12.041 2.784 11.386 L4.251 7.636 C4.401 7.252 4.771 7 5.183 7 Z" />
+    </Icon>
+  )
+}
+
+function FormFieldsIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3.25" y="2" width="9.5" height="12" rx="1.6" />
+      <rect x="5.25" y="4.75" width="5.5" height="2.5" rx="0.8" />
+      <rect x="5.25" y="9.25" width="2.75" height="2.75" rx="0.8" />
+    </Icon>
+  )
+}
+
+function GaugeIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.8 11.75 A6 6 0 1 1 13.2 11.75" />
+      <line x1="8" y1="8.75" x2="10.5" y2="6.25" />
+      <circle cx="8" cy="8.75" r="0.825" fill="currentColor" stroke="none" />
+    </Icon>
+  )
+}
+
+function GenieLampIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3.5 9.75 C3.5 8 5.5 7.25 8 7.25 C9.75 7.25 10.75 7.75 11.5 8.5 L14.25 6.75 C13.5 8.75 12.5 10.25 11 11 C10 11.5 9 11.75 8 11.75 C5.5 11.75 3.5 11.25 3.5 9.75 Z" />
+      <path d="M5.75 7.5 A2.25 2 0 0 1 10.291 7.673" />
+      <circle cx="8" cy="4.75" r="0.825" fill="currentColor" stroke="none" />
+      <path d="M3.6 9 C1.75 8.5 2 11.25 4.25 11" />
     </Icon>
   )
 }
@@ -619,12 +766,32 @@ function GridViewIcon(props: IconProps) {
   )
 }
 
+function HeadingIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <line x1="4" y1="2.75" x2="4" y2="13.25" />
+      <line x1="12" y1="2.75" x2="12" y2="13.25" />
+      <line x1="4" y1="8" x2="12" y2="8" />
+    </Icon>
+  )
+}
+
 function HighlighterIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M10.707 2.457 L13.293 5.043 C13.683 5.433 13.683 6.067 13.293 6.457 L9.957 9.793 C9.567 10.183 8.933 10.183 8.543 9.793 L5.957 7.207 C5.567 6.817 5.567 6.183 5.957 5.793 L9.293 2.457 C9.683 2.067 10.317 2.067 10.707 2.457 Z" />
       <path d="M6.25 7.5 L4.758 9.844 C4.607 10.081 4.641 10.391 4.84 10.59 L5.16 10.91 C5.359 11.109 5.669 11.143 5.906 10.992 L8.25 9.5" />
       <line x1="2.25" y1="13.75" x2="7.75" y2="13.75" />
+    </Icon>
+  )
+}
+
+function HistoryIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.25 8 A5.75 5.75 0 1 0 8 2.25 C6.4 2.25 4.9 2.9 3.75 4 L2.25 5.5" />
+      <path d="M2.25 2.25 L2.25 5.5 L5.5 5.5" />
+      <path d="M8 5.25 L8 8 L10 9.25" />
     </Icon>
   )
 }
@@ -644,6 +811,17 @@ function HorizontalRuleIcon(props: IconProps) {
       <line x1="2.25" y1="3.25" x2="11.25" y2="3.25" />
       <rect x="1.75" y="7.375" width="12.5" height="1.25" rx="0.6" />
       <line x1="2.25" y1="12.75" x2="9" y2="12.75" />
+    </Icon>
+  )
+}
+
+function ImageZoomIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="6.75" cy="6.75" r="4.75" />
+      <path d="M4.25 8.75 L6 7 L8.25 9.25" />
+      <circle cx="8.25" cy="5" r="0.825" fill="currentColor" stroke="none" />
+      <line x1="10.125" y1="10.125" x2="14" y2="14" />
     </Icon>
   )
 }
@@ -673,6 +851,30 @@ function ItalicIcon(props: IconProps) {
       <line x1="7" y1="2.75" x2="12" y2="2.75" />
       <line x1="4" y1="13.25" x2="9" y2="13.25" />
       <line x1="9.5" y1="2.75" x2="6.5" y2="13.25" />
+    </Icon>
+  )
+}
+
+function KeyValueIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="3.75" cy="4.75" r="1.75" />
+      <line x1="5.5" y1="4.75" x2="7" y2="4.75" />
+      <rect x="8.5" y="3" width="5.5" height="3.5" rx="1" />
+      <circle cx="3.75" cy="11.25" r="1.75" />
+      <line x1="5.5" y1="11.25" x2="7" y2="11.25" />
+      <rect x="8.5" y="9.5" width="5.5" height="3.5" rx="1" />
+    </Icon>
+  )
+}
+
+function KpiCardIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2" y="3" width="12" height="10" rx="2" />
+      <line x1="4.25" y1="5.75" x2="7.75" y2="5.75" />
+      <line x1="4.25" y1="10" x2="8" y2="10" />
+      <path d="M11.589 8.793 L12.118 9.638 C12.284 9.904 12.092 10.25 11.778 10.25 L10.722 10.25 C10.408 10.25 10.216 9.904 10.382 9.638 L10.911 8.793 C11.067 8.542 11.433 8.542 11.589 8.793 Z" />
     </Icon>
   )
 }
@@ -772,6 +974,34 @@ function LinkIcon(props: IconProps) {
   )
 }
 
+function ListDetailIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2.25" y="2.75" width="11.5" height="10.5" rx="2" />
+      <line x1="6.25" y1="2.75" x2="6.25" y2="13.25" />
+      <line x1="3.75" y1="5.5" x2="4.5" y2="5.5" />
+      <line x1="3.75" y1="8" x2="4.5" y2="8" />
+      <line x1="3.75" y1="10.5" x2="4.5" y2="10.5" />
+      <line x1="8.75" y1="5.5" x2="12" y2="5.5" />
+      <line x1="8.75" y1="8.5" x2="12" y2="8.5" />
+    </Icon>
+  )
+}
+
+function ListSearchIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="2.75" cy="2.75" r="0.825" fill="currentColor" stroke="none" />
+      <circle cx="2.75" cy="6.25" r="0.825" fill="currentColor" stroke="none" />
+      <circle cx="2.75" cy="9.75" r="0.825" fill="currentColor" stroke="none" />
+      <line x1="6" y1="2.75" x2="13.25" y2="2.75" />
+      <line x1="6" y1="6.25" x2="13.25" y2="6.25" />
+      <line x1="6" y1="9.75" x2="7.25" y2="9.75" />
+      <path d="M9.25 11.25 A2 2 0 1 1 13.25 11.25 A2 2 0 1 1 9.25 11.25 Z M12.75 12.75 L14.25 14.25" />
+    </Icon>
+  )
+}
+
 function ListViewIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -786,6 +1016,38 @@ function LoaderCircleIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M14 8 A6 6 0 1 1 8 2" />
+    </Icon>
+  )
+}
+
+function LoaderIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <line x1="8" y1="4.75" x2="8" y2="2" />
+      <line x1="10.298" y1="5.702" x2="12.243" y2="3.757" />
+      <line x1="11.25" y1="8" x2="14" y2="8" />
+      <line x1="10.298" y1="10.298" x2="12.243" y2="12.243" />
+      <line x1="8" y1="11.25" x2="8" y2="14" />
+      <line x1="5.702" y1="10.298" x2="3.757" y2="12.243" />
+      <line x1="4.75" y1="8" x2="2" y2="8" />
+      <line x1="5.702" y1="5.702" x2="3.757" y2="3.757" />
+    </Icon>
+  )
+}
+
+function MagnetIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.5 2 H6 V8 A2 2 0 0 0 10 8 V2 H13.5 V8 A5.5 5.5 0 0 1 2.5 8 Z" />
+    </Icon>
+  )
+}
+
+function MegaphoneIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3.75 6 L6 6 L11.553 3.224 C12.218 2.891 13 3.375 13 4.118 L13 11.882 C13 12.625 12.218 13.109 11.553 12.776 L6 10 L3.75 10 C3.198 10 2.75 9.552 2.75 9 L2.75 7 C2.75 6.448 3.198 6 3.75 6 Z" />
+      <path d="M4.75 10 L5.381 12.947 C5.451 13.269 5.736 13.5 6.066 13.5 L6.8 13.5 C7.187 13.5 7.5 13.187 7.5 12.8 L7.5 10.75" />
     </Icon>
   )
 }
@@ -805,6 +1067,16 @@ function MessageIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M4.25 3 L11.75 3 C12.855 3 13.75 3.895 13.75 5 L13.75 9.25 C13.75 10.355 12.855 11.25 11.75 11.25 L7.25 11.25 L4.25 13.75 L4.25 11.25 L3.25 11.25 C2.698 11.25 2.25 10.802 2.25 10.25 L2.25 5 C2.25 3.895 3.145 3 4.25 3 Z" />
+    </Icon>
+  )
+}
+
+function MessageQuestionIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4.25 3 L11.75 3 C12.855 3 13.75 3.895 13.75 5 L13.75 9.25 C13.75 10.355 12.855 11.25 11.75 11.25 L7.25 11.25 L4.25 13.75 L4.25 11.25 L3.25 11.25 C2.698 11.25 2.25 10.802 2.25 10.25 L2.25 5 C2.25 3.895 3.145 3 4.25 3 Z" />
+      <path d="M6.75 6 A1.25 1.25 0 1 1 8.5 7.15 C8.15 7.35 8 7.6 8 7.75" />
+      <circle cx="8" cy="9.5" r="0.825" fill="currentColor" stroke="none" />
     </Icon>
   )
 }
@@ -863,6 +1135,20 @@ function MoreHorizontalIcon(props: IconProps) {
   )
 }
 
+function MotionPathIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4.104 10.604 L5.396 11.896 C5.592 12.092 5.592 12.408 5.396 12.604 L4.104 13.896 C3.908 14.092 3.592 14.092 3.396 13.896 L2.104 12.604 C1.908 12.408 1.908 12.092 2.104 11.896 L3.396 10.604 C3.592 10.408 3.908 10.408 4.104 10.604 Z" />
+      <circle cx="7.193" cy="11.701" r="0.825" fill="currentColor" stroke="none" />
+      <circle cx="7.88" cy="9.913" r="0.825" fill="currentColor" stroke="none" />
+      <circle cx="8" cy="8" r="0.825" fill="currentColor" stroke="none" />
+      <circle cx="8.12" cy="6.087" r="0.825" fill="currentColor" stroke="none" />
+      <circle cx="8.807" cy="4.299" r="0.825" fill="currentColor" stroke="none" />
+      <circle cx="12.25" cy="3.75" r="1.75" />
+    </Icon>
+  )
+}
+
 function MouseScrollIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -871,6 +1157,17 @@ function MouseScrollIcon(props: IconProps) {
       <line x1="3" y1="3" x2="3" y2="13" />
       <path d="M1.939 4.061 L3 3 L4.061 4.061" />
       <path d="M4.061 11.939 L3 13 L1.939 11.939" />
+    </Icon>
+  )
+}
+
+function NumberFieldIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="1.75" y="3.75" width="12.5" height="8.5" rx="2" />
+      <line x1="4.25" y1="8" x2="7.25" y2="8" />
+      <path d="M10.25 6.75 L11.25 5.75 L12.25 6.75" />
+      <path d="M10.25 9.25 L11.25 10.25 L12.25 9.25" />
     </Icon>
   )
 }
@@ -958,6 +1255,18 @@ function PaperclipIcon(props: IconProps) {
   )
 }
 
+function PasswordFieldIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="1.75" y="3.75" width="12.5" height="8.5" rx="2" />
+      <circle cx="4.5" cy="8" r="0.825" fill="currentColor" stroke="none" />
+      <circle cx="6.75" cy="8" r="0.825" fill="currentColor" stroke="none" />
+      <circle cx="9" cy="8" r="0.825" fill="currentColor" stroke="none" />
+      <line x1="11.5" y1="6.25" x2="11.5" y2="9.75" />
+    </Icon>
+  )
+}
+
 function PencilIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -986,6 +1295,17 @@ function PopoverIcon(props: IconProps) {
   )
 }
 
+function PushTransitionIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 3.25 L1.75 3.25 L1.75 12.75 L4 12.75" />
+      <rect x="6.5" y="3.25" width="7.75" height="9.5" rx="2" />
+      <line x1="11.75" y1="8" x2="8.75" y2="8" />
+      <path d="M10.25 6.5 L8.75 8 L10.25 9.5" />
+    </Icon>
+  )
+}
+
 function QuotaBarIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1005,6 +1325,18 @@ function RadioGroupIcon(props: IconProps) {
       <line x1="9" y1="4.5" x2="13.75" y2="4.5" />
       <circle cx="4.5" cy="11.5" r="2.25" />
       <line x1="9" y1="11.5" x2="13.75" y2="11.5" />
+    </Icon>
+  )
+}
+
+function RangeSliderIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <line x1="2" y1="8" x2="3.75" y2="8" />
+      <rect x="3.75" y="4.75" width="2.5" height="6.5" rx="1.2" />
+      <line x1="6.25" y1="8" x2="9.75" y2="8" />
+      <rect x="9.75" y="4.75" width="2.5" height="6.5" rx="1.2" />
+      <line x1="12.25" y1="8" x2="14" y2="8" />
     </Icon>
   )
 }
@@ -1051,12 +1383,35 @@ function RocketIcon(props: IconProps) {
   )
 }
 
+function RulerIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <g transform="rotate(-45 8 8)">
+        <rect x="2.25" y="5.25" width="11.5" height="5.5" rx="2" />
+        <line x1="5" y1="5.25" x2="5" y2="7.5" />
+        <line x1="8" y1="5.25" x2="8" y2="8.5" />
+        <line x1="11" y1="5.25" x2="11" y2="7.5" />
+      </g>
+    </Icon>
+  )
+}
+
 function SaveIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M4.25 2.25 L10.75 2.25 L13.75 5.25 L13.75 11.75 C13.75 12.855 12.855 13.75 11.75 13.75 L4.25 13.75 C3.145 13.75 2.25 12.855 2.25 11.75 L2.25 4.25 C2.25 3.145 3.145 2.25 4.25 2.25 Z" />
       <path d="M4.75 13.75 L4.75 10.3 C4.75 9.858 5.108 9.5 5.55 9.5 L10.45 9.5 C10.892 9.5 11.25 9.858 11.25 10.3 L11.25 13.75" />
       <path d="M5 2.25 L5 4.45 C5 4.892 5.358 5.25 5.8 5.25 L8.95 5.25 C9.392 5.25 9.75 4.892 9.75 4.45 L9.75 2.25" />
+    </Icon>
+  )
+}
+
+function SearchCircleIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="8" cy="8" r="6" />
+      <circle cx="7" cy="7" r="2.25" />
+      <line x1="8.625" y1="8.625" x2="10.75" y2="10.75" />
     </Icon>
   )
 }
@@ -1091,12 +1446,38 @@ function SegmentedControlIcon(props: IconProps) {
   )
 }
 
+function SelectAllIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.25 4.5 L2.25 3.25 C2.25 2.698 2.698 2.25 3.25 2.25 L4.5 2.25" />
+      <line x1="6.75" y1="2.25" x2="9.25" y2="2.25" />
+      <path d="M11.5 2.25 L12.75 2.25 C13.302 2.25 13.75 2.698 13.75 3.25 L13.75 4.5" />
+      <line x1="13.75" y1="6.75" x2="13.75" y2="9.25" />
+      <path d="M13.75 11.5 L13.75 12.75 C13.75 13.302 13.302 13.75 12.75 13.75 L11.5 13.75" />
+      <line x1="9.25" y1="13.75" x2="6.75" y2="13.75" />
+      <path d="M4.5 13.75 L3.25 13.75 C2.698 13.75 2.25 13.302 2.25 12.75 L2.25 11.5" />
+      <line x1="2.25" y1="9.25" x2="2.25" y2="6.75" />
+      <rect x="5.5" y="5.5" width="5" height="5" rx="1" />
+    </Icon>
+  )
+}
+
 function SelectBoxIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <rect x="1.75" y="3.75" width="12.5" height="8.5" rx="2" />
       <line x1="4.5" y1="8" x2="6.5" y2="8" />
       <path d="M8.75 7.25 L10.25 8.75 L11.75 7.25" />
+    </Icon>
+  )
+}
+
+function SelectedRowIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="1.75" y="4.25" width="12.5" height="7.5" rx="2" />
+      <path d="M4 8 L5.25 9.25 L7.25 6.75" />
+      <line x1="9.5" y1="8" x2="11.75" y2="8" />
     </Icon>
   )
 }
@@ -1159,6 +1540,44 @@ function SmartphoneIcon(props: IconProps) {
   )
 }
 
+function SolutionStepsIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2 13.75 L5.2 13.75 C5.642 13.75 6 13.392 6 12.95 L6 11.05 C6 10.608 6.358 10.25 6.8 10.25 L9.2 10.25 C9.642 10.25 10 9.892 10 9.45 L10 7.55 C10 7.108 10.358 6.75 10.8 6.75 L14 6.75" />
+      <path d="M9.5 3.25 L11 4.75 L14 1.75" />
+    </Icon>
+  )
+}
+
+function SortColumnIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="1.75" y="2.25" width="7.25" height="11.5" rx="2" />
+      <line x1="1.75" y1="5.75" x2="9" y2="5.75" />
+      <line x1="12.25" y1="2.75" x2="12.25" y2="13.25" />
+      <path d="M10.5 11.5 L12.25 13.25 L14 11.5" />
+    </Icon>
+  )
+}
+
+function SpringIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <line x1="4.5" y1="2" x2="11.5" y2="2" />
+      <line x1="4.5" y1="14" x2="11.5" y2="14" />
+      <path d="M8 2 L10.721 3.361 C11.197 3.599 11.151 4.292 10.648 4.465 L5.73 6.155 C5.182 6.344 5.193 7.123 5.746 7.296 L10.254 8.704 C10.807 8.877 10.818 9.656 10.27 9.845 L5.352 11.535 C4.849 11.708 4.803 12.401 5.279 12.639 L8 14" />
+    </Icon>
+  )
+}
+
+function StarIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M8.454 3.234 L9.646 5.819 C9.719 5.977 9.869 6.085 10.041 6.106 L12.868 6.441 C13.291 6.491 13.461 7.015 13.148 7.305 L11.059 9.237 C10.931 9.355 10.874 9.531 10.908 9.702 L11.462 12.493 C11.546 12.912 11.1 13.235 10.728 13.027 L8.244 11.637 C8.092 11.552 7.908 11.552 7.756 11.637 L5.272 13.027 C4.9 13.235 4.454 12.912 4.538 12.493 L5.092 9.702 C5.126 9.531 5.069 9.355 4.941 9.237 L2.852 7.305 C2.539 7.015 2.709 6.491 3.132 6.441 L5.959 6.106 C6.131 6.085 6.281 5.977 6.354 5.819 L7.546 3.234 C7.725 2.847 8.275 2.847 8.454 3.234 Z" />
+    </Icon>
+  )
+}
+
 function SunIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1171,6 +1590,16 @@ function SunIcon(props: IconProps) {
       <line x1="4.641" y1="11.359" x2="3.757" y2="12.243" />
       <line x1="3.25" y1="8" x2="2" y2="8" />
       <line x1="4.641" y1="4.641" x2="3.757" y2="3.757" />
+    </Icon>
+  )
+}
+
+function SwapSquareIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2.25" y="2.25" width="11.5" height="11.5" rx="2" />
+      <path d="M4.75 6.5 L11.25 6.5 L9.5 4.75" />
+      <path d="M11.25 9.5 L4.75 9.5 L6.5 11.25" />
     </Icon>
   )
 }
@@ -1214,6 +1643,17 @@ function TagIcon(props: IconProps) {
   )
 }
 
+function TagInputIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="1.75" y="3.75" width="12.5" height="8.5" rx="2" />
+      <rect x="3.25" y="6.25" width="5.5" height="3.5" rx="1.75" />
+      <line x1="10.25" y1="8" x2="12.75" y2="8" />
+      <line x1="11.5" y1="6.75" x2="11.5" y2="9.25" />
+    </Icon>
+  )
+}
+
 function TerminalIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1227,11 +1667,33 @@ function TerminalIcon(props: IconProps) {
 // iconmcp has one trash can; both names use it.
 const Trash2Icon = TrashIcon
 
+function TextCursorIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M5.25 2.25 H6 A2 2 0 0 1 8 4.25 A2 2 0 0 1 10 2.25 H10.75" />
+      <path d="M5.25 13.75 H6 A2 2 0 0 0 8 11.75 A2 2 0 0 0 10 13.75 H10.75" />
+      <line x1="8" y1="4.25" x2="8" y2="11.75" />
+    </Icon>
+  )
+}
+
 function TextInputIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <rect x="1.75" y="3.75" width="12.5" height="8.5" rx="2" />
       <line x1="5" y1="6.25" x2="5" y2="9.75" />
+    </Icon>
+  )
+}
+
+function TextTruncateIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <line x1="2.25" y1="5" x2="13.75" y2="5" />
+      <line x1="2.25" y1="10.5" x2="7.25" y2="10.5" />
+      <circle cx="9.5" cy="10.5" r="0.825" fill="currentColor" stroke="none" />
+      <circle cx="11.75" cy="10.5" r="0.825" fill="currentColor" stroke="none" />
+      <circle cx="14" cy="10.5" r="0.825" fill="currentColor" stroke="none" />
     </Icon>
   )
 }
@@ -1244,6 +1706,44 @@ function TextareaIcon(props: IconProps) {
       <line x1="4.75" y1="8.25" x2="9.25" y2="8.25" />
       <line x1="11.75" y1="8.75" x2="8.75" y2="11.75" />
       <line x1="11.75" y1="11" x2="11" y2="11.75" />
+    </Icon>
+  )
+}
+
+function ThemeToggleIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M8 5.25 A2.75 2.75 0 1 0 10.75 8 A2.125 2.125 0 0 1 8 5.25 Z" />
+      <line x1="13" y1="8" x2="14.25" y2="8" />
+      <line x1="11.536" y1="11.536" x2="12.419" y2="12.419" />
+      <line x1="8" y1="13" x2="8" y2="14.25" />
+      <line x1="4.464" y1="11.536" x2="3.581" y2="12.419" />
+      <line x1="3" y1="8" x2="1.75" y2="8" />
+      <line x1="4.464" y1="4.464" x2="3.581" y2="3.581" />
+      <line x1="8" y1="3" x2="8" y2="1.75" />
+    </Icon>
+  )
+}
+
+function TimeFieldIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M7.694 12.25 L3.75 12.25 C2.645 12.25 1.75 11.355 1.75 10.25 L1.75 5.75 C1.75 4.645 2.645 3.75 3.75 3.75 L12.5 3.75 C13.466 3.75 14.25 4.534 14.25 5.5 L14.25 7.25" />
+      <line x1="4.25" y1="8" x2="8.25" y2="8" />
+      <circle cx="11.75" cy="11.75" r="2.5" />
+      <path d="M11.75 10.875 L11.75 11.75 L12.458 12.281" />
+    </Icon>
+  )
+}
+
+function TimePickerIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M6.75 3.375 L8 2.125 L9.25 3.375" />
+      <rect x="1.75" y="5.75" width="12.5" height="4.5" rx="1.5" />
+      <line x1="4" y1="8" x2="6.5" y2="8" />
+      <line x1="9.5" y1="8" x2="12" y2="8" />
+      <path d="M6.75 12.625 L8 13.875 L9.25 12.625" />
     </Icon>
   )
 }
@@ -1278,6 +1778,16 @@ function TooltipIcon(props: IconProps) {
   )
 }
 
+function TooltipInfoIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4.25 3 L11.75 3 C12.855 3 13.75 3.895 13.75 5 L13.75 8.625 C13.75 9.661 12.911 10.5 11.875 10.5 L10 10.5 L8 13 L6 10.5 L4.125 10.5 C3.089 10.5 2.25 9.661 2.25 8.625 L2.25 5 C2.25 3.895 3.145 3 4.25 3 Z" />
+      <circle cx="8" cy="5.25" r="0.825" fill="currentColor" stroke="none" />
+      <line x1="8" y1="7" x2="8" y2="8.75" />
+    </Icon>
+  )
+}
+
 function TopBannerIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1290,6 +1800,15 @@ function TopBannerIcon(props: IconProps) {
   )
 }
 
+function TourHotspotIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="8" cy="8" r="2.5" />
+      <circle cx="8" cy="8" r="5.75" />
+    </Icon>
+  )
+}
+
 function TrashIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1298,6 +1817,19 @@ function TrashIcon(props: IconProps) {
       <path d="M6 4.25 L6 3.25 C6 2.698 6.448 2.25 7 2.25 L9 2.25 C9.552 2.25 10 2.698 10 3.25 L10 4.25" />
       <line x1="6.75" y1="7" x2="6.75" y2="11" />
       <line x1="9.25" y1="7" x2="9.25" y2="11" />
+    </Icon>
+  )
+}
+
+function TreeViewIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2.25" y="2.25" width="3.5" height="3.5" rx="1" />
+      <line x1="7.75" y1="4" x2="13.75" y2="4" />
+      <path d="M4 5.75 V11.75 H6.5" />
+      <line x1="4" y1="8" x2="6.5" y2="8" />
+      <line x1="8.75" y1="8" x2="13.75" y2="8" />
+      <line x1="8.75" y1="11.75" x2="13.75" y2="11.75" />
     </Icon>
   )
 }
@@ -1327,6 +1859,16 @@ function UnderlineIcon(props: IconProps) {
     <Icon {...props}>
       <path d="M4.25 2.25 V7 A3.75 3.75 0 0 0 11.75 7 V2.25" />
       <line x1="3.25" y1="13.75" x2="12.75" y2="13.75" />
+    </Icon>
+  )
+}
+
+function UploadIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <line x1="8" y1="9.25" x2="8" y2="2.25" />
+      <path d="M4.75 5.5 L8 2.25 L11.25 5.5" />
+      <path d="M2.5 10.5 L2.5 12 C2.5 12.828 3.172 13.5 4 13.5 L12 13.5 C12.828 13.5 13.5 12.828 13.5 12 L13.5 10.5" />
     </Icon>
   )
 }
@@ -1400,39 +1942,58 @@ export {
   CircleCheckIcon,
   CircleDashedIcon,
   CircleDotIcon,
-  CircleIcon,
   CircleUserIcon,
   ClockIcon,
   CloseIcon,
   CodeIcon,
   CodeSquareIcon,
+  CollapseLeftPanelIcon,
   ComboboxIcon,
   CommandIcon,
   CommandPaletteIcon,
   ContextMenuIcon,
   CopyIcon,
   CropRatioIcon,
+  DateFieldIcon,
   DatePickerIcon,
+  DiffIcon,
+  DividerOrnamentIcon,
+  DownloadIcon,
   DrawerIcon,
   DropdownIcon,
+  EaseOutIcon,
+  ErrorStateIcon,
   ExternalLinkIcon,
   EyeIcon,
+  EyeOffIcon,
   FeedLayoutIcon,
   FileArchiveIcon,
   FileCodeIcon,
   FileIcon,
   FileSearchIcon,
   FileTextIcon,
+  FileUpIcon,
   FileWarningIcon,
   FilterLinesIcon,
+  FloatingToolbarIcon,
+  FolderIcon,
+  FolderOpenIcon,
+  FormFieldsIcon,
+  GaugeIcon,
+  GenieLampIcon,
   GitBranchIcon,
   GridViewIcon,
+  HeadingIcon,
   HighlighterIcon,
+  HistoryIcon,
   HomeIcon,
   HorizontalRuleIcon,
+  ImageZoomIcon,
   InboxIcon,
   InfoIcon,
   ItalicIcon,
+  KeyValueIcon,
+  KpiCardIcon,
   LabelPillIcon,
   LayersIcon,
   LayoutCardsIcon,
@@ -1442,17 +2003,25 @@ export {
   LayoutSplitIcon,
   LibraryIcon,
   LinkIcon,
+  ListDetailIcon,
+  ListSearchIcon,
   ListViewIcon,
   LoaderCircleIcon,
+  LoaderIcon,
+  MagnetIcon,
+  MegaphoneIcon,
   MenuSquareIcon,
   MessageIcon,
+  MessageQuestionIcon,
   MessagesIcon,
   MinusIcon,
   ModalIcon,
   MonitorIcon,
   MoonIcon,
   MoreHorizontalIcon,
+  MotionPathIcon,
   MouseScrollIcon,
+  NumberFieldIcon,
   OctagonXIcon,
   OtpIcon,
   OverlayLayoutIcon,
@@ -1461,43 +2030,65 @@ export {
   PanelLeftIcon,
   PanelTopIcon,
   PaperclipIcon,
+  PasswordFieldIcon,
   PencilIcon,
   PlusIcon,
   PopoverIcon,
+  PushTransitionIcon,
   QuotaBarIcon,
   RadioGroupIcon,
+  RangeSliderIcon,
   RefreshCcwIcon,
   RefreshCwIcon,
   RequiredFieldIcon,
   RocketIcon,
+  RulerIcon,
   SaveIcon,
+  SearchCircleIcon,
   SearchFieldIcon,
   SearchIcon,
   SegmentedControlIcon,
+  SelectAllIcon,
   SelectBoxIcon,
+  SelectedRowIcon,
   SideSheetIcon,
   SidebarLeftIcon,
   SkeletonLoaderIcon,
   SlashIcon,
   SliderHorizontalIcon,
   SmartphoneIcon,
+  SolutionStepsIcon,
+  SortColumnIcon,
+  SpringIcon,
+  StarIcon,
   SunIcon,
+  SwapSquareIcon,
   TableIcon,
   TabletIcon,
   TabsIcon,
   TagIcon,
+  TagInputIcon,
   TerminalIcon,
+  TextCursorIcon,
   TextInputIcon,
+  TextTruncateIcon,
   TextareaIcon,
+  ThemeToggleIcon,
+  TimeFieldIcon,
+  TimePickerIcon,
   ToggleListIcon,
   ToggleOnIcon,
   TooltipIcon,
+  TooltipInfoIcon,
   TopBannerIcon,
+  TourHotspotIcon,
   Trash2Icon,
   TrashIcon,
+  TreeViewIcon,
   TriangleAlertIcon,
   TypeIcon,
   UnderlineIcon,
+  UploadIcon,
   UserCircleIcon,
   UserIcon,
   VerticalTimelineIcon,

@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 
-import { LayersIcon, LibraryIcon, SliderHorizontalIcon } from "@/components/icons"
+import { LayersIcon, LibraryIcon, MotionPathIcon } from "@/components/icons"
 import { PieceSearch, type SearchPiece } from "@/components/piece-search"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -13,7 +13,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 const sections = [
   { href: "/library", name: "Library", hint: "Every piece, A to Z", Icon: LibraryIcon },
   { href: "/foundations", name: "Foundations", hint: "Colour, type, size and shape", Icon: LayersIcon },
-  { href: "/motion", name: "Motion", hint: "Curves, springs and timings", Icon: SliderHorizontalIcon },
+  { href: "/motion", name: "Motion", hint: "Curves, springs and timings", Icon: MotionPathIcon },
 ]
 
 // A piece page is /library/<slug>, /foundations/<slug> or /motion/<slug>,

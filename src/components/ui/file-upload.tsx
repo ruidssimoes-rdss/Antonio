@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cn } from "cn"
 
-import { ArrowUpIcon, FileIcon, PaperclipIcon, XIcon } from "@/components/icons"
+import { FileIcon, PaperclipIcon, UploadIcon, XIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 
@@ -69,7 +69,7 @@ function FileDropZone({
       )}
     >
       <span className="mb-2 flex size-8 items-center justify-center rounded-lg bg-secondary text-muted-foreground">
-        <ArrowUpIcon />
+        <UploadIcon />
       </span>
       <span className="text-sm font-medium">{dragging ? "Drop to upload" : title}</span>
       {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
