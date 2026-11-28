@@ -50,8 +50,12 @@ function diffWords(before: string, after: string): Part[] {
   return parts
 }
 
-const removed = "rounded-sm bg-destructive/15 text-foreground line-through decoration-destructive/70 dark:bg-destructive/20"
-const added = "rounded-sm bg-success/15 [del+&]:ml-1 text-foreground no-underline dark:bg-success/20"
+// Night lifts both one step: a stronger fill and text tinted toward its hue,
+// under the Night ceiling and above 4.5:1 on its fill. Day is unchanged.
+const removed =
+  "rounded-sm bg-destructive/15 text-foreground line-through decoration-destructive/70 dark:bg-destructive/30 dark:text-[color-mix(in_oklch,var(--destructive)_40%,var(--foreground))] dark:decoration-destructive"
+const added =
+  "rounded-sm bg-success/15 [del+&]:ml-1 text-foreground no-underline dark:bg-success/30 dark:text-[color-mix(in_oklch,var(--success)_40%,var(--foreground))]"
 
 function Parts({ parts, show }: { parts: Part[]; show: Part["kind"][] }) {
   return (

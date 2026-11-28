@@ -8,7 +8,8 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 // Toggle Group, single choice, on a filled track. One option is always on;
 // the selected fill glides to it (Toggle Group's moving highlight). Arrow
 // keys move between options, Space or Enter picks. Two sizes: default sits at
-// the 28px control height, sm at 24px.
+// the 28px control height, sm at 24px. Options share equal columns as wide as
+// the widest one, so no option is squeezed into its own padding.
 
 type SegmentedControlProps = {
   value?: string
@@ -54,7 +55,7 @@ function SegmentedControl({
           onValueChange?.(picked)
         }}
         className={cn(
-          "rounded-lg bg-muted p-0.5 data-disabled:opacity-50 dark:bg-input/40",
+          "grid auto-cols-fr grid-flow-col rounded-lg bg-muted p-0.5 data-disabled:opacity-50 dark:bg-input/40",
           size === "sm" ? "h-6" : "h-7",
           fullWidth && "w-full",
           className
@@ -75,7 +76,7 @@ function SegmentedControlItem({
     <ToggleGroupItem
       data-slot="segmented-control-item"
       className={cn(
-        "flex-1 rounded-md! border-0 px-2.5 text-muted-foreground transition-colors duration-quick hover:bg-transparent hover:text-foreground aria-pressed:text-foreground motion-reduce:transition-none",
+        "rounded-md! border-0 px-2.5 text-muted-foreground transition-colors duration-quick hover:bg-transparent hover:text-foreground aria-pressed:text-foreground motion-reduce:transition-none",
         size === "sm" ? "h-5 min-w-5 gap-1 px-2 text-xs [&_svg:not([class*='size-'])]:size-3.5" : "h-6 min-w-6",
         className
       )}

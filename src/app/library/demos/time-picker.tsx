@@ -18,13 +18,16 @@ function TimePickerDemo() {
       <Row label="Step of 15 minutes">
         <TimePicker aria-label="Slot" step={15} defaultValue="10:15" />
       </Row>
+      <Row label="Every 5 minutes">
+        <TimePicker aria-label="Tide check" step={5} defaultValue="07:35" />
+      </Row>
       <Row label="Empty">
         <TimePicker aria-label="Reminder" />
       </Row>
-      <Row label="Invalid, off the 15 minute step">
+      <Row label="Invalid, outside lesson hours">
         <div className="flex flex-col gap-2">
-          <TimePicker aria-label="Slot, invalid" step={15} defaultValue="10:07" />
-          <FieldError>Pick a time on the quarter hour.</FieldError>
+          <TimePicker aria-label="Lesson start, invalid" defaultValue="21:00" invalid />
+          <FieldError>Lessons run from 08:00 to 19:00.</FieldError>
         </div>
       </Row>
       <Row label="Disabled">

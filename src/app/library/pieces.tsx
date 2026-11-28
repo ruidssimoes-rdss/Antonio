@@ -663,6 +663,7 @@ import { Input } from "@/components/ui/input"
     slug: "calendar",
     name: "Calendar",
     group: "Inputs",
+    updated: "2026-11-28",
     icon: DatePickerIcon,
     description: "A month grid for picking one date or a range of dates.",
     Demo: CalendarDemo,
@@ -3107,6 +3108,7 @@ import { Textarea } from "@/components/ui/textarea"
 <TimePicker aria-label="Standup" defaultValue="14:30" />
 <TimePicker aria-label="Review call" hourCycle={12} defaultValue="09:00" />
 <TimePicker aria-label="Slot" step={15} defaultValue="10:15" />
+<TimePicker aria-label="Tide check" step={5} defaultValue="07:35" />
 <TimePicker aria-label="Standup" disabled />
 
 <DateTimePicker
@@ -3117,7 +3119,7 @@ import { Textarea } from "@/components/ui/textarea"
 />`,
     use: [
       "A time of day. Type the digits, or step with the arrow keys; Left and Right move between parts.",
-      "Set step for slots, like every 15 minutes. A time off the step shows as invalid.",
+      "Set step in minutes: 1, 5, 10, 15, 30 or 60, 15 by default. The arrow keys move by it, and a typed time rounds to the nearest step on leaving the field.",
       "Use Date Time Picker when the date and time are one moment.",
     ],
   },

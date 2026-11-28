@@ -161,7 +161,7 @@ function ToastIcon({ type }: { type: string | undefined }) {
   }
 
   if (type === "loading") {
-    icon = <Spinner aria-hidden="true" />
+    icon = <Spinner variant="bars" aria-hidden="true" />
   }
 
   if (!icon) {
