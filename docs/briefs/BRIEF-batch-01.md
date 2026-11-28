@@ -26,11 +26,14 @@ Four parts, each run by its own headless session, one after another, overnight. 
 9. **Dependencies.** Only `@tanstack/react-table` may be added (Part 3, Data Table). Nothing else.
 10. **Scope.** Touch only src/components/ui/, src/components/icons.tsx, src/app/library/ (demos and pieces.tsx), the files Part 1 names, CHANGELOG.md, your report and screenshots. Do not change globals.css unless a fix below says so; if a piece seems to need a new variable, use the nearest existing one and list it.
 
+## Status tokens (added after Part 1, applies to Parts 2, 3 and 4)
+Part 1 found António has no status tokens (only --destructive). The first part that needs a status colour (success, info, warning) does this once, before anything else: add `--success`, `--info` and `--warning` to src/app/globals.css for Day and Night, with their Tailwind colour mappings, derived the way toast.tsx derives them now (from --destructive's lightness and chroma, hues 150, 250 and 70, 60 percent chroma), under the Night ceiling. Then switch toast.tsx to the new tokens. Every later piece uses these tokens; no part invents its own status colours. This globals.css change is allowed despite rule 10. Note it in the report.
+
 ## Checks at the end of every part
 - `npm run build` and type-check clean. Delete .next first if a change seems to do nothing.
 - Every new or changed piece page returns 200 and renders in Day and Night with no console errors.
 - Keyboard pass on every new interactive piece: Tab in, operate, Tab out.
-- Screenshots at 1920 wide, Day and Night, of every new or changed piece page, using the method in screenshots/motion02/shoot.py, saved to screenshots/batch01/part<N>/. Then one contact sheet per part, `part<N>-sheet-day.png` and `part<N>-sheet-night.png`, all of that part's pieces in a grid with their names, so Rui reviews the part in two images.
+- Screenshots at 1920 wide, Day and Night, of every new or changed piece page, using the method in screenshots/motion02/shoot.py, saved to screenshots/batch01/part<N>/. Then one contact sheet per part, `part<N>-sheet-day.png` and `part<N>-sheet-night.png`, all of that part's pieces in a grid with their names, so Rui reviews the part in two images. Each tile in the sheet is cropped to the preview stage only (no site header, sidebar or code panel) so the piece is readable at review size; at most three tiles per row.
 - One dated line at the top of CHANGELOG.md for your part.
 - Report: docs/briefs/REPORT-batch01-part<N>.md with: what was built or fixed, per piece the source used (shadcn recipe, Base UI primitive or composed), **Calls I made** (every look or behaviour decision with no precedent, one line each, so Rui can overrule), skipped or uncertain items, icon swaps.
 
