@@ -16,10 +16,15 @@ import {
   InputGroupAddon,
 } from "@/components/ui/input-group"
 import { ScrollTicks } from "@/components/ui/scroll-progress"
+import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
+import { useMergedRefs } from "@/components/ui/use-genie"
 import { SearchIcon, CheckIcon } from "@/components/icons"
 
+// An item that goes to a page carries its address in data-href: Cmd+Enter
+// (Ctrl+Enter) opens it in a new tab instead of running it.
 function Command({
   className,
+  onKeyDown,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive>) {
   return (
@@ -29,6 +34,16 @@ function Command({
         "flex size-full flex-col overflow-hidden rounded-xl! bg-popover p-1 text-popover-foreground",
         className
       )}
+      onKeyDown={(event) => {
+        onKeyDown?.(event)
+        if (event.defaultPrevented || event.key !== "Enter" || !(event.metaKey || event.ctrlKey)) return
+        const href = event.currentTarget
+          .querySelector("[cmdk-item][aria-selected=true]")
+          ?.getAttribute("data-href")
+        if (!href) return
+        event.preventDefault()
+        window.open(href, "_blank", "noopener")
+      }}
       {...props}
     />
   )
@@ -91,23 +106,31 @@ function CommandInput({
 }
 
 // The list scrolls with António's ticks (Scroll Progress) at its right edge,
-// and gives them 8px of room while it overflows.
+// and gives them 8px of room while it overflows. One highlight (António's
+// fluid hover) glides to the selected row, by pointer and by arrow keys;
+// it stays on the row Enter would pick, so it does not fade.
 function CommandList({
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.List>) {
   const [list, setList] = React.useState<HTMLDivElement | null>(null)
+  const glide = useFluidHover<HTMLDivElement>({ follow: "[aria-selected=true]", fade: false })
+  const ref = useMergedRefs(setList, glide)
   return (
     <div data-slot="command-list-box" className="relative flex min-h-0 flex-col">
       <CommandPrimitive.List
-        ref={setList}
+        ref={ref}
         data-slot="command-list"
         className={cn(
-          "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none data-overflowing:pr-2",
+          "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none data-overflowing:pr-2 *:[[cmdk-list-sizer]]:relative",
           className
         )}
         {...props}
-      />
+      >
+        <div aria-hidden="true" data-fluid-mark="hover" className={cn(fluidMark, "bg-popover-accent")} />
+        {children}
+      </CommandPrimitive.List>
       <ScrollTicks target={list} className="absolute top-1/2 right-1 -translate-y-1/2" />
     </div>
   )
@@ -164,7 +187,7 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "group/command-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-muted data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-selected:*:[svg]:text-foreground",
+        "group/command-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-selected:*:[svg]:text-foreground",
         className
       )}
       {...props}

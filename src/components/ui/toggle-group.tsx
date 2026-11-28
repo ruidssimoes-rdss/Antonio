@@ -7,7 +7,8 @@ import { type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 import { toggleVariants } from "@/components/ui/toggle"
-import { useGlideHighlight } from "@/components/ui/use-glide-highlight"
+import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
+import { useMergedRefs } from "@/components/ui/use-genie"
 
 const ToggleGroupContext = React.createContext<
   VariantProps<typeof toggleVariants> & {
@@ -37,12 +38,22 @@ function ToggleGroup({
   }) {
   // Single choice: one highlight slides to the pressed item, 300ms on the
   // drum curve. Multiple choice keeps a fill on each pressed item.
-  // The highlight is the group's first child, so the items find their ends
-  // with first-of-type and last, not first.
-  const glide = useGlideHighlight<HTMLDivElement>({ attribute: "data-pressed", duration: "var(--duration-move)" })
+  // Hover is António's fluid hover along the group, under the pressed fill.
+  // The two marks are the group's first children, so the items find their
+  // ends with first-of-type and last, not first.
+  const glide = useFluidHover<HTMLDivElement>({
+    follow: "[data-pressed]",
+    duration: "var(--duration-move)",
+    mark: "selected",
+  })
+  const hover = useFluidHover<HTMLDivElement>({
+    rows: "[data-slot=toggle-group-item]",
+    axis: orientation === "vertical" ? "y" : "x",
+  })
+  const ref = useMergedRefs(hover, multiple ? undefined : glide)
   return (
     <ToggleGroupPrimitive
-      ref={multiple ? undefined : glide}
+      ref={ref}
       multiple={multiple}
       data-glide={multiple ? undefined : ""}
       data-slot="toggle-group"
@@ -57,10 +68,15 @@ function ToggleGroup({
       )}
       {...props}
     >
+      <span
+        aria-hidden="true"
+        data-fluid-mark="hover"
+        className={cn(fluidMark, "bg-muted in-data-[slot=segmented-control]:bg-accent")}
+      />
       {!multiple && (
         <span
           aria-hidden="true"
-          data-glide-highlight=""
+          data-fluid-mark="selected"
           className="pointer-events-none absolute top-0 left-0 rounded-lg bg-selected opacity-0 group-data-[size=sm]/toggle-group:rounded-[min(var(--radius-md),12px)]"
         />
       )}
@@ -89,7 +105,7 @@ function ToggleGroupItem({
       data-size={context.size || size}
       data-spacing={context.spacing}
       className={cn(
-        "shrink-0 group-data-glide/toggle-group:relative group-data-glide/toggle-group:aria-pressed:bg-transparent! group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5 group-data-horizontal/toggle-group:data-[spacing=0]:first-of-type:rounded-l-lg group-data-vertical/toggle-group:data-[spacing=0]:first-of-type:rounded-t-lg group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-lg group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first-of-type:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first-of-type:border-t",
+        "relative shrink-0 hover:not-aria-pressed:bg-transparent group-data-glide/toggle-group:aria-pressed:bg-transparent! group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5 group-data-horizontal/toggle-group:data-[spacing=0]:first-of-type:rounded-l-lg group-data-vertical/toggle-group:data-[spacing=0]:first-of-type:rounded-t-lg group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-lg group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first-of-type:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first-of-type:border-t",
         toggleVariants({
           variant: context.variant || variant,
           size: context.size || size,

@@ -5,12 +5,16 @@ import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
+import { useMergedRefs } from "@/components/ui/use-genie"
+
 // One indicator (Base UI's Tabs.Indicator) moves to the active tab: 300ms on
 // the drum curve. The default list shows it as the raised pill, the line list
 // as the line under (or beside) the tab. Text colour changes over 150ms and a
 // new panel rises 4px into place over 150ms. Nothing moves on load or resize:
 // the panel only rises after the user has changed tab, and the indicator jumps
 // while the list is resizing. Reduced motion: the indicator jumps, panels fade.
+// Hover is António's fluid hover across the strip, under the indicator.
 
 function Tabs({
   className,
@@ -78,7 +82,9 @@ function TabsList({
   children,
   ...props
 }: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
-  const ref = useResizing<HTMLDivElement>()
+  const resizing = useResizing<HTMLDivElement>()
+  const hover = useFluidHover<HTMLDivElement>({ rows: "[data-slot=tabs-trigger]", axis: "both" })
+  const ref = useMergedRefs(resizing, hover)
   return (
     <TabsPrimitive.List
       ref={ref}
@@ -87,6 +93,11 @@ function TabsList({
       className={cn("relative", tabsListVariants({ variant }), className)}
       {...props}
     >
+      <span
+        aria-hidden="true"
+        data-fluid-mark="hover"
+        className={cn(fluidMark, variant === "line" ? "bg-muted" : "bg-selected")}
+      />
       <TabsPrimitive.Indicator
         data-slot="tabs-indicator"
         className={cn(

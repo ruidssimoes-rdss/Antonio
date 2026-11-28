@@ -2001,26 +2001,28 @@ import {
     Demo: NavItemDemo,
     code: `import { LibraryIcon, PaletteIcon } from "@/components/icons"
 
-import { NavItem, NavItemChildren, NavItemTrailing } from "@/components/ui/nav-item"
+import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components/ui/nav-item"
 
-<nav aria-label="Design kit" className="flex w-60 flex-col gap-0.5">
-  <NavItem href="/foundations">
-    <PaletteIcon />
-    Foundations
-    <NavItemTrailing>12</NavItemTrailing>
-  </NavItem>
-  <NavItem href="/library">
-    <LibraryIcon />
-    Library
-    <NavItemTrailing>68</NavItemTrailing>
-  </NavItem>
-  <NavItemChildren aria-label="Library">
-    <NavItem href="/library/inputs">Inputs</NavItem>
-    <NavItem href="/library/navigation" active>Navigation</NavItem>
-  </NavItemChildren>
+<nav aria-label="Design kit" className="w-60">
+  <NavList>
+    <NavItem href="/foundations">
+      <PaletteIcon />
+      Foundations
+      <NavItemTrailing>12</NavItemTrailing>
+    </NavItem>
+    <NavItem href="/library">
+      <LibraryIcon />
+      Library
+      <NavItemTrailing>68</NavItemTrailing>
+    </NavItem>
+    <NavItemChildren aria-label="Library">
+      <NavItem href="/library/inputs">Inputs</NavItem>
+      <NavItem href="/library/navigation" active>Navigation</NavItem>
+    </NavItemChildren>
+  </NavList>
 </nav>`,
     use: [
-      "Moving between pages in a side list, like this Library. Inside a Sidebar, put it in SidebarMenuItem.",
+      "Moving between pages in a side list, like this Library. Rows go in a NavList, which gives them one gliding hover; inside a Sidebar, put each in SidebarMenuItem.",
       "The current page gets active: aria-current and the selected fill.",
       "Trailing counts and text stay short. Nest one level at most.",
     ],

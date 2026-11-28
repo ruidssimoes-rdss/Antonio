@@ -6,7 +6,7 @@ import * as React from "react"
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import { cn } from "cn"
 
-import { motionMs } from "@/components/ui/use-glide-highlight"
+import { motionMs } from "@/components/ui/use-fluid-hover"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 // Where the thumb rests, in px from the left of the track's inside.

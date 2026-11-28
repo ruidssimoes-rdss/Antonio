@@ -122,21 +122,46 @@ duration-overlay  duration-quick  duration-move  duration-theme
     slug: "moving-highlight",
     name: "Moving highlight",
     icon: SwapSquareIcon,
-    why: "One highlight per control travels to the chosen item.",
+    why: "One highlight per control travels to the chosen item, and one per list glides to the row under the pointer.",
     Art: MovingHighlightArt,
     Stage: MovingHighlightStage,
     code: `/* Tabs: Base UI's Tabs.Indicator, in tabs.tsx */
 transition-[translate,width,height] duration-move ease-drum motion-reduce:transition-none
 
-/* Toggle Group, pick one: use-glide-highlight.ts */
-useGlideHighlight({ attribute: "data-pressed", duration: "var(--duration-move)" })
+/* Toggle Group, pick one: use-fluid-hover.ts */
+useFluidHover({ follow: "[data-pressed]", duration: "var(--duration-move)", mark: "selected" })
 
-/* Menus: the same hook, a 100 fade on leaving the paper */
-useGlideHighlight({ attribute: "data-highlighted", duration: "var(--duration-quick)", fade: true })
+/* Fluid hover: every list, one highlight under the rows */
+useFluidHover({ rows: "[data-slot=nav-item]" })          // a nav list, axis y
+useFluidHover({ rows: "[data-slot=tabs-trigger]", axis: "both" })
 
-/* Glides only on a change the user makes. On mount and
-   on resize it is placed at once. Reduced motion: it jumps. */`,
-    usedBy: ["tabs", "toggle-group", "segmented-control", "menu", "context-menu", "menubar"],
+/* Menus: the same hook follows the highlighted row */
+useFluidHover({ follow: "[data-highlighted]", fade: true })
+
+/* Lights the row nearest the pointer, so gaps never go dark.
+   Fades in fresh on entering (150), out on leaving (100).
+   Travels 150 on the drum curve, by transform only.
+   Never crosses a divider or group label.
+   Touch: none. Reduced motion: no travel, a fade in place. */`,
+    usedBy: [
+      "tabs",
+      "toggle-group",
+      "segmented-control",
+      "nav-item",
+      "sidebar",
+      "menu",
+      "context-menu",
+      "menubar",
+      "select",
+      "combobox",
+      "autocomplete",
+      "tags-input",
+      "command",
+      "navigation-menu",
+      "tree-view",
+      { href: "/library", name: "The Library list" },
+      { href: "/", name: "The header" },
+    ],
   },
   {
     slug: "springs",

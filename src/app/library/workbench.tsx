@@ -29,7 +29,7 @@ import { Separator } from "@/components/ui/separator"
 import { Toggle } from "@/components/ui/toggle"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { motionMs } from "@/components/ui/use-glide-highlight"
+import { motionMs } from "@/components/ui/use-fluid-hover"
 
 type Width = "phone" | "tablet" | "full"
 

@@ -16,6 +16,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
 
 import type { Group } from "./pieces"
 
@@ -162,19 +163,24 @@ function TypeFilter({
 
 // Six columns (three below 1024, two below 640), filled A to Z down each
 // column: the row count for each width is worked out from the item count.
+// Hover is António's fluid hover over the whole grid: the highlight glides to
+// the row nearest the pointer, across columns too.
 function ListView({ items }: { items: OverviewItem[] }) {
   const rows = (columns: number) => Math.max(1, Math.ceil(items.length / columns))
   const style = { "--rows-2": rows(2), "--rows-3": rows(3), "--rows-6": rows(6) } as CSSProperties
+  const hover = useFluidHover<HTMLUListElement>({ rows: "a", axis: "both" })
   return (
     <ul
+      ref={hover}
       style={style}
-      className="grid grid-flow-col grid-cols-2 grid-rows-[repeat(var(--rows-2),30px)] gap-x-1.5 gap-y-2.5 in-data-[library-view=grid]:hidden sm:grid-cols-3 sm:grid-rows-[repeat(var(--rows-3),30px)] lg:grid-cols-6 lg:grid-rows-[repeat(var(--rows-6),30px)]"
+      className="relative grid grid-flow-col grid-cols-2 grid-rows-[repeat(var(--rows-2),30px)] gap-x-1.5 gap-y-2.5 in-data-[library-view=grid]:hidden sm:grid-cols-3 sm:grid-rows-[repeat(var(--rows-3),30px)] lg:grid-cols-6 lg:grid-rows-[repeat(var(--rows-6),30px)]"
     >
+      <li aria-hidden="true" role="none" data-fluid-mark="hover" className={cn(fluidMark, "bg-muted")} />
       {items.map(({ slug, name }) => (
         <li key={slug} className="min-w-0">
           <Link
             href={`/library/${slug}`}
-            className="group relative flex h-[30px] items-center rounded-md pr-7 pl-2.5 text-sm hover:bg-muted focus-visible:bg-muted"
+            className="group relative flex h-[30px] items-center rounded-md pr-7 pl-2.5 text-sm"
           >
             <span className="truncate">{name}</span>
             <ArrowUpRightIcon className="absolute right-2.5 size-3.5 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" />

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { motionMs } from "@/components/ui/use-glide-highlight"
+import { motionMs } from "@/components/ui/use-fluid-hover"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 // Genie (Rui's pick A): a popup pours out of its trigger on two springs and

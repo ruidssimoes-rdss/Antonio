@@ -21,7 +21,8 @@ const pages = [
 ]
 
 // The Search icon button and the command palette it opens. Cmd+K or Ctrl+K opens
-// it too, only while the landing is on screen.
+// it too, only while the landing is on screen. Cmd+Enter (Ctrl+Enter) opens
+// the picked result in a new tab.
 function SearchPalette({ pieces }: { pieces: { slug: string; name: string }[] }) {
   const [open, setOpen] = React.useState(false)
   const router = useRouter()
@@ -59,14 +60,14 @@ function SearchPalette({ pieces }: { pieces: { slug: string; name: string }[] })
             <CommandEmpty>Nothing matches that.</CommandEmpty>
             <CommandGroup heading="Pages">
               {pages.map(({ href, name }) => (
-                <CommandItem key={href} onSelect={() => go(href)}>
+                <CommandItem key={href} data-href={href} onSelect={() => go(href)}>
                   {name}
                 </CommandItem>
               ))}
             </CommandGroup>
             <CommandGroup heading="Pieces">
               {pieces.map(({ slug, name }) => (
-                <CommandItem key={slug} onSelect={() => go(`/library/${slug}`)}>
+                <CommandItem key={slug} data-href={`/library/${slug}`} onSelect={() => go(`/library/${slug}`)}>
                   {name}
                 </CommandItem>
               ))}
