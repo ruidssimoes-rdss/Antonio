@@ -61,7 +61,11 @@ function setTransition(el: HTMLElement, value: string) {
 // Screen readers get one plain sentence instead.
 // From lg the drum sits on the sentence's line; below lg, or when the line
 // does not fit, it drops into its own block under the sentence.
-function WordDrum() {
+// children (the landing's buttons) sit under the drum, level with its words,
+// as far below the drum's faded words as the sentence sits above them when
+// the drum has its own block: 4.3 lines below the active word. Their row is
+// 0 wide, so it never decides whether the drum fits on the sentence's line.
+function WordDrum({ children }: { children?: React.ReactNode }) {
   const items = React.useRef<(HTMLSpanElement | null)[]>([])
   const spoken = React.useRef<HTMLParagraphElement>(null)
   const box = React.useRef<HTMLSpanElement>(null)
@@ -136,42 +140,44 @@ function WordDrum() {
         {sentence}
       </span>
       {/* Below lg, or wrapped: one row of space under the sentence, then
-          room for the three faded words above the active one, and below. */}
-      <span
-        ref={box}
-        aria-hidden
-        className="relative inline-grid self-start select-none max-lg:mt-[calc(var(--lh)*4.3)] max-lg:mb-[calc(var(--lh)*3.3)] group-data-wrapped/drum:mt-[calc(var(--lh)*4.3)] group-data-wrapped/drum:mb-[calc(var(--lh)*3.3)]"
-      >
-        {/* Invisible copies hold the widest word's width and the baseline. */}
-        {words.map((word) => (
-          <span key={word} className="invisible col-start-1 row-start-1 whitespace-nowrap">
-            {word}
-          </span>
-        ))}
-        {/* The mask: three lines above and below the box, 16px either side
-            for the blur. The third word out, turned almost flat, left a faint
-            line above and below the drum; the mask fades to nothing before
-            it, so the drum ends in the page background. */}
-        <span className="pointer-events-none absolute inset-x-[-16px] top-[calc(var(--lh)*-3)] bottom-[calc(var(--lh)*-3)] [mask-image:linear-gradient(to_bottom,transparent_calc(var(--lh)*0.4),black_calc(var(--lh)*0.9),black_calc(100%_-_var(--lh)*0.9),transparent_calc(100%_-_var(--lh)*0.4))]">
-          {words.map((word, i) => (
-            <span
-              key={`${word}-drum`}
-              ref={(el) => {
-                items.current[i] = el
-              }}
-              data-active={i === 0 || undefined}
-              style={{ opacity: i === 0 ? 1 : 0 }}
-              className="pointer-events-auto absolute inset-x-4 top-[calc(var(--lh)*3)] whitespace-nowrap text-muted-foreground transition-[opacity,filter] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] data-active:text-foreground motion-reduce:transition-none"
-            >
-              {/* Full box width, turning about its middle: the same point the
-                  box's perspective used to look from. */}
-              <span className="block origin-center transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none">
-                {word}
-              </span>
+          room for the three faded words above the active one. Under it the
+          three faded words below, one row of space, then the buttons. */}
+      <div className="flex flex-col items-start max-lg:mt-[calc(var(--lh)*4.3)] group-data-wrapped/drum:mt-[calc(var(--lh)*4.3)]">
+        <span ref={box} aria-hidden className="relative inline-grid self-start select-none">
+          {/* Invisible copies hold the widest word's width and the baseline. */}
+          {words.map((word) => (
+            <span key={word} className="invisible col-start-1 row-start-1 whitespace-nowrap">
+              {word}
             </span>
           ))}
+          {/* The mask: three lines above and below the box, 16px either side
+              for the blur. The third word out, turned almost flat, left a faint
+              line above and below the drum; the mask fades to nothing before
+              it, so the drum ends in the page background. */}
+          <span className="pointer-events-none absolute inset-x-[-16px] top-[calc(var(--lh)*-3)] bottom-[calc(var(--lh)*-3)] [mask-image:linear-gradient(to_bottom,transparent_calc(var(--lh)*0.4),black_calc(var(--lh)*0.9),black_calc(100%_-_var(--lh)*0.9),transparent_calc(100%_-_var(--lh)*0.4))]">
+            {words.map((word, i) => (
+              <span
+                key={`${word}-drum`}
+                ref={(el) => {
+                  items.current[i] = el
+                }}
+                data-active={i === 0 || undefined}
+                style={{ opacity: i === 0 ? 1 : 0 }}
+                className="pointer-events-auto absolute inset-x-4 top-[calc(var(--lh)*3)] whitespace-nowrap text-muted-foreground transition-[opacity,filter] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] data-active:text-foreground motion-reduce:transition-none"
+              >
+                {/* Full box width, turning about its middle: the same point the
+                    box's perspective used to look from. */}
+                <span className="block origin-center transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none">
+                  {word}
+                </span>
+              </span>
+            ))}
+          </span>
         </span>
-      </span>
+        {children && (
+          <div className="mt-[calc(var(--lh)*4.3)] flex w-0 gap-4 tracking-normal *:shrink-0">{children}</div>
+        )}
+      </div>
     </div>
   )
 }

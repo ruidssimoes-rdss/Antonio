@@ -1,16 +1,75 @@
 "use client"
 
-import { useSyncExternalStore } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { cn } from "cn"
 
-import { Badge } from "@/components/ui/badge"
+import { AiSparkleFilledIcon } from "@/components/icons"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { changeOf, type Dated } from "@/lib/changes"
 
 const noop = () => () => {}
 
-// The New or Updated tag. Pages are built ahead of time, where the date is
-// not known, so the built page carries the tag for anything with a date and
-// the browser drops it once its 30 days are over.
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+// yyyy-mm-dd to "28 Nov".
+function shortDate(date: string) {
+  const [, month, day] = date.split("-").map(Number)
+  return `${day} ${months[month - 1]}`
+}
+
+// Opens the tooltip while its row (the closest [data-change-row]) is hovered
+// by a mouse or pen, or holds keyboard focus. In a command list the row is
+// never focused, so the highlighted row (aria-selected) counts instead.
+function useRowOpen() {
+  const mark = useRef<HTMLSpanElement>(null)
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    const row = mark.current?.closest<HTMLElement>("[data-change-row]")
+    if (!row) return
+    let hovered = false
+    let focused = false
+    const update = () => setOpen(hovered || focused || row.getAttribute("aria-selected") === "true")
+    const enter = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return
+      hovered = true
+      update()
+    }
+    const leave = () => {
+      hovered = false
+      update()
+    }
+    const focusIn = (event: FocusEvent) => {
+      focused = event.target instanceof Element && event.target.matches(":focus-visible")
+      update()
+    }
+    const focusOut = () => {
+      focused = false
+      update()
+    }
+    row.addEventListener("pointerenter", enter)
+    row.addEventListener("pointerleave", leave)
+    row.addEventListener("focusin", focusIn)
+    row.addEventListener("focusout", focusOut)
+    const selected = new MutationObserver(update)
+    selected.observe(row, { attributes: true, attributeFilter: ["aria-selected"] })
+    return () => {
+      row.removeEventListener("pointerenter", enter)
+      row.removeEventListener("pointerleave", leave)
+      row.removeEventListener("focusin", focusIn)
+      row.removeEventListener("focusout", focusOut)
+      selected.disconnect()
+    }
+  }, [])
+
+  return { mark, open }
+}
+
+// The New or Updated mark: a filled cobalt sparkle for New, a 6px cobalt dot
+// for Updated, in a 12px box. Screen readers hear "New" or "Updated"; its
+// row shows a tooltip, "New" or "Updated 28 Nov". Pages are built ahead of
+// time, where the date is not known, so the built page carries the mark for
+// anything with a date and the browser drops it once its 30 days are over.
 function ChangeTag({ added, updated, className }: Dated & { className?: string }) {
   const change = useSyncExternalStore(
     noop,
@@ -18,10 +77,29 @@ function ChangeTag({ added, updated, className }: Dated & { className?: string }
     () => changeOf({ added, updated }, -Infinity)
   )
   if (!change) return null
+  const label = change === "new" ? "New" : "Updated"
+  const tip = change === "updated" && updated ? `Updated ${shortDate(updated)}` : label
+  return <Mark label={label} tip={tip} className={className} />
+}
+
+function Mark({ label, tip, className }: { label: string; tip: string; className?: string }) {
+  const { mark, open } = useRowOpen()
   return (
-    <Badge variant="new" className={cn("pointer-events-none", className)}>
-      {change === "new" ? "New" : "Updated"}
-    </Badge>
+    <Tooltip open={open}>
+      <TooltipTrigger
+        render={<span ref={mark} />}
+        role="img"
+        aria-label={label}
+        className={cn("pointer-events-none inline-flex size-3 shrink-0 items-center justify-center text-cobalt", className)}
+      >
+        {label === "New" ? (
+          <AiSparkleFilledIcon className="size-3" />
+        ) : (
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-cobalt" />
+        )}
+      </TooltipTrigger>
+      <TooltipContent>{tip}</TooltipContent>
+    </Tooltip>
   )
 }
 

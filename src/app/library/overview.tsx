@@ -182,6 +182,7 @@ function ListView({ items }: { items: OverviewItem[] }) {
         <li key={slug} className="min-w-0">
           <Link
             href={`/library/${slug}`}
+            data-change-row
             className="group relative flex h-[30px] items-center gap-1.5 rounded-md pr-7 pl-2.5 text-sm"
           >
             <span className="truncate">{name}</span>

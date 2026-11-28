@@ -11,7 +11,7 @@ const shown = "group-hover/tile:opacity-100 group-has-[a:focus-visible]/tile:opa
 
 // The overview tile: a bordered tile, a 150px well holding one slot (an icon
 // or a still), and the label row with the name, an optional tag and caption,
-// and the arrow, whose room is always kept. The row is a tag's height (20),
+// and the arrow, whose room is always kept. The row is 20px tall,
 // so names line up across a row with or without one. The well is inert,
 // since some stills hold real controls; one link covers the whole tile, so
 // right click and Cmd click work anywhere on it. Corners are concentric: 10 = 6 + 4.
@@ -30,6 +30,7 @@ function Tile({
 }) {
   return (
     <div
+      data-change-row
       className={cn(
         "group/tile relative flex h-full flex-col rounded-[10px] border border-border p-1 transition-colors duration-quick ease-even",
         lit
