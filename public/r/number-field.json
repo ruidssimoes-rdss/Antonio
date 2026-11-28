@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-field",
+  "title": "Number Field",
+  "description": "A field for numbers with steppers, limits, steps and an optional currency or percent sign.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/input-group"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/number-field.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { NumberField as NumberFieldPrimitive } from \"@base-ui/react/number-field\"\nimport { cn } from \"cn\"\n\nimport { MinusIcon, PlusIcon } from \"@/components/icons\"\nimport { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText } from \"@/components/ui/input-group\"\n\n// Base UI NumberField in an Input Group. Arrow Up and Down step, Shift steps\n// by ten, the steppers stop at min and max. Text before or after the number\n// (a currency symbol, a percent sign) goes in `prefix` and `suffix`; decimals\n// and grouping follow `locale` and `format`.\n\ntype NumberFieldProps = NumberFieldPrimitive.Root.Props & {\n  prefix?: React.ReactNode\n  suffix?: React.ReactNode\n  steppers?: boolean\n  invalid?: boolean\n  placeholder?: string\n  \"aria-label\"?: string\n}\n\nfunction NumberField({\n  className,\n  prefix,\n  suffix,\n  steppers = true,\n  invalid,\n  placeholder,\n  \"aria-label\": ariaLabel,\n  ...props\n}: NumberFieldProps) {\n  return (\n    <NumberFieldPrimitive.Root data-slot=\"number-field\" className={cn(\"w-40\", className)} {...props}>\n      <NumberFieldPrimitive.Group\n        render={<InputGroup />}\n        // A stepper at its limit is disabled; only a disabled field dims the group.\n        className=\"[&:has(button:disabled):not(:has(input:disabled))]:bg-transparent [&:has(button:disabled):not(:has(input:disabled))]:opacity-100 dark:[&:has(button:disabled):not(:has(input:disabled))]:bg-input/30\"\n      >\n        {prefix && (\n          <InputGroupAddon>\n            <InputGroupText>{prefix}</InputGroupText>\n          </InputGroupAddon>\n        )}\n        <NumberFieldPrimitive.Input\n          data-slot=\"input-group-control\"\n          aria-label={ariaLabel}\n          aria-invalid={invalid || undefined}\n          placeholder={placeholder}\n          className=\"h-full w-full min-w-0 flex-1 bg-transparent px-2.5 text-sm tabular-nums outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed group-has-[>[data-align=inline-end]]/input-group:pr-1.5 group-has-[>[data-align=inline-start]]/input-group:pl-1.5\"\n        />\n        {(suffix || steppers) && (\n          <InputGroupAddon align=\"inline-end\" className=\"gap-0.5\">\n            {suffix && <InputGroupText className=\"mr-1\">{suffix}</InputGroupText>}\n            {steppers && (\n              <>\n                <NumberFieldPrimitive.Decrement\n                  aria-label=\"Decrease\"\n                  render={<InputGroupButton size=\"icon-xs\" />}\n                >\n                  <MinusIcon />\n                </NumberFieldPrimitive.Decrement>\n                <NumberFieldPrimitive.Increment\n                  aria-label=\"Increase\"\n                  render={<InputGroupButton size=\"icon-xs\" />}\n                >\n                  <PlusIcon />\n                </NumberFieldPrimitive.Increment>\n              </>\n            )}\n          </InputGroupAddon>\n        )}\n      </NumberFieldPrimitive.Group>\n    </NumberFieldPrimitive.Root>\n  )\n}\n\nexport { NumberField }\nexport type { NumberFieldProps }\n",
+      "type": "registry:ui",
+      "target": "@ui/number-field.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

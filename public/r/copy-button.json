@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "title": "Copy Button",
+  "description": "A button that copies a value and shows a tick for a moment, and Snippet, a one line command with copy.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/button"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/copy-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { CheckIcon, CopyIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\n\n// Copy Button: puts a value on the clipboard. The copy icon turns into a\n// tick for 1.5 seconds (with text, Copy reads Copied), fading in over 150ms;\n// a polite live region says it was copied. Snippet is a one line command in\n// mono with a Copy Button at its end.\n\nfunction useCopied(duration = 1500) {\n  const [copied, setCopied] = React.useState(false)\n  const timer = React.useRef<number | undefined>(undefined)\n  React.useEffect(() => () => window.clearTimeout(timer.current), [])\n  const copy = React.useCallback(\n    async (value: string) => {\n      try {\n        await navigator.clipboard.writeText(value)\n      } catch {\n        return\n      }\n      setCopied(true)\n      window.clearTimeout(timer.current)\n      timer.current = window.setTimeout(() => setCopied(false), duration)\n    },\n    [duration]\n  )\n  return { copied, copy }\n}\n\nfunction CopyButton({\n  value,\n  label = \"Copy\",\n  showLabel = false,\n  variant = \"ghost\",\n  size,\n  className,\n  ...props\n}: Omit<React.ComponentProps<typeof Button>, \"value\" | \"children\" | \"onClick\"> & {\n  value: string\n  label?: string\n  showLabel?: boolean\n}) {\n  const { copied, copy } = useCopied()\n  const Icon = copied ? CheckIcon : CopyIcon\n  return (\n    <>\n      <Button\n        data-slot=\"copy-button\"\n        data-copied={copied || undefined}\n        variant={variant}\n        size={size ?? (showLabel ? \"default\" : \"icon\")}\n        aria-label={showLabel ? undefined : label}\n        className={cn(!showLabel && variant === \"ghost\" && \"text-muted-foreground hover:text-foreground\", className)}\n        onClick={() => void copy(value)}\n        {...props}\n      >\n        <Icon\n          key={copied ? \"copied\" : \"copy\"}\n          data-icon={showLabel ? \"inline-start\" : undefined}\n          className=\"motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-quick\"\n        />\n        {showLabel && (copied ? \"Copied\" : label)}\n      </Button>\n      <span aria-live=\"polite\" className=\"sr-only\">\n        {copied ? \"Copied to the clipboard\" : \"\"}\n      </span>\n    </>\n  )\n}\n\nfunction Snippet({ command, prompt = \"$\", className }: { command: string; prompt?: string; className?: string }) {\n  return (\n    <div\n      data-slot=\"snippet\"\n      className={cn(\n        \"flex h-8 w-full min-w-0 items-center gap-2 rounded-lg border bg-muted pr-0.5 pl-3 font-mono text-xs\",\n        className\n      )}\n    >\n      <span aria-hidden=\"true\" className=\"text-muted-foreground select-none\">\n        {prompt}\n      </span>\n      <code className=\"min-w-0 flex-1 truncate\">{command}</code>\n      <CopyButton value={command} label=\"Copy command\" />\n    </div>\n  )\n}\n\nexport { CopyButton, Snippet }\n",
+      "type": "registry:ui",
+      "target": "@ui/copy-button.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

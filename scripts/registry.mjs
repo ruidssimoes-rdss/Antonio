@@ -1,0 +1,345 @@
+// Builds the António registry: writes registry.json at the root from the
+// source files and their imports, then writes the built items into
+// public/r, as `shadcn build` does, which the site serves at /r/<name>.json.
+//
+// Every file in src/components/ui is an item, named after its file. Its
+// npm dependencies and registryDependencies come from its imports, so a new
+// piece joins on the next build with nothing to list by hand. The script
+// stops with an error when a file imports something the registry cannot
+// give: an @/ path that is not an item, a relative path, or a package that
+// is not in package.json.
+//
+// Also built here: antonio-theme (every token from globals.css), the Inter
+// font, antonio-icons, antonio-brand (a starter brand.css) and antonio-all
+// (every piece in one command).
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { join } from "node:path"
+import ts from "typescript"
+
+const root = join(import.meta.dirname, "..")
+const read = (path) => readFileSync(join(root, path), "utf8")
+const pkg = JSON.parse(read("package.json"))
+const ns = "@antonio"
+
+// Packages the app provides itself: never listed as dependencies.
+const provided = new Set(["react", "react-dom", "next"])
+
+// @/ imports the registry can give, and the item each one maps to.
+const uiDir = "src/components/ui"
+const uiFiles = readdirSync(join(root, uiDir)).filter((file) => /\.tsx?$/.test(file)).sort()
+const localItems = new Map([
+  ["@/components/icons", "antonio-icons"],
+  ["@/hooks/use-mobile", "use-mobile"],
+  ["@/lib/utils", "utils"],
+])
+for (const file of uiFiles) localItems.set(`@/components/ui/${file.replace(/\.tsx?$/, "")}`, file.replace(/\.tsx?$/, ""))
+
+const problems = []
+
+// The package a bare import comes from: "@base-ui/react/select" is "@base-ui/react".
+function packageOf(specifier) {
+  const parts = specifier.split("/")
+  return specifier.startsWith("@") ? parts.slice(0, 2).join("/") : parts[0]
+}
+
+function importsOf(path) {
+  const source = ts.createSourceFile(path, read(path), ts.ScriptTarget.Latest, true)
+  const found = []
+  const visit = (node) => {
+    if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier) {
+      found.push(node.moduleSpecifier.text)
+    } else if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) {
+      const [arg] = node.arguments
+      if (arg && ts.isStringLiteralLike(arg)) found.push(arg.text)
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
+  return found
+}
+
+// Dependencies and registryDependencies of one source file, from its imports.
+function needsOf(path, self) {
+  const dependencies = new Set()
+  const registryDependencies = new Set()
+  for (const specifier of importsOf(path)) {
+    if (specifier.startsWith(".")) {
+      problems.push(`${path} imports "${specifier}": use an @/ path so the registry can map it`)
+    } else if (specifier.startsWith("@/")) {
+      const item = localItems.get(specifier)
+      if (!item) problems.push(`${path} imports "${specifier}", which is not in the registry`)
+      else if (item !== self) registryDependencies.add(`${ns}/${item}`)
+    } else {
+      const name = packageOf(specifier)
+      if (provided.has(name)) continue
+      const range = pkg.dependencies[name]
+      if (!range) problems.push(`${path} imports "${specifier}", but ${name} is not in package.json dependencies`)
+      else dependencies.add(`${name}@${range}`)
+    }
+  }
+  return { dependencies: [...dependencies].sort(), registryDependencies: [...registryDependencies].sort() }
+}
+
+// The piece entries: name and description for each item, read from the
+// source of pieces.tsx (its demos are not loaded). A piece's item is the
+// one named after it, or else the first its code imports (Menu is
+// dropdown-menu): the same rule as pieceItem in src/app/get-started/install.ts.
+function pieceEntries() {
+  const path = "src/app/library/pieces.tsx"
+  const source = ts.createSourceFile(path, read(path), ts.ScriptTarget.Latest, true)
+  const entries = []
+  const visit = (node) => {
+    if (ts.isVariableDeclaration(node) && node.name.getText() === "pieces" && node.initializer && ts.isArrayLiteralExpression(node.initializer)) {
+      for (const element of node.initializer.elements) {
+        const entry = {}
+        for (const prop of element.properties) {
+          if (ts.isPropertyAssignment(prop) && ts.isStringLiteralLike(prop.initializer)) entry[prop.name.getText()] = prop.initializer.text
+        }
+        entries.push(entry)
+      }
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
+  return entries.map((entry) => {
+    const imports = [...entry.code.matchAll(/from "@\/components\/ui\/([a-z0-9-]+)"/g)].map((match) => match[1])
+    return { ...entry, item: imports.includes(entry.slug) ? entry.slug : imports[0] }
+  })
+}
+
+const pieces = pieceEntries()
+for (const piece of pieces) {
+  if (!piece.item || !localItems.has(`@/components/ui/${piece.item}`)) problems.push(`piece ${piece.slug} has no registry item: its code imports no ui file`)
+}
+
+// The theme: every token and rule in globals.css, less the site's own
+// (its scrollbar, page transitions and the theme toggle's reveal).
+function parseBlocks(css) {
+  css = css.replace(/\/\*[\s\S]*?\*\//g, "")
+  const nodes = []
+  let i = 0
+  while (i < css.length) {
+    const brace = css.indexOf("{", i)
+    const semi = css.indexOf(";", i)
+    if (semi !== -1 && (brace === -1 || semi < brace)) {
+      const text = css.slice(i, semi).trim()
+      if (text) nodes.push({ statement: text })
+      i = semi + 1
+      continue
+    }
+    if (brace === -1) break
+    let depth = 1
+    let j = brace + 1
+    while (depth > 0 && j < css.length) {
+      if (css[j] === "{") depth++
+      else if (css[j] === "}") depth--
+      j++
+    }
+    nodes.push({ prelude: css.slice(i, brace).trim(), body: css.slice(brace + 1, j - 1) })
+    i = j
+  }
+  return nodes
+}
+
+// One line, no spaces inside brackets.
+const tidy = (text) => text.replace(/\s+/g, " ").replace(/\(\s+/g, "(").replace(/\s+\)/g, ")")
+
+// A block's body as the object shape of a registry item's css field.
+function toObject(body) {
+  const out = {}
+  for (const node of parseBlocks(body)) {
+    if (node.statement !== undefined) {
+      const colon = node.statement.indexOf(":")
+      if (node.statement.startsWith("@") || colon === -1) out[node.statement] = {}
+      else out[node.statement.slice(0, colon).trim()] = node.statement.slice(colon + 1).trim()
+    } else {
+      out[tidy(node.prelude)] = toObject(node.body)
+    }
+  }
+  return out
+}
+
+function varsOf(body) {
+  const vars = {}
+  for (const [key, value] of Object.entries(toObject(body))) {
+    if (key.startsWith("--") && typeof value === "string") vars[key.slice(2)] = value
+  }
+  return vars
+}
+
+function theme() {
+  const cssVars = { theme: {}, light: {}, dark: {} }
+  const css = {}
+  const siteOnly = /scrollbar|view-transition|data-page-nav|@keyframes page-|^@import/
+  let light = {}
+  for (const node of parseBlocks(read("src/app/globals.css"))) {
+    const key = tidy(node.prelude ?? node.statement)
+    if (siteOnly.test(key) || key === "html") continue
+    if (node.statement !== undefined) css[key] = {}
+    else if (key === "@theme inline" || key === "@theme") Object.assign(cssVars.theme, varsOf(node.body))
+    else if (key === ":root") Object.assign(cssVars.light, varsOf(node.body))
+    else if (key === ":root, .light") {
+      light = varsOf(node.body)
+      Object.assign(cssVars.light, light)
+    } else if (key === ".dark") Object.assign(cssVars.dark, varsOf(node.body))
+    else css[key] = toObject(node.body)
+  }
+  // .light inside a Night page brings Day back for a sample.
+  css[".light"] = Object.fromEntries(Object.entries(light).map(([name, value]) => [`--${name}`, value]))
+  return { cssVars, css }
+}
+
+const { cssVars, css } = theme()
+
+// The brand starter: an app sets --brand and --brand-foreground, Day and
+// Night, and they take the place of the tokens that carry an accent. Until
+// they are set, each falls back to António's own value from globals.css.
+const branded = ["primary", "primary-foreground", "cobalt", "ring", "range", "sidebar-primary", "sidebar-primary-foreground", "sidebar-ring"]
+const brandSource = (name) => (name.endsWith("foreground") ? "--brand-foreground" : "--brand")
+function brandBlock(values) {
+  return branded.map((name) => `  --${name}: var(${brandSource(name)}, ${values[name]});`).join("\n")
+}
+const brandCss = `/* Brand: an app's own accent over António. Import this file after the
+   António theme (in the root layout, after globals.css), so it wins.
+   Set --brand and --brand-foreground in both blocks, then check:
+   1. --brand-foreground on --brand: 4.5:1 or more, Day and Night.
+   2. --brand on the background (#fcfcfb Day, #1f1f1e Night): 4.5:1 or
+      more, since it colours text (today in calendars, outline badges).
+   3. Night --brand no lighter than antonio 300 #e2e2e1 (the Night ceiling).
+   The lines under the two settings carry the brand to Primary, the focus
+   outline, the Slider range, the Sidebar's primary and cobalt. Leave them
+   as they are: nothing else in António is set by an app. */
+
+:root,
+.light {
+  /* --brand: #0f766e; */
+  /* --brand-foreground: #fcfcfb; */
+
+${brandBlock(Object.fromEntries(branded.map((name) => [name, cssVars.light[name]])))}
+}
+
+.dark {
+  /* --brand: #5fb8ac; */
+  /* --brand-foreground: #1f1f1e; */
+
+${brandBlock(Object.fromEntries(branded.map((name) => [name, cssVars.dark[name]])))}
+}
+`
+
+writeFileSync(join(root, "scripts/brand.css"), brandCss)
+
+const fileType = (file) => (file.endsWith(".tsx") ? "registry:ui" : file.startsWith("use-") ? "registry:hook" : "registry:lib")
+
+const pieceFor = new Map()
+for (const piece of pieces) if (!pieceFor.has(piece.item) || piece.slug === piece.item) pieceFor.set(piece.item, piece)
+
+const items = []
+
+items.push(
+  {
+    name: "antonio-theme",
+    type: "registry:theme",
+    title: "António theme",
+    description: "Every António token, Day and Night: the warm grey scale, colours, radii, type sizes, the motion curves and durations, the Night ceiling, the custom variants and the focus rules.",
+    dependencies: ["tw-animate-css", "shadcn"].map((name) => `${name}@${pkg.dependencies[name] ?? pkg.devDependencies[name]}`),
+    registryDependencies: [`${ns}/antonio-font`, `${ns}/utils`],
+    cssVars,
+    css,
+  },
+  {
+    name: "antonio-font",
+    type: "registry:font",
+    title: "Inter",
+    description: "Inter as the sans font, on --font-sans.",
+    font: { family: "'Inter', sans-serif", provider: "google", import: "Inter", variable: "--font-sans", subsets: ["latin"] },
+  },
+  {
+    name: "utils",
+    type: "registry:lib",
+    title: "cn",
+    description: "The cn helper that merges class names.",
+    ...needsOf("src/lib/utils.ts", "utils"),
+    files: [{ path: "src/lib/utils.ts", type: "registry:lib" }],
+  },
+  {
+    name: "use-mobile",
+    type: "registry:hook",
+    title: "useIsMobile",
+    description: "True below 768px.",
+    ...needsOf("src/hooks/use-mobile.ts", "use-mobile"),
+    files: [{ path: "src/hooks/use-mobile.ts", type: "registry:hook" }],
+  },
+  {
+    name: "antonio-icons",
+    type: "registry:component",
+    title: "António icons",
+    description: "Every icon the pieces use, vendored from iconmcp: 16 grid, currentColor, 1px strokes.",
+    ...needsOf("src/components/icons.tsx", "antonio-icons"),
+    files: [{ path: "src/components/icons.tsx", type: "registry:component", target: "@components/icons.tsx" }],
+  },
+  {
+    name: "antonio-brand",
+    type: "registry:file",
+    title: "Brand",
+    description: "A starter brand.css: an app's accent and its foreground, Day and Night. Import it after the António theme.",
+    files: [{ path: "scripts/brand.css", type: "registry:file", target: "~/src/app/brand.css" }],
+  },
+)
+
+for (const file of uiFiles) {
+  const name = file.replace(/\.tsx?$/, "")
+  const type = fileType(file)
+  const piece = pieceFor.get(name)
+  items.push({
+    name,
+    type,
+    title: piece?.name ?? name,
+    ...(piece ? { description: piece.description } : {}),
+    ...needsOf(`${uiDir}/${file}`, name),
+    // Helpers live beside the pieces, where the pieces import them from.
+    files: [{ path: `${uiDir}/${file}`, type, target: `@ui/${file}` }],
+  })
+}
+
+const pieceItems = [...new Set(pieces.map((piece) => piece.item))].sort()
+items.push({
+  name: "antonio-all",
+  type: "registry:item",
+  title: "Every piece",
+  description: "Every António piece, with the theme.",
+  registryDependencies: [`${ns}/antonio-theme`, ...pieceItems.map((name) => `${ns}/${name}`)],
+})
+
+for (const item of items) {
+  if (item.dependencies?.length === 0) delete item.dependencies
+  if (item.registryDependencies?.length === 0) delete item.registryDependencies
+}
+
+if (problems.length > 0) {
+  console.error(`registry: ${problems.length} problem${problems.length === 1 ? "" : "s"}\n${problems.map((p) => `- ${p}`).join("\n")}`)
+  process.exit(1)
+}
+
+const registry = {
+  $schema: "https://ui.shadcn.com/schema/registry.json",
+  name: "antonio",
+  homepage: read("src/app/get-started/install.ts").match(/siteUrl = "([^"]+)"/)[1],
+  items,
+}
+writeFileSync(join(root, "registry.json"), `${JSON.stringify(registry, null, 2)}\n`)
+
+// The same output as `shadcn build`: the index, and one file per item with
+// its files' contents inline. Written here so the build needs no network.
+rmSync(join(root, "public/r"), { recursive: true, force: true })
+mkdirSync(join(root, "public/r"), { recursive: true })
+writeFileSync(join(root, "public/r/registry.json"), `${JSON.stringify(registry, null, 2)}\n`)
+for (const { type, ...item } of items) {
+  const built = {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    ...item,
+    ...(item.files ? { files: item.files.map((file) => ({ path: file.path, content: read(file.path), type: file.type, ...(file.target ? { target: file.target } : {}) })) } : {}),
+    type,
+  }
+  writeFileSync(join(root, `public/r/${item.name}.json`), `${JSON.stringify(built, null, 2)}\n`)
+}
+console.log(`registry: ${items.length} items in public/r`)
