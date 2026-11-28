@@ -48,7 +48,7 @@ function BubbleDemo() {
       <div className="flex w-full max-w-md flex-col gap-6">
         <BubbleGroup>
           <Bubble variant="secondary">
-            <BubbleContent>I checked every piece in Night mode.</BubbleContent>
+            <BubbleContent>Every piece is checked in Night mode.</BubbleContent>
           </Bubble>
           <Bubble variant="secondary">
             <BubbleContent>
@@ -57,7 +57,7 @@ function BubbleDemo() {
             </BubbleContent>
           </Bubble>
           <Bubble variant="secondary">
-            <BubbleContent>Want me to fix it before Fri 4 Dec?</BubbleContent>
+            <BubbleContent>Fix it before Fri 4 Dec?</BubbleContent>
           </Bubble>
         </BubbleGroup>
         <BubbleGroup>
@@ -79,7 +79,7 @@ function BubbleDemo() {
         </Bubble>
         <Bubble variant="outline" align="end">
           <BubbleContent render={<button type="button" />}>
-            Show me the Card page.
+            Go to the Card page.
           </BubbleContent>
         </Bubble>
       </div>

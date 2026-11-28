@@ -458,7 +458,7 @@ const timings = [
   { name: "Day and Night", ms: 400, label: "400", use: "A circle reveal from the toggle. --duration-theme, ease-in-out." },
   { name: "Landing drum", ms: 700, label: "700", use: "Words roll, fade and blur by distance. 700ms on the drum curve." },
   { name: "Tooltip", ms: 150, label: "150, 100", use: "Fades in and drops 4px toward the trigger: --duration-quick, --ease-drum. Fades out: --duration-overlay, --ease-even." },
-  { name: "Ticks ripple", ms: 150, label: "150, 300", use: "Scroll Progress and the Slider ruler. Each tick fades 20ms per step from where you are: 150 in, 300 out, 800ms after the last change." },
+  { name: "Ticks ripple", ms: 150, label: "150, 300", use: "Scroll Progress and the Slider ruler. Each tick fades 20ms per step from the current one: 150 in, 300 out, 800ms after the last change." },
   { name: "Moving highlight", ms: 300, label: "300, 150", use: "Tabs and single toggle groups: --duration-move. Menus: --duration-quick, a --duration-overlay fade on leaving. All on --ease-drum." },
   { name: "Switch", ms: 300, label: "300", use: "The thumb stretches to 1.4 and squishes to 0.9: --duration-move, --ease-drum. Drag to scrub. Track colour 320, hover 1.035 over --duration-quick." },
   { name: "Slider spring", ms: 250, label: "about 250", use: "Thumb grows, tag sways, track stretches. Springs, no set duration." },

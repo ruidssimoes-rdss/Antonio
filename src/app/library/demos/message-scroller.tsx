@@ -42,7 +42,7 @@ function MessageScrollerDemo() {
             <MessageScrollerProvider>
               <MessageScroller>
                 <MessageScrollerViewport>
-                  <MessageScrollerContent className="p-4">
+                  <MessageScrollerContent className="px-4 pt-4">
                     {messages.map((message) => (
                       <MessageScrollerItem
                         key={message.id}
