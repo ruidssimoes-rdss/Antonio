@@ -16,17 +16,17 @@ function HoverCardDemo() {
     <Row label="Person">
       <HoverCard>
         <HoverCardTrigger render={<Button variant="link" />}>
-          Tomás Amaro
+          Inês Carvalho
         </HoverCardTrigger>
         <HoverCardContent>
           <div className="flex gap-3">
             <Avatar>
-              <AvatarFallback>TA</AvatarFallback>
+              <AvatarFallback>IC</AvatarFallback>
             </Avatar>
             <div className="flex flex-col gap-1">
-              <p className="font-medium">Tomás Amaro</p>
+              <p className="font-medium">Inês Carvalho</p>
               <p className="text-muted-foreground">
-                Building the António kit. Release 1.0 tag due Fri 4 Dec.
+                Design lead at Maré. Maré 2.4 tag due Fri 4 Dec.
               </p>
             </div>
           </div>
@@ -45,9 +45,9 @@ function HoverCardDemo() {
           </HoverCardTrigger>
           <HoverCardContent side={side}>
             <div className="flex flex-col gap-1">
-              <p className="font-medium">Button</p>
+              <p className="font-medium">Improver</p>
               <p className="text-muted-foreground">
-                5 variants and 3 sizes. One Primary per view.
+                90 minutes, up to 6 people. Boards included.
               </p>
             </div>
           </HoverCardContent>

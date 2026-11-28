@@ -22,14 +22,14 @@ function MessageDemo() {
           <Message align="end">
             <MessageContent>
               <Bubble>
-                <BubbleContent>What is neutral/control-hover set to?</BubbleContent>
+                <BubbleContent>What time is the Ericeira lesson on Sun 29 Nov?</BubbleContent>
               </Bubble>
             </MessageContent>
           </Message>
           <Message>
             <MessageContent>
               <Bubble variant="muted">
-                <BubbleContent>#E1E1E1 in Day mode. Night mode uses its own value.</BubbleContent>
+                <BubbleContent>09:00 at Praia do Sul. Boards and wetsuits are included.</BubbleContent>
               </Bubble>
             </MessageContent>
           </Message>
@@ -45,7 +45,7 @@ function MessageDemo() {
             </MessageAvatar>
             <MessageContent>
               <Bubble>
-                <BubbleContent>Is Card ready for Release 1.0?</BubbleContent>
+                <BubbleContent>Is there a Private lesson free at Carcavelos?</BubbleContent>
               </Bubble>
             </MessageContent>
           </Message>
@@ -54,7 +54,7 @@ function MessageDemo() {
               <MessageAvatar />
               <MessageContent>
                 <Bubble variant="muted">
-                  <BubbleContent>Yes, in both Day and Night modes.</BubbleContent>
+                  <BubbleContent>Yes, Sat 5 Dec at 10:00 with Miguel Costa.</BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>
@@ -66,7 +66,7 @@ function MessageDemo() {
               </MessageAvatar>
               <MessageContent>
                 <Bubble variant="muted">
-                  <BubbleContent>The tag is due Fri 4 Dec.</BubbleContent>
+                  <BubbleContent>The price is €65.00, boards included.</BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>
@@ -79,7 +79,7 @@ function MessageDemo() {
             <MessageContent>
               <MessageHeader>Tomás Amaro</MessageHeader>
               <Bubble>
-                <BubbleContent>Add Foundations to the Library sidebar.</BubbleContent>
+                <BubbleContent>Move the Peniche booking to Sat 5 Dec.</BubbleContent>
               </Bubble>
               <MessageFooter>Delivered</MessageFooter>
             </MessageContent>
@@ -88,7 +88,7 @@ function MessageDemo() {
             <MessageContent>
               <MessageHeader>Assistant</MessageHeader>
               <Bubble variant="ghost">
-                <BubbleContent>Done. Foundations now sits above the 63 pieces.</BubbleContent>
+                <BubbleContent>Done. The Peniche lesson is now Sat 5 Dec at 10:30.</BubbleContent>
               </Bubble>
               <MessageFooter>
                 <Button variant="ghost" size="icon-sm" aria-label="Copy">
@@ -107,7 +107,7 @@ function MessageDemo() {
           <Message>
             <MessageContent>
               <Bubble variant="destructive">
-                <BubbleContent>Could not load the token list. Try again.</BubbleContent>
+                <BubbleContent>Could not load the booking list. Try again.</BubbleContent>
               </Bubble>
             </MessageContent>
           </Message>

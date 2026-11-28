@@ -26,15 +26,15 @@ function BreadcrumbDemo() {
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="#">António</BreadcrumbLink>
+            <BreadcrumbLink href="#">Maré</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbLink href="#">Library</BreadcrumbLink>
+            <BreadcrumbLink href="#">Schools</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+            <BreadcrumbPage>Ericeira</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
@@ -43,19 +43,19 @@ function BreadcrumbDemo() {
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="#">António</BreadcrumbLink>
+            <BreadcrumbLink href="#">Maré</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator>
             <SlashIcon />
           </BreadcrumbSeparator>
           <BreadcrumbItem>
-            <BreadcrumbLink href="#">Foundations</BreadcrumbLink>
+            <BreadcrumbLink href="#">Bookings</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator>
             <SlashIcon />
           </BreadcrumbSeparator>
           <BreadcrumbItem>
-            <BreadcrumbPage>Colour</BreadcrumbPage>
+            <BreadcrumbPage>Refunds</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
@@ -64,7 +64,7 @@ function BreadcrumbDemo() {
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="#">António</BreadcrumbLink>
+            <BreadcrumbLink href="#">Maré</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
@@ -76,18 +76,18 @@ function BreadcrumbDemo() {
                 <span className="sr-only">Show hidden pages</span>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start">
-                <DropdownMenuItem>Library</DropdownMenuItem>
-                <DropdownMenuItem>Pieces</DropdownMenuItem>
+                <DropdownMenuItem>Schools</DropdownMenuItem>
+                <DropdownMenuItem>Ericeira</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbLink href="#">Button</BreadcrumbLink>
+            <BreadcrumbLink href="#">Instructors</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>Destructive</BreadcrumbPage>
+            <BreadcrumbPage>Miguel Costa</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
@@ -96,7 +96,7 @@ function BreadcrumbDemo() {
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="#">António</BreadcrumbLink>
+            <BreadcrumbLink href="#">Maré</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
@@ -104,7 +104,7 @@ function BreadcrumbDemo() {
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>Release 1.0</BreadcrumbPage>
+            <BreadcrumbPage>Maré 2.4</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>

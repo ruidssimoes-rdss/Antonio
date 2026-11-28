@@ -40,7 +40,7 @@ function ItemDemo() {
             </ItemMedia>
             <ItemContent>
               <ItemTitle>{name}</ItemTitle>
-              <ItemDescription>neutral/control-hover, #E1E1E1</ItemDescription>
+              <ItemDescription>sea/button-hover, #1F6F8B</ItemDescription>
             </ItemContent>
             <ItemActions>
               <Button variant="outline" size="sm">
@@ -57,7 +57,7 @@ function ItemDemo() {
               <BoxIcon />
             </ItemMedia>
             <ItemContent>
-              <ItemTitle>Button</ItemTitle>
+              <ItemTitle>Beginner lesson</ItemTitle>
               <ItemDescription>{name}</ItemDescription>
             </ItemContent>
           </Item>
@@ -69,7 +69,7 @@ function ItemDemo() {
             <TagIcon />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>Release 1.0</ItemTitle>
+            <ItemTitle>Maré 2.4</ItemTitle>
             <ItemDescription>Tag due Fri 4 Dec</ItemDescription>
           </ItemContent>
           <ItemActions>
@@ -82,12 +82,12 @@ function ItemDemo() {
           <Item>
             <ItemMedia>
               <Avatar>
-                <AvatarFallback>TA</AvatarFallback>
+                <AvatarFallback>IC</AvatarFallback>
               </Avatar>
             </ItemMedia>
             <ItemContent>
-              <ItemTitle>Tomás Amaro</ItemTitle>
-              <ItemDescription>Owns Foundations</ItemDescription>
+              <ItemTitle>Inês Carvalho</ItemTitle>
+              <ItemDescription>Design lead</ItemDescription>
             </ItemContent>
           </Item>
           <ItemSeparator />
@@ -96,8 +96,8 @@ function ItemDemo() {
               <BoxIcon />
             </ItemMedia>
             <ItemContent>
-              <ItemTitle>Library</ItemTitle>
-              <ItemDescription>63 pieces, Day and Night</ItemDescription>
+              <ItemTitle>Ericeira</ItemTitle>
+              <ItemDescription>12 lessons, Sat 28 Nov</ItemDescription>
             </ItemContent>
           </Item>
         </ItemGroup>
@@ -105,11 +105,11 @@ function ItemDemo() {
       <Row label="Header and footer">
         <Item variant="outline" className="w-80">
           <ItemHeader>
-            <span className="text-xs text-muted-foreground">Release 1.0</span>
+            <span className="text-xs text-muted-foreground">Maré 2.4</span>
           </ItemHeader>
           <ItemContent>
-            <ItemTitle>Card</ItemTitle>
-            <ItemDescription>Ready for review in Day and Night modes.</ItemDescription>
+            <ItemTitle>Booking screen</ItemTitle>
+            <ItemDescription>Ready for review on web and iOS.</ItemDescription>
           </ItemContent>
           <ItemFooter>
             <span className="text-xs text-muted-foreground">Tag due Fri 4 Dec</span>

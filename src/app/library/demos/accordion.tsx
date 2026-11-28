@@ -11,21 +11,21 @@ import { Row } from "./row"
 
 const items = [
   {
-    value: "foundations",
-    trigger: "What is in Foundations?",
+    value: "weather",
+    trigger: "What happens on a weather hold?",
     content:
-      "Colour tokens, type sizes, corners and spacing. Every piece reads from them, in Day and Night.",
+      "The lesson moves to the next free slot at the same school. Students can take a refund instead.",
   },
   {
-    value: "library",
-    trigger: "How many pieces are in the Library?",
+    value: "boards",
+    trigger: "Are boards and wetsuits included?",
     content:
-      "All 63 stock shadcn pieces, each with its own page, a live demo and the code to copy.",
+      "Every Beginner and Improver lesson includes a soft board and a wetsuit, at all six schools.",
   },
   {
     value: "release",
-    trigger: "When does Release 1.0 ship?",
-    content: "The tag is due Fri 4 Dec, once every piece has a page.",
+    trigger: "When does Maré 2.4 ship?",
+    content: "The tag is due Fri 4 Dec, once the iOS build clears review.",
   },
 ]
 
@@ -33,7 +33,7 @@ function AccordionDemo() {
   return (
     <>
     <Row label="One open at a time">
-      <Accordion defaultValue={["foundations"]} className="w-lg max-w-full">
+      <Accordion defaultValue={["weather"]} className="w-lg max-w-full">
         {items.map((item) => (
           <AccordionItem key={item.value} value={item.value}>
             <AccordionTrigger>{item.trigger}</AccordionTrigger>
@@ -43,7 +43,7 @@ function AccordionDemo() {
       </Accordion>
     </Row>
     <Row label="Several open">
-      <Accordion multiple defaultValue={["foundations", "library"]} className="w-lg max-w-full">
+      <Accordion multiple defaultValue={["weather", "boards"]} className="w-lg max-w-full">
         {items.map((item) => (
           <AccordionItem key={item.value} value={item.value}>
             <AccordionTrigger>{item.trigger}</AccordionTrigger>
@@ -58,7 +58,7 @@ function AccordionDemo() {
           <AccordionItem
             key={item.value}
             value={item.value}
-            disabled={item.value === "library"}
+            disabled={item.value === "boards"}
           >
             <AccordionTrigger>{item.trigger}</AccordionTrigger>
             <AccordionContent>{item.content}</AccordionContent>

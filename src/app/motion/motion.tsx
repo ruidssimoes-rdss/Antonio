@@ -15,7 +15,7 @@ import {
   TooltipInfoIcon,
   type IconComponent,
 } from "@/components/icons"
-import { getPiece, pieces } from "@/app/library/pieces"
+import { getPiece } from "@/app/library/pieces"
 
 import {
   CurvesArt,
@@ -77,12 +77,36 @@ function PageTransitionsDemo() {
   return <PageTransitionsStage pages={pages} />
 }
 
+// A day of Maré lessons, to scroll through.
+const lessons = [
+  "08:00 Beginner, Carcavelos",
+  "08:30 Beginner, Ericeira",
+  "08:30 Improver, Baleal",
+  "09:00 Private, Costa da Caparica",
+  "09:00 Beginner, Sagres",
+  "09:30 Improver, Ericeira",
+  "10:00 Beginner, Nazaré",
+  "10:00 Private, Carcavelos",
+  "10:30 Beginner, Baleal",
+  "11:00 Improver, Costa da Caparica",
+  "11:00 Beginner, Ericeira",
+  "11:30 Private, Sagres",
+  "12:00 Beginner, Carcavelos",
+  "13:30 Improver, Nazaré",
+  "14:00 Beginner, Costa da Caparica",
+  "14:00 Private, Ericeira",
+  "14:30 Improver, Baleal",
+  "15:00 Beginner, Sagres",
+  "15:00 Improver, Carcavelos",
+  "15:30 Private, Baleal",
+  "16:00 Beginner, Ericeira",
+  "16:00 Improver, Sagres",
+  "16:30 Beginner, Nazaré",
+  "17:00 Private, Costa da Caparica",
+]
+
 function TicksDemo() {
-  const names = [...pieces]
-    .sort((a, b) => a.name.localeCompare(b.name))
-    .slice(0, 24)
-    .map(({ name }) => name)
-  return <TicksStage names={names} />
+  return <TicksStage names={lessons} />
 }
 
 function CurvesDemo() {
@@ -129,7 +153,7 @@ duration-overlay  duration-quick  duration-move  duration-theme
     why: "One highlight per control travels to the chosen item, and one per list glides to the row under the pointer.",
     Art: MovingHighlightArt,
     Stage: MovingHighlightStage,
-    code: `/* Tabs: Base UI's Tabs.Indicator, in tabs.tsx */
+    code: `/* Tabs: the indicator, in tabs.tsx */
 transition-[translate,width,height] duration-move ease-drum motion-reduce:transition-none
 
 /* Toggle Group, pick one: use-fluid-hover.ts */
@@ -238,7 +262,7 @@ const popup = useMergedRefs(useGenie<HTMLDivElement>(), ref)
     why: "The new theme grows as a circle from the toggle.",
     Art: DayAndNightArt,
     Stage: DayAndNightStage,
-    code: `/* theme-toggle.tsx, after Magic UI's Animated Theme Toggler */
+    code: `/* theme-toggle.tsx */
 const transition = document.startViewTransition(() => {
   flushSync(() => setTheme(next))
 })
@@ -267,7 +291,7 @@ transition.ready.then(() => {
    (page-transition.tsx), from the two pages' sidebar order. */
 ${src.pageTransitions}
 
-/* A page's content, in React's ViewTransition */
+/* A page's content, in a ViewTransition */
 <ViewTransition enter="page" exit="page" default="none">
   {children}
 </ViewTransition>

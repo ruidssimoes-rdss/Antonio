@@ -10,7 +10,7 @@ import { Item, ItemContent, ItemTitle } from "@/components/ui/item"
 
 import { Row } from "./row"
 
-const inReview = ["Card", "Dialog", "Select"]
+const inReview = ["Weather holds", "Tide times on lessons", "School payouts"]
 
 function Checklist({
   defaultOpen,
@@ -26,24 +26,24 @@ function Checklist({
       className="flex w-full max-w-sm flex-col gap-2"
     >
       <div className="flex items-center justify-between gap-4">
-        <p className="text-sm font-medium">Release 1.0, 4 pieces in review</p>
+        <p className="text-sm font-medium">Maré 2.4, 4 changes in review</p>
         <CollapsibleTrigger
           render={<Button variant="ghost" size="icon-sm" />}
-          aria-label="Show all pieces in review"
+          aria-label="Show all changes in review"
         >
           <ChevronsUpDownIcon />
         </CollapsibleTrigger>
       </div>
       <Item variant="outline" size="sm">
         <ItemContent>
-          <ItemTitle>Button</ItemTitle>
+          <ItemTitle>New booking flow</ItemTitle>
         </ItemContent>
       </Item>
       <CollapsibleContent className="flex flex-col gap-2">
-        {inReview.map((piece) => (
-          <Item key={piece} variant="outline" size="sm">
+        {inReview.map((change) => (
+          <Item key={change} variant="outline" size="sm">
             <ItemContent>
-              <ItemTitle>{piece}</ItemTitle>
+              <ItemTitle>{change}</ItemTitle>
             </ItemContent>
           </Item>
         ))}

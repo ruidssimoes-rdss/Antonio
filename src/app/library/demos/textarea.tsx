@@ -33,16 +33,16 @@ function TextareaDemo() {
         <Textarea
           id="textarea-notes"
           rows={4}
-          defaultValue="Release 1.0 adds Day and Night modes to every piece in the Library."
+          defaultValue="Maré 2.4 adds tide alerts and group bookings at every school on the coast."
         />
-        <FieldDescription>Shown on the Releases page.</FieldDescription>
+        <FieldDescription>Shown in the app after the update.</FieldDescription>
       </Field>
     </Row>
     <Row label="Invalid">
       <Field className="max-w-sm" data-invalid>
-        <FieldLabel htmlFor="textarea-invalid">Token note</FieldLabel>
+        <FieldLabel htmlFor="textarea-invalid">Refund note</FieldLabel>
         <Textarea id="textarea-invalid" aria-invalid placeholder="Add a note" />
-        <FieldError>Add a note before saving neutral/control-hover.</FieldError>
+        <FieldError>Add a note before refunding booking MR-4820.</FieldError>
       </Field>
     </Row>
     <Row label="Disabled">
@@ -51,7 +51,7 @@ function TextareaDemo() {
         <Textarea
           id="textarea-disabled"
           disabled
-          defaultValue="Release 1.0 is tagged. Notes are locked."
+          defaultValue="Maré 2.4 is tagged. Notes are locked."
         />
       </Field>
     </Row>

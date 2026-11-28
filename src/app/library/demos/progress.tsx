@@ -23,15 +23,15 @@ function ProgressDemo() {
       </Row>
       <Row label="With a label and value">
         <Progress value={56} className="w-full max-w-md">
-          <ProgressLabel>Release 1.0</ProgressLabel>
+          <ProgressLabel>Maré 2.4</ProgressLabel>
           <ProgressValue />
         </Progress>
       </Row>
       <Row label="Controlled">
         <div className="flex w-full max-w-md flex-col gap-4">
-          <Progress value={value} aria-label="Pieces reviewed" />
+          <Progress value={value} aria-label="Bookings confirmed" />
           <Slider
-            aria-label="Pieces reviewed"
+            aria-label="Bookings confirmed"
             value={[value]}
             onValueChange={(next) => setValue(typeof next === "number" ? next : next[0])}
             min={0}

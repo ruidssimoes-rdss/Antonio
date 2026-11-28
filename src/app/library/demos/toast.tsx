@@ -7,13 +7,13 @@ import { Row } from "./row"
 
 function showWithAction() {
   const id = toast.add({
-    title: "Token deleted",
-    description: "neutral/control-hover was removed from Foundations.",
+    title: "Booking cancelled",
+    description: "Booking MR-4820 was removed from Sat 5 Dec.",
     actionProps: {
       children: "Undo",
       onClick() {
         toast.close(id)
-        toast.add({ description: "neutral/control-hover is back." })
+        toast.add({ description: "Booking MR-4820 is back." })
       },
     },
   })
@@ -22,12 +22,12 @@ function showWithAction() {
 function showPromise() {
   toast.promise(
     new Promise<{ name: string }>((resolve) => {
-      window.setTimeout(() => resolve({ name: "Release 1.0" }), 2000)
+      window.setTimeout(() => resolve({ name: "Maré 2.4" }), 2000)
     }),
     {
-      loading: "Tagging Release 1.0",
+      loading: "Tagging Maré 2.4",
       success: (data) => `${data.name} tagged.`,
-      error: "Could not tag Release 1.0.",
+      error: "Could not tag Maré 2.4.",
     }
   )
 }
@@ -40,8 +40,8 @@ function ToastDemo() {
         variant="outline"
         onClick={() =>
           toast.add({
-            title: "Library updated",
-            description: "63 pieces now follow the stock theme.",
+            title: "Timetable updated",
+            description: "12 lessons now start 30 minutes later.",
           })
         }
       >
@@ -54,8 +54,8 @@ function ToastDemo() {
         onClick={() =>
           toast.add({
             type: "success",
-            title: "Token saved",
-            description: "neutral/control-hover is #E1E1E1 in Day mode.",
+            title: "Lesson saved",
+            description: "Beginner, Ericeira is €45.00 per student.",
           })
         }
       >
@@ -66,7 +66,7 @@ function ToastDemo() {
         onClick={() =>
           toast.add({
             type: "info",
-            title: "Release 1.0",
+            title: "Maré 2.4",
             description: "Tag due Fri 4 Dec.",
           })
         }
@@ -78,8 +78,8 @@ function ToastDemo() {
         onClick={() =>
           toast.add({
             type: "warning",
-            title: "Night mode missing",
-            description: "Card has no Night value for its border.",
+            title: "Weather hold",
+            description: "Swell in Peniche is over 3 m on Sat 5 Dec.",
           })
         }
       >
@@ -90,7 +90,7 @@ function ToastDemo() {
         onClick={() =>
           toast.add({
             type: "error",
-            title: "Could not save token",
+            title: "Could not save lesson",
             description: "Check the name and try again.",
           })
         }
@@ -100,7 +100,7 @@ function ToastDemo() {
     </Row>
     <Row label="With action">
       <Button variant="outline" onClick={showWithAction}>
-        Delete token
+        Cancel booking
       </Button>
     </Row>
     <Row label="Loading, then done">

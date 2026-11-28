@@ -26,26 +26,26 @@ import {
 
 import { Row } from "./row"
 
-function KitCommands() {
+function MareCommands() {
   return (
     <Command>
-      <CommandInput placeholder="Search pieces, tokens and actions" />
+      <CommandInput placeholder="Search bookings, schools and actions" />
       <CommandList>
         <CommandEmpty>Nothing matches that.</CommandEmpty>
         <CommandGroup heading="Go to">
           <CommandItem>
             <BookOpenIcon />
-            <span>Library</span>
-            <CommandShortcut>⌘L</CommandShortcut>
+            <span>Bookings</span>
+            <CommandShortcut>⌘B</CommandShortcut>
           </CommandItem>
           <CommandItem>
             <PaletteIcon />
-            <span>Foundations</span>
-            <CommandShortcut>⌘F</CommandShortcut>
+            <span>Schools</span>
+            <CommandShortcut>⌘S</CommandShortcut>
           </CommandItem>
           <CommandItem>
             <LayersIcon />
-            <span>Button</span>
+            <span>Ericeira</span>
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />
@@ -60,7 +60,7 @@ function KitCommands() {
           </CommandItem>
           <CommandItem disabled>
             <TagIcon />
-            <span>Tag Release 1.0</span>
+            <span>Tag Maré 2.4</span>
           </CommandItem>
         </CommandGroup>
       </CommandList>
@@ -76,7 +76,7 @@ function CommandDemo() {
     <Row label="Inline">
       <Card className="w-full max-w-sm p-0">
         <CardContent className="p-0">
-          <KitCommands />
+          <MareCommands />
         </CardContent>
       </Card>
     </Row>
@@ -88,9 +88,9 @@ function CommandDemo() {
         open={open}
         onOpenChange={setOpen}
         title="Command menu"
-        description="Search pieces, tokens and actions."
+        description="Search bookings, schools and actions."
       >
-        <KitCommands />
+        <MareCommands />
       </CommandDialog>
     </Row>
     </>

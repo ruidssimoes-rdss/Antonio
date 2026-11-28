@@ -9,20 +9,20 @@ function TimePickerDemo() {
   return (
     <>
       <Row label="24 hour">
-        <TimePicker aria-label="Standup" defaultValue="14:30" />
+        <TimePicker aria-label="Ericeira lesson" defaultValue="14:30" />
       </Row>
       <Row label="12 hour">
-        <TimePicker aria-label="Review call" hourCycle={12} defaultValue="09:00" />
-        <TimePicker aria-label="Release call" hourCycle={12} defaultValue="16:45" />
+        <TimePicker aria-label="Call with Miguel Costa" hourCycle={12} defaultValue="09:00" />
+        <TimePicker aria-label="Maré 2.4 review" hourCycle={12} defaultValue="16:45" />
       </Row>
       <Row label="Step of 15 minutes">
-        <TimePicker aria-label="Slot" step={15} defaultValue="10:15" />
+        <TimePicker aria-label="Lesson slot" step={15} defaultValue="10:15" />
       </Row>
       <Row label="Every 5 minutes">
         <TimePicker aria-label="Tide check" step={5} defaultValue="07:35" />
       </Row>
       <Row label="Empty">
-        <TimePicker aria-label="Reminder" />
+        <TimePicker aria-label="Tide reminder" />
       </Row>
       <Row label="Invalid, outside lesson hours">
         <div className="flex flex-col gap-2">
@@ -31,10 +31,10 @@ function TimePickerDemo() {
         </div>
       </Row>
       <Row label="Disabled">
-        <TimePicker aria-label="Standup, disabled" defaultValue="14:30" disabled />
+        <TimePicker aria-label="Ericeira lesson, disabled" defaultValue="14:30" disabled />
       </Row>
       <Row label="Date Time Picker">
-        <DateTimePicker aria-label="Release tag" defaultDate={new Date(2026, 11, 4)} defaultTime="16:00" step={15} />
+        <DateTimePicker aria-label="Maré 2.4 tag" defaultDate={new Date(2026, 11, 4)} defaultTime="16:00" step={15} />
       </Row>
     </>
   )

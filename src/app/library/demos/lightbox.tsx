@@ -47,15 +47,15 @@ function Page({ thumb = false }: { thumb?: boolean }) {
       ) : (
         <>
           <p className="text-xs text-muted-foreground">Release notes, page 1 of 6</p>
-          <p className="text-lg font-medium">Release 1.0</p>
+          <p className="text-lg font-medium">Maré 2.4</p>
           <p className="text-sm/6 text-muted-foreground">
-            Release 1.0 brings the data pieces: Data Table, Description List, Stat Card, Timeline, Diff, Tree View,
-            Lightbox and Truncate. Each follows Day and Night and keeps to the Night ceiling.
+            Maré 2.4 brings weather holds: when swell or wind turns, a lesson moves to the next good morning and every
+            booked student hears first. Schools see the hold on their calendar, and payouts follow the new date.
           </p>
           <p className="text-sm/6 text-muted-foreground">
-            Controls are 28px high with 6px corners. Cards take 12px corners. Weights are 400 and 500 only.
+            Refunds reach the card in 3 days. Tide times now show for every beach from Ericeira to Sagres.
           </p>
-          <p className="mt-auto text-xs text-muted-foreground">Prepared by Tomás Amaro, Fri 27 Nov 2026</p>
+          <p className="mt-auto text-xs text-muted-foreground">Prepared by António Ferreira, Fri 27 Nov 2026</p>
         </>
       )}
     </div>
@@ -65,9 +65,9 @@ function Page({ thumb = false }: { thumb?: boolean }) {
 const full = "h-full max-h-[40rem] w-auto max-w-full"
 
 const items: LightboxItem[] = [
-  { id: "dawn", title: "Dawn over the ridge", caption: "Cover for the Day theme, 1600 by 1000.", content: <Plate scene={scenes[0]} className={full} /> },
-  { id: "noon", title: "Low hills at noon", caption: "Library banner, cropped for the overview.", content: <Plate scene={scenes[1]} className={full} /> },
-  { id: "dusk", title: "Dusk", caption: "Cover for the Night theme.", content: <Plate scene={scenes[2]} className={full} /> },
+  { id: "dawn", title: "Dawn at Baleal", caption: "Cover for the Peniche school page, 1600 by 1000.", content: <Plate scene={scenes[0]} className={full} /> },
+  { id: "noon", title: "Low tide at noon", caption: "App banner, cropped for the home screen.", content: <Plate scene={scenes[1]} className={full} /> },
+  { id: "dusk", title: "Dusk", caption: "Cover for the Sagres school page.", content: <Plate scene={scenes[2]} className={full} /> },
   { id: "notes", title: "Release notes.pdf", caption: "Page 1 of 6, shown the same way as an image.", content: <Page /> },
 ]
 

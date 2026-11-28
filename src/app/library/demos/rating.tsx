@@ -12,12 +12,12 @@ function RatingDemo() {
     <>
       <Row label="Pick a rating, arrow keys move it">
         <div className="flex items-center gap-3">
-          <Rating aria-label="Rate Date Picker" value={score} onValueChange={setScore} />
+          <Rating aria-label="Rate the Beginner lesson" value={score} onValueChange={setScore} />
           <span className="w-10 text-sm text-muted-foreground tabular-nums">{score} of 5</span>
         </div>
       </Row>
       <Row label="Empty">
-        <Rating aria-label="Rate Time Picker" />
+        <Rating aria-label="Rate Miguel Costa" />
       </Row>
       <Row label="Read only">
         <div className="flex items-center gap-3">
@@ -38,7 +38,7 @@ function RatingDemo() {
         </div>
       </Row>
       <Row label="Disabled">
-        <Rating aria-label="Rate Toast, disabled" defaultValue={4} disabled />
+        <Rating aria-label="Rate the Private lesson, disabled" defaultValue={4} disabled />
       </Row>
     </>
   )

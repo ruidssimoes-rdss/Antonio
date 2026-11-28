@@ -10,24 +10,24 @@ function StepperDemo() {
           <StepperItem status="done" title="Draft" description="Notes written" />
           <StepperItem status="done" title="Review" description="Two approvals" />
           <StepperItem status="current" title="Tag" description="Due Fri 4 Dec" />
-          <StepperItem status="upcoming" title="Publish" description="To the Library" />
+          <StepperItem status="upcoming" title="Publish" description="To web and iOS" />
         </Stepper>
       </Row>
       <Row label="Horizontal, with an error step">
         <Stepper aria-label="Import steps">
           <StepperItem status="done" title="Upload" />
-          <StepperItem status="error" title="Check tokens" />
-          <StepperItem status="upcoming" title="Map names" />
+          <StepperItem status="error" title="Check prices" />
+          <StepperItem status="upcoming" title="Map schools" />
           <StepperItem status="upcoming" title="Import" />
         </Stepper>
       </Row>
       <Row label="Vertical, with descriptions">
         <Stepper orientation="vertical" aria-label="Setup steps" className="w-80">
-          <StepperItem status="done" title="Create the project" description="António, owned by Tomás Amaro." />
-          <StepperItem status="done" title="Add Foundations" description="Colour, type, corners and spacing." />
-          <StepperItem status="error" title="Connect the icons" description="IconMCP did not answer. Try again." />
-          <StepperItem status="current" title="Add pieces" description="104 of 120 in the Library." />
-          <StepperItem status="upcoming" title="Tag Release 1.0" description="Due Fri 4 Dec." />
+          <StepperItem status="done" title="Add the school" description="Ericeira, added by Beatriz Lopes." />
+          <StepperItem status="done" title="Add instructors" description="Miguel Costa and two others." />
+          <StepperItem status="error" title="Connect payouts" description="The bank did not answer. Try again." />
+          <StepperItem status="current" title="Add lessons" description="8 of 12 on the timetable." />
+          <StepperItem status="upcoming" title="Open bookings" description="From Sat 5 Dec." />
         </Stepper>
       </Row>
     </div>

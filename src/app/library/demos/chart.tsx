@@ -13,38 +13,38 @@ import {
 
 import { Row } from "./row"
 
-const piecesData = [
-  { month: "Jul", built: 6, tweaked: 2 },
-  { month: "Aug", built: 11, tweaked: 4 },
-  { month: "Sep", built: 9, tweaked: 7 },
-  { month: "Oct", built: 14, tweaked: 5 },
-  { month: "Nov", built: 23, tweaked: 9 },
+const lessonsData = [
+  { month: "Jul", beginner: 184, improver: 62 },
+  { month: "Aug", beginner: 241, improver: 95 },
+  { month: "Sep", beginner: 207, improver: 113 },
+  { month: "Oct", beginner: 146, improver: 71 },
+  { month: "Nov", beginner: 88, improver: 42 },
 ]
 
-const piecesConfig = {
-  built: { label: "Built", color: "var(--chart-1)" },
-  tweaked: { label: "Tweaked", color: "var(--chart-2)" },
+const lessonsConfig = {
+  beginner: { label: "Beginner", color: "var(--chart-1)" },
+  improver: { label: "Improver", color: "var(--chart-2)" },
 } satisfies ChartConfig
 
-const tokensData = [
-  { month: "Jul", day: 12, night: 8 },
-  { month: "Aug", day: 28, night: 19 },
-  { month: "Sep", day: 41, night: 33 },
-  { month: "Oct", day: 52, night: 47 },
-  { month: "Nov", day: 64, night: 64 },
+const bookingsData = [
+  { month: "Jul", web: 141, ios: 105 },
+  { month: "Aug", web: 188, ios: 148 },
+  { month: "Sep", web: 172, ios: 148 },
+  { month: "Oct", web: 119, ios: 98 },
+  { month: "Nov", web: 69, ios: 61 },
 ]
 
-const tokensConfig = {
-  day: { label: "Day tokens", color: "var(--chart-3)" },
-  night: { label: "Night tokens", color: "var(--chart-5)" },
+const bookingsConfig = {
+  web: { label: "Web", color: "var(--chart-3)" },
+  ios: { label: "iOS", color: "var(--chart-5)" },
 } satisfies ChartConfig
 
 function ChartDemo() {
   return (
     <>
-    <Row label="Bar, pieces built per month">
-      <ChartContainer config={piecesConfig} className="h-64 w-full max-w-xl">
-        <BarChart accessibilityLayer data={piecesData}>
+    <Row label="Bar, lessons booked per month">
+      <ChartContainer config={lessonsConfig} className="h-64 w-full max-w-xl">
+        <BarChart accessibilityLayer data={lessonsData}>
           <CartesianGrid vertical={false} />
           <XAxis
             dataKey="month"
@@ -57,16 +57,16 @@ function ChartDemo() {
             content={<ChartTooltipContent indicator="dashed" />}
           />
           <ChartLegend content={<ChartLegendContent />} />
-          <Bar dataKey="built" fill="var(--color-built)" radius={4} />
-          <Bar dataKey="tweaked" fill="var(--color-tweaked)" radius={4} />
+          <Bar dataKey="beginner" fill="var(--color-beginner)" radius={4} />
+          <Bar dataKey="improver" fill="var(--color-improver)" radius={4} />
         </BarChart>
       </ChartContainer>
     </Row>
-    <Row label="Line, tokens per mode">
-      <ChartContainer config={tokensConfig} className="h-64 w-full max-w-xl">
+    <Row label="Line, bookings per platform">
+      <ChartContainer config={bookingsConfig} className="h-64 w-full max-w-xl">
         <LineChart
           accessibilityLayer
-          data={tokensData}
+          data={bookingsData}
           margin={{ left: 12, right: 12 }}
         >
           <CartesianGrid vertical={false} />
@@ -79,16 +79,16 @@ function ChartDemo() {
           <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
           <ChartLegend content={<ChartLegendContent />} />
           <Line
-            dataKey="day"
+            dataKey="web"
             type="monotone"
-            stroke="var(--color-day)"
+            stroke="var(--color-web)"
             strokeWidth={2}
             dot={false}
           />
           <Line
-            dataKey="night"
+            dataKey="ios"
             type="monotone"
-            stroke="var(--color-night)"
+            stroke="var(--color-ios)"
             strokeWidth={2}
             dot={false}
           />

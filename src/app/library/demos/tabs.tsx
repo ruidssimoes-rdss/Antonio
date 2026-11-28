@@ -7,18 +7,18 @@ function TabsDemo() {
     <Tabs defaultValue="overview" className="w-96 max-w-full">
       <TabsList>
         <TabsTrigger value="overview">Overview</TabsTrigger>
-        <TabsTrigger value="pieces">Pieces</TabsTrigger>
-        <TabsTrigger value="tokens">Tokens</TabsTrigger>
+        <TabsTrigger value="lessons">Lessons</TabsTrigger>
+        <TabsTrigger value="kit">Kit</TabsTrigger>
       </TabsList>
       <TabsContent value="overview" className="text-muted-foreground">
-        Twelve core pieces, in light and dark.
+        Six schools on the coast, from Nazaré to Sagres.
       </TabsContent>
-      <TabsContent value="pieces" className="text-muted-foreground">
-        Button, Field, Select, Checkbox, Switch, Tabs, Badge, Table, Card,
-        Dialog, Menu and Nav item.
+      <TabsContent value="lessons" className="text-muted-foreground">
+        Beginner, Improver and Private, in Ericeira, Peniche, Costa da
+        Caparica, Carcavelos, Nazaré and Sagres.
       </TabsContent>
-      <TabsContent value="tokens" className="text-muted-foreground">
-        Every colour, radius and type size lives in one theme file.
+      <TabsContent value="kit" className="text-muted-foreground">
+        Every lesson includes a board and a wetsuit in the right size.
       </TabsContent>
     </Tabs>
     </>

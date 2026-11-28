@@ -9,15 +9,15 @@ import {
 
 import { Row } from "./row"
 
-const modes = ["Day", "Night", "Both"]
+const modes = ["Ericeira", "Peniche, Baleal", "Costa da Caparica", "Carcavelos", "Nazaré", "Sagres"]
 
 function SelectDemo() {
   return (
     <>
       <Row label="With a label">
         <Field className="w-80">
-          <FieldLabel htmlFor="select-mode">Mode</FieldLabel>
-          <Select defaultValue="Day">
+          <FieldLabel htmlFor="select-mode">School</FieldLabel>
+          <Select defaultValue="Ericeira">
             <SelectTrigger id="select-mode" className="w-full">
               <SelectValue />
             </SelectTrigger>
@@ -32,8 +32,8 @@ function SelectDemo() {
         </Field>
       </Row>
       <Row label="Plain and disabled">
-        <Select defaultValue="Day">
-          <SelectTrigger aria-label="Mode" className="w-80">
+        <Select defaultValue="Ericeira">
+          <SelectTrigger aria-label="School" className="w-80">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -44,8 +44,8 @@ function SelectDemo() {
             ))}
           </SelectContent>
         </Select>
-        <Select defaultValue="Day" disabled>
-          <SelectTrigger aria-label="Mode, disabled" className="w-80">
+        <Select defaultValue="Ericeira" disabled>
+          <SelectTrigger aria-label="School, disabled" className="w-80">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

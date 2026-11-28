@@ -109,7 +109,7 @@ function ToolbarDemo() {
         </div>
       </Row>
       <Row label="With a disabled item">
-        <Toolbar aria-label="Review">
+        <Toolbar aria-label="Maré 2.4 review">
           <ToolbarButton>Approve</ToolbarButton>
           <ToolbarButton>Request changes</ToolbarButton>
           <ToolbarSeparator />

@@ -160,7 +160,7 @@ function TypeSpecimen() {
     <div className="flex w-160 max-w-full flex-col">
       {rows.map(({ name, spec, className, use }) => (
         <div key={name} className="grid grid-cols-[1fr_96px_200px] items-baseline gap-4 border-b border-border py-4 last:border-b-0">
-          <span className={cn("truncate", className)}>{name === "Display" ? "Foundations" : `${name}, set in Inter`}</span>
+          <span className={cn("truncate", className)}>{name === "Display" ? "Foundations" : `${name}: Ericeira, 08:30`}</span>
           <span className="text-sm text-muted-foreground tabular-nums">{spec}</span>
           <span className="text-sm text-muted-foreground">{use}</span>
         </div>
@@ -229,7 +229,7 @@ function CornersSpecimen() {
       </div>
       <Block title="Outer corner equals inner corner plus padding: 12 = 6 + 6">
         <div className="w-72 rounded-xl bg-accent p-1.5">
-          <div className="flex h-[30px] items-center rounded-md bg-background px-2 text-sm">A row inside a card</div>
+          <div className="flex h-[30px] items-center rounded-md bg-background px-2 text-sm">Beginner lesson, Ericeira</div>
         </div>
       </Block>
     </div>
@@ -319,9 +319,9 @@ function StatesSpecimen() {
       </div>
       <Block title="Rows: rest, hover, selected">
         <div className="flex w-60 flex-col gap-0.5">
-          <span className="flex h-[30px] items-center rounded-md px-2.5 text-sm">Accordion</span>
-          <span className="flex h-[30px] items-center rounded-md bg-muted px-2.5 text-sm">Alert</span>
-          <span className="flex h-[30px] items-center rounded-md bg-selected px-2.5 text-sm font-medium">Badge</span>
+          <span className="flex h-[30px] items-center rounded-md px-2.5 text-sm">Bookings</span>
+          <span className="flex h-[30px] items-center rounded-md bg-muted px-2.5 text-sm">Schools</span>
+          <span className="flex h-[30px] items-center rounded-md bg-selected px-2.5 text-sm font-medium">Instructors</span>
         </div>
       </Block>
     </div>
@@ -463,8 +463,8 @@ function DayAndNightSpecimen() {
               </CardHeader>
               <CardContent className="flex flex-col gap-4">
                 <div className="flex flex-col gap-1">
-                  <p className="text-sm font-medium">Release 1.0</p>
-                  <p className="text-sm text-muted-foreground">64 pieces, tagged Fri 4 Dec.</p>
+                  <p className="text-sm font-medium">Maré 2.4</p>
+                  <p className="text-sm text-muted-foreground">In review, tag due Fri 4 Dec.</p>
                 </div>
                 <div className="flex gap-2">
                   <Button tabIndex={-1}>Publish</Button>

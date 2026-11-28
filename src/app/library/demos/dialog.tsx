@@ -19,24 +19,24 @@ function DialogDemo() {
     <>
     <Row label="With a form">
       <Dialog>
-        <DialogTrigger render={<Button />}>New token</DialogTrigger>
+        <DialogTrigger render={<Button />}>New instructor</DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>New token</DialogTitle>
+            <DialogTitle>New instructor</DialogTitle>
           </DialogHeader>
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="token-name">Name</FieldLabel>
-              <Input id="token-name" defaultValue="neutral/control-hover" />
+              <FieldLabel htmlFor="instructor-name">Name</FieldLabel>
+              <Input id="instructor-name" defaultValue="Miguel Costa" />
             </Field>
             <div className="grid grid-cols-2 gap-4">
               <Field>
-                <FieldLabel htmlFor="token-day">Day</FieldLabel>
-                <Input id="token-day" defaultValue="#E1E1E1" />
+                <FieldLabel htmlFor="instructor-school">School</FieldLabel>
+                <Input id="instructor-school" defaultValue="Ericeira" />
               </Field>
               <Field>
-                <FieldLabel htmlFor="token-night">Night</FieldLabel>
-                <Input id="token-night" defaultValue="#353535" />
+                <FieldLabel htmlFor="instructor-level">Teaches</FieldLabel>
+                <Input id="instructor-level" defaultValue="Beginner" />
               </Field>
             </div>
           </FieldGroup>
@@ -44,7 +44,7 @@ function DialogDemo() {
             <DialogClose render={<Button variant="secondary" />}>
               Cancel
             </DialogClose>
-            <DialogClose render={<Button />}>Add token</DialogClose>
+            <DialogClose render={<Button />}>Add instructor</DialogClose>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -52,14 +52,14 @@ function DialogDemo() {
     <Row label="Confirmation, no close button">
       <Dialog>
         <DialogTrigger render={<Button variant="secondary" />}>
-          Delete variant
+          Delete school
         </DialogTrigger>
         <DialogContent showCloseButton={false} className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>Delete variant?</DialogTitle>
+            <DialogTitle>Delete school?</DialogTitle>
           </DialogHeader>
           <DialogDescription>
-            This deletes Badge icon only and its 3 examples. This cannot be
+            This deletes Nazaré and its 3 instructors. This cannot be
             undone.
           </DialogDescription>
           <DialogFooter>
@@ -67,7 +67,7 @@ function DialogDemo() {
               Cancel
             </DialogClose>
             <DialogClose render={<Button variant="destructive" />}>
-              Delete variant
+              Delete school
             </DialogClose>
           </DialogFooter>
         </DialogContent>

@@ -15,7 +15,7 @@ function SwitchDemo() {
     <Row label="With a label">
       <div className="flex items-center gap-2">
         <Switch id="switch-library" defaultChecked />
-        <Label htmlFor="switch-library">Show in Library</Label>
+        <Label htmlFor="switch-library">Show in the app</Label>
       </div>
     </Row>
     </>

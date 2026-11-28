@@ -30,22 +30,22 @@ function PageHeaderDemo() {
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem>
-                <BreadcrumbLink href="#">Projects</BreadcrumbLink>
+                <BreadcrumbLink href="#">Releases</BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
-                <BreadcrumbLink href="#">António</BreadcrumbLink>
+                <BreadcrumbLink href="#">Maré app</BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
-                <BreadcrumbPage>Release 1.0</BreadcrumbPage>
+                <BreadcrumbPage>Maré 2.4</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
           <PageHeaderRow>
             <PageHeaderContent>
-              <PageHeaderTitle>Release 1.0</PageHeaderTitle>
-              <PageHeaderDescription>Owned by Tomás Amaro. Tag due Fri 4 Dec.</PageHeaderDescription>
+              <PageHeaderTitle>Maré 2.4</PageHeaderTitle>
+              <PageHeaderDescription>Owned by Tiago Mendes. Tag due Fri 4 Dec.</PageHeaderDescription>
             </PageHeaderContent>
             <PageHeaderActions
               secondary={[
@@ -61,12 +61,12 @@ function PageHeaderDemo() {
         <PageHeader>
           <PageHeaderRow>
             <PageHeaderContent>
-              <PageHeaderTitle>Tokens</PageHeaderTitle>
-              <PageHeaderDescription>1,248 tokens across Day and Night.</PageHeaderDescription>
+              <PageHeaderTitle>Bookings</PageHeaderTitle>
+              <PageHeaderDescription>1,248 bookings across six schools.</PageHeaderDescription>
             </PageHeaderContent>
             <PageHeaderActions
-              secondary={[{ label: "Delete unused", icon: TrashIcon, variant: "destructive" }]}
-              primary={{ label: "New token", icon: PlusIcon }}
+              secondary={[{ label: "Delete drafts", icon: TrashIcon, variant: "destructive" }]}
+              primary={{ label: "New booking", icon: PlusIcon }}
             />
           </PageHeaderRow>
         </PageHeader>

@@ -24,9 +24,9 @@ import { Spinner } from "@/components/ui/spinner"
 import { Row } from "./row"
 
 const files = [
-  { name: "release-1.0-notes.pdf", meta: "PDF · 240 KB", Icon: FileTextIcon },
-  { name: "tokens.json", meta: "JSON · 18 KB", Icon: FileCodeIcon },
-  { name: "foundations.zip", meta: "ZIP · 4.2 MB", Icon: FileArchiveIcon },
+  { name: "mare-2.4-notes.pdf", meta: "PDF · 240 KB", Icon: FileTextIcon },
+  { name: "tide-tables.json", meta: "JSON · 18 KB", Icon: FileCodeIcon },
+  { name: "school-photos.zip", meta: "ZIP · 4.2 MB", Icon: FileArchiveIcon },
 ]
 
 function AttachmentDemo() {
@@ -79,7 +79,7 @@ function AttachmentDemo() {
             <ClockIcon />
           </AttachmentMedia>
           <AttachmentContent>
-            <AttachmentTitle>button-specs.pdf</AttachmentTitle>
+            <AttachmentTitle>invoice-1207.pdf</AttachmentTitle>
             <AttachmentDescription>Ready to upload</AttachmentDescription>
           </AttachmentContent>
         </Attachment>
@@ -88,7 +88,7 @@ function AttachmentDemo() {
             <Spinner />
           </AttachmentMedia>
           <AttachmentContent>
-            <AttachmentTitle>foundations.zip</AttachmentTitle>
+            <AttachmentTitle>school-photos.zip</AttachmentTitle>
             <AttachmentDescription>Uploading · 64%</AttachmentDescription>
           </AttachmentContent>
         </Attachment>
@@ -97,8 +97,8 @@ function AttachmentDemo() {
             <FileCodeIcon />
           </AttachmentMedia>
           <AttachmentContent>
-            <AttachmentTitle>tokens.json</AttachmentTitle>
-            <AttachmentDescription>Reading tokens</AttachmentDescription>
+            <AttachmentTitle>tide-tables.json</AttachmentTitle>
+            <AttachmentDescription>Reading tides</AttachmentDescription>
           </AttachmentContent>
         </Attachment>
         <Attachment state="error" className="w-full">
@@ -106,14 +106,14 @@ function AttachmentDemo() {
             <FileWarningIcon />
           </AttachmentMedia>
           <AttachmentContent>
-            <AttachmentTitle>night-theme.css</AttachmentTitle>
+            <AttachmentTitle>wetsuit-sizes.csv</AttachmentTitle>
             <AttachmentDescription>Upload failed. Try again.</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
-            <AttachmentAction aria-label="Retry night-theme.css">
+            <AttachmentAction aria-label="Retry wetsuit-sizes.csv">
               <RefreshCwIcon />
             </AttachmentAction>
-            <AttachmentAction aria-label="Remove night-theme.css">
+            <AttachmentAction aria-label="Remove wetsuit-sizes.csv">
               <XIcon />
             </AttachmentAction>
           </AttachmentActions>
@@ -123,7 +123,7 @@ function AttachmentDemo() {
             <CheckIcon />
           </AttachmentMedia>
           <AttachmentContent>
-            <AttachmentTitle>release-1.0-notes.pdf</AttachmentTitle>
+            <AttachmentTitle>mare-2.4-notes.pdf</AttachmentTitle>
             <AttachmentDescription>Uploaded · 240 KB</AttachmentDescription>
           </AttachmentContent>
         </Attachment>
