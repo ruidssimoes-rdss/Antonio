@@ -41,7 +41,7 @@ function ToolbarDemo() {
   return (
     <>
       <Row label="Formatting: one Tab stop, arrow keys move between items">
-        <Toolbar aria-label="Text formatting">
+        <Toolbar aria-label="Text formatting" className="max-w-full flex-wrap">
           <DropdownMenu>
             <DropdownMenuTrigger render={<ToolbarButton />}>
               Body
