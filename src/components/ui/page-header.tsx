@@ -15,7 +15,8 @@ import {
 // Page Header: an optional Breadcrumb, the page title, a subtitle and the
 // page's actions. It is a size container, so it answers its own width, not
 // the window's: below 448px the secondary actions fold into a More menu and
-// only the primary action stays on screen.
+// only the primary action stays on screen; below 384px (a phone) the title
+// row stacks too, title and subtitle above, the actions under them.
 
 // size "section" heads a part of a page instead: its title is an h2 in the
 // body size, weight 500.
@@ -44,7 +45,7 @@ function PageHeaderRow({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="page-header-row"
-      className={cn("flex min-w-0 items-start justify-between gap-4", className)}
+      className={cn("flex min-w-0 flex-col items-start gap-3 @sm/page-header:flex-row @sm/page-header:justify-between @sm/page-header:gap-4", className)}
       {...props}
     />
   )
