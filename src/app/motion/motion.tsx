@@ -319,7 +319,7 @@ ${src.pageTransitions}
 ${src.drum}
 
 /* Each word, 700 on the drum curve */
-transition-[opacity,filter] duration-700 ease-[cubic-bezier(.2,.7,.2,1)]
+transition-[opacity,filter] duration-700 ease-drum
 
 /* Pauses while hovered. Reduced motion: only the active
    word shows, nothing moves, no blur. */`,
@@ -371,7 +371,7 @@ ${src.ripple}
     Stage: SidebarStage,
     code: `/* sidebar.tsx, offcanvas. The panel stays at left 0; the gap
    closes and the inset slides over it (z 11 over 10). */
-transition-[width] duration-move ease-in-out motion-reduce:transition-none
+transition-[width] duration-move ease-even motion-reduce:transition-none
 
 /* The panel is invisible after the 300 and inert at once,
    shown at once on open. */

@@ -136,7 +136,7 @@ function Ticks({
             style={{ transitionDelay: rippleDelay(distance, farthest, visible) }}
             className={cn(
               "rounded-full transition-opacity motion-reduce:transition-none",
-              visible ? "opacity-100 duration-150" : "opacity-0 duration-300",
+              visible ? "opacity-100 duration-quick" : "opacity-0 duration-move",
               tickClass(distance, axis)
             )}
           />

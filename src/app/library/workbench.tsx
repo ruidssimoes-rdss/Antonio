@@ -306,7 +306,7 @@ function Workbench({
         aria-label="Preview"
         className={cn(
           "flex min-h-[480px] min-w-0 flex-1 flex-col xl:relative xl:z-10 xl:min-h-0 xl:w-[58%] xl:flex-none xl:border-r xl:border-border xl:bg-background xl:in-data-[code-panel=closed]:w-[calc(100%+1px)]",
-          mounted && "xl:transition-[width] xl:duration-move xl:ease-in-out motion-reduce:transition-none"
+          mounted && "xl:transition-[width] xl:duration-move xl:ease-even motion-reduce:transition-none"
         )}
       >
         <PreviewBar

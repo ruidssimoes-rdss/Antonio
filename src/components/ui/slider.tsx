@@ -408,7 +408,7 @@ function Slider({
                   }}
                   className={cn(
                     "absolute top-0 w-px transition-opacity motion-reduce:transition-none",
-                    rulerOn ? "opacity-100 duration-150" : "opacity-0 duration-300",
+                    rulerOn ? "opacity-100 duration-quick" : "opacity-0 duration-move",
                     tickClass(rulerOn ? Math.abs(i - current) : undefined, tick.major)
                   )}
                 />
@@ -439,6 +439,8 @@ function Slider({
               index={index}
               data-slot="slider-thumb"
               getAriaValueText={() => show(v)}
+              // The slider's own name reaches its input, where it is read.
+              getAriaLabel={props["aria-label"] ? () => props["aria-label"] ?? "" : undefined}
               className="group/thumb z-10 flex size-7 items-center justify-center outline-none"
             >
               <div
@@ -459,7 +461,7 @@ function Slider({
                     aria-hidden="true"
                     style={{ transform: "translateX(-50%)" }}
                     className={cn(
-                      "pointer-events-none absolute bottom-[calc(100%+6px)] left-1/2 flex h-[22px] origin-bottom items-center rounded-md bg-primary px-2 text-xs font-medium whitespace-nowrap text-primary-foreground tabular-nums transition-opacity duration-100 motion-reduce:transition-none",
+                      "pointer-events-none absolute bottom-[calc(100%+6px)] left-1/2 flex h-[22px] origin-bottom items-center rounded-md bg-primary px-2 text-xs font-medium whitespace-nowrap text-primary-foreground tabular-nums transition-opacity duration-overlay motion-reduce:transition-none",
                       held && index === active ? "opacity-100" : "opacity-0"
                     )}
                   >

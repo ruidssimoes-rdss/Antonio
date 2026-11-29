@@ -174,6 +174,8 @@ function LibrarySidebar({ links, label }: { links: SidebarLink[]; label: string 
     const saved = readFilter(label)
     if (saved) {
       restoring.current = true
+      // Restored here on purpose: before paint, so the list does not flash.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setText(saved)
     } else writeFilter(label, "")
   }, [label])

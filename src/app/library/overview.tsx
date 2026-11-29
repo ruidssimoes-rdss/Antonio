@@ -178,7 +178,7 @@ function ListView({ items }: { items: OverviewItem[] }) {
       style={style}
       className="relative hidden grid-flow-col grid-cols-2 grid-rows-[repeat(var(--rows-2),30px)] gap-x-1.5 gap-y-2.5 in-data-[library-view=list]:grid sm:grid-cols-3 sm:grid-rows-[repeat(var(--rows-3),30px)] lg:grid-cols-6 lg:grid-rows-[repeat(var(--rows-6),30px)]"
     >
-      <li aria-hidden="true" role="none" data-fluid-mark="hover" className={cn(fluidMark, "bg-muted")} />
+      <li role="none" data-fluid-mark="hover" className={cn(fluidMark, "bg-muted")} />
       {items.map(({ slug, name, added, updated }) => (
         <li key={slug} className="min-w-0">
           <Link
