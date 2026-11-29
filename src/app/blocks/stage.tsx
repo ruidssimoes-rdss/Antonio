@@ -313,7 +313,7 @@ function BlockView({
             onState={setState}
             previewHref={previewHref}
           />
-          <div className={cn("flex min-h-0 flex-1 justify-center", width !== "full" && "bg-muted")}>
+          <div className={cn("flex min-h-0 flex-1 justify-center", mounted && theme, width !== "full" && "bg-muted")}>
             {firstSrc && (
               <iframe
                 ref={frame}

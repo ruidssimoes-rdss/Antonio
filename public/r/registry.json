@@ -2629,6 +2629,116 @@
       ]
     },
     {
+      "name": "settings",
+      "type": "registry:block",
+      "title": "Settings",
+      "description": "Settings in the App Shell: a section nav, fields and switches, a save bar on change, hold to delete.",
+      "registryDependencies": [
+        "@antonio/action-bar",
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/button",
+        "@antonio/description-list",
+        "@antonio/dropdown-menu",
+        "@antonio/field",
+        "@antonio/hold-to-confirm",
+        "@antonio/input-group",
+        "@antonio/label",
+        "@antonio/nav-item",
+        "@antonio/page-header",
+        "@antonio/select",
+        "@antonio/switch"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/settings.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/settings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-with-filters",
+      "type": "registry:block",
+      "title": "Table with filters",
+      "description": "A list page in the App Shell: count and action, filters, search, a paged table, a row opens the right panel.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/badge",
+        "@antonio/button",
+        "@antonio/data-table",
+        "@antonio/description-list",
+        "@antonio/dropdown-menu",
+        "@antonio/empty",
+        "@antonio/filter-bar",
+        "@antonio/page-header",
+        "@antonio/search-input",
+        "@antonio/status-dot"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/table-with-filters.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/table-with-filters.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-header",
+      "type": "registry:block",
+      "title": "Dashboard header",
+      "description": "The top of an overview in the App Shell: a range switch, four Stat Cards and a Chart.",
+      "dependencies": [
+        "recharts@^3.8.0"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/card",
+        "@antonio/chart",
+        "@antonio/dropdown-menu",
+        "@antonio/page-header",
+        "@antonio/rolling-counter",
+        "@antonio/segmented-control",
+        "@antonio/stat-card"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/dashboard-header.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-states",
+      "type": "registry:block",
+      "title": "Empty states",
+      "description": "A list page in the App Shell with nothing to show: first run, no results after a filter, and an error.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/badge",
+        "@antonio/button",
+        "@antonio/dropdown-menu",
+        "@antonio/empty",
+        "@antonio/error-state",
+        "@antonio/filter-bar",
+        "@antonio/page-header",
+        "@antonio/search-input",
+        "@antonio/spinner",
+        "@antonio/table"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/empty-states.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/empty-states.tsx"
+        }
+      ]
+    },
+    {
       "name": "antonio-all",
       "type": "registry:item",
       "title": "Every piece",
