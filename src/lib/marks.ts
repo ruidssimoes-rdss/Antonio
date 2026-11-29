@@ -116,6 +116,8 @@ const marks: Mark[] = [
     "motion/tooltip-drop-in",
     "motion/curves-and-timings",
     "motion/reduced-motion",
+    // Part 2: the toast pours out of the corner.
+    "library/toast",
   ]),
 ]
 

@@ -2531,7 +2531,9 @@
         "@antonio/antonio-icons",
         "@antonio/button",
         "@antonio/spinner",
-        "@antonio/stage-theme"
+        "@antonio/stage-theme",
+        "@antonio/use-genie",
+        "@antonio/use-reduced-motion"
       ],
       "files": [
         {

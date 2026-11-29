@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button"
 import { XIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon } from "@/components/icons"
 import { Spinner } from "@/components/ui/spinner"
 import { useStageTheme, withStageTheme } from "@/components/ui/stage-theme"
+import { useMergedRefs } from "@/components/ui/use-genie"
+import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 const toast = ToastPrimitive.createToastManager()
 
@@ -33,24 +35,80 @@ function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
   )
 }
 
+// Arriving (Rui's pick A, Batch 14): a small Genie out of the bottom right
+// corner on two critically damped springs (no overshoot), as the Genie's
+// front and back edges: the front (the toast's height) settles in about
+// 180ms, the back (its width) in about 250ms.
+const front = { k: 1296, c: 72 }
+const back = { k: 676, c: 52 }
+
+function springFrames() {
+  const dt = 1 / 240
+  let pf = 0
+  let vf = 0
+  let pb = 0
+  let vb = 0
+  const frames: { pf: number; pb: number }[] = [{ pf, pb }]
+  for (let i = 1; i <= 120; i++) {
+    for (let s = 0; s < 4; s++) {
+      vf += (-front.k * (pf - 1) - front.c * vf) * dt
+      pf += vf * dt
+      vb += (-back.k * (pb - 1) - back.c * vb) * dt
+      pb += vb * dt
+    }
+    frames.push({ pf, pb })
+    if (1 - pf < 0.01 && 1 - pb < 0.01) break
+  }
+  frames.push({ pf: 1, pb: 1 })
+  return frames
+}
+
+const pour = springFrames()
+const pourMs = ((pour.length - 1) * 1000) / 60
+
+// The back spring as a CSS easing, for the stack peel: the deck fans out and
+// folds back on the same spring the toast arrives on.
+const peel = `linear(${pour.map(({ pb }) => pb.toFixed(3)).join(", ")})`
+
+// Height on the front spring and width on the back one, from the bottom
+// right corner, fading in as it opens. Reduced motion: the fade alone (CSS).
+function pourFromCorner(element: HTMLElement | null) {
+  if (!element) return
+  element.style.setProperty("--toast-peel", peel)
+  element.style.setProperty("--toast-peel-duration", `${Math.round(pourMs)}ms`)
+  if (prefersReducedMotion(element)) return
+  element.animate(
+    pour.map(({ pf, pb }) => ({
+      scale: `${0.1 + 0.9 * pb} ${0.1 + 0.9 * pf}`,
+      opacity: Math.min(1, pb / 0.45),
+      transformOrigin: "100% 100%",
+    })),
+    { duration: pourMs, easing: "linear" }
+  )
+}
+
 // The stack: toasts sit as a deck, each one further back 0.1 smaller and
 // peeking 12px above the one in front (Base UI's data-expanded and
 // --toast-index). Hovering or focusing the stack fans them out into a list
-// with 12px gaps, 300 on the drum curve, and leaving folds them back.
-// Reduced motion: nothing travels, toasts fade in and out and the fanned
-// list shows at once.
-function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
+// with 12px gaps on the toast's own spring, and leaving folds them back. A
+// toast arrives out of the corner (pourFromCorner) and leaves in place, a
+// 100 fade with a slight shrink; swiped, it travels off the way it was
+// swiped. Reduced motion: nothing travels, toasts fade in and out and the
+// fanned list shows at once.
+function Toast({ className, ref, ...props }: ToastPrimitive.Root.Props) {
+  const root = useMergedRefs(pourFromCorner, ref)
   return (
     <ToastPrimitive.Root
+      ref={root}
       data-slot="toast"
       className={cn(
         "group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-2xl border bg-popover text-popover-foreground shadow-lg will-change-transform outline-none select-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
         "[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]",
-        "h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_var(--duration-move)_var(--ease-drum),opacity_var(--duration-move)_var(--ease-drum),height_var(--duration-quick)_var(--ease-even)] motion-reduce:[transition:opacity_var(--duration-quick)_var(--ease-even)] motion-reduce:data-starting-style:opacity-0 motion-reduce:data-ending-style:opacity-0",
+        "h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_var(--toast-peel-duration,var(--duration-move))_var(--toast-peel,var(--ease-drum)),opacity_var(--duration-overlay)_var(--ease-even),scale_var(--duration-overlay)_var(--ease-even),height_var(--duration-quick)_var(--ease-even)] motion-reduce:[transition:opacity_var(--duration-quick)_var(--ease-even)] motion-reduce:data-starting-style:opacity-0 motion-reduce:data-ending-style:opacity-0",
         "after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']",
         "data-expanded:h-(--toast-height) data-expanded:[transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))]",
-        "data-limited:opacity-0 data-starting-style:[transform:translateY(150%)]",
-        "[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(150%)]",
+        "data-limited:opacity-0 data-starting-style:[transform:none]",
+        "data-ending-style:opacity-0 motion-safe:data-ending-style:[scale:.96]",
         "data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))]",
         "data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]",
         "data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]",
