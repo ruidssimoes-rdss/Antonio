@@ -442,7 +442,7 @@ if (reduce) setTheme(next)
     slug: "overlay-entrances",
     name: "Overlay entrances",
     icon: PopoverIcon,
-    why: "Every popup grows from its trigger, Dialog opens in 150 and toasts pour out of the corner.",
+    why: "Every popup grows from its trigger, Dialog opens in 150 and toasts pour out of the corner and slide back out to the right.",
     Art: OverlayEntrancesArt,
     Stage: OverlayEntrancesStage,
     code: `/* growFromTrigger in use-genie.ts, on every popup that opens from a
@@ -459,7 +459,10 @@ if (reduce) setTheme(next)
 /* Toasts, toast.tsx: out of the bottom right corner on two critically
    damped springs (height k 1296, width k 676: no overshoot, settled by
    about 250ms); the stack peels on the width spring, as a linear()
-   easing. Reduced motion: a fade. */`,
+   easing. Leaving: back out to the right, off the window's edge,
+   --duration-move on --ease-even, fading over the last
+   --duration-quick; a swiped toast keeps going the way it was swiped.
+   Reduced motion: a fade, in and out. */`,
     usedBy: ["popover", "hover-card", "tooltip", "select", "combobox", "autocomplete", "context-menu", "popup", "navigation-menu", "dialog", "alert-dialog", "toast"],
   },
   {
