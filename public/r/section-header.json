@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-header",
+  "title": "Section header",
+  "description": "The head of a part of a page: a title, one short line and an optional action, on the start side or centred.",
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/button",
+    "@antonio/page-header"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/section-header.tsx",
+      "content": "\"use client\"\n\nimport { ArrowRightIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport {\n  PageHeader,\n  PageHeaderContent,\n  PageHeaderDescription,\n  PageHeaderRow,\n  PageHeaderTitle,\n} from \"@/components/ui/page-header\"\n\n// Section header: the head of a part of a site's page. A title, one short\n// line under it and an optional action. Page Header's align puts it on the\n// start side (the action on the end) or in the centre (the action under the\n// line). Two states: start and centre.\n\ntype SectionHeaderState = \"start\" | \"center\"\n\nfunction SectionHeaderBlock({ state }: { state?: SectionHeaderState }) {\n  const align = state ?? \"start\"\n  return (\n    <section className=\"mx-auto w-full max-w-6xl px-6 py-16 md:py-24\">\n      <PageHeader align={align}>\n        <PageHeaderRow>\n          <PageHeaderContent className=\"max-w-xl\">\n            <PageHeaderTitle level={2}>Lessons for every tide</PageHeaderTitle>\n            <PageHeaderDescription>\n              Small groups on seven beaches, with the forecast checked the evening before.\n            </PageHeaderDescription>\n          </PageHeaderContent>\n          <Button variant=\"outline\">\n            See the lessons\n            <ArrowRightIcon data-icon=\"inline-end\" />\n          </Button>\n        </PageHeaderRow>\n      </PageHeader>\n    </section>\n  )\n}\n\nexport { SectionHeaderBlock }\nexport type { SectionHeaderState }\n",
+      "type": "registry:component",
+      "target": "@components/blocks/section-header.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

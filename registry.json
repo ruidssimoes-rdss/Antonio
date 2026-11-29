@@ -2980,6 +2980,24 @@
       ]
     },
     {
+      "name": "section-header",
+      "type": "registry:block",
+      "title": "Section header",
+      "description": "The head of a part of a page: a title, one short line and an optional action, on the start side or centred.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/page-header"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/section-header.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/section-header.tsx"
+        }
+      ]
+    },
+    {
       "name": "antonio-all",
       "type": "registry:item",
       "title": "Every piece",
