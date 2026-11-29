@@ -15,7 +15,7 @@ import {
 import { Link } from "@/components/ui/link"
 import { PageTransition } from "@/app/page-transition"
 
-import { install } from "./install"
+import { install, installerPublished } from "./install"
 
 export const metadata: Metadata = {
   title: "Get started",
@@ -104,10 +104,12 @@ export default function GetStarted() {
         <div className="mt-10 grid gap-x-10 gap-y-12 lg:grid-cols-2">
           <Step n={1} title="Add António">
             <p className={prose}>
-              In a Next.js app with Tailwind CSS 4: set up shadcn on Base UI, add the António registry, then the theme.
+              {installerPublished
+                ? "In your app's folder, one command sets the app up and adds the theme."
+                : "In your app's folder: set the app up, add the António registry, then the theme."}{" "}
               The theme brings every token, Day and Night, the motion variables and Inter.
             </p>
-            <Commands title="Terminal" lines={[install.init, install.registry, install.theme]} />
+            <Commands title="Terminal" lines={install.setup} />
           </Step>
           <Step n={2} title="Add pieces">
             <p className={prose}>

@@ -3,7 +3,7 @@
 import { blocks } from "@/app/blocks/blocks"
 import { blockCode, blockPieces } from "@/app/blocks/prompt"
 import { foundations } from "@/app/foundations/foundations"
-import { install, pieceItem, siteUrl } from "@/app/get-started/install"
+import { add, install, pieceItem, siteUrl } from "@/app/get-started/install"
 import { splitImports } from "@/app/library/prompt"
 import { pieces } from "@/app/library/pieces"
 import { behaviours, usedByLinks } from "@/app/motion/motion"
@@ -23,7 +23,7 @@ function pieceMarkdown(slug: string) {
     `# ${piece.name}`,
     piece.description,
     `Group: ${piece.group}. Registry item: @antonio/${item}.`,
-    `## Install\n\n${fence("sh", `npx shadcn@latest add @antonio/${item}`)}`,
+    `## Install\n\n${fence("sh", add([item]))}`,
     imports ? `## Import\n\n${fence("tsx", imports)}` : "",
     `## Use\n\n${piece.use.map((line) => `- ${line}`).join("\n")}`,
     sample ? `## Example\n\n${fence("tsx", sample)}` : "",
@@ -67,7 +67,7 @@ function blockMarkdown(slug: string) {
     `# ${block.name}`,
     block.description,
     `A block: one file made only of António pieces and tokens. Registry item: @antonio/${block.slug}.`,
-    `## Install\n\n${fence("sh", `npx shadcn@latest add @antonio/${block.slug}`)}`,
+    `## Install\n\n${fence("sh", add([block.slug]))}`,
     `## Pieces\n\n${blockPieces(code).map((item) => `- @antonio/${item}`).join("\n")}`,
     `## Use\n\n${block.use.map((line) => `- ${line}`).join("\n")}`,
     `## Code\n\n${fence("tsx", code.trim())}`,

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 
-import { itemsIn } from "@/app/get-started/install"
+import { add, itemsIn } from "@/app/get-started/install"
 
 import type { Block } from "./blocks"
 import { habitsIntro, habitsList, tokensRule } from "./habits"
@@ -21,7 +21,7 @@ function blockPieces(code: string) {
 // token rule and the four habits, worded as on /llms.txt.
 function buildBlockPrompt(block: Block, code: string) {
   return [
-    `Install: npx shadcn@latest add @antonio/${block.slug}`,
+    `Install: ${add([block.slug])}`,
     `Build with the António ${block.name} block: ${block.description}`,
     `It lands as one file, components/blocks/${block.slug}.tsx, made only of these pieces: ${blockPieces(code).join(", ")}.`,
     `Use:\n${block.use.map((line) => `- ${line}`).join("\n")}`,
