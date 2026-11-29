@@ -17,6 +17,7 @@ import {
   menuWidth,
   useMenuGlide,
 } from "@/components/ui/dropdown-menu"
+import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 import { useStageTheme, withStageTheme } from "@/components/ui/stage-theme"
 
 function ContextMenu({ ...props }: ContextMenuPrimitive.Root.Props) {
@@ -61,6 +62,7 @@ function ContextMenuContent({
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
   const glide = useMenuGlide<HTMLDivElement>()
+  const reducedScope = useReducedMotionAttribute()
   const stage = useStageTheme()
   return (
     <ContextMenuPrimitive.Portal className={stage}>
@@ -73,9 +75,10 @@ function ContextMenuContent({
       >
         <ContextMenuPrimitive.Popup
           ref={glide}
+          {...reducedScope}
           data-slot="context-menu-content"
           className={cn(
-            "relative z-50 max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto",
+            "relative z-50 max-h-(--available-height) overflow-x-hidden overflow-y-auto",
             menuPaper,
             menuMotion,
             menuWidth(className),

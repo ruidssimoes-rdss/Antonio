@@ -16,6 +16,8 @@ Blocks use pieces only through their props and the tokens, so an improved Button
 - Allowed classes are layout only: display, flex and grid, gap, padding and margin on the spacing scale, width, height, max and min sizes, aspect, position and inset, z, overflow, alignment (items, justify, self, text-left, center, right), order, truncate, sr-only and tabular-nums, with any responsive or state prefix (`md:`, `hover:`, `data-[...]:`).
 - Anything else fails: colour, background, border, ring, radius, shadow, font size, weight, tracking, opacity, transition, animation, and selectors into a piece's children (`[&_...]:`, `*:`).
 - Imports come only from `@/components/ui/*`, `@/components/icons`, `react` and `recharts`.
+- No `style` attributes, and no bare text elements (`h1` to `h6`, `p`, `strong`, `b`, `em`, `i`, `small`, `label`): text sits in Text, Page Header or a Field part.
+- On chart parts imported from recharts, look props (`fill`, `stroke`, `radius`, `fontSize`, `opacity` and the like) must read a token (`"var(--color-bookings)"`); Dashboard header's `radius={4}` is allowlisted (the bars take a number; 4 is the radius-sm step).
 - A break on purpose goes in the script's allowlist with its reason, `rule: "blocks"`, like every other rule.
 
 Run it: `npm run lint`.
@@ -24,7 +26,7 @@ Run it: `npm run lint`.
 
 Run it: `npm run registry:build` (or any `npm run build`).
 
-**Habit 4: the visual check** (`scripts/check-blocks.mjs`). Against a running site, it shoots every block and App Shell at 1440 in Day and Night (Sign in's three states, Empty states' three and its list) and compares them with the baselines in `tests/blocks`. More than 10 differing pixels fails, and the shots and diff images (changes in red) land in `tests/blocks/diff`.
+**Habit 4: the visual check** (`scripts/check-blocks.mjs`). Against a running site, it shoots every block and App Shell at 1440 and on a phone (390) in Day and Night (Sign in's three states, Empty states' three and its list) and compares them with the baselines in `tests/blocks` (the phone shots end in `-390`). More than 10 differing pixels fails, and the shots and diff images (changes in red) land in `tests/blocks/diff`.
 
 ```sh
 npm run build && npx next start -p 3290      # the site, in one terminal
@@ -33,12 +35,14 @@ npm run check:blocks -- 3290 --update        # refresh every baseline
 npm run check:blocks -- 3290 --update sign-in  # refresh one block
 ```
 
+Before a merge, one command runs everything: `npm run check:merge` (or `npm run check:merge -- 3290` for another port). It runs the lint and rules check, the type check and the build (with the API snapshot), starts the built site, runs the visual check and stops the site, and says which step failed.
+
 When it fails it lists the blocks that changed and prints the refresh command to copy. A change on purpose (a better Button) is one refresh; the new PNGs go in the same commit as the piece change, so the history shows what moved and why.
 
 ## Adding a block
 
 1. One file, `src/components/blocks/<slug>.tsx`, built from pieces and layout classes only. When a look is missing, change or add the piece first (with its Library entry, demo and miniature), then use it.
-2. An entry in `src/app/blocks/blocks.tsx`: name, description, added date, the file, its states if it has any, the use lines. The registry item, the block page, its .md page and its line in /llms.txt follow from it.
+2. An entry in `src/app/blocks/blocks.tsx`: name, description, the file, its states if it has any, the use lines. The registry item, the block page, its .md page and its line in /llms.txt follow from it. Its New mark is a `new` line in `src/lib/marks.ts`.
 3. Checks: `npm run lint` clean; Day and Night; 1920, 1440, 1024 and 390; a full keyboard path; reduced motion; Maré content; no personal pronouns in copy.
 4. Baselines: with the site running, `npm run check:blocks -- <port> --update <slug>`, and commit the PNGs with the block. Views reached only through the block's own buttons can be added to `extraStates` in the script.
 

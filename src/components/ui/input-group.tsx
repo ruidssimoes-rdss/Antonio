@@ -6,6 +6,7 @@ import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 
 function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
@@ -116,19 +117,36 @@ function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
   )
 }
 
+// With `label`, the label sits inside the field, small on top, the value
+// below it (Rui's tweak 9; the look is in globals.css), as on Password
+// Input. The input takes the given id, or one of its own.
 function InputGroupInput({
   className,
+  label,
+  id,
   ...props
-}: React.ComponentProps<"input">) {
-  return (
+}: React.ComponentProps<"input"> & { label?: string }) {
+  const ownId = React.useId()
+  const inputId = id ?? (label ? ownId : undefined)
+  const input = (
     <Input
       data-slot="input-group-control"
+      id={inputId}
       className={cn(
         "flex-1 rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent",
         className
       )}
       {...props}
     />
+  )
+  if (!label) return input
+  return (
+    <>
+      {input}
+      <InputGroupAddon align="block-start">
+        <Label htmlFor={inputId}>{label}</Label>
+      </InputGroupAddon>
+    </>
   )
 }
 

@@ -5,7 +5,7 @@
 /* .light inside a dark page brings Day back for a sample. */
 @custom-variant dark (&:is(.dark *):not(.light *));
 
-/* Reduced motion: the Mac's setting, or a scope marked data-reduced-motion
+/* Reduced motion: the system setting, or a scope marked data-reduced-motion
    (a Motion page stage with its Reduced motion switch on, and the popups it
    opens). Every motion-reduce and motion-safe class reads both. */
 @custom-variant motion-reduce {
@@ -39,6 +39,7 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
+  --color-sidebar-hover: var(--sidebar-hover);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
@@ -46,11 +47,13 @@
   --color-chart-1: var(--chart-1);
   --color-ring: var(--field-focus);
   --color-control-edge: var(--control-edge);
+  --color-mark-edge: var(--mark-edge);
   --color-field-focus: var(--field-focus);
   --color-halo: var(--halo);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-destructive-ink: var(--destructive-ink);
   --color-success: var(--success);
   --color-info: var(--info);
   --color-warning: var(--warning);
@@ -76,9 +79,13 @@
   --color-popover-accent: var(--popover-accent);
   --color-popover-selected: var(--popover-selected);
   --color-range: var(--range);
+  --color-scrim: var(--scrim);
+  --color-bubble-tint: var(--bubble-tint);
+  --color-bubble-tint-hover: var(--bubble-tint-hover);
   --shadow-paper: var(--paper-shadow);
   --shadow-thumb: var(--thumb-shadow);
   --radius-sm: 4px;
+  --radius-thumb: 5px;
   --radius-md: 6px;
   --radius-lg: 6px;
   --radius-xl: 12px;
@@ -117,6 +124,18 @@
   --text-xs--line-height: 16px;
   --text-sm: 13px;
   --text-sm--line-height: 16px;
+  /* Display steps: the landing headline (32) and the Foundations "Aa" (40). */
+  --text-display: 32px;
+  --text-display--line-height: 36px;
+  --text-display--letter-spacing: -0.02em;
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 1;
+}
+
+/* One hover tint: a fill 5 percent toward the text colour, on any colour
+   token: hover:bg-tint-secondary, hover:bg-tint-muted, hover:bg-tint-accent. */
+@utility bg-tint-* {
+  background-color: color-mix(in oklch, --value(--color-*), var(--foreground) 5%);
 }
 
 /* Greys come from Rui's antonio warm scale (light to dark), which lives in
@@ -132,9 +151,21 @@
    Paper: menus and select lists sit on --popover with the --popover-border
    edge and the paper shadow; rows inside use --popover-accent on hover and
    --popover-selected when chosen.
-   Status: --success, --info and --warning are --destructive's lightness at
-   60 percent of its chroma, turned to hues 150, 250 and 70.
-   Cobalt: Rui's blue, #3373FF in Day, an accent for "look here, nothing
+   Status: --success, --info and --warning are 60 percent of --destructive's
+   chroma, turned to hues 150, 250 and 70; in Night at its lightness, in Day
+   a step darker (0.54) so they read at 4.5:1 as text. --destructive-ink is
+   red text on a red tint (destructive buttons, badges, bubbles), a deeper
+   red that reads at 4.5:1 on the tint and its hover.
+   --mark-edge is the edge of the marks that have only their edge (Checkbox,
+   Radio, the off Switch), at 3:1 on the page; --control-edge stays the
+   quieter edge everywhere else.
+   --scrim dims the page behind Dialog, Alert Dialog, Sheet and Drawer, and
+   shadows are drawn in antonio 990: no pure black.
+   --sidebar is the page background, as on the site: a sidebar is set apart
+   by its border only. --sidebar-hover is the hover inside sidebars, the
+   section sidebars' step.
+   --bubble-tint and --bubble-tint-hover are the Primary-tinted bubble.
+   Cobalt: Rui's blue, #3373FF in Day (a step darker since Batch 11, to read at 4.5:1), an accent for "look here, nothing
    is wrong" (today in calendars, the New and Updated tags). Night keeps
    its hue, lifted to 0.70 so it reads at 6:1 on the Night background.
    --info stays the status colour.
@@ -165,6 +196,43 @@
   --antonio-950: #2b2b2b;
   --antonio-975: #1f1f1e;
   --antonio-990: #191918;
+}
+
+/* Code colours (Code Block's syntax colours), the same names in Day and
+   Night: the greys and status colours, so code reads like the rest of the
+   page. Strings green, keywords blue, numbers and constants amber, comments
+   and punctuation the quiet grey, everything else the text colour. */
+:root {
+  --code-foreground: var(--foreground);
+  --code-background: transparent;
+  --code-token-keyword: var(--info);
+  --code-token-string: var(--success);
+  --code-token-string-expression: var(--success);
+  --code-token-constant: var(--warning);
+  --code-token-function: var(--foreground);
+  --code-token-parameter: var(--foreground);
+  --code-token-punctuation: var(--muted-foreground);
+  --code-token-comment: var(--muted-foreground);
+  --code-token-link: var(--cobalt);
+  --code-token-inserted: var(--success);
+  --code-token-deleted: var(--destructive);
+  --code-token-changed: var(--warning);
+  --code-ansi-black: var(--foreground);
+  --code-ansi-red: var(--destructive);
+  --code-ansi-green: var(--success);
+  --code-ansi-yellow: var(--warning);
+  --code-ansi-blue: var(--info);
+  --code-ansi-magenta: var(--cobalt);
+  --code-ansi-cyan: var(--info);
+  --code-ansi-white: var(--muted-foreground);
+  --code-ansi-bright-black: var(--muted-foreground);
+  --code-ansi-bright-red: var(--destructive);
+  --code-ansi-bright-green: var(--success);
+  --code-ansi-bright-yellow: var(--warning);
+  --code-ansi-bright-blue: var(--info);
+  --code-ansi-bright-magenta: var(--cobalt);
+  --code-ansi-bright-cyan: var(--info);
+  --code-ansi-bright-white: var(--foreground);
 }
 
 /* Motion, the same in Day and Night. The drum curve is for things
@@ -200,23 +268,26 @@
   --accent: #f5f5f4;
   --accent-foreground: #353535;
   --destructive: oklch(0.577 0.245 27.325);
-  --success: oklch(0.577 0.147 150);
-  --info: oklch(0.577 0.147 250);
-  --warning: oklch(0.577 0.147 70);
-  --cobalt: oklch(0.597 0.219 263);
+  --destructive-ink: oklch(0.46 0.245 27.325);
+  --success: oklch(0.54 0.147 150);
+  --info: oklch(0.54 0.147 250);
+  --warning: oklch(0.54 0.147 70);
+  --cobalt: oklch(0.56 0.219 263);
   --border: #eaeae9;
   --input: #eaeae9;
   --ring: #353535;
   --field-focus: #8e8e8d;
   --halo: rgb(53 53 53 / 9%);
   --control-edge: #cccccb;
-  --chart-1: #cccccb;
-  --chart-2: #9b9c9b;
-  --chart-3: #747574;
-  --chart-4: #525352;
+  --mark-edge: #808080;
+  --chart-1: #8e8e8d;
+  --chart-2: #747574;
+  --chart-3: #5e5e5d;
+  --chart-4: #494948;
   --chart-5: #353535;
   --radius: 0.375rem;
-  --sidebar: #f8f8f7;
+  --sidebar: #fcfcfb;
+  --sidebar-hover: #f5f5f4;
   --sidebar-foreground: #353535;
   --sidebar-primary: #353535;
   --sidebar-primary-foreground: #fcfcfb;
@@ -233,8 +304,11 @@
   --popover-accent: #f5f5f4;
   --popover-selected: #efefee;
   --paper-shadow: 0 1px 2px rgb(53 53 53 / 6%), 0 10px 28px -8px rgb(53 53 53 / 16%);
-  --thumb-shadow: 0 0 0 0.5px rgb(0 0 0 / 10%), 0 1px 2px rgb(0 0 0 / 12%), 0 3px 8px rgb(0 0 0 / 10%);
+  --thumb-shadow: 0 0 0 0.5px rgb(25 25 24 / 10%), 0 1px 2px rgb(25 25 24 / 12%), 0 3px 8px rgb(25 25 24 / 10%);
   --range: #353535;
+  --scrim: rgb(25 25 24 / 10%);
+  --bubble-tint: oklch(from var(--primary) 0.93 calc(c * 0.4) h);
+  --bubble-tint-hover: oklch(from var(--primary) 0.88 calc(c * 0.5) h);
 }
 
 .dark {
@@ -249,10 +323,11 @@
   --secondary: #353535;
   --secondary-foreground: #e2e2e1;
   --muted: #2b2b2b;
-  --muted-foreground: #9b9c9b;
+  --muted-foreground: #adadac;
   --accent: #2b2b2b;
   --accent-foreground: #e2e2e1;
   --destructive: oklch(0.704 0.191 22.216);
+  --destructive-ink: oklch(0.82 0.191 22.216);
   --success: oklch(0.704 0.115 150);
   --info: oklch(0.704 0.115 250);
   --warning: oklch(0.704 0.115 70);
@@ -263,12 +338,14 @@
   --field-focus: #747574;
   --halo: rgb(226 226 225 / 9%);
   --control-edge: #40403f;
+  --mark-edge: #747574;
   --chart-1: #e2e2e1;
-  --chart-2: #bebebd;
-  --chart-3: #9b9c9b;
-  --chart-4: #747574;
-  --chart-5: #525352;
-  --sidebar: #191918;
+  --chart-2: #cccccb;
+  --chart-3: #adadac;
+  --chart-4: #8e8e8d;
+  --chart-5: #747574;
+  --sidebar: #1f1f1e;
+  --sidebar-hover: #2b2b2b;
   --sidebar-foreground: #e2e2e1;
   --sidebar-primary: #e2e2e1;
   --sidebar-primary-foreground: #1f1f1e;
@@ -284,9 +361,12 @@
   --popover-border: #40403f;
   --popover-accent: #353535;
   --popover-selected: #40403f;
-  --paper-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 12px 32px -8px rgb(0 0 0 / 55%);
-  --thumb-shadow: 0 0 0 0.5px rgb(0 0 0 / 40%), 0 1px 2px rgb(0 0 0 / 40%), 0 3px 8px rgb(0 0 0 / 35%);
+  --paper-shadow: 0 1px 2px rgb(25 25 24 / 30%), 0 12px 32px -8px rgb(25 25 24 / 55%);
+  --thumb-shadow: 0 0 0 0.5px rgb(25 25 24 / 40%), 0 1px 2px rgb(25 25 24 / 40%), 0 3px 8px rgb(25 25 24 / 35%);
   --range: #bebebd;
+  --scrim: rgb(25 25 24 / 10%);
+  --bubble-tint: oklch(from var(--primary) 0.3 calc(c * 0.4) h);
+  --bubble-tint-hover: oklch(from var(--primary) 0.35 calc(c * 0.5) h);
 }
 
 @layer base {
@@ -457,4 +537,127 @@ html[data-page-nav="back"] {
   height: auto;
   padding: 10px;
   line-height: 16px;
+}
+
+/*
+  Sidebar fold (Sidebar with collapsible="icon", marked data-rail). One icon
+  column, 32 wide and centred 24 from the sidebar's edge, open and folded:
+  a row's 16 icon sits in it, a large row's 32 Brand Mark or Avatar fills it.
+  Every label starts at 48, the folded width, so folding only narrows the
+  sidebar over the labels (they fade in 150) and nothing in the column moves.
+  Row fills (selected, pressed, the hover highlight) paint on ::before: the
+  whole row open, a square round the icon folded (28 for a row, 40 for a
+  large row), gliding 300 on the even curve with the edge. A row is a menu
+  button, or whatever leads a menu item (a Nav item, also when a Tooltip
+  wraps it). Reduced motion: it changes at once.
+*/
+[data-rail] :where([data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) {
+  padding-left: 8px;
+  gap: 16px;
+}
+
+[data-rail] :where([data-sidebar="menu-button"]:not([data-size="lg"])) {
+  gap: 16px;
+}
+
+[data-rail] :where([data-sidebar="menu-button"][data-size="lg"]) {
+  padding-inline: 0 8px;
+}
+
+[data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) {
+  position: relative;
+  isolation: isolate;
+  background-color: transparent;
+  --row-fill: transparent;
+}
+
+[data-rail] :where([data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar]))[aria-current="page"] {
+  --row-fill: var(--selected);
+}
+
+[data-rail] :where([data-sidebar="menu-button"]):is([data-active], [aria-expanded="true"], :is(button, a):active) {
+  --row-fill: var(--sidebar-accent);
+}
+
+[data-rail] :where([data-slot="sidebar-menu"] > [data-fluid-mark]) {
+  background-color: transparent;
+  --row-fill: var(--sidebar-hover);
+}
+
+[data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar]))::before,
+[data-rail] :where([data-slot="sidebar-menu"] > [data-fluid-mark])::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--row-fill);
+  transition: inset var(--duration-move) var(--ease-even);
+}
+
+/* A large row's fill keeps 4 round its 32 mark, open and folded. */
+[data-rail] :where([data-sidebar="menu-button"][data-size="lg"])::before,
+[data-rail] :where([data-slot="sidebar-menu"]:has(> li > [data-size="lg"]) > [data-fluid-mark])::before {
+  inset: 4px 0 4px -4px;
+}
+
+[data-rail][data-collapsible="icon"] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar]))::before,
+[data-rail][data-collapsible="icon"] :where([data-slot="sidebar-menu"] > [data-fluid-mark])::before {
+  inset: 0 calc(100% - 30px) 0 2px;
+}
+
+[data-rail][data-collapsible="icon"] :where([data-sidebar="menu-button"][data-size="lg"])::before,
+[data-rail][data-collapsible="icon"] :where([data-slot="sidebar-menu"]:has(> li > [data-size="lg"]) > [data-fluid-mark])::before {
+  inset: 4px calc(100% - 36px) 4px -4px;
+}
+
+/* Folded, the keyboard outline goes round the square. */
+[data-rail][data-collapsible="icon"] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])):focus-visible {
+  outline: none;
+}
+
+[data-rail][data-collapsible="icon"] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])):focus-visible::before {
+  outline: 1.5px solid var(--ring);
+  outline-offset: 1px;
+}
+
+/* Everything after the icon fades as the edge passes over it. */
+[data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) > :not(:first-child) {
+  transition: opacity var(--duration-quick) var(--ease-even);
+}
+
+[data-rail][data-collapsible="icon"] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) > :not(:first-child) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar]))::before,
+  [data-rail] :where([data-slot="sidebar-menu"] > [data-fluid-mark])::before,
+  [data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) > :not(:first-child) {
+    transition: none;
+  }
+}
+
+[data-reduced-motion] [data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar]))::before,
+[data-reduced-motion] [data-rail] :where([data-slot="sidebar-menu"] > [data-fluid-mark])::before,
+[data-reduced-motion] [data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) > :not(:first-child) {
+  transition: none;
+}
+
+/*
+  Get started's brand sample: the Maré teal of the starter brand.css,
+  carried to Primary and the focus outline on the sample only. The site's
+  own accent never changes. Put .light or .dark on the sample with it.
+*/
+.brand-sample {
+  --brand: #0f766e;
+  --brand-foreground: #fcfcfb;
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --ring: var(--brand);
+}
+
+.brand-sample.dark {
+  --brand: #5fb8ac;
+  --brand-foreground: #1f1f1e;
 }

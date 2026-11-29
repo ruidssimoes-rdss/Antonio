@@ -11,10 +11,10 @@ import { pieces } from "./library/pieces"
 // it (hero with its two buttons, credit). --field is the panel's share of
 // the width from lg. Below lg the panel follows the text, full width. No top bar here.
 export default function Home() {
-  const searchable = pieces.map(({ slug, name, added, updated }) => ({ slug, name, added, updated }))
+  const searchable = pieces.map(({ slug, name }) => ({ slug, name }))
 
   return (
-    <main className="flex min-h-dvh flex-col bg-accent [--field:clamp(30vw,calc(100vw_-_4rem_-_47.6rem_-_4rem),40vw)] dark:bg-sidebar">
+    <main className="flex min-h-dvh flex-col bg-accent [--field:clamp(30vw,calc(100vw_-_4rem_-_47.6rem_-_4rem),40vw)] dark:bg-(--antonio-990)">
       {/* The content column. Its right padding keeps clear of the fixed panel. */}
       <div
         data-landing-column

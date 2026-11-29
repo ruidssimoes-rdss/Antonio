@@ -39,6 +39,7 @@
   "action-bar.tsx": {
     "ActionBar": [
       "children",
+      "clearLabel",
       "count",
       "noun",
       "onClear"
@@ -125,6 +126,18 @@
     "AlertDescription": [],
     "AlertTitle": []
   },
+  "animated-icon.tsx": {
+    "AnimatedCopyCapture": [
+      "done"
+    ],
+    "AnimatedCopyCheck": [
+      "done"
+    ],
+    "AnimatedIcon": [
+      "name"
+    ],
+    "AnimatedIconName": null
+  },
   "app-shell.tsx": {
     "AppShell": [
       "account",
@@ -137,13 +150,16 @@
       "nav",
       "navLabel",
       "panel",
+      "phoneLayout",
       "takeover",
       "title"
     ],
     "AppShellAccount": null,
+    "AppShellAction": null,
     "AppShellBrand": null,
     "AppShellNavItem": null,
     "AppShellPanel": null,
+    "AppShellPhoneLayout": null,
     "AppShellTakeover": null
   },
   "aspect-ratio.tsx": {
@@ -444,6 +460,7 @@
   },
   "card.tsx": {
     "Card": [
+      "look",
       "size"
     ],
     "CardAction": [],
@@ -451,6 +468,8 @@
     "CardDescription": [],
     "CardFooter": [],
     "CardHeader": [],
+    "CardIcon": [],
+    "CardMedia": [],
     "CardTitle": []
   },
   "carousel.tsx": {
@@ -2029,7 +2048,9 @@
       "type",
       "variant"
     ],
-    "InputGroupInput": [],
+    "InputGroupInput": [
+      "label"
+    ],
     "InputGroupText": [],
     "InputGroupTextarea": []
   },
@@ -2880,6 +2901,7 @@
     "SearchInput": [
       "defaultValue",
       "expandable",
+      "grow",
       "loading",
       "onValueChange",
       "shortcut",
@@ -3254,6 +3276,7 @@
       "caption",
       "change",
       "label",
+      "look",
       "size",
       "sparkline",
       "value"
@@ -3648,6 +3671,7 @@
     "useFluidHover": null
   },
   "use-genie.ts": {
+    "growFromTrigger": null,
     "useGenie": null,
     "useMergedRefs": null
   },

@@ -15,7 +15,7 @@ import {
   WalletIcon,
   WavesIcon,
 } from "@/components/icons"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { AppShell, type AppShellNavItem, type AppShellPhoneLayout } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
@@ -24,8 +24,7 @@ import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator } from "@/co
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldDescription, FieldGroup } from "@/components/ui/field"
 import { FilterAdd, FilterBar, FilterChip, FilterClear, FilterOptions } from "@/components/ui/filter-bar"
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
-import { Label } from "@/components/ui/label"
+import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
 import {
   PageHeader,
   PageHeaderActions,
@@ -127,7 +126,7 @@ const columns = helper.columns([
   helper.accessor("price", {
     header: "Price",
     meta: { kind: "number", align: "end" },
-    cell: ({ getValue }) => <div className="text-right tabular-nums">{euros.format(getValue())}</div>,
+    cell: ({ getValue }) => <span className="tabular-nums">{euros.format(getValue())}</span>,
   }),
 ])
 
@@ -184,7 +183,9 @@ function matches(booking: Booking, filters: Filter[], search: string) {
   })
 }
 
-function TableWithFiltersBlock() {
+// phoneLayout is for the App Shell phone lab only; unset, the phone gets
+// today's shell.
+function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: AppShellPhoneLayout["layout"] } = {}) {
   const [filters, setFilters] = React.useState<Filter[]>([{ field: "Status", value: "Confirmed" }])
   const [search, setSearch] = React.useState("")
   const [openId, setOpenId] = React.useState<string | null>(null)
@@ -209,6 +210,12 @@ function TableWithFiltersBlock() {
       nav={nav}
       account={account}
       title="Bookings"
+      phoneLayout={
+        phoneLayout && {
+          layout: phoneLayout,
+          action: { label: "New booking", icon: PlusIcon, onClick: () => setBooking(true) },
+        }
+      }
       header={
         <PageHeader>
           <PageHeaderRow>
@@ -237,10 +244,7 @@ function TableWithFiltersBlock() {
             ].map(({ id, label, value }) => (
               <Field key={id}>
                 <InputGroup>
-                  <InputGroupInput id={id} defaultValue={value} />
-                  <InputGroupAddon align="block-start">
-                    <Label htmlFor={id}>{label}</Label>
-                  </InputGroupAddon>
+                  <InputGroupInput id={id} label={label} defaultValue={value} />
                 </InputGroup>
               </Field>
             ))}

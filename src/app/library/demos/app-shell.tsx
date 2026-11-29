@@ -180,10 +180,12 @@ function AppShellDemo() {
                   render={<button type="button" />}
                   active={each.id === picked}
                   onClick={() => setPicked(each.id)}
+                  className="h-auto min-h-7 py-1.5 text-left"
                 >
                   <CalendarIcon />
-                  <span className="truncate">{each.student}</span>
-                  <span className="ml-auto truncate text-muted-foreground">{each.when}</span>
+                  {/* On a phone the name wraps rather than cutting off; the day stays whole. */}
+                  <span className="min-w-0">{each.student}</span>
+                  <span className="ml-auto shrink-0 text-muted-foreground">{each.when}</span>
                 </NavItem>
               ))}
             </NavList>

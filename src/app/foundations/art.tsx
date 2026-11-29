@@ -23,7 +23,7 @@ function ColourArt() {
 }
 
 function TypeArt() {
-  return <span className="text-[40px] leading-none font-medium">Aa</span>
+  return <span className="text-display-lg font-medium">Aa</span>
 }
 
 function SizeArt() {

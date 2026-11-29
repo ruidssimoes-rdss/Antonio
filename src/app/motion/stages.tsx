@@ -20,14 +20,6 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Kbd } from "@/components/ui/kbd"
 import { NavItem, NavList } from "@/components/ui/nav-item"
-import {
-  Popover,
-  PopoverContent,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverTitle,
-  PopoverTrigger,
-} from "@/components/ui/popover"
 import { forgetLearnedWidths } from "@/components/ui/resizable"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -258,9 +250,9 @@ function MovingHighlightStage() {
   )
 }
 
-function MenuRows() {
+function MenuRows({ side }: { side?: "top" }) {
   return (
-    <DropdownMenuContent>
+    <DropdownMenuContent side={side}>
       <DropdownMenuGroup>
         <DropdownMenuLabel>Booking</DropdownMenuLabel>
         <DropdownMenuItem>
@@ -323,7 +315,7 @@ function SpringsStage() {
 
 function GenieStage() {
   const [menu, setMenu] = useState(false)
-  const [popover, setPopover] = useState(false)
+  const [above, setAbove] = useState(false)
 
   // Opening moves focus into the popup and closing hands it to the trigger,
   // as always; once both have run, focus goes back to where it was (Replay).
@@ -332,8 +324,8 @@ function GenieStage() {
     return schedule([
       [0, () => setMenu(true)],
       [1100, () => setMenu(false)],
-      [1600, () => setPopover(true)],
-      [2700, () => setPopover(false)],
+      [1600, () => setAbove(true)],
+      [2700, () => setAbove(false)],
       [3100, () => before instanceof HTMLElement && before.focus({ preventScroll: true })],
     ])
   })
@@ -346,16 +338,11 @@ function GenieStage() {
           <MenuRows />
         </DropdownMenu>
       </Part>
-      <Part label="Popover, opening above">
-        <Popover open={popover} onOpenChange={setPopover}>
-          <PopoverTrigger render={<Button variant="outline" />}>Maré 2.4</PopoverTrigger>
-          <PopoverContent side="top" align="start">
-            <PopoverHeader>
-              <PopoverTitle>Maré 2.4</PopoverTitle>
-              <PopoverDescription>In review, tag due Fri 4 Dec.</PopoverDescription>
-            </PopoverHeader>
-          </PopoverContent>
-        </Popover>
+      <Part label="Dropdown Menu, opening above">
+        <DropdownMenu open={above} onOpenChange={setAbove}>
+          <DropdownMenuTrigger render={<Button variant="outline" />}>Maré 2.4</DropdownMenuTrigger>
+          <MenuRows side="top" />
+        </DropdownMenu>
       </Part>
     </>
   )
@@ -470,7 +457,7 @@ function DrumStage() {
   )
 }
 
-// Tooltip drop in ------------------------------------------------------------
+// Tooltip grow ---------------------------------------------------------------
 
 function TooltipStage() {
   const [open, setOpen] = useState(false)
@@ -716,11 +703,11 @@ const slides = [
 const reducedRules = [
   ["Moving highlights", "Tabs, Toggle Group and Segmented Control jump to the pick; list hover fades in place."],
   ["Content entering and leaving", "Only fades: 150 in, 100 out."],
-  ["Genie", "No shape: menus, popovers, selects and comboboxes fade in 150 and out 100."],
+  ["Genie", "No shape: menus fade in 150 and out 100."],
   ["Springs", "Off: no Slider thumb spring, swaying tag or rubber stretch, no Switch squish."],
   ["Day and Night", "The theme swaps at once, no circle."],
   ["Page transitions", "Slides become fades."],
-  ["Tooltip drop in", "The fade stays, the 4px drop goes."],
+  ["Overlays growing", "The fade stays, the grow from 0.96 goes."],
   ["Spinners", "The same look, slowed to a 3s cycle."],
   ["Drum", "Only the active word shows; nothing rolls, nothing blurs."],
   ["Scroll ticks", "Appear and leave with no transition."],
@@ -820,7 +807,7 @@ function ReducedMotionStage() {
         <Part label="Switch: squish, or a plain move">
           <Switch aria-label="Weather hold" checked={on} onCheckedChange={setOn} />
         </Part>
-        <Part label="Select: Genie, or a fade">
+        <Part label="Select: grows, or a fade">
           <Select value={school} onValueChange={setSchool} open={open} onOpenChange={setOpen}>
             <SelectTrigger aria-label="School" className="w-48">
               <SelectValue />

@@ -3,12 +3,14 @@
 import * as React from "react"
 import { cn } from "cn"
 
-import { CheckIcon, CopyIcon } from "@/components/icons"
+import { AnimatedCopyCapture } from "@/components/ui/animated-icon"
 import { Button } from "@/components/ui/button"
 
-// Copy Button: puts a value on the clipboard. The copy icon turns into a
-// tick for 1.5 seconds (with text, Copy reads Copied), fading in over 150ms;
-// a polite live region says it was copied. Snippet is a one line command in
+// Copy Button: puts a value on the clipboard. The copy icon turns into the
+// copied icon for 1.5 seconds (with text, Copy reads Copied): copy to
+// capture, the front square moving into four corner brackets (Animated
+// Icon's result swap), then a 100 fade back; a polite live region says it
+// was copied. Snippet is a one line command in
 // mono with a Copy Button at its end.
 
 function useCopied(duration = 1500) {
@@ -45,7 +47,6 @@ function CopyButton({
   showLabel?: boolean
 }) {
   const { copied, copy } = useCopied()
-  const Icon = copied ? CheckIcon : CopyIcon
   return (
     <>
       <Button
@@ -58,11 +59,7 @@ function CopyButton({
         onClick={() => void copy(value)}
         {...props}
       >
-        <Icon
-          key={copied ? "copied" : "copy"}
-          data-icon={showLabel ? "inline-start" : undefined}
-          className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-quick"
-        />
+        <AnimatedCopyCapture done={copied} data-icon={showLabel ? "inline-start" : undefined} />
         {showLabel && (copied ? "Copied" : label)}
       </Button>
       <span aria-live="polite" className="sr-only">

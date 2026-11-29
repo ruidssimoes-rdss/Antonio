@@ -18,13 +18,13 @@ import {
 } from "@/components/ui/command"
 import { Kbd } from "@/components/ui/kbd"
 
-type SearchPiece = { slug: string; name: string; added?: string; updated?: string }
+type SearchPiece = { slug: string; name: string }
 
-const pages: { href: string; name: string; added?: string; updated?: string }[] = [
-  { href: "/library", name: "Library overview", updated: "2026-11-28" },
-  { href: "/foundations", name: "Foundations", updated: "2026-11-28" },
-  { href: "/motion", name: "Motion", added: "2026-11-28" },
-  { href: "/blocks", name: "Blocks", updated: "2026-11-29" },
+const pages: { href: string; name: string }[] = [
+  { href: "/library", name: "Library overview" },
+  { href: "/foundations", name: "Foundations" },
+  { href: "/motion", name: "Motion" },
+  { href: "/blocks", name: "Blocks" },
   { href: "/get-started", name: "Get started" },
 ]
 
@@ -73,27 +73,27 @@ function PieceSearch({ pieces, blocks, current }: { pieces: SearchPiece[]; block
           <CommandList>
             <CommandEmpty>Nothing matches that.</CommandEmpty>
             <CommandGroup heading="Pages">
-              {pages.map(({ href, name, added, updated }) => (
+              {pages.map(({ href, name }) => (
                 <CommandItem key={href} value={name} data-href={href} data-change-row onSelect={() => go(href)}>
                   {name}
-                  <ChangeTag added={added} updated={updated} />
+                  <ChangeTag page={href} />
                 </CommandItem>
               ))}
             </CommandGroup>
             <CommandGroup heading="Pieces">
-              {pieces.map(({ slug, name, added, updated }) => (
+              {pieces.map(({ slug, name }) => (
                 <CommandItem key={slug} value={name} data-href={`/library/${slug}`} data-change-row onSelect={() => go(`/library/${slug}`)}>
                   {name}
-                  <ChangeTag added={added} updated={updated} />
+                  <ChangeTag page={`/library/${slug}`} />
                   {slug === current && <CommandShortcut className="tracking-normal">This page</CommandShortcut>}
                 </CommandItem>
               ))}
             </CommandGroup>
             <CommandGroup heading="Blocks">
-              {blocks.map(({ slug, name, added, updated }) => (
+              {blocks.map(({ slug, name }) => (
                 <CommandItem key={slug} value={`${name} block`} data-href={`/blocks/${slug}`} data-change-row onSelect={() => go(`/blocks/${slug}`)}>
                   {name}
-                  <ChangeTag added={added} updated={updated} />
+                  <ChangeTag page={`/blocks/${slug}`} />
                 </CommandItem>
               ))}
             </CommandGroup>

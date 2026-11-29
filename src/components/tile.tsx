@@ -5,41 +5,45 @@ import { cn } from "cn"
 import { ArrowUpRightIcon } from "@/components/icons"
 
 // Hover or keyboard focus: tile and well swap fills.
-const lit = "hover:bg-accent has-[a:focus-visible]:bg-accent"
+const lit = "hover:bg-muted has-[a:focus-visible]:bg-muted"
 const litWell = "group-hover/tile:bg-background group-has-[a:focus-visible]/tile:bg-background"
 const shown = "group-hover/tile:opacity-100 group-has-[a:focus-visible]/tile:opacity-100"
 
-// The overview tile: a bordered tile, a 150px well holding one slot (an icon
+// The overview tile: a bordered tile, a 150px well (large: 190 from 1024,
+// the Library's four to a row) holding one slot (an icon
 // or a still), and the label row with the name, an optional tag and caption,
 // and the arrow, whose room is always kept. The row is 20px tall,
 // so names line up across a row with or without one. The well is inert,
 // since some stills hold real controls; one link covers the whole tile, so
-// right click and Cmd click work anywhere on it. Corners are concentric: 10 = 6 + 4.
+// right click and Cmd click work anywhere on it. Corners are concentric: 6 = 4 + 2.
 function Tile({
   href,
   name,
   tag,
   caption,
+  large = false,
   children,
 }: {
   href: string
   name: string
   tag?: ReactNode
   caption?: ReactNode
+  large?: boolean
   children: ReactNode
 }) {
   return (
     <div
       data-change-row
       className={cn(
-        "group/tile relative flex h-full flex-col rounded-[10px] border border-border p-1 transition-colors duration-quick ease-even",
+        "group/tile relative flex h-full flex-col rounded-md border border-border p-0.5 transition-colors duration-quick ease-even",
         lit
       )}
     >
       <div
         inert
         className={cn(
-          "flex h-[150px] items-center justify-center overflow-hidden rounded-md border border-border bg-accent transition-colors duration-quick ease-even",
+          "flex h-[150px] items-center justify-center overflow-hidden rounded-sm border border-border bg-accent transition-colors duration-quick ease-even",
+          large && "lg:h-[190px]",
           litWell
         )}
       >
@@ -58,7 +62,7 @@ function Tile({
         </div>
         {caption && <p className="mt-1 text-sm text-muted-foreground">{caption}</p>}
       </div>
-      <Link href={href} aria-label={name} className="absolute -inset-px rounded-[10px]" />
+      <Link href={href} aria-label={name} className="absolute -inset-px rounded-md" />
     </div>
   )
 }

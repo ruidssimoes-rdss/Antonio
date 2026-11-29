@@ -14,8 +14,12 @@
 //              gap, padding and margin on the spacing scale, sizes,
 //              position, overflow, display, alignment, order, with their
 //              responsive and state prefixes) and only imports from
-//              @/components/ui, @/components/icons, react and recharts. A
-//              block that needs a look gets it from a piece (docs/blocks.md).
+//              @/components/ui, @/components/icons, react and recharts; no
+//              style attributes, no bare text elements (h1 to h6, p,
+//              strong, b, em, i, small, label: Text, Page Header and Field
+//              carry text), and on chart parts from recharts no look props
+//              (fill, stroke, radius and the like) unless they read a token.
+//              A block that needs a look gets it from a piece (docs/blocks.md).
 // The allowlist below names the few places a rule is broken on purpose, each
 // with its reason. "Look" entries are open questions for Rui (see
 // docs/briefs/AUDIT-batch06.md); "Stock" entries are shadcn's own code.
@@ -41,37 +45,18 @@ const allow = [
   { file: "src/app/get-started/page.tsx", text: "#5fb8ac", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
   { file: "src/app/get-started/page.tsx", text: "#1f1f1e", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
   { file: "src/app/llms.txt/route.ts", text: "#e2e2e1", rule: "colour", why: "Example text: the Night ceiling stated in the agent rules, not a colour in use." },
-  { file: "src/components/ui/bubble.tsx", text: "oklch(from", rule: "colour", why: "Look: the Primary tinted bubble mixes its own lightness from --primary." },
   { file: "src/components/ui/native-select.tsx", text: "Canvas", rule: "arbitrary", why: "Stock: the system colours for the native option list, so it stays readable in every theme." },
-  { file: "src/components/ui/alert-dialog.tsx", text: "bg-black", rule: "colour", why: "Look: stock scrim, pure black at 10 percent." },
-  { file: "src/components/ui/dialog.tsx", text: "bg-black", rule: "colour", why: "Look: stock scrim, pure black at 10 percent." },
-  { file: "src/components/ui/sheet.tsx", text: "bg-black", rule: "colour", why: "Look: stock scrim, pure black at 10 percent." },
-  { file: "src/components/ui/drawer.tsx", text: "bg-black", rule: "colour", why: "Look: stock scrim, pure black." },
-  { file: "src/app/library/miniatures.tsx", text: "bg-black", rule: "colour", why: "Look: the Lightbox miniature draws the stock scrim." },
-  // radius
-  { file: "src/components/ui/slider.tsx", text: "rounded-[5px]", rule: "arbitrary", why: "Look: the Slider thumb, between the 4 and 6 steps." },
-  { file: "src/components/ui/slide-to-confirm.tsx", text: "rounded-[5px]", rule: "arbitrary", why: "Look: Slide to Confirm's thumb, the Slider thumb's radius." },
-  { file: "src/components/ui/image-compare.tsx", text: "rounded-[5px]", rule: "arbitrary", why: "Look: Image Compare's handle, the Slider thumb's radius." },
-  { file: "src/app/library/miniatures.tsx", text: "rounded-[5px]", rule: "arbitrary", why: "Look: miniatures drawn with the thumb's radius." },
-  { file: "src/components/tile.tsx", text: "rounded-[10px]", rule: "arbitrary", why: "Look: tile icon wells, between the 6 and 12 steps." },
-  { file: "src/components/landing/mountain-panel.tsx", text: "rounded-[14px]", rule: "arbitrary", why: "Look: the landing panel, between the 12 and 16 steps." },
   // motion
-  { file: "src/components/ui/switch.tsx", text: "duration-[320ms", rule: "arbitrary", why: "Look: the Switch's squish, a physical control." },
+  { file: "src/components/ui/switch.tsx", text: "duration-[320ms", rule: "arbitrary", why: "Rui's pick (E21): the Switch's squish, a physical control; 320 is part of its feel." },
   { file: "src/components/ui/drawer.tsx", text: "400ms", rule: "arbitrary", why: "Stock: the drawer's swipe-scaled close." },
-  { file: "src/components/ui/drawer.tsx", text: "duration-450", rule: "duration", why: "Look: stock drawer, 450." },
-  { file: "src/components/ui/drawer.tsx", text: "duration-200", rule: "duration", why: "Look: stock drawer handle, 200." },
-  { file: "src/components/ui/sheet.tsx", text: "duration-200", rule: "duration", why: "Look: stock sheet slide, 200." },
-  { file: "src/components/ui/message-scroller.tsx", text: "duration-200", rule: "duration", why: "Look: Message Scroller's jump button, 200 in and 400 out." },
-  { file: "src/components/ui/drawer.tsx", text: "ease-[cubic-bezier", rule: "arbitrary", why: "Look: stock drawer curves, not on the motion variables." },
-  { file: "src/components/ui/navigation-menu.tsx", text: "0.35s", rule: "arbitrary", why: "Look: stock Navigation Menu, 350ms." },
-  { file: "src/components/ui/navigation-menu.tsx", text: "ease-[cubic-bezier", rule: "arbitrary", why: "Look: stock Navigation Menu curve." },
-  { file: "src/components/ui/message-scroller.tsx", text: "ease-[cubic-bezier", rule: "arbitrary", why: "Look: Message Scroller's own curves." },
-  { file: "src/components/landing/word-drum.tsx", text: "duration-700", rule: "duration", why: "Look: the landing drum, 700 on the drum curve." },
-  { file: "src/app/motion/motion.tsx", text: "duration-700", rule: "duration", why: "Look: the landing drum's code sample." },
-  { file: "src/components/ui/sidebar.tsx", text: "duration-200", rule: "duration", why: "Look: sidebar folding groups and stock collapse, 200." },
-  { file: "src/components/ui/trace.tsx", text: "duration-200", rule: "duration", why: "Look: Trace's fold, 200." },
+  { file: "src/components/ui/drawer.tsx", text: "duration-450", rule: "duration", why: "Rui's pick (E19): stock drawer, 450, tuned to the swipe." },
+  { file: "src/components/ui/drawer.tsx", text: "ease-[cubic-bezier", rule: "arbitrary", why: "Rui's pick (E19): the drawer's curves are tuned to a finger's swipe, a physical control." },
+  { file: "src/components/landing/word-drum.tsx", text: "duration-700", rule: "duration", why: "Rui's pick (S11): the landing drum, 700 on the drum curve, the one named exception." },
+  { file: "src/app/motion/motion.tsx", text: "duration-700", rule: "duration", why: "Rui's pick (S11): the landing drum's code sample." },
   { file: "src/components/ui/input-otp.tsx", text: "duration-1000", rule: "duration", why: "Stock: the caret blink." },
   { file: "src/app/library/miniatures.tsx", text: "duration-1000", rule: "duration", why: "Stock: the caret blink, in the Input OTP miniature." },
+  // blocks
+  { file: "src/components/blocks/dashboard-header.tsx", text: "radius={4}", rule: "blocks", why: "The chart's bars take their corner as a number: 4 is the radius-sm step." },
   // shadow
   { file: "src/components/ui/sidebar.tsx", text: "shadow-[0_0_0_1px_var(", rule: "arbitrary", why: "Stock: the sidebar's outline variant, a 1px ring in token colours." },
 ]
@@ -187,6 +172,12 @@ function splitClass(name) {
   return { prefixes: parts.slice(0, -1), utility: parts.at(-1) }
 }
 
+// Text elements with the browser's own look: in a block, text goes in a piece.
+const bareText = ["h1", "h2", "h3", "h4", "h5", "h6", "p", "strong", "b", "em", "i", "small", "label"]
+
+// Props through which a chart part takes a look of its own.
+const chartLook = ["fill", "stroke", "strokeWidth", "strokeDasharray", "radius", "fontSize", "fontWeight", "opacity", "fillOpacity", "strokeOpacity", "color"]
+
 function blockClassProblem(name) {
   const { prefixes, utility } = splitClass(name)
   if (prefixes.some((prefix) => prefix.startsWith("[") || prefix.startsWith("*"))) return "reaches into a piece's children; give the piece a prop"
@@ -212,10 +203,28 @@ for (const path of files.filter((path) => relative(root, path).startsWith(blocks
     ts.forEachChild(node, (child) => void classStrings(child, out))
     return out
   }
+  // The names this block imports from recharts: their look props must read tokens.
+  const chartParts = new Set()
+  for (const statement of source.statements) {
+    if (!ts.isImportDeclaration(statement) || statement.moduleSpecifier.text !== "recharts") continue
+    const bindings = statement.importClause?.namedBindings
+    if (bindings && ts.isNamedImports(bindings)) bindings.elements.forEach((element) => chartParts.add(element.name.text))
+  }
   const visit = (node) => {
     if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
       const from = node.moduleSpecifier.text
       if (!blockImports.some((re) => re.test(from))) report(node, `import "${from}"`, "blocks import from @/components/ui, @/components/icons, react and recharts only")
+    }
+    if (ts.isJsxAttribute(node) && node.name.getText(source) === "style") report(node, "style={...}", "inline style; the look comes from a piece")
+    if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && bareText.includes(node.tagName.getText(source)))
+      report(node, `<${node.tagName.getText(source)}>`, "bare text element; use Text, Page Header or a Field part")
+    if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && chartParts.has(node.tagName.getText(source))) {
+      for (const attribute of node.attributes.properties) {
+        if (!ts.isJsxAttribute(attribute) || !chartLook.includes(attribute.name.getText(source))) continue
+        const value = attribute.initializer
+        const readsToken = value && ts.isStringLiteral(value) && /^var\(--[\w-]+\)$/.test(value.text)
+        if (!readsToken) report(attribute, attribute.getText(source), "a chart's look prop that does not read a token")
+      }
     }
     if (ts.isJsxAttribute(node) && /className$/i.test(node.name.getText(source)) && node.initializer) {
       for (const literal of classStrings(node.initializer)) {

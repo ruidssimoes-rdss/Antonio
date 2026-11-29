@@ -24,13 +24,14 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogDescripti
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Attachment, AttachmentContent, AttachmentDescription, AttachmentMedia, AttachmentTitle } from "@/components/ui/attachment"
 import { Autocomplete, AutocompleteHighlight, AutocompleteInput } from "@/components/ui/autocomplete"
+import { AnimatedCopyCapture, AnimatedIcon } from "@/components/ui/animated-icon"
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from "@/components/ui/avatar"
 import { Banner, BannerAction, BannerText } from "@/components/ui/banner"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 import { Bubble, BubbleContent, BubbleGroup } from "@/components/ui/bubble"
 import { ButtonGroup } from "@/components/ui/button-group"
 import { Calendar } from "@/components/ui/calendar"
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardIcon, CardTitle } from "@/components/ui/card"
 import { ChartContainer, ChartLegend, ChartLegendContent, type ChartConfig } from "@/components/ui/chart"
 import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockTitle } from "@/components/ui/code-block"
 import { ContextMeter } from "@/components/ui/context-meter"
@@ -138,7 +139,9 @@ function MiniatureWell({ awake, children }: { awake: boolean; children: ReactNod
     return () => observer.disconnect()
   }, [])
 
-  // Fits the miniature's own size into the well, never above 1. The scale
+  // Fits the miniature's own size into the well, never above the well's
+  // height over 150 (miniatures are drawn for a 150 well, so in the
+  // Library's 190 well they grow in proportion). The scale
   // waits for the fonts and a frame, so pieces that measure themselves on
   // mount (Data Table's columns) measure at full size, not scaled.
   useEffect(() => {
@@ -149,7 +152,7 @@ function MiniatureWell({ awake, children }: { awake: boolean; children: ReactNod
       const width = piece.offsetWidth
       const height = piece.offsetHeight
       if (!width || !height) return
-      setScale(Math.min(1, (box.clientWidth - inset * 2) / width, (box.clientHeight - inset * 2) / height))
+      setScale(Math.min(box.clientHeight / 150, (box.clientWidth - inset * 2) / width, (box.clientHeight - inset * 2) / height))
     }
     const observer = new ResizeObserver(fit)
     let frame = 0
@@ -210,7 +213,7 @@ function LiveTile({
 
   if (!Mini) {
     return (
-      <Tile href={href} name={name} tag={tag}>
+      <Tile href={href} name={name} tag={tag} large>
         <TileIcon>{icon}</TileIcon>
       </Tile>
     )
@@ -233,7 +236,7 @@ function LiveTile({
       onFocus={(event: FocusEvent<HTMLElement>) => event.target.matches(":focus-visible") && wake()}
       onBlur={sleep}
     >
-      <Tile href={href} name={name} tag={tag}>
+      <Tile href={href} name={name} tag={tag} large>
         <MiniatureWell awake={awake}>
           <Mini key={rest} awake={awake} />
         </MiniatureWell>
@@ -688,10 +691,14 @@ function CalendarMini({ awake }: MiniaturePropsA) {
 }
 
 // Card: Maré 2.4 with its action, a line of content and a footer. Static.
+// The icon slot in the default look, so the tile shows the new part.
 function CardMini() {
   return (
     <Card className="w-72">
       <CardHeader>
+        <CardIcon>
+          <WavesIcon />
+        </CardIcon>
         <CardTitle>Maré 2.4</CardTitle>
         <CardAction>
           <Button variant="ghost" size="icon" aria-label="Maré 2.4 actions">
@@ -994,7 +1001,7 @@ function ContextMenuMini({ awake }: MiniaturePropsA) {
 }
 
 // Copy Button: a one line command in a Snippet and a labelled Copy Button.
-// Static: the tick only follows a real copy, no prop drives it.
+// Static: the copied icon only follows a real copy, no prop drives it.
 function CopyButtonMini() {
   return (
     <div className="flex w-64 flex-col items-start gap-3">
@@ -2332,7 +2339,7 @@ function SeparatorWithLabelMini() {
 function SheetMini() {
   return (
     <div className="relative h-48 w-80 overflow-hidden rounded-lg border bg-background">
-      <div className="absolute inset-0 bg-black/10 supports-backdrop-filter:backdrop-blur-xs" />
+      <div className="absolute inset-0 bg-scrim supports-backdrop-filter:backdrop-blur-xs" />
       <Sheet>
         <div className="absolute inset-y-0 right-0 flex w-3/4 flex-col gap-4 border-l bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg">
           <SheetHeader>
@@ -2860,7 +2867,7 @@ function ImageCompareMini({ awake }: MiniatureProps) {
         style={{ left: `${position}%` }}
         className={cn("absolute top-1/2 flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center transition-[left]", move)}
       >
-        <span className="flex h-[22px] w-3.5 items-center justify-center rounded-[5px] bg-background shadow-thumb dark:bg-foreground">
+        <span className="flex h-[22px] w-3.5 items-center justify-center rounded-thumb bg-background shadow-thumb dark:bg-foreground">
           <span className="h-2 w-px bg-control-edge" />
         </span>
       </div>
@@ -2925,7 +2932,7 @@ function SlideToConfirmMini({ awake }: MiniatureProps) {
       </span>
       <div
         style={{ left: `calc(2px + ${progress} * (100% - 36px))` }}
-        className="absolute top-0.5 z-10 flex h-6 w-8 items-center justify-center rounded-[5px] bg-background shadow-thumb dark:bg-foreground"
+        className="absolute top-0.5 z-10 flex h-6 w-8 items-center justify-center rounded-thumb bg-background shadow-thumb dark:bg-foreground"
       >
         <ChevronRightIcon className="size-4 text-muted-foreground dark:text-background" />
       </div>
@@ -3037,11 +3044,12 @@ function PromptBoxMini({ awake }: MiniatureProps) {
 
 // Batch 08: App Shell. Drawn with the Sidebar's and Nav item's own pieces:
 // brand, nav and account at the left, the bar and a page in the middle.
-// Awake: a booking is picked and the right panel fades in beside the page.
+// Cropped (Batch 11) to the sidebar, the bar and the page, so it reads in
+// the tile; the right panel is left out. Awake: a booking is picked.
 function AppShellMini({ awake }: MiniatureProps) {
   const rows = ["Marta Silva", "Leonor Santos", "Tomás Amaro"]
   return (
-    <div className="flex h-72 w-136 overflow-hidden rounded-lg border bg-background text-left">
+    <div className="flex h-52 w-96 overflow-hidden rounded-lg border bg-background text-left">
       <div className="flex w-44 shrink-0 flex-col border-r bg-sidebar p-2 text-sidebar-foreground">
         <div className="flex h-12 items-center gap-2.5 px-2">
           <span className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground [&_svg]:size-4">
@@ -3081,23 +3089,27 @@ function AppShellMini({ awake }: MiniatureProps) {
           </div>
         </div>
       </div>
-      <div
-        className={cn(
-          "flex w-40 shrink-0 flex-col border-l transition-opacity duration-quick ease-drum",
-          awake ? "opacity-100" : "opacity-0"
-        )}
-      >
-        <div className="flex h-12 items-center border-b px-4 text-sm font-medium">Marta Silva</div>
-        <div className="flex flex-col gap-1 p-4 text-sm">
-          <span className="text-muted-foreground">School</span>
-          <span>Ericeira</span>
-        </div>
-      </div>
+    </div>
+  )
+}
+
+// Batch 11: Animated Icon. The four header tab icons, still, and a copy
+// button; awake, copy turns into capture (Batch 14).
+function AnimatedIconMini({ awake }: MiniatureProps) {
+  return (
+    <div className="flex items-center gap-4">
+      {(["library", "layers", "motion", "layout-bento"] as const).map((name) => (
+        <AnimatedIcon key={name} name={name} className="size-7" />
+      ))}
+      <span className="flex size-11 items-center justify-center rounded-lg bg-muted">
+        <AnimatedCopyCapture done={awake} className="size-7" />
+      </span>
     </div>
   )
 }
 
 const miniatures: Record<string, Miniature> = {
+  "animated-icon": AnimatedIconMini,
   "app-shell": AppShellMini,
   ...miniaturesA,
   ...miniaturesB,
@@ -3120,4 +3132,4 @@ const miniatures: Record<string, Miniature> = {
   "prompt-box": PromptBoxMini,
 }
 
-export { LiveTile, miniatures }
+export { LiveTile }

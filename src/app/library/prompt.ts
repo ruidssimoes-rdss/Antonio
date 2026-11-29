@@ -1,10 +1,11 @@
+import { tokensRule } from "@/app/blocks/habits"
 import { addCommand } from "@/app/get-started/install"
 
 // The text "Copy prompt" puts on the clipboard: a ready prompt for an agent
 // building with António, made from a page's own fields. The install command
 // comes first, then the code's import lines on their own, then the use
 // lines, then the sample without its imports, then the one rule.
-const rule = "Use António tokens and pieces only; no new colours, sizes or radii."
+const rule = `Use António pieces only. ${tokensRule}`
 
 function splitImports(code: string) {
   const lines = code.split("\n")

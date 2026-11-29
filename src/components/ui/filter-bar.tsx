@@ -11,13 +11,16 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 // Filter Bar: the filters on a list as removable chips, an Add filter
 // button that opens a Popover of choices, and Clear all once anything is on.
 // The bar is a labelled group; each chip's remove button names its filter.
+// Beside other controls in a wrapping row it never folds into a column: it
+// keeps its chips on one line and drops below them whole when there is no
+// room, wrapping its chips only when a full line cannot hold them.
 
 function FilterBar({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       role="group"
       data-slot="filter-bar"
-      className={cn("flex min-h-7 flex-wrap items-center gap-2", className)}
+      className={cn("flex min-h-7 min-w-fit flex-wrap items-center gap-2", className)}
       {...props}
     />
   )
@@ -44,7 +47,7 @@ function FilterChip({
         size="icon-xs"
         aria-label={`Remove filter ${field} ${value}`}
         onClick={onRemove}
-        className="size-5 rounded-full text-muted-foreground hover:bg-selected hover:text-foreground"
+        className="size-5 rounded-full text-muted-foreground hover:bg-tint-secondary hover:text-foreground"
       >
         <XIcon />
       </Button>

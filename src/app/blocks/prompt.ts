@@ -4,8 +4,7 @@ import { join } from "node:path"
 import { itemsIn } from "@/app/get-started/install"
 
 import type { Block } from "./blocks"
-
-const rule = "Use António tokens and pieces only; no new colours, sizes or radii."
+import { habitsIntro, habitsList, tokensRule } from "./habits"
 
 // A block's one file, read at build time.
 function blockCode(block: Block) {
@@ -18,7 +17,8 @@ function blockPieces(code: string) {
 }
 
 // What Copy prompt puts on the clipboard for a block: the install command,
-// what it is, the pieces it is made of, when to use it, and the rule.
+// what it is, the pieces it is made of, when to use it, and the rule: the
+// token rule and the four habits, worded as on /llms.txt.
 function buildBlockPrompt(block: Block, code: string) {
   return [
     `Install: npx shadcn@latest add @antonio/${block.slug}`,
@@ -26,7 +26,8 @@ function buildBlockPrompt(block: Block, code: string) {
     `It lands as one file, components/blocks/${block.slug}.tsx, made only of these pieces: ${blockPieces(code).join(", ")}.`,
     `Use:\n${block.use.map((line) => `- ${line}`).join("\n")}`,
     "Change its content and data to fit the app; keep its pieces and their looks.",
-    rule,
+    tokensRule,
+    `${habitsIntro}\n${habitsList()}`,
   ].join("\n\n")
 }
 

@@ -60,8 +60,8 @@ function SearchInputDemo() {
         <SearchInput aria-label="Search releases" defaultValue="Maré 2.4" loading />
       </Row>
       <Row label="Expands: click or Tab to open, Escape or leave it empty to close">
-        <div className="flex h-7 w-80 items-center justify-end">
-          <SearchInput expandable aria-label="Search lessons" placeholder="Search lessons" />
+        <div className="flex h-7 w-80 items-center">
+          <SearchInput expandable grow="end" aria-label="Search lessons" placeholder="Search lessons" />
         </div>
       </Row>
       <Row label="Live">

@@ -13,7 +13,8 @@ import {
 } from "@/components/ui/input-group"
 import { ChevronDownIcon, XIcon, CheckIcon } from "@/components/icons"
 import { MenuGlide, useMenuGlide } from "@/components/ui/dropdown-menu"
-import { useGenie, useMergedRefs } from "@/components/ui/use-genie"
+import { growFromTrigger } from "@/components/ui/use-genie"
+import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 import { useStageTheme } from "@/components/ui/stage-theme"
 
 const Combobox = ComboboxPrimitive.Root
@@ -96,15 +97,14 @@ function ComboboxContent({
   align = "start",
   alignOffset = 0,
   anchor,
-  ref,
   ...props
 }: ComboboxPrimitive.Popup.Props &
   Pick<
     ComboboxPrimitive.Positioner.Props,
     "side" | "align" | "sideOffset" | "alignOffset" | "anchor"
   >) {
-  // Opens out of its field and pours back in (use-genie.ts).
-  const popup = useMergedRefs(useGenie<HTMLDivElement>(), ref)
+  // Grows from its field (growFromTrigger in use-genie.ts).
+  const reducedScope = useReducedMotionAttribute()
   const stage = useStageTheme()
   return (
     <ComboboxPrimitive.Portal className={stage}>
@@ -117,10 +117,10 @@ function ComboboxContent({
         className="isolate z-50"
       >
         <ComboboxPrimitive.Popup
-          ref={popup}
+          {...reducedScope}
           data-slot="combobox-content"
           data-chips={!!anchor}
-          className={cn("group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) overflow-hidden rounded-xl border border-popover-border bg-popover text-popover-foreground shadow-paper data-[chips=true]:min-w-(--anchor-width) *:data-[slot=input-group]:m-1.5 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-7 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none", className )}
+          className={cn("group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] overflow-hidden rounded-xl border border-popover-border bg-popover text-popover-foreground shadow-paper data-[chips=true]:min-w-(--anchor-width) *:data-[slot=input-group]:m-1.5 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-7 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none", growFromTrigger, className )}
           {...props}
         />
       </ComboboxPrimitive.Positioner>
@@ -280,7 +280,7 @@ function ComboboxChipsInput({
   return (
     <ComboboxPrimitive.Input
       data-slot="combobox-chip-input"
-      className={cn("min-w-16 flex-1 outline-none", className)}
+      className={cn("min-w-16 flex-1 outline-none placeholder:text-muted-foreground", className)}
       {...props}
     />
   )

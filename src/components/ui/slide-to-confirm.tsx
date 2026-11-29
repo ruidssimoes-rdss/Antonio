@@ -16,7 +16,10 @@ const keyStep = 25
 // the thumb never jumps under the finger. Keyboard: Enter or Space takes
 // hold, Arrow Right moves it a quarter at a time (Arrow Left back), reaching
 // the end confirms; Escape or leaving lets it spring back. Reduced motion:
-// no spring, it goes straight back.
+// no spring, it goes straight back. The label fades out behind the thumb (a
+// mask that follows it), so the thumb never sits on its letters. Disabled,
+// the thumb drops its lift and, in Night, its light fill, so it reads less
+// active than an enabled one.
 function SlideToConfirm({
   label,
   doneLabel,
@@ -152,6 +155,9 @@ function SlideToConfirm({
 
   const danger = tone === "danger"
   const percent = Math.round(progress * 100)
+  // Clear up to the thumb's far edge, then the label over 16px.
+  const thumbEnd = `calc(${progress} * (100% - 36px) + 34px)`
+  const labelMask = `linear-gradient(to right, transparent ${thumbEnd}, black calc(${progress} * (100% - 36px) + 50px))`
 
   return (
     <div
@@ -178,7 +184,7 @@ function SlideToConfirm({
       />
       <span
         aria-hidden="true"
-        style={{ opacity: done ? 1 : Math.max(0, 1 - progress * 1.6) }}
+        style={done ? undefined : { maskImage: labelMask, WebkitMaskImage: labelMask }}
         className={cn(
           "pointer-events-none absolute inset-0 flex items-center justify-center gap-1.5 pl-7 text-sm",
           done ? "pl-0 text-primary-foreground" : "text-muted-foreground"
@@ -210,12 +216,18 @@ function SlideToConfirm({
         }}
         style={{ left: `calc(2px + ${done ? 1 : progress} * (100% - 36px))` }}
         className={cn(
-          "absolute top-0.5 z-10 flex h-6 w-8 cursor-grab touch-none items-center justify-center rounded-[5px] bg-background shadow-thumb outline-none focus-visible:outline-[1.5px] focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid active:cursor-grabbing dark:bg-foreground",
+          "absolute top-0.5 z-10 flex h-6 w-8 cursor-grab touch-none items-center justify-center rounded-thumb bg-background shadow-thumb outline-none focus-visible:outline-[1.5px] focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid active:cursor-grabbing dark:bg-foreground aria-disabled:cursor-default aria-disabled:shadow-none dark:aria-disabled:bg-background",
           done && "cursor-default opacity-0 transition-opacity duration-quick ease-even",
           grabbed && "outline-[1.5px] outline-offset-1 outline-ring outline-solid"
         )}
       >
-        <ChevronRightIcon className={cn("size-4", danger ? "text-destructive" : "text-muted-foreground dark:text-background")} />
+        <ChevronRightIcon
+          className={cn(
+            "size-4",
+            danger ? "text-destructive" : "text-muted-foreground dark:text-background",
+            disabled && "dark:text-muted-foreground"
+          )}
+        />
       </div>
     </div>
   )

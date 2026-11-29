@@ -4,7 +4,8 @@ import * as React from "react"
 import { cn } from "cn"
 
 // bordered draws the table in a 12px frame with a 1px ring, as Data Table
-// does. Header rows never take the row hover.
+// does, and insets the first column 16px from the frame. Header rows never
+// take the row hover.
 function Table({
   className,
   bordered = false,
@@ -21,7 +22,11 @@ function Table({
     >
       <table
         data-slot="table"
-        className={cn("w-full caption-bottom text-sm", className)}
+        className={cn(
+          "w-full caption-bottom text-sm",
+          bordered && "[&_td:first-child]:pl-4 [&_th:first-child]:pl-4",
+          className
+        )}
         {...props}
       />
     </div>
@@ -66,7 +71,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-selected",
+        "border-b transition-colors hover:bg-muted has-aria-expanded:bg-muted data-[state=selected]:bg-selected",
         className
       )}
       {...props}

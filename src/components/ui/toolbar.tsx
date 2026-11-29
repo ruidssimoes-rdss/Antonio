@@ -14,14 +14,14 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 // place with render, and use a ToolbarButton as a menu's trigger.
 // variant="dock": the button under the pointer grows (see useDock).
 
-// Dock magnification. The button under the pointer grows to 1.25 and lifts
-// 4px; each step of one button further away keeps 40 percent of that (about
-// 1.1 and 2px, then 1.04), a smooth falloff by distance. Buttons grow from
-// their bottom edge and move apart so they never overlap; the bar widens by
-// the same amount on both sides. Following the pointer: 150 on the drum
-// curve; settling back: 300 on the drum curve.
-const dockScale = 0.25
-const dockLift = 4
+// Dock magnification. The button under the pointer grows to 1.2; each step
+// of one button further away keeps 40 percent of that (about 1.08, then
+// 1.03), a smooth falloff by distance. Buttons grow from their centre, so
+// the grown one stays inside the dock's outline (1.2 of 28 is 33.6, inside
+// the bar's 36 less its border), and move apart so they never overlap; the
+// bar widens by the same amount on both sides. Following the pointer: 150 on
+// the drum curve; settling back: 300 on the drum curve.
+const dockScale = 0.2
 const dockFalloff = 0.4
 
 const DockContext = React.createContext(false)
@@ -61,7 +61,7 @@ function useDock(root: React.RefObject<HTMLDivElement | null>, enabled: boolean)
         before += extras[index]
         const strength = strengths[index]
         button.style.transition = transition
-        button.style.transform = `translate(${shift}px, ${-dockLift * strength}px) scale(${1 + dockScale * strength})`
+        button.style.transform = `translate(${shift}px, 0px) scale(${1 + dockScale * strength})`
       })
       if (backdrop) {
         backdrop.style.transition = `left var(${duration}) var(--ease-drum), right var(${duration}) var(--ease-drum)`
@@ -167,7 +167,7 @@ function ToolbarButton({
     <ToolbarPrimitive.Button
       data-slot="toolbar-button"
       render={render ?? <Button variant="ghost" size={size} />}
-      className={cn("origin-bottom", className)}
+      className={className}
       {...props}
     />
   )
@@ -175,8 +175,8 @@ function ToolbarButton({
   return (
     <Tooltip>
       <TooltipTrigger render={button} />
-      {/* In a dock, clear of the grown button: 7px taller and 4px higher. */}
-      <TooltipContent sideOffset={dock ? 20 : undefined}>{tooltip}</TooltipContent>
+      {/* In a dock, clear of the grown button (3px higher) and the bar. */}
+      <TooltipContent sideOffset={dock ? 14 : undefined}>{tooltip}</TooltipContent>
     </Tooltip>
   )
 }

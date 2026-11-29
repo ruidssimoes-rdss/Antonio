@@ -17,9 +17,9 @@ import {
   CommandList,
 } from "@/components/ui/command"
 
-const pages: { href: string; name: string; added?: string; updated?: string }[] = [
-  { href: "/foundations", name: "Foundations", updated: "2026-11-28" },
-  { href: "/library", name: "Library", updated: "2026-11-28" },
+const pages: { href: string; name: string }[] = [
+  { href: "/foundations", name: "Foundations" },
+  { href: "/library", name: "Library" },
 ]
 
 // The Search button (with its ⌘K hint) and the command palette it opens. Cmd+K or Ctrl+K opens
@@ -28,7 +28,7 @@ const pages: { href: string; name: string; added?: string; updated?: string }[] 
 function SearchPalette({
   pieces,
 }: {
-  pieces: { slug: string; name: string; added?: string; updated?: string }[]
+  pieces: { slug: string; name: string }[]
 }) {
   const [open, setOpen] = React.useState(false)
   const router = useRouter()
@@ -69,18 +69,18 @@ function SearchPalette({
           <CommandList>
             <CommandEmpty>Nothing matches that.</CommandEmpty>
             <CommandGroup heading="Pages">
-              {pages.map(({ href, name, added, updated }) => (
+              {pages.map(({ href, name }) => (
                 <CommandItem key={href} value={name} data-href={href} data-change-row onSelect={() => go(href)}>
                   {name}
-                  <ChangeTag added={added} updated={updated} />
+                  <ChangeTag page={href} />
                 </CommandItem>
               ))}
             </CommandGroup>
             <CommandGroup heading="Pieces">
-              {pieces.map(({ slug, name, added, updated }) => (
+              {pieces.map(({ slug, name }) => (
                 <CommandItem key={slug} value={name} data-href={`/library/${slug}`} data-change-row onSelect={() => go(`/library/${slug}`)}>
                   {name}
-                  <ChangeTag added={added} updated={updated} />
+                  <ChangeTag page={`/library/${slug}`} />
                 </CommandItem>
               ))}
             </CommandGroup>

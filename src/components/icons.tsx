@@ -283,6 +283,16 @@ function ChevronLeftIcon(props: IconProps) {
   )
 }
 
+function MenuIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.75 3.75 L13.25 3.75" />
+      <path d="M2.75 8 L13.25 8" />
+      <path d="M2.75 12.25 L13.25 12.25" />
+    </Icon>
+  )
+}
+
 function ChevronRightIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -448,6 +458,23 @@ function ContextMenuIcon(props: IconProps) {
       <rect x="6.5" y="6.5" width="7.25" height="7.25" rx="1" />
       <line x1="8.75" y1="9" x2="11.5" y2="9" />
       <line x1="8.75" y1="11.5" x2="11.5" y2="11.5" />
+    </Icon>
+  )
+}
+
+// ICONMCP: swap for the library icon when it ships
+// Copied: one square inside capture corners (requested from iconmcp, not in
+// the library yet). copy's front square, 7 across in the centre (its corner
+// 2 scaled with it), inside focus's four corner brackets; 16 grid, 1px
+// stroke, round caps. Copy Button's end frame.
+function CopyCapturedIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="4.5" y="4.5" width="7" height="7" rx="1.647" />
+      <path d="M2.25 5.5 L2.25 3.875 C2.25 2.978 2.978 2.25 3.875 2.25 L5.5 2.25" />
+      <path d="M10.5 2.25 L12.125 2.25 C13.022 2.25 13.75 2.978 13.75 3.875 L13.75 5.5" />
+      <path d="M13.75 10.5 L13.75 12.125 C13.75 13.022 13.022 13.75 12.125 13.75 L10.5 13.75" />
+      <path d="M5.5 13.75 L3.875 13.75 C2.978 13.75 2.25 13.022 2.25 12.125 L2.25 10.5" />
     </Icon>
   )
 }
@@ -878,6 +905,17 @@ function KeyValueIcon(props: IconProps) {
   )
 }
 
+// keyframe: the Animated Icon piece.
+function KeyframeIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M8.566 4.316 L11.684 7.434 C11.997 7.747 11.997 8.253 11.684 8.566 L8.566 11.684 C8.253 11.997 7.747 11.997 7.434 11.684 L4.316 8.566 C4.003 8.253 4.003 7.747 4.316 7.434 L7.434 4.316 C7.747 4.003 8.253 4.003 8.566 4.316 Z" />
+      <line x1="1.75" y1="8" x2="4.081" y2="8" />
+      <line x1="11.919" y1="8" x2="14.25" y2="8" />
+    </Icon>
+  )
+}
+
 function KpiCardIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1166,6 +1204,28 @@ function MotionPathIcon(props: IconProps) {
       <circle cx="8.12" cy="6.087" r="0.825" fill="currentColor" stroke="none" />
       <circle cx="8.807" cy="4.299" r="0.825" fill="currentColor" stroke="none" />
       <circle cx="12.25" cy="3.75" r="1.75" />
+    </Icon>
+  )
+}
+
+// ICONMCP: swap for the library icon when it ships
+// Motion: a ring with a centre dot inside an outer ring of eight short
+// dashes (requested from iconmcp, not in the library yet). Drawn on its 16
+// grid with its 1px stroke and round caps, from radio-button's ring and dot
+// and circle-dotted's outer ring (r 5.75), as eight arcs of 22.5 degrees.
+function MotionRingIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M6.878 2.36 A5.75 5.75 0 0 1 9.122 2.36" />
+      <path d="M11.195 3.219 A5.75 5.75 0 0 1 12.781 4.805" />
+      <path d="M13.64 6.878 A5.75 5.75 0 0 1 13.64 9.122" />
+      <path d="M12.781 11.195 A5.75 5.75 0 0 1 11.195 12.781" />
+      <path d="M9.122 13.64 A5.75 5.75 0 0 1 6.878 13.64" />
+      <path d="M4.805 12.781 A5.75 5.75 0 0 1 3.219 11.195" />
+      <path d="M2.36 9.122 A5.75 5.75 0 0 1 2.36 6.878" />
+      <path d="M3.219 4.805 A5.75 5.75 0 0 1 4.805 3.219" />
+      <circle cx="8" cy="8" r="3" />
+      <circle cx="8" cy="8" r="1" fill="currentColor" stroke="none" />
     </Icon>
   )
 }
@@ -2270,6 +2330,7 @@ export {
   CommandIcon,
   CommandPaletteIcon,
   ContextMenuIcon,
+  CopyCapturedIcon,
   CopyIcon,
   CropRatioIcon,
   DateFieldIcon,
@@ -2311,6 +2372,7 @@ export {
   InfoIcon,
   ItalicIcon,
   KeyValueIcon,
+  KeyframeIcon,
   KpiCardIcon,
   LabelPillIcon,
   LayersIcon,
@@ -2329,6 +2391,7 @@ export {
   LoaderIcon,
   MagnetIcon,
   MegaphoneIcon,
+  MenuIcon,
   MenuSquareIcon,
   MessageIcon,
   MessageQuestionIcon,
@@ -2339,6 +2402,7 @@ export {
   MoonIcon,
   MoreHorizontalIcon,
   MotionPathIcon,
+  MotionRingIcon,
   MouseScrollIcon,
   ScrollDepthIcon,
   NumberFieldIcon,
