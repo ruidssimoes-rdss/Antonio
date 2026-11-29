@@ -656,7 +656,8 @@
         "@antonio/dropdown-menu",
         "@antonio/input-group",
         "@antonio/stage-theme",
-        "@antonio/use-genie"
+        "@antonio/use-genie",
+        "@antonio/use-reduced-motion"
       ],
       "files": [
         {
@@ -961,7 +962,8 @@
         "@antonio/dropdown-menu",
         "@antonio/input-group",
         "@antonio/stage-theme",
-        "@antonio/use-genie"
+        "@antonio/use-genie",
+        "@antonio/use-reduced-motion"
       ],
       "files": [
         {
@@ -1028,7 +1030,8 @@
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/dropdown-menu",
-        "@antonio/stage-theme"
+        "@antonio/stage-theme",
+        "@antonio/use-reduced-motion"
       ],
       "files": [
         {
@@ -1390,7 +1393,9 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "@antonio/stage-theme"
+        "@antonio/stage-theme",
+        "@antonio/use-genie",
+        "@antonio/use-reduced-motion"
       ],
       "files": [
         {
@@ -1843,7 +1848,8 @@
       ],
       "registryDependencies": [
         "@antonio/stage-theme",
-        "@antonio/use-genie"
+        "@antonio/use-genie",
+        "@antonio/use-reduced-motion"
       ],
       "files": [
         {
@@ -2117,7 +2123,8 @@
         "@antonio/antonio-icons",
         "@antonio/dropdown-menu",
         "@antonio/stage-theme",
-        "@antonio/use-genie"
+        "@antonio/use-genie",
+        "@antonio/use-reduced-motion"
       ],
       "files": [
         {
@@ -2608,6 +2615,7 @@
       ],
       "registryDependencies": [
         "@antonio/stage-theme",
+        "@antonio/use-genie",
         "@antonio/use-reduced-motion"
       ],
       "files": [

@@ -6,7 +6,8 @@ import { cn } from "cn"
 
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { MenuGlide, useMenuGlide } from "@/components/ui/dropdown-menu"
-import { useGenie, useMergedRefs } from "@/components/ui/use-genie"
+import { growFromTrigger } from "@/components/ui/use-genie"
+import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 import { useStageTheme } from "@/components/ui/stage-theme"
 
 // Base UI Autocomplete: a text field whose suggestions filter as it is typed
@@ -33,21 +34,21 @@ function AutocompleteContent({
   className,
   sideOffset = 6,
   align = "start",
-  ref,
   ...props
 }: AutocompletePrimitive.Popup.Props &
   Pick<AutocompletePrimitive.Positioner.Props, "sideOffset" | "align">) {
-  // Opens out of its field and pours back in (use-genie.ts).
-  const popup = useMergedRefs(useGenie<HTMLDivElement>(), ref)
+  // Grows from its field (growFromTrigger in use-genie.ts).
+  const reducedScope = useReducedMotionAttribute()
   const stage = useStageTheme()
   return (
     <AutocompletePrimitive.Portal className={stage}>
       <AutocompletePrimitive.Positioner sideOffset={sideOffset} align={align} className="isolate z-50">
         <AutocompletePrimitive.Popup
-          ref={popup}
+          {...reducedScope}
           data-slot="autocomplete-content"
           className={cn(
-            "group/autocomplete-content max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-xl border border-popover-border bg-popover text-popover-foreground shadow-paper",
+            "group/autocomplete-content max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) overflow-hidden rounded-xl border border-popover-border bg-popover text-popover-foreground shadow-paper",
+            growFromTrigger,
             className
           )}
           {...props}
