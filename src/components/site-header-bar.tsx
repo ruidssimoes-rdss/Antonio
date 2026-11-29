@@ -2,7 +2,6 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useSyncExternalStore } from "react"
 import { cn } from "cn"
 
 import { LayersIcon, LayoutBentoIcon, LibraryIcon, MotionPathIcon } from "@/components/icons"
@@ -21,18 +20,16 @@ const sections = [
   { href: "/blocks", name: "Blocks", hint: "Ready-made screens", Icon: LayoutBentoIcon },
 ]
 
-// The site's one content container, the Library overview's: at most 1280
-// wide plus its 24px sides, centred. The header always uses it, so it never
-// shifts between pages.
-const container = "mx-auto w-full max-w-[calc(1280px+3rem)] px-6"
-
-// Whether the window has scrolled from the top, for the header's edge.
-function subscribeScroll(onChange: () => void) {
-  window.addEventListener("scroll", onChange, { passive: true })
-  return () => window.removeEventListener("scroll", onChange)
-}
-const readScrolled = () => window.scrollY > 0
-const serverScrolled = () => false
+// The header spans the window with 24px sides. On an overview page the
+// wordmark and the right group are pushed in to the site's content box (at
+// most 1280 wide plus its 24px sides, centred), so they line up with the
+// page; on a page with the section sidebar they sit at the window's edges,
+// the wordmark above the sidebar. --header-inset is how far they are pushed
+// in: half of what the window has beyond the box, and 0 on sidebar pages.
+// Moving between the two only changes a translate, 300 on the even curve,
+// so nothing reflows; reduced motion places them at once.
+const inset = "[--header-inset:max(0px,calc((100vw-1280px-3rem)/2))] data-wide:[--header-inset:0px]"
+const slide = "transition-[translate] duration-move ease-even motion-reduce:transition-none"
 
 // A piece page is /library/<slug>, /foundations/<slug>, /motion/<slug> or
 // /blocks/<slug>, not an overview and not a preview.
@@ -40,11 +37,11 @@ function isPiecePage(pathname: string) {
   return /^\/(library|foundations|motion|blocks)\/[^/]+$/.test(pathname)
 }
 
-// 56px tall, on the site container: the wordmark, a dock of icon segments
-// centred on the window, then Get started, the page theme and search at the
-// right. Every control is 28, 8 apart. Below 640 Get started is left to
-// Cmd K, so the dock fits a phone. The bottom edge shows only once the
-// page scrolls (150 fade, none with reduced motion).
+// 56px tall: the wordmark, a dock of icon segments centred on the window,
+// then Get started, the page theme and search at the right. Every control is
+// 28, 8 apart. Below 640 Get started is left to Cmd K, so the dock fits a
+// phone. The bottom edge is always there, in the border token, and meets the
+// section sidebar's right edge below it.
 // The dock's segments are links. The selected fill glides to the current
 // section (300 on the drum curve); hover is António's fluid hover on top of
 // the strip, under the selected fill. On devices without hover the current
@@ -53,7 +50,6 @@ function isPiecePage(pathname: string) {
 // tooltip is not needed there.
 function SiteHeaderBar({ pieces, blocks }: { pieces: SearchPiece[]; blocks: SearchPiece[] }) {
   const pathname = usePathname()
-  const scrolled = useSyncExternalStore(subscribeScroll, readScrolled, serverScrolled)
   const selected = useFluidHover<HTMLElement>({
     follow: "[aria-current=page]",
     duration: "var(--duration-move)",
@@ -72,11 +68,14 @@ function SiteHeaderBar({ pieces, blocks }: { pieces: SearchPiece[]; blocks: Sear
   return (
     <header
       data-site-header
-      data-scrolled={scrolled || undefined}
-      className="sticky top-0 z-40 h-14 border-b border-transparent bg-background transition-[border-color] duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none"
+      data-wide={isPiecePage(pathname) || undefined}
+      className={cn("sticky top-0 z-40 h-14 border-b border-border bg-background", inset)}
     >
-      <div className={cn(container, "relative flex h-full items-center gap-2")}>
-        <Link href="/" className="inline-flex h-7 items-center rounded-md text-sm font-medium">
+      <div className="relative flex h-full w-full items-center gap-2 px-6">
+        <Link
+          href="/"
+          className={cn("inline-flex h-7 translate-x-(--header-inset) items-center rounded-md text-sm font-medium", slide)}
+        >
           António
         </Link>
 
@@ -112,7 +111,7 @@ function SiteHeaderBar({ pieces, blocks }: { pieces: SearchPiece[]; blocks: Sear
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className={cn("ml-auto flex -translate-x-(--header-inset) items-center gap-2", slide)}>
           <Button
             variant="ghost"
             nativeButton={false}
