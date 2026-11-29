@@ -15,9 +15,14 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 // or takes keyboard focus, 300 to 400 on António's curves. It never loops,
 // and a gesture still playing is not restarted. Reduced motion: no motion.
 //
-// AnimatedCopyCheck is the result swap: the copy icon turns into a tick
-// when `done`, and the tick draws itself in (300, drum curve); going back
-// is a plain swap.
+// AnimatedCopyCapture is Copy Button's result swap (Batch 14): copy to
+// capture. When `done` turns on, the back square fades out while the front
+// square moves to the centre and four corner brackets draw in around it,
+// like a capture frame, 350 on the drum curve; every frame shows a drawing,
+// the first is the copy icon (CopyIcon) and the last the copied one
+// (CopyCapturedIcon). Going back is a 100 crossfade to the copy icon.
+// Reduced motion: a plain swap. AnimatedCopyCheck, the earlier copy to
+// check swap, stays for anyone using it.
 
 type AnimatedIconName = "library" | "layers" | "motion" | "motion-path" | "layout-bento"
 
@@ -254,5 +259,125 @@ function AnimatedCopyCheck({
   )
 }
 
-export { AnimatedIcon, AnimatedCopyCheck }
+// Copy (CopyIcon) and copied (CopyCapturedIcon), path for path. The front
+// square is drawn at its copied place and size; while it moves, its own
+// geometry runs from where CopyIcon has it (8.5 across at 5.25), so every
+// frame draws a crisp 1px edge and the settled frame is the copied icon
+// with nothing applied.
+const capturedSquare = { x: 4.5, size: 7, rx: 1.647 }
+const square = (x: number, size: number, rx: number) => ({ x: `${x}px`, y: `${x}px`, width: `${size}px`, height: `${size}px`, rx: `${rx}px` })
+const corners = [
+  "M2.25 5.5 L2.25 3.875 C2.25 2.978 2.978 2.25 3.875 2.25 L5.5 2.25",
+  "M10.5 2.25 L12.125 2.25 C13.022 2.25 13.75 2.978 13.75 3.875 L13.75 5.5",
+  "M13.75 10.5 L13.75 12.125 C13.75 13.022 13.022 13.75 12.125 13.75 L10.5 13.75",
+  "M5.5 13.75 L3.875 13.75 C2.978 13.75 2.25 13.022 2.25 12.125 L2.25 10.5",
+]
+
+type CapturePhase = "rest" | "capturing" | "captured" | "releasing"
+
+function AnimatedCopyCapture({
+  done,
+  className,
+  ...props
+}: Omit<React.ComponentProps<"svg">, "children"> & { done: boolean }) {
+  const svg = React.useRef<SVGSVGElement>(null)
+  const [phase, setPhase] = React.useState<CapturePhase>(done ? "captured" : "rest")
+  const settled = done ? "captured" : "rest"
+
+  // A change of `done` picks the moving phase before the browser paints, so
+  // no frame is drawn without an icon. Reduced motion goes straight there.
+  React.useLayoutEffect(() => {
+    setPhase((current) => {
+      if (current === settled) return current
+      if (prefersReducedMotion(svg.current)) return settled
+      return done ? "capturing" : "releasing"
+    })
+  }, [done, settled])
+
+  React.useLayoutEffect(() => {
+    const root = svg.current
+    if (!root || (phase !== "capturing" && phase !== "releasing")) return
+    const { drum, even } = curves()
+    const part = (name: string) => [...root.querySelectorAll<SVGElement>(`[data-part="${name}"]`)]
+    let animations: Animation[]
+    if (phase === "capturing") {
+      const duration = motionMs("--duration-move", 300) + motionMs("--duration-overlay", 100) / 2
+      animations = [
+        ...part("back").map((back) => back.animate([{ opacity: 1 }, { opacity: 0 }], { duration: duration * 0.6, easing: even, fill: "forwards" })),
+        ...part("front").map((front) =>
+          front.animate([square(5.25, 8.5, 2), square(capturedSquare.x, capturedSquare.size, capturedSquare.rx)], { duration, easing: drum })
+        ),
+        // The dash lives only in the animation, so the settled corners are the static ones.
+        ...part("corner").map((corner) =>
+          corner.animate(
+            [
+              { strokeDasharray: "1", strokeDashoffset: 1, offset: 0 },
+              { strokeDasharray: "1", strokeDashoffset: 1, offset: 0.25 },
+              { strokeDasharray: "1", strokeDashoffset: 0 },
+            ],
+            { duration, easing: drum }
+          )
+        ),
+      ]
+    } else {
+      const duration = motionMs("--duration-overlay", 100)
+      animations = [
+        ...part("rest").map((rest) => rest.animate([{ opacity: 0 }, { opacity: 1 }], { duration, easing: even })),
+        ...part("capture").map((capture) => capture.animate([{ opacity: 1 }, { opacity: 0 }], { duration, easing: even, fill: "forwards" })),
+      ]
+    }
+    let live = true
+    Promise.all(animations.map((animation) => animation.finished)).then(
+      () => {
+        if (live) setPhase(phase === "capturing" ? "captured" : "rest")
+      },
+      () => {}
+    )
+    return () => {
+      live = false
+      animations.forEach((animation) => animation.cancel())
+    }
+  }, [phase])
+
+  const showRest = phase === "rest" || phase === "releasing"
+  const showBack = showRest || phase === "capturing"
+  const showCapture = phase !== "rest"
+  return (
+    <svg
+      ref={svg}
+      data-slot="animated-icon"
+      data-icon-name={done ? "copy-captured" : "copy"}
+      {...svgProps}
+      className={cn("icon", className)}
+      {...props}
+    >
+      {showBack && (
+        <g data-part="rest">
+          {showRest && <rect x="5.25" y="5.25" width="8.5" height="8.5" rx="2" />}
+          <path
+            data-part="back"
+            d="M3.5 10.75 L2.875 10.75 C2.53 10.75 2.25 10.47 2.25 10.125 L2.25 4.25 C2.25 3.145 3.145 2.25 4.25 2.25 L10.125 2.25 C10.47 2.25 10.75 2.53 10.75 2.875 L10.75 3.5"
+          />
+        </g>
+      )}
+      {showCapture && (
+        <g data-part="capture">
+          <rect
+            data-part="front"
+            x={capturedSquare.x}
+            y={capturedSquare.x}
+            width={capturedSquare.size}
+            height={capturedSquare.size}
+            rx={capturedSquare.rx}
+          />
+          {corners.map((d) => (
+            <path key={d} data-part="corner" pathLength={1} d={d} />
+          ))}
+        </g>
+      )}
+    </svg>
+  )
+}
+
+export { AnimatedIcon, AnimatedCopyCapture, AnimatedCopyCheck }
 export type { AnimatedIconName }

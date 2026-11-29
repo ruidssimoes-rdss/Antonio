@@ -24,7 +24,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogDescripti
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Attachment, AttachmentContent, AttachmentDescription, AttachmentMedia, AttachmentTitle } from "@/components/ui/attachment"
 import { Autocomplete, AutocompleteHighlight, AutocompleteInput } from "@/components/ui/autocomplete"
-import { AnimatedCopyCheck, AnimatedIcon } from "@/components/ui/animated-icon"
+import { AnimatedCopyCapture, AnimatedIcon } from "@/components/ui/animated-icon"
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from "@/components/ui/avatar"
 import { Banner, BannerAction, BannerText } from "@/components/ui/banner"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
@@ -997,7 +997,7 @@ function ContextMenuMini({ awake }: MiniaturePropsA) {
 }
 
 // Copy Button: a one line command in a Snippet and a labelled Copy Button.
-// Static: the tick only follows a real copy, no prop drives it.
+// Static: the copied icon only follows a real copy, no prop drives it.
 function CopyButtonMini() {
   return (
     <div className="flex w-64 flex-col items-start gap-3">
@@ -3090,7 +3090,7 @@ function AppShellMini({ awake }: MiniatureProps) {
 }
 
 // Batch 11: Animated Icon. The four header tab icons, still, and a copy
-// button; awake, the copy turns into a tick that draws itself in.
+// button; awake, copy turns into capture (Batch 14).
 function AnimatedIconMini({ awake }: MiniatureProps) {
   return (
     <div className="flex items-center gap-4">
@@ -3098,7 +3098,7 @@ function AnimatedIconMini({ awake }: MiniatureProps) {
         <AnimatedIcon key={name} name={name} className="size-7" />
       ))}
       <span className="flex size-11 items-center justify-center rounded-lg bg-muted">
-        <AnimatedCopyCheck done={awake} className="size-7" />
+        <AnimatedCopyCapture done={awake} className="size-7" />
       </span>
     </div>
   )

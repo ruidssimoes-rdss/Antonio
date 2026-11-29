@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { AnimatedCopyCheck, AnimatedIcon, type AnimatedIconName } from "@/components/ui/animated-icon"
+import { AnimatedCopyCapture, AnimatedIcon, type AnimatedIconName } from "@/components/ui/animated-icon"
 import { Button } from "@/components/ui/button"
 
 import { Row } from "./row"
@@ -14,7 +14,7 @@ const icons: { name: AnimatedIconName; label: string }[] = [
   { name: "layout-bento", label: "Blocks" },
 ]
 
-// The result swap in a Copy Button's own button: the tick draws in.
+// The result swap in a Copy Button's own button: copy to capture.
 function CopyDone() {
   const [done, setDone] = React.useState(false)
   const timer = React.useRef<number | undefined>(undefined)
@@ -32,7 +32,7 @@ function CopyDone() {
         timer.current = window.setTimeout(() => setDone(false), 1500)
       }}
     >
-      <AnimatedCopyCheck done={done} />
+      <AnimatedCopyCapture done={done} />
     </Button>
   )
 }

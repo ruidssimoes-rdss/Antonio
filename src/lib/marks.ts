@@ -121,6 +121,9 @@ const marks: Mark[] = [
     // Part 3: the new Motion icon and its gesture.
     "library/animated-icon",
     "motion/animated-icons",
+    // Part 4: copy to capture.
+    "library/copy-button",
+    "library/code-block",
   ]),
 ]
 
