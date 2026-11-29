@@ -812,12 +812,16 @@ const [date, setDate] = useState<Date | undefined>(new Date(2026, 11, 4))
     icon: LayoutCardsIcon,
     description: "A box with a header, content and optional footer actions.",
     Demo: CardDemo,
-    code: `import {
+    code: `import { WavesIcon } from "@/components/icons"
+import {
   Card,
   CardAction,
   CardContent,
+  CardDescription,
   CardFooter,
   CardHeader,
+  CardIcon,
+  CardMedia,
   CardTitle,
 } from "@/components/ui/card"
 
@@ -831,11 +835,27 @@ const [date, setDate] = useState<Date | undefined>(new Date(2026, 11, 4))
     <Button variant="secondary">Cancel</Button>
     <Button>Export</Button>
   </CardFooter>
+</Card>
+
+// Plain look, with an icon and a picture on top.
+<Card look="plain">
+  <CardMedia>
+    {/* the picture, full width, about 112 tall */}
+  </CardMedia>
+  <CardHeader>
+    <CardIcon>
+      <WavesIcon />
+    </CardIcon>
+    <CardTitle>Ericeira, Saturday</CardTitle>
+    <CardDescription>Swell 1.2 m, offshore</CardDescription>
+  </CardHeader>
 </Card>`,
     use: [
       "One thing with a title: a summary, a setting group, a record.",
       "The header action is for the card itself, like a more menu.",
       "Footer actions sit at the end, Secondary before Primary.",
+      "Look: default (the title pill and the footer rule) or plain (the border and the content only), for quieter cards in a grid.",
+      "CardIcon, first in the header, marks what kind of thing the card is. CardMedia, first in the card, puts a picture on its top edge. Both work with either look.",
     ],
   },
   {

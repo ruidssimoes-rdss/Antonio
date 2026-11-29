@@ -81,7 +81,6 @@ const marks: Mark[] = [
   // Rui's Batch 12 review notes (113 to 133) and the Card lab. These replace
   // Batch 11's entries for the same pages.
   ...batch13("updated", [
-    "library/card",
     "library/hold-to-confirm",
     "library/page-header",
     "library/search-input",
@@ -135,6 +134,8 @@ const marks: Mark[] = [
     "blocks/empty-states",
     // Part 3: the Popup keeps its list on screen at the window's top edge.
     "library/popup",
+    // Part 4: Card's looks and slots.
+    "library/card",
   ]),
 ]
 
