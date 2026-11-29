@@ -352,6 +352,12 @@
           "padding-left": "8px",
           "gap": "16px"
         },
+        "[data-rail] :where([data-sidebar=\"menu-button\"]:not([data-size=\"lg\"]))": {
+          "gap": "16px"
+        },
+        "[data-rail] :where([data-sidebar=\"menu-button\"][data-size=\"lg\"])": {
+          "padding-inline": "0 8px"
+        },
         "[data-rail] :where([data-sidebar=\"menu-button\"], [data-slot=\"sidebar-menu-item\"] > :first-child:not([data-sidebar]))": {
           "position": "relative",
           "isolation": "isolate",
@@ -649,6 +655,7 @@
         "@antonio/button",
         "@antonio/dropdown-menu",
         "@antonio/nav-item",
+        "@antonio/popup",
         "@antonio/resizable",
         "@antonio/scroll-progress",
         "@antonio/separator",

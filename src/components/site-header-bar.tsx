@@ -61,8 +61,9 @@ function SiteHeaderBar({ pieces, blocks }: { pieces: SearchPiece[]; blocks: Sear
   const hover = useFluidHover<HTMLElement>({ rows: "a", axis: "x" })
   const dock = useMergedRefs(selected, hover)
 
-  // The landing and the bare piece and block previews have no top bar.
-  if (pathname === "/" || /^\/(library|blocks)\/[^/]+\/preview$/.test(pathname)) return null
+  // The landing, the bare piece and block previews and the App Shell phone
+  // frames have no top bar.
+  if (pathname === "/" || /^\/(library|blocks)\/[^/]+\/(preview|phone)$/.test(pathname)) return null
 
   const active = sections.find(({ href }) => pathname.startsWith(href))?.href
   const current = pieces.find(({ slug }) => pathname === `/library/${slug}`)?.slug

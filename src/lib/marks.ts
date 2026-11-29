@@ -100,7 +100,6 @@ const marks: Mark[] = [
     "library/combobox",
     "library/autocomplete",
     "library/context-menu",
-    "library/popup",
     "library/navigation-menu",
     "library/date-picker",
     "library/time-picker",
@@ -134,6 +133,8 @@ const marks: Mark[] = [
     "blocks/table-with-filters",
     "blocks/dashboard-header",
     "blocks/empty-states",
+    // Part 3: the Popup keeps its list on screen at the window's top edge.
+    "library/popup",
   ]),
 ]
 

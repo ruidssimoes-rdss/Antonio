@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 
 import { buildPrompt } from "@/app/library/prompt"
 import { CardLab } from "../card-lab"
+import { PhoneLab } from "../phone-lab"
 import { PieceView } from "../piece-view"
 import { getPiece, pieces } from "../pieces"
 
@@ -38,7 +39,7 @@ export default async function PiecePage({ params }: PageProps<"/library/[slug]">
       prompt={buildPrompt({ name, use, code })}
       prev={neighbour(index - 1)}
       next={neighbour(index + 1)}
-      foot={slug === "card" ? <CardLab /> : undefined}
+      foot={slug === "card" ? <CardLab /> : slug === "app-shell" ? <PhoneLab /> : undefined}
     >
       <Demo />
     </PieceView>

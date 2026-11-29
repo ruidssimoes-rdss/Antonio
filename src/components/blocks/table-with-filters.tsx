@@ -15,7 +15,7 @@ import {
   WalletIcon,
   WavesIcon,
 } from "@/components/icons"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { AppShell, type AppShellNavItem, type AppShellPhoneLayout } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
@@ -183,7 +183,9 @@ function matches(booking: Booking, filters: Filter[], search: string) {
   })
 }
 
-function TableWithFiltersBlock() {
+// phoneLayout is for the App Shell phone lab only; unset, the phone gets
+// today's shell.
+function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: AppShellPhoneLayout["layout"] } = {}) {
   const [filters, setFilters] = React.useState<Filter[]>([{ field: "Status", value: "Confirmed" }])
   const [search, setSearch] = React.useState("")
   const [openId, setOpenId] = React.useState<string | null>(null)
@@ -208,6 +210,12 @@ function TableWithFiltersBlock() {
       nav={nav}
       account={account}
       title="Bookings"
+      phoneLayout={
+        phoneLayout && {
+          layout: phoneLayout,
+          action: { label: "New booking", icon: PlusIcon, onClick: () => setBooking(true) },
+        }
+      }
       header={
         <PageHeader>
           <PageHeaderRow>

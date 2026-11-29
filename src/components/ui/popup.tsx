@@ -80,13 +80,17 @@ function PopupContent({ className, children, ref, ...props }: SelectPrimitive.Po
     []
   )
 
-  // Up by the current row's centre, so that row sits on the point.
+  // Up by the current row's centre, so that row sits on the point, but
+  // never past the window's top edge (8 clear): near the top, like a title
+  // in a phone's bar, the list starts at the edge and the rows above the
+  // current one stay on screen.
   const sideOffset = React.useCallback(() => {
     const list = own.current
     const row = list?.querySelector<HTMLElement>("[data-slot=select-item][data-selected]")
     if (!list || !row) return 0
-    return -(row.offsetTop + row.offsetHeight / 2)
-  }, [])
+    const pointY = anchor().getBoundingClientRect().y
+    return Math.max(-(row.offsetTop + row.offsetHeight / 2), 8 - pointY)
+  }, [anchor])
 
   return (
     <SelectPrimitive.Portal className={stage}>
