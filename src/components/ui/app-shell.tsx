@@ -40,6 +40,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // Resizable, its width kept per shell id. Over everything, an optional
 // takeover: a focused task that fills the shell.
 // Below 1024 the sidebar is a Sheet; below 768 the right panel is one too.
+// When pushing the page aside would leave it narrower than 768 (a list's
+// columns, a filter row), the right panel sits over the right of the page
+// instead, with no dimming; with room, it pushes the page as before.
 // Keyboard: a skip link to the main panel comes first; Cmd+B (Ctrl+B) folds
 // the sidebar; Esc closes the takeover, else the right panel, and focus goes
 // back to what opened it. The shell fills its parent: give it a height (the
@@ -75,6 +78,9 @@ type AppShellTakeover = {
 }
 
 const panelWidthKey = (id: string) => `antonio:app-shell:${id}:panel`
+
+// The page keeps at least this much width beside a pushing right panel.
+const pageRoom = 768
 
 function readPanelWidth(id: string) {
   if (typeof window === "undefined") return 360
@@ -244,6 +250,18 @@ function AppShell({
   const narrow = useIsMobile()
   const panelOpen = Boolean(panel?.open)
   const takeoverOpen = Boolean(takeover?.open)
+  // The width of the page and panel area, to choose push or over.
+  const area = React.useRef<HTMLDivElement>(null)
+  const [areaWidth, setAreaWidth] = React.useState(0)
+  React.useLayoutEffect(() => {
+    const element = area.current
+    if (!element) return
+    const observer = new ResizeObserver(([entry]) => setAreaWidth(entry.contentRect.width))
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+  const panelWidth = readPanelWidth(id)
+  const panelOver = areaWidth - panelWidth < pageRoom
   // The takeover stays on screen while it fades out (100, even curve).
   const [takeoverWasOpen, setTakeoverWasOpen] = React.useState(takeoverOpen)
   const [takeoverLeaving, setTakeoverLeaving] = React.useState(false)
@@ -305,6 +323,20 @@ function AppShell({
     </ScrollProgress>
   )
 
+  const panelBody = panel && (
+    <>
+      <PanelHead
+        title={panel.title}
+        description={panel.description}
+        onClose={() => panel.onOpenChange(false)}
+        headingRef={panelHeading}
+      />
+      <ScrollProgress className="min-h-0 flex-1">
+        <div className="p-5">{panel.children}</div>
+      </ScrollProgress>
+    </>
+  )
+
   return (
     <div ref={root} data-slot="app-shell" className={cn("relative isolate flex h-full w-full overflow-hidden bg-background", className)}>
       <a
@@ -351,7 +383,7 @@ function AppShell({
               </>
             )}
           </div>
-          <div className="min-h-0 flex-1">
+          <div ref={area} className="relative min-h-0 flex-1">
             {/* The page stays mounted while the panel comes and goes. */}
             <ResizablePanelGroup id={`${id}-panels`} orientation="horizontal">
               <ResizablePanel id="main" minSize={320}>
@@ -359,7 +391,7 @@ function AppShell({
                   {page}
                 </main>
               </ResizablePanel>
-              {panel && panelOpen && !narrow && (
+              {panel && panelOpen && !narrow && !panelOver && (
                 <>
                   <ResizableHandle />
                   <ResizablePanel
@@ -375,20 +407,21 @@ function AppShell({
                     }}
                   >
                     <aside aria-label={panel.title} className="flex h-full flex-col bg-background">
-                      <PanelHead
-                        title={panel.title}
-                        description={panel.description}
-                        onClose={() => panel.onOpenChange(false)}
-                        headingRef={panelHeading}
-                      />
-                      <ScrollProgress className="min-h-0 flex-1">
-                        <div className="p-5">{panel.children}</div>
-                      </ScrollProgress>
+                      {panelBody}
                     </aside>
                   </ResizablePanel>
                 </>
               )}
             </ResizablePanelGroup>
+            {panel && panelOpen && !narrow && panelOver && (
+              <aside
+                aria-label={panel.title}
+                style={{ width: `min(${panelWidth}px, 60%)` }}
+                className="absolute inset-y-0 right-0 z-10 flex flex-col border-l border-border bg-background shadow-paper"
+              >
+                {panelBody}
+              </aside>
+            )}
           </div>
         </div>
       </SidebarProvider>
