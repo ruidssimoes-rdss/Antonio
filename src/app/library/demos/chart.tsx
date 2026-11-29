@@ -8,6 +8,7 @@ import {
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
+  useChartAnimation,
   type ChartConfig,
 } from "@/components/ui/chart"
 
@@ -40,6 +41,8 @@ const bookingsConfig = {
 } satisfies ChartConfig
 
 function ChartDemo() {
+  const lessonsMove = useChartAnimation(lessonsData)
+  const bookingsMove = useChartAnimation(bookingsData)
   return (
     <>
     <Row label="Bar, lessons booked per month">
@@ -57,8 +60,8 @@ function ChartDemo() {
             content={<ChartTooltipContent indicator="dashed" />}
           />
           <ChartLegend content={<ChartLegendContent />} />
-          <Bar dataKey="beginner" fill="var(--color-beginner)" radius={4} />
-          <Bar dataKey="improver" fill="var(--color-improver)" radius={4} />
+          <Bar dataKey="beginner" fill="var(--color-beginner)" radius={4} isAnimationActive={lessonsMove} />
+          <Bar dataKey="improver" fill="var(--color-improver)" radius={4} isAnimationActive={lessonsMove} />
         </BarChart>
       </ChartContainer>
     </Row>
@@ -84,6 +87,7 @@ function ChartDemo() {
             stroke="var(--color-web)"
             strokeWidth={2}
             dot={false}
+            isAnimationActive={bookingsMove}
           />
           <Line
             dataKey="ios"
@@ -91,6 +95,7 @@ function ChartDemo() {
             stroke="var(--color-ios)"
             strokeWidth={2}
             dot={false}
+            isAnimationActive={bookingsMove}
           />
         </LineChart>
       </ChartContainer>

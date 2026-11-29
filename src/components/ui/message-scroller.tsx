@@ -36,7 +36,10 @@ function MessageScroller({
 }
 
 // Scrolls with António's ticks (Scroll Progress) in place of the native bar,
-// with 8px of room for them while it overflows.
+// with 8px of room for them while it overflows. That room, or a window
+// resize, narrows the thread and its text rewraps, taller or shorter; a
+// thread sitting at its end stays at its end (it opened 22px short of it at
+// 390: it scrolled to the end, then the room came and the text grew 22px).
 function MessageScrollerViewport({
   className,
   ref,
@@ -51,6 +54,25 @@ function MessageScrollerViewport({
     },
     [ref]
   )
+  // Before the first paint, so the width and height it starts from are the
+  // ones before the ticks' room comes. At the end means at the end of the
+  // thread as it was before the change: the scroll event comes only after
+  // the text has rewrapped.
+  React.useLayoutEffect(() => {
+    const content = viewport?.querySelector(":scope > [data-slot=message-scroller-content]")
+    if (!viewport || !content) return
+    let width = content.getBoundingClientRect().width
+    let height = viewport.scrollHeight
+    const observer = new ResizeObserver(([entry]) => {
+      const next = entry.borderBoxSize[0]?.inlineSize ?? entry.contentRect.width
+      const atEnd = viewport.scrollTop + viewport.clientHeight >= height - 1
+      if (next !== width && atEnd) viewport.scrollTop = viewport.scrollHeight
+      width = next
+      height = viewport.scrollHeight
+    })
+    observer.observe(content, { box: "border-box" })
+    return () => observer.disconnect()
+  }, [viewport])
   return (
     <>
       <MessageScrollerPrimitive.Viewport
