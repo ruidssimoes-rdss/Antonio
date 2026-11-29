@@ -7,7 +7,7 @@ import { cn } from "cn"
 import { ChevronsUpDownIcon } from "@/components/icons"
 import { MenuGlide, useMenuGlide } from "@/components/ui/dropdown-menu"
 import { SelectItem } from "@/components/ui/select"
-import { useMergedRefs } from "@/components/ui/use-genie"
+import { growFromTrigger, useMergedRefs } from "@/components/ui/use-genie"
 import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 import { useStageTheme } from "@/components/ui/stage-theme"
 
@@ -19,8 +19,8 @@ import { useStageTheme } from "@/components/ui/stage-theme"
 // trigger, but only with the trigger's box; Popup anchors to the click point
 // instead, a virtual element, and moves the list so the current row's
 // centre sits on it. From the keyboard (Enter, Space or Arrow keys on the
-// trigger) the point is the trigger's centre. No Genie: it opens in place,
-// so it only fades, in 150 on the drum curve and out 100 on the even curve.
+// trigger) the point is the trigger's centre. It grows from that point
+// (growFromTrigger in use-genie.ts): from 0.96 with a fade, in 150 and out 100.
 
 const Popup = SelectPrimitive.Root
 
@@ -105,7 +105,7 @@ function PopupContent({ className, children, ref, ...props }: SelectPrimitive.Po
           data-slot="popup-content"
           className={cn(
             "relative isolate z-50 max-h-(--available-height) min-w-36 overflow-x-hidden overflow-y-auto rounded-xl border border-popover-border bg-popover p-1.5 text-popover-foreground shadow-paper",
-            "data-open:animate-in data-open:fade-in-0 data-open:duration-quick data-open:ease-drum data-closed:animate-out data-closed:fade-out-0 data-closed:duration-overlay data-closed:ease-even",
+            growFromTrigger,
             className
           )}
           {...props}

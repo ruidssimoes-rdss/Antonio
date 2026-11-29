@@ -5,7 +5,8 @@ import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "cn"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "@/components/icons"
 import { MenuGlide, useMenuGlide } from "@/components/ui/dropdown-menu"
-import { useGenie, useMergedRefs } from "@/components/ui/use-genie"
+import { growFromTrigger, useMergedRefs } from "@/components/ui/use-genie"
+import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 import { useStageTheme } from "@/components/ui/stage-theme"
 
 const Select = SelectPrimitive.Root
@@ -73,10 +74,11 @@ function SelectContent({
     SelectPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
   >) {
-  // Opens out of its trigger and pours back in (use-genie.ts).
+  // Grows from its trigger (growFromTrigger in use-genie.ts).
   // Rows share the menus' one gliding highlight (António's fluid hover).
   const glide = useMenuGlide<HTMLDivElement>()
-  const popup = useMergedRefs(glide, useGenie<HTMLDivElement>(), ref)
+  const popup = useMergedRefs(glide, ref)
+  const reducedScope = useReducedMotionAttribute()
   const stage = useStageTheme()
   return (
     <SelectPrimitive.Portal className={stage}>
@@ -90,9 +92,10 @@ function SelectContent({
       >
         <SelectPrimitive.Popup
           ref={popup}
+          {...reducedScope}
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
-          className={cn("relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl border border-popover-border bg-popover p-1.5 text-popover-foreground shadow-paper", className )}
+          className={cn("relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 overflow-x-hidden overflow-y-auto rounded-xl border border-popover-border bg-popover p-1.5 text-popover-foreground shadow-paper", growFromTrigger, className )}
           {...props}
         >
           <MenuGlide />

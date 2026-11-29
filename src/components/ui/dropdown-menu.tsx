@@ -4,7 +4,7 @@ import * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { cn } from "cn"
 import { ChevronRightIcon } from "@/components/icons"
-import { useGenie, useMergedRefs } from "@/components/ui/use-genie"
+import { growFromTrigger, useGenie, useMergedRefs } from "@/components/ui/use-genie"
 import { useFluidHover } from "@/components/ui/use-fluid-hover"
 import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 import { useStageTheme, withStageTheme } from "@/components/ui/stage-theme"
@@ -14,10 +14,10 @@ import { useStageTheme, withStageTheme } from "@/components/ui/stage-theme"
 const menuPaper =
   "rounded-xl border border-popover-border bg-popover p-1.5 text-popover-foreground shadow-paper"
 
-// The open and close animation, as stock: Context Menu, which opens at the
-// pointer. Dropdown Menu and Menubar pour out of their trigger instead (Genie).
-const menuMotion =
-  "duration-overlay outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95"
+// The open and close animation of Context Menu, which opens at the pointer:
+// it grows from that point (growFromTrigger). Dropdown Menu and Menubar pour
+// out of their trigger instead (Genie).
+const menuMotion = cn("outline-none data-closed:overflow-hidden", growFromTrigger)
 
 // Rows: 30 tall, 8px sides, 10px gap, a 14px muted leading icon. The paper
 // hover is one highlight per open menu (MenuGlide) that glides between rows.

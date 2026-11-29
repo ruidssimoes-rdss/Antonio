@@ -28,6 +28,10 @@ const batch11 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch13 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
 
+// Batch 14, 29 Nov 2026.
+const batch14 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
+
 const marks: Mark[] = [
   ...batch11("new", ["motion/overlay-entrances", "motion/animated-icons", "library/animated-icon"]),
   ...batch11("updated", [
@@ -37,7 +41,6 @@ const marks: Mark[] = [
     // Pieces changed in Part 1 and 2.
     "library/action-bar",
     "library/alert",
-    "library/alert-dialog",
     "library/attachment",
     "library/badge",
     "library/bubble",
@@ -46,10 +49,8 @@ const marks: Mark[] = [
     "library/chart",
     "library/checkbox",
     "library/code-block",
-    "library/combobox",
     "library/command",
     "library/data-table",
-    "library/dialog",
     "library/drawer",
     "library/error-state",
     "library/field",
@@ -57,7 +58,6 @@ const marks: Mark[] = [
     "library/input-group",
     "library/menu",
     "library/message-scroller",
-    "library/navigation-menu",
     "library/questionnaire",
     "library/radio-group",
     "library/sheet",
@@ -75,7 +75,6 @@ const marks: Mark[] = [
     "blocks/settings",
     // Foundations and Motion pages that changed.
     "foundations/colour",
-    "motion/curves-and-timings",
     "motion/day-and-night",
   ]),
   // Rui's Batch 12 review notes (113 to 133) and the Card lab. These replace
@@ -83,7 +82,6 @@ const marks: Mark[] = [
   ...batch13("updated", [
     "library/app-shell",
     "library/card",
-    "library/filter-bar",
     "library/hold-to-confirm",
     "library/page-header",
     "library/search-input",
@@ -93,6 +91,30 @@ const marks: Mark[] = [
     "blocks/table-with-filters",
     "blocks/dashboard-header",
     "blocks/empty-states",
+  ]),
+  // Rui's motion picks (Batch 14). These replace Batch 11's and 13's
+  // entries for the same pages.
+  ...batch14("updated", [
+    // Part 1: every popup grows from its trigger; Dialog opens in 150.
+    "library/popover",
+    "library/hover-card",
+    "library/tooltip",
+    "library/select",
+    "library/combobox",
+    "library/autocomplete",
+    "library/context-menu",
+    "library/popup",
+    "library/navigation-menu",
+    "library/date-picker",
+    "library/time-picker",
+    "library/confirm-popover",
+    "library/filter-bar",
+    "library/tags-input",
+    "library/dialog",
+    "library/alert-dialog",
+    "motion/genie",
+    "motion/tooltip-drop-in",
+    "motion/curves-and-timings",
     "motion/reduced-motion",
   ]),
 ]

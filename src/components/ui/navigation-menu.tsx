@@ -136,7 +136,9 @@ function NavigationMenuPositioner({
         )}
         {...props}
       >
-        <NavigationMenuPrimitive.Popup className="data-[ending-style]:easing-[ease] xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-lg bg-popover text-popover-foreground shadow ring-1 ring-foreground/10 transition-[opacity,transform,width,height,scale,translate] duration-move ease-drum outline-none motion-reduce:transition-opacity data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-quick data-starting-style:scale-90 data-starting-style:opacity-0">
+        {/* Grows from its trigger as growFromTrigger (use-genie.ts) does, in
+            transitions, since the panel also resizes between items (300, drum). */}
+        <NavigationMenuPrimitive.Popup className="data-[ending-style]:easing-[ease] xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-lg bg-popover text-popover-foreground shadow ring-1 ring-foreground/10 [transition:opacity_var(--duration-quick)_var(--ease-even),scale_var(--duration-quick)_var(--ease-even),transform_var(--duration-move)_var(--ease-drum),translate_var(--duration-move)_var(--ease-drum),width_var(--duration-move)_var(--ease-drum),height_var(--duration-move)_var(--ease-drum)] outline-none motion-reduce:transition-opacity data-ending-style:opacity-0 data-ending-style:[transition-duration:var(--duration-overlay)] data-starting-style:opacity-0 motion-safe:data-ending-style:scale-[.96] motion-safe:data-starting-style:scale-[.96]">
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
         </NavigationMenuPrimitive.Popup>
       </NavigationMenuPrimitive.Positioner>

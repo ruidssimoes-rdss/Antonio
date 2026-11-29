@@ -227,7 +227,7 @@ thumb.animate([
     slug: "genie",
     name: "Genie",
     icon: GenieLampIcon,
-    why: "Menus, popovers, selects and comboboxes pour out of their trigger.",
+    why: "Menus pour out of their trigger.",
     Art: GenieArt,
     Stage: GenieStage,
     code: `/* Two springs, mass 1, in use-genie.ts. k is stiffness, c damping. */
@@ -248,15 +248,6 @@ const popup = useMergedRefs(useGenie<HTMLDivElement>(), ref)
     usedBy: [
       "menu",
       "menubar",
-      "popover",
-      "date-picker",
-      "confirm-popover",
-      "filter-bar",
-      "time-picker",
-      "select",
-      "combobox",
-      "autocomplete",
-      "tags-input",
     ],
   },
   {
@@ -326,21 +317,22 @@ transition-[opacity,filter] duration-700 ease-drum
   },
   {
     slug: "tooltip-drop-in",
-    name: "Tooltip drop in",
+    name: "Tooltip grow",
     icon: TooltipInfoIcon,
-    why: "Fades in and drops 4px toward its trigger, on glass.",
+    why: "Grows from its trigger with a fade, on glass, as every popup does.",
     Art: TooltipArt,
     Stage: TooltipStage,
-    code: `/* tooltip.tsx. In: 150, a 4px drop toward the trigger on the
-   drum curve. Out: a 100 fade on the even curve. */
-data-open:animate-in data-open:fade-in-0 data-open:duration-quick data-open:ease-drum
-data-closed:animate-out data-closed:fade-out-0 data-closed:duration-overlay data-closed:ease-even
-motion-safe:data-[side=top]:slide-in-from-bottom-1
+    code: `/* tooltip.tsx, with growFromTrigger from use-genie.ts. In: 150
+   from 0.96 on the even curve, origin at the trigger. Out: 100. */
+origin-(--transform-origin) data-open:animate-in data-open:fade-in-0
+data-open:duration-quick data-open:ease-even data-closed:animate-out
+data-closed:fade-out-0 data-closed:duration-overlay data-closed:ease-even
+motion-safe:[--tw-enter-scale:.96] motion-safe:[--tw-exit-scale:.96]
 
 /* Glass */
 bg-tooltip/55 bg-(image:--grain) backdrop-blur-[6px] border-tooltip-border/80
 
-/* Reduced motion: the fade stays, the drop goes. */`,
+/* Reduced motion: the fade stays, the grow goes. */`,
     usedBy: ["tooltip", "truncate", "sidebar"],
   },
   {
