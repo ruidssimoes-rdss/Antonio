@@ -15,6 +15,13 @@ function TextDemo() {
       <Row label="A message after an action">
         <Text aria-live="polite">If that email has an account, the link is on its way.</Text>
       </Row>
+      <Row label="Strong, small and figure">
+        <div className="flex flex-col gap-2">
+          <Text variant="strong">Maré</Text>
+          <Text variant="figure">€180</Text>
+          <Text variant="small">© 2026 Maré, Lisbon</Text>
+        </div>
+      </Row>
     </>
   )
 }

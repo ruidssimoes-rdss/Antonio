@@ -71,6 +71,17 @@ function PageHeaderDemo() {
           </PageHeaderRow>
         </PageHeader>
       </Row>
+      <Row label="Centred, heading a section of a site">
+        <PageHeader align="center">
+          <PageHeaderRow>
+            <PageHeaderContent>
+              <PageHeaderTitle level={2}>Lessons for every tide</PageHeaderTitle>
+              <PageHeaderDescription>Small groups on seven beaches.</PageHeaderDescription>
+            </PageHeaderContent>
+            <PageHeaderActions primary={{ label: "See the lessons" }} />
+          </PageHeaderRow>
+        </PageHeader>
+      </Row>
       <Row label="Title only">
         <PageHeader>
           <PageHeaderRow>

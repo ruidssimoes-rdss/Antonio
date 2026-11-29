@@ -17,9 +17,16 @@ import { TableWithFiltersBlock } from "@/components/blocks/table-with-filters"
 // A block's props when it has states the stage switches between.
 type BlockProps = { state?: string; onStateChange?: (state: string) => void }
 
+// App blocks are screens inside a product (wave 1); Site blocks are the
+// parts of its marketing pages (wave 2).
+type BlockGroup = "App" | "Site"
+
+const blockGroups: BlockGroup[] = ["App", "Site"]
+
 type Block = {
   slug: string
   name: string
+  group: BlockGroup
   icon: IconComponent
   description: string
   // Its one file, in src/components/blocks.
@@ -34,6 +41,7 @@ type Block = {
 const blocks: Block[] = [
   {
     slug: "sign-in",
+    group: "App",
     name: "Sign in",
     icon: PasswordFieldIcon,
     description: "Sign in, sign up and reset password, with the brand on top and an error on a wrong password.",
@@ -51,6 +59,7 @@ const blocks: Block[] = [
   },
   {
     slug: "settings",
+    group: "App",
     name: "Settings",
     icon: SettingsIcon,
     description: "Settings in the App Shell: a section nav, fields and switches, a save bar on change, hold to delete.",
@@ -63,6 +72,7 @@ const blocks: Block[] = [
   },
   {
     slug: "table-with-filters",
+    group: "App",
     name: "Table with filters",
     icon: TableIcon,
     description: "A list page in the App Shell: count and action, filters, search, a paged table; a row opens the right panel, New booking the takeover.",
@@ -75,6 +85,7 @@ const blocks: Block[] = [
   },
   {
     slug: "dashboard-header",
+    group: "App",
     name: "Dashboard header",
     icon: KpiCardIcon,
     description: "The top of an overview in the App Shell: a range switch, four Stat Cards and a Chart.",
@@ -87,6 +98,7 @@ const blocks: Block[] = [
   },
   {
     slug: "empty-states",
+    group: "App",
     name: "Empty states",
     icon: ErrorStateIcon,
     description: "A list page in the App Shell with nothing to show: first run, no results after a filter, and an error.",
@@ -108,5 +120,5 @@ function getBlock(slug: string) {
   return blocks.find((block) => block.slug === slug)
 }
 
-export { blocks, getBlock }
-export type { Block, BlockProps }
+export { blocks, blockGroups, getBlock }
+export type { Block, BlockGroup, BlockProps }
