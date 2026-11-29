@@ -28,6 +28,7 @@ const root = join(import.meta.dirname, "..")
 const read = (path) => readFileSync(join(root, path), "utf8")
 const pkg = JSON.parse(read("package.json"))
 const ns = "@antonio"
+const siteUrl = read("src/app/get-started/install.ts").match(/siteUrl = "([^"]+)"/)[1]
 
 // Packages the app provides itself: never listed as dependencies.
 const provided = new Set(["react", "react-dom", "next"])
@@ -249,7 +250,7 @@ items.push(
     name: "antonio-theme",
     type: "registry:theme",
     title: "António theme",
-    description: "Every António token, Day and Night: the warm grey scale, colours, radii, type sizes, the motion curves and durations, the Night ceiling, the custom variants and the focus rules.",
+    description: `Every António token, Day and Night: the warm grey scale, colours, radii, type sizes, the motion curves and durations, the Night ceiling, the custom variants and the focus rules. António is built on open source work: the credits and licences are at ${siteUrl}/credits.`,
     dependencies: ["tw-animate-css", "shadcn"].map((name) => `${name}@${pkg.dependencies[name] ?? pkg.devDependencies[name]}`),
     registryDependencies: [`${ns}/antonio-font`, `${ns}/utils`],
     cssVars,
@@ -444,7 +445,7 @@ if (problems.length > 0) {
 const registry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "antonio",
-  homepage: read("src/app/get-started/install.ts").match(/siteUrl = "([^"]+)"/)[1],
+  homepage: siteUrl,
   items,
 }
 writeFileSync(join(root, "registry.json"), `${JSON.stringify(registry, null, 2)}\n`)
