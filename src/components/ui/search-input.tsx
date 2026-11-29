@@ -14,7 +14,10 @@ import { Spinner } from "@/components/ui/spinner"
 // expandable: at rest a 28px square with the search icon; a click or focus
 // opens it to its full width (150 on the even curve) and the field takes
 // focus. Escape or leaving it empty closes it back to the square. Reduced
-// motion: no width animation.
+// motion: no width animation. grow says which way it opens: "start" (the
+// default) keeps the square at the end of its line and grows toward the
+// start, for a toolbar on the right; "end" keeps it at the start and grows
+// toward the end, as a field among fields.
 
 function SearchInput({
   className,
@@ -27,6 +30,7 @@ function SearchInput({
   onKeyDown,
   onBlur,
   expandable = false,
+  grow = "start",
   ...props
 }: Omit<React.ComponentProps<"input">, "type" | "value" | "defaultValue"> & {
   value?: string
@@ -35,6 +39,7 @@ function SearchInput({
   loading?: boolean
   shortcut?: string
   expandable?: boolean
+  grow?: "start" | "end"
 }) {
   const [inner, setInner] = React.useState(defaultValue ?? "")
   const text = value === undefined ? inner : value
@@ -70,6 +75,7 @@ function SearchInput({
         "w-80",
         className,
         expandable && "overflow-hidden transition-[width,background-color] duration-quick ease-even motion-reduce:transition-none",
+        expandable && (grow === "end" ? "me-auto" : "ms-auto"),
         closed && "w-7 hover:bg-muted"
       )}
     >
