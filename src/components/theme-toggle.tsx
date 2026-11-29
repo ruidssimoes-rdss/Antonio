@@ -23,19 +23,30 @@ function ThemeToggle() {
   function toggle(button: HTMLButtonElement) {
     const next = resolvedTheme === "dark" ? "light" : "dark"
     const reduce = prefersReducedMotion(button)
-    if (!document.startViewTransition || reduce) {
-      setTheme(next)
-      return
-    }
-
     const root = document.documentElement
-    const transition = document.startViewTransition(() => {
+
+    function apply() {
       flushSync(() => setTheme(next))
-      // The new snapshot must already be the new theme.
       root.classList.remove(themeClass.light, themeClass.dark)
       root.classList.add(themeClass[next])
       root.style.colorScheme = next
-    })
+    }
+
+    if (!document.startViewTransition || reduce) {
+      // At once: every transition is held off until a layout read has put the
+      // new theme on screen. The theme library's own hold ends before Firefox
+      // restyles, so there its controls faded their colours for 150.
+      const hold = document.createElement("style")
+      hold.textContent = "*,*::before,*::after{transition:none!important}"
+      document.head.append(hold)
+      apply()
+      void document.body.offsetHeight
+      requestAnimationFrame(() => hold.remove())
+      return
+    }
+
+    // The new snapshot must already be the new theme.
+    const transition = document.startViewTransition(apply)
 
     transition.ready.then(() => {
       const { top, left, width, height } = button.getBoundingClientRect()
