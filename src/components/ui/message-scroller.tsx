@@ -84,6 +84,9 @@ function MessageScrollerContent({
   )
 }
 
+// Every message is drawn. Skipping the ones out of view (content-visibility)
+// left Safari with a 160px guess for each until it drew it, so the thread
+// opened at the wrong height and jumped when scrolled up.
 function MessageScrollerItem({
   className,
   scrollAnchor = false,
@@ -94,7 +97,7 @@ function MessageScrollerItem({
       data-slot="message-scroller-item"
       scrollAnchor={scrollAnchor}
       className={cn(
-        "min-w-0 shrink-0 [contain-intrinsic-size:auto_10rem] [content-visibility:auto]",
+        "min-w-0 shrink-0",
         className
       )}
       {...props}
