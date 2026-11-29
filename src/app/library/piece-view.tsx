@@ -21,10 +21,13 @@ function PieceView({
   prev,
   next,
   tall,
+  foot,
   children,
 }: {
   previewHref: string | null
   tall?: boolean
+  // Under the workbench, before Previous and Next: a page's lab.
+  foot?: ReactNode
   name: string
   description: string
   code: string
@@ -68,6 +71,8 @@ function PieceView({
         <Workbench previewHref={previewHref} code={code} prompt={prompt} tall={tall}>
           {children}
         </Workbench>
+
+        {foot}
 
         <nav aria-label="Pieces" className="mt-7 flex items-center justify-between gap-4 text-sm">
           <Link href={prev.href} rel="prev" className="rounded-md text-muted-foreground hover:text-foreground">
