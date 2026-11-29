@@ -3,11 +3,30 @@
 // prompt all read them from here. scripts/registry.mjs reads siteUrl too.
 const siteUrl = "https://antonio-ui.vercel.app"
 
-const add = (items: string[]) => `npx shadcn@latest add ${items.map((item) => `@antonio/${item}`).join(" ")}`
+// The one switch: true once Rui has published the António installer
+// (packages/cli, antonio-ui) to npm. Until then every command on the site is
+// the registry command, since the installer's would not work for a visitor.
+const installerPublished = false
+
+// The commands before the installer: the registry installer underneath,
+// pointed at the António registry.
+const registryAdd = (items: string[]) => `npx shadcn@latest add ${items.map((item) => `@antonio/${item}`).join(" ")}`
+const registryInstall = {
+  setup: ["npx shadcn@latest init -b base", `npx shadcn@latest registry add @antonio=${siteUrl}/r/{name}.json`, registryAdd(["antonio-theme"])],
+  add: registryAdd,
+}
+
+// The António installer's commands. It knows the theme, brand and every
+// piece by their short names (antonio-all is all).
+const installerInstall = {
+  setup: ["npx antonio-ui init"],
+  add: (items: string[]) => `npx antonio-ui add ${items.map((item) => item.replace(/^antonio-/, "")).join(" ")}`,
+}
+
+const { setup, add } = installerPublished ? installerInstall : registryInstall
 
 const install = {
-  init: "npx shadcn@latest init -b base",
-  registry: `npx shadcn@latest registry add @antonio=${siteUrl}/r/{name}.json`,
+  setup,
   theme: add(["antonio-theme"]),
   example: add(["button"]),
   all: add(["antonio-all"]),
@@ -32,4 +51,4 @@ function addCommand(code: string) {
   return items.length > 0 ? add(items) : install.theme
 }
 
-export { siteUrl, install, itemsIn, pieceItem, addCommand }
+export { siteUrl, installerPublished, install, add, itemsIn, pieceItem, addCommand }
