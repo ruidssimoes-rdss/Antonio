@@ -283,6 +283,16 @@ function ChevronLeftIcon(props: IconProps) {
   )
 }
 
+function MenuIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.75 3.75 L13.25 3.75" />
+      <path d="M2.75 8 L13.25 8" />
+      <path d="M2.75 12.25 L13.25 12.25" />
+    </Icon>
+  )
+}
+
 function ChevronRightIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -2381,6 +2391,7 @@ export {
   LoaderIcon,
   MagnetIcon,
   MegaphoneIcon,
+  MenuIcon,
   MenuSquareIcon,
   MessageIcon,
   MessageQuestionIcon,

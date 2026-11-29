@@ -150,13 +150,16 @@
       "nav",
       "navLabel",
       "panel",
+      "phoneLayout",
       "takeover",
       "title"
     ],
     "AppShellAccount": null,
+    "AppShellAction": null,
     "AppShellBrand": null,
     "AppShellNavItem": null,
     "AppShellPanel": null,
+    "AppShellPhoneLayout": null,
     "AppShellTakeover": null
   },
   "aspect-ratio.tsx": {

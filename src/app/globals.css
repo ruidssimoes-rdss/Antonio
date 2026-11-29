@@ -556,6 +556,14 @@ html[data-page-nav="back"] {
   gap: 16px;
 }
 
+[data-rail] :where([data-sidebar="menu-button"]:not([data-size="lg"])) {
+  gap: 16px;
+}
+
+[data-rail] :where([data-sidebar="menu-button"][data-size="lg"]) {
+  padding-inline: 0 8px;
+}
+
 [data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) {
   position: relative;
   isolation: isolate;
