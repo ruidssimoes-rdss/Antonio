@@ -19,7 +19,7 @@ CLAUDE.md, src/app/globals.css, top 15 lines of CHANGELOG.md, components.json, p
 - Check the Night ceiling and contrast rules still hold for any accent: the doc gives the checks an app must pass (AA on its foreground, Night accent not lighter than antonio 300 where it carries text).
 - Prove it in the temp app from Part 1: set a Maré teal brand, screenshot Button primary, Badge, Calendar today, Context Meter and a focus ring, Day and Night.
 
-## Part 3. llms.txt and .md pages
+## Part 3. llms.txt and .md pages (Rui's H23)
 - /llms.txt: what António is (two lines), how to install (the commands), the rules an agent must follow (from CLAUDE.md: tokens only, iconmcp icons, weights 400 and 500, motion variables, Night ceiling, Maré examples, no dashes), and a list of every piece with its one line description and a link to its .md.
 - /library/<slug>.md for every piece: name, description, install command, import, use lines, the code sample, the registry item name. Built from the piece entries (no edits to entries). Same for Foundations and Motion pages from their own fields.
 - Copy prompt (Batch 03) gains the install command line at the top.
