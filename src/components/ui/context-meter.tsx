@@ -57,7 +57,7 @@ function Breakdown({ segments, total, used, tone }: { segments: ContextSegment[]
     <ul className="grid grid-cols-[auto_1fr_auto] items-center gap-x-2 gap-y-1">
       {rows.map((row) => (
         <li key={row.label} className="contents">
-          <span aria-hidden="true" className={cn("size-2 rounded-[2px]", row.swatch)} />
+          <span aria-hidden="true" className={cn("size-2 rounded-xs", row.swatch)} />
           <span>{row.label}</span>
           <span className="text-right text-muted-foreground tabular-nums">{compact(row.value)}</span>
         </li>
@@ -110,7 +110,7 @@ function ContextMeter({
       <div aria-hidden="true" className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
         {rowsOf(segments, total, used, tone).map((row) => (
           <span key={row.label} className="inline-flex items-center gap-1.5">
-            <span className={cn("size-2 rounded-[2px]", row.swatch)} />
+            <span className={cn("size-2 rounded-xs", row.swatch)} />
             {row.label}
             <span className="tabular-nums">{compact(row.value)}</span>
           </span>

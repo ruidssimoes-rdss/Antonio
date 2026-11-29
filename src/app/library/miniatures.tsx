@@ -1870,7 +1870,7 @@ function NavItemMini({ awake }: MiniaturePropsC) {
 // highlight glides from To do to In review.
 function NavigationMenuMini({ awake }: MiniaturePropsC) {
   const link = "relative flex items-center gap-2 rounded-md p-2 text-sm [&_svg:not([class*='size-'])]:size-4"
-  const chevron = "relative top-px ml-1 size-3 transition duration-300"
+  const chevron = "relative top-px ml-1 size-3 transition duration-move"
   return (
     <div className="flex flex-col items-start gap-2">
       <div className="flex items-center">

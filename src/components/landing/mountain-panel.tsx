@@ -262,7 +262,7 @@ function MountainPanel() {
     let thin = 1
 
     const readTheme = () => {
-      ink = getComputedStyle(canvas).color || "#353535"
+      ink = getComputedStyle(canvas).color
       thin = document.documentElement.classList.contains("dark") ? 0.62 : 1
     }
     const render = (t: number) => {
@@ -341,7 +341,7 @@ function MountainPanel() {
   // From lg: fixed to the right edge, 12px in, full height, the --field width
   // (set on the landing). Below lg: under the text, full width, in the shape
   // it has on a 1920 by 1080 window (about 7 wide to 10 tall). Day ground
-  // #efefee, Night #1f1f1e; ink #353535, Night #8e8e8d.
+  // --secondary, Night --card; ink --foreground, Night antonio 600.
   return (
     <div
       ref={panelRef}
@@ -351,7 +351,7 @@ function MountainPanel() {
         ref={canvasRef}
         role="img"
         aria-label="A mountain range drawn in vertical lines"
-        className="absolute inset-0 block size-full text-foreground dark:text-[#8e8e8d]"
+        className="absolute inset-0 block size-full text-foreground dark:text-[var(--antonio-600)]"
       />
     </div>
   )

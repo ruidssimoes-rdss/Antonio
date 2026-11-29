@@ -160,7 +160,7 @@ function TreeView({
         className={cn("relative flex flex-col gap-px text-sm", className)}
         {...props}
       >
-        <li aria-hidden="true" role="none" data-fluid-mark="hover" className={cn(fluidMark, "bg-muted")} />
+        <li role="none" data-fluid-mark="hover" className={cn(fluidMark, "bg-muted")} />
         {items.map((node, index) => (
           <TreeRow key={node.id} node={node} level={1} position={index + 1} size={items.length} />
         ))}
