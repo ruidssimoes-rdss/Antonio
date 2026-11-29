@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "npm run registry:build",
+    "prebuild": "npm run registry:build && node scripts/routes.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint && node scripts/check-rules.mjs",
