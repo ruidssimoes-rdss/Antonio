@@ -137,6 +137,9 @@ const marks: Mark[] = [
   ]),
   // Batch 17: the site blocks, and the piece props they needed. These replace
   // earlier entries for the same pages.
+  ...batch17("new", [
+    "blocks/site-nav",
+  ]),
   ...batch17("updated", [
     // The overview now groups blocks into App and Site.
     "blocks",

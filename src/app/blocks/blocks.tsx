@@ -3,6 +3,7 @@ import type { ComponentType } from "react"
 import {
   ErrorStateIcon,
   KpiCardIcon,
+  LayoutHeaderIcon,
   PasswordFieldIcon,
   SettingsIcon,
   TableIcon,
@@ -12,6 +13,7 @@ import { DashboardHeaderBlock } from "@/components/blocks/dashboard-header"
 import { EmptyStatesBlock } from "@/components/blocks/empty-states"
 import { SettingsBlock } from "@/components/blocks/settings"
 import { SignInBlock } from "@/components/blocks/sign-in"
+import { SiteNavBlock } from "@/components/blocks/site-nav"
 import { TableWithFiltersBlock } from "@/components/blocks/table-with-filters"
 
 // A block's props when it has states the stage switches between.
@@ -112,6 +114,19 @@ const blocks: Block[] = [
     use: [
       "Every list page needs all three: before anything exists, after a filter, and when loading fails.",
       "Each keeps the page around it, with one action that moves it on.",
+    ],
+  },
+  {
+    slug: "site-nav",
+    group: "Site",
+    name: "Site nav",
+    icon: LayoutHeaderIcon,
+    description: "The top of a site: the brand, four links with the current one marked, one action; on a phone the links fold into a Sheet.",
+    file: "src/components/blocks/site-nav.tsx",
+    Block: SiteNavBlock as ComponentType<BlockProps>,
+    use: [
+      "The first thing on every page of a product's site, the same on each.",
+      "Four links at most and one action; anything more belongs in the Footer.",
     ],
   },
 ]

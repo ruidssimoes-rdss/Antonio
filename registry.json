@@ -2938,6 +2938,28 @@
       ]
     },
     {
+      "name": "site-nav",
+      "type": "registry:block",
+      "title": "Site nav",
+      "description": "The top of a site: the brand, four links with the current one marked, one action; on a phone the links fold into a Sheet.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/brand-mark",
+        "@antonio/button",
+        "@antonio/nav-item",
+        "@antonio/navigation-menu",
+        "@antonio/sheet",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/site-nav.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/site-nav.tsx"
+        }
+      ]
+    },
+    {
       "name": "antonio-all",
       "type": "registry:item",
       "title": "Every piece",
