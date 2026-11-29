@@ -7,6 +7,7 @@ import {
   LoaderIcon,
   MagnetIcon,
   PauseCircleIcon,
+  PopoverIcon,
   PushTransitionIcon,
   RulerIcon,
   SpringIcon,
@@ -24,6 +25,7 @@ import {
   DrumArt,
   GenieArt,
   MovingHighlightArt,
+  OverlayEntrancesArt,
   PageTransitionsArt,
   ReducedMotionArt,
   ResizableArt,
@@ -49,6 +51,7 @@ import {
   TicksStage,
   TooltipStage,
 } from "./stages"
+import { OverlayEntrancesStage } from "./overlay-lab"
 import { TimingTable } from "./timings"
 
 // The Motion section: one page per behaviour, in the sidebar's order. Every
@@ -436,6 +439,33 @@ if (reduce) setTheme(next)
    spinners slow to 3s, springs are off, page slides become fades,
    Library tiles do not wake. */`,
     usedBy: ["switch", "select", "toggle-group", "slider", "spinner", "tooltip", { href: "/library", name: "Library tiles" }],
+  },
+  {
+    slug: "overlay-entrances",
+    name: "Overlay entrances",
+    icon: PopoverIcon,
+    why: "Lab: three ways for a popup to arrive and two for toasts, live, to pick from before any of them reaches the pieces.",
+    Art: OverlayEntrancesArt,
+    Stage: OverlayEntrancesStage,
+    code: `/* Lab: overlay-lab.tsx. Every option fades in over 150 and out over 100
+   on the even curve; reduced motion keeps only the fade. */
+
+// A: grows from its trigger, from 0.96 (origin at the trigger)
+"origin-(--transform-origin) data-open:animate-in data-open:fade-in-0
+ data-open:duration-quick data-open:ease-even data-closed:animate-out
+ data-closed:fade-out-0 data-closed:duration-overlay data-closed:ease-even
+ motion-safe:[--tw-enter-scale:.96] motion-safe:[--tw-exit-scale:.96]"
+
+// B: A, plus 4px of travel away from the trigger
+"motion-safe:data-[side=bottom]:slide-in-from-top-1 ..."
+
+// C: the fade alone (the control)
+
+/* Toasts A: out of the bottom right corner on two critically damped
+   springs (height k 1296, width k 676: no overshoot, settled by about
+   250ms); the stack peels on the width spring, as a linear() easing.
+   Toasts B: today's slide up, 300 on the drum curve. */`,
+    usedBy: [],
   },
 ]
 
