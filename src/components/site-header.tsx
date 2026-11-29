@@ -1,16 +1,10 @@
-import { blocks } from "@/app/blocks/blocks"
-import { pieces } from "@/app/library/pieces"
+import { searchIndex } from "@/components/search-index"
 import { SiteHeaderBar } from "@/components/site-header-bar"
 
-// The site's top bar. A server component so the search gets the piece list
+// The site's top bar. A server component so the search gets its index
 // (names and slugs only) without the demos coming along to the browser.
 function SiteHeader() {
-  return (
-    <SiteHeaderBar
-      pieces={pieces.map(({ slug, name }) => ({ slug, name }))}
-      blocks={blocks.map(({ slug, name }) => ({ slug, name }))}
-    />
-  )
+  return <SiteHeaderBar index={searchIndex()} />
 }
 
 export { SiteHeader }

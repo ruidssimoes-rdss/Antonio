@@ -16,6 +16,8 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command"
+import { SearchSections } from "@/components/piece-search"
+import type { SearchIndex } from "@/components/search-index"
 
 const pages: { href: string; name: string }[] = [
   { href: "/foundations", name: "Foundations" },
@@ -25,11 +27,7 @@ const pages: { href: string; name: string }[] = [
 // The Search button (with its ⌘K hint) and the command palette it opens. Cmd+K or Ctrl+K opens
 // it too, only while the landing is on screen. Cmd+Enter (Ctrl+Enter) opens
 // the picked result in a new tab.
-function SearchPalette({
-  pieces,
-}: {
-  pieces: { slug: string; name: string }[]
-}) {
+function SearchPalette({ index }: { index: SearchIndex }) {
   const [open, setOpen] = React.useState(false)
   const router = useRouter()
 
@@ -62,7 +60,7 @@ function SearchPalette({
         open={open}
         onOpenChange={setOpen}
         title="Search"
-        description="Search pages and pieces."
+        description="Search pages, pieces and blocks."
       >
         <Command>
           <CommandInput placeholder="Search pieces" />
@@ -76,14 +74,7 @@ function SearchPalette({
                 </CommandItem>
               ))}
             </CommandGroup>
-            <CommandGroup heading="Pieces">
-              {pieces.map(({ slug, name }) => (
-                <CommandItem key={slug} value={name} data-href={`/library/${slug}`} data-change-row onSelect={() => go(`/library/${slug}`)}>
-                  {name}
-                  <ChangeTag page={`/library/${slug}`} />
-                </CommandItem>
-              ))}
-            </CommandGroup>
+            <SearchSections index={index} go={go} />
           </CommandList>
         </Command>
       </CommandDialog>

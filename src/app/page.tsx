@@ -2,17 +2,15 @@ import Link from "next/link"
 
 import { MountainPanel } from "@/components/landing/mountain-panel"
 import { SearchPalette } from "@/components/landing/search-palette"
+import { searchIndex } from "@/components/search-index"
 import { WordDrum } from "@/components/landing/word-drum"
 import { Button } from "@/components/ui/button"
-import { pieces } from "./library/pieces"
 
 // The landing, laid out with superlogical.com's rules: a fixed wordmark,
 // a fixed mountain panel on the right, and one column of content left of
 // it (hero with its two buttons, credit). --field is the panel's share of
 // the width from lg. Below lg the panel follows the text, full width. No top bar here.
 export default function Home() {
-  const searchable = pieces.map(({ slug, name }) => ({ slug, name }))
-
   return (
     <main className="flex min-h-dvh flex-col bg-accent [--field:clamp(30vw,calc(100vw_-_4rem_-_47.6rem_-_4rem),40vw)] dark:bg-(--antonio-990)">
       {/* The content column. Its right padding keeps clear of the fixed panel. */}
@@ -38,7 +36,7 @@ export default function Home() {
             <Button size="lg" nativeButton={false} render={<Link href="/library" />} className="h-9">
               Explore library
             </Button>
-            <SearchPalette pieces={searchable} />
+            <SearchPalette index={searchIndex()} />
           </WordDrum>
         </div>
 

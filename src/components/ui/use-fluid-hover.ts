@@ -213,7 +213,13 @@ function useFluidHover<C extends HTMLElement>({
 
     const observed = follow ? attributesOf(follow) : []
     const changes = new MutationObserver((records) => {
-      if (follow && records.some((record) => record.type === "attributes" && observed.includes(record.attributeName ?? ""))) {
+      // The marked row changed, or the row under the mark left (a search
+      // that filters every row out): place it again, or hide it.
+      if (
+        follow &&
+        (records.some((record) => record.type === "attributes" && observed.includes(record.attributeName ?? "")) ||
+          (current && !current.isConnected))
+      ) {
         placeFollowed(true)
       }
       if (rows) {
@@ -225,7 +231,7 @@ function useFluidHover<C extends HTMLElement>({
     })
     changes.observe(box, {
       subtree: true,
-      childList: Boolean(rows),
+      childList: Boolean(rows || follow),
       attributes: true,
       attributeFilter: [...observed, ...(rows ? ["hidden", "data-disabled", "aria-disabled", "class"] : [])],
     })
