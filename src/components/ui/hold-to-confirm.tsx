@@ -13,7 +13,7 @@ import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 // Screen readers hear the full instruction ("Hold to delete booking") and
 // the done text once it has happened. Reduced motion: no sweep across the
 // button; a thin bar along its foot fills at the same pace and empties at
-// once.
+// once. The button keeps one width from rest through hold to done.
 function HoldToConfirm({
   children,
   doneLabel,
@@ -107,7 +107,16 @@ function HoldToConfirm({
           done && reduced && "opacity-0"
         )}
       />
-      <span className="relative inline-flex items-center gap-1.5">{done ? doneLabel : children}</span>
+      {/* Both labels share one cell, so the button keeps the wider one's
+          width from rest through done; the shown one sits centred. */}
+      <span className="relative grid">
+        <span className={cn("col-start-1 row-start-1 inline-flex items-center justify-center gap-1.5", done && "invisible")}>
+          {children}
+        </span>
+        <span className={cn("col-start-1 row-start-1 inline-flex items-center justify-center gap-1.5", !done && "invisible")}>
+          {doneLabel}
+        </span>
+      </span>
       <span className="sr-only" aria-live="polite">
         {done ? doneLabel : ""}
       </span>
