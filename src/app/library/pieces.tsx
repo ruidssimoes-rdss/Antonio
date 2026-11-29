@@ -417,8 +417,9 @@ import { AppShell } from "@/components/ui/app-shell"
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { PageHeader, PageHeaderContent, PageHeaderRow, PageHeaderTitle } from "@/components/ui/page-header"
 
-// Give it the window's height. Below 1024 the sidebar is a Sheet,
-// below 768 the right panel too.
+// Give it the window's height. Below 1024 the sidebar is a Sheet.
+// Below 768 the page's name opens the sections (the switcher);
+// phoneLayout={{ layout: "drawer" }} gives a menu and drawer instead.
 <div className="h-svh">
   <AppShell
     id="mare-admin"
@@ -465,6 +466,7 @@ import { PageHeader, PageHeaderContent, PageHeaderRow, PageHeaderTitle } from "@
       "Cmd B folds the sidebar to its icons. The brand, the nav and the account are the Sidebar's own rows, so their icons stay on one line as it folds and their names show in tooltips.",
       "The right panel for details of one thing beside its list. Esc closes it and focus goes back to the row.",
       "The takeover for one focused task, like a form that needs the whole screen. Keep it short, with one main action.",
+      "On a phone the page's name is a button that opens the sections, with the nav's group titles (a nav item's group); the account sits at the end of the bar. Give phoneLayout an action to put the page's one action in the bar.",
     ],
   },
   {
@@ -930,6 +932,7 @@ const config = {
       "Bars to compare amounts across categories or months. Lines to show a trend over time.",
       "One or two numbers read better as plain text or a Card than as a chart.",
       "Always give the container a height, or it renders empty.",
+      "Nothing draws in when the page loads: give each bar or line isAnimationActive={useChartAnimation(data)}, so it moves only when its data changes, and never with reduced motion.",
     ],
   },
   {
@@ -2476,6 +2479,7 @@ import {
       "Changing one value where it is read: a cell in a table, a word in a sentence.",
       "Keep the list short, up to about seven. Enter, Space or Arrow keys open it with the current choice focused.",
       "In a form, use Select. For a long list people search, use Combobox.",
+      "For a title that opens a list, like App Shell's phone switcher, give the trigger look=\"button\": it reads as a button with a chevron. PopupGroup and PopupGroupLabel title a run of rows.",
     ],
   },
   {
@@ -3226,7 +3230,7 @@ import { Spinner } from "@/components/ui/spinner"
       "A flow of three to six steps, like a setup or an import, so people see how far they are.",
       "Horizontal over a form, vertical beside it or for longer step names.",
       "For one question at a time, use Questionnaire.",
-      "Look plain explains rather than tracks: every step the same numbered mark, no status. Orientation responsive answers the Stepper's own width.",
+      "Look plain explains rather than tracks: every step the same mark, a ruler tick as the Slider draws its steps, with the number before the title; no status. Orientation responsive answers the Stepper's own width.",
     ],
   },
   {
@@ -3352,11 +3356,12 @@ import { Text } from "@/components/ui/text"
 
 <Text variant="strong">Maré</Text>
 <Text variant="small">© 2026 Maré, Lisbon</Text>
-<Text variant="figure">€180</Text>`,
+<Text variant="figure">€180</Text>
+<Text variant="figure" size="display">€180</Text>`,
     use: [
       "A line that is not a label, a description or an error: the way to the other form, a sent message.",
       "Under a field use Field Description; for a page's subtitle use Page Header.",
-      "Variants for a site: strong (a name beside its Brand Mark, a column's heading), small (the small print) and figure (one large number, like a price).",
+      "Variants for a site: strong (a name beside its Brand Mark, a column's heading), small (the small print) and figure (one large number, like a price). A figure at size=\"display\" takes the display step, 32, for the prices on a pricing page. trim starts a line at its capitals' top, to line up with a box beside it, as a footer's column names with the Brand Mark.",
     ],
   },
   {
@@ -3477,6 +3482,7 @@ import { Toaster, toast } from "@/components/ui/toast"
     use: [
       "Confirming something just happened, like a save or a delete. Offer Undo where possible.",
       "Keep it to one line. Several stack as a deck; hovering or focusing the deck fans them out to read.",
+      "It pours out of the bottom right corner and, timed out or closed, slides back out to the right; a swiped toast keeps going the way it was swiped.",
       "If people must read or answer it, use Dialog or Alert instead. Mount one Toaster per app.",
     ],
   },

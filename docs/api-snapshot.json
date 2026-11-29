@@ -936,7 +936,8 @@
       "useTranslate3d",
       "wrapperClassName",
       "wrapperStyle"
-    ]
+    ],
+    "useChartAnimation": null
   },
   "checkbox.tsx": {
     "Checkbox": [
@@ -2617,6 +2618,16 @@
       "render",
       "style"
     ],
+    "PopupGroup": [
+      "className",
+      "render",
+      "style"
+    ],
+    "PopupGroupLabel": [
+      "className",
+      "render",
+      "style"
+    ],
     "PopupItem": [
       "children",
       "className",
@@ -2631,6 +2642,7 @@
       "children",
       "className",
       "disabled",
+      "look",
       "nativeButton",
       "render",
       "style"
@@ -3159,7 +3171,8 @@
       "style",
       "variant"
     ],
-    "useSidebar": null
+    "useSidebar": null,
+    "useSidebarRailAnchor": null
   },
   "skeleton.tsx": {
     "Skeleton": []
@@ -3389,6 +3402,8 @@
   },
   "text.tsx": {
     "Text": [
+      "size",
+      "trim",
       "variant"
     ]
   },
@@ -3595,6 +3610,7 @@
     "TooltipContent": [
       "align",
       "alignOffset",
+      "anchor",
       "className",
       "collisionAvoidance",
       "collisionPadding",

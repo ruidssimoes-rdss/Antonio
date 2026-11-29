@@ -659,7 +659,6 @@
         "@antonio/resizable",
         "@antonio/scroll-progress",
         "@antonio/separator",
-        "@antonio/sheet",
         "@antonio/sidebar",
         "@antonio/tooltip",
         "@antonio/use-mobile"
@@ -950,6 +949,9 @@
       "dependencies": [
         "cn@^0.5.2",
         "recharts@^3.8.0"
+      ],
+      "registryDependencies": [
+        "@antonio/use-reduced-motion"
       ],
       "files": [
         {
@@ -1939,6 +1941,7 @@
       ],
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/button",
         "@antonio/dropdown-menu",
         "@antonio/select",
         "@antonio/stage-theme",
