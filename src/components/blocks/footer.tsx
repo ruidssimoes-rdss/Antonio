@@ -30,7 +30,9 @@ function FooterBlock() {
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:gap-16">
           {columns.map((column) => (
             <nav key={column.title} aria-label={column.title} className="flex flex-col gap-3">
-              <Text variant="strong">{column.title}</Text>
+              <Text variant="strong" trim>
+                {column.title}
+              </Text>
               <ul className="flex flex-col gap-2">
                 {column.links.map((link) => (
                   <li key={link}>
