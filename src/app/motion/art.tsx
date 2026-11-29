@@ -163,7 +163,7 @@ function ReducedMotionArt() {
   )
 }
 
-// Lab: a trigger and a popup growing out of it, drawn at three moments.
+// Overlay entrances: a trigger and a popup growing out of it, drawn at three moments.
 function OverlayEntrancesArt() {
   return (
     <div className="flex flex-col items-start gap-1">
@@ -177,7 +177,7 @@ function OverlayEntrancesArt() {
   )
 }
 
-// Lab: the Library icon, its book drawn upright and leaning, the two ends of
+// Animated icons: the Library icon, its book drawn upright and leaning, the two ends of
 // its gesture.
 function AnimatedIconsArt() {
   return (
