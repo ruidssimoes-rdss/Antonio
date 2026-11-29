@@ -4,6 +4,8 @@ import {
   AccordionOpenIcon,
   AlertDialogIcon,
   AppShellIcon,
+  BrandIcon,
+  PilcrowIcon,
   BarChartIcon,
   BellIcon,
   BoldIcon,
@@ -124,6 +126,7 @@ import { AutocompleteDemo } from "./demos/autocomplete"
 import { AvatarDemo } from "./demos/avatar"
 import { BadgeDemo } from "./demos/badge"
 import { BannerDemo } from "./demos/banner"
+import { BrandMarkDemo } from "./demos/brand-mark"
 import { BreadcrumbDemo } from "./demos/breadcrumb"
 import { BubbleDemo } from "./demos/bubble"
 import { ButtonDemo } from "./demos/button"
@@ -209,6 +212,7 @@ import { SwitchDemo } from "./demos/switch"
 import { TableDemo } from "./demos/table"
 import { TabsDemo } from "./demos/tabs"
 import { TagsInputDemo } from "./demos/tags-input"
+import { TextDemo } from "./demos/text"
 import { TextareaDemo } from "./demos/textarea"
 import { TimePickerDemo } from "./demos/time-picker"
 import { TimelineDemo } from "./demos/timeline"
@@ -621,6 +625,30 @@ const [query, setQuery] = React.useState("")
       "News about the whole page or app that holds for a while, like a review or a limit.",
       "The tone colours the icon only. One banner at a time.",
       "For a message about one part of the page use Alert; for feedback after an action use Toast.",
+    ],
+  },
+  {
+    slug: "brand-mark",
+    name: "Brand Mark",
+    group: "Display",
+    added: "2026-11-29",
+    icon: BrandIcon,
+    description: "An app's logo on a Primary square, so the brand layer colours it. 32, or 40 for a screen that stands alone.",
+    Demo: BrandMarkDemo,
+    code: `import { WavesIcon } from "@/components/icons"
+import { BrandMark } from "@/components/ui/brand-mark"
+
+<BrandMark>
+  <WavesIcon />
+</BrandMark>
+
+<BrandMark size="lg" role="img" aria-label="Maré">
+  <WavesIcon />
+</BrandMark>`,
+    use: [
+      "The app's logo wherever it shows: App Shell's brand row, the top of Sign in.",
+      "Its colour is Primary, which an app sets in brand.css. Never colour the logo by hand.",
+      "Beside the app's name it is decoration; alone, give it role img and the app's name as its label.",
     ],
   },
   {
@@ -3309,6 +3337,25 @@ import { Label } from "@/components/ui/label"
       "Free labels, keywords or email addresses. Enter adds, Backspace removes the last.",
       "Add suggestions when there is a known list; free text is still allowed.",
       "When only listed options are allowed, use Combobox with multiple.",
+    ],
+  },
+  {
+    slug: "text",
+    name: "Text",
+    group: "Display",
+    added: "2026-11-29",
+    icon: PilcrowIcon,
+    description: "A quiet line in the body size, muted, for the lines around a form or a list. A Link inside keeps its colour.",
+    Demo: TextDemo,
+    code: `import { Link } from "@/components/ui/link"
+import { Text } from "@/components/ui/text"
+
+<Text>
+  New to Maré? <Link href="/sign-up">Create an account</Link>
+</Text>`,
+    use: [
+      "A line that is not a label, a description or an error: the way to the other form, a sent message.",
+      "Under a field use Field Description; for a page's subtitle use Page Header.",
     ],
   },
   {

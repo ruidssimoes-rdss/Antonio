@@ -98,30 +98,30 @@ const noResultFilters = [
 
 function BookingRows() {
   return (
-    <div className="rounded-xl ring-1 ring-border">
-      <Table>
-        <TableHeader>
-          <TableRow className="hover:bg-transparent">
-            <TableHead className="pl-4">Student</TableHead>
-            <TableHead>School</TableHead>
-            <TableHead>Level</TableHead>
-            <TableHead>When</TableHead>
+    <Table bordered>
+      <TableHeader>
+        <TableRow>
+          <TableHead className="pl-4">Student</TableHead>
+          <TableHead>School</TableHead>
+          <TableHead>Level</TableHead>
+          <TableHead>When</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {rows.map((row) => (
+          <TableRow key={row.id}>
+            <TableCell emphasis="strong" className="pl-4">
+              {row.student}
+            </TableCell>
+            <TableCell>{row.school}</TableCell>
+            <TableCell>
+              <Badge variant="secondary">{row.level}</Badge>
+            </TableCell>
+            <TableCell className="tabular-nums">{row.when}</TableCell>
           </TableRow>
-        </TableHeader>
-        <TableBody>
-          {rows.map((row) => (
-            <TableRow key={row.id}>
-              <TableCell className="pl-4 font-medium">{row.student}</TableCell>
-              <TableCell>{row.school}</TableCell>
-              <TableCell>
-                <Badge variant="secondary">{row.level}</Badge>
-              </TableCell>
-              <TableCell className="tabular-nums">{row.when}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </div>
+        ))}
+      </TableBody>
+    </Table>
   )
 }
 
@@ -199,7 +199,7 @@ function EmptyStatesBlock({
         )}
 
         {current === "first-run" && (
-          <Empty className="border py-16">
+          <Empty bordered className="py-16">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <CalendarIcon />
@@ -219,7 +219,7 @@ function EmptyStatesBlock({
         )}
 
         {current === "no-results" && (
-          <Empty className="border py-16">
+          <Empty bordered className="py-16">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <SearchIcon />
@@ -236,7 +236,7 @@ function EmptyStatesBlock({
         )}
 
         {current === "error" && (
-          <ErrorState className="border py-16">
+          <ErrorState bordered className="py-16">
             <ErrorStateHeader>
               <ErrorStateMedia>
                 <TriangleAlertIcon />

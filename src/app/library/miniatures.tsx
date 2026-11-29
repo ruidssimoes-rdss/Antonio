@@ -6,6 +6,8 @@ import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 import { WavesIcon, PanelLeftIcon, AlignCenterIcon, AlignLeftIcon, AlignRightIcon, ArrowLeftIcon, BoldIcon, BookOpenIcon, BookmarkIcon, BoxIcon, CalendarIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon, CircleCheckIcon, CircleDashedIcon, CircleDotIcon, CircleUserIcon, CopyIcon, DownloadIcon, FileCodeIcon, FileIcon, FileTextIcon, FileWarningIcon, HomeIcon, InfoIcon, ItalicIcon, LayersIcon, LibraryIcon, MoreHorizontalIcon, PaletteIcon, PencilIcon, PlusIcon, RefreshCwIcon, SchoolIcon, SearchIcon, TagIcon, TrashIcon, Trash2Icon, TriangleAlertIcon, UnderlineIcon, UserIcon, WalletIcon, XIcon } from "@/components/icons"
 import { Tile, TileIcon } from "@/components/tile"
 import { Badge } from "@/components/ui/badge"
+import { BrandMark } from "@/components/ui/brand-mark"
+import { Text } from "@/components/ui/text"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -596,6 +598,26 @@ function BannerMini() {
   )
 }
 
+// Static: Maré's mark, both sizes, beside the name.
+function BrandMarkMini() {
+  return (
+    <div className="flex items-center gap-6">
+      <BrandMark size="lg">
+        <WavesIcon />
+      </BrandMark>
+      <div className="flex items-center gap-2.5">
+        <BrandMark>
+          <WavesIcon />
+        </BrandMark>
+        <span className="flex flex-col">
+          <span className="text-sm font-medium">Maré</span>
+          <span className="text-xs text-muted-foreground">Admin</span>
+        </span>
+      </div>
+    </div>
+  )
+}
+
 // Breadcrumb: Maré, Schools, Ericeira. Static.
 function BreadcrumbMini() {
   return (
@@ -992,6 +1014,7 @@ const miniaturesA: Record<string, ComponentType<{ awake: boolean }>> = {
   autocomplete: AutocompleteMini,
   avatar: AvatarMini,
   banner: BannerMini,
+  "brand-mark": BrandMarkMini,
   breadcrumb: BreadcrumbMini,
   bubble: BubbleMini,
   "button-group": ButtonGroupMini,
@@ -2511,6 +2534,15 @@ function TagsInputMini() {
   return <TagsInput aria-label="Surf spots" placeholder="Add a spot" defaultValue={["Ericeira", "Peniche", "Sagres"]} className="w-64" />
 }
 
+// Static: the line under a sign in form.
+function TextMini() {
+  return (
+    <Text>
+      New to Maré? <Link render={<span />}>Create an account</Link>
+    </Text>
+  )
+}
+
 // Static: release notes with a label and description.
 function TextareaMini() {
   return (
@@ -2744,6 +2776,7 @@ const miniaturesD: Record<string, ComponentType<{ awake: boolean }>> = {
   table: TableMini,
   tabs: TabsMini,
   "tags-input": TagsInputMini,
+  text: TextMini,
   textarea: TextareaMini,
   "time-picker": TimePickerMini,
   timeline: TimelineMini,

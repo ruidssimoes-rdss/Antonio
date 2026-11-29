@@ -3,13 +3,16 @@
 import * as React from "react"
 
 import { WavesIcon } from "@/components/icons"
+import { BrandMark } from "@/components/ui/brand-mark"
 import { Button } from "@/components/ui/button"
 import { Field, FieldError, FieldGroup } from "@/components/ui/field"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Label } from "@/components/ui/label"
 import { Link } from "@/components/ui/link"
+import { PageHeader, PageHeaderContent, PageHeaderDescription, PageHeaderTitle } from "@/components/ui/page-header"
 import { PasswordInput } from "@/components/ui/password-input"
 import { Separator } from "@/components/ui/separator"
+import { Text } from "@/components/ui/text"
 
 // Sign in: sign in, sign up and reset password on one screen, the Maré brand
 // on top. Controlled by `state` when given, else it keeps its own; its links
@@ -57,16 +60,18 @@ function SignInBlock({
   const { title, line } = titles[current]
 
   return (
-    <div className="flex min-h-full w-full items-center justify-center bg-background p-6">
+    <div className="flex min-h-full w-full items-center justify-center p-6">
       <div className="flex w-full max-w-sm flex-col gap-8">
         <div className="flex flex-col items-center gap-4 text-center">
-          <span className="flex size-10 items-center justify-center rounded-lg bg-primary text-primary-foreground [&_svg]:size-5">
+          <BrandMark size="lg">
             <WavesIcon />
-          </span>
-          <div className="flex flex-col gap-1">
-            <h1 className="text-xl font-medium tracking-tight">{title}</h1>
-            <p className="text-sm text-muted-foreground">{line}</p>
-          </div>
+          </BrandMark>
+          <PageHeader className="items-center">
+            <PageHeaderContent>
+              <PageHeaderTitle>{title}</PageHeaderTitle>
+              <PageHeaderDescription>{line}</PageHeaderDescription>
+            </PageHeaderContent>
+          </PageHeader>
         </div>
 
         {current === "sign-in" && (
@@ -97,20 +102,22 @@ function SignInBlock({
             </FieldGroup>
             <div className="flex flex-col gap-3">
               <Button type="submit">Sign in</Button>
-              <Link render={<button type="button" />} onClick={() => go("reset")} className="self-center text-sm">
-                Forgot password?
-              </Link>
+              <Text className="self-center">
+                <Link render={<button type="button" />} onClick={() => go("reset")}>
+                  Forgot password?
+                </Link>
+              </Text>
             </div>
             <Separator label="or" />
             <Button type="button" variant="outline">
               Email me a sign in link
             </Button>
-            <p className="text-center text-sm text-muted-foreground">
+            <Text className="text-center">
               New to Maré?{" "}
               <Link render={<button type="button" />} onClick={() => go("sign-up")}>
                 Create an account
               </Link>
-            </p>
+            </Text>
           </form>
         )}
 
@@ -132,12 +139,12 @@ function SignInBlock({
             <Button type="button" variant="outline">
               Join with an invite code
             </Button>
-            <p className="text-center text-sm text-muted-foreground">
+            <Text className="text-center">
               Already on Maré?{" "}
               <Link render={<button type="button" />} onClick={() => go("sign-in")}>
                 Sign in
               </Link>
-            </p>
+            </Text>
           </form>
         )}
 
@@ -153,12 +160,14 @@ function SignInBlock({
               <LabelInside id="reset-email" label="Email" name="email" type="email" autoComplete="email" defaultValue="antonio@mare.pt" />
             </Field>
             <Button type="submit">Send reset link</Button>
-            <p aria-live="polite" className="text-center text-sm text-muted-foreground">
+            <Text aria-live="polite" className="text-center">
               {sent ? "If that email has an account, the link is on its way." : ""}
-            </p>
-            <Link render={<button type="button" />} onClick={() => go("sign-in")} className="self-center text-sm">
-              Back to sign in
-            </Link>
+            </Text>
+            <Text className="self-center">
+              <Link render={<button type="button" />} onClick={() => go("sign-in")}>
+                Back to sign in
+              </Link>
+            </Text>
           </form>
         )}
       </div>

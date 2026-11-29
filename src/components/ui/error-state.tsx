@@ -12,7 +12,7 @@ function ErrorState({
   size = "panel",
   className,
   ...props
-}: React.ComponentProps<"div"> & { size?: "panel" | "page" }) {
+}: React.ComponentProps<typeof Empty> & { size?: "panel" | "page" }) {
   return (
     <Empty
       data-slot="error-state"

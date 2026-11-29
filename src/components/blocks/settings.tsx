@@ -169,12 +169,12 @@ function SettingsBlock() {
         </NavList>
 
         <section aria-labelledby="settings-section" className="flex max-w-xl min-w-0 flex-1 flex-col gap-6 pb-16">
-          <div className="flex flex-col gap-1">
-            <h2 id="settings-section" className="text-sm font-medium">
-              {current.label}
-            </h2>
-            <p className="text-sm text-muted-foreground">{current.line}</p>
-          </div>
+          <PageHeader size="section">
+            <PageHeaderContent>
+              <PageHeaderTitle id="settings-section">{current.label}</PageHeaderTitle>
+              <PageHeaderDescription>{current.line}</PageHeaderDescription>
+            </PageHeaderContent>
+          </PageHeader>
 
           {section === "profile" && (
             <FieldGroup>
