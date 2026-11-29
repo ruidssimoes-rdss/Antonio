@@ -1,6 +1,7 @@
-// Habit 4, the visual check: every block and App Shell, shot at 1440 in Day
-// and Night (each state of a block with states), compared with the
-// baselines in tests/blocks. Run it against a server that is already up:
+// Habit 4, the visual check: every block and App Shell, shot at 1440 and on
+// a phone (390) in Day and Night (each state of a block with states),
+// compared with the baselines in tests/blocks. npm run check:merge runs it
+// with the build, lint and type check in one command before a merge. Run it against a server that is already up:
 //
 //   npm run check:blocks -- 3290                    check (port, default 3000)
 //   npm run check:blocks -- 3290 --update           refresh every baseline
@@ -73,11 +74,17 @@ const changed = new Map()
 const missing = []
 let shots = 0
 
-for (const theme of ["light", "dark"]) {
+// The desktop shot keeps the plain name; the phone shot ends in -390.
+const sizes = [
+  { width: 1440, height: 900, suffix: null },
+  { width: 390, height: 844, suffix: "390" },
+]
+
+for (const theme of ["light", "dark"]) for (const size of sizes) {
   // Reduced motion, so nothing is caught mid move; at rest the blocks look
   // the same either way.
   const context = await browser.newContext({
-    viewport: { width: 1440, height: 900 },
+    viewport: { width: size.width, height: size.height },
     deviceScaleFactor: 1,
     colorScheme: theme,
     reducedMotion: "reduce",
@@ -86,7 +93,7 @@ for (const theme of ["light", "dark"]) {
   for (const { block, path, states } of all) {
     if (updating && only.length && !only.includes(block)) continue
     for (const state of states) {
-      const name = [block, state, theme === "light" ? "day" : "night"].filter(Boolean).join("-")
+      const name = [block, state, theme === "light" ? "day" : "night", size.suffix].filter(Boolean).join("-")
       const query = new URLSearchParams({ theme, ...(state ? { state } : {}) })
       const response = await page.goto(`${base}${path}?${query}`, { waitUntil: "networkidle" })
       if (!response?.ok()) {

@@ -131,7 +131,7 @@ function WordDrum({ children }: { children?: React.ReactNode }) {
   return (
     <div
       data-wrapped={wrapped || undefined}
-      className="group/drum flex flex-col text-2xl leading-7 tracking-[-0.02em] [--lh:28px] sm:text-[32px] sm:leading-9 sm:[--lh:36px] lg:flex-row lg:flex-wrap lg:gap-x-[0.25em]"
+      className="group/drum flex flex-col text-2xl leading-7 tracking-[-0.02em] [--lh:28px] sm:text-display sm:[--lh:36px] lg:flex-row lg:flex-wrap lg:gap-x-[0.25em]"
     >
       <p ref={spoken} className="sr-only">
         {sentence} {words[0]}.

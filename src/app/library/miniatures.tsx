@@ -2332,7 +2332,7 @@ function SeparatorWithLabelMini() {
 function SheetMini() {
   return (
     <div className="relative h-48 w-80 overflow-hidden rounded-lg border bg-background">
-      <div className="absolute inset-0 bg-black/10 supports-backdrop-filter:backdrop-blur-xs" />
+      <div className="absolute inset-0 bg-scrim supports-backdrop-filter:backdrop-blur-xs" />
       <Sheet>
         <div className="absolute inset-y-0 right-0 flex w-3/4 flex-col gap-4 border-l bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg">
           <SheetHeader>
@@ -2860,7 +2860,7 @@ function ImageCompareMini({ awake }: MiniatureProps) {
         style={{ left: `${position}%` }}
         className={cn("absolute top-1/2 flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center transition-[left]", move)}
       >
-        <span className="flex h-[22px] w-3.5 items-center justify-center rounded-[5px] bg-background shadow-thumb dark:bg-foreground">
+        <span className="flex h-[22px] w-3.5 items-center justify-center rounded-thumb bg-background shadow-thumb dark:bg-foreground">
           <span className="h-2 w-px bg-control-edge" />
         </span>
       </div>
@@ -2925,7 +2925,7 @@ function SlideToConfirmMini({ awake }: MiniatureProps) {
       </span>
       <div
         style={{ left: `calc(2px + ${progress} * (100% - 36px))` }}
-        className="absolute top-0.5 z-10 flex h-6 w-8 items-center justify-center rounded-[5px] bg-background shadow-thumb dark:bg-foreground"
+        className="absolute top-0.5 z-10 flex h-6 w-8 items-center justify-center rounded-thumb bg-background shadow-thumb dark:bg-foreground"
       >
         <ChevronRightIcon className="size-4 text-muted-foreground dark:text-background" />
       </div>
@@ -3120,4 +3120,4 @@ const miniatures: Record<string, Miniature> = {
   "prompt-box": PromptBoxMini,
 }
 
-export { LiveTile, miniatures }
+export { LiveTile }

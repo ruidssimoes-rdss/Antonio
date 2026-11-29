@@ -210,7 +210,7 @@ function SlideToConfirm({
         }}
         style={{ left: `calc(2px + ${done ? 1 : progress} * (100% - 36px))` }}
         className={cn(
-          "absolute top-0.5 z-10 flex h-6 w-8 cursor-grab touch-none items-center justify-center rounded-[5px] bg-background shadow-thumb outline-none focus-visible:outline-[1.5px] focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid active:cursor-grabbing dark:bg-foreground",
+          "absolute top-0.5 z-10 flex h-6 w-8 cursor-grab touch-none items-center justify-center rounded-thumb bg-background shadow-thumb outline-none focus-visible:outline-[1.5px] focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid active:cursor-grabbing dark:bg-foreground",
           done && "cursor-default opacity-0 transition-opacity duration-quick ease-even",
           grabbed && "outline-[1.5px] outline-offset-1 outline-ring outline-solid"
         )}

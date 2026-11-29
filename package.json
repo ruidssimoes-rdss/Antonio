@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint && node scripts/check-rules.mjs",
     "registry:build": "node scripts/registry.mjs",
-    "check:blocks": "node scripts/check-blocks.mjs"
+    "check:blocks": "node scripts/check-blocks.mjs",
+    "check:merge": "node scripts/check-merge.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

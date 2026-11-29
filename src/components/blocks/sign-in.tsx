@@ -6,8 +6,7 @@ import { WavesIcon } from "@/components/icons"
 import { BrandMark } from "@/components/ui/brand-mark"
 import { Button } from "@/components/ui/button"
 import { Field, FieldError, FieldGroup } from "@/components/ui/field"
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
-import { Label } from "@/components/ui/label"
+import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
 import { Link } from "@/components/ui/link"
 import { PageHeader, PageHeaderContent, PageHeaderDescription, PageHeaderTitle } from "@/components/ui/page-header"
 import { PasswordInput } from "@/components/ui/password-input"
@@ -27,13 +26,10 @@ const titles: Record<SignInState, { title: string; line: string }> = {
   reset: { title: "Reset the password", line: "A link goes to the email on the account." },
 }
 
-function LabelInside({ id, label, ...props }: React.ComponentProps<typeof InputGroupInput> & { id: string; label: string }) {
+function LabelInside(props: React.ComponentProps<typeof InputGroupInput>) {
   return (
     <InputGroup>
-      <InputGroupInput id={id} {...props} />
-      <InputGroupAddon align="block-start">
-        <Label htmlFor={id}>{label}</Label>
-      </InputGroupAddon>
+      <InputGroupInput {...props} />
     </InputGroup>
   )
 }

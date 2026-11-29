@@ -39,6 +39,7 @@
   "action-bar.tsx": {
     "ActionBar": [
       "children",
+      "clearLabel",
       "count",
       "noun",
       "onClear"
@@ -2029,7 +2030,9 @@
       "type",
       "variant"
     ],
-    "InputGroupInput": [],
+    "InputGroupInput": [
+      "label"
+    ],
     "InputGroupText": [],
     "InputGroupTextarea": []
   },

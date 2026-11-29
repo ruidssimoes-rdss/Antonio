@@ -35,7 +35,7 @@ function ErrorStateMedia({
       variant="icon"
       data-tone={tone}
       className={cn(
-        tone === "destructive" && "bg-destructive/10 text-destructive dark:bg-destructive/20",
+        tone === "destructive" && "bg-destructive/10 text-destructive-ink dark:bg-destructive/20",
         "group-data-[size=page]/error-state:size-10 group-data-[size=page]/error-state:[&_svg:not([class*='size-'])]:size-5",
         className
       )}

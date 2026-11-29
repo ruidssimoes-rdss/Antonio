@@ -54,14 +54,18 @@ const roles = [
   { role: "Primary", token: "primary", use: "Primary button, checked marks, on Switch." },
   { role: "On primary", token: "primary-foreground", use: "Text and icons on Primary." },
   { role: "Secondary", token: "secondary", use: "Secondary button, value boxes." },
-  { role: "Hover", token: "muted", use: "Row and Ghost hover." },
+  { role: "Hover", token: "muted", use: "Hover on the page: rows, Ghost and Outline." },
+  { role: "Sidebar hover", token: "sidebar-hover", use: "Hover inside sidebars." },
+  { role: "Menu hover", token: "popover-accent", use: "Hover inside menus and select lists." },
   { role: "Selected", token: "selected", use: "Selected and pressed fills." },
   { role: "Border", token: "border", use: "Dividers and table lines." },
-  { role: "Control edge", token: "control-edge", use: "Off Switch, Slider grip and ruler." },
+  { role: "Control edge", token: "control-edge", use: "Slider grip and ruler, link underlines." },
+  { role: "Mark edge", token: "mark-edge", use: "Checkbox and Radio edges, off Switch." },
   { role: "Field focus", token: "field-focus", use: "A field's edge while typing." },
   { role: "Track", token: "track", use: "The empty part of Progress and Slider." },
   { role: "Paper edge", token: "popover-border", use: "The edge of menus and select lists." },
   { role: "Destructive", token: "destructive", use: "Delete actions and errors." },
+  { role: "Destructive ink", token: "destructive-ink", use: "Red text on a red tint: destructive buttons, badges, bubbles." },
   { role: "Cobalt", token: "cobalt", use: "Look here, nothing is wrong: today in calendars, New and Updated tags." },
 ]
 
@@ -153,7 +157,7 @@ function TypeSpecimen() {
     { name: "Medium", spec: `${sm} 500`, className: "text-sm font-medium", use: "Buttons, titles, labels." },
     { name: "Small", spec: `${xs} 400`, className: "text-xs", use: "Captions, hints, mark labels." },
     { name: "Small medium", spec: `${xs} 500`, className: "text-xs font-medium", use: "Badges, key caps, labels inside fields." },
-    { name: "Display", spec: "32/36 400", className: "text-[32px] leading-9 tracking-[-0.02em]", use: "The landing headline only." },
+    { name: "Display", spec: "32/36 400", className: "text-display", use: "The landing headline only." },
   ]
 
   return (
@@ -269,7 +273,7 @@ function SpacingSpecimen() {
 
 const variants = [
   { variant: "default", name: "Primary", hover: "bg-primary/80" },
-  { variant: "secondary", name: "Secondary", hover: "bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]" },
+  { variant: "secondary", name: "Secondary", hover: "bg-tint-secondary" },
   { variant: "ghost", name: "Ghost", hover: "bg-muted dark:bg-muted/50" },
   { variant: "outline", name: "Outline", hover: "bg-muted dark:bg-input/50" },
   { variant: "destructive", name: "Destructive", hover: "bg-destructive/20 dark:bg-destructive/30" },

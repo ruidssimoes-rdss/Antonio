@@ -273,7 +273,7 @@ const transition = document.startViewTransition(() => {
 transition.ready.then(() => {
   root.animate(
     { clipPath: [\`circle(0px at \${x}px \${y}px)\`, \`circle(\${radius}px at \${x}px \${y}px)\`] },
-    { duration: 400 /* --duration-theme */, easing: "ease-in-out",
+    { duration: 400 /* --duration-theme */, easing: "cubic-bezier(.4, 0, .2, 1)" /* --ease-even */,
       pseudoElement: "::view-transition-new(root)" }
   )
 })
@@ -430,7 +430,7 @@ ${src.favourite}
     why: "With reduced motion on, nothing travels, springs or slides; changes still fade so they stay visible.",
     Art: ReducedMotionArt,
     Stage: ReducedMotionStage,
-    code: `/* use-reduced-motion.ts: on when the Mac asks for it, or inside a
+    code: `/* use-reduced-motion.ts: on when the system asks for it, or inside a
    scope marked data-reduced-motion (a Motion stage's switch). */
 import { prefersReducedMotion, useReducedMotion } from "@/components/ui/use-reduced-motion"
 
@@ -443,7 +443,7 @@ const reduce = prefersReducedMotion(button)
 if (reduce) setTheme(next)
 
 /* In CSS: the motion-reduce and motion-safe variants read both
-   the Mac's setting and the data-reduced-motion scope. */
+   the system setting and the data-reduced-motion scope. */
 <span className="transition-[translate] duration-move ease-drum motion-reduce:transition-none" />
 <span className="group-hover:motion-safe:scale-110" />
 

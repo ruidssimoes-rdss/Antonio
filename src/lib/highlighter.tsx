@@ -1,5 +1,6 @@
 import * as React from "react"
 import {
+  createCssVariablesTheme,
   createHighlighterCore,
   type GrammarState,
   type HighlighterCore,
@@ -35,14 +36,21 @@ const aliases: Record<string, keyof typeof languages> = {
   zsh: "bash",
 }
 
+// António's code colours: every token colour is a --code-token-* variable
+// in globals.css, built from the greys and status colours, so code follows
+// Day and Night with the rest of the page. No bold or italic: weights 400
+// and 500 only.
+const antonioCode = createCssVariablesTheme({
+  name: "antonio",
+  variablePrefix: "--code-",
+  fontStyle: false,
+})
+
 let highlighter: Promise<HighlighterCore> | undefined
 
 function getHighlighter() {
   highlighter ??= createHighlighterCore({
-    themes: [
-      import("shiki/themes/github-light.mjs"),
-      import("shiki/themes/github-dark.mjs"),
-    ],
+    themes: [antonioCode],
     langs: [],
     engine: createJavaScriptRegexEngine({ forgiving: true }),
   })
@@ -86,8 +94,7 @@ export async function loadHighlighter(language: string) {
       const tokenize = (text: string) =>
         shiki.codeToTokens(text, {
           lang,
-          themes: { light: "github-light", dark: "github-dark" },
-          defaultColor: false,
+          theme: "antonio",
           grammarState: state,
         }).tokens
 
@@ -101,11 +108,7 @@ export async function loadHighlighter(language: string) {
       return {
         lines: tokens.map((line) =>
           line.map((token, index) => (
-            <span
-              key={index}
-              style={token.htmlStyle as React.CSSProperties}
-              className="text-(--shiki-light) dark:text-(--shiki-dark)"
-            >
+            <span key={index} style={{ color: token.color }}>
               {token.content}
             </span>
           ))
@@ -114,11 +117,4 @@ export async function loadHighlighter(language: string) {
       }
     },
   }
-}
-
-// Returns one React node per line, or null for a language that is not listed.
-export async function highlightCode(code: string, language: string) {
-  const highlighter = await loadHighlighter(language)
-
-  return highlighter ? highlighter.highlight(code).lines : null
 }

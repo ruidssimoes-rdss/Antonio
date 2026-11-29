@@ -126,7 +126,7 @@ function Rows({ links, className }: { links: SidebarLink[]; className?: string }
   const hover = useFluidHover<HTMLDivElement>({ rows: "a" })
   return (
     <div ref={hover} className={cn("relative flex flex-col gap-0.5 [[data-overflowing]_&]:pr-4", className)}>
-      <span aria-hidden="true" data-fluid-mark="hover" className={cn(fluidMark, "bg-accent")} />
+      <span aria-hidden="true" data-fluid-mark="hover" className={cn(fluidMark, "bg-sidebar-hover")} />
       {links.map(({ href, name, icon, added, updated }) => {
         const active = pathname === href
         return (

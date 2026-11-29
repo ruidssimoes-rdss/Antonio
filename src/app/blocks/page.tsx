@@ -20,7 +20,7 @@ export default function Blocks() {
       <main data-page-content className="mx-auto w-full max-w-[calc(1280px+3rem)] px-6 pt-10 pb-24">
         <h1 className="text-sm font-medium">Blocks</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Ready-made screens made only from António pieces and tokens: no new colours, sizes, radii, shadows or motion.
+          Ready-made screens made only from António pieces and tokens, following four habits, so an improved piece flows into every block on its own.
         </p>
         <div className="mt-10">
           <BlocksGrid items={items} />

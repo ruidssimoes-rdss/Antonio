@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-// The one place pieces read reduced motion from. It is on when the Mac asks
+// The one place pieces read reduced motion from. It is on when the system asks
 // for it, or inside a scope that forces it: an element marked
 // data-reduced-motion (a Motion page stage with its Reduced motion switch on).
 // CSS reads the same two things through the motion-reduce and motion-safe
@@ -14,7 +14,7 @@ const reducedQuery = "(prefers-reduced-motion: reduce)"
 
 const ReducedMotionContext = React.createContext(false)
 
-// For code that runs on an event: the Mac's setting, or the element sits in a
+// For code that runs on an event: the system setting, or the element sits in a
 // forcing scope.
 function prefersReducedMotion(element?: Element | null) {
   if (typeof window === "undefined") return false
@@ -27,7 +27,7 @@ function subscribe(onChange: () => void) {
   return () => query.removeEventListener("change", onChange)
 }
 
-// For code that reads it while rendering: the Mac's setting or the scope.
+// For code that reads it while rendering: the system setting or the scope.
 function useReducedMotion() {
   const scoped = React.useContext(ReducedMotionContext)
   const system = React.useSyncExternalStore(
