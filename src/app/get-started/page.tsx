@@ -110,6 +110,10 @@ export default function GetStarted() {
               On every Library, Foundations and Motion page, Copy prompt in the code panel copies a ready prompt: the
               install command, the imports, when to use the piece, its code and the one rule, tokens and pieces only.
             </p>
+            <p className={prose}>
+              Blocks follow the same rules, plus four habits of their own, in{" "}
+              <Link href="/llms.txt">/llms.txt</Link>: pieces only, through their props.
+            </p>
           </Step>
         </div>
       </main>
