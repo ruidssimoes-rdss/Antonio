@@ -67,4 +67,4 @@ So Button primary, Badge default, Context Meter, Meter and Progress fills, the S
 
 ## Name and logo
 
-António has no App Shell piece yet, so there is no slot for an app's name and logo. They stay in the app's own code until that piece lands; the brand file holds colours only.
+The App Shell takes them as props: `brand={{ name, detail, logo }}`, the logo an icon drawn on a Primary square, so it takes the brand colour from this file. The brand file itself holds colours only.

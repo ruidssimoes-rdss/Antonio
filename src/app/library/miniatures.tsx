@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useRef, useState, type ComponentType, type FocusEvent, type ReactNode } from "react"
 import { cn } from "cn"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
-import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon, ArrowLeftIcon, BoldIcon, BookOpenIcon, BookmarkIcon, BoxIcon, CalendarIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon, CircleCheckIcon, CircleDashedIcon, CircleDotIcon, CircleUserIcon, CopyIcon, DownloadIcon, FileCodeIcon, FileIcon, FileTextIcon, FileWarningIcon, HomeIcon, InfoIcon, ItalicIcon, LayersIcon, LibraryIcon, MoreHorizontalIcon, PaletteIcon, PencilIcon, PlusIcon, RefreshCwIcon, SchoolIcon, SearchIcon, TagIcon, TrashIcon, Trash2Icon, TriangleAlertIcon, UnderlineIcon, UserIcon, WalletIcon, XIcon } from "@/components/icons"
+import { WavesIcon, PanelLeftIcon, AlignCenterIcon, AlignLeftIcon, AlignRightIcon, ArrowLeftIcon, BoldIcon, BookOpenIcon, BookmarkIcon, BoxIcon, CalendarIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon, CircleCheckIcon, CircleDashedIcon, CircleDotIcon, CircleUserIcon, CopyIcon, DownloadIcon, FileCodeIcon, FileIcon, FileTextIcon, FileWarningIcon, HomeIcon, InfoIcon, ItalicIcon, LayersIcon, LibraryIcon, MoreHorizontalIcon, PaletteIcon, PencilIcon, PlusIcon, RefreshCwIcon, SchoolIcon, SearchIcon, TagIcon, TrashIcon, Trash2Icon, TriangleAlertIcon, UnderlineIcon, UserIcon, WalletIcon, XIcon } from "@/components/icons"
 import { Tile, TileIcon } from "@/components/tile"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -3002,7 +3002,70 @@ function PromptBoxMini({ awake }: MiniatureProps) {
   )
 }
 
+// Batch 08: App Shell. Drawn with the Sidebar's and Nav item's own pieces:
+// brand, nav and account at the left, the bar and a page in the middle.
+// Awake: a booking is picked and the right panel fades in beside the page.
+function AppShellMini({ awake }: MiniatureProps) {
+  const rows = ["Marta Silva", "Leonor Santos", "Tomás Amaro"]
+  return (
+    <div className="flex h-72 w-136 overflow-hidden rounded-lg border bg-background text-left">
+      <div className="flex w-44 shrink-0 flex-col border-r bg-sidebar p-2 text-sidebar-foreground">
+        <div className="flex h-12 items-center gap-2.5 px-2">
+          <span className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground [&_svg]:size-4">
+            <WavesIcon />
+          </span>
+          <span className="text-sm font-medium">Maré</span>
+        </div>
+        <div className="mt-2 flex flex-col gap-0.5">
+          {navD.slice(0, 3).map((item) => (
+            <NavItem key={item.title} render={<div />} active={item.title === "Bookings"}>
+              <item.icon />
+              {item.title}
+            </NavItem>
+          ))}
+        </div>
+        <div className="mt-auto flex h-12 items-center gap-2.5 px-2 text-sm">
+          <Avatar className="size-8">
+            <AvatarFallback>AF</AvatarFallback>
+          </Avatar>
+          <span className="truncate font-medium">António Ferreira</span>
+        </div>
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex h-12 items-center gap-2 border-b px-3 text-sm font-medium">
+          <PanelLeftIcon className="size-4 text-muted-foreground" />
+          Bookings
+        </div>
+        <div className="flex flex-col gap-3 p-4">
+          <p className="text-xl font-medium tracking-tight">Bookings</p>
+          <div className="flex flex-col gap-0.5">
+            {rows.map((name, index) => (
+              <NavItem key={name} render={<div />} active={awake && index === 0}>
+                <CalendarIcon />
+                {name}
+              </NavItem>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div
+        className={cn(
+          "flex w-40 shrink-0 flex-col border-l transition-opacity duration-quick ease-drum",
+          awake ? "opacity-100" : "opacity-0"
+        )}
+      >
+        <div className="flex h-12 items-center border-b px-4 text-sm font-medium">Marta Silva</div>
+        <div className="flex flex-col gap-1 p-4 text-sm">
+          <span className="text-muted-foreground">School</span>
+          <span>Ericeira</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 const miniatures: Record<string, Miniature> = {
+  "app-shell": AppShellMini,
   ...miniaturesA,
   ...miniaturesB,
   ...miniaturesC,

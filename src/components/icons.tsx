@@ -2143,9 +2143,53 @@ function StopIcon(props: IconProps) {
   )
 }
 
+function WavesIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2 4.75 Q3 3.75 4 4.75 T6 4.75 T8 4.75 T10 4.75 T12 4.75 T14 4.75" />
+      <path d="M2 8 Q3 7 4 8 T6 8 T8 8 T10 8 T12 8 T14 8" />
+      <path d="M2 11.25 Q3 10.25 4 11.25 T6 11.25 T8 11.25 T10 11.25 T12 11.25 T14 11.25" />
+    </Icon>
+  )
+}
+
+function LogOutIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M6.25 2.25 L4.75 2.25 C3.922 2.25 3.25 2.922 3.25 3.75 L3.25 12.25 C3.25 13.078 3.922 13.75 4.75 13.75 L6.25 13.75" />
+      <line x1="6.75" y1="8" x2="13.5" y2="8" />
+      <path d="M10.5 5 L13.5 8 L10.5 11" />
+    </Icon>
+  )
+}
+
+function CreditCardIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="1.75" y="3.25" width="12.5" height="9.5" rx="2" />
+      <line x1="1.75" y1="6.5" x2="14.25" y2="6.5" />
+      <line x1="4" y1="10" x2="6.5" y2="10" />
+    </Icon>
+  )
+}
+
+function AppShellIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2.25" y="2.75" width="11.5" height="10.5" rx="2" />
+      <line x1="2.25" y1="6" x2="13.75" y2="6" />
+      <line x1="6" y1="6" x2="6" y2="13.25" />
+    </Icon>
+  )
+}
+
 export type { IconComponent, IconProps }
 
 export {
+  AppShellIcon,
+  CreditCardIcon,
+  LogOutIcon,
+  WavesIcon,
   AiSparkleFilledIcon,
   ArrowLeftToLineIcon,
   ArrowRightToLineIcon,
