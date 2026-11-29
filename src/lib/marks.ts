@@ -25,7 +25,7 @@ const batch11 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
 
 const marks: Mark[] = [
-  ...batch11("new", ["motion/overlay-entrances"]),
+  ...batch11("new", ["motion/overlay-entrances", "motion/animated-icons", "library/animated-icon"]),
   ...batch11("updated", [
     // Sections: the Library grid (4 per row) and the Blocks tiles.
     "library",

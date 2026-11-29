@@ -24,6 +24,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogDescripti
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Attachment, AttachmentContent, AttachmentDescription, AttachmentMedia, AttachmentTitle } from "@/components/ui/attachment"
 import { Autocomplete, AutocompleteHighlight, AutocompleteInput } from "@/components/ui/autocomplete"
+import { AnimatedCopyCheck, AnimatedIcon } from "@/components/ui/animated-icon"
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from "@/components/ui/avatar"
 import { Banner, BannerAction, BannerText } from "@/components/ui/banner"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
@@ -3088,7 +3089,23 @@ function AppShellMini({ awake }: MiniatureProps) {
   )
 }
 
+// Batch 11: Animated Icon. The four header tab icons, still, and a copy
+// button; awake, the copy turns into a tick that draws itself in.
+function AnimatedIconMini({ awake }: MiniatureProps) {
+  return (
+    <div className="flex items-center gap-4">
+      {(["library", "layers", "motion-path", "layout-bento"] as const).map((name) => (
+        <AnimatedIcon key={name} name={name} className="size-7" />
+      ))}
+      <span className="flex size-11 items-center justify-center rounded-lg bg-muted">
+        <AnimatedCopyCheck done={awake} className="size-7" />
+      </span>
+    </div>
+  )
+}
+
 const miniatures: Record<string, Miniature> = {
+  "animated-icon": AnimatedIconMini,
   "app-shell": AppShellMini,
   ...miniaturesA,
   ...miniaturesB,

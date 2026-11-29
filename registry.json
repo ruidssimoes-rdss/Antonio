@@ -556,6 +556,26 @@
       ]
     },
     {
+      "name": "animated-icon",
+      "type": "registry:ui",
+      "title": "Animated Icon",
+      "description": "An icon whose own parts move once, when its control is hovered or focused. A lab: not used on the site yet.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-fluid-hover",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/animated-icon.tsx",
+          "type": "registry:ui",
+          "target": "@ui/animated-icon.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:ui",
       "title": "App Shell",
@@ -2849,6 +2869,7 @@
         "@antonio/action-bar",
         "@antonio/alert",
         "@antonio/alert-dialog",
+        "@antonio/animated-icon",
         "@antonio/app-shell",
         "@antonio/aspect-ratio",
         "@antonio/attachment",

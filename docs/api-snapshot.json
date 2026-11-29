@@ -126,6 +126,15 @@
     "AlertDescription": [],
     "AlertTitle": []
   },
+  "animated-icon.tsx": {
+    "AnimatedCopyCheck": [
+      "done"
+    ],
+    "AnimatedIcon": [
+      "name"
+    ],
+    "AnimatedIconName": null
+  },
   "app-shell.tsx": {
     "AppShell": [
       "account",
