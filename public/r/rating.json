@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating",
+  "title": "Rating",
+  "description": "Five marks to give a score, or to show one read only, halves included.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/antonio-icons"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/rating.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Radio as RadioPrimitive } from \"@base-ui/react/radio\"\nimport { RadioGroup as RadioGroupPrimitive } from \"@base-ui/react/radio-group\"\nimport { cn } from \"cn\"\n\nimport { StarIcon } from \"@/components/icons\"\n\n// Five marks on a Base UI radio group: arrow keys move the rating, hovering\n// previews it. Read only shows any value, halves included, as an image with a\n// text label. Marks are stars: filled in the text colour when on, an outline\n// in the control edge when off.\n\nconst marks = [1, 2, 3, 4, 5]\n\nfunction Star({ fill, preview }: { fill: number; preview?: boolean }) {\n  return (\n    <span aria-hidden=\"true\" className=\"relative block size-4\">\n      <StarIcon className=\"absolute inset-0 size-4 text-control-edge\" />\n      <span style={{ width: `${fill * 100}%` }} className=\"absolute inset-y-0 left-0 overflow-hidden\">\n        <StarIcon\n          fill=\"currentColor\"\n          className={cn(\n            \"size-4 max-w-none transition-colors duration-quick motion-reduce:transition-none\",\n            preview ? \"text-muted-foreground\" : \"text-foreground\"\n          )}\n        />\n      </span>\n    </span>\n  )\n}\n\nfunction Rating({\n  value,\n  defaultValue,\n  onValueChange,\n  disabled,\n  className,\n  \"aria-label\": ariaLabel = \"Rating\",\n}: {\n  value?: number\n  defaultValue?: number\n  onValueChange?: (value: number) => void\n  disabled?: boolean\n  className?: string\n  \"aria-label\"?: string\n}) {\n  const [inner, setInner] = React.useState(defaultValue ?? 0)\n  const current = value === undefined ? inner : value\n  const [hover, setHover] = React.useState<number | null>(null)\n  const shown = hover ?? current\n\n  return (\n    <RadioGroupPrimitive\n      data-slot=\"rating\"\n      aria-label={ariaLabel}\n      disabled={disabled}\n      value={current ? String(current) : \"\"}\n      onValueChange={(next) => {\n        const n = Number(next)\n        if (value === undefined) setInner(n)\n        onValueChange?.(n)\n      }}\n      onPointerLeave={() => setHover(null)}\n      className={cn(\"flex w-fit items-center data-disabled:opacity-50\", className)}\n    >\n      {marks.map((mark) => (\n        <RadioPrimitive.Root\n          key={mark}\n          value={String(mark)}\n          aria-label={`${mark} of 5`}\n          onPointerEnter={() => setHover(mark)}\n          className=\"flex size-7 items-center justify-center rounded-md outline-none\"\n        >\n          <Star fill={mark <= shown ? 1 : 0} preview={hover !== null && mark <= hover && mark > current} />\n        </RadioPrimitive.Root>\n      ))}\n    </RadioGroupPrimitive>\n  )\n}\n\n// Read only, any value from 0 to 5; halves fill half a dot.\nfunction RatingDisplay({ value, className }: { value: number; className?: string }) {\n  const rounded = Math.round(value * 2) / 2\n  return (\n    <span\n      role=\"img\"\n      data-slot=\"rating-display\"\n      aria-label={`${rounded} out of 5`}\n      className={cn(\"flex w-fit items-center gap-2\", className)}\n    >\n      {marks.map((mark) => (\n        <Star key={mark} fill={Math.max(0, Math.min(1, rounded - (mark - 1)))} />\n      ))}\n    </span>\n  )\n}\n\nexport { Rating, RatingDisplay }\n",
+      "type": "registry:ui",
+      "target": "@ui/rating.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

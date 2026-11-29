@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form",
+  "title": "Form",
+  "description": "A form in fieldsets with legends, help text, errors shown on submit, and its actions.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/form.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Fieldset as FieldsetPrimitive } from \"@base-ui/react/fieldset\"\nimport { Form as FormPrimitive } from \"@base-ui/react/form\"\nimport { cn } from \"cn\"\n\n// Base UI Form and Fieldset, laid out for António's Field pieces. The caller\n// reads the values in onSubmit (FormData), checks them and shows FieldError\n// under each field. Base UI's onFormSubmit and errors only see Base UI Field\n// controls, which António's Field does not use. A disabled Fieldset turns off\n// every control inside it. FormActions holds the buttons at the end.\n\nfunction Form({ className, ...props }: FormPrimitive.Props) {\n  return (\n    <FormPrimitive data-slot=\"form\" noValidate className={cn(\"flex w-full flex-col gap-8\", className)} {...props} />\n  )\n}\n\nfunction Fieldset({ className, ...props }: FieldsetPrimitive.Root.Props) {\n  return (\n    <FieldsetPrimitive.Root\n      data-slot=\"fieldset\"\n      className={cn(\"flex min-w-0 flex-col gap-5 data-disabled:opacity-50\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction FieldsetLegend({ className, ...props }: FieldsetPrimitive.Legend.Props) {\n  return (\n    <FieldsetPrimitive.Legend\n      data-slot=\"fieldset-legend\"\n      className={cn(\"text-base font-medium\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction FormActions({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"form-actions\" className={cn(\"flex items-center justify-end gap-2\", className)} {...props} />\n}\n\nexport { Form, Fieldset, FieldsetLegend, FormActions }\n",
+      "type": "registry:ui",
+      "target": "@ui/form.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

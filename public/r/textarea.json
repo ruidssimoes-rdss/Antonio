@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "A text field for several lines of text, at a fixed height or growing with its content.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/scroll-progress"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/textarea.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { ScrollTicks } from \"@/components/ui/scroll-progress\"\n\nconst textareaClass =\n  \"flex min-h-16 w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40\"\n\n// Two modes, both 64px at least:\n// fixed: holds its height and has a resize handle at the corner.\n// grow: grows with its text up to 160px, then scrolls with António's ticks\n//   (Scroll Progress); no handle. className goes on the box around it. The\n//   right padding is always there, so the text never rewraps when the ticks\n//   come in.\n// With no mode it is the stock shadcn textarea, which grows with no limit\n// (Input Group's textarea uses it).\nfunction Textarea({\n  className,\n  mode,\n  ...props\n}: React.ComponentProps<\"textarea\"> & { mode?: \"fixed\" | \"grow\" }) {\n  const [area, setArea] = React.useState<HTMLTextAreaElement | null>(null)\n\n  if (mode === \"grow\") {\n    return (\n      <div data-slot=\"textarea-box\" className={cn(\"relative w-full\", className)}>\n        <textarea\n          ref={setArea}\n          data-slot=\"textarea\"\n          data-mode=\"grow\"\n          className={cn(\n            textareaClass,\n            \"field-sizing-content max-h-40 resize-none overflow-y-auto pr-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden\"\n          )}\n          {...props}\n        />\n        <ScrollTicks target={area} className=\"absolute top-1/2 right-1.5 -translate-y-1/2\" />\n      </div>\n    )\n  }\n\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      data-mode={mode}\n      className={cn(\n        textareaClass,\n        mode === \"fixed\" ? \"h-16 field-sizing-fixed resize-y\" : \"field-sizing-content\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Textarea }\n",
+      "type": "registry:ui",
+      "target": "@ui/textarea.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

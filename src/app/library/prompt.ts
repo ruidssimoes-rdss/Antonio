@@ -1,7 +1,9 @@
+import { addCommand } from "@/app/get-started/install"
+
 // The text "Copy prompt" puts on the clipboard: a ready prompt for an agent
-// building with António, made from a page's own fields. The code's import
-// lines come first on their own, then the use lines, then the sample
-// without its imports, then the one rule.
+// building with António, made from a page's own fields. The install command
+// comes first, then the code's import lines on their own, then the use
+// lines, then the sample without its imports, then the one rule.
 const rule = "Use António tokens and pieces only; no new colours, sizes or radii."
 
 function splitImports(code: string) {
@@ -27,7 +29,7 @@ function splitImports(code: string) {
 
 function buildPrompt({ name, use, code }: { name: string; use: string[]; code: string }) {
   const { imports, sample } = splitImports(code)
-  const parts = [`Build with the António ${name}.`]
+  const parts = [`Install: ${addCommand(code)}`, `Build with the António ${name}.`]
   if (imports) parts.push(`Import:\n${imports}`)
   if (use.length > 0) parts.push(`Use:\n${use.map((line) => `- ${line}`).join("\n")}`)
   if (sample) parts.push(`Example:\n${sample}`)
@@ -35,4 +37,4 @@ function buildPrompt({ name, use, code }: { name: string; use: string[]; code: s
   return parts.join("\n\n")
 }
 
-export { buildPrompt }
+export { buildPrompt, splitImports }
