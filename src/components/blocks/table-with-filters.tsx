@@ -103,8 +103,7 @@ const helper = createDataTableColumns<Booking>()
 const columns = helper.columns([
   helper.accessor("student", {
     header: "Student",
-    meta: { kind: "person" },
-    cell: ({ getValue }) => <span className="font-medium">{getValue()}</span>,
+    meta: { kind: "person", emphasis: "strong" },
   }),
   helper.accessor("status", {
     header: "Status",
@@ -113,8 +112,7 @@ const columns = helper.columns([
   }),
   helper.accessor("instructor", {
     header: "Instructor",
-    meta: { kind: "person" },
-    cell: ({ getValue }) => <span className="text-muted-foreground">{getValue()}</span>,
+    meta: { kind: "person", emphasis: "muted" },
   }),
   helper.accessor("level", {
     header: "Level",

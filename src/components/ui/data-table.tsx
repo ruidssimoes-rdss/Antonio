@@ -99,8 +99,9 @@ const dataTableFeatures = tableFeatures({
   paginatedRowModel: createPaginatedRowModel(),
   // label names a column when its header is not text; align "end" for
   // numbers; kind picks the header icon; fixed columns (selection, actions)
-  // do not resize, move or open a menu.
-  columnMeta: metaHelper<{ label?: string; align?: "start" | "end"; kind?: DataTableKind; fixed?: boolean }>(),
+  // do not resize, move or open a menu; emphasis is the Table cell's
+  // (strong for the cell that names the row, muted for a quieter one).
+  columnMeta: metaHelper<{ label?: string; align?: "start" | "end"; kind?: DataTableKind; fixed?: boolean; emphasis?: "strong" | "muted" }>(),
 })
 
 type DataTableFeatures = typeof dataTableFeatures
@@ -726,6 +727,7 @@ function DataTable<TData extends object>({
                     {row.getVisibleCells().map((cell) => (
                       <TableCell
                         key={cell.id}
+                        emphasis={cell.column.columnDef.meta?.emphasis}
                         className={cn("px-3 first:pl-4", fixed && "overflow-hidden text-ellipsis")}
                       >
                         <table.FlexRender cell={cell} />

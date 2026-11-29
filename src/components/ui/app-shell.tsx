@@ -6,6 +6,7 @@ import { cn } from "cn"
 import { ChevronsUpDownIcon, XIcon, type IconComponent } from "@/components/icons"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { BrandMark } from "@/components/ui/brand-mark"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { NavItem, NavItemTrailing } from "@/components/ui/nav-item"
@@ -85,13 +86,11 @@ function readPanelWidth(id: string) {
   }
 }
 
-// The brand row: the logo on a 28px Primary square, then the name.
+// The brand row: the logo on a Brand Mark, then the name.
 function AppShellBrandRow({ brand }: { brand: AppShellBrand }) {
   return (
     <div className="flex h-12 items-center gap-2.5 px-2 group-data-[collapsible=icon]:px-0">
-      <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground [&_svg]:size-4">
-        {brand.logo}
-      </span>
+      <BrandMark>{brand.logo}</BrandMark>
       <span className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
         <span className="truncate text-sm font-medium">{brand.name}</span>
         {brand.detail && <span className="truncate text-xs text-muted-foreground">{brand.detail}</span>}

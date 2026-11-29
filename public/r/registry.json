@@ -503,6 +503,7 @@
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/avatar",
+        "@antonio/brand-mark",
         "@antonio/button",
         "@antonio/dropdown-menu",
         "@antonio/nav-item",
@@ -634,6 +635,22 @@
           "path": "src/components/ui/banner.tsx",
           "type": "registry:ui",
           "target": "@ui/banner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "brand-mark",
+      "type": "registry:ui",
+      "title": "Brand Mark",
+      "description": "An app's logo on a Primary square, so the brand layer colours it. 32, or 40 for a screen that stands alone.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/brand-mark.tsx",
+          "type": "registry:ui",
+          "target": "@ui/brand-mark.tsx"
         }
       ]
     },
@@ -2339,6 +2356,22 @@
       ]
     },
     {
+      "name": "text",
+      "type": "registry:ui",
+      "title": "Text",
+      "description": "A quiet line in the body size, muted, for the lines around a form or a list. A Link inside keeps its colour.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/text.tsx",
+          "type": "registry:ui",
+          "target": "@ui/text.tsx"
+        }
+      ]
+    },
+    {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
@@ -2612,13 +2645,16 @@
       "description": "Sign in, sign up and reset password, with the brand on top and an error on a wrong password.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/brand-mark",
         "@antonio/button",
         "@antonio/field",
         "@antonio/input-group",
         "@antonio/label",
         "@antonio/link",
+        "@antonio/page-header",
         "@antonio/password-input",
-        "@antonio/separator"
+        "@antonio/separator",
+        "@antonio/text"
       ],
       "files": [
         {
@@ -2759,6 +2795,7 @@
         "@antonio/avatar",
         "@antonio/badge",
         "@antonio/banner",
+        "@antonio/brand-mark",
         "@antonio/breadcrumb",
         "@antonio/bubble",
         "@antonio/button",
@@ -2843,6 +2880,7 @@
         "@antonio/table",
         "@antonio/tabs",
         "@antonio/tags-input",
+        "@antonio/text",
         "@antonio/textarea",
         "@antonio/time-picker",
         "@antonio/timeline",
