@@ -33,7 +33,6 @@ const batch14 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
 
 const marks: Mark[] = [
-  ...batch11("new", ["motion/overlay-entrances"]),
   ...batch11("updated", [
     // Sections: the Library grid (4 per row) and the Blocks tiles.
     "library",
@@ -124,6 +123,8 @@ const marks: Mark[] = [
     // Part 4: copy to capture.
     "library/copy-button",
     "library/code-block",
+    // Part 6: the overlay lab is now the rule page.
+    "motion/overlay-entrances",
   ]),
 ]
 
