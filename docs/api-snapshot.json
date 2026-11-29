@@ -1,0 +1,3663 @@
+{
+  "accordion.tsx": {
+    "Accordion": [
+      "className",
+      "defaultValue",
+      "disabled",
+      "hiddenUntilFound",
+      "keepMounted",
+      "loopFocus",
+      "multiple",
+      "onValueChange",
+      "orientation",
+      "render",
+      "style",
+      "value"
+    ],
+    "AccordionContent": [
+      "className",
+      "hiddenUntilFound",
+      "keepMounted",
+      "render",
+      "style"
+    ],
+    "AccordionItem": [
+      "className",
+      "disabled",
+      "onOpenChange",
+      "render",
+      "style",
+      "value"
+    ],
+    "AccordionTrigger": [
+      "className",
+      "nativeButton",
+      "render",
+      "style"
+    ]
+  },
+  "action-bar.tsx": {
+    "ActionBar": [
+      "children",
+      "count",
+      "noun",
+      "onClear"
+    ]
+  },
+  "alert-dialog.tsx": {
+    "AlertDialog": [
+      "actionsRef",
+      "children",
+      "defaultOpen",
+      "defaultTriggerId",
+      "handle",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "open",
+      "triggerId"
+    ],
+    "AlertDialogAction": [
+      "className",
+      "focusableWhenDisabled",
+      "nativeButton",
+      "render",
+      "size",
+      "style",
+      "variant"
+    ],
+    "AlertDialogCancel": [
+      "className",
+      "nativeButton",
+      "render",
+      "size",
+      "style",
+      "variant"
+    ],
+    "AlertDialogContent": [
+      "className",
+      "finalFocus",
+      "initialFocus",
+      "render",
+      "size",
+      "style"
+    ],
+    "AlertDialogDescription": [
+      "className",
+      "render",
+      "style"
+    ],
+    "AlertDialogFooter": [],
+    "AlertDialogHeader": [],
+    "AlertDialogMedia": [],
+    "AlertDialogOverlay": [
+      "className",
+      "forceRender",
+      "render",
+      "style"
+    ],
+    "AlertDialogPortal": [
+      "className",
+      "container",
+      "keepMounted",
+      "render",
+      "style"
+    ],
+    "AlertDialogTitle": [
+      "className",
+      "render",
+      "style"
+    ],
+    "AlertDialogTrigger": [
+      "className",
+      "handle",
+      "id",
+      "nativeButton",
+      "payload",
+      "render",
+      "style"
+    ]
+  },
+  "alert.tsx": {
+    "Alert": [
+      "variant"
+    ],
+    "AlertAction": [],
+    "AlertDescription": [],
+    "AlertTitle": []
+  },
+  "app-shell.tsx": {
+    "AppShell": [
+      "account",
+      "brand",
+      "children",
+      "className",
+      "defaultSidebarOpen",
+      "header",
+      "id",
+      "nav",
+      "navLabel",
+      "panel",
+      "takeover",
+      "title"
+    ],
+    "AppShellAccount": null,
+    "AppShellBrand": null,
+    "AppShellNavItem": null,
+    "AppShellPanel": null,
+    "AppShellTakeover": null
+  },
+  "aspect-ratio.tsx": {
+    "AspectRatio": [
+      "ratio"
+    ]
+  },
+  "attachment.tsx": {
+    "Attachment": [
+      "orientation",
+      "size",
+      "state"
+    ],
+    "AttachmentAction": [
+      "className",
+      "focusableWhenDisabled",
+      "nativeButton",
+      "render",
+      "size",
+      "style",
+      "variant"
+    ],
+    "AttachmentActions": [],
+    "AttachmentContent": [],
+    "AttachmentDescription": [],
+    "AttachmentGroup": [],
+    "AttachmentMedia": [
+      "variant"
+    ],
+    "AttachmentTitle": [],
+    "AttachmentTrigger": [
+      "render"
+    ]
+  },
+  "autocomplete.tsx": {
+    "Autocomplete": [
+      "actionsRef",
+      "autoHighlight",
+      "children",
+      "defaultOpen",
+      "defaultValue",
+      "disabled",
+      "filter",
+      "filteredItems",
+      "form",
+      "grid",
+      "highlightItemOnHover",
+      "id",
+      "inline",
+      "inputRef",
+      "itemToStringValue",
+      "items",
+      "keepHighlight",
+      "limit",
+      "locale",
+      "loopFocus",
+      "modal",
+      "mode",
+      "name",
+      "onItemHighlighted",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "onValueChange",
+      "open",
+      "openOnInputClick",
+      "readOnly",
+      "required",
+      "submitOnItemClick",
+      "value",
+      "virtualized"
+    ],
+    "AutocompleteContent": [
+      "align",
+      "className",
+      "finalFocus",
+      "initialFocus",
+      "render",
+      "sideOffset",
+      "style"
+    ],
+    "AutocompleteEmpty": [
+      "className",
+      "render",
+      "style"
+    ],
+    "AutocompleteHighlight": [
+      "query",
+      "text"
+    ],
+    "AutocompleteInput": [
+      "children",
+      "className",
+      "disabled",
+      "render",
+      "style"
+    ],
+    "AutocompleteItem": [
+      "children",
+      "className",
+      "disabled",
+      "index",
+      "nativeButton",
+      "onClick",
+      "render",
+      "style",
+      "value"
+    ],
+    "AutocompleteList": [
+      "children",
+      "className",
+      "render",
+      "style"
+    ]
+  },
+  "avatar.tsx": {
+    "Avatar": [
+      "className",
+      "render",
+      "size",
+      "style"
+    ],
+    "AvatarBadge": [],
+    "AvatarFallback": [
+      "className",
+      "delay",
+      "render",
+      "style"
+    ],
+    "AvatarGroup": [],
+    "AvatarGroupCount": [],
+    "AvatarImage": [
+      "className",
+      "keepMounted",
+      "onLoadingStatusChange",
+      "render",
+      "style"
+    ]
+  },
+  "badge.tsx": {
+    "Badge": [
+      "render",
+      "variant"
+    ],
+    "badgeVariants": null
+  },
+  "banner.tsx": {
+    "Banner": [
+      "onDismiss",
+      "tone"
+    ],
+    "BannerAction": [
+      "className",
+      "focusableWhenDisabled",
+      "nativeButton",
+      "render",
+      "size",
+      "style",
+      "variant"
+    ],
+    "BannerText": []
+  },
+  "brand-mark.tsx": {
+    "BrandMark": [
+      "size"
+    ]
+  },
+  "breadcrumb.tsx": {
+    "Breadcrumb": [],
+    "BreadcrumbEllipsis": [],
+    "BreadcrumbItem": [],
+    "BreadcrumbLink": [
+      "render"
+    ],
+    "BreadcrumbList": [],
+    "BreadcrumbPage": [],
+    "BreadcrumbSeparator": []
+  },
+  "bubble.tsx": {
+    "Bubble": [
+      "align",
+      "variant"
+    ],
+    "BubbleContent": [
+      "render"
+    ],
+    "BubbleGroup": [],
+    "BubbleReactions": [
+      "align",
+      "side"
+    ]
+  },
+  "button-group.tsx": {
+    "ButtonGroup": [
+      "orientation"
+    ],
+    "ButtonGroupSeparator": [
+      "align",
+      "className",
+      "label",
+      "orientation",
+      "render",
+      "style"
+    ],
+    "ButtonGroupText": [
+      "render"
+    ],
+    "buttonGroupVariants": null
+  },
+  "button.tsx": {
+    "Button": [
+      "className",
+      "focusableWhenDisabled",
+      "nativeButton",
+      "render",
+      "size",
+      "style",
+      "variant"
+    ],
+    "buttonVariants": null
+  },
+  "calendar.tsx": {
+    "Calendar": [
+      "ISOWeek",
+      "animate",
+      "aria-label",
+      "aria-labelledby",
+      "autoFocus",
+      "broadcastCalendar",
+      "buttonVariant",
+      "captionLayout",
+      "className",
+      "classNames",
+      "components",
+      "dateLib",
+      "defaultMonth",
+      "dir",
+      "disableNavigation",
+      "disabled",
+      "endMonth",
+      "excludeDisabled",
+      "firstWeekContainsDate",
+      "fixedWeeks",
+      "footer",
+      "formatters",
+      "hidden",
+      "hideNavigation",
+      "hideWeekdays",
+      "id",
+      "labels",
+      "lang",
+      "locale",
+      "max",
+      "min",
+      "mode",
+      "modifiers",
+      "modifiersClassNames",
+      "modifiersStyles",
+      "month",
+      "navLayout",
+      "nonce",
+      "noonSafe",
+      "numberOfMonths",
+      "numerals",
+      "onDayBlur",
+      "onDayClick",
+      "onDayFocus",
+      "onDayKeyDown",
+      "onDayMouseEnter",
+      "onDayMouseLeave",
+      "onMonthChange",
+      "onNextClick",
+      "onPrevClick",
+      "onSelect",
+      "pagedNavigation",
+      "required",
+      "resetOnSelect",
+      "reverseMonths",
+      "reverseYears",
+      "role",
+      "selected",
+      "showOutsideDays",
+      "showWeekNumber",
+      "startMonth",
+      "style",
+      "styles",
+      "timeZone",
+      "title",
+      "today",
+      "useAdditionalDayOfYearTokens",
+      "useAdditionalWeekYearTokens",
+      "weekStartsOn"
+    ],
+    "CalendarDayButton": [
+      "day",
+      "locale",
+      "modifiers"
+    ]
+  },
+  "card.tsx": {
+    "Card": [
+      "size"
+    ],
+    "CardAction": [],
+    "CardContent": [],
+    "CardDescription": [],
+    "CardFooter": [],
+    "CardHeader": [],
+    "CardTitle": []
+  },
+  "carousel.tsx": {
+    "Carousel": [
+      "opts",
+      "orientation",
+      "plugins",
+      "setApi"
+    ],
+    "CarouselApi": null,
+    "CarouselContent": [],
+    "CarouselItem": [],
+    "CarouselNext": [
+      "className",
+      "focusableWhenDisabled",
+      "nativeButton",
+      "render",
+      "size",
+      "style",
+      "variant"
+    ],
+    "CarouselPrevious": [
+      "className",
+      "focusableWhenDisabled",
+      "nativeButton",
+      "render",
+      "size",
+      "style",
+      "variant"
+    ],
+    "useCarousel": null
+  },
+  "chart.tsx": {
+    "ChartConfig": null,
+    "ChartContainer": [
+      "children",
+      "config",
+      "initialDimension"
+    ],
+    "ChartLegend": [
+      "align",
+      "children",
+      "content",
+      "dangerouslySetInnerHTML",
+      "formatter",
+      "height",
+      "iconSize",
+      "iconType",
+      "inactiveColor",
+      "itemSorter",
+      "labelStyle",
+      "layout",
+      "onAbort",
+      "onAbortCapture",
+      "onAnimationEnd",
+      "onAnimationEndCapture",
+      "onAnimationIteration",
+      "onAnimationIterationCapture",
+      "onAnimationStart",
+      "onAnimationStartCapture",
+      "onAuxClick",
+      "onAuxClickCapture",
+      "onBBoxUpdate",
+      "onBeforeInput",
+      "onBeforeInputCapture",
+      "onBlur",
+      "onBlurCapture",
+      "onCanPlay",
+      "onCanPlayCapture",
+      "onCanPlayThrough",
+      "onCanPlayThroughCapture",
+      "onChange",
+      "onChangeCapture",
+      "onClick",
+      "onClickCapture",
+      "onCompositionEnd",
+      "onCompositionEndCapture",
+      "onCompositionStart",
+      "onCompositionStartCapture",
+      "onCompositionUpdate",
+      "onCompositionUpdateCapture",
+      "onContextMenu",
+      "onContextMenuCapture",
+      "onCopy",
+      "onCopyCapture",
+      "onCut",
+      "onCutCapture",
+      "onDoubleClick",
+      "onDoubleClickCapture",
+      "onDrag",
+      "onDragCapture",
+      "onDragEnd",
+      "onDragEndCapture",
+      "onDragEnter",
+      "onDragEnterCapture",
+      "onDragExit",
+      "onDragExitCapture",
+      "onDragLeave",
+      "onDragLeaveCapture",
+      "onDragOver",
+      "onDragOverCapture",
+      "onDragStart",
+      "onDragStartCapture",
+      "onDrop",
+      "onDropCapture",
+      "onDurationChange",
+      "onDurationChangeCapture",
+      "onEmptied",
+      "onEmptiedCapture",
+      "onEncrypted",
+      "onEncryptedCapture",
+      "onEnded",
+      "onEndedCapture",
+      "onError",
+      "onErrorCapture",
+      "onFocus",
+      "onFocusCapture",
+      "onGotPointerCapture",
+      "onGotPointerCaptureCapture",
+      "onInput",
+      "onInputCapture",
+      "onInvalid",
+      "onInvalidCapture",
+      "onKeyDown",
+      "onKeyDownCapture",
+      "onKeyPress",
+      "onKeyPressCapture",
+      "onKeyUp",
+      "onKeyUpCapture",
+      "onLoad",
+      "onLoadCapture",
+      "onLoadStart",
+      "onLoadStartCapture",
+      "onLoadedData",
+      "onLoadedDataCapture",
+      "onLoadedMetadata",
+      "onLoadedMetadataCapture",
+      "onLostPointerCapture",
+      "onLostPointerCaptureCapture",
+      "onMouseDown",
+      "onMouseDownCapture",
+      "onMouseEnter",
+      "onMouseLeave",
+      "onMouseMove",
+      "onMouseMoveCapture",
+      "onMouseOut",
+      "onMouseOutCapture",
+      "onMouseOver",
+      "onMouseOverCapture",
+      "onMouseUp",
+      "onMouseUpCapture",
+      "onPaste",
+      "onPasteCapture",
+      "onPause",
+      "onPauseCapture",
+      "onPlay",
+      "onPlayCapture",
+      "onPlaying",
+      "onPlayingCapture",
+      "onPointerCancel",
+      "onPointerCancelCapture",
+      "onPointerDown",
+      "onPointerDownCapture",
+      "onPointerEnter",
+      "onPointerEnterCapture",
+      "onPointerLeave",
+      "onPointerLeaveCapture",
+      "onPointerMove",
+      "onPointerMoveCapture",
+      "onPointerOut",
+      "onPointerOutCapture",
+      "onPointerOver",
+      "onPointerOverCapture",
+      "onPointerUp",
+      "onPointerUpCapture",
+      "onProgress",
+      "onProgressCapture",
+      "onRateChange",
+      "onRateChangeCapture",
+      "onReset",
+      "onResetCapture",
+      "onScroll",
+      "onScrollCapture",
+      "onSeeked",
+      "onSeekedCapture",
+      "onSeeking",
+      "onSeekingCapture",
+      "onSelect",
+      "onSelectCapture",
+      "onStalled",
+      "onStalledCapture",
+      "onSubmit",
+      "onSubmitCapture",
+      "onSuspend",
+      "onSuspendCapture",
+      "onTimeUpdate",
+      "onTimeUpdateCapture",
+      "onTouchCancel",
+      "onTouchCancelCapture",
+      "onTouchEnd",
+      "onTouchEndCapture",
+      "onTouchMove",
+      "onTouchMoveCapture",
+      "onTouchStart",
+      "onTouchStartCapture",
+      "onTransitionEnd",
+      "onTransitionEndCapture",
+      "onVolumeChange",
+      "onVolumeChangeCapture",
+      "onWaiting",
+      "onWaitingCapture",
+      "onWheel",
+      "onWheelCapture",
+      "payloadUniqBy",
+      "portal",
+      "verticalAlign",
+      "width",
+      "wrapperStyle"
+    ],
+    "ChartLegendContent": [
+      "align",
+      "children",
+      "dangerouslySetInnerHTML",
+      "formatter",
+      "hideIcon",
+      "iconSize",
+      "iconType",
+      "inactiveColor",
+      "labelStyle",
+      "layout",
+      "nameKey",
+      "onAbort",
+      "onAbortCapture",
+      "onAnimationEnd",
+      "onAnimationEndCapture",
+      "onAnimationIteration",
+      "onAnimationIterationCapture",
+      "onAnimationStart",
+      "onAnimationStartCapture",
+      "onAuxClick",
+      "onAuxClickCapture",
+      "onBeforeInput",
+      "onBeforeInputCapture",
+      "onBlur",
+      "onBlurCapture",
+      "onCanPlay",
+      "onCanPlayCapture",
+      "onCanPlayThrough",
+      "onCanPlayThroughCapture",
+      "onChange",
+      "onChangeCapture",
+      "onClick",
+      "onClickCapture",
+      "onCompositionEnd",
+      "onCompositionEndCapture",
+      "onCompositionStart",
+      "onCompositionStartCapture",
+      "onCompositionUpdate",
+      "onCompositionUpdateCapture",
+      "onContextMenu",
+      "onContextMenuCapture",
+      "onCopy",
+      "onCopyCapture",
+      "onCut",
+      "onCutCapture",
+      "onDoubleClick",
+      "onDoubleClickCapture",
+      "onDrag",
+      "onDragCapture",
+      "onDragEnd",
+      "onDragEndCapture",
+      "onDragEnter",
+      "onDragEnterCapture",
+      "onDragExit",
+      "onDragExitCapture",
+      "onDragLeave",
+      "onDragLeaveCapture",
+      "onDragOver",
+      "onDragOverCapture",
+      "onDragStart",
+      "onDragStartCapture",
+      "onDrop",
+      "onDropCapture",
+      "onDurationChange",
+      "onDurationChangeCapture",
+      "onEmptied",
+      "onEmptiedCapture",
+      "onEncrypted",
+      "onEncryptedCapture",
+      "onEnded",
+      "onEndedCapture",
+      "onError",
+      "onErrorCapture",
+      "onFocus",
+      "onFocusCapture",
+      "onGotPointerCapture",
+      "onGotPointerCaptureCapture",
+      "onInput",
+      "onInputCapture",
+      "onInvalid",
+      "onInvalidCapture",
+      "onKeyDown",
+      "onKeyDownCapture",
+      "onKeyPress",
+      "onKeyPressCapture",
+      "onKeyUp",
+      "onKeyUpCapture",
+      "onLoad",
+      "onLoadCapture",
+      "onLoadStart",
+      "onLoadStartCapture",
+      "onLoadedData",
+      "onLoadedDataCapture",
+      "onLoadedMetadata",
+      "onLoadedMetadataCapture",
+      "onLostPointerCapture",
+      "onLostPointerCaptureCapture",
+      "onMouseDown",
+      "onMouseDownCapture",
+      "onMouseEnter",
+      "onMouseLeave",
+      "onMouseMove",
+      "onMouseMoveCapture",
+      "onMouseOut",
+      "onMouseOutCapture",
+      "onMouseOver",
+      "onMouseOverCapture",
+      "onMouseUp",
+      "onMouseUpCapture",
+      "onPaste",
+      "onPasteCapture",
+      "onPause",
+      "onPauseCapture",
+      "onPlay",
+      "onPlayCapture",
+      "onPlaying",
+      "onPlayingCapture",
+      "onPointerCancel",
+      "onPointerCancelCapture",
+      "onPointerDown",
+      "onPointerDownCapture",
+      "onPointerEnter",
+      "onPointerEnterCapture",
+      "onPointerLeave",
+      "onPointerLeaveCapture",
+      "onPointerMove",
+      "onPointerMoveCapture",
+      "onPointerOut",
+      "onPointerOutCapture",
+      "onPointerOver",
+      "onPointerOverCapture",
+      "onPointerUp",
+      "onPointerUpCapture",
+      "onProgress",
+      "onProgressCapture",
+      "onRateChange",
+      "onRateChangeCapture",
+      "onReset",
+      "onResetCapture",
+      "onScroll",
+      "onScrollCapture",
+      "onSeeked",
+      "onSeekedCapture",
+      "onSeeking",
+      "onSeekingCapture",
+      "onSelect",
+      "onSelectCapture",
+      "onStalled",
+      "onStalledCapture",
+      "onSubmit",
+      "onSubmitCapture",
+      "onSuspend",
+      "onSuspendCapture",
+      "onTimeUpdate",
+      "onTimeUpdateCapture",
+      "onTouchCancel",
+      "onTouchCancelCapture",
+      "onTouchEnd",
+      "onTouchEndCapture",
+      "onTouchMove",
+      "onTouchMoveCapture",
+      "onTouchStart",
+      "onTouchStartCapture",
+      "onTransitionEnd",
+      "onTransitionEndCapture",
+      "onVolumeChange",
+      "onVolumeChangeCapture",
+      "onWaiting",
+      "onWaitingCapture",
+      "onWheel",
+      "onWheelCapture",
+      "payload",
+      "verticalAlign"
+    ],
+    "ChartStyle": [
+      "config",
+      "id"
+    ],
+    "ChartTooltip": [
+      "active",
+      "allowEscapeViewBox",
+      "animationDuration",
+      "animationEasing",
+      "axisId",
+      "content",
+      "contentStyle",
+      "cursor",
+      "defaultIndex",
+      "filterNull",
+      "formatter",
+      "includeHidden",
+      "isAnimationActive",
+      "itemSorter",
+      "itemStyle",
+      "labelClassName",
+      "labelFormatter",
+      "labelStyle",
+      "offset",
+      "payloadUniqBy",
+      "portal",
+      "position",
+      "reverseDirection",
+      "separator",
+      "shared",
+      "trigger",
+      "useTranslate3d",
+      "wrapperClassName",
+      "wrapperStyle"
+    ],
+    "ChartTooltipContent": [
+      "active",
+      "allowEscapeViewBox",
+      "animationDuration",
+      "animationEasing",
+      "axisId",
+      "content",
+      "contentStyle",
+      "cursor",
+      "defaultIndex",
+      "filterNull",
+      "formatter",
+      "hideIndicator",
+      "hideLabel",
+      "includeHidden",
+      "indicator",
+      "isAnimationActive",
+      "itemSorter",
+      "itemStyle",
+      "label",
+      "labelClassName",
+      "labelFormatter",
+      "labelKey",
+      "labelStyle",
+      "nameKey",
+      "offset",
+      "payload",
+      "payloadUniqBy",
+      "portal",
+      "position",
+      "reverseDirection",
+      "separator",
+      "shared",
+      "trigger",
+      "useTranslate3d",
+      "wrapperClassName",
+      "wrapperStyle"
+    ]
+  },
+  "checkbox.tsx": {
+    "Checkbox": [
+      "checked",
+      "className",
+      "defaultChecked",
+      "disabled",
+      "form",
+      "id",
+      "indeterminate",
+      "inputRef",
+      "name",
+      "nativeButton",
+      "onCheckedChange",
+      "parent",
+      "readOnly",
+      "render",
+      "required",
+      "style",
+      "uncheckedValue",
+      "value"
+    ]
+  },
+  "code-block.tsx": {
+    "CodeBlock": [
+      "size",
+      "variant"
+    ],
+    "CodeBlockActions": [],
+    "CodeBlockContent": [
+      "lineNumbers",
+      "startLine",
+      "wrap"
+    ],
+    "CodeBlockCopyButton": [
+      "className",
+      "focusableWhenDisabled",
+      "nativeButton",
+      "render",
+      "size",
+      "style",
+      "value",
+      "variant"
+    ],
+    "CodeBlockFooter": [],
+    "CodeBlockHeader": [],
+    "CodeBlockLine": [
+      "variant"
+    ],
+    "CodeBlockTitle": []
+  },
+  "collapsible.tsx": {
+    "Collapsible": [
+      "className",
+      "defaultOpen",
+      "disabled",
+      "onOpenChange",
+      "open",
+      "render",
+      "style"
+    ],
+    "CollapsibleContent": [
+      "className",
+      "hiddenUntilFound",
+      "keepMounted",
+      "render",
+      "style"
+    ],
+    "CollapsibleTrigger": [
+      "className",
+      "nativeButton",
+      "render",
+      "style"
+    ]
+  },
+  "combobox.tsx": {
+    "Combobox": [
+      "actionsRef",
+      "autoComplete",
+      "autoHighlight",
+      "children",
+      "defaultInputValue",
+      "defaultOpen",
+      "defaultValue",
+      "disabled",
+      "filter",
+      "filteredItems",
+      "form",
+      "grid",
+      "highlightItemOnHover",
+      "id",
+      "inline",
+      "inputRef",
+      "inputValue",
+      "isItemEqualToValue",
+      "itemToStringLabel",
+      "itemToStringValue",
+      "items",
+      "limit",
+      "locale",
+      "loopFocus",
+      "modal",
+      "multiple",
+      "name",
+      "onInputValueChange",
+      "onItemHighlighted",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "onValueChange",
+      "open",
+      "openOnInputClick",
+      "readOnly",
+      "required",
+      "value",
+      "virtualized"
+    ],
+    "ComboboxChip": [
+      "className",
+      "render",
+      "showRemove",
+      "style"
+    ],
+    "ComboboxChips": [
+      "className",
+      "render",
+      "style"
+    ],
+    "ComboboxChipsInput": [
+      "className",
+      "disabled",
+      "render",
+      "style"
+    ],
+    "ComboboxCollection": [
+      "children"
+    ],
+    "ComboboxContent": [
+      "align",
+      "alignOffset",
+      "anchor",
+      "className",
+      "finalFocus",
+      "initialFocus",
+      "render",
+      "side",
+      "sideOffset",
+      "style"
+    ],
+    "ComboboxEmpty": [
+      "className",
+      "render",
+      "style"
+    ],
+    "ComboboxGroup": [
+      "className",
+      "items",
+      "render",
+      "style"
+    ],
+    "ComboboxInput": [
+      "className",
+      "disabled",
+      "render",
+      "showClear",
+      "showTrigger",
+      "style"
+    ],
+    "ComboboxItem": [
+      "children",
+      "className",
+      "disabled",
+      "index",
+      "nativeButton",
+      "onClick",
+      "render",
+      "style",
+      "value"
+    ],
+    "ComboboxLabel": [
+      "className",
+      "render",
+      "style"
+    ],
+    "ComboboxList": [
+      "children",
+      "className",
+      "render",
+      "style"
+    ],
+    "ComboboxSeparator": [
+      "className",
+      "orientation",
+      "render",
+      "style"
+    ],
+    "ComboboxTrigger": [
+      "className",
+      "disabled",
+      "nativeButton",
+      "render",
+      "style"
+    ],
+    "ComboboxValue": [
+      "children",
+      "placeholder"
+    ],
+    "useComboboxAnchor": null
+  },
+  "command.tsx": {
+    "Command": [
+      "asChild",
+      "children",
+      "defaultValue",
+      "disablePointerSelection",
+      "filter",
+      "label",
+      "loop",
+      "onValueChange",
+      "shouldFilter",
+      "value",
+      "vimBindings"
+    ],
+    "CommandDialog": [
+      "actionsRef",
+      "children",
+      "className",
+      "defaultOpen",
+      "defaultTriggerId",
+      "description",
+      "disablePointerDismissal",
+      "handle",
+      "modal",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "open",
+      "showCloseButton",
+      "title",
+      "triggerId"
+    ],
+    "CommandEmpty": [
+      "asChild",
+      "children"
+    ],
+    "CommandGroup": [
+      "asChild",
+      "children",
+      "forceMount",
+      "heading",
+      "value"
+    ],
+    "CommandInput": [
+      "asChild",
+      "onValueChange",
+      "value"
+    ],
+    "CommandItem": [
+      "asChild",
+      "children",
+      "disabled",
+      "forceMount",
+      "keywords",
+      "onSelect",
+      "value"
+    ],
+    "CommandList": [
+      "asChild",
+      "children",
+      "label"
+    ],
+    "CommandSeparator": [
+      "alwaysRender",
+      "asChild"
+    ],
+    "CommandShortcut": []
+  },
+  "confirm-popover.tsx": {
+    "ConfirmPopover": [
+      "actionsRef",
+      "children",
+      "defaultOpen",
+      "defaultTriggerId",
+      "handle",
+      "modal",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "open",
+      "triggerId"
+    ],
+    "ConfirmPopoverContent": [
+      "align",
+      "cancelLabel",
+      "confirmLabel",
+      "description",
+      "onConfirm",
+      "side",
+      "title"
+    ],
+    "ConfirmPopoverTrigger": [
+      "className",
+      "closeDelay",
+      "delay",
+      "handle",
+      "id",
+      "nativeButton",
+      "openOnHover",
+      "payload",
+      "render",
+      "style"
+    ]
+  },
+  "context-menu.tsx": {
+    "ContextMenu": [
+      "actionsRef",
+      "children",
+      "closeParentOnEsc",
+      "defaultOpen",
+      "disabled",
+      "highlightItemOnHover",
+      "loopFocus",
+      "onItemHighlighted",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "open",
+      "orientation"
+    ],
+    "ContextMenuCheckboxItem": [
+      "checked",
+      "className",
+      "closeOnClick",
+      "defaultChecked",
+      "disabled",
+      "id",
+      "inset",
+      "label",
+      "nativeButton",
+      "onCheckedChange",
+      "onClick",
+      "render",
+      "style"
+    ],
+    "ContextMenuContent": [
+      "align",
+      "alignOffset",
+      "children",
+      "className",
+      "finalFocus",
+      "id",
+      "render",
+      "side",
+      "sideOffset",
+      "style"
+    ],
+    "ContextMenuGroup": [
+      "children",
+      "className",
+      "render",
+      "style"
+    ],
+    "ContextMenuItem": [
+      "className",
+      "closeOnClick",
+      "disabled",
+      "id",
+      "inset",
+      "label",
+      "nativeButton",
+      "onClick",
+      "render",
+      "style",
+      "variant"
+    ],
+    "ContextMenuLabel": [
+      "className",
+      "inset",
+      "render",
+      "style"
+    ],
+    "ContextMenuPortal": [
+      "className",
+      "container",
+      "keepMounted",
+      "render",
+      "style"
+    ],
+    "ContextMenuRadioGroup": [
+      "children",
+      "className",
+      "defaultValue",
+      "disabled",
+      "onValueChange",
+      "render",
+      "style",
+      "value"
+    ],
+    "ContextMenuRadioItem": [
+      "className",
+      "closeOnClick",
+      "disabled",
+      "id",
+      "inset",
+      "label",
+      "nativeButton",
+      "onClick",
+      "render",
+      "style",
+      "value"
+    ],
+    "ContextMenuSeparator": [
+      "className",
+      "orientation",
+      "render",
+      "style"
+    ],
+    "ContextMenuShortcut": [],
+    "ContextMenuSub": [
+      "actionsRef",
+      "children",
+      "closeParentOnEsc",
+      "defaultOpen",
+      "disabled",
+      "highlightItemOnHover",
+      "loopFocus",
+      "onItemHighlighted",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "open",
+      "orientation"
+    ],
+    "ContextMenuSubContent": [
+      "align",
+      "alignOffset",
+      "children",
+      "className",
+      "finalFocus",
+      "id",
+      "render",
+      "side",
+      "sideOffset",
+      "style"
+    ],
+    "ContextMenuSubTrigger": [
+      "className",
+      "closeDelay",
+      "delay",
+      "disabled",
+      "id",
+      "inset",
+      "label",
+      "nativeButton",
+      "onClick",
+      "openOnHover",
+      "render",
+      "style"
+    ],
+    "ContextMenuTrigger": [
+      "className",
+      "render",
+      "style"
+    ]
+  },
+  "context-meter.tsx": {
+    "ContextMeter": [
+      "aria-valuetext",
+      "className",
+      "danger",
+      "format",
+      "getAriaValueText",
+      "label",
+      "locale",
+      "min",
+      "render",
+      "segments",
+      "style",
+      "total",
+      "warning"
+    ],
+    "ContextMeterRing": [
+      "className",
+      "danger",
+      "label",
+      "segments",
+      "total",
+      "warning"
+    ],
+    "ContextSegment": null
+  },
+  "copy-button.tsx": {
+    "CopyButton": [
+      "className",
+      "focusableWhenDisabled",
+      "label",
+      "nativeButton",
+      "render",
+      "showLabel",
+      "size",
+      "style",
+      "value",
+      "variant"
+    ],
+    "Snippet": [
+      "className",
+      "command",
+      "prompt"
+    ]
+  },
+  "data-table.tsx": {
+    "createDataTableColumns": null,
+    "DataTable": [
+      "bodyClassName",
+      "className",
+      "columns",
+      "data",
+      "empty",
+      "filterColumn",
+      "filterPlaceholder",
+      "getRowId",
+      "headerIcons",
+      "id",
+      "onRowClick",
+      "pageSize"
+    ],
+    "dataTableFeatures": null,
+    "DataTableFeatures": null,
+    "DataTableKind": null,
+    "dataTableSelectColumn": null
+  },
+  "date-picker.tsx": {
+    "DatePicker": [
+      "aria-label",
+      "className",
+      "defaultMonth",
+      "defaultValue",
+      "disabled",
+      "disabledDays",
+      "id",
+      "invalid",
+      "label",
+      "onValueChange",
+      "placeholder",
+      "presets",
+      "value"
+    ],
+    "DatePreset": null,
+    "DateRangePicker": [
+      "aria-label",
+      "className",
+      "defaultMonth",
+      "defaultValue",
+      "disabled",
+      "disabledDays",
+      "id",
+      "invalid",
+      "label",
+      "onValueChange",
+      "placeholder",
+      "presets",
+      "value"
+    ],
+    "DateRangePreset": null
+  },
+  "description-list.tsx": {
+    "DescriptionDetails": [],
+    "DescriptionItem": [],
+    "DescriptionList": [
+      "layout"
+    ],
+    "DescriptionTerm": []
+  },
+  "dialog.tsx": {
+    "Dialog": [
+      "actionsRef",
+      "children",
+      "defaultOpen",
+      "defaultTriggerId",
+      "disablePointerDismissal",
+      "handle",
+      "modal",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "open",
+      "triggerId"
+    ],
+    "DialogClose": [
+      "className",
+      "nativeButton",
+      "render",
+      "style"
+    ],
+    "DialogContent": [
+      "className",
+      "finalFocus",
+      "initialFocus",
+      "render",
+      "showCloseButton",
+      "style"
+    ],
+    "DialogDescription": [
+      "className",
+      "render",
+      "style"
+    ],
+    "DialogFooter": [
+      "showCloseButton"
+    ],
+    "DialogHeader": [],
+    "DialogOverlay": [
+      "className",
+      "forceRender",
+      "render",
+      "style"
+    ],
+    "DialogPortal": [
+      "className",
+      "container",
+      "keepMounted",
+      "render",
+      "style"
+    ],
+    "DialogTitle": [
+      "className",
+      "render",
+      "style"
+    ],
+    "DialogTrigger": [
+      "className",
+      "handle",
+      "id",
+      "nativeButton",
+      "payload",
+      "render",
+      "style"
+    ]
+  },
+  "diff.tsx": {
+    "Diff": [
+      "after",
+      "before",
+      "layout"
+    ],
+    "DiffValue": [
+      "className",
+      "from",
+      "to"
+    ],
+    "diffWords": null
+  },
+  "direction.tsx": {
+    "DirectionProvider": [
+      "children",
+      "direction"
+    ],
+    "useDirection": null
+  },
+  "drawer.tsx": {
+    "Drawer": [
+      "actionsRef",
+      "children",
+      "defaultOpen",
+      "defaultSnapPoint",
+      "defaultTriggerId",
+      "disablePointerDismissal",
+      "handle",
+      "modal",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "onSnapPointChange",
+      "open",
+      "showSwipeHandle",
+      "snapPoint",
+      "snapPoints",
+      "snapToSequentialPoints",
+      "swipeDirection",
+      "triggerId"
+    ],
+    "DrawerClose": [
+      "className",
+      "nativeButton",
+      "render",
+      "style"
+    ],
+    "DrawerContent": [
+      "className",
+      "finalFocus",
+      "initialFocus",
+      "render",
+      "style"
+    ],
+    "DrawerDescription": [
+      "className",
+      "render",
+      "style"
+    ],
+    "DrawerFooter": [],
+    "DrawerHeader": [],
+    "DrawerOverlay": [
+      "className",
+      "forceRender",
+      "render",
+      "style"
+    ],
+    "DrawerPortal": [
+      "className",
+      "container",
+      "keepMounted",
+      "render",
+      "style"
+    ],
+    "DrawerSwipeHandle": [],
+    "DrawerTitle": [
+      "className",
+      "render",
+      "style"
+    ],
+    "DrawerTrigger": [
+      "className",
+      "handle",
+      "id",
+      "nativeButton",
+      "payload",
+      "render",
+      "style"
+    ]
+  },
+  "dropdown-menu.tsx": {
+    "DropdownMenu": [
+      "actionsRef",
+      "children",
+      "closeParentOnEsc",
+      "defaultOpen",
+      "defaultTriggerId",
+      "disabled",
+      "handle",
+      "highlightItemOnHover",
+      "loopFocus",
+      "modal",
+      "onItemHighlighted",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "open",
+      "orientation",
+      "triggerId"
+    ],
+    "DropdownMenuCheckboxItem": [
+      "checked",
+      "className",
+      "closeOnClick",
+      "defaultChecked",
+      "disabled",
+      "id",
+      "inset",
+      "label",
+      "nativeButton",
+      "onCheckedChange",
+      "onClick",
+      "render",
+      "style"
+    ],
+    "DropdownMenuContent": [
+      "align",
+      "alignOffset",
+      "anchor",
+      "children",
+      "className",
+      "finalFocus",
+      "id",
+      "render",
+      "side",
+      "sideOffset",
+      "style"
+    ],
+    "DropdownMenuGroup": [
+      "children",
+      "className",
+      "render",
+      "style"
+    ],
+    "DropdownMenuItem": [
+      "className",
+      "closeOnClick",
+      "disabled",
+      "id",
+      "inset",
+      "label",
+      "nativeButton",
+      "onClick",
+      "render",
+      "style",
+      "variant"
+    ],
+    "DropdownMenuLabel": [
+      "className",
+      "inset",
+      "render",
+      "style"
+    ],
+    "DropdownMenuPortal": [
+      "className",
+      "container",
+      "keepMounted",
+      "render",
+      "style"
+    ],
+    "DropdownMenuRadioGroup": [
+      "children",
+      "className",
+      "defaultValue",
+      "disabled",
+      "onValueChange",
+      "render",
+      "style",
+      "value"
+    ],
+    "DropdownMenuRadioItem": [
+      "className",
+      "closeOnClick",
+      "disabled",
+      "id",
+      "inset",
+      "label",
+      "nativeButton",
+      "onClick",
+      "render",
+      "style",
+      "value"
+    ],
+    "DropdownMenuSeparator": [
+      "className",
+      "orientation",
+      "render",
+      "style"
+    ],
+    "DropdownMenuShortcut": [],
+    "DropdownMenuSub": [
+      "actionsRef",
+      "children",
+      "closeParentOnEsc",
+      "defaultOpen",
+      "disabled",
+      "highlightItemOnHover",
+      "loopFocus",
+      "onItemHighlighted",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "open",
+      "orientation"
+    ],
+    "DropdownMenuSubContent": [
+      "align",
+      "alignOffset",
+      "anchor",
+      "children",
+      "className",
+      "finalFocus",
+      "id",
+      "render",
+      "side",
+      "sideOffset",
+      "style"
+    ],
+    "DropdownMenuSubTrigger": [
+      "className",
+      "closeDelay",
+      "delay",
+      "disabled",
+      "id",
+      "inset",
+      "label",
+      "nativeButton",
+      "onClick",
+      "openOnHover",
+      "render",
+      "style"
+    ],
+    "DropdownMenuTrigger": [
+      "children",
+      "className",
+      "closeDelay",
+      "delay",
+      "disabled",
+      "handle",
+      "nativeButton",
+      "openOnHover",
+      "payload",
+      "render",
+      "style"
+    ],
+    "MenuGlide": null,
+    "menuLabel": null,
+    "menuMotion": null,
+    "menuPaper": null,
+    "menuRadioRow": null,
+    "menuRow": null,
+    "menuSeparator": null,
+    "menuShortcut": null,
+    "MenuSwitchMark": null,
+    "menuWidth": null,
+    "useMenuGlide": null
+  },
+  "empty.tsx": {
+    "Empty": [
+      "bordered"
+    ],
+    "EmptyContent": [],
+    "EmptyDescription": [],
+    "EmptyHeader": [],
+    "EmptyMedia": [
+      "variant"
+    ],
+    "EmptyTitle": []
+  },
+  "error-state.tsx": {
+    "ErrorState": [
+      "bordered",
+      "size"
+    ],
+    "ErrorStateCode": [],
+    "ErrorStateContent": [],
+    "ErrorStateDescription": [],
+    "ErrorStateHeader": [],
+    "ErrorStateMedia": [
+      "tone"
+    ],
+    "ErrorStateTitle": []
+  },
+  "field.tsx": {
+    "Field": [
+      "orientation"
+    ],
+    "FieldContent": [],
+    "FieldDescription": [],
+    "FieldError": [
+      "errors"
+    ],
+    "FieldGroup": [],
+    "FieldLabel": [],
+    "FieldLegend": [
+      "variant"
+    ],
+    "FieldSeparator": [
+      "children"
+    ],
+    "FieldSet": [],
+    "FieldTitle": []
+  },
+  "file-upload.tsx": {
+    "FileDropZone": [
+      "accept",
+      "className",
+      "disabled",
+      "dragging",
+      "hint",
+      "multiple",
+      "onFiles",
+      "title"
+    ],
+    "FileList": [],
+    "FileListItem": [
+      "className",
+      "error",
+      "name",
+      "onRemove",
+      "progress",
+      "size"
+    ],
+    "FileUploadButton": [
+      "accept",
+      "className",
+      "disabled",
+      "file",
+      "label",
+      "onFile"
+    ],
+    "formatBytes": null
+  },
+  "filter-bar.tsx": {
+    "FilterAdd": [
+      "children",
+      "onOpenChange",
+      "open",
+      "triggerRef"
+    ],
+    "FilterBar": [],
+    "FilterChip": [
+      "className",
+      "field",
+      "onRemove",
+      "value"
+    ],
+    "FilterClear": [
+      "className",
+      "focusableWhenDisabled",
+      "nativeButton",
+      "render",
+      "size",
+      "style",
+      "variant"
+    ],
+    "FilterOptions": [
+      "field",
+      "onToggle",
+      "options",
+      "selected"
+    ]
+  },
+  "form.tsx": {
+    "Fieldset": [
+      "className",
+      "render",
+      "style"
+    ],
+    "FieldsetLegend": [
+      "className",
+      "render",
+      "style"
+    ],
+    "Form": [
+      "actionsRef",
+      "className",
+      "errors",
+      "onFormSubmit",
+      "render",
+      "style",
+      "validationMode"
+    ],
+    "FormActions": []
+  },
+  "hold-to-confirm.tsx": {
+    "HoldToConfirm": [
+      "aria-label",
+      "className",
+      "doneLabel",
+      "duration",
+      "focusableWhenDisabled",
+      "nativeButton",
+      "onConfirm",
+      "render",
+      "size",
+      "style",
+      "tone"
+    ]
+  },
+  "hover-card.tsx": {
+    "HoverCard": [
+      "actionsRef",
+      "children",
+      "defaultOpen",
+      "defaultTriggerId",
+      "handle",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "open",
+      "triggerId"
+    ],
+    "HoverCardContent": [
+      "align",
+      "alignOffset",
+      "className",
+      "render",
+      "side",
+      "sideOffset",
+      "style"
+    ],
+    "HoverCardTrigger": [
+      "className",
+      "closeDelay",
+      "delay",
+      "handle",
+      "payload",
+      "render",
+      "style"
+    ]
+  },
+  "image-compare.tsx": {
+    "ImageCompare": [
+      "after",
+      "afterLabel",
+      "before",
+      "beforeLabel",
+      "defaultPosition",
+      "orientation"
+    ]
+  },
+  "inline-edit.tsx": {
+    "InlineEdit": [
+      "aria-label",
+      "className",
+      "defaultEditing",
+      "defaultValue",
+      "error",
+      "onSave",
+      "placeholder",
+      "saving",
+      "size",
+      "value"
+    ]
+  },
+  "input-group.tsx": {
+    "InputGroup": [],
+    "InputGroupAddon": [
+      "align"
+    ],
+    "InputGroupButton": [
+      "className",
+      "focusableWhenDisabled",
+      "nativeButton",
+      "render",
+      "size",
+      "style",
+      "type",
+      "variant"
+    ],
+    "InputGroupInput": [],
+    "InputGroupText": [],
+    "InputGroupTextarea": []
+  },
+  "input-otp.tsx": {
+    "InputOTP": [
+      "children",
+      "containerClassName",
+      "maxLength",
+      "noScriptCSSFallback",
+      "nonce",
+      "onChange",
+      "onComplete",
+      "pasteTransformer",
+      "pushPasswordManagerStrategy",
+      "render",
+      "textAlign",
+      "value"
+    ],
+    "InputOTPGroup": [],
+    "InputOTPSeparator": [],
+    "InputOTPSlot": [
+      "index"
+    ]
+  },
+  "input.tsx": {
+    "Input": []
+  },
+  "item.tsx": {
+    "Item": [
+      "render",
+      "size",
+      "variant"
+    ],
+    "ItemActions": [],
+    "ItemContent": [],
+    "ItemDescription": [],
+    "ItemFooter": [],
+    "ItemGroup": [],
+    "ItemHeader": [],
+    "ItemMedia": [
+      "variant"
+    ],
+    "ItemSeparator": [
+      "align",
+      "className",
+      "label",
+      "orientation",
+      "render",
+      "style"
+    ],
+    "ItemTitle": []
+  },
+  "kbd.tsx": {
+    "Kbd": [],
+    "KbdGroup": []
+  },
+  "label.tsx": {
+    "Label": []
+  },
+  "lightbox.tsx": {
+    "Lightbox": [
+      "children",
+      "items"
+    ],
+    "LightboxItem": null,
+    "LightboxTrigger": [
+      "index"
+    ]
+  },
+  "link.tsx": {
+    "Link": [
+      "external",
+      "render",
+      "variant"
+    ]
+  },
+  "marker.tsx": {
+    "Marker": [
+      "render",
+      "variant"
+    ],
+    "MarkerContent": [],
+    "MarkerIcon": [],
+    "markerVariants": null
+  },
+  "menubar.tsx": {
+    "Menubar": [
+      "className",
+      "disabled",
+      "loopFocus",
+      "modal",
+      "orientation",
+      "render",
+      "style"
+    ],
+    "MenubarCheckboxItem": [
+      "checked",
+      "className",
+      "closeOnClick",
+      "defaultChecked",
+      "disabled",
+      "id",
+      "inset",
+      "label",
+      "nativeButton",
+      "onCheckedChange",
+      "onClick",
+      "render",
+      "style"
+    ],
+    "MenubarContent": [
+      "align",
+      "alignOffset",
+      "anchor",
+      "children",
+      "className",
+      "finalFocus",
+      "id",
+      "render",
+      "side",
+      "sideOffset",
+      "style"
+    ],
+    "MenubarGroup": [
+      "children",
+      "className",
+      "render",
+      "style"
+    ],
+    "MenubarItem": [
+      "className",
+      "closeOnClick",
+      "disabled",
+      "id",
+      "inset",
+      "label",
+      "nativeButton",
+      "onClick",
+      "render",
+      "style",
+      "variant"
+    ],
+    "MenubarLabel": [
+      "className",
+      "inset",
+      "render",
+      "style"
+    ],
+    "MenubarMenu": [
+      "actionsRef",
+      "children",
+      "closeParentOnEsc",
+      "defaultOpen",
+      "defaultTriggerId",
+      "disabled",
+      "handle",
+      "highlightItemOnHover",
+      "loopFocus",
+      "modal",
+      "onItemHighlighted",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "open",
+      "orientation",
+      "triggerId"
+    ],
+    "MenubarPortal": [
+      "className",
+      "container",
+      "keepMounted",
+      "render",
+      "style"
+    ],
+    "MenubarRadioGroup": [
+      "children",
+      "className",
+      "defaultValue",
+      "disabled",
+      "onValueChange",
+      "render",
+      "style",
+      "value"
+    ],
+    "MenubarRadioItem": [
+      "className",
+      "closeOnClick",
+      "disabled",
+      "id",
+      "inset",
+      "label",
+      "nativeButton",
+      "onClick",
+      "render",
+      "style",
+      "value"
+    ],
+    "MenubarSeparator": [
+      "className",
+      "orientation",
+      "render",
+      "style"
+    ],
+    "MenubarShortcut": [],
+    "MenubarSub": [
+      "actionsRef",
+      "children",
+      "closeParentOnEsc",
+      "defaultOpen",
+      "disabled",
+      "highlightItemOnHover",
+      "loopFocus",
+      "onItemHighlighted",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "open",
+      "orientation"
+    ],
+    "MenubarSubContent": [
+      "align",
+      "alignOffset",
+      "anchor",
+      "children",
+      "className",
+      "finalFocus",
+      "id",
+      "render",
+      "side",
+      "sideOffset",
+      "style"
+    ],
+    "MenubarSubTrigger": [
+      "className",
+      "closeDelay",
+      "delay",
+      "disabled",
+      "id",
+      "inset",
+      "label",
+      "nativeButton",
+      "onClick",
+      "openOnHover",
+      "render",
+      "style"
+    ],
+    "MenubarTrigger": [
+      "children",
+      "className",
+      "closeDelay",
+      "delay",
+      "disabled",
+      "handle",
+      "nativeButton",
+      "openOnHover",
+      "payload",
+      "render",
+      "style"
+    ]
+  },
+  "message-scroller.tsx": {
+    "MessageScroller": [],
+    "MessageScrollerButton": [
+      "behavior",
+      "direction",
+      "render",
+      "size",
+      "variant"
+    ],
+    "MessageScrollerContent": [
+      "spacerClassName"
+    ],
+    "MessageScrollerItem": [
+      "messageId",
+      "scrollAnchor"
+    ],
+    "MessageScrollerProvider": [
+      "autoScroll",
+      "children",
+      "defaultScrollPosition",
+      "scrollEdgeThreshold",
+      "scrollMargin",
+      "scrollPreviousItemPeek"
+    ],
+    "MessageScrollerViewport": [
+      "preserveScrollOnPrepend"
+    ],
+    "useMessageScroller": null,
+    "useMessageScrollerScrollable": null,
+    "useMessageScrollerVisibility": null
+  },
+  "message.tsx": {
+    "Message": [
+      "align"
+    ],
+    "MessageAvatar": [],
+    "MessageContent": [],
+    "MessageFooter": [],
+    "MessageGroup": [],
+    "MessageHeader": []
+  },
+  "meter.tsx": {
+    "Meter": [
+      "aria-valuetext",
+      "className",
+      "danger",
+      "format",
+      "getAriaValueText",
+      "label",
+      "locale",
+      "max",
+      "min",
+      "render",
+      "style",
+      "value",
+      "valueText",
+      "warning"
+    ]
+  },
+  "native-select.tsx": {
+    "NativeSelect": [
+      "size"
+    ],
+    "NativeSelectOptGroup": [],
+    "NativeSelectOption": []
+  },
+  "nav-item.tsx": {
+    "NavItem": [
+      "active",
+      "render"
+    ],
+    "NavItemChildren": [],
+    "NavItemTrailing": [],
+    "NavList": []
+  },
+  "navigation-menu.tsx": {
+    "NavigationMenu": [
+      "actionsRef",
+      "align",
+      "className",
+      "closeDelay",
+      "defaultValue",
+      "delay",
+      "onOpenChangeComplete",
+      "onValueChange",
+      "orientation",
+      "render",
+      "style",
+      "value"
+    ],
+    "NavigationMenuContent": [
+      "className",
+      "keepMounted",
+      "render",
+      "style"
+    ],
+    "NavigationMenuIndicator": [
+      "className",
+      "render",
+      "style"
+    ],
+    "NavigationMenuItem": [
+      "className",
+      "render",
+      "style",
+      "value"
+    ],
+    "NavigationMenuLink": [
+      "active",
+      "className",
+      "closeOnClick",
+      "render",
+      "style"
+    ],
+    "NavigationMenuList": [
+      "className",
+      "render",
+      "style"
+    ],
+    "NavigationMenuPositioner": [
+      "align",
+      "alignOffset",
+      "anchor",
+      "arrowPadding",
+      "className",
+      "collisionAvoidance",
+      "collisionBoundary",
+      "collisionPadding",
+      "disableAnchorTracking",
+      "positionMethod",
+      "render",
+      "side",
+      "sideOffset",
+      "sticky",
+      "style"
+    ],
+    "NavigationMenuTrigger": [
+      "className",
+      "disabled",
+      "nativeButton",
+      "render",
+      "style"
+    ],
+    "navigationMenuTriggerStyle": null
+  },
+  "number-field.tsx": {
+    "NumberField": [
+      "allowOutOfRange",
+      "allowWheelScrub",
+      "aria-label",
+      "className",
+      "defaultValue",
+      "disabled",
+      "form",
+      "format",
+      "id",
+      "inputRef",
+      "invalid",
+      "largeStep",
+      "locale",
+      "max",
+      "min",
+      "name",
+      "onValueChange",
+      "onValueCommitted",
+      "placeholder",
+      "prefix",
+      "readOnly",
+      "render",
+      "required",
+      "smallStep",
+      "snapOnStep",
+      "step",
+      "steppers",
+      "style",
+      "suffix",
+      "value"
+    ],
+    "NumberFieldProps": null
+  },
+  "page-header.tsx": {
+    "PageHeader": [
+      "size"
+    ],
+    "PageHeaderAction": null,
+    "PageHeaderActions": [
+      "className",
+      "primary",
+      "secondary"
+    ],
+    "PageHeaderContent": [],
+    "PageHeaderDescription": [],
+    "PageHeaderRow": [],
+    "PageHeaderTitle": []
+  },
+  "pagination.tsx": {
+    "Pagination": [],
+    "PaginationContent": [],
+    "PaginationEllipsis": [],
+    "PaginationItem": [],
+    "PaginationLink": [
+      "isActive",
+      "size"
+    ],
+    "PaginationNext": [
+      "isActive",
+      "size",
+      "text"
+    ],
+    "PaginationPrevious": [
+      "isActive",
+      "size",
+      "text"
+    ]
+  },
+  "password-input.tsx": {
+    "PasswordInput": [
+      "invalid",
+      "label",
+      "strength"
+    ],
+    "passwordScore": null
+  },
+  "popover.tsx": {
+    "Popover": [
+      "actionsRef",
+      "children",
+      "defaultOpen",
+      "defaultTriggerId",
+      "handle",
+      "modal",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "open",
+      "triggerId"
+    ],
+    "PopoverContent": [
+      "align",
+      "alignOffset",
+      "className",
+      "finalFocus",
+      "initialFocus",
+      "render",
+      "side",
+      "sideOffset",
+      "style"
+    ],
+    "PopoverDescription": [
+      "className",
+      "render",
+      "style"
+    ],
+    "PopoverHeader": [],
+    "PopoverTitle": [
+      "className",
+      "render",
+      "style"
+    ],
+    "PopoverTrigger": [
+      "className",
+      "closeDelay",
+      "delay",
+      "handle",
+      "id",
+      "nativeButton",
+      "openOnHover",
+      "payload",
+      "render",
+      "style"
+    ]
+  },
+  "popup.tsx": {
+    "Popup": [
+      "actionsRef",
+      "autoComplete",
+      "children",
+      "defaultOpen",
+      "defaultValue",
+      "disabled",
+      "form",
+      "highlightItemOnHover",
+      "id",
+      "inputRef",
+      "isItemEqualToValue",
+      "itemToStringLabel",
+      "itemToStringValue",
+      "items",
+      "modal",
+      "multiple",
+      "name",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "onValueChange",
+      "open",
+      "readOnly",
+      "required",
+      "value"
+    ],
+    "PopupContent": [
+      "children",
+      "className",
+      "finalFocus",
+      "render",
+      "style"
+    ],
+    "PopupItem": [
+      "children",
+      "className",
+      "disabled",
+      "label",
+      "nativeButton",
+      "render",
+      "style",
+      "value"
+    ],
+    "PopupTrigger": [
+      "children",
+      "className",
+      "disabled",
+      "nativeButton",
+      "render",
+      "style"
+    ],
+    "PopupValue": [
+      "children",
+      "className",
+      "placeholder",
+      "render",
+      "style"
+    ]
+  },
+  "progress.tsx": {
+    "Progress": [
+      "aria-valuetext",
+      "className",
+      "format",
+      "getAriaValueText",
+      "locale",
+      "max",
+      "min",
+      "render",
+      "style",
+      "value"
+    ],
+    "ProgressIndicator": [
+      "className",
+      "render",
+      "style"
+    ],
+    "ProgressLabel": [
+      "className",
+      "render",
+      "style"
+    ],
+    "ProgressTrack": [
+      "className",
+      "render",
+      "style"
+    ],
+    "ProgressValue": [
+      "children",
+      "className",
+      "render",
+      "style"
+    ]
+  },
+  "prompt-box.tsx": {
+    "PromptBox": [
+      "aria-label",
+      "attach",
+      "className",
+      "model",
+      "onSend",
+      "onStop",
+      "placeholder",
+      "running",
+      "steps"
+    ]
+  },
+  "questionnaire.tsx": {
+    "Questionnaire": [
+      "defaultItem",
+      "item",
+      "items",
+      "onItemChange",
+      "shortcuts"
+    ],
+    "QuestionnaireActions": [],
+    "QuestionnaireChoice": [
+      "checked",
+      "defaultChecked",
+      "disabled",
+      "onChange",
+      "render",
+      "value"
+    ],
+    "QuestionnaireChoiceDescription": [],
+    "QuestionnaireChoices": [
+      "render"
+    ],
+    "QuestionnaireDescription": [
+      "render"
+    ],
+    "QuestionnaireError": [
+      "render"
+    ],
+    "QuestionnaireInput": [
+      "render",
+      "type"
+    ],
+    "QuestionnaireItem": [
+      "invalid",
+      "multiple",
+      "name",
+      "onStatusChange",
+      "required"
+    ],
+    "QuestionnaireNext": [
+      "render",
+      "size",
+      "variant"
+    ],
+    "QuestionnairePrevious": [
+      "render",
+      "size",
+      "variant"
+    ],
+    "QuestionnaireProgress": [
+      "render"
+    ],
+    "QuestionnaireSkip": [
+      "render",
+      "size",
+      "variant"
+    ],
+    "QuestionnaireSubmit": [
+      "render",
+      "size",
+      "variant"
+    ],
+    "QuestionnaireTitle": [
+      "render"
+    ]
+  },
+  "radio-group.tsx": {
+    "RadioGroup": [
+      "className",
+      "defaultValue",
+      "disabled",
+      "form",
+      "inputRef",
+      "name",
+      "onValueChange",
+      "readOnly",
+      "render",
+      "required",
+      "style",
+      "value"
+    ],
+    "RadioGroupItem": [
+      "className",
+      "disabled",
+      "inputRef",
+      "nativeButton",
+      "readOnly",
+      "render",
+      "required",
+      "style",
+      "value"
+    ]
+  },
+  "range-slider.tsx": {
+    "RangeSlider": [
+      "className",
+      "defaultValue",
+      "disabled",
+      "form",
+      "format",
+      "label",
+      "largeStep",
+      "locale",
+      "marks",
+      "max",
+      "min",
+      "minGap",
+      "minStepsBetweenValues",
+      "name",
+      "onValueChange",
+      "onValueCommitted",
+      "orientation",
+      "render",
+      "showValue",
+      "step",
+      "style",
+      "thumbAlignment",
+      "thumbCollisionBehavior",
+      "value"
+    ],
+    "RangeSliderProps": null
+  },
+  "rating.tsx": {
+    "Rating": [
+      "aria-label",
+      "className",
+      "defaultValue",
+      "disabled",
+      "onValueChange",
+      "value"
+    ],
+    "RatingDisplay": [
+      "className",
+      "value"
+    ]
+  },
+  "resizable.tsx": {
+    "forgetLearnedWidths": null,
+    "ResizableHandle": [
+      "className",
+      "disableDoubleClick",
+      "disabled",
+      "elementRef",
+      "id",
+      "preview",
+      "style",
+      "withHandle"
+    ],
+    "ResizablePanel": [
+      "className",
+      "collapsedSize",
+      "collapsedThreshold",
+      "collapsible",
+      "defaultSize",
+      "disabled",
+      "elementRef",
+      "groupResizeBehavior",
+      "id",
+      "maxSize",
+      "minSize",
+      "onResize",
+      "panelRef",
+      "style"
+    ],
+    "ResizablePanelGroup": [
+      "children",
+      "className",
+      "defaultLayout",
+      "disableCursor",
+      "disabled",
+      "elementRef",
+      "groupRef",
+      "id",
+      "onLayoutChange",
+      "onLayoutChanged",
+      "orientation",
+      "resizePreviewMode",
+      "resizeTargetMinimumSize",
+      "style"
+    ]
+  },
+  "rolling-counter.tsx": {
+    "RollingCounter": [
+      "format",
+      "locale",
+      "value"
+    ]
+  },
+  "scroll-area.tsx": {
+    "ScrollArea": [
+      "className",
+      "overflowEdgeThreshold",
+      "render",
+      "style"
+    ],
+    "ScrollBar": [
+      "className",
+      "orientation"
+    ]
+  },
+  "scroll-progress.tsx": {
+    "PageScrollProgress": null,
+    "rippleDelay": null,
+    "ScrollProgress": [],
+    "ScrollTicks": [
+      "axis",
+      "className",
+      "target"
+    ]
+  },
+  "search-input.tsx": {
+    "SearchInput": [
+      "defaultValue",
+      "expandable",
+      "loading",
+      "onValueChange",
+      "shortcut",
+      "value"
+    ]
+  },
+  "segmented-control.tsx": {
+    "SegmentedControl": [
+      "aria-label",
+      "children",
+      "className",
+      "defaultValue",
+      "disabled",
+      "fullWidth",
+      "onValueChange",
+      "size",
+      "value"
+    ],
+    "SegmentedControlItem": [
+      "className",
+      "defaultPressed",
+      "disabled",
+      "nativeButton",
+      "onPressedChange",
+      "pressed",
+      "render",
+      "size",
+      "style",
+      "value",
+      "variant"
+    ]
+  },
+  "select.tsx": {
+    "Select": [
+      "actionsRef",
+      "autoComplete",
+      "children",
+      "defaultOpen",
+      "defaultValue",
+      "disabled",
+      "form",
+      "highlightItemOnHover",
+      "id",
+      "inputRef",
+      "isItemEqualToValue",
+      "itemToStringLabel",
+      "itemToStringValue",
+      "items",
+      "modal",
+      "multiple",
+      "name",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "onValueChange",
+      "open",
+      "readOnly",
+      "required",
+      "value"
+    ],
+    "SelectContent": [
+      "align",
+      "alignItemWithTrigger",
+      "alignOffset",
+      "children",
+      "className",
+      "finalFocus",
+      "render",
+      "side",
+      "sideOffset",
+      "style"
+    ],
+    "SelectGroup": [
+      "className",
+      "render",
+      "style"
+    ],
+    "SelectItem": [
+      "children",
+      "className",
+      "disabled",
+      "label",
+      "nativeButton",
+      "render",
+      "style",
+      "value"
+    ],
+    "SelectLabel": [
+      "className",
+      "render",
+      "style"
+    ],
+    "SelectScrollDownButton": [
+      "className",
+      "keepMounted",
+      "render",
+      "style"
+    ],
+    "SelectScrollUpButton": [
+      "className",
+      "keepMounted",
+      "render",
+      "style"
+    ],
+    "SelectSeparator": [
+      "className",
+      "orientation",
+      "render",
+      "style"
+    ],
+    "SelectTrigger": [
+      "children",
+      "className",
+      "disabled",
+      "nativeButton",
+      "render",
+      "size",
+      "style"
+    ],
+    "SelectValue": [
+      "children",
+      "className",
+      "placeholder",
+      "render",
+      "style"
+    ]
+  },
+  "separator.tsx": {
+    "Separator": [
+      "align",
+      "className",
+      "label",
+      "orientation",
+      "render",
+      "style"
+    ]
+  },
+  "sheet.tsx": {
+    "Sheet": [
+      "actionsRef",
+      "children",
+      "defaultOpen",
+      "defaultTriggerId",
+      "disablePointerDismissal",
+      "handle",
+      "modal",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "open",
+      "triggerId"
+    ],
+    "SheetClose": [
+      "className",
+      "nativeButton",
+      "render",
+      "style"
+    ],
+    "SheetContent": [
+      "className",
+      "finalFocus",
+      "initialFocus",
+      "render",
+      "showCloseButton",
+      "side",
+      "style"
+    ],
+    "SheetDescription": [
+      "className",
+      "render",
+      "style"
+    ],
+    "SheetFooter": [],
+    "SheetHeader": [],
+    "SheetTitle": [
+      "className",
+      "render",
+      "style"
+    ],
+    "SheetTrigger": [
+      "className",
+      "handle",
+      "id",
+      "nativeButton",
+      "payload",
+      "render",
+      "style"
+    ]
+  },
+  "sidebar.tsx": {
+    "Sidebar": [
+      "collapsible",
+      "side",
+      "variant"
+    ],
+    "SidebarContent": [],
+    "SidebarFooter": [],
+    "SidebarGroup": [],
+    "SidebarGroupAction": [
+      "render"
+    ],
+    "SidebarGroupContent": [],
+    "SidebarGroupLabel": [
+      "render"
+    ],
+    "SidebarHeader": [],
+    "SidebarInput": [],
+    "SidebarInset": [],
+    "SidebarMenu": [],
+    "SidebarMenuAction": [
+      "render",
+      "showOnHover"
+    ],
+    "SidebarMenuBadge": [],
+    "SidebarMenuButton": [
+      "isActive",
+      "render",
+      "size",
+      "tooltip",
+      "variant"
+    ],
+    "SidebarMenuItem": [],
+    "SidebarMenuSkeleton": [
+      "showIcon"
+    ],
+    "SidebarMenuSub": [],
+    "SidebarMenuSubButton": [
+      "isActive",
+      "render",
+      "size"
+    ],
+    "SidebarMenuSubItem": [],
+    "SidebarProvider": [
+      "defaultOpen",
+      "mobileBreakpoint",
+      "onOpenChange",
+      "open"
+    ],
+    "SidebarRail": [],
+    "SidebarSeparator": [
+      "align",
+      "className",
+      "label",
+      "orientation",
+      "render",
+      "style"
+    ],
+    "SidebarTrigger": [
+      "className",
+      "focusableWhenDisabled",
+      "nativeButton",
+      "render",
+      "size",
+      "style",
+      "variant"
+    ],
+    "useSidebar": null
+  },
+  "skeleton.tsx": {
+    "Skeleton": []
+  },
+  "slide-to-confirm.tsx": {
+    "SlideToConfirm": [
+      "disabled",
+      "doneLabel",
+      "label",
+      "onConfirm",
+      "tone"
+    ]
+  },
+  "slider.tsx": {
+    "rubber": null,
+    "Slider": [
+      "className",
+      "defaultValue",
+      "disabled",
+      "form",
+      "format",
+      "label",
+      "largeStep",
+      "locale",
+      "marks",
+      "max",
+      "min",
+      "minStepsBetweenValues",
+      "name",
+      "onValueChange",
+      "onValueCommitted",
+      "orientation",
+      "render",
+      "showValue",
+      "step",
+      "style",
+      "thumbAlignment",
+      "thumbCollisionBehavior",
+      "value"
+    ],
+    "SliderMark": null,
+    "SliderProps": null,
+    "Spring": null
+  },
+  "spinner.tsx": {
+    "Spinner": [
+      "variant"
+    ],
+    "SpinnerVariant": null
+  },
+  "split-view.tsx": {
+    "SplitView": [
+      "children",
+      "className",
+      "defaultLayout",
+      "disableCursor",
+      "disabled",
+      "elementRef",
+      "groupRef",
+      "id",
+      "onLayoutChange",
+      "onLayoutChanged",
+      "orientation",
+      "resizePreviewMode",
+      "resizeTargetMinimumSize",
+      "style"
+    ],
+    "SplitViewDetail": [
+      "className",
+      "collapsedSize",
+      "collapsedThreshold",
+      "collapsible",
+      "defaultSize",
+      "disabled",
+      "elementRef",
+      "groupResizeBehavior",
+      "id",
+      "maxSize",
+      "minSize",
+      "onResize",
+      "panelRef",
+      "style"
+    ],
+    "SplitViewItem": [
+      "selected"
+    ],
+    "SplitViewList": [
+      "children",
+      "className",
+      "collapsedSize",
+      "collapsedThreshold",
+      "collapsible",
+      "defaultSize",
+      "disabled",
+      "elementRef",
+      "groupResizeBehavior",
+      "id",
+      "label",
+      "maxSize",
+      "minSize",
+      "onResize",
+      "panelRef",
+      "style"
+    ]
+  },
+  "stage-theme.ts": {
+    "StageTheme": null,
+    "StageThemeProvider": [
+      "children",
+      "theme"
+    ],
+    "useStageTheme": null,
+    "withStageTheme": null
+  },
+  "stat-card.tsx": {
+    "StatCard": [
+      "caption",
+      "change",
+      "label",
+      "size",
+      "sparkline",
+      "value"
+    ]
+  },
+  "status-dot.tsx": {
+    "StatusDot": [
+      "tone"
+    ],
+    "StatusTone": null
+  },
+  "stepper.tsx": {
+    "Stepper": [
+      "orientation"
+    ],
+    "StepperItem": [
+      "description",
+      "status",
+      "title"
+    ],
+    "StepStatus": null
+  },
+  "switch.tsx": {
+    "Switch": [
+      "checked",
+      "className",
+      "defaultChecked",
+      "disabled",
+      "form",
+      "id",
+      "inputRef",
+      "name",
+      "nativeButton",
+      "onCheckedChange",
+      "readOnly",
+      "render",
+      "required",
+      "size",
+      "style",
+      "uncheckedValue",
+      "value"
+    ]
+  },
+  "table.tsx": {
+    "Table": [
+      "bordered"
+    ],
+    "TableBody": [],
+    "TableCaption": [],
+    "TableCell": [
+      "emphasis"
+    ],
+    "TableFooter": [],
+    "TableHead": [],
+    "TableHeader": [],
+    "TableRow": []
+  },
+  "tabs.tsx": {
+    "Tabs": [
+      "className",
+      "defaultValue",
+      "onValueChange",
+      "orientation",
+      "render",
+      "style",
+      "value"
+    ],
+    "TabsContent": [
+      "className",
+      "keepMounted",
+      "render",
+      "style",
+      "value"
+    ],
+    "TabsList": [
+      "activateOnFocus",
+      "className",
+      "loopFocus",
+      "render",
+      "style",
+      "variant"
+    ],
+    "tabsListVariants": null,
+    "TabsTrigger": [
+      "className",
+      "disabled",
+      "nativeButton",
+      "render",
+      "style",
+      "value"
+    ]
+  },
+  "tags-input.tsx": {
+    "TagsInput": [
+      "aria-label",
+      "className",
+      "defaultValue",
+      "disabled",
+      "invalid",
+      "max",
+      "onValueChange",
+      "placeholder",
+      "suggestions",
+      "value"
+    ]
+  },
+  "text.tsx": {
+    "Text": []
+  },
+  "textarea.tsx": {
+    "Textarea": [
+      "mode"
+    ]
+  },
+  "time-picker.tsx": {
+    "DateTimePicker": [
+      "aria-label",
+      "className",
+      "date",
+      "defaultDate",
+      "defaultTime",
+      "disabledDays",
+      "hourCycle",
+      "onDateChange",
+      "onTimeChange",
+      "step",
+      "time"
+    ],
+    "TimePicker": [
+      "aria-label",
+      "className",
+      "defaultValue",
+      "disabled",
+      "hourCycle",
+      "id",
+      "invalid",
+      "name",
+      "onValueChange",
+      "step",
+      "value"
+    ]
+  },
+  "timeline.tsx": {
+    "Timeline": [],
+    "TimelineContent": [],
+    "TimelineGroup": [
+      "label"
+    ],
+    "TimelineItem": [],
+    "TimelineMark": [],
+    "TimelineTime": [],
+    "TimelineTitle": []
+  },
+  "toast.tsx": {
+    "createToastManager": null,
+    "toast": null,
+    "Toast": [
+      "className",
+      "render",
+      "style",
+      "swipeDirection",
+      "toast"
+    ],
+    "ToastAction": [
+      "className",
+      "nativeButton",
+      "render",
+      "style"
+    ],
+    "ToastClose": [
+      "className",
+      "nativeButton",
+      "render",
+      "style"
+    ],
+    "ToastContent": [
+      "className",
+      "render",
+      "style"
+    ],
+    "ToastDescription": [
+      "className",
+      "render",
+      "style"
+    ],
+    "Toaster": [
+      "children",
+      "limit",
+      "timeout",
+      "toastManager"
+    ],
+    "ToastPortal": [
+      "className",
+      "container",
+      "render",
+      "style"
+    ],
+    "ToastProvider": [
+      "children",
+      "limit",
+      "timeout",
+      "toastManager"
+    ],
+    "ToastTitle": [
+      "className",
+      "render",
+      "style"
+    ],
+    "ToastViewport": [
+      "className",
+      "render",
+      "style"
+    ],
+    "useToastManager": null
+  },
+  "toggle-group.tsx": {
+    "ToggleGroup": [
+      "className",
+      "defaultValue",
+      "disabled",
+      "loopFocus",
+      "multiple",
+      "onValueChange",
+      "orientation",
+      "render",
+      "size",
+      "spacing",
+      "style",
+      "value",
+      "variant"
+    ],
+    "ToggleGroupItem": [
+      "className",
+      "defaultPressed",
+      "disabled",
+      "nativeButton",
+      "onPressedChange",
+      "pressed",
+      "render",
+      "size",
+      "style",
+      "value",
+      "variant"
+    ]
+  },
+  "toggle.tsx": {
+    "Toggle": [
+      "className",
+      "defaultPressed",
+      "disabled",
+      "nativeButton",
+      "onPressedChange",
+      "pressed",
+      "render",
+      "size",
+      "style",
+      "value",
+      "variant"
+    ],
+    "toggleVariants": null
+  },
+  "toolbar.tsx": {
+    "Toolbar": [
+      "className",
+      "disabled",
+      "loopFocus",
+      "orientation",
+      "render",
+      "style",
+      "variant"
+    ],
+    "ToolbarButton": [
+      "className",
+      "disabled",
+      "focusableWhenDisabled",
+      "nativeButton",
+      "render",
+      "size",
+      "style",
+      "tooltip"
+    ],
+    "ToolbarGroup": [
+      "className",
+      "disabled",
+      "render",
+      "style"
+    ],
+    "ToolbarSeparator": [
+      "className",
+      "orientation",
+      "render",
+      "style"
+    ]
+  },
+  "tooltip.tsx": {
+    "Tooltip": [
+      "actionsRef",
+      "children",
+      "defaultOpen",
+      "defaultTriggerId",
+      "disableHoverablePopup",
+      "disabled",
+      "handle",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "open",
+      "trackCursorAxis",
+      "triggerId"
+    ],
+    "TooltipContent": [
+      "align",
+      "alignOffset",
+      "className",
+      "collisionAvoidance",
+      "collisionPadding",
+      "hint",
+      "render",
+      "side",
+      "sideOffset",
+      "style"
+    ],
+    "TooltipProvider": [
+      "children",
+      "closeDelay",
+      "delay",
+      "timeout"
+    ],
+    "TooltipTrigger": [
+      "className",
+      "closeDelay",
+      "closeOnClick",
+      "delay",
+      "disabled",
+      "handle",
+      "payload",
+      "render",
+      "style"
+    ]
+  },
+  "trace.tsx": {
+    "Trace": [],
+    "TraceCollapsible": [
+      "className",
+      "defaultOpen",
+      "disabled",
+      "onOpenChange",
+      "open",
+      "render",
+      "style"
+    ],
+    "TraceCollapsibleContent": [
+      "className",
+      "hiddenUntilFound",
+      "keepMounted",
+      "render",
+      "style"
+    ],
+    "TraceCollapsibleTrigger": [
+      "className",
+      "nativeButton",
+      "render",
+      "style"
+    ],
+    "TraceDescription": [],
+    "TraceIcon": [],
+    "TraceLine": [
+      "status"
+    ],
+    "TraceTitle": []
+  },
+  "tree-view.tsx": {
+    "TreeNode": null,
+    "TreeView": [
+      "defaultExpanded",
+      "defaultSelected",
+      "items",
+      "onSelect"
+    ]
+  },
+  "truncate.tsx": {
+    "Truncate": [
+      "lines"
+    ],
+    "TruncateLine": [
+      "children",
+      "tooltip"
+    ]
+  },
+  "use-fluid-hover.ts": {
+    "fluidMark": null,
+    "motionMs": null,
+    "useFluidHover": null
+  },
+  "use-genie.ts": {
+    "useGenie": null,
+    "useMergedRefs": null
+  },
+  "use-reduced-motion.ts": {
+    "prefersReducedMotion": null,
+    "ReducedMotionScope": [
+      "children",
+      "reduced"
+    ],
+    "useReducedMotion": null,
+    "useReducedMotionAttribute": null
+  }
+}

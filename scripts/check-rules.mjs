@@ -10,6 +10,12 @@
 //   lucide     no lucide-react imports; icons come from @/components/icons
 //   weight     font weights 400 and 500 only
 //   dash       no em or en dashes in text or comments
+//   blocks     in src/components/blocks, only layout classes (flex, grid,
+//              gap, padding and margin on the spacing scale, sizes,
+//              position, overflow, display, alignment, order, with their
+//              responsive and state prefixes) and only imports from
+//              @/components/ui, @/components/icons, react and recharts. A
+//              block that needs a look gets it from a piece (docs/blocks.md).
 // The allowlist below names the few places a rule is broken on purpose, each
 // with its reason. "Look" entries are open questions for Rui (see
 // docs/briefs/AUDIT-batch06.md); "Stock" entries are shadcn's own code.
@@ -17,6 +23,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs"
 import { join, relative } from "node:path"
 import { fileURLToPath } from "node:url"
+import ts from "typescript"
 
 const root = join(fileURLToPath(import.meta.url), "..", "..")
 const tokensFile = "src/app/globals.css"
@@ -132,6 +139,95 @@ for (const path of files) {
       }
     }
   })
+}
+
+// Blocks: classes and imports, read from the syntax tree so only class
+// names and import paths are judged, never text.
+const blocksDir = "src/components/blocks/"
+const scale = String.raw`(?:\d+(?:\.5)?|px|\d+\/\d+)`
+const layout = [
+  new RegExp(String.raw`^-?(?:m[xytrblse]?|p[xytrblse]?|gap(?:-[xy])?|space-[xy]|inset(?:-[xy])?|top|right|bottom|left|start|end)-(?:${scale}|auto|full)$`),
+  new RegExp(String.raw`^(?:w|h|min-w|min-h|max-w|max-h|size)-(?:${scale}|auto|full|screen|svh|dvh|lvh|min|max|fit|3xs|2xs|xs|sm|md|lg|xl|[2-7]xl|prose|none)$`),
+  /^(?:flex|inline-flex|grid|inline-grid|block|inline-block|inline|hidden|contents|flow-root)$/,
+  /^flex-(?:row|col|row-reverse|col-reverse|wrap|wrap-reverse|nowrap|1|auto|initial|none)$/,
+  /^(?:grow|shrink)(?:-0)?$/,
+  new RegExp(String.raw`^basis-(?:${scale}|auto|full)$`),
+  /^(?:grid-cols|grid-rows)-(?:\d+|none|subgrid)$/,
+  /^(?:col|row)-(?:span-(?:\d+|full)|start-\d+|end-\d+|auto)$/,
+  /^grid-flow-(?:row|col|dense|row-dense|col-dense)$/,
+  /^(?:static|fixed|absolute|relative|sticky|isolate)$/,
+  /^z-(?:\d+|auto)$/,
+  /^overflow(?:-[xy])?-(?:auto|hidden|clip|visible|scroll)$/,
+  /^(?:items|justify|content|self|place-items|place-content|place-self|justify-items|justify-self)-(?:start|end|center|between|around|evenly|stretch|baseline|auto|normal)$/,
+  /^text-(?:left|center|right|start|end|justify)$/,
+  /^align-(?:top|middle|bottom|baseline)$/,
+  /^order-(?:\d+|first|last|none)$/,
+  /^aspect-(?:auto|square|video)$/,
+  /^(?:truncate|whitespace-(?:normal|nowrap|pre|pre-line|pre-wrap)|sr-only|not-sr-only)$/,
+  // Figures of one width, so numbers in a column line up: a layout matter,
+  // not a look (no size, weight or colour).
+  /^tabular-nums$/,
+]
+const blockImports = [/^@\/components\/ui\/[a-z0-9-]+$/, /^@\/components\/icons$/, /^react$/, /^recharts$/]
+
+// A class's prefixes and its utility: "md:hover:w-48" is md, hover and w-48.
+function splitClass(name) {
+  const parts = []
+  let depth = 0
+  let start = 0
+  for (let i = 0; i < name.length; i++) {
+    if (name[i] === "[") depth++
+    else if (name[i] === "]") depth--
+    else if (name[i] === ":" && depth === 0) {
+      parts.push(name.slice(start, i))
+      start = i + 1
+    }
+  }
+  parts.push(name.slice(start))
+  return { prefixes: parts.slice(0, -1), utility: parts.at(-1) }
+}
+
+function blockClassProblem(name) {
+  const { prefixes, utility } = splitClass(name)
+  if (prefixes.some((prefix) => prefix.startsWith("[") || prefix.startsWith("*"))) return "reaches into a piece's children; give the piece a prop"
+  if (layout.some((re) => re.test(utility))) return null
+  return "not a layout class; the look comes from a piece (a prop or a piece change)"
+}
+
+for (const path of files.filter((path) => relative(root, path).startsWith(blocksDir))) {
+  const file = relative(root, path)
+  const text = readFileSync(path, "utf8")
+  const lines = text.split("\n")
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+  const report = (node, found, say) => {
+    const line = source.getLineAndCharacterOfPosition(node.getStart(source)).line
+    const hits = allow.flatMap((a, n) => (a.file === file && a.rule === "blocks" && lines[line].includes(a.text) ? [n] : []))
+    hits.forEach((n) => used.add(n))
+    if (!hits.length) problems.push(`${file}:${line + 1}  blocks  ${found}  (${say})`)
+  }
+  // Every string inside a className-like attribute, however it is built.
+  const classStrings = (node, out = []) => {
+    if (ts.isStringLiteralLike(node)) out.push(node)
+    else if (ts.isTemplateExpression(node)) out.push(node.head, ...node.templateSpans.map((span) => span.literal))
+    ts.forEachChild(node, (child) => void classStrings(child, out))
+    return out
+  }
+  const visit = (node) => {
+    if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
+      const from = node.moduleSpecifier.text
+      if (!blockImports.some((re) => re.test(from))) report(node, `import "${from}"`, "blocks import from @/components/ui, @/components/icons, react and recharts only")
+    }
+    if (ts.isJsxAttribute(node) && /className$/i.test(node.name.getText(source)) && node.initializer) {
+      for (const literal of classStrings(node.initializer)) {
+        for (const name of literal.text.split(/\s+/).filter(Boolean)) {
+          const say = blockClassProblem(name)
+          if (say) report(literal, name, say)
+        }
+      }
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
 }
 
 const stale = allow.filter((_, i) => !used.has(i))

@@ -9,6 +9,14 @@
 // give: an @/ path that is not an item, a relative path, or a package that
 // is not in package.json.
 //
+// It also guards the pieces' APIs (habit 3, docs/blocks.md): it reads each
+// ui file's exported names and, for each exported component, its prop
+// names with the TypeScript compiler, and compares them with
+// docs/api-snapshot.json. A name or prop that disappears (a rename is one)
+// stops the build; additions just update the snapshot. To remove one on
+// purpose, edit the snapshot by hand in the same commit: that edit is the
+// sign Rui agreed.
+//
 // Also built here: antonio-theme (every token from globals.css), the Inter
 // font, antonio-icons, antonio-brand (a starter brand.css) and antonio-all
 // (every piece in one command).
@@ -356,6 +364,77 @@ for (const item of items) {
   if (item.registryDependencies?.length === 0) delete item.registryDependencies
 }
 
+// The API snapshot: { "button.tsx": { Button: ["size", "variant", ...], buttonVariants: null } }.
+// A component's props are the ones António or a library it wraps declares;
+// the HTML attributes every element takes (from React's own types) are left
+// out, so the snapshot stays readable.
+function apiOf() {
+  const configPath = join(root, "tsconfig.json")
+  const config = ts.parseJsonConfigFileContent(ts.readConfigFile(configPath, ts.sys.readFile).config, ts.sys, root)
+  const paths = uiFiles.map((file) => join(root, uiDir, file))
+  const program = ts.createProgram(paths, { ...config.options, noEmit: true })
+  const checker = program.getTypeChecker()
+  const fromReact = (decl) => /node_modules\/(@types\/react|csstype)\//.test(decl.getSourceFile().fileName)
+  const propsOf = (type) => {
+    const members = type.isUnion() ? type.types : [type]
+    const names = new Set()
+    for (const member of members) {
+      for (const prop of checker.getPropertiesOfType(checker.getApparentType(member))) {
+        const decls = prop.getDeclarations() ?? []
+        if (decls.length && decls.every(fromReact)) continue
+        names.add(prop.getName())
+      }
+    }
+    return [...names].sort()
+  }
+  const api = {}
+  for (const [i, file] of uiFiles.entries()) {
+    const source = program.getSourceFile(paths[i])
+    const moduleSymbol = source && checker.getSymbolAtLocation(source)
+    const exports = {}
+    for (const exported of moduleSymbol ? checker.getExportsOfModule(moduleSymbol) : []) {
+      const name = exported.getName()
+      const symbol = exported.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported
+      const decl = symbol.valueDeclaration
+      let props = null
+      if (decl && /^[A-Z]/.test(name)) {
+        const [signature] = checker.getTypeOfSymbolAtLocation(symbol, decl).getCallSignatures()
+        const [param] = signature?.getParameters() ?? []
+        if (param) props = propsOf(checker.getTypeOfSymbolAtLocation(param, decl))
+      }
+      exports[name] = props
+    }
+    api[file] = Object.fromEntries(Object.entries(exports).sort(([a], [b]) => a.localeCompare(b)))
+  }
+  return api
+}
+
+const snapshotPath = join(root, "docs/api-snapshot.json")
+const api = apiOf()
+let snapshot = {}
+try {
+  snapshot = JSON.parse(readFileSync(snapshotPath, "utf8"))
+} catch {}
+for (const [file, exports] of Object.entries(snapshot)) {
+  for (const [name, props] of Object.entries(exports)) {
+    const now = api[file]
+    if (!now) problems.push(`api: ${uiDir}/${file} is gone, with its exports ${Object.keys(exports).join(", ")}`)
+    if (!now) break
+    if (!(name in now)) {
+      problems.push(`api: ${file} no longer exports ${name}`)
+      continue
+    }
+    for (const prop of props ?? []) {
+      if (!now[name]?.includes(prop)) problems.push(`api: ${name} (${file}) lost its prop "${prop}"`)
+    }
+  }
+}
+if (problems.some((problem) => problem.startsWith("api: "))) {
+  problems.push(
+    "api: piece APIs only grow (habit 3, docs/blocks.md). Put the name or prop back; a rename keeps the old name too. To remove one on purpose, delete it from docs/api-snapshot.json by hand in the same commit."
+  )
+}
+
 if (problems.length > 0) {
   console.error(`registry: ${problems.length} problem${problems.length === 1 ? "" : "s"}\n${problems.map((p) => `- ${p}`).join("\n")}`)
   process.exit(1)
@@ -383,4 +462,5 @@ for (const { type, ...item } of items) {
   }
   writeFileSync(join(root, `public/r/${item.name}.json`), `${JSON.stringify(built, null, 2)}\n`)
 }
-console.log(`registry: ${items.length} items in public/r`)
+writeFileSync(snapshotPath, `${JSON.stringify(api, null, 2)}\n`)
+console.log(`registry: ${items.length} items in public/r; API snapshot in docs/api-snapshot.json`)
