@@ -59,6 +59,12 @@ ${list("foundations")}
 ## Motion
 
 ${list("motion")}
+
+## Blocks
+
+Ready-made screens, each one file made only of António pieces and tokens. Add one with npx shadcn@latest add @antonio/<name>.
+
+${list("blocks")}
 `
 }
 

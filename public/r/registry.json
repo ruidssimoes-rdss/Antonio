@@ -1720,7 +1720,8 @@
       ],
       "registryDependencies": [
         "@antonio/antonio-icons",
-        "@antonio/input-group"
+        "@antonio/input-group",
+        "@antonio/label"
       ],
       "files": [
         {
@@ -2601,6 +2602,29 @@
           "path": "src/components/ui/use-reduced-motion.ts",
           "type": "registry:hook",
           "target": "@ui/use-reduced-motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "sign-in",
+      "type": "registry:block",
+      "title": "Sign in",
+      "description": "Sign in, sign up and reset password, with the brand on top and an error on a wrong password.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/field",
+        "@antonio/input-group",
+        "@antonio/label",
+        "@antonio/link",
+        "@antonio/password-input",
+        "@antonio/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/sign-in.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sign-in.tsx"
         }
       ]
     },

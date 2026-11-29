@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
   },
   // Every page as Markdown for agents, at its own address plus .md (src/app/md).
   async rewrites() {
-    return [{ source: "/:section(library|foundations|motion)/:slug.md", destination: "/md/:section/:slug" }];
+    return [{ source: "/:section(library|foundations|motion|blocks)/:slug.md", destination: "/md/:section/:slug" }];
   },
   turbopack: {
     rules: {
