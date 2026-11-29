@@ -5,6 +5,8 @@ import { cn } from "cn"
 import * as RechartsPrimitive from "recharts"
 import type { TooltipValueType } from "recharts"
 
+import { useReducedMotion } from "@/components/ui/use-reduced-motion"
+
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: "", dark: ".dark" } as const
 
@@ -362,6 +364,22 @@ function getPayloadConfigFromPayload(
   return configLabelKey in config ? config[configLabelKey] : config[key]
 }
 
+// Whether a chart's bars and lines animate, for their isAnimationActive:
+// never on the first draw (nothing moves on page load), then on each change
+// of data (a new array), from the old values to the new. Reduced motion:
+// never. The chart library remembers what it drew while still, so the first
+// change animates from there rather than drawing in from nothing.
+function useChartAnimation(data: unknown) {
+  const reduced = useReducedMotion()
+  const [drawn, setDrawn] = React.useState(data)
+  const [changed, setChanged] = React.useState(false)
+  if (drawn !== data) {
+    setDrawn(data)
+    setChanged(true)
+  }
+  return changed && !reduced
+}
+
 export {
   ChartContainer,
   ChartTooltip,
@@ -369,4 +387,5 @@ export {
   ChartLegend,
   ChartLegendContent,
   ChartStyle,
+  useChartAnimation,
 }

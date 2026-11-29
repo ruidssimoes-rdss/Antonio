@@ -66,7 +66,10 @@ function ComboboxInput({
   showClear?: boolean
 }) {
   return (
-    <InputGroup className={cn("w-auto", className)}>
+    // With no width set, 320 (w-80), as the Select demo's trigger, so the
+    // field is the same in every browser (left to its input, it took each
+    // engine's own field width: 192, 220 or 234). Never wider than its row.
+    <InputGroup className={cn("w-80 max-w-full", className)}>
       <ComboboxPrimitive.Input
         render={<InputGroupInput disabled={disabled} />}
         {...props}
