@@ -19,7 +19,7 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 // when `done`, and the tick draws itself in (300, drum curve); going back
 // is a plain swap.
 
-type AnimatedIconName = "library" | "layers" | "motion-path" | "layout-bento"
+type AnimatedIconName = "library" | "layers" | "motion" | "motion-path" | "layout-bento"
 
 const svgProps = {
   xmlns: "http://www.w3.org/2000/svg",
@@ -37,8 +37,8 @@ const svgProps = {
 // Parts that move: they turn and scale about their own box.
 const part = "[transform-box:fill-box]"
 
-// The four drawings, path for path as in icons.tsx (LibraryIcon, LayersIcon,
-// MotionPathIcon, LayoutBentoIcon); data-part names what moves.
+// The drawings, path for path as in icons.tsx (LibraryIcon, LayersIcon,
+// MotionRingIcon, MotionPathIcon, LayoutBentoIcon); data-part names what moves.
 const drawings: Record<AnimatedIconName, React.ReactNode> = {
   library: (
     <>
@@ -59,6 +59,23 @@ const drawings: Record<AnimatedIconName, React.ReactNode> = {
       />
       <path d="M2 8 L8 11.25 L14 8" />
       <path d="M2 10.75 L8 14 L14 10.75" />
+    </>
+  ),
+  // The dashes turn about the icon's centre (8, 8), in the view box.
+  motion: (
+    <>
+      <g data-part="dashes" className="[transform-box:view-box] [transform-origin:8px_8px]">
+        <path d="M6.878 2.36 A5.75 5.75 0 0 1 9.122 2.36" />
+        <path d="M11.195 3.219 A5.75 5.75 0 0 1 12.781 4.805" />
+        <path d="M13.64 6.878 A5.75 5.75 0 0 1 13.64 9.122" />
+        <path d="M12.781 11.195 A5.75 5.75 0 0 1 11.195 12.781" />
+        <path d="M9.122 13.64 A5.75 5.75 0 0 1 6.878 13.64" />
+        <path d="M4.805 12.781 A5.75 5.75 0 0 1 3.219 11.195" />
+        <path d="M2.36 9.122 A5.75 5.75 0 0 1 2.36 6.878" />
+        <path d="M3.219 4.805 A5.75 5.75 0 0 1 4.805 3.219" />
+      </g>
+      <circle cx="8" cy="8" r="3" />
+      <circle cx="8" cy="8" r="1" fill="currentColor" stroke="none" />
     </>
   ),
   "motion-path": (
@@ -115,6 +132,17 @@ const gestures: Record<AnimatedIconName, (svg: SVGSVGElement) => Animation[]> = 
         [{ translate: "0 0", easing: drum }, { translate: "0 -1.5px", offset: 0.5, easing: even }, { translate: "0 0" }],
         { duration: motionMs("--duration-move", 300) }
       )
+    )
+  },
+  // The outer dashes turn once by one dash step (45 degrees), so the last
+  // frame is the static icon; the inner ring and dot stay still. 400, even.
+  motion(svg) {
+    const { even } = curves()
+    return [...svg.querySelectorAll('[data-part="dashes"]')].map((dashes) =>
+      dashes.animate([{ rotate: "0deg" }, { rotate: "45deg" }], {
+        duration: motionMs("--duration-theme", 400),
+        easing: even,
+      })
     )
   },
   // A ripple runs along the path, dot by dot to the end. 400 in all.
