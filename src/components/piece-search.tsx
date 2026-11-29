@@ -24,13 +24,16 @@ const pages: { href: string; name: string; added?: string; updated?: string }[] 
   { href: "/library", name: "Library overview", updated: "2026-11-28" },
   { href: "/foundations", name: "Foundations", updated: "2026-11-28" },
   { href: "/motion", name: "Motion", added: "2026-11-28" },
+  { href: "/blocks", name: "Blocks", updated: "2026-11-29" },
+  { href: "/get-started", name: "Get started" },
 ]
 
 // The header's search: a 240px field with Cmd+K at its end, or an icon
-// button on phones. Either, or Cmd+K (Ctrl+K), opens a command dialog with
-// every page and piece; the current piece says "This page". Cmd+Enter
-// (Ctrl+Enter) opens the picked result in a new tab.
-function PieceSearch({ pieces, current }: { pieces: SearchPiece[]; current?: string }) {
+// button below 1024, where the field would meet the section switch. Either,
+// or Cmd+K (Ctrl+K), opens a command dialog with every page and piece; the
+// current piece says "This page". Cmd+Enter (Ctrl+Enter) opens the picked
+// result in a new tab.
+function PieceSearch({ pieces, blocks, current }: { pieces: SearchPiece[]; blocks: SearchPiece[]; current?: string }) {
   const [open, setOpen] = React.useState(false)
   const router = useRouter()
 
@@ -55,16 +58,16 @@ function PieceSearch({ pieces, current }: { pieces: SearchPiece[]; current?: str
       <Button
         variant="outline"
         onClick={() => setOpen(true)}
-        className="hidden w-60 justify-start gap-2 px-2 font-normal text-muted-foreground md:inline-flex"
+        className="hidden w-60 justify-start gap-2 px-2 font-normal text-muted-foreground lg:inline-flex"
       >
         <SearchIcon className="size-3.5" />
         Search pieces
         <Kbd className="ml-auto">⌘K</Kbd>
       </Button>
-      <Button variant="ghost" size="icon" aria-label="Search pieces" onClick={() => setOpen(true)} className="md:hidden">
+      <Button variant="ghost" size="icon" aria-label="Search pieces" onClick={() => setOpen(true)} className="lg:hidden">
         <SearchIcon className="size-3.5" />
       </Button>
-      <CommandDialog open={open} onOpenChange={setOpen} title="Search" description="Search pages and pieces.">
+      <CommandDialog open={open} onOpenChange={setOpen} title="Search" description="Search pages, pieces and blocks.">
         <Command>
           <CommandInput placeholder="Search pieces" />
           <CommandList>
@@ -83,6 +86,14 @@ function PieceSearch({ pieces, current }: { pieces: SearchPiece[]; current?: str
                   {name}
                   <ChangeTag added={added} updated={updated} />
                   {slug === current && <CommandShortcut className="tracking-normal">This page</CommandShortcut>}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+            <CommandGroup heading="Blocks">
+              {blocks.map(({ slug, name, added, updated }) => (
+                <CommandItem key={slug} value={`${name} block`} data-href={`/blocks/${slug}`} data-change-row onSelect={() => go(`/blocks/${slug}`)}>
+                  {name}
+                  <ChangeTag added={added} updated={updated} />
                 </CommandItem>
               ))}
             </CommandGroup>

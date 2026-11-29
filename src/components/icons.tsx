@@ -909,6 +909,17 @@ function LayersIcon(props: IconProps) {
   )
 }
 
+function LayoutBentoIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2.25" y="2.25" width="4.75" height="5.75" rx="1" />
+      <rect x="9.75" y="2.25" width="4" height="3.25" rx="1" />
+      <rect x="9.75" y="8.25" width="4" height="5.5" rx="1" />
+      <rect x="2.25" y="10.75" width="4.75" height="3" rx="1" />
+    </Icon>
+  )
+}
+
 function LayoutCardsIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1288,6 +1299,16 @@ function PasswordFieldIcon(props: IconProps) {
   )
 }
 
+function PauseCircleIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="8" cy="8" r="6" />
+      <line x1="6.5" y1="5.5" x2="6.5" y2="10.5" />
+      <line x1="9.5" y1="5.5" x2="9.5" y2="10.5" />
+    </Icon>
+  )
+}
+
 function PencilIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1312,6 +1333,16 @@ function PopoverIcon(props: IconProps) {
       <path d="M3.625 5.25 L5 5.25 L6.75 3 L8.5 5.25 L11.75 5.25 C12.855 5.25 13.75 6.145 13.75 7.25 L13.75 11.25 C13.75 12.355 12.855 13.25 11.75 13.25 L4.25 13.25 C3.145 13.25 2.25 12.355 2.25 11.25 L2.25 6.625 C2.25 5.866 2.866 5.25 3.625 5.25 Z" />
       <line x1="5" y1="8.25" x2="11" y2="8.25" />
       <line x1="5" y1="10.75" x2="9" y2="10.75" />
+    </Icon>
+  )
+}
+
+function PromptIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="1.75" y="3.75" width="12.5" height="8.5" rx="2" />
+      <path d="M6 5.5 C6.25 7.125 6.875 7.75 8.5 8 C6.875 8.25 6.25 8.875 6 10.5 C5.75 8.875 5.125 8.25 3.5 8 C5.125 7.75 5.75 7.125 6 5.5 Z" />
+      <line x1="10.5" y1="5.5" x2="10.5" y2="10.5" />
     </Icon>
   )
 }
@@ -2026,9 +2057,167 @@ function SettingsIcon(props: IconProps) {
   )
 }
 
+function NumberFormatIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2 6.25 L2.75 5.75 C3.071 5.536 3.5 5.766 3.5 6.151 L3.5 10.75" />
+      <path d="M5.75 7 A1.5 1.5 0 0 1 8.75 7 C8.75 8.1 7.9 8.9 5.75 10.75 H8.75" />
+      <path d="M10.75 5.25 H13.75 L11.95 7.4 A1.6 1.6 0 1 1 10.85 10.3" />
+    </Icon>
+  )
+}
+
+function BeforeAfterIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2" y="2.75" width="12" height="10.5" rx="2" />
+      <line x1="8" y1="2.75" x2="8" y2="6.25" />
+      <line x1="8" y1="9.75" x2="8" y2="13.25" />
+      <circle cx="8" cy="8" r="1.75" />
+    </Icon>
+  )
+}
+
+function SlideToStopIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="8" cy="5.75" r="3" />
+      <line x1="4.25" y1="3.2" x2="5.6" y2="1.85" />
+      <line x1="11.75" y1="3.2" x2="10.4" y2="1.85" />
+      <path d="M8 4.25 L8 5.75 L8.866 6.25" />
+      <circle cx="3.75" cy="12" r="1.75" />
+      <line x1="7.05" y1="12" x2="13" y2="12" />
+      <path d="M11.75 10.5 L12.826 11.576 C13.06 11.81 13.06 12.19 12.826 12.424 L11.75 13.5" />
+    </Icon>
+  )
+}
+
+function HoldToRecordIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M8 2 A6 6 0 1 1 2 8" />
+      <circle cx="8" cy="8" r="3.25" />
+    </Icon>
+  )
+}
+
+function ContextWindowIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2 5 L2 3 C2 2.448 2.448 2 3 2 L5 2" />
+      <path d="M11 2 L13 2 C13.552 2 14 2.448 14 3 L14 5" />
+      <path d="M14 11 L14 13 C14 13.552 13.552 14 13 14 L11 14" />
+      <path d="M5 14 L3 14 C2.448 14 2 13.552 2 13 L2 11" />
+      <line x1="5" y1="5.25" x2="11" y2="5.25" />
+      <line x1="5" y1="8" x2="11" y2="8" />
+      <line x1="5" y1="10.75" x2="8.5" y2="10.75" />
+    </Icon>
+  )
+}
+
+function PointerIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3.042 3.824 L6.415 12.071 C6.623 12.578 7.345 12.565 7.534 12.051 L8.654 9.01 C8.715 8.845 8.845 8.715 9.01 8.654 L12.051 7.534 C12.565 7.345 12.578 6.623 12.071 6.415 L3.824 3.042 C3.332 2.84 2.84 3.332 3.042 3.824 Z" />
+      <line x1="8.793" y1="8.793" x2="13.25" y2="13.25" />
+    </Icon>
+  )
+}
+
+function PromptComposerIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="1.75" y="4" width="12.5" height="8" rx="2" />
+      <line x1="4.25" y1="8" x2="7.25" y2="8" />
+      <line x1="10.75" y1="10" x2="10.75" y2="6.25" />
+      <path d="M9.25 7.75 L10.75 6.25 L12.25 7.75" />
+    </Icon>
+  )
+}
+
+function StopIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="3" width="10" height="10" rx="1.5" />
+    </Icon>
+  )
+}
+
+function WavesIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2 4.75 Q3 3.75 4 4.75 T6 4.75 T8 4.75 T10 4.75 T12 4.75 T14 4.75" />
+      <path d="M2 8 Q3 7 4 8 T6 8 T8 8 T10 8 T12 8 T14 8" />
+      <path d="M2 11.25 Q3 10.25 4 11.25 T6 11.25 T8 11.25 T10 11.25 T12 11.25 T14 11.25" />
+    </Icon>
+  )
+}
+
+function LogOutIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M6.25 2.25 L4.75 2.25 C3.922 2.25 3.25 2.922 3.25 3.75 L3.25 12.25 C3.25 13.078 3.922 13.75 4.75 13.75 L6.25 13.75" />
+      <line x1="6.75" y1="8" x2="13.5" y2="8" />
+      <path d="M10.5 5 L13.5 8 L10.5 11" />
+    </Icon>
+  )
+}
+
+function CreditCardIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="1.75" y="3.25" width="12.5" height="9.5" rx="2" />
+      <line x1="1.75" y1="6.5" x2="14.25" y2="6.5" />
+      <line x1="4" y1="10" x2="6.5" y2="10" />
+    </Icon>
+  )
+}
+
+function AppShellIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2.25" y="2.75" width="11.5" height="10.5" rx="2" />
+      <line x1="2.25" y1="6" x2="13.75" y2="6" />
+      <line x1="6" y1="6" x2="6" y2="13.25" />
+    </Icon>
+  )
+}
+
+function BrandIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4.086 4.164 L5.664 2.586 C6.039 2.211 6.548 2 7.078 2 L8.922 2 C9.452 2 9.961 2.211 10.336 2.586 L11.914 4.164 C12.289 4.539 12.5 5.048 12.5 5.578 L12.5 12 C12.5 13.105 11.605 14 10.5 14 L5.5 14 C4.395 14 3.5 13.105 3.5 12 L3.5 5.578 C3.5 5.048 3.711 4.539 4.086 4.164 Z" />
+      <circle cx="8" cy="4.75" r="0.75" />
+      <path
+        d="M8.366 8.081 L8.729 8.904 C8.787 9.036 8.911 9.126 9.055 9.141 L9.95 9.232 C10.296 9.267 10.436 9.696 10.176 9.928 L9.505 10.527 C9.398 10.623 9.35 10.77 9.381 10.91 L9.571 11.79 C9.645 12.13 9.28 12.395 8.979 12.22 L8.201 11.767 C8.077 11.695 7.923 11.695 7.799 11.767 L7.021 12.22 C6.72 12.395 6.355 12.13 6.429 11.79 L6.619 10.91 C6.65 10.77 6.602 10.623 6.495 10.527 L5.824 9.928 C5.564 9.696 5.704 9.267 6.05 9.232 L6.945 9.141 C7.089 9.126 7.213 9.036 7.271 8.904 L7.634 8.081 C7.774 7.762 8.226 7.762 8.366 8.081 Z"
+        fill="currentColor"
+        fillRule="evenodd"
+        stroke="none"
+      />
+    </Icon>
+  )
+}
+
+function PilcrowIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M8.5 2.75 H6.5 A2.875 2.875 0 0 0 6.5 8.5 H8.5" />
+      <line x1="8.5" y1="2.75" x2="8.5" y2="13.25" />
+      <line x1="11.5" y1="2.75" x2="11.5" y2="13.25" />
+      <line x1="8.5" y1="2.75" x2="13" y2="2.75" />
+    </Icon>
+  )
+}
+
 export type { IconComponent, IconProps }
 
 export {
+  AppShellIcon,
+  BrandIcon,
+  PilcrowIcon,
+  CreditCardIcon,
+  LogOutIcon,
+  WavesIcon,
   AiSparkleFilledIcon,
   ArrowLeftToLineIcon,
   ArrowRightToLineIcon,
@@ -2125,6 +2314,7 @@ export {
   KpiCardIcon,
   LabelPillIcon,
   LayersIcon,
+  LayoutBentoIcon,
   LayoutCardsIcon,
   LayoutDashboardIcon,
   LayoutHeaderIcon,
@@ -2161,9 +2351,11 @@ export {
   PanelTopIcon,
   PaperclipIcon,
   PasswordFieldIcon,
+  PauseCircleIcon,
   PencilIcon,
   PlusIcon,
   PopoverIcon,
+  PromptIcon,
   PushTransitionIcon,
   QuotaBarIcon,
   RadioGroupIcon,
@@ -2223,4 +2415,12 @@ export {
   UserIcon,
   VerticalTimelineIcon,
   XIcon,
+  NumberFormatIcon,
+  BeforeAfterIcon,
+  SlideToStopIcon,
+  HoldToRecordIcon,
+  ContextWindowIcon,
+  PointerIcon,
+  PromptComposerIcon,
+  StopIcon,
 }

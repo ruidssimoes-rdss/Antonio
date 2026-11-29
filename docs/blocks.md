@@ -1,0 +1,53 @@
+# Blocks
+
+Blocks use pieces only through their props and the tokens, so an improved Button or Table flows into every block and shell on its own. Four habits keep it that way, each with a check that fails when it breaks.
+
+## The four habits
+
+1. **Blocks import pieces and never paste their code in.**
+2. **No one-off styling inside blocks.** If a block needs something new, it becomes a piece change: a prop, a size, a new piece.
+3. **Piece APIs stay stable.** Add props, never rename or remove one. A removal needs Rui's word.
+4. **Every block has a quick visual check**, so a piece change that shifts a block shows up at once.
+
+## How each is guarded
+
+**Habits 1 and 2: the rules check** (`scripts/check-rules.mjs`, in `npm run lint` and before every production build). In `src/components/blocks` it reads every class in a className attribute (plain strings, `cn(...)` and template strings alike) and every import:
+
+- Allowed classes are layout only: display, flex and grid, gap, padding and margin on the spacing scale, width, height, max and min sizes, aspect, position and inset, z, overflow, alignment (items, justify, self, text-left, center, right), order, truncate, sr-only and tabular-nums, with any responsive or state prefix (`md:`, `hover:`, `data-[...]:`).
+- Anything else fails: colour, background, border, ring, radius, shadow, font size, weight, tracking, opacity, transition, animation, and selectors into a piece's children (`[&_...]:`, `*:`).
+- Imports come only from `@/components/ui/*`, `@/components/icons`, `react` and `recharts`.
+- A break on purpose goes in the script's allowlist with its reason, `rule: "blocks"`, like every other rule.
+
+Run it: `npm run lint`.
+
+**Habit 3: the API snapshot** (`scripts/registry.mjs`, which runs before every build). It reads each file in `src/components/ui` with the TypeScript compiler and writes `docs/api-snapshot.json`: each file's exported names and, for each exported component, its prop names (the HTML attributes every element takes are left out). If a name or prop in the snapshot is gone, renamed included, the build stops and says which. Additions just update the snapshot. To remove one on purpose, delete it from the snapshot by hand in the same commit: that edit is the visible sign Rui agreed.
+
+Run it: `npm run registry:build` (or any `npm run build`).
+
+**Habit 4: the visual check** (`scripts/check-blocks.mjs`). Against a running site, it shoots every block and App Shell at 1440 in Day and Night (Sign in's three states, Empty states' three and its list) and compares them with the baselines in `tests/blocks`. More than 10 differing pixels fails, and the shots and diff images (changes in red) land in `tests/blocks/diff`.
+
+```sh
+npm run build && npx next start -p 3290      # the site, in one terminal
+npm run check:blocks -- 3290                 # the check
+npm run check:blocks -- 3290 --update        # refresh every baseline
+npm run check:blocks -- 3290 --update sign-in  # refresh one block
+```
+
+When it fails it lists the blocks that changed and prints the refresh command to copy. A change on purpose (a better Button) is one refresh; the new PNGs go in the same commit as the piece change, so the history shows what moved and why.
+
+## Adding a block
+
+1. One file, `src/components/blocks/<slug>.tsx`, built from pieces and layout classes only. When a look is missing, change or add the piece first (with its Library entry, demo and miniature), then use it.
+2. An entry in `src/app/blocks/blocks.tsx`: name, description, added date, the file, its states if it has any, the use lines. The registry item, the block page, its .md page and its line in /llms.txt follow from it.
+3. Checks: `npm run lint` clean; Day and Night; 1920, 1440, 1024 and 390; a full keyboard path; reduced motion; Maré content; no personal pronouns in copy.
+4. Baselines: with the site running, `npm run check:blocks -- <port> --update <slug>`, and commit the PNGs with the block. Views reached only through the block's own buttons can be added to `extraStates` in the script.
+
+## Where things live
+
+- `/blocks` is the overview, `/blocks/<slug>` the block page (stage, code, Copy prompt), `/blocks/<slug>/preview` the block alone, which the stage shows in a frame so its breakpoints answer the frame's width. The preview takes `?theme=dark` and `?state=<state>`.
+- Every block is a `registry:block` item built by `scripts/registry.mjs`, with the pieces it imports as registryDependencies: `npx shadcn@latest add @antonio/<slug>` puts the file in `components/blocks/`.
+- `/blocks/<slug>.md` and `/llms.txt` list them for agents; /llms.txt carries the four habits in its rules.
+
+## States
+
+A block with states (Sign in, Empty states) takes `state` and `onStateChange`. The stage's toolbar sets the state; the block's own links and buttons move it on and say so, and the toolbar follows.

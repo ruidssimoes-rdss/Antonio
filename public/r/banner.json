@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "banner",
+  "title": "Banner",
+  "description": "A full width notice across a page, with an optional action and a dismiss button.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/button"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/banner.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { InfoIcon, TriangleAlertIcon, XIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\n\n// Banner: a full width notice across the top of a page or panel. One line of\n// text, an optional action and an optional dismiss button. The tone colours\n// the icon only; the strip and the text stay neutral.\n\nconst toneIcon = {\n  info: { Icon: InfoIcon, className: \"text-info\" },\n  warning: { Icon: TriangleAlertIcon, className: \"text-warning\" },\n} as const\n\nfunction Banner({\n  tone = \"info\",\n  onDismiss,\n  className,\n  children,\n  ...props\n}: React.ComponentProps<\"div\"> & { tone?: keyof typeof toneIcon; onDismiss?: () => void }) {\n  const { Icon, className: iconClass } = toneIcon[tone]\n  return (\n    <div\n      role=\"status\"\n      data-slot=\"banner\"\n      data-tone={tone}\n      className={cn(\n        \"flex w-full min-w-0 items-center gap-2.5 rounded-lg border bg-muted py-1.5 pr-1.5 pl-3 text-sm text-foreground\",\n        className\n      )}\n      {...props}\n    >\n      <Icon className={cn(\"size-4 shrink-0\", iconClass)} />\n      {children}\n      {onDismiss && (\n        <Button variant=\"ghost\" size=\"icon\" aria-label=\"Dismiss\" onClick={onDismiss} className=\"text-muted-foreground\">\n          <XIcon />\n        </Button>\n      )}\n    </div>\n  )\n}\n\n// The message takes the free width, so the action and dismiss sit at the end.\nfunction BannerText({ className, ...props }: React.ComponentProps<\"p\">) {\n  return (\n    <p\n      data-slot=\"banner-text\"\n      className={cn(\"min-w-0 flex-1 py-1 *:[strong]:font-medium\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction BannerAction({ className, ...props }: React.ComponentProps<typeof Button>) {\n  return <Button variant=\"outline\" size=\"sm\" className={cn(\"shrink-0\", className)} {...props} />\n}\n\nexport { Banner, BannerText, BannerAction }\n",
+      "type": "registry:ui",
+      "target": "@ui/banner.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

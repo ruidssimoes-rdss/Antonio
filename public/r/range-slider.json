@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "range-slider",
+  "title": "Range Slider",
+  "description": "A slider with two thumbs for a low and a high value, with an optional minimum gap.",
+  "registryDependencies": [
+    "@antonio/slider"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/range-slider.tsx",
+      "content": "\"use client\"\n\nimport { Slider, type SliderProps } from \"@/components/ui/slider\"\n\n// Slider with two thumbs: the same spring, ruler ticks and value tags as\n// Slider. `minGap` keeps the thumbs at least that far apart; a thumb pushed\n// into the gap moves the other one along.\n\ntype RangeSliderProps = Omit<SliderProps, \"value\" | \"defaultValue\" | \"onValueChange\"> & {\n  value?: [number, number]\n  defaultValue?: [number, number]\n  onValueChange?: (value: [number, number]) => void\n  minGap?: number\n}\n\nfunction RangeSlider({ value, defaultValue, onValueChange, minGap = 0, step = 1, ...props }: RangeSliderProps) {\n  return (\n    <Slider\n      data-slot=\"range-slider\"\n      value={value}\n      defaultValue={defaultValue ?? [props.min ?? 0, props.max ?? 100]}\n      step={step}\n      minStepsBetweenValues={Math.ceil(minGap / step)}\n      onValueChange={(next) => {\n        if (Array.isArray(next)) onValueChange?.([next[0], next[1]])\n      }}\n      {...props}\n    />\n  )\n}\n\nexport { RangeSlider }\nexport type { RangeSliderProps }\n",
+      "type": "registry:ui",
+      "target": "@ui/range-slider.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

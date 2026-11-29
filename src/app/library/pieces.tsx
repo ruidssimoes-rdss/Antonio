@@ -3,6 +3,9 @@ import type { ComponentType } from "react"
 import {
   AccordionOpenIcon,
   AlertDialogIcon,
+  AppShellIcon,
+  BrandIcon,
+  PilcrowIcon,
   BarChartIcon,
   BellIcon,
   BoldIcon,
@@ -102,6 +105,13 @@ import {
   TypeIcon,
   UserCircleIcon,
   VerticalTimelineIcon,
+  HoldToRecordIcon,
+  BeforeAfterIcon,
+  NumberFormatIcon,
+  SlideToStopIcon,
+  ContextWindowIcon,
+  PointerIcon,
+  PromptComposerIcon,
   type IconComponent,
 } from "@/components/icons"
 
@@ -109,12 +119,14 @@ import { AccordionDemo } from "./demos/accordion"
 import { ActionBarDemo } from "./demos/action-bar"
 import { AlertDemo } from "./demos/alert"
 import { AlertDialogDemo } from "./demos/alert-dialog"
+import { AppShellDemo } from "./demos/app-shell"
 import { AspectRatioDemo } from "./demos/aspect-ratio"
 import { AttachmentDemo } from "./demos/attachment"
 import { AutocompleteDemo } from "./demos/autocomplete"
 import { AvatarDemo } from "./demos/avatar"
 import { BadgeDemo } from "./demos/badge"
 import { BannerDemo } from "./demos/banner"
+import { BrandMarkDemo } from "./demos/brand-mark"
 import { BreadcrumbDemo } from "./demos/breadcrumb"
 import { BubbleDemo } from "./demos/bubble"
 import { ButtonDemo } from "./demos/button"
@@ -130,6 +142,7 @@ import { ComboboxDemo } from "./demos/combobox"
 import { CommandDemo } from "./demos/command"
 import { ConfirmPopoverDemo } from "./demos/confirm-popover"
 import { ContextMenuDemo } from "./demos/context-menu"
+import { ContextMeterDemo } from "./demos/context-meter"
 import { CopyButtonDemo } from "./demos/copy-button"
 import { DataTableDemo } from "./demos/data-table"
 import { DatePickerDemo } from "./demos/date-picker"
@@ -143,7 +156,9 @@ import { FieldDemo } from "./demos/field"
 import { FileUploadDemo } from "./demos/file-upload"
 import { FilterBarDemo } from "./demos/filter-bar"
 import { FormDemo } from "./demos/form"
+import { HoldToConfirmDemo } from "./demos/hold-to-confirm"
 import { HoverCardDemo } from "./demos/hover-card"
+import { ImageCompareDemo } from "./demos/image-compare"
 import { InlineEditDemo } from "./demos/inline-edit"
 import { InputDemo } from "./demos/input"
 import { InputGroupDemo } from "./demos/input-group"
@@ -167,12 +182,15 @@ import { PageHeaderDemo } from "./demos/page-header"
 import { PaginationDemo } from "./demos/pagination"
 import { PasswordInputDemo } from "./demos/password-input"
 import { PopoverDemo } from "./demos/popover"
+import { PopupDemo } from "./demos/popup"
 import { ProgressDemo } from "./demos/progress"
+import { PromptBoxDemo } from "./demos/prompt-box"
 import { QuestionnaireDemo } from "./demos/questionnaire"
 import { RadioGroupDemo } from "./demos/radio-group"
 import { RangeSliderDemo } from "./demos/range-slider"
 import { RatingDemo } from "./demos/rating"
 import { ResizableDemo } from "./demos/resizable"
+import { RollingCounterDemo } from "./demos/rolling-counter"
 import { ScrollAreaDemo } from "./demos/scroll-area"
 import { ScrollProgressDemo } from "./demos/scroll-progress"
 import { SearchInputDemo } from "./demos/search-input"
@@ -183,6 +201,7 @@ import { SeparatorWithLabelDemo } from "./demos/separator-with-label"
 import { SheetDemo } from "./demos/sheet"
 import { SidebarDemo } from "./demos/sidebar"
 import { SkeletonDemo } from "./demos/skeleton"
+import { SlideToConfirmDemo } from "./demos/slide-to-confirm"
 import { SliderDemo } from "./demos/slider"
 import { SpinnerDemo } from "./demos/spinner"
 import { SplitViewDemo } from "./demos/split-view"
@@ -193,6 +212,7 @@ import { SwitchDemo } from "./demos/switch"
 import { TableDemo } from "./demos/table"
 import { TabsDemo } from "./demos/tabs"
 import { TagsInputDemo } from "./demos/tags-input"
+import { TextDemo } from "./demos/text"
 import { TextareaDemo } from "./demos/textarea"
 import { TimePickerDemo } from "./demos/time-picker"
 import { TimelineDemo } from "./demos/timeline"
@@ -364,6 +384,68 @@ import { Button } from "@/components/ui/button"
       "Confirming actions that delete, publish or cannot be undone.",
       "It cannot be closed by clicking outside, so people must choose.",
       "Use Dialog when the modal holds a form or content instead of a decision.",
+    ],
+  },
+  {
+    slug: "app-shell",
+    name: "App Shell",
+    group: "Layout",
+    added: "2026-11-29",
+    icon: AppShellIcon,
+    description: "The frame of an app: Sidebar with brand, nav and account, the main panel, a right panel and a full takeover.",
+    Demo: AppShellDemo,
+    code: `import { CalendarIcon, HomeIcon, LogOutIcon, WavesIcon } from "@/components/icons"
+import { AppShell } from "@/components/ui/app-shell"
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
+import { PageHeader, PageHeaderContent, PageHeaderRow, PageHeaderTitle } from "@/components/ui/page-header"
+
+// Give it the window's height. Below 1024 the sidebar is a Sheet,
+// below 768 the right panel too.
+<div className="h-svh">
+  <AppShell
+    id="mare-admin"
+    brand={{ name: "Maré", detail: "Admin", logo: <WavesIcon /> }}
+    nav={[
+      { label: "Overview", icon: HomeIcon, href: "/" },
+      { label: "Bookings", icon: CalendarIcon, href: "/bookings", active: true, count: "104" },
+    ]}
+    account={{
+      name: "António Ferreira",
+      detail: "Head of Product",
+      initials: "AF",
+      menu: (
+        <DropdownMenuItem>
+          <LogOutIcon />
+          Sign out
+        </DropdownMenuItem>
+      ),
+    }}
+    title="Bookings"
+    header={
+      <PageHeader>
+        <PageHeaderRow>
+          <PageHeaderContent>
+            <PageHeaderTitle>Bookings</PageHeaderTitle>
+          </PageHeaderContent>
+        </PageHeaderRow>
+      </PageHeader>
+    }
+    panel={{
+      open: Boolean(booking),
+      onOpenChange: (open) => !open && setBooking(null),
+      title: "Marta Silva",
+      description: "MR-2041",
+      children: <BookingDetails />,
+    }}
+    takeover={{ open: adding, onOpenChange: setAdding, title: "New lesson slot", children: <SlotForm /> }}
+  >
+    <BookingList onPick={setBooking} />
+  </AppShell>
+</div>`,
+    use: [
+      "Once per app, around every signed in page. The brand's name and logo are props; their colour comes from the brand layer.",
+      "The right panel for details of one thing beside its list. Esc closes it and focus goes back to the row.",
+      "The takeover for one focused task, like a form that needs the whole screen. Keep it short, with one main action.",
     ],
   },
   {
@@ -543,6 +625,30 @@ const [query, setQuery] = React.useState("")
       "News about the whole page or app that holds for a while, like a review or a limit.",
       "The tone colours the icon only. One banner at a time.",
       "For a message about one part of the page use Alert; for feedback after an action use Toast.",
+    ],
+  },
+  {
+    slug: "brand-mark",
+    name: "Brand Mark",
+    group: "Display",
+    added: "2026-11-29",
+    icon: BrandIcon,
+    description: "An app's logo on a Primary square, so the brand layer colours it. 32, or 40 for a screen that stands alone.",
+    Demo: BrandMarkDemo,
+    code: `import { WavesIcon } from "@/components/icons"
+import { BrandMark } from "@/components/ui/brand-mark"
+
+<BrandMark>
+  <WavesIcon />
+</BrandMark>
+
+<BrandMark size="lg" role="img" aria-label="Maré">
+  <WavesIcon />
+</BrandMark>`,
+    use: [
+      "The app's logo wherever it shows: App Shell's brand row, the top of Sign in.",
+      "Its colour is Primary, which an app sets in brand.css. Never colour the logo by hand.",
+      "Beside the app's name it is decoration; alone, give it role img and the app's name as its label.",
     ],
   },
   {
@@ -1025,6 +1131,30 @@ import { Kbd } from "@/components/ui/kbd"
     ],
   },
   {
+    slug: "context-meter",
+    name: "Context Meter",
+    group: "Conversation",
+    added: "2026-11-28",
+    icon: ContextWindowIcon,
+    description: "How full an AI model's context window is, split into what fills it, with a compact ring for toolbars.",
+    Demo: ContextMeterDemo,
+    code: `import { ContextMeter, ContextMeterRing } from "@/components/ui/context-meter"
+
+const segments = [
+  { label: "System", value: 12_000 },
+  { label: "Files", value: 31_000 },
+  { label: "History", value: 41_000 },
+]
+
+<ContextMeter segments={segments} total={200_000} warning={150_000} danger={180_000} />
+<ContextMeterRing segments={segments} total={200_000} warning={150_000} danger={180_000} />`,
+    use: [
+      "Showing how much room an agent session has left, and what is taking it.",
+      "Set warning and danger as for Meter: the steps turn tone as it fills. Free is the empty track.",
+      "Use the ring where space is tight; its tooltip carries the breakdown. For other quotas, use Meter.",
+    ],
+  },
+  {
     slug: "copy-button",
     name: "Copy Button",
     group: "Actions",
@@ -1471,6 +1601,30 @@ import { Input } from "@/components/ui/input"
     ],
   },
   {
+    slug: "hold-to-confirm",
+    name: "Hold to Confirm",
+    group: "Actions",
+    added: "2026-11-28",
+    icon: HoldToRecordIcon,
+    description: "A button that acts only after it is held, with a fill that sweeps across while held and drains back if let go early.",
+    Demo: HoldToConfirmDemo,
+    code: `import { HoldToConfirm } from "@/components/ui/hold-to-confirm"
+
+<HoldToConfirm
+  tone="danger"
+  aria-label="Hold to delete booking"
+  doneLabel="Booking deleted"
+  onConfirm={deleteBooking}
+>
+  <Trash2Icon /> Hold to delete booking
+</HoldToConfirm>`,
+    use: [
+      "A destructive action in a place where a dialog would be too much, like deleting one booking from a list.",
+      "Say hold in the label and in aria-label. Space or Enter held down does the same as a press held down.",
+      "1.2s by default. For a step that must be read first, use Alert Dialog.",
+    ],
+  },
+  {
     slug: "hover-card",
     name: "Hover Card",
     group: "Overlays",
@@ -1496,6 +1650,30 @@ import {
       "A preview of a person or a school behind a link, for those who want it.",
       "It does not open on touch, so never put something essential inside.",
       "Use Tooltip for a short label. Use Popover when the content has buttons or fields.",
+    ],
+  },
+  {
+    slug: "image-compare",
+    name: "Image Compare",
+    group: "Display",
+    added: "2026-11-28",
+    icon: BeforeAfterIcon,
+    description: "Two images, before and after, with a handle to drag between them.",
+    Demo: ImageCompareDemo,
+    code: `import { ImageCompare } from "@/components/ui/image-compare"
+
+<ImageCompare
+  aria-label="Lesson photo, raw and graded"
+  beforeLabel="Raw"
+  afterLabel="Graded"
+  before={<img src={raw} alt="" />}
+  after={<img src={graded} alt="" />}
+/>
+<ImageCompare orientation="vertical" before={before} after={after} />`,
+    use: [
+      "Showing what an edit changed: a photo grade, a redesigned screen, a cleaned up map.",
+      "Drag anywhere on it. On the handle, Arrow keys move it 5 percent, Home and End go to either edge.",
+      "Both images should share a size and framing, or the comparison misleads.",
     ],
   },
   {
@@ -2259,6 +2437,33 @@ import {
     ],
   },
   {
+    slug: "popup",
+    name: "Popup",
+    group: "Inputs",
+    added: "2026-11-28",
+    icon: PointerIcon,
+    description: "A short list that opens where it is clicked, with the current choice right under the pointer, for picking a value in place.",
+    Demo: PopupDemo,
+    code: `import { Popup, PopupContent, PopupItem, PopupTrigger, PopupValue } from "@/components/ui/popup"
+
+<Popup value={level} onValueChange={setLevel}>
+  <PopupTrigger aria-label="Lesson level">
+    <PopupValue />
+  </PopupTrigger>
+  <PopupContent>
+    <PopupItem value="Beginner">Beginner</PopupItem>
+    <PopupItem value="Improver">Improver</PopupItem>
+    <PopupItem value="Intermediate">Intermediate</PopupItem>
+    <PopupItem value="Advanced">Advanced</PopupItem>
+  </PopupContent>
+</Popup>`,
+    use: [
+      "Changing one value where it is read: a cell in a table, a word in a sentence.",
+      "Keep the list short, up to about seven. Enter, Space or Arrow keys open it with the current choice focused.",
+      "In a form, use Select. For a long list people search, use Combobox.",
+    ],
+  },
+  {
     slug: "progress",
     name: "Progress",
     group: "Feedback",
@@ -2276,6 +2481,31 @@ import {
       "When the amount done is known, like an upload or a checklist.",
       "Give it a label so people know what is filling up.",
       "When the end is unknown, use Spinner. To let people set a value, use Slider.",
+    ],
+  },
+  {
+    slug: "prompt-box",
+    name: "Prompt Box",
+    group: "Conversation",
+    added: "2026-11-28",
+    icon: PromptComposerIcon,
+    description: "The composer for an AI chat, with a tray above it that says what the model is doing, step by step.",
+    Demo: PromptBoxDemo,
+    code: `import { PromptBox } from "@/components/ui/prompt-box"
+
+<PromptBox
+  aria-label="Message the Maré assistant"
+  running={running}
+  steps={steps}
+  onSend={ask}
+  onStop={stop}
+  attach={<Button variant="ghost" size="icon" aria-label="Attach files"><PaperclipIcon /></Button>}
+  model={modelPopup}
+/>`,
+    use: [
+      "The input at the foot of an assistant or agent chat.",
+      "Enter sends, Shift Enter breaks the line. Pass each step as it starts; the tray folds away when running ends.",
+      "For a plain message thread between people, use Textarea with a Button.",
     ],
   },
   {
@@ -2428,6 +2658,25 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     ],
   },
   {
+    slug: "rolling-counter",
+    name: "Rolling Counter",
+    group: "Display",
+    added: "2026-11-28",
+    icon: NumberFormatIcon,
+    description: "A number whose digits roll like an odometer when it changes. Only the digits that change move.",
+    Demo: RollingCounterDemo,
+    code: `import { RollingCounter } from "@/components/ui/rolling-counter"
+
+<RollingCounter value={bookingsToday} />
+<RollingCounter value={45} format={{ style: "currency", currency: "EUR" }} />
+<RollingCounter value={0.62} format={{ style: "percent" }} />`,
+    use: [
+      "A live figure people watch change: bookings today, a running total, a price that follows a choice.",
+      "format takes number format options, so thousands, currency and percent come out right for the locale.",
+      "Screen readers hear the final value once. For a figure that never changes, use plain text.",
+    ],
+  },
+  {
     slug: "scroll-area",
     name: "Scroll Area",
     group: "Layout",
@@ -2478,17 +2727,20 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     name: "Search Input",
     group: "Inputs",
     added: "2026-11-27",
+    updated: "2026-11-28",
     icon: SearchCircleIcon,
-    description: "A search field with a clear button, a loading state and a shortcut key cap.",
+    description: "A search field with a clear button, a loading state, a shortcut key cap, and a form that opens from an icon.",
     Demo: SearchInputDemo,
     code: `import { SearchInput } from "@/components/ui/search-input"
 
 <SearchInput aria-label="Search bookings" placeholder="Search bookings" shortcut="⌘K" />
 <SearchInput aria-label="Search instructors" defaultValue="Miguel Costa" />
-<SearchInput aria-label="Search releases" value={query} onValueChange={setQuery} loading={loading} />`,
+<SearchInput aria-label="Search releases" value={query} onValueChange={setQuery} loading={loading} />
+<SearchInput expandable aria-label="Search lessons" placeholder="Search lessons" />`,
     use: [
       "Searching or filtering a page or list. Escape and the clear button empty it.",
       "Show the spinner while results load, in place of the clear button.",
+      "expandable rests as a 28px icon in a crowded toolbar and opens to its full width on click or focus. Escape or leaving it empty closes it.",
       "To search the whole site from anywhere, use Command.",
     ],
   },
@@ -2788,6 +3040,28 @@ const groups = [
     ],
   },
   {
+    slug: "slide-to-confirm",
+    name: "Slide to Confirm",
+    group: "Actions",
+    added: "2026-11-28",
+    icon: SlideToStopIcon,
+    description: "A track with a thumb to drag to the end, to confirm an action that should not happen by a slip.",
+    Demo: SlideToConfirmDemo,
+    code: `import { SlideToConfirm } from "@/components/ui/slide-to-confirm"
+
+<SlideToConfirm
+  tone="danger"
+  label="Slide to cancel the lesson"
+  doneLabel="Lesson cancelled"
+  onConfirm={cancelLesson}
+/>`,
+    use: [
+      "A risky action on touch screens, where a tap could be a slip: cancelling a lesson, sending payouts.",
+      "Let go short of the end and it springs back. Keyboard: Enter or Space takes hold, then Arrow Right to the end.",
+      "Keep the label a full instruction. For desktop first screens, Hold to Confirm or Alert Dialog read more plainly.",
+    ],
+  },
+  {
     slug: "slider",
     name: "Slider",
     group: "Inputs",
@@ -3066,6 +3340,25 @@ import { Label } from "@/components/ui/label"
     ],
   },
   {
+    slug: "text",
+    name: "Text",
+    group: "Display",
+    added: "2026-11-29",
+    icon: PilcrowIcon,
+    description: "A quiet line in the body size, muted, for the lines around a form or a list. A Link inside keeps its colour.",
+    Demo: TextDemo,
+    code: `import { Link } from "@/components/ui/link"
+import { Text } from "@/components/ui/text"
+
+<Text>
+  New to Maré? <Link href="/sign-up">Create an account</Link>
+</Text>`,
+    use: [
+      "A line that is not a label, a description or an error: the way to the other form, a sent message.",
+      "Under a field use Field Description; for a page's subtitle use Page Header.",
+    ],
+  },
+  {
     slug: "textarea",
     name: "Textarea",
     group: "Inputs",
@@ -3186,7 +3479,7 @@ import { Toaster, toast } from "@/components/ui/toast"
 <Toaster />`,
     use: [
       "Confirming something just happened, like a save or a delete. Offer Undo where possible.",
-      "Keep it to one line.",
+      "Keep it to one line. Several stack as a deck; hovering or focusing the deck fans them out to read.",
       "If people must read or answer it, use Dialog or Alert instead. Mount one Toaster per app.",
     ],
   },

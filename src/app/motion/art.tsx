@@ -27,8 +27,8 @@ function MovingHighlightArt() {
 function SpringsArt() {
   return (
     <div className="flex items-center gap-5">
-      <span className="flex h-[18px] w-8 items-center rounded-[6px] bg-primary p-px">
-        <span className="ml-auto h-4 w-[22px] rounded-[4px] bg-primary-foreground" />
+      <span className="flex h-[18px] w-8 items-center rounded-md bg-primary p-px">
+        <span className="ml-auto h-4 w-[22px] rounded-sm bg-primary-foreground" />
       </span>
       <span className="relative flex h-1 w-24 items-center rounded-full bg-track">
         <span className="h-full w-14 rounded-full bg-range" />
@@ -151,6 +151,18 @@ function SpinnersArt() {
   )
 }
 
+// The stage's own switch, on: Reduced motion.
+function ReducedMotionArt() {
+  return (
+    <div className="flex items-center gap-2 text-sm">
+      <span className="flex h-[18px] w-8 items-center rounded-md bg-primary p-px">
+        <span className="ml-auto h-4 w-[22px] rounded-sm bg-primary-foreground" />
+      </span>
+      Reduced motion
+    </div>
+  )
+}
+
 export {
   CurvesArt,
   MovingHighlightArt,
@@ -164,4 +176,5 @@ export {
   SidebarArt,
   ResizableArt,
   SpinnersArt,
+  ReducedMotionArt,
 }

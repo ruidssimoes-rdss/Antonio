@@ -17,13 +17,25 @@ import {
 // the window's: below 448px the secondary actions fold into a More menu and
 // only the primary action stays on screen.
 
-function PageHeader({ className, ...props }: React.ComponentProps<"header">) {
+// size "section" heads a part of a page instead: its title is an h2 in the
+// body size, weight 500.
+type PageHeaderSize = "page" | "section"
+const PageHeaderSizeContext = React.createContext<PageHeaderSize>("page")
+
+function PageHeader({
+  className,
+  size = "page",
+  ...props
+}: React.ComponentProps<"header"> & { size?: PageHeaderSize }) {
   return (
-    <header
-      data-slot="page-header"
-      className={cn("@container/page-header flex w-full min-w-0 flex-col gap-3", className)}
-      {...props}
-    />
+    <PageHeaderSizeContext.Provider value={size}>
+      <header
+        data-slot="page-header"
+        data-size={size}
+        className={cn("@container/page-header flex w-full min-w-0 flex-col gap-3", className)}
+        {...props}
+      />
+    </PageHeaderSizeContext.Provider>
   )
 }
 
@@ -43,10 +55,16 @@ function PageHeaderContent({ className, ...props }: React.ComponentProps<"div">)
 }
 
 function PageHeaderTitle({ className, ...props }: React.ComponentProps<"h1">) {
+  const section = React.useContext(PageHeaderSizeContext) === "section"
+  const Heading = section ? "h2" : "h1"
   return (
-    <h1
+    <Heading
       data-slot="page-header-title"
-      className={cn("truncate text-xl font-medium tracking-tight text-foreground", className)}
+      className={cn(
+        "truncate font-medium text-foreground",
+        section ? "text-sm" : "text-xl tracking-tight",
+        className
+      )}
       {...props}
     />
   )

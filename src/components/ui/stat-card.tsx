@@ -27,7 +27,8 @@ function StatCard({
   ...props
 }: Omit<React.ComponentProps<typeof Card>, "children"> & {
   label: string
-  value: string
+  // Text, or a node such as a Rolling Counter.
+  value: React.ReactNode
   change?: { value: string; direction: "up" | "down"; good?: "up" | "down" }
   caption?: string
   sparkline?: number[]

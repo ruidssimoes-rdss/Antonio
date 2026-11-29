@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "title": "Scroll Area",
+  "description": "A box with its own scrollbar for content taller or wider than the space.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/scroll-progress"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/scroll-area.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ScrollArea as ScrollAreaPrimitive } from \"@base-ui/react/scroll-area\"\nimport { cn } from \"cn\"\n\nimport { ScrollTicks } from \"@/components/ui/scroll-progress\"\n\n// Scroll Area shows António's ticks (Scroll Progress) in place of the stock\n// bar: a column at the right edge, and with a horizontal ScrollBar a row\n// along the bottom edge. Base UI still hides the native bars and scrolls.\nconst ViewportContext = React.createContext<HTMLDivElement | null>(null)\n\nfunction ScrollArea({\n  className,\n  children,\n  ...props\n}: ScrollAreaPrimitive.Root.Props) {\n  const [viewport, setViewport] = React.useState<HTMLDivElement | null>(null)\n  return (\n    <ScrollAreaPrimitive.Root\n      data-slot=\"scroll-area\"\n      className={cn(\"relative\", className)}\n      {...props}\n    >\n      <ViewportContext.Provider value={viewport}>\n        <ScrollAreaPrimitive.Viewport\n          ref={setViewport}\n          data-slot=\"scroll-area-viewport\"\n          className=\"size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1\"\n        >\n          {children}\n        </ScrollAreaPrimitive.Viewport>\n        <ScrollBar />\n      </ViewportContext.Provider>\n    </ScrollAreaPrimitive.Root>\n  )\n}\n\nfunction ScrollBar({\n  className,\n  orientation = \"vertical\",\n}: {\n  className?: string\n  orientation?: \"vertical\" | \"horizontal\"\n}) {\n  const viewport = React.useContext(ViewportContext)\n  return (\n    <ScrollTicks\n      target={viewport}\n      axis={orientation === \"vertical\" ? \"y\" : \"x\"}\n      className={cn(\n        \"absolute\",\n        orientation === \"vertical\"\n          ? \"top-1/2 right-1 -translate-y-1/2\"\n          : \"bottom-1 left-1/2 -translate-x-1/2\",\n        className\n      )}\n    />\n  )\n}\n\nexport { ScrollArea, ScrollBar }\n",
+      "type": "registry:ui",
+      "target": "@ui/scroll-area.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

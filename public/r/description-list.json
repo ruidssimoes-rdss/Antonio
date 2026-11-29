@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "description-list",
+  "title": "Description List",
+  "description": "Label and value pairs for one record, stacked or in two columns.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/description-list.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Description List: label and value pairs on dl markup. Vertical puts each\n// label above its value; columns puts the labels in one column and the values\n// in a second. No lines between rows: spacing separates them.\n\nfunction DescriptionList({\n  className,\n  layout = \"vertical\",\n  ...props\n}: React.ComponentProps<\"dl\"> & { layout?: \"vertical\" | \"columns\" }) {\n  return (\n    <dl\n      data-slot=\"description-list\"\n      data-layout={layout}\n      className={cn(\n        \"group/description-list text-sm\",\n        layout === \"vertical\" ? \"flex flex-col gap-4\" : \"grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-x-6 gap-y-3\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction DescriptionItem({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"description-item\"\n      className={cn(\n        \"flex min-w-0 flex-col gap-1 group-data-[layout=columns]/description-list:col-span-2 group-data-[layout=columns]/description-list:grid group-data-[layout=columns]/description-list:grid-cols-subgrid group-data-[layout=columns]/description-list:items-center group-data-[layout=columns]/description-list:gap-1\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction DescriptionTerm({ className, ...props }: React.ComponentProps<\"dt\">) {\n  return <dt data-slot=\"description-term\" className={cn(\"text-muted-foreground\", className)} {...props} />\n}\n\nfunction DescriptionDetails({ className, ...props }: React.ComponentProps<\"dd\">) {\n  return (\n    <dd\n      data-slot=\"description-details\"\n      className={cn(\"flex min-h-5 min-w-0 items-center gap-1.5 text-foreground\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { DescriptionList, DescriptionItem, DescriptionTerm, DescriptionDetails }\n",
+      "type": "registry:ui",
+      "target": "@ui/description-list.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

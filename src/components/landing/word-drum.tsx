@@ -163,11 +163,11 @@ function WordDrum({ children }: { children?: React.ReactNode }) {
                 }}
                 data-active={i === 0 || undefined}
                 style={{ opacity: i === 0 ? 1 : 0 }}
-                className="pointer-events-auto absolute inset-x-4 top-[calc(var(--lh)*3)] whitespace-nowrap text-muted-foreground transition-[opacity,filter] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] data-active:text-foreground motion-reduce:transition-none"
+                className="pointer-events-auto absolute inset-x-4 top-[calc(var(--lh)*3)] whitespace-nowrap text-muted-foreground transition-[opacity,filter] duration-700 ease-drum data-active:text-foreground motion-reduce:transition-none"
               >
                 {/* Full box width, turning about its middle: the same point the
                     box's perspective used to look from. */}
-                <span className="block origin-center transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none">
+                <span className="block origin-center transition-transform duration-700 ease-drum motion-reduce:transition-none">
                   {word}
                 </span>
               </span>

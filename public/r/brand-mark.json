@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-mark",
+  "title": "Brand Mark",
+  "description": "An app's logo on a Primary square, so the brand layer colours it. 32, or 40 for a screen that stands alone.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/brand-mark.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Brand Mark: an app's logo on a Primary square, so the brand layer\n// (--brand, --brand-foreground) colours it. Default is 32 with a 16 icon,\n// the App Shell's brand row; lg is 40 with a 20 icon, for a screen that\n// stands alone, like Sign in. Pass the logo as its child. It is decoration\n// beside the app's name; alone, give it an aria-label and role=\"img\".\n\nconst sizes = {\n  default: \"size-8 rounded-md [&_svg]:size-4\",\n  lg: \"size-10 rounded-lg [&_svg]:size-5\",\n} as const\n\nfunction BrandMark({\n  size = \"default\",\n  className,\n  ...props\n}: React.ComponentProps<\"span\"> & { size?: keyof typeof sizes }) {\n  return (\n    <span\n      data-slot=\"brand-mark\"\n      data-size={size}\n      className={cn(\n        \"flex shrink-0 items-center justify-center bg-primary text-primary-foreground\",\n        sizes[size],\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { BrandMark }\n",
+      "type": "registry:ui",
+      "target": "@ui/brand-mark.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}
