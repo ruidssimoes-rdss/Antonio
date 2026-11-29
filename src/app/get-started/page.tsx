@@ -152,6 +152,9 @@ export default function GetStarted() {
             </p>
           </Step>
         </div>
+        <p className="mt-16 text-xs text-muted-foreground">
+          António is built on open source work. <Link href="/credits">Credits</Link>
+        </p>
       </main>
     </PageTransition>
   )
