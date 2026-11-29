@@ -9,6 +9,7 @@ import {
   LayoutHeaderIcon,
   MessageQuestionIcon,
   PasswordFieldIcon,
+  PricingColumnsIcon,
   SettingsIcon,
   SolutionStepsIcon,
   TableIcon,
@@ -19,6 +20,7 @@ import { EmptyStatesBlock } from "@/components/blocks/empty-states"
 import { FaqBlock } from "@/components/blocks/faq"
 import { FeatureGridBlock } from "@/components/blocks/feature-grid"
 import { FooterBlock } from "@/components/blocks/footer"
+import { PricingBlock } from "@/components/blocks/pricing"
 import { SectionHeaderBlock } from "@/components/blocks/section-header"
 import { SettingsBlock } from "@/components/blocks/settings"
 import { SignInBlock } from "@/components/blocks/sign-in"
@@ -214,6 +216,23 @@ const blocks: Block[] = [
     use: [
       "How to start, in three or four steps: booking, setting up, joining.",
       "Each step a short verb first title and one line; no step depends on reading the others.",
+    ],
+  },
+  {
+    slug: "pricing",
+    group: "Site",
+    name: "Pricing",
+    icon: PricingColumnsIcon,
+    description: "A Section header with a monthly or yearly switch, three plans as plain Cards, the popular one marked.",
+    file: "src/components/blocks/pricing.tsx",
+    Block: PricingBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "monthly", label: "Monthly" },
+      { value: "yearly", label: "Yearly" },
+    ],
+    use: [
+      "The prices page, or the part of a page that asks people to choose.",
+      "Three plans, one marked as popular; each with three points and one action.",
     ],
   },
 ]

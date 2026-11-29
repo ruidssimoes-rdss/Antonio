@@ -144,6 +144,7 @@ const marks: Mark[] = [
     "blocks/faq",
     "blocks/feature-grid",
     "blocks/steps",
+    "blocks/pricing",
   ]),
   ...batch17("updated", [
     // The overview now groups blocks into App and Site.
