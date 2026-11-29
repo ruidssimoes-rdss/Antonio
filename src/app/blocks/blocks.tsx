@@ -72,7 +72,7 @@ const blocks: Block[] = [
     name: "Table with filters",
     added: "2026-11-29",
     icon: TableIcon,
-    description: "A list page in the App Shell: count and action, filters, search, a paged table, a row opens the right panel.",
+    description: "A list page in the App Shell: count and action, filters, search, a paged table; a row opens the right panel, New booking the takeover.",
     file: "src/components/blocks/table-with-filters.tsx",
     Block: TableWithFiltersBlock as ComponentType<BlockProps>,
     use: [

@@ -2661,7 +2661,7 @@
       "name": "table-with-filters",
       "type": "registry:block",
       "title": "Table with filters",
-      "description": "A list page in the App Shell: count and action, filters, search, a paged table, a row opens the right panel.",
+      "description": "A list page in the App Shell: count and action, filters, search, a paged table; a row opens the right panel, New booking the takeover.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/app-shell",
@@ -2671,7 +2671,10 @@
         "@antonio/description-list",
         "@antonio/dropdown-menu",
         "@antonio/empty",
+        "@antonio/field",
         "@antonio/filter-bar",
+        "@antonio/input-group",
+        "@antonio/label",
         "@antonio/page-header",
         "@antonio/search-input",
         "@antonio/status-dot"
