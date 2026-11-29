@@ -19,21 +19,28 @@ import {
 // row stacks too, title and subtitle above, the actions under them.
 
 // size "section" heads a part of a page instead: its title is an h2 in the
-// body size, weight 500.
+// body size, weight 500. align "center" centres the title, subtitle and
+// actions, for the head of a section on a site; the row then always stacks.
 type PageHeaderSize = "page" | "section"
 const PageHeaderSizeContext = React.createContext<PageHeaderSize>("page")
 
 function PageHeader({
   className,
   size = "page",
+  align = "start",
   ...props
-}: React.ComponentProps<"header"> & { size?: PageHeaderSize }) {
+}: React.ComponentProps<"header"> & { size?: PageHeaderSize; align?: "start" | "center" }) {
   return (
     <PageHeaderSizeContext.Provider value={size}>
       <header
         data-slot="page-header"
         data-size={size}
-        className={cn("@container/page-header flex w-full min-w-0 flex-col gap-3", className)}
+        data-align={align}
+        className={cn(
+          "group/page-header @container/page-header flex w-full min-w-0 flex-col gap-3",
+          align === "center" && "items-center text-center",
+          className
+        )}
         {...props}
       />
     </PageHeaderSizeContext.Provider>
@@ -45,7 +52,11 @@ function PageHeaderRow({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="page-header-row"
-      className={cn("flex min-w-0 flex-col items-start gap-3 @sm/page-header:flex-row @sm/page-header:justify-between @sm/page-header:gap-4", className)}
+      className={cn(
+        "flex min-w-0 flex-col items-start gap-3 @sm/page-header:flex-row @sm/page-header:justify-between @sm/page-header:gap-4",
+        "group-data-[align=center]/page-header:items-center group-data-[align=center]/page-header:@sm/page-header:flex-col group-data-[align=center]/page-header:@sm/page-header:gap-3",
+        className
+      )}
       {...props}
     />
   )
@@ -55,9 +66,16 @@ function PageHeaderContent({ className, ...props }: React.ComponentProps<"div">)
   return <div data-slot="page-header-content" className={cn("flex min-w-0 flex-col gap-1", className)} {...props} />
 }
 
-function PageHeaderTitle({ className, ...props }: React.ComponentProps<"h1">) {
+// level sets the heading's tag where the size's own (h1, or h2 for a
+// section) is wrong: a site's page has one h1, and each section under it an
+// h2 at the page size.
+function PageHeaderTitle({
+  className,
+  level,
+  ...props
+}: React.ComponentProps<"h1"> & { level?: 1 | 2 | 3 }) {
   const section = React.useContext(PageHeaderSizeContext) === "section"
-  const Heading = section ? "h2" : "h1"
+  const Heading = level ? (`h${level}` as const) : section ? "h2" : "h1"
   return (
     <Heading
       data-slot="page-header-title"

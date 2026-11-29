@@ -30,6 +30,13 @@ function StepperDemo() {
           <StepperItem status="upcoming" title="Open bookings" description="From Sat 5 Dec." />
         </Stepper>
       </Row>
+      <Row label="Plain and responsive: how something works, across from 672px, down below">
+        <Stepper look="plain" orientation="responsive" aria-label="How booking works">
+          <StepperItem title="Pick a beach" description="Seven schools, Ericeira to Sagres." />
+          <StepperItem title="Choose a lesson" description="Beginner, Improver or Private." />
+          <StepperItem title="Meet on the sand" description="Fifteen minutes early." />
+        </Stepper>
+      </Row>
     </div>
   )
 }

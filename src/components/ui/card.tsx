@@ -126,11 +126,13 @@ function CardIcon({ className, ...props }: React.ComponentProps<"span">) {
 }
 
 // The media slot: a picture on the card's top edge. Put it first in Card,
-// before CardHeader; size the picture inside it.
+// before CardHeader; size the picture inside it. Until a picture covers it
+// (or with an icon in place of one) it shows the muted fill, an icon in the
+// muted text colour.
 function CardMedia({ className, children, ...props }: React.ComponentProps<"div">) {
   return (
     <div data-slot="card-media" className={cn("p-1.5 pb-0", className)} {...props}>
-      <div className="overflow-hidden rounded-md">{children}</div>
+      <div className="overflow-hidden rounded-md bg-muted text-muted-foreground">{children}</div>
     </div>
   )
 }

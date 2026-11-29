@@ -2269,9 +2269,76 @@ function PilcrowIcon(props: IconProps) {
   )
 }
 
+function LayoutFooterIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.25 7.5 L2.25 4.25 C2.25 3.145 3.145 2.25 4.25 2.25 L11.75 2.25 C12.855 2.25 13.75 3.145 13.75 4.25 L13.75 7.5" />
+      <rect x="2.25" y="9.75" width="11.5" height="4" rx="1" />
+    </Icon>
+  )
+}
+
+function PricingColumnsIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4.75 4.75 L3 4.75 C2.448 4.75 2 5.198 2 5.75 L2 11.75 C2 12.302 2.448 12.75 3 12.75 L4.875 12.75" />
+      <path d="M11.25 4.75 L13 4.75 C13.552 4.75 14 5.198 14 5.75 L14 11.75 C14 12.302 13.552 12.75 13 12.75 L11.125 12.75" />
+      <rect x="4.75" y="2" width="6.5" height="12" rx="2" />
+      <path d="M9.17 6.83 C8.99 6.47 8.576 6.29 8 6.29 C7.28 6.29 6.83 6.65 6.83 7.136 C6.83 8.36 9.17 7.73 9.17 8.864 C9.17 9.35 8.72 9.71 8 9.71 C7.37 9.71 6.92 9.476 6.74 9.08 M8 5.75 V6.29 M8 9.71 V10.25" />
+    </Icon>
+  )
+}
+
+function CloudRainIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4.75 10 A2.75 2.75 0 0 1 4.5 4.5 A3.5 3.5 0 0 1 11 4 A3 3 0 0 1 11 10 Z" />
+      <line x1="5.5" y1="12" x2="5" y2="14" />
+      <line x1="8.25" y1="12" x2="7.75" y2="14" />
+      <line x1="11" y1="12" x2="10.5" y2="14" />
+    </Icon>
+  )
+}
+
+function MapPinIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M8 14 C8 14 3.25 10 3.25 6.75 A4.75 4.75 0 0 1 12.75 6.75 C12.75 10 8 14 8 14 Z" />
+      <circle cx="8" cy="6.75" r="1.75" />
+    </Icon>
+  )
+}
+
+function LifeRingIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M14 8 A6 6 0 1 1 2 8 A6 6 0 1 1 14 8 Z M10.75 8 A2.75 2.75 0 1 0 5.25 8 A2.75 2.75 0 1 0 10.75 8 Z" />
+      <line x1="9.94" y1="6.06" x2="12.24" y2="3.76" />
+      <line x1="6.06" y1="6.06" x2="3.76" y2="3.76" />
+      <line x1="9.94" y1="9.94" x2="12.24" y2="12.24" />
+      <line x1="6.06" y1="9.94" x2="3.76" y2="12.24" />
+    </Icon>
+  )
+}
+
+function SurfboardIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12.596 3.404 C12.773 7.116 9.768 10.475 6.763 12.419 C5.172 13.303 2.697 10.828 3.581 9.237 C5.525 6.232 8.884 3.227 12.596 3.404 Z" />
+      <line x1="10.475" y1="5.525" x2="5.879" y2="10.121" />
+    </Icon>
+  )
+}
+
 export type { IconComponent, IconProps }
 
 export {
+  LayoutFooterIcon,
+  PricingColumnsIcon,
+  CloudRainIcon,
+  MapPinIcon,
+  LifeRingIcon,
+  SurfboardIcon,
   AppShellIcon,
   BrandIcon,
   PilcrowIcon,
