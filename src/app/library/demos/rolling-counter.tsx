@@ -24,7 +24,7 @@ function RollingCounterDemo() {
   return (
     <>
       <Row label="Bookings today">
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <RollingCounter value={bookings} className="text-3xl font-medium" />
           <Button variant="outline" onClick={() => setBookings((n) => n + 1)}>
             Add booking
@@ -35,7 +35,7 @@ function RollingCounterDemo() {
         </div>
       </Row>
       <Row label="Price in euros">
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <RollingCounter value={prices[price].value} format={euros} className="w-28 text-xl font-medium" />
           {prices.map((item, i) => (
             <Button key={item.label} variant={i === price ? "secondary" : "ghost"} onClick={() => setPrice(i)}>
@@ -45,7 +45,7 @@ function RollingCounterDemo() {
         </div>
       </Row>
       <Row label="Percent">
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <RollingCounter value={filled} format={percent} className="text-sm" />
           <span className="text-sm text-muted-foreground">of Saturday&apos;s places booked</span>
           <Button variant="ghost" onClick={() => setFilled((n) => Math.min(1, Math.round((n + 0.09) * 100) / 100))}>

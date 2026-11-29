@@ -45,7 +45,7 @@ function NavigationMenuDemo() {
   return (
     <Row label="Menus, icons and a plain link">
       <NavigationMenu>
-        <NavigationMenuList>
+        <NavigationMenuList className="flex-wrap">
           <NavigationMenuItem>
             <NavigationMenuTrigger>Lessons</NavigationMenuTrigger>
             <NavigationMenuContent>
