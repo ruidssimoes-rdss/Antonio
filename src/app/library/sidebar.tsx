@@ -11,7 +11,7 @@ import { TruncateLine } from "@/components/ui/truncate"
 import { fluidMark, motionMs, useFluidHover } from "@/components/ui/use-fluid-hover"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
-type SidebarLink = { href: string; name: string; icon: ReactNode; added?: string; updated?: string }
+type SidebarLink = { href: string; name: string; icon: ReactNode }
 
 // The filter text lives in session storage with its section, so it stays
 // while moving between pages of one section and clears in another.
@@ -127,7 +127,7 @@ function Rows({ links, className }: { links: SidebarLink[]; className?: string }
   return (
     <div ref={hover} className={cn("relative flex flex-col gap-0.5 [[data-overflowing]_&]:pr-4", className)}>
       <span aria-hidden="true" data-fluid-mark="hover" className={cn(fluidMark, "bg-sidebar-hover")} />
-      {links.map(({ href, name, icon, added, updated }) => {
+      {links.map(({ href, name, icon }) => {
         const active = pathname === href
         return (
           <Link
@@ -142,7 +142,7 @@ function Rows({ links, className }: { links: SidebarLink[]; className?: string }
           >
             {active && icon}
             <TruncateLine tooltip={fullNameClearOfTicks}>{name}</TruncateLine>
-            <ChangeTag added={added} updated={updated} className="ml-auto" tooltip={clearOfTicks} />
+            <ChangeTag page={href} className="ml-auto" tooltip={clearOfTicks} />
           </Link>
         )
       })}

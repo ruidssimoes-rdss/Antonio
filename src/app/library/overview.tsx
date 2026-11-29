@@ -22,7 +22,7 @@ import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
 import { LiveTile } from "./miniatures"
 import type { Group } from "./pieces"
 
-type OverviewItem = { slug: string; name: string; group: Group; icon: ReactNode; added?: string; updated?: string }
+type OverviewItem = { slug: string; name: string; group: Group; icon: ReactNode }
 
 type View = "list" | "grid"
 
@@ -179,7 +179,7 @@ function ListView({ items }: { items: OverviewItem[] }) {
       className="relative hidden grid-flow-col grid-cols-2 grid-rows-[repeat(var(--rows-2),30px)] gap-x-1.5 gap-y-2.5 in-data-[library-view=list]:grid sm:grid-cols-3 sm:grid-rows-[repeat(var(--rows-3),30px)] lg:grid-cols-6 lg:grid-rows-[repeat(var(--rows-6),30px)]"
     >
       <li role="none" data-fluid-mark="hover" className={cn(fluidMark, "bg-muted")} />
-      {items.map(({ slug, name, added, updated }) => (
+      {items.map(({ slug, name }) => (
         <li key={slug} className="min-w-0">
           <Link
             href={`/library/${slug}`}
@@ -187,7 +187,7 @@ function ListView({ items }: { items: OverviewItem[] }) {
             className="group relative flex h-[30px] items-center gap-1.5 rounded-md pr-7 pl-2.5 text-sm"
           >
             <span className="truncate">{name}</span>
-            <ChangeTag added={added} updated={updated} />
+            <ChangeTag page={`/library/${slug}`} />
             <ArrowUpRightIcon className="absolute right-2.5 size-3.5 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" />
           </Link>
         </li>
@@ -201,13 +201,13 @@ function ListView({ items }: { items: OverviewItem[] }) {
 function GridView({ items }: { items: OverviewItem[] }) {
   return (
     <ul className="grid grid-cols-2 gap-5 in-data-[library-view=list]:hidden sm:grid-cols-3 lg:grid-cols-5">
-      {items.map(({ slug, name, icon, added, updated }) => (
+      {items.map(({ slug, name, icon }) => (
         <li key={slug} className="min-w-0">
           <LiveTile
             slug={slug}
             href={`/library/${slug}`}
             name={name}
-            tag={<ChangeTag added={added} updated={updated} />}
+            tag={<ChangeTag page={`/library/${slug}`} />}
             icon={icon}
           />
         </li>

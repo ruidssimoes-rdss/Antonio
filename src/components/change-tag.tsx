@@ -5,7 +5,7 @@ import { cn } from "cn"
 
 import { AiSparkleFilledIcon } from "@/components/icons"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { changeOf, type Dated } from "@/lib/changes"
+import { markOf } from "@/lib/marks"
 
 const noop = () => () => {}
 
@@ -68,20 +68,22 @@ function useRowOpen() {
   return { mark, open }
 }
 
-// The New or Updated mark: a filled cobalt sparkle for New, a 6px cobalt dot
-// for Updated, in a 12px box. Screen readers hear "New" or "Updated"; its
-// row shows a tooltip, "New" or "Updated 28 Nov". Pages are built ahead of
-// time, where the date is not known, so the built page carries the mark for
-// anything with a date and the browser drops it once its 30 days are over.
-function ChangeTag({ added, updated, className, tooltip }: Dated & { className?: string; tooltip?: TipPlacement }) {
-  const change = useSyncExternalStore(
+// The New or Updated mark of a page (its path, "/library/button"), from
+// src/lib/marks.ts: a filled cobalt sparkle for New, a 6px cobalt dot for
+// Updated, in a 12px box. Screen readers hear "New" or "Updated"; its row
+// shows a tooltip, "New" or "Updated 29 Nov". Pages are built ahead of time,
+// where the date is not known, so the built page carries the mark and the
+// browser drops it once its 30 days are over.
+function ChangeTag({ page, className, tooltip }: { page: string; className?: string; tooltip?: TipPlacement }) {
+  const key = page.replace(/^\//, "")
+  const mark = useSyncExternalStore(
     noop,
-    () => changeOf({ added, updated }, Date.now()),
-    () => changeOf({ added, updated }, -Infinity)
+    () => markOf(key, Date.now()),
+    () => markOf(key, -Infinity)
   )
-  if (!change) return null
-  const label = change === "new" ? "New" : "Updated"
-  const tip = change === "updated" && updated ? `Updated ${shortDate(updated)}` : label
+  if (!mark) return null
+  const label = mark.kind === "new" ? "New" : "Updated"
+  const tip = mark.kind === "updated" ? `Updated ${shortDate(mark.date)}` : label
   return <Mark label={label} tip={tip} className={className} tooltip={tooltip} />
 }
 

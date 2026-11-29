@@ -57,8 +57,6 @@ import { TimingTable } from "./timings"
 type Behaviour = {
   slug: string
   name: string
-  // The day the page was added: its New tag shows for 30 days after it.
-  added: string
   icon: IconComponent
   why: string
   Art: ComponentType
@@ -125,7 +123,6 @@ const behaviours: Behaviour[] = [
   {
     slug: "curves-and-timings",
     name: "Curves and timings",
-    added: "2026-11-28",
     icon: EaseOutIcon,
     why: "Two curves and four durations, the same in Day and Night.",
     Art: CurvesArt,
@@ -151,7 +148,6 @@ duration-overlay  duration-quick  duration-move  duration-theme
   {
     slug: "moving-highlight",
     name: "Moving highlight",
-    added: "2026-11-28",
     icon: SwapSquareIcon,
     why: "One highlight per control travels to the chosen item, and one per list glides to the row under the pointer.",
     Art: MovingHighlightArt,
@@ -197,7 +193,6 @@ useFluidHover({ follow: "[data-highlighted]", fade: true })
   {
     slug: "springs",
     name: "Springs (Slider and Switch)",
-    added: "2026-11-28",
     icon: SpringIcon,
     why: "The Slider's thumb springs and its tag sways; the Switch squishes.",
     Art: SpringsArt,
@@ -223,7 +218,6 @@ thumb.animate([
   {
     slug: "genie",
     name: "Genie",
-    added: "2026-11-28",
     icon: GenieLampIcon,
     why: "Menus, popovers, selects and comboboxes pour out of their trigger.",
     Art: GenieArt,
@@ -260,7 +254,6 @@ const popup = useMergedRefs(useGenie<HTMLDivElement>(), ref)
   {
     slug: "day-and-night",
     name: "Day and Night",
-    added: "2026-11-28",
     icon: ThemeToggleIcon,
     why: "The new theme grows as a circle from the toggle.",
     Art: DayAndNightArt,
@@ -285,7 +278,6 @@ transition.ready.then(() => {
   {
     slug: "page-transitions",
     name: "Page transitions",
-    added: "2026-11-28",
     icon: PushTransitionIcon,
     why: "Pages slide in from the side they sit on in their section's list.",
     Art: PageTransitionsArt,
@@ -310,7 +302,6 @@ ${src.pageTransitions}
   {
     slug: "drum",
     name: "Drum",
-    added: "2026-11-28",
     icon: TimePickerIcon,
     why: "Words roll, fade and soften by their distance from the active one.",
     Art: DrumArt,
@@ -328,7 +319,6 @@ transition-[opacity,filter] duration-700 ease-drum
   {
     slug: "tooltip-drop-in",
     name: "Tooltip drop in",
-    added: "2026-11-28",
     icon: TooltipInfoIcon,
     why: "Fades in and drops 4px toward its trigger, on glass.",
     Art: TooltipArt,
@@ -348,7 +338,6 @@ bg-tooltip/55 bg-(image:--grain) backdrop-blur-[6px] border-tooltip-border/80
   {
     slug: "ticks-ripple",
     name: "Ticks ripple",
-    added: "2026-11-28",
     icon: RulerIcon,
     why: "Scroll ticks arrive from where the reader is and leave from the ends.",
     Art: TicksArt,
@@ -364,7 +353,6 @@ ${src.ripple}
   {
     slug: "sidebar-give-back",
     name: "Sidebar give back",
-    added: "2026-11-28",
     icon: CollapseLeftPanelIcon,
     why: "The page takes the sidebar's space back as it closes.",
     Art: SidebarArt,
@@ -384,7 +372,6 @@ group-data-[collapsible=offcanvas]:invisible group-data-[collapsible=offcanvas]:
   {
     slug: "resizable-snap",
     name: "Resizable snap",
-    added: "2026-11-28",
     icon: MagnetIcon,
     why: "Resizable learns the widths it is let go at, and holds there.",
     Art: ResizableArt,
@@ -404,7 +391,6 @@ ${src.favourite}
   {
     slug: "spinners",
     name: "Spinners",
-    added: "2026-11-28",
     icon: LoaderIcon,
     why: "Six looks, Dots by default, in the colour of the text around them.",
     Art: SpinnersArt,
@@ -425,7 +411,6 @@ ${src.favourite}
   {
     slug: "reduced-motion",
     name: "Reduced motion",
-    added: "2026-11-28",
     icon: PauseCircleIcon,
     why: "With reduced motion on, nothing travels, springs or slides; changes still fade so they stay visible.",
     Art: ReducedMotionArt,
