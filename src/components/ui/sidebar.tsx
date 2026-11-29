@@ -517,14 +517,67 @@ function SidebarMenu({ className, children, ...props }: React.ComponentProps<"ul
   )
 }
 
-function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
+// Where a row's tooltip opens from. In the folded rail a row keeps its open
+// width under the clip, so anchored to the row a tooltip would open far out
+// in the page; it anchors to the square the row shows round its icon
+// instead (its fill layer, ::before: 28 for a row, 40 for a large row), so
+// it opens beside the icon, centred on it. Open, or outside a rail, the
+// layer is the row (or absent), so this is the row itself. The row is what
+// leads the menu item: a menu button, or a Nav item in a Tooltip trigger.
+type SidebarRailAnchor = {
+  getBoundingClientRect: () => DOMRect
+  readonly contextElement: Element | undefined
+}
+
+const SidebarMenuItemContext = React.createContext<SidebarRailAnchor | null>(null)
+
+function railSquare(row: Element | null | undefined) {
+  if (!row) return new DOMRect()
+  const box = row.getBoundingClientRect()
+  const layer = getComputedStyle(row, "::before")
+  if (layer.content === "none" || layer.position !== "absolute") return box
+  const top = parseFloat(layer.top) || 0
+  const right = parseFloat(layer.right) || 0
+  const bottom = parseFloat(layer.bottom) || 0
+  const left = parseFloat(layer.left) || 0
+  return new DOMRect(box.left + left, box.top + top, box.width - left - right, box.height - top - bottom)
+}
+
+// The tooltip anchor for the row of the menu item around it, for a row
+// that makes its own Tooltip (SidebarMenuButton's tooltip uses it already).
+function useSidebarRailAnchor() {
+  return React.useContext(SidebarMenuItemContext) ?? undefined
+}
+
+function SidebarMenuItem({ className, ref, ...props }: React.ComponentProps<"li">) {
+  const item = React.useRef<HTMLLIElement | null>(null)
+  const anchor = React.useMemo<SidebarRailAnchor>(
+    () => ({
+      getBoundingClientRect: () => railSquare(item.current?.firstElementChild),
+      get contextElement() {
+        return item.current?.firstElementChild ?? undefined
+      },
+    }),
+    []
+  )
+  const setItem = React.useCallback(
+    (node: HTMLLIElement | null) => {
+      item.current = node
+      if (typeof ref === "function") return ref(node)
+      if (ref) ref.current = node
+    },
+    [ref]
+  )
   return (
-    <li
-      data-slot="sidebar-menu-item"
-      data-sidebar="menu-item"
-      className={cn("group/menu-item relative", className)}
-      {...props}
-    />
+    <SidebarMenuItemContext.Provider value={anchor}>
+      <li
+        ref={setItem}
+        data-slot="sidebar-menu-item"
+        data-sidebar="menu-item"
+        className={cn("group/menu-item relative", className)}
+        {...props}
+      />
+    </SidebarMenuItemContext.Provider>
   )
 }
 
@@ -564,6 +617,7 @@ function SidebarMenuButton({
     tooltip?: string | React.ComponentProps<typeof TooltipContent>
   } & VariantProps<typeof sidebarMenuButtonVariants>) {
   const { isMobile, state } = useSidebar()
+  const anchor = useSidebarRailAnchor()
   const comp = useRender({
     defaultTagName: "button",
     props: mergeProps<"button">(
@@ -597,6 +651,7 @@ function SidebarMenuButton({
       <TooltipContent
         side="right"
         align="center"
+        anchor={anchor}
         hidden={state !== "collapsed" || isMobile}
         {...tooltip}
       />
@@ -774,4 +829,5 @@ export {
   SidebarSeparator,
   SidebarTrigger,
   useSidebar,
+  useSidebarRailAnchor,
 }
