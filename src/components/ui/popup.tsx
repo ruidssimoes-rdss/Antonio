@@ -4,9 +4,10 @@ import * as React from "react"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "cn"
 
-import { ChevronsUpDownIcon } from "@/components/icons"
+import { ChevronDownIcon, ChevronsUpDownIcon } from "@/components/icons"
+import { buttonVariants } from "@/components/ui/button"
 import { MenuGlide, useMenuGlide } from "@/components/ui/dropdown-menu"
-import { SelectItem } from "@/components/ui/select"
+import { SelectGroup, SelectItem, SelectLabel } from "@/components/ui/select"
 import { growFromTrigger, useMergedRefs } from "@/components/ui/use-genie"
 import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 import { useStageTheme } from "@/components/ui/stage-theme"
@@ -26,9 +27,19 @@ const Popup = SelectPrimitive.Root
 
 // The trigger keeps the press point on itself (data-point-x and -y), where
 // the list's anchor reads it; a key press clears it.
-// Reads like the text around it: no box until hovered, a dotted underline
-// and a small chevron say it opens.
-function PopupTrigger({ className, children, onPointerDown, onKeyDown, ...props }: SelectPrimitive.Trigger.Props) {
+// look "text" (the default) reads like the text around it: no box until
+// hovered, a dotted underline and a small chevron say it opens. look
+// "button" reads as a button, for a title that opens a list (App Shell's
+// phone switcher): a ghost Button's hover and open fill, the text in the
+// text colour and a chevron after it.
+function PopupTrigger({
+  className,
+  children,
+  onPointerDown,
+  onKeyDown,
+  look = "text",
+  ...props
+}: SelectPrimitive.Trigger.Props & { look?: "text" | "button" }) {
   return (
     <SelectPrimitive.Trigger
       data-slot="popup-trigger"
@@ -43,13 +54,24 @@ function PopupTrigger({ className, children, onPointerDown, onKeyDown, ...props 
         onKeyDown?.(event)
       }}
       className={cn(
-        "-mx-1 inline-flex h-6 items-center gap-1 rounded-md px-1 text-sm whitespace-nowrap outline-none select-none hover:bg-muted data-popup-open:bg-muted [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        look === "button"
+          ? cn(buttonVariants({ variant: "ghost" }), "min-w-0 justify-start data-popup-open:bg-muted")
+          : "-mx-1 inline-flex h-6 items-center gap-1 rounded-md px-1 text-sm whitespace-nowrap outline-none select-none hover:bg-muted data-popup-open:bg-muted [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       {...props}
     >
-      <span className="underline decoration-control-edge decoration-dotted underline-offset-4">{children}</span>
-      <ChevronsUpDownIcon className="size-3 text-muted-foreground" />
+      {look === "button" ? (
+        <>
+          <span className="truncate">{children}</span>
+          <ChevronDownIcon className="text-muted-foreground" />
+        </>
+      ) : (
+        <>
+          <span className="underline decoration-control-edge decoration-dotted underline-offset-4">{children}</span>
+          <ChevronsUpDownIcon className="size-3 text-muted-foreground" />
+        </>
+      )}
     </SelectPrimitive.Trigger>
   )
 }
@@ -124,4 +146,11 @@ function PopupContent({ className, children, ref, ...props }: SelectPrimitive.Po
 
 const PopupItem = SelectItem
 
-export { Popup, PopupContent, PopupItem, PopupTrigger, PopupValue }
+// A titled group of rows, as Select's: the title is a group label, not a row.
+function PopupGroup({ className, ...props }: SelectPrimitive.Group.Props) {
+  return <SelectGroup className={cn("p-0", className)} {...props} />
+}
+
+const PopupGroupLabel = SelectLabel
+
+export { Popup, PopupContent, PopupGroup, PopupGroupLabel, PopupItem, PopupTrigger, PopupValue }

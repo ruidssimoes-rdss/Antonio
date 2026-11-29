@@ -11,7 +11,7 @@ export function generateStaticParams() {
 export const metadata: Metadata = { title: "App Shell phone layout" }
 
 // One phone layout of the lab, filling its frame. The layout and theme come
-// from the frame's address (?layout=drawer|tabs|switcher&theme=light|dark).
+// from the frame's address (?layout=switcher|drawer&theme=light|dark).
 export default async function PhoneLayoutPage({ params }: PageProps<"/library/[slug]/phone">) {
   if ((await params).slug !== "app-shell") notFound()
   return <PhoneFrame />

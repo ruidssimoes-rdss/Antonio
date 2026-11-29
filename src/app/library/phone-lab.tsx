@@ -7,36 +7,29 @@ import { TableWithFiltersBlock } from "@/components/blocks/table-with-filters"
 import type { AppShellPhoneLayout } from "@/components/ui/app-shell"
 import { StageThemeProvider } from "@/components/ui/stage-theme"
 
-// The Phone lab at the foot of /library/app-shell: three phone layouts for
-// App Shell, A, B and C, live in 390 by 844 frames, Day and Night, each with
-// Table with filters (Bookings). Each frame is a page of its own, so the
-// shell sees a phone's window. Picked by letter; no block uses one yet.
+// The Phone section at the foot of /library/app-shell: App Shell's two phone
+// layouts, C (the default) and A, live in 390 by 844 frames, Day and Night,
+// each with Table with filters (Bookings). Each frame is a page of its own,
+// so the shell sees a phone's window.
 
-type Layout = AppShellPhoneLayout["layout"]
+type Layout = NonNullable<AppShellPhoneLayout["layout"]>
 
 const layouts: { letter: string; layout: Layout; name: string; line: string }[] = [
+  {
+    letter: "C",
+    layout: "switcher",
+    name: "Title switcher, the default",
+    line: "The page's name opens the sections in a Popup, with the sidebar's group titles; one action and the account beside it. No drawer.",
+  },
   {
     letter: "A",
     layout: "drawer",
     name: "Top bar and drawer",
-    line: "Menu, the page's name and one action. The menu opens the whole sidebar from the left.",
-  },
-  {
-    letter: "B",
-    layout: "tabs",
-    name: "Bottom tab bar",
-    line: "Four sections as tabs at the foot; More opens the rest and the account. The page's name and one action on top.",
-  },
-  {
-    letter: "C",
-    layout: "switcher",
-    name: "Title switcher",
-    line: "The page's name opens the sections in a Popup; one action and the account beside it. No drawer.",
+    line: "Menu, the page's name and one action. The menu opens the whole sidebar from the left. phoneLayout={{ layout: \"drawer\" }}.",
   },
 ]
 
-const isLayout = (value: string | null): value is Layout =>
-  value === "drawer" || value === "tabs" || value === "switcher"
+const isLayout = (value: string | null): value is Layout => value === "drawer" || value === "switcher"
 
 // One frame's page: the block in the layout and theme its address asks for.
 function PhoneFrame() {
@@ -47,7 +40,7 @@ function PhoneFrame() {
     const layout = params.get("layout")
     // Read once before paint from the frame's own address.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setFrame({ layout: isLayout(layout) ? layout : "drawer", theme: params.get("theme") === "dark" ? "dark" : "light" })
+    setFrame({ layout: isLayout(layout) ? layout : "switcher", theme: params.get("theme") === "dark" ? "dark" : "light" })
   }, [])
 
   return (
@@ -69,8 +62,9 @@ function PhoneLab() {
           Phone
         </h2>
         <p className="text-sm text-muted-foreground">
-          Three layouts for App Shell on a phone, live at 390 by 844 in Day and Night, to pick by letter. Open a row
-          for the right panel; the action opens the takeover. No block uses one yet.
+          App Shell on a phone, live at 390 by 844 in Day and Night. C, the switcher, is the default: every App
+          Shell and block uses it below 768. A, the drawer, is the other choice. Open a row for the right panel; the
+          action opens the takeover.
         </p>
       </div>
       {layouts.map(({ letter, layout, name, line }) => (
