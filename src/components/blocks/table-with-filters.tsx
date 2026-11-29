@@ -22,7 +22,10 @@ import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
 import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Field, FieldDescription, FieldGroup } from "@/components/ui/field"
 import { FilterAdd, FilterBar, FilterChip, FilterClear, FilterOptions } from "@/components/ui/filter-bar"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+import { Label } from "@/components/ui/label"
 import {
   PageHeader,
   PageHeaderActions,
@@ -37,7 +40,8 @@ import { StatusDot } from "@/components/ui/status-dot"
 // Table with filters: the Maré bookings inside the App Shell. A Page Header
 // with the count and New booking, a Filter Bar and a Search Input over a
 // Data Table that pages its rows. A row, clicked or Enter, opens the booking
-// in the right panel; Esc closes it and focus goes back to the row.
+// in the right panel; Esc closes it and focus goes back to the row. New
+// booking opens the takeover, a focused form over the whole shell.
 
 type Status = "Confirmed" | "Weather hold" | "Cancelled"
 type Level = "Beginner" | "Improver" | "Private"
@@ -186,6 +190,7 @@ function TableWithFiltersBlock() {
   const [filters, setFilters] = React.useState<Filter[]>([{ field: "Status", value: "Confirmed" }])
   const [search, setSearch] = React.useState("")
   const [openId, setOpenId] = React.useState<string | null>(null)
+  const [booking, setBooking] = React.useState(false)
   const addFilter = React.useRef<HTMLButtonElement>(null)
   const shown = bookings.filter((booking) => matches(booking, filters, search))
   const open = bookings.find((booking) => booking.id === openId)
@@ -215,10 +220,36 @@ function TableWithFiltersBlock() {
                 {shown.length} of {bookings.length} this fortnight
               </PageHeaderDescription>
             </PageHeaderContent>
-            <PageHeaderActions primary={{ label: "New booking", icon: PlusIcon }} />
+            <PageHeaderActions primary={{ label: "New booking", icon: PlusIcon, onClick: () => setBooking(true) }} />
           </PageHeaderRow>
         </PageHeader>
       }
+      takeover={{
+        open: booking,
+        onOpenChange: setBooking,
+        title: "New booking",
+        actions: <Button onClick={() => setBooking(false)}>Book lesson</Button>,
+        children: (
+          <FieldGroup>
+            {[
+              { id: "new-student", label: "Student", value: "Tomás Amaro" },
+              { id: "new-school", label: "School", value: "Ericeira" },
+              { id: "new-when", label: "When", value: "Sat 12 Dec, 09:00" },
+              { id: "new-instructor", label: "Instructor", value: "Miguel Costa" },
+            ].map(({ id, label, value }) => (
+              <Field key={id}>
+                <InputGroup>
+                  <InputGroupInput id={id} defaultValue={value} />
+                  <InputGroupAddon align="block-start">
+                    <Label htmlFor={id}>{label}</Label>
+                  </InputGroupAddon>
+                </InputGroup>
+              </Field>
+            ))}
+            <FieldDescription>The student gets a confirmation by email once the lesson is booked.</FieldDescription>
+          </FieldGroup>
+        ),
+      }}
       panel={
         open && {
           open: true,
