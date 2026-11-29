@@ -42,7 +42,7 @@ const markTone: Record<StepStatus, string> = {
   done: "bg-primary text-primary-foreground",
   current: "border border-foreground text-foreground font-medium",
   upcoming: "border border-control-edge text-muted-foreground",
-  error: "bg-destructive/10 text-destructive font-medium dark:bg-destructive/20",
+  error: "bg-destructive/10 text-destructive-ink font-medium dark:bg-destructive/20",
 }
 
 function StepperItem({

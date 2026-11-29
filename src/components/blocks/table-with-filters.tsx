@@ -24,8 +24,7 @@ import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator } from "@/co
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldDescription, FieldGroup } from "@/components/ui/field"
 import { FilterAdd, FilterBar, FilterChip, FilterClear, FilterOptions } from "@/components/ui/filter-bar"
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
-import { Label } from "@/components/ui/label"
+import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
 import {
   PageHeader,
   PageHeaderActions,
@@ -127,7 +126,7 @@ const columns = helper.columns([
   helper.accessor("price", {
     header: "Price",
     meta: { kind: "number", align: "end" },
-    cell: ({ getValue }) => <div className="text-right tabular-nums">{euros.format(getValue())}</div>,
+    cell: ({ getValue }) => <span className="tabular-nums">{euros.format(getValue())}</span>,
   }),
 ])
 
@@ -237,10 +236,7 @@ function TableWithFiltersBlock() {
             ].map(({ id, label, value }) => (
               <Field key={id}>
                 <InputGroup>
-                  <InputGroupInput id={id} defaultValue={value} />
-                  <InputGroupAddon align="block-start">
-                    <Label htmlFor={id}>{label}</Label>
-                  </InputGroupAddon>
+                  <InputGroupInput id={id} label={label} defaultValue={value} />
                 </InputGroup>
               </Field>
             ))}

@@ -11,9 +11,9 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 // The classes the ThemeProvider puts on <html> for each theme.
 const themeClass = { light: "theme-light", dark: "dark" }
 
-// Remembers the choice; follows the Mac's setting until one is made.
+// Remembers the choice; follows the system setting until one is made.
 // The new theme grows as a circle from the button to the farthest corner,
-// 400ms. Without view transitions, or with reduced motion, it swaps at once.
+// 400ms on the even curve. Without view transitions, or with reduced motion, it swaps at once.
 function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
 
@@ -43,7 +43,7 @@ function ThemeToggle() {
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
         {
           duration: motionMs("--duration-theme", 400),
-          easing: "ease-in-out",
+          easing: getComputedStyle(root).getPropertyValue("--ease-even").trim() || "ease-in-out",
           pseudoElement: "::view-transition-new(root)",
         }
       )

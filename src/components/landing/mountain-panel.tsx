@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
+
 // Ported from docs/landing/mountains-prototype.html, the range Rui picked.
 // Same noise, layers, numbers, shading, snow, mist and light. Seed 21779,
 // always, so the range looks the same on every visit.
@@ -251,7 +253,7 @@ function MountainPanel() {
     const canvas = canvasRef.current
     const ctx = canvas?.getContext("2d")
     if (!panel || !canvas || !ctx) return
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const reduce = prefersReducedMotion(panel)
 
     let field: Field | null = null
     let lightT = 0
@@ -345,7 +347,7 @@ function MountainPanel() {
   return (
     <div
       ref={panelRef}
-      className="relative z-20 mx-6 mb-8 aspect-[7/10] overflow-hidden rounded-[14px] border border-border bg-secondary sm:mx-10 sm:mb-10 lg:fixed lg:top-3 lg:right-3 lg:m-0 lg:aspect-auto lg:h-[calc(100dvh-24px)] lg:w-[calc(var(--field)-24px)] dark:bg-card"
+      className="relative z-20 mx-6 mb-8 aspect-[7/10] overflow-hidden rounded-2xl border border-border bg-secondary sm:mx-10 sm:mb-10 lg:fixed lg:top-3 lg:right-3 lg:m-0 lg:aspect-auto lg:h-[calc(100dvh-24px)] lg:w-[calc(var(--field)-24px)] dark:bg-card"
     >
       <canvas
         ref={canvasRef}

@@ -157,7 +157,7 @@ function AppShellAccountMenu({ account }: { account: AppShellAccount }) {
           <button
             type="button"
             aria-label={`Account: ${account.name}`}
-            className="flex h-12 w-full min-w-0 items-center gap-2.5 rounded-md px-2 text-left text-sm transition-colors duration-quick hover:bg-sidebar-accent aria-expanded:bg-sidebar-accent group-data-[collapsible=icon]:px-0 motion-reduce:transition-none"
+            className="flex h-12 w-full min-w-0 items-center gap-2.5 rounded-md px-2 text-left text-sm transition-colors duration-quick hover:bg-sidebar-hover aria-expanded:bg-sidebar-accent group-data-[collapsible=icon]:px-0 motion-reduce:transition-none"
           />
         }
       >
@@ -244,6 +244,13 @@ function AppShell({
   const narrow = useIsMobile()
   const panelOpen = Boolean(panel?.open)
   const takeoverOpen = Boolean(takeover?.open)
+  // The takeover stays on screen while it fades out (100, even curve).
+  const [takeoverWasOpen, setTakeoverWasOpen] = React.useState(takeoverOpen)
+  const [takeoverLeaving, setTakeoverLeaving] = React.useState(false)
+  if (takeoverWasOpen !== takeoverOpen) {
+    setTakeoverWasOpen(takeoverOpen)
+    setTakeoverLeaving(!takeoverOpen)
+  }
 
   // Opening: note the opener and move focus in. Closing: give it back.
   React.useLayoutEffect(() => {
@@ -308,7 +315,7 @@ function AppShell({
         }}
         className={cn(
           buttonVariants({ variant: "outline" }),
-          "absolute top-2 left-2 z-40 -translate-y-12 focus-visible:translate-y-0 motion-reduce:transition-none"
+          "pointer-events-none absolute top-2 left-2 z-40 opacity-0 transition-opacity duration-quick ease-drum focus-visible:pointer-events-auto focus-visible:opacity-100"
         )}
       >
         Skip to main content
@@ -400,15 +407,20 @@ function AppShell({
         </Sheet>
       )}
 
-      {takeover && takeoverOpen && (
+      {takeover && (takeoverOpen || takeoverLeaving) && (
         <div
           ref={takeoverRef}
           role="dialog"
           aria-modal="true"
           aria-label={takeover.title}
           tabIndex={-1}
+          inert={!takeoverOpen}
           data-slot="app-shell-takeover"
-          className="absolute inset-0 z-30 flex flex-col bg-background outline-none animate-in fade-in-0 duration-quick ease-drum"
+          data-leaving={takeoverOpen ? undefined : ""}
+          onAnimationEnd={(event) => {
+            if (event.target === event.currentTarget && !takeoverOpen) setTakeoverLeaving(false)
+          }}
+          className="absolute inset-0 z-30 flex flex-col bg-background outline-none animate-in fade-in-0 duration-quick ease-drum data-leaving:animate-out data-leaving:fade-out-0 data-leaving:duration-overlay data-leaving:ease-even"
         >
           <div className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-3">
             <Button variant="ghost" size="icon-sm" aria-label={`Close ${takeover.title}`} onClick={() => takeover.onOpenChange(false)}>

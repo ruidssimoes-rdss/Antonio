@@ -44,7 +44,7 @@ function FilterChip({
         size="icon-xs"
         aria-label={`Remove filter ${field} ${value}`}
         onClick={onRemove}
-        className="size-5 rounded-full text-muted-foreground hover:bg-selected hover:text-foreground"
+        className="size-5 rounded-full text-muted-foreground hover:bg-tint-secondary hover:text-foreground"
       >
         <XIcon />
       </Button>

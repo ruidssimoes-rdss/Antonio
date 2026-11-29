@@ -32,6 +32,7 @@ import { StageThemeProvider } from "@/components/ui/stage-theme"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { motionMs } from "@/components/ui/use-fluid-hover"
+import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 type Width = "phone" | "tablet" | "full"
 
@@ -248,7 +249,7 @@ function useFrameResize(width: Width) {
     before.current = null
     if (!el || from === null) return
     const to = el.offsetWidth
-    if (from === to || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (from === to || prefersReducedMotion(el)) return
     const styles = getComputedStyle(document.documentElement)
     el.getAnimations().forEach((animation) => animation.cancel())
     el.animate(

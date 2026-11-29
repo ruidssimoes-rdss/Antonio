@@ -23,8 +23,7 @@ import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm }
 import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu"
 import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from "@/components/ui/field"
 import { HoldToConfirm } from "@/components/ui/hold-to-confirm"
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
-import { Label } from "@/components/ui/label"
+import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
 import { NavItem, NavList } from "@/components/ui/nav-item"
 import {
   PageHeader,
@@ -180,23 +179,23 @@ function SettingsBlock() {
             <FieldGroup>
               <Field>
                 <InputGroup>
-                  <InputGroupInput id="settings-name" value={values.name} onChange={(event) => set("name", event.target.value)} />
-                  <InputGroupAddon align="block-start">
-                    <Label htmlFor="settings-name">School name</Label>
-                  </InputGroupAddon>
+                  <InputGroupInput
+                    id="settings-name"
+                    label="School name"
+                    value={values.name}
+                    onChange={(event) => set("name", event.target.value)}
+                  />
                 </InputGroup>
               </Field>
               <Field>
                 <InputGroup>
                   <InputGroupInput
                     id="settings-email"
+                    label="Contact email"
                     type="email"
                     value={values.email}
                     onChange={(event) => set("email", event.target.value)}
                   />
-                  <InputGroupAddon align="block-start">
-                    <Label htmlFor="settings-email">Contact email</Label>
-                  </InputGroupAddon>
                 </InputGroup>
                 <FieldDescription>Students write here about a lesson.</FieldDescription>
               </Field>
@@ -306,6 +305,7 @@ function SettingsBlock() {
           count={changes}
           noun={changes === 1 ? "unsaved change" : "unsaved changes"}
           aria-label="Unsaved changes"
+          clearLabel="Discard changes"
           onClear={() => setValues(base)}
         >
           <Button variant="ghost" onClick={() => setValues(base)}>

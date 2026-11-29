@@ -25,7 +25,7 @@ const menuMotion =
 // tint on them; their key caps take the red text always, and a red fill while
 // the row is highlighted.
 const menuRow =
-  "relative flex h-[30px] cursor-default items-center gap-2.5 rounded-md px-2 text-sm outline-hidden select-none data-inset:pl-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5 *:[svg]:text-muted-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:*:[svg]:text-destructive [&[data-variant=destructive]_[data-slot=kbd]]:text-destructive [&[data-variant=destructive][data-highlighted]_[data-slot=kbd]]:bg-destructive/15 dark:[&[data-variant=destructive][data-highlighted]_[data-slot=kbd]]:bg-destructive/25"
+  "relative flex h-[30px] cursor-default items-center gap-2.5 rounded-md px-2 text-sm outline-hidden select-none data-inset:pl-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5 *:[svg]:text-muted-foreground data-[variant=destructive]:text-destructive-ink data-[variant=destructive]:*:[svg]:text-destructive-ink [&[data-variant=destructive]_[data-slot=kbd]]:text-destructive-ink [&[data-variant=destructive][data-highlighted]_[data-slot=kbd]]:bg-destructive/15 dark:[&[data-variant=destructive][data-highlighted]_[data-slot=kbd]]:bg-destructive/25"
 
 // The one hover highlight inside a menu's paper (António's fluid hover): it
 // follows the highlighted row, pointer and keyboard both, 150ms on the drum
