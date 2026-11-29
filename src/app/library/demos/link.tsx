@@ -21,6 +21,25 @@ function LinkDemo() {
           </Link>
         </div>
       </Row>
+      <Row label="Quiet, in a list of links">
+        <ul className="flex flex-col gap-2 text-sm">
+          <li>
+            <Link variant="quiet" href="#">
+              Beginner lessons
+            </Link>
+          </li>
+          <li>
+            <Link variant="quiet" href="#">
+              Gift a lesson
+            </Link>
+          </li>
+          <li>
+            <Link variant="quiet" href="#">
+              Instructors
+            </Link>
+          </li>
+        </ul>
+      </Row>
       <Row label="External: opens a new tab">
         <div className="flex flex-col gap-3 text-sm">
           <p className="leading-5 text-muted-foreground">

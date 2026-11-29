@@ -2938,6 +2938,143 @@
       ]
     },
     {
+      "name": "site-nav",
+      "type": "registry:block",
+      "title": "Site nav",
+      "description": "The top of a site: the brand, four links with the current one marked, one action; on a phone the links fold into a Sheet.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/brand-mark",
+        "@antonio/button",
+        "@antonio/nav-item",
+        "@antonio/navigation-menu",
+        "@antonio/sheet",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/site-nav.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/site-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer",
+      "type": "registry:block",
+      "title": "Footer",
+      "description": "The end of a site: the brand and one line, three columns of quiet links, the small print under a rule.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/brand-mark",
+        "@antonio/link",
+        "@antonio/separator",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/footer.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-header",
+      "type": "registry:block",
+      "title": "Section header",
+      "description": "The head of a part of a page: a title, one short line and an optional action, on the start side or centred.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/page-header"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/section-header.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/section-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq",
+      "type": "registry:block",
+      "title": "FAQ",
+      "description": "A Section header and six questions in an Accordion, in one column or beside the header on wide screens.",
+      "registryDependencies": [
+        "@antonio/accordion",
+        "@antonio/page-header",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/faq.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/faq.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-grid",
+      "type": "registry:block",
+      "title": "Feature grid",
+      "description": "A Section header and six plain Cards, three across, each with an icon or a picture on top.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/aspect-ratio",
+        "@antonio/card",
+        "@antonio/page-header"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/feature-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/feature-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "steps",
+      "type": "registry:block",
+      "title": "Steps",
+      "description": "A Section header and how something works in four numbered steps, across on wide screens, down on a phone.",
+      "registryDependencies": [
+        "@antonio/page-header",
+        "@antonio/stepper"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/steps.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pricing",
+      "type": "registry:block",
+      "title": "Pricing",
+      "description": "A Section header with a monthly or yearly switch, three plans as plain Cards, the popular one marked.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/badge",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/page-header",
+        "@antonio/rolling-counter",
+        "@antonio/segmented-control",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/pricing.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/pricing.tsx"
+        }
+      ]
+    },
+    {
       "name": "antonio-all",
       "type": "registry:item",
       "title": "Every piece",

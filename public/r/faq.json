@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faq",
+  "title": "FAQ",
+  "description": "A Section header and six questions in an Accordion, in one column or beside the header on wide screens.",
+  "registryDependencies": [
+    "@antonio/accordion",
+    "@antonio/page-header",
+    "@antonio/text"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/faq.tsx",
+      "content": "\"use client\"\n\nimport { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from \"@/components/ui/accordion\"\nimport {\n  PageHeader,\n  PageHeaderContent,\n  PageHeaderDescription,\n  PageHeaderTitle,\n} from \"@/components/ui/page-header\"\nimport { Text } from \"@/components/ui/text\"\n\n// FAQ: a Section header and six Maré questions in an Accordion, the first\n// answer open. Two states: one column, the questions under the header; and\n// two columns, the header on the start side and the questions beside it from\n// 1024px (stacked below).\n\ntype FaqState = \"one-column\" | \"two-columns\"\n\nconst questions = [\n  {\n    question: \"What happens when the sea says no?\",\n    answer:\n      \"Every lesson sits on a weather hold. The school checks the forecast the evening before; when waves are too big or too flat, the lesson moves to the next free slot or the payment comes back in full.\",\n  },\n  {\n    question: \"Is the gear included?\",\n    answer: \"Board, wetsuit and leash come with every lesson, sized at booking. Bring a towel, sun cream and water.\",\n  },\n  {\n    question: \"Can a first timer join?\",\n    answer:\n      \"Yes. Beginner lessons start on the sand, then move to white water on soft boards, with one instructor for every five students.\",\n  },\n  {\n    question: \"How early is arrival?\",\n    answer: \"Fifteen minutes before the start, to change and meet the instructor. In Ericeira the meeting point is the Foz do Lizandro car park.\",\n  },\n  {\n    question: \"Can a lesson move or be cancelled?\",\n    answer: \"Free of charge up to 24 hours before, from the booking page. After that, a lesson can still move once.\",\n  },\n  {\n    question: \"Do lessons run in winter?\",\n    answer: \"All year. The water sits near 14 degrees in winter, so wetsuits are thicker and lessons run a little shorter.\",\n  },\n]\n\nfunction FaqBlock({ state }: { state?: FaqState }) {\n  const twoColumns = (state ?? \"one-column\") === \"two-columns\"\n  return (\n    <section className=\"mx-auto w-full max-w-6xl px-6 py-16 md:py-24\">\n      <div className={twoColumns ? \"grid gap-10 lg:grid-cols-3 lg:gap-16\" : \"mx-auto flex max-w-2xl flex-col gap-10\"}>\n        <PageHeader align={twoColumns ? \"start\" : \"center\"}>\n          <PageHeaderContent>\n            <PageHeaderTitle level={2}>Before the first lesson</PageHeaderTitle>\n            <PageHeaderDescription>Weather, gear, levels, and what happens when plans change.</PageHeaderDescription>\n          </PageHeaderContent>\n        </PageHeader>\n        <Accordion defaultValue={[questions[0].question]} className={twoColumns ? \"lg:col-span-2\" : undefined}>\n          {questions.map(({ question, answer }) => (\n            <AccordionItem key={question} value={question}>\n              <AccordionTrigger>{question}</AccordionTrigger>\n              <AccordionContent>\n                <Text>{answer}</Text>\n              </AccordionContent>\n            </AccordionItem>\n          ))}\n        </Accordion>\n      </div>\n    </section>\n  )\n}\n\nexport { FaqBlock }\nexport type { FaqState }\n",
+      "type": "registry:component",
+      "target": "@components/blocks/faq.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

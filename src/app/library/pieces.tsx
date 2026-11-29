@@ -856,6 +856,7 @@ import {
       "Footer actions sit at the end, Secondary before Primary.",
       "Look: default (the title pill and the footer rule) or plain (the border and the content only), for quieter cards in a grid.",
       "CardIcon, first in the header, marks what kind of thing the card is. CardMedia, first in the card, puts a picture on its top edge. Both work with either look.",
+      "Until its picture covers it, CardMedia shows the muted fill, with any icon inside in the muted text colour.",
     ],
   },
   {
@@ -1927,12 +1928,16 @@ const items: LightboxItem[] = [
 
 <Link href="https://status.mare.pt" external>Maré status page</Link>
 
+// Quiet, in a list of links like a footer's
+<Link variant="quiet" href="/instructors">Instructors</Link>
+
 // With the app's router link
 <Link render={<RouterLink href="/bookings" />}>Bookings</Link>`,
     use: [
       "Going somewhere: a page, a section or another site. For doing something, use Button.",
       "External links open a new tab and say so to screen readers.",
       "Visited links look the same as the rest.",
+      "Quiet is for a list of links, like a site's footer: muted until hovered, no underline.",
     ],
   },
   {
@@ -2343,9 +2348,20 @@ import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components
       primary={{ label: "Tag release" }}
     />
   </PageHeaderRow>
+</PageHeader>
+
+// Centred, heading a section of a site, its title an h2
+<PageHeader align="center">
+  <PageHeaderRow>
+    <PageHeaderContent>
+      <PageHeaderTitle level={2}>Lessons for every tide</PageHeaderTitle>
+      <PageHeaderDescription>Small groups on seven beaches.</PageHeaderDescription>
+    </PageHeaderContent>
+  </PageHeaderRow>
 </PageHeader>`,
     use: [
       "Once at the top of each page, with the one main action on the end.",
+      "On a site, align center heads a section where what follows is centred too; level sets the heading tag (one h1 a page, h2 for each section).",
       "It answers its own width: under 448px the secondary actions fold into a More menu.",
       "Leave the Breadcrumb out on top level pages.",
     ],
@@ -3199,11 +3215,18 @@ import { Spinner } from "@/components/ui/spinner"
 
 <Stepper orientation="vertical" aria-label="Setup steps">
   <StepperItem status="error" title="Connect payouts" description="The bank did not answer." />
+</Stepper>
+
+// Plain, for how something works: no status; across from 672px, down below
+<Stepper look="plain" orientation="responsive" aria-label="How booking works">
+  <StepperItem title="Pick a beach" description="Seven schools, Ericeira to Sagres." />
+  <StepperItem title="Meet on the sand" description="Fifteen minutes early." />
 </Stepper>`,
     use: [
       "A flow of three to six steps, like a setup or an import, so people see how far they are.",
       "Horizontal over a form, vertical beside it or for longer step names.",
       "For one question at a time, use Questionnaire.",
+      "Look plain explains rather than tracks: every step the same numbered mark, no status. Orientation responsive answers the Stepper's own width.",
     ],
   },
   {
@@ -3325,10 +3348,15 @@ import { Text } from "@/components/ui/text"
 
 <Text>
   New to Maré? <Link href="/sign-up">Create an account</Link>
-</Text>`,
+</Text>
+
+<Text variant="strong">Maré</Text>
+<Text variant="small">© 2026 Maré, Lisbon</Text>
+<Text variant="figure">€180</Text>`,
     use: [
       "A line that is not a label, a description or an error: the way to the other form, a sent message.",
       "Under a field use Field Description; for a page's subtitle use Page Header.",
+      "Variants for a site: strong (a name beside its Brand Mark, a column's heading), small (the small print) and figure (one large number, like a price).",
     ],
   },
   {
