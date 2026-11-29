@@ -138,7 +138,9 @@ function MiniatureWell({ awake, children }: { awake: boolean; children: ReactNod
     return () => observer.disconnect()
   }, [])
 
-  // Fits the miniature's own size into the well, never above 1. The scale
+  // Fits the miniature's own size into the well, never above the well's
+  // height over 150 (miniatures are drawn for a 150 well, so in the
+  // Library's 190 well they grow in proportion). The scale
   // waits for the fonts and a frame, so pieces that measure themselves on
   // mount (Data Table's columns) measure at full size, not scaled.
   useEffect(() => {
@@ -149,7 +151,7 @@ function MiniatureWell({ awake, children }: { awake: boolean; children: ReactNod
       const width = piece.offsetWidth
       const height = piece.offsetHeight
       if (!width || !height) return
-      setScale(Math.min(1, (box.clientWidth - inset * 2) / width, (box.clientHeight - inset * 2) / height))
+      setScale(Math.min(box.clientHeight / 150, (box.clientWidth - inset * 2) / width, (box.clientHeight - inset * 2) / height))
     }
     const observer = new ResizeObserver(fit)
     let frame = 0
@@ -210,7 +212,7 @@ function LiveTile({
 
   if (!Mini) {
     return (
-      <Tile href={href} name={name} tag={tag}>
+      <Tile href={href} name={name} tag={tag} large>
         <TileIcon>{icon}</TileIcon>
       </Tile>
     )
@@ -233,7 +235,7 @@ function LiveTile({
       onFocus={(event: FocusEvent<HTMLElement>) => event.target.matches(":focus-visible") && wake()}
       onBlur={sleep}
     >
-      <Tile href={href} name={name} tag={tag}>
+      <Tile href={href} name={name} tag={tag} large>
         <MiniatureWell awake={awake}>
           <Mini key={rest} awake={awake} />
         </MiniatureWell>
@@ -3037,11 +3039,12 @@ function PromptBoxMini({ awake }: MiniatureProps) {
 
 // Batch 08: App Shell. Drawn with the Sidebar's and Nav item's own pieces:
 // brand, nav and account at the left, the bar and a page in the middle.
-// Awake: a booking is picked and the right panel fades in beside the page.
+// Cropped (Batch 11) to the sidebar, the bar and the page, so it reads in
+// the tile; the right panel is left out. Awake: a booking is picked.
 function AppShellMini({ awake }: MiniatureProps) {
   const rows = ["Marta Silva", "Leonor Santos", "Tomás Amaro"]
   return (
-    <div className="flex h-72 w-136 overflow-hidden rounded-lg border bg-background text-left">
+    <div className="flex h-52 w-96 overflow-hidden rounded-lg border bg-background text-left">
       <div className="flex w-44 shrink-0 flex-col border-r bg-sidebar p-2 text-sidebar-foreground">
         <div className="flex h-12 items-center gap-2.5 px-2">
           <span className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground [&_svg]:size-4">
@@ -3079,18 +3082,6 @@ function AppShellMini({ awake }: MiniatureProps) {
               </NavItem>
             ))}
           </div>
-        </div>
-      </div>
-      <div
-        className={cn(
-          "flex w-40 shrink-0 flex-col border-l transition-opacity duration-quick ease-drum",
-          awake ? "opacity-100" : "opacity-0"
-        )}
-      >
-        <div className="flex h-12 items-center border-b px-4 text-sm font-medium">Marta Silva</div>
-        <div className="flex flex-col gap-1 p-4 text-sm">
-          <span className="text-muted-foreground">School</span>
-          <span>Ericeira</span>
         </div>
       </div>
     </div>
