@@ -20,9 +20,11 @@ function PieceView({
   prompt,
   prev,
   next,
+  tall,
   children,
 }: {
   previewHref: string | null
+  tall?: boolean
   name: string
   description: string
   code: string
@@ -63,7 +65,7 @@ function PieceView({
           <span className="text-muted-foreground">{description}</span>
         </h1>
 
-        <Workbench previewHref={previewHref} code={code} prompt={prompt}>
+        <Workbench previewHref={previewHref} code={code} prompt={prompt} tall={tall}>
           {children}
         </Workbench>
 
