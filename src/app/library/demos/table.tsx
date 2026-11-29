@@ -25,7 +25,7 @@ const total = (key: "lessons" | "students") => schools.reduce((sum, school) => s
 // take the muted fill on hover; the selected row keeps the selected fill.
 function TableDemo() {
   return (
-    <Table className="w-xl max-w-full">
+    <Table className="w-full max-w-xl">
       <TableHeader>
         <TableRow>
           <TableHead>School</TableHead>
