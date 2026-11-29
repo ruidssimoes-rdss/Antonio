@@ -47,6 +47,11 @@ ${install.brand}
 - Day and Night, always. No pure black. Night ceiling: no Night colour is lighter than #e2e2e1.
 - Example content lives in one world: Maré, a Lisbon company whose app books surf lessons. António Ferreira is Head of Product.
 - No em or en dashes in copy, comments or docs.
+- Blocks follow four habits, so an improved piece flows into every block on its own:
+  1. Blocks import pieces and never paste their code in.
+  2. No one-off styling inside blocks: only layout classes (flex, grid, gap, padding, margin, sizes, position, alignment). A block that needs something new gets it as a piece change.
+  3. Piece APIs stay stable: props are added, never renamed or removed.
+  4. Every block has a quick visual check, so a piece change that shifts a block shows up at once.
 
 ## Library
 

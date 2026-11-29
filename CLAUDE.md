@@ -13,3 +13,8 @@
 - Never push, deploy or add a remote unless Rui says so in that message.
 - Rui looks at every step before the next one.
 - Icons: iconmcp only, vendored in src/components/icons.tsx. After any shadcn add, change its lucide imports to @/components/icons and add any missing icon from iconmcp; lucide-react is not installed.
+- Blocks rules (Rui's four habits; docs/blocks.md says how each is checked). Why: blocks use pieces only through their props and the tokens, so an improved Button or Table flows into every block and shell on its own.
+  1. Blocks import pieces and never paste their code in.
+  2. No one-off styling inside blocks: if a block needs something new, it becomes a piece change.
+  3. Piece APIs stay stable: add props, never rename or remove one (a removal needs Rui's word).
+  4. Every block has a quick visual check, so a piece change that shifts a block shows up at once.
