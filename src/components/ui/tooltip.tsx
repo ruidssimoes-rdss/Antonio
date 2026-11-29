@@ -70,13 +70,14 @@ function TooltipContent({
   alignOffset = 0,
   collisionAvoidance,
   collisionPadding,
+  anchor,
   hint,
   children,
   ...props
 }: TooltipPrimitive.Popup.Props &
   Pick<
     TooltipPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset" | "collisionAvoidance" | "collisionPadding"
+    "align" | "alignOffset" | "side" | "sideOffset" | "collisionAvoidance" | "collisionPadding" | "anchor"
   > & { hint?: string }) {
   const reducedScope = useReducedMotionAttribute()
   const stage = useStageTheme()
@@ -89,6 +90,7 @@ function TooltipContent({
         sideOffset={sideOffset ?? (hint ? 6 : 9)}
         collisionAvoidance={collisionAvoidance}
         collisionPadding={collisionPadding}
+        anchor={anchor}
         className="isolate z-50"
       >
         <TooltipPrimitive.Popup
