@@ -2960,6 +2960,26 @@
       ]
     },
     {
+      "name": "footer",
+      "type": "registry:block",
+      "title": "Footer",
+      "description": "The end of a site: the brand and one line, three columns of quiet links, the small print under a rule.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/brand-mark",
+        "@antonio/link",
+        "@antonio/separator",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/footer.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/footer.tsx"
+        }
+      ]
+    },
+    {
       "name": "antonio-all",
       "type": "registry:item",
       "title": "Every piece",
