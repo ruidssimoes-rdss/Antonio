@@ -3,6 +3,7 @@ import type { ComponentType } from "react"
 import {
   AccordionOpenIcon,
   AlertDialogIcon,
+  AppShellIcon,
   BarChartIcon,
   BellIcon,
   BoldIcon,
@@ -116,6 +117,7 @@ import { AccordionDemo } from "./demos/accordion"
 import { ActionBarDemo } from "./demos/action-bar"
 import { AlertDemo } from "./demos/alert"
 import { AlertDialogDemo } from "./demos/alert-dialog"
+import { AppShellDemo } from "./demos/app-shell"
 import { AspectRatioDemo } from "./demos/aspect-ratio"
 import { AttachmentDemo } from "./demos/attachment"
 import { AutocompleteDemo } from "./demos/autocomplete"
@@ -378,6 +380,68 @@ import { Button } from "@/components/ui/button"
       "Confirming actions that delete, publish or cannot be undone.",
       "It cannot be closed by clicking outside, so people must choose.",
       "Use Dialog when the modal holds a form or content instead of a decision.",
+    ],
+  },
+  {
+    slug: "app-shell",
+    name: "App Shell",
+    group: "Layout",
+    added: "2026-11-29",
+    icon: AppShellIcon,
+    description: "The frame of an app: Sidebar with brand, nav and account, the main panel, a right panel and a full takeover.",
+    Demo: AppShellDemo,
+    code: `import { CalendarIcon, HomeIcon, LogOutIcon, WavesIcon } from "@/components/icons"
+import { AppShell } from "@/components/ui/app-shell"
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
+import { PageHeader, PageHeaderContent, PageHeaderRow, PageHeaderTitle } from "@/components/ui/page-header"
+
+// Give it the window's height. Below 1024 the sidebar is a Sheet,
+// below 768 the right panel too.
+<div className="h-svh">
+  <AppShell
+    id="mare-admin"
+    brand={{ name: "Maré", detail: "Admin", logo: <WavesIcon /> }}
+    nav={[
+      { label: "Overview", icon: HomeIcon, href: "/" },
+      { label: "Bookings", icon: CalendarIcon, href: "/bookings", active: true, count: "104" },
+    ]}
+    account={{
+      name: "António Ferreira",
+      detail: "Head of Product",
+      initials: "AF",
+      menu: (
+        <DropdownMenuItem>
+          <LogOutIcon />
+          Sign out
+        </DropdownMenuItem>
+      ),
+    }}
+    title="Bookings"
+    header={
+      <PageHeader>
+        <PageHeaderRow>
+          <PageHeaderContent>
+            <PageHeaderTitle>Bookings</PageHeaderTitle>
+          </PageHeaderContent>
+        </PageHeaderRow>
+      </PageHeader>
+    }
+    panel={{
+      open: Boolean(booking),
+      onOpenChange: (open) => !open && setBooking(null),
+      title: "Marta Silva",
+      description: "MR-2041",
+      children: <BookingDetails />,
+    }}
+    takeover={{ open: adding, onOpenChange: setAdding, title: "New lesson slot", children: <SlotForm /> }}
+  >
+    <BookingList onPick={setBooking} />
+  </AppShell>
+</div>`,
+    use: [
+      "Once per app, around every signed in page. The brand's name and logo are props; their colour comes from the brand layer.",
+      "The right panel for details of one thing beside its list. Esc closes it and focus goes back to the row.",
+      "The takeover for one focused task, like a form that needs the whole screen. Keep it short, with one main action.",
     ],
   },
   {

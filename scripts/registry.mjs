@@ -265,7 +265,7 @@ items.push(
     name: "use-mobile",
     type: "registry:hook",
     title: "useIsMobile",
-    description: "True below 768px.",
+    description: "True below 768px, or below the breakpoint it is given.",
     ...needsOf("src/hooks/use-mobile.ts", "use-mobile"),
     files: [{ path: "src/hooks/use-mobile.ts", type: "registry:hook" }],
   },
