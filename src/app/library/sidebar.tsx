@@ -100,14 +100,23 @@ function fold(text: string) {
 // The scroll ticks take the sidebar's right 18px (4px in, 14px at their
 // widest) once the list scrolls. Then the rows end 10px before them, the same
 // as the text's inset on the left, so the hover and active fills never touch
-// a tick. Row tooltips open to the left, or above when there is no room
-// there, and never into the ticks' 18px.
+// a tick. Row tooltips open above (a mark's above the mark, so never over
+// its row's name), below only when there is no room above, shifted to stay
+// inside the sidebar and never into the ticks' 18px.
 const tickRoom = 18
 
 const clearOfTicks = {
-  side: "left",
-  collisionAvoidance: { side: "flip", align: "shift", fallbackAxisSide: "start" },
+  side: "top",
+  collisionAvoidance: { side: "flip", align: "shift", fallbackAxisSide: "none" },
   collisionPadding: { top: 5, right: tickRoom, bottom: 5, left: 5 },
+} as const
+
+// A mark's tooltip sits above the mark with its end at the row's end, 10px
+// past the mark (the row's own padding), so it stays inside the sidebar.
+const markClearOfTicks = {
+  ...clearOfTicks,
+  align: "end",
+  alignOffset: -10,
 } as const
 
 // A cut name's full text opens above, from the name's start, no wider than
@@ -142,7 +151,7 @@ function Rows({ links, className }: { links: SidebarLink[]; className?: string }
           >
             {active && icon}
             <TruncateLine tooltip={fullNameClearOfTicks}>{name}</TruncateLine>
-            <ChangeTag page={href} className="ml-auto" tooltip={clearOfTicks} />
+            <ChangeTag page={href} className="ml-auto" tooltip={markClearOfTicks} />
           </Link>
         )
       })}
