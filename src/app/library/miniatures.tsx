@@ -3094,7 +3094,7 @@ function AppShellMini({ awake }: MiniatureProps) {
 function AnimatedIconMini({ awake }: MiniatureProps) {
   return (
     <div className="flex items-center gap-4">
-      {(["library", "layers", "motion-path", "layout-bento"] as const).map((name) => (
+      {(["library", "layers", "motion", "layout-bento"] as const).map((name) => (
         <AnimatedIcon key={name} name={name} className="size-7" />
       ))}
       <span className="flex size-11 items-center justify-center rounded-lg bg-muted">

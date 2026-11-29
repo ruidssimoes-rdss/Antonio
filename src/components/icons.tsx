@@ -1181,6 +1181,28 @@ function MotionPathIcon(props: IconProps) {
   )
 }
 
+// ICONMCP: swap for the library icon when it ships
+// Motion: a ring with a centre dot inside an outer ring of eight short
+// dashes (requested from iconmcp, not in the library yet). Drawn on its 16
+// grid with its 1px stroke and round caps, from radio-button's ring and dot
+// and circle-dotted's outer ring (r 5.75), as eight arcs of 22.5 degrees.
+function MotionRingIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M6.878 2.36 A5.75 5.75 0 0 1 9.122 2.36" />
+      <path d="M11.195 3.219 A5.75 5.75 0 0 1 12.781 4.805" />
+      <path d="M13.64 6.878 A5.75 5.75 0 0 1 13.64 9.122" />
+      <path d="M12.781 11.195 A5.75 5.75 0 0 1 11.195 12.781" />
+      <path d="M9.122 13.64 A5.75 5.75 0 0 1 6.878 13.64" />
+      <path d="M4.805 12.781 A5.75 5.75 0 0 1 3.219 11.195" />
+      <path d="M2.36 9.122 A5.75 5.75 0 0 1 2.36 6.878" />
+      <path d="M3.219 4.805 A5.75 5.75 0 0 1 4.805 3.219" />
+      <circle cx="8" cy="8" r="3" />
+      <circle cx="8" cy="8" r="1" fill="currentColor" stroke="none" />
+    </Icon>
+  )
+}
+
 function MouseScrollIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -2351,6 +2373,7 @@ export {
   MoonIcon,
   MoreHorizontalIcon,
   MotionPathIcon,
+  MotionRingIcon,
   MouseScrollIcon,
   ScrollDepthIcon,
   NumberFieldIcon,

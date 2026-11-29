@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "cn"
 
-import { LayersIcon, LayoutBentoIcon, LibraryIcon, MotionPathIcon } from "@/components/icons"
+import { LayersIcon, LayoutBentoIcon, LibraryIcon, MotionRingIcon } from "@/components/icons"
 import { PieceSearch, type SearchPiece } from "@/components/piece-search"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
@@ -16,7 +16,7 @@ import { useMergedRefs } from "@/components/ui/use-genie"
 const sections = [
   { href: "/library", name: "Library", hint: "Every piece, A to Z", Icon: LibraryIcon },
   { href: "/foundations", name: "Foundations", hint: "Colour, type, size and shape", Icon: LayersIcon },
-  { href: "/motion", name: "Motion", hint: "Curves, springs and timings", Icon: MotionPathIcon },
+  { href: "/motion", name: "Motion", hint: "Curves, springs and timings", Icon: MotionRingIcon },
   { href: "/blocks", name: "Blocks", hint: "Ready-made screens", Icon: LayoutBentoIcon },
 ]
 

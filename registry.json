@@ -559,7 +559,7 @@
       "name": "animated-icon",
       "type": "registry:ui",
       "title": "Animated Icon",
-      "description": "An icon whose own parts move once, when its control is hovered or focused. A lab: not used on the site yet.",
+      "description": "An icon whose own parts move once, when its control is hovered or focused. The header tabs and every copy swap use it.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -920,7 +920,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "@antonio/antonio-icons",
+        "@antonio/animated-icon",
         "@antonio/button"
       ],
       "files": [
@@ -1066,12 +1066,12 @@
       "name": "copy-button",
       "type": "registry:ui",
       "title": "Copy Button",
-      "description": "A button that copies a value and shows a tick for a moment, and Snippet, a one line command with copy.",
+      "description": "A button that copies a value and shows the copied icon for a moment, and Snippet, a one line command with copy.",
       "dependencies": [
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "@antonio/antonio-icons",
+        "@antonio/animated-icon",
         "@antonio/button"
       ],
       "files": [

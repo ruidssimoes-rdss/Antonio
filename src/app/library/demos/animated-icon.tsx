@@ -10,7 +10,7 @@ import { Row } from "./row"
 const icons: { name: AnimatedIconName; label: string }[] = [
   { name: "library", label: "Library" },
   { name: "layers", label: "Foundations" },
-  { name: "motion-path", label: "Motion" },
+  { name: "motion", label: "Motion" },
   { name: "layout-bento", label: "Blocks" },
 ]
 

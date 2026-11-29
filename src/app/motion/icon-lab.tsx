@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { LayersIcon, LayoutBentoIcon, LibraryIcon, MotionPathIcon, type IconComponent } from "@/components/icons"
+import { LayersIcon, LayoutBentoIcon, LibraryIcon, MotionRingIcon, type IconComponent } from "@/components/icons"
 import { AnimatedCopyCheck, AnimatedIcon, type AnimatedIconName } from "@/components/ui/animated-icon"
 import { Button } from "@/components/ui/button"
 
@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button"
 const tabs: { name: AnimatedIconName; label: string; Static: IconComponent }[] = [
   { name: "library", label: "Library", Static: LibraryIcon },
   { name: "layers", label: "Foundations", Static: LayersIcon },
-  { name: "motion-path", label: "Motion", Static: MotionPathIcon },
+  { name: "motion", label: "Motion", Static: MotionRingIcon },
   { name: "layout-bento", label: "Blocks", Static: LayoutBentoIcon },
 ]
 
@@ -79,7 +79,7 @@ function AnimatedIconsStage() {
           <span className="text-sm text-muted-foreground">Static:</span>
           <div className="flex items-center gap-5 text-foreground">
             {tabs.map(({ name, Static }) => (
-              <Static key={name} className="size-3.5" />
+              <Static key={name} data-static-icon={name} className="size-3.5" />
             ))}
           </div>
         </div>
@@ -93,7 +93,7 @@ function AnimatedIconsStage() {
               <Button variant="ghost" size="icon-lg" aria-label={label} className="size-11">
                 <AnimatedIcon name={name} className="size-7" />
               </Button>
-              <Static className="size-7 text-muted-foreground" />
+              <Static data-static-icon={name} className="size-7 text-muted-foreground" />
             </div>
           ))}
         </div>

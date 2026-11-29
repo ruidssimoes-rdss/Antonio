@@ -483,7 +483,7 @@ import { AnimatedCopyCheck, AnimatedIcon } from "@/components/ui/animated-icon"
 
 // Library: the leaning book stands up and leans back, 400
 // Foundations: the top layer lifts 1.5px and settles, 300
-// Motion: a ripple runs along the dots to the end, 400
+// Motion: the outer dashes turn one dash step (45 degrees), 400, even
 // Blocks: the tiles press in one after the other, 400
 
 <Button variant="ghost" size="icon" aria-label="Copy booking code">
