@@ -9,7 +9,11 @@ import { cn } from "cn"
 // Three more variants for a site's pages: strong, in the text colour at
 // weight 500 (an app's name beside its Brand Mark, a column's heading);
 // small, the 12px size (the small print under a footer); figure, one large
-// number in tabular figures, as a Stat Card shows it (a plan's price).
+// number in tabular figures, as a Stat Card shows it, at 24. The figure
+// takes size "display" for the display step, 32 (a plan's price on a
+// pricing page); other variants ignore size. trim starts the line at the
+// top of its capitals instead of the top of its line, so the words line up
+// with a box beside them (a footer's column names with the Brand Mark).
 
 const textVariants = {
   default: "text-sm text-muted-foreground",
@@ -18,16 +22,32 @@ const textVariants = {
   figure: "text-2xl font-medium text-foreground tabular-nums",
 } as const
 
+// The display step's own tokens, spelled out: the class merger reads
+// "text-display" as a colour and drops it beside text-foreground.
+const figureDisplay =
+  "text-[length:var(--text-display)] leading-(--text-display--line-height) tracking-(--text-display--letter-spacing) font-medium text-foreground tabular-nums"
+
 function Text({
   className,
   variant = "default",
+  size = "default",
+  trim = false,
   ...props
-}: React.ComponentProps<"p"> & { variant?: keyof typeof textVariants }) {
+}: React.ComponentProps<"p"> & {
+  variant?: keyof typeof textVariants
+  size?: "default" | "display"
+  trim?: boolean
+}) {
   return (
     <p
       data-slot="text"
       data-variant={variant}
-      className={cn("empty:absolute", textVariants[variant], className)}
+      className={cn(
+        "empty:absolute",
+        variant === "figure" && size === "display" ? figureDisplay : textVariants[variant],
+        trim && "[text-box:trim-start_cap_alphabetic]",
+        className
+      )}
       {...props}
     />
   )
