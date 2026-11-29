@@ -1,0 +1,2692 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "antonio",
+  "homepage": "http://localhost:3270",
+  "items": [
+    {
+      "name": "antonio-theme",
+      "type": "registry:theme",
+      "title": "António theme",
+      "description": "Every António token, Day and Night: the warm grey scale, colours, radii, type sizes, the motion curves and durations, the Night ceiling, the custom variants and the focus rules.",
+      "dependencies": [
+        "tw-animate-css@^1.4.0",
+        "shadcn@^4.23.1"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-font",
+        "@antonio/utils"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "font-sans": "var(--font-sans)",
+          "font-mono": "var(--font-geist-mono)",
+          "font-heading": "var(--font-sans)",
+          "color-sidebar-ring": "var(--sidebar-ring)",
+          "color-sidebar-border": "var(--sidebar-border)",
+          "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
+          "color-sidebar-accent": "var(--sidebar-accent)",
+          "color-sidebar-primary-foreground": "var(--sidebar-primary-foreground)",
+          "color-sidebar-primary": "var(--sidebar-primary)",
+          "color-sidebar-foreground": "var(--sidebar-foreground)",
+          "color-sidebar": "var(--sidebar)",
+          "color-chart-5": "var(--chart-5)",
+          "color-chart-4": "var(--chart-4)",
+          "color-chart-3": "var(--chart-3)",
+          "color-chart-2": "var(--chart-2)",
+          "color-chart-1": "var(--chart-1)",
+          "color-ring": "var(--field-focus)",
+          "color-control-edge": "var(--control-edge)",
+          "color-field-focus": "var(--field-focus)",
+          "color-halo": "var(--halo)",
+          "color-input": "var(--input)",
+          "color-border": "var(--border)",
+          "color-destructive": "var(--destructive)",
+          "color-success": "var(--success)",
+          "color-info": "var(--info)",
+          "color-warning": "var(--warning)",
+          "color-cobalt": "var(--cobalt)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-accent": "var(--accent)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-muted": "var(--muted)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-primary": "var(--primary)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-popover": "var(--popover)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-card": "var(--card)",
+          "color-selected": "var(--selected)",
+          "color-tooltip": "var(--tooltip)",
+          "color-tooltip-foreground": "var(--tooltip-foreground)",
+          "color-tooltip-border": "var(--tooltip-border)",
+          "color-track": "var(--track)",
+          "color-popover-border": "var(--popover-border)",
+          "color-popover-accent": "var(--popover-accent)",
+          "color-popover-selected": "var(--popover-selected)",
+          "color-range": "var(--range)",
+          "shadow-paper": "var(--paper-shadow)",
+          "shadow-thumb": "var(--thumb-shadow)",
+          "radius-sm": "4px",
+          "radius-md": "6px",
+          "radius-lg": "6px",
+          "radius-xl": "12px",
+          "radius-2xl": "16px",
+          "radius-3xl": "20px",
+          "radius-4xl": "24px",
+          "ease-drum": "var(--ease-drum)",
+          "ease-even": "var(--ease-even)",
+          "text-xs": "12px",
+          "text-xs--line-height": "16px",
+          "text-sm": "13px",
+          "text-sm--line-height": "16px"
+        },
+        "light": {
+          "antonio-50": "#fcfcfb",
+          "antonio-100": "#f8f8f7",
+          "antonio-150": "#f5f5f4",
+          "antonio-200": "#efefee",
+          "antonio-250": "#eaeae9",
+          "antonio-300": "#e2e2e1",
+          "antonio-350": "#d9d9d8",
+          "antonio-400": "#cccccb",
+          "antonio-450": "#bebebd",
+          "antonio-500": "#adadac",
+          "antonio-550": "#9b9c9b",
+          "antonio-600": "#8e8e8d",
+          "antonio-650": "#808080",
+          "antonio-700": "#747574",
+          "antonio-750": "#696968",
+          "antonio-800": "#5e5e5d",
+          "antonio-825": "#525352",
+          "antonio-850": "#494948",
+          "antonio-875": "#40403f",
+          "antonio-900": "#353535",
+          "antonio-950": "#2b2b2b",
+          "antonio-975": "#1f1f1e",
+          "antonio-990": "#191918",
+          "ease-drum": "cubic-bezier(.2, .7, .2, 1)",
+          "ease-even": "cubic-bezier(.4, 0, .2, 1)",
+          "duration-overlay": "100ms",
+          "duration-quick": "150ms",
+          "duration-move": "300ms",
+          "duration-theme": "400ms",
+          "grain": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='.14'/%3E%3C/svg%3E\")",
+          "background": "#fcfcfb",
+          "foreground": "#353535",
+          "card": "#fcfcfb",
+          "card-foreground": "#353535",
+          "popover": "#fcfcfb",
+          "popover-foreground": "#353535",
+          "primary": "#353535",
+          "primary-foreground": "#fcfcfb",
+          "secondary": "#efefee",
+          "secondary-foreground": "#353535",
+          "muted": "#f8f8f7",
+          "muted-foreground": "#696968",
+          "accent": "#f5f5f4",
+          "accent-foreground": "#353535",
+          "destructive": "oklch(0.577 0.245 27.325)",
+          "success": "oklch(0.577 0.147 150)",
+          "info": "oklch(0.577 0.147 250)",
+          "warning": "oklch(0.577 0.147 70)",
+          "cobalt": "oklch(0.597 0.219 263)",
+          "border": "#eaeae9",
+          "input": "#eaeae9",
+          "ring": "#353535",
+          "field-focus": "#8e8e8d",
+          "halo": "rgb(53 53 53 / 9%)",
+          "control-edge": "#cccccb",
+          "chart-1": "#cccccb",
+          "chart-2": "#9b9c9b",
+          "chart-3": "#747574",
+          "chart-4": "#525352",
+          "chart-5": "#353535",
+          "radius": "0.375rem",
+          "sidebar": "#f8f8f7",
+          "sidebar-foreground": "#353535",
+          "sidebar-primary": "#353535",
+          "sidebar-primary-foreground": "#fcfcfb",
+          "sidebar-accent": "#efefee",
+          "sidebar-accent-foreground": "#353535",
+          "sidebar-border": "#eaeae9",
+          "sidebar-ring": "#353535",
+          "selected": "#efefee",
+          "tooltip": "#fcfcfb",
+          "tooltip-foreground": "#353535",
+          "tooltip-border": "#e2e2e1",
+          "track": "#efefee",
+          "popover-border": "#e2e2e1",
+          "popover-accent": "#f5f5f4",
+          "popover-selected": "#efefee",
+          "paper-shadow": "0 1px 2px rgb(53 53 53 / 6%), 0 10px 28px -8px rgb(53 53 53 / 16%)",
+          "thumb-shadow": "0 0 0 0.5px rgb(0 0 0 / 10%), 0 1px 2px rgb(0 0 0 / 12%), 0 3px 8px rgb(0 0 0 / 10%)",
+          "range": "#353535"
+        },
+        "dark": {
+          "background": "#1f1f1e",
+          "foreground": "#e2e2e1",
+          "card": "#1f1f1e",
+          "card-foreground": "#e2e2e1",
+          "popover": "#2b2b2b",
+          "popover-foreground": "#e2e2e1",
+          "primary": "#e2e2e1",
+          "primary-foreground": "#1f1f1e",
+          "secondary": "#353535",
+          "secondary-foreground": "#e2e2e1",
+          "muted": "#2b2b2b",
+          "muted-foreground": "#9b9c9b",
+          "accent": "#2b2b2b",
+          "accent-foreground": "#e2e2e1",
+          "destructive": "oklch(0.704 0.191 22.216)",
+          "success": "oklch(0.704 0.115 150)",
+          "info": "oklch(0.704 0.115 250)",
+          "warning": "oklch(0.704 0.115 70)",
+          "cobalt": "oklch(0.70 0.15 263)",
+          "border": "#353535",
+          "input": "#353535",
+          "ring": "#e2e2e1",
+          "field-focus": "#747574",
+          "halo": "rgb(226 226 225 / 9%)",
+          "control-edge": "#40403f",
+          "chart-1": "#e2e2e1",
+          "chart-2": "#bebebd",
+          "chart-3": "#9b9c9b",
+          "chart-4": "#747574",
+          "chart-5": "#525352",
+          "sidebar": "#191918",
+          "sidebar-foreground": "#e2e2e1",
+          "sidebar-primary": "#e2e2e1",
+          "sidebar-primary-foreground": "#1f1f1e",
+          "sidebar-accent": "#2b2b2b",
+          "sidebar-accent-foreground": "#e2e2e1",
+          "sidebar-border": "#353535",
+          "sidebar-ring": "#e2e2e1",
+          "selected": "#353535",
+          "tooltip": "#2b2b2b",
+          "tooltip-foreground": "#e2e2e1",
+          "tooltip-border": "#40403f",
+          "track": "#353535",
+          "popover-border": "#40403f",
+          "popover-accent": "#353535",
+          "popover-selected": "#40403f",
+          "paper-shadow": "0 1px 2px rgb(0 0 0 / 30%), 0 12px 32px -8px rgb(0 0 0 / 55%)",
+          "thumb-shadow": "0 0 0 0.5px rgb(0 0 0 / 40%), 0 1px 2px rgb(0 0 0 / 40%), 0 3px 8px rgb(0 0 0 / 35%)",
+          "range": "#bebebd"
+        }
+      },
+      "css": {
+        "@custom-variant dark (&:is(.dark *):not(.light *))": {},
+        "@custom-variant motion-reduce": {
+          "@media (prefers-reduced-motion: reduce)": {
+            "@slot": {}
+          },
+          "&:where([data-reduced-motion], [data-reduced-motion] *)": {
+            "@slot": {}
+          }
+        },
+        "@custom-variant motion-safe": {
+          "@media (prefers-reduced-motion: no-preference)": {
+            "&:where(:not([data-reduced-motion], [data-reduced-motion] *))": {
+              "@slot": {}
+            }
+          }
+        },
+        "@utility duration-overlay": {
+          "--tw-duration": "var(--duration-overlay)",
+          "transition-duration": "var(--duration-overlay)"
+        },
+        "@utility duration-quick": {
+          "--tw-duration": "var(--duration-quick)",
+          "transition-duration": "var(--duration-quick)"
+        },
+        "@utility duration-move": {
+          "--tw-duration": "var(--duration-move)",
+          "transition-duration": "var(--duration-move)"
+        },
+        "@utility duration-theme": {
+          "--tw-duration": "var(--duration-theme)",
+          "transition-duration": "var(--duration-theme)"
+        },
+        "@layer base": {
+          "*": {
+            "@apply border-border outline-ring/50": {}
+          },
+          "body": {
+            "@apply bg-background text-foreground": {}
+          },
+          "html": {
+            "@apply font-sans": {}
+          }
+        },
+        ".icon *": {
+          "vector-effect": "non-scaling-stroke"
+        },
+        ":is(button, a, [role=\"checkbox\"], [role=\"radio\"], [role=\"switch\"], [role=\"tab\"]):focus-visible:not([data-slot=\"select-trigger\"], [data-slot=\"combobox-trigger\"], [data-slot=\"native-select\"])": {
+          "outline": "1.5px solid var(--ring)",
+          "outline-offset": "1px",
+          "--tw-ring-shadow": "0 0 #0000"
+        },
+        ":is([data-slot=\"input\"], [data-slot=\"textarea\"], [data-slot=\"select-trigger\"], [data-slot=\"native-select\"], [data-slot=\"input-group\"], [data-slot=\"combobox-chips\"]):not([aria-invalid=\"true\"], :has([aria-invalid=\"true\"]))": {
+          "--tw-ring-color": "var(--halo)"
+        },
+        "[data-slot=\"select-trigger\"][data-popup-open]:not([aria-invalid=\"true\"])": {
+          "border-color": "var(--field-focus)",
+          "box-shadow": "0 0 0 3px var(--halo)"
+        },
+        "[data-slot=\"input-group-addon\"][data-align=\"block-start\"]:has(> label)": {
+          "padding": "10px 10px 0"
+        },
+        "[data-slot=\"input-group-addon\"][data-align=\"block-start\"] > label": {
+          "font-size": "12px",
+          "line-height": "16px",
+          "font-weight": "500",
+          "color": "var(--muted-foreground)"
+        },
+        "[data-slot=\"input-group\"]:has(> [data-align=\"block-start\"] > label) > [data-slot=\"input-group-control\"]": {
+          "height": "auto",
+          "padding": "10px",
+          "line-height": "16px"
+        },
+        ".light": {
+          "--background": "#fcfcfb",
+          "--foreground": "#353535",
+          "--card": "#fcfcfb",
+          "--card-foreground": "#353535",
+          "--popover": "#fcfcfb",
+          "--popover-foreground": "#353535",
+          "--primary": "#353535",
+          "--primary-foreground": "#fcfcfb",
+          "--secondary": "#efefee",
+          "--secondary-foreground": "#353535",
+          "--muted": "#f8f8f7",
+          "--muted-foreground": "#696968",
+          "--accent": "#f5f5f4",
+          "--accent-foreground": "#353535",
+          "--destructive": "oklch(0.577 0.245 27.325)",
+          "--success": "oklch(0.577 0.147 150)",
+          "--info": "oklch(0.577 0.147 250)",
+          "--warning": "oklch(0.577 0.147 70)",
+          "--cobalt": "oklch(0.597 0.219 263)",
+          "--border": "#eaeae9",
+          "--input": "#eaeae9",
+          "--ring": "#353535",
+          "--field-focus": "#8e8e8d",
+          "--halo": "rgb(53 53 53 / 9%)",
+          "--control-edge": "#cccccb",
+          "--chart-1": "#cccccb",
+          "--chart-2": "#9b9c9b",
+          "--chart-3": "#747574",
+          "--chart-4": "#525352",
+          "--chart-5": "#353535",
+          "--radius": "0.375rem",
+          "--sidebar": "#f8f8f7",
+          "--sidebar-foreground": "#353535",
+          "--sidebar-primary": "#353535",
+          "--sidebar-primary-foreground": "#fcfcfb",
+          "--sidebar-accent": "#efefee",
+          "--sidebar-accent-foreground": "#353535",
+          "--sidebar-border": "#eaeae9",
+          "--sidebar-ring": "#353535",
+          "--selected": "#efefee",
+          "--tooltip": "#fcfcfb",
+          "--tooltip-foreground": "#353535",
+          "--tooltip-border": "#e2e2e1",
+          "--track": "#efefee",
+          "--popover-border": "#e2e2e1",
+          "--popover-accent": "#f5f5f4",
+          "--popover-selected": "#efefee",
+          "--paper-shadow": "0 1px 2px rgb(53 53 53 / 6%), 0 10px 28px -8px rgb(53 53 53 / 16%)",
+          "--thumb-shadow": "0 0 0 0.5px rgb(0 0 0 / 10%), 0 1px 2px rgb(0 0 0 / 12%), 0 3px 8px rgb(0 0 0 / 10%)",
+          "--range": "#353535"
+        }
+      }
+    },
+    {
+      "name": "antonio-font",
+      "type": "registry:font",
+      "title": "Inter",
+      "description": "Inter as the sans font, on --font-sans.",
+      "font": {
+        "family": "'Inter', sans-serif",
+        "provider": "google",
+        "import": "Inter",
+        "variable": "--font-sans",
+        "subsets": [
+          "latin"
+        ]
+      }
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "cn",
+      "description": "The cn helper that merges class names.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:hook",
+      "title": "useIsMobile",
+      "description": "True below 768px.",
+      "files": [
+        {
+          "path": "src/hooks/use-mobile.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "antonio-icons",
+      "type": "registry:component",
+      "title": "António icons",
+      "description": "Every icon the pieces use, vendored from iconmcp: 16 grid, currentColor, 1px strokes.",
+      "files": [
+        {
+          "path": "src/components/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/icons.tsx"
+        }
+      ]
+    },
+    {
+      "name": "antonio-brand",
+      "type": "registry:file",
+      "title": "Brand",
+      "description": "A starter brand.css: an app's accent and its foreground, Day and Night. Import it after the António theme.",
+      "files": [
+        {
+          "path": "scripts/brand.css",
+          "type": "registry:file",
+          "target": "~/src/app/brand.css"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "A stack of headings that each open to show more text.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/accordion.tsx",
+          "type": "registry:ui",
+          "target": "@ui/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "action-bar",
+      "type": "registry:ui",
+      "title": "Action Bar",
+      "description": "A bar that floats at the bottom of a list while rows are picked, with the count and their actions.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/action-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/action-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "A modal that asks for a yes or no before something important happens.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/button",
+        "@antonio/stage-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A boxed message on the page, with an optional icon, title and action.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/alert.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "A box that keeps a fixed width to height ratio at any size.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/aspect-ratio.tsx",
+          "type": "registry:ui",
+          "target": "@ui/aspect-ratio.tsx"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "A file tile with an icon, name, details and actions, in five upload states.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/attachment.tsx",
+          "type": "registry:ui",
+          "target": "@ui/attachment.tsx"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "A text field that suggests matches as it is typed in, and keeps whatever is typed.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/dropdown-menu",
+        "@antonio/input-group",
+        "@antonio/stage-theme",
+        "@antonio/use-genie"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/autocomplete.tsx",
+          "type": "registry:ui",
+          "target": "@ui/autocomplete.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A round picture or initials that stand for a person.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short status or label next to something else.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "@ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "A full width notice across a page, with an optional action and a dismiss button.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/banner.tsx",
+          "type": "registry:ui",
+          "target": "@ui/banner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "A trail of links that shows where a page sits and how to go back up.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "@ui/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "A chat message bubble in seven kinds, aligned to either side.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/bubble.tsx",
+          "type": "registry:ui",
+          "target": "@ui/bubble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Buttons joined into one control, side by side or stacked.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Starts an action. Five kinds, three sizes, and an icon only form.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month grid for picking one date or a range of dates.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "react-day-picker@^10.0.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/calendar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A box with a header, content and optional footer actions.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "A row of slides people move through with arrows, swipe or the arrow keys.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "embla-carousel-react@^8.6.0"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/carousel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Bar, line and other charts, coloured by the theme chart tokens.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "recharts@^3.8.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Turns one option on or off in a list or form.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "A box for showing code, with an optional title, copy button, line numbers and highlighting.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/code-block.tsx",
+          "type": "registry:ui",
+          "target": "@ui/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "A section people can open and close to show or hide extra content.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "@ui/collapsible.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A text field that filters a list as people type, for picking one or several options.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/dropdown-menu",
+        "@antonio/input-group",
+        "@antonio/stage-theme",
+        "@antonio/use-genie"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/combobox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A searchable list of commands and destinations, shown inline or in a dialog.",
+      "dependencies": [
+        "cmdk@^1.1.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/dialog",
+        "@antonio/input-group",
+        "@antonio/scroll-progress",
+        "@antonio/use-fluid-hover",
+        "@antonio/use-genie"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/command.tsx",
+          "type": "registry:ui",
+          "target": "@ui/command.tsx"
+        }
+      ]
+    },
+    {
+      "name": "confirm-popover",
+      "type": "registry:ui",
+      "title": "Confirm Popover",
+      "description": "A small ask next to a delete button, with Cancel and a destructive button. Focus starts on Cancel.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "@antonio/button",
+        "@antonio/popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/confirm-popover.tsx",
+          "type": "registry:ui",
+          "target": "@ui/confirm-popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "A menu that opens on right click or long press over an area.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/dropdown-menu",
+        "@antonio/stage-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-meter",
+      "type": "registry:ui",
+      "title": "Context Meter",
+      "description": "How full an AI model's context window is, split into what fills it, with a compact ring for toolbars.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/button",
+        "@antonio/tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/context-meter.tsx",
+          "type": "registry:ui",
+          "target": "@ui/context-meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "A button that copies a value and shows a tick for a moment, and Snippet, a one line command with copy.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/copy-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "A Table that sorts, filters, resizes, reorders and hides columns, selects rows and pages.",
+      "dependencies": [
+        "@tanstack/react-table@^9.3.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/checkbox",
+        "@antonio/dropdown-menu",
+        "@antonio/input-group",
+        "@antonio/search-input",
+        "@antonio/table",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/data-table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "A field that opens a calendar to pick one date or a range, with optional presets.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "date-fns@^4.4.0",
+        "react-day-picker@^10.0.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/calendar",
+        "@antonio/popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "Description List",
+      "description": "Label and value pairs for one record, stacked or in two columns.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/description-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/description-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A window over the page, for a short task.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/stage-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "diff",
+      "type": "registry:ui",
+      "title": "Diff",
+      "description": "What changed between two texts, inline or side by side, and a single value's change.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/diff.tsx",
+          "type": "registry:ui",
+          "target": "@ui/diff.tsx"
+        }
+      ]
+    },
+    {
+      "name": "direction",
+      "type": "registry:ui",
+      "title": "direction",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/direction.tsx",
+          "type": "registry:ui",
+          "target": "@ui/direction.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from an edge of the screen and can be swiped away.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/stage-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/drawer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "A list of actions that opens from a button.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/stage-theme",
+        "@antonio/use-fluid-hover",
+        "@antonio/use-genie",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "The message shown where content would be, when there is none yet or nothing matches.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/empty.tsx",
+          "type": "registry:ui",
+          "target": "@ui/empty.tsx"
+        }
+      ]
+    },
+    {
+      "name": "error-state",
+      "type": "registry:ui",
+      "title": "Error State",
+      "description": "Empty's sibling for when content fails to load or does not exist, in a panel or across a page.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/empty"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/error-state.tsx",
+          "type": "registry:ui",
+          "target": "@ui/error-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "A label, an input, and optional help or error text, stacked.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/label",
+        "@antonio/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File Upload",
+      "description": "A drop zone and file list with size, progress and errors, or a compact button for one file.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/progress"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/file-upload.tsx",
+          "type": "registry:ui",
+          "target": "@ui/file-upload.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filter-bar",
+      "type": "registry:ui",
+      "title": "Filter Bar",
+      "description": "The filters on a list as removable chips, with Add filter and Clear all.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/badge",
+        "@antonio/button",
+        "@antonio/popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/filter-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/filter-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "A form in fieldsets with legends, help text, errors shown on submit, and its actions.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/form.tsx",
+          "type": "registry:ui",
+          "target": "@ui/form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hold-to-confirm",
+      "type": "registry:ui",
+      "title": "Hold to Confirm",
+      "description": "A button that acts only after it is held, with a fill that sweeps across while held and drains back if let go early.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/button",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/hold-to-confirm.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hold-to-confirm.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "A small card of extra detail that appears when the pointer rests on a link or button.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/stage-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/hover-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hover-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-compare",
+      "type": "registry:ui",
+      "title": "Image Compare",
+      "description": "Two images, before and after, with a handle to drag between them.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/image-compare.tsx",
+          "type": "registry:ui",
+          "target": "@ui/image-compare.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline Edit",
+      "description": "Text that turns into a field on click or Enter, saves with Enter and cancels with Escape.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/spinner"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/inline-edit.tsx",
+          "type": "registry:ui",
+          "target": "@ui/inline-edit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "An input or textarea with icons, text, buttons or shortcuts attached inside the same frame.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/button",
+        "@antonio/input",
+        "@antonio/textarea"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "A row of single character slots for typing a one time code.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "input-otp@^1.5.0"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input-otp.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input-otp.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A single line text field.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "A row with optional media, a title, a description and actions.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/item.tsx",
+          "type": "registry:ui",
+          "target": "@ui/item.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A small key cap that shows a keyboard key or shortcut.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kbd.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kbd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "The text name for a form control, tied to it by id.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/label.tsx",
+          "type": "registry:ui",
+          "target": "@ui/label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lightbox",
+      "type": "registry:ui",
+      "title": "Lightbox",
+      "description": "An image or a document page at full size, with a caption and Previous and Next.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/stage-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/lightbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/lightbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "A styled anchor: inline in text, standalone with an arrow, or external with its own icon.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/link.tsx",
+          "type": "registry:ui",
+          "target": "@ui/link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "A quiet inline note for events and status, like who joined, what is loading or where a day starts.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/marker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/marker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "A horizontal bar of menus, like the File and View menus in a desktop app.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/dropdown-menu",
+        "@antonio/use-fluid-hover",
+        "@antonio/use-genie"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/menubar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menubar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "Message Scroller",
+      "description": "A scrolling chat area that keeps the latest message in view, with a button to jump to the end.",
+      "dependencies": [
+        "@shadcn/react@^0.3.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/scroll-progress"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/message-scroller.tsx",
+          "type": "registry:ui",
+          "target": "@ui/message-scroller.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "One turn in a conversation, with optional avatar, header and footer around a bubble.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/message.tsx",
+          "type": "registry:ui",
+          "target": "@ui/message.tsx"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "How much of a known amount is used, like storage or a quota, with tones at high use.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/meter.tsx",
+          "type": "registry:ui",
+          "target": "@ui/meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "A styled version of the browser's own select menu.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/native-select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/native-select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nav-item",
+      "type": "registry:ui",
+      "title": "Nav item",
+      "description": "A link in a side list, with an optional icon, count and nested links.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-fluid-hover"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/nav-item.tsx",
+          "type": "registry:ui",
+          "target": "@ui/nav-item.tsx"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "A row of top level links where some open a panel of further links.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/stage-theme",
+        "@antonio/use-fluid-hover",
+        "@antonio/use-genie"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/navigation-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "A field for numbers with steppers, limits, steps and an optional currency or percent sign.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/input-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/number-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/number-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "Page Header",
+      "description": "The top of a page: an optional Breadcrumb, the title, a subtitle and the page's actions.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/page-header.tsx",
+          "type": "registry:ui",
+          "target": "@ui/page-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Links for moving between pages of a long list.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/pagination.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password Input",
+      "description": "A password field with a Show and Hide button and an optional strength hint.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/input-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/password-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/password-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small panel that opens next to a button and stays open until dismissed.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/stage-theme",
+        "@antonio/use-genie"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "@ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popup",
+      "type": "registry:ui",
+      "title": "Popup",
+      "description": "A short list that opens where it is clicked, with the current choice right under the pointer, for picking a value in place.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/dropdown-menu",
+        "@antonio/select",
+        "@antonio/stage-theme",
+        "@antonio/use-genie",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/popup.tsx",
+          "type": "registry:ui",
+          "target": "@ui/popup.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A bar that shows how far a task has got.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/progress.tsx",
+          "type": "registry:ui",
+          "target": "@ui/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt-box",
+      "type": "registry:ui",
+      "title": "Prompt Box",
+      "description": "The composer for an AI chat, with a tray above it that says what the model is doing, step by step.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/input-group",
+        "@antonio/spinner"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/prompt-box.tsx",
+          "type": "registry:ui",
+          "target": "@ui/prompt-box.tsx"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "title": "Questionnaire",
+      "description": "A form that asks one question at a time, with choices and next and previous steps.",
+      "dependencies": [
+        "@shadcn/react@^0.3.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/questionnaire.tsx",
+          "type": "registry:ui",
+          "target": "@ui/questionnaire.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "A set of options where only one can be picked.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "range-slider",
+      "type": "registry:ui",
+      "title": "Range Slider",
+      "description": "A slider with two thumbs for a low and a high value, with an optional minimum gap.",
+      "registryDependencies": [
+        "@antonio/slider"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/range-slider.tsx",
+          "type": "registry:ui",
+          "target": "@ui/range-slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Five marks to give a score, or to show one read only, halves included.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/rating.tsx",
+          "type": "registry:ui",
+          "target": "@ui/rating.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Panels side by side or stacked, with a divider that drags to resize them.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "react-resizable-panels@^4.24.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/resizable.tsx",
+          "type": "registry:ui",
+          "target": "@ui/resizable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rolling-counter",
+      "type": "registry:ui",
+      "title": "Rolling Counter",
+      "description": "A number whose digits roll like an odometer when it changes. Only the digits that change move.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/rolling-counter.tsx",
+          "type": "registry:ui",
+          "target": "@ui/rolling-counter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "A box with its own scrollbar for content taller or wider than the space.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/scroll-progress"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scroll-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-progress",
+      "type": "registry:ui",
+      "title": "Scroll Progress",
+      "description": "A scroll area whose scrollbar is a column of ticks that shows while in use.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/scroll-progress.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scroll-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "search-input",
+      "type": "registry:ui",
+      "title": "Search Input",
+      "description": "A search field with a clear button, a loading state, a shortcut key cap, and a form that opens from an icon.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/input-group",
+        "@antonio/kbd",
+        "@antonio/spinner"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/search-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/search-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "A few options on one track where exactly one is on, like a view or a theme.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/segmented-control.tsx",
+          "type": "registry:ui",
+          "target": "@ui/segmented-control.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Picks one value from a short list.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/dropdown-menu",
+        "@antonio/stage-theme",
+        "@antonio/use-genie"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A thin line that divides content, across or upright.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/separator.tsx",
+          "type": "registry:ui",
+          "target": "@ui/separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A panel that slides in from an edge of the screen over the page.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/stage-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sheet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "The main side navigation for an app, with a header, menu groups and a footer. It can collapse.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/input",
+        "@antonio/separator",
+        "@antonio/sheet",
+        "@antonio/skeleton",
+        "@antonio/tooltip",
+        "@antonio/use-fluid-hover",
+        "@antonio/use-mobile"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sidebar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A grey placeholder that shows the shape of content while it loads.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "@ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-to-confirm",
+      "type": "registry:ui",
+      "title": "Slide to Confirm",
+      "description": "A track with a thumb to drag to the end, to confirm an action that should not happen by a slip.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/slider",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/slide-to-confirm.tsx",
+          "type": "registry:ui",
+          "target": "@ui/slide-to-confirm.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A track with one or more handles for picking a value or a range.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/scroll-progress",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/slider.tsx",
+          "type": "registry:ui",
+          "target": "@ui/slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A small looping mark that shows something is in progress.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/spinner.tsx",
+          "type": "registry:ui",
+          "target": "@ui/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-view",
+      "type": "registry:ui",
+      "title": "Split View",
+      "description": "A list pane and a detail pane side by side, resizable, with an empty detail when nothing is picked.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/resizable",
+        "@antonio/scroll-progress"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/split-view.tsx",
+          "type": "registry:ui",
+          "target": "@ui/split-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stage-theme",
+      "type": "registry:lib",
+      "title": "stage-theme",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/stage-theme.ts",
+          "type": "registry:lib",
+          "target": "@ui/stage-theme.ts"
+        }
+      ]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:ui",
+      "title": "Stat Card",
+      "description": "One number with its label, its change and an optional sparkline.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "recharts@^3.8.0"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/card",
+        "@antonio/chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/stat-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stat-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:ui",
+      "title": "Status Dot",
+      "description": "A small dot in a status tone, alone or with a label. It never pulses.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/status-dot.tsx",
+          "type": "registry:ui",
+          "target": "@ui/status-dot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "The steps of a flow, done, current, upcoming or in error, across or down.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/stepper.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stepper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Turns a setting on or off, straight away.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-fluid-hover",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/switch.tsx",
+          "type": "registry:ui",
+          "target": "@ui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Rows of records with the same columns.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switches between views of the same thing, in place.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-fluid-hover",
+        "@antonio/use-genie"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tabs.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tags-input",
+      "type": "registry:ui",
+      "title": "Tags Input",
+      "description": "A field that turns typed words into removable chips, with an optional limit and suggestions.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/combobox"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tags-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tags-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A text field for several lines of text, at a fixed height or growing with its content.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/scroll-progress"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/textarea.tsx",
+          "type": "registry:ui",
+          "target": "@ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time Picker",
+      "description": "A time field with hour and minute segments, 24 or 12 hour, stepped by arrow keys.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/date-picker",
+        "@antonio/input-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/time-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/time-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "An activity feed grouped by day: who did what, status changes and when.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/timeline.tsx",
+          "type": "registry:ui",
+          "target": "@ui/timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A short message that appears in a corner after an action, then goes away on its own.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/spinner",
+        "@antonio/stage-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toast.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "A row of on and off buttons where several can be on, like formatting or filters.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/toggle",
+        "@antonio/use-fluid-hover",
+        "@antonio/use-genie"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toggle-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed or unpressed, for turning one option on or off.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toggle.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "A row of buttons, toggles and menus with one Tab stop and arrow keys between them, or a dock that grows under the pointer.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/button",
+        "@antonio/tooltip",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toolbar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toolbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A small label that appears on hover or focus to explain a control.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/stage-theme",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "trace",
+      "type": "registry:ui",
+      "title": "Trace",
+      "description": "A list of steps an agent or process took, each with a status and optional detail.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/collapsible"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/trace.tsx",
+          "type": "registry:ui",
+          "target": "@ui/trace.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree View",
+      "description": "Nested folders and files that open and close, with keyboard moves between rows.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/collapsible",
+        "@antonio/use-fluid-hover"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tree-view.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tree-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "truncate",
+      "type": "registry:ui",
+      "title": "Truncate",
+      "description": "Long text cut to a few lines with Show more, or to one line with the rest in a Tooltip.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/button",
+        "@antonio/tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/truncate.tsx",
+          "type": "registry:ui",
+          "target": "@ui/truncate.tsx"
+        }
+      ]
+    },
+    {
+      "name": "use-fluid-hover",
+      "type": "registry:hook",
+      "title": "use-fluid-hover",
+      "registryDependencies": [
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/use-fluid-hover.ts",
+          "type": "registry:hook",
+          "target": "@ui/use-fluid-hover.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-genie",
+      "type": "registry:hook",
+      "title": "use-genie",
+      "registryDependencies": [
+        "@antonio/use-fluid-hover",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/use-genie.ts",
+          "type": "registry:hook",
+          "target": "@ui/use-genie.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-reduced-motion",
+      "type": "registry:hook",
+      "title": "use-reduced-motion",
+      "files": [
+        {
+          "path": "src/components/ui/use-reduced-motion.ts",
+          "type": "registry:hook",
+          "target": "@ui/use-reduced-motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "antonio-all",
+      "type": "registry:item",
+      "title": "Every piece",
+      "description": "Every António piece, with the theme.",
+      "registryDependencies": [
+        "@antonio/antonio-theme",
+        "@antonio/accordion",
+        "@antonio/action-bar",
+        "@antonio/alert",
+        "@antonio/alert-dialog",
+        "@antonio/aspect-ratio",
+        "@antonio/attachment",
+        "@antonio/autocomplete",
+        "@antonio/avatar",
+        "@antonio/badge",
+        "@antonio/banner",
+        "@antonio/breadcrumb",
+        "@antonio/bubble",
+        "@antonio/button",
+        "@antonio/button-group",
+        "@antonio/calendar",
+        "@antonio/card",
+        "@antonio/carousel",
+        "@antonio/chart",
+        "@antonio/checkbox",
+        "@antonio/code-block",
+        "@antonio/collapsible",
+        "@antonio/combobox",
+        "@antonio/command",
+        "@antonio/confirm-popover",
+        "@antonio/context-menu",
+        "@antonio/context-meter",
+        "@antonio/copy-button",
+        "@antonio/data-table",
+        "@antonio/date-picker",
+        "@antonio/description-list",
+        "@antonio/dialog",
+        "@antonio/diff",
+        "@antonio/drawer",
+        "@antonio/dropdown-menu",
+        "@antonio/empty",
+        "@antonio/error-state",
+        "@antonio/field",
+        "@antonio/file-upload",
+        "@antonio/filter-bar",
+        "@antonio/form",
+        "@antonio/hold-to-confirm",
+        "@antonio/hover-card",
+        "@antonio/image-compare",
+        "@antonio/inline-edit",
+        "@antonio/input",
+        "@antonio/input-group",
+        "@antonio/input-otp",
+        "@antonio/item",
+        "@antonio/kbd",
+        "@antonio/label",
+        "@antonio/lightbox",
+        "@antonio/link",
+        "@antonio/marker",
+        "@antonio/menubar",
+        "@antonio/message",
+        "@antonio/message-scroller",
+        "@antonio/meter",
+        "@antonio/native-select",
+        "@antonio/nav-item",
+        "@antonio/navigation-menu",
+        "@antonio/number-field",
+        "@antonio/page-header",
+        "@antonio/pagination",
+        "@antonio/password-input",
+        "@antonio/popover",
+        "@antonio/popup",
+        "@antonio/progress",
+        "@antonio/prompt-box",
+        "@antonio/questionnaire",
+        "@antonio/radio-group",
+        "@antonio/range-slider",
+        "@antonio/rating",
+        "@antonio/resizable",
+        "@antonio/rolling-counter",
+        "@antonio/scroll-area",
+        "@antonio/scroll-progress",
+        "@antonio/search-input",
+        "@antonio/segmented-control",
+        "@antonio/select",
+        "@antonio/separator",
+        "@antonio/sheet",
+        "@antonio/sidebar",
+        "@antonio/skeleton",
+        "@antonio/slide-to-confirm",
+        "@antonio/slider",
+        "@antonio/spinner",
+        "@antonio/split-view",
+        "@antonio/stat-card",
+        "@antonio/status-dot",
+        "@antonio/stepper",
+        "@antonio/switch",
+        "@antonio/table",
+        "@antonio/tabs",
+        "@antonio/tags-input",
+        "@antonio/textarea",
+        "@antonio/time-picker",
+        "@antonio/timeline",
+        "@antonio/toast",
+        "@antonio/toggle",
+        "@antonio/toggle-group",
+        "@antonio/toolbar",
+        "@antonio/tooltip",
+        "@antonio/trace",
+        "@antonio/tree-view",
+        "@antonio/truncate"
+      ]
+    }
+  ]
+}

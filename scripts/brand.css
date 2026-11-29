@@ -1,0 +1,39 @@
+/* Brand: an app's own accent over António. Import this file after the
+   António theme (in the root layout, after globals.css), so it wins.
+   Set --brand and --brand-foreground in both blocks, then check:
+   1. --brand-foreground on --brand: 4.5:1 or more, Day and Night.
+   2. --brand on the background (#fcfcfb Day, #1f1f1e Night): 4.5:1 or
+      more, since it colours text (today in calendars, outline badges).
+   3. Night --brand no lighter than antonio 300 #e2e2e1 (the Night ceiling).
+   The lines under the two settings carry the brand to Primary, the focus
+   outline, the Slider range, the Sidebar's primary and cobalt. Leave them
+   as they are: nothing else in António is set by an app. */
+
+:root,
+.light {
+  /* --brand: #0f766e; */
+  /* --brand-foreground: #fcfcfb; */
+
+  --primary: var(--brand, #353535);
+  --primary-foreground: var(--brand-foreground, #fcfcfb);
+  --cobalt: var(--brand, oklch(0.597 0.219 263));
+  --ring: var(--brand, #353535);
+  --range: var(--brand, #353535);
+  --sidebar-primary: var(--brand, #353535);
+  --sidebar-primary-foreground: var(--brand-foreground, #fcfcfb);
+  --sidebar-ring: var(--brand, #353535);
+}
+
+.dark {
+  /* --brand: #5fb8ac; */
+  /* --brand-foreground: #1f1f1e; */
+
+  --primary: var(--brand, #e2e2e1);
+  --primary-foreground: var(--brand-foreground, #1f1f1e);
+  --cobalt: var(--brand, oklch(0.70 0.15 263));
+  --ring: var(--brand, #e2e2e1);
+  --range: var(--brand, #bebebd);
+  --sidebar-primary: var(--brand, #e2e2e1);
+  --sidebar-primary-foreground: var(--brand-foreground, #1f1f1e);
+  --sidebar-ring: var(--brand, #e2e2e1);
+}

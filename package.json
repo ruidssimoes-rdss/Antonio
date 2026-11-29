@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "npm run registry:build",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint && node scripts/check-rules.mjs"
+    "lint": "eslint && node scripts/check-rules.mjs",
+    "registry:build": "node scripts/registry.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

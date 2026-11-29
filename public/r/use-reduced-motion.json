@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-reduced-motion",
+  "title": "use-reduced-motion",
+  "files": [
+    {
+      "path": "src/components/ui/use-reduced-motion.ts",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\n// The one place pieces read reduced motion from. It is on when the Mac asks\n// for it, or inside a scope that forces it: an element marked\n// data-reduced-motion (a Motion page stage with its Reduced motion switch on).\n// CSS reads the same two things through the motion-reduce and motion-safe\n// variants in globals.css. Popups render in a portal outside the scope, so\n// ReducedMotionScope also passes it down by context, and a popup that moves\n// marks itself with reducedMotionAttribute().\n\nconst reducedQuery = \"(prefers-reduced-motion: reduce)\"\n\nconst ReducedMotionContext = React.createContext(false)\n\n// For code that runs on an event: the Mac's setting, or the element sits in a\n// forcing scope.\nfunction prefersReducedMotion(element?: Element | null) {\n  if (typeof window === \"undefined\") return false\n  return window.matchMedia(reducedQuery).matches || Boolean(element?.closest(\"[data-reduced-motion]\"))\n}\n\nfunction subscribe(onChange: () => void) {\n  const query = window.matchMedia(reducedQuery)\n  query.addEventListener(\"change\", onChange)\n  return () => query.removeEventListener(\"change\", onChange)\n}\n\n// For code that reads it while rendering: the Mac's setting or the scope.\nfunction useReducedMotion() {\n  const scoped = React.useContext(ReducedMotionContext)\n  const system = React.useSyncExternalStore(\n    subscribe,\n    () => window.matchMedia(reducedQuery).matches,\n    () => false\n  )\n  return scoped || system\n}\n\n// Spread on a portaled popup, so CSS and code inside it see the scope.\nfunction useReducedMotionAttribute() {\n  const scoped = React.useContext(ReducedMotionContext)\n  return scoped ? { \"data-reduced-motion\": \"\" } : {}\n}\n\n// Forces reduced motion on everything inside, popups included. The element\n// that holds the pieces carries data-reduced-motion itself.\nfunction ReducedMotionScope({ reduced, children }: { reduced: boolean; children: React.ReactNode }) {\n  return React.createElement(ReducedMotionContext.Provider, { value: reduced }, children)\n}\n\nexport { prefersReducedMotion, useReducedMotion, useReducedMotionAttribute, ReducedMotionScope }\n",
+      "type": "registry:hook",
+      "target": "@ui/use-reduced-motion.ts"
+    }
+  ],
+  "type": "registry:hook"
+}
