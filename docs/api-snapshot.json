@@ -2892,6 +2892,7 @@
     "SearchInput": [
       "defaultValue",
       "expandable",
+      "grow",
       "loading",
       "onValueChange",
       "shortcut",
