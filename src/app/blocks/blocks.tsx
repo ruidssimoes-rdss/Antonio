@@ -2,6 +2,7 @@ import type { ComponentType } from "react"
 
 import {
   ErrorStateIcon,
+  HeadingIcon,
   KpiCardIcon,
   LayoutFooterIcon,
   LayoutHeaderIcon,
@@ -13,6 +14,7 @@ import {
 import { DashboardHeaderBlock } from "@/components/blocks/dashboard-header"
 import { EmptyStatesBlock } from "@/components/blocks/empty-states"
 import { FooterBlock } from "@/components/blocks/footer"
+import { SectionHeaderBlock } from "@/components/blocks/section-header"
 import { SettingsBlock } from "@/components/blocks/settings"
 import { SignInBlock } from "@/components/blocks/sign-in"
 import { SiteNavBlock } from "@/components/blocks/site-nav"
@@ -142,6 +144,23 @@ const blocks: Block[] = [
     use: [
       "The last thing on every page of a product's site, the same on each.",
       "Columns of three to five links each, named by what they lead to.",
+    ],
+  },
+  {
+    slug: "section-header",
+    group: "Site",
+    name: "Section header",
+    icon: HeadingIcon,
+    description: "The head of a part of a page: a title, one short line and an optional action, on the start side or centred.",
+    file: "src/components/blocks/section-header.tsx",
+    Block: SectionHeaderBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "start", label: "Start" },
+      { value: "center", label: "Centre" },
+    ],
+    use: [
+      "Above every part of a site's page: features, steps, prices, questions.",
+      "One line under the title, not a paragraph. Centre it only where what follows is centred too.",
     ],
   },
 ]
