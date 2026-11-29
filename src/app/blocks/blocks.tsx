@@ -3,6 +3,7 @@ import type { ComponentType } from "react"
 import {
   ErrorStateIcon,
   KpiCardIcon,
+  LayoutFooterIcon,
   LayoutHeaderIcon,
   PasswordFieldIcon,
   SettingsIcon,
@@ -11,6 +12,7 @@ import {
 } from "@/components/icons"
 import { DashboardHeaderBlock } from "@/components/blocks/dashboard-header"
 import { EmptyStatesBlock } from "@/components/blocks/empty-states"
+import { FooterBlock } from "@/components/blocks/footer"
 import { SettingsBlock } from "@/components/blocks/settings"
 import { SignInBlock } from "@/components/blocks/sign-in"
 import { SiteNavBlock } from "@/components/blocks/site-nav"
@@ -127,6 +129,19 @@ const blocks: Block[] = [
     use: [
       "The first thing on every page of a product's site, the same on each.",
       "Four links at most and one action; anything more belongs in the Footer.",
+    ],
+  },
+  {
+    slug: "footer",
+    group: "Site",
+    name: "Footer",
+    icon: LayoutFooterIcon,
+    description: "The end of a site: the brand and one line, three columns of quiet links, the small print under a rule.",
+    file: "src/components/blocks/footer.tsx",
+    Block: FooterBlock as ComponentType<BlockProps>,
+    use: [
+      "The last thing on every page of a product's site, the same on each.",
+      "Columns of three to five links each, named by what they lead to.",
     ],
   },
 ]

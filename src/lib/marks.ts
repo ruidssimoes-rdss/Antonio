@@ -139,6 +139,7 @@ const marks: Mark[] = [
   // earlier entries for the same pages.
   ...batch17("new", [
     "blocks/site-nav",
+    "blocks/footer",
   ]),
   ...batch17("updated", [
     // The overview now groups blocks into App and Site.
