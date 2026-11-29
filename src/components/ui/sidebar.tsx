@@ -54,10 +54,12 @@ function useSidebar() {
   return context
 }
 
+// Below mobileBreakpoint (768 unless set) the sidebar is a Sheet.
 function SidebarProvider({
   defaultOpen = true,
   open: openProp,
   onOpenChange: setOpenProp,
+  mobileBreakpoint,
   className,
   style,
   children,
@@ -66,8 +68,9 @@ function SidebarProvider({
   defaultOpen?: boolean
   open?: boolean
   onOpenChange?: (open: boolean) => void
+  mobileBreakpoint?: number
 }) {
-  const isMobile = useIsMobile()
+  const isMobile = useIsMobile(mobileBreakpoint)
   const [openMobile, setOpenMobile] = React.useState(false)
 
   // This is the internal state of the sidebar.
@@ -223,7 +226,7 @@ function Sidebar({
           // Offcanvas gives its space back: the gap closes over 300ms and the
           // page slides over the panel, which never moves.
           collapsible === "offcanvas"
-            ? "duration-move ease-in-out motion-reduce:transition-none"
+            ? "duration-move ease-even motion-reduce:transition-none"
             : "duration-200 ease-linear",
           "group-data-[collapsible=offcanvas]:w-0",
           "group-data-[side=right]:rotate-180",
@@ -489,7 +492,7 @@ function SidebarMenu({ className, children, ...props }: React.ComponentProps<"ul
       className={cn("relative flex w-full min-w-0 flex-col gap-0.5", className)}
       {...props}
     >
-      <li aria-hidden="true" role="none" data-fluid-mark="hover" className={cn(fluidMark, "bg-sidebar-accent")} />
+      <li role="none" data-fluid-mark="hover" className={cn(fluidMark, "bg-sidebar-accent")} />
       {children}
     </ul>
   )

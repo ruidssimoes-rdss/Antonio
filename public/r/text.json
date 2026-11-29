@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text",
+  "title": "Text",
+  "description": "A quiet line in the body size, muted, for the lines around a form or a list. A Link inside keeps its colour.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/text.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Text: a line of quiet text in the body size, muted, for the lines around\n// a form or a list that are not a label, a description or an error: \"New\n// to Maré? Create an account\", a sent message. A Link inside keeps its own\n// colour.\n\nfunction Text({ className, ...props }: React.ComponentProps<\"p\">) {\n  return <p data-slot=\"text\" className={cn(\"text-sm text-muted-foreground\", className)} {...props} />\n}\n\nexport { Text }\n",
+      "type": "registry:ui",
+      "target": "@ui/text.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

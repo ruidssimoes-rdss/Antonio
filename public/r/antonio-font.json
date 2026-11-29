@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "antonio-font",
+  "title": "Inter",
+  "description": "Inter as the sans font, on --font-sans.",
+  "font": {
+    "family": "'Inter', sans-serif",
+    "provider": "google",
+    "import": "Inter",
+    "variable": "--font-sans",
+    "subsets": [
+      "latin"
+    ]
+  },
+  "type": "registry:font"
+}

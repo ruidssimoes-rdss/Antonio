@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { pieces } from "@/app/library/pieces";
 import { foundations } from "@/app/foundations/foundations";
 import { behaviours } from "@/app/motion/motion";
+import { blocks } from "@/app/blocks/blocks";
 import { PageNavMark, SiteTransition } from "@/app/page-transition";
 import "./globals.css";
 
@@ -29,6 +30,7 @@ const sectionOrders = {
   "/library": ["/library", ...pieces.map(({ slug }) => `/library/${slug}`)],
   "/foundations": ["/foundations", ...foundations.map(({ slug }) => `/foundations/${slug}`)],
   "/motion": ["/motion", ...behaviours.map(({ slug }) => `/motion/${slug}`)],
+  "/blocks": ["/blocks", ...blocks.map(({ slug }) => `/blocks/${slug}`)],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

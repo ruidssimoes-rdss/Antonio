@@ -32,6 +32,13 @@ function showPromise() {
   )
 }
 
+// Three in a row, so the stack shows: hover or focus it to fan them out.
+function sendThree() {
+  toast.add({ type: "success", title: "Lesson saved", description: "Beginner, Ericeira, Sat 5 Dec at 9:00." })
+  window.setTimeout(() => toast.add({ type: "info", title: "Instructor told", description: "Miguel Costa has the new time." }), 150)
+  window.setTimeout(() => toast.add({ title: "6 students emailed", description: "The new start time is in their booking." }), 300)
+}
+
 function ToastDemo() {
   return (
     <>
@@ -96,6 +103,11 @@ function ToastDemo() {
         }
       >
         Error
+      </Button>
+    </Row>
+    <Row label="Stack: hover or focus it to fan out">
+      <Button variant="outline" onClick={sendThree}>
+        Send three
       </Button>
     </Row>
     <Row label="With action">

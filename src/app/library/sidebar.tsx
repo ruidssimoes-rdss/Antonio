@@ -174,6 +174,8 @@ function LibrarySidebar({ links, label }: { links: SidebarLink[]; label: string 
     const saved = readFilter(label)
     if (saved) {
       restoring.current = true
+      // Restored here on purpose: before paint, so the list does not flash.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setText(saved)
     } else writeFilter(label, "")
   }, [label])
@@ -204,7 +206,7 @@ function LibrarySidebar({ links, label }: { links: SidebarLink[]; label: string 
   return (
     <>
       <nav ref={nav} aria-label={label}>
-        <div data-sidebar-filter className="sticky -top-[22px] z-10 bg-background pt-[34px] pb-3">
+        <div data-sidebar-filter className="sticky -top-[22px] z-10 bg-background pt-[34px] pb-3 [[data-overflowing]_&]:pr-4">
           <SearchInput
             aria-label={`Filter ${label}`}
             placeholder="Filter"

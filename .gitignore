@@ -42,3 +42,6 @@ next-env.d.ts
 
 # screenshots from verification runs
 /screenshots
+
+# the visual check's shots and diff images
+/tests/blocks/diff

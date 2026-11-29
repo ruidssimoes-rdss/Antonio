@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+import { buildPrompt } from "@/app/library/prompt"
 import { PieceView } from "../piece-view"
 import { getPiece, pieces } from "../pieces"
 
@@ -24,7 +25,7 @@ function neighbour(index: number) {
 export default async function PiecePage({ params }: PageProps<"/library/[slug]">) {
   const piece = getPiece((await params).slug)
   if (!piece) notFound()
-  const { slug, name, description, Demo, code } = piece
+  const { slug, name, description, Demo, code, use } = piece
   const index = pieces.indexOf(piece)
 
   return (
@@ -33,6 +34,7 @@ export default async function PiecePage({ params }: PageProps<"/library/[slug]">
       name={name}
       description={description}
       code={code}
+      prompt={buildPrompt({ name, use, code })}
       prev={neighbour(index - 1)}
       next={neighbour(index + 1)}
     >

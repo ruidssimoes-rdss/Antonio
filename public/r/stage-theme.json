@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stage-theme",
+  "title": "stage-theme",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/stage-theme.ts",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\n// A stage (the Library preview, the Foundations and Motion stages) can show\n// its pieces in Day or Night whatever the site is in, with .dark or .light on\n// its own box. Popups render in a portal outside that box, so the stage also\n// passes its theme down by context, and each portalled popup puts the same\n// class on its portal element, the outermost one, so its backdrop, positioner\n// and popup all take it. Outside a stage there is no theme and nothing\n// changes.\n\ntype StageTheme = \"dark\" | \"light\" | null\n\nconst StageThemeContext = React.createContext<StageTheme>(null)\n\nfunction StageThemeProvider({ theme, children }: { theme: StageTheme; children: React.ReactNode }) {\n  return React.createElement(StageThemeContext.Provider, { value: theme }, children)\n}\n\n// The classes for a portal element: the theme, always named (\"light\" too, so\n// Day comes back under a Night site), and the text colour read inside it.\nfunction useStageTheme() {\n  const theme = React.useContext(StageThemeContext)\n  return theme ? `${theme} text-foreground` : undefined\n}\n\n// Joins the stage classes with a portal's own className, which may be a\n// function of its state.\nfunction withStageTheme<S>(\n  stage: string | undefined,\n  className: string | ((state: S) => string | undefined) | undefined\n) {\n  if (!stage) return className\n  return typeof className === \"function\" ? (state: S) => cn(stage, className(state)) : cn(stage, className)\n}\n\nexport { StageThemeProvider, useStageTheme, withStageTheme }\nexport type { StageTheme }\n",
+      "type": "registry:lib",
+      "target": "@ui/stage-theme.ts"
+    }
+  ],
+  "type": "registry:lib"
+}

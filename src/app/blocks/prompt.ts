@@ -1,0 +1,33 @@
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
+
+import { itemsIn } from "@/app/get-started/install"
+
+import type { Block } from "./blocks"
+
+const rule = "Use António tokens and pieces only; no new colours, sizes or radii."
+
+// A block's one file, read at build time.
+function blockCode(block: Block) {
+  return readFileSync(join(process.cwd(), "src", "components", "blocks", `${block.slug}.tsx`), "utf8")
+}
+
+// The pieces a block's file imports, as registry items.
+function blockPieces(code: string) {
+  return itemsIn(code)
+}
+
+// What Copy prompt puts on the clipboard for a block: the install command,
+// what it is, the pieces it is made of, when to use it, and the rule.
+function buildBlockPrompt(block: Block, code: string) {
+  return [
+    `Install: npx shadcn@latest add @antonio/${block.slug}`,
+    `Build with the António ${block.name} block: ${block.description}`,
+    `It lands as one file, components/blocks/${block.slug}.tsx, made only of these pieces: ${blockPieces(code).join(", ")}.`,
+    `Use:\n${block.use.map((line) => `- ${line}`).join("\n")}`,
+    "Change its content and data to fit the app; keep its pieces and their looks.",
+    rule,
+  ].join("\n\n")
+}
+
+export { blockCode, blockPieces, buildBlockPrompt }

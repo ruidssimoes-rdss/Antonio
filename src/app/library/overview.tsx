@@ -5,7 +5,6 @@ import { Fragment, useState, useSyncExternalStore, type CSSProperties, type Reac
 import { cn } from "cn"
 
 import { ChangeTag } from "@/components/change-tag"
-import { Tile, TileIcon } from "@/components/tile"
 import { ArrowUpRightIcon, FilterLinesIcon, GridViewIcon, ListViewIcon } from "@/components/icons"
 import {
   DropdownMenu,
@@ -20,13 +19,14 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
 
+import { LiveTile } from "./miniatures"
 import type { Group } from "./pieces"
 
 type OverviewItem = { slug: string; name: string; group: Group; icon: ReactNode; added?: string; updated?: string }
 
 type View = "list" | "grid"
 
-// The List or Grid choice lives on <html data-library-view>, set before paint
+// The Grid or List choice lives on <html data-library-view>, set before paint
 // by the Library layout, and in localStorage. Everything that shows the
 // choice is styled from that attribute, so the first paint is already right.
 const viewKey = "antonio:library-view"
@@ -39,9 +39,9 @@ function readView(): View {
     try {
       stored = localStorage.getItem(viewKey)
     } catch {}
-    root.dataset.libraryView = stored === "grid" ? "grid" : "list"
+    root.dataset.libraryView = stored === "list" ? "list" : "grid"
   }
-  return root.dataset.libraryView === "grid" ? "grid" : "list"
+  return root.dataset.libraryView === "list" ? "list" : "grid"
 }
 
 function setView(view: View) {
@@ -59,25 +59,26 @@ function subscribe(listener: () => void) {
   }
 }
 
+// Grid first, and the default for a first visit.
 const segments: { view: View; name: string; Icon: typeof ListViewIcon; className: string }[] = [
-  {
-    view: "list",
-    name: "List",
-    Icon: ListViewIcon,
-    className:
-      "bg-selected in-data-[library-view=grid]:bg-transparent in-data-[library-view=grid]:hover:bg-muted",
-  },
   {
     view: "grid",
     name: "Grid",
     Icon: GridViewIcon,
-    className: "hover:bg-muted in-data-[library-view=grid]:bg-selected in-data-[library-view=grid]:hover:bg-selected",
+    className:
+      "bg-selected in-data-[library-view=list]:bg-transparent in-data-[library-view=list]:hover:bg-muted",
+  },
+  {
+    view: "list",
+    name: "List",
+    Icon: ListViewIcon,
+    className: "hover:bg-muted in-data-[library-view=list]:bg-selected in-data-[library-view=list]:hover:bg-selected",
   },
 ]
 
 // Built like the header dock: a bordered box with two 24 by 22 segments.
 function ViewSwitch() {
-  const view = useSyncExternalStore(subscribe, readView, () => "list" as View)
+  const view = useSyncExternalStore(subscribe, readView, () => "grid" as View)
   return (
     <div role="group" aria-label="View" className="flex gap-0.5 rounded-lg border border-border p-0.5">
       {segments.map(({ view: value, name, Icon, className }) => (
@@ -175,9 +176,9 @@ function ListView({ items }: { items: OverviewItem[] }) {
     <ul
       ref={hover}
       style={style}
-      className="relative grid grid-flow-col grid-cols-2 grid-rows-[repeat(var(--rows-2),30px)] gap-x-1.5 gap-y-2.5 in-data-[library-view=grid]:hidden sm:grid-cols-3 sm:grid-rows-[repeat(var(--rows-3),30px)] lg:grid-cols-6 lg:grid-rows-[repeat(var(--rows-6),30px)]"
+      className="relative hidden grid-flow-col grid-cols-2 grid-rows-[repeat(var(--rows-2),30px)] gap-x-1.5 gap-y-2.5 in-data-[library-view=list]:grid sm:grid-cols-3 sm:grid-rows-[repeat(var(--rows-3),30px)] lg:grid-cols-6 lg:grid-rows-[repeat(var(--rows-6),30px)]"
     >
-      <li aria-hidden="true" role="none" data-fluid-mark="hover" className={cn(fluidMark, "bg-muted")} />
+      <li role="none" data-fluid-mark="hover" className={cn(fluidMark, "bg-muted")} />
       {items.map(({ slug, name, added, updated }) => (
         <li key={slug} className="min-w-0">
           <Link
@@ -195,15 +196,20 @@ function ListView({ items }: { items: OverviewItem[] }) {
   )
 }
 
-// Five columns (three below 1024, two below 640), A to Z row by row.
+// Five columns (three below 1024, two below 640), A to Z row by row. Each
+// tile shows a live miniature of its piece (miniatures.tsx), or its icon.
 function GridView({ items }: { items: OverviewItem[] }) {
   return (
-    <ul className="hidden grid-cols-2 gap-5 in-data-[library-view=grid]:grid sm:grid-cols-3 lg:grid-cols-5">
+    <ul className="grid grid-cols-2 gap-5 in-data-[library-view=list]:hidden sm:grid-cols-3 lg:grid-cols-5">
       {items.map(({ slug, name, icon, added, updated }) => (
         <li key={slug} className="min-w-0">
-          <Tile href={`/library/${slug}`} name={name} tag={<ChangeTag added={added} updated={updated} />}>
-            <TileIcon>{icon}</TileIcon>
-          </Tile>
+          <LiveTile
+            slug={slug}
+            href={`/library/${slug}`}
+            name={name}
+            tag={<ChangeTag added={added} updated={updated} />}
+            icon={icon}
+          />
         </li>
       ))}
     </ul>
@@ -224,12 +230,10 @@ function LibraryOverview({
 
   return (
     <div className="flex flex-col">
-      <div className="flex items-center justify-between">
-        <h1 className="text-sm font-medium">Library</h1>
-        <ViewSwitch />
-      </div>
-      <div className="mt-10">
+      <h1 className="text-sm font-medium">Library</h1>
+      <div className="mt-10 flex items-center gap-2">
         <TypeFilter groups={groups} icons={groupIcons} items={items} value={filter} onChange={setFilter} />
+        <ViewSwitch />
       </div>
       <div className="mt-6">
         <ListView items={shown} />

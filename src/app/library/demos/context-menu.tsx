@@ -28,7 +28,12 @@ import { Row } from "./row"
 
 function BookingCard({ hint }: { hint: string }) {
   return (
-    <ContextMenuTrigger render={<Card className="w-full max-w-sm" />}>
+    <ContextMenuTrigger
+      tabIndex={0}
+      render={
+        <Card className="w-full max-w-sm outline-none focus-visible:outline-[1.5px] focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid" />
+      }
+    >
       <CardHeader>
         <CardTitle>Tomás Amaro, Private lesson</CardTitle>
         <CardDescription>{hint}</CardDescription>

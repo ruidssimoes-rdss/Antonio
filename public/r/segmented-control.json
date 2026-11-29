@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control",
+  "title": "Segmented Control",
+  "description": "A few options on one track where exactly one is on, like a view or a theme.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/toggle-group"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/segmented-control.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { ToggleGroup, ToggleGroupItem } from \"@/components/ui/toggle-group\"\n\n// Toggle Group, single choice, on a filled track. One option is always on;\n// the selected fill glides to it (Toggle Group's moving highlight). Arrow\n// keys move between options, Space or Enter picks. Two sizes: default sits at\n// the 28px control height, sm at 24px. Options share equal columns as wide as\n// the widest one, so no option is squeezed into its own padding.\n\ntype SegmentedControlProps = {\n  value?: string\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n  size?: \"default\" | \"sm\"\n  fullWidth?: boolean\n  disabled?: boolean\n  className?: string\n  children: React.ReactNode\n  \"aria-label\"?: string\n}\n\nconst SizeContext = React.createContext<\"default\" | \"sm\">(\"default\")\n\nfunction SegmentedControl({\n  value,\n  defaultValue,\n  onValueChange,\n  size = \"default\",\n  fullWidth = false,\n  disabled,\n  className,\n  children,\n  \"aria-label\": ariaLabel,\n}: SegmentedControlProps) {\n  const [inner, setInner] = React.useState(defaultValue ?? \"\")\n  const current = value === undefined ? inner : value\n\n  return (\n    <SizeContext.Provider value={size}>\n      <ToggleGroup\n        data-slot=\"segmented-control\"\n        aria-label={ariaLabel}\n        spacing={0}\n        disabled={disabled}\n        value={current ? [current] : []}\n        onValueChange={(next: string[]) => {\n          // Pressing the chosen option again keeps it on.\n          const picked = next[0]\n          if (!picked) return\n          if (value === undefined) setInner(picked)\n          onValueChange?.(picked)\n        }}\n        className={cn(\n          \"grid auto-cols-fr grid-flow-col rounded-lg bg-muted p-0.5 data-disabled:opacity-50 dark:bg-input/40\",\n          size === \"sm\" ? \"h-6\" : \"h-7\",\n          fullWidth && \"w-full\",\n          className\n        )}\n      >\n        {children}\n      </ToggleGroup>\n    </SizeContext.Provider>\n  )\n}\n\nfunction SegmentedControlItem({\n  className,\n  ...props\n}: React.ComponentProps<typeof ToggleGroupItem>) {\n  const size = React.useContext(SizeContext)\n  return (\n    <ToggleGroupItem\n      data-slot=\"segmented-control-item\"\n      className={cn(\n        \"rounded-md! border-0 px-2.5 text-muted-foreground transition-colors duration-quick hover:bg-transparent hover:text-foreground aria-pressed:text-foreground motion-reduce:transition-none\",\n        size === \"sm\" ? \"h-5 min-w-5 gap-1 px-2 text-xs [&_svg:not([class*='size-'])]:size-3.5\" : \"h-6 min-w-6\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { SegmentedControl, SegmentedControlItem }\n",
+      "type": "registry:ui",
+      "target": "@ui/segmented-control.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

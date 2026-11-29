@@ -1,4 +1,6 @@
+import { execFileSync } from "node:child_process";
 import type { NextConfig } from "next";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -7,6 +9,10 @@ const nextConfig: NextConfig = {
   // The Motion foundation became the Motion section's first page.
   async redirects() {
     return [{ source: "/foundations/motion", destination: "/motion/curves-and-timings", permanent: true }];
+  },
+  // Every page as Markdown for agents, at its own address plus .md (src/app/md).
+  async rewrites() {
+    return [{ source: "/:section(library|foundations|motion|blocks)/:slug.md", destination: "/md/:section/:slug" }];
   },
   turbopack: {
     rules: {
@@ -18,4 +24,11 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// A production build first runs António's rules check (scripts/check-rules.mjs)
+// and stops with its list if any rule breaks.
+export default function config(phase: string): NextConfig {
+  if (phase === PHASE_PRODUCTION_BUILD) {
+    execFileSync(process.execPath, ["scripts/check-rules.mjs"], { stdio: "inherit" });
+  }
+  return nextConfig;
+}

@@ -30,6 +30,7 @@ import {
 } from "@/components/ui/popover"
 import { forgetLearnedWidths } from "@/components/ui/resizable"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import {
   Sidebar,
   SidebarContent,
@@ -701,6 +702,173 @@ function SpinnersStage() {
   )
 }
 
+// Reduced motion ---------------------------------------------------------------
+
+const schools = ["Ericeira", "Carcavelos", "Sagres"]
+
+const slides = [
+  { name: "Bookings", description: "Every lesson booked this week." },
+  { name: "Schools", description: "Ericeira, Carcavelos and Sagres." },
+  { name: "Payouts", description: "Paid to instructors on Fridays." },
+]
+
+// What each moving thing does with reduced motion on, from CLAUDE.md and the code.
+const reducedRules = [
+  ["Moving highlights", "Tabs, Toggle Group and Segmented Control jump to the pick; list hover fades in place."],
+  ["Content entering and leaving", "Only fades: 150 in, 100 out."],
+  ["Genie", "No shape: menus, popovers, selects and comboboxes fade in 150 and out 100."],
+  ["Springs", "Off: no Slider thumb spring, swaying tag or rubber stretch, no Switch squish."],
+  ["Day and Night", "The theme swaps at once, no circle."],
+  ["Page transitions", "Slides become fades."],
+  ["Tooltip drop in", "The fade stays, the 4px drop goes."],
+  ["Spinners", "The same look, slowed to a 3s cycle."],
+  ["Drum", "Only the active word shows; nothing rolls, nothing blurs."],
+  ["Scroll ticks", "Appear and leave with no transition."],
+  ["Sidebar give back, preview width, code panel", "Jump to the new size."],
+  ["Sidebar scroll to the current page", "Placed at once, no glide."],
+  ["Library tiles", "Do not wake: the miniature stays still on hover and focus."],
+] as const
+
+// A small page frame: Previous and Next slide the page in from the side it
+// sits on, as the site's pages do; reduced motion fades it.
+function PageSlide() {
+  const [at, setAt] = useState(0)
+  const [shown, setShown] = useState(0)
+  const page = useRef<HTMLDivElement>(null)
+  const latest = useRef(0)
+
+  async function go(next: number) {
+    const el = page.current
+    if (!el || next === at) return
+    const dir = next > at ? 1 : -1
+    const run = ++latest.current
+    setAt(next)
+    const reduce = prefersReducedMotion(el)
+    el.getAnimations().forEach((animation) => animation.cancel())
+    const out = el.animate(
+      [
+        { opacity: 1, translate: "0 0" },
+        { opacity: 0, translate: reduce ? "0 0" : `${-dir * 8}px 0` },
+      ],
+      { duration: motionMs("--duration-overlay", 100), easing: cssVariable("--ease-even"), fill: "forwards" }
+    )
+    await out.finished.catch(() => {})
+    if (run !== latest.current) return
+    flushSync(() => setShown(next))
+    el.animate(
+      [
+        { opacity: 0, translate: reduce ? "0 0" : `${dir * 12}px 0` },
+        { opacity: 1, translate: "0 0" },
+      ],
+      {
+        duration: reduce ? motionMs("--duration-quick", 150) : motionMs("--duration-move", 300),
+        easing: cssVariable("--ease-drum"),
+        fill: "forwards",
+      }
+    )
+  }
+
+  useReplay(() => {
+    void go((at + 1) % slides.length)
+  })
+
+  return (
+    <div className="flex w-full flex-col overflow-hidden rounded-xl border border-border">
+      <div className="h-[72px] overflow-hidden px-4 py-3">
+        <div ref={page} className="flex flex-col gap-1">
+          <h3 className="text-sm font-medium">{slides[shown].name}</h3>
+          <p className="text-sm text-muted-foreground">{slides[shown].description}</p>
+        </div>
+      </div>
+      <div className="flex items-center justify-between border-t border-border px-2 py-1.5">
+        <Button variant="ghost" size="sm" disabled={at === 0} onClick={() => void go(at - 1)}>
+          Previous
+        </Button>
+        <Button variant="ghost" size="sm" disabled={at === slides.length - 1} onClick={() => void go(at + 1)}>
+          Next
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+// Four live pieces, side by side, under the stage's Reduced motion switch;
+// then what every moving thing does with it on.
+function ReducedMotionStage() {
+  const [on, setOn] = useState(false)
+  const [school, setSchool] = useState<string | null>(schools[0])
+  const [open, setOpen] = useState(false)
+  const [range, setRange] = useState(ranges[1])
+
+  // Replay: the Switch flips, the Select opens and closes, the highlight
+  // moves twice and the page slides (PageSlide).
+  useReplay(() => {
+    const before = document.activeElement
+    return schedule([
+      [0, () => (setOn((value) => !value), setRange(ranges[2]))],
+      [500, () => setRange(ranges[0])],
+      [1000, () => setRange(ranges[1])],
+      [300, () => setOpen(true)],
+      [1500, () => setOpen(false)],
+      [1900, () => before instanceof HTMLElement && before.focus({ preventScroll: true })],
+    ])
+  })
+
+  return (
+    <>
+      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+        <Part label="Switch: squish, or a plain move">
+          <Switch aria-label="Weather hold" checked={on} onCheckedChange={setOn} />
+        </Part>
+        <Part label="Select: Genie, or a fade">
+          <Select value={school} onValueChange={setSchool} open={open} onOpenChange={setOpen}>
+            <SelectTrigger aria-label="School" className="w-48">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {schools.map((name) => (
+                <SelectItem key={name} value={name}>
+                  {name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Part>
+        <Part label="Moving highlight: glides, or jumps">
+          <ToggleGroup
+            aria-label="Range"
+            variant="outline"
+            value={[range]}
+            onValueChange={(value) => {
+              if (value[0]) setRange(value[0])
+            }}
+          >
+            {ranges.map((name) => (
+              <ToggleGroupItem key={name} value={name}>
+                {name}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </Part>
+        <Part label="Page slide: slides, or fades">
+          <PageSlide />
+        </Part>
+      </div>
+      <div className="flex flex-col gap-2.5">
+        <p className="text-xs text-muted-foreground">With Reduced motion on</p>
+        <dl className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-6 text-sm">
+          {reducedRules.map(([thing, what]) => (
+            <div key={thing} className="col-span-2 grid grid-cols-subgrid border-t border-border py-2">
+              <dt className="font-medium">{thing}</dt>
+              <dd className="text-muted-foreground">{what}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </>
+  )
+}
+
 export {
   CurvesStage,
   MovingHighlightStage,
@@ -714,4 +882,5 @@ export {
   SidebarStage,
   ResizableStage,
   SpinnersStage,
+  ReducedMotionStage,
 }

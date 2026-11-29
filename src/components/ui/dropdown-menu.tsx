@@ -17,7 +17,7 @@ const menuPaper =
 // The open and close animation, as stock: Context Menu, which opens at the
 // pointer. Dropdown Menu and Menubar pour out of their trigger instead (Genie).
 const menuMotion =
-  "duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95"
+  "duration-overlay outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95"
 
 // Rows: 30 tall, 8px sides, 10px gap, a 14px muted leading icon. The paper
 // hover is one highlight per open menu (MenuGlide) that glides between rows.
@@ -67,9 +67,9 @@ function MenuSwitchMark() {
     <span
       aria-hidden="true"
       data-slot="menu-switch-mark"
-      className="relative ml-auto inline-flex h-[14px] w-[24px] shrink-0 items-center rounded-[6px] border border-transparent bg-control-edge transition-all group-data-checked/menu-check:bg-primary"
+      className="relative ml-auto inline-flex h-[14px] w-[24px] shrink-0 items-center rounded-md border border-transparent bg-control-edge transition-all group-data-checked/menu-check:bg-primary"
     >
-      <span className="pointer-events-none block size-3 translate-x-0 rounded-[4px] bg-background transition-transform group-data-checked/menu-check:translate-x-[calc(100%-2px)] group-data-checked/menu-check:bg-primary-foreground dark:bg-muted-foreground dark:group-data-checked/menu-check:bg-primary-foreground" />
+      <span className="pointer-events-none block size-3 translate-x-0 rounded-sm bg-background transition-transform group-data-checked/menu-check:translate-x-[calc(100%-2px)] group-data-checked/menu-check:bg-primary-foreground dark:bg-muted-foreground dark:group-data-checked/menu-check:bg-primary-foreground" />
     </span>
   )
 }

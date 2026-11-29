@@ -5,11 +5,13 @@ import { cn } from "cn"
 
 import { EyeIcon, EyeOffIcon } from "@/components/icons"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
+import { Label } from "@/components/ui/label"
 
 // An Input Group with a show and hide button: an eye, crossed out while the
 // password shows. With `strength`, four bars and a word under the field rate
 // the password as it is typed: length, mixed case, a number and a symbol each
 // add one. Bars take a status tone; the word stays in muted text.
+// With `label`, the label sits inside the field, as on any InputGroup.
 
 const levels = [
   { word: "Too short", tone: "bg-destructive" },
@@ -32,23 +34,28 @@ function passwordScore(password: string) {
 function PasswordInput({
   className,
   strength = false,
+  label,
   invalid,
+  id,
   value,
   defaultValue,
   onChange,
   disabled,
   ...props
-}: Omit<React.ComponentProps<"input">, "type"> & { strength?: boolean; invalid?: boolean }) {
+}: Omit<React.ComponentProps<"input">, "type"> & { strength?: boolean; invalid?: boolean; label?: string }) {
   const [shown, setShown] = React.useState(false)
   const [inner, setInner] = React.useState(String(defaultValue ?? ""))
   const text = value === undefined ? inner : String(value)
   const score = passwordScore(text)
   const hintId = React.useId()
+  const ownId = React.useId()
+  const inputId = id ?? ownId
 
   return (
     <div data-slot="password-input" className={cn("flex w-full flex-col gap-2", className)}>
       <InputGroup data-disabled={disabled ? "true" : undefined}>
         <InputGroupInput
+          id={inputId}
           type={shown ? "text" : "password"}
           autoComplete="new-password"
           spellCheck={false}
@@ -62,17 +69,35 @@ function PasswordInput({
           }}
           {...props}
         />
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton
-            aria-label={shown ? "Hide password" : "Show password"}
-            aria-pressed={shown}
-            disabled={disabled}
-            size="icon-xs"
-            onClick={() => setShown((now) => !now)}
-          >
-            {shown ? <EyeOffIcon /> : <EyeIcon />}
-          </InputGroupButton>
-        </InputGroupAddon>
+        {label ? (
+          // The label sits inside, on top; the eye moves up to its row, so the
+          // field keeps the height of any labelled field.
+          <InputGroupAddon align="block-start">
+            <Label htmlFor={inputId}>{label}</Label>
+            <InputGroupButton
+              aria-label={shown ? "Hide password" : "Show password"}
+              aria-pressed={shown}
+              disabled={disabled}
+              size="icon-xs"
+              className="-my-0.5 ml-auto"
+              onClick={() => setShown((now) => !now)}
+            >
+              {shown ? <EyeOffIcon /> : <EyeIcon />}
+            </InputGroupButton>
+          </InputGroupAddon>
+        ) : (
+          <InputGroupAddon align="inline-end">
+            <InputGroupButton
+              aria-label={shown ? "Hide password" : "Show password"}
+              aria-pressed={shown}
+              disabled={disabled}
+              size="icon-xs"
+              onClick={() => setShown((now) => !now)}
+            >
+              {shown ? <EyeOffIcon /> : <EyeIcon />}
+            </InputGroupButton>
+          </InputGroupAddon>
+        )}
       </InputGroup>
       {strength && (
         <div className="flex items-center gap-3">
