@@ -343,6 +343,65 @@
       "padding": "10px",
       "line-height": "16px"
     },
+    "[data-rail] :where([data-slot=\"sidebar-menu-item\"] > :first-child:not([data-sidebar]))": {
+      "padding-left": "8px",
+      "gap": "16px"
+    },
+    "[data-rail] :where([data-sidebar=\"menu-button\"], [data-slot=\"sidebar-menu-item\"] > :first-child:not([data-sidebar]))": {
+      "position": "relative",
+      "isolation": "isolate",
+      "background-color": "transparent",
+      "--row-fill": "transparent"
+    },
+    "[data-rail] :where([data-slot=\"sidebar-menu-item\"] > :first-child:not([data-sidebar]))[aria-current=\"page\"]": {
+      "--row-fill": "var(--selected)"
+    },
+    "[data-rail] :where([data-sidebar=\"menu-button\"]):is([data-active], [aria-expanded=\"true\"], :is(button, a):active)": {
+      "--row-fill": "var(--sidebar-accent)"
+    },
+    "[data-rail] :where([data-slot=\"sidebar-menu\"] > [data-fluid-mark])": {
+      "background-color": "transparent",
+      "--row-fill": "var(--sidebar-hover)"
+    },
+    "[data-rail] :where([data-sidebar=\"menu-button\"], [data-slot=\"sidebar-menu-item\"] > :first-child:not([data-sidebar]))::before, [data-rail] :where([data-slot=\"sidebar-menu\"] > [data-fluid-mark])::before": {
+      "content": "\"\"",
+      "position": "absolute",
+      "z-index": "-1",
+      "inset": "0",
+      "border-radius": "inherit",
+      "background-color": "var(--row-fill)",
+      "transition": "inset var(--duration-move) var(--ease-even)"
+    },
+    "[data-rail] :where([data-sidebar=\"menu-button\"][data-size=\"lg\"])::before, [data-rail] :where([data-slot=\"sidebar-menu\"]:has(> li > [data-size=\"lg\"]) > [data-fluid-mark])::before": {
+      "inset": "4px 0 4px -4px"
+    },
+    "[data-rail][data-collapsible=\"icon\"] :where([data-sidebar=\"menu-button\"], [data-slot=\"sidebar-menu-item\"] > :first-child:not([data-sidebar]))::before, [data-rail][data-collapsible=\"icon\"] :where([data-slot=\"sidebar-menu\"] > [data-fluid-mark])::before": {
+      "inset": "0 calc(100% - 30px) 0 2px"
+    },
+    "[data-rail][data-collapsible=\"icon\"] :where([data-sidebar=\"menu-button\"][data-size=\"lg\"])::before, [data-rail][data-collapsible=\"icon\"] :where([data-slot=\"sidebar-menu\"]:has(> li > [data-size=\"lg\"]) > [data-fluid-mark])::before": {
+      "inset": "4px calc(100% - 36px) 4px -4px"
+    },
+    "[data-rail][data-collapsible=\"icon\"] :where([data-sidebar=\"menu-button\"], [data-slot=\"sidebar-menu-item\"] > :first-child:not([data-sidebar])):focus-visible": {
+      "outline": "none"
+    },
+    "[data-rail][data-collapsible=\"icon\"] :where([data-sidebar=\"menu-button\"], [data-slot=\"sidebar-menu-item\"] > :first-child:not([data-sidebar])):focus-visible::before": {
+      "outline": "1.5px solid var(--ring)",
+      "outline-offset": "1px"
+    },
+    "[data-rail] :where([data-sidebar=\"menu-button\"], [data-slot=\"sidebar-menu-item\"] > :first-child:not([data-sidebar])) > :not(:first-child)": {
+      "transition": "opacity var(--duration-quick) var(--ease-even)"
+    },
+    "[data-rail][data-collapsible=\"icon\"] :where([data-sidebar=\"menu-button\"], [data-slot=\"sidebar-menu-item\"] > :first-child:not([data-sidebar])) > :not(:first-child)": {
+      "opacity": "0"
+    },
+    "@media (prefers-reduced-motion: reduce)": {
+      "[data-rail] :where([data-sidebar=\"menu-button\"], [data-slot=\"sidebar-menu-item\"] > :first-child:not([data-sidebar]))::before, [data-rail] :where([data-slot=\"sidebar-menu\"] > [data-fluid-mark])::before, [data-rail] :where([data-sidebar=\"menu-button\"], [data-slot=\"sidebar-menu-item\"] > :first-child:not([data-sidebar])) > :not(:first-child)": {
+        "transition": "none"
+      }
+    },
+    "[data-reduced-motion] [data-rail] :where([data-sidebar=\"menu-button\"], [data-slot=\"sidebar-menu-item\"] > :first-child:not([data-sidebar]))::before, [data-reduced-motion] [data-rail] :where([data-slot=\"sidebar-menu\"] > [data-fluid-mark])::before, [data-reduced-motion] [data-rail] :where([data-sidebar=\"menu-button\"], [data-slot=\"sidebar-menu-item\"] > :first-child:not([data-sidebar])) > :not(:first-child)": {
+      "transition": "none"
+    },
     ".light": {
       "--background": "#fcfcfb",
       "--foreground": "#353535",

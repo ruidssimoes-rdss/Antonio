@@ -22,6 +22,7 @@ import {
   SidebarGroupContent,
   SidebarHeader,
   SidebarMenu,
+  SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
   SidebarRail,
@@ -92,21 +93,22 @@ function readPanelWidth(id: string) {
   }
 }
 
-// The brand row: the logo on a Brand Mark, then the name.
+// The brand row: the Sidebar's large button, not a control: the logo on a
+// Brand Mark in the icon column, then the name where the nav labels start.
 function AppShellBrandRow({ brand }: { brand: AppShellBrand }) {
   return (
-    <div className="flex h-12 items-center gap-2.5 px-2 group-data-[collapsible=icon]:px-0">
+    <SidebarMenuButton size="lg" render={<div />}>
       <BrandMark>{brand.logo}</BrandMark>
-      <span className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
-        <span className="truncate text-sm font-medium">{brand.name}</span>
+      <span className="flex min-w-0 flex-col">
+        <span className="truncate font-medium">{brand.name}</span>
         {brand.detail && <span className="truncate text-xs text-muted-foreground">{brand.detail}</span>}
       </span>
-    </div>
+    </SidebarMenuButton>
   )
 }
 
-// Nav items are Nav items; folded to icons each keeps its icon and shows its
-// name in a tooltip on the right.
+// Nav items are Nav items; folded to icons each keeps its icon in the column
+// and shows its name in a tooltip on the right.
 function AppShellNavList({ items, label }: { items: AppShellNavItem[]; label: string }) {
   const { state, isMobile, setOpenMobile } = useSidebar()
   const folded = state === "collapsed" && !isMobile
@@ -131,15 +133,12 @@ function AppShellNavList({ items, label }: { items: AppShellNavItem[]; label: st
                             setOpenMobile(false)
                           }
                         }}
-                        className="group-data-[collapsible=icon]:px-2"
                       />
                     }
                   >
                     <Icon />
-                    <span className="truncate group-data-[collapsible=icon]:hidden">{name}</span>
-                    {count && (
-                      <NavItemTrailing className="group-data-[collapsible=icon]:hidden">{count}</NavItemTrailing>
-                    )}
+                    <span className="truncate">{name}</span>
+                    {count && <NavItemTrailing>{count}</NavItemTrailing>}
                   </TooltipTrigger>
                   <TooltipContent side="right" hidden={!folded}>
                     {name}
@@ -154,32 +153,32 @@ function AppShellNavList({ items, label }: { items: AppShellNavItem[]; label: st
   )
 }
 
-// The account at the foot: Avatar, name and a detail, opening a Menu above.
+// The account at the foot: the Sidebar's large button with the Avatar in
+// the icon column, name and a detail, opening a Menu above. Folded, its name
+// shows in a tooltip.
 function AppShellAccountMenu({ account }: { account: AppShellAccount }) {
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <button
-            type="button"
-            aria-label={`Account: ${account.name}`}
-            className="flex h-12 w-full min-w-0 items-center gap-2.5 rounded-md px-2 text-left text-sm transition-colors duration-quick hover:bg-sidebar-hover aria-expanded:bg-sidebar-accent group-data-[collapsible=icon]:px-0 motion-reduce:transition-none"
-          />
-        }
-      >
-        <Avatar className="size-8 shrink-0">
-          <AvatarFallback>{account.initials}</AvatarFallback>
-        </Avatar>
-        <span className="flex min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
-          <span className="truncate font-medium">{account.name}</span>
-          {account.detail && <span className="truncate text-xs text-muted-foreground">{account.detail}</span>}
-        </span>
-        <ChevronsUpDownIcon className="size-4 shrink-0 text-muted-foreground group-data-[collapsible=icon]:hidden" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent side="top" align="start" className="w-56">
-        {account.menu}
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={<SidebarMenuButton size="lg" aria-label={`Account: ${account.name}`} tooltip={account.name} />}
+          >
+            <Avatar className="size-8 shrink-0">
+              <AvatarFallback>{account.initials}</AvatarFallback>
+            </Avatar>
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="truncate font-medium">{account.name}</span>
+              {account.detail && <span className="truncate text-xs text-muted-foreground">{account.detail}</span>}
+            </span>
+            <ChevronsUpDownIcon className="text-muted-foreground" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent side="top" align="start" className="w-56">
+            {account.menu}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarMenuItem>
+    </SidebarMenu>
   )
 }
 
