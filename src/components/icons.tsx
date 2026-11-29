@@ -452,6 +452,23 @@ function ContextMenuIcon(props: IconProps) {
   )
 }
 
+// ICONMCP: swap for the library icon when it ships
+// Copied: one square inside capture corners (requested from iconmcp, not in
+// the library yet). copy's front square, 7 across in the centre (its corner
+// 2 scaled with it), inside focus's four corner brackets; 16 grid, 1px
+// stroke, round caps. Copy Button's end frame.
+function CopyCapturedIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="4.5" y="4.5" width="7" height="7" rx="1.647" />
+      <path d="M2.25 5.5 L2.25 3.875 C2.25 2.978 2.978 2.25 3.875 2.25 L5.5 2.25" />
+      <path d="M10.5 2.25 L12.125 2.25 C13.022 2.25 13.75 2.978 13.75 3.875 L13.75 5.5" />
+      <path d="M13.75 10.5 L13.75 12.125 C13.75 13.022 13.022 13.75 12.125 13.75 L10.5 13.75" />
+      <path d="M5.5 13.75 L3.875 13.75 C2.978 13.75 2.25 13.022 2.25 12.125 L2.25 10.5" />
+    </Icon>
+  )
+}
+
 function CopyIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -2303,6 +2320,7 @@ export {
   CommandIcon,
   CommandPaletteIcon,
   ContextMenuIcon,
+  CopyCapturedIcon,
   CopyIcon,
   CropRatioIcon,
   DateFieldIcon,

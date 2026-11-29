@@ -1164,7 +1164,7 @@ const segments = [
     name: "Copy Button",
     group: "Actions",
     icon: CopyIcon,
-    description: "A button that copies a value and shows a tick for a moment, and Snippet, a one line command with copy.",
+    description: "A button that copies a value and shows the copied icon for a moment, and Snippet, a one line command with copy.",
     Demo: CopyButtonDemo,
     code: `import { CopyButton, Snippet } from "@/components/ui/copy-button"
 
@@ -1174,7 +1174,7 @@ const segments = [
 <Snippet command="mare release 2.4 --tag" />`,
     use: [
       "Ids, tokens, links and commands people paste somewhere else.",
-      "Icon only needs a label for screen readers. The tick shows for 1.5 seconds.",
+      "Icon only needs a label for screen readers. The copied icon, a square inside capture corners, shows for 1.5 seconds.",
       "Snippet for one command. Longer code goes in a Code Block.",
     ],
   },

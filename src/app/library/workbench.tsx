@@ -16,7 +16,6 @@ import {
   ArrowUpRightIcon,
   CheckIcon,
   CodeIcon,
-  CopyIcon,
   MonitorIcon,
   MoonIcon,
   PromptIcon,
@@ -24,6 +23,7 @@ import {
   SunIcon,
   TabletIcon,
 } from "@/components/icons"
+import { AnimatedCopyCapture } from "@/components/ui/animated-icon"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { Separator } from "@/components/ui/separator"
@@ -216,7 +216,7 @@ function CodePanel({
         </Tip>
         <Tip label={copyLabel}>
           <Button variant="ghost" size="icon-sm" aria-label={copyLabel} onClick={copy}>
-            {copied ? <CheckIcon {...icon} /> : <CopyIcon {...icon} />}
+            <AnimatedCopyCapture done={copied} {...icon} />
           </Button>
         </Tip>
       </div>
