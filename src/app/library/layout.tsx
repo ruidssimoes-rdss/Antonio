@@ -4,14 +4,8 @@ import { pieces } from "./pieces"
 import { codePanelScript } from "@/lib/code-panel"
 
 const links = [
-  { href: "/library", name: "Overview", icon: <LayoutDashboardIcon />, updated: "2026-11-28" },
-  ...pieces.map(({ slug, name, icon: Icon, added, updated }) => ({
-    href: `/library/${slug}`,
-    name,
-    icon: <Icon />,
-    added,
-    updated,
-  })),
+  { href: "/library", name: "Overview", icon: <LayoutDashboardIcon /> },
+  ...pieces.map(({ slug, name, icon: Icon }) => ({ href: `/library/${slug}`, name, icon: <Icon /> })),
 ]
 
 // The same for the overview's Grid or List choice: a stored List shows List

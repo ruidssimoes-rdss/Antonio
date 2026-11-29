@@ -7,7 +7,7 @@ import { cn } from "cn"
 import { ChangeTag } from "@/components/change-tag"
 import { Tile } from "@/components/tile"
 
-type OverviewBlock = { slug: string; name: string; added?: string; updated?: string }
+type OverviewBlock = { slug: string; name: string }
 
 const noop = () => () => {}
 
@@ -76,9 +76,9 @@ function BlockMiniature({ slug }: { slug: string }) {
 function BlocksGrid({ items }: { items: OverviewBlock[] }) {
   return (
     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map(({ slug, name, added, updated }) => (
+      {items.map(({ slug, name }) => (
         <li key={slug} className="min-w-0">
-          <Tile href={`/blocks/${slug}`} name={name} tag={<ChangeTag added={added} updated={updated} />}>
+          <Tile href={`/blocks/${slug}`} name={name} tag={<ChangeTag page={`/blocks/${slug}`} />}>
             <BlockMiniature slug={slug} />
           </Tile>
         </li>

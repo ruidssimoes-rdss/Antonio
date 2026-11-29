@@ -42,7 +42,7 @@ When it fails it lists the blocks that changed and prints the refresh command to
 ## Adding a block
 
 1. One file, `src/components/blocks/<slug>.tsx`, built from pieces and layout classes only. When a look is missing, change or add the piece first (with its Library entry, demo and miniature), then use it.
-2. An entry in `src/app/blocks/blocks.tsx`: name, description, added date, the file, its states if it has any, the use lines. The registry item, the block page, its .md page and its line in /llms.txt follow from it.
+2. An entry in `src/app/blocks/blocks.tsx`: name, description, the file, its states if it has any, the use lines. The registry item, the block page, its .md page and its line in /llms.txt follow from it. Its New mark is a `new` line in `src/lib/marks.ts`.
 3. Checks: `npm run lint` clean; Day and Night; 1920, 1440, 1024 and 390; a full keyboard path; reduced motion; Maré content; no personal pronouns in copy.
 4. Baselines: with the site running, `npm run check:blocks -- <port> --update <slug>`, and commit the PNGs with the block. Views reached only through the block's own buttons can be added to `extraStates` in the script.
 

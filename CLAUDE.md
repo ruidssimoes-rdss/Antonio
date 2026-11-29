@@ -12,6 +12,7 @@
 - No em or en dashes in copy, comments or docs.
 - Example content lives in one world: Maré, a Lisbon company whose app books surf lessons; António Ferreira is Head of Product. Never name outside libraries or brands in copy or examples. The exception is install instructions only (Get started, /llms.txt): they name what António sits on, since nobody can install it otherwise.
 - Every change gets one dated line at the top of CHANGELOG.md.
+- New and Updated marks come from src/lib/marks.ts only (page, new or updated, the day, the release). A mark shows while its release is the current one (the version in package.json) and for 30 days. Every batch that adds a piece or block adds `new` for it; every batch that changes one visibly adds `updated`, and clears the entries it replaces.
 - Never push, deploy or add a remote unless Rui says so in that message.
 - Rui looks at every step before the next one.
 - Icons: iconmcp only, vendored in src/components/icons.tsx. After any shadcn add, change its lucide imports to @/components/icons and add any missing icon from iconmcp; lucide-react is not installed.

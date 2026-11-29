@@ -46,8 +46,6 @@ import { theme } from "./theme"
 type Foundation = {
   slug: string
   name: string
-  // The day the page last changed visibly: its Updated tag shows for 30 days after it.
-  updated?: string
   icon: IconComponent
   why: string
   Art: ComponentType
@@ -110,7 +108,6 @@ const foundations: Foundation[] = [
   {
     slug: "colour",
     name: "Colour",
-    updated: "2026-11-28",
     icon: PaletteIcon,
     why: "One warm grey scale, 50 to 990. Every token is a step on it, except the few that carry a hue: red, the status colours and cobalt.",
     Art: ColourArt,
