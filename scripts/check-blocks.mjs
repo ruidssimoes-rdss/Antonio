@@ -45,6 +45,11 @@ function targets() {
 // 1.3 million), so a stray antialiased edge never fails the check.
 const tolerance = 10
 
+// How far a pixel's colour may move before it counts (pixelmatch, 0 to 1).
+// 0.01 sees a token moving one step on the grey scale (the sidebar's Night
+// shade, a quiet text step); the library's 0.1 let those through.
+const colourThreshold = 0.01
+
 const args = process.argv.slice(2)
 const port = args.find((arg) => /^\d+$/.test(arg)) ?? "3000"
 const updating = args.includes("--update")
@@ -122,7 +127,7 @@ for (const theme of ["light", "dark"]) for (const size of sizes) {
       let diff = null
       if (actual.width === width && actual.height === height) {
         diff = new PNG({ width, height })
-        count = pixelmatch(expected.data, actual.data, diff.data, width, height, { threshold: 0.1 })
+        count = pixelmatch(expected.data, actual.data, diff.data, width, height, { threshold: colourThreshold })
       }
       if (count > tolerance) {
         mkdirSync(diffDir, { recursive: true })
