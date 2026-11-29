@@ -1,4 +1,4 @@
-import { CopyIcon } from "@/components/icons"
+import { CopyIcon, LibraryIcon } from "@/components/icons"
 
 // The overview plates, one still drawing per behaviour, on António's tokens.
 // Nothing moves on load or hover: these are drawings, not live pieces.
@@ -177,7 +177,23 @@ function OverlayEntrancesArt() {
   )
 }
 
+// Lab: the Library icon, its book drawn upright and leaning, the two ends of
+// its gesture.
+function AnimatedIconsArt() {
+  return (
+    <div className="flex items-center gap-6 text-foreground">
+      <LibraryIcon className="size-10" />
+      <svg viewBox="0 0 16 16" className="icon size-10" fill="none" stroke="currentColor" strokeWidth={1} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <line x1="2.75" y1="2.25" x2="2.75" y2="13.75" />
+        <line x1="5.75" y1="2.25" x2="5.75" y2="13.75" />
+        <rect x="8.5" y="2.5" width="3" height="11" rx="0.8" />
+      </svg>
+    </div>
+  )
+}
+
 export {
+  AnimatedIconsArt,
   OverlayEntrancesArt,
   CurvesArt,
   MovingHighlightArt,

@@ -4,6 +4,7 @@ import {
   CollapseLeftPanelIcon,
   EaseOutIcon,
   GenieLampIcon,
+  KeyframeIcon,
   LoaderIcon,
   MagnetIcon,
   PauseCircleIcon,
@@ -20,6 +21,7 @@ import {
 import { getPiece } from "@/app/library/pieces"
 
 import {
+  AnimatedIconsArt,
   CurvesArt,
   DayAndNightArt,
   DrumArt,
@@ -51,6 +53,7 @@ import {
   TicksStage,
   TooltipStage,
 } from "./stages"
+import { AnimatedIconsStage } from "./icon-lab"
 import { OverlayEntrancesStage } from "./overlay-lab"
 import { TimingTable } from "./timings"
 
@@ -466,6 +469,33 @@ if (reduce) setTheme(next)
    250ms); the stack peels on the width spring, as a linear() easing.
    Toasts B: today's slide up, 300 on the drum curve. */`,
     usedBy: [],
+  },
+  {
+    slug: "animated-icons",
+    name: "Animated icons",
+    icon: KeyframeIcon,
+    why: "Lab: icons whose own parts move once on hover or focus, the header's four tabs and the copy to check swap, with a proposed rule for where they may go.",
+    Art: AnimatedIconsArt,
+    Stage: AnimatedIconsStage,
+    code: `/* Lab: animated-icon.tsx. The static icon's own paths; one gesture,
+   once, on hover or keyboard focus of its control; 300 to 400 on the drum
+   and even curves; never loops; reduced motion: no motion. */
+import { AnimatedCopyCheck, AnimatedIcon } from "@/components/ui/animated-icon"
+
+<a href="/library" aria-label="Library">
+  <AnimatedIcon name="library" className="size-3.5" />
+</a>
+
+// Library: the leaning book stands up and leans back, 400
+// Foundations: the top layer lifts 1.5px and settles, 300
+// Motion: a ripple runs along the dots to the end, 400
+// Blocks: the tiles press in one after the other, 400
+
+<Button variant="ghost" size="icon" aria-label="Copy booking code">
+  <AnimatedCopyCheck done={copied} />
+</Button>
+// The tick draws from its first point to its last, 300 on the drum curve.`,
+    usedBy: ["animated-icon"],
   },
 ]
 

@@ -9,6 +9,7 @@
     "@antonio/action-bar",
     "@antonio/alert",
     "@antonio/alert-dialog",
+    "@antonio/animated-icon",
     "@antonio/app-shell",
     "@antonio/aspect-ratio",
     "@antonio/attachment",

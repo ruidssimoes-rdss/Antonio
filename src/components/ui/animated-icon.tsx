@@ -1,0 +1,230 @@
+"use client"
+
+import * as React from "react"
+import { cn } from "cn"
+
+import { motionMs } from "@/components/ui/use-fluid-hover"
+import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
+
+// Animated Icon: an iconmcp icon whose own parts move once. The same paths,
+// 1px stroke and 16 grid as the static icon in icons.tsx, so the first and
+// the last frame are the static icon exactly; parts of the same SVG move
+// (a rotation, a lift, a ripple, a stroke drawing), with no new artwork and
+// no animation library (Web Animations). One gesture per icon, played once
+// when its control (the closest link or button) is hovered by a mouse or pen
+// or takes keyboard focus, 300 to 400 on António's curves. It never loops,
+// and a gesture still playing is not restarted. Reduced motion: no motion.
+//
+// AnimatedCopyCheck is the result swap: the copy icon turns into a tick
+// when `done`, and the tick draws itself in (300, drum curve); going back
+// is a plain swap.
+
+type AnimatedIconName = "library" | "layers" | "motion-path" | "layout-bento"
+
+const svgProps = {
+  xmlns: "http://www.w3.org/2000/svg",
+  width: 16,
+  height: 16,
+  viewBox: "0 0 16 16",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": true,
+} as const
+
+// Parts that move: they turn and scale about their own box.
+const part = "[transform-box:fill-box]"
+
+// The four drawings, path for path as in icons.tsx (LibraryIcon, LayersIcon,
+// MotionPathIcon, LayoutBentoIcon); data-part names what moves.
+const drawings: Record<AnimatedIconName, React.ReactNode> = {
+  library: (
+    <>
+      <line x1="2.75" y1="2.25" x2="2.75" y2="13.75" />
+      <line x1="5.75" y1="2.25" x2="5.75" y2="13.75" />
+      <path
+        data-part="book"
+        className={cn(part, "origin-bottom-left")}
+        d="M8.769 3.276 L10.233 2.849 C10.657 2.725 11.1 2.968 11.225 3.392 L13.775 12.106 C13.899 12.531 13.656 12.975 13.231 13.099 L11.767 13.526 C11.343 13.65 10.9 13.407 10.775 12.983 L8.225 4.269 C8.101 3.844 8.344 3.4 8.769 3.276 Z"
+      />
+    </>
+  ),
+  layers: (
+    <>
+      <path
+        data-part="top"
+        d="M8.381 2.206 L12.701 4.547 C13.26 4.849 13.26 5.651 12.701 5.953 L8.381 8.294 C8.143 8.422 7.857 8.422 7.619 8.294 L3.299 5.953 C2.74 5.651 2.74 4.849 3.299 4.547 L7.619 2.206 C7.857 2.078 8.143 2.078 8.381 2.206 Z"
+      />
+      <path d="M2 8 L8 11.25 L14 8" />
+      <path d="M2 10.75 L8 14 L14 10.75" />
+    </>
+  ),
+  "motion-path": (
+    <>
+      <path d="M4.104 10.604 L5.396 11.896 C5.592 12.092 5.592 12.408 5.396 12.604 L4.104 13.896 C3.908 14.092 3.592 14.092 3.396 13.896 L2.104 12.604 C1.908 12.408 1.908 12.092 2.104 11.896 L3.396 10.604 C3.592 10.408 3.908 10.408 4.104 10.604 Z" />
+      {[
+        [7.193, 11.701],
+        [7.88, 9.913],
+        [8, 8],
+        [8.12, 6.087],
+        [8.807, 4.299],
+      ].map(([cx, cy]) => (
+        <circle key={cy} data-part="dot" className={cn(part, "origin-center")} cx={cx} cy={cy} r="0.825" fill="currentColor" stroke="none" />
+      ))}
+      <circle data-part="end" className={cn(part, "origin-center")} cx="12.25" cy="3.75" r="1.75" />
+    </>
+  ),
+  "layout-bento": (
+    <>
+      <rect data-part="tile" className={cn(part, "origin-center")} x="2.25" y="2.25" width="4.75" height="5.75" rx="1" />
+      <rect data-part="tile" className={cn(part, "origin-center")} x="9.75" y="2.25" width="4" height="3.25" rx="1" />
+      <rect data-part="tile" className={cn(part, "origin-center")} x="9.75" y="8.25" width="4" height="5.5" rx="1" />
+      <rect data-part="tile" className={cn(part, "origin-center")} x="2.25" y="10.75" width="4.75" height="3" rx="1" />
+    </>
+  ),
+}
+
+function curves() {
+  const root = getComputedStyle(document.documentElement)
+  return {
+    drum: root.getPropertyValue("--ease-drum").trim() || "ease-out",
+    even: root.getPropertyValue("--ease-even").trim() || "ease-in-out",
+  }
+}
+
+// Each icon's one gesture: out on the drum curve, back on the even curve,
+// ending where it began. Returns the animations it started.
+const gestures: Record<AnimatedIconName, (svg: SVGSVGElement) => Animation[]> = {
+  // The leaning book stands up against the others and leans back. 400.
+  library(svg) {
+    const { drum, even } = curves()
+    return [...svg.querySelectorAll('[data-part="book"]')].map((book) =>
+      book.animate(
+        [{ rotate: "0deg", easing: drum }, { rotate: "-16deg", offset: 0.45, easing: even }, { rotate: "0deg" }],
+        { duration: motionMs("--duration-theme", 400) }
+      )
+    )
+  },
+  // The top layer lifts off the stack and settles back. 300.
+  layers(svg) {
+    const { drum, even } = curves()
+    return [...svg.querySelectorAll('[data-part="top"]')].map((top) =>
+      top.animate(
+        [{ translate: "0 0", easing: drum }, { translate: "0 -1.5px", offset: 0.5, easing: even }, { translate: "0 0" }],
+        { duration: motionMs("--duration-move", 300) }
+      )
+    )
+  },
+  // A ripple runs along the path, dot by dot to the end. 400 in all.
+  "motion-path"(svg) {
+    const { drum, even } = curves()
+    const parts = [...svg.querySelectorAll('[data-part="dot"], [data-part="end"]')]
+    const each = motionMs("--duration-quick", 150)
+    const step = (motionMs("--duration-theme", 400) - each) / Math.max(1, parts.length - 1)
+    return parts.map((dot, index) =>
+      dot.animate(
+        [{ scale: "1", easing: drum }, { scale: dot.getAttribute("data-part") === "end" ? "1.2" : "1.6", offset: 0.5, easing: even }, { scale: "1" }],
+        { duration: each, delay: index * step }
+      )
+    )
+  },
+  // The tiles press in, one after the other. 400 in all.
+  "layout-bento"(svg) {
+    const { drum, even } = curves()
+    const tiles = [...svg.querySelectorAll('[data-part="tile"]')]
+    const each = motionMs("--duration-quick", 150) + motionMs("--duration-overlay", 100)
+    const step = (motionMs("--duration-theme", 400) - each) / Math.max(1, tiles.length - 1)
+    return tiles.map((tile, index) =>
+      tile.animate([{ scale: "1", easing: drum }, { scale: "0.82", offset: 0.5, easing: even }, { scale: "1" }], {
+        duration: each,
+        delay: index * step,
+      })
+    )
+  },
+}
+
+// Plays `play` once when the closest link or button (or the parent) is
+// hovered by a mouse or pen, or takes keyboard focus, unless it is playing.
+function usePlayOnWake(play: (svg: SVGSVGElement) => Animation[]) {
+  const ref = React.useRef<SVGSVGElement>(null)
+  const latest = React.useRef(play)
+  React.useEffect(() => {
+    latest.current = play
+  })
+  React.useEffect(() => {
+    const svg = ref.current
+    const control = svg?.closest<HTMLElement>("a, button") ?? svg?.parentElement
+    if (!svg || !control) return
+    let running: Animation[] = []
+    const start = () => {
+      if (prefersReducedMotion(svg)) return
+      if (running.some((animation) => animation.playState === "running")) return
+      running = latest.current(svg)
+    }
+    const enter = (event: PointerEvent) => {
+      if (event.pointerType !== "touch") start()
+    }
+    const focus = (event: FocusEvent) => {
+      if (event.target instanceof Element && event.target.matches(":focus-visible")) start()
+    }
+    control.addEventListener("pointerenter", enter)
+    control.addEventListener("focusin", focus)
+    return () => {
+      control.removeEventListener("pointerenter", enter)
+      control.removeEventListener("focusin", focus)
+      running.forEach((animation) => animation.cancel())
+    }
+  }, [])
+  return ref
+}
+
+function AnimatedIcon({
+  name,
+  className,
+  ...props
+}: Omit<React.ComponentProps<"svg">, "children"> & { name: AnimatedIconName }) {
+  const ref = usePlayOnWake(gestures[name])
+  return (
+    <svg ref={ref} data-slot="animated-icon" data-icon-name={name} {...svgProps} className={cn("icon", className)} {...props}>
+      {drawings[name]}
+    </svg>
+  )
+}
+
+// Copy (CopyIcon) and the tick (CheckIcon), path for path. When `done` turns
+// on, the tick draws from its first point to its last.
+function AnimatedCopyCheck({
+  done,
+  className,
+  ...props
+}: Omit<React.ComponentProps<"svg">, "children"> & { done: boolean }) {
+  const tick = React.useRef<SVGPathElement>(null)
+  React.useLayoutEffect(() => {
+    const path = tick.current
+    if (!done || !path || prefersReducedMotion(path)) return
+    const { drum } = curves()
+    // The dash lives only in the animation, so the settled tick is the static one.
+    const animation = path.animate([{ strokeDasharray: "1", strokeDashoffset: 1 }, { strokeDasharray: "1", strokeDashoffset: 0 }], {
+      duration: motionMs("--duration-move", 300),
+      easing: drum,
+    })
+    return () => animation.cancel()
+  }, [done])
+  return (
+    <svg data-slot="animated-icon" data-icon-name={done ? "check" : "copy"} {...svgProps} className={cn("icon", className)} {...props}>
+      {done ? (
+        <path ref={tick} pathLength={1} d="M2.75 8.5 L6.25 12 L13.25 4.5" />
+      ) : (
+        <>
+          <rect x="5.25" y="5.25" width="8.5" height="8.5" rx="2" />
+          <path d="M3.5 10.75 L2.875 10.75 C2.53 10.75 2.25 10.47 2.25 10.125 L2.25 4.25 C2.25 3.145 3.145 2.25 4.25 2.25 L10.125 2.25 C10.47 2.25 10.75 2.53 10.75 2.875 L10.75 3.5" />
+        </>
+      )}
+    </svg>
+  )
+}
+
+export { AnimatedIcon, AnimatedCopyCheck }
+export type { AnimatedIconName }

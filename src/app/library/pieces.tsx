@@ -4,6 +4,7 @@ import {
   AccordionOpenIcon,
   AlertDialogIcon,
   AppShellIcon,
+  KeyframeIcon,
   BrandIcon,
   PilcrowIcon,
   BarChartIcon,
@@ -119,6 +120,7 @@ import { AccordionDemo } from "./demos/accordion"
 import { ActionBarDemo } from "./demos/action-bar"
 import { AlertDemo } from "./demos/alert"
 import { AlertDialogDemo } from "./demos/alert-dialog"
+import { AnimatedIconDemo } from "./demos/animated-icon"
 import { AppShellDemo } from "./demos/app-shell"
 import { AspectRatioDemo } from "./demos/aspect-ratio"
 import { AttachmentDemo } from "./demos/attachment"
@@ -378,6 +380,29 @@ import { Button } from "@/components/ui/button"
       "Confirming actions that delete, publish or cannot be undone.",
       "It cannot be closed by clicking outside, so people must choose.",
       "Use Dialog when the modal holds a form or content instead of a decision.",
+    ],
+  },
+  {
+    slug: "animated-icon",
+    name: "Animated Icon",
+    group: "Display",
+    icon: KeyframeIcon,
+    description: "An icon whose own parts move once, when its control is hovered or focused. A lab: not used on the site yet.",
+    Demo: AnimatedIconDemo,
+    code: `import { AnimatedCopyCheck, AnimatedIcon } from "@/components/ui/animated-icon"
+import { Button } from "@/components/ui/button"
+
+<Button variant="ghost">
+  <AnimatedIcon name="library" data-icon="inline-start" />
+  Library
+</Button>
+
+<Button variant="ghost" size="icon" aria-label="Copy booking code">
+  <AnimatedCopyCheck done={copied} />
+</Button>`,
+    use: [
+      "A lab piece: where it may go is a proposal on the Animated icons Motion page, waiting for Rui's pick.",
+      "One gesture, once, 300 to 400; reduced motion shows the static icon.",
     ],
   },
   {

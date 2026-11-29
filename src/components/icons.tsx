@@ -878,6 +878,17 @@ function KeyValueIcon(props: IconProps) {
   )
 }
 
+// keyframe: the Animated Icon piece.
+function KeyframeIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M8.566 4.316 L11.684 7.434 C11.997 7.747 11.997 8.253 11.684 8.566 L8.566 11.684 C8.253 11.997 7.747 11.997 7.434 11.684 L4.316 8.566 C4.003 8.253 4.003 7.747 4.316 7.434 L7.434 4.316 C7.747 4.003 8.253 4.003 8.566 4.316 Z" />
+      <line x1="1.75" y1="8" x2="4.081" y2="8" />
+      <line x1="11.919" y1="8" x2="14.25" y2="8" />
+    </Icon>
+  )
+}
+
 function KpiCardIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -2311,6 +2322,7 @@ export {
   InfoIcon,
   ItalicIcon,
   KeyValueIcon,
+  KeyframeIcon,
   KpiCardIcon,
   LabelPillIcon,
   LayersIcon,
