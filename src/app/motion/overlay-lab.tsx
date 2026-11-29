@@ -30,7 +30,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // Overlay entrances, the rule (Batch 14, from the Batch 11 lab, Rui's pick
 // A). The real pieces: every popup grows from its trigger (growFromTrigger in
 // use-genie.ts), Dialog opens in 150 beside them, and toasts pour out of the
-// bottom right corner (toast.tsx). Reduced motion fades only.
+// bottom right corner and slide back out to the right (toast.tsx). Reduced
+// motion fades only.
 
 function OverlayPopover() {
   return (
@@ -170,7 +171,7 @@ function OverlayEntrancesStage() {
       </Rule>
       <Rule
         name="Toasts pour out of the corner"
-        detail="A small Genie out of the bottom right corner on two springs, settled by about 250, no overshoot; the stack peels on the same spring."
+        detail="A small Genie out of the bottom right corner on two springs, settled by about 250, no overshoot; the stack peels on the same spring. Timed out or closed, a toast slides back out to the right, 300 on the even curve, fading over the last 150; a swiped one keeps going the way it was swiped."
       >
         <OverlayToasts />
       </Rule>
