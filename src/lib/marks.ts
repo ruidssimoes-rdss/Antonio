@@ -44,6 +44,10 @@ const batch16 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch17 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
 
+// Batch 21, 30 Nov 2026.
+const batch21 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
+
 const marks: Mark[] = [
   ...batch11("updated", [
     // Sections: the Library grid (4 per row) and the Blocks tiles.
@@ -114,27 +118,17 @@ const marks: Mark[] = [
     "motion/tooltip-drop-in",
     "motion/curves-and-timings",
     "motion/reduced-motion",
-    // Part 2: the toast pours out of the corner.
-    "library/toast",
     // Part 3: the new Motion icon and its gesture.
     "library/animated-icon",
     "motion/animated-icons",
     // Part 4: copy to capture.
     "library/copy-button",
     "library/code-block",
-    // Part 6: the overlay lab is now the rule page.
-    "motion/overlay-entrances",
   ]),
   // Batch 15: the native fold, brand and account on the icon line, the phone
   // lab, Card's looks and slots. These replace earlier entries for the same
   // pages.
   ...batch15("updated", [
-    "library/sidebar",
-    "library/app-shell",
-    "blocks/settings",
-    "blocks/table-with-filters",
-    "blocks/dashboard-header",
-    "blocks/empty-states",
     // Part 3: the Popup keeps its list on screen at the window's top edge.
     "library/popup",
   ]),
@@ -155,7 +149,6 @@ const marks: Mark[] = [
     "library/page-header",
     "library/text",
     "library/link",
-    "library/stepper",
   ]),
   // Batch 16, Safari and Firefox. These replace earlier entries for the same
   // pages.
@@ -163,7 +156,27 @@ const marks: Mark[] = [
     // Safari: the thread opens at its true height and keeps still when
     // scrolled up.
     "library/message-scroller",
-    // Safari: no resize loop error when the ticks make room.
+  ]),
+  // Batch 21, Rui's Round 1 fixes. These replace earlier entries for the same
+  // pages (Pricing, Footer and Steps keep their New, which wins).
+  ...batch21("updated", [
+    // Part 1: a toast slides back out to the right.
+    "library/toast",
+    "motion/overlay-entrances",
+    // Part 2: folded rail tooltips sit on the icon.
+    "library/sidebar",
+    // Part 3: the switcher is the phone's default; tabs are gone.
+    "library/app-shell",
+    "blocks/settings",
+    "blocks/table-with-filters",
+    "blocks/dashboard-header",
+    "blocks/empty-states",
+    // Parts 7 and 8: prices at 32, the footer's top line, the plain steps'
+    // ticks, the Scroll Progress demo's width.
+    "blocks/pricing",
+    "blocks/footer",
+    "blocks/steps",
+    "library/stepper",
     "library/scroll-progress",
   ]),
 ]
