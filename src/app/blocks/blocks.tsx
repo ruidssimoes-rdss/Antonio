@@ -4,6 +4,7 @@ import {
   ErrorStateIcon,
   HeadingIcon,
   KpiCardIcon,
+  LayoutCardsIcon,
   LayoutFooterIcon,
   LayoutHeaderIcon,
   MessageQuestionIcon,
@@ -15,6 +16,7 @@ import {
 import { DashboardHeaderBlock } from "@/components/blocks/dashboard-header"
 import { EmptyStatesBlock } from "@/components/blocks/empty-states"
 import { FaqBlock } from "@/components/blocks/faq"
+import { FeatureGridBlock } from "@/components/blocks/feature-grid"
 import { FooterBlock } from "@/components/blocks/footer"
 import { SectionHeaderBlock } from "@/components/blocks/section-header"
 import { SettingsBlock } from "@/components/blocks/settings"
@@ -180,6 +182,23 @@ const blocks: Block[] = [
     use: [
       "The questions people ask before they book or buy, near the end of a page.",
       "Short questions, worded as people ask them; each answer a few lines that settle the matter.",
+    ],
+  },
+  {
+    slug: "feature-grid",
+    group: "Site",
+    name: "Feature grid",
+    icon: LayoutCardsIcon,
+    description: "A Section header and six plain Cards, three across, each with an icon or a picture on top.",
+    file: "src/components/blocks/feature-grid.tsx",
+    Block: FeatureGridBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "icons", label: "Icons" },
+      { value: "pictures", label: "Pictures" },
+    ],
+    use: [
+      "What a product does, in six short claims, each a title and one line.",
+      "Icons when the claims are abstract; pictures when there is a real photo for each.",
     ],
   },
 ]
