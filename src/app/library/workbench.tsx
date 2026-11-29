@@ -275,13 +275,17 @@ function useFrameResize(width: Width) {
 // (300ms, ease-in-out), with the Code toggle riding on its right edge.
 // A null previewHref hides the Open in a new tab button. Copy prompt, next
 // to Copy code, copies the prompt the page built from its own fields.
+// tall: the box grows to its content instead (never under the same height),
+// for a stage that should show whole, like the Reduced motion list.
 function Workbench({
   previewHref,
   code,
   prompt,
+  tall,
   children,
 }: {
   previewHref: string | null
+  tall?: boolean
   code: string
   prompt: string
   children: ReactNode
@@ -299,7 +303,12 @@ function Workbench({
   const maxWidth = maxWidths[width]
 
   return (
-    <div className="relative mt-7 flex flex-col overflow-hidden rounded-xl border border-border bg-background xl:h-[max(640px,calc(100dvh-208px))] xl:flex-row">
+    <div
+      className={cn(
+        "relative mt-7 flex flex-col overflow-hidden rounded-xl border border-border bg-background xl:flex-row",
+        tall ? "xl:min-h-[max(640px,calc(100dvh-208px))]" : "xl:h-[max(640px,calc(100dvh-208px))]"
+      )}
+    >
       {/* From xl the preview sits over the code panel, its right edge a 1px
           line. Closed, it is 1px wider than the box, so that line tucks under
           the box's own border. The slide is only switched on after mount. */}

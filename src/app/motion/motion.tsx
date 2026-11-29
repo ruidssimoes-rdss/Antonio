@@ -70,6 +70,8 @@ type Behaviour = {
   code: string
   // Library slugs, or a page of the site for behaviours no piece uses.
   usedBy: (string | { href: string; name: string })[]
+  // The stage grows to its content instead of fitting the window.
+  tall?: boolean
 }
 
 const src = source()
@@ -421,6 +423,7 @@ ${src.favourite}
     why: "With reduced motion on, nothing travels, springs or slides; changes still fade so they stay visible.",
     Art: ReducedMotionArt,
     Stage: ReducedMotionStage,
+    tall: true,
     code: `/* use-reduced-motion.ts: on when the system asks for it, or inside a
    scope marked data-reduced-motion (a Motion stage's switch). */
 import { prefersReducedMotion, useReducedMotion } from "@/components/ui/use-reduced-motion"

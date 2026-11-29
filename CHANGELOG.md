@@ -1,3 +1,4 @@
+29 Nov 2026. Batch 13, 122 Reduced motion page: its stage grows to its content (never under the usual height), so all thirteen rows show at 1440 without scrolling inside it; the page scrolls instead. Other pages keep the window-high stage.
 29 Nov 2026. Batch 13, 120 Search expands: Search Input takes grow, "start" (the default, as before: the square sits at the end and grows toward the start, for a toolbar) or "end" (sits at the start and grows toward the end); the demo uses end.
 29 Nov 2026. Batch 13, 119 Toolbar dock magnify: the grown button scales to 1.2 from its centre with no lift (neighbours about 1.08 and 1.03), so it and its neighbours stay inside the dock's outline (measured 1.2px or more inside the edge); the tooltip sits 14 above.
 29 Nov 2026. Batch 13, 116 Hold to Confirm: both labels share one cell, so the button keeps the wider one's width from rest through hold to done, the done label centred in it.
