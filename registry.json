@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "antonio",
-  "homepage": "http://localhost:3270",
+  "homepage": "https://antonio-ui.vercel.app",
   "items": [
     {
       "name": "antonio-theme",
