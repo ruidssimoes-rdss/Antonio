@@ -1,4 +1,6 @@
+import { execFileSync } from "node:child_process";
 import type { NextConfig } from "next";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -18,4 +20,11 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// A production build first runs António's rules check (scripts/check-rules.mjs)
+// and stops with its list if any rule breaks.
+export default function config(phase: string): NextConfig {
+  if (phase === PHASE_PRODUCTION_BUILD) {
+    execFileSync(process.execPath, ["scripts/check-rules.mjs"], { stdio: "inherit" });
+  }
+  return nextConfig;
+}
