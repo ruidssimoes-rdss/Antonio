@@ -121,7 +121,8 @@ for (const piece of pieces) {
 }
 
 // The theme: every token and rule in globals.css, less the site's own
-// (its scrollbar, page transitions and the theme toggle's reveal).
+// (its scrollbar, page transitions, the theme toggle's reveal and Get
+// started's brand sample).
 function parseBlocks(css) {
   css = css.replace(/\/\*[\s\S]*?\*\//g, "")
   const nodes = []
@@ -178,7 +179,7 @@ function varsOf(body) {
 function theme() {
   const cssVars = { theme: {}, light: {}, dark: {} }
   const css = {}
-  const siteOnly = /scrollbar|view-transition|data-page-nav|@keyframes page-|^@import/
+  const siteOnly = /scrollbar|view-transition|data-page-nav|@keyframes page-|^@import|brand-sample/
   let light = {}
   for (const node of parseBlocks(read("src/app/globals.css"))) {
     const key = tidy(node.prelude ?? node.statement)
