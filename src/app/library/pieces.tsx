@@ -387,9 +387,9 @@ import { Button } from "@/components/ui/button"
     name: "Animated Icon",
     group: "Display",
     icon: KeyframeIcon,
-    description: "An icon whose own parts move once, when its control is hovered or focused. A lab: not used on the site yet.",
+    description: "An icon whose own parts move once, when its control is hovered or focused. The header tabs and every copy swap use it.",
     Demo: AnimatedIconDemo,
-    code: `import { AnimatedCopyCheck, AnimatedIcon } from "@/components/ui/animated-icon"
+    code: `import { AnimatedCopyCapture, AnimatedIcon } from "@/components/ui/animated-icon"
 import { Button } from "@/components/ui/button"
 
 <Button variant="ghost">
@@ -398,10 +398,10 @@ import { Button } from "@/components/ui/button"
 </Button>
 
 <Button variant="ghost" size="icon" aria-label="Copy booking code">
-  <AnimatedCopyCheck done={copied} />
+  <AnimatedCopyCapture done={copied} />
 </Button>`,
     use: [
-      "A lab piece: where it may go is a proposal on the Animated icons Motion page, waiting for Rui's pick.",
+      "Only where the rule on the Animated icons Motion page allows: header tabs, tiles as they wake, empty states after an action, result swaps.",
       "One gesture, once, 300 to 400; reduced motion shows the static icon.",
     ],
   },

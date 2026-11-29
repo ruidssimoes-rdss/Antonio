@@ -469,13 +469,13 @@ if (reduce) setTheme(next)
     slug: "animated-icons",
     name: "Animated icons",
     icon: KeyframeIcon,
-    why: "Lab: icons whose own parts move once on hover or focus, the header's four tabs and the copy to check swap, with a proposed rule for where they may go.",
+    why: "Icons whose own parts move once on hover or focus: the header's four tabs and the copy to capture swap, and the rule for where they may go.",
     Art: AnimatedIconsArt,
     Stage: AnimatedIconsStage,
-    code: `/* Lab: animated-icon.tsx. The static icon's own paths; one gesture,
+    code: `/* animated-icon.tsx. The static icon's own paths; one gesture,
    once, on hover or keyboard focus of its control; 300 to 400 on the drum
    and even curves; never loops; reduced motion: no motion. */
-import { AnimatedCopyCheck, AnimatedIcon } from "@/components/ui/animated-icon"
+import { AnimatedCopyCapture, AnimatedIcon } from "@/components/ui/animated-icon"
 
 <a href="/library" aria-label="Library">
   <AnimatedIcon name="library" className="size-3.5" />
@@ -487,10 +487,11 @@ import { AnimatedCopyCheck, AnimatedIcon } from "@/components/ui/animated-icon"
 // Blocks: the tiles press in one after the other, 400
 
 <Button variant="ghost" size="icon" aria-label="Copy booking code">
-  <AnimatedCopyCheck done={copied} />
+  <AnimatedCopyCapture done={copied} />
 </Button>
-// The tick draws from its first point to its last, 300 on the drum curve.`,
-    usedBy: ["animated-icon"],
+// Copy to capture: the back square fades, the front square moves to the
+// centre and four corners draw in, 350 on the drum curve; back in a 100 fade.`,
+    usedBy: ["animated-icon", "copy-button", "code-block"],
   },
 ]
 

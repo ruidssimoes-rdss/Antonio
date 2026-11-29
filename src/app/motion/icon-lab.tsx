@@ -1,16 +1,14 @@
 "use client"
 
-import * as React from "react"
-
 import { LayersIcon, LayoutBentoIcon, LibraryIcon, MotionRingIcon, type IconComponent } from "@/components/icons"
-import { AnimatedCopyCheck, AnimatedIcon, type AnimatedIconName } from "@/components/ui/animated-icon"
+import { AnimatedIcon, type AnimatedIconName } from "@/components/ui/animated-icon"
 import { Button } from "@/components/ui/button"
+import { CopyButton } from "@/components/ui/copy-button"
 
-// Lab: animated icons (Batch 11, note 6). The proof set: the header's four
-// tab icons at their real 14px, in a dock built like the header's, and at
-// 28px, each beside its static icon; and the Copy Button's copy to check
-// swap, inside a button made as Copy Button makes its own. The rule for
-// where they may go is written here as a proposal, and nowhere else yet.
+// Animated icons, the rule (Batch 14, from the Batch 11 lab). What is live:
+// the header's four tab icons, at their real 14px in a dock built like the
+// header's and at 28px, each beside its static icon; and Copy Button's copy
+// to capture swap, the real piece. Then where animated icons may go.
 
 const tabs: { name: AnimatedIconName; label: string; Static: IconComponent }[] = [
   { name: "library", label: "Library", Static: LibraryIcon },
@@ -19,35 +17,11 @@ const tabs: { name: AnimatedIconName; label: string; Static: IconComponent }[] =
   { name: "layout-bento", label: "Blocks", Static: LayoutBentoIcon },
 ]
 
-// As Copy Button: ghost, icon or with its label, the tick for 1.5 seconds.
-function LabCopyButton({ showLabel = false }: { showLabel?: boolean }) {
-  const [done, setDone] = React.useState(false)
-  const timer = React.useRef<number | undefined>(undefined)
-  React.useEffect(() => () => window.clearTimeout(timer.current), [])
-  return (
-    <Button
-      variant="ghost"
-      size={showLabel ? "default" : "icon"}
-      aria-label={showLabel ? undefined : "Copy booking code"}
-      className={showLabel ? undefined : "text-muted-foreground hover:text-foreground"}
-      onClick={() => {
-        void navigator.clipboard?.writeText("MR-4820").catch(() => {})
-        setDone(true)
-        window.clearTimeout(timer.current)
-        timer.current = window.setTimeout(() => setDone(false), 1500)
-      }}
-    >
-      <AnimatedCopyCheck done={done} data-icon={showLabel ? "inline-start" : undefined} />
-      {showLabel && (done ? "Copied" : "Copy")}
-    </Button>
-  )
-}
-
 const allowed = [
-  "Header tab icons.",
+  "Header tab icons: each plays its gesture once when its tab is hovered or focused.",
   "Library and Blocks tiles when they wake: the play replaces today's 28 to 36 grow, never both.",
   "Empty state illustrations, only when the empty state appears because of something the person did (a search that finds nothing), never on page load.",
-  "Result swaps: copy to check, upload to done, loading to done. The loading itself stays the Spinner; only the done moment plays.",
+  "Result swaps: copy to capture, upload to done, loading to done. The loading itself stays the Spinner; only the done moment plays.",
 ]
 
 const notAllowed = [
@@ -100,15 +74,15 @@ function AnimatedIconsStage() {
       </section>
 
       <section className="flex flex-col gap-4">
-        <h2 className="text-sm font-medium">Copy Button: copy to check</h2>
+        <h2 className="text-sm font-medium">Copy Button: copy to capture</h2>
         <div className="flex items-center gap-4">
-          <LabCopyButton />
-          <LabCopyButton showLabel />
+          <CopyButton value="MR-4820" label="Copy booking code" />
+          <CopyButton value="MR-4820" showLabel />
         </div>
       </section>
 
       <section className="flex flex-col gap-3 text-sm">
-        <h2 className="font-medium">Where they may go (a proposal)</h2>
+        <h2 className="font-medium">Where they may go</h2>
         <p className="text-muted-foreground">
           One gesture per icon, played once on hover or focus, 300 to 400 on the drum and even curves. Never loops. Reduced motion: no motion at all.
         </p>
@@ -130,6 +104,9 @@ function AnimatedIconsStage() {
             </ul>
           </div>
         </div>
+        <p className="text-muted-foreground">
+          Live today: the header tabs and every copy to capture swap. Tiles and empty states have no gestures yet, so their icons stay still until they do.
+        </p>
       </section>
     </div>
   )
