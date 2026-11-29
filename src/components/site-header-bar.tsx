@@ -4,7 +4,8 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "cn"
 
-import { PieceSearch, type SearchPiece } from "@/components/piece-search"
+import { PieceSearch } from "@/components/piece-search"
+import type { SearchIndex } from "@/components/search-index"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { AnimatedIcon } from "@/components/ui/animated-icon"
 import { Button } from "@/components/ui/button"
@@ -50,7 +51,7 @@ function isPiecePage(pathname: string) {
 // segment shows its name beside its icon, and from 1280 every segment does;
 // below 390 none does, so the four fit beside the search on a phone. The
 // tooltip is not needed there.
-function SiteHeaderBar({ pieces, blocks }: { pieces: SearchPiece[]; blocks: SearchPiece[] }) {
+function SiteHeaderBar({ index }: { index: SearchIndex }) {
   const pathname = usePathname()
   const selected = useFluidHover<HTMLElement>({
     follow: "[aria-current=page]",
@@ -66,7 +67,7 @@ function SiteHeaderBar({ pieces, blocks }: { pieces: SearchPiece[]; blocks: Sear
   if (pathname === "/" || /^\/(library|blocks)\/[^/]+\/(preview|phone)$/.test(pathname)) return null
 
   const active = sections.find(({ href }) => pathname.startsWith(href))?.href
-  const current = pieces.find(({ slug }) => pathname === `/library/${slug}`)?.slug
+  const current = index.pieces.find(({ slug }) => pathname === `/library/${slug}`)?.slug
 
   return (
     <header
@@ -124,7 +125,7 @@ function SiteHeaderBar({ pieces, blocks }: { pieces: SearchPiece[]; blocks: Sear
             Get started
           </Button>
           <ThemeToggle />
-          <PieceSearch pieces={pieces} blocks={blocks} current={current} />
+          <PieceSearch index={index} current={current} />
         </div>
       </div>
     </header>

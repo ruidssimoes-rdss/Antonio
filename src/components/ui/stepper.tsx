@@ -12,7 +12,8 @@ import { CheckIcon } from "@/components/icons"
 // Orientation "responsive" answers the Stepper's own width: vertical while
 // narrow (a phone), horizontal from 672px. Look "plain" is for steps that
 // explain rather than track (how booking works, on a site): every step has
-// the same numbered mark, the title in the text colour and the description
+// the same mark, a ruler tick as the Slider draws its steps, the step's
+// number before its title, the title in the text colour and the description
 // in the body size; no status, so StepperItem's status can be left out.
 
 type StepperOrientation = "horizontal" | "vertical" | "responsive"
@@ -133,11 +134,26 @@ function StepperItem({
   )
 }
 
-// The plain look, from the Stepper: every mark numbered in the text colour,
-// the title at weight 500, the description in the body size, no status read
-// out (a plain step leaves status unset, so none is current).
-const plainMark = "group-data-[look=plain]/stepper:text-foreground"
-const plainTitle = "group-data-[look=plain]/stepper:font-medium group-data-[look=plain]/stepper:text-foreground"
+// The plain look, from the Stepper: no circles. Each mark is the Slider's
+// major ruler tick (slider.tsx, tickClass): a 1 by 7 rectangle, square
+// ends, in muted text, across the step's line (upright beside a line that
+// runs across, lying down beside one that runs down), centred in the mark's
+// 24 box so nothing else moves. The number moves before the title, in muted
+// tabular figures; the title at weight 500 in the text colour, the
+// description in the body size, no status read out (a plain step leaves
+// status unset, so none is current).
+const plainMark = [
+  "group-data-[look=plain]/stepper:rounded-none group-data-[look=plain]/stepper:border-0 group-data-[look=plain]/stepper:before:hidden",
+  "group-data-[look=plain]/stepper:after:bg-muted-foreground group-data-[look=plain]/stepper:after:content-['']",
+  "group-data-[look=plain]/stepper:group-data-[orientation=horizontal]/stepper:after:h-[7px] group-data-[look=plain]/stepper:group-data-[orientation=horizontal]/stepper:after:w-px",
+  "group-data-[look=plain]/stepper:group-data-[orientation=vertical]/stepper:after:h-px group-data-[look=plain]/stepper:group-data-[orientation=vertical]/stepper:after:w-[7px]",
+  "group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:after:h-px group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:after:w-[7px]",
+  "@2xl/stepper:group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:after:h-[7px] @2xl/stepper:group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:after:w-px",
+]
+const plainTitle = [
+  "group-data-[look=plain]/stepper:font-medium group-data-[look=plain]/stepper:text-foreground",
+  "group-data-[look=plain]/stepper:before:mr-2 group-data-[look=plain]/stepper:before:font-normal group-data-[look=plain]/stepper:before:text-muted-foreground group-data-[look=plain]/stepper:before:tabular-nums group-data-[look=plain]/stepper:before:content-[counter(step)]",
+]
 const plainDescription = "group-data-[look=plain]/stepper:text-sm"
 
 // The text beside or under a mark: a little lower beside it, so the title

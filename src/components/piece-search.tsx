@@ -17,8 +17,7 @@ import {
   CommandShortcut,
 } from "@/components/ui/command"
 import { Kbd } from "@/components/ui/kbd"
-
-type SearchPiece = { slug: string; name: string }
+import type { SearchIndex, SearchPiece } from "@/components/search-index"
 
 const pages: { href: string; name: string }[] = [
   { href: "/library", name: "Library overview" },
@@ -30,10 +29,11 @@ const pages: { href: string; name: string }[] = [
 
 // The header's search: a 240px field with Cmd+K at its end, or an icon
 // button below 1024, where the field would meet the section switch. Either,
-// or Cmd+K (Ctrl+K), opens a command dialog with every page and piece; the
-// current piece says "This page". Cmd+Enter (Ctrl+Enter) opens the picked
-// result in a new tab.
-function PieceSearch({ pieces, blocks, current }: { pieces: SearchPiece[]; blocks: SearchPiece[]; current?: string }) {
+// or Cmd+K (Ctrl+K), opens a command dialog with every page: the section
+// pages, then every piece, block, foundation and Motion page; the current
+// piece says "This page". Cmd+Enter (Ctrl+Enter) opens the picked result in
+// a new tab.
+function PieceSearch({ index, current }: { index: SearchIndex; current?: string }) {
   const [open, setOpen] = React.useState(false)
   const router = useRouter()
 
@@ -80,23 +80,7 @@ function PieceSearch({ pieces, blocks, current }: { pieces: SearchPiece[]; block
                 </CommandItem>
               ))}
             </CommandGroup>
-            <CommandGroup heading="Pieces">
-              {pieces.map(({ slug, name }) => (
-                <CommandItem key={slug} value={name} data-href={`/library/${slug}`} data-change-row onSelect={() => go(`/library/${slug}`)}>
-                  {name}
-                  <ChangeTag page={`/library/${slug}`} />
-                  {slug === current && <CommandShortcut className="tracking-normal">This page</CommandShortcut>}
-                </CommandItem>
-              ))}
-            </CommandGroup>
-            <CommandGroup heading="Blocks">
-              {blocks.map(({ slug, name }) => (
-                <CommandItem key={slug} value={`${name} block`} data-href={`/blocks/${slug}`} data-change-row onSelect={() => go(`/blocks/${slug}`)}>
-                  {name}
-                  <ChangeTag page={`/blocks/${slug}`} />
-                </CommandItem>
-              ))}
-            </CommandGroup>
+            <SearchSections index={index} current={current} go={go} />
           </CommandList>
         </Command>
       </CommandDialog>
@@ -104,5 +88,31 @@ function PieceSearch({ pieces, blocks, current }: { pieces: SearchPiece[]; block
   )
 }
 
-export { PieceSearch }
-export type { SearchPiece }
+// The index's groups, shared by the header's palette and the landing's: each
+// item's value carries its section, so a block and a piece of one name stay
+// two rows.
+const sections: { key: keyof SearchIndex; heading: string; path: string; suffix: string }[] = [
+  { key: "pieces", heading: "Pieces", path: "/library", suffix: "" },
+  { key: "blocks", heading: "Blocks", path: "/blocks", suffix: " block" },
+  { key: "foundations", heading: "Foundations", path: "/foundations", suffix: " foundation" },
+  { key: "motion", heading: "Motion", path: "/motion", suffix: " motion" },
+]
+
+function SearchSections({ index, current, go }: { index: SearchIndex; current?: string; go: (href: string) => void }) {
+  return sections.map(({ key, heading, path, suffix }) => (
+    <CommandGroup key={key} heading={heading}>
+      {index[key].map(({ slug, name }: SearchPiece) => {
+        const href = `${path}/${slug}`
+        return (
+          <CommandItem key={slug} value={`${name}${suffix}`} data-href={href} data-change-row onSelect={() => go(href)}>
+            {name}
+            <ChangeTag page={href} />
+            {key === "pieces" && slug === current && <CommandShortcut className="tracking-normal">This page</CommandShortcut>}
+          </CommandItem>
+        )
+      })}
+    </CommandGroup>
+  ))
+}
+
+export { PieceSearch, SearchSections }
