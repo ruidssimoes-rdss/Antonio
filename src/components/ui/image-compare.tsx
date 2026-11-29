@@ -123,7 +123,7 @@ function ImageCompare({
       >
         <span
           className={cn(
-            "flex items-center justify-center rounded-[5px] bg-background shadow-thumb group-focus-visible/handle:outline-[1.5px] group-focus-visible/handle:outline-offset-1 group-focus-visible/handle:outline-ring group-focus-visible/handle:outline-solid dark:bg-foreground",
+            "flex items-center justify-center rounded-thumb bg-background shadow-thumb group-focus-visible/handle:outline-[1.5px] group-focus-visible/handle:outline-offset-1 group-focus-visible/handle:outline-ring group-focus-visible/handle:outline-solid dark:bg-foreground",
             vertical ? "h-3.5 w-[22px]" : "h-[22px] w-3.5"
           )}
         >

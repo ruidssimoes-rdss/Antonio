@@ -101,7 +101,7 @@ function BookingRows() {
     <Table bordered>
       <TableHeader>
         <TableRow>
-          <TableHead className="pl-4">Student</TableHead>
+          <TableHead>Student</TableHead>
           <TableHead>School</TableHead>
           <TableHead>Level</TableHead>
           <TableHead>When</TableHead>
@@ -110,9 +110,7 @@ function BookingRows() {
       <TableBody>
         {rows.map((row) => (
           <TableRow key={row.id}>
-            <TableCell emphasis="strong" className="pl-4">
-              {row.student}
-            </TableCell>
+            <TableCell emphasis="strong">{row.student}</TableCell>
             <TableCell>{row.school}</TableCell>
             <TableCell>
               <Badge variant="secondary">{row.level}</Badge>

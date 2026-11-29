@@ -90,7 +90,7 @@ function ToolbarDemo() {
         </Toolbar>
       </Row>
       <Row label="Dock: the button under the pointer grows, keyboard focus too">
-        {/* Room above for the grown buttons and their tooltip. */}
+        {/* Room above for the tooltip. */}
         <div className="pt-10">
           <Toolbar variant="dock" aria-label="Maré">
             {dock.map(({ label, Icon }) => (

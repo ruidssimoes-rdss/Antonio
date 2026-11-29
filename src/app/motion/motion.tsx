@@ -4,9 +4,11 @@ import {
   CollapseLeftPanelIcon,
   EaseOutIcon,
   GenieLampIcon,
+  KeyframeIcon,
   LoaderIcon,
   MagnetIcon,
   PauseCircleIcon,
+  PopoverIcon,
   PushTransitionIcon,
   RulerIcon,
   SpringIcon,
@@ -19,11 +21,13 @@ import {
 import { getPiece } from "@/app/library/pieces"
 
 import {
+  AnimatedIconsArt,
   CurvesArt,
   DayAndNightArt,
   DrumArt,
   GenieArt,
   MovingHighlightArt,
+  OverlayEntrancesArt,
   PageTransitionsArt,
   ReducedMotionArt,
   ResizableArt,
@@ -49,6 +53,8 @@ import {
   TicksStage,
   TooltipStage,
 } from "./stages"
+import { AnimatedIconsStage } from "./icon-lab"
+import { OverlayEntrancesStage } from "./overlay-lab"
 import { TimingTable } from "./timings"
 
 // The Motion section: one page per behaviour, in the sidebar's order. Every
@@ -57,8 +63,6 @@ import { TimingTable } from "./timings"
 type Behaviour = {
   slug: string
   name: string
-  // The day the page was added: its New tag shows for 30 days after it.
-  added: string
   icon: IconComponent
   why: string
   Art: ComponentType
@@ -66,6 +70,8 @@ type Behaviour = {
   code: string
   // Library slugs, or a page of the site for behaviours no piece uses.
   usedBy: (string | { href: string; name: string })[]
+  // The stage grows to its content instead of fitting the window.
+  tall?: boolean
 }
 
 const src = source()
@@ -125,7 +131,6 @@ const behaviours: Behaviour[] = [
   {
     slug: "curves-and-timings",
     name: "Curves and timings",
-    added: "2026-11-28",
     icon: EaseOutIcon,
     why: "Two curves and four durations, the same in Day and Night.",
     Art: CurvesArt,
@@ -151,7 +156,6 @@ duration-overlay  duration-quick  duration-move  duration-theme
   {
     slug: "moving-highlight",
     name: "Moving highlight",
-    added: "2026-11-28",
     icon: SwapSquareIcon,
     why: "One highlight per control travels to the chosen item, and one per list glides to the row under the pointer.",
     Art: MovingHighlightArt,
@@ -197,7 +201,6 @@ useFluidHover({ follow: "[data-highlighted]", fade: true })
   {
     slug: "springs",
     name: "Springs (Slider and Switch)",
-    added: "2026-11-28",
     icon: SpringIcon,
     why: "The Slider's thumb springs and its tag sways; the Switch squishes.",
     Art: SpringsArt,
@@ -223,9 +226,8 @@ thumb.animate([
   {
     slug: "genie",
     name: "Genie",
-    added: "2026-11-28",
     icon: GenieLampIcon,
-    why: "Menus, popovers, selects and comboboxes pour out of their trigger.",
+    why: "Menus pour out of their trigger.",
     Art: GenieArt,
     Stage: GenieStage,
     code: `/* Two springs, mass 1, in use-genie.ts. k is stiffness, c damping. */
@@ -246,21 +248,11 @@ const popup = useMergedRefs(useGenie<HTMLDivElement>(), ref)
     usedBy: [
       "menu",
       "menubar",
-      "popover",
-      "date-picker",
-      "confirm-popover",
-      "filter-bar",
-      "time-picker",
-      "select",
-      "combobox",
-      "autocomplete",
-      "tags-input",
     ],
   },
   {
     slug: "day-and-night",
     name: "Day and Night",
-    added: "2026-11-28",
     icon: ThemeToggleIcon,
     why: "The new theme grows as a circle from the toggle.",
     Art: DayAndNightArt,
@@ -273,7 +265,7 @@ const transition = document.startViewTransition(() => {
 transition.ready.then(() => {
   root.animate(
     { clipPath: [\`circle(0px at \${x}px \${y}px)\`, \`circle(\${radius}px at \${x}px \${y}px)\`] },
-    { duration: 400 /* --duration-theme */, easing: "ease-in-out",
+    { duration: 400 /* --duration-theme */, easing: "cubic-bezier(.4, 0, .2, 1)" /* --ease-even */,
       pseudoElement: "::view-transition-new(root)" }
   )
 })
@@ -285,7 +277,6 @@ transition.ready.then(() => {
   {
     slug: "page-transitions",
     name: "Page transitions",
-    added: "2026-11-28",
     icon: PushTransitionIcon,
     why: "Pages slide in from the side they sit on in their section's list.",
     Art: PageTransitionsArt,
@@ -310,7 +301,6 @@ ${src.pageTransitions}
   {
     slug: "drum",
     name: "Drum",
-    added: "2026-11-28",
     icon: TimePickerIcon,
     why: "Words roll, fade and soften by their distance from the active one.",
     Art: DrumArt,
@@ -327,28 +317,27 @@ transition-[opacity,filter] duration-700 ease-drum
   },
   {
     slug: "tooltip-drop-in",
-    name: "Tooltip drop in",
-    added: "2026-11-28",
+    name: "Tooltip grow",
     icon: TooltipInfoIcon,
-    why: "Fades in and drops 4px toward its trigger, on glass.",
+    why: "Grows from its trigger with a fade, on glass, as every popup does.",
     Art: TooltipArt,
     Stage: TooltipStage,
-    code: `/* tooltip.tsx. In: 150, a 4px drop toward the trigger on the
-   drum curve. Out: a 100 fade on the even curve. */
-data-open:animate-in data-open:fade-in-0 data-open:duration-quick data-open:ease-drum
-data-closed:animate-out data-closed:fade-out-0 data-closed:duration-overlay data-closed:ease-even
-motion-safe:data-[side=top]:slide-in-from-bottom-1
+    code: `/* tooltip.tsx, with growFromTrigger from use-genie.ts. In: 150
+   from 0.96 on the even curve, origin at the trigger. Out: 100. */
+origin-(--transform-origin) data-open:animate-in data-open:fade-in-0
+data-open:duration-quick data-open:ease-even data-closed:animate-out
+data-closed:fade-out-0 data-closed:duration-overlay data-closed:ease-even
+motion-safe:[--tw-enter-scale:.96] motion-safe:[--tw-exit-scale:.96]
 
 /* Glass */
 bg-tooltip/55 bg-(image:--grain) backdrop-blur-[6px] border-tooltip-border/80
 
-/* Reduced motion: the fade stays, the drop goes. */`,
+/* Reduced motion: the fade stays, the grow goes. */`,
     usedBy: ["tooltip", "truncate", "sidebar"],
   },
   {
     slug: "ticks-ripple",
     name: "Ticks ripple",
-    added: "2026-11-28",
     icon: RulerIcon,
     why: "Scroll ticks arrive from where the reader is and leave from the ends.",
     Art: TicksArt,
@@ -364,7 +353,6 @@ ${src.ripple}
   {
     slug: "sidebar-give-back",
     name: "Sidebar give back",
-    added: "2026-11-28",
     icon: CollapseLeftPanelIcon,
     why: "The page takes the sidebar's space back as it closes.",
     Art: SidebarArt,
@@ -384,7 +372,6 @@ group-data-[collapsible=offcanvas]:invisible group-data-[collapsible=offcanvas]:
   {
     slug: "resizable-snap",
     name: "Resizable snap",
-    added: "2026-11-28",
     icon: MagnetIcon,
     why: "Resizable learns the widths it is let go at, and holds there.",
     Art: ResizableArt,
@@ -404,7 +391,6 @@ ${src.favourite}
   {
     slug: "spinners",
     name: "Spinners",
-    added: "2026-11-28",
     icon: LoaderIcon,
     why: "Six looks, Dots by default, in the colour of the text around them.",
     Art: SpinnersArt,
@@ -425,12 +411,12 @@ ${src.favourite}
   {
     slug: "reduced-motion",
     name: "Reduced motion",
-    added: "2026-11-28",
     icon: PauseCircleIcon,
     why: "With reduced motion on, nothing travels, springs or slides; changes still fade so they stay visible.",
     Art: ReducedMotionArt,
     Stage: ReducedMotionStage,
-    code: `/* use-reduced-motion.ts: on when the Mac asks for it, or inside a
+    tall: true,
+    code: `/* use-reduced-motion.ts: on when the system asks for it, or inside a
    scope marked data-reduced-motion (a Motion stage's switch). */
 import { prefersReducedMotion, useReducedMotion } from "@/components/ui/use-reduced-motion"
 
@@ -443,7 +429,7 @@ const reduce = prefersReducedMotion(button)
 if (reduce) setTheme(next)
 
 /* In CSS: the motion-reduce and motion-safe variants read both
-   the Mac's setting and the data-reduced-motion scope. */
+   the system setting and the data-reduced-motion scope. */
 <span className="transition-[translate] duration-move ease-drum motion-reduce:transition-none" />
 <span className="group-hover:motion-safe:scale-110" />
 
@@ -451,6 +437,58 @@ if (reduce) setTheme(next)
    spinners slow to 3s, springs are off, page slides become fades,
    Library tiles do not wake. */`,
     usedBy: ["switch", "select", "toggle-group", "slider", "spinner", "tooltip", { href: "/library", name: "Library tiles" }],
+  },
+  {
+    slug: "overlay-entrances",
+    name: "Overlay entrances",
+    icon: PopoverIcon,
+    why: "Every popup grows from its trigger, Dialog opens in 150 and toasts pour out of the corner.",
+    Art: OverlayEntrancesArt,
+    Stage: OverlayEntrancesStage,
+    code: `/* growFromTrigger in use-genie.ts, on every popup that opens from a
+   trigger. In: 150 from 0.96 on the even curve, origin at the trigger.
+   Out: 100. Reduced motion keeps only the fade. */
+"origin-(--transform-origin) data-open:animate-in data-open:fade-in-0
+ data-open:duration-quick data-open:ease-even data-closed:animate-out
+ data-closed:fade-out-0 data-closed:duration-overlay data-closed:ease-even
+ motion-safe:[--tw-enter-scale:.96] motion-safe:[--tw-exit-scale:.96]"
+
+/* Dialog and Alert Dialog: in 150, out 100. */
+"duration-overlay data-open:duration-quick"
+
+/* Toasts, toast.tsx: out of the bottom right corner on two critically
+   damped springs (height k 1296, width k 676: no overshoot, settled by
+   about 250ms); the stack peels on the width spring, as a linear()
+   easing. Reduced motion: a fade. */`,
+    usedBy: ["popover", "hover-card", "tooltip", "select", "combobox", "autocomplete", "context-menu", "popup", "navigation-menu", "dialog", "alert-dialog", "toast"],
+  },
+  {
+    slug: "animated-icons",
+    name: "Animated icons",
+    icon: KeyframeIcon,
+    why: "Icons whose own parts move once on hover or focus: the header's four tabs and the copy to capture swap, and the rule for where they may go.",
+    Art: AnimatedIconsArt,
+    Stage: AnimatedIconsStage,
+    code: `/* animated-icon.tsx. The static icon's own paths; one gesture,
+   once, on hover or keyboard focus of its control; 300 to 400 on the drum
+   and even curves; never loops; reduced motion: no motion. */
+import { AnimatedCopyCapture, AnimatedIcon } from "@/components/ui/animated-icon"
+
+<a href="/library" aria-label="Library">
+  <AnimatedIcon name="library" className="size-3.5" />
+</a>
+
+// Library: the leaning book stands up and leans back, 400
+// Foundations: the top layer lifts 1.5px and settles, 300
+// Motion: the outer dashes turn one dash step (45 degrees), 400, even
+// Blocks: the tiles press in one after the other, 400
+
+<Button variant="ghost" size="icon" aria-label="Copy booking code">
+  <AnimatedCopyCapture done={copied} />
+</Button>
+// Copy to capture: the back square fades, the front square moves to the
+// centre and four corners draw in, 350 on the drum curve; back in a 100 fade.`,
+    usedBy: ["animated-icon", "copy-button", "code-block"],
   },
 ]
 

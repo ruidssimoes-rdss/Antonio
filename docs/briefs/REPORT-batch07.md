@@ -1,5 +1,7 @@
 # Report: Batch 07, registry, brand layer, llms.txt, Get started
 
+**H numbers** (Rui's list H, added 29 Nov 2026 in Batch 13): H23 is Part 3, /llms.txt and the .md page per piece.
+
 Branch batch-07, one commit per part plus this report. `npm run build` clean (it runs the registry build first, then Next's type check). Checked on `next start` at port 3270, Chromium. Ports 3220, 3240 and 3260 and the main folder were not touched, apart from the screenshots folder the brief names.
 Sheets in /Volumes/Rui-Storage/Projects/Antonio/screenshots/batch07/: batch07-install.png, batch07-brand.png, batch07-get-started.png (none above 8000px). Scripts and raw results beside them: install.py and install.json, brand.py with brand-before.json, brand-starter.json and brand-after.json, get_started.py and get-started.json, sheet.py; single shots in shots/.
 

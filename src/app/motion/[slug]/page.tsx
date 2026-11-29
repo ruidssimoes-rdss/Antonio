@@ -25,12 +25,13 @@ function neighbour(index: number) {
 export default async function BehaviourPage({ params }: PageProps<"/motion/[slug]">) {
   const behaviour = getBehaviour((await params).slug)
   if (!behaviour) notFound()
-  const { name, why, Stage, code } = behaviour
+  const { name, why, Stage, code, tall } = behaviour
   const index = behaviours.indexOf(behaviour)
 
   return (
     <PieceView
       previewHref={null}
+      tall={tall}
       name={name}
       description={why}
       code={code}

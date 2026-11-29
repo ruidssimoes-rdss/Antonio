@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "Curves, springs and timings in António.",
 }
 
-// The index, in the Foundations overview's layout: thirteen plates, four
+// The index, in the Foundations overview's layout: a plate per page, four
 // columns (three below 1024, two below 640), each a still drawing. Nothing
 // moves on load or hover. One link covers the whole tile.
 export default function Motion() {

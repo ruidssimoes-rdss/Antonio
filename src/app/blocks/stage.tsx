@@ -26,6 +26,7 @@ import {
   CodeBlockTitle,
 } from "@/components/ui/code-block"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
 import { StageThemeProvider } from "@/components/ui/stage-theme"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -113,6 +114,9 @@ function BlockFrame({ slug }: { slug: string }) {
 }
 
 // The stage's bar: theme, width and, for a block with states, its states.
+// The bar answers its own width: the states sit in a Segmented Control
+// where their labels fit side by side, and in a Select where they would not
+// (a phone), so no two labels ever touch.
 function StageBar({
   dark,
   onDark,
@@ -134,7 +138,7 @@ function StageBar({
 }) {
   const themeLabel = dark ? "Preview in Day" : "Preview in Night"
   return (
-    <div className="flex h-11 shrink-0 items-center gap-2 border-b border-border px-3">
+    <div className="@container/stage-bar flex h-11 shrink-0 items-center gap-2 border-b border-border px-3">
       <Tip label={themeLabel}>
         <Button variant="ghost" size="icon-sm" aria-label={themeLabel} onClick={() => onDark(!dark)}>
           {dark ? <SunIcon {...icon} /> : <MoonIcon {...icon} />}
@@ -170,13 +174,25 @@ function StageBar({
       {states && state && (
         <>
           <Separator orientation="vertical" className="my-auto h-4" />
-          <SegmentedControl size="sm" aria-label="State" value={state} onValueChange={onState}>
+          <SegmentedControl size="sm" aria-label="State" value={state} onValueChange={onState} className="hidden @lg/stage-bar:grid">
             {states.map((each) => (
               <SegmentedControlItem key={each.value} value={each.value}>
                 {each.label}
               </SegmentedControlItem>
             ))}
           </SegmentedControl>
+          <Select items={states} value={state} onValueChange={(value) => value && onState(value)}>
+            <SelectTrigger size="sm" aria-label="State" className="@lg/stage-bar:hidden">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {states.map((each) => (
+                <SelectItem key={each.value} value={each.value}>
+                  {each.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </>
       )}
       <Tip label="Open in a new tab">

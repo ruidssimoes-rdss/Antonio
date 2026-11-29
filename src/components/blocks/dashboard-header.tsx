@@ -172,7 +172,7 @@ function DashboardHeaderBlock() {
       }
     >
       <div className="flex flex-col gap-6">
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard
             className="w-full"
             label="Bookings"
@@ -208,7 +208,7 @@ function DashboardHeaderBlock() {
             <CardDescription>{rangeNames[range]}, every school</CardDescription>
           </CardHeader>
           <CardContent>
-            <ChartContainer config={chartConfig} className="aspect-auto h-64 w-full">
+            <ChartContainer config={chartConfig} className="aspect-auto h-48 w-full">
               <BarChart accessibilityLayer data={numbers.chart}>
                 <CartesianGrid vertical={false} />
                 <XAxis dataKey="label" tickLine={false} tickMargin={10} axisLine={false} />

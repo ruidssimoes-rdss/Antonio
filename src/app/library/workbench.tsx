@@ -16,7 +16,6 @@ import {
   ArrowUpRightIcon,
   CheckIcon,
   CodeIcon,
-  CopyIcon,
   MonitorIcon,
   MoonIcon,
   PromptIcon,
@@ -24,6 +23,7 @@ import {
   SunIcon,
   TabletIcon,
 } from "@/components/icons"
+import { AnimatedCopyCapture } from "@/components/ui/animated-icon"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { Separator } from "@/components/ui/separator"
@@ -32,6 +32,7 @@ import { StageThemeProvider } from "@/components/ui/stage-theme"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { motionMs } from "@/components/ui/use-fluid-hover"
+import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 type Width = "phone" | "tablet" | "full"
 
@@ -215,7 +216,7 @@ function CodePanel({
         </Tip>
         <Tip label={copyLabel}>
           <Button variant="ghost" size="icon-sm" aria-label={copyLabel} onClick={copy}>
-            {copied ? <CheckIcon {...icon} /> : <CopyIcon {...icon} />}
+            <AnimatedCopyCapture done={copied} {...icon} />
           </Button>
         </Tip>
       </div>
@@ -248,7 +249,7 @@ function useFrameResize(width: Width) {
     before.current = null
     if (!el || from === null) return
     const to = el.offsetWidth
-    if (from === to || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (from === to || prefersReducedMotion(el)) return
     const styles = getComputedStyle(document.documentElement)
     el.getAnimations().forEach((animation) => animation.cancel())
     el.animate(
@@ -274,13 +275,17 @@ function useFrameResize(width: Width) {
 // (300ms, ease-in-out), with the Code toggle riding on its right edge.
 // A null previewHref hides the Open in a new tab button. Copy prompt, next
 // to Copy code, copies the prompt the page built from its own fields.
+// tall: the box grows to its content instead (never under the same height),
+// for a stage that should show whole, like the Reduced motion list.
 function Workbench({
   previewHref,
   code,
   prompt,
+  tall,
   children,
 }: {
   previewHref: string | null
+  tall?: boolean
   code: string
   prompt: string
   children: ReactNode
@@ -298,7 +303,12 @@ function Workbench({
   const maxWidth = maxWidths[width]
 
   return (
-    <div className="relative mt-7 flex flex-col overflow-hidden rounded-xl border border-border bg-background xl:h-[max(640px,calc(100dvh-208px))] xl:flex-row">
+    <div
+      className={cn(
+        "relative mt-7 flex flex-col overflow-hidden rounded-xl border border-border bg-background xl:flex-row",
+        tall ? "xl:min-h-[max(640px,calc(100dvh-208px))]" : "xl:h-[max(640px,calc(100dvh-208px))]"
+      )}
+    >
       {/* From xl the preview sits over the code panel, its right edge a 1px
           line. Closed, it is 1px wider than the box, so that line tucks under
           the box's own border. The slide is only switched on after mount. */}

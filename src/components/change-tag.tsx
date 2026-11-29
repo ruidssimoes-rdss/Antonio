@@ -5,12 +5,12 @@ import { cn } from "cn"
 
 import { AiSparkleFilledIcon } from "@/components/icons"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { changeOf, type Dated } from "@/lib/changes"
+import { markOf } from "@/lib/marks"
 
 const noop = () => () => {}
 
 // Where the tooltip opens, for a list that needs it somewhere else.
-type TipPlacement = Pick<ComponentProps<typeof TooltipContent>, "side" | "collisionAvoidance" | "collisionPadding">
+type TipPlacement = Pick<ComponentProps<typeof TooltipContent>, "side" | "align" | "alignOffset" | "collisionAvoidance" | "collisionPadding">
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -20,80 +20,82 @@ function shortDate(date: string) {
   return `${day} ${months[month - 1]}`
 }
 
-// Opens the tooltip while its row (the closest [data-change-row]) is hovered
-// by a mouse or pen, or holds keyboard focus. In a command list the row is
-// never focused, so the highlighted row (aria-selected) counts instead.
-function useRowOpen() {
+// Opens the tooltip only while the pointer (a mouse or pen) is on the mark
+// itself: within a 16 by 16 box around it, read from the row (the closest
+// [data-change-row]) as the pointer moves, since in a tile the row's one link
+// lies over the mark. The mark lets the pointer through, so the row keeps
+// its hover, hand and click everywhere. The keyboard has no mark to rest on,
+// so the tooltip also shows while the row holds keyboard focus.
+const hitBox = 16
+
+function useMarkOpen() {
   const mark = useRef<HTMLSpanElement>(null)
-  const [open, setOpen] = useState(false)
+  const [over, setOver] = useState(false)
+  const [focused, setFocused] = useState(false)
 
   useEffect(() => {
-    const row = mark.current?.closest<HTMLElement>("[data-change-row]")
-    if (!row) return
-    let hovered = false
-    let focused = false
-    const update = () => setOpen(hovered || focused || row.getAttribute("aria-selected") === "true")
-    const enter = (event: PointerEvent) => {
+    const own = mark.current
+    const row = own?.closest<HTMLElement>("[data-change-row]")
+    if (!own || !row) return
+    const move = (event: PointerEvent) => {
       if (event.pointerType === "touch") return
-      hovered = true
-      update()
+      const box = own.getBoundingClientRect()
+      const x = box.left + box.width / 2
+      const y = box.top + box.height / 2
+      const half = Math.max(hitBox, box.width, box.height) / 2
+      setOver(Math.abs(event.clientX - x) <= half && Math.abs(event.clientY - y) <= half)
     }
-    const leave = () => {
-      hovered = false
-      update()
-    }
-    const focusIn = (event: FocusEvent) => {
-      focused = event.target instanceof Element && event.target.matches(":focus-visible")
-      update()
-    }
-    const focusOut = () => {
-      focused = false
-      update()
-    }
-    row.addEventListener("pointerenter", enter)
+    const leave = () => setOver(false)
+    const focusIn = (event: FocusEvent) => setFocused(event.target instanceof Element && event.target.matches(":focus-visible"))
+    const focusOut = () => setFocused(false)
+    row.addEventListener("pointermove", move)
     row.addEventListener("pointerleave", leave)
     row.addEventListener("focusin", focusIn)
     row.addEventListener("focusout", focusOut)
-    const selected = new MutationObserver(update)
-    selected.observe(row, { attributes: true, attributeFilter: ["aria-selected"] })
     return () => {
-      row.removeEventListener("pointerenter", enter)
+      row.removeEventListener("pointermove", move)
       row.removeEventListener("pointerleave", leave)
       row.removeEventListener("focusin", focusIn)
       row.removeEventListener("focusout", focusOut)
-      selected.disconnect()
     }
   }, [])
 
-  return { mark, open }
+  return { mark, open: over || focused }
 }
 
-// The New or Updated mark: a filled cobalt sparkle for New, a 6px cobalt dot
-// for Updated, in a 12px box. Screen readers hear "New" or "Updated"; its
-// row shows a tooltip, "New" or "Updated 28 Nov". Pages are built ahead of
-// time, where the date is not known, so the built page carries the mark for
-// anything with a date and the browser drops it once its 30 days are over.
-function ChangeTag({ added, updated, className, tooltip }: Dated & { className?: string; tooltip?: TipPlacement }) {
-  const change = useSyncExternalStore(
+// The New or Updated mark of a page (its path, "/library/button"), from
+// src/lib/marks.ts: a filled cobalt sparkle for New, a 6px cobalt dot for
+// Updated, in a 12px box with a 16px hit area. Screen readers hear "New" or
+// "Updated"; the mark shows a tooltip, "New" or "Updated 29 Nov", above it,
+// that the pointer passes through, so the row keeps its hover and its click
+// everywhere. Pages are built ahead of time, where the date is not known, so
+// the built page carries the mark and the browser drops it once its 30 days
+// are over.
+function ChangeTag({ page, className, tooltip }: { page: string; className?: string; tooltip?: TipPlacement }) {
+  const key = page.replace(/^\//, "")
+  const mark = useSyncExternalStore(
     noop,
-    () => changeOf({ added, updated }, Date.now()),
-    () => changeOf({ added, updated }, -Infinity)
+    () => markOf(key, Date.now()),
+    () => markOf(key, -Infinity)
   )
-  if (!change) return null
-  const label = change === "new" ? "New" : "Updated"
-  const tip = change === "updated" && updated ? `Updated ${shortDate(updated)}` : label
+  if (!mark) return null
+  const label = mark.kind === "new" ? "New" : "Updated"
+  const tip = mark.kind === "updated" ? `Updated ${shortDate(mark.date)}` : label
   return <Mark label={label} tip={tip} className={className} tooltip={tooltip} />
 }
 
 function Mark({ label, tip, className, tooltip }: { label: string; tip: string; className?: string; tooltip?: TipPlacement }) {
-  const { mark, open } = useRowOpen()
+  const { mark, open } = useMarkOpen()
   return (
-    <Tooltip open={open}>
+    <Tooltip open={open} disableHoverablePopup>
       <TooltipTrigger
         render={<span ref={mark} />}
         role="img"
         aria-label={label}
-        className={cn("pointer-events-none inline-flex size-3 shrink-0 items-center justify-center text-cobalt", className)}
+        className={cn(
+          "pointer-events-none inline-flex size-3 shrink-0 items-center justify-center text-cobalt",
+          className
+        )}
       >
         {label === "New" ? (
           <AiSparkleFilledIcon className="size-3" />
@@ -101,7 +103,9 @@ function Mark({ label, tip, className, tooltip }: { label: string; tip: string; 
           <span aria-hidden="true" className="size-1.5 rounded-full bg-cobalt" />
         )}
       </TooltipTrigger>
-      <TooltipContent {...tooltip}>{tip}</TooltipContent>
+      <TooltipContent side="top" {...tooltip} className="pointer-events-none select-none">
+        {tip}
+      </TooltipContent>
     </Tooltip>
   )
 }

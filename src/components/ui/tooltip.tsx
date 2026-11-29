@@ -4,6 +4,7 @@ import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "cn"
 
 import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
+import { growFromTrigger } from "@/components/ui/use-genie"
 import { useStageTheme } from "@/components/ui/stage-theme"
 
 function TooltipProvider({
@@ -94,9 +95,9 @@ function TooltipContent({
           {...reducedScope}
           data-slot="tooltip-content"
           className={cn(
-            "z-50 w-fit max-w-xs origin-(--transform-origin) rounded-lg border border-tooltip-border/80 bg-tooltip/55 bg-(image:--grain) px-2.5 text-xs text-tooltip-foreground shadow-2xs backdrop-blur-[6px] dark:shadow-none **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm **:data-[slot=kbd]:bg-muted! **:data-[slot=kbd]:text-muted-foreground!",
-            // In: 150ms, a 4px drop toward the trigger on the drum curve. Out: a 100ms fade.
-            "data-open:animate-in data-open:fade-in-0 data-open:duration-quick data-open:ease-drum data-closed:animate-out data-closed:fade-out-0 data-closed:duration-overlay data-closed:ease-even motion-safe:data-[side=bottom]:slide-in-from-top-1 motion-safe:data-[side=inline-end]:slide-in-from-left-1 motion-safe:data-[side=inline-start]:slide-in-from-right-1 motion-safe:data-[side=left]:slide-in-from-right-1 motion-safe:data-[side=right]:slide-in-from-left-1 motion-safe:data-[side=top]:slide-in-from-bottom-1",
+            "z-50 w-fit max-w-xs rounded-lg border border-tooltip-border/80 bg-tooltip/55 bg-(image:--grain) px-2.5 text-xs text-tooltip-foreground shadow-2xs backdrop-blur-[6px] dark:shadow-none **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm **:data-[slot=kbd]:bg-muted! **:data-[slot=kbd]:text-muted-foreground!",
+            // Grows from its trigger (growFromTrigger in use-genie.ts).
+            growFromTrigger,
             hint
               ? "flex flex-col py-[7px]"
               : "inline-flex items-center gap-1.5 py-[5px] has-data-[slot=kbd]:pr-1.5",

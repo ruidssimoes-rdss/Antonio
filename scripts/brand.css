@@ -16,7 +16,7 @@
 
   --primary: var(--brand, #353535);
   --primary-foreground: var(--brand-foreground, #fcfcfb);
-  --cobalt: var(--brand, oklch(0.597 0.219 263));
+  --cobalt: var(--brand, oklch(0.56 0.219 263));
   --ring: var(--brand, #353535);
   --range: var(--brand, #353535);
   --sidebar-primary: var(--brand, #353535);

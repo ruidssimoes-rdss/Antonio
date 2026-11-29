@@ -4,7 +4,8 @@ import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { cn } from "cn"
 
-import { useGenie, useMergedRefs } from "@/components/ui/use-genie"
+import { growFromTrigger } from "@/components/ui/use-genie"
+import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 import { useStageTheme } from "@/components/ui/stage-theme"
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
@@ -21,15 +22,14 @@ function PopoverContent({
   alignOffset = 0,
   side = "bottom",
   sideOffset = 4,
-  ref,
   ...props
 }: PopoverPrimitive.Popup.Props &
   Pick<
     PopoverPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
-  // Opens out of its trigger and pours back in (use-genie.ts).
-  const popup = useMergedRefs(useGenie<HTMLDivElement>(), ref)
+  // Grows from its trigger (growFromTrigger in use-genie.ts).
+  const reducedScope = useReducedMotionAttribute()
   const stage = useStageTheme()
   return (
     <PopoverPrimitive.Portal className={stage}>
@@ -41,10 +41,11 @@ function PopoverContent({
         className="isolate z-50"
       >
         <PopoverPrimitive.Popup
-          ref={popup}
+          {...reducedScope}
           data-slot="popover-content"
           className={cn(
-            "z-50 flex w-72 origin-(--transform-origin) flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden",
+            "z-50 flex w-72 flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden",
+            growFromTrigger,
             className
           )}
           {...props}

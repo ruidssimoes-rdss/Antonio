@@ -5,13 +5,8 @@ import { foundations } from "./foundations"
 import { codePanelScript } from "@/lib/code-panel"
 
 const links = [
-  { href: "/foundations", name: "Overview", icon: <LayoutDashboardIcon />, updated: "2026-11-28" },
-  ...foundations.map(({ slug, name, icon: Icon, updated }) => ({
-    href: `/foundations/${slug}`,
-    name,
-    icon: <Icon />,
-    updated,
-  })),
+  { href: "/foundations", name: "Overview", icon: <LayoutDashboardIcon /> },
+  ...foundations.map(({ slug, name, icon: Icon }) => ({ href: `/foundations/${slug}`, name, icon: <Icon /> })),
 ]
 
 export default function FoundationsLayout({ children }: LayoutProps<"/foundations">) {

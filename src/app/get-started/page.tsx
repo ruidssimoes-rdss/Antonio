@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 
 import { TerminalIcon } from "@/components/icons"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import {
   CodeBlock,
   CodeBlockActions,
@@ -62,6 +64,37 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
 
 const prose = "max-w-prose text-sm text-muted-foreground"
 
+// What the brand.css above does, Day and Night: Primary, a Badge and the
+// focus outline in the Maré teal, on this sample only.
+function BrandSample() {
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-xs text-muted-foreground">With this brand.css</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {(["light", "dark"] as const).map((theme) => (
+          <div
+            key={theme}
+            className={`brand-sample ${theme} flex flex-col gap-3 rounded-lg border border-border bg-background p-4 text-foreground`}
+          >
+            <p className="text-xs text-muted-foreground">{theme === "light" ? "Day" : "Night"}</p>
+            {/* A picture of the brand, not controls: inert. */}
+            <div inert className="flex flex-wrap items-center gap-3">
+              <Button>Book lesson</Button>
+              <Badge>New</Badge>
+              <Button
+                variant="outline"
+                className="outline-[1.5px] outline-offset-1 outline-(--ring) outline-solid"
+              >
+                Focused
+              </Button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 // Four steps in the overview layout, two by two from 1024.
 export default function GetStarted() {
   return (
@@ -99,6 +132,7 @@ export default function GetStarted() {
               </CodeBlockHeader>
               <CodeBlockContent>{brandTokens}</CodeBlockContent>
             </CodeBlock>
+            <BrandSample />
           </Step>
           <Step n={4} title="For agents">
             <p className={prose}>

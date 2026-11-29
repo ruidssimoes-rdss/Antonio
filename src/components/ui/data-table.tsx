@@ -98,7 +98,7 @@ const dataTableFeatures = tableFeatures({
   rowPaginationFeature,
   paginatedRowModel: createPaginatedRowModel(),
   // label names a column when its header is not text; align "end" for
-  // numbers; kind picks the header icon; fixed columns (selection, actions)
+  // numbers (header and cells); kind picks the header icon; fixed columns (selection, actions)
   // do not resize, move or open a menu; emphasis is the Table cell's
   // (strong for the cell that names the row, muted for a quieter one).
   columnMeta: metaHelper<{ label?: string; align?: "start" | "end"; kind?: DataTableKind; fixed?: boolean; emphasis?: "strong" | "muted" }>(),
@@ -705,6 +705,7 @@ function DataTable<TData extends object>({
                     key={row.id}
                     data-state={row.getIsSelected() ? "selected" : undefined}
                     tabIndex={onRowClick ? 0 : undefined}
+                    className={onRowClick ? "cursor-pointer" : undefined}
                     onClick={
                       onRowClick
                         ? (event) => {
@@ -728,7 +729,11 @@ function DataTable<TData extends object>({
                       <TableCell
                         key={cell.id}
                         emphasis={cell.column.columnDef.meta?.emphasis}
-                        className={cn("px-3 first:pl-4", fixed && "overflow-hidden text-ellipsis")}
+                        className={cn(
+                          "px-3 first:pl-4",
+                          cell.column.columnDef.meta?.align === "end" && "text-right",
+                          fixed && "overflow-hidden text-ellipsis"
+                        )}
                       >
                         <table.FlexRender cell={cell} />
                       </TableCell>

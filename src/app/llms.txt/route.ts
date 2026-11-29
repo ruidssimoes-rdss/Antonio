@@ -1,3 +1,4 @@
+import { habitsIntro, habitsList, tokensRule } from "@/app/blocks/habits"
 import { install } from "@/app/get-started/install"
 import { mdUrl, pages } from "@/app/md/markdown"
 
@@ -40,18 +41,15 @@ ${install.brand}
 
 ## Rules
 
-- Tokens only: colours, sizes, radii and shadows come from the theme. No new values.
+- ${tokensRule}
 - Icons come from @/components/icons (António's iconmcp set). No other icon library.
 - Two font weights: 400 and 500.
 - Motion runs on the motion variables only: ease-drum for things arriving, ease-even for things resizing or leaving, duration-overlay (100), duration-quick (150), duration-move (300), duration-theme (400, the Day and Night reveal only). Nothing moves on page load. Reduced motion turns movement off; content only fades.
 - Day and Night, always. No pure black. Night ceiling: no Night colour is lighter than #e2e2e1.
 - Example content lives in one world: Maré, a Lisbon company whose app books surf lessons. António Ferreira is Head of Product.
 - No em or en dashes in copy, comments or docs.
-- Blocks follow four habits, so an improved piece flows into every block on its own:
-  1. Blocks import pieces and never paste their code in.
-  2. No one-off styling inside blocks: only layout classes (flex, grid, gap, padding, margin, sizes, position, alignment). A block that needs something new gets it as a piece change.
-  3. Piece APIs stay stable: props are added, never renamed or removed.
-  4. Every block has a quick visual check, so a piece change that shifts a block shows up at once.
+- ${habitsIntro}
+${habitsList("  ")}
 
 ## Library
 

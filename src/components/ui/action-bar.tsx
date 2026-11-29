@@ -11,12 +11,15 @@ import { Separator } from "@/components/ui/separator"
 // It shows the count, the actions for the picked rows and a close button that
 // clears the selection. Escape inside the bar clears it too. The container
 // must be positioned (relative). It fades in over 150ms with a 4px rise and
-// out over 100ms; reduced motion keeps only the fade.
+// out over 100ms; reduced motion keeps only the fade. clearLabel names the
+// close button for screen readers ("Clear selection" by default; a save bar
+// says "Discard changes").
 
 function ActionBar({
   count,
   onClear,
   noun = "selected",
+  clearLabel = "Clear selection",
   className,
   children,
   ...props
@@ -24,6 +27,7 @@ function ActionBar({
   count: number
   onClear: () => void
   noun?: string
+  clearLabel?: string
   children?: React.ReactNode
 }) {
   const open = count > 0
@@ -51,7 +55,7 @@ function ActionBar({
       </span>
       <Separator orientation="vertical" className="my-1 data-vertical:self-stretch" />
       {children}
-      <Button variant="ghost" size="icon" aria-label="Clear selection" onClick={onClear}>
+      <Button variant="ghost" size="icon" aria-label={clearLabel} onClick={onClear}>
         <XIcon />
       </Button>
     </div>

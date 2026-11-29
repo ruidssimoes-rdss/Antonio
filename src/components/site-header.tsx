@@ -7,8 +7,8 @@ import { SiteHeaderBar } from "@/components/site-header-bar"
 function SiteHeader() {
   return (
     <SiteHeaderBar
-      pieces={pieces.map(({ slug, name, added, updated }) => ({ slug, name, added, updated }))}
-      blocks={blocks.map(({ slug, name, added, updated }) => ({ slug, name, added, updated }))}
+      pieces={pieces.map(({ slug, name }) => ({ slug, name }))}
+      blocks={blocks.map(({ slug, name }) => ({ slug, name }))}
     />
   )
 }

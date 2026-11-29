@@ -31,7 +31,7 @@ function LibraryShell({
   children: ReactNode
 }) {
   const pathname = usePathname()
-  if (pathname.endsWith("/preview")) return children
+  if (pathname.endsWith("/preview") || pathname.endsWith("/phone")) return children
   const piecePage = isPiecePage(pathname)
 
   return (
