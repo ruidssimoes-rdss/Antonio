@@ -85,7 +85,7 @@ const checks = [
   { rule: "duration", re: /(?<![\w-])(?:duration|delay)-(?!0(?![\w.]))\d+(?![\w-])/g, say: "use duration-overlay, -quick, -move or -theme" },
   { rule: "lucide", re: /["']lucide-react["']/g, say: "icons come from @/components/icons" },
   { rule: "weight", re: /(?<![\w-])font-(?:thin|extralight|light|semibold|bold|extrabold|black)(?![\w-])|fontWeight:\s*["']?(?!(?:400|500)\b|["']?normal)[\w"']+|font-weight:\s*(?!(?:400|500|normal|inherit)\b)\w+/g, say: "weights 400 and 500 only" },
-  { rule: "dash", re: /[–—]|&[mn]dash;|\\u201[34]/g, say: "no em or en dashes; use a comma, colon, full stop or hyphen" },
+  { rule: "dash", re: /[\u2013\u2014]|&[mn]dash;|\\u201[34]/g, say: "no em or en dashes; use a comma, colon, full stop or hyphen" },
 ]
 
 // An arbitrary value is fine when it only reads tokens (var(--...)), with no
