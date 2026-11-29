@@ -163,7 +163,22 @@ function ReducedMotionArt() {
   )
 }
 
+// Lab: a trigger and a popup growing out of it, drawn at three moments.
+function OverlayEntrancesArt() {
+  return (
+    <div className="flex flex-col items-start gap-1">
+      <span className="flex h-7 items-center rounded-md border border-border bg-background px-2.5 text-sm">Edit lesson</span>
+      <div className="flex items-start gap-2">
+        {["scale-90 opacity-40", "scale-95 opacity-70", ""].map((step) => (
+          <span key={step || "open"} className={`h-10 w-14 origin-top-left rounded-lg bg-popover shadow-paper ring-1 ring-foreground/10 ${step}`} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export {
+  OverlayEntrancesArt,
   CurvesArt,
   MovingHighlightArt,
   SpringsArt,
