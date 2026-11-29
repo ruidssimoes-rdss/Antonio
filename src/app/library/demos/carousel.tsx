@@ -42,7 +42,7 @@ function CarouselDemo() {
   return (
     <>
       <Row label="One at a time">
-        <div className="px-12">
+        <div className="max-w-full px-12">
           <Carousel className="w-xs max-w-full">
             <CarouselContent>
               {schools.map((school) => (
@@ -57,7 +57,7 @@ function CarouselDemo() {
         </div>
       </Row>
       <Row label="Several at once">
-        <div className="px-12">
+        <div className="max-w-full px-12">
           <Carousel className="w-lg max-w-full" opts={{ align: "start" }}>
             <CarouselContent>
               {schools.map((school) => (
@@ -72,7 +72,7 @@ function CarouselDemo() {
         </div>
       </Row>
       <Row label="Vertical">
-        <div className="px-12 py-12">
+        <div className="max-w-full px-12 py-12">
           <Carousel orientation="vertical" className="w-xs max-w-full" opts={{ align: "start" }}>
             <CarouselContent className="h-[216px]">
               {schools.map((school) => (

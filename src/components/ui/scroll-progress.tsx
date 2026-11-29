@@ -175,7 +175,14 @@ function useScrollTicks(el: HTMLElement | null, axis: Axis = "y") {
       update()
       scrolled()
     }
-    const resize = new ResizeObserver(update)
+    // A size change is measured on the next frame: data-overflowing changes
+    // the padding, which would resize what is observed inside the same
+    // callback, a loop Safari reports as an error.
+    let frame = 0
+    const resize = new ResizeObserver(() => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(update)
+    })
     const observe = () => {
       resize.disconnect()
       resize.observe(el)
@@ -189,6 +196,7 @@ function useScrollTicks(el: HTMLElement | null, axis: Axis = "y") {
     el.addEventListener("pointerenter", enter)
     el.addEventListener("pointerleave", leave)
     return () => {
+      cancelAnimationFrame(frame)
       resize.disconnect()
       mutation.disconnect()
       el.removeAttribute("data-overflowing")

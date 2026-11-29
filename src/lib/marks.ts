@@ -36,6 +36,10 @@ const batch14 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch15 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
 
+// Batch 16, 29 Nov 2026.
+const batch16 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
+
 const marks: Mark[] = [
   ...batch11("updated", [
     // Sections: the Library grid (4 per row) and the Blocks tiles.
@@ -60,7 +64,6 @@ const marks: Mark[] = [
     "library/image-compare",
     "library/input-group",
     "library/menu",
-    "library/message-scroller",
     "library/questionnaire",
     "library/radio-group",
     "library/sheet",
@@ -136,6 +139,15 @@ const marks: Mark[] = [
     "library/popup",
     // Part 4: Card's looks and slots.
     "library/card",
+  ]),
+  // Batch 16, Safari and Firefox. These replace earlier entries for the same
+  // pages.
+  ...batch16("updated", [
+    // Safari: the thread opens at its true height and keeps still when
+    // scrolled up.
+    "library/message-scroller",
+    // Safari: no resize loop error when the ticks make room.
+    "library/scroll-progress",
   ]),
 ]
 
