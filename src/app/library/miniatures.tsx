@@ -31,7 +31,7 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbP
 import { Bubble, BubbleContent, BubbleGroup } from "@/components/ui/bubble"
 import { ButtonGroup } from "@/components/ui/button-group"
 import { Calendar } from "@/components/ui/calendar"
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardIcon, CardTitle } from "@/components/ui/card"
 import { ChartContainer, ChartLegend, ChartLegendContent, type ChartConfig } from "@/components/ui/chart"
 import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockTitle } from "@/components/ui/code-block"
 import { ContextMeter } from "@/components/ui/context-meter"
@@ -691,10 +691,14 @@ function CalendarMini({ awake }: MiniaturePropsA) {
 }
 
 // Card: Maré 2.4 with its action, a line of content and a footer. Static.
+// The icon slot in the default look, so the tile shows the new part.
 function CardMini() {
   return (
     <Card className="w-72">
       <CardHeader>
+        <CardIcon>
+          <WavesIcon />
+        </CardIcon>
         <CardTitle>Maré 2.4</CardTitle>
         <CardAction>
           <Button variant="ghost" size="icon" aria-label="Maré 2.4 actions">

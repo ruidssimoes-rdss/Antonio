@@ -460,6 +460,7 @@
   },
   "card.tsx": {
     "Card": [
+      "look",
       "size"
     ],
     "CardAction": [],
@@ -467,6 +468,8 @@
     "CardDescription": [],
     "CardFooter": [],
     "CardHeader": [],
+    "CardIcon": [],
+    "CardMedia": [],
     "CardTitle": []
   },
   "carousel.tsx": {
@@ -3273,6 +3276,7 @@
       "caption",
       "change",
       "label",
+      "look",
       "size",
       "sparkline",
       "value"

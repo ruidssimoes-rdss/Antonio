@@ -910,6 +910,9 @@
       "dependencies": [
         "cn@^0.5.2"
       ],
+      "registryDependencies": [
+        "@antonio/brand-mark"
+      ],
       "files": [
         {
           "path": "src/components/ui/card.tsx",
