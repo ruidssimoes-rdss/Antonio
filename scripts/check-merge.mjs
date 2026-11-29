@@ -1,9 +1,10 @@
 // Before a merge, in one command: npm run check:merge (or with a port,
 // npm run check:merge -- 3290). Runs the lint (ESLint and the rules check),
-// the type check and the production build (which writes the API snapshot
-// and stops on a removed prop), then starts the built site, runs the blocks'
-// visual check against it and stops the site again. Exits non-zero on the
-// first step that fails, and says which.
+// the production build (which writes the API snapshot and stops on a removed
+// prop, and writes the route types the type check reads, so it works on a
+// cleared .next), the type check, then starts the built site, runs the
+// blocks' visual check against it and stops the site again. Exits non-zero
+// on the first step that fails, and says which; exits 0 after "all clean".
 import { spawn, spawnSync } from "node:child_process"
 import { join } from "node:path"
 
@@ -20,16 +21,21 @@ function step(name, command, args) {
 }
 
 step("lint and rules", "npm", ["run", "lint"])
-step("type check", "npx", ["tsc", "--noEmit"])
 step("build", "npm", ["run", "build"])
+step("type check", "npx", ["tsc", "--noEmit"])
 
 console.log(`\ncheck:merge: starting the site on port ${port}`)
-const server = spawn("npx", ["next", "start", "-p", port], { cwd: root, stdio: "ignore" })
-const stop = () => server.kill("SIGTERM")
+// Its own process group, so stopping it stops next start's child too.
+const server = spawn("npx", ["next", "start", "-p", port], { cwd: root, stdio: "ignore", detached: true })
+const stop = () => {
+  try {
+    process.kill(-server.pid, "SIGTERM")
+  } catch {}
+}
 process.on("exit", stop)
 
 let up = false
-for (let i = 0; i < 60 && !up; i++) {
+for (let i = 0; i < 600 && !up; i++) {
   await new Promise((done) => setTimeout(done, 500))
   try {
     up = (await fetch(`http://localhost:${port}/`, { method: "HEAD" })).ok
@@ -42,3 +48,4 @@ if (!up) {
 
 step("blocks visual check", "node", ["scripts/check-blocks.mjs", port])
 console.log("\ncheck:merge: all clean")
+process.exit(0)
