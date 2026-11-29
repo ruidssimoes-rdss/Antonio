@@ -14,7 +14,7 @@ export default function Home() {
   const searchable = pieces.map(({ slug, name, added, updated }) => ({ slug, name, added, updated }))
 
   return (
-    <main className="flex min-h-dvh flex-col bg-accent [--field:clamp(30vw,calc(100vw_-_4rem_-_47.6rem_-_4rem),40vw)] dark:bg-sidebar">
+    <main className="flex min-h-dvh flex-col bg-accent [--field:clamp(30vw,calc(100vw_-_4rem_-_47.6rem_-_4rem),40vw)] dark:bg-(--antonio-990)">
       {/* The content column. Its right padding keeps clear of the fixed panel. */}
       <div
         data-landing-column

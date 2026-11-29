@@ -161,7 +161,9 @@
    quieter edge everywhere else.
    --scrim dims the page behind Dialog, Alert Dialog, Sheet and Drawer, and
    shadows are drawn in antonio 990: no pure black.
-   --sidebar-hover is the hover inside sidebars, the section sidebars' step.
+   --sidebar is the page background, as on the site: a sidebar is set apart
+   by its border only. --sidebar-hover is the hover inside sidebars, the
+   section sidebars' step.
    --bubble-tint and --bubble-tint-hover are the Primary-tinted bubble.
    Cobalt: Rui's blue, #3373FF in Day (a step darker since Batch 11, to read at 4.5:1), an accent for "look here, nothing
    is wrong" (today in calendars, the New and Updated tags). Night keeps
@@ -284,7 +286,7 @@
   --chart-4: #494948;
   --chart-5: #353535;
   --radius: 0.375rem;
-  --sidebar: #f8f8f7;
+  --sidebar: #fcfcfb;
   --sidebar-hover: #f5f5f4;
   --sidebar-foreground: #353535;
   --sidebar-primary: #353535;
@@ -342,7 +344,7 @@
   --chart-3: #adadac;
   --chart-4: #8e8e8d;
   --chart-5: #747574;
-  --sidebar: #191918;
+  --sidebar: #1f1f1e;
   --sidebar-hover: #2b2b2b;
   --sidebar-foreground: #e2e2e1;
   --sidebar-primary: #e2e2e1;
