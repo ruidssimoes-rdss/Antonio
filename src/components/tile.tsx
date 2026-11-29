@@ -9,7 +9,8 @@ const lit = "hover:bg-muted has-[a:focus-visible]:bg-muted"
 const litWell = "group-hover/tile:bg-background group-has-[a:focus-visible]/tile:bg-background"
 const shown = "group-hover/tile:opacity-100 group-has-[a:focus-visible]/tile:opacity-100"
 
-// The overview tile: a bordered tile, a 150px well holding one slot (an icon
+// The overview tile: a bordered tile, a 150px well (large: 190 from 1024,
+// the Library's four to a row) holding one slot (an icon
 // or a still), and the label row with the name, an optional tag and caption,
 // and the arrow, whose room is always kept. The row is 20px tall,
 // so names line up across a row with or without one. The well is inert,
@@ -20,12 +21,14 @@ function Tile({
   name,
   tag,
   caption,
+  large = false,
   children,
 }: {
   href: string
   name: string
   tag?: ReactNode
   caption?: ReactNode
+  large?: boolean
   children: ReactNode
 }) {
   return (
@@ -40,6 +43,7 @@ function Tile({
         inert
         className={cn(
           "flex h-[150px] items-center justify-center overflow-hidden rounded-sm border border-border bg-accent transition-colors duration-quick ease-even",
+          large && "lg:h-[190px]",
           litWell
         )}
       >

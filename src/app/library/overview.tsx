@@ -196,11 +196,11 @@ function ListView({ items }: { items: OverviewItem[] }) {
   )
 }
 
-// Five columns (three below 1024, two below 640), A to Z row by row. Each
+// Four columns (three below 1024, two below 640), A to Z row by row. Each
 // tile shows a live miniature of its piece (miniatures.tsx), or its icon.
 function GridView({ items }: { items: OverviewItem[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-5 in-data-[library-view=list]:hidden sm:grid-cols-3 lg:grid-cols-5">
+    <ul className="grid grid-cols-2 gap-5 in-data-[library-view=list]:hidden sm:grid-cols-3 lg:grid-cols-4">
       {items.map(({ slug, name, icon }) => (
         <li key={slug} className="min-w-0">
           <LiveTile
