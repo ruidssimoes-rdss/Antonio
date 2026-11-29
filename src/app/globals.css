@@ -540,6 +540,103 @@ html[data-page-nav="back"] {
 }
 
 /*
+  Sidebar fold (Sidebar with collapsible="icon", marked data-rail). One icon
+  column, 32 wide and centred 24 from the sidebar's edge, open and folded:
+  a row's 16 icon sits in it, a large row's 32 Brand Mark or Avatar fills it.
+  Every label starts at 48, the folded width, so folding only narrows the
+  sidebar over the labels (they fade in 150) and nothing in the column moves.
+  Row fills (selected, pressed, the hover highlight) paint on ::before: the
+  whole row open, a square round the icon folded (28 for a row, 40 for a
+  large row), gliding 300 on the even curve with the edge. A row is a menu
+  button, or whatever leads a menu item (a Nav item, also when a Tooltip
+  wraps it). Reduced motion: it changes at once.
+*/
+[data-rail] :where([data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) {
+  padding-left: 8px;
+  gap: 16px;
+}
+
+[data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) {
+  position: relative;
+  isolation: isolate;
+  background-color: transparent;
+  --row-fill: transparent;
+}
+
+[data-rail] :where([data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar]))[aria-current="page"] {
+  --row-fill: var(--selected);
+}
+
+[data-rail] :where([data-sidebar="menu-button"]):is([data-active], [aria-expanded="true"], :is(button, a):active) {
+  --row-fill: var(--sidebar-accent);
+}
+
+[data-rail] :where([data-slot="sidebar-menu"] > [data-fluid-mark]) {
+  background-color: transparent;
+  --row-fill: var(--sidebar-hover);
+}
+
+[data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar]))::before,
+[data-rail] :where([data-slot="sidebar-menu"] > [data-fluid-mark])::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--row-fill);
+  transition: inset var(--duration-move) var(--ease-even);
+}
+
+/* A large row's fill keeps 4 round its 32 mark, open and folded. */
+[data-rail] :where([data-sidebar="menu-button"][data-size="lg"])::before,
+[data-rail] :where([data-slot="sidebar-menu"]:has(> li > [data-size="lg"]) > [data-fluid-mark])::before {
+  inset: 4px 0 4px -4px;
+}
+
+[data-rail][data-collapsible="icon"] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar]))::before,
+[data-rail][data-collapsible="icon"] :where([data-slot="sidebar-menu"] > [data-fluid-mark])::before {
+  inset: 0 calc(100% - 30px) 0 2px;
+}
+
+[data-rail][data-collapsible="icon"] :where([data-sidebar="menu-button"][data-size="lg"])::before,
+[data-rail][data-collapsible="icon"] :where([data-slot="sidebar-menu"]:has(> li > [data-size="lg"]) > [data-fluid-mark])::before {
+  inset: 4px calc(100% - 36px) 4px -4px;
+}
+
+/* Folded, the keyboard outline goes round the square. */
+[data-rail][data-collapsible="icon"] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])):focus-visible {
+  outline: none;
+}
+
+[data-rail][data-collapsible="icon"] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])):focus-visible::before {
+  outline: 1.5px solid var(--ring);
+  outline-offset: 1px;
+}
+
+/* Everything after the icon fades as the edge passes over it. */
+[data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) > :not(:first-child) {
+  transition: opacity var(--duration-quick) var(--ease-even);
+}
+
+[data-rail][data-collapsible="icon"] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) > :not(:first-child) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar]))::before,
+  [data-rail] :where([data-slot="sidebar-menu"] > [data-fluid-mark])::before,
+  [data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) > :not(:first-child) {
+    transition: none;
+  }
+}
+
+[data-reduced-motion] [data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar]))::before,
+[data-reduced-motion] [data-rail] :where([data-slot="sidebar-menu"] > [data-fluid-mark])::before,
+[data-reduced-motion] [data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) > :not(:first-child) {
+  transition: none;
+}
+
+/*
   Get started's brand sample: the Maré teal of the starter brand.css,
   carried to Primary and the focus outline on the sample only. The site's
   own accent never changes. Put .light or .dark on the sample with it.

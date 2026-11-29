@@ -462,6 +462,7 @@ import { PageHeader, PageHeaderContent, PageHeaderRow, PageHeaderTitle } from "@
 </div>`,
     use: [
       "Once per app, around every signed in page. The brand's name and logo are props; their colour comes from the brand layer.",
+      "Cmd B folds the sidebar to its icons. The brand, the nav and the account are the Sidebar's own rows, so their icons stay on one line as it folds and their names show in tooltips.",
       "The right panel for details of one thing beside its list. Esc closes it and focus goes back to the row.",
       "The takeover for one focused task, like a form that needs the whole screen. Keep it short, with one main action.",
     ],
@@ -2975,7 +2976,7 @@ const groups = [
 </SidebarProvider>`,
     use: [
       "Once per app, for the top level sections people move between all day.",
-      "It collapses to give the page more room.",
+      "It collapses to give the page more room. With collapsible=\"icon\" it folds to a 48 rail: every icon sits in one 32 column, open and folded, labels start at 48 and fade as the edge passes, and a row's fill becomes a square round its icon. Lead each row with its icon, and a large row with a 32 Brand Mark or Avatar.",
       "For a few sections on one page, use Tabs. For a temporary panel, use Sheet.",
     ],
   },

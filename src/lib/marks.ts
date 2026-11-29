@@ -32,6 +32,10 @@ const batch13 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch14 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
 
+// Batch 15, 29 Nov 2026.
+const batch15 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
+
 const marks: Mark[] = [
   ...batch11("updated", [
     // Sections: the Library grid (4 per row) and the Blocks tiles.
@@ -60,7 +64,6 @@ const marks: Mark[] = [
     "library/questionnaire",
     "library/radio-group",
     "library/sheet",
-    "library/sidebar",
     "library/slider",
     "library/stat-card",
     "library/stepper",
@@ -71,7 +74,6 @@ const marks: Mark[] = [
     "library/toggle",
     "library/trace",
     // Every block: the sidebar shade, the token changes.
-    "blocks/settings",
     // Foundations and Motion pages that changed.
     "foundations/colour",
     "motion/day-and-night",
@@ -79,7 +81,6 @@ const marks: Mark[] = [
   // Rui's Batch 12 review notes (113 to 133) and the Card lab. These replace
   // Batch 11's entries for the same pages.
   ...batch13("updated", [
-    "library/app-shell",
     "library/card",
     "library/hold-to-confirm",
     "library/page-header",
@@ -87,9 +88,6 @@ const marks: Mark[] = [
     "library/slide-to-confirm",
     "library/toolbar",
     "blocks/sign-in",
-    "blocks/table-with-filters",
-    "blocks/dashboard-header",
-    "blocks/empty-states",
   ]),
   // Rui's motion picks (Batch 14). These replace Batch 11's and 13's
   // entries for the same pages.
@@ -125,6 +123,17 @@ const marks: Mark[] = [
     "library/code-block",
     // Part 6: the overlay lab is now the rule page.
     "motion/overlay-entrances",
+  ]),
+  // Batch 15: the native fold, brand and account on the icon line, the phone
+  // lab, Card's looks and slots. These replace earlier entries for the same
+  // pages.
+  ...batch15("updated", [
+    "library/sidebar",
+    "library/app-shell",
+    "blocks/settings",
+    "blocks/table-with-filters",
+    "blocks/dashboard-header",
+    "blocks/empty-states",
   ]),
 ]
 
