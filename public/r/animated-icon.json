@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "animated-icon",
   "title": "Animated Icon",
-  "description": "An icon whose own parts move once, when its control is hovered or focused. A lab: not used on the site yet.",
+  "description": "An icon whose own parts move once, when its control is hovered or focused. The header tabs and every copy swap use it.",
   "dependencies": [
     "cn@^0.5.2"
   ],

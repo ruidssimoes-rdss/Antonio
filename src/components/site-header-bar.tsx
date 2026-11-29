@@ -4,21 +4,23 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "cn"
 
-import { LayersIcon, LayoutBentoIcon, LibraryIcon, MotionRingIcon } from "@/components/icons"
 import { PieceSearch, type SearchPiece } from "@/components/piece-search"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { AnimatedIcon } from "@/components/ui/animated-icon"
 import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
 import { useMergedRefs } from "@/components/ui/use-genie"
 
-// The dock's segments.
+// The dock's segments. Each icon is an Animated Icon (LibraryIcon,
+// LayersIcon, MotionRingIcon and LayoutBentoIcon, path for path) that plays
+// its one gesture when its tab is hovered or takes keyboard focus.
 const sections = [
-  { href: "/library", name: "Library", hint: "Every piece, A to Z", Icon: LibraryIcon },
-  { href: "/foundations", name: "Foundations", hint: "Colour, type, size and shape", Icon: LayersIcon },
-  { href: "/motion", name: "Motion", hint: "Curves, springs and timings", Icon: MotionRingIcon },
-  { href: "/blocks", name: "Blocks", hint: "Ready-made screens", Icon: LayoutBentoIcon },
-]
+  { href: "/library", name: "Library", hint: "Every piece, A to Z", icon: "library" },
+  { href: "/foundations", name: "Foundations", hint: "Colour, type, size and shape", icon: "layers" },
+  { href: "/motion", name: "Motion", hint: "Curves, springs and timings", icon: "motion" },
+  { href: "/blocks", name: "Blocks", hint: "Ready-made screens", icon: "layout-bento" },
+] as const
 
 // The header spans the window with 24px sides. On an overview page the
 // wordmark and the right group are pushed in to the site's content box (at
@@ -86,7 +88,7 @@ function SiteHeaderBar({ pieces, blocks }: { pieces: SearchPiece[]; blocks: Sear
         >
           <span aria-hidden="true" data-fluid-mark="hover" className={cn(fluidMark, "bg-muted")} />
           <span aria-hidden="true" data-fluid-mark="selected" className={cn(fluidMark, "bg-selected")} />
-          {sections.map(({ href, name, hint, Icon }) => (
+          {sections.map(({ href, name, hint, icon }) => (
             <Tooltip key={href}>
               <TooltipTrigger
                 render={
@@ -96,7 +98,7 @@ function SiteHeaderBar({ pieces, blocks }: { pieces: SearchPiece[]; blocks: Sear
                     aria-current={active === href ? "page" : undefined}
                     className="group relative inline-flex h-[22px] min-w-6 items-center justify-center gap-1.5 rounded-[min(var(--radius-md),12px)] px-2.5 text-foreground"
                   >
-                    <Icon className="size-3.5" />
+                    <AnimatedIcon name={icon} className="size-3.5" />
                     <span
                       aria-hidden="true"
                       className="hidden text-sm [@media(hover:none)]:min-[390px]:group-aria-[current=page]:inline [@media(hover:none)]:xl:inline"
