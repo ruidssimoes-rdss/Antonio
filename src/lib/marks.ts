@@ -24,6 +24,10 @@ const span = 30 * 24 * 60 * 60 * 1000
 const batch11 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
 
+// Batch 13, 29 Nov 2026.
+const batch13 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
+
 const marks: Mark[] = [
   ...batch11("new", ["motion/overlay-entrances", "motion/animated-icons", "library/animated-icon"]),
   ...batch11("updated", [
@@ -34,7 +38,6 @@ const marks: Mark[] = [
     "library/action-bar",
     "library/alert",
     "library/alert-dialog",
-    "library/app-shell",
     "library/attachment",
     "library/badge",
     "library/bubble",
@@ -50,8 +53,6 @@ const marks: Mark[] = [
     "library/drawer",
     "library/error-state",
     "library/field",
-    "library/filter-bar",
-    "library/hold-to-confirm",
     "library/image-compare",
     "library/input-group",
     "library/menu",
@@ -61,7 +62,6 @@ const marks: Mark[] = [
     "library/radio-group",
     "library/sheet",
     "library/sidebar",
-    "library/slide-to-confirm",
     "library/slider",
     "library/stat-card",
     "library/stepper",
@@ -72,16 +72,28 @@ const marks: Mark[] = [
     "library/toggle",
     "library/trace",
     // Every block: the sidebar shade, the token changes.
-    "blocks/sign-in",
     "blocks/settings",
-    "blocks/table-with-filters",
-    "blocks/dashboard-header",
-    "blocks/empty-states",
     // Foundations and Motion pages that changed.
     "foundations/colour",
     "motion/curves-and-timings",
-    "motion/reduced-motion",
     "motion/day-and-night",
+  ]),
+  // Rui's Batch 12 review notes (113 to 133) and the Card lab. These replace
+  // Batch 11's entries for the same pages.
+  ...batch13("updated", [
+    "library/app-shell",
+    "library/card",
+    "library/filter-bar",
+    "library/hold-to-confirm",
+    "library/page-header",
+    "library/search-input",
+    "library/slide-to-confirm",
+    "library/toolbar",
+    "blocks/sign-in",
+    "blocks/table-with-filters",
+    "blocks/dashboard-header",
+    "blocks/empty-states",
+    "motion/reduced-motion",
   ]),
 ]
 
