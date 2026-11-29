@@ -183,8 +183,8 @@ function matches(booking: Booking, filters: Filter[], search: string) {
   })
 }
 
-// phoneLayout is for the App Shell phone lab only; unset, the phone gets
-// today's shell.
+// phoneLayout is for App Shell's Phone section only (the layout, with the
+// page's action in the bar); unset, the phone gets the shell's default.
 function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: AppShellPhoneLayout["layout"] } = {}) {
   const [filters, setFilters] = React.useState<Filter[]>([{ field: "Status", value: "Confirmed" }])
   const [search, setSearch] = React.useState("")

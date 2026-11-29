@@ -7,7 +7,6 @@ import {
   ChevronLeftIcon,
   ChevronsUpDownIcon,
   MenuIcon,
-  MoreHorizontalIcon,
   XIcon,
   type IconComponent,
 } from "@/components/icons"
@@ -16,18 +15,18 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { BrandMark } from "@/components/ui/brand-mark"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { NavItem, NavItemTrailing, NavList } from "@/components/ui/nav-item"
-import { Popup, PopupContent, PopupItem, PopupTrigger } from "@/components/ui/popup"
+import { NavItem, NavItemTrailing } from "@/components/ui/nav-item"
+import { Popup, PopupContent, PopupGroup, PopupGroupLabel, PopupItem, PopupTrigger } from "@/components/ui/popup"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { Separator } from "@/components/ui/separator"
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
+  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -36,6 +35,7 @@ import {
   SidebarRail,
   SidebarTrigger,
   useSidebar,
+  useSidebarRailAnchor,
 } from "@/components/ui/sidebar"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
@@ -48,20 +48,20 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // optional panel (details, a booking) that opens and closes, resizable on
 // Resizable, its width kept per shell id. Over everything, an optional
 // takeover: a focused task that fills the shell.
-// Below 1024 the sidebar is a Sheet; below 768 the right panel is one too.
+// Below 1024 the sidebar is a Sheet.
 // When pushing the page aside would leave it narrower than 768 (a list's
 // columns, a filter row), the right panel sits over the right of the page
 // instead, with no dimming; with room, it pushes the page as before.
-// On a phone (below 768), phoneLayout picks one of three layouts; without it
-// the phone gets the shell as above. A, drawer: a top bar with the menu
-// button, the page's name and one action; the menu opens the whole sidebar
-// as a sheet. B, tabs: the first four sections as tabs at the foot, a fifth,
-// More, opening a sheet with the rest and the account; the top bar has the
-// page's name and one action. C, switcher: the page's name is a button
-// opening the sections in a Popup, then the action and the account. In all
-// three the right panel and the takeover fill the screen with a Back
-// control, the bars keep clear of the safe areas, and every control in the
-// shell's own bars, tabs and sheets is at least 44 square.
+// On a phone (below 768) the shell takes a phone layout: C, the switcher, by
+// default, or A, the drawer, through phoneLayout. C, switcher: the page's
+// name is a button (a chevron after it) opening the sections in a Popup,
+// with the sidebar's group titles as the list's group labels, then the
+// page's one action and the account (a 44 avatar button). A, drawer: a top
+// bar with the menu button, the page's name and one action; the menu opens
+// the whole sidebar as a sheet. In both the right panel and the takeover
+// fill the screen with a Back control, the bars keep clear of the safe
+// areas, and every control in the shell's own bars and sheets is at least
+// 44 square.
 // Keyboard: a skip link to the main panel comes first; Cmd+B (Ctrl+B) folds
 // the sidebar; Esc closes the takeover, else the right panel, and focus goes
 // back to what opened it. The shell fills its parent: give it a height (the
@@ -76,6 +76,9 @@ type AppShellNavItem = {
   active?: boolean
   count?: string
   onSelect?: () => void
+  // A group title: items with the same group sit under it, in the sidebar
+  // and in the phone's switcher, in the order they come.
+  group?: string
 }
 
 type AppShellAccount = { name: string; detail?: string; initials: string; menu: React.ReactNode }
@@ -83,7 +86,8 @@ type AppShellAccount = { name: string; detail?: string; initials: string; menu: 
 type AppShellAction = { label: string; icon: IconComponent; onClick: () => void }
 
 type AppShellPhoneLayout = {
-  layout: "drawer" | "tabs" | "switcher"
+  // The switcher unless set.
+  layout?: "drawer" | "switcher"
   // The page's one action, in the phone's top bar. The Page Header's own
   // actions then stay off the phone page, so it is not there twice.
   action?: AppShellAction
@@ -135,46 +139,72 @@ function AppShellBrandRow({ brand }: { brand: AppShellBrand }) {
 }
 
 // Nav items are Nav items; folded to icons each keeps its icon in the column
-// and shows its name in a tooltip on the right.
+// and shows its name in a tooltip on the right of the icon's square.
+function AppShellNavRow({ item, folded, tall }: { item: AppShellNavItem; folded: boolean; tall?: boolean }) {
+  const { setOpenMobile } = useSidebar()
+  const anchor = useSidebarRailAnchor()
+  const { label: name, icon: Icon, href = "#", active, count, onSelect } = item
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <NavItem
+            href={href}
+            active={active}
+            aria-label={folded ? name : undefined}
+            className={tall ? "h-11" : undefined}
+            onClick={(event) => {
+              if (onSelect) {
+                event.preventDefault()
+                onSelect()
+                setOpenMobile(false)
+              }
+            }}
+          />
+        }
+      >
+        <Icon />
+        <span className="truncate">{name}</span>
+        {count && <NavItemTrailing>{count}</NavItemTrailing>}
+      </TooltipTrigger>
+      <TooltipContent side="right" anchor={anchor} hidden={!folded}>
+        {name}
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+// The nav in its groups, in order: a run of items with the same group (or
+// none) is one group.
+function navGroups(items: AppShellNavItem[]) {
+  const groups: { title?: string; items: AppShellNavItem[] }[] = []
+  for (const item of items) {
+    const last = groups.at(-1)
+    if (last && last.title === item.group) last.items.push(item)
+    else groups.push({ title: item.group, items: [item] })
+  }
+  return groups
+}
+
 function AppShellNavList({ items, label, tall }: { items: AppShellNavItem[]; label: string; tall?: boolean }) {
-  const { state, isMobile, setOpenMobile } = useSidebar()
+  const { state, isMobile } = useSidebar()
   const folded = state === "collapsed" && !isMobile
   return (
     <SidebarGroup>
       <SidebarGroupContent>
         <nav aria-label={label}>
-          <SidebarMenu>
-            {items.map(({ label: name, icon: Icon, href = "#", active, count, onSelect }) => (
-              <SidebarMenuItem key={name}>
-                <Tooltip>
-                  <TooltipTrigger
-                    render={
-                      <NavItem
-                        href={href}
-                        active={active}
-                        aria-label={folded ? name : undefined}
-                        className={tall ? "h-11" : undefined}
-                        onClick={(event) => {
-                          if (onSelect) {
-                            event.preventDefault()
-                            onSelect()
-                            setOpenMobile(false)
-                          }
-                        }}
-                      />
-                    }
-                  >
-                    <Icon />
-                    <span className="truncate">{name}</span>
-                    {count && <NavItemTrailing>{count}</NavItemTrailing>}
-                  </TooltipTrigger>
-                  <TooltipContent side="right" hidden={!folded}>
-                    {name}
-                  </TooltipContent>
-                </Tooltip>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
+          {navGroups(items).map((group, index) => (
+            <React.Fragment key={group.title ?? index}>
+              {group.title && <SidebarGroupLabel className={cn(index > 0 && "mt-2")}>{group.title}</SidebarGroupLabel>}
+              <SidebarMenu>
+                {group.items.map((item) => (
+                  <SidebarMenuItem key={item.label}>
+                    <AppShellNavRow item={item} folded={folded} tall={tall} />
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </React.Fragment>
+          ))}
         </nav>
       </SidebarGroupContent>
     </SidebarGroup>
@@ -243,7 +273,7 @@ function PhoneBar({
   nav,
   account,
 }: {
-  layout: AppShellPhoneLayout["layout"]
+  layout: "drawer" | "switcher"
   title?: React.ReactNode
   action?: AppShellAction
   nav: AppShellNavItem[]
@@ -262,21 +292,37 @@ function PhoneBar({
         {layout === "switcher" ? (
           <div className="min-w-0 flex-1">
             <Popup value={current?.label ?? null} onValueChange={(value) => goTo(nav.find((item) => item.label === value))}>
-              <PopupTrigger aria-label={`Section: ${current?.label ?? ""}`} className="mx-0 h-11 max-w-full px-2.5 font-medium">
+              <PopupTrigger look="button" aria-label={`Section: ${current?.label ?? ""}`} className="h-11 max-w-full">
                 {title}
               </PopupTrigger>
               <PopupContent className="min-w-56">
-                {nav.map(({ label, icon: Icon }) => (
-                  <PopupItem key={label} value={label} className="min-h-11">
-                    <Icon />
-                    {label}
-                  </PopupItem>
-                ))}
+                {navGroups(nav).map((group, index) =>
+                  group.title ? (
+                    <PopupGroup key={group.title}>
+                      <PopupGroupLabel>{group.title}</PopupGroupLabel>
+                      {group.items.map(({ label, icon: Icon }) => (
+                        <PopupItem key={label} value={label} className="min-h-11">
+                          <Icon />
+                          {label}
+                        </PopupItem>
+                      ))}
+                    </PopupGroup>
+                  ) : (
+                    <React.Fragment key={index}>
+                      {group.items.map(({ label, icon: Icon }) => (
+                        <PopupItem key={label} value={label} className="min-h-11">
+                          <Icon />
+                          {label}
+                        </PopupItem>
+                      ))}
+                    </React.Fragment>
+                  )
+                )}
               </PopupContent>
             </Popup>
           </div>
         ) : (
-          <span className={cn("min-w-0 flex-1 truncate text-sm font-medium", layout === "drawer" ? "pl-1" : "pl-2.5")}>{title}</span>
+          <span className="min-w-0 flex-1 truncate pl-1 text-sm font-medium">{title}</span>
         )}
         {action && (
           <Button variant="ghost" size="icon" className="size-11" aria-label={action.label} onClick={action.onClick}>
@@ -286,93 +332,6 @@ function PhoneBar({
         {layout === "switcher" && account && <PhoneAccountButton account={account} />}
       </div>
     </div>
-  )
-}
-
-// One tab at the foot: the icon in a pill, marked like the sidebar's
-// current row, and its name under it.
-const phoneTab =
-  "group/tab flex min-h-14 min-w-11 flex-1 flex-col items-center justify-center gap-1 text-xs text-muted-foreground outline-none data-active:font-medium data-active:text-foreground"
-const phoneTabPill =
-  "flex h-7 w-12 items-center justify-center rounded-md transition-colors duration-quick group-data-active/tab:bg-selected motion-reduce:transition-none [&_svg]:size-4"
-
-// B: four sections as tabs and More, which opens the rest and the account.
-function PhoneTabs({ nav, account, label }: { nav: AppShellNavItem[]; account?: AppShellAccount; label: string }) {
-  const [more, setMore] = React.useState(false)
-  const tabs = nav.slice(0, 4)
-  const rest = nav.slice(4)
-  return (
-    <>
-      <nav aria-label={label} data-slot="app-shell-tabs" className="flex shrink-0 border-t border-border bg-background pb-[env(safe-area-inset-bottom)]">
-        {tabs.map((item) => (
-          <a
-            key={item.label}
-            href={item.href ?? "#"}
-            aria-current={item.active ? "page" : undefined}
-            data-active={item.active ? "" : undefined}
-            className={phoneTab}
-            onClick={(event) => {
-              if (item.onSelect) {
-                event.preventDefault()
-                item.onSelect()
-              }
-            }}
-          >
-            <span className={phoneTabPill}>
-              <item.icon />
-            </span>
-            {item.label}
-          </a>
-        ))}
-        <button
-          type="button"
-          aria-haspopup="dialog"
-          data-active={rest.some((item) => item.active) ? "" : undefined}
-          className={phoneTab}
-          onClick={() => setMore(true)}
-        >
-          <span className={phoneTabPill}>
-            <MoreHorizontalIcon />
-          </span>
-          More
-        </button>
-      </nav>
-      <Sheet open={more} onOpenChange={setMore}>
-        <SheetContent side="bottom" showCloseButton={false} className="gap-0 rounded-t-xl pb-[env(safe-area-inset-bottom)]">
-          <SheetHeader className="sr-only">
-            <SheetTitle>More</SheetTitle>
-            <SheetDescription>The rest of the sections and the account.</SheetDescription>
-          </SheetHeader>
-          <div className="flex flex-col gap-2 p-2">
-            {rest.length > 0 && (
-              <NavList aria-label={`${label}, more`}>
-                {rest.map((item) => (
-                  <NavItem
-                    key={item.label}
-                    href={item.href ?? "#"}
-                    active={item.active}
-                    className="h-11"
-                    onClick={(event) => {
-                      if (item.onSelect) {
-                        event.preventDefault()
-                        item.onSelect()
-                      }
-                      setMore(false)
-                    }}
-                  >
-                    <item.icon />
-                    <span className="truncate">{item.label}</span>
-                    {item.count && <NavItemTrailing>{item.count}</NavItemTrailing>}
-                  </NavItem>
-                ))}
-              </NavList>
-            )}
-            {rest.length > 0 && account && <Separator />}
-            {account && <AppShellAccountMenu account={account} />}
-          </div>
-        </SheetContent>
-      </Sheet>
-    </>
   )
 }
 
@@ -456,8 +415,7 @@ function AppShell({
   panel?: AppShellPanel
   takeover?: AppShellTakeover
   defaultSidebarOpen?: boolean
-  // A phone layout (below 768): drawer, tabs or switcher. Without it the
-  // phone gets today's shell.
+  // The phone layout (below 768): the switcher unless set, or the drawer.
   phoneLayout?: AppShellPhoneLayout
   className?: string
   children: React.ReactNode
@@ -470,7 +428,7 @@ function AppShell({
   const panelOpener = React.useRef<HTMLElement | null>(null)
   const takeoverOpener = React.useRef<HTMLElement | null>(null)
   const narrow = useIsMobile()
-  const phone = narrow && phoneLayout ? phoneLayout.layout : null
+  const phone = narrow ? (phoneLayout?.layout ?? "switcher") : null
   const phoneBack = React.useRef<HTMLButtonElement>(null)
   const panelOpen = Boolean(panel?.open)
   const takeoverOpen = Boolean(takeover?.open)
@@ -665,7 +623,6 @@ function AppShell({
               </aside>
             )}
           </div>
-          {phone === "tabs" && <PhoneTabs nav={nav} account={account} label={navLabel} />}
         </div>
       </SidebarProvider>
 
@@ -687,20 +644,6 @@ function AppShell({
             <div className="p-5 pb-[calc(--spacing(5)+env(safe-area-inset-bottom))]">{panel.children}</div>
           </ScrollProgress>
         </div>
-      )}
-
-      {panel && narrow && !phone && (
-        <Sheet open={panelOpen} onOpenChange={panel.onOpenChange}>
-          <SheetContent side="right" className="gap-0">
-            <SheetHeader className="border-b border-border">
-              <SheetTitle>{panel.title}</SheetTitle>
-              {panel.description && <SheetDescription>{panel.description}</SheetDescription>}
-            </SheetHeader>
-            <ScrollProgress className="min-h-0 flex-1">
-              <div className="p-4">{panel.children}</div>
-            </ScrollProgress>
-          </SheetContent>
-        </Sheet>
       )}
 
       {takeover && (takeoverOpen || takeoverLeaving) && (
