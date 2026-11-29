@@ -301,6 +301,47 @@ for (const file of uiFiles) {
   })
 }
 
+// Blocks: every entry in src/app/blocks/blocks.tsx is a registry:block, its
+// one file in src/components/blocks, with the pieces it imports as
+// registryDependencies.
+function blockEntries() {
+  const path = "src/app/blocks/blocks.tsx"
+  const source = ts.createSourceFile(path, read(path), ts.ScriptTarget.Latest, true)
+  const entries = []
+  const visit = (node) => {
+    if (ts.isVariableDeclaration(node) && node.name.getText() === "blocks" && node.initializer && ts.isArrayLiteralExpression(node.initializer)) {
+      for (const element of node.initializer.elements) {
+        const entry = {}
+        for (const prop of element.properties) {
+          if (ts.isPropertyAssignment(prop) && ts.isStringLiteralLike(prop.initializer)) entry[prop.name.getText()] = prop.initializer.text
+        }
+        entries.push(entry)
+      }
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
+  return entries
+}
+
+const blockFiles = new Set(readdirSync(join(root, "src/components/blocks")).filter((file) => file.endsWith(".tsx")))
+for (const block of blockEntries()) {
+  if (!blockFiles.has(`${block.slug}.tsx`) || block.file !== `src/components/blocks/${block.slug}.tsx`) {
+    problems.push(`block ${block.slug} must live in src/components/blocks/${block.slug}.tsx`)
+    continue
+  }
+  blockFiles.delete(`${block.slug}.tsx`)
+  items.push({
+    name: block.slug,
+    type: "registry:block",
+    title: block.name,
+    description: block.description,
+    ...needsOf(block.file, block.slug),
+    files: [{ path: block.file, type: "registry:component", target: `@components/blocks/${block.slug}.tsx` }],
+  })
+}
+for (const file of blockFiles) problems.push(`src/components/blocks/${file} has no entry in src/app/blocks/blocks.tsx`)
+
 const pieceItems = [...new Set(pieces.map((piece) => piece.item))].sort()
 items.push({
   name: "antonio-all",

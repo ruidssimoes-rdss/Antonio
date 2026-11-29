@@ -34,10 +34,10 @@ function subscribeScroll(onChange: () => void) {
 const readScrolled = () => window.scrollY > 0
 const serverScrolled = () => false
 
-// A piece page is /library/<slug>, /foundations/<slug> or /motion/<slug>,
-// not an overview and not a preview.
+// A piece page is /library/<slug>, /foundations/<slug>, /motion/<slug> or
+// /blocks/<slug>, not an overview and not a preview.
 function isPiecePage(pathname: string) {
-  return /^\/(library|foundations|motion)\/[^/]+$/.test(pathname)
+  return /^\/(library|foundations|motion|blocks)\/[^/]+$/.test(pathname)
 }
 
 // 56px tall, on the site container: the wordmark, a dock of icon segments
@@ -51,7 +51,7 @@ function isPiecePage(pathname: string) {
 // segment shows its name beside its icon, and from 1280 every segment does;
 // below 390 none does, so the four fit beside the search on a phone. The
 // tooltip is not needed there.
-function SiteHeaderBar({ pieces }: { pieces: SearchPiece[] }) {
+function SiteHeaderBar({ pieces, blocks }: { pieces: SearchPiece[]; blocks: SearchPiece[] }) {
   const pathname = usePathname()
   const scrolled = useSyncExternalStore(subscribeScroll, readScrolled, serverScrolled)
   const selected = useFluidHover<HTMLElement>({
@@ -63,8 +63,8 @@ function SiteHeaderBar({ pieces }: { pieces: SearchPiece[] }) {
   const hover = useFluidHover<HTMLElement>({ rows: "a", axis: "x" })
   const dock = useMergedRefs(selected, hover)
 
-  // The landing and the bare piece previews have no top bar.
-  if (pathname === "/" || /^\/library\/[^/]+\/preview$/.test(pathname)) return null
+  // The landing and the bare piece and block previews have no top bar.
+  if (pathname === "/" || /^\/(library|blocks)\/[^/]+\/preview$/.test(pathname)) return null
 
   const active = sections.find(({ href }) => pathname.startsWith(href))?.href
   const current = pieces.find(({ slug }) => pathname === `/library/${slug}`)?.slug
@@ -122,7 +122,7 @@ function SiteHeaderBar({ pieces }: { pieces: SearchPiece[] }) {
             Get started
           </Button>
           <ThemeToggle />
-          <PieceSearch pieces={pieces} current={current} />
+          <PieceSearch pieces={pieces} blocks={blocks} current={current} />
         </div>
       </div>
     </header>

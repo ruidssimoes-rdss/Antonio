@@ -1,12 +1,14 @@
 // The .md pages and /llms.txt: every Library, Foundations and Motion page
 // as plain text for agents, built from the pages' own entries.
+import { blocks } from "@/app/blocks/blocks"
+import { blockCode, blockPieces } from "@/app/blocks/prompt"
 import { foundations } from "@/app/foundations/foundations"
 import { install, pieceItem, siteUrl } from "@/app/get-started/install"
 import { splitImports } from "@/app/library/prompt"
 import { pieces } from "@/app/library/pieces"
 import { behaviours, usedByLinks } from "@/app/motion/motion"
 
-const sections = ["library", "foundations", "motion"] as const
+const sections = ["library", "foundations", "motion", "blocks"] as const
 type Section = (typeof sections)[number]
 
 const fence = (language: string, code: string) => `\`\`\`${language}\n${code}\n\`\`\``
@@ -57,9 +59,31 @@ function motionMarkdown(slug: string) {
   ]
 }
 
+function blockMarkdown(slug: string) {
+  const block = blocks.find((entry) => entry.slug === slug)
+  if (!block) return undefined
+  const code = blockCode(block)
+  return [
+    `# ${block.name}`,
+    block.description,
+    `A block: one file made only of António pieces and tokens. Registry item: @antonio/${block.slug}.`,
+    `## Install\n\n${fence("sh", `npx shadcn@latest add @antonio/${block.slug}`)}`,
+    `## Pieces\n\n${blockPieces(code).map((item) => `- @antonio/${item}`).join("\n")}`,
+    `## Use\n\n${block.use.map((line) => `- ${line}`).join("\n")}`,
+    `## Code\n\n${fence("tsx", code.trim())}`,
+    `Page: ${siteUrl}/blocks/${block.slug}`,
+  ]
+}
+
 function markdown(section: Section, slug: string) {
   const parts =
-    section === "library" ? pieceMarkdown(slug) : section === "foundations" ? foundationMarkdown(slug) : motionMarkdown(slug)
+    section === "library"
+      ? pieceMarkdown(slug)
+      : section === "foundations"
+        ? foundationMarkdown(slug)
+        : section === "motion"
+          ? motionMarkdown(slug)
+          : blockMarkdown(slug)
   return parts && `${parts.filter(Boolean).join("\n\n")}\n`
 }
 
@@ -68,6 +92,7 @@ const pages = [
   ...pieces.map(({ slug, name, description }) => ({ section: "library" as const, slug, name, description })),
   ...foundations.map(({ slug, name, why }) => ({ section: "foundations" as const, slug, name, description: why })),
   ...behaviours.map(({ slug, name, why }) => ({ section: "motion" as const, slug, name, description: why })),
+  ...blocks.map(({ slug, name, description }) => ({ section: "blocks" as const, slug, name, description })),
 ]
 
 const mdUrl = ({ section, slug }: { section: Section; slug: string }) => `${siteUrl}/${section}/${slug}.md`

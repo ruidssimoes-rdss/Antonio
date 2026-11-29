@@ -1,28 +1,31 @@
 import type { Metadata } from "next"
 
-import { LayoutBentoIcon } from "@/components/icons"
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia } from "@/components/ui/empty"
+import { PageScrollProgress } from "@/components/ui/scroll-progress"
 import { PageTransition } from "@/app/page-transition"
+
+import { blocks } from "./blocks"
+import { BlocksGrid } from "./overview"
 
 export const metadata: Metadata = {
   title: "Blocks",
   description: "Ready-made screens built only from António pieces.",
 }
 
-// A holding page in the overview layout, until the first blocks land.
+// The overview layout: title, the rule in one line, then a tile per block
+// with its miniature. No filter yet.
 export default function Blocks() {
+  const items = blocks.map(({ slug, name, added, updated }) => ({ slug, name, added, updated }))
   return (
     <PageTransition>
       <main data-page-content className="mx-auto w-full max-w-[calc(1280px+3rem)] px-6 pt-10 pb-24">
         <h1 className="text-sm font-medium">Blocks</h1>
-        <Empty className="mt-10 border py-16">
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <LayoutBentoIcon />
-            </EmptyMedia>
-            <EmptyDescription>Ready-made screens built only from António pieces. The first ones land soon.</EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Ready-made screens made only from António pieces and tokens: no new colours, sizes, radii, shadows or motion.
+        </p>
+        <div className="mt-10">
+          <BlocksGrid items={items} />
+        </div>
+        <PageScrollProgress />
       </main>
     </PageTransition>
   )
