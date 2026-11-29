@@ -3016,6 +3016,25 @@
       ]
     },
     {
+      "name": "feature-grid",
+      "type": "registry:block",
+      "title": "Feature grid",
+      "description": "A Section header and six plain Cards, three across, each with an icon or a picture on top.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/aspect-ratio",
+        "@antonio/card",
+        "@antonio/page-header"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/feature-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/feature-grid.tsx"
+        }
+      ]
+    },
+    {
       "name": "antonio-all",
       "type": "registry:item",
       "title": "Every piece",
