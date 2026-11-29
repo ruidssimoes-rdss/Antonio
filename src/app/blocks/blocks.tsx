@@ -6,6 +6,7 @@ import {
   KpiCardIcon,
   LayoutFooterIcon,
   LayoutHeaderIcon,
+  MessageQuestionIcon,
   PasswordFieldIcon,
   SettingsIcon,
   TableIcon,
@@ -13,6 +14,7 @@ import {
 } from "@/components/icons"
 import { DashboardHeaderBlock } from "@/components/blocks/dashboard-header"
 import { EmptyStatesBlock } from "@/components/blocks/empty-states"
+import { FaqBlock } from "@/components/blocks/faq"
 import { FooterBlock } from "@/components/blocks/footer"
 import { SectionHeaderBlock } from "@/components/blocks/section-header"
 import { SettingsBlock } from "@/components/blocks/settings"
@@ -161,6 +163,23 @@ const blocks: Block[] = [
     use: [
       "Above every part of a site's page: features, steps, prices, questions.",
       "One line under the title, not a paragraph. Centre it only where what follows is centred too.",
+    ],
+  },
+  {
+    slug: "faq",
+    group: "Site",
+    name: "FAQ",
+    icon: MessageQuestionIcon,
+    description: "A Section header and six questions in an Accordion, in one column or beside the header on wide screens.",
+    file: "src/components/blocks/faq.tsx",
+    Block: FaqBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "one-column", label: "One column" },
+      { value: "two-columns", label: "Two columns" },
+    ],
+    use: [
+      "The questions people ask before they book or buy, near the end of a page.",
+      "Short questions, worded as people ask them; each answer a few lines that settle the matter.",
     ],
   },
 ]
