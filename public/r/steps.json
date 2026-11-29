@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "steps",
+  "title": "Steps",
+  "description": "A Section header and how something works in four numbered steps, across on wide screens, down on a phone.",
+  "registryDependencies": [
+    "@antonio/page-header",
+    "@antonio/stepper"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/steps.tsx",
+      "content": "import {\n  PageHeader,\n  PageHeaderContent,\n  PageHeaderDescription,\n  PageHeaderTitle,\n} from \"@/components/ui/page-header\"\nimport { Stepper, StepperItem } from \"@/components/ui/stepper\"\n\n// Steps: a Section header and how booking a lesson works, in four numbered\n// steps. Stepper in the plain look (every step the same, no status) and the\n// responsive orientation: across from 672px, down on a phone.\n\nconst steps = [\n  { title: \"Pick a beach\", description: \"Seven schools, from Ericeira in the north to Sagres in the south.\" },\n  { title: \"Choose a lesson\", description: \"Beginner, Improver or Private, in the morning or the afternoon.\" },\n  { title: \"Hold the place\", description: \"Pay by card. A weather hold moves the lesson or refunds the full price.\" },\n  { title: \"Meet on the sand\", description: \"Fifteen minutes early, with the board and wetsuit already waiting.\" },\n]\n\nfunction StepsBlock() {\n  return (\n    <section className=\"mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 py-16 md:py-24\">\n      <PageHeader>\n        <PageHeaderContent className=\"max-w-xl\">\n          <PageHeaderTitle level={2}>From the sofa to the sea</PageHeaderTitle>\n          <PageHeaderDescription>Booking a lesson takes about a minute.</PageHeaderDescription>\n        </PageHeaderContent>\n      </PageHeader>\n      <Stepper look=\"plain\" orientation=\"responsive\" aria-label=\"How booking works\">\n        {steps.map((step) => (\n          <StepperItem key={step.title} title={step.title} description={step.description} />\n        ))}\n      </Stepper>\n    </section>\n  )\n}\n\nexport { StepsBlock }\n",
+      "type": "registry:component",
+      "target": "@components/blocks/steps.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

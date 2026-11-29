@@ -10,6 +10,7 @@ import {
   MessageQuestionIcon,
   PasswordFieldIcon,
   SettingsIcon,
+  SolutionStepsIcon,
   TableIcon,
   type IconComponent,
 } from "@/components/icons"
@@ -22,6 +23,7 @@ import { SectionHeaderBlock } from "@/components/blocks/section-header"
 import { SettingsBlock } from "@/components/blocks/settings"
 import { SignInBlock } from "@/components/blocks/sign-in"
 import { SiteNavBlock } from "@/components/blocks/site-nav"
+import { StepsBlock } from "@/components/blocks/steps"
 import { TableWithFiltersBlock } from "@/components/blocks/table-with-filters"
 
 // A block's props when it has states the stage switches between.
@@ -199,6 +201,19 @@ const blocks: Block[] = [
     use: [
       "What a product does, in six short claims, each a title and one line.",
       "Icons when the claims are abstract; pictures when there is a real photo for each.",
+    ],
+  },
+  {
+    slug: "steps",
+    group: "Site",
+    name: "Steps",
+    icon: SolutionStepsIcon,
+    description: "A Section header and how something works in four numbered steps, across on wide screens, down on a phone.",
+    file: "src/components/blocks/steps.tsx",
+    Block: StepsBlock as ComponentType<BlockProps>,
+    use: [
+      "How to start, in three or four steps: booking, setting up, joining.",
+      "Each step a short verb first title and one line; no step depends on reading the others.",
     ],
   },
 ]

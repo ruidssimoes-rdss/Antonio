@@ -3035,6 +3035,23 @@
       ]
     },
     {
+      "name": "steps",
+      "type": "registry:block",
+      "title": "Steps",
+      "description": "A Section header and how something works in four numbered steps, across on wide screens, down on a phone.",
+      "registryDependencies": [
+        "@antonio/page-header",
+        "@antonio/stepper"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/steps.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/steps.tsx"
+        }
+      ]
+    },
+    {
       "name": "antonio-all",
       "type": "registry:item",
       "title": "Every piece",
