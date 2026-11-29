@@ -1,7 +1,7 @@
 // Where the site, and so the registry, is served, and the commands an app
 // runs to add António. Get started, /llms.txt, the .md pages and Copy
 // prompt all read them from here. scripts/registry.mjs reads siteUrl too.
-const siteUrl = "http://localhost:3270"
+const siteUrl = "https://antonio-ui.vercel.app"
 
 const add = (items: string[]) => `npx shadcn@latest add ${items.map((item) => `@antonio/${item}`).join(" ")}`
 
