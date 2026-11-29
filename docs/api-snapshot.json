@@ -2491,6 +2491,7 @@
   },
   "page-header.tsx": {
     "PageHeader": [
+      "align",
       "size"
     ],
     "PageHeaderAction": null,
@@ -2502,7 +2503,9 @@
     "PageHeaderContent": [],
     "PageHeaderDescription": [],
     "PageHeaderRow": [],
-    "PageHeaderTitle": []
+    "PageHeaderTitle": [
+      "level"
+    ]
   },
   "pagination.tsx": {
     "Pagination": [],
@@ -3290,6 +3293,7 @@
   },
   "stepper.tsx": {
     "Stepper": [
+      "look",
       "orientation"
     ],
     "StepperItem": [
@@ -3384,7 +3388,9 @@
     ]
   },
   "text.tsx": {
-    "Text": []
+    "Text": [
+      "variant"
+    ]
   },
   "textarea.tsx": {
     "Textarea": [

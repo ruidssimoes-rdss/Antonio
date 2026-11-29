@@ -40,11 +40,14 @@ const batch15 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch16 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
 
+// Batch 17, 29 Nov 2026.
+const batch17 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
+
 const marks: Mark[] = [
   ...batch11("updated", [
     // Sections: the Library grid (4 per row) and the Blocks tiles.
     "library",
-    "blocks",
     // Pieces changed in Part 1 and 2.
     "library/action-bar",
     "library/alert",
@@ -69,11 +72,9 @@ const marks: Mark[] = [
     "library/sheet",
     "library/slider",
     "library/stat-card",
-    "library/stepper",
     "library/switch",
     "library/table",
     "library/tabs",
-    "library/text",
     "library/toggle",
     "library/trace",
     // Every block: the sidebar shade, the token changes.
@@ -85,7 +86,6 @@ const marks: Mark[] = [
   // Batch 11's entries for the same pages.
   ...batch13("updated", [
     "library/hold-to-confirm",
-    "library/page-header",
     "library/search-input",
     "library/slide-to-confirm",
     "library/toolbar",
@@ -137,8 +137,25 @@ const marks: Mark[] = [
     "blocks/empty-states",
     // Part 3: the Popup keeps its list on screen at the window's top edge.
     "library/popup",
-    // Part 4: Card's looks and slots.
-    "library/card",
+  ]),
+  // Batch 17: the site blocks, and the piece props they needed. These replace
+  // earlier entries for the same pages.
+  ...batch17("new", [
+    "blocks/site-nav",
+    "blocks/footer",
+    "blocks/section-header",
+    "blocks/faq",
+    "blocks/feature-grid",
+    "blocks/steps",
+    "blocks/pricing",
+  ]),
+  ...batch17("updated", [
+    // The overview now groups blocks into App and Site.
+    "blocks",
+    "library/page-header",
+    "library/text",
+    "library/link",
+    "library/stepper",
   ]),
   // Batch 16, Safari and Firefox. These replace earlier entries for the same
   // pages.

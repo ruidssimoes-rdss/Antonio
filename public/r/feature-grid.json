@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-grid",
+  "title": "Feature grid",
+  "description": "A Section header and six plain Cards, three across, each with an icon or a picture on top.",
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/aspect-ratio",
+    "@antonio/card",
+    "@antonio/page-header"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/feature-grid.tsx",
+      "content": "\"use client\"\n\nimport {\n  CloudRainIcon,\n  LifeRingIcon,\n  MapPinIcon,\n  SurfboardIcon,\n  UsersIcon,\n  WavesIcon,\n  type IconComponent,\n} from \"@/components/icons\"\nimport { AspectRatio } from \"@/components/ui/aspect-ratio\"\nimport { Card, CardDescription, CardHeader, CardIcon, CardMedia, CardTitle } from \"@/components/ui/card\"\nimport {\n  PageHeader,\n  PageHeaderContent,\n  PageHeaderDescription,\n  PageHeaderTitle,\n} from \"@/components/ui/page-header\"\n\n// Feature grid: a Section header and six Cards in the plain look, three\n// across from 1024px, two from 768px, one on a phone. Two states: icons, each\n// Card with CardIcon beside its title; and pictures, each with CardMedia on\n// its top edge (the muted fill and the icon stand in until a photo goes in).\n\ntype FeatureGridState = \"icons\" | \"pictures\"\n\nconst features: { icon: IconComponent; title: string; description: string }[] = [\n  { icon: WavesIcon, title: \"Every level\", description: \"Beginner, Improver and Private lessons, in groups of five at most.\" },\n  { icon: CloudRainIcon, title: \"Weather holds\", description: \"The forecast is checked the evening before. A lesson the sea cancels moves, or comes back in full.\" },\n  { icon: MapPinIcon, title: \"Seven beaches\", description: \"From Ericeira to Sagres, each with its own school and one clear meeting point.\" },\n  { icon: SurfboardIcon, title: \"Gear at the beach\", description: \"Board, wetsuit and leash wait on the sand, sized at booking.\" },\n  { icon: UsersIcon, title: \"Named instructors\", description: \"Every lesson names its instructor, with level and languages spoken.\" },\n  { icon: LifeRingIcon, title: \"Safe water\", description: \"A certified lifeguard in every group and a first aid kit on the sand.\" },\n]\n\nfunction FeatureGridBlock({ state }: { state?: FeatureGridState }) {\n  const pictures = (state ?? \"icons\") === \"pictures\"\n  return (\n    <section className=\"mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 py-16 md:py-24\">\n      <PageHeader>\n        <PageHeaderContent className=\"max-w-xl\">\n          <PageHeaderTitle level={2}>Why surf with Maré</PageHeaderTitle>\n          <PageHeaderDescription>One way to book every school on the coast, with the details that matter on the day.</PageHeaderDescription>\n        </PageHeaderContent>\n      </PageHeader>\n      <div className=\"grid gap-4 md:grid-cols-2 lg:grid-cols-3\">\n        {features.map(({ icon: Icon, title, description }) =>\n          pictures ? (\n            <Card key={title} look=\"plain\">\n              <CardMedia>\n                <AspectRatio ratio={16 / 9}>\n                  <div className=\"absolute inset-0 flex items-center justify-center\">\n                    <Icon className=\"size-6\" />\n                  </div>\n                </AspectRatio>\n              </CardMedia>\n              <CardHeader>\n                <CardTitle>{title}</CardTitle>\n                <CardDescription>{description}</CardDescription>\n              </CardHeader>\n            </Card>\n          ) : (\n            <Card key={title} look=\"plain\">\n              <CardHeader>\n                <CardIcon className=\"self-start\">\n                  <Icon />\n                </CardIcon>\n                <CardTitle>{title}</CardTitle>\n                <CardDescription>{description}</CardDescription>\n              </CardHeader>\n            </Card>\n          )\n        )}\n      </div>\n    </section>\n  )\n}\n\nexport { FeatureGridBlock }\nexport type { FeatureGridState }\n",
+      "type": "registry:component",
+      "target": "@components/blocks/feature-grid.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

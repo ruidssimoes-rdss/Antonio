@@ -2,24 +2,45 @@ import type { ComponentType } from "react"
 
 import {
   ErrorStateIcon,
+  HeadingIcon,
   KpiCardIcon,
+  LayoutCardsIcon,
+  LayoutFooterIcon,
+  LayoutHeaderIcon,
+  MessageQuestionIcon,
   PasswordFieldIcon,
+  PricingColumnsIcon,
   SettingsIcon,
+  SolutionStepsIcon,
   TableIcon,
   type IconComponent,
 } from "@/components/icons"
 import { DashboardHeaderBlock } from "@/components/blocks/dashboard-header"
 import { EmptyStatesBlock } from "@/components/blocks/empty-states"
+import { FaqBlock } from "@/components/blocks/faq"
+import { FeatureGridBlock } from "@/components/blocks/feature-grid"
+import { FooterBlock } from "@/components/blocks/footer"
+import { PricingBlock } from "@/components/blocks/pricing"
+import { SectionHeaderBlock } from "@/components/blocks/section-header"
 import { SettingsBlock } from "@/components/blocks/settings"
 import { SignInBlock } from "@/components/blocks/sign-in"
+import { SiteNavBlock } from "@/components/blocks/site-nav"
+import { StepsBlock } from "@/components/blocks/steps"
 import { TableWithFiltersBlock } from "@/components/blocks/table-with-filters"
 
 // A block's props when it has states the stage switches between.
 type BlockProps = { state?: string; onStateChange?: (state: string) => void }
 
+// App blocks are screens inside a product (wave 1); Site blocks are the
+// parts of its marketing pages (wave 2).
+type BlockGroup = "App" | "Site"
+
+const blockGroups: BlockGroup[] = ["App", "Site"]
+
 type Block = {
   slug: string
   name: string
+  group: BlockGroup
   icon: IconComponent
   description: string
   // Its one file, in src/components/blocks.
@@ -34,6 +55,7 @@ type Block = {
 const blocks: Block[] = [
   {
     slug: "sign-in",
+    group: "App",
     name: "Sign in",
     icon: PasswordFieldIcon,
     description: "Sign in, sign up and reset password, with the brand on top and an error on a wrong password.",
@@ -51,6 +73,7 @@ const blocks: Block[] = [
   },
   {
     slug: "settings",
+    group: "App",
     name: "Settings",
     icon: SettingsIcon,
     description: "Settings in the App Shell: a section nav, fields and switches, a save bar on change, hold to delete.",
@@ -63,6 +86,7 @@ const blocks: Block[] = [
   },
   {
     slug: "table-with-filters",
+    group: "App",
     name: "Table with filters",
     icon: TableIcon,
     description: "A list page in the App Shell: count and action, filters, search, a paged table; a row opens the right panel, New booking the takeover.",
@@ -75,6 +99,7 @@ const blocks: Block[] = [
   },
   {
     slug: "dashboard-header",
+    group: "App",
     name: "Dashboard header",
     icon: KpiCardIcon,
     description: "The top of an overview in the App Shell: a range switch, four Stat Cards and a Chart.",
@@ -87,6 +112,7 @@ const blocks: Block[] = [
   },
   {
     slug: "empty-states",
+    group: "App",
     name: "Empty states",
     icon: ErrorStateIcon,
     description: "A list page in the App Shell with nothing to show: first run, no results after a filter, and an error.",
@@ -102,11 +128,118 @@ const blocks: Block[] = [
       "Each keeps the page around it, with one action that moves it on.",
     ],
   },
+  {
+    slug: "site-nav",
+    group: "Site",
+    name: "Site nav",
+    icon: LayoutHeaderIcon,
+    description: "The top of a site: the brand, four links with the current one marked, one action; on a phone the links fold into a Sheet.",
+    file: "src/components/blocks/site-nav.tsx",
+    Block: SiteNavBlock as ComponentType<BlockProps>,
+    use: [
+      "The first thing on every page of a product's site, the same on each.",
+      "Four links at most and one action; anything more belongs in the Footer.",
+    ],
+  },
+  {
+    slug: "footer",
+    group: "Site",
+    name: "Footer",
+    icon: LayoutFooterIcon,
+    description: "The end of a site: the brand and one line, three columns of quiet links, the small print under a rule.",
+    file: "src/components/blocks/footer.tsx",
+    Block: FooterBlock as ComponentType<BlockProps>,
+    use: [
+      "The last thing on every page of a product's site, the same on each.",
+      "Columns of three to five links each, named by what they lead to.",
+    ],
+  },
+  {
+    slug: "section-header",
+    group: "Site",
+    name: "Section header",
+    icon: HeadingIcon,
+    description: "The head of a part of a page: a title, one short line and an optional action, on the start side or centred.",
+    file: "src/components/blocks/section-header.tsx",
+    Block: SectionHeaderBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "start", label: "Start" },
+      { value: "center", label: "Centre" },
+    ],
+    use: [
+      "Above every part of a site's page: features, steps, prices, questions.",
+      "One line under the title, not a paragraph. Centre it only where what follows is centred too.",
+    ],
+  },
+  {
+    slug: "faq",
+    group: "Site",
+    name: "FAQ",
+    icon: MessageQuestionIcon,
+    description: "A Section header and six questions in an Accordion, in one column or beside the header on wide screens.",
+    file: "src/components/blocks/faq.tsx",
+    Block: FaqBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "one-column", label: "One column" },
+      { value: "two-columns", label: "Two columns" },
+    ],
+    use: [
+      "The questions people ask before they book or buy, near the end of a page.",
+      "Short questions, worded as people ask them; each answer a few lines that settle the matter.",
+    ],
+  },
+  {
+    slug: "feature-grid",
+    group: "Site",
+    name: "Feature grid",
+    icon: LayoutCardsIcon,
+    description: "A Section header and six plain Cards, three across, each with an icon or a picture on top.",
+    file: "src/components/blocks/feature-grid.tsx",
+    Block: FeatureGridBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "icons", label: "Icons" },
+      { value: "pictures", label: "Pictures" },
+    ],
+    use: [
+      "What a product does, in six short claims, each a title and one line.",
+      "Icons when the claims are abstract; pictures when there is a real photo for each.",
+    ],
+  },
+  {
+    slug: "steps",
+    group: "Site",
+    name: "Steps",
+    icon: SolutionStepsIcon,
+    description: "A Section header and how something works in four numbered steps, across on wide screens, down on a phone.",
+    file: "src/components/blocks/steps.tsx",
+    Block: StepsBlock as ComponentType<BlockProps>,
+    use: [
+      "How to start, in three or four steps: booking, setting up, joining.",
+      "Each step a short verb first title and one line; no step depends on reading the others.",
+    ],
+  },
+  {
+    slug: "pricing",
+    group: "Site",
+    name: "Pricing",
+    icon: PricingColumnsIcon,
+    description: "A Section header with a monthly or yearly switch, three plans as plain Cards, the popular one marked.",
+    file: "src/components/blocks/pricing.tsx",
+    Block: PricingBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "monthly", label: "Monthly" },
+      { value: "yearly", label: "Yearly" },
+    ],
+    use: [
+      "The prices page, or the part of a page that asks people to choose.",
+      "Three plans, one marked as popular; each with three points and one action.",
+    ],
+  },
 ]
 
 function getBlock(slug: string) {
   return blocks.find((block) => block.slug === slug)
 }
 
-export { blocks, getBlock }
-export type { Block, BlockProps }
+export { blocks, blockGroups, getBlock }
+export type { Block, BlockGroup, BlockProps }
