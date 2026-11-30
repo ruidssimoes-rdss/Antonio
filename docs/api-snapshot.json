@@ -340,7 +340,22 @@
     ],
     "BreadcrumbList": [],
     "BreadcrumbPage": [],
-    "BreadcrumbSeparator": []
+    "BreadcrumbSection": [],
+    "BreadcrumbSeparator": [],
+    "BreadcrumbSwitcher": [
+      "children",
+      "className",
+      "closeDelay",
+      "delay",
+      "disabled",
+      "handle",
+      "label",
+      "nativeButton",
+      "openOnHover",
+      "payload",
+      "render",
+      "style"
+    ]
   },
   "bubble.tsx": {
     "Bubble": [
@@ -1786,7 +1801,8 @@
       "onClick",
       "render",
       "style",
-      "value"
+      "value",
+      "variant"
     ],
     "DropdownMenuSeparator": [
       "className",
@@ -1863,8 +1879,10 @@
   },
   "empty.tsx": {
     "Empty": [
-      "bordered"
+      "bordered",
+      "look"
     ],
+    "EmptyBox": [],
     "EmptyContent": [],
     "EmptyDescription": [],
     "EmptyHeader": [],
@@ -1876,8 +1894,10 @@
   "error-state.tsx": {
     "ErrorState": [
       "bordered",
+      "look",
       "size"
     ],
+    "ErrorStateBox": [],
     "ErrorStateCode": [],
     "ErrorStateContent": [],
     "ErrorStateDescription": [],
