@@ -16,7 +16,8 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Text } from "@/components/ui/text"
 
 // Site nav: the top of a site built on António. The Maré mark and name, four
-// links with the current one marked, and one primary action. Below 768px the
+// links with the current one marked, and one primary action. Three columns,
+// the outer two equal, so the links sit on the page's middle. Below 768px the
 // links fold into a menu button that opens a Sheet from the end side; the
 // primary action stays in the bar.
 
@@ -28,12 +29,14 @@ function SiteNavBlock() {
 
   return (
     <header className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-6">
-      <a href="#" className="flex shrink-0 items-center gap-2.5">
-        <BrandMark>
-          <WavesIcon />
-        </BrandMark>
-        <Text variant="strong">Maré</Text>
-      </a>
+      <div className="flex flex-1">
+        <a href="#" className="flex shrink-0 items-center gap-2.5">
+          <BrandMark>
+            <WavesIcon />
+          </BrandMark>
+          <Text variant="strong">Maré</Text>
+        </a>
+      </div>
 
       <NavigationMenu aria-label="Main" className="hidden max-w-none md:flex">
         <NavigationMenuList>
@@ -55,7 +58,7 @@ function SiteNavBlock() {
         </NavigationMenuList>
       </NavigationMenu>
 
-      <div className="ml-auto flex items-center gap-2 md:ml-0">
+      <div className="flex flex-1 items-center justify-end gap-2">
         <Button>Book a lesson</Button>
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger render={<Button variant="ghost" size="icon" aria-label="Menu" className="md:hidden" />}>
