@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import * as React from "react"
 import { cn } from "cn"
 
 import { PieceSearch } from "@/components/piece-search"
@@ -30,9 +31,11 @@ const sections = [
 // the wordmark above the sidebar. --header-inset is how far they are pushed
 // in: half of what the window has beyond the box, and 0 on sidebar pages.
 // Moving between the two only changes a translate, 300 on the even curve,
-// so nothing reflows; reduced motion places them at once.
+// so nothing reflows; reduced motion places them at once. The slide is on
+// only for the 300 after the page changes between the two, so resizing the
+// window moves them at once (nothing moves on resize).
 const inset = "[--header-inset:max(0px,calc((100vw-var(--size-page-gutters))/2))] data-wide:[--header-inset:0px]"
-const slide = "transition-[translate] duration-move ease-even motion-reduce:transition-none"
+const slide = "in-data-sliding:transition-[translate] in-data-sliding:duration-move in-data-sliding:ease-even motion-reduce:transition-none"
 
 // A piece page is /library/<slug>, /foundations/<slug>, /motion/<slug> or
 // /blocks/<slug>, not an overview and not a preview.
@@ -62,6 +65,20 @@ function SiteHeaderBar({ index }: { index: SearchIndex }) {
   const hover = useFluidHover<HTMLElement>({ rows: "a", axis: "x" })
   const dock = useMergedRefs(selected, hover)
 
+  // Slide only when the page changes between an overview and a sidebar page.
+  const wide = isPiecePage(pathname)
+  const [wasWide, setWasWide] = React.useState(wide)
+  const [sliding, setSliding] = React.useState(false)
+  if (wide !== wasWide) {
+    setWasWide(wide)
+    setSliding(true)
+  }
+  React.useEffect(() => {
+    if (!sliding) return
+    const done = setTimeout(() => setSliding(false), 300)
+    return () => clearTimeout(done)
+  }, [sliding])
+
   // The landing, the bare piece and block previews and the App Shell phone
   // frames have no top bar.
   if (pathname === "/" || /^\/(library|blocks)\/[^/]+\/(preview|phone)$/.test(pathname)) return null
@@ -72,7 +89,8 @@ function SiteHeaderBar({ index }: { index: SearchIndex }) {
   return (
     <header
       data-site-header
-      data-wide={isPiecePage(pathname) || undefined}
+      data-wide={wide || undefined}
+      data-sliding={sliding || undefined}
       className={cn("sticky top-0 z-40 h-14 border-b border-border bg-background", inset)}
     >
       <div className="relative flex h-full w-full items-center gap-2 px-6">

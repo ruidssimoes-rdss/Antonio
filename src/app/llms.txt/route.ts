@@ -18,7 +18,7 @@ function body() {
 
 ## Install
 
-In your app's folder:
+In the app's folder:
 
 \`\`\`sh
 ${install.setup.join("\n")}
@@ -63,7 +63,11 @@ ${list("motion")}
 
 ## Blocks
 
-Ready-made screens, each one file made only of António pieces and tokens. Add one with ${add(["<name>"])}.
+Ready-made screens, each one file made only of António pieces and tokens. Add one:
+
+\`\`\`sh
+${add(["<name>"])}
+\`\`\`
 
 ${list("blocks")}
 `

@@ -1,7 +1,6 @@
 "use client"
 
 import {
-  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -24,6 +23,7 @@ import {
   TabletIcon,
 } from "@/components/icons"
 import { AnimatedCopyCapture } from "@/components/ui/animated-icon"
+import { useCopied } from "@/components/ui/copy-button"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { Separator } from "@/components/ui/separator"
@@ -76,24 +76,6 @@ function subscribe(listener: () => void) {
 }
 
 const noop = () => () => {}
-
-// Copies text and says so for 1.5s.
-function useCopy(text: string) {
-  const [copied, setCopied] = useState(false)
-  const timer = useRef<number | undefined>(undefined)
-
-  useEffect(() => () => window.clearTimeout(timer.current), [])
-
-  function copy() {
-    navigator.clipboard.writeText(text).then(() => {
-      setCopied(true)
-      window.clearTimeout(timer.current)
-      timer.current = window.setTimeout(() => setCopied(false), 1500)
-    })
-  }
-
-  return { copied, copy }
-}
 
 // Every icon control has a name in its tooltip and its aria-label.
 function Tip({ label, children }: { label: string; children: ReactElement }) {
@@ -186,9 +168,11 @@ function CodePanel({
   prompt: string
   open: boolean
 }) {
-  const { copied, copy } = useCopy(code)
+  const codeCopy = useCopied()
+  const copied = codeCopy.copied
+  const copy = () => codeCopy.copy(code)
   const copyLabel = copied ? "Copied" : "Copy code"
-  const promptCopy = useCopy(prompt)
+  const promptCopy = useCopied()
   const promptLabel = promptCopy.copied ? "Copied" : "Copy prompt"
   return (
     <section
@@ -212,7 +196,7 @@ function CodePanel({
           </Tip>
         )}
         <Tip label={promptLabel}>
-          <Button variant="ghost" size="icon-sm" aria-label={promptLabel} onClick={promptCopy.copy}>
+          <Button variant="ghost" size="icon-sm" aria-label={promptLabel} onClick={() => promptCopy.copy(prompt)}>
             {promptCopy.copied ? <CheckIcon {...icon} /> : <PromptIcon {...icon} />}
           </Button>
         </Tip>

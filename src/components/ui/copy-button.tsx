@@ -13,6 +13,8 @@ import { Button } from "@/components/ui/button"
 // was copied. Snippet is a one line command in
 // mono with a Copy Button at its end.
 
+// "Copied" lasts 1.5 seconds everywhere: Copy Button, Code Block, the
+// Library code panel and a block page's Copy prompt all use this helper.
 function useCopied(duration = 1500) {
   const [copied, setCopied] = React.useState(false)
   const timer = React.useRef<number | undefined>(undefined)
@@ -87,4 +89,4 @@ function Snippet({ command, prompt = "$", className }: { command: string; prompt
   )
 }
 
-export { CopyButton, Snippet }
+export { CopyButton, Snippet, useCopied }

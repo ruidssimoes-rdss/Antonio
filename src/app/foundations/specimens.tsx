@@ -152,19 +152,27 @@ function TypeSpecimen() {
   const { type } = theme()
   const sm = `${px(type["text-sm"])}/${px(type["text-sm--line-height"])}`
   const xs = `${px(type["text-xs"])}/${px(type["text-xs--line-height"])}`
+  const display = `${px(type["text-display"])}/${px(type["text-display--line-height"])}`
+  const displayLg = px(type["text-display-lg"])
+  // Every step in use, smallest job first after the two text steps. 16, 20
+  // and 24 are the stock steps (text-base, text-xl, text-2xl).
   const rows = [
     { name: "Body", spec: `${sm} 400`, className: "text-sm", use: "Body copy, fields, menus, cells." },
     { name: "Medium", spec: `${sm} 500`, className: "text-sm font-medium", use: "Buttons, titles, labels." },
     { name: "Small", spec: `${xs} 400`, className: "text-xs", use: "Captions, hints, mark labels." },
     { name: "Small medium", spec: `${xs} 500`, className: "text-xs font-medium", use: "Badges, key caps, labels inside fields." },
-    { name: "Display", spec: "32/36 400", className: "text-display", use: "The landing headline only." },
+    { name: "Title", spec: "16/24 500", className: "text-base font-medium", sample: "Move the lesson", use: "Dialog, Sheet and Drawer titles, demo section titles." },
+    { name: "Page title", spec: "20/28 500", className: "text-xl font-medium", sample: "Bookings", use: "Page titles, an error page's title, the landing wordmark." },
+    { name: "Figure", spec: "24/32 500", className: "text-2xl font-medium tabular-nums", sample: "128", use: "One number: Stat Card, Text's figure look." },
+    { name: "Display", spec: `${display} 500`, className: "text-display font-medium tabular-nums", sample: "€58.00", use: "Large figures: Pricing's prices, Text's display size." },
+    { name: "Display large", spec: `${displayLg}/${displayLg} 500`, className: "text-display-lg font-medium", sample: "Aa", use: "The Type tile on the Foundations overview." },
   ]
 
   return (
     <div className="flex w-160 max-w-full flex-col">
-      {rows.map(({ name, spec, className, use }) => (
+      {rows.map(({ name, spec, className, sample, use }) => (
         <div key={name} className="grid grid-cols-[1fr_--spacing(24)_--spacing(50)] items-baseline gap-4 border-b border-border py-4 last:border-b-0">
-          <span className={cn("truncate", className)}>{name === "Display" ? "Foundations" : `${name}: Ericeira, 08:30`}</span>
+          <span className={cn("truncate", className)}>{sample ?? `${name}: Ericeira, 08:30`}</span>
           <span className="text-sm text-muted-foreground tabular-nums">{spec}</span>
           <span className="text-sm text-muted-foreground">{use}</span>
         </div>
@@ -271,12 +279,14 @@ function SpacingSpecimen() {
 
 // States --------------------------------------------------------------------
 
+// The Hover and Pressed columns set data-hover, which the theme's hover
+// variant also matches, so each shows the piece's own hover.
 const variants = [
-  { variant: "default", name: "Primary", hover: "bg-primary/80" },
-  { variant: "secondary", name: "Secondary", hover: "bg-tint-secondary" },
-  { variant: "ghost", name: "Ghost", hover: "bg-muted dark:bg-muted/50" },
-  { variant: "outline", name: "Outline", hover: "bg-muted dark:bg-input/50" },
-  { variant: "destructive", name: "Destructive", hover: "bg-destructive/20 dark:bg-destructive/30" },
+  { variant: "default", name: "Primary" },
+  { variant: "secondary", name: "Secondary" },
+  { variant: "ghost", name: "Ghost" },
+  { variant: "outline", name: "Outline" },
+  { variant: "destructive", name: "Destructive" },
 ] as const
 
 const keyboardRing = "outline-(length:--size-focus) outline-offset-1 outline-ring outline-solid"
@@ -290,7 +300,7 @@ function StatesSpecimen() {
         {states.map((state) => (
           <Caption key={state}>{state}</Caption>
         ))}
-        {variants.map(({ variant, name, hover }) => (
+        {variants.map(({ variant, name }) => (
           <div key={variant} className="contents">
             <Caption>{name}</Caption>
             <div>
@@ -299,12 +309,12 @@ function StatesSpecimen() {
               </Button>
             </div>
             <div>
-              <Button variant={variant} tabIndex={-1} className={hover}>
+              <Button variant={variant} tabIndex={-1} data-hover="">
                 {name}
               </Button>
             </div>
             <div>
-              <Button variant={variant} tabIndex={-1} className={cn(hover, "translate-y-px")}>
+              <Button variant={variant} tabIndex={-1} data-hover="" className="translate-y-px">
                 {name}
               </Button>
             </div>

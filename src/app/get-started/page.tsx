@@ -105,8 +105,8 @@ export default function GetStarted() {
           <Step n={1} title="Add António">
             <p className={prose}>
               {installerPublished
-                ? "In your app's folder, one command sets the app up and adds the theme."
-                : "In your app's folder: set the app up, add the António registry, then the theme."}{" "}
+                ? "In the app's folder, one command sets the app up and adds the theme."
+                : "In the app's folder: set the app up, add the António registry, then the theme."}{" "}
               The theme brings every token, Day and Night, the motion variables and Inter.
             </p>
             <Commands title="Terminal" lines={install.setup} />

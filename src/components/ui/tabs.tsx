@@ -104,7 +104,7 @@ function TabsList({
           "pointer-events-none absolute top-0 left-0 transition-[translate,width,height] duration-move ease-drum group-data-resizing/tabs-list:transition-none motion-reduce:transition-none",
           variant === "line"
             ? "bg-foreground group-data-horizontal/tabs:h-0.5 group-data-horizontal/tabs:w-(--active-tab-width) group-data-horizontal/tabs:translate-x-(--active-tab-left) group-data-horizontal/tabs:translate-y-[calc(var(--active-tab-top)+var(--active-tab-height)+--spacing(0.75))] group-data-vertical/tabs:h-(--active-tab-height) group-data-vertical/tabs:w-0.5 group-data-vertical/tabs:translate-x-[calc(var(--active-tab-left)+var(--active-tab-width)+--spacing(0.5))] group-data-vertical/tabs:translate-y-(--active-tab-top)"
-            : "h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) rounded-md border border-transparent bg-background shadow-sm dark:border-input dark:bg-input/30"
+            : "h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) rounded-md border border-transparent bg-background shadow-sm shadow-antonio-990/10 dark:border-input dark:bg-input/30"
         )}
       />
       {children}

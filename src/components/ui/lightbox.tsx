@@ -53,7 +53,7 @@ function Lightbox({ items, children }: { items: LightboxItem[]; children: React.
         <DialogPrimitive.Portal className={stage}>
           <DialogPrimitive.Backdrop
             data-slot="lightbox-overlay"
-            className="fixed inset-0 z-50 bg-background/90 duration-quick supports-backdrop-filter:backdrop-blur-sm data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 data-closed:duration-overlay"
+            className="fixed inset-0 z-50 bg-background/90 duration-quick supports-backdrop-filter:backdrop-blur-sm data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 data-closed:duration-overlay data-open:ease-drum data-closed:ease-even"
           />
           <DialogPrimitive.Popup
             data-slot="lightbox-content"
@@ -62,7 +62,7 @@ function Lightbox({ items, children }: { items: LightboxItem[]; children: React.
               if (event.key === "ArrowRight") step(1)
               else if (event.key === "ArrowLeft") step(-1)
             }}
-            className="fixed inset-0 z-50 grid grid-rows-[auto_minmax(0,1fr)_auto] gap-4 p-4 text-sm outline-none duration-quick sm:p-6 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 data-closed:duration-overlay"
+            className="fixed inset-0 z-50 grid grid-rows-[auto_minmax(0,1fr)_auto] gap-4 p-4 text-sm outline-none duration-quick sm:p-6 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 data-closed:duration-overlay data-open:ease-drum data-closed:ease-even"
           >
             <div className="flex items-center justify-between gap-4">
               <p aria-live="polite" className="text-muted-foreground tabular-nums">
