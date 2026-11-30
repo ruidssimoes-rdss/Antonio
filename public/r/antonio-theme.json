@@ -117,6 +117,7 @@
       "size-code-block": "560px",
       "size-tile": "150px",
       "size-tile-lg": "190px",
+      "size-breadcrumb-section": "83px",
       "blur-glass": "6px",
       "blur-faint": "1.2px"
     },
@@ -246,7 +247,7 @@
       "foreground": "#e2e2e1",
       "card": "#1f1f1e",
       "card-foreground": "#e2e2e1",
-      "sheet": "var(--antonio-950)",
+      "sheet": "var(--antonio-900)",
       "popover": "#2b2b2b",
       "popover-foreground": "#e2e2e1",
       "primary": "#e2e2e1",
@@ -347,6 +348,15 @@
     },
     "@utility bg-tint-*": {
       "background-color": "color-mix(in oklch, --value(--color-*), var(--foreground) 5%)"
+    },
+    ".dark [data-slot=\"app-shell-panel\"]": {
+      "--border": "var(--antonio-875)",
+      "--input": "var(--antonio-875)",
+      "--secondary": "var(--antonio-875)",
+      "--muted": "var(--antonio-875)",
+      "--track": "var(--antonio-875)",
+      "--selected": "var(--antonio-875)",
+      "--control-edge": "var(--antonio-850)"
     },
     "@layer base": {
       "*": {

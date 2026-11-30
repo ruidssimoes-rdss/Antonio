@@ -122,6 +122,7 @@
           "size-code-block": "560px",
           "size-tile": "150px",
           "size-tile-lg": "190px",
+          "size-breadcrumb-section": "83px",
           "blur-glass": "6px",
           "blur-faint": "1.2px"
         },
@@ -251,7 +252,7 @@
           "foreground": "#e2e2e1",
           "card": "#1f1f1e",
           "card-foreground": "#e2e2e1",
-          "sheet": "var(--antonio-950)",
+          "sheet": "var(--antonio-900)",
           "popover": "#2b2b2b",
           "popover-foreground": "#e2e2e1",
           "primary": "#e2e2e1",
@@ -352,6 +353,15 @@
         },
         "@utility bg-tint-*": {
           "background-color": "color-mix(in oklch, --value(--color-*), var(--foreground) 5%)"
+        },
+        ".dark [data-slot=\"app-shell-panel\"]": {
+          "--border": "var(--antonio-875)",
+          "--input": "var(--antonio-875)",
+          "--secondary": "var(--antonio-875)",
+          "--muted": "var(--antonio-875)",
+          "--track": "var(--antonio-875)",
+          "--selected": "var(--antonio-875)",
+          "--control-edge": "var(--antonio-850)"
         },
         "@layer base": {
           "*": {
@@ -867,7 +877,8 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "@antonio/antonio-icons"
+        "@antonio/antonio-icons",
+        "@antonio/dropdown-menu"
       ],
       "files": [
         {
@@ -2891,7 +2902,7 @@
       "name": "settings",
       "type": "registry:block",
       "title": "Settings",
-      "description": "Settings in the App Shell (Strip): a section list beside a 400 wide form centred on the panel, Save at its foot, Delete behind an Alert Dialog.",
+      "description": "Settings in the App Shell (Strip): the sections in the top row's switcher, a 400 wide form centred under it, Save at its foot, Delete behind an Alert Dialog.",
       "registryDependencies": [
         "@antonio/alert-dialog",
         "@antonio/antonio-icons",
@@ -2899,12 +2910,11 @@
         "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/description-list",
+        "@antonio/dropdown-menu",
         "@antonio/field",
         "@antonio/input-group",
-        "@antonio/nav-item",
         "@antonio/page-header",
         "@antonio/select",
-        "@antonio/separator",
         "@antonio/switch"
       ],
       "files": [
@@ -2957,6 +2967,7 @@
         "@antonio/card",
         "@antonio/chart",
         "@antonio/data-table",
+        "@antonio/dropdown-menu",
         "@antonio/link",
         "@antonio/page-header",
         "@antonio/search-input",
@@ -2975,7 +2986,7 @@
       "name": "empty-states",
       "type": "registry:block",
       "title": "Empty states",
-      "description": "A list page in the App Shell (Strip) with nothing to show: first run, no results after a filter, and an error, each in the middle of the panel.",
+      "description": "A list page in the App Shell (Strip) with nothing to show: first run, no results after a filter, and an error, each message in a box in the middle of the panel.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/app-shell",
