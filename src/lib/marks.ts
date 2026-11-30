@@ -32,14 +32,6 @@ const batch13 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch14 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
 
-// Batch 15, 29 Nov 2026.
-const batch15 = (kind: MarkKind, pages: string[]): Mark[] =>
-  pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
-
-// Batch 16, 29 Nov 2026.
-const batch16 = (kind: MarkKind, pages: string[]): Mark[] =>
-  pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
-
 // Batch 17, 29 Nov 2026.
 const batch17 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
@@ -56,6 +48,10 @@ const batch21 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch22 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
 
+// Batch 25, 30 Nov 2026.
+const batch25 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
+
 const marks: Mark[] = [
   ...batch11("updated", [
     // Sections: the Library grid (4 per row) and the Blocks tiles.
@@ -68,10 +64,8 @@ const marks: Mark[] = [
     "library/bubble",
     "library/button",
     "library/calendar",
-    "library/chart",
     "library/checkbox",
     "library/code-block",
-    "library/command",
     "library/data-table",
     "library/drawer",
     "library/error-state",
@@ -100,7 +94,6 @@ const marks: Mark[] = [
     "library/hold-to-confirm",
     "library/search-input",
     "library/slide-to-confirm",
-    "library/toolbar",
     "blocks/sign-in",
   ]),
   // Rui's motion picks (Batch 14). These replace Batch 11's and 13's
@@ -109,9 +102,7 @@ const marks: Mark[] = [
     // Part 1: every popup grows from its trigger; Dialog opens in 150.
     "library/popover",
     "library/hover-card",
-    "library/tooltip",
     "library/select",
-    "library/combobox",
     "library/autocomplete",
     "library/context-menu",
     "library/navigation-menu",
@@ -133,13 +124,6 @@ const marks: Mark[] = [
     "library/copy-button",
     "library/code-block",
   ]),
-  // Batch 15: the native fold, brand and account on the icon line, the phone
-  // lab, Card's looks and slots. These replace earlier entries for the same
-  // pages.
-  ...batch15("updated", [
-    // Part 3: the Popup keeps its list on screen at the window's top edge.
-    "library/popup",
-  ]),
   // Batch 17: the site blocks, and the piece props they needed. These replace
   // earlier entries for the same pages.
   ...batch17("new", [
@@ -155,15 +139,7 @@ const marks: Mark[] = [
     // The overview now groups blocks into App and Site.
     "blocks",
     "library/page-header",
-    "library/text",
     "library/link",
-  ]),
-  // Batch 16, Safari and Firefox. These replace earlier entries for the same
-  // pages.
-  ...batch16("updated", [
-    // Safari: the thread opens at its true height and keeps still when
-    // scrolled up.
-    "library/message-scroller",
   ]),
   // Batch 21, Rui's Round 1 fixes. These replace earlier entries for the same
   // pages (Pricing, Footer and Steps keep their New, which wins).
@@ -196,6 +172,18 @@ const marks: Mark[] = [
     "blocks/dashboard-header",
     "blocks/feature-grid",
     "blocks/pricing",
+  ]),
+  // Batch 25: Rui's answers on Batches 20 to 23 and three block bugs. These
+  // replace earlier Updated entries for the same pages.
+  ...batch25("updated", [
+    "library/popup",
+    "library/text",
+    "library/tooltip",
+    "library/combobox",
+    "library/chart",
+    "library/message-scroller",
+    "library/toolbar",
+    "library/command",
   ]),
 ]
 
