@@ -17,10 +17,16 @@ import {
 } from "@/components/icons"
 import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
-import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
+import { Breadcrumb, BreadcrumbList, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
-import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu"
+import {
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu"
 import { Field, FieldGroup } from "@/components/ui/field"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Label } from "@/components/ui/label"
@@ -75,12 +81,21 @@ const account = {
   ),
 }
 
+// The top row's switcher: the page's views.
+const views = [
+  { value: "overview", label: "Overview" },
+  { value: "upcoming", label: "Upcoming" },
+  { value: "past", label: "Past" },
+]
+
 const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
 
-// Strip, the default: the Maré admin in a 560 tall box. The nav switches
-// the page, Search opens Command, a booking opens the right panel.
+// Strip, the default: the Maré admin in a 560 tall box (1440 by 900 at the
+// stage's wide width). The nav switches the page, the top row's switcher its
+// view, Search opens Command, a booking opens the right panel.
 function StripDemo() {
   const [current, setCurrent] = React.useState("Bookings")
+  const [view, setView] = React.useState("overview")
   const [picked, setPicked] = React.useState<string | null>(null)
   const booking = bookings.find((each) => each.id === picked)
   const row = (label: string): AppShellNavItem => ({
@@ -95,7 +110,7 @@ function StripDemo() {
 
   return (
     <Row label="Strip: sidebar on the page, one panel">
-      <div className="h-140 w-224 max-w-full overflow-hidden rounded-lg border">
+      <div className="h-140 w-224 max-w-full overflow-hidden rounded-lg border in-data-[stage-width=wide]:h-225 in-data-[stage-width=wide]:w-360">
         <AppShell
           id="mare-strip-demo"
           brand={{ name: "Maré", logo: <AsteriskIcon /> }}
@@ -105,11 +120,16 @@ function StripDemo() {
             <PageHeader look="toprow">
               <Breadcrumb>
                 <BreadcrumbList>
-                  <BreadcrumbItem>Maré</BreadcrumbItem>
-                  <BreadcrumbSeparator>/</BreadcrumbSeparator>
-                  <BreadcrumbItem>
-                    <BreadcrumbPage>{current}</BreadcrumbPage>
-                  </BreadcrumbItem>
+                  <BreadcrumbSection>{current}</BreadcrumbSection>
+                  <BreadcrumbSwitcher label={views.find((each) => each.value === view)?.label} aria-label={`${current} view`}>
+                    <DropdownMenuRadioGroup value={view} onValueChange={(value) => setView(String(value))}>
+                      {views.map((each) => (
+                        <DropdownMenuRadioItem key={each.value} value={each.value} closeOnClick>
+                          {each.label}
+                        </DropdownMenuRadioItem>
+                      ))}
+                    </DropdownMenuRadioGroup>
+                  </BreadcrumbSwitcher>
                 </BreadcrumbList>
               </Breadcrumb>
               <PageHeaderActions primary={{ label: "New booking" }} />

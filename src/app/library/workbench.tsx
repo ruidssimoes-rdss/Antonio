@@ -6,6 +6,7 @@ import {
   useState,
   useSyncExternalStore,
   type ReactElement,
+  type RefObject,
   type ReactNode,
 } from "react"
 import { useTheme } from "next-themes"
@@ -16,6 +17,7 @@ import {
   CheckIcon,
   CodeIcon,
   MonitorIcon,
+  MonitorWideIcon,
   MoonIcon,
   PromptIcon,
   SmartphoneIcon,
@@ -36,9 +38,15 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 import { rowStack } from "./demos/row"
 
-type Width = "phone" | "tablet" | "full"
+type Width = "phone" | "tablet" | "full" | "wide"
 
-const maxWidths: Record<Width, number | undefined> = { phone: 390, tablet: 768, full: undefined }
+// Wide is a 1440 desktop, scaled down to fit when the preview is narrower.
+const wideWidth = 1440
+
+const maxWidths: Record<Width, number | undefined> = { phone: 390, tablet: 768, full: undefined, wide: wideWidth }
+
+const isWidth = (value: unknown): value is Width =>
+  value === "phone" || value === "tablet" || value === "full" || value === "wide"
 
 // Chrome icons: 14px.
 const icon = { className: "size-3.5" }
@@ -117,7 +125,7 @@ function PreviewBar({
         value={[width]}
         onValueChange={(value) => {
           const picked = value[0]
-          if (picked === "phone" || picked === "tablet" || picked === "full") onWidth(picked)
+          if (isWidth(picked)) onWidth(picked)
         }}
       >
         <Tip label="Phone">
@@ -133,6 +141,11 @@ function PreviewBar({
         <Tip label="Full width">
           <ToggleGroupItem value="full" aria-label="Full width">
             <MonitorIcon {...icon} />
+          </ToggleGroupItem>
+        </Tip>
+        <Tip label="Wide desktop, 1440">
+          <ToggleGroupItem value="wide" aria-label="Wide desktop, 1440">
+            <MonitorWideIcon {...icon} />
           </ToggleGroupItem>
         </Tip>
       </ToggleGroup>
@@ -227,6 +240,7 @@ function useFrameResize(width: Width) {
 
   function measure() {
     before.current = frame.current?.offsetWidth ?? null
+    frame.current?.toggleAttribute("data-was-wide", frame.current.dataset.stageWidth === "wide")
   }
 
   useLayoutEffect(() => {
@@ -235,7 +249,8 @@ function useFrameResize(width: Width) {
     before.current = null
     if (!el || from === null) return
     const to = el.offsetWidth
-    if (from === to || prefersReducedMotion(el)) return
+    // Wide is scaled, so its width is not the one on screen: it jumps.
+    if (from === to || width === "wide" || el.dataset.wasWide !== undefined || prefersReducedMotion(el)) return
     const styles = getComputedStyle(document.documentElement)
     el.getAnimations().forEach((animation) => animation.cancel())
     el.animate(
@@ -251,6 +266,26 @@ function useFrameResize(width: Width) {
   return { frame, measure }
 }
 
+// At wide: how far the 1440 frame is zoomed down to fit the space its
+// parent gives it (1 when it fits), kept up to date as that space changes.
+function useWideZoom(frame: RefObject<HTMLDivElement | null>, wide: boolean) {
+  const [zoom, setZoom] = useState(1)
+  useLayoutEffect(() => {
+    const parent = frame.current?.parentElement
+    if (!wide || !parent) return
+    const update = () => {
+      const styles = getComputedStyle(parent)
+      const room = parent.clientWidth - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight)
+      setZoom(Math.min(1, room / wideWidth))
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(parent)
+    return () => observer.disconnect()
+  }, [frame, wide])
+  return zoom
+}
+
 // One box: the preview at the left, the code at the right (about 42%).
 // From xl (1280) it fills the window under the title row, leaving room for the
 // Previous and Next row: 56 top bar, 40 top padding, 16 title, 28 gap above;
@@ -263,15 +298,20 @@ function useFrameResize(width: Width) {
 // to Copy code, copies the prompt the page built from its own fields.
 // tall: the box grows to its content instead (never under the same height),
 // for a stage that should show whole, like the Reduced motion list.
+// defaultWidth: the width the preview opens at (App Shell opens at wide).
+// At wide the frame is 1440 and zoomed down to fit the preview; demos can
+// answer it with in-data-[stage-width=wide]: classes.
 function Workbench({
   previewHref,
   code,
   prompt,
   tall,
+  defaultWidth = "full",
   children,
 }: {
   previewHref: string | null
   tall?: boolean
+  defaultWidth?: Width
   code: string
   prompt: string
   children: ReactNode
@@ -280,8 +320,9 @@ function Workbench({
   const mounted = useSyncExternalStore(noop, () => true, () => false)
   const { resolvedTheme } = useTheme()
   const [previewDark, setPreviewDark] = useState<boolean | null>(null)
-  const [width, setWidth] = useState<Width>("full")
+  const [width, setWidth] = useState<Width>(defaultWidth)
   const { frame, measure } = useFrameResize(width)
+  const zoom = useWideZoom(frame, width === "wide")
 
   // The page theme is only known in the browser, so the theme button and the
   // preview's class follow it after mount; the server render stays Day.
@@ -323,8 +364,13 @@ function Workbench({
           <div className="flex min-h-full flex-col p-10">
             <div
               ref={frame}
-              style={{ maxWidth }}
-              className={cn("m-auto flex flex-col gap-6", rowStack, maxWidth ? "w-full" : "w-fit max-w-full")}
+              data-stage-width={width}
+              style={width === "wide" ? { width: wideWidth, zoom } : { maxWidth }}
+              className={cn(
+                "m-auto flex flex-col gap-6",
+                rowStack,
+                width === "wide" ? "shrink-0" : maxWidth ? "w-full" : "w-fit max-w-full"
+              )}
             >
               <StageThemeProvider theme={mounted ? (dark ? "dark" : "light") : null}>{children}</StageThemeProvider>
             </div>
