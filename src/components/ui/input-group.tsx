@@ -150,19 +150,34 @@ function InputGroupInput({
   )
 }
 
+// With `label`, as InputGroupInput: the label small on top, inside.
 function InputGroupTextarea({
   className,
+  label,
+  id,
   ...props
-}: React.ComponentProps<"textarea">) {
-  return (
+}: React.ComponentProps<"textarea"> & { label?: string }) {
+  const ownId = React.useId()
+  const textareaId = id ?? (label ? ownId : undefined)
+  const textarea = (
     <Textarea
       data-slot="input-group-control"
+      id={textareaId}
       className={cn(
         "flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent",
         className
       )}
       {...props}
     />
+  )
+  if (!label) return textarea
+  return (
+    <>
+      {textarea}
+      <InputGroupAddon align="block-start">
+        <Label htmlFor={textareaId}>{label}</Label>
+      </InputGroupAddon>
+    </>
   )
 }
 
