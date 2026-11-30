@@ -171,7 +171,9 @@ const codeBlockLineVariants = cva(
       variant: {
         default: "",
         added: "bg-muted after:content-['+']",
-        removed: "bg-destructive/10 after:text-destructive after:content-['−']",
+        // Day's tint is 5 percent so code colours keep 4.5:1 on it; Night's
+        // stays 10.
+        removed: "bg-destructive/5 dark:bg-destructive/10 after:text-destructive after:content-['−']",
         highlighted: "bg-muted",
       },
     },

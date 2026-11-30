@@ -107,7 +107,7 @@ export default function GetStarted() {
               {installerPublished
                 ? "In the app's folder, one command sets the app up and adds the theme."
                 : "In the app's folder: set the app up, add the António registry, then the theme."}{" "}
-              The theme brings every token, Day and Night, the motion variables and Inter.
+              The theme brings every token, Day and Night, the motion variables and the typefaces.
             </p>
             <Commands title="Terminal" lines={install.setup} />
           </Step>
