@@ -5,7 +5,9 @@ import { cn } from "cn"
 import * as RechartsPrimitive from "recharts"
 import type { TooltipValueType } from "recharts"
 
+import { Tooltip, TooltipContent } from "@/components/ui/tooltip"
 import { useReducedMotion } from "@/components/ui/use-reduced-motion"
+import { useIsMobile } from "@/hooks/use-mobile"
 
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: "", dark: ".dark" } as const
@@ -380,6 +382,130 @@ function useChartAnimation(data: unknown) {
   return changed && !reduced
 }
 
+// Chart, type heatmap: a grid of squares, one ink at five steps (the text
+// colour at 14, 32, 56 and 85 percent, the muted fill for nothing; Night
+// lifts nothing to the track, since its muted is the app panel's own fill).
+// Corners 2, 4 apart; the columns share the width. Row height is the
+// square of the widest view (squareColumns, 52 weeks for a year), so a
+// view with fewer columns (12 hours) keeps the same rows. Column labels sit
+// over the column they start at, row labels on the left, both 12 quiet
+// grey. A foot line: the total at the start, Fewer, the five steps, More
+// at the end. Every square has a tooltip; to a screen reader the grid is
+// one picture described by summary. Nothing moves on load. Below 768 only
+// the last phoneColumns columns show.
+const heatSteps = ["bg-muted dark:bg-track", "bg-foreground/14", "bg-foreground/32", "bg-foreground/56", "bg-foreground/85"]
+
+function heatStep(value: number, max: number) {
+  if (value <= 0 || max <= 0) return 0
+  return Math.min(4, Math.max(1, Math.ceil((value / max) * 4)))
+}
+
+function ChartHeatmap({
+  values,
+  columnLabels,
+  rowLabels,
+  describe,
+  summary,
+  total,
+  squareColumns,
+  phoneColumns,
+  fewer = "Fewer",
+  more = "More",
+  className,
+}: {
+  // values[row][column]
+  values: number[][]
+  columnLabels?: (string | undefined)[]
+  rowLabels?: (string | undefined)[]
+  // The tooltip of one square: "12 bookings on Tue 4 Mar".
+  describe: (row: number, column: number, value: number) => string
+  summary: string
+  total?: React.ReactNode
+  squareColumns?: number
+  phoneColumns?: number
+  fewer?: string
+  more?: string
+  className?: string
+}) {
+  const phone = useIsMobile()
+  const all = values[0]?.length ?? 0
+  const from = phone && phoneColumns ? Math.max(0, all - phoneColumns) : 0
+  const shown = all - from
+  const square = phone && phoneColumns ? Math.min(phoneColumns, squareColumns ?? shown) : (squareColumns ?? shown)
+  const max = Math.max(0, ...values.flat())
+  const [tip, setTip] = React.useState<{ element: HTMLElement; text: string } | null>(null)
+  const columns = Array.from({ length: shown }, (_, index) => from + index)
+  const grid = {
+    gridTemplateColumns: `var(--heat-label) repeat(${shown}, minmax(0, 1fr))`,
+    "--heat-label": "2rem",
+    "--heat-cell": `calc((100cqw - var(--heat-label) - ${square} * 4px) / ${square})`,
+  } as React.CSSProperties
+
+  return (
+    <div data-slot="chart" data-type="heatmap" className={cn("flex flex-col gap-3 text-xs text-muted-foreground", className)}>
+      <div className="@container w-full">
+        <div
+          role="img"
+          aria-label={summary}
+          className="grid gap-1"
+          style={grid}
+          onPointerMove={(event) => {
+            const cell = (event.target as HTMLElement).closest<HTMLElement>("[data-heat-cell]")
+            if (!cell) return setTip(null)
+            const row = Number(cell.dataset.row)
+            const column = Number(cell.dataset.column)
+            if (tip?.element !== cell) setTip({ element: cell, text: describe(row, column, values[row][column]) })
+          }}
+          onPointerLeave={() => setTip(null)}
+        >
+          {columnLabels && (
+            <>
+              <span aria-hidden="true" />
+              {columns.map((column) => (
+                <span key={column} aria-hidden="true" className="h-4 overflow-visible leading-4 whitespace-nowrap">
+                  {columnLabels[column]}
+                </span>
+              ))}
+            </>
+          )}
+          {values.map((row, rowIndex) => (
+            <React.Fragment key={rowIndex}>
+              <span aria-hidden="true" className="flex h-(--heat-cell) items-center leading-4">
+                {rowLabels?.[rowIndex]}
+              </span>
+              {columns.map((column) => (
+                <span
+                  key={column}
+                  aria-hidden="true"
+                  data-heat-cell=""
+                  data-row={rowIndex}
+                  data-column={column}
+                  className={cn("h-(--heat-cell) rounded-xs", heatSteps[heatStep(row[column], max)])}
+                />
+              ))}
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+      <div className="flex items-center justify-between gap-4">
+        <span>{total}</span>
+        <span className="flex items-center gap-1" aria-hidden="true">
+          {fewer}
+          <span className="mx-1 flex gap-1">
+            {heatSteps.map((step) => (
+              <span key={step} className={cn("size-3 rounded-xs", step)} />
+            ))}
+          </span>
+          {more}
+        </span>
+      </div>
+      <Tooltip open={Boolean(tip)} onOpenChange={(open) => !open && setTip(null)}>
+        <TooltipContent anchor={tip?.element}>{tip?.text}</TooltipContent>
+      </Tooltip>
+    </div>
+  )
+}
+
 export {
   ChartContainer,
   ChartTooltip,
@@ -387,5 +513,6 @@ export {
   ChartLegend,
   ChartLegendContent,
   ChartStyle,
+  ChartHeatmap,
   useChartAnimation,
 }
