@@ -60,28 +60,20 @@ const marks: Mark[] = [
     "library/action-bar",
     "library/alert",
     "library/attachment",
-    "library/badge",
     "library/bubble",
-    "library/button",
     "library/calendar",
     "library/checkbox",
-    "library/code-block",
-    "library/data-table",
     "library/drawer",
     "library/error-state",
     "library/field",
     "library/image-compare",
-    "library/input-group",
     "library/menu",
     "library/questionnaire",
     "library/radio-group",
-    "library/sheet",
     "library/slider",
     "library/stat-card",
     "library/switch",
     "library/table",
-    "library/tabs",
-    "library/toggle",
     "library/trace",
     // Every block: the sidebar shade, the token changes.
     // Foundations and Motion pages that changed.
@@ -100,19 +92,10 @@ const marks: Mark[] = [
   // entries for the same pages.
   ...batch14("updated", [
     // Part 1: every popup grows from its trigger; Dialog opens in 150.
-    "library/popover",
-    "library/hover-card",
     "library/select",
     "library/autocomplete",
     "library/context-menu",
-    "library/navigation-menu",
-    "library/date-picker",
-    "library/time-picker",
-    "library/confirm-popover",
-    "library/filter-bar",
     "library/tags-input",
-    "library/dialog",
-    "library/alert-dialog",
     "motion/genie",
     "motion/tooltip-drop-in",
     "motion/curves-and-timings",
@@ -122,7 +105,6 @@ const marks: Mark[] = [
     "motion/animated-icons",
     // Part 4: copy to capture.
     "library/copy-button",
-    "library/code-block",
   ]),
   // Batch 17: the site blocks, and the piece props they needed. These replace
   // earlier entries for the same pages.
@@ -136,23 +118,17 @@ const marks: Mark[] = [
     "blocks/pricing",
   ]),
   ...batch17("updated", [
-    // The overview now groups blocks into App and Site.
-    "blocks",
     "library/page-header",
     "library/link",
   ]),
   // Batch 21, Rui's Round 1 fixes. These replace earlier entries for the same
   // pages (Pricing, Footer and Steps keep their New, which wins).
   ...batch21("updated", [
-    // Part 1: a toast slides back out to the right.
-    "library/toast",
-    "motion/overlay-entrances",
     // Part 2: folded rail tooltips sit on the icon.
     "library/sidebar",
     // Part 3: the switcher is the phone's default; tabs are gone.
     "library/app-shell",
     "blocks/settings",
-    "blocks/table-with-filters",
     "blocks/empty-states",
     // Parts 7 and 8: prices at 32, the footer's top line, the plain steps'
     // ticks, the Scroll Progress demo's width.
@@ -167,7 +143,6 @@ const marks: Mark[] = [
   // footer strip), and the pages whose cards follow it. These replace the
   // Batch 21 entries for Dashboard header and Pricing.
   ...batch23("updated", [
-    "library/card",
     "library/stat-card",
     "blocks/dashboard-header",
     "blocks/feature-grid",
@@ -184,6 +159,36 @@ const marks: Mark[] = [
     "library/message-scroller",
     "library/toolbar",
     "library/command",
+    "library/card",
+    "library/tabs",
+    "library/popover",
+    "library/hover-card",
+    "library/navigation-menu",
+    "library/sheet",
+    "library/toast",
+    "library/button",
+    "library/badge",
+    "library/dialog",
+    "library/alert-dialog",
+    "library/lightbox",
+    "library/skeleton",
+    "library/code-block",
+    "library/toggle",
+    "library/toggle-group",
+    "library/date-picker",
+    "library/time-picker",
+    "library/input-group",
+    "library/accordion",
+    "library/rolling-counter",
+    "library/data-table",
+    "library/filter-bar",
+    "library/confirm-popover",
+    "foundations/states",
+    "foundations/corners",
+    "foundations/type",
+    "motion/overlay-entrances",
+    "blocks",
+    "blocks/table-with-filters",
   ]),
 ]
 
