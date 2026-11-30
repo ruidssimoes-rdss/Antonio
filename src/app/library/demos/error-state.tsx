@@ -6,6 +6,7 @@ import { FileSearchIcon, RefreshCwIcon, TriangleAlertIcon } from "@/components/i
 import { Button } from "@/components/ui/button"
 import {
   ErrorState,
+  ErrorStateBox,
   ErrorStateCode,
   ErrorStateContent,
   ErrorStateDescription,
@@ -41,6 +42,20 @@ function RetryButton() {
 function ErrorStateDemo() {
   return (
     <div className="flex w-2xl max-w-full flex-col gap-8">
+      <Row label="Box: the message in a box, Try again at its width">
+        <ErrorState look="box">
+          <ErrorStateMedia variant="plain">
+            <TriangleAlertIcon />
+          </ErrorStateMedia>
+          <ErrorStateBox>
+            <ErrorStateTitle>Bookings could not load</ErrorStateTitle>
+            <ErrorStateDescription>The booking service did not answer. Nothing was lost.</ErrorStateDescription>
+          </ErrorStateBox>
+          <ErrorStateContent>
+            <Button variant="secondary">Try again</Button>
+          </ErrorStateContent>
+        </ErrorState>
+      </Row>
       <Row label="Panel failure with retry">
         <ErrorState className="border">
           <ErrorStateHeader>

@@ -1,8 +1,9 @@
-import { ArrowUpRightIcon, CalendarIcon, PaletteIcon, PlusIcon } from "@/components/icons"
+import { ArrowUpRightIcon, CalendarIcon, PaletteIcon, PlusIcon, SearchIcon } from "@/components/icons"
 
 import { Button } from "@/components/ui/button"
 import {
   Empty,
+  EmptyBox,
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
@@ -15,6 +16,20 @@ import { Row } from "./row"
 function EmptyDemo() {
   return (
     <>
+    <Row label="Box: the message in a box, the action at its width">
+      <Empty look="box" className="w-120 max-w-full flex-none">
+        <EmptyMedia>
+          <SearchIcon />
+        </EmptyMedia>
+        <EmptyBox>
+          <EmptyTitle>No booking matches</EmptyTitle>
+          <EmptyDescription>Nothing matches these filters this week.</EmptyDescription>
+        </EmptyBox>
+        <EmptyContent>
+          <Button variant="secondary">Clear filters</Button>
+        </EmptyContent>
+      </Empty>
+    </Row>
     <Row label="In an app panel: the icon, title, line and one action">
       <Empty className="max-w-xl">
         <EmptyHeader>

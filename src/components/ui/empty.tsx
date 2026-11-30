@@ -6,16 +6,25 @@ import { cn } from "cn"
 // below that the description (13 quiet grey on the 16 line), at most 360
 // wide, then 24 below the action. bordered draws the dashed 1px edge around
 // it, where a drop target or a placeholder needs one.
+// look "box" (Rui's frame 73:5044) holds the message in a box like Sign in's
+// fields: the icon (EmptyMedia) 20 above a 400 wide box (EmptyBox: no fill,
+// the field border, corner 6, padding 16) with the title and, 12 under it,
+// the line, both centred; 16 under the box the action (EmptyContent), the
+// box's full width, with no padding of its own (the panel pads). Put the
+// three straight in Empty, in that order.
 function Empty({
   className,
   bordered = false,
+  look = "default",
   ...props
-}: React.ComponentProps<"div"> & { bordered?: boolean }) {
+}: React.ComponentProps<"div"> & { bordered?: boolean; look?: "default" | "box" }) {
   return (
     <div
       data-slot="empty"
+      data-look={look}
       className={cn(
-        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-xl p-6 text-center text-balance",
+        "group/empty flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-xl p-6 text-center text-balance",
+        look === "box" && "gap-4 p-0",
         bordered && "border border-dashed",
         className
       )}
@@ -35,7 +44,7 @@ function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 const emptyMediaVariants = cva(
-  "mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "mb-2 flex shrink-0 items-center justify-center group-data-[look=box]/empty:mb-1 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -95,9 +104,20 @@ function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="empty-content"
       className={cn(
-        "flex w-full max-w-sm min-w-0 flex-col items-center gap-2.5 text-sm text-balance",
+        "flex w-full max-w-sm min-w-0 flex-col items-center gap-2.5 text-sm text-balance group-data-[look=box]/empty:max-w-100 group-data-[look=box]/empty:items-stretch",
         className
       )}
+      {...props}
+    />
+  )
+}
+
+// The box of look "box": the title and the line, 12 apart, centred.
+function EmptyBox({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="empty-box"
+      className={cn("flex w-full max-w-100 flex-col items-center gap-3 rounded-md border border-input p-4 text-center", className)}
       {...props}
     />
   )
@@ -110,4 +130,5 @@ export {
   EmptyDescription,
   EmptyContent,
   EmptyMedia,
+  EmptyBox,
 }

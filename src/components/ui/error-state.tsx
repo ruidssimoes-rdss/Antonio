@@ -1,12 +1,15 @@
 import * as React from "react"
 import { cn } from "cn"
 
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Empty, EmptyBox, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 
 // Error State: Empty's sibling, with the same layout, for when content could
 // not load or does not exist. Panel fills the space of the part that failed;
 // page fills a whole page with a larger title. The media icon takes the
 // destructive tone for a failure, or stays neutral for not found.
+// look "box", as Empty's: the plain icon (ErrorStateMedia variant plain) 20
+// above the box (ErrorStateBox) with the title and the line, the action
+// (ErrorStateContent) 16 under it at the box's width.
 
 function ErrorState({
   size = "panel",
@@ -68,6 +71,7 @@ function ErrorStateTitle({ className, ...props }: React.ComponentProps<"div">) {
 
 const ErrorStateDescription = EmptyDescription
 const ErrorStateContent = EmptyContent
+const ErrorStateBox = EmptyBox
 
 // A small muted code above the title, like 404 or 503.
 function ErrorStateCode({ className, ...props }: React.ComponentProps<"p">) {
@@ -82,4 +86,5 @@ export {
   ErrorStateDescription,
   ErrorStateContent,
   ErrorStateCode,
+  ErrorStateBox,
 }
