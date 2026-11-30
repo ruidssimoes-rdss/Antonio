@@ -83,7 +83,7 @@ function BrandSample() {
               <Badge>New</Badge>
               <Button
                 variant="outline"
-                className="outline-[1.5px] outline-offset-1 outline-(--ring) outline-solid"
+                className="outline-(length:--size-focus) outline-offset-1 outline-(--ring) outline-solid"
               >
                 Focused
               </Button>

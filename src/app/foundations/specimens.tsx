@@ -279,7 +279,7 @@ const variants = [
   { variant: "destructive", name: "Destructive", hover: "bg-destructive/20 dark:bg-destructive/30" },
 ] as const
 
-const keyboardRing = "outline-[1.5px] outline-offset-1 outline-ring outline-solid"
+const keyboardRing = "outline-(length:--size-focus) outline-offset-1 outline-ring outline-solid"
 
 function StatesSpecimen() {
   const states = ["Rest", "Hover", "Pressed", "Focus", "Disabled"]

@@ -542,7 +542,7 @@ html[data-page-nav="back"] {
     [data-slot="combobox-trigger"],
     [data-slot="native-select"]
   ) {
-  outline: 1.5px solid var(--ring);
+  outline: var(--size-focus) solid var(--ring);
   outline-offset: 1px;
   --tw-ring-shadow: 0 0 #0000;
 }
@@ -665,7 +665,7 @@ html[data-page-nav="back"] {
 }
 
 [data-rail][data-collapsible="icon"] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])):focus-visible::before {
-  outline: 1.5px solid var(--ring);
+  outline: var(--size-focus) solid var(--ring);
   outline-offset: 1px;
 }
 

@@ -31,7 +31,7 @@ function BookingCard({ hint }: { hint: string }) {
     <ContextMenuTrigger
       tabIndex={0}
       render={
-        <Card className="w-full max-w-sm outline-none focus-visible:outline-[1.5px] focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid" />
+        <Card className="w-full max-w-sm outline-none focus-visible:outline-(length:--size-focus) focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid" />
       }
     >
       <CardHeader>
