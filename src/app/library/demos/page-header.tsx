@@ -17,6 +17,7 @@ import {
   PageHeaderRow,
   PageHeaderTitle,
 } from "@/components/ui/page-header"
+import { SearchInput } from "@/components/ui/search-input"
 
 import { Row } from "./row"
 
@@ -25,6 +26,23 @@ import { Row } from "./row"
 function PageHeaderDemo() {
   return (
     <div className="flex w-2xl max-w-full flex-col gap-8">
+      <Row label="Top row, the app panel's first: where it sits, Search, the action">
+        <PageHeader look="toprow">
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink href="#">Bookings</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator>/</BreadcrumbSeparator>
+              <BreadcrumbItem>
+                <BreadcrumbPage>Overview</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+          <SearchInput aria-label="Search bookings" placeholder="Search" />
+          <PageHeaderActions primary={{ label: "New booking" }} />
+        </PageHeader>
+      </Row>
       <Row label="With breadcrumb, primary and secondary actions">
         <PageHeader>
           <Breadcrumb>

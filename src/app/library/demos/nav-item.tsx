@@ -6,9 +6,29 @@ import { Row } from "./row"
 
 const plain = ["Overview", "Bookings", "Schools", "Payouts", "Settings"]
 
+const strip = [
+  { label: "Overview" },
+  { label: "Bookings", count: "104" },
+  { label: "Calendar" },
+  { label: "Schools" },
+  { label: "Payouts" },
+]
+
 function NavItemDemo() {
   return (
     <>
+      <Row label="No icon, as in the Strip sidebar: Bookings active">
+        <nav aria-label="Maré" className="w-64">
+          <NavList hover="sidebar">
+            {strip.map(({ label, count }) => (
+              <NavItem key={label} look="plain" href="#" active={label === "Bookings"}>
+                {label}
+                {count && <NavItemTrailing>{count}</NavItemTrailing>}
+              </NavItem>
+            ))}
+          </NavList>
+        </nav>
+      </Row>
       <Row label="Text only, Overview active">
         <nav aria-label="Sections" className="w-60">
           <NavList>

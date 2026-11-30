@@ -410,9 +410,29 @@ import { Button } from "@/components/ui/button"
     name: "App Shell",
     group: "Layout",
     icon: AppShellIcon,
-    description: "The frame of an app: Sidebar with brand, nav and account, the main panel, a right panel and a full takeover.",
+    description: "The frame of an app. Strip, the default: a quiet sidebar on the page and one panel. Rail: the icon sidebar that folds. Both with a right panel and a full takeover.",
     Demo: AppShellDemo,
-    code: `import { CalendarIcon, HomeIcon, LogOutIcon, WavesIcon } from "@/components/icons"
+    code: `import { AsteriskIcon } from "@/components/icons"
+import { AppShell } from "@/components/ui/app-shell"
+
+// Strip, the default: no icons, Settings pinned at the foot, Search opens
+// Command over the nav. The panel scrolls, not the window.
+<div className="h-svh">
+  <AppShell
+    brand={{ name: "Maré", logo: <AsteriskIcon /> }}
+    nav={[
+      { label: "Overview", href: "/" },
+      { label: "Bookings", href: "/bookings", active: true, count: "104" },
+    ]}
+    settings={{ label: "Settings", href: "/settings" }}
+    header={<BookingsTopRow />}
+  >
+    <BookingsTable />
+  </AppShell>
+</div>
+
+// Rail: look="rail", icons, the folding sidebar and the account.
+import { CalendarIcon, HomeIcon, LogOutIcon, WavesIcon } from "@/components/icons"
 import { AppShell } from "@/components/ui/app-shell"
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { PageHeader, PageHeaderContent, PageHeaderRow, PageHeaderTitle } from "@/components/ui/page-header"
@@ -423,6 +443,7 @@ import { PageHeader, PageHeaderContent, PageHeaderRow, PageHeaderTitle } from "@
 <div className="h-svh">
   <AppShell
     id="mare-admin"
+    look="rail"
     brand={{ name: "Maré", detail: "Admin", logo: <WavesIcon /> }}
     nav={[
       { label: "Overview", icon: HomeIcon, href: "/" },
@@ -462,11 +483,13 @@ import { PageHeader, PageHeaderContent, PageHeaderRow, PageHeaderTitle } from "@
   </AppShell>
 </div>`,
     use: [
+      "Strip is the default: the sidebar sits on the page colour with no border, the panel on --sheet is the only surface. Inside it no surfaces stack: sections sit on thin rules, tables keep their frame.",
+      "Strip on a phone: the panel runs edge to edge and a menu button opens the same rows in a Sheet.",
       "Once per app, around every signed in page. The brand's name and logo are props; their colour comes from the brand layer.",
-      "Cmd B folds the sidebar to its icons. The brand, the nav and the account are the Sidebar's own rows, so their icons stay on one line as it folds and their names show in tooltips.",
+      "Rail: Cmd B folds the sidebar to its icons. The brand, the nav and the account are the Sidebar's own rows, so their icons stay on one line as it folds and their names show in tooltips.",
       "The right panel for details of one thing beside its list. Esc closes it and focus goes back to the row.",
       "The takeover for one focused task, like a form that needs the whole screen. Keep it short, with one main action.",
-      "On a phone the page's name is a button that opens the sections, with the nav's group titles (a nav item's group); the account sits at the end of the bar. Give phoneLayout an action to put the page's one action in the bar.",
+      "Rail on a phone: the page's name is a button that opens the sections, with the nav's group titles (a nav item's group); the account sits at the end of the bar. Give phoneLayout an action to put the page's one action in the bar.",
     ],
   },
   {
@@ -615,6 +638,7 @@ const [query, setQuery] = React.useState("")
 <Badge>Confirmed</Badge>
 <Badge variant="destructive">Failed</Badge>`,
     use: [
+      "look=\"status\" with tone success, warning or destructive marks a booking's state: the Level tag's shape on the tone at 10 percent, the text in its ink.",
       "One or two words of status in a row, card or title.",
       "Destructive only for states that need attention.",
       "Never as a button. Badges do not do anything when clicked.",
@@ -853,6 +877,7 @@ import {
   </CardHeader>
 </Card>`,
     use: [
+      "look=\"section\" inside an app panel: no box, a thin rule above the head, so sections never stack surfaces.",
       "One thing with a title: a summary, a setting group, a record.",
       "The header action is for the card itself, like a more menu.",
       "Footer actions sit at the end, Secondary before Primary.",
@@ -931,6 +956,7 @@ const config = {
   </BarChart>
 </ChartContainer>`,
     use: [
+      "ChartHeatmap, the heatmap type: a year by week or a week by hour, one ink at five steps, a tooltip on every square and a summary for screen readers.",
       "Bars to compare amounts across categories or months. Lines to show a trend over time.",
       "One or two numbers read better as plain text or a Card than as a chart.",
       "Always give the container a height, or it renders empty.",
@@ -1454,6 +1480,7 @@ import {
   </EmptyContent>
 </Empty>`,
     use: [
+      "In an app panel: no box, the 20 icon in quiet grey, the title, one line at most 360 wide, then one action.",
       "An empty list, a first run or a search with no results. Say what happened and give the next step.",
       "Use Skeleton while content is still loading.",
       "Use Alert for an error that blocks the work.",
@@ -2252,6 +2279,7 @@ import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components
   </NavList>
 </nav>`,
     use: [
+      "look=\"plain\" is the row with no icon, as in App Shell's Strip sidebar: quiet grey at rest, the current row on the muted fill; look=\"text\" has no fill at all, for a list of links beside a form.",
       "Moving between pages in a side list, like this Library. Rows go in a NavList, which gives them one gliding hover; inside a Sidebar, put each in SidebarMenuItem.",
       "The current page gets active: aria-current and the selected fill.",
       "Trailing counts and text stay short. Nest one level at most.",
@@ -2365,6 +2393,7 @@ import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components
   </PageHeaderRow>
 </PageHeader>`,
     use: [
+      "look=\"toprow\" is an app panel's first row, 28 tall: a Breadcrumb at the start, a 236 Search Input truly centred, the actions at the end.",
       "Once at the top of each page, with the one main action on the end.",
       "On a site, align center heads a section where what follows is centred too; level sets the heading tag (one h1 a page, h2 for each section).",
       "It answers its own width: under 448px the secondary actions fold into a More menu.",
@@ -3176,6 +3205,7 @@ import { Spinner } from "@/components/ui/spinner"
   change={{ value: "8", direction: "down", good: "down" }}
 />`,
     use: [
+      "look=\"tab\" inside StatCardTabs: a row of metrics as one radio group, the chosen one on the card surface, driving what sits under it.",
       "A dashboard's headline numbers, three or four in a row.",
       "Only the change takes a status colour. Set good to \"down\" when a fall is good news.",
       "For a trend that needs reading, use Chart.",

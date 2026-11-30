@@ -58,7 +58,7 @@ const blocks: Block[] = [
     group: "App",
     name: "Sign in",
     icon: PasswordFieldIcon,
-    description: "Sign in, sign up and reset password, with the brand on top and an error on a wrong password.",
+    description: "Sign in, sign up and reset password: the mark and a list of links beside a 400 wide form, centred in the window; an error on a wrong password.",
     file: "src/components/blocks/sign-in.tsx",
     Block: SignInBlock as ComponentType<BlockProps>,
     states: [
@@ -67,7 +67,7 @@ const blocks: Block[] = [
       { value: "reset", label: "Reset" },
     ],
     use: [
-      "The one screen before an app, on its own page with nothing around it.",
+      "The one screen before an app, on its own page with nothing around it: no divider, no footer line, no provider buttons.",
       "Keep the error under the field it is about, and say what to do next.",
     ],
   },
@@ -76,12 +76,12 @@ const blocks: Block[] = [
     group: "App",
     name: "Settings",
     icon: SettingsIcon,
-    description: "Settings in the App Shell: a section nav, fields and switches, a save bar on change, hold to delete.",
+    description: "Settings in the App Shell (Strip): a section list beside a 400 wide form centred on the panel, Save at its foot, Delete behind an Alert Dialog.",
     file: "src/components/blocks/settings.tsx",
     Block: SettingsBlock as ComponentType<BlockProps>,
     use: [
       "An account's or a school's settings, a few sections deep.",
-      "The save bar shows only while something changed; anything that cannot be undone sits last, behind Hold to Confirm.",
+      "Labels inside the fields, in sentence case; anything that cannot be undone sits last, in Danger zone, behind an Alert Dialog.",
     ],
   },
   {
@@ -89,7 +89,7 @@ const blocks: Block[] = [
     group: "App",
     name: "Table with filters",
     icon: TableIcon,
-    description: "A list page in the App Shell: count and action, filters, search, a paged table; a row opens the right panel, New booking the takeover.",
+    description: "A list page in the App Shell (Strip): the top row, the controls row, the framed table with status tags; a row opens the right panel, New booking the takeover.",
     file: "src/components/blocks/table-with-filters.tsx",
     Block: TableWithFiltersBlock as ComponentType<BlockProps>,
     use: [
@@ -102,12 +102,12 @@ const blocks: Block[] = [
     group: "App",
     name: "Dashboard header",
     icon: KpiCardIcon,
-    description: "The top of an overview in the App Shell: a range switch, four Stat Cards and a Chart.",
+    description: "An overview in the App Shell (Strip): six metric tabs, the chosen one over time as a heatmap, and the recent bookings.",
     file: "src/components/blocks/dashboard-header.tsx",
     Block: DashboardHeaderBlock as ComponentType<BlockProps>,
     use: [
-      "The first page after signing in, with the three or four numbers people check daily.",
-      "One range for the whole page; the chart answers the same range as the cards.",
+      "The first page after signing in, with the numbers people check daily.",
+      "The tabs are one radio group: the chosen metric drives the heatmap under them, by week across a year or by hour across a week.",
     ],
   },
   {
@@ -115,7 +115,7 @@ const blocks: Block[] = [
     group: "App",
     name: "Empty states",
     icon: ErrorStateIcon,
-    description: "A list page in the App Shell with nothing to show: first run, no results after a filter, and an error.",
+    description: "A list page in the App Shell (Strip) with nothing to show: first run, no results after a filter, and an error, each in the middle of the panel.",
     file: "src/components/blocks/empty-states.tsx",
     Block: EmptyStatesBlock as ComponentType<BlockProps>,
     states: [

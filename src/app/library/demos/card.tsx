@@ -126,6 +126,20 @@ function CardDemo() {
           </CardFooter>
         </Card>
       </Row>
+      <Row label="F Section, inside an app panel">
+        <div className="w-140 max-w-full">
+          <Card look="section">
+            <CardHeader>
+              <CardTitle>Recent bookings</CardTitle>
+              <CardDescription>The last seven days, every school</CardDescription>
+              <CardAction>
+                <Button variant="ghost">View all</Button>
+              </CardAction>
+            </CardHeader>
+            <CardContent className="text-muted-foreground">104 bookings, 7 cancelled.</CardContent>
+          </Card>
+        </div>
+      </Row>
       <Row label="E Plain with media">
         <Card look="plain" className="w-100 max-w-full">
           <CardMedia>
