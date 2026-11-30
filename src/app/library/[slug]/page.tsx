@@ -35,6 +35,7 @@ export default async function PiecePage({ params }: PageProps<"/library/[slug]">
       prev={prev}
       next={next}
       foot={slug === "app-shell" ? <PhoneLab /> : undefined}
+      defaultWidth={slug === "app-shell" ? "wide" : undefined}
     >
       <Demo />
     </PieceView>

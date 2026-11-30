@@ -1176,6 +1176,16 @@ function MonitorIcon(props: IconProps) {
   )
 }
 
+function MonitorWideIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="1.75" y="3.75" width="12.5" height="5.75" rx="1.5" />
+      <line x1="8" y1="9.5" x2="8" y2="12.25" />
+      <line x1="4.25" y1="12.25" x2="11.75" y2="12.25" />
+    </Icon>
+  )
+}
+
 function MoonIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -2478,6 +2488,7 @@ export {
   MinusIcon,
   ModalIcon,
   MonitorIcon,
+  MonitorWideIcon,
   MoonIcon,
   MoreHorizontalIcon,
   MotionPathIcon,

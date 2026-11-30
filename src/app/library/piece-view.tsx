@@ -21,11 +21,14 @@ function PieceView({
   prev,
   next,
   tall,
+  defaultWidth,
   foot,
   children,
 }: {
   previewHref: string | null
   tall?: boolean
+  // The width the preview opens at.
+  defaultWidth?: "phone" | "tablet" | "full" | "wide"
   // Under the workbench, before Previous and Next: a page's lab.
   foot?: ReactNode
   name: string
@@ -68,7 +71,7 @@ function PieceView({
           <span className="text-muted-foreground">{description}</span>
         </h1>
 
-        <Workbench previewHref={previewHref} code={code} prompt={prompt} tall={tall}>
+        <Workbench previewHref={previewHref} code={code} prompt={prompt} tall={tall} defaultWidth={defaultWidth}>
           {children}
         </Workbench>
 
