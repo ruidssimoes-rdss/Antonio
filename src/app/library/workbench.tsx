@@ -34,6 +34,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { motionMs } from "@/components/ui/use-fluid-hover"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
+import { rowStack } from "./demos/row"
+
 type Width = "phone" | "tablet" | "full"
 
 const maxWidths: Record<Width, number | undefined> = { phone: 390, tablet: 768, full: undefined }
@@ -338,7 +340,7 @@ function Workbench({
             <div
               ref={frame}
               style={{ maxWidth }}
-              className={cn("m-auto flex flex-col gap-6", maxWidth ? "w-full" : "w-fit max-w-full")}
+              className={cn("m-auto flex flex-col gap-6", rowStack, maxWidth ? "w-full" : "w-fit max-w-full")}
             >
               <StageThemeProvider theme={mounted ? (dark ? "dark" : "light") : null}>{children}</StageThemeProvider>
             </div>
