@@ -233,7 +233,7 @@ function CornersSpecimen() {
       </div>
       <Block title="Outer corner equals inner corner plus padding: 12 = 6 + 6">
         <div className="w-72 rounded-xl bg-accent p-1.5">
-          <div className="flex h-[30px] items-center rounded-md bg-background px-2 text-sm">Beginner lesson, Ericeira</div>
+          <div className="flex h-(--size-row) items-center rounded-md bg-background px-2 text-sm">Beginner lesson, Ericeira</div>
         </div>
       </Block>
     </div>
@@ -323,9 +323,9 @@ function StatesSpecimen() {
       </div>
       <Block title="Rows: rest, hover, selected">
         <div className="flex w-60 flex-col gap-0.5">
-          <span className="flex h-[30px] items-center rounded-md px-2.5 text-sm">Bookings</span>
-          <span className="flex h-[30px] items-center rounded-md bg-muted px-2.5 text-sm">Schools</span>
-          <span className="flex h-[30px] items-center rounded-md bg-selected px-2.5 text-sm font-medium">Instructors</span>
+          <span className="flex h-(--size-row) items-center rounded-md px-2.5 text-sm">Bookings</span>
+          <span className="flex h-(--size-row) items-center rounded-md bg-muted px-2.5 text-sm">Schools</span>
+          <span className="flex h-(--size-row) items-center rounded-md bg-selected px-2.5 text-sm font-medium">Instructors</span>
         </div>
       </Block>
     </div>

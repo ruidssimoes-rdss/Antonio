@@ -25,7 +25,7 @@ const menuMotion = cn("outline-none data-closed:overflow-hidden", growFromTrigge
 // tint on them; their key caps take the red text always, and a red fill while
 // the row is highlighted.
 const menuRow =
-  "relative flex h-[30px] cursor-default items-center gap-2.5 rounded-md px-2 text-sm outline-hidden select-none data-inset:pl-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5 *:[svg]:text-muted-foreground data-[variant=destructive]:text-destructive-ink data-[variant=destructive]:*:[svg]:text-destructive-ink [&[data-variant=destructive]_[data-slot=kbd]]:text-destructive-ink [&[data-variant=destructive][data-highlighted]_[data-slot=kbd]]:bg-destructive/15 dark:[&[data-variant=destructive][data-highlighted]_[data-slot=kbd]]:bg-destructive/25"
+  "relative flex h-(--size-row) cursor-default items-center gap-2.5 rounded-md px-2 text-sm outline-hidden select-none data-inset:pl-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5 *:[svg]:text-muted-foreground data-[variant=destructive]:text-destructive-ink data-[variant=destructive]:*:[svg]:text-destructive-ink [&[data-variant=destructive]_[data-slot=kbd]]:text-destructive-ink [&[data-variant=destructive][data-highlighted]_[data-slot=kbd]]:bg-destructive/15 dark:[&[data-variant=destructive][data-highlighted]_[data-slot=kbd]]:bg-destructive/25"
 
 // The one hover highlight inside a menu's paper (António's fluid hover): it
 // follows the highlighted row, pointer and keyboard both, 150ms on the drum
@@ -48,7 +48,7 @@ function MenuGlide() {
 const menuRadioRow =
   "data-checked:bg-popover-selected data-checked:font-medium data-checked:data-highlighted:bg-popover-selected data-checked:*:[svg]:text-foreground"
 
-const menuLabel = "flex h-[26px] items-center px-2 text-xs text-muted-foreground data-inset:pl-8"
+const menuLabel = "flex h-(--size-row-label) items-center px-2 text-xs text-muted-foreground data-inset:pl-8"
 
 const menuSeparator = "-mx-1.5 my-1 h-px bg-popover-border"
 
