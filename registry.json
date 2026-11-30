@@ -102,6 +102,7 @@
           "size-pill": "22px",
           "size-thumb": "22px",
           "size-tick": "7px",
+          "size-step": "75px",
           "size-beak": "22px",
           "size-beak-tuck": "1.75px",
           "size-tooltip-y": "5px",
