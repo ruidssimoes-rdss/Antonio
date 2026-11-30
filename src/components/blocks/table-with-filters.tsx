@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import {
+  AsteriskIcon,
   CalendarIcon,
   HomeIcon,
   LogOutIcon,
@@ -17,6 +18,14 @@ import {
 } from "@/components/icons"
 import { AppShell, type AppShellNavItem, type AppShellPhoneLayout } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
@@ -25,24 +34,19 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/
 import { Field, FieldDescription, FieldGroup } from "@/components/ui/field"
 import { FilterAdd, FilterBar, FilterChip, FilterClear, FilterOptions } from "@/components/ui/filter-bar"
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
-import {
-  PageHeader,
-  PageHeaderActions,
-  PageHeaderContent,
-  PageHeaderDescription,
-  PageHeaderRow,
-  PageHeaderTitle,
-} from "@/components/ui/page-header"
+import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { SearchInput } from "@/components/ui/search-input"
-import { StatusDot } from "@/components/ui/status-dot"
 
-// Table with filters: the Maré bookings inside the App Shell. A Page Header
-// with the count and New booking, a Filter Bar and a Search Input over a
-// Data Table that pages its rows. A row, clicked or Enter, opens the booking
-// in the right panel; Esc closes it and focus goes back to the row. New
-// booking opens the takeover, a focused form over the whole shell.
+// Table with filters: the Maré bookings in the App Shell (Strip). The top
+// row: where the page sits, Search (by student or booking) and New booking.
+// The controls row: Columns, then the filters as chips, Add filter and
+// Clear all. Then the framed Data Table, paging its rows. A row, clicked or
+// Enter, opens the booking in the right panel; Esc closes it and focus goes
+// back to the row. New booking opens the takeover, a focused form over the
+// whole shell. On a phone the controls are Columns and Filters, and the
+// rows a list.
 
-type Status = "Confirmed" | "Weather hold" | "Cancelled"
+type Status = "Confirmed" | "Pending" | "Cancelled"
 type Level = "Beginner" | "Improver" | "Private"
 
 type Booking = {
@@ -59,18 +63,18 @@ type Booking = {
 
 const bookings: Booking[] = [
   { id: "MR-2041", student: "Marta Silva", school: "Ericeira", status: "Confirmed", instructor: "Miguel Costa", level: "Beginner", date: "2026-11-30T09:00", price: 45 },
-  { id: "MR-2042", student: "Duarte Pereira", school: "Peniche", status: "Weather hold", instructor: "Pedro Matos", level: "Improver", date: "2026-11-30T11:30", price: 55 },
+  { id: "MR-2042", student: "Duarte Pereira", school: "Peniche", status: "Pending", instructor: "Pedro Matos", level: "Improver", date: "2026-11-30T11:30", price: 55 },
   { id: "MR-2043", student: "Leonor Santos", school: "Costa da Caparica", status: "Confirmed", instructor: "Ana Vieira", level: "Private", date: "2026-12-01T08:30", price: 90 },
   { id: "MR-2044", student: "Gonçalo Martins", school: "Carcavelos", status: "Cancelled", instructor: "João Freitas", level: "Beginner", date: "2026-12-01T10:00", price: 45 },
   { id: "MR-2045", student: "Carolina Rocha", school: "Ericeira", status: "Confirmed", instructor: "Miguel Costa", level: "Improver", date: "2026-12-02T09:00", price: 55 },
   { id: "MR-2046", student: "Francisco Almeida", school: "Nazaré", status: "Confirmed", instructor: "Vasco Reis", level: "Private", date: "2026-12-02T14:00", price: 120 },
-  { id: "MR-2047", student: "Sofia Nunes", school: "Sagres", status: "Weather hold", instructor: "Luísa Brito", level: "Beginner", date: "2026-12-03T09:30", price: 45 },
+  { id: "MR-2047", student: "Sofia Nunes", school: "Sagres", status: "Pending", instructor: "Luísa Brito", level: "Beginner", date: "2026-12-03T09:30", price: 45 },
   { id: "MR-2048", student: "Henrique Gomes", school: "Carcavelos", status: "Confirmed", instructor: "João Freitas", level: "Improver", date: "2026-12-03T16:00", price: 55 },
   { id: "MR-2049", student: "Matilde Teixeira", school: "Peniche", status: "Confirmed", instructor: "Pedro Matos", level: "Beginner", date: "2026-12-04T10:30", price: 45 },
   { id: "MR-2050", student: "Rodrigo Pinto", school: "Ericeira", status: "Cancelled", instructor: "Miguel Costa", level: "Private", date: "2026-12-04T15:00", price: 90 },
   { id: "MR-2051", student: "Mariana Cardoso", school: "Costa da Caparica", status: "Confirmed", instructor: "Ana Vieira", level: "Improver", date: "2026-12-05T09:00", price: 55 },
   { id: "MR-2052", student: "Afonso Moreira", school: "Sagres", status: "Confirmed", instructor: "Luísa Brito", level: "Improver", date: "2026-12-05T11:00", price: 55 },
-  { id: "MR-2053", student: "Catarina Correia", school: "Nazaré", status: "Weather hold", instructor: "Vasco Reis", level: "Beginner", date: "2026-12-06T10:00", price: 45 },
+  { id: "MR-2053", student: "Catarina Correia", school: "Nazaré", status: "Pending", instructor: "Vasco Reis", level: "Beginner", date: "2026-12-06T10:00", price: 45 },
   { id: "MR-2054", student: "Tomás Amaro", school: "Ericeira", status: "Confirmed", instructor: "Miguel Costa", level: "Beginner", date: "2026-12-06T12:30", price: 45 },
   { id: "MR-2055", student: "Rita Fonseca", school: "Carcavelos", status: "Confirmed", instructor: "João Freitas", level: "Private", date: "2026-12-07T08:00", price: 90 },
   { id: "MR-2056", student: "Inês Lopes", school: "Ericeira", status: "Confirmed", instructor: "Miguel Costa", level: "Improver", date: "2026-12-07T10:30", price: 55 },
@@ -78,10 +82,10 @@ const bookings: Booking[] = [
   { id: "MR-2058", student: "Beatriz Carvalho", school: "Sagres", status: "Cancelled", instructor: "Luísa Brito", level: "Private", date: "2026-12-08T13:00", price: 90 },
 ]
 
-const tones: Record<Status, "success" | "warning" | "neutral"> = {
+const tones: Record<Status, "success" | "warning" | "destructive"> = {
   Confirmed: "success",
-  "Weather hold": "warning",
-  Cancelled: "neutral",
+  Pending: "warning",
+  Cancelled: "destructive",
 }
 
 const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
@@ -107,7 +111,11 @@ const columns = helper.columns([
   helper.accessor("status", {
     header: "Status",
     meta: { kind: "status" },
-    cell: ({ getValue }) => <StatusDot tone={tones[getValue()]}>{getValue()}</StatusDot>,
+    cell: ({ getValue }) => (
+      <Badge look="status" tone={tones[getValue()]}>
+        {getValue()}
+      </Badge>
+    ),
   }),
   helper.accessor("instructor", {
     header: "Instructor",
@@ -120,24 +128,28 @@ const columns = helper.columns([
   }),
   helper.accessor("date", {
     header: "Date",
-    meta: { kind: "date" },
-    cell: ({ getValue }) => <span className="tabular-nums">{formatDate(getValue())}</span>,
+    meta: { kind: "date", numeric: true },
+    cell: ({ getValue }) => formatDate(getValue()),
   }),
   helper.accessor("price", {
     header: "Price",
-    meta: { kind: "number", align: "end" },
-    cell: ({ getValue }) => <span className="tabular-nums">{euros.format(getValue())}</span>,
+    meta: { kind: "number", align: "end", numeric: true },
+    cell: ({ getValue }) => euros.format(getValue()),
   }),
 ])
 
 const filterFields = [
-  { field: "Status", options: ["Confirmed", "Weather hold", "Cancelled"] },
+  { field: "Status", options: ["Confirmed", "Pending", "Cancelled"] },
   { field: "Level", options: ["Beginner", "Improver", "Private"] },
   { field: "School", options: ["Ericeira", "Peniche", "Costa da Caparica", "Carcavelos", "Nazaré", "Sagres"] },
 ] as const
 
 type Filter = { field: (typeof filterFields)[number]["field"]; value: string }
 
+// The Strip sidebar's rows; Settings is pinned at its foot.
+const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
+
+// Rail's rows, for App Shell's Phone section, which shows Rail's phone layouts.
 const sections = [
   { label: "Overview", icon: HomeIcon },
   { label: "Bookings", icon: CalendarIcon, count: "104" },
@@ -186,7 +198,7 @@ function matches(booking: Booking, filters: Filter[], search: string) {
 // phoneLayout is for App Shell's Phone section only (the layout, with the
 // page's action in the bar); unset, the phone gets the shell's default.
 function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: AppShellPhoneLayout["layout"] } = {}) {
-  const [filters, setFilters] = React.useState<Filter[]>([{ field: "Status", value: "Confirmed" }])
+  const [filters, setFilters] = React.useState<Filter[]>([{ field: "Level", value: "Beginner" }])
   const [search, setSearch] = React.useState("")
   const [openId, setOpenId] = React.useState<string | null>(null)
   const [booking, setBooking] = React.useState(false)
@@ -201,13 +213,28 @@ function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: AppShellPhoneLay
         : [...current, { field, value }]
     )
 
-  const nav: AppShellNavItem[] = sections.map((section) => ({ ...section, active: section.label === "Bookings" }))
+  const rail = Boolean(phoneLayout)
+  const nav: AppShellNavItem[] = rail
+    ? sections.map((section) => ({ ...section, active: section.label === "Bookings" }))
+    : stripNav.map((label) => ({ label, count: label === "Bookings" ? "104" : undefined, active: label === "Bookings" }))
+
+  const filterChoices = filterFields.map(({ field, options }) => (
+    <FilterOptions
+      key={field}
+      field={field}
+      options={[...options]}
+      selected={filters.filter((filter) => filter.field === field).map((filter) => filter.value)}
+      onToggle={(value) => toggle(field, value)}
+    />
+  ))
 
   return (
     <AppShell
       id="mare-bookings"
-      brand={{ name: "Maré", detail: "Admin", logo: <WavesIcon /> }}
+      look={rail ? "rail" : "strip"}
+      brand={rail ? { name: "Maré", detail: "Admin", logo: <WavesIcon /> } : { name: "Maré", logo: <AsteriskIcon /> }}
       nav={nav}
+      settings={{ label: "Settings" }}
       account={account}
       title="Bookings"
       phoneLayout={
@@ -217,16 +244,20 @@ function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: AppShellPhoneLay
         }
       }
       header={
-        <PageHeader>
-          <PageHeaderRow>
-            <PageHeaderContent>
-              <PageHeaderTitle>Bookings</PageHeaderTitle>
-              <PageHeaderDescription>
-                {shown.length} of {bookings.length} this fortnight
-              </PageHeaderDescription>
-            </PageHeaderContent>
-            <PageHeaderActions primary={{ label: "New booking", icon: PlusIcon, onClick: () => setBooking(true) }} />
-          </PageHeaderRow>
+        <PageHeader look="toprow">
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink href="#">Bookings</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator>/</BreadcrumbSeparator>
+              <BreadcrumbItem>
+                <BreadcrumbPage>Overview</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+          <SearchInput aria-label="Search bookings" placeholder="Search" value={search} onValueChange={setSearch} />
+          <PageHeaderActions primary={{ label: "New booking", onClick: () => setBooking(true) }} />
         </PageHeader>
       }
       takeover={{
@@ -264,12 +295,14 @@ function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: AppShellPhoneLay
                 <DescriptionItem>
                   <DescriptionTerm>Status</DescriptionTerm>
                   <DescriptionDetails>
-                    <StatusDot tone={tones[open.status]}>{open.status}</StatusDot>
+                    <Badge look="status" tone={tones[open.status]}>
+                      {open.status}
+                    </Badge>
                   </DescriptionDetails>
                 </DescriptionItem>
                 <DescriptionItem>
                   <DescriptionTerm>When</DescriptionTerm>
-                  <DescriptionDetails className="tabular-nums">{formatDate(open.date)}</DescriptionDetails>
+                  <DescriptionDetails numeric>{formatDate(open.date)}</DescriptionDetails>
                 </DescriptionItem>
                 <DescriptionItem>
                   <DescriptionTerm>Level</DescriptionTerm>
@@ -283,7 +316,7 @@ function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: AppShellPhoneLay
                 </DescriptionItem>
                 <DescriptionItem>
                   <DescriptionTerm>Price</DescriptionTerm>
-                  <DescriptionDetails className="tabular-nums">{euros.format(open.price)}</DescriptionDetails>
+                  <DescriptionDetails numeric>{euros.format(open.price)}</DescriptionDetails>
                 </DescriptionItem>
               </DescriptionList>
               <div className="flex gap-2">
@@ -295,68 +328,64 @@ function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: AppShellPhoneLay
         }
       }
     >
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center gap-3">
-          <SearchInput
-            aria-label="Search students"
-            placeholder="Search students"
-            value={search}
-            onValueChange={setSearch}
-            className="w-full sm:w-64"
-          />
-          <FilterBar aria-label="Filters for bookings" className="flex-1">
-            {filters.map((filter) => (
-              <FilterChip
-                key={`${filter.field}-${filter.value}`}
-                field={filter.field}
-                value={filter.value}
-                onRemove={() => {
-                  toggle(filter.field, filter.value)
-                  addFilter.current?.focus()
-                }}
-              />
-            ))}
-            <FilterAdd triggerRef={addFilter}>
-              {filterFields.map(({ field, options }) => (
-                <FilterOptions
-                  key={field}
-                  field={field}
-                  options={[...options]}
-                  selected={filters.filter((filter) => filter.field === field).map((filter) => filter.value)}
-                  onToggle={(value) => toggle(field, value)}
+      <DataTable
+        id="mare-bookings-table"
+        columns={columns}
+        data={shown}
+        getRowId={(booking) => booking.id}
+        pageSize={8}
+        onRowClick={(booking) => setOpenId(booking.id)}
+        toolbar="columns"
+        controls={
+          <>
+            <FilterBar size="default" aria-label="Filters for bookings" className="hidden justify-end md:flex">
+              {filters.map((filter) => (
+                <FilterChip
+                  key={`${filter.field}-${filter.value}`}
+                  field={filter.field}
+                  value={filter.value}
+                  onRemove={() => {
+                    toggle(filter.field, filter.value)
+                    addFilter.current?.focus()
+                  }}
                 />
               ))}
-            </FilterAdd>
-            {filters.length > 0 && (
-              <FilterClear
-                onClick={() => {
-                  setFilters([])
-                  addFilter.current?.focus()
-                }}
-              />
-            )}
-          </FilterBar>
-        </div>
-        <DataTable
-          id="mare-bookings-table"
-          columns={columns}
-          data={shown}
-          getRowId={(booking) => booking.id}
-          pageSize={8}
-          onRowClick={(booking) => setOpenId(booking.id)}
-          empty={
-            <Empty className="py-10">
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <SearchIcon />
-                </EmptyMedia>
-                <EmptyTitle>No booking matches</EmptyTitle>
-                <EmptyDescription>Try another name, or clear the filters.</EmptyDescription>
-              </EmptyHeader>
-            </Empty>
-          }
-        />
-      </div>
+              <FilterAdd triggerRef={addFilter}>{filterChoices}</FilterAdd>
+              {filters.length > 0 && (
+                <FilterClear
+                  onClick={() => {
+                    setFilters([])
+                    addFilter.current?.focus()
+                  }}
+                />
+              )}
+            </FilterBar>
+            <FilterBar size="default" aria-label="Filters for bookings" className="md:hidden">
+              <FilterAdd label={filters.length ? `Filters, ${filters.length}` : "Filters"}>{filterChoices}</FilterAdd>
+            </FilterBar>
+          </>
+        }
+        phoneRow={(booking) => ({
+          title: booking.student,
+          description: formatDate(booking.date),
+          end: (
+            <Badge look="status" tone={tones[booking.status]}>
+              {booking.status}
+            </Badge>
+          ),
+        })}
+        empty={
+          <Empty className="py-10">
+            <EmptyHeader>
+              <EmptyMedia>
+                <SearchIcon />
+              </EmptyMedia>
+              <EmptyTitle>No booking matches</EmptyTitle>
+              <EmptyDescription>Try another name, or clear the filters.</EmptyDescription>
+            </EmptyHeader>
+          </Empty>
+        }
+      />
     </AppShell>
   )
 }
