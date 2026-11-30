@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+import { rowStack } from "../../demos/row"
 import { getPiece, pieces } from "../../pieces"
 
 export function generateStaticParams() {
@@ -22,7 +23,7 @@ export default async function PiecePreview({ params }: PageProps<"/library/[slug
 
   return (
     <main className="flex min-h-dvh items-center justify-center bg-background p-10">
-      <div className="flex w-full max-w-[652px] flex-col gap-6">
+      <div className={`flex w-full max-w-[652px] flex-col gap-6 ${rowStack}`}>
         <Demo />
       </div>
     </main>

@@ -20,12 +20,6 @@ import {
 
 import { Row } from "./row"
 
-const smallCards = [
-  { title: "Bookings", body: "312 lessons booked for December." },
-  { title: "Schools", body: "Six schools, from Ericeira to Sagres." },
-  { title: "Releases", body: "Maré 2.4 is next. Tag due Fri 4 Dec." },
-]
-
 // Ericeira at dawn, drawn from the theme's tokens, as on Image Compare.
 function Dawn({ id }: { id: string }) {
   return (
@@ -50,159 +44,99 @@ function Dawn({ id }: { id: string }) {
   )
 }
 
-// A to E: both looks and both slots, each from the piece.
-const looks = [
-  {
-    letter: "A",
-    name: "Default",
-    card: (
-      <Card>
-        <CardHeader>
-          <CardTitle>Ericeira, Saturday</CardTitle>
-          <CardAction>
-            <Button variant="ghost" size="icon" aria-label="Ericeira actions">
-              <MoreHorizontalIcon />
-            </Button>
-          </CardAction>
-        </CardHeader>
-        <CardContent>12 lessons booked, 3 on weather hold.</CardContent>
-        <CardFooter>
-          <Button>Open</Button>
-        </CardFooter>
-      </Card>
-    ),
-  },
-  {
-    letter: "B",
-    name: "Plain",
-    card: (
-      <Card look="plain">
-        <CardHeader>
-          <CardTitle>Ericeira, Saturday</CardTitle>
-          <CardDescription>12 lessons booked, 3 on weather hold.</CardDescription>
-        </CardHeader>
-      </Card>
-    ),
-  },
-  {
-    letter: "C",
-    name: "Icon",
-    card: (
-      <Card>
-        <CardHeader>
-          <CardIcon>
-            <WavesIcon />
-          </CardIcon>
-          <CardTitle>Ericeira, Saturday</CardTitle>
-          <CardDescription>Swell 1.2 m, offshore</CardDescription>
-        </CardHeader>
-        <CardContent>12 lessons booked, 3 on weather hold.</CardContent>
-        <CardFooter>
-          <Button>Open</Button>
-        </CardFooter>
-      </Card>
-    ),
-  },
-  {
-    letter: "D",
-    name: "Media",
-    card: (
-      <Card>
-        <CardMedia>
-          <Dawn id="card-d" />
-        </CardMedia>
-        <CardHeader>
-          <CardTitle>Ericeira, Saturday</CardTitle>
-        </CardHeader>
-        <CardContent>12 lessons booked, 3 on weather hold.</CardContent>
-        <CardFooter>
-          <Button>Open</Button>
-        </CardFooter>
-      </Card>
-    ),
-  },
-  {
-    letter: "E",
-    name: "Plain with media",
-    card: (
-      <Card look="plain">
-        <CardMedia>
-          <Dawn id="card-e" />
-        </CardMedia>
-        <CardHeader>
-          <CardTitle>Ericeira, Saturday</CardTitle>
-          <CardDescription>12 lessons booked, 3 on weather hold.</CardDescription>
-        </CardHeader>
-      </Card>
-    ),
-  },
-]
-
 function CardDemo() {
   return (
     <>
-    <Row label="With action and footer">
-      <Card className="w-[400px]">
-        <CardHeader>
-          <CardTitle>Maré 2.4</CardTitle>
-          <CardAction>
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Maré 2.4 actions"
-                  />
-                }
-              >
-                <MoreHorizontalIcon />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-40">
-                <DropdownMenuItem>Rename</DropdownMenuItem>
-                <DropdownMenuItem>Duplicate</DropdownMenuItem>
-                <DropdownMenuItem variant="destructive">
-                  Delete
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </CardAction>
-        </CardHeader>
-        <CardContent>
-          New booking flow and weather holds. Tag due Fri 4 Dec.
-        </CardContent>
-        <CardFooter>
-          <Button variant="secondary" size="icon" aria-label="View">
-            <EyeIcon />
-          </Button>
-          <Button>Export</Button>
-        </CardFooter>
-      </Card>
-    </Row>
-    <Row label="No footer">
-      <div className="grid w-full grid-cols-1 gap-3 md:grid-cols-3">
-        {smallCards.map(({ title, body }) => (
-          <Card key={title}>
-            <CardHeader>
-              <CardTitle>{title}</CardTitle>
-            </CardHeader>
-            <CardContent>{body}</CardContent>
-          </Card>
-        ))}
-      </div>
-    </Row>
-    <Row label="Looks and slots: A default, B plain, C icon, D media, E plain with media">
-      <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {looks.map(({ letter, name, card }) => (
-          <div key={letter} className="flex flex-col gap-2">
-            <p className="text-xs text-muted-foreground">
-              <span className="font-medium text-foreground">{letter}</span> {name}
-            </p>
-            {card}
-          </div>
-        ))}
-      </div>
-    </Row>
+      <Row label="With action and footer">
+        <Card className="w-100 max-w-full">
+          <CardHeader>
+            <CardTitle>Maré 2.4</CardTitle>
+            <CardDescription>New booking flow and weather holds. Tag due Fri 4 Dec.</CardDescription>
+            <CardAction>
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={<Button variant="ghost" size="icon" aria-label="Maré 2.4 actions" />}
+                >
+                  <MoreHorizontalIcon />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-40">
+                  <DropdownMenuItem>Rename</DropdownMenuItem>
+                  <DropdownMenuItem>Duplicate</DropdownMenuItem>
+                  <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </CardAction>
+          </CardHeader>
+          <CardFooter>
+            <Button variant="secondary" size="icon" aria-label="View">
+              <EyeIcon />
+            </Button>
+            <Button>Export</Button>
+          </CardFooter>
+        </Card>
+      </Row>
+      <Row label="A Default">
+        <Card className="w-75 max-w-full">
+          <CardHeader>
+            <CardTitle>Ericeira, Saturday</CardTitle>
+            <CardDescription>12 lessons booked, 3 on weather hold.</CardDescription>
+          </CardHeader>
+          <CardFooter>
+            <Button>Open</Button>
+            <Button variant="secondary" size="icon" aria-label="Ericeira actions">
+              <MoreHorizontalIcon />
+            </Button>
+          </CardFooter>
+        </Card>
+      </Row>
+      <Row label="B Plain">
+        <Card look="plain" className="w-75 max-w-full">
+          <CardHeader>
+            <CardTitle>Ericeira, Saturday</CardTitle>
+            <CardDescription>12 lessons booked, 3 on weather hold.</CardDescription>
+          </CardHeader>
+        </Card>
+      </Row>
+      <Row label="C Icon">
+        <Card className="w-75 max-w-full">
+          <CardHeader>
+            <CardTitle>Ericeira, Saturday</CardTitle>
+            <CardDescription>Swell 1.2 m, offshore</CardDescription>
+            <CardIcon>
+              <WavesIcon />
+            </CardIcon>
+          </CardHeader>
+          <CardContent className="text-muted-foreground">12 lessons booked, 3 on weather hold.</CardContent>
+          <CardFooter>
+            <Button>Open</Button>
+          </CardFooter>
+        </Card>
+      </Row>
+      <Row label="D Media">
+        <Card className="w-100 max-w-full">
+          <CardMedia>
+            <Dawn id="card-d" />
+          </CardMedia>
+          <CardHeader>
+            <CardTitle>Ericeira, Saturday</CardTitle>
+            <CardDescription>12 lessons booked, 3 on weather hold.</CardDescription>
+          </CardHeader>
+          <CardFooter>
+            <Button>Open</Button>
+          </CardFooter>
+        </Card>
+      </Row>
+      <Row label="E Plain with media">
+        <Card look="plain" className="w-100 max-w-full">
+          <CardMedia>
+            <Dawn id="card-e" />
+          </CardMedia>
+          <CardHeader>
+            <CardTitle>Ericeira, Saturday</CardTitle>
+            <CardDescription>12 lessons booked, 3 on weather hold.</CardDescription>
+          </CardHeader>
+        </Card>
+      </Row>
     </>
   )
 }

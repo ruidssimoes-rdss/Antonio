@@ -44,6 +44,10 @@ const batch16 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch17 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
 
+// Batch 23, 30 Nov 2026.
+const batch23 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
+
 // Batch 21, 30 Nov 2026.
 const batch21 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
@@ -169,15 +173,23 @@ const marks: Mark[] = [
     "library/app-shell",
     "blocks/settings",
     "blocks/table-with-filters",
-    "blocks/dashboard-header",
     "blocks/empty-states",
     // Parts 7 and 8: prices at 32, the footer's top line, the plain steps'
     // ticks, the Scroll Progress demo's width.
-    "blocks/pricing",
     "blocks/footer",
     "blocks/steps",
     "library/stepper",
     "library/scroll-progress",
+  ]),
+  // Batch 23: the Card rebuild (one left edge, even padding, no title band or
+  // footer strip), and the pages whose cards follow it. These replace the
+  // Batch 21 entries for Dashboard header and Pricing.
+  ...batch23("updated", [
+    "library/card",
+    "library/stat-card",
+    "blocks/dashboard-header",
+    "blocks/feature-grid",
+    "blocks/pricing",
   ]),
 ]
 
