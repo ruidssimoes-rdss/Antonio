@@ -80,7 +80,7 @@ function SearchInput({
       )}
     >
       <InputGroupAddon
-        className={cn(expandable && "transition-[padding] duration-quick ease-even motion-reduce:transition-none", closed && "pl-[5px]")}
+        className={cn(expandable && "transition-[padding] duration-quick ease-even motion-reduce:transition-none", closed && "pl-1.25")}
       >
         <SearchIcon />
       </InputGroupAddon>

@@ -89,8 +89,8 @@ function useTickVisibility() {
 // Across a vertical area the ticks are wide; along a horizontal one, tall.
 function tickClass(distance: number, axis: Axis) {
   const tone = distance === 0 ? "bg-foreground" : "bg-muted-foreground/60"
-  if (axis === "x") return cn("w-0.5", distance === 0 ? "h-3.5" : distance === 1 ? "h-2.5" : "h-[7px]", tone)
-  return cn("h-0.5", distance === 0 ? "w-3.5" : distance === 1 ? "w-2.5" : "w-[7px]", tone)
+  if (axis === "x") return cn("w-0.5", distance === 0 ? "h-3.5" : distance === 1 ? "h-2.5" : "h-1.75", tone)
+  return cn("h-0.5", distance === 0 ? "w-3.5" : distance === 1 ? "w-2.5" : "w-1.75", tone)
 }
 
 // Ripple: ticks arrive from where the user is, 20ms per step outward, and
@@ -123,7 +123,7 @@ function Ticks({
       aria-hidden="true"
       data-slot="scroll-progress-ticks"
       className={cn(
-        "pointer-events-none flex gap-[11px]",
+        "pointer-events-none flex gap-2.75",
         axis === "y" ? "flex-col items-end" : "flex-row items-end",
         className
       )}

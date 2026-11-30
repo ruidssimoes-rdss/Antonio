@@ -44,7 +44,7 @@ function AnimatedIconsStage() {
                 href="#"
                 aria-label={label}
                 onClick={(event) => event.preventDefault()}
-                className="inline-flex h-[22px] min-w-6 items-center justify-center rounded-md px-2.5 text-foreground hover:bg-muted"
+                className="inline-flex h-(--size-pill) min-w-6 items-center justify-center rounded-md px-2.5 text-foreground hover:bg-muted"
               >
                 <AnimatedIcon name={name} className="size-3.5" />
               </a>

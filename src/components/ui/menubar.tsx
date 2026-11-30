@@ -35,7 +35,7 @@ function Menubar({ className, children, ref, ...props }: MenubarPrimitive.Props)
       ref={useMergedRefs(hover, ref)}
       data-slot="menubar"
       className={cn(
-        "relative flex h-7 items-center gap-0.5 rounded-lg border p-[3px]",
+        "relative flex h-7 items-center gap-0.5 rounded-lg border p-0.75",
         className
       )}
       {...props}
@@ -70,7 +70,7 @@ function MenubarTrigger({
     <DropdownMenuTrigger
       data-slot="menubar-trigger"
       className={cn(
-        "relative flex items-center rounded-sm px-1.5 py-[2px] text-sm font-medium outline-hidden select-none aria-expanded:bg-muted",
+        "relative flex items-center rounded-sm px-1.5 py-0.5 text-sm font-medium outline-hidden select-none aria-expanded:bg-muted",
         className
       )}
       {...props}

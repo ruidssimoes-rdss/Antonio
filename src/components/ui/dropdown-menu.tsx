@@ -67,9 +67,9 @@ function MenuSwitchMark() {
     <span
       aria-hidden="true"
       data-slot="menu-switch-mark"
-      className="relative ml-auto inline-flex h-[14px] w-[24px] shrink-0 items-center rounded-md border border-transparent bg-control-edge transition-all group-data-checked/menu-check:bg-primary"
+      className="relative ml-auto inline-flex h-3.5 w-6 shrink-0 items-center rounded-md border border-transparent bg-control-edge transition-all group-data-checked/menu-check:bg-primary"
     >
-      <span className="pointer-events-none block size-3 translate-x-0 rounded-sm bg-background transition-transform group-data-checked/menu-check:translate-x-[calc(100%-2px)] group-data-checked/menu-check:bg-primary-foreground dark:bg-muted-foreground dark:group-data-checked/menu-check:bg-primary-foreground" />
+      <span className="pointer-events-none block size-3 translate-x-0 rounded-sm bg-background transition-transform group-data-checked/menu-check:translate-x-[calc(100%-(--spacing(0.5)))] group-data-checked/menu-check:bg-primary-foreground dark:bg-muted-foreground dark:group-data-checked/menu-check:bg-primary-foreground" />
     </span>
   )
 }
@@ -213,7 +213,7 @@ function DropdownMenuSubContent({
   return (
     <DropdownMenuContent
       data-slot="dropdown-menu-sub-content"
-      className={cn("w-auto min-w-[96px]", className)}
+      className={cn("w-auto min-w-24", className)}
       align={align}
       alignOffset={alignOffset}
       side={side}

@@ -171,7 +171,7 @@ function ContextMenuSubContent({
   return (
     <ContextMenuContent
       data-slot="context-menu-sub-content"
-      className={cn("w-auto min-w-[96px]", className)}
+      className={cn("w-auto min-w-24", className)}
       side="right"
       {...props}
     />

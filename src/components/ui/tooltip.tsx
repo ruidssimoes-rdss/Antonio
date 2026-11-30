@@ -34,7 +34,7 @@ function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
 // beak opens: no seam.
 function TooltipBeak() {
   return (
-    <TooltipPrimitive.Arrow className="group/beak absolute z-50 flex items-center justify-center data-[side=bottom]:bottom-[calc(100%-1.75px)] data-[side=bottom]:h-2 data-[side=bottom]:w-[22px] data-[side=inline-end]:right-[calc(100%-1.75px)] data-[side=inline-end]:h-[22px] data-[side=inline-end]:w-2 data-[side=inline-start]:left-[calc(100%-1.75px)] data-[side=inline-start]:h-[22px] data-[side=inline-start]:w-2 data-[side=left]:left-[calc(100%-1.75px)] data-[side=left]:h-[22px] data-[side=left]:w-2 data-[side=right]:right-[calc(100%-1.75px)] data-[side=right]:h-[22px] data-[side=right]:w-2 data-[side=top]:top-[calc(100%-1.75px)] data-[side=top]:h-2 data-[side=top]:w-[22px]">
+    <TooltipPrimitive.Arrow className="group/beak absolute z-50 flex items-center justify-center data-[side=bottom]:bottom-[calc(100%-var(--size-beak-tuck))] data-[side=bottom]:h-2 data-[side=bottom]:w-(--size-beak) data-[side=inline-end]:right-[calc(100%-var(--size-beak-tuck))] data-[side=inline-end]:h-(--size-beak) data-[side=inline-end]:w-2 data-[side=inline-start]:left-[calc(100%-var(--size-beak-tuck))] data-[side=inline-start]:h-(--size-beak) data-[side=inline-start]:w-2 data-[side=left]:left-[calc(100%-var(--size-beak-tuck))] data-[side=left]:h-(--size-beak) data-[side=left]:w-2 data-[side=right]:right-[calc(100%-var(--size-beak-tuck))] data-[side=right]:h-(--size-beak) data-[side=right]:w-2 data-[side=top]:top-[calc(100%-var(--size-beak-tuck))] data-[side=top]:h-2 data-[side=top]:w-(--size-beak)">
       <svg
         width="22"
         height="8"
@@ -97,12 +97,12 @@ function TooltipContent({
           {...reducedScope}
           data-slot="tooltip-content"
           className={cn(
-            "z-50 w-fit max-w-xs rounded-lg border border-tooltip-border/80 bg-tooltip/55 bg-(image:--grain) px-2.5 text-xs text-tooltip-foreground shadow-2xs backdrop-blur-[6px] dark:shadow-none **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm **:data-[slot=kbd]:bg-muted! **:data-[slot=kbd]:text-muted-foreground!",
+            "z-50 w-fit max-w-xs rounded-lg border border-tooltip-border/80 bg-tooltip/55 bg-(image:--grain) px-2.5 text-xs text-tooltip-foreground shadow-2xs backdrop-blur-(--blur-glass) dark:shadow-none **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm **:data-[slot=kbd]:bg-muted! **:data-[slot=kbd]:text-muted-foreground!",
             // Grows from its trigger (growFromTrigger in use-genie.ts).
             growFromTrigger,
             hint
-              ? "flex flex-col py-[7px]"
-              : "inline-flex items-center gap-1.5 py-[5px] has-data-[slot=kbd]:pr-1.5",
+              ? "flex flex-col py-(--size-tooltip-y-stacked)"
+              : "inline-flex items-center gap-1.5 py-(--size-tooltip-y) has-data-[slot=kbd]:pr-1.5",
             className
           )}
           {...props}

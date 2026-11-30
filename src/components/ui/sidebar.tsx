@@ -248,7 +248,7 @@ function Sidebar({
             : "transition-[left,right,width] duration-move ease-even motion-reduce:transition-none",
           // Adjust the padding for floating and inset variants.
           variant === "floating" || variant === "inset"
-            ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
+            ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+(--spacing(0.5)))]"
             : "group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l",
           className
         )}
@@ -320,7 +320,7 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
       onClick={toggleSidebar}
       title="Toggle Sidebar"
       className={cn(
-        "absolute inset-y-0 z-20 hidden w-4 transition-all duration-quick ease-even group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-[2px] hover:after:bg-sidebar-border sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2",
+        "absolute inset-y-0 z-20 hidden w-4 transition-all duration-quick ease-even group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-0.5 hover:after:bg-sidebar-border sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2",
         "in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize",
         "[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize",
         "group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full hover:group-data-[collapsible=offcanvas]:bg-sidebar",
@@ -417,7 +417,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
 const groupFold = cn(
   "[&>[data-slot=collapsible-content]]:grid [&>[data-slot=collapsible-content]]:grid-rows-[1fr] [&>[data-slot=collapsible-content]]:transition-[grid-template-rows,opacity] [&>[data-slot=collapsible-content]]:duration-move [&>[data-slot=collapsible-content]]:ease-even motion-reduce:[&>[data-slot=collapsible-content]]:transition-none",
   "[&>[data-slot=collapsible-content][data-starting-style]]:grid-rows-[0fr] [&>[data-slot=collapsible-content][data-starting-style]]:opacity-0 [&>[data-slot=collapsible-content][data-ending-style]]:grid-rows-[0fr] [&>[data-slot=collapsible-content][data-ending-style]]:opacity-0",
-  "[&>[data-slot=collapsible-content]>*]:min-h-0 [&>[data-slot=collapsible-content]>*]:overflow-clip [&>[data-slot=collapsible-content]>*]:[overflow-clip-margin:4px]",
+  "[&>[data-slot=collapsible-content]>*]:min-h-0 [&>[data-slot=collapsible-content]>*]:overflow-clip [&>[data-slot=collapsible-content]>*]:[overflow-clip-margin:--spacing(1)]",
   "[&>[aria-expanded]>svg:last-child]:transition-transform [&>[aria-expanded]>svg:last-child]:duration-move [&>[aria-expanded]>svg:last-child]:ease-even motion-reduce:[&>[aria-expanded]>svg:last-child]:transition-none [&>[aria-expanded=true]>svg:last-child]:rotate-180"
 )
 

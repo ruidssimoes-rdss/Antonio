@@ -1669,10 +1669,10 @@ function MarkerMini() {
 // with the dropdown-menu.tsx paper and rows. Awake: the highlight glides from
 // New booking to Duplicate.
 function MenubarMini({ awake }: MiniatureProps) {
-  const trigger = "relative flex items-center rounded-sm px-1.5 py-[2px] text-sm font-medium outline-hidden select-none"
+  const trigger = "relative flex items-center rounded-sm px-1.5 py-0.5 text-sm font-medium outline-hidden select-none"
   return (
     <div className="flex flex-col items-start gap-2">
-      <div className="relative flex h-7 items-center gap-0.5 rounded-lg border p-[3px]">
+      <div className="relative flex h-7 items-center gap-0.5 rounded-lg border p-0.75">
         <span className={cn(trigger, "bg-muted")}>File</span>
         <span className={trigger}>View</span>
         <span className={trigger}>Schools</span>
@@ -2702,10 +2702,10 @@ function ToolbarMini({ awake }: MiniaturePropsD) {
 // from tooltip.tsx (TooltipContent, TooltipBeak), above the real trigger.
 function TooltipMini() {
   return (
-    <div className="flex flex-col items-center gap-[9px]">
-      <div className="relative z-50 inline-flex w-fit max-w-xs items-center gap-1.5 rounded-lg border border-tooltip-border/80 bg-tooltip/55 bg-(image:--grain) px-2.5 py-[5px] text-xs text-tooltip-foreground shadow-2xs backdrop-blur-[6px] dark:shadow-none">
+    <div className="flex flex-col items-center gap-2.25">
+      <div className="relative z-50 inline-flex w-fit max-w-xs items-center gap-1.5 rounded-lg border border-tooltip-border/80 bg-tooltip/55 bg-(image:--grain) px-2.5 py-(--size-tooltip-y) text-xs text-tooltip-foreground shadow-2xs backdrop-blur-(--blur-glass) dark:shadow-none">
         Adds the Beginner lesson to Sat 5 Dec
-        <span className="absolute top-[calc(100%-1.75px)] left-1/2 z-50 flex h-2 w-[22px] -translate-x-1/2 items-center justify-center">
+        <span className="absolute top-[calc(100%-var(--size-beak-tuck))] left-1/2 z-50 flex h-2 w-(--size-beak) -translate-x-1/2 items-center justify-center">
           <svg width="22" height="8" viewBox="0 0 31 11" preserveAspectRatio="none" aria-hidden="true" className="shrink-0">
             <path
               className="fill-[color-mix(in_oklab,var(--tooltip)_55%,var(--background))]"
@@ -2845,7 +2845,7 @@ function BeachMini({ graded }: { graded: boolean }) {
 function ImageCompareMini({ awake }: MiniatureProps) {
   const position = awake ? 68 : 40
   const move = "duration-move ease-drum"
-  const label = "absolute rounded-md bg-background/80 px-2 py-0.5 text-xs text-foreground backdrop-blur-[6px]"
+  const label = "absolute rounded-md bg-background/80 px-2 py-0.5 text-xs text-foreground backdrop-blur-(--blur-glass)"
   return (
     <div className="relative isolate aspect-[3/2] w-72 overflow-hidden rounded-xl border">
       <div className="absolute inset-0 [&>*]:size-full">
@@ -2867,7 +2867,7 @@ function ImageCompareMini({ awake }: MiniatureProps) {
         style={{ left: `${position}%` }}
         className={cn("absolute top-1/2 flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center transition-[left]", move)}
       >
-        <span className="flex h-[22px] w-3.5 items-center justify-center rounded-thumb bg-background shadow-thumb dark:bg-foreground">
+        <span className="flex h-(--size-thumb) w-3.5 items-center justify-center rounded-thumb bg-background shadow-thumb dark:bg-foreground">
           <span className="h-2 w-px bg-control-edge" />
         </span>
       </div>

@@ -67,7 +67,7 @@ function ImageCompare({
   }
 
   const cut = vertical ? `inset(0 0 ${100 - position}% 0)` : `inset(0 ${100 - position}% 0 0)`
-  const label = "pointer-events-none absolute rounded-md bg-background/80 px-2 py-0.5 text-xs text-foreground backdrop-blur-[6px]"
+  const label = "pointer-events-none absolute rounded-md bg-background/80 px-2 py-0.5 text-xs text-foreground backdrop-blur-(--blur-glass)"
 
   return (
     <div
@@ -124,7 +124,7 @@ function ImageCompare({
         <span
           className={cn(
             "flex items-center justify-center rounded-thumb bg-background shadow-thumb group-focus-visible/handle:outline-(length:--size-focus) group-focus-visible/handle:outline-offset-1 group-focus-visible/handle:outline-ring group-focus-visible/handle:outline-solid dark:bg-foreground",
-            vertical ? "h-3.5 w-[22px]" : "h-[22px] w-3.5"
+            vertical ? "h-3.5 w-(--size-thumb)" : "h-(--size-thumb) w-3.5"
           )}
         >
           <span className={cn("bg-control-edge", vertical ? "h-px w-2" : "h-2 w-px")} />
