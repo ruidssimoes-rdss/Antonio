@@ -48,8 +48,14 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // surface. No header bar. The sidebar: the brand's mark, a Search row that
 // opens Command over the nav, the nav rows (Nav Item, look plain) centred
 // between the top and the Settings row pinned at the foot. The panel pads
-// its content 40 (16 on a phone), centres it top to bottom while it is
-// shorter than the panel, and scrolls itself, not the window. Below 768 the
+// 40 (16 on a phone). The header (Page Header, look toprow) is pinned to
+// the panel's top, the panel's padding above it; the content scrolls under
+// it, and a thin rule shows under the row once the content has scrolled
+// (none at rest). The content sits in the space under the top row: centred
+// both ways while it is shorter than that space, so it grows from the
+// centre; taller, it starts 40 under the top row and scrolls. On a phone
+// the content starts 24 under the top row and is never centred top to
+// bottom. The panel scrolls itself, not the window. Below 768 the
 // sidebar hides, the panel runs edge to edge, and a menu button at its top
 // left opens the same rows in a Sheet. The right panel sits over the right
 // of the page; the takeover covers the shell, as in Rail.
@@ -551,6 +557,8 @@ function AppShell({
   const panelFull = strip ? narrow : Boolean(phone)
   const [searching, setSearching] = React.useState(false)
   const [menuOpen, setMenuOpen] = React.useState(false)
+  // Strip: the content under the pinned top row has scrolled, so a rule shows under the row.
+  const [scrolled, setScrolled] = React.useState(false)
   const phoneBack = React.useRef<HTMLButtonElement>(null)
   const panelOpen = Boolean(panel?.open)
   const takeoverOpen = Boolean(takeover?.open)
@@ -753,21 +761,41 @@ function AppShell({
             className={cn("relative flex min-w-0 flex-1 flex-col overflow-hidden bg-sheet", !narrow && "rounded-xl border border-border")}
           >
             <main id={mainId} tabIndex={-1} className="flex min-h-0 flex-1 flex-col outline-none">
-              <ScrollProgress className="h-full">
-                <div className="flex min-h-full flex-col p-4 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] md:p-10">
+              {(narrow || header) && (
+                <div
+                  data-slot="app-shell-top"
+                  data-scrolled={scrolled || undefined}
+                  className="shrink-0 border-b border-transparent px-4 pt-4 pb-2.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none md:px-10 md:pt-10 md:pb-3.75"
+                >
                   {narrow && (
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="-mt-1.5 -ml-2.5 mb-2.5 size-11 shrink-0 self-start"
+                      className="-mt-1.5 -ml-2.5 mb-2.5 flex size-11"
                       aria-label="Open menu"
                       onClick={() => setMenuOpen(true)}
                     >
                       <MenuIcon />
                     </Button>
                   )}
-                  <div data-slot="app-shell-content" className="my-auto flex w-full min-w-0 flex-col gap-2.5">
-                    {header}
+                  {header}
+                </div>
+              )}
+              <ScrollProgress
+                className="min-h-0 flex-1"
+                onScrollCapture={(event) => {
+                  const target = event.target
+                  if (target instanceof HTMLElement && target.dataset.slot === "scroll-progress-viewport")
+                    setScrolled(target.scrollTop > 0)
+                }}
+              >
+                <div
+                  className={cn(
+                    "flex min-h-full flex-col px-4 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] md:px-10 md:pb-10",
+                    narrow || header ? "pt-3 md:pt-6" : "pt-4 md:pt-10"
+                  )}
+                >
+                  <div data-slot="app-shell-content" className="flex w-full min-w-0 flex-col gap-2.5 md:my-auto">
                     {children}
                   </div>
                 </div>
