@@ -14,12 +14,14 @@ import { useIsMobile } from "@/hooks/use-mobile"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { BrandMark } from "@/components/ui/brand-mark"
 import { Button, buttonVariants } from "@/components/ui/button"
+import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { NavItem, NavItemTrailing } from "@/components/ui/nav-item"
+import { NavItem, NavItemTrailing, NavList } from "@/components/ui/nav-item"
 import { Popup, PopupContent, PopupGroup, PopupGroupLabel, PopupItem, PopupTrigger } from "@/components/ui/popup"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { Separator } from "@/components/ui/separator"
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import {
   Sidebar,
   SidebarContent,
@@ -39,7 +41,20 @@ import {
 } from "@/components/ui/sidebar"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
-// App Shell: the frame of an app, built on the Sidebar. At the left the
+// App Shell: the frame of an app. Two looks.
+// look "strip" (the default): the window on the page colour, a 256 sidebar
+// on it with no border or fill, and one panel on --sheet, 12 from the
+// window's edges and 24 from the sidebar, its corner the card's: the only
+// surface. No header bar. The sidebar: the brand's mark, a Search row that
+// opens Command over the nav, the nav rows (Nav Item, look plain) centred
+// between the top and the Settings row pinned at the foot. The panel pads
+// its content 40 (16 on a phone), centres it top to bottom while it is
+// shorter than the panel, and scrolls itself, not the window. Below 768 the
+// sidebar hides, the panel runs edge to edge, and a menu button at its top
+// left opens the same rows in a Sheet. The right panel sits over the right
+// of the page; the takeover covers the shell, as in Rail.
+// look "rail": the frame below, kept as it was.
+// Rail is built on the Sidebar. At the left the
 // Sidebar, collapsible to icons, with the app's brand on top (name and logo,
 // the logo on Primary, which the brand layer sets), the nav, and the account
 // at the foot (Avatar and name, opening a Menu). In the middle the main
@@ -71,7 +86,8 @@ type AppShellBrand = { name: string; logo: React.ReactNode; detail?: string }
 
 type AppShellNavItem = {
   label: string
-  icon: IconComponent
+  // Rail shows it; Strip's rows have none.
+  icon?: IconComponent
   href?: string
   active?: boolean
   count?: string
@@ -163,7 +179,7 @@ function AppShellNavRow({ item, folded, tall }: { item: AppShellNavItem; folded:
           />
         }
       >
-        <Icon />
+        {Icon && <Icon />}
         <span className="truncate">{name}</span>
         {count && <NavItemTrailing>{count}</NavItemTrailing>}
       </TooltipTrigger>
@@ -302,7 +318,7 @@ function PhoneBar({
                       <PopupGroupLabel>{group.title}</PopupGroupLabel>
                       {group.items.map(({ label, icon: Icon }) => (
                         <PopupItem key={label} value={label} className="min-h-11">
-                          <Icon />
+                          {Icon && <Icon />}
                           {label}
                         </PopupItem>
                       ))}
@@ -311,7 +327,7 @@ function PhoneBar({
                     <React.Fragment key={index}>
                       {group.items.map(({ label, icon: Icon }) => (
                         <PopupItem key={label} value={label} className="min-h-11">
-                          <Icon />
+                          {Icon && <Icon />}
                           {label}
                         </PopupItem>
                       ))}
@@ -387,11 +403,107 @@ function PanelHead({
   )
 }
 
+// Strip: one nav row, no icon, its count as plain text at the end.
+function StripNavRow({ item, onPicked }: { item: AppShellNavItem; onPicked?: () => void }) {
+  const { label, href = "#", active, count, onSelect } = item
+  return (
+    <NavItem
+      look="plain"
+      href={href}
+      active={active}
+      onClick={(event) => {
+        if (onSelect) {
+          event.preventDefault()
+          onSelect()
+        }
+        onPicked?.()
+      }}
+    >
+      <span className="truncate">{label}</span>
+      {count && <NavItemTrailing>{count}</NavItemTrailing>}
+    </NavItem>
+  )
+}
+
+// Strip's sidebar: the mark and Search on top, the nav, Settings at the
+// foot. The top and foot groups share the height left over, so the nav
+// sits in the middle.
+function StripSidebar({
+  brand,
+  nav,
+  navLabel,
+  settings,
+  onSearch,
+  onPicked,
+}: {
+  brand: AppShellBrand
+  nav: AppShellNavItem[]
+  navLabel: string
+  settings?: AppShellNavItem
+  onSearch: () => void
+  onPicked?: () => void
+}) {
+  return (
+    <div data-slot="app-shell-strip-sidebar" className="flex h-full min-h-0 flex-col">
+      <div className="flex flex-1 basis-0 flex-col gap-2.5">
+        <div className="flex h-7 items-center px-2.5">
+          <BrandMark size="sm" look="plain" role="img" aria-label={brand.name}>
+            {brand.logo}
+          </BrandMark>
+        </div>
+        <NavList hover="sidebar">
+          <NavItem look="plain" render={<button type="button" />} aria-haspopup="dialog" onClick={onSearch}>
+            Search
+          </NavItem>
+        </NavList>
+      </div>
+      <nav aria-label={navLabel} className="shrink-0 py-6">
+        <NavList hover="sidebar">
+          {nav.map((item) => (
+            <StripNavRow key={item.label} item={item} onPicked={onPicked} />
+          ))}
+        </NavList>
+      </nav>
+      <div className="flex flex-1 basis-0 flex-col justify-end">
+        {settings && (
+          <NavList hover="sidebar">
+            <StripNavRow item={settings} onPicked={onPicked} />
+          </NavList>
+        )}
+      </div>
+    </div>
+  )
+}
+
+// Tab and Shift Tab go round inside a box (the takeover) until it closes.
+function trapTab(event: React.KeyboardEvent<HTMLElement>) {
+  if (event.key !== "Tab") return
+  const box = event.currentTarget
+  const stops = [
+    ...box.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    ),
+  ].filter((element) => !element.closest("[inert]") && element.getClientRects().length > 0)
+  if (!stops.length) return
+  const first = stops[0]
+  const last = stops[stops.length - 1]
+  const active = document.activeElement
+  if (event.shiftKey && (active === first || active === box)) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && active === last) {
+    event.preventDefault()
+    first.focus()
+  }
+}
+
 function AppShell({
   id = "app-shell",
+  look = "strip",
   brand,
   nav,
   navLabel = "Main",
+  settings,
   account,
   title,
   header,
@@ -404,9 +516,14 @@ function AppShell({
 }: {
   // Keeps the right panel's width between visits.
   id?: string
+  // strip, the default, or rail, the icon sidebar that folds.
+  look?: "strip" | "rail"
   brand: AppShellBrand
   nav: AppShellNavItem[]
   navLabel?: string
+  // Strip: the row pinned at the sidebar's foot.
+  settings?: AppShellNavItem
+  // Rail: the account at the sidebar's foot.
   account?: AppShellAccount
   // The current page's name in the main bar.
   title?: React.ReactNode
@@ -428,7 +545,12 @@ function AppShell({
   const panelOpener = React.useRef<HTMLElement | null>(null)
   const takeoverOpener = React.useRef<HTMLElement | null>(null)
   const narrow = useIsMobile()
-  const phone = narrow ? (phoneLayout?.layout ?? "switcher") : null
+  const strip = look === "strip"
+  const phone = narrow && !strip ? (phoneLayout?.layout ?? "switcher") : null
+  // The right panel fills the screen with Back: on a phone, in either look.
+  const panelFull = strip ? narrow : Boolean(phone)
+  const [searching, setSearching] = React.useState(false)
+  const [menuOpen, setMenuOpen] = React.useState(false)
   const phoneBack = React.useRef<HTMLButtonElement>(null)
   const panelOpen = Boolean(panel?.open)
   const takeoverOpen = Boolean(takeover?.open)
@@ -457,7 +579,7 @@ function AppShell({
     if (panelOpen) {
       panelOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
       if (!narrow) panelHeading.current?.focus({ preventScroll: true })
-      else if (phone) phoneBack.current?.focus({ preventScroll: true })
+      else if (panelFull) phoneBack.current?.focus({ preventScroll: true })
     } else if (panelOpener.current) {
       if (panelOpener.current.isConnected) panelOpener.current.focus({ preventScroll: true })
       panelOpener.current = null
@@ -488,14 +610,14 @@ function AppShell({
       if (takeoverOpen) {
         event.preventDefault()
         closeTakeover?.(false)
-      } else if (panelOpen && (!narrow || phone)) {
+      } else if (panelOpen && (!narrow || panelFull)) {
         event.preventDefault()
         closePanel?.(false)
       }
     }
     element.addEventListener("keydown", onKeyDown)
     return () => element.removeEventListener("keydown", onKeyDown)
-  }, [takeoverOpen, panelOpen, narrow, phone, closeTakeover, closePanel])
+  }, [takeoverOpen, panelOpen, narrow, panelFull, closeTakeover, closePanel])
 
   const page = (
     <ScrollProgress className="h-full">
@@ -525,6 +647,175 @@ function AppShell({
     </>
   )
 
+  const skipLink = (
+      <a
+          href={`#${mainId}`}
+          onClick={(event) => {
+            event.preventDefault()
+            document.getElementById(mainId)?.focus()
+          }}
+          className={cn(
+            buttonVariants({ variant: "outline" }),
+            "pointer-events-none absolute top-2 left-2 z-40 opacity-0 transition-opacity duration-quick ease-drum focus-visible:pointer-events-auto focus-visible:opacity-100"
+          )}
+        >
+          Skip to main content
+        </a>
+  )
+
+  const overlays = (
+    <>
+      {panel && panelFull && panelOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={panel.title}
+          data-slot="app-shell-phone-panel"
+          className="absolute inset-0 z-20 flex flex-col bg-background animate-in fade-in-0 duration-quick ease-drum"
+        >
+          <PhoneScreenBar onBack={() => panel.onOpenChange(false)} backLabel={`Back from ${panel.title}`} backRef={phoneBack}>
+            <div className="flex min-w-0 flex-1 flex-col pl-1">
+              <h2 className="truncate text-sm font-medium">{panel.title}</h2>
+              {panel.description && <p className="truncate text-xs text-muted-foreground">{panel.description}</p>}
+            </div>
+          </PhoneScreenBar>
+          <ScrollProgress className="min-h-0 flex-1">
+            <div className="p-5 pb-[calc(--spacing(5)+env(safe-area-inset-bottom))]">{panel.children}</div>
+          </ScrollProgress>
+        </div>
+      )}
+
+      {takeover && (takeoverOpen || takeoverLeaving) && (
+        <div
+          ref={takeoverRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label={takeover.title}
+          tabIndex={-1}
+          inert={!takeoverOpen}
+          data-slot="app-shell-takeover"
+          onKeyDown={trapTab}
+          data-leaving={takeoverOpen ? undefined : ""}
+          onAnimationEnd={(event) => {
+            if (event.target === event.currentTarget && !takeoverOpen) setTakeoverLeaving(false)
+          }}
+          className="absolute inset-0 z-30 flex flex-col bg-background outline-none animate-in fade-in-0 duration-quick ease-drum data-leaving:animate-out data-leaving:fade-out-0 data-leaving:duration-overlay data-leaving:ease-even"
+        >
+          {narrow ? (
+            <PhoneScreenBar onBack={() => takeover.onOpenChange(false)} backLabel={`Back from ${takeover.title}`}>
+              <h2 className="min-w-0 flex-1 truncate pl-1 text-sm font-medium">{takeover.title}</h2>
+              {takeover.actions && <div className="flex items-center gap-2 pr-1.5">{takeover.actions}</div>}
+            </PhoneScreenBar>
+          ) : (
+            <div className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-3">
+              <Button variant="ghost" size="icon-sm" aria-label={`Close ${takeover.title}`} onClick={() => takeover.onOpenChange(false)}>
+                <XIcon />
+              </Button>
+              <Separator orientation="vertical" className="my-auto h-4" />
+              <h2 className="truncate pl-1 text-sm font-medium">{takeover.title}</h2>
+              {takeover.actions && <div className="ml-auto flex items-center gap-2">{takeover.actions}</div>}
+            </div>
+          )}
+          <ScrollProgress className="min-h-0 flex-1">
+            <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-6 md:p-10">{takeover.children}</div>
+          </ScrollProgress>
+        </div>
+      )}
+    </>
+  )
+
+  if (strip) {
+    const rows = { brand, nav, navLabel, settings, onSearch: () => setSearching(true) }
+    const go = (item: AppShellNavItem) => {
+      setSearching(false)
+      goTo(item)
+    }
+    return (
+      <div
+        ref={root}
+        data-slot="app-shell"
+        data-look="strip"
+        className={cn(
+          "relative isolate flex h-full w-full overflow-hidden bg-background",
+          narrow ? "pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]" : "gap-6 p-3",
+          className
+        )}
+      >
+        {skipLink}
+        <div inert={takeoverOpen || (panelFull && panelOpen)} className="contents">
+          {!narrow && (
+            <div className="h-full w-64 shrink-0">
+              <StripSidebar {...rows} />
+            </div>
+          )}
+          <div
+            data-slot="app-shell-panel"
+            className={cn("relative flex min-w-0 flex-1 flex-col overflow-hidden bg-sheet", !narrow && "rounded-xl border border-border")}
+          >
+            <main id={mainId} tabIndex={-1} className="flex min-h-0 flex-1 flex-col outline-none">
+              <ScrollProgress className="h-full">
+                <div className="flex min-h-full flex-col p-4 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] md:p-10">
+                  {narrow && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="-mt-1.5 -ml-2.5 mb-2.5 size-11 shrink-0 self-start"
+                      aria-label="Open menu"
+                      onClick={() => setMenuOpen(true)}
+                    >
+                      <MenuIcon />
+                    </Button>
+                  )}
+                  <div data-slot="app-shell-content" className="my-auto flex w-full min-w-0 flex-col gap-2.5">
+                    {header}
+                    {children}
+                  </div>
+                </div>
+              </ScrollProgress>
+            </main>
+            {panel && panelOpen && !narrow && (
+              <aside
+                aria-label={panel.title}
+                style={{ width: `min(${panelWidth}px, 60%)` }}
+                className="absolute inset-y-0 right-0 z-10 flex flex-col border-l border-border bg-sheet shadow-paper"
+              >
+                {panelBody}
+              </aside>
+            )}
+          </div>
+        </div>
+
+        {narrow && (
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+            <SheetContent side="left" className="w-72 p-3 pt-[calc(--spacing(3)+env(safe-area-inset-top))]">
+              <SheetHeader className="sr-only">
+                <SheetTitle>{brand.name}</SheetTitle>
+                <SheetDescription>{navLabel}</SheetDescription>
+              </SheetHeader>
+              <StripSidebar {...rows} onPicked={() => setMenuOpen(false)} />
+            </SheetContent>
+          </Sheet>
+        )}
+
+        <CommandDialog open={searching} onOpenChange={setSearching} title="Search" description={`Go to a part of ${brand.name}`}>
+          <CommandInput placeholder="Go to" />
+          <CommandList>
+            <CommandEmpty>Nothing matches that.</CommandEmpty>
+            <CommandGroup heading="Go to">
+              {[...nav, ...(settings ? [settings] : [])].map((item) => (
+                <CommandItem key={item.label} value={item.label} onSelect={() => go(item)}>
+                  {item.label}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </CommandList>
+        </CommandDialog>
+
+        {overlays}
+      </div>
+    )
+  }
+
   return (
     <div ref={root} data-slot="app-shell" data-phone-layout={phone ?? undefined}
       className={cn(
@@ -533,19 +824,7 @@ function AppShell({
         className
       )}
     >
-      <a
-        href={`#${mainId}`}
-        onClick={(event) => {
-          event.preventDefault()
-          document.getElementById(mainId)?.focus()
-        }}
-        className={cn(
-          buttonVariants({ variant: "outline" }),
-          "pointer-events-none absolute top-2 left-2 z-40 opacity-0 transition-opacity duration-quick ease-drum focus-visible:pointer-events-auto focus-visible:opacity-100"
-        )}
-      >
-        Skip to main content
-      </a>
+      {skipLink}
       <SidebarProvider
         defaultOpen={defaultSidebarOpen}
         mobileBreakpoint={1024}
@@ -626,61 +905,7 @@ function AppShell({
         </div>
       </SidebarProvider>
 
-      {panel && phone && panelOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={panel.title}
-          data-slot="app-shell-phone-panel"
-          className="absolute inset-0 z-20 flex flex-col bg-background animate-in fade-in-0 duration-quick ease-drum"
-        >
-          <PhoneScreenBar onBack={() => panel.onOpenChange(false)} backLabel={`Back from ${panel.title}`} backRef={phoneBack}>
-            <div className="flex min-w-0 flex-1 flex-col pl-1">
-              <h2 className="truncate text-sm font-medium">{panel.title}</h2>
-              {panel.description && <p className="truncate text-xs text-muted-foreground">{panel.description}</p>}
-            </div>
-          </PhoneScreenBar>
-          <ScrollProgress className="min-h-0 flex-1">
-            <div className="p-5 pb-[calc(--spacing(5)+env(safe-area-inset-bottom))]">{panel.children}</div>
-          </ScrollProgress>
-        </div>
-      )}
-
-      {takeover && (takeoverOpen || takeoverLeaving) && (
-        <div
-          ref={takeoverRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label={takeover.title}
-          tabIndex={-1}
-          inert={!takeoverOpen}
-          data-slot="app-shell-takeover"
-          data-leaving={takeoverOpen ? undefined : ""}
-          onAnimationEnd={(event) => {
-            if (event.target === event.currentTarget && !takeoverOpen) setTakeoverLeaving(false)
-          }}
-          className="absolute inset-0 z-30 flex flex-col bg-background outline-none animate-in fade-in-0 duration-quick ease-drum data-leaving:animate-out data-leaving:fade-out-0 data-leaving:duration-overlay data-leaving:ease-even"
-        >
-          {phone ? (
-            <PhoneScreenBar onBack={() => takeover.onOpenChange(false)} backLabel={`Back from ${takeover.title}`}>
-              <h2 className="min-w-0 flex-1 truncate pl-1 text-sm font-medium">{takeover.title}</h2>
-              {takeover.actions && <div className="flex items-center gap-2 pr-1.5">{takeover.actions}</div>}
-            </PhoneScreenBar>
-          ) : (
-            <div className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-3">
-              <Button variant="ghost" size="icon-sm" aria-label={`Close ${takeover.title}`} onClick={() => takeover.onOpenChange(false)}>
-                <XIcon />
-              </Button>
-              <Separator orientation="vertical" className="my-auto h-4" />
-              <h2 className="truncate pl-1 text-sm font-medium">{takeover.title}</h2>
-              {takeover.actions && <div className="ml-auto flex items-center gap-2">{takeover.actions}</div>}
-            </div>
-          )}
-          <ScrollProgress className="min-h-0 flex-1">
-            <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-6 md:p-10">{takeover.children}</div>
-          </ScrollProgress>
-        </div>
-      )}
+      {overlays}
     </div>
   )
 }

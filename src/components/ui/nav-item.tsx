@@ -17,12 +17,32 @@ import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
 // António's fluid hover, one highlight gliding from row to row. Inside a
 // Sidebar it takes the sidebar's own hover fill, since the muted fill is the
 // sidebar's background in Day.
+// look "plain" is the row with no icon (App Shell's Strip sidebar, a
+// settings section list): quiet grey at rest, the current row on the muted
+// fill in weight 500 and the text colour; a NavItemTrailing count at 13.
+// look "text" is a link list with no fill at all (Sign in's list): no
+// inset, quiet grey, the current row in weight 500 and the text colour, the
+// text colour on hover. tone "destructive" sets the text in the red ink
+// (Danger zone).
+type NavItemLook = "icon" | "plain" | "text"
+
+const looks: Record<NavItemLook, string> = {
+  icon: cn(
+    "text-foreground aria-[current=page]:bg-selected",
+    "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground aria-[current=page]:[&_svg]:text-foreground"
+  ),
+  plain: "text-muted-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground",
+  text: "px-0 text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground",
+}
+
 function NavItem({
   render,
   active = false,
+  look = "icon",
+  tone,
   className,
   ...props
-}: useRender.ComponentProps<"a"> & { active?: boolean }) {
+}: useRender.ComponentProps<"a"> & { active?: boolean; look?: NavItemLook; tone?: "destructive" }) {
   return useRender({
     defaultTagName: "a",
     render,
@@ -30,26 +50,33 @@ function NavItem({
       {
         "aria-current": active ? "page" : undefined,
         className: cn(
-          "group/nav-item relative flex h-7 w-full min-w-0 items-center gap-2.5 rounded-md px-2.5 text-sm text-foreground transition-colors duration-quick motion-reduce:transition-none",
-          "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground",
-          "aria-[current=page]:bg-selected aria-[current=page]:font-medium aria-[current=page]:[&_svg]:text-foreground",
+          "group/nav-item relative flex h-7 w-full min-w-0 items-center gap-2.5 rounded-md px-2.5 text-sm transition-colors duration-quick motion-reduce:transition-none",
+          looks[look],
+          "aria-[current=page]:font-medium",
+          tone === "destructive" && "text-destructive-ink aria-[current=page]:text-destructive-ink hover:text-destructive-ink",
           "in-data-[slot=nav-item-children]:pl-9",
           className
         ),
       },
       props
     ),
-    state: { slot: "nav-item", active },
+    state: { slot: "nav-item", active, look },
   })
 }
 
 // A list of Nav items, 2px apart, with one fluid hover for all its rows,
-// nested ones included.
-function NavList({ className, children, ...props }: React.ComponentProps<"div">) {
+// nested ones included. hover "sidebar" takes the sidebar's darker nav
+// hover, for a list on the page colour beside the app panel (Strip).
+function NavList({
+  className,
+  children,
+  hover: tint = "muted",
+  ...props
+}: React.ComponentProps<"div"> & { hover?: "muted" | "sidebar" }) {
   const hover = useFluidHover<HTMLDivElement>({ rows: "[data-slot=nav-item]" })
   return (
     <div ref={hover} data-slot="nav-list" className={cn("relative flex flex-col gap-0.5", className)} {...props}>
-      <span aria-hidden="true" data-fluid-mark="hover" className={cn(fluidMark, "bg-muted")} />
+      <span aria-hidden="true" data-fluid-mark="hover" className={cn(fluidMark, tint === "sidebar" ? "bg-sidebar-hover" : "bg-muted")} />
       {children}
     </div>
   )
@@ -60,7 +87,7 @@ function NavItemTrailing({ className, ...props }: React.ComponentProps<"span">) 
     <span
       data-slot="nav-item-trailing"
       className={cn(
-        "ml-auto shrink-0 text-xs font-normal text-muted-foreground tabular-nums",
+        "ml-auto shrink-0 text-xs font-normal text-muted-foreground tabular-nums group-data-[look=plain]/nav-item:text-sm",
         className
       )}
       {...props}
