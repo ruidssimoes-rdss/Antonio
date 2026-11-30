@@ -16,7 +16,7 @@ function DescriptionList({
       data-layout={layout}
       className={cn(
         "group/description-list text-sm",
-        layout === "vertical" ? "flex flex-col gap-4" : "grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-x-6 gap-y-3",
+        layout === "vertical" ? "flex flex-col gap-4" : "grid grid-cols-[minmax(0,--spacing(40))_minmax(0,1fr)] gap-x-6 gap-y-3",
         className
       )}
       {...props}

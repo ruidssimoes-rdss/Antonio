@@ -103,7 +103,7 @@ function nearestIndex(points: number[], value: number) {
 function tickClass(distance: number | undefined, major: boolean) {
   if (distance === 0) return "h-3.5 bg-foreground"
   if (distance === 1) return "h-2.5 bg-muted-foreground"
-  return major ? "h-[7px] bg-muted-foreground" : "h-1 bg-control-edge"
+  return major ? "h-(--size-tick) bg-muted-foreground" : "h-1 bg-control-edge"
 }
 
 function Slider({
@@ -379,8 +379,8 @@ function Slider({
           onPointerDown={onPointerDown}
           className={cn(
             "relative flex touch-none items-center",
-            vertical ? "h-full min-h-40 w-7 flex-col" : "mx-[7px] h-7 flex-1",
-            !vertical && (sortedMarks ? "mb-[26px]" : "mb-1.5")
+            vertical ? "h-full min-h-40 w-7 flex-col" : "mx-1.75 h-7 flex-1",
+            !vertical && (sortedMarks ? "mb-6.5" : "mb-1.5")
           )}
         >
           <SliderPrimitive.Track
@@ -420,7 +420,7 @@ function Slider({
           )}
 
           {!vertical && sortedMarks && (
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[38px] h-4">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-9.5 h-4">
               {sortedMarks.map((mark, i) => (
                 <span
                   key={mark.value}
@@ -452,7 +452,7 @@ function Slider({
                 }}
                 className={cn(
                   "relative flex items-center justify-center rounded-thumb bg-background shadow-thumb group-has-[:focus-visible]/thumb:outline-(length:--size-focus) group-has-[:focus-visible]/thumb:outline-offset-1 group-has-[:focus-visible]/thumb:outline-ring group-has-[:focus-visible]/thumb:outline-solid dark:bg-foreground",
-                  vertical ? "h-3.5 w-[22px]" : "h-[22px] w-3.5"
+                  vertical ? "h-3.5 w-(--size-thumb)" : "h-(--size-thumb) w-3.5"
                 )}
               >
                 <span className={cn("bg-control-edge", vertical ? "h-px w-2" : "h-2 w-px")} />
@@ -464,7 +464,7 @@ function Slider({
                     aria-hidden="true"
                     style={{ transform: "translateX(-50%)" }}
                     className={cn(
-                      "pointer-events-none absolute bottom-[calc(100%+6px)] left-1/2 flex h-[22px] origin-bottom items-center rounded-md bg-primary px-2 text-xs font-medium whitespace-nowrap text-primary-foreground tabular-nums transition-opacity duration-overlay motion-reduce:transition-none",
+                      "pointer-events-none absolute bottom-[calc(100%+--spacing(1.5))] left-1/2 flex h-(--size-pill) origin-bottom items-center rounded-md bg-primary px-2 text-xs font-medium whitespace-nowrap text-primary-foreground tabular-nums transition-opacity duration-overlay motion-reduce:transition-none",
                       held && index === active ? "opacity-100" : "opacity-0"
                     )}
                   >

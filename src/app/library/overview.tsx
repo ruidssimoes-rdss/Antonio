@@ -90,7 +90,7 @@ function ViewSwitch() {
                 aria-label={name}
                 aria-pressed={view === value}
                 onClick={() => setView(value)}
-                className={cn("inline-flex h-[22px] w-6 items-center justify-center rounded-md", className)}
+                className={cn("inline-flex h-(--size-pill) w-6 items-center justify-center rounded-md", className)}
               >
                 <Icon className="size-4" />
               </button>
@@ -139,7 +139,7 @@ function TypeFilter({
         }
       >
         {label}
-        <span className="inline-flex h-[22px] w-6 items-center justify-center">
+        <span className="inline-flex h-(--size-pill) w-6 items-center justify-center">
           <FilterLinesIcon className="size-4" />
         </span>
       </DropdownMenuTrigger>

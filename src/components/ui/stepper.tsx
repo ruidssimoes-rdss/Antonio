@@ -145,10 +145,10 @@ function StepperItem({
 const plainMark = [
   "group-data-[look=plain]/stepper:rounded-none group-data-[look=plain]/stepper:border-0 group-data-[look=plain]/stepper:before:hidden",
   "group-data-[look=plain]/stepper:after:bg-muted-foreground group-data-[look=plain]/stepper:after:content-['']",
-  "group-data-[look=plain]/stepper:group-data-[orientation=horizontal]/stepper:after:h-[7px] group-data-[look=plain]/stepper:group-data-[orientation=horizontal]/stepper:after:w-px",
-  "group-data-[look=plain]/stepper:group-data-[orientation=vertical]/stepper:after:h-px group-data-[look=plain]/stepper:group-data-[orientation=vertical]/stepper:after:w-[7px]",
-  "group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:after:h-px group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:after:w-[7px]",
-  "@2xl/stepper:group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:after:h-[7px] @2xl/stepper:group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:after:w-px",
+  "group-data-[look=plain]/stepper:group-data-[orientation=horizontal]/stepper:after:h-(--size-tick) group-data-[look=plain]/stepper:group-data-[orientation=horizontal]/stepper:after:w-px",
+  "group-data-[look=plain]/stepper:group-data-[orientation=vertical]/stepper:after:h-px group-data-[look=plain]/stepper:group-data-[orientation=vertical]/stepper:after:w-(--size-tick)",
+  "group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:after:h-px group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:after:w-(--size-tick)",
+  "@2xl/stepper:group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:after:h-(--size-tick) @2xl/stepper:group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:after:w-px",
 ]
 const plainTitle = [
   "group-data-[look=plain]/stepper:font-medium group-data-[look=plain]/stepper:text-foreground",

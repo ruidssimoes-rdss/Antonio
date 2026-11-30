@@ -839,7 +839,7 @@ function DataTableHeaderButton<TData extends object>({
         data-popup-open={open ? "" : undefined}
         onPointerDown={onPointerDown}
         onClick={onClick}
-        className="-mx-2 max-w-[calc(100%+1rem)] min-w-0 font-medium data-popup-open:bg-selected"
+        className="-mx-2 max-w-[calc(100%+--spacing(4))] min-w-0 font-medium data-popup-open:bg-selected"
       >
         {end && arrow}
         {KindIcon && <KindIcon className="text-muted-foreground" />}
@@ -849,7 +849,7 @@ function DataTableHeaderButton<TData extends object>({
             <span
               aria-hidden="true"
               data-slot="data-table-filter-dot"
-              className="absolute top-0 -right-[5px] size-1 rounded-full bg-foreground"
+              className="absolute top-0 -right-1.25 size-1 rounded-full bg-foreground"
             />
           )}
         </span>

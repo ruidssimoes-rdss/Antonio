@@ -178,7 +178,7 @@ function ContextMeterRing({
           ))}
         </svg>
       </TooltipTrigger>
-      <TooltipContent side="bottom" className="flex flex-col items-stretch gap-1.5 py-[7px]">
+      <TooltipContent side="bottom" className="flex flex-col items-stretch gap-1.5 py-(--size-tooltip-y-stacked)">
         <span className="flex justify-between gap-4 font-medium">
           {label}
           <span className="tabular-nums">{readout}</span>

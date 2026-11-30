@@ -98,7 +98,7 @@ function SiteHeaderBar({ index }: { index: SearchIndex }) {
                     href={href}
                     aria-label={name}
                     aria-current={active === href ? "page" : undefined}
-                    className="group relative inline-flex h-[22px] min-w-6 items-center justify-center gap-1.5 rounded-[min(var(--radius-md),12px)] px-2.5 text-foreground"
+                    className="group relative inline-flex h-(--size-pill) min-w-6 items-center justify-center gap-1.5 rounded-[min(var(--radius-md),12px)] px-2.5 text-foreground"
                   >
                     <AnimatedIcon name={icon} className="size-3.5" />
                     <span

@@ -103,8 +103,8 @@ function Toast({ className, ref, ...props }: ToastPrimitive.Root.Props) {
       ref={root}
       data-slot="toast"
       className={cn(
-        "group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-2xl border bg-popover text-popover-foreground shadow-lg will-change-transform outline-none select-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
-        "[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]",
+        "group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-2xl border bg-popover text-popover-foreground shadow-lg will-change-transform outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        "[--gap:--spacing(3)] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:--spacing(3)] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]",
         "h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_var(--toast-peel-duration,var(--duration-move))_var(--toast-peel,var(--ease-drum)),opacity_var(--duration-overlay)_var(--ease-even),height_var(--duration-quick)_var(--ease-even)] motion-reduce:[transition:opacity_var(--duration-quick)_var(--ease-even)] motion-reduce:data-starting-style:opacity-0 motion-reduce:data-ending-style:opacity-0",
         "after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']",
         "data-expanded:h-(--toast-height) data-expanded:[transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))]",
@@ -113,7 +113,7 @@ function Toast({ className, ref, ...props }: ToastPrimitive.Root.Props) {
         // Leaving on its own (not swiped): back out to the right on translate,
         // which composes with the stack's transform (the stack's transform
         // loses its height while a toast leaves, so it cannot carry this).
-        "motion-safe:not-data-[swipe-direction]:data-ending-style:[translate:calc(100%+2rem)_0] motion-safe:not-data-[swipe-direction]:data-ending-style:[transition:translate_var(--duration-move)_var(--ease-even),transform_var(--duration-move)_var(--ease-even),opacity_var(--duration-quick)_var(--ease-even)_var(--duration-quick),height_var(--duration-quick)_var(--ease-even)]",
+        "motion-safe:not-data-[swipe-direction]:data-ending-style:[translate:calc(100%+--spacing(8))_0] motion-safe:not-data-[swipe-direction]:data-ending-style:[transition:translate_var(--duration-move)_var(--ease-even),transform_var(--duration-move)_var(--ease-even),opacity_var(--duration-quick)_var(--ease-even)_var(--duration-quick),height_var(--duration-quick)_var(--ease-even)]",
         "data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))]",
         "data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]",
         "data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]",
