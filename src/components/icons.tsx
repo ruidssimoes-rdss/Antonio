@@ -2332,7 +2332,19 @@ function SurfboardIcon(props: IconProps) {
 
 export type { IconComponent, IconProps }
 
+// asterisk (symbols): the mark on Sign in and in the Strip sidebar.
+function AsteriskIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <line x1="8" y1="2.5" x2="8" y2="13.5" />
+      <line x1="3.237" y1="5.25" x2="12.763" y2="10.75" />
+      <line x1="12.763" y1="5.25" x2="3.237" y2="10.75" />
+    </Icon>
+  )
+}
+
 export {
+  AsteriskIcon,
   LayoutFooterIcon,
   PricingColumnsIcon,
   CloudRainIcon,
