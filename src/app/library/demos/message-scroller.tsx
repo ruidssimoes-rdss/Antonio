@@ -38,11 +38,11 @@ function MessageScrollerDemo() {
             <CardTitle>Tomás Amaro</CardTitle>
             <CardDescription>Booking MR-2048, Peniche</CardDescription>
           </CardHeader>
-          <CardContent className="min-h-0 flex-1 p-0">
+          <CardContent className="-mx-(--card-spacing) min-h-0 flex-1">
             <MessageScrollerProvider>
               <MessageScroller>
                 <MessageScrollerViewport>
-                  <MessageScrollerContent className="px-4 pt-4">
+                  <MessageScrollerContent className="px-(--card-spacing) pt-4">
                     {messages.map((message) => (
                       <MessageScrollerItem
                         key={message.id}
