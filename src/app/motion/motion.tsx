@@ -509,4 +509,3 @@ function usedByLinks({ usedBy }: Behaviour) {
 }
 
 export { behaviours, getBehaviour, usedByLinks }
-export type { Behaviour }

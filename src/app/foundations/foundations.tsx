@@ -211,4 +211,3 @@ function getFoundation(slug: string) {
 }
 
 export { foundations, getFoundation }
-export type { Foundation }

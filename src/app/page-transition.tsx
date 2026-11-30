@@ -193,4 +193,3 @@ function SidebarTransition({ children }: { children: ReactNode }) {
 }
 
 export { PageNavMark, PageTransition, SiteTransition, SidebarTransition }
-export type { SectionOrders }

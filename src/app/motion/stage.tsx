@@ -78,4 +78,3 @@ function MotionStage({ usedBy, children }: { usedBy: UsedBy[]; children: ReactNo
 }
 
 export { MotionStage, useReplay, useStage }
-export type { UsedBy }

@@ -87,7 +87,7 @@ function PricingBlock({
             <CardHeader>
               <CardTitle className="flex items-center justify-between overflow-visible">
                 {plan.name}
-                {plan.popular && <Badge className="-my-0.5">Popular</Badge>}
+                {plan.popular && <Badge>Popular</Badge>}
               </CardTitle>
               <CardDescription>{plan.line}</CardDescription>
             </CardHeader>

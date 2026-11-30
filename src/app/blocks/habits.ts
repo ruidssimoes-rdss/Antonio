@@ -16,4 +16,4 @@ const blockHabits = [
 // The habits as a numbered list, for prompts and /llms.txt.
 const habitsList = (indent = "") => blockHabits.map((habit, index) => `${indent}${index + 1}. ${habit}`).join("\n")
 
-export { tokensRule, habitsIntro, blockHabits, habitsList }
+export { tokensRule, habitsIntro, habitsList }
