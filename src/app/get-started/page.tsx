@@ -99,7 +99,7 @@ function BrandSample() {
 export default function GetStarted() {
   return (
     <PageTransition>
-      <main data-page-content className="mx-auto w-full max-w-[calc(1280px+3rem)] px-6 pt-10 pb-24">
+      <main data-page-content className="mx-auto w-full max-w-(--size-page-gutters) px-6 pt-10 pb-24">
         <h1 className="text-sm font-medium">Get started</h1>
         <div className="mt-10 grid gap-x-10 gap-y-12 lg:grid-cols-2">
           <Step n={1} title="Add António">

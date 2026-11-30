@@ -39,7 +39,7 @@ function LibraryShell({
       <div className="flex flex-1">
         {piecePage && (
           <SidebarTransition>
-            <aside className="sticky top-14 hidden h-[calc(100dvh-56px)] w-[262px] shrink-0 border-r border-border md:block">
+            <aside className="sticky top-14 hidden h-[calc(100dvh-(--spacing(14)))] w-(--size-library-nav) shrink-0 border-r border-border md:block">
               <ScrollProgress className="h-full">
                 <div className="px-3 pb-10">
                   <LibrarySidebar links={links} label={label} />
@@ -51,7 +51,7 @@ function LibraryShell({
         {piecePage ? (
           <PageTransition>
             <main className="min-w-0 flex-1 px-6 pt-10 pb-10 md:px-10 xl:pb-6">
-              <div className="mx-auto flex w-full max-w-[1280px] flex-col">{children}</div>
+              <div className="mx-auto flex w-full max-w-(--size-page) flex-col">{children}</div>
             </main>
           </PageTransition>
         ) : (

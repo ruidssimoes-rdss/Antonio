@@ -317,7 +317,7 @@ function BlockView({
 
         <section
           aria-label="Preview"
-          className="mt-7 flex h-[max(560px,calc(100dvh-208px))] flex-col overflow-hidden rounded-xl border border-border bg-background"
+          className="mt-7 flex h-[max(var(--size-stage-block),calc(100dvh-var(--size-stage-offset)))] flex-col overflow-hidden rounded-xl border border-border bg-background"
         >
           <StageBar
             dark={dark}
@@ -363,7 +363,7 @@ function BlockView({
               <CodeBlockCopyButton value={code} />
             </CodeBlockActions>
           </CodeBlockHeader>
-          <CodeBlockContent lineNumbers className="max-h-[560px] text-xs">
+          <CodeBlockContent lineNumbers className="max-h-(--size-code-block) text-xs">
             {code}
           </CodeBlockContent>
         </CodeBlock>

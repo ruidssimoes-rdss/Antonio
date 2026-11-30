@@ -31,7 +31,7 @@ const sections = [
 // in: half of what the window has beyond the box, and 0 on sidebar pages.
 // Moving between the two only changes a translate, 300 on the even curve,
 // so nothing reflows; reduced motion places them at once.
-const inset = "[--header-inset:max(0px,calc((100vw-1280px-3rem)/2))] data-wide:[--header-inset:0px]"
+const inset = "[--header-inset:max(0px,calc((100vw-var(--size-page-gutters))/2))] data-wide:[--header-inset:0px]"
 const slide = "transition-[translate] duration-move ease-even motion-reduce:transition-none"
 
 // A piece page is /library/<slug>, /foundations/<slug>, /motion/<slug> or

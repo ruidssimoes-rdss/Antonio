@@ -25,7 +25,7 @@ export default function Library() {
 
   return (
     <PageTransition>
-      <main data-page-content className="mx-auto w-full max-w-[calc(1280px+3rem)] px-6 pt-10 pb-24">
+      <main data-page-content className="mx-auto w-full max-w-(--size-page-gutters) px-6 pt-10 pb-24">
         <LibraryOverview items={items} groups={[...groups]} groupIcons={icons} />
         <PageScrollProgress />
       </main>

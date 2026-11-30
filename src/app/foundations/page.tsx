@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function Foundations() {
   return (
     <PageTransition>
-      <main data-page-content className="mx-auto w-full max-w-[calc(1280px+3rem)] px-6 pt-10 pb-24">
+      <main data-page-content className="mx-auto w-full max-w-(--size-page-gutters) px-6 pt-10 pb-24">
         <h1 className="text-sm font-medium">Foundations</h1>
         <ul className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
           {foundations.map(({ slug, name, why, Art }) => (

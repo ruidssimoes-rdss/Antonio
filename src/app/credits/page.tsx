@@ -45,7 +45,7 @@ export default function Credits() {
   const { intro, groups } = readCredits()
   return (
     <PageTransition>
-      <main data-page-content className="mx-auto w-full max-w-[calc(1280px+3rem)] px-6 pt-10 pb-24">
+      <main data-page-content className="mx-auto w-full max-w-(--size-page-gutters) px-6 pt-10 pb-24">
         <h1 className="text-sm font-medium">Credits</h1>
         <div className="mt-4 flex flex-col gap-2">
           {intro.map((paragraph) => (
