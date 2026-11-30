@@ -25,11 +25,22 @@ function ErrorState({
 
 const ErrorStateHeader = EmptyHeader
 
+// variant "plain" drops the tile: the icon alone at 20, as Empty's, in the
+// red ink for a failure.
 function ErrorStateMedia({
   tone = "destructive",
+  variant = "icon",
   className,
   ...props
-}: React.ComponentProps<"div"> & { tone?: "destructive" | "neutral" }) {
+}: React.ComponentProps<"div"> & { tone?: "destructive" | "neutral"; variant?: "icon" | "plain" }) {
+  if (variant === "plain")
+    return (
+      <EmptyMedia
+        data-tone={tone}
+        className={cn(tone === "destructive" && "text-destructive-ink", className)}
+        {...props}
+      />
+    )
   return (
     <EmptyMedia
       variant="icon"
