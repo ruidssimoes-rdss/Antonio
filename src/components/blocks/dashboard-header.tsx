@@ -1,221 +1,325 @@
 "use client"
 
 import * as React from "react"
-import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 
-import {
-  CalendarIcon,
-  HomeIcon,
-  LogOutIcon,
-  SchoolIcon,
-  SettingsIcon,
-  UserIcon,
-  UsersIcon,
-  WalletIcon,
-  WavesIcon,
-} from "@/components/icons"
+import { AsteriskIcon } from "@/components/icons"
 import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
-import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu"
+import { Badge } from "@/components/ui/badge"
 import {
-  PageHeader,
-  PageHeaderContent,
-  PageHeaderDescription,
-  PageHeaderRow,
-  PageHeaderTitle,
-} from "@/components/ui/page-header"
-import { RollingCounter } from "@/components/ui/rolling-counter"
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { ChartHeatmap } from "@/components/ui/chart"
+import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
+import { Link } from "@/components/ui/link"
+import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
+import { SearchInput } from "@/components/ui/search-input"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
-import { StatCard } from "@/components/ui/stat-card"
+import { StatCard, StatCardTabs } from "@/components/ui/stat-card"
 
-// Dashboard header: the Maré overview inside the App Shell. The Page Header
-// carries the range (Today, Week, Month); four Stat Cards follow (bookings,
-// revenue on a Rolling Counter, cancellations, average group size) and a
-// Chart of bookings across the range. Changing the range rolls the revenue.
+// Dashboard header: the Maré overview in the App Shell (Strip). The top row
+// (where the page sits, Search, New booking), then three parts 32 apart:
+// six metric tabs for the last 12 months, one radio group; the chosen
+// metric over time as a heatmap, by week across the year or by hour across
+// the week; and the eight most recent bookings in the framed Data Table.
 
-type Range = "today" | "week" | "month"
+type Metric = "bookings" | "revenue" | "cancellations" | "group" | "students" | "rating"
+type View = "year" | "hour"
 
-type Numbers = {
-  bookings: { value: string; change: string; direction: "up" | "down" }
-  revenue: number
-  revenueChange: { value: string; direction: "up" | "down" }
-  cancellations: { value: string; change: string; direction: "up" | "down" }
-  group: { value: string; change: string; direction: "up" | "down" }
-  caption: string
-  chart: { label: string; bookings: number }[]
+const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+const weekdayNames = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"]
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+const hours = Array.from({ length: 12 }, (_, index) => `${String(8 + index).padStart(2, "0")}:00`)
+
+// The year runs to the last full week before Mon 30 Nov 2026: 52 weeks,
+// Monday to Sunday, the first from Mon 1 Dec 2025.
+const firstMonday = Date.UTC(2025, 11, 1)
+const day = 24 * 60 * 60 * 1000
+const dateOf = (row: number, column: number) => new Date(firstMonday + (column * 7 + row) * day)
+const dateName = (date: Date) => `${weekdays[(date.getUTCDay() + 6) % 7]} ${date.getUTCDate()} ${months[date.getUTCMonth()]}`
+
+// A month's name over the first week that starts in it.
+const weekLabels = Array.from({ length: 52 }, (_, column) => {
+  const month = dateOf(0, column).getUTCMonth()
+  return column === 0 || dateOf(0, column - 1).getUTCMonth() !== month ? months[month] : undefined
+})
+
+// Swell and holidays: busier from June to September and at weekends.
+function bookingsYear() {
+  let seed = 27
+  const random = () => {
+    seed = (seed * 16807) % 2147483647
+    return seed / 2147483647
+  }
+  const raw = weekdays.map((_, row) =>
+    weekLabels.map((_, column) => {
+      const month = dateOf(row, column).getUTCMonth()
+      const season = [0.35, 0.3, 0.45, 0.6, 0.8, 1.1, 1.5, 1.6, 1.2, 0.8, 0.5, 0.4][month]
+      const weekend = row >= 5 ? 1.7 : 1
+      const value = season * weekend * (0.4 + random() * 1.2)
+      return random() < 0.08 ? 0 : value
+    })
+  )
+  // Scaled so the year comes to 4,120 bookings exactly.
+  const sum = raw.flat().reduce((a, b) => a + b, 0)
+  const counts = raw.map((row) => row.map((value) => Math.round((value / sum) * 4120)))
+  const off = 4120 - counts.flat().reduce((a, b) => a + b, 0)
+  counts[5][30] += off
+  return counts
 }
 
-const ranges: Record<Range, Numbers> = {
-  today: {
-    bookings: { value: "18", change: "4", direction: "up" },
-    revenue: 1020,
-    revenueChange: { value: "6%", direction: "up" },
-    cancellations: { value: "1", change: "2", direction: "down" },
-    group: { value: "4.2", change: "0.3", direction: "up" },
-    caption: "since yesterday",
-    chart: [
-      { label: "08:00", bookings: 3 },
-      { label: "09:00", bookings: 5 },
-      { label: "10:30", bookings: 4 },
-      { label: "12:00", bookings: 2 },
-      { label: "14:00", bookings: 3 },
-      { label: "16:00", bookings: 1 },
-    ],
+const yearBookings = bookingsYear()
+
+// The same year by weekday and hour: mornings and late afternoons, the tides.
+const hourBookings = weekdays.map((_, row) =>
+  hours.map((_, column) => {
+    const total = yearBookings[row].reduce((a, b) => a + b, 0)
+    const shape = [0.6, 1.4, 1.5, 1.1, 0.5, 0.3, 0.4, 0.7, 1.0, 1.2, 0.9, 0.4][column]
+    return Math.round((total * shape) / 10)
+  })
+)
+
+const metrics: {
+  value: Metric
+  label: string
+  figure: string
+  change: { value: string; direction: "up" | "down"; good?: "up" | "down" }
+  title: string
+  // A square's value, from its bookings.
+  from: (bookings: number, row: number, column: number) => number
+  say: (value: number) => string
+  total: string
+}[] = [
+  {
+    value: "bookings",
+    label: "Bookings",
+    figure: "4,120",
+    change: { value: "12%", direction: "up" },
+    title: "Bookings over time",
+    from: (bookings) => bookings,
+    say: (value) => `${value} ${value === 1 ? "booking" : "bookings"}`,
+    total: "4,120 bookings in the last year",
   },
-  week: {
-    bookings: { value: "104", change: "35", direction: "up" },
-    revenue: 6240,
-    revenueChange: { value: "12%", direction: "up" },
-    cancellations: { value: "7", change: "3", direction: "down" },
-    group: { value: "4.6", change: "0.2", direction: "down" },
-    caption: "since last week",
-    chart: [
-      { label: "Mon", bookings: 12 },
-      { label: "Tue", bookings: 9 },
-      { label: "Wed", bookings: 14 },
-      { label: "Thu", bookings: 11 },
-      { label: "Fri", bookings: 16 },
-      { label: "Sat", bookings: 24 },
-      { label: "Sun", bookings: 18 },
-    ],
+  {
+    value: "revenue",
+    label: "Revenue",
+    figure: "€218,460",
+    change: { value: "9%", direction: "up" },
+    title: "Revenue over time",
+    from: (bookings) => bookings * 53,
+    say: (value) => `€${value.toLocaleString("en-GB")}`,
+    total: "€218,460 in the last year",
   },
-  month: {
-    bookings: { value: "412", change: "58", direction: "down" },
-    revenue: 24180,
-    revenueChange: { value: "9%", direction: "down" },
-    cancellations: { value: "31", change: "6", direction: "up" },
-    group: { value: "4.4", change: "0.1", direction: "up" },
-    caption: "since October",
-    chart: [
-      { label: "2 Nov", bookings: 96 },
-      { label: "9 Nov", bookings: 110 },
-      { label: "16 Nov", bookings: 87 },
-      { label: "23 Nov", bookings: 119 },
-    ],
+  {
+    value: "cancellations",
+    label: "Cancellations",
+    figure: "186",
+    change: { value: "3%", direction: "up", good: "down" },
+    title: "Cancellations over time",
+    from: (bookings, row, column) => Math.round(bookings * 0.045 + ((row + column) % 5 === 0 ? 1 : 0)),
+    say: (value) => `${value} ${value === 1 ? "cancellation" : "cancellations"}`,
+    total: "186 cancellations in the last year",
   },
-}
-
-const rangeNames: Record<Range, string> = { today: "Today", week: "This week", month: "This month" }
-
-const chartConfig = {
-  bookings: { label: "Bookings", color: "var(--chart-3)" },
-} satisfies ChartConfig
-
-const euros = { style: "currency", currency: "EUR", maximumFractionDigits: 0 } satisfies Intl.NumberFormatOptions
-
-const sections = [
-  { label: "Overview", icon: HomeIcon },
-  { label: "Bookings", icon: CalendarIcon, count: "104" },
-  { label: "Schools", icon: SchoolIcon },
-  { label: "Instructors", icon: UsersIcon },
-  { label: "Payouts", icon: WalletIcon },
+  {
+    value: "group",
+    label: "Average group",
+    figure: "4.6",
+    change: { value: "4%", direction: "up" },
+    title: "Average group over time",
+    from: (bookings, row, column) => (bookings ? Math.round((3.6 + ((row * 7 + column * 3) % 10) / 5) * 10) / 10 : 0),
+    say: (value) => `${value.toFixed(1)} students a lesson`,
+    total: "4.6 students a lesson on average",
+  },
+  {
+    value: "students",
+    label: "Students",
+    figure: "1,384",
+    change: { value: "15%", direction: "up" },
+    title: "Students over time",
+    from: (bookings) => Math.round(bookings * 0.8),
+    say: (value) => `${value} ${value === 1 ? "student" : "students"}`,
+    total: "1,384 students in the last year",
+  },
+  {
+    value: "rating",
+    label: "Rating",
+    figure: "4.8",
+    change: { value: "1%", direction: "down" },
+    title: "Rating over time",
+    from: (bookings, row, column) => (bookings ? Math.round((4.2 + ((row * 5 + column) % 9) / 10) * 10) / 10 : 0),
+    say: (value) => `${value.toFixed(1)} average rating`,
+    total: "4.8 average from 2,960 reviews",
+  },
 ]
 
-const account = {
-  name: "António Ferreira",
-  detail: "Head of Product",
-  initials: "AF",
-  menu: (
-    <>
-      <DropdownMenuGroup>
-        <DropdownMenuItem>
-          <UserIcon />
-          Profile
-        </DropdownMenuItem>
-        <DropdownMenuItem>
-          <SettingsIcon />
-          Settings
-        </DropdownMenuItem>
-      </DropdownMenuGroup>
-      <DropdownMenuSeparator />
-      <DropdownMenuItem>
-        <LogOutIcon />
-        Sign out
-      </DropdownMenuItem>
-    </>
-  ),
+type Status = "Confirmed" | "Pending" | "Cancelled"
+
+type Booking = { id: string; student: string; school: string; status: Status; level: string; date: string; price: number }
+
+const recent: Booking[] = [
+  { id: "MR-2058", student: "Beatriz Carvalho", school: "Sagres", status: "Cancelled", level: "Private", date: "Sun 29 Nov, 13:00", price: 90 },
+  { id: "MR-2057", student: "Diogo Ribeiro", school: "Peniche", status: "Confirmed", level: "Beginner", date: "Sun 29 Nov, 09:00", price: 45 },
+  { id: "MR-2056", student: "Inês Lopes", school: "Ericeira", status: "Confirmed", level: "Improver", date: "Sat 28 Nov, 10:30", price: 55 },
+  { id: "MR-2055", student: "Rita Fonseca", school: "Carcavelos", status: "Pending", level: "Private", date: "Sat 28 Nov, 08:00", price: 90 },
+  { id: "MR-2054", student: "Tomás Amaro", school: "Ericeira", status: "Confirmed", level: "Beginner", date: "Fri 27 Nov, 12:30", price: 45 },
+  { id: "MR-2053", student: "Catarina Correia", school: "Nazaré", status: "Pending", level: "Beginner", date: "Fri 27 Nov, 10:00", price: 45 },
+  { id: "MR-2052", student: "Afonso Moreira", school: "Sagres", status: "Confirmed", level: "Improver", date: "Thu 26 Nov, 11:00", price: 55 },
+  { id: "MR-2051", student: "Mariana Cardoso", school: "Costa da Caparica", status: "Confirmed", level: "Improver", date: "Thu 26 Nov, 09:00", price: 55 },
+]
+
+const tones: Record<Status, "success" | "warning" | "destructive"> = {
+  Confirmed: "success",
+  Pending: "warning",
+  Cancelled: "destructive",
 }
 
+const euros = new Intl.NumberFormat("en-GB", { style: "currency", currency: "EUR" })
+
+const helper = createDataTableColumns<Booking>()
+
+const columns = helper.columns([
+  helper.accessor("student", { header: "Student", meta: { kind: "person", emphasis: "strong" } }),
+  helper.accessor("status", {
+    header: "Status",
+    meta: { kind: "status" },
+    cell: ({ getValue }) => (
+      <Badge look="status" tone={tones[getValue()]}>
+        {getValue()}
+      </Badge>
+    ),
+  }),
+  helper.accessor("school", { header: "School", meta: { kind: "text", emphasis: "muted" } }),
+  helper.accessor("level", {
+    header: "Level",
+    meta: { kind: "text" },
+    cell: ({ getValue }) => <Badge variant="secondary">{getValue()}</Badge>,
+  }),
+  helper.accessor("date", { header: "Date", meta: { kind: "date", numeric: true } }),
+  helper.accessor("price", {
+    header: "Price",
+    meta: { kind: "number", align: "end", numeric: true },
+    cell: ({ getValue }) => euros.format(getValue()),
+  }),
+])
+
+const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
+
 function DashboardHeaderBlock() {
-  const [range, setRange] = React.useState<Range>("week")
-  const numbers = ranges[range]
-  const nav: AppShellNavItem[] = sections.map((section) => ({ ...section, active: section.label === "Overview" }))
+  const [metric, setMetric] = React.useState<Metric>("bookings")
+  const [view, setView] = React.useState<View>("year")
+  const current = metrics.find((each) => each.value === metric) ?? metrics[0]
+  const nav: AppShellNavItem[] = stripNav.map((label) => ({
+    label,
+    count: label === "Bookings" ? "104" : undefined,
+    active: label === "Overview",
+  }))
+  const source = view === "year" ? yearBookings : hourBookings
+  const values = React.useMemo(
+    () => source.map((row, rowIndex) => row.map((bookings, column) => current.from(bookings, rowIndex, column))),
+    [source, current]
+  )
+  const when = (row: number, column: number) =>
+    view === "year" ? `on ${dateName(dateOf(row, column))}` : `on ${weekdayNames[row]} at ${hours[column]}`
 
   return (
     <AppShell
       id="mare-overview"
-      brand={{ name: "Maré", detail: "Admin", logo: <WavesIcon /> }}
+      brand={{ name: "Maré", logo: <AsteriskIcon /> }}
       nav={nav}
-      account={account}
-      title="Overview"
+      settings={{ label: "Settings" }}
       header={
-        <PageHeader>
-          <PageHeaderRow className="flex-wrap">
-            <PageHeaderContent>
-              <PageHeaderTitle>Overview</PageHeaderTitle>
-              <PageHeaderDescription>Seven schools, from Ericeira to Sagres.</PageHeaderDescription>
-            </PageHeaderContent>
-            <SegmentedControl
-              aria-label="Range"
-              value={range}
-              onValueChange={(value) => {
-                if (value === "today" || value === "week" || value === "month") setRange(value)
-              }}
-            >
-              <SegmentedControlItem value="today">Today</SegmentedControlItem>
-              <SegmentedControlItem value="week">Week</SegmentedControlItem>
-              <SegmentedControlItem value="month">Month</SegmentedControlItem>
-            </SegmentedControl>
-          </PageHeaderRow>
+        <PageHeader look="toprow">
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink href="#">Bookings</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator>/</BreadcrumbSeparator>
+              <BreadcrumbItem>
+                <BreadcrumbPage>Overview</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+          <SearchInput aria-label="Search bookings" placeholder="Search" />
+          <PageHeaderActions primary={{ label: "New booking" }} />
         </PageHeader>
       }
     >
-      <div className="flex flex-col gap-6">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard
-            className="w-full"
-            label="Bookings"
-            value={numbers.bookings.value}
-            change={{ value: numbers.bookings.change, direction: numbers.bookings.direction }}
-            caption={numbers.caption}
-          />
-          <StatCard
-            className="w-full"
-            label="Revenue"
-            value={<RollingCounter value={numbers.revenue} format={euros} />}
-            change={numbers.revenueChange}
-            caption={numbers.caption}
-          />
-          <StatCard
-            className="w-full"
-            label="Cancellations"
-            value={numbers.cancellations.value}
-            change={{ value: numbers.cancellations.change, direction: numbers.cancellations.direction, good: "down" }}
-            caption={numbers.caption}
-          />
-          <StatCard
-            className="w-full"
-            label="Average group"
-            value={numbers.group.value}
-            change={{ value: numbers.group.change, direction: numbers.group.direction }}
-            caption="students a lesson"
-          />
-        </div>
-        <Card>
+      <div className="mt-5.5 flex min-w-0 flex-col gap-8">
+        <StatCardTabs
+          aria-label="Metric, last 12 months"
+          value={metric}
+          onValueChange={(value) => {
+            const next = metrics.find((each) => each.value === value)
+            if (next) setMetric(next.value)
+          }}
+        >
+          {metrics.map((each) => (
+            <StatCard key={each.value} look="tab" tabValue={each.value} label={each.label} value={each.figure} change={each.change} />
+          ))}
+        </StatCardTabs>
+
+        <Card look="section">
           <CardHeader>
-            <CardTitle>Bookings</CardTitle>
-            <CardDescription>{rangeNames[range]}, every school</CardDescription>
+            <CardTitle>{current.title}</CardTitle>
+            <CardDescription>Last 12 months, every school</CardDescription>
+            <CardAction>
+              <SegmentedControl
+                aria-label="View"
+                value={view}
+                onValueChange={(value) => {
+                  if (value === "year" || value === "hour") setView(value)
+                }}
+              >
+                <SegmentedControlItem value="year">Year</SegmentedControlItem>
+                <SegmentedControlItem value="hour">By hour</SegmentedControlItem>
+              </SegmentedControl>
+            </CardAction>
           </CardHeader>
           <CardContent>
-            <ChartContainer config={chartConfig} className="aspect-auto h-48 w-full">
-              <BarChart accessibilityLayer data={numbers.chart}>
-                <CartesianGrid vertical={false} />
-                <XAxis dataKey="label" tickLine={false} tickMargin={10} axisLine={false} />
-                <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
-                <Bar dataKey="bookings" fill="var(--color-bookings)" radius={4} isAnimationActive={false} />
-              </BarChart>
-            </ChartContainer>
+            <ChartHeatmap
+              values={values}
+              columnLabels={view === "year" ? weekLabels : hours}
+              rowLabels={["Mon", undefined, "Wed", undefined, "Fri", undefined, undefined]}
+              squareColumns={52}
+              phoneColumns={view === "year" ? 13 : undefined}
+              describe={(row, column, value) => `${current.say(value)} ${when(row, column)}`}
+              summary={`${current.title}, ${view === "year" ? "by week across the last 12 months" : "by weekday and hour"}: ${current.total}. Busiest from June to September and at weekends.`}
+              total={current.total}
+            />
+          </CardContent>
+        </Card>
+
+        <Card look="section">
+          <CardHeader>
+            <CardTitle>Recent bookings</CardTitle>
+            <CardAction>
+              <Link href="#">View all</Link>
+            </CardAction>
+          </CardHeader>
+          <CardContent>
+            <DataTable
+              id="mare-recent-table"
+              columns={columns}
+              data={recent}
+              getRowId={(booking) => booking.id}
+              toolbar="none"
+              pagination={false}
+              phoneRow={(booking) => ({
+                title: booking.student,
+                description: booking.date,
+                end: (
+                  <Badge look="status" tone={tones[booking.status]}>
+                    {booking.status}
+                  </Badge>
+                ),
+              })}
+            />
           </CardContent>
         </Card>
       </div>

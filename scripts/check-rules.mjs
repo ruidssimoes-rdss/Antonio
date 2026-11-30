@@ -57,8 +57,6 @@ const allow = [
   { file: "src/app/motion/motion.tsx", text: "duration-700", rule: "duration", why: "Rui's pick (S11): the landing drum's code sample." },
   { file: "src/components/ui/input-otp.tsx", text: "duration-1000", rule: "duration", why: "Stock: the caret blink." },
   { file: "src/app/library/miniatures.tsx", text: "duration-1000", rule: "duration", why: "Stock: the caret blink, in the Input OTP miniature." },
-  // blocks
-  { file: "src/components/blocks/dashboard-header.tsx", text: "radius={4}", rule: "blocks", why: "The chart's bars take their corner as a number: 4 is the radius-sm step." },
   // shadow
   { file: "src/components/ui/sidebar.tsx", text: "shadow-[0_0_0_1px_var(", rule: "arbitrary", why: "Stock: the sidebar's outline variant, a 1px ring in token colours." },
   // size
@@ -175,9 +173,8 @@ const layout = [
   /^order-(?:\d+|first|last|none)$/,
   /^aspect-(?:auto|square|video)$/,
   /^(?:truncate|whitespace-(?:normal|nowrap|pre|pre-line|pre-wrap)|sr-only|not-sr-only)$/,
-  // Figures of one width, so numbers in a column line up: a layout matter,
-  // not a look (no size, weight or colour).
-  /^tabular-nums$/,
+  // Tabular figures are not here: a block asks Table, Data Table or
+  // Description List for them with numeric (S21).
 ]
 const blockImports = [/^@\/components\/ui\/[a-z0-9-]+$/, /^@\/components\/icons$/, /^react$/, /^recharts$/]
 

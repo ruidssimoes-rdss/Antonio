@@ -7,15 +7,133 @@ import { Line, LineChart, YAxis } from "recharts"
 import { ArrowDownIcon, ArrowUpIcon } from "@/components/icons"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ChartContainer, type ChartConfig } from "@/components/ui/chart"
+import { useFluidHover } from "@/components/ui/use-fluid-hover"
 
 // Stat Card: a Card with a label, one number in tabular figures, an optional
 // change and an optional sparkline. Only the change takes a status colour:
 // up is success and down is destructive, unless `good` says a fall is good
 // (fewer errors, for example).
+// look "tab": a metric tab in a row of them (StatCardTabs), no box of its
+// own. The label quiet grey at the start of its top line and the change at
+// the end, green when it is good and red when it is bad (good or bad, not up
+// or down); the figure 16 at 500 under it, 4 apart, quiet grey until the tab
+// is chosen. The chosen tab sits on the card surface with a 1px border, a
+// state, not a card. Give it a value.
 
 const sparkConfig = {
   value: { label: "Value", color: "var(--chart-3)" },
 } satisfies ChartConfig
+
+type StatCardChange = { value: string; direction: "up" | "down"; good?: "up" | "down" }
+
+// The row of metric tabs: one radio group. Arrow keys move and choose (Home
+// and End too), the chosen tab takes Tab focus; one surface glides to the
+// chosen tab, 300 on the even curve; reduced motion: it jumps. Six equal
+// columns 8 apart; below 768 the row scrolls sideways, snapping to tabs.
+const StatCardTabsContext = React.createContext<{ value: string; choose: (value: string) => void } | null>(null)
+
+function StatCardTabs({
+  value,
+  onValueChange,
+  className,
+  children,
+  ...props
+}: Omit<React.ComponentProps<"div">, "onChange"> & { value: string; onValueChange: (value: string) => void }) {
+  const glide = useFluidHover<HTMLDivElement>({
+    follow: "[aria-checked=true]",
+    duration: "var(--duration-move)",
+    mark: "selected",
+  })
+  const choose = React.useCallback((next: string) => onValueChange(next), [onValueChange])
+  return (
+    <StatCardTabsContext.Provider value={{ value, choose }}>
+      <div
+        ref={glide}
+        role="radiogroup"
+        data-slot="stat-card-tabs"
+        onKeyDown={(event) => {
+          const keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"]
+          if (!keys.includes(event.key)) return
+          const tabs = [...event.currentTarget.querySelectorAll<HTMLElement>("[role=radio]")]
+          const at = tabs.findIndex((tab) => tab.getAttribute("aria-checked") === "true")
+          const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1
+          const next =
+            event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (at + step + tabs.length) % tabs.length
+          event.preventDefault()
+          tabs[next]?.focus()
+          tabs[next]?.click()
+        }}
+        className={cn(
+          "relative flex snap-x snap-mandatory gap-2 overflow-x-auto [scrollbar-width:none] md:grid md:snap-none md:grid-flow-col md:auto-cols-fr md:overflow-visible",
+          className
+        )}
+        {...props}
+      >
+        <span
+          aria-hidden="true"
+          data-fluid-mark="selected"
+          className="pointer-events-none absolute top-0 left-0 rounded-md border border-border bg-card opacity-0"
+        />
+        {children}
+      </div>
+    </StatCardTabsContext.Provider>
+  )
+}
+
+// The change's words for a screen reader: "up 12 percent, good".
+function changeWords(change: StatCardChange, good: boolean) {
+  const amount = change.value.replace(/^[+-]/, "").replace("%", " percent")
+  return `${change.direction} ${amount}, ${good ? "good" : "bad"}`
+}
+
+function StatCardTab({
+  label,
+  value,
+  tabValue,
+  change,
+  className,
+}: {
+  label: string
+  value: React.ReactNode
+  tabValue: string
+  change?: StatCardChange
+  className?: string
+}) {
+  const tabs = React.useContext(StatCardTabsContext)
+  const chosen = tabs?.value === tabValue
+  const good = change ? (change.good ?? "up") === change.direction : false
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={chosen}
+      tabIndex={chosen ? 0 : -1}
+      data-slot="stat-card"
+      data-look="tab"
+      onClick={() => tabs?.choose(tabValue)}
+      className={cn(
+        "group/stat-tab relative flex min-w-36 shrink-0 snap-start flex-col gap-1 rounded-md px-4 py-3 text-left text-sm md:min-w-0",
+        className
+      )}
+    >
+      <span className="flex items-center justify-between gap-2">
+        <span className="truncate text-muted-foreground">{label}</span>
+        {change && (
+          <span className={cn("shrink-0 tabular-nums", good ? "text-success-ink" : "text-destructive-ink")}>
+            <span aria-hidden="true">
+              {change.direction === "up" ? "+" : "-"}
+              {change.value.replace(/^[+-]/, "")}
+            </span>
+            <span className="sr-only">{changeWords(change, good)}</span>
+          </span>
+        )}
+      </span>
+      <span className="text-base font-medium text-muted-foreground tabular-nums group-aria-checked/stat-tab:text-foreground">
+        {value}
+      </span>
+    </button>
+  )
+}
 
 function StatCard({
   label,
@@ -23,13 +141,38 @@ function StatCard({
   change,
   caption,
   sparkline,
+  look = "card",
+  tabValue,
   className,
   ...props
-}: Omit<React.ComponentProps<typeof Card>, "children"> & {
+}: Omit<React.ComponentProps<typeof Card>, "children" | "look"> & {
   label: string
   // Text, or a node such as a Rolling Counter.
   value: React.ReactNode
-  change?: { value: string; direction: "up" | "down"; good?: "up" | "down" }
+  change?: StatCardChange
+  caption?: string
+  sparkline?: number[]
+  // card, the default, or tab, inside StatCardTabs (with tabValue).
+  look?: "card" | "tab"
+  tabValue?: string
+}) {
+  if (look === "tab")
+    return <StatCardTab label={label} value={value} tabValue={tabValue ?? label} change={change} className={className} />
+  return <StatCardBox label={label} value={value} change={change} caption={caption} sparkline={sparkline} className={className} {...props} />
+}
+
+function StatCardBox({
+  label,
+  value,
+  change,
+  caption,
+  sparkline,
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof Card>, "children" | "look"> & {
+  label: string
+  value: React.ReactNode
+  change?: StatCardChange
   caption?: string
   sparkline?: number[]
 }) {
@@ -76,4 +219,4 @@ function StatCard({
   )
 }
 
-export { StatCard }
+export { StatCard, StatCardTabs }
