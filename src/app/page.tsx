@@ -1,49 +1,58 @@
 import Link from "next/link"
 
-import { MountainPanel } from "@/components/landing/mountain-panel"
+import registry from "../../registry.json"
+import { Clock } from "@/components/landing/clock"
+import { MountainField } from "@/components/landing/mountain-field"
 import { SearchPalette } from "@/components/landing/search-palette"
 import { searchIndex } from "@/components/search-index"
-import { WordDrum } from "@/components/landing/word-drum"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { Text } from "@/components/ui/text"
 
-// The landing, laid out with superlogical.com's rules: a fixed wordmark,
-// a fixed mountain panel on the right, and one column of content left of
-// it (hero with its two buttons, credit). --field is the panel's share of
-// the width from lg. Below lg the panel follows the text, full width. No top bar here.
+// Every piece the registry ships.
+const pieceCount = registry.items.filter(({ type }) => type === "registry:ui").length
+
+// The landing: one full screen picture, the mountain field, with the clock
+// and the theme toggle at the top, the card bottom left and the wordmark
+// bottom right, 40 in. No site header here. Below 768 the card spans the
+// window 16 in, the wordmark sits above it on the right, every control is 44.
+// From 768 to 1024 the card is 320 wide, then 340.
 export default function Home() {
   return (
-    <main className="flex min-h-dvh flex-col bg-accent [--field:clamp(30vw,calc(100vw_-_4rem_-_47.6rem_-_4rem),40vw)] dark:bg-(--antonio-990)">
-      {/* The content column. Its right padding keeps clear of the fixed panel. */}
-      <div
-        data-landing-column
-        className="my-8 flex flex-col px-6 sm:my-10 sm:px-10 lg:my-12 lg:px-16 lg:pr-[calc(var(--field)+4rem)]"
-      >
-        {/* A 24px header row, as on superlogical.com. The wordmark is fixed
-            at the same spot, so it stays put when the page scrolls. */}
-        <div className="h-6">
-          <p className="fixed top-8 left-6 z-10 text-2xl leading-6 font-medium tracking-[-0.03em] text-foreground sm:top-10 sm:left-10 lg:top-12 lg:left-16">
-            António
-          </p>
-        </div>
+    <main className="h-dvh overflow-hidden bg-background">
+      <MountainField />
 
-        {/* The hero, with the two buttons under the drum. From md its
-            margins put the active line at the middle of the viewport,
-            lifted on short screens. From lg the drum's faded words overflow
-            the block. */}
-        <div className="mt-44 mb-16 md:[--hero-half-height:max(21.25rem,50svh)] md:[--hero-lift:max(0px,calc(25.5rem_-_var(--hero-half-height)))] md:mt-[max(0px,calc(var(--hero-half-height)_-_3.75rem_-_var(--hero-lift)))] md:mb-[max(calc(1rem_+_var(--hero-lift)),calc(var(--hero-half-height)_-_13.75rem_+_var(--hero-lift)))] lg:[--hero-lift:max(0px,calc(26rem_-_var(--hero-half-height)))] lg:mt-[max(0px,calc(var(--hero-half-height)_-_4.5rem_-_var(--hero-lift)))] lg:mb-[max(calc(1rem_+_var(--hero-lift)),calc(var(--hero-half-height)_-_21.25rem_+_var(--hero-lift)))]">
-          <WordDrum>
-            {/* 36px, one step above lg: stock lg's height, padding and icon size. */}
-            <Button size="lg" nativeButton={false} render={<Link href="/library" />} className="h-9">
-              Explore library
-            </Button>
-            <SearchPalette index={searchIndex()} />
-          </WordDrum>
-        </div>
-
-        <p className="mt-10 text-xs leading-4 text-muted-foreground">Built by Rui Simoes with the António library, 1.0</p>
+      <div className="fixed inset-x-4 top-4 flex items-center justify-between md:inset-x-10 md:top-8 md:items-start">
+        <Clock className="font-mono text-xs text-muted-foreground md:mt-1" />
+        <ThemeToggle className="max-md:size-11" />
       </div>
 
-      <MountainPanel />
+      <div className="fixed inset-x-4 bottom-4 flex flex-col items-end gap-4 md:inset-x-10 md:bottom-10 md:flex-row-reverse md:justify-between">
+        <h1
+          data-field-clear
+          className="text-xl font-medium tracking-(--text-display--letter-spacing) text-foreground"
+        >
+          António UI
+        </h1>
+        <Card className="w-full md:w-80 lg:w-[340px]">
+          <CardContent>
+            <Text variant="strong" className="text-base">
+              A calm UI kit for careful software.
+            </Text>
+            <Text className="mt-2">
+              {pieceCount} pieces, the foundations under them and the motion between them. This page is built with
+              them.
+            </Text>
+            <div className="mt-6 flex gap-2">
+              <Button nativeButton={false} render={<Link href="/library" />} className="max-md:h-11">
+                Explore library
+              </Button>
+              <SearchPalette index={searchIndex()} className="max-md:h-11 max-md:pr-3" />
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </main>
   )
 }

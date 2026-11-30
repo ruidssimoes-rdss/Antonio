@@ -17,7 +17,7 @@ const themeClass = { light: "theme-light", dark: "dark" }
 // Remembers the choice; follows the system setting until one is made.
 // The new theme grows as a circle from the button to the farthest corner,
 // 400ms on the even curve. Without view transitions, or with reduced motion, it swaps at once.
-function ThemeToggle() {
+function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme()
 
   function toggle(button: HTMLButtonElement) {
@@ -69,6 +69,7 @@ function ThemeToggle() {
       variant="ghost"
       size="icon"
       aria-label="Switch between light and dark"
+      className={className}
       onClick={(event) => toggle(event.currentTarget)}
     >
       <MoonIcon className="size-3.5 dark:hidden" />

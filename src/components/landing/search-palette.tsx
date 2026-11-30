@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
+import { cn } from "cn"
 
 import { ChangeTag } from "@/components/change-tag"
 import { SearchIcon } from "@/components/icons"
@@ -27,7 +28,7 @@ const pages: { href: string; name: string }[] = [
 // The Search button (with its ⌘K hint) and the command palette it opens. Cmd+K or Ctrl+K opens
 // it too, only while the landing is on screen. Cmd+Enter (Ctrl+Enter) opens
 // the picked result in a new tab.
-function SearchPalette({ index }: { index: SearchIndex }) {
+function SearchPalette({ index, className }: { index: SearchIndex; className?: string }) {
   const [open, setOpen] = React.useState(false)
   const router = useRouter()
 
@@ -49,9 +50,9 @@ function SearchPalette({ index }: { index: SearchIndex }) {
 
   return (
     <>
-      {/* Night: the border is --border, as in Day. 36px like Explore library,
-          the ⌘K hint 8px from the top, bottom and right edge. */}
-      <Button variant="outline" size="lg" onClick={() => setOpen(true)} className="h-9 pr-[7px] dark:border-border">
+      {/* Night: the border is --border, as in Day. The ⌘K hint 4px from the
+          top, bottom and right edge. */}
+      <Button variant="outline" onClick={() => setOpen(true)} className={cn("pr-1 dark:border-border", className)}>
         <SearchIcon data-icon="inline-start" className="size-4" />
         Search
         <Kbd className="ml-1">⌘K</Kbd>
