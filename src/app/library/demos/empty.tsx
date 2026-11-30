@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, PaletteIcon, PlusIcon } from "@/components/icons"
+import { ArrowUpRightIcon, CalendarIcon, PaletteIcon, PlusIcon } from "@/components/icons"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -15,6 +15,22 @@ import { Row } from "./row"
 function EmptyDemo() {
   return (
     <>
+    <Row label="In an app panel: the icon, title, line and one action">
+      <Empty className="max-w-xl">
+        <EmptyHeader>
+          <EmptyMedia>
+            <CalendarIcon />
+          </EmptyMedia>
+          <EmptyTitle>No bookings yet</EmptyTitle>
+          <EmptyDescription>
+            Bookings show here once students book. Open a lesson slot at a school to take the first one.
+          </EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button>Open a lesson slot</Button>
+        </EmptyContent>
+      </Empty>
+    </Row>
     <Row label="With icon and actions">
       <Empty className="max-w-xl">
         <EmptyHeader>

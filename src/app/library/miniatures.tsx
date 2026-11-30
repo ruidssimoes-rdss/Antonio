@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useRef, useState, type ComponentType, type FocusEvent, type ReactNode } from "react"
 import { cn } from "cn"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
-import { WavesIcon, PanelLeftIcon, AlignCenterIcon, AlignLeftIcon, AlignRightIcon, ArrowLeftIcon, BoldIcon, BookOpenIcon, BookmarkIcon, BoxIcon, CalendarIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon, CircleCheckIcon, CircleDashedIcon, CircleDotIcon, CircleUserIcon, CopyIcon, DownloadIcon, FileCodeIcon, FileIcon, FileTextIcon, FileWarningIcon, HomeIcon, InfoIcon, ItalicIcon, LayersIcon, LibraryIcon, MoreHorizontalIcon, PaletteIcon, PencilIcon, PlusIcon, RefreshCwIcon, SchoolIcon, SearchIcon, TagIcon, TrashIcon, Trash2Icon, TriangleAlertIcon, UnderlineIcon, UserIcon, WalletIcon, XIcon } from "@/components/icons"
+import { AsteriskIcon, WavesIcon, AlignCenterIcon, AlignLeftIcon, AlignRightIcon, ArrowLeftIcon, BoldIcon, BookOpenIcon, BookmarkIcon, BoxIcon, CalendarIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon, CircleCheckIcon, CircleDashedIcon, CircleDotIcon, CircleUserIcon, CopyIcon, DownloadIcon, FileCodeIcon, FileIcon, FileTextIcon, FileWarningIcon, HomeIcon, InfoIcon, ItalicIcon, LayersIcon, LibraryIcon, MoreHorizontalIcon, PaletteIcon, PencilIcon, PlusIcon, RefreshCwIcon, SchoolIcon, SearchIcon, TagIcon, TrashIcon, Trash2Icon, TriangleAlertIcon, UnderlineIcon, UserIcon, WalletIcon, XIcon } from "@/components/icons"
 import { Tile, TileIcon } from "@/components/tile"
 import { Badge } from "@/components/ui/badge"
 import { BrandMark } from "@/components/ui/brand-mark"
@@ -3042,51 +3042,45 @@ function PromptBoxMini({ awake }: MiniatureProps) {
   )
 }
 
-// Batch 08: App Shell. Drawn with the Sidebar's and Nav item's own pieces:
-// brand, nav and account at the left, the bar and a page in the middle.
-// Cropped (Batch 11) to the sidebar, the bar and the page, so it reads in
-// the tile; the right panel is left out. Awake: a booking is picked.
+// Batch 27: App Shell, Strip. The sidebar on the page colour (the mark,
+// plain nav rows, Bookings chosen) beside the one panel on --sheet with its
+// top row and a framed table. Awake: a row lights.
 function AppShellMini({ awake }: MiniatureProps) {
   const rows = ["Marta Silva", "Leonor Santos", "Tomás Amaro"]
   return (
-    <div className="flex h-52 w-96 overflow-hidden rounded-lg border bg-background text-left">
-      <div className="flex w-44 shrink-0 flex-col border-r bg-sidebar p-2 text-sidebar-foreground">
-        <div className="flex h-12 items-center gap-2.5 px-2">
-          <span className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground [&_svg]:size-4">
-            <WavesIcon />
-          </span>
-          <span className="text-sm font-medium">Maré</span>
-        </div>
-        <div className="mt-2 flex flex-col gap-0.5">
-          {navD.slice(0, 3).map((item) => (
-            <NavItem key={item.title} render={<div />} active={item.title === "Bookings"}>
-              <item.icon />
-              {item.title}
+    <div className="flex h-52 w-96 gap-3 overflow-hidden rounded-lg border bg-background p-1.5 text-left">
+      <div className="flex w-28 shrink-0 flex-col gap-3 pt-1">
+        <span className="flex h-7 items-center px-2.5 [&_svg]:size-5">
+          <AsteriskIcon />
+        </span>
+        <div className="flex flex-col gap-0.5">
+          {["Overview", "Bookings", "Calendar", "Schools"].map((title) => (
+            <NavItem key={title} look="plain" render={<div />} active={title === "Bookings"}>
+              {title}
             </NavItem>
           ))}
         </div>
-        <div className="mt-auto flex h-12 items-center gap-2.5 px-2 text-sm">
-          <Avatar className="size-8">
-            <AvatarFallback>AF</AvatarFallback>
-          </Avatar>
-          <span className="truncate font-medium">António Ferreira</span>
-        </div>
       </div>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex h-12 items-center gap-2 border-b px-3 text-sm font-medium">
-          <PanelLeftIcon className="size-4 text-muted-foreground" />
-          Bookings
+      <div className="flex min-w-0 flex-1 flex-col gap-2.5 rounded-lg border bg-sheet p-3">
+        <div className="flex h-7 items-center justify-between text-sm">
+          <span>
+            Bookings <span className="px-1 text-muted-foreground">/</span>
+            <span className="text-muted-foreground">Overview</span>
+          </span>
+          <span className="flex h-6 items-center rounded-md bg-primary px-2 text-xs font-medium text-primary-foreground">New</span>
         </div>
-        <div className="flex flex-col gap-3 p-4">
-          <p className="text-xl font-medium tracking-tight">Bookings</p>
-          <div className="flex flex-col gap-0.5">
-            {rows.map((name, index) => (
-              <NavItem key={name} render={<div />} active={awake && index === 0}>
-                <CalendarIcon />
-                {name}
-              </NavItem>
-            ))}
-          </div>
+        <div className="flex flex-col rounded-lg border text-sm">
+          {rows.map((name, index) => (
+            <div
+              key={name}
+              className={cn(
+                "flex h-8 items-center border-b px-3 transition-colors duration-quick last:border-b-0",
+                awake && index === 0 && "bg-muted"
+              )}
+            >
+              {name}
+            </div>
+          ))}
         </div>
       </div>
     </div>

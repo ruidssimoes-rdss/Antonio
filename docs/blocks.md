@@ -13,11 +13,11 @@ Blocks use pieces only through their props and the tokens, so an improved Button
 
 **Habits 1 and 2: the rules check** (`scripts/check-rules.mjs`, in `npm run lint` and before every production build). In `src/components/blocks` it reads every class in a className attribute (plain strings, `cn(...)` and template strings alike) and every import:
 
-- Allowed classes are layout only: display, flex and grid, gap, padding and margin on the spacing scale, width, height, max and min sizes, aspect, position and inset, z, overflow, alignment (items, justify, self, text-left, center, right), order, truncate, sr-only and tabular-nums, with any responsive or state prefix (`md:`, `hover:`, `data-[...]:`).
+- Allowed classes are layout only: display, flex and grid, gap, padding and margin on the spacing scale, width, height, max and min sizes, aspect, position and inset, z, overflow, alignment (items, justify, self, text-left, center, right), order, truncate and sr-only, with any responsive or state prefix (`md:`, `hover:`, `data-[...]:`). Tabular figures come from the piece: `numeric` on Table cells, Data Table columns (meta) and Description List details.
 - Anything else fails: colour, background, border, ring, radius, shadow, font size, weight, tracking, opacity, transition, animation, and selectors into a piece's children (`[&_...]:`, `*:`).
 - Imports come only from `@/components/ui/*`, `@/components/icons`, `react` and `recharts`.
 - No `style` attributes, and no bare text elements (`h1` to `h6`, `p`, `strong`, `b`, `em`, `i`, `small`, `label`): text sits in Text, Page Header or a Field part.
-- On chart parts imported from recharts, look props (`fill`, `stroke`, `radius`, `fontSize`, `opacity` and the like) must read a token (`"var(--color-bookings)"`); Dashboard header's `radius={4}` is allowlisted (the bars take a number; 4 is the radius-sm step).
+- On chart parts imported from recharts, look props (`fill`, `stroke`, `radius`, `fontSize`, `opacity` and the like) must read a token (`"var(--color-bookings)"`).
 - A break on purpose goes in the script's allowlist with its reason, `rule: "blocks"`, like every other rule.
 
 Run it: `npm run lint`.
@@ -38,6 +38,10 @@ npm run check:blocks -- 3290 --update sign-in  # refresh one block
 Before a merge, one command runs everything: `npm run check:merge` (or `npm run check:merge -- 3290` for another port). It runs the lint and rules check, the type check and the build (with the API snapshot), starts the built site, runs the visual check and stops the site, and says which step failed.
 
 When it fails it lists the blocks that changed and prints the refresh command to copy. A change on purpose (a better Button) is one refresh; the new PNGs go in the same commit as the piece change, so the history shows what moved and why.
+
+## The app shell
+
+App blocks sit in App Shell's Strip look, the default: the sidebar on the page colour with no border or fill, and one panel on `--sheet`, 12 from the window and 24 from the sidebar, the only surface. Each page starts with Page Header's top row (Breadcrumb, a centred Search Input, the action). Inside the panel there are no stacked surfaces: sections sit on thin rules (Card's section look), tables keep their frame, a selected metric tile is a state, not a card. Rail, the folding icon sidebar, stays for apps that want it (`look="rail"`).
 
 ## Adding a block
 

@@ -2,8 +2,11 @@
 
 import { Bar, BarChart, CartesianGrid, Line, LineChart, XAxis } from "recharts"
 
+import * as React from "react"
+
 import {
   ChartContainer,
+  ChartHeatmap,
   ChartLegend,
   ChartLegendContent,
   ChartTooltip,
@@ -40,11 +43,59 @@ const bookingsConfig = {
   ios: { label: "iOS", color: "var(--chart-5)" },
 } satisfies ChartConfig
 
+// A year of bookings by week, and the same by weekday and hour: busier in
+// summer and at weekends, mornings and late afternoons.
+const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+const hourNames = Array.from({ length: 12 }, (_, index) => `${String(8 + index).padStart(2, "0")}:00`)
+const start = Date.UTC(2025, 11, 1)
+const dayOf = (row: number, column: number) => new Date(start + (column * 7 + row) * 86400000)
+const year = days.map((_, row) =>
+  Array.from({ length: 52 }, (_, column) => {
+    const month = dayOf(row, column).getUTCMonth()
+    const season = [1, 1, 2, 2, 3, 4, 6, 6, 4, 3, 2, 1][month]
+    return (season * (row >= 5 ? 2 : 1) + ((row * 3 + column * 7) % 5)) % 14
+  })
+)
+const byHour = days.map((_, row) => hourNames.map((_, column) => [3, 8, 9, 6, 2, 1, 2, 4, 6, 7, 5, 2][column] * (row >= 5 ? 3 : 2)))
+const yearLabels = Array.from({ length: 52 }, (_, column) => {
+  const month = dayOf(0, column).getUTCMonth()
+  return column === 0 || dayOf(0, column - 1).getUTCMonth() !== month ? monthNames[month] : undefined
+})
+const dayName = (date: Date) => `${days[(date.getUTCDay() + 6) % 7]} ${date.getUTCDate()} ${monthNames[date.getUTCMonth()]}`
+const bookings = (value: number) => `${value} ${value === 1 ? "booking" : "bookings"}`
+
 function ChartDemo() {
   const lessonsMove = useChartAnimation(lessonsData)
   const bookingsMove = useChartAnimation(bookingsData)
+  const yearTotal = year.flat().reduce((a, b) => a + b, 0)
   return (
     <>
+    <Row label="Heatmap, a year by week">
+      <ChartHeatmap
+        className="w-3xl max-w-full"
+        values={year}
+        columnLabels={yearLabels}
+        rowLabels={["Mon", undefined, "Wed", undefined, "Fri", undefined, undefined]}
+        squareColumns={52}
+        phoneColumns={13}
+        describe={(row, column, value) => `${bookings(value)} on ${dayName(dayOf(row, column))}`}
+        summary={`Bookings by week across the last 12 months: ${yearTotal.toLocaleString("en-GB")} in all, busiest in summer and at weekends.`}
+        total={`${yearTotal.toLocaleString("en-GB")} bookings in the last year`}
+      />
+    </Row>
+    <Row label="Heatmap, by weekday and hour">
+      <ChartHeatmap
+        className="w-3xl max-w-full"
+        values={byHour}
+        columnLabels={hourNames}
+        rowLabels={["Mon", undefined, "Wed", undefined, "Fri", undefined, undefined]}
+        squareColumns={52}
+        describe={(row, column, value) => `${bookings(value)} on ${days[row]} at ${hourNames[column]}`}
+        summary="Bookings by weekday and hour: mornings and late afternoons, most at weekends."
+        total="Every lesson in the last year, by its start"
+      />
+    </Row>
     <Row label="Bar, lessons booked per month">
       <ChartContainer config={lessonsConfig} className="h-64 w-full max-w-xl">
         <BarChart accessibilityLayer data={lessonsData}>

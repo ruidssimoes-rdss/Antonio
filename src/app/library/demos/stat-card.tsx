@@ -1,10 +1,28 @@
-import { StatCard } from "@/components/ui/stat-card"
+"use client"
+
+import * as React from "react"
+
+import { StatCard, StatCardTabs } from "@/components/ui/stat-card"
 
 import { Row } from "./row"
 
+const tabs = [
+  { value: "bookings", label: "Bookings", figure: "4,120", change: { value: "12%", direction: "up" as const } },
+  { value: "revenue", label: "Revenue", figure: "€218,460", change: { value: "9%", direction: "up" as const } },
+  { value: "cancellations", label: "Cancellations", figure: "186", change: { value: "3%", direction: "up" as const, good: "down" as const } },
+]
+
 function StatCardDemo() {
+  const [tab, setTab] = React.useState("bookings")
   return (
     <>
+      <Row label="Tabs: one metric chosen, arrow keys move">
+        <StatCardTabs aria-label="Metric" value={tab} onValueChange={setTab} className="w-xl max-w-full">
+          {tabs.map((each) => (
+            <StatCard key={each.value} look="tab" tabValue={each.value} label={each.label} value={each.figure} change={each.change} />
+          ))}
+        </StatCardTabs>
+      </Row>
       <Row label="With a sparkline: up, and down where down is good">
         <StatCard
           label="Bookings"

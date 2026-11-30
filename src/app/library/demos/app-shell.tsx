@@ -17,6 +17,7 @@ import {
 } from "@/components/icons"
 import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
+import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
 import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu"
@@ -101,12 +102,17 @@ function StripDemo() {
           nav={stripNav.map(row)}
           settings={row("Settings")}
           header={
-            <PageHeader>
-              <PageHeaderRow>
-                <PageHeaderContent>
-                  <PageHeaderTitle>{current}</PageHeaderTitle>
-                </PageHeaderContent>
-              </PageHeaderRow>
+            <PageHeader look="toprow">
+              <Breadcrumb>
+                <BreadcrumbList>
+                  <BreadcrumbItem>Maré</BreadcrumbItem>
+                  <BreadcrumbSeparator>/</BreadcrumbSeparator>
+                  <BreadcrumbItem>
+                    <BreadcrumbPage>{current}</BreadcrumbPage>
+                  </BreadcrumbItem>
+                </BreadcrumbList>
+              </Breadcrumb>
+              <PageHeaderActions primary={{ label: "New booking" }} />
             </PageHeader>
           }
           panel={

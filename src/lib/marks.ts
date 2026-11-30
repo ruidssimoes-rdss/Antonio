@@ -52,6 +52,10 @@ const batch22 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch25 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
 
+// Batch 27, 30 Nov 2026.
+const batch27 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
+
 // Batch 26, 30 Nov 2026.
 const batch26 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
@@ -68,14 +72,12 @@ const marks: Mark[] = [
     "library/calendar",
     "library/checkbox",
     "library/drawer",
-    "library/error-state",
     "library/field",
     "library/image-compare",
     "library/menu",
     "library/questionnaire",
     "library/radio-group",
     "library/slider",
-    "library/stat-card",
     "library/switch",
     "library/table",
     "library/trace",
@@ -90,7 +92,6 @@ const marks: Mark[] = [
     "library/hold-to-confirm",
     "library/search-input",
     "library/slide-to-confirm",
-    "blocks/sign-in",
   ]),
   // Rui's motion picks (Batch 14). These replace Batch 11's and 13's
   // entries for the same pages.
@@ -122,7 +123,6 @@ const marks: Mark[] = [
     "blocks/pricing",
   ]),
   ...batch17("updated", [
-    "library/page-header",
     "library/link",
   ]),
   // Batch 21, Rui's Round 1 fixes. These replace earlier entries for the same
@@ -131,9 +131,6 @@ const marks: Mark[] = [
     // Part 2: folded rail tooltips sit on the icon.
     "library/sidebar",
     // Part 3: the switcher is the phone's default; tabs are gone.
-    "library/app-shell",
-    "blocks/settings",
-    "blocks/empty-states",
     // Parts 7 and 8: prices at 32, the footer's top line, the plain steps'
     // ticks, the Scroll Progress demo's width.
     "blocks/footer",
@@ -145,8 +142,6 @@ const marks: Mark[] = [
   // footer strip), and the pages whose cards follow it. These replace the
   // Batch 21 entries for Dashboard header and Pricing.
   ...batch23("updated", [
-    "library/stat-card",
-    "blocks/dashboard-header",
     "blocks/feature-grid",
     "blocks/pricing",
   ]),
@@ -157,11 +152,9 @@ const marks: Mark[] = [
     "library/text",
     "library/tooltip",
     "library/combobox",
-    "library/chart",
     "library/message-scroller",
     "library/toolbar",
     "library/command",
-    "library/card",
     "library/tabs",
     "library/popover",
     "library/hover-card",
@@ -169,7 +162,6 @@ const marks: Mark[] = [
     "library/sheet",
     "library/toast",
     "library/button",
-    "library/badge",
     "library/dialog",
     "library/alert-dialog",
     "library/lightbox",
@@ -181,7 +173,6 @@ const marks: Mark[] = [
     "library/time-picker",
     "library/input-group",
     "library/accordion",
-    "library/data-table",
     "library/filter-bar",
     "library/confirm-popover",
     "foundations/states",
@@ -189,7 +180,6 @@ const marks: Mark[] = [
     "foundations/type",
     "motion/overlay-entrances",
     "blocks",
-    "blocks/table-with-filters",
   ]),
   // Batch 26: Stepper from Rui's Figma, the Steps block that uses it, and
   // Rolling Counter's miniature at 32. These replace the Batch 21 entries
@@ -199,6 +189,26 @@ const marks: Mark[] = [
     "library/stepper",
     "blocks/steps",
     "library/rolling-counter",
+  ]),
+  // Batch 27: the app blocks in Strip, from Rui's Figma, and the pieces
+  // that gained a look for them. These replace the earlier Updated entries
+  // for each.
+  ...batch27("updated", [
+    "library/app-shell",
+    "library/nav-item",
+    "library/page-header",
+    "library/badge",
+    "library/card",
+    "library/stat-card",
+    "library/chart",
+    "library/empty",
+    "library/error-state",
+    "library/data-table",
+    "blocks/sign-in",
+    "blocks/settings",
+    "blocks/table-with-filters",
+    "blocks/dashboard-header",
+    "blocks/empty-states",
   ]),
 ]
 
