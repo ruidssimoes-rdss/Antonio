@@ -2,7 +2,8 @@ import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { cn } from "cn"
-import { ChevronRightIcon, MoreHorizontalIcon } from "@/components/icons"
+import { ChevronDownIcon, ChevronRightIcon, MoreHorizontalIcon } from "@/components/icons"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 
 function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
   return (
@@ -113,6 +114,60 @@ function BreadcrumbEllipsis({
   )
 }
 
+// The first part of an app page's top row (Page Header, look toprow): the
+// section's name in the text colour, then "/" 12 after it in quiet grey,
+// together at least --size-breadcrumb-section wide (the widest section name
+// in the nav, "Instructors", and its "/"), so with the list's 12 the
+// switcher after it starts at the same x on every page.
+function BreadcrumbSection({ className, children, ...props }: React.ComponentProps<"li">) {
+  return (
+    <li
+      data-slot="breadcrumb-section"
+      className={cn("inline-flex min-w-(--size-breadcrumb-section) shrink-0 items-center gap-3 text-foreground", className)}
+      {...props}
+    >
+      {children}
+      <span role="presentation" aria-hidden="true" className="text-muted-foreground">
+        /
+      </span>
+    </li>
+  )
+}
+
+// The current view as a switcher: a quiet control on the muted fill (28
+// tall, 8 at the sides, the control corner, 13 quiet text, a 16 chevron at
+// its end) that opens a Dropdown Menu of the section's views, aligned to its
+// start. Put the views in it as the menu's rows: a Dropdown Menu Radio Group
+// with the current one checked.
+function BreadcrumbSwitcher({
+  label,
+  children,
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof DropdownMenuTrigger>, "children"> & {
+  label: React.ReactNode
+  children: React.ReactNode
+}) {
+  return (
+    <li data-slot="breadcrumb-item" className="inline-flex min-w-0 items-center">
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          data-slot="breadcrumb-switcher"
+          className={cn(
+            "inline-flex h-7 min-w-0 items-center gap-1 rounded-md bg-muted px-2 text-sm text-muted-foreground transition-colors duration-quick ease-even outline-none select-none hover:bg-tint-muted data-popup-open:bg-tint-muted motion-reduce:transition-none",
+            className
+          )}
+          {...props}
+        >
+          <span className="truncate">{label}</span>
+          <ChevronDownIcon className="size-4 shrink-0" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start">{children}</DropdownMenuContent>
+      </DropdownMenu>
+    </li>
+  )
+}
+
 export {
   Breadcrumb,
   BreadcrumbList,
@@ -121,4 +176,6 @@ export {
   BreadcrumbPage,
   BreadcrumbSeparator,
   BreadcrumbEllipsis,
+  BreadcrumbSection,
+  BreadcrumbSwitcher,
 }
