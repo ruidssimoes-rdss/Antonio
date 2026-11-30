@@ -14,7 +14,7 @@ import { theme } from "./theme"
 
 function ColourArt() {
   return (
-    <div className="flex h-8 w-[207px] overflow-hidden rounded-sm">
+    <div className="flex h-8 w-51.75 overflow-hidden rounded-sm">
       {theme().scale.map(({ step }) => (
         <span key={step} className="flex-1" style={{ background: `var(--antonio-${step})` }} />
       ))}

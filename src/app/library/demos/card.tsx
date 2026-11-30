@@ -142,7 +142,7 @@ function CardDemo() {
   return (
     <>
     <Row label="With action and footer">
-      <Card className="w-[400px]">
+      <Card className="w-100">
         <CardHeader>
           <CardTitle>Maré 2.4</CardTitle>
           <CardAction>

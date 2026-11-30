@@ -5,7 +5,7 @@ import { CopyIcon, LibraryIcon } from "@/components/icons"
 
 function CurvesArt() {
   return (
-    <svg viewBox="0 0 120 64" className="icon h-16 w-[120px] text-foreground" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 120 64" className="icon h-16 w-30 text-foreground" fill="none" aria-hidden="true">
       <path d="M2 62 C 26 8, 50 2, 118 2" stroke="currentColor" strokeWidth={1} />
       <path d="M2 62 C 50 62, 26 2, 118 2" stroke="currentColor" strokeWidth={1} className="text-muted-foreground" />
     </svg>
@@ -27,12 +27,12 @@ function MovingHighlightArt() {
 function SpringsArt() {
   return (
     <div className="flex items-center gap-5">
-      <span className="flex h-[18px] w-8 items-center rounded-md bg-primary p-px">
-        <span className="ml-auto h-4 w-[22px] rounded-sm bg-primary-foreground" />
+      <span className="flex h-4.5 w-8 items-center rounded-md bg-primary p-px">
+        <span className="ml-auto h-4 w-5.5 rounded-sm bg-primary-foreground" />
       </span>
       <span className="relative flex h-1 w-24 items-center rounded-full bg-track">
         <span className="h-full w-14 rounded-full bg-range" />
-        <span className="absolute left-14 h-[26px] w-[18px] -translate-x-1/2 rounded-md bg-background shadow-thumb" />
+        <span className="absolute left-14 h-6.5 w-4.5 -translate-x-1/2 rounded-md bg-background shadow-thumb" />
       </span>
     </div>
   )
@@ -42,7 +42,7 @@ function GenieArt() {
   return (
     <div className="flex flex-col items-start">
       <span className="flex h-7 items-center rounded-md bg-secondary px-2.5 text-sm">Options</span>
-      <svg viewBox="0 0 120 56" className="h-14 w-[120px]" aria-hidden="true">
+      <svg viewBox="0 0 120 56" className="h-14 w-30" aria-hidden="true">
         <path
           d="M6 0 H58 C 60 14, 118 16, 118 28 V 50 Q 118 56 112 56 H 6 Q 0 56 0 50 V 6 Q 0 0 6 0 Z"
           className="fill-popover stroke-popover-border"
@@ -84,9 +84,9 @@ function PageTransitionsArt() {
 function DrumArt() {
   return (
     <div className="flex flex-col items-center text-base leading-6">
-      <span className="text-muted-foreground opacity-25 blur-[1.2px]">Buttons</span>
+      <span className="text-muted-foreground opacity-25 blur-(--blur-faint)">Buttons</span>
       <span className="text-foreground">Forms</span>
-      <span className="text-muted-foreground opacity-45 blur-[1.2px]">Data display</span>
+      <span className="text-muted-foreground opacity-45 blur-(--blur-faint)">Data display</span>
     </div>
   )
 }
@@ -105,7 +105,7 @@ function TooltipArt() {
 }
 
 function TicksArt() {
-  const widths = ["w-[7px]", "w-[7px]", "w-2.5", "w-3.5", "w-2.5", "w-[7px]", "w-[7px]"]
+  const widths = ["w-1.75", "w-1.75", "w-2.5", "w-3.5", "w-2.5", "w-1.75", "w-1.75"]
   const fades = [0.25, 0.5, 0.75, 1, 0.75, 0.5, 0.25]
   return (
     <div className="flex flex-col items-end gap-1.5">
@@ -136,7 +136,7 @@ function ResizableArt() {
   return (
     <div className="relative flex h-20 w-40 overflow-hidden rounded-xl bg-background ring-1 ring-foreground/10">
       <div className="w-16 border-r-2 border-foreground" />
-      <div className="absolute inset-y-2 left-[76px] border-l border-dashed border-muted-foreground/60" />
+      <div className="absolute inset-y-2 left-19 border-l border-dashed border-muted-foreground/60" />
     </div>
   )
 }
@@ -155,8 +155,8 @@ function SpinnersArt() {
 function ReducedMotionArt() {
   return (
     <div className="flex items-center gap-2 text-sm">
-      <span className="flex h-[18px] w-8 items-center rounded-md bg-primary p-px">
-        <span className="ml-auto h-4 w-[22px] rounded-sm bg-primary-foreground" />
+      <span className="flex h-4.5 w-8 items-center rounded-md bg-primary p-px">
+        <span className="ml-auto h-4 w-5.5 rounded-sm bg-primary-foreground" />
       </span>
       Reduced motion
     </div>

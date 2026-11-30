@@ -34,7 +34,7 @@ function Page({ thumb = false }: { thumb?: boolean }) {
       aria-hidden={thumb || undefined}
       className={cn(
         "flex aspect-[1/1.414] flex-col bg-card text-card-foreground",
-        thumb ? "h-25 gap-1.5 p-2.5" : "h-full max-h-[48rem] gap-4 rounded-md p-10 ring-1 ring-border"
+        thumb ? "h-25 gap-1.5 p-2.5" : "h-full max-h-192 gap-4 rounded-md p-10 ring-1 ring-border"
       )}
     >
       {thumb ? (
@@ -62,7 +62,7 @@ function Page({ thumb = false }: { thumb?: boolean }) {
   )
 }
 
-const full = "h-full max-h-[40rem] w-auto max-w-full"
+const full = "h-full max-h-160 w-auto max-w-full"
 
 const items: LightboxItem[] = [
   { id: "dawn", title: "Dawn at Baleal", caption: "Cover for the Peniche school page, 1600 by 1000.", content: <Plate scene={scenes[0]} className={full} /> },

@@ -51,7 +51,7 @@ function UploadQueue() {
   }
 
   return (
-    <div className="flex w-[420px] flex-col gap-3">
+    <div className="flex w-105 flex-col gap-3">
       <FileDropZone onFiles={add} accept=".pdf,.png,.jpg,.jpeg" hint="PDF, PNG or JPG, up to 10 MB each" />
       {files.length > 0 && (
         <FileList aria-label="Uploads">
@@ -84,10 +84,10 @@ function FileUploadDemo() {
         <UploadQueue />
       </Row>
       <Row label="Drag over">
-        <FileDropZone dragging hint="PDF, PNG or JPG, up to 10 MB each" className="w-[420px]" />
+        <FileDropZone dragging hint="PDF, PNG or JPG, up to 10 MB each" className="w-105" />
       </Row>
       <Row label="File list: uploaded, uploading, error">
-        <FileList aria-label="Attached files" className="w-[420px]">
+        <FileList aria-label="Attached files" className="w-105">
           {files.map((file) => (
             <FileListItem
               key={file.id}
@@ -105,11 +105,11 @@ function FileUploadDemo() {
           file={single}
           onFile={(file) => setSingle(file ? { name: file.name, size: file.size } : null)}
           accept=".pdf"
-          className="w-[420px]"
+          className="w-105"
         />
       </Row>
       <Row label="Disabled">
-        <FileDropZone disabled hint="Uploads open on Mon 7 Dec" className="w-[420px]" />
+        <FileDropZone disabled hint="Uploads open on Mon 7 Dec" className="w-105" />
       </Row>
     </>
   )

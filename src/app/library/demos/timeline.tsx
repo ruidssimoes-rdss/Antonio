@@ -22,7 +22,7 @@ function Person({ initials }: { initials: string }) {
 
 function TimelineDemo() {
   return (
-    <Timeline className="w-[28rem] max-w-full">
+    <Timeline className="w-112 max-w-full">
       <TimelineGroup label="Today">
         <TimelineItem>
           <Person initials="TA" />

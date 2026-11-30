@@ -29,7 +29,7 @@ function FormDemo() {
   const form = React.useRef<HTMLFormElement>(null)
 
   return (
-    <div className="w-[420px] max-w-full">
+    <div className="w-105 max-w-full">
       <Form
         ref={form}
         aria-label="Request access"

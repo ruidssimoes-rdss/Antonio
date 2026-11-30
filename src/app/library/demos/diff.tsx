@@ -9,10 +9,10 @@ function DiffDemo() {
   return (
     <>
       <Row label="Inline">
-        <Diff before={before} after={after} className="w-[36rem] max-w-full" />
+        <Diff before={before} after={after} className="w-144 max-w-full" />
       </Row>
       <Row label="Side by side">
-        <Diff before={before} after={after} layout="split" className="w-[36rem] max-w-full" />
+        <Diff before={before} after={after} layout="split" className="w-144 max-w-full" />
       </Row>
       <Row label="Value change">
         <div className="flex flex-col gap-2 text-sm">

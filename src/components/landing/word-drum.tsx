@@ -131,7 +131,7 @@ function WordDrum({ children }: { children?: React.ReactNode }) {
   return (
     <div
       data-wrapped={wrapped || undefined}
-      className="group/drum flex flex-col text-2xl leading-7 tracking-[-0.02em] [--lh:28px] sm:text-display sm:[--lh:36px] lg:flex-row lg:flex-wrap lg:gap-x-[0.25em]"
+      className="group/drum flex flex-col text-2xl leading-7 tracking-[-0.02em] [--lh:--spacing(7)] sm:text-display sm:[--lh:--spacing(9)] lg:flex-row lg:flex-wrap lg:gap-x-[0.25em]"
     >
       <p ref={spoken} className="sr-only">
         {sentence} {words[0]}.
@@ -154,7 +154,7 @@ function WordDrum({ children }: { children?: React.ReactNode }) {
               for the blur. The third word out, turned almost flat, left a faint
               line above and below the drum; the mask fades to nothing before
               it, so the drum ends in the page background. */}
-          <span className="pointer-events-none absolute inset-x-[-16px] top-[calc(var(--lh)*-3)] bottom-[calc(var(--lh)*-3)] [mask-image:linear-gradient(to_bottom,transparent_calc(var(--lh)*0.4),black_calc(var(--lh)*0.9),black_calc(100%_-_var(--lh)*0.9),transparent_calc(100%_-_var(--lh)*0.4))]">
+          <span className="pointer-events-none absolute -inset-x-4 top-[calc(var(--lh)*-3)] bottom-[calc(var(--lh)*-3)] [mask-image:linear-gradient(to_bottom,transparent_calc(var(--lh)*0.4),black_calc(var(--lh)*0.9),black_calc(100%_-_var(--lh)*0.9),transparent_calc(100%_-_var(--lh)*0.4))]">
             {words.map((word, i) => (
               <span
                 key={`${word}-drum`}

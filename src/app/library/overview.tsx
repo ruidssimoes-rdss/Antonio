@@ -134,7 +134,7 @@ function TypeFilter({
         render={
           <button
             type="button"
-            className="inline-flex h-7 items-center rounded-lg bg-accent pr-[3px] pl-2.5 text-sm hover:bg-tint-accent aria-expanded:bg-tint-accent"
+            className="inline-flex h-7 items-center rounded-lg bg-accent pr-0.75 pl-2.5 text-sm hover:bg-tint-accent aria-expanded:bg-tint-accent"
           />
         }
       >
