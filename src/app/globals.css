@@ -69,6 +69,8 @@
   --color-destructive: var(--destructive);
   --color-destructive-ink: var(--destructive-ink);
   --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
+  --color-warning-ink: var(--warning-ink);
   --color-info: var(--info);
   --color-warning: var(--warning);
   --color-cobalt: var(--cobalt);
@@ -222,7 +224,9 @@
    chroma, turned to hues 150, 250 and 70; in Night at its lightness, in Day
    a step darker (0.54) so they read at 4.5:1 as text. --destructive-ink is
    red text on a red tint (destructive buttons, badges, bubbles), a deeper
-   red that reads at 4.5:1 on the tint and its hover.
+   red that reads at 4.5:1 on the tint and its hover. --success-ink and
+   --warning-ink are the same for green and amber (the status Badge): Day
+   0.48, Night 0.78, at 4.5:1 or more on their 10 percent tint.
    --mark-edge is the edge of the marks that have only their edge (Checkbox,
    Radio, the off Switch), at 3:1 on the page; --control-edge stays the
    quieter edge everywhere else.
@@ -341,6 +345,8 @@
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-ink: oklch(0.46 0.245 27.325);
   --success: oklch(0.54 0.147 150);
+  --success-ink: oklch(0.48 0.147 150);
+  --warning-ink: oklch(0.48 0.147 70);
   --info: oklch(0.54 0.147 250);
   --warning: oklch(0.54 0.147 70);
   --cobalt: oklch(0.56 0.219 263);
@@ -401,6 +407,8 @@
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-ink: oklch(0.82 0.191 22.216);
   --success: oklch(0.704 0.115 150);
+  --success-ink: oklch(0.78 0.115 150);
+  --warning-ink: oklch(0.78 0.115 70);
   --info: oklch(0.704 0.115 250);
   --warning: oklch(0.704 0.115 70);
   --cobalt: oklch(0.70 0.15 263);
@@ -571,6 +579,13 @@ html[data-page-nav="back"] {
   --tw-ring-shadow: 0 0 #0000;
 }
 
+/* A clickable table row (Data Table's onRowClick): the same outline, drawn
+   inside the row so the table's frame never clips it. */
+tr[tabindex]:focus-visible {
+  outline: var(--size-focus) solid var(--ring);
+  outline-offset: calc(var(--size-focus) * -1);
+}
+
 /* Text fields: the stock edge darkens (--field-focus) and the halo goes soft. */
 :is(
     [data-slot="input"],
@@ -599,8 +614,8 @@ html[data-page-nav="back"] {
 }
 
 [data-slot="input-group-addon"][data-align="block-start"] > label {
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
   font-weight: 500;
   color: var(--muted-foreground);
 }

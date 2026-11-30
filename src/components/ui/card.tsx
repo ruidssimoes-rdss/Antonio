@@ -10,12 +10,15 @@ import { cn } from "cn"
 // the API: "default" and "plain" now draw the same, the border and the
 // content. Two slots: CardIcon, a muted tile at the header's end; CardMedia,
 // a picture inset inside the padding, its corners at 6.
+// look "section" has no box: a part of an app panel, on a thin full width
+// rule, the head 16 below it (title 13 at 500, a line under it 4 apart, an
+// action on the title's line), the body 16 under the head.
 function Card({
   className,
   size = "default",
   look = "default",
   ...props
-}: React.ComponentProps<"div"> & { size?: "default" | "sm" | "compact"; look?: "default" | "plain" }) {
+}: React.ComponentProps<"div"> & { size?: "default" | "sm" | "compact"; look?: "default" | "plain" | "section" }) {
   return (
     <div
       data-slot="card"
@@ -23,6 +26,7 @@ function Card({
       data-look={look}
       className={cn(
         "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card p-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(4)] data-[size=compact]:py-3",
+        look === "section" && "overflow-visible rounded-none border-t border-border bg-transparent p-0 pt-4 ring-0 [--card-spacing:--spacing(4)] data-[size=sm]:[--card-spacing:--spacing(4)]",
         className
       )}
       {...props}

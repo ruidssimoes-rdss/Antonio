@@ -21,15 +21,45 @@ import {
 // size "section" heads a part of a page instead: its title is an h2 in the
 // body size, weight 500. align "center" centres the title, subtitle and
 // actions, for the head of a section on a site; the row then always stacks.
+// look "toprow" is the app panel's first row (App Shell's Strip), 28 tall:
+// a Breadcrumb at the start ("Bookings / Overview": the parent in the text
+// colour, "/" 12 from either side, the current part quiet grey), a Search
+// Input 236 wide truly centred (three columns, the outer two equal), and
+// PageHeaderActions at the end. Put the three straight in it, in any order.
+// Below 672 of its own width the search drops to a second row, full width.
 type PageHeaderSize = "page" | "section"
 const PageHeaderSizeContext = React.createContext<PageHeaderSize>("page")
+
+const toprow = cn(
+  "grid min-h-7 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2.5 @2xl/page-header:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
+  "*:data-[slot=breadcrumb]:col-start-1 *:data-[slot=breadcrumb]:row-start-1 *:data-[slot=breadcrumb]:min-w-0",
+  "*:data-[slot=search-input]:col-span-2 *:data-[slot=search-input]:row-start-2 *:data-[slot=search-input]:w-full",
+  "@2xl/page-header:*:data-[slot=search-input]:col-span-1 @2xl/page-header:*:data-[slot=search-input]:col-start-2 @2xl/page-header:*:data-[slot=search-input]:row-start-1 @2xl/page-header:*:data-[slot=search-input]:w-59",
+  "*:data-[slot=page-header-actions]:col-start-2 *:data-[slot=page-header-actions]:row-start-1 *:data-[slot=page-header-actions]:justify-self-end @2xl/page-header:*:data-[slot=page-header-actions]:col-start-3",
+  "[&_[data-slot=breadcrumb-list]]:flex-nowrap [&_[data-slot=breadcrumb-list]]:gap-3 [&_[data-slot=breadcrumb-list]]:text-foreground [&_[data-slot=breadcrumb-item]]:min-w-0 [&_[data-slot=breadcrumb-page]]:truncate [&_[data-slot=breadcrumb-page]]:text-muted-foreground [&_[data-slot=breadcrumb-separator]]:text-muted-foreground"
+)
 
 function PageHeader({
   className,
   size = "page",
   align = "start",
+  look = "default",
+  children,
   ...props
-}: React.ComponentProps<"header"> & { size?: PageHeaderSize; align?: "start" | "center" }) {
+}: React.ComponentProps<"header"> & { size?: PageHeaderSize; align?: "start" | "center"; look?: "default" | "toprow" }) {
+  if (look === "toprow")
+    return (
+      <header
+        data-slot="page-header"
+        data-look="toprow"
+        className={cn("group/page-header @container/page-header w-full min-w-0", className)}
+        {...props}
+      >
+        <div data-slot="page-header-toprow" className={toprow}>
+          {children}
+        </div>
+      </header>
+    )
   return (
     <PageHeaderSizeContext.Provider value={size}>
       <header
@@ -42,7 +72,9 @@ function PageHeader({
           className
         )}
         {...props}
-      />
+      >
+        {children}
+      </header>
     </PageHeaderSizeContext.Provider>
   )
 }

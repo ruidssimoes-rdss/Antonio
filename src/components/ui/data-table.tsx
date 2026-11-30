@@ -66,6 +66,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
 import { SearchInput } from "@/components/ui/search-input"
 import {
   Table,
@@ -76,6 +77,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
+import { useIsMobile } from "@/hooks/use-mobile"
 
 // Data Table: shadcn's Data Table recipe on António's Table. Every table
 // sorts, filters, selects rows, pages, and lets people resize, reorder and
@@ -100,8 +102,16 @@ const dataTableFeatures = tableFeatures({
   // label names a column when its header is not text; align "end" for
   // numbers (header and cells); kind picks the header icon; fixed columns (selection, actions)
   // do not resize, move or open a menu; emphasis is the Table cell's
-  // (strong for the cell that names the row, muted for a quieter one).
-  columnMeta: metaHelper<{ label?: string; align?: "start" | "end"; kind?: DataTableKind; fixed?: boolean; emphasis?: "strong" | "muted" }>(),
+  // (strong for the cell that names the row, muted for a quieter one);
+  // numeric sets the cells in tabular figures, so numbers line up.
+  columnMeta: metaHelper<{
+    label?: string
+    align?: "start" | "end"
+    kind?: DataTableKind
+    fixed?: boolean
+    emphasis?: "strong" | "muted"
+    numeric?: boolean
+  }>(),
 })
 
 type DataTableFeatures = typeof dataTableFeatures
@@ -195,19 +205,22 @@ function moveColumn(order: string[], id: string, target: string, after: boolean)
 function DataTableColumnMenu<TData extends object>({
   table,
   triggerRef,
+  secondary = false,
 }: {
   table: ReactTable<DataTableFeatures, TData>
   triggerRef: React.Ref<HTMLButtonElement>
+  secondary?: boolean
 }) {
   const columns = table.getAllLeafColumns().filter((column) => column.getCanHide() && !isFixed(column))
   const shown = columns.filter((column) => column.getIsVisible()).length
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button ref={triggerRef} variant="outline" />}>
+      <DropdownMenuTrigger render={<Button ref={triggerRef} variant={secondary ? "secondary" : "outline"} />}>
+        {secondary && <ChevronDownIcon data-icon="inline-start" />}
         Columns
-        <ChevronDownIcon data-icon="inline-end" />
+        {!secondary && <ChevronDownIcon data-icon="inline-end" />}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-44">
+      <DropdownMenuContent align={secondary ? "start" : "end"} className="w-44">
         <DropdownMenuGroup>
           <DropdownMenuLabel>Show columns</DropdownMenuLabel>
           {columns.map((column) => (
@@ -288,6 +301,10 @@ function DataTable<TData extends object>({
   headerIcons = false,
   empty,
   onRowClick,
+  toolbar = "default",
+  controls,
+  pagination = true,
+  phoneRow,
   className,
   bodyClassName,
 }: {
@@ -305,6 +322,17 @@ function DataTable<TData extends object>({
   // A click on a row, or Enter on it: rows take keyboard focus. Clicks on
   // a control inside the row (a checkbox, a menu) stay with the control.
   onRowClick?: (row: TData) => void
+  // The row above the table. default: the filter field and Columns at the
+  // end. columns: the controls row of an app panel, 28 tall, Columns
+  // (Secondary, its chevron first) at the start and `controls` (a Filter
+  // Bar) at the end, 10 above the table. none: no row.
+  toolbar?: "default" | "columns" | "none"
+  controls?: React.ReactNode
+  // Page through the rows (the default), or show them all.
+  pagination?: boolean
+  // Below 768 the rows become a list, one Item each: its title, a line
+  // under it and what sits at its end (a status).
+  phoneRow?: (row: TData) => { title: React.ReactNode; description?: React.ReactNode; end?: React.ReactNode }
   className?: string
   bodyClassName?: string
 }) {
@@ -335,13 +363,14 @@ function DataTable<TData extends object>({
     columns: allColumns,
     data,
     getRowId,
-    initialState: { pagination: { pageIndex: 0, pageSize } },
+    initialState: { pagination: { pageIndex: 0, pageSize: pagination ? pageSize : Math.max(data.length, 1) } },
     state: { columnOrder, columnVisibility },
     onColumnOrderChange: (updater: Updater<ColumnOrderState>) => setColumnOrder((old) => functionalUpdate(updater, old)),
     onColumnVisibilityChange: (updater: Updater<ColumnVisibilityState>) =>
       setColumnVisibility((old) => functionalUpdate(updater, old)),
   })
 
+  const phone = useIsMobile() && Boolean(phoneRow)
   const tableRef = React.useRef<HTMLTableElement>(null)
   const frameRef = React.useRef<HTMLDivElement>(null)
   const columnsButton = React.useRef<HTMLButtonElement>(null)
@@ -380,7 +409,7 @@ function DataTable<TData extends object>({
   const missing = loaded ? leaves.filter((column) => width(column.id) === undefined).map((column) => column.id) : []
   const missingKey = missing.join(" ")
   React.useLayoutEffect(() => {
-    if (!missingKey) return
+    if (!missingKey || phone) return
     const next: Record<string, number> = {}
     // A table that fits its frame keeps the widths it was laid out at, to
     // the fraction, so its columns add up to the frame and it never scrolls
@@ -401,7 +430,7 @@ function DataTable<TData extends object>({
     // Measured from the layout, before paint: the documented use of a layout effect.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMeasured((old) => ({ ...old, ...next }))
-  }, [missingKey, table])
+  }, [missingKey, table, phone])
 
   // Widths measured before the web font arrived are too narrow: measure
   // again once it has. Widths people set are kept.
@@ -567,7 +596,14 @@ function DataTable<TData extends object>({
 
   return (
     <>
-      <div data-slot="data-table" className={cn("flex flex-col gap-3", className)}>
+      <div data-slot="data-table" className={cn("flex flex-col gap-3", toolbar === "columns" && "gap-2.5", className)}>
+        {toolbar === "columns" && (
+          <div data-slot="data-table-controls" className="flex min-h-7 items-center justify-between gap-3">
+            <DataTableColumnMenu table={table} triggerRef={columnsButton} secondary />
+            {controls}
+          </div>
+        )}
+        {toolbar === "default" && (
         <div className="flex items-center justify-between gap-3">
           {filter ? (
             <SearchInput
@@ -585,7 +621,31 @@ function DataTable<TData extends object>({
           )}
           <DataTableColumnMenu table={table} triggerRef={columnsButton} />
         </div>
-        <div ref={frameRef} className={cn("relative rounded-xl ring-1 ring-border", bodyClassName)}>
+        )}
+        {phone && phoneRow && (
+          <ItemGroup data-slot="data-table-list" className="gap-0 rounded-xl ring-1 ring-border">
+            {rows.length
+              ? rows.map((row: Row<DataTableFeatures, TData>) => {
+                  const { title, description, end } = phoneRow(row.original)
+                  return (
+                    <Item
+                      key={row.id}
+                      role="listitem"
+                      className="rounded-none border-0 border-b border-border px-4 last:border-b-0"
+                      render={onRowClick ? <button type="button" onClick={() => onRowClick(row.original)} /> : undefined}
+                    >
+                      <ItemContent className="min-w-0">
+                        <ItemTitle>{title}</ItemTitle>
+                        {description && <ItemDescription className="tabular-nums">{description}</ItemDescription>}
+                      </ItemContent>
+                      {end && <ItemActions>{end}</ItemActions>}
+                    </Item>
+                  )
+                })
+              : empty}
+          </ItemGroup>
+        )}
+        <div ref={frameRef} hidden={phone} className={cn("relative rounded-xl ring-1 ring-border", bodyClassName)}>
           <Table
             ref={tableRef}
             style={fixed ? { tableLayout: "fixed", width: `max(100%, ${total}px)` } : undefined}
@@ -608,7 +668,7 @@ function DataTable<TData extends object>({
             )}
             <TableHeader>
               {table.getHeaderGroups().map((group) => (
-                <TableRow key={group.id} className="hover:bg-transparent">
+                <TableRow key={group.id}>
                   {group.headers.map((header) => {
                     const column = header.column
                     const sorted = column.getIsSorted()
@@ -640,6 +700,7 @@ function DataTable<TData extends object>({
                         }
                         className={cn(
                           "relative px-3 first:pl-4",
+                          header.index === group.headers.length - 1 && "pr-4",
                           fixed && "overflow-hidden",
                           // The others make room on the move duration; the
                           // dragged header rides on top in the selected fill.
@@ -686,7 +747,7 @@ function DataTable<TData extends object>({
                 </TableRow>
               ))}
               {shownFilters.length > 0 && (
-                <TableRow className="hover:bg-transparent">
+                <TableRow>
                   {leaves.map((column) => (
                     <TableHead key={column.id} className="h-9 px-3 py-0 first:pl-4">
                       {shownFilters.includes(column.id) && (
@@ -737,12 +798,14 @@ function DataTable<TData extends object>({
                         : undefined
                     }
                   >
-                    {row.getVisibleCells().map((cell) => (
+                    {row.getVisibleCells().map((cell, index, cells) => (
                       <TableCell
                         key={cell.id}
                         emphasis={cell.column.columnDef.meta?.emphasis}
+                        numeric={cell.column.columnDef.meta?.numeric}
                         className={cn(
                           "px-3 first:pl-4",
+                          index === cells.length - 1 && "pr-4",
                           cell.column.columnDef.meta?.align === "end" && "text-right",
                           fixed && "overflow-hidden text-ellipsis"
                         )}
@@ -771,7 +834,7 @@ function DataTable<TData extends object>({
             />
           )}
         </div>
-        <DataTablePagination table={table} />
+        {pagination && <DataTablePagination table={table} />}
       </div>
       {menuColumn && (
         <DropdownMenu
