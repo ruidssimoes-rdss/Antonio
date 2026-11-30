@@ -10,6 +10,8 @@
 //   lucide     no lucide-react imports; icons come from @/components/icons
 //   weight     font weights 400 and 500 only
 //   dash       no em or en dashes in text or comments
+//   size       no pixel or rem sizes in brackets; a size token from
+//              globals.css or a spacing step instead
 //   blocks     in src/components/blocks, only layout classes (flex, grid,
 //              gap, padding and margin on the spacing scale, sizes,
 //              position, overflow, display, alignment, order, with their
@@ -59,6 +61,16 @@ const allow = [
   { file: "src/components/blocks/dashboard-header.tsx", text: "radius={4}", rule: "blocks", why: "The chart's bars take their corner as a number: 4 is the radius-sm step." },
   // shadow
   { file: "src/components/ui/sidebar.tsx", text: "shadow-[0_0_0_1px_var(", rule: "arbitrary", why: "Stock: the sidebar's outline variant, a 1px ring in token colours." },
+  // size
+  { file: "src/app/library/pieces.tsx", text: "w-[150px]", rule: "size", why: "Example text: Skeleton's code sample as shown on its page; editing it would change the page." },
+  { file: "src/app/library/pieces.tsx", text: "w-[100px]", rule: "size", why: "Example text: Skeleton's code sample as shown on its page; editing it would change the page." },
+  { file: "src/app/motion/motion.tsx", text: "backdrop-blur-[6px]", rule: "size", why: "Example text: the tooltip's glass in a code sample on the Motion page; editing it would change the page." },
+  { file: "src/components/ui/chart.tsx", text: "border-[1.5px]", rule: "size", why: "Stock: the chart tooltip's dashed indicator, used once." },
+  { file: "src/components/ui/input-group.tsx", text: "-0.3rem]", rule: "size", why: "Stock: nudges a button or key at a field's edge (4.8 and 2.4, off the scale), used once." },
+  { file: "src/components/ui/drawer.tsx", text: "[--drawer-content-", rule: "size", why: "Stock: the drawer's own sizing variables, read by its swipe code." },
+  { file: "src/components/ui/drawer.tsx", text: "[--bleed:3rem]", rule: "size", why: "Stock: the drawer's own sizing variables, read by its swipe code." },
+  { file: "src/components/ui/drawer.tsx", text: "[--closed-transform:", rule: "size", why: "Stock: the drawer's closed position, 2px past the edge so its shadow hides too." },
+  { file: "src/components/ui/animated-icon.tsx", text: "[transform-origin:8px_8px]", rule: "size", why: "The centre of the icon grid, in the icon's own 16 unit drawing, not a page size." },
 ]
 
 const files = []
@@ -83,7 +95,21 @@ const checks = [
   { rule: "lucide", re: /["']lucide-react["']/g, say: "icons come from @/components/icons" },
   { rule: "weight", re: /(?<![\w-])font-(?:thin|extralight|light|semibold|bold|extrabold|black)(?![\w-])|fontWeight:\s*["']?(?!(?:400|500)\b|["']?normal)[\w"']+|font-weight:\s*(?!(?:400|500|normal|inherit)\b)\w+/g, say: "weights 400 and 500 only" },
   { rule: "dash", re: /[\u2013\u2014]|&[mn]dash;|\\u201[34]/g, say: "no em or en dashes; use a comma, colon, full stop or hyphen" },
+  // A utility or property in brackets (h-[30px], [--lh:28px]); not a variant (min-[390px]:).
+  { rule: "size", re: /(?<![\w-])-?(?:[a-z][a-z0-9-]*-\[((?:[^[\]]|\[[^\]]*\])*)\]|\[(-{0,2}[a-z][\w-]*:(?:[^[\]]|\[[^\]]*\])*)\])(?!:)/g, test: size },
 ]
+
+// Sizes: a pixel or rem in brackets has a name in globals.css (h-(--size-row))
+// or is a step on the spacing scale (h-7.5, or --spacing(7.5) in a calc).
+// Not judged: 0px and 1px (the hairline, as in border and h-px), em (it
+// follows the type), and radius, shadow, font and motion, which have rules
+// of their own.
+function size(match) {
+  const value = match[1] ?? match[2]
+  if (/^-?(?:rounded|shadow|inset-shadow|drop-shadow|font|duration|delay|ease)(?:-|$)/.test(match[0].replace(/^-/, ""))) return null
+  const literals = [...value.matchAll(/(?<![a-zA-Z0-9.])-?(\d*\.?\d+)(px|rem)(?![a-zA-Z0-9])/g)].filter(([, n, unit]) => !(unit === "px" && (n === "0" || n === "1")))
+  return literals.length ? "bracketed size; use a size token from globals.css (h-(--size-row)) or a spacing step (h-7.5)" : null
+}
 
 // An arbitrary value is fine when it only reads tokens (var(--...)), with no
 // literal colour, and for radius, curve and duration no literal size or time.
