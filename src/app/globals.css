@@ -132,6 +132,54 @@
   --text-display-lg--line-height: 1;
 }
 
+/* Sizes: every fixed size with a job, named here, so a density mode can
+   change it in one place. Classes read them with the variable form,
+   h-(--size-row), which merges like any other height. Any other size is
+   a step on the spacing scale (4px a step: h-7.5 is 30, p-0.75 is 3). */
+@theme {
+  /* Rows: a row in a menu, select, combobox or list, and the hover mark
+     that slides from row to row. A menu's group label. */
+  --size-row: 30px;
+  --size-row-label: 26px;
+  /* Small pills: the header tabs, the Library's view switch, the icon
+     lab's buttons and the Slider's value tag. */
+  --size-pill: 22px;
+  /* Thumbs: the long side of the Slider's and Image Compare's thumb. */
+  --size-thumb: 22px;
+  /* Ruler ticks: the Slider's major tick and the Stepper's plain mark. */
+  --size-tick: 7px;
+  /* Tooltip: the beak's width and how far it tucks under the bubble; the
+     bubble's padding on one line and stacked (a hint). */
+  --size-beak: 22px;
+  --size-beak-tuck: 1.75px;
+  --size-tooltip-y: 5px;
+  --size-tooltip-y-stacked: 7px;
+  /* Focus E: the keyboard outline's width. */
+  --size-focus: 1.5px;
+  /* Page frame: the content width, and with its gutters (px-6 a side).
+     The Library's nav column. */
+  --size-page: 1280px;
+  --size-page-gutters: calc(var(--size-page) + 3rem);
+  --size-library-nav: 262px;
+  /* Stages: a piece's workbench and a block's stage are never shorter than
+     these, else the window less the header and page head above them
+     (offset). The workbench's least height when stacked, the stacked code
+     panel's and a block page's code. */
+  --size-stage: 640px;
+  --size-stage-block: 560px;
+  --size-stage-offset: 208px;
+  --size-stage-min: 480px;
+  --size-code-panel: 360px;
+  --size-code-block: 560px;
+  /* Tiles in the Library and Blocks grids, and the large ones. */
+  --size-tile: 150px;
+  --size-tile-lg: 190px;
+  /* Blurs: the tooltip's glass and labels over images; faded words in a
+     Motion drawing. */
+  --blur-glass: 6px;
+  --blur-faint: 1.2px;
+}
+
 /* One hover tint: a fill 5 percent toward the text colour, on any colour
    token: hover:bg-tint-secondary, hover:bg-tint-muted, hover:bg-tint-accent. */
 @utility bg-tint-* {
