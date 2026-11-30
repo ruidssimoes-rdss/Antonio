@@ -14,7 +14,7 @@ import { useIsMobile } from "@/hooks/use-mobile"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { BrandMark } from "@/components/ui/brand-mark"
 import { Button, buttonVariants } from "@/components/ui/button"
-import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
+import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { NavItem, NavItemTrailing, NavList } from "@/components/ui/nav-item"
 import { Popup, PopupContent, PopupGroup, PopupGroupLabel, PopupItem, PopupTrigger } from "@/components/ui/popup"
@@ -798,17 +798,19 @@ function AppShell({
         )}
 
         <CommandDialog open={searching} onOpenChange={setSearching} title="Search" description={`Go to a part of ${brand.name}`}>
-          <CommandInput placeholder="Go to" />
-          <CommandList>
-            <CommandEmpty>Nothing matches that.</CommandEmpty>
-            <CommandGroup heading="Go to">
-              {[...nav, ...(settings ? [settings] : [])].map((item) => (
-                <CommandItem key={item.label} value={item.label} onSelect={() => go(item)}>
-                  {item.label}
-                </CommandItem>
-              ))}
-            </CommandGroup>
-          </CommandList>
+          <Command>
+            <CommandInput placeholder="Go to" />
+            <CommandList>
+              <CommandEmpty>Nothing matches that.</CommandEmpty>
+              <CommandGroup heading="Go to">
+                {[...nav, ...(settings ? [settings] : [])].map((item) => (
+                  <CommandItem key={item.label} value={item.label} onSelect={() => go(item)}>
+                    {item.label}
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            </CommandList>
+          </Command>
         </CommandDialog>
 
         {overlays}
