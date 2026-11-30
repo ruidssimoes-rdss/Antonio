@@ -19,8 +19,6 @@ const MIX = 0.55 // the photo's darkness against the light's shade
 const AMP = 2.2 // normals amplified at load
 const TORCH = 170 // the pointer's torch radius, canvas px
 const ROCK = 128
-const CLEAR = 24 // lines thin to nothing this far round the wordmark, screen px
-const SOFT = 32 // then come back over this much
 
 type Field = {
   cols: number
@@ -119,9 +117,6 @@ type State = {
   glowGoal: number
 }
 
-// The wordmark's box in canvas px, and how many canvas px one screen px is.
-type Clear = { x0: number; y0: number; x1: number; y1: number; perPx: number } | null
-
 function draw(
   ctx: CanvasRenderingContext2D,
   f: Field,
@@ -129,8 +124,7 @@ function draw(
   t: number,
   mist: boolean,
   ink: string,
-  thin: number,
-  clear: Clear
+  thin: number
 ) {
   const { cols, rows, dark, nx, ny, nz, flag } = f
   ctx.clearRect(0, 0, W, H)
@@ -156,16 +150,12 @@ function draw(
   const torchOn = torch > 1e-4
   const twoSigma2 = 2 * TORCH * TORCH
   const reach = TORCH * 4 // beyond 4 radii the torch is under 0.0001 of a tone
-  const soft = clear ? SOFT * clear.perPx : 0
   for (let c = 0; c < cols; c++) {
     const x = c * P
     const u = c / cols
     const mk = mist ? Math.max(0, Math.min(1, (n1(u * 2.4 * 8 + t * 0.00028) * 0.6 + n1(u * 19 - t * 0.0002 + 40) * 0.4 - 0.42) / 0.3)) : 0
     const ddx = x - s.tx
     const lit = torchOn && Math.abs(ddx) < reach
-    // How far this column is from the wordmark's box, across.
-    const cx = clear ? Math.max(clear.x0 - x, 0, x - clear.x1) : Infinity
-    const near = cx < soft
     let runW = -1
     let runY = 0
     for (let r = 0; r < rows; r++) {
@@ -183,13 +173,6 @@ function draw(
           tone = tone * (1 - 0.8 * g) + 0.06 * g
         }
         w = Q[Math.min(5, Math.round(tone * 5.6))] * P * thin
-        if (near && clear) {
-          const d = Math.hypot(cx, Math.max(clear.y0 - r * R, 0, r * R - clear.y1))
-          if (d < soft) {
-            const e = d / soft
-            w *= e * e * (3 - 2 * e)
-          }
-        }
       }
       if (w !== runW) {
         if (runW > 0) ctx.fillRect(x, runY, runW, r * R - runY)
@@ -206,9 +189,8 @@ function draw(
 // window's centre line at every shape). About 30 frames a second, paused
 // while the tab is hidden. The light swings slowly by itself; the pointer
 // steers it and lights a torch round itself, eased. Day ink --foreground,
-// Night ink antonio 600 with lines at 0.62 width. Lines thin to nothing round
-// the element marked data-field-clear (the wordmark). Reduced motion: one
-// still frame, no torch, no mist drift, no swing.
+// Night ink antonio 600 with lines at 0.62 width. Reduced motion: one still
+// frame, no torch, no mist drift, no swing.
 function MountainField() {
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
 
@@ -240,7 +222,6 @@ function MountainField() {
     let field: Field | null = null
     let ink = ""
     let thin = 1
-    let clear: Clear = null
     let scale = 1
     let offX = 0
     let offY = 0
@@ -253,34 +234,22 @@ function MountainField() {
       thin = document.documentElement.classList.contains("dark") ? 0.62 : 1
     }
     const render = (t: number) => {
-      if (field) draw(ctx, field, s, reduce ? 0 : t, !reduce && frozen === null, ink, thin, clear)
+      if (field) draw(ctx, field, s, reduce ? 0 : t, !reduce && frozen === null, ink, thin)
     }
 
-    // The cover scale and offset, and the wordmark's box in canvas px.
+    // The cover scale and offset.
     const measure = () => {
       const b = canvas.getBoundingClientRect()
       if (!b.width || !b.height) return
       scale = Math.max(b.width / W, b.height / H)
       offX = b.left + (b.width - W * scale) / 2
       offY = b.top + (b.height - H * scale)
-      const mark = document.querySelector("[data-field-clear]")?.getBoundingClientRect()
-      clear = mark
-        ? {
-            x0: (mark.left - CLEAR - offX) / scale,
-            y0: (mark.top - CLEAR - offY) / scale,
-            x1: (mark.right + CLEAR - offX) / scale,
-            y1: (mark.bottom + CLEAR - offY) / scale,
-            perPx: 1 / scale,
-          }
-        : null
       render(performance.now())
     }
 
     readTheme()
     const resize = new ResizeObserver(measure)
     resize.observe(canvas)
-    const mark = document.querySelector("[data-field-clear]")
-    if (mark) resize.observe(mark)
 
     // Day and Night: next-themes switches the class on <html>.
     const theme = new MutationObserver(() => {

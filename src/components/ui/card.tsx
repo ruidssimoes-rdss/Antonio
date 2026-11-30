@@ -3,7 +3,9 @@ import { cn } from "cn"
 
 // Card. One padding on the card itself (20, or 16 for size="sm"), the same
 // on all four sides, and the same step between its blocks (media, header,
-// content, footer), so everything inside starts on one left edge. No band
+// content, footer), so everything inside starts on one left edge.
+// size="compact" is a low card for one line: 12 above and below, 20 at the
+// sides (the landing's wordmark). No band
 // behind the title, no strip or rule above the footer. Two looks, kept for
 // the API: "default" and "plain" now draw the same, the border and the
 // content. Two slots: CardIcon, a muted tile at the header's end; CardMedia,
@@ -13,14 +15,14 @@ function Card({
   size = "default",
   look = "default",
   ...props
-}: React.ComponentProps<"div"> & { size?: "default" | "sm"; look?: "default" | "plain" }) {
+}: React.ComponentProps<"div"> & { size?: "default" | "sm" | "compact"; look?: "default" | "plain" }) {
   return (
     <div
       data-slot="card"
       data-size={size}
       data-look={look}
       className={cn(
-        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card p-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(4)]",
+        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card p-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(4)] data-[size=compact]:py-3",
         className
       )}
       {...props}
