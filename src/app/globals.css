@@ -195,6 +195,11 @@
   /* Tiles in the Library and Blocks grids, and the large ones. */
   --size-tile: 150px;
   --size-tile-lg: 190px;
+  /* An app page's top row: the section's name and its "/" (Breadcrumb
+     Section) take at least this: the widest name in the Maré nav,
+     "Instructors" (66), 12 and the "/" (4.7), so the view switcher after
+     it starts at the same x on every page. */
+  --size-breadcrumb-section: 83px;
   /* Blurs: the tooltip's glass and labels over images; faded words in a
      Motion drawing. */
   --blur-glass: 6px;

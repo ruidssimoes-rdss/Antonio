@@ -1,3 +1,6 @@
+"use client"
+
+import * as React from "react"
 import { SlashIcon } from "@/components/icons"
 
 import {
@@ -7,21 +10,67 @@ import {
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
+  BreadcrumbSection,
   BreadcrumbSeparator,
+  BreadcrumbSwitcher,
 } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { PageHeader } from "@/components/ui/page-header"
 
 import { Row } from "./row"
+
+const views = [
+  { value: "profile", label: "Profile" },
+  { value: "notifications", label: "Notifications" },
+  { value: "lessons", label: "Lessons" },
+  { value: "payouts", label: "Payouts" },
+  { value: "danger", label: "Danger zone" },
+]
+
+// An app page's top row: the section, then its views in a switcher.
+function SwitcherRow() {
+  const [view, setView] = React.useState("profile")
+  const current = views.find((each) => each.value === view) ?? views[0]
+  return (
+    <div className="w-120 max-w-full">
+      <PageHeader look="toprow">
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbSection>Settings</BreadcrumbSection>
+            <BreadcrumbSwitcher label={current.label} aria-label={`Settings view: ${current.label}`}>
+              <DropdownMenuRadioGroup value={view} onValueChange={(value) => setView(String(value))}>
+                {views.map((each) => (
+                  <React.Fragment key={each.value}>
+                    {each.value === "danger" && <DropdownMenuSeparator />}
+                    <DropdownMenuRadioItem value={each.value} variant={each.value === "danger" ? "destructive" : undefined} closeOnClick>
+                      {each.label}
+                    </DropdownMenuRadioItem>
+                  </React.Fragment>
+                ))}
+              </DropdownMenuRadioGroup>
+            </BreadcrumbSwitcher>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </PageHeader>
+    </div>
+  )
+}
 
 function BreadcrumbDemo() {
   return (
     <>
+    <Row label="App top row: the section, then a view switcher">
+      <SwitcherRow />
+    </Row>
     <Row label="Default">
       <Breadcrumb>
         <BreadcrumbList>

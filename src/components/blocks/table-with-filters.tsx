@@ -18,18 +18,17 @@ import {
 } from "@/components/icons"
 import { AppShell, type AppShellNavItem, type AppShellPhoneLayout } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
+import { Breadcrumb, BreadcrumbLink, BreadcrumbList, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
-import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu"
+import {
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldDescription, FieldGroup } from "@/components/ui/field"
 import { FilterAdd, FilterBar, FilterChip, FilterClear, FilterOptions } from "@/components/ui/filter-bar"
@@ -38,7 +37,9 @@ import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { SearchInput } from "@/components/ui/search-input"
 
 // Table with filters: the Maré bookings in the App Shell (Strip). The top
-// row: where the page sits, Search (by student or booking) and New booking.
+// row: where the page sits ("Bookings / Overview", the second part a
+// switcher of the views: Overview, Upcoming, Past and Cancelled, each
+// filtering the rows), Search (by student or booking) and New booking.
 // The controls row: Columns, then the filters as chips, Add filter and
 // Clear all. Then the framed Data Table, paging its rows. A row, clicked or
 // Enter, opens the booking in the right panel; Esc closes it and focus goes
@@ -146,6 +147,18 @@ const filterFields = [
 
 type Filter = { field: (typeof filterFields)[number]["field"]; value: string }
 
+// The views in the top row's switcher. Now is Mon 30 Nov, 12:00 in Lisbon.
+type View = "overview" | "upcoming" | "past" | "cancelled"
+
+const now = "2026-11-30T12:00"
+
+const views: { value: View; label: string; shows: (booking: Booking) => boolean }[] = [
+  { value: "overview", label: "Overview", shows: () => true },
+  { value: "upcoming", label: "Upcoming", shows: (booking) => booking.status !== "Cancelled" && booking.date >= now },
+  { value: "past", label: "Past", shows: (booking) => booking.status !== "Cancelled" && booking.date < now },
+  { value: "cancelled", label: "Cancelled", shows: (booking) => booking.status === "Cancelled" },
+]
+
 // The Strip sidebar's rows; Settings is pinned at its foot.
 const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
 
@@ -200,10 +213,12 @@ function matches(booking: Booking, filters: Filter[], search: string) {
 function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: AppShellPhoneLayout["layout"] } = {}) {
   const [filters, setFilters] = React.useState<Filter[]>([{ field: "Level", value: "Beginner" }])
   const [search, setSearch] = React.useState("")
+  const [view, setView] = React.useState<View>("overview")
+  const currentView = views.find((each) => each.value === view) ?? views[0]
   const [openId, setOpenId] = React.useState<string | null>(null)
   const [booking, setBooking] = React.useState(false)
   const addFilter = React.useRef<HTMLButtonElement>(null)
-  const shown = bookings.filter((booking) => matches(booking, filters, search))
+  const shown = bookings.filter((booking) => currentView.shows(booking) && matches(booking, filters, search))
   const open = bookings.find((booking) => booking.id === openId)
 
   const toggle = (field: Filter["field"], value: string) =>
@@ -247,13 +262,24 @@ function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: AppShellPhoneLay
         <PageHeader look="toprow">
           <Breadcrumb>
             <BreadcrumbList>
-              <BreadcrumbItem>
+              <BreadcrumbSection>
                 <BreadcrumbLink href="#">Bookings</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator>/</BreadcrumbSeparator>
-              <BreadcrumbItem>
-                <BreadcrumbPage>Overview</BreadcrumbPage>
-              </BreadcrumbItem>
+              </BreadcrumbSection>
+              <BreadcrumbSwitcher label={currentView.label} aria-label={`Bookings view: ${currentView.label}`}>
+                <DropdownMenuRadioGroup
+                  value={view}
+                  onValueChange={(value) => {
+                    const next = views.find((each) => each.value === value)
+                    if (next) setView(next.value)
+                  }}
+                >
+                  {views.map((each) => (
+                    <DropdownMenuRadioItem key={each.value} value={each.value} closeOnClick>
+                      {each.label}
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </BreadcrumbSwitcher>
             </BreadcrumbList>
           </Breadcrumb>
           <SearchInput aria-label="Search bookings" placeholder="Search" value={search} onValueChange={setSearch} />

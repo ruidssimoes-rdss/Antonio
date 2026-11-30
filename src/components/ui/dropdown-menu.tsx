@@ -255,19 +255,23 @@ function DropdownMenuRadioGroup({ ...props }: MenuPrimitive.RadioGroup.Props) {
   )
 }
 
-// No indicator: the chosen row shows by its fill and weight.
+// No indicator: the chosen row shows by its fill and weight. variant
+// destructive gives it the red text, as Dropdown Menu Item's.
 function DropdownMenuRadioItem({
   className,
   children,
   inset,
+  variant = "default",
   ...props
 }: MenuPrimitive.RadioItem.Props & {
   inset?: boolean
+  variant?: "default" | "destructive"
 }) {
   return (
     <MenuPrimitive.RadioItem
       data-slot="dropdown-menu-radio-item"
       data-inset={inset}
+      data-variant={variant}
       className={cn(menuRow, menuRadioRow, className)}
       {...props}
     >

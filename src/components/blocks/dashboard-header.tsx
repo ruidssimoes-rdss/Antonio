@@ -5,17 +5,11 @@ import * as React from "react"
 import { AsteriskIcon } from "@/components/icons"
 import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
+import { Breadcrumb, BreadcrumbLink, BreadcrumbList, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ChartHeatmap } from "@/components/ui/chart"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
+import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
 import { Link } from "@/components/ui/link"
 import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { SearchInput } from "@/components/ui/search-input"
@@ -23,13 +17,23 @@ import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmente
 import { StatCard, StatCardTabs } from "@/components/ui/stat-card"
 
 // Dashboard header: the Maré overview in the App Shell (Strip). The top row
-// (where the page sits, Search, New booking), then three parts 32 apart:
+// (where the page sits, "Bookings / Overview", the second part a switcher
+// of Overview, Schools and Instructors, the same layout under each with its
+// own line; Search; New booking), then three parts 32 apart:
 // six metric tabs for the last 12 months, one radio group; the chosen
 // metric over time as a heatmap, by week across the year or by hour across
 // the week; and the eight most recent bookings in the framed Data Table.
 
 type Metric = "bookings" | "revenue" | "cancellations" | "group" | "students" | "rating"
 type View = "year" | "hour"
+type Page = "overview" | "schools" | "instructors"
+
+// The views in the top row's switcher: one layout, each with its own line.
+const pages: { value: Page; label: string; line: string }[] = [
+  { value: "overview", label: "Overview", line: "Last 12 months, every school" },
+  { value: "schools", label: "Schools", line: "Last 12 months, the seven schools" },
+  { value: "instructors", label: "Instructors", line: "Last 12 months, every instructor" },
+]
 
 const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 const weekdayNames = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"]
@@ -212,6 +216,8 @@ const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", 
 function DashboardHeaderBlock() {
   const [metric, setMetric] = React.useState<Metric>("bookings")
   const [view, setView] = React.useState<View>("year")
+  const [page, setPage] = React.useState<Page>("overview")
+  const currentPage = pages.find((each) => each.value === page) ?? pages[0]
   const current = metrics.find((each) => each.value === metric) ?? metrics[0]
   const nav: AppShellNavItem[] = stripNav.map((label) => ({
     label,
@@ -236,13 +242,24 @@ function DashboardHeaderBlock() {
         <PageHeader look="toprow">
           <Breadcrumb>
             <BreadcrumbList>
-              <BreadcrumbItem>
+              <BreadcrumbSection>
                 <BreadcrumbLink href="#">Bookings</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator>/</BreadcrumbSeparator>
-              <BreadcrumbItem>
-                <BreadcrumbPage>Overview</BreadcrumbPage>
-              </BreadcrumbItem>
+              </BreadcrumbSection>
+              <BreadcrumbSwitcher label={currentPage.label} aria-label={`Bookings view: ${currentPage.label}`}>
+                <DropdownMenuRadioGroup
+                  value={page}
+                  onValueChange={(value) => {
+                    const next = pages.find((each) => each.value === value)
+                    if (next) setPage(next.value)
+                  }}
+                >
+                  {pages.map((each) => (
+                    <DropdownMenuRadioItem key={each.value} value={each.value} closeOnClick>
+                      {each.label}
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </BreadcrumbSwitcher>
             </BreadcrumbList>
           </Breadcrumb>
           <SearchInput aria-label="Search bookings" placeholder="Search" />
@@ -250,7 +267,7 @@ function DashboardHeaderBlock() {
         </PageHeader>
       }
     >
-      <div className="mt-5.5 flex min-w-0 flex-col gap-8">
+      <div className="flex min-w-0 flex-col gap-8">
         <StatCardTabs
           aria-label="Metric, last 12 months"
           value={metric}
@@ -267,7 +284,7 @@ function DashboardHeaderBlock() {
         <Card look="section">
           <CardHeader>
             <CardTitle>{current.title}</CardTitle>
-            <CardDescription>Last 12 months, every school</CardDescription>
+            <CardDescription>{currentPage.line}</CardDescription>
             <CardAction>
               <SegmentedControl
                 aria-label="View"
