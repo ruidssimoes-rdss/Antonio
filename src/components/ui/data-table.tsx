@@ -232,12 +232,17 @@ function DataTablePagination<TData extends object>({ table }: { table: ReactTabl
   const selected = table.getFilteredSelectedRowModel().rows.length
   const rows = table.getFilteredRowModel().rows.length
   const pages = Math.max(1, table.getPageCount())
+  // The selected count shows only when rows can be selected: the table has
+  // the selection column (dataTableSelectColumn).
+  const selectable = table.getAllLeafColumns().some((column) => column.id === "select")
   return (
     <div className="flex items-center justify-between gap-4 text-sm text-muted-foreground">
-      <p aria-live="polite" className="tabular-nums">
-        {selected} of {rows} {rows === 1 ? "row" : "rows"} selected
-      </p>
-      <div className="flex items-center gap-3">
+      {selectable && (
+        <p aria-live="polite" className="tabular-nums">
+          {selected} of {rows} {rows === 1 ? "row" : "rows"} selected
+        </p>
+      )}
+      <div className="ml-auto flex items-center gap-3">
         <p className="tabular-nums">
           Page {table.state.pagination.pageIndex + 1} of {pages}
         </p>
@@ -377,12 +382,19 @@ function DataTable<TData extends object>({
   React.useLayoutEffect(() => {
     if (!missingKey) return
     const next: Record<string, number> = {}
+    // A table that fits its frame keeps the widths it was laid out at, to
+    // the fraction, so its columns add up to the frame and it never scrolls
+    // sideways. One wider than its frame rounds each width up instead: a
+    // fraction short would cut the text with an ellipsis.
+    const tableElement = tableRef.current
+    const frame = tableElement?.parentElement
+    const fits = !!tableElement && !!frame && tableElement.getBoundingClientRect().width <= frame.clientWidth
     for (const columnId of missingKey.split(" ")) {
       const head = heads.current.get(columnId)
       const column = table.getColumn(columnId)
       if (!head || !column) continue
-      // Rounded up: a fraction short would cut the text with an ellipsis.
-      const natural = Math.ceil(head.getBoundingClientRect().width)
+      const exact = head.getBoundingClientRect().width
+      const natural = fits ? exact : Math.ceil(exact)
       // Fixed columns (selection, actions) keep their natural width.
       next[columnId] = isFixed(column) ? natural : Math.max(minWidth, natural)
     }
