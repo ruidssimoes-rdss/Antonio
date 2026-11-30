@@ -1,5 +1,5 @@
-// The .md pages and /llms.txt: every Library, Foundations and Motion page
-// as plain text for agents, built from the pages' own entries.
+// The .md pages and /llms.txt: every Library, Foundations, Motion and Blocks
+// page as plain text for agents, built from the pages' own entries.
 import { blocks } from "@/app/blocks/blocks"
 import { blockCode, blockPieces } from "@/app/blocks/prompt"
 import { foundations } from "@/app/foundations/foundations"

@@ -63,7 +63,7 @@ function BlockMiniature({ slug }: { slug: string }) {
             title=""
             tabIndex={-1}
             loading="lazy"
-            className={cn("size-full bg-background transition-opacity duration-quick ease-even", ready ? "opacity-100" : "opacity-0")}
+            className={cn("size-full bg-background transition-opacity duration-quick ease-drum", ready ? "opacity-100" : "opacity-0")}
           />
         </div>
       )}

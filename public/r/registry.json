@@ -74,8 +74,10 @@
           "color-scrim": "var(--scrim)",
           "color-bubble-tint": "var(--bubble-tint)",
           "color-bubble-tint-hover": "var(--bubble-tint-hover)",
+          "color-antonio-990": "var(--antonio-990)",
           "shadow-paper": "var(--paper-shadow)",
           "shadow-thumb": "var(--thumb-shadow)",
+          "radius-xs": "2px",
           "radius-sm": "4px",
           "radius-thumb": "5px",
           "radius-md": "6px",
@@ -302,6 +304,16 @@
             "@slot": {}
           },
           "&:where([data-reduced-motion], [data-reduced-motion] *)": {
+            "@slot": {}
+          }
+        },
+        "@custom-variant hover": {
+          "&:hover": {
+            "@media (hover: hover)": {
+              "@slot": {}
+            }
+          },
+          "&:where([data-hover])": {
             "@slot": {}
           }
         },
@@ -1012,7 +1024,8 @@
       ],
       "registryDependencies": [
         "@antonio/animated-icon",
-        "@antonio/button"
+        "@antonio/button",
+        "@antonio/copy-button"
       ],
       "files": [
         {

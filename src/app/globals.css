@@ -17,6 +17,20 @@
   }
 }
 
+/* hover also matches [data-hover], so a Foundations specimen can show a
+   piece's real hover, read from the piece itself (the States page). Nothing
+   else sets data-hover. Same place in the cascade as the stock hover. */
+@custom-variant hover {
+  &:hover {
+    @media (hover: hover) {
+      @slot;
+    }
+  }
+  &:where([data-hover]) {
+    @slot;
+  }
+}
+
 @custom-variant motion-safe {
   @media (prefers-reduced-motion: no-preference) {
     &:where(:not([data-reduced-motion], [data-reduced-motion] *)) {
@@ -82,8 +96,10 @@
   --color-scrim: var(--scrim);
   --color-bubble-tint: var(--bubble-tint);
   --color-bubble-tint-hover: var(--bubble-tint-hover);
+  --color-antonio-990: var(--antonio-990);
   --shadow-paper: var(--paper-shadow);
   --shadow-thumb: var(--thumb-shadow);
+  --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-thumb: 5px;
   --radius-md: 6px;
@@ -124,7 +140,7 @@
   --text-xs--line-height: 16px;
   --text-sm: 13px;
   --text-sm--line-height: 16px;
-  /* Display steps: the landing headline (32) and the Foundations "Aa" (40). */
+  /* Display steps: large figures, as Pricing's prices (32), and the Foundations "Aa" (40). */
   --text-display: 32px;
   --text-display--line-height: 36px;
   --text-display--letter-spacing: -0.02em;
@@ -213,7 +229,7 @@
    by its border only. --sidebar-hover is the hover inside sidebars, the
    section sidebars' step.
    --bubble-tint and --bubble-tint-hover are the Primary-tinted bubble.
-   Cobalt: Rui's blue, #3373FF in Day (a step darker since Batch 11, to read at 4.5:1), an accent for "look here, nothing
+   Cobalt: Rui's blue, oklch(0.56 0.219 263) in Day (#2867f2; a step darker than his #3373FF since Batch 11, to read at 4.5:1), an accent for "look here, nothing
    is wrong" (today in calendars, the New and Updated tags). Night keeps
    its hue, lifted to 0.70 so it reads at 6:1 on the Night background.
    --info stays the status colour.

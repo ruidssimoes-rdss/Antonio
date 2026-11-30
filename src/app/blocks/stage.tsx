@@ -17,6 +17,7 @@ import {
   TabletIcon,
 } from "@/components/icons"
 import { Button, buttonVariants } from "@/components/ui/button"
+import { useCopied } from "@/components/ui/copy-button"
 import {
   CodeBlock,
   CodeBlockActions,
@@ -101,13 +102,18 @@ function BlockFrame({ slug }: { slug: string }) {
   return (
     <div className={cn("h-dvh overflow-auto bg-background text-foreground", theme ?? "invisible")}>
       <StageThemeProvider theme={theme}>
-        <Block
-          state={state}
-          onStateChange={(next) => {
-            setState(next)
-            window.parent?.postMessage({ type: "antonio-block-state", state: next } satisfies FromFrame, window.location.origin)
-          }}
-        />
+        {/* The block mounts once the address is read (before paint), so it
+            opens on the state it was asked for: Pricing on Yearly shows the
+            yearly prices still, with no roll from the monthly ones. */}
+        {theme && (
+          <Block
+            state={state}
+            onStateChange={(next) => {
+              setState(next)
+              window.parent?.postMessage({ type: "antonio-block-state", state: next } satisfies FromFrame, window.location.origin)
+            }}
+          />
+        )}
       </StageThemeProvider>
     </div>
   )
@@ -208,22 +214,6 @@ function StageBar({
       </Tip>
     </div>
   )
-}
-
-function useCopied() {
-  const [copied, setCopied] = useState(false)
-  const timer = useRef<number | undefined>(undefined)
-  useEffect(() => () => window.clearTimeout(timer.current), [])
-  return {
-    copied,
-    copy(text: string) {
-      navigator.clipboard.writeText(text).then(() => {
-        setCopied(true)
-        window.clearTimeout(timer.current)
-        timer.current = window.setTimeout(() => setCopied(false), 2000)
-      })
-    },
-  }
 }
 
 type Neighbour = { href: string; name: string }
@@ -337,7 +327,7 @@ function BlockView({
                 title={`${name} preview`}
                 style={{ width: widths[width] }}
                 className={cn(
-                  "h-full max-w-full bg-background transition-[width,opacity] duration-move ease-even motion-reduce:transition-none",
+                  "h-full max-w-full bg-background [transition:width_var(--duration-move)_var(--ease-even),opacity_var(--duration-quick)_var(--ease-drum)] motion-reduce:transition-none",
                   width !== "full" && "border-x border-border",
                   ready ? "opacity-100" : "opacity-0"
                 )}

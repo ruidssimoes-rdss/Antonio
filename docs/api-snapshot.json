@@ -1441,7 +1441,8 @@
       "className",
       "command",
       "prompt"
-    ]
+    ],
+    "useCopied": null
   },
   "data-table.tsx": {
     "createDataTableColumns": null,
