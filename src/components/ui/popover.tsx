@@ -44,7 +44,7 @@ function PopoverContent({
           {...reducedScope}
           data-slot="popover-content"
           className={cn(
-            "z-50 flex w-72 flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden",
+            "z-50 flex w-72 flex-col gap-2.5 rounded-xl border border-popover-border bg-popover p-2.5 text-sm text-popover-foreground shadow-paper outline-hidden",
             growFromTrigger,
             className
           )}

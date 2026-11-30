@@ -44,7 +44,7 @@ function HoverCardContent({
           {...reducedScope}
           data-slot="hover-card-content"
           className={cn(
-            "z-50 w-64 rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden",
+            "z-50 w-64 rounded-xl border border-popover-border bg-popover p-2.5 text-sm text-popover-foreground shadow-paper outline-hidden",
             growFromTrigger,
             className
           )}

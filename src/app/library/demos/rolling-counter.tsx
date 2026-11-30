@@ -25,7 +25,7 @@ function RollingCounterDemo() {
     <>
       <Row label="Bookings today">
         <div className="flex flex-wrap items-center gap-4">
-          <RollingCounter value={bookings} className="text-3xl font-medium" />
+          <RollingCounter value={bookings} className="text-display font-medium" />
           <Button variant="outline" onClick={() => setBookings((n) => n + 1)}>
             Add booking
           </Button>
