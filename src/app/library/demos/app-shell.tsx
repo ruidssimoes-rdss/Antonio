@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import {
+  AsteriskIcon,
   CalendarIcon,
   HomeIcon,
   LogOutIcon,
@@ -73,9 +74,89 @@ const account = {
   ),
 }
 
-// The Maré admin in a 560 tall box: the nav switches the page, a booking
-// opens the right panel, New slot opens the takeover.
-function AppShellDemo() {
+const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
+
+// Strip, the default: the Maré admin in a 560 tall box. The nav switches
+// the page, Search opens Command, a booking opens the right panel.
+function StripDemo() {
+  const [current, setCurrent] = React.useState("Bookings")
+  const [picked, setPicked] = React.useState<string | null>(null)
+  const booking = bookings.find((each) => each.id === picked)
+  const row = (label: string): AppShellNavItem => ({
+    label,
+    count: label === "Bookings" ? "104" : undefined,
+    active: label === current,
+    onSelect: () => {
+      setCurrent(label)
+      setPicked(null)
+    },
+  })
+
+  return (
+    <Row label="Strip: sidebar on the page, one panel">
+      <div className="h-140 w-224 max-w-full overflow-hidden rounded-lg border">
+        <AppShell
+          id="mare-strip-demo"
+          brand={{ name: "Maré", logo: <AsteriskIcon /> }}
+          nav={stripNav.map(row)}
+          settings={row("Settings")}
+          header={
+            <PageHeader>
+              <PageHeaderRow>
+                <PageHeaderContent>
+                  <PageHeaderTitle>{current}</PageHeaderTitle>
+                </PageHeaderContent>
+              </PageHeaderRow>
+            </PageHeader>
+          }
+          panel={
+            booking && {
+              open: true,
+              onOpenChange: (open) => !open && setPicked(null),
+              title: booking.student,
+              description: booking.id,
+              children: (
+                <DescriptionList>
+                  <DescriptionItem>
+                    <DescriptionTerm>School</DescriptionTerm>
+                    <DescriptionDetails>{booking.school}</DescriptionDetails>
+                  </DescriptionItem>
+                  <DescriptionItem>
+                    <DescriptionTerm>When</DescriptionTerm>
+                    <DescriptionDetails>{booking.when}</DescriptionDetails>
+                  </DescriptionItem>
+                </DescriptionList>
+              ),
+            }
+          }
+        >
+          {current === "Bookings" ? (
+            <NavList aria-label="Bookings this week">
+              {bookings.map((each) => (
+                <NavItem
+                  key={each.id}
+                  render={<button type="button" />}
+                  active={each.id === picked}
+                  onClick={() => setPicked(each.id)}
+                  className="h-auto min-h-7 py-1.5 text-left"
+                >
+                  <span className="min-w-0">{each.student}</span>
+                  <span className="ml-auto shrink-0 text-muted-foreground">{each.when}</span>
+                </NavItem>
+              ))}
+            </NavList>
+          ) : (
+            <p className="text-sm text-muted-foreground">Pick Bookings to open one in the right panel.</p>
+          )}
+        </AppShell>
+      </div>
+    </Row>
+  )
+}
+
+// Rail: the Maré admin in a 560 tall box: the nav switches the page, a
+// booking opens the right panel, New slot opens the takeover.
+function RailDemo() {
   const [current, setCurrent] = React.useState("Bookings")
   const [picked, setPicked] = React.useState<string | null>(null)
   const [adding, setAdding] = React.useState(false)
@@ -94,10 +175,11 @@ function AppShellDemo() {
   }))
 
   return (
-    <Row label="Sidebar, main with Page Header, right panel, takeover">
+    <Row label="Rail: icon sidebar that folds, right panel, takeover">
       <div className="h-140 w-224 max-w-full overflow-hidden rounded-lg border">
         <AppShell
           id="mare-admin-demo"
+          look="rail"
           brand={{ name: "Maré", detail: "Admin", logo: <WavesIcon /> }}
           nav={nav}
           account={account}
@@ -195,6 +277,15 @@ function AppShellDemo() {
         </AppShell>
       </div>
     </Row>
+  )
+}
+
+function AppShellDemo() {
+  return (
+    <div className="flex flex-col gap-8">
+      <StripDemo />
+      <RailDemo />
+    </div>
   )
 }
 
