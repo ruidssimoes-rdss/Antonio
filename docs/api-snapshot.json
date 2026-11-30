@@ -147,10 +147,12 @@
       "defaultSidebarOpen",
       "header",
       "id",
+      "look",
       "nav",
       "navLabel",
       "panel",
       "phoneLayout",
+      "settings",
       "takeover",
       "title"
     ],
@@ -300,7 +302,9 @@
   },
   "badge.tsx": {
     "Badge": [
+      "look",
       "render",
+      "tone",
       "variant"
     ],
     "badgeVariants": null
@@ -323,6 +327,7 @@
   },
   "brand-mark.tsx": {
     "BrandMark": [
+      "look",
       "size"
     ]
   },
@@ -508,6 +513,19 @@
       "children",
       "config",
       "initialDimension"
+    ],
+    "ChartHeatmap": [
+      "className",
+      "columnLabels",
+      "describe",
+      "fewer",
+      "more",
+      "phoneColumns",
+      "rowLabels",
+      "squareColumns",
+      "summary",
+      "total",
+      "values"
     ],
     "ChartLegend": [
       "align",
@@ -1450,6 +1468,7 @@
       "bodyClassName",
       "className",
       "columns",
+      "controls",
       "data",
       "empty",
       "filterColumn",
@@ -1458,7 +1477,10 @@
       "headerIcons",
       "id",
       "onRowClick",
-      "pageSize"
+      "pageSize",
+      "pagination",
+      "phoneRow",
+      "toolbar"
     ],
     "dataTableFeatures": null,
     "DataTableFeatures": null,
@@ -1500,7 +1522,9 @@
     "DateRangePreset": null
   },
   "description-list.tsx": {
-    "DescriptionDetails": [],
+    "DescriptionDetails": [
+      "numeric"
+    ],
     "DescriptionItem": [],
     "DescriptionList": [
       "layout"
@@ -1859,7 +1883,8 @@
     "ErrorStateDescription": [],
     "ErrorStateHeader": [],
     "ErrorStateMedia": [
-      "tone"
+      "tone",
+      "variant"
     ],
     "ErrorStateTitle": []
   },
@@ -1916,11 +1941,14 @@
   "filter-bar.tsx": {
     "FilterAdd": [
       "children",
+      "label",
       "onOpenChange",
       "open",
       "triggerRef"
     ],
-    "FilterBar": [],
+    "FilterBar": [
+      "size"
+    ],
     "FilterChip": [
       "className",
       "field",
@@ -2054,7 +2082,9 @@
       "label"
     ],
     "InputGroupText": [],
-    "InputGroupTextarea": []
+    "InputGroupTextarea": [
+      "label"
+    ]
   },
   "input-otp.tsx": {
     "InputOTP": [
@@ -2380,11 +2410,15 @@
   "nav-item.tsx": {
     "NavItem": [
       "active",
-      "render"
+      "look",
+      "render",
+      "tone"
     ],
     "NavItemChildren": [],
     "NavItemTrailing": [],
-    "NavList": []
+    "NavList": [
+      "hover"
+    ]
   },
   "navigation-menu.tsx": {
     "NavigationMenu": [
@@ -2494,6 +2528,7 @@
   "page-header.tsx": {
     "PageHeader": [
       "align",
+      "look",
       "size"
     ],
     "PageHeaderAction": null,
@@ -3296,6 +3331,11 @@
       "look",
       "size",
       "sparkline",
+      "tabValue",
+      "value"
+    ],
+    "StatCardTabs": [
+      "onValueChange",
       "value"
     ]
   },
@@ -3345,7 +3385,8 @@
     "TableBody": [],
     "TableCaption": [],
     "TableCell": [
-      "emphasis"
+      "emphasis",
+      "numeric"
     ],
     "TableFooter": [],
     "TableHead": [],
