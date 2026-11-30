@@ -52,27 +52,48 @@ function Stepper({
   )
 }
 
-// Where a step sits and where its line runs, for every orientation.
+// The classes with no orientation prefix draw a step down (vertical, and
+// responsive while narrow); the horizontal and wide responsive prefixes
+// turn it across.
+//
+// A step: down, the mark column (24) then the text 10 to its right, one
+// mark to the next 75 (--size-step); across, the marks row then the text 10
+// under it, every step the same width, the text starting at the mark's
+// left edge.
+// The line's end colour, --step-line-to: the line leaves in its own step's
+// colour and fades to the track, unless it leaves a done step for one that
+// was reached too (done or error), when it runs solid.
 const stepLayout = [
-  "group/step relative flex [counter-increment:step]",
-  // Horizontal: equal columns, the line runs from this mark to the next.
-  "group-data-[orientation=horizontal]/stepper:flex-1 group-data-[orientation=horizontal]/stepper:flex-col group-data-[orientation=horizontal]/stepper:gap-2 group-data-[orientation=horizontal]/stepper:pr-4",
-  "group-data-[orientation=horizontal]/stepper:before:absolute group-data-[orientation=horizontal]/stepper:before:top-3 group-data-[orientation=horizontal]/stepper:before:right-2 group-data-[orientation=horizontal]/stepper:before:left-8 group-data-[orientation=horizontal]/stepper:before:h-px",
-  // Vertical: the mark on the start side, the line runs down to the next.
-  "group-data-[orientation=vertical]/stepper:gap-3 group-data-[orientation=vertical]/stepper:pb-5 group-data-[orientation=vertical]/stepper:last:pb-0",
-  "group-data-[orientation=vertical]/stepper:before:absolute group-data-[orientation=vertical]/stepper:before:top-8 group-data-[orientation=vertical]/stepper:before:bottom-1 group-data-[orientation=vertical]/stepper:before:left-3 group-data-[orientation=vertical]/stepper:before:w-px",
-  // Responsive: vertical while narrow, horizontal from 672px.
-  "group-data-[orientation=responsive]/stepper:basis-full group-data-[orientation=responsive]/stepper:gap-3 group-data-[orientation=responsive]/stepper:pb-5 group-data-[orientation=responsive]/stepper:last:pb-0",
-  "group-data-[orientation=responsive]/stepper:before:absolute group-data-[orientation=responsive]/stepper:before:top-8 group-data-[orientation=responsive]/stepper:before:bottom-1 group-data-[orientation=responsive]/stepper:before:left-3 group-data-[orientation=responsive]/stepper:before:w-px",
-  "@2xl/stepper:group-data-[orientation=responsive]/stepper:grow @2xl/stepper:group-data-[orientation=responsive]/stepper:basis-0 @2xl/stepper:group-data-[orientation=responsive]/stepper:flex-col @2xl/stepper:group-data-[orientation=responsive]/stepper:gap-2 @2xl/stepper:group-data-[orientation=responsive]/stepper:pr-4 @2xl/stepper:group-data-[orientation=responsive]/stepper:pb-0",
-  "@2xl/stepper:group-data-[orientation=responsive]/stepper:before:top-3 @2xl/stepper:group-data-[orientation=responsive]/stepper:before:right-2 @2xl/stepper:group-data-[orientation=responsive]/stepper:before:bottom-auto @2xl/stepper:group-data-[orientation=responsive]/stepper:before:left-8 @2xl/stepper:group-data-[orientation=responsive]/stepper:before:h-px @2xl/stepper:group-data-[orientation=responsive]/stepper:before:w-auto",
+  "group/step relative flex gap-2.5 [counter-increment:step] min-h-(--size-step) last:min-h-0",
+  "[--step-line-to:var(--track)] data-[status=done]:[&:has(+[data-status=done],+[data-status=error])]:[--step-line-to:var(--foreground)]",
+  "group-data-[orientation=horizontal]/stepper:min-h-0 group-data-[orientation=horizontal]/stepper:flex-1 group-data-[orientation=horizontal]/stepper:flex-col",
+  "group-data-[orientation=responsive]/stepper:basis-full",
+  "@2xl/stepper:group-data-[orientation=responsive]/stepper:min-h-0 @2xl/stepper:group-data-[orientation=responsive]/stepper:grow @2xl/stepper:group-data-[orientation=responsive]/stepper:basis-0 @2xl/stepper:group-data-[orientation=responsive]/stepper:flex-col",
 ]
 
+// The mark and the line that leaves it: a 24 column down, a full row across.
+const stepTrack = [
+  "flex w-6 shrink-0 flex-col items-center",
+  "group-data-[orientation=horizontal]/stepper:w-full group-data-[orientation=horizontal]/stepper:flex-row",
+  "@2xl/stepper:group-data-[orientation=responsive]/stepper:w-full @2xl/stepper:group-data-[orientation=responsive]/stepper:flex-row",
+]
+
+// The line: 2 thick, round ends, 4 from each mark. It leaves in its step's
+// colour (the text colour from a done step, the red tint from an error, the
+// track from the rest) and ends in --step-line-to.
+const stepLine = [
+  "w-0.5 flex-1 my-1 rounded-full bg-linear-to-b from-track to-(--step-line-to) group-last/step:hidden",
+  "group-data-[status=done]/step:from-foreground group-data-[status=error]/step:from-destructive/10 dark:group-data-[status=error]/step:from-destructive/20",
+  "group-data-[orientation=horizontal]/stepper:h-0.5 group-data-[orientation=horizontal]/stepper:w-auto group-data-[orientation=horizontal]/stepper:mx-1 group-data-[orientation=horizontal]/stepper:my-0 group-data-[orientation=horizontal]/stepper:bg-linear-to-r",
+  "@2xl/stepper:group-data-[orientation=responsive]/stepper:h-0.5 @2xl/stepper:group-data-[orientation=responsive]/stepper:w-auto @2xl/stepper:group-data-[orientation=responsive]/stepper:mx-1 @2xl/stepper:group-data-[orientation=responsive]/stepper:my-0 @2xl/stepper:group-data-[orientation=responsive]/stepper:bg-linear-to-r",
+]
+
+// Marks: rounded squares, 24, corner 4, a 1px border, the content centred.
 const markTone: Record<StepStatus, string> = {
-  done: "bg-primary text-primary-foreground",
-  current: "border border-foreground text-foreground font-medium",
-  upcoming: "border border-control-edge text-muted-foreground",
-  error: "bg-destructive/10 text-destructive-ink font-medium dark:bg-destructive/20",
+  done: "border-foreground bg-foreground text-background",
+  current: "border-control-edge bg-track text-muted-foreground",
+  upcoming: "border-control-edge text-muted-foreground",
+  error: "border-destructive-ink bg-destructive/10 font-medium text-destructive-ink dark:bg-destructive/20",
 }
 
 function StepperItem({
@@ -91,34 +112,31 @@ function StepperItem({
       data-slot="stepper-item"
       data-status={status}
       aria-current={status === "current" ? "step" : undefined}
-      className={cn(
-        stepLayout,
-        // A done step's line is drawn in the text colour; the rest in the border colour.
-        "before:bg-border data-[status=done]:before:bg-foreground last:before:hidden",
-        className
-      )}
+      className={cn(stepLayout, className)}
       {...props}
     >
-      <span
-        data-slot="stepper-mark"
-        className={cn(
-          "flex size-6 shrink-0 items-center justify-center rounded-full text-xs tabular-nums",
-          markTone[status],
-          plainMark,
-          (status === "current" || status === "upcoming") && "before:content-[counter(step)]",
-          status === "error" && "before:content-['!']"
-        )}
-      >
-        {status === "done" && <CheckIcon className="size-3.5" />}
-        <span className="sr-only group-data-[look=plain]/stepper:hidden">{statusText[status]}: </span>
+      <span className={cn(stepTrack)}>
+        <span
+          data-slot="stepper-mark"
+          className={cn(
+            "flex size-6 shrink-0 items-center justify-center rounded-sm border text-xs tabular-nums",
+            markTone[status],
+            plainMark,
+            (status === "current" || status === "upcoming") && "before:content-[counter(step)]",
+            status === "error" && "before:content-['!']"
+          )}
+        >
+          {status === "done" && <CheckIcon className="size-3.5" />}
+          <span className="sr-only group-data-[look=plain]/stepper:hidden">{statusText[status]}: </span>
+        </span>
+        <span aria-hidden data-slot="stepper-line" className={cn(stepLine, plainLine)} />
       </span>
-      <span className={stepText}>
+      <span className={cn(stepText)}>
         <span
           data-slot="stepper-title"
           className={cn(
-            "font-medium",
-            status === "upcoming" && "font-normal text-muted-foreground",
-            status === "error" && "text-destructive",
+            status === "upcoming" ? "text-muted-foreground" : "font-medium",
+            status === "error" && "text-destructive-ink",
             plainTitle
           )}
         >
@@ -134,31 +152,38 @@ function StepperItem({
   )
 }
 
-// The plain look, from the Stepper: no circles. Each mark is the Slider's
-// major ruler tick (slider.tsx, tickClass): a 1 by 7 rectangle, square
-// ends, in muted text, across the step's line (upright beside a line that
-// runs across, lying down beside one that runs down), centred in the mark's
-// 24 box so nothing else moves. The number moves before the title, in muted
-// tabular figures; the title at weight 500 in the text colour, the
-// description in the body size, no status read out (a plain step leaves
-// status unset, so none is current).
+// The plain look: no squares. Each mark is the Slider's major ruler tick
+// (slider.tsx, tickClass): 1 by 7, square ends, in the quiet grey, upright
+// across and lying down down, where down it sits on the title's first
+// line (11 from the step's top). The line runs in the track colour from
+// the tick to the next one, 4 from each; down it reaches 7 into the next
+// step, to stop 4 above that step's tick. The number moves before the
+// title, in a 24 column, regular in the quiet grey, tabular; the title at
+// 500 in the text colour; the description at 13 under the title, past the
+// number column. No status read out (a plain step leaves status unset).
 const plainMark = [
-  "group-data-[look=plain]/stepper:rounded-none group-data-[look=plain]/stepper:border-0 group-data-[look=plain]/stepper:before:hidden",
-  "group-data-[look=plain]/stepper:after:bg-muted-foreground group-data-[look=plain]/stepper:after:content-['']",
-  "group-data-[look=plain]/stepper:group-data-[orientation=horizontal]/stepper:after:h-(--size-tick) group-data-[look=plain]/stepper:group-data-[orientation=horizontal]/stepper:after:w-px",
-  "group-data-[look=plain]/stepper:group-data-[orientation=vertical]/stepper:after:h-px group-data-[look=plain]/stepper:group-data-[orientation=vertical]/stepper:after:w-(--size-tick)",
-  "group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:after:h-px group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:after:w-(--size-tick)",
-  "@2xl/stepper:group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:after:h-(--size-tick) @2xl/stepper:group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:after:w-px",
+  "group-data-[look=plain]/stepper:mt-2.75 group-data-[look=plain]/stepper:h-px group-data-[look=plain]/stepper:w-(--size-tick) group-data-[look=plain]/stepper:rounded-none group-data-[look=plain]/stepper:border-0 group-data-[look=plain]/stepper:bg-muted-foreground group-data-[look=plain]/stepper:before:hidden group-data-[look=plain]/stepper:[&>svg]:hidden",
+  "group-data-[look=plain]/stepper:group-data-[orientation=horizontal]/stepper:mt-0 group-data-[look=plain]/stepper:group-data-[orientation=horizontal]/stepper:h-(--size-tick) group-data-[look=plain]/stepper:group-data-[orientation=horizontal]/stepper:w-px",
+  "@2xl/stepper:group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:mt-0 @2xl/stepper:group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:h-(--size-tick) @2xl/stepper:group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:w-px",
+]
+const plainLine = [
+  "group-data-[look=plain]/stepper:-mb-1.75 group-data-[look=plain]/stepper:bg-none group-data-[look=plain]/stepper:bg-track",
+  "group-data-[look=plain]/stepper:group-data-[orientation=horizontal]/stepper:mb-0 group-data-[look=plain]/stepper:group-data-[orientation=horizontal]/stepper:bg-none",
+  "@2xl/stepper:group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:mb-0 @2xl/stepper:group-data-[look=plain]/stepper:group-data-[orientation=responsive]/stepper:bg-none",
 ]
 const plainTitle = [
-  "group-data-[look=plain]/stepper:font-medium group-data-[look=plain]/stepper:text-foreground",
-  "group-data-[look=plain]/stepper:before:mr-2 group-data-[look=plain]/stepper:before:font-normal group-data-[look=plain]/stepper:before:text-muted-foreground group-data-[look=plain]/stepper:before:tabular-nums group-data-[look=plain]/stepper:before:content-[counter(step)]",
+  "group-data-[look=plain]/stepper:flex group-data-[look=plain]/stepper:font-medium group-data-[look=plain]/stepper:text-foreground",
+  "group-data-[look=plain]/stepper:before:w-6 group-data-[look=plain]/stepper:before:shrink-0 group-data-[look=plain]/stepper:before:font-normal group-data-[look=plain]/stepper:before:text-muted-foreground group-data-[look=plain]/stepper:before:tabular-nums group-data-[look=plain]/stepper:before:content-[counter(step)]",
 ]
-const plainDescription = "group-data-[look=plain]/stepper:text-sm"
+const plainDescription = "group-data-[look=plain]/stepper:pl-6 group-data-[look=plain]/stepper:text-sm"
 
-// The text beside or under a mark: a little lower beside it, so the title
-// lines up with the number.
-const stepText =
-  "flex min-w-0 flex-col gap-0.5 group-data-[orientation=vertical]/stepper:pt-1 group-data-[orientation=responsive]/stepper:pt-1 @2xl/stepper:group-data-[orientation=responsive]/stepper:pt-0"
+// The text: title to description 2. Down, 4 lower than the mark so the
+// title's first line sits on its middle, and 20 clear of the next step if
+// it runs long; across, 16 clear of the next step's text.
+const stepText = [
+  "flex min-w-0 flex-col gap-0.5 pt-1 pb-5 group-last/step:pb-0",
+  "group-data-[orientation=horizontal]/stepper:pt-0 group-data-[orientation=horizontal]/stepper:pb-0 group-data-[orientation=horizontal]/stepper:pr-4",
+  "@2xl/stepper:group-data-[orientation=responsive]/stepper:pt-0 @2xl/stepper:group-data-[orientation=responsive]/stepper:pb-0 @2xl/stepper:group-data-[orientation=responsive]/stepper:pr-4",
+]
 
 export { Stepper, StepperItem, type StepStatus }

@@ -164,6 +164,8 @@
   --size-thumb: 22px;
   /* Ruler ticks: the Slider's major tick and the Stepper's plain mark. */
   --size-tick: 7px;
+  /* Stepper down: one step's mark to the next (24, 4, the line, 4). */
+  --size-step: 75px;
   /* Tooltip: the beak's width and how far it tucks under the bubble; the
      bubble's padding on one line and stacked (a hint). */
   --size-beak: 22px;
