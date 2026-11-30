@@ -5,6 +5,14 @@ import { Row } from "./row"
 function StepperDemo() {
   return (
     <div className="flex w-2xl max-w-full flex-col gap-8">
+      <Row label="Plain and responsive">
+        <Stepper look="plain" orientation="responsive" aria-label="A day on the coast">
+          <StepperItem title="Pick a beach" description="Seven schools, Ericeira to Sagres." />
+          <StepperItem title="Catch a wave" description="Surf lessons for beginners and pros alike." />
+          <StepperItem title="Taste local seafood" description="Fresh catches served at seaside restaurants." />
+          <StepperItem title="Explore coastal trails" description="Hiking paths with panoramic ocean views." />
+        </Stepper>
+      </Row>
       <Row label="Horizontal: done, current, upcoming">
         <Stepper aria-label="Release steps">
           <StepperItem status="done" title="Draft" description="Notes written" />
@@ -18,7 +26,7 @@ function StepperDemo() {
           <StepperItem status="done" title="Upload" />
           <StepperItem status="error" title="Check prices" />
           <StepperItem status="upcoming" title="Map schools" />
-          <StepperItem status="upcoming" title="Import" />
+          <StepperItem status="upcoming" title="Publish" />
         </Stepper>
       </Row>
       <Row label="Vertical, with descriptions">
@@ -28,13 +36,6 @@ function StepperDemo() {
           <StepperItem status="error" title="Connect payouts" description="The bank did not answer. Try again." />
           <StepperItem status="current" title="Add lessons" description="8 of 12 on the timetable." />
           <StepperItem status="upcoming" title="Open bookings" description="From Sat 5 Dec." />
-        </Stepper>
-      </Row>
-      <Row label="Plain and responsive: how something works, across from 672px, down below">
-        <Stepper look="plain" orientation="responsive" aria-label="How booking works">
-          <StepperItem title="Pick a beach" description="Seven schools, Ericeira to Sagres." />
-          <StepperItem title="Choose a lesson" description="Beginner, Improver or Private." />
-          <StepperItem title="Meet on the sand" description="Fifteen minutes early." />
         </Stepper>
       </Row>
     </div>
