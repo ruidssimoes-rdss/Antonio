@@ -48,6 +48,10 @@ const batch17 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch21 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
 
+// Batch 22, 30 Nov 2026.
+const batch22 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
+
 const marks: Mark[] = [
   ...batch11("updated", [
     // Sections: the Library grid (4 per row) and the Blocks tiles.
@@ -179,6 +183,8 @@ const marks: Mark[] = [
     "library/stepper",
     "library/scroll-progress",
   ]),
+  // Batch 22: the landing is the mountain field ("" is the landing, "/").
+  ...batch22("new", [""]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where
