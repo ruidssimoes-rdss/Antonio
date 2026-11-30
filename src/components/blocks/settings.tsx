@@ -94,7 +94,7 @@ function SettingsBlock() {
           <NavList aria-label="Settings sections" className="w-60">
             {settingsSections.map(({ id, label }) => (
               <React.Fragment key={id}>
-                {id === "danger" && <Separator className="mx-2.5 my-2 w-6" />}
+                {id === "danger" && <Separator className="mx-2.5 my-2 data-horizontal:w-6" />}
                 <NavItem
                   look="plain"
                   tone={id === "danger" ? "destructive" : undefined}
