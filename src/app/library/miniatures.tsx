@@ -2804,7 +2804,7 @@ function RollingCounterMini({ awake }: MiniatureProps) {
   return (
     <div className="flex flex-col gap-1">
       <span className="text-sm text-muted-foreground">Bookings today</span>
-      <RollingCounter value={awake ? 129 : 128} className="text-3xl font-medium" />
+      <RollingCounter value={awake ? 129 : 128} className="text-display font-medium" />
     </div>
   )
 }
