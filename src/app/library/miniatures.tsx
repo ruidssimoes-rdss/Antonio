@@ -258,8 +258,8 @@ function MenuGlideRows({ awake, rows }: { awake: boolean; rows: ReactNode[] }) {
     <div className="relative flex flex-col">
       <span
         className={cn(
-          "absolute inset-x-0 top-0 h-[30px] rounded-md bg-popover-accent transition-[translate] duration-quick ease-drum",
-          awake && "translate-y-[30px]"
+          "absolute inset-x-0 top-0 h-(--size-row) rounded-md bg-popover-accent transition-[translate] duration-quick ease-drum",
+          awake && "translate-y-(--size-row)"
         )}
       />
       {rows}
@@ -541,7 +541,7 @@ function AttachmentMini() {
 // (bg-popover-accent, the menus' glide) moves from the first row to the second.
 const topicsA = ["Beginner lessons", "Group lessons", "Private lessons"]
 const queryA = "lessons"
-const autocompleteItemA = "relative flex h-[30px] w-full items-center gap-2.5 rounded-md px-2 text-sm"
+const autocompleteItemA = "relative flex h-(--size-row) w-full items-center gap-2.5 rounded-md px-2 text-sm"
 
 function AutocompleteMini({ awake }: MiniaturePropsA) {
   return (
@@ -555,8 +555,8 @@ function AutocompleteMini({ awake }: MiniaturePropsA) {
         <div className="relative p-1.5">
           <GlideRowsA
             awake={awake}
-            mark="h-[30px] rounded-md bg-popover-accent"
-            travel="translate-y-[30px]"
+            mark="h-(--size-row) rounded-md bg-popover-accent"
+            travel="translate-y-(--size-row)"
             rows={topicsA.map((topic) => (
               <div key={topic} className={autocompleteItemA}>
                 <AutocompleteHighlight text={topic} query={queryA} />
@@ -843,7 +843,7 @@ function CollapsibleMini({ awake }: MiniaturePropsA) {
 // Awake, the highlight (bg-popover-accent, the menus' glide) moves from the
 // first row to the second.
 const schoolsA = ["Baleal", "Carcavelos", "Costa da Caparica", "Ericeira"]
-const comboboxItemA = "relative flex h-[30px] w-full items-center gap-2.5 rounded-md pr-8 pl-2 text-sm"
+const comboboxItemA = "relative flex h-(--size-row) w-full items-center gap-2.5 rounded-md pr-8 pl-2 text-sm"
 
 function ComboboxMini({ awake }: MiniaturePropsA) {
   return (
@@ -855,8 +855,8 @@ function ComboboxMini({ awake }: MiniaturePropsA) {
         <div className="relative p-1.5">
           <GlideRowsA
             awake={awake}
-            mark="h-[30px] rounded-md bg-popover-accent"
-            travel="translate-y-[30px]"
+            mark="h-(--size-row) rounded-md bg-popover-accent"
+            travel="translate-y-(--size-row)"
             rows={schoolsA.map((school) => (
               <div key={school} className={cn(comboboxItemA, school === "Ericeira" && "bg-popover-selected")}>
                 {school}
@@ -967,8 +967,8 @@ function ContextMenuMini({ awake }: MiniaturePropsA) {
     <div className={cn(menuPaper, "w-48")}>
       <GlideRowsA
         awake={awake}
-        mark="h-[30px] rounded-md bg-popover-accent"
-        travel="translate-y-[30px]"
+        mark="h-(--size-row) rounded-md bg-popover-accent"
+        travel="translate-y-(--size-row)"
         rows={[
           <div key="reschedule" className={menuRow}>
             <PencilIcon />
@@ -1049,7 +1049,7 @@ const noopB = () => {}
 // to the second: 150 on the drum curve.
 const menuPaperB = "rounded-xl border border-popover-border bg-popover p-1.5 text-popover-foreground shadow-paper"
 const menuRowB =
-  "relative flex h-[30px] items-center gap-2.5 rounded-md px-2 text-sm [&_svg]:size-3.5 [&_svg]:shrink-0 *:[svg]:text-muted-foreground"
+  "relative flex h-(--size-row) items-center gap-2.5 rounded-md px-2 text-sm [&_svg]:size-3.5 [&_svg]:shrink-0 *:[svg]:text-muted-foreground"
 const menuSeparatorB = "-mx-1.5 my-1 h-px bg-popover-border"
 
 function MenuGlideRowsB({ awake, rows }: { awake: boolean; rows: ReactNode[] }) {
@@ -1057,8 +1057,8 @@ function MenuGlideRowsB({ awake, rows }: { awake: boolean; rows: ReactNode[] }) 
     <div className="relative flex flex-col">
       <span
         className={cn(
-          "absolute inset-x-0 top-0 h-[30px] rounded-md bg-popover-accent transition-[translate] duration-quick ease-drum",
-          awake && "translate-y-[30px]"
+          "absolute inset-x-0 top-0 h-(--size-row) rounded-md bg-popover-accent transition-[translate] duration-quick ease-drum",
+          awake && "translate-y-(--size-row)"
         )}
       />
       {rows}
@@ -2183,7 +2183,7 @@ function SegmentedControlMini({ awake }: MiniaturePropsC) {
 // list with the Popup and Item classes from select.tsx, the chosen school
 // ticked. Awake: the row highlight glides from Ericeira to Carcavelos.
 function SelectMini({ awake }: MiniaturePropsC) {
-  const row = "relative flex h-[30px] w-full items-center gap-2.5 rounded-md pr-8 pl-2 text-sm"
+  const row = "relative flex h-(--size-row) w-full items-center gap-2.5 rounded-md pr-8 pl-2 text-sm"
   const check = "pointer-events-none absolute right-2 flex size-4 items-center justify-center"
   return (
     <div className="flex w-56 flex-col gap-1">
@@ -2195,8 +2195,8 @@ function SelectMini({ awake }: MiniaturePropsC) {
       <div className="relative isolate min-w-36 overflow-hidden rounded-xl border border-popover-border bg-popover p-1.5 text-popover-foreground shadow-paper">
         <MenuGlideRowsC
           awake={awake}
-          mark="h-[30px] bg-popover-accent"
-          moved="translate-y-[30px]"
+          mark="h-(--size-row) bg-popover-accent"
+          moved="translate-y-(--size-row)"
           rows={schoolsC.map((school) => (
             <div
               key={school}
@@ -2996,7 +2996,7 @@ function ContextMeterMini({ awake }: MiniatureProps) {
 // current level's row centred on the trigger, as the real one opens under
 // the pointer.
 function PopupMini() {
-  const row = "relative flex h-[30px] w-full items-center gap-2.5 rounded-md pr-8 pl-2 text-sm"
+  const row = "relative flex h-(--size-row) w-full items-center gap-2.5 rounded-md pr-8 pl-2 text-sm"
   const levels = ["Beginner", "Improver", "Intermediate", "Advanced"]
   return (
     <div className="relative h-40 w-[352px]">

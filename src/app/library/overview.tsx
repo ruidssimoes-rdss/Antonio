@@ -176,7 +176,7 @@ function ListView({ items }: { items: OverviewItem[] }) {
     <ul
       ref={hover}
       style={style}
-      className="relative hidden grid-flow-col grid-cols-2 grid-rows-[repeat(var(--rows-2),30px)] gap-x-1.5 gap-y-2.5 in-data-[library-view=list]:grid sm:grid-cols-3 sm:grid-rows-[repeat(var(--rows-3),30px)] lg:grid-cols-6 lg:grid-rows-[repeat(var(--rows-6),30px)]"
+      className="relative hidden grid-flow-col grid-cols-2 grid-rows-[repeat(var(--rows-2),var(--size-row))] gap-x-1.5 gap-y-2.5 in-data-[library-view=list]:grid sm:grid-cols-3 sm:grid-rows-[repeat(var(--rows-3),var(--size-row))] lg:grid-cols-6 lg:grid-rows-[repeat(var(--rows-6),var(--size-row))]"
     >
       <li role="none" data-fluid-mark="hover" className={cn(fluidMark, "bg-muted")} />
       {items.map(({ slug, name }) => (
@@ -184,7 +184,7 @@ function ListView({ items }: { items: OverviewItem[] }) {
           <Link
             href={`/library/${slug}`}
             data-change-row
-            className="group relative flex h-[30px] items-center gap-1.5 rounded-md pr-7 pl-2.5 text-sm"
+            className="group relative flex h-(--size-row) items-center gap-1.5 rounded-md pr-7 pl-2.5 text-sm"
           >
             <span className="truncate">{name}</span>
             <ChangeTag page={`/library/${slug}`} />

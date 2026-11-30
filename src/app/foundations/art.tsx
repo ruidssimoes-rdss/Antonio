@@ -39,7 +39,7 @@ function SizeArt() {
 function CornersArt() {
   return (
     <div className="w-36 rounded-xl bg-background p-1.5 ring-1 ring-foreground/10">
-      <div className="flex h-[30px] items-center rounded-md bg-accent px-2 text-sm">Row</div>
+      <div className="flex h-(--size-row) items-center rounded-md bg-accent px-2 text-sm">Row</div>
     </div>
   )
 }
