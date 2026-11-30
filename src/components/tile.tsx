@@ -42,8 +42,8 @@ function Tile({
       <div
         inert
         className={cn(
-          "flex h-[150px] items-center justify-center overflow-hidden rounded-sm border border-border bg-accent transition-colors duration-quick ease-even",
-          large && "lg:h-[190px]",
+          "flex h-(--size-tile) items-center justify-center overflow-hidden rounded-sm border border-border bg-accent transition-colors duration-quick ease-even",
+          large && "lg:h-(--size-tile-lg)",
           litWell
         )}
       >

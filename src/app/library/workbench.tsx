@@ -192,7 +192,7 @@ function CodePanel({
     <section
       aria-label="Code"
       inert={!open}
-      className="flex max-h-[360px] min-h-0 flex-col border-t border-border bg-muted in-data-[code-panel=closed]:max-xl:hidden xl:absolute xl:inset-y-0 xl:right-0 xl:max-h-none xl:w-[42%] xl:border-t-0 xl:transition-[visibility] xl:duration-0 xl:in-data-[code-panel=closed]:invisible xl:in-data-[code-panel=closed]:delay-(--duration-move) motion-reduce:transition-none"
+      className="flex max-h-(--size-code-panel) min-h-0 flex-col border-t border-border bg-muted in-data-[code-panel=closed]:max-xl:hidden xl:absolute xl:inset-y-0 xl:right-0 xl:max-h-none xl:w-[42%] xl:border-t-0 xl:transition-[visibility] xl:duration-0 xl:in-data-[code-panel=closed]:invisible xl:in-data-[code-panel=closed]:delay-(--duration-move) motion-reduce:transition-none"
     >
       <div className="flex h-11 shrink-0 items-center gap-0.5 border-b border-border pr-3 pl-5">
         <h2 className="mr-auto text-sm font-medium">Code</h2>
@@ -306,7 +306,7 @@ function Workbench({
     <div
       className={cn(
         "relative mt-7 flex flex-col overflow-hidden rounded-xl border border-border bg-background xl:flex-row",
-        tall ? "xl:min-h-[max(640px,calc(100dvh-208px))]" : "xl:h-[max(640px,calc(100dvh-208px))]"
+        tall ? "xl:min-h-[max(var(--size-stage),calc(100dvh-var(--size-stage-offset)))]" : "xl:h-[max(var(--size-stage),calc(100dvh-var(--size-stage-offset)))]"
       )}
     >
       {/* From xl the preview sits over the code panel, its right edge a 1px
@@ -315,7 +315,7 @@ function Workbench({
       <section
         aria-label="Preview"
         className={cn(
-          "flex min-h-[480px] min-w-0 flex-1 flex-col xl:relative xl:z-10 xl:min-h-0 xl:w-[58%] xl:flex-none xl:border-r xl:border-border xl:bg-background xl:in-data-[code-panel=closed]:w-[calc(100%+1px)]",
+          "flex min-h-(--size-stage-min) min-w-0 flex-1 flex-col xl:relative xl:z-10 xl:min-h-0 xl:w-[58%] xl:flex-none xl:border-r xl:border-border xl:bg-background xl:in-data-[code-panel=closed]:w-[calc(100%+1px)]",
           mounted && "xl:transition-[width] xl:duration-move xl:ease-even motion-reduce:transition-none"
         )}
       >
