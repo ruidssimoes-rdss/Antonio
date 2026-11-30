@@ -52,6 +52,10 @@ const batch22 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch25 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
 
+// Batch 26, 30 Nov 2026.
+const batch26 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
+
 const marks: Mark[] = [
   ...batch11("updated", [
     // Sections: the Library grid (4 per row) and the Blocks tiles.
@@ -133,8 +137,6 @@ const marks: Mark[] = [
     // Parts 7 and 8: prices at 32, the footer's top line, the plain steps'
     // ticks, the Scroll Progress demo's width.
     "blocks/footer",
-    "blocks/steps",
-    "library/stepper",
     "library/scroll-progress",
   ]),
   // Batch 22: the landing is the mountain field ("" is the landing, "/").
@@ -179,7 +181,6 @@ const marks: Mark[] = [
     "library/time-picker",
     "library/input-group",
     "library/accordion",
-    "library/rolling-counter",
     "library/data-table",
     "library/filter-bar",
     "library/confirm-popover",
@@ -189,6 +190,15 @@ const marks: Mark[] = [
     "motion/overlay-entrances",
     "blocks",
     "blocks/table-with-filters",
+  ]),
+  // Batch 26: Stepper from Rui's Figma, the Steps block that uses it, and
+  // Rolling Counter's miniature at 32. These replace the Batch 21 entries
+  // for Stepper and Steps and the Batch 25 entry for Rolling Counter (Steps
+  // keeps its New, which wins).
+  ...batch26("updated", [
+    "library/stepper",
+    "blocks/steps",
+    "library/rolling-counter",
   ]),
 ]
 
