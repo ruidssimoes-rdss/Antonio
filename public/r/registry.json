@@ -47,6 +47,8 @@
           "color-destructive": "var(--destructive)",
           "color-destructive-ink": "var(--destructive-ink)",
           "color-success": "var(--success)",
+          "color-success-ink": "var(--success-ink)",
+          "color-warning-ink": "var(--warning-ink)",
           "color-info": "var(--info)",
           "color-warning": "var(--warning)",
           "color-cobalt": "var(--cobalt)",
@@ -62,6 +64,7 @@
           "color-popover": "var(--popover)",
           "color-card-foreground": "var(--card-foreground)",
           "color-card": "var(--card)",
+          "color-sheet": "var(--sheet)",
           "color-selected": "var(--selected)",
           "color-tooltip": "var(--tooltip)",
           "color-tooltip-foreground": "var(--tooltip-foreground)",
@@ -187,6 +190,7 @@
           "foreground": "#353535",
           "card": "#fcfcfb",
           "card-foreground": "#353535",
+          "sheet": "var(--card)",
           "popover": "#fcfcfb",
           "popover-foreground": "#353535",
           "primary": "#353535",
@@ -200,6 +204,8 @@
           "destructive": "oklch(0.577 0.245 27.325)",
           "destructive-ink": "oklch(0.46 0.245 27.325)",
           "success": "oklch(0.54 0.147 150)",
+          "success-ink": "oklch(0.48 0.147 150)",
+          "warning-ink": "oklch(0.48 0.147 70)",
           "info": "oklch(0.54 0.147 250)",
           "warning": "oklch(0.54 0.147 70)",
           "cobalt": "oklch(0.56 0.219 263)",
@@ -245,6 +251,7 @@
           "foreground": "#e2e2e1",
           "card": "#1f1f1e",
           "card-foreground": "#e2e2e1",
+          "sheet": "var(--antonio-950)",
           "popover": "#2b2b2b",
           "popover-foreground": "#e2e2e1",
           "primary": "#e2e2e1",
@@ -258,6 +265,8 @@
           "destructive": "oklch(0.704 0.191 22.216)",
           "destructive-ink": "oklch(0.82 0.191 22.216)",
           "success": "oklch(0.704 0.115 150)",
+          "success-ink": "oklch(0.78 0.115 150)",
+          "warning-ink": "oklch(0.78 0.115 70)",
           "info": "oklch(0.704 0.115 250)",
           "warning": "oklch(0.704 0.115 70)",
           "cobalt": "oklch(0.70 0.15 263)",
@@ -363,6 +372,10 @@
           "outline-offset": "1px",
           "--tw-ring-shadow": "0 0 #0000"
         },
+        "tr[tabindex]:focus-visible": {
+          "outline": "var(--size-focus) solid var(--ring)",
+          "outline-offset": "calc(var(--size-focus) * -1)"
+        },
         ":is([data-slot=\"input\"], [data-slot=\"textarea\"], [data-slot=\"select-trigger\"], [data-slot=\"native-select\"], [data-slot=\"input-group\"], [data-slot=\"combobox-chips\"]):not([aria-invalid=\"true\"], :has([aria-invalid=\"true\"]))": {
           "--tw-ring-color": "var(--halo)"
         },
@@ -374,8 +387,8 @@
           "padding": "10px 10px 0"
         },
         "[data-slot=\"input-group-addon\"][data-align=\"block-start\"] > label": {
-          "font-size": "12px",
-          "line-height": "16px",
+          "font-size": "var(--text-xs)",
+          "line-height": "var(--text-xs--line-height)",
           "font-weight": "500",
           "color": "var(--muted-foreground)"
         },
@@ -454,6 +467,7 @@
           "--foreground": "#353535",
           "--card": "#fcfcfb",
           "--card-foreground": "#353535",
+          "--sheet": "var(--card)",
           "--popover": "#fcfcfb",
           "--popover-foreground": "#353535",
           "--primary": "#353535",
@@ -467,6 +481,8 @@
           "--destructive": "oklch(0.577 0.245 27.325)",
           "--destructive-ink": "oklch(0.46 0.245 27.325)",
           "--success": "oklch(0.54 0.147 150)",
+          "--success-ink": "oklch(0.48 0.147 150)",
+          "--warning-ink": "oklch(0.48 0.147 70)",
           "--info": "oklch(0.54 0.147 250)",
           "--warning": "oklch(0.54 0.147 70)",
           "--cobalt": "oklch(0.56 0.219 263)",
@@ -680,7 +696,7 @@
       "name": "app-shell",
       "type": "registry:ui",
       "title": "App Shell",
-      "description": "The frame of an app: Sidebar with brand, nav and account, the main panel, a right panel and a full takeover.",
+      "description": "The frame of an app. Strip, the default: a quiet sidebar on the page and one panel. Rail: the icon sidebar that folds. Both with a right panel and a full takeover.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -689,12 +705,14 @@
         "@antonio/avatar",
         "@antonio/brand-mark",
         "@antonio/button",
+        "@antonio/command",
         "@antonio/dropdown-menu",
         "@antonio/nav-item",
         "@antonio/popup",
         "@antonio/resizable",
         "@antonio/scroll-progress",
         "@antonio/separator",
+        "@antonio/sheet",
         "@antonio/sidebar",
         "@antonio/tooltip",
         "@antonio/use-mobile"
@@ -984,6 +1002,8 @@
         "recharts@^3.8.0"
       ],
       "registryDependencies": [
+        "@antonio/tooltip",
+        "@antonio/use-mobile",
         "@antonio/use-reduced-motion"
       ],
       "files": [
@@ -1202,8 +1222,10 @@
         "@antonio/checkbox",
         "@antonio/dropdown-menu",
         "@antonio/input-group",
+        "@antonio/item",
         "@antonio/search-input",
         "@antonio/table",
+        "@antonio/use-mobile",
         "@antonio/use-reduced-motion"
       ],
       "files": [
@@ -2429,7 +2451,8 @@
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/card",
-        "@antonio/chart"
+        "@antonio/chart",
+        "@antonio/use-fluid-hover"
       ],
       "files": [
         {
@@ -2842,7 +2865,7 @@
       "name": "sign-in",
       "type": "registry:block",
       "title": "Sign in",
-      "description": "Sign in, sign up and reset password, with the brand on top and an error on a wrong password.",
+      "description": "Sign in, sign up and reset password: the mark and a list of links beside a 400 wide form, centred in the window; an error on a wrong password.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/brand-mark",
@@ -2850,6 +2873,7 @@
         "@antonio/field",
         "@antonio/input-group",
         "@antonio/link",
+        "@antonio/nav-item",
         "@antonio/page-header",
         "@antonio/password-input",
         "@antonio/separator",
@@ -2867,20 +2891,20 @@
       "name": "settings",
       "type": "registry:block",
       "title": "Settings",
-      "description": "Settings in the App Shell: a section nav, fields and switches, a save bar on change, hold to delete.",
+      "description": "Settings in the App Shell (Strip): a section list beside a 400 wide form centred on the panel, Save at its foot, Delete behind an Alert Dialog.",
       "registryDependencies": [
-        "@antonio/action-bar",
+        "@antonio/alert-dialog",
         "@antonio/antonio-icons",
         "@antonio/app-shell",
+        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/description-list",
-        "@antonio/dropdown-menu",
         "@antonio/field",
-        "@antonio/hold-to-confirm",
         "@antonio/input-group",
         "@antonio/nav-item",
         "@antonio/page-header",
         "@antonio/select",
+        "@antonio/separator",
         "@antonio/switch"
       ],
       "files": [
@@ -2895,11 +2919,12 @@
       "name": "table-with-filters",
       "type": "registry:block",
       "title": "Table with filters",
-      "description": "A list page in the App Shell: count and action, filters, search, a paged table; a row opens the right panel, New booking the takeover.",
+      "description": "A list page in the App Shell (Strip): the top row, the controls row, the framed table with status tags; a row opens the right panel, New booking the takeover.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/app-shell",
         "@antonio/badge",
+        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/data-table",
         "@antonio/description-list",
@@ -2909,8 +2934,7 @@
         "@antonio/filter-bar",
         "@antonio/input-group",
         "@antonio/page-header",
-        "@antonio/search-input",
-        "@antonio/status-dot"
+        "@antonio/search-input"
       ],
       "files": [
         {
@@ -2924,18 +2948,18 @@
       "name": "dashboard-header",
       "type": "registry:block",
       "title": "Dashboard header",
-      "description": "The top of an overview in the App Shell: a range switch, four Stat Cards and a Chart.",
-      "dependencies": [
-        "recharts@^3.8.0"
-      ],
+      "description": "An overview in the App Shell (Strip): six metric tabs, the chosen one over time as a heatmap, and the recent bookings.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/app-shell",
+        "@antonio/badge",
+        "@antonio/breadcrumb",
         "@antonio/card",
         "@antonio/chart",
-        "@antonio/dropdown-menu",
+        "@antonio/data-table",
+        "@antonio/link",
         "@antonio/page-header",
-        "@antonio/rolling-counter",
+        "@antonio/search-input",
         "@antonio/segmented-control",
         "@antonio/stat-card"
       ],
@@ -2951,11 +2975,12 @@
       "name": "empty-states",
       "type": "registry:block",
       "title": "Empty states",
-      "description": "A list page in the App Shell with nothing to show: first run, no results after a filter, and an error.",
+      "description": "A list page in the App Shell (Strip) with nothing to show: first run, no results after a filter, and an error, each in the middle of the panel.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/app-shell",
         "@antonio/badge",
+        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/dropdown-menu",
         "@antonio/empty",
