@@ -41,11 +41,16 @@ function DescriptionTerm({ className, ...props }: React.ComponentProps<"dt">) {
   return <dt data-slot="description-term" className={cn("text-muted-foreground", className)} {...props} />
 }
 
-function DescriptionDetails({ className, ...props }: React.ComponentProps<"dd">) {
+// numeric: tabular figures, so dates and amounts line up.
+function DescriptionDetails({
+  className,
+  numeric = false,
+  ...props
+}: React.ComponentProps<"dd"> & { numeric?: boolean }) {
   return (
     <dd
       data-slot="description-details"
-      className={cn("flex min-h-5 min-w-0 items-center gap-1.5 text-foreground", className)}
+      className={cn("flex min-h-5 min-w-0 items-center gap-1.5 text-foreground", numeric && "tabular-nums", className)}
       {...props}
     />
   )

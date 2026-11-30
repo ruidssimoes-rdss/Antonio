@@ -27,24 +27,40 @@ const badgeVariants = cva(
   }
 )
 
+// look "status": a status tag, the Level tag's shape (20 tall, 2 by 8,
+// corner 6, 12 at 500) on its tone at 10 percent, no border, the text in
+// the tone's colour: success, warning or destructive (red ink).
+const statusTones = {
+  success: "bg-success/10 text-success-ink",
+  warning: "bg-warning/10 text-warning-ink",
+  destructive: "bg-destructive/10 text-destructive-ink",
+} as const
+
 function Badge({
   className,
   variant = "default",
+  look,
+  tone = "success",
   render,
   ...props
-}: useRender.ComponentProps<"span"> & VariantProps<typeof badgeVariants>) {
+}: useRender.ComponentProps<"span"> &
+  VariantProps<typeof badgeVariants> & { look?: "status"; tone?: keyof typeof statusTones }) {
   return useRender({
     defaultTagName: "span",
     props: mergeProps<"span">(
       {
-        className: cn(badgeVariants({ variant }), className),
+        className: cn(
+          look === "status" ? cn(badgeVariants({ variant: null }), statusTones[tone]) : badgeVariants({ variant }),
+          className
+        ),
       },
       props
     ),
     render,
     state: {
       slot: "badge",
-      variant,
+      variant: look === "status" ? undefined : variant,
+      look,
     },
   })
 }

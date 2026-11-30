@@ -24,7 +24,7 @@ function Table({
         data-slot="table"
         className={cn(
           "w-full caption-bottom text-sm",
-          bordered && "[&_td:first-child]:pl-4 [&_th:first-child]:pl-4",
+          bordered && "[&_td:first-child]:pl-4 [&_td:last-child]:pr-4 [&_th:first-child]:pl-4 [&_th:last-child]:pr-4",
           className
         )}
         {...props}
@@ -93,19 +93,22 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
 }
 
 // emphasis: strong for the cell that names the row, muted for a quieter one.
+// numeric: tabular figures, so dates, times and prices line up.
 const cellEmphasis = { strong: "font-medium", muted: "text-muted-foreground" } as const
 
 function TableCell({
   className,
   emphasis,
+  numeric = false,
   ...props
-}: React.ComponentProps<"td"> & { emphasis?: keyof typeof cellEmphasis }) {
+}: React.ComponentProps<"td"> & { emphasis?: keyof typeof cellEmphasis; numeric?: boolean }) {
   return (
     <td
       data-slot="table-cell"
       className={cn(
         "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
         emphasis && cellEmphasis[emphasis],
+        numeric && "tabular-nums",
         className
       )}
       {...props}
