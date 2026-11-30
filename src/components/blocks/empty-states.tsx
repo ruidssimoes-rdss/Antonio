@@ -5,14 +5,7 @@ import * as React from "react"
 import { AsteriskIcon, CalendarIcon, ChevronDownIcon, SearchIcon, TriangleAlertIcon } from "@/components/icons"
 import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
+import { Breadcrumb, BreadcrumbLink, BreadcrumbList, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -20,14 +13,16 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Empty, EmptyBox, EmptyContent, EmptyDescription, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import {
   ErrorState,
+  ErrorStateBox,
   ErrorStateContent,
   ErrorStateDescription,
-  ErrorStateHeader,
   ErrorStateMedia,
   ErrorStateTitle,
 } from "@/components/ui/error-state"
@@ -41,7 +36,10 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 // three empty moments. First run: no bookings yet, with the one action that
 // starts them. No results: a filter left nothing, with Clear filters. Error:
 // the bookings could not load, with Try again. Each message sits in the
-// middle of the panel, no box around it. Controlled by `state` when given;
+// middle of the space under the top row, its title and line in a box
+// (Empty's look box), the action under it at the box's width. The top
+// row's switcher has the views of Table with filters. Controlled by
+// `state` when given;
 // its own actions move it on and tell onStateChange ("list" is the page
 // with its rows, once filters are cleared or a retry works).
 
@@ -63,6 +61,16 @@ const tones: Record<Status, "success" | "warning" | "destructive"> = {
 
 const headings = ["Student", "School", "Status", "When"]
 
+// The views in the top row's switcher, as on Table with filters.
+type View = "overview" | "upcoming" | "past" | "cancelled"
+
+const views: { value: View; label: string }[] = [
+  { value: "overview", label: "Overview" },
+  { value: "upcoming", label: "Upcoming" },
+  { value: "past", label: "Past" },
+  { value: "cancelled", label: "Cancelled" },
+]
+
 const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
 
 function EmptyStatesBlock({
@@ -76,6 +84,8 @@ function EmptyStatesBlock({
   const current = state ?? own
   const [retrying, setRetrying] = React.useState(false)
   const [shown, setShown] = React.useState(headings)
+  const [view, setView] = React.useState<View>("overview")
+  const currentView = views.find((each) => each.value === view) ?? views[0]
   const timer = React.useRef<number | undefined>(undefined)
 
   React.useEffect(() => () => window.clearTimeout(timer.current), [])
@@ -112,13 +122,24 @@ function EmptyStatesBlock({
         <PageHeader look="toprow">
           <Breadcrumb>
             <BreadcrumbList>
-              <BreadcrumbItem>
+              <BreadcrumbSection>
                 <BreadcrumbLink href="#">Bookings</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator>/</BreadcrumbSeparator>
-              <BreadcrumbItem>
-                <BreadcrumbPage>Overview</BreadcrumbPage>
-              </BreadcrumbItem>
+              </BreadcrumbSection>
+              <BreadcrumbSwitcher label={currentView.label} aria-label={`Bookings view: ${currentView.label}`}>
+                <DropdownMenuRadioGroup
+                  value={view}
+                  onValueChange={(value) => {
+                    const next = views.find((each) => each.value === value)
+                    if (next) setView(next.value)
+                  }}
+                >
+                  {views.map((each) => (
+                    <DropdownMenuRadioItem key={each.value} value={each.value} closeOnClick>
+                      {each.label}
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </BreadcrumbSwitcher>
             </BreadcrumbList>
           </Breadcrumb>
           <SearchInput aria-label="Search bookings" placeholder="Search" />
@@ -168,16 +189,16 @@ function EmptyStatesBlock({
       )}
 
       {current === "first-run" && (
-        <Empty className="py-16">
-          <EmptyHeader>
-            <EmptyMedia>
-              <CalendarIcon />
-            </EmptyMedia>
+        <Empty look="box">
+          <EmptyMedia>
+            <CalendarIcon />
+          </EmptyMedia>
+          <EmptyBox>
             <EmptyTitle>No bookings yet</EmptyTitle>
             <EmptyDescription>
               Bookings show here once students book. Open a lesson slot at a school to take the first one.
             </EmptyDescription>
-          </EmptyHeader>
+          </EmptyBox>
           <EmptyContent>
             <Button>Open a lesson slot</Button>
           </EmptyContent>
@@ -185,14 +206,14 @@ function EmptyStatesBlock({
       )}
 
       {current === "no-results" && (
-        <Empty className="py-16">
-          <EmptyHeader>
-            <EmptyMedia>
-              <SearchIcon />
-            </EmptyMedia>
+        <Empty look="box">
+          <EmptyMedia>
+            <SearchIcon />
+          </EmptyMedia>
+          <EmptyBox>
             <EmptyTitle>No booking matches</EmptyTitle>
             <EmptyDescription>Nothing matches these filters this week.</EmptyDescription>
-          </EmptyHeader>
+          </EmptyBox>
           <EmptyContent>
             <Button variant="secondary" onClick={() => go("list")}>
               Clear filters
@@ -202,14 +223,14 @@ function EmptyStatesBlock({
       )}
 
       {current === "error" && (
-        <ErrorState className="py-16">
-          <ErrorStateHeader>
-            <ErrorStateMedia variant="plain">
-              <TriangleAlertIcon />
-            </ErrorStateMedia>
+        <ErrorState look="box">
+          <ErrorStateMedia variant="plain">
+            <TriangleAlertIcon />
+          </ErrorStateMedia>
+          <ErrorStateBox>
             <ErrorStateTitle>Bookings could not load</ErrorStateTitle>
             <ErrorStateDescription>The booking service did not answer. Nothing was lost.</ErrorStateDescription>
-          </ErrorStateHeader>
+          </ErrorStateBox>
           <ErrorStateContent>
             <Button variant="secondary" onClick={retry} disabled={retrying}>
               {retrying && <Spinner data-icon="inline-start" />}
