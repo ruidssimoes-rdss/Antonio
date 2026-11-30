@@ -82,7 +82,7 @@ function PhoneLab() {
                 <iframe
                   src={`/library/app-shell/phone?layout=${layout}&theme=${theme}`}
                   title={`${letter}, ${name}, ${theme === "light" ? "Day" : "Night"}`}
-                  className="h-[844px] w-[390px] max-w-full rounded-xl border border-border bg-background"
+                  className="h-211 w-97.5 max-w-full rounded-xl border border-border bg-background"
                 />
               </div>
             ))}

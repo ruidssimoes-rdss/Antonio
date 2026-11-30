@@ -74,7 +74,7 @@ function CarouselDemo() {
       <Row label="Vertical">
         <div className="max-w-full px-12 py-12">
           <Carousel orientation="vertical" className="w-xs max-w-full" opts={{ align: "start" }}>
-            <CarouselContent className="h-[216px]">
+            <CarouselContent className="h-54">
               {schools.map((school) => (
                 <CarouselItem key={school.name} className="basis-1/2">
                   <SchoolCard {...school} />

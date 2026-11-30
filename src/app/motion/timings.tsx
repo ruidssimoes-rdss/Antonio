@@ -31,7 +31,7 @@ function TimingTable() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-col">
         {timings.map(({ name, ms, label, use, href }) => (
-          <div key={name} className="grid grid-cols-[140px_160px_1fr] items-center gap-4 border-b border-border py-3 last:border-b-0">
+          <div key={name} className="grid grid-cols-[--spacing(35)_--spacing(40)_1fr] items-center gap-4 border-b border-border py-3 last:border-b-0">
             {href ? (
               <Link render={<NextLink href={href} />} className="w-fit text-sm font-medium">
                 {name}

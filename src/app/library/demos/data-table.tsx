@@ -163,8 +163,8 @@ function DataTableDemo() {
           getRowId={(booking) => booking.id}
           filterColumn="student"
           filterPlaceholder="Filter students"
-          className="w-[60rem] max-w-full"
-          bodyClassName="min-h-[247px]"
+          className="w-240 max-w-full"
+          bodyClassName="min-h-61.75"
           empty={noMatch}
         />
       </Row>
@@ -174,8 +174,8 @@ function DataTableDemo() {
           data={bookings}
           getRowId={(booking) => booking.id}
           headerIcons
-          className="w-[60rem] max-w-full"
-          bodyClassName="min-h-[247px]"
+          className="w-240 max-w-full"
+          bodyClassName="min-h-61.75"
           empty={noMatch}
         />
       </Row>
@@ -185,7 +185,7 @@ function DataTableDemo() {
           data={[]}
           filterColumn="student"
           filterPlaceholder="Filter students"
-          className="w-[60rem] max-w-full"
+          className="w-240 max-w-full"
           empty={
             <Empty className="py-8">
               <EmptyHeader>

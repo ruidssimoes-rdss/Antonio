@@ -761,7 +761,7 @@ function PageSlide() {
 
   return (
     <div className="flex w-full flex-col overflow-hidden rounded-xl border border-border">
-      <div className="h-[72px] overflow-hidden px-4 py-3">
+      <div className="h-18 overflow-hidden px-4 py-3">
         <div ref={page} className="flex flex-col gap-1">
           <h3 className="text-sm font-medium">{slides[shown].name}</h3>
           <p className="text-sm text-muted-foreground">{slides[shown].description}</p>

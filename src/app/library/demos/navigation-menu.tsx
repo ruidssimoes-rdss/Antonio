@@ -65,7 +65,7 @@ function NavigationMenuDemo() {
           <NavigationMenuItem>
             <NavigationMenuTrigger>Schools</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <ul className="grid w-96 gap-2 md:w-[500px] md:grid-cols-2">
+              <ul className="grid w-96 gap-2 md:w-125 md:grid-cols-2">
                 {pieces.map((piece) => (
                   <ListItem key={piece.title} title={piece.title}>
                     {piece.description}

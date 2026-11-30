@@ -163,7 +163,7 @@ function TypeSpecimen() {
   return (
     <div className="flex w-160 max-w-full flex-col">
       {rows.map(({ name, spec, className, use }) => (
-        <div key={name} className="grid grid-cols-[1fr_96px_200px] items-baseline gap-4 border-b border-border py-4 last:border-b-0">
+        <div key={name} className="grid grid-cols-[1fr_--spacing(24)_--spacing(50)] items-baseline gap-4 border-b border-border py-4 last:border-b-0">
           <span className={cn("truncate", className)}>{name === "Display" ? "Foundations" : `${name}: Ericeira, 08:30`}</span>
           <span className="text-sm text-muted-foreground tabular-nums">{spec}</span>
           <span className="text-sm text-muted-foreground">{use}</span>
@@ -260,7 +260,7 @@ function SpacingSpecimen() {
   return (
     <div className="flex w-80 max-w-full flex-col gap-2">
       {spaces.map(({ px: size, className }) => (
-        <div key={size} className="grid grid-cols-[40px_1fr] items-center gap-4">
+        <div key={size} className="grid grid-cols-[--spacing(10)_1fr] items-center gap-4">
           <span className="text-sm tabular-nums">{size}</span>
           <span className={cn("h-4 rounded-sm bg-primary", className)} />
         </div>
@@ -285,7 +285,7 @@ function StatesSpecimen() {
   const states = ["Rest", "Hover", "Pressed", "Focus", "Disabled"]
   return (
     <div className="flex w-160 max-w-full flex-col gap-10">
-      <div className="grid grid-cols-[96px_repeat(5,minmax(0,1fr))] items-center gap-3">
+      <div className="grid grid-cols-[--spacing(24)_repeat(5,minmax(0,1fr))] items-center gap-3">
         <span />
         {states.map((state) => (
           <Caption key={state}>{state}</Caption>
@@ -418,7 +418,7 @@ function IconsSpecimen() {
   return (
     <div className="flex w-160 max-w-full flex-col gap-8">
       {sizes.map(({ px: size, className }) => (
-        <div key={size} className="grid grid-cols-[40px_1fr] items-center gap-4">
+        <div key={size} className="grid grid-cols-[--spacing(10)_1fr] items-center gap-4">
           <Caption>{size}</Caption>
           <div className={cn("flex flex-wrap items-center gap-5", className)}>
             {icons.map((Icon, i) => (

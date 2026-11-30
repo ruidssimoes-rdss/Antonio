@@ -1113,7 +1113,7 @@ function DataTableMini() {
       data={bookingsB}
       getRowId={(booking) => booking.id}
       pageSize={3}
-      className="w-[420px]"
+      className="w-105"
     />
   )
 }
@@ -1951,7 +1951,7 @@ function NumberFieldMini({ awake }: MiniaturePropsC) {
 // folded to a More button and the primary one, as at narrow widths. Static.
 function PageHeaderMini() {
   return (
-    <div className="w-[360px]">
+    <div className="w-90">
       <PageHeader>
         <Breadcrumb>
           <BreadcrumbList>
@@ -2428,7 +2428,7 @@ function SkeletonMini() {
 function SplitViewMini({ awake }: MiniaturePropsD) {
   const ticket = awake ? ticketsD[1] : ticketsD[0]
   return (
-    <div className="flex h-44 w-[400px] rounded-xl border">
+    <div className="flex h-44 w-100 rounded-xl border">
       <ul aria-label="Tickets" className="flex w-44 shrink-0 flex-col gap-0.5 p-1.5">
         {ticketsD.map((t) => (
           <SplitViewItem key={t.id} selected={t.id === ticket.id}>
@@ -2999,7 +2999,7 @@ function PopupMini() {
   const row = "relative flex h-(--size-row) w-full items-center gap-2.5 rounded-md pr-8 pl-2 text-sm"
   const levels = ["Beginner", "Improver", "Intermediate", "Advanced"]
   return (
-    <div className="relative h-40 w-[352px]">
+    <div className="relative h-40 w-88">
       {/* The row ends 32 short, so the list has room past its end. */}
       <div className="absolute top-10 right-8 left-0 flex items-center gap-4 rounded-lg border px-3 py-2 text-sm">
         <span className="font-medium">Tomás Amaro</span>
@@ -3008,7 +3008,7 @@ function PopupMini() {
           <span className="underline decoration-control-edge decoration-dotted underline-offset-4">Improver</span>
           <ChevronsUpDownIcon className="size-3 text-muted-foreground" />
           {/* Improver's centre (1 + 6 + 30 + 15 down the list) on the trigger's. */}
-          <span className="absolute top-[-40px] left-1/2 w-36 -translate-x-1/2 rounded-xl border border-popover-border bg-popover p-1.5 text-popover-foreground shadow-paper">
+          <span className="absolute -top-10 left-1/2 w-36 -translate-x-1/2 rounded-xl border border-popover-border bg-popover p-1.5 text-popover-foreground shadow-paper">
             {levels.map((level) => (
               <span key={level} className={cn(row, level === "Improver" && "bg-popover-selected")}>
                 {level}

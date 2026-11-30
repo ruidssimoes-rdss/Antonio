@@ -81,7 +81,7 @@ function SidebarDemo() {
     <>
     <Row label="With header, menu and footer">
       {/* A set width, so the page keeps its size when the sidebar gives its space back. */}
-      <div className="relative h-[480px] w-160 max-w-full overflow-hidden rounded-lg border">
+      <div className="relative h-120 w-160 max-w-full overflow-hidden rounded-lg border">
         <SidebarProvider className="h-full min-h-full">
           <Sidebar className="absolute h-full">
             <SidebarHeader>
@@ -173,7 +173,7 @@ function SidebarDemo() {
       </div>
     </Row>
     <Row label="Folds to icons (Cmd B or the toggle)">
-      <div className="relative h-[480px] w-160 max-w-full overflow-hidden rounded-lg border">
+      <div className="relative h-120 w-160 max-w-full overflow-hidden rounded-lg border">
         <SidebarProvider className="h-full min-h-full">
           <Sidebar collapsible="icon" className="absolute h-full">
             <SidebarHeader>

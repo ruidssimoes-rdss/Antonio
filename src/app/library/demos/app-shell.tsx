@@ -95,7 +95,7 @@ function AppShellDemo() {
 
   return (
     <Row label="Sidebar, main with Page Header, right panel, takeover">
-      <div className="h-[560px] w-[56rem] max-w-full overflow-hidden rounded-lg border">
+      <div className="h-140 w-224 max-w-full overflow-hidden rounded-lg border">
         <AppShell
           id="mare-admin-demo"
           brand={{ name: "Maré", detail: "Admin", logo: <WavesIcon /> }}

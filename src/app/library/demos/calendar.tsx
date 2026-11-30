@@ -33,7 +33,7 @@ function CalendarDemo() {
   // null until a day is picked, so today is read in the browser only.
   const [lesson, setLesson] = useState<Date | undefined | null>(null)
 
-  if (!inBrowser) return <div className="h-[300px]" />
+  if (!inBrowser) return <div className="h-75" />
   const today = new Date()
 
   return (

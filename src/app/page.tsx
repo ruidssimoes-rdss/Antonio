@@ -35,7 +35,7 @@ export default function Home() {
         >
           António UI
         </h1>
-        <Card className="w-full md:w-80 lg:w-[340px]">
+        <Card className="w-full md:w-80 lg:w-85">
           <CardContent>
             <Text variant="strong" className="text-base">
               A calm UI kit for careful software.
