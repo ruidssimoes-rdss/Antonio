@@ -213,4 +213,4 @@ function markOf(page: string, now: number): Mark | undefined {
 }
 
 export { markOf }
-export type { Mark, MarkKind }
+export type { Mark }

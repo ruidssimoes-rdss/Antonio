@@ -53,11 +53,13 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// A Badge in the title row (a plan's Popular) keeps the row at the title's
+// 16 line: the 20 badge reaches 2 above and below it.
 function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
-      className={cn("col-start-1 row-start-1 truncate text-sm leading-4 font-medium", className)}
+      className={cn("col-start-1 row-start-1 truncate text-sm leading-4 font-medium *:data-[slot=badge]:-my-0.5", className)}
       {...props}
     />
   )

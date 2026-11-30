@@ -242,4 +242,4 @@ function getBlock(slug: string) {
 }
 
 export { blocks, blockGroups, getBlock }
-export type { Block, BlockGroup, BlockProps }
+export type { Block }

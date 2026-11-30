@@ -5,6 +5,7 @@ import { buildPrompt } from "@/app/library/prompt"
 import { PhoneLab } from "../phone-lab"
 import { PieceView } from "../piece-view"
 import { getPiece, pieces } from "../pieces"
+import { neighbours } from "@/lib/neighbours"
 
 export function generateStaticParams() {
   return pieces.map(({ slug }) => ({ slug }))
@@ -18,16 +19,11 @@ export async function generateMetadata({
 }
 
 // The piece before and after this one in the sidebar order, wrapping around.
-function neighbour(index: number) {
-  const { slug, name } = pieces[(index + pieces.length) % pieces.length]
-  return { href: `/library/${slug}`, name }
-}
-
 export default async function PiecePage({ params }: PageProps<"/library/[slug]">) {
   const piece = getPiece((await params).slug)
   if (!piece) notFound()
   const { slug, name, description, Demo, code, use } = piece
-  const index = pieces.indexOf(piece)
+  const { prev, next } = neighbours(pieces, piece, "/library")
 
   return (
     <PieceView
@@ -36,8 +32,8 @@ export default async function PiecePage({ params }: PageProps<"/library/[slug]">
       description={description}
       code={code}
       prompt={buildPrompt({ name, use, code })}
-      prev={neighbour(index - 1)}
-      next={neighbour(index + 1)}
+      prev={prev}
+      next={next}
       foot={slug === "app-shell" ? <PhoneLab /> : undefined}
     >
       <Demo />
