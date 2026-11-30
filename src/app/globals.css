@@ -84,6 +84,7 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-sheet: var(--sheet);
   --color-selected: var(--selected);
   --color-tooltip: var(--tooltip);
   --color-tooltip-foreground: var(--tooltip-foreground);
@@ -230,6 +231,9 @@
    --sidebar is the page background, as on the site: a sidebar is set apart
    by its border only. --sidebar-hover is the hover inside sidebars, the
    section sidebars' step.
+   --sheet is the app panel in App Shell's Strip look, the one surface
+   inside the app: Day the card surface; Night antonio 950, one step above
+   the Night page, so the panel lifts off the sidebar's page colour.
    --bubble-tint and --bubble-tint-hover are the Primary-tinted bubble.
    Cobalt: Rui's blue, oklch(0.56 0.219 263) in Day (#2867f2; a step darker than his #3373FF since Batch 11, to read at 4.5:1), an accent for "look here, nothing
    is wrong" (today in calendars, the New and Updated tags). Night keeps
@@ -323,6 +327,7 @@
   --foreground: #353535;
   --card: #fcfcfb;
   --card-foreground: #353535;
+  --sheet: var(--card);
   --popover: #fcfcfb;
   --popover-foreground: #353535;
   --primary: #353535;
@@ -382,6 +387,7 @@
   --foreground: #e2e2e1;
   --card: #1f1f1e;
   --card-foreground: #e2e2e1;
+  --sheet: var(--antonio-950);
   --popover: #2b2b2b;
   --popover-foreground: #e2e2e1;
   --primary: #e2e2e1;

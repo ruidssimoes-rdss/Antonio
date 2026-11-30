@@ -22,3 +22,4 @@
   2. No one-off styling inside blocks: if a block needs something new, it becomes a piece change.
   3. Piece APIs stay stable: add props, never rename or remove one (a removal needs Rui's word).
   4. Every block has a quick visual check, so a piece change that shifts a block shows up at once.
+- Inside the app panel there are no stacked surfaces: sections sit on thin rules, tables keep their frame, a selected metric tile is a state, not a card.
