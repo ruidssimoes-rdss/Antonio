@@ -3219,17 +3219,23 @@ import { Spinner } from "@/components/ui/spinner"
   <StepperItem status="upcoming" title="Publish" description="To web and iOS" />
 </Stepper>
 
+<Stepper aria-label="Import steps">
+  <StepperItem status="done" title="Upload" />
+  <StepperItem status="error" title="Check prices" />
+  <StepperItem status="upcoming" title="Map schools" />
+</Stepper>
+
 <Stepper orientation="vertical" aria-label="Setup steps">
   <StepperItem status="error" title="Connect payouts" description="The bank did not answer." />
 </Stepper>
 
 // Plain, for how something works: no status; across from 672px, down below
-<Stepper look="plain" orientation="responsive" aria-label="How booking works">
+<Stepper look="plain" orientation="responsive" aria-label="A day on the coast">
   <StepperItem title="Pick a beach" description="Seven schools, Ericeira to Sagres." />
-  <StepperItem title="Meet on the sand" description="Fifteen minutes early." />
+  <StepperItem title="Catch a wave" description="Surf lessons for beginners and pros alike." />
 </Stepper>`,
     use: [
-      "A flow of three to six steps, like a setup or an import, so people see how far they are.",
+      "A flow of three to six steps, like a setup or an import, so people see how far they are: a done step fills its square, the current one is tinted, an upcoming one only outlined, and the line runs dark as far as the flow got.",
       "Horizontal over a form, vertical beside it or for longer step names.",
       "For one question at a time, use Questionnaire.",
       "Look plain explains rather than tracks: every step the same mark, a ruler tick as the Slider draws its steps, with the number before the title; no status. Orientation responsive answers the Stepper's own width.",
