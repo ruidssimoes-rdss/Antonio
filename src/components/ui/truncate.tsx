@@ -92,7 +92,7 @@ function TruncateLine({
             data-slot="truncate-line"
             tabIndex={cut ? 0 : undefined}
             className={cn(
-              "block min-w-0 truncate rounded-sm text-sm outline-none focus-visible:outline-[1.5px] focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid",
+              "block min-w-0 truncate rounded-sm text-sm outline-none focus-visible:outline-(length:--size-focus) focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid",
               className
             )}
             {...props}

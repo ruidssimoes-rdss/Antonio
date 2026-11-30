@@ -190,7 +190,7 @@ function TreeRow({ node, level, position, size }: { node: TreeNode; level: numbe
         if (event.target === event.currentTarget) tree.setFocused(node.id)
       }}
       onKeyDown={(event) => tree.onKey(event, node)}
-      className="outline-none [&:focus-visible>[data-slot=tree-view-row]]:outline-[1.5px] [&:focus-visible>[data-slot=tree-view-row]]:outline-offset-1 [&:focus-visible>[data-slot=tree-view-row]]:outline-ring [&:focus-visible>[data-slot=tree-view-row]]:outline-solid"
+      className="outline-none [&:focus-visible>[data-slot=tree-view-row]]:outline-(length:--size-focus) [&:focus-visible>[data-slot=tree-view-row]]:outline-offset-1 [&:focus-visible>[data-slot=tree-view-row]]:outline-ring [&:focus-visible>[data-slot=tree-view-row]]:outline-solid"
     >
       <div
         data-slot="tree-view-row"
