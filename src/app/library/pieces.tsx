@@ -484,6 +484,7 @@ import { PageHeader, PageHeaderContent, PageHeaderRow, PageHeaderTitle } from "@
 </div>`,
     use: [
       "Strip is the default: the sidebar sits on the page colour with no border, the panel on --sheet is the only surface. Inside it no surfaces stack: sections sit on thin rules, tables keep their frame.",
+      "Strip pins the header (Page Header's top row) to the panel's top; the content scrolls under it and sits centred under it while it is shorter.",
       "Strip on a phone: the panel runs edge to edge and a menu button opens the same rows in a Sheet.",
       "Once per app, around every signed in page. The brand's name and logo are props; their colour comes from the brand layer.",
       "Rail: Cmd B folds the sidebar to its icons. The brand, the nav and the account are the Sidebar's own rows, so their icons stay on one line as it folds and their names show in tooltips.",
@@ -721,11 +722,30 @@ import { BrandMark } from "@/components/ui/brand-mark"
       <BreadcrumbPage>Ericeira</BreadcrumbPage>
     </BreadcrumbItem>
   </BreadcrumbList>
-</Breadcrumb>`,
+</Breadcrumb>
+
+// An app page's top row: the section, then its views in a switcher.
+import { BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
+import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
+
+<PageHeader look="toprow">
+  <Breadcrumb>
+    <BreadcrumbList>
+      <BreadcrumbSection>Bookings</BreadcrumbSection>
+      <BreadcrumbSwitcher label="Overview">
+        <DropdownMenuRadioGroup value={view} onValueChange={setView}>
+          <DropdownMenuRadioItem value="overview" closeOnClick>Overview</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="upcoming" closeOnClick>Upcoming</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+      </BreadcrumbSwitcher>
+    </BreadcrumbList>
+  </Breadcrumb>
+</PageHeader>`,
     use: [
       "Pages three or more levels deep, at the top of the content.",
       "The last item is the current page and is not a link.",
       "Collapse the middle with an ellipsis when the trail is long. Use Tabs for moving between siblings.",
+      "On an app page's top row: Breadcrumb Section for the section, then Breadcrumb Switcher listing its views, the current one checked. The section part has one width on every page, so the switcher never moves.",
     ],
   },
   {
@@ -1478,9 +1498,22 @@ import {
   <EmptyContent>
     <Button>Add lesson</Button>
   </EmptyContent>
+</Empty>
+
+// look="box": the icon, the title and line in a box, the action at its width.
+<Empty look="box">
+  <EmptyMedia><SearchIcon /></EmptyMedia>
+  <EmptyBox>
+    <EmptyTitle>No booking matches</EmptyTitle>
+    <EmptyDescription>Nothing matches these filters this week.</EmptyDescription>
+  </EmptyBox>
+  <EmptyContent>
+    <Button variant="secondary">Clear filters</Button>
+  </EmptyContent>
 </Empty>`,
     use: [
-      "In an app panel: no box, the 20 icon in quiet grey, the title, one line at most 360 wide, then one action.",
+      "In an app panel, look box: the 20 icon in quiet grey, 20 above a 400 box with the title and line, the action 16 under it at the box's width.",
+      "The default look has no box: the 20 icon, the title, one line at most 360 wide, then one action.",
       "An empty list, a first run or a search with no results. Say what happened and give the next step.",
       "Use Skeleton while content is still loading.",
       "Use Alert for an error that blocks the work.",
@@ -1515,8 +1548,21 @@ import {
   </ErrorStateContent>
 </ErrorState>
 
-<ErrorState size="page">{/* ErrorStateCode, title, description, actions */}</ErrorState>`,
+<ErrorState size="page">{/* ErrorStateCode, title, description, actions */}</ErrorState>
+
+// look="box", in an app panel: the red icon, the message in a box, Try again at its width.
+<ErrorState look="box">
+  <ErrorStateMedia variant="plain"><TriangleAlertIcon /></ErrorStateMedia>
+  <ErrorStateBox>
+    <ErrorStateTitle>Bookings could not load</ErrorStateTitle>
+    <ErrorStateDescription>The booking service did not answer. Nothing was lost.</ErrorStateDescription>
+  </ErrorStateBox>
+  <ErrorStateContent>
+    <Button variant="secondary">Try again</Button>
+  </ErrorStateContent>
+</ErrorState>`,
     use: [
+      "In an app panel, look box with the plain icon: as Empty's box, the icon in red.",
       "A part of the page or a whole page that could not load, or a link to something that is gone.",
       "Say what happened, whether anything was lost, and give a way on: Try again or a way back.",
       "Not found keeps the icon neutral. Use Empty when the content is fine but there is none.",
@@ -2393,7 +2439,7 @@ import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components
   </PageHeaderRow>
 </PageHeader>`,
     use: [
-      "look=\"toprow\" is an app panel's first row, 28 tall: a Breadcrumb at the start, a 236 Search Input truly centred, the actions at the end.",
+      "look=\"toprow\" is an app panel's first row, 28 tall: a Breadcrumb at the start (Section, then the view switcher), a 236 Search Input truly centred, the actions at the end.",
       "Once at the top of each page, with the one main action on the end.",
       "On a site, align center heads a section where what follows is centred too; level sets the heading tag (one h1 a page, h2 for each section).",
       "It answers its own width: under 448px the secondary actions fold into a More menu.",

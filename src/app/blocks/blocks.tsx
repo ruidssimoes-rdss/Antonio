@@ -76,7 +76,7 @@ const blocks: Block[] = [
     group: "App",
     name: "Settings",
     icon: SettingsIcon,
-    description: "Settings in the App Shell (Strip): a section list beside a 400 wide form centred on the panel, Save at its foot, Delete behind an Alert Dialog.",
+    description: "Settings in the App Shell (Strip): the sections in the top row's switcher, a 400 wide form centred under it, Save at its foot, Delete behind an Alert Dialog.",
     file: "src/components/blocks/settings.tsx",
     Block: SettingsBlock as ComponentType<BlockProps>,
     use: [
@@ -95,6 +95,7 @@ const blocks: Block[] = [
     use: [
       "Any long list people search and narrow: bookings, students, payouts.",
       "A row opens its details in the right panel, so the list stays in place behind it.",
+      "The top row's switcher picks the view: Overview, Upcoming, Past or Cancelled.",
     ],
   },
   {
@@ -115,7 +116,7 @@ const blocks: Block[] = [
     group: "App",
     name: "Empty states",
     icon: ErrorStateIcon,
-    description: "A list page in the App Shell (Strip) with nothing to show: first run, no results after a filter, and an error, each in the middle of the panel.",
+    description: "A list page in the App Shell (Strip) with nothing to show: first run, no results after a filter, and an error, each message in a box in the middle of the panel.",
     file: "src/components/blocks/empty-states.tsx",
     Block: EmptyStatesBlock as ComponentType<BlockProps>,
     states: [
