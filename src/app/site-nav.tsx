@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation"
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactElement, type RefObject } from "react"
 import { cn } from "cn"
 
+import { AntonioMark } from "@/components/antonio-mark"
 import { ChangeTag } from "@/components/change-tag"
 import {
-  AsteriskIcon,
   AwardIcon,
   LayersIcon,
   LayoutBentoIcon,
@@ -18,7 +18,6 @@ import {
   type IconComponent,
 } from "@/components/icons"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { BrandMark } from "@/components/ui/brand-mark"
 import { Button } from "@/components/ui/button"
 import { NavItem, NavItemTrailing, NavList } from "@/components/ui/nav-item"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
@@ -149,10 +148,8 @@ function Tip({
 
 function Mark() {
   return (
-    <Link href="/" aria-label="António, home" className="flex size-7 shrink-0 items-center justify-center rounded-md">
-      <BrandMark size="sm" look="plain" aria-hidden="true">
-        <AsteriskIcon />
-      </BrandMark>
+    <Link href="/" aria-label="António" className="flex size-7 shrink-0 items-center justify-center rounded-md text-foreground">
+      <AntonioMark className="size-6" />
     </Link>
   )
 }
