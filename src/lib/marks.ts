@@ -60,6 +60,10 @@ const batch27 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch29 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
 
+// Batch 30, 1 Dec 2026.
+const batch30 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-01", release: "0.1.0" }))
+
 // Batch 26, 30 Nov 2026.
 const batch26 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
@@ -153,7 +157,6 @@ const marks: Mark[] = [
   // replace earlier Updated entries for the same pages.
   ...batch25("updated", [
     "library/popup",
-    "library/text",
     "library/tooltip",
     "library/combobox",
     "library/message-scroller",
@@ -211,7 +214,6 @@ const marks: Mark[] = [
   // the breadcrumb), the box look of Empty and Error State, the wide stage.
   // These replace the Batch 27 entries for the same pages.
   ...batch29("updated", [
-    "library/app-shell",
     "library/breadcrumb",
     "library/empty",
     "library/error-state",
@@ -219,6 +221,13 @@ const marks: Mark[] = [
     "blocks/table-with-filters",
     "blocks/dashboard-header",
     "blocks/empty-states",
+  ]),
+  // Batch 30, for Elísio: Text's eyebrow; App Shell's full mark, docked
+  // panel, two row foot and contentAlign. These replace the Batch 25 entry
+  // for Text and the Batch 29 entry for App Shell.
+  ...batch30("updated", [
+    "library/text",
+    "library/app-shell",
   ]),
 ]
 

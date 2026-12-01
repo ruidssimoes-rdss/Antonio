@@ -1,4 +1,5 @@
 import { Link } from "@/components/ui/link"
+import { PageHeaderTitle } from "@/components/ui/page-header"
 import { Text } from "@/components/ui/text"
 
 import { Row } from "./row"
@@ -20,6 +21,12 @@ function TextDemo() {
           <Text variant="strong">Maré</Text>
           <Text variant="figure">€180</Text>
           <Text variant="small">© 2026 Maré, Lisbon</Text>
+        </div>
+      </Row>
+      <Row label="Eyebrow, above a title" id="eyebrow">
+        <div className="flex flex-col gap-1">
+          <Text variant="eyebrow">Lesson 3 of 8</Text>
+          <PageHeaderTitle level={2}>Reading the waves</PageHeaderTitle>
         </div>
       </Row>
     </>
