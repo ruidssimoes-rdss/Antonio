@@ -349,7 +349,7 @@ function StatesSpecimen() {
 function FocusSpecimen() {
   return (
     <div className="flex flex-col">
-      <Row label="A field while typing: the edge darkens, a soft halo outside">
+      <Row label="Typing in a field">
         <InputGroup className="w-72 border-ring ring-3">
           <InputGroupAddon align="block-start">
             <Label htmlFor="focus-name">Name</Label>
@@ -357,7 +357,7 @@ function FocusSpecimen() {
           <InputGroupInput id="focus-name" tabIndex={-1} readOnly defaultValue="Tomás Amaro" />
         </InputGroup>
       </Row>
-      <Row label="Reached with the keyboard">
+      <Row label="Reached by keyboard">
         <Button variant="secondary" tabIndex={-1} className={keyboardRing}>
           Save
         </Button>
