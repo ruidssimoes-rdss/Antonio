@@ -4,8 +4,11 @@ import { RowAnchor } from "./row-anchor"
 
 // A demo row. On a page's stage (inside data-demo-stage), three columns:
 // the demo's name at the left, right aligned against the demo in the small
-// quiet text; the demo in the middle; an empty column as wide as the name's,
-// so the demo sits on the page's centre line. Below 768 the name goes above
+// quiet text, its first line level with the demo's top (6 down, so it shares
+// a line with a 28 control's label); the demo in the middle, at the column's
+// start, so every demo on the page shares one left edge; an empty column as
+// wide as the name's, so the demos column (as wide as the widest demo) sits
+// on the page's centre line. Below 768 the name goes above
 // its demo, start aligned, and the empty column goes. Anywhere else (the bare
 // previews, which the blocks check shoots) the row is as before: the title
 // one step above the body text in the text colour, the demo 12 under it.
@@ -38,7 +41,7 @@ function Row({
     >
       {id && <RowAnchor id={id} at={anchorAt} />}
       {id && alsoAt.map((hash) => <RowAnchor key={hash} id={id} at={anchorAt} hash={hash} />)}
-      <p className="text-base font-medium text-foreground in-data-[demo-stage]:text-xs in-data-[demo-stage]:font-normal in-data-[demo-stage]:text-muted-foreground md:in-data-[demo-stage]:flex md:in-data-[demo-stage]:min-h-7 md:in-data-[demo-stage]:items-center md:in-data-[demo-stage]:justify-end md:in-data-[demo-stage]:text-right">
+      <p className="text-base font-medium text-foreground in-data-[demo-stage]:text-xs in-data-[demo-stage]:font-normal in-data-[demo-stage]:text-muted-foreground md:in-data-[demo-stage]:pt-1.5 md:in-data-[demo-stage]:text-right">
         {plain === label ? (
           label
         ) : (
@@ -48,7 +51,7 @@ function Row({
           </>
         )}
       </p>
-      <div className="flex flex-wrap items-start gap-3 in-data-[demo-stage]:min-w-0 md:in-data-[demo-stage]:justify-center">{children}</div>
+      <div className="flex flex-wrap items-start gap-3 in-data-[demo-stage]:min-w-0">{children}</div>
       <span aria-hidden="true" className="hidden md:in-data-[demo-stage]:block" />
     </div>
   )
