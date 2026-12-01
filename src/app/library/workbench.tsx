@@ -115,19 +115,22 @@ function CodePopover({ file, code, previewHref }: { file: string; code: string; 
   )
 }
 
-// The stage toolbar: one centred cluster. The preview's theme, the four
-// widths, the code.
+// The stage toolbar: one centred cluster. The preview's theme, the widths,
+// the code. Wide desktop shows only on pages that open at wide (App Shell),
+// where it helps.
 function Toolbar({
   dark,
   onDark,
   width,
   onWidth,
+  wide,
   code,
 }: {
   dark: boolean
   onDark: (dark: boolean) => void
   width: Width
   onWidth: (width: Width) => void
+  wide: boolean
   code: ReactNode
 }) {
   const themeLabel = dark ? "Preview in Day" : "Preview in Night"
@@ -164,11 +167,13 @@ function Toolbar({
             <MonitorIcon {...icon} />
           </ToggleGroupItem>
         </Tip>
-        <Tip label="Wide desktop, 1440">
-          <ToggleGroupItem value="wide" aria-label="Wide desktop, 1440">
-            <MonitorWideIcon {...icon} />
-          </ToggleGroupItem>
-        </Tip>
+        {wide && (
+          <Tip label="Wide desktop, 1440">
+            <ToggleGroupItem value="wide" aria-label="Wide desktop, 1440">
+              <MonitorWideIcon {...icon} />
+            </ToggleGroupItem>
+          </Tip>
+        )}
       </ToggleGroup>
       <Separator orientation="vertical" className="my-auto h-4" />
       {code}
@@ -276,6 +281,7 @@ function Workbench({
         dark={dark}
         onDark={setPreviewDark}
         width={width}
+        wide={defaultWidth === "wide"}
         onWidth={(next) => {
           measure()
           setWidth(next)
