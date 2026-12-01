@@ -24,6 +24,8 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Switch } from "@/components/ui/switch"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
+import { Row, rowColumns } from "@/app/library/demos/row"
+
 import { stepOf, theme } from "./theme"
 
 // One foundation page's stage content each, drawn from the theme.
@@ -193,8 +195,8 @@ function SizeSpecimen() {
   ] as const
 
   return (
-    <div className="flex w-160 max-w-full flex-col gap-10">
-      <Block title="Buttons">
+    <div className="flex flex-col">
+      <Row label="Buttons">
         <div className="flex flex-wrap items-end gap-6">
           {sizes.map(({ size, name }) => (
             <div key={size} className="flex flex-col items-start gap-2.5">
@@ -205,15 +207,15 @@ function SizeSpecimen() {
             </div>
           ))}
         </div>
-      </Block>
-      <Block title="Field with its label inside">
+      </Row>
+      <Row label="Field with its label inside">
         <InputGroup className="w-72">
           <InputGroupAddon align="block-start">
             <Label htmlFor="size-name">Name</Label>
           </InputGroupAddon>
           <InputGroupInput id="size-name" placeholder="Tomás Amaro" />
         </InputGroup>
-      </Block>
+      </Row>
     </div>
   )
 }
@@ -229,8 +231,8 @@ function CornersSpecimen() {
   ]
 
   return (
-    <div className="flex w-160 max-w-full flex-col gap-10">
-      <div className="grid grid-cols-3 gap-5">
+    <div className={cn("flex flex-col gap-10", rowColumns)}>
+      <div className="grid w-160 max-w-full grid-cols-3 gap-5">
         {corners.map(({ key, className, use }) => (
           <div key={key} className="flex flex-col gap-2.5">
             <div className={cn("h-20 bg-accent ring-1 ring-foreground/10 ring-inset", className)} />
@@ -239,11 +241,11 @@ function CornersSpecimen() {
           </div>
         ))}
       </div>
-      <Block title="Outer corner equals inner corner plus padding: 12 = 6 + 6">
+      <Row label="Outer corner equals inner corner plus padding: 12 = 6 + 6">
         <div className="w-72 rounded-xl bg-accent p-1.5">
           <div className="flex h-(--size-row) items-center rounded-md bg-background px-2 text-sm">Beginner lesson, Ericeira</div>
         </div>
-      </Block>
+      </Row>
     </div>
   )
 }
@@ -294,8 +296,8 @@ const keyboardRing = "outline-(length:--size-focus) outline-offset-1 outline-rin
 function StatesSpecimen() {
   const states = ["Rest", "Hover", "Pressed", "Focus", "Disabled"]
   return (
-    <div className="flex w-160 max-w-full flex-col gap-10">
-      <div className="grid grid-cols-[--spacing(24)_repeat(5,minmax(0,1fr))] items-center gap-3">
+    <div className={cn("flex flex-col gap-10", rowColumns)}>
+      <div className="grid w-160 max-w-full grid-cols-[--spacing(24)_repeat(5,minmax(0,1fr))] items-center gap-3">
         <span />
         {states.map((state) => (
           <Caption key={state}>{state}</Caption>
@@ -331,13 +333,13 @@ function StatesSpecimen() {
           </div>
         ))}
       </div>
-      <Block title="Rows: rest, hover, selected">
+      <Row label="Rows: rest, hover, selected">
         <div className="flex w-60 flex-col gap-0.5">
           <span className="flex h-(--size-row) items-center rounded-md px-2.5 text-sm">Bookings</span>
           <span className="flex h-(--size-row) items-center rounded-md bg-muted px-2.5 text-sm">Schools</span>
           <span className="flex h-(--size-row) items-center rounded-md bg-selected px-2.5 text-sm font-medium">Instructors</span>
         </div>
-      </Block>
+      </Row>
     </div>
   )
 }
@@ -346,31 +348,25 @@ function StatesSpecimen() {
 
 function FocusSpecimen() {
   return (
-    <div className="flex w-160 max-w-full flex-col gap-10">
-      <Block title="A field while typing: the edge darkens, a soft halo outside">
+    <div className="flex flex-col">
+      <Row label="A field while typing: the edge darkens, a soft halo outside">
         <InputGroup className="w-72 border-ring ring-3">
           <InputGroupAddon align="block-start">
             <Label htmlFor="focus-name">Name</Label>
           </InputGroupAddon>
           <InputGroupInput id="focus-name" tabIndex={-1} readOnly defaultValue="Tomás Amaro" />
         </InputGroup>
-      </Block>
-      <div className="flex gap-10">
-        <Block title="Reached with the keyboard">
-          <div>
-            <Button variant="secondary" tabIndex={-1} className={keyboardRing}>
-              Save
-            </Button>
-          </div>
-        </Block>
-        <Block title="After a click">
-          <div>
-            <Button variant="secondary" tabIndex={-1}>
-              Save
-            </Button>
-          </div>
-        </Block>
-      </div>
+      </Row>
+      <Row label="Reached with the keyboard">
+        <Button variant="secondary" tabIndex={-1} className={keyboardRing}>
+          Save
+        </Button>
+      </Row>
+      <Row label="After a click">
+        <Button variant="secondary" tabIndex={-1}>
+          Save
+        </Button>
+      </Row>
     </div>
   )
 }
@@ -379,25 +375,25 @@ function FocusSpecimen() {
 
 function MarksSpecimen() {
   return (
-    <div className="grid w-160 max-w-full grid-cols-3 gap-8">
-      <Block title="Checkbox">
-        <div className="flex items-center gap-4">
+    <div className="flex flex-col">
+      <Row label="Checkbox">
+        <div className="flex min-h-7 items-center gap-4">
           <Checkbox aria-label="Off" />
           <Checkbox aria-label="On" defaultChecked />
         </div>
-      </Block>
-      <Block title="Radio">
-        <RadioGroup defaultValue="on" aria-label="Radio" className="flex w-auto items-center gap-4">
+      </Row>
+      <Row label="Radio">
+        <RadioGroup defaultValue="on" aria-label="Radio" className="flex min-h-7 w-auto items-center gap-4">
           <RadioGroupItem value="off" aria-label="Off" />
           <RadioGroupItem value="on" aria-label="On" />
         </RadioGroup>
-      </Block>
-      <Block title="Switch">
-        <div className="flex items-center gap-4">
+      </Row>
+      <Row label="Switch">
+        <div className="flex min-h-7 items-center gap-4">
           <Switch aria-label="Off" />
           <Switch aria-label="On" defaultChecked />
         </div>
-      </Block>
+      </Row>
     </div>
   )
 }
@@ -426,16 +422,15 @@ function IconsSpecimen() {
     { px: 24, className: "[&_svg]:size-6" },
   ]
   return (
-    <div className="flex w-160 max-w-full flex-col gap-8">
+    <div className="flex flex-col">
       {sizes.map(({ px: size, className }) => (
-        <div key={size} className="grid grid-cols-[--spacing(10)_1fr] items-center gap-4">
-          <Caption>{size}</Caption>
-          <div className={cn("flex flex-wrap items-center gap-5", className)}>
+        <Row key={size} label={String(size)}>
+          <div className={cn("flex min-h-7 flex-wrap items-center gap-5", className)}>
             {icons.map((Icon, i) => (
               <Icon key={i} />
             ))}
           </div>
-        </div>
+        </Row>
       ))}
     </div>
   )

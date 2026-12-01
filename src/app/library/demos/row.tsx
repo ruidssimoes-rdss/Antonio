@@ -66,4 +66,11 @@ const rowStack = "has-[>[data-slot=demo-row]]:gap-y-8 [&_:has(>[data-slot=demo-r
 // so a width (Phone, Tablet, Wide) is the demo's own.
 const labelRoom = 184
 
-export { Row, rowStack, labelRoom }
+// A stage that mixes named demos with ones that have no name (a table, a
+// set of tiles that carry their own words): from 768 the demo rows' three
+// columns, a demo row across all three, anything else in the demos column,
+// so every demo keeps the one left edge.
+const rowColumns =
+  "md:grid md:grid-cols-[--spacing(40)_minmax(0,1fr)_--spacing(40)] md:gap-x-6 md:*:[grid-column:2] md:*:data-[slot=demo-row]:[grid-column:1/-1]"
+
+export { Row, rowStack, rowColumns, labelRoom }
