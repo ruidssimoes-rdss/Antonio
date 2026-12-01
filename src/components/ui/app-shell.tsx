@@ -7,6 +7,7 @@ import {
   ChevronLeftIcon,
   ChevronsUpDownIcon,
   MenuIcon,
+  SideSheetIcon,
   XIcon,
   type IconComponent,
 } from "@/components/icons"
@@ -83,12 +84,33 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // fill the screen with a Back control, the bars keep clear of the safe
 // areas, and every control in the shell's own bars and sheets is at least
 // 44 square.
+// Since Batch 30: brand.mark, a full mark (an app's own wordmark or lockup)
+// drawn as given in the brand's slot, no square: its own width up to the
+// slot's, 28 tall at most; the name is read to screen readers, not drawn.
+// Folded or on a phone the logo shows if given, else the mark clipped to a
+// 28 square from its start. In Strip: contentAlign "top" starts a table or
+// a list right under the top row at every height (the gap the scrolling
+// case uses); "center", the default, keeps forms and messages centred. An
+// aside, a panel docked beside the content inside the Strip panel behind
+// one full height thin rule (--size-aside, 360): a head on the top row's
+// line (its title, one control), a body that scrolls on its own, a foot
+// pinned at the bottom. Below 1024 it opens as a Sheet from the end, from
+// an icon button in the top row. foot, a list of rows at the sidebar's foot
+// (a theme switch, then the account), 4 apart, each a nav row; a row with a
+// menu opens it above. On a phone each shows its icon only.
 // Keyboard: a skip link to the main panel comes first; Cmd+B (Ctrl+B) folds
 // the sidebar; Esc closes the takeover, else the right panel, and focus goes
 // back to what opened it. The shell fills its parent: give it a height (the
 // window's, h-svh, in an app).
 
-type AppShellBrand = { name: string; logo: React.ReactNode; detail?: string }
+type AppShellBrand = {
+  name: string
+  // An icon, drawn on a Brand Mark.
+  logo?: React.ReactNode
+  // A full mark, drawn as given in place of the logo and the name.
+  mark?: React.ReactNode
+  detail?: string
+}
 
 type AppShellNavItem = {
   label: string
@@ -101,6 +123,19 @@ type AppShellNavItem = {
   // A group title: items with the same group sit under it, in the sidebar
   // and in the phone's switcher, in the order they come.
   group?: string
+}
+
+// A row at Strip's sidebar foot: a nav row, or with menu a row opening it above.
+type AppShellFootRow = AppShellNavItem & { menu?: React.ReactNode }
+
+// Strip's docked panel beside the content.
+type AppShellAside = {
+  title: string
+  // One control at the end of the head (a Segmented Control, a menu's trigger).
+  control?: React.ReactNode
+  // Pinned at the bottom (a message field and its send button).
+  foot?: React.ReactNode
+  children: React.ReactNode
 }
 
 type AppShellAccount = { name: string; detail?: string; initials: string; menu: React.ReactNode }
@@ -146,9 +181,36 @@ function readPanelWidth(id: string) {
   }
 }
 
+// A full mark (brand.mark): drawn as given, its own width up to the slot's
+// and 28 tall at most. Compact (folded, a phone) it is clipped to a 28
+// square from its start. The name is its label; it is not drawn twice.
+function AppShellFullMark({ brand, compact }: { brand: AppShellBrand; compact?: boolean }) {
+  return (
+    <span
+      role="img"
+      aria-label={brand.name}
+      data-slot="app-shell-mark"
+      className={cn(
+        "flex h-7 shrink-0 items-center overflow-hidden [&>img]:h-full [&>img]:w-auto [&>svg]:h-full [&>svg]:w-auto",
+        compact ? "w-7 [&>*]:max-w-none" : "max-w-full min-w-0 [&>*]:max-h-full [&>*]:max-w-full"
+      )}
+    >
+      {brand.mark}
+    </span>
+  )
+}
+
 // The brand row: the Sidebar's large button, not a control: the logo on a
 // Brand Mark in the icon column, then the name where the nav labels start.
-function AppShellBrandRow({ brand }: { brand: AppShellBrand }) {
+function AppShellBrandRow({ brand, phone }: { brand: AppShellBrand; phone?: boolean }) {
+  const { state, isMobile } = useSidebar()
+  const compact = phone || (state === "collapsed" && !isMobile)
+  if (brand.mark && (!compact || !brand.logo))
+    return (
+      <SidebarMenuButton size="lg" render={<div />}>
+        <AppShellFullMark brand={brand} compact={compact} />
+      </SidebarMenuButton>
+    )
   return (
     <SidebarMenuButton size="lg" render={<div />}>
       <BrandMark>{brand.logo}</BrandMark>
@@ -431,6 +493,52 @@ function StripNavRow({ item, onPicked }: { item: AppShellNavItem; onPicked?: () 
   )
 }
 
+// Strip: a row at the sidebar's foot, a nav row's height and hover. With a
+// menu it opens the menu above. Compact (a phone) it shows its icon only.
+function StripFootRow({ row, compact, onPicked }: { row: AppShellFootRow; compact?: boolean; onPicked?: () => void }) {
+  const { label, icon: Icon, count, menu } = row
+  const iconOnly = compact && Icon
+  const inner = (
+    <>
+      {iconOnly ? <Icon /> : <span className="truncate">{label}</span>}
+      {count && !iconOnly && <NavItemTrailing>{count}</NavItemTrailing>}
+    </>
+  )
+  if (!menu) {
+    if (!iconOnly) return <StripNavRow item={row} onPicked={onPicked} />
+    return (
+      <NavItem
+        look="plain"
+        href={row.href ?? "#"}
+        active={row.active}
+        aria-label={label}
+        className="[&_svg]:size-4"
+        onClick={(event) => {
+          if (row.onSelect) {
+            event.preventDefault()
+            row.onSelect()
+          }
+          onPicked?.()
+        }}
+      >
+        {inner}
+      </NavItem>
+    )
+  }
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={<NavItem look="plain" render={<button type="button" />} aria-label={iconOnly ? label : undefined} className="[&_svg]:size-4" />}
+      >
+        {inner}
+      </DropdownMenuTrigger>
+      <DropdownMenuContent side="top" align="start" className="w-56">
+        {menu}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
 // Strip's sidebar: the mark and Search on top, the nav, Settings at the
 // foot. The top and foot groups share the height left over, so the nav
 // sits in the middle.
@@ -439,6 +547,8 @@ function StripSidebar({
   nav,
   navLabel,
   settings,
+  foot,
+  compact,
   onSearch,
   onPicked,
 }: {
@@ -446,6 +556,8 @@ function StripSidebar({
   nav: AppShellNavItem[]
   navLabel: string
   settings?: AppShellNavItem
+  foot?: AppShellFootRow[]
+  compact?: boolean
   onSearch: () => void
   onPicked?: () => void
 }) {
@@ -453,9 +565,13 @@ function StripSidebar({
     <div data-slot="app-shell-strip-sidebar" className="flex h-full min-h-0 flex-col">
       <div className="flex flex-1 basis-0 flex-col gap-2.5">
         <div className="flex h-7 items-center px-2.5">
-          <BrandMark size="sm" look="plain" role="img" aria-label={brand.name}>
-            {brand.logo}
-          </BrandMark>
+          {brand.mark && (!compact || !brand.logo) ? (
+            <AppShellFullMark brand={brand} compact={compact} />
+          ) : (
+            <BrandMark size="sm" look="plain" role="img" aria-label={brand.name}>
+              {brand.logo}
+            </BrandMark>
+          )}
         </div>
         <NavList hover="sidebar">
           <NavItem look="plain" render={<button type="button" />} aria-haspopup="dialog" onClick={onSearch}>
@@ -471,7 +587,13 @@ function StripSidebar({
         </NavList>
       </nav>
       <div className="flex flex-1 basis-0 flex-col justify-end">
-        {settings && (
+        {foot && foot.length > 0 ? (
+          <NavList hover="sidebar" className="gap-1">
+            {foot.map((row) => (
+              <StripFootRow key={row.label} row={row} compact={compact} onPicked={onPicked} />
+            ))}
+          </NavList>
+        ) : settings && (
           <NavList hover="sidebar">
             <StripNavRow item={settings} onPicked={onPicked} />
           </NavList>
@@ -510,9 +632,12 @@ function AppShell({
   nav,
   navLabel = "Main",
   settings,
+  foot,
   account,
   title,
   header,
+  contentAlign = "center",
+  aside,
   panel,
   takeover,
   defaultSidebarOpen = true,
@@ -529,12 +654,19 @@ function AppShell({
   navLabel?: string
   // Strip: the row pinned at the sidebar's foot.
   settings?: AppShellNavItem
+  // Strip: rows at the sidebar's foot, in place of settings (a theme switch, then the account).
+  foot?: AppShellFootRow[]
   // Rail: the account at the sidebar's foot.
   account?: AppShellAccount
   // The current page's name in the main bar.
   title?: React.ReactNode
   // A Page Header, above the page.
   header?: React.ReactNode
+  // Strip: "center" (the default) centres short content under the top row
+  // (forms, messages); "top" starts it right under the row (a table, a list).
+  contentAlign?: "center" | "top"
+  // Strip: a panel docked beside the content.
+  aside?: AppShellAside
   panel?: AppShellPanel
   takeover?: AppShellTakeover
   defaultSidebarOpen?: boolean
@@ -551,6 +683,11 @@ function AppShell({
   const panelOpener = React.useRef<HTMLElement | null>(null)
   const takeoverOpener = React.useRef<HTMLElement | null>(null)
   const narrow = useIsMobile()
+  // Below 1024 Strip's aside leaves the row and opens as a Sheet.
+  const asideNarrow = useIsMobile(1024)
+  const asideTitleId = React.useId()
+  const [asideOpen, setAsideOpen] = React.useState(false)
+  const [asideScrolled, setAsideScrolled] = React.useState(false)
   const strip = look === "strip"
   const phone = narrow && !strip ? (phoneLayout?.layout ?? "switcher") : null
   // The right panel fills the screen with Back: on a phone, in either look.
@@ -733,7 +870,20 @@ function AppShell({
   )
 
   if (strip) {
-    const rows = { brand, nav, navLabel, settings, onSearch: () => setSearching(true) }
+    const rows = { brand, nav, navLabel, settings, foot, onSearch: () => setSearching(true) }
+    // The aside sits in the row from 1024; narrower, an icon button opens it as a Sheet.
+    const docked = Boolean(aside) && !asideNarrow
+    const asideButton = aside && asideNarrow && (
+      <Button
+        variant="ghost"
+        size="icon"
+        className={narrow ? "size-11" : undefined}
+        aria-label={`Open ${aside.title}`}
+        onClick={() => setAsideOpen(true)}
+      >
+        <SideSheetIcon />
+      </Button>
+    )
     const go = (item: AppShellNavItem) => {
       setSearching(false)
       goTo(item)
@@ -758,27 +908,46 @@ function AppShell({
           )}
           <div
             data-slot="app-shell-panel"
-            className={cn("relative flex min-w-0 flex-1 flex-col overflow-hidden bg-sheet", !narrow && "rounded-xl border border-border")}
+            className={cn(
+              "relative flex min-w-0 flex-1 overflow-hidden bg-sheet",
+              docked ? "flex-row" : "flex-col",
+              !narrow && "rounded-xl border border-border"
+            )}
           >
-            <main id={mainId} tabIndex={-1} className="flex min-h-0 flex-1 flex-col outline-none">
-              {(narrow || header) && (
+            <main id={mainId} tabIndex={-1} className={cn("flex flex-1 flex-col outline-none", docked ? "min-w-0" : "min-h-0")}>
+              {(narrow || header || asideButton) && (
                 <div
                   data-slot="app-shell-top"
                   data-scrolled={scrolled || undefined}
                   className="shrink-0 border-b border-transparent px-4 pt-4 pb-2.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none md:px-10 md:pt-10 md:pb-3.75"
                 >
-                  {narrow && (
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="-mt-1.5 -ml-2.5 mb-2.5 flex size-11"
-                      aria-label="Open menu"
-                      onClick={() => setMenuOpen(true)}
-                    >
-                      <MenuIcon />
-                    </Button>
+                  {narrow &&
+                    (asideButton ? (
+                      <div className="-mx-2.5 -mt-1.5 mb-2.5 flex items-center justify-between">
+                        <Button variant="ghost" size="icon" className="size-11" aria-label="Open menu" onClick={() => setMenuOpen(true)}>
+                          <MenuIcon />
+                        </Button>
+                        {asideButton}
+                      </div>
+                    ) : (
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="-mt-1.5 -ml-2.5 mb-2.5 flex size-11"
+                        aria-label="Open menu"
+                        onClick={() => setMenuOpen(true)}
+                      >
+                        <MenuIcon />
+                      </Button>
+                    ))}
+                  {asideButton && !narrow ? (
+                    <div className="flex items-center gap-3">
+                      <div className="min-w-0 flex-1">{header}</div>
+                      {asideButton}
+                    </div>
+                  ) : (
+                    header
                   )}
-                  {header}
                 </div>
               )}
               <ScrollProgress
@@ -795,12 +964,47 @@ function AppShell({
                     narrow || header ? "pt-3 md:pt-6" : "pt-4 md:pt-10"
                   )}
                 >
-                  <div data-slot="app-shell-content" className="flex w-full min-w-0 flex-col gap-2.5 md:my-auto">
+                  <div
+                    data-slot="app-shell-content"
+                    data-align={contentAlign}
+                    className={cn("flex w-full min-w-0 flex-col gap-2.5", contentAlign === "center" && "md:my-auto")}
+                  >
                     {children}
                   </div>
                 </div>
               </ScrollProgress>
             </main>
+            {aside && docked && (
+              <aside
+                aria-labelledby={asideTitleId}
+                data-slot="app-shell-aside"
+                className="flex w-(--size-aside) shrink-0 flex-col border-l border-border"
+              >
+                <div
+                  data-slot="app-shell-aside-head"
+                  data-scrolled={asideScrolled || undefined}
+                  className="shrink-0 border-b border-transparent px-6 pt-10 pb-3.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none"
+                >
+                  <div className="flex h-7 items-center gap-3">
+                    <h2 id={asideTitleId} className="min-w-0 flex-1 truncate text-sm font-medium">
+                      {aside.title}
+                    </h2>
+                    {aside.control}
+                  </div>
+                </div>
+                <ScrollProgress
+                  className="min-h-0 flex-1"
+                  onScrollCapture={(event) => {
+                    const target = event.target
+                    if (target instanceof HTMLElement && target.dataset.slot === "scroll-progress-viewport")
+                      setAsideScrolled(target.scrollTop > 0)
+                  }}
+                >
+                  <div className="px-6 pt-6 pb-6">{aside.children}</div>
+                </ScrollProgress>
+                {aside.foot && <div className="shrink-0 px-6 pt-3 pb-10">{aside.foot}</div>}
+              </aside>
+            )}
             {panel && panelOpen && !narrow && (
               <aside
                 aria-label={panel.title}
@@ -820,7 +1024,26 @@ function AppShell({
                 <SheetTitle>{brand.name}</SheetTitle>
                 <SheetDescription>{navLabel}</SheetDescription>
               </SheetHeader>
-              <StripSidebar {...rows} onPicked={() => setMenuOpen(false)} />
+              <StripSidebar {...rows} compact onPicked={() => setMenuOpen(false)} />
+            </SheetContent>
+          </Sheet>
+        )}
+
+        {aside && asideNarrow && (
+          <Sheet open={asideOpen} onOpenChange={setAsideOpen}>
+            <SheetContent
+              side="right"
+              className="gap-0 p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] data-[side=right]:w-(--size-aside) data-[side=right]:max-w-full"
+            >
+              <div className="flex h-14 shrink-0 items-center gap-3 border-b border-border pr-12 pl-4">
+                <SheetTitle className="min-w-0 flex-1 truncate text-sm font-medium">{aside.title}</SheetTitle>
+                {aside.control}
+              </div>
+              <SheetDescription className="sr-only">{aside.title}</SheetDescription>
+              <ScrollProgress className="min-h-0 flex-1">
+                <div className="p-4">{aside.children}</div>
+              </ScrollProgress>
+              {aside.foot && <div className="shrink-0 p-4">{aside.foot}</div>}
             </SheetContent>
           </Sheet>
         )}
@@ -864,7 +1087,7 @@ function AppShell({
         {(!phone || phone === "drawer") && (
           <Sidebar collapsible="icon" className="absolute h-full">
             <SidebarHeader>
-              <AppShellBrandRow brand={brand} />
+              <AppShellBrandRow brand={brand} phone={narrow} />
             </SidebarHeader>
             <SidebarContent>
               <AppShellNavList items={nav} label={navLabel} tall={phone === "drawer"} />
@@ -946,6 +1169,8 @@ export type {
   AppShellBrand,
   AppShellNavItem,
   AppShellAccount,
+  AppShellAside,
+  AppShellFootRow,
   AppShellPanel,
   AppShellPhoneLayout,
   AppShellTakeover,

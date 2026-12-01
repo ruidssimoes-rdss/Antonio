@@ -14,12 +14,15 @@ import { cn } from "cn"
 // pricing page); other variants ignore size. trim starts the line at the
 // top of its capitals instead of the top of its line, so the words line up
 // with a box beside them (a footer's column names with the Brand Mark).
+// eyebrow is the small label that sits above a title: 12, weight 500, the
+// quiet colour, sentence case as written (no uppercase, no letter spacing).
 
 const textVariants = {
   default: "text-sm text-muted-foreground",
   strong: "text-sm font-medium text-foreground",
   small: "text-xs text-muted-foreground",
   figure: "text-2xl font-medium text-foreground tabular-nums",
+  eyebrow: "text-xs font-medium text-muted-foreground",
 } as const
 
 // The display step's own tokens, spelled out: the class merger reads

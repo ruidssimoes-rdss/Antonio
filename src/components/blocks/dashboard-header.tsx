@@ -235,6 +235,7 @@ function DashboardHeaderBlock() {
   return (
     <AppShell
       id="mare-overview"
+      contentAlign="top"
       brand={{ name: "Maré", logo: <AsteriskIcon /> }}
       nav={nav}
       settings={{ label: "Settings" }}
