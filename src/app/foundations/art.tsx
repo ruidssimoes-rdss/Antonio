@@ -54,6 +54,20 @@ function SpacingArt() {
   )
 }
 
+function LayoutArt() {
+  return (
+    <div className="flex h-20 w-40 gap-1.5 rounded-xl bg-background p-1.5 ring-1 ring-foreground/10">
+      <div className="flex w-9 flex-col gap-1 pt-1">
+        {["w-6", "w-7", "w-5"].map((width) => (
+          <span key={width} className={`h-1.5 rounded-full bg-muted-foreground ${width}`} />
+        ))}
+      </div>
+      <div className="flex-1 rounded-md bg-card ring-1 ring-foreground/10" />
+      <div className="w-8 rounded-md bg-accent" />
+    </div>
+  )
+}
+
 function StatesArt() {
   return (
     <div className="flex gap-2">
@@ -130,6 +144,7 @@ export {
   SizeArt,
   CornersArt,
   SpacingArt,
+  LayoutArt,
   StatesArt,
   FocusArt,
   MarksArt,

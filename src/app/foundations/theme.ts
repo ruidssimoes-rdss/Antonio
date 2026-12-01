@@ -78,6 +78,7 @@ function readTheme() {
   // Fixed paths, so the build traces only these files.
   const css = readFileSync(join(process.cwd(), "src/app/globals.css"), "utf8")
   const button = readFileSync(join(process.cwd(), "src/components/ui/button.tsx"), "utf8")
+  const tailwind = readFileSync(join(process.cwd(), "node_modules/tailwindcss/theme.css"), "utf8")
 
   const dayBody = blockBody(css, ":root,\n.light")
   const nightBody = blockBody(css, ".dark")
@@ -93,7 +94,7 @@ function readTheme() {
   const sizes = variables(blockBodies(css, "@theme")[1] ?? "")
   const inline = variables(inlineBody)
   // Every length the pages show, in px: the radius steps (which read
-  // --radius) and the sizes.
+  // --radius), the sizes, and the breakpoints from the default theme.
   const lengths = { ...day, ...inline, ...sizes }
   const radius = Object.fromEntries(
     Object.keys(inline)
@@ -101,6 +102,9 @@ function readTheme() {
       .map((name) => [name, pxOf(inline[name], lengths)])
   )
   const size = Object.fromEntries(Object.keys(sizes).map((name) => [name, pxOf(sizes[name], lengths)]))
+  const breakpoints = Object.entries(variables(tailwind))
+    .filter(([name]) => name.startsWith("breakpoint-"))
+    .map(([name, value]) => ({ name: name.slice("breakpoint-".length), px: pxOf(value, {}) }))
 
   // Button heights, from the size classes: h-5 is 20px, and so on.
   const sizeBlock = between(button, "      size: {", "\n      },")
@@ -115,6 +119,7 @@ function readTheme() {
     type: variables(typeBody),
     radius,
     size,
+    breakpoints,
     heights,
     code: {
       colour: `:root,\n.light {${dayBody}}\n\n.dark {${nightBody}}`,
@@ -126,6 +131,14 @@ function readTheme() {
       sizes: ["size-row", "size-row-label", "size-pill", "size-thumb", "size-focus"]
         .map((name) => `--${name}: ${sizes[name]};`)
         .join("\n"),
+      layout: [
+        ...["size-page", "size-page-gutters", "size-aside"].map((name) => `--${name}: ${sizes[name]};`),
+        "",
+        "/* Breakpoints, from the default theme */",
+        ...Object.entries(variables(tailwind))
+          .filter(([name]) => name.startsWith("breakpoint-"))
+          .map(([name, value]) => `--${name}: ${value};`),
+      ].join("\n"),
       variants: between(button, "      variant: {", "\n      },"),
       focus: between(css, "/* Buttons, marks, switch, tabs, links", "/* A Select opened"),
       icons: between(css, "/* Icon strokes", "/*\n  Focus E."),

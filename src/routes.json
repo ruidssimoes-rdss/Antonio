@@ -131,6 +131,7 @@
     "size",
     "corners",
     "spacing",
+    "layout",
     "states",
     "focus",
     "marks",
