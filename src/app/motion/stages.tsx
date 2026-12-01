@@ -47,19 +47,20 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { motionMs } from "@/components/ui/use-fluid-hover"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
+import { Row } from "@/app/library/demos/row"
+
 import { useReplay, useStage } from "./stage"
 
 // The stages of the Motion pages. Each runs its behaviour on real António
 // pieces on Replay, never on load, and honours the stage's Reduced motion
 // switch through the pieces' own reduced motion reading.
 
-// A labelled block on a stage.
+// A named part of a stage: a demo row, its pieces in a line.
 function Part({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-2.5">
-      <p className="text-xs text-muted-foreground">{label}</p>
-      <div className="flex flex-wrap items-center gap-3">{children}</div>
-    </div>
+    <Row label={label}>
+      <div className="flex min-h-7 w-full flex-wrap items-center gap-3">{children}</div>
+    </Row>
   )
 }
 
@@ -123,30 +124,25 @@ function CurvesStage() {
     })
   })
 
-  return (
-    <div className="flex flex-col gap-5">
-      {lanes.map(({ name, variable, use }, i) => (
-        <div key={name} className="flex flex-col gap-2">
-          <p className="flex items-baseline justify-between gap-4 text-sm">
-            <span className="font-medium">{name}</span>
-            <span className="text-xs text-muted-foreground">
-              {variable}, {use}
-            </span>
-          </p>
-          <div className="relative flex h-9 items-center rounded-lg bg-muted px-1">
-            <span
-              ref={(el) => {
-                badges.current[i] = el
-              }}
-              className="inline-flex"
-            >
-              <Badge variant="secondary">300</Badge>
-            </span>
-          </div>
+  return lanes.map(({ name, variable, use }, i) => (
+    <Row key={name} label={name}>
+      <div className="flex w-full flex-col gap-2">
+        <p className="text-xs text-muted-foreground">
+          {variable}, {use}
+        </p>
+        <div className="relative flex h-9 items-center rounded-lg bg-muted px-1">
+          <span
+            ref={(el) => {
+              badges.current[i] = el
+            }}
+            className="inline-flex"
+          >
+            <Badge variant="secondary">300</Badge>
+          </span>
         </div>
-      ))}
-    </div>
-  )
+      </div>
+    </Row>
+  ))
 }
 
 // Moving highlight -----------------------------------------------------------
@@ -803,47 +799,46 @@ function ReducedMotionStage() {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-        <Part label="Switch: squish, or a plain move">
-          <Switch aria-label="Weather hold" checked={on} onCheckedChange={setOn} />
-        </Part>
-        <Part label="Select: grows, or a fade">
-          <Select value={school} onValueChange={setSchool} open={open} onOpenChange={setOpen}>
-            <SelectTrigger aria-label="School" className="w-48">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {schools.map((name) => (
-                <SelectItem key={name} value={name}>
-                  {name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </Part>
-        <Part label="Moving highlight: glides, or jumps">
-          <ToggleGroup
-            aria-label="Range"
-            variant="outline"
-            value={[range]}
-            onValueChange={(value) => {
-              if (value[0]) setRange(value[0])
-            }}
-          >
-            {ranges.map((name) => (
-              <ToggleGroupItem key={name} value={name}>
+      <Part label="Switch: squish, or a plain move">
+        <Switch aria-label="Weather hold" checked={on} onCheckedChange={setOn} />
+      </Part>
+      <Part label="Select: grows, or a fade">
+        <Select value={school} onValueChange={setSchool} open={open} onOpenChange={setOpen}>
+          <SelectTrigger aria-label="School" className="w-48">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {schools.map((name) => (
+              <SelectItem key={name} value={name}>
                 {name}
-              </ToggleGroupItem>
+              </SelectItem>
             ))}
-          </ToggleGroup>
-        </Part>
-        <Part label="Page slide: slides, or fades">
+          </SelectContent>
+        </Select>
+      </Part>
+      <Part label="Moving highlight: glides, or jumps">
+        <ToggleGroup
+          aria-label="Range"
+          variant="outline"
+          value={[range]}
+          onValueChange={(value) => {
+            if (value[0]) setRange(value[0])
+          }}
+        >
+          {ranges.map((name) => (
+            <ToggleGroupItem key={name} value={name}>
+              {name}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+      </Part>
+      <Part label="Page slide: slides, or fades">
+        <div className="w-full">
           <PageSlide />
-        </Part>
-      </div>
-      <div className="flex flex-col gap-2.5">
-        <p className="text-xs text-muted-foreground">With Reduced motion on</p>
-        <dl className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-6 text-sm">
+        </div>
+      </Part>
+      <Row label="With Reduced motion on">
+        <dl className="grid w-full grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-6 text-sm">
           {reducedRules.map(([thing, what]) => (
             <div key={thing} className="col-span-2 grid grid-cols-subgrid border-t border-border py-2">
               <dt className="font-medium">{thing}</dt>
@@ -851,7 +846,7 @@ function ReducedMotionStage() {
             </div>
           ))}
         </dl>
-      </div>
+      </Row>
     </>
   )
 }

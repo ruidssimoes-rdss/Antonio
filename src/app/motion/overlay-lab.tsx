@@ -26,6 +26,7 @@ import {
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Toaster, createToastManager } from "@/components/ui/toast"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { Row } from "@/app/library/demos/row"
 
 // Overlay entrances, the rule (Batch 14, from the Batch 11 lab, Rui's pick
 // A). The real pieces: every popup grows from its trigger (growFromTrigger in
@@ -142,21 +143,21 @@ function OverlayToasts() {
   )
 }
 
+// One rule as a demo row: its name at the left, what it does above the pieces.
 function Rule({ name, detail, children }: { name: string; detail: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-3 border-t border-border pt-4 first:border-t-0 first:pt-0">
-      <div className="flex flex-col gap-0.5 text-sm">
-        <h2 className="font-medium">{name}</h2>
-        <p className="text-muted-foreground">{detail}</p>
+    <Row label={name}>
+      <div className="flex w-full flex-col gap-3">
+        <p className="text-sm text-muted-foreground">{detail}</p>
+        <div className="flex flex-wrap items-center gap-4">{children}</div>
       </div>
-      <div className="flex flex-wrap items-center gap-4">{children}</div>
-    </section>
+    </Row>
   )
 }
 
 function OverlayEntrancesStage() {
   return (
-    <div className="flex flex-col gap-6">
+    <>
       <Rule
         name="Popups grow from their trigger"
         detail="Scale from 0.96 and fade, 150 on the even curve; out in 100. Origin at the trigger. Every popup that opens from a trigger: Popover, Hover Card, Tooltip, Select, Combobox, the pickers, Context Menu, Popup and Navigation Menu. Menus keep the Genie."
@@ -176,7 +177,7 @@ function OverlayEntrancesStage() {
         <OverlayToasts />
       </Rule>
       <p className="text-sm text-muted-foreground">Reduced motion: every one of them only fades.</p>
-    </div>
+    </>
   )
 }
 
