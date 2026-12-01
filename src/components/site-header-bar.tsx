@@ -150,4 +150,4 @@ function SiteHeaderBar({ index }: { index: SearchIndex }) {
   )
 }
 
-export { SiteHeaderBar, isPiecePage }
+export { SiteHeaderBar }

@@ -1,6 +1,9 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+import { add } from "@/app/get-started/install"
+import { PageActions } from "@/app/site-shell"
+
 import { blocks, getBlock } from "../blocks"
 import { blockCode, buildBlockPrompt } from "../prompt"
 import { BlockView } from "../stage"
@@ -22,16 +25,22 @@ export default async function BlockPage({ params }: PageProps<"/blocks/[slug]">)
   const { prev, next } = neighbours(blocks, block, "/blocks")
   const code = blockCode(block)
 
+  // Install sits in the top row; Copy prompt stays in the block's own code
+  // header, and the stage stays as it was.
+  const prompt = buildBlockPrompt(block, code)
   return (
-    <BlockView
+    <>
+      <PageActions install={add([block.slug])} />
+      <BlockView
       slug={block.slug}
       name={block.name}
       description={block.description}
       file={block.file.replace(/^src\//, "")}
       code={code}
-      prompt={buildBlockPrompt(block, code)}
+      prompt={prompt}
       prev={prev}
       next={next}
     />
+    </>
   )
 }

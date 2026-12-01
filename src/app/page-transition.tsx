@@ -183,13 +183,4 @@ function SiteTransition({ children }: { children: ReactNode }) {
   )
 }
 
-// A section's sidebar: it only fades, when it comes or goes.
-function SidebarTransition({ children }: { children: ReactNode }) {
-  return (
-    <ViewTransition enter="page-side" exit="page-side" default="none">
-      {children}
-    </ViewTransition>
-  )
-}
-
-export { PageNavMark, PageTransition, SiteTransition, SidebarTransition }
+export { PageNavMark, PageTransition, SiteTransition }
