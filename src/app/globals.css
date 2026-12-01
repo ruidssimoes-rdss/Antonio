@@ -255,9 +255,8 @@
    --sheet is the app panel in App Shell's Strip look, the one surface
    inside the app: Day white, #ffffff, since Batch 30, so in Day the panel
    and the page are one colour and the panel shows by its border alone;
-   Night antonio 900, two steps above
-   the Night page, so the panel lifts off the sidebar's page colour (the
-   tokens that share 900 move a step up inside it, below).
+   Night the same rule since Batch 31e: antonio 975, the Night page's step,
+   so borders, fields and fills inside it keep the page's values.
    --bubble-tint and --bubble-tint-hover are the Primary-tinted bubble.
    Cobalt: Rui's blue, oklch(0.56 0.219 263) in Day (#2867f2; a step darker than his #3373FF since Batch 11, to read at 4.5:1), an accent for "look here, nothing
    is wrong" (today in calendars, the New and Updated tags). Night keeps
@@ -413,7 +412,7 @@
   --foreground: #e2e2e1;
   --card: #1f1f1e;
   --card-foreground: #e2e2e1;
-  --sheet: var(--antonio-900);
+  --sheet: var(--antonio-975);
   --popover: #2b2b2b;
   --popover-foreground: #e2e2e1;
   --primary: #e2e2e1;
@@ -467,20 +466,6 @@
   --scrim: rgb(25 25 24 / 10%);
   --bubble-tint: oklch(from var(--primary) 0.3 calc(c * 0.4) h);
   --bubble-tint-hover: oklch(from var(--primary) 0.35 calc(c * 0.5) h);
-}
-
-/* Night inside the app panel: the panel is antonio 900, the value of the
-   Night border, field edge, Secondary fill, track and selected fill, so
-   inside it those move one step up the scale and still show on it. Popups
-   open outside the panel and keep the page's values. */
-.dark [data-slot="app-shell-panel"] {
-  --border: var(--antonio-875);
-  --input: var(--antonio-875);
-  --secondary: var(--antonio-875);
-  --muted: var(--antonio-875);
-  --track: var(--antonio-875);
-  --selected: var(--antonio-875);
-  --control-edge: var(--antonio-850);
 }
 
 @layer base {

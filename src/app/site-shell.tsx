@@ -40,9 +40,8 @@ import { TopSearch } from "./top-search"
 // The site's frame, built from the pieces and the measures of App Shell's
 // Strip look (src/components/ui/app-shell.tsx): the window on the page
 // colour, 12 from its edges and 24 between the sidebar and the one panel,
-// which is the page's colour too, in Day and Night: it carries its own slot
-// name (site-panel), so App Shell's Night step up for its panel never
-// applies here and the borders keep the page's Night values. The window never scrolls; the panel scrolls itself, with Scroll
+// which is the page's colour too, in Day and Night, like App Shell's panel
+// since Batch 31e (its slot name is site-panel). The window never scrolls; the panel scrolls itself, with Scroll
 // Progress. The top row (Page Header, look toprow) is pinned at the panel's
 // padding, 40 (16 on a phone), and a thin rule shows under it once the
 // content has scrolled. A skip link to the panel comes first.
