@@ -432,15 +432,15 @@ const lessonsA = [
 function ActionBarMini({ awake }: MiniaturePropsA) {
   const picked = awake ? ["caparica", "carcavelos"] : ["caparica"]
   return (
-    <div className="relative h-36 w-80 overflow-hidden rounded-xl border">
-      <ul className="flex flex-col p-1.5">
+    <div className="relative w-80 overflow-hidden rounded-xl border pb-16">
+      <ul className="flex flex-col gap-0.5 p-1.5">
         {lessonsA.map((lesson) => {
           const on = picked.includes(lesson.id)
           return (
             <li key={lesson.id}>
               <div
                 data-selected={on || undefined}
-                className="flex h-10 items-center gap-3 rounded-md px-2.5 text-sm transition-colors duration-quick data-selected:bg-selected"
+                className="flex h-7 items-center gap-3 rounded-md px-2.5 text-sm transition-colors duration-quick data-selected:bg-selected"
               >
                 <Checkbox checked={on} aria-label={lesson.name} />
                 <span className="flex-1">{lesson.name}</span>

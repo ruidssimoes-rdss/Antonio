@@ -18,7 +18,7 @@ function ConfirmPopoverDemo() {
         <div className="flex w-md max-w-full flex-col gap-1">
           <ul aria-label="Discount codes" className="flex flex-col gap-0.5">
             {codes.map((code) => (
-              <li key={code} className="flex h-9 items-center justify-between rounded-md pr-1 pl-2.5 text-sm hover:bg-muted">
+              <li key={code} className="flex h-7 items-center justify-between rounded-md pl-2.5 text-sm hover:bg-muted">
                 {code}
                 <ConfirmPopover>
                   <ConfirmPopoverTrigger

@@ -1,7 +1,4 @@
-import { Fragment } from "react"
-
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
-import { Separator } from "@/components/ui/separator"
 
 import { Row } from "./row"
 
@@ -26,12 +23,13 @@ function ScrollAreaDemo() {
         <ScrollArea className="h-72 w-48 rounded-md border">
           <div className="p-4">
             <h4 className="mb-4 text-sm leading-none font-medium">Bookings</h4>
-            {tags.map((tag) => (
-              <Fragment key={tag}>
-                <div className="text-sm">{tag}</div>
-                <Separator className="my-2" />
-              </Fragment>
-            ))}
+            <div className="flex flex-col gap-0.5">
+              {tags.map((tag) => (
+                <div key={tag} className="flex h-7 items-center text-sm">
+                  {tag}
+                </div>
+              ))}
+            </div>
           </div>
         </ScrollArea>
       </Row>
