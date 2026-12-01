@@ -504,13 +504,23 @@ function StripNavRow({ item, onPicked }: { item: AppShellNavItem; onPicked?: () 
 function StripFootRow({ row, compact, onPicked }: { row: AppShellFootRow; compact?: boolean; onPicked?: () => void }) {
   const { action } = row
   if (!action) return <StripFootRowItem row={row} compact={compact} onPicked={onPicked} />
+  // While the action is hovered or keyboard focused, the row's own label and
+  // icon dim to 50 percent, so it is clear the click goes to the button.
   return (
-    <div data-slot="app-shell-foot-row" className="flex min-w-0 items-center gap-1">
+    <div
+      data-slot="app-shell-foot-row"
+      className={cn(
+        "flex min-w-0 items-center gap-1",
+        "[&_[data-slot=nav-item]>*]:transition-opacity [&_[data-slot=nav-item]>*]:duration-quick [&_[data-slot=nav-item]>*]:ease-even motion-reduce:[&_[data-slot=nav-item]>*]:transition-none",
+        "[@media(hover:hover)]:has-[[data-foot-action]:hover]:[&_[data-slot=nav-item]>*]:opacity-50 has-[[data-foot-action]:focus-visible]:[&_[data-slot=nav-item]>*]:opacity-50"
+      )}
+    >
       <StripFootRowItem row={row} compact={compact} onPicked={onPicked} />
       <Button
         variant="ghost"
         size="icon"
         data-fluid-skip=""
+        data-foot-action=""
         aria-label={action.label}
         onClick={action.onClick}
         className="rounded-md text-muted-foreground hover:bg-sidebar-hover"
