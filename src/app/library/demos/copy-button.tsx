@@ -2,11 +2,11 @@
 
 import { CopyButton, Snippet } from "@/components/ui/copy-button"
 
-import { Row } from "./row"
+import { demoColumns, Row } from "./row"
 
 function CopyButtonDemo() {
   return (
-    <div className="flex w-md max-w-full flex-col gap-8">
+    <div className={demoColumns.md}>
       <Row label="Icon only: ghost and outline">
         <CopyButton value="MR-2054" label="Copy booking ref" />
         <CopyButton value="WINTER26" label="Copy discount code" variant="outline" />

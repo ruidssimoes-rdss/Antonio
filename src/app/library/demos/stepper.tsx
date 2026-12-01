@@ -1,10 +1,10 @@
 import { Stepper, StepperItem } from "@/components/ui/stepper"
 
-import { Row } from "./row"
+import { demoColumns, Row } from "./row"
 
 function StepperDemo() {
   return (
-    <div className="flex w-2xl max-w-full flex-col gap-8">
+    <div className={demoColumns["2xl"]}>
       <Row label="Plain and responsive">
         <Stepper look="plain" orientation="responsive" aria-label="A day on the coast">
           <StepperItem title="Pick a beach" description="Seven schools, Ericeira to Sagres." />

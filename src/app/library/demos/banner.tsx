@@ -5,7 +5,7 @@ import * as React from "react"
 import { Banner, BannerAction, BannerText } from "@/components/ui/banner"
 import { Button } from "@/components/ui/button"
 
-import { Row } from "./row"
+import { demoColumns, Row } from "./row"
 
 function BannerDemo() {
   const [shown, setShown] = React.useState(true)
@@ -23,7 +23,7 @@ function BannerDemo() {
     setShown(next)
   }
   return (
-    <div className="flex w-2xl max-w-full flex-col gap-8">
+    <div className={demoColumns["2xl"]}>
       <Row label="Info, with an action">
         <Banner tone="info">
           <BannerText>

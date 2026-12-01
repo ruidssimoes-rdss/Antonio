@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { FilterAdd, FilterBar, FilterChip, FilterClear, FilterOptions } from "@/components/ui/filter-bar"
 
-import { Row } from "./row"
+import { demoColumns, Row } from "./row"
 
 const fields = [
   { field: "Status", options: ["Confirmed", "Weather hold", "Refunded"] },
@@ -35,7 +35,7 @@ function FilterBarDemo() {
   }
 
   return (
-    <div className="flex w-xl max-w-full flex-col gap-8">
+    <div className={demoColumns.xl}>
       <Row label="Active filters, add filter, Clear all">
         <div className="flex w-full flex-col gap-3">
           <FilterBar aria-label="Filters for bookings">

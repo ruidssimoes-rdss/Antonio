@@ -1,10 +1,10 @@
 import { Link } from "@/components/ui/link"
 
-import { Row } from "./row"
+import { demoColumns, Row } from "./row"
 
 function LinkDemo() {
   return (
-    <div className="flex w-lg max-w-full flex-col gap-8">
+    <div className={demoColumns.lg}>
       <Row label="Inline, in running text">
         <p className="text-sm leading-5 text-muted-foreground">
           Every lesson follows the <Link href="#">weather policy</Link>, so a hold at one beach reaches every{" "}
