@@ -42,7 +42,7 @@ function Commands({ title, lines }: { title: string; lines: string[] }) {
 
 const brandTokens = `:root, .light {
   --brand: #0f766e;
-  --brand-foreground: #fcfcfb;
+  --brand-foreground: #ffffff;
 }
 
 .dark {
@@ -117,6 +117,18 @@ export default function GetStarted() {
             </p>
             <Commands title="One piece" lines={[install.example]} />
             <Commands title="Or every piece" lines={[install.all]} />
+            <p className={prose}>
+              An app never edits an António file: it wraps or composes the piece in a file of its own. Add the check
+              once, and record what was installed right after every add.
+            </p>
+            <Commands title="The check" lines={[install.check, install.record]} />
+            <p className={prose}>
+              To update, run the check, then add with overwrite, then record again. The check lists each António file as
+              unchanged, changed upstream only or edited locally, and stops with an error when one was edited, since
+              overwriting it would lose that work. It tells an edit from an upstream change by the record: a file with
+              no record that differs from the registry is listed as edited, to be safe.
+            </p>
+            <Commands title="Update" lines={install.update} />
           </Step>
           <Step n={3} title="Set the brand">
             <p className={prose}>

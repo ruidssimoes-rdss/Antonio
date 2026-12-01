@@ -43,7 +43,7 @@ const allow = [
   { file: "src/app/library/demos/input.tsx", text: "#1F6F8", rule: "colour", why: "Example text: a token value typed into a field, not a colour in use." },
   { file: "src/app/library/demos/item.tsx", text: "#1F6F8B", rule: "colour", why: "Example text: a token value in a row's description." },
   { file: "src/app/get-started/page.tsx", text: "#0f766e", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
-  { file: "src/app/get-started/page.tsx", text: "#fcfcfb", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
+  { file: "src/app/get-started/page.tsx", text: "#ffffff", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
   { file: "src/app/get-started/page.tsx", text: "#5fb8ac", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
   { file: "src/app/get-started/page.tsx", text: "#1f1f1e", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
   { file: "src/app/llms.txt/route.ts", text: "#e2e2e1", rule: "colour", why: "Example text: the Night ceiling stated in the agent rules, not a colour in use." },

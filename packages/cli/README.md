@@ -22,7 +22,16 @@ npx antonio-ui add all
 
 Pieces are named as on the site: button, dropdown-menu, date-picker. A piece brings what it imports: other pieces, the icons and the hooks. Blocks are added the same way, by name.
 
-Adding a piece that is already in the app replaces it with António's copy.
+Adding a piece that is already in the app replaces it with António's copy. So an app never edits an António file: it wraps or composes the piece in a file of its own.
+
+## Update safely
+
+```sh
+npx antonio-ui add check
+node scripts/antonio-check.mjs --record
+```
+
+Adds the check and records what is installed. Record again after every add. Before an update, run `node scripts/antonio-check.mjs`: it lists each António file as unchanged, changed upstream only or edited locally, and stops with an error when one was edited, since adding again would lose that work.
 
 ## Set the brand
 

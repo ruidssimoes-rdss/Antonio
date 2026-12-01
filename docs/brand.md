@@ -40,9 +40,11 @@ So Button primary, Badge default, Context Meter, Meter and Progress fills, the S
 ## Checks an app must pass
 
 1. `--brand-foreground` on `--brand`: at least 4.5:1, Day and Night (WCAG AA for 13px text).
-2. `--brand` on the background (`#fcfcfb` Day, `#1f1f1e` Night): at least 4.5:1, Day and Night, since the brand colours text (today's date, outline badges).
+2. `--brand` on the background (`#ffffff` Day, `#1f1f1e` Night) and on the app panel (`--sheet`: `#ffffff` Day, `#353535` Night): at least 4.5:1 on all four, since the brand colours text (today's date, outline badges) on the page and inside App Shell's panel.
 3. Night ceiling: the Night `--brand` is no lighter than antonio 300 `#e2e2e1` (relative luminance 0.76 or less), so text and Primary never glare.
 4. Both themes set. A Night block left commented keeps the Day brand in Night, which fails check 2.
+
+Maré teal passes every check as it is, the Night panel included, so it did not change.
 
 ## Example: Maré teal
 
@@ -50,7 +52,7 @@ So Button primary, Badge default, Context Meter, Meter and Progress fills, the S
 :root,
 .light {
   --brand: #0f766e;
-  --brand-foreground: #fcfcfb;
+  --brand-foreground: #ffffff;
 }
 
 .dark {
@@ -61,8 +63,10 @@ So Button primary, Badge default, Context Meter, Meter and Progress fills, the S
 
 | Check | Day | Night |
 |---|---|---|
-| Foreground on brand | 5.3:1 | 7.0:1 |
-| Brand on background | 5.3:1 | 7.0:1 |
+| Foreground on brand | 5.5:1 | 7.0:1 |
+| Brand on background | 5.5:1 | 7.0:1 |
+| Brand on the Day panel (#ffffff) | 5.5:1 | |
+| Brand on the Night panel (#353535) | | 5.2:1 |
 | Night ceiling (luminance, at most 0.76) | | 0.40 |
 
 ## Name and logo

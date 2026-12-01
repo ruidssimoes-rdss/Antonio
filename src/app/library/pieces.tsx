@@ -431,6 +431,32 @@ import { AppShell } from "@/components/ui/app-shell"
   </AppShell>
 </div>
 
+// Strip options: a full mark, a table that starts under the top row, a
+// docked panel beside the content, and the account at the sidebar's foot
+// with the theme switch as an icon button at its end.
+<AppShell
+  brand={{ name: "Maré", mark: <MareLockup /> }}
+  nav={nav}
+  contentAlign="top"
+  aside={{
+    title: "Coach notes",
+    control: <LanguageSwitch />,
+    children: <CoachNotes />,
+    foot: <AskTheCoach />,
+  }}
+  foot={[
+    {
+      label: "António Ferreira",
+      icon: CircleUserIcon,
+      menu: <AccountMenu />,
+      action: { label: "Switch to Night", icon: MoonIcon, onClick: toggleTheme },
+    },
+  ]}
+  header={<LessonTopRow />}
+>
+  <Lesson />
+</AppShell>
+
 // Rail: look="rail", icons, the folding sidebar and the account.
 import { CalendarIcon, HomeIcon, LogOutIcon, WavesIcon } from "@/components/icons"
 import { AppShell } from "@/components/ui/app-shell"
@@ -486,6 +512,10 @@ import { PageHeader, PageHeaderContent, PageHeaderRow, PageHeaderTitle } from "@
       "Strip is the default: the sidebar sits on the page colour with no border, the panel on --sheet is the only surface. Inside it no surfaces stack: sections sit on thin rules, tables keep their frame.",
       "Strip pins the header (Page Header's top row) to the panel's top; the content scrolls under it and sits centred under it while it is shorter.",
       "Strip on a phone: the panel runs edge to edge and a menu button opens the same rows in a Sheet.",
+      "contentAlign=\"top\" for a table or a list: it starts right under the top row at every height. Forms and messages keep the default, centred.",
+      "brand.mark takes an app's own wordmark or lockup, drawn as given, 28 tall at most. Folded or on a phone the logo shows if given, else the mark is clipped to a 28 square from its start.",
+      "aside docks a panel beside the content, behind one thin rule, 360 wide: a head on the top row's line (a title, one control), a body that scrolls, a foot pinned at the bottom. Below 1024 it opens as a Sheet from an icon button in the top row. It is a landmark named by its title, after the content in Tab order.",
+      "foot takes a list of rows for the sidebar's foot, 4 apart, each a nav row (a row with a menu opens it above). A row's action is one ghost icon button at its end, its own hover and its own Tab stop after the row: the theme switch beside the account, labelled for what it does (\"Switch to Night\"). Several rows still work (a theme row, then the account). On a phone each row shows its icon only and its action stays beside it. One row, or settings, behaves as before.",
       "Once per app, around every signed in page. The brand's name and logo are props; their colour comes from the brand layer.",
       "Rail: Cmd B folds the sidebar to its icons. The brand, the nav and the account are the Sidebar's own rows, so their icons stay on one line as it folds and their names show in tooltips.",
       "The right panel for details of one thing beside its list. Esc closes it and focus goes back to the row.",
@@ -2444,6 +2474,7 @@ import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components
       "On a site, align center heads a section where what follows is centred too; level sets the heading tag (one h1 a page, h2 for each section).",
       "It answers its own width: under 448px the secondary actions fold into a More menu.",
       "Leave the Breadcrumb out on top level pages.",
+      "Under an eyebrow, the title takes size=\"heading\": 18 on 24, weight 500.",
     ],
   },
   {
@@ -3441,11 +3472,15 @@ import { Text } from "@/components/ui/text"
 <Text variant="strong">Maré</Text>
 <Text variant="small">© 2026 Maré, Lisbon</Text>
 <Text variant="figure">€180</Text>
-<Text variant="figure" size="display">€180</Text>`,
+<Text variant="figure" size="display">€180</Text>
+
+// Eyebrow: the small label above a title.
+<Text variant="eyebrow">Lesson 3 of 8</Text>`,
     use: [
       "A line that is not a label, a description or an error: the way to the other form, a sent message.",
       "Under a field use Field Description; for a page's subtitle use Page Header.",
       "Variants for a site: strong (a name beside its Brand Mark, a column's heading), small (the small print) and figure (one large number, like a price). A figure at size=\"display\" takes the display step, 32, for the prices on a pricing page. trim starts a line at its capitals' top, to line up with a box beside it, as a footer's column names with the Brand Mark.",
+      "eyebrow is the small label above a title: 12, weight 500, quiet, in sentence case. No uppercase and no letter spacing. The title under it is Page Header's title at size=\"heading\", 18 on 24.",
     ],
   },
   {
