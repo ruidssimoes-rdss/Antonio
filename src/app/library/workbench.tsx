@@ -4,14 +4,11 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   type CSSProperties,
   type ReactElement,
   type RefObject,
   type ReactNode,
 } from "react"
-import { createPortal } from "react-dom"
-import { useTheme } from "next-themes"
 import { cn } from "cn"
 
 import {
@@ -19,9 +16,7 @@ import {
   CodeIcon,
   MonitorIcon,
   MonitorWideIcon,
-  MoonIcon,
   SmartphoneIcon,
-  SunIcon,
   TabletIcon,
 } from "@/components/icons"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -35,7 +30,6 @@ import {
 } from "@/components/ui/code-block"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Separator } from "@/components/ui/separator"
-import { StageThemeProvider } from "@/components/ui/stage-theme"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { motionMs } from "@/components/ui/use-fluid-hover"
@@ -55,8 +49,6 @@ const isWidth = (value: unknown): value is Width =>
 
 // Chrome icons: 14px.
 const icon = { className: "size-3.5" }
-
-const noop = () => () => {}
 
 // Every icon control has a name in its tooltip and its aria-label.
 function Tip({ label, children }: { label: string; children: ReactElement }) {
@@ -116,33 +108,21 @@ function CodePopover({ file, code, previewHref }: { file: string; code: string; 
   )
 }
 
-// The stage toolbar: one centred cluster. The preview's theme, the widths,
-// the code. Wide desktop shows only on pages that open at wide (App Shell),
+// The stage toolbar: one centred cluster. The widths, the code. Wide desktop shows only on pages that open at wide (App Shell),
 // where it helps.
 function Toolbar({
-  dark,
-  onDark,
   width,
   onWidth,
   wide,
   code,
 }: {
-  dark: boolean
-  onDark: (dark: boolean) => void
   width: Width
   onWidth: (width: Width) => void
   wide: boolean
   code: ReactNode
 }) {
-  const themeLabel = dark ? "Preview in Day" : "Preview in Night"
   return (
     <div className="flex items-center justify-center gap-2">
-      <Tip label={themeLabel}>
-        <Button variant="ghost" size="icon-sm" aria-label={themeLabel} onClick={() => onDark(!dark)}>
-          {dark ? <SunIcon {...icon} /> : <MoonIcon {...icon} />}
-        </Button>
-      </Tip>
-      <Separator orientation="vertical" className="my-auto h-4" />
       <ToggleGroup
         aria-label="Preview width"
         size="sm"
@@ -244,12 +224,9 @@ function useWideZoom(frame: RefObject<HTMLDivElement | null>, wide: boolean) {
 // column. A width sets the demo's own width: the frame adds the demo rows'
 // name columns (from 768) around it. At wide the frame is 1440 and zoomed
 // down to fit; demos can answer it with in-data-[stage-width=wide]:
-// classes. The preview's theme, when it differs from the page's, sets the
-// names and demos in one block of that theme's page colour, with the
-// panel's corner and 40 inside on every side, centred, the toolbar outside
-// it; it passes the theme to the popups the demos open (StageThemeProvider).
-// defaultWidth: as before (App Shell opens at wide). tall is kept on the
-// API but has nothing to do now: with no box the stage always shows whole.
+// classes. The demos sit on the panel in the page's theme. defaultWidth:
+// as before (App Shell opens at wide). tall is kept on the API but has
+// nothing to do now: with no box the stage always shows whole.
 function Workbench({
   previewHref,
   file,
@@ -264,25 +241,15 @@ function Workbench({
   code: string
   children: ReactNode
 }) {
-  const mounted = useSyncExternalStore(noop, () => true, () => false)
-  const { resolvedTheme } = useTheme()
-  const [previewDark, setPreviewDark] = useState<boolean | null>(null)
   const [width, setWidth] = useState<Width>(defaultWidth)
   const { frame, measure } = useFrameResize(width)
-  const block = useRef<HTMLElement>(null)
   const zoom = useWideZoom(frame, width === "wide")
 
-  // The page theme is only known in the browser; the server render stays Day.
-  const pageDark = mounted && resolvedTheme === "dark"
-  const dark = previewDark ?? pageDark
-  const themed = mounted && dark !== pageDark
   const maxWidth = maxWidths[width]
 
   return (
     <div className="flex flex-1 flex-col">
       <Toolbar
-        dark={dark}
-        onDark={setPreviewDark}
         width={width}
         wide={defaultWidth === "wide"}
         onWidth={(next) => {
@@ -293,14 +260,7 @@ function Workbench({
       />
       {/* Only the demos centre, so the toolbar never moves with them. */}
       <div className="flex flex-1 flex-col justify-center py-7">
-        <section
-          ref={block}
-          aria-label="Preview"
-          className={cn(
-            "flex flex-col text-foreground",
-            themed && cn(dark ? "dark" : "light", "mx-auto w-fit max-w-full rounded-panel bg-background p-10")
-          )}
-        >
+        <section aria-label="Preview" className="flex flex-col text-foreground">
           <div
             ref={frame}
             data-demo-stage=""
@@ -308,9 +268,6 @@ function Workbench({
             style={{ "--stage-max": maxWidth ? `${maxWidth}px` : undefined, zoom: width === "wide" ? zoom : undefined } as CSSProperties}
             className={cn(
               "mx-auto flex flex-col gap-6 [--stage-room:0px] md:has-[[data-slot=demo-row]]:[--stage-room:calc(2*(--spacing(40)+--spacing(6)))]",
-              // In the block the empty column that balances the names
-              // stays outside it, so its space is the same on every side.
-              themed && "ms-0 md:has-[[data-slot=demo-row]]:-me-[calc(--spacing(40)+--spacing(6))]",
               rowStack,
               width === "wide"
                 ? "w-[calc(var(--stage-max)+var(--stage-room))] shrink-0"
@@ -319,55 +276,11 @@ function Workbench({
                   : "w-fit max-w-full"
             )}
           >
-            <StageThemeProvider theme={themed ? (dark ? "dark" : "light") : null}>{children}</StageThemeProvider>
+            {children}
           </div>
         </section>
-        {themed && <BlockBackdrop block={block} dark={dark} />}
       </div>
     </div>
-  )
-}
-
-// Behind the panel's content, a copy of the block's colour and corner at
-// the block's place, kept there as the panel scrolls or the block resizes.
-// Where the panel's scroll fade crosses the block, the fade shows this,
-// so the block fades into its own colour and never into the page's.
-function BlockBackdrop({ block, dark }: { block: RefObject<HTMLElement | null>; dark: boolean }) {
-  const [place, setPlace] = useState<{ panel: HTMLElement; area: CSSProperties; box: CSSProperties } | null>(null)
-
-  useLayoutEffect(() => {
-    const el = block.current
-    const panel = el?.closest<HTMLElement>("[data-slot=site-panel]")
-    const viewport = el?.closest<HTMLElement>("[data-slot=scroll-progress-viewport]")
-    if (!el || !panel || !viewport) return
-    const update = () => {
-      const a = el.getBoundingClientRect()
-      const v = viewport.getBoundingClientRect()
-      const b = panel.getBoundingClientRect()
-      setPlace({
-        panel,
-        // Only inside the scrolling area, never behind the top row.
-        area: { top: v.top - b.top - panel.clientTop, left: v.left - b.left - panel.clientLeft, width: v.width, height: v.height },
-        box: { top: a.top - v.top, left: a.left - v.left, width: a.width, height: a.height },
-      })
-    }
-    update()
-    const observer = new ResizeObserver(update)
-    observer.observe(el)
-    observer.observe(panel)
-    viewport.addEventListener("scroll", update, { passive: true })
-    return () => {
-      observer.disconnect()
-      viewport.removeEventListener("scroll", update)
-    }
-  }, [block])
-
-  if (!place) return null
-  return createPortal(
-    <div aria-hidden="true" style={place.area} className="pointer-events-none absolute -z-1 overflow-hidden">
-      <div style={place.box} className={cn(dark ? "dark" : "light", "absolute rounded-panel bg-background")} />
-    </div>,
-    place.panel
   )
 }
 
