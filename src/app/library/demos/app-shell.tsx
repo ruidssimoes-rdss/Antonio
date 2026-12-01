@@ -330,7 +330,7 @@ function DockedPanelDemo() {
         >
           <div className="flex max-w-xl flex-col gap-1">
             <Text variant="eyebrow">Lesson 3 of 8</Text>
-            <PageHeaderTitle level={2}>Reading the waves</PageHeaderTitle>
+            <PageHeaderTitle level={2} size="heading">Reading the waves</PageHeaderTitle>
           </div>
           <Text>
             Before standing up, a surfer learns to read the sea: where the peak forms, which way the wave breaks and when

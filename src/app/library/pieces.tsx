@@ -2469,6 +2469,7 @@ import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components
       "On a site, align center heads a section where what follows is centred too; level sets the heading tag (one h1 a page, h2 for each section).",
       "It answers its own width: under 448px the secondary actions fold into a More menu.",
       "Leave the Breadcrumb out on top level pages.",
+      "Under an eyebrow, the title takes size=\"heading\": 18 on 24, weight 500.",
     ],
   },
   {
@@ -3474,7 +3475,7 @@ import { Text } from "@/components/ui/text"
       "A line that is not a label, a description or an error: the way to the other form, a sent message.",
       "Under a field use Field Description; for a page's subtitle use Page Header.",
       "Variants for a site: strong (a name beside its Brand Mark, a column's heading), small (the small print) and figure (one large number, like a price). A figure at size=\"display\" takes the display step, 32, for the prices on a pricing page. trim starts a line at its capitals' top, to line up with a box beside it, as a footer's column names with the Brand Mark.",
-      "eyebrow is the small label above a title: 12, weight 500, quiet, in sentence case. No uppercase and no letter spacing.",
+      "eyebrow is the small label above a title: 12, weight 500, quiet, in sentence case. No uppercase and no letter spacing. The title under it is Page Header's title at size=\"heading\", 18 on 24.",
     ],
   },
   {

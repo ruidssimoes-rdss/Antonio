@@ -100,20 +100,28 @@ function PageHeaderContent({ className, ...props }: React.ComponentProps<"div">)
 
 // level sets the heading's tag where the size's own (h1, or h2 for a
 // section) is wrong: a site's page has one h1, and each section under it an
-// h2 at the page size.
+// h2 at the page size. size "heading" is the title under an eyebrow: the
+// heading step, 18 on 24, weight 500 (spelled out, since the class merger
+// reads a named text step as a colour).
 function PageHeaderTitle({
   className,
   level,
+  size = "default",
   ...props
-}: React.ComponentProps<"h1"> & { level?: 1 | 2 | 3 }) {
+}: React.ComponentProps<"h1"> & { level?: 1 | 2 | 3; size?: "default" | "heading" }) {
   const section = React.useContext(PageHeaderSizeContext) === "section"
   const Heading = level ? (`h${level}` as const) : section ? "h2" : "h1"
   return (
     <Heading
       data-slot="page-header-title"
+      data-size={size === "heading" ? size : undefined}
       className={cn(
         "truncate font-medium text-foreground",
-        section ? "text-sm" : "text-xl tracking-tight",
+        size === "heading"
+          ? "text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-tight"
+          : section
+            ? "text-sm"
+            : "text-xl tracking-tight",
         className
       )}
       {...props}
