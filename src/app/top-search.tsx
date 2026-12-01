@@ -252,8 +252,13 @@ function TopSearch({
           align="center"
           className="w-160 max-w-[min(var(--available-width),calc(100vw-var(--spacing)*39.5))] lg:max-w-[min(var(--available-width),calc(100vw-var(--spacing)*96.5))] lg:in-data-[site-nav=collapsed]:max-w-[min(var(--available-width),calc(100vw-var(--spacing)*39.5))]"
         >
+          {/* The list's scroll box shows about ten rows (384), never more than
+              the room under the bar down to the panel's padding: the room
+              Combobox gives (to 5 above the window's foot) less the window's
+              12, the panel's border and 40 padding, and the results' borders,
+              50 in all. */}
           <div className="flex">
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 *:has-data-[slot=combobox-list]:max-h-[min(--spacing(96),calc(var(--available-height)---spacing(12.5)))]">
               <ComboboxEmpty>Nothing matches that.</ComboboxEmpty>
               <ComboboxList>
                 {(group: HitGroup) => (
