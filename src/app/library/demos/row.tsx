@@ -2,14 +2,17 @@ import type { ReactNode } from "react"
 
 import { RowAnchor } from "./row-anchor"
 
-// A demo row, three columns: the demo's name at the left, right aligned
-// against the demo in the small quiet text; the demo in the middle; an empty
-// column as wide as the name's, so the demo sits on the page's centre line.
-// Below 768 the name goes above its demo, start aligned, and the empty
-// column goes. An id lets a link open on it: with #id in the address the
-// panel scrolls to it once it has its width, its top in view, or its foot
-// with anchorAt "end". alsoAt names more anchors that open on the same row
-// (a renamed demo keeps its old link).
+// A demo row. On a page's stage (inside data-demo-stage), three columns:
+// the demo's name at the left, right aligned against the demo in the small
+// quiet text; the demo in the middle; an empty column as wide as the name's,
+// so the demo sits on the page's centre line. Below 768 the name goes above
+// its demo, start aligned, and the empty column goes. Anywhere else (the bare
+// previews, which the blocks check shoots) the row is as before: the title
+// one step above the body text in the text colour, the demo 12 under it.
+// An id lets a link open on it: with #id in the address the panel scrolls to
+// it once it has its width, its top in view, or its foot with anchorAt
+// "end". alsoAt names more anchors that open on the same row (a renamed demo
+// keeps its old link).
 function Row({
   label,
   id,
@@ -27,13 +30,15 @@ function Row({
     <div
       id={id}
       data-slot="demo-row"
-      className="grid grid-cols-1 gap-3 md:grid-cols-[--spacing(40)_minmax(0,1fr)_--spacing(40)] md:gap-x-6"
+      className="flex flex-col gap-3 in-data-[demo-stage]:grid in-data-[demo-stage]:grid-cols-1 md:in-data-[demo-stage]:grid-cols-[--spacing(40)_minmax(0,1fr)_--spacing(40)] md:in-data-[demo-stage]:gap-x-6"
     >
       {id && <RowAnchor id={id} at={anchorAt} />}
       {id && alsoAt.map((hash) => <RowAnchor key={hash} id={id} at={anchorAt} hash={hash} />)}
-      <p className="text-xs text-muted-foreground md:flex md:min-h-7 md:items-center md:justify-end md:text-right">{label}</p>
-      <div className="flex min-w-0 flex-wrap items-start gap-3 md:justify-center">{children}</div>
-      <span aria-hidden="true" className="max-md:hidden" />
+      <p className="text-base font-medium text-foreground in-data-[demo-stage]:text-xs in-data-[demo-stage]:font-normal in-data-[demo-stage]:text-muted-foreground md:in-data-[demo-stage]:flex md:in-data-[demo-stage]:min-h-7 md:in-data-[demo-stage]:items-center md:in-data-[demo-stage]:justify-end md:in-data-[demo-stage]:text-right">
+        {label}
+      </p>
+      <div className="flex flex-wrap items-start gap-3 in-data-[demo-stage]:min-w-0 md:in-data-[demo-stage]:justify-center">{children}</div>
+      <span aria-hidden="true" className="hidden md:in-data-[demo-stage]:block" />
     </div>
   )
 }
