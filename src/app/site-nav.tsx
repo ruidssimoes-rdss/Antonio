@@ -237,6 +237,16 @@ function SidebarBody({
   const onPage = Boolean(open?.pages.some(({ href }) => href === pathname))
   const list = useListUnder(sections, pathname, onPage, Boolean(still))
 
+  // Off a page the icon is out of the tab order and the row is its word, so
+  // an icon that kept focus (picked with the keyboard on a page) hands it to
+  // its row: one outline round icon and word, not the icon's square alone.
+  useEffect(() => {
+    const body = bodyRef.current
+    const icon = document.activeElement
+    if (onPage || !body || !(icon instanceof HTMLElement) || !icon.matches("[data-site-icon]") || !body.contains(icon)) return
+    body.querySelector<HTMLElement>(`[data-site-sheet] a[href="${icon.getAttribute("href")}"]`)?.focus({ preventScroll: true })
+  }, [onPage, pathname, bodyRef])
+
   return (
     <div ref={bodyRef} className="flex min-h-0 flex-1 flex-col">
     <NavList
@@ -294,7 +304,11 @@ function SidebarBody({
             className="absolute inset-0 flex flex-col justify-center pl-3"
           >
             <ScrollProgress data-site-pages className="-m-1 min-h-0 shrink">
-              <NavList hover="sidebar" className="p-1 [[data-overflowing]_&]:pr-5">
+              {/* data-fluid from the first render: a list mounted later (a new
+                  section's) inside the body's list, which has started already,
+                  would otherwise never start its own hover, and the body's
+                  hover would light its rows, hidden under the sheet. */}
+              <NavList hover="sidebar" data-fluid="" className="p-1 [[data-overflowing]_&]:pr-5">
                 {list.pages.map((page) => (
                   <NavItem
                     key={page.href}

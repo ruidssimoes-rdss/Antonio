@@ -671,6 +671,24 @@ html[data-page-nav="back"]::view-transition-new(.page) {
     border-radius 0s linear var(--duration-move);
 }
 
+/* Off a page a row is icon and word, so the word's keyboard outline runs
+   round both (the icon is out of the tab order there): Focus E's outline,
+   drawn on the word's pseudo element, which reaches back over the icon's
+   column (w-7). Selectors heavier than Focus E's, which comes later. */
+[data-site-body="index"] [data-site-sheet] a[data-slot="site-word"]:focus-visible {
+  outline: none;
+}
+
+[data-site-body="index"] [data-site-sheet] a[data-slot="site-word"]:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 calc(var(--spacing) * -7);
+  border-radius: var(--radius-md);
+  outline: var(--size-focus) solid var(--ring);
+  outline-offset: 1px;
+  pointer-events: none;
+}
+
 [data-site-body][data-still] :is([data-site-layers], [data-site-sheet], [data-site-list], [data-site-icon]) {
   transition: none;
 }

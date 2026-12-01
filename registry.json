@@ -397,6 +397,18 @@
         "[data-site-body=\"page\"] [data-site-icon]": {
           "transition": "color var(--duration-quick),\n    background-color var(--duration-quick),\n    border-radius 0s linear var(--duration-move)"
         },
+        "[data-site-body=\"index\"] [data-site-sheet] a[data-slot=\"site-word\"]:focus-visible": {
+          "outline": "none"
+        },
+        "[data-site-body=\"index\"] [data-site-sheet] a[data-slot=\"site-word\"]:focus-visible::after": {
+          "content": "\"\"",
+          "position": "absolute",
+          "inset": "0 0 0 calc(var(--spacing) * -7)",
+          "border-radius": "var(--radius-md)",
+          "outline": "var(--size-focus) solid var(--ring)",
+          "outline-offset": "1px",
+          "pointer-events": "none"
+        },
         "[data-site-body][data-still] :is([data-site-layers], [data-site-sheet], [data-site-list], [data-site-icon])": {
           "transition": "none"
         },
