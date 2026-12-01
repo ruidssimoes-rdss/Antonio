@@ -274,7 +274,7 @@ function DockedPanelDemo() {
   const [language, setLanguage] = React.useState("pt")
   const [speed, setSpeed] = React.useState("1x")
   return (
-    <Row label="Docked panel: a lesson with Coach notes beside it" id="docked-panel">
+    <Row label="Docked panel: a lesson with Coach notes beside it" id="docked-panel" anchorAt="end">
       <StripBox>
         <AppShell
           id="mare-lesson-demo"
