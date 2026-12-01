@@ -55,7 +55,7 @@ import { TopSearch } from "./top-search"
 const navKey = "antonio:site-nav"
 
 const dim =
-  "pointer-events-none absolute inset-0 bg-scrim/60 opacity-0 transition-opacity duration-quick ease-even motion-reduce:transition-none"
+  "pointer-events-none absolute inset-0 bg-scrim/60 opacity-0 transition-[opacity,backdrop-filter] duration-quick ease-even motion-reduce:transition-none"
 const mainId = "site-main"
 
 // Folding and unfolding move nothing in the sidebar: the panel's start edge
@@ -164,10 +164,12 @@ function Crumbs({ sections }: { sections: SiteSection[] }) {
 function SiteShell({
   sections,
   index,
+  art,
   children,
 }: {
   sections: SiteSection[]
   index: SearchIndex
+  art: Record<string, ReactNode>
   children: ReactNode
 }) {
   const pathname = usePathname()
@@ -220,9 +222,10 @@ function SiteShell({
       </a>
 
       {/* While the top row's search is open, the page behind it dims a
-          little (the scrim at 60 percent, no blur): this layer under the panel, and one
-          inside it under the top row. */}
-      <div aria-hidden="true" className={cn(dim, "z-5", searching && "pointer-events-auto opacity-100")} />
+          little (the scrim at 60 percent) and blurs by the smallest step,
+          the Dialog backdrop's: this layer under the panel, and one inside
+          it under the top row. Both come and go together. */}
+      <div aria-hidden="true" className={cn(dim, "z-5", searching && "pointer-events-auto opacity-100 backdrop-blur-xs")} />
 
       {/* The sidebar's room: its width is what moves on a fold. */}
       <div data-site-side="" className="hidden h-full shrink-0 md:block md:w-7 lg:w-64 lg:in-data-[site-nav=collapsed]:w-7">
@@ -234,7 +237,7 @@ function SiteShell({
         data-slot="site-panel"
         className="relative z-10 flex min-w-0 flex-1 flex-col overflow-hidden bg-background md:rounded-panel md:border md:border-border"
       >
-        <div aria-hidden="true" className={cn(dim, "z-20", searching && "pointer-events-auto opacity-100")} />
+        <div aria-hidden="true" className={cn(dim, "z-20", searching && "pointer-events-auto opacity-100 backdrop-blur-xs")} />
         <main id={mainId} tabIndex={-1} className="flex min-h-0 flex-1 flex-col outline-none">
           <div
             data-slot="app-shell-top"
@@ -253,7 +256,7 @@ function SiteShell({
               </Button>
               <PageHeader look="toprow" className="min-w-0 flex-1">
                 <Crumbs sections={sections} />
-                <TopSearch index={index} current={current} onOpenChange={setSearching} />
+                <TopSearch index={index} sections={sections} art={art} current={current} onOpenChange={setSearching} />
                 <div ref={setSlot} data-slot="page-header-actions" className="flex shrink-0 items-center gap-2">
                   <PieceSearch
                     index={index}
@@ -304,11 +307,14 @@ function SiteShell({
 function SiteFrame({
   sections,
   index,
+  art,
   header,
   children,
 }: {
   sections: SiteSection[]
   index: SearchIndex
+  // The Foundations and Motion drawings for the search preview (searchArt).
+  art: Record<string, ReactNode>
   header: ReactNode
   children: ReactNode
 }) {
@@ -322,7 +328,7 @@ function SiteFrame({
       </>
     )
   return (
-    <SiteShell sections={sections} index={index}>
+    <SiteShell sections={sections} index={index} art={art}>
       {children}
     </SiteShell>
   )

@@ -448,5 +448,5 @@ function SiteRail({ sections, onExpand }: { sections: SiteSection[]; onExpand: (
   )
 }
 
-export { SiteNav, SiteRail, sectionOf }
+export { SiteNav, SiteRail, sectionIcons, sectionOf }
 export type { SiteSection, SitePage }
