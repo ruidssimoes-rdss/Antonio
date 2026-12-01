@@ -25,10 +25,12 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { SearchInput } from "@/components/ui/search-input"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
 import { Row, rowColumns } from "@/app/library/demos/row"
 
 import { ColourRoles, type Pair } from "./colour-roles"
+import { IconBrowser } from "./icon-browser"
 import { LayoutShell } from "./layout-shell"
 import { stepOf, theme } from "./theme"
 
@@ -641,6 +643,38 @@ function IconsSpecimen() {
           </div>
         </Row>
       ))}
+      <Row label="Stroke: 1px at any size">
+        <div className="flex min-h-7 items-center gap-5">
+          <PaletteIcon className="size-4" />
+          <PaletteIcon className="size-12" />
+        </div>
+      </Row>
+      <Row label="In a Button">
+        <div className="flex flex-wrap items-center gap-3">
+          <Button variant="secondary">
+            <PencilIcon data-icon="inline-start" />
+            Edit lesson
+          </Button>
+          <Button variant="secondary" size="sm">
+            <CopyIcon data-icon="inline-start" />
+            Copy link
+          </Button>
+        </div>
+      </Row>
+      <Row label="Icon only: give it a name">
+        <div className="flex flex-col items-start gap-2.5">
+          <Tooltip>
+            <TooltipTrigger render={<Button variant="ghost" size="icon" aria-label="Delete booking" />}>
+              <TrashIcon />
+            </TooltipTrigger>
+            <TooltipContent>Delete booking</TooltipContent>
+          </Tooltip>
+          <Caption>An icon only Button needs an accessible name: aria-label, and the same words in its Tooltip.</Caption>
+        </div>
+      </Row>
+      <Row label="Every icon">
+        <IconBrowser />
+      </Row>
     </div>
   )
 }
