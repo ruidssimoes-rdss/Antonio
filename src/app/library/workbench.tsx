@@ -310,7 +310,7 @@ function Workbench({
               "mx-auto flex flex-col gap-6 [--stage-room:0px] md:has-[[data-slot=demo-row]]:[--stage-room:calc(2*(--spacing(40)+--spacing(6)))]",
               // In the block the empty column that balances the names
               // stays outside it, so its space is the same on every side.
-              themed && "md:has-[[data-slot=demo-row]]:-me-[calc(--spacing(40)+--spacing(6))]",
+              themed && "ms-0 md:has-[[data-slot=demo-row]]:-me-[calc(--spacing(40)+--spacing(6))]",
               rowStack,
               width === "wide"
                 ? "w-[calc(var(--stage-max)+var(--stage-room))] shrink-0"
@@ -333,39 +333,40 @@ function Workbench({
 // Where the panel's scroll fade crosses the block, the fade shows this,
 // so the block fades into its own colour and never into the page's.
 function BlockBackdrop({ block, dark }: { block: RefObject<HTMLElement | null>; dark: boolean }) {
-  const [place, setPlace] = useState<{ panel: HTMLElement; box: CSSProperties } | null>(null)
+  const [place, setPlace] = useState<{ panel: HTMLElement; area: CSSProperties; box: CSSProperties } | null>(null)
 
   useLayoutEffect(() => {
     const el = block.current
     const panel = el?.closest<HTMLElement>("[data-slot=app-shell-panel]")
     const viewport = el?.closest<HTMLElement>("[data-slot=scroll-progress-viewport]")
-    if (!el || !panel) return
+    if (!el || !panel || !viewport) return
     const update = () => {
       const a = el.getBoundingClientRect()
+      const v = viewport.getBoundingClientRect()
       const b = panel.getBoundingClientRect()
       setPlace({
         panel,
-        box: { top: a.top - b.top - panel.clientTop, left: a.left - b.left - panel.clientLeft, width: a.width, height: a.height },
+        // Only inside the scrolling area, never behind the top row.
+        area: { top: v.top - b.top - panel.clientTop, left: v.left - b.left - panel.clientLeft, width: v.width, height: v.height },
+        box: { top: a.top - v.top, left: a.left - v.left, width: a.width, height: a.height },
       })
     }
     update()
     const observer = new ResizeObserver(update)
     observer.observe(el)
     observer.observe(panel)
-    viewport?.addEventListener("scroll", update, { passive: true })
+    viewport.addEventListener("scroll", update, { passive: true })
     return () => {
       observer.disconnect()
-      viewport?.removeEventListener("scroll", update)
+      viewport.removeEventListener("scroll", update)
     }
   }, [block])
 
   if (!place) return null
   return createPortal(
-    <div
-      aria-hidden="true"
-      style={place.box}
-      className={cn(dark ? "dark" : "light", "pointer-events-none absolute -z-1 rounded-panel bg-background")}
-    />,
+    <div aria-hidden="true" style={place.area} className="pointer-events-none absolute -z-1 overflow-hidden">
+      <div style={place.box} className={cn(dark ? "dark" : "light", "absolute rounded-panel bg-background")} />
+    </div>,
     place.panel
   )
 }
