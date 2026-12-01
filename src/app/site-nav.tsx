@@ -321,7 +321,9 @@ function SidebarBody({
             <NavItem
               key={href}
               look="plain"
-              active={pathname === href}
+              // On a page the section's word keeps its fill, so that part of
+              // the selected row leaves with the sheet.
+              active={pathname === href || (onPage && open?.href === href)}
               data-slot="site-word"
               render={<Link href={href} onClick={onPicked} />}
               className="shrink-0 rounded-s-none ps-2"
