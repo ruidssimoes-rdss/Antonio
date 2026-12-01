@@ -241,7 +241,9 @@
    by its border only. --sidebar-hover is the hover inside sidebars, the
    section sidebars' step.
    --sheet is the app panel in App Shell's Strip look, the one surface
-   inside the app: Day the card surface; Night antonio 900, two steps above
+   inside the app: Day pure white, #ffffff, since Batch 30 (the off white
+   read stained beside the page; this is the one place in the theme where
+   white is allowed); Night antonio 900, two steps above
    the Night page, so the panel lifts off the sidebar's page colour (the
    tokens that share 900 move a step up inside it, below).
    --bubble-tint and --bubble-tint-hover are the Primary-tinted bubble.
@@ -337,7 +339,7 @@
   --foreground: #353535;
   --card: #fcfcfb;
   --card-foreground: #353535;
-  --sheet: var(--card);
+  --sheet: #ffffff; /* the Day app panel: the one place white is allowed */
   --popover: #fcfcfb;
   --popover-foreground: #353535;
   --primary: #353535;
