@@ -33,7 +33,6 @@ const modes = [
 
 function MenuDemo() {
   return (
-    <>
     <Row label="Dropdown Menu">
       <DropdownMenu>
         <DropdownMenuTrigger render={<Button variant="secondary" />}>
@@ -87,9 +86,8 @@ function MenuDemo() {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+      <p className="basis-full text-xs text-muted-foreground">Opens out of its button and pours back in.</p>
     </Row>
-    <p className="text-xs text-muted-foreground">Opens out of its button and pours back in.</p>
-    </>
   )
 }
 
