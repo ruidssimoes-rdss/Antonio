@@ -242,10 +242,14 @@
    --sidebar is the page background, as on the site: a sidebar is set apart
    by its border only. --sidebar-hover is the hover inside sidebars, the
    section sidebars' step.
+   Day base: the page, card, popover, sidebar and tooltip are white,
+   #ffffff, since Batch 30b (the off white antonio 50 read yellow beside
+   white), and so is the text on a dark fill; the warm greys start at the
+   first step above it.
    --sheet is the app panel in App Shell's Strip look, the one surface
-   inside the app: Day pure white, #ffffff, since Batch 30 (the off white
-   read stained beside the page; this is the one place in the theme where
-   white is allowed); Night antonio 900, two steps above
+   inside the app: Day white, #ffffff, since Batch 30, so in Day the panel
+   and the page are one colour and the panel shows by its border alone;
+   Night antonio 900, two steps above
    the Night page, so the panel lifts off the sidebar's page colour (the
    tokens that share 900 move a step up inside it, below).
    --bubble-tint and --bubble-tint-hover are the Primary-tinted bubble.
@@ -257,7 +261,7 @@
 
 /* The antonio scale, the same in Day and Night. */
 :root {
-  --antonio-50: #fcfcfb;
+  --antonio-50: #fcfcfb; /* kept; Day surfaces no longer use it (white since Batch 30b) */
   --antonio-100: #f8f8f7;
   --antonio-150: #f5f5f4;
   --antonio-200: #efefee;
@@ -337,15 +341,15 @@
 
 :root,
 .light {
-  --background: #fcfcfb;
+  --background: #ffffff;
   --foreground: #353535;
-  --card: #fcfcfb;
+  --card: #ffffff;
   --card-foreground: #353535;
-  --sheet: #ffffff; /* the Day app panel: the one place white is allowed */
-  --popover: #fcfcfb;
+  --sheet: #ffffff; /* the Day app panel, white like the page since Batch 30b */
+  --popover: #ffffff;
   --popover-foreground: #353535;
   --primary: #353535;
-  --primary-foreground: #fcfcfb;
+  --primary-foreground: #ffffff;
   --secondary: #efefee;
   --secondary-foreground: #353535;
   --muted: #f8f8f7;
@@ -373,17 +377,17 @@
   --chart-4: #494948;
   --chart-5: #353535;
   --radius: 0.375rem;
-  --sidebar: #fcfcfb;
+  --sidebar: #ffffff;
   --sidebar-hover: #f5f5f4;
   --sidebar-foreground: #353535;
   --sidebar-primary: #353535;
-  --sidebar-primary-foreground: #fcfcfb;
+  --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #efefee;
   --sidebar-accent-foreground: #353535;
   --sidebar-border: #eaeae9;
   --sidebar-ring: #353535;
   --selected: #efefee;
-  --tooltip: #fcfcfb;
+  --tooltip: #ffffff;
   --tooltip-foreground: #353535;
   --tooltip-border: #e2e2e1;
   --track: #efefee;
@@ -762,7 +766,7 @@ tr[tabindex]:focus-visible {
 */
 .brand-sample {
   --brand: #0f766e;
-  --brand-foreground: #fcfcfb;
+  --brand-foreground: #ffffff;
   --primary: var(--brand);
   --primary-foreground: var(--brand-foreground);
   --ring: var(--brand);

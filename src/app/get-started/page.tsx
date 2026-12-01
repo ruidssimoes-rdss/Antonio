@@ -42,7 +42,7 @@ function Commands({ title, lines }: { title: string; lines: string[] }) {
 
 const brandTokens = `:root, .light {
   --brand: #0f766e;
-  --brand-foreground: #fcfcfb;
+  --brand-foreground: #ffffff;
 }
 
 .dark {
