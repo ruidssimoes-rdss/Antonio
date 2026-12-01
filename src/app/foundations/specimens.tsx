@@ -234,7 +234,7 @@ function TypeSpecimen() {
         <div className="flex flex-col">
           {code.map(({ spec, className, use }) => (
             <div key={spec} className={cell}>
-              <span className={cn("truncate", className)}>--size-row: 30px;</span>
+              <span className={cn("truncate", className)}>--size-row: 28px;</span>
               <span className="text-sm text-muted-foreground tabular-nums">{spec}</span>
               <span className="text-sm text-muted-foreground">{use}</span>
             </div>

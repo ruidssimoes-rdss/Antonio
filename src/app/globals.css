@@ -168,7 +168,7 @@
 @theme {
   /* Rows: a row in a menu, select, combobox or list, and the hover mark
      that slides from row to row. A menu's group label. */
-  --size-row: 30px;
+  --size-row: 28px;
   --size-row-label: 26px;
   /* Small pills: the header tabs, the Library's view switch, the icon
      lab's buttons and the Slider's value tag. */
