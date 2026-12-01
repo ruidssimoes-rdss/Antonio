@@ -24,13 +24,13 @@ function StatusDotDemo() {
         </div>
       </Row>
       <Row label="In a list">
-        <ul className="flex w-72 flex-col gap-2 text-sm">
+        <ul className="flex w-72 flex-col gap-0.5 text-sm">
           {[
             { name: "Maré 2.4", tone: "info", status: "In review" },
             { name: "Help centre", tone: "success", status: "Live" },
             { name: "Tide sync", tone: "destructive", status: "Failed" },
           ].map((row) => (
-            <li key={row.name} className="flex items-center justify-between">
+            <li key={row.name} className="flex h-7 items-center justify-between">
               <span>{row.name}</span>
               <StatusDot tone={row.tone as "info" | "success" | "destructive"} className="text-muted-foreground">
                 {row.status}

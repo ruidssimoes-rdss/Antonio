@@ -38,4 +38,10 @@ function buildPrompt({ name, use, code }: { name: string; use: string[]; code: s
   return parts.join("\n\n")
 }
 
-export { buildPrompt, splitImports }
+// The code's file name in a page's Code popover: the page's slug, .tsx for
+// a component sample and .css for a token sheet.
+function codeFile(slug: string, code: string) {
+  return `${slug}.${/^import |className=|<[A-Z]/m.test(code) ? "tsx" : "css"}`
+}
+
+export { buildPrompt, splitImports, codeFile }

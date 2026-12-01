@@ -99,9 +99,9 @@ function BrandSample() {
 export default function GetStarted() {
   return (
     <PageTransition>
-      <main data-page-content className="mx-auto w-full max-w-(--size-page-gutters) px-6 pt-10 pb-24">
-        <h1 className="text-sm font-medium">Get started</h1>
-        <div className="mt-10 grid gap-x-10 gap-y-12 lg:grid-cols-2">
+      <div data-page-content className="mx-auto w-full max-w-(--size-page)">
+        <h1 className="sr-only">Get started</h1>
+        <div className="grid gap-x-10 gap-y-12 lg:grid-cols-2">
           <Step n={1} title="Add António">
             <p className={prose}>
               {installerPublished
@@ -155,7 +155,7 @@ export default function GetStarted() {
               <Link href="/library/button.md">/library/button.md</Link>.
             </p>
             <p className={prose}>
-              On every Library, Foundations and Motion page, Copy prompt in the code panel copies a ready prompt: the
+              On every Library, Foundations, Motion and Blocks page, Copy prompt at the top of the page copies a ready prompt: the
               install command, the imports, when to use the piece, its code and the one rule, tokens and pieces only.
             </p>
             <p className={prose}>
@@ -167,7 +167,7 @@ export default function GetStarted() {
         <p className="mt-16 text-xs text-muted-foreground">
           António is built on open source work. <Link href="/credits">Credits</Link>
         </p>
-      </main>
+      </div>
     </PageTransition>
   )
 }

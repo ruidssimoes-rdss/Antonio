@@ -36,15 +36,17 @@ function ActionBarDemo() {
 
   return (
     <Row label="Pick rows to show the bar; close or Escape clears the selection">
-      <div className="relative h-80 w-lg max-w-full overflow-hidden rounded-xl border">
-        <ul ref={list} aria-label="Lessons" className="flex flex-col p-1.5">
+      {/* Rows at the nav list's size (NavItem's h-7, NavList's gap-0.5); the
+          frame's foot (pb-16) is the bar's room: 12 under it, its 42, 10 clear. */}
+      <div className="relative w-lg max-w-full overflow-hidden rounded-xl border pb-16">
+        <ul ref={list} aria-label="Lessons" className="flex flex-col gap-0.5 p-1.5">
           {lessons.map((lesson) => {
             const on = picked.includes(lesson.id)
             return (
               <li key={lesson.id}>
                 <label
                   data-selected={on || undefined}
-                  className="flex h-10 items-center gap-3 rounded-md px-2.5 text-sm transition-colors duration-quick hover:bg-muted data-selected:bg-selected"
+                  className="flex h-7 items-center gap-3 rounded-md px-2.5 text-sm transition-colors duration-quick hover:bg-muted data-selected:bg-selected"
                 >
                   <Checkbox
                     checked={on}

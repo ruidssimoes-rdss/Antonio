@@ -3,21 +3,29 @@
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, type ReactNode } from "react"
+import { cn } from "cn"
 
 import { PageTransition } from "@/app/page-transition"
+import { PageActions } from "@/app/site-shell"
 
 import { Workbench } from "./workbench"
 
 type Neighbour = { href: string; name: string }
 
-// One piece page: a title row (name / description), the workbench with the
-// preview and its code, then the previous and next pieces.
+// One piece page, a column of the page's width centred in the panel and as
+// tall as the panel's body: the stage (its toolbar at the top, the demos
+// centred top to bottom in the space under it), a page's lab, then the
+// previous and next pieces at the body's foot. Taller than the body, it
+// starts under the top row and scrolls. No visible heading: the top row's breadcrumb names the page,
+// and an h1 stays for screen readers. Copy prompt and Install sit in the
+// top row.
 function PieceView({
   previewHref,
+  file,
   name,
-  description,
   code,
   prompt,
+  install,
   prev,
   next,
   tall,
@@ -26,22 +34,25 @@ function PieceView({
   children,
 }: {
   previewHref: string | null
+  // The code's file name in the Code popover.
+  file: string
   tall?: boolean
   // The width the preview opens at.
   defaultWidth?: "phone" | "tablet" | "full" | "wide"
-  // Under the workbench, before Previous and Next: a page's lab.
+  // Under the stage, before Previous and Next: a page's lab.
   foot?: ReactNode
   name: string
-  description: string
   code: string
   prompt: string
+  // The command Install copies.
+  install: string
   prev: Neighbour
   next: Neighbour
   children: ReactNode
 }) {
   const router = useRouter()
 
-  // Option (Alt) with the left and right arrows walks the sidebar order,
+  // Option (Alt) with the left and right arrows walks the nav order,
   // except while typing, where those keys move the caret by word.
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -64,20 +75,17 @@ function PieceView({
   // The page's content leaves and arrives as one on a page change.
   return (
     <PageTransition key={name}>
-      <div data-page-content className="flex flex-col">
-        <h1 className="truncate text-sm" title={`${name} / ${description}`}>
-          <span className="font-medium text-foreground">{name}</span>
-          <span className="mx-2 text-muted-foreground">/</span>
-          <span className="text-muted-foreground">{description}</span>
-        </h1>
+      <div data-page-content className="mx-auto flex w-full max-w-(--size-page) flex-1 flex-col">
+        <h1 className="sr-only">{name}</h1>
+        <PageActions prompt={prompt} install={install} />
 
-        <Workbench previewHref={previewHref} code={code} prompt={prompt} tall={tall} defaultWidth={defaultWidth}>
+        <Workbench previewHref={previewHref} file={file} code={code} tall={tall} defaultWidth={defaultWidth}>
           {children}
         </Workbench>
 
         {foot}
 
-        <nav aria-label="Pieces" className="mt-7 flex items-center justify-between gap-4 text-sm">
+        <nav aria-label="Pieces" className={cn("flex items-center justify-between gap-4 text-sm", foot && "mt-7")}>
           <Link href={prev.href} rel="prev" className="rounded-md text-muted-foreground hover:text-foreground">
             ‹ {prev.name}
           </Link>

@@ -4,6 +4,7 @@ import { LayersIcon, LayoutBentoIcon, LibraryIcon, MotionRingIcon, type IconComp
 import { AnimatedIcon, type AnimatedIconName } from "@/components/ui/animated-icon"
 import { Button } from "@/components/ui/button"
 import { CopyButton } from "@/components/ui/copy-button"
+import { Row } from "@/app/library/demos/row"
 
 // Animated icons, the rule (Batch 14, from the Batch 11 lab). What is live:
 // the header's four tab icons, at their real 14px in a dock built like the
@@ -33,9 +34,8 @@ const notAllowed = [
 
 function AnimatedIconsStage() {
   return (
-    <div className="flex flex-col gap-8">
-      <section className="flex flex-col gap-4">
-        <h2 className="text-sm font-medium">Header tab icons, 14px, in a dock like the header&apos;s</h2>
+    <>
+      <Row label="Header tab icons, 14px, in a dock like the header's">
         <div className="flex items-center gap-6">
           <div className="flex h-7 items-center gap-0.5 rounded-lg border border-border p-0.5">
             {tabs.map(({ name, label }) => (
@@ -57,10 +57,9 @@ function AnimatedIconsStage() {
             ))}
           </div>
         </div>
-      </section>
+      </Row>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-sm font-medium">The same at 28px</h2>
+      <Row label="The same at 28px">
         <div className="flex flex-wrap items-center gap-6">
           {tabs.map(({ name, label, Static }) => (
             <div key={name} className="flex items-center gap-2">
@@ -71,18 +70,17 @@ function AnimatedIconsStage() {
             </div>
           ))}
         </div>
-      </section>
+      </Row>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-sm font-medium">Copy Button: copy to capture</h2>
+      <Row label="Copy Button: copy to capture">
         <div className="flex items-center gap-4">
           <CopyButton value="MR-4820" label="Copy booking code" />
           <CopyButton value="MR-4820" showLabel />
         </div>
-      </section>
+      </Row>
 
-      <section className="flex flex-col gap-3 text-sm">
-        <h2 className="font-medium">Where they may go</h2>
+      <Row label="Where they may go">
+        <div className="flex w-full flex-col gap-3 text-sm">
         <p className="text-muted-foreground">
           One gesture per icon, played once on hover or focus, 300 to 400 on the drum and even curves. Never loops. Reduced motion: no motion at all.
         </p>
@@ -107,8 +105,9 @@ function AnimatedIconsStage() {
         <p className="text-muted-foreground">
           Live today: the header tabs and every copy to capture swap. Tiles and empty states have no gestures yet, so their icons stay still until they do.
         </p>
-      </section>
-    </div>
+        </div>
+      </Row>
+    </>
   )
 }
 

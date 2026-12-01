@@ -111,6 +111,9 @@
   --radius-2xl: 16px;
   --radius-3xl: 20px;
   --radius-4xl: 24px;
+  /* The site shell's panel (Batch 31): the value of --radius-lg. App Shell
+     keeps its own corner. */
+  --radius-panel: 6px;
   --ease-drum: var(--ease-drum);
   --ease-even: var(--ease-even);
 }
@@ -252,9 +255,8 @@
    --sheet is the app panel in App Shell's Strip look, the one surface
    inside the app: Day white, #ffffff, since Batch 30, so in Day the panel
    and the page are one colour and the panel shows by its border alone;
-   Night antonio 900, two steps above
-   the Night page, so the panel lifts off the sidebar's page colour (the
-   tokens that share 900 move a step up inside it, below).
+   Night the same rule since Batch 31e: antonio 975, the Night page's step,
+   so borders, fields and fills inside it keep the page's values.
    --bubble-tint and --bubble-tint-hover are the Primary-tinted bubble.
    Cobalt: Rui's blue, oklch(0.56 0.219 263) in Day (#2867f2; a step darker than his #3373FF since Batch 11, to read at 4.5:1), an accent for "look here, nothing
    is wrong" (today in calendars, the New and Updated tags). Night keeps
@@ -410,7 +412,7 @@
   --foreground: #e2e2e1;
   --card: #1f1f1e;
   --card-foreground: #e2e2e1;
-  --sheet: var(--antonio-900);
+  --sheet: var(--antonio-975);
   --popover: #2b2b2b;
   --popover-foreground: #e2e2e1;
   --primary: #e2e2e1;
@@ -464,20 +466,6 @@
   --scrim: rgb(25 25 24 / 10%);
   --bubble-tint: oklch(from var(--primary) 0.3 calc(c * 0.4) h);
   --bubble-tint-hover: oklch(from var(--primary) 0.35 calc(c * 0.5) h);
-}
-
-/* Night inside the app panel: the panel is antonio 900, the value of the
-   Night border, field edge, Secondary fill, track and selected fill, so
-   inside it those move one step up the scale and still show on it. Popups
-   open outside the panel and keep the page's values. */
-.dark [data-slot="app-shell-panel"] {
-  --border: var(--antonio-875);
-  --input: var(--antonio-875);
-  --secondary: var(--antonio-875);
-  --muted: var(--antonio-875);
-  --track: var(--antonio-875);
-  --selected: var(--antonio-875);
-  --control-edge: var(--antonio-850);
 }
 
 @layer base {
@@ -560,17 +548,6 @@ html[data-page-nav="back"] {
   animation: page-in var(--page-in-duration) var(--ease-drum) var(--duration-overlay) both;
 }
 
-/* The sidebar only fades, when it comes or goes with its section. */
-::view-transition-old(.page-side) {
-  animation: page-out var(--duration-overlay) var(--ease-even) both;
-  --page-out: 0px;
-}
-
-::view-transition-new(.page-side) {
-  animation: page-in var(--duration-quick) var(--ease-drum) var(--duration-overlay) both;
-  --page-in: 0px;
-}
-
 @keyframes page-out {
   to {
     opacity: 0;
@@ -585,9 +562,159 @@ html[data-page-nav="back"] {
   }
 }
 
+/* The side each page moves to, in plain numbers on the transition's own
+   layers too, so the direction never rests on the variables above reaching
+   them. */
+html[data-page-nav="forward"]::view-transition-old(.page) {
+  animation-name: page-out-forward;
+}
+
+html[data-page-nav="forward"]::view-transition-new(.page) {
+  animation-name: page-in-forward;
+  animation-duration: var(--duration-move);
+}
+
+html[data-page-nav="back"]::view-transition-old(.page) {
+  animation-name: page-out-back;
+}
+
+html[data-page-nav="back"]::view-transition-new(.page) {
+  animation-name: page-in-back;
+  animation-duration: var(--duration-move);
+}
+
+@keyframes page-out-forward {
+  to {
+    opacity: 0;
+    translate: -8px 0;
+  }
+}
+
+@keyframes page-in-forward {
+  from {
+    opacity: 0;
+    translate: 12px 0;
+  }
+}
+
+@keyframes page-out-back {
+  to {
+    opacity: 0;
+    translate: 8px 0;
+  }
+}
+
+@keyframes page-in-back {
+  from {
+    opacity: 0;
+    translate: -12px 0;
+  }
+}
+
 /* Clicks go to the live page while a change runs. */
 ::view-transition {
   pointer-events: none;
+}
+
+/* Site nav (src/app/site-nav.tsx, site-shell.tsx). The sidebar's body has
+   two layers beside the column of section icons: the section's page list
+   underneath, which never moves, and the sheet of words over it. Every
+   change below runs on the new state's own transition, so each layer is
+   shown at once when a slide starts and hidden only once it has ended.
+   Into a page (data-site-body="page"): the sheet slides toward the start
+   by its own width, 300 on the drum curve, clipped at the icons' column,
+   then hides; the list shows at once; the selected icon's end corners
+   round once the sheet has gone. Back to an index: the sheet shows at
+   once, in the sidebar's colour, and slides back over the list on the even
+   curve; then the list hides, the sheet's colour clears so the row hover
+   under it shows, and the clip lets the rows' focus outline run past the
+   icons' edge. Reduced motion and the Sheet (data-still): at once. */
+[data-site-layers] {
+  clip-path: inset(-8px -8px -8px 0);
+}
+
+[data-site-body="index"] [data-site-layers] {
+  clip-path: inset(-8px -8px -8px -40px);
+  transition: clip-path 0s linear var(--duration-move);
+}
+
+[data-site-sheet] {
+  background-color: transparent;
+  transition:
+    translate var(--duration-move) var(--ease-even),
+    background-color 0s linear var(--duration-move);
+}
+
+[data-site-body="page"] [data-site-sheet] {
+  translate: -100% 0;
+  visibility: hidden;
+  background-color: var(--sidebar);
+  transition:
+    translate var(--duration-move) var(--ease-drum),
+    visibility 0s linear var(--duration-move);
+}
+
+[data-site-body="index"] [data-site-list] {
+  visibility: hidden;
+  transition: visibility 0s linear var(--duration-move);
+}
+
+[data-site-body="index"] [data-site-icon] {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+[data-site-body="page"] [data-site-icon] {
+  transition:
+    color var(--duration-quick),
+    background-color var(--duration-quick),
+    border-radius 0s linear var(--duration-move);
+}
+
+/* Off a page a row is icon and word, so the word's keyboard outline runs
+   round both (the icon is out of the tab order there): Focus E's outline,
+   drawn on the word's pseudo element, which reaches back over the icon's
+   column (w-7). Selectors heavier than Focus E's, which comes later. */
+[data-site-body="index"] [data-site-sheet] a[data-slot="site-word"]:focus-visible {
+  outline: none;
+}
+
+[data-site-body="index"] [data-site-sheet] a[data-slot="site-word"]:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 calc(var(--spacing) * -7);
+  border-radius: var(--radius-md);
+  outline: var(--size-focus) solid var(--ring);
+  outline-offset: 1px;
+  pointer-events: none;
+}
+
+[data-site-body][data-still] :is([data-site-layers], [data-site-sheet], [data-site-list], [data-site-icon]) {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-site-body] :is([data-site-layers], [data-site-sheet], [data-site-list], [data-site-icon]) {
+    transition: none;
+  }
+}
+
+/* Folding: the sidebar's room narrows to the rail (or widens back) while
+   the panel, above it, travels over the full sidebar, which stays as it is.
+   Once folded the full sidebar hides and the rail takes its place, the
+   icons where they were. */
+html[data-site-nav-moving] [data-site-side] {
+  transition: width var(--duration-move) var(--ease-even);
+}
+
+@media (min-width: 1024px) {
+  html[data-site-nav="collapsed"]:not([data-site-nav-moving]) [data-site-nav-full] {
+    display: none;
+  }
+
+  html[data-site-nav="collapsed"]:not([data-site-nav-moving]) [data-site-rail] {
+    display: flex;
+  }
 }
 
 /* Icon strokes draw at 1 CSS px at any icon size. */

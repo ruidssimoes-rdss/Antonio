@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 
 import { Tile } from "@/components/tile"
-import { PageScrollProgress } from "@/components/ui/scroll-progress"
 import { PageTransition } from "@/app/page-transition"
 
 import { foundations } from "./foundations"
@@ -17,9 +16,9 @@ export const metadata: Metadata = {
 export default function Foundations() {
   return (
     <PageTransition>
-      <main data-page-content className="mx-auto w-full max-w-(--size-page-gutters) px-6 pt-10 pb-24">
-        <h1 className="text-sm font-medium">Foundations</h1>
-        <ul className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+      <div data-page-content className="mx-auto w-full max-w-(--size-page)">
+        <h1 className="sr-only">Foundations</h1>
+        <ul className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
           {foundations.map(({ slug, name, why, Art }) => (
             <li key={slug} className="min-w-0">
               <Tile href={`/foundations/${slug}`} name={name} caption={why}>
@@ -28,8 +27,7 @@ export default function Foundations() {
             </li>
           ))}
         </ul>
-        <PageScrollProgress />
-      </main>
+      </div>
     </PageTransition>
   )
 }
