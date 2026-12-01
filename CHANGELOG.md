@@ -1,3 +1,4 @@
+1 Dec 2026. Batch 30c: in App Shell's foot, a row's label and icon dim to 50 percent while its action button is hovered or keyboard focused. Report in docs/briefs/REPORT-batch30c.md.
 1 Dec 2026. Batch 30b: the Day base is white (#ffffff: page, card, popover, sidebar, tooltip and the text on dark fills; Night unchanged); the title under an eyebrow is 18 on 24 (new --text-heading step, Page Header title size "heading"); App Shell foot rows take an action, and the foot demo is the account row with the theme as an icon button. Report in docs/briefs/REPORT-batch30b.md.
 1 Dec 2026. Batch 30 report in docs/briefs/REPORT-batch30.md: Rui's checklist with links, the measurements, the moved baselines, the check script's real output and the calls made.
 1 Dec 2026. Batch 30, marks: Updated for Text and App Shell; their Batch 25 and Batch 29 entries cleared.
