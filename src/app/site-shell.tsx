@@ -76,15 +76,20 @@ function TopRowActions({ children }: { children: ReactNode }) {
 
 // Copy prompt (secondary) and Install (primary), each reading "Copied" for a
 // moment. Below 448 of the row's own width Page Header Actions folds Copy
-// prompt into its More menu. WIRE: each page type passes its own install
+// prompt into its More menu. With no prompt (block pages, which keep their
+// own Copy prompt in their code header) Install shows alone. WIRE: each page type passes its own install
 // command, from src/app/get-started/install.ts.
-function PageActions({ prompt, install }: { prompt: string; install: string }) {
+function PageActions({ prompt, install }: { prompt?: string; install: string }) {
   const promptCopy = useCopied()
   const installCopy = useCopied()
   return (
     <TopRowActions>
       <PageHeaderActions
-        secondary={[{ label: promptCopy.copied ? "Copied" : "Copy prompt", onClick: () => void promptCopy.copy(prompt) }]}
+        secondary={
+          prompt === undefined
+            ? []
+            : [{ label: promptCopy.copied ? "Copied" : "Copy prompt", onClick: () => void promptCopy.copy(prompt) }]
+        }
         primary={{ label: installCopy.copied ? "Copied" : "Install", onClick: () => void installCopy.copy(install) }}
       />
     </TopRowActions>

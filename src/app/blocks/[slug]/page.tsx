@@ -25,11 +25,12 @@ export default async function BlockPage({ params }: PageProps<"/blocks/[slug]">)
   const { prev, next } = neighbours(blocks, block, "/blocks")
   const code = blockCode(block)
 
-  // Copy prompt and Install sit in the top row; the stage stays as it was.
+  // Install sits in the top row; Copy prompt stays in the block's own code
+  // header, and the stage stays as it was.
   const prompt = buildBlockPrompt(block, code)
   return (
     <>
-      <PageActions prompt={prompt} install={add([block.slug])} />
+      <PageActions install={add([block.slug])} />
       <BlockView
       slug={block.slug}
       name={block.name}
