@@ -29,12 +29,12 @@ import {
 import { useCopied } from "@/components/ui/copy-button"
 import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
-import { SearchInput } from "@/components/ui/search-input"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { motionMs } from "@/components/ui/use-fluid-hover"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 import { SiteNav, SiteRail, sectionOf, type SiteSection } from "./site-nav"
+import { TopSearch } from "./top-search"
 
 // The site's frame, built from the pieces and the measures of App Shell's
 // Strip look (src/components/ui/app-shell.tsx): the window on the page
@@ -50,6 +50,9 @@ import { SiteNav, SiteRail, sectionOf, type SiteSection } from "./site-nav"
 // menu button at the top row's start opens the Sheet.
 
 const navKey = "antonio:site-nav"
+
+const dim =
+  "pointer-events-none absolute inset-0 bg-scrim/60 opacity-0 transition-opacity duration-quick ease-even motion-reduce:transition-none"
 const mainId = "site-main"
 
 // Folding and unfolding move nothing in the sidebar: the panel's start edge
@@ -155,6 +158,7 @@ function SiteShell({
   const [slot, setSlot] = useState<HTMLElement | null>(null)
   const [scrolled, setScrolled] = useState(false)
   const [treeOpen, setTreeOpen] = useState(false)
+  const [searching, setSearching] = useState(false)
   const panelScroll = useRef<HTMLDivElement>(null)
 
   // A new page starts at the top of the panel (its scroll event then clears the rule).
@@ -199,6 +203,11 @@ function SiteShell({
         Skip to main content
       </a>
 
+      {/* While the top row's search is open, the page behind it dims a
+          little (the scrim at 60 percent, no blur): this layer under the panel, and one
+          inside it under the top row. */}
+      <div aria-hidden="true" className={cn(dim, "z-5", searching && "pointer-events-auto opacity-100")} />
+
       {/* The sidebar's room: its width is what moves on a fold. */}
       <div data-site-side="" className="hidden h-full shrink-0 md:block md:w-7 lg:w-64 lg:in-data-[site-nav=collapsed]:w-7">
         <SiteNav sections={sections} onCollapse={toggleStored} />
@@ -209,11 +218,12 @@ function SiteShell({
         data-slot="app-shell-panel"
         className="relative z-10 flex min-w-0 flex-1 flex-col overflow-hidden bg-sheet md:rounded-panel md:border md:border-border"
       >
+        <div aria-hidden="true" className={cn(dim, "z-20", searching && "pointer-events-auto opacity-100")} />
         <main id={mainId} tabIndex={-1} className="flex min-h-0 flex-1 flex-col outline-none">
           <div
             data-slot="app-shell-top"
             data-scrolled={scrolled || undefined}
-            className="shrink-0 border-b border-transparent px-4 pt-4 pb-2.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none md:px-10 md:pt-10 md:pb-3.75"
+            className="relative z-30 shrink-0 border-b border-transparent px-4 pt-4 pb-2.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none md:px-10 md:pt-10 md:pb-3.75"
           >
             <div className="flex items-center gap-2">
               <Button
@@ -225,35 +235,22 @@ function SiteShell({
               >
                 <MenuIcon />
               </Button>
-              <PieceSearch
-                index={index}
-                current={current}
-                trigger={(open) => (
-                  <PageHeader look="toprow" className="min-w-0 flex-1">
-                    <Crumbs sections={sections} />
-                    <SearchInput
-                      readOnly
-                      aria-label="Search pages"
-                      aria-haspopup="dialog"
-                      placeholder="Search"
-                      shortcut="⌘K"
-                      onClick={open}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter") {
-                          event.preventDefault()
-                          open()
-                        }
-                      }}
-                      className="max-md:hidden"
-                    />
-                    <div ref={setSlot} data-slot="page-header-actions" className="flex shrink-0 items-center gap-2">
+              <PageHeader look="toprow" className="min-w-0 flex-1">
+                <Crumbs sections={sections} />
+                <TopSearch index={index} current={current} onOpenChange={setSearching} />
+                <div ref={setSlot} data-slot="page-header-actions" className="flex shrink-0 items-center gap-2">
+                  <PieceSearch
+                    index={index}
+                    current={current}
+                    shortcutWhen="(max-width: 767px)"
+                    trigger={(open) => (
                       <Button variant="ghost" size="icon" aria-label="Search pages" onClick={open} className="md:hidden">
                         <SearchIcon />
                       </Button>
-                    </div>
-                  </PageHeader>
-                )}
-              />
+                    )}
+                  />
+                </div>
+              </PageHeader>
             </div>
           </div>
           <ScrollProgress
