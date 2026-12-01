@@ -26,7 +26,7 @@ import { Row } from "./row"
 function PageHeaderDemo() {
   return (
     <div className="flex w-2xl max-w-full flex-col gap-8">
-      <Row label="Top row, the app panel's first: where it sits, Search, the action">
+      <Row label="Top row of the app panel">
         <PageHeader look="toprow">
           <Breadcrumb>
             <BreadcrumbList>

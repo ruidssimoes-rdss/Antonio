@@ -35,7 +35,7 @@ function ActionBarDemo() {
   }
 
   return (
-    <Row label="Pick rows to show the bar; close or Escape clears the selection">
+    <Row label="Selection bar">
       {/* Rows at the nav list's size (NavItem's h-7, NavList's gap-0.5); the
           frame's foot (pb-16) is the bar's room: 12 under it, its 42, 10 clear. */}
       <div className="relative w-lg max-w-full overflow-hidden rounded-xl border pb-16">

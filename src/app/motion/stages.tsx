@@ -209,7 +209,7 @@ function MovingHighlightStage() {
           </NavList>
         </div>
       </Part>
-      <Part label="Tabs: the indicator moves on a pick, hover glides across the strip">
+      <Part label="Tabs, indicator and hover">
         <Tabs ref={strip} value={tab} onValueChange={(value) => setTab(String(value))}>
           <TabsList>
             {tabs.map((name) => (
