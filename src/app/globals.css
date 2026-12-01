@@ -577,6 +577,55 @@ html[data-page-nav="back"] {
   }
 }
 
+/* The side each page moves to, in plain numbers on the transition's own
+   layers too, so the direction never rests on the variables above reaching
+   them. */
+html[data-page-nav="forward"]::view-transition-old(.page) {
+  animation-name: page-out-forward;
+}
+
+html[data-page-nav="forward"]::view-transition-new(.page) {
+  animation-name: page-in-forward;
+  animation-duration: var(--duration-move);
+}
+
+html[data-page-nav="back"]::view-transition-old(.page) {
+  animation-name: page-out-back;
+}
+
+html[data-page-nav="back"]::view-transition-new(.page) {
+  animation-name: page-in-back;
+  animation-duration: var(--duration-move);
+}
+
+@keyframes page-out-forward {
+  to {
+    opacity: 0;
+    translate: -8px 0;
+  }
+}
+
+@keyframes page-in-forward {
+  from {
+    opacity: 0;
+    translate: 12px 0;
+  }
+}
+
+@keyframes page-out-back {
+  to {
+    opacity: 0;
+    translate: 8px 0;
+  }
+}
+
+@keyframes page-in-back {
+  from {
+    opacity: 0;
+    translate: -12px 0;
+  }
+}
+
 /* Clicks go to the live page while a change runs. */
 ::view-transition {
   pointer-events: none;
