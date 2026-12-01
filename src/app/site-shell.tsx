@@ -31,6 +31,8 @@ import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { SearchInput } from "@/components/ui/search-input"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { motionMs } from "@/components/ui/use-fluid-hover"
+import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 import { SiteNav, SiteRail, sectionOf, type SiteSection } from "./site-nav"
 
@@ -50,9 +52,22 @@ import { SiteNav, SiteRail, sectionOf, type SiteSection } from "./site-nav"
 const navKey = "antonio:site-nav"
 const mainId = "site-main"
 
+// Folding and unfolding move nothing in the sidebar: the panel's start edge
+// travels over it to the rail's edge, or back to uncover it, on the move
+// duration and the even curve (globals.css, Site nav). While it travels
+// <html data-site-nav-moving> keeps the full sidebar under the panel; then
+// what the panel covers is hidden. Reduced motion: at once.
+let settle: number | undefined
+
 function toggleStored() {
   const root = document.documentElement
   const next = root.dataset.siteNav === "collapsed" ? "expanded" : "collapsed"
+  window.clearTimeout(settle)
+  if (prefersReducedMotion() || !window.matchMedia("(min-width: 1024px)").matches) delete root.dataset.siteNavMoving
+  else {
+    root.dataset.siteNavMoving = ""
+    settle = window.setTimeout(() => delete root.dataset.siteNavMoving, motionMs("--duration-move", 300))
+  }
   if (next === "collapsed") root.dataset.siteNav = "collapsed"
   else delete root.dataset.siteNav
   try {
@@ -184,12 +199,15 @@ function SiteShell({
         Skip to main content
       </a>
 
-      <SiteNav sections={sections} onCollapse={toggleStored} />
-      <SiteRail sections={sections} onExpand={expand} />
+      {/* The sidebar's room: its width is what moves on a fold. */}
+      <div data-site-side="" className="hidden h-full shrink-0 md:block md:w-7 lg:w-64 lg:in-data-[site-nav=collapsed]:w-7">
+        <SiteNav sections={sections} onCollapse={toggleStored} />
+        <SiteRail sections={sections} onExpand={expand} />
+      </div>
 
       <div
         data-slot="app-shell-panel"
-        className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-sheet md:rounded-panel md:border md:border-border"
+        className="relative z-10 flex min-w-0 flex-1 flex-col overflow-hidden bg-sheet md:rounded-panel md:border md:border-border"
       >
         <main id={mainId} tabIndex={-1} className="flex min-h-0 flex-1 flex-col outline-none">
           <div
