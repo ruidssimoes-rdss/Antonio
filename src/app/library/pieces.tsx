@@ -432,7 +432,8 @@ import { AppShell } from "@/components/ui/app-shell"
 </div>
 
 // Strip options: a full mark, a table that starts under the top row, a
-// docked panel beside the content, and two rows at the sidebar's foot.
+// docked panel beside the content, and the account at the sidebar's foot
+// with the theme switch as an icon button at its end.
 <AppShell
   brand={{ name: "Maré", mark: <MareLockup /> }}
   nav={nav}
@@ -444,8 +445,12 @@ import { AppShell } from "@/components/ui/app-shell"
     foot: <AskTheCoach />,
   }}
   foot={[
-    { label: "Theme", icon: SunIcon, count: "Day", onSelect: toggleTheme },
-    { label: "António Ferreira", icon: CircleUserIcon, menu: <AccountMenu /> },
+    {
+      label: "António Ferreira",
+      icon: CircleUserIcon,
+      menu: <AccountMenu />,
+      action: { label: "Switch to Night", icon: MoonIcon, onClick: toggleTheme },
+    },
   ]}
   header={<LessonTopRow />}
 >
@@ -510,7 +515,7 @@ import { PageHeader, PageHeaderContent, PageHeaderRow, PageHeaderTitle } from "@
       "contentAlign=\"top\" for a table or a list: it starts right under the top row at every height. Forms and messages keep the default, centred.",
       "brand.mark takes an app's own wordmark or lockup, drawn as given, 28 tall at most. Folded or on a phone the logo shows if given, else the mark is clipped to a 28 square from its start.",
       "aside docks a panel beside the content, behind one thin rule, 360 wide: a head on the top row's line (a title, one control), a body that scrolls, a foot pinned at the bottom. Below 1024 it opens as a Sheet from an icon button in the top row. It is a landmark named by its title, after the content in Tab order.",
-      "foot takes a list of rows for the sidebar's foot, 4 apart: a theme switch, then the account (a row with a menu opens it above). On a phone each row shows its icon only. One row, or settings, behaves as before.",
+      "foot takes a list of rows for the sidebar's foot, 4 apart, each a nav row (a row with a menu opens it above). A row's action is one ghost icon button at its end, its own hover and its own Tab stop after the row: the theme switch beside the account, labelled for what it does (\"Switch to Night\"). Several rows still work (a theme row, then the account). On a phone each row shows its icon only and its action stays beside it. One row, or settings, behaves as before.",
       "Once per app, around every signed in page. The brand's name and logo are props; their colour comes from the brand layer.",
       "Rail: Cmd B folds the sidebar to its icons. The brand, the nav and the account are the Sidebar's own rows, so their icons stay on one line as it folds and their names show in tooltips.",
       "The right panel for details of one thing beside its list. Esc closes it and focus goes back to the row.",

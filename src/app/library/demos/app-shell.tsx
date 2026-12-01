@@ -349,23 +349,29 @@ function DockedPanelDemo() {
   )
 }
 
-// Two row foot: a theme switch row, then the account.
+// Foot: the account row, the theme switch as an icon button at its end.
 function TwoRowFootDemo() {
   const [night, setNight] = React.useState(false)
   return (
-    <Row label="Two row foot: a theme switch, then the account" id="two-row-foot" anchorAt="end">
+    <Row label="Foot: account and theme" id="two-row-foot" alsoAt={["foot"]} anchorAt="end">
       <StripBox>
         <AppShell
           id="mare-foot-demo"
           brand={{ name: "Maré", logo: <AsteriskIcon /> }}
           nav={plainNav("Bookings")}
           foot={[
-            { label: "Theme", icon: night ? MoonIcon : SunIcon, count: night ? "Night" : "Day", onSelect: () => setNight(!night) },
-            { label: account.name, icon: CircleUserIcon, menu: account.menu },
+            {
+              label: account.name,
+              icon: CircleUserIcon,
+              menu: account.menu,
+              action: night
+                ? { label: "Switch to Day", icon: SunIcon, onClick: () => setNight(false) }
+                : { label: "Switch to Night", icon: MoonIcon, onClick: () => setNight(true) },
+            },
           ]}
           header={<SimpleTopRow section="Bookings" page="Overview" />}
         >
-          <Text>Each row is a nav row: the same height and hover, 4 apart. On a phone each shows its icon only.</Text>
+          <Text>The account row opens its menu; the icon at its end switches Day and Night. On a phone the row shows its icon only.</Text>
         </AppShell>
       </StripBox>
     </Row>
