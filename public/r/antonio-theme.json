@@ -84,6 +84,7 @@
       "radius-2xl": "16px",
       "radius-3xl": "20px",
       "radius-4xl": "24px",
+      "radius-panel": "6px",
       "ease-drum": "var(--ease-drum)",
       "ease-even": "var(--ease-even)",
       "text-xs": "12px",
