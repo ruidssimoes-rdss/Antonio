@@ -19,7 +19,7 @@ import {
 import { Kbd } from "@/components/ui/kbd"
 import type { SearchIndex, SearchPiece } from "@/components/search-index"
 
-const pages: { href: string; name: string }[] = [
+const searchPages: { href: string; name: string }[] = [
   { href: "/library", name: "Library overview" },
   { href: "/foundations", name: "Foundations" },
   { href: "/motion", name: "Motion" },
@@ -34,20 +34,25 @@ const pages: { href: string; name: string }[] = [
 // piece says "This page". Cmd+Enter (Ctrl+Enter) opens the picked result in
 // a new tab. trigger replaces the default field and button with the
 // caller's own control (the site shell's top row), given the opener.
+// shortcutWhen: a media query; Cmd+K opens the dialog only while it
+// matches (the site shell: below 768, where its Search is an icon).
 function PieceSearch({
   index,
   current,
   trigger,
+  shortcutWhen,
 }: {
   index: SearchIndex
   current?: string
   trigger?: (open: () => void) => React.ReactNode
+  shortcutWhen?: string
 }) {
   const [open, setOpen] = React.useState(false)
   const router = useRouter()
 
   React.useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
+      if (shortcutWhen && !window.matchMedia(shortcutWhen).matches) return
       if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
         event.preventDefault()
         setOpen((o) => !o)
@@ -55,7 +60,7 @@ function PieceSearch({
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
-  }, [])
+  }, [shortcutWhen])
 
   function go(href: string) {
     setOpen(false)
@@ -86,7 +91,7 @@ function PieceSearch({
           <CommandList>
             <CommandEmpty>Nothing matches that.</CommandEmpty>
             <CommandGroup heading="Pages">
-              {pages.map(({ href, name }) => (
+              {searchPages.map(({ href, name }) => (
                 <CommandItem key={href} value={name} data-href={href} data-change-row onSelect={() => go(href)}>
                   {name}
                   <ChangeTag page={href} />
@@ -104,7 +109,7 @@ function PieceSearch({
 // The index's groups, shared by the header's palette and the landing's: each
 // item's value carries its section, so a block and a piece of one name stay
 // two rows.
-const sections: { key: keyof SearchIndex; heading: string; path: string; suffix: string }[] = [
+const searchSections: { key: keyof SearchIndex; heading: string; path: string; suffix: string }[] = [
   { key: "pieces", heading: "Pieces", path: "/library", suffix: "" },
   { key: "blocks", heading: "Blocks", path: "/blocks", suffix: " block" },
   { key: "foundations", heading: "Foundations", path: "/foundations", suffix: " foundation" },
@@ -112,7 +117,7 @@ const sections: { key: keyof SearchIndex; heading: string; path: string; suffix:
 ]
 
 function SearchSections({ index, current, go }: { index: SearchIndex; current?: string; go: (href: string) => void }) {
-  return sections.map(({ key, heading, path, suffix }) => (
+  return searchSections.map(({ key, heading, path, suffix }) => (
     <CommandGroup key={key} heading={heading}>
       {index[key].map(({ slug, name }: SearchPiece) => {
         const href = `${path}/${slug}`
@@ -128,4 +133,4 @@ function SearchSections({ index, current, go }: { index: SearchIndex; current?: 
   ))
 }
 
-export { PieceSearch, SearchSections }
+export { PieceSearch, SearchSections, searchPages, searchSections }
