@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useEffect, useLayoutEffect, useRef, useSyncExternalStore, type ReactElement, type ReactNode } from "react"
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactElement, type RefObject } from "react"
 import { cn } from "cn"
 
 import { ChangeTag } from "@/components/change-tag"
@@ -188,15 +188,163 @@ function SectionIcons({ sections, onPicked }: { sections: SiteSection[]; onPicke
   )
 }
 
-// The sidebar, expanded: head (the mark, Collapse), body, foot (Credits, the
-// theme). On a page inside a section the body is two columns: the rail of
-// section icons, which never scrolls or moves, and the section's page list
-// beside it. A short list sits centred on the rail's centre line; a long one
-// fills the body and scrolls inside Scroll Progress. On Get started and the
-// section indexes the body is the worded nav with no page list, its five
-// rows at the rail's heights, so going into a page nothing moves.
-// inSheet: the same sidebar in the Sheet (1023 down), with no Collapse;
-// picking a row closes the Sheet.
+// The section whose page list lies under the sheet. On a page it is that
+// page's section at once. On an index the list that was on screen stays
+// while the sheet slides over it, and only then becomes the index's own
+// (hidden by then), so nothing changes under the moving sheet.
+function useListUnder(sections: SiteSection[], pathname: string, onPage: boolean, still: boolean) {
+  const open = sectionOf(sections, pathname)
+  const target = open && open.pages.length > 0 ? open.href : null
+  const [kept, setKept] = useState(target)
+  const now = onPage || kept === null || still
+  if (now && kept !== target) setKept(target)
+
+  useEffect(() => {
+    if (kept === target) return
+    const timer = window.setTimeout(() => setKept(target), prefersReducedMotion() ? 0 : motionMs("--duration-move", 300))
+    return () => window.clearTimeout(timer)
+  }, [kept, target])
+
+  return sections.find(({ href }) => href === (now ? target : kept)) ?? null
+}
+
+// The sidebar's body, in two layers beside the column of section icons.
+// The icons never move: one column at the body's start, centred top to
+// bottom, the current section's icon selected. Under: the current section's
+// page list, in its place beside the icons, never moving. Over it: one sheet
+// in the sidebar's colour with the five words (and Library's and Blocks'
+// counts), covering the list's area exactly. Not on a page (Get started, the
+// indexes) the sheet covers the list and each icon reads with its word as
+// one row: the hover lights icon and word together, and the selected fill is
+// the icon's square (its end corners square) joined by the word's part.
+// Into a page the sheet slides toward the start by its own width, clipped at
+// the icons' column, so it tucks in behind them, and uncovers the list; back
+// to an index it slides out again. globals.css (Site nav) has the moves and
+// the hiding after them; whatever is covered or tucked away is inert. still:
+// no moves (the Sheet, 1023 down).
+function SidebarBody({
+  sections,
+  still,
+  onPicked,
+  bodyRef,
+}: {
+  sections: SiteSection[]
+  still?: boolean
+  onPicked?: () => void
+  bodyRef: RefObject<HTMLDivElement | null>
+}) {
+  const pathname = usePathname()
+  const open = sectionOf(sections, pathname)
+  // A page: one of a section's own pages. Anything else (an index, Get
+  // started, an unknown address) shows the words.
+  const onPage = Boolean(open?.pages.some(({ href }) => href === pathname))
+  const list = useListUnder(sections, pathname, onPage, Boolean(still))
+
+  return (
+    <div ref={bodyRef} className="flex min-h-0 flex-1 flex-col">
+    <NavList
+      hover="sidebar"
+      data-site-body={onPage ? "page" : "index"}
+      data-still={still ? "" : undefined}
+      className="min-h-0 flex-1 flex-row gap-0 py-6"
+    >
+      {/* Not on a page: the rows the hover lights, each as wide as the body,
+          so icon and word light as one. */}
+      {!onPage && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 inset-y-6 flex flex-col justify-center gap-0.5">
+          {sections.map(({ href }) => (
+            <span key={href} data-slot="nav-item" className="h-7 shrink-0" />
+          ))}
+        </div>
+      )}
+
+      <nav aria-label="Sections" aria-hidden={onPage ? undefined : true} className="flex w-7 shrink-0 flex-col justify-center gap-0.5">
+        {sections.map(({ href, name, hint }) => {
+          const Icon = sectionIcons[href]
+          return (
+            <Tooltip key={href} disabled={!onPage}>
+              <TooltipTrigger
+                data-slot={onPage ? "nav-item" : "site-icon"}
+                render={
+                  <NavItem
+                    look="plain"
+                    active={open?.href === href}
+                    aria-label={name}
+                    tabIndex={onPage ? undefined : -1}
+                    data-site-icon=""
+                    render={<Link href={href} onClick={onPicked} />}
+                    className="size-7 justify-center px-0 [&_svg]:size-4"
+                  >
+                    {Icon && <Icon />}
+                  </NavItem>
+                }
+              />
+              <TooltipContent side="right" hint={hint}>
+                {name}
+              </TooltipContent>
+            </Tooltip>
+          )
+        })}
+      </nav>
+
+      <div data-site-layers="" className="relative min-w-0 flex-1">
+        {list && (
+          <nav
+            key={list.href}
+            aria-label={list.name}
+            data-site-list=""
+            inert={!onPage}
+            className="absolute inset-0 flex flex-col justify-center pl-3"
+          >
+            <ScrollProgress data-site-pages className="-m-1 min-h-0 shrink">
+              <NavList hover="sidebar" className="p-1 [[data-overflowing]_&]:pr-5">
+                {list.pages.map((page) => (
+                  <NavItem
+                    key={page.href}
+                    look="plain"
+                    active={pathname === page.href}
+                    render={<Link href={page.href} onClick={onPicked} />}
+                  >
+                    <TruncateLine tooltip={fullNameClearOfTicks}>{page.name}</TruncateLine>
+                    <ChangeTag page={page.href} className="ml-auto" tooltip={markClearOfTicks} />
+                  </NavItem>
+                ))}
+              </NavList>
+            </ScrollProgress>
+          </nav>
+        )}
+
+        <nav
+          aria-label="Sections"
+          data-site-sheet=""
+          inert={onPage}
+          className="absolute inset-0 flex flex-col justify-center gap-0.5"
+        >
+          {sections.map(({ href, name, count }) => (
+            <NavItem
+              key={href}
+              look="plain"
+              active={pathname === href}
+              data-slot="site-word"
+              render={<Link href={href} onClick={onPicked} />}
+              className="shrink-0 rounded-s-none ps-2"
+            >
+              <span className="truncate">{name}</span>
+              {count !== undefined && <NavItemTrailing>{count}</NavItemTrailing>}
+            </NavItem>
+          ))}
+        </nav>
+      </div>
+    </NavList>
+    </div>
+  )
+}
+
+// The sidebar, expanded: head (the mark, Collapse), the body above, foot
+// (Credits, the theme). A short page list sits centred on the icons' centre
+// line; a long one fills the body and scrolls inside Scroll Progress.
+// inSheet: the same sidebar in the Sheet (1023 down), with no Collapse and
+// no moves; picking a row closes the Sheet.
 function SiteNav({
   sections,
   inSheet,
@@ -211,18 +359,19 @@ function SiteNav({
   const pathname = usePathname()
   const body = useRef<HTMLDivElement>(null)
   const shown = useRef<string | null>(null)
-  const open = sectionOf(sections, pathname)
-  // The page list shows only on a page inside a section, never on an index.
-  const pages = open && open.pages.some(({ href }) => href === pathname) ? open.pages : null
   // True only in the server's markup and while hydrating it.
   const serverMarkup = useSyncExternalStore(noop, () => false, () => true)
 
-  // The current row in view on load and on every page change.
+  // The current row in view on load and on every page change. It glides
+  // only when the list was already on screen (a page to a page of the same
+  // section); a list the sheet uncovers is in place before it shows.
   useLayoutEffect(() => {
     if (shown.current === pathname || !body.current) return
-    const first = shown.current === null
+    const from = shown.current
     shown.current = pathname
-    revealCurrent(body.current, !first)
+    const was = from === null ? undefined : sectionOf(sections, from)
+    const glide = Boolean(was && was === sectionOf(sections, pathname) && was.pages.some(({ href }) => href === from))
+    revealCurrent(body.current, glide)
   })
 
   // Unfolded again: the list is new on screen, so place it at once.
@@ -232,18 +381,10 @@ function SiteNav({
     return () => window.removeEventListener("antonio:site-nav", place)
   }, [])
 
-  const row = (href: string, children: ReactNode) => (
-    <NavItem key={href} look="plain" active={pathname === href} render={<Link href={href} onClick={onPicked} />}>
-      {children}
-    </NavItem>
-  )
-
   return (
     <div
-      className={cn(
-        "h-full min-h-0 flex-col",
-        inSheet ? "flex" : "hidden w-64 shrink-0 lg:flex lg:in-data-[site-nav=collapsed]:hidden"
-      )}
+      data-site-nav-full={inSheet ? undefined : ""}
+      className={cn("h-full min-h-0 flex-col", inSheet ? "flex" : "hidden w-64 shrink-0 lg:flex")}
     >
       <div className="flex h-7 shrink-0 items-center justify-between">
         <Mark />
@@ -256,49 +397,14 @@ function SiteNav({
         )}
       </div>
 
-      <div ref={body} className="flex min-h-0 flex-1 gap-3 py-6">
-        {pages ? (
-          <>
-            <nav aria-label="Sections" className="flex w-7 shrink-0 flex-col justify-center">
-              <SectionIcons sections={sections} onPicked={onPicked} />
-            </nav>
-            <nav aria-label={open?.name} className="flex min-h-0 min-w-0 flex-1 flex-col justify-center">
-              <ScrollProgress data-site-pages className="min-h-0 shrink">
-                <NavList hover="sidebar" className="[[data-overflowing]_&]:pr-4">
-                  {pages.map((page) =>
-                    row(
-                      page.href,
-                      <>
-                        <TruncateLine tooltip={fullNameClearOfTicks}>{page.name}</TruncateLine>
-                        <ChangeTag page={page.href} className="ml-auto" tooltip={markClearOfTicks} />
-                      </>
-                    )
-                  )}
-                </NavList>
-              </ScrollProgress>
-            </nav>
-          </>
-        ) : (
-          <nav aria-label="Sections" className="flex min-w-0 flex-1 flex-col justify-center">
-            <NavList hover="sidebar">
-              {sections.map(({ href, name, count }) =>
-                row(
-                  href,
-                  <>
-                    <span className="truncate">{name}</span>
-                    {count !== undefined && <NavItemTrailing>{count}</NavItemTrailing>}
-                  </>
-                )
-              )}
-            </NavList>
-          </nav>
-        )}
-      </div>
+      <SidebarBody sections={sections} still={inSheet} onPicked={onPicked} bodyRef={body} />
       {!inSheet && serverMarkup && <script dangerouslySetInnerHTML={{ __html: placeScript }} />}
 
       <div className="flex shrink-0 items-center gap-1">
         <NavList hover="sidebar" className="min-w-0 flex-1">
-          {row("/credits", "Credits")}
+          <NavItem look="plain" active={pathname === "/credits"} render={<Link href="/credits" onClick={onPicked} />}>
+            Credits
+          </NavItem>
         </NavList>
         <ThemeToggle />
       </div>
@@ -313,7 +419,7 @@ function SiteNav({
 function SiteRail({ sections, onExpand }: { sections: SiteSection[]; onExpand: () => void }) {
   const pathname = usePathname()
   return (
-    <div className="hidden h-full w-7 shrink-0 flex-col items-center gap-2.5 md:flex lg:hidden lg:in-data-[site-nav=collapsed]:flex">
+    <div data-site-rail="" className="hidden h-full w-7 shrink-0 flex-col items-center gap-2.5 md:flex lg:hidden">
       <Mark />
       <Tip label="Expand sidebar" side="right">
         <Button variant="ghost" size="icon" aria-label="Expand sidebar" onClick={onExpand}>
