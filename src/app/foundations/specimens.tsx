@@ -488,7 +488,7 @@ function StatesSpecimen() {
           as a Table does, so the page never scrolls sideways. 4 of room
           round it keeps the keyboard outline in view. */}
       <div className="-m-1 max-w-[calc(100%+--spacing(2))] overflow-x-auto p-1">
-        <div className="grid w-160 max-w-full min-w-140 grid-cols-[--spacing(24)_repeat(5,minmax(0,1fr))] items-center gap-3">
+        <div className="grid w-160 grid-cols-[--spacing(24)_repeat(5,minmax(0,1fr))] items-center gap-3">
           <span />
           {states.map((state) => (
             <Caption key={state}>{state}</Caption>
