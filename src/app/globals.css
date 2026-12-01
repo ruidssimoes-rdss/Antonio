@@ -102,18 +102,22 @@
   --color-antonio-990: var(--antonio-990);
   --shadow-paper: var(--paper-shadow);
   --shadow-thumb: var(--thumb-shadow);
+  /* Radius steps from --radius (6), as stock does, where a whole multiple
+     keeps the step's value exactly. The rest are not whole multiples of 6
+     (2, 4, 5, 16, 20), and a multiplier like 0.667 would land a fraction
+     off, so they stay typed. */
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-thumb: 5px;
-  --radius-md: 6px;
-  --radius-lg: 6px;
-  --radius-xl: 12px;
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 2);
   --radius-2xl: 16px;
   --radius-3xl: 20px;
-  --radius-4xl: 24px;
+  --radius-4xl: calc(var(--radius) * 4);
   /* The site shell's panel (Batch 31): the value of --radius-lg. App Shell
      keeps its own corner. */
-  --radius-panel: 6px;
+  --radius-panel: var(--radius);
   --ease-drum: var(--ease-drum);
   --ease-even: var(--ease-even);
 }
