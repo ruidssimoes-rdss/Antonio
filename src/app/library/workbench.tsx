@@ -337,7 +337,7 @@ function BlockBackdrop({ block, dark }: { block: RefObject<HTMLElement | null>; 
 
   useLayoutEffect(() => {
     const el = block.current
-    const panel = el?.closest<HTMLElement>("[data-slot=app-shell-panel]")
+    const panel = el?.closest<HTMLElement>("[data-slot=site-panel]")
     const viewport = el?.closest<HTMLElement>("[data-slot=scroll-progress-viewport]")
     if (!el || !panel || !viewport) return
     const update = () => {

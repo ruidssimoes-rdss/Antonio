@@ -39,8 +39,10 @@ import { TopSearch } from "./top-search"
 
 // The site's frame, built from the pieces and the measures of App Shell's
 // Strip look (src/components/ui/app-shell.tsx): the window on the page
-// colour, 12 from its edges and 24 between the sidebar and the one panel on
-// --sheet. The window never scrolls; the panel scrolls itself, with Scroll
+// colour, 12 from its edges and 24 between the sidebar and the one panel,
+// which is the page's colour too, in Day and Night: it carries its own slot
+// name (site-panel), so App Shell's Night step up for its panel never
+// applies here and the borders keep the page's Night values. The window never scrolls; the panel scrolls itself, with Scroll
 // Progress. The top row (Page Header, look toprow) is pinned at the panel's
 // padding, 40 (16 on a phone), and a thin rule shows under it once the
 // content has scrolled. A skip link to the panel comes first.
@@ -229,8 +231,8 @@ function SiteShell({
       </div>
 
       <div
-        data-slot="app-shell-panel"
-        className="relative z-10 flex min-w-0 flex-1 flex-col overflow-hidden bg-sheet md:rounded-panel md:border md:border-border"
+        data-slot="site-panel"
+        className="relative z-10 flex min-w-0 flex-1 flex-col overflow-hidden bg-background md:rounded-panel md:border md:border-border"
       >
         <div aria-hidden="true" className={cn(dim, "z-20", searching && "pointer-events-auto opacity-100")} />
         <main id={mainId} tabIndex={-1} className="flex min-h-0 flex-1 flex-col outline-none">
