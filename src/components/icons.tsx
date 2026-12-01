@@ -2353,7 +2353,83 @@ function AsteriskIcon(props: IconProps) {
   )
 }
 
+// Batch 30, for Elísio: volume, play, mail, lock, log-in, award, coffee.
+function VolumeIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3.05 6 L4.75 6 L6.657 4.239 C7.17 3.766 8 4.13 8 4.827 L8 11.173 C8 11.87 7.17 12.234 6.657 11.761 L4.75 10 L3.05 10 C2.608 10 2.25 9.642 2.25 9.2 L2.25 6.8 C2.25 6.358 2.608 6 3.05 6 Z" />
+      <path d="M10.5 5.75 A3.25 3.25 0 0 1 10.5 10.25" />
+      <path d="M12.25 3.75 A6 6 0 0 1 12.25 12.25" />
+    </Icon>
+  )
+}
+
+function PlayIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M6.537 3.728 L11.924 7.156 C12.542 7.549 12.542 8.451 11.924 8.844 L6.537 12.272 C5.871 12.696 5 12.217 5 11.428 L5 4.572 C5 3.783 5.871 3.304 6.537 3.728 Z" />
+    </Icon>
+  )
+}
+
+function MailIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2" y="3.25" width="12" height="9.5" rx="2" />
+      <path d="M2.064 4.76 L8 9 L13.936 4.76" />
+    </Icon>
+  )
+}
+
+function LockIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M5.25 7 V5 A2.75 2.75 0 0 1 10.75 5 V7" />
+      <rect x="3" y="7" width="10" height="7" rx="2" />
+      <line x1="8" y1="9.75" x2="8" y2="11.25" />
+    </Icon>
+  )
+}
+
+function LogInIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M9.75 2.25 L11.25 2.25 C12.078 2.25 12.75 2.922 12.75 3.75 L12.75 12.25 C12.75 13.078 12.078 13.75 11.25 13.75 L9.75 13.75" />
+      <line x1="2.5" y1="8" x2="9.25" y2="8" />
+      <path d="M6.25 5 L9.25 8 L6.25 11" />
+    </Icon>
+  )
+}
+
+function AwardIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="8" cy="6" r="4.25" />
+      <circle cx="8" cy="6" r="1.75" />
+      <path d="M5.6 9.5 L4.75 14 L8 12.25 L11.25 14 L10.4 9.5" />
+    </Icon>
+  )
+}
+
+function CoffeeIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.5 6.25 L11 6.25 L11 11.75 C11 12.855 10.105 13.75 9 13.75 L4.5 13.75 C3.395 13.75 2.5 12.855 2.5 11.75 L2.5 6.25 Z" />
+      <path d="M11 7.75 L12.55 7.75 C13.213 7.75 13.75 8.287 13.75 8.95 L13.75 10.05 C13.75 10.713 13.213 11.25 12.55 11.25 L11 11.25" />
+      <path d="M5.5 4.25 C4.6 3.5 6.4 2.5 5.5 1.75" />
+      <path d="M8.25 4.25 C7.35 3.5 9.15 2.5 8.25 1.75" />
+    </Icon>
+  )
+}
+
 export {
+  VolumeIcon,
+  PlayIcon,
+  MailIcon,
+  LockIcon,
+  LogInIcon,
+  AwardIcon,
+  CoffeeIcon,
   AsteriskIcon,
   LayoutFooterIcon,
   PricingColumnsIcon,
