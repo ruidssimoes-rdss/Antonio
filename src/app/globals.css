@@ -149,6 +149,9 @@
   --text-display--letter-spacing: -0.02em;
   --text-display-lg: 40px;
   --text-display-lg--line-height: 1;
+  /* Heading step: a title under an eyebrow, 18 on 24 (Page Header's title, size "heading"). */
+  --text-heading: 18px;
+  --text-heading--line-height: 24px;
 }
 
 /* Sizes: every fixed size with a job, named here, so a density mode can
