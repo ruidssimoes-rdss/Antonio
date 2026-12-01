@@ -527,7 +527,9 @@ function StripFootRow({ row, compact, onPicked }: { row: AppShellFootRow; compac
   }
   return (
     <DropdownMenu>
+      {/* Keeps the row's slot, so the list's one hover glides to it too. */}
       <DropdownMenuTrigger
+        data-slot="nav-item"
         render={<NavItem look="plain" render={<button type="button" />} aria-label={iconOnly ? label : undefined} className="[&_svg]:size-4" />}
       >
         {inner}

@@ -11,6 +11,7 @@ import {
   HomeIcon,
   LogOutIcon,
   MoonIcon,
+  PlayIcon,
   PlusIcon,
   SchoolIcon,
   SettingsIcon,
@@ -261,6 +262,11 @@ const notes = [
   { at: "4:50", pt: "Sai da água pela lateral, nunca pelo pico.", en: "Leave the water from the side, never through the peak." },
   { at: "5:30", pt: "Respira fundo entre as séries.", en: "Breathe deep between the sets." },
   { at: "6:10", pt: "Amanhã: maré vazia às 9h, ideal para praticar.", en: "Tomorrow: low tide at 9, good for practice." },
+  { at: "6:45", pt: "O vento de terra alisa a água: aproveita.", en: "An offshore wind smooths the water: make the most of it." },
+  { at: "7:20", pt: "Escolhe ondas pequenas até ficares de pé três vezes.", en: "Pick small waves until you stand up three times." },
+  { at: "8:05", pt: "Olha para onde queres ir, a prancha segue.", en: "Look where you want to go, the board follows." },
+  { at: "8:40", pt: "Cai para trás e protege a cabeça.", en: "Fall backwards and cover your head." },
+  { at: "9:15", pt: "Fim da aula: alonga ombros e costas.", en: "End of the lesson: stretch shoulders and back." },
 ]
 
 // Docked panel: a lesson page with Coach notes beside it.
@@ -331,6 +337,12 @@ function DockedPanelDemo() {
             the next set comes. Today we sit on the sand at Ericeira for ten minutes before going in.
           </Text>
           <Text>Watch three sets. Count the waves in each and where they break. The coach notes beside follow the video.</Text>
+          <div>
+            <Button variant="secondary">
+              <PlayIcon />
+              Play the video
+            </Button>
+          </div>
         </AppShell>
       </StripBox>
     </Row>
