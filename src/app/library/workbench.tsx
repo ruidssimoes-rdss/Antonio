@@ -291,6 +291,7 @@ function Workbench({
       >
         <div
           ref={frame}
+          data-demo-stage=""
           data-stage-width={width}
           style={{ "--stage-max": maxWidth ? `${maxWidth}px` : undefined, zoom: width === "wide" ? zoom : undefined } as CSSProperties}
           className={cn(
