@@ -10,6 +10,7 @@ import {
   type RefObject,
   type ReactNode,
 } from "react"
+import { createPortal } from "react-dom"
 import { useTheme } from "next-themes"
 import { cn } from "cn"
 
@@ -243,9 +244,10 @@ function useWideZoom(frame: RefObject<HTMLDivElement | null>, wide: boolean) {
 // column. A width sets the demo's own width: the frame adds the demo rows'
 // name columns (from 768) around it. At wide the frame is 1440 and zoomed
 // down to fit; demos can answer it with in-data-[stage-width=wide]:
-// classes. The preview's theme, when it differs from the page's, puts
-// .dark or .light on the block of demos, which then shows that theme's page
-// colour, and passes it to the popups the demos open (StageThemeProvider).
+// classes. The preview's theme, when it differs from the page's, sets the
+// names and demos in one block of that theme's page colour, with the
+// panel's corner and 40 inside on every side, centred, the toolbar outside
+// it; it passes the theme to the popups the demos open (StageThemeProvider).
 // defaultWidth: as before (App Shell opens at wide). tall is kept on the
 // API but has nothing to do now: with no box the stage always shows whole.
 function Workbench({
@@ -267,6 +269,7 @@ function Workbench({
   const [previewDark, setPreviewDark] = useState<boolean | null>(null)
   const [width, setWidth] = useState<Width>(defaultWidth)
   const { frame, measure } = useFrameResize(width)
+  const block = useRef<HTMLElement>(null)
   const zoom = useWideZoom(frame, width === "wide")
 
   // The page theme is only known in the browser; the server render stays Day.
@@ -291,8 +294,12 @@ function Workbench({
       {/* Only the demos centre, so the toolbar never moves with them. */}
       <div className="flex flex-1 flex-col justify-center py-7">
         <section
+          ref={block}
           aria-label="Preview"
-          className={cn("flex flex-col text-foreground", themed && cn(dark ? "dark" : "light", "bg-background py-10"))}
+          className={cn(
+            "flex flex-col text-foreground",
+            themed && cn(dark ? "dark" : "light", "mx-auto w-fit max-w-full rounded-panel bg-background p-10")
+          )}
         >
           <div
             ref={frame}
@@ -301,6 +308,9 @@ function Workbench({
             style={{ "--stage-max": maxWidth ? `${maxWidth}px` : undefined, zoom: width === "wide" ? zoom : undefined } as CSSProperties}
             className={cn(
               "mx-auto flex flex-col gap-6 [--stage-room:0px] md:has-[[data-slot=demo-row]]:[--stage-room:calc(2*(--spacing(40)+--spacing(6)))]",
+              // In the block the empty column that balances the names
+              // stays outside it, so its space is the same on every side.
+              themed && "md:has-[[data-slot=demo-row]]:-me-[calc(--spacing(40)+--spacing(6))]",
               rowStack,
               width === "wide"
                 ? "w-[calc(var(--stage-max)+var(--stage-room))] shrink-0"
@@ -312,8 +322,51 @@ function Workbench({
             <StageThemeProvider theme={themed ? (dark ? "dark" : "light") : null}>{children}</StageThemeProvider>
           </div>
         </section>
+        {themed && <BlockBackdrop block={block} dark={dark} />}
       </div>
     </div>
+  )
+}
+
+// Behind the panel's content, a copy of the block's colour and corner at
+// the block's place, kept there as the panel scrolls or the block resizes.
+// Where the panel's scroll fade crosses the block, the fade shows this,
+// so the block fades into its own colour and never into the page's.
+function BlockBackdrop({ block, dark }: { block: RefObject<HTMLElement | null>; dark: boolean }) {
+  const [place, setPlace] = useState<{ panel: HTMLElement; box: CSSProperties } | null>(null)
+
+  useLayoutEffect(() => {
+    const el = block.current
+    const panel = el?.closest<HTMLElement>("[data-slot=app-shell-panel]")
+    const viewport = el?.closest<HTMLElement>("[data-slot=scroll-progress-viewport]")
+    if (!el || !panel) return
+    const update = () => {
+      const a = el.getBoundingClientRect()
+      const b = panel.getBoundingClientRect()
+      setPlace({
+        panel,
+        box: { top: a.top - b.top - panel.clientTop, left: a.left - b.left - panel.clientLeft, width: a.width, height: a.height },
+      })
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    observer.observe(panel)
+    viewport?.addEventListener("scroll", update, { passive: true })
+    return () => {
+      observer.disconnect()
+      viewport?.removeEventListener("scroll", update)
+    }
+  }, [block])
+
+  if (!place) return null
+  return createPortal(
+    <div
+      aria-hidden="true"
+      style={place.box}
+      className={cn(dark ? "dark" : "light", "pointer-events-none absolute -z-1 rounded-panel bg-background")}
+    />,
+    place.panel
   )
 }
 
