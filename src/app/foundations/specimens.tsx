@@ -27,7 +27,7 @@ import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
-import { Row, rowColumns } from "@/app/library/demos/row"
+import { Row } from "@/app/library/demos/row"
 
 import { ColourRoles, type Pair } from "./colour-roles"
 import { IconBrowser } from "./icon-browser"
@@ -483,48 +483,50 @@ const keyboardRing = "outline-(length:--size-focus) outline-offset-1 outline-rin
 function StatesSpecimen() {
   const states = ["Rest", "Hover", "Pressed", "Focus", "Disabled"]
   return (
-    <div className={cn("flex flex-col gap-10", rowColumns)}>
-      {/* Five buttons do not fit a phone: the grid scrolls in its own box,
-          as a Table does, so the page never scrolls sideways. 4 of room
-          round it keeps the keyboard outline in view. */}
-      <div className="-m-1 max-w-[calc(100%+--spacing(2))] overflow-x-auto p-1">
-        <div className="grid w-160 grid-cols-[--spacing(24)_repeat(5,minmax(0,1fr))] items-center gap-3">
-          <span />
-          {states.map((state) => (
-            <Caption key={state}>{state}</Caption>
-          ))}
-          {variants.map(({ variant, name }) => (
-            <div key={variant} className="contents">
-              <Caption>{name}</Caption>
-              <div>
-                <Button variant={variant} tabIndex={-1}>
-                  {name}
-                </Button>
+    <div className="flex flex-col gap-10">
+      <Row>
+        {/* Five buttons do not fit a phone: the grid scrolls in its own box,
+            as a Table does, so the page never scrolls sideways. 4 of room
+            round it keeps the keyboard outline in view. */}
+        <div className="-m-1 max-w-[calc(100%+--spacing(2))] overflow-x-auto p-1">
+          <div className="grid w-160 grid-cols-[--spacing(24)_repeat(5,minmax(0,1fr))] items-center gap-3">
+            <span />
+            {states.map((state) => (
+              <Caption key={state}>{state}</Caption>
+            ))}
+            {variants.map(({ variant, name }) => (
+              <div key={variant} className="contents">
+                <Caption>{name}</Caption>
+                <div>
+                  <Button variant={variant} tabIndex={-1}>
+                    {name}
+                  </Button>
+                </div>
+                <div>
+                  <Button variant={variant} tabIndex={-1} data-hover="">
+                    {name}
+                  </Button>
+                </div>
+                <div>
+                  <Button variant={variant} tabIndex={-1} data-hover="" className="translate-y-px">
+                    {name}
+                  </Button>
+                </div>
+                <div>
+                  <Button variant={variant} tabIndex={-1} className={keyboardRing}>
+                    {name}
+                  </Button>
+                </div>
+                <div>
+                  <Button variant={variant} disabled>
+                    {name}
+                  </Button>
+                </div>
               </div>
-              <div>
-                <Button variant={variant} tabIndex={-1} data-hover="">
-                  {name}
-                </Button>
-              </div>
-              <div>
-                <Button variant={variant} tabIndex={-1} data-hover="" className="translate-y-px">
-                  {name}
-                </Button>
-              </div>
-              <div>
-                <Button variant={variant} tabIndex={-1} className={keyboardRing}>
-                  {name}
-                </Button>
-              </div>
-              <div>
-                <Button variant={variant} disabled>
-                  {name}
-                </Button>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
+      </Row>
       <Row label="Rows: rest, hover, selected">
         <div className="flex w-60 flex-col gap-0.5">
           <span className="flex h-(--size-row) items-center rounded-md px-2.5 text-sm">Bookings</span>
@@ -688,15 +690,17 @@ function ElevationSpecimen() {
     { name: "Overlay", use: "Dialogs, over a dimmed page.", className: "bg-popover ring-1 ring-foreground/10" },
   ]
   return (
-    <div className={cn("flex flex-col gap-10", rowColumns)}>
-      <div className="grid w-160 max-w-full grid-cols-3 gap-6">
-        {levels.map(({ name, use, className }) => (
-          <div key={name} className="flex flex-col gap-2.5">
-            <div className={cn("flex h-28 items-end rounded-xl p-4 text-sm font-medium", className)}>{name}</div>
-            <p className="text-sm text-muted-foreground">{use}</p>
-          </div>
-        ))}
-      </div>
+    <div className="flex flex-col gap-10">
+      <Row>
+        <div className="grid w-160 max-w-full grid-cols-3 gap-6">
+          {levels.map(({ name, use, className }) => (
+            <div key={name} className="flex flex-col gap-2.5">
+              <div className={cn("flex h-28 items-end rounded-xl p-4 text-sm font-medium", className)}>{name}</div>
+              <p className="text-sm text-muted-foreground">{use}</p>
+            </div>
+          ))}
+        </div>
+      </Row>
       <Row label="Thumb shadow">
         <div className="flex flex-col gap-2.5">
           <Slider defaultValue={[40]} aria-label="Wave height" className="w-60" />

@@ -1,17 +1,18 @@
 import type { ReactNode } from "react"
+import { cn } from "cn"
 
 import { RowAnchor } from "./row-anchor"
 
-// A demo row. On a page's stage (inside data-demo-stage), three columns:
-// the demo's name at the left, right aligned against the demo in the small
-// quiet text, its first line level with the demo's top (6 down, so it shares
-// a line with a 28 control's label); the demo in the middle, at the column's
-// start, so every demo on the page shares one left edge; an empty column as
-// wide as the name's, so the demos column (as wide as the widest demo) sits
-// on the page's centre line. Below 768 the name goes above
-// its demo, start aligned, and the empty column goes. Anywhere else (the bare
-// previews, which the blocks check shoots) the row is as before: the title
-// one step above the body text in the text colour, the demo 12 under it.
+// A demo row. On a page's stage (inside data-demo-stage), a tile: a 1px
+// border, corners 12, padding 16; the demo's name at its top left in the
+// small quiet text, on one line; under it the demo, centred, 32 below the
+// name and 40 above the tile's padding. A demo wider than the tile scrolls
+// in its own box, as before. The stage makes every tile on the page one
+// width (Workbench). With no label (a table, tiles that carry their own
+// words) the tile has no name and the demo sits in its padding alone.
+// Anywhere else (the bare previews, which the blocks check shoots) the row
+// is as before: the title one step above the body text in the text colour,
+// the demo 12 under it.
 // On the stage a name shows without its leading letter ("A Default" reads
 // "Default"); the bare previews keep it. Only a single capital and a space
 // before a capital count as a letter, so "A selected item" stays whole.
@@ -26,51 +27,57 @@ function Row({
   alsoAt = [],
   children,
 }: {
-  label: string
+  label?: string
   id?: string
   anchorAt?: "start" | "end"
   alsoAt?: string[]
   children: ReactNode
 }) {
-  const plain = label.replace(/^[A-Z] (?=[A-Z])/, "")
+  const plain = label?.replace(/^[A-Z] (?=[A-Z])/, "")
   return (
-    <div
-      id={id}
-      data-slot="demo-row"
-      className="flex flex-col gap-3 in-data-[demo-stage]:grid in-data-[demo-stage]:grid-cols-1 md:in-data-[demo-stage]:grid-cols-[--spacing(40)_minmax(0,1fr)_--spacing(40)] md:in-data-[demo-stage]:gap-x-6"
-    >
+    <div id={id} data-slot="demo-row" className={cn("flex flex-col gap-3", tile)}>
       {id && <RowAnchor id={id} at={anchorAt} />}
       {id && alsoAt.map((hash) => <RowAnchor key={hash} id={id} at={anchorAt} hash={hash} />)}
-      <p className="text-base font-medium text-foreground in-data-[demo-stage]:text-xs in-data-[demo-stage]:font-normal in-data-[demo-stage]:text-muted-foreground md:in-data-[demo-stage]:pt-1.5 md:in-data-[demo-stage]:text-right">
-        {plain === label ? (
-          label
-        ) : (
-          <>
-            <span className="in-data-[demo-stage]:hidden">{label}</span>
-            <span className="hidden in-data-[demo-stage]:inline">{plain}</span>
-          </>
+      {label !== undefined && (
+        <p className="text-base font-medium text-foreground in-data-[demo-stage]:truncate in-data-[demo-stage]:text-xs in-data-[demo-stage]:font-normal in-data-[demo-stage]:text-muted-foreground">
+          {plain === label ? (
+            label
+          ) : (
+            <>
+              <span className="in-data-[demo-stage]:hidden">{label}</span>
+              <span className="hidden in-data-[demo-stage]:inline">{plain}</span>
+            </>
+          )}
+        </p>
+      )}
+      <div
+        className={cn(
+          "flex flex-wrap items-start gap-3 in-data-[demo-stage]:min-w-0 in-data-[demo-stage]:justify-center-safe",
+          label !== undefined && "in-data-[demo-stage]:pt-8 in-data-[demo-stage]:pb-10"
         )}
-      </p>
-      <div className="flex flex-wrap items-start gap-3 in-data-[demo-stage]:min-w-0">{children}</div>
-      <span aria-hidden="true" className="hidden md:in-data-[demo-stage]:block" />
+      >
+        {children}
+      </div>
     </div>
   )
 }
 
-// For the frame a demo renders in: whatever holds demo sections, the frame
-// itself or a demo's own column, puts 32 between them, on every page.
+// The tile, on a stage only: border, corners 12, padding 16, no gap of its
+// own (the name and the demo's 32 do the spacing).
+const tile =
+  "in-data-[demo-stage]:min-w-0 in-data-[demo-stage]:gap-0 in-data-[demo-stage]:rounded-xl in-data-[demo-stage]:border in-data-[demo-stage]:border-border in-data-[demo-stage]:p-4"
+
+// What a tile adds on each side of its demo: the 16 padding and the 1px
+// border. A stage width (Phone, Tablet, Wide) is the demo's own; the stage
+// grows by twice this.
+const tileRoom = 17
+
+// For the frame a demo renders in, off a stage (the bare previews): whatever
+// holds demo sections, the frame itself or a demo's own column, puts 32
+// between them.
 const rowStack = "has-[>[data-slot=demo-row]]:gap-y-8 [&_:has(>[data-slot=demo-row])]:gap-y-8"
 
-// The room the name column and its gap add on each side of a row's demo:
-// --spacing(40) and --spacing(6). The frame grows by twice this from 768,
-// so a width (Phone, Tablet, Wide) is the demo's own.
-const labelRoom = 184
+// The same on a stage: 16 between tiles.
+const tileStack = "has-[>[data-slot=demo-row]]:gap-y-4 [&_:has(>[data-slot=demo-row])]:gap-y-4"
 
-// A stage that mixes named demos with ones that have no name (a table, a
-// set of tiles that carry their own words): from 768 the demo rows' three
-// columns, a demo row across all three, anything else in the demos column,
-// so every demo keeps the one left edge.
-const rowColumns =
-  "md:grid md:grid-cols-[--spacing(40)_minmax(0,1fr)_--spacing(40)] md:gap-x-6 md:*:[grid-column:2] md:*:data-[slot=demo-row]:[grid-column:1/-1]"
-
-export { Row, rowStack, rowColumns, labelRoom }
+export { Row, rowStack, tileStack, tileRoom }

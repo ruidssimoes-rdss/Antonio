@@ -35,7 +35,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { motionMs } from "@/components/ui/use-fluid-hover"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
-import { labelRoom, rowStack } from "./demos/row"
+import { tileRoom, tileStack } from "./demos/row"
 
 type Width = "phone" | "tablet" | "full" | "wide"
 
@@ -199,8 +199,8 @@ function useFrameResize(width: Width) {
   return { frame, measure }
 }
 
-// At wide: how far the frame (1440, plus the demo rows' name columns from
-// 768) is zoomed down to fit the space its parent gives it (1 when it
+// At wide: how far the frame (1440, plus the demo tiles' padding and
+// border) is zoomed down to fit the space its parent gives it (1 when it
 // fits), kept up to date as that space changes.
 function useWideZoom(frame: RefObject<HTMLDivElement | null>, wide: boolean) {
   const [zoom, setZoom] = useState(1)
@@ -209,8 +209,8 @@ function useWideZoom(frame: RefObject<HTMLDivElement | null>, wide: boolean) {
     const parent = el?.parentElement
     if (!wide || !el || !parent) return
     const update = () => {
-      const rows = window.matchMedia("(min-width: 768px)").matches && el.querySelector("[data-slot=demo-row]")
-      setZoom(Math.min(1, parent.clientWidth / (wideWidth + (rows ? 2 * labelRoom : 0))))
+      const rows = el.querySelector("[data-slot=demo-row]")
+      setZoom(Math.min(1, parent.clientWidth / (wideWidth + (rows ? 2 * tileRoom : 0))))
     }
     update()
     const observer = new ResizeObserver(update)
@@ -221,8 +221,11 @@ function useWideZoom(frame: RefObject<HTMLDivElement | null>, wide: boolean) {
 }
 
 // The stage, with no box: the toolbar, then the demos, in the page's
-// column. A width sets the demo's own width: the frame adds the demo rows'
-// name columns (from 768) around it. At wide the frame is 1440 and zoomed
+// column: one tile per demo (Row), 16 apart, every tile the column's width.
+// At full width the column is centred and as wide as the widest demo and
+// its tile's padding, at least 720, never wider than the panel. A width
+// sets the demo's own width: the frame adds the tile's padding and border
+// around it. At wide the frame is 1440 and zoomed
 // down to fit; demos can answer it with in-data-[stage-width=wide]:
 // classes. The demos sit on the panel in the page's theme. defaultWidth:
 // as before (App Shell opens at wide). tall is kept on the API but has
@@ -267,13 +270,13 @@ function Workbench({
             data-stage-width={width}
             style={{ "--stage-max": maxWidth ? `${maxWidth}px` : undefined, zoom: width === "wide" ? zoom : undefined } as CSSProperties}
             className={cn(
-              "mx-auto flex flex-col gap-6 [--stage-room:0px] md:has-[[data-slot=demo-row]]:[--stage-room:calc(2*(--spacing(40)+--spacing(6)))]",
-              rowStack,
+              "mx-auto flex flex-col gap-6 [--stage-room:0px] has-[[data-slot=demo-row]]:[--stage-room:34px]",
+              tileStack,
               width === "wide"
                 ? "w-[calc(var(--stage-max)+var(--stage-room))] shrink-0"
                 : maxWidth
                   ? "w-full max-w-[calc(var(--stage-max)+var(--stage-room))]"
-                  : "w-fit max-w-full"
+                  : "w-fit max-w-full min-w-[min(--spacing(180),100%)]"
             )}
           >
             {children}
