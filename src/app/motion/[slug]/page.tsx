@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
-import { buildPrompt } from "@/app/library/prompt"
+import { addCommand } from "@/app/get-started/install"
+import { buildPrompt, codeFile } from "@/app/library/prompt"
 import { PieceView } from "@/app/library/piece-view"
 
 import { behaviours, getBehaviour, usedByLinks } from "../motion"
@@ -28,10 +29,11 @@ export default async function BehaviourPage({ params }: PageProps<"/motion/[slug
     <PieceView
       previewHref={null}
       tall={tall}
+      file={codeFile(behaviour.slug, code)}
       name={name}
-      description={why}
       code={code}
       prompt={buildPrompt({ name, use: [why], code })}
+      install={addCommand(code)}
       prev={prev}
       next={next}
     >
