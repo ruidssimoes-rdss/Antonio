@@ -47,34 +47,6 @@ function Dawn({ id }: { id: string }) {
 function CardDemo() {
   return (
     <>
-      <Row label="With action and footer">
-        <Card className="w-100 max-w-full">
-          <CardHeader>
-            <CardTitle>Maré 2.4</CardTitle>
-            <CardDescription>New booking flow and weather holds. Tag due Fri 4 Dec.</CardDescription>
-            <CardAction>
-              <DropdownMenu>
-                <DropdownMenuTrigger
-                  render={<Button variant="ghost" size="icon" aria-label="Maré 2.4 actions" />}
-                >
-                  <MoreHorizontalIcon />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-40">
-                  <DropdownMenuItem>Rename</DropdownMenuItem>
-                  <DropdownMenuItem>Duplicate</DropdownMenuItem>
-                  <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </CardAction>
-          </CardHeader>
-          <CardFooter>
-            <Button variant="secondary" size="icon" aria-label="View">
-              <EyeIcon />
-            </Button>
-            <Button>Export</Button>
-          </CardFooter>
-        </Card>
-      </Row>
       <Row label="A Default">
         <Card className="w-75 max-w-full">
           <CardHeader>
@@ -126,7 +98,46 @@ function CardDemo() {
           </CardFooter>
         </Card>
       </Row>
-      <Row label="F Section, inside an app panel">
+      <Row label="E Plain with media">
+        <Card look="plain" className="w-100 max-w-full">
+          <CardMedia>
+            <Dawn id="card-e" />
+          </CardMedia>
+          <CardHeader>
+            <CardTitle>Ericeira, Saturday</CardTitle>
+            <CardDescription>12 lessons booked, 3 on weather hold.</CardDescription>
+          </CardHeader>
+        </Card>
+      </Row>
+      <Row label="F With action and footer" id="with-action-and-footer">
+        <Card className="w-100 max-w-full">
+          <CardHeader>
+            <CardTitle>Maré 2.4</CardTitle>
+            <CardDescription>New booking flow and weather holds. Tag due Fri 4 Dec.</CardDescription>
+            <CardAction>
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={<Button variant="ghost" size="icon" aria-label="Maré 2.4 actions" />}
+                >
+                  <MoreHorizontalIcon />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-40">
+                  <DropdownMenuItem>Rename</DropdownMenuItem>
+                  <DropdownMenuItem>Duplicate</DropdownMenuItem>
+                  <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </CardAction>
+          </CardHeader>
+          <CardFooter>
+            <Button variant="secondary" size="icon" aria-label="View">
+              <EyeIcon />
+            </Button>
+            <Button>Export</Button>
+          </CardFooter>
+        </Card>
+      </Row>
+      <Row label="G Section, inside an app panel" id="section-inside-an-app-panel">
         <div className="w-140 max-w-full">
           <Card look="section">
             <CardHeader>
@@ -139,17 +150,6 @@ function CardDemo() {
             <CardContent className="text-muted-foreground">104 bookings, 7 cancelled.</CardContent>
           </Card>
         </div>
-      </Row>
-      <Row label="E Plain with media">
-        <Card look="plain" className="w-100 max-w-full">
-          <CardMedia>
-            <Dawn id="card-e" />
-          </CardMedia>
-          <CardHeader>
-            <CardTitle>Ericeira, Saturday</CardTitle>
-            <CardDescription>12 lessons booked, 3 on weather hold.</CardDescription>
-          </CardHeader>
-        </Card>
       </Row>
     </>
   )
