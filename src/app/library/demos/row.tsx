@@ -9,6 +9,9 @@ import { RowAnchor } from "./row-anchor"
 // its demo, start aligned, and the empty column goes. Anywhere else (the bare
 // previews, which the blocks check shoots) the row is as before: the title
 // one step above the body text in the text colour, the demo 12 under it.
+// On the stage a name shows without its leading letter ("A Default" reads
+// "Default"); the bare previews keep it. Only a single capital and a space
+// before a capital count as a letter, so "A selected item" stays whole.
 // An id lets a link open on it: with #id in the address the panel scrolls to
 // it once it has its width, its top in view, or its foot with anchorAt
 // "end". alsoAt names more anchors that open on the same row (a renamed demo
@@ -26,6 +29,7 @@ function Row({
   alsoAt?: string[]
   children: ReactNode
 }) {
+  const plain = label.replace(/^[A-Z] (?=[A-Z])/, "")
   return (
     <div
       id={id}
@@ -35,7 +39,14 @@ function Row({
       {id && <RowAnchor id={id} at={anchorAt} />}
       {id && alsoAt.map((hash) => <RowAnchor key={hash} id={id} at={anchorAt} hash={hash} />)}
       <p className="text-base font-medium text-foreground in-data-[demo-stage]:text-xs in-data-[demo-stage]:font-normal in-data-[demo-stage]:text-muted-foreground md:in-data-[demo-stage]:flex md:in-data-[demo-stage]:min-h-7 md:in-data-[demo-stage]:items-center md:in-data-[demo-stage]:justify-end md:in-data-[demo-stage]:text-right">
-        {label}
+        {plain === label ? (
+          label
+        ) : (
+          <>
+            <span className="in-data-[demo-stage]:hidden">{label}</span>
+            <span className="hidden in-data-[demo-stage]:inline">{plain}</span>
+          </>
+        )}
       </p>
       <div className="flex flex-wrap items-start gap-3 in-data-[demo-stage]:min-w-0 md:in-data-[demo-stage]:justify-center">{children}</div>
       <span aria-hidden="true" className="hidden md:in-data-[demo-stage]:block" />
