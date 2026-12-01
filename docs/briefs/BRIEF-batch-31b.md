@@ -10,25 +10,26 @@ Figma gives layout and behaviour only. Every piece is António's real piece, use
 One headless session on the existing branch `batch-31` in the existing worktree /Volumes/Rui-Storage/Projects/Antonio-w31 (do not make a new branch or worktree). Port 3410: stop the server that is running there, build on a cleared `.next` with `NODE_OPTIONS=--dns-result-order=ipv4first`, start it again at the end and leave it running. Commit per part with plain messages (no AI attribution lines). Never merge, push or touch remotes. Do not touch the main folder, other worktrees or other ports. If the build fails and you cannot fix it, commit what builds, write the report with FAILED first, and stop. No em or en dashes anywhere. `npm run check:merge -- 3410` must pass at the end. No new dependencies. Icons from src/components/icons.tsx only.
 
 ## 0. Recon (read only, no writes)
+A first session on this brief was stopped at 14:57 because one rule was wrong (it has since been corrected here). It left uncommitted edits in the worktree (site-nav.tsx, site-shell.tsx, workbench.tsx, piece-view.tsx, demos/row.tsx, blocks/[slug]/page.tsx). Read `git diff` first: keep what fits this brief, redo what does not.
 Read docs/briefs/BRIEF-batch-31.md and REPORT-batch31.md, then src/app/site-shell.tsx, site-nav.tsx, library/workbench.tsx, library/piece-view.tsx, library/demos/row.tsx, and three demo files (demos/card.tsx, accordion.tsx, button.tsx) to see where the letters in demo names ("A Default", "B Plain") come from. Report. Continue unless recon contradicts this brief.
 
 ## Part 1. The two column nav (rewrite src/app/site-nav.tsx in full)
 The sidebar keeps its width, its head (mark, Collapse button) and its foot (Credits, theme) exactly as built.
 
-Inside a section (every route under /library, /foundations, /motion and /blocks, the section's index included), the body between head and foot is two columns:
+On a page inside a section (/library/<slug>, /foundations/<slug>, /motion/<slug>, /blocks/<slug>), and only there, the body between head and foot is two columns:
 - Column 1, the rail: one icon button wide. The five section icons, centred top to bottom in the body, the same icons, order, spacing and selected state as the folded rail from Batch 31. Each links to its section's index (Get started to /get-started). Each has the real Tooltip at its right side: the name, and for Library and Blocks the count as the hint, from the lists' lengths.
 - Column 2, the page list: the rest of the sidebar's width. The current section's pages, A to Z as today, Nav Item look "plain", the current page selected, New and Updated dots at the row's end. No section row above them, no indent, no count.
 - A list shorter than the body sits centred top to bottom, on the same centre line as the rail's icons. A longer one fills the body and scrolls inside Scroll Progress with the ticks, as built. The rail never scrolls and never moves.
 - On load and on a page change the current row is in view (keep the built behaviour).
 
-On /get-started (the one shell route with no page list): the worded nav as built in Batch 31, five rows centred, counts on Library and Blocks. Its rows must sit at exactly the same heights as the rail's icons (same row height and gap), so going from Get started into a section, the five items do not move up or down: the words leave, the list arrives.
+Everywhere you are not inside a page (/get-started and the four section indexes: /library, /foundations, /motion, /blocks): the worded nav, five rows centred top to bottom, counts on Library and Blocks, the current section's row selected, and NO page list under any row (Rui: the Library index must not open with its list expanded; the index itself shows the pages). Its rows must sit at exactly the same heights as the rail's icons (same row height and gap), so going from an index into a page, the five items do not move up or down: the words leave, the list arrives. Figma: frame 135:589 is the index, 135:945 a page, 135:1081 a short list, 135:1217 a short page.
 
-Collapse: hides column 2 (or the words on Get started) and leaves the rail. This is the folded state already built; the stored choice, the pre-paint script and Cmd+B stay.
+Collapse: hides column 2 (or the words on an index and Get started) and leaves the rail. This is the folded state already built; the stored choice, the pre-paint script and Cmd+B stay.
 No animation in this batch: the states swap at once.
 
-Smaller screens: 768 to 1023 stays rail only, and Expand opens a Sheet holding the same two columns. Below 768 the menu Button opens the same Sheet. On Get started the Sheet holds the worded nav.
+Smaller screens: 768 to 1023 stays rail only, and Expand opens a Sheet holding the same two columns. Below 768 the menu Button opens the same Sheet. On an index and on Get started the Sheet holds the worded nav.
 
-Gone: the page list nested under its section row, and the section row inside a section.
+Gone: the page list nested under its section row, everywhere.
 
 ## Part 2. Pages sit in the middle
 Piece pages (Library, Foundations, Motion) on a screen taller than their content:
@@ -57,8 +58,8 @@ Block pages keep their own Copy prompt in their code header, so the top row ther
 1. `git diff --stat main -- src/components/ui` prints nothing.
 2. `npm run check:merge -- 3410` clean; nothing in tests/blocks moves.
 3. Route scan Day and Night as in Batch 31: same list, all 200, no console errors, unknown addresses 404.
-4. Measured at 1440 by 900 and 1920 by 1080, Day: the top edge of each of the five section items is identical (difference 0) on /get-started, /library, /library/card, /library/truncate, /motion, one Motion page, /foundations and /blocks.
-5. /motion (a short list): the list's centre equals the rail's centre within 1. /library/card: the list fills the body, only it scrolls, Card is in view on load; same for /library/truncate.
+4. Measured at 1440 by 900 and 1920 by 1080, Day: the top edge of each of the five section items is identical (difference 0) on /get-started, /library, /library/card, /library/truncate, /motion, one Motion page, /foundations and /blocks. On /library, /motion, /foundations and /blocks the nav shows five worded rows and no page list.
+5. One Motion page (a short list): the list's centre equals the rail's centre within 1. /library/card: the list fills the body, only it scrolls, Card is in view on load; same for /library/truncate.
 6. Collapsed on /library/card: the list is gone, the rail's icons are where they were (difference 0). Reload keeps it, no flash. Cmd+B toggles.
 7. /library/accordion at 1920 by 1080: space above the demos (from the toolbar) equals space below them (to the Previous and Next row) within 1; Previous and Next is at the body's foot. Clicking Phone, Tablet and Full width leaves the toolbar's position unchanged (difference 0).
 8. /library/card: demo names read "With action and footer", "Default", "Plain", "Icon", "Media". /library/card#<an id that worked before> still opens on its row. Three widths show; /library/app-shell shows four.
