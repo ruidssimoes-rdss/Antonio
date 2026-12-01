@@ -247,6 +247,7 @@ function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: AppShellPhoneLay
     <AppShell
       id="mare-bookings"
       look={rail ? "rail" : "strip"}
+      contentAlign="top"
       brand={rail ? { name: "Maré", detail: "Admin", logo: <WavesIcon /> } : { name: "Maré", logo: <AsteriskIcon /> }}
       nav={nav}
       settings={{ label: "Settings" }}

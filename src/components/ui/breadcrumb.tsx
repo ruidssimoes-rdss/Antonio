@@ -115,15 +115,14 @@ function BreadcrumbEllipsis({
 }
 
 // The first part of an app page's top row (Page Header, look toprow): the
-// section's name in the text colour, then "/" 12 after it in quiet grey,
-// together at least --size-breadcrumb-section wide (the widest section name
-// in the nav, "Instructors", and its "/"), so with the list's 12 the
-// switcher after it starts at the same x on every page.
+// section's name in the text colour, then "/" 12 after it in quiet grey.
+// With the list's 12 the switcher sits right after the "/" (Batch 30: no
+// fixed width any more, so the switcher follows the section's name).
 function BreadcrumbSection({ className, children, ...props }: React.ComponentProps<"li">) {
   return (
     <li
       data-slot="breadcrumb-section"
-      className={cn("inline-flex min-w-(--size-breadcrumb-section) shrink-0 items-center gap-3 text-foreground", className)}
+      className={cn("inline-flex shrink-0 items-center gap-3 text-foreground", className)}
       {...props}
     >
       {children}
