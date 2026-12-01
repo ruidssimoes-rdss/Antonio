@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, type ReactNode } from "react"
+import { cn } from "cn"
 
 import { PageTransition } from "@/app/page-transition"
 import { PageActions } from "@/app/site-shell"
@@ -11,9 +12,11 @@ import { Workbench } from "./workbench"
 
 type Neighbour = { href: string; name: string }
 
-// One piece page, a column of the page's width centred in the panel: the
-// stage (its toolbar, then the demos), a page's lab, then the previous and
-// next pieces. No visible heading: the top row's breadcrumb names the page,
+// One piece page, a column of the page's width centred in the panel and as
+// tall as the panel's body: the stage (its toolbar at the top, the demos
+// centred top to bottom in the space under it), a page's lab, then the
+// previous and next pieces at the body's foot. Taller than the body, it
+// starts under the top row and scrolls. No visible heading: the top row's breadcrumb names the page,
 // and an h1 stays for screen readers. Copy prompt and Install sit in the
 // top row.
 function PieceView({
@@ -72,7 +75,7 @@ function PieceView({
   // The page's content leaves and arrives as one on a page change.
   return (
     <PageTransition key={name}>
-      <div data-page-content className="mx-auto flex w-full max-w-(--size-page) flex-col">
+      <div data-page-content className="mx-auto flex w-full max-w-(--size-page) flex-1 flex-col">
         <h1 className="sr-only">{name}</h1>
         <PageActions prompt={prompt} install={install} />
 
@@ -82,7 +85,7 @@ function PieceView({
 
         {foot}
 
-        <nav aria-label="Pieces" className="mt-7 flex items-center justify-between gap-4 text-sm">
+        <nav aria-label="Pieces" className={cn("flex items-center justify-between gap-4 text-sm", foot && "mt-7")}>
           <Link href={prev.href} rel="prev" className="rounded-md text-muted-foreground hover:text-foreground">
             ‹ {prev.name}
           </Link>

@@ -271,7 +271,7 @@ function Workbench({
   const maxWidth = maxWidths[width]
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-1 flex-col">
       <Toolbar
         dark={dark}
         onDark={setPreviewDark}
@@ -282,31 +282,31 @@ function Workbench({
         }}
         code={<CodePopover file={file} code={code} previewHref={previewHref} />}
       />
-      <section
-        aria-label="Preview"
-        className={cn(
-          "mt-7 flex flex-col text-foreground",
-          themed && cn(dark ? "dark" : "light", "bg-background py-10")
-        )}
-      >
-        <div
-          ref={frame}
-          data-demo-stage=""
-          data-stage-width={width}
-          style={{ "--stage-max": maxWidth ? `${maxWidth}px` : undefined, zoom: width === "wide" ? zoom : undefined } as CSSProperties}
-          className={cn(
-            "mx-auto flex flex-col gap-6 [--stage-room:0px] md:has-[[data-slot=demo-row]]:[--stage-room:calc(2*(--spacing(40)+--spacing(6)))]",
-            rowStack,
-            width === "wide"
-              ? "w-[calc(var(--stage-max)+var(--stage-room))] shrink-0"
-              : maxWidth
-                ? "w-full max-w-[calc(var(--stage-max)+var(--stage-room))]"
-                : "w-fit max-w-full"
-          )}
+      {/* Only the demos centre, so the toolbar never moves with them. */}
+      <div className="flex flex-1 flex-col justify-center py-7">
+        <section
+          aria-label="Preview"
+          className={cn("flex flex-col text-foreground", themed && cn(dark ? "dark" : "light", "bg-background py-10"))}
         >
-          <StageThemeProvider theme={themed ? (dark ? "dark" : "light") : null}>{children}</StageThemeProvider>
-        </div>
-      </section>
+          <div
+            ref={frame}
+            data-demo-stage=""
+            data-stage-width={width}
+            style={{ "--stage-max": maxWidth ? `${maxWidth}px` : undefined, zoom: width === "wide" ? zoom : undefined } as CSSProperties}
+            className={cn(
+              "mx-auto flex flex-col gap-6 [--stage-room:0px] md:has-[[data-slot=demo-row]]:[--stage-room:calc(2*(--spacing(40)+--spacing(6)))]",
+              rowStack,
+              width === "wide"
+                ? "w-[calc(var(--stage-max)+var(--stage-room))] shrink-0"
+                : maxWidth
+                  ? "w-full max-w-[calc(var(--stage-max)+var(--stage-room))]"
+                  : "w-fit max-w-full"
+            )}
+          >
+            <StageThemeProvider theme={themed ? (dark ? "dark" : "light") : null}>{children}</StageThemeProvider>
+          </div>
+        </section>
+      </div>
     </div>
   )
 }
