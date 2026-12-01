@@ -13,7 +13,9 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 // padding between rows never go dark. On entering the list it fades in on
 // the row under the pointer, with no slide from where it last was; on
 // leaving it fades out over 100. Keyboard focus moving through the rows moves
-// it too. Disabled rows are skipped. A list ends at its own container: rows
+// it too. A control inside the list marked data-fluid-skip (a row's own icon
+// button) keeps its own hover: while the pointer is on it, or it has focus,
+// the mark steps away. Disabled rows are skipped. A list ends at its own container: rows
 // inside a nested fluid list belong to that list, so a group label or
 // divider between two lists is never crossed. Touch (hover: none) has no
 // hover highlight.
@@ -243,8 +245,15 @@ function useFluidHover<C extends HTMLElement>({
 
     const usesPointer = (event: PointerEvent) => event.pointerType !== "touch" && hoverable.matches
 
+    const skipped = (target: EventTarget | null) => rows && target instanceof Element && target.closest("[data-fluid-skip]")
+
     const onMove = (event: PointerEvent) => {
       if (!usesPointer(event)) return
+      if (skipped(event.target)) {
+        pointer = null
+        hide()
+        return
+      }
       pointer = { x: event.clientX, y: event.clientY }
       if (rows) placeNearest(true)
       else if (fade && away) {
@@ -272,6 +281,7 @@ function useFluidHover<C extends HTMLElement>({
       if (rows) {
         const target = event.target as HTMLElement
         if (!target.matches(":focus-visible")) return
+        if (skipped(target)) return hide()
         // The focused element is the row, inside it, or holds it (a tree item).
         const row = target.closest<HTMLElement>(rows) ?? target.querySelector<HTMLElement>(rows)
         if (row && rowsOf().includes(row)) show(row, true)

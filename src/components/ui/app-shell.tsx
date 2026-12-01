@@ -96,8 +96,11 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // line (its title, one control), a body that scrolls on its own, a foot
 // pinned at the bottom. Below 1024 it opens as a Sheet from the end, from
 // an icon button in the top row. foot, a list of rows at the sidebar's foot
-// (a theme switch, then the account), 4 apart, each a nav row; a row with a
-// menu opens it above. On a phone each shows its icon only.
+// (the account, or a theme switch then the account), 4 apart, each a nav
+// row; a row with a menu opens it above. A row's action is one ghost icon
+// button at its end, 28 square, with its own hover (the list's gliding one
+// steps away while the pointer is on it). On a phone each row shows its
+// icon only; the action stays beside it.
 // Keyboard: a skip link to the main panel comes first; Cmd+B (Ctrl+B) folds
 // the sidebar; Esc closes the takeover, else the right panel, and focus goes
 // back to what opened it. The shell fills its parent: give it a height (the
@@ -126,7 +129,9 @@ type AppShellNavItem = {
 }
 
 // A row at Strip's sidebar foot: a nav row, or with menu a row opening it above.
-type AppShellFootRow = AppShellNavItem & { menu?: React.ReactNode }
+// action puts one icon button at the row's end (a theme switch beside the
+// account), its own Tab stop after the row.
+type AppShellFootRow = AppShellNavItem & { menu?: React.ReactNode; action?: AppShellAction }
 
 // Strip's docked panel beside the content.
 type AppShellAside = {
@@ -495,7 +500,28 @@ function StripNavRow({ item, onPicked }: { item: AppShellNavItem; onPicked?: () 
 
 // Strip: a row at the sidebar's foot, a nav row's height and hover. With a
 // menu it opens the menu above. Compact (a phone) it shows its icon only.
+// With an action, its icon button follows the row on the same line.
 function StripFootRow({ row, compact, onPicked }: { row: AppShellFootRow; compact?: boolean; onPicked?: () => void }) {
+  const { action } = row
+  if (!action) return <StripFootRowItem row={row} compact={compact} onPicked={onPicked} />
+  return (
+    <div data-slot="app-shell-foot-row" className="flex min-w-0 items-center gap-1">
+      <StripFootRowItem row={row} compact={compact} onPicked={onPicked} />
+      <Button
+        variant="ghost"
+        size="icon"
+        data-fluid-skip=""
+        aria-label={action.label}
+        onClick={action.onClick}
+        className="rounded-md text-muted-foreground hover:bg-sidebar-hover"
+      >
+        <action.icon />
+      </Button>
+    </div>
+  )
+}
+
+function StripFootRowItem({ row, compact, onPicked }: { row: AppShellFootRow; compact?: boolean; onPicked?: () => void }) {
   const { label, icon: Icon, count, menu } = row
   const iconOnly = compact && Icon
   const inner = (
