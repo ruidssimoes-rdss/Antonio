@@ -218,10 +218,10 @@ const brandCss = `/* Brand: an app's own accent over António. Import this file 
    António theme (in the root layout, after globals.css), so it wins.
    Set --brand and --brand-foreground in both blocks, then check:
    1. --brand-foreground on --brand: 4.5:1 or more, Day and Night.
-   2. --brand on the background (#fcfcfb Day, #1f1f1e Night) and on the
+   2. --brand on the background (#ffffff Day, #1f1f1e Night) and on the
       app panel (--sheet: #ffffff Day, #353535 Night): 4.5:1 or more on
       all four, since it colours text (today in calendars, outline badges).
-      Maré teal: 5.3 and 5.5 Day, 7.0 and 5.2 Night.
+      Maré teal: 5.5 and 5.5 Day, 7.0 and 5.2 Night.
    3. Night --brand no lighter than antonio 300 #e2e2e1 (the Night ceiling).
    The lines under the two settings carry the brand to Primary, the focus
    outline, the Slider range, the Sidebar's primary and cobalt. Leave them
@@ -230,7 +230,7 @@ const brandCss = `/* Brand: an app's own accent over António. Import this file 
 :root,
 .light {
   /* --brand: #0f766e; */
-  /* --brand-foreground: #fcfcfb; */
+  /* --brand-foreground: #ffffff; */
 
 ${brandBlock(Object.fromEntries(branded.map((name) => [name, cssVars.light[name]])))}
 }
