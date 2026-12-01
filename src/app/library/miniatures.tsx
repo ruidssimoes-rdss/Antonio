@@ -3126,4 +3126,16 @@ const miniatures: Record<string, Miniature> = {
   "prompt-box": PromptBoxMini,
 }
 
-export { LiveTile }
+// The top row search's preview: a piece's tile picture at rest (it never
+// wakes there), or the fallback when the piece has no miniature.
+function PieceMiniature({ slug, fallback }: { slug: string; fallback: ReactNode }) {
+  const Mini = miniatures[slug]
+  if (!Mini) return fallback
+  return (
+    <MiniatureWell awake={false}>
+      <Mini awake={false} />
+    </MiniatureWell>
+  )
+}
+
+export { LiveTile, PieceMiniature }

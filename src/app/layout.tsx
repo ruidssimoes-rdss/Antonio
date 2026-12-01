@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Inter, Geist_Mono } from "next/font/google"
 import { ThemeProvider } from "next-themes"
 import { SiteHeader } from "@/components/site-header"
+import { searchArt } from "@/components/search-art"
 import { searchIndex } from "@/components/search-index"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { pieces } from "@/app/library/pieces"
@@ -77,7 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <TooltipProvider>
             <PageNavMark orders={sectionOrders} />
             <SiteTransition>
-              <SiteFrame sections={sections} index={searchIndex()} header={<SiteHeader />}>
+              <SiteFrame sections={sections} index={searchIndex()} art={searchArt()} header={<SiteHeader />}>
                 {children}
               </SiteFrame>
             </SiteTransition>
