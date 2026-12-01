@@ -16,7 +16,7 @@ import { cn } from "cn"
 
 import { PieceSearch } from "@/components/piece-search"
 import type { SearchIndex } from "@/components/search-index"
-import { MenuIcon, SearchIcon } from "@/components/icons"
+import { MenuIcon, MoreHorizontalIcon, SearchIcon } from "@/components/icons"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Breadcrumb,
@@ -27,7 +27,8 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { useCopied } from "@/components/ui/copy-button"
-import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { PageHeader } from "@/components/ui/page-header"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { motionMs } from "@/components/ui/use-fluid-hover"
@@ -92,24 +93,37 @@ function TopRowActions({ children }: { children: ReactNode }) {
   return slot ? createPortal(children, slot) : null
 }
 
-// Copy prompt (secondary) and Install (primary), each reading "Copied" for a
-// moment. Below 448 of the row's own width Page Header Actions folds Copy
-// prompt into its More menu. With no prompt (block pages, which keep their
-// own Copy prompt in their code header) Install shows alone. WIRE: each page type passes its own install
-// command, from src/app/get-started/install.ts.
+// Copy prompt (Secondary, filled) and Install (Primary), two plain Buttons
+// in the top row's end, each reading "Copied" for a moment. Below 448 of
+// the row's own width Copy prompt moves into a Dropdown Menu behind a More
+// icon Button, and Install stays. With no prompt (block pages, which keep
+// their own Copy prompt in their code header) Install shows alone. WIRE:
+// each page type passes its own install command, from
+// src/app/get-started/install.ts.
 function PageActions({ prompt, install }: { prompt?: string; install: string }) {
   const promptCopy = useCopied()
   const installCopy = useCopied()
+  const promptLabel = promptCopy.copied ? "Copied" : "Copy prompt"
   return (
     <TopRowActions>
-      <PageHeaderActions
-        secondary={
-          prompt === undefined
-            ? []
-            : [{ label: promptCopy.copied ? "Copied" : "Copy prompt", onClick: () => void promptCopy.copy(prompt) }]
-        }
-        primary={{ label: installCopy.copied ? "Copied" : "Install", onClick: () => void installCopy.copy(install) }}
-      />
+      {prompt !== undefined && (
+        <>
+          <Button variant="secondary" onClick={() => void promptCopy.copy(prompt)} className="hidden @md/page-header:inline-flex">
+            {promptLabel}
+          </Button>
+          <div className="@md/page-header:hidden">
+            <DropdownMenu>
+              <DropdownMenuTrigger render={<Button variant="secondary" size="icon" aria-label="More actions" />}>
+                <MoreHorizontalIcon />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuItem onClick={() => void promptCopy.copy(prompt)}>{promptLabel}</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </>
+      )}
+      <Button onClick={() => void installCopy.copy(install)}>{installCopy.copied ? "Copied" : "Install"}</Button>
     </TopRowActions>
   )
 }
