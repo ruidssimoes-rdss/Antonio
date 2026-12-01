@@ -163,12 +163,10 @@ function Crumbs({ sections }: { sections: SiteSection[] }) {
 function SiteShell({
   sections,
   index,
-  art,
   children,
 }: {
   sections: SiteSection[]
   index: SearchIndex
-  art: Record<string, ReactNode>
   children: ReactNode
 }) {
   const pathname = usePathname()
@@ -255,7 +253,7 @@ function SiteShell({
               </Button>
               <PageHeader look="toprow" className="min-w-0 flex-1">
                 <Crumbs sections={sections} />
-                <TopSearch index={index} sections={sections} art={art} current={current} onOpenChange={setSearching} />
+                <TopSearch index={index} current={current} onOpenChange={setSearching} />
                 <div ref={setSlot} data-slot="page-header-actions" className="flex shrink-0 items-center gap-2">
                   <PieceSearch
                     index={index}
@@ -306,14 +304,11 @@ function SiteShell({
 function SiteFrame({
   sections,
   index,
-  art,
   header,
   children,
 }: {
   sections: SiteSection[]
   index: SearchIndex
-  // The Foundations and Motion drawings for the search preview (searchArt).
-  art: Record<string, ReactNode>
   header: ReactNode
   children: ReactNode
 }) {
@@ -327,7 +322,7 @@ function SiteFrame({
       </>
     )
   return (
-    <SiteShell sections={sections} index={index} art={art}>
+    <SiteShell sections={sections} index={index}>
       {children}
     </SiteShell>
   )

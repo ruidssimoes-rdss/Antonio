@@ -77,6 +77,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
+  --color-quiet-foreground: var(--quiet-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
@@ -262,6 +263,9 @@
    Night the same rule since Batch 31e: antonio 975, the Night page's step,
    so borders, fields and fills inside it keep the page's values.
    --bubble-tint and --bubble-tint-hover are the Primary-tinted bubble.
+   --quiet-foreground is text a step below --muted-foreground (Batch 33):
+   the top row search's placeholder, Cmd+K, group labels and pin. Night
+   antonio 750, Day antonio 600, each about 3:1 on the popover.
    Cobalt: Rui's blue, oklch(0.56 0.219 263) in Day (#2867f2; a step darker than his #3373FF since Batch 11, to read at 4.5:1), an accent for "look here, nothing
    is wrong" (today in calendars, the New and Updated tags). Night keeps
    its hue, lifted to 0.70 so it reads at 6:1 on the Night background.
@@ -363,6 +367,7 @@
   --secondary-foreground: #353535;
   --muted: #f8f8f7;
   --muted-foreground: #696968;
+  --quiet-foreground: var(--antonio-600);
   --accent: #f5f5f4;
   --accent-foreground: #353535;
   --destructive: oklch(0.577 0.245 27.325);
@@ -425,6 +430,7 @@
   --secondary-foreground: #e2e2e1;
   --muted: #2b2b2b;
   --muted-foreground: #adadac;
+  --quiet-foreground: var(--antonio-750);
   --accent: #2b2b2b;
   --accent-foreground: #e2e2e1;
   --destructive: oklch(0.704 0.191 22.216);

@@ -4,7 +4,7 @@ import * as React from "react"
 import { useRouter } from "next/navigation"
 
 import { ChangeTag } from "@/components/change-tag"
-import { SearchIcon } from "@/components/icons"
+import { MapPinIcon, SearchIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import {
   Command,
@@ -31,8 +31,8 @@ const searchPages: { href: string; name: string }[] = [
 // button below 1024, where the field would meet the section switch. Either,
 // or Cmd+K (Ctrl+K), opens a command dialog with every page: the section
 // pages, then every piece, block, foundation and Motion page; the current
-// piece says "This page". Cmd+Enter (Ctrl+Enter) opens the picked result in
-// a new tab. trigger replaces the default field and button with the
+// piece ends in a pin, named "This page" for screen readers. Cmd+Enter
+// (Ctrl+Enter) opens the picked result in a new tab. trigger replaces the default field and button with the
 // caller's own control (the site shell's top row), given the opener.
 // shortcutWhen: a media query; Cmd+K opens the dialog only while it
 // matches (the site shell: below 768, where its Search is an icon).
@@ -90,21 +90,24 @@ function PieceSearch({
           <CommandInput placeholder="Search pieces" />
           <CommandList>
             <CommandEmpty>Nothing matches that.</CommandEmpty>
-            <CommandGroup heading="Pages">
+            <CommandGroup heading="Pages" className={quietHeading}>
               {searchPages.map(({ href, name }) => (
-                <CommandItem key={href} value={name} data-href={href} data-change-row onSelect={() => go(href)}>
+                <CommandItem key={href} value={name} data-href={href} onSelect={() => go(href)} className="h-(--size-row)">
                   {name}
-                  <ChangeTag page={href} />
                 </CommandItem>
               ))}
             </CommandGroup>
-            <SearchSections index={index} current={current} go={go} />
+            <SearchSections index={index} current={current} go={go} stripped />
           </CommandList>
         </Command>
       </CommandDialog>
     </>
   )
 }
+
+// Group labels as the top row search's: 28 high, 12px, regular, quiet.
+const quietHeading =
+  "**:[[cmdk-group-heading]]:flex **:[[cmdk-group-heading]]:h-7 **:[[cmdk-group-heading]]:items-center **:[[cmdk-group-heading]]:font-normal **:[[cmdk-group-heading]]:text-quiet-foreground"
 
 // The index's groups, shared by the header's palette and the landing's: each
 // item's value carries its section, so a block and a piece of one name stay
@@ -116,16 +119,40 @@ const searchSections: { key: keyof SearchIndex; heading: string; path: string; s
   { key: "motion", heading: "Motion", path: "/motion", suffix: " motion" },
 ]
 
-function SearchSections({ index, current, go }: { index: SearchIndex; current?: string; go: (href: string) => void }) {
+// stripped: the top row search's row look (the phone search): rows 28, no
+// update dots, quiet group labels, a pin on the current page. Without it
+// (the landing's palette) the rows are as before.
+function SearchSections({
+  index,
+  current,
+  go,
+  stripped,
+}: {
+  index: SearchIndex
+  current?: string
+  go: (href: string) => void
+  stripped?: boolean
+}) {
   return searchSections.map(({ key, heading, path, suffix }) => (
-    <CommandGroup key={key} heading={heading}>
+    <CommandGroup key={key} heading={heading} className={stripped ? quietHeading : undefined}>
       {index[key].map(({ slug, name }: SearchPiece) => {
         const href = `${path}/${slug}`
-        return (
+        const here = key === "pieces" && slug === current
+        return stripped ? (
+          <CommandItem key={slug} value={`${name}${suffix}`} data-href={href} onSelect={() => go(href)} className="h-(--size-row)">
+            {name}
+            {here && (
+              <CommandShortcut className="flex text-quiet-foreground group-data-selected/command-item:text-quiet-foreground">
+                <MapPinIcon aria-hidden="true" className="size-4" />
+                <span className="sr-only">This page</span>
+              </CommandShortcut>
+            )}
+          </CommandItem>
+        ) : (
           <CommandItem key={slug} value={`${name}${suffix}`} data-href={href} data-change-row onSelect={() => go(href)}>
             {name}
             <ChangeTag page={href} />
-            {key === "pieces" && slug === current && <CommandShortcut className="tracking-normal">This page</CommandShortcut>}
+            {here && <CommandShortcut className="tracking-normal">This page</CommandShortcut>}
           </CommandItem>
         )
       })}
