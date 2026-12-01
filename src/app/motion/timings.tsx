@@ -31,7 +31,9 @@ function TimingTable() {
   return (
     <Row>
       <div className="flex flex-col gap-6">
-        <div className="flex flex-col">
+        {/* On a phone the three columns are wider than the tile: they
+            scroll in their own box, so the page never scrolls sideways. */}
+        <div className="flex flex-col overflow-x-auto">
           {timings.map(({ name, ms, label, use, href }) => (
             <div key={name} className="grid grid-cols-[--spacing(35)_--spacing(40)_1fr] items-center gap-4 border-b border-border py-3 last:border-b-0">
               {href ? (
