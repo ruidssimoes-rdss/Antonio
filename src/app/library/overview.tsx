@@ -19,6 +19,8 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
 
+import { TopRowActions } from "@/app/site-shell"
+
 import { LiveTile } from "./miniatures"
 import type { Group } from "./pieces"
 
@@ -230,15 +232,13 @@ function LibraryOverview({
 
   return (
     <div className="flex flex-col">
-      <h1 className="text-sm font-medium">Library</h1>
-      <div className="mt-10 flex items-center gap-2">
+      <h1 className="sr-only">Library</h1>
+      <TopRowActions>
         <TypeFilter groups={groups} icons={groupIcons} items={items} value={filter} onChange={setFilter} />
         <ViewSwitch />
-      </div>
-      <div className="mt-6">
-        <ListView items={shown} />
-        <GridView items={shown} />
-      </div>
+      </TopRowActions>
+      <ListView items={shown} />
+      <GridView items={shown} />
     </div>
   )
 }
