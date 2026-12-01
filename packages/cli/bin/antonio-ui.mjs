@@ -18,7 +18,7 @@ const site = (process.env.ANTONIO_REGISTRY_URL ?? "https://antonio-ui.vercel.app
 const registry = `@antonio=${site}/r/{name}.json`
 
 // Short names for the items that carry an antonio- prefix in the registry.
-const aliases = { all: "antonio-all", theme: "antonio-theme", brand: "antonio-brand", icons: "antonio-icons" }
+const aliases = { all: "antonio-all", theme: "antonio-theme", brand: "antonio-brand", icons: "antonio-icons", check: "antonio-check" }
 const item = (name) => `@antonio/${aliases[name] ?? name}`
 
 const log = join(tmpdir(), `antonio-ui-${Date.now()}.log`)

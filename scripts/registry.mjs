@@ -18,8 +18,13 @@
 // sign Rui agreed.
 //
 // Also built here: antonio-theme (every token from globals.css), the Inter
-// font, antonio-icons, antonio-brand (a starter brand.css) and antonio-all
-// (every piece in one command).
+// font, antonio-icons, antonio-brand (a starter brand.css), antonio-check
+// (the safe update check, scripts/antonio-check.mjs) and antonio-all (every
+// piece in one command).
+//
+// The rule for apps, in these notes as on Get started and /llms.txt: an app
+// never edits an António file; it wraps or composes in its own file. To
+// update, run the check, then add with overwrite.
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import ts from "typescript"
@@ -213,8 +218,10 @@ const brandCss = `/* Brand: an app's own accent over António. Import this file 
    António theme (in the root layout, after globals.css), so it wins.
    Set --brand and --brand-foreground in both blocks, then check:
    1. --brand-foreground on --brand: 4.5:1 or more, Day and Night.
-   2. --brand on the background (#fcfcfb Day, #1f1f1e Night): 4.5:1 or
-      more, since it colours text (today in calendars, outline badges).
+   2. --brand on the background (#fcfcfb Day, #1f1f1e Night) and on the
+      app panel (--sheet: #ffffff Day, #353535 Night): 4.5:1 or more on
+      all four, since it colours text (today in calendars, outline badges).
+      Maré teal: 5.3 and 5.5 Day, 7.0 and 5.2 Night.
    3. Night --brand no lighter than antonio 300 #e2e2e1 (the Night ceiling).
    The lines under the two settings carry the brand to Primary, the focus
    outline, the Slider range, the Sidebar's primary and cobalt. Leave them
@@ -294,6 +301,14 @@ items.push(
     description: "A starter brand.css: an app's accent and its foreground, Day and Night. Import it after the António theme.",
     files: [{ path: "scripts/brand.css", type: "registry:file", target: "~/src/app/brand.css" }],
   },
+  {
+    name: "antonio-check",
+    type: "registry:file",
+    title: "Check",
+    description:
+      "The safe update check, scripts/antonio-check.mjs, no dependencies. An app never edits an António file; it wraps or composes in its own file. To update: node scripts/antonio-check.mjs, then add with overwrite. It lists the António files that are unchanged, changed upstream only or edited locally, and exits 1 when one was edited locally. Run it with --record right after every add: that writes antonio-installed.json, the hashes it tells an edit from an upstream change with.",
+    files: [{ path: "scripts/antonio-check.mjs", type: "registry:file", target: "~/scripts/antonio-check.mjs" }],
+  },
 )
 
 for (const file of uiFiles) {
@@ -357,7 +372,7 @@ items.push({
   name: "antonio-all",
   type: "registry:item",
   title: "Every piece",
-  description: "Every António piece, with the theme.",
+  description: "Every António piece, with the theme. An app never edits an António file; it wraps or composes in its own file. To update, run the check (antonio-check), then add with overwrite.",
   registryDependencies: [`${ns}/antonio-theme`, ...pieceItems.map((name) => `${ns}/${name}`)],
 })
 

@@ -25,12 +25,24 @@ const installerInstall = {
 
 const { setup, add } = installerPublished ? installerInstall : registryInstall
 
+// The installer always replaces a file it adds; the registry installer
+// needs --overwrite to.
+const overwrite = (items: string[]) => (installerPublished ? add(items) : `${add(items)} --overwrite`)
+
+// The safe update: an app never edits an António file, it wraps or composes
+// in its own. The check (antonio-check) says which António files were
+// edited in the app before an add with overwrite would replace them.
+const checkRun = "node scripts/antonio-check.mjs"
+
 const install = {
   setup,
   theme: add(["antonio-theme"]),
   example: add(["button"]),
   all: add(["antonio-all"]),
   brand: add(["antonio-brand"]),
+  check: add(["antonio-check"]),
+  record: `${checkRun} --record`,
+  update: [checkRun, overwrite(["button"]), `${checkRun} --record`],
 }
 
 // The registry items a code sample imports, in order.
