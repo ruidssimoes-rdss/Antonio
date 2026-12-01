@@ -1,10 +1,10 @@
 import { Meter } from "@/components/ui/meter"
 
-import { Row } from "./row"
+import { demoColumns, Row } from "./row"
 
 function MeterDemo() {
   return (
-    <div className="flex w-md max-w-full flex-col gap-8">
+    <div className={demoColumns.md}>
       <Row label="Storage used">
         <Meter label="Storage" value={6.4} max={10} valueText="6.4 of 10 GB" warning={7.5} danger={9} />
       </Row>

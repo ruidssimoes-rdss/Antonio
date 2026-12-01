@@ -8,8 +8,9 @@ import { RowAnchor } from "./row-anchor"
 // small quiet text, on one line; under it the demo, centred, 32 below the
 // name and 40 above the tile's padding. A demo wider than the tile scrolls
 // in its own box, as before. The stage makes every tile on the page one
-// width (Workbench). With no label (a table, tiles that carry their own
-// words) the tile has no name and the demo sits in its padding alone.
+// width (Workbench). A demo column of a set width (demoColumn) hands that
+// width to each tile's demo. With no label (a table, tiles that carry their
+// own words) the tile has no name and the demo fills its padding.
 // Anywhere else (the bare previews, which the blocks check shoots) the row
 // is as before: the title one step above the body text in the text colour,
 // the demo 12 under it.
@@ -52,8 +53,9 @@ function Row({
       )}
       <div
         className={cn(
-          "flex flex-wrap items-start gap-3 in-data-[demo-stage]:min-w-0 in-data-[demo-stage]:justify-center-safe",
-          label !== undefined && "in-data-[demo-stage]:pt-8 in-data-[demo-stage]:pb-10"
+          label === undefined
+            ? "flex flex-col in-data-[demo-stage]:mx-auto in-data-[demo-stage]:w-full in-data-[demo-stage]:max-w-(--demo-width)"
+            : "flex flex-wrap items-start gap-3 in-data-[demo-stage]:mx-auto in-data-[demo-stage]:w-full in-data-[demo-stage]:max-w-(--demo-width) in-data-[demo-stage]:min-w-0 in-data-[demo-stage]:justify-center-safe in-data-[demo-stage]:pt-8 in-data-[demo-stage]:pb-10"
         )}
       >
         {children}
@@ -80,4 +82,14 @@ const rowStack = "has-[>[data-slot=demo-row]]:gap-y-8 [&_:has(>[data-slot=demo-r
 // The same on a stage: 16 between tiles.
 const tileStack = "has-[>[data-slot=demo-row]]:gap-y-4 [&_:has(>[data-slot=demo-row])]:gap-y-4"
 
-export { Row, rowStack, tileStack, tileRoom }
+// A column of demo rows with a set width, the demos' own: off a stage the
+// column has it; on a stage the column spans the page, so its tiles do, and
+// each tile's demo keeps the width, centred.
+const demoColumns = {
+  md: "flex w-md max-w-full flex-col gap-8 in-data-[demo-stage]:w-full in-data-[demo-stage]:[--demo-width:var(--container-md)]",
+  lg: "flex w-lg max-w-full flex-col gap-8 in-data-[demo-stage]:w-full in-data-[demo-stage]:[--demo-width:var(--container-lg)]",
+  xl: "flex w-xl max-w-full flex-col gap-8 in-data-[demo-stage]:w-full in-data-[demo-stage]:[--demo-width:var(--container-xl)]",
+  "2xl": "flex w-2xl max-w-full flex-col gap-8 in-data-[demo-stage]:w-full in-data-[demo-stage]:[--demo-width:var(--container-2xl)]",
+}
+
+export { Row, demoColumns, rowStack, tileStack, tileRoom }

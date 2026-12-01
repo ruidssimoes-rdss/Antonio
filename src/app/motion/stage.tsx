@@ -35,11 +35,10 @@ function useReplay(play: () => void | (() => void)) {
 }
 
 // A Motion page's stage: Replay and a Reduced motion switch at the top, the
-// pieces under them, the pieces that use the behaviour at the bottom. From
-// 768 it takes the demo rows' three columns: every named part is a demo row
-// (its name at the left), and anything without a name (the controls, a
-// stage of one piece) sits in the demos column, so all of it shares one left
-// edge. The switch forces reduced motion on this stage only (and the popups
+// pieces under them, the pieces that use the behaviour at the bottom. Every
+// part is a tile (Row), a nameless one for a stage of one piece, each
+// demo at most 640 wide, as the Motion column was; the controls sit above
+// the tiles on their left edge. The switch forces reduced motion on this stage only (and the popups
 // it opens), through data-reduced-motion and ReducedMotionScope.
 function MotionStage({ usedBy, children }: { usedBy: UsedBy[]; children: ReactNode }) {
   const [run, setRun] = useState(0)
@@ -51,7 +50,7 @@ function MotionStage({ usedBy, children }: { usedBy: UsedBy[]; children: ReactNo
       <StageContext value={{ run, reduced }}>
         <div
           data-reduced-motion={reduced ? "" : undefined}
-          className="flex w-160 max-w-full flex-col gap-8 md:grid md:w-auto md:max-w-none md:grid-cols-[--spacing(40)_minmax(0,--spacing(160))_--spacing(40)] md:gap-x-6 md:*:[grid-column:2] md:*:data-[slot=demo-row]:[grid-column:1/-1]"
+          className="flex flex-col gap-4 [--demo-width:--spacing(160)]"
         >
           <div className="flex items-center justify-between gap-4 md:mb-2">
             <Button variant="outline" size="sm" onClick={() => setRun((count) => count + 1)}>
@@ -68,7 +67,7 @@ function MotionStage({ usedBy, children }: { usedBy: UsedBy[]; children: ReactNo
 
           {usedBy.length > 0 && (
             <Row label="Used by">
-              <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
+              <p className="flex max-w-160 flex-wrap gap-x-3 gap-y-1 text-sm">
                 {usedBy.map(({ href, name }) => (
                   <Link key={href} render={<NextLink href={href} />}>
                     {name}

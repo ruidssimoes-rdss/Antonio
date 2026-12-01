@@ -489,7 +489,7 @@ function StatesSpecimen() {
             as a Table does, so the page never scrolls sideways. 4 of room
             round it keeps the keyboard outline in view. */}
         <div className="-m-1 max-w-[calc(100%+--spacing(2))] overflow-x-auto p-1">
-          <div className="grid w-160 grid-cols-[--spacing(24)_repeat(5,minmax(0,1fr))] items-center gap-3">
+          <div className="mx-auto grid w-160 grid-cols-[--spacing(24)_repeat(5,minmax(0,1fr))] items-center gap-3">
             <span />
             {states.map((state) => (
               <Caption key={state}>{state}</Caption>
@@ -692,7 +692,7 @@ function ElevationSpecimen() {
   return (
     <div className="flex flex-col gap-10">
       <Row>
-        <div className="grid w-160 max-w-full grid-cols-3 gap-6">
+        <div className="mx-auto grid w-160 max-w-full grid-cols-3 gap-6">
           {levels.map(({ name, use, className }) => (
             <div key={name} className="flex flex-col gap-2.5">
               <div className={cn("flex h-28 items-end rounded-xl p-4 text-sm font-medium", className)}>{name}</div>

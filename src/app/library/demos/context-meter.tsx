@@ -2,7 +2,7 @@ import { ContextMeter, ContextMeterRing } from "@/components/ui/context-meter"
 import { Button } from "@/components/ui/button"
 import { PaperclipIcon, HistoryIcon } from "@/components/icons"
 
-import { Row } from "./row"
+import { demoColumns, Row } from "./row"
 
 // An agent session in the Maré team: it has read the bookings code and a
 // long thread about Saturday's payouts.
@@ -26,7 +26,7 @@ const limits = { total: 200_000, warning: 150_000, danger: 180_000 }
 
 function ContextMeterDemo() {
   return (
-    <div className="flex w-md max-w-full flex-col gap-8">
+    <div className={demoColumns.md}>
       <Row label="Calm: payouts session">
         <ContextMeter segments={calm} {...limits} />
       </Row>

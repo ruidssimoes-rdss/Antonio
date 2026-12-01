@@ -419,24 +419,26 @@ function PageTransitionsStage({ pages }: { pages: Page[] }) {
   })
 
   return (
-    <div className="flex h-64 overflow-hidden rounded-xl border border-border">
-      <nav aria-label="Pieces" className="flex w-40 shrink-0 flex-col gap-0.5 border-r border-border p-2">
-        {pages.map(({ name }, i) => (
-          <NavItem key={name} active={i === at} render={<button type="button" />} onClick={() => void go(i)}>
-            {name}
-          </NavItem>
-        ))}
-      </nav>
-      <div className="min-w-0 flex-1 overflow-hidden p-6">
-        <div ref={page} className="flex flex-col gap-1">
-          <h3 className="text-sm font-medium">{pages[shown].name}</h3>
-          <p className="text-sm text-muted-foreground">{pages[shown].description}</p>
-          <div className="mt-4 flex h-28 items-center justify-center rounded-lg border border-dashed border-border text-xs text-muted-foreground">
-            Preview
+    <Row>
+      <div className="flex h-64 overflow-hidden rounded-xl border border-border">
+        <nav aria-label="Pieces" className="flex w-40 shrink-0 flex-col gap-0.5 border-r border-border p-2">
+          {pages.map(({ name }, i) => (
+            <NavItem key={name} active={i === at} render={<button type="button" />} onClick={() => void go(i)}>
+              {name}
+            </NavItem>
+          ))}
+        </nav>
+        <div className="min-w-0 flex-1 overflow-hidden p-6">
+          <div ref={page} className="flex flex-col gap-1">
+            <h3 className="text-sm font-medium">{pages[shown].name}</h3>
+            <p className="text-sm text-muted-foreground">{pages[shown].description}</p>
+            <div className="mt-4 flex h-28 items-center justify-center rounded-lg border border-dashed border-border text-xs text-muted-foreground">
+              Preview
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </Row>
   )
 }
 
@@ -447,9 +449,11 @@ function PageTransitionsStage({ pages }: { pages: Page[] }) {
 function DrumStage() {
   const { run, reduced } = useStage()
   return (
-    <div className="py-4">
-      <WordDrum key={`${run}-${reduced}`} />
-    </div>
+    <Row>
+      <div className="py-4">
+        <WordDrum key={`${run}-${reduced}`} />
+      </div>
+    </Row>
   )
 }
 
@@ -494,17 +498,19 @@ function TicksStage({ names }: { names: string[] }) {
   })
 
   return (
-    <div ref={box} className="w-80">
-      <ScrollProgress className="h-64 rounded-xl border border-border">
-        <ul className="flex flex-col p-2">
-          {names.map((name) => (
-            <li key={name} className="flex h-8 items-center px-2.5 text-sm">
-              {name}
-            </li>
-          ))}
-        </ul>
-      </ScrollProgress>
-    </div>
+    <Row>
+      <div ref={box} className="mx-auto w-80">
+        <ScrollProgress className="h-64 rounded-xl border border-border">
+          <ul className="flex flex-col p-2">
+            {names.map((name) => (
+              <li key={name} className="flex h-8 items-center px-2.5 text-sm">
+                {name}
+              </li>
+            ))}
+          </ul>
+        </ScrollProgress>
+      </div>
+    </Row>
   )
 }
 
@@ -528,52 +534,54 @@ function SidebarStage() {
   )
 
   return (
-    <div className="relative h-80 w-full overflow-hidden rounded-lg border">
-      <SidebarProvider open={open} onOpenChange={setOpen} className="h-full min-h-full">
-        <Sidebar className="absolute h-full">
-          <SidebarHeader>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton size="lg">
-                  <BoxIcon />
-                  <div className="flex flex-col">
-                    <span className="font-medium">Maré</span>
-                    <span className="text-xs text-muted-foreground">Lisbon, Santos</span>
-                  </div>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarHeader>
-          <SidebarContent>
-            <SidebarGroup>
-              <SidebarGroupLabel>Maré app</SidebarGroupLabel>
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  {navRows.map((row) => (
-                    <SidebarMenuItem key={row.title}>
-                      <NavItem href="#" active={row.active}>
-                        <row.icon />
-                        {row.title}
-                      </NavItem>
-                    </SidebarMenuItem>
-                  ))}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
-          </SidebarContent>
-        </Sidebar>
-        <SidebarInset>
-          <header className="flex h-12 shrink-0 items-center gap-2 border-b px-3">
-            <SidebarTrigger />
-            <span className="text-sm font-medium">Overview</span>
-          </header>
-          <div className="flex flex-col gap-1 p-4">
-            <p className="text-sm font-medium">Maré 2.4</p>
-            <p className="text-sm text-muted-foreground">In review, tag due Fri 4 Dec.</p>
-          </div>
-        </SidebarInset>
-      </SidebarProvider>
-    </div>
+    <Row>
+      <div className="relative h-80 w-full overflow-hidden rounded-lg border">
+        <SidebarProvider open={open} onOpenChange={setOpen} className="h-full min-h-full">
+          <Sidebar className="absolute h-full">
+            <SidebarHeader>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton size="lg">
+                    <BoxIcon />
+                    <div className="flex flex-col">
+                      <span className="font-medium">Maré</span>
+                      <span className="text-xs text-muted-foreground">Lisbon, Santos</span>
+                    </div>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarHeader>
+            <SidebarContent>
+              <SidebarGroup>
+                <SidebarGroupLabel>Maré app</SidebarGroupLabel>
+                <SidebarGroupContent>
+                  <SidebarMenu>
+                    {navRows.map((row) => (
+                      <SidebarMenuItem key={row.title}>
+                        <NavItem href="#" active={row.active}>
+                          <row.icon />
+                          {row.title}
+                        </NavItem>
+                      </SidebarMenuItem>
+                    ))}
+                  </SidebarMenu>
+                </SidebarGroupContent>
+              </SidebarGroup>
+            </SidebarContent>
+          </Sidebar>
+          <SidebarInset>
+            <header className="flex h-12 shrink-0 items-center gap-2 border-b px-3">
+              <SidebarTrigger />
+              <span className="text-sm font-medium">Overview</span>
+            </header>
+            <div className="flex flex-col gap-1 p-4">
+              <p className="text-sm font-medium">Maré 2.4</p>
+              <p className="text-sm text-muted-foreground">In review, tag due Fri 4 Dec.</p>
+            </div>
+          </SidebarInset>
+        </SidebarProvider>
+      </div>
+    </Row>
   )
 }
 
@@ -627,32 +635,34 @@ function ResizableStage() {
   })
 
   return (
-    <div className="flex flex-col gap-2.5">
-      <div ref={box} className="h-64">
-        <SplitView id={snapGroup}>
-          <SplitViewList label="Threads" onResize={(size) => setWidth(Math.round(size.inPixels))}>
-            {threads.map((thread) => (
-              <SplitViewItem key={thread} selected={thread === picked} onClick={() => setPicked(thread)}>
-                <span className="w-full truncate">{thread}</span>
-              </SplitViewItem>
-            ))}
-          </SplitViewList>
-          <SplitViewDetail>
-            <h3 className="text-base font-medium">{picked}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">Last reply Fri 27 Nov, 17:40.</p>
-          </SplitViewDetail>
-        </SplitView>
+    <Row>
+      <div className="flex flex-col gap-2.5">
+        <div ref={box} className="h-64">
+          <SplitView id={snapGroup}>
+            <SplitViewList label="Threads" onResize={(size) => setWidth(Math.round(size.inPixels))}>
+              {threads.map((thread) => (
+                <SplitViewItem key={thread} selected={thread === picked} onClick={() => setPicked(thread)}>
+                  <span className="w-full truncate">{thread}</span>
+                </SplitViewItem>
+              ))}
+            </SplitViewList>
+            <SplitViewDetail>
+              <h3 className="text-base font-medium">{picked}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">Last reply Fri 27 Nov, 17:40.</p>
+            </SplitViewDetail>
+          </SplitView>
+        </div>
+        <div className="flex items-center gap-3">
+          <p className="flex-1 text-xs text-muted-foreground">
+            Let go near the same width three times. The edge then holds there; a short pause lets go.
+          </p>
+          <span className="text-xs text-muted-foreground tabular-nums">{width === null ? "" : `${width}px`}</span>
+          <Button variant="ghost" size="sm" onClick={() => forgetLearnedWidths(snapGroup)}>
+            Forget learned width
+          </Button>
+        </div>
       </div>
-      <div className="flex items-center gap-3">
-        <p className="flex-1 text-xs text-muted-foreground">
-          Let go near the same width three times. The edge then holds there; a short pause lets go.
-        </p>
-        <span className="text-xs text-muted-foreground tabular-nums">{width === null ? "" : `${width}px`}</span>
-        <Button variant="ghost" size="sm" onClick={() => forgetLearnedWidths(snapGroup)}>
-          Forget learned width
-        </Button>
-      </div>
-    </div>
+    </Row>
   )
 }
 
@@ -671,17 +681,19 @@ const spinners: { variant: SpinnerVariant; name: string }[] = [
 function SpinnersStage() {
   const { run } = useStage()
   return (
-    <div className="grid grid-cols-3 gap-x-5 gap-y-8 sm:grid-cols-6">
-      {spinners.map(({ variant, name }) => (
-        <div key={`${variant}-${run}`} className="flex flex-col items-center gap-3">
-          <Spinner variant={variant} className="size-7" />
-          <span className="text-xs text-muted-foreground">
-            {name}
-            {variant === "dots" && ", default"}
-          </span>
-        </div>
-      ))}
-    </div>
+    <Row>
+      <div className="grid grid-cols-3 gap-x-5 gap-y-8 sm:grid-cols-6">
+        {spinners.map(({ variant, name }) => (
+          <div key={`${variant}-${run}`} className="flex flex-col items-center gap-3">
+            <Spinner variant={variant} className="size-7" />
+            <span className="text-xs text-muted-foreground">
+              {name}
+              {variant === "dots" && ", default"}
+            </span>
+          </div>
+        ))}
+      </div>
+    </Row>
   )
 }
 

@@ -176,7 +176,9 @@ function OverlayEntrancesStage() {
       >
         <OverlayToasts />
       </Rule>
-      <p className="text-sm text-muted-foreground">Reduced motion: every one of them only fades.</p>
+      <Row>
+        <p className="text-sm text-muted-foreground">Reduced motion: every one of them only fades.</p>
+      </Row>
     </>
   )
 }
