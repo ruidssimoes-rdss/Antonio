@@ -40,7 +40,7 @@ const dock = [
 function ToolbarDemo() {
   return (
     <>
-      <Row label="Formatting: one Tab stop, arrow keys move between items">
+      <Row label="Formatting, one Tab stop">
         <Toolbar aria-label="Text formatting" className="max-w-full overflow-x-auto *:shrink-0">
           <DropdownMenu>
             <DropdownMenuTrigger render={<ToolbarButton />}>
@@ -89,7 +89,7 @@ function ToolbarDemo() {
           </ToolbarGroup>
         </Toolbar>
       </Row>
-      <Row label="Dock: the button under the pointer grows, keyboard focus too">
+      <Row label="Dock, grows under the pointer">
         {/* Room above for the tooltip. */}
         <div className="pt-10">
           <Toolbar variant="dock" aria-label="Maré">
