@@ -1,0 +1,295 @@
+"use client"
+
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react"
+import { createPortal } from "react-dom"
+import { cn } from "cn"
+
+import { PieceSearch } from "@/components/piece-search"
+import type { SearchIndex } from "@/components/search-index"
+import { MenuIcon, SearchIcon } from "@/components/icons"
+import { Button, buttonVariants } from "@/components/ui/button"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import { useCopied } from "@/components/ui/copy-button"
+import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
+import { ScrollProgress } from "@/components/ui/scroll-progress"
+import { SearchInput } from "@/components/ui/search-input"
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+
+import { SiteNav, SiteRail, sectionOf, type SiteSection } from "./site-nav"
+
+// The site's frame, built from the pieces and the measures of App Shell's
+// Strip look (src/components/ui/app-shell.tsx): the window on the page
+// colour, 12 from its edges and 24 between the sidebar and the one panel on
+// --sheet. The window never scrolls; the panel scrolls itself, with Scroll
+// Progress. The top row (Page Header, look toprow) is pinned at the panel's
+// padding, 40 (16 on a phone), and a thin rule shows under it once the
+// content has scrolled. A skip link to the panel comes first.
+// The sidebar: from 1024 expanded or folded to a rail as stored on
+// <html data-site-nav> (set before paint in the root layout, kept in
+// localStorage); 768 to 1023 always the rail, its Expand button opening the
+// whole tree in a Sheet; below 768 no rail, the panel runs edge to edge and a
+// menu button at the top row's start opens the Sheet.
+
+const navKey = "antonio:site-nav"
+const mainId = "site-main"
+
+function toggleStored() {
+  const root = document.documentElement
+  const next = root.dataset.siteNav === "collapsed" ? "expanded" : "collapsed"
+  if (next === "collapsed") root.dataset.siteNav = "collapsed"
+  else delete root.dataset.siteNav
+  try {
+    localStorage.setItem(navKey, next)
+  } catch {}
+  window.dispatchEvent(new Event("antonio:site-nav"))
+}
+
+// The pre-paint script: a stored fold shows folded on the first paint.
+const siteNavScript = `try{if(localStorage.getItem("${navKey}")==="collapsed")document.documentElement.dataset.siteNav="collapsed"}catch(e){}`
+
+// Where a page puts its own end of the top row. WIRE: a page renders
+// <TopRowActions> anywhere in its tree; the content is portalled into the
+// top row's end slot, so its state stays with the page (the Library's filter).
+const TopRowSlot = createContext<HTMLElement | null>(null)
+
+function TopRowActions({ children }: { children: ReactNode }) {
+  const slot = useContext(TopRowSlot)
+  return slot ? createPortal(children, slot) : null
+}
+
+// Copy prompt (secondary) and Install (primary), each reading "Copied" for a
+// moment. Below 448 of the row's own width Page Header Actions folds Copy
+// prompt into its More menu. WIRE: each page type passes its own install
+// command, from src/app/get-started/install.ts.
+function PageActions({ prompt, install }: { prompt: string; install: string }) {
+  const promptCopy = useCopied()
+  const installCopy = useCopied()
+  return (
+    <TopRowActions>
+      <PageHeaderActions
+        secondary={[{ label: promptCopy.copied ? "Copied" : "Copy prompt", onClick: () => void promptCopy.copy(prompt) }]}
+        primary={{ label: installCopy.copied ? "Copied" : "Install", onClick: () => void installCopy.copy(install) }}
+      />
+    </TopRowActions>
+  )
+}
+
+// Start of the top row: the section alone on its index, "Section / Page" on
+// a page (the section a link, the page not a control). Below 768 the last
+// crumb only.
+function Crumbs({ sections }: { sections: SiteSection[] }) {
+  const pathname = usePathname()
+  const section = sectionOf(sections, pathname)
+  if (!section) return null
+  const page = section.pages.find(({ href }) => href === pathname)
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        {page ? (
+          <>
+            <BreadcrumbItem className="max-md:hidden">
+              <BreadcrumbLink render={<Link href={section.href} />}>{section.name}</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator className="max-md:hidden">/</BreadcrumbSeparator>
+            <BreadcrumbItem>
+              <BreadcrumbPage>{page.name}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </>
+        ) : (
+          <BreadcrumbItem>
+            <BreadcrumbPage>{section.name}</BreadcrumbPage>
+          </BreadcrumbItem>
+        )}
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+}
+
+function SiteShell({
+  sections,
+  index,
+  children,
+}: {
+  sections: SiteSection[]
+  index: SearchIndex
+  children: ReactNode
+}) {
+  const pathname = usePathname()
+  const [slot, setSlot] = useState<HTMLElement | null>(null)
+  const [scrolled, setScrolled] = useState(false)
+  const [treeOpen, setTreeOpen] = useState(false)
+  const panelScroll = useRef<HTMLDivElement>(null)
+
+  // A new page starts at the top of the panel (its scroll event then clears the rule).
+  useLayoutEffect(() => {
+    const viewport = panelScroll.current?.querySelector<HTMLElement>("[data-slot=scroll-progress-viewport]")
+    if (viewport) viewport.scrollTop = 0
+  }, [pathname])
+
+  // Cmd+B (Ctrl+B) folds and unfolds the sidebar, as in App Shell.
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.key.toLowerCase() !== "b" || !(event.metaKey || event.ctrlKey)) return
+      if (event.shiftKey || event.altKey) return
+      event.preventDefault()
+      toggleStored()
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [])
+
+  // Expand: from 1024 the sidebar widens; narrower the tree opens in the Sheet.
+  function expand() {
+    if (window.matchMedia("(min-width: 1024px)").matches) toggleStored()
+    else setTreeOpen(true)
+  }
+
+  const current = index.pieces.find(({ slug }) => pathname === `/library/${slug}`)?.slug
+
+  return (
+    <div className="relative isolate flex h-dvh w-full overflow-hidden bg-background md:gap-6 md:p-3">
+      <a
+        href={`#${mainId}`}
+        onClick={(event) => {
+          event.preventDefault()
+          document.getElementById(mainId)?.focus()
+        }}
+        className={cn(
+          buttonVariants({ variant: "outline" }),
+          "pointer-events-none absolute top-2 left-2 z-40 opacity-0 transition-opacity duration-quick ease-drum focus-visible:pointer-events-auto focus-visible:opacity-100"
+        )}
+      >
+        Skip to main content
+      </a>
+
+      <SiteNav sections={sections} onCollapse={toggleStored} />
+      <SiteRail sections={sections} onExpand={expand} />
+
+      <div
+        data-slot="app-shell-panel"
+        className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-sheet md:rounded-panel md:border md:border-border"
+      >
+        <main id={mainId} tabIndex={-1} className="flex min-h-0 flex-1 flex-col outline-none">
+          <div
+            data-slot="app-shell-top"
+            data-scrolled={scrolled || undefined}
+            className="shrink-0 border-b border-transparent px-4 pt-4 pb-2.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none md:px-10 md:pt-10 md:pb-3.75"
+          >
+            <div className="flex items-center gap-2">
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Open menu"
+                onClick={() => setTreeOpen(true)}
+                className="-ml-1.5 md:hidden"
+              >
+                <MenuIcon />
+              </Button>
+              <PieceSearch
+                index={index}
+                current={current}
+                trigger={(open) => (
+                  <PageHeader look="toprow" className="min-w-0 flex-1">
+                    <Crumbs sections={sections} />
+                    <SearchInput
+                      readOnly
+                      aria-label="Search pages"
+                      aria-haspopup="dialog"
+                      placeholder="Search"
+                      shortcut="⌘K"
+                      onClick={open}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter") {
+                          event.preventDefault()
+                          open()
+                        }
+                      }}
+                      className="max-md:hidden"
+                    />
+                    <div ref={setSlot} data-slot="page-header-actions" className="flex shrink-0 items-center gap-2">
+                      <Button variant="ghost" size="icon" aria-label="Search pages" onClick={open} className="md:hidden">
+                        <SearchIcon />
+                      </Button>
+                    </div>
+                  </PageHeader>
+                )}
+              />
+            </div>
+          </div>
+          <ScrollProgress
+            className="min-h-0 flex-1"
+            ref={panelScroll}
+            onScrollCapture={(event) => {
+              const target = event.target
+              if (target instanceof HTMLElement && target.dataset.slot === "scroll-progress-viewport")
+                setScrolled(target.scrollTop > 0)
+            }}
+          >
+            <div className="flex min-h-full flex-col px-4 pt-3 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] md:px-10 md:pt-6 md:pb-10">
+              <TopRowSlot.Provider value={slot}>{children}</TopRowSlot.Provider>
+            </div>
+          </ScrollProgress>
+        </main>
+      </div>
+
+      <Sheet open={treeOpen} onOpenChange={setTreeOpen}>
+        <SheetContent side="left" className="w-72 p-3 pt-[calc(--spacing(3)+env(safe-area-inset-top))]">
+          <SheetHeader className="sr-only">
+            <SheetTitle>António</SheetTitle>
+            <SheetDescription>Every section and page</SheetDescription>
+          </SheetHeader>
+          <SiteNav sections={sections} inSheet onPicked={() => setTreeOpen(false)} />
+        </SheetContent>
+      </Sheet>
+    </div>
+  )
+}
+
+// Which frame a route gets: the landing and the bare previews and phone
+// frames pass through; /credits keeps the old header; everything else sits
+// in the shell.
+function SiteFrame({
+  sections,
+  index,
+  header,
+  children,
+}: {
+  sections: SiteSection[]
+  index: SearchIndex
+  header: ReactNode
+  children: ReactNode
+}) {
+  const pathname = usePathname()
+  if (pathname === "/" || /^\/(library|blocks)\/[^/]+\/(preview|phone)$/.test(pathname)) return children
+  if (pathname === "/credits")
+    return (
+      <>
+        {header}
+        {children}
+      </>
+    )
+  return (
+    <SiteShell sections={sections} index={index}>
+      {children}
+    </SiteShell>
+  )
+}
+
+export { SiteFrame, TopRowActions, PageActions, siteNavScript }
