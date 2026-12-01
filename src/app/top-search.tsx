@@ -151,6 +151,7 @@ function TopSearch({
   const shown = useMemo(() => filterGroups(groups, query), [groups, query])
 
   function show(next: boolean) {
+    if (!next) highlighted.current = undefined
     setOpen(next)
     onOpenChange(next)
   }
@@ -168,6 +169,18 @@ function TopSearch({
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [onOpenChange])
+
+  // The Combobox highlights its first row only while filtering; opened
+  // empty, the bar presses its own Arrow Down once the rows are in, so the
+  // first row is lit and the preview shows it there too.
+  useEffect(() => {
+    if (!open || query) return
+    const frame = requestAnimationFrame(() => {
+      if (highlighted.current) return
+      field.current?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }))
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [open, query])
 
   function go(hit: Hit) {
     show(false)
