@@ -27,13 +27,22 @@ const pages: { href: string; name: string }[] = [
   { href: "/get-started", name: "Get started" },
 ]
 
-// The header's search: a 240px field with Cmd+K at its end, or an icon
+// The search: by default a 240px field with Cmd+K at its end, or an icon
 // button below 1024, where the field would meet the section switch. Either,
 // or Cmd+K (Ctrl+K), opens a command dialog with every page: the section
 // pages, then every piece, block, foundation and Motion page; the current
 // piece says "This page". Cmd+Enter (Ctrl+Enter) opens the picked result in
-// a new tab.
-function PieceSearch({ index, current }: { index: SearchIndex; current?: string }) {
+// a new tab. trigger replaces the default field and button with the
+// caller's own control (the site shell's top row), given the opener.
+function PieceSearch({
+  index,
+  current,
+  trigger,
+}: {
+  index: SearchIndex
+  current?: string
+  trigger?: (open: () => void) => React.ReactNode
+}) {
   const [open, setOpen] = React.useState(false)
   const router = useRouter()
 
@@ -55,6 +64,8 @@ function PieceSearch({ index, current }: { index: SearchIndex; current?: string 
 
   return (
     <>
+      {trigger ? trigger(() => setOpen(true)) : (
+      <>
       <Button
         variant="outline"
         onClick={() => setOpen(true)}
@@ -67,6 +78,8 @@ function PieceSearch({ index, current }: { index: SearchIndex; current?: string 
       <Button variant="ghost" size="icon" aria-label="Search pieces" onClick={() => setOpen(true)} className="lg:hidden">
         <SearchIcon className="size-3.5" />
       </Button>
+      </>
+      )}
       <CommandDialog open={open} onOpenChange={setOpen} title="Search" description="Search pages, pieces and blocks.">
         <Command>
           <CommandInput placeholder="Search pieces" />
