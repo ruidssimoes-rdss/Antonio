@@ -2566,7 +2566,8 @@
     "PageHeaderDescription": [],
     "PageHeaderRow": [],
     "PageHeaderTitle": [
-      "level"
+      "level",
+      "size"
     ]
   },
   "pagination.tsx": {

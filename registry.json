@@ -100,6 +100,8 @@
           "text-display--letter-spacing": "-0.02em",
           "text-display-lg": "40px",
           "text-display-lg--line-height": "1",
+          "text-heading": "18px",
+          "text-heading--line-height": "24px",
           "size-row": "30px",
           "size-row-label": "26px",
           "size-pill": "22px",
