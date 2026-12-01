@@ -44,7 +44,7 @@ import { SiteNav, SiteRail, sectionOf, type SiteSection } from "./site-nav"
 // The sidebar: from 1024 expanded or folded to a rail as stored on
 // <html data-site-nav> (set before paint in the root layout, kept in
 // localStorage); 768 to 1023 always the rail, its Expand button opening the
-// whole tree in a Sheet; below 768 no rail, the panel runs edge to edge and a
+// same two columns in a Sheet; below 768 no rail, the panel runs edge to edge and a
 // menu button at the top row's start opens the Sheet.
 
 const navKey = "antonio:site-nav"

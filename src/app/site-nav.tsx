@@ -20,7 +20,7 @@ import {
 import { ThemeToggle } from "@/components/theme-toggle"
 import { BrandMark } from "@/components/ui/brand-mark"
 import { Button } from "@/components/ui/button"
-import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components/ui/nav-item"
+import { NavItem, NavItemTrailing, NavList } from "@/components/ui/nav-item"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { TruncateLine } from "@/components/ui/truncate"
@@ -157,13 +157,46 @@ function Mark() {
   )
 }
 
-// The sidebar, expanded: head (the mark, Collapse), nav, foot (Credits, the
-// theme). The nav grows from the middle: the five section rows never shrink,
-// the open section's page list is the only part that scrolls, so a short
-// list sits centred and a long one fills the nav, then scrolls, the rows
-// after it pushed to the nav's foot and always in view.
-// inSheet: the same tree in the Sheet (768 down), with no Collapse; picking
-// a row closes the Sheet.
+// The five section icons, one icon button wide, each linking to its
+// section's index, with the real Tooltip at its right (Library and Blocks
+// add their count as the hint). The current section's icon is selected.
+// The rail in the sidebar, in the folded rail and in the Sheet. Same Nav
+// List, row height (h-7) and gap as the worded rows on Get started, so the
+// five items sit at the same heights in both.
+function SectionIcons({ sections, onPicked }: { sections: SiteSection[]; onPicked?: () => void }) {
+  const pathname = usePathname()
+  const open = sectionOf(sections, pathname)
+  return (
+    <NavList hover="sidebar">
+      {sections.map(({ href, name, hint }) => {
+        const Icon = sectionIcons[href]
+        return (
+          <Tip key={href} label={name} hint={hint} side="right" row>
+            <NavItem
+              look="plain"
+              active={open?.href === href}
+              aria-label={name}
+              render={<Link href={href} onClick={onPicked} />}
+              className="size-7 justify-center px-0 [&_svg]:size-4"
+            >
+              {Icon && <Icon />}
+            </NavItem>
+          </Tip>
+        )
+      })}
+    </NavList>
+  )
+}
+
+// The sidebar, expanded: head (the mark, Collapse), body, foot (Credits, the
+// theme). On a page inside a section the body is two columns: the rail of
+// section icons, which never scrolls or moves, and the section's page list
+// beside it. A short list sits centred on the rail's centre line; a long one
+// fills the body and scrolls inside Scroll Progress. On Get started and the
+// section indexes the body is the worded nav with no page list, its five
+// rows at the rail's heights, so going into a page nothing moves.
+// inSheet: the same sidebar in the Sheet (1023 down), with no Collapse;
+// picking a row closes the Sheet.
 function SiteNav({
   sections,
   inSheet,
@@ -176,35 +209,31 @@ function SiteNav({
   onPicked?: () => void
 }) {
   const pathname = usePathname()
-  const nav = useRef<HTMLElement>(null)
+  const body = useRef<HTMLDivElement>(null)
   const shown = useRef<string | null>(null)
   const open = sectionOf(sections, pathname)
+  // The page list shows only on a page inside a section, never on an index.
+  const pages = open && open.pages.some(({ href }) => href === pathname) ? open.pages : null
   // True only in the server's markup and while hydrating it.
   const serverMarkup = useSyncExternalStore(noop, () => false, () => true)
 
   // The current row in view on load and on every page change.
   useLayoutEffect(() => {
-    if (shown.current === pathname || !nav.current) return
+    if (shown.current === pathname || !body.current) return
     const first = shown.current === null
     shown.current = pathname
-    revealCurrent(nav.current, !first)
+    revealCurrent(body.current, !first)
   })
 
   // Unfolded again: the list is new on screen, so place it at once.
   useEffect(() => {
-    const place = () => nav.current && revealCurrent(nav.current, false)
+    const place = () => body.current && revealCurrent(body.current, false)
     window.addEventListener("antonio:site-nav", place)
     return () => window.removeEventListener("antonio:site-nav", place)
   }, [])
 
-  const row = (href: string, children: ReactNode, className?: string) => (
-    <NavItem
-      key={href}
-      look="plain"
-      active={pathname === href}
-      render={<Link href={href} onClick={onPicked} />}
-      className={className}
-    >
+  const row = (href: string, children: ReactNode) => (
+    <NavItem key={href} look="plain" active={pathname === href} render={<Link href={href} onClick={onPicked} />}>
       {children}
     </NavItem>
   )
@@ -227,13 +256,44 @@ function SiteNav({
         )}
       </div>
 
-      <nav ref={nav} aria-label="Sections" className="flex min-h-0 flex-1 flex-col justify-center py-6">
-        <NavList hover="sidebar" className="min-h-0">
-          {sections.map((section) => (
-            <SectionRows key={section.href} section={section} open={open?.href === section.href} row={row} />
-          ))}
-        </NavList>
-      </nav>
+      <div ref={body} className="flex min-h-0 flex-1 gap-3 py-6">
+        {pages ? (
+          <>
+            <nav aria-label="Sections" className="flex w-7 shrink-0 flex-col justify-center">
+              <SectionIcons sections={sections} onPicked={onPicked} />
+            </nav>
+            <nav aria-label={open?.name} className="flex min-h-0 min-w-0 flex-1 flex-col justify-center">
+              <ScrollProgress data-site-pages className="min-h-0 shrink">
+                <NavList hover="sidebar" className="[[data-overflowing]_&]:pr-4">
+                  {pages.map((page) =>
+                    row(
+                      page.href,
+                      <>
+                        <TruncateLine tooltip={fullNameClearOfTicks}>{page.name}</TruncateLine>
+                        <ChangeTag page={page.href} className="ml-auto" tooltip={markClearOfTicks} />
+                      </>
+                    )
+                  )}
+                </NavList>
+              </ScrollProgress>
+            </nav>
+          </>
+        ) : (
+          <nav aria-label="Sections" className="flex min-w-0 flex-1 flex-col justify-center">
+            <NavList hover="sidebar">
+              {sections.map(({ href, name, count }) =>
+                row(
+                  href,
+                  <>
+                    <span className="truncate">{name}</span>
+                    {count !== undefined && <NavItemTrailing>{count}</NavItemTrailing>}
+                  </>
+                )
+              )}
+            </NavList>
+          </nav>
+        )}
+      </div>
       {!inSheet && serverMarkup && <script dangerouslySetInnerHTML={{ __html: placeScript }} />}
 
       <div className="flex shrink-0 items-center gap-1">
@@ -246,54 +306,12 @@ function SiteNav({
   )
 }
 
-function SectionRows({
-  section,
-  open,
-  row,
-}: {
-  section: SiteSection
-  open: boolean
-  row: (href: string, children: ReactNode, className?: string) => ReactNode
-}) {
-  const { href, name, count, pages } = section
-  return (
-    <>
-      {row(
-        href,
-        <>
-          <span className="truncate">{name}</span>
-          {count !== undefined && <NavItemTrailing>{count}</NavItemTrailing>}
-        </>,
-        "shrink-0"
-      )}
-      {open && pages.length > 0 && (
-        <ScrollProgress data-site-pages className="min-h-0 shrink">
-          <NavList hover="sidebar">
-            <NavItemChildren className="[[data-overflowing]_&]:pr-4">
-              {pages.map((page) =>
-                row(
-                  page.href,
-                  <>
-                    <TruncateLine tooltip={fullNameClearOfTicks}>{page.name}</TruncateLine>
-                    <ChangeTag page={page.href} className="ml-auto" tooltip={markClearOfTicks} />
-                  </>
-                )
-              )}
-            </NavItemChildren>
-          </NavList>
-        </ScrollProgress>
-      )}
-    </>
-  )
-}
-
-// The rail, one icon button wide: the mark, Expand under it, the five
-// section icons centred in the space between (the nav's rule), Credits and
-// the theme at the foot. Each icon has the real Tooltip at its right;
-// Library and Blocks add their count as the hint.
+// The folded sidebar, one icon button wide: the mark, Expand under it, the
+// section icons, Credits and the theme at the foot. Head and foot are the
+// same height (two 28 controls, 10 apart), so the icons' body has the same
+// centre as the expanded sidebar's and the icons do not move when it folds.
 function SiteRail({ sections, onExpand }: { sections: SiteSection[]; onExpand: () => void }) {
   const pathname = usePathname()
-  const open = sectionOf(sections, pathname)
   return (
     <div className="hidden h-full w-7 shrink-0 flex-col items-center gap-2.5 md:flex lg:hidden lg:in-data-[site-nav=collapsed]:flex">
       <Mark />
@@ -302,27 +320,10 @@ function SiteRail({ sections, onExpand }: { sections: SiteSection[]; onExpand: (
           <PanelLeftIcon />
         </Button>
       </Tip>
-      <nav aria-label="Sections" className="flex min-h-0 flex-1 flex-col justify-center py-6">
-        <NavList hover="sidebar">
-          {sections.map(({ href, name, hint }) => {
-            const Icon = sectionIcons[href]
-            return (
-              <Tip key={href} label={name} hint={hint} side="right" row>
-                <NavItem
-                  look="plain"
-                  active={open?.href === href}
-                  aria-label={name}
-                  render={<Link href={href} />}
-                  className="size-7 justify-center px-0 [&_svg]:size-4"
-                >
-                  {Icon && <Icon />}
-                </NavItem>
-              </Tip>
-            )
-          })}
-        </NavList>
+      <nav aria-label="Sections" className="-my-2.5 flex min-h-0 flex-1 flex-col justify-center py-6">
+        <SectionIcons sections={sections} />
       </nav>
-      <div className="flex shrink-0 flex-col items-center gap-1">
+      <div className="flex shrink-0 flex-col items-center gap-2.5">
         <NavList hover="sidebar">
           <Tip label="Credits" side="right" row>
             <NavItem
