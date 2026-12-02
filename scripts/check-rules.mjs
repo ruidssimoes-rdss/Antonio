@@ -38,6 +38,7 @@ const tokensFile = "src/app/globals.css"
 // contains `text` is allowed.
 const allow = [
   // colour
+  { file: "src/app/foundations/day-and-night-page.tsx", text: "const pureBlackAndWhite =", rule: "colour", why: "The Day and Night page's Don't card: pure black and white shown on purpose, as the thing not to do." },
   { file: "src/components/ui/chart.tsx", text: "#", rule: "colour", why: "Stock: selectors for the colours the chart library draws with by default, so they can be replaced by tokens." },
   { file: "src/app/library/pieces.tsx", text: "#1F6F8", rule: "colour", why: "Example text: a token value typed into a field, not a colour in use." },
   { file: "src/app/library/demos/input.tsx", text: "#1F6F8", rule: "colour", why: "Example text: a token value typed into a field, not a colour in use." },
