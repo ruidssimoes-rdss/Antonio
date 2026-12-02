@@ -297,3 +297,41 @@ screenshots/batch34/tools/load.mjs: `node screenshots/batch34/tools/load.mjs /fo
 - Link and Nav Item have no selected or disabled looks of their own; the page draws them locally. Add them to the pieces or leave.
 - Invalid message colour: Field Error is --destructive; the frame draws destructive-ink (a piece change, Rui's).
 - Switch hover: a scale (code) or a darker track (frame).
+
+## 2 Dec 2026, session focus
+
+### Built
+- `focus-page.tsx` (the page, set as `Page` and `Specimen` on the focus entry), `focus-values.ts` (build time: the Focus E block in globals.css, its width from --size-focus, its offset, the pieces each rule's selector reaches, the declarations each indicator is drawn with, the halo's width from input.tsx and strength from --halo, contrast through colour-values.ts), `focus-demo.tsx` (client: the invite dialog and its Tab order list).
+- Head facts computed: Width "1.5, --size-focus", Offset 1, Colour --ring.
+- In a real piece: the dialog drawn open with the popup's classes from dialog.tsx (as the Library miniature does) around real DialogTitle, DialogDescription, DialogClose (ghost icon Button), Field, FieldLabel, Input, Checkbox, Button secondary and default. The six stops are real and in the page's Tab order. After render the page reads what the keyboard reaches inside the dialog in DOM order (tab index 0 or more, enabled, rendered): the numbers, the tags, each row's kind (Field for text fields, Outline for the rest) and the lead ("6 stops ... Nothing is skipped and nothing jumps.", which changes if a stop is missing, a tabindex is positive or the DOM order leaves reading order). Checked with a real Tab walk: close, name, email, refunds, cancel, send. Hovering or focusing a row lights its stop and tag; hovering or tabbing into a stop lights its row.
+- Three indicators: Card pieces, each with a 72 stage; Export, Checkbox and the Week tab with the outline, an Input with the field focus, a Table row with the inside outline. Piece lists, numbers and code lines are read from globals.css.
+- Contrast: 5 rows computed in Day and Night (rounded down, as on Colour); the level reads "Passes 3:1" from the lower of the two, the halo "Decorative".
+- Overlays: the dimmed page (bars, Invite under --scrim), the dialog drawn open, the three notes as Tags. Below md the notes stack under the dialog.
+- Do and don't: Export pairs (Do: the outline after Tab; Don't: a local cobalt glow after a click). Rules as TEXT.
+- Old FocusSpecimen, keyboardRing and the InputGroup and Label imports only it used removed from specimens.tsx.
+- Check tool: screenshots/batch34/tools/focus.mjs. Shots: focus-1920-day, focus-1920-night, focus-1440-day, focus-1440-night.
+
+### Differs from the frame, and why
+- Names: Tomás Amaro and tomas@ (the frame's "Rui Simões" and "rui@"), per the global rule, as on Spacing. Both dialogs.
+- The Email field's focus is the field focus look as local classes (border-ring ring-3), as on States: focus cannot be held on a still page. No caret. Tabbing into Name shows Name's real focus beside it.
+- Dialog title is DialogTitle's own text-base (larger than drawn); the dialog has the piece's ring and no shadow (the frame draws a shadow).
+- Dialog buttons sit in a plain right aligned row, as drawn, not in DialogFooter (which adds a muted band across the foot). See Calls.
+- The row demo's fill is the real hover, --muted, lighter than drawn.
+- Outlines render 1px wide in the 1x shots: Chromium snaps a 1.5px outline to whole pixels at 1x; on a 2x screen it is 1.5.
+- Overlay bars are plain bg-track bars: Skeleton pulses (a loading look), so it is not used. The dialog's note is DialogDescription at 13.
+- Do and don't stages h-auto with the brief's 40 padding.
+- Tags are the shared 12px mono Tag (the open 10px question).
+
+### Facts the code corrected
+- Overlays caption: "App Shell's phone nav does the same with its own trapTab" is false. trapTab is on App Shell's takeover; the phone nav is a Sheet (modal through Base UI like the others). Reads "App Shell's takeover does the same with its own trapTab."
+- Field card: the field rule also reaches Native Select. Reads "Input, Textarea, Select, Native Select, Input Group, Combobox." (Combobox through its chips and Input Group).
+- Field code line: `border-color: var(--field-focus); --tw-ring-color: var(--halo)`, both as written in globals.css (frame "ring: var(--halo)", not a CSS property). The edge itself comes from Input's focus-visible:border-ring, which the theme points at --field-focus.
+- Field sentence: added "on any focus, a click included." Text fields match :focus-visible on a click too, so the edge and halo show after a click. The words follow the old page's line "A field shows its edge and halo on any focus." Rui to check.
+- Ratios (rounded down): ring on background 12.26 and 12.72 (frame 12.27, 12.73), field-focus 3.27 and 3.56 (3.28, 3.57), mark-edge 3.94 and 3.56 (3.95, 3.57), halo 1.17 and 1.26 (1.17, 1.25). All indicators pass 3:1 in both modes, as drawn.
+- Rule 4, "A confirm puts it on Cancel": true, but only by DOM order. Base UI focuses the first tabbable element and every Alert Dialog use puts Cancel first; nothing sets initialFocus.
+- Width 1.5, offset 1, --ring, the outline's piece list, "1.5 solid ring, 1 away", 3px halo, 9% and the row's offset all match the frame.
+
+### Calls for the report
+- Intro "Keyboard only, never after a click" is true of the outline, not of fields (their edge shows on a click). Kept as Rui's copy; the other option is "The outline is keyboard only ...".
+- Dialog foot: a plain row as drawn (taken), or DialogFooter with its muted band, as a real dialog ships.
+- Alert Dialog's focus on Cancel rests on DOM order: leave it, or set initialFocus on Cancel in alert-dialog.tsx (a piece change, Rui's).

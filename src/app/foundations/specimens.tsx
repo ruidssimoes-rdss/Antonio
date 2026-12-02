@@ -18,8 +18,6 @@ import {
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
-import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
@@ -34,54 +32,6 @@ import { theme } from "./theme"
 
 function Caption({ children, className }: { children: ReactNode; className?: string }) {
   return <p className={cn("text-xs text-muted-foreground", className)}>{children}</p>
-}
-
-const keyboardRing = "outline-(length:--size-focus) outline-offset-1 outline-ring outline-solid"
-
-// Focus ---------------------------------------------------------------------
-
-// The outline (buttons, marks, tabs, links), a field's edge, its halo, and
-// the outline's width.
-const focusTokens = ["ring", "field-focus", "halo", "size-focus"]
-
-function FocusSpecimen() {
-  const { day, night, size } = theme()
-  return (
-    <div className="flex flex-col">
-      <Row label="Typing in a field">
-        <InputGroup className="w-72 border-ring ring-3">
-          <InputGroupAddon align="block-start">
-            <Label htmlFor="focus-name">Name</Label>
-          </InputGroupAddon>
-          <InputGroupInput id="focus-name" tabIndex={-1} readOnly defaultValue="Tomás Amaro" />
-        </InputGroup>
-      </Row>
-      <Row label="Reached by keyboard">
-        <Button variant="secondary" tabIndex={-1} className={keyboardRing}>
-          Save
-        </Button>
-      </Row>
-      <Row label="After a click">
-        <Button variant="secondary" tabIndex={-1}>
-          Save
-        </Button>
-      </Row>
-      <Row label="Tokens">
-        <div className="grid grid-cols-[auto_auto_auto] gap-x-6 gap-y-2 text-sm">
-          <Caption>Token</Caption>
-          <Caption>Day</Caption>
-          <Caption>Night</Caption>
-          {focusTokens.map((token) => (
-            <div key={token} className="contents">
-              <span className="font-mono text-xs leading-5">--{token}</span>
-              <span className="tabular-nums">{day[token] ?? size[token]}</span>
-              <span className="tabular-nums">{night[token] ?? size[token]}</span>
-            </div>
-          ))}
-        </div>
-      </Row>
-    </div>
-  )
 }
 
 // Marks ---------------------------------------------------------------------
@@ -285,7 +235,6 @@ function DayAndNightSpecimen() {
 }
 
 export {
-  FocusSpecimen,
   MarksSpecimen,
   IconsSpecimen,
   ElevationSpecimen,
