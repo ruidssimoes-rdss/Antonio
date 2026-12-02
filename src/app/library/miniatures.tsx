@@ -15,6 +15,7 @@ import { menuLabel, menuPaper, menuRow, menuSeparator, menuShortcut } from "@/co
 import { Label } from "@/components/ui/label"
 import { rubber, Slider, Spring } from "@/components/ui/slider"
 import { Spinner } from "@/components/ui/spinner"
+import { Orb } from "@/components/ui/orb"
 import { Switch } from "@/components/ui/switch"
 import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
@@ -313,6 +314,11 @@ function SliderMini({ awake }: MiniatureProps) {
       <Slider label="Tide" value={awake ? 70 : 40} />
     </div>
   )
+}
+
+// Awake: the orb drifts; at rest it holds still.
+function OrbMini({ awake }: MiniatureProps) {
+  return <Orb className="size-28" speed={awake ? 1 : 0} />
 }
 
 // Awake: spins (paused at rest like every CSS animation in a well).
@@ -3115,6 +3121,7 @@ const miniatures: Record<string, Miniature> = {
   dialog: DialogMini,
   menu: MenuMini,
   slider: SliderMini,
+  orb: OrbMini,
   spinner: SpinnerMini,
   switch: SwitchMini,
   "rolling-counter": RollingCounterMini,

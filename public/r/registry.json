@@ -1447,6 +1447,25 @@
       ]
     },
     {
+      "name": "orb",
+      "type": "registry:ui",
+      "title": "Orb",
+      "description": "A soft, slowly turning orb in the theme's colours, for a hero or an empty canvas.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/orb.tsx",
+          "type": "registry:ui",
+          "target": "@ui/orb.tsx"
+        }
+      ]
+    },
+    {
       "name": "page-header",
       "type": "registry:ui",
       "title": "Page Header",
@@ -2817,6 +2836,7 @@
         "@antonio/nav-item",
         "@antonio/navigation-menu",
         "@antonio/number-field",
+        "@antonio/orb",
         "@antonio/page-header",
         "@antonio/pagination",
         "@antonio/password-input",
