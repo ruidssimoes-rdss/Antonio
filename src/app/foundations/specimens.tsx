@@ -17,10 +17,7 @@ import {
 } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Checkbox } from "@/components/ui/checkbox"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Slider } from "@/components/ui/slider"
-import { Switch } from "@/components/ui/switch"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
 import { Row } from "@/app/library/demos/row"
@@ -32,33 +29,6 @@ import { theme } from "./theme"
 
 function Caption({ children, className }: { children: ReactNode; className?: string }) {
   return <p className={cn("text-xs text-muted-foreground", className)}>{children}</p>
-}
-
-// Marks ---------------------------------------------------------------------
-
-function MarksSpecimen() {
-  return (
-    <div className="flex flex-col">
-      <Row label="Checkbox">
-        <div className="flex min-h-7 items-center gap-4">
-          <Checkbox aria-label="Off" />
-          <Checkbox aria-label="On" defaultChecked />
-        </div>
-      </Row>
-      <Row label="Radio">
-        <RadioGroup defaultValue="on" aria-label="Radio" className="flex min-h-7 w-auto items-center gap-4">
-          <RadioGroupItem value="off" aria-label="Off" />
-          <RadioGroupItem value="on" aria-label="On" />
-        </RadioGroup>
-      </Row>
-      <Row label="Switch">
-        <div className="flex min-h-7 items-center gap-4">
-          <Switch aria-label="Off" />
-          <Switch aria-label="On" defaultChecked />
-        </div>
-      </Row>
-    </div>
-  )
 }
 
 // Icons ---------------------------------------------------------------------
@@ -235,7 +205,6 @@ function DayAndNightSpecimen() {
 }
 
 export {
-  MarksSpecimen,
   IconsSpecimen,
   ElevationSpecimen,
   DayAndNightSpecimen,

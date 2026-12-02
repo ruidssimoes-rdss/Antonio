@@ -34,6 +34,7 @@ import { ColourPage } from "./colour-page"
 import { CornersPage } from "./corners-page"
 import { FocusPage } from "./focus-page"
 import { LayoutPage } from "./layout-page"
+import { MarksPage } from "./marks-page"
 import { SizePage } from "./size-page"
 import { SpacingPage } from "./spacing-page"
 import { StatesPage } from "./states-page"
@@ -42,7 +43,6 @@ import {
   DayAndNightSpecimen,
   ElevationSpecimen,
   IconsSpecimen,
-  MarksSpecimen,
 } from "./specimens"
 import { theme } from "./theme"
 import { TypePage, typeSizeCount } from "./type-page"
@@ -200,7 +200,8 @@ const foundations: Foundation[] = [
     icon: CheckboxCheckedIcon,
     why: "One solid square mark, one ring, one Switch.",
     Art: MarksArt,
-    Specimen: MarksSpecimen,
+    Specimen: MarksPage,
+    Page: MarksPage,
     code: marksCode,
   },
   {

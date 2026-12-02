@@ -335,3 +335,38 @@ screenshots/batch34/tools/load.mjs: `node screenshots/batch34/tools/load.mjs /fo
 - Intro "Keyboard only, never after a click" is true of the outline, not of fields (their edge shows on a click). Kept as Rui's copy; the other option is "The outline is keyboard only ...".
 - Dialog foot: a plain row as drawn (taken), or DialogFooter with its muted band, as a real dialog ships.
 - Alert Dialog's focus on Cancel rests on DOM order: leave it, or set initialFocus on Cancel in alert-dialog.tsx (a piece change, Rui's).
+
+## 2 Dec 2026, session marks
+
+### Built
+- `marks-page.tsx` (the page, set as `Page` and `Specimen` on the marks entry), `marks-values.ts` (build time, from checkbox.tsx, radio-group.tsx and switch.tsx: sizes from size, h and w classes, corners through theme.ts, the check's icons, disabled opacity and which marks can fade, which marks keep a Primary edge when checked and invalid, in Day and in Night, the invalid ring width, the Switch's hover grow and both durations, the small Switch's uses, mark-edge's contrast through colour-values.ts), `marks-demo.tsx` (client: the side list and the notifications card).
+- Head facts computed: Checkbox "16, r 4", Radio "16, round", Switch "32 by 18".
+- In a real piece: Card, CardHeader, Field horizontal with FieldContent, FieldLabel, FieldDescription, Switch, Separator, Checkbox (parent and three children), FieldSet, FieldLegend, RadioGroup, CardFooter with Button secondary and default. Live: the parent is worked out from its children (all on is checked, some is indeterminate, "2 of 3" counts them), clicking it turns all on (all off when all are on). Each mark's mark is its state now, so ticking Reviews moves it from the unchecked row to the checked row; the Switch row reads "Switch, off" or "Switch, on". Hover or focus a row lights its marks; hovering a mark lights its row. Checked: checked lights 2, radio 2, unchecked 1, indeterminate 1, switch 1; focus on Radio row lights 2; parent mixed, tick Reviews makes it checked 3 of 3, one left mixed 1 of 3, click parent checked 3 of 3.
+- Every state: the States page's StateGrid with a 7 column template added to states-grid.tsx (additive). Each cell a real piece held with checked, indeterminate and readOnly; Focus cells carry the Focus E outline as local classes, as on States. Column heads mark down the grid.
+- Anatomy: four rows, every number and class read from the pieces.
+- Switch or Checkbox: two Cards with a real Switch and Checkbox. Do and don't: a Cancel booking Card, Checkboxes left of the labels, or Switches right of them, Back secondary and Cancel booking destructive.
+- Old MarksSpecimen removed from specimens.tsx with its Checkbox, RadioGroup and Switch imports. marksCode (Copy prompt) kept.
+- Check tool: screenshots/batch34/tools/marks.mjs. Shots: marks-1920-day, marks-1920-night, marks-1440-day, marks-1440-night.
+
+### Differs from the frame, and why
+- Focus column: the frame draws no outline; the cells show the Focus E outline the code draws.
+- Invalid Switch, off: the frame draws no red edge; the code gives the Switch a red edge whenever invalid (see facts).
+- Disabled Checkbox and Radio do not fade (see facts); the frame draws them faded.
+- Anatomy, Made of: `mark-edge` sits inline in the sentence; the frame puts it on its own line.
+- Side rows py-2.5 (41 tall, as drawn). Child Checkboxes are 30 apart (Field gap-3 and their own line height); the frame draws 28.
+- Do and don't stages h-auto with the brief's 40 padding (253 tall; frame 245 and 225).
+
+### Facts the code corrected
+- Disabled: Checkbox and Radio carry `disabled:opacity-50`, but Base UI draws them as a span, which `:disabled` never matches (checked in the browser: opacity 1, data-disabled set). Checkbox fades only inside a Field holding its disabled input (`group-has-disabled/field:opacity-50`); Radio never fades. Only the Switch fades (`data-disabled:opacity-50`). The caption now says so; the frame's "Disabled is 50%." alone is false for two of the three.
+- Invalid, on: "once checked, the edge stays Primary" is true for Checkbox and Radio in Day only. In Night `dark:aria-invalid:border-destructive/50` wins over `aria-invalid:aria-checked:border-primary`, so the edge stays red; the Switch has no Primary rule and keeps its red edge in both modes. The caption adds "...stays Primary in Day ... In Night and on the Switch, the red edge stays."
+- mark-edge contrast, rounded down: 3.94:1 Day, 3.56:1 Night (frame 3.95, 3.57).
+- Switch: the 1.035 grow runs on --duration-quick, 150ms; 320ms is the fill's colour fade. Reads "Grows to 1.035 on hover in 150ms; the fill fades in 320ms" (frame "Grows to 1.035 on hover, 320ms").
+- Switch sm: no uses outside Foundations. The row adds "No uses yet" after "Dense rows and table cells only".
+- Sizes, corners (4, rounded-full, rounded-md with a rounded-sm thumb), check 14, dot 8, the 3px invalid ring, Night thumb muted-foreground, CheckIcon or MinusIcon: all match the frame.
+
+### Calls for the report
+- Disabled Checkbox and Radio do not fade outside a Field (Radio never): fix the pieces (data-disabled:opacity-50, a piece change, Rui's) or leave.
+- Night invalid and checked: the red edge stays on Checkbox and Radio; add a dark: Primary rule to match Day, or keep. The Switch has no Primary rule in either mode.
+- The Settings block's Notifications section is Switches in a form with a "Save notifications" button, which breaks rule 1. Change the block to Checkboxes, drop its Save button, or leave.
+- Rule 4 says put the label on the right, while the Switch rows (as drawn and in the Settings block) put the Switch on the right of its label. Rui's copy, kept; the other option is "Put a Checkbox's or Radio's label on the right".
+- Caption length: the Every state caption runs three lines at 1440 now it states the disabled and Night exceptions. Keep, or move the exceptions into a line under the grid.
