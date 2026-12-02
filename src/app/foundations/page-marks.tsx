@@ -170,19 +170,23 @@ type Gap = {
 }
 
 // One element's size read from the page: its height, width or computed
-// corner, placed beside it.
+// corner, placed beside it. With byValue the reading's mark is the number it
+// reads, so every reading of the same number lights together; hovering or
+// focusing the element itself turns it on, and when on the element takes a
+// cobalt outline.
 type Reading = {
   mark?: Keys
   of: string
   read: "height" | "width" | "radius"
   place?: "top" | "bottom" | "start" | "end"
+  byValue?: boolean
 }
 
 type Box = { top: number; left: number; width: number; height: number }
 
 type DrawnGap = { gap: Gap; value: number; tint: Box; line: Box; lead: Box; tag: { top: number; left: number } }
 
-type DrawnReading = { reading: Reading; value: number; top: number; left: number }
+type DrawnReading = { reading: Reading; mark?: Keys; value: number; top: number; left: number; box: Box }
 
 const round = (value: number) => Math.round(value * 10) / 10
 
@@ -253,7 +257,8 @@ function measureReadings(root: HTMLElement, readings: Reading[]): DrawnReading[]
       place === "top" ? box.top - base.top - 12 : place === "bottom" ? box.bottom - base.top + 12 : box.top - base.top + box.height / 2
     const left =
       place === "start" ? box.left - base.left - 12 : place === "end" ? box.right - base.left + 12 : box.left - base.left + box.width / 2
-    drawn.push({ reading, value: round(value), top, left })
+    const box_ = { top: box.top - base.top, left: box.left - base.left, width: box.width, height: box.height }
+    drawn.push({ reading, mark: reading.byValue ? String(round(value)) : reading.mark, value: round(value), top, left, box: box_ })
   }
   return drawn
 }
@@ -273,6 +278,7 @@ function Measure({
   className?: string
 }) {
   const root = useRef<HTMLDivElement>(null)
+  const { set } = useContext(MarkContext)
   const [drawn, setDrawn] = useState<{ gaps: DrawnGap[]; readings: DrawnReading[] }>({ gaps: [], readings: [] })
   const gapsKey = JSON.stringify(gaps)
   const readingsKey = JSON.stringify(readings)
@@ -299,10 +305,28 @@ function Measure({
     }
   }, [update])
 
+  // A byValue reading's element marks its number while hovered or focused.
+  const valueMarks = drawn.readings.filter((item) => item.reading.byValue)
+  const markAt = (target: EventTarget | null) => {
+    const el = root.current
+    if (!el || !(target instanceof Element) || target.closest("[data-measure-overlay]")) return
+    const hit = valueMarks.find((item) => el.querySelector(item.reading.of)?.contains(target))
+    set(hit ? (listOf(hit.mark)[0] ?? null) : null)
+  }
+  const handlers =
+    valueMarks.length === 0
+      ? {}
+      : {
+          onPointerOver: (event: { target: EventTarget | null }) => markAt(event.target),
+          onPointerLeave: () => set(null),
+          onFocus: (event: { target: EventTarget | null }) => markAt(event.target),
+          onBlur: () => set(null),
+        }
+
   return (
-    <div ref={root} className={cn("relative w-fit max-w-full", className)}>
+    <div ref={root} className={cn("relative w-fit max-w-full", className)} {...handlers}>
       {children}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <div aria-hidden="true" data-measure-overlay="" className="pointer-events-none absolute inset-0">
         {drawn.gaps.map((item, index) => (
           <DrawnGapView key={index} item={item} />
         ))}
@@ -352,9 +376,17 @@ function DrawnGapView({ item }: { item: DrawnGap }) {
 }
 
 function DrawnReadingView({ item }: { item: DrawnReading }) {
-  const { isOn, handlers } = useMark(item.reading.mark)
+  const { isOn, handlers } = useMark(item.mark)
   const place = item.reading.place ?? "end"
   return (
+    <>
+    {item.reading.byValue && (
+      <span
+        data-on={isOn || undefined}
+        className="absolute rounded-xs outline-1 outline-offset-2 outline-transparent transition-colors duration-quick data-on:outline-cobalt"
+        style={px(item.box)}
+      />
+    )}
     <span
       className={cn(
         "absolute flex",
@@ -368,6 +400,7 @@ function DrawnReadingView({ item }: { item: DrawnReading }) {
     >
       <Tag on={isOn}>{item.value}</Tag>
     </span>
+    </>
   )
 }
 
