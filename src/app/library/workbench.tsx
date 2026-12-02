@@ -4,6 +4,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
   type ReactElement,
   type RefObject,
@@ -220,6 +221,13 @@ function useWideZoom(frame: RefObject<HTMLDivElement | null>, wide: boolean) {
   return zoom
 }
 
+// The same zoom, worked out by a script right after the frame's markup, so
+// a page that opens at wide (App Shell) paints at its fitted size before
+// its scripts run instead of at 1440 and shrinking seconds later.
+const wideZoomScript = `(function(f){var p=f&&f.parentElement;if(!p)return;var r=f.querySelector("[data-slot=demo-row]");f.style.zoom=Math.min(1,p.clientWidth/(${wideWidth}+(r?${2 * tileRoom}:0)))})(document.currentScript&&document.currentScript.previousElementSibling)`
+
+const noStore = () => () => {}
+
 // The stage, with no box: the toolbar, then the demos, in the page's
 // column: one tile per demo (Row), 16 apart, every tile the column's width.
 // At full width the column is centred and as wide as the widest demo and
@@ -247,6 +255,8 @@ function Workbench({
   const [width, setWidth] = useState<Width>(defaultWidth)
   const { frame, measure } = useFrameResize(width)
   const zoom = useWideZoom(frame, width === "wide")
+  // True only in the server's markup and while hydrating it.
+  const serverMarkup = useSyncExternalStore(noStore, () => false, () => true)
 
   const maxWidth = maxWidths[width]
 
@@ -284,6 +294,7 @@ function Workbench({
           >
             {children}
           </div>
+          {serverMarkup && width === "wide" && <script dangerouslySetInnerHTML={{ __html: wideZoomScript }} />}
         </section>
       </div>
     </div>
