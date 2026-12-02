@@ -172,6 +172,10 @@
      more (Text variant reading). */
   --text-reading: 13px;
   --text-reading--line-height: 20px;
+  /* Tag step: the measured numbers and notes on the Foundations pages'
+     redlines (the Tag in page-marks.tsx), and nothing else. */
+  --text-tag: 10px;
+  --text-tag--line-height: 14px;
 }
 
 /* Sizes: every fixed size with a job, named here, so a density mode can

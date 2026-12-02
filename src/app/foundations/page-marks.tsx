@@ -142,7 +142,7 @@ function Marked({
   )
 }
 
-// The tag: a measured number, annotation and not UI.
+// The tag: a measured number, annotation and not UI, at the tag step (10).
 function Tag({
   children,
   on = false,
@@ -158,7 +158,7 @@ function Tag({
     <span
       data-on={on || undefined}
       className={cn(
-        "pointer-events-auto rounded-xs border border-border bg-background px-1 font-mono text-xs leading-4 whitespace-nowrap text-muted-foreground tabular-nums transition-colors duration-quick",
+        "pointer-events-auto rounded-xs border border-border bg-background px-1 font-mono text-[length:var(--text-tag)] leading-(--text-tag--line-height) whitespace-nowrap text-muted-foreground tabular-nums transition-colors duration-quick",
         "data-on:border-cobalt data-on:bg-cobalt data-on:text-background",
         tone === "destructive" && "border-destructive-ink text-destructive-ink",
         className
