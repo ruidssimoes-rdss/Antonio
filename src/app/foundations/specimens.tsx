@@ -36,77 +36,7 @@ function Caption({ children, className }: { children: ReactNode; className?: str
   return <p className={cn("text-xs text-muted-foreground", className)}>{children}</p>
 }
 
-// States --------------------------------------------------------------------
-
-// The Hover and Pressed columns set data-hover, which the theme's hover
-// variant also matches, so each shows the piece's own hover.
-const variants = [
-  { variant: "default", name: "Primary" },
-  { variant: "secondary", name: "Secondary" },
-  { variant: "ghost", name: "Ghost" },
-  { variant: "outline", name: "Outline" },
-  { variant: "destructive", name: "Destructive" },
-] as const
-
 const keyboardRing = "outline-(length:--size-focus) outline-offset-1 outline-ring outline-solid"
-
-function StatesSpecimen() {
-  const states = ["Rest", "Hover", "Pressed", "Focus", "Disabled"]
-  return (
-    <div className="flex flex-col gap-10">
-      <Row>
-        {/* Five buttons do not fit a phone: the grid scrolls in its own box,
-            as a Table does, so the page never scrolls sideways. 4 of room
-            round it keeps the keyboard outline in view. */}
-        <div className="-m-1 max-w-[calc(100%+--spacing(2))] overflow-x-auto p-1">
-          <div className="mx-auto grid w-160 grid-cols-[--spacing(24)_repeat(5,minmax(0,1fr))] items-center gap-3">
-            <span />
-            {states.map((state) => (
-              <Caption key={state}>{state}</Caption>
-            ))}
-            {variants.map(({ variant, name }) => (
-              <div key={variant} className="contents">
-                <Caption>{name}</Caption>
-                <div>
-                  <Button variant={variant} tabIndex={-1}>
-                    {name}
-                  </Button>
-                </div>
-                <div>
-                  <Button variant={variant} tabIndex={-1} data-hover="">
-                    {name}
-                  </Button>
-                </div>
-                <div>
-                  <Button variant={variant} tabIndex={-1} data-hover="" className="translate-y-px">
-                    {name}
-                  </Button>
-                </div>
-                <div>
-                  <Button variant={variant} tabIndex={-1} className={keyboardRing}>
-                    {name}
-                  </Button>
-                </div>
-                <div>
-                  <Button variant={variant} disabled>
-                    {name}
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </Row>
-      <Row label="Rows: rest, hover, selected">
-        <div className="flex w-60 flex-col gap-0.5">
-          <span className="flex h-(--size-row) items-center rounded-md px-2.5 text-sm">Bookings</span>
-          <span className="flex h-(--size-row) items-center rounded-md bg-muted px-2.5 text-sm">Schools</span>
-          <span className="flex h-(--size-row) items-center rounded-md bg-selected px-2.5 text-sm font-medium">Instructors</span>
-        </div>
-      </Row>
-    </div>
-  )
-}
 
 // Focus ---------------------------------------------------------------------
 
@@ -355,7 +285,6 @@ function DayAndNightSpecimen() {
 }
 
 export {
-  StatesSpecimen,
   FocusSpecimen,
   MarksSpecimen,
   IconsSpecimen,

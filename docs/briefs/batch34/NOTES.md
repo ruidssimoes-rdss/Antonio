@@ -258,3 +258,42 @@ screenshots/batch34/tools/load.mjs: `node screenshots/batch34/tools/load.mjs /fo
 - The intro says md is the one breakpoint that changes the shell; lg also widens the sidebar to 256. Rui's copy, kept.
 - --size-library-nav is unused: keep (tokens are never removed, taken) or retire it (a token change, Rui's).
 - Regions' classes: the sizing and spacing classes only (taken), or each region's full class string.
+
+## 2 Dec 2026, session states
+
+### Built
+- `states-page.tsx` (the page, set as `Page` and `Specimen` on the states entry), `states-values.ts` (build time: Button's disabled opacity and pressed class, bg-tint-*'s mix from globals.css, Primary's hover fade, Toggle's pressed fill, Input's invalid ring width and strengths, Field Error's colour, Input's disabled fill, which pieces carry aria-busy and read-only, uses counted in src), `states-grid.tsx` (client: the bordered state grid, one row per piece, rules between rows).
+- Head facts: Hover "one tone step", Selected "--selected", Disabled 50 (read from button.tsx).
+- Buttons, Fields, and Tabs, links, rows and switches: every cell a real piece (Button, Spinner, Input, Select, Field Description, Field Error, Tabs, Link, Nav Item, Switch). Hover and Pressed set data-hover (the theme's hover variant matches it), Pressed adds translate-y-px; Loading is aria-busy with a Spinner before the label.
+- Column marks: the three grids share one MarkScope; hovering or focusing a column head (focusable), or hovering a cell, lights that state's cells down the page with the cobalt outline (Hover lights 9 cells, Disabled 12, checked). Tone and colour only.
+- How each state is made: 8 rows, classes click to copy (CopyClass), sentences built from the values above, uses counted.
+- Do and don't: Nav Items in a column (Do: Lisbon active, Porto with the muted fill shown still; Don't: local bg-primary on Lisbon, a local 1px edge on Porto).
+- Old StatesSpecimen and its variants list removed from specimens.tsx (keyboardRing stays, Focus uses it).
+- Check tool: screenshots/batch34/tools/states.mjs. Shots: states-1920-day, states-1920-night, states-1440-day, states-1440-night.
+
+### Differs from the frame, and why
+- Focus cells: keyboard focus cannot be held on a still page, so the Focus cells carry local classes: the outline the unlayered Focus E rule draws (`outline-(length:--size-focus) outline-offset-1 outline-ring outline-solid`) on buttons, tabs, links, rows and switches, and `border-ring ring-3` (the halo comes from the global field rule) on Input and Select. The outline is clearer than the frame draws it.
+- The focused Input has no caret: a caret only shows in a really focused field.
+- Read-only: local `border-transparent bg-muted` on Input and Select trigger, the frame's proposal (no style exists).
+- Link has no selected or disabled look: Selected is local `font-medium no-underline` with aria-current, Disabled local `opacity-50` with aria-disabled.
+- Nav Item takes hover from its list's fluid hover and has no disabled look: Hover is local `bg-muted`, Disabled local `opacity-50` with aria-disabled. Same for Porto in the Do figure.
+- Switch hover in the code is a 1.035 scale, not a darker track as drawn; the cell shows the code's hover.
+- The invalid message is Field Error, which is text-destructive, not destructive-ink as drawn: brighter red.
+- Pressed class column shows the class as written in button.tsx, `active:not-aria-[haspopup]:translate-y-px` (frame "active: translate-y-px"); the column is wider for it.
+- Do and don't stages h-auto with the brief's 40 padding (169 tall; frame 153).
+- Foot reads "Layout" on the left (the code's order); the frame says Spacing.
+
+### Facts the code corrected
+- Uses (the class shown, in src/components and src/app, Foundations left out): Hover 29 (hover:bg-muted 24 plus hover:bg-tint-* 5; frame 124), Pressed 1 (Button only; frame 37), Selected 32 (33), Focus 92 (95), Disabled 37 (125), Invalid 29 (113), Loading 2 (2), Read-only 2 (9).
+- Hover: Primary does not mix with bg-tint-*, it fades to 80 percent. Reads "One step of tone. Filled pieces mix 5% toward foreground with bg-tint-*; Primary fades to 80%."
+- Disabled: "Nothing else changes" is false for fields: Input also takes bg-input/50 (and a not-allowed cursor). Reads "Half opacity and no pointer. Fields also take a faint fill, bg-input/50."
+- Invalid: the message is Field Error in --destructive, not destructive-ink. Reads "... and a message in destructive (Field Error)." 3px, 20 percent and 40 in Night are true.
+- Loading: aria-busy is on Inline Edit and Search Input; Toast shows a Spinner with no aria-busy. Reads "Only Inline Edit and Search Input have it. Button has no loading state." (frame: "Only SearchInput and Toast").
+- Read-only: true that Input has no read-only style; read-only: is used in Inline Edit and Tags Input.
+- Pressed and Selected sentences are true (Toggle's aria-pressed:bg-selected).
+
+### Calls for the report
+- Read-only look: the frame's proposal (muted fill, no edge) is local on this page only; adopting it is a piece change to Input and Select (Rui's).
+- Link and Nav Item have no selected or disabled looks of their own; the page draws them locally. Add them to the pieces or leave.
+- Invalid message colour: Field Error is --destructive; the frame draws destructive-ink (a piece change, Rui's).
+- Switch hover: a scale (code) or a darker track (frame).
