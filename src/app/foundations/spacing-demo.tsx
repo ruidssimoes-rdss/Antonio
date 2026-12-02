@@ -96,7 +96,7 @@ function SpacingScale({ steps, base }: { steps: Step[]; base: number }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="overflow-hidden rounded-md border border-border">
-        <div className="-mr-px -mb-px grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-11">
+        <div className="-mr-px -mb-px grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 xl:grid-cols-13">
           {steps.map((step) => (
             <StepCell key={step.step} step={step} onCopy={copyStep} />
           ))}

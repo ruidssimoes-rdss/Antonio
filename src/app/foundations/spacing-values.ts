@@ -20,7 +20,9 @@ const scale = [
   { step: "4", job: "Inside a set" },
   { step: "5", job: "Card padding" },
   { step: "6", job: "Group to group" },
+  { step: "8", job: "Form part to part" },
   { step: "10", job: "Section to section" },
+  { step: "12", job: "Column to column" },
   { step: "16", job: "Around sections" },
 ]
 
