@@ -2786,6 +2786,17 @@
     ],
     "NumberFieldProps": null
   },
+  "orb.tsx": {
+    "Orb": [
+      "intensity",
+      "interactive",
+      "size",
+      "speed",
+      "tone"
+    ],
+    "OrbProps": null,
+    "OrbTone": null
+  },
   "page-header.tsx": {
     "PageHeader": [
       "align",
