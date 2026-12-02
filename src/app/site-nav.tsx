@@ -149,7 +149,7 @@ function Tip({
 function Mark() {
   return (
     <Link href="/" aria-label="António" className="flex size-7 shrink-0 items-center justify-center rounded-md text-foreground">
-      <AntonioMark className="size-6" />
+      <AntonioMark size={20} />
     </Link>
   )
 }
