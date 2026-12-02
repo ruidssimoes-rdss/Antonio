@@ -160,6 +160,18 @@
   /* Heading step: a title under an eyebrow, 18 on 24 (Page Header's title, size "heading"). */
   --text-heading: 18px;
   --text-heading--line-height: 24px;
+  /* Page title step: Page Header's title, 13 on the body's 16, weight 500
+     from the piece (Batch 36; was 20). */
+  --text-page-title: 13px;
+  --text-page-title--line-height: 16px;
+  /* Figure step: one large number, Text figure and Stat Card's value, 16 on
+     20 (Batch 36; was 24). */
+  --text-figure: 16px;
+  --text-figure--line-height: 20px;
+  /* Reading step: the body size on a taller line, for text of two lines or
+     more (Text variant reading). */
+  --text-reading: 13px;
+  --text-reading--line-height: 20px;
 }
 
 /* Sizes: every fixed size with a job, named here, so a density mode can

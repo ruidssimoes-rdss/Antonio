@@ -206,6 +206,7 @@ function TypePage() {
   const weightList = weights()
   const body = rows.find(({ key }) => key === "body")
   const small = rows.find(({ key }) => key === "small")
+  const reading = rows.find(({ key }) => key === "reading")
   const shown = pieceStyles.flatMap((key) => rows.filter((row) => row.key === key))
   const shownWeights = new Set(shown.map(({ weight }) => weight))
   const appSizes = [...new Set([body?.px, small?.px])].join(" and ")
@@ -411,7 +412,8 @@ function TypePage() {
 
       <Rules
         items={[
-          "Use 13 for reading and 12 for meta. Reach for a bigger style only for a page title, a figure or a hero.",
+          `Use ${body?.px} for reading and ${small?.px} for meta. Reach for a bigger style only for a figure or a hero.`,
+          `Reading, ${reading?.px} on ${reading?.line}, for text of two lines or more.`,
           "Two weights. 500 marks what you act on or scan for; 400 is everything else.",
           "Secondary text is muted-foreground, never a smaller size of the same thing.",
           "Tabular figures for anything in a column or anything that changes live.",
