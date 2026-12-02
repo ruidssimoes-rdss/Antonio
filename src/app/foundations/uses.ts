@@ -43,12 +43,17 @@ function countUses(pattern: RegExp, dirs: string[] = ["src/components", "src/app
   return count
 }
 
-// A token's uses: utility classes that name it (bg-muted, text-muted-foreground,
-// border-border/50 and so on, but not muted-foreground when counting muted)
-// and var(--token) references.
+// The colour utilities a token name can follow: bg-muted, hover:bg-muted/50,
+// border-t-border, ring-ring/50 and so on.
+const colourUtilities =
+  "bg|text|border(?:-[xytrblse])?|ring|ring-offset|outline|fill|stroke|from|via|to|divide|decoration|shadow|inset-shadow|inset-ring|caret|accent|placeholder"
+
+// A token's uses: colour utility classes that name it exactly (bg-muted, but
+// not text-muted-foreground or bg-sidebar-muted when counting muted) and
+// var(--token) or bg-(--token) references.
 function tokenUses(token: string, dirs?: string[]) {
   const name = token.replace(/[-]/g, "\\-")
-  return countUses(new RegExp(`(?:[\\w:-]*-${name}(?![\\w-])|var\\(--${name}\\))`, "g"), dirs)
+  return countUses(new RegExp(`(?:(?<![\\w-])(?:${colourUtilities})-${name}(?![\\w-])|\\(--${name}\\))`, "g"), dirs)
 }
 
 export { countUses, sources, tokenUses }

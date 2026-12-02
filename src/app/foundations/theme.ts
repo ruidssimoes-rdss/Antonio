@@ -155,15 +155,5 @@ function theme() {
   return cached
 }
 
-// The scale step a colour sits on, by its hex; "red" for the destructive hue.
-function stepOf(value: string | undefined) {
-  if (!value) return ""
-  const match = theme().scale.find(({ hex }) => hex === value.toLowerCase())
-  if (match) return match.step
-  // Destructive is the only red: an oklch value with a hue under 40.
-  const hue = /^oklch\([\d.]+ [\d.]+ ([\d.]+)\)$/.exec(value)?.[1]
-  return hue !== undefined && Number(hue) < 40 ? "red" : ""
-}
-
-export { theme, stepOf }
+export { theme }
 export type { Theme }
