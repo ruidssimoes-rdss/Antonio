@@ -1,80 +1,9 @@
-import type { ReactNode } from "react"
-import { cn } from "cn"
-
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Slider } from "@/components/ui/slider"
-
-import { Row } from "@/app/library/demos/row"
 
 import { theme } from "./theme"
 
 // One foundation page's stage content each, drawn from the theme.
-
-function Caption({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cn("text-xs text-muted-foreground", className)}>{children}</p>
-}
-
-// Elevation -----------------------------------------------------------------
-
-function ElevationSpecimen() {
-  const levels = [
-    { name: "Flat", use: "Cards and panels, on the page.", className: "bg-card ring-1 ring-foreground/10" },
-    { name: "Paper", use: "Menus and select lists.", className: "border border-popover-border bg-popover shadow-paper" },
-    { name: "Overlay", use: "Dialogs, over a dimmed page.", className: "bg-popover ring-1 ring-foreground/10" },
-  ]
-  return (
-    <div className="flex flex-col gap-10">
-      <Row>
-        <div className="mx-auto grid w-160 max-w-full grid-cols-3 gap-6">
-          {levels.map(({ name, use, className }) => (
-            <div key={name} className="flex flex-col gap-2.5">
-              <div className={cn("flex h-28 items-end rounded-xl p-4 text-sm font-medium", className)}>{name}</div>
-              <p className="text-sm text-muted-foreground">{use}</p>
-            </div>
-          ))}
-        </div>
-      </Row>
-      <Row label="Thumb shadow">
-        <div className="flex flex-col gap-2.5">
-          <Slider defaultValue={[40]} aria-label="Wave height" className="w-60" />
-          <Caption>--thumb-shadow: the thumbs of Slider, Image Compare and Slide to Confirm.</Caption>
-        </div>
-      </Row>
-      <Row label="Scrim">
-        <div className="flex flex-col gap-2.5">
-          <div className="relative flex h-28 w-60 flex-col gap-2 overflow-hidden rounded-xl bg-background p-4 ring-1 ring-foreground/10">
-            <span className="text-sm font-medium">Bookings</span>
-            <span className="text-sm text-muted-foreground">Marta Silva, Mon 30 Nov</span>
-            <span className="text-sm text-muted-foreground">Leonor Santos, Tue 1 Dec</span>
-            <span aria-hidden="true" className="absolute inset-0 bg-scrim" />
-            <span className="absolute inset-x-8 bottom-4 rounded-xl bg-popover px-3 py-2 text-sm font-medium ring-1 ring-foreground/10">
-              Move the lesson?
-            </span>
-          </div>
-          <Caption>--scrim: dims the page behind Dialog, Alert Dialog, Sheet and Drawer.</Caption>
-        </div>
-      </Row>
-      <Row label="Glass">
-        <div className="flex flex-col gap-2.5">
-          <div className="relative flex h-16 w-60 items-center overflow-hidden rounded-xl bg-background px-4 ring-1 ring-foreground/10">
-            <span className="text-sm text-muted-foreground">Low tide at 08:30, Ericeira</span>
-            <span className="absolute top-1/2 left-24 -translate-y-1/2 rounded-lg border border-tooltip-border/80 bg-tooltip/55 px-2.5 py-(--size-tooltip-y) text-xs text-tooltip-foreground backdrop-blur-(--blur-glass)">
-              Blurred behind
-            </span>
-          </div>
-          <Caption>--blur-glass: behind Tooltip and Image Compare&apos;s labels.</Caption>
-        </div>
-      </Row>
-      <Row label="Grain">
-        <div className="flex flex-col gap-2.5">
-          <div className="h-16 w-60 rounded-xl bg-tooltip bg-(image:--grain) ring-1 ring-foreground/10" />
-          <Caption>--grain: fine noise over Tooltip&apos;s glass, tiled at 120.</Caption>
-        </div>
-      </Row>
-    </div>
-  )
-}
 
 // Day and Night -------------------------------------------------------------
 
@@ -118,7 +47,4 @@ function DayAndNightSpecimen() {
   )
 }
 
-export {
-  ElevationSpecimen,
-  DayAndNightSpecimen,
-}
+export { DayAndNightSpecimen }
