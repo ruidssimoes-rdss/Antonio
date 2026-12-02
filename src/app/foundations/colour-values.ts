@@ -115,5 +115,5 @@ function lightest(tokens: string[], mode: Mode) {
   return best && { hex: best.hex, step: theme().scale.find(({ hex }) => hex === best.hex)?.step }
 }
 
-export { contrast, lightest, shownValue, stepOfRole }
+export { contrast, lightest, resolved, shownValue, stepOfRole }
 export type { Mode }

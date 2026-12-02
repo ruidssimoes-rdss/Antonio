@@ -472,4 +472,4 @@ function RoleGroup({ group, roles }: { group: string; roles: [string, string][] 
   )
 }
 
-export { ColourPage }
+export { ColourPage, allRoles, pairs, ratio, roleGroups }

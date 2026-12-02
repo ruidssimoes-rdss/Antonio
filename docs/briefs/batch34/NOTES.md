@@ -434,3 +434,37 @@ screenshots/batch34/tools/load.mjs: `node screenshots/batch34/tools/load.mjs /fo
 - Day paper shadow ink: 900 as the code has it, or 990 like every other shadow (a token change, Rui's).
 - Tooltip's shadow-2xs is black in Day: colour it antonio 990 or drop it (a piece change, Rui's).
 - Glass box 1: the Tooltip over its trigger (taken), or the tooltip alone as drawn (would need a drawn imitation).
+
+## 2 Dec 2026, session day-and-night
+
+### Built
+- `day-and-night-page.tsx` (the page, set as `Page` on the day-and-night entry), `day-and-night-values.ts` (build time: the theme classes from theme-toggle.tsx, `attribute="class"` from layout.tsx, --duration-theme and the dark variant from globals.css, the toggle's view transition, circle, curve, reduced motion and one frame hold checked in its source, script theme tests and dark: classes counted in src/components/ui, the ceiling through colour-values.ts's lightest(), Night roles on each scale step, the lightest Night values by OKLCH L, the Avatar, icon, Brand Mark, Checkbox and Switch classes the Images and marks cards describe, the brand sample's two hexes).
+- colour-page.tsx now exports `allRoles`, `pairs`, `ratio` and `roleGroups`, and colour-values.ts exports `resolved`, so this page counts over the same 38 roles and checks rule 3 against the same pairs. No change to the Colour page itself.
+- Head facts computed: Switch "class on html", Change "circle, 400", Ceiling "300 #e2e2e1". The intro's and rules' 300 computed.
+- In a real piece: one box, the Day half pinned .light, the Night half .dark, the same Card in each (CardHeader, CardTitle, CardDescription, CardAction with Badge status success, CardMedia, Avatar, Checkbox and Label, Switch, Input, CardFooter with Button secondary and default). Measured: the halves paint #ffffff and #1f1f1e in both site themes.
+- How switching works: the real ThemeToggle on a box, a circle of the other theme (pinned .dark in Day, .light in Night) centred on it, the Tag "circle from the button, 400". Clicking it switches the site with the real reveal (checked). Five rows, each kept only while its check holds.
+- The 300 ceiling: 23 cells, steps above the ceiling faded, a cobalt line after 300, the count of Night roles under each used step. Table: the four lightest Night values, roles with one value grouped.
+- Images and marks: three Cards, each a split box (.light and .dark halves) with real Avatar, Brand Mark (plain, AiSparkleFilledIcon), Checkbox, Switch, and a Button inside `.brand-sample`. Do and don't: a real Card on a .dark box; the Don't adds pure black and white as local classes.
+- This was the last page session: `Specimen` is gone from the Foundation type and every entry, `Page` is required, the route's fallback branch is gone, specimens.tsx (only the old DayAndNightSpecimen was left) is deleted.
+- scripts/check-rules.mjs: one colour allowlist entry (the `const pureBlackAndWhite =` line in day-and-night-page.tsx), as Type did for its Don't weights.
+- Check tool: screenshots/batch34/tools/day-and-night.mjs. Shots: day-and-night-1920-day, day-and-night-1920-night, day-and-night-1440-day, day-and-night-1440-night.
+
+### Differs from the frame, and why
+- The photos (card and Avatar) are scale gradients set as inline styles from var(--antonio-*): no photo exists in public, and the scale has no colour utilities except antonio-990 (adding them is a token change). The frame's photo is tinted green; these are grey.
+- The demo toggle carries a local bg-background so it reads on the circle; the frame draws it with a dark fill inside the Night circle. In Night it shows the sun on a Day circle.
+- Switch next to Late check in: needs a name, so aria-label "Remind the host" (not in TEXT, for Rui to check).
+- Row 2's title and line, row 5's line show the variant with its brackets as in globals.css (see facts).
+- Badge sits at the top of the header beside the title, as CardAction places it; the frame centres it on the title line.
+- Images and marks text is 12 (text-xs), as drawn; split boxes 88 tall.
+- Do and don't stages h-auto with the brief's 40 padding; the frame draws 238.
+
+### Facts the code corrected
+- "Tokens swap, nothing else ... Pieces never test the theme": no piece reads the theme in script (true), but 36 files in src/components/ui add dark: classes, 103 in all. Row 2 reads "Tokens swap, and no piece asks for the theme" / "The .dark block in globals.css re-points every role. No piece reads the theme in script; 36 files in src/components/ui add dark: classes, 103 in all, where a role alone falls short."
+- Lightest Night values: --destructive-ink is oklch 0.82, lighter than --range (0.801) and --warning-ink (0.78). The table's third row is --destructive-ink, "The lightest status ink, under the ceiling"; --warning-ink drops out (it ties --success-ink at 0.780). 0.913, 0.845 and 0.801 match.
+- Ceiling caption: no Night role on the Colour page's list sits on 990 (the darkest is 975, five roles); 990 is used in Night only by the shadow inks. The caption reads "from 975 up to 300" (frame "from 990"). Every other count under the strip matches the frame (300: 4, 400: 1, 450: 1, 500: 2, 600: 1, 700: 3, 875: 3, 900: 6, 950: 2, 975: 5).
+- Every other claim checked true and kept: the theme classes, class on html, startViewTransition with a clip-path circle on --duration-theme 400 and --ease-even, at once with the one frame hold, the dark variant, Avatar's after edge and blends, currentColor, the Night Checkbox 300 with a 975 check, the muted-foreground thumb, #0f766e and #5fb8ac on #1f1f1e, a 975 page with 300 text and Primary clearing 4.5:1, and rule 3 (every Colour page pair clears its level in both themes).
+
+### Calls for the report
+- Intro "nothing else has to know which theme it is in": 103 dark: classes in pieces say otherwise in CSS. Kept as Rui's copy; the other option is "no piece reads the theme in script".
+- Stand in photos: grey scale gradients (taken), or add a real photo to public (an asset, Rui's).
+- Demo toggle: the live site toggle on the box (taken), or a still drawing of the button (an imitation, ruled out).
