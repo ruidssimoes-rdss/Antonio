@@ -1,3 +1,4 @@
+import Image from "next/image"
 import type { ReactNode } from "react"
 import { cn } from "cn"
 
@@ -35,10 +36,10 @@ function list(items: string[]) {
 // The Don't card breaks the Night rule on purpose: pure black and white.
 const pureBlackAndWhite = { card: "bg-black text-white ring-0", text: "text-white", button: "bg-white text-black hover:bg-white" }
 
-// The stand in photos: fixed steps of the scale, the same in either theme,
-// as a photo would be. The scale has no colour utilities, so they are styles.
-const photo = { backgroundImage: "linear-gradient(to bottom right, var(--antonio-250), var(--antonio-750))" }
-const face = { backgroundImage: "linear-gradient(to bottom right, var(--antonio-600), var(--antonio-900))", color: "var(--antonio-50)" }
+// The one photo (Batch 36): a surfer paddling out past a breaking wave,
+// by Silas Baisch on Unsplash (Unsplash License), cropped to a wide band
+// for the card's strip. The same file in either theme, as a photo is.
+const photo = { src: "/foundations/surf-silas-baisch.jpg", alt: "A surfer paddling out past a breaking wave, seen from above" }
 
 // The booking card, the same pieces in either theme.
 function BookingCard({ theme }: { theme: Theme }) {
@@ -54,9 +55,11 @@ function BookingCard({ theme }: { theme: Theme }) {
         </CardAction>
       </CardHeader>
       <div className="relative">
-        <CardMedia className="h-24" style={photo} />
+        <CardMedia className="relative h-24">
+          <Image src={photo.src} alt={photo.alt} fill sizes="340px" className="object-cover" />
+        </CardMedia>
         <Avatar className="absolute -bottom-3 left-3">
-          <AvatarFallback style={face}>TA</AvatarFallback>
+          <AvatarFallback>TA</AvatarFallback>
         </Avatar>
       </div>
       <div className="flex items-center justify-between gap-3">
@@ -282,7 +285,7 @@ function DayAndNightPage() {
               <Split className="h-22">
                 {() => (
                   <Avatar size="lg">
-                    <AvatarFallback style={face}>TA</AvatarFallback>
+                    <Image src={photo.src} alt={photo.alt} width={40} height={40} className="size-full rounded-full object-cover" />
                   </Avatar>
                 )}
               </Split>
