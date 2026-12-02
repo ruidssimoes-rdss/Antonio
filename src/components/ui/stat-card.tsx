@@ -186,7 +186,7 @@ function StatCardBox({
         <CardTitle>{label}</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-1">
-        <p className="text-2xl font-medium tabular-nums">{value}</p>
+        <p className="text-[length:var(--text-figure)] leading-(--text-figure--line-height) font-medium tabular-nums">{value}</p>
         {(change || caption) && (
           <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
             {change && (

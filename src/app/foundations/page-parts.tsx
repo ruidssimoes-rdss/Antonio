@@ -4,6 +4,7 @@ import { cn } from "cn"
 
 import { CheckIcon, XIcon } from "@/components/icons"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Text } from "@/components/ui/text"
 
 // The parts every Foundations page is built from (Batch 34, from Rui's
 // frames). Sizes are the frames' at the 1054 column; the page column is
@@ -17,15 +18,15 @@ function FoundationPage({ children }: { children: ReactNode }) {
 
 type Fact = { label: string; value: ReactNode }
 
-// The head: the title (the page's h1, 18 on 24) and 4 under it the intro,
-// at most 520 wide, on the left; the facts on the right, 24 apart, a 12
+// The head: the title (the page's h1, 18 on 24) and 4 under it the intro
+// (Text reading, 13 on 20), at most 520 wide, on the left; the facts on the right, 24 apart, a 12
 // quiet label over a mono 12 value. Bottom aligned.
 function PageHead({ title, intro, facts = [] }: { title: string; intro: ReactNode; facts?: Fact[] }) {
   return (
     <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div className="flex max-w-130 flex-col gap-1">
         <h1 className="text-heading font-medium">{title}</h1>
-        <p className="text-sm leading-5 text-muted-foreground">{intro}</p>
+        <Text variant="reading">{intro}</Text>
       </div>
       {facts.length > 0 && (
         <dl className="flex shrink-0 flex-wrap gap-x-6 gap-y-3">
@@ -65,9 +66,13 @@ function Section({
   )
 }
 
-// Running copy under or between parts: 13 on 20, quiet.
+// Running copy under or between parts: the reading step, 13 on 20, quiet.
 function Lead({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cn("text-sm leading-5 text-muted-foreground", className)}>{children}</p>
+  return (
+    <Text variant="reading" className={className}>
+      {children}
+    </Text>
+  )
 }
 
 // The stage: a 1px border, corner 6, the page colour, the demo centred,

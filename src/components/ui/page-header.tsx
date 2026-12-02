@@ -121,7 +121,7 @@ function PageHeaderTitle({
           ? "text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-tight"
           : section
             ? "text-sm"
-            : "text-xl tracking-tight",
+            : "text-[length:var(--text-page-title)] leading-(--text-page-title--line-height)",
         className
       )}
       {...props}

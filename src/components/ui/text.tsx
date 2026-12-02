@@ -9,20 +9,25 @@ import { cn } from "cn"
 // Three more variants for a site's pages: strong, in the text colour at
 // weight 500 (an app's name beside its Brand Mark, a column's heading);
 // small, the 12px size (the small print under a footer); figure, one large
-// number in tabular figures, as a Stat Card shows it, at 24. The figure
-// takes size "display" for the display step, 32 (a plan's price on a
-// pricing page); other variants ignore size. trim starts the line at the
+// number in tabular figures, as a Stat Card shows it, at 16 on 20 (the
+// figure step, --text-figure). The figure takes size "display" for the
+// display step, 32 (a plan's price on a pricing page); other variants
+// ignore size. trim starts the line at the
 // top of its capitals instead of the top of its line, so the words line up
 // with a box beside them (a footer's column names with the Brand Mark).
 // eyebrow is the small label that sits above a title: 12, weight 500, the
 // quiet colour, sentence case as written (no uppercase, no letter spacing).
+// reading is the default on a taller line, 13 on 20 (--text-reading), for
+// text of two lines or more.
 
 const textVariants = {
   default: "text-sm text-muted-foreground",
   strong: "text-sm font-medium text-foreground",
   small: "text-xs text-muted-foreground",
-  figure: "text-2xl font-medium text-foreground tabular-nums",
+  figure:
+    "text-[length:var(--text-figure)] leading-(--text-figure--line-height) font-medium text-foreground tabular-nums",
   eyebrow: "text-xs font-medium text-muted-foreground",
+  reading: "text-[length:var(--text-reading)] leading-(--text-reading--line-height) text-muted-foreground",
 } as const
 
 // The display step's own tokens, spelled out: the class merger reads
