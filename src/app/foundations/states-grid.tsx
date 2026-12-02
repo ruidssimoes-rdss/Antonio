@@ -33,6 +33,7 @@ function ColumnHead({ column }: { column: StateColumn }) {
 const templates: Record<number, string> = {
   5: "grid-cols-[--spacing(26)_repeat(5,minmax(0,1fr))]",
   6: "grid-cols-[--spacing(26)_repeat(6,minmax(0,1fr))]",
+  7: "grid-cols-[--spacing(26)_repeat(7,minmax(0,1fr))]",
 }
 
 function StateGrid({ columns, rows }: { columns: StateColumn[]; rows: StateRow[] }) {
