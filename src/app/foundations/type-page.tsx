@@ -152,7 +152,7 @@ function CancelCard({ dont = false }: { dont?: boolean }) {
       <Card className="w-86 max-w-full">
         <CardHeader>
           <CardTitle>Cancel booking</CardTitle>
-          <CardDescription>Inês will get a full refund of € 420.00 within 5 days.</CardDescription>
+          <CardDescription>Tomás will get a full refund of € 420.00 within 5 days.</CardDescription>
         </CardHeader>
         <CardFooter>
           <Button variant="secondary">Keep it</Button>
@@ -165,7 +165,7 @@ function CancelCard({ dont = false }: { dont?: boolean }) {
       <div className="flex flex-col gap-1">
         <p className={dontLooks.title}>Cancel booking</p>
         <p className={dontLooks.text}>
-          Inês will get a <span className={dontLooks.strong}>full refund</span> of{" "}
+          Tomás will get a <span className={dontLooks.strong}>full refund</span> of{" "}
           <span className={dontLooks.figure}>€ 420.00</span> within 5 days.
         </p>
       </div>
