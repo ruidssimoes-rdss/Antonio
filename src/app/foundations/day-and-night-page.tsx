@@ -13,6 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
+import surf from "../../../public/foundations/surf.jpg"
 
 import { allRoles, pairs, ratio, roleGroups } from "./colour-page"
 import { contrast } from "./colour-values"
@@ -39,7 +40,9 @@ const pureBlackAndWhite = { card: "bg-black text-white ring-0", text: "text-whit
 // The one photo (Batch 36): a surfer paddling out past a breaking wave,
 // cropped to a wide band
 // for the card's strip. The same file in either theme, as a photo is.
-const photo = { src: "/foundations/surf.jpg", alt: "A surfer paddling out past a breaking wave, seen from above" }
+// Imported, not addressed by its path: the proxy answers every
+// /foundations/<name> that is not a page with the not found page.
+const photo = { src: surf, alt: "A surfer paddling out past a breaking wave, seen from above" }
 
 // The booking card, the same pieces in either theme.
 function BookingCard({ theme }: { theme: Theme }) {
