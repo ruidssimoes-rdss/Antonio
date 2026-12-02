@@ -138,4 +138,25 @@ function piecePadding() {
   }
 }
 
-export { piecePadding, radiusClamps, radiusFacts, radiusRows, twoXlPlaces }
+// The closest real piece to a 6, 2 and 4 nest (Batch 36): Menubar, its
+// bar's corner and padding and its trigger's corner, read from
+// menubar.tsx. A step's px comes from the theme, padding from the class.
+function menubarNesting() {
+  const { radius } = theme()
+  const menubar = readFileSync(join(process.cwd(), "src/components/ui/menubar.tsx"), "utf8")
+  const bar = menubar.match(/data-slot="menubar"[\s\S]*?"([^"]*\brounded-(\w+)\b[^"]*\b(p-[\d.]+)\b[^"]*)"/)
+  const trigger = menubar.match(/data-slot="menubar-trigger"[\s\S]*?"[^"]*\brounded-(\w+)\b/)
+  const barStep = bar?.[2] ?? ""
+  const padClass = bar?.[3] ?? ""
+  const triggerStep = trigger?.[1] ?? ""
+  return {
+    barClass: `rounded-${barStep}`,
+    padClass,
+    triggerClass: `rounded-${triggerStep}`,
+    outer: radius[`radius-${barStep}`],
+    pad: Number(padClass.slice(2)) * 4,
+    inner: radius[`radius-${triggerStep}`],
+  }
+}
+
+export { menubarNesting, piecePadding, radiusClamps, radiusFacts, radiusRows, twoXlPlaces }

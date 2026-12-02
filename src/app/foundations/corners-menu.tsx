@@ -7,6 +7,7 @@ import { CalendarIcon, CopyIcon, PencilIcon, TrashIcon } from "@/components/icon
 import { Checkbox } from "@/components/ui/checkbox"
 import { menuLabel, menuPaper, menuRow, menuSeparator, menuShortcut } from "@/components/ui/dropdown-menu"
 import { Kbd } from "@/components/ui/kbd"
+import { Menubar, MenubarMenu, MenubarTrigger } from "@/components/ui/menubar"
 
 // Menus drawn open, in place, for the Corners page: the paper, label, row,
 // separator and shortcut classes dropdown-menu.tsx exports (an open
@@ -65,6 +66,22 @@ function NestMenu({ rowClassName }: { rowClassName?: string }) {
   )
 }
 
+// Nesting's real piece: a Menubar as shipped, its first trigger lit with
+// the bar's own hover fill (bg-muted), as a pointer on it would.
+function NestMenubar() {
+  return (
+    <Menubar data-corner="nest-bar">
+      {["Lessons", "Schools", "View"].map((name, index) => (
+        <MenubarMenu key={name}>
+          <MenubarTrigger data-corner={index === 0 ? "nest-trigger" : undefined} className={index === 0 ? "bg-muted" : undefined}>
+            {name}
+          </MenubarTrigger>
+        </MenubarMenu>
+      ))}
+    </Menubar>
+  )
+}
+
 // Do and don't: the same three rows; wrong puts pill rows in a 4 paper,
 // local on purpose.
 function ActionMenu({ wrong = false }: { wrong?: boolean }) {
@@ -85,4 +102,4 @@ function ActionMenu({ wrong = false }: { wrong?: boolean }) {
   )
 }
 
-export { ActionMenu, NestMenu, ViewMenu }
+export { ActionMenu, NestMenu, NestMenubar, ViewMenu }

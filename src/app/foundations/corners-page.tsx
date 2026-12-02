@@ -10,9 +10,10 @@ import { Input } from "@/components/ui/input"
 import { Kbd } from "@/components/ui/kbd"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Switch } from "@/components/ui/switch"
+import { Text } from "@/components/ui/text"
 
-import { ActionMenu, NestMenu, ViewMenu } from "./corners-menu"
-import { piecePadding, radiusClamps, radiusFacts, radiusRows, twoXlPlaces } from "./corners-values"
+import { ActionMenu, NestMenu, NestMenubar, ViewMenu } from "./corners-menu"
+import { menubarNesting, piecePadding, radiusClamps, radiusFacts, radiusRows, twoXlPlaces } from "./corners-values"
 import { MarkScope, Measure, type Reading } from "./page-marks"
 import { CodeNotes, DoDont, FoundationPage, PageHead, Rules, Section, SpecCell, SpecRow, SpecTable, Stage } from "./page-parts"
 import { theme } from "./theme"
@@ -83,8 +84,10 @@ function NestFigure({ demo, lead, text }: { demo: ReactNode; lead: string; text:
   return (
     <figure className="flex min-w-0 flex-col gap-3">
       <Stage className="h-45 px-4">{demo}</Stage>
-      <figcaption className="text-sm leading-5 text-muted-foreground">
-        <span className="font-medium text-foreground">{lead}</span> {text}
+      <figcaption>
+        <Text variant="reading">
+          <span className="font-medium text-foreground">{lead}</span> {text}
+        </Text>
       </figcaption>
     </figure>
   )
@@ -95,8 +98,28 @@ function Nesting() {
   const pad = piecePadding()
   const outer = radius["radius-xl"]
   const inner = radius["radius-md"]
+  const bar = menubarNesting()
+  const barSum = bar.inner + bar.pad
   return (
-    <div className="grid gap-6 md:grid-cols-3">
+    <div className="grid gap-6 md:grid-cols-2">
+      <NestFigure
+        demo={
+          <Measure
+            className="pt-6 pr-14 pl-10"
+            readings={[
+              { of: '[data-corner="nest-bar"]', read: "radius", place: "corner", label: "outer" },
+              { of: '[data-corner="nest-trigger"]', read: "radius", place: "bottom", label: "inner" },
+            ]}
+            gaps={[{ from: '[data-corner="nest-bar"]', fromEdge: "start", to: '[data-corner="nest-trigger"]', axis: "x", side: "start", offset: 12, label: "padding", insideFrom: true }]}
+          >
+            <NestMenubar />
+          </Measure>
+        }
+        lead={`${bar.outer} outside, ${bar.inner} inside, ${bar.pad} between.`}
+        text={`Menubar, ${bar.barClass} ${bar.padClass} around ${bar.triggerClass} triggers: the closest real piece to a tight nest. ${
+          barSum === bar.outer ? `${bar.outer} = ${bar.inner} + ${bar.pad}.` : `${bar.inner} + ${bar.pad} is ${barSum}, ${Math.abs(barSum - bar.outer)} off the outer ${bar.outer}.`
+        }`}
+      />
       <NestFigure
         demo={
           <Measure
