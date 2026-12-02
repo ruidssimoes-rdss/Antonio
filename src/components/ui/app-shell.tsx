@@ -231,6 +231,8 @@ function keepAsideWidth(id: string, width: AppShellAsideWidth | null) {
   } catch {}
 }
 
+const noStore = () => () => {}
+
 function nearestAsideWidth(width: number): AppShellAsideWidth {
   return asideWidths.reduce<AppShellAsideWidth>((best, each) => (Math.abs(each - width) < Math.abs(best - width) ? each : best), 360)
 }
@@ -982,9 +984,18 @@ function AppShell({
 
   // The aside's width: one set by hand for this shell, else the content's own.
   const asideDocked = Boolean(aside) && !asideNarrow && look === "strip" && asideShown
-  React.useLayoutEffect(() => {
+  // A panel added again (shown after Close) starts at it; one already in
+  // place moves to it when the content changes. Not before hydration, so the
+  // first paint matches the server's.
+  const hydrated = React.useSyncExternalStore(noStore, () => true, () => false)
+  const asideStart = hydrated ? (readAsideWidth(id) ?? asideDefault) : asideDefault
+  React.useEffect(() => {
     if (!asideDocked) return
-    asidePanel.current?.resize(readAsideWidth(id) ?? asideDefault)
+    try {
+      asidePanel.current?.resize(readAsideWidth(id) ?? asideDefault)
+    } catch {
+      // Not registered with its group yet: it started at that width anyway.
+    }
   }, [asideDocked, id, asideDefault])
 
   // The edge: lets go on the nearest of the four widths, double click goes
@@ -999,8 +1010,12 @@ function AppShell({
       keepAsideWidth(id, width)
       panelApi.resize(width ?? asideDefault)
     }
+    // A press within the edge's hit area (wider than its line) starts
+    // Resizable's drag, which marks the edge first.
     let dragging = false
-    const onPointerDown = () => (dragging = true)
+    const onPointerDown = () => {
+      dragging = edge.hasAttribute("data-dragging")
+    }
     const onPointerUp = () => {
       if (!dragging) return
       dragging = false
@@ -1016,13 +1031,13 @@ function AppShell({
       const next = asideWidths[Math.min(asideWidths.length - 1, Math.max(0, at + (event.key === "ArrowLeft" ? 1 : -1)))]
       set(next)
     }
-    edge.addEventListener("pointerdown", onPointerDown)
+    window.addEventListener("pointerdown", onPointerDown, true)
     window.addEventListener("pointerup", onPointerUp)
     window.addEventListener("pointercancel", onPointerUp)
     edge.addEventListener("dblclick", onDoubleClick)
     window.addEventListener("keydown", onKeyDown, true)
     return () => {
-      edge.removeEventListener("pointerdown", onPointerDown)
+      window.removeEventListener("pointerdown", onPointerDown, true)
       window.removeEventListener("pointerup", onPointerUp)
       window.removeEventListener("pointercancel", onPointerUp)
       edge.removeEventListener("dblclick", onDoubleClick)
@@ -1271,7 +1286,7 @@ function AppShell({
                     <ResizablePanel
                       id="aside"
                       panelRef={asidePanel}
-                      defaultSize={asideDefault}
+                      defaultSize={asideStart}
                       minSize={asideWidths[0]}
                       maxSize={asideWidths[asideWidths.length - 1]}
                       groupResizeBehavior="preserve-pixel-size"
