@@ -35,6 +35,7 @@ import { CornersPage } from "./corners-page"
 import { LayoutPage } from "./layout-page"
 import { SizePage } from "./size-page"
 import { SpacingPage } from "./spacing-page"
+import { StatesPage } from "./states-page"
 import { spacingCode } from "./spacing-values"
 import {
   DayAndNightSpecimen,
@@ -42,7 +43,6 @@ import {
   FocusSpecimen,
   IconsSpecimen,
   MarksSpecimen,
-  StatesSpecimen,
 } from "./specimens"
 import { theme } from "./theme"
 import { TypePage, typeSizeCount } from "./type-page"
@@ -180,7 +180,8 @@ const foundations: Foundation[] = [
     icon: CircleDashedIcon,
     why: "Hover and pressed shift tone, pressed sinks 1px. Rings only for focus and errors.",
     Art: StatesArt,
-    Specimen: StatesSpecimen,
+    Specimen: StatesPage,
+    Page: StatesPage,
     code: code.variants,
   },
   {
