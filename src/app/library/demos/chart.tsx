@@ -5,6 +5,7 @@ import { Bar, BarChart, CartesianGrid, Line, LineChart, XAxis } from "recharts"
 import * as React from "react"
 
 import {
+  ChartBar,
   ChartContainer,
   ChartHeatmap,
   ChartLegend,
@@ -65,6 +66,12 @@ const yearLabels = Array.from({ length: 52 }, (_, column) => {
 const dayName = (date: Date) => `${days[(date.getUTCDay() + 6) % 7]} ${date.getUTCDate()} ${monthNames[date.getUTCMonth()]}`
 const bookings = (value: number) => `${value} ${value === 1 ? "booking" : "bookings"}`
 
+// November's takings by day; Sat 28 Nov (the 28th, place 27) is highlighted.
+const revenueData = [640, 330, 260, 300, 280, 320, 760, 640, 270, 290, 305, 275, 315, 760, 640, 265, 295, 285, 300, 280, 760, 640, 290, 310, 270, 290, 290, 890, 640, 290].map(
+  (revenue, index) => ({ day: index + 1, revenue })
+)
+const revenueConfig = { revenue: { label: "Revenue" } } satisfies ChartConfig
+
 function ChartDemo() {
   const lessonsMove = useChartAnimation(lessonsData)
   const bookingsMove = useChartAnimation(bookingsData)
@@ -113,6 +120,14 @@ function ChartDemo() {
           <ChartLegend content={<ChartLegendContent />} />
           <Bar dataKey="beginner" fill="var(--color-beginner)" radius={4} isAnimationActive={lessonsMove} />
           <Bar dataKey="improver" fill="var(--color-improver)" radius={4} isAnimationActive={lessonsMove} />
+        </BarChart>
+      </ChartContainer>
+    </Row>
+    <Row label="Bar, one day highlighted" id="bar-highlight">
+      <ChartContainer config={revenueConfig} className="h-32 w-full max-w-sm">
+        <BarChart accessibilityLayer data={revenueData} margin={{ left: 20, right: 20 }}>
+          <XAxis dataKey="day" ticks={[1, 15, 30]} interval={0} tickLine={false} axisLine={false} tickFormatter={(day: number) => `${day} Nov`} />
+          <ChartBar dataKey="revenue" highlight={27} />
         </BarChart>
       </ChartContainer>
     </Row>

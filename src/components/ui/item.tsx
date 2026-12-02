@@ -42,6 +42,9 @@ const itemVariants = cva(
         default: "border-transparent",
         outline: "border-border",
         muted: "border-transparent bg-muted/50",
+        // Batch 37: an action that removes or ends something; its icon and
+        // words in the destructive ink.
+        destructive: "border-transparent text-destructive-ink",
       },
       size: {
         default: "gap-2.5 px-3 py-2.5",

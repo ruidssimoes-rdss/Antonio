@@ -1,5 +1,6 @@
 import { EyeIcon, MoreHorizontalIcon, WavesIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
+import { Text } from "@/components/ui/text"
 import {
   Card,
   CardAction,
@@ -148,6 +149,20 @@ function CardDemo() {
               </CardAction>
             </CardHeader>
             <CardContent className="text-muted-foreground">104 bookings, 7 cancelled.</CardContent>
+          </Card>
+        </div>
+      </Row>
+      <Row label="H Paper, a page in a preview" id="paper">
+        <div className="w-100 max-w-full">
+          <Card look="paper">
+            <div className="flex items-baseline justify-between gap-3">
+              <Text variant="strong">Maré Surf Schools, liability waiver</Text>
+              <Text variant="small">Page 1 of 2</Text>
+            </div>
+            <Text variant="reading">
+              I can swim 50 metres without help. I will follow the instructor, stay inside the area they set, and leave the
+              water when they say.
+            </Text>
           </Card>
         </div>
       </Row>

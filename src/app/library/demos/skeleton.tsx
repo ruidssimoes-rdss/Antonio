@@ -46,6 +46,16 @@ function SkeletonDemo() {
         <Skeleton className="h-8 w-24" />
       </div>
     </Row>
+    <Row label="Circle, an avatar's place" id="circle">
+      <div className="flex items-center gap-3">
+        <Skeleton shape="circle" className="size-8 shrink-0" />
+        <Skeleton shape="circle" className="size-10 shrink-0" />
+        <div className="grid gap-2">
+          <Skeleton className="h-4 w-37.5" />
+          <Skeleton className="h-4 w-25" />
+        </div>
+      </div>
+    </Row>
     <Row label="Table">
       <div className="flex w-full max-w-md flex-col gap-2">
         {[0, 1, 2].map((row) => (

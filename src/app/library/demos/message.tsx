@@ -102,6 +102,25 @@ function MessageDemo() {
           </Message>
         </div>
       </Row>
+      <Row label="Avatar at the top" id="avatar-top">
+        <div className="flex w-full max-w-sm flex-col gap-6">
+          <Message>
+            <MessageAvatar align="top">
+              <Avatar>
+                <AvatarFallback>IC</AvatarFallback>
+              </Avatar>
+            </MessageAvatar>
+            <MessageContent>
+              <MessageHeader>Inês Carvalho, 09:12</MessageHeader>
+              <Bubble variant="ghost">
+                <BubbleContent>
+                  Marta asked for the inside group. Can she stay near the channel for the first hour?
+                </BubbleContent>
+              </Bubble>
+            </MessageContent>
+          </Message>
+        </div>
+      </Row>
       <Row label="Error">
         <div className="flex w-full max-w-md flex-col gap-6">
           <Message>

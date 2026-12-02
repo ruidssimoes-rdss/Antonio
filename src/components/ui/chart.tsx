@@ -506,8 +506,59 @@ function ChartHeatmap({
   )
 }
 
+// Chart bar (Batch 37): a bar series whose corners read a radius token
+// (--radius-xs, 2, on the top corners) instead of a number. highlight picks
+// one bar by its place in the data: it is drawn in Primary and every other
+// bar in the quiet grey (--quiet-foreground), so one day stands out. Put it
+// in a BarChart inside ChartContainer, as the library's own Bar. Nothing
+// moves on load.
+const noStore = () => () => {}
+
+function useRadiusToken(name: string) {
+  return React.useSyncExternalStore(
+    noStore,
+    () => {
+      const root = document.documentElement
+      const raw = getComputedStyle(root).getPropertyValue(name).trim()
+      const value = Number.parseFloat(raw)
+      if (!Number.isFinite(value)) return 0
+      return raw.endsWith("rem") ? value * Number.parseFloat(getComputedStyle(root).fontSize) : value
+    },
+    () => 0
+  )
+}
+
+function ChartBar({
+  highlight,
+  radius = "--radius-xs",
+  ...props
+}: Omit<React.ComponentProps<typeof RechartsPrimitive.Bar>, "radius" | "ref" | "shape"> & {
+  highlight?: number
+  radius?: `--radius-${string}`
+}) {
+  const corner = useRadiusToken(radius)
+  return (
+    <RechartsPrimitive.Bar
+      isAnimationActive={false}
+      {...props}
+      radius={[corner, corner, 0, 0]}
+      shape={
+        highlight === undefined
+          ? undefined
+          : (shape: React.ComponentProps<typeof RechartsPrimitive.Rectangle> & { index?: number }) => (
+              <RechartsPrimitive.Rectangle
+                {...shape}
+                fill={shape.index === highlight ? "var(--primary)" : "var(--quiet-foreground)"}
+              />
+            )
+      }
+    />
+  )
+}
+
 export {
   ChartContainer,
+  ChartBar,
   ChartTooltip,
   ChartTooltipContent,
   ChartLegend,

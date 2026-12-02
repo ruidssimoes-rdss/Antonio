@@ -1,4 +1,4 @@
-import { CircleAlertIcon, InfoIcon } from "@/components/icons"
+import { CircleAlertIcon, InfoIcon, TriangleAlertIcon } from "@/components/icons"
 
 import {
   Alert,
@@ -41,6 +41,14 @@ function AlertDemo() {
             The bank details for Baleal are missing. Add them before the next
             payout.
           </AlertDescription>
+        </Alert>
+      </div>
+    </Row>
+    <Row label="Warning" id="warning">
+      <div className="flex w-full max-w-lg flex-col gap-3">
+        <Alert variant="warning">
+          <TriangleAlertIcon />
+          <AlertDescription>Counts did not load. Filters still work; the number shows once you apply them.</AlertDescription>
         </Alert>
       </div>
     </Row>
