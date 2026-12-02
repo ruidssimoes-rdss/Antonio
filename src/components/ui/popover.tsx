@@ -4,6 +4,7 @@ import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { cn } from "cn"
 
+import { asChild, type AsChild } from "@/components/ui/as-child"
 import { growFromTrigger } from "@/components/ui/use-genie"
 import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 import { useStageTheme } from "@/components/ui/stage-theme"
@@ -12,8 +13,8 @@ function Popover({ ...props }: PopoverPrimitive.Root.Props) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />
 }
 
-function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
-  return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />
+function PopoverTrigger(props: AsChild<PopoverPrimitive.Trigger.Props>) {
+  return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...asChild(props)} />
 }
 
 function PopoverContent({

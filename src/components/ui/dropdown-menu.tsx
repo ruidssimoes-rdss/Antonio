@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { cn } from "cn"
+import { asChild, type AsChild } from "@/components/ui/as-child"
 import { ChevronRightIcon } from "@/components/icons"
 import { growFromTrigger, useGenie, useMergedRefs } from "@/components/ui/use-genie"
 import { useFluidHover } from "@/components/ui/use-fluid-hover"
@@ -83,8 +84,8 @@ function DropdownMenuPortal({ className, ...props }: MenuPrimitive.Portal.Props)
   return <MenuPrimitive.Portal data-slot="dropdown-menu-portal" className={withStageTheme(stage, className)} {...props} />
 }
 
-function DropdownMenuTrigger({ ...props }: MenuPrimitive.Trigger.Props) {
-  return <MenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...props} />
+function DropdownMenuTrigger(props: AsChild<MenuPrimitive.Trigger.Props>) {
+  return <MenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...asChild(props)} />
 }
 
 function DropdownMenuContent({
@@ -162,7 +163,7 @@ function DropdownMenuItem({
   inset,
   variant = "default",
   ...props
-}: MenuPrimitive.Item.Props & {
+}: AsChild<MenuPrimitive.Item.Props> & {
   inset?: boolean
   variant?: "default" | "destructive"
 }) {
@@ -172,7 +173,7 @@ function DropdownMenuItem({
       data-inset={inset}
       data-variant={variant}
       className={cn("group/dropdown-menu-item", menuRow, className)}
-      {...props}
+      {...asChild(props)}
     />
   )
 }

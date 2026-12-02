@@ -3,6 +3,7 @@
 import * as React from "react"
 import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu"
 import { cn } from "cn"
+import { asChild, type AsChild } from "@/components/ui/as-child"
 import { ChevronRightIcon } from "@/components/icons"
 import {
   MenuGlide,
@@ -38,12 +39,12 @@ function ContextMenuPortal({ className, ...props }: ContextMenuPrimitive.Portal.
 function ContextMenuTrigger({
   className,
   ...props
-}: ContextMenuPrimitive.Trigger.Props) {
+}: AsChild<ContextMenuPrimitive.Trigger.Props>) {
   return (
     <ContextMenuPrimitive.Trigger
       data-slot="context-menu-trigger"
       className={cn("select-none", className)}
-      {...props}
+      {...asChild(props)}
     />
   )
 }

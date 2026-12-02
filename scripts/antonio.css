@@ -1,0 +1,683 @@
+/* António theme. Written by the António installer: never edit this file.
+   An app's own accent goes in brand.css, imported after this file; the app's
+   own tokens live in its globals.css. Credits and licences:
+   https://antonio-ui.vercel.app/credits */
+
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* .light inside a dark page brings Day back for a sample. */
+@custom-variant dark (&:is(.dark *):not(.light *));
+
+/* Reduced motion: the system setting, or a scope marked data-reduced-motion
+   (a Motion page stage with its Reduced motion switch on, and the popups it
+   opens). Every motion-reduce and motion-safe class reads both. */
+@custom-variant motion-reduce {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+  &:where([data-reduced-motion], [data-reduced-motion] *) {
+    @slot;
+  }
+}
+
+/* hover also matches [data-hover], so a Foundations specimen can show a
+   piece's real hover, read from the piece itself (the States page). Nothing
+   else sets data-hover. Same place in the cascade as the stock hover. */
+@custom-variant hover {
+  &:hover {
+    @media (hover: hover) {
+      @slot;
+    }
+  }
+  &:where([data-hover]) {
+    @slot;
+  }
+}
+
+@custom-variant motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(:not([data-reduced-motion], [data-reduced-motion] *)) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--field-focus);
+  --color-control-edge: var(--control-edge);
+  --color-mark-edge: var(--mark-edge);
+  --color-field-focus: var(--field-focus);
+  --color-halo: var(--halo);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-ink: var(--destructive-ink);
+  --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
+  --color-warning-ink: var(--warning-ink);
+  --color-info: var(--info);
+  --color-warning: var(--warning);
+  --color-cobalt: var(--cobalt);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-quiet-foreground: var(--quiet-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-sheet: var(--sheet);
+  --color-selected: var(--selected);
+  --color-tooltip: var(--tooltip);
+  --color-tooltip-foreground: var(--tooltip-foreground);
+  --color-tooltip-border: var(--tooltip-border);
+  --color-track: var(--track);
+  --color-popover-border: var(--popover-border);
+  --color-popover-accent: var(--popover-accent);
+  --color-popover-selected: var(--popover-selected);
+  --color-range: var(--range);
+  --color-scrim: var(--scrim);
+  --color-bubble-tint: var(--bubble-tint);
+  --color-bubble-tint-hover: var(--bubble-tint-hover);
+  --color-antonio-990: var(--antonio-990);
+  --shadow-paper: var(--paper-shadow);
+  --shadow-thumb: var(--thumb-shadow);
+  /* Radius steps from --radius (6), as stock does, where a whole multiple
+     keeps the step's value exactly. The rest are not whole multiples of 6
+     (2, 4, 5, 16, 20), and a multiplier like 0.667 would land a fraction
+     off, so they stay typed. */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-thumb: 5px;
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 2);
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --radius-4xl: calc(var(--radius) * 4);
+  /* The site shell's panel (Batch 31): the value of --radius-lg. App Shell
+     keeps its own corner. */
+  --radius-panel: var(--radius);
+  --ease-drum: var(--ease-drum);
+  --ease-even: var(--ease-even);
+}
+
+/* Tailwind has no theme namespace for durations, so the motion durations
+   get their own utilities: duration-overlay, -quick, -move and -theme. */
+@utility duration-overlay {
+  --tw-duration: var(--duration-overlay);
+  transition-duration: var(--duration-overlay);
+}
+
+@utility duration-quick {
+  --tw-duration: var(--duration-quick);
+  transition-duration: var(--duration-quick);
+}
+
+@utility duration-move {
+  --tw-duration: var(--duration-move);
+  transition-duration: var(--duration-move);
+}
+
+@utility duration-theme {
+  --tw-duration: var(--duration-theme);
+  transition-duration: var(--duration-theme);
+}
+
+/* Tweak 11, type: Rui's 13px small size, as at tag antonio-look-26nov. */
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13px;
+  --text-sm--line-height: 16px;
+  /* Display steps: large figures, as Pricing's prices (32), and the Foundations "Aa" (40). */
+  --text-display: 32px;
+  --text-display--line-height: 36px;
+  --text-display--letter-spacing: -0.02em;
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 1;
+  /* Heading step: a title under an eyebrow, 18 on 24 (Page Header's title, size "heading"). */
+  --text-heading: 18px;
+  --text-heading--line-height: 24px;
+  /* Page title step: Page Header's title, 13 on the body's 16, weight 500
+     from the piece (Batch 36; was 20). */
+  --text-page-title: 13px;
+  --text-page-title--line-height: 16px;
+  /* Figure step: one large number, Text figure and Stat Card's value, 16 on
+     20 (Batch 36; was 24). */
+  --text-figure: 16px;
+  --text-figure--line-height: 20px;
+  /* Reading step: the body size on a taller line, for text of two lines or
+     more (Text variant reading). */
+  --text-reading: 13px;
+  --text-reading--line-height: 20px;
+  /* Tag step: the measured numbers and notes on the Foundations pages'
+     redlines (the Tag in page-marks.tsx), and nothing else. */
+  --text-tag: 10px;
+  --text-tag--line-height: 14px;
+}
+
+/* Sizes: every fixed size with a job, named here, so a density mode can
+   change it in one place. Classes read them with the variable form,
+   h-(--size-row), which merges like any other height. Any other size is
+   a step on the spacing scale (4px a step: h-7.5 is 30, p-0.75 is 3). */
+@theme {
+  /* Rows: a row in a menu, select, combobox or list, and the hover mark
+     that slides from row to row. A menu's group label. */
+  --size-row: 28px;
+  --size-row-label: 26px;
+  /* Small pills: the header tabs, the Library's view switch, the icon
+     lab's buttons and the Slider's value tag. */
+  --size-pill: 22px;
+  /* Thumbs: the long side of the Slider's and Image Compare's thumb. */
+  --size-thumb: 22px;
+  /* Ruler ticks: the Slider's major tick and the Stepper's plain mark. */
+  --size-tick: 7px;
+  /* Stepper down: one step's mark to the next (24, 4, the line, 4). */
+  --size-step: 75px;
+  /* Tooltip: the beak's width and how far it tucks under the bubble; the
+     bubble's padding on one line and stacked (a hint). */
+  --size-beak: 22px;
+  --size-beak-tuck: 1.75px;
+  --size-tooltip-y: 5px;
+  --size-tooltip-y-stacked: 7px;
+  /* Focus E: the keyboard outline's width. */
+  --size-focus: 1.5px;
+  /* Page frame: the content width, and with its gutters (px-6 a side).
+     The Library's nav column. */
+  --size-page: 1280px;
+  --size-page-gutters: calc(var(--size-page) + 3rem);
+  --size-library-nav: 262px;
+  /* Stages: a piece's workbench and a block's stage are never shorter than
+     these, else the window less the header and page head above them
+     (offset). The workbench's least height when stacked, the stacked code
+     panel's and a block page's code. */
+  --size-stage: 640px;
+  --size-stage-block: 560px;
+  --size-stage-offset: 208px;
+  --size-stage-min: 480px;
+  --size-code-panel: 360px;
+  --size-code-block: 560px;
+  /* Tiles in the Library and Blocks grids, and the large ones. */
+  --size-tile: 150px;
+  --size-tile-lg: 190px;
+  /* An app page's top row: the widest section name in the Maré nav,
+     "Instructors" (66), 12 and the "/" (4.7). Breadcrumb Section held this
+     width until Batch 30; it now hugs its name so the switcher sits right
+     after the "/". Kept, since tokens are never removed. */
+  --size-breadcrumb-section: 83px;
+  /* App Shell's Strip aside: the docked panel beside the content. */
+  --size-aside: 360px;
+  /* Blurs: the tooltip's glass and labels over images; faded words in a
+     Motion drawing. */
+  --blur-glass: 6px;
+  --blur-faint: 1.2px;
+}
+
+/* One hover tint: a fill 5 percent toward the text colour, on any colour
+   token: hover:bg-tint-secondary, hover:bg-tint-muted, hover:bg-tint-accent. */
+@utility bg-tint-* {
+  background-color: color-mix(in oklch, --value(--color-*), var(--foreground) 5%);
+}
+
+/* Greys come from Rui's antonio warm scale (light to dark), which lives in
+   the --antonio-50 to --antonio-990 variables in the :root block below.
+   Steps 975 and 990 added for Night. Red stays stock.
+   Focus E: --ring is the keyboard outline on buttons, marks and tabs;
+   --field-focus is the darker field edge, --halo the soft ring outside it.
+   Stock border-ring and ring-ring utilities point at --field-focus.
+   --selected is the fill for every selected or pressed state, a step
+   stronger than the muted hover. --tooltip, --tooltip-foreground and
+   --tooltip-border are the bordered tooltip. --track is the empty part of
+   Progress and Slider, and Skeleton blocks; --range is the Slider's filled part.
+   Paper: menus and select lists sit on --popover with the --popover-border
+   edge and the paper shadow; rows inside use --popover-accent on hover and
+   --popover-selected when chosen.
+   Status: --success, --info and --warning are 60 percent of --destructive's
+   chroma, turned to hues 150, 250 and 70; in Night at its lightness, in Day
+   a step darker (0.54) so they read at 4.5:1 as text. --destructive-ink is
+   red text on a red tint (destructive buttons, badges, bubbles), a deeper
+   red that reads at 4.5:1 on the tint and its hover. --success-ink and
+   --warning-ink are the same for green and amber (the status Badge): Day
+   0.48, Night 0.78, at 4.5:1 or more on their 10 percent tint.
+   --mark-edge is the edge of the marks that have only their edge (Checkbox,
+   Radio, the off Switch), at 3:1 on the page; --control-edge stays the
+   quieter edge everywhere else.
+   --scrim dims the page behind Dialog, Alert Dialog, Sheet and Drawer, and
+   shadows are drawn in antonio 990: no pure black.
+   --sidebar is the page background, as on the site: a sidebar is set apart
+   by its border only. --sidebar-hover is the hover inside sidebars, the
+   section sidebars' step.
+   Day base: the page, card, popover, sidebar and tooltip are white,
+   #ffffff, since Batch 30b (the off white antonio 50 read yellow beside
+   white), and so is the text on a dark fill; the warm greys start at the
+   first step above it.
+   --sheet is the app panel in App Shell's Strip look, the one surface
+   inside the app: Day white, #ffffff, since Batch 30, so in Day the panel
+   and the page are one colour and the panel shows by its border alone;
+   Night the same rule since Batch 31e: antonio 975, the Night page's step,
+   so borders, fields and fills inside it keep the page's values.
+   --bubble-tint and --bubble-tint-hover are the Primary-tinted bubble.
+   --quiet-foreground is text a step below --muted-foreground (Batch 33):
+   the top row search's placeholder, Cmd+K, group labels and pin. Night
+   antonio 750, Day antonio 600, each about 3:1 on the popover.
+   Cobalt: Rui's blue, oklch(0.56 0.219 263) in Day (#2867f2; a step darker than his #3373FF since Batch 11, to read at 4.5:1), an accent for "look here, nothing
+   is wrong" (today in calendars, the New and Updated tags). Night keeps
+   its hue, lifted to 0.70 so it reads at 6:1 on the Night background.
+   --info stays the status colour.
+   Night ceiling: no Night value is lighter than 300 #e2e2e1, so text and Primary never glare. */
+
+/* The antonio scale, the same in Day and Night. */
+:root {
+  --antonio-50: #fcfcfb; /* kept; Day surfaces no longer use it (white since Batch 30b) */
+  --antonio-100: #f8f8f7;
+  --antonio-150: #f5f5f4;
+  --antonio-200: #efefee;
+  --antonio-250: #eaeae9;
+  --antonio-300: #e2e2e1;
+  --antonio-350: #d9d9d8;
+  --antonio-400: #cccccb;
+  --antonio-450: #bebebd;
+  --antonio-500: #adadac;
+  --antonio-550: #9b9c9b;
+  --antonio-600: #8e8e8d;
+  --antonio-650: #808080;
+  --antonio-700: #747574;
+  --antonio-750: #696968;
+  --antonio-800: #5e5e5d;
+  --antonio-825: #525352;
+  --antonio-850: #494948;
+  --antonio-875: #40403f;
+  --antonio-900: #353535;
+  --antonio-950: #2b2b2b;
+  --antonio-975: #1f1f1e;
+  --antonio-990: #191918;
+}
+
+/* Code colours (Code Block's syntax colours), the same names in Day and
+   Night: the greys and status colours, so code reads like the rest of the
+   page. Strings green, keywords blue, numbers and constants amber, comments
+   and punctuation the quiet grey, everything else the text colour. */
+:root {
+  --code-foreground: var(--foreground);
+  --code-background: transparent;
+  --code-token-keyword: var(--info);
+  --code-token-string: var(--success);
+  --code-token-string-expression: var(--success);
+  --code-token-constant: var(--warning);
+  --code-token-function: var(--foreground);
+  --code-token-parameter: var(--foreground);
+  --code-token-punctuation: var(--muted-foreground);
+  --code-token-comment: var(--muted-foreground);
+  --code-token-link: var(--cobalt);
+  --code-token-inserted: var(--success);
+  --code-token-deleted: var(--destructive);
+  --code-token-changed: var(--warning);
+  --code-ansi-black: var(--foreground);
+  --code-ansi-red: var(--destructive);
+  --code-ansi-green: var(--success);
+  --code-ansi-yellow: var(--warning);
+  --code-ansi-blue: var(--info);
+  --code-ansi-magenta: var(--cobalt);
+  --code-ansi-cyan: var(--info);
+  --code-ansi-white: var(--muted-foreground);
+  --code-ansi-bright-black: var(--muted-foreground);
+  --code-ansi-bright-red: var(--destructive);
+  --code-ansi-bright-green: var(--success);
+  --code-ansi-bright-yellow: var(--warning);
+  --code-ansi-bright-blue: var(--info);
+  --code-ansi-bright-magenta: var(--cobalt);
+  --code-ansi-bright-cyan: var(--info);
+  --code-ansi-bright-white: var(--foreground);
+}
+
+/* Motion, the same in Day and Night. The drum curve is for things
+   arriving (fast start, long settle), the even curve for things resizing or
+   leaving. 100 overlays leaving and the tooltip out; 150 colour, content
+   entering, the tooltip in and ticks in; 300 anything that travels or
+   resizes, and ticks out; 400 the Day and Night reveal only.
+   --grain is the fine noise laid over glass surfaces, tiled at 120px. */
+:root {
+  --ease-drum: cubic-bezier(.2, .7, .2, 1);
+  --ease-even: cubic-bezier(.4, 0, .2, 1);
+  --duration-overlay: 100ms;
+  --duration-quick: 150ms;
+  --duration-move: 300ms;
+  --duration-theme: 400ms;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='.14'/%3E%3C/svg%3E");
+}
+
+:root,
+.light {
+  --background: #ffffff;
+  --foreground: #353535;
+  --card: #ffffff;
+  --card-foreground: #353535;
+  --sheet: #ffffff; /* the Day app panel, white like the page since Batch 30b */
+  --popover: #ffffff;
+  --popover-foreground: #353535;
+  --primary: #353535;
+  --primary-foreground: #ffffff;
+  --secondary: #efefee;
+  --secondary-foreground: #353535;
+  --muted: #f8f8f7;
+  --muted-foreground: #696968;
+  --quiet-foreground: var(--antonio-600);
+  --accent: #f5f5f4;
+  --accent-foreground: #353535;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-ink: oklch(0.46 0.245 27.325);
+  --success: oklch(0.54 0.147 150);
+  --success-ink: oklch(0.48 0.147 150);
+  --warning-ink: oklch(0.48 0.147 70);
+  --info: oklch(0.54 0.147 250);
+  --warning: oklch(0.54 0.147 70);
+  --cobalt: oklch(0.56 0.219 263);
+  --border: #eaeae9;
+  --input: #eaeae9;
+  --ring: #353535;
+  --field-focus: #8e8e8d;
+  --halo: rgb(53 53 53 / 9%);
+  --control-edge: #cccccb;
+  --mark-edge: #808080;
+  --chart-1: #8e8e8d;
+  --chart-2: #747574;
+  --chart-3: #5e5e5d;
+  --chart-4: #494948;
+  --chart-5: #353535;
+  --radius: 0.375rem;
+  --sidebar: #ffffff;
+  --sidebar-hover: #f5f5f4;
+  --sidebar-foreground: #353535;
+  --sidebar-primary: #353535;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #efefee;
+  --sidebar-accent-foreground: #353535;
+  --sidebar-border: #eaeae9;
+  --sidebar-ring: #353535;
+  --selected: #efefee;
+  --tooltip: #ffffff;
+  --tooltip-foreground: #353535;
+  --tooltip-border: #e2e2e1;
+  --track: #efefee;
+  --popover-border: #e2e2e1;
+  --popover-accent: #f5f5f4;
+  --popover-selected: #efefee;
+  --paper-shadow: 0 1px 2px rgb(53 53 53 / 6%), 0 10px 28px -8px rgb(53 53 53 / 16%);
+  --thumb-shadow: 0 0 0 0.5px rgb(25 25 24 / 10%), 0 1px 2px rgb(25 25 24 / 12%), 0 3px 8px rgb(25 25 24 / 10%);
+  --range: #353535;
+  --scrim: rgb(25 25 24 / 10%);
+  --bubble-tint: oklch(from var(--primary) 0.93 calc(c * 0.4) h);
+  --bubble-tint-hover: oklch(from var(--primary) 0.88 calc(c * 0.5) h);
+}
+
+.dark {
+  --background: #1f1f1e;
+  --foreground: #e2e2e1;
+  --card: #1f1f1e;
+  --card-foreground: #e2e2e1;
+  --sheet: var(--antonio-975);
+  --popover: #2b2b2b;
+  --popover-foreground: #e2e2e1;
+  --primary: #e2e2e1;
+  --primary-foreground: #1f1f1e;
+  --secondary: #353535;
+  --secondary-foreground: #e2e2e1;
+  --muted: #2b2b2b;
+  --muted-foreground: #adadac;
+  --quiet-foreground: var(--antonio-750);
+  --accent: #2b2b2b;
+  --accent-foreground: #e2e2e1;
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-ink: oklch(0.82 0.191 22.216);
+  --success: oklch(0.704 0.115 150);
+  --success-ink: oklch(0.78 0.115 150);
+  --warning-ink: oklch(0.78 0.115 70);
+  --info: oklch(0.704 0.115 250);
+  --warning: oklch(0.704 0.115 70);
+  --cobalt: oklch(0.70 0.15 263);
+  --border: #353535;
+  --input: #353535;
+  --ring: #e2e2e1;
+  --field-focus: #747574;
+  --halo: rgb(226 226 225 / 9%);
+  --control-edge: #40403f;
+  --mark-edge: #747574;
+  --chart-1: #e2e2e1;
+  --chart-2: #cccccb;
+  --chart-3: #adadac;
+  --chart-4: #8e8e8d;
+  --chart-5: #747574;
+  --sidebar: #1f1f1e;
+  --sidebar-hover: #2b2b2b;
+  --sidebar-foreground: #e2e2e1;
+  --sidebar-primary: #e2e2e1;
+  --sidebar-primary-foreground: #1f1f1e;
+  --sidebar-accent: #2b2b2b;
+  --sidebar-accent-foreground: #e2e2e1;
+  --sidebar-border: #353535;
+  --sidebar-ring: #e2e2e1;
+  --selected: #353535;
+  --tooltip: #2b2b2b;
+  --tooltip-foreground: #e2e2e1;
+  --tooltip-border: #40403f;
+  --track: #353535;
+  --popover-border: #40403f;
+  --popover-accent: #353535;
+  --popover-selected: #40403f;
+  --paper-shadow: 0 1px 2px rgb(25 25 24 / 30%), 0 12px 32px -8px rgb(25 25 24 / 55%);
+  --thumb-shadow: 0 0 0 0.5px rgb(25 25 24 / 40%), 0 1px 2px rgb(25 25 24 / 40%), 0 3px 8px rgb(25 25 24 / 35%);
+  --range: #bebebd;
+  --scrim: rgb(25 25 24 / 10%);
+  --bubble-tint: oklch(from var(--primary) 0.3 calc(c * 0.4) h);
+  --bubble-tint-hover: oklch(from var(--primary) 0.35 calc(c * 0.5) h);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Icon strokes draw at 1 CSS px at any icon size. */
+.icon * {
+  vector-effect: non-scaling-stroke;
+}
+
+/*
+  Focus E. Outside any layer so it wins over the stock ring utilities.
+*/
+
+/* Buttons, marks, switch, tabs, links: a crisp outline, keyboard only. */
+:is(button, a, [role="checkbox"], [role="radio"], [role="switch"], [role="tab"]):focus-visible:not(
+    [data-slot="select-trigger"],
+    [data-slot="combobox-trigger"],
+    [data-slot="native-select"]
+  ) {
+  outline: var(--size-focus) solid var(--ring);
+  outline-offset: 1px;
+  --tw-ring-shadow: 0 0 #0000;
+}
+
+/* A clickable table row (Data Table's onRowClick): the same outline, drawn
+   inside the row so the table's frame never clips it. */
+tr[tabindex]:focus-visible {
+  outline: var(--size-focus) solid var(--ring);
+  outline-offset: calc(var(--size-focus) * -1);
+}
+
+/* Text fields: the stock edge darkens (--field-focus) and the halo goes soft. */
+:is(
+    [data-slot="input"],
+    [data-slot="textarea"],
+    [data-slot="select-trigger"],
+    [data-slot="native-select"],
+    [data-slot="input-group"],
+    [data-slot="combobox-chips"]
+  ):not([aria-invalid="true"], :has([aria-invalid="true"])) {
+  --tw-ring-color: var(--halo);
+}
+
+/* A Select opened with the mouse looks focused too. */
+[data-slot="select-trigger"][data-popup-open]:not([aria-invalid="true"]) {
+  border-color: var(--field-focus);
+  box-shadow: 0 0 0 3px var(--halo);
+}
+
+/*
+  Label inside a field: shadcn's InputGroup with a Label in a block-start
+  addon. The box keeps 10px padding, the label sits small on top, the value
+  below it. Field focus and errors come from the InputGroup as usual.
+*/
+[data-slot="input-group-addon"][data-align="block-start"]:has(> label) {
+  padding: 10px 10px 0;
+}
+
+[data-slot="input-group-addon"][data-align="block-start"] > label {
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+[data-slot="input-group"]:has(> [data-align="block-start"] > label) > [data-slot="input-group-control"] {
+  height: auto;
+  padding: 10px;
+  line-height: 16px;
+}
+
+/*
+  Sidebar fold (Sidebar with collapsible="icon", marked data-rail). One icon
+  column, 32 wide and centred 24 from the sidebar's edge, open and folded:
+  a row's 16 icon sits in it, a large row's 32 Brand Mark or Avatar fills it.
+  Every label starts at 48, the folded width, so folding only narrows the
+  sidebar over the labels (they fade in 150) and nothing in the column moves.
+  Row fills (selected, pressed, the hover highlight) paint on ::before: the
+  whole row open, a square round the icon folded (28 for a row, 40 for a
+  large row), gliding 300 on the even curve with the edge. A row is a menu
+  button, or whatever leads a menu item (a Nav item, also when a Tooltip
+  wraps it). Reduced motion: it changes at once.
+*/
+[data-rail] :where([data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) {
+  padding-left: 8px;
+  gap: 16px;
+}
+
+[data-rail] :where([data-sidebar="menu-button"]:not([data-size="lg"])) {
+  gap: 16px;
+}
+
+[data-rail] :where([data-sidebar="menu-button"][data-size="lg"]) {
+  padding-inline: 0 8px;
+}
+
+[data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) {
+  position: relative;
+  isolation: isolate;
+  background-color: transparent;
+  --row-fill: transparent;
+}
+
+[data-rail] :where([data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar]))[aria-current="page"] {
+  --row-fill: var(--selected);
+}
+
+[data-rail] :where([data-sidebar="menu-button"]):is([data-active], [aria-expanded="true"], :is(button, a):active) {
+  --row-fill: var(--sidebar-accent);
+}
+
+[data-rail] :where([data-slot="sidebar-menu"] > [data-fluid-mark]) {
+  background-color: transparent;
+  --row-fill: var(--sidebar-hover);
+}
+
+[data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar]))::before,
+[data-rail] :where([data-slot="sidebar-menu"] > [data-fluid-mark])::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--row-fill);
+  transition: inset var(--duration-move) var(--ease-even);
+}
+
+/* A large row's fill keeps 4 round its 32 mark, open and folded. */
+[data-rail] :where([data-sidebar="menu-button"][data-size="lg"])::before,
+[data-rail] :where([data-slot="sidebar-menu"]:has(> li > [data-size="lg"]) > [data-fluid-mark])::before {
+  inset: 4px 0 4px -4px;
+}
+
+[data-rail][data-collapsible="icon"] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar]))::before,
+[data-rail][data-collapsible="icon"] :where([data-slot="sidebar-menu"] > [data-fluid-mark])::before {
+  inset: 0 calc(100% - 30px) 0 2px;
+}
+
+[data-rail][data-collapsible="icon"] :where([data-sidebar="menu-button"][data-size="lg"])::before,
+[data-rail][data-collapsible="icon"] :where([data-slot="sidebar-menu"]:has(> li > [data-size="lg"]) > [data-fluid-mark])::before {
+  inset: 4px calc(100% - 36px) 4px -4px;
+}
+
+/* Folded, the keyboard outline goes round the square. */
+[data-rail][data-collapsible="icon"] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])):focus-visible {
+  outline: none;
+}
+
+[data-rail][data-collapsible="icon"] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])):focus-visible::before {
+  outline: var(--size-focus) solid var(--ring);
+  outline-offset: 1px;
+}
+
+/* Everything after the icon fades as the edge passes over it. */
+[data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) > :not(:first-child) {
+  transition: opacity var(--duration-quick) var(--ease-even);
+}
+
+[data-rail][data-collapsible="icon"] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) > :not(:first-child) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar]))::before,
+  [data-rail] :where([data-slot="sidebar-menu"] > [data-fluid-mark])::before,
+  [data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) > :not(:first-child) {
+    transition: none;
+  }
+}
+
+[data-reduced-motion] [data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar]))::before,
+[data-reduced-motion] [data-rail] :where([data-slot="sidebar-menu"] > [data-fluid-mark])::before,
+[data-reduced-motion] [data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) > :not(:first-child) {
+  transition: none;
+}

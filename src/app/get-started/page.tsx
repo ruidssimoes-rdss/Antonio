@@ -15,7 +15,7 @@ import {
 import { Link } from "@/components/ui/link"
 import { PageTransition } from "@/app/page-transition"
 
-import { install, installerPublished } from "./install"
+import { install } from "./install"
 
 export const metadata: Metadata = {
   title: "Get started",
@@ -104,37 +104,39 @@ export default function GetStarted() {
         <div className="grid gap-x-10 gap-y-12 lg:grid-cols-2">
           <Step n={1} title="Add António">
             <p className={prose}>
-              {installerPublished
-                ? "In the app's folder, one command sets the app up and adds the theme."
-                : "In the app's folder: set the app up, add the António registry, then the theme."}{" "}
-              The theme brings every token, Day and Night, the motion variables and the typefaces.
+              In the app&apos;s folder, new or existing, the same command. It looks before it writes: it keeps the app&apos;s own
+              setup, adds the theme as its own file, antonio.css, imported once at the top of the app&apos;s CSS, and takes out only the
+              stock theme António replaces. Anything of the app&apos;s own that clashes with António, it lists. Safe to run
+              again.
             </p>
             <Commands title="Terminal" lines={install.setup} />
+            <p className={prose}>
+              Night: put the dark class on the page&apos;s html element. Day is the default.
+            </p>
           </Step>
           <Step n={2} title="Add pieces">
             <p className={prose}>
-              A piece brings what it imports: other pieces, the icons and the hooks.
+              A piece brings what it imports: other pieces, the icons and the hooks. To update, add it again.
             </p>
             <Commands title="One piece" lines={[install.example]} />
             <Commands title="Or every piece" lines={[install.all]} />
             <p className={prose}>
-              An app never edits an António file: it wraps or composes the piece in a file of its own. Add the check
-              once, and record what was installed right after every add.
+              An app never edits an António file: it wraps or composes the piece in a file of its own. The installer
+              records what it writes, so it never replaces a file the app edited, or one that is not António&apos;s (the
+              app&apos;s own, or a stock one), and says which of the app&apos;s imports a replacement would break.
+              Nothing is written until the app says so.
             </p>
-            <Commands title="The check" lines={[install.check, install.record]} />
+            <Commands title="Replace them anyway" lines={[install.replace]} />
             <p className={prose}>
-              To update, run the check, then add with overwrite, then record again. The check lists each António file as
-              unchanged, changed upstream only or edited locally, and stops with an error when one was edited, since
-              overwriting it would lose that work. It tells an edit from an upstream change by the record: a file with
-              no record that differs from the registry is listed as edited, to be safe.
+              After every add it type checks the app and shows only what the add broke. Pieces take asChild as well as
+              render, so code written the asChild way works as it is.
             </p>
-            <Commands title="Update" lines={install.update} />
           </Step>
           <Step n={3} title="Set the brand">
             <p className={prose}>
               An app sets two tokens, Day and Night: its accent and the text on it. They carry Primary, the focus
               outline, the Slider range and today in calendars. Nothing else is set by an app. The starter brand.css
-              lists the contrast checks; import it after globals.css.
+              lists the contrast checks, and the installer imports it after antonio.css.
             </p>
             <Commands title="Terminal" lines={[install.brand]} />
             <CodeBlock size="sm">

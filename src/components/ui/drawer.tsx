@@ -4,6 +4,7 @@ import * as React from "react"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { cn } from "cn"
 
+import { asChild, type AsChild } from "@/components/ui/as-child"
 import { useStageTheme, withStageTheme } from "@/components/ui/stage-theme"
 
 type DrawerContextProps = {
@@ -53,8 +54,8 @@ function Drawer({
   )
 }
 
-function DrawerTrigger({ ...props }: DrawerPrimitive.Trigger.Props) {
-  return <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />
+function DrawerTrigger(props: AsChild<DrawerPrimitive.Trigger.Props>) {
+  return <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...asChild(props)} />
 }
 
 function DrawerPortal({ className, ...props }: DrawerPrimitive.Portal.Props) {
@@ -62,8 +63,8 @@ function DrawerPortal({ className, ...props }: DrawerPrimitive.Portal.Props) {
   return <DrawerPrimitive.Portal data-slot="drawer-portal" className={withStageTheme(stage, className)} {...props} />
 }
 
-function DrawerClose({ ...props }: DrawerPrimitive.Close.Props) {
-  return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />
+function DrawerClose(props: AsChild<DrawerPrimitive.Close.Props>) {
+  return <DrawerPrimitive.Close data-slot="drawer-close" {...asChild(props)} />
 }
 
 function DrawerOverlay({
