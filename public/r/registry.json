@@ -3214,6 +3214,64 @@
       ]
     },
     {
+      "name": "right-panels",
+      "type": "registry:block",
+      "title": "Right panels",
+      "description": "App Shell's docked panel beside the bookings table, in eleven kinds (a booking, a student, activity, comments, a form, filters, an inspector, a file, a selection, revenue, logs), each in five states.",
+      "dependencies": [
+        "recharts@^3.8.0"
+      ],
+      "registryDependencies": [
+        "@antonio/alert",
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/attachment",
+        "@antonio/avatar",
+        "@antonio/badge",
+        "@antonio/breadcrumb",
+        "@antonio/bubble",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/chart",
+        "@antonio/checkbox",
+        "@antonio/code-block",
+        "@antonio/copy-button",
+        "@antonio/date-picker",
+        "@antonio/description-list",
+        "@antonio/empty",
+        "@antonio/error-state",
+        "@antonio/field",
+        "@antonio/input",
+        "@antonio/item",
+        "@antonio/link",
+        "@antonio/message",
+        "@antonio/meter",
+        "@antonio/page-header",
+        "@antonio/prompt-box",
+        "@antonio/range-slider",
+        "@antonio/search-input",
+        "@antonio/segmented-control",
+        "@antonio/select",
+        "@antonio/separator",
+        "@antonio/skeleton",
+        "@antonio/stat-card",
+        "@antonio/status-dot",
+        "@antonio/switch",
+        "@antonio/table",
+        "@antonio/text",
+        "@antonio/textarea",
+        "@antonio/timeline",
+        "@antonio/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/right-panels.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/right-panels.tsx"
+        }
+      ]
+    },
+    {
       "name": "antonio-all",
       "type": "registry:item",
       "title": "Every piece",
