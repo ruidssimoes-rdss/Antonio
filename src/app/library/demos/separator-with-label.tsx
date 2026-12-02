@@ -1,10 +1,10 @@
 import { Separator } from "@/components/ui/separator"
 
-import { Row } from "./row"
+import { demoColumns, Row } from "./row"
 
 function SeparatorWithLabelDemo() {
   return (
-    <div className="flex w-md max-w-full flex-col gap-8">
+    <div className={demoColumns.md}>
       <Row label="Centred label">
         <div className="flex w-full flex-col gap-4 text-sm">
           <p>Sign in with the code sent to Tomás Amaro.</p>

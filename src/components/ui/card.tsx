@@ -13,12 +13,15 @@ import { cn } from "cn"
 // look "section" has no box: a part of an app panel, on a thin full width
 // rule, the head 16 below it (title 13 at 500, a line under it 4 apart, an
 // action on the title's line), the body 16 under the head.
+// look "paper" (Batch 37): a sheet of paper in the flow, on the surface
+// Popover Content uses (the popover fill, its edge and the paper shadow),
+// corners 12, padding 20 (a file's page in a preview).
 function Card({
   className,
   size = "default",
   look = "default",
   ...props
-}: React.ComponentProps<"div"> & { size?: "default" | "sm" | "compact"; look?: "default" | "plain" | "section" }) {
+}: React.ComponentProps<"div"> & { size?: "default" | "sm" | "compact"; look?: "default" | "plain" | "section" | "paper" }) {
   return (
     <div
       data-slot="card"
@@ -27,6 +30,7 @@ function Card({
       className={cn(
         "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card p-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(4)] data-[size=compact]:py-3",
         look === "section" && "overflow-visible rounded-none border-t border-border bg-transparent p-0 pt-4 ring-0 [--card-spacing:--spacing(4)] data-[size=sm]:[--card-spacing:--spacing(4)]",
+        look === "paper" && "border border-popover-border bg-popover text-popover-foreground shadow-paper ring-0",
         className
       )}
       {...props}

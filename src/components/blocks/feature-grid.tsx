@@ -40,7 +40,7 @@ function FeatureGridBlock({ state }: { state?: FeatureGridState }) {
     <section className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 py-16 md:py-24">
       <PageHeader>
         <PageHeaderContent className="max-w-xl">
-          <PageHeaderTitle level={2}>Why surf with Maré</PageHeaderTitle>
+          <PageHeaderTitle level={2} size="heading">Why surf with Maré</PageHeaderTitle>
           <PageHeaderDescription>One way to book every school on the coast, with the details that matter on the day.</PageHeaderDescription>
         </PageHeaderContent>
       </PageHeader>

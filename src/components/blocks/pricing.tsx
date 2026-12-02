@@ -64,7 +64,7 @@ function PricingBlock({
       <PageHeader align="center">
         <PageHeaderRow>
           <PageHeaderContent className="max-w-xl">
-            <PageHeaderTitle level={2}>A plan for every swell</PageHeaderTitle>
+            <PageHeaderTitle level={2} size="heading">A plan for every swell</PageHeaderTitle>
             <PageHeaderDescription>Gear and weather holds in every plan. Yearly saves two months.</PageHeaderDescription>
           </PageHeaderContent>
           <SegmentedControl

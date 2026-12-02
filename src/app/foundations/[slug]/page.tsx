@@ -2,10 +2,13 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { addCommand } from "@/app/get-started/install"
-import { buildPrompt, codeFile } from "@/app/library/prompt"
-import { PieceView } from "@/app/library/piece-view"
+import { buildPrompt } from "@/app/library/prompt"
+import { PageTransition } from "@/app/page-transition"
+import { PageActions } from "@/app/site-shell"
 
 import { foundations, getFoundation } from "../foundations"
+import { PageFoot } from "../page-parts"
+import { NeighbourKeys } from "../page-marks"
 import { neighbours } from "@/lib/neighbours"
 
 export function generateStaticParams() {
@@ -19,25 +22,25 @@ export async function generateMetadata({
   return foundation ? { title: foundation.name, description: foundation.why } : {}
 }
 
-// The foundation before and after this one in the sidebar order, wrapping around.
-export default async function FoundationPage({ params }: PageProps<"/foundations/[slug]">) {
+// One Foundations page (Batch 34): the page's column from the top of the
+// panel, no stage and no tiles. Each page (Page) draws its own head and
+// sections with the parts in page-parts.tsx. Previous and Next at the foot.
+// Copy prompt and Install stay in the top row. The 16 on top puts the title
+// where the frames draw it, 138 down at 1440.
+export default async function FoundationRoute({ params }: PageProps<"/foundations/[slug]">) {
   const foundation = getFoundation((await params).slug)
   if (!foundation) notFound()
-  const { name, why, Specimen, code } = foundation
+  const { name, why, Page, code } = foundation
   const { prev, next } = neighbours(foundations, foundation, "/foundations")
 
   return (
-    <PieceView
-      previewHref={null}
-      file={codeFile(foundation.slug, code)}
-      name={name}
-      code={code}
-      prompt={buildPrompt({ name, use: [why], code })}
-      install={addCommand(code)}
-      prev={prev}
-      next={next}
-    >
-      <Specimen />
-    </PieceView>
+    <PageTransition key={name}>
+      <div data-page-content className="mx-auto flex w-full max-w-(--size-page) flex-col gap-10 pt-4">
+        <PageActions prompt={buildPrompt({ name, use: [why], code })} install={addCommand(code)} />
+        <NeighbourKeys prev={prev.href} next={next.href} />
+        <Page />
+        <PageFoot prev={prev} next={next} />
+      </div>
+    </PageTransition>
   )
 }

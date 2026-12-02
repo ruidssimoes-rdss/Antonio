@@ -1,13 +1,11 @@
 "use client"
 
 import { useRouter } from "next/navigation"
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 
-import { ChangeTag } from "@/components/change-tag"
-import { SearchIcon } from "@/components/icons"
+import { MapPinIcon } from "@/components/icons"
 import { searchPages, searchSections } from "@/components/piece-search"
 import type { SearchIndex } from "@/components/search-index"
-import { TileIcon } from "@/components/tile"
 import {
   Combobox,
   ComboboxCollection,
@@ -21,27 +19,18 @@ import {
 } from "@/components/ui/combobox"
 import { InputGroupAddon } from "@/components/ui/input-group"
 import { Kbd } from "@/components/ui/kbd"
-import { Separator } from "@/components/ui/separator"
 
-import { sectionIcons, type SiteSection } from "./site-nav"
-
-// The pieces' and blocks' pictures, loaded when search first opens.
-const SearchPicture = lazy(() => import("./search-picture").then(({ SearchPicture }) => ({ default: SearchPicture })))
-
-// home: the section the row belongs to, for its icon; section: the words
-// under the preview.
-type Hit = { href: string; name: string; label: string; current: boolean; home: string; section: string }
+type Hit = { href: string; name: string; label: string; current: boolean }
 type HitGroup = { value: string; items: Hit[] }
 
 // The same groups and rows as the search dialog: the section pages, then
 // every piece, block, foundation and Motion page. A row's label carries its
 // section ("Pricing block"), so typing "block" finds the blocks.
-function groupsOf(index: SearchIndex, sections: SiteSection[], current?: string): HitGroup[] {
-  const nameOf = (href: string) => sections.find((section) => section.href === href)?.name ?? ""
+function groupsOf(index: SearchIndex, current?: string): HitGroup[] {
   return [
     {
       value: "Pages",
-      items: searchPages.map(({ href, name }) => ({ href, name, label: name, current: false, home: href, section: "Section" })),
+      items: searchPages.map(({ href, name }) => ({ href, name, label: name, current: false })),
     },
     ...searchSections.map(({ key, heading, path, suffix }) => ({
       value: heading,
@@ -50,8 +39,6 @@ function groupsOf(index: SearchIndex, sections: SiteSection[], current?: string)
         name,
         label: `${name}${suffix}`,
         current: key === "pieces" && slug === current,
-        home: path,
-        section: nameOf(path),
       })),
     })),
   ]
@@ -88,54 +75,20 @@ function Marked({ name, query }: { name: string; query: string }) {
   )
 }
 
-// The preview column: the highlighted row's picture on a muted tile, as its
-// index tile shows it (Foundations and Motion drawings come drawn from the
-// server; pieces and blocks load with the first search), or its section's
-// icon; under it the name and the section. Empty when nothing matches.
-function Preview({ hit, art }: { hit?: Hit; art: Record<string, ReactNode> }) {
-  if (!hit) return null
-  const Icon = sectionIcons[hit.home]
-  const icon = Icon ? (
-    <TileIcon>
-      <Icon />
-    </TileIcon>
-  ) : null
-  return (
-    <>
-      <div className="flex h-(--size-tile) items-center justify-center overflow-hidden rounded-md border border-border bg-muted">
-        {art[hit.href] ?? (
-          <Suspense fallback={icon}>
-            <SearchPicture href={hit.href} fallback={icon} />
-          </Suspense>
-        )}
-      </div>
-      <div className="flex flex-col gap-0.5 px-0.5">
-        <p className="truncate text-sm font-medium">{hit.name}</p>
-        <p className="text-xs text-muted-foreground">{hit.section}</p>
-      </div>
-    </>
-  )
-}
-
 // The top row's Search, from 768: typed in place, like a desktop
-// spotlight. The results open right under the bar, centred on it, 640 wide
-// and never wider than the panel less its padding (Combobox, anchored to
-// the bar): the list at the left, a preview of the highlighted row at the
-// right. Cmd+K (Ctrl+K) puts the
-// caret in the bar and opens them; the arrows move, Enter opens the row,
+// spotlight. A plain bar, 256 wide, on the popover fill with no icon; the
+// results open 6 under it at exactly its width, one list with no preview.
+// The current page's row ends in a pin instead of words. Cmd+K (Ctrl+K)
+// puts the caret in the bar and opens them; the arrows move, Enter opens the row,
 // Cmd+Enter opens it in a new tab; Esc closes and gives focus back to where
 // it was; a click outside closes. onOpenChange tells the shell, which dims
 // the page behind. Below 768 the shell's icon opens the search dialog.
 function TopSearch({
   index,
-  sections,
-  art,
   current,
   onOpenChange,
 }: {
   index: SearchIndex
-  sections: SiteSection[]
-  art: Record<string, ReactNode>
   current?: string
   onOpenChange: (open: boolean) => void
 }) {
@@ -146,8 +99,7 @@ function TopSearch({
   const highlighted = useRef<Hit | undefined>(undefined)
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
-  const [active, setActive] = useState<Hit | undefined>(undefined)
-  const groups = useMemo(() => groupsOf(index, sections, current), [index, sections, current])
+  const groups = useMemo(() => groupsOf(index, current), [index, current])
   const shown = useMemo(() => filterGroups(groups, query), [groups, query])
 
   function show(next: boolean) {
@@ -172,7 +124,7 @@ function TopSearch({
 
   // The Combobox highlights its first row only while filtering; opened
   // empty, the bar presses its own Arrow Down once the rows are in, so the
-  // first row is lit and the preview shows it there too.
+  // first row is lit.
   useEffect(() => {
     if (!open || query) return
     const frame = requestAnimationFrame(() => {
@@ -191,7 +143,7 @@ function TopSearch({
   }
 
   return (
-    <div ref={anchor} data-slot="search-input" className="max-md:hidden">
+    <div ref={anchor} data-slot="search-input" className="w-64! justify-self-center max-md:hidden">
       <Combobox<Hit>
         items={groups}
         filteredItems={shown}
@@ -213,18 +165,20 @@ function TopSearch({
         }}
         onItemHighlighted={(hit) => {
           highlighted.current = hit
-          if (hit) setActive(hit)
         }}
         itemToStringLabel={(hit) => hit.label}
         itemToStringValue={(hit) => hit.href}
         autoHighlight
       >
+        {/* The bar: the popover's fill and edge, placeholder and Cmd+K in
+            the quiet text colour, the Kbd on the bar's own fill. Input
+            Group's focus edge stays, so keyboard focus shows. */}
         <ComboboxInput
           ref={field}
           showTrigger={false}
           placeholder="Search"
           aria-label="Search pages"
-          className="w-full"
+          className="w-full rounded-md border-popover-border bg-popover dark:bg-popover [&_input]:placeholder:text-quiet-foreground"
           onFocus={(event) => {
             if (event.relatedTarget && !back.current) back.current = event.relatedTarget
           }}
@@ -235,55 +189,46 @@ function TopSearch({
             window.open(hit.href, "_blank", "noopener")
           }}
         >
-          <InputGroupAddon>
-            <SearchIcon />
-          </InputGroupAddon>
           {!query && (
             <InputGroupAddon align="inline-end">
-              <Kbd>⌘K</Kbd>
+              <Kbd className="bg-popover text-quiet-foreground">⌘K</Kbd>
             </InputGroupAddon>
           )}
         </ComboboxInput>
-        {/* The panel is the window less 12 each side, the sidebar (28 as a
-            rail, 256 expanded), the 24 gap and its border; less its 40 padding
-            each side, that is the room the results may take. */}
+        {/* Exactly the bar's width, edges on its edges, corners 6. The list's
+            scroll box shows ten rows (370: its 6 padding, two group labels
+            and ten rows of 28, 2 apart, and the foot padding), never more
+            than the room under the bar down to the panel's padding: the room
+            Combobox gives (to 5 above the window's foot) less the window's
+            12, the panel's border and 40 padding, and the results' borders,
+            50 in all. */}
         <ComboboxContent
           anchor={anchor}
-          align="center"
-          className="w-160 max-w-[min(var(--available-width),calc(100vw-var(--spacing)*39.5))] lg:max-w-[min(var(--available-width),calc(100vw-var(--spacing)*96.5))] lg:in-data-[site-nav=collapsed]:max-w-[min(var(--available-width),calc(100vw-var(--spacing)*39.5))]"
+          className="w-(--anchor-width) max-w-none min-w-(--anchor-width) rounded-md *:has-data-[slot=combobox-list]:max-h-[min(--spacing(92.5),calc(var(--available-height)---spacing(12.5)))]"
         >
-          {/* The list's scroll box shows about ten rows (384), never more than
-              the room under the bar down to the panel's padding: the room
-              Combobox gives (to 5 above the window's foot) less the window's
-              12, the panel's border and 40 padding, and the results' borders,
-              50 in all. */}
-          <div className="flex">
-            <div className="min-w-0 flex-1 *:has-data-[slot=combobox-list]:max-h-[min(--spacing(96),calc(var(--available-height)---spacing(12.5)))]">
-              <ComboboxEmpty>Nothing matches that.</ComboboxEmpty>
-              <ComboboxList>
-                {(group: HitGroup) => (
-                  <ComboboxGroup key={group.value} items={group.items}>
-                    <ComboboxLabel>{group.value}</ComboboxLabel>
-                    <ComboboxCollection>
-                      {(hit: Hit) => (
-                        <ComboboxItem key={hit.href} value={hit} data-href={hit.href} data-change-row>
-                          <span className="truncate">
-                            <Marked name={hit.name} query={query} />
-                          </span>
-                          <ChangeTag page={hit.href} />
-                          {hit.current && <span className="ml-auto shrink-0 text-xs text-muted-foreground">This page</span>}
-                        </ComboboxItem>
+          <ComboboxEmpty>Nothing matches that.</ComboboxEmpty>
+          <ComboboxList className="flex flex-col gap-0.5">
+            {(group: HitGroup) => (
+              <ComboboxGroup key={group.value} items={group.items} className="flex flex-col gap-0.5">
+                <ComboboxLabel className="flex h-7 items-center text-quiet-foreground">{group.value}</ComboboxLabel>
+                <ComboboxCollection>
+                  {(hit: Hit) => (
+                    <ComboboxItem key={hit.href} value={hit} data-href={hit.href} className={hit.current ? "pr-2" : undefined}>
+                      <span className="truncate">
+                        <Marked name={hit.name} query={query} />
+                      </span>
+                      {hit.current && (
+                        <span className="ml-auto flex shrink-0 text-quiet-foreground">
+                          <MapPinIcon aria-hidden="true" className="size-4" />
+                          <span className="sr-only">This page</span>
+                        </span>
                       )}
-                    </ComboboxCollection>
-                  </ComboboxGroup>
-                )}
-              </ComboboxList>
-            </div>
-            <Separator orientation="vertical" />
-            <div data-slot="search-preview" className="flex w-62 shrink-0 flex-col gap-2.5 p-3">
-              <Preview hit={shown.length > 0 ? active : undefined} art={art} />
-            </div>
-          </div>
+                    </ComboboxItem>
+                  )}
+                </ComboboxCollection>
+              </ComboboxGroup>
+            )}
+          </ComboboxList>
         </ComboboxContent>
       </Combobox>
     </div>

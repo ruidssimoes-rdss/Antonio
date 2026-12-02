@@ -23,6 +23,30 @@ function TextDemo() {
           <Text variant="small">© 2026 Maré, Lisbon</Text>
         </div>
       </Row>
+      <Row label="Title and quiet, a name in a panel" id="title-and-quiet">
+        <div className="flex flex-col gap-1">
+          <Text variant="title">Luísa Brito</Text>
+          <Text variant="quiet">luisa@maresurf.pt, since March</Text>
+        </div>
+      </Row>
+      <Row label="Mono and tone" id="mono-and-tone">
+        <div className="flex flex-col gap-2">
+          <Text mono>BK-20931</Text>
+          <Text variant="quiet" mono>
+            3 of 14
+          </Text>
+          <Text tone="success">+8% on October</Text>
+          <Text variant="small" mono tone="warning">
+            WARN mail Reminder for BK-20934 not sent: no email on file
+          </Text>
+          <Text variant="small" mono tone="destructive">
+            ERROR pay Card declined for BK-20934
+          </Text>
+          <Text>
+            Marta asked for the inside group. <Text inline tone="cobalt">@Miguel</Text> can she stay near the channel?
+          </Text>
+        </div>
+      </Row>
       <Row label="Eyebrow, above a title" id="eyebrow">
         <div className="flex flex-col gap-1">
           <Text variant="eyebrow">Lesson 3 of 8</Text>

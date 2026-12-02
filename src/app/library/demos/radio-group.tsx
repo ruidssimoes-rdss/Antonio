@@ -6,7 +6,7 @@ import {
   FieldLegend,
   FieldSet,
 } from "@/components/ui/field"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { RadioGroup, RadioGroupCard, RadioGroupItem } from "@/components/ui/radio-group"
 
 import { Row } from "./row"
 
@@ -59,6 +59,13 @@ function RadioGroupDemo() {
               </Field>
             </FieldLabel>
           ))}
+        </RadioGroup>
+      </Row>
+      <Row label="Card" id="card">
+        <RadioGroup defaultValue="refund" aria-label="Money back" className="w-78">
+          <RadioGroupCard value="refund" title="Refund €120 to the card" description="Back in 3 to 5 days" />
+          <RadioGroupCard value="credit" title="Keep €120 as credit" description="For any lesson until June" />
+          <RadioGroupCard value="none" title="No refund" description="Inside 24 hours of the lesson" />
         </RadioGroup>
       </Row>
       <Row label="Disabled and invalid">

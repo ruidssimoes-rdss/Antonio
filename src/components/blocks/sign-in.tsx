@@ -76,7 +76,7 @@ function SignInBlock({
 
         <div className="flex w-full flex-col gap-8 md:w-100">
           <PageHeader>
-            <PageHeaderTitle className="whitespace-normal">{headlines[current]}</PageHeaderTitle>
+            <PageHeaderTitle size="heading" className="whitespace-normal">{headlines[current]}</PageHeaderTitle>
           </PageHeader>
 
           {current === "sign-in" && (

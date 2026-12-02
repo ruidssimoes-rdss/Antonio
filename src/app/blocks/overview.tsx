@@ -87,4 +87,4 @@ function BlocksGrid({ items }: { items: OverviewBlock[] }) {
   )
 }
 
-export { BlockMiniature, BlocksGrid }
+export { BlocksGrid }

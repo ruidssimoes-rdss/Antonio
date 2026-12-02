@@ -294,7 +294,10 @@ function SidebarBody({
         })}
       </nav>
 
-      <div data-site-layers="" className="relative min-w-0 flex-1">
+      {/* On a page the body's hover lights an icon only while the pointer
+          is on the icons' column: over the page list or the room round it,
+          it steps away. */}
+      <div data-site-layers="" data-fluid-skip={onPage ? "" : undefined} className="relative min-w-0 flex-1">
         {list && (
           <nav
             key={list.href}
@@ -304,11 +307,7 @@ function SidebarBody({
             className="absolute inset-0 flex flex-col justify-center pl-3"
           >
             <ScrollProgress data-site-pages className="-m-1 min-h-0 shrink">
-              {/* data-fluid from the first render: a list mounted later (a new
-                  section's) inside the body's list, which has started already,
-                  would otherwise never start its own hover, and the body's
-                  hover would light its rows, hidden under the sheet. */}
-              <NavList hover="sidebar" data-fluid="" className="p-1 [[data-overflowing]_&]:pr-5">
+              <NavList hover="sidebar" className="p-1 [[data-overflowing]_&]:pr-5">
                 {list.pages.map((page) => (
                   <NavItem
                     key={page.href}

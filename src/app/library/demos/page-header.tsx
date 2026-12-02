@@ -19,14 +19,14 @@ import {
 } from "@/components/ui/page-header"
 import { SearchInput } from "@/components/ui/search-input"
 
-import { Row } from "./row"
+import { demoColumns, Row } from "./row"
 
 // A set width, so the header has room for its actions at desktop width; the
 // phone width toggle shows the folded form.
 function PageHeaderDemo() {
   return (
-    <div className="flex w-2xl max-w-full flex-col gap-8">
-      <Row label="Top row, the app panel's first: where it sits, Search, the action">
+    <div className={demoColumns["2xl"]}>
+      <Row label="Top row of the app panel">
         <PageHeader look="toprow">
           <Breadcrumb>
             <BreadcrumbList>
