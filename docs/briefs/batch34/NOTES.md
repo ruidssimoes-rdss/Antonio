@@ -403,3 +403,34 @@ screenshots/batch34/tools/load.mjs: `node screenshots/batch34/tools/load.mjs /fo
 - Reference numbers on tiles: on hover and focus (taken), always shown, or drop "Numbers are references in src" from the note.
 - The held open Tooltip: closes near the header and before it is scrolled to (taken), or draw it always open in place with copied classes (an imitation, which the brief rules out).
 - Unnamed icon Buttons: the two miniatures and Collapsible's code sample could take an aria-label (Library code, Rui's).
+
+## 2 Dec 2026, session elevation
+
+### Built
+- `elevation-page.tsx` (the page, set as `Page` and `Specimen` on the elevation entry), `elevation-values.ts` (build time: the shadow, scrim, blur and grain tokens from globals.css through theme.ts, the scale step each shadow colour is, whether Night shadows are stronger and Night paper a step above the Night page, the grain's noise, tile and strength decoded from its svg, the Tooltip's fill and border strengths and the beak's mix from tooltip.tsx, Image Compare's label classes, the stock shadow utilities in src/components/ui by piece and which carry no colour, the pieces with bg-scrim and shadow-thumb, whether Dialog and the Switch thumb have a shadow, use counts), `elevation-demo.tsx` (client: the booking card, the menus, the held open Tooltips, Image Compare).
+- Head facts: Levels and Shadow as TEXT, Ink computed from the shadow colours ("antonio 990, 900").
+- In a real piece: real Card (CardHeader, CardTitle, CardDescription, CardAction with a ghost icon-sm Button, aria-expanded so it shows the open look), real Slider (live, showValue off), its value in a real Tooltip held open on the thumb (live: moving the Slider changes "€ 54 of € 90"), the menu drawn open with menuPaper, menuRow and menuSeparator (Cancel booking is the destructive row). Rows: Flat marks the Card, Paper the menu, Glass the Tooltip's popup, Thumb the Slider thumb (cobalt outline on the thumb itself); hovering each part marks its row; focus does what hover does. Checked: each row lights its row and its part.
+- Levels: three Cards with a stage each: an empty real Card, a box with the paper classes, a box with the Dialog's classes over a bg-scrim layer. Values: 5 rows from globals.css. Glass: a real Tooltip held open over a ghost icon Button, and a real Image Compare. Do and don't, In the code (all four notes computed and true), Rules as TEXT.
+- Old ElevationSpecimen removed from specimens.tsx with the imports only it used (Slider, Row, cn, ReactNode, its Caption). elevationCode (Copy prompt) kept.
+- Check tool: screenshots/batch34/tools/elevation.mjs. Shots: elevation-1920-day, elevation-1920-night, elevation-1440-day, elevation-1440-night.
+
+### Differs from the frame, and why
+- The Slider's value is a real glass Tooltip, so it has its beak (the frame draws none) and starts at the thumb (align start) so it clears "Cleaning fee share, 60%"; centred, it covered the "60%".
+- Glass box 1: a Tooltip needs a trigger, so a ghost icon Button (link icon, "Copy booking link") sits under it; the frame draws the tooltip alone. Both Tooltips are held open only while their anchor is in view and clear of the header, as on Icons; the full page shots show both open.
+- Image Compare's two pictures are grey gradients drawn from the scale (as the frame), not photos.
+- Levels: the paper and overlay boxes carry the level's classes on a div (an empty open menu or dialog has no piece form); the flat one is a real Card.
+- Do: the menu alone, as drawn (TEXT says "card with an open menu"). Don't: Card with local shadow-2xl and a bg-muted shadow-md box, as the rule breaking example.
+- Do and don't stages h-50 (200) with the brief's 40 padding; the frame draws 198 and 178.
+- Thumb: hovering anywhere on the Slider's row marks Thumb (the thumb is inside the Slider).
+
+### Facts the code corrected
+- Ink: the Day --paper-shadow is drawn in rgb(53 53 53), antonio 900, not 990 (Night paper and both thumb shadows are 990). Ink fact reads "antonio 990, 900"; the Values caption reads "Shadows are drawn in antonio 990, never black (the Day paper shadow in 900). In Night they deepen and the surface itself gets a step lighter." (both true: Night alphas are higher, Night popover 950 on a 975 page).
+- Lead: "Nothing is pure black" is false: Tooltip's shadow-2xs carries no colour, so in Day it is Tailwind's black at 5% (dark:shadow-none in Night). Reads "Four surfaces, one shadow each at most. Only the Tooltip's stock shadow-2xs, in Day, is black."
+- Uses (Foundations left out): Values: --paper-shadow 18 (frame 27), --thumb-shadow 8 (12), --scrim 6 (7), --blur-glass 4 (5), --grain 3 (7). Levels: ring-foreground/10 17 (27), shadow-paper 18 (22), bg-scrim 6 (6).
+- Notes a to d: all four true and kept. Found beside them, not on the page: Sheet, Toast, the chart tooltip, Navigation Menu and Tabs colour their stock shadows shadow-antonio-990/10; Sidebar's shadow-sm (floating and inset variants only) and Tooltip's shadow-2xs are black. Navigation Menu's shadow-md is on its arrow. Dialog, Alert Dialog and Sheet also blur the page behind the scrim (backdrop-blur-xs).
+- Every Day and Night value, 6px, the grain (fractal noise, 120 tile, 14%), "the same at 40%, 40% and 35%", the unchanged scrim and Night's #1f1f1e match the frame. "Dialog, Alert Dialog, Sheet, Drawer" is exactly the set with bg-scrim.
+
+### Calls for the report
+- Day paper shadow ink: 900 as the code has it, or 990 like every other shadow (a token change, Rui's).
+- Tooltip's shadow-2xs is black in Day: colour it antonio 990 or drop it (a piece change, Rui's).
+- Glass box 1: the Tooltip over its trigger (taken), or the tooltip alone as drawn (would need a drawn imitation).

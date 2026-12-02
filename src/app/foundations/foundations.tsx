@@ -40,10 +40,8 @@ import { SpacingPage } from "./spacing-page"
 import { StatesPage } from "./states-page"
 import { spacingCode } from "./spacing-values"
 import { IconsPage } from "./icons-page"
-import {
-  DayAndNightSpecimen,
-  ElevationSpecimen,
-} from "./specimens"
+import { ElevationPage } from "./elevation-page"
+import { DayAndNightSpecimen } from "./specimens"
 import { theme } from "./theme"
 import { TypePage, typeSizeCount } from "./type-page"
 
@@ -220,7 +218,8 @@ const foundations: Foundation[] = [
     icon: LayersIcon,
     why: "Flat by default. Paper for things that float, a scrim behind dialogs.",
     Art: ElevationArt,
-    Specimen: ElevationSpecimen,
+    Specimen: ElevationPage,
+    Page: ElevationPage,
     code: elevationCode,
   },
   {
