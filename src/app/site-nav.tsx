@@ -61,8 +61,11 @@ function centreOfCurrent(nav: HTMLElement): number | null {
 }
 
 // On a load the server's list would paint at the top and jump once the
-// scripts run; this runs right after the sidebar's markup instead.
-const placeScript = `(function(n){var t=n&&(${centreOfCurrent.toString()})(n),r=n&&n.querySelector('[data-site-pages] [aria-current="page"]'),v=r&&r.closest('[data-slot="scroll-progress-viewport"]');if(v&&t!=null)v.scrollTop=t})(document.currentScript&&document.currentScript.previousElementSibling)`
+// scripts run; this runs right after the sidebar's markup instead. It also
+// marks a list that scrolls (data-overflowing, as Scroll Progress does once
+// it runs), so the rows make room for the ticks from the first paint and do
+// not narrow by 16 seconds later.
+const placeScript = `(function(n){var p=n&&n.querySelector('[data-site-pages] [data-slot="scroll-progress-viewport"]');if(p)p.toggleAttribute("data-overflowing",p.scrollHeight-p.clientHeight>1);var t=n&&(${centreOfCurrent.toString()})(n),r=n&&n.querySelector('[data-site-pages] [aria-current="page"]'),v=r&&r.closest('[data-slot="scroll-progress-viewport"]');if(v&&t!=null)v.scrollTop=t})(document.currentScript&&document.currentScript.previousElementSibling)`
 
 const noop = () => () => {}
 
@@ -396,7 +399,13 @@ function SiteNav({
   return (
     <div
       data-site-nav-full={inSheet ? undefined : ""}
-      className={cn("h-full min-h-0 flex-col", inSheet ? "flex" : "hidden w-64 shrink-0 lg:flex")}
+      // Three rows, head and foot 28 each, so the body's height (and the
+      // section icons centred in it) is right before the foot's markup has
+      // arrived on a slow connection, not 14 lower until it does.
+      className={cn(
+        "h-full min-h-0 grid-rows-[--spacing(7)_minmax(0,1fr)_--spacing(7)]",
+        inSheet ? "grid" : "hidden w-64 shrink-0 lg:grid"
+      )}
     >
       <div className="flex h-7 shrink-0 items-center justify-between">
         <Mark />
