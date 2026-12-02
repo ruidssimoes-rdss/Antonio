@@ -72,6 +72,10 @@ const batch32 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch34 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-02", release: "0.1.0" }))
 
+// Batch 35, 2 Dec 2026.
+const batch35 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-02", release: "0.1.0" }))
+
 // Batch 26, 30 Nov 2026.
 const batch26 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
@@ -250,6 +254,8 @@ const marks: Mark[] = [
     "foundations/elevation",
     "foundations/day-and-night",
   ]),
+  // Batch 35: the Right panels block.
+  ...batch35("new", ["blocks/right-panels"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where
