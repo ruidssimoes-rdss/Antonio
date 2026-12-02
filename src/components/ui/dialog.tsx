@@ -4,6 +4,7 @@ import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { cn } from "cn"
 
+import { asChild, type AsChild } from "@/components/ui/as-child"
 import { Button } from "@/components/ui/button"
 import { useStageTheme, withStageTheme } from "@/components/ui/stage-theme"
 import { XIcon } from "@/components/icons"
@@ -12,8 +13,8 @@ function Dialog({ ...props }: DialogPrimitive.Root.Props) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
 
-function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
-  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
+function DialogTrigger(props: AsChild<DialogPrimitive.Trigger.Props>) {
+  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...asChild(props)} />
 }
 
 function DialogPortal({ className, ...props }: DialogPrimitive.Portal.Props) {
@@ -21,8 +22,8 @@ function DialogPortal({ className, ...props }: DialogPrimitive.Portal.Props) {
   return <DialogPrimitive.Portal data-slot="dialog-portal" className={withStageTheme(stage, className)} {...props} />
 }
 
-function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
-  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
+function DialogClose(props: AsChild<DialogPrimitive.Close.Props>) {
+  return <DialogPrimitive.Close data-slot="dialog-close" {...asChild(props)} />
 }
 
 function DialogOverlay({

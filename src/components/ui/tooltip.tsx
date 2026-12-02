@@ -3,6 +3,7 @@
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "cn"
 
+import { asChild, type AsChild } from "@/components/ui/as-child"
 import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 import { growFromTrigger } from "@/components/ui/use-genie"
 import { useStageTheme } from "@/components/ui/stage-theme"
@@ -24,8 +25,8 @@ function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
   return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
 }
 
-function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
-  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
+function TooltipTrigger(props: AsChild<TooltipPrimitive.Trigger.Props>) {
+  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...asChild(props)} />
 }
 
 // The beak: 22 by 8, hanging down from a tooltip placed on top, turned for

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "as-child",
+  "title": "as-child",
+  "files": [
+    {
+      "path": "src/components/ui/as-child.ts",
+      "content": "import * as React from \"react\"\n\n// asChild, the older way of handing a piece's behaviour to its one child,\n// next to render, the way the pieces' own parts do it. These two are the\n// same:\n//   <DialogTrigger asChild><Button>New instructor</Button></DialogTrigger>\n//   <DialogTrigger render={<Button />}>New instructor</DialogTrigger>\n// So code written the asChild way, and the habits that come with it, work on\n// António as they are. asChild with anything but one element changes\n// nothing.\n\ntype AsChild<P> = P & { asChild?: boolean }\n\ntype Renderable = { children?: React.ReactNode; render?: unknown }\n\n// A piece's props with asChild turned into render.\nfunction asChild<P extends Renderable & { asChild?: boolean }>(props: P): Omit<P, \"asChild\"> {\n  const { asChild: on, ...rest } = props\n  if (!on || !React.isValidElement(rest.children)) return rest\n  const { children, ...others } = rest\n  return { ...others, render: children } as Omit<P, \"asChild\">\n}\n\nexport { asChild }\nexport type { AsChild }\n",
+      "type": "registry:lib",
+      "target": "@ui/as-child.ts"
+    }
+  ],
+  "type": "registry:lib"
+}

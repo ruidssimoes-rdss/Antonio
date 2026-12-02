@@ -81,6 +81,10 @@ const onDisk = (alias) => (alias.startsWith("@/") ? base + alias.slice(2) : alia
 function localPath(file) {
   const name = file.path.split("/").pop()
   const target = file.target
+  // The theme and brand files sit beside the app's main CSS file.
+  if (/^~\/src\/app\/(antonio|brand)\.css$/.test(target ?? "") && config.tailwind?.css) {
+    return config.tailwind.css.replace(/[^/]*$/, "") + name
+  }
   if (target?.startsWith("~/")) return target.slice(2)
   for (const key of ["ui", "components", "lib", "hooks"]) {
     if (target?.startsWith(`@${key}/`)) return `${onDisk(aliases[key])}/${target.slice(key.length + 2)}`

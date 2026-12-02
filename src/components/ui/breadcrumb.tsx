@@ -2,6 +2,7 @@ import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { cn } from "cn"
+import { asChild, type AsChild } from "@/components/ui/as-child"
 import { ChevronDownIcon, ChevronRightIcon, MoreHorizontalIcon } from "@/components/icons"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 
@@ -39,11 +40,8 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   )
 }
 
-function BreadcrumbLink({
-  className,
-  render,
-  ...props
-}: useRender.ComponentProps<"a">) {
+function BreadcrumbLink({ className, ...rest }: AsChild<useRender.ComponentProps<"a">>) {
+  const { render, ...props } = asChild(rest)
   return useRender({
     defaultTagName: "a",
     props: mergeProps<"a">(
