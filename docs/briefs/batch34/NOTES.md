@@ -155,3 +155,35 @@ screenshots/batch34/tools/load.mjs: `node screenshots/batch34/tools/load.mjs /fo
 - Navigation Menu's trigger and Inline Edit's title are controls at 36 (h-9), outside the four heights: leave them, or bring them to 28 or 32 (a piece change, Rui's).
 - Five unused size tokens: keep (tokens are never removed, taken) or mark them unused in globals.css.
 - Hover on a page with no side list: the tags and the controls themselves are the hover targets (taken), or add a side list of the four heights.
+
+## 2 Dec 2026, session corners
+
+### Built
+- `corners-page.tsx` (the page, set as `Page` on the corners entry), `corners-values.ts` (build time: every radius token as globals.css writes it and in px through theme.ts, the --radius source, rounded-full's value from Tailwind's own utilities, the min() clamps and what they resolve to, the menu's padding from menuPaper and the card's from --card-spacing, uses and the files each step is used in), `corners-menu.tsx` (client: the View menu, the Nesting menu and the Do and don't menus drawn open with the classes dropdown-menu.tsx exports, as the Size page does).
+- Head facts and intro computed: Working (sm, md, xl: 4, 6, 12), Tokens (10 radius tokens in the theme, plus full). Rules 1, 2 and 4 and the Do and don't sentences read the same numbers.
+- In a real piece: the drawn menu (label, two rows with a real Checkbox and Kbd, separator, Go to today with its Kbd), Input, Button, Checkbox, Kbd, Switch, Radio, Badge status success, Avatar, Card. Every tag is a Measure reading of the computed corner (12 6 6 6 4 4 6 full 6 full 12), checked equal to getComputedStyle. Hover or focus any piece or tag lights every corner of the same value (byValue, as on Size): the card lights the menu and the card, the Switch lights the five 6s.
+- Every radius in the code: 11 rows, a top left corner drawn at each step, click to copy the token (CopyClass), px from the theme, uses counted. "Unused" (destructive ink) and "Not in components/ui" are computed from the counts.
+- Nesting: three boxes. Box 1 tags measured: 12 outer and 6 inner (computed corners), 6 padding (a gap from inside the paper's border to the row). Box 2 the same menu with a local rounded-xl row. Box 3 a real Card around an Input. Captions read xl, md, the menu's p-1.5 and the card's p-5 from the code.
+- Shared part changes (page-marks.tsx): a Reading can take `place: "corner"` (tag centred on the top left corner, as drawn) and `label` (text after the number: "12 outer"); a radius past 9999 reads "full"; a Gap can take `label` and `insideFrom` (measure from inside from's border, so a padding reads 6, not 7 with the 1px border). Existing readings are unchanged; Size, Type, Colour and the index load 200 with no console errors in Day and Night.
+- Old CornersSpecimen removed from specimens.tsx with its two imports only it used (Badge, SearchInput).
+- Check tool: screenshots/batch34/tools/corners.mjs.
+
+### Differs from the frame, and why
+- The menu's checkbox rows: a real Checkbox before the label and a Kbd after it, as drawn. The shipped Dropdown Menu checkbox item shows a switch mark on the right instead, so "as shipped" is true of the corners, not of that row's anatomy. See Calls.
+- The Nesting padding tag sits under the left padding (a 6px redline from the paper's inner edge to the row), not centred under the menu; the measured gap is the left padding. Box 1's menu is 200 wide and shifted left, so its tags fit inside the box.
+- Do and don't stages h-42 (168, the frame's 169) with the brief's 40 padding.
+- Table rows 45 tall as drawn (corner cell py-2); the px column is 64 wide to fit "infinite".
+- Tags are the shared 12px mono Tag (the open 10px question).
+
+### Facts the code corrected
+- Uses (rounded classes naming the step, with side and variant prefixes, plus rounded-[...] classes that read the token; Foundations left out): sm 24 (frame 29), md 114 (111: 104 rounded-md plus the 10 min() clamps), xl 68 (74), 2xl 1 (2), full 47 (62). xs 9, thumb 5, lg 104, panel 1, 3xl 0, 4xl 0 match.
+- rounded-full is `calc(infinity * 1px)` in Tailwind 4.3, not 9999: the px cell reads "infinite" (the computed corner is 33554400px in Chromium). The table row keeps the token "rounded-full".
+- 2xl: one use, in the Library miniatures; the scratch page is gone. Where reads "Library miniatures only" (frame: "and one scratch page only"); note d reads "2xl appears only in the Library miniatures."
+- Note c: the 10 clamps are not all on Button: Button xs and sm (4, in button.tsx), Toggle (1), Toggle Group (2), Select (1), Native Select (1) and the header tabs (1). Reads "Small controls clamp with rounded-[min(var(--radius-md),10px)] and 12px, 10 places: Button xs and sm, Toggle, Toggle Group, Select, Native Select and the header tabs. Both resolve to 6, so the clamp does nothing today." (frame: "Button xs and sm clamp with ...").
+- Note a: true (md, lg and panel are var(--radius)); the frame's picture adds "since Batch 32", TEXT does not, TEXT kept. Note b: true (md, lg, panel, xl and 4xl read --radius; 0.375rem). Note d: true for 3xl and 4xl.
+- Every px value, the 10 token count and 4, 6, 12 match the frame.
+
+### Calls for the report
+- Menu checkbox rows: leading Checkbox as drawn (taken), or the shipped switch mark on the right.
+- 3xl and 4xl unused, 2xl in one miniature: keep (tokens are never removed, taken) or retire them (a token change, Rui's).
+- --radius-lg and --radius-md are one value under two names (note a): leave, or fold one into the other (a piece and token change, Rui's).

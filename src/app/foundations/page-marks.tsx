@@ -167,26 +167,31 @@ type Gap = {
   toEdge?: "start" | "end"
   side?: "start" | "end"
   offset?: number
+  label?: string
+  // Measure from inside from's border (its padding edge), for a padding.
+  insideFrom?: boolean
 }
 
 // One element's size read from the page: its height, width or computed
 // corner, placed beside it. With byValue the reading's mark is the number it
 // reads, so every reading of the same number lights together; hovering or
 // focusing the element itself turns it on, and when on the element takes a
-// cobalt outline.
+// cobalt outline. "corner" centres the tag on the top left corner. A
+// radius past 9999 (rounded-full) reads "full". label follows the number.
 type Reading = {
   mark?: Keys
   of: string
   read: "height" | "width" | "radius"
-  place?: "top" | "bottom" | "start" | "end"
+  place?: "top" | "bottom" | "start" | "end" | "corner"
   byValue?: boolean
+  label?: string
 }
 
 type Box = { top: number; left: number; width: number; height: number }
 
 type DrawnGap = { gap: Gap; value: number; tint: Box; line: Box; lead: Box; tag: { top: number; left: number } }
 
-type DrawnReading = { reading: Reading; mark?: Keys; value: number; top: number; left: number; box: Box }
+type DrawnReading = { reading: Reading; mark?: Keys; value: number; text: string; top: number; left: number; box: Box }
 
 const round = (value: number) => Math.round(value * 10) / 10
 
@@ -194,9 +199,18 @@ function measureGaps(root: HTMLElement, gaps: Gap[]): DrawnGap[] {
   const base = root.getBoundingClientRect()
   const drawn: DrawnGap[] = []
   for (const gap of gaps) {
-    const a = root.querySelector(gap.from)?.getBoundingClientRect()
+    const fromElement = root.querySelector(gap.from)
+    const outer = fromElement?.getBoundingClientRect()
     const b = root.querySelector(gap.to)?.getBoundingClientRect()
-    if (!a || !b) continue
+    if (!fromElement || !outer || !b) continue
+    const a = gap.insideFrom
+      ? new DOMRect(
+          outer.left + fromElement.clientLeft,
+          outer.top + fromElement.clientTop,
+          fromElement.clientWidth,
+          fromElement.clientHeight
+        )
+      : outer
     const offset = gap.offset ?? 24
     if (gap.axis === "y") {
       const from = (gap.fromEdge ?? "end") === "end" ? a.bottom : a.top
@@ -254,11 +268,32 @@ function measureReadings(root: HTMLElement, readings: Reading[]): DrawnReading[]
           : parseFloat(getComputedStyle(element).borderTopLeftRadius)
     const place = reading.place ?? "end"
     const top =
-      place === "top" ? box.top - base.top - 12 : place === "bottom" ? box.bottom - base.top + 12 : box.top - base.top + box.height / 2
+      place === "corner"
+        ? box.top - base.top
+        : place === "top"
+          ? box.top - base.top - 12
+          : place === "bottom"
+            ? box.bottom - base.top + 12
+            : box.top - base.top + box.height / 2
     const left =
-      place === "start" ? box.left - base.left - 12 : place === "end" ? box.right - base.left + 12 : box.left - base.left + box.width / 2
+      place === "corner"
+        ? box.left - base.left
+        : place === "start"
+          ? box.left - base.left - 12
+          : place === "end"
+            ? box.right - base.left + 12
+            : box.left - base.left + box.width / 2
     const box_ = { top: box.top - base.top, left: box.left - base.left, width: box.width, height: box.height }
-    drawn.push({ reading, mark: reading.byValue ? String(round(value)) : reading.mark, value: round(value), top, left, box: box_ })
+    const shown = reading.read === "radius" && value >= 9999 ? "full" : String(round(value))
+    drawn.push({
+      reading,
+      mark: reading.byValue ? shown : reading.mark,
+      value: round(value),
+      text: reading.label ? `${shown} ${reading.label}` : shown,
+      top,
+      left,
+      box: box_,
+    })
   }
   return drawn
 }
@@ -369,7 +404,7 @@ function DrawnGapView({ item }: { item: DrawnGap }) {
         style={{ top: item.tag.top, left: item.tag.left }}
         {...handlers}
       >
-        <Tag on={isOn}>{item.value}</Tag>
+        <Tag on={isOn}>{item.gap.label ? `${item.value} ${item.gap.label}` : item.value}</Tag>
       </span>
     </>
   )
@@ -393,12 +428,13 @@ function DrawnReadingView({ item }: { item: DrawnReading }) {
         place === "top" && "-translate-x-1/2 -translate-y-full",
         place === "bottom" && "-translate-x-1/2",
         place === "start" && "-translate-x-full -translate-y-1/2",
-        place === "end" && "-translate-y-1/2"
+        place === "end" && "-translate-y-1/2",
+        place === "corner" && "-translate-x-1/2 -translate-y-1/2"
       )}
       style={{ top: item.top, left: item.left }}
       {...handlers}
     >
-      <Tag on={isOn}>{item.value}</Tag>
+      <Tag on={isOn}>{item.text}</Tag>
     </span>
     </>
   )
