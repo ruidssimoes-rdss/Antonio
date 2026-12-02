@@ -53,7 +53,10 @@ type Foundation = {
   icon: IconComponent
   why: string
   Art: ComponentType
+  // The old stage content, shown under the title until the page is rebuilt.
   Specimen: ComponentType
+  // The rebuilt page (Batch 34): head, sections and all, from page-parts.tsx.
+  Page?: ComponentType
   code: string
 }
 
