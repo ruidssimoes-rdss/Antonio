@@ -1,5 +1,6 @@
 import NextLink from "next/link"
 
+import { Row } from "@/app/library/demos/row"
 import { Link } from "@/components/ui/link"
 
 // Moved here from the Motion foundation (src/app/foundations/specimens.tsx).
@@ -28,32 +29,36 @@ const timings: { name: string; ms: number; label: string; use: string; href?: st
 
 function TimingTable() {
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col">
-        {timings.map(({ name, ms, label, use, href }) => (
-          <div key={name} className="grid grid-cols-[--spacing(35)_--spacing(40)_1fr] items-center gap-4 border-b border-border py-3 last:border-b-0">
-            {href ? (
-              <Link render={<NextLink href={href} />} className="w-fit text-sm font-medium">
-                {name}
-              </Link>
-            ) : (
-              <span className="text-sm font-medium">{name}</span>
-            )}
-            <span className="flex items-center gap-2">
-              <span className="h-1.5 rounded-full bg-primary" style={{ width: `${(Math.min(ms, 700) / 700) * 80}px` }} />
-              <span className="text-xs whitespace-nowrap text-muted-foreground tabular-nums">{label}</span>
-            </span>
-            <span className="text-sm text-muted-foreground">
-              {/* Variable names never break across lines. */}
-              {use.split(/(--[a-z-]+)/).map((part, i) =>
-                part.startsWith("--") ? <span key={i} className="whitespace-nowrap">{part}</span> : part
+    <Row>
+      <div className="flex flex-col gap-6">
+        {/* On a phone the three columns are wider than the tile: they
+            scroll in their own box, so the page never scrolls sideways. */}
+        <div className="flex flex-col overflow-x-auto">
+          {timings.map(({ name, ms, label, use, href }) => (
+            <div key={name} className="grid grid-cols-[--spacing(35)_--spacing(40)_1fr] items-center gap-4 border-b border-border py-3 last:border-b-0">
+              {href ? (
+                <Link render={<NextLink href={href} />} className="w-fit text-sm font-medium">
+                  {name}
+                </Link>
+              ) : (
+                <span className="text-sm font-medium">{name}</span>
               )}
-            </span>
-          </div>
-        ))}
+              <span className="flex items-center gap-2">
+                <span className="h-1.5 rounded-full bg-primary" style={{ width: `${(Math.min(ms, 700) / 700) * 80}px` }} />
+                <span className="text-xs whitespace-nowrap text-muted-foreground tabular-nums">{label}</span>
+              </span>
+              <span className="text-sm text-muted-foreground">
+                {/* Variable names never break across lines. */}
+                {use.split(/(--[a-z-]+)/).map((part, i) =>
+                  part.startsWith("--") ? <span key={i} className="whitespace-nowrap">{part}</span> : part
+                )}
+              </span>
+            </div>
+          ))}
+        </div>
+        <p className="text-sm">Reduced motion: highlights jump, content only fades, the theme swaps at once, the springs and squish are off.</p>
       </div>
-      <p className="text-sm">Reduced motion: highlights jump, content only fades, the theme swaps at once, the springs and squish are off.</p>
-    </div>
+    </Row>
   )
 }
 

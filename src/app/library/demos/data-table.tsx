@@ -155,7 +155,7 @@ const noMatch = (
 function DataTableDemo() {
   return (
     <>
-      <Row label="Resize, reorder, sort, filter, hide columns, select, page (kept between visits)">
+      <Row label="Full table, kept between visits">
         <DataTable
           id="mare-bookings"
           columns={columns}

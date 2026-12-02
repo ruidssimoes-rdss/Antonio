@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/error-state"
 import { Spinner } from "@/components/ui/spinner"
 
-import { Row } from "./row"
+import { demoColumns, Row } from "./row"
 
 // Retry shows a spinner for a moment, then the panel fails again, so the
 // demo can be tried more than once.
@@ -41,7 +41,7 @@ function RetryButton() {
 
 function ErrorStateDemo() {
   return (
-    <div className="flex w-2xl max-w-full flex-col gap-8">
+    <div className={demoColumns["2xl"]}>
       <Row label="Box: the message in a box, Try again at its width">
         <ErrorState look="box">
           <ErrorStateMedia variant="plain">

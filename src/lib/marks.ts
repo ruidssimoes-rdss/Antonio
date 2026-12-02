@@ -36,10 +36,6 @@ const batch14 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch17 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-29", release: "0.1.0" }))
 
-// Batch 23, 30 Nov 2026.
-const batch23 = (kind: MarkKind, pages: string[]): Mark[] =>
-  pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
-
 // Batch 21, 30 Nov 2026.
 const batch21 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
@@ -60,9 +56,29 @@ const batch27 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch29 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
 
-// Batch 30, 1 Dec 2026.
-const batch30 = (kind: MarkKind, pages: string[]): Mark[] =>
+// Batch 32, 1 Dec 2026.
+const batch32 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-01", release: "0.1.0" }))
+
+// Batch 34, 2 Dec 2026.
+const batch34 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-02", release: "0.1.0" }))
+
+// Batch 35, 2 Dec 2026.
+const batch35 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-02", release: "0.1.0" }))
+
+// Batch 36, 2 Dec 2026.
+const batch36 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-02", release: "0.1.0" }))
+
+// Batch 37, 2 Dec 2026.
+const batch37 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-02", release: "0.1.0" }))
+
+// Batch 38, 2 Dec 2026.
+const batch38 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-02", release: "0.1.0" }))
 
 // Batch 26, 30 Nov 2026.
 const batch26 = (kind: MarkKind, pages: string[]): Mark[] =>
@@ -74,24 +90,19 @@ const marks: Mark[] = [
     "library",
     // Pieces changed in Part 1 and 2.
     "library/action-bar",
-    "library/alert",
     "library/attachment",
     "library/bubble",
     "library/calendar",
-    "library/checkbox",
     "library/drawer",
-    "library/field",
     "library/image-compare",
     "library/menu",
     "library/questionnaire",
-    "library/radio-group",
     "library/slider",
     "library/switch",
     "library/table",
     "library/trace",
     // Every block: the sidebar shade, the token changes.
     // Foundations and Motion pages that changed.
-    "foundations/colour",
     "motion/day-and-night",
   ]),
   // Rui's Batch 12 review notes (113 to 133) and the Card lab. These replace
@@ -105,7 +116,6 @@ const marks: Mark[] = [
   // entries for the same pages.
   ...batch14("updated", [
     // Part 1: every popup grows from its trigger; Dialog opens in 150.
-    "library/select",
     "library/autocomplete",
     "library/context-menu",
     "library/tags-input",
@@ -146,13 +156,6 @@ const marks: Mark[] = [
   ]),
   // Batch 22: the landing is the mountain field ("" is the landing, "/").
   ...batch22("new", [""]),
-  // Batch 23: the Card rebuild (one left edge, even padding, no title band or
-  // footer strip), and the pages whose cards follow it. These replace the
-  // Batch 21 entries for Dashboard header and Pricing.
-  ...batch23("updated", [
-    "blocks/feature-grid",
-    "blocks/pricing",
-  ]),
   // Batch 25: Rui's answers on Batches 20 to 23 and three block bugs. These
   // replace earlier Updated entries for the same pages.
   ...batch25("updated", [
@@ -172,7 +175,6 @@ const marks: Mark[] = [
     "library/dialog",
     "library/alert-dialog",
     "library/lightbox",
-    "library/skeleton",
     "library/code-block",
     "library/toggle",
     "library/toggle-group",
@@ -182,9 +184,6 @@ const marks: Mark[] = [
     "library/accordion",
     "library/filter-bar",
     "library/confirm-popover",
-    "foundations/states",
-    "foundations/corners",
-    "foundations/type",
     "motion/overlay-entrances",
     "blocks",
   ]),
@@ -194,7 +193,6 @@ const marks: Mark[] = [
   // keeps its New, which wins).
   ...batch26("updated", [
     "library/stepper",
-    "blocks/steps",
     "library/rolling-counter",
   ]),
   // Batch 27: the app blocks in Strip, from Rui's Figma, and the pieces
@@ -202,13 +200,8 @@ const marks: Mark[] = [
   // for each.
   ...batch27("updated", [
     "library/nav-item",
-    "library/page-header",
     "library/badge",
-    "library/card",
-    "library/stat-card",
-    "library/chart",
     "library/data-table",
-    "blocks/sign-in",
   ]),
   // Batch 29: Strip's page logic (the pinned top row, the view switcher in
   // the breadcrumb), the box look of Empty and Error State, the wide stage.
@@ -219,15 +212,65 @@ const marks: Mark[] = [
     "library/error-state",
     "blocks/settings",
     "blocks/table-with-filters",
-    "blocks/dashboard-header",
     "blocks/empty-states",
   ]),
-  // Batch 30, for Elísio: Text's eyebrow; App Shell's full mark, docked
-  // panel, two row foot and contentAlign. These replace the Batch 25 entry
-  // for Text and the Batch 29 entry for App Shell.
-  ...batch30("updated", [
+  // Batch 32: Foundations checked against the code. Layout is new.
+  ...batch32("new", ["foundations/layout"]),
+  // Batch 34: every Foundations page rebuilt from Rui's frames. These
+  // replace the Batch 32 updated entries. Layout keeps its Batch 32 New.
+  ...batch34("updated", [
+    "foundations/colour",
+    "foundations/icons",
+    "foundations/elevation",
+  ]),
+  // Batch 35: the Right panels block.
+  ...batch35("new", ["blocks/right-panels"]),
+  // Batch 36: the page title and figure steps, FieldLegend's gap, the
+  // disabled marks, read-only fields, and the Foundations fixes. These
+  // replace the earlier Updated entries for the same pages.
+  ...batch36("updated", [
+    "library/page-header",
+    "library/stat-card",
+    "library/field",
+    "library/checkbox",
+    "library/input",
+    "library/select",
+    "blocks/dashboard-header",
+    "foundations/type",
+    "foundations/spacing",
+    "foundations/states",
+    "foundations/marks",
+    "foundations/day-and-night",
+    "foundations/size",
+    "foundations/focus",
+  ]),
+  // Batch 37: the Batch 35 gaps as piece looks, and App Shell's docked
+  // aside (close, widths, stepper). These replace the earlier Updated
+  // entries for the same pages. Right panels keeps its Batch 35 New.
+  ...batch37("updated", [
     "library/text",
+    "library/card",
+    "library/alert",
+    "library/skeleton",
+    "library/item",
+    "library/chart",
+    "library/description-list",
+    "library/message",
+    "library/radio-group",
     "library/app-shell",
+  ]),
+  // Batch 38: the marketing section titles at the heading step, and
+  // Menubar at 6, 2 and 4. These replace the Batch 36 entries for the
+  // same pages.
+  ...batch38("updated", [
+    "blocks/faq",
+    "blocks/feature-grid",
+    "blocks/pricing",
+    "blocks/section-header",
+    "blocks/sign-in",
+    "blocks/steps",
+    "library/menubar",
+    "foundations/corners",
   ]),
 ]
 

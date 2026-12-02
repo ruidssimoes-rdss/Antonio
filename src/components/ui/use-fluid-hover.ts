@@ -15,10 +15,13 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 // leaving it fades out over 100. Keyboard focus moving through the rows moves
 // it too. A control inside the list marked data-fluid-skip (a row's own icon
 // button) keeps its own hover: while the pointer is on it, or it has focus,
-// the mark steps away. Disabled rows are skipped. A list ends at its own container: rows
-// inside a nested fluid list belong to that list, so a group label or
-// divider between two lists is never crossed. Touch (hover: none) has no
-// hover highlight.
+// the mark steps away; a marker outside the list does not reach into it.
+// Disabled rows are skipped. A list ends at its own container: rows inside a
+// nested fluid list belong to that list, and so does the pointer or focus on
+// it (the outer mark steps away), so a group label or divider between two
+// lists is never crossed and only one mark shows. A list mounted later
+// inside one that has started starts too. Touch (hover: none) has no hover
+// highlight.
 //
 // Follow (`follow`): the mark sits on the row matching a selector, kept
 // by the piece itself: data-highlighted in menus (pointer and keyboard both),
@@ -110,11 +113,14 @@ function useFluidHover<C extends HTMLElement>({
   const [box, setBox] = React.useState<C | null>(null)
 
   React.useLayoutEffect(() => {
-    // The mark is the box's own: not one of a nested list inside it.
+    // The mark is the box's own: not one of a nested list inside it. A list
+    // that has started outside the box (one this box is mounted into later)
+    // does not make the mark someone else's.
     const el = box
-      ? [...box.querySelectorAll<HTMLElement>(`[data-fluid-mark="${mark}"]`)].find(
-          (found) => (found.parentElement?.closest("[data-fluid]") ?? box) === box
-        )
+      ? [...box.querySelectorAll<HTMLElement>(`[data-fluid-mark="${mark}"]`)].find((found) => {
+          const owner = found.parentElement?.closest("[data-fluid]")
+          return !owner || owner === box || !box.contains(owner)
+        })
       : undefined
     if (!box || !el) return
     box.setAttribute("data-fluid", "")
@@ -245,7 +251,13 @@ function useFluidHover<C extends HTMLElement>({
 
     const usesPointer = (event: PointerEvent) => event.pointerType !== "touch" && hoverable.matches
 
-    const skipped = (target: EventTarget | null) => rows && target instanceof Element && target.closest("[data-fluid-skip]")
+    // A skip marker inside this list, or a nested list that has started: the
+    // pointer or focus there is not this list's.
+    const skipped = (target: EventTarget | null) => {
+      if (!rows || !(target instanceof Element)) return false
+      const skip = target.closest("[data-fluid-skip]")
+      return (skip !== null && box.contains(skip)) || target.closest("[data-fluid]") !== box
+    }
 
     const onMove = (event: PointerEvent) => {
       if (!usesPointer(event)) return

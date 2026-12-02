@@ -77,6 +77,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
+  --color-quiet-foreground: var(--quiet-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
@@ -102,18 +103,22 @@
   --color-antonio-990: var(--antonio-990);
   --shadow-paper: var(--paper-shadow);
   --shadow-thumb: var(--thumb-shadow);
+  /* Radius steps from --radius (6), as stock does, where a whole multiple
+     keeps the step's value exactly. The rest are not whole multiples of 6
+     (2, 4, 5, 16, 20), and a multiplier like 0.667 would land a fraction
+     off, so they stay typed. */
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-thumb: 5px;
-  --radius-md: 6px;
-  --radius-lg: 6px;
-  --radius-xl: 12px;
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 2);
   --radius-2xl: 16px;
   --radius-3xl: 20px;
-  --radius-4xl: 24px;
+  --radius-4xl: calc(var(--radius) * 4);
   /* The site shell's panel (Batch 31): the value of --radius-lg. App Shell
      keeps its own corner. */
-  --radius-panel: 6px;
+  --radius-panel: var(--radius);
   --ease-drum: var(--ease-drum);
   --ease-even: var(--ease-even);
 }
@@ -155,6 +160,22 @@
   /* Heading step: a title under an eyebrow, 18 on 24 (Page Header's title, size "heading"). */
   --text-heading: 18px;
   --text-heading--line-height: 24px;
+  /* Page title step: Page Header's title, 13 on the body's 16, weight 500
+     from the piece (Batch 36; was 20). */
+  --text-page-title: 13px;
+  --text-page-title--line-height: 16px;
+  /* Figure step: one large number, Text figure and Stat Card's value, 16 on
+     20 (Batch 36; was 24). */
+  --text-figure: 16px;
+  --text-figure--line-height: 20px;
+  /* Reading step: the body size on a taller line, for text of two lines or
+     more (Text variant reading). */
+  --text-reading: 13px;
+  --text-reading--line-height: 20px;
+  /* Tag step: the measured numbers and notes on the Foundations pages'
+     redlines (the Tag in page-marks.tsx), and nothing else. */
+  --text-tag: 10px;
+  --text-tag--line-height: 14px;
 }
 
 /* Sizes: every fixed size with a job, named here, so a density mode can
@@ -164,7 +185,7 @@
 @theme {
   /* Rows: a row in a menu, select, combobox or list, and the hover mark
      that slides from row to row. A menu's group label. */
-  --size-row: 30px;
+  --size-row: 28px;
   --size-row-label: 26px;
   /* Small pills: the header tabs, the Library's view switch, the icon
      lab's buttons and the Slider's value tag. */
@@ -258,6 +279,9 @@
    Night the same rule since Batch 31e: antonio 975, the Night page's step,
    so borders, fields and fills inside it keep the page's values.
    --bubble-tint and --bubble-tint-hover are the Primary-tinted bubble.
+   --quiet-foreground is text a step below --muted-foreground (Batch 33):
+   the top row search's placeholder, Cmd+K, group labels and pin. Night
+   antonio 750, Day antonio 600, each about 3:1 on the popover.
    Cobalt: Rui's blue, oklch(0.56 0.219 263) in Day (#2867f2; a step darker than his #3373FF since Batch 11, to read at 4.5:1), an accent for "look here, nothing
    is wrong" (today in calendars, the New and Updated tags). Night keeps
    its hue, lifted to 0.70 so it reads at 6:1 on the Night background.
@@ -359,6 +383,7 @@
   --secondary-foreground: #353535;
   --muted: #f8f8f7;
   --muted-foreground: #696968;
+  --quiet-foreground: var(--antonio-600);
   --accent: #f5f5f4;
   --accent-foreground: #353535;
   --destructive: oklch(0.577 0.245 27.325);
@@ -421,6 +446,7 @@
   --secondary-foreground: #e2e2e1;
   --muted: #2b2b2b;
   --muted-foreground: #adadac;
+  --quiet-foreground: var(--antonio-750);
   --accent: #2b2b2b;
   --accent-foreground: #e2e2e1;
   --destructive: oklch(0.704 0.191 22.216);

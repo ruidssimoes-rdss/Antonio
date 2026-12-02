@@ -9,20 +9,42 @@ import { cn } from "cn"
 // Three more variants for a site's pages: strong, in the text colour at
 // weight 500 (an app's name beside its Brand Mark, a column's heading);
 // small, the 12px size (the small print under a footer); figure, one large
-// number in tabular figures, as a Stat Card shows it, at 24. The figure
-// takes size "display" for the display step, 32 (a plan's price on a
-// pricing page); other variants ignore size. trim starts the line at the
+// number in tabular figures, as a Stat Card shows it, at 16 on 20 (the
+// figure step, --text-figure). The figure takes size "display" for the
+// display step, 32 (a plan's price on a pricing page); other variants
+// ignore size. trim starts the line at the
 // top of its capitals instead of the top of its line, so the words line up
 // with a box beside them (a footer's column names with the Brand Mark).
 // eyebrow is the small label that sits above a title: 12, weight 500, the
 // quiet colour, sentence case as written (no uppercase, no letter spacing).
+// reading is the default on a taller line, 13 on 20 (--text-reading), for
+// text of two lines or more.
+// Since Batch 37: title, 16 at weight 500 in the text colour (a person's or
+// a record's name at the top of a panel); quiet, 12 in the quiet colour
+// (--quiet-foreground: a line under a name, a key hint, a count). Any
+// variant takes mono, Geist Mono for codes, times, counts and log lines,
+// and tone, one of the status inks or cobalt for a word that carries a
+// status (a rise, a log level, a mention). inline draws it as a span, for a
+// word inside a sentence or a value: it takes the size and colour around it
+// unless a variant is given.
 
 const textVariants = {
   default: "text-sm text-muted-foreground",
   strong: "text-sm font-medium text-foreground",
   small: "text-xs text-muted-foreground",
-  figure: "text-2xl font-medium text-foreground tabular-nums",
+  figure:
+    "text-[length:var(--text-figure)] leading-(--text-figure--line-height) font-medium text-foreground tabular-nums",
   eyebrow: "text-xs font-medium text-muted-foreground",
+  reading: "text-[length:var(--text-reading)] leading-(--text-reading--line-height) text-muted-foreground",
+  title: "text-base font-medium text-foreground",
+  quiet: "text-xs text-quiet-foreground",
+} as const
+
+const textTones = {
+  success: "text-success-ink",
+  warning: "text-warning-ink",
+  destructive: "text-destructive-ink",
+  cobalt: "text-cobalt",
 } as const
 
 // The display step's own tokens, spelled out: the class merger reads
@@ -32,23 +54,33 @@ const figureDisplay =
 
 function Text({
   className,
-  variant = "default",
+  variant,
   size = "default",
   trim = false,
+  mono = false,
+  tone,
+  inline = false,
   ...props
 }: React.ComponentProps<"p"> & {
   variant?: keyof typeof textVariants
   size?: "default" | "display"
   trim?: boolean
+  mono?: boolean
+  tone?: keyof typeof textTones
+  inline?: boolean
 }) {
+  const Tag = inline ? "span" : "p"
+  const look = variant ?? (inline ? undefined : "default")
   return (
-    <p
+    <Tag
       data-slot="text"
-      data-variant={variant}
+      data-variant={look}
       className={cn(
         "empty:absolute",
-        variant === "figure" && size === "display" ? figureDisplay : textVariants[variant],
+        look === "figure" && size === "display" ? figureDisplay : look && textVariants[look],
         trim && "[text-box:trim-start_cap_alphabetic]",
+        mono && "font-mono",
+        tone && textTones[tone],
         className
       )}
       {...props}

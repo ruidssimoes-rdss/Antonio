@@ -24,7 +24,7 @@ function SectionHeaderBlock({ state }: { state?: SectionHeaderState }) {
       <PageHeader align={align}>
         <PageHeaderRow>
           <PageHeaderContent className="max-w-xl">
-            <PageHeaderTitle level={2}>Lessons for every tide</PageHeaderTitle>
+            <PageHeaderTitle level={2} size="heading">Lessons for every tide</PageHeaderTitle>
             <PageHeaderDescription>
               Small groups on seven beaches, with the forecast checked the evening before.
             </PageHeaderDescription>

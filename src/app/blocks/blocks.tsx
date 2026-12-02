@@ -11,6 +11,7 @@ import {
   PasswordFieldIcon,
   PricingColumnsIcon,
   SettingsIcon,
+  SideSheetIcon,
   SolutionStepsIcon,
   TableIcon,
   type IconComponent,
@@ -21,6 +22,7 @@ import { FaqBlock } from "@/components/blocks/faq"
 import { FeatureGridBlock } from "@/components/blocks/feature-grid"
 import { FooterBlock } from "@/components/blocks/footer"
 import { PricingBlock } from "@/components/blocks/pricing"
+import { RightPanelsBlock } from "@/components/blocks/right-panels"
 import { SectionHeaderBlock } from "@/components/blocks/section-header"
 import { SettingsBlock } from "@/components/blocks/settings"
 import { SignInBlock } from "@/components/blocks/sign-in"
@@ -234,6 +236,19 @@ const blocks: Block[] = [
     use: [
       "The prices page, or the part of a page that asks people to choose.",
       "Three plans, one marked as popular; each with three points and one action.",
+    ],
+  },
+  {
+    slug: "right-panels",
+    group: "App",
+    name: "Right panels",
+    icon: SideSheetIcon,
+    description: "App Shell's docked panel beside the bookings table, in fourteen kinds (a booking, a student, activity, comments, a form, filters, an inspector, a file, a selection, revenue, logs, access, an instructor, a cancel), each in seven states.",
+    file: "src/components/blocks/right-panels.tsx",
+    Block: RightPanelsBlock as ComponentType<BlockProps>,
+    use: [
+      "Details, edits and tools for what is picked in the content, beside it, so the list stays in view.",
+      "One title and one control in the head, one or two actions in the foot; Loading, Empty and Error keep the head in place.",
     ],
   },
 ]

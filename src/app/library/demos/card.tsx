@@ -1,5 +1,6 @@
 import { EyeIcon, MoreHorizontalIcon, WavesIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
+import { Text } from "@/components/ui/text"
 import {
   Card,
   CardAction,
@@ -47,34 +48,6 @@ function Dawn({ id }: { id: string }) {
 function CardDemo() {
   return (
     <>
-      <Row label="With action and footer">
-        <Card className="w-100 max-w-full">
-          <CardHeader>
-            <CardTitle>Maré 2.4</CardTitle>
-            <CardDescription>New booking flow and weather holds. Tag due Fri 4 Dec.</CardDescription>
-            <CardAction>
-              <DropdownMenu>
-                <DropdownMenuTrigger
-                  render={<Button variant="ghost" size="icon" aria-label="Maré 2.4 actions" />}
-                >
-                  <MoreHorizontalIcon />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-40">
-                  <DropdownMenuItem>Rename</DropdownMenuItem>
-                  <DropdownMenuItem>Duplicate</DropdownMenuItem>
-                  <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </CardAction>
-          </CardHeader>
-          <CardFooter>
-            <Button variant="secondary" size="icon" aria-label="View">
-              <EyeIcon />
-            </Button>
-            <Button>Export</Button>
-          </CardFooter>
-        </Card>
-      </Row>
       <Row label="A Default">
         <Card className="w-75 max-w-full">
           <CardHeader>
@@ -126,7 +99,46 @@ function CardDemo() {
           </CardFooter>
         </Card>
       </Row>
-      <Row label="F Section, inside an app panel">
+      <Row label="E Plain with media">
+        <Card look="plain" className="w-100 max-w-full">
+          <CardMedia>
+            <Dawn id="card-e" />
+          </CardMedia>
+          <CardHeader>
+            <CardTitle>Ericeira, Saturday</CardTitle>
+            <CardDescription>12 lessons booked, 3 on weather hold.</CardDescription>
+          </CardHeader>
+        </Card>
+      </Row>
+      <Row label="F With action and footer" id="with-action-and-footer">
+        <Card className="w-100 max-w-full">
+          <CardHeader>
+            <CardTitle>Maré 2.4</CardTitle>
+            <CardDescription>New booking flow and weather holds. Tag due Fri 4 Dec.</CardDescription>
+            <CardAction>
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={<Button variant="ghost" size="icon" aria-label="Maré 2.4 actions" />}
+                >
+                  <MoreHorizontalIcon />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-40">
+                  <DropdownMenuItem>Rename</DropdownMenuItem>
+                  <DropdownMenuItem>Duplicate</DropdownMenuItem>
+                  <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </CardAction>
+          </CardHeader>
+          <CardFooter>
+            <Button variant="secondary" size="icon" aria-label="View">
+              <EyeIcon />
+            </Button>
+            <Button>Export</Button>
+          </CardFooter>
+        </Card>
+      </Row>
+      <Row label="G Section, inside an app panel" id="section-inside-an-app-panel">
         <div className="w-140 max-w-full">
           <Card look="section">
             <CardHeader>
@@ -140,16 +152,19 @@ function CardDemo() {
           </Card>
         </div>
       </Row>
-      <Row label="E Plain with media">
-        <Card look="plain" className="w-100 max-w-full">
-          <CardMedia>
-            <Dawn id="card-e" />
-          </CardMedia>
-          <CardHeader>
-            <CardTitle>Ericeira, Saturday</CardTitle>
-            <CardDescription>12 lessons booked, 3 on weather hold.</CardDescription>
-          </CardHeader>
-        </Card>
+      <Row label="H Paper, a page in a preview" id="paper">
+        <div className="w-100 max-w-full">
+          <Card look="paper">
+            <div className="flex items-baseline justify-between gap-3">
+              <Text variant="strong">Maré Surf Schools, liability waiver</Text>
+              <Text variant="small">Page 1 of 2</Text>
+            </div>
+            <Text variant="reading">
+              I can swim 50 metres without help. I will follow the instructor, stay inside the area they set, and leave the
+              water when they say.
+            </Text>
+          </Card>
+        </div>
       </Row>
     </>
   )
