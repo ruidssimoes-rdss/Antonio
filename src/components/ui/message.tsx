@@ -29,12 +29,20 @@ function Message({
   )
 }
 
-function MessageAvatar({ className, ...props }: React.ComponentProps<"div">) {
+// align "top" (Batch 37) sits the avatar beside the message's first line, for
+// notes in a narrow panel; "bottom", the default, beside its last.
+function MessageAvatar({
+  className,
+  align = "bottom",
+  ...props
+}: React.ComponentProps<"div"> & { align?: "top" | "bottom" }) {
   return (
     <div
       data-slot="message-avatar"
+      data-align={align}
       className={cn(
         "flex w-fit min-w-8 shrink-0 items-center justify-center self-end overflow-hidden rounded-full bg-muted group-has-data-[slot=message-footer]/message:-translate-y-8",
+        align === "top" && "self-start group-has-data-[slot=message-footer]/message:translate-y-0",
         className
       )}
       {...props}

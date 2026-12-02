@@ -50,6 +50,11 @@ function DescriptionListDemo() {
           <Pairs />
         </DescriptionList>
       </Row>
+      <Row label="Half, in a narrow panel" id="half">
+        <DescriptionList layout="half" className="w-78">
+          <Pairs />
+        </DescriptionList>
+      </Row>
     </>
   )
 }

@@ -19,6 +19,13 @@ import { cn } from "cn"
 // quiet colour, sentence case as written (no uppercase, no letter spacing).
 // reading is the default on a taller line, 13 on 20 (--text-reading), for
 // text of two lines or more.
+// Since Batch 37: title, 16 at weight 500 in the text colour (a person's or
+// a record's name at the top of a panel); quiet, 12 in the quiet colour
+// (--quiet-foreground: a line under a name, a key hint, a count). Any
+// variant takes mono, Geist Mono for codes, times, counts and log lines,
+// and tone, one of the status inks or cobalt for a word that carries a
+// status (a rise, a log level, a mention). inline draws it as a span, for a
+// word inside a sentence.
 
 const textVariants = {
   default: "text-sm text-muted-foreground",
@@ -28,6 +35,15 @@ const textVariants = {
     "text-[length:var(--text-figure)] leading-(--text-figure--line-height) font-medium text-foreground tabular-nums",
   eyebrow: "text-xs font-medium text-muted-foreground",
   reading: "text-[length:var(--text-reading)] leading-(--text-reading--line-height) text-muted-foreground",
+  title: "text-base font-medium text-foreground",
+  quiet: "text-xs text-quiet-foreground",
+} as const
+
+const textTones = {
+  success: "text-success-ink",
+  warning: "text-warning-ink",
+  destructive: "text-destructive-ink",
+  cobalt: "text-cobalt",
 } as const
 
 // The display step's own tokens, spelled out: the class merger reads
@@ -40,20 +56,29 @@ function Text({
   variant = "default",
   size = "default",
   trim = false,
+  mono = false,
+  tone,
+  inline = false,
   ...props
 }: React.ComponentProps<"p"> & {
   variant?: keyof typeof textVariants
   size?: "default" | "display"
   trim?: boolean
+  mono?: boolean
+  tone?: keyof typeof textTones
+  inline?: boolean
 }) {
+  const Tag = inline ? "span" : "p"
   return (
-    <p
+    <Tag
       data-slot="text"
       data-variant={variant}
       className={cn(
         "empty:absolute",
         variant === "figure" && size === "display" ? figureDisplay : textVariants[variant],
         trim && "[text-box:trim-start_cap_alphabetic]",
+        mono && "font-mono",
+        tone && textTones[tone],
         className
       )}
       {...props}

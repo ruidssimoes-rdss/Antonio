@@ -1,4 +1,4 @@
-import { BoxIcon, ChevronRightIcon, PaletteIcon, TagIcon } from "@/components/icons"
+import { BoxIcon, ChevronRightIcon, PaletteIcon, TagIcon, TrashIcon } from "@/components/icons"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -98,6 +98,26 @@ function ItemDemo() {
             <ItemContent>
               <ItemTitle>Ericeira</ItemTitle>
               <ItemDescription>12 lessons, Sat 28 Nov</ItemDescription>
+            </ItemContent>
+          </Item>
+        </ItemGroup>
+      </Row>
+      <Row label="Destructive" id="destructive">
+        <ItemGroup className="w-80">
+          <Item size="sm" render={<button type="button" />}>
+            <ItemMedia variant="icon">
+              <TagIcon />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>Add a tag</ItemTitle>
+            </ItemContent>
+          </Item>
+          <Item size="sm" variant="destructive" render={<button type="button" />}>
+            <ItemMedia variant="icon">
+              <TrashIcon />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>Cancel 3 bookings</ItemTitle>
             </ItemContent>
           </Item>
         </ItemGroup>
