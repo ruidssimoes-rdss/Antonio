@@ -39,80 +39,6 @@ function Caption({ children, className }: { children: ReactNode; className?: str
   return <p className={cn("text-xs text-muted-foreground", className)}>{children}</p>
 }
 
-// Size ----------------------------------------------------------------------
-
-// A box drawn at a named size, its edge showing where the size ends.
-const sizeBox = "flex items-center rounded-md px-2 ring-1 ring-foreground/10 ring-inset"
-
-function SizeSpecimen() {
-  const { heights, size } = theme()
-  const sizes = [
-    { size: "xs", name: "Extra small" },
-    { size: "sm", name: "Small" },
-    { size: "default", name: "Default" },
-    { size: "lg", name: "Large" },
-  ] as const
-
-  return (
-    <div className="flex flex-col">
-      <Row label="Buttons">
-        <div className="flex flex-wrap items-end gap-6">
-          {sizes.map(({ size, name }) => (
-            <div key={size} className="flex flex-col items-start gap-2.5">
-              <Button variant="secondary" size={size}>
-                {name}
-              </Button>
-              <Caption>{heights[size]}</Caption>
-            </div>
-          ))}
-        </div>
-      </Row>
-      <Row label="Field with its label inside">
-        <InputGroup className="w-72">
-          <InputGroupAddon align="block-start">
-            <Label htmlFor="size-name">Name</Label>
-          </InputGroupAddon>
-          <InputGroupInput id="size-name" placeholder="Tomás Amaro" />
-        </InputGroup>
-      </Row>
-      <Row label={`Row, ${size["size-row"]}`}>
-        <div className="flex flex-col gap-2.5">
-          <div className={cn(sizeBox, "h-(--size-row) w-60 text-sm")}>Beginner lesson</div>
-          <Caption>--size-row: a row in Menu, Select, Combobox and Autocomplete.</Caption>
-        </div>
-      </Row>
-      <Row label={`Group label, ${size["size-row-label"]}`}>
-        <div className="flex flex-col gap-2.5">
-          <div className={cn(sizeBox, "h-(--size-row-label) w-60 text-xs text-muted-foreground")}>Lessons</div>
-          <Caption>--size-row-label: a group&apos;s label in Menu.</Caption>
-        </div>
-      </Row>
-      <Row label={`Pill, ${size["size-pill"]}`}>
-        <div className="flex flex-col gap-2.5">
-          <div className={cn(sizeBox, "h-(--size-pill) w-fit text-xs tabular-nums")}>08:30</div>
-          <Caption>--size-pill: the Slider&apos;s value tag.</Caption>
-        </div>
-      </Row>
-      <Row label={`Thumb, ${size["size-thumb"]}`}>
-        <div className="flex flex-col gap-2.5">
-          <Slider defaultValue={[40]} aria-label="Wave height" className="w-60" />
-          <Caption>--size-thumb: the long side of the Slider&apos;s and Image Compare&apos;s thumb.</Caption>
-        </div>
-      </Row>
-      <Row label={`Focus outline, ${size["size-focus"]}`}>
-        <div className="flex flex-col gap-2.5">
-          <div>
-            <Button variant="secondary" tabIndex={-1} className={keyboardRing}>
-              Save
-            </Button>
-          </div>
-          <Caption>--size-focus: the keyboard outline&apos;s width.</Caption>
-        </div>
-      </Row>
-    </div>
-  )
-}
-
 // Corners -------------------------------------------------------------------
 
 // Every step a piece uses, each with one piece that uses it, small to large.
@@ -579,7 +505,6 @@ function DayAndNightSpecimen() {
 }
 
 export {
-  SizeSpecimen,
   CornersSpecimen,
   SpacingSpecimen,
   LayoutSpecimen,

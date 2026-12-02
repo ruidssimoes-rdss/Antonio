@@ -123,3 +123,35 @@ screenshots/batch34/tools/load.mjs: `node screenshots/batch34/tools/load.mjs /fo
 - Don't card weights: allowlist the Don't line in check-rules.mjs (taken), or draw the Don't with sizes, caps and italics only and drop "four weights" from its sentence.
 - Class column: the full classes that make each style (taken) or the frame's shorter ones.
 - Display large with 0 uses: keep the step or retire it (a token question, not touched).
+
+## 2 Dec 2026, session size
+
+### Built
+- `size-page.tsx` (the page, set as `Page` on the size entry), `size-values.ts` (build time: control heights from button.tsx through theme.ts, every --size token and its value from globals.css, uses from src, the hit area classes from checkbox.tsx and whether Switch and Radio carry the same), `size-hit.tsx` (client: a mark with its after: hit area measured from the page and outlined in cobalt dashes, the "seen" and "hit" numbers measured), `size-menu.tsx` (client: a menu drawn open with the menuPaper, menuLabel and menuRow classes dropdown-menu.tsx exports; a client file because a server component gets client references, not strings, for those constants).
+- Head facts computed: Default (28, h-7), Heights (20, 24, 28, 32), Named (24 tokens: every `--size-*` in the sizes @theme). Intro's "Four" and "28" computed.
+- In a real piece: real Button (xs, sm, default, lg), Input, Select, Button secondary with icon, Button ghost icon, the drawn open menu, Tabs, Switch, Checkbox. Every tag is a Measure reading (height) taken from the page: 20 24 28 32, six 28s, the menu row 28, Switch 18, Checkbox 16.
+- Shared part change (page-marks.tsx): a Reading can take `byValue`: its mark is the number it reads, so every reading of the same number lights together (the frame has no side list; "Hover a height" means the tags and the controls). Hovering or focusing the measured element, or its tag, turns the mark on; the element takes the cobalt outline. Readings without byValue behave as before. Checked: hover the input lights the seven 28 parts (outline and tag each, 14 marks), focus the Checkbox lights its own 2.
+- Control heights: four rows from button.tsx plus the 36, 40 row; uses count `h-N` classes (with any variant prefix, not h-7.5 or size-7) in src, Foundations left out.
+- Named sizes: the 24 tokens in the frame's two groups, value from globals.css (calc and var followed), click to copy the token name (CopyClass from type-copy.tsx), uses: every `--size-x` reference in .ts and .tsx outside Foundations plus `var(--size-x)` in globals.css.
+- Hit targets: Checkbox, Switch, icon Button (secondary), each measured. Density: the drawn menu twice, the second box with `--size-row: 26px` set inline on its wrapper (rows measure 28 and 26). Do and don't: Input, Select, Button at 28; the Don't has local h-8 on Input, Select size sm, local h-9 on Button.
+- Old SizeSpecimen and its sizeBox removed from specimens.tsx.
+
+### Differs from the frame, and why
+- The open menu is drawn with the piece's exported classes, not an open Dropdown Menu: a real open menu floats in a portal over the page. Same as the Library miniatures.
+- First stage: content from the left (justify-start), as drawn, not centred; padding 64 by 52.
+- Do and don't stages: h-auto with the brief's 40 padding (Do 109, Don't 117 tall); the frame draws 121 and 101.
+- Hit target boxes use border, corner 6 and padding 20 with an inner 72 tall box, measured from the frame.
+- Tags are the shared 12px mono Tag; the frame's look smaller (the open 10px question).
+
+### Facts the code corrected
+- Hit areas: the after: insets sit on the padding box, inside the 1px border, so Checkbox is 38 by 30 hit (frame 40 by 32) and Switch 54 by 32 (frame 56 by 34). Both measured.
+- h class uses: h-5 14 (frame 16), h-6 22 (23), h-7 55 (56), h-8 10 (13), h-9 4 (4), h-10 3 (4).
+- "Not a control height. Avatars and tiles only." is false: h-9 is Data Table's head row, Inline Edit's title field, Navigation Menu's trigger and a Motion drawing; h-10 is Table's head, Stat Card's sparkline and a Motion drawing. The row now reads "Not a control height. Used by table heads, a sparkline and two drawings, and by two controls that break the rule: Navigation Menu's trigger and Inline Edit's title."
+- Named size uses all differ from the frame (frame counts included Foundations): size-row 27 (32), size-row-label 1 (2), size-pill 5 (6), size-thumb 5 (6), size-tick 4 (5), size-step 2 (3), size-beak 7 (8), size-beak-tuck 7 (8), size-tooltip-y 2 (3), size-tooltip-y-stacked 2 (3), size-focus 14 (16), size-page 6 (8), size-page-gutters 2 (3), size-library-nav 0 (1), size-aside 3 (4), size-tile 1 (3), size-tile-lg 1 (2), size-stage 0 (1), size-stage-block 1 (2), size-stage-offset 1 (2), size-stage-min 0 (1), size-code-panel 0 (1), size-code-block 1 (2), size-breadcrumb-section 0 (1).
+- Five tokens have no use left: size-library-nav, size-stage, size-stage-min, size-code-panel, size-breadcrumb-section. Their jobs are kept as written (the theme's comments); the 0 shows it.
+- Every value, height and the 24 token count match the frame.
+
+### Calls for the report
+- Navigation Menu's trigger and Inline Edit's title are controls at 36 (h-9), outside the four heights: leave them, or bring them to 28 or 32 (a piece change, Rui's).
+- Five unused size tokens: keep (tokens are never removed, taken) or mark them unused in globals.css.
+- Hover on a page with no side list: the tags and the controls themselves are the hover targets (taken), or add a side list of the four heights.

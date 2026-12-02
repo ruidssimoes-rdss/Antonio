@@ -31,6 +31,7 @@ import {
   TypeArt,
 } from "./art"
 import { ColourPage } from "./colour-page"
+import { SizePage } from "./size-page"
 import {
   CornersSpecimen,
   DayAndNightSpecimen,
@@ -39,7 +40,6 @@ import {
   IconsSpecimen,
   LayoutSpecimen,
   MarksSpecimen,
-  SizeSpecimen,
   SpacingSpecimen,
   StatesSpecimen,
 } from "./specimens"
@@ -151,7 +151,8 @@ const foundations: Foundation[] = [
     icon: ButtonIcon,
     why: "Four control heights, 28 the default. Rows, pills, thumbs and the focus outline share named sizes.",
     Art: SizeArt,
-    Specimen: SizeSpecimen,
+    Specimen: SizePage,
+    Page: SizePage,
     code: `${code.size}\n\n/* Named sizes */\n${code.sizes}`,
   },
   {
