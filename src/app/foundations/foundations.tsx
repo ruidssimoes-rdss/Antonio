@@ -39,10 +39,10 @@ import { SizePage } from "./size-page"
 import { SpacingPage } from "./spacing-page"
 import { StatesPage } from "./states-page"
 import { spacingCode } from "./spacing-values"
+import { IconsPage } from "./icons-page"
 import {
   DayAndNightSpecimen,
   ElevationSpecimen,
-  IconsSpecimen,
 } from "./specimens"
 import { theme } from "./theme"
 import { TypePage, typeSizeCount } from "./type-page"
@@ -210,7 +210,8 @@ const foundations: Foundation[] = [
     icon: GridViewIcon,
     why: "One icon set, 16 grid, strokes always 1px.",
     Art: IconsArt,
-    Specimen: IconsSpecimen,
+    Specimen: IconsPage,
+    Page: IconsPage,
     code: iconsCode,
   },
   {

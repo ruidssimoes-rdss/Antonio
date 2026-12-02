@@ -370,3 +370,36 @@ screenshots/batch34/tools/load.mjs: `node screenshots/batch34/tools/load.mjs /fo
 - The Settings block's Notifications section is Switches in a form with a "Save notifications" button, which breaks rule 1. Change the block to Checkboxes, drop its Save button, or leave.
 - Rule 4 says put the label on the right, while the Switch rows (as drawn and in the Settings block) put the Switch on the right of its label. Rui's copy, kept; the other option is "Put a Checkbox's or Radio's label on the right".
 - Caption length: the Every state caption runs three lines at 1440 now it states the disabled and Night exceptions. Keep, or move the exceptions into a line under the grid.
+
+## 2 Dec 2026, session icons
+
+### Built
+- `icons-page.tsx` (the page, set as `Page` and `Specimen` on the icons entry), `icons-values.ts` (build time: the set from icons.tsx, one entry per drawing with aliases folded in (XIcon counts as CloseIcon), grid, stroke and aria-hidden from the Icon base, the non-scaling stroke from `.icon *` in globals.css, each icon's references in src/components and src/app (imports included; icons.tsx and Foundations left out), explicit uses of each size, Button's icon size, gap, height and paddings from button.tsx, the menu row's icon size, gap and colour from dropdown-menu.tsx's menuRow (read as text, it is a client module), the body line box from the theme, and the named icon Buttons), `icons-demo.tsx` (client: the Rename row drawn open with menuPaper and menuRow, and the held open Tooltip).
+- `icon-browser.tsx` restyled to the frame, search and copy kept: SearchInput "Search 228 icons", the count, the note on the right; a bordered grid of 80 tall tiles (11 a row at 1054, 13 at 1280, 7 at 820, 3 at 390), names without "Icon" at text-xs, A to Z by the shown name. Click copies the component name (useCopied, live region, "Copied" in place). The empty state is the TEXT line.
+- Head facts and intro computed: Icons 228, Grid 16, Stroke "1, non-scaling".
+- Sizes: five cells, the real CalendarIcon at each size with a cobalt outline on its box, the default cell on the muted fill, uses counted. With text: three Cards (Stage inside), real Button secondary with DownloadIcon, the drawn menu row, a line of text with ClockIcon `inline-block size-4 align-middle` (the same `align-middle` Code Block uses for its icons). Cobalt centre lines are annotation; checked that they sit on the button's and the clock's middle (equal, and 0.7 off for the clock). Labels: real ghost icon Button with the real Tooltip, and a Badge secondary with CheckIcon. Do and don't: Export and More from the set; the Don't pastes a 24 grid svg at stroke 2 and a filled three dot glyph (local svgs, as the rule breaking example).
+- Old IconsSpecimen and the twelve icon and Tooltip imports only it used removed from specimens.tsx.
+- Check tool: screenshots/batch34/tools/icons.mjs. Shots: icons-1920-day, icons-1920-night, icons-1440-day, icons-1440-night.
+
+### Differs from the frame, and why
+- Tiles show their reference number (mono 12, top right) on hover and focus only: the caption says "Numbers are references in src", the frame draws none. Each tile's aria-label carries the number too.
+- The empty state shows only when a search finds nothing (the frame draws it under the full grid).
+- The open Tooltip is a real Tooltip, which floats over the page: held open only while its button is in view and 120 or more below the window's top. Held open always, it rode over the header and flipped under the button at 390. So it is closed at load until scrolled into view, and closes as its button nears the header. The real Tooltip has its beak; the frame draws none.
+- Labels box 2: the frame draws a small lock icon beside the Paid tag; TEXT does not have it, left out.
+- The line of text uses ClockIcon as TEXT says; the frame draws an info circle.
+- The Don't's pasted icon is a 24 grid drawing at stroke 2, so at 16 it draws about 1.33 wide: heavier than the set, lighter than the frame shows.
+- With text cards: Card piece (ring, corner 12, padding 20), stage 88 tall, captions at 12 as drawn. Labels stages 160, Do and don't h-auto with the brief's 40 padding (110 tall both; frame 113 and 93).
+
+### Facts the code corrected
+- 228 icons and the 8 with no references (Coffee, CreditCard, ExternalLink, LayoutDashboard, Lock, LogIn, Mail, Volume) match the frame. icons.tsx exports 230 names: XIcon is an alias of CloseIcon, and the set counts drawings. Before this page the browser showed 229 tiles (X twice, as Close and X).
+- Size uses (the class on an icon element, or on svg through a selector such as `[&_svg:not([class*='size-'])]:size-4`): size-3 10 (frame 6), size-3.5 31 (19), size-4 73 (40), size-5 5 (4), size-6 3 (2).
+- Size jobs: 12 is "Extra small buttons, Badge, Kbd" (frame: "Extra small buttons"); 20 is "Brand Mark lg, Empty and Error State" (frame: "Brand Mark lg, Foundations art"; Foundations art is not counted, Empty and Error State use it); 24 is "Feature Grid in Blocks, Alert Dialog's media, a vertical Attachment" (frame: "Feature Grid in Blocks"). 14 and 16 are true as written.
+- Sizes caption: the Icon base adds the class `icon`, and globals.css sets the non-scaling stroke on `.icon *`. Reads "the Icon base's icon class sets vector-effect: non-scaling-stroke." (frame: "the Icon base sets vector-effect non-scaling-stroke").
+- Icon buttons: 85 of 89 Buttons with an icon size carry a name (aria-label on the Button or on the element it renders for, or sr-only words); frame 81 of 89. "Do it" in the frame includes the Tooltip, which is not counted, so the sentence reads "85 of 89 icon buttons in src carry a name." The four without: two Library miniatures, Collapsible's code sample in pieces.tsx, and Calendar's day buttons (named by their visible number).
+- With text numbers all true and read from code: 16 at 6, 28 tall, 8 instead of 10 (button.tsx); 14 at 10 in muted-foreground (menuRow); 16 line box (text-sm).
+- "the Icon base sets aria-hidden": true.
+
+### Calls for the report
+- Reference numbers on tiles: on hover and focus (taken), always shown, or drop "Numbers are references in src" from the note.
+- The held open Tooltip: closes near the header and before it is scrolled to (taken), or draw it always open in place with copied classes (an imitation, which the brief rules out).
+- Unnamed icon Buttons: the two miniatures and Collapsible's code sample could take an aria-label (Library code, Rui's).
