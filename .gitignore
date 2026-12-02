@@ -45,3 +45,5 @@ next-env.d.ts
 
 # the visual check's shots and diff images
 /tests/blocks/diff
+
+brand/review/

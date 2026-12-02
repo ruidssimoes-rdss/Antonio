@@ -25,3 +25,9 @@
   3. Piece APIs stay stable: add props, never rename or remove one (a removal needs Rui's word).
   4. Every block has a quick visual check, so a piece change that shifts a block shows up at once.
 - Inside the app panel there are no stacked surfaces: sections sit on thin rules, tables keep their frame, a selected metric tile is a state, not a card.
+
+## António's mark
+
+- The mark's source lives in brand/source (copied from Figma section 09) and is never redrawn, rounded or re-pathed.
+- Regenerate every export (public/brand, src/app icons) with npm run brand:export.
+- Under 20px use the favicon drawing, at 20px and up the master; AntonioMark does the switch from its size prop.
