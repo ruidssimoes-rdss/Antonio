@@ -2,10 +2,14 @@
 
 import * as React from "react"
 import { cn } from "cn"
+import type { PanelImperativeHandle } from "react-resizable-panels"
 
 import {
+  ChevronDownIcon,
   ChevronLeftIcon,
   ChevronsUpDownIcon,
+  ChevronUpIcon,
+  CloseIcon,
   MenuIcon,
   SideSheetIcon,
   XIcon,
@@ -40,6 +44,7 @@ import {
   useSidebar,
   useSidebarRailAnchor,
 } from "@/components/ui/sidebar"
+import { Text } from "@/components/ui/text"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
 // App Shell: the frame of an app. Two looks.
@@ -101,6 +106,21 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // button at its end, 28 square, with its own hover (the list's gliding one
 // steps away while the pointer is on it). On a phone each row shows its
 // icon only; the action stays beside it.
+// Since Batch 37, the docked aside: its head, body and foot are one export,
+// AppShellAsidePanel, which the aside and any review of it share. The body
+// is full height: an Empty or an Error State in it sits centred top to
+// bottom. aside.width is the content's own width, 280, 360 (the default),
+// 480 or 560. The aside's start edge drags (Resizable, as the right panel)
+// and lets go on the nearest of the four; double click goes back to the
+// content's width, and the arrow keys on the focused edge step between the
+// four. A width set by hand is kept per shell id. aside.closable puts Close
+// (a ghost icon button) at the end of the head: closing gives the content
+// its width back, and a toggle at the end of the top row (Show panel, Hide
+// panel) brings it back; Esc inside the aside closes it too, and focus goes
+// to the toggle. asideOpen and onAsideOpenChange control it from outside.
+// aside.stepper puts "3 of 14" (quiet, mono) and Previous and Next (ghost
+// icon buttons, chevrons up and down) before Close. Below 1024 the aside is
+// a Sheet, as before.
 // Keyboard: a skip link to the main panel comes first; Cmd+B (Ctrl+B) folds
 // the sidebar; Esc closes the takeover, else the right panel, and focus goes
 // back to what opened it. The shell fills its parent: give it a height (the
@@ -133,6 +153,20 @@ type AppShellNavItem = {
 // account), its own Tab stop after the row.
 type AppShellFootRow = AppShellNavItem & { menu?: React.ReactNode; action?: AppShellAction }
 
+// The docked aside's widths, from the narrowest; 360 is the default.
+const asideWidths = [280, 360, 480, 560] as const
+
+type AppShellAsideWidth = (typeof asideWidths)[number]
+
+// Steps through the records the aside shows: "3 of 14", then Previous and Next.
+type AppShellAsideStepper = {
+  label: string
+  previousLabel: string
+  nextLabel: string
+  onPrevious?: () => void
+  onNext?: () => void
+}
+
 // Strip's docked panel beside the content.
 type AppShellAside = {
   title: string
@@ -141,6 +175,12 @@ type AppShellAside = {
   // Pinned at the bottom (a message field and its send button).
   foot?: React.ReactNode
   children: React.ReactNode
+  // The content's own width; 360 unless set.
+  width?: AppShellAsideWidth
+  // "3 of 14" with Previous and Next, before Close.
+  stepper?: AppShellAsideStepper
+  // Close at the end of the head, and a toggle in the top row to bring it back.
+  closable?: boolean
 }
 
 type AppShellAccount = { name: string; detail?: string; initials: string; menu: React.ReactNode }
@@ -172,6 +212,111 @@ type AppShellTakeover = {
 }
 
 const panelWidthKey = (id: string) => `antonio:app-shell:${id}:panel`
+const asideWidthKey = (id: string) => `antonio:app-shell:${id}:aside`
+
+// The aside's width set by hand, if any.
+function readAsideWidth(id: string): AppShellAsideWidth | null {
+  try {
+    const stored = Number(window.localStorage.getItem(asideWidthKey(id)))
+    return asideWidths.find((width) => width === stored) ?? null
+  } catch {
+    return null
+  }
+}
+
+function keepAsideWidth(id: string, width: AppShellAsideWidth | null) {
+  try {
+    if (width === null) window.localStorage.removeItem(asideWidthKey(id))
+    else window.localStorage.setItem(asideWidthKey(id), String(width))
+  } catch {}
+}
+
+function nearestAsideWidth(width: number): AppShellAsideWidth {
+  return asideWidths.reduce<AppShellAsideWidth>((best, each) => (Math.abs(each - width) < Math.abs(best - width) ? each : best), 360)
+}
+
+// The docked aside's parts: the head on the top row's line (its title, one
+// control, the stepper, Close), a full height body that scrolls on its own
+// (a thin rule under the head once scrolled; an Empty or Error State in it
+// centred top to bottom), and a foot pinned at the bottom. It fills its
+// box; width sets one of the four widths on it, for a review outside a shell.
+function AppShellAsidePanel({
+  aside,
+  titleId,
+  width,
+  onClose,
+  className,
+}: {
+  aside: AppShellAside
+  titleId?: string
+  width?: AppShellAsideWidth
+  onClose?: () => void
+  className?: string
+}) {
+  const [scrolled, setScrolled] = React.useState(false)
+  const { stepper } = aside
+  return (
+    <div
+      data-slot="app-shell-aside-panel"
+      data-width={width}
+      style={width ? { width } : undefined}
+      className={cn("flex h-full min-h-0 min-w-0 flex-col", width && "shrink-0", className)}
+    >
+      <div
+        data-slot="app-shell-aside-head"
+        data-scrolled={scrolled || undefined}
+        className="shrink-0 border-b border-transparent px-6 pt-10 pb-3.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none"
+      >
+        <div className="@container/aside-head flex h-7 items-center gap-3">
+          <h2 id={titleId} className="min-w-0 flex-1 truncate text-sm font-medium">
+            {aside.title}
+          </h2>
+          {aside.control}
+          {stepper && (
+            <div data-slot="app-shell-aside-stepper" className="flex shrink-0 items-center gap-2">
+              {/* At 280 the count is read, not drawn, so the title keeps its room. */}
+              <Text variant="quiet" mono className="whitespace-nowrap @max-3xs/aside-head:sr-only">
+                {stepper.label}
+              </Text>
+              <div className="flex items-center">
+                <Button variant="ghost" size="icon" aria-label={stepper.previousLabel} onClick={stepper.onPrevious}>
+                  <ChevronUpIcon />
+                </Button>
+                <Button variant="ghost" size="icon" aria-label={stepper.nextLabel} onClick={stepper.onNext}>
+                  <ChevronDownIcon />
+                </Button>
+              </div>
+            </div>
+          )}
+          {aside.closable && (
+            <Button variant="ghost" size="icon" aria-label="Close panel" onClick={onClose}>
+              <CloseIcon />
+            </Button>
+          )}
+        </div>
+      </div>
+      <ScrollProgress
+        className="min-h-0 flex-1"
+        onScrollCapture={(event) => {
+          const target = event.target
+          if (target instanceof HTMLElement && target.dataset.slot === "scroll-progress-viewport") setScrolled(target.scrollTop > 0)
+        }}
+      >
+        <div
+          data-slot="app-shell-aside-body"
+          className="flex min-h-full flex-col px-6 pt-6 pb-6 *:data-[slot=empty]:my-auto *:data-[slot=error-state]:my-auto"
+        >
+          {aside.children}
+        </div>
+      </ScrollProgress>
+      {aside.foot && (
+        <div data-slot="app-shell-aside-foot" className="shrink-0 px-6 pt-3 pb-10">
+          {aside.foot}
+        </div>
+      )}
+    </div>
+  )
+}
 
 // The page keeps at least this much width beside a pushing right panel.
 const pageRoom = 768
@@ -680,6 +825,8 @@ function AppShell({
   takeover,
   defaultSidebarOpen = true,
   phoneLayout,
+  asideOpen,
+  onAsideOpenChange,
   className,
   children,
 }: {
@@ -710,6 +857,9 @@ function AppShell({
   defaultSidebarOpen?: boolean
   // The phone layout (below 768): the switcher unless set, or the drawer.
   phoneLayout?: AppShellPhoneLayout
+  // Strip: whether a closable aside shows; open unless set.
+  asideOpen?: boolean
+  onAsideOpenChange?: (open: boolean) => void
   className?: string
   children: React.ReactNode
 }) {
@@ -724,8 +874,22 @@ function AppShell({
   // Below 1024 Strip's aside leaves the row and opens as a Sheet.
   const asideNarrow = useIsMobile(1024)
   const asideTitleId = React.useId()
-  const [asideOpen, setAsideOpen] = React.useState(false)
-  const [asideScrolled, setAsideScrolled] = React.useState(false)
+  // Below 1024: the Sheet's own open state.
+  const [asideSheetOpen, setAsideSheetOpen] = React.useState(false)
+  // From 1024: a closable aside shows unless closed.
+  const [asideShownInner, setAsideShownInner] = React.useState(true)
+  const asideShown = !aside?.closable || (asideOpen ?? asideShownInner)
+  const setAsideShown = React.useCallback(
+    (open: boolean) => {
+      if (asideOpen === undefined) setAsideShownInner(open)
+      onAsideOpenChange?.(open)
+    },
+    [asideOpen, onAsideOpenChange]
+  )
+  const asideElement = React.useRef<HTMLElement>(null)
+  const asideToggleRef = React.useRef<HTMLButtonElement>(null)
+  const asidePanel = React.useRef<PanelImperativeHandle | null>(null)
+  const asideDefault = aside?.width ?? 360
   const strip = look === "strip"
   const phone = narrow && !strip ? (phoneLayout?.layout ?? "switcher") : null
   // The right panel fills the screen with Back: on a phone, in either look.
@@ -785,6 +949,7 @@ function AppShell({
   // listener, so Esc in a popup (portalled outside the shell) never reaches it.
   const closeTakeover = takeover?.onOpenChange
   const closePanel = panel?.onOpenChange
+  const asideClosable = Boolean(aside?.closable) && !asideNarrow && look === "strip"
   React.useEffect(() => {
     const element = root.current
     if (!element) return
@@ -796,11 +961,74 @@ function AppShell({
       } else if (panelOpen && (!narrow || panelFull)) {
         event.preventDefault()
         closePanel?.(false)
+      } else if (asideClosable && asideShown && event.target instanceof Node && asideElement.current?.contains(event.target)) {
+        event.preventDefault()
+        setAsideShown(false)
       }
     }
     element.addEventListener("keydown", onKeyDown)
     return () => element.removeEventListener("keydown", onKeyDown)
-  }, [takeoverOpen, panelOpen, narrow, panelFull, closeTakeover, closePanel])
+  }, [takeoverOpen, panelOpen, narrow, panelFull, closeTakeover, closePanel, asideClosable, asideShown, setAsideShown])
+
+  // Closing the aside: focus left with it goes to the top row's toggle.
+  const asideWasShown = React.useRef(asideShown)
+  React.useLayoutEffect(() => {
+    if (asideWasShown.current && !asideShown) {
+      const active = document.activeElement
+      if (!active || active === document.body || !active.isConnected) asideToggleRef.current?.focus({ preventScroll: true })
+    }
+    asideWasShown.current = asideShown
+  }, [asideShown])
+
+  // The aside's width: one set by hand for this shell, else the content's own.
+  const asideDocked = Boolean(aside) && !asideNarrow && look === "strip" && asideShown
+  React.useLayoutEffect(() => {
+    if (!asideDocked) return
+    asidePanel.current?.resize(readAsideWidth(id) ?? asideDefault)
+  }, [asideDocked, id, asideDefault])
+
+  // The edge: lets go on the nearest of the four widths, double click goes
+  // back to the content's width, arrow keys step between the four. A window
+  // listener in capture runs before Resizable's own (8 a press, no snap).
+  React.useEffect(() => {
+    if (!asideDocked) return
+    const edge = root.current?.querySelector<HTMLElement>("[data-aside-edge]")
+    const panelApi = asidePanel.current
+    if (!edge || !panelApi) return
+    const set = (width: AppShellAsideWidth | null) => {
+      keepAsideWidth(id, width)
+      panelApi.resize(width ?? asideDefault)
+    }
+    let dragging = false
+    const onPointerDown = () => (dragging = true)
+    const onPointerUp = () => {
+      if (!dragging) return
+      dragging = false
+      set(nearestAsideWidth(panelApi.getSize().inPixels))
+    }
+    const onDoubleClick = () => set(null)
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.target !== edge || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      const at = asideWidths.indexOf(nearestAsideWidth(panelApi.getSize().inPixels))
+      // The edge is the aside's start: left makes it wider.
+      const next = asideWidths[Math.min(asideWidths.length - 1, Math.max(0, at + (event.key === "ArrowLeft" ? 1 : -1)))]
+      set(next)
+    }
+    edge.addEventListener("pointerdown", onPointerDown)
+    window.addEventListener("pointerup", onPointerUp)
+    window.addEventListener("pointercancel", onPointerUp)
+    edge.addEventListener("dblclick", onDoubleClick)
+    window.addEventListener("keydown", onKeyDown, true)
+    return () => {
+      edge.removeEventListener("pointerdown", onPointerDown)
+      window.removeEventListener("pointerup", onPointerUp)
+      window.removeEventListener("pointercancel", onPointerUp)
+      edge.removeEventListener("dblclick", onDoubleClick)
+      window.removeEventListener("keydown", onKeyDown, true)
+    }
+  }, [asideDocked, id, asideDefault])
 
   const page = (
     <ScrollProgress className="h-full">
@@ -917,10 +1145,90 @@ function AppShell({
         size="icon"
         className={narrow ? "size-11" : undefined}
         aria-label={`Open ${aside.title}`}
-        onClick={() => setAsideOpen(true)}
+        onClick={() => setAsideSheetOpen(true)}
       >
         <SideSheetIcon />
       </Button>
+    )
+    // From 1024, a closable aside's toggle at the end of the top row.
+    const asideToggle = docked && aside?.closable && (
+      <Button
+        ref={asideToggleRef}
+        variant="ghost"
+        size="icon"
+        aria-label={asideShown ? "Hide panel" : "Show panel"}
+        aria-expanded={asideShown}
+        onClick={() => setAsideShown(!asideShown)}
+      >
+        <SideSheetIcon />
+      </Button>
+    )
+    const main = (
+      <main
+        id={mainId}
+        tabIndex={-1}
+        className={cn("flex flex-1 flex-col outline-none", docked ? "h-full min-w-0" : "min-h-0")}
+      >
+        {(narrow || header || asideButton || asideToggle) && (
+          <div
+            data-slot="app-shell-top"
+            data-scrolled={scrolled || undefined}
+            className="shrink-0 border-b border-transparent px-4 pt-4 pb-2.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none md:px-10 md:pt-10 md:pb-3.75"
+          >
+            {narrow &&
+              (asideButton ? (
+                <div className="-mx-2.5 -mt-1.5 mb-2.5 flex items-center justify-between">
+                  <Button variant="ghost" size="icon" className="size-11" aria-label="Open menu" onClick={() => setMenuOpen(true)}>
+                    <MenuIcon />
+                  </Button>
+                  {asideButton}
+                </div>
+              ) : (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="-mt-1.5 -ml-2.5 mb-2.5 flex size-11"
+                  aria-label="Open menu"
+                  onClick={() => setMenuOpen(true)}
+                >
+                  <MenuIcon />
+                </Button>
+              ))}
+            {(asideButton || asideToggle) && !narrow ? (
+              <div className="flex items-center gap-3">
+                <div className="min-w-0 flex-1">{header}</div>
+                {asideButton}
+                {asideToggle}
+              </div>
+            ) : (
+              header
+            )}
+          </div>
+        )}
+        <ScrollProgress
+          className="min-h-0 flex-1"
+          onScrollCapture={(event) => {
+            const target = event.target
+            if (target instanceof HTMLElement && target.dataset.slot === "scroll-progress-viewport")
+              setScrolled(target.scrollTop > 0)
+          }}
+        >
+          <div
+            className={cn(
+              "flex min-h-full flex-col px-4 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] md:px-10 md:pb-10",
+              narrow || header ? "pt-3 md:pt-6" : "pt-4 md:pt-10"
+            )}
+          >
+            <div
+              data-slot="app-shell-content"
+              data-align={contentAlign}
+              className={cn("flex w-full min-w-0 flex-col gap-2.5", contentAlign === "center" && "md:my-auto")}
+            >
+              {children}
+            </div>
+          </div>
+        </ScrollProgress>
+      </main>
     )
     const go = (item: AppShellNavItem) => {
       setSearching(false)
@@ -952,96 +1260,31 @@ function AppShell({
               !narrow && "rounded-xl border border-border"
             )}
           >
-            <main id={mainId} tabIndex={-1} className={cn("flex flex-1 flex-col outline-none", docked ? "min-w-0" : "min-h-0")}>
-              {(narrow || header || asideButton) && (
-                <div
-                  data-slot="app-shell-top"
-                  data-scrolled={scrolled || undefined}
-                  className="shrink-0 border-b border-transparent px-4 pt-4 pb-2.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none md:px-10 md:pt-10 md:pb-3.75"
-                >
-                  {narrow &&
-                    (asideButton ? (
-                      <div className="-mx-2.5 -mt-1.5 mb-2.5 flex items-center justify-between">
-                        <Button variant="ghost" size="icon" className="size-11" aria-label="Open menu" onClick={() => setMenuOpen(true)}>
-                          <MenuIcon />
-                        </Button>
-                        {asideButton}
-                      </div>
-                    ) : (
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="-mt-1.5 -ml-2.5 mb-2.5 flex size-11"
-                        aria-label="Open menu"
-                        onClick={() => setMenuOpen(true)}
-                      >
-                        <MenuIcon />
-                      </Button>
-                    ))}
-                  {asideButton && !narrow ? (
-                    <div className="flex items-center gap-3">
-                      <div className="min-w-0 flex-1">{header}</div>
-                      {asideButton}
-                    </div>
-                  ) : (
-                    header
-                  )}
-                </div>
-              )}
-              <ScrollProgress
-                className="min-h-0 flex-1"
-                onScrollCapture={(event) => {
-                  const target = event.target
-                  if (target instanceof HTMLElement && target.dataset.slot === "scroll-progress-viewport")
-                    setScrolled(target.scrollTop > 0)
-                }}
-              >
-                <div
-                  className={cn(
-                    "flex min-h-full flex-col px-4 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] md:px-10 md:pb-10",
-                    narrow || header ? "pt-3 md:pt-6" : "pt-4 md:pt-10"
-                  )}
-                >
-                  <div
-                    data-slot="app-shell-content"
-                    data-align={contentAlign}
-                    className={cn("flex w-full min-w-0 flex-col gap-2.5", contentAlign === "center" && "md:my-auto")}
-                  >
-                    {children}
-                  </div>
-                </div>
-              </ScrollProgress>
-            </main>
-            {aside && docked && (
-              <aside
-                aria-labelledby={asideTitleId}
-                data-slot="app-shell-aside"
-                className="flex w-(--size-aside) shrink-0 flex-col border-l border-border"
-              >
-                <div
-                  data-slot="app-shell-aside-head"
-                  data-scrolled={asideScrolled || undefined}
-                  className="shrink-0 border-b border-transparent px-6 pt-10 pb-3.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none"
-                >
-                  <div className="flex h-7 items-center gap-3">
-                    <h2 id={asideTitleId} className="min-w-0 flex-1 truncate text-sm font-medium">
-                      {aside.title}
-                    </h2>
-                    {aside.control}
-                  </div>
-                </div>
-                <ScrollProgress
-                  className="min-h-0 flex-1"
-                  onScrollCapture={(event) => {
-                    const target = event.target
-                    if (target instanceof HTMLElement && target.dataset.slot === "scroll-progress-viewport")
-                      setAsideScrolled(target.scrollTop > 0)
-                  }}
-                >
-                  <div className="px-6 pt-6 pb-6">{aside.children}</div>
-                </ScrollProgress>
-                {aside.foot && <div className="shrink-0 px-6 pt-3 pb-10">{aside.foot}</div>}
-              </aside>
+            {docked && aside ? (
+              <ResizablePanelGroup orientation="horizontal" className="min-w-0 flex-1">
+                <ResizablePanel id="main" minSize={320}>
+                  {main}
+                </ResizablePanel>
+                {asideShown && (
+                  <>
+                    <ResizableHandle data-aside-edge="" aria-label="Panel width" />
+                    <ResizablePanel
+                      id="aside"
+                      panelRef={asidePanel}
+                      defaultSize={asideDefault}
+                      minSize={asideWidths[0]}
+                      maxSize={asideWidths[asideWidths.length - 1]}
+                      groupResizeBehavior="preserve-pixel-size"
+                    >
+                      <aside ref={asideElement} aria-labelledby={asideTitleId} data-slot="app-shell-aside" className="flex h-full flex-col">
+                        <AppShellAsidePanel aside={aside} titleId={asideTitleId} onClose={() => setAsideShown(false)} />
+                      </aside>
+                    </ResizablePanel>
+                  </>
+                )}
+              </ResizablePanelGroup>
+            ) : (
+              main
             )}
             {panel && panelOpen && !narrow && (
               <aside
@@ -1068,7 +1311,7 @@ function AppShell({
         )}
 
         {aside && asideNarrow && (
-          <Sheet open={asideOpen} onOpenChange={setAsideOpen}>
+          <Sheet open={asideSheetOpen} onOpenChange={setAsideSheetOpen}>
             <SheetContent
               side="right"
               className="gap-0 p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] data-[side=right]:w-(--size-aside) data-[side=right]:max-w-full"
@@ -1201,9 +1444,11 @@ function AppShell({
   )
 }
 
-export { AppShell }
+export { AppShell, AppShellAsidePanel }
 export type {
   AppShellAction,
+  AppShellAsideStepper,
+  AppShellAsideWidth,
   AppShellBrand,
   AppShellNavItem,
   AppShellAccount,
