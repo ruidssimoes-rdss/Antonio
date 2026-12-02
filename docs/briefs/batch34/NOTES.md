@@ -57,3 +57,33 @@ Measured: column 1280 at 1920, 1054 at 1440, 662 at 820, 358 at 390; no sideways
 
 ### Tools
 screenshots/batch34/tools/load.mjs: `node screenshots/batch34/tools/load.mjs /foundations/<slug> ...` loads each path at 1440 in Day and Night, prints status, console errors and sideways scroll, and saves a full page shot to screenshots/batch34/shots. Frame crops: `ffmpeg -loglevel error -y -i in.png -vf "crop=W:H:X:Y" out.png` works where the brief's `sips --cropOffset` returned the wrong region in this session.
+
+## 2 Dec 2026, session colour
+
+### Built
+- `colour-page.tsx` (the page, set as `Page` on the colour entry), `colour-scale.tsx` (client: the scale strip, hover readout, click to copy), `colour-values.ts` (build time: each role's Day and Night value from globals.css, oklch converted to hex and var() followed; WCAG contrast with tints flattened over the page; the lightest Night role for the ceiling fact).
+- Head facts all computed: Scale (steps in the antonio scale), Roles (rows in the Roles table), Night ceiling (the lightest Night role by luminance and its step: 300 #e2e2e1).
+- In a real piece: the booking card from real pieces (Card, CardHeader, CardAction, Badge status looks, Item size xs in ItemGroup, Field, FieldLabel, Input, Button secondary and default). Each list row (SideRow) marks the parts painted with its role; hovering a part marks back. background and border mark the stage (it is bg-background with border-border); card the card; muted-foreground marks 5 parts. List lead counts computed from the list.
+- Scale: 23 cells, a dot under a step a role sits on in the current mode (Day dots hide in Night, Night dots show). Hover or focus a step: the line under the strip names the roles on it in Day and in Night (fixed height, nothing moves). Click copies the hex (useCopied, live region).
+- Roles: 38 rows in the frame's 6 groups, swatch (Day half pinned to .light, Night half to .dark, painted with the role), Day and Night values computed, uses counted.
+- Contrast: 16 pairs computed at build time; level from the lower of Day and Night: AAA 7+, AA 4.5+, "3:1 for edges" for edges at 3+, Decorative for the divider. Badge tints at 10 percent in both modes (the status look's bg-*/10).
+- Old ColourSpecimen and colour-roles.tsx removed; `stepOf` in theme.ts removed (only the old specimen used it).
+
+### Differs from the frame, and why
+- List rows show the current mode's hex (Night hex in Night); TEXT says Day hex. Identical in Day.
+- The New tag: no piece has a cobalt look. Built as Badge (secondary) with local `bg-cobalt/10 text-cobalt`. See Calls.
+- Booking rows: Item has no selected state; Casa do Rio carries `bg-selected` and Alfama Loft `bg-muted` (the hover shown still) as local classes on the Item.
+- Don't card: the solid fills and the cobalt button use text-primary-foreground, since the rule check forbids text-white. In Night that text is dark, not white, so "white on cobalt" reads true in Day only.
+- Do and don't stages: h-auto with the brief's 40 padding, 262 tall; the frame draws 230.
+- Scale readout line: the frame has no hover state for it; the hover names the roles in the line under the strip.
+- Table column widths approximate the frame (Day and Night start about 35 further right at 1440).
+- Shared part fix (page-parts.tsx): the Do and Don't caption icon now sits on the first line (mt-1 self-start) instead of centring across two lines.
+
+### Facts the code corrected
+- Uses: different from every frame count (background 81 not 107, foreground 168 not 208, destructive 145 not 147, and so on). `tokenUses` in uses.ts was tightened: it now counts only colour utilities that name the token exactly (bg-, text-, border-, ring-, outline-, fill-, stroke- and the like) plus `(--token)` references, so bg-sidebar-ring no longer counts as ring. Later pages using tokenUses get the stricter count.
+- Ratios are rounded down to 2 decimals (so none reads past a threshold it misses): 5.49 not 5.50, 12.26 not 12.27, 4.86 not 4.87 and similar 0.01 differences.
+- Every Day and Night hex matches the frame.
+
+### Calls for the report
+- Cobalt New tag: add a cobalt tone to Badge (a piece change) or keep the local classes on this page.
+- Ratios: round down (taken) or round to nearest as drawn.

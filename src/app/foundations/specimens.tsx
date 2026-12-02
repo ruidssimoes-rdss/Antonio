@@ -29,10 +29,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 
 import { Row } from "@/app/library/demos/row"
 
-import { ColourRoles, type Pair } from "./colour-roles"
 import { IconBrowser } from "./icon-browser"
 import { LayoutShell } from "./layout-shell"
-import { stepOf, theme } from "./theme"
+import { theme } from "./theme"
 
 // One foundation page's stage content each, drawn from the theme.
 
@@ -50,117 +49,6 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
       <Caption>{title}</Caption>
       {children}
     </section>
-  )
-}
-
-// Colour --------------------------------------------------------------------
-
-// Each role's contrast pair: its text on its surface (a text colour on the
-// page; a fill under its own text; an edge or a line against the page).
-const onPage = (text: string, label = "On the page."): Pair => ({ text, on: "background", label })
-const under = (on: string, text: string, label: string): Pair => ({ text, on, label })
-
-const roles: { role: string; token: string; use: string; pair: Pair }[] = [
-  { role: "Text", token: "foreground", use: "Headings, values and body copy.", pair: onPage("foreground") },
-  { role: "Muted text", token: "muted-foreground", use: "Descriptions, labels, placeholders.", pair: onPage("muted-foreground") },
-  { role: "Background", token: "background", use: "The page.", pair: under("background", "foreground", "Text on it.") },
-  { role: "Primary", token: "primary", use: "Primary button, checked marks, on Switch.", pair: under("primary", "primary-foreground", "On primary on it.") },
-  { role: "On primary", token: "primary-foreground", use: "Text and icons on Primary.", pair: under("primary", "primary-foreground", "On Primary.") },
-  { role: "Secondary", token: "secondary", use: "Secondary button, value boxes.", pair: under("secondary", "secondary-foreground", "Its text on it.") },
-  { role: "Hover", token: "muted", use: "Hover on the page: rows, Ghost and Outline.", pair: under("muted", "foreground", "Text on it.") },
-  { role: "Sidebar hover", token: "sidebar-hover", use: "Hover inside sidebars.", pair: under("sidebar-hover", "sidebar-foreground", "Sidebar text on it.") },
-  { role: "Paper", token: "popover", use: "Menus, select lists and popovers.", pair: under("popover", "popover-foreground", "Its text on it.") },
-  { role: "Menu hover", token: "popover-accent", use: "Hover inside menus and select lists.", pair: under("popover-accent", "popover-foreground", "Menu text on it.") },
-  { role: "Selected", token: "selected", use: "Selected and pressed fills.", pair: under("selected", "foreground", "Text on it.") },
-  { role: "Border", token: "border", use: "Dividers and table lines.", pair: onPage("border", "A line on the page, not text.") },
-  { role: "Control edge", token: "control-edge", use: "Slider grip and ruler, link underlines.", pair: onPage("control-edge", "A line on the page, not text.") },
-  { role: "Mark edge", token: "mark-edge", use: "Checkbox and Radio edges, off Switch.", pair: onPage("mark-edge", "An edge on the page, not text.") },
-  { role: "Field focus", token: "field-focus", use: "A field's edge while typing.", pair: onPage("field-focus", "An edge on the page, not text.") },
-  { role: "Track", token: "track", use: "The empty part of Progress and Slider.", pair: onPage("track", "A fill on the page, not text.") },
-  { role: "Paper edge", token: "popover-border", use: "The edge of menus and select lists.", pair: under("popover", "popover-border", "An edge on Paper, not text.") },
-  { role: "Scrim", token: "scrim", use: "Dims the page behind Dialog, Alert Dialog, Sheet and Drawer.", pair: under("scrim", "foreground", "Text on the dimmed page.") },
-  { role: "Destructive", token: "destructive", use: "Delete actions and errors.", pair: onPage("destructive") },
-  {
-    role: "Destructive ink",
-    token: "destructive-ink",
-    use: "Red text on a red tint: destructive buttons, badges, bubbles.",
-    pair: { text: "destructive-ink", on: "destructive", tint: { day: 0.1, night: 0.2 }, label: "On the red tint (10 percent, Night 20)." },
-  },
-  { role: "Success", token: "success", use: "Green marks: Status Dot, Toast's icon, Password Input's strength.", pair: onPage("success") },
-  {
-    role: "Success ink",
-    token: "success-ink",
-    use: "Green text on a green tint: the success Badge, a rise on Stat Card.",
-    pair: { text: "success-ink", on: "success", tint: { day: 0.1, night: 0.1 }, label: "On the green tint (10 percent)." },
-  },
-  { role: "Warning", token: "warning", use: "Amber marks: Meter past its warning, Banner, Status Dot.", pair: onPage("warning") },
-  {
-    role: "Warning ink",
-    token: "warning-ink",
-    use: "Amber text on an amber tint: the warning Badge.",
-    pair: { text: "warning-ink", on: "warning", tint: { day: 0.1, night: 0.1 }, label: "On the amber tint (10 percent)." },
-  },
-  { role: "Info", token: "info", use: "Blue marks: Banner, Status Dot, Toast's icon.", pair: onPage("info") },
-  { role: "Cobalt", token: "cobalt", use: "Look here, nothing is wrong: today in calendars, New and Updated tags.", pair: onPage("cobalt") },
-]
-
-// Which role for what, one line each.
-const uses = [
-  { what: "Page", how: "--background, with --foreground for text." },
-  { what: "Card", how: "--card on the page, set apart by a ring of the text colour at 10 percent." },
-  { what: "Quiet text", how: "--muted-foreground, for descriptions, labels and placeholders." },
-  { what: "Borders", how: "--border for rules and table lines; --control-edge and --mark-edge where an edge must read." },
-  { what: "Selected", how: "--selected for a selected or pressed fill; hovers are --muted, --popover-accent in menus." },
-  { what: "Status", how: "--destructive, --success, --warning and --info for marks; the -ink colours for text on their tint." },
-]
-
-function ColourSpecimen() {
-  const { scale, day, night } = theme()
-  const ceiling = scale.findIndex(({ step }) => step === "300")
-  const at = `${(ceiling / scale.length) * 100}%`
-  const shown = (value: string | undefined) => ({ value: value ?? "", step: stepOf(value) })
-  const rows = roles.map((row) => ({ ...row, day: shown(day[row.token]), night: shown(night[row.token]) }))
-
-  return (
-    <div className="flex w-180 max-w-full flex-col gap-10">
-      <Block title="The antonio scale">
-        <div className="relative pt-6">
-          <span className="absolute top-0 text-xs whitespace-nowrap" style={{ left: at }}>
-            Night ceiling
-          </span>
-          <span aria-hidden="true" className="absolute top-5 z-10 h-11 w-px bg-foreground" style={{ left: at }} />
-          <div className="flex">
-            {scale.map(({ step, hex }) => (
-              <div key={step} className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
-                <span
-                  className="h-10 w-full ring-1 ring-foreground/10 ring-inset first:rounded-l-sm"
-                  style={{ background: `var(--antonio-${step})` }}
-                />
-                <span className="text-xs tabular-nums">{step}</span>
-                <span className="font-mono text-xs text-muted-foreground [writing-mode:vertical-rl]">{hex}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <Caption>Night uses nothing lighter than 300. Day&apos;s page, cards and menus are white, off the scale.</Caption>
-      </Block>
-
-      <Block title="Roles">
-        <ColourRoles rows={rows} />
-        <Caption>Contrast is measured in the browser from the live tokens. AA for text is 4.5; edges and lines are not text.</Caption>
-      </Block>
-
-      <Block title="Use">
-        <ul className="flex flex-col gap-2 text-sm">
-          {uses.map(({ what, how }) => (
-            <li key={what} className="grid grid-cols-[--spacing(24)_1fr] gap-4">
-              <span className="font-medium">{what}</span>
-              <span className="text-muted-foreground">{how}</span>
-            </li>
-          ))}
-        </ul>
-      </Block>
-    </div>
   )
 }
 
@@ -786,7 +674,6 @@ function DayAndNightSpecimen() {
 
 export {
   typeSizeCount,
-  ColourSpecimen,
   TypeSpecimen,
   SizeSpecimen,
   CornersSpecimen,

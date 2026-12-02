@@ -204,9 +204,9 @@ function DoDont({
       <Stage className={cn("h-72 p-10 max-md:px-10", stageClassName)}>{demo}</Stage>
       <figcaption className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-baseline gap-x-1.5 text-sm leading-5">
         {good ? (
-          <CheckIcon aria-hidden="true" className="size-3 self-center" />
+          <CheckIcon aria-hidden="true" className="size-3 mt-1 self-start" />
         ) : (
-          <XIcon aria-hidden="true" className="size-3 self-center text-destructive-ink" />
+          <XIcon aria-hidden="true" className="size-3 mt-1 self-start text-destructive-ink" />
         )}
         <span className={cn("font-medium", !good && "text-destructive-ink")}>{good ? "Do" : "Don't"}</span>
         <span className="text-muted-foreground">{text}</span>

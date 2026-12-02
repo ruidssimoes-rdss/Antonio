@@ -30,8 +30,8 @@ import {
   StatesArt,
   TypeArt,
 } from "./art"
+import { ColourPage } from "./colour-page"
 import {
-  ColourSpecimen,
   CornersSpecimen,
   DayAndNightSpecimen,
   ElevationSpecimen,
@@ -132,7 +132,8 @@ const foundations: Foundation[] = [
     icon: PaletteIcon,
     why: "White and one warm grey scale, 50 to 990. Red, the status colours and cobalt are the only hues.",
     Art: ColourArt,
-    Specimen: ColourSpecimen,
+    Specimen: ColourPage,
+    Page: ColourPage,
     code: code.colour,
   },
   {
