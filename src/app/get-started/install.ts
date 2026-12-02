@@ -8,7 +8,7 @@ const siteUrl = "https://antonio-ui.vercel.app"
 // commands. The one switch is where a visitor runs it from: "npm" once Rui
 // has published antonio-ui there, "site" until then (the build copies the
 // installer to /antonio-ui.mjs, and node runs it from there).
-const installerFrom = "site" as "npm" | "site"
+const installerFrom = "npm" as "npm" | "site"
 
 const runner = installerFrom === "npm" ? "npx antonio-ui" : `curl -fsSL ${siteUrl}/antonio-ui.mjs | node --input-type=module -`
 
