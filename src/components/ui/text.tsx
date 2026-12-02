@@ -25,7 +25,8 @@ import { cn } from "cn"
 // variant takes mono, Geist Mono for codes, times, counts and log lines,
 // and tone, one of the status inks or cobalt for a word that carries a
 // status (a rise, a log level, a mention). inline draws it as a span, for a
-// word inside a sentence.
+// word inside a sentence or a value: it takes the size and colour around it
+// unless a variant is given.
 
 const textVariants = {
   default: "text-sm text-muted-foreground",
@@ -53,7 +54,7 @@ const figureDisplay =
 
 function Text({
   className,
-  variant = "default",
+  variant,
   size = "default",
   trim = false,
   mono = false,
@@ -69,13 +70,14 @@ function Text({
   inline?: boolean
 }) {
   const Tag = inline ? "span" : "p"
+  const look = variant ?? (inline ? undefined : "default")
   return (
     <Tag
       data-slot="text"
-      data-variant={variant}
+      data-variant={look}
       className={cn(
         "empty:absolute",
-        variant === "figure" && size === "display" ? figureDisplay : textVariants[variant],
+        look === "figure" && size === "display" ? figureDisplay : look && textVariants[look],
         trim && "[text-box:trim-start_cap_alphabetic]",
         mono && "font-mono",
         tone && textTones[tone],
