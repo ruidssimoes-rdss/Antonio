@@ -32,6 +32,7 @@ import {
 } from "./art"
 import { ColourPage } from "./colour-page"
 import { CornersPage } from "./corners-page"
+import { LayoutPage } from "./layout-page"
 import { SizePage } from "./size-page"
 import { SpacingPage } from "./spacing-page"
 import { spacingCode } from "./spacing-values"
@@ -40,7 +41,6 @@ import {
   ElevationSpecimen,
   FocusSpecimen,
   IconsSpecimen,
-  LayoutSpecimen,
   MarksSpecimen,
   StatesSpecimen,
 } from "./specimens"
@@ -170,7 +170,8 @@ const foundations: Foundation[] = [
     icon: LayoutDashboardIcon,
     why: "One page width with its gutters, the breakpoints pieces use, and App Shell's regions.",
     Art: LayoutArt,
-    Specimen: LayoutSpecimen,
+    Specimen: LayoutPage,
+    Page: LayoutPage,
     code: code.layout,
   },
   {

@@ -221,3 +221,40 @@ screenshots/batch34/tools/load.mjs: `node screenshots/batch34/tools/load.mjs /fo
 - What a scale click copies: `gap-n` (taken), or `--spacing(n)` as the readout shows.
 - Names in the Do and don't and the card: Tomás Amaro and tomas@mare.pt (taken, per the global rule) or the frame's.
 - The open questions stand: 32 and 48 are not on the page's scale (32 has no cell; the Steps fact counts the page's list, since the code allows any half step).
+
+## 2 Dec 2026, session layout
+
+### Built
+- `layout-page.tsx` (the page, set as `Page` and `Specimen` on the layout entry), `layout-values.ts` (build time: the shell's class strings from site-shell.tsx and the page column's from the Foundations route, the px they make (4 a step), the panel at 1440 and the window the cap binds from, breakpoints and container sizes from Tailwind's theme.css, uses counted in src), `layout-shell.tsx` rewritten (client: `ShellMap`, the old App Shell drawings are gone with the old LayoutSpecimen and its breakpointUse list).
+- Head facts computed: Page 1280 (--size-page), Gutters "16, 40 from md" (px-4, md:px-10), Sidebar "256 from lg" (lg:w-64). Intro's 1280 computed.
+- The shell: list lead and rows computed (at 1440: panel 1136, cap from a 1666 window; p 12, gap 24; 256; 1136, r 6; pt 40, pb 15; pt 24, pb 40; 40 a side; max 1280). The map measures this page's own shell (sidebar, panel, header, scroll area and its padding, page column) and draws it to scale, again on resize, sidebar fold and theme change. Tags are measured: 12, 256, 24, 40, 40, plus "max 1280" from the token. At 820 the sidebar tag reads 28 (the rail); at 390 there is no sidebar and the gutters read 16. Hover or focus a row lights its region (and its tags); hovering a region lights its row. Checked: Gutters lights 2 regions and 2 tags, focus on Sidebar lights its region, hovering the page region lights the Page row.
+- Regions: 7 rows, class strings read from the files, click to copy (CopyClass from type-copy.tsx), jobs with computed numbers.
+- Breakpoints: a ruler from 0 to the cap plus 64 with ticks at the five breakpoints and the cap; the table with uses; the container query row computed (sizes, containers, uses).
+- Other widths: 6 rows, widths and classes read (section-header.tsx for Blocks, App Shell's content cn(), the site's Sheet), uses counted.
+- Do and don't: the Text piece (strong title, default paragraph); Do in max-w-sm, Don't across the stage.
+- In the code: a and c checked true; b false, rewritten (below). Rules as TEXT, rule 2's numbers computed.
+- Check tool: screenshots/batch34/tools/layout.mjs (status, errors, sideways scroll at 4 widths in Day and Night, window shots and full page shots at 1920 and 1440, list, tables, hover and focus, characters per line in Do and don't).
+
+### Differs from the frame, and why
+- Caption: "at half size" is not true and cannot be: half of a 1440 window is 720, wider than the stage beside a 320 list (the frame's own drawing is 0.46). The map is to scale, at most half (0.45 at 1440). Caption reads "This page, to scale, measured from the shell in site-shell.tsx. Hover a region."
+- The map draws the window as it is, height included, so the full page shots (the tool grows the window to the page's height) show a very tall map. The `layout-<width>-<mode>-window.png` shots show it as a visitor sees it.
+- Map look: border only, no shadow; the sidebar's bars sit centred, as the site nav does (frame: high); the page column is a dashed outline from the content's top padding down, with three bars for its head (frame: bars, then a solid box lower down). The gap tag (24) ends at the panel's edge and the left gutter's (40) starts inside it, on one line, as drawn.
+- The list's values are the 1440 values the lead names; only the map follows the window.
+- Regions' Classes: the classes that size, space or shape each region (display hidden and block, width, height, max width, padding, margin, gap, corner, plain border), read from the file; colour, position, overflow and motion are left out. So Shell reads "h-dvh w-full md:gap-6 md:p-3" (frame "relative isolate flex h-dvh md:gap-6 md:p-3"), Sidebar "hidden h-full md:block md:w-7 lg:w-64", Content adds "pb-[calc(--spacing(4)+env(safe-area-inset-bottom))]", Page "mx-auto w-full max-w-(--size-page) gap-10 pt-4" (the Foundations route's column), Gutter "px-4 md:px-10" (frame "md:px-10"). Blocks shows the full section string "mx-auto w-full max-w-6xl px-6 py-16 md:py-24"; Phone nav "Sheet w-72 p-3 pt-[calc(--spacing(3)+env(safe-area-inset-top))]".
+- Region names are medium, as in Other widths (TEXT marks only the latter).
+- Do and don't: the paragraph is the Text piece at its own 13 on 16 (frame 20). Stages h-auto, content top left, the brief's 40 padding. Do's column measures 63 characters a line (max-w-sm). At 1440 the Don't stage is only 433 inside, so its lines are also about 63 characters and the two look alike; the contrast shows from wider windows (see Calls).
+- Foot reads "Spacing" on the left (the code's order); the frame says Corners.
+
+### Facts the code corrected
+- Breakpoint uses (sm: and max-sm: as class prefixes, Foundations left out): sm 39 (frame 51), md 91 (102), lg 23 (29), xl 0 (1), 2xl 0.
+- xl: "One use, a label in the site header" is false: no xl: class outside the Foundations pages (the only use is the Spacing page's scale strip). The row reads "No uses", as 2xl does.
+- Container queries: @sm/ @md/ @lg/ @2xl/, 384, 448, 512, 672 (frame: @md/ @2xl/, 448, 672), on Field group, Page header, Stepper and Stage bar (the Blocks stage). Card header is a named container that nothing queries (frame named it). 42 uses, as drawn.
+- Other widths uses: App Shell aside 2 (frame 4), Library nav 0 (1), Phone nav 2 (1: App Shell's phone Sheet has the same classes). Site pages 6 and Blocks 7 match (Site pages counts the Foundations route's own column, a real use).
+- Note b: there is no Library nav any more and --size-library-nav has no use. Reads "One nav width: the site sidebar is lg:w-64, 256. --size-library-nav, 262, is left from the old Library nav and nothing uses it." (frame: "Two nav widths: ... the Library nav is --size-library-nav, 262."). Notes a and c are true.
+- Every px value matches the frame: 1136, 1666, 1280, 12, 24, 256, 28, 6, 40, 15, 24, 16, 11, 1152, 360, 262, 288.
+
+### Calls for the report
+- Do and don't at 1440 look alike (the stage is narrower than a long line): keep the two figures side by side (taken), or stack them full width on this page so the Don't truly runs the panel.
+- The intro says md is the one breakpoint that changes the shell; lg also widens the sidebar to 256. Rui's copy, kept.
+- --size-library-nav is unused: keep (tokens are never removed, taken) or retire it (a token change, Rui's).
+- Regions' classes: the sizing and spacing classes only (taken), or each region's full class string.
