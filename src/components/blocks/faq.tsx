@@ -52,7 +52,7 @@ function FaqBlock({ state }: { state?: FaqState }) {
       <div className={twoColumns ? "grid gap-10 lg:grid-cols-3 lg:gap-16" : "mx-auto flex max-w-2xl flex-col gap-10"}>
         <PageHeader align={twoColumns ? "start" : "center"}>
           <PageHeaderContent>
-            <PageHeaderTitle level={2}>Before the first lesson</PageHeaderTitle>
+            <PageHeaderTitle level={2} size="heading">Before the first lesson</PageHeaderTitle>
             <PageHeaderDescription>Weather, gear, levels, and what happens when plans change.</PageHeaderDescription>
           </PageHeaderContent>
         </PageHeader>

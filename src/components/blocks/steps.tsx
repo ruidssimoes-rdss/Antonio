@@ -22,7 +22,7 @@ function StepsBlock() {
     <section className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 py-16 md:py-24">
       <PageHeader>
         <PageHeaderContent className="max-w-xl">
-          <PageHeaderTitle level={2}>From the sofa to the sea</PageHeaderTitle>
+          <PageHeaderTitle level={2} size="heading">From the sofa to the sea</PageHeaderTitle>
           <PageHeaderDescription>Booking a lesson takes about a minute.</PageHeaderDescription>
         </PageHeaderContent>
       </PageHeader>
