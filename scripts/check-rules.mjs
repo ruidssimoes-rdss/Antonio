@@ -57,6 +57,8 @@ const allow = [
   { file: "src/app/motion/motion.tsx", text: "duration-700", rule: "duration", why: "Rui's pick (S11): the landing drum's code sample." },
   { file: "src/components/ui/input-otp.tsx", text: "duration-1000", rule: "duration", why: "Stock: the caret blink." },
   { file: "src/app/library/miniatures.tsx", text: "duration-1000", rule: "duration", why: "Stock: the caret blink, in the Input OTP miniature." },
+  // weight
+  { file: "src/app/foundations/type-page.tsx", text: "const dontLooks =", rule: "weight", why: "The Type page's Don't card: 600, 700 and 800 shown on purpose, as the thing not to do." },
   // shadow
   { file: "src/components/ui/sidebar.tsx", text: "shadow-[0_0_0_1px_var(", rule: "arbitrary", why: "Stock: the sidebar's outline variant, a 1px ring in token colours." },
   // size

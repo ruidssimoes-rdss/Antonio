@@ -87,3 +87,39 @@ screenshots/batch34/tools/load.mjs: `node screenshots/batch34/tools/load.mjs /fo
 ### Calls for the report
 - Cobalt New tag: add a cobalt tone to Badge (a piece change) or keep the local classes on this page.
 - Ratios: round down (taken) or round to nearest as drawn.
+
+## 2 Dec 2026, session type
+
+### Built
+- `type-page.tsx` (the page, set as `Page` on the type entry; also exports `typeSizeCount` for the index line), `type-values.ts` (build time: each style's size and line height from globals.css, or Tailwind's theme.css for text-base, text-xl and text-2xl; weight from Tailwind's weight table; faces, subsets and their theme token from layout.tsx and globals.css; weights in use from src; use counts), `type-copy.tsx` (client: a class in the Styles table, click copies it with useCopied, "Copied" sits in the same grid cell so nothing moves, live region).
+- Head facts computed: Faces (the next/font faces in layout.tsx), Weights (400 plus every font-* weight utility in src: 400, 500), Body (text-sm: 13/16). Intro numbers computed too (the style count, the two app sizes, the weights).
+- In a real piece: Card holding Page Header (title level 2, description), two stat cards made of Card size sm, CardTitle and Text (figure and default), and the Table piece with TruncateLine names, Badge status (success, warning) and secondary. Six SideRows mark the parts set in their style; hovering a part marks back; focus does what hover does (checked: Body lights 9 parts, Medium 5, Small medium 3, Figure 2). List lead counts computed from the list.
+- Styles: 10 rows, name set in its own style, size, weight, class (click to copy), job, uses.
+- Faces: two stage boxes; the mono sample line is `--size-row: ` read from the theme. Numbers: Text figure, proportional-nums against the default tabular-nums. Truncation: real TruncateLine, Truncate lines={2} (Show more appears, the text is longer), Tabs. Do and don't: Card, CardTitle, CardDescription, Button secondary and destructive; the Don't adds local weights, caps and italics.
+- Old TypeSpecimen, typeSteps, typeSizeCount and the specimens helpers only it used (px, Block) removed.
+- scripts/check-rules.mjs: one allowlist entry (rule weight, the `const dontLooks =` line in type-page.tsx) so the Don't card can show 600, 700 and 800. The check failed the build without it. See Calls.
+
+### Differs from the frame, and why
+- Class column: the classes that actually make each style. Heading is `text-heading font-medium`, Figure `text-2xl font-medium tabular-nums`, Display `text-display font-medium`, Display large `text-display-lg font-medium` (the frame drops font-medium on these, but their 500 weight comes from it; text-heading alone is 400). Class column widened to fit the Figure class on one line.
+- Stat card labels (Revenue, Nights) are CardTitle, 13 at 500 in the text colour, as the Stat Card piece sets them; the frame draws them lighter.
+- Table cells keep the Table piece's 8 side padding, so the columns sit 8 in from the card's content edge (the frame has them flush).
+- Table head (Guest, Nights, Total) uses local `text-xs font-normal text-muted-foreground` on TableHead, the Small style the frame shows; the piece's own head is 13 at 500.
+- One line, full text on hover: the Tooltip is not drawn open. TruncateLine has no open prop; the Tooltip appears on hover or focus of the cut line.
+- Do and don't stages: h-64 (256) with the brief's 40 padding so the taller Don't card fits and both stages match; the frame draws 220.
+- Faces boxes, Numbers boxes and Truncation boxes use the Stage part (border, corner 6) with content from the top left, as drawn.
+
+### Facts the code corrected
+- Uses (class strings in src, foundations left out; Small and Body count strings without font-medium, Small medium and Medium those with it): Small 95 (frame 137), Small medium 18 (19), Body 207 (314), Medium 63 (79), Title 18 (21), Heading 1 (2), Page title 6 (8), Figure 3 (5), Display 5 (8), Display large 0 (4). Heading and Display also count the spelled out `text-[length:var(--text-...)]` form.
+- tabular-nums: 60 uses, not 75. truncate: 57, not 58. font-mono: 8, not 15.
+- font-mono is not in Kbd, and its 8 uses are code blocks, the copy field, a chart value, the questionnaire's key hint, the licences, the landing clock and the booking reference (twice). The Geist Mono line now reads "Code and tokens. 8 uses of font-mono: code blocks, the copy field, chart values, key hints, the licences, the clock and a booking reference." (frame: "Code, tokens and keyboard keys. 15 uses of font-mono, all in code blocks, Kbd and token labels.")
+- Inter loads the `latin` subset only, so the Inter line reads "Latin, 400 and 500 only." (frame: "Latin and Latin extended"). The sample's ã ç é õ ü ß ø are all in Latin.
+- Inter is loaded as the variable font, so 600, 700 and 800 are loaded (the Don't card renders them). The Don't sentence now ends "600, 700 and 800 are not part of the system." (frame: "are not loaded").
+- truncate is not only on rows and names: also titles (Card, Page Header), breadcrumbs, the Date Picker's field value and Popup's button look. Button and Tabs themselves never truncate. The Tabs card reads "57 uses, on rows, names, titles and field values. Button and Tabs never cut their label." (frame: "58 uses, all on rows and names. Buttons and tabs keep their full label.")
+- Display large: 0 uses outside the Foundations pages (its one use is the Foundations index's Aa). Job kept as "The one hero line"; Rui to judge.
+- Display's job reads its letter spacing from the theme (-0.02em, matches).
+- Every size and line height matches the frame.
+
+### Calls for the report
+- Don't card weights: allowlist the Don't line in check-rules.mjs (taken), or draw the Don't with sizes, caps and italics only and drop "four weights" from its sentence.
+- Class column: the full classes that make each style (taken) or the frame's shorter ones.
+- Display large with 0 uses: keep the step or retire it (a token question, not touched).
