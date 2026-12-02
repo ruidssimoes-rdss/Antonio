@@ -31,9 +31,9 @@ import {
   TypeArt,
 } from "./art"
 import { ColourPage } from "./colour-page"
+import { CornersPage } from "./corners-page"
 import { SizePage } from "./size-page"
 import {
-  CornersSpecimen,
   DayAndNightSpecimen,
   ElevationSpecimen,
   FocusSpecimen,
@@ -161,7 +161,8 @@ const foundations: Foundation[] = [
     icon: CropRatioIcon,
     why: "Six steps in use, 2 to 12. Outer corner equals inner corner plus padding.",
     Art: CornersArt,
-    Specimen: CornersSpecimen,
+    Specimen: CornersPage,
+    Page: CornersPage,
     code: code.radius,
   },
   {

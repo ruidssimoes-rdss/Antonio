@@ -15,14 +15,12 @@ import {
   SunIcon,
   TrashIcon,
 } from "@/components/icons"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { SearchInput } from "@/components/ui/search-input"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
@@ -37,52 +35,6 @@ import { theme } from "./theme"
 
 function Caption({ children, className }: { children: ReactNode; className?: string }) {
   return <p className={cn("text-xs text-muted-foreground", className)}>{children}</p>
-}
-
-// Corners -------------------------------------------------------------------
-
-// Every step a piece uses, each with one piece that uses it, small to large.
-// 2xl, 3xl, 4xl and panel are in the theme but no piece uses them.
-function CornersSpecimen() {
-  const { radius } = theme()
-  const corners = [
-    { key: "radius-xs", className: "rounded-xs", piece: "Search Input's clear button", demo: <SearchInput defaultValue="Ericeira" aria-label="Search lessons" className="w-48" /> },
-    { key: "radius-sm", className: "rounded-sm", piece: "Checkbox", demo: <Checkbox defaultChecked aria-label="Confirmed" /> },
-    { key: "radius-thumb", className: "rounded-thumb", piece: "Slider's thumb", demo: <Slider defaultValue={[40]} aria-label="Wave height" className="w-48" /> },
-    { key: "radius-md", className: "rounded-md", piece: "Badge", demo: <Badge variant="secondary">Confirmed</Badge> },
-    { key: "radius-lg", className: "rounded-lg", piece: "Button", demo: <Button variant="secondary">Save</Button> },
-    {
-      key: "radius-xl",
-      className: "rounded-xl",
-      piece: "Card",
-      demo: (
-        <Card size="sm" className="w-48">
-          <CardContent>Beginner lesson</CardContent>
-        </Card>
-      ),
-    },
-  ]
-
-  return (
-    <div className="flex flex-col">
-      {corners.map(({ key, className, piece, demo }) => (
-        <Row key={key} label={`${key.slice("radius-".length)}, ${radius[key]}`}>
-          <div className="flex flex-wrap items-center gap-6">
-            <div className={cn("h-10 w-24 bg-accent ring-1 ring-foreground/10 ring-inset", className)} />
-            <div className="flex flex-col items-start gap-2.5">
-              {demo}
-              <Caption>{piece}</Caption>
-            </div>
-          </div>
-        </Row>
-      ))}
-      <Row label={`Nested corners: ${radius["radius-xl"]} = ${radius["radius-md"]} + 6`}>
-        <div className="w-72 rounded-xl bg-accent p-1.5">
-          <div className="flex h-(--size-row) items-center rounded-md bg-background px-2 text-sm">Beginner lesson, Ericeira</div>
-        </div>
-      </Row>
-    </div>
-  )
 }
 
 // Spacing -------------------------------------------------------------------
@@ -505,7 +457,6 @@ function DayAndNightSpecimen() {
 }
 
 export {
-  CornersSpecimen,
   SpacingSpecimen,
   LayoutSpecimen,
   StatesSpecimen,
