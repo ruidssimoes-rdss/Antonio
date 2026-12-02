@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Bar, BarChart, XAxis } from "recharts"
+import { BarChart, XAxis } from "recharts"
 
 import {
   ArrowUpRightIcon,
@@ -10,6 +10,7 @@ import {
   CalendarIcon,
   CheckIcon,
   ChevronRightIcon,
+  CircleCheckIcon,
   CloseIcon,
   CopyIcon,
   CreditCardIcon,
@@ -19,7 +20,8 @@ import {
   FileTextIcon,
   HistoryIcon,
   InboxIcon,
-  LinkIcon,
+  InfoIcon,
+  LockIcon,
   MailIcon,
   MapPinIcon,
   MessageIcon,
@@ -32,17 +34,26 @@ import {
   TrashIcon,
   TriangleAlertIcon,
   UserIcon,
+  UsersIcon,
 } from "@/components/icons"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { AppShell, type AppShellAside } from "@/components/ui/app-shell"
+import { AppShell, type AppShellAside, type AppShellAsideWidth } from "@/components/ui/app-shell"
 import { Attachment, AttachmentContent, AttachmentDescription, AttachmentMedia, AttachmentTitle } from "@/components/ui/attachment"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
-import { Breadcrumb, BreadcrumbLink, BreadcrumbList, BreadcrumbSection } from "@/components/ui/breadcrumb"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSection,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { ChartContainer, type ChartConfig } from "@/components/ui/chart"
+import { ChartBar, ChartContainer, type ChartConfig } from "@/components/ui/chart"
 import { Checkbox } from "@/components/ui/checkbox"
 import { CodeBlock, CodeBlockContent } from "@/components/ui/code-block"
 import { CopyButton } from "@/components/ui/copy-button"
@@ -59,14 +70,18 @@ import {
   ErrorStateTitle,
 } from "@/components/ui/error-state"
 import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field"
+import { HoldToConfirm } from "@/components/ui/hold-to-confirm"
 import { Input } from "@/components/ui/input"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
+import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { Link } from "@/components/ui/link"
 import { Message, MessageAvatar, MessageContent, MessageGroup, MessageHeader } from "@/components/ui/message"
 import { Meter } from "@/components/ui/meter"
 import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { PromptBox } from "@/components/ui/prompt-box"
+import { RadioGroup, RadioGroupCard } from "@/components/ui/radio-group"
 import { RangeSlider } from "@/components/ui/range-slider"
+import { RatingDisplay } from "@/components/ui/rating"
 import { SearchInput } from "@/components/ui/search-input"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -83,18 +98,34 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 // Right panels: App Shell's docked aside (Strip) beside the Maré bookings
 // table, with Marta Silva's row selected. Two controls above the shell pick
-// what the aside shows: eleven kinds of content (A Record details to K
-// Logs) in five states each (Default, Loading, Empty, Error, Scrolled).
-// Every panel is data plus pieces, as { title, control, children, foot },
-// the shape App Shell's aside takes. Scrolled is the long content, scrolled
-// down by a set offset, so the head shows its rule. The review page
-// (/blocks/right-panels/all) shows all 55 side by side.
+// what the aside shows: fourteen kinds of content (A Record details to N
+// Cancel with hold) in seven states (Default, Loading, Empty, Error,
+// Scrolled, Saved, Read only). Every panel is data plus pieces, as App
+// Shell's aside takes it: { title, control, children, foot }, with the
+// kind's width, its stepper ("3 of 14") and Close. Scrolled is the long
+// content, scrolled down by a set offset, so the head shows its rule. ↑ and
+// ↓ move the table's selected row and the stepper's count; Esc closes the
+// aside. The review page (/blocks/right-panels/all) shows all 98 side by side.
 
-type PanelState = "default" | "loading" | "empty" | "error" | "scrolled"
+type PanelState = "default" | "loading" | "empty" | "error" | "scrolled" | "saved" | "readonly"
 
 type Panel = AppShellAside
 
-type PanelKind = { value: string; letter: string; name: string; panel: (state: PanelState) => Panel }
+// What a kind's panel can reach outside itself: the stepper's count moves
+// with the table's row, and M's breadcrumb goes back to A.
+type PanelContext = { step: number; move: (by: number) => void; open: (kind: string) => void }
+
+type PanelKind = {
+  value: string
+  letter: string
+  name: string
+  width?: AppShellAsideWidth
+  // The stepper's place and total for the first row: "3 of 14".
+  step?: { at: number; of: number }
+  saved?: boolean
+  readonly?: boolean
+  panel: (state: PanelState, context: PanelContext) => Panel
+}
 
 const panelStates: { value: PanelState; label: string }[] = [
   { value: "default", label: "Default" },
@@ -102,29 +133,14 @@ const panelStates: { value: PanelState; label: string }[] = [
   { value: "empty", label: "Empty" },
   { value: "error", label: "Error" },
   { value: "scrolled", label: "Scrolled" },
+  { value: "saved", label: "Saved" },
+  { value: "readonly", label: "Read only" },
 ]
 
 // How far Scrolled moves the aside's body down (the browser stops at the end).
 const scrolledOffset = 360
 
-// Local looks no piece has: each is a Gap in docs/briefs/REPORT-batch35.md,
-// allowlisted in scripts/check-rules.mjs, made of the theme's own text
-// classes and the Popover's paper classes.
-function Name({ children }: { children: React.ReactNode }) {
-  return <span className="text-base font-medium">{children}</span>
-}
-
-function Mono({ children }: { children: React.ReactNode }) {
-  return <span className="font-mono">{children}</span>
-}
-
-function Ink({ tone, children }: { tone: "success" | "warning" | "destructive" | "cobalt"; children: React.ReactNode }) {
-  return <span className={tone === "success" ? "text-success-ink" : tone === "warning" ? "text-warning-ink" : tone === "destructive" ? "text-destructive-ink" : "text-cobalt"}>{children}</span>
-}
-
-function Paper({ children }: { children: React.ReactNode }) {
-  return <div className="flex flex-col gap-3 rounded-xl border border-popover-border bg-popover p-5 text-popover-foreground shadow-paper">{children}</div>
-}
+const resting: PanelContext = { step: 0, move: () => {}, open: () => {} }
 
 // Shared parts, all pieces.
 
@@ -148,7 +164,9 @@ function Pair({ term, numeric, children }: { term: string; numeric?: boolean; ch
   return (
     <DescriptionItem>
       <DescriptionTerm>{term}</DescriptionTerm>
-      <DescriptionDetails numeric={numeric}>{children}</DescriptionDetails>
+      <DescriptionDetails numeric={numeric} className="flex-wrap">
+        {children}
+      </DescriptionDetails>
     </DescriptionItem>
   )
 }
@@ -166,15 +184,24 @@ function Person({ initials, name }: { initials: string; name: string }) {
 
 function Count({ children }: { children: React.ReactNode }) {
   return (
-    <Text variant="small">
-      <Mono>{children}</Mono>
+    <Text variant="small" mono>
+      {children}
+    </Text>
+  )
+}
+
+// A changed value's old one, after the new: "was 09:00", struck through.
+function Was({ children }: { children: React.ReactNode }) {
+  return (
+    <Text variant="quiet" inline>
+      was <del>{children}</del>
     </Text>
   )
 }
 
 function Nothing({ icon, title, line, action }: { icon: React.ReactNode; title: string; line: string; action?: React.ReactNode }) {
   return (
-    <Empty look="box" className="py-10">
+    <Empty look="box">
       <EmptyMedia>{icon}</EmptyMedia>
       <EmptyBox>
         <EmptyTitle>{title}</EmptyTitle>
@@ -196,7 +223,7 @@ function TryAgain({ label = "Try again" }: { label?: string }) {
 
 function Failed({ title, line, code, action = <TryAgain /> }: { title: string; line: string; code: string; action?: React.ReactNode }) {
   return (
-    <ErrorState look="box" className="py-10">
+    <ErrorState look="box">
       <ErrorStateMedia variant="plain">
         <TriangleAlertIcon />
       </ErrorStateMedia>
@@ -233,6 +260,82 @@ function IconAction({ label, icon }: { label: string; icon: React.ReactNode }) {
 function Pair2({ children }: { children: React.ReactNode }) {
   return <div className="grid grid-cols-2 gap-2">{children}</div>
 }
+
+// The key hints under a record's foot: the Kbd piece and a quiet word.
+function Hints({ hints }: { hints: { keys: string[]; label: string }[] }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+      {hints.map((hint) => (
+        <div key={hint.label} className="flex items-center gap-1.5">
+          <KbdGroup>
+            {hint.keys.map((key) => (
+              <Kbd key={key}>{key}</Kbd>
+            ))}
+          </KbdGroup>
+          <Text variant="quiet">{hint.label}</Text>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+const recordHints = [
+  { keys: ["↑", "↓"], label: "Next booking" },
+  { keys: ["Esc"], label: "Close" },
+]
+
+function WithHints({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-3">
+      {children}
+      <Hints hints={recordHints} />
+    </div>
+  )
+}
+
+// Saved: the line at the top of the body, and the foot after a save.
+function SavedLine({ line }: { line: string }) {
+  return (
+    <div className="flex items-start gap-2">
+      <Text tone="success" className="flex">
+        <CircleCheckIcon />
+      </Text>
+      <div className="flex min-w-0 flex-col gap-1">
+        <Text variant="strong">Saved</Text>
+        <Text variant="quiet">{line}</Text>
+      </div>
+    </div>
+  )
+}
+
+function SavedFoot({ by = "Saved by you at 06:21", undo = true, action = "Edit" }: { by?: string; undo?: boolean; action?: string }) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <Text variant="quiet">{by}</Text>
+      <div className="flex items-center gap-2">
+        {undo && <Button variant="ghost">Undo</Button>}
+        <Button variant="secondary">{action}</Button>
+      </div>
+    </div>
+  )
+}
+
+// Read only: the note at the top of the body, and the head's mark in place of the control.
+function ReadOnlyNote({ line }: { line: string }) {
+  return (
+    <Alert>
+      <InfoIcon />
+      <AlertDescription>{line}</AlertDescription>
+    </Alert>
+  )
+}
+
+const done = (
+  <Text variant="quiet" className="flex items-center gap-1">
+    <LockIcon />
+    Done
+  </Text>
+)
 
 // Loading shapes, Skeleton only.
 
@@ -272,7 +375,7 @@ function SkRows({ rows }: { rows: number }) {
     <div className="flex flex-col gap-4">
       {Array.from({ length: rows }, (_, index) => (
         <div key={index} className="flex items-center gap-3">
-          <Skeleton className="size-8 shrink-0" />
+          <Skeleton shape="circle" className="size-8 shrink-0" />
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <Skeleton className="h-3 w-3/4" />
             <Skeleton className="h-3 w-1/2" />
@@ -307,15 +410,37 @@ function SkLines({ rows }: { rows: number }) {
   )
 }
 
+function SkPerson() {
+  return (
+    <div className="flex items-center gap-3">
+      <Skeleton shape="circle" className="size-10 shrink-0" />
+      <SkName />
+    </div>
+  )
+}
+
+const quote = "“Miguel read the sea for us before we went in. By the third wave I was standing.”"
+
+function Quote({ line, by }: { line: string; by: string }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <Text variant="reading">{line}</Text>
+      <Text variant="quiet">{by}</Text>
+    </div>
+  )
+}
+
 // A Record details: one booking.
 function recordDetails(state: PanelState): Panel {
   const foot = (disabled: boolean) => (
-    <Pair2>
-      <Button variant="secondary" disabled={disabled}>
-        Message
-      </Button>
-      <Button disabled={disabled}>Check in</Button>
-    </Pair2>
+    <WithHints>
+      <Pair2>
+        <Button variant="secondary" disabled={disabled}>
+          Message
+        </Button>
+        <Button disabled={disabled}>Check in</Button>
+      </Pair2>
+    </WithHints>
   )
   const panel = { title: "Booking", control: <IconAction label="More" icon={<MoreHorizontalIcon />} /> }
   if (state === "loading")
@@ -326,6 +451,13 @@ function recordDetails(state: PanelState): Panel {
         <Body>
           <SkName />
           <SkPairs rows={6} />
+          <SkSection>
+            <div className="grid grid-cols-3 gap-4">
+              <Skeleton className="h-8 w-full" />
+              <Skeleton className="h-8 w-full" />
+              <Skeleton className="h-8 w-full" />
+            </div>
+          </SkSection>
           <SkSection>
             <SkPairs rows={3} />
           </SkSection>
@@ -342,32 +474,67 @@ function recordDetails(state: PanelState): Panel {
       ),
     }
   const long = state === "scrolled"
+  const saved = state === "saved"
+  const past = state === "readonly"
   return {
     ...panel,
-    foot: foot(false),
+    control: past ? done : panel.control,
+    foot: saved ? (
+      <SavedFoot />
+    ) : past ? (
+      <Button variant="secondary" className="w-full">
+        Book Marta again
+      </Button>
+    ) : (
+      foot(false)
+    ),
     children: (
       <Body>
+        {saved && <SavedLine line="Marta has the new time by email." />}
+        {past && <ReadOnlyNote line="Past lessons are read only." />}
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2">
-            <Name>Marta Silva</Name>
-            <Badge look="status" tone="success">
-              Confirmed
-            </Badge>
+            <Text variant="title">Marta Silva</Text>
+            {past ? (
+              <Badge variant="secondary">Done</Badge>
+            ) : (
+              <Badge look="status" tone="success">
+                Confirmed
+              </Badge>
+            )}
           </div>
           <Count>BK-20931</Count>
         </div>
-        <DescriptionList layout="columns" className="grid-cols-2">
+        <DescriptionList layout="half">
           <Pair term="Lesson">Group, Beginner</Pair>
-          <Pair term="Date" numeric>
-            Mon 30 Nov, 09:00
-          </Pair>
           <Pair term="Duration">2 hours</Pair>
           <Pair term="Instructor">
             <Person initials="MC" name="Miguel Costa" />
           </Pair>
           <Pair term="Beach">Ribeira d&apos;Ilhas</Pair>
           <Pair term="Board">8&apos;0 foam, number 14</Pair>
+          <Pair term="Date" numeric>
+            {saved ? (
+              <>
+                Mon 30 Nov, 09:30 <Was>09:00</Was>
+              </>
+            ) : (
+              "Mon 30 Nov, 09:00"
+            )}
+          </Pair>
         </DescriptionList>
+        <Section title="Sea at 09:00">
+          <DescriptionList className="grid grid-cols-3 gap-4">
+            <Sea term="Swell" value="1.2 m" line="9 s period" />
+            <Sea term="Wind" value="8 km/h E" line="Offshore" />
+            <Sea term="Water" value="16 °C" line="4/3 wetsuit" />
+          </DescriptionList>
+        </Section>
+        {past && (
+          <Section title="How it went" end={<RatingDisplay value={5} />}>
+            <Quote line={quote} by="Marta Silva, Mon 30 Nov, 14:02" />
+          </Section>
+        )}
         <Section
           title="Payment"
           end={
@@ -376,7 +543,7 @@ function recordDetails(state: PanelState): Panel {
             </Badge>
           }
         >
-          <DescriptionList layout="columns" className="grid-cols-2">
+          <DescriptionList layout="half">
             <Pair term="Price" numeric>
               €45.00
             </Pair>
@@ -385,9 +552,11 @@ function recordDetails(state: PanelState): Panel {
               Visa ending 4242
             </Pair>
             <Pair term="Receipt">
-              <Link href="#" external>
-                <Mono>RC-4421</Mono>
-              </Link>
+              <Text inline mono>
+                <Link href="#" external>
+                  RC-4421
+                </Link>
+              </Text>
             </Pair>
           </DescriptionList>
         </Section>
@@ -397,7 +566,7 @@ function recordDetails(state: PanelState): Panel {
         {long && (
           <>
             <Section title="History" end={<Text variant="small">3 events</Text>}>
-              <DescriptionList layout="columns" className="grid-cols-2">
+              <DescriptionList layout="half">
                 <Pair term="30 Nov">Checked in by Inês Carvalho</Pair>
                 <Pair term="28 Nov">Paid by card, €45.00</Pair>
                 <Pair term="27 Nov">Booked online</Pair>
@@ -405,7 +574,7 @@ function recordDetails(state: PanelState): Panel {
             </Section>
             <Section title="Waiver">
               <div className="flex flex-col gap-3">
-                <DescriptionList layout="columns" className="grid-cols-2">
+                <DescriptionList layout="half">
                   <Pair term="Signed" numeric>
                     28 Nov, 14:02
                   </Pair>
@@ -424,7 +593,20 @@ function recordDetails(state: PanelState): Panel {
   }
 }
 
-function Waiver() {
+// One reading of the sea: a label, a value and a quiet line.
+function Sea({ term, value, line }: { term: string; value: string; line: string }) {
+  return (
+    <DescriptionItem>
+      <DescriptionTerm>{term}</DescriptionTerm>
+      <DescriptionDetails numeric>{value}</DescriptionDetails>
+      <DescriptionDetails>
+        <Text variant="quiet">{line}</Text>
+      </DescriptionDetails>
+    </DescriptionItem>
+  )
+}
+
+function Waiver({ line = "184 KB" }: { line?: string }) {
   return (
     <Attachment size="sm" className="w-full min-w-0">
       <AttachmentMedia>
@@ -432,7 +614,7 @@ function Waiver() {
       </AttachmentMedia>
       <AttachmentContent>
         <AttachmentTitle>waiver-marta-silva.pdf</AttachmentTitle>
-        <AttachmentDescription>184 KB</AttachmentDescription>
+        <AttachmentDescription>{line}</AttachmentDescription>
       </AttachmentContent>
     </Attachment>
   )
@@ -453,13 +635,15 @@ function Lesson({ title, line, end }: { title: string; line: string; end: React.
 // B Person: one student.
 function person(state: PanelState): Panel {
   const foot = (disabled: boolean) => (
-    <Pair2>
-      <Button variant="secondary" disabled={disabled}>
-        <MessageIcon data-icon="inline-start" />
-        Message
-      </Button>
-      <Button disabled={disabled}>New booking</Button>
-    </Pair2>
+    <WithHints>
+      <Pair2>
+        <Button variant="secondary" disabled={disabled}>
+          <MessageIcon data-icon="inline-start" />
+          Message
+        </Button>
+        <Button disabled={disabled}>New booking</Button>
+      </Pair2>
+    </WithHints>
   )
   const panel = { title: "Student", control: <Pick label="Student view" values={["Overview", "Lessons", "Notes"]} value="Overview" /> }
   if (state === "loading")
@@ -468,10 +652,7 @@ function person(state: PanelState): Panel {
       foot: foot(true),
       children: (
         <Body>
-          <div className="flex items-center gap-3">
-            <Skeleton className="size-10 shrink-0" />
-            <SkName />
-          </div>
+          <SkPerson />
           <div className="grid grid-cols-3 gap-4">
             <Skeleton className="h-8 w-full" />
             <Skeleton className="h-8 w-full" />
@@ -494,17 +675,22 @@ function person(state: PanelState): Panel {
       children: <Failed title="Could not load Marta Silva" line="The student list is offline for a moment. The table still works." code="Request 2c81e0f4" />,
     }
   const long = state === "scrolled"
+  const saved = state === "saved"
+  const left = state === "readonly"
   return {
     ...panel,
-    foot: foot(false),
+    control: left ? done : panel.control,
+    foot: saved ? <SavedFoot /> : left ? <Button variant="secondary">Restore Marta</Button> : foot(false),
     children: (
       <Body>
+        {saved && <SavedLine line="The new phone number is on Marta's profile." />}
+        {left && <ReadOnlyNote line="Marta left Maré in October. Her history stays, read only." />}
         <div className="flex items-center gap-3">
           <Avatar size="lg">
             <AvatarFallback>MS</AvatarFallback>
           </Avatar>
           <div className="flex min-w-0 flex-col">
-            <Name>Marta Silva</Name>
+            <Text variant="title">Marta Silva</Text>
             <Text>marta.silva@mail.pt</Text>
           </div>
         </div>
@@ -516,9 +702,12 @@ function person(state: PanelState): Panel {
           <Pair term="Since">Mar 2025</Pair>
         </DescriptionList>
         <Section title="Contact">
-          <DescriptionList layout="columns" className="grid-cols-2">
+          <DescriptionList layout="half">
             <Pair term="Phone">
-              <Mono>+351 912 448 031</Mono>
+              <Text inline mono>
+                {saved ? "+351 912 448 099" : "+351 912 448 031"}
+              </Text>
+              {saved && <Was>+351 912 448 031</Was>}
             </Pair>
             <Pair term="Lives in">
               <MapPinIcon />
@@ -650,7 +839,7 @@ function activity(state: PanelState): Panel {
     children: (
       <Timeline>
         <TimelineGroup label="Today">
-          <Entry mark={<Face initials="AV" />} time="10:12" dateTime="2026-11-30T10:12" title={<><strong>Ana Vieira</strong> changed the instructor</>}>
+          <Entry mark={<Face initials="AV" />} time="10:12" dateTime="2026-11-30T10:12" title={<><Text inline variant="strong">Ana Vieira</Text> changed the instructor</>}>
             <Item variant="muted" size="xs">
               <ItemContent>
                 <ItemTitle>
@@ -661,29 +850,29 @@ function activity(state: PanelState): Panel {
               </ItemContent>
             </Item>
           </Entry>
-          <Entry mark={<StatusDot tone="success" />} time="09:58" dateTime="2026-11-30T09:58" title={<><strong>Marta Silva</strong> paid €45.00 by card</>} />
-          <Entry mark={<Face initials="IC" />} time="09:41" dateTime="2026-11-30T09:41" title={<><strong>Inês Carvalho</strong> checked Marta in at the beach</>} />
+          <Entry mark={<StatusDot tone="success" />} time="09:58" dateTime="2026-11-30T09:58" title={<><Text inline variant="strong">Marta Silva</Text> paid €45.00 by card</>} />
+          <Entry mark={<Face initials="IC" />} time="09:41" dateTime="2026-11-30T09:41" title={<><Text inline variant="strong">Inês Carvalho</Text> checked Marta in at the beach</>} />
         </TimelineGroup>
         <TimelineGroup label="Yesterday">
           {long && (
-            <Entry mark={<Face initials="TA" />} time="18:30" dateTime="2026-11-29T18:30" title={<><strong>Tomás Amaro</strong> added a note for the instructor</>}>
+            <Entry mark={<Face initials="TA" />} time="18:30" dateTime="2026-11-29T18:30" title={<><Text inline variant="strong">Tomás Amaro</Text> added a note for the instructor</>}>
               <Text>&ldquo;Nervous in big waves, keep her on the inside.&rdquo;</Text>
             </Entry>
           )}
           <Entry mark={<StatusDot tone="neutral" />} time="18:23" dateTime="2026-11-29T18:23" title="Reminder sent by email to Marta" />
-          <Entry mark={<Face initials="MS" />} time="18:22" dateTime="2026-11-29T18:22" title={<><strong>Marta Silva</strong> booked Group, Beginner</>}>
+          <Entry mark={<Face initials="MS" />} time="18:22" dateTime="2026-11-29T18:22" title={<><Text inline variant="strong">Marta Silva</Text> booked Group, Beginner</>}>
             <Text variant="small">From the website, on a phone</Text>
           </Entry>
           {long && (
-            <Entry mark={<Face initials="MS" />} time="14:02" dateTime="2026-11-29T14:02" title={<>Waiver signed by <strong>Marta Silva</strong></>}>
+            <Entry mark={<Face initials="MS" />} time="14:02" dateTime="2026-11-29T14:02" title={<>Waiver signed by <Text inline variant="strong">Marta Silva</Text></>}>
               <Waiver />
             </Entry>
           )}
         </TimelineGroup>
         {long && (
           <TimelineGroup label="Fri 27 Nov">
-            <Entry mark={<Face initials="MS" />} time="21:10" dateTime="2026-11-27T21:10" title={<><strong>Marta Silva</strong> created an account</>} />
-            <Entry mark={<Face initials="MS" />} time="20:54" dateTime="2026-11-27T20:54" title={<><strong>Marta Silva</strong> asked about a beginner lesson</>}>
+            <Entry mark={<Face initials="MS" />} time="21:10" dateTime="2026-11-27T21:10" title={<><Text inline variant="strong">Marta Silva</Text> created an account</>} />
+            <Entry mark={<Face initials="MS" />} time="20:54" dateTime="2026-11-27T20:54" title={<><Text inline variant="strong">Marta Silva</Text> asked about a beginner lesson</>}>
               <Text variant="small">By WhatsApp</Text>
             </Entry>
           </TimelineGroup>
@@ -696,7 +885,7 @@ function activity(state: PanelState): Panel {
 function Comment({ initials, name, time, children, file }: { initials: string; name: string; time: string; children: React.ReactNode; file?: boolean }) {
   return (
     <Message>
-      <MessageAvatar>
+      <MessageAvatar align="top">
         <Avatar>
           <AvatarFallback>{initials}</AvatarFallback>
         </Avatar>
@@ -773,7 +962,11 @@ function comments(state: PanelState): Panel {
           </>
         )}
         <Comment initials="IC" name="Inês Carvalho" time="09:12">
-          Marta asked for the inside group. <Ink tone="cobalt">@Miguel</Ink> can she stay near the channel for the first hour?
+          Marta asked for the inside group.{" "}
+          <Text inline tone="cobalt">
+            @Miguel
+          </Text>{" "}
+          can she stay near the channel for the first hour?
         </Comment>
         <Comment initials="MC" name="Miguel Costa" time="09:20">
           Yes. She starts in the white water with the beginners, then we see.
@@ -791,18 +984,22 @@ function SelectField({
   value,
   values,
   error,
+  was,
+  readOnly,
 }: {
   label: string
   value: string
   values: string[]
   error?: string
+  was?: string
+  readOnly?: boolean
 }) {
   const id = React.useId()
   const items = values.map((each) => ({ value: each, label: each }))
   return (
     <Field data-invalid={error ? true : undefined}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
-      <Select items={items} defaultValue={value}>
+      <Select items={items} defaultValue={value} readOnly={readOnly}>
         <SelectTrigger id={id} className="w-full" aria-invalid={error ? true : undefined}>
           <SelectValue />
         </SelectTrigger>
@@ -814,17 +1011,18 @@ function SelectField({
           ))}
         </SelectContent>
       </Select>
+      {was && <Was>{was}</Was>}
       {error && <FieldError>{error}</FieldError>}
     </Field>
   )
 }
 
-function InputField({ label, value }: { label: string; value: string }) {
+function InputField({ label, value, readOnly }: { label: string; value: string; readOnly?: boolean }) {
   const id = React.useId()
   return (
     <Field>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
-      <Input id={id} defaultValue={value} />
+      <Input id={id} defaultValue={value} readOnly={readOnly} />
     </Field>
   )
 }
@@ -839,18 +1037,18 @@ function DateField({ label, value }: { label: string; value: Date }) {
   )
 }
 
-function NoteField() {
+function TextField({ label, value, line, readOnly }: { label: string; value: string; line?: string; readOnly?: boolean }) {
   const id = React.useId()
   return (
     <Field>
-      <FieldLabel htmlFor={id}>Note for the instructor</FieldLabel>
-      <Textarea id={id} defaultValue="First lesson. Can swim, gets nervous in big waves." />
-      <FieldDescription>Shown to the instructor on the day.</FieldDescription>
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      <Textarea id={id} defaultValue={value} readOnly={readOnly} />
+      {line && <FieldDescription>{line}</FieldDescription>}
     </Field>
   )
 }
 
-function SwitchField({ label, line, on }: { label: string; line?: string; on: boolean }) {
+function SwitchField({ label, line, on, readOnly }: { label: string; line?: string; on: boolean; readOnly?: boolean }) {
   const id = React.useId()
   return (
     <Field orientation="horizontal">
@@ -858,7 +1056,7 @@ function SwitchField({ label, line, on }: { label: string; line?: string; on: bo
         <FieldLabel htmlFor={id}>{label}</FieldLabel>
         {line && <FieldDescription>{line}</FieldDescription>}
       </FieldContent>
-      <Switch id={id} defaultChecked={on} />
+      <Switch id={id} defaultChecked={on} readOnly={readOnly} />
     </Field>
   )
 }
@@ -875,7 +1073,7 @@ function editForm(state: PanelState): Panel {
       <Button disabled={disabled}>Save</Button>
     </div>
   )
-  const panel = { title: "Edit booking", control: <IconAction label="Close" icon={<CloseIcon />} /> }
+  const panel = { title: "Edit booking" }
   if (state === "loading")
     return {
       ...panel,
@@ -892,9 +1090,12 @@ function editForm(state: PanelState): Panel {
     return { ...panel, children: <Nothing icon={<PencilIcon />} title="Nothing to edit" line="Pick a booking in the table, then press Edit." /> }
   const failed = state === "error"
   const long = state === "scrolled"
+  const saved = state === "saved"
+  const locked = state === "readonly"
   return {
     ...panel,
-    foot: foot(false),
+    control: locked ? done : undefined,
+    foot: saved ? <SavedFoot /> : locked ? undefined : foot(false),
     children: (
       <Body>
         {failed && (
@@ -904,15 +1105,24 @@ function editForm(state: PanelState): Panel {
             <AlertDescription>Ana Vieira already teaches at 09:00 on Mon 30 Nov. Pick another time or instructor.</AlertDescription>
           </Alert>
         )}
+        {saved && <SavedLine line="Marta has the new time by email." />}
+        {locked && <ReadOnlyNote line="This lesson has started. Bookings lock at the start time." />}
         <FieldGroup className="gap-3">
-          <InputField label="Student" value="Marta Silva" />
-          <SelectField label="Lesson" value="Group, Beginner" values={["Group, Beginner", "Group, Improver", "Private"]} />
+          <InputField label="Student" value="Marta Silva" readOnly={locked} />
+          <SelectField label="Lesson" value="Group, Beginner" values={["Group, Beginner", "Group, Improver", "Private"]} readOnly={locked} />
         </FieldGroup>
         <FieldGroup className="gap-3">
-          <DateField label="Date" value={new Date(2026, 10, 30)} />
+          {locked ? <InputField label="Date" value="Mon 30 Nov 2026" readOnly /> : <DateField label="Date" value={new Date(2026, 10, 30)} />}
           <div className="grid grid-cols-2 gap-3">
-            <SelectField label="Time" value="09:00" values={["09:00", "10:30", "12:30"]} error={failed ? "Taken at 09:00" : undefined} />
-            <SelectField label="Length" value="2 hours" values={["2 hours"]} />
+            <SelectField
+              label="Time"
+              value={saved ? "09:30" : "09:00"}
+              values={["09:00", "09:30", "10:30", "12:30"]}
+              error={failed ? "Taken at 09:00" : undefined}
+              was={saved ? "09:00" : undefined}
+              readOnly={locked}
+            />
+            <SelectField label="Length" value="2 hours" values={["2 hours"]} readOnly={locked} />
           </div>
         </FieldGroup>
         <FieldGroup className="gap-3">
@@ -921,11 +1131,17 @@ function editForm(state: PanelState): Panel {
             value="Ana Vieira"
             values={instructors}
             error={failed ? "Teaches Group, Improver at 09:00." : undefined}
+            readOnly={locked}
           />
-          <SelectField label="Board" value="8'0 foam" values={["8'0 foam"]} />
+          <SelectField label="Board" value="8'0 foam" values={["8'0 foam"]} readOnly={locked} />
         </FieldGroup>
         <FieldGroup className="gap-3">
-          <NoteField />
+          <TextField
+            label="Note for the instructor"
+            value="First lesson. Can swim, gets nervous in big waves."
+            line="Shown to the instructor on the day."
+            readOnly={locked}
+          />
         </FieldGroup>
         {long && (
           <FieldGroup className="gap-3">
@@ -934,7 +1150,7 @@ function editForm(state: PanelState): Panel {
           </FieldGroup>
         )}
         <FieldGroup className="gap-3">
-          <SwitchField label="Send a confirmation" line="By email, once saved" on />
+          <SwitchField label="Send a confirmation" line="By email, once saved" on readOnly={locked} />
         </FieldGroup>
       </Body>
     ),
@@ -1003,7 +1219,7 @@ function filters(state: PanelState): Panel {
     children: (
       <Body>
         {state === "error" && (
-          <Alert>
+          <Alert variant="warning">
             <TriangleAlertIcon />
             <AlertDescription>Counts did not load. Filters still work; the number shows once you apply them.</AlertDescription>
           </Alert>
@@ -1016,7 +1232,7 @@ function filters(state: PanelState): Panel {
           </div>
         </Section>
         <Section title="Level">
-          <ToggleGroup multiple variant="outline" size="sm" aria-label="Level" defaultValue={["beginner"]}>
+          <ToggleGroup multiple variant="outline" size="sm" aria-label="Level" defaultValue={["beginner"]} className="flex-wrap">
             <ToggleGroupItem value="beginner">Beginner</ToggleGroupItem>
             <ToggleGroupItem value="improver">Improver</ToggleGroupItem>
             <ToggleGroupItem value="private">Private</ToggleGroupItem>
@@ -1072,13 +1288,15 @@ const slotRecord = `{
 // G Inspector: everything about one calendar slot.
 function inspector(state: PanelState): Panel {
   const foot = (disabled: boolean) => (
-    <Pair2>
-      <Button variant="secondary" disabled={disabled}>
-        <CopyIcon data-icon="inline-start" />
-        Duplicate
-      </Button>
-      <Button disabled={disabled}>Edit slot</Button>
-    </Pair2>
+    <WithHints>
+      <Pair2>
+        <Button variant="secondary" disabled={disabled}>
+          <CopyIcon data-icon="inline-start" />
+          Duplicate
+        </Button>
+        <Button disabled={disabled}>Edit slot</Button>
+      </Pair2>
+    </WithHints>
   )
   const panel = { title: "Slot", control: <IconAction label="More" icon={<MoreHorizontalIcon />} /> }
   if (state === "loading")
@@ -1107,32 +1325,61 @@ function inspector(state: PanelState): Panel {
       ),
     }
   const long = state === "scrolled"
+  const saved = state === "saved"
+  const past = state === "readonly"
+  const capacity = saved ? 10 : 8
   return {
     ...panel,
-    foot: foot(false),
+    control: past ? done : panel.control,
+    foot: saved ? (
+      <SavedFoot />
+    ) : past ? (
+      <Button variant="secondary">
+        <CopyIcon data-icon="inline-start" />
+        Duplicate
+      </Button>
+    ) : (
+      foot(false)
+    ),
     children: (
       <Body>
+        {saved && <SavedLine line="Capacity is now 10." />}
+        {past && <ReadOnlyNote line="Slots in the past are read only." />}
         <div className="flex flex-col gap-1">
-          <Name>Sat 5 Dec, 10:30</Name>
+          <Text variant="title">Sat 5 Dec, 10:30</Text>
           <Text>Group lesson, Improver, 2 hours</Text>
         </div>
-        <Section title="Capacity" end={<Count>6 of 8</Count>}>
+        <Section
+          title="Capacity"
+          end={
+            <div className="flex items-center gap-1.5">
+              <Count>6 of {capacity}</Count>
+              {saved && <Was>8</Was>}
+            </div>
+          }
+        >
           <div className="flex flex-col gap-2">
-            <Meter aria-label="Places taken" value={6} max={8} valueText="6 of 8" />
-            <Text variant="small">2 places left, 1 on the wait list</Text>
+            <Meter aria-label="Places taken" value={6} max={capacity} valueText={`6 of ${capacity}`} />
+            <Text variant="small">{saved ? "4 places left, 1 on the wait list" : "2 places left, 1 on the wait list"}</Text>
           </div>
         </Section>
         <Section title="Properties">
-          <DescriptionList layout="columns" className="grid-cols-2">
+          <DescriptionList layout="half">
             <Pair term="ID">
-              <Mono>slot_7f3a92</Mono>
+              <Text inline mono>
+                slot_7f3a92
+              </Text>
               <CopyButton value="slot_7f3a92" label="Copy ID" size="icon-xs" />
             </Pair>
             <Pair term="Created">
-              <Mono>28 Nov 2026, 14:02</Mono>
+              <Text inline mono>
+                28 Nov 2026, 14:02
+              </Text>
             </Pair>
             <Pair term="Updated">
-              <Mono>2 Dec 2026, 06:10</Mono>
+              <Text inline mono>
+                2 Dec 2026, 06:10
+              </Text>
             </Pair>
             <Pair term="Source">
               <RefreshCwIcon />
@@ -1164,16 +1411,26 @@ function inspector(state: PanelState): Panel {
   }
 }
 
-// H File preview: the signed waiver.
+// H File preview: the signed waiver, wide, on a sheet of paper.
 function filePreview(state: PanelState): Panel {
   const foot = (disabled: boolean) => (
-    <Pair2>
-      <Button variant="secondary" disabled={disabled}>
-        <LinkIcon data-icon="inline-start" />
-        Copy link
-      </Button>
-      <Button disabled={disabled}>Download</Button>
-    </Pair2>
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <Hints
+        hints={[
+          { keys: ["←", "→"], label: "Page" },
+          { keys: ["↑", "↓"], label: "Document" },
+        ]}
+      />
+      <div className="flex items-center gap-2">
+        <Button variant="secondary" disabled={disabled}>
+          Ask to sign again
+        </Button>
+        <Button disabled={disabled}>
+          <DownloadIcon data-icon="inline-start" />
+          Download
+        </Button>
+      </div>
+    </div>
   )
   const panel = { title: "Waiver", control: <IconAction label="Open in a new tab" icon={<ExternalLinkIcon />} /> }
   if (state === "loading")
@@ -1182,8 +1439,13 @@ function filePreview(state: PanelState): Panel {
       foot: foot(true),
       children: (
         <Body>
-          <Skeleton className="h-96 w-full" />
-          <SkPairs rows={4} />
+          <Card look="paper">
+            <SkLines rows={12} />
+          </Card>
+          <div className="grid grid-cols-2 gap-6">
+            <SkPairs rows={3} />
+            <SkRows rows={3} />
+          </div>
         </Body>
       ),
     }
@@ -1221,72 +1483,65 @@ function filePreview(state: PanelState): Panel {
         />
       ),
     }
-  const long = state === "scrolled"
   return {
     ...panel,
     foot: foot(false),
     children: (
       <Body>
-        <div className="flex flex-col gap-2">
-          <Paper>
-            <div className="flex flex-col gap-1">
-              <Text variant="small">Maré Surf School</Text>
-              <Text variant="strong">Liability waiver and photo consent</Text>
-            </div>
-            <div className="flex flex-col gap-2 py-2">
-              <Skeleton className="h-2 w-full" />
-              <Skeleton className="h-2 w-full" />
-              <Skeleton className="h-2 w-5/6" />
-              <Skeleton className="h-2 w-full" />
-              <Skeleton className="h-2 w-full" />
-              <Skeleton className="h-2 w-2/3" />
-              <Skeleton className="h-2 w-full" />
-              <Skeleton className="h-2 w-full" />
-              <Skeleton className="h-2 w-1/2" />
-            </div>
-            <div className="flex flex-col gap-1 pt-4">
-              <Text variant="strong">Marta Silva</Text>
-              <Separator />
-              <Text variant="small">
-                <Mono>Signed digitally, 28 Nov 2026</Mono>
+        <Card look="paper">
+          <div className="flex flex-col gap-4">
+            <div className="flex items-baseline justify-between gap-3">
+              <Text variant="strong">Maré Surf Schools, liability waiver</Text>
+              <Text variant="small" className="whitespace-nowrap">
+                Page 1 of 2
               </Text>
             </div>
-          </Paper>
-          <div className="flex items-center justify-between">
-            <Text variant="small">Page 1 of 2</Text>
-            <Button variant="ghost" size="icon-sm" aria-label="Next page">
-              <ChevronRightIcon />
-            </Button>
+            <Text variant="reading">
+              I, Marta Silva, take part in surf lessons with Maré at any of its six schools. I know surfing is a sport in the sea, with
+              waves, currents, rocks and other surfers, and that it can hurt me.
+            </Text>
+            <Text variant="reading">
+              I can swim 50 metres without help. I will follow the instructor, stay inside the area they set, and leave the water when
+              they say. Maré may stop or move a lesson for the weather.
+            </Text>
+            <Text variant="reading">I have told Maré about anything that affects my health in the water: none.</Text>
+            <div className="grid grid-cols-2 gap-6 pt-4">
+              <Signature name="Marta Silva" line="Signed, Sat 28 Nov 2026, 14:02" />
+              <Signature name="Ribeira d'Ilhas" line="School" />
+            </div>
           </div>
+        </Card>
+        <div className="grid grid-cols-2 gap-6">
+          <DescriptionList>
+            <Pair term="File">
+              <Waiver line="PDF, 2 pages, 184 KB" />
+            </Pair>
+            <Pair term="Valid to" numeric>
+              31 Dec 2026
+            </Pair>
+            <Pair term="Signed from">Phone, Lisbon</Pair>
+          </DescriptionList>
+          <Timeline>
+            <TimelineGroup label="Versions">
+              <Entry mark={<StatusDot tone="success" />} time="28 Nov" dateTime="2026-11-28" title="2026 signed" />
+              <Entry mark={<StatusDot tone="neutral" />} time="27 Nov" dateTime="2026-11-27" title="2026 sent" />
+              <Entry mark={<StatusDot tone="neutral" />} time="31 Dec" dateTime="2025-12-31" title="2025 ended" />
+            </TimelineGroup>
+          </Timeline>
         </div>
-        <DescriptionList layout="columns" className="grid-cols-2">
-          <Pair term="File">
-            <Mono>waiver-marta-silva.pdf</Mono>
-          </Pair>
-          <Pair term="Size">184 KB, 2 pages</Pair>
-          <Pair term="Signed">
-            <Mono>28 Nov 2026, 14:02</Mono>
-          </Pair>
-          <Pair term="By">
-            <Person initials="MS" name="Marta Silva" />
-          </Pair>
-        </DescriptionList>
-        {long && (
-          <Section title="Versions">
-            <ItemGroup className="-mx-3">
-              <Lesson title="Version 2, signed" line="28 Nov, 14:02, by Marta Silva" end={<Badge variant="secondary">Current</Badge>} />
-              <Item size="sm">
-                <ItemContent>
-                  <ItemTitle>Version 1, sent</ItemTitle>
-                  <ItemDescription>27 Nov, 21:15, by email</ItemDescription>
-                </ItemContent>
-              </Item>
-            </ItemGroup>
-          </Section>
-        )}
       </Body>
     ),
   }
+}
+
+function Signature({ name, line }: { name: string; line: string }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <Text variant="strong">{name}</Text>
+      <Separator />
+      <Text variant="small">{line}</Text>
+    </div>
+  )
 }
 
 function Picked({ name, line, end }: { name: string; line: string; end: React.ReactNode }) {
@@ -1398,15 +1653,18 @@ function multiSelect(state: PanelState): Panel {
       ),
     }
   const long = state === "scrolled"
+  const saved = state === "saved"
+  const moved = "Sun 6 Dec"
   return {
     ...panel,
-    foot: foot(false),
+    foot: saved ? <SavedFoot /> : foot(false),
     children: (
       <Body>
+        {saved && <SavedLine line="3 bookings moved to Sun 6 Dec. Each student has an email." />}
         <ItemGroup className="-mx-3">
           <Picked
             name="Marta Silva"
-            line="Sat 5 Dec, 10:30, Group"
+            line={saved ? `${moved}, 10:30, Group` : "Sat 5 Dec, 10:30, Group"}
             end={
               <Badge look="status" tone="success">
                 Confirmed
@@ -1415,7 +1673,7 @@ function multiSelect(state: PanelState): Panel {
           />
           <Picked
             name="Leonor Santos"
-            line="Sat 5 Dec, 10:30, Group"
+            line={saved ? `${moved}, 10:30, Group` : "Sat 5 Dec, 10:30, Group"}
             end={
               <Badge look="status" tone="warning">
                 Pending
@@ -1424,7 +1682,7 @@ function multiSelect(state: PanelState): Panel {
           />
           <Picked
             name="Duarte Nunes"
-            line="Sat 5 Dec, 12:30, Private"
+            line={saved ? `${moved}, 12:30, Private` : "Sat 5 Dec, 12:30, Private"}
             end={
               <Badge look="status" tone="success">
                 Confirmed
@@ -1433,13 +1691,21 @@ function multiSelect(state: PanelState): Panel {
           />
         </ItemGroup>
         <Section title="Together">
-          <DescriptionList layout="columns" className="grid-cols-2">
+          <DescriptionList layout="half">
             <Pair term="Total" numeric>
               €135.00
             </Pair>
             <Pair term="Paid">2 of 3</Pair>
             <Pair term="Instructors">Ana Vieira, Miguel Costa</Pair>
-            <Pair term="Day">Sat 5 Dec</Pair>
+            <Pair term="Day">
+              {saved ? (
+                <>
+                  {moved} <Was>Sat 5 Dec</Was>
+                </>
+              ) : (
+                "Sat 5 Dec"
+              )}
+            </Pair>
           </DescriptionList>
         </Section>
         <Section title="Actions">
@@ -1455,16 +1721,12 @@ function multiSelect(state: PanelState): Panel {
               </>
             )}
             <Separator className="my-2" />
-            <Item size="sm" render={<button type="button" />}>
+            <Item size="sm" variant="destructive" render={<button type="button" />}>
               <ItemMedia variant="icon">
-                <Ink tone="destructive">
-                  <TrashIcon />
-                </Ink>
+                <TrashIcon />
               </ItemMedia>
               <ItemContent>
-                <ItemTitle>
-                  <Ink tone="destructive">Cancel 3 bookings</Ink>
-                </ItemTitle>
+                <ItemTitle>Cancel 3 bookings</ItemTitle>
               </ItemContent>
             </Item>
           </ItemGroup>
@@ -1477,13 +1739,8 @@ function multiSelect(state: PanelState): Panel {
 // November's takings by day, €12,480 in all; Sat 28 Nov is the highlighted day.
 const november = [640, 330, 260, 300, 280, 320, 760, 640, 270, 290, 305, 275, 315, 760, 640, 265, 295, 285, 300, 280, 760, 640, 290, 310, 270, 290, 290, 890, 640, 290]
 const highlighted = 28
-const revenueData = november.map((amount, index) =>
-  index + 1 === highlighted ? { day: index + 1, revenue: 0, highlight: amount } : { day: index + 1, revenue: amount, highlight: 0 }
-)
-const revenueConfig = {
-  revenue: { label: "Revenue", color: "var(--quiet-foreground)" },
-  highlight: { label: "Sat 28 Nov", color: "var(--primary)" },
-} satisfies ChartConfig
+const revenueData = november.map((revenue, index) => ({ day: index + 1, revenue }))
+const revenueConfig = { revenue: { label: "Revenue" } } satisfies ChartConfig
 
 // J Analytics: November's revenue.
 function analytics(state: PanelState): Panel {
@@ -1546,9 +1803,7 @@ function analytics(state: PanelState): Panel {
           <Text variant="small">November</Text>
           <div className="flex flex-wrap items-baseline gap-x-3">
             <Text variant="figure">€12,480</Text>
-            <Text>
-              <Ink tone="success">+8% on October</Ink>
-            </Text>
+            <Text tone="success">+8% on October</Text>
           </div>
         </div>
         <div className="flex flex-col gap-2">
@@ -1556,8 +1811,7 @@ function analytics(state: PanelState): Panel {
           <ChartContainer config={revenueConfig} className="h-32 w-full">
             <BarChart accessibilityLayer data={revenueData} margin={{ left: 20, right: 20 }}>
               <XAxis dataKey="day" ticks={[1, 15, 30]} interval={0} tickLine={false} axisLine={false} tickFormatter={(day: number) => `${day} Nov`} />
-              <Bar dataKey="revenue" stackId="day" fill="var(--color-revenue)" isAnimationActive={false} />
-              <Bar dataKey="highlight" stackId="day" fill="var(--color-highlight)" isAnimationActive={false} />
+              <ChartBar dataKey="revenue" highlight={highlighted - 1} />
             </BarChart>
           </ChartContainer>
         </div>
@@ -1628,11 +1882,13 @@ const declined = `{
 
 function LogLine({ time, level, source, message }: { time: string; level: LogLevel; source: string; message: string }) {
   return (
-    <Text variant="small" className="flex flex-wrap gap-x-2">
-      <Mono>{time}</Mono>
-      <Mono>{level === "INFO" ? level : <Ink tone={level === "WARN" ? "warning" : "destructive"}>{level}</Ink>}</Mono>
-      <Mono>{source}</Mono>
-      <Mono>{message}</Mono>
+    <Text variant="small" mono className="flex flex-wrap gap-x-2">
+      <Text inline>{time}</Text>
+      <Text inline tone={level === "WARN" ? "warning" : level === "ERROR" ? "destructive" : undefined}>
+        {level}
+      </Text>
+      <Text inline>{source}</Text>
+      <Text inline>{message}</Text>
     </Text>
   )
 }
@@ -1641,7 +1897,7 @@ function LogLine({ time, level, source, message }: { time: string; level: LogLev
 function logs(state: PanelState): Panel {
   const foot = (disabled: boolean) => (
     <div className="flex items-center justify-between gap-3">
-      <Text variant="small">Streaming, 1,284 lines today</Text>
+      <Text variant="quiet">Streaming, 1,284 lines today</Text>
       <Button variant="ghost" disabled={disabled}>
         <DownloadIcon data-icon="inline-start" />
         Download
@@ -1732,19 +1988,372 @@ function logs(state: PanelState): Panel {
   }
 }
 
+const schools = ["Ericeira", "Peniche", "Costa da Caparica", "Carcavelos", "Nazaré", "Sagres"]
+
+// L Access and roles: what one person in the team can see and do.
+function access(state: PanelState): Panel {
+  const panel = { title: "Access" }
+  const foot = (disabled: boolean) => (
+    <div className="flex flex-col gap-3">
+      <Button className="w-full" disabled={disabled}>
+        Save access
+      </Button>
+      <Text variant="quiet">Luísa sees the change the next time she opens Maré.</Text>
+    </div>
+  )
+  if (state === "loading")
+    return {
+      ...panel,
+      foot: foot(true),
+      children: (
+        <Body>
+          <SkPerson />
+          <div className="flex flex-col gap-2">
+            <Skeleton className="h-14 w-full" />
+            <Skeleton className="h-14 w-full" />
+            <Skeleton className="h-14 w-full" />
+          </div>
+          <SkSection>
+            <Skeleton className="h-14 w-full" />
+          </SkSection>
+          <SkSection>
+            <SkLines rows={4} />
+          </SkSection>
+        </Body>
+      ),
+    }
+  if (state === "empty")
+    return {
+      ...panel,
+      children: <Nothing icon={<UsersIcon />} title="No one selected" line="Pick a person in the team list to set what they can see and do." />,
+    }
+  if (state === "error")
+    return {
+      ...panel,
+      children: (
+        <Failed title="Could not load Luísa's access" line="Nothing was changed. Access loads again once the connection is back." code="Request 5b20c7e9" />
+      ),
+    }
+  const long = state === "scrolled"
+  const saved = state === "saved"
+  const locked = state === "readonly"
+  return {
+    ...panel,
+    control: locked ? done : undefined,
+    foot: saved ? <SavedFoot /> : locked ? undefined : foot(false),
+    children: (
+      <Body>
+        {saved && <SavedLine line="Luísa is Head coach at Sagres." />}
+        {locked && <ReadOnlyNote line="Admins are set by the owner. Ask Tomás Amaro to change this." />}
+        <div className="flex items-center gap-3">
+          <Avatar size="lg">
+            <AvatarFallback>LB</AvatarFallback>
+          </Avatar>
+          <div className="flex min-w-0 flex-col gap-1">
+            <Text variant="title">Luísa Brito</Text>
+            <Text variant="quiet">luisa@maresurf.pt, since March</Text>
+          </div>
+        </div>
+        <div className="flex flex-col gap-2">
+          <RadioGroup aria-label="Role" defaultValue="head" readOnly={locked}>
+            <RadioGroupCard value="instructor" title="Instructor" description="Their own lessons and students." />
+            <RadioGroupCard value="head" title="Head coach" description="Everything at the schools below." />
+            <RadioGroupCard value="admin" title="Admin" description="Every school, payouts and settings." />
+          </RadioGroup>
+          {saved && <Was>Instructor</Was>}
+        </div>
+        <Section title="Schools" end={<Text variant="small">1 of 6</Text>}>
+          <ToggleGroup multiple variant="outline" size="sm" aria-label="Schools" defaultValue={["Sagres"]} disabled={locked} className="flex-wrap">
+            {schools.map((school) => (
+              <ToggleGroupItem key={school} value={school}>
+                {school}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </Section>
+        <Section title="Can">
+          <div className="flex flex-col gap-3">
+            <SwitchField label="Edit and move lessons" on readOnly={locked} />
+            <SwitchField label="Cancel lessons and refund" on={false} readOnly={locked} />
+            <SwitchField label="See payouts" on={false} readOnly={locked} />
+            <SwitchField label="Message students" on readOnly={locked} />
+          </div>
+        </Section>
+        {long && (
+          <Section title="Changes">
+            <Timeline>
+              <ol className="flex flex-col">
+                <Entry mark={<Face initials="AV" />} time="12 Nov" dateTime="2026-11-12" title="Head coach, set by Ana Vieira" />
+                <Entry mark={<Face initials="TA" />} time="3 Mar" dateTime="2026-03-03" title="Instructor, set by Tomás Amaro" />
+                <Entry mark={<Face initials="TA" />} time="3 Mar" dateTime="2026-03-03" title="Invited by Tomás Amaro" />
+              </ol>
+            </Timeline>
+          </Section>
+        )}
+      </Body>
+    ),
+  }
+}
+
+const week: { day: string; lessons: string[] }[] = [
+  { day: "Mon", lessons: ["09:00 Beginner, 6"] },
+  { day: "Tue", lessons: ["08:30 Improver, 4", "15:00 Private"] },
+  { day: "Wed", lessons: ["09:00 Improver, 5"] },
+  { day: "Thu", lessons: [] },
+  { day: "Fri", lessons: ["10:30 Beginner, 8"] },
+  { day: "Sat", lessons: ["09:00 Beginner, 8", "12:30 Beginner, 6"] },
+  { day: "Sun", lessons: ["12:30 Beginner, 4"] },
+]
+
+// M Nested record: an instructor, opened from inside a booking.
+function nestedRecord(state: PanelState, context: PanelContext): Panel {
+  const panel = { title: "Miguel Costa" }
+  const foot = (disabled: boolean) => (
+    <WithHints>
+      <Pair2>
+        <Button variant="secondary" disabled={disabled}>
+          Open schedule
+        </Button>
+        <Button disabled={disabled}>Message Miguel</Button>
+      </Pair2>
+    </WithHints>
+  )
+  if (state === "loading")
+    return {
+      ...panel,
+      foot: foot(true),
+      children: (
+        <Body>
+          <Skeleton className="h-3 w-48" />
+          <SkName />
+          <SkLines rows={7} />
+          <SkSection>
+            <SkLines rows={3} />
+          </SkSection>
+        </Body>
+      ),
+    }
+  if (state === "empty")
+    return {
+      ...panel,
+      children: <Nothing icon={<UserIcon />} title="No instructor selected" line="Pick an instructor to see their week, reviews and certificates." />,
+    }
+  if (state === "error")
+    return {
+      ...panel,
+      children: <Failed title="Could not load Miguel Costa" line="The schedule service did not answer. The rest of Maré works." code="Request a41f9d02" />,
+    }
+  const long = state === "scrolled"
+  const locked = state === "readonly"
+  const back = (event: React.MouseEvent) => {
+    event.preventDefault()
+    context.open("a")
+  }
+  return {
+    ...panel,
+    control: locked ? done : undefined,
+    foot: locked ? <Button variant="secondary">Message Ana</Button> : foot(false),
+    children: (
+      <Body>
+        {locked && <ReadOnlyNote line="Miguel's week is set by the head office. Changes go through Ana Vieira." />}
+        <div className="flex flex-col gap-3">
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink href="#" onClick={back}>
+                  Ericeira
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbLink href="#" onClick={back}>
+                  Instructors
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>Miguel Costa</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+          <Text variant="quiet">Head coach, Ericeira</Text>
+        </div>
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <Text variant="figure">9</Text>
+            <Text>lessons this week, 41 students</Text>
+          </div>
+          <div className="flex flex-col gap-2">
+            {week.map((day) => (
+              <div key={day.day} className="flex items-start gap-3">
+                <Text className="w-8 shrink-0">{day.day}</Text>
+                {day.lessons.length ? (
+                  <div className="flex min-w-0 flex-wrap gap-1.5">
+                    {day.lessons.map((lesson) => (
+                      <Badge key={lesson} variant="outline">
+                        {lesson}
+                      </Badge>
+                    ))}
+                  </div>
+                ) : (
+                  <Text variant="quiet">Day off</Text>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+        <Section title="Reviews" end={<RatingDisplay value={5} />}>
+          <div className="flex flex-col gap-4">
+            <Quote line={quote} by="Marta Silva, Mon 30 Nov" />
+            {long && (
+              <>
+                <Quote line={"“Patient with the nervous ones. Always checks the rip first.”"} by="Leonor Santos, Sat 28 Nov" />
+                <Quote line={"“Booked again for the whole family.”"} by="Duarte Nunes, Sun 22 Nov" />
+              </>
+            )}
+          </div>
+        </Section>
+        <Section title="Certified">
+          <div className="flex flex-wrap gap-1.5">
+            <Badge variant="outline">ISA Level 2</Badge>
+            <Badge variant="outline">Lifeguard, to Mar 2027</Badge>
+            <Badge variant="outline">First aid</Badge>
+          </div>
+        </Section>
+      </Body>
+    ),
+  }
+}
+
+// N Cancel with hold: cancelling one booking, held to confirm.
+function cancelBooking(state: PanelState): Panel {
+  const panel = { title: "Cancel booking" }
+  const foot = (disabled: boolean) => (
+    <div className="flex flex-col gap-3">
+      <Pair2>
+        <Button variant="ghost" disabled={disabled}>
+          Keep booking
+        </Button>
+        <HoldToConfirm tone="danger" aria-label="Hold to cancel the booking" doneLabel="Cancelled" disabled={disabled}>
+          Hold to cancel
+        </HoldToConfirm>
+      </Pair2>
+      <Text variant="quiet">This cannot be undone. Francisco can book again.</Text>
+    </div>
+  )
+  if (state === "loading")
+    return {
+      ...panel,
+      foot: foot(true),
+      children: (
+        <Body>
+          <SkName />
+          <SkSection>
+            <div className="flex flex-col gap-2">
+              <Skeleton className="h-14 w-full" />
+              <Skeleton className="h-14 w-full" />
+              <Skeleton className="h-14 w-full" />
+            </div>
+          </SkSection>
+          <SkFields rows={1} />
+        </Body>
+      ),
+    }
+  if (state === "empty")
+    return { ...panel, children: <Nothing icon={<CalendarIcon />} title="No booking to cancel" line="Pick a booking in the table first." /> }
+  const failed = state === "error"
+  const long = state === "scrolled"
+  const saved = state === "saved"
+  return {
+    ...panel,
+    foot: saved ? <SavedFoot by="Cancelled by you at 06:21" undo={false} action="Close" /> : foot(false),
+    children: (
+      <Body>
+        {failed && (
+          <Alert variant="destructive">
+            <TriangleAlertIcon />
+            <AlertTitle>Not cancelled.</AlertTitle>
+            <AlertDescription>The refund failed because the card has expired. Keep it as credit, or try again.</AlertDescription>
+          </Alert>
+        )}
+        {saved && <SavedLine line="Cancelled. €120 goes back to Francisco's card in 3 to 5 days." />}
+        <div className="flex flex-col gap-1">
+          <Text variant="quiet">Wed 2 Dec, Private lesson, Nazaré</Text>
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <Text variant="figure">14:00</Text>
+            <Text variant="strong">Francisco Almeida</Text>
+          </div>
+        </div>
+        <Text>Vasco Reis keeps the slot free for someone else.</Text>
+        <Section title="Money back">
+          <RadioGroup aria-label="Money back" defaultValue="refund">
+            <RadioGroupCard value="refund" title="Refund €120 to the card" description="Back in 3 to 5 days" aria-invalid={failed || undefined} />
+            <RadioGroupCard value="credit" title="Keep €120 as credit" description="For any lesson until June" />
+            <RadioGroupCard value="none" title="No refund" description="Inside 24 hours of the lesson" />
+          </RadioGroup>
+        </Section>
+        <FieldGroup className="gap-3">
+          <TextField label="Reason, for Francisco" value="The swell at Nazaré is over 4 m on Wednesday. Too big for a first private lesson." />
+          <SwitchField label="Email Francisco" on />
+        </FieldGroup>
+        {long && (
+          <Section title="Booking">
+            <DescriptionList layout="half">
+              <Pair term="Instructor">Vasco Reis</Pair>
+              <Pair term="Booked">Fri 27 Nov, by phone</Pair>
+              <Pair term="Paid">€120, card ending 0417</Pair>
+              <Pair term="Reference">
+                <Text inline mono>
+                  MR-2077
+                </Text>
+              </Pair>
+            </DescriptionList>
+          </Section>
+        )}
+      </Body>
+    ),
+  }
+}
+
 const panelKinds: PanelKind[] = [
-  { value: "a", letter: "A", name: "Record details", panel: recordDetails },
-  { value: "b", letter: "B", name: "Person", panel: person },
+  { value: "a", letter: "A", name: "Record details", step: { at: 3, of: 14 }, saved: true, readonly: true, panel: recordDetails },
+  { value: "b", letter: "B", name: "Person", step: { at: 12, of: 86 }, saved: true, readonly: true, panel: person },
   { value: "c", letter: "C", name: "Activity timeline", panel: activity },
   { value: "d", letter: "D", name: "Comments", panel: comments },
-  { value: "e", letter: "E", name: "Edit form", panel: editForm },
+  { value: "e", letter: "E", name: "Edit form", saved: true, readonly: true, panel: editForm },
   { value: "f", letter: "F", name: "Filters", panel: filters },
-  { value: "g", letter: "G", name: "Inspector", panel: inspector },
-  { value: "h", letter: "H", name: "File preview", panel: filePreview },
-  { value: "i", letter: "I", name: "Multi-select", panel: multiSelect },
-  { value: "j", letter: "J", name: "Analytics", panel: analytics },
+  { value: "g", letter: "G", name: "Inspector", step: { at: 4, of: 9 }, saved: true, readonly: true, panel: inspector },
+  { value: "h", letter: "H", name: "File preview", width: 560, step: { at: 1, of: 3 }, panel: filePreview },
+  { value: "i", letter: "I", name: "Multi-select", saved: true, panel: multiSelect },
+  { value: "j", letter: "J", name: "Analytics", width: 480, panel: analytics },
   { value: "k", letter: "K", name: "Logs", panel: logs },
+  { value: "l", letter: "L", name: "Access and roles", step: { at: 6, of: 8 }, saved: true, readonly: true, panel: access },
+  { value: "m", letter: "M", name: "Nested record", readonly: true, panel: nestedRecord },
+  { value: "n", letter: "N", name: "Cancel with hold", saved: true, panel: cancelBooking },
 ]
+
+// A kind's panel in a state, as the aside takes it: its width, its stepper
+// (the count moved by the table's row), Close; a state the kind does not
+// have says so in its body.
+function panelFor(kind: PanelKind, state: PanelState, context: PanelContext = resting): Panel {
+  const unused = (state === "saved" && !kind.saved) || (state === "readonly" && !kind.readonly)
+  const base = kind.panel(unused ? "default" : state, context)
+  const { step } = kind
+  const at = step ? Math.min(step.of, Math.max(1, step.at + context.step)) : 0
+  return {
+    ...base,
+    width: kind.width,
+    closable: true,
+    stepper: step && {
+      label: `${at} of ${step.of}`,
+      previousLabel: "Previous booking",
+      nextLabel: "Next booking",
+      onPrevious: () => context.move(-1),
+      onNext: () => context.move(1),
+    },
+    ...(unused && { foot: undefined, children: <Text variant="quiet">Not used for this kind.</Text> }),
+  }
+}
 
 // The table beside the panel: twelve Maré bookings, Marta Silva's selected.
 type Status = "Confirmed" | "Pending" | "Cancelled"
@@ -1777,21 +2386,50 @@ const nav = ["Overview", "Bookings", "Calendar", "Students", "Instructors", "Pay
 }))
 
 const kindItems = panelKinds.map((kind) => ({ value: kind.value, label: `${kind.letter} ${kind.name}` }))
+const stateItems = panelStates.map((state) => ({ value: state.value, label: state.label }))
+
+// Where ↑ and ↓ belong to the control itself (a field, a list, a group, the edge).
+const ownArrows =
+  "input, textarea, select, [contenteditable], [role=combobox], [role=listbox], [role=radiogroup], [role=slider], [role=separator], [role=menu], [role=menubar], [role=tablist], [role=toolbar], [data-slot=toggle-group], [data-slot=segmented-control]"
 
 function RightPanelsBlock() {
   const [kind, setKind] = React.useState("a")
   const [state, setState] = React.useState<PanelState>("default")
+  const [row, setRow] = React.useState(0)
+  const [asideOpen, setAsideOpen] = React.useState(true)
   const root = React.useRef<HTMLDivElement>(null)
   const current = panelKinds.find((each) => each.value === kind) ?? panelKinds[0]
+
+  const move = React.useCallback((by: number) => setRow((at) => Math.min(bookings.length - 1, Math.max(0, at + by))), [])
+  const context: PanelContext = { step: row, move, open: setKind }
 
   // Scrolled moves the aside's own body down, so its head shows the rule.
   React.useEffect(() => {
     const body = root.current?.querySelector<HTMLElement>('[data-slot="app-shell-aside"] [data-slot="scroll-progress-viewport"]')
     if (body) body.scrollTop = state === "scrolled" ? scrolledOffset : 0
-  }, [kind, state])
+  }, [kind, state, asideOpen])
+
+  // A row that had focus hands it to the newly selected row.
+  React.useEffect(() => {
+    const active = document.activeElement
+    if (!(active instanceof HTMLTableRowElement) || !root.current?.contains(active)) return
+    root.current.querySelector<HTMLElement>(`[data-booking="${row}"]`)?.focus({ preventScroll: true })
+  }, [row])
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const target = event.target
+    if (event.defaultPrevented || !(target instanceof Element) || !root.current?.contains(target)) return
+    if (event.key === "Escape" && asideOpen) {
+      event.preventDefault()
+      setAsideOpen(false)
+    } else if ((event.key === "ArrowUp" || event.key === "ArrowDown") && !target.closest(ownArrows)) {
+      event.preventDefault()
+      move(event.key === "ArrowUp" ? -1 : 1)
+    }
+  }
 
   return (
-    <div ref={root} className="flex h-full flex-col">
+    <div ref={root} className="flex h-full flex-col" onKeyDown={onKeyDown}>
       <div className="flex shrink-0 flex-wrap items-center gap-2 px-3 pt-3">
         <Select items={kindItems} value={kind} onValueChange={(value) => value && setKind(value)}>
           <SelectTrigger size="sm" aria-label="Panel">
@@ -1805,21 +2443,25 @@ function RightPanelsBlock() {
             ))}
           </SelectContent>
         </Select>
-        <SegmentedControl
-          size="sm"
-          aria-label="Panel state"
+        <Select
+          items={stateItems}
           value={state}
           onValueChange={(value) => {
             const next = panelStates.find((each) => each.value === value)
             if (next) setState(next.value)
           }}
         >
-          {panelStates.map((each) => (
-            <SegmentedControlItem key={each.value} value={each.value}>
-              {each.label}
-            </SegmentedControlItem>
-          ))}
-        </SegmentedControl>
+          <SelectTrigger size="sm" aria-label="Panel state">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {stateItems.map((each) => (
+              <SelectItem key={each.value} value={each.value}>
+                {each.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
       <div className="min-h-0 flex-1">
         <AppShell
@@ -1841,7 +2483,9 @@ function RightPanelsBlock() {
               <PageHeaderActions primary={{ label: "New booking", onClick: () => {} }} />
             </PageHeader>
           }
-          aside={current.panel(state)}
+          aside={panelFor(current, state, context)}
+          asideOpen={asideOpen}
+          onAsideOpenChange={setAsideOpen}
         >
           <Table bordered>
             <TableHeader>
@@ -1855,11 +2499,14 @@ function RightPanelsBlock() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {bookings.map((booking) => (
+              {bookings.map((booking, index) => (
                 <TableRow
                   key={booking.student}
-                  data-state={booking.student === "Marta Silva" ? "selected" : undefined}
-                  aria-selected={booking.student === "Marta Silva" ? true : undefined}
+                  data-booking={index}
+                  data-state={index === row ? "selected" : undefined}
+                  aria-selected={index === row ? true : undefined}
+                  tabIndex={index === row ? 0 : -1}
+                  onClick={() => setRow(index)}
                 >
                   <TableCell emphasis="strong">{booking.student}</TableCell>
                   <TableCell>
@@ -1885,5 +2532,5 @@ function RightPanelsBlock() {
   )
 }
 
-export { RightPanelsBlock, panelKinds, panelStates, scrolledOffset }
+export { RightPanelsBlock, panelFor, panelKinds, panelStates, scrolledOffset }
 export type { Panel, PanelKind, PanelState }

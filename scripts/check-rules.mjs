@@ -72,12 +72,6 @@ const allow = [
   { file: "src/components/ui/drawer.tsx", text: "[--bleed:3rem]", rule: "size", why: "Stock: the drawer's own sizing variables, read by its swipe code." },
   { file: "src/components/ui/drawer.tsx", text: "[--closed-transform:", rule: "size", why: "Stock: the drawer's closed position, 2px past the edge so its shadow hides too." },
   { file: "src/components/ui/animated-icon.tsx", text: "[transform-origin:8px_8px]", rule: "size", why: "The centre of the icon grid, in the icon's own 16 unit drawing, not a page size." },
-  // blocks: Batch 35's Right panels, the looks no piece has (Gaps in docs/briefs/REPORT-batch35.md)
-  { file: "src/components/blocks/right-panels.tsx", text: '<span className="text-base font-medium">', rule: "blocks", why: "A name at 16 medium (the brief's size); no piece or Text variant has it." },
-  { file: "src/components/blocks/right-panels.tsx", text: '<span className="font-mono">', rule: "blocks", why: "Codes, times and log lines in Geist Mono; no piece sets mono on a line of text." },
-  { file: "src/components/blocks/right-panels.tsx", text: 'tone === "success" ? "text-success-ink"', rule: "blocks", why: "Text in the status inks and cobalt (a rise, log levels, a mention, a destructive row); no piece takes a tone for plain text." },
-  { file: "src/components/blocks/right-panels.tsx", text: "rounded-xl border border-popover-border bg-popover", rule: "blocks", why: "A page preview on paper: the Popover's own surface classes; no piece is a paper sheet in the flow." },
-  { file: "src/components/blocks/right-panels.tsx", text: "<strong>", rule: "blocks", why: "Timeline Title's own API: the actor's name in strong, which the piece styles." },
 ]
 
 const files = []
