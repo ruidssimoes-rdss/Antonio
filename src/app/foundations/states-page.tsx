@@ -30,8 +30,6 @@ import { CopyClass } from "./type-copy"
 
 const keyboardOutline = "outline-(length:--size-focus) outline-offset-1 outline-ring outline-solid"
 const fieldFocus = "border-ring ring-3"
-// Read-only has no style in Input: this is the frame's proposal.
-const readOnlyProposal = "border-transparent bg-muted"
 
 type ButtonVariant = "default" | "secondary" | "outline" | "ghost" | "destructive"
 
@@ -132,10 +130,10 @@ function fieldRows(): StateRow[] {
       name: "Input",
       cells: [
         <Input key="rest" aria-label="Guest name" placeholder="Guest name" tabIndex={-1} className="w-38" />,
-        <Input key="focus" aria-label="Guest name" defaultValue="Inês" tabIndex={-1} className={cn("w-38", fieldFocus)} />,
-        <Input key="invalid" aria-label="Email" aria-invalid="true" defaultValue="ines@" tabIndex={-1} className="w-38" />,
-        <Input key="disabled" aria-label="Guest name" defaultValue="Inês Carvalho" disabled className="w-38" />,
-        <Input key="read-only" aria-label="Booking reference" defaultValue="BK-20931" readOnly tabIndex={-1} className={cn("w-38", readOnlyProposal)} />,
+        <Input key="focus" aria-label="Guest name" defaultValue="Tomás" tabIndex={-1} className={cn("w-38", fieldFocus)} />,
+        <Input key="invalid" aria-label="Email" aria-invalid="true" defaultValue="tomas@" tabIndex={-1} className="w-38" />,
+        <Input key="disabled" aria-label="Guest name" defaultValue="Tomás Amaro" disabled className="w-38" />,
+        <Input key="read-only" aria-label="Booking reference" defaultValue="BK-20931" readOnly tabIndex={-1} className="w-38" />,
       ],
     },
     {
@@ -145,7 +143,7 @@ function fieldRows(): StateRow[] {
         <MonthSelect key="focus" className={fieldFocus} />,
         <MonthSelect key="invalid" value={null} invalid />,
         <MonthSelect key="disabled" disabled />,
-        <MonthSelect key="read-only" readOnly className={readOnlyProposal} />,
+        <MonthSelect key="read-only" readOnly />,
       ],
     },
     {
@@ -323,8 +321,8 @@ function StatesPage() {
       state: "Read-only",
       classes: <CopyClass value="read-only:" />,
       does: values.inputHasReadOnly
-        ? "Input has a read-only style."
-        : "No style in Input. Shown here as a proposal: muted fill, no edge.",
+        ? `${values.selectHasReadOnly ? "Input and Select" : "Input"}: the muted fill and no edge. Focus brings the edge back with its ring.`
+        : "No style in Input.",
       uses: uses.readOnly,
     },
   ]

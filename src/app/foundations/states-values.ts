@@ -34,6 +34,7 @@ function joinNames(names: string[]) {
 function statesValues() {
   const button = read("src/components/ui/button.tsx")
   const input = read("src/components/ui/input.tsx")
+  const select = read("src/components/ui/select.tsx")
   const toggle = read("src/components/ui/toggle.tsx")
   const field = read("src/components/ui/field.tsx")
   const globals = read("src/app/globals.css")
@@ -69,6 +70,7 @@ function statesValues() {
   const busyPieces = filesWith(/aria-busy/)
   const buttonHasLoading = /aria-busy|loading/.test(button)
   const inputHasReadOnly = /read-only:/.test(input)
+  const selectHasReadOnly = /data-readonly:/.test(select)
 
   const uses = {
     hover: countUses(/hover:bg-muted(?![\w-])/g) + countUses(/hover:bg-tint-[\w-]+/g),
@@ -78,7 +80,7 @@ function statesValues() {
     disabled: countUses(new RegExp(`${escape(disabledClass)}(?![\\w-])`, "g")),
     invalid: countUses(/aria-invalid:border-destructive(?![\w-])/g),
     loading: countUses(/aria-busy/g),
-    readOnly: countUses(/read-only:/g),
+    readOnly: countUses(/read-only:|data-readonly:/g),
   }
 
   return {
@@ -96,6 +98,7 @@ function statesValues() {
     busyPieces: joinNames(busyPieces),
     buttonHasLoading,
     inputHasReadOnly,
+    selectHasReadOnly,
     uses,
   }
 }
