@@ -58,6 +58,7 @@
       "triggerId"
     ],
     "AlertDialogAction": [
+      "asChild",
       "className",
       "focusableWhenDisabled",
       "nativeButton",
@@ -67,6 +68,7 @@
       "variant"
     ],
     "AlertDialogCancel": [
+      "asChild",
       "className",
       "nativeButton",
       "render",
@@ -109,6 +111,7 @@
       "style"
     ],
     "AlertDialogTrigger": [
+      "asChild",
       "className",
       "handle",
       "id",
@@ -180,6 +183,10 @@
     "AppShellPhoneLayout": null,
     "AppShellTakeover": null
   },
+  "as-child.ts": {
+    "asChild": null,
+    "AsChild": null
+  },
   "aspect-ratio.tsx": {
     "AspectRatio": [
       "ratio"
@@ -192,6 +199,7 @@
       "state"
     ],
     "AttachmentAction": [
+      "asChild",
       "className",
       "focusableWhenDisabled",
       "nativeButton",
@@ -318,6 +326,7 @@
   },
   "badge.tsx": {
     "Badge": [
+      "asChild",
       "look",
       "render",
       "tone",
@@ -331,6 +340,7 @@
       "tone"
     ],
     "BannerAction": [
+      "asChild",
       "className",
       "focusableWhenDisabled",
       "nativeButton",
@@ -352,6 +362,7 @@
     "BreadcrumbEllipsis": [],
     "BreadcrumbItem": [],
     "BreadcrumbLink": [
+      "asChild",
       "render"
     ],
     "BreadcrumbList": [],
@@ -359,6 +370,7 @@
     "BreadcrumbSection": [],
     "BreadcrumbSeparator": [],
     "BreadcrumbSwitcher": [
+      "asChild",
       "children",
       "className",
       "closeDelay",
@@ -406,6 +418,7 @@
   },
   "button.tsx": {
     "Button": [
+      "asChild",
       "className",
       "focusableWhenDisabled",
       "nativeButton",
@@ -519,6 +532,7 @@
     "CarouselContent": [],
     "CarouselItem": [],
     "CarouselNext": [
+      "asChild",
       "className",
       "focusableWhenDisabled",
       "nativeButton",
@@ -528,6 +542,7 @@
       "variant"
     ],
     "CarouselPrevious": [
+      "asChild",
       "className",
       "focusableWhenDisabled",
       "nativeButton",
@@ -1211,6 +1226,7 @@
       "wrap"
     ],
     "CodeBlockCopyButton": [
+      "asChild",
       "className",
       "focusableWhenDisabled",
       "nativeButton",
@@ -1245,6 +1261,7 @@
       "style"
     ],
     "CollapsibleTrigger": [
+      "asChild",
       "className",
       "nativeButton",
       "render",
@@ -1474,6 +1491,7 @@
       "title"
     ],
     "ConfirmPopoverTrigger": [
+      "asChild",
       "className",
       "closeDelay",
       "delay",
@@ -1631,6 +1649,7 @@
       "style"
     ],
     "ContextMenuTrigger": [
+      "asChild",
       "className",
       "render",
       "style"
@@ -1664,6 +1683,7 @@
   },
   "copy-button.tsx": {
     "CopyButton": [
+      "asChild",
       "className",
       "focusableWhenDisabled",
       "label",
@@ -1766,6 +1786,7 @@
       "triggerId"
     ],
     "DialogClose": [
+      "asChild",
       "className",
       "nativeButton",
       "render",
@@ -1807,6 +1828,7 @@
       "style"
     ],
     "DialogTrigger": [
+      "asChild",
       "className",
       "handle",
       "id",
@@ -1858,6 +1880,7 @@
       "triggerId"
     ],
     "DrawerClose": [
+      "asChild",
       "className",
       "nativeButton",
       "render",
@@ -1897,6 +1920,7 @@
       "style"
     ],
     "DrawerTrigger": [
+      "asChild",
       "className",
       "handle",
       "id",
@@ -1960,6 +1984,7 @@
       "style"
     ],
     "DropdownMenuItem": [
+      "asChild",
       "className",
       "closeOnClick",
       "disabled",
@@ -2058,6 +2083,7 @@
       "style"
     ],
     "DropdownMenuTrigger": [
+      "asChild",
       "children",
       "className",
       "closeDelay",
@@ -2181,6 +2207,7 @@
       "value"
     ],
     "FilterClear": [
+      "asChild",
       "className",
       "focusableWhenDisabled",
       "nativeButton",
@@ -2221,6 +2248,7 @@
   "hold-to-confirm.tsx": {
     "HoldToConfirm": [
       "aria-label",
+      "asChild",
       "className",
       "doneLabel",
       "duration",
@@ -2255,6 +2283,7 @@
       "style"
     ],
     "HoverCardTrigger": [
+      "asChild",
       "className",
       "closeDelay",
       "delay",
@@ -2294,6 +2323,7 @@
       "align"
     ],
     "InputGroupButton": [
+      "asChild",
       "className",
       "focusableWhenDisabled",
       "nativeButton",
@@ -2337,6 +2367,7 @@
   },
   "item.tsx": {
     "Item": [
+      "asChild",
       "render",
       "size",
       "variant"
@@ -2438,6 +2469,7 @@
       "style"
     ],
     "MenubarItem": [
+      "asChild",
       "className",
       "closeOnClick",
       "disabled",
@@ -2553,6 +2585,7 @@
       "style"
     ],
     "MenubarTrigger": [
+      "asChild",
       "children",
       "className",
       "closeDelay",
@@ -2681,6 +2714,7 @@
     ],
     "NavigationMenuLink": [
       "active",
+      "asChild",
       "className",
       "closeOnClick",
       "render",
@@ -2836,6 +2870,7 @@
       "style"
     ],
     "PopoverTrigger": [
+      "asChild",
       "className",
       "closeDelay",
       "delay",
@@ -3345,6 +3380,7 @@
       "triggerId"
     ],
     "SheetClose": [
+      "asChild",
       "className",
       "nativeButton",
       "render",
@@ -3372,6 +3408,7 @@
       "style"
     ],
     "SheetTrigger": [
+      "asChild",
       "className",
       "handle",
       "id",
@@ -3407,6 +3444,7 @@
     ],
     "SidebarMenuBadge": [],
     "SidebarMenuButton": [
+      "asChild",
       "isActive",
       "render",
       "size",
@@ -3419,6 +3457,7 @@
     ],
     "SidebarMenuSub": [],
     "SidebarMenuSubButton": [
+      "asChild",
       "isActive",
       "render",
       "size"
@@ -3440,6 +3479,7 @@
       "style"
     ],
     "SidebarTrigger": [
+      "asChild",
       "className",
       "focusableWhenDisabled",
       "nativeButton",
@@ -3915,6 +3955,7 @@
       "timeout"
     ],
     "TooltipTrigger": [
+      "asChild",
       "className",
       "closeDelay",
       "closeOnClick",
@@ -3945,6 +3986,7 @@
       "style"
     ],
     "TraceCollapsibleTrigger": [
+      "asChild",
       "className",
       "nativeButton",
       "render",

@@ -6,6 +6,7 @@ import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+import { asChild, type AsChild } from "@/components/ui/as-child"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -604,18 +605,18 @@ const sidebarMenuButtonVariants = cva(
 )
 
 function SidebarMenuButton({
-  render,
   isActive = false,
   variant = "default",
   size = "default",
   tooltip,
   className,
-  ...props
-}: useRender.ComponentProps<"button"> &
+  ...rest
+}: AsChild<useRender.ComponentProps<"button">> &
   React.ComponentProps<"button"> & {
     isActive?: boolean
     tooltip?: string | React.ComponentProps<typeof TooltipContent>
   } & VariantProps<typeof sidebarMenuButtonVariants>) {
+  const { render, ...props } = asChild(rest)
   const { isMobile, state } = useSidebar()
   const anchor = useSidebarRailAnchor()
   const comp = useRender({
@@ -773,16 +774,16 @@ function SidebarMenuSubItem({
 }
 
 function SidebarMenuSubButton({
-  render,
   size = "md",
   isActive = false,
   className,
-  ...props
-}: useRender.ComponentProps<"a"> &
+  ...rest
+}: AsChild<useRender.ComponentProps<"a">> &
   React.ComponentProps<"a"> & {
     size?: "sm" | "md"
     isActive?: boolean
   }) {
+  const { render, ...props } = asChild(rest)
   return useRender({
     defaultTagName: "a",
     props: mergeProps<"a">(

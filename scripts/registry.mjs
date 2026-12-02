@@ -17,7 +17,7 @@
 // purpose, edit the snapshot by hand in the same commit: that edit is the
 // sign Rui agreed.
 //
-// Also built here: antonio-theme (every token from globals.css), the Inter
+// Also built here: antonio-theme (globals.css as one file, antonio.css), the Inter
 // font, antonio-icons, antonio-brand (a starter brand.css), antonio-check
 // (the safe update check, scripts/antonio-check.mjs) and antonio-all (every
 // piece in one command).
@@ -204,7 +204,62 @@ function theme() {
   return { cssVars, css }
 }
 
-const { cssVars, css } = theme()
+const { cssVars } = theme()
+
+// The theme as one file, antonio.css: globals.css as written, comments and
+// all, less the site's own rules and the Tailwind import (the app's
+// globals.css imports Tailwind, then this file). It is written whole into
+// the app, never merged into the app's CSS, so the app's own tokens are
+// never rewritten and the nested variants (hover, motion) land exactly as
+// they are here.
+function topLevel(css) {
+  const nodes = []
+  let i = 0
+  let start = 0
+  while (i < css.length) {
+    if (css.startsWith("/*", i)) {
+      i = css.indexOf("*/", i + 2) + 2
+      continue
+    }
+    if (css[i] === ";" || css[i] === "{") {
+      let j = i + 1
+      if (css[i] === "{") {
+        let depth = 1
+        while (depth > 0 && j < css.length) {
+          if (css.startsWith("/*", j)) {
+            j = css.indexOf("*/", j + 2) + 2
+            continue
+          }
+          if (css[j] === "{") depth++
+          else if (css[j] === "}") depth--
+          j++
+        }
+      }
+      const text = css.slice(start, j)
+      const head = text.replace(/\/\*[\s\S]*?\*\//g, "").trim()
+      nodes.push({ text, head })
+      i = start = j
+      continue
+    }
+    i++
+  }
+  return nodes
+}
+
+const siteOnlyRule = /data-site|data-page-nav|view-transition|scrollbar|@keyframes page-|brand-sample|^html\s*\{|@import "tailwindcss"/
+const themeCss = `/* António theme. Written by the António installer: never edit this file.
+   An app's own accent goes in brand.css, imported after this file; the app's
+   own tokens live in its globals.css. Credits and licences:
+   ${siteUrl}/credits */
+${topLevel(read("src/app/globals.css"))
+  .filter((node) => !siteOnlyRule.test(node.head))
+  .map((node) => node.text)
+  .join("")
+  .replace(/^\s+/, "\n")
+  .replace(/\n{3,}/g, "\n\n")
+  .trimEnd()}
+`
+writeFileSync(join(root, "scripts/antonio.css"), themeCss)
 
 // The brand starter: an app sets --brand and --brand-foreground, Day and
 // Night, and they take the place of the tokens that carry an accent. Until
@@ -255,13 +310,12 @@ const items = []
 items.push(
   {
     name: "antonio-theme",
-    type: "registry:theme",
+    type: "registry:item",
     title: "António theme",
-    description: `Every António token, Day and Night: the warm grey scale, colours, radii, type sizes, the motion curves and durations, the Night ceiling, the custom variants and the focus rules. António is built on open source work: the credits and licences are at ${siteUrl}/credits.`,
+    description: `Every António token, Day and Night, in one file, antonio.css: the warm grey scale, colours, radii, type sizes, the motion curves and durations, the Night ceiling, the custom variants and the focus rules. The app's globals.css imports it right after Tailwind: @import "./antonio.css". It is never merged into the app's own CSS. António is built on open source work: the credits and licences are at ${siteUrl}/credits.`,
     dependencies: ["tw-animate-css", "shadcn"].map((name) => `${name}@${pkg.dependencies[name] ?? pkg.devDependencies[name]}`),
-    registryDependencies: [`${ns}/antonio-font`, `${ns}/utils`],
-    cssVars,
-    css,
+    registryDependencies: [`${ns}/utils`],
+    files: [{ path: "scripts/antonio.css", type: "registry:file", target: "~/src/app/antonio.css" }],
   },
   {
     name: "antonio-font",
@@ -480,4 +534,7 @@ for (const { type, ...item } of items) {
   writeFileSync(join(root, `public/r/${item.name}.json`), `${JSON.stringify(built, null, 2)}\n`)
 }
 writeFileSync(snapshotPath, `${JSON.stringify(api, null, 2)}\n`)
+// The installer, served beside the registry so node can run it from the
+// site until it is on npm (installerFrom in src/app/get-started/install.ts).
+writeFileSync(join(root, "public/antonio-ui.mjs"), read("packages/cli/bin/antonio-ui.mjs"))
 console.log(`registry: ${items.length} items in public/r; API snapshot in docs/api-snapshot.json`)

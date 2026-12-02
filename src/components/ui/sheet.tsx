@@ -4,6 +4,7 @@ import * as React from "react"
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
 import { cn } from "cn"
 
+import { asChild, type AsChild } from "@/components/ui/as-child"
 import { Button } from "@/components/ui/button"
 import { useStageTheme, withStageTheme } from "@/components/ui/stage-theme"
 import { XIcon } from "@/components/icons"
@@ -12,12 +13,12 @@ function Sheet({ ...props }: SheetPrimitive.Root.Props) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
 }
 
-function SheetTrigger({ ...props }: SheetPrimitive.Trigger.Props) {
-  return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />
+function SheetTrigger(props: AsChild<SheetPrimitive.Trigger.Props>) {
+  return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...asChild(props)} />
 }
 
-function SheetClose({ ...props }: SheetPrimitive.Close.Props) {
-  return <SheetPrimitive.Close data-slot="sheet-close" {...props} />
+function SheetClose(props: AsChild<SheetPrimitive.Close.Props>) {
+  return <SheetPrimitive.Close data-slot="sheet-close" {...asChild(props)} />
 }
 
 function SheetPortal({ className, ...props }: SheetPrimitive.Portal.Props) {
