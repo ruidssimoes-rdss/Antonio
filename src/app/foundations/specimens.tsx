@@ -1,104 +1,18 @@
 import type { ReactNode } from "react"
 import { cn } from "cn"
 
-import {
-  BellIcon,
-  BookmarkIcon,
-  CodeIcon,
-  CopyIcon,
-  EyeIcon,
-  LayersIcon,
-  MoonIcon,
-  PaletteIcon,
-  PencilIcon,
-  SearchIcon,
-  SunIcon,
-  TrashIcon,
-} from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Slider } from "@/components/ui/slider"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
 import { Row } from "@/app/library/demos/row"
 
-import { IconBrowser } from "./icon-browser"
 import { theme } from "./theme"
 
 // One foundation page's stage content each, drawn from the theme.
 
 function Caption({ children, className }: { children: ReactNode; className?: string }) {
   return <p className={cn("text-xs text-muted-foreground", className)}>{children}</p>
-}
-
-// Icons ---------------------------------------------------------------------
-
-const icons = [
-  PaletteIcon,
-  SearchIcon,
-  BellIcon,
-  BookmarkIcon,
-  CopyIcon,
-  PencilIcon,
-  TrashIcon,
-  EyeIcon,
-  SunIcon,
-  MoonIcon,
-  LayersIcon,
-  CodeIcon,
-]
-
-function IconsSpecimen() {
-  const sizes = [
-    { px: 14, className: "[&_svg]:size-3.5" },
-    { px: 16, className: "[&_svg]:size-4" },
-    { px: 24, className: "[&_svg]:size-6" },
-  ]
-  return (
-    <div className="flex flex-col">
-      {sizes.map(({ px: size, className }) => (
-        <Row key={size} label={String(size)}>
-          <div className={cn("flex min-h-7 flex-wrap items-center gap-5", className)}>
-            {icons.map((Icon, i) => (
-              <Icon key={i} />
-            ))}
-          </div>
-        </Row>
-      ))}
-      <Row label="Stroke: 1px at any size">
-        <div className="flex min-h-7 items-center gap-5">
-          <PaletteIcon className="size-4" />
-          <PaletteIcon className="size-12" />
-        </div>
-      </Row>
-      <Row label="In a Button">
-        <div className="flex flex-wrap items-center gap-3">
-          <Button variant="secondary">
-            <PencilIcon data-icon="inline-start" />
-            Edit lesson
-          </Button>
-          <Button variant="secondary" size="sm">
-            <CopyIcon data-icon="inline-start" />
-            Copy link
-          </Button>
-        </div>
-      </Row>
-      <Row label="Icon only: give it a name">
-        <div className="flex flex-col items-start gap-2.5">
-          <Tooltip>
-            <TooltipTrigger render={<Button variant="ghost" size="icon" aria-label="Delete booking" />}>
-              <TrashIcon />
-            </TooltipTrigger>
-            <TooltipContent>Delete booking</TooltipContent>
-          </Tooltip>
-          <Caption>An icon only Button needs an accessible name: aria-label, and the same words in its Tooltip.</Caption>
-        </div>
-      </Row>
-      <Row label="Every icon">
-        <IconBrowser />
-      </Row>
-    </div>
-  )
 }
 
 // Elevation -----------------------------------------------------------------
@@ -205,7 +119,6 @@ function DayAndNightSpecimen() {
 }
 
 export {
-  IconsSpecimen,
   ElevationSpecimen,
   DayAndNightSpecimen,
 }
