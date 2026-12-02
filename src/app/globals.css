@@ -494,6 +494,55 @@
   --bubble-tint-hover: oklch(from var(--primary) 0.35 calc(c * 0.5) h);
 }
 
+/* The António Orb (src/components/ui/orb.tsx). Three colours per tone, a
+   Day and a Night side. --orb-mode 1 paints like pigment on paper, 0 glows
+   like light on the dark page. --orb-grain is on in Day only: texture stays
+   off dark fills. Night colours stay at or under the ceiling, antonio 300.
+   Ink, the default, is the grey scale; sea and dusk are the colour opt-ins.
+   An app sets its own --orb-1 to --orb-3 on the Orb or above it. */
+:root,
+.light {
+  --orb-1: var(--antonio-900);
+  --orb-2: var(--antonio-700);
+  --orb-3: var(--antonio-500);
+  --orb-mode: 1;
+  --orb-grain: 0.35;
+}
+
+.dark {
+  --orb-1: var(--antonio-300);
+  --orb-2: var(--antonio-500);
+  --orb-3: var(--antonio-700);
+  --orb-mode: 0;
+  --orb-grain: 0;
+}
+
+:root [data-orb-tone="sea"],
+.light [data-orb-tone="sea"] {
+  --orb-1: #1f6f8b;
+  --orb-2: #2f5d9e;
+  --orb-3: #5f8a72;
+}
+
+:root [data-orb-tone="dusk"],
+.light [data-orb-tone="dusk"] {
+  --orb-1: #4a5fc1;
+  --orb-2: #7451b8;
+  --orb-3: #b8603a;
+}
+
+.dark [data-orb-tone="sea"] {
+  --orb-1: #5fb8ac;
+  --orb-2: #7a9fd6;
+  --orb-3: #9cc4a8;
+}
+
+.dark [data-orb-tone="dusk"] {
+  --orb-1: #8496e8;
+  --orb-2: #a88be0;
+  --orb-3: #e09a76;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

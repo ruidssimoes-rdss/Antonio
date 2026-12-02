@@ -69,6 +69,7 @@
     "@antonio/nav-item",
     "@antonio/navigation-menu",
     "@antonio/number-field",
+    "@antonio/orb",
     "@antonio/page-header",
     "@antonio/pagination",
     "@antonio/password-input",

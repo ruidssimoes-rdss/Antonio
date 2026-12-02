@@ -1682,6 +1682,15 @@ function SortColumnIcon(props: IconProps) {
   )
 }
 
+function SphereIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="8" cy="8" r="6" />
+      <path d="M2 8 A6 2.25 0 0 0 14 8" />
+    </Icon>
+  )
+}
+
 function SpringIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -2611,6 +2620,7 @@ export {
   SmartphoneIcon,
   SolutionStepsIcon,
   SortColumnIcon,
+  SphereIcon,
   SpringIcon,
   StarIcon,
   SunIcon,
