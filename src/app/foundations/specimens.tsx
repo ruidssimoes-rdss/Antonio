@@ -28,85 +28,12 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { Row } from "@/app/library/demos/row"
 
 import { IconBrowser } from "./icon-browser"
-import { LayoutShell } from "./layout-shell"
 import { theme } from "./theme"
 
 // One foundation page's stage content each, drawn from the theme.
 
 function Caption({ children, className }: { children: ReactNode; className?: string }) {
   return <p className={cn("text-xs text-muted-foreground", className)}>{children}</p>
-}
-
-// Layout --------------------------------------------------------------------
-
-// What each breakpoint changes in the pieces. sm and md are classes in the
-// pieces; 768 and 1024 are also the widths App Shell, Sidebar, Chart and
-// Data Table ask the window about.
-const breakpointUse: Record<string, string> = {
-  sm: "Dialog and Alert Dialog put their buttons in a row; Toast moves to the corner; Pagination and Questionnaire step up.",
-  md: "The phone layouts end: App Shell, Sidebar, Chart and Data Table; field text takes the small body size.",
-  lg: "App Shell's docked aside and Rail's sidebar leave their Sheets.",
-}
-
-function LayoutSpecimen() {
-  const { size, breakpoints } = theme()
-  const page = size["size-page"]
-  const gutters = size["size-page-gutters"]
-  const gutter = (gutters - page) / 2
-  const widest = Math.max(...breakpoints.map(({ px: width }) => width))
-
-  return (
-    <div className="flex flex-col">
-      <Row label="Page width">
-        <div className="flex w-160 max-w-full flex-col gap-2.5">
-          <div className="relative h-14 rounded-md bg-accent">
-            <div
-              className="absolute inset-y-0 flex items-center justify-center rounded-sm bg-background text-sm tabular-nums ring-1 ring-foreground/10 ring-inset"
-              style={{ left: `${(gutter / gutters) * 100}%`, right: `${(gutter / gutters) * 100}%` }}
-            >
-              {page}
-            </div>
-          </div>
-          <Caption>
-            --size-page {page}: the widest the content runs. --size-page-gutters {gutters}: the same with {gutter} a side.
-          </Caption>
-        </div>
-      </Row>
-      <Row label="Breakpoints">
-        <div className="flex w-160 max-w-full flex-col gap-4">
-          <div className="relative h-8 border-b border-border">
-            {breakpoints.map(({ name, px: width }) => (
-              <span
-                key={name}
-                className={cn("absolute bottom-0 flex -translate-x-full flex-col items-end pr-1.5 text-xs tabular-nums", breakpointUse[name] ? "text-foreground" : "text-muted-foreground")}
-                style={{ left: `${(width / widest) * 100}%` }}
-              >
-                <span>{name}</span>
-                <span>{width}</span>
-                <span aria-hidden="true" className="absolute right-0 bottom-0 h-8 w-px bg-control-edge" />
-              </span>
-            ))}
-          </div>
-          <ul className="flex flex-col gap-2 text-sm">
-            {breakpoints.map(({ name, px: width }) => (
-              <li key={name} className="grid grid-cols-[--spacing(16)_1fr] gap-4">
-                <span className="font-medium tabular-nums">
-                  {name} {width}
-                </span>
-                <span className="text-muted-foreground">{breakpointUse[name] ?? "No piece uses it."}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Row>
-      <Row label="App Shell, Strip: sidebar, panel, aside">
-        <LayoutShell look="strip" />
-      </Row>
-      <Row label="App Shell, Rail: the folded sidebar">
-        <LayoutShell look="rail" />
-      </Row>
-    </div>
-  )
 }
 
 // States --------------------------------------------------------------------
@@ -428,7 +355,6 @@ function DayAndNightSpecimen() {
 }
 
 export {
-  LayoutSpecimen,
   StatesSpecimen,
   FocusSpecimen,
   MarksSpecimen,

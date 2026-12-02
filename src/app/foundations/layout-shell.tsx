@@ -1,116 +1,238 @@
 "use client"
 
-import { useLayoutEffect, useRef, useState, type CSSProperties } from "react"
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react"
+import { cn } from "cn"
 
-import { AsteriskIcon, CalendarIcon, HomeIcon, SchoolIcon, UsersIcon } from "@/components/icons"
-import { AppShell } from "@/components/ui/app-shell"
-import { Badge } from "@/components/ui/badge"
-import { Breadcrumb, BreadcrumbList, BreadcrumbPage, BreadcrumbSection } from "@/components/ui/breadcrumb"
-import { PageHeader } from "@/components/ui/page-header"
-import { Text } from "@/components/ui/text"
+import { Tag, useMark } from "./page-marks"
 
-// The Layout page's drawings: the real App Shell at its own size (1120 by
-// 700) zoomed to half, inert, with a tag on each region naming it and its
-// width as laid out. The regions are found by the piece's own slots, so a
-// region the window's width takes away (the sidebar on a phone, the aside
-// below 1024) has no tag.
+// The Layout page's map of this page: the site shell (site-shell.tsx) as
+// laid out now, measured from the page and drawn to scale, at most half
+// size. Again on resize, on a sidebar fold and on theme change. Each region
+// belongs to a row of the list beside it: hovering one marks the other.
 
-type Region = { name: string; find: (shell: HTMLElement) => HTMLElement | null; width?: boolean }
+type Box = { x: number; y: number; w: number; h: number }
 
-const regions: Record<"strip" | "rail", Region[]> = {
-  strip: [
-    { name: "Sidebar", find: (shell) => shell.querySelector<HTMLElement>("[data-slot=app-shell-strip-sidebar]")?.parentElement ?? null, width: true },
-    { name: "Panel", find: (shell) => shell.querySelector<HTMLElement>("[data-slot=app-shell-panel] > main") },
-    { name: "Aside", find: (shell) => shell.querySelector<HTMLElement>("[data-slot=app-shell-aside]"), width: true },
-  ],
-  rail: [
-    { name: "Rail", find: (shell) => shell.querySelector<HTMLElement>("[data-slot=sidebar-container]"), width: true },
-    { name: "Panel", find: (shell) => shell.querySelector<HTMLElement>("main") },
-  ],
+type Measured = {
+  win: { w: number; h: number }
+  side: Box | null
+  panel: Box
+  header: Box
+  content: Box
+  pad: { top: number; left: number; right: number }
+  page: Box
+  shellPad: number
+  gap: number | null
 }
 
-const zoom = 0.5
+const boxOf = (element: Element | null): Box | null => {
+  if (!element) return null
+  const rect = element.getBoundingClientRect()
+  return rect.width === 0 ? null : { x: rect.left, y: rect.top, w: rect.width, h: rect.height }
+}
 
-type Tag = { name: string; left: number; top: number; width: number | null }
+function measure(): Measured | null {
+  const panel = boxOf(document.querySelector("[data-slot=site-panel]"))
+  const header = boxOf(document.querySelector("[data-slot=app-shell-top]"))
+  const viewport = document.querySelector("[data-slot=site-panel] [data-slot=scroll-progress-viewport]")
+  const inner = viewport?.firstElementChild
+  const content = boxOf(viewport ?? null)
+  const column = boxOf(document.querySelector("[data-page-content]"))
+  if (!panel || !header || !content || !column || !inner) return null
+  const style = getComputedStyle(inner)
+  const pad = { top: parseFloat(style.paddingTop), left: parseFloat(style.paddingLeft), right: parseFloat(style.paddingRight) }
+  const side = boxOf(document.querySelector("[data-site-side]"))
+  // The page column from the top of the content, as it sits unscrolled.
+  const page = { x: column.x, y: content.y + pad.top, w: column.w, h: content.y + content.h - (content.y + pad.top) }
+  return {
+    win: { w: document.documentElement.clientWidth, h: window.innerHeight },
+    side,
+    panel,
+    header,
+    content,
+    pad,
+    page,
+    shellPad: Math.round(panel.y),
+    gap: side ? Math.round(panel.x - (side.x + side.w)) : null,
+  }
+}
 
-const nav = [
-  { label: "Overview", icon: HomeIcon },
-  { label: "Bookings", icon: CalendarIcon, active: true },
-  { label: "Schools", icon: SchoolIcon },
-  { label: "Instructors", icon: UsersIcon },
-]
-
-function LayoutShell({ look }: { look: "strip" | "rail" }) {
-  const frame = useRef<HTMLDivElement>(null)
-  const [tags, setTags] = useState<Tag[]>([])
-
-  useLayoutEffect(() => {
-    const element = frame.current
-    if (!element) return
-    const place = () => {
-      const box = element.getBoundingClientRect()
-      const next: Tag[] = []
-      for (const region of regions[look]) {
-        const found = region.find(element)
-        if (!found) continue
-        const rect = found.getBoundingClientRect()
-        if (rect.width === 0) continue
-        next.push({
-          name: region.name,
-          left: rect.left - box.left + rect.width / 2,
-          top: rect.top - box.top + rect.height / 2,
-          width: region.width ? Math.round(parseFloat(getComputedStyle(found).width)) : null,
-        })
-      }
-      setTags(next)
-    }
-    place()
-    const observer = new ResizeObserver(place)
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [look])
-
+function Region({
+  mark,
+  box,
+  scale,
+  className,
+  children,
+}: {
+  mark: string
+  box: Box
+  scale: number
+  className?: string
+  children?: ReactNode
+}) {
+  const { isOn, handlers } = useMark(mark)
   return (
-    <div className="relative h-87.5 w-140 max-w-full overflow-hidden rounded-lg border">
-      <div ref={frame} inert style={{ width: 1120, height: 700, zoom } as CSSProperties}>
-        <AppShell
-          id={`layout-${look}`}
-          look={look}
-          brand={{ name: "Maré", logo: <AsteriskIcon /> }}
-          nav={nav.map(({ label, icon, active }) => ({ label, icon: look === "rail" ? icon : undefined, active }))}
-          settings={look === "strip" ? { label: "Settings" } : undefined}
-          title={look === "rail" ? "Bookings" : undefined}
-          defaultSidebarOpen={look === "strip"}
-          header={
-            look === "strip" ? (
-              <PageHeader look="toprow">
-                <Breadcrumb>
-                  <BreadcrumbList>
-                    <BreadcrumbSection>Bookings</BreadcrumbSection>
-                    <BreadcrumbPage>This week</BreadcrumbPage>
-                  </BreadcrumbList>
-                </Breadcrumb>
-              </PageHeader>
-            ) : undefined
-          }
-          contentAlign="top"
-          aside={look === "strip" ? { title: "Coach notes", children: <Text>Low tide this morning.</Text> } : undefined}
-        >
-          <Text>Lessons booked for this week.</Text>
-        </AppShell>
-      </div>
-      {tags.map(({ name, left, top, width }) => (
-        <Badge
-          key={name}
-          data-region={name}
-          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 tabular-nums"
-          style={{ left, top }}
-        >
-          {width === null ? name : `${name}, ${width}`}
-        </Badge>
-      ))}
+    <div
+      data-region={mark}
+      data-on={isOn || undefined}
+      className={cn("absolute transition-colors duration-quick", className)}
+      style={{ left: box.x * scale, top: box.y * scale, width: box.w * scale, height: box.h * scale }}
+      {...handlers}
+    >
+      {children}
     </div>
   )
 }
 
-export { LayoutShell }
+function MapTag({ mark, at, children, place }: { mark: string; at: { x: number; y: number }; children: ReactNode; place: string }) {
+  const { isOn, handlers } = useMark(mark)
+  return (
+    <span className={cn("absolute z-10 flex", place)} style={{ left: at.x, top: at.y }} {...handlers}>
+      <Tag on={isOn}>{children}</Tag>
+    </span>
+  )
+}
+
+const bar = "h-1 rounded-xs bg-muted"
+
+function ShellMap({ cap }: { cap: number }) {
+  const root = useRef<HTMLDivElement>(null)
+  const [state, setState] = useState<{ measured: Measured; width: number } | null>(null)
+
+  useLayoutEffect(() => {
+    const element = root.current
+    if (!element) return
+    const update = () => {
+      const measured = measure()
+      if (measured) setState({ measured, width: element.clientWidth })
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(element)
+    for (const selector of ["[data-slot=site-panel]", "[data-site-side]", "[data-page-content]"]) {
+      const target = document.querySelector(selector)
+      if (target) observer.observe(target)
+    }
+    const attributes = new MutationObserver(update)
+    attributes.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-site-nav"] })
+    window.addEventListener("resize", update)
+    return () => {
+      observer.disconnect()
+      attributes.disconnect()
+      window.removeEventListener("resize", update)
+    }
+  }, [])
+
+  const m = state?.measured
+  const scale = m && state ? Math.min(0.5, state.width / m.win.w) : 0.5
+
+  return (
+    <div ref={root} className="w-full">
+      {!m && <div className="aspect-16/10 w-full" />}
+      {m && (
+        <div aria-hidden="true" className="relative mx-auto" style={{ width: m.win.w * scale, height: m.win.h * scale }}>
+          <Region
+            mark="shell"
+            box={{ x: 0, y: 0, w: m.win.w, h: m.win.h }}
+            scale={scale}
+            className="rounded-md border border-border data-on:border-cobalt data-on:bg-cobalt/15"
+          />
+          {m.side && (
+            <Region
+              mark="sidebar"
+              box={m.side}
+              scale={scale}
+              className="flex flex-col justify-center gap-1.5 rounded-xs bg-background px-2 data-on:outline-1 data-on:outline-cobalt"
+            >
+              {[60, 60, 60, 80, 60, 60, 60].map((width, index) => (
+                <span key={index} className={bar} style={{ width: `${width}%` }} />
+              ))}
+            </Region>
+          )}
+          <Region
+            mark="panel"
+            box={m.panel}
+            scale={scale}
+            className="rounded-sm border border-border bg-background data-on:border-cobalt"
+          />
+          <Region
+            mark="content"
+            box={m.content}
+            scale={scale}
+            className="border-t border-transparent data-on:bg-cobalt/15"
+          />
+          <Region
+            mark="gutters"
+            box={{ x: m.content.x, y: m.content.y, w: m.pad.left, h: m.content.h }}
+            scale={scale}
+            className="data-on:bg-cobalt/15"
+          />
+          <Region
+            mark="gutters"
+            box={{ x: m.content.x + m.content.w - m.pad.right, y: m.content.y, w: m.pad.right, h: m.content.h }}
+            scale={scale}
+            className="data-on:bg-cobalt/15"
+          />
+          <Region
+            mark="header"
+            box={m.header}
+            scale={scale}
+            className="flex items-end justify-between gap-4 rounded-t-sm data-on:bg-cobalt/15"
+          >
+            <span className={cn(bar, "mb-1.5")} style={{ marginLeft: m.pad.left * scale, width: 160 * scale }} />
+            <span
+              className="mb-1 h-2.5 rounded-xs border border-border"
+              style={{ width: 236 * scale, marginRight: (m.header.w / 2 - 236) * scale }}
+            />
+          </Region>
+          <Region
+            mark="page"
+            box={m.page}
+            scale={scale}
+            className="flex flex-col gap-1.5 rounded-xs border border-dashed border-border p-2 data-on:border-solid data-on:border-cobalt"
+          >
+            <span className={bar} style={{ width: "30%" }} />
+            <span className={bar} style={{ width: "50%" }} />
+            <span className={bar} style={{ width: "40%" }} />
+          </Region>
+
+          {m.shellPad > 0 && (
+            <MapTag mark="shell" at={{ x: 2, y: 2 }} place="">
+              {m.shellPad}
+            </MapTag>
+          )}
+          {m.side && (
+            <MapTag mark="sidebar" at={{ x: (m.side.x + m.side.w) * scale - 4, y: (m.side.y + 8) * scale }} place="-translate-x-full">
+              {Math.round(m.side.w)}
+            </MapTag>
+          )}
+          {/* The gap's tag ends at the panel's edge; the gutters' tags sit
+              inside the content's padding, on the same line. */}
+          {m.gap !== null && (
+            <MapTag mark="shell" at={{ x: m.panel.x * scale - 2, y: (m.panel.y + m.panel.h / 2) * scale }} place="-translate-x-full -translate-y-1/2">
+              {m.gap}
+            </MapTag>
+          )}
+          <MapTag
+            mark="gutters"
+            at={{ x: m.content.x * scale + 2, y: (m.panel.y + m.panel.h / 2) * scale }}
+            place="-translate-y-1/2"
+          >
+            {Math.round(m.pad.left)}
+          </MapTag>
+          <MapTag
+            mark="gutters"
+            at={{ x: (m.content.x + m.content.w) * scale - 2, y: (m.panel.y + m.panel.h / 2) * scale }}
+            place="-translate-x-full -translate-y-1/2"
+          >
+            {Math.round(m.pad.right)}
+          </MapTag>
+          <MapTag mark="page" at={{ x: (m.page.x + m.page.w) * scale - 4, y: m.page.y * scale + 4 }} place="-translate-x-full">
+            max {cap}
+          </MapTag>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export { ShellMap }
