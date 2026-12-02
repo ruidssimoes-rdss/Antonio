@@ -243,7 +243,7 @@ const blocks: Block[] = [
     group: "App",
     name: "Right panels",
     icon: SideSheetIcon,
-    description: "App Shell's docked panel beside the bookings table, in eleven kinds (a booking, a student, activity, comments, a form, filters, an inspector, a file, a selection, revenue, logs), each in five states.",
+    description: "App Shell's docked panel beside the bookings table, in fourteen kinds (a booking, a student, activity, comments, a form, filters, an inspector, a file, a selection, revenue, logs, access, an instructor, a cancel), each in seven states.",
     file: "src/components/blocks/right-panels.tsx",
     Block: RightPanelsBlock as ComponentType<BlockProps>,
     use: [
