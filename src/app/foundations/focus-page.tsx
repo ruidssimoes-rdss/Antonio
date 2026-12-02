@@ -148,7 +148,7 @@ function FocusPage() {
             code={values.outline}
           />
           <Indicator
-            demo={<Input aria-label="Guest name" defaultValue="Inês Carvalho" tabIndex={-1} className={cn("w-45", fieldFocus)} />}
+            demo={<Input aria-label="Guest name" defaultValue="Tomás Amaro" tabIndex={-1} className={cn("w-45", fieldFocus)} />}
             title="Field"
             text={`${values.fieldFor}. The edge darkens to ${values.edgeToken} and a soft ${values.haloWidth}px halo grows outside, on any focus, a click included.`}
             code={values.fieldCode}
@@ -159,7 +159,7 @@ function FocusPage() {
                 <TableBody>
                   <TableRow tabIndex={-1} data-hover="" className={cn("border-b-0", rowOutline)}>
                     <TableCell>BK-20931</TableCell>
-                    <TableCell>Inês Carvalho</TableCell>
+                    <TableCell>Tomás Amaro</TableCell>
                     <TableCell>€ 420</TableCell>
                   </TableRow>
                 </TableBody>

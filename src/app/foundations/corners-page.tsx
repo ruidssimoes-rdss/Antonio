@@ -65,7 +65,7 @@ function RealPiece() {
               Paid
             </Badge>
             <Avatar data-corner="avatar">
-              <AvatarFallback>IC</AvatarFallback>
+              <AvatarFallback>TA</AvatarFallback>
             </Avatar>
           </div>
           <Card data-corner="card" className="w-70">

@@ -56,7 +56,7 @@ function BookingCard({ theme }: { theme: Theme }) {
       <div className="relative">
         <CardMedia className="h-24" style={photo} />
         <Avatar className="absolute -bottom-3 left-3">
-          <AvatarFallback style={face}>IC</AvatarFallback>
+          <AvatarFallback style={face}>TA</AvatarFallback>
         </Avatar>
       </div>
       <div className="flex items-center justify-between gap-3">
@@ -282,7 +282,7 @@ function DayAndNightPage() {
               <Split className="h-22">
                 {() => (
                   <Avatar size="lg">
-                    <AvatarFallback style={face}>IC</AvatarFallback>
+                    <AvatarFallback style={face}>TA</AvatarFallback>
                   </Avatar>
                 )}
               </Split>
