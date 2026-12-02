@@ -80,6 +80,7 @@ import {
   SearchFieldIcon,
   SegmentedControlIcon,
   SelectAllIcon,
+  SphereIcon,
   SelectBoxIcon,
   SelectedRowIcon,
   SideSheetIcon,
@@ -205,6 +206,7 @@ import { SidebarDemo } from "./demos/sidebar"
 import { SkeletonDemo } from "./demos/skeleton"
 import { SlideToConfirmDemo } from "./demos/slide-to-confirm"
 import { SliderDemo } from "./demos/slider"
+import { OrbDemo } from "./demos/orb"
 import { SpinnerDemo } from "./demos/spinner"
 import { SplitViewDemo } from "./demos/split-view"
 import { StatCardDemo } from "./demos/stat-card"
@@ -3198,6 +3200,31 @@ const sizes = [
       "When a rough value is fine and seeing the position helps, like opacity or volume.",
       "Two handles pick a range.",
       "When the exact number matters, use an Input with type number.",
+    ],
+  },
+  {
+    slug: "orb",
+    name: "Orb",
+    group: "Display",
+    icon: SphereIcon,
+    description: "A soft, slowly turning orb in the theme's colours, for a hero or an empty canvas.",
+    Demo: OrbDemo,
+    code: `import { Orb } from "@/components/ui/orb"
+
+<Orb tone="ink" className="size-40" />
+<Orb tone="sea" className="size-40" />
+<Orb tone="dusk" className="size-40" />
+
+<div className="aspect-video w-full">
+  <Orb interactive size={0.8} />
+</div>
+
+<Orb className="size-24" size={0.7} intensity={0.6} speed={0.5} />`,
+    use: [
+      "One per screen, as the picture in a hero or behind an empty canvas. It moves from load, the named exception beside the landing field.",
+      "Ink fits every screen; Sea and Dusk only where colour is the point.",
+      "For your own colours, set --orb-1, --orb-2 and --orb-3 on the Orb or above it, a Day and a Night value each.",
+      "Never behind text that must be read, and never as a loading state: use Spinner.",
     ],
   },
   {

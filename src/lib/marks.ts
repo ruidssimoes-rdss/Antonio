@@ -80,6 +80,10 @@ const batch37 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch38 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-02", release: "0.1.0" }))
 
+// The António Orb, 2 Dec 2026.
+const orb = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-02", release: "0.1.0" }))
+
 // Batch 26, 30 Nov 2026.
 const batch26 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
@@ -272,6 +276,8 @@ const marks: Mark[] = [
     "library/menubar",
     "foundations/corners",
   ]),
+  // The António Orb, a new piece.
+  ...orb("new", ["library/orb"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where
