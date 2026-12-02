@@ -56,10 +56,6 @@ const batch27 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch29 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
 
-// Batch 30, 1 Dec 2026.
-const batch30 = (kind: MarkKind, pages: string[]): Mark[] =>
-  pages.map((page) => ({ page, kind, date: "2026-12-01", release: "0.1.0" }))
-
 // Batch 32, 1 Dec 2026.
 const batch32 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-01", release: "0.1.0" }))
@@ -76,6 +72,10 @@ const batch35 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch36 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-02", release: "0.1.0" }))
 
+// Batch 37, 2 Dec 2026.
+const batch37 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-02", release: "0.1.0" }))
+
 // Batch 26, 30 Nov 2026.
 const batch26 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
@@ -86,7 +86,6 @@ const marks: Mark[] = [
     "library",
     // Pieces changed in Part 1 and 2.
     "library/action-bar",
-    "library/alert",
     "library/attachment",
     "library/bubble",
     "library/calendar",
@@ -172,7 +171,6 @@ const marks: Mark[] = [
     "library/dialog",
     "library/alert-dialog",
     "library/lightbox",
-    "library/skeleton",
     "library/code-block",
     "library/toggle",
     "library/toggle-group",
@@ -199,8 +197,6 @@ const marks: Mark[] = [
   ...batch27("updated", [
     "library/nav-item",
     "library/badge",
-    "library/card",
-    "library/chart",
     "library/data-table",
   ]),
   // Batch 29: Strip's page logic (the pinned top row, the view switcher in
@@ -213,12 +209,6 @@ const marks: Mark[] = [
     "blocks/settings",
     "blocks/table-with-filters",
     "blocks/empty-states",
-  ]),
-  // Batch 30, for Elísio: Text's eyebrow; App Shell's full mark, docked
-  // panel, two row foot and contentAlign. These replace the Batch 25 entry
-  // for Text and the Batch 29 entry for App Shell.
-  ...batch30("updated", [
-    "library/app-shell",
   ]),
   // Batch 32: Foundations checked against the code. Layout is new.
   ...batch32("new", ["foundations/layout"]),
@@ -237,10 +227,8 @@ const marks: Mark[] = [
   ...batch36("updated", [
     "library/page-header",
     "library/stat-card",
-    "library/text",
     "library/field",
     "library/checkbox",
-    "library/radio-group",
     "library/input",
     "library/select",
     "blocks/faq",
@@ -258,6 +246,21 @@ const marks: Mark[] = [
     "foundations/day-and-night",
     "foundations/size",
     "foundations/focus",
+  ]),
+  // Batch 37: the Batch 35 gaps as piece looks, and App Shell's docked
+  // aside (close, widths, stepper). These replace the earlier Updated
+  // entries for the same pages. Right panels keeps its Batch 35 New.
+  ...batch37("updated", [
+    "library/text",
+    "library/card",
+    "library/alert",
+    "library/skeleton",
+    "library/item",
+    "library/chart",
+    "library/description-list",
+    "library/message",
+    "library/radio-group",
+    "library/app-shell",
   ]),
 ]
 

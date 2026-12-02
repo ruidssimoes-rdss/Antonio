@@ -782,7 +782,8 @@
       "title": "App Shell",
       "description": "The frame of an app. Strip, the default: a quiet sidebar on the page and one panel. Rail: the icon sidebar that folds. Both with a right panel and a full takeover.",
       "dependencies": [
-        "cn@^0.5.2"
+        "cn@^0.5.2",
+        "react-resizable-panels@^4.24.3"
       ],
       "registryDependencies": [
         "@antonio/antonio-icons",
@@ -798,6 +799,7 @@
         "@antonio/separator",
         "@antonio/sheet",
         "@antonio/sidebar",
+        "@antonio/text",
         "@antonio/tooltip",
         "@antonio/use-mobile"
       ],
@@ -3225,7 +3227,7 @@
       "name": "right-panels",
       "type": "registry:block",
       "title": "Right panels",
-      "description": "App Shell's docked panel beside the bookings table, in eleven kinds (a booking, a student, activity, comments, a form, filters, an inspector, a file, a selection, revenue, logs), each in five states.",
+      "description": "App Shell's docked panel beside the bookings table, in fourteen kinds (a booking, a student, activity, comments, a form, filters, an inspector, a file, a selection, revenue, logs, access, an instructor, a cancel), each in seven states.",
       "dependencies": [
         "recharts@^3.8.0"
       ],
@@ -3249,14 +3251,18 @@
         "@antonio/empty",
         "@antonio/error-state",
         "@antonio/field",
+        "@antonio/hold-to-confirm",
         "@antonio/input",
         "@antonio/item",
+        "@antonio/kbd",
         "@antonio/link",
         "@antonio/message",
         "@antonio/meter",
         "@antonio/page-header",
         "@antonio/prompt-box",
+        "@antonio/radio-group",
         "@antonio/range-slider",
+        "@antonio/rating",
         "@antonio/search-input",
         "@antonio/segmented-control",
         "@antonio/select",
