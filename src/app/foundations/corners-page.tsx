@@ -99,7 +99,6 @@ function Nesting() {
   const outer = radius["radius-xl"]
   const inner = radius["radius-md"]
   const bar = menubarNesting()
-  const barSum = bar.inner + bar.pad
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <NestFigure
@@ -116,9 +115,7 @@ function Nesting() {
           </Measure>
         }
         lead={`${bar.outer} outside, ${bar.inner} inside, ${bar.pad} between.`}
-        text={`Menubar, ${bar.barClass} ${bar.padClass} around ${bar.triggerClass} triggers: the closest real piece to a tight nest. ${
-          barSum === bar.outer ? `${bar.outer} = ${bar.inner} + ${bar.pad}.` : `${bar.inner} + ${bar.pad} is ${barSum}, ${Math.abs(barSum - bar.outer)} off the outer ${bar.outer}.`
-        }`}
+        text={`Menubar, ${bar.barClass} ${bar.padClass} around ${bar.triggerClass} triggers. ${bar.outer} = ${bar.inner} + ${bar.pad}.`}
       />
       <NestFigure
         demo={
