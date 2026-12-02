@@ -32,6 +32,7 @@ import {
 } from "./art"
 import { ColourPage } from "./colour-page"
 import { CornersPage } from "./corners-page"
+import { FocusPage } from "./focus-page"
 import { LayoutPage } from "./layout-page"
 import { SizePage } from "./size-page"
 import { SpacingPage } from "./spacing-page"
@@ -40,7 +41,6 @@ import { spacingCode } from "./spacing-values"
 import {
   DayAndNightSpecimen,
   ElevationSpecimen,
-  FocusSpecimen,
   IconsSpecimen,
   MarksSpecimen,
 } from "./specimens"
@@ -190,7 +190,8 @@ const foundations: Foundation[] = [
     icon: CircleDotIcon,
     why: "An outline on keyboard focus only. A field shows its edge and halo on any focus.",
     Art: FocusArt,
-    Specimen: FocusSpecimen,
+    Specimen: FocusPage,
+    Page: FocusPage,
     code: code.focus,
   },
   {
