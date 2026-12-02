@@ -33,6 +33,8 @@ import {
 import { ColourPage } from "./colour-page"
 import { CornersPage } from "./corners-page"
 import { SizePage } from "./size-page"
+import { SpacingPage } from "./spacing-page"
+import { spacingCode } from "./spacing-values"
 import {
   DayAndNightSpecimen,
   ElevationSpecimen,
@@ -40,7 +42,6 @@ import {
   IconsSpecimen,
   LayoutSpecimen,
   MarksSpecimen,
-  SpacingSpecimen,
   StatesSpecimen,
 } from "./specimens"
 import { theme } from "./theme"
@@ -61,18 +62,6 @@ type Foundation = {
 
 const { code, day, night } = theme()
 
-const spacingCode = `/* Steps of 4px: the class number times 4. */
-0.5   2px
-1     4px
-1.5   6px
-2     8px
-2.5  10px
-3    12px
-4    16px
-5    20px
-6    24px
-8    32px
-10   40px`
 
 const marksCode = `import { Checkbox } from "@/components/ui/checkbox"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
@@ -171,8 +160,9 @@ const foundations: Foundation[] = [
     icon: HorizontalRuleIcon,
     why: "4px a step: the class number times 4. These are the steps pieces use most.",
     Art: SpacingArt,
-    Specimen: SpacingSpecimen,
-    code: spacingCode,
+    Specimen: SpacingPage,
+    Page: SpacingPage,
+    code: spacingCode(),
   },
   {
     slug: "layout",

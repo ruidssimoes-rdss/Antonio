@@ -37,35 +37,6 @@ function Caption({ children, className }: { children: ReactNode; className?: str
   return <p className={cn("text-xs text-muted-foreground", className)}>{children}</p>
 }
 
-// Spacing -------------------------------------------------------------------
-
-const spaces = [
-  { px: 2, className: "w-0.5" },
-  { px: 4, className: "w-1" },
-  { px: 6, className: "w-1.5" },
-  { px: 8, className: "w-2" },
-  { px: 10, className: "w-2.5" },
-  { px: 12, className: "w-3" },
-  { px: 16, className: "w-4" },
-  { px: 20, className: "w-5" },
-  { px: 24, className: "w-6" },
-  { px: 32, className: "w-8" },
-  { px: 40, className: "w-10" },
-]
-
-function SpacingSpecimen() {
-  return (
-    <div className="flex w-80 max-w-full flex-col gap-2">
-      {spaces.map(({ px: size, className }) => (
-        <div key={size} className="grid grid-cols-[--spacing(10)_1fr] items-center gap-4">
-          <span className="text-sm tabular-nums">{size}</span>
-          <span className={cn("h-4 rounded-sm bg-primary", className)} />
-        </div>
-      ))}
-    </div>
-  )
-}
-
 // Layout --------------------------------------------------------------------
 
 // What each breakpoint changes in the pieces. sm and md are classes in the
@@ -457,7 +428,6 @@ function DayAndNightSpecimen() {
 }
 
 export {
-  SpacingSpecimen,
   LayoutSpecimen,
   StatesSpecimen,
   FocusSpecimen,
