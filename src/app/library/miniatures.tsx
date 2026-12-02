@@ -1669,10 +1669,10 @@ function MarkerMini() {
 // with the dropdown-menu.tsx paper and rows. Awake: the highlight glides from
 // New booking to Duplicate.
 function MenubarMini({ awake }: MiniatureProps) {
-  const trigger = "relative flex items-center rounded-sm px-1.5 py-0.5 text-sm font-medium outline-hidden select-none"
+  const trigger = "relative flex items-center rounded-sm px-1.5 py-0.75 text-sm font-medium outline-hidden select-none"
   return (
     <div className="flex flex-col items-start gap-2">
-      <div className="relative flex h-7 items-center gap-0.5 rounded-lg border p-0.75">
+      <div className="relative flex h-7 items-center gap-0.5 rounded-lg border p-0.5">
         <span className={cn(trigger, "bg-muted")}>File</span>
         <span className={trigger}>View</span>
         <span className={trigger}>Schools</span>
