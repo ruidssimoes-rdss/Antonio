@@ -68,6 +68,10 @@ const batch30 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch32 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-01", release: "0.1.0" }))
 
+// Batch 34, 2 Dec 2026.
+const batch34 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-02", release: "0.1.0" }))
+
 // Batch 26, 30 Nov 2026.
 const batch26 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
@@ -229,11 +233,11 @@ const marks: Mark[] = [
     "library/text",
     "library/app-shell",
   ]),
-  // Batch 32: Foundations checked against the code. Layout is new; the
-  // pages whose words or rows changed are updated. These replace the Batch
-  // 11 entry for Colour and the Batch 25 entries for States, Corners and Type.
+  // Batch 32: Foundations checked against the code. Layout is new.
   ...batch32("new", ["foundations/layout"]),
-  ...batch32("updated", [
+  // Batch 34: every Foundations page rebuilt from Rui's frames. These
+  // replace the Batch 32 updated entries. Layout keeps its Batch 32 New.
+  ...batch34("updated", [
     "foundations/colour",
     "foundations/type",
     "foundations/size",
@@ -241,6 +245,7 @@ const marks: Mark[] = [
     "foundations/spacing",
     "foundations/states",
     "foundations/focus",
+    "foundations/marks",
     "foundations/icons",
     "foundations/elevation",
     "foundations/day-and-night",
