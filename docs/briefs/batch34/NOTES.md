@@ -109,7 +109,7 @@ screenshots/batch34/tools/load.mjs: `node screenshots/batch34/tools/load.mjs /fo
 - Faces boxes, Numbers boxes and Truncation boxes use the Stage part (border, corner 6) with content from the top left, as drawn.
 
 ### Facts the code corrected
-- Uses (class strings in src, foundations left out; Small and Body count strings without font-medium, Small medium and Medium those with it): Small 95 (frame 137), Small medium 18 (19), Body 207 (314), Medium 63 (79), Title 18 (21), Heading 1 (2), Page title 6 (8), Figure 3 (5), Display 5 (8), Display large 0 (4). Heading and Display also count the spelled out `text-[length:var(--text-...)]` form.
+- Uses (class strings in src, foundations left out; Small and Body count strings without font-medium, Small medium and Medium those with it): Small 95 (frame 137), Small medium 18 (19), Body 207 (314), Medium 63 (79), Title 18 (21), Heading 1 (2), Page title 6 (8), Figure 3 (5), Display 5 (8), Display large 0 (4). Heading and Display also count the form that spells the size out as a length var() of the token.
 - tabular-nums: 60 uses, not 75. truncate: 57, not 58. font-mono: 8, not 15.
 - font-mono is not in Kbd, and its 8 uses are code blocks, the copy field, a chart value, the questionnaire's key hint, the licences, the landing clock and the booking reference (twice). The Geist Mono line now reads "Code and tokens. 8 uses of font-mono: code blocks, the copy field, chart values, key hints, the licences, the clock and a booking reference." (frame: "Code, tokens and keyboard keys. 15 uses of font-mono, all in code blocks, Kbd and token labels.")
 - Inter loads the `latin` subset only, so the Inter line reads "Latin, 400 and 500 only." (frame: "Latin and Latin extended"). The sample's ã ç é õ ü ß ø are all in Latin.
@@ -468,3 +468,10 @@ screenshots/batch34/tools/load.mjs: `node screenshots/batch34/tools/load.mjs /fo
 - Intro "nothing else has to know which theme it is in": 103 dark: classes in pieces say otherwise in CSS. Kept as Rui's copy; the other option is "no piece reads the theme in script".
 - Stand in photos: grey scale gradients (taken), or add a real photo to public (an asset, Rui's).
 - Demo toggle: the live site toggle on the box (taken), or a still drawing of the button (an imitation, ruled out).
+
+## 2 Dec 2026, session finish
+- check:merge on a cleared .next, port 3410: lint and rules, build and type check clean, 88 block shots match their baselines, all clean. No baseline moved.
+- The build printed one CSS warning: Tailwind scans NOTES.md and turned the Type entry's quoted class with "..." into a broken rule. That phrase is reworded; the rebuild has no warning. Keep bracketed class examples with placeholders out of docs Tailwind scans.
+- Routes: 556 loads (278 addresses, Day and Night) all 200 with no console errors, the five unknown addresses 404 (screenshots/batch34/routes.txt).
+- Guardrail: nothing under src/components/ui, globals.css, the shell or the Library, Blocks and Motion pages changed. Outside Foundations only scripts/check-rules.mjs (two allowlist lines) and src/lib/marks.ts: Batch 34 Updated on the 11 pages, replacing the Batch 32 Updated entries; Layout keeps its Batch 32 New.
+- Wrote docs/briefs/REPORT-batch34.md and the CHANGELOG line; report and shots copied to the main folder's screenshots/batch34.
