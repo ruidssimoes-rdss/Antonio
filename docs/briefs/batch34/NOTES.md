@@ -187,3 +187,37 @@ screenshots/batch34/tools/load.mjs: `node screenshots/batch34/tools/load.mjs /fo
 - Menu checkbox rows: leading Checkbox as drawn (taken), or the shipped switch mark on the right.
 - 3xl and 4xl unused, 2xl in one miniature: keep (tokens are never removed, taken) or retire them (a token change, Rui's).
 - --radius-lg and --radius-md are one value under two names (note a): leave, or fold one into the other (a piece and token change, Rui's).
+
+## 2 Dec 2026, session spacing
+
+### Built
+- `spacing-page.tsx` (the page, set as `Page` and `Specimen` on the spacing entry), `spacing-values.ts` (build time: the base from Tailwind's `--spacing` in theme.css, each step's px as class number times base, uses of each step in src/components (gap, padding, margin and space classes with any prefix, plus `--spacing(n)`), the four pieces in src/components/ui that use it most, the rhythm places checked against their files, FieldLegend's bottom margin read from field.tsx, uses of an off scale step for the Don't sentence, and the Copy prompt code), `spacing-demo.tsx` (client: the scale strip and readout, the Notifications card and its list, the rhythm stage, the Do and don't cards).
+- Head facts computed: Base 4px, Steps 11 (the page's list), Class "gap-2 is 8px". Intro's 4px computed.
+- Scale: 11 cells (bar as wide as the step, px, mono class number, job). Hover or focus a cell: the cell takes the selected fill, its bar turns cobalt, every gap of that size on the page lights (card, rhythm, both lists), and the line under the strip becomes the readout (job, `--spacing(n)`, the four pieces that use the step most, uses in src/components). Click copies `gap-n` (useCopied, live region, the readout's first item reads "Copied gap-n").
+- In a real piece: Card (Header, Title, Description, Content, Footer), FieldGroup, Field, FieldLabel, Input, Select, Field horizontal with FieldContent, FieldDescription and Switch, Button secondary and default. 13 gaps measured from the page: 20 4 20 8 10 12 8 12 2 20 6 20 20. The list is built from the measurements (one row per size, jobs, places), and so is the lead ("13 gaps, 7 of 11 steps, none off the scale."). Every gap's mark is its px, so the 8 row, the 8 step and the 8 redlines light together, as in spacing-hover-8-day.png.
+- Vertical rhythm: Account heading, FieldSet Profile (FieldLegend, FieldGroup gap-3 with two Fields), FieldSet Sessions (Item outline), the Billing section at 40 percent. 7 gaps measured: 24 6 8 12 24 6 40.
+- Do and don't: Card around FieldGroup gap-3 (20, 8, 12 measured); the Don't puts a p-4 wrapper inside the card, gap-4.5 between fields and gap-3.5 in each Field (36, 14, 18 measured, destructive ink, the 36 and 18 tinted as drawn).
+- Shared part changes (page-marks.tsx, all additive, earlier pages unchanged and loading clean in Day and Night): a Gap can take `byValue` (its mark is the measured px), `side: "inline"` for x (the redline in the gap itself, the tag left of the demo), `tone: "destructive"`, `tinted` (the tint always shown), `toContent` (measure to an element's content edge, so an input's padding reads), `job` (passed out); `Measure` takes `onMeasure` (every gap's mark, value and job after each measure); `useMarkOn()` returns the mark that is on; `Tag` takes `tone`. Fixed the tag placement for `side: "start"` (no page used it): the tag now sits beyond the redline, not across its lead.
+- Old SpacingSpecimen and its `spaces` list removed from specimens.tsx; the hand typed spacingCode in foundations.tsx replaced by `spacingCode()` from the steps (it listed 32 and left out 64).
+- Check tool: screenshots/batch34/tools/spacing.mjs.
+
+### Differs from the frame, and why
+- Names: the TEXT's "Rui Simões" and "rui@antonio.design" are Rui's own name; the global rule says the placeholder person is Tomás Amaro, never Rui's name. Name field reads Tomás Amaro, the email tomas@mare.pt (the Maré world).
+- Hover readout: only the 8 step's readout is drawn, with a longer job ("Label to control, button to button in a dialog") that TEXT does not carry. Every step's readout uses its TEXT job; the pieces and uses are computed.
+- Hover: the frame fades the redlines that are not on; the brief says the rest stay grey, so they stay grey.
+- The Button to button tag sits just under the buttons and touches the card's bottom edge (the frame's sits the same way, a few px higher).
+- The scale strip is 11 cells from xl (1280 window) up; below it 6, 4 and 2 a row, so the cells keep room for "64px 16".
+- Field to field in the card is 12 because FieldGroup carries `gap-3`, as the Settings block ships it; FieldGroup's own gap is 20. The caption's "as shipped" holds for the pieces; the 12 is the Settings block's override.
+- Phone: the card shrinks to fit, the right hand tags run past the stage edge and scroll inside the stage; the page does not scroll sideways.
+
+### Facts the code corrected
+- Legend to its fields is 6, not 16: a legend is not a flex item of its fieldset, so FieldSet's gap-4 never reaches it; the space is FieldLegend's own `mb-1.5`. The row reads "6 Legend to its fields, mb-1.5 on FieldLegend" (frame: "16, gap-4 in FieldSet"), the redlines read 6 (frame 16), and the caption adds "The legend's 6 breaks it." since the levels no longer step down in order.
+- The Don't's 36 is not unused: step 9 has 4 uses (Combobox twice, Nav Item's pl-9, the landing drum). The sentence reads "which only 4 other places use" (frame: "which nothing else uses").
+- Step 2 uses in src/components: 172 (frame 177). Top pieces for step 2: Sidebar, Input group, Item, App shell (frame: Field, Label, Dialog footer, Page header actions).
+- Every card gap, the 13 gaps and 7 of 11 steps match the frame. The other rhythm places (gap-10 in Pricing, Steps, Footer; gap-6 in App Shell; gap-3 in Settings; gap-2 in Field) are true.
+
+### Calls for the report
+- Legend spacing: leave FieldLegend at mb-1.5 (6, taken) or give it 16 so the rhythm steps down (a piece change, Rui's).
+- What a scale click copies: `gap-n` (taken), or `--spacing(n)` as the readout shows.
+- Names in the Do and don't and the card: Tomás Amaro and tomas@mare.pt (taken, per the global rule) or the frame's.
+- The open questions stand: 32 and 48 are not on the page's scale (32 has no cell; the Steps fact counts the page's list, since the code allows any half step).

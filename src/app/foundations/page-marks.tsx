@@ -40,6 +40,11 @@ function MarkScope({ children, className }: { children: ReactNode; className?: s
   )
 }
 
+// The mark that is on, for a part that shows something about it.
+function useMarkOn() {
+  return useContext(MarkContext).on
+}
+
 const listOf = (keys: Keys | undefined) => (keys === undefined ? [] : Array.isArray(keys) ? keys : [keys])
 
 // Whether one of these marks is on, and the handlers that turn the first on.
@@ -138,13 +143,24 @@ function Marked({
 }
 
 // The tag: a measured number, annotation and not UI.
-function Tag({ children, on = false, className }: { children: ReactNode; on?: boolean; className?: string }) {
+function Tag({
+  children,
+  on = false,
+  tone,
+  className,
+}: {
+  children: ReactNode
+  on?: boolean
+  tone?: "destructive"
+  className?: string
+}) {
   return (
     <span
       data-on={on || undefined}
       className={cn(
         "pointer-events-auto rounded-xs border border-border bg-background px-1 font-mono text-xs leading-4 whitespace-nowrap text-muted-foreground tabular-nums transition-colors duration-quick",
         "data-on:border-cobalt data-on:bg-cobalt data-on:text-background",
+        tone === "destructive" && "border-destructive-ink text-destructive-ink",
         className
       )}
     >
@@ -157,7 +173,12 @@ function Tag({ children, on = false, className }: { children: ReactNode; on?: bo
 // across the axis. Edges: "end" is the bottom (y) or right (x), "start" the
 // top or left; by default from's end to to's start, the space between
 // them. side places the redline beyond the measured box (end: right of it
-// for y, under it for x), offset px away, a hairline leading to it.
+// for y, under it for x), offset px away, a hairline leading to it; for x,
+// "inline" draws it in the gap itself with the tag offset px left of the
+// box. With byValue the mark is the number measured, so gaps of the same
+// size light together. tone "destructive" draws it in the destructive ink
+// (a Don't); tinted shows the tint always. job names the gap for the
+// onMeasure callback.
 type Gap = {
   mark?: Keys
   from: string
@@ -165,11 +186,18 @@ type Gap = {
   axis: "x" | "y"
   fromEdge?: "start" | "end"
   toEdge?: "start" | "end"
-  side?: "start" | "end"
+  side?: "start" | "end" | "inline"
   offset?: number
   label?: string
+  byValue?: boolean
+  tone?: "destructive"
+  tinted?: boolean
+  job?: string
   // Measure from inside from's border (its padding edge), for a padding.
   insideFrom?: boolean
+  // Measure to to's content edge (inside its padding): with from and to the
+  // same element and insideFrom, the gap is its padding.
+  toContent?: boolean
 }
 
 // One element's size read from the page: its height, width or computed
@@ -189,11 +217,30 @@ type Reading = {
 
 type Box = { top: number; left: number; width: number; height: number }
 
-type DrawnGap = { gap: Gap; value: number; tint: Box; line: Box; lead: Box; tag: { top: number; left: number } }
+type DrawnGap = { gap: Gap; mark?: Keys; value: number; tint: Box; line: Box; lead: Box; tag: { top: number; left: number } }
+
+type MeasuredGap = { mark?: string; value: number; job?: string }
 
 type DrawnReading = { reading: Reading; mark?: Keys; value: number; text: string; top: number; left: number; box: Box }
 
 const round = (value: number) => Math.round(value * 10) / 10
+
+// An element's border box, or with content its content box.
+function contentBox(element: Element, content = false) {
+  const box = element.getBoundingClientRect()
+  if (!content) return box
+  const style = getComputedStyle(element)
+  const top = parseFloat(style.paddingTop)
+  const right = parseFloat(style.paddingRight)
+  const bottom = parseFloat(style.paddingBottom)
+  const left = parseFloat(style.paddingLeft)
+  return new DOMRect(
+    box.left + element.clientLeft + left,
+    box.top + element.clientTop + top,
+    element.clientWidth - left - right,
+    element.clientHeight - top - bottom
+  )
+}
 
 function measureGaps(root: HTMLElement, gaps: Gap[]): DrawnGap[] {
   const base = root.getBoundingClientRect()
@@ -201,7 +248,8 @@ function measureGaps(root: HTMLElement, gaps: Gap[]): DrawnGap[] {
   for (const gap of gaps) {
     const fromElement = root.querySelector(gap.from)
     const outer = fromElement?.getBoundingClientRect()
-    const b = root.querySelector(gap.to)?.getBoundingClientRect()
+    const toElement = root.querySelector(gap.to)
+    const b = toElement ? contentBox(toElement, gap.toContent) : undefined
     if (!fromElement || !outer || !b) continue
     const a = gap.insideFrom
       ? new DOMRect(
@@ -224,6 +272,7 @@ function measureGaps(root: HTMLElement, gaps: Gap[]): DrawnGap[] {
       const leadTo = (gap.side ?? "end") === "end" ? lineX : left
       drawn.push({
         gap,
+        mark: gap.byValue ? String(round(height)) : gap.mark,
         value: round(height),
         tint: { top, left, width: Math.max(0, right - left), height },
         line: { top, left: lineX, width: 0, height },
@@ -237,11 +286,26 @@ function measureGaps(root: HTMLElement, gaps: Gap[]): DrawnGap[] {
       const width = Math.abs(to - from)
       const top = Math.max(a.top, b.top) - base.top
       const bottom = Math.min(a.bottom, b.bottom) - base.top
+      const mark = gap.byValue ? String(round(width)) : gap.mark
+      if (gap.side === "inline") {
+        const middle = (top + bottom) / 2
+        drawn.push({
+          gap,
+          mark,
+          value: round(width),
+          tint: { top, left, width, height: Math.max(0, bottom - top) },
+          line: { top: middle, left, width, height: 0 },
+          lead: { top: middle, left: -offset, width: Math.max(0, left + offset), height: 0 },
+          tag: { top: middle, left: -offset },
+        })
+        continue
+      }
       const lineY = (gap.side ?? "end") === "end" ? base.height + offset : -offset
       const leadFrom = (gap.side ?? "end") === "end" ? bottom : lineY
       const leadTo = (gap.side ?? "end") === "end" ? lineY : top
       drawn.push({
         gap,
+        mark,
         value: round(width),
         tint: { top, left, width, height: Math.max(0, bottom - top) },
         line: { top: lineY, left, width, height: 0 },
@@ -304,11 +368,14 @@ function measureReadings(root: HTMLElement, readings: Reading[]): DrawnReading[]
 function Measure({
   gaps = [],
   readings = [],
+  onMeasure,
   children,
   className,
 }: {
   gaps?: Gap[]
   readings?: Reading[]
+  // Called with every gap's mark, measured value and job after each measure.
+  onMeasure?: (gaps: MeasuredGap[]) => void
   children: ReactNode
   className?: string
 }) {
@@ -339,6 +406,14 @@ function Measure({
       theme.disconnect()
     }
   }, [update])
+
+  const report = useRef(onMeasure)
+  useLayoutEffect(() => {
+    report.current = onMeasure
+  })
+  useEffect(() => {
+    report.current?.(drawn.gaps.map((item) => ({ mark: listOf(item.mark)[0], value: item.value, job: item.gap.job })))
+  }, [drawn.gaps])
 
   // A byValue reading's element marks its number while hovered or focused.
   const valueMarks = drawn.readings.filter((item) => item.reading.byValue)
@@ -376,13 +451,29 @@ function Measure({
 const px = (box: Box) => ({ top: box.top, left: box.left, width: box.width, height: box.height })
 
 function DrawnGapView({ item }: { item: DrawnGap }) {
-  const { isOn, handlers } = useMark(item.gap.mark)
+  const { isOn, handlers } = useMark(item.mark)
   const vertical = item.gap.axis === "y"
-  const line = isOn ? "bg-cobalt" : "bg-border"
+  const side = item.gap.side ?? "end"
+  const wrong = item.gap.tone === "destructive"
+  const line = isOn ? "bg-cobalt" : wrong ? "bg-destructive-ink" : "bg-border"
+  // The lead runs across the axis, except an inline redline's, which runs
+  // along it to the tag.
+  const leadAcross = side === "inline" ? !vertical : vertical
   return (
     <>
-      <span data-on={isOn || undefined} className="absolute bg-transparent transition-colors duration-quick data-on:bg-cobalt/15" style={px(item.tint)} />
-      <span className={cn("absolute transition-colors duration-quick", line, vertical ? "h-px" : "w-px")} style={{ ...px(item.lead), [vertical ? "height" : "width"]: 1 }} />
+      <span
+        data-on={isOn || undefined}
+        data-tinted={item.gap.tinted || undefined}
+        className={cn(
+          "absolute bg-transparent transition-colors duration-quick data-on:bg-cobalt/15",
+          wrong ? "data-tinted:bg-destructive-ink/15" : "data-tinted:bg-cobalt/15"
+        )}
+        style={px(item.tint)}
+      />
+      <span
+        className={cn("absolute transition-colors duration-quick", line, leadAcross ? "h-px" : "w-px")}
+        style={{ ...px(item.lead), [leadAcross ? "height" : "width"]: 1 }}
+      />
       <span
         className={cn("absolute transition-colors duration-quick", line, vertical ? "w-px" : "h-px")}
         style={{ ...px(item.line), [vertical ? "width" : "height"]: 1 }}
@@ -400,11 +491,22 @@ function DrawnGapView({ item }: { item: DrawnGap }) {
         />
       ))}
       <span
-        className={cn("absolute flex", vertical ? "-translate-y-1/2 pl-1.5" : "-translate-x-1/2 pt-1.5")}
+        className={cn(
+          "absolute flex",
+          side === "inline" || (vertical && side === "start")
+            ? "-translate-x-full -translate-y-1/2 pr-1.5"
+            : vertical
+              ? "-translate-y-1/2 pl-1.5"
+              : side === "start"
+                ? "-translate-x-1/2 -translate-y-full pb-1.5"
+                : "-translate-x-1/2 pt-1.5"
+        )}
         style={{ top: item.tag.top, left: item.tag.left }}
         {...handlers}
       >
-        <Tag on={isOn}>{item.gap.label ? `${item.value} ${item.gap.label}` : item.value}</Tag>
+        <Tag on={isOn} tone={item.gap.tone}>
+          {item.gap.label ? `${item.value} ${item.gap.label}` : item.value}
+        </Tag>
       </span>
     </>
   )
@@ -459,5 +561,5 @@ function NeighbourKeys({ prev, next }: { prev: string; next: string }) {
   return null
 }
 
-export { MarkScope, Marked, Measure, NeighbourKeys, SideRow, Tag, useMark }
-export type { Gap, Keys, Reading }
+export { MarkScope, Marked, Measure, NeighbourKeys, SideRow, Tag, useMark, useMarkOn }
+export type { Gap, Keys, MeasuredGap, Reading }
