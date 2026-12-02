@@ -3,6 +3,7 @@
 import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu"
 import { cva } from "class-variance-authority"
 import { cn } from "cn"
+import { asChild, type AsChild } from "@/components/ui/as-child"
 import { ChevronDownIcon } from "@/components/icons"
 import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
 import { useMergedRefs } from "@/components/ui/use-genie"
@@ -149,7 +150,7 @@ function NavigationMenuPositioner({
 function NavigationMenuLink({
   className,
   ...props
-}: NavigationMenuPrimitive.Link.Props) {
+}: AsChild<NavigationMenuPrimitive.Link.Props>) {
   return (
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
@@ -157,7 +158,7 @@ function NavigationMenuLink({
         "relative flex items-center gap-2 rounded-lg p-2 text-sm transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-md data-active:bg-selected [&_svg:not([class*='size-'])]:size-4",
         className
       )}
-      {...props}
+      {...asChild(props)}
     />
   )
 }

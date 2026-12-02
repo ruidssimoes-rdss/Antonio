@@ -3,46 +3,30 @@
 // prompt all read them from here. scripts/registry.mjs reads siteUrl too.
 const siteUrl = "https://antonio-ui.vercel.app"
 
-// The one switch: true once Rui has published the António installer
-// (packages/cli, antonio-ui) to npm. Until then every command on the site is
-// the registry command, since the installer's would not work for a visitor.
-const installerPublished = false
+// Every command is the António installer (packages/cli/bin/antonio-ui.mjs).
+// It looks before it writes: a new app and an existing one take the same
+// commands. The one switch is where a visitor runs it from: "npm" once Rui
+// has published antonio-ui there, "site" until then (the build copies the
+// installer to /antonio-ui.mjs, and node runs it from there).
+const installerFrom = "npm" as "npm" | "site"
 
-// The commands before the installer: the registry installer underneath,
-// pointed at the António registry.
-const registryAdd = (items: string[]) => `npx shadcn@latest add ${items.map((item) => `@antonio/${item}`).join(" ")}`
-const registryInstall = {
-  setup: ["npx shadcn@latest init -b base", `npx shadcn@latest registry add @antonio=${siteUrl}/r/{name}.json`, registryAdd(["antonio-theme"])],
-  add: registryAdd,
-}
+const runner = installerFrom === "npm" ? "npx antonio-ui" : `curl -fsSL ${siteUrl}/antonio-ui.mjs | node --input-type=module -`
 
-// The António installer's commands. It knows the theme, brand and every
-// piece by their short names (antonio-all is all).
-const installerInstall = {
-  setup: ["npx antonio-ui init"],
-  add: (items: string[]) => `npx antonio-ui add ${items.map((item) => item.replace(/^antonio-/, "")).join(" ")}`,
-}
+// The installer knows the theme, brand and every piece by their short names
+// (antonio-all is all).
+const add = (items: string[]) => `${runner} add ${items.map((item) => item.replace(/^antonio-/, "")).join(" ")}`
 
-const { setup, add } = installerPublished ? installerInstall : registryInstall
-
-// The installer always replaces a file it adds; the registry installer
-// needs --overwrite to.
-const overwrite = (items: string[]) => (installerPublished ? add(items) : `${add(items)} --overwrite`)
-
-// The safe update: an app never edits an António file, it wraps or composes
-// in its own. The check (antonio-check) says which António files were
-// edited in the app before an add with overwrite would replace them.
 const checkRun = "node scripts/antonio-check.mjs"
 
 const install = {
-  setup,
+  runner,
+  setup: [`${runner} init`],
   theme: add(["antonio-theme"]),
   example: add(["button"]),
   all: add(["antonio-all"]),
   brand: add(["antonio-brand"]),
-  check: add(["antonio-check"]),
-  record: `${checkRun} --record`,
-  update: [checkRun, overwrite(["button"]), `${checkRun} --record`],
+  replace: `${add(["button"])} --replace`,
+  check: checkRun,
 }
 
 // The registry items a code sample imports, in order.
@@ -63,4 +47,4 @@ function addCommand(code: string) {
   return items.length > 0 ? add(items) : install.theme
 }
 
-export { siteUrl, installerPublished, install, add, itemsIn, pieceItem, addCommand }
+export { siteUrl, installerFrom, install, add, itemsIn, pieceItem, addCommand }

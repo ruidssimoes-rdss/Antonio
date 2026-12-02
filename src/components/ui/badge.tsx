@@ -2,6 +2,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
+import { asChild, type AsChild } from "@/components/ui/as-child"
 
 // Corners are António's control corner (6px). Text sides 8px, an icon side 6px.
 const badgeVariants = cva(
@@ -41,10 +42,10 @@ function Badge({
   variant = "default",
   look,
   tone = "success",
-  render,
-  ...props
-}: useRender.ComponentProps<"span"> &
+  ...rest
+}: AsChild<useRender.ComponentProps<"span">> &
   VariantProps<typeof badgeVariants> & { look?: "status"; tone?: keyof typeof statusTones }) {
+  const { render, ...props } = asChild(rest)
   return useRender({
     defaultTagName: "span",
     props: mergeProps<"span">(

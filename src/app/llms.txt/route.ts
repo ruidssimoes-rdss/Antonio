@@ -18,29 +18,32 @@ function body() {
 
 ## Install
 
-In the app's folder:
+In the app's folder, new or existing, the same command:
 
 \`\`\`sh
 ${install.setup.join("\n")}
 \`\`\`
 
-Then add pieces one at a time, or every piece:
+It looks before it writes. It keeps the app's own setup, adds the theme as its own file, antonio.css, imported once at the top of the app's main CSS file, and takes out only the stock theme António replaces (a starter's own tokens). It lists what of the app's own still clashes with António: a name both set (the app's wins, since it comes after), a variant the app redefines, a \`--color-*: initial\` that would clear António's colours, and the app's old accent, which belongs in brand.css. Safe to run again.
+
+Night: put the dark class on the html element. Day is the default.
+
+Then add pieces one at a time, or every piece. To update a piece, add it again:
 
 \`\`\`sh
 ${install.example}
 ${install.all}
 \`\`\`
 
-An app never edits an António file: it wraps or composes the piece in a file of its own. To update, run the check, then add with overwrite, then record again:
+An app never edits an António file: it wraps or composes the piece in a file of its own. The installer records what it writes (antonio-installed.json), so it never replaces a file the app edited, or a file that is not António's (the app's own, or a stock copy), without being told to, and it lists which of the app's imports a replacement would break. Nothing is written until then. To replace them anyway:
 
 \`\`\`sh
-${install.check}
-${install.update.join("\n")}
+${install.replace}
 \`\`\`
 
-The check (scripts/antonio-check.mjs) lists every António file in the app as unchanged, changed upstream only or edited locally, and exits 1 when one was edited locally. It tells an edit from an upstream change by antonio-installed.json, which \`${install.record}\` writes: run it right after every add. A file with no record that differs from the registry is listed as edited, to be safe.
+After every add it type checks the app and shows only the errors the add brought. Pieces take asChild as well as render, so code written the asChild way (\`<DialogTrigger asChild><Button /></DialogTrigger>\`, \`<Button asChild><Link /></Button>\`) works as it is. \`${install.check}\` lists every António file as unchanged, changed upstream only or edited locally, without writing anything.
 
-An app's own accent goes in brand.css, the only file an app sets over António:
+An app's own accent goes in brand.css, the only file an app sets over António; the installer imports it after antonio.css:
 
 \`\`\`sh
 ${install.brand}

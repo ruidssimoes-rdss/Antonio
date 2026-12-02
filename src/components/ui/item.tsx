@@ -4,6 +4,7 @@ import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+import { asChild, type AsChild } from "@/components/ui/as-child"
 import { Separator } from "@/components/ui/separator"
 
 function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
@@ -63,9 +64,9 @@ function Item({
   className,
   variant = "default",
   size = "default",
-  render,
-  ...props
-}: useRender.ComponentProps<"div"> & VariantProps<typeof itemVariants>) {
+  ...rest
+}: AsChild<useRender.ComponentProps<"div">> & VariantProps<typeof itemVariants>) {
+  const { render, ...props } = asChild(rest)
   return useRender({
     defaultTagName: "div",
     props: mergeProps<"div">(
