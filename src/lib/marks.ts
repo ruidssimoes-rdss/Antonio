@@ -76,6 +76,10 @@ const batch36 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch37 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-02", release: "0.1.0" }))
 
+// Batch 38, 2 Dec 2026.
+const batch38 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-02", release: "0.1.0" }))
+
 // Batch 26, 30 Nov 2026.
 const batch26 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
@@ -231,15 +235,8 @@ const marks: Mark[] = [
     "library/checkbox",
     "library/input",
     "library/select",
-    "blocks/faq",
-    "blocks/feature-grid",
-    "blocks/pricing",
-    "blocks/section-header",
-    "blocks/sign-in",
-    "blocks/steps",
     "blocks/dashboard-header",
     "foundations/type",
-    "foundations/corners",
     "foundations/spacing",
     "foundations/states",
     "foundations/marks",
@@ -261,6 +258,19 @@ const marks: Mark[] = [
     "library/message",
     "library/radio-group",
     "library/app-shell",
+  ]),
+  // Batch 38: the marketing section titles at the heading step, and
+  // Menubar at 6, 2 and 4. These replace the Batch 36 entries for the
+  // same pages.
+  ...batch38("updated", [
+    "blocks/faq",
+    "blocks/feature-grid",
+    "blocks/pricing",
+    "blocks/section-header",
+    "blocks/sign-in",
+    "blocks/steps",
+    "library/menubar",
+    "foundations/corners",
   ]),
 ]
 
