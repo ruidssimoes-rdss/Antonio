@@ -42,10 +42,9 @@ import {
   SizeSpecimen,
   SpacingSpecimen,
   StatesSpecimen,
-  TypeSpecimen,
-  typeSizeCount,
 } from "./specimens"
 import { theme } from "./theme"
+import { TypePage, typeSizeCount } from "./type-page"
 
 type Foundation = {
   slug: string
@@ -142,7 +141,8 @@ const foundations: Foundation[] = [
     icon: TypeIcon,
     why: `Inter for text in ${typeSizeCount()} sizes, Geist Mono for code. Weights 400 and 500.`,
     Art: TypeArt,
-    Specimen: TypeSpecimen,
+    Specimen: TypePage,
+    Page: TypePage,
     code: code.type,
   },
   {

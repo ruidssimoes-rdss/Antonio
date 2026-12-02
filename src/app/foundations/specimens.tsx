@@ -35,102 +35,8 @@ import { theme } from "./theme"
 
 // One foundation page's stage content each, drawn from the theme.
 
-function px(value: string | undefined) {
-  return value?.replace("px", "") ?? ""
-}
-
 function Caption({ children, className }: { children: ReactNode; className?: string }) {
   return <p className={cn("text-xs text-muted-foreground", className)}>{children}</p>
-}
-
-function Block({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-3">
-      <Caption>{title}</Caption>
-      {children}
-    </section>
-  )
-}
-
-// Type ----------------------------------------------------------------------
-
-// Every Inter step in use, smallest job first after the two text steps. 16,
-// 20 and 24 are the stock steps (text-base, text-xl, text-2xl). The line on
-// the index counts the sizes here: keep them in step.
-function typeSteps() {
-  const { type } = theme()
-  const step = (name: string) => `${px(type[`text-${name}`])}/${px(type[`text-${name}--line-height`])}`
-  const displayLg = px(type["text-display-lg"])
-  return [
-    { name: "Body", size: px(type["text-sm"]), spec: `${step("sm")} 400`, className: "text-sm", use: "Body copy, fields, menus, cells." },
-    { name: "Medium", size: px(type["text-sm"]), spec: `${step("sm")} 500`, className: "text-sm font-medium", use: "Buttons, titles, labels." },
-    { name: "Small", size: px(type["text-xs"]), spec: `${step("xs")} 400`, className: "text-xs", use: "Captions, hints, mark labels." },
-    { name: "Small medium", size: px(type["text-xs"]), spec: `${step("xs")} 500`, className: "text-xs font-medium", use: "Badges, key caps, labels inside fields." },
-    { name: "Title", size: "16", spec: "16/24 500", className: "text-base font-medium", sample: "Move the lesson", use: "Dialog, Sheet and Drawer titles, demo section titles." },
-    { name: "Heading", size: px(type["text-heading"]), spec: `${step("heading")} 500`, className: "text-heading font-medium", sample: "Reading the waves", use: "Page Header's heading size, a title under an eyebrow." },
-    { name: "Page title", size: "20", spec: "20/28 500", className: "text-xl font-medium", sample: "Bookings", use: "Page titles, an error page's title, the landing wordmark." },
-    { name: "Figure", size: "24", spec: "24/32 500", className: "text-2xl font-medium tabular-nums", sample: "128", use: "One number: Stat Card, Text's figure look." },
-    { name: "Display", size: px(type["text-display"]), spec: `${step("display")} 500`, className: "text-display font-medium tabular-nums", sample: "€58.00", use: "Large figures: Pricing's prices, Text's display size." },
-    { name: "Display large", size: displayLg, spec: `${displayLg}/${displayLg} 500`, className: "text-display-lg font-medium", sample: "Aa", use: "The Type tile on the Foundations overview; no piece." },
-  ]
-}
-
-// The number of Inter sizes the Type page shows, for its line on the index.
-function typeSizeCount() {
-  return new Set(typeSteps().map(({ size }) => size)).size
-}
-
-function TypeSpecimen() {
-  const { type } = theme()
-  const sm = `${px(type["text-sm"])}`
-  const xs = `${px(type["text-xs"])}`
-  const faces = [
-    { name: "Inter", className: "font-sans", sample: "Beginner lesson, Ericeira, 08:30", use: "Every word in the interface." },
-    { name: "Geist Mono", className: "font-mono", sample: "bookLesson(\"Ericeira\", \"08:30\")", use: "Code: Code Block, Snippet, token names." },
-  ]
-  const code = [
-    { spec: `${sm} 400, line 1.625`, className: "font-mono text-sm leading-relaxed", use: "Code Block." },
-    { spec: `${xs} 400`, className: "font-mono text-xs", use: "Snippet, Code Block's small size." },
-  ]
-  const cell = "grid grid-cols-[1fr_--spacing(24)_--spacing(50)] items-baseline gap-4 border-b border-border py-4 last:border-b-0"
-
-  return (
-    <div className="flex w-160 max-w-full flex-col gap-10">
-      <Block title="Faces">
-        <div className="flex flex-col">
-          {faces.map(({ name, className, sample, use }) => (
-            <div key={name} className={cell}>
-              <span className={cn("truncate text-sm", className)}>{sample}</span>
-              <span className="text-sm font-medium">{name}</span>
-              <span className="text-sm text-muted-foreground">{use}</span>
-            </div>
-          ))}
-        </div>
-      </Block>
-      <Block title="Inter">
-        <div className="flex flex-col">
-          {typeSteps().map(({ name, spec, className, sample, use }) => (
-            <div key={name} data-type-step={name} className={cell}>
-              <span className={cn("truncate", className)}>{sample ?? `${name}: Ericeira, 08:30`}</span>
-              <span className="text-sm text-muted-foreground tabular-nums">{spec}</span>
-              <span className="text-sm text-muted-foreground">{use}</span>
-            </div>
-          ))}
-        </div>
-      </Block>
-      <Block title="Geist Mono">
-        <div className="flex flex-col">
-          {code.map(({ spec, className, use }) => (
-            <div key={spec} className={cell}>
-              <span className={cn("truncate", className)}>--size-row: 28px;</span>
-              <span className="text-sm text-muted-foreground tabular-nums">{spec}</span>
-              <span className="text-sm text-muted-foreground">{use}</span>
-            </div>
-          ))}
-        </div>
-      </Block>
-    </div>
-  )
 }
 
 // Size ----------------------------------------------------------------------
@@ -673,8 +579,6 @@ function DayAndNightSpecimen() {
 }
 
 export {
-  typeSizeCount,
-  TypeSpecimen,
   SizeSpecimen,
   CornersSpecimen,
   SpacingSpecimen,
