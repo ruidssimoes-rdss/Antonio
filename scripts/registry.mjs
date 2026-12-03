@@ -24,7 +24,7 @@
 //
 // The rule for apps, in these notes as on Get started and /llms.txt: an app
 // never edits an António file; it wraps or composes in its own file. To
-// update, run the check, then add with overwrite.
+// update, run the check, then add again.
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import ts from "typescript"
@@ -96,8 +96,10 @@ function needsOf(path, self) {
 
 // The piece entries: name and description for each item, read from the
 // source of pieces.tsx (its demos are not loaded). A piece's item is the
-// one named after it, or else the first its code imports (Menu is
-// dropdown-menu): the same rule as pieceItem in src/app/get-started/install.ts.
+// one named after it, or else the one whose name ends in it or starts it
+// (Menu is dropdown-menu, Separator with label is separator), or else the
+// first its code imports: the same rule as pieceItem in
+// src/app/get-started/install.ts.
 function pieceEntries() {
   const path = "src/app/library/pieces.tsx"
   const source = ts.createSourceFile(path, read(path), ts.ScriptTarget.Latest, true)
@@ -117,7 +119,8 @@ function pieceEntries() {
   visit(source)
   return entries.map((entry) => {
     const imports = [...entry.code.matchAll(/from "@\/components\/ui\/([a-z0-9-]+)"/g)].map((match) => match[1])
-    return { ...entry, item: imports.includes(entry.slug) ? entry.slug : imports[0] }
+    const named = imports.find((item) => item.endsWith(`-${entry.slug}`) || entry.slug.startsWith(`${item}-`))
+    return { ...entry, item: imports.includes(entry.slug) ? entry.slug : (named ?? imports[0]) }
   })
 }
 
@@ -269,8 +272,8 @@ const brandSource = (name) => (name.endsWith("foreground") ? "--brand-foreground
 function brandBlock(values) {
   return branded.map((name) => `  --${name}: var(${brandSource(name)}, ${values[name]});`).join("\n")
 }
-const brandCss = `/* Brand: an app's own accent over António. Import this file after the
-   António theme (in the root layout, after globals.css), so it wins.
+const brandCss = `/* Brand: an app's own accent over António. The installer imports this
+   file in the app's main CSS file, right after antonio.css, so it wins.
    Set --brand and --brand-foreground in both blocks, then check:
    1. --brand-foreground on --brand: 4.5:1 or more, Day and Night.
    2. --brand on the background (#ffffff Day, #1f1f1e Night) and on the
@@ -360,7 +363,7 @@ items.push(
     type: "registry:file",
     title: "Check",
     description:
-      "The safe update check, scripts/antonio-check.mjs, no dependencies. An app never edits an António file; it wraps or composes in its own file. To update: node scripts/antonio-check.mjs, then add with overwrite. It lists the António files that are unchanged, changed upstream only or edited locally, and exits 1 when one was edited locally. Run it with --record right after every add: that writes antonio-installed.json, the hashes it tells an edit from an upstream change with.",
+      "The safe update check, scripts/antonio-check.mjs, no dependencies. An app never edits an António file; it wraps or composes in its own file. To update: node scripts/antonio-check.mjs, then add the piece again. It lists the António files that are unchanged, changed upstream only or edited locally, and exits 1 when one was edited locally. It tells an edit from an upstream change by antonio-installed.json, which the installer writes on its own after every add.",
     files: [{ path: "scripts/antonio-check.mjs", type: "registry:file", target: "~/scripts/antonio-check.mjs" }],
   },
 )
@@ -426,7 +429,7 @@ items.push({
   name: "antonio-all",
   type: "registry:item",
   title: "Every piece",
-  description: "Every António piece, with the theme. An app never edits an António file; it wraps or composes in its own file. To update, run the check (antonio-check), then add with overwrite.",
+  description: "Every António piece, with the theme. An app never edits an António file; it wraps or composes in its own file. To update, run the check (antonio-check), then add again.",
   registryDependencies: [`${ns}/antonio-theme`, ...pieceItems.map((name) => `${ns}/${name}`)],
 })
 

@@ -34,17 +34,23 @@ function itemsIn(code: string) {
   return [...new Set([...code.matchAll(/from "@\/components\/ui\/([a-z0-9-]+)"/g)].map((match) => match[1]))]
 }
 
-// A piece's own item: the file named after it, or else the first its code
-// imports (Menu is dropdown-menu). The same rule as scripts/registry.mjs.
+// A piece's own item: the file named after it, or else the file whose name
+// ends in it or starts it (Menu is dropdown-menu, Separator with label is
+// separator), or else the first its code imports. The same rule as
+// scripts/registry.mjs.
 function pieceItem({ slug, code }: { slug: string; code: string }) {
   const items = itemsIn(code)
-  return items.includes(slug) ? slug : items[0]
+  if (items.includes(slug)) return slug
+  return items.find((item) => item.endsWith(`-${slug}`) || slug.startsWith(`${item}-`)) ?? items[0]
 }
 
-// The command that installs what a sample uses, or the theme when it uses no piece.
+// The command that installs what a sample uses: its pieces, and the icons
+// when it imports them (init does not bring them). A sample with neither
+// uses the theme, which init brings (add theme only updates it, and stops
+// in an app that is not set up yet).
 function addCommand(code: string) {
-  const items = itemsIn(code)
-  return items.length > 0 ? add(items) : install.theme
+  const items = [...itemsIn(code), ...(/from "@\/components\/icons"/.test(code) ? ["antonio-icons"] : [])]
+  return items.length > 0 ? add(items) : install.setup[0]
 }
 
 export { siteUrl, installerFrom, install, add, itemsIn, pieceItem, addCommand }

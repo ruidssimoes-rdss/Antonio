@@ -91,6 +91,16 @@ function radiusRows() {
   ]
 }
 
+// The distinct px values of the steps in use (full aside), for the
+// Foundations card: how many, and the smallest and largest.
+function radiusInUse() {
+  const px = radiusRows()
+    .filter((row) => !row.unused && row.name !== "full")
+    .map((row) => Number(row.px))
+  const steps = [...new Set(px)].filter(Number.isFinite).sort((a, b) => a - b)
+  return { count: steps.length, min: steps[0], max: steps.at(-1) }
+}
+
 // Every radius token in the theme, and the ones that read --radius.
 function radiusFacts() {
   const raw = radiusRaw()
@@ -159,4 +169,4 @@ function menubarNesting() {
   }
 }
 
-export { menubarNesting, piecePadding, radiusClamps, radiusFacts, radiusRows, twoXlPlaces }
+export { menubarNesting, piecePadding, radiusClamps, radiusFacts, radiusInUse, radiusRows, twoXlPlaces }

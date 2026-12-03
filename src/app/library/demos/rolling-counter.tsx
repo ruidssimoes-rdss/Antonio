@@ -36,7 +36,7 @@ function RollingCounterDemo() {
       </Row>
       <Row label="Price in euros">
         <div className="flex flex-wrap items-center gap-4">
-          <RollingCounter value={prices[price].value} format={euros} className="w-28 text-xl font-medium" />
+          <RollingCounter value={prices[price].value} format={euros} className="w-28 text-heading font-medium" />
           {prices.map((item, i) => (
             <Button key={item.label} variant={i === price ? "secondary" : "ghost"} onClick={() => setPrice(i)}>
               {item.label}

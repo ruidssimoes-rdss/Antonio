@@ -8,6 +8,7 @@ import { searchIndex } from "@/components/search-index"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import { Link as TextLink } from "@/components/ui/link"
 import { Text } from "@/components/ui/text"
 
 // Every piece the registry ships.
@@ -15,7 +16,7 @@ const pieceCount = registry.items.filter(({ type }) => type === "registry:ui").l
 
 // The landing: one full screen picture, the mountain field, with the clock
 // and the theme toggle at the top, the card bottom left and the wordmark
-// bottom right, 40 in, on its own low Card, bottoms level. No site header
+// (with who made it and a link to the code) bottom right, 40 in, on its own low Card, bottoms level. No site header
 // here. Below 768 the card spans the window 16 in, the wordmark's card sits
 // above it on the right, every control is 44.
 // From 768 to 1024 the card is 320 wide, then 340.
@@ -32,6 +33,13 @@ export default function Home() {
       <div className="fixed inset-x-4 bottom-4 flex flex-col items-end gap-4 md:inset-x-10 md:bottom-10 md:flex-row-reverse md:justify-between">
         <Card size="compact">
           <h1 className="text-xl font-medium tracking-(--text-display--letter-spacing) text-foreground">António UI</h1>
+          {/* Who made it, and the code. */}
+          <Text variant="quiet" className="mt-1 text-xs">
+            By Rui Simões ·{" "}
+            <TextLink variant="quiet" external href="https://github.com/ruidssimoes-rdss/Antonio">
+              Code
+            </TextLink>
+          </Text>
         </Card>
         <Card className="w-full md:w-80 lg:w-85">
           <CardContent>

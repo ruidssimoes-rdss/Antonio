@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "antonio-all",
   "title": "Every piece",
-  "description": "Every António piece, with the theme. An app never edits an António file; it wraps or composes in its own file. To update, run the check (antonio-check), then add with overwrite.",
+  "description": "Every António piece, with the theme. An app never edits an António file; it wraps or composes in its own file. To update, run the check (antonio-check), then add again.",
   "registryDependencies": [
     "@antonio/antonio-theme",
     "@antonio/accordion",

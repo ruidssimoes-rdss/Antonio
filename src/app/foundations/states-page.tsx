@@ -129,11 +129,11 @@ function fieldRows(): StateRow[] {
     {
       name: "Input",
       cells: [
-        <Input key="rest" aria-label="Guest name" placeholder="Guest name" tabIndex={-1} className="w-38" />,
-        <Input key="focus" aria-label="Guest name" defaultValue="Tomás" tabIndex={-1} className={cn("w-38", fieldFocus)} />,
+        <Input key="rest" aria-label="Student name" placeholder="Student name" tabIndex={-1} className="w-38" />,
+        <Input key="focus" aria-label="Student name" defaultValue="Tomás" tabIndex={-1} className={cn("w-38", fieldFocus)} />,
         <Input key="invalid" aria-label="Email" aria-invalid="true" defaultValue="tomas@" tabIndex={-1} className="w-38" />,
-        <Input key="disabled" aria-label="Guest name" defaultValue="Tomás Amaro" disabled className="w-38" />,
-        <Input key="read-only" aria-label="Booking reference" defaultValue="BK-20931" readOnly tabIndex={-1} className="w-38" />,
+        <Input key="disabled" aria-label="Student name" defaultValue="Tomás Amaro" disabled className="w-38" />,
+        <Input key="read-only" aria-label="Booking reference" defaultValue="MR-2041" readOnly tabIndex={-1} className="w-38" />,
       ],
     },
     {

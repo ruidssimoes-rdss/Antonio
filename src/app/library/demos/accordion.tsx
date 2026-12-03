@@ -20,7 +20,7 @@ const items = [
     value: "boards",
     trigger: "Are boards and wetsuits included?",
     content:
-      "Every Beginner and Improver lesson includes a soft board and a wetsuit, at all six schools.",
+      "Every Beginner and Improver lesson includes a soft board and a wetsuit, at all seven schools.",
   },
   {
     value: "release",

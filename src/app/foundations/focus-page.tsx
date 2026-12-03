@@ -62,7 +62,7 @@ function OverlayStage() {
     <div className="relative grid place-items-center gap-2 overflow-hidden rounded-md border border-border bg-background px-6 pt-28 pb-16">
       <div inert className="absolute inset-x-0 top-0 flex flex-col gap-4 p-6">
         <div className="flex items-center justify-between">
-          <span className="font-medium">Co-hosts</span>
+          <span className="font-medium">Instructors</span>
           <Button variant="secondary">Invite</Button>
         </div>
         <div className="flex flex-col gap-2.5">
@@ -74,7 +74,7 @@ function OverlayStage() {
       <div className="absolute inset-0 bg-scrim" />
       <Dialog>
         <div className="relative grid w-80 max-w-full gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10">
-          <DialogTitle>Invite a co-host</DialogTitle>
+          <DialogTitle>Invite an instructor</DialogTitle>
           <Input aria-label="Email" defaultValue="tomas@" tabIndex={-1} />
           <div className="flex justify-end gap-2">
             <Button variant="secondary" tabIndex={-1}>
@@ -148,7 +148,7 @@ function FocusPage() {
             code={values.outline}
           />
           <Indicator
-            demo={<Input aria-label="Guest name" defaultValue="Tomás Amaro" tabIndex={-1} className={cn("w-45", fieldFocus)} />}
+            demo={<Input aria-label="Student name" defaultValue="Tomás Amaro" tabIndex={-1} className={cn("w-45", fieldFocus)} />}
             title="Field"
             text={`${values.fieldFor}. The edge darkens to ${values.edgeToken} and a soft ${values.haloWidth}px halo grows outside, on any focus, a click included.`}
             code={values.fieldCode}
@@ -158,9 +158,9 @@ function FocusPage() {
               <Table className="w-auto">
                 <TableBody>
                   <TableRow tabIndex={-1} data-hover="" className={cn("border-b-0", rowOutline)}>
-                    <TableCell>BK-20931</TableCell>
+                    <TableCell>MR-2041</TableCell>
                     <TableCell>Tomás Amaro</TableCell>
-                    <TableCell>€ 420</TableCell>
+                    <TableCell>€90.00</TableCell>
                   </TableRow>
                 </TableBody>
               </Table>

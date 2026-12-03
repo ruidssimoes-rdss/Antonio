@@ -7,10 +7,11 @@ import { cn } from "cn"
 import { asChild, type AsChild } from "@/components/ui/as-child"
 import { Separator } from "@/components/ui/separator"
 
+// No list role: items are often links or buttons, which a list item role
+// would hide, and a list may hold only list items.
 function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      role="list"
       data-slot="item-group"
       className={cn(
         "group/item-group flex w-full flex-col gap-4 has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2",

@@ -52,28 +52,10 @@ function SignInBlock({
 
   return (
     <div className="flex min-h-full w-full items-center justify-center p-6">
-      <div className="flex w-full max-w-100 flex-col-reverse gap-12 md:w-auto md:max-w-none md:flex-row md:items-start md:gap-25">
-        <div className="flex flex-col gap-8 md:w-40">
-          <BrandMark size="sm" look="plain" role="img" aria-label="Maré">
-            <AsteriskIcon />
-          </BrandMark>
-          <nav aria-label="Maré" className="flex flex-col">
-            <NavItem look="text" render={<button type="button" />} active={current === "sign-in"} onClick={() => go("sign-in")}>
-              Sign in to Maré
-            </NavItem>
-            <NavItem look="text" render={<button type="button" />} active={current === "sign-up"} onClick={() => go("sign-up")}>
-              Create an account
-            </NavItem>
-            <NavItem look="text" href="#">
-              Learn more
-            </NavItem>
-            <Separator className="my-2 data-horizontal:w-6" />
-            <NavItem look="text" href="#">
-              Docs
-            </NavItem>
-          </nav>
-        </div>
-
+      {/* The form comes first in the markup, so Tab reaches it first on a
+          phone, where it sits on top; from md the links column shows on its
+          left. */}
+      <div className="flex w-full max-w-100 flex-col gap-12 md:w-auto md:max-w-none md:flex-row-reverse md:items-start md:gap-25">
         <div className="flex w-full flex-col gap-8 md:w-100">
           <PageHeader>
             <PageHeaderTitle size="heading" className="whitespace-normal">{headlines[current]}</PageHeaderTitle>
@@ -173,6 +155,27 @@ function SignInBlock({
               </Text>
             </form>
           )}
+        </div>
+
+        <div className="flex flex-col gap-8 md:w-40">
+          <BrandMark size="sm" look="plain" role="img" aria-label="Maré">
+            <AsteriskIcon />
+          </BrandMark>
+          <nav aria-label="Maré" className="flex flex-col">
+            <NavItem look="text" render={<button type="button" />} active={current === "sign-in"} onClick={() => go("sign-in")}>
+              Sign in to Maré
+            </NavItem>
+            <NavItem look="text" render={<button type="button" />} active={current === "sign-up"} onClick={() => go("sign-up")}>
+              Create an account
+            </NavItem>
+            <NavItem look="text" href="#">
+              Learn more
+            </NavItem>
+            <Separator className="my-2 data-horizontal:w-6" />
+            <NavItem look="text" href="#">
+              Docs
+            </NavItem>
+          </nav>
         </div>
       </div>
     </div>

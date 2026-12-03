@@ -95,7 +95,7 @@ function Stage({ children, className }: { children: ReactNode; className?: strin
 // sits above the stage.
 function ListAndStage({ list, children }: { list: ReactNode; children: ReactNode }) {
   return (
-    <div className="grid gap-6 md:grid-cols-[--spacing(80)_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-[--spacing(80)_minmax(0,1fr)]">
       <div className="min-w-0">{list}</div>
       {children}
     </div>

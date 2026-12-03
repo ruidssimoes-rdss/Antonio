@@ -1,7 +1,14 @@
 {
   "name": "antonio",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "license": "MIT",
+  "description": "António, a component library for calm product UI, and its site.",
+  "homepage": "https://antonio-ui.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ruidssimoes-rdss/Antonio.git"
+  },
   "scripts": {
     "dev": "next dev",
     "prebuild": "npm run registry:build && node scripts/routes.mjs",

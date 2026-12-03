@@ -72,6 +72,8 @@ type Behaviour = {
   usedBy: (string | { href: string; name: string })[]
   // The stage grows to its content instead of fitting the window.
   tall?: boolean
+  // The browser tab's title, when the name alone would match another page's.
+  title?: string
 }
 
 const src = source()
@@ -195,7 +197,7 @@ useFluidHover({ follow: "[data-highlighted]", fade: true })
       "navigation-menu",
       "tree-view",
       { href: "/library", name: "The Library list" },
-      { href: "/", name: "The header" },
+      { href: "/credits", name: "The Credits header" },
     ],
   },
   {
@@ -253,6 +255,7 @@ const popup = useMergedRefs(useGenie<HTMLDivElement>(), ref)
   {
     slug: "day-and-night",
     name: "Day and Night",
+    title: "Day and Night reveal",
     icon: ThemeToggleIcon,
     why: "The new theme grows as a circle from the toggle.",
     Art: DayAndNightArt,
@@ -272,7 +275,11 @@ transition.ready.then(() => {
 
 /* From the button's centre to the farthest corner.
    No view transitions, or reduced motion: the theme swaps at once. */`,
-    usedBy: [{ href: "/", name: "The header" }],
+    usedBy: [
+      { href: "/", name: "The landing" },
+      { href: "/library", name: "The sidebar" },
+      { href: "/credits", name: "The Credits header" },
+    ],
   },
   {
     slug: "page-transitions",
@@ -313,7 +320,8 @@ transition-[opacity,filter] duration-700 ease-drum
 
 /* Pauses while hovered. Reduced motion: only the active
    word shows, nothing moves, no blur. */`,
-    usedBy: [{ href: "/", name: "The landing" }],
+    // The drum lives on this page only.
+    usedBy: [],
   },
   {
     slug: "tooltip-drop-in",
@@ -365,7 +373,7 @@ transition-[width] duration-move ease-even motion-reduce:transition-none
    shown at once on open. */
 group-data-[collapsible=offcanvas]:invisible group-data-[collapsible=offcanvas]:delay-(--duration-move)
 
-/* Folding groups: grid rows and opacity, 200 on the even
+/* Folding groups: grid rows and opacity, 300 on the even
    curve, the chevron turns 180 degrees. */`,
     usedBy: ["sidebar"],
   },
@@ -476,6 +484,7 @@ if (reduce) setTheme(next)
    once, on hover or keyboard focus of its control; 300 to 400 on the drum
    and even curves; never loops; reduced motion: no motion. */
 import { AnimatedCopyCapture, AnimatedIcon } from "@/components/ui/animated-icon"
+import { Button } from "@/components/ui/button"
 
 <a href="/library" aria-label="Library">
   <AnimatedIcon name="library" className="size-3.5" />

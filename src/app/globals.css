@@ -281,7 +281,8 @@
    --bubble-tint and --bubble-tint-hover are the Primary-tinted bubble.
    --quiet-foreground is text a step below --muted-foreground (Batch 33):
    the top row search's placeholder, Cmd+K, group labels and pin. Night
-   antonio 750, Day antonio 600, each about 3:1 on the popover.
+   antonio 550, Day antonio 700 (lifted in 1.0 from 750 and 600), each at
+   least 4.5:1 on the page, the panel and the popover.
    Cobalt: Rui's blue, oklch(0.56 0.219 263) in Day (#2867f2; a step darker than his #3373FF since Batch 11, to read at 4.5:1), an accent for "look here, nothing
    is wrong" (today in calendars, the New and Updated tags). Night keeps
    its hue, lifted to 0.70 so it reads at 6:1 on the Night background.
@@ -383,7 +384,7 @@
   --secondary-foreground: #353535;
   --muted: #f8f8f7;
   --muted-foreground: #696968;
-  --quiet-foreground: var(--antonio-600);
+  --quiet-foreground: var(--antonio-700);
   --accent: #f5f5f4;
   --accent-foreground: #353535;
   --destructive: oklch(0.577 0.245 27.325);
@@ -446,7 +447,7 @@
   --secondary-foreground: #e2e2e1;
   --muted: #2b2b2b;
   --muted-foreground: #adadac;
-  --quiet-foreground: var(--antonio-750);
+  --quiet-foreground: var(--antonio-550);
   --accent: #2b2b2b;
   --accent-foreground: #e2e2e1;
   --destructive: oklch(0.704 0.191 22.216);
@@ -810,6 +811,15 @@ html[data-site-nav-moving] [data-site-side] {
   outline: var(--size-focus) solid var(--ring);
   outline-offset: 1px;
   --tw-ring-shadow: 0 0 #0000;
+}
+
+/* A Tabs panel and a Scroll Progress area take Tab focus too: the same
+   outline. Scroll Progress draws it on its frame, since the viewport's edge
+   fade would hide one drawn on the viewport. */
+[data-slot="tabs-content"]:focus-visible,
+[data-slot="scroll-progress"]:has(> [data-slot="scroll-progress-viewport"]:focus-visible) {
+  outline: var(--size-focus) solid var(--ring);
+  outline-offset: 1px;
 }
 
 /* A clickable table row (Data Table's onRowClick): the same outline, drawn

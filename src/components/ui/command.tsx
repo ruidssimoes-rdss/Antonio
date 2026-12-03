@@ -170,11 +170,11 @@ function CommandSeparator({
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Separator>) {
   return (
-    <CommandPrimitive.Separator
-      data-slot="command-separator"
-      className={cn("-mx-1 h-px bg-border", className)}
-      {...props}
-    />
+    // A plain rule, not a separator: the results list is a listbox, which may
+    // hold only options and groups.
+    <CommandPrimitive.Separator asChild {...props}>
+      <div role="none" data-slot="command-separator" className={cn("-mx-1 h-px bg-border", className)} />
+    </CommandPrimitive.Separator>
   )
 }
 

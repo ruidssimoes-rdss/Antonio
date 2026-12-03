@@ -47,7 +47,7 @@ function Page({ thumb = false }: { thumb?: boolean }) {
       ) : (
         <>
           <p className="text-xs text-muted-foreground">Release notes, page 1 of 6</p>
-          <p className="text-xl font-medium">Maré 2.4</p>
+          <p className="text-heading font-medium">Maré 2.4</p>
           <p className="text-sm/6 text-muted-foreground">
             Maré 2.4 brings weather holds: when swell or wind turns, a lesson moves to the next good morning and every
             booked student hears first. Schools see the hold on their calendar, and payouts follow the new date.

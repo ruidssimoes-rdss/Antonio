@@ -346,6 +346,9 @@ function DataTable<TData extends object>({
   const [filtering, setFiltering] = React.useState<string[]>([])
   const [focusFilter, setFocusFilter] = React.useState<string | null>(null)
   const [menu, setMenu] = React.useState<string | null>(null)
+  // The column whose menu stays mounted through its exit, so it closes on the
+  // same motion as every other menu instead of in one frame.
+  const [menuLeaving, setMenuLeaving] = React.useState<string | null>(null)
   const [drag, setDrag] = React.useState<Drag | null>(null)
   const [reduced, setReduced] = React.useState(false)
 
@@ -591,7 +594,8 @@ function DataTable<TData extends object>({
     buttons.current.get(columnId)?.focus()
   }
 
-  const menuColumn = menu ? table.getColumn(menu) : undefined
+  const menuColumnId = menu ?? menuLeaving
+  const menuColumn = menuColumnId ? table.getColumn(menuColumnId) : undefined
   const shownFilters = filtering.filter((columnId) => leaves.some((column) => column.id === columnId))
 
   return (
@@ -727,6 +731,7 @@ function DataTable<TData extends object>({
                                 return
                               }
                               afterMenu.current = "header"
+                              setMenuLeaving(column.id)
                               setMenu((open) => (open === column.id ? null : column.id))
                             }}
                           />
@@ -838,9 +843,12 @@ function DataTable<TData extends object>({
       </div>
       {menuColumn && (
         <DropdownMenu
-          open
+          open={menu !== null}
           onOpenChange={(open) => {
             if (!open) setMenu(null)
+          }}
+          onOpenChangeComplete={(open) => {
+            if (!open) setMenuLeaving(null)
           }}
         >
           <DataTableHeaderMenu
