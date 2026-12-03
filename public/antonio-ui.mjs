@@ -26,7 +26,7 @@ import { dirname, join } from "node:path"
 const installer = "shadcn@4.23.1"
 // ANTONIO_REGISTRY_URL points the installer at another copy of the site,
 // for testing a build before it is live.
-const site = (process.env.ANTONIO_REGISTRY_URL ?? "https://antonio-ui.vercel.app").replace(/\/$/, "")
+const site = (process.env.ANTONIO_REGISTRY_URL ?? "https://www.antonio-ui.com").replace(/\/$/, "")
 const registryUrl = `${site}/r/{name}.json`
 const root = process.cwd()
 const recordFile = "antonio-installed.json"
