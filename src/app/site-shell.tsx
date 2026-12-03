@@ -91,7 +91,80 @@ const TopRowSlot = createContext<HTMLElement | null>(null)
 
 function TopRowActions({ children }: { children: ReactNode }) {
   const slot = useContext(TopRowSlot)
-  return slot ? createPortal(children, slot) : null
+  return slot
+    ? createPortal(
+        <div data-page-actions="" className="contents">
+          {children}
+        </div>,
+        slot
+      )
+    : null
+}
+
+// Both words of a button that says one thing, then another for a moment
+// ("Install", then "Copied"), stacked in one cell with the one not showing
+// invisible, so the button is always as wide as its longer word and the
+// buttons beside it never move.
+function Swap({ showing, first, then }: { showing: boolean; first: string; then: string }) {
+  return (
+    <span className="inline-grid *:[grid-area:1/1]">
+      <span className={cn(showing && "invisible")}>{first}</span>
+      <span className={cn(!showing && "invisible")}>{then}</span>
+    </span>
+  )
+}
+
+// The top row's buttons for a page with Copy prompt and Install (or Install
+// alone): drawn by the page once it runs, and by the shell before that.
+function ActionButtons({
+  prompt,
+  promptCopied = false,
+  installCopied = false,
+  onPrompt,
+  onInstall,
+}: {
+  prompt: boolean
+  promptCopied?: boolean
+  installCopied?: boolean
+  onPrompt?: () => void
+  onInstall?: () => void
+}) {
+  return (
+    <>
+      {prompt && (
+        <>
+          <Button variant="secondary" onClick={onPrompt} className="hidden @md/page-header:inline-flex">
+            <Swap showing={promptCopied} first="Copy prompt" then="Copied" />
+          </Button>
+          <div className="@md/page-header:hidden">
+            <DropdownMenu>
+              <DropdownMenuTrigger render={<Button variant="secondary" size="icon" aria-label="More actions" />}>
+                <MoreHorizontalIcon />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuItem onClick={onPrompt}>{promptCopied ? "Copied" : "Copy prompt"}</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </>
+      )}
+      <Button onClick={onInstall}>
+        <Swap showing={installCopied} first="Install" then="Copied" />
+      </Button>
+    </>
+  )
+}
+
+// What a page's own buttons will be, by its address: Copy prompt and
+// Install on a page of Foundations, Motion and the Library, Install alone on
+// a block. The page's buttons arrive with its scripts, seconds after the
+// first paint on a slow phone; until then the shell draws the same buttons,
+// inert and hidden from assistive tech, so nothing in the top row moves when
+// the page's own replace them (the slot hides these once they are in).
+function actionsFor(sections: SiteSection[], pathname: string): "prompt" | "install" | null {
+  const section = sectionOf(sections, pathname)
+  if (!section?.pages.some(({ href }) => href === pathname)) return null
+  return section.href === "/blocks" ? "install" : "prompt"
 }
 
 // Copy prompt (Secondary, filled) and Install (Primary), two plain Buttons
@@ -104,27 +177,15 @@ function TopRowActions({ children }: { children: ReactNode }) {
 function PageActions({ prompt, install }: { prompt?: string; install: string }) {
   const promptCopy = useCopied()
   const installCopy = useCopied()
-  const promptLabel = promptCopy.copied ? "Copied" : "Copy prompt"
   return (
     <TopRowActions>
-      {prompt !== undefined && (
-        <>
-          <Button variant="secondary" onClick={() => void promptCopy.copy(prompt)} className="hidden @md/page-header:inline-flex">
-            {promptLabel}
-          </Button>
-          <div className="@md/page-header:hidden">
-            <DropdownMenu>
-              <DropdownMenuTrigger render={<Button variant="secondary" size="icon" aria-label="More actions" />}>
-                <MoreHorizontalIcon />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48">
-                <DropdownMenuItem onClick={() => void promptCopy.copy(prompt)}>{promptLabel}</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        </>
-      )}
-      <Button onClick={() => void installCopy.copy(install)}>{installCopy.copied ? "Copied" : "Install"}</Button>
+      <ActionButtons
+        prompt={prompt !== undefined}
+        promptCopied={promptCopy.copied}
+        installCopied={installCopy.copied}
+        onPrompt={prompt === undefined ? undefined : () => void promptCopy.copy(prompt)}
+        onInstall={() => void installCopy.copy(install)}
+      />
     </TopRowActions>
   )
 }
@@ -182,13 +243,16 @@ function SiteShell({
     if (viewport) viewport.scrollTop = 0
   }, [pathname])
 
-  // Cmd+B (Ctrl+B) folds and unfolds the sidebar, as in App Shell.
+  // Cmd+B (Ctrl+B) folds and unfolds the sidebar, as in App Shell. Below
+  // 1024, where the sidebar never unfolds in place, it opens and closes the
+  // Sheet instead and leaves the desktop's stored fold alone.
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.key.toLowerCase() !== "b" || !(event.metaKey || event.ctrlKey)) return
       if (event.shiftKey || event.altKey) return
       event.preventDefault()
-      toggleStored()
+      if (window.matchMedia("(min-width: 1024px)").matches) toggleStored()
+      else setTreeOpen((open) => !open)
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
@@ -201,6 +265,7 @@ function SiteShell({
   }
 
   const current = index.pieces.find(({ slug }) => pathname === `/library/${slug}`)?.slug
+  const ghost = actionsFor(sections, pathname)
 
   return (
     <div className="relative isolate flex h-dvh w-full overflow-hidden bg-background md:gap-6 md:p-3">
@@ -254,7 +319,11 @@ function SiteShell({
               <PageHeader look="toprow" className="min-w-0 flex-1">
                 <Crumbs sections={sections} />
                 <TopSearch index={index} current={current} onOpenChange={setSearching} />
-                <div ref={setSlot} data-slot="page-header-actions" className="flex shrink-0 items-center gap-2">
+                <div
+                  ref={setSlot}
+                  data-slot="page-header-actions"
+                  className="flex shrink-0 items-center gap-2 has-[>[data-page-actions]]:*:data-actions-ghost:hidden"
+                >
                   <PieceSearch
                     index={index}
                     current={current}
@@ -265,6 +334,11 @@ function SiteShell({
                       </Button>
                     )}
                   />
+                  {ghost && (
+                    <div data-actions-ghost="" aria-hidden="true" inert className="contents">
+                      <ActionButtons prompt={ghost === "prompt"} />
+                    </div>
+                  )}
                 </div>
               </PageHeader>
             </div>

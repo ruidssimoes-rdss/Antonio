@@ -7,7 +7,6 @@ import type { TooltipValueType } from "recharts"
 
 import { Tooltip, TooltipContent } from "@/components/ui/tooltip"
 import { useReducedMotion } from "@/components/ui/use-reduced-motion"
-import { useIsMobile } from "@/hooks/use-mobile"
 
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: "", dark: ".dark" } as const
@@ -427,18 +426,26 @@ function ChartHeatmap({
   more?: string
   className?: string
 }) {
-  const phone = useIsMobile()
   const all = values[0]?.length ?? 0
-  const from = phone && phoneColumns ? Math.max(0, all - phoneColumns) : 0
-  const shown = all - from
-  const square = phone && phoneColumns ? Math.min(phoneColumns, squareColumns ?? shown) : (squareColumns ?? shown)
+  // Below 768 only the last phoneColumns show. The phone's columns and
+  // square size are set in CSS beside the wide ones, so the server's markup
+  // is already the phone's layout on a phone: nothing changes size once the
+  // page's scripts run.
+  const from = phoneColumns ? Math.max(0, all - phoneColumns) : 0
+  const square = squareColumns ?? all
+  const phoneSquare = phoneColumns ? Math.min(phoneColumns, squareColumns ?? all - from) : square
   const max = Math.max(0, ...values.flat())
   const [tip, setTip] = React.useState<{ element: HTMLElement; text: string } | null>(null)
-  const columns = Array.from({ length: shown }, (_, index) => from + index)
+  const columns = Array.from({ length: all }, (_, index) => index)
+  const phoneHidden = (column: number) => column < from && "max-md:hidden"
   const grid = {
-    gridTemplateColumns: `var(--heat-label) repeat(${shown}, minmax(0, 1fr))`,
+    gridTemplateColumns: "var(--heat-label) repeat(var(--heat-shown), minmax(0, 1fr))",
     "--heat-label": "2rem",
-    "--heat-cell": `calc((100cqw - var(--heat-label) - ${square} * 4px) / ${square})`,
+    "--heat-wide": all,
+    "--heat-phone": all - from,
+    "--heat-square-wide": square,
+    "--heat-square-phone": phoneSquare,
+    "--heat-cell": "calc((100cqw - var(--heat-label) - var(--heat-square) * 4px) / var(--heat-square))",
   } as React.CSSProperties
 
   return (
@@ -447,7 +454,7 @@ function ChartHeatmap({
         <div
           role="img"
           aria-label={summary}
-          className="grid gap-1"
+          className="grid gap-1 [--heat-shown:var(--heat-wide)] [--heat-square:var(--heat-square-wide)] max-md:[--heat-shown:var(--heat-phone)] max-md:[--heat-square:var(--heat-square-phone)]"
           style={grid}
           onPointerMove={(event) => {
             const cell = (event.target as HTMLElement).closest<HTMLElement>("[data-heat-cell]")
@@ -462,7 +469,7 @@ function ChartHeatmap({
             <>
               <span aria-hidden="true" />
               {columns.map((column) => (
-                <span key={column} aria-hidden="true" className="h-4 overflow-visible leading-4 whitespace-nowrap">
+                <span key={column} aria-hidden="true" className={cn("h-4 overflow-visible leading-4 whitespace-nowrap", phoneHidden(column))}>
                   {columnLabels[column]}
                 </span>
               ))}
@@ -480,7 +487,7 @@ function ChartHeatmap({
                   data-heat-cell=""
                   data-row={rowIndex}
                   data-column={column}
-                  className={cn("h-(--heat-cell) rounded-xs", heatSteps[heatStep(row[column], max)])}
+                  className={cn("h-(--heat-cell) rounded-xs", heatSteps[heatStep(row[column], max)], phoneHidden(column))}
                 />
               ))}
             </React.Fragment>
