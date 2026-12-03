@@ -1,9 +1,9 @@
 // The .md pages and /llms.txt: every Library, Foundations, Motion and Blocks
 // page as plain text for agents, built from the pages' own entries.
 import { blocks } from "@/app/blocks/blocks"
-import { blockCode, blockPieces } from "@/app/blocks/prompt"
+import { blockCode, blockFrame, blockPieces } from "@/app/blocks/prompt"
 import { foundations } from "@/app/foundations/foundations"
-import { add, install, pieceItem, siteUrl } from "@/app/get-started/install"
+import { add, addCommand, install, pieceItem, siteUrl } from "@/app/get-started/install"
 import { splitImports } from "@/app/library/prompt"
 import { pieces } from "@/app/library/pieces"
 import { behaviours, usedByLinks } from "@/app/motion/motion"
@@ -23,7 +23,7 @@ function pieceMarkdown(slug: string) {
     `# ${piece.name}`,
     piece.description,
     `Group: ${piece.group}. Registry item: @antonio/${item}.`,
-    `## Install\n\n${fence("sh", add([item]))}`,
+    `## Install\n\n${fence("sh", addCommand(piece.code))}`,
     imports ? `## Import\n\n${fence("tsx", imports)}` : "",
     `## Use\n\n${piece.use.map((line) => `- ${line}`).join("\n")}`,
     sample ? `## Example\n\n${fence("tsx", sample)}` : "",
@@ -37,8 +37,8 @@ function foundationMarkdown(slug: string) {
   return [
     `# ${page.name}`,
     page.why,
-    "A foundation of António: it comes with the theme. Registry item: @antonio/antonio-theme.",
-    `## Install\n\n${fence("sh", install.theme)}`,
+    "A foundation of António: it comes with the theme, which init adds. Registry item: @antonio/antonio-theme.",
+    `## Install\n\n${fence("sh", install.setup.join("\n"))}`,
     `## Code\n\n${fence(languageOf(page.code), page.code)}`,
     `Page: ${siteUrl}/foundations/${page.slug}`,
   ]
@@ -52,7 +52,7 @@ function motionMarkdown(slug: string) {
     `# ${page.name}`,
     page.why,
     "Motion in António: the variables come with the theme, the behaviour with the pieces that use it. Registry item: @antonio/antonio-theme.",
-    `## Install\n\n${fence("sh", install.theme)}`,
+    `## Install\n\n${fence("sh", install.setup.join("\n"))}`,
     `## Code\n\n${fence(languageOf(page.code), page.code)}`,
     usedBy.length > 0 ? `## Used by\n\n${usedBy.map(({ href, name }) => `- [${name}](${siteUrl}${href})`).join("\n")}` : "",
     `Page: ${siteUrl}/motion/${page.slug}`,
@@ -70,6 +70,7 @@ function blockMarkdown(slug: string) {
     `## Install\n\n${fence("sh", add([block.slug]))}`,
     `## Pieces\n\n${blockPieces(code).map((item) => `- @antonio/${item}`).join("\n")}`,
     `## Use\n\n${block.use.map((line) => `- ${line}`).join("\n")}`,
+    blockFrame(block, code),
     `## Code\n\n${fence("tsx", code.trim())}`,
     `Page: ${siteUrl}/blocks/${block.slug}`,
   ]

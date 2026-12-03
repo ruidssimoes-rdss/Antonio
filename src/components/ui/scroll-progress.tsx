@@ -236,8 +236,12 @@ function ScrollProgress({
       <div
         ref={setRefs}
         data-slot="scroll-progress-viewport"
+        // Reachable by Tab while it overflows, so the keys can scroll it. Its
+        // focus outline is drawn on the frame (globals.css): the edge fade
+        // would hide one drawn here.
+        tabIndex={state.overflow ? 0 : undefined}
         style={edgeFade(state)}
-        className="min-h-0 flex-1 overflow-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="min-h-0 flex-1 overflow-auto outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {children}
       </div>

@@ -411,7 +411,7 @@ const faqA = [
     trigger: "What happens on a weather hold?",
     content: "The lesson moves to the next free slot at the same school.",
   },
-  { value: "boards", trigger: "Are boards and wetsuits included?", content: "Yes, at all six schools." },
+  { value: "boards", trigger: "Are boards and wetsuits included?", content: "Yes, at all seven schools." },
   { value: "release", trigger: "When does Maré 2.4 ship?", content: "The tag is due Fri 4 Dec." },
 ]
 
@@ -2530,7 +2530,7 @@ function TabsMini({ awake }: MiniaturePropsD) {
         <TabsTrigger value="kit">Kit</TabsTrigger>
       </TabsList>
       <TabsContent value="overview" className="text-muted-foreground">
-        Six schools on the coast, from Nazaré to Sagres.
+        Seven schools on the coast, from Nazaré to Sagres.
       </TabsContent>
       <TabsContent value="lessons" className="text-muted-foreground">
         Beginner, Improver and Private, at every school.

@@ -1,5 +1,11 @@
-import { ArrowUpIcon, CopyIcon, InfoIcon, SearchIcon } from "@/components/icons"
+"use client"
 
+import * as React from "react"
+
+import { ArrowUpIcon, InfoIcon, SearchIcon } from "@/components/icons"
+
+import { AnimatedCopyCapture } from "@/components/ui/animated-icon"
+import { useCopied } from "@/components/ui/copy-button"
 import {
   InputGroup,
   InputGroupAddon,
@@ -14,6 +20,9 @@ import { Spinner } from "@/components/ui/spinner"
 import { Row } from "./row"
 
 function InputGroupDemo() {
+  const [token, setToken] = React.useState("sea/button-hover")
+  const [notes, setNotes] = React.useState("")
+  const { copied, copy } = useCopied()
   return (
     <>
       <Row label="Icon and text addons">
@@ -36,11 +45,14 @@ function InputGroupDemo() {
       </Row>
       <Row label="With a button">
         <InputGroup className="w-80">
-          <InputGroupInput aria-label="Token name" defaultValue="sea/button-hover" />
+          <InputGroupInput aria-label="Token name" value={token} onChange={(event) => setToken(event.target.value)} />
           <InputGroupAddon align="inline-end">
-            <InputGroupButton size="icon-xs" aria-label="Copy token name">
-              <CopyIcon />
+            <InputGroupButton size="icon-xs" aria-label="Copy token name" onClick={() => void copy(token)}>
+              <AnimatedCopyCapture done={copied} />
             </InputGroupButton>
+            <span aria-live="polite" className="sr-only">
+              {copied ? "Copied to the clipboard" : ""}
+            </span>
           </InputGroupAddon>
         </InputGroup>
         <InputGroup className="w-80">
@@ -63,9 +75,15 @@ function InputGroupDemo() {
       </Row>
       <Row label="Textarea">
         <InputGroup className="w-80">
-          <InputGroupTextarea aria-label="Release notes" placeholder="What changed in Maré 2.4?" />
+          <InputGroupTextarea
+            aria-label="Release notes"
+            placeholder="What changed in Maré 2.4?"
+            maxLength={280}
+            value={notes}
+            onChange={(event) => setNotes(event.target.value)}
+          />
           <InputGroupAddon align="block-end">
-            <InputGroupText>0/280</InputGroupText>
+            <InputGroupText className="tabular-nums">{notes.length}/280</InputGroupText>
             <InputGroupButton variant="default" size="icon-xs" className="ml-auto" aria-label="Send">
               <ArrowUpIcon />
             </InputGroupButton>

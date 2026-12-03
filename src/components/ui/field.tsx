@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo } from "react"
+import { createContext, useContext, useEffect, useId, useMemo, useRef } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
@@ -69,19 +69,71 @@ const fieldVariants = cva(
   }
 )
 
+// Field ties its description and error to its control: each gets an id
+// (unless it has one) and every control in the field (not in a nested one)
+// lists them in aria-describedby, after any ids the control set itself, so a
+// screen reader reads the reason with "invalid". Kept in step as the error
+// comes and goes.
+const FieldIdContext = createContext<string | null>(null)
+
+const fieldControls =
+  "input:not([type=hidden]), textarea, select, [role=combobox], [role=spinbutton], [role=slider], [role=radiogroup], [role=switch], [role=checkbox]"
+
+function useFieldDescriptions(ref: React.RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const field = ref.current
+    if (!field) return
+    // The ids Field added, per control, so they can be taken out again.
+    const added = new WeakMap<Element, string[]>()
+    const own = (node: Element) => node.closest("[data-slot=field]") === field
+    const sync = () => {
+      const ids = [...field.querySelectorAll("[data-slot=field-description], [data-slot=field-error]")]
+        .filter((node) => own(node) && node.id)
+        .map((node) => node.id)
+      for (const control of field.querySelectorAll(fieldControls)) {
+        if (!own(control)) continue
+        const before = added.get(control) ?? []
+        const current = (control.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean)
+        const kept = current.filter((id) => !before.includes(id))
+        const next = [...kept, ...ids.filter((id) => !kept.includes(id))]
+        added.set(control, ids.filter((id) => !kept.includes(id)))
+        const value = next.join(" ")
+        if (value === current.join(" ")) continue
+        if (value) control.setAttribute("aria-describedby", value)
+        else control.removeAttribute("aria-describedby")
+      }
+    }
+    sync()
+    const observer = new MutationObserver(sync)
+    observer.observe(field, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-describedby", "id"] })
+    return () => observer.disconnect()
+  }, [ref])
+}
+
 function Field({
   className,
   orientation = "vertical",
+  ref,
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof fieldVariants>) {
+  const id = useId()
+  const field = useRef<HTMLDivElement>(null)
+  useFieldDescriptions(field)
   return (
+    <FieldIdContext.Provider value={id}>
     <div
+      ref={(node) => {
+        field.current = node
+        if (typeof ref === "function") return ref(node)
+        if (ref) ref.current = node
+      }}
       role="group"
       data-slot="field"
       data-orientation={orientation}
       className={cn(fieldVariants({ orientation }), className)}
       {...props}
     />
+    </FieldIdContext.Provider>
   )
 }
 
@@ -129,8 +181,10 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
+  const field = useContext(FieldIdContext)
   return (
     <p
+      id={field ? `${field}-description` : undefined}
       data-slot="field-description"
       className={cn(
         "text-left text-sm leading-normal font-normal text-muted-foreground group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-4",
@@ -181,6 +235,7 @@ function FieldError({
 }: React.ComponentProps<"div"> & {
   errors?: Array<{ message?: string } | undefined>
 }) {
+  const field = useContext(FieldIdContext)
   const content = useMemo(() => {
     if (children) {
       return children
@@ -214,6 +269,7 @@ function FieldError({
 
   return (
     <div
+      id={field ? `${field}-error` : undefined}
       role="alert"
       data-slot="field-error"
       className={cn("text-sm font-normal text-destructive", className)}

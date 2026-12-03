@@ -7,6 +7,7 @@ import { cn } from "cn"
 import { asChild, type AsChild } from "@/components/ui/as-child"
 import { Button } from "@/components/ui/button"
 import { useStageTheme, withStageTheme } from "@/components/ui/stage-theme"
+import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 
 function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />
@@ -18,10 +19,13 @@ function AlertDialogTrigger(props: AsChild<AlertDialogPrimitive.Trigger.Props>) 
   )
 }
 
+// The portal carries a Reduced motion scope, as Dialog's does.
 function AlertDialogPortal({ className, ...props }: AlertDialogPrimitive.Portal.Props) {
   const stage = useStageTheme()
+  const reducedScope = useReducedMotionAttribute()
   return (
     <AlertDialogPrimitive.Portal
+      {...reducedScope}
       data-slot="alert-dialog-portal"
       className={withStageTheme(stage, className)}
       {...props}

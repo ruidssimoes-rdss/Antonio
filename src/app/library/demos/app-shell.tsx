@@ -425,7 +425,7 @@ function RailDemo() {
             <PageHeader>
               <PageHeaderRow>
                 <PageHeaderContent>
-                  <PageHeaderTitle>{section.label}</PageHeaderTitle>
+                  <PageHeaderTitle level={2}>{section.label}</PageHeaderTitle>
                   <PageHeaderDescription>{section.line}</PageHeaderDescription>
                 </PageHeaderContent>
                 <PageHeaderActions primary={{ label: "New slot", icon: PlusIcon, onClick: () => setAdding(true) }} />

@@ -10,7 +10,7 @@ const prices = [
 
 const sections = [
   { name: "Bookings", description: "128 this week" },
-  { name: "Schools", description: "6 on the coast" },
+  { name: "Schools", description: "7 on the coast" },
   { name: "Payouts", description: "€1,240.00 due" },
 ]
 

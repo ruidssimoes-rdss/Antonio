@@ -7,6 +7,7 @@ import { cn } from "cn"
 import { asChild, type AsChild } from "@/components/ui/as-child"
 import { Button } from "@/components/ui/button"
 import { useStageTheme, withStageTheme } from "@/components/ui/stage-theme"
+import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 import { XIcon } from "@/components/icons"
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
@@ -17,9 +18,19 @@ function DialogTrigger(props: AsChild<DialogPrimitive.Trigger.Props>) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...asChild(props)} />
 }
 
+// The portal carries a Reduced motion scope (a Motion stage's switch) to
+// the overlay and the dialog, as Popover and Select do.
 function DialogPortal({ className, ...props }: DialogPrimitive.Portal.Props) {
   const stage = useStageTheme()
-  return <DialogPrimitive.Portal data-slot="dialog-portal" className={withStageTheme(stage, className)} {...props} />
+  const reducedScope = useReducedMotionAttribute()
+  return (
+    <DialogPrimitive.Portal
+      {...reducedScope}
+      data-slot="dialog-portal"
+      className={withStageTheme(stage, className)}
+      {...props}
+    />
+  )
 }
 
 function DialogClose(props: AsChild<DialogPrimitive.Close.Props>) {

@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/sheet"
 import { Skeleton } from "@/components/ui/skeleton"
 import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
+import { useMergedRefs } from "@/components/ui/use-genie"
 import {
   Tooltip,
   TooltipContent,
@@ -61,17 +62,23 @@ function SidebarProvider({
   open: openProp,
   onOpenChange: setOpenProp,
   mobileBreakpoint,
+  mobile,
   className,
   style,
   children,
+  ref,
   ...props
 }: React.ComponentProps<"div"> & {
   defaultOpen?: boolean
   open?: boolean
   onOpenChange?: (open: boolean) => void
   mobileBreakpoint?: number
+  // Added. Whether to use the phone sheet, in place of the window check: for
+  // a provider that measures its own frame (App Shell does).
+  mobile?: boolean
 }) {
-  const isMobile = useIsMobile(mobileBreakpoint)
+  const windowMobile = useIsMobile(mobileBreakpoint)
+  const isMobile = mobile ?? windowMobile
   const [openMobile, setOpenMobile] = React.useState(false)
 
   // This is the internal state of the sidebar.
@@ -98,21 +105,44 @@ function SidebarProvider({
     return isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open)
   }, [isMobile, setOpen, setOpenMobile])
 
-  // Adds a keyboard shortcut to toggle the sidebar.
+  // Adds a keyboard shortcut to toggle the sidebar: only in the provider
+  // that holds focus (its phone sheet counts while open), or when nothing
+  // has focus and it is the only provider on the page, as App Shell's fold.
+  // The focus case listens first (capture), so it wins over a shortcut the
+  // page around it has; the nothing-focused case waits its turn.
+  const wrapper = React.useRef<HTMLDivElement>(null)
+  const wrapperRef = useMergedRefs(wrapper, ref)
   React.useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (
-        event.key === SIDEBAR_KEYBOARD_SHORTCUT &&
-        (event.metaKey || event.ctrlKey)
-      ) {
-        event.preventDefault()
-        toggleSidebar()
-      }
+    const shortcut = (event: KeyboardEvent) =>
+      !event.defaultPrevented &&
+      event.key === SIDEBAR_KEYBOARD_SHORTCUT &&
+      (event.metaKey || event.ctrlKey)
+    const handleFocused = (event: KeyboardEvent) => {
+      if (!shortcut(event)) return
+      const active = document.activeElement
+      const mine = Boolean(active && wrapper.current?.contains(active)) || (isMobile && openMobile)
+      if (!mine) return
+      event.preventDefault()
+      toggleSidebar()
+    }
+    const handleAlone = (event: KeyboardEvent) => {
+      if (!shortcut(event)) return
+      const active = document.activeElement
+      const alone =
+        (!active || active === document.body) &&
+        document.querySelectorAll("[data-slot=sidebar-wrapper]").length === 1
+      if (!alone) return
+      event.preventDefault()
+      toggleSidebar()
     }
 
-    window.addEventListener("keydown", handleKeyDown)
-    return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [toggleSidebar])
+    window.addEventListener("keydown", handleFocused, true)
+    window.addEventListener("keydown", handleAlone)
+    return () => {
+      window.removeEventListener("keydown", handleFocused, true)
+      window.removeEventListener("keydown", handleAlone)
+    }
+  }, [toggleSidebar, isMobile, openMobile])
 
   // We add a state so that we can do data-state="expanded" or "collapsed".
   // This makes it easier to style the sidebar with Tailwind classes.
@@ -134,6 +164,7 @@ function SidebarProvider({
   return (
     <SidebarContext.Provider value={contextValue}>
       <div
+        ref={wrapperRef}
         data-slot="sidebar-wrapper"
         style={
           {
@@ -343,9 +374,15 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
   )
 }
 
-function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
+// mainAs (added): "main" unless set; "section" for a sidebar shown inside a
+// page that has its own main (a docs preview).
+function SidebarInset({
+  className,
+  mainAs: Element = "main",
+  ...props
+}: React.ComponentProps<"main"> & { mainAs?: "main" | "section" }) {
   return (
-    <main
+    <Element
       data-slot="sidebar-inset"
       className={cn(
         "relative z-[11] flex w-full flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
@@ -421,7 +458,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 // A group inside a Collapsible folds: its CollapsibleContent goes from one
-// grid row to none (0fr to 1fr) with a fade, 200ms on the even curve, and the
+// grid row to none (0fr to 1fr) with a fade, 300ms on the even curve, and the
 // last icon in the trigger (the chevron) turns with it. The clip margin keeps
 // focus outlines visible. Reduced motion: it opens and closes at once.
 const groupFold = cn(
@@ -521,7 +558,7 @@ function SidebarMenu({ className, children, ...props }: React.ComponentProps<"ul
       className={cn("relative flex w-full min-w-0 flex-col gap-0.5", className)}
       {...props}
     >
-      <li role="none" data-fluid-mark="hover" className={cn(fluidMark, "bg-sidebar-hover")} />
+      <li aria-hidden="true" data-fluid-mark="hover" className={cn(fluidMark, "bg-sidebar-hover")} />
       {children}
     </ul>
   )

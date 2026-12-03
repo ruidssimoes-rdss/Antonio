@@ -26,21 +26,19 @@ function TextDemo() {
       <Row label="Title and quiet, a name in a panel" id="title-and-quiet">
         <div className="flex flex-col gap-1">
           <Text variant="title">Luísa Brito</Text>
-          <Text variant="quiet">luisa@maresurf.pt, since March</Text>
+          <Text variant="quiet">luisa@mare.pt, since March</Text>
         </div>
       </Row>
       <Row label="Mono and tone" id="mono-and-tone">
         <div className="flex flex-col gap-2">
-          <Text mono>BK-20931</Text>
-          <Text variant="quiet" mono>
-            3 of 14
-          </Text>
+          <Text>MR-2041</Text>
+          <Text variant="quiet">1 of 12</Text>
           <Text tone="success">+8% on October</Text>
           <Text variant="small" mono tone="warning">
-            WARN mail Reminder for BK-20934 not sent: no email on file
+            WARN mail Reminder for MR-2044 not sent: no email on file
           </Text>
           <Text variant="small" mono tone="destructive">
-            ERROR pay Card declined for BK-20934
+            ERROR pay Card declined for MR-2044
           </Text>
           <Text>
             Marta asked for the inside group. <Text inline tone="cobalt">@Miguel</Text> can she stay near the channel?

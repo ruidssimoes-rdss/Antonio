@@ -189,9 +189,9 @@ function ModeValue({ token }: { token: string }) {
 // The booking card, with each part marked by the roles it is painted with.
 function BookingCard() {
   const rows: { name: string; tone: "success" | "warning" | "destructive"; status: string; price: string; state?: string }[] = [
-    { name: "Casa do Rio", tone: "success", status: "Confirmed", price: "€ 420", state: "selected" },
-    { name: "Alfama Loft", tone: "warning", status: "Pending", price: "€ 365", state: "muted" },
-    { name: "Baixa Rooms", tone: "destructive", status: "Cancelled", price: "€ 290" },
+    { name: "Beginner, 9:00", tone: "success", status: "Confirmed", price: "€45.00", state: "selected" },
+    { name: "Improver, 11:00", tone: "warning", status: "Pending", price: "€45.00", state: "muted" },
+    { name: "Private, 15:00", tone: "destructive", status: "Cancelled", price: "€90.00" },
   ]
   return (
     <Marked mark="card" className="w-95 max-w-full rounded-xl">
@@ -199,12 +199,12 @@ function BookingCard() {
         <CardHeader>
           <CardTitle>
             <Marked mark="foreground" inline>
-              Lisbon, 3 nights
+              Ericeira, Saturday lessons
             </Marked>
           </CardTitle>
           <CardDescription>
             <Marked mark="muted-foreground" inline>
-              Fri 12 to Mon 15 December, 2 guests
+              Sat 5 December, 2 students
             </Marked>
           </CardDescription>
           <CardAction>
@@ -238,19 +238,19 @@ function BookingCard() {
           ))}
         </ItemGroup>
         <Field>
-          <FieldLabel htmlFor="colour-note">Note for the host</FieldLabel>
+          <FieldLabel htmlFor="colour-note">Note for the instructor</FieldLabel>
           <Marked mark={["input", "muted-foreground"]} className="rounded-md">
-            <Input id="colour-note" placeholder="Arriving after 22:00" />
+            <Input id="colour-note" placeholder="First time on a board" />
           </Marked>
         </Field>
         <CardFooter>
           <Marked mark="secondary" className="flex flex-1 rounded-md">
             <Button variant="secondary" className="flex-1">
-              Change dates
+              Change time
             </Button>
           </Marked>
           <Marked mark={["primary", "primary-foreground"]} className="flex flex-1 rounded-md">
-            <Button className="flex-1">Pay € 420</Button>
+            <Button className="flex-1">Pay €90.00</Button>
           </Marked>
         </CardFooter>
       </Card>
@@ -271,14 +271,14 @@ function PaymentCard({ dont = false }: { dont?: boolean }) {
         {dont ? (
           <>
             <Badge className="bg-destructive text-primary-foreground">Declined</Badge>
-            <Badge className="bg-info text-primary-foreground">Visa 4242</Badge>
+            <Badge className="bg-info text-primary-foreground">Card ending 4242</Badge>
           </>
         ) : (
           <>
             <Badge look="status" tone="destructive">
               Declined
             </Badge>
-            <Badge variant="secondary">Visa 4242</Badge>
+            <Badge variant="secondary">Card ending 4242</Badge>
           </>
         )}
       </div>

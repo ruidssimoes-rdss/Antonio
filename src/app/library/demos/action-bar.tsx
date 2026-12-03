@@ -63,7 +63,8 @@ function ActionBarDemo() {
         </ul>
         <ActionBar count={picked.length} onClear={clear}>
           <Button variant="secondary">Reschedule</Button>
-          <Button variant="ghost">
+          {/* On a phone Export moves into More, so the bar fits the list. */}
+          <Button variant="ghost" className="max-sm:hidden">
             <DownloadIcon data-icon="inline-start" />
             Export
           </Button>
@@ -71,13 +72,24 @@ function ActionBarDemo() {
             <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label="More actions" />}>
               <MoreHorizontalIcon />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" side="top" className="w-48">
+            {/* After Delete the bar, and the trigger in it, hides: focus goes to
+                the first row's box, as Clear does, not back to the trigger. */}
+            <DropdownMenuContent
+              align="end"
+              side="top"
+              className="w-48"
+              finalFocus={() => (picked.length === 0 ? (list.current?.querySelector<HTMLElement>("[role=checkbox]") ?? true) : true)}
+            >
+              <DropdownMenuItem className="sm:hidden">
+                <DownloadIcon />
+                Export
+              </DropdownMenuItem>
               <DropdownMenuItem>
                 <CopyIcon />
                 Duplicate
               </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive" onClick={() => setPicked([])}>
+              <DropdownMenuItem variant="destructive" onClick={clear}>
                 <TrashIcon />
                 Delete
               </DropdownMenuItem>

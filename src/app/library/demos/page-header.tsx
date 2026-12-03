@@ -62,7 +62,7 @@ function PageHeaderDemo() {
           </Breadcrumb>
           <PageHeaderRow>
             <PageHeaderContent>
-              <PageHeaderTitle>Maré 2.4</PageHeaderTitle>
+              <PageHeaderTitle level={2}>Maré 2.4</PageHeaderTitle>
               <PageHeaderDescription>Owned by Tiago Mendes. Tag due Fri 4 Dec.</PageHeaderDescription>
             </PageHeaderContent>
             <PageHeaderActions
@@ -79,8 +79,8 @@ function PageHeaderDemo() {
         <PageHeader>
           <PageHeaderRow>
             <PageHeaderContent>
-              <PageHeaderTitle>Bookings</PageHeaderTitle>
-              <PageHeaderDescription>1,248 bookings across six schools.</PageHeaderDescription>
+              <PageHeaderTitle level={2}>Bookings</PageHeaderTitle>
+              <PageHeaderDescription>1,248 bookings across seven schools.</PageHeaderDescription>
             </PageHeaderContent>
             <PageHeaderActions
               secondary={[{ label: "Delete drafts", icon: TrashIcon, variant: "destructive" }]}
@@ -104,7 +104,7 @@ function PageHeaderDemo() {
         <PageHeader>
           <PageHeaderRow>
             <PageHeaderContent>
-              <PageHeaderTitle>Changelog</PageHeaderTitle>
+              <PageHeaderTitle level={2}>Changelog</PageHeaderTitle>
             </PageHeaderContent>
           </PageHeaderRow>
         </PageHeader>

@@ -1,6 +1,6 @@
 "use client"
 
-import { FieldError } from "@/components/ui/field"
+import { Field, FieldError } from "@/components/ui/field"
 import { DateTimePicker, TimePicker } from "@/components/ui/time-picker"
 
 import { Row } from "./row"
@@ -25,10 +25,10 @@ function TimePickerDemo() {
         <TimePicker aria-label="Tide reminder" />
       </Row>
       <Row label="Invalid, outside lesson hours">
-        <div className="flex flex-col gap-2">
+        <Field className="w-auto gap-2" data-invalid>
           <TimePicker aria-label="Lesson start, invalid" defaultValue="21:00" invalid />
           <FieldError>Lessons run from 08:00 to 19:00.</FieldError>
-        </div>
+        </Field>
       </Row>
       <Row label="Disabled">
         <TimePicker aria-label="Ericeira lesson, disabled" defaultValue="14:30" disabled />

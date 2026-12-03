@@ -11,7 +11,7 @@ function TabsDemo() {
         <TabsTrigger value="kit">Kit</TabsTrigger>
       </TabsList>
       <TabsContent value="overview" className="text-muted-foreground">
-        Six schools on the coast, from Nazaré to Sagres.
+        Seven schools on the coast, from Nazaré to Sagres.
       </TabsContent>
       <TabsContent value="lessons" className="text-muted-foreground">
         Beginner, Improver and Private, in Ericeira, Peniche, Costa da

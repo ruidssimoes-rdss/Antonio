@@ -89,8 +89,8 @@ function InviteDialog({ order }: { order: Order | null }) {
     <Dialog>
       <div className="relative grid w-96 max-w-full gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10">
         <DialogHeader>
-          <DialogTitle>Invite a co-host</DialogTitle>
-          <DialogDescription>They can see bookings and message guests.</DialogDescription>
+          <DialogTitle>Invite an instructor</DialogTitle>
+          <DialogDescription>They can see their lessons and message students.</DialogDescription>
         </DialogHeader>
         <Marked mark="close" className="absolute top-2 right-2">
           <DialogClose data-stop="close" render={<Button variant="ghost" size="icon-sm" />}>

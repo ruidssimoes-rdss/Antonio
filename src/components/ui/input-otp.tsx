@@ -5,6 +5,14 @@ import { cn } from "cn"
 import { OTPInput, OTPInputContext } from "input-otp"
 import { MinusIcon } from "@/components/icons"
 
+// aria-invalid on InputOTP goes on the real input, where a screen reader
+// hears it, and every slot shows it too. A slot given aria-invalid (the
+// older way) marks the real input as well.
+const InputOTPInvalidContext = React.createContext<{
+  invalid: boolean
+  mark: (index: number, invalid: boolean) => void
+}>({ invalid: false, mark: () => {} })
+
 function InputOTP({
   className,
   containerClassName,
@@ -12,7 +20,15 @@ function InputOTP({
 }: React.ComponentProps<typeof OTPInput> & {
   containerClassName?: string
 }) {
+  const [marked, setMarked] = React.useState<number[]>([])
+  const mark = React.useCallback((index: number, on: boolean) => {
+    setMarked((now) => (on === now.includes(index) ? now : on ? [...now, index] : now.filter((i) => i !== index)))
+  }, [])
+  const own = props["aria-invalid"] === true || props["aria-invalid"] === "true"
+  const invalid = own || marked.length > 0
+  const context = React.useMemo(() => ({ invalid: own, mark }), [own, mark])
   return (
+    <InputOTPInvalidContext.Provider value={context}>
     <OTPInput
       data-slot="input-otp"
       containerClassName={cn(
@@ -22,7 +38,9 @@ function InputOTP({
       spellCheck={false}
       className={cn("disabled:cursor-not-allowed", className)}
       {...props}
+      aria-invalid={invalid || props["aria-invalid"]}
     />
+    </InputOTPInvalidContext.Provider>
   )
 }
 
@@ -48,9 +66,16 @@ function InputOTPSlot({
 }) {
   const inputOTPContext = React.useContext(OTPInputContext)
   const { char, hasFakeCaret, isActive } = inputOTPContext?.slots[index] ?? {}
+  const { invalid, mark } = React.useContext(InputOTPInvalidContext)
+  const slotInvalid = props["aria-invalid"] === true || props["aria-invalid"] === "true"
+  React.useEffect(() => {
+    mark(index, slotInvalid)
+    return () => mark(index, false)
+  }, [mark, index, slotInvalid])
 
   return (
     <div
+      aria-invalid={invalid || undefined}
       data-slot="input-otp-slot"
       data-active={isActive}
       className={cn(

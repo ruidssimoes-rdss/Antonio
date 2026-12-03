@@ -52,7 +52,7 @@ function SheetDemo() {
             </FieldGroup>
           </div>
           <SheetFooter>
-            <Button type="submit">Save lesson</Button>
+            <SheetClose render={<Button />}>Save lesson</SheetClose>
             <SheetClose render={<Button variant="outline" />}>Cancel</SheetClose>
           </SheetFooter>
         </SheetContent>

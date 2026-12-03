@@ -55,6 +55,7 @@ function ToggleGroup({
     <ToggleGroupPrimitive
       ref={ref}
       multiple={multiple}
+      orientation={orientation}
       data-glide={multiple ? undefined : ""}
       data-slot="toggle-group"
       data-variant={variant}

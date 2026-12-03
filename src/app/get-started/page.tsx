@@ -153,7 +153,8 @@ export default function GetStarted() {
           <Step n={4} title="For agents">
             <p className={prose}>
               <Link href="/llms.txt">/llms.txt</Link> says what António is, how to install it,
-              the rules to follow and every page. Every page is also plain Markdown at its address plus .md, like{" "}
+              the rules to follow and every page. Every Library, Foundations, Motion and Blocks page is also plain Markdown at
+              its address plus .md, like{" "}
               <Link href="/library/button.md">/library/button.md</Link>.
             </p>
             <p className={prose}>

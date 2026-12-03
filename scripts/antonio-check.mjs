@@ -1,25 +1,26 @@
 #!/usr/bin/env node
-// António check: run it in an app before adding António pieces again with
-// overwrite. It finds every file in the app that came from an António
-// registry item, compares it with the registry's current copy and prints
-// three lists:
-//   unchanged                 the same as the registry: safe to overwrite
+// António check: run it in an app before adding António pieces again. It
+// finds every file in the app that came from an António registry item,
+// compares it with the registry's current copy and prints three lists:
+//   unchanged                 the same as the registry: safe to add again
 //   changed upstream only     António changed it, the app did not: safe, it will update
-//   edited locally            the app changed it: overwrite would lose that work
+//   edited locally            the app changed it: adding again would lose that work
 // It exits 1 when the third list is not empty, else 0.
 //
 // The rule: an app never edits an António file. It wraps or composes the
-// piece in a file of its own. To update: run this check, then add with
-// overwrite.
+// piece in a file of its own. To update: run this check, then add the piece
+// again (npx antonio-ui add <name>).
 //
-// How it tells an edit from an upstream change: right after an add, run
-//   node scripts/antonio-check.mjs --record
-// It writes antonio-installed.json, the hash of each António file as it is
-// now. Later, a file that differs from the registry but still matches its
-// record was changed upstream only; one that no longer matches its record
-// was edited in the app. Without a record (a file added before the last
-// --record, or no record at all) a difference cannot be told apart, so the
-// file is listed as edited locally, to be safe. Record again after every add.
+// How it tells an edit from an upstream change: the installer records the
+// hash of every file it writes in antonio-installed.json, on its own, after
+// every add. Later, a file that differs from the registry but still matches
+// its record was changed upstream only; one that no longer matches its
+// record was edited in the app. Without a record a difference cannot be
+// told apart, so the file is listed as edited locally, to be safe.
+//
+// --record writes that record by hand, from the files as they are now. It
+// is for an app set up before the installer recorded on its own: run after
+// an edit, it would record the edit as António's.
 //
 // The registry's address comes from the app's components.json
 // ("registries": { "@antonio": ".../r/{name}.json" }). No dependencies.
@@ -160,13 +161,13 @@ for (const file of files) {
 
 const list = (title, paths) => `${title}: ${paths.length}\n${paths.map((path) => `  ${path}`).join("\n")}${paths.length ? "\n" : ""}`
 console.log(`António check: ${files.length} António file${files.length === 1 ? "" : "s"} in ${relative(process.cwd(), root) || "this app"}, against ${template}`)
-if (!record) console.log(`No ${recordFile}: run with --record right after an add, so edits and upstream changes can be told apart.`)
+if (!record) console.log(`No ${recordFile}: the installer writes it on the next add, so edits and upstream changes can be told apart.`)
 console.log("")
-console.log(list("Unchanged (safe to overwrite)", unchanged))
+console.log(list("Unchanged (safe to add again)", unchanged))
 console.log(list("Changed upstream only (safe, will update)", upstream))
-console.log(list("Edited locally (overwrite would lose work)", edited))
+console.log(list("Edited locally (adding again would lose work)", edited))
 if (edited.length) {
-  console.log("Move each edit into a file of the app's own that wraps or composes the piece, put the António file back, then add with overwrite.")
+  console.log("Move each edit into a file of the app's own that wraps or composes the piece, then add it again with --replace, which puts António's file back.")
   process.exit(1)
 }
-console.log("Safe to add with overwrite. Run with --record after the add.")
+console.log("Safe to add again.")

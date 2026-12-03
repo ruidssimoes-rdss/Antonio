@@ -25,12 +25,12 @@ import { CopyClass } from "./type-copy"
 // notes and rules. Every number and class string is read at build time
 // (layout-values.ts); the map measures the page as laid out.
 
-const houseNotes = (
+const meetingNotes = (
   <>
-    <Text variant="strong">House notes</Text>
+    <Text variant="strong">Meeting point</Text>
     <Text>
-      Late check in is fine. The key box code is in the message from Sunday, and parking is on the street after
-      19:00. The lift is on the left as you come in, and the flat is on the third floor, the door with the blue tiles.
+      Meet at the blue lifeguard tower at 8:45. Parking is on the street above the beach, free before 10:00. Boards
+      and wetsuits wait at the school van by the steps, and the instructor has the list of names for the morning group.
     </Text>
   </>
 )
@@ -64,7 +64,7 @@ function LayoutPage() {
     <FoundationPage>
       <PageHead
         title="Layout"
-        intro={`One shell for every page: a sidebar, a panel, and the page inside it, never wider than ${l.page}. Five breakpoints, all Tailwind's own; md is the one that changes the shell.`}
+        intro={`One shell for every page: a sidebar, a panel, and the page inside it, never wider than ${l.page}. Five breakpoints, the standard ones; md is the one that changes the shell.`}
         facts={[
           { label: "Page", value: String(l.page) },
           { label: "Gutters", value: `${l.gutterPhone}, ${l.gutter} from md` },
@@ -113,7 +113,7 @@ function LayoutPage() {
 
       <Section
         title="Breakpoints"
-        caption={`Tailwind's defaults; ${l.noBreakpoint ? "globals.css sets no --breakpoint" : "globals.css sets its own"}. Uses count the prefix in src.${most.prefix === "md:" ? " md does most of the work." : ""}`}
+        caption={`The standard ones; ${l.noBreakpoint ? "globals.css sets no --breakpoint" : "globals.css sets its own"}. Uses count the prefix in src.${most.prefix === "md:" ? " md does most of the work." : ""}`}
       >
         <div className="flex flex-col gap-6">
           <div className="overflow-x-auto">
@@ -182,9 +182,9 @@ function LayoutPage() {
       <Section title="Do and don't" caption="The page width is also a reading width.">
         <DoDont
           stageClassName="h-auto justify-start"
-          doDemo={<div className="flex max-w-sm flex-col gap-1">{houseNotes}</div>}
+          doDemo={<div className="flex max-w-sm flex-col gap-1">{meetingNotes}</div>}
           doText="Long text sits in a column of about 60 to 75 characters, even when the page is wide."
-          dontDemo={<div className="flex flex-col gap-1">{houseNotes}</div>}
+          dontDemo={<div className="flex flex-col gap-1">{meetingNotes}</div>}
           dontText="A paragraph run to the full panel. Lines this long lose the reader at every return."
         />
       </Section>

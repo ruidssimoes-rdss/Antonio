@@ -21,9 +21,13 @@ function Trace({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// A status is said, not only coloured: a screen reader hears it first.
+const traceStatusText = { running: "Running", error: "Failed", pending: "Not started" }
+
 function TraceLine({
   className,
   status,
+  children,
   ...props
 }: React.ComponentProps<"span"> & {
   status?: "running" | "error" | "pending"
@@ -37,7 +41,10 @@ function TraceLine({
         className
       )}
       {...props}
-    />
+    >
+      {status && <span className="sr-only">{traceStatusText[status]}: </span>}
+      {children}
+    </span>
   )
 }
 

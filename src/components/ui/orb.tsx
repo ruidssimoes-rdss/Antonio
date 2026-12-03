@@ -209,15 +209,19 @@ function Orb({
   const reduced = useReducedMotion()
   const refreshRef = React.useRef<() => void>(() => {})
 
-  // The latest props, read by the draw loop without restarting it.
-  const settings = React.useRef({ size, speed, intensity, interactive, reduced })
-  settings.current = {
+  // The latest props, read by the draw loop without restarting it. Written in
+  // an effect declared before the draw loop's, so it lands first each commit.
+  const latest = {
     size: clamp(size, 0.3, 1.2),
     speed,
     intensity: clamp(intensity, 0, 1.5),
     interactive: interactive && !reduced,
     reduced,
   }
+  const settings = React.useRef(latest)
+  React.useEffect(() => {
+    settings.current = latest
+  })
 
   React.useEffect(() => {
     const root = rootRef.current

@@ -31,8 +31,18 @@ const registryUrl = `${site}/r/{name}.json`
 const root = process.cwd()
 const recordFile = "antonio-installed.json"
 
-// Short names for the items that carry an antonio- prefix in the registry.
-const aliases = { all: "antonio-all", theme: "antonio-theme", brand: "antonio-brand", icons: "antonio-icons", check: "antonio-check", font: "antonio-font" }
+// Short names for the items that carry an antonio- prefix in the registry,
+// and the site's names for pieces that live in another piece's file.
+const aliases = {
+  all: "antonio-all",
+  theme: "antonio-theme",
+  brand: "antonio-brand",
+  icons: "antonio-icons",
+  check: "antonio-check",
+  font: "antonio-font",
+  menu: "dropdown-menu",
+  "separator-with-label": "separator",
+}
 const itemName = (name) => aliases[name] ?? name.replace(/^@antonio\//, "")
 
 // ---------- small helpers ----------
@@ -108,7 +118,7 @@ async function fetchItem(name) {
         } catch (error) {
           stop(`Could not reach António's registry at ${url}: ${error.message}`)
         }
-        if (response.status === 404) stop(`There is no António item called "${name}". Pieces are named as on the site: button, dropdown-menu, date-picker.`)
+        if (response.status === 404) stop(`There is no António item called "${name}". Pieces are named as on the site: button, menu, date-picker.`)
         if (!response.ok) stop(`António's registry answered ${response.status} for ${url}.`)
         return response.json()
       })()
@@ -251,6 +261,9 @@ function isStarterBody(node) {
   return props.length > 0 && props.every((prop) => ["background", "color", "font-family"].includes(prop))
 }
 
+// The light --primary of each stock base colour: a default, not an accent.
+const stockPrimaries = new Set(["oklch(0.205 0 0)", "oklch(0.21 0.006 285.885)", "oklch(0.216 0.006 56.043)", "oklch(0.21 0.034 264.665)", "oklch(0.208 0.042 265.755)"])
+
 const stockLines = [/^@import ["']tw-animate-css["']$/, /^@import ["']shadcn\/tailwind\.css["']$/, /^@custom-variant dark \(&:is\(\.dark \*\)\)$/]
 
 // Takes António's place in the app's main CSS file: imports antonio.css
@@ -271,7 +284,7 @@ function placeTheme(entry, themeCss) {
     }
     if (isStockThemeBlock(node, antonioNames)) {
       const primary = declared(node.body).find((d) => d.name === "--primary")
-      if (primary && node.head === ":root") accent = primary.value
+      if (primary && node.head === ":root" && !stockPrimaries.has(primary.value.replace(/\s+/g, " "))) accent = primary.value
       dropped.push(`${node.head} { ${declared(node.body).length} tokens }`)
       continue
     }
@@ -308,14 +321,18 @@ function readRecord() {
   return existsSync(at(recordFile)) ? readJson(recordFile) : { files: {} }
 }
 
+// Written only when a hash or the registry changed, so a run that changed
+// nothing leaves no diff.
 function writeRecord(paths) {
   const record = readRecord()
+  const before = JSON.stringify({ registry: record.registry, files: record.files })
   record.registry = registryUrl
-  record.recorded = new Date().toISOString()
   record.files ??= {}
   for (const path of paths) if (existsSync(at(path))) record.files[path] = hash(read(path))
   record.files = Object.fromEntries(Object.entries(record.files).sort(([a], [b]) => a.localeCompare(b)))
-  write(recordFile, `${JSON.stringify(record, null, 2)}\n`)
+  if (existsSync(at(recordFile)) && JSON.stringify({ registry: record.registry, files: record.files }) === before) return
+  record.recorded = new Date().toISOString()
+  write(recordFile, `${JSON.stringify({ registry: record.registry, recorded: record.recorded, files: record.files }, null, 2)}\n`)
 }
 
 // ---------- components.json ----------
@@ -649,8 +666,13 @@ async function add(names, replace) {
       for (const line of breaks) note(line)
     }
     if (!replace) {
-      say("\nNothing was written. Move any edit into a file of the app's own that wraps or composes the piece,")
-      say("or, to replace these files with António's anyway, run the same command with --replace.")
+      if (edited.length) {
+        say("\nNothing was written. Move any edit into a file of the app's own that wraps or composes the piece,")
+        say("or, to replace these files with António's anyway, run the same command with --replace.")
+      } else {
+        say("\nNothing was written. These are stock copies or the app's own files; to swap them for António's,")
+        say("run the same command with --replace.")
+      }
       process.exit(1)
     }
     say("\n--replace: replacing them.")
@@ -698,7 +720,7 @@ const help = `António
 
   --replace   let add replace files that are not António's, or that the app edited
 
-Pieces are named as on the site: button, dropdown-menu, date-picker.`
+Pieces are named as on the site: button, menu, date-picker.`
 
 const [command, ...rest] = process.argv.slice(2)
 const replace = rest.includes("--replace")

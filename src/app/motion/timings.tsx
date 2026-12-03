@@ -13,7 +13,7 @@ const timings: { name: string; ms: number; label: string; use: string; href?: st
   { name: "Code panel", ms: 300, label: "300", use: "The Preview widens over the code panel. --duration-move, --ease-even." },
   { name: "Screen size", ms: 300, label: "300", use: "The frame resizes to phone, tablet or full. --duration-move, --ease-even. The device toggle's highlight glides with it." },
   { name: "Day and Night", ms: 400, label: "400", use: "A circle reveal from the toggle. --duration-theme, --ease-even." },
-  { name: "Landing drum", ms: 700, label: "700", use: "Words roll, fade and blur by distance. 700ms on the drum curve." },
+  { name: "Drum", href: "/motion/drum", ms: 700, label: "700", use: "Words roll, fade and blur by distance. 700ms on the drum curve." },
     { name: "Ticks ripple", ms: 150, label: "150, 300", use: "Scroll Progress and the Slider ruler. Each tick fades 20ms per step from the current one: 150 in, 300 out, 800ms after the last change." },
   { name: "Moving highlight", ms: 300, label: "300, 150", use: "Tabs and single toggle groups: --duration-move. Menus: --duration-quick, a --duration-overlay fade on leaving. All on --ease-drum." },
   { name: "Switch", ms: 300, label: "300", use: "The thumb stretches to 1.4 and squishes to 0.9: --duration-move, --ease-drum. Drag to scrub. Track colour 320, hover 1.035 over --duration-quick." },
