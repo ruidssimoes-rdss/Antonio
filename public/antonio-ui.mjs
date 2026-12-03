@@ -5,6 +5,7 @@
 //   antonio-ui add <name...>       adds pieces, blocks, the brand file or the check;
 //                                  `add all` adds every piece. --replace lets it replace
 //                                  files that are not António's.
+//   antonio-ui add skill           writes António's agent skill to .claude/skills/antonio.
 //
 // It looks before it writes. A new app and an existing one take the same
 // command: init never runs the stock setup over an app that has one, never
@@ -583,10 +584,34 @@ async function writeBrand(config, entry) {
   }
 }
 
+// The agent skill, as the site serves it at /skill.md. It is António's file:
+// adding it again brings the current version.
+const skillPath = ".claude/skills/antonio/SKILL.md"
+async function writeSkill() {
+  const url = `${site}/skill.md`
+  let response
+  try {
+    response = await fetch(url)
+  } catch (error) {
+    stop(`Could not reach ${url}: ${error.message}`)
+  }
+  if (!response.ok) stop(`António's site answered ${response.status} for ${url}.`)
+  const content = await response.text()
+  const before = existsSync(at(skillPath)) ? read(skillPath) : null
+  if (before !== content) write(skillPath, content)
+  step(before === null ? `Wrote the agent skill to ${skillPath}` : before === content ? "The agent skill is current" : `Updated the agent skill in ${skillPath}`)
+}
+
 // ---------- add ----------
 
 async function add(names, replace) {
   packageJson()
+  // The skill needs no setup, so it comes first, and alone it is all there is to do.
+  if (names.includes("skill")) {
+    await writeSkill()
+    names = names.filter((name) => name !== "skill")
+    if (!names.length) return finish("Done. Agents that read .claude/skills now build the António way.")
+  }
   const config = readConfig()
   if (!config?.registries?.["@antonio"]) stop("This app is not set up for António yet. Run antonio-ui init first.")
   const entry = cssEntry(config)
@@ -717,6 +742,7 @@ const help = `António
   antonio-ui add all              Add every piece.
   antonio-ui add brand            Add brand.css, for the app's own accent.
   antonio-ui add theme            Update the theme file.
+  antonio-ui add skill            Add António's agent skill, so agents build the António way.
 
   --replace   let add replace files that are not António's, or that the app edited
 
