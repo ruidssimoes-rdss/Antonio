@@ -73,6 +73,7 @@ import {
   TableBody,
   TableCell,
   TableHead,
+  TableGroupRow,
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
@@ -125,6 +126,54 @@ const kindIcons = {
   person: UserIcon,
 } satisfies Record<DataTableKind, React.ComponentType<{ className?: string }>>
 
+// Every string Data Table puts on screen or in front of a screen reader, in
+// English unless set through labels. {name}, {selected}, {rows}, {page} and
+// {pages} are filled in.
+const dataTableLabels = {
+  columns: "Columns",
+  showColumns: "Show columns",
+  selectAll: "Select all rows on this page",
+  selectRow: "Select row",
+  selectedOne: "{selected} of {rows} row selected",
+  selectedMany: "{selected} of {rows} rows selected",
+  page: "Page {page} of {pages}",
+  previousPage: "Previous page",
+  nextPage: "Next page",
+  filtered: "{name}, filtered",
+  resize: "Resize {name}",
+  filter: "Filter",
+  filterNamed: "Filter {name}",
+  removeFilter: "Remove {name} filter",
+  ascending: "Ascending",
+  descending: "Descending",
+  noSorting: "No sorting",
+  filterColumn: "Filter column",
+  moveRight: "Move right",
+  moveLeft: "Move left",
+  moveToEnd: "Move to right end",
+  moveToStart: "Move to left end",
+  hideColumn: "Hide column",
+}
+
+type DataTableLabels = Record<keyof typeof dataTableLabels, string>
+
+const LabelsContext = React.createContext<DataTableLabels>(dataTableLabels)
+
+function fill(text: string, values: Record<string, string | number>) {
+  return text.replace(/\{(\w+)\}/g, (whole, key: string) => (key in values ? String(values[key]) : whole))
+}
+
+// A row group (groupBy names each row's group): its label, an optional
+// quiet detail after it (a range, a count), optional content in the
+// groupEndColumn's cell (a progress figure), and whether it starts open.
+type DataTableGroup = {
+  id: string
+  label: React.ReactNode
+  detail?: React.ReactNode
+  end?: React.ReactNode
+  defaultOpen?: boolean
+}
+
 // Columns are never narrower than this, by drag, keys or fit.
 const minWidth = 64
 // One Arrow key press on a resize edge.
@@ -154,21 +203,30 @@ function dataTableSelectColumn<TData extends object>(): ColumnDef<DataTableFeatu
     enableColumnFilter: false,
     meta: { fixed: true },
     header: ({ table }) => (
-      <Checkbox
-        aria-label="Select all rows on this page"
+      <LabelledCheckbox
+        label="selectAll"
         checked={table.getIsAllPageRowsSelected()}
         indeterminate={table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()}
         onCheckedChange={(checked) => table.toggleAllPageRowsSelected(checked)}
       />
     ),
     cell: ({ row }) => (
-      <Checkbox
-        aria-label="Select row"
+      <LabelledCheckbox
+        label="selectRow"
         checked={row.getIsSelected()}
         onCheckedChange={(checked) => row.toggleSelected(checked)}
       />
     ),
   }
+}
+
+// The selection column's boxes, named from the table's labels.
+function LabelledCheckbox({
+  label,
+  ...props
+}: Omit<React.ComponentProps<typeof Checkbox>, "aria-label"> & { label: "selectAll" | "selectRow" }) {
+  const labels = React.useContext(LabelsContext)
+  return <Checkbox aria-label={labels[label]} {...props} />
 }
 
 // What an id keeps between visits.
@@ -211,18 +269,19 @@ function DataTableColumnMenu<TData extends object>({
   triggerRef: React.Ref<HTMLButtonElement>
   secondary?: boolean
 }) {
+  const labels = React.useContext(LabelsContext)
   const columns = table.getAllLeafColumns().filter((column) => column.getCanHide() && !isFixed(column))
   const shown = columns.filter((column) => column.getIsVisible()).length
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button ref={triggerRef} variant={secondary ? "secondary" : "outline"} />}>
         {secondary && <ChevronDownIcon data-icon="inline-start" />}
-        Columns
+        {labels.columns}
         {!secondary && <ChevronDownIcon data-icon="inline-end" />}
       </DropdownMenuTrigger>
       <DropdownMenuContent align={secondary ? "start" : "end"} className="w-44">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Show columns</DropdownMenuLabel>
+          <DropdownMenuLabel>{labels.showColumns}</DropdownMenuLabel>
           {columns.map((column) => (
             <DropdownMenuCheckboxItem
               key={column.id}
@@ -242,6 +301,7 @@ function DataTableColumnMenu<TData extends object>({
 }
 
 function DataTablePagination<TData extends object>({ table }: { table: ReactTable<DataTableFeatures, TData> }) {
+  const labels = React.useContext(LabelsContext)
   const selected = table.getFilteredSelectedRowModel().rows.length
   const rows = table.getFilteredRowModel().rows.length
   const pages = Math.max(1, table.getPageCount())
@@ -252,18 +312,18 @@ function DataTablePagination<TData extends object>({ table }: { table: ReactTabl
     <div className="flex items-center justify-between gap-4 text-sm text-muted-foreground">
       {selectable && (
         <p aria-live="polite" className="tabular-nums">
-          {selected} of {rows} {rows === 1 ? "row" : "rows"} selected
+          {fill(rows === 1 ? labels.selectedOne : labels.selectedMany, { selected, rows })}
         </p>
       )}
       <div className="ml-auto flex items-center gap-3">
         <p className="tabular-nums">
-          Page {table.state.pagination.pageIndex + 1} of {pages}
+          {fill(labels.page, { page: table.state.pagination.pageIndex + 1, pages })}
         </p>
         <div className="flex items-center gap-1">
           <Button
             variant="outline"
             size="icon"
-            aria-label="Previous page"
+            aria-label={labels.previousPage}
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
@@ -272,7 +332,7 @@ function DataTablePagination<TData extends object>({ table }: { table: ReactTabl
           <Button
             variant="outline"
             size="icon"
-            aria-label="Next page"
+            aria-label={labels.nextPage}
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
@@ -305,6 +365,14 @@ function DataTable<TData extends object>({
   controls,
   pagination = true,
   phoneRow,
+  groupBy,
+  groups,
+  groupEndColumn,
+  openGroups,
+  onOpenGroupsChange,
+  hideHeaderWhenFolded = false,
+  currentRowId,
+  labels: labelsSet,
   className,
   bodyClassName,
 }: {
@@ -333,9 +401,39 @@ function DataTable<TData extends object>({
   // Below 768 the rows become a list, one Item each: its title, a line
   // under it and what sits at its end (a status).
   phoneRow?: (row: TData) => { title: React.ReactNode; description?: React.ReactNode; end?: React.ReactNode }
+  // Row groups (added): groupBy names each row's group, groups gives their
+  // order, labels and which start open (a group not listed follows, named
+  // by its id). Each group heads its rows with a row that folds them; rows
+  // keep the table's columns. A grouped table shows every row, unpaged.
+  groupBy?: (row: TData) => string
+  groups?: DataTableGroup[]
+  // The column whose cell holds each group's end content.
+  groupEndColumn?: string
+  // The open groups' ids, to control them; onOpenGroupsChange hears every fold.
+  openGroups?: string[]
+  onOpenGroupsChange?: (open: string[]) => void
+  // Hides the column titles while every group is folded.
+  hideHeaderWhenFolded?: boolean
+  // The row (its getRowId) people are at now: marked current, aria-current.
+  currentRowId?: string
+  // Every word the table shows or reads out (added).
+  labels?: Partial<DataTableLabels>
   className?: string
   bodyClassName?: string
 }) {
+  const labels = React.useMemo(() => ({ ...dataTableLabels, ...labelsSet }), [labelsSet])
+  const grouped = Boolean(groupBy)
+  const paged = pagination && !grouped
+  // The open groups when nobody controls them: those set to start open.
+  const [ownOpen, setOwnOpen] = React.useState<string[]>(() =>
+    (groups ?? []).filter((group) => group.defaultOpen).map((group) => group.id)
+  )
+  const open = openGroups ?? ownOpen
+  function toggleGroup(groupId: string) {
+    const next = open.includes(groupId) ? open.filter((each) => each !== groupId) : [...open, groupId]
+    if (!openGroups) setOwnOpen(next)
+    onOpenGroupsChange?.(next)
+  }
   const [columnOrder, setColumnOrder] = React.useState<ColumnOrderState>([])
   const [columnVisibility, setColumnVisibility] = React.useState<ColumnVisibilityState>({})
   // Widths people set, and widths measured from the first layout.
@@ -366,7 +464,7 @@ function DataTable<TData extends object>({
     columns: allColumns,
     data,
     getRowId,
-    initialState: { pagination: { pageIndex: 0, pageSize: pagination ? pageSize : Math.max(data.length, 1) } },
+    initialState: { pagination: { pageIndex: 0, pageSize: paged ? pageSize : Math.max(data.length, 1) } },
     state: { columnOrder, columnVisibility },
     onColumnOrderChange: (updater: Updater<ColumnOrderState>) => setColumnOrder((old) => functionalUpdate(updater, old)),
     onColumnVisibilityChange: (updater: Updater<ColumnVisibilityState>) =>
@@ -374,6 +472,7 @@ function DataTable<TData extends object>({
   })
 
   const phone = useIsMobile() && Boolean(phoneRow)
+  const tableId = React.useId()
   const tableRef = React.useRef<HTMLTableElement>(null)
   const frameRef = React.useRef<HTMLDivElement>(null)
   const columnsButton = React.useRef<HTMLButtonElement>(null)
@@ -387,6 +486,26 @@ function DataTable<TData extends object>({
 
   const filter = filterColumn ? table.getColumn(filterColumn) : undefined
   const rows = table.getRowModel().rows
+  // The shown rows in their groups: listed groups first, in their order,
+  // then any other group as its rows meet it. Groups with no rows drop out.
+  const sections = React.useMemo(() => {
+    if (!groupBy) return null
+    const byGroup = new Map<string, Row<DataTableFeatures, TData>[]>()
+    for (const group of groups ?? []) byGroup.set(group.id, [])
+    for (const row of rows) {
+      const groupId = groupBy(row.original)
+      const list = byGroup.get(groupId)
+      if (list) list.push(row)
+      else byGroup.set(groupId, [row])
+    }
+    return [...byGroup].flatMap(([groupId, groupRows]) =>
+      groupRows.length
+        ? [{ group: groups?.find((each) => each.id === groupId) ?? { id: groupId, label: groupId }, rows: groupRows }]
+        : []
+    )
+  }, [groupBy, groups, rows])
+  const allFolded = !!sections && sections.length > 0 && sections.every(({ group }) => !open.includes(group.id))
+  const headerHidden = hideHeaderWhenFolded && allFolded
   const leaves = table.getVisibleLeafColumns()
   const movable = leaves.filter((column) => !isFixed(column))
   const width = (columnId: string) => widths[columnId] ?? measured[columnId]
@@ -594,12 +713,123 @@ function DataTable<TData extends object>({
     buttons.current.get(columnId)?.focus()
   }
 
+  const shownColumns = leaves.length + (fixed ? 1 : 0)
+
+  // A row below 768, when phoneRow is set: one Item.
+  function phoneItem(row: Row<DataTableFeatures, TData>) {
+    if (!phoneRow) return null
+    const { title, description, end } = phoneRow(row.original)
+    const current = currentRowId !== undefined && row.id === currentRowId
+    return (
+      <Item
+        key={row.id}
+        role="listitem"
+        aria-current={current ? "true" : undefined}
+        data-current={current ? "" : undefined}
+        className={cn("rounded-none border-0 border-t border-border px-4", current && "bg-selected")}
+        render={onRowClick ? <button type="button" onClick={() => onRowClick(row.original)} /> : undefined}
+      >
+        <ItemContent className="min-w-0">
+          <ItemTitle>{title}</ItemTitle>
+          {description && <ItemDescription className="tabular-nums">{description}</ItemDescription>}
+        </ItemContent>
+        {end && <ItemActions>{end}</ItemActions>}
+      </Item>
+    )
+  }
+
+  function renderRow(row: Row<DataTableFeatures, TData>, measuring = false) {
+    const current = currentRowId !== undefined && row.id === currentRowId
+    return (
+      <TableRow
+        key={row.id}
+        aria-hidden={measuring || undefined}
+        data-state={row.getIsSelected() ? "selected" : undefined}
+        data-current={current ? "" : undefined}
+        aria-current={current ? "true" : undefined}
+        tabIndex={onRowClick ? 0 : undefined}
+        className={cn(onRowClick && "cursor-pointer", current && "bg-selected", measuring && "collapse")}
+        onClick={
+          onRowClick
+            ? (event) => {
+                if ((event.target as Element).closest("button, a, input, [role=checkbox], [role=menuitem]")) return
+                onRowClick(row.original)
+              }
+            : undefined
+        }
+        onKeyDown={
+          onRowClick
+            ? (event) => {
+                if (event.key === "Enter" && event.target === event.currentTarget) {
+                  event.preventDefault()
+                  onRowClick(row.original)
+                }
+              }
+            : undefined
+        }
+      >
+        {row.getVisibleCells().map((cell, index, cells) => (
+          <TableCell
+            key={cell.id}
+            emphasis={cell.column.columnDef.meta?.emphasis}
+            numeric={cell.column.columnDef.meta?.numeric}
+            className={cn(
+              "px-3 first:pl-4",
+              index === cells.length - 1 && "pr-4",
+              cell.column.columnDef.meta?.align === "end" && "text-right",
+              fixed && "overflow-hidden text-ellipsis"
+            )}
+          >
+            <table.FlexRender cell={cell} />
+          </TableCell>
+        ))}
+        {fixed && <TableCell aria-hidden="true" className="p-0" />}
+      </TableRow>
+    )
+  }
+
+  // A group's head row, on the rows' grid: the fold button in the first
+  // cell (it covers the row), the end content in groupEndColumn's cell.
+  function renderGroupRow(group: DataTableGroup, isOpen: boolean, bodyId: string) {
+    const endIndex = group.end != null && groupEndColumn ? leaves.findIndex((column) => column.id === groupEndColumn) : -1
+    const endColumn = endIndex >= 0 ? leaves[endIndex] : undefined
+    const before = endIndex > 0 ? endIndex : endIndex === 0 ? 1 : shownColumns
+    return (
+      <TableGroupRow
+        open={isOpen}
+        onOpenChange={() => toggleGroup(group.id)}
+        label={group.label}
+        detail={group.detail}
+        span={endIndex === 0 ? shownColumns : before}
+        controls={bodyId}
+        className="[&>td:first-child]:px-3 [&>td:first-child]:pl-4"
+      >
+        {endColumn && endIndex > 0 && (
+          <>
+            <TableCell
+              numeric={endColumn.columnDef.meta?.numeric}
+              className={cn(
+                "px-3",
+                endIndex === leaves.length - 1 && "pr-4",
+                endColumn.columnDef.meta?.align === "end" && "text-right",
+                fixed && "overflow-hidden text-ellipsis"
+              )}
+            >
+              {group.end}
+            </TableCell>
+            {shownColumns - endIndex - 1 > 0 && <TableCell colSpan={shownColumns - endIndex - 1} className="p-0" />}
+          </>
+        )}
+      </TableGroupRow>
+    )
+  }
+
   const menuColumnId = menu ?? menuLeaving
   const menuColumn = menuColumnId ? table.getColumn(menuColumnId) : undefined
   const shownFilters = filtering.filter((columnId) => leaves.some((column) => column.id === columnId))
 
   return (
-    <>
+    <LabelsContext.Provider value={labels}>
       <div data-slot="data-table" className={cn("flex flex-col gap-3", toolbar === "columns" && "gap-2.5", className)}>
         {toolbar === "columns" && (
           <div data-slot="data-table-controls" className="flex min-h-7 items-center justify-between gap-3">
@@ -627,29 +857,54 @@ function DataTable<TData extends object>({
         </div>
         )}
         {phone && phoneRow && (
-          <ItemGroup data-slot="data-table-list" className="gap-0 rounded-xl ring-1 ring-border">
-            {rows.length
-              ? rows.map((row: Row<DataTableFeatures, TData>) => {
-                  const { title, description, end } = phoneRow(row.original)
+          <ItemGroup role="list" data-slot="data-table-list" className="gap-0 overflow-hidden rounded-xl ring-1 ring-border [&>:first-child]:border-t-0">
+            {sections && sections.length > 0
+              ? sections.map(({ group, rows: groupRows }, index) => {
+                  const isOpen = open.includes(group.id)
+                  const listId = `${tableId}-list-${index}`
                   return (
-                    <Item
-                      key={row.id}
-                      role="listitem"
-                      className="rounded-none border-0 border-b border-border px-4 last:border-b-0"
-                      render={onRowClick ? <button type="button" onClick={() => onRowClick(row.original)} /> : undefined}
-                    >
-                      <ItemContent className="min-w-0">
-                        <ItemTitle>{title}</ItemTitle>
-                        {description && <ItemDescription className="tabular-nums">{description}</ItemDescription>}
-                      </ItemContent>
-                      {end && <ItemActions>{end}</ItemActions>}
-                    </Item>
+                    <React.Fragment key={group.id}>
+                      <div role="listitem" data-slot="data-table-group-row" className="border-t border-border">
+                        <button
+                          type="button"
+                          data-slot="table-group-toggle"
+                          aria-expanded={isOpen}
+                          aria-controls={listId}
+                          onClick={() => toggleGroup(group.id)}
+                          className="flex min-h-10 w-full min-w-0 items-center gap-2 px-4 py-2 text-left text-sm transition-colors hover:bg-muted"
+                        >
+                          <ChevronRightIcon
+                            aria-hidden="true"
+                            className={cn(
+                              "size-4 shrink-0 text-muted-foreground transition-transform duration-quick ease-even motion-reduce:transition-none",
+                              isOpen && "rotate-90"
+                            )}
+                          />
+                          {/* The detail goes under the label, as an Item's line does. */}
+                          <span className="flex min-w-0 flex-col">
+                            <span className="truncate font-medium">{group.label}</span>
+                            {group.detail != null && <span className="truncate text-muted-foreground tabular-nums">{group.detail}</span>}
+                          </span>
+                          {group.end != null && <span className="ml-auto shrink-0 tabular-nums">{group.end}</span>}
+                        </button>
+                      </div>
+                      <div id={listId} role="none" className="contents">
+                        {isOpen && groupRows.map(phoneItem)}
+                      </div>
+                    </React.Fragment>
                   )
                 })
-              : empty}
+              : rows.length
+                ? rows.map(phoneItem)
+                : empty}
           </ItemGroup>
         )}
-        <div ref={frameRef} hidden={phone} className={cn("relative rounded-xl ring-1 ring-border", bodyClassName)}>
+        <div
+          ref={frameRef}
+          hidden={phone}
+          // The table's own box takes the frame's corners, so a row's fill stays inside them.
+          className={cn("relative rounded-xl ring-1 ring-border [&>[data-slot=table-container]]:rounded-[inherit]", bodyClassName)}
+        >
           <Table
             ref={tableRef}
             style={fixed ? { tableLayout: "fixed", width: `max(100%, ${total}px)` } : undefined}
@@ -670,7 +925,11 @@ function DataTable<TData extends object>({
                 <col />
               </colgroup>
             )}
-            <TableHeader>
+            <TableHeader
+              aria-hidden={headerHidden || undefined}
+              data-folded={headerHidden ? "" : undefined}
+              className={cn(headerHidden && "collapse [&_tr]:border-0")}
+            >
               {table.getHeaderGroups().map((group) => (
                 <TableRow key={group.id}>
                   {group.headers.map((header) => {
@@ -776,59 +1035,41 @@ function DataTable<TData extends object>({
                 </TableRow>
               )}
             </TableHeader>
-            <TableBody>
-              {rows.length ? (
-                rows.map((row: Row<DataTableFeatures, TData>) => (
-                  <TableRow
-                    key={row.id}
-                    data-state={row.getIsSelected() ? "selected" : undefined}
-                    tabIndex={onRowClick ? 0 : undefined}
-                    className={onRowClick ? "cursor-pointer" : undefined}
-                    onClick={
-                      onRowClick
-                        ? (event) => {
-                            if ((event.target as Element).closest("button, a, input, [role=checkbox], [role=menuitem]")) return
-                            onRowClick(row.original)
-                          }
-                        : undefined
-                    }
-                    onKeyDown={
-                      onRowClick
-                        ? (event) => {
-                            if (event.key === "Enter" && event.target === event.currentTarget) {
-                              event.preventDefault()
-                              onRowClick(row.original)
-                            }
-                          }
-                        : undefined
-                    }
+            {sections && sections.length > 0 ? (
+              sections.map(({ group, rows: groupRows }, index) => {
+                const isOpen = open.includes(group.id)
+                const bodyId = `${tableId}-group-${index}`
+                return (
+                  <TableBody
+                    key={group.id}
+                    id={bodyId}
+                    data-slot="data-table-group"
+                    data-state={isOpen ? "open" : "closed"}
+                    // Lines run on between groups; only the last row of the table has none.
+                    className={cn(index < sections.length - 1 && "[&_tr:last-child]:border-b")}
                   >
-                    {row.getVisibleCells().map((cell, index, cells) => (
-                      <TableCell
-                        key={cell.id}
-                        emphasis={cell.column.columnDef.meta?.emphasis}
-                        numeric={cell.column.columnDef.meta?.numeric}
-                        className={cn(
-                          "px-3 first:pl-4",
-                          index === cells.length - 1 && "pr-4",
-                          cell.column.columnDef.meta?.align === "end" && "text-right",
-                          fixed && "overflow-hidden text-ellipsis"
-                        )}
-                      >
-                        <table.FlexRender cell={cell} />
-                      </TableCell>
-                    ))}
-                    {fixed && <TableCell aria-hidden="true" className="p-0" />}
+                    {renderGroupRow(group, isOpen, bodyId)}
+                    {isOpen
+                      ? groupRows.map((row) => renderRow(row))
+                      : // While widths are measured, a folded group's rows are laid out
+                        // collapsed: they set the column widths but take no room.
+                        !fixed && groupRows.map((row) => renderRow(row, true))}
+                  </TableBody>
+                )
+              })
+            ) : (
+              <TableBody>
+                {rows.length ? (
+                  rows.map((row) => renderRow(row))
+                ) : (
+                  <TableRow className="hover:bg-transparent">
+                    <TableCell colSpan={shownColumns} className="p-0 whitespace-normal">
+                      {empty}
+                    </TableCell>
                   </TableRow>
-                ))
-              ) : (
-                <TableRow className="hover:bg-transparent">
-                  <TableCell colSpan={leaves.length + (fixed ? 1 : 0)} className="p-0 whitespace-normal">
-                    {empty}
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
+                )}
+              </TableBody>
+            )}
           </Table>
           {layout?.marker != null && (
             <span
@@ -839,7 +1080,7 @@ function DataTable<TData extends object>({
             />
           )}
         </div>
-        {pagination && <DataTablePagination table={table} />}
+        {paged && <DataTablePagination table={table} />}
       </div>
       {menuColumn && (
         <DropdownMenu
@@ -879,7 +1120,7 @@ function DataTable<TData extends object>({
           />
         </DropdownMenu>
       )}
-    </>
+    </LabelsContext.Provider>
   )
 }
 
@@ -908,6 +1149,7 @@ function DataTableHeaderButton<TData extends object>({
   const KindIcon = headerIcons && meta?.kind ? kindIcons[meta.kind] : null
   const SortIcon = sorted === "desc" ? ArrowDownIcon : ArrowUpIcon
   const end = meta?.align === "end"
+  const labels = React.useContext(LabelsContext)
   const name = columnName(column)
   const arrow = column.getCanSort() ? <SortIcon className={cn(!sorted && "invisible")} /> : null
   return (
@@ -918,7 +1160,7 @@ function DataTableHeaderButton<TData extends object>({
         size="sm"
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={`${name}${column.getIsFiltered() ? ", filtered" : ""}`}
+        aria-label={column.getIsFiltered() ? fill(labels.filtered, { name }) : name}
         data-popup-open={open ? "" : undefined}
         onPointerDown={onPointerDown}
         onClick={onClick}
@@ -957,11 +1199,12 @@ function DataTableResizeEdge({
   onFit: () => void
   onStep: (delta: number) => void
 }) {
+  const labels = React.useContext(LabelsContext)
   return (
     <div
       role="separator"
       aria-orientation="vertical"
-      aria-label={`Resize ${name}`}
+      aria-label={fill(labels.resize, { name })}
       aria-valuenow={Math.round(width)}
       aria-valuemin={minWidth}
       tabIndex={0}
@@ -997,6 +1240,7 @@ function DataTableColumnFilter({
   onChange: (value: string) => void
   onRemove: () => void
 }) {
+  const labels = React.useContext(LabelsContext)
   return (
     <InputGroup className="h-6 font-normal">
       <InputGroupAddon className="py-0">
@@ -1004,8 +1248,8 @@ function DataTableColumnFilter({
       </InputGroupAddon>
       <InputGroupInput
         ref={inputRef}
-        aria-label={`Filter ${name}`}
-        placeholder="Filter"
+        aria-label={fill(labels.filterNamed, { name })}
+        placeholder={labels.filter}
         autoComplete="off"
         value={value}
         onChange={(event) => onChange(event.target.value)}
@@ -1018,7 +1262,7 @@ function DataTableColumnFilter({
         className="h-6 text-sm"
       />
       <InputGroupAddon align="inline-end" className="py-0">
-        <InputGroupButton size="icon-xs" aria-label={`Remove ${name} filter`} onClick={onRemove}>
+        <InputGroupButton size="icon-xs" aria-label={fill(labels.removeFilter, { name })} onClick={onRemove}>
           <XIcon />
         </InputGroupButton>
       </InputGroupAddon>
@@ -1048,12 +1292,13 @@ function DataTableHeaderMenu<TData extends object>({
   onMove: (place: "left" | "right" | "start" | "end") => void
   onHide: () => void
 }) {
+  const labels = React.useContext(LabelsContext)
   const sorted = column.getIsSorted() || "none"
   const canSort = column.getCanSort()
   const sorts = [
-    { value: "asc", label: "Ascending", Icon: ArrowUpIcon },
-    { value: "desc", label: "Descending", Icon: ArrowDownIcon },
-    { value: "none", label: "No sorting", Icon: ChevronsUpDownIcon },
+    { value: "asc", label: labels.ascending, Icon: ArrowUpIcon },
+    { value: "desc", label: labels.descending, Icon: ArrowDownIcon },
+    { value: "none", label: labels.noSorting, Icon: ChevronsUpDownIcon },
   ] as const
   return (
     <DropdownMenuContent anchor={anchor} finalFocus={finalFocus} align="start" className="w-52">
@@ -1077,38 +1322,38 @@ function DataTableHeaderMenu<TData extends object>({
       <DropdownMenuGroup>
         <DropdownMenuItem disabled={!column.getCanFilter()} onClick={onFilter}>
           <FilterLinesIcon />
-          Filter column
+          {labels.filterColumn}
         </DropdownMenuItem>
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <DropdownMenuGroup>
         <DropdownMenuItem disabled={index >= count - 1} onClick={() => onMove("right")}>
           <ArrowRightIcon />
-          Move right
+          {labels.moveRight}
         </DropdownMenuItem>
         <DropdownMenuItem disabled={index <= 0} onClick={() => onMove("left")}>
           <ArrowLeftIcon />
-          Move left
+          {labels.moveLeft}
         </DropdownMenuItem>
         <DropdownMenuItem disabled={index >= count - 1} onClick={() => onMove("end")}>
           <ArrowRightToLineIcon />
-          Move to right end
+          {labels.moveToEnd}
         </DropdownMenuItem>
         <DropdownMenuItem disabled={index <= 0} onClick={() => onMove("start")}>
           <ArrowLeftToLineIcon />
-          Move to left end
+          {labels.moveToStart}
         </DropdownMenuItem>
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <DropdownMenuGroup>
         <DropdownMenuItem disabled={!column.getCanHide() || !canHide} onClick={onHide}>
           <EyeOffIcon />
-          Hide column
+          {labels.hideColumn}
         </DropdownMenuItem>
       </DropdownMenuGroup>
     </DropdownMenuContent>
   )
 }
 
-export { DataTable, createDataTableColumns, dataTableFeatures, dataTableSelectColumn }
-export type { DataTableFeatures, DataTableKind }
+export { DataTable, createDataTableColumns, dataTableFeatures, dataTableLabels, dataTableSelectColumn }
+export type { DataTableFeatures, DataTableGroup, DataTableKind, DataTableLabels }

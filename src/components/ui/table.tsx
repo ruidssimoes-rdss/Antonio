@@ -3,6 +3,8 @@
 import * as React from "react"
 import { cn } from "cn"
 
+import { ChevronRightIcon } from "@/components/icons"
+
 // bordered draws the table in a 12px frame with a 1px ring, as Data Table
 // does, and insets the first column 16px from the frame. Header rows never
 // take the row hover.
@@ -79,6 +81,63 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   )
 }
 
+// A row that heads a group of rows and folds them (added). Its first cell
+// spans `span` columns and holds the fold button, which covers the row: a
+// chevron, the label and a quiet detail (a range, a count). Cells passed as
+// children follow it, on the table's own grid (a progress figure under its
+// column). The rows it folds are the page's: render them while open, in a
+// TableBody whose id goes in controls.
+function TableGroupRow({
+  open,
+  onOpenChange,
+  label,
+  detail,
+  span = 1,
+  controls,
+  className,
+  children,
+  ...props
+}: Omit<React.ComponentProps<"tr">, "children"> & {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  label: React.ReactNode
+  detail?: React.ReactNode
+  span?: number
+  controls?: string
+  children?: React.ReactNode
+}) {
+  return (
+    <tr
+      data-slot="table-group-row"
+      data-state={open ? "open" : "closed"}
+      className={cn("relative border-b transition-colors hover:bg-muted", className)}
+      {...props}
+    >
+      <td colSpan={span} className="overflow-hidden p-2 align-middle whitespace-nowrap">
+        <button
+          type="button"
+          data-slot="table-group-toggle"
+          aria-expanded={open}
+          aria-controls={controls}
+          onClick={() => onOpenChange(!open)}
+          className="flex max-w-full min-w-0 items-center gap-2 text-left outline-none after:absolute after:inset-0"
+        >
+          <ChevronRightIcon
+            aria-hidden="true"
+            className={cn(
+              "size-4 shrink-0 text-muted-foreground transition-transform duration-quick ease-even motion-reduce:transition-none",
+              open && "rotate-90"
+            )}
+          />
+          <span className="min-w-0 truncate font-medium">{label}</span>
+          {detail != null && <span className="shrink-0 text-muted-foreground tabular-nums">{detail}</span>}
+        </button>
+      </td>
+      {children}
+    </tr>
+  )
+}
+
 function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   return (
     <th
@@ -136,6 +195,7 @@ export {
   TableFooter,
   TableHead,
   TableRow,
+  TableGroupRow,
   TableCell,
   TableCaption,
 }
