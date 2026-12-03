@@ -539,7 +539,6 @@
       ],
       "registryDependencies": [
         "@antonio/tooltip",
-        "@antonio/use-mobile",
         "@antonio/use-reduced-motion"
       ],
       "files": [
