@@ -28,6 +28,8 @@
 
 ## António's mark
 
-- The mark's source lives in brand/source (copied from Figma section 09) and is never redrawn, rounded or re-pathed.
+- The mark (since 3 Dec, Rui's pick A): five pills from ink to paper, each cut by the pill in front of it. Its source is brand/source/mark.svg; change it only on Rui's word.
+- Colours come from the theme's --logo-1 to --logo-5 (chart 5, 3, 1, 6, 7 by Day; chart 1, 3, 4, 6, 7 by Night). Static exports carry the same values as literals.
 - Regenerate every export (public/brand, src/app icons) with npm run brand:export.
-- Under 20px use the favicon drawing, at 20px and up the master; AntonioMark does the switch from its size prop.
+- One drawing at every size, the favicon included (Rui's pick: no separate small drawing).
+- On a theme change the pills recolour one after another, ink first: 300 on the even curve, 40 apart; reduced motion swaps at once.
