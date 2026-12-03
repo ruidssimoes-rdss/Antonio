@@ -780,7 +780,9 @@ html[data-page-nav="back"]::view-transition-new(.page) {
    Once folded the full sidebar hides and the rail takes its place, the
    icons where they were. */
 html[data-site-nav-moving] [data-site-side] {
-  transition: width var(--duration-move) var(--ease-even);
+  transition:
+    width var(--duration-move) var(--ease-even),
+    margin var(--duration-move) var(--ease-even);
 }
 
 @media (min-width: 1024px) {

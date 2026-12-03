@@ -80,9 +80,10 @@ const batch37 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch38 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-02", release: "0.1.0" }))
 
-// App Shell for real apps, 3 Dec 2026.
-const appShellSlots = (kind: MarkKind, pages: string[]): Mark[] =>
-  pages.map((page) => ({ page, kind, date: "2026-12-03", release: "0.1.0" }))
+// App Shell's sidebar fixes: the ticks' gutter and the folded column's
+// spacing, 3 Dec 2026.
+const appShellSidebar = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-03", release: "1.0.0" }))
 
 // The António Orb, 2 Dec 2026.
 const orb = (kind: MarkKind, pages: string[]): Mark[] =>
@@ -285,9 +286,8 @@ const marks: Mark[] = [
   ]),
   // The António Orb, a new piece.
   ...orb("new", ["library/orb"]),
-  // App Shell for real apps: sidebar content, fold, footer, scroll ref,
-  // dock and labels. Replaces its Batch 37 entry.
-  ...appShellSlots("updated", ["library/app-shell"]),
+  // App Shell's sidebar fixes. Replaces its entry for App Shell for real apps.
+  ...appShellSidebar("updated", ["library/app-shell"]),
   // Folding row groups.
   ...tableGroups("updated", ["library/data-table", "library/table"]),
 ]

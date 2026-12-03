@@ -291,6 +291,18 @@ function subscribeFold(onChange: () => void) {
   }
 }
 
+// Room for Scroll Progress's ticks: while the area overflows, its content
+// keeps 20 clear on the right, so the ticks never sit on a row's end (a
+// count). On the box just inside the scroll area.
+const tickGutter = "[[data-overflowing]>&]:pr-5"
+
+// The sidebar's list, measured as the sidebar's markup arrives, so the
+// gutter is in place on the first paint. The mark goes on the list's own box
+// (Scroll Progress sets its attribute only once it runs) and comes off once
+// it has.
+const firstGutter = "data-tick-gutter:pr-5"
+const gutterScript = `(function(s){if(s)s.querySelectorAll("[data-gutter-list]").forEach(function(l){var v=l.parentElement;if(v.scrollHeight-v.clientHeight>1)l.setAttribute("data-tick-gutter","")})})(document.currentScript&&document.currentScript.parentElement)`
+
 const foldScript = (id: string) =>
   `try{if(localStorage.getItem(${JSON.stringify(foldKey(id))})==="1")document.currentScript.parentElement.setAttribute("data-folded","")}catch(e){}`
 
@@ -366,7 +378,7 @@ function FoldedContentButton({ content, render }: { content: AppShellSidebarCont
           <Text variant="eyebrow">{content.label}</Text>
         </div>
         <ScrollProgress className="max-h-120">
-          <div className="p-3">{content.children}</div>
+          <div className={cn("p-3", tickGutter)}>{content.children}</div>
         </ScrollProgress>
       </PopoverContent>
     </Popover>
@@ -926,11 +938,18 @@ function StripSidebar({
   onPicked?: () => void
 }) {
   const labels = React.useContext(LabelsContext)
+  const sidebar = React.useRef<HTMLDivElement>(null)
+  // Scroll Progress has measured by now (its effect runs first), so the
+  // first paint's gutter mark gives way to its own.
+  React.useEffect(() => {
+    sidebar.current?.querySelector("[data-tick-gutter]")?.removeAttribute("data-tick-gutter")
+  }, [])
   return (
     // With content, three rows: the head at the top, the icons and the
     // content in the middle row, centred on the sidebar's own middle (so
     // folding moves nothing), the foot at the bottom.
     <div
+      ref={sidebar}
       data-slot="app-shell-strip-sidebar"
       className={cn(
         "h-full min-h-0",
@@ -986,7 +1005,11 @@ function StripSidebar({
             aria-label={content.label}
             className="col-start-2 row-start-2 flex min-h-0 min-w-0 flex-col justify-center py-6"
           >
-            <ScrollProgress className="min-h-0 shrink">{content.children}</ScrollProgress>
+            <ScrollProgress className="min-h-0 shrink">
+              <div data-gutter-list="" suppressHydrationWarning className={cn(tickGutter, firstGutter)}>
+                {content.children}
+              </div>
+            </ScrollProgress>
           </div>
         </>
       ) : (
@@ -1011,6 +1034,7 @@ function StripSidebar({
           </NavList>
         )}
       </div>
+      {content && !compact && <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: gutterScript }} />}
     </div>
   )
 }
@@ -1078,8 +1102,10 @@ function StripRail({ brand, nav, navLabel, settings, foot, content, onSearch }: 
               ))}
             </NavList>
           </nav>
-          <ScrollProgress data-slot="app-shell-sidebar-content" className="min-h-0 w-7 shrink">
-            <div className="flex flex-col items-center gap-2.5">
+          {/* The column runs on 12 into the gap beside it, where its ticks
+              sit clear of the button and the marks. */}
+          <ScrollProgress data-slot="app-shell-sidebar-content" className="-mr-3 min-h-0 w-10 shrink self-start">
+            <div className="flex w-7 flex-col items-center gap-2.5">
               <FoldedContentButton content={content} />
               {content.folded}
             </div>
@@ -1224,7 +1250,7 @@ function AsideSheetBody({ aside }: { aside: AppShellAside }) {
   return (
     <>
       <ScrollProgress className="min-h-0 flex-1" viewportRef={setViewport}>
-        <div className="p-4">{aside.children}</div>
+        <div className={cn("p-4", tickGutter)}>{aside.children}</div>
       </ScrollProgress>
       {aside.foot && (
         <div className="relative shrink-0 p-4">
@@ -1859,7 +1885,11 @@ function AppShell({
             (canFold ? (
               <div
                 data-slot="app-shell-sidebar"
-                className="h-full w-64 shrink-0 overflow-hidden transition-[width] duration-move ease-even group-data-folded/app-shell:w-7 motion-reduce:transition-none @max-3xl/app-shell:hidden"
+                // Folded, the icon column sits in the middle of its room: 12
+                // from the window's edge and 12 from the panel (the gap of 24
+                // closes by 12). Nothing in it moves; the panel's edge does.
+                // Unclipped while folded, so the rail's ticks can use the gap.
+                className="h-full w-64 shrink-0 overflow-hidden transition-[width,margin] duration-move ease-even group-data-folded/app-shell:-mr-3 group-data-folded/app-shell:w-7 group-data-folded/app-shell:overflow-visible motion-reduce:transition-none @max-3xl/app-shell:hidden"
               >
                 <div className="h-full w-64 group-data-folded/app-shell:hidden">
                   <StripSidebar {...rows} />
