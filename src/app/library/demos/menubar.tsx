@@ -72,7 +72,7 @@ function MenubarDemo() {
               </MenubarGroup>
               <MenubarSeparator />
               <MenubarGroup>
-                <MenubarLabel inset>Mode</MenubarLabel>
+                <MenubarLabel>Mode</MenubarLabel>
                 <MenubarRadioGroup defaultValue="day">
                   <MenubarRadioItem value="day">Day</MenubarRadioItem>
                   <MenubarRadioItem value="night">Night</MenubarRadioItem>

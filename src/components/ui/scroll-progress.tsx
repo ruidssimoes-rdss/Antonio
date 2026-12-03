@@ -220,13 +220,16 @@ function ScrollTicks({ target, axis = "y", className }: { target: HTMLElement | 
 
 // Wraps any scrolling area. className and props go on the outer box, which
 // takes the size; the scroll container inside fills it. viewportRef reaches
-// that scroll container (added), for a page that scrolls itself.
+// that scroll container (added), for a page that scrolls itself. gutter
+// (added) keeps 12 clear beside the ticks while it overflows, for a list that
+// runs to the edge; off unless set.
 function ScrollProgress({
   className,
   children,
   viewportRef,
+  gutter = false,
   ...props
-}: ComponentProps<"div"> & { viewportRef?: Ref<HTMLDivElement> }) {
+}: ComponentProps<"div"> & { viewportRef?: Ref<HTMLDivElement>; gutter?: boolean }) {
   const [viewport, setViewport] = useState<HTMLDivElement | null>(null)
   const { state, visible } = useScrollTicks(viewport)
   const setRefs = useMergedRefs(setViewport, viewportRef)
@@ -241,7 +244,11 @@ function ScrollProgress({
         // would hide one drawn here.
         tabIndex={state.overflow ? 0 : undefined}
         style={edgeFade(state)}
-        className="min-h-0 flex-1 overflow-auto outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        // gutter: while it overflows, 12 clear on the ticks' side, as Scroll Area.
+        className={cn(
+          "min-h-0 flex-1 overflow-auto outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          gutter && state.overflow && "pe-3"
+        )}
       >
         {children}
       </div>

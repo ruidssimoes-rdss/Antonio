@@ -69,9 +69,12 @@ function InputDemo() {
         </Field>
       </Row>
       <Row label="Types">
-        <Input aria-label="Search lessons" type="search" placeholder="Search lessons" className="w-80" />
-        <DateField />
-        <FilePicker />
+        {/* One column at the other rows' width, so the tile keeps its margins. */}
+        <div className="flex w-80 max-w-full flex-col gap-3">
+          <Input aria-label="Search lessons" type="search" placeholder="Search lessons" />
+          <DateField />
+          <FilePicker />
+        </div>
       </Row>
       <Row label="With a button">
         <div className="flex w-80 gap-2">

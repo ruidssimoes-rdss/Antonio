@@ -19,7 +19,8 @@ function TruncateDemo() {
         </Truncate>
       </Row>
       <Row label="One line, full text in a Tooltip">
-        <div className="flex w-64 flex-col gap-2">
+        {/* The same left edge as the rows above, the lines kept short so they cut. */}
+        <div className="flex w-96 max-w-full flex-col gap-2 *:max-w-64">
           <TruncateLine>mare-app/app/bookings/booking-card-actions.tsx</TruncateLine>
           <TruncateLine>Refund for Tomás Amaro, Beginner lesson in Ericeira, Sat 5 Dec</TruncateLine>
           <TruncateLine>CHANGELOG.md</TruncateLine>

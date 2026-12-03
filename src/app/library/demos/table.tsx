@@ -52,7 +52,9 @@ function TableDemo() {
 
 function SchoolsTable() {
   return (
-    <Table className="w-full max-w-xl">
+    // As Group rows: the frame is the Table's own box, so the width goes on a wrapper.
+    <div className="w-full max-w-xl">
+    <Table bordered>
       <TableHeader>
         <TableRow>
           <TableHead>School</TableHead>
@@ -83,6 +85,7 @@ function SchoolsTable() {
         </TableRow>
       </TableFooter>
     </Table>
+    </div>
   )
 }
 
@@ -97,7 +100,8 @@ const payoutLines = [
 
 function PayoutTable({ paid }: { paid?: string }) {
   return (
-    <Table className="w-full max-w-xl">
+    <div className="w-full max-w-xl">
+    <Table bordered>
       <TableHeader>
         <TableRow>
           <TableHead>Line</TableHead>
@@ -137,6 +141,7 @@ function PayoutTable({ paid }: { paid?: string }) {
         )}
       </TableFooter>
     </Table>
+    </div>
   )
 }
 

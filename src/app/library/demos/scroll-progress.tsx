@@ -27,12 +27,12 @@ function ScrollProgressDemo() {
   return (
     <>
       <Row label="Long list">
-        <ScrollProgress className="h-80 w-96 max-w-full rounded-md border">
+        <ScrollProgress gutter className="h-80 w-96 max-w-full rounded-md border">
           <TagList items={tags} />
         </ScrollProgress>
       </Row>
       <Row label="Fits, so no ticks and no fade">
-        <ScrollProgress className="max-h-80 w-96 max-w-full rounded-md border">
+        <ScrollProgress gutter className="max-h-80 w-96 max-w-full rounded-md border">
           <TagList items={tags.slice(0, 3)} />
         </ScrollProgress>
       </Row>

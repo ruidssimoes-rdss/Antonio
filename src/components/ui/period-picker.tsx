@@ -303,7 +303,10 @@ function PeriodPicker({
         <PopoverTrigger
           render={<Button variant="outline" />}
           aria-label={fill(labels.period, { period: formatPeriod(period) })}
-          className="gap-2 font-normal"
+          // One width for every month, quarter and year (176 fits "September
+          // 2026"), so the bar never moves as it steps; only a custom range
+          // that needs more grows it.
+          className="min-w-44 justify-between gap-2 font-normal"
         >
           <span className="tabular-nums">{formatPeriod(period)}</span>
           <ChevronDownIcon className="text-muted-foreground" />

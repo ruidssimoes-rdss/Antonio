@@ -89,7 +89,43 @@ function MessageFooter({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// The bubble and its actions on one line (added): put the Bubble, then
+// MessageActions, inside. The actions sit on the bubble's outer side, the
+// right of a start message and the left of an end one, centred on it.
+function MessageBody({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="message-body"
+      className={cn(
+        "flex max-w-full min-w-0 items-center gap-1 group-data-[align=end]/message:flex-row-reverse",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+// A message's actions (added): small ghost icon buttons, and a menu for the
+// rest. They fade in while the pointer is on the message or focus is inside
+// it, and stay while their menu is open; on a touch screen, with no hover,
+// they always show. Give it an aria-label (the row is a toolbar).
+function MessageActions({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      role="toolbar"
+      data-slot="message-actions"
+      className={cn(
+        "flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity duration-quick ease-even group-focus-within/message:opacity-100 group-hover/message:opacity-100 has-aria-expanded:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
 export {
+  MessageBody,
+  MessageActions,
   MessageGroup,
   Message,
   MessageAvatar,

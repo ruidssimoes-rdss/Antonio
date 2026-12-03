@@ -1,11 +1,30 @@
-import { CopyIcon, RefreshCcwIcon } from "@/components/icons"
+import {
+  CopyIcon,
+  ForwardIcon,
+  MessagePinIcon,
+  MessageReplyIcon,
+  MoreHorizontalIcon,
+  RefreshCcwIcon,
+  SmilePlusIcon,
+  TrashIcon,
+} from "@/components/icons"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
 import { Button } from "@/components/ui/button"
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import {
   Message,
+  MessageActions,
   MessageAvatar,
+  MessageBody,
   MessageContent,
   MessageFooter,
   MessageGroup,
@@ -13,6 +32,46 @@ import {
 } from "@/components/ui/message"
 
 import { Row } from "./row"
+
+// A message's actions: Reply and React at hand, the rest in More.
+function ChatActions({ align }: { align: "start" | "end" }) {
+  return (
+    <MessageActions aria-label="Message actions">
+      <Button variant="ghost" size="icon-sm" aria-label="Reply">
+        <MessageReplyIcon />
+      </Button>
+      <Button variant="ghost" size="icon-sm" aria-label="React">
+        <SmilePlusIcon />
+      </Button>
+      <DropdownMenu>
+        <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="More" />}>
+          <MoreHorizontalIcon />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align={align === "end" ? "end" : "start"}>
+          <DropdownMenuGroup>
+            <DropdownMenuItem>
+              <ForwardIcon />
+              Forward
+            </DropdownMenuItem>
+            <DropdownMenuItem>
+              <MessagePinIcon />
+              Pin
+            </DropdownMenuItem>
+            <DropdownMenuItem>
+              <CopyIcon />
+              Copy text
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem variant="destructive">
+            <TrashIcon />
+            Delete
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </MessageActions>
+  )
+}
 
 function MessageDemo() {
   return (
@@ -98,6 +157,31 @@ function MessageDemo() {
                   <RefreshCcwIcon />
                 </Button>
               </MessageFooter>
+            </MessageContent>
+          </Message>
+        </div>
+      </Row>
+      <Row label="Actions on hover">
+        <div className="flex w-full max-w-md flex-col gap-6">
+          <Message>
+            <MessageContent>
+              <MessageHeader>Maré Ericeira</MessageHeader>
+              <MessageBody>
+                <Bubble variant="muted">
+                  <BubbleContent>Swell is up on Saturday. Want to move to the 08:00 group?</BubbleContent>
+                </Bubble>
+                <ChatActions align="start" />
+              </MessageBody>
+            </MessageContent>
+          </Message>
+          <Message align="end">
+            <MessageContent>
+              <MessageBody>
+                <Bubble>
+                  <BubbleContent>Yes, 08:00 works.</BubbleContent>
+                </Bubble>
+                <ChatActions align="end" />
+              </MessageBody>
             </MessageContent>
           </Message>
         </div>
