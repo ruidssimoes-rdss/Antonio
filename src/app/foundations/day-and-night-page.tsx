@@ -38,8 +38,8 @@ function list(items: string[]) {
 const pureBlackAndWhite = { card: "bg-black text-white ring-0", text: "text-white", button: "bg-white text-black hover:bg-white" }
 
 // The one photo (Batch 36): a surfer paddling out past a breaking wave,
-// cropped to a wide band
-// for the card's strip. The same file in either theme, as a photo is.
+// cropped to a wide band for the card's strip. The same file in either
+// theme, as a photo is.
 // Imported, not addressed by its path: the proxy answers every
 // /foundations/<name> that is not a page with the not found page.
 const photo = { src: surf, alt: "A surfer paddling out past a breaking wave, seen from above" }
