@@ -1,7 +1,8 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState, type ComponentProps, type CSSProperties } from "react"
+import { useCallback, useEffect, useRef, useState, type ComponentProps, type CSSProperties, type Ref } from "react"
 import { cn } from "cn"
+import { useMergedRefs } from "@/components/ui/use-genie"
 
 // Scroll Progress: a scroll area whose scrollbar is a column of ticks on the
 // right edge. Not a shadcn piece. The ticks show only when the content
@@ -218,15 +219,22 @@ function ScrollTicks({ target, axis = "y", className }: { target: HTMLElement | 
 }
 
 // Wraps any scrolling area. className and props go on the outer box, which
-// takes the size; the scroll container inside fills it.
-function ScrollProgress({ className, children, ...props }: ComponentProps<"div">) {
+// takes the size; the scroll container inside fills it. viewportRef reaches
+// that scroll container (added), for a page that scrolls itself.
+function ScrollProgress({
+  className,
+  children,
+  viewportRef,
+  ...props
+}: ComponentProps<"div"> & { viewportRef?: Ref<HTMLDivElement> }) {
   const [viewport, setViewport] = useState<HTMLDivElement | null>(null)
   const { state, visible } = useScrollTicks(viewport)
+  const setRefs = useMergedRefs(setViewport, viewportRef)
 
   return (
     <div data-slot="scroll-progress" className={cn("relative flex min-h-0 flex-col", className)} {...props}>
       <div
-        ref={setViewport}
+        ref={setRefs}
         data-slot="scroll-progress-viewport"
         style={edgeFade(state)}
         className="min-h-0 flex-1 overflow-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
