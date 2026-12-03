@@ -221,6 +221,7 @@
         "@antonio/command",
         "@antonio/dropdown-menu",
         "@antonio/nav-item",
+        "@antonio/popover",
         "@antonio/popup",
         "@antonio/resizable",
         "@antonio/scroll-progress",
@@ -229,6 +230,7 @@
         "@antonio/sidebar",
         "@antonio/text",
         "@antonio/tooltip",
+        "@antonio/use-genie",
         "@antonio/use-mobile"
       ],
       "files": [
@@ -1752,6 +1754,9 @@
       "description": "A scroll area whose scrollbar is a column of ticks that shows while in use.",
       "dependencies": [
         "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-genie"
       ],
       "files": [
         {

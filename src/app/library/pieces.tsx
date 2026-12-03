@@ -459,6 +459,36 @@ import { AppShell } from "@/components/ui/app-shell"
   <Lesson />
 </AppShell>
 
+// A real app: the screen's own block in the sidebar (folded, its icon opens
+// it in a Popover, its marks under it), a sidebar that folds (the top row's
+// toggle or Cmd+B, kept per id), the next step pinned at the foot, the
+// scroll area for the page, the phone's dock, and the app's own words.
+import { BookOpenIcon, HomeIcon, SettingsIcon, SurfboardIcon } from "@/components/icons"
+
+<AppShell
+  id="mare-course"
+  foldable
+  brand={{ name: "Maré", logo: <AsteriskIcon /> }}
+  nav={[
+    { label: "Today", icon: HomeIcon, href: "/" },
+    { label: "Lessons", icon: BookOpenIcon, href: "/lessons", active: true },
+  ]}
+  settings={{ label: "Settings", icon: SettingsIcon, href: "/settings" }}
+  sidebarContent={{
+    label: "Learn to surf",
+    icon: SurfboardIcon,
+    children: <CourseTracker />,
+    folded: <CourseMarks />,
+  }}
+  footer={<NextLesson />}
+  scrollRef={scrollRef}
+  phoneLayout={{ layout: "dock" }}
+  labels={{ search: "Pesquisar", foldSidebar: "Recolher barra lateral" }}
+  header={<LessonTopRow />}
+>
+  <Lesson />
+</AppShell>
+
 // Rail: look="rail", icons, the folding sidebar and the account.
 import { CalendarIcon, HomeIcon, LogOutIcon, WavesIcon } from "@/components/icons"
 import { AppShell } from "@/components/ui/app-shell"
@@ -517,6 +547,12 @@ import { PageHeader, PageHeaderContent, PageHeaderRow, PageHeaderTitle } from "@
       "contentAlign=\"top\" for a table or a list: it starts right under the top row at every height. Forms and messages keep the default, centred.",
       "brand.mark takes an app's own wordmark or lockup, drawn as given, 28 tall at most. Folded or on a phone the logo shows if given, else the mark is clipped to a 28 square from its start.",
       "aside docks a panel beside the content, behind one thin rule, 360 wide: a head on the top row's line (a title, one control), a body that scrolls, a foot pinned at the bottom. Below 1024 it opens as a Sheet from an icon button in the top row. It is a landmark named by its title, after the content in Tab order.",
+      "sidebarContent puts the screen's own block (a course's lessons, a long list) in the sidebar. In Strip, as the site's own sidebar on a page: the nav becomes a column of icons, names in tooltips, and the block sits beside it at full height, centred and growing from the middle, scrolling once it fills. A screen without it keeps the worded nav. Folded, its icon opens it in a Popover and folded shows a few marks under it. In Rail it sits under the nav.",
+      "foldable lets Strip fold to icons: a toggle at the start of the top row and Cmd+B, kept per shell id and folded on the first paint. Rows without an icon show their first letter; every folded row names itself in a tooltip.",
+      "footer pins the next step at the foot of the main panel. A line shows above it while the content runs on under it, as the top row's rule does once scrolled; the aside's foot does the same.",
+      "scrollRef hands the page the main panel's scroll area, for a page that scrolls itself (keeping a line in the middle while audio plays).",
+      "phoneLayout dock: on a phone a bar at the foot holds the first four nav items and Menu, which opens the sidebar with its content as a Sheet. Both looks.",
+      "labels sets every word the shell shows or reads out, English unless set; {title} and {name} are filled in.",
       "foot takes a list of rows for the sidebar's foot, 4 apart, each a nav row (a row with a menu opens it above). A row's action is one ghost icon button at its end, its own hover and its own Tab stop after the row: the theme switch beside the account, labelled for what it does (\"Switch to Night\"). Several rows still work (a theme row, then the account). On a phone each row shows its icon only and its action stays beside it. One row, or settings, behaves as before.",
       "Once per app, around every signed in page. The brand's name and logo are props; their colour comes from the brand layer.",
       "Rail: Cmd B folds the sidebar to its icons. The brand, the nav and the account are the Sidebar's own rows, so their icons stay on one line as it folds and their names show in tooltips.",
