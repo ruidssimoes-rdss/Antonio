@@ -151,16 +151,21 @@
       "className",
       "contentAlign",
       "defaultSidebarOpen",
+      "foldable",
       "foot",
+      "footer",
       "header",
       "id",
+      "labels",
       "look",
       "nav",
       "navLabel",
       "onAsideOpenChange",
       "panel",
       "phoneLayout",
+      "scrollRef",
       "settings",
+      "sidebarContent",
       "takeover",
       "title"
     ],
@@ -178,9 +183,11 @@
     "AppShellAsideWidth": null,
     "AppShellBrand": null,
     "AppShellFootRow": null,
+    "AppShellLabels": null,
     "AppShellNavItem": null,
     "AppShellPanel": null,
     "AppShellPhoneLayout": null,
+    "AppShellSidebarContent": null,
     "AppShellTakeover": null
   },
   "as-child.ts": {
@@ -3228,7 +3235,9 @@
   "scroll-progress.tsx": {
     "PageScrollProgress": null,
     "rippleDelay": null,
-    "ScrollProgress": [],
+    "ScrollProgress": [
+      "viewportRef"
+    ],
     "ScrollTicks": [
       "axis",
       "className",
@@ -3399,6 +3408,7 @@
     ],
     "SheetContent": [
       "className",
+      "closeLabel",
       "finalFocus",
       "initialFocus",
       "render",
@@ -3432,6 +3442,8 @@
   "sidebar.tsx": {
     "Sidebar": [
       "collapsible",
+      "mobileDescription",
+      "mobileTitle",
       "side",
       "variant"
     ],
@@ -3493,6 +3505,7 @@
       "asChild",
       "className",
       "focusableWhenDisabled",
+      "label",
       "nativeButton",
       "render",
       "size",
