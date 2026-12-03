@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Command as CommandPrimitive } from "cmdk"
+import { Command as CommandPrimitive, useCommandState } from "cmdk"
 import { cn } from "cn"
 
 import {
@@ -167,15 +167,16 @@ function CommandGroup({
 
 function CommandSeparator({
   className,
+  alwaysRender,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Separator>) {
-  return (
-    // A plain rule, not a separator: the results list is a listbox, which may
-    // hold only options and groups.
-    <CommandPrimitive.Separator asChild {...props}>
-      <div role="none" data-slot="command-separator" className={cn("-mx-1 h-px bg-border", className)} />
-    </CommandPrimitive.Separator>
-  )
+  // Hidden while a search is typed, as the stock separator, unless
+  // alwaysRender. A plain rule, not a separator: the results list is a
+  // listbox, which may hold only options and groups. Drawn here rather than
+  // through the stock part, whose role is fixed.
+  const searching = useCommandState((state) => state.search !== "")
+  if (searching && !alwaysRender) return null
+  return <div role="none" data-slot="command-separator" className={cn("-mx-1 h-px bg-border", className)} {...props} />
 }
 
 function CommandItem({
