@@ -24,6 +24,9 @@ import {
   ContextMenuIcon,
   CopyIcon,
   CropRatioIcon,
+  CalendarRangeIcon,
+  FileTextIcon,
+  HalftoneIcon,
   DateFieldIcon,
   DatePickerIcon,
   DiffIcon,
@@ -149,6 +152,9 @@ import { ContextMeterDemo } from "./demos/context-meter"
 import { CopyButtonDemo } from "./demos/copy-button"
 import { DataTableDemo } from "./demos/data-table"
 import { DatePickerDemo } from "./demos/date-picker"
+import { PeriodPickerDemo } from "./demos/period-picker"
+import { HalftoneFieldDemo } from "./demos/halftone-field"
+import { DocumentViewerDemo } from "./demos/document-viewer"
 import { DescriptionListDemo } from "./demos/description-list"
 import { DialogDemo } from "./demos/dialog"
 import { DiffDemo } from "./demos/diff"
@@ -1033,6 +1039,7 @@ import {
 
 import {
   ChartContainer,
+  ChartMatrix,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
@@ -1049,9 +1056,21 @@ const config = {
     <ChartTooltip content={<ChartTooltipContent />} />
     <Bar dataKey="beginner" fill="var(--color-beginner)" radius={4} />
   </BarChart>
-</ChartContainer>`,
+</ChartContainer>
+
+// The matrix type: a column of squares per period, the chosen ones in ink,
+// a card resting on the last column with data.
+<ChartMatrix
+  summary="Lesson takings by week"
+  formatValue={(value) => \`€\${value / 1000}k\`}
+  columns={[
+    { key: "2026-11-02", label: "Nov", value: 3340, selected: true, title: "Week of 2 Nov", amount: "€3,340" },
+    { key: "2026-11-09", label: "Nov", value: null, selected: true, title: "Week of 9 Nov", amount: "No data" },
+  ]}
+/>`,
     use: [
       "ChartHeatmap, the heatmap type: a year by week or a week by hour, one ink at five steps, a tooltip on every square and a summary for screen readers.",
+      "ChartMatrix, the matrix type: an amount per week or month as whole squares, the chosen period in ink, losses under a zero line, a card on the column people point at.",
       "Bars to compare amounts across categories or months. Lines to show a trend over time.",
       "One or two numbers read better as plain text or a Card than as a chart.",
       "Always give the container a height, or it renders empty.",
@@ -1389,6 +1408,18 @@ const columns = helper.columns([
   currentRowId="l6"
 />
 
+// A totals foot under the rows: each line's label, and its values by
+// column id under their columns. It follows the columns as they move.
+<DataTable
+  columns={columns}
+  data={bookings}
+  pagination={false}
+  totals={[
+    { kind: "subtotal", label: "Weather hold", values: { amount: "€55.00" } },
+    { kind: "total", label: "This week, 5 lessons", values: { amount: "€365.00" } },
+  ]}
+/>
+
 // Every word it shows or reads out, through labels.
 <DataTable columns={columns} data={bookings} labels={{ columns: "Colunas", page: "Página {page} de {pages}" }} />`,
     use: [
@@ -1535,6 +1566,41 @@ import {
       "Reviewing an edit: a changed description, a setting, a note.",
       "Inline for short text, side by side when the before and after both need reading.",
       "DiffValue for one field in a history or an audit list.",
+    ],
+  },
+  {
+    slug: "document-viewer",
+    name: "Document Viewer",
+    group: "Display",
+    icon: FileTextIcon,
+    description: "A scanned document's pages with zoom, rotate and full screen, and room for the app's file tools.",
+    Demo: DocumentViewerDemo,
+    code: `import { UploadIcon } from "@/components/icons"
+import { AppShell } from "@/components/ui/app-shell"
+import { Button } from "@/components/ui/button"
+import { DataTable } from "@/components/ui/data-table"
+import { DocumentViewer } from "@/components/ui/document-viewer"
+
+// A page is any content with its own width and height: an image, or a
+// canvas the app draws a PDF page on.
+<DocumentViewer
+  pages={[{ id: "p1", width: 595, height: 842, content: <img src={scanUrl} alt="" /> }]}
+  tools={
+    <Button variant="ghost" size="icon" aria-label="Replace the scan">
+      <UploadIcon />
+    </Button>
+  }
+/>
+
+// Beside its record: in App Shell's aside at half the panel.
+<AppShell aside={{ title: "Scan", width: "half", children: <DocumentViewer pages={pages} /> }}>
+  <DataTable columns={columns} data={lines} totals={totals} />
+</AppShell>`,
+    use: [
+      "A scan or a PDF people check a record against: an invoice, a statement, a receipt.",
+      "Put it in App Shell's aside with width \"half\", the record on the left, so both read at once.",
+      "Fit is the width the viewer has. Zoom and rotate change the view only, never the file.",
+      "File tools (Replace, Open, Remove) go in tools, as ghost icon buttons with their names.",
     ],
   },
   {
@@ -1799,6 +1865,29 @@ import { Input } from "@/components/ui/input"
       "Any set of fields sent together. Group related fields in a fieldset with a legend.",
       "Check on submit, show each error under its field and move focus to the first one. After that, recheck each field as it changes.",
       "Put the main action last, with Cancel beside it.",
+    ],
+  },
+  {
+    slug: "halftone-field",
+    name: "Halftone Field",
+    group: "Display",
+    icon: HalftoneIcon,
+    description: "A quiet texture of tiny squares drifting in slow clouds, in the theme's greys, for behind a header.",
+    Demo: HalftoneFieldDemo,
+    code: `import { HalftoneField } from "@/components/ui/halftone-field"
+
+// Fills its box: put it behind the content.
+<div className="relative">
+  <HalftoneField seed="mare" className="absolute inset-0" />
+  <div className="relative">...</div>
+</div>
+
+// The same seed draws the same field; speed 0 holds it still.
+<HalftoneField seed="sagres" speed={0} className="h-32" />`,
+    use: [
+      "One per screen, behind a header, a sign in page or an empty panel. It moves from load, like the Orb.",
+      "The ink sits one step from the page, so words over it stay readable. Keep it that way: for your own colours, set --field-ink and --field-paper, a Day and a Night value each.",
+      "Never as a loading state: use Spinner.",
     ],
   },
   {
@@ -2614,6 +2703,37 @@ import { PasswordInput } from "@/components/ui/password-input"
       "Signing in and choosing a password.",
       "Add the strength hint only when a new password is being chosen.",
       "Say the rules up front, under the field, rather than only after a failed try.",
+    ],
+  },
+  {
+    slug: "period-picker",
+    name: "Period Picker",
+    group: "Inputs",
+    icon: CalendarRangeIcon,
+    description: "A report's period: a month, quarter, year or custom range, stepped with Previous and Next.",
+    Demo: PeriodPickerDemo,
+    code: `import { useState } from "react"
+import { PeriodPicker, type Period } from "@/components/ui/period-picker"
+
+const [period, setPeriod] = useState<Period>({ kind: "month", key: "2026-10" })
+
+<PeriodPicker
+  value={period}
+  onValueChange={setPeriod}
+  // The days the data covers: nothing outside them can be picked.
+  bounds={{ from: new Date(2025, 0, 1), to: new Date(2026, 10, 30) }}
+  // A dot on a month with data missing, or with none.
+  status={(period) => (period.kind === "month" && period.key === "2026-11" ? "partial" : undefined)}
+  presets={[{ label: "Summer 2026", from: new Date(2026, 5, 1), to: new Date(2026, 8, 30) }]}
+/>
+
+// Only some views.
+<PeriodPicker defaultValue={{ kind: "quarter", key: "2026-Q3" }} kinds={["month", "quarter"]} />`,
+    use: [
+      "The period a report, a statement or a dashboard shows, where people step back and forth.",
+      "Months are \"2026-09\", quarters \"2026-Q3\", years \"2026\"; custom is a from and a to. periodRange gives any period's first and last day.",
+      "Give bounds so no one lands on a period with nothing in it, and status so a half-filled month says so.",
+      "For one date or a booking's range, use Date Picker.",
     ],
   },
   {
@@ -3497,6 +3617,7 @@ import { Label } from "@/components/ui/label"
   TableHead,
   TableHeader,
   TableRow,
+  TableTotalRow,
 } from "@/components/ui/table"
 
 <Table>
@@ -3531,11 +3652,25 @@ import { Label } from "@/components/ui/label"
     <TableCell className="text-right tabular-nums">20</TableCell>
   </TableGroupRow>
   {open && rows}
-</TableBody>`,
+</TableBody>
+
+// A totals foot: quiet subtotals, then the bottom line. kind "attention"
+// marks a figure that does not add up.
+<TableFooter>
+  <TableTotalRow kind="subtotal">
+    <TableCell colSpan={3}>VAT 23%</TableCell>
+    <TableCell numeric className="text-right">€234.14</TableCell>
+  </TableTotalRow>
+  <TableTotalRow kind="total">
+    <TableCell colSpan={3}>Payout</TableCell>
+    <TableCell numeric className="text-right">€1,252.14</TableCell>
+  </TableTotalRow>
+</TableFooter>`,
     use: [
       "Lists that people scan, compare or sort.",
       "Numbers align right in tabular figures. Secondary columns in body grey.",
       "A footer row holds totals. Mark a chosen row with data-state=\"selected\".",
+      "For several totals, Table Total Row: subtotals first, the total last, an attention line only for a figure that does not add up.",
       "Table Group Row heads a group of rows and folds them. For groups that sort and filter too, use Data Table's groups.",
     ],
   },

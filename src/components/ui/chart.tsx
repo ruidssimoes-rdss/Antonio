@@ -513,6 +513,220 @@ function ChartHeatmap({
   )
 }
 
+// Chart, type matrix (added for F3's overview): one column per period
+// (a week or a month), each a stack of small squares counted up from a
+// zero line, one square a round step of the value (1, 2, 2.5 or 5 times a
+// power of ten, the smallest that fits every column). A value below zero
+// stacks down from the zero line, which shows only then. The chosen
+// period's columns (selected) in the text colour at 85 percent, the rest
+// at 32; a square not filled is the track; a column with no data is the
+// muted fill, whole height. Where a column has room for more than one
+// square across (twelve months on a wide chart) it is a block of squares,
+// filled row by row. Squares 2 apart, corners 2. The axis on the left
+// (top, middle and zero, 12 quiet grey, through formatValue) and the
+// labels under the columns, each shown where it changes. A card on the
+// popover surface rests on the column at rest (the last with data unless
+// set) and follows the pointer, with a dashed line from the top of the
+// grid to the column; to a screen reader the chart is one picture,
+// described by summary and the card's column. Nothing moves on load.
+type ChartMatrixColumn = {
+  key: string
+  // Under the column, shown where it differs from the column before.
+  label?: string
+  value: number | null
+  selected?: boolean
+  // The card: "Week of 2 Nov", "€4,210", and an optional quiet note.
+  title: string
+  amount: string
+  note?: string
+}
+
+const matrixSteps = [1, 2, 2.5, 5]
+
+function matrixStep(high: number, low: number, rows: number, across: number) {
+  for (let power = 0; power < 12; power++) {
+    for (const base of matrixSteps) {
+      const step = base * 10 ** power
+      const need = Math.ceil(high / (step * across)) + Math.ceil(low / (step * across))
+      if (need <= rows) return step
+    }
+  }
+  return 10 ** 12
+}
+
+function ChartMatrix({
+  columns,
+  summary,
+  rest,
+  formatValue = (value) => String(value),
+  height = 240,
+  className,
+}: {
+  columns: ChartMatrixColumn[]
+  summary: string
+  // The column the card rests on; the last with data unless set.
+  rest?: number
+  formatValue?: (value: number) => string
+  height?: number
+  className?: string
+}) {
+  const ref = React.useRef<HTMLDivElement>(null)
+  const [width, setWidth] = React.useState(0)
+  const [hovered, setHovered] = React.useState<number | null>(null)
+  React.useLayoutEffect(() => {
+    const element = ref.current
+    if (!element) return
+    const measure = () => setWidth(Math.round(element.getBoundingClientRect().width))
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+
+  const left = 48
+  const bottom = 24
+  const count = Math.max(columns.length, 1)
+  const room = Math.floor((width - left) / count)
+  // A column wider than two 16px squares holds a block of them.
+  const block = room >= 32
+  const pitch = block ? 16 : Math.max(4, Math.min(20, room))
+  const gap = 2
+  const across = block ? Math.floor(room / pitch) - 1 : 1
+  const columnPitch = block ? room : pitch
+  const cell = pitch - gap
+  const rows = Math.max(4, Math.floor((height - bottom) / pitch))
+  const gridHeight = rows * pitch - gap
+  const top = height - bottom - gridHeight
+  const known = columns.map((column) => column.value).filter((value): value is number => value !== null)
+  const high = Math.max(0, ...known)
+  const low = Math.max(0, ...known.map((value) => -value))
+  const step = matrixStep(high, low, rows, across)
+  const down = Math.min(rows - 1, Math.ceil(low / (step * across)))
+  const up = rows - down
+  const filled = (value: number, capacity: number) =>
+    value === 0 ? 0 : Math.min(capacity, Math.max(1, Math.round(Math.abs(value) / step)))
+
+  const lastKnown = columns.reduce((found, column, index) => (column.value !== null ? index : found), columns.length - 1)
+  const active = hovered ?? rest ?? lastKnown
+  const item = columns[active]
+
+  const squares = React.useMemo(() => {
+    if (!width) return null
+    return columns.map((column, index) => {
+      const x = index * columnPitch
+      const side = (column.value ?? 0) < 0 ? "down" : "up"
+      const count = column.value === null ? 0 : filled(column.value, (side === "up" ? up : down) * across)
+      const ink = column.selected ? "fill-foreground/85" : "fill-foreground/32"
+      const cells: React.ReactNode[] = []
+      for (const where of ["up", "down"] as const) {
+        const total = (where === "up" ? up : down) * across
+        for (let at = 0; at < total; at++) {
+          const layer = Math.floor(at / across)
+          const row = where === "up" ? up - 1 - layer : up + layer
+          const fill = column.value === null ? "fill-muted" : where === side && at < count ? ink : "fill-track"
+          cells.push(
+            <rect key={`${where}${at}`} x={x + (at % across) * pitch} y={row * pitch} width={cell} height={cell} rx={2} className={fill} />
+          )
+        }
+      }
+      return <g key={column.key}>{cells}</g>
+    })
+    // filled reads step, up, down and across, all in the list.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [columns, width, columnPitch, pitch, cell, up, down, across, step])
+
+  const gridWidth = (count - 1) * columnPitch + across * pitch - gap
+  const columnX = left + active * columnPitch
+  const columnMid = columnX + (across * pitch - gap) / 2
+  const filledAbove = item && item.value !== null && item.value > 0 ? Math.ceil(filled(item.value, up * across) / across) : 0
+  const guide = !item || item.value === null ? gridHeight : Math.max(0, (up - filledAbove) * pitch - gap)
+  const opensRight = active < columns.length / 2
+  // A label where it changes, dropped when it would crowd the one before.
+  const labelPlaces: { index: number; label: string }[] = []
+  columns.forEach((column, index) => {
+    if (!column.label || column.label === columns[index - 1]?.label) return
+    const previous = labelPlaces[labelPlaces.length - 1]
+    if (previous && (index - previous.index) * columnPitch < 28) return
+    labelPlaces.push({ index, label: column.label })
+  })
+  // Top, middle, zero and, under zero, the bottom: each only with room for its line.
+  const half = Math.floor(up / 2)
+  const ticks = [
+    { row: 0, label: formatValue(up * across * step) },
+    ...(half * pitch >= 16 && (up - half) * pitch >= 16 ? [{ row: up - half, label: formatValue(half * across * step) }] : []),
+    { row: up, label: formatValue(0) },
+    ...(down * pitch >= 20 ? [{ row: up + down, label: formatValue(-down * across * step) }] : []),
+  ]
+
+  return (
+    <div
+      ref={ref}
+      data-slot="chart"
+      data-type="matrix"
+      className={cn("relative w-full text-xs text-muted-foreground", className)}
+      style={{ height }}
+      onPointerLeave={() => setHovered(null)}
+    >
+      {width > 0 && item && (
+        <>
+          {ticks.map((tick) => (
+            <span
+              key={tick.row}
+              aria-hidden="true"
+              className="absolute left-0 leading-4 tabular-nums"
+              style={{ top: Math.min(top + gridHeight - 16, top + tick.row * pitch - (tick.row === up ? 8 : 0)) }}
+            >
+              {tick.label}
+            </span>
+          ))}
+          <svg
+            role="img"
+            aria-label={`${summary}. ${item.title}: ${item.amount}.${item.note ? ` ${item.note}.` : ""}`}
+            className="absolute overflow-visible"
+            style={{ left, top }}
+            width={gridWidth}
+            height={gridHeight}
+          >
+            {squares}
+          </svg>
+          {down > 0 && (
+            <span aria-hidden="true" className="absolute h-px bg-border" style={{ left, top: top + up * pitch - gap / 2 - 0.5, width: gridWidth }} />
+          )}
+          {columns.map((column, index) => (
+            <span
+              key={column.key}
+              aria-hidden="true"
+              className="absolute"
+              style={{ left: left + index * columnPitch, top, width: columnPitch, height: gridHeight }}
+              onPointerEnter={() => setHovered(index)}
+            />
+          ))}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute border-l border-dashed border-muted-foreground/60"
+            style={{ left: columnMid, top, height: guide }}
+          />
+          <div
+            aria-hidden="true"
+            data-slot="chart-matrix-card"
+            className="pointer-events-none absolute z-10 flex flex-col gap-0.5 rounded-lg border border-popover-border bg-popover px-3 py-2 whitespace-nowrap text-popover-foreground shadow-paper"
+            style={opensRight ? { left: columnX + across * pitch + 12, top } : { right: width - columnX + 12, top }}
+          >
+            <span className="text-muted-foreground">{item.title}</span>
+            <span className={cn("text-sm tabular-nums", item.value === null ? "text-muted-foreground" : "font-medium")}>{item.amount}</span>
+            {item.note && <span className="text-muted-foreground">{item.note}</span>}
+          </div>
+          {labelPlaces.map(({ index, label }) => (
+            <span key={index} aria-hidden="true" className="absolute leading-4" style={{ left: left + index * columnPitch, top: top + gridHeight + 8 }}>
+              {label}
+            </span>
+          ))}
+        </>
+      )}
+    </div>
+  )
+}
+
 // Chart bar (Batch 37): a bar series whose corners read a radius token
 // (--radius-xs, 2, on the top corners) instead of a number. highlight picks
 // one bar by its place in the data: it is drawn in Primary and every other
@@ -572,5 +786,8 @@ export {
   ChartLegendContent,
   ChartStyle,
   ChartHeatmap,
+  ChartMatrix,
   useChartAnimation,
 }
+
+export type { ChartMatrixColumn }

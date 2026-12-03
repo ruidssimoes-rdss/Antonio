@@ -54,6 +54,8 @@
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
   --color-sidebar-hover: var(--sidebar-hover);
+  --color-chart-7: var(--chart-7);
+  --color-chart-6: var(--chart-6);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
@@ -407,6 +409,8 @@
   --chart-3: #5e5e5d;
   --chart-4: #494948;
   --chart-5: #353535;
+  --chart-6: #adadac; /* 6 and 7: the two quietest steps, for a sixth and seventh series (3 Dec, F3 work) */
+  --chart-7: #cccccb;
   --radius: 0.375rem;
   --sidebar: #ffffff;
   --sidebar-hover: #f5f5f4;
@@ -470,6 +474,8 @@
   --chart-3: #adadac;
   --chart-4: #8e8e8d;
   --chart-5: #747574;
+  --chart-6: #5e5e5d;
+  --chart-7: #494948;
   --sidebar: #1f1f1e;
   --sidebar-hover: #2b2b2b;
   --sidebar-foreground: #e2e2e1;
@@ -542,6 +548,21 @@
   --orb-1: #8496e8;
   --orb-2: #a88be0;
   --orb-3: #e09a76;
+}
+
+/* Halftone Field (src/components/ui/halftone-field.tsx): ink and paper.
+   The paper is the page; the ink one step from it (Day antonio 300, Night
+   antonio 950), so the field stays quiet behind content. An app sets its
+   own --field-ink and --field-paper on the field or above it. */
+:root,
+.light {
+  --field-ink: var(--antonio-300);
+  --field-paper: var(--background);
+}
+
+.dark {
+  --field-ink: var(--antonio-950);
+  --field-paper: var(--background);
 }
 
 @layer base {

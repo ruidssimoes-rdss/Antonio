@@ -46,6 +46,8 @@ import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { Popover, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from "@/components/ui/popover"
 import { DataTable, createDataTableColumns, dataTableSelectColumn } from "@/components/ui/data-table"
 import { DatePicker } from "@/components/ui/date-picker"
+import { PeriodPicker } from "@/components/ui/period-picker"
+import { HalftoneField } from "@/components/ui/halftone-field"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
 import { Diff } from "@/components/ui/diff"
 import { Drawer, DrawerDescription, DrawerFooter, DrawerHeader, DrawerSwipeHandle, DrawerTitle } from "@/components/ui/drawer"
@@ -319,6 +321,11 @@ function SliderMini({ awake }: MiniatureProps) {
 // Awake: the orb drifts; at rest it holds still.
 function OrbMini({ awake }: MiniatureProps) {
   return <Orb className="size-28" speed={awake ? 1 : 0} />
+}
+
+// Still at rest; awake, it drifts.
+function HalftoneFieldMini({ awake }: MiniatureProps) {
+  return <HalftoneField seed="mare" speed={awake ? 1 : 0} className="h-28 w-48 rounded-xl border" />
 }
 
 // Awake: spins (paused at rest like every CSS animation in a well).
@@ -2243,6 +2250,18 @@ function SeparatorMini() {
   )
 }
 
+// Period picker -----------------------------------------------------------------
+
+// The closed control. Awake: Next steps from October to November.
+function PeriodPickerMini({ awake }: { awake: boolean }) {
+  return (
+    <PeriodPicker
+      value={{ kind: "month", key: awake ? "2026-11" : "2026-10" }}
+      bounds={{ from: new Date(2025, 0, 1), to: new Date(2026, 10, 30) }}
+    />
+  )
+}
+
 const miniaturesC: Record<string, ComponentType<{ awake: boolean }>> = {
   message: MessageMini,
   "message-scroller": MessageScrollerMini,
@@ -2254,6 +2273,7 @@ const miniaturesC: Record<string, ComponentType<{ awake: boolean }>> = {
   "page-header": PageHeaderMini,
   pagination: PaginationMini,
   "password-input": PasswordInputMini,
+  "period-picker": PeriodPickerMini,
   popover: PopoverMini,
   progress: ProgressMini,
   questionnaire: QuestionnaireMini,
@@ -3122,6 +3142,7 @@ const miniatures: Record<string, Miniature> = {
   menu: MenuMini,
   slider: SliderMini,
   orb: OrbMini,
+  "halftone-field": HalftoneFieldMini,
   spinner: SpinnerMini,
   switch: SwitchMini,
   "rolling-counter": RollingCounterMini,

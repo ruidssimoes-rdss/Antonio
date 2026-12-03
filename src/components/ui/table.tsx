@@ -60,7 +60,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
     <tfoot
       data-slot="table-footer"
       className={cn(
-        "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
+        "border-t bg-muted font-medium [&>tr]:last:border-b-0",
         className
       )}
       {...props}
@@ -151,6 +151,34 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   )
 }
 
+// A line of a totals foot (added): put one or more in a TableFooter, cells
+// as TableCell, the figures numeric and end aligned under their columns.
+// kind "subtotal", a quiet line (the muted text at 400) 28 tall, no rule
+// between subtotals, 12 above the first and below the last; "total", the
+// bottom line in the text colour at 500, 36 tall, a rule above it when
+// lines sit over it; "attention", a total that does not add up, the same
+// in the warning ink. The rows never take the hover.
+const totalKinds = {
+  subtotal: "font-normal text-muted-foreground [&>td]:py-1.5 first:[&>td]:pt-3 last:[&>td]:pb-3",
+  total: "[&:not(:first-child)]:border-t [&>td]:py-2.5",
+  attention: "text-warning-ink [&:not(:first-child)]:border-t [&>td]:py-2.5",
+} as const
+
+function TableTotalRow({
+  className,
+  kind = "total",
+  ...props
+}: React.ComponentProps<"tr"> & { kind?: keyof typeof totalKinds }) {
+  return (
+    <tr
+      data-slot="table-total-row"
+      data-kind={kind}
+      className={cn(totalKinds[kind], className)}
+      {...props}
+    />
+  )
+}
+
 // emphasis: strong for the cell that names the row, muted for a quieter one.
 // numeric: tabular figures, so dates, times and prices line up.
 const cellEmphasis = { strong: "font-medium", muted: "text-muted-foreground" } as const
@@ -196,6 +224,7 @@ export {
   TableHead,
   TableRow,
   TableGroupRow,
+  TableTotalRow,
   TableCell,
   TableCaption,
 }

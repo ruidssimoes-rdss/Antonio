@@ -8,12 +8,14 @@ import {
   ChartBar,
   ChartContainer,
   ChartHeatmap,
+  ChartMatrix,
   ChartLegend,
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
   useChartAnimation,
   type ChartConfig,
+  type ChartMatrixColumn,
 } from "@/components/ui/chart"
 
 import { Row } from "./row"
@@ -72,6 +74,42 @@ const revenueData = [640, 330, 260, 300, 280, 320, 760, 640, 270, 290, 305, 275,
 )
 const revenueConfig = { revenue: { label: "Revenue" } } satisfies ChartConfig
 
+// Maré's lesson takings, a column a week from December 2025 to November
+// 2026, summer the busiest; November is the chosen period. The week of
+// 3 Aug has no data (the app was down for the move), and a week of
+// refunds in January dips under zero.
+const euro = new Intl.NumberFormat("en-GB", { style: "currency", currency: "EUR", maximumFractionDigits: 0 })
+const compactEuro = (value: number) =>
+  Math.abs(value) >= 1000 ? `${value < 0 ? "-" : ""}€${Math.round(Math.abs(value) / 100) / 10}k` : euro.format(value)
+
+const weekColumns: ChartMatrixColumn[] = Array.from({ length: 52 }, (_, index) => {
+  const day = new Date(2025, 11, 1 + index * 7)
+  const month = day.getMonth()
+  const season = Math.sin(((month + 0.5 - 1.5) / 12) * Math.PI * 2 - Math.PI / 2) * 0.5 + 0.5
+  const value =
+    day.getMonth() === 7 && day.getDate() <= 7 ? null : month === 0 && day.getDate() > 7 && day.getDate() <= 14 ? -620 : Math.round((900 + season * 3800 + ((index * 37) % 11) * 90) / 10) * 10
+  const title = `Week of ${day.getDate()} ${monthNames[month]}`
+  return {
+    key: day.toISOString().slice(0, 10),
+    label: monthNames[month],
+    value,
+    selected: month === 10 && day.getFullYear() === 2026,
+    title,
+    amount: value === null ? "No data" : euro.format(value),
+    note: value !== null && value < 0 ? "Refunds after the storm" : undefined,
+  }
+})
+
+const monthColumns: ChartMatrixColumn[] = [3200, 4100, 6900, 9800, 14200, 19800, 24600, 26100, 18400, 9900, -1400, 5600].map((value, index) => ({
+  key: `m${index}`,
+  label: monthNames[(index + 11) % 12],
+  value,
+  selected: index === 11,
+  title: `${monthNames[(index + 11) % 12]} ${index === 0 ? 2025 : 2026}`,
+  amount: euro.format(value),
+  note: value < 0 ? "Board fleet renewed" : undefined,
+}))
+
 function ChartDemo() {
   const lessonsMove = useChartAnimation(lessonsData)
   const bookingsMove = useChartAnimation(bookingsData)
@@ -101,6 +139,22 @@ function ChartDemo() {
         describe={(row, column, value) => `${bookings(value)} on ${days[row]} at ${hourNames[column]}`}
         summary="Bookings by weekday and hour: mornings and late afternoons, most at weekends."
         total="Every lesson in the last year, by its start"
+      />
+    </Row>
+    <Row label="Matrix, a year by week">
+      <ChartMatrix
+        columns={weekColumns}
+        formatValue={compactEuro}
+        summary="Lesson takings by week, December 2025 to November 2026: summer the busiest"
+        className="max-w-3xl"
+      />
+    </Row>
+    <Row label="Matrix, net by month, one month under zero">
+      <ChartMatrix
+        columns={monthColumns}
+        formatValue={compactEuro}
+        summary="Net by month, December 2025 to November 2026: October under zero"
+        className="max-w-3xl"
       />
     </Row>
     <Row label="Bar, lessons booked per month">

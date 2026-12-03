@@ -12,6 +12,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableTotalRow,
 } from "@/components/ui/table"
 
 import { Row } from "./row"
@@ -38,6 +39,12 @@ function TableDemo() {
       </Row>
       <Row label="Group rows">
         <SchoolsByCoast />
+      </Row>
+      <Row label="Totals: subtotals, then the total">
+        <PayoutTable />
+      </Row>
+      <Row label="Totals: a figure that does not add up">
+        <PayoutTable paid="€1,092.00" />
       </Row>
     </>
   )
@@ -74,6 +81,60 @@ function SchoolsTable() {
           <TableCell className="text-right tabular-nums">{total("lessons")}</TableCell>
           <TableCell className="text-right tabular-nums">{total("students")}</TableCell>
         </TableRow>
+      </TableFooter>
+    </Table>
+  )
+}
+
+// One school's November payout: its lines, then the totals foot, quiet
+// subtotals and the payout as the bottom line. With paid, what Maré has
+// paid so far, and the gap as an attention line.
+const payoutLines = [
+  { line: "Group lessons", count: 18, price: "€35.00", amount: "€630.00" },
+  { line: "Private lessons", count: 4, price: "€70.00", amount: "€280.00" },
+  { line: "Board hire", count: 9, price: "€12.00", amount: "€108.00" },
+]
+
+function PayoutTable({ paid }: { paid?: string }) {
+  return (
+    <Table className="w-full max-w-xl">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Line</TableHead>
+          <TableHead className="text-right">Count</TableHead>
+          <TableHead className="text-right">Price</TableHead>
+          <TableHead className="text-right">Amount</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {payoutLines.map((line) => (
+          <TableRow key={line.line}>
+            <TableCell>{line.line}</TableCell>
+            <TableCell numeric className="text-right">{line.count}</TableCell>
+            <TableCell numeric className="text-right">{line.price}</TableCell>
+            <TableCell numeric className="text-right">{line.amount}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+      <TableFooter>
+        <TableTotalRow kind="subtotal">
+          <TableCell colSpan={3}>Lessons and hire</TableCell>
+          <TableCell numeric className="text-right">€1,018.00</TableCell>
+        </TableTotalRow>
+        <TableTotalRow kind="subtotal">
+          <TableCell colSpan={3}>VAT 23%</TableCell>
+          <TableCell numeric className="text-right">€234.14</TableCell>
+        </TableTotalRow>
+        <TableTotalRow kind="total">
+          <TableCell colSpan={3}>Payout</TableCell>
+          <TableCell numeric className="text-right">€1,252.14</TableCell>
+        </TableTotalRow>
+        {paid && (
+          <TableTotalRow kind="attention">
+            <TableCell colSpan={3}>Paid {paid}, still to pay</TableCell>
+            <TableCell numeric className="text-right">€160.14</TableCell>
+          </TableTotalRow>
+        )}
       </TableFooter>
     </Table>
   )

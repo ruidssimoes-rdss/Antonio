@@ -1125,6 +1125,15 @@
       "payload",
       "verticalAlign"
     ],
+    "ChartMatrix": [
+      "className",
+      "columns",
+      "formatValue",
+      "height",
+      "rest",
+      "summary"
+    ],
+    "ChartMatrixColumn": null,
     "ChartStyle": [
       "config",
       "id"
@@ -1736,7 +1745,8 @@
       "pageSize",
       "pagination",
       "phoneRow",
-      "toolbar"
+      "toolbar",
+      "totals"
     ],
     "dataTableFeatures": null,
     "DataTableFeatures": null,
@@ -1744,7 +1754,8 @@
     "DataTableKind": null,
     "dataTableLabels": null,
     "DataTableLabels": null,
-    "dataTableSelectColumn": null
+    "dataTableSelectColumn": null,
+    "DataTableTotal": null
   },
   "date-picker.tsx": {
     "DatePicker": [
@@ -1876,6 +1887,17 @@
       "direction"
     ],
     "useDirection": null
+  },
+  "document-viewer.tsx": {
+    "DocumentPage": null,
+    "DocumentViewer": [
+      "className",
+      "labels",
+      "pages",
+      "tools"
+    ],
+    "documentViewerLabels": null,
+    "DocumentViewerLabels": null
   },
   "drawer.tsx": {
     "Drawer": [
@@ -2263,6 +2285,12 @@
       "validationMode"
     ],
     "FormActions": []
+  },
+  "halftone-field.tsx": {
+    "HalftoneField": [
+      "seed",
+      "speed"
+    ]
   },
   "hold-to-confirm.tsx": {
     "HoldToConfirm": [
@@ -2863,6 +2891,27 @@
       "strength"
     ],
     "passwordScore": null
+  },
+  "period-picker.tsx": {
+    "formatPeriod": null,
+    "Period": null,
+    "PeriodKind": null,
+    "PeriodPicker": [
+      "bounds",
+      "className",
+      "defaultValue",
+      "kinds",
+      "labels",
+      "onValueChange",
+      "presets",
+      "status",
+      "value"
+    ],
+    "periodPickerLabels": null,
+    "PeriodPickerLabels": null,
+    "PeriodPreset": null,
+    "periodRange": null,
+    "PeriodStatus": null
   },
   "popover.tsx": {
     "Popover": [
@@ -3722,7 +3771,10 @@
     ],
     "TableHead": [],
     "TableHeader": [],
-    "TableRow": []
+    "TableRow": [],
+    "TableTotalRow": [
+      "kind"
+    ]
   },
   "tabs.tsx": {
     "Tabs": [

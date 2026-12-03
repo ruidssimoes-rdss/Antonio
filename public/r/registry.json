@@ -871,6 +871,27 @@
       ]
     },
     {
+      "name": "document-viewer",
+      "type": "registry:ui",
+      "title": "Document Viewer",
+      "description": "A scanned document's pages with zoom, rotate and full screen, and room for the app's file tools.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/lightbox"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/document-viewer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/document-viewer.tsx"
+        }
+      ]
+    },
+    {
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
@@ -1030,6 +1051,25 @@
           "path": "src/components/ui/form.tsx",
           "type": "registry:ui",
           "target": "@ui/form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "halftone-field",
+      "type": "registry:ui",
+      "title": "Halftone Field",
+      "description": "A quiet texture of tiny squares drifting in slow clouds, in the theme's greys, for behind a header.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/halftone-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/halftone-field.tsx"
         }
       ]
     },
@@ -1526,6 +1566,31 @@
           "path": "src/components/ui/password-input.tsx",
           "type": "registry:ui",
           "target": "@ui/password-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "period-picker",
+      "type": "registry:ui",
+      "title": "Period Picker",
+      "description": "A report's period: a month, quarter, year or custom range, stepped with Previous and Next.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "date-fns@^4.4.0",
+        "react-day-picker@^10.0.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/calendar",
+        "@antonio/popover",
+        "@antonio/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/period-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/period-picker.tsx"
         }
       ]
     },
@@ -2818,6 +2883,7 @@
         "@antonio/description-list",
         "@antonio/dialog",
         "@antonio/diff",
+        "@antonio/document-viewer",
         "@antonio/drawer",
         "@antonio/dropdown-menu",
         "@antonio/empty",
@@ -2826,6 +2892,7 @@
         "@antonio/file-upload",
         "@antonio/filter-bar",
         "@antonio/form",
+        "@antonio/halftone-field",
         "@antonio/hold-to-confirm",
         "@antonio/hover-card",
         "@antonio/image-compare",
@@ -2851,6 +2918,7 @@
         "@antonio/page-header",
         "@antonio/pagination",
         "@antonio/password-input",
+        "@antonio/period-picker",
         "@antonio/popover",
         "@antonio/popup",
         "@antonio/progress",

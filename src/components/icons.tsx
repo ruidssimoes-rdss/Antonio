@@ -510,6 +510,76 @@ function DateFieldIcon(props: IconProps) {
   )
 }
 
+function ZoomInIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="7" cy="7" r="4.75" />
+      <line x1="10.375" y1="10.375" x2="13.75" y2="13.75" />
+      <line x1="7" y1="5" x2="7" y2="9" />
+      <line x1="5" y1="7" x2="9" y2="7" />
+    </Icon>
+  )
+}
+
+function ZoomOutIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="7" cy="7" r="4.75" />
+      <line x1="10.375" y1="10.375" x2="13.75" y2="13.75" />
+      <line x1="5" y1="7" x2="9" y2="7" />
+    </Icon>
+  )
+}
+
+function RotateCwIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12.75 9 A4.75 4.75 0 1 1 8.458 4.208" />
+      <path d="M6.25 2 L8.5 4.25 L6.25 6.5" />
+    </Icon>
+  )
+}
+
+function MaximizeIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.25 6 L2.25 3.25 C2.25 2.698 2.698 2.25 3.25 2.25 L6 2.25" />
+      <path d="M10 2.25 L12.75 2.25 C13.302 2.25 13.75 2.698 13.75 3.25 L13.75 6" />
+      <path d="M13.75 10 L13.75 12.75 C13.75 13.302 13.302 13.75 12.75 13.75 L10 13.75" />
+      <path d="M6 13.75 L3.25 13.75 C2.698 13.75 2.25 13.302 2.25 12.75 L2.25 10" />
+    </Icon>
+  )
+}
+
+function HalftoneIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="3.375" cy="3" r="0.875" fill="currentColor" stroke="none" />
+      <circle cx="3.375" cy="7" r="1.25" fill="currentColor" stroke="none" />
+      <circle cx="3.375" cy="12" r="1.75" />
+      <circle cx="8" cy="3" r="0.875" fill="currentColor" stroke="none" />
+      <circle cx="8" cy="7" r="1.25" fill="currentColor" stroke="none" />
+      <circle cx="7.5" cy="12" r="1.75" />
+      <circle cx="12.625" cy="3" r="0.875" fill="currentColor" stroke="none" />
+      <circle cx="12.625" cy="7" r="1.25" fill="currentColor" stroke="none" />
+      <circle cx="12.625" cy="12" r="1.75" />
+    </Icon>
+  )
+}
+
+function CalendarRangeIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2.25" y="3.25" width="11.5" height="10.5" rx="2" />
+      <line x1="5.5" y1="1.75" x2="5.5" y2="4.5" />
+      <line x1="10.5" y1="1.75" x2="10.5" y2="4.5" />
+      <line x1="2.25" y1="7" x2="13.75" y2="7" />
+      <line x1="4.75" y1="9.25" x2="7.75" y2="9.25" />
+      <line x1="8.25" y1="11.5" x2="11.25" y2="11.5" />
+    </Icon>
+  )
+}
+
 function DatePickerIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -2507,6 +2577,12 @@ export {
   CopyCapturedIcon,
   CopyIcon,
   CropRatioIcon,
+  CalendarRangeIcon,
+  HalftoneIcon,
+  MaximizeIcon,
+  RotateCwIcon,
+  ZoomInIcon,
+  ZoomOutIcon,
   DateFieldIcon,
   DatePickerIcon,
   DiffIcon,

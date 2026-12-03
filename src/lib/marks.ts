@@ -80,10 +80,6 @@ const batch37 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch38 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-02", release: "0.1.0" }))
 
-// App Shell's sidebar fixes: the ticks' gutter and the folded column's
-// spacing, 3 Dec 2026.
-const appShellSidebar = (kind: MarkKind, pages: string[]): Mark[] =>
-  pages.map((page) => ({ page, kind, date: "2026-12-03", release: "1.0.0" }))
 
 // The António Orb, 2 Dec 2026.
 const orb = (kind: MarkKind, pages: string[]): Mark[] =>
@@ -91,6 +87,10 @@ const orb = (kind: MarkKind, pages: string[]): Mark[] =>
 
 // Folding row groups: Data Table groups and labels, Table Group Row, 3 Dec 2026.
 const tableGroups = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-03", release: "1.0.0" }))
+
+// The pieces F3 needed, 3 Dec 2026.
+const f3Pieces = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-03", release: "1.0.0" }))
 
 // Batch 26, 30 Nov 2026.
@@ -232,7 +232,6 @@ const marks: Mark[] = [
   // Batch 34: every Foundations page rebuilt from Rui's frames. These
   // replace the Batch 32 updated entries. Layout keeps its Batch 32 New.
   ...batch34("updated", [
-    "foundations/colour",
     "foundations/icons",
     "foundations/elevation",
   ]),
@@ -266,7 +265,6 @@ const marks: Mark[] = [
     "library/alert",
     "library/skeleton",
     "library/item",
-    "library/chart",
     "library/description-list",
     "library/message",
     "library/radio-group",
@@ -286,10 +284,20 @@ const marks: Mark[] = [
   ]),
   // The António Orb, a new piece.
   ...orb("new", ["library/orb"]),
-  // App Shell's sidebar fixes. Replaces its entry for App Shell for real apps.
-  ...appShellSidebar("updated", ["library/app-shell"]),
+  // App Shell's aside at half (replaces the sidebar fixes' entry, same release).
+  ...f3Pieces("updated", ["library/app-shell"]),
   // Folding row groups.
   ...tableGroups("updated", ["library/data-table", "library/table"]),
+  // Chart steps 6 and 7. Replaces the Batch 34 entry for Colour.
+  ...f3Pieces("updated", ["foundations/colour"]),
+  // The Period Picker, a new piece.
+  ...f3Pieces("new", ["library/period-picker"]),
+  // The Document Viewer, a new piece.
+  ...f3Pieces("new", ["library/document-viewer"]),
+  // The Halftone Field, a new piece.
+  ...f3Pieces("new", ["library/halftone-field"]),
+  // Chart's matrix type. Replaces the Batch 37 entry for Chart.
+  ...f3Pieces("updated", ["library/chart"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where
