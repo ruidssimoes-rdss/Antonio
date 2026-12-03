@@ -299,6 +299,7 @@ const pieces: Piece[] = [
     Demo: ActionBarDemo,
     code: `import { ActionBar } from "@/components/ui/action-bar"
 import { Button } from "@/components/ui/button"
+import { DropdownMenu } from "@/components/ui/dropdown-menu"
 
 // The container is relative; the bar shows while count is above 0.
 <div className="relative h-80">
@@ -414,7 +415,8 @@ import { Button } from "@/components/ui/button"
     icon: AppShellIcon,
     description: "The frame of an app. Strip, the default: a quiet sidebar on the page and one panel. Rail: the icon sidebar that folds. Both with a right panel and a full takeover.",
     Demo: AppShellDemo,
-    code: `import { AsteriskIcon } from "@/components/icons"
+    code: `import { AsteriskIcon, CircleUserIcon, MoonIcon } from "@/components/icons"
+
 import { AppShell } from "@/components/ui/app-shell"
 
 // Strip, the default: no icons, Settings pinned at the foot, Search opens
@@ -629,7 +631,9 @@ import {
     icon: ListSearchIcon,
     description: "A text field that suggests matches as it is typed in, and keeps whatever is typed.",
     Demo: AutocompleteDemo,
-    code: `import { SearchIcon } from "@/components/icons"
+    code: `import * as React from "react"
+
+import { SearchIcon } from "@/components/icons"
 import {
   Autocomplete,
   AutocompleteContent,
@@ -773,8 +777,12 @@ import { BrandMark } from "@/components/ui/brand-mark"
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
+  BreadcrumbSection,
   BreadcrumbSeparator,
+  BreadcrumbSwitcher,
 } from "@/components/ui/breadcrumb"
+import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
+import { PageHeader } from "@/components/ui/page-header"
 
 <Breadcrumb>
   <BreadcrumbList>
@@ -793,9 +801,6 @@ import { BrandMark } from "@/components/ui/brand-mark"
 </Breadcrumb>
 
 // An app page's top row: the section, then its views in a switcher.
-import { BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
-import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
-
 <PageHeader look="toprow">
   <Breadcrumb>
     <BreadcrumbList>
@@ -927,6 +932,8 @@ const [date, setDate] = useState<Date | undefined>(new Date(2026, 11, 4))
     description: "A box with a header, content and optional footer actions.",
     Demo: CardDemo,
     code: `import { WavesIcon } from "@/components/icons"
+
+import { Button } from "@/components/ui/button"
 import {
   Card,
   CardAction,
@@ -1235,7 +1242,9 @@ import {
     icon: ContextMenuIcon,
     description: "A menu that opens on right click or long press over an area.",
     Demo: ContextMenuDemo,
-    code: `import {
+    code: `import { CopyIcon, PencilIcon, TrashIcon } from "@/components/icons"
+
+import {
   ContextMenu,
   ContextMenuContent,
   ContextMenuItem,
@@ -1327,6 +1336,7 @@ const segments = [
     description: "A Table that sorts, filters, resizes, reorders and hides columns, selects rows and pages.",
     Demo: DataTableDemo,
     code: `import { DataTable, createDataTableColumns, dataTableSelectColumn } from "@/components/ui/data-table"
+import { Empty } from "@/components/ui/empty"
 
 type Booking = { id: string; student: string; date: string; status: string; amount: number }
 
@@ -1450,7 +1460,8 @@ import {
     icon: ModalIcon,
     description: "A window over the page, for a short task.",
     Demo: DialogDemo,
-    code: `import {
+    code: `import { Button } from "@/components/ui/button"
+import {
   Dialog,
   DialogClose,
   DialogContent,
@@ -1545,11 +1556,12 @@ import {
     icon: InboxIcon,
     description: "The message shown where content would be, when there is none yet or nothing matches.",
     Demo: EmptyDemo,
-    code: `import { PaletteIcon } from "@/components/icons"
+    code: `import { PaletteIcon, SearchIcon } from "@/components/icons"
 
 import { Button } from "@/components/ui/button"
 import {
   Empty,
+  EmptyBox,
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
@@ -1598,6 +1610,7 @@ import {
 import { Button } from "@/components/ui/button"
 import {
   ErrorState,
+  ErrorStateBox,
   ErrorStateContent,
   ErrorStateDescription,
   ErrorStateHeader,
@@ -1771,7 +1784,9 @@ import { Input } from "@/components/ui/input"
     icon: HoldToRecordIcon,
     description: "A button that acts only after it is held, with a fill that sweeps across while held and drains back if let go early.",
     Demo: HoldToConfirmDemo,
-    code: `import { HoldToConfirm } from "@/components/ui/hold-to-confirm"
+    code: `import { Trash2Icon } from "@/components/icons"
+
+import { HoldToConfirm } from "@/components/ui/hold-to-confirm"
 
 <HoldToConfirm
   tone="danger"
@@ -2121,7 +2136,10 @@ import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
     icon: MenuSquareIcon,
     description: "A list of actions that opens from a button.",
     Demo: MenuDemo,
-    code: `import {
+    code: `import { CopyIcon, EyeIcon, MonitorIcon, MoonIcon, PencilIcon, SunIcon, TrashIcon } from "@/components/icons"
+
+import { Button } from "@/components/ui/button"
+import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
@@ -2207,7 +2225,9 @@ import { Kbd } from "@/components/ui/kbd"
     icon: PanelTopIcon,
     description: "A horizontal bar of menus, like the File and View menus in a desktop app.",
     Demo: MenubarDemo,
-    code: `import {
+    code: `import { CopyIcon, FileIcon } from "@/components/icons"
+
+import {
   Menubar,
   MenubarContent,
   MenubarItem,
@@ -2474,7 +2494,10 @@ import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components
     icon: HeadingIcon,
     description: "The top of a page: an optional Breadcrumb, the title, a subtitle and the page's actions.",
     Demo: PageHeaderDemo,
-    code: `import {
+    code: `import { CopyIcon, DownloadIcon } from "@/components/icons"
+
+import { Breadcrumb } from "@/components/ui/breadcrumb"
+import {
   PageHeader,
   PageHeaderActions,
   PageHeaderContent,
@@ -2654,7 +2677,10 @@ import {
     icon: PromptComposerIcon,
     description: "The composer for an AI chat, with a tray above it that says what the model is doing, step by step.",
     Demo: PromptBoxDemo,
-    code: `import { PromptBox } from "@/components/ui/prompt-box"
+    code: `import { PaperclipIcon } from "@/components/icons"
+
+import { Button } from "@/components/ui/button"
+import { PromptBox } from "@/components/ui/prompt-box"
 
 <PromptBox
   aria-label="Message the Maré assistant"
@@ -3300,7 +3326,8 @@ import { Spinner } from "@/components/ui/spinner"
     icon: ListDetailIcon,
     description: "A list pane and a detail pane side by side, resizable, with an empty detail when nothing is picked.",
     Demo: SplitViewDemo,
-    code: `import { SplitView, SplitViewDetail, SplitViewItem, SplitViewList } from "@/components/ui/split-view"
+    code: `import { Empty } from "@/components/ui/empty"
+import { SplitView, SplitViewDetail, SplitViewItem, SplitViewList } from "@/components/ui/split-view"
 
 <div className="h-80">
   <SplitView>
@@ -3718,6 +3745,7 @@ import { Toggle } from "@/components/ui/toggle"
     description: "A row of buttons, toggles and menus with one Tab stop and arrow keys between them, or a dock that grows under the pointer.",
     Demo: ToolbarDemo,
     code: `import { BoldIcon, CalendarCheckIcon, ItalicIcon, LinkIcon, SchoolIcon } from "@/components/icons"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Toolbar, ToolbarButton, ToolbarSeparator } from "@/components/ui/toolbar"
 

@@ -29,14 +29,14 @@ const pieceStyles = ["small", "small-medium", "body", "medium", "page-title", "f
 const spec = (row: { px: number; line: number }) => `${row.px}/${row.line}`
 
 function BookingsPiece() {
-  const guests: { name: string; tone?: "success" | "warning"; status: string; nights: number; total: string }[] = [
-    { name: "Inês Carvalho", tone: "success", status: "Paid", nights: 3, total: "€ 420.00" },
-    { name: "Margarida Sousa Albuquerque de Vasconcelos", status: "Draft", nights: 11, total: "€ 1,815.50" },
-    { name: "Tom Hughes", tone: "warning", status: "Due", nights: 2, total: "€ 289.00" },
+  const students: { name: string; tone?: "success" | "warning"; status: string; lessons: number; total: string }[] = [
+    { name: "Inês Carvalho", tone: "success", status: "Paid", lessons: 3, total: "€135.00" },
+    { name: "Margarida Sousa Albuquerque de Vasconcelos", status: "Draft", lessons: 11, total: "€495.00" },
+    { name: "Tom Hughes", tone: "warning", status: "Due", lessons: 2, total: "€90.00" },
   ]
   const stats = [
-    { label: "Revenue", value: "€ 12,480", caption: "Up 8% on November" },
-    { label: "Nights", value: "214", caption: "31 still to confirm" },
+    { label: "Revenue", value: "€12,480", caption: "Up 8% on November" },
+    { label: "Lessons", value: "214", caption: "31 still to confirm" },
   ]
   const head = "h-auto py-2 text-xs font-normal text-muted-foreground"
   return (
@@ -51,7 +51,7 @@ function BookingsPiece() {
             </PageHeaderTitle>
             <PageHeaderDescription>
               <Marked mark="body" inline>
-                December, all properties
+                December, all schools
               </Marked>
             </PageHeaderDescription>
           </PageHeaderContent>
@@ -83,7 +83,7 @@ function BookingsPiece() {
           <TableRow>
             <TableHead className={head}>
               <Marked mark="small" inline>
-                Guest
+                Student
               </Marked>
             </TableHead>
             <TableHead className={head}>
@@ -91,7 +91,7 @@ function BookingsPiece() {
             </TableHead>
             <TableHead className={`${head} text-right`}>
               <Marked mark="small" inline>
-                Nights
+                Lessons
               </Marked>
             </TableHead>
             <TableHead className={`${head} text-right`}>
@@ -102,7 +102,7 @@ function BookingsPiece() {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {guests.map(({ name, tone, status, nights, total }) => (
+          {students.map(({ name, tone, status, lessons, total }) => (
             <TableRow key={name} className="hover:bg-transparent">
               <TableCell emphasis="strong" className="w-full max-w-0">
                 <Marked mark="medium" className="flex min-w-0">
@@ -124,7 +124,7 @@ function BookingsPiece() {
               </TableCell>
               <TableCell numeric className="text-right">
                 <Marked mark="body" inline>
-                  {nights}
+                  {lessons}
                 </Marked>
               </TableCell>
               <TableCell numeric className="text-right">
@@ -152,7 +152,7 @@ function CancelCard({ dont = false }: { dont?: boolean }) {
       <Card className="w-86 max-w-full">
         <CardHeader>
           <CardTitle>Cancel booking</CardTitle>
-          <CardDescription>Tomás will get a full refund of € 420.00 within 5 days.</CardDescription>
+          <CardDescription>Tomás will get a full refund of €90.00 within 5 days.</CardDescription>
         </CardHeader>
         <CardFooter>
           <Button variant="secondary">Keep it</Button>
@@ -166,7 +166,7 @@ function CancelCard({ dont = false }: { dont?: boolean }) {
         <p className={dontLooks.title}>Cancel booking</p>
         <p className={dontLooks.text}>
           Tomás will get a <span className={dontLooks.strong}>full refund</span> of{" "}
-          <span className={dontLooks.figure}>€ 420.00</span> within 5 days.
+          <span className={dontLooks.figure}>€90.00</span> within 5 days.
         </p>
       </div>
       <CardFooter>
@@ -189,7 +189,7 @@ function Figures({ tabular }: { tabular: boolean }) {
   return (
     <Panel className="items-center py-6">
       <div className="flex flex-col items-end">
-        {["€ 1,111.11", "€ 888.80", "€ 11,171.10", "€ 40.00"].map((figure) => (
+        {["€1,111.11", "€888.80", "€11,171.10", "€40.00"].map((figure) => (
           <Text key={figure} variant="figure" className={tabular ? undefined : "proportional-nums"}>
             {figure}
           </Text>
@@ -363,7 +363,7 @@ function TypePage() {
             <p className="text-xs text-muted-foreground">One line, full text on hover</p>
             <div className="flex h-7 w-65 max-w-full items-center gap-2 rounded-md bg-muted px-2 text-sm">
               <TruncateLine className="flex-1">Margarida Sousa Albuquerque de Vasconcelos</TruncateLine>
-              <span className="text-muted-foreground tabular-nums">€ 1,815</span>
+              <span className="text-muted-foreground tabular-nums">€495</span>
             </div>
             <div className="flex flex-col gap-1">
               <code className="font-mono text-xs text-muted-foreground">TruncateLine</code>
@@ -373,8 +373,8 @@ function TypePage() {
           <Panel className="gap-4">
             <p className="text-xs text-muted-foreground">A few lines, then Show more</p>
             <Truncate lines={2}>
-              Late check in is fine, the key box code is in the message from Sunday. Parking is on the street after 19:00, and the
-              lift is on the left.
+              Meet at the blue lifeguard tower at 8:45. Parking is on the street above the beach, free before 10:00, and the
+              boards wait at the school van.
             </Truncate>
             <div className="flex flex-col gap-1">
               <code className="font-mono text-xs text-muted-foreground">Truncate lines={"{2}"}</code>

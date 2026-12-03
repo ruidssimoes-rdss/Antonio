@@ -103,8 +103,8 @@ function ElevationRealPiece({ lead, levels }: { lead: string; levels: Level[] })
             <Marked mark="flat" className="rounded-xl">
               <Card>
                 <CardHeader>
-                  <CardTitle>Casa do Rio</CardTitle>
-                  <CardDescription>Fri 12 to Mon 15 December</CardDescription>
+                  <CardTitle>Private lesson, Ericeira</CardTitle>
+                  <CardDescription>Sat 5 December, 9:00</CardDescription>
                   <CardAction>
                     <Button variant="ghost" size="icon-sm" aria-label="Booking actions" aria-expanded="true" aria-haspopup="menu">
                       <MoreHorizontalIcon />
@@ -114,7 +114,7 @@ function ElevationRealPiece({ lead, levels }: { lead: string; levels: Level[] })
                 <ThumbMarked>
                   <div ref={slider}>
                     <Slider
-                      aria-label="Cleaning fee share"
+                      aria-label="Deposit share"
                       showValue={false}
                       value={[share]}
                       onValueChange={(value) => setShare(Array.isArray(value) ? value[0] : value)}
@@ -122,7 +122,7 @@ function ElevationRealPiece({ lead, levels }: { lead: string; levels: Level[] })
                     />
                   </div>
                 </ThumbMarked>
-                <p className="-mt-3 text-xs text-muted-foreground tabular-nums">Cleaning fee share, {share}%</p>
+                <p className="-mt-3 text-xs text-muted-foreground tabular-nums">Deposit now, {share}%</p>
               </Card>
             </Marked>
             <Marked mark="paper" className="absolute top-11 left-full z-10 -translate-x-10 rounded-xl max-md:static max-md:mt-3 max-md:translate-x-0">
@@ -131,7 +131,7 @@ function ElevationRealPiece({ lead, levels }: { lead: string; levels: Level[] })
             {thumb && (
               <Tooltip open={inView}>
                 <GlassContent anchor={thumb}>
-                  € {Math.round((fee * share) / 100)} of € {fee}
+                  €{Math.round((fee * share) / 100)} of €{fee}
                 </GlassContent>
               </Tooltip>
             )}
@@ -209,7 +209,7 @@ function Photo({ id, dark }: { id: string; dark: boolean }) {
 function GlassCompare() {
   return (
     <ImageCompare
-      aria-label="Casa do Rio's living room, before and after"
+      aria-label="Ericeira beach at dawn, before and after"
       before={<Photo id="elevation-before" dark={false} />}
       after={<Photo id="elevation-after" dark />}
       className="aspect-16/7 w-80 max-w-full"

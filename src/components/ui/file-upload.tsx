@@ -89,8 +89,10 @@ function FileDropZone({
   )
 }
 
+// tabIndex -1: the list takes focus when its last file is removed, so focus
+// never falls to the page.
 function FileList({ className, ...props }: React.ComponentProps<"ul">) {
-  return <ul data-slot="file-list" className={cn("flex w-full flex-col gap-2", className)} {...props} />
+  return <ul data-slot="file-list" tabIndex={-1} className={cn("flex w-full flex-col gap-2 outline-none", className)} {...props} />
 }
 
 function FileListItem({
@@ -109,8 +111,23 @@ function FileListItem({
   className?: string
 }) {
   const uploading = progress !== undefined && progress < 100 && !error
+  const row = React.useRef<HTMLLIElement>(null)
+  // Before the row goes, focus moves on: the next file's Remove, else the one
+  // before, else the list.
+  function remove() {
+    const item = row.current
+    if (item?.contains(document.activeElement)) {
+      const next = [item.nextElementSibling, item.previousElementSibling]
+        .map((sibling) => sibling?.querySelector<HTMLElement>("[data-file-remove]"))
+        .find(Boolean)
+      const target = next ?? (item.parentElement?.matches("[data-slot=file-list]") ? item.parentElement : null)
+      target?.focus()
+    }
+    onRemove?.()
+  }
   return (
     <li
+      ref={row}
       data-slot="file-list-item"
       data-invalid={error ? true : undefined}
       className={cn(
@@ -144,7 +161,7 @@ function FileListItem({
         )}
       </div>
       {onRemove && (
-        <Button variant="ghost" size="icon-sm" aria-label={`Remove ${name}`} onClick={onRemove}>
+        <Button variant="ghost" size="icon-sm" aria-label={`Remove ${name}`} data-file-remove="" onClick={remove}>
           <XIcon />
         </Button>
       )}
@@ -170,9 +187,10 @@ function FileUploadButton({
   className?: string
 }) {
   const input = React.useRef<HTMLInputElement>(null)
+  const picker = React.useRef<HTMLButtonElement>(null)
   return (
     <div data-slot="file-upload-button" className={cn("flex min-w-0 items-center gap-2", className)}>
-      <Button variant="outline" disabled={disabled} onClick={() => input.current?.click()}>
+      <Button ref={picker} variant="outline" disabled={disabled} onClick={() => input.current?.click()}>
         <PaperclipIcon data-icon="inline-start" />
         {file ? "Replace" : label}
       </Button>
@@ -180,7 +198,16 @@ function FileUploadButton({
         <>
           <span className="min-w-0 truncate text-sm">{file.name}</span>
           <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{formatBytes(file.size)}</span>
-          <Button variant="ghost" size="icon-sm" aria-label={`Remove ${file.name}`} onClick={() => onFile?.(null)}>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label={`Remove ${file.name}`}
+            onClick={() => {
+              // The remove button goes with the file: focus the picker.
+              picker.current?.focus()
+              onFile?.(null)
+            }}
+          >
             <XIcon />
           </Button>
         </>

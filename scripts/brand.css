@@ -1,5 +1,5 @@
-/* Brand: an app's own accent over António. Import this file after the
-   António theme (in the root layout, after globals.css), so it wins.
+/* Brand: an app's own accent over António. The installer imports this
+   file in the app's main CSS file, right after antonio.css, so it wins.
    Set --brand and --brand-foreground in both blocks, then check:
    1. --brand-foreground on --brand: 4.5:1 or more, Day and Night.
    2. --brand on the background (#ffffff Day, #1f1f1e Night) and on the

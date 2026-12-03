@@ -16,7 +16,8 @@ function PopupDemo() {
   return (
     <>
       <Row label="In a booking row">
-        <div className="flex w-md max-w-full items-center gap-4 rounded-lg border px-3 py-2 text-sm">
+        {/* On a narrow screen the row wraps whole parts, never inside one. */}
+        <div className="flex w-md max-w-full flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border px-3 py-2 text-sm whitespace-nowrap">
           <span className="font-medium">Tomás Amaro</span>
           <span className="text-muted-foreground">Sat 5 Dec, 9:00</span>
           <span className="text-muted-foreground">Ericeira</span>

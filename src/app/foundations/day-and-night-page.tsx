@@ -49,8 +49,8 @@ function BookingCard({ theme }: { theme: Theme }) {
   return (
     <Card className="w-85 max-w-full">
       <CardHeader>
-        <CardTitle>Casa do Rio</CardTitle>
-        <CardDescription>Fri 12 to Mon 15 December, 2 guests</CardDescription>
+        <CardTitle>Beginner lesson, Ericeira</CardTitle>
+        <CardDescription>Sat 5 December, 9:00, 2 students</CardDescription>
         <CardAction>
           <Badge look="status" tone="success">
             Confirmed
@@ -67,15 +67,15 @@ function BookingCard({ theme }: { theme: Theme }) {
       </div>
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Checkbox id={`dn-late-${theme}`} defaultChecked />
-          <Label htmlFor={`dn-late-${theme}`}>Late check in</Label>
+          <Checkbox id={`dn-wetsuit-${theme}`} defaultChecked />
+          <Label htmlFor={`dn-wetsuit-${theme}`}>Wetsuit hire</Label>
         </div>
-        <Switch aria-label="Remind the host" />
+        <Switch aria-label="Remind the instructor" />
       </div>
-      <Input aria-label="Note for the host" placeholder="Note for the host" />
+      <Input aria-label="Note for the instructor" placeholder="Note for the instructor" />
       <CardFooter>
         <Button variant="secondary">Message</Button>
-        <Button>Pay € 420</Button>
+        <Button>Pay €90.00</Button>
       </CardFooter>
     </Card>
   )
@@ -112,7 +112,7 @@ function Payout({ broken = false }: { broken?: boolean }) {
       <Card className={cn("w-70 max-w-full", broken && pureBlackAndWhite.card)}>
         <CardHeader>
           <CardTitle>Payout sent</CardTitle>
-          <CardDescription className={cn(broken && pureBlackAndWhite.text)}>€ 1,240 to the account ending 4821.</CardDescription>
+          <CardDescription className={cn(broken && pureBlackAndWhite.text)}>€1,240.00 to the account ending 4821.</CardDescription>
         </CardHeader>
         <Button tabIndex={-1} className={cn(broken && pureBlackAndWhite.button)}>
           View payout

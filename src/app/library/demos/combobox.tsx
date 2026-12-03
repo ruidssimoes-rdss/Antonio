@@ -18,7 +18,7 @@ import {
 
 import { Row } from "./row"
 
-const schools = ["Baleal", "Carcavelos", "Costa da Caparica", "Ericeira", "Nazaré", "Sagres"]
+const schools = ["Baleal", "Carcavelos", "Costa da Caparica", "Ericeira", "Nazaré", "Peniche", "Sagres"]
 
 function SchoolList() {
   return (

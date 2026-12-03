@@ -1,6 +1,6 @@
 "use client"
 
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 
 import { MapPinIcon } from "@/components/icons"
@@ -25,12 +25,13 @@ type HitGroup = { value: string; items: Hit[] }
 
 // The same groups and rows as the search dialog: the section pages, then
 // every piece, block, foundation and Motion page. A row's label carries its
-// section ("Pricing block"), so typing "block" finds the blocks.
-function groupsOf(index: SearchIndex, current?: string): HitGroup[] {
+// section ("Pricing block"), so typing "block" finds the blocks. The row
+// whose address is the page's own is the current one, in every section.
+function groupsOf(index: SearchIndex, pathname: string): HitGroup[] {
   return [
     {
       value: "Pages",
-      items: searchPages.map(({ href, name }) => ({ href, name, label: name, current: false })),
+      items: searchPages.map(({ href, name }) => ({ href, name, label: name, current: href === pathname })),
     },
     ...searchSections.map(({ key, heading, path, suffix }) => ({
       value: heading,
@@ -38,7 +39,7 @@ function groupsOf(index: SearchIndex, current?: string): HitGroup[] {
         href: `${path}/${slug}`,
         name,
         label: `${name}${suffix}`,
-        current: key === "pieces" && slug === current,
+        current: `${path}/${slug}` === pathname,
       })),
     })),
   ]
@@ -83,9 +84,10 @@ function Marked({ name, query }: { name: string; query: string }) {
 // Cmd+Enter opens it in a new tab; Esc closes and gives focus back to where
 // it was; a click outside closes. onOpenChange tells the shell, which dims
 // the page behind. Below 768 the shell's icon opens the search dialog.
+// current is the shell's Library slug; the pin now reads the address itself,
+// so it works on every section.
 function TopSearch({
   index,
-  current,
   onOpenChange,
 }: {
   index: SearchIndex
@@ -93,13 +95,14 @@ function TopSearch({
   onOpenChange: (open: boolean) => void
 }) {
   const router = useRouter()
+  const pathname = usePathname()
   const anchor = useRef<HTMLDivElement>(null)
   const field = useRef<HTMLInputElement>(null)
   const back = useRef<Element | null>(null)
   const highlighted = useRef<Hit | undefined>(undefined)
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
-  const groups = useMemo(() => groupsOf(index, current), [index, current])
+  const groups = useMemo(() => groupsOf(index, pathname), [index, pathname])
   const shown = useMemo(() => filterGroups(groups, query), [groups, query])
 
   function show(next: boolean) {

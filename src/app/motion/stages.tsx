@@ -445,12 +445,15 @@ function PageTransitionsStage({ pages }: { pages: Page[] }) {
 // Drum -----------------------------------------------------------------------
 
 // Replay starts the drum again from its first word. The drum reads reduced
-// motion when it starts, so the switch starts it again too.
+// motion when it starts, so the switch starts it again too. The faded words
+// reach three lines (the drum's --lh, set the same here) past the active
+// one: room for them under the drum, and over it while the drum sits on the
+// sentence's line, and nothing drawn past the tile.
 function DrumStage() {
   const { run, reduced } = useStage()
   return (
     <Row>
-      <div className="py-4">
+      <div className="overflow-hidden pt-[calc(var(--lh)*3)] pb-[calc(var(--lh)*3)] [--lh:--spacing(7)] has-data-wrapped:pt-4 max-lg:pt-4 sm:[--lh:--spacing(9)]">
         <WordDrum key={`${run}-${reduced}`} />
       </div>
     </Row>

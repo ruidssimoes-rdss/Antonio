@@ -69,12 +69,11 @@ function FormDemo() {
                 type="email"
                 placeholder="tomas@surfbaleal.pt"
                 aria-invalid={!!errors.email || undefined}
-                aria-describedby="form-email-help"
               />
               {errors.email ? (
                 <FieldError>{errors.email}</FieldError>
               ) : (
-                <FieldDescription id="form-email-help">Booking alerts go to this address.</FieldDescription>
+                <FieldDescription>Booking alerts go to this address.</FieldDescription>
               )}
             </Field>
           </FieldGroup>

@@ -52,7 +52,7 @@ function NavigationMenuList({
       )}
       {...props}
     >
-      <li role="none" data-fluid-mark="hover" className={cn(fluidMark, "rounded-lg bg-muted")} />
+      <li aria-hidden="true" data-fluid-mark="hover" className={cn(fluidMark, "rounded-lg bg-muted")} />
       {children}
     </NavigationMenuPrimitive.List>
   )

@@ -26,7 +26,9 @@ import {
   ErrorStateMedia,
   ErrorStateTitle,
 } from "@/components/ui/error-state"
+import { Field, FieldDescription, FieldGroup } from "@/components/ui/field"
 import { FilterAdd, FilterBar, FilterChip, FilterClear, FilterOptions } from "@/components/ui/filter-bar"
+import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
 import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { SearchInput } from "@/components/ui/search-input"
 import { Spinner } from "@/components/ui/spinner"
@@ -41,7 +43,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 // row's switcher has the views of Table with filters. Controlled by
 // `state` when given;
 // its own actions move it on and tell onStateChange ("list" is the page
-// with its rows, once filters are cleared or a retry works).
+// with its rows, once filters are cleared, a retry works or a booking is
+// made). New booking and Open a lesson slot open the takeover, a focused
+// form over the shell, as on Table with filters.
 
 type EmptyStatesState = "first-run" | "no-results" | "error" | "list"
 
@@ -71,6 +75,34 @@ const views: { value: View; label: string }[] = [
   { value: "cancelled", label: "Cancelled" },
 ]
 
+// The takeover's two forms: a new booking, or a lesson slot to open.
+type Task = "booking" | "slot"
+
+const tasks: Record<Task, { title: string; action: string; fields: { id: string; label: string; value: string }[]; line: string }> = {
+  booking: {
+    title: "New booking",
+    action: "Book lesson",
+    fields: [
+      { id: "empty-new-student", label: "Student", value: "Tomás Amaro" },
+      { id: "empty-new-school", label: "School", value: "Ericeira" },
+      { id: "empty-new-when", label: "When", value: "Sat 12 Dec, 09:00" },
+      { id: "empty-new-instructor", label: "Instructor", value: "Miguel Costa" },
+    ],
+    line: "The student gets a confirmation by email once the lesson is booked.",
+  },
+  slot: {
+    title: "Open a lesson slot",
+    action: "Open slot",
+    fields: [
+      { id: "empty-slot-school", label: "School", value: "Ericeira" },
+      { id: "empty-slot-when", label: "When", value: "Sat 12 Dec, 09:00" },
+      { id: "empty-slot-level", label: "Level", value: "Beginner" },
+      { id: "empty-slot-places", label: "Places", value: "8" },
+    ],
+    line: "Students can book the slot as soon as it opens.",
+  },
+}
+
 const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
 
 function EmptyStatesBlock({
@@ -85,6 +117,13 @@ function EmptyStatesBlock({
   const [retrying, setRetrying] = React.useState(false)
   const [shown, setShown] = React.useState(headings)
   const [view, setView] = React.useState<View>("overview")
+  const [task, setTask] = React.useState<Task>("booking")
+  const [taskOpen, setTaskOpen] = React.useState(false)
+
+  function start(next: Task) {
+    setTask(next)
+    setTaskOpen(true)
+  }
   const currentView = views.find((each) => each.value === view) ?? views[0]
   const timer = React.useRef<number | undefined>(undefined)
 
@@ -143,9 +182,36 @@ function EmptyStatesBlock({
             </BreadcrumbList>
           </Breadcrumb>
           <SearchInput aria-label="Search bookings" placeholder="Search" />
-          <PageHeaderActions primary={{ label: "New booking" }} />
+          <PageHeaderActions primary={{ label: "New booking", onClick: () => start("booking") }} />
         </PageHeader>
       }
+      takeover={{
+        open: taskOpen,
+        onOpenChange: setTaskOpen,
+        title: tasks[task].title,
+        actions: (
+          <Button
+            onClick={() => {
+              setTaskOpen(false)
+              if (task === "booking") go("list")
+            }}
+          >
+            {tasks[task].action}
+          </Button>
+        ),
+        children: (
+          <FieldGroup>
+            {tasks[task].fields.map(({ id, label, value }) => (
+              <Field key={id}>
+                <InputGroup>
+                  <InputGroupInput id={id} label={label} defaultValue={value} />
+                </InputGroup>
+              </Field>
+            ))}
+            <FieldDescription>{tasks[task].line}</FieldDescription>
+          </FieldGroup>
+        ),
+      }}
     >
       {(current === "no-results" || current === "list") && (
         <div className="flex min-h-7 flex-wrap items-center justify-between gap-3">
@@ -200,7 +266,7 @@ function EmptyStatesBlock({
             </EmptyDescription>
           </EmptyBox>
           <EmptyContent>
-            <Button>Open a lesson slot</Button>
+            <Button onClick={() => start("slot")}>Open a lesson slot</Button>
           </EmptyContent>
         </Empty>
       )}

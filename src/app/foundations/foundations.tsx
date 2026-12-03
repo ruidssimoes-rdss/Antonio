@@ -32,6 +32,7 @@ import {
 } from "./art"
 import { ColourPage } from "./colour-page"
 import { CornersPage } from "./corners-page"
+import { radiusInUse } from "./corners-values"
 import { FocusPage } from "./focus-page"
 import { LayoutPage } from "./layout-page"
 import { MarksPage } from "./marks-page"
@@ -57,6 +58,7 @@ type Foundation = {
 }
 
 const { code, day, night } = theme()
+const corners = radiusInUse()
 
 
 const marksCode = `import { Checkbox } from "@/components/ui/checkbox"
@@ -141,7 +143,7 @@ const foundations: Foundation[] = [
     slug: "corners",
     name: "Corners",
     icon: CropRatioIcon,
-    why: "Six steps in use, 2 to 12. Outer corner equals inner corner plus padding.",
+    why: `${corners.count} steps in use, ${corners.min} to ${corners.max}. Outer corner equals inner corner plus padding.`,
     Art: CornersArt,
     Page: CornersPage,
     code: code.radius,

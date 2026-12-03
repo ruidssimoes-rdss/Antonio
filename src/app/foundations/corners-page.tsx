@@ -51,10 +51,10 @@ function RealPiece() {
         <ViewMenu />
         <div className="flex flex-col items-start gap-8">
           <div className="flex items-center gap-3">
-            <Input aria-label="Guest name" placeholder="Guest name" data-corner="input" className="w-50" />
-            <Button data-corner="button">Add guest</Button>
+            <Input aria-label="Student name" placeholder="Student name" data-corner="input" className="w-50" />
+            <Button data-corner="button">Add student</Button>
           </div>
-          <div className="flex items-center gap-10">
+          <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
             <Checkbox defaultChecked aria-label="Paid" data-corner="checkbox" />
             <Kbd data-corner="kbd">⌘K</Kbd>
             <Switch defaultChecked aria-label="Instructor view" data-corner="switch" />
@@ -70,8 +70,8 @@ function RealPiece() {
           </div>
           <Card data-corner="card" className="w-70">
             <CardHeader>
-              <CardTitle className="font-normal">Casa do Rio</CardTitle>
-              <CardDescription>3 nights, € 420</CardDescription>
+              <CardTitle className="font-normal">Beginner lesson, Ericeira</CardTitle>
+              <CardDescription>Sat 5 Dec, 9:00, €45.00</CardDescription>
             </CardHeader>
           </Card>
         </div>
@@ -141,7 +141,7 @@ function Nesting() {
       <NestFigure
         demo={
           <Card className="w-55">
-            <Input aria-label="Guest name" placeholder="Guest name" />
+            <Input aria-label="Student name" placeholder="Student name" />
           </Card>
         }
         lead="Past 8, it stops mattering."

@@ -47,7 +47,6 @@ import {
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
-  BreadcrumbSection,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
@@ -102,17 +101,17 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 // Cancel with hold) in seven states (Default, Loading, Empty, Error,
 // Scrolled, Saved, Read only). Every panel is data plus pieces, as App
 // Shell's aside takes it: { title, control, children, foot }, with the
-// kind's width, its stepper ("3 of 14") and Close. Scrolled is the long
+// kind's width, its stepper ("1 of 12") and Close. Scrolled is the long
 // content, scrolled down by a set offset, so the head shows its rule. ↑ and
-// ↓ move the table's selected row and the stepper's count; Esc closes the
-// aside. The review page (/blocks/right-panels/all) shows all 98 side by side.
+// ↓ move the table's selected row, and Record details' stepper with it; the
+// other kinds step through their own records. Esc closes the aside. The review page (/blocks/right-panels/all) shows all 98 side by side.
 
 type PanelState = "default" | "loading" | "empty" | "error" | "scrolled" | "saved" | "readonly"
 
 type Panel = AppShellAside
 
-// What a kind's panel can reach outside itself: the stepper's count moves
-// with the table's row, and M's breadcrumb goes back to A.
+// What a kind's panel can reach outside itself: the stepper's place (moved
+// from the kind's first one), and M's breadcrumb goes back to A.
 type PanelContext = { step: number; move: (by: number) => void; open: (kind: string) => void }
 
 type PanelKind = {
@@ -120,8 +119,9 @@ type PanelKind = {
   letter: string
   name: string
   width?: AppShellAsideWidth
-  // The stepper's place and total for the first row: "3 of 14".
-  step?: { at: number; of: number }
+  // The stepper's first place, its total and what it steps through:
+  // "1 of 12", Previous booking and Next booking.
+  step?: { at: number; of: number; noun: string }
   saved?: boolean
   readonly?: boolean
   panel: (state: PanelState, context: PanelContext) => Panel
@@ -184,7 +184,7 @@ function Person({ initials, name }: { initials: string; name: string }) {
 
 function Count({ children }: { children: React.ReactNode }) {
   return (
-    <Text variant="small" mono>
+    <Text variant="small">
       {children}
     </Text>
   )
@@ -246,6 +246,25 @@ function Pick({ label, values, value }: { label: string; values: string[]; value
         </SegmentedControlItem>
       ))}
     </SegmentedControl>
+  )
+}
+
+// The same choice as Pick, in a Select, where the head has less room.
+function PickOne({ label, values, value }: { label: string; values: string[]; value: string }) {
+  const items = values.map((each) => ({ value: each, label: each }))
+  return (
+    <Select items={items} defaultValue={value}>
+      <SelectTrigger size="sm" aria-label={label}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {items.map((each) => (
+          <SelectItem key={each.value} value={each.value}>
+            {each.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   )
 }
 
@@ -470,7 +489,7 @@ function recordDetails(state: PanelState): Panel {
     return {
       ...panel,
       children: (
-        <Failed title="Could not load BK-20931" line="The booking service did not answer in time. Nothing was changed." code="Request 7f3a92c1" />
+        <Failed title="Could not load MR-2041" line="The booking service did not answer in time. Nothing was changed." code="Request 7f3a92c1" />
       ),
     }
   const long = state === "scrolled"
@@ -503,7 +522,7 @@ function recordDetails(state: PanelState): Panel {
               </Badge>
             )}
           </div>
-          <Count>BK-20931</Count>
+          <Count>MR-2041</Count>
         </div>
         <DescriptionList layout="half">
           <Pair term="Lesson">Group, Beginner</Pair>
@@ -549,10 +568,10 @@ function recordDetails(state: PanelState): Panel {
             </Pair>
             <Pair term="Method">
               <CreditCardIcon />
-              Visa ending 4242
+              Card ending 4242
             </Pair>
             <Pair term="Receipt">
-              <Text inline mono>
+              <Text inline>
                 <Link href="#" external>
                   RC-4421
                 </Link>
@@ -704,7 +723,7 @@ function person(state: PanelState): Panel {
         <Section title="Contact">
           <DescriptionList layout="half">
             <Pair term="Phone">
-              <Text inline mono>
+              <Text inline>
                 {saved ? "+351 912 448 099" : "+351 912 448 031"}
               </Text>
               {saved && <Was>+351 912 448 031</Was>}
@@ -808,7 +827,8 @@ function Face({ initials }: { initials: string }) {
 
 // C Activity timeline: what happened to the booking.
 function activity(state: PanelState): Panel {
-  const panel = { title: "Activity", control: <Pick label="Activity shown" values={["All", "Changes", "Payments"]} value="All" /> }
+  // A Select, not a Segmented Control: three segments leave the title no room at 360.
+  const panel = { title: "Activity", control: <PickOne label="Activity shown" values={["All", "Changes", "Payments"]} value="All" /> }
   if (state === "loading")
     return {
       ...panel,
@@ -873,7 +893,7 @@ function activity(state: PanelState): Panel {
           <TimelineGroup label="Fri 27 Nov">
             <Entry mark={<Face initials="MS" />} time="21:10" dateTime="2026-11-27T21:10" title={<><Text inline variant="strong">Marta Silva</Text> created an account</>} />
             <Entry mark={<Face initials="MS" />} time="20:54" dateTime="2026-11-27T20:54" title={<><Text inline variant="strong">Marta Silva</Text> asked about a beginner lesson</>}>
-              <Text variant="small">By WhatsApp</Text>
+              <Text variant="small">By message</Text>
             </Entry>
           </TimelineGroup>
         )}
@@ -1497,7 +1517,7 @@ function filePreview(state: PanelState): Panel {
               </Text>
             </div>
             <Text variant="reading">
-              I, Marta Silva, take part in surf lessons with Maré at any of its six schools. I know surfing is a sport in the sea, with
+              I, Marta Silva, take part in surf lessons with Maré at any of its seven schools. I know surfing is a sport in the sea, with
               waves, currents, rocks and other surfers, and that it can hurt me.
             </Text>
             <Text variant="reading">
@@ -1862,8 +1882,8 @@ type LogLevel = "INFO" | "WARN" | "ERROR"
 const logLines: { time: string; level: LogLevel; source: string; message: string; long?: boolean }[] = [
   { time: "06:21:04", level: "INFO", source: "api", message: "POST /bookings 201 in 182 ms" },
   { time: "06:21:02", level: "INFO", source: "sync", message: "Calendar sync, 14 slots, no changes" },
-  { time: "06:20:57", level: "WARN", source: "mail", message: "Reminder for BK-20934 not sent: no email on file" },
-  { time: "06:20:41", level: "ERROR", source: "pay", message: "Card declined for BK-20934" },
+  { time: "06:20:57", level: "WARN", source: "mail", message: "Reminder for MR-2044 not sent: no email on file" },
+  { time: "06:20:41", level: "ERROR", source: "pay", message: "Card declined for MR-2044" },
   { time: "06:20:40", level: "INFO", source: "pay", message: "POST /payments 402 in 611 ms" },
   { time: "06:19:58", level: "INFO", source: "api", message: "GET /slots?day=2026-12-05 200 in 41 ms" },
   { time: "06:19:12", level: "INFO", source: "auth", message: "Inês Carvalho signed in" },
@@ -1875,7 +1895,7 @@ const logLines: { time: string; level: LogLevel; source: string; message: string
 
 const declined = `{
   "code": "card_declined",
-  "booking": "BK-20934",
+  "booking": "MR-2044",
   "amount": 4500,
   "attempt": 2
 }`
@@ -1988,7 +2008,7 @@ function logs(state: PanelState): Panel {
   }
 }
 
-const schools = ["Ericeira", "Peniche", "Costa da Caparica", "Carcavelos", "Nazaré", "Sagres"]
+const schools = ["Nazaré", "Baleal", "Peniche", "Ericeira", "Carcavelos", "Costa da Caparica", "Sagres"]
 
 // L Access and roles: what one person in the team can see and do.
 function access(state: PanelState): Panel {
@@ -2051,7 +2071,7 @@ function access(state: PanelState): Panel {
           </Avatar>
           <div className="flex min-w-0 flex-col gap-1">
             <Text variant="title">Luísa Brito</Text>
-            <Text variant="quiet">luisa@maresurf.pt, since March</Text>
+            <Text variant="quiet">luisa@mare.pt, since March</Text>
           </div>
         </div>
         <div className="flex flex-col gap-2">
@@ -2062,7 +2082,7 @@ function access(state: PanelState): Panel {
           </RadioGroup>
           {saved && <Was>Instructor</Was>}
         </div>
-        <Section title="Schools" end={<Text variant="small">1 of 6</Text>}>
+        <Section title="Schools" end={<Text variant="small">1 of {schools.length}</Text>}>
           <ToggleGroup multiple variant="outline" size="sm" aria-label="Schools" defaultValue={["Sagres"]} disabled={locked} className="flex-wrap">
             {schools.map((school) => (
               <ToggleGroupItem key={school} value={school}>
@@ -2303,7 +2323,7 @@ function cancelBooking(state: PanelState): Panel {
               <Pair term="Booked">Fri 27 Nov, by phone</Pair>
               <Pair term="Paid">€120, card ending 0417</Pair>
               <Pair term="Reference">
-                <Text inline mono>
+                <Text inline>
                   MR-2077
                 </Text>
               </Pair>
@@ -2316,25 +2336,25 @@ function cancelBooking(state: PanelState): Panel {
 }
 
 const panelKinds: PanelKind[] = [
-  { value: "a", letter: "A", name: "Record details", step: { at: 3, of: 14 }, saved: true, readonly: true, panel: recordDetails },
-  { value: "b", letter: "B", name: "Person", step: { at: 12, of: 86 }, saved: true, readonly: true, panel: person },
+  { value: "a", letter: "A", name: "Record details", step: { at: 1, of: 12, noun: "booking" }, saved: true, readonly: true, panel: recordDetails },
+  { value: "b", letter: "B", name: "Person", step: { at: 12, of: 86, noun: "student" }, saved: true, readonly: true, panel: person },
   { value: "c", letter: "C", name: "Activity timeline", panel: activity },
   { value: "d", letter: "D", name: "Comments", panel: comments },
   { value: "e", letter: "E", name: "Edit form", saved: true, readonly: true, panel: editForm },
   { value: "f", letter: "F", name: "Filters", panel: filters },
-  { value: "g", letter: "G", name: "Inspector", step: { at: 4, of: 9 }, saved: true, readonly: true, panel: inspector },
-  { value: "h", letter: "H", name: "File preview", width: 560, step: { at: 1, of: 3 }, panel: filePreview },
+  { value: "g", letter: "G", name: "Inspector", step: { at: 4, of: 9, noun: "slot" }, saved: true, readonly: true, panel: inspector },
+  { value: "h", letter: "H", name: "File preview", width: 560, step: { at: 1, of: 3, noun: "page" }, panel: filePreview },
   { value: "i", letter: "I", name: "Multi-select", saved: true, panel: multiSelect },
   { value: "j", letter: "J", name: "Analytics", width: 480, panel: analytics },
   { value: "k", letter: "K", name: "Logs", panel: logs },
-  { value: "l", letter: "L", name: "Access and roles", step: { at: 6, of: 8 }, saved: true, readonly: true, panel: access },
+  { value: "l", letter: "L", name: "Access and roles", step: { at: 6, of: 8, noun: "team member" }, saved: true, readonly: true, panel: access },
   { value: "m", letter: "M", name: "Nested record", readonly: true, panel: nestedRecord },
   { value: "n", letter: "N", name: "Cancel with hold", saved: true, panel: cancelBooking },
 ]
 
 // A kind's panel in a state, as the aside takes it: its width, its stepper
-// (the count moved by the table's row), Close; a state the kind does not
-// have says so in its body.
+// (named for what it steps through; at either end that way has no handler),
+// Close; a state the kind does not have says so in its body.
 function panelFor(kind: PanelKind, state: PanelState, context: PanelContext = resting): Panel {
   const unused = (state === "saved" && !kind.saved) || (state === "readonly" && !kind.readonly)
   const base = kind.panel(unused ? "default" : state, context)
@@ -2346,10 +2366,10 @@ function panelFor(kind: PanelKind, state: PanelState, context: PanelContext = re
     closable: true,
     stepper: step && {
       label: `${at} of ${step.of}`,
-      previousLabel: "Previous booking",
-      nextLabel: "Next booking",
-      onPrevious: () => context.move(-1),
-      onNext: () => context.move(1),
+      previousLabel: `Previous ${step.noun}`,
+      nextLabel: `Next ${step.noun}`,
+      onPrevious: at > 1 ? () => context.move(-1) : undefined,
+      onNext: at < step.of ? () => context.move(1) : undefined,
     },
     ...(unused && { foot: undefined, children: <Text variant="quiet">Not used for this kind.</Text> }),
   }
@@ -2397,11 +2417,23 @@ function RightPanelsBlock() {
   const [state, setState] = React.useState<PanelState>("default")
   const [row, setRow] = React.useState(0)
   const [asideOpen, setAsideOpen] = React.useState(true)
+
+  // Each other kind's stepper keeps its own place, away from its first.
+  const [places, setPlaces] = React.useState<Record<string, number>>({})
   const root = React.useRef<HTMLDivElement>(null)
   const current = panelKinds.find((each) => each.value === kind) ?? panelKinds[0]
 
   const move = React.useCallback((by: number) => setRow((at) => Math.min(bookings.length - 1, Math.max(0, at + by))), [])
-  const context: PanelContext = { step: row, move, open: setKind }
+  // Record details steps through the table's rows; the others through their own.
+  const followsTable = current.value === "a"
+  const place = followsTable ? row : (places[current.value] ?? 0)
+  const step = (by: number) => {
+    if (followsTable) return move(by)
+    const first = current.step?.at ?? 1
+    const of = current.step?.of ?? 1
+    setPlaces((all) => ({ ...all, [current.value]: Math.min(of - first, Math.max(1 - first, place + by)) }))
+  }
+  const context: PanelContext = { step: place, move: step, open: setKind }
 
   // Scrolled moves the aside's own body down, so its head shows the rule.
   React.useEffect(() => {
@@ -2474,9 +2506,10 @@ function RightPanelsBlock() {
             <PageHeader look="toprow">
               <Breadcrumb>
                 <BreadcrumbList>
-                  <BreadcrumbSection>
-                    <BreadcrumbLink href="#">Bookings</BreadcrumbLink>
-                  </BreadcrumbSection>
+                  {/* A section with no views: its name alone, no "/" after it. */}
+                  <BreadcrumbItem className="shrink-0" aria-current="page">
+                    Bookings
+                  </BreadcrumbItem>
                 </BreadcrumbList>
               </Breadcrumb>
               <SearchInput aria-label="Search bookings" placeholder="Search" />

@@ -29,7 +29,8 @@ type StatCardChange = { value: string; direction: "up" | "down"; good?: "up" | "
 // The row of metric tabs: one radio group. Arrow keys move and choose (Home
 // and End too), the chosen tab takes Tab focus; one surface glides to the
 // chosen tab, 300 on the even curve; reduced motion: it jumps. Six equal
-// columns 8 apart; below 768 the row scrolls sideways, snapping to tabs.
+// columns 8 apart; below 768 the row scrolls sideways, snapping to tabs,
+// with 4 inside its edge (given back by the margin) so a focus ring is not cut.
 const StatCardTabsContext = React.createContext<{ value: string; choose: (value: string) => void } | null>(null)
 
 function StatCardTabs({
@@ -62,9 +63,11 @@ function StatCardTabs({
           event.preventDefault()
           tabs[next]?.focus()
           tabs[next]?.click()
+          // Below 768 the row scrolls: bring the chosen tab into view.
+          tabs[next]?.scrollIntoView({ inline: "nearest", block: "nearest" })
         }}
         className={cn(
-          "relative flex snap-x snap-mandatory gap-2 overflow-x-auto [scrollbar-width:none] md:grid md:snap-none md:grid-flow-col md:auto-cols-fr md:overflow-visible",
+          "relative -m-1 flex snap-x snap-mandatory scroll-p-1 gap-2 overflow-x-auto p-1 [scrollbar-width:none] md:m-0 md:grid md:snap-none md:grid-flow-col md:auto-cols-fr md:overflow-visible md:p-0",
           className
         )}
         {...props}
@@ -201,7 +204,7 @@ function StatCardBox({
         )}
         {points && (
           <ChartContainer config={sparkConfig} className="mt-2 aspect-auto h-10 w-full" aria-hidden="true">
-            <LineChart data={points} margin={{ top: 2, right: 2, bottom: 2, left: 2 }}>
+            <LineChart data={points} margin={{ top: 2, right: 2, bottom: 2, left: 2 }} accessibilityLayer={false}>
               <YAxis hide domain={["dataMin", "dataMax"]} />
               <Line
                 dataKey="value"

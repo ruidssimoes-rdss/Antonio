@@ -134,6 +134,7 @@ function MessageScrollerButton({
   render,
   variant = "secondary",
   size = "icon-sm",
+  onClick,
   ...props
 }: React.ComponentProps<typeof MessageScrollerPrimitive.Button> &
   Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
@@ -149,6 +150,17 @@ function MessageScrollerButton({
         className
       )}
       render={render ?? <Button variant={variant} size={size} />}
+      // The button hides itself once used: hand its focus to the thread
+      // (the viewport takes focus), so it does not fall to the page.
+      onClick={(event) => {
+        onClick?.(event)
+        const button = event.currentTarget
+        if (document.activeElement !== button) return
+        button
+          .closest("[data-slot=message-scroller]")
+          ?.querySelector<HTMLElement>("[data-slot=message-scroller-viewport]")
+          ?.focus({ preventScroll: true })
+      }}
       {...props}
     >
       {children ?? (

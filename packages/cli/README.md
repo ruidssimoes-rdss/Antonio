@@ -22,7 +22,7 @@ npx antonio-ui add button card dialog
 npx antonio-ui add all
 ```
 
-Pieces are named as on the site: button, dropdown-menu, date-picker. A piece brings what it imports: other pieces, the icons and the hooks. Blocks are added the same way, by name. To update a piece, add it again.
+Pieces are named as on the site: button, menu, date-picker. A piece brings what it imports: other pieces, the icons and the hooks. Blocks are added the same way, by name. To update a piece, add it again.
 
 An app never edits an António file: it wraps or composes the piece in a file of its own. The installer records what it writes in antonio-installed.json, so it never replaces a file the app edited, or a file that is not António's (the app's own, or a stock copy), and it lists which of the app's imports a replacement would break. Nothing is written until the app says so:
 

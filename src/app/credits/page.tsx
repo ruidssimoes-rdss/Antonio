@@ -13,6 +13,23 @@ export const metadata: Metadata = {
 type Credit = { name: string; note: string; licence: string }
 type Group = { title: string; credits: Credit[] }
 
+// A licence as plain text keeps its 80 column breaks; wrapped again at the
+// page's width, every other line would end in an orphan word. So a line
+// that ran to the margin joins the next one, and short lines (headings,
+// copyright lines, list items) keep their own line. Indents go: the text
+// wraps at the page's width instead.
+function reflow(licence: string) {
+  const lines = licence.split("\n").map((line) => line.trim())
+  const out: string[] = []
+  lines.forEach((line, i) => {
+    const previous = lines[i - 1] ?? ""
+    const joins = line !== "" && previous.length >= 50 && !/^(\(?[a-z0-9]{1,3}[.)]|[-*])\s/i.test(line)
+    if (joins) out[out.length - 1] += ` ${line}`
+    else out.push(line)
+  })
+  return out.join("\n").replace(/\n{3,}/g, "\n\n")
+}
+
 // CREDITS.md at the root, read at build time: an intro, then groups (##) of
 // credits (###), each a note line and its licence in a text fence.
 function readCredits() {
@@ -33,7 +50,7 @@ function readCredits() {
         return {
           name: name.trim(),
           note: body.replace(/```text\n[\s\S]*?\n```/, "").trim().replace(/\s*\n\s*/g, " "),
-          licence: fence?.[1] ?? "",
+          licence: reflow(fence?.[1] ?? ""),
         }
       }),
     }
@@ -63,7 +80,7 @@ export default function Credits() {
                   <h3 className="text-sm">{credit.name}</h3>
                   <p className="max-w-prose text-sm text-muted-foreground">{credit.note}</p>
                   {credit.licence && (
-                    <pre className="max-w-prose overflow-x-auto font-mono text-xs whitespace-pre-wrap text-muted-foreground">
+                    <pre className="max-w-prose overflow-x-auto font-mono text-xs whitespace-pre-line text-muted-foreground">
                       {credit.licence}
                     </pre>
                   )}

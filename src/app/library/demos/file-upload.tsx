@@ -21,6 +21,7 @@ const startFiles: Upload[] = [
 function UploadQueue() {
   const [files, setFiles] = React.useState<Upload[]>([])
   const next = React.useRef(100)
+  const queue = React.useRef<HTMLDivElement>(null)
   const busy = files.some((file) => file.progress < 100 && !file.error)
 
   React.useEffect(() => {
@@ -51,7 +52,7 @@ function UploadQueue() {
   }
 
   return (
-    <div className="flex w-105 flex-col gap-3">
+    <div ref={queue} className="flex w-105 flex-col gap-3">
       <FileDropZone onFiles={add} accept=".pdf,.png,.jpg,.jpeg" hint="PDF, PNG or JPG, up to 10 MB each" />
       {files.length > 0 && (
         <FileList aria-label="Uploads">
@@ -62,7 +63,11 @@ function UploadQueue() {
               size={file.size}
               progress={file.progress}
               error={file.error}
-              onRemove={() => setFiles((now) => now.filter((f) => f.id !== file.id))}
+              onRemove={() => {
+                // The list goes with its last file: focus the drop zone.
+                if (files.length === 1) queue.current?.querySelector<HTMLElement>("input[type=file]")?.focus()
+                setFiles((now) => now.filter((f) => f.id !== file.id))
+              }}
             />
           ))}
         </FileList>
