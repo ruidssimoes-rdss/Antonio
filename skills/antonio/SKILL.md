@@ -1,0 +1,69 @@
+---
+name: antonio
+description: Build UI the António way in an app that uses António, a component library for calm product UI. Use before building or restyling any screen, component, form, table, list, menu, panel, empty state or colour, and whenever someone asks for António's look. Signs an app uses it, a components.json with an "@antonio" registry, or antonio.css beside the app's main CSS file.
+---
+
+# António
+
+António is a component library for calm product UI: pieces, a theme of tokens and motion, and ready screens called blocks, in Day and Night. Site: https://www.antonio-ui.com. The full reference for agents: https://www.antonio-ui.com/llms.txt (every page in one file: https://www.antonio-ui.com/llms-full.txt).
+
+## 1. António first
+
+Before you build any UI by hand:
+
+1. **Look.** https://www.antonio-ui.com/r/registry.json lists every piece and block. /llms.txt lists them with one line each. Every page is also Markdown at its address plus .md, like https://www.antonio-ui.com/library/button.md, with its install line, imports, when to use it and an example.
+2. **Add what fits.** `npx antonio-ui add <name>`, several names at once if needed. The installer type checks after each add. Then use the piece through its props, in the app's own files.
+3. **Start a screen from a block** when one fits (settings, table-with-filters, dashboard-header, sign-in and the rest): `npx antonio-ui add <block>`, or read its .md and compose the same pieces.
+4. **If nothing fits, do not build a one-off.** A missing piece is an António gap, fixed in António, not in the app. Stop and log it (see "Gaps" below), then carry on with the rest of the work, or ask the person how to proceed if the screen cannot wait.
+
+Is the app set up? Look for components.json with an "@antonio" registry, or antonio.css beside the app's main CSS file. If neither is there, run `npx antonio-ui init`. It works on a new app and an existing one, looks before it writes and keeps the app's own setup.
+
+## 2. Never edit an António file
+
+The pieces (components/ui), the icons (components/icons), the hooks and antonio.css belong to António. Wrap or compose them in a file of the app's own, so an update never loses work.
+
+- To update a piece: `node scripts/antonio-check.mjs`, then add the piece again.
+- The installer refuses to replace a file the app edited. Use `--replace` only when the person asks for it.
+
+## 3. Theme first
+
+- Colours, sizes, radii, shadows and motion come from the theme's tokens. No new values: no hex codes, no colour functions, no bracketed arbitrary values.
+- The app's own accent lives in brand.css (`npx antonio-ui add brand`), the only file that sets anything over António: `--brand` and `--brand-foreground`, for Day and Night.
+- Change the theme before a component. A look that the tokens and a piece's props cannot give is a gap.
+- Spacing steps on the 4px scale only: 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64. Nothing between steps.
+- Two weights: 400 and 500.
+- Icons come from `@/components/icons` only (`npx antonio-ui add icons`). No other icon set. A missing icon is a gap.
+
+## 4. Day and Night, always
+
+- Every screen works in both. Night is the `dark` class on the html element; Day is the default.
+- Look at both before you call the work done.
+- Never pure black. No Night colour is lighter than #e2e2e1, so text never glares. The tokens already keep both rules; hand set colours are how they break.
+
+## 5. Motion
+
+Pieces carry their own motion: do not add more. When something of the app's own has to move, use the theme's variables: `ease-drum` for things arriving, `ease-even` for resizing or leaving, `duration-overlay` (100), `duration-quick` (150), `duration-move` (300). Nothing moves on page load. With reduced motion, movement stops and content only fades.
+
+## 6. Copy
+
+- No em or en dashes, in copy, comments or docs. Use a comma, colon, full stop or hyphen.
+- Sentence case, plain words.
+
+## Gaps
+
+When António has no piece, prop or icon for what a screen needs, add one line to ANTONIO-GAPS.md at the app's root (create it if needed) and name the gap in your reply or pull request:
+
+```md
+- 3 Dec 2026, Bookings screen: a calendar that shows a week as columns. Closest piece: Calendar (month only).
+```
+
+Say what was needed, where, and the closest piece. Do not build a custom version to fill it.
+
+## Before you finish
+
+- [ ] Every bit of UI is an António piece or block, or composes them.
+- [ ] No new colours, sizes, radii or shadows outside brand.css.
+- [ ] Checked in Day and in Night.
+- [ ] No em or en dashes in anything written.
+- [ ] Gaps logged in ANTONIO-GAPS.md and named in the reply.
+- [ ] `node scripts/antonio-check.mjs` shows no edited António file.

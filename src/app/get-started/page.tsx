@@ -15,7 +15,7 @@ import {
 import { Link } from "@/components/ui/link"
 import { PageTransition } from "@/app/page-transition"
 
-import { install } from "./install"
+import { add, install } from "./install"
 
 export const metadata: Metadata = {
   title: "Get started",
@@ -155,8 +155,15 @@ export default function GetStarted() {
               <Link href="/llms.txt">/llms.txt</Link> says what António is, how to install it,
               the rules to follow and every page. Every Library, Foundations, Motion and Blocks page is also plain Markdown at
               its address plus .md, like{" "}
-              <Link href="/library/button.md">/library/button.md</Link>.
+              <Link href="/library/button.md">/library/button.md</Link>. <Link href="/llms-full.txt">/llms-full.txt</Link> is
+              every page in one file.
             </p>
+            <p className={prose}>
+              <Link href="/skill.md">/skill.md</Link> is the same rules as an agent skill: look in António before building
+              by hand, add what fits, and log what is missing in ANTONIO-GAPS.md instead of building a one-off. To put it in an
+              app, so its agents follow it without being told:
+            </p>
+            <Commands title="Terminal" lines={[add(["skill"])]} />
             <p className={prose}>
               On every Library, Foundations, Motion and Blocks page, Copy prompt at the top of the page copies a ready prompt: the
               install command, the imports, when to use the piece, its code and the one rule, tokens and pieces only.

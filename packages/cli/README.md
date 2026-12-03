@@ -42,6 +42,14 @@ npx antonio-ui add brand
 
 Adds a starter brand.css, the app's accent and the text on it, Day and Night, and imports it after antonio.css. It is the app's file: adding it again never overwrites it.
 
+## Teach the app's agents
+
+```sh
+npx antonio-ui add skill
+```
+
+Writes António's agent skill to .claude/skills/antonio/SKILL.md: look in António before building UI by hand, add what fits, log what is missing in ANTONIO-GAPS.md instead of building a one-off, tokens only, Day and Night. It is António's file: adding it again brings the current version. The same skill is at https://www.antonio-ui.com/skill.md.
+
 ## When a step stops
 
 Each step says what it is doing. If one does not finish, the installer stops and gives the path of a log with the full detail.
