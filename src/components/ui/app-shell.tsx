@@ -1162,17 +1162,21 @@ function PhoneDock({ nav, navLabel, onMenu }: { nav: AppShellNavItem[]; navLabel
       {nav.slice(0, 4).map((item) => {
         const Icon = item.icon
         return (
-          <Button
+          <a
             key={item.label}
-            variant="ghost"
-            asChild
-            className={cn(face, item.active ? "font-medium text-foreground" : "font-normal text-muted-foreground")}
+            href={item.href ?? "#"}
+            aria-current={item.active ? "page" : undefined}
+            onClick={pick(item)}
+            data-slot="button"
+            className={cn(
+              buttonVariants({ variant: "ghost" }),
+              face,
+              item.active ? "font-medium text-foreground" : "font-normal text-muted-foreground"
+            )}
           >
-            <a href={item.href ?? "#"} aria-current={item.active ? "page" : undefined} onClick={pick(item)}>
-              {Icon && <Icon />}
-              <span className="max-w-full truncate">{item.label}</span>
-            </a>
-          </Button>
+            {Icon && <Icon />}
+            <span className="max-w-full truncate">{item.label}</span>
+          </a>
         )
       })}
       <Button variant="ghost" aria-haspopup="dialog" onClick={onMenu} className={cn(face, "font-normal text-muted-foreground")}>
