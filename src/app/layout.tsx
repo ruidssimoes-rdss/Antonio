@@ -24,7 +24,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://antonio-ui.vercel.app"),
+  metadataBase: new URL("https://www.antonio-ui.com"),
   title: { default: "António", template: "%s · António" },
   description: "A component library: every piece with its code, the foundations and the motion, in Day and Night.",
 }
