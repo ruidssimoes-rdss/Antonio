@@ -5,6 +5,7 @@ import { cn } from "cn"
 
 import {
   ArrowUpIcon,
+  ExternalLinkIcon,
   AsteriskIcon,
   BarChartIcon,
   BookOpenIcon,
@@ -24,6 +25,8 @@ import {
   SettingsIcon,
   SunIcon,
   SurfboardIcon,
+  TrashIcon,
+  UploadIcon,
   UserIcon,
   UsersIcon,
   WalletIcon,
@@ -33,6 +36,8 @@ import { AppShell, type AppShellLabels, type AppShellNavItem } from "@/component
 import { Badge } from "@/components/ui/badge"
 import { Breadcrumb, BreadcrumbList, BreadcrumbPage, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
+import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
+import { DocumentViewer } from "@/components/ui/document-viewer"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
 import {
   DropdownMenu,
@@ -63,6 +68,7 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 import { Text } from "@/components/ui/text"
 
 import { Row } from "./row"
+import { ScanPage } from "./scan-page"
 
 const sections = [
   { label: "Overview", icon: HomeIcon, line: "Today across the seven schools." },
@@ -769,12 +775,111 @@ function LabelsDemo() {
   )
 }
 
+// Half: a supplier's invoice as the record on the left, its scan in the
+// aside at half the panel, dragged anywhere, double click back to half.
+type InvoiceLine = { id: string; item: string; qty: number; price: number; total: number }
+
+const invoiceLines: InvoiceLine[] = [
+  { id: "l1", item: "Soft-top board 8'0", qty: 6, price: 210, total: 1260 },
+  { id: "l2", item: "Soft-top board 7'0", qty: 4, price: 185, total: 740 },
+  { id: "l3", item: "Leash 8ft", qty: 10, price: 24, total: 240 },
+  { id: "l4", item: "Wax, cold water", qty: 24, price: 3.5, total: 84 },
+  { id: "l5", item: "Fin set, soft", qty: 6, price: 18, total: 108 },
+]
+
+const money = new Intl.NumberFormat("en-GB", { style: "currency", currency: "EUR" })
+const invoiceHelper = createDataTableColumns<InvoiceLine>()
+const invoiceColumns = invoiceHelper.columns([
+  invoiceHelper.accessor("item", { header: "Line as printed", meta: { kind: "text" } }),
+  invoiceHelper.accessor("qty", { header: "Qty", meta: { kind: "number", align: "end", numeric: true } }),
+  invoiceHelper.accessor("price", {
+    header: "Unit price",
+    meta: { kind: "number", align: "end", numeric: true },
+    cell: ({ getValue }) => money.format(getValue()),
+  }),
+  invoiceHelper.accessor("total", {
+    header: "Total",
+    meta: { kind: "number", align: "end", numeric: true, emphasis: "strong" },
+    cell: ({ getValue }) => money.format(getValue()),
+  }),
+])
+
+const scanPages = [
+  { id: "p1", width: 595, height: 842, content: <ScanPage page={1} /> },
+  { id: "p2", width: 595, height: 842, content: <ScanPage page={2} /> },
+]
+
+function HalfAsideDemo() {
+  return (
+    <Row label="Half: a scan beside its record" id="half-aside" anchorAt="end">
+      <StripBox>
+        <AppShell
+          id="mare-invoice-demo"
+          brand={{ name: "Maré", logo: <AsteriskIcon /> }}
+          nav={["Today", "Invoices", "Payouts", "Schools"].map((label) => ({ label, active: label === "Invoices" }))}
+          settings={{ label: "Settings" }}
+          header={<SimpleTopRow section="Invoices" page="AP-2026-118" />}
+          contentAlign="top"
+          aside={{
+            title: "Scan",
+            width: "half",
+            children: (
+              <DocumentViewer
+                pages={scanPages}
+                tools={
+                  <>
+                    <Button variant="ghost" size="icon" aria-label="Replace the scan">
+                      <UploadIcon />
+                    </Button>
+                    <Button variant="ghost" size="icon" aria-label="Open in a new tab">
+                      <ExternalLinkIcon />
+                    </Button>
+                    <Button variant="ghost" size="icon" aria-label="Remove the scan">
+                      <TrashIcon />
+                    </Button>
+                  </>
+                }
+              />
+            ),
+          }}
+        >
+          <div className="flex flex-col gap-6">
+            <DescriptionList layout="columns">
+              <DescriptionItem>
+                <DescriptionTerm>Supplier</DescriptionTerm>
+                <DescriptionDetails>Atlântico Pranchas</DescriptionDetails>
+              </DescriptionItem>
+              <DescriptionItem>
+                <DescriptionTerm>Date</DescriptionTerm>
+                <DescriptionDetails>3 Nov 2026</DescriptionDetails>
+              </DescriptionItem>
+            </DescriptionList>
+            <DataTable
+              columns={invoiceColumns}
+              data={invoiceLines}
+              getRowId={(line) => line.id}
+              toolbar="none"
+              pagination={false}
+              totals={[
+                { kind: "subtotal", label: "Lines", values: { total: money.format(2432) } },
+                { kind: "subtotal", label: "VAT 23%", values: { total: money.format(559.36) } },
+                { kind: "total", label: "Grand total", values: { total: money.format(2991.36) } },
+              ]}
+            />
+          </div>
+        </AppShell>
+      </StripBox>
+    </Row>
+  )
+}
+
 function AppShellDemo() {
   return (
     <div className="flex flex-col gap-8">
       <StripDemo />
       <FullMarkDemo />
       <DockedPanelDemo />
+      <HalfAsideDemo />
       <TwoRowFootDemo />
       <SidebarContentDemo />
       <PageScrollDemo />

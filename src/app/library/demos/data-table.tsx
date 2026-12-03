@@ -3,7 +3,7 @@
 import { CopyIcon, InboxIcon, MoreHorizontalIcon, PencilIcon, SearchIcon, TrashIcon } from "@/components/icons"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { DataTable, createDataTableColumns, dataTableSelectColumn } from "@/components/ui/data-table"
+import { DataTable, createDataTableColumns, dataTableSelectColumn, type DataTableTotal } from "@/components/ui/data-table"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -215,6 +215,20 @@ const lessonColumns = lessonHelper.columns([
   }),
 ])
 
+// The first six bookings and their totals foot: what is confirmed, what
+// waits on the weather, then what the week brings in. Cancelled lessons
+// count for nothing.
+const weekBookings = bookings.slice(0, 6)
+const sum = (status?: string) =>
+  weekBookings
+    .filter((booking) => (status ? booking.status === status : booking.status !== "Cancelled"))
+    .reduce((total, booking) => total + booking.amount, 0)
+const weekTotals: DataTableTotal[] = [
+  { kind: "subtotal", label: "Confirmed", values: { amount: euros.format(sum("Confirmed")) } },
+  { kind: "subtotal", label: "Weather hold", values: { amount: euros.format(sum("Weather hold")) } },
+  { kind: "total", label: "This week, 5 lessons", values: { amount: euros.format(sum()) } },
+]
+
 // The body holds five rows' height, so filtering does not move the pager.
 function DataTableDemo() {
   return (
@@ -263,6 +277,17 @@ function DataTableDemo() {
               </Badge>
             ) : undefined,
           })}
+          className="w-240 max-w-full"
+        />
+      </Row>
+      <Row label="Totals under the rows">
+        <DataTable
+          columns={columns}
+          data={weekBookings}
+          getRowId={(booking) => booking.id}
+          toolbar="none"
+          pagination={false}
+          totals={weekTotals}
           className="w-240 max-w-full"
         />
       </Row>

@@ -122,6 +122,10 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // its width back, and a toggle at the end of the top row (Show panel, Hide
 // panel) brings it back; Esc inside the aside closes it too, and focus goes
 // to the toggle. asideOpen and onAsideOpenChange control it from outside.
+// aside.width "half" (added, for a document beside its record): the aside
+// opens at half the panel and its edge drags anywhere between 280 and the
+// main side's 320, with no snapping and nothing kept; double click goes
+// back to half.
 // aside.stepper puts "3 of 14" (quiet, mono) and Previous and Next (ghost
 // icon buttons, chevrons up and down) before Close. Below 1024 the aside is
 // a Sheet, as before.
@@ -180,8 +184,8 @@ type AppShellAside = {
   // Pinned at the bottom (a message field and its send button).
   foot?: React.ReactNode
   children: React.ReactNode
-  // The content's own width; 360 unless set.
-  width?: AppShellAsideWidth
+  // The content's own width; 360 unless set. "half": half the panel, free to drag.
+  width?: AppShellAsideWidth | "half"
   // "3 of 14" with Previous and Next, before Close.
   stepper?: AppShellAsideStepper
   // Close at the end of the head, and a toggle in the top row to bring it back.
@@ -1422,7 +1426,8 @@ function AppShell({
   const asideElement = React.useRef<HTMLElement>(null)
   const asideToggleRef = React.useRef<HTMLButtonElement>(null)
   const asidePanel = React.useRef<PanelImperativeHandle | null>(null)
-  const asideDefault = aside?.width ?? 360
+  const asideHalf = aside?.width === "half"
+  const asideDefault: AppShellAsideWidth = aside?.width === "half" ? 360 : (aside?.width ?? 360)
   const strip = look === "strip"
   const phone = narrow && !strip ? (phoneLayout?.layout ?? "switcher") : null
   const dock = narrow && phoneLayout?.layout === "dock"
@@ -1555,15 +1560,15 @@ function AppShell({
   // place moves to it when the content changes. Not before hydration, so the
   // first paint matches the server's.
   const hydrated = React.useSyncExternalStore(noStore, () => true, () => false)
-  const asideStart = hydrated ? (readAsideWidth(id) ?? asideDefault) : asideDefault
+  const asideStart = asideHalf ? "50" : hydrated ? (readAsideWidth(id) ?? asideDefault) : asideDefault
   React.useEffect(() => {
     if (!asideDocked) return
     try {
-      asidePanel.current?.resize(readAsideWidth(id) ?? asideDefault)
+      asidePanel.current?.resize(asideHalf ? "50" : (readAsideWidth(id) ?? asideDefault))
     } catch {
       // Not registered with its group yet: it started at that width anyway.
     }
-  }, [asideDocked, id, asideDefault])
+  }, [asideDocked, id, asideDefault, asideHalf])
 
   // The edge: lets go on the nearest of the four widths, double click goes
   // back to the content's width, arrow keys step between the four. A window
@@ -1573,6 +1578,12 @@ function AppShell({
     const edge = root.current?.querySelector<HTMLElement>("[data-aside-edge]")
     const panelApi = asidePanel.current
     if (!edge || !panelApi) return
+    // Half: free to drag (Resizable's own keys), double click back to half.
+    if (asideHalf) {
+      const onHalf = () => panelApi.resize("50")
+      edge.addEventListener("dblclick", onHalf)
+      return () => edge.removeEventListener("dblclick", onHalf)
+    }
     const set = (width: AppShellAsideWidth | null) => {
       keepAsideWidth(id, width)
       panelApi.resize(width ?? asideDefault)
@@ -1610,7 +1621,7 @@ function AppShell({
       edge.removeEventListener("dblclick", onDoubleClick)
       window.removeEventListener("keydown", onKeyDown, true)
     }
-  }, [asideDocked, id, asideDefault])
+  }, [asideDocked, id, asideDefault, asideHalf])
 
   // The foot under the main panel's scroll area, both looks.
   const footerBlock = footer && (
@@ -1926,8 +1937,8 @@ function AppShell({
                       panelRef={asidePanel}
                       defaultSize={asideStart}
                       minSize={asideWidths[0]}
-                      maxSize={asideWidths[asideWidths.length - 1]}
-                      groupResizeBehavior="preserve-pixel-size"
+                      maxSize={asideHalf ? undefined : asideWidths[asideWidths.length - 1]}
+                      groupResizeBehavior={asideHalf ? "preserve-relative-size" : "preserve-pixel-size"}
                     >
                       <aside ref={asideElement} aria-labelledby={asideTitleId} data-slot="app-shell-aside" className="flex h-full flex-col">
                         <AppShellAsidePanel aside={aside} titleId={asideTitleId} onClose={() => setAsideShown(false)} />

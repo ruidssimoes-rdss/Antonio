@@ -101,6 +101,8 @@ const roleGroups: { group: string; roles: [token: string, job: string][] }[] = [
       ["chart-3", "Series 3"],
       ["chart-4", "Series 4"],
       ["chart-5", "Series 5, strongest"],
+      ["chart-6", "Series 6, quieter"],
+      ["chart-7", "Series 7, the quietest step"],
       ["scrim", "Dims the page behind Dialog and Sheet"],
     ],
   },

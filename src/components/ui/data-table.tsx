@@ -72,10 +72,12 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFooter,
   TableHead,
   TableGroupRow,
   TableHeader,
   TableRow,
+  TableTotalRow,
 } from "@/components/ui/table"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 import { useIsMobile } from "@/hooks/use-mobile"
@@ -174,6 +176,13 @@ type DataTableGroup = {
   detail?: React.ReactNode
   end?: React.ReactNode
   defaultOpen?: boolean
+}
+
+// A line of Data Table's totals foot: see totals on DataTable.
+type DataTableTotal = {
+  label: React.ReactNode
+  values?: Record<string, React.ReactNode>
+  kind?: "subtotal" | "total" | "attention"
 }
 
 // Columns are never narrower than this, by drag, keys or fit.
@@ -374,6 +383,7 @@ function DataTable<TData extends object>({
   onOpenGroupsChange,
   hideHeaderWhenFolded = false,
   currentRowId,
+  totals,
   labels: labelsSet,
   className,
   bodyClassName,
@@ -418,6 +428,12 @@ function DataTable<TData extends object>({
   hideHeaderWhenFolded?: boolean
   // The row (its getRowId) people are at now: marked current, aria-current.
   currentRowId?: string
+  // A totals foot under the rows (added), one Table Total Row each: its
+  // label from the first data column up to the first column with a value,
+  // and each value under its column (by column id), in tabular figures.
+  // Subtotals first, the total last. It follows the columns as they are
+  // moved or hidden.
+  totals?: DataTableTotal[]
   // Every word the table shows or reads out (added).
   labels?: Partial<DataTableLabels>
   className?: string
@@ -545,12 +561,15 @@ function DataTable<TData extends object>({
     // fraction short would cut the text with an ellipsis.
     const tableElement = tableRef.current
     const frame = tableElement?.parentElement
-    const fits = !!tableElement && !!frame && tableElement.getBoundingClientRect().width <= frame.clientWidth
+    // Inside a scaled box (a preview stage) the box's measures shrink with
+    // it; widths are set in the table's own pixels, so the scale comes out.
+    const scale = tableElement && tableElement.offsetWidth ? tableElement.getBoundingClientRect().width / tableElement.offsetWidth : 1
+    const fits = !!tableElement && !!frame && tableElement.getBoundingClientRect().width / scale <= frame.clientWidth
     for (const columnId of missingKey.split(" ")) {
       const head = heads.current.get(columnId)
       const column = table.getColumn(columnId)
       if (!head || !column) continue
-      const exact = head.getBoundingClientRect().width
+      const exact = head.getBoundingClientRect().width / scale
       const natural = fits ? exact : Math.ceil(exact)
       // Fixed columns (selection, actions) keep their natural width.
       next[columnId] = isFixed(column) ? natural : Math.max(minWidth, natural)
@@ -559,6 +578,23 @@ function DataTable<TData extends object>({
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMeasured((old) => ({ ...old, ...next }))
   }, [missingKey, table, phone])
+
+  // When the frame's width changes (a docked aside dragged, the window
+  // resized), measured widths are laid out again, so the columns share the
+  // new room. Widths people set are kept.
+  React.useEffect(() => {
+    const frame = frameRef.current
+    if (!frame) return
+    let last = frame.clientWidth
+    const observer = new ResizeObserver(() => {
+      const now = frame.clientWidth
+      if (Math.abs(now - last) < 1) return
+      last = now
+      setMeasured({})
+    })
+    observer.observe(frame)
+    return () => observer.disconnect()
+  }, [])
 
   // Widths measured before the web font arrived are too narrow: measure
   // again once it has. Widths people set are kept.
@@ -741,6 +777,46 @@ function DataTable<TData extends object>({
         </ItemContent>
         {end && <ItemActions>{end}</ItemActions>}
       </Item>
+    )
+  }
+
+  // The totals foot: fixed columns before the first data column stay empty;
+  // the label spans from there up to the first column with a value.
+  function renderTotals(lines: DataTableTotal[]) {
+    const start = Math.max(0, leaves.findIndex((column) => !isFixed(column)))
+    return (
+      <TableFooter>
+        {lines.map((line, lineIndex) => {
+          const values = line.values ?? {}
+          const firstValue = leaves.findIndex((column, index) => index > start && column.id in values)
+          const end = firstValue === -1 ? leaves.length : firstValue
+          return (
+            <TableTotalRow key={lineIndex} kind={line.kind}>
+              {leaves.slice(0, start).map((column) => (
+                <TableCell key={column.id} aria-hidden="true" className="px-3 first:pl-4" />
+              ))}
+              <TableCell colSpan={end - start} className={cn("px-3 first:pl-4", end === leaves.length && "pr-4")}>
+                {line.label}
+              </TableCell>
+              {leaves.slice(end).map((column, index) => (
+                <TableCell
+                  key={column.id}
+                  numeric
+                  className={cn(
+                    "px-3",
+                    end + index === leaves.length - 1 && "pr-4",
+                    column.columnDef.meta?.align === "end" && "text-right",
+                    fixed && "overflow-hidden text-ellipsis"
+                  )}
+                >
+                  {values[column.id]}
+                </TableCell>
+              ))}
+              {fixed && <TableCell aria-hidden="true" className="p-0" />}
+            </TableTotalRow>
+          )
+        })}
+      </TableFooter>
     )
   }
 
@@ -1077,6 +1153,7 @@ function DataTable<TData extends object>({
                 )}
               </TableBody>
             )}
+            {totals && totals.length > 0 && rows.length > 0 && renderTotals(totals)}
           </Table>
           {layout?.marker != null && (
             <span
@@ -1363,4 +1440,4 @@ function DataTableHeaderMenu<TData extends object>({
 }
 
 export { DataTable, createDataTableColumns, dataTableFeatures, dataTableLabels, dataTableSelectColumn }
-export type { DataTableFeatures, DataTableGroup, DataTableKind, DataTableLabels }
+export type { DataTableFeatures, DataTableGroup, DataTableKind, DataTableLabels, DataTableTotal }
