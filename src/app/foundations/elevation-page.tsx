@@ -194,8 +194,8 @@ function ElevationPage() {
           doText="One paper shadow on the one thing that floats. The card under it stays flat."
           dontDemo={
             <Card className="w-70 max-w-full shadow-2xl">
-              <CardTitle>Casa do Rio</CardTitle>
-              <div className="rounded-md bg-muted p-3 shadow-md">3 nights, € 420</div>
+              <CardTitle>Private lesson, Ericeira</CardTitle>
+              <div className="rounded-md bg-muted p-3 shadow-md">Sat 5 Dec, €90.00</div>
             </Card>
           }
           dontText="A big black shadow on a card that does not move, with a filled box inside it. It floats over nothing."

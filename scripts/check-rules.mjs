@@ -22,6 +22,8 @@
 //              carry text), and on chart parts from recharts no look props
 //              (fill, stroke, radius and the like) unless they read a token.
 //              A block that needs a look gets it from a piece (docs/blocks.md).
+//   sample     every component and icon a Library, Foundations or Motion
+//              code sample uses is imported in that sample
 // The allowlist below names the few places a rule is broken on purpose, each
 // with its reason. "Look" entries are open questions for Rui (see
 // docs/briefs/AUDIT-batch06.md); "Stock" entries are shadcn's own code.
@@ -48,7 +50,6 @@ const allow = [
   { file: "src/app/get-started/page.tsx", text: "#5fb8ac", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
   { file: "src/app/get-started/page.tsx", text: "#1f1f1e", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
   { file: "src/app/llms.txt/route.ts", text: "#e2e2e1", rule: "colour", why: "Example text: the Night ceiling stated in the agent rules, not a colour in use." },
-  { file: "src/components/ui/native-select.tsx", text: "Canvas", rule: "arbitrary", why: "Stock: the system colours for the native option list, so it stays readable in every theme." },
   // motion
   { file: "src/components/ui/switch.tsx", text: "duration-[320ms", rule: "arbitrary", why: "Rui's pick (E21): the Switch's squish, a physical control; 320 is part of its feel." },
   { file: "src/components/ui/drawer.tsx", text: "400ms", rule: "arbitrary", why: "Stock: the drawer's swipe-scaled close." },
@@ -72,6 +73,7 @@ const allow = [
   { file: "src/components/ui/drawer.tsx", text: "[--bleed:3rem]", rule: "size", why: "Stock: the drawer's own sizing variables, read by its swipe code." },
   { file: "src/components/ui/drawer.tsx", text: "[--closed-transform:", rule: "size", why: "Stock: the drawer's closed position, 2px past the edge so its shadow hides too." },
   { file: "src/components/ui/animated-icon.tsx", text: "[transform-origin:8px_8px]", rule: "size", why: "The centre of the icon grid, in the icon's own 16 unit drawing, not a page size." },
+  // sample
 ]
 
 const files = []
@@ -258,6 +260,79 @@ for (const path of files.filter((path) => relative(root, path).startsWith(blocks
           const say = blockClassProblem(name)
           if (say) report(literal, name, say)
         }
+      }
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
+}
+
+// Samples: every code sample on a Library, Foundations or Motion page
+// (the code fields of their entries) imports each component and icon it
+// uses, so the sample compiles when pasted, and the Install line and Copy
+// prompt, built from its imports, bring every piece it needs. Judged: JSX
+// tags and names that António exports (a piece, its parts, an icon), any
+// name ending in Icon, and React. A name the sample declares itself counts as imported; the app's
+// own components in a sample (BookingsTable) are placeholders and not judged.
+const sampleFiles = ["src/app/library/pieces.tsx", "src/app/foundations/foundations.tsx", "src/app/motion/motion.tsx"]
+const antonioNames = new Set(["React"])
+for (const dir of ["src/components/ui", "src/components"]) {
+  for (const name of readdirSync(join(root, dir))) {
+    if (!/\.tsx?$/.test(name) || (dir === "src/components" && name !== "icons.tsx")) continue
+    const text = readFileSync(join(root, dir, name), "utf8")
+    for (const match of text.matchAll(/export\s*(?:type\s*)?\{([^}]*)\}/g)) {
+      for (const part of match[1].split(",")) {
+        const exported = part.trim().replace(/^type\s+/, "").split(/\s+as\s+/).pop().trim()
+        if (exported) antonioNames.add(exported)
+      }
+    }
+    for (const match of text.matchAll(/export\s+(?:default\s+)?(?:async\s+)?(?:function|const|let|class)\s+(\w+)/g)) antonioNames.add(match[1])
+  }
+}
+
+function sampleProblems(code) {
+  const sample = ts.createSourceFile("sample.tsx", code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+  const known = new Set()
+  const wanted = new Map()
+  const want = (name, node) => wanted.has(name) || wanted.set(name, node)
+  const visit = (node) => {
+    if (ts.isImportDeclaration(node)) {
+      const clause = node.importClause
+      if (clause?.name) known.add(clause.name.text)
+      const bindings = clause?.namedBindings
+      if (bindings && ts.isNamedImports(bindings)) bindings.elements.forEach((element) => known.add(element.name.text))
+      if (bindings && ts.isNamespaceImport(bindings)) known.add(bindings.name.text)
+      return
+    }
+    const declared = node.name && ts.isIdentifier(node.name) ? node.name.text : null
+    if (declared && (ts.isFunctionDeclaration(node) || ts.isVariableDeclaration(node) || ts.isClassDeclaration(node) || ts.isTypeAliasDeclaration(node) || ts.isInterfaceDeclaration(node) || ts.isParameter(node) || ts.isBindingElement(node))) known.add(declared)
+    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+      const root = node.tagName.getText(sample).split(".")[0]
+      if (antonioNames.has(root) || /^[A-Z]\w*Icon$/.test(root)) want(root, node)
+    }
+    if (ts.isIdentifier(node) && /^[A-Z]/.test(node.text) && (antonioNames.has(node.text) || /Icon$/.test(node.text))) {
+      const parent = node.parent
+      const isPropertyName = parent && ((ts.isPropertyAccessExpression(parent) && parent.name === node) || (ts.isPropertyAssignment(parent) && parent.name === node) || ts.isJsxAttribute(parent))
+      if (!isPropertyName) want(node.text, node)
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(sample)
+  return [...wanted].filter(([name]) => !known.has(name)).map(([name, node]) => ({ name, line: sample.getLineAndCharacterOfPosition(node.getStart(sample)).line }))
+}
+
+for (const file of sampleFiles) {
+  const text = readFileSync(join(root, file), "utf8")
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+  const visit = (node) => {
+    if (ts.isPropertyAssignment(node) && node.name.getText(source) === "code" && ts.isNoSubstitutionTemplateLiteral(node.initializer)) {
+      const start = source.getLineAndCharacterOfPosition(node.initializer.getStart(source)).line
+      const sampleLines = node.initializer.text.split("\n")
+      for (const { name, line } of sampleProblems(node.initializer.text)) {
+        const hits = allow.flatMap((a, n) => (a.file === file && a.rule === "sample" && sampleLines[line].includes(a.text) ? [n] : []))
+        hits.forEach((n) => used.add(n))
+        if (hits.length) continue
+        problems.push(`${file}:${start + line + 1}  sample  ${name}  (used in a code sample but not imported; import it so the sample compiles and Install brings it)`)
       }
     }
     ts.forEachChild(node, visit)

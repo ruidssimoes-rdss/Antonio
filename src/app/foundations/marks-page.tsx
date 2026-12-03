@@ -144,8 +144,8 @@ function Choice({ title, demo, text }: { title: string; demo: ReactNode; text: s
 // labels, or as Switches right of them.
 function CancelCard({ switches = false }: { switches?: boolean }) {
   const choices = [
-    { key: "refund", label: "Refund the cleaning fee", on: true },
-    { key: "block", label: "Block these dates", on: false },
+    { key: "refund", label: "Refund the board hire", on: true },
+    { key: "block", label: "Offer the slot again", on: false },
   ]
   return (
     <Card className="w-70 max-w-full">
@@ -295,7 +295,7 @@ function MarksPage() {
               <Field orientation="horizontal">
                 <FieldContent>
                   <FieldLabel htmlFor="choice-instant">Instant booking</FieldLabel>
-                  <FieldDescription>Guests book without asking first</FieldDescription>
+                  <FieldDescription>Students book without asking first</FieldDescription>
                 </FieldContent>
                 <Switch id="choice-instant" defaultChecked />
               </Field>

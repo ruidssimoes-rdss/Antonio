@@ -9,7 +9,7 @@ import { XIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon } fro
 import { Spinner } from "@/components/ui/spinner"
 import { useStageTheme, withStageTheme } from "@/components/ui/stage-theme"
 import { useMergedRefs } from "@/components/ui/use-genie"
-import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
+import { prefersReducedMotion, useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 
 const toast = ToastPrimitive.createToastManager()
 
@@ -17,9 +17,18 @@ function ToastProvider({ ...props }: ToastPrimitive.Provider.Props) {
   return <ToastPrimitive.Provider {...props} />
 }
 
+// The portal carries a Reduced motion scope, as Dialog's does.
 function ToastPortal({ className, ...props }: ToastPrimitive.Portal.Props) {
   const stage = useStageTheme()
-  return <ToastPrimitive.Portal data-slot="toast-portal" className={withStageTheme(stage, className)} {...props} />
+  const reducedScope = useReducedMotionAttribute()
+  return (
+    <ToastPrimitive.Portal
+      {...reducedScope}
+      data-slot="toast-portal"
+      className={withStageTheme(stage, className)}
+      {...props}
+    />
+  )
 }
 
 function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {

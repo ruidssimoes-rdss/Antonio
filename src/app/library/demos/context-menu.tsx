@@ -102,7 +102,7 @@ function ContextMenuDemo() {
             <ContextMenuSubContent>
               <ContextMenuGroup>
                 <ContextMenuItem>Booking link</ContextMenuItem>
-                <ContextMenuItem>Booking ID, BK-2041</ContextMenuItem>
+                <ContextMenuItem>Booking ID, MR-2041</ContextMenuItem>
                 <ContextMenuItem>Student email</ContextMenuItem>
               </ContextMenuGroup>
             </ContextMenuSubContent>

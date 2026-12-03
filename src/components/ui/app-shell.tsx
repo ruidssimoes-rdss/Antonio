@@ -18,7 +18,6 @@ import {
   XIcon,
   type IconComponent,
 } from "@/components/icons"
-import { useIsMobile } from "@/hooks/use-mobile"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { BrandMark } from "@/components/ui/brand-mark"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -168,6 +167,7 @@ type AppShellAsideStepper = {
   label: string
   previousLabel: string
   nextLabel: string
+  // An end with no handler shows disabled (the first or last row).
   onPrevious?: () => void
   onNext?: () => void
 }
@@ -444,10 +444,10 @@ function AppShellAsidePanel({
                 {stepper.label}
               </Text>
               <div className="flex items-center">
-                <Button variant="ghost" size="icon" aria-label={stepper.previousLabel} onClick={stepper.onPrevious}>
+                <Button variant="ghost" size="icon" aria-label={stepper.previousLabel} onClick={stepper.onPrevious} disabled={!stepper.onPrevious}>
                   <ChevronUpIcon />
                 </Button>
-                <Button variant="ghost" size="icon" aria-label={stepper.nextLabel} onClick={stepper.onNext}>
+                <Button variant="ghost" size="icon" aria-label={stepper.nextLabel} onClick={stepper.onNext} disabled={!stepper.onNext}>
                   <ChevronDownIcon />
                 </Button>
               </div>
@@ -1254,6 +1254,24 @@ function trapTab(event: React.KeyboardEvent<HTMLElement>) {
   }
 }
 
+// The shell's own width, measured before paint and kept in step; null on
+// the server and until the first measure, so the server and the first
+// client render agree.
+function useOwnWidth(ref: React.RefObject<HTMLElement | null>) {
+  const [width, setWidth] = React.useState<number | null>(null)
+  React.useLayoutEffect(() => {
+    const element = ref.current
+    if (!element) return
+    // Layout width (offsetWidth, the border box): a frame scaled with CSS
+    // zoom keeps the width it lays out at.
+    setWidth(element.offsetWidth)
+    const observer = new ResizeObserver(([entry]) => setWidth(entry.borderBoxSize[0]?.inlineSize ?? element.offsetWidth))
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [ref])
+  return width
+}
+
 function AppShell({
   id = "app-shell",
   look = "strip",
@@ -1278,6 +1296,7 @@ function AppShell({
   scrollRef,
   foldable = false,
   labels: labelsSet,
+  mainAs: Main = "main",
   className,
   children,
 }: {
@@ -1323,6 +1342,9 @@ function AppShell({
   foldable?: boolean
   // Added. Every string the shell shows or reads out, in English unless set.
   labels?: Partial<AppShellLabels>
+  // Added. The element of the main area: "main" unless set; "section" for a
+  // shell shown inside a page that has its own main (a docs preview).
+  mainAs?: "main" | "section"
   className?: string
   children: React.ReactNode
 }) {
@@ -1338,9 +1360,13 @@ function AppShell({
   // What had focus when the panel or the takeover opened, to go back to.
   const panelOpener = React.useRef<HTMLElement | null>(null)
   const takeoverOpener = React.useRef<HTMLElement | null>(null)
-  const narrow = useIsMobile()
+  // The phone layout follows the shell's own width, not the window's: in a
+  // real app the shell fills the window, so the two agree; in a narrower
+  // frame (a preview at phone width) the shell still lays out as a phone.
+  const width = useOwnWidth(root)
+  const narrow = width !== null && width < 768
   // Below 1024 Strip's aside leaves the row and opens as a Sheet.
-  const asideNarrow = useIsMobile(1024)
+  const asideNarrow = width !== null && width < 1024
   const asideTitleId = React.useId()
   // Below 1024: the Sheet's own open state.
   const [asideSheetOpen, setAsideSheetOpen] = React.useState(false)
@@ -1384,8 +1410,8 @@ function AppShell({
     if (!canFold) return
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.key.toLowerCase() !== "b" || !(event.metaKey || event.ctrlKey)) return
-      if (event.shiftKey || event.altKey || !window.matchMedia("(min-width: 768px)").matches) return
       const element = root.current
+      if (event.shiftKey || event.altKey || !element || element.offsetWidth < 768) return
       const active = document.activeElement
       const mine = Boolean(element && active && element.contains(active))
       const alone = (!active || active === document.body) && document.querySelectorAll("[data-app-shell-foldable]").length === 1
@@ -1553,8 +1579,8 @@ function AppShell({
       data-slot="app-shell-footer"
       className={cn(
         "relative shrink-0 pt-3",
-        strip ? "px-4 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] md:px-10 md:pb-10" : "px-6 pb-6 md:px-8 md:pb-8",
-        dock && "pb-3 md:pb-3"
+        strip ? "px-4 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] @3xl/app-shell:px-10 @3xl/app-shell:pb-10" : "px-6 pb-6 @3xl/app-shell:px-8 @3xl/app-shell:pb-8",
+        dock && "pb-3 @3xl/app-shell:pb-3"
       )}
     >
       <FootRule {...footerRule} />
@@ -1566,7 +1592,7 @@ function AppShell({
     <ScrollProgress className="min-h-0 flex-1" viewportRef={setMainRefs}>
       <div
         className={cn(
-          "flex min-h-full flex-col gap-6 p-6 md:p-8",
+          "flex min-h-full flex-col gap-6 p-6 @3xl/app-shell:p-8",
           phone && phoneLayout?.action && "[&_[data-slot=page-header-actions]]:hidden"
         )}
       >
@@ -1660,7 +1686,7 @@ function AppShell({
             </div>
           )}
           <ScrollProgress className="min-h-0 flex-1">
-            <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-6 md:p-10">{takeover.children}</div>
+            <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-6 @3xl/app-shell:p-10">{takeover.children}</div>
           </ScrollProgress>
         </div>
       )}
@@ -1710,7 +1736,7 @@ function AppShell({
       </Button>
     )
     const main = (
-      <main
+      <Main
         id={mainId}
         tabIndex={-1}
         className={cn("flex flex-1 flex-col outline-none", docked ? "h-full min-w-0" : "min-h-0")}
@@ -1719,7 +1745,7 @@ function AppShell({
           <div
             data-slot="app-shell-top"
             data-scrolled={scrolled || undefined}
-            className="shrink-0 border-b border-transparent px-4 pt-4 pb-2.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none md:px-10 md:pt-10 md:pb-3.75"
+            className="shrink-0 border-b border-transparent px-4 pt-4 pb-2.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none @3xl/app-shell:px-10 @3xl/app-shell:pt-10 @3xl/app-shell:pb-3.75"
           >
             {narrow &&
               !dock &&
@@ -1742,8 +1768,8 @@ function AppShell({
                 </Button>
               ))}
             {((asideButton || asideToggle) && !narrow) || foldToggle || (dock && asideButton) ? (
-              <div className="flex items-center gap-3">
-                <div className="flex min-w-0 flex-1 items-center gap-2">
+              <div className="flex items-start gap-3">
+                <div className="flex min-w-0 flex-1 items-start gap-2">
                   {foldToggle}
                   <div className="min-w-0 flex-1">{header}</div>
                 </div>
@@ -1766,22 +1792,22 @@ function AppShell({
         >
           <div
             className={cn(
-              "flex min-h-full flex-col px-4 md:px-10",
-              footer ? "pb-3 md:pb-6" : dock ? "pb-4 md:pb-10" : "pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] md:pb-10",
-              narrow || header || foldToggle ? "pt-3 md:pt-6" : "pt-4 md:pt-10"
+              "flex min-h-full flex-col px-4 @3xl/app-shell:px-10",
+              footer ? "pb-3 @3xl/app-shell:pb-6" : dock ? "pb-4 @3xl/app-shell:pb-10" : "pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] @3xl/app-shell:pb-10",
+              narrow || header || foldToggle ? "pt-3 @3xl/app-shell:pt-6" : "pt-4 @3xl/app-shell:pt-10"
             )}
           >
             <div
               data-slot="app-shell-content"
               data-align={contentAlign}
-              className={cn("flex w-full min-w-0 flex-col gap-2.5", contentAlign === "center" && "md:my-auto")}
+              className={cn("flex w-full min-w-0 flex-col gap-2.5", contentAlign === "center" && "@3xl/app-shell:my-auto")}
             >
               {children}
             </div>
           </div>
         </ScrollProgress>
         {footerBlock}
-      </main>
+      </Main>
     )
     const go = (item: AppShellNavItem) => {
       setSearching(false)
@@ -1795,7 +1821,7 @@ function AppShell({
         data-look="strip"
         data-app-shell-foldable={canFold ? "" : undefined}
         className={cn(
-          "group/app-shell relative isolate flex h-full w-full overflow-hidden bg-background",
+          "group/app-shell @container/app-shell relative isolate flex h-full w-full overflow-hidden bg-background",
           narrow ? "pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]" : "gap-6 p-3",
           className
         )}
@@ -1932,7 +1958,7 @@ function AppShell({
     <LabelsContext.Provider value={labels}>
     <div ref={root} data-slot="app-shell" data-phone-layout={phone ?? undefined}
       className={cn(
-        "relative isolate flex h-full w-full overflow-hidden bg-background",
+        "@container/app-shell relative isolate flex h-full w-full overflow-hidden bg-background",
         phone && "pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]",
         className
       )}
@@ -1941,6 +1967,7 @@ function AppShell({
       <SidebarProvider
         defaultOpen={defaultSidebarOpen}
         mobileBreakpoint={1024}
+        mobile={width === null ? undefined : width < 1024}
         inert={takeoverOpen || Boolean(phone && panelOpen)}
         className="h-full min-h-0"
       >
@@ -1985,10 +2012,10 @@ function AppShell({
             {/* The page stays mounted while the panel comes and goes. */}
             <ResizablePanelGroup id={`${id}-panels`} orientation="horizontal">
               <ResizablePanel id="main" minSize={320}>
-                <main id={mainId} tabIndex={-1} className="flex h-full flex-col outline-none">
+                <Main id={mainId} tabIndex={-1} className="flex h-full flex-col outline-none">
                   {page}
                   {footerBlock}
-                </main>
+                </Main>
               </ResizablePanel>
               {panel && panelOpen && !narrow && !panelOver && (
                 <>

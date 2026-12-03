@@ -1,5 +1,7 @@
 "use client"
 
+import * as React from "react"
+
 import {
   AlignCenterIcon,
   AlignLeftIcon,
@@ -20,7 +22,8 @@ import {
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -37,21 +40,27 @@ const dock = [
   { label: "Settings", Icon: SettingsIcon },
 ]
 
+const textStyles = ["Title", "Heading", "Body", "Caption"]
+
 function ToolbarDemo() {
+  const [textStyle, setTextStyle] = React.useState("Body")
   return (
     <>
       <Row label="Formatting, one Tab stop">
         <Toolbar aria-label="Text formatting" className="max-w-full overflow-x-auto *:shrink-0">
           <DropdownMenu>
-            <DropdownMenuTrigger render={<ToolbarButton />}>
-              Body
+            <DropdownMenuTrigger render={<ToolbarButton aria-label={`Text style, ${textStyle}`} />}>
+              {textStyle}
               <ChevronDownIcon data-icon="inline-end" />
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-40">
-              <DropdownMenuItem>Title</DropdownMenuItem>
-              <DropdownMenuItem>Heading</DropdownMenuItem>
-              <DropdownMenuItem>Body</DropdownMenuItem>
-              <DropdownMenuItem>Caption</DropdownMenuItem>
+              <DropdownMenuRadioGroup value={textStyle} onValueChange={(value) => typeof value === "string" && setTextStyle(value)}>
+                {textStyles.map((name) => (
+                  <DropdownMenuRadioItem key={name} value={name} closeOnClick>
+                    {name}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
             </DropdownMenuContent>
           </DropdownMenu>
           <ToolbarSeparator />

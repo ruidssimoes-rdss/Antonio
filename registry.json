@@ -95,7 +95,7 @@
       "name": "antonio-check",
       "type": "registry:file",
       "title": "Check",
-      "description": "The safe update check, scripts/antonio-check.mjs, no dependencies. An app never edits an António file; it wraps or composes in its own file. To update: node scripts/antonio-check.mjs, then add with overwrite. It lists the António files that are unchanged, changed upstream only or edited locally, and exits 1 when one was edited locally. Run it with --record right after every add: that writes antonio-installed.json, the hashes it tells an edit from an upstream change with.",
+      "description": "The safe update check, scripts/antonio-check.mjs, no dependencies. An app never edits an António file; it wraps or composes in its own file. To update: node scripts/antonio-check.mjs, then add the piece again. It lists the António files that are unchanged, changed upstream only or edited locally, and exits 1 when one was edited locally. It tells an edit from an upstream change by antonio-installed.json, which the installer writes on its own after every add.",
       "files": [
         {
           "path": "scripts/antonio-check.mjs",
@@ -157,7 +157,8 @@
       "registryDependencies": [
         "@antonio/as-child",
         "@antonio/button",
-        "@antonio/stage-theme"
+        "@antonio/stage-theme",
+        "@antonio/use-reduced-motion"
       ],
       "files": [
         {
@@ -230,8 +231,7 @@
         "@antonio/sidebar",
         "@antonio/text",
         "@antonio/tooltip",
-        "@antonio/use-genie",
-        "@antonio/use-mobile"
+        "@antonio/use-genie"
       ],
       "files": [
         {
@@ -829,7 +829,8 @@
         "@antonio/antonio-icons",
         "@antonio/as-child",
         "@antonio/button",
-        "@antonio/stage-theme"
+        "@antonio/stage-theme",
+        "@antonio/use-reduced-motion"
       ],
       "files": [
         {
@@ -1891,6 +1892,7 @@
         "@antonio/skeleton",
         "@antonio/tooltip",
         "@antonio/use-fluid-hover",
+        "@antonio/use-genie",
         "@antonio/use-mobile"
       ],
       "files": [
@@ -2557,7 +2559,9 @@
         "@antonio/dropdown-menu",
         "@antonio/empty",
         "@antonio/error-state",
+        "@antonio/field",
         "@antonio/filter-bar",
+        "@antonio/input-group",
         "@antonio/page-header",
         "@antonio/search-input",
         "@antonio/spinner",
@@ -2774,7 +2778,7 @@
       "name": "antonio-all",
       "type": "registry:item",
       "title": "Every piece",
-      "description": "Every António piece, with the theme. An app never edits an António file; it wraps or composes in its own file. To update, run the check (antonio-check), then add with overwrite.",
+      "description": "Every António piece, with the theme. An app never edits an António file; it wraps or composes in its own file. To update, run the check (antonio-check), then add again.",
       "registryDependencies": [
         "@antonio/antonio-theme",
         "@antonio/accordion",

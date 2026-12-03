@@ -15,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/motion/[slug]">): Promise<Metadata> {
   const behaviour = getBehaviour((await params).slug)
-  return behaviour ? { title: behaviour.name, description: behaviour.why } : {}
+  return behaviour ? { title: behaviour.title ?? behaviour.name, description: behaviour.why } : {}
 }
 
 // The behaviour before and after this one in the sidebar order, wrapping around.

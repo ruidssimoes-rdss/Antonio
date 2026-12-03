@@ -82,6 +82,8 @@ Ready-made screens, each one file made only of António pieces and tokens. Add o
 ${add(["<name>"])}
 \`\`\`
 
+App blocks fill their parent (App Shell, or a centred screen), so a page renders one in a full-height parent: \`<div className="h-svh"><SettingsBlock /></div>\`. Site blocks are sections and size to their content.
+
 ${list("blocks")}
 `
 }

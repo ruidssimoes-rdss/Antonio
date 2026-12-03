@@ -156,7 +156,7 @@ function IconsPage() {
             demo={
               <CentreLine>
                 <span className="text-sm">
-                  Check in after 15:00 <ClockIcon className="inline-block size-4 align-middle" /> see notes
+                  Meet at the tower at 8:45 <ClockIcon className="inline-block size-4 align-middle" /> see notes
                 </span>
               </CentreLine>
             }
