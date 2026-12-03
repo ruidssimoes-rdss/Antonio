@@ -1,14 +1,21 @@
 "use client"
 
 import * as React from "react"
+import { cn } from "cn"
 
 import {
   ArrowUpIcon,
   AsteriskIcon,
+  BarChartIcon,
+  BookOpenIcon,
   CalendarIcon,
   ChevronDownIcon,
+  CircleCheckIcon,
+  CircleDashedIcon,
+  CircleDotIcon,
   CircleUserIcon,
   HomeIcon,
+  MessagesIcon,
   LogOutIcon,
   MoonIcon,
   PlayIcon,
@@ -16,12 +23,13 @@ import {
   SchoolIcon,
   SettingsIcon,
   SunIcon,
+  SurfboardIcon,
   UserIcon,
   UsersIcon,
   WalletIcon,
   WavesIcon,
 } from "@/components/icons"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { AppShell, type AppShellLabels, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
 import { Breadcrumb, BreadcrumbList, BreadcrumbPage, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
@@ -51,6 +59,7 @@ import {
 } from "@/components/ui/page-header"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { useStageTheme } from "@/components/ui/stage-theme"
+import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 import { Text } from "@/components/ui/text"
 
 import { Row } from "./row"
@@ -508,6 +517,258 @@ function RailDemo() {
   )
 }
 
+// A student's app: Today, Lessons, Progress and Messages, with icons so the
+// sidebar can fold to them.
+const studentNav = (current: string): AppShellNavItem[] =>
+  [
+    { label: "Today", icon: HomeIcon },
+    { label: "Lessons", icon: BookOpenIcon },
+    { label: "Progress", icon: BarChartIcon },
+    { label: "Messages", icon: MessagesIcon, count: "2" },
+  ].map((item) => ({ ...item, active: item.label === current }))
+
+const course = [
+  { title: "Safety on the beach", minutes: 15 },
+  { title: "Your board and leash", minutes: 15 },
+  { title: "Paddling out", minutes: 20 },
+  { title: "Reading the waves", minutes: 20 },
+  { title: "The pop up", minutes: 25 },
+  { title: "Riding the white water", minutes: 30 },
+  { title: "Turning", minutes: 30 },
+  { title: "Your first green wave", minutes: 40 },
+]
+
+// The course in the sidebar: three lessons done, the fourth next.
+function CourseTracker({ done, onPick }: { done: number; onPick: (index: number) => void }) {
+  return (
+    <div className="flex flex-col gap-2.5">
+      <Text variant="quiet">
+        {done} of {course.length} done
+      </Text>
+      <NavList hover="sidebar" aria-label="Lessons in Learn to surf">
+        {course.map((lesson, index) => {
+          const Icon = index < done ? CircleCheckIcon : index === done ? CircleDotIcon : CircleDashedIcon
+          return (
+            <NavItem
+              key={lesson.title}
+              look="plain"
+              render={<button type="button" />}
+              active={index === done}
+              onClick={() => onPick(index)}
+              className="text-left"
+            >
+              <Icon className={index > done ? "text-muted-foreground" : undefined} />
+              <span className="truncate">{lesson.title}</span>
+            </NavItem>
+          )
+        })}
+      </NavList>
+    </div>
+  )
+}
+
+// Folded, the course is a column of marks: done, next and to come.
+function CourseMarks({ done }: { done: number }) {
+  return (
+    <div aria-hidden="true" className="flex flex-col items-center gap-1.5">
+      {course.map((lesson, index) => (
+        <span
+          key={lesson.title}
+          className={cn(
+            "size-1.5 rounded-full",
+            index < done ? "bg-muted-foreground" : index === done ? "bg-foreground" : "bg-border"
+          )}
+        />
+      ))}
+    </div>
+  )
+}
+
+// Sidebar content, fold and footer: a course beside the nav, the sidebar
+// folding to icons (the toggle or Cmd+B), the next step pinned at the
+// foot. On a phone the dock holds the nav and Menu opens the sidebar.
+function SidebarContentDemo() {
+  const [current, setCurrent] = React.useState("Lessons")
+  const [open, setOpen] = React.useState(3)
+  const lesson = course[open]
+  return (
+    <Row label="Sidebar content, fold and footer" id="sidebar-content">
+      <StripBox>
+        <AppShell
+          id="mare-course-demo"
+          foldable
+          brand={{ name: "Maré", logo: <AsteriskIcon /> }}
+          nav={studentNav(current).map((item) => ({ ...item, onSelect: () => setCurrent(item.label) }))}
+          settings={{ label: "Settings", icon: SettingsIcon }}
+          header={<SimpleTopRow section="Lessons" page="Learn to surf" />}
+          contentAlign="top"
+          sidebarContent={{
+            label: "Learn to surf",
+            icon: SurfboardIcon,
+            children: <CourseTracker done={3} onPick={setOpen} />,
+            folded: <CourseMarks done={3} />,
+          }}
+          footer={
+            <div className="flex items-center justify-between gap-3">
+              <Text variant="quiet" className="min-w-0 truncate">
+                Lesson {open + 1} of {course.length}, {lesson.minutes} minutes
+              </Text>
+              <Button>Start lesson {open + 1}</Button>
+            </div>
+          }
+          phoneLayout={{ layout: "dock" }}
+        >
+          <div className="flex max-w-xl flex-col gap-1">
+            <Text variant="eyebrow">Lesson {open + 1}</Text>
+            <PageHeaderTitle level={2} size="heading">{lesson.title}</PageHeaderTitle>
+          </div>
+          {course.map((each, index) => (
+            <Text key={each.title} className="max-w-xl">
+              {index + 1}. {each.title}: {each.minutes} minutes with your instructor at Ericeira, then the same again on
+              your own while the tide allows.
+            </Text>
+          ))}
+        </AppShell>
+      </StripBox>
+    </Row>
+  )
+}
+
+// Page-owned scroll: the page holds the main panel's scroll area and keeps
+// the line being read in the middle while the lesson plays.
+function PageScrollDemo() {
+  const scroll = React.useRef<HTMLDivElement>(null)
+  const [line, setLine] = React.useState(0)
+  const [playing, setPlaying] = React.useState(false)
+
+  React.useEffect(() => {
+    if (!playing) return
+    const timer = window.setInterval(() => {
+      setLine((at) => {
+        if (at >= notes.length - 1) {
+          setPlaying(false)
+          return at
+        }
+        return at + 1
+      })
+    }, 1500)
+    return () => window.clearInterval(timer)
+  }, [playing])
+
+  React.useEffect(() => {
+    const viewport = scroll.current
+    const target = viewport?.querySelector<HTMLElement>(`[data-line="${line}"]`)
+    if (!viewport || !target || !playing) return
+    const top = target.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop
+    viewport.scrollTo({
+      top: top - viewport.clientHeight / 2 + target.offsetHeight / 2,
+      behavior: prefersReducedMotion(viewport) ? "auto" : "smooth",
+    })
+  }, [line, playing])
+
+  return (
+    <Row label="Page-owned scroll: the line being read stays in the middle" id="page-scroll">
+      <StripBox>
+        <AppShell
+          id="mare-scroll-demo"
+          brand={{ name: "Maré", logo: <AsteriskIcon /> }}
+          nav={plainNav("Lessons")}
+          settings={{ label: "Settings" }}
+          header={<SimpleTopRow section="Lessons" page="Reading the waves" />}
+          contentAlign="top"
+          scrollRef={scroll}
+          footer={
+            <div className="flex items-center justify-between gap-3">
+              <Text variant="quiet">
+                {notes[line].at}, line {line + 1} of {notes.length}
+              </Text>
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  if (!playing && line >= notes.length - 1) setLine(0)
+                  setPlaying(!playing)
+                }}
+              >
+                {playing ? "Pause" : "Play"}
+              </Button>
+            </div>
+          }
+        >
+          <div className="flex max-w-xl flex-col gap-4">
+            {notes.map((note, index) => (
+              <div key={note.at} data-line={index} className="flex flex-col gap-1">
+                <Text variant="eyebrow">{note.at}</Text>
+                <Text className={cn("transition-colors duration-quick ease-even motion-reduce:transition-none", index !== line && "text-muted-foreground")}>
+                  {note.en}
+                </Text>
+              </div>
+            ))}
+          </div>
+        </AppShell>
+      </StripBox>
+    </Row>
+  )
+}
+
+// European Portuguese, as an app in Lisbon would set it.
+const portuguese: Partial<AppShellLabels> = {
+  skipToMain: "Saltar para o conteúdo",
+  openMenu: "Abrir menu",
+  menu: "Menu",
+  search: "Pesquisar",
+  searchDescription: "Ir para uma parte de {name}",
+  searchPlaceholder: "Ir para",
+  searchGroup: "Ir para",
+  searchEmpty: "Nada corresponde.",
+  foldSidebar: "Recolher barra lateral",
+  unfoldSidebar: "Abrir barra lateral",
+  toggleSidebar: "Alternar barra lateral",
+  sidebar: "Barra lateral",
+  sidebarDescription: "Mostra a barra lateral.",
+  back: "Voltar",
+  backFrom: "Voltar de {title}",
+  close: "Fechar",
+  closeTitled: "Fechar {title}",
+  closePanel: "Fechar painel",
+  showPanel: "Mostrar painel",
+  hidePanel: "Esconder painel",
+  openPanel: "Abrir {title}",
+  panelWidth: "Largura do painel",
+  account: "Conta: {name}",
+  section: "Secção: {name}",
+}
+
+// Labels: every word the shell shows or reads out, set in Portuguese.
+function LabelsDemo() {
+  return (
+    <Row label="Labels: the shell in European Portuguese" id="labels">
+      <StripBox>
+        <AppShell
+          id="mare-labels-demo"
+          foldable
+          labels={portuguese}
+          navLabel="Principal"
+          brand={{ name: "Maré", logo: <AsteriskIcon /> }}
+          nav={[
+            { label: "Hoje", icon: HomeIcon },
+            { label: "Aulas", icon: BookOpenIcon, active: true },
+            { label: "Progresso", icon: BarChartIcon },
+            { label: "Mensagens", icon: MessagesIcon },
+          ]}
+          settings={{ label: "Definições", icon: SettingsIcon }}
+          header={<SimpleTopRow section="Aulas" page="Ler as ondas" />}
+          phoneLayout={{ layout: "dock" }}
+        >
+          <Text className="max-w-xl">
+            Every word the shell shows or reads out comes from labels: Pesquisar opens the search, the toggle reads
+            Recolher barra lateral, and on a phone Menu opens the sidebar.
+          </Text>
+        </AppShell>
+      </StripBox>
+    </Row>
+  )
+}
+
 function AppShellDemo() {
   return (
     <div className="flex flex-col gap-8">
@@ -515,6 +776,9 @@ function AppShellDemo() {
       <FullMarkDemo />
       <DockedPanelDemo />
       <TwoRowFootDemo />
+      <SidebarContentDemo />
+      <PageScrollDemo />
+      <LabelsDemo />
       <RailDemo />
     </div>
   )
