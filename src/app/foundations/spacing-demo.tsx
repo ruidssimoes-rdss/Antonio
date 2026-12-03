@@ -115,7 +115,9 @@ function SpacingScale({ steps, base }: { steps: Step[]; base: number }) {
           </p>
         ) : (
           <p className="text-muted-foreground">
-            The step is the class number: <code className="font-mono text-xs text-foreground">gap-2</code>,{" "}
+            {/* One line at every width: below 640 the lead-in goes. */}
+            <span className="max-sm:hidden">The step is the class number: </span>
+            <code className="font-mono text-xs text-foreground">gap-2</code>,{" "}
             <code className="font-mono text-xs text-foreground">p-2</code> and{" "}
             <code className="font-mono text-xs text-foreground">--spacing(2)</code> are all {2 * base}px.
           </p>

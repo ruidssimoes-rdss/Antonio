@@ -304,7 +304,7 @@ function SiteShell({
           <div
             data-slot="app-shell-top"
             data-scrolled={scrolled || undefined}
-            className="relative z-30 shrink-0 border-b border-transparent px-4 pt-4 pb-2.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none md:px-10 md:pt-10 md:pb-3.75"
+            className="relative z-30 shrink-0 border-b border-transparent px-6 pt-4 pb-2.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none md:px-10 md:pt-10 md:pb-3.75"
           >
             <div className="flex items-center gap-2">
               <Button
@@ -352,7 +352,7 @@ function SiteShell({
                 setScrolled(target.scrollTop > 0)
             }}
           >
-            <div className="flex min-h-full flex-col px-4 pt-3 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] md:px-10 md:pt-6 md:pb-10">
+            <div className="flex min-h-full flex-col px-6 pt-3 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] md:px-10 md:pt-6 md:pb-10">
               <TopRowSlot.Provider value={slot}>{children}</TopRowSlot.Provider>
             </div>
           </ScrollProgress>

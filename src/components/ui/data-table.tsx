@@ -80,6 +80,8 @@ import {
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 import { useIsMobile } from "@/hooks/use-mobile"
 
+const noStore = () => () => {}
+
 // Data Table: shadcn's Data Table recipe on António's Table. Every table
 // sorts, filters, selects rows, pages, and lets people resize, reorder and
 // hide columns. Each column header is a button that opens a menu (sort,
@@ -472,6 +474,10 @@ function DataTable<TData extends object>({
   })
 
   const phone = useIsMobile() && Boolean(phoneRow)
+  // In the server's markup and while hydrating, the width is not known yet:
+  // with phoneRow, both the list and the table are drawn and the window's
+  // own width (768, as useIsMobile) shows one, so a phone opens on its rows.
+  const unmeasured = React.useSyncExternalStore(noStore, () => false, () => true) && Boolean(phoneRow)
   const tableId = React.useId()
   const tableRef = React.useRef<HTMLTableElement>(null)
   const frameRef = React.useRef<HTMLDivElement>(null)
@@ -856,8 +862,8 @@ function DataTable<TData extends object>({
           <DataTableColumnMenu table={table} triggerRef={columnsButton} />
         </div>
         )}
-        {phone && phoneRow && (
-          <ItemGroup role="list" data-slot="data-table-list" className="gap-0 overflow-hidden rounded-xl ring-1 ring-border [&>:first-child]:border-t-0">
+        {(phone || unmeasured) && phoneRow && (
+          <ItemGroup role="list" data-slot="data-table-list" className={cn("gap-0 overflow-hidden rounded-xl ring-1 ring-border [&>:first-child]:border-t-0", unmeasured && "md:hidden")}>
             {sections && sections.length > 0
               ? sections.map(({ group, rows: groupRows }, index) => {
                   const isOpen = open.includes(group.id)
@@ -903,7 +909,7 @@ function DataTable<TData extends object>({
           ref={frameRef}
           hidden={phone}
           // The table's own box takes the frame's corners, so a row's fill stays inside them.
-          className={cn("relative rounded-xl ring-1 ring-border [&>[data-slot=table-container]]:rounded-[inherit]", bodyClassName)}
+          className={cn("relative rounded-xl ring-1 ring-border [&>[data-slot=table-container]]:rounded-[inherit]", !rows.length && "@container", unmeasured && "max-md:hidden", bodyClassName)}
         >
           <Table
             ref={tableRef}
@@ -1064,7 +1070,8 @@ function DataTable<TData extends object>({
                 ) : (
                   <TableRow className="hover:bg-transparent">
                     <TableCell colSpan={shownColumns} className="p-0 whitespace-normal">
-                      {empty}
+                      {/* As wide as the frame and pinned to its start, so a table wider than a phone keeps its empty state in view. */}
+                      <div className="sticky left-0 w-[100cqw]">{empty}</div>
                     </TableCell>
                   </TableRow>
                 )}
