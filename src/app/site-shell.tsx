@@ -289,8 +289,13 @@ function SiteShell({
           it under the top row. Both come and go together. */}
       <div aria-hidden="true" className={cn(dim, "z-5", searching && "pointer-events-auto opacity-100 backdrop-blur-xs")} />
 
-      {/* The sidebar's room: its width is what moves on a fold. */}
-      <div data-site-side="" className="hidden h-full shrink-0 md:block md:w-7 lg:w-64 lg:in-data-[site-nav=collapsed]:w-7">
+      {/* The sidebar's room: its width is what moves on a fold. As the
+          rail, it sits in the middle of its room: 12 from the window's edge
+          and 12 from the panel (the gap of 24 closes by 12). */}
+      <div
+        data-site-side=""
+        className="hidden h-full shrink-0 md:-mr-3 md:block md:w-7 lg:mr-0 lg:w-64 lg:in-data-[site-nav=collapsed]:-mr-3 lg:in-data-[site-nav=collapsed]:w-7"
+      >
         <SiteNav sections={sections} onCollapse={toggleStored} />
         <SiteRail sections={sections} onExpand={expand} />
       </div>
