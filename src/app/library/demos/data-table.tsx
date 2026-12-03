@@ -151,6 +151,70 @@ const noMatch = (
   </Empty>
 )
 
+// Maré's beginner course, lesson by lesson, in three folding weeks. The
+// student is on lesson 6; its week starts open.
+type Lesson = { id: string; week: string; number: number; title: string; drills: number; drillsOf: number; passed: boolean }
+
+const lessons: Lesson[] = [
+  { id: "l1", week: "w1", number: 1, title: "Reading the beach and the flags", drills: 3, drillsOf: 3, passed: true },
+  { id: "l2", week: "w1", number: 2, title: "Paddling on the foam board", drills: 4, drillsOf: 4, passed: true },
+  { id: "l3", week: "w1", number: 3, title: "The pop up, on sand", drills: 3, drillsOf: 3, passed: true },
+  { id: "l4", week: "w1", number: 4, title: "First white water waves", drills: 2, drillsOf: 2, passed: true },
+  { id: "l5", week: "w2", number: 5, title: "Standing up and staying up", drills: 4, drillsOf: 4, passed: true },
+  { id: "l6", week: "w2", number: 6, title: "Turning with your shoulders", drills: 1, drillsOf: 3, passed: false },
+  { id: "l7", week: "w2", number: 7, title: "Catching a wave on your own", drills: 0, drillsOf: 3, passed: false },
+  { id: "l8", week: "w2", number: 8, title: "Etiquette in the line up", drills: 0, drillsOf: 2, passed: false },
+  { id: "l9", week: "w3", number: 9, title: "Duck diving the small sets", drills: 0, drillsOf: 3, passed: false },
+  { id: "l10", week: "w3", number: 10, title: "Angling down the green face", drills: 0, drillsOf: 4, passed: false },
+  { id: "l11", week: "w3", number: 11, title: "Reading a forecast", drills: 0, drillsOf: 2, passed: false },
+]
+
+const weeks = [
+  { id: "w1", label: "Week 1, white water", detail: "Lessons 1 to 4", end: "4 of 4" },
+  { id: "w2", label: "Week 2, standing up", detail: "Lessons 5 to 8", end: "1 of 4", defaultOpen: true },
+  { id: "w3", label: "Week 3, green waves", detail: "Lessons 9 to 11", end: "0 of 3" },
+]
+
+const lessonHelper = createDataTableColumns<Lesson>()
+
+const lessonColumns = lessonHelper.columns([
+  lessonHelper.accessor("number", {
+    header: "Lesson",
+    meta: { numeric: true, emphasis: "muted" },
+  }),
+  lessonHelper.accessor("title", {
+    header: "Title",
+    meta: { emphasis: "strong" },
+    cell: ({ row, getValue }) => (
+      <span className="flex min-w-0 items-center gap-2">
+        <span className="truncate">{getValue()}</span>
+        {row.original.id === "l6" && <Badge>Now</Badge>}
+      </span>
+    ),
+  }),
+  lessonHelper.accessor("drills", {
+    header: "Drills",
+    meta: { numeric: true },
+    cell: ({ row }) => (
+      <span className={row.original.drills ? undefined : "text-muted-foreground"}>
+        {row.original.drills} of {row.original.drillsOf}
+      </span>
+    ),
+  }),
+  lessonHelper.accessor("passed", {
+    header: "Passed",
+    meta: { numeric: true },
+    cell: ({ getValue }) =>
+      getValue() ? (
+        <Badge look="status" tone="success">
+          Passed
+        </Badge>
+      ) : (
+        <span className="text-muted-foreground">To do</span>
+      ),
+  }),
+])
+
 // The body holds five rows' height, so filtering does not move the pager.
 function DataTableDemo() {
   return (
@@ -177,6 +241,29 @@ function DataTableDemo() {
           className="w-240 max-w-full"
           bodyClassName="min-h-61.75"
           empty={noMatch}
+        />
+      </Row>
+      <Row label="Groups, one open">
+        <DataTable
+          columns={lessonColumns}
+          data={lessons}
+          getRowId={(lesson) => lesson.id}
+          toolbar="none"
+          groupBy={(lesson) => lesson.week}
+          groups={weeks}
+          groupEndColumn="passed"
+          hideHeaderWhenFolded
+          currentRowId="l6"
+          phoneRow={(lesson) => ({
+            title: lesson.title,
+            description: `Lesson ${lesson.number}, ${lesson.drills} of ${lesson.drillsOf} drills`,
+            end: lesson.passed ? (
+              <Badge look="status" tone="success">
+                Passed
+              </Badge>
+            ) : undefined,
+          })}
+          className="w-240 max-w-full"
         />
       </Row>
       <Row label="Empty">

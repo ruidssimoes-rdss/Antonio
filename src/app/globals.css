@@ -829,6 +829,21 @@ tr[tabindex]:focus-visible {
   outline-offset: calc(var(--size-focus) * -1);
 }
 
+/* A table's group row (Table Group Row, Data Table's groups): its fold
+   button covers the row, so the outline goes round the whole row, drawn inside it like a clickable row's. */
+tr:has([data-slot="table-group-toggle"]:focus-visible) {
+  outline: var(--size-focus) solid var(--ring);
+  outline-offset: calc(var(--size-focus) * -1);
+}
+table td > [data-slot="table-group-toggle"][aria-expanded]:focus-visible {
+  outline: none;
+}
+
+/* Below 768 the fold button is the whole row: the outline sits inside it. */
+[data-slot="data-table-list"] [data-slot="table-group-toggle"]:focus-visible {
+  outline-offset: calc(var(--size-focus) * -1);
+}
+
 /* Text fields: the stock edge darkens (--field-focus) and the halo goes soft. */
 :is(
     [data-slot="input"],
