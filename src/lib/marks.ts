@@ -88,6 +88,10 @@ const appShellSlots = (kind: MarkKind, pages: string[]): Mark[] =>
 const orb = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-02", release: "0.1.0" }))
 
+// Folding row groups: Data Table groups and labels, Table Group Row, 3 Dec 2026.
+const tableGroups = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-03", release: "1.0.0" }))
+
 // Batch 26, 30 Nov 2026.
 const batch26 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
@@ -284,6 +288,8 @@ const marks: Mark[] = [
   // App Shell for real apps: sidebar content, fold, footer, scroll ref,
   // dock and labels. Replaces its Batch 37 entry.
   ...appShellSlots("updated", ["library/app-shell"]),
+  // Folding row groups.
+  ...tableGroups("updated", ["library/data-table", "library/table"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where
