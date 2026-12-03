@@ -285,7 +285,7 @@ function Workbench({
             ref={frame}
             data-demo-stage=""
             data-stage-width={width}
-            style={{ "--stage-max": maxWidth ? `${maxWidth}px` : undefined, zoom: width === "wide" ? zoom : undefined } as CSSProperties}
+            style={{ "--stage-max": maxWidth ? `${maxWidth}px` : undefined, "--stage-phone": `${maxWidths.phone}px`, zoom: width === "wide" ? zoom : undefined } as CSSProperties}
             className={cn(
               // Every stage is tiles, so the room is a tile's padding and border
               // each side (2 by tileRoom). A demo with no named rows at all
@@ -293,7 +293,7 @@ function Workbench({
               "mx-auto flex flex-col gap-6 [--stage-room:--spacing(8.5)] not-has-[[data-slot=demo-row]]:items-center not-has-[[data-slot=demo-row]]:rounded-xl not-has-[[data-slot=demo-row]]:border not-has-[[data-slot=demo-row]]:border-border not-has-[[data-slot=demo-row]]:p-4",
               tileStack,
               width === "wide"
-                ? "w-[calc(var(--stage-max)+var(--stage-room))] shrink-0 max-md:w-full max-md:max-w-[calc(390px+var(--stage-room))] max-md:shrink"
+                ? "w-[calc(var(--stage-max)+var(--stage-room))] shrink-0 max-md:w-full max-md:max-w-[calc(var(--stage-phone)+var(--stage-room))] max-md:shrink"
                 : maxWidth
                   ? "w-full max-w-[calc(var(--stage-max)+var(--stage-room))]"
                   : "w-fit max-w-full min-w-[min(--spacing(180),100%)]"
