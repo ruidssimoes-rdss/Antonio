@@ -1367,12 +1367,36 @@ const columns = helper.columns([
 />
 
 // A small icon for each column's kind in the header row.
-<DataTable columns={columns} data={bookings} headerIcons />`,
+<DataTable columns={columns} data={bookings} headerIcons />
+
+// Rows in folding groups, on the rows' own grid. groupBy names each row's
+// group; groups give the order, the label, a quiet detail, content for the
+// groupEndColumn's cell and which start open. The column titles hide while
+// every group is folded; currentRowId marks the row people are at now.
+<DataTable
+  columns={lessonColumns}
+  data={lessons}
+  getRowId={(lesson) => lesson.id}
+  toolbar="none"
+  groupBy={(lesson) => lesson.week}
+  groups={[
+    { id: "w1", label: "Week 1, white water", detail: "Lessons 1 to 4", end: "4 of 4" },
+    { id: "w2", label: "Week 2, standing up", detail: "Lessons 5 to 8", end: "1 of 4", defaultOpen: true },
+    { id: "w3", label: "Week 3, green waves", detail: "Lessons 9 to 11", end: "0 of 3" },
+  ]}
+  groupEndColumn="passed"
+  hideHeaderWhenFolded
+  currentRowId="l6"
+/>
+
+// Every word it shows or reads out, through labels.
+<DataTable columns={columns} data={bookings} labels={{ columns: "Colunas", page: "Página {page} de {pages}" }} />`,
     use: [
       "Records people sort, filter, pick and act on in bulk, more than one page long.",
       "Drag a header edge to resize, double click it to fit, or focus it and use the arrow keys. Drag a header to move its column.",
       "Keep columns, data and getRowId stable, outside the render or in state. Give the table an id to keep its layout between visits.",
       "For a short fixed list with nothing to sort, use Table.",
+      "Groups for records that fall into sections (lessons by week, orders by month). A grouped table shows every row, unpaged; control the open groups with openGroups and onOpenGroupsChange.",
     ],
   },
   {
@@ -3469,6 +3493,7 @@ import { Label } from "@/components/ui/label"
   TableBody,
   TableCell,
   TableFooter,
+  TableGroupRow,
   TableHead,
   TableHeader,
   TableRow,
@@ -3497,11 +3522,21 @@ import { Label } from "@/components/ui/label"
       <TableCell className="text-right tabular-nums">21</TableCell>
     </TableRow>
   </TableFooter>
-</Table>`,
+</Table>
+
+// A group row folds the rows after it in its TableBody. Its label cell
+// spans two columns; the cell passed in sits under Students.
+<TableBody id="lisbon">
+  <TableGroupRow open={open} onOpenChange={setOpen} label="Lisbon coast" detail="2 schools" span={2} controls="lisbon">
+    <TableCell className="text-right tabular-nums">20</TableCell>
+  </TableGroupRow>
+  {open && rows}
+</TableBody>`,
     use: [
       "Lists that people scan, compare or sort.",
       "Numbers align right in tabular figures. Secondary columns in body grey.",
       "A footer row holds totals. Mark a chosen row with data-state=\"selected\".",
+      "Table Group Row heads a group of rows and folds them. For groups that sort and filter too, use Data Table's groups.",
     ],
   },
   {

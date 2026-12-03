@@ -2099,6 +2099,9 @@
       "dependencies": [
         "cn@^0.5.2"
       ],
+      "registryDependencies": [
+        "@antonio/antonio-icons"
+      ],
       "files": [
         {
           "path": "src/components/ui/table.tsx",
