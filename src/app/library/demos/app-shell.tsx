@@ -132,7 +132,7 @@ function StripDemo() {
 
   return (
     <Row label="Strip: sidebar on the page, one panel">
-      <div className="h-140 w-224 max-w-full overflow-hidden rounded-lg border in-data-[stage-width=wide]:h-225 in-data-[stage-width=wide]:w-360">
+      <div className="h-140 w-224 max-w-full overflow-hidden rounded-lg border md:in-data-[stage-width=wide]:h-225 md:in-data-[stage-width=wide]:w-360">
         <AppShell
           id="mare-strip-demo"
           brand={{ name: "Maré", logo: <AsteriskIcon /> }}
@@ -205,7 +205,7 @@ function StripDemo() {
 // The Strip demos' box: 560 tall, 1440 by 900 at the stage's wide width.
 function StripBox({ children }: { children: React.ReactNode }) {
   return (
-    <div className="h-140 w-224 max-w-full overflow-hidden rounded-lg border in-data-[stage-width=wide]:h-225 in-data-[stage-width=wide]:w-360">
+    <div className="h-140 w-224 max-w-full overflow-hidden rounded-lg border md:in-data-[stage-width=wide]:h-225 md:in-data-[stage-width=wide]:w-360">
       {children}
     </div>
   )
