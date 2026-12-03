@@ -1,7 +1,7 @@
 // Where the site, and so the registry, is served, and the commands an app
 // runs to add António. Get started, /llms.txt, the .md pages and Copy
 // prompt all read them from here. scripts/registry.mjs reads siteUrl too.
-const siteUrl = "https://antonio-ui.vercel.app"
+const siteUrl = "https://www.antonio-ui.com"
 
 // Every command is the António installer (packages/cli/bin/antonio-ui.mjs).
 // It looks before it writes: a new app and an existing one take the same

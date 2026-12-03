@@ -2,7 +2,7 @@
 
 A component library for calm product UI. Every piece comes with its code, the theme's tokens and its motion, in Day and Night. By Rui Simões.
 
-**[antonio-ui.vercel.app](https://antonio-ui.vercel.app)**
+**[antonio-ui.com](https://www.antonio-ui.com)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/library-night.jpg">
@@ -27,7 +27,7 @@ npx antonio-ui init
 npx antonio-ui add button card dialog
 ```
 
-`init` adds the theme as its own file, antonio.css, and lists anything of the app's own that clashes. `add` brings each piece with everything it imports, never replaces a file the app edited, and type checks the app after. Night is the `dark` class on the html element. The full guide is on [Get started](https://antonio-ui.vercel.app/get-started), and agents can read [/llms.txt](https://antonio-ui.vercel.app/llms.txt).
+`init` adds the theme as its own file, antonio.css, and lists anything of the app's own that clashes. `add` brings each piece with everything it imports, never replaces a file the app edited, and type checks the app after. Night is the `dark` class on the html element. The full guide is on [Get started](https://www.antonio-ui.com/get-started), and agents can read [/llms.txt](https://www.antonio-ui.com/llms.txt).
 
 ## Run the site
 
@@ -40,4 +40,4 @@ Then open http://localhost:3000. Before a merge, `npm run check:merge` runs the 
 
 ## Credits and licence
 
-António is built on open source work, each piece under its own licence: see [CREDITS.md](CREDITS.md) or [/credits](https://antonio-ui.vercel.app/credits). António itself is under the [MIT licence](LICENSE).
+António is built on open source work, each piece under its own licence: see [CREDITS.md](CREDITS.md) or [/credits](https://www.antonio-ui.com/credits). António itself is under the [MIT licence](LICENSE).
