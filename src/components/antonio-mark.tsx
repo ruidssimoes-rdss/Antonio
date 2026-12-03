@@ -15,7 +15,7 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 // 300 on the even curve, 40 apart. The theme provider holds every CSS
 // transition while the theme changes, so the wave is played as an animation
 // from the colours the pills had before; reduced motion swaps at once. One drawing at every size,
-// the favicon included. Only the site sidebar's head uses it; the asterisk
+// the favicon included. The site sidebar's head and the landing's corner use it; the asterisk
 // stays Maré's app mark and Brand Mark stays the kit piece for any app's logo.
 
 const GAP = 1.2
