@@ -62,7 +62,14 @@ function CopyButton({
         {...props}
       >
         <AnimatedCopyCapture done={copied} data-icon={showLabel ? "inline-start" : undefined} />
-        {showLabel && (copied ? "Copied" : label)}
+        {showLabel && (
+          // Both words in one cell, the one not showing invisible, so the
+          // button keeps the longer word's width and nothing beside it moves.
+          <span className="inline-grid *:[grid-area:1/1]">
+            <span className={cn(copied && "invisible")}>{label}</span>
+            <span className={cn(!copied && "invisible")}>Copied</span>
+          </span>
+        )}
       </Button>
       <span aria-live="polite" className="sr-only">
         {copied ? "Copied to the clipboard" : ""}

@@ -21,6 +21,8 @@ import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { NavItem, NavItemTrailing, NavList } from "@/components/ui/nav-item"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
+import { Link as TextLink } from "@/components/ui/link"
+import { Text } from "@/components/ui/text"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { TruncateLine } from "@/components/ui/truncate"
 import { motionMs } from "@/components/ui/use-fluid-hover"
@@ -61,8 +63,11 @@ function centreOfCurrent(nav: HTMLElement): number | null {
 }
 
 // On a load the server's list would paint at the top and jump once the
-// scripts run; this runs right after the sidebar's markup instead.
-const placeScript = `(function(n){var t=n&&(${centreOfCurrent.toString()})(n),r=n&&n.querySelector('[data-site-pages] [aria-current="page"]'),v=r&&r.closest('[data-slot="scroll-progress-viewport"]');if(v&&t!=null)v.scrollTop=t})(document.currentScript&&document.currentScript.previousElementSibling)`
+// scripts run; this runs right after the sidebar's markup instead. It also
+// marks a list that scrolls (data-overflowing, as Scroll Progress does once
+// it runs), so the rows make room for the ticks from the first paint and do
+// not narrow by 16 seconds later.
+const placeScript = `(function(n){var p=n&&n.querySelector('[data-site-pages] [data-slot="scroll-progress-viewport"]');if(p)p.toggleAttribute("data-overflowing",p.scrollHeight-p.clientHeight>1);var t=n&&(${centreOfCurrent.toString()})(n),r=n&&n.querySelector('[data-site-pages] [aria-current="page"]'),v=r&&r.closest('[data-slot="scroll-progress-viewport"]');if(v&&t!=null)v.scrollTop=t})(document.currentScript&&document.currentScript.previousElementSibling)`
 
 const noop = () => () => {}
 
@@ -396,7 +401,15 @@ function SiteNav({
   return (
     <div
       data-site-nav-full={inSheet ? undefined : ""}
-      className={cn("h-full min-h-0 flex-col", inSheet ? "flex" : "hidden w-64 shrink-0 lg:flex")}
+      // Three rows, head and foot 48 each (the foot: Credits and the theme,
+      // 4, the author line), so the body's height, and the section icons
+      // centred in it, is right before the foot's markup has arrived on a
+      // slow connection. The head keeps its 28 row at the top and the rest
+      // empty, so the icons stay on the sidebar's middle, as on the rail.
+      className={cn(
+        "h-full min-h-0 grid-rows-[--spacing(12)_minmax(0,1fr)_--spacing(12)]",
+        inSheet ? "grid" : "hidden w-64 shrink-0 lg:grid"
+      )}
     >
       <div className="flex h-7 shrink-0 items-center justify-between">
         <Mark />
@@ -412,13 +425,22 @@ function SiteNav({
       <SidebarBody sections={sections} still={inSheet} onPicked={onPicked} bodyRef={body} />
       {!inSheet && serverMarkup && <script dangerouslySetInnerHTML={{ __html: placeScript }} />}
 
-      <div className="flex shrink-0 items-center gap-1">
-        <NavList hover="sidebar" className="min-w-0 flex-1">
-          <NavItem look="plain" active={pathname === "/credits"} render={<Link href="/credits" onClick={onPicked} />}>
-            Credits
-          </NavItem>
-        </NavList>
-        <ThemeToggle />
+      <div className="flex flex-col justify-end gap-1">
+        <div className="flex shrink-0 items-center gap-1">
+          <NavList hover="sidebar" className="min-w-0 flex-1">
+            <NavItem look="plain" active={pathname === "/credits"} render={<Link href="/credits" onClick={onPicked} />}>
+              Credits
+            </NavItem>
+          </NavList>
+          <ThemeToggle />
+        </div>
+        {/* Who made it, and the code, as on the landing. */}
+        <Text variant="quiet" className="ps-2.5 text-xs">
+          By Rui Simões ·{" "}
+          <TextLink variant="quiet" external href="https://github.com/ruidssimoes-rdss/Antonio">
+            Code
+          </TextLink>
+        </Text>
       </div>
     </div>
   )

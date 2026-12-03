@@ -136,10 +136,18 @@ function CommandList({
   )
 }
 
+const noStore = () => () => {}
+
+// The list counts its items only once it runs, so in the server's markup
+// every list looks empty. The empty message waits for that count, or a
+// list with rows would paint "no results" above them and lose that height
+// a moment later.
 function CommandEmpty({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Empty>) {
+  const counted = React.useSyncExternalStore(noStore, () => true, () => false)
+  if (!counted) return null
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
