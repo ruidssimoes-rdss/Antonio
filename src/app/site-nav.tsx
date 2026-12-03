@@ -21,6 +21,8 @@ import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { NavItem, NavItemTrailing, NavList } from "@/components/ui/nav-item"
 import { ScrollProgress } from "@/components/ui/scroll-progress"
+import { Link as TextLink } from "@/components/ui/link"
+import { Text } from "@/components/ui/text"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { TruncateLine } from "@/components/ui/truncate"
 import { motionMs } from "@/components/ui/use-fluid-hover"
@@ -399,11 +401,13 @@ function SiteNav({
   return (
     <div
       data-site-nav-full={inSheet ? undefined : ""}
-      // Three rows, head and foot 28 each, so the body's height (and the
-      // section icons centred in it) is right before the foot's markup has
-      // arrived on a slow connection, not 14 lower until it does.
+      // Three rows, head and foot 48 each (the foot: Credits and the theme,
+      // 4, the author line), so the body's height, and the section icons
+      // centred in it, is right before the foot's markup has arrived on a
+      // slow connection. The head keeps its 28 row at the top and the rest
+      // empty, so the icons stay on the sidebar's middle, as on the rail.
       className={cn(
-        "h-full min-h-0 grid-rows-[--spacing(7)_minmax(0,1fr)_--spacing(7)]",
+        "h-full min-h-0 grid-rows-[--spacing(12)_minmax(0,1fr)_--spacing(12)]",
         inSheet ? "grid" : "hidden w-64 shrink-0 lg:grid"
       )}
     >
@@ -421,13 +425,22 @@ function SiteNav({
       <SidebarBody sections={sections} still={inSheet} onPicked={onPicked} bodyRef={body} />
       {!inSheet && serverMarkup && <script dangerouslySetInnerHTML={{ __html: placeScript }} />}
 
-      <div className="flex shrink-0 items-center gap-1">
-        <NavList hover="sidebar" className="min-w-0 flex-1">
-          <NavItem look="plain" active={pathname === "/credits"} render={<Link href="/credits" onClick={onPicked} />}>
-            Credits
-          </NavItem>
-        </NavList>
-        <ThemeToggle />
+      <div className="flex flex-col justify-end gap-1">
+        <div className="flex shrink-0 items-center gap-1">
+          <NavList hover="sidebar" className="min-w-0 flex-1">
+            <NavItem look="plain" active={pathname === "/credits"} render={<Link href="/credits" onClick={onPicked} />}>
+              Credits
+            </NavItem>
+          </NavList>
+          <ThemeToggle />
+        </div>
+        {/* Who made it, and the code, as on the landing. */}
+        <Text variant="quiet" className="ps-2.5 text-xs">
+          By Rui Simões ·{" "}
+          <TextLink variant="quiet" external href="https://github.com/ruidssimoes-rdss/Antonio">
+            Code
+          </TextLink>
+        </Text>
       </div>
     </div>
   )

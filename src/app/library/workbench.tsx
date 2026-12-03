@@ -223,8 +223,10 @@ function useWideZoom(frame: RefObject<HTMLDivElement | null>, wide: boolean) {
 
 // The same zoom, worked out by a script right after the frame's markup, so
 // a page that opens at wide (App Shell) paints at its fitted size before
-// its scripts run instead of at 1440 and shrinking seconds later.
-const wideZoomScript = `(function(f){var p=f&&f.parentElement;if(!p)return;var r=f.querySelector("[data-slot=demo-row]");f.style.zoom=Math.min(1,p.clientWidth/(${wideWidth}+(r?${2 * tileRoom}:0)))})(document.currentScript&&document.currentScript.previousElementSibling)`
+// its scripts run instead of at 1440 and shrinking seconds later. Below 768
+// it does nothing: there wide is drawn at the phone's width (the frame's
+// max-md classes), and the page switches to Phone once it runs.
+const wideZoomScript = `(function(f){var p=f&&f.parentElement;if(!p||innerWidth<768)return;var r=f.querySelector("[data-slot=demo-row]");f.style.zoom=Math.min(1,p.clientWidth/(${wideWidth}+(r?${2 * tileRoom}:0)))})(document.currentScript&&document.currentScript.previousElementSibling)`
 
 const noStore = () => () => {}
 
@@ -252,7 +254,12 @@ function Workbench({
   code: string
   children: ReactNode
 }) {
-  const [width, setWidth] = useState<Width>(defaultWidth)
+  // A page that opens at wide opens at Phone on a phone. The first paint
+  // already draws wide at the phone's width (the frame's max-md classes),
+  // so only the toolbar's pick changes once the page runs.
+  const onPhone = useSyncExternalStore(noStore, () => window.matchMedia("(max-width: 767px)").matches, () => false)
+  const [picked, setWidth] = useState<Width | null>(null)
+  const width = picked ?? (defaultWidth === "wide" && onPhone ? "phone" : defaultWidth)
   const { frame, measure } = useFrameResize(width)
   const zoom = useWideZoom(frame, width === "wide")
   // True only in the server's markup and while hydrating it.
@@ -286,7 +293,7 @@ function Workbench({
               "mx-auto flex flex-col gap-6 [--stage-room:--spacing(8.5)] not-has-[[data-slot=demo-row]]:items-center not-has-[[data-slot=demo-row]]:rounded-xl not-has-[[data-slot=demo-row]]:border not-has-[[data-slot=demo-row]]:border-border not-has-[[data-slot=demo-row]]:p-4",
               tileStack,
               width === "wide"
-                ? "w-[calc(var(--stage-max)+var(--stage-room))] shrink-0"
+                ? "w-[calc(var(--stage-max)+var(--stage-room))] shrink-0 max-md:w-full max-md:max-w-[calc(390px+var(--stage-room))] max-md:shrink"
                 : maxWidth
                   ? "w-full max-w-[calc(var(--stage-max)+var(--stage-room))]"
                   : "w-fit max-w-full min-w-[min(--spacing(180),100%)]"

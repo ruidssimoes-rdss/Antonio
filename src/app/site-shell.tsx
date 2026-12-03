@@ -243,13 +243,16 @@ function SiteShell({
     if (viewport) viewport.scrollTop = 0
   }, [pathname])
 
-  // Cmd+B (Ctrl+B) folds and unfolds the sidebar, as in App Shell.
+  // Cmd+B (Ctrl+B) folds and unfolds the sidebar, as in App Shell. Below
+  // 1024, where the sidebar never unfolds in place, it opens and closes the
+  // Sheet instead and leaves the desktop's stored fold alone.
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.key.toLowerCase() !== "b" || !(event.metaKey || event.ctrlKey)) return
       if (event.shiftKey || event.altKey) return
       event.preventDefault()
-      toggleStored()
+      if (window.matchMedia("(min-width: 1024px)").matches) toggleStored()
+      else setTreeOpen((open) => !open)
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
