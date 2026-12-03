@@ -1371,6 +1371,15 @@ function AppShell({
   const narrow = width !== null && width < 768
   // Below 1024 Strip's aside leaves the row and opens as a Sheet.
   const asideNarrow = width !== null && width < 1024
+  // Until the first measure (the server's page and the first paint) the
+  // width is not known, so each part that differs by width is drawn in both
+  // forms and the shell's own container queries show the right one: a phone
+  // paints its phone layout first, and the measure only drops the hidden
+  // form, so nothing moves.
+  const unmeasured = width === null
+  const mayBeNarrow = unmeasured || narrow
+  const mayBeAsideNarrow = unmeasured || asideNarrow
+  const dockLayout = phoneLayout?.layout === "dock"
   const asideTitleId = React.useId()
   // Below 1024: the Sheet's own open state.
   const [asideSheetOpen, setAsideSheetOpen] = React.useState(false)
@@ -1584,7 +1593,7 @@ function AppShell({
       className={cn(
         "relative shrink-0 pt-3",
         strip ? "px-4 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] @3xl/app-shell:px-10 @3xl/app-shell:pb-10" : "px-6 pb-6 @3xl/app-shell:px-8 @3xl/app-shell:pb-8",
-        dock && "pb-3 @3xl/app-shell:pb-3"
+        dockLayout && "pb-3"
       )}
     >
       <FootRule {...footerRule} />
@@ -1597,7 +1606,7 @@ function AppShell({
       <div
         className={cn(
           "flex min-h-full flex-col gap-6 p-6 @3xl/app-shell:p-8",
-          phone && phoneLayout?.action && "[&_[data-slot=page-header-actions]]:hidden"
+          !strip && phoneLayout?.action && "@max-3xl/app-shell:[&_[data-slot=page-header-actions]]:hidden"
         )}
       >
         {header}
@@ -1707,7 +1716,7 @@ function AppShell({
           size="icon"
           aria-label={folded ? labels.unfoldSidebar : labels.foldSidebar}
           onClick={toggleFold}
-          className="-ml-1.5 shrink-0"
+          className="-ml-1.5 shrink-0 @max-3xl/app-shell:hidden"
         >
           <PanelLeftIcon />
         </Button>
@@ -1715,11 +1724,11 @@ function AppShell({
     )
     // The aside sits in the row from 1024; narrower, an icon button opens it as a Sheet.
     const docked = Boolean(aside) && !asideNarrow
-    const asideButton = aside && asideNarrow && (
+    const asideButton = aside && mayBeAsideNarrow && (
       <Button
         variant="ghost"
         size="icon"
-        className={narrow ? "size-11" : undefined}
+        className="@max-3xl/app-shell:size-11 @5xl/app-shell:hidden"
         aria-label={fill(labels.openPanel, { title: aside.title })}
         onClick={() => setAsideSheetOpen(true)}
       >
@@ -1735,6 +1744,7 @@ function AppShell({
         aria-label={asideShown ? labels.hidePanel : labels.showPanel}
         aria-expanded={asideShown}
         onClick={() => setAsideShown(!asideShown)}
+        className="@max-5xl/app-shell:hidden"
       >
         <SideSheetIcon />
       </Button>
@@ -1745,16 +1755,21 @@ function AppShell({
         tabIndex={-1}
         className={cn("flex flex-1 flex-col outline-none", docked ? "h-full min-w-0" : "min-h-0")}
       >
-        {((narrow && !dock) || header || asideButton || asideToggle || foldToggle) && (
+        {((mayBeNarrow && !dockLayout) || header || asideButton || asideToggle || foldToggle) && (
           <div
             data-slot="app-shell-top"
             data-scrolled={scrolled || undefined}
-            className="shrink-0 border-b border-transparent px-4 pt-4 pb-2.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none @3xl/app-shell:px-10 @3xl/app-shell:pt-10 @3xl/app-shell:pb-3.75"
+            className={cn(
+              "shrink-0 border-b border-transparent px-4 pt-4 pb-2.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none @3xl/app-shell:px-10 @3xl/app-shell:pt-10 @3xl/app-shell:pb-3.75",
+              // Before the measure: a row that holds nothing at this width stays out.
+              !header && !canFold && !aside && "@3xl/app-shell:hidden",
+              !header && !canFold && aside && !aside.closable && "@5xl/app-shell:hidden"
+            )}
           >
-            {narrow &&
-              !dock &&
+            {mayBeNarrow &&
+              !dockLayout &&
               (asideButton ? (
-                <div className="-mx-2.5 -mt-1.5 mb-2.5 flex items-center justify-between">
+                <div className="-mx-2.5 -mt-1.5 mb-2.5 flex items-center justify-between @3xl/app-shell:hidden">
                   <Button variant="ghost" size="icon" className="size-11" aria-label={labels.openMenu} onClick={() => setMenuOpen(true)}>
                     <MenuIcon />
                   </Button>
@@ -1764,7 +1779,7 @@ function AppShell({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="-mt-1.5 -ml-2.5 mb-2.5 flex size-11"
+                  className="-mt-1.5 -ml-2.5 mb-2.5 flex size-11 @3xl/app-shell:hidden"
                   aria-label={labels.openMenu}
                   onClick={() => setMenuOpen(true)}
                 >
@@ -1777,8 +1792,11 @@ function AppShell({
                   {foldToggle}
                   <div className="min-w-0 flex-1">{header}</div>
                 </div>
-                {asideButton}
-                {asideToggle}
+                {/* Below 768 (unless docked) the aside's button sits in the menu's row. */}
+                <div className={cn("contents", !dockLayout && "@max-3xl/app-shell:hidden")}>
+                  {asideButton}
+                  {asideToggle}
+                </div>
               </div>
             ) : (
               header
@@ -1797,8 +1815,8 @@ function AppShell({
           <div
             className={cn(
               "flex min-h-full flex-col px-4 @3xl/app-shell:px-10",
-              footer ? "pb-3 @3xl/app-shell:pb-6" : dock ? "pb-4 @3xl/app-shell:pb-10" : "pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] @3xl/app-shell:pb-10",
-              narrow || header || foldToggle ? "pt-3 @3xl/app-shell:pt-6" : "pt-4 @3xl/app-shell:pt-10"
+              footer ? "pb-3 @3xl/app-shell:pb-6" : dockLayout ? "pb-4 @3xl/app-shell:pb-10" : "pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] @3xl/app-shell:pb-10",
+              header || canFold ? "pt-3 @3xl/app-shell:pt-6" : "pt-3 @3xl/app-shell:pt-10"
             )}
           >
             <div
@@ -1826,18 +1844,22 @@ function AppShell({
         data-app-shell-foldable={canFold ? "" : undefined}
         className={cn(
           "group/app-shell @container/app-shell relative isolate flex h-full w-full overflow-hidden bg-background",
-          narrow ? "pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]" : "gap-6 p-3",
           className
         )}
       >
         {canFold && <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: foldScript(id) }} />}
         {skipLink}
-        <div inert={takeoverOpen || (panelFull && panelOpen)} className="contents">
+        {/* The frame's spacing follows the shell's own width in CSS, so the
+            first paint already has it (the root can not query itself). */}
+        <div
+          inert={takeoverOpen || (panelFull && panelOpen)}
+          className="flex min-w-0 flex-1 pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] @3xl/app-shell:gap-6 @3xl/app-shell:p-3"
+        >
           {!narrow &&
             (canFold ? (
               <div
                 data-slot="app-shell-sidebar"
-                className="h-full w-64 shrink-0 overflow-hidden transition-[width] duration-move ease-even group-data-folded/app-shell:w-7 motion-reduce:transition-none"
+                className="h-full w-64 shrink-0 overflow-hidden transition-[width] duration-move ease-even group-data-folded/app-shell:w-7 motion-reduce:transition-none @max-3xl/app-shell:hidden"
               >
                 <div className="h-full w-64 group-data-folded/app-shell:hidden">
                   <StripSidebar {...rows} />
@@ -1847,7 +1869,7 @@ function AppShell({
                 </div>
               </div>
             ) : (
-              <div className="h-full w-64 shrink-0">
+              <div className="h-full w-64 shrink-0 @max-3xl/app-shell:hidden">
                 <StripSidebar {...rows} />
               </div>
             ))}
@@ -1856,11 +1878,13 @@ function AppShell({
             className={cn(
               "relative flex min-w-0 flex-1 overflow-hidden bg-sheet",
               docked ? "flex-row" : "flex-col",
-              !narrow && "rounded-xl border border-border"
+              "border-border @3xl/app-shell:rounded-xl @3xl/app-shell:border"
             )}
           >
             {docked && aside ? (
-              <ResizablePanelGroup orientation="horizontal" className="min-w-0 flex-1">
+              // Before the measure, below 1024 the edge and the aside stay out
+              // (their own inline display needs the important flag).
+              <ResizablePanelGroup orientation="horizontal" className="min-w-0 flex-1 @max-5xl/app-shell:[&>:not(:first-child)]:hidden!">
                 <ResizablePanel id="main" minSize={320}>
                   {main}
                 </ResizablePanel>
@@ -1894,11 +1918,15 @@ function AppShell({
                 {panelBody}
               </aside>
             )}
-            {dock && <PhoneDock nav={nav} navLabel={navLabel} onMenu={() => setMenuOpen(true)} />}
+            {mayBeNarrow && dockLayout && (
+              <div className="contents @3xl/app-shell:hidden">
+                <PhoneDock nav={nav} navLabel={navLabel} onMenu={() => setMenuOpen(true)} />
+              </div>
+            )}
           </div>
         </div>
 
-        {narrow && (
+        {mayBeNarrow && (
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetContent
               side="left"
@@ -1914,7 +1942,7 @@ function AppShell({
           </Sheet>
         )}
 
-        {aside && asideNarrow && (
+        {aside && mayBeAsideNarrow && (
           <Sheet open={asideSheetOpen} onOpenChange={setAsideSheetOpen}>
             <SheetContent
               side="right"
@@ -1963,7 +1991,6 @@ function AppShell({
     <div ref={root} data-slot="app-shell" data-phone-layout={phone ?? undefined}
       className={cn(
         "@container/app-shell relative isolate flex h-full w-full overflow-hidden bg-background",
-        phone && "pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]",
         className
       )}
     >
@@ -1973,9 +2000,11 @@ function AppShell({
         mobileBreakpoint={1024}
         mobile={width === null ? undefined : width < 1024}
         inert={takeoverOpen || Boolean(phone && panelOpen)}
-        className="h-full min-h-0"
+        className="h-full min-h-0 @max-3xl/app-shell:pr-[env(safe-area-inset-right)] @max-3xl/app-shell:pl-[env(safe-area-inset-left)]"
       >
         {(!phone || phone === "drawer" || phone === "dock") && (
+          // Below 1024 the sidebar is a Sheet; before the measure it stays out of the first paint.
+          <div className="contents @max-5xl/app-shell:hidden">
           <Sidebar
             collapsible="icon"
             mobileTitle={labels.sidebar}
@@ -1996,13 +2025,17 @@ function AppShell({
             )}
             <SidebarRail aria-label={labels.toggleSidebar} title={labels.toggleSidebar} />
           </Sidebar>
+          </div>
         )}
 
         <div className="flex min-w-0 flex-1 flex-col">
-          {phone ? (
-            <PhoneBar layout={phone} title={title} action={phoneLayout?.action} nav={nav} account={account} />
-          ) : (
-            <div className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-3">
+          {mayBeNarrow && (
+            <div className="contents @3xl/app-shell:hidden">
+              <PhoneBar layout={phoneLayout?.layout ?? "switcher"} title={title} action={phoneLayout?.action} nav={nav} account={account} />
+            </div>
+          )}
+          {!phone && (
+            <div className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-3 @max-3xl/app-shell:hidden">
               <SidebarTrigger label={labels.toggleSidebar} />
               {title && (
                 <>
@@ -2053,7 +2086,11 @@ function AppShell({
               </aside>
             )}
           </div>
-          {phone === "dock" && <RailDock nav={nav} navLabel={navLabel} />}
+          {mayBeNarrow && dockLayout && (
+            <div className="contents @3xl/app-shell:hidden">
+              <RailDock nav={nav} navLabel={navLabel} />
+            </div>
+          )}
         </div>
       </SidebarProvider>
 
