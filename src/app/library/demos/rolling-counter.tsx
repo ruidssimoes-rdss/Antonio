@@ -23,7 +23,7 @@ function RollingCounterDemo() {
 
   return (
     <>
-      <Row label="Bookings today">
+      <Row label="Bookings today, display size">
         <div className="flex flex-wrap items-center gap-4">
           <RollingCounter value={bookings} className="text-display font-medium" />
           <Button variant="outline" onClick={() => setBookings((n) => n + 1)}>
@@ -34,7 +34,7 @@ function RollingCounterDemo() {
           </Button>
         </div>
       </Row>
-      <Row label="Price in euros">
+      <Row label="Price in euros, heading size">
         <div className="flex flex-wrap items-center gap-4">
           <RollingCounter value={prices[price].value} format={euros} className="w-28 text-heading font-medium" />
           {prices.map((item, i) => (
@@ -44,7 +44,7 @@ function RollingCounterDemo() {
           ))}
         </div>
       </Row>
-      <Row label="Percent">
+      <Row label="Percent, in body text">
         <div className="flex flex-wrap items-center gap-4">
           <RollingCounter value={filled} format={percent} className="text-sm" />
           <span className="text-sm text-muted-foreground">of Saturday&apos;s places booked</span>

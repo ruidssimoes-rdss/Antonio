@@ -3,7 +3,7 @@ import { HalftoneField } from "@/components/ui/halftone-field"
 import { Row } from "./row"
 
 // Behind a header: the field fills the box, the words sit on it. Then the
-// same field from three seeds.
+// same field from six seeds.
 function HalftoneFieldDemo() {
   return (
     <>
@@ -16,9 +16,9 @@ function HalftoneFieldDemo() {
           </div>
         </div>
       </Row>
-      <Row label="Three seeds">
+      <Row label="Six seeds">
         <div className="grid w-full max-w-3xl grid-cols-3 gap-4">
-          {["ericeira", "peniche", "sagres"].map((seed) => (
+          {["ericeira", "peniche", "sagres", "nazare", "carcavelos", "caparica"].map((seed) => (
             <HalftoneField key={seed} seed={seed} className="h-32 rounded-xl border" />
           ))}
         </div>

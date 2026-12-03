@@ -60,7 +60,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
     <tfoot
       data-slot="table-footer"
       className={cn(
-        "border-t bg-muted font-medium [&>tr]:last:border-b-0",
+        "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
         className
       )}
       {...props}
@@ -181,6 +181,8 @@ function TableTotalRow({
 
 // emphasis: strong for the cell that names the row, muted for a quieter one.
 // numeric: tabular figures, so dates, times and prices line up.
+// A Badge in a cell keeps the row at a text row's height: its 20 sits in the
+// line's 16, 2 over each side, so a row with a tag is as tall as one without.
 const cellEmphasis = { strong: "font-medium", muted: "text-muted-foreground" } as const
 
 function TableCell({
@@ -193,7 +195,7 @@ function TableCell({
     <td
       data-slot="table-cell"
       className={cn(
-        "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
+        "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&_[data-slot=badge]]:-my-0.5 [&_[data-slot=badge]]:align-top",
         emphasis && cellEmphasis[emphasis],
         numeric && "tabular-nums",
         className

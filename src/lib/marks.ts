@@ -93,6 +93,10 @@ const tableGroups = (kind: MarkKind, pages: string[]): Mark[] =>
 const f3Pieces = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-03", release: "1.0.0" }))
 
+// The library sweep, 3 Dec 2026 evening.
+const sweep = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-03", release: "1.0.0" }))
+
 // Batch 26, 30 Nov 2026.
 const batch26 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
@@ -113,7 +117,6 @@ const marks: Mark[] = [
     "library/slider",
     "library/switch",
     "library/table",
-    "library/trace",
     // Every block: the sidebar shade, the token changes.
     // Foundations and Motion pages that changed.
     "motion/day-and-night",
@@ -165,7 +168,6 @@ const marks: Mark[] = [
     // Parts 7 and 8: prices at 32, the footer's top line, the plain steps'
     // ticks, the Scroll Progress demo's width.
     "blocks/footer",
-    "library/scroll-progress",
   ]),
   // Batch 22: the landing is the mountain field ("" is the landing, "/").
   ...batch22("new", [""]),
@@ -213,7 +215,6 @@ const marks: Mark[] = [
   // for each.
   ...batch27("updated", [
     "library/nav-item",
-    "library/badge",
     "library/data-table",
   ]),
   // Batch 29: Strip's page logic (the pinned top row, the view switcher in
@@ -266,7 +267,6 @@ const marks: Mark[] = [
     "library/skeleton",
     "library/item",
     "library/description-list",
-    "library/message",
     "library/radio-group",
   ]),
   // Batch 38: the marketing section titles at the heading step, and
@@ -298,6 +298,17 @@ const marks: Mark[] = [
   ...f3Pieces("new", ["library/halftone-field"]),
   // Chart's matrix type. Replaces the Batch 37 entry for Chart.
   ...f3Pieces("updated", ["library/chart"]),
+  // The library sweep: Meter's blocks look, Message actions, Scroll Area
+  // and Scroll Progress gutter, Trace's note size, Badge on
+  // a selected row. These replace the earlier entries for the same pages.
+  ...sweep("updated", [
+    "library/meter",
+    "library/message",
+    "library/scroll-area",
+    "library/scroll-progress",
+    "library/trace",
+    "library/badge",
+  ]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

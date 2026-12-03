@@ -41,6 +41,13 @@ function PeriodPickerDemo() {
       <Row label="A report's period, with partial and empty months">
         <Report />
       </Row>
+      <Row label="A custom range, from the Custom view">
+        <PeriodPicker
+          defaultValue={{ kind: "custom", from: new Date(2026, 5, 1), to: new Date(2026, 8, 30) }}
+          bounds={bounds}
+          presets={presets}
+        />
+      </Row>
       <Row label="Months and quarters only">
         <PeriodPicker
           defaultValue={{ kind: "quarter", key: "2026-Q3" }}

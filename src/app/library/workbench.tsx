@@ -291,8 +291,9 @@ function Workbench({
             className={cn(
               // Every stage is tiles, so the room is a tile's padding and border
               // each side (2 by tileRoom). A demo with no named rows at all
-              // is one tile: the stage itself, its demo centred.
-              "mx-auto flex flex-col gap-6 [--stage-room:--spacing(8.5)] not-has-[[data-slot=demo-row]]:items-center not-has-[[data-slot=demo-row]]:rounded-xl not-has-[[data-slot=demo-row]]:border not-has-[[data-slot=demo-row]]:border-border not-has-[[data-slot=demo-row]]:p-4",
+              // is one tile: the stage itself, its demo centred, 64 above and
+              // below it, where a named tile's demo starts (16, the name, 32).
+              "mx-auto flex flex-col gap-6 [--stage-room:--spacing(8.5)] not-has-[[data-slot=demo-row]]:items-center not-has-[[data-slot=demo-row]]:rounded-xl not-has-[[data-slot=demo-row]]:border not-has-[[data-slot=demo-row]]:border-border not-has-[[data-slot=demo-row]]:px-4 not-has-[[data-slot=demo-row]]:py-16",
               tileStack,
               width === "wide"
                 ? "w-[calc(var(--stage-max)+var(--stage-room))] shrink-0 max-md:w-full max-md:max-w-[calc(var(--stage-phone)+var(--stage-room))] max-md:shrink"

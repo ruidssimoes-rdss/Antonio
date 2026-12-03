@@ -23,7 +23,7 @@ function ScrollAreaDemo() {
   return (
     <>
       <Row label="Vertical">
-        <ScrollArea className="h-72 w-48 rounded-md border">
+        <ScrollArea gutter className="h-72 w-48 rounded-md border">
           <div className="p-4">
             <h4 className="mb-4 text-sm leading-none font-medium">Bookings</h4>
             <div className="flex flex-col">
@@ -38,7 +38,7 @@ function ScrollAreaDemo() {
         </ScrollArea>
       </Row>
       <Row label="Horizontal">
-        <ScrollArea className="w-full max-w-96 rounded-md border p-4">
+        <ScrollArea gutter className="w-full max-w-96 rounded-md border p-4">
           <div className="flex gap-4 pb-2">
             {spots.map((spot) => (
               <figure key={spot} className="w-28 shrink-0">

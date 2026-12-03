@@ -479,6 +479,47 @@ function CopyCapturedIcon(props: IconProps) {
   )
 }
 
+function MessageReplyIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M13.75 7.25 L13.75 5 C13.75 3.895 12.855 3 11.75 3 L4.25 3 C3.145 3 2.25 3.895 2.25 5 L2.25 10.25 C2.25 10.802 2.698 11.25 3.25 11.25 L4.25 11.25 L4.25 13.75 L7.25 11.25 L8 11.25" />
+      <path d="M14 14 V13.25 A2.25 2.25 0 0 0 11.75 11 H9.5" />
+      <path d="M11.25 9.25 L9.5 11 L11.25 12.75" />
+    </Icon>
+  )
+}
+
+function SmilePlusIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M14 7.25 V8 A6 6 0 1 1 8.25 2" />
+      <circle cx="6" cy="6.5" r="0.825" fill="currentColor" stroke="none" />
+      <circle cx="10" cy="6.5" r="0.825" fill="currentColor" stroke="none" />
+      <path d="M5.25 9.5 C6 10.75 7 11.25 8 11.25 C9 11.25 10 10.75 10.75 9.5" />
+      <line x1="12.25" y1="2" x2="12.25" y2="5.5" />
+      <line x1="10.5" y1="3.75" x2="14" y2="3.75" />
+    </Icon>
+  )
+}
+
+function ForwardIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.5 12.5 V11 A4 4 0 0 1 6.5 7 H13.25" />
+      <path d="M9.75 3.5 L13.25 7 L9.75 10.5" />
+    </Icon>
+  )
+}
+
+function MessagePinIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M13.75 6.75 L13.75 4.875 C13.75 3.839 12.911 3 11.875 3 L4.25 3 C3.145 3 2.25 3.895 2.25 5 L2.25 10.25 C2.25 10.802 2.698 11.25 3.25 11.25 L4.25 11.25 L4.25 13.75 L7.25 11.25 L7.75 11.25" />
+      <path d="M9.75 9 H13.75 M10.75 9 V10.5 L9.25 12.25 H14.25 L12.75 10.5 V9 M11.75 12.25 V14.25" />
+    </Icon>
+  )
+}
+
 function CopyIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -2576,6 +2617,10 @@ export {
   ContextMenuIcon,
   CopyCapturedIcon,
   CopyIcon,
+  ForwardIcon,
+  MessagePinIcon,
+  MessageReplyIcon,
+  SmilePlusIcon,
   CropRatioIcon,
   CalendarRangeIcon,
   HalftoneIcon,

@@ -2681,9 +2681,11 @@
     "Message": [
       "align"
     ],
+    "MessageActions": [],
     "MessageAvatar": [
       "align"
     ],
+    "MessageBody": [],
     "MessageContent": [],
     "MessageFooter": [],
     "MessageGroup": [],
@@ -2692,12 +2694,14 @@
   "meter.tsx": {
     "Meter": [
       "aria-valuetext",
+      "blocks",
       "className",
       "danger",
       "format",
       "getAriaValueText",
       "label",
       "locale",
+      "look",
       "max",
       "min",
       "render",
@@ -3284,6 +3288,7 @@
   "scroll-area.tsx": {
     "ScrollArea": [
       "className",
+      "gutter",
       "overflowEdgeThreshold",
       "render",
       "style"
@@ -3297,6 +3302,7 @@
     "PageScrollProgress": null,
     "rippleDelay": null,
     "ScrollProgress": [
+      "gutter",
       "viewportRef"
     ],
     "ScrollTicks": [

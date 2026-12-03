@@ -7,9 +7,9 @@ import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 
 // Halftone Field: a texture of tiny squares, for behind a header, a sign
 // in page or an empty panel. A slow, cloudy noise drifts across a grid of
-// 3px cells, and an ordered dither sets each cell to ink or paper, so the
-// clouds read as patches of fine pattern. Drawn on the GPU with plain
-// WebGL, one canvas pixel per cell, scaled up sharp. Colours from the
+// 2.5px cells (3 in its first cut), and an ordered dither sets each cell
+// to ink or paper, so the clouds read as patches of fine pattern. Drawn
+// on the GPU with plain WebGL, one canvas pixel per cell, scaled up sharp. Colours from the
 // theme: --field-ink and --field-paper in globals.css, one set for Day and
 // one for Night, both a step from the page, so it stays quiet behind
 // content. An app gives it its own colours by setting those two variables
@@ -43,7 +43,7 @@ void main(){
 }`
 
 // The cell, in CSS pixels.
-const cellSize = 3
+const cellSize = 2.5
 
 // FNV-1a, so a seed word always draws the same field.
 function hash(text: string) {
