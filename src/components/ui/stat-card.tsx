@@ -116,6 +116,9 @@ function StatCardTab({
       onClick={() => tabs?.choose(tabValue)}
       className={cn(
         "group/stat-tab relative flex min-w-36 shrink-0 snap-start flex-col gap-1 rounded-md px-4 py-3 text-left text-sm md:min-w-0",
+        // Until the row's script places its surface, the chosen tab draws the same
+        // surface itself, so the first paint already shows the choice.
+        "in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:bg-card in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-1 in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-border in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-inset",
         className
       )}
     >

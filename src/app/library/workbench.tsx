@@ -124,7 +124,9 @@ function Toolbar({
 }) {
   return (
     <div className="flex items-center justify-center gap-2">
+      {/* Below 768 every width is the phone's own, so only the code shows. */}
       <ToggleGroup
+        className="max-md:hidden"
         aria-label="Preview width"
         size="sm"
         spacing={0.5}
@@ -157,7 +159,7 @@ function Toolbar({
           </Tip>
         )}
       </ToggleGroup>
-      <Separator orientation="vertical" className="my-auto h-4" />
+      <Separator orientation="vertical" className="my-auto h-4 max-md:hidden" />
       {code}
     </div>
   )

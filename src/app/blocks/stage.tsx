@@ -150,8 +150,10 @@ function StageBar({
           {dark ? <SunIcon {...icon} /> : <MoonIcon {...icon} />}
         </Button>
       </Tip>
-      <Separator orientation="vertical" className="my-auto h-4" />
+      {/* Below 768 every width is the phone's own, so the widths hide. */}
+      <Separator orientation="vertical" className="my-auto h-4 max-md:hidden" />
       <ToggleGroup
+        className="max-md:hidden"
         aria-label="Preview width"
         size="sm"
         spacing={0.5}

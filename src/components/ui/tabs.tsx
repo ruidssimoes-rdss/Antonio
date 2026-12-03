@@ -68,6 +68,8 @@ function useResizing<E extends HTMLElement>() {
       timer = window.setTimeout(() => list.removeAttribute("data-resizing"), 120)
     })
     resize.observe(list)
+    // The indicator is placed from here on; until then the chosen tab draws its look itself.
+    list.setAttribute("data-ready", "")
     return () => {
       resize.disconnect()
       window.clearTimeout(timer)
@@ -119,6 +121,8 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
       className={cn(
         "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors duration-quick group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 motion-reduce:transition-none dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         "data-active:text-foreground dark:data-active:text-foreground",
+        // The first paint, before the indicator is placed: the chosen tab wears the indicator's look.
+        "in-[[data-slot=tabs-list][data-variant=default]:not([data-ready])]:data-active:bg-background in-[[data-slot=tabs-list][data-variant=default]:not([data-ready])]:data-active:shadow-sm in-[[data-slot=tabs-list][data-variant=default]:not([data-ready])]:data-active:shadow-antonio-990/10 dark:in-[[data-slot=tabs-list][data-variant=default]:not([data-ready])]:data-active:border-input dark:in-[[data-slot=tabs-list][data-variant=default]:not([data-ready])]:data-active:bg-input/30",
         className
       )}
       {...props}
