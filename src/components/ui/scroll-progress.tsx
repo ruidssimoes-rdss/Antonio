@@ -312,6 +312,7 @@ function ScrollEdge({
   corner,
   side = "outside",
   axis = "y",
+  edge = axis === "y" ? "left" : "bottom",
   className,
 }: {
   target: HTMLElement | null
@@ -323,6 +324,8 @@ function ScrollEdge({
   // y: a column on a right or left edge for scrolling down; x: a row on the
   // bottom edge for scrolling sideways, ticks growing up.
   axis?: Axis
+  // Which edge of the frame it sits on: left or right for y, bottom for x.
+  edge?: "left" | "right" | "bottom"
   className?: string
 }) {
   const [overflow, setOverflow] = useState(false)
@@ -359,11 +362,15 @@ function ScrollEdge({
   useEffect(() => {
     const element = box.current
     if (!element || !corner) return
-    const value = getComputedStyle(element).getPropertyValue("--edge-corner").trim()
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
-    const px = value.endsWith("rem") ? parseFloat(value) * rem : parseFloat(value)
-    setRadius(Number.isFinite(px) ? px : 0)
-  }, [corner, overflow])
+    // Resolved by the browser (a calc or a var), through a probe's width.
+    const probe = document.createElement("span")
+    probe.style.cssText = `position:absolute;visibility:hidden;width:${corner}`
+    element.appendChild(probe)
+    const px = probe.getBoundingClientRect().width
+    probe.remove()
+    // Inside, the curve is the frame's inner one: its radius less the border.
+    setRadius(Number.isFinite(px) ? Math.max(0, px - (side === "inside" ? 1 : 0)) : 0)
+  }, [corner, overflow, side])
 
   // The wave: energy from the scroll's speed, a bell at the reader's place.
   useEffect(() => {
@@ -426,6 +433,10 @@ function ScrollEdge({
     }
   }, [target, count, across, side])
 
+  // The way the ticks grow: away from the frame outside, into it inside.
+  const grows =
+    edge === "bottom" ? (side === "outside" ? "down" : "up") : (edge === "left") === (side === "outside") ? "left" : "right"
+
   if (!overflow) return null
   return (
     <div
@@ -433,10 +444,10 @@ function ScrollEdge({
       aria-hidden="true"
       data-slot="scroll-progress-edge"
       data-side={side}
-      style={corner ? ({ "--edge-corner": corner } as CSSProperties) : undefined}
       className={cn(
         "pointer-events-none flex justify-between",
-        across ? "flex-col items-end" : "flex-row items-end",
+        across ? "flex-col" : "flex-row",
+        grows === "left" || grows === "up" ? "items-end" : "items-start",
         className
       )}
     >
@@ -447,19 +458,25 @@ function ScrollEdge({
         const start = cornerTurn(fromStart, radius)
         const end = cornerTurn(length - fromStart, radius)
         const turn = start ?? end
-        // Which way a tick turns: it sits on the arc and points square to it,
-        // outward on the outside, inward on the inside.
+        // Near a corner a tick sits on the arc (the edge moves in toward the
+        // frame there) and points square to it, away from the frame outside,
+        // into it inside. The turn's direction depends only on the edge.
         let transform: string | undefined
         if (turn) {
-          const sign = (start ? 1 : -1) * (side === "outside" ? 1 : -1)
-          transform = across
-            ? `translateX(${(side === "outside" ? turn.inset : -turn.inset).toFixed(2)}px) rotate(${(sign * turn.angle).toFixed(1)}deg)`
-            : `translateY(${(-turn.inset).toFixed(2)}px) rotate(${(-sign * turn.angle).toFixed(1)}deg)`
+          const atStart = start ? 1 : -1
+          if (across) {
+            const shift = edge === "left" ? turn.inset : -turn.inset
+            const turnSign = (edge === "left" ? 1 : -1) * atStart
+            transform = `translateX(${shift.toFixed(2)}px) rotate(${(turnSign * turn.angle).toFixed(1)}deg)`
+          } else {
+            transform = `translateY(${(-turn.inset).toFixed(2)}px) rotate(${(atStart * turn.angle).toFixed(1)}deg)`
+          }
         }
+        const origin = grows === "left" ? "right center" : grows === "right" ? "left center" : grows === "up" ? "center bottom" : "center top"
         return (
           <span
             key={i}
-            style={transform ? { transform, transformOrigin: across ? "right center" : "center bottom" } : undefined}
+            style={transform ? { transform, transformOrigin: origin } : undefined}
             className={cn("shrink-0 rounded-full bg-muted-foreground/40", across ? "h-0.75 w-0" : "h-0 w-0.75")}
           />
         )

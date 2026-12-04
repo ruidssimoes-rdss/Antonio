@@ -35,7 +35,7 @@ function MenuDemo() {
           ))}
         </NavList>
       </ScrollProgress>
-      <ScrollEdge target={viewport} side="inside" corner="var(--radius-xl)" className="absolute inset-y-0 right-0 w-1.5" />
+      <ScrollEdge target={viewport} side="inside" edge="right" corner="var(--radius-xl)" className="absolute inset-y-0 right-0 w-1.5" />
     </div>
   )
 }
@@ -53,10 +53,10 @@ function TableDemo() {
         data={rows}
         pagination={false}
         toolbar="none"
-        bodyClassName="[&>[data-slot=table-container]]:max-h-90 [&>[data-slot=table-container]]:overflow-y-auto"
+        bodyClassName="[&>[data-slot=table-container]]:max-h-90 [&>[data-slot=table-container]]:overflow-y-auto [&>[data-slot=table-container]]:[scrollbar-width:none] [&>[data-slot=table-container]::-webkit-scrollbar]:hidden"
       />
-      <ScrollEdge target={scroller} side="inside" corner="var(--radius-xl)" className="absolute inset-y-0 right-0 w-1.5" />
-      <ScrollEdge target={scroller} side="inside" axis="x" corner="var(--radius-xl)" className="absolute inset-x-0 bottom-0 h-1.5" />
+      <ScrollEdge target={scroller} side="outside" edge="right" corner="var(--radius-xl)" className="absolute inset-y-0 left-full w-2.5" />
+      <ScrollEdge target={scroller} side="outside" axis="x" edge="bottom" corner="var(--radius-xl)" className="absolute inset-x-0 top-full h-2.5" />
     </div>
   )
 }
