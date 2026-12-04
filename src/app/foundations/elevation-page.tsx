@@ -173,7 +173,7 @@ function ElevationPage() {
             name="Glass"
             piece="the Tooltip"
             classes={glass.tooltipClasses}
-            text={`Border at ${glass.tooltipBorder}%.${glass.beakMixed ? " The beak is mixed solid so it reads as one piece." : ""}`}
+            text={`Border at ${glass.tooltipBorder}%.`}
             className="h-45 pt-14 pb-6"
           />
           <Glass

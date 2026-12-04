@@ -3993,7 +3993,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 </Tooltip>`,
     use: [
       "Naming an icon button or showing a shortcut. Keep it to a few words.",
-      "Add a hint for a second line that says what is behind a control. The hint form has no beak.",
+      "Add a hint for a second line that says what is behind a control.",
       "Never put anything people need only in a tooltip.",
       "For richer content, use Hover Card or Popover.",
     ],

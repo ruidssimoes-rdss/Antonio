@@ -172,7 +172,6 @@ function elevationValues() {
       tooltipClasses: `bg-tooltip/${tooltipFill} bg-(image:--grain) backdrop-blur-(--blur-glass)`,
       tooltipFill,
       tooltipBorder,
-      beakMixed: /color-mix\(in_oklab,var\(--tooltip\)/.test(tooltip),
       compareClasses: compareLabel.split(" ").filter((name) => /^bg-|^backdrop-/.test(name)).join(" "),
       compareThumb: /(?<![\w-])shadow-thumb(?![\w-])/.test(compare),
     },

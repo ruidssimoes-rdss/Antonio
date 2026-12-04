@@ -2724,25 +2724,13 @@ function ToolbarMini({ awake }: MiniaturePropsD) {
   )
 }
 
-// Drawn open, static: the popup's classes (side top, plain, with its beak)
-// from tooltip.tsx (TooltipContent, TooltipBeak), above the real trigger.
+// Drawn open, static: the popup's classes (side top, plain) from
+// tooltip.tsx (TooltipContent), 6 above the real trigger.
 function TooltipMini() {
   return (
-    <div className="flex flex-col items-center gap-2.25">
+    <div className="flex flex-col items-center gap-1.5">
       <div className="relative z-50 inline-flex w-fit max-w-xs items-center gap-1.5 rounded-lg border border-tooltip-border/80 bg-tooltip/55 bg-(image:--grain) px-2.5 py-(--size-tooltip-y) text-xs text-tooltip-foreground shadow-2xs backdrop-blur-(--blur-glass) dark:shadow-none">
         Adds the Beginner lesson to Sat 5 Dec
-        <span className="absolute top-[calc(100%-var(--size-beak-tuck))] left-1/2 z-50 flex h-2 w-(--size-beak) -translate-x-1/2 items-center justify-center">
-          <svg width="22" height="8" viewBox="0 0 31 11" preserveAspectRatio="none" aria-hidden="true" className="shrink-0">
-            <path
-              className="fill-[color-mix(in_oklab,var(--tooltip)_55%,var(--background))]"
-              d="M 30.547 1 C 28.932 1 24.337 1.419 20.217 5 C 19.05 6.012 17.983 7.134 17.031 8.35 C 16.241 9.363 14.567 9.363 13.777 8.35 C 12.825 7.134 11.758 6.012 10.591 5 C 6.47 1.419 2.339 1 0.424 1 L 0.424 0 L 30.547 0 Z"
-            />
-            <path
-              className="fill-[color-mix(in_oklab,var(--tooltip-border)_80%,var(--background))]"
-              d="M 0.398 1 C 2.314 1 6.446 1.42 10.565 5 C 11.732 6.013 12.799 7.135 13.752 8.352 C 14.517 9.332 16.112 9.363 16.93 8.443 L 17.006 8.352 C 17.958 7.135 19.025 6.013 20.192 5 C 24.312 1.42 28.907 1 30.522 1 L 30.522 2 C 29.039 2 24.718 2.392 20.849 5.755 C 19.731 6.725 18.708 7.8 17.795 8.965 C 16.605 10.492 14.153 10.492 12.963 8.965 C 12.05 7.8 11.027 6.725 9.909 5.755 C 6.271 2.593 2.645 2.059 0.753 2.005 L 0.398 2 Z"
-            />
-          </svg>
-        </span>
       </div>
       <Button variant="outline">Add to timetable</Button>
     </div>
