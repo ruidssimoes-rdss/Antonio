@@ -25,6 +25,7 @@ const searchPages: { href: string; name: string }[] = [
   { href: "/motion", name: "Motion" },
   { href: "/blocks", name: "Blocks" },
   { href: "/get-started", name: "Get started" },
+  { href: "/get-started/install", name: "Install in full" },
 ]
 
 // The search: by default a 240px field with Cmd+K at its end, or an icon

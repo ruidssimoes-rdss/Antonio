@@ -225,6 +225,10 @@
   --size-stage-min: 480px;
   --size-code-panel: 360px;
   --size-code-block: 560px;
+  /* Get started's first screen fills the site panel 12 in: the window
+     less the strip (52), the panel's foot (12), its two 12 insets and its
+     two 1 borders. */
+  --size-panel-fill: calc(100dvh - 90px);
   /* Tiles in the Library and Blocks grids, and the large ones. */
   --size-tile: 150px;
   --size-tile-lg: 190px;

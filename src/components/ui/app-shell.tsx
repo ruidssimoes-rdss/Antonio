@@ -1049,6 +1049,23 @@ function StripSectionRow({
   )
 }
 
+// Which section the tree holds open. A section opens on its own only when
+// one of its pages is current: arriving on a section's own index (from a
+// link, Search or the landing) leaves the tree closed, and the index shows
+// the pages. Clicking a closed section's row still opens it on the way to
+// its index. A page picked elsewhere (Search, a link in the page) opens
+// its section.
+function useOpenSection(current: AppShellNavItem | undefined) {
+  const holding = current && currentPage([current]) ? current.label : undefined
+  const [open, setOpen] = React.useState<string | undefined>(holding)
+  const [wasHolding, setWasHolding] = React.useState(holding)
+  if (wasHolding !== holding) {
+    setWasHolding(holding)
+    if (holding) setOpen(holding)
+  }
+  return [open, setOpen] as const
+}
+
 // Scrolls a list so its current row sits in the middle, when it is out of
 // view (a long section opened on a page far down its list).
 function revealCurrent(viewport: HTMLElement | null) {
@@ -1070,13 +1087,7 @@ function revealSoon(viewport: HTMLElement | null) {
 
 function StripTree({ nav, navLabel, onPicked }: { nav: AppShellNavItem[]; navLabel: string; onPicked?: () => void }) {
   const current = currentSection(nav)
-  const [open, setOpen] = React.useState<string | undefined>(current?.label)
-  // A page picked elsewhere (Search, a link in the page) opens its section.
-  const [wasCurrent, setWasCurrent] = React.useState(current?.label)
-  if (wasCurrent !== current?.label) {
-    setWasCurrent(current?.label)
-    if (current?.items?.length) setOpen(current.label)
-  }
+  const [open, setOpen] = useOpenSection(current)
   const quiet = Boolean(current)
   return (
     <nav aria-label={navLabel}>
@@ -1114,12 +1125,7 @@ function StripPinnedTree({
   viewportRef: (element: HTMLDivElement | null) => void
 }) {
   const current = currentSection(nav)
-  const [open, setOpen] = React.useState<string | undefined>(current?.label)
-  const [wasCurrent, setWasCurrent] = React.useState(current?.label)
-  if (wasCurrent !== current?.label) {
-    setWasCurrent(current?.label)
-    if (current?.items?.length) setOpen(current.label)
-  }
+  const [open, setOpen] = useOpenSection(current)
   const quiet = Boolean(current)
   const at = nav.findIndex((item) => item.label === open && item.items?.length)
   const section = at >= 0 ? nav[at] : undefined

@@ -48,8 +48,8 @@ export default function Home() {
               them.
             </Text>
             <div className="mt-6 grid grid-cols-2 gap-2">
-              <Button nativeButton={false} render={<Link href="/library" />} className="w-full max-md:h-11">
-                Explore library
+              <Button nativeButton={false} render={<Link href="/get-started" />} className="w-full max-md:h-11">
+                Get started
               </Button>
               <SearchPalette index={searchIndex()} className="w-full max-md:h-11 max-md:pr-3" />
             </div>
