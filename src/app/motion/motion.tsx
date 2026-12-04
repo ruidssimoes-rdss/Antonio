@@ -159,7 +159,7 @@ duration-overlay  duration-quick  duration-move  duration-theme
     slug: "moving-highlight",
     name: "Moving highlight",
     icon: SwapSquareIcon,
-    why: "One highlight per control travels to the chosen item, and one per list glides to the row under the pointer.",
+    why: "A highlight glides to the chosen item or hovered row.",
     Art: MovingHighlightArt,
     Stage: MovingHighlightStage,
     code: `/* Tabs: the indicator, in tabs.tsx */
@@ -204,7 +204,7 @@ useFluidHover({ follow: "[data-highlighted]", fade: true })
     slug: "springs",
     name: "Springs (Slider and Switch)",
     icon: SpringIcon,
-    why: "The Slider's thumb springs and its tag sways; the Switch squishes.",
+    why: "The Slider springs and sways; the Switch squishes.",
     Art: SpringsArt,
     Stage: SpringsStage,
     code: `/* The Slider's springs, in slider.tsx (mass 1) */
@@ -285,7 +285,7 @@ transition.ready.then(() => {
     slug: "page-transitions",
     name: "Page transitions",
     icon: PushTransitionIcon,
-    why: "Pages slide in from the side they sit on in their section's list.",
+    why: "Pages slide in from their side of the section's list.",
     Art: PageTransitionsArt,
     Stage: PageTransitionsDemo,
     code: `/* globals.css. <html data-page-nav> is forward, back or fade
@@ -309,7 +309,7 @@ ${src.pageTransitions}
     slug: "drum",
     name: "Drum",
     icon: TimePickerIcon,
-    why: "Words roll, fade and soften by their distance from the active one.",
+    why: "Words roll, fade and soften away from the active one.",
     Art: DrumArt,
     Stage: DrumStage,
     code: `/* word-drum.tsx: opacity and blur by distance, one word every 2.2s */
@@ -327,7 +327,7 @@ transition-[opacity,filter] duration-700 ease-drum
     slug: "tooltip-drop-in",
     name: "Tooltip grow",
     icon: TooltipInfoIcon,
-    why: "Grows from its trigger with a fade, on glass, as every popup does.",
+    why: "Grows from its trigger with a fade, on glass.",
     Art: TooltipArt,
     Stage: TooltipStage,
     code: `/* tooltip.tsx, with growFromTrigger from use-genie.ts. In: 150
@@ -347,7 +347,7 @@ bg-tooltip/55 bg-(image:--grain) backdrop-blur-[6px] border-tooltip-border/80
     slug: "ticks-ripple",
     name: "Scroll wave",
     icon: RulerIcon,
-    why: "Scrolling sends energy into the edge: ticks swell around where the reader is, then settle flat.",
+    why: "Ticks swell where the reader is scrolling, then settle flat.",
     Art: TicksArt,
     Stage: TicksDemo,
     code: `/* scroll-progress.tsx */
@@ -381,7 +381,7 @@ group-data-[collapsible=offcanvas]:invisible group-data-[collapsible=offcanvas]:
     slug: "resizable-snap",
     name: "Resizable snap",
     icon: MagnetIcon,
-    why: "Resizable learns the widths it is let go at, and holds there.",
+    why: "Learns the widths it is let go at, and holds there.",
     Art: ResizableArt,
     Stage: ResizableStage,
     code: `/* resizable.tsx */
@@ -400,7 +400,7 @@ ${src.favourite}
     slug: "spinners",
     name: "Spinners",
     icon: LoaderIcon,
-    why: "Six looks, Dots by default, in the colour of the text around them.",
+    why: "Six looks, Dots by default, in the colour of the text.",
     Art: SpinnersArt,
     Stage: SpinnersStage,
     code: `import { Spinner } from "@/components/ui/spinner"
@@ -420,7 +420,7 @@ ${src.favourite}
     slug: "reduced-motion",
     name: "Reduced motion",
     icon: PauseCircleIcon,
-    why: "With reduced motion on, nothing travels, springs or slides; changes still fade so they stay visible.",
+    why: "Nothing travels, springs or slides. Changes still fade.",
     Art: ReducedMotionArt,
     Stage: ReducedMotionStage,
     tall: true,
@@ -450,7 +450,7 @@ if (reduce) setTheme(next)
     slug: "overlay-entrances",
     name: "Overlay entrances",
     icon: PopoverIcon,
-    why: "Every popup grows from its trigger, Dialog opens in 150 and toasts pour out of the corner and slide back out to the right.",
+    why: "Popups grow from their trigger; toasts pour from the corner.",
     Art: OverlayEntrancesArt,
     Stage: OverlayEntrancesStage,
     code: `/* growFromTrigger in use-genie.ts, on every popup that opens from a
@@ -477,7 +477,7 @@ if (reduce) setTheme(next)
     slug: "animated-icons",
     name: "Animated icons",
     icon: KeyframeIcon,
-    why: "Icons whose own parts move once on hover or focus: the header's four tabs and the copy to capture swap, and the rule for where they may go.",
+    why: "Icons whose parts move once on hover or focus.",
     Art: AnimatedIconsArt,
     Stage: AnimatedIconsStage,
     code: `/* animated-icon.tsx. The static icon's own paths; one gesture,
