@@ -8,8 +8,11 @@ import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 import { growFromTrigger } from "@/components/ui/use-genie"
 import { useStageTheme } from "@/components/ui/stage-theme"
 
+// The first tooltip waits 300 so a pointer sweeping a toolbar does not
+// flash every one; after that, a neighbour within Base UI's timeout (400)
+// shows at once.
 function TooltipProvider({
-  delay = 0,
+  delay = 300,
   ...props
 }: TooltipPrimitive.Provider.Props) {
   return (
