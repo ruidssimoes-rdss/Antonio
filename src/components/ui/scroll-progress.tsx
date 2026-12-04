@@ -429,11 +429,18 @@ function ScrollEdge({
     let energy = 0
     let frame = 0
     let running = false
+    let previous = 0
 
     const draw = (time: number) => {
+      // Decay and easing are per 60 Hz frame, scaled by the real frame time,
+      // so the wave feels the same at 60, 120 or 144 Hz.
+      const frames = previous ? Math.min(4, (time - previous) / 16.67) : 1
+      previous = time
+      const decay = Math.pow(edgeDecay, frames)
+      const ease = 1 - Math.pow(1 - edgeEase, frames)
       const span = range()
       const place = span > 1 ? (position() / span) * (count - 1) : 0
-      energy = reduced ? (energy > 0.05 ? energy * edgeDecay : 0) : energy * edgeDecay
+      energy = reduced ? (energy > 0.05 ? energy * decay : 0) : energy * decay
       if (energy < 0.001) energy = 0
       let moving = energy > 0
       for (let i = 0; i < count; i++) {
@@ -441,13 +448,16 @@ function ScrollEdge({
         const bell = Math.exp(-(distance * distance) / (2 * edgeSpread * edgeSpread))
         const ripple = reduced ? 0 : Math.sin(time * 0.025 + i * 0.8) * edgeRipple * bell * energy
         const goal = Math.min(cap, Math.max(0, bell * widest * Math.min(1, energy) + ripple))
-        sizes[i] = reduced ? goal : sizes[i] + (goal - sizes[i]) * edgeEase
+        sizes[i] = reduced ? goal : sizes[i] + (goal - sizes[i]) * ease
         if (sizes[i] < 0.05) sizes[i] = 0
         else moving = true
         ticks[i].style[across ? "width" : "height"] = `${sizes[i].toFixed(2)}px`
       }
       if (moving) frame = requestAnimationFrame(draw)
-      else running = false
+      else {
+        running = false
+        previous = 0
+      }
     }
 
     const onScroll = () => {
@@ -487,7 +497,9 @@ function ScrollEdge({
       data-slot="scroll-progress-edge"
       data-side={side}
       className={cn(
-        "pointer-events-none flex justify-between",
+        // The ticks' size changes every frame: contained, so the page around
+        // (a long table, a list) is never laid out again for it.
+        "pointer-events-none flex justify-between contain-layout contain-style",
         across ? "flex-col" : "flex-row",
         grows === "left" || grows === "up" ? "items-end" : "items-start",
         className

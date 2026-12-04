@@ -393,6 +393,7 @@ function DataTable<TData extends object>({
   pinHead = false,
   selectedRowIds,
   onSelectedRowIdsChange,
+  scrollWave = "outside",
   labels: labelsSet,
   className,
   bodyClassName,
@@ -459,6 +460,10 @@ function DataTable<TData extends object>({
   // (added): what a bulk Action Bar reads and clears.
   selectedRowIds?: string[]
   onSelectedRowIdsChange?: (ids: string[]) => void
+  // Where the waveform scroll sits (added): outside the frame (the default,
+  // for a table on an open canvas, needing about 10 clear around it), or
+  // inside (a table flush in a Sheet, a Dialog or a box that clips).
+  scrollWave?: "outside" | "inside"
   // Every word the table shows or reads out (added).
   labels?: Partial<DataTableLabels>
   className?: string
@@ -1097,8 +1102,17 @@ function DataTable<TData extends object>({
           {/* The waveform scroll, outside the frame: on the right edge for rows
               (a table that scrolls inside its frame), on the bottom edge for
               columns. The browser's own scrollbar stays hidden. */}
-          <ScrollEdge target={scroller} side="outside" edge="right" corner="var(--radius-xl)" className="absolute inset-y-0 left-full w-2.5" />
-          <ScrollEdge target={scroller} side="outside" axis="x" edge="bottom" corner="var(--radius-xl)" className="absolute inset-x-0 top-full h-2.5" />
+          {scrollWave === "outside" ? (
+            <>
+              <ScrollEdge target={scroller} side="outside" edge="right" corner="var(--radius-xl)" className="absolute inset-y-0 left-full w-2.5" />
+              <ScrollEdge target={scroller} side="outside" axis="x" edge="bottom" corner="var(--radius-xl)" className="absolute inset-x-0 top-full h-2.5" />
+            </>
+          ) : (
+            <>
+              <ScrollEdge target={scroller} side="inside" edge="right" corner="var(--radius-xl)" className="absolute inset-y-0 right-0 z-3 w-1.5" />
+              <ScrollEdge target={scroller} side="inside" axis="x" edge="bottom" corner="var(--radius-xl)" className="absolute inset-x-0 bottom-0 z-3 h-1.5" />
+            </>
+          )}
           {pinnedCount > 0 && edges.end && (
             <div
               aria-hidden="true"
