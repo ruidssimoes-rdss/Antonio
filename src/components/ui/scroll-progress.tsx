@@ -265,30 +265,45 @@ function ScrollProgress({
   )
 }
 
-// Edge ticks (Rui's frame, 4 Dec): a column of ticks the full height of its
-// own box, 3 tall on a 6 pitch, right aligned on an edge (App Shell puts it
-// on the panel's left edge, for the sidebar's list). They rest at no width;
-// where the list is, they swell into a bell 22 ticks tall, in pairs from 1 to
-// 6 wide and back. They show while the list scrolls or the pointer is on it,
-// as the other ticks do, and the bell follows the scroll exactly.
+// Edge ticks, the scroll's waveform (Rui's frame and idea, 4 Dec): a column
+// of ticks the full height of its own box, 3 tall on a 6 pitch, right
+// aligned on an edge (App Shell puts it on the panel's left edge, for the
+// sidebar's list). At rest they lie flat in the edge. Scrolling sends energy
+// into them: the faster the scroll, the more they swell out, in a bell
+// around where the reader is in the list, with a quick ripple running
+// through it; when the scroll stops the energy decays and they settle flat
+// again. Each tick eases toward its target every frame, so fast scrolls
+// never stutter. Reduced motion: the bell shows while scrolling, no ripple,
+// no easing.
 const edgePitch = 6
 const edgeTick = 3
+// The bell's peak at full energy, and the most a ripple may add to it.
 const edgeWidest = 6
-
-// The bump's peak grows with how far the list has left its top: nothing at
-// the top, 6 wide once it has scrolled growOver.
-const growOver: "screen" | "list" = "screen"
-
-function edgeWidth(distance: number, peak: number) {
-  return Math.max(0, peak - Math.ceil(Math.max(0, distance - 0.5) / 2))
-}
+const edgeCap = 9
+// The bell's spread, in ticks: about 22 ticks show at full energy.
+const edgeSpread = 4
+// How much one pixel of scroll adds, how fast it fades each frame, how far
+// a tick moves toward its target each frame, and the ripple's strength.
+const edgeGain = 0.04
+const edgeDecay = 0.9
+const edgeEase = 0.2
+const edgeRipple = 2
 
 function ScrollEdge({ target, className }: { target: HTMLElement | null; className?: string }) {
-  const { state, visible } = useScrollTicks(target)
-  const box = useRef<HTMLDivElement>(null)
+  const [overflow, setOverflow] = useState(false)
   const [height, setHeight] = useState(0)
-  const [progress, setProgress] = useState(0)
-  const [grown, setGrown] = useState(0)
+  const box = useRef<HTMLDivElement>(null)
+
+  // Whether the list overflows, and the box's height (the number of ticks).
+  useEffect(() => {
+    if (!target) return
+    const update = () => setOverflow(target.scrollHeight - target.clientHeight > 1)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(target)
+    for (const child of target.children) observer.observe(child)
+    return () => observer.disconnect()
+  }, [target])
 
   useEffect(() => {
     const element = box.current
@@ -297,24 +312,59 @@ function ScrollEdge({ target, className }: { target: HTMLElement | null; classNa
     observer.observe(element)
     setHeight(element.clientHeight)
     return () => observer.disconnect()
-  }, [state.overflow])
+  }, [overflow])
 
+  const count = overflow && height > edgeTick ? Math.floor((height - edgeTick) / edgePitch) + 1 : 0
+
+  // The wave: energy from the scroll's speed, a bell at the reader's place.
   useEffect(() => {
-    if (!target) return
-    const update = () => {
-      const range = target.scrollHeight - target.clientHeight
-      const at = range > 1 ? Math.min(1, Math.max(0, target.scrollTop / range)) : 0
-      setProgress(at)
-      setGrown(growOver === "list" ? at : Math.min(1, target.scrollTop / Math.max(1, target.clientHeight)))
-    }
-    update()
-    target.addEventListener("scroll", update, { passive: true })
-    return () => target.removeEventListener("scroll", update)
-  }, [target])
+    const element = box.current
+    if (!target || !element || count === 0) return
+    const ticks = [...element.children] as HTMLElement[]
+    const widths = ticks.map(() => 0)
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    let last = target.scrollTop
+    let energy = 0
+    let frame = 0
+    let running = false
 
-  if (!state.overflow) return null
-  const count = height > edgeTick ? Math.floor((height - edgeTick) / edgePitch) + 1 : 0
-  const centre = progress * (count - 1)
+    const draw = (time: number) => {
+      const range = target.scrollHeight - target.clientHeight
+      const place = range > 1 ? (target.scrollTop / range) * (count - 1) : 0
+      energy = reduced ? (energy > 0.05 ? energy * edgeDecay : 0) : energy * edgeDecay
+      if (energy < 0.001) energy = 0
+      let moving = energy > 0
+      for (let i = 0; i < count; i++) {
+        const distance = i - place
+        const bell = Math.exp(-(distance * distance) / (2 * edgeSpread * edgeSpread))
+        const ripple = reduced ? 0 : Math.sin(time * 0.025 + i * 0.8) * edgeRipple * bell * energy
+        const goal = Math.min(edgeCap, Math.max(0, bell * edgeWidest * Math.min(1, energy) + ripple))
+        widths[i] = reduced ? goal : widths[i] + (goal - widths[i]) * edgeEase
+        if (widths[i] < 0.05) widths[i] = 0
+        else moving = true
+        ticks[i].style.width = `${widths[i].toFixed(2)}px`
+      }
+      if (moving) frame = requestAnimationFrame(draw)
+      else running = false
+    }
+
+    const onScroll = () => {
+      const now = target.scrollTop
+      energy = Math.min(1.5, energy + Math.abs(now - last) * edgeGain)
+      last = now
+      if (!running) {
+        running = true
+        frame = requestAnimationFrame(draw)
+      }
+    }
+    target.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      target.removeEventListener("scroll", onScroll)
+      cancelAnimationFrame(frame)
+    }
+  }, [target, count])
+
+  if (!overflow) return null
   return (
     <div
       ref={box}
@@ -322,22 +372,9 @@ function ScrollEdge({ target, className }: { target: HTMLElement | null; classNa
       data-slot="scroll-progress-edge"
       className={cn("pointer-events-none flex flex-col items-end justify-between", className)}
     >
-      {Array.from({ length: count }, (_, i) => {
-        const width = visible ? edgeWidth(Math.abs(i - centre), Math.ceil(edgeWidest * grown)) : 0
-        return (
-          <span
-            key={i}
-            // Each tick grows out of the edge as the place reaches it and
-            // sinks back as it passes, so the bump swells where the reader is
-            // instead of sliding; out of use, every tick sinks back to the edge.
-            style={{ width }}
-            className={cn(
-              "h-0.75 shrink-0 rounded-full bg-muted-foreground/40 transition-[width] motion-reduce:transition-none",
-              width > 0 ? "duration-move ease-drum" : "duration-move ease-even"
-            )}
-          />
-        )
-      })}
+      {Array.from({ length: count }, (_, i) => (
+        <span key={i} className="h-0.75 w-0 shrink-0 rounded-full bg-muted-foreground/40" />
+      ))}
     </div>
   )
 }
