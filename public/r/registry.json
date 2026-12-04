@@ -221,6 +221,8 @@
         "@antonio/button",
         "@antonio/command",
         "@antonio/dropdown-menu",
+        "@antonio/hover-card",
+        "@antonio/kbd",
         "@antonio/nav-item",
         "@antonio/popover",
         "@antonio/popup",

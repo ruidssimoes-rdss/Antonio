@@ -5,7 +5,7 @@ import { cn } from "cn"
 
 import { Tag, useMark } from "./page-marks"
 
-// The Layout page's map of this page: the site shell (site-shell.tsx) as
+// The Layout page's map of this page: the site's App Shell as
 // laid out now, measured from the page and drawn to scale, at most half
 // size. Again on resize, on a sidebar fold and on theme change. Each region
 // belongs to a row of the list beside it: hovering one marks the other.
@@ -31,16 +31,16 @@ const boxOf = (element: Element | null): Box | null => {
 }
 
 function measure(): Measured | null {
-  const panel = boxOf(document.querySelector("[data-slot=site-panel]"))
+  const panel = boxOf(document.querySelector("[data-slot=app-shell-panel]"))
   const header = boxOf(document.querySelector("[data-slot=app-shell-top]"))
-  const viewport = document.querySelector("[data-slot=site-panel] [data-slot=scroll-progress-viewport]")
+  const viewport = document.querySelector("[data-slot=app-shell-panel] [data-slot=scroll-progress-viewport]")
   const inner = viewport?.firstElementChild
   const content = boxOf(viewport ?? null)
   const column = boxOf(document.querySelector("[data-page-content]"))
   if (!panel || !header || !content || !column || !inner) return null
   const style = getComputedStyle(inner)
   const pad = { top: parseFloat(style.paddingTop), left: parseFloat(style.paddingLeft), right: parseFloat(style.paddingRight) }
-  const side = boxOf(document.querySelector("[data-site-side]"))
+  const side = boxOf(document.querySelector("[data-slot=app-shell-sidebar]"))
   // The page column from the top of the content, as it sits unscrolled.
   const page = { x: column.x, y: content.y + pad.top, w: column.w, h: content.y + content.h - (content.y + pad.top) }
   return {
@@ -108,12 +108,14 @@ function ShellMap({ cap }: { cap: number }) {
     update()
     const observer = new ResizeObserver(update)
     observer.observe(element)
-    for (const selector of ["[data-slot=site-panel]", "[data-site-side]", "[data-page-content]"]) {
+    for (const selector of ["[data-slot=app-shell-panel]", "[data-slot=app-shell-sidebar]", "[data-page-content]"]) {
       const target = document.querySelector(selector)
       if (target) observer.observe(target)
     }
     const attributes = new MutationObserver(update)
-    attributes.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-site-nav"] })
+    attributes.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
+    const shell = document.querySelector("[data-slot=app-shell]")
+    if (shell) attributes.observe(shell, { attributes: true, attributeFilter: ["data-folded"] })
     window.addEventListener("resize", update)
     return () => {
       observer.disconnect()

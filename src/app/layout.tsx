@@ -1,16 +1,13 @@
 import type { Metadata } from "next"
 import { Inter, Geist_Mono } from "next/font/google"
 import { ThemeProvider } from "next-themes"
-import { SiteHeader } from "@/components/site-header"
-import { searchIndex } from "@/components/search-index"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { pieces } from "@/app/library/pieces"
 import { foundations } from "@/app/foundations/foundations"
 import { behaviours } from "@/app/motion/motion"
 import { blocks } from "@/app/blocks/blocks"
 import { PageNavMark, SiteTransition } from "@/app/page-transition"
-import { SiteFrame, siteNavScript } from "@/app/site-shell"
-import type { SiteSection } from "@/app/site-nav"
+import { SiteFrame, type SiteSection } from "@/app/site-shell"
 import "./globals.css"
 
 const inter = Inter({
@@ -67,7 +64,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <script dangerouslySetInnerHTML={{ __html: siteNavScript }} />
         <ThemeProvider
           attribute="class"
           value={{ light: "theme-light", dark: "dark" }}
@@ -78,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <TooltipProvider>
             <PageNavMark orders={sectionOrders} />
             <SiteTransition>
-              <SiteFrame sections={sections} index={searchIndex()} header={<SiteHeader />}>
+              <SiteFrame sections={sections}>
                 {children}
               </SiteFrame>
             </SiteTransition>
