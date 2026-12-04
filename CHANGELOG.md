@@ -25,6 +25,7 @@ Version 2.0.0
 - **Tooltip**: no beak, a `6px` trigger offset, and a `300ms` open delay with instant moves between neighboring tooltips.
 - **Submenus**: Context Menu, Menu and Menubar submenus open `4px` clear of their parent instead of over it.
 - **Progress**: fills its row, with an `8px` label gap and a `150ms` width transition.
+- **Credits**: one line per project with its licence and copyright, and each licence text once at the bottom of the page.
 
 ### Fixed
 
