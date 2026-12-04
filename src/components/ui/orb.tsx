@@ -19,6 +19,9 @@ import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 // It pauses off screen and in a hidden tab. A theme change eases over the
 // theme duration (400). Reduced motion draws one still frame and swaps
 // colours at once.
+// It never takes the pointer: clicks pass through to what sits under it.
+// Without WebGL, or while the browser has taken its graphics context away,
+// it shows a still soft gradient of the same colours instead.
 
 type OrbTone = "ink" | "sea" | "dusk"
 
@@ -45,7 +48,11 @@ void main() {
 `
 
 const fragmentSource = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
+#else
+precision mediump float;
+#endif
 uniform float uTime;
 uniform vec2 uRes;
 uniform float uRot;
@@ -162,7 +169,12 @@ function colourReader() {
   return (value: string) => {
     if (!probe || !value) return [0.5, 0.5, 0.5]
     probe.clearRect(0, 0, 1, 1)
+    // A colour the canvas cannot read leaves the last one in place, so set a
+    // blank first: still blank after means unreadable, and that gets grey.
+    probe.fillStyle = "transparent"
+    const blank = probe.fillStyle
     probe.fillStyle = value.trim()
+    if (probe.fillStyle === blank) return [0.5, 0.5, 0.5]
     probe.fillRect(0, 0, 1, 1)
     const [r = 0, g = 0, b = 0] = probe.getImageData(0, 0, 1, 1).data
     return [r / 255, g / 255, b / 255]
@@ -194,6 +206,9 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
 }
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
+// A prop that is not a real number (NaN, Infinity) falls back to its default.
+const finite = (value: number, fallback: number) => (Number.isFinite(value) ? value : fallback)
+const turn = Math.PI * 2
 
 function Orb({
   tone = "ink",
@@ -202,19 +217,24 @@ function Orb({
   intensity = 1,
   interactive = false,
   className,
+  style,
   ...props
 }: OrbProps) {
   const rootRef = React.useRef<HTMLDivElement>(null)
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const reduced = useReducedMotion()
   const refreshRef = React.useRef<() => void>(() => {})
+  // No WebGL, or the context is lost for now: the still gradient shows.
+  const [fallback, setFallback] = React.useState(false)
+  // Bumped when a lost context comes back, to build the drawing again.
+  const [generation, setGeneration] = React.useState(0)
 
   // The latest props, read by the draw loop without restarting it. Written in
   // an effect declared before the draw loop's, so it lands first each commit.
   const latest = {
-    size: clamp(size, 0.3, 1.2),
-    speed,
-    intensity: clamp(intensity, 0, 1.5),
+    size: clamp(finite(size, 1), 0.3, 1.2),
+    speed: finite(speed, 1),
+    intensity: clamp(finite(intensity, 1), 0, 1.5),
     interactive: interactive && !reduced,
     reduced,
   }
@@ -233,17 +253,24 @@ function Orb({
       antialias: false,
       powerPreference: "low-power",
     })
-    if (!gl) return
-
-    const vertex = compile(gl, gl.VERTEX_SHADER, vertexSource)
-    const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource)
-    const program = gl.createProgram()
-    if (!vertex || !fragment || !program) return
+    const vertex = gl && compile(gl, gl.VERTEX_SHADER, vertexSource)
+    const fragment = gl && compile(gl, gl.FRAGMENT_SHADER, fragmentSource)
+    const program = gl?.createProgram()
+    const fail = () => {
+      if (gl) {
+        gl.deleteProgram(program ?? null)
+        gl.deleteShader(vertex ?? null)
+        gl.deleteShader(fragment ?? null)
+      }
+      setFallback(true)
+    }
+    if (!gl || !vertex || !fragment || !program) return fail()
     gl.attachShader(program, vertex)
     gl.attachShader(program, fragment)
     gl.linkProgram(program)
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return fail()
     gl.useProgram(program)
+    setFallback(false)
 
     // One triangle that covers the whole canvas.
     const buffer = gl.createBuffer()
@@ -275,6 +302,7 @@ function Orb({
     let frame = 0
     let last = 0
     let visible = true
+    let lost = false
 
     const resize = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 2)
@@ -312,7 +340,7 @@ function Orb({
       last = stamp
       const s = settings.current
       time += dt * s.speed
-      rotation += dt * 0.3 * s.speed
+      rotation = (rotation + dt * 0.3 * s.speed) % turn
       now.mode = ease(now.mode, target.mode, dt)
       now.grain = ease(now.grain, target.grain, dt)
       for (let i = 0; i < 3; i++) {
@@ -332,6 +360,7 @@ function Orb({
     const start = () => {
       cancelAnimationFrame(frame)
       last = 0
+      if (lost) return
       if (settings.current.reduced) {
         // One still frame, colours swapped at once.
         Object.assign(now, { ...target, a: [...target.a], b: [...target.b], c: [...target.c] })
@@ -360,7 +389,7 @@ function Orb({
 
     const sizeWatch = new ResizeObserver(() => {
       resize()
-      if (settings.current.reduced) draw()
+      if (settings.current.reduced && !lost) draw()
     })
     sizeWatch.observe(canvas)
 
@@ -376,17 +405,46 @@ function Orb({
     // The theme lives on <html>: a class, a data-theme or inline variables.
     const themeWatch = new MutationObserver(refresh)
     themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] })
+    // An app may set --orb-1 to --orb-3 on the Orb itself, by style or class.
+    themeWatch.observe(root, { attributes: true, attributeFilter: ["class", "style"] })
     const scheme = window.matchMedia("(prefers-color-scheme: dark)")
     scheme.addEventListener("change", refresh)
     document.addEventListener("visibilitychange", start)
 
+    // Only measures when the orb leans and is on screen, and never from a
+    // box with no size (a hidden tab panel), which would give NaN.
     const onPointer = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return
+      if (!settings.current.interactive || !visible || event.pointerType === "touch") return
       const box = root.getBoundingClientRect()
+      if (!box.width || !box.height) return
       pointer.x = clamp(((event.clientX - box.left) / box.width) * 2 - 1, -1, 1)
       pointer.y = clamp(-(((event.clientY - box.top) / box.height) * 2 - 1), -1, 1)
     }
+    // The pointer leaves the window or the window loses focus: lean back to
+    // the middle.
+    const centre = () => {
+      pointer.x = 0
+      pointer.y = 0
+    }
+    const onOut = (event: PointerEvent) => {
+      if (!event.relatedTarget) centre()
+    }
     window.addEventListener("pointermove", onPointer, { passive: true })
+    document.addEventListener("pointerout", onOut)
+    window.addEventListener("blur", centre)
+
+    // The browser can take the graphics context away (a sleeping tab, a GPU
+    // short of memory, too many on the page). Hold the drawing, show the
+    // still gradient, and build it again when the context comes back.
+    const onLost = (event: Event) => {
+      event.preventDefault()
+      lost = true
+      cancelAnimationFrame(frame)
+      setFallback(true)
+    }
+    const onRestored = () => setGeneration((value) => value + 1)
+    canvas.addEventListener("webglcontextlost", onLost)
+    canvas.addEventListener("webglcontextrestored", onRestored)
 
     return () => {
       cancelAnimationFrame(frame)
@@ -396,6 +454,10 @@ function Orb({
       scheme.removeEventListener("change", refresh)
       document.removeEventListener("visibilitychange", start)
       window.removeEventListener("pointermove", onPointer)
+      document.removeEventListener("pointerout", onOut)
+      window.removeEventListener("blur", centre)
+      canvas.removeEventListener("webglcontextlost", onLost)
+      canvas.removeEventListener("webglcontextrestored", onRestored)
       // Free what this run made, but keep the context: a canvas hands back
       // the same context on the next mount, and a lost one never draws again.
       gl.deleteBuffer(buffer)
@@ -403,12 +465,26 @@ function Orb({
       gl.deleteShader(vertex)
       gl.deleteShader(fragment)
     }
-  }, [])
+  }, [generation])
 
-  // A new tone or reduced motion setting: read the theme again and restart.
+  // A new tone, size, strength or reduced motion setting: read the theme
+  // again and restart, so a still frame redraws too.
   React.useEffect(() => {
     refreshRef.current()
-  }, [tone, reduced])
+  }, [tone, reduced, latest.size, latest.intensity])
+
+  // The still gradient: a ring in the theme's three orb colours, the orb's
+  // own shape, at its size and strength.
+  const still: React.CSSProperties | undefined = fallback
+    ? {
+        backgroundImage:
+          "radial-gradient(closest-side, transparent 15%, color-mix(in oklab, var(--orb-3) 15%, transparent) 32%, color-mix(in oklab, var(--orb-2) 70%, transparent) 46%, var(--orb-1) 53%, transparent 58%)",
+        backgroundSize: `${latest.size * 100}% ${latest.size * 100}%`,
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        opacity: Math.min(latest.intensity, 1),
+      }
+    : undefined
 
   return (
     <div
@@ -416,7 +492,8 @@ function Orb({
       data-slot="orb"
       data-orb-tone={tone}
       aria-hidden="true"
-      className={cn("relative size-full", className)}
+      className={cn("pointer-events-none relative size-full", className)}
+      style={still ? { ...still, ...style } : style}
       {...props}
     >
       <canvas ref={canvasRef} className="absolute inset-0 size-full" />
