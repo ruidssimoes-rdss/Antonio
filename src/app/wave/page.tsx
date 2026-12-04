@@ -44,10 +44,6 @@ function MenuDemo() {
 
 function TableDemo() {
   const wrap = React.useRef<HTMLDivElement>(null)
-  const [scroller, setScroller] = React.useState<HTMLElement | null>(null)
-  React.useEffect(() => {
-    setScroller(wrap.current?.querySelector<HTMLElement>("[data-slot=table-container]") ?? null)
-  }, [])
   return (
     <div ref={wrap} id="wave-table" className="relative w-full max-w-xl">
       <DataTable
@@ -55,10 +51,9 @@ function TableDemo() {
         data={rows}
         pagination={false}
         toolbar="none"
-        bodyClassName="[&>[data-slot=table-container]]:max-h-90 [&>[data-slot=table-container]]:overflow-y-auto [&>[data-slot=table-container]]:[scrollbar-width:none] [&>[data-slot=table-container]::-webkit-scrollbar]:hidden"
+        pinHead
+        pinFirst
       />
-      <ScrollEdge target={scroller} side="outside" edge="right" corner="var(--radius-xl)" className="absolute inset-y-0 left-full w-2.5" />
-      <ScrollEdge target={scroller} side="outside" axis="x" edge="bottom" corner="var(--radius-xl)" className="absolute inset-x-0 top-full h-2.5" />
     </div>
   )
 }
