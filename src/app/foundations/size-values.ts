@@ -43,8 +43,6 @@ const sizeGroups: { label: string; tokens: [string, string][] }[] = [
       ["size-thumb", "Long side of the Slider thumb"],
       ["size-tick", "Slider major tick, Stepper mark"],
       ["size-step", "Stepper, one mark to the next"],
-      ["size-beak", "Tooltip beak width"],
-      ["size-beak-tuck", "How far the beak tucks under"],
       ["size-tooltip-y", "Tooltip padding on one line"],
       ["size-tooltip-y-stacked", "Tooltip padding, stacked"],
       ["size-focus", "Keyboard outline width"],

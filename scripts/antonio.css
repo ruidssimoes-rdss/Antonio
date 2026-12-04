@@ -207,10 +207,7 @@
   --size-tick: 7px;
   /* Stepper down: one step's mark to the next (24, 4, the line, 4). */
   --size-step: 75px;
-  /* Tooltip: the beak's width and how far it tucks under the bubble; the
-     bubble's padding on one line and stacked (a hint). */
-  --size-beak: 22px;
-  --size-beak-tuck: 1.75px;
+  /* Tooltip: the bubble's padding on one line and stacked (a hint). */
   --size-tooltip-y: 5px;
   --size-tooltip-y-stacked: 7px;
   /* Focus E: the keyboard outline's width. */
