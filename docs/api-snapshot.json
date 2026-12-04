@@ -3343,13 +3343,21 @@
     ]
   },
   "scroll-progress.tsx": {
+    "edgeGutter": null,
     "PageScrollProgress": null,
     "rippleDelay": null,
     "ScrollEdge": [
+      "axis",
       "className",
-      "target"
+      "corner",
+      "corners",
+      "edge",
+      "side",
+      "target",
+      "userOnly"
     ],
     "ScrollProgress": [
+      "corner",
       "gutter",
       "ticks",
       "viewportRef"
@@ -3357,7 +3365,10 @@
     "ScrollTicks": [
       "axis",
       "className",
-      "target"
+      "corner",
+      "corners",
+      "target",
+      "userOnly"
     ]
   },
   "search-input.tsx": {

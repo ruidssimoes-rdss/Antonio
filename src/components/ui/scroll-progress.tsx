@@ -210,12 +210,36 @@ function useScrollTicks(el: HTMLElement | null, axis: Axis = "y") {
   return { state, visible }
 }
 
-// The ticks for an element that scrolls, placed by the caller: inside a
-// positioned box that holds the element. Nothing shows while it fits.
-function ScrollTicks({ target, axis = "y", className }: { target: HTMLElement | null; axis?: Axis; className?: string }) {
-  const { state, visible } = useScrollTicks(target, axis)
-  if (!state.overflow) return null
-  return <Ticks count={state.count} index={state.index} visible={visible} axis={axis} className={className} />
+// The waveform scroll for an element that scrolls, placed by the caller
+// inside a positioned box that holds the element (since 4 Dec the wave, on
+// the inner edge: right for y, bottom for x). Nothing shows while it fits.
+function ScrollTicks({
+  target,
+  axis = "y",
+  corner,
+  corners,
+  userOnly,
+  className,
+}: {
+  target: HTMLElement | null
+  axis?: Axis
+  corner?: string
+  corners?: "both" | "end" | "none"
+  userOnly?: boolean
+  className?: string
+}) {
+  return (
+    <ScrollEdge
+      target={target}
+      side="inside"
+      axis={axis}
+      edge={axis === "y" ? "right" : "bottom"}
+      corner={corner}
+      corners={corners}
+      userOnly={userOnly}
+      className={className}
+    />
+  )
 }
 
 // Wraps any scrolling area. className and props go on the outer box, which
@@ -229,10 +253,11 @@ function ScrollProgress({
   viewportRef,
   gutter = false,
   ticks = true,
+  corner,
   ...props
-}: ComponentProps<"div"> & { viewportRef?: Ref<HTMLDivElement>; gutter?: boolean; ticks?: boolean }) {
+}: ComponentProps<"div"> & { viewportRef?: Ref<HTMLDivElement>; gutter?: boolean; ticks?: boolean; corner?: string }) {
   const [viewport, setViewport] = useState<HTMLDivElement | null>(null)
-  const { state, visible } = useScrollTicks(viewport)
+  const { state } = useScrollTicks(viewport)
   const setRefs = useMergedRefs(setViewport, viewportRef)
 
   return (
@@ -253,13 +278,10 @@ function ScrollProgress({
       >
         {children}
       </div>
-      {ticks && state.overflow && (
-        <Ticks
-          count={state.count}
-          index={state.index}
-          visible={visible}
-          className="absolute top-1/2 right-1 -translate-y-1/2"
-        />
+      {/* The waveform scroll on the area's inner right edge (corner: the
+          radius of the frame it sits in, when it fills one). */}
+      {ticks && (
+        <ScrollEdge target={viewport} side="inside" edge="right" corner={corner} className="absolute inset-y-0 right-0 w-1.5" />
       )}
     </div>
   )
@@ -314,6 +336,7 @@ function ScrollEdge({
   axis = "y",
   edge = axis === "y" ? "left" : "bottom",
   corners = "both",
+  userOnly = false,
   className,
 }: {
   target: HTMLElement | null
@@ -330,6 +353,9 @@ function ScrollEdge({
   // Which ends of the edge meet a rounded corner: both, or only the end (a
   // list under a search field meets the frame's corners at the bottom only).
   corners?: "both" | "end" | "none"
+  // Only scrolls the reader makes move it (wheel, touch, keys, a drag), not
+  // the list's own jumps (a chat landing on a new message).
+  userOnly?: boolean
   className?: string
 }) {
   const [overflow, setOverflow] = useState(false)
@@ -396,6 +422,10 @@ function ScrollEdge({
     const range = () => (across ? target.scrollHeight - target.clientHeight : target.scrollWidth - target.clientWidth)
     let last = position()
     let lastOther = other()
+    let touched = 0
+    const touch = () => {
+      touched = performance.now()
+    }
     let energy = 0
     let frame = 0
     let running = false
@@ -428,18 +458,22 @@ function ScrollEdge({
       last = now
       lastOther = nowOther
       if (moved === 0 || movedOther > moved) return
+      if (userOnly && performance.now() - touched > 400) return
       energy = Math.min(1.5, energy + moved * edgeGain)
       if (!running) {
         running = true
         frame = requestAnimationFrame(draw)
       }
     }
+    const inputs = ["wheel", "touchmove", "pointerdown", "keydown"] as const
     target.addEventListener("scroll", onScroll, { passive: true })
+    for (const name of inputs) target.addEventListener(name, touch, { passive: true })
     return () => {
       target.removeEventListener("scroll", onScroll)
+      for (const name of inputs) target.removeEventListener(name, touch)
       cancelAnimationFrame(frame)
     }
-  }, [target, count, across, side])
+  }, [target, count, across, side, userOnly])
 
   // The way the ticks grow: away from the frame outside, into it inside.
   const grows =

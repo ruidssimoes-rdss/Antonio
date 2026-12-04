@@ -58,9 +58,7 @@ function ScrollBar({
       axis={orientation === "vertical" ? "y" : "x"}
       className={cn(
         "absolute",
-        orientation === "vertical"
-          ? "top-1/2 right-1 -translate-y-1/2"
-          : "bottom-1 left-1/2 -translate-x-1/2",
+        orientation === "vertical" ? "inset-y-0 right-0 w-1.5" : "inset-x-0 bottom-0 h-1.5",
         className
       )}
     />

@@ -343,7 +343,7 @@ const marks: Mark[] = [
     "blocks/sign-in",
   ]),
   // Scroll Progress's edge ticks, on App Shell's panel edge (Rui's frame).
-  ...blockAudit("updated", ["library/scroll-progress", "library/app-shell"]),
+  ...blockAudit("updated", ["library/scroll-progress", "library/app-shell", "library/select", "library/combobox", "library/command", "library/scroll-area", "library/textarea", "library/message-scroller"]),
   // Data Table's pinned first column and head, focus columns and selection;
   // Page Header Actions' More list (from the composition stress test).
   ...blockAudit("updated", ["library/data-table", "library/page-header"]),

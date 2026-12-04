@@ -1891,7 +1891,7 @@ function AppShell({
   )
 
   const page = (
-    <ScrollProgress className="min-h-0 flex-1" viewportRef={setMainRefs}>
+    <ScrollProgress className="min-h-0 flex-1" viewportRef={setMainRefs} corner="var(--radius-lg)">
       <div
         className={cn(
           "flex min-h-full flex-col gap-6 p-6 @3xl/app-shell:p-8",

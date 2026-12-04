@@ -36,7 +36,7 @@ function Textarea({
           )}
           {...props}
         />
-        <ScrollTicks target={area} className="absolute top-1/2 right-1.5 -translate-y-1/2" />
+        <ScrollTicks target={area} corner="var(--radius-lg)" className="absolute inset-y-0 right-0 w-1.5" />
       </div>
     )
   }
