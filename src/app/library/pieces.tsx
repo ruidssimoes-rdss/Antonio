@@ -467,27 +467,33 @@ import { AppShell } from "@/components/ui/app-shell"
   <Lesson />
 </AppShell>
 
-// A real app: the screen's own block in the sidebar (folded, its icon opens
-// it in a Popover, its marks under it), a sidebar that folds (the top row's
-// toggle or Cmd+B, kept per id), the next step pinned at the foot, the
-// scroll area for the page, the phone's dock, and the app's own words.
-import { BookOpenIcon, HomeIcon, SettingsIcon, SurfboardIcon } from "@/components/icons"
+// A real app: a section with pages (the tree opens it in place; folded,
+// hovering its icon shows them), the theme switch at the strip's end,
+// Settings and the account at the foot, the next step pinned at the foot of
+// the panel, the scroll area for the page, the phone's dock, and the app's
+// own words.
+import { BookOpenIcon, HomeIcon, SettingsIcon } from "@/components/icons"
 
 <AppShell
   id="mare-course"
-  foldable
   brand={{ name: "Maré", logo: <AsteriskIcon /> }}
   nav={[
     { label: "Today", icon: HomeIcon, href: "/" },
-    { label: "Lessons", icon: BookOpenIcon, href: "/lessons", active: true },
+    {
+      label: "Lessons",
+      icon: BookOpenIcon,
+      href: "/lessons",
+      items: [
+        { label: "Safety on the beach", href: "/lessons/safety" },
+        { label: "Reading the waves", href: "/lessons/waves", active: true },
+      ],
+    },
   ]}
-  settings={{ label: "Settings", icon: SettingsIcon, href: "/settings" }}
-  sidebarContent={{
-    label: "Learn to surf",
-    icon: SurfboardIcon,
-    children: <CourseTracker />,
-    folded: <CourseMarks />,
-  }}
+  stripEnd={<ThemeToggle />}
+  foot={[
+    { label: "Settings", icon: SettingsIcon, href: "/settings" },
+    { label: "Rita Sousa", initials: "RS", href: "/profile" },
+  ]}
   footer={<NextLesson />}
   scrollRef={scrollRef}
   phoneLayout={{ layout: "dock" }}
@@ -550,18 +556,21 @@ import { PageHeader, PageHeaderContent, PageHeaderRow, PageHeaderTitle } from "@
 </div>`,
     use: [
       "Strip is the default: the sidebar sits on the page colour with no border, the panel on --sheet is the only surface. Inside it no surfaces stack: sections sit on thin rules, tables keep their frame.",
+      "Strip's top strip sits above the panel, on the page colour: the mark over the sidebar, then over the panel the fold button and the breadcrumb (the current section, then the current page), Search 240 wide and centred on the panel (Cmd+K), and stripEnd (a theme switch) at its end. The panel starts 12 under it, corner 6.",
+      "Strip's sidebar is a tree, 224 wide: a nav item with items is a section that opens in place, its pages 12 in, one section open at a time. Once a page is current the other sections go quiet. The nav starts level with the panel's top and scrolls on its own, the current page brought into view.",
+      "Strip folds to a rail of icons (the fold button or Cmd+B, kept per shell id). A section's icon goes to its own page; hovering it shows only that section's pages beside it. Until the person folds or opens it, the sidebar is folded below 1280 and open from there. foldable={false} keeps it open.",
       "Strip pins the header (Page Header's top row) to the panel's top; the content scrolls under it and sits centred under it while it is shorter.",
-      "Strip on a phone: the panel runs edge to edge and a menu button opens the same rows in a Sheet.",
+      "Strip on a phone: the strip holds the mark, the menu, the page's name and Search; the menu opens the tree, the strip's end and the foot in a Sheet.",
       "contentAlign=\"top\" for a table or a list: it starts right under the top row at every height. Forms and messages keep the default, centred.",
       "brand.mark takes an app's own wordmark or lockup, drawn as given, 28 tall at most. Folded or on a phone the logo shows if given, else the mark is clipped to a 28 square from its start.",
       "aside docks a panel beside the content, behind one thin rule, 360 wide: a head on the top row's line (a title, one control), a body that scrolls, a foot pinned at the bottom. Below 1024 it opens as a Sheet from an icon button in the top row. It is a landmark named by its title, after the content in Tab order.",
-      "sidebarContent puts the screen's own block (a course's lessons, a long list) in the sidebar. In Strip, as the site's own sidebar on a page: the nav becomes a column of icons, names in tooltips, and the block sits beside it at full height, centred and growing from the middle, scrolling once it fills. A screen without it keeps the worded nav. Folded, its icon opens it in a Popover and folded shows a few marks under it. In Rail it sits under the nav.",
-      "foldable lets Strip fold to icons: a toggle at the start of the top row and Cmd+B, kept per shell id and folded on the first paint. Rows without an icon show their first letter; every folded row names itself in a tooltip.",
+      "sidebarContent is Rail's only: the screen's own block under the nav. In Strip, give a section items instead.",
+      "Rows without an icon show their first letter when folded; every folded row names itself in a tooltip.",
       "footer pins the next step at the foot of the main panel. A line shows above it while the content runs on under it, as the top row's rule does once scrolled; the aside's foot does the same.",
       "scrollRef hands the page the main panel's scroll area, for a page that scrolls itself (keeping a line in the middle while audio plays).",
       "phoneLayout dock: on a phone a bar at the foot holds the first four nav items and Menu, which opens the sidebar with its content as a Sheet. Both looks.",
       "labels sets every word the shell shows or reads out, English unless set; {title} and {name} are filled in.",
-      "foot takes a list of rows for the sidebar's foot, 4 apart, each a nav row (a row with a menu opens it above). A row's action is one ghost icon button at its end, its own hover and its own Tab stop after the row: the theme switch beside the account, labelled for what it does (\"Switch to Night\"). Several rows still work (a theme row, then the account). On a phone each row shows its icon only and its action stays beside it. One row, or settings, behaves as before.",
+      "foot takes a list of rows for the sidebar's foot: Settings and the account in an app (a row with initials shows them on an Avatar, folded too), Credits on a site, each a nav row (a row with a menu opens it above). A row's action is one ghost icon button at its end, its own hover and its own Tab stop after the row: the theme switch beside the account, labelled for what it does (\"Switch to Night\"). Several rows still work (a theme row, then the account). On a phone each row shows its icon only and its action stays beside it. One row, or settings, behaves as before.",
       "Once per app, around every signed in page. The brand's name and logo are props; their colour comes from the brand layer.",
       "Rail: Cmd B folds the sidebar to its icons. The brand, the nav and the account are the Sidebar's own rows, so their icons stay on one line as it folds and their names show in tooltips.",
       "The right panel for details of one thing beside its list. Esc closes it and focus goes back to the row.",

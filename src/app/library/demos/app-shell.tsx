@@ -11,9 +11,6 @@ import {
   BookOpenIcon,
   CalendarIcon,
   ChevronDownIcon,
-  CircleCheckIcon,
-  CircleDashedIcon,
-  CircleDotIcon,
   CircleUserIcon,
   HomeIcon,
   MessagesIcon,
@@ -24,7 +21,6 @@ import {
   SchoolIcon,
   SettingsIcon,
   SunIcon,
-  SurfboardIcon,
   TrashIcon,
   UploadIcon,
   UserIcon,
@@ -544,76 +540,39 @@ const course = [
   { title: "Your first green wave", minutes: 40 },
 ]
 
-// The course in the sidebar: three lessons done, the fourth next.
-function CourseTracker({ done, onPick }: { done: number; onPick: (index: number) => void }) {
-  return (
-    <div className="flex flex-col gap-2.5">
-      <Text variant="quiet">
-        {done} of {course.length} done
-      </Text>
-      <NavList hover="sidebar" aria-label="Lessons in Learn to surf">
-        {course.map((lesson, index) => {
-          const Icon = index < done ? CircleCheckIcon : index === done ? CircleDotIcon : CircleDashedIcon
-          return (
-            <NavItem
-              key={lesson.title}
-              look="plain"
-              render={<button type="button" />}
-              active={index === done}
-              onClick={() => onPick(index)}
-              className="text-left"
-            >
-              <Icon className={index > done ? "text-muted-foreground" : undefined} />
-              <span className="truncate">{lesson.title}</span>
-            </NavItem>
-          )
-        })}
-      </NavList>
-    </div>
-  )
-}
-
-// Folded, the course is a column of marks: done, next and to come.
-function CourseMarks({ done }: { done: number }) {
-  return (
-    <div aria-hidden="true" className="flex flex-col items-center gap-1.5">
-      {course.map((lesson, index) => (
-        <span
-          key={lesson.title}
-          className={cn(
-            "size-1.5 rounded-full",
-            index < done ? "bg-muted-foreground" : index === done ? "bg-foreground" : "bg-border"
-          )}
-        />
-      ))}
-    </div>
-  )
-}
-
-// Sidebar content, fold and footer: a course beside the nav, the sidebar
-// folding to icons (the toggle or Cmd+B), the next step pinned at the
-// foot. On a phone the dock holds the nav and Menu opens the sidebar.
+// The tree, fold and footer: Lessons opens in place to show the course's
+// lessons, folded the Lessons icon shows them on hover, the next step is
+// pinned at the foot. On a phone the dock holds the nav and Menu opens the
+// sidebar.
 function SidebarContentDemo() {
   const [current, setCurrent] = React.useState("Lessons")
   const [open, setOpen] = React.useState(3)
   const lesson = course[open]
+  const nav = studentNav(current).map((item) => ({
+    ...item,
+    active: item.label === current && item.label !== "Lessons",
+    onSelect: () => setCurrent(item.label),
+    items:
+      item.label === "Lessons"
+        ? course.map((each, index) => ({
+            label: each.title,
+            active: current === "Lessons" && index === open,
+            onSelect: () => {
+              setCurrent("Lessons")
+              setOpen(index)
+            },
+          }))
+        : undefined,
+  }))
   return (
-    <Row label="Sidebar content, fold and footer" id="sidebar-content">
+    <Row label="Tree, fold and footer" id="sidebar-content">
       <StripBox>
         <AppShell
           id="mare-course-demo"
-          foldable
           brand={{ name: "Maré", logo: <AsteriskIcon /> }}
-          nav={studentNav(current).map((item) => ({ ...item, onSelect: () => setCurrent(item.label) }))}
+          nav={nav}
           settings={{ label: "Settings", icon: SettingsIcon }}
-          header={<SimpleTopRow section="Lessons" page="Learn to surf" />}
           contentAlign="top"
-          sidebarContent={{
-            label: "Learn to surf",
-            icon: SurfboardIcon,
-            children: <CourseTracker done={3} onPick={setOpen} />,
-            folded: <CourseMarks done={3} />,
-          }}
           footer={
             <div className="flex items-center justify-between gap-3">
               <Text variant="quiet" className="min-w-0 truncate">
@@ -742,6 +701,9 @@ const portuguese: Partial<AppShellLabels> = {
   panelWidth: "Largura do painel",
   account: "Conta: {name}",
   section: "Secção: {name}",
+  sectionOpen: "{name}, aberta",
+  sectionClosed: "{name}, fechada",
+  breadcrumb: "Trilho",
 }
 
 // Labels: every word the shell shows or reads out, set in Portuguese.
