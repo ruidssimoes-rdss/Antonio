@@ -32,17 +32,16 @@ function TooltipTrigger(props: AsChild<TooltipPrimitive.Trigger.Props>) {
 // The beak: 22 by 8, hanging down from a tooltip placed on top, turned for
 // the other sides. It sits 1px plus its outline onto the tooltip's edge, so
 // its outline continues the border and its fill covers the border where the
-// beak opens: no seam.
+// beak opens: no seam. The inline sides use logical offsets and turn the
+// other way in right to left text, so the beak still points at the trigger.
 function TooltipBeak() {
   return (
-    <TooltipPrimitive.Arrow className="group/beak absolute z-50 flex items-center justify-center data-[side=bottom]:bottom-[calc(100%-var(--size-beak-tuck))] data-[side=bottom]:h-2 data-[side=bottom]:w-(--size-beak) data-[side=inline-end]:right-[calc(100%-var(--size-beak-tuck))] data-[side=inline-end]:h-(--size-beak) data-[side=inline-end]:w-2 data-[side=inline-start]:left-[calc(100%-var(--size-beak-tuck))] data-[side=inline-start]:h-(--size-beak) data-[side=inline-start]:w-2 data-[side=left]:left-[calc(100%-var(--size-beak-tuck))] data-[side=left]:h-(--size-beak) data-[side=left]:w-2 data-[side=right]:right-[calc(100%-var(--size-beak-tuck))] data-[side=right]:h-(--size-beak) data-[side=right]:w-2 data-[side=top]:top-[calc(100%-var(--size-beak-tuck))] data-[side=top]:h-2 data-[side=top]:w-(--size-beak)">
+    <TooltipPrimitive.Arrow className="group/beak absolute flex items-center justify-center data-[side=bottom]:bottom-[calc(100%-var(--size-beak-tuck))] data-[side=bottom]:h-2 data-[side=bottom]:w-(--size-beak) data-[side=inline-end]:end-[calc(100%-var(--size-beak-tuck))] data-[side=inline-end]:h-(--size-beak) data-[side=inline-end]:w-2 data-[side=inline-start]:start-[calc(100%-var(--size-beak-tuck))] data-[side=inline-start]:h-(--size-beak) data-[side=inline-start]:w-2 data-[side=left]:left-[calc(100%-var(--size-beak-tuck))] data-[side=left]:h-(--size-beak) data-[side=left]:w-2 data-[side=right]:right-[calc(100%-var(--size-beak-tuck))] data-[side=right]:h-(--size-beak) data-[side=right]:w-2 data-[side=top]:top-[calc(100%-var(--size-beak-tuck))] data-[side=top]:h-2 data-[side=top]:w-(--size-beak)">
       <svg
-        width="22"
-        height="8"
         viewBox="0 0 31 11"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="shrink-0 group-data-[side=bottom]/beak:rotate-180 group-data-[side=inline-end]/beak:rotate-90 group-data-[side=inline-start]/beak:-rotate-90 group-data-[side=left]/beak:-rotate-90 group-data-[side=right]/beak:rotate-90"
+        className="h-2 w-(--size-beak) shrink-0 group-data-[side=bottom]/beak:rotate-180 group-data-[side=inline-end]/beak:rotate-90 group-data-[side=inline-end]/beak:rtl:-rotate-90 group-data-[side=inline-start]/beak:-rotate-90 group-data-[side=inline-start]/beak:rtl:rotate-90 group-data-[side=left]/beak:-rotate-90 group-data-[side=right]/beak:rotate-90"
       >
         <path
           className="fill-[color-mix(in_oklab,var(--tooltip)_55%,var(--background))]"
@@ -92,13 +91,16 @@ function TooltipContent({
         collisionAvoidance={collisionAvoidance}
         collisionPadding={collisionPadding}
         anchor={anchor}
+        // Keeps the beak off the rounded corners when the tooltip slides
+        // along an edge of the screen.
+        arrowPadding={8}
         className="isolate z-50"
       >
         <TooltipPrimitive.Popup
           {...reducedScope}
           data-slot="tooltip-content"
           className={cn(
-            "z-50 w-fit max-w-xs rounded-lg border border-tooltip-border/80 bg-tooltip/55 bg-(image:--grain) px-2.5 text-xs text-tooltip-foreground shadow-2xs shadow-antonio-990/5 backdrop-blur-(--blur-glass) dark:shadow-none **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm **:data-[slot=kbd]:bg-muted! **:data-[slot=kbd]:text-muted-foreground!",
+            "w-fit max-w-xs rounded-lg border border-tooltip-border/80 bg-tooltip/55 bg-(image:--grain) px-2.5 text-xs text-tooltip-foreground shadow-2xs shadow-antonio-990/5 backdrop-blur-(--blur-glass) dark:shadow-none **:data-[slot=kbd]:rounded-sm **:data-[slot=kbd]:bg-muted! **:data-[slot=kbd]:text-muted-foreground!",
             // Grows from its trigger (growFromTrigger in use-genie.ts).
             growFromTrigger,
             hint
@@ -110,8 +112,8 @@ function TooltipContent({
         >
           {hint ? (
             <>
-              <span className="font-medium">{children}</span>
-              <span className="text-muted-foreground">{hint}</span>
+              <div className="font-medium">{children}</div>
+              <div className="text-muted-foreground">{hint}</div>
             </>
           ) : (
             <>
