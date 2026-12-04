@@ -203,11 +203,13 @@ function DropdownMenuSubTrigger({
   )
 }
 
+// A submenu sits beside its menu, 4 clear of its edge, its first row level
+// with the row that opened it (the paper's 6 padding and 1 border).
 function DropdownMenuSubContent({
   align = "start",
   alignOffset = -7,
   side = "right",
-  sideOffset = 0,
+  sideOffset = 11,
   className,
   ...props
 }: React.ComponentProps<typeof DropdownMenuContent>) {
