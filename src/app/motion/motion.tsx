@@ -345,18 +345,18 @@ bg-tooltip/55 bg-(image:--grain) backdrop-blur-[6px] border-tooltip-border/80
   },
   {
     slug: "ticks-ripple",
-    name: "Ticks ripple",
+    name: "Scroll wave",
     icon: RulerIcon,
-    why: "Scroll ticks arrive from where the reader is and leave from the ends.",
+    why: "Scrolling sends energy into the edge: ticks swell around where the reader is, then settle flat.",
     Art: TicksArt,
     Stage: TicksDemo,
     code: `/* scroll-progress.tsx */
-${src.ripple}
+${src.wave}
 
-/* Each tick fades on its own: 150 in, 300 out, hidden 800ms
-   after the last change. The Slider ruler does the same from
-   the thumb's nearest tick. Reduced motion: no transition. */`,
-    usedBy: ["scroll-progress", "scroll-area", "command", "message-scroller", "textarea", "split-view", "slider"],
+/* Every frame each tick eases toward its goal, so fast scrolls
+   never stutter. One axis per swipe. Reduced motion: the bell
+   shows while scrolling, no ripple, no easing. */`,
+    usedBy: ["scroll-progress", "scroll-area", "select", "combobox", "command", "data-table", "app-shell", "message-scroller", "textarea", "split-view"],
   },
   {
     slug: "sidebar-give-back",

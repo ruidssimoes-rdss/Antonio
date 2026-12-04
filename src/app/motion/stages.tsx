@@ -489,8 +489,8 @@ function TooltipStage() {
 function TicksStage({ names }: { names: string[] }) {
   const box = useRef<HTMLDivElement>(null)
 
-  // Three scrolls a short way apart; the ticks ripple in from the current
-  // one and, 800ms after the last, ripple out from the far ends.
+  // Three scrolls a short way apart: each sends energy into the edge, and
+  // the wave swells where the list is, then settles flat.
   useReplay(() => {
     const viewport = box.current?.querySelector<HTMLElement>("[data-slot=scroll-progress-viewport]")
     if (!viewport) return
@@ -721,7 +721,7 @@ const reducedRules = [
   ["Overlays growing", "The fade stays, the grow from 0.96 goes."],
   ["Spinners", "The same look, slowed to a 3s cycle."],
   ["Drum", "Only the active word shows; nothing rolls, nothing blurs."],
-  ["Scroll ticks", "Appear and leave with no transition."],
+  ["Scroll wave", "Shows while scrolling, with no ripple and no easing."],
   ["Sidebar give back, preview width, code panel", "Jump to the new size."],
   ["Sidebar scroll to the current page", "Placed at once, no glide."],
   ["Library tiles", "Do not wake: the miniature stays still on hover and focus."],

@@ -1820,7 +1820,7 @@
       "name": "scroll-progress",
       "type": "registry:ui",
       "title": "Scroll Progress",
-      "description": "A scroll area whose scrollbar is a column of ticks that shows while in use.",
+      "description": "A scroll area with António's waveform scroll: ticks on its edge that swell with the scroll's speed and settle flat at rest.",
       "dependencies": [
         "cn@^0.5.2"
       ],
