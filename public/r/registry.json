@@ -220,6 +220,7 @@
         "@antonio/brand-mark",
         "@antonio/button",
         "@antonio/command",
+        "@antonio/context-menu",
         "@antonio/dropdown-menu",
         "@antonio/hover-card",
         "@antonio/kbd",

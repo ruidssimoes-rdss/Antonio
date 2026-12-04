@@ -350,6 +350,8 @@ const marks: Mark[] = [
   // Orb review fixes: pointer guards, context loss, the still gradient
   // without WebGL, clicks pass through.
   ...blockAudit("updated", ["library/orb"]),
+  // App Shell's brand.menu: a menu on the mark (right click or long press).
+  ...blockAudit("updated", ["library/app-shell"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where
