@@ -5,17 +5,26 @@ import { theme } from "./theme"
 import { countUses, sources } from "./uses"
 
 // The Layout page's facts, read at build time: the shell's class strings
-// from site-shell.tsx, the page column's from the Foundations route, the
+// from App Shell's Strip (app-shell.tsx, which the site uses), the page column's from the Foundations route, the
 // numbers those classes make (a step is 4px), the breakpoints and container
 // sizes from Tailwind's theme.css, and uses counted in src.
 
 const read = (path: string) => readFileSync(join(/*turbopackIgnore: true*/ process.cwd(), path), "utf8")
 
-// The first className string after an anchor in a file.
+// The first className string after an anchor in a file, plain or the
+// first string in a cn().
 function classAfter(source: string, anchor: string) {
   const at = source.indexOf(anchor)
   if (at === -1) return ""
-  return /className="([^"]+)"/.exec(source.slice(at))?.[1] ?? ""
+  return /className=(?:"([^"]+)"|\{cn\(\s*"([^"]+)")/.exec(source.slice(at))?.slice(1).find(Boolean) ?? ""
+}
+
+// Every class string in a stretch of a file, joined (a cn() with branches).
+function classesBetween(source: string, from: string, to: string) {
+  const start = source.indexOf(from)
+  const end = source.indexOf(to, start)
+  if (start === -1 || end === -1) return ""
+  return [...source.slice(start, end).matchAll(/"([^"]*)"/g)].map((match) => match[1]).join(" ")
 }
 
 // The classes that size, space or shape a region: display (hidden, block),
@@ -24,48 +33,52 @@ function classAfter(source: string, anchor: string) {
 function shapeClasses(classes: string) {
   return classes
     .split(/\s+/)
-    .filter((name) => /^(?:[\w-]+:)*(?:hidden$|block$|border$|rounded|m[xy]?-|p[xytblr]?-|gap-|w-|h-|max-w-)/.test(name))
+    .filter((name) => /^(?:[\w@/-]+:)*(?:hidden$|block$|border$|rounded|m[xy]?-|p[xytblr]?-|gap-|w-|h-|max-w-)/.test(name))
     .join(" ")
 }
 
 // The px a class makes, 4 a step: step(classes, "md:p") reads md:p-3 as 12.
-function step(classes: string, utility: string) {
-  const match = new RegExp(`(?:^|\\s)${utility.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-([\\d.]+)(?=\\s|$)`).exec(classes)
+// last takes the last one, where a cn() lists one per branch.
+function step(classes: string, utility: string, last = false) {
+  const pattern = new RegExp(`(?:^|\\s)${utility.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}-([\\d.]+)(?=\\s|$)`, "g")
+  const matches = [...classes.matchAll(pattern)]
+  const match = last ? matches.at(-1) : matches[0]
   return match ? Number(match[1]) * 4 : NaN
 }
 
 function readLayout() {
   const { size, radius, breakpoints } = theme()
-  const shellSource = read("src/app/site-shell.tsx")
+  const shellSource = read("src/components/ui/app-shell.tsx")
   const routeSource = read("src/app/foundations/[slug]/page.tsx")
   const tailwind = read("node_modules/tailwindcss/theme.css")
   const css = read("src/app/globals.css")
 
   const raw = {
-    shell: classAfter(shellSource, "return (\n    <div"),
-    sidebar: classAfter(shellSource, "data-site-side"),
-    panel: classAfter(shellSource, 'data-slot="site-panel"'),
+    shell: classAfter(shellSource, "inert={takeoverOpen || (panelFull && panelOpen)}"),
+    sidebar: classesBetween(shellSource, "const column = cn(", ")\n"),
+    panel: classAfter(shellSource, 'data-slot="app-shell-panel"'),
     header: classAfter(shellSource, 'data-slot="app-shell-top"'),
-    content: classAfter(shellSource, "onScrollCapture"),
+    content: classesBetween(shellSource, "onScrollCapture", 'data-slot="app-shell-content"'),
     page: classAfter(routeSource, "data-page-content"),
-    sheet: classAfter(shellSource, "<SheetContent"),
+    sheet: classAfter(shellSource, 'side="left"\n              closeLabel={labels.close}'),
   }
 
   const page = size["size-page"]
-  const shellPad = step(raw.shell, "md:p")
-  const shellGap = step(raw.shell, "md:gap")
-  const rail = step(raw.sidebar, "md:w")
-  const sidebar = step(raw.sidebar, "lg:w")
+  const shellPad = step(raw.shell, "p")
+  const shellGap = step(raw.shell, "gap")
+  const rail = step(raw.sidebar, "group-data-folded/app-shell:w")
+  const sidebar = step(raw.sidebar, "w")
   const corner = /rounded-([\w-]+)/.exec(raw.panel)?.[1]
   const panelCorner = corner ? (radius[`radius-${corner}`] ?? NaN) : NaN
-  const headerTop = step(raw.header, "md:pt")
-  const headerBottom = step(raw.header, "md:pb")
+  const wide = "@3xl/app-shell:"
+  const headerTop = step(raw.header, `${wide}pt`)
+  const headerBottom = step(raw.header, `${wide}pb`)
   const headerBottomPhone = step(raw.header, "pb")
-  const contentTop = step(raw.content, "md:pt")
-  const contentBottom = step(raw.content, "md:pb")
+  const contentTop = step(raw.content, `${wide}pt`)
+  const contentBottom = step(raw.content, `${wide}pb`, true)
   const gutterPhone = step(raw.content, "px")
-  const gutter = step(raw.content, "md:px")
-  const border = raw.panel.includes("md:border") ? 1 : 0
+  const gutter = step(raw.content, `${wide}px`)
+  const border = /(?:^|\s)border(?=\s|$)/.test(raw.panel) ? 1 : 0
 
   // At the frame's 1440 window: the panel and the page inside it, and the
   // window from which the page reaches its cap.
@@ -95,11 +108,16 @@ function readLayout() {
 
   const rows = [
     { prefix: "sm:", from: sm, changes: "Grids go to 2 and 3 columns, dialog footers to a row", uses: prefixUses("sm") },
-    { prefix: "md:", from: md, changes: `The sidebar rail and shell padding appear; ${gutter} gutters`, uses: prefixUses("md") },
-    { prefix: "lg:", from: lg, changes: `The full ${sidebar} sidebar`, uses: prefixUses("lg") },
+    { prefix: "md:", from: md, changes: `The sidebar appears, as its ${rail} rail; ${gutter} gutters`, uses: prefixUses("md") },
+    { prefix: "lg:", from: lg, changes: "Search shows as a field in the top strip", uses: prefixUses("lg") },
     ...breakpoints
       .filter(({ name }) => !["sm", "md", "lg"].includes(name))
-      .map(({ name, px }) => ({ prefix: `${name}:`, from: px, changes: "", uses: prefixUses(name) })),
+      .map(({ name, px }) => ({
+        prefix: `${name}:`,
+        from: px,
+        changes: name === "xl" ? `The full ${sidebar} sidebar, unless the reader folded it` : "",
+        uses: prefixUses(name),
+      })),
   ].map((row) => ({ ...row, changes: row.uses === 0 ? "No uses" : row.changes }))
 
   const sheetWidth = step(raw.sheet, "w")
@@ -107,7 +125,7 @@ function readLayout() {
   // App Shell's content: the first string in the cn() after its page's ScrollProgress.
   const appShell = read("src/components/ui/app-shell.tsx")
   const appContent = /className=\{cn\(\s*"([^"]+)"/.exec(appShell.slice(appShell.indexOf("const page = (")))?.[1] ?? ""
-  const wide = /max-w-(\w+)/.exec(blockClasses)?.[1] ?? ""
+  const blockWide = /max-w-(\w+)/.exec(blockClasses)?.[1] ?? ""
   // The page column is used by the Foundations route too: it counts here,
   // since it is a real use and not a class shown as text.
   const pageClass = "max-w-(--size-page)"
@@ -117,9 +135,9 @@ function readLayout() {
     { surface: "Site pages", width: String(page), classes: pageClass, uses: pageUses },
     {
       surface: "Blocks, marketing",
-      width: String(containers[wide]),
+      width: String(containers[blockWide]),
       classes: blockClasses,
-      uses: countUses(new RegExp(`max-w-${wide}(?![\\w-])`, "g"), ["src/components/blocks"]),
+      uses: countUses(new RegExp(`max-w-${blockWide}(?![\\w-])`, "g"), ["src/components/blocks"]),
     },
     { surface: "App Shell content", width: "fluid", classes: shapeClasses(appContent), uses: undefined },
     {
@@ -180,11 +198,11 @@ function readLayout() {
       uses: queries.length,
     },
     widths,
-    blockWidth: containers[wide],
-    blockClass: `max-w-${wide}`,
+    blockWidth: containers[blockWide],
+    blockClass: `max-w-${blockWide}`,
     libraryNav: size["size-library-nav"],
     libraryNavUses: countUses(/--size-library-nav/g),
-    sidebarClass: `lg:w-${sidebar / 4}`,
+    sidebarClass: `w-${sidebar / 4}`,
   }
 }
 

@@ -157,6 +157,8 @@ type AppShellNavItem = {
   // A group title: items with the same group sit under it, in the sidebar
   // and in the phone's switcher, in the order they come.
   group?: string
+  /** A mark after the row's name (New, Updated). */
+  badge?: React.ReactNode
   /** A section's pages (Strip): the section opens in place to show them, and folded its icon shows them on hover. */
   items?: AppShellNavItem[]
 }
@@ -248,6 +250,19 @@ const appShellLabels = {
 type AppShellLabels = Record<keyof typeof appShellLabels, string>
 
 const LabelsContext = React.createContext<AppShellLabels>(appShellLabels)
+
+// An app's own link (Next's Link) for the nav's rows, and its own way to go
+// to an address (the router's push) for Search; plain links and a full load
+// otherwise.
+type AppShellLink = React.ComponentType<React.ComponentProps<"a"> & { href: string }>
+const RoutingContext = React.createContext<{ link?: AppShellLink; navigate?: (href: string) => void }>({})
+
+function useLinkRender() {
+  const { link: Link } = React.useContext(RoutingContext)
+  return function linkTo(href?: string) {
+    return Link && href && href !== "#" ? <Link href={href} /> : undefined
+  }
+}
 
 function fill(text: string, values: Record<string, string>) {
   return text.replace(/\{(\w+)\}/g, (whole, key: string) => values[key] ?? whole)
@@ -672,10 +687,10 @@ function AppShellAccountMenu({ account }: { account: AppShellAccount }) {
 }
 
 // Go to a section: its own handler, or its address.
-function goTo(item: AppShellNavItem | undefined) {
+function goTo(item: AppShellNavItem | undefined, navigate?: (href: string) => void) {
   if (!item) return
   if (item.onSelect) item.onSelect()
-  else if (item.href) window.location.assign(item.href)
+  else if (item.href) (navigate ?? ((href: string) => window.location.assign(href)))(item.href)
 }
 
 // The account's Menu from a 44 avatar button, for the phone's top bar.
@@ -824,12 +839,14 @@ function PanelHead({
 
 // Strip: one nav row, no icon, its count as plain text at the end.
 function StripNavRow({ item, onPicked, className }: { item: AppShellNavItem; onPicked?: () => void; className?: string }) {
-  const { label, href = "#", active, count, onSelect } = item
+  const { label, href = "#", active, count, badge, onSelect } = item
+  const link = useLinkRender()
   return (
     <NavItem
       look="plain"
       className={className}
       href={href}
+      render={link(href)}
       active={active}
       onClick={(event) => {
         if (onSelect) {
@@ -840,6 +857,7 @@ function StripNavRow({ item, onPicked, className }: { item: AppShellNavItem; onP
       }}
     >
       <span className="truncate">{label}</span>
+      {badge && <span className="ml-auto flex shrink-0 items-center">{badge}</span>}
       {count && <NavItemTrailing>{count}</NavItemTrailing>}
     </NavItem>
   )
@@ -971,6 +989,7 @@ function StripSectionRow({
   const { label, href, active, count, items, onSelect } = item
   const hasPages = Boolean(items && items.length > 0)
   const current = active && !currentPage([item])
+  const link = useLinkRender()
   return (
     <>
       <NavItem
@@ -978,7 +997,7 @@ function StripSectionRow({
         href={href ?? "#"}
         active={current}
         aria-expanded={hasPages ? open : undefined}
-        render={href || !hasPages ? undefined : <button type="button" />}
+        render={href || !hasPages ? link(href) : <button type="button" />}
         onClick={(event) => {
           if (onSelect) {
             event.preventDefault()
@@ -1147,8 +1166,10 @@ function pick(item: AppShellNavItem) {
 function RailSection({ item }: { item: AppShellNavItem }) {
   const pages = item.items ?? []
   const current = item.active || pages.some((page) => page.active)
+  const link = useLinkRender()
+  const to = item.href ?? pages[0]?.href ?? "#"
   const row = (
-    <NavItem look="plain" href={item.href ?? pages[0]?.href ?? "#"} active={current} aria-label={item.label} onClick={pick(item)} className={railRow} />
+    <NavItem look="plain" href={to} render={link(to)} active={current} aria-label={item.label} onClick={pick(item)} className={railRow} />
   )
   if (pages.length === 0)
     return (
@@ -1244,6 +1265,20 @@ function StripSearch({ onSearch }: { onSearch: () => void }) {
   )
 }
 
+function CrumbLink({ href, onClick, children }: { href: string; onClick: (event: React.MouseEvent) => void; children: React.ReactNode }) {
+  const { link: Link } = React.useContext(RoutingContext)
+  const className = "underline-offset-4 hover:underline"
+  return Link ? (
+    <Link href={href} onClick={onClick} className={className}>
+      {children}
+    </Link>
+  ) : (
+    <a href={href} onClick={onClick} className={className}>
+      {children}
+    </a>
+  )
+}
+
 // The breadcrumb: the current section, then the current page. A section
 // with its own page links to it.
 function StripCrumbs({ nav, breadcrumb }: { nav: AppShellNavItem[]; breadcrumb?: React.ReactNode }) {
@@ -1257,9 +1292,9 @@ function StripCrumbs({ nav, breadcrumb }: { nav: AppShellNavItem[]; breadcrumb?:
       <ol className="flex min-w-0 items-center gap-1.5 text-sm">
         <li className="min-w-0 truncate text-foreground">
           {page && section.href ? (
-            <a href={section.href} onClick={pick(section)} className="underline-offset-4 hover:underline">
+            <CrumbLink href={section.href} onClick={pick(section)}>
               {section.label}
-            </a>
+            </CrumbLink>
           ) : (
             <span aria-current={page ? undefined : "page"}>{section.label}</span>
           )}
@@ -1434,6 +1469,8 @@ function AppShell({
   foldable = true,
   stripEnd,
   breadcrumb,
+  linkComponent,
+  onNavigate,
   labels: labelsSet,
   mainAs: Main = "main",
   className,
@@ -1479,6 +1516,10 @@ function AppShell({
   // Added. Strip: the sidebar folds to icons from a toggle at the start of
   // the top row and Cmd+B, kept per shell id and folded on the first paint.
   foldable?: boolean
+  /** The app's own link for the nav's rows (Next's Link), so a row goes there without a full load. */
+  linkComponent?: AppShellLink
+  /** The app's own way to go to an address (the router's push), for Search. */
+  onNavigate?: (href: string) => void
   /** Strip: the top strip's end, after Search (a theme switch). On a phone it sits over the menu's foot. */
   stripEnd?: React.ReactNode
   /** Strip: the top strip's breadcrumb in place of the one drawn from the nav (the current section, then the current page). */
@@ -1492,6 +1533,7 @@ function AppShell({
   children: React.ReactNode
 }) {
   const labels = React.useMemo(() => ({ ...appShellLabels, ...labelsSet }), [labelsSet])
+  const routing = React.useMemo(() => ({ link: linkComponent, navigate: onNavigate }), [linkComponent, onNavigate])
   // The main scroll area: the shell's own (the foot's line) and the page's.
   const [mainViewport, setMainViewport] = React.useState<HTMLDivElement | null>(null)
   const setMainRefs = useMergedRefs(setMainViewport, scrollRef)
@@ -1958,7 +2000,7 @@ function AppShell({
     )
     const go = (item: AppShellNavItem) => {
       setSearching(false)
-      goTo(item)
+      goTo(item, onNavigate)
     }
     // The sidebar's width, folded or open, on both the strip's first column
     // and the sidebar under it, so the two move as one.
@@ -2004,6 +2046,7 @@ function AppShell({
     ]
     return (
       <LabelsContext.Provider value={labels}>
+      <RoutingContext.Provider value={routing}>
       <div
         ref={root}
         data-slot="app-shell"
@@ -2186,6 +2229,7 @@ function AppShell({
 
         {overlays}
       </div>
+      </RoutingContext.Provider>
       </LabelsContext.Provider>
     )
   }

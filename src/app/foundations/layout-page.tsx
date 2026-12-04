@@ -47,9 +47,9 @@ function LayoutPage() {
     { mark: "page", name: "Page", value: `max ${l.page}` },
   ]
   const regions = [
-    { name: "Shell", classes: l.regions.shell, job: `${l.shellPad} around, ${l.shellGap} between the sidebar and the panel, from md` },
-    { name: "Sidebar", classes: l.regions.sidebar, job: `Hidden below md, a ${l.rail} rail from md, ${l.sidebar} from lg` },
-    { name: "Panel", classes: l.regions.panel, job: `The one surface. ${l.panelCorner} corner and a border from md, edge to edge below` },
+    { name: "Shell", classes: l.regions.shell, job: `${l.shellPad} around, ${l.shellGap} between the top strip, the sidebar and the panel` },
+    { name: "Sidebar", classes: l.regions.sidebar, job: `Hidden below md, a ${l.rail} rail until xl, ${l.sidebar} from xl unless folded` },
+    { name: "Panel", classes: l.regions.panel, job: `The one surface, ${l.panelCorner} corner and a border, at every width` },
     { name: "Header", classes: l.regions.header, job: "Breadcrumb and search. Its border shows only once the page scrolls" },
     { name: "Content", classes: l.regions.content, job: `${l.gutterPhone} gutters on phones, ${l.gutter} from md` },
     { name: "Page", classes: l.regions.page, job: `${l.page} at most, centred. Binds from a ${l.capFrom} window` },
@@ -68,12 +68,12 @@ function LayoutPage() {
         facts={[
           { label: "Page", value: String(l.page) },
           { label: "Gutters", value: `${l.gutterPhone}, ${l.gutter} from md` },
-          { label: "Sidebar", value: `${l.sidebar} from lg` },
+          { label: "Sidebar", value: `${l.sidebar} from xl` },
         ]}
       />
 
       <MarkScope>
-        <Section title="The shell" caption="This page, to scale, measured from the shell in site-shell.tsx. Hover a region.">
+        <Section title="The shell" caption="This page, to scale, measured from App Shell, which the site uses. Hover a region.">
           <ListAndStage
             list={
               <SideList
@@ -191,7 +191,7 @@ function LayoutPage() {
 
       <CodeNotes
         items={[
-          `The header pads with pb-${l.headerBottomPhone / 4} and md:pb-${l.headerBottom / 4}, ${l.headerBottomPhone} and ${l.headerBottom}. With its 1px border they make ${l.headerBottomPhone + 1} and ${l.headerBottom + 1}, but the numbers are off the scale.`,
+          `The header pads with pb-${l.headerBottomPhone / 4} and @3xl/app-shell:pb-${l.headerBottom / 4}, ${l.headerBottomPhone} and ${l.headerBottom}. With its 1px border they make ${l.headerBottomPhone + 1} and ${l.headerBottom + 1}, but the numbers are off the scale.`,
           l.libraryNavUses === 0
             ? `One nav width: the site sidebar is ${l.sidebarClass}, ${l.sidebar}. --size-library-nav, ${l.libraryNav}, is left from the old Library nav and nothing uses it.`
             : `Two nav widths: the site sidebar is ${l.sidebarClass}, ${l.sidebar}, and the Library nav is --size-library-nav, ${l.libraryNav}.`,
