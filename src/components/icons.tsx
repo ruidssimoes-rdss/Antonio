@@ -1048,6 +1048,18 @@ function LabelPillIcon(props: IconProps) {
   )
 }
 
+function PrismLightIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M7.983 4.169 L11.258 11.628 C11.49 12.157 11.102 12.75 10.525 12.75 L3.975 12.75 C3.398 12.75 3.01 12.157 3.242 11.628 L6.517 4.169 C6.798 3.531 7.702 3.531 7.983 4.169 Z" />
+      <line x1="1.75" y1="10" x2="4.578" y2="8.586" />
+      <line x1="9.75" y1="8.25" x2="14.25" y2="5.75" />
+      <line x1="9.75" y1="8.25" x2="14.25" y2="8.5" />
+      <line x1="9.75" y1="8.25" x2="14.25" y2="11.25" />
+    </Icon>
+  )
+}
+
 function LayersIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -2671,6 +2683,7 @@ export {
   KpiCardIcon,
   LabelPillIcon,
   LayersIcon,
+  PrismLightIcon,
   LayoutBentoIcon,
   LayoutCardsIcon,
   LayoutDashboardIcon,

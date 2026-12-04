@@ -47,6 +47,7 @@ import { Popover, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigge
 import { DataTable, createDataTableColumns, dataTableSelectColumn } from "@/components/ui/data-table"
 import { DatePicker } from "@/components/ui/date-picker"
 import { PeriodPicker } from "@/components/ui/period-picker"
+import { GlassMark } from "@/components/ui/glass-mark"
 import { HalftoneField } from "@/components/ui/halftone-field"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
 import { Diff } from "@/components/ui/diff"
@@ -324,6 +325,10 @@ function OrbMini({ awake }: MiniatureProps) {
 }
 
 // Still at rest; awake, it drifts.
+function GlassMarkMini({ awake }: MiniatureProps) {
+  return <GlassMark size={64} label="" speed={awake ? 1 : 0} interactive={false} className="size-28" />
+}
+
 function HalftoneFieldMini({ awake }: MiniatureProps) {
   return <HalftoneField seed="mare" speed={awake ? 1 : 0} className="h-28 w-48 rounded-xl border" />
 }
@@ -3130,6 +3135,7 @@ const miniatures: Record<string, Miniature> = {
   menu: MenuMini,
   slider: SliderMini,
   orb: OrbMini,
+  "glass-mark": GlassMarkMini,
   "halftone-field": HalftoneFieldMini,
   spinner: SpinnerMini,
   switch: SwitchMini,

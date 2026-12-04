@@ -83,6 +83,7 @@ import {
   SearchFieldIcon,
   SegmentedControlIcon,
   SelectAllIcon,
+  PrismLightIcon,
   SphereIcon,
   SelectBoxIcon,
   SelectedRowIcon,
@@ -153,6 +154,7 @@ import { CopyButtonDemo } from "./demos/copy-button"
 import { DataTableDemo } from "./demos/data-table"
 import { DatePickerDemo } from "./demos/date-picker"
 import { PeriodPickerDemo } from "./demos/period-picker"
+import { GlassMarkDemo } from "./demos/glass-mark"
 import { HalftoneFieldDemo } from "./demos/halftone-field"
 import { DocumentViewerDemo } from "./demos/document-viewer"
 import { DescriptionListDemo } from "./demos/description-list"
@@ -1876,6 +1878,27 @@ import { Input } from "@/components/ui/input"
       "Any set of fields sent together. Group related fields in a fieldset with a legend.",
       "Check on submit, show each error under its field and move focus to the first one. After that, recheck each field as it changes.",
       "Put the main action last, with Cancel beside it.",
+    ],
+  },
+  {
+    slug: "glass-mark",
+    name: "Glass Mark",
+    group: "Display",
+    icon: PrismLightIcon,
+    description: "António's mark as five lit glass pills with slow weather inside, and a light that follows the pointer.",
+    Demo: GlassMarkDemo,
+    code: `import { GlassMark } from "@/components/ui/glass-mark"
+
+// Fills its box and centres the mark, about a third of the box.
+<GlassMark className="aspect-video w-full" />
+
+// A set size in px; speed 0 holds it still.
+<GlassMark size={96} className="size-48" />
+<GlassMark speed={0} interactive={false} className="size-48" />`,
+    use: [
+      "One per screen, as the picture in a hero or the docs home. It moves from load, like the Orb.",
+      "Its colours are the mark's: --logo-1 to --logo-5, with the page and the ink for light and shade, Day and Night.",
+      "Never as a loading state: use Spinner.",
     ],
   },
   {

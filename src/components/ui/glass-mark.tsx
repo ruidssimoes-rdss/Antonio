@@ -3,23 +3,71 @@
 import * as React from "react"
 
 import { cn } from "cn"
-import { AntonioMark } from "@/components/antonio-mark"
 import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 
-// Glass mark: António's mark on Get started's left half, each pill a small
-// lit glass body. Inside every pill two layers of slow grey weather drift and
-// shift against each other as the pointer moves, so the glass has depth;
-// specks twinkle in the front layer; each pill shadows the one behind it
-// past the cut; a highlight follows the pointer like a lamp and the weather
-// stirs faster near it. The geometry is the mark's own (five 8 by 20 pills,
-// the front cut 1.2 clear), so it still reads as the logo.
+// Glass Mark: António's mark as five small lit glass bodies. Inside every
+// pill two layers of slow grey weather drift and shift against each other as
+// the pointer moves, so the glass has depth; specks twinkle in the front
+// layer; each pill shadows the one behind it past the cut; a highlight
+// follows the pointer like a lamp and the weather stirs faster near it. The
+// geometry is the mark's own (five 8 by 20 pills on a 24 box, each cut 1.2
+// clear of the one in front), so it still reads as the mark. The pills move
+// too: a slow wave runs front to back and they lean toward the light.
 // Colours come from the theme: the pills are --logo-1 to --logo-5; light is
 // --background in Day and --foreground in Night (the Night ceiling); the deep
-// side is the other one. Drawn on the GPU with plain WebGL.
+// side is the other one. Drawn on the GPU with plain WebGL. It fills its box
+// and centres the mark in it; size sets the mark in px, or it takes about a
+// third of the box.
 // Motion: a named exception like the Orb, it moves from load. It pauses off
-// screen and in a hidden tab. Reduced motion draws one still frame. Without
-// WebGL, or while the browser has taken the graphics context away, the plain
-// mark shows. The plain mark also holds the first paint until the glass draws.
+// screen and in a hidden tab. Reduced motion, or speed 0, draws one still
+// frame. Without WebGL, or while the browser has taken the graphics context
+// away, the plain mark shows; it also holds the first paint until the glass
+// draws.
+
+type GlassMarkProps = Omit<React.ComponentProps<"div">, "children"> & {
+  // The mark's side in px. Left out, it takes 36 percent of the box's
+  // shorter side.
+  size?: number
+  // Animation speed, 1 is the calm default; 0 holds it still.
+  speed?: number
+  // The light follows the pointer and the weather stirs under it.
+  interactive?: boolean
+  // Read by screen readers. Empty hides it from them.
+  label?: string
+}
+
+const GAP = 1.2
+const PILLS = [0, 4, 8, 12, 16]
+
+// The plain mark, for the first paint and without WebGL.
+function PlainMark({ id, className, style }: { id: string; className?: string; style?: React.CSSProperties }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={className} style={style}>
+      <defs>
+        {PILLS.slice(1).map((x, i) => (
+          <mask key={x} id={`${id}-cut${i + 1}`} maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28">
+            <rect x="-2" y="-2" width="28" height="28" fill="white" />
+            <rect x={PILLS[i] - GAP} y={2 - GAP} width={8 + 2 * GAP} height={20 + 2 * GAP} rx={4 + GAP} fill="black" />
+          </mask>
+        ))}
+      </defs>
+      {PILLS.map((x, i) => ({ x, i }))
+        .reverse()
+        .map(({ x, i }) => (
+          <rect
+            key={x}
+            x={x}
+            y={2}
+            width={8}
+            height={20}
+            rx={4}
+            mask={i ? `url(#${id}-cut${i})` : undefined}
+            style={{ fill: `var(--logo-${i + 1})` }}
+          />
+        ))}
+    </svg>
+  )
+}
 
 const vertexSource = `
 attribute vec2 aPos;
@@ -42,6 +90,7 @@ uniform vec3 uPill[5];
 uniform vec3 uLight;
 uniform vec3 uDeep;
 uniform float uNight;
+uniform vec2 uShift[5];
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) {
@@ -62,18 +111,19 @@ void main() {
   vec2 q = (fc - uOrigin) / uScale;
   if (q.x < -1.0 || q.x > 25.0 || q.y < 0.0 || q.y > 24.0) { gl_FragColor = vec4(0.0); return; }
   float d[5];
-  d[0] = pill(4.0, q); d[1] = pill(8.0, q); d[2] = pill(12.0, q); d[3] = pill(16.0, q); d[4] = pill(20.0, q);
+  for (int i = 0; i < 5; i++) d[i] = pill(4.0 + 4.0 * float(i), q - uShift[i]);
   // Each pill is cut 1.2 clear of every pill in front of it.
-  float crisp = 1e9; vec3 base = uPill[0]; float cx = 4.0; float id = 0.0; float behind = 1e3;
+  float crisp = 1e9; vec3 base = uPill[0]; float cx = 4.0; float id = 0.0; float behind = 1e3; vec2 shift = vec2(0.0);
   for (int i = 0; i < 5; i++) {
     float s = d[i]; float prev = 1e3;
     for (int j = 0; j < 5; j++) { if (j < i) s = max(s, 1.2 - d[j]); if (j == i - 1) prev = d[j]; }
-    if (s < crisp) { crisp = s; base = uPill[i]; cx = 4.0 + 4.0 * float(i); id = float(i); behind = prev; }
+    if (s < crisp) { crisp = s; base = uPill[i]; cx = 4.0 + 4.0 * float(i); id = float(i); behind = prev; shift = uShift[i]; }
   }
   float a = clamp(0.5 - crisp * uScale, 0.0, 1.0);
   if (a <= 0.0) { gl_FragColor = vec4(0.0); return; }
 
-  vec2 r = (q - vec2(cx, clamp(q.y, 6.0, 18.0))) / 4.0;
+  vec2 qs = q - shift;
+  vec2 r = (qs - vec2(cx, clamp(qs.y, 6.0, 18.0))) / 4.0;
   float rl = min(length(r), 0.999);
   float h = sqrt(1.0 - rl * rl);
   float edge = 1.0 - h;
@@ -141,6 +191,7 @@ const uniformNames = [
   "uLight",
   "uDeep",
   "uNight",
+  "uShift",
 ] as const
 
 type Look = { pills: number[]; light: number[]; deep: number[]; night: number }
@@ -185,13 +236,22 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
   return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null
 }
 
-// The mark's size on the canvas: 188 from lg (the Figma frame), 96 under it.
-const markSize = () => (window.matchMedia("(min-width: 64rem)").matches ? 188 : 96)
+const finite = (value: number | undefined, fallback: number) =>
+  value !== undefined && Number.isFinite(value) ? value : fallback
 
-function GlassMark({ className }: { className?: string }) {
+function GlassMark({ size, speed = 1, interactive = true, label = "António", className, style, ...props }: GlassMarkProps) {
+  const id = `gm${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`
   const rootRef = React.useRef<HTMLDivElement>(null)
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const reduced = useReducedMotion()
+  // The props the draw loop reads without restarting.
+  const settings = React.useRef({ size, speed: finite(speed, 1), interactive })
+  React.useEffect(() => {
+    settings.current = { size, speed: finite(speed, 1), interactive }
+  })
+  const still = reduced || finite(speed, 1) <= 0
+  // The box's shorter side, for the plain mark before the glass draws.
+  const [box, setBox] = React.useState(0)
   // Drawn: the glass has painted, so the plain mark under it can go.
   const [drawn, setDrawn] = React.useState(false)
   // Bumped when a lost context comes back, to build the drawing again.
@@ -236,6 +296,21 @@ function GlassMark({ className }: { className?: string }) {
     // The lamp eases after the pointer; at rest it drifts above the mark.
     const lamp = { x: 0, y: 0, near: 0.35 }
     let phase = 0
+    let wave = 0
+    // Each pill's shift in mark units: a slow wave runs front to back, and
+    // they lean toward the light, the front pill most.
+    const shift = new Float32Array(10)
+    const place = () => {
+      const half = 12 * scale
+      const lx = Math.max(-1, Math.min(1, (lamp.x - (originX + half)) / half))
+      const ly = Math.max(-1, Math.min(1, (lamp.y - (originY + half)) / half))
+      for (let i = 0; i < 5; i++) {
+        const k = 1 - i * 0.15
+        const w = wave - i * 0.55
+        shift[i * 2] = lx * 0.35 * k * lamp.near + Math.sin(w * 0.7) * 0.12
+        shift[i * 2 + 1] = Math.sin(w) * 0.45 + ly * 0.3 * k * lamp.near
+      }
+    }
     let frame = 0
     let last = 0
     let visible = true
@@ -250,7 +325,9 @@ function GlassMark({ className }: { className?: string }) {
         canvas.height = height
       }
       gl.viewport(0, 0, width, height)
-      scale = (markSize() / 24) * ratio
+      const side = Math.min(canvas.clientWidth, canvas.clientHeight)
+      setBox(side)
+      scale = ((settings.current.size ?? side * 0.36) / 24) * ratio
       originX = width / 2 - 12 * scale
       originY = height / 2 - 12 * scale
       if (!lamp.x && !lamp.y) {
@@ -271,6 +348,7 @@ function GlassMark({ className }: { className?: string }) {
       gl.uniform3fv(u.uLight, look.light)
       gl.uniform3fv(u.uDeep, look.deep)
       gl.uniform1f(u.uNight, look.night)
+      gl.uniform2fv(u.uShift, shift)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
       setDrawn(true)
     }
@@ -282,7 +360,7 @@ function GlassMark({ className }: { className?: string }) {
       last = stamp
       let tx: number
       let ty: number
-      if (pointer.on) {
+      if (pointer.on && settings.current.interactive) {
         tx = pointer.x
         ty = pointer.y
       } else {
@@ -292,9 +370,11 @@ function GlassMark({ className }: { className?: string }) {
       }
       lamp.x = ease(lamp.x, tx, dt, 6)
       lamp.y = ease(lamp.y, ty, dt, 6)
-      lamp.near = ease(lamp.near, pointer.on ? 1 : 0.35, dt, 3)
+      lamp.near = ease(lamp.near, pointer.on && settings.current.interactive ? 1 : 0.35, dt, 3)
       pointer.speed = ease(pointer.speed, 0, dt, 6)
-      phase += dt * (0.35 + lamp.near * 0.9 + Math.min(pointer.speed, 40) * 0.03)
+      phase += dt * settings.current.speed * (0.6 + lamp.near * 1.1 + Math.min(pointer.speed, 40) * 0.03)
+      wave += dt * settings.current.speed * 1.1
+      place()
       draw()
       frame = requestAnimationFrame(tick)
     }
@@ -303,7 +383,7 @@ function GlassMark({ className }: { className?: string }) {
       cancelAnimationFrame(frame)
       last = 0
       if (lost) return
-      if (reduced) return draw()
+      if (still) return draw()
       if (visible && !document.hidden) frame = requestAnimationFrame(tick)
     }
 
@@ -312,7 +392,7 @@ function GlassMark({ className }: { className?: string }) {
 
     const sizeWatch = new ResizeObserver(() => {
       resize()
-      if (reduced && !lost) draw()
+      if (still && !lost) draw()
     })
     sizeWatch.observe(canvas)
 
@@ -327,7 +407,7 @@ function GlassMark({ className }: { className?: string }) {
 
     const refresh = () => {
       look = readLook(root, toRgb)
-      if (reduced && !lost) draw()
+      if (still && !lost) draw()
     }
     const themeWatch = new MutationObserver(refresh)
     themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] })
@@ -338,7 +418,7 @@ function GlassMark({ className }: { className?: string }) {
     // The pointer moves the lamp and stirs the weather; it never blocks a
     // scroll or a click.
     const onMove = (event: PointerEvent) => {
-      if (reduced) return
+      if (still || !settings.current.interactive) return
       const box = canvas.getBoundingClientRect()
       const x = (event.clientX - box.left) * ratio
       const y = (event.clientY - box.top) * ratio
@@ -381,11 +461,19 @@ function GlassMark({ className }: { className?: string }) {
         gl.deleteShader(fragment)
       }
     }
-  }, [reduced, generation])
+  }, [still, generation])
 
+  const side = size ?? box * 0.36
   return (
-    <div ref={rootRef} role="img" aria-label="António" className={cn("relative flex items-center justify-center", className)}>
-      <AntonioMark size={188} className={cn("max-lg:size-24", drawn && "invisible")} />
+    <div
+      ref={rootRef}
+      data-slot="glass-mark"
+      {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
+      className={cn("relative flex items-center justify-center", className)}
+      style={style}
+      {...props}
+    >
+      <PlainMark id={id} className={cn("shrink-0", (drawn || !side) && "invisible")} style={{ width: side, height: side }} />
       <canvas ref={canvasRef} aria-hidden className={cn("absolute inset-0 size-full", !drawn && "invisible")} />
     </div>
   )
