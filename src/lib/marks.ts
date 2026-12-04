@@ -350,6 +350,8 @@ const marks: Mark[] = [
   // Orb review fixes: pointer guards, context loss, the still gradient
   // without WebGL, clicks pass through.
   ...blockAudit("updated", ["library/orb"]),
+  // App Shell's brand.menu: a menu on the mark (right click or long press).
+  ...blockAudit("updated", ["library/app-shell"]),
   // Meter and Progress review: blocks round honestly, Progress spans its
   // row and spaces like Meter, both follow reduced motion.
   ...blockAudit("updated", ["library/meter", "library/progress"]),
