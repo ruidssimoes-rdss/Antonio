@@ -275,8 +275,12 @@ const edgePitch = 6
 const edgeTick = 3
 const edgeWidest = 6
 
-function edgeWidth(distance: number) {
-  return Math.max(0, edgeWidest - Math.ceil(Math.max(0, distance - 0.5) / 2))
+// The bump's peak grows with how far the list has left its top: nothing at
+// the top, 6 wide once it has scrolled growOver.
+const growOver: "screen" | "list" = "screen"
+
+function edgeWidth(distance: number, peak: number) {
+  return Math.max(0, peak - Math.ceil(Math.max(0, distance - 0.5) / 2))
 }
 
 function ScrollEdge({ target, className }: { target: HTMLElement | null; className?: string }) {
@@ -284,6 +288,7 @@ function ScrollEdge({ target, className }: { target: HTMLElement | null; classNa
   const box = useRef<HTMLDivElement>(null)
   const [height, setHeight] = useState(0)
   const [progress, setProgress] = useState(0)
+  const [grown, setGrown] = useState(0)
 
   useEffect(() => {
     const element = box.current
@@ -298,7 +303,9 @@ function ScrollEdge({ target, className }: { target: HTMLElement | null; classNa
     if (!target) return
     const update = () => {
       const range = target.scrollHeight - target.clientHeight
-      setProgress(range > 1 ? Math.min(1, Math.max(0, target.scrollTop / range)) : 0)
+      const at = range > 1 ? Math.min(1, Math.max(0, target.scrollTop / range)) : 0
+      setProgress(at)
+      setGrown(growOver === "list" ? at : Math.min(1, target.scrollTop / Math.max(1, target.clientHeight)))
     }
     update()
     target.addEventListener("scroll", update, { passive: true })
@@ -316,7 +323,7 @@ function ScrollEdge({ target, className }: { target: HTMLElement | null; classNa
       className={cn("pointer-events-none flex flex-col items-end justify-between", className)}
     >
       {Array.from({ length: count }, (_, i) => {
-        const width = visible ? edgeWidth(Math.abs(i - centre)) : 0
+        const width = visible ? edgeWidth(Math.abs(i - centre), Math.ceil(edgeWidest * grown)) : 0
         return (
           <span
             key={i}
