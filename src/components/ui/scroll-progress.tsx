@@ -313,19 +313,24 @@ function ScrollEdge({ target, className }: { target: HTMLElement | null; classNa
       ref={box}
       aria-hidden="true"
       data-slot="scroll-progress-edge"
-      className={cn(
-        "pointer-events-none flex flex-col items-end justify-between transition-opacity motion-reduce:transition-none",
-        visible ? "opacity-100 duration-quick" : "opacity-0 duration-move",
-        className
-      )}
+      className={cn("pointer-events-none flex flex-col items-end justify-between", className)}
     >
-      {Array.from({ length: count }, (_, i) => (
-        <span
-          key={i}
-          style={{ width: edgeWidth(Math.abs(i - centre)) }}
-          className="h-0.75 shrink-0 rounded-full bg-muted-foreground/40"
-        />
-      ))}
+      {Array.from({ length: count }, (_, i) => {
+        const width = visible ? edgeWidth(Math.abs(i - centre)) : 0
+        return (
+          <span
+            key={i}
+            // Each tick grows out of the edge as the place reaches it and
+            // sinks back as it passes, so the bump swells where the reader is
+            // instead of sliding; out of use, every tick sinks back to the edge.
+            style={{ width }}
+            className={cn(
+              "h-0.75 shrink-0 rounded-full bg-muted-foreground/40 transition-[width] motion-reduce:transition-none",
+              width > 0 ? "duration-move ease-drum" : "duration-move ease-even"
+            )}
+          />
+        )
+      })}
     </div>
   )
 }
