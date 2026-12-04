@@ -352,6 +352,8 @@ const marks: Mark[] = [
   ...blockAudit("updated", ["library/orb"]),
   // App Shell's brand.menu: a menu on the mark (right click or long press).
   ...blockAudit("updated", ["library/app-shell"]),
+  // Submenus sit beside their menu, 4 clear, not over its edge.
+  ...blockAudit("updated", ["library/context-menu", "library/menu", "library/menubar"]),
   // Meter and Progress review: blocks round honestly, Progress spans its
   // row and spaces like Meter, both follow reduced motion.
   ...blockAudit("updated", ["library/meter", "library/progress"]),

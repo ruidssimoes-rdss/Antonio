@@ -17,7 +17,7 @@ import {
   ContextMenuGroup,
   ContextMenuItem,
   ContextMenuSeparator,
-  ContextMenuShortcut,
+  ContextMenuLabel,
   ContextMenuSub,
   ContextMenuSubContent,
   ContextMenuSubTrigger,
@@ -87,6 +87,7 @@ function SiteMarkMenu() {
         </ContextMenuSubTrigger>
         <ContextMenuSubContent>
           <ContextMenuGroup>
+            <ContextMenuLabel>{name} version</ContextMenuLabel>
             <ContextMenuItem
               onClick={() =>
                 fetch(svg)
@@ -97,24 +98,20 @@ function SiteMarkMenu() {
             >
               <CopyIcon />
               Copy as SVG
-              <ContextMenuShortcut>{name}</ContextMenuShortcut>
             </ContextMenuItem>
             <ContextMenuItem onClick={() => download(svg)}>
               <DownloadIcon />
               Download SVG
-              <ContextMenuShortcut>{name}</ContextMenuShortcut>
             </ContextMenuItem>
             <ContextMenuItem onClick={() => download(`/brand/antonio-mark-${theme}-1024.png`)}>
               <DownloadIcon />
               Download PNG
-              <ContextMenuShortcut>{name}</ContextMenuShortcut>
             </ContextMenuItem>
           </ContextMenuGroup>
           <ContextMenuSeparator />
           <ContextMenuItem onClick={() => copy(css)}>
             <PaletteIcon />
             Copy colours as CSS
-            <ContextMenuShortcut>{name}</ContextMenuShortcut>
           </ContextMenuItem>
         </ContextMenuSubContent>
       </ContextMenuSub>

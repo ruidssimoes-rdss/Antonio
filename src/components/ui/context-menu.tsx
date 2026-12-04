@@ -165,15 +165,24 @@ function ContextMenuSubTrigger({
   )
 }
 
+// A submenu sits beside its menu, 4 clear of its edge, its first row level
+// with the row that opened it (the paper's 6 padding and 1 border).
 function ContextMenuSubContent({
   className,
+  align = "start",
+  alignOffset = -7,
+  side = "right",
+  sideOffset = 11,
   ...props
 }: React.ComponentProps<typeof ContextMenuContent>) {
   return (
     <ContextMenuContent
       data-slot="context-menu-sub-content"
       className={cn("w-auto min-w-24", className)}
-      side="right"
+      align={align}
+      alignOffset={alignOffset}
+      side={side}
+      sideOffset={sideOffset}
       {...props}
     />
   )
