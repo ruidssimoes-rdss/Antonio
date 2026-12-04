@@ -110,6 +110,8 @@
   --color-antonio-990: var(--antonio-990);
   --shadow-paper: var(--paper-shadow);
   --shadow-thumb: var(--thumb-shadow);
+  /* Data Table pinFirst: the thin rule at the pinned column's edge once the rest has scrolled under it. */
+  --shadow-pinned-edge: inset -1px 0 0 var(--border);
   /* Radius steps from --radius (6), as stock does, where a whole multiple
      keeps the step's value exactly. The rest are not whole multiples of 6
      (2, 4, 5, 16, 20), and a multiplier like 0.667 would land a fraction
@@ -193,6 +195,8 @@
   /* Rows: a row in a menu, select, combobox or list, and the hover mark
      that slides from row to row. A menu's group label. */
   --size-row: 28px;
+  /* Data Table pinHead: the most a table's own frame takes before its rows scroll inside it (the window less the top row and controls). */
+  --size-table-pinned: calc(100dvh - 9rem);
   --size-row-label: 26px;
   /* Small pills: the header tabs, the Library's view switch, the icon
      lab's buttons and the Slider's value tag. */

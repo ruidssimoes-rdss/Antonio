@@ -342,6 +342,9 @@ const marks: Mark[] = [
     "blocks/site-nav",
     "blocks/sign-in",
   ]),
+  // Data Table's pinned first column and head, focus columns and selection;
+  // Page Header Actions' More list (from the composition stress test).
+  ...blockAudit("updated", ["library/data-table", "library/page-header"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where
