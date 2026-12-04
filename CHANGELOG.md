@@ -15,14 +15,14 @@ Version 2.0.0
 
 - **Glass Mark**: the António mark as five lit glass pills that follow the pointer (`npx antonio-ui add glass-mark`).
 - **Scroll indicator**: a wave that swells with scroll speed replaces the tick column across sidebars, tables and menus.
-- **App Shell**: a top bar with breadcrumb and centered `⌘K` search, a section tree that folds to an icon rail, and `brand.menu` for right-click actions on the logo.
+- **App Shell**: a top bar with breadcrumb and centred `⌘K` search, a section tree that folds to an icon rail, and `brand.menu` for right-click actions on the logo.
 - **Data Table**: `pinFirst`, `pinHead`, `focusColumns` and controlled row selection (`selectedRowIds`).
 - **Pieces**: match counts on Search Input, `selected` on Card, `info` tone on Badge, `ring` and `half` fills on Status Dot, and a `chip` variant on Button.
 
 ### Updated
 
 - **Get started**: now the docs home, with the Glass Mark, one prompt for your coding agent and the commands to run yourself.
-- **Tooltip**: no beak, a `6px` trigger offset, and a `300ms` open delay with instant moves between neighboring tooltips.
+- **Tooltip**: no beak, a `6px` trigger offset, and a `300ms` open delay with instant moves between neighbouring tooltips.
 - **Submenus**: Context Menu, Menu and Menubar submenus open `4px` clear of their parent instead of over it.
 - **Progress**: fills its row, with an `8px` label gap and a `150ms` width transition.
 - **Credits**: one line per project with its licence and copyright, and each licence text once at the bottom of the page.
@@ -40,11 +40,11 @@ Version 1.0.0
 
 ### New
 
-- **Release 1.0.0**: first public release, under the MIT license.
+- **Release 1.0.0**: first public release, under the MIT licence.
 - **Document Viewer**: a document's pages under a pinned toolbar with zoom from `50%` to `300%`, rotate and full screen.
 - **Period Picker**: step through months, quarters and years, or pick a custom range.
-- **Halftone Field**: a slow drifting halftone texture in two theme colors.
-- **Chart**: `ChartMatrix`, a dot matrix chart, and two more chart colors (`--chart-6`, `--chart-7`).
+- **Halftone Field**: a slow drifting halftone texture in two theme colours.
+- **Chart**: `ChartMatrix`, a dot matrix chart, and two more chart colours (`--chart-6`, `--chart-7`).
 - **Table**: totals rows (`TableTotalRow`, Data Table `totals`) and folding row groups (`TableGroupRow`, Data Table `groupBy`).
 - **App Shell**: a half-width resizable aside, sidebar content, folding, a footer and a phone dock.
 - **Agent skill**: `npx antonio-ui add skill`, plus `/skill.md` and `/llms-full.txt`.
@@ -64,7 +64,7 @@ Version 1.0.0
 
 ### New
 
-- **Orb**: a soft turning orb in the theme's colors.
+- **Orb**: a soft turning orb in the theme's colours.
 - **Installer**: `npx antonio-ui init` and `add`, with the theme in its own file, `antonio.css`.
 - **Right panels**: a block of side panels beside a bookings table.
 
