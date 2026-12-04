@@ -2142,7 +2142,7 @@ function AppShell({
               // The sidebar's edge ticks, on the panel's left edge, the panel's
               // full height; a zero width spot that takes back the gap it adds.
               <div aria-hidden="true" className={cn("relative -mr-3 w-0 shrink-0 @max-3xl/app-shell:hidden", canFold && "group-data-folded/app-shell:hidden")}>
-                <ScrollEdge target={sidebarViewport} className="absolute inset-y-0 right-0 w-1.5" />
+                <ScrollEdge target={sidebarViewport} corner="var(--radius-lg)" className="absolute inset-y-0 right-0 w-1.5" />
               </div>
             )}
             <div

@@ -289,8 +289,20 @@ const edgeDecay = 0.9
 const edgeEase = 0.2
 const edgeRipple = 2
 
-function ScrollEdge({ target, className }: { target: HTMLElement | null; className?: string }) {
+// Where the edge it sits on curves into a corner (corner, a CSS length such
+// as "var(--radius-lg)"), the end ticks follow the curve: each sits on the
+// arc and points out along it, square to the curve.
+function cornerTurn(centre: number, radius: number) {
+  if (radius <= 0 || centre >= radius) return undefined
+  const rise = radius - centre
+  const inset = radius - Math.sqrt(radius * radius - rise * rise)
+  const angle = (Math.asin(rise / radius) * 180) / Math.PI
+  return { inset, angle }
+}
+
+function ScrollEdge({ target, corner, className }: { target: HTMLElement | null; corner?: string; className?: string }) {
   const [overflow, setOverflow] = useState(false)
+  const [radius, setRadius] = useState(0)
   const [height, setHeight] = useState(0)
   const box = useRef<HTMLDivElement>(null)
 
@@ -315,6 +327,16 @@ function ScrollEdge({ target, className }: { target: HTMLElement | null; classNa
   }, [overflow])
 
   const count = overflow && height > edgeTick ? Math.floor((height - edgeTick) / edgePitch) + 1 : 0
+
+  // The corner's radius in pixels, read from the theme.
+  useEffect(() => {
+    const element = box.current
+    if (!element || !corner) return
+    const value = getComputedStyle(element).getPropertyValue("--edge-corner").trim()
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
+    const px = value.endsWith("rem") ? parseFloat(value) * rem : parseFloat(value)
+    setRadius(Number.isFinite(px) ? px : 0)
+  }, [corner, overflow])
 
   // The wave: energy from the scroll's speed, a bell at the reader's place.
   useEffect(() => {
@@ -370,11 +392,27 @@ function ScrollEdge({ target, className }: { target: HTMLElement | null; classNa
       ref={box}
       aria-hidden="true"
       data-slot="scroll-progress-edge"
+      style={corner ? ({ "--edge-corner": corner } as CSSProperties) : undefined}
       className={cn("pointer-events-none flex flex-col items-end justify-between", className)}
     >
-      {Array.from({ length: count }, (_, i) => (
-        <span key={i} className="h-0.75 w-0 shrink-0 rounded-full bg-muted-foreground/40" />
-      ))}
+      {Array.from({ length: count }, (_, i) => {
+        // The tick's centre, from the top edge and from the bottom one.
+        const step = count > 1 ? (height - edgeTick) / (count - 1) : 0
+        const fromTop = i * step + edgeTick / 2
+        const top = cornerTurn(fromTop, radius)
+        const bottom = cornerTurn(height - fromTop, radius)
+        const turn = top ?? bottom
+        const transform = turn
+          ? `translateX(${turn.inset.toFixed(2)}px) rotate(${(top ? turn.angle : -turn.angle).toFixed(1)}deg)`
+          : undefined
+        return (
+          <span
+            key={i}
+            style={transform ? { transform, transformOrigin: "right center" } : undefined}
+            className="h-0.75 w-0 shrink-0 rounded-full bg-muted-foreground/40"
+          />
+        )
+      })}
     </div>
   )
 }
