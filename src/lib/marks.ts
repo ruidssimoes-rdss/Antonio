@@ -344,7 +344,7 @@ const marks: Mark[] = [
   ]),
   // Data Table's pinned first column and head, focus columns and selection;
   // Page Header Actions' More list (from the composition stress test).
-  ...blockAudit("updated", ["library/data-table", "library/page-header"]),
+  ...blockAudit("updated", ["library/data-table", "library/page-header", "library/app-shell"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where
