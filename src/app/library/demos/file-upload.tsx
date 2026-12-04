@@ -78,6 +78,8 @@ function UploadQueue() {
 
 function FileUploadDemo() {
   const [files, setFiles] = React.useState(startFiles)
+  const own = React.useRef<HTMLInputElement>(null)
+  const [picked, setPicked] = React.useState<string | null>(null)
   const [single, setSingle] = React.useState<{ name: string; size: number } | null>({
     name: "Instructor insurance.pdf",
     size: 182_000,
@@ -112,6 +114,26 @@ function FileUploadDemo() {
           accept=".pdf"
           className="w-105"
         />
+      </Row>
+      <Row label="Drop zone, the page's own input" id="own-input">
+        <div className="flex w-105 flex-col gap-2">
+          <FileDropZone
+            title={picked ?? "Choose a statement"}
+            hint="CSV or PDF"
+            onBrowse={() => own.current?.click()}
+            onFiles={(files) => setPicked(files[0]?.name ?? null)}
+          />
+          <input
+            ref={own}
+            type="file"
+            accept=".csv,.pdf"
+            hidden
+            onChange={(event) => {
+              setPicked(event.target.files?.[0]?.name ?? null)
+              event.target.value = ""
+            }}
+          />
+        </div>
       </Row>
       <Row label="Disabled">
         <FileDropZone disabled hint="Uploads open on Mon 7 Dec" className="w-105" />

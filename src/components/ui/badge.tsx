@@ -32,10 +32,12 @@ const badgeVariants = cva(
 
 // look "status": a status tag, the Level tag's shape (20 tall, 2 by 8,
 // corner 6, 12 at 500) on its tone at 10 percent, no border, the text in
-// the tone's colour: success, warning or destructive (red ink).
+// the tone's colour: success, warning, info (blue, a linked or neutral
+// state) or destructive (red ink).
 const statusTones = {
   success: "bg-success/10 text-success-ink",
   warning: "bg-warning/10 text-warning-ink",
+  info: "bg-info/10 text-info-ink",
   destructive: "bg-destructive/10 text-destructive-ink",
 } as const
 

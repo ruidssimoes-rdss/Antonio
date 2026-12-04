@@ -10,6 +10,9 @@ import { Progress } from "@/components/ui/progress"
 // A native file input behind a drop zone, a list of files with their size,
 // progress and errors, and a compact button for a single file. Uploading is
 // the caller's job: the pieces show whatever state they are given.
+// FileDropZone takes onBrowse when the page keeps its own file input: the
+// zone is then a button that calls onBrowse (the page opens its input), and
+// dropped files still come to onFiles.
 
 function formatBytes(bytes: number) {
   if (bytes < 1024) return `${bytes} B`
@@ -25,9 +28,11 @@ function FileDropZone({
   dragging: forceDragging,
   title = "Drop files here or browse",
   hint,
+  onBrowse,
   className,
 }: {
   onFiles?: (files: File[]) => void
+  onBrowse?: () => void
   accept?: string
   multiple?: boolean
   disabled?: boolean
@@ -40,8 +45,11 @@ function FileDropZone({
   const depth = React.useRef(0)
   const dragging = forceDragging ?? over
 
+  const Zone = onBrowse ? "button" : "label"
+
   return (
-    <label
+    <Zone
+      {...(onBrowse ? { type: "button" as const, disabled, onClick: onBrowse } : {})}
       data-slot="file-drop-zone"
       data-dragging={dragging || undefined}
       data-disabled={disabled || undefined}
@@ -64,7 +72,7 @@ function FileDropZone({
         if (files.length) onFiles?.(multiple ? files : files.slice(0, 1))
       }}
       className={cn(
-        "flex w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-control-edge px-6 py-8 text-center transition-colors duration-quick hover:bg-muted has-focus-visible:outline-(length:--size-focus) has-focus-visible:outline-offset-1 has-focus-visible:outline-ring has-focus-visible:outline-solid data-dragging:border-field-focus data-dragging:bg-selected data-disabled:pointer-events-none data-disabled:opacity-50 motion-reduce:transition-none",
+        "flex w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-control-edge px-6 py-8 text-center transition-colors duration-quick hover:bg-muted has-focus-visible:outline-(length:--size-focus) has-focus-visible:outline-offset-1 has-focus-visible:outline-ring has-focus-visible:outline-solid focus-visible:outline-(length:--size-focus) focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid data-dragging:border-field-focus data-dragging:bg-selected data-disabled:pointer-events-none data-disabled:opacity-50 motion-reduce:transition-none",
         className
       )}
     >
@@ -73,7 +81,7 @@ function FileDropZone({
       </span>
       <span className="text-sm font-medium">{dragging ? "Drop to upload" : title}</span>
       {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
-      <input
+      {!onBrowse && <input
         type="file"
         className="sr-only"
         accept={accept}
@@ -84,8 +92,8 @@ function FileDropZone({
           if (files.length) onFiles?.(files)
           event.target.value = ""
         }}
-      />
-    </label>
+      />}
+    </Zone>
   )
 }
 

@@ -77,6 +77,7 @@
   --color-success: var(--success);
   --color-success-ink: var(--success-ink);
   --color-warning-ink: var(--warning-ink);
+  --color-info-ink: var(--info-ink);
   --color-info: var(--info);
   --color-warning: var(--warning);
   --color-cobalt: var(--cobalt);
@@ -210,6 +211,8 @@
   --size-tooltip-y-stacked: 7px;
   /* Focus E: the keyboard outline's width. */
   --size-focus: 1.5px;
+  /* The edge of a ring Status Dot (not done, part done). */
+  --size-dot-ring: 1.5px;
   /* Page frame: the content width, and with its gutters (px-6 a side).
      The Library's nav column. */
   --size-page: 1280px;
@@ -264,8 +267,9 @@
    chroma, turned to hues 150, 250 and 70; in Night at its lightness, in Day
    a step darker (0.54) so they read at 4.5:1 as text. --destructive-ink is
    red text on a red tint (destructive buttons, badges, bubbles), a deeper
-   red that reads at 4.5:1 on the tint and its hover. --success-ink and
-   --warning-ink are the same for green and amber (the status Badge): Day
+   red that reads at 4.5:1 on the tint and its hover. --success-ink,
+   --warning-ink and --info-ink are the same for green, amber and blue (the
+   status Badge): Day
    0.48, Night 0.78, at 4.5:1 or more on their 10 percent tint.
    --mark-edge is the edge of the marks that have only their edge (Checkbox,
    Radio, the off Switch), at 3:1 on the page; --control-edge stays the
@@ -398,6 +402,7 @@
   --success: oklch(0.54 0.147 150);
   --success-ink: oklch(0.48 0.147 150);
   --warning-ink: oklch(0.48 0.147 70);
+  --info-ink: oklch(0.48 0.147 250);
   --info: oklch(0.54 0.147 250);
   --warning: oklch(0.54 0.147 70);
   --cobalt: oklch(0.56 0.219 263);
@@ -469,6 +474,7 @@
   --success: oklch(0.704 0.115 150);
   --success-ink: oklch(0.78 0.115 150);
   --warning-ink: oklch(0.78 0.115 70);
+  --info-ink: oklch(0.78 0.115 250);
   --info: oklch(0.704 0.115 250);
   --warning: oklch(0.704 0.115 70);
   --cobalt: oklch(0.70 0.15 263);

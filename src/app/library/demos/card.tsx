@@ -19,6 +19,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
+import { SelectableCards } from "./card-selectable"
 import { Row } from "./row"
 
 // Ericeira at dawn, drawn from the theme's tokens, as on Image Compare.
@@ -165,6 +166,9 @@ function CardDemo() {
             </Text>
           </Card>
         </div>
+      </Row>
+      <Row label="I Selectable: a click selects, a double click or Enter opens" id="selectable">
+        <SelectableCards />
       </Row>
     </>
   )

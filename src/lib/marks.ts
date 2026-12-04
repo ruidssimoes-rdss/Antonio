@@ -97,6 +97,10 @@ const f3Pieces = (kind: MarkKind, pages: string[]): Mark[] =>
 const sweep = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-03", release: "1.0.0" }))
 
+// F3's second gap list, 4 Dec 2026.
+const f3Gaps = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-04", release: "1.0.0" }))
+
 // Batch 26, 30 Nov 2026.
 const batch26 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
@@ -125,7 +129,6 @@ const marks: Mark[] = [
   // Batch 11's entries for the same pages.
   ...batch13("updated", [
     "library/hold-to-confirm",
-    "library/search-input",
     "library/slide-to-confirm",
   ]),
   // Rui's motion picks (Batch 14). These replace Batch 11's and 13's
@@ -176,7 +179,6 @@ const marks: Mark[] = [
   ...batch25("updated", [
     "library/popup",
     "library/tooltip",
-    "library/combobox",
     "library/message-scroller",
     "library/toolbar",
     "library/command",
@@ -185,8 +187,6 @@ const marks: Mark[] = [
     "library/hover-card",
     "library/navigation-menu",
     "library/sheet",
-    "library/toast",
-    "library/button",
     "library/dialog",
     "library/alert-dialog",
     "library/lightbox",
@@ -245,7 +245,6 @@ const marks: Mark[] = [
     "library/page-header",
     "library/stat-card",
     "library/field",
-    "library/checkbox",
     "library/input",
     "library/select",
     "blocks/dashboard-header",
@@ -262,7 +261,6 @@ const marks: Mark[] = [
   // entries for the same pages. Right panels keeps its Batch 35 New.
   ...batch37("updated", [
     "library/text",
-    "library/card",
     "library/alert",
     "library/skeleton",
     "library/item",
@@ -307,7 +305,21 @@ const marks: Mark[] = [
     "library/scroll-area",
     "library/scroll-progress",
     "library/trace",
+  ]),
+  // F3's second gap list: match count, Checkbox Mark, selectable Card, a
+  // searchable menu from a button, Badge info, Status Dot rings, the chip,
+  // the drop zone's own input, toasts off in print. These replace the
+  // earlier entries for the same pages.
+  ...f3Gaps("updated", [
+    "library/search-input",
+    "library/checkbox",
+    "library/card",
+    "library/combobox",
     "library/badge",
+    "library/status-dot",
+    "library/button",
+    "library/file-upload",
+    "library/toast",
   ]),
 ]
 

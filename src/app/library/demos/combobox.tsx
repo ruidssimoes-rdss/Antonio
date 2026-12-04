@@ -12,9 +12,17 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
+  ComboboxScope,
+  ComboboxSeparator,
+  ComboboxTrigger,
   ComboboxValue,
   useComboboxAnchor,
 } from "@/components/ui/combobox"
+
+import { PlusIcon, SearchIcon } from "@/components/icons"
+import { Button } from "@/components/ui/button"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+import { Combobox as ComboboxPrimitive } from "@base-ui/react"
 
 import { Row } from "./row"
 
@@ -32,6 +40,82 @@ function SchoolList() {
         )}
       </ComboboxList>
     </ComboboxContent>
+  )
+}
+
+const extras = [
+  "Board hire",
+  "Wetsuit hire",
+  "Photos from the beach",
+  "Video analysis",
+  "Transfer from Lisbon",
+  "Lunch on the beach",
+  "Private instructor",
+  "Rash vest",
+]
+
+type Extra = { value: string; create?: boolean }
+
+// A searchable menu opened from any button: the search, a scope line with
+// the count, the list, and a create row when nothing matches exactly.
+function ExtraPicker() {
+  const [value, setValue] = React.useState<string | null>(null)
+  const [query, setQuery] = React.useState("")
+  const [list, setList] = React.useState(extras)
+  const needle = query.trim().toLowerCase()
+  const found = list.filter((item) => item.toLowerCase().includes(needle))
+  const exact = list.some((item) => item.toLowerCase() === needle)
+  const items: Extra[] = [
+    ...found.map((item) => ({ value: item })),
+    ...(needle && !exact ? [{ value: query.trim(), create: true }] : []),
+  ]
+  return (
+    <Combobox<Extra>
+      items={items}
+      filter={null}
+      itemToStringLabel={(item) => item.value}
+      itemToStringValue={(item) => item.value}
+      isItemEqualToValue={(a, b) => a.value === b.value}
+      value={value ? { value } : null}
+      onValueChange={(item) => {
+        if (!item) return
+        if (item.create) setList((now) => [...now, item.value])
+        setValue(item.value)
+        setQuery("")
+      }}
+      inputValue={query}
+      onInputValueChange={setQuery}
+    >
+      <ComboboxTrigger render={<Button variant="chip" empty={!value} />}>
+        {value ?? "Add an extra"}
+      </ComboboxTrigger>
+      <ComboboxContent className="w-64">
+        <InputGroup>
+          <InputGroupAddon>
+            <SearchIcon />
+          </InputGroupAddon>
+          <ComboboxPrimitive.Input render={<InputGroupInput />} placeholder="Search extras" aria-label="Search extras" />
+        </InputGroup>
+        <ComboboxScope count={found.length}>Extras for this booking</ComboboxScope>
+        <ComboboxList>
+          {(item: Extra) =>
+            item.create ? (
+              <React.Fragment key="create">
+                {found.length > 0 && <ComboboxSeparator />}
+                <ComboboxItem value={item}>
+                  <PlusIcon className="text-muted-foreground" />
+                  <span className="truncate">Add “{item.value}” as an extra</span>
+                </ComboboxItem>
+              </React.Fragment>
+            ) : (
+              <ComboboxItem key={item.value} value={item}>
+                {item.value}
+              </ComboboxItem>
+            )
+          }
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
   )
 }
 
@@ -82,6 +166,9 @@ function ComboboxDemo() {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
+    </Row>
+    <Row label="From a button: scope, count and a create row" id="from-a-button">
+      <ExtraPicker />
     </Row>
     <Row label="Disabled">
       <Combobox items={schools}>

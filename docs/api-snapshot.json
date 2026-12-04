@@ -59,7 +59,9 @@
     ],
     "AlertDialogAction": [
       "asChild",
+      "attention",
       "className",
+      "empty",
       "focusableWhenDisabled",
       "nativeButton",
       "render",
@@ -208,7 +210,9 @@
     ],
     "AttachmentAction": [
       "asChild",
+      "attention",
       "className",
+      "empty",
       "focusableWhenDisabled",
       "nativeButton",
       "render",
@@ -349,7 +353,9 @@
     ],
     "BannerAction": [
       "asChild",
+      "attention",
       "className",
+      "empty",
       "focusableWhenDisabled",
       "nativeButton",
       "render",
@@ -427,7 +433,9 @@
   "button.tsx": {
     "Button": [
       "asChild",
+      "attention",
       "className",
+      "empty",
       "focusableWhenDisabled",
       "nativeButton",
       "render",
@@ -518,6 +526,9 @@
   "card.tsx": {
     "Card": [
       "look",
+      "onOpen",
+      "onSelect",
+      "selected",
       "size"
     ],
     "CardAction": [],
@@ -541,7 +552,9 @@
     "CarouselItem": [],
     "CarouselNext": [
       "asChild",
+      "attention",
       "className",
+      "empty",
       "focusableWhenDisabled",
       "nativeButton",
       "render",
@@ -551,7 +564,9 @@
     ],
     "CarouselPrevious": [
       "asChild",
+      "attention",
       "className",
+      "empty",
       "focusableWhenDisabled",
       "nativeButton",
       "render",
@@ -1229,6 +1244,11 @@
       "style",
       "uncheckedValue",
       "value"
+    ],
+    "CheckboxMark": [
+      "checked",
+      "disabled",
+      "indeterminate"
     ]
   },
   "code-block.tsx": {
@@ -1244,7 +1264,9 @@
     ],
     "CodeBlockCopyButton": [
       "asChild",
+      "attention",
       "className",
+      "empty",
       "focusableWhenDisabled",
       "nativeButton",
       "render",
@@ -1398,6 +1420,9 @@
       "className",
       "render",
       "style"
+    ],
+    "ComboboxScope": [
+      "count"
     ],
     "ComboboxSeparator": [
       "className",
@@ -1701,7 +1726,9 @@
   "copy-button.tsx": {
     "CopyButton": [
       "asChild",
+      "attention",
       "className",
+      "empty",
       "focusableWhenDisabled",
       "label",
       "nativeButton",
@@ -2208,6 +2235,7 @@
       "dragging",
       "hint",
       "multiple",
+      "onBrowse",
       "onFiles",
       "title"
     ],
@@ -2249,7 +2277,9 @@
     ],
     "FilterClear": [
       "asChild",
+      "attention",
       "className",
+      "empty",
       "focusableWhenDisabled",
       "nativeButton",
       "render",
@@ -2296,9 +2326,11 @@
     "HoldToConfirm": [
       "aria-label",
       "asChild",
+      "attention",
       "className",
       "doneLabel",
       "duration",
+      "empty",
       "focusableWhenDisabled",
       "nativeButton",
       "onConfirm",
@@ -2371,7 +2403,9 @@
     ],
     "InputGroupButton": [
       "asChild",
+      "attention",
       "className",
+      "empty",
       "focusableWhenDisabled",
       "nativeButton",
       "render",
@@ -3317,8 +3351,10 @@
       "expandable",
       "grow",
       "loading",
+      "matches",
       "onValueChange",
       "shortcut",
+      "total",
       "value"
     ]
   },
@@ -3573,7 +3609,9 @@
     ],
     "SidebarTrigger": [
       "asChild",
+      "attention",
       "className",
+      "empty",
       "focusableWhenDisabled",
       "label",
       "nativeButton",
@@ -3706,6 +3744,9 @@
       "change",
       "label",
       "look",
+      "onOpen",
+      "onSelect",
+      "selected",
       "size",
       "sparkline",
       "tabValue",
@@ -3718,8 +3759,10 @@
   },
   "status-dot.tsx": {
     "StatusDot": [
+      "fill",
       "tone"
     ],
+    "StatusFill": null,
     "StatusTone": null
   },
   "stepper.tsx": {

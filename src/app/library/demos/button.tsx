@@ -1,4 +1,4 @@
-import { EyeIcon } from "@/components/icons"
+import { ChevronDownIcon, EyeIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 
 import { Row } from "./row"
@@ -25,6 +25,20 @@ function ButtonDemo() {
         ))}
       </Row>
     ))}
+    <Row label="Chip: set, empty, needs attention" id="chip">
+      <Button variant="chip" aria-haspopup="listbox">
+        Board hire
+        <ChevronDownIcon data-icon="inline-end" />
+      </Button>
+      <Button variant="chip" empty aria-haspopup="listbox">
+        Add an extra
+        <ChevronDownIcon data-icon="inline-end" />
+      </Button>
+      <Button variant="chip" attention aria-haspopup="listbox">
+        Choose a school
+        <ChevronDownIcon data-icon="inline-end" />
+      </Button>
+    </Row>
     <Row label="Disabled">
       {buttonVariants.map(({ variant, name }) => (
         <Button key={variant} variant={variant} disabled>

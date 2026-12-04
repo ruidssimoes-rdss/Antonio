@@ -56,6 +56,9 @@ function SearchInputDemo() {
       <Row label="Filled, with clear">
         <SearchInput aria-label="Search instructors" placeholder="Search instructors" defaultValue="Miguel Costa" />
       </Row>
+      <Row label="With a match count" id="match-count">
+        <SearchInput aria-label="Search bookings" placeholder="Search bookings" defaultValue="Ericeira" matches={12} total={146} />
+      </Row>
       <Row label="Loading">
         <SearchInput aria-label="Search releases" defaultValue="Maré 2.4" loading />
       </Row>
