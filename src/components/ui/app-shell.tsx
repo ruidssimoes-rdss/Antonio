@@ -1010,11 +1010,14 @@ function StripSectionRow({
             onSelect()
           }
           if (hasPages) {
-            // Without its own page a section only opens and closes; with one
-            // it opens on the way there.
-            if (!href) event.preventDefault()
+            // An open section closes and stays where the reader is. A closed
+            // one opens, on the way to its own page when it has one.
+            if (open || !href) {
+              event.preventDefault()
+              onToggle()
+              return
+            }
             onToggle()
-            if (!href) return
           }
           onPicked?.()
         }}
@@ -1080,7 +1083,7 @@ function StripTree({ nav, navLabel, onPicked }: { nav: AppShellNavItem[]; navLab
             item={item}
             open={open === item.label}
             quiet={quiet && item !== current}
-            onToggle={() => setOpen((was) => (was === item.label && !item.href ? undefined : item.label))}
+            onToggle={() => setOpen((was) => (was === item.label ? undefined : item.label))}
             onPicked={onPicked}
           />
         ))}
@@ -1090,9 +1093,11 @@ function StripTree({ nav, navLabel, onPicked }: { nav: AppShellNavItem[]; navLab
 }
 
 // The tree with its section rows pinned (Rui, 4 Dec): the rows down to the
-// open section stay at the top, the rows after it at the bottom, and only the
-// open section's pages scroll between them, in their own scroll area (whose
-// edge ticks App Shell draws on the panel's edge).
+// open section stay at the top and only the open section's pages scroll, in
+// their own scroll area (whose edge ticks App Shell draws on the panel's
+// edge). The rows after it follow the pages, and reach the bottom only once
+// the pages need to scroll. The scroll area runs 4 past the rows on every
+// side, so their focus ring and fills are never cut.
 function StripPinnedTree({
   nav,
   navLabel,
@@ -1121,7 +1126,7 @@ function StripPinnedTree({
       open={open === item.label}
       quiet={quiet && item !== current}
       pagesApart
-      onToggle={() => setOpen((was) => (was === item.label && !item.href ? undefined : item.label))}
+      onToggle={() => setOpen((was) => (was === item.label ? undefined : item.label))}
       onPicked={onPicked}
     />
   )
@@ -1131,8 +1136,8 @@ function StripPinnedTree({
         {(section ? nav.slice(0, at + 1) : nav).map(row)}
       </NavList>
       {section && (
-        <ScrollProgress className="min-h-0 flex-1" viewportRef={viewportRef} ticks={false}>
-          <NavList hover="sidebar">
+        <ScrollProgress className="-m-1 min-h-0 flex-initial" viewportRef={viewportRef} ticks={false}>
+          <NavList hover="sidebar" className="p-1">
             <NavItemChildren aria-label={section.label}>
               {section.items!.map((page) => (
                 <StripNavRow key={page.label} item={page} onPicked={onPicked} className="in-data-[slot=nav-item-children]:pl-5.5" />
@@ -2213,8 +2218,17 @@ function AppShell({
             )}
           </div>
           <div className="flex min-h-0 flex-1 gap-3">
+            {/* The sidebar clips its list while it opens, with 4 of room past
+                the rows on each side, so their focus ring and fills are never cut. */}
             {!narrow && (
-              <div data-slot="app-shell-sidebar" className={cn(column, "h-full overflow-hidden @max-3xl/app-shell:hidden", canFold && "group-data-folded/app-shell:overflow-visible")}>
+              <div
+                data-slot="app-shell-sidebar"
+                className={cn(
+                  column,
+                  "-mx-1 h-full overflow-hidden px-1 @max-3xl/app-shell:hidden",
+                  canFold ? "w-58 group-data-folded/app-shell:w-9 group-data-folded/app-shell:overflow-visible" : "w-58"
+                )}
+              >
                 <div className={cn("h-full w-56", canFold && "group-data-folded/app-shell:hidden")}>
                   <StripSidebar {...rows} onViewport={setSidebarViewport} />
                 </div>
