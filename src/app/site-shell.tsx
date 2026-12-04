@@ -7,6 +7,7 @@ import { createPortal } from "react-dom"
 import { cn } from "cn"
 
 import { AntonioMark } from "@/components/antonio-mark"
+import { SiteMarkMenu } from "@/app/site-mark-menu"
 import { ChangeTag } from "@/components/change-tag"
 import {
   AwardIcon,
@@ -193,7 +194,7 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
     <div className="h-dvh">
       <AppShell
         id="site"
-        brand={{ name: "António", mark: <AntonioMark />, href: "/" }}
+        brand={{ name: "António", mark: <AntonioMark />, href: "/", menu: <SiteMarkMenu /> }}
         nav={nav}
         navLabel="Sections"
         stripEnd={<ThemeToggle />}

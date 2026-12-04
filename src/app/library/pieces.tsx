@@ -564,6 +564,7 @@ import { PageHeader, PageHeaderContent, PageHeaderRow, PageHeaderTitle } from "@
       "contentAlign=\"top\" for a table or a list: it starts right under the top row at every height. Forms and messages keep the default, centred.",
       "brand.mark takes an app's own wordmark or lockup, drawn as given, 28 tall at most. Folded or on a phone the logo shows if given, else the mark is clipped to a 28 square from its start.",
       "brand.href makes the mark a link home (the app's own link when linkComponent is set). The mark stands on one spot, open or folded, so folding moves nothing under it.",
+      "brand.menu puts a menu on the mark: Context Menu items, opened by a right click or a long press where the pointer is. A plain click still goes home. The site's own holds quick actions: the setup and agent skill commands, a link to the page, the source and the mark's files.",
       "aside docks a panel beside the content, behind one thin rule, 360 wide: a head on the top row's line (a title, one control), a body that scrolls, a foot pinned at the bottom. Below 1024 it opens as a Sheet from an icon button in the top row. It is a landmark named by its title, after the content in Tab order.",
       "sidebarContent is Rail's only: the screen's own block under the nav. In Strip, give a section items instead.",
       "Rows without an icon show their first letter when folded; every folded row names itself in a tooltip.",

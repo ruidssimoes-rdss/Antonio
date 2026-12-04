@@ -21,6 +21,7 @@ import {
 } from "@/components/icons"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { BrandMark } from "@/components/ui/brand-mark"
+import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from "@/components/ui/context-menu"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
@@ -147,6 +148,9 @@ type AppShellBrand = {
   // Strip: where the mark goes when clicked (the app's home). Without it the
   // mark is a picture, not a link.
   href?: string
+  // Strip: a menu on the mark (Context Menu items), opened by a right click
+  // or a long press. A plain click still goes to href.
+  menu?: React.ReactNode
 }
 
 type AppShellNavItem = {
@@ -1354,6 +1358,19 @@ function StripHomeLink({ href, label, children }: { href: string; label: string;
   )
 }
 
+// The mark's menu (brand.menu): a right click or a long press on the mark
+// opens it where the pointer is; the mark itself is unchanged.
+function StripMarkMenu({ menu, children }: { menu: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger data-slot="app-shell-mark-menu" className="flex [-webkit-touch-callout:none]">
+        {children}
+      </ContextMenuTrigger>
+      <ContextMenuContent>{menu}</ContextMenuContent>
+    </ContextMenu>
+  )
+}
+
 // The top strip's Search: a field's face, 240 wide, centred on the panel
 // (so it moves with the panel's edge as the sidebar folds), opening Command.
 function StripSearch({ onSearch }: { onSearch: () => void }) {
@@ -2128,14 +2145,16 @@ function AppShell({
           {brand.logo}
         </BrandMark>
       )
-    const markHome = (face: React.ReactNode) =>
-      brand.href ? (
+    const markHome = (face: React.ReactNode) => {
+      const home = brand.href ? (
         <StripHomeLink href={brand.href} label={brand.name}>
           {face}
         </StripHomeLink>
       ) : (
         face
       )
+      return brand.menu ? <StripMarkMenu menu={brand.menu}>{home}</StripMarkMenu> : home
+    }
     const mark = (
       <div className={cn(column, "flex h-7 items-center overflow-hidden")}>
         <div className={cn("flex h-7 min-w-7 items-center justify-center", canFold && "group-data-folded/app-shell:hidden")}>
