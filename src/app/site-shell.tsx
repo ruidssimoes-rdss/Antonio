@@ -11,6 +11,7 @@ import { SiteMarkMenu } from "@/app/site-mark-menu"
 import { ChangeTag } from "@/components/change-tag"
 import {
   AwardIcon,
+  HistoryIcon,
   LayersIcon,
   LayoutBentoIcon,
   LibraryIcon,
@@ -158,7 +159,8 @@ function PageActions({ prompt, install }: { prompt?: string; install: string }) 
 // The site's frame is App Shell's Strip, as an app would use it: the top
 // strip (the mark, the fold button, the breadcrumb, Search and the theme
 // switch), the five sections as a tree with their pages, folded a rail of
-// their icons with each section's pages on hover, Credits at the foot. The
+// their icons with each section's pages on hover, Changelog and Credits at
+// the foot. The
 // page's own actions (Copy prompt, Install, the Library's filter) sit in the
 // panel's top row, portalled from the page into its end.
 function SiteShell({ sections, children }: { sections: SiteSection[]; children: ReactNode }) {
@@ -199,6 +201,12 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
         navLabel="Sections"
         stripEnd={<ThemeToggle />}
         foot={[
+          {
+            label: "Changelog",
+            icon: HistoryIcon,
+            href: "/changelog",
+            active: pathname === "/changelog",
+          },
           {
             label: "Credits",
             icon: AwardIcon,
