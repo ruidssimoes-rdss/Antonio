@@ -228,8 +228,9 @@ function ScrollProgress({
   children,
   viewportRef,
   gutter = false,
+  ticks = true,
   ...props
-}: ComponentProps<"div"> & { viewportRef?: Ref<HTMLDivElement>; gutter?: boolean }) {
+}: ComponentProps<"div"> & { viewportRef?: Ref<HTMLDivElement>; gutter?: boolean; ticks?: boolean }) {
   const [viewport, setViewport] = useState<HTMLDivElement | null>(null)
   const { state, visible } = useScrollTicks(viewport)
   const setRefs = useMergedRefs(setViewport, viewportRef)
@@ -252,7 +253,7 @@ function ScrollProgress({
       >
         {children}
       </div>
-      {state.overflow && (
+      {ticks && state.overflow && (
         <Ticks
           count={state.count}
           index={state.index}
@@ -260,6 +261,71 @@ function ScrollProgress({
           className="absolute top-1/2 right-1 -translate-y-1/2"
         />
       )}
+    </div>
+  )
+}
+
+// Edge ticks (Rui's frame, 4 Dec): a column of ticks the full height of its
+// own box, 3 tall on a 6 pitch, right aligned on an edge (App Shell puts it
+// on the panel's left edge, for the sidebar's list). They rest at no width;
+// where the list is, they swell into a bell 22 ticks tall, in pairs from 1 to
+// 6 wide and back. They show while the list scrolls or the pointer is on it,
+// as the other ticks do, and the bell follows the scroll exactly.
+const edgePitch = 6
+const edgeTick = 3
+const edgeWidest = 6
+
+function edgeWidth(distance: number) {
+  return Math.max(0, edgeWidest - Math.ceil(Math.max(0, distance - 0.5) / 2))
+}
+
+function ScrollEdge({ target, className }: { target: HTMLElement | null; className?: string }) {
+  const { state, visible } = useScrollTicks(target)
+  const box = useRef<HTMLDivElement>(null)
+  const [height, setHeight] = useState(0)
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    const element = box.current
+    if (!element) return
+    const observer = new ResizeObserver(() => setHeight(element.clientHeight))
+    observer.observe(element)
+    setHeight(element.clientHeight)
+    return () => observer.disconnect()
+  }, [state.overflow])
+
+  useEffect(() => {
+    if (!target) return
+    const update = () => {
+      const range = target.scrollHeight - target.clientHeight
+      setProgress(range > 1 ? Math.min(1, Math.max(0, target.scrollTop / range)) : 0)
+    }
+    update()
+    target.addEventListener("scroll", update, { passive: true })
+    return () => target.removeEventListener("scroll", update)
+  }, [target])
+
+  if (!state.overflow) return null
+  const count = height > edgeTick ? Math.floor((height - edgeTick) / edgePitch) + 1 : 0
+  const centre = progress * (count - 1)
+  return (
+    <div
+      ref={box}
+      aria-hidden="true"
+      data-slot="scroll-progress-edge"
+      className={cn(
+        "pointer-events-none flex flex-col items-end justify-between transition-opacity motion-reduce:transition-none",
+        visible ? "opacity-100 duration-quick" : "opacity-0 duration-move",
+        className
+      )}
+    >
+      {Array.from({ length: count }, (_, i) => (
+        <span
+          key={i}
+          style={{ width: edgeWidth(Math.abs(i - centre)) }}
+          className="h-0.75 shrink-0 rounded-full bg-muted-foreground/40"
+        />
+      ))}
     </div>
   )
 }
@@ -303,4 +369,4 @@ function PageScrollProgress() {
   )
 }
 
-export { ScrollProgress, ScrollTicks, PageScrollProgress, rippleDelay }
+export { ScrollProgress, ScrollTicks, ScrollEdge, PageScrollProgress, rippleDelay }

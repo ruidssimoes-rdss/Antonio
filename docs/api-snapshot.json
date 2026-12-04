@@ -3339,8 +3339,13 @@
   "scroll-progress.tsx": {
     "PageScrollProgress": null,
     "rippleDelay": null,
+    "ScrollEdge": [
+      "className",
+      "target"
+    ],
     "ScrollProgress": [
       "gutter",
+      "ticks",
       "viewportRef"
     ],
     "ScrollTicks": [

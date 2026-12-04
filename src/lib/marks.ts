@@ -342,6 +342,8 @@ const marks: Mark[] = [
     "blocks/site-nav",
     "blocks/sign-in",
   ]),
+  // Scroll Progress's edge ticks, on App Shell's panel edge (Rui's frame).
+  ...blockAudit("updated", ["library/scroll-progress", "library/app-shell"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

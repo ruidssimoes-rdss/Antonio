@@ -30,7 +30,7 @@ import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Popup, PopupContent, PopupGroup, PopupGroupLabel, PopupItem, PopupTrigger } from "@/components/ui/popup"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
-import { ScrollProgress } from "@/components/ui/scroll-progress"
+import { ScrollEdge, ScrollProgress } from "@/components/ui/scroll-progress"
 import { Separator } from "@/components/ui/separator"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import {
@@ -1104,9 +1104,14 @@ function StripSidebar({
   end,
   compact,
   onPicked,
+  onViewport,
 }: StripRows & {
   compact?: boolean
   onPicked?: () => void
+  // The list's scroll area, for the shell's edge ticks (Rui's frame, 4 Dec):
+  // set, the ticks sit on the panel's edge instead of inside the list, and
+  // the list keeps its full width.
+  onViewport?: (element: HTMLDivElement | null) => void
 }) {
   const sidebar = React.useRef<HTMLDivElement>(null)
   // Scroll Progress has measured by now (its effect runs first), so the
@@ -1116,6 +1121,8 @@ function StripSidebar({
   }, [])
   const [viewport, setViewport] = React.useState<HTMLDivElement | null>(null)
   React.useLayoutEffect(() => revealCurrent(viewport), [viewport])
+  React.useEffect(() => onViewport?.(viewport), [onViewport, viewport])
+  const edge = Boolean(onViewport)
   return (
     <div ref={sidebar} data-slot="app-shell-strip-sidebar" className="flex h-full min-h-0 flex-col gap-6">
       {compact && (
@@ -1129,8 +1136,8 @@ function StripSidebar({
           )}
         </div>
       )}
-      <ScrollProgress className="min-h-0 flex-1" viewportRef={setViewport}>
-        <div data-gutter-list="" suppressHydrationWarning className={cn(tickGutter, firstGutter)}>
+      <ScrollProgress className="min-h-0 flex-1" viewportRef={setViewport} ticks={!edge}>
+        <div data-gutter-list={edge ? undefined : ""} suppressHydrationWarning className={cn(!edge && tickGutter, !edge && firstGutter)}>
           <StripTree nav={nav} navLabel={navLabel} onPicked={onPicked} />
         </div>
       </ScrollProgress>
@@ -1646,6 +1653,7 @@ function AppShell({
   // The right panel fills the screen with Back: on a phone, in either look.
   const panelFull = strip ? narrow : Boolean(phone)
   const [menuOpen, setMenuOpen] = React.useState(false)
+  const [sidebarViewport, setSidebarViewport] = React.useState<HTMLDivElement | null>(null)
   // Strip: the content under the pinned top row has scrolled, so a rule shows under the row.
   const [scrolled, setScrolled] = React.useState(false)
   const phoneBack = React.useRef<HTMLButtonElement>(null)
@@ -2121,13 +2129,20 @@ function AppShell({
             {!narrow && (
               <div data-slot="app-shell-sidebar" className={cn(column, "h-full overflow-hidden @max-3xl/app-shell:hidden", canFold && "group-data-folded/app-shell:overflow-visible")}>
                 <div className={cn("h-full w-56", canFold && "group-data-folded/app-shell:hidden")}>
-                  <StripSidebar {...rows} />
+                  <StripSidebar {...rows} onViewport={setSidebarViewport} />
                 </div>
                 {canFold && (
                   <div className="hidden h-full group-data-folded/app-shell:block">
                     <StripRail {...rows} />
                   </div>
                 )}
+              </div>
+            )}
+            {!narrow && (
+              // The sidebar's edge ticks, on the panel's left edge, the panel's
+              // full height; a zero width spot that takes back the gap it adds.
+              <div aria-hidden="true" className={cn("relative -mr-3 w-0 shrink-0 @max-3xl/app-shell:hidden", canFold && "group-data-folded/app-shell:hidden")}>
+                <ScrollEdge target={sidebarViewport} className="absolute inset-y-0 right-0 w-1.5" />
               </div>
             )}
             <div
