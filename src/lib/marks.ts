@@ -350,6 +350,9 @@ const marks: Mark[] = [
   // Orb review fixes: pointer guards, context loss, the still gradient
   // without WebGL, clicks pass through.
   ...blockAudit("updated", ["library/orb"]),
+  // Meter and Progress review: blocks round honestly, Progress spans its
+  // row and spaces like Meter, both follow reduced motion.
+  ...blockAudit("updated", ["library/meter", "library/progress"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

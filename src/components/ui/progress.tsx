@@ -3,17 +3,21 @@
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { cn } from "cn"
 
+// Progress: how far along a task is, on Base UI Progress (role progressbar).
+// Determinate only: when the end is unknown, use the Spinner, the one
+// loading look. Its spacing and track match Meter's so the two stack evenly.
+
 function Progress({
   className,
   children,
   value,
   ...props
-}: ProgressPrimitive.Root.Props) {
+}: Omit<ProgressPrimitive.Root.Props, "value"> & { value: number }) {
   return (
     <ProgressPrimitive.Root
       value={value}
       data-slot="progress"
-      className={cn("flex flex-wrap gap-3", className)}
+      className={cn("flex w-full flex-wrap items-baseline gap-x-3 gap-y-2", className)}
       {...props}
     >
       {children}
@@ -28,7 +32,7 @@ function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
   return (
     <ProgressPrimitive.Track
       className={cn(
-        "relative flex h-1 w-full items-center overflow-x-hidden rounded-full bg-track",
+        "relative h-1 w-full overflow-hidden rounded-full bg-track",
         className
       )}
       data-slot="progress-track"
@@ -44,7 +48,10 @@ function ProgressIndicator({
   return (
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
-      className={cn("h-full bg-primary transition-all", className)}
+      className={cn(
+        "h-full bg-primary transition-[width] duration-quick ease-even motion-reduce:transition-none",
+        className
+      )}
       {...props}
     />
   )

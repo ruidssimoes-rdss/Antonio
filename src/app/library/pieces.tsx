@@ -2472,7 +2472,8 @@ import {
 <Meter label="Wetsuits out" value={78} valueText="78 of 100" warning={75} danger={90} />`,
     use: [
       "A level that is not a task in progress: storage, seats, a monthly quota.",
-      "Set warning and danger so the fill turns tone as it gets full. The text stays neutral.",
+      "Set warning and danger so the fill turns tone as it gets full. The text stays neutral. Say the state in valueText when it matters, since tone is colour only.",
+      "Blocks need about 240 wide at 60; set fewer blocks in a narrow column.",
       "For how far a task has got, use Progress.",
     ],
   },
