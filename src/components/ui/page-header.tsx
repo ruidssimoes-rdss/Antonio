@@ -9,6 +9,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
@@ -142,18 +143,48 @@ type PageHeaderAction = {
 
 // Secondary actions sit before the primary one, as in a Card footer. When
 // the header is narrow they move into the More menu, in the same order.
+// more (added) lives in the More menu at every width, after the secondary
+// ones when those fold in; a destructive one goes last, after a rule.
 function PageHeaderActions({
   primary,
   secondary = [],
+  more = [],
   className,
 }: {
   primary?: PageHeaderAction
   secondary?: PageHeaderAction[]
+  more?: PageHeaderAction[]
   className?: string
 }) {
+  const menu = (actions: PageHeaderAction[]) => {
+    const plain = actions.filter((action) => action.variant !== "destructive")
+    const destructive = actions.filter((action) => action.variant === "destructive")
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger render={<Button variant="outline" size="icon" aria-label="More actions" />}>
+          <MoreHorizontalIcon />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-48">
+          {plain.map((action) => (
+            <DropdownMenuItem key={action.label} onClick={action.onClick}>
+              {action.icon && <action.icon />}
+              {action.label}
+            </DropdownMenuItem>
+          ))}
+          {plain.length > 0 && destructive.length > 0 && <DropdownMenuSeparator />}
+          {destructive.map((action) => (
+            <DropdownMenuItem key={action.label} variant="destructive" onClick={action.onClick}>
+              {action.icon && <action.icon />}
+              {action.label}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    )
+  }
   return (
     <div data-slot="page-header-actions" className={cn("flex shrink-0 items-center gap-2", className)}>
-      {secondary.length > 0 && (
+      {(secondary.length > 0 || more.length > 0) && (
         <>
           <div className="hidden items-center gap-2 @md/page-header:flex">
             {secondary.map((action) => (
@@ -166,22 +197,9 @@ function PageHeaderActions({
                 {action.label}
               </Button>
             ))}
+            {more.length > 0 && menu(more)}
           </div>
-          <div className="@md/page-header:hidden">
-            <DropdownMenu>
-              <DropdownMenuTrigger render={<Button variant="outline" size="icon" aria-label="More actions" />}>
-                <MoreHorizontalIcon />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48">
-                {secondary.map((action) => (
-                  <DropdownMenuItem key={action.label} variant={action.variant} onClick={action.onClick}>
-                    {action.icon && <action.icon />}
-                    {action.label}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
+          <div className="@md/page-header:hidden">{menu([...secondary, ...more])}</div>
         </>
       )}
       {primary && (

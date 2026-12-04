@@ -344,6 +344,9 @@ const marks: Mark[] = [
   ]),
   // Scroll Progress's edge ticks, on App Shell's panel edge (Rui's frame).
   ...blockAudit("updated", ["library/scroll-progress", "library/app-shell"]),
+  // Data Table's pinned first column and head, focus columns and selection;
+  // Page Header Actions' More list (from the composition stress test).
+  ...blockAudit("updated", ["library/data-table", "library/page-header"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

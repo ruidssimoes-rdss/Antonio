@@ -25,6 +25,7 @@ import {
   type ColumnDef,
   type ColumnOrderState,
   type ColumnVisibilityState,
+  type RowSelectionState,
   type Row,
   type ReactTable,
   type Updater,
@@ -189,6 +190,8 @@ type DataTableTotal = {
 const minWidth = 64
 // One Arrow key press on a resize edge.
 const keyStep = 8
+// pinFirst's pinned data column is never wider than this.
+const pinnedMax = 240
 // The pointer travels this far on a header before it counts as a drag.
 const dragSlop = 4
 
@@ -384,6 +387,11 @@ function DataTable<TData extends object>({
   hideHeaderWhenFolded = false,
   currentRowId,
   totals,
+  focusColumns,
+  pinFirst = false,
+  pinHead = false,
+  selectedRowIds,
+  onSelectedRowIdsChange,
   labels: labelsSet,
   className,
   bodyClassName,
@@ -434,6 +442,22 @@ function DataTable<TData extends object>({
   // Subtotals first, the total last. It follows the columns as they are
   // moved or hidden.
   totals?: DataTableTotal[]
+  // Only these columns (by id), plus fixed ones, while it is set (added):
+  // the screen sets it when an aside takes half the panel, and the columns
+  // people chose come back when it is unset. Never stored.
+  focusColumns?: string[]
+  // The selection column and the first data column stay put while the rest
+  // scroll sideways, and an edge shows there is more to either side (added).
+  // For a table on App Shell's panel (the pinned cells take --sheet).
+  pinFirst?: boolean
+  // The column titles and the totals foot stay put while the rows scroll
+  // (added): the table scrolls inside its own frame, up to the window's
+  // height less the top row.
+  pinHead?: boolean
+  // The selected rows (by getRowId), to control them, and every change
+  // (added): what a bulk Action Bar reads and clears.
+  selectedRowIds?: string[]
+  onSelectedRowIdsChange?: (ids: string[]) => void
   // Every word the table shows or reads out (added).
   labels?: Partial<DataTableLabels>
   className?: string
@@ -477,13 +501,37 @@ function DataTable<TData extends object>({
     [columns]
   )
 
+  // focusColumns narrows what shows without touching what people chose.
+  const shownVisibility = React.useMemo<ColumnVisibilityState>(() => {
+    if (!focusColumns) return columnVisibility
+    return Object.fromEntries(
+      allColumns.map((column) => {
+        const columnId = column.id ?? ("accessorKey" in column ? String(column.accessorKey) : "")
+        return [columnId, Boolean(column.meta?.fixed) || focusColumns.includes(columnId)]
+      })
+    )
+  }, [focusColumns, columnVisibility, allColumns])
+
   const table = useTable({
     features: dataTableFeatures,
     columns: allColumns,
     data,
     getRowId,
     initialState: { pagination: { pageIndex: 0, pageSize: paged ? pageSize : Math.max(data.length, 1) } },
-    state: { columnOrder, columnVisibility },
+    state: {
+      columnOrder,
+      columnVisibility: shownVisibility,
+      ...(selectedRowIds ? { rowSelection: Object.fromEntries(selectedRowIds.map((rowId) => [rowId, true as const])) } : {}),
+    },
+    ...(onSelectedRowIdsChange
+      ? {
+          onRowSelectionChange: (updater: Updater<RowSelectionState>) => {
+            const before: RowSelectionState = Object.fromEntries((selectedRowIds ?? []).map((rowId) => [rowId, true as const]))
+            const next = functionalUpdate(updater, before)
+            onSelectedRowIdsChange(Object.keys(next).filter((rowId) => next[rowId]))
+          },
+        }
+      : {}),
     onColumnOrderChange: (updater: Updater<ColumnOrderState>) => setColumnOrder((old) => functionalUpdate(updater, old)),
     onColumnVisibilityChange: (updater: Updater<ColumnVisibilityState>) =>
       setColumnVisibility((old) => functionalUpdate(updater, old)),
@@ -497,6 +545,26 @@ function DataTable<TData extends object>({
   const tableId = React.useId()
   const tableRef = React.useRef<HTMLTableElement>(null)
   const frameRef = React.useRef<HTMLDivElement>(null)
+  // Whether the table has more to either side (pinFirst's edges).
+  const [edges, setEdges] = React.useState({ start: false, end: false })
+  React.useEffect(() => {
+    const scroller = tableRef.current?.parentElement
+    if (!pinFirst || !scroller) return
+    const measure = () => {
+      const start = scroller.scrollLeft > 0
+      const end = scroller.scrollLeft + scroller.clientWidth < scroller.scrollWidth - 1
+      setEdges((old) => (old.start === start && old.end === end ? old : { start, end }))
+    }
+    measure()
+    scroller.addEventListener("scroll", measure, { passive: true })
+    const observer = new ResizeObserver(measure)
+    observer.observe(scroller)
+    if (tableRef.current) observer.observe(tableRef.current)
+    return () => {
+      scroller.removeEventListener("scroll", measure)
+      observer.disconnect()
+    }
+  }, [pinFirst])
   const columnsButton = React.useRef<HTMLButtonElement>(null)
   const cols = React.useRef(new Map<string, HTMLTableColElement>())
   const heads = React.useRef(new Map<string, HTMLTableCellElement>())
@@ -552,6 +620,7 @@ function DataTable<TData extends object>({
   // Measures the shown columns that have no width yet.
   const missing = loaded ? leaves.filter((column) => width(column.id) === undefined).map((column) => column.id) : []
   const missingKey = missing.join(" ")
+  const firstDataId = leaves.find((column) => !isFixed(column))?.id
   React.useLayoutEffect(() => {
     if (!missingKey || phone) return
     const next: Record<string, number> = {}
@@ -572,12 +641,15 @@ function DataTable<TData extends object>({
       const exact = head.getBoundingClientRect().width / scale
       const natural = fits ? exact : Math.ceil(exact)
       // Fixed columns (selection, actions) keep their natural width.
-      next[columnId] = isFixed(column) ? natural : Math.max(minWidth, natural)
+      // With pinFirst the pinned data column keeps to pinnedMax, so it never
+      // takes half the frame; its text ends in an ellipsis.
+      const capped = pinFirst && columnId === firstDataId ? Math.min(natural, pinnedMax) : natural
+      next[columnId] = isFixed(column) ? natural : Math.max(minWidth, capped)
     }
     // Measured from the layout, before paint: the documented use of a layout effect.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMeasured((old) => ({ ...old, ...next }))
-  }, [missingKey, table, phone])
+  }, [missingKey, table, phone, pinFirst, firstDataId])
 
   // When the frame's width changes (a docked aside dragged, the window
   // resized), measured widths are laid out again, so the columns share the
@@ -757,6 +829,22 @@ function DataTable<TData extends object>({
 
   const shownColumns = leaves.length + (fixed ? 1 : 0)
 
+  // pinFirst: the leading fixed columns and the first data column stay put.
+  const firstData = leaves.findIndex((column) => !isFixed(column))
+  const pinnedCount = pinFirst && fixed && firstData >= 0 ? firstData + 1 : 0
+  function pinned(index: number, head = false) {
+    if (index >= pinnedCount) return {}
+    const left = leaves.slice(0, index).reduce((sum, column) => sum + (width(column.id) ?? 0), 0)
+    return {
+      style: { left },
+      className: cn(
+        "sticky z-1 bg-sheet",
+        !head && "[tr:hover>&]:bg-muted [tr[data-state=selected]>&]:bg-selected [tr[data-current]>&]:bg-selected",
+        index === pinnedCount - 1 && edges.start && "shadow-pinned-edge"
+      ),
+    }
+  }
+
   // A row below 768, when phoneRow is set: one Item.
   function phoneItem(row: Row<DataTableFeatures, TData>) {
     if (!phoneRow) return null
@@ -785,7 +873,7 @@ function DataTable<TData extends object>({
   function renderTotals(lines: DataTableTotal[]) {
     const start = Math.max(0, leaves.findIndex((column) => !isFixed(column)))
     return (
-      <TableFooter>
+      <TableFooter className={cn(pinHead && "sticky bottom-0 z-2 bg-sheet [&>tr]:bg-muted/50")}>
         {lines.map((line, lineIndex) => {
           const values = line.values ?? {}
           const firstValue = leaves.findIndex((column, index) => index > start && column.id in values)
@@ -855,11 +943,13 @@ function DataTable<TData extends object>({
             key={cell.id}
             emphasis={cell.column.columnDef.meta?.emphasis}
             numeric={cell.column.columnDef.meta?.numeric}
+            style={pinned(index).style}
             className={cn(
               "px-3 first:pl-4",
               index === cells.length - 1 && "pr-4",
               cell.column.columnDef.meta?.align === "end" && "text-right",
-              fixed && "overflow-hidden text-ellipsis"
+              fixed && "overflow-hidden text-ellipsis",
+              pinned(index).className
             )}
           >
             <table.FlexRender cell={cell} />
@@ -884,7 +974,10 @@ function DataTable<TData extends object>({
         detail={group.detail}
         span={endIndex === 0 ? shownColumns : before}
         controls={bodyId}
-        className="[&>td:first-child]:px-3 [&>td:first-child]:pl-4"
+        className={cn(
+          "[&>td:first-child]:px-3 [&>td:first-child]:pl-4",
+          pinnedCount > 0 && "[&>td:first-child]:overflow-visible [&_[data-slot=table-group-toggle]]:sticky [&_[data-slot=table-group-toggle]]:left-4"
+        )}
       >
         {endColumn && endIndex > 0 && (
           <>
@@ -985,8 +1078,21 @@ function DataTable<TData extends object>({
           ref={frameRef}
           hidden={phone}
           // The table's own box takes the frame's corners, so a row's fill stays inside them.
-          className={cn("relative rounded-xl ring-1 ring-border [&>[data-slot=table-container]]:rounded-[inherit]", !rows.length && "@container", unmeasured && "max-md:hidden", bodyClassName)}
+          className={cn(
+            "relative rounded-xl ring-1 ring-border [&>[data-slot=table-container]]:rounded-[inherit]",
+            pinHead && "[&>[data-slot=table-container]]:max-h-(--size-table-pinned) [&>[data-slot=table-container]]:overflow-y-auto",
+            !rows.length && "@container",
+            unmeasured && "max-md:hidden",
+            bodyClassName
+          )}
         >
+          {pinnedCount > 0 && edges.end && (
+            <div
+              aria-hidden="true"
+              data-slot="data-table-edge"
+              className="pointer-events-none absolute inset-y-0 right-0 z-3 w-10 rounded-r-xl bg-linear-to-l from-sheet to-transparent"
+            />
+          )}
           <Table
             ref={tableRef}
             style={fixed ? { tableLayout: "fixed", width: `max(100%, ${total}px)` } : undefined}
@@ -1010,7 +1116,7 @@ function DataTable<TData extends object>({
             <TableHeader
               aria-hidden={headerHidden || undefined}
               data-folded={headerHidden ? "" : undefined}
-              className={cn(headerHidden && "collapse [&_tr]:border-0")}
+              className={cn(headerHidden && "collapse [&_tr]:border-0", pinHead && "sticky top-0 z-2 bg-sheet")}
             >
               {table.getHeaderGroups().map((group) => (
                 <TableRow key={group.id}>
@@ -1036,13 +1142,14 @@ function DataTable<TData extends object>({
                             : undefined
                         }
                         data-dragging={dragged ? "" : undefined}
-                        style={
-                          dragged && !reduced
+                        style={{
+                          ...pinned(header.index, true).style,
+                          ...(dragged && !reduced
                             ? { transform: `translateX(${drag.dx}px)` }
                             : shift
                               ? { transform: `translateX(${shift}px)` }
-                              : undefined
-                        }
+                              : {}),
+                        }}
                         className={cn(
                           "relative px-3 first:pl-4",
                           header.index === group.headers.length - 1 && "pr-4",
@@ -1051,7 +1158,8 @@ function DataTable<TData extends object>({
                           // dragged header rides on top in the selected fill.
                           drag && !dragged && "transition-transform duration-move ease-drum",
                           dragged && "z-10 bg-selected",
-                          dragged && !reduced && "rounded-md"
+                          dragged && !reduced && "rounded-md",
+                          pinned(header.index, true).className
                         )}
                       >
                         {header.isPlaceholder ? null : isFixed(column) ? (
