@@ -4,20 +4,22 @@ import { join } from "node:path"
 import type { Metadata } from "next"
 
 import { PageTransition } from "@/app/page-transition"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 
 export const metadata: Metadata = {
   title: "Credits",
   description: "The open source work António is built on, with each licence in full.",
 }
 
-type Credit = { name: string; note: string; licence: string }
+type Credit = { name: string; parts: string[] }
 type Group = { title: string; credits: Credit[] }
+type Licence = { title: string; text: string }
 
 // A licence as plain text keeps its 80 column breaks; wrapped again at the
 // page's width, every other line would end in an orphan word. So a line
 // that ran to the margin joins the next one, and short lines (headings,
-// copyright lines, list items) keep their own line. Indents go: the text
-// wraps at the page's width instead.
+// list items) keep their own line. Indents go: the text wraps at the
+// page's width instead.
 function reflow(licence: string) {
   const lines = licence.split("\n").map((line) => line.trim())
   const out: string[] = []
@@ -30,64 +32,76 @@ function reflow(licence: string) {
   return out.join("\n").replace(/\n{3,}/g, "\n\n")
 }
 
-// CREDITS.md at the root, read at build time: an intro, then groups (##) of
-// credits (###), each a note line and its licence in a text fence.
+// CREDITS.md at the root, read at build time: an intro, groups (##) of
+// one-line credits ("- **Name** · what · licence · copyright"), then a
+// Licences group whose entries (###) each hold one licence text in a fence.
 function readCredits() {
   const source = readFileSync(join(process.cwd(), "CREDITS.md"), "utf8")
   const [head, ...groupParts] = source.split(/^## /m)
-  const intro = head
-    .replace(/^# .*$/m, "")
-    .trim()
-    .split(/\n\n+/)
-  const groups: Group[] = groupParts.map((part) => {
-    const [titleLine, ...creditParts] = part.split(/^### /m)
-    return {
-      title: titleLine.trim(),
-      credits: creditParts.map((creditPart) => {
-        const [name, ...rest] = creditPart.split("\n")
-        const body = rest.join("\n")
-        const fence = body.match(/```text\n([\s\S]*?)\n```/)
-        return {
-          name: name.trim(),
-          note: body.replace(/```text\n[\s\S]*?\n```/, "").trim().replace(/\s*\n\s*/g, " "),
-          licence: reflow(fence?.[1] ?? ""),
-        }
-      }),
+  const intro = head.replace(/^# .*$/m, "").trim()
+  const groups: Group[] = []
+  const licences: Licence[] = []
+  for (const part of groupParts) {
+    const [titleLine, ...rest] = part.split("\n")
+    const title = titleLine.trim()
+    if (title === "Licences") {
+      for (const entry of rest.join("\n").split(/^### /m).slice(1)) {
+        const [name, ...body] = entry.split("\n")
+        const fence = body.join("\n").match(/```text\n([\s\S]*?)\n```/)
+        licences.push({ title: name.trim(), text: reflow(fence?.[1] ?? "") })
+      }
+      continue
     }
-  })
-  return { intro, groups }
+    const credits = rest
+      .filter((line) => line.startsWith("- **"))
+      .map((line) => {
+        const [first, ...parts] = line.slice(2).split(" · ")
+        return { name: first.replace(/\*\*/g, ""), parts }
+      })
+    groups.push({ title, credits })
+  }
+  return { intro, groups, licences }
 }
 
 export default function Credits() {
-  const { intro, groups } = readCredits()
+  const { intro, groups, licences } = readCredits()
   return (
     <PageTransition>
       <main data-page-content className="mx-auto w-full max-w-(--size-page-gutters) px-6 pt-10 pb-24">
         <h1 className="text-sm font-medium">Credits</h1>
-        <div className="mt-4 flex flex-col gap-2">
-          {intro.map((paragraph) => (
-            <p key={paragraph} className="max-w-prose text-sm text-muted-foreground">
-              {paragraph}
-            </p>
-          ))}
-        </div>
-        <div className="mt-10 flex flex-col gap-12">
+        <p className="mt-4 max-w-prose text-sm text-muted-foreground">{intro}</p>
+        <div className="mt-10 flex flex-col gap-10">
           {groups.map((group) => (
-            <section key={group.title} className="flex min-w-0 flex-col gap-6">
+            <section key={group.title} className="flex min-w-0 flex-col gap-3">
               <h2 className="text-sm font-medium">{group.title}</h2>
-              {group.credits.map((credit) => (
-                <div key={credit.name} className="flex min-w-0 flex-col gap-2">
-                  <h3 className="text-sm">{credit.name}</h3>
-                  <p className="max-w-prose text-sm text-muted-foreground">{credit.note}</p>
-                  {credit.licence && (
-                    <pre className="max-w-prose overflow-x-auto font-mono text-xs whitespace-pre-line text-muted-foreground">
-                      {credit.licence}
-                    </pre>
-                  )}
-                </div>
-              ))}
+              <ul className="flex flex-col gap-2">
+                {group.credits.map((credit) => (
+                  <li key={credit.name} className="text-sm text-muted-foreground">
+                    <span className="text-foreground">{credit.name}</span>
+                    {credit.parts.map((part) => (
+                      <span key={part}>
+                        <span aria-hidden className="px-1.5">·</span>
+                        {part}
+                      </span>
+                    ))}
+                  </li>
+                ))}
+              </ul>
             </section>
           ))}
+          <section className="flex min-w-0 max-w-prose flex-col gap-3">
+            <h2 className="text-sm font-medium">Licences</h2>
+            <Accordion>
+              {licences.map((licence) => (
+                <AccordionItem key={licence.title} value={licence.title}>
+                  <AccordionTrigger className="font-normal">{licence.title}</AccordionTrigger>
+                  <AccordionContent>
+                    <pre className="font-mono text-xs whitespace-pre-line text-muted-foreground">{licence.text}</pre>
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </section>
         </div>
       </main>
     </PageTransition>
