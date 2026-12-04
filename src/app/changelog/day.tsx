@@ -9,19 +9,26 @@ type Item = { lead: string; text: string }
 type Group = { title: string; items: Item[] }
 type Day = { date: string; label: string; version: string; groups: Group[] }
 
-// Text with `code` spans: props, tokens and commands in the mono face.
+// Text with `code` spans (props, tokens and commands in the mono face) and [links](url).
 function Inline({ text }: { text: string }) {
   return (
     <>
-      {text.split(/(`[^`]+`)/).map((part, i) =>
-        part.startsWith("`") && part.endsWith("`") ? (
-          <code key={i} className="font-mono text-xs">
-            {part.slice(1, -1)}
-          </code>
-        ) : (
-          <Fragment key={i}>{part}</Fragment>
-        ),
-      )}
+      {text.split(/(`[^`]+`|\[[^\]]+\]\([^)]+\))/).map((part, i) => {
+        if (part.startsWith("`") && part.endsWith("`"))
+          return (
+            <code key={i} className="font-mono text-xs">
+              {part.slice(1, -1)}
+            </code>
+          )
+        const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+        if (link)
+          return (
+            <a key={i} href={link[2]} className="rounded-xs text-foreground underline decoration-border underline-offset-4 outline-none hover:decoration-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+              {link[1]}
+            </a>
+          )
+        return <Fragment key={i}>{part}</Fragment>
+      })}
     </>
   )
 }

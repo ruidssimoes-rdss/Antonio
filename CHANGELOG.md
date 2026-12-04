@@ -29,7 +29,7 @@ Version 2.0.0
 
 ### Fixed
 
-- **Data Table**: rows that load after the first render, column drag clean up, pinned filter and totals alignment, and resize performance.
+- **Data Table**: rows that load after the first render, column drag cleanup, pinned filter and totals alignment, and resize performance.
 - **Orb**: recovers from a lost graphics context, falls back without WebGL, and keeps tracking the pointer after a hidden tab.
 - **Meter**: empty ranges, values out of range and block rounding.
 - **Long text**: Badge, chart labels, Navigation Menu and Breadcrumb truncate with an ellipsis instead of being cut.
@@ -40,20 +40,20 @@ Version 1.0.0
 
 ### New
 
-- **Release 1.0.0**: first public release, under the MIT licence.
+- **Release 1.0.0**: first public release, under the MIT license.
 - **Document Viewer**: a document's pages under a pinned toolbar with zoom from `50%` to `300%`, rotate and full screen.
 - **Period Picker**: step through months, quarters and years, or pick a custom range.
 - **Halftone Field**: a slow drifting halftone texture in two theme colors.
 - **Chart**: `ChartMatrix`, a dot matrix chart, and two more chart colors (`--chart-6`, `--chart-7`).
 - **Table**: totals rows (`TableTotalRow`, Data Table `totals`) and folding row groups (`TableGroupRow`, Data Table `groupBy`).
 - **App Shell**: a half-width resizable aside, sidebar content, folding, a footer and a phone dock.
-- **Agent skill**: `npx antonio-ui add skill`, plus /skill.md and /llms-full.txt.
+- **Agent skill**: `npx antonio-ui add skill`, plus `/skill.md` and `/llms-full.txt`.
 - **New mark**: five pills that follow Day and Night.
 
 ### Updated
 
 - **Accessibility**: screen reader labels across pieces, steadier focus and stronger quiet text.
-- **Site**: now at www.antonio-ui.com.
+- **Site**: now at [www.antonio-ui.com](https://www.antonio-ui.com).
 
 ### Fixed
 
@@ -98,7 +98,7 @@ Version 1.0.0
 
 ### New
 
-- **Registry**: every piece at `/r/<name>.json`, plus /llms.txt.
+- **Registry**: every piece at `/r/<name>.json`, plus `/llms.txt`.
 - **Brand layer**: `brand.css` for your own accent.
 - **Blocks**: Sign in, Settings, Table with filters, Dashboard header, Empty states, Site nav, Footer, FAQ, Feature grid, Steps and Pricing.
 
