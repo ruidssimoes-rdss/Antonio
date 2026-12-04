@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "cn"
+import { ScrollEdge } from "@/components/ui/scroll-progress"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "@/components/icons"
 import { MenuGlide, useMenuGlide } from "@/components/ui/dropdown-menu"
 import { growFromTrigger, useMergedRefs } from "@/components/ui/use-genie"
@@ -80,6 +81,7 @@ function SelectContent({
   // Grows from its trigger (growFromTrigger in use-genie.ts).
   // Rows share the menus' one gliding highlight (António's fluid hover).
   const glide = useMenuGlide<HTMLDivElement>()
+  const [list, setList] = React.useState<HTMLDivElement | null>(null)
   const popup = useMergedRefs(glide, ref)
   const reducedScope = useReducedMotionAttribute()
   const stage = useStageTheme()
@@ -98,14 +100,17 @@ function SelectContent({
           {...reducedScope}
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
-          className={cn("relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 overflow-x-hidden overflow-y-auto rounded-xl border border-popover-border bg-popover p-1.5 text-popover-foreground shadow-paper", growFromTrigger, className )}
+          className={cn("relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 overflow-x-hidden overflow-y-auto rounded-xl border border-popover-border bg-popover p-1.5 text-popover-foreground shadow-paper has-data-overflowing:pr-3", growFromTrigger, className )}
           {...props}
         >
           <MenuGlide />
           <SelectScrollUpButton />
-          <SelectPrimitive.List>{children}</SelectPrimitive.List>
+          <SelectPrimitive.List ref={setList}>{children}</SelectPrimitive.List>
           <SelectScrollDownButton />
         </SelectPrimitive.Popup>
+        {/* The waveform scroll on the popup's inner right edge (beside it in
+            the positioner, so it stays put while the list scrolls). */}
+        <ScrollEdge target={list} side="inside" edge="right" corner="var(--radius-xl)" className="absolute top-px right-px bottom-px w-1.5" />
       </SelectPrimitive.Positioner>
     </SelectPrimitive.Portal>
   )

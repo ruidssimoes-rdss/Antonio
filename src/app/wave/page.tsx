@@ -2,7 +2,9 @@
 
 import * as React from "react"
 
+import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from "@/components/ui/combobox"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { NavItem, NavList } from "@/components/ui/nav-item"
 import { ScrollEdge, ScrollProgress } from "@/components/ui/scroll-progress"
 import { Text } from "@/components/ui/text"
@@ -61,9 +63,48 @@ function TableDemo() {
   )
 }
 
+function RealPopups() {
+  return (
+    <div className="flex items-start gap-10">
+      <div id="wave-select" className="flex w-64 flex-col gap-2">
+        <Text variant="strong">Select</Text>
+        <Select defaultValue={options[0]}>
+          <SelectTrigger aria-label="Group" className="w-full">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {options.map((option) => (
+              <SelectItem key={option} value={option}>
+                {option}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+      <div id="wave-combobox" className="flex w-64 flex-col gap-2">
+        <Text variant="strong">Combobox</Text>
+        <Combobox items={options}>
+          <ComboboxInput placeholder="Find a group" />
+          <ComboboxContent>
+            <ComboboxEmpty>No group found.</ComboboxEmpty>
+            <ComboboxList>
+              {(item: string) => (
+                <ComboboxItem key={item} value={item}>
+                  {item}
+                </ComboboxItem>
+              )}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+      </div>
+    </div>
+  )
+}
+
 export default function WavePage() {
   return (
     <div className="flex flex-col items-start gap-10 p-10">
+      <RealPopups />
       <div className="flex flex-col gap-4">
         <Text variant="strong">A menu&apos;s list (Select, Combobox, Search results)</Text>
         <MenuDemo />

@@ -313,6 +313,7 @@ function ScrollEdge({
   side = "outside",
   axis = "y",
   edge = axis === "y" ? "left" : "bottom",
+  corners = "both",
   className,
 }: {
   target: HTMLElement | null
@@ -326,6 +327,9 @@ function ScrollEdge({
   axis?: Axis
   // Which edge of the frame it sits on: left or right for y, bottom for x.
   edge?: "left" | "right" | "bottom"
+  // Which ends of the edge meet a rounded corner: both, or only the end (a
+  // list under a search field meets the frame's corners at the bottom only).
+  corners?: "both" | "end" | "none"
   className?: string
 }) {
   const [overflow, setOverflow] = useState(false)
@@ -337,8 +341,12 @@ function ScrollEdge({
   // Whether the list overflows on this axis, and the box's length.
   useEffect(() => {
     if (!target) return
-    const update = () =>
-      setOverflow(across ? target.scrollHeight - target.clientHeight > 1 : target.scrollWidth - target.clientWidth > 1)
+    // data-overflowing on the list lets its frame keep the gutter (edgeGutter).
+    const update = () => {
+      const next = across ? target.scrollHeight - target.clientHeight > 1 : target.scrollWidth - target.clientWidth > 1
+      if (across) target.toggleAttribute("data-overflowing", next)
+      setOverflow(next)
+    }
     update()
     const observer = new ResizeObserver(update)
     observer.observe(target)
@@ -455,8 +463,8 @@ function ScrollEdge({
         // The tick's centre, from the start of the edge and from its end.
         const step = count > 1 ? (length - edgeTick) / (count - 1) : 0
         const fromStart = i * step + edgeTick / 2
-        const start = cornerTurn(fromStart, radius)
-        const end = cornerTurn(length - fromStart, radius)
+        const start = corners === "both" ? cornerTurn(fromStart, radius) : undefined
+        const end = corners === "none" ? undefined : cornerTurn(length - fromStart, radius)
         const turn = start ?? end
         // Near a corner a tick sits on the arc (the edge moves in toward the
         // frame there) and points square to it, away from the frame outside,
