@@ -21,6 +21,13 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive-ink hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
+        // A value changed in place (a line's category, a supplier): 24 tall,
+        // no fill at rest, the text at 400, the caller's chevron always
+        // shown; muted on hover, the selected fill while its menu is open.
+        // empty: nothing chosen yet, a dashed edge and the quiet grey.
+        // attention: nothing chosen and it is needed: the dashed edge in
+        // warning, the label and chevron in warning ink.
+        chip: "h-6 max-w-full min-w-0 gap-1 rounded-md px-2 font-normal text-foreground hover:bg-muted aria-expanded:bg-selected has-data-[icon=inline-end]:pr-1.5 data-empty:border-dashed data-empty:border-control-edge data-empty:text-muted-foreground data-attention:border-dashed data-attention:border-warning data-attention:text-warning-ink [&_svg:not([class*='size-'])]:size-3.5 [&_svg]:text-muted-foreground data-attention:[&_svg]:text-warning-ink",
       },
       size: {
         default:
@@ -47,9 +54,20 @@ function Button({
   className,
   variant = "default",
   size = "default",
-  ...props
-}: AsChild<ButtonPrimitive.Props & VariantProps<typeof buttonVariants>>) {
-  const classes = cn(buttonVariants({ variant, size, className }))
+  empty,
+  attention,
+  ...own
+}: AsChild<ButtonPrimitive.Props & VariantProps<typeof buttonVariants>> & {
+  // The chip's states (variant "chip").
+  empty?: boolean
+  attention?: boolean
+}) {
+  const classes = cn(buttonVariants({ variant, size: variant === "chip" ? null : size, className }))
+  const props = {
+    ...own,
+    ...(empty ? { "data-empty": "" } : {}),
+    ...(attention ? { "data-attention": "" } : {}),
+  }
   // asChild on a link (or anything but a button) keeps it what it is: a
   // link that looks like a Button, never a link playing a button.
   const { asChild: on, ...rest } = props

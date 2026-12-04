@@ -16,27 +16,81 @@ import { cn } from "cn"
 // look "paper" (Batch 37): a sheet of paper in the flow, on the surface
 // Popover Content uses (the popover fill, its edge and the paper shadow),
 // corners 12, padding 20 (a file's page in a preview).
+// onSelect and onOpen make the card a record in a grid of cards, as a table
+// row is: a click (or Space) selects it, a double click or Enter opens it.
+// selected marks the chosen one. It takes focus, hovers in muted and shows
+// selected as a state on the card itself (see the selected look below).
 function Card({
   className,
   size = "default",
   look = "default",
+  selected,
+  onSelect,
+  onOpen,
+  onClick,
+  onDoubleClick,
+  onKeyDown,
   ...props
-}: React.ComponentProps<"div"> & { size?: "default" | "sm" | "compact"; look?: "default" | "plain" | "section" | "paper" }) {
+}: Omit<React.ComponentProps<"div">, "onSelect"> & {
+  size?: "default" | "sm" | "compact"
+  look?: "default" | "plain" | "section" | "paper"
+  selected?: boolean
+  onSelect?: () => void
+  onOpen?: () => void
+}) {
+  const interactive = Boolean(onSelect || onOpen)
   return (
     <div
       data-slot="card"
       data-size={size}
       data-look={look}
+      data-selectable={interactive ? "" : undefined}
+      data-selected={selected ? "" : undefined}
+      role={interactive ? "button" : undefined}
+      tabIndex={interactive ? 0 : undefined}
+      aria-pressed={interactive ? Boolean(selected) : undefined}
+      {...(interactive
+        ? {
+            onClick: (event: React.MouseEvent<HTMLDivElement>) => {
+              onSelect?.()
+              onClick?.(event)
+            },
+            onDoubleClick: (event: React.MouseEvent<HTMLDivElement>) => {
+              onOpen?.()
+              onDoubleClick?.(event)
+            },
+            onKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) => {
+              if (event.target === event.currentTarget) {
+                if (event.key === "Enter") {
+                  event.preventDefault()
+                  if (onOpen) onOpen()
+                  else onSelect?.()
+                } else if (event.key === " ") {
+                  event.preventDefault()
+                  onSelect?.()
+                }
+              }
+              onKeyDown?.(event)
+            },
+          }
+        : { onClick, onDoubleClick, onKeyDown })}
       className={cn(
         "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card p-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(4)] data-[size=compact]:py-3",
         look === "section" && "overflow-visible rounded-none border-t border-border bg-transparent p-0 pt-4 ring-0 [--card-spacing:--spacing(4)] data-[size=sm]:[--card-spacing:--spacing(4)]",
         look === "paper" && "border border-popover-border bg-popover text-popover-foreground shadow-paper ring-0",
+        interactive && SELECTABLE,
         className
       )}
       {...props}
     />
   )
 }
+
+// The selected look: the selected fill and the edge one grey up, as a
+// selected table row's fill with the card keeping its frame. Hover is the
+// page's muted; focus is the ring, as every control.
+const SELECTABLE =
+  "cursor-default transition-colors duration-quick outline-none select-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 data-[selected]:bg-selected data-[selected]:ring-foreground/25 data-[selected]:hover:bg-selected motion-reduce:transition-none"
 
 // The header: title, then its description a tight step under it, in the
 // first column. CardIcon and CardAction take columns at the end, top aligned.

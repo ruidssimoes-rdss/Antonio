@@ -1,6 +1,7 @@
 import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
 
+import { CheckboxRows } from "./checkbox-rows"
 import { Row } from "./row"
 
 function CheckboxDemo() {
@@ -17,6 +18,9 @@ function CheckboxDemo() {
         <Checkbox id="checkbox-wetsuit" defaultChecked />
         <Label htmlFor="checkbox-wetsuit">Include wetsuit hire</Label>
       </div>
+    </Row>
+    <Row label="Mark alone, the row is the checkbox" id="mark">
+      <CheckboxRows />
     </Row>
     </>
   )

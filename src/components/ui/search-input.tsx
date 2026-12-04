@@ -18,6 +18,10 @@ import { Spinner } from "@/components/ui/spinner"
 // default) keeps the square at the end of its line and grows toward the
 // start, for a toolbar on the right; "end" keeps it at the start and grows
 // toward the end, as a field among fields.
+// matches and total: a list search that filters in place shows "12 of 146"
+// at the field's end while there is text, so a short list reads as an
+// answer, not a broken list. Quiet grey, 12, tabular figures, before the
+// clear button.
 
 function SearchInput({
   className,
@@ -31,6 +35,8 @@ function SearchInput({
   onBlur,
   expandable = false,
   grow = "start",
+  matches,
+  total,
   ...props
 }: Omit<React.ComponentProps<"input">, "type" | "value" | "defaultValue"> & {
   value?: string
@@ -40,6 +46,8 @@ function SearchInput({
   shortcut?: string
   expandable?: boolean
   grow?: "start" | "end"
+  matches?: number
+  total?: number
 }) {
   const [inner, setInner] = React.useState(defaultValue ?? "")
   const text = value === undefined ? inner : value
@@ -127,6 +135,15 @@ function SearchInput({
       />
       {!closed && (loading || text || shortcut) && (
         <InputGroupAddon align="inline-end">
+          {text && matches !== undefined && total !== undefined && (
+            <span
+              data-slot="search-input-count"
+              aria-live="polite"
+              className="shrink-0 text-xs whitespace-nowrap text-muted-foreground tabular-nums"
+            >
+              {matches} of {total}
+            </span>
+          )}
           {loading && <Spinner aria-label="Loading results" />}
           {text && !loading && (
             <InputGroupButton

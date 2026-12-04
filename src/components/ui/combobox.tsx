@@ -123,7 +123,7 @@ function ComboboxContent({
           {...reducedScope}
           data-slot="combobox-content"
           data-chips={!!anchor}
-          className={cn("group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] overflow-hidden rounded-xl border border-popover-border bg-popover text-popover-foreground shadow-paper data-[chips=true]:min-w-(--anchor-width) *:data-[slot=input-group]:m-1.5 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-7 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none", growFromTrigger, className )}
+          className={cn("group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] overflow-hidden rounded-xl border border-popover-border bg-popover text-popover-foreground shadow-paper data-[chips=true]:min-w-(--anchor-width) *:data-[slot=input-group]:m-1.5 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:w-auto *:data-[slot=input-group]:h-7 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none", growFromTrigger, className )}
           {...props}
         />
       </ComboboxPrimitive.Positioner>
@@ -192,6 +192,27 @@ function ComboboxLabel({
       className={cn("px-2 py-1.5 text-xs text-muted-foreground", className)}
       {...props}
     />
+  )
+}
+
+// ComboboxScope: a quiet line between the search and the list, saying which
+// set you are in on the left and how many match on the right ("Products in
+// the rulebook", "12"), for a menu opened from a button.
+function ComboboxScope({
+  className,
+  count,
+  children,
+  ...props
+}: React.ComponentProps<"div"> & { count?: number }) {
+  return (
+    <div
+      data-slot="combobox-scope"
+      className={cn("flex items-center justify-between gap-2 px-3.5 pt-2.5 pb-0.5 text-xs text-muted-foreground", className)}
+      {...props}
+    >
+      <span className="truncate">{children}</span>
+      {count !== undefined && <span className="shrink-0 tabular-nums" aria-live="polite">{count}</span>}
+    </div>
   )
 }
 
@@ -294,6 +315,7 @@ function useComboboxAnchor() {
 }
 
 export {
+  ComboboxScope,
   Combobox,
   ComboboxInput,
   ComboboxContent,

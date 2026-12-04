@@ -23,6 +23,13 @@ function StatusDotDemo() {
           <StatusDot aria-label="Unknown" />
         </div>
       </Row>
+      <Row label="Fill: not started, in progress, done" id="rings">
+        <div className="flex flex-col gap-3">
+          <StatusDot tone="info" fill="ring">Not started</StatusDot>
+          <StatusDot tone="info" fill="half">In progress</StatusDot>
+          <StatusDot tone="info">Done</StatusDot>
+        </div>
+      </Row>
       <Row label="In a list">
         <ul className="flex w-72 flex-col gap-0.5 text-sm">
           {[

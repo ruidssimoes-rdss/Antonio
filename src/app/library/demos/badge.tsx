@@ -11,12 +11,15 @@ function BadgeDemo() {
       <Badge variant="destructive">Destructive</Badge>
       <Badge variant="outline">Outline</Badge>
     </Row>
-    <Row label="Status: confirmed, pending, cancelled">
+    <Row label="Status: confirmed, pending, linked, cancelled">
       <Badge look="status" tone="success">
         Confirmed
       </Badge>
       <Badge look="status" tone="warning">
         Pending
+      </Badge>
+      <Badge look="status" tone="info">
+        Linked
       </Badge>
       <Badge look="status" tone="destructive">
         Cancelled
