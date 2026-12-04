@@ -1762,6 +1762,7 @@
       "empty",
       "filterColumn",
       "filterPlaceholder",
+      "focusColumns",
       "getRowId",
       "groupBy",
       "groupEndColumn",
@@ -1772,10 +1773,14 @@
       "labels",
       "onOpenGroupsChange",
       "onRowClick",
+      "onSelectedRowIdsChange",
       "openGroups",
       "pageSize",
       "pagination",
       "phoneRow",
+      "pinFirst",
+      "pinHead",
+      "selectedRowIds",
       "toolbar",
       "totals"
     ],
@@ -2895,6 +2900,7 @@
     "PageHeaderAction": null,
     "PageHeaderActions": [
       "className",
+      "more",
       "primary",
       "secondary"
     ],
