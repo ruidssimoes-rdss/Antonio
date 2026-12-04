@@ -49,6 +49,7 @@
     "@antonio/file-upload",
     "@antonio/filter-bar",
     "@antonio/form",
+    "@antonio/glass-mark",
     "@antonio/halftone-field",
     "@antonio/hold-to-confirm",
     "@antonio/hover-card",

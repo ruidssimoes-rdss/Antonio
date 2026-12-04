@@ -1060,6 +1060,25 @@
       ]
     },
     {
+      "name": "glass-mark",
+      "type": "registry:ui",
+      "title": "Glass Mark",
+      "description": "António's mark as five lit glass pills with slow weather inside, and a light that follows the pointer.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/glass-mark.tsx",
+          "type": "registry:ui",
+          "target": "@ui/glass-mark.tsx"
+        }
+      ]
+    },
+    {
       "name": "halftone-field",
       "type": "registry:ui",
       "title": "Halftone Field",
@@ -2899,6 +2918,7 @@
         "@antonio/file-upload",
         "@antonio/filter-bar",
         "@antonio/form",
+        "@antonio/glass-mark",
         "@antonio/halftone-field",
         "@antonio/hold-to-confirm",
         "@antonio/hover-card",

@@ -2326,6 +2326,14 @@
     ],
     "FormActions": []
   },
+  "glass-mark.tsx": {
+    "GlassMark": [
+      "interactive",
+      "label",
+      "size",
+      "speed"
+    ]
+  },
   "halftone-field.tsx": {
     "HalftoneField": [
       "seed",
