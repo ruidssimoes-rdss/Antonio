@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Local screenshot and audit scripts, gitignored.
     "screenshots/**",
+    // Thread worktrees and their builds.
+    ".claude/**",
   ]),
 ]);
 
