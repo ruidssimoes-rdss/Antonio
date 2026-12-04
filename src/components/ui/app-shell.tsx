@@ -978,12 +978,15 @@ function StripSectionRow({
   quiet,
   onToggle,
   onPicked,
+  pagesApart = false,
 }: {
   item: AppShellNavItem
   open: boolean
   quiet: boolean
   onToggle: () => void
   onPicked?: () => void
+  // The open section's pages are drawn elsewhere (the pinned tree).
+  pagesApart?: boolean
 }) {
   const labels = React.useContext(LabelsContext)
   const { label, href, active, count, items, onSelect } = item
@@ -1025,7 +1028,7 @@ function StripSectionRow({
         )}
         {hasPages && <span className="sr-only">{fill(open ? labels.sectionOpen : labels.sectionClosed, { name: label })}</span>}
       </NavItem>
-      {hasPages && open && (
+      {hasPages && open && !pagesApart && (
         <NavItemChildren aria-label={label}>
           {items!.map((page) => (
             <StripNavRow key={page.label} item={page} onPicked={onPicked} className="in-data-[slot=nav-item-children]:pl-5.5" />
@@ -1083,6 +1086,67 @@ function StripTree({ nav, navLabel, onPicked }: { nav: AppShellNavItem[]; navLab
   )
 }
 
+// The tree with its section rows pinned (Rui, 4 Dec): the rows down to the
+// open section stay at the top, the rows after it at the bottom, and only the
+// open section's pages scroll between them, in their own scroll area (whose
+// edge ticks App Shell draws on the panel's edge).
+function StripPinnedTree({
+  nav,
+  navLabel,
+  onPicked,
+  viewportRef,
+}: {
+  nav: AppShellNavItem[]
+  navLabel: string
+  onPicked?: () => void
+  viewportRef: (element: HTMLDivElement | null) => void
+}) {
+  const current = currentSection(nav)
+  const [open, setOpen] = React.useState<string | undefined>(current?.label)
+  const [wasCurrent, setWasCurrent] = React.useState(current?.label)
+  if (wasCurrent !== current?.label) {
+    setWasCurrent(current?.label)
+    if (current?.items?.length) setOpen(current.label)
+  }
+  const quiet = Boolean(current)
+  const at = nav.findIndex((item) => item.label === open && item.items?.length)
+  const section = at >= 0 ? nav[at] : undefined
+  const row = (item: AppShellNavItem) => (
+    <StripSectionRow
+      key={item.label}
+      item={item}
+      open={open === item.label}
+      quiet={quiet && item !== current}
+      pagesApart
+      onToggle={() => setOpen((was) => (was === item.label && !item.href ? undefined : item.label))}
+      onPicked={onPicked}
+    />
+  )
+  return (
+    <nav aria-label={navLabel} className="flex min-h-0 flex-1 flex-col gap-0.5">
+      <NavList hover="sidebar" className="shrink-0">
+        {(section ? nav.slice(0, at + 1) : nav).map(row)}
+      </NavList>
+      {section && (
+        <ScrollProgress className="min-h-0 flex-1" viewportRef={viewportRef} ticks={false}>
+          <NavList hover="sidebar">
+            <NavItemChildren aria-label={section.label}>
+              {section.items!.map((page) => (
+                <StripNavRow key={page.label} item={page} onPicked={onPicked} className="in-data-[slot=nav-item-children]:pl-5.5" />
+              ))}
+            </NavItemChildren>
+          </NavList>
+        </ScrollProgress>
+      )}
+      {section && at < nav.length - 1 && (
+        <NavList hover="sidebar" className="shrink-0">
+          {nav.slice(at + 1).map(row)}
+        </NavList>
+      )}
+    </nav>
+  )
+}
+
 function StripFoot({ foot, settings, compact, onPicked }: { foot?: AppShellFootRow[]; settings?: AppShellNavItem; compact?: boolean; onPicked?: () => void }) {
   const rows: AppShellFootRow[] = foot && foot.length > 0 ? foot : settings ? [settings] : []
   if (rows.length === 0) return null
@@ -1136,11 +1200,15 @@ function StripSidebar({
           )}
         </div>
       )}
-      <ScrollProgress className="min-h-0 flex-1" viewportRef={setViewport} ticks={!edge}>
-        <div data-gutter-list={edge ? undefined : ""} suppressHydrationWarning className={cn(!edge && tickGutter, !edge && firstGutter)}>
-          <StripTree nav={nav} navLabel={navLabel} onPicked={onPicked} />
-        </div>
-      </ScrollProgress>
+      {edge ? (
+        <StripPinnedTree nav={nav} navLabel={navLabel} onPicked={onPicked} viewportRef={setViewport} />
+      ) : (
+        <ScrollProgress className="min-h-0 flex-1" viewportRef={setViewport}>
+          <div data-gutter-list="" suppressHydrationWarning className={cn(tickGutter, firstGutter)}>
+            <StripTree nav={nav} navLabel={navLabel} onPicked={onPicked} />
+          </div>
+        </ScrollProgress>
+      )}
       <div className="flex shrink-0 flex-col gap-0.5">
         {compact && end && <div className="flex items-center justify-between pl-2.5">{end}</div>}
         <StripFoot foot={foot} settings={settings} onPicked={onPicked} />

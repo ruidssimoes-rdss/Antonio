@@ -300,33 +300,53 @@ function cornerTurn(centre: number, radius: number) {
   return { inset, angle }
 }
 
-function ScrollEdge({ target, corner, className }: { target: HTMLElement | null; corner?: string; className?: string }) {
+function ScrollEdge({
+  target,
+  corner,
+  side = "outside",
+  axis = "y",
+  className,
+}: {
+  target: HTMLElement | null
+  corner?: string
+  // outside: on the outer face of a frame beside the list (the sidebar beside
+  // the panel), ticks growing away from the frame. inside: on the inner face
+  // of the list's own frame (a menu, a table, a card), growing into it.
+  side?: "outside" | "inside"
+  // y: a column on a right or left edge for scrolling down; x: a row on the
+  // bottom edge for scrolling sideways, ticks growing up.
+  axis?: Axis
+  className?: string
+}) {
   const [overflow, setOverflow] = useState(false)
   const [radius, setRadius] = useState(0)
-  const [height, setHeight] = useState(0)
+  const [length, setLength] = useState(0)
   const box = useRef<HTMLDivElement>(null)
+  const across = axis === "y"
 
-  // Whether the list overflows, and the box's height (the number of ticks).
+  // Whether the list overflows on this axis, and the box's length.
   useEffect(() => {
     if (!target) return
-    const update = () => setOverflow(target.scrollHeight - target.clientHeight > 1)
+    const update = () =>
+      setOverflow(across ? target.scrollHeight - target.clientHeight > 1 : target.scrollWidth - target.clientWidth > 1)
     update()
     const observer = new ResizeObserver(update)
     observer.observe(target)
     for (const child of target.children) observer.observe(child)
     return () => observer.disconnect()
-  }, [target])
+  }, [target, across])
 
   useEffect(() => {
     const element = box.current
     if (!element) return
-    const observer = new ResizeObserver(() => setHeight(element.clientHeight))
+    const measure = () => setLength(across ? element.clientHeight : element.clientWidth)
+    const observer = new ResizeObserver(measure)
     observer.observe(element)
-    setHeight(element.clientHeight)
+    measure()
     return () => observer.disconnect()
-  }, [overflow])
+  }, [overflow, across])
 
-  const count = overflow && height > edgeTick ? Math.floor((height - edgeTick) / edgePitch) + 1 : 0
+  const count = overflow && length > edgeTick ? Math.floor((length - edgeTick) / edgePitch) + 1 : 0
 
   // The corner's radius in pixels, read from the theme.
   useEffect(() => {
@@ -343,16 +363,18 @@ function ScrollEdge({ target, corner, className }: { target: HTMLElement | null;
     const element = box.current
     if (!target || !element || count === 0) return
     const ticks = [...element.children] as HTMLElement[]
-    const widths = ticks.map(() => 0)
+    const sizes = ticks.map(() => 0)
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    let last = target.scrollTop
+    const position = () => (across ? target.scrollTop : Math.abs(target.scrollLeft))
+    const range = () => (across ? target.scrollHeight - target.clientHeight : target.scrollWidth - target.clientWidth)
+    let last = position()
     let energy = 0
     let frame = 0
     let running = false
 
     const draw = (time: number) => {
-      const range = target.scrollHeight - target.clientHeight
-      const place = range > 1 ? (target.scrollTop / range) * (count - 1) : 0
+      const span = range()
+      const place = span > 1 ? (position() / span) * (count - 1) : 0
       energy = reduced ? (energy > 0.05 ? energy * edgeDecay : 0) : energy * edgeDecay
       if (energy < 0.001) energy = 0
       let moving = energy > 0
@@ -361,17 +383,17 @@ function ScrollEdge({ target, corner, className }: { target: HTMLElement | null;
         const bell = Math.exp(-(distance * distance) / (2 * edgeSpread * edgeSpread))
         const ripple = reduced ? 0 : Math.sin(time * 0.025 + i * 0.8) * edgeRipple * bell * energy
         const goal = Math.min(edgeCap, Math.max(0, bell * edgeWidest * Math.min(1, energy) + ripple))
-        widths[i] = reduced ? goal : widths[i] + (goal - widths[i]) * edgeEase
-        if (widths[i] < 0.05) widths[i] = 0
+        sizes[i] = reduced ? goal : sizes[i] + (goal - sizes[i]) * edgeEase
+        if (sizes[i] < 0.05) sizes[i] = 0
         else moving = true
-        ticks[i].style.width = `${widths[i].toFixed(2)}px`
+        ticks[i].style[across ? "width" : "height"] = `${sizes[i].toFixed(2)}px`
       }
       if (moving) frame = requestAnimationFrame(draw)
       else running = false
     }
 
     const onScroll = () => {
-      const now = target.scrollTop
+      const now = position()
       energy = Math.min(1.5, energy + Math.abs(now - last) * edgeGain)
       last = now
       if (!running) {
@@ -384,7 +406,7 @@ function ScrollEdge({ target, corner, className }: { target: HTMLElement | null;
       target.removeEventListener("scroll", onScroll)
       cancelAnimationFrame(frame)
     }
-  }, [target, count])
+  }, [target, count, across])
 
   if (!overflow) return null
   return (
@@ -392,24 +414,35 @@ function ScrollEdge({ target, corner, className }: { target: HTMLElement | null;
       ref={box}
       aria-hidden="true"
       data-slot="scroll-progress-edge"
+      data-side={side}
       style={corner ? ({ "--edge-corner": corner } as CSSProperties) : undefined}
-      className={cn("pointer-events-none flex flex-col items-end justify-between", className)}
+      className={cn(
+        "pointer-events-none flex justify-between",
+        across ? "flex-col items-end" : "flex-row items-end",
+        className
+      )}
     >
       {Array.from({ length: count }, (_, i) => {
-        // The tick's centre, from the top edge and from the bottom one.
-        const step = count > 1 ? (height - edgeTick) / (count - 1) : 0
-        const fromTop = i * step + edgeTick / 2
-        const top = cornerTurn(fromTop, radius)
-        const bottom = cornerTurn(height - fromTop, radius)
-        const turn = top ?? bottom
-        const transform = turn
-          ? `translateX(${turn.inset.toFixed(2)}px) rotate(${(top ? turn.angle : -turn.angle).toFixed(1)}deg)`
-          : undefined
+        // The tick's centre, from the start of the edge and from its end.
+        const step = count > 1 ? (length - edgeTick) / (count - 1) : 0
+        const fromStart = i * step + edgeTick / 2
+        const start = cornerTurn(fromStart, radius)
+        const end = cornerTurn(length - fromStart, radius)
+        const turn = start ?? end
+        // Which way a tick turns: it sits on the arc and points square to it,
+        // outward on the outside, inward on the inside.
+        let transform: string | undefined
+        if (turn) {
+          const sign = (start ? 1 : -1) * (side === "outside" ? 1 : -1)
+          transform = across
+            ? `translateX(${(side === "outside" ? turn.inset : -turn.inset).toFixed(2)}px) rotate(${(sign * turn.angle).toFixed(1)}deg)`
+            : `translateY(${(-turn.inset).toFixed(2)}px) rotate(${(-sign * turn.angle).toFixed(1)}deg)`
+        }
         return (
           <span
             key={i}
-            style={transform ? { transform, transformOrigin: "right center" } : undefined}
-            className="h-0.75 w-0 shrink-0 rounded-full bg-muted-foreground/40"
+            style={transform ? { transform, transformOrigin: across ? "right center" : "center bottom" } : undefined}
+            className={cn("shrink-0 rounded-full bg-muted-foreground/40", across ? "h-0.75 w-0" : "h-0 w-0.75")}
           />
         )
       })}
