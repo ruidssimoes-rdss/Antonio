@@ -2,7 +2,22 @@
 
 import * as React from "react"
 
-import { AsteriskIcon } from "@/components/icons"
+import {
+  AsteriskIcon,
+  BarChartIcon,
+  CalendarCheckIcon,
+  CalendarIcon,
+  CircleUserIcon,
+  HomeIcon,
+  MessagesIcon,
+  SchoolIcon,
+  SettingsIcon,
+  StarIcon,
+  SurfboardIcon,
+  UsersIcon,
+  WalletIcon,
+  type IconComponent,
+} from "@/components/icons"
 import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
 import { Breadcrumb, BreadcrumbLink, BreadcrumbList, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
@@ -213,6 +228,21 @@ const columns = helper.columns([
 
 const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
 
+// Each row's icon, for the folded sidebar.
+const stripIcons: Record<string, IconComponent> = {
+  Overview: HomeIcon,
+  Bookings: CalendarCheckIcon,
+  Calendar: CalendarIcon,
+  Schools: SchoolIcon,
+  Instructors: UsersIcon,
+  Students: CircleUserIcon,
+  Lessons: SurfboardIcon,
+  Payouts: WalletIcon,
+  Reviews: StarIcon,
+  Messages: MessagesIcon,
+  Reports: BarChartIcon,
+}
+
 function DashboardHeaderBlock() {
   const [metric, setMetric] = React.useState<Metric>("bookings")
   const [view, setView] = React.useState<View>("year")
@@ -221,6 +251,7 @@ function DashboardHeaderBlock() {
   const current = metrics.find((each) => each.value === metric) ?? metrics[0]
   const nav: AppShellNavItem[] = stripNav.map((label) => ({
     label,
+    icon: stripIcons[label],
     count: label === "Bookings" ? "104" : undefined,
     active: label === "Overview",
   }))
@@ -238,7 +269,7 @@ function DashboardHeaderBlock() {
       contentAlign="top"
       brand={{ name: "Maré", logo: <AsteriskIcon /> }}
       nav={nav}
-      settings={{ label: "Settings" }}
+      settings={{ label: "Settings", icon: SettingsIcon }}
       header={
         <PageHeader look="toprow">
           <Breadcrumb>

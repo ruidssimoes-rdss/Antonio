@@ -2,7 +2,22 @@
 
 import * as React from "react"
 
-import { AsteriskIcon } from "@/components/icons"
+import {
+  AsteriskIcon,
+  BarChartIcon,
+  CalendarCheckIcon,
+  CalendarIcon,
+  CircleUserIcon,
+  HomeIcon,
+  MessagesIcon,
+  SchoolIcon,
+  SettingsIcon,
+  StarIcon,
+  SurfboardIcon,
+  UsersIcon,
+  WalletIcon,
+  type IconComponent,
+} from "@/components/icons"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -63,17 +78,32 @@ const notifications = [
 
 const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
 
+// Each row's icon, for the folded sidebar.
+const stripIcons: Record<string, IconComponent> = {
+  Overview: HomeIcon,
+  Bookings: CalendarCheckIcon,
+  Calendar: CalendarIcon,
+  Schools: SchoolIcon,
+  Instructors: UsersIcon,
+  Students: CircleUserIcon,
+  Lessons: SurfboardIcon,
+  Payouts: WalletIcon,
+  Reviews: StarIcon,
+  Messages: MessagesIcon,
+  Reports: BarChartIcon,
+}
+
 function SettingsBlock() {
   const [section, setSection] = React.useState<SectionId>("profile")
   const current = settingsSections.find((each) => each.id === section) ?? settingsSections[0]
-  const nav: AppShellNavItem[] = stripNav.map((label) => ({ label, count: label === "Bookings" ? "104" : undefined }))
+  const nav: AppShellNavItem[] = stripNav.map((label) => ({ label, icon: stripIcons[label], count: label === "Bookings" ? "104" : undefined }))
 
   return (
     <AppShell
       id="mare-settings"
       brand={{ name: "Maré", logo: <AsteriskIcon /> }}
       nav={nav}
-      settings={{ label: "Settings", active: true }}
+      settings={{ label: "Settings", icon: SettingsIcon, active: true }}
       header={
         <PageHeader look="toprow">
           <Breadcrumb>

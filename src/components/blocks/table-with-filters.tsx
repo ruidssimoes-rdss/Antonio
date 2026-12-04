@@ -4,17 +4,24 @@ import * as React from "react"
 
 import {
   AsteriskIcon,
+  BarChartIcon,
+  CalendarCheckIcon,
   CalendarIcon,
+  CircleUserIcon,
   HomeIcon,
   LogOutIcon,
+  MessagesIcon,
   PlusIcon,
   SchoolIcon,
   SearchIcon,
   SettingsIcon,
+  StarIcon,
+  SurfboardIcon,
   UserIcon,
   UsersIcon,
   WalletIcon,
   WavesIcon,
+  type IconComponent,
 } from "@/components/icons"
 import { AppShell, type AppShellNavItem, type AppShellPhoneLayout } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
@@ -162,6 +169,21 @@ const views: { value: View; label: string; shows: (booking: Booking) => boolean 
 // The Strip sidebar's rows; Settings is pinned at its foot.
 const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
 
+// Each row's icon, for the folded sidebar.
+const stripIcons: Record<string, IconComponent> = {
+  Overview: HomeIcon,
+  Bookings: CalendarCheckIcon,
+  Calendar: CalendarIcon,
+  Schools: SchoolIcon,
+  Instructors: UsersIcon,
+  Students: CircleUserIcon,
+  Lessons: SurfboardIcon,
+  Payouts: WalletIcon,
+  Reviews: StarIcon,
+  Messages: MessagesIcon,
+  Reports: BarChartIcon,
+}
+
 // Rail's rows, for App Shell's Phone section, which shows Rail's phone layouts.
 const sections = [
   { label: "Overview", icon: HomeIcon },
@@ -231,7 +253,7 @@ function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: AppShellPhoneLay
   const rail = Boolean(phoneLayout)
   const nav: AppShellNavItem[] = rail
     ? sections.map((section) => ({ ...section, active: section.label === "Bookings" }))
-    : stripNav.map((label) => ({ label, count: label === "Bookings" ? "104" : undefined, active: label === "Bookings" }))
+    : stripNav.map((label) => ({ label, icon: stripIcons[label], count: label === "Bookings" ? "104" : undefined, active: label === "Bookings" }))
 
   const filterChoices = filterFields.map(({ field, options }) => (
     <FilterOptions
@@ -250,7 +272,7 @@ function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: AppShellPhoneLay
       contentAlign="top"
       brand={rail ? { name: "Maré", detail: "Admin", logo: <WavesIcon /> } : { name: "Maré", logo: <AsteriskIcon /> }}
       nav={nav}
-      settings={{ label: "Settings" }}
+      settings={{ label: "Settings", icon: SettingsIcon }}
       account={account}
       title="Bookings"
       phoneLayout={

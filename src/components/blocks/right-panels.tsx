@@ -7,10 +7,12 @@ import {
   ArrowUpRightIcon,
   AsteriskIcon,
   BarChartIcon,
+  CalendarCheckIcon,
   CalendarIcon,
   CheckIcon,
   ChevronRightIcon,
   CircleCheckIcon,
+  CircleUserIcon,
   CloseIcon,
   CopyIcon,
   CreditCardIcon,
@@ -19,22 +21,30 @@ import {
   EyeIcon,
   FileTextIcon,
   HistoryIcon,
+  HomeIcon,
   InboxIcon,
   InfoIcon,
   LockIcon,
   MailIcon,
   MapPinIcon,
   MessageIcon,
+  MessagesIcon,
   MoreHorizontalIcon,
   PaperclipIcon,
   PencilIcon,
   RefreshCwIcon,
+  SchoolIcon,
+  SettingsIcon,
+  StarIcon,
+  SurfboardIcon,
   TagIcon,
   TerminalIcon,
   TrashIcon,
   TriangleAlertIcon,
   UserIcon,
   UsersIcon,
+  WalletIcon,
+  type IconComponent,
 } from "@/components/icons"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { AppShell, type AppShellAside, type AppShellAsideWidth } from "@/components/ui/app-shell"
@@ -2399,8 +2409,24 @@ const bookings: { student: string; status: Status; instructor: string; level: st
   { student: "Afonso Moreira", status: "Confirmed", instructor: "Luísa Brito", level: "Improver", date: "Sat 5 Dec, 11:00", price: "€55.00" },
 ]
 
+// Each row's icon, for the folded sidebar.
+const stripIcons: Record<string, IconComponent> = {
+  Overview: HomeIcon,
+  Bookings: CalendarCheckIcon,
+  Calendar: CalendarIcon,
+  Schools: SchoolIcon,
+  Instructors: UsersIcon,
+  Students: CircleUserIcon,
+  Lessons: SurfboardIcon,
+  Payouts: WalletIcon,
+  Reviews: StarIcon,
+  Messages: MessagesIcon,
+  Reports: BarChartIcon,
+}
+
 const nav = ["Overview", "Bookings", "Calendar", "Students", "Instructors", "Payouts", "Reports"].map((label) => ({
   label,
+  icon: stripIcons[label],
   count: label === "Bookings" ? "104" : undefined,
   active: label === "Bookings",
 }))
@@ -2501,7 +2527,7 @@ function RightPanelsBlock() {
           contentAlign="top"
           brand={{ name: "Maré", logo: <AsteriskIcon /> }}
           nav={nav}
-          settings={{ label: "Settings" }}
+          settings={{ label: "Settings", icon: SettingsIcon }}
           header={
             <PageHeader look="toprow">
               <Breadcrumb>

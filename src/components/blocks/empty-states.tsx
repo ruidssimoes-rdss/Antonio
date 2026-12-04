@@ -2,7 +2,25 @@
 
 import * as React from "react"
 
-import { AsteriskIcon, CalendarIcon, ChevronDownIcon, SearchIcon, TriangleAlertIcon } from "@/components/icons"
+import {
+  AsteriskIcon,
+  BarChartIcon,
+  CalendarCheckIcon,
+  CalendarIcon,
+  ChevronDownIcon,
+  CircleUserIcon,
+  HomeIcon,
+  MessagesIcon,
+  SchoolIcon,
+  SearchIcon,
+  SettingsIcon,
+  StarIcon,
+  SurfboardIcon,
+  TriangleAlertIcon,
+  UsersIcon,
+  WalletIcon,
+  type IconComponent,
+} from "@/components/icons"
 import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
 import { Breadcrumb, BreadcrumbLink, BreadcrumbList, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
@@ -105,6 +123,21 @@ const tasks: Record<Task, { title: string; action: string; fields: { id: string;
 
 const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
 
+// Each row's icon, for the folded sidebar.
+const stripIcons: Record<string, IconComponent> = {
+  Overview: HomeIcon,
+  Bookings: CalendarCheckIcon,
+  Calendar: CalendarIcon,
+  Schools: SchoolIcon,
+  Instructors: UsersIcon,
+  Students: CircleUserIcon,
+  Lessons: SurfboardIcon,
+  Payouts: WalletIcon,
+  Reviews: StarIcon,
+  Messages: MessagesIcon,
+  Reports: BarChartIcon,
+}
+
 function EmptyStatesBlock({
   state,
   onStateChange,
@@ -145,6 +178,7 @@ function EmptyStatesBlock({
 
   const nav: AppShellNavItem[] = stripNav.map((label) => ({
     label,
+    icon: stripIcons[label],
     count: label === "Bookings" ? "104" : undefined,
     active: label === "Bookings",
   }))
@@ -156,7 +190,7 @@ function EmptyStatesBlock({
       id="mare-empty"
       brand={{ name: "Maré", logo: <AsteriskIcon /> }}
       nav={nav}
-      settings={{ label: "Settings" }}
+      settings={{ label: "Settings", icon: SettingsIcon }}
       header={
         <PageHeader look="toprow">
           <Breadcrumb>
