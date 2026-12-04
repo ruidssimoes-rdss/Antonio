@@ -438,6 +438,26 @@ function ChartHeatmap({
   const [tip, setTip] = React.useState<{ element: HTMLElement; text: string } | null>(null)
   const columns = Array.from({ length: all }, (_, index) => index)
   const phoneHidden = (column: number) => column < from && "max-md:hidden"
+  // Each column label runs to the next one and ends in an ellipsis there, so
+  // long labels never run into each other. A run that starts in the columns
+  // a phone hides is split where the phone's columns begin.
+  const starts = columns.filter((column) => columnLabels?.[column])
+  const columnLabelRuns: { column: number; span: number; label?: string; phone: "both" | "hidden" | "only" }[] = []
+  const firstStart = starts[0] ?? all
+  if (columnLabels && firstStart > 0) {
+    if (from > 0 && firstStart > from) {
+      columnLabelRuns.push({ column: 0, span: from, phone: "hidden" })
+      columnLabelRuns.push({ column: from, span: firstStart - from, phone: "both" })
+    } else columnLabelRuns.push({ column: 0, span: firstStart, phone: from > 0 && firstStart <= from ? "hidden" : "both" })
+  }
+  starts.forEach((column, index) => {
+    const end = starts[index + 1] ?? all
+    const label = columnLabels?.[column]
+    if (column < from && end > from) {
+      columnLabelRuns.push({ column, span: end - column, label, phone: "hidden" })
+      columnLabelRuns.push({ column: from, span: end - from, label, phone: "only" })
+    } else columnLabelRuns.push({ column, span: end - column, label, phone: column < from ? "hidden" : "both" })
+  })
   const grid = {
     gridTemplateColumns: "var(--heat-label) repeat(var(--heat-shown), minmax(0, 1fr))",
     "--heat-label": "2rem",
@@ -468,17 +488,22 @@ function ChartHeatmap({
           {columnLabels && (
             <>
               <span aria-hidden="true" />
-              {columns.map((column) => (
-                <span key={column} aria-hidden="true" className={cn("h-4 overflow-visible leading-4 whitespace-nowrap", phoneHidden(column))}>
-                  {columnLabels[column]}
+              {columnLabelRuns.map(({ column, span, label, phone }) => (
+                <span
+                  key={`${column}-${phone}`}
+                  aria-hidden="true"
+                  style={{ gridColumn: `span ${span}` }}
+                  className={cn("h-4 min-w-0 truncate leading-4", phone === "hidden" && "max-md:hidden", phone === "only" && "md:hidden")}
+                >
+                  {label}
                 </span>
               ))}
             </>
           )}
           {values.map((row, rowIndex) => (
             <React.Fragment key={rowIndex}>
-              <span aria-hidden="true" className="flex h-(--heat-cell) items-center leading-4">
-                {rowLabels?.[rowIndex]}
+              <span aria-hidden="true" className="flex h-(--heat-cell) min-w-0 items-center leading-4">
+                <span className="min-w-0 truncate">{rowLabels?.[rowIndex]}</span>
               </span>
               {columns.map((column) => (
                 <span

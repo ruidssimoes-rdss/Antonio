@@ -43,6 +43,8 @@ function NavItem({
   className,
   ...props
 }: useRender.ComponentProps<"a"> & { active?: boolean; look?: NavItemLook; tone?: "destructive" }) {
+  // A row is one line: text that does not fit ends in an ellipsis.
+  if (typeof props.children === "string") props = { ...props, children: <span className="min-w-0 truncate">{props.children}</span> }
   return useRender({
     defaultTagName: "a",
     render,
@@ -50,7 +52,7 @@ function NavItem({
       {
         "aria-current": active ? "page" : undefined,
         className: cn(
-          "group/nav-item relative flex h-7 w-full min-w-0 items-center gap-2.5 rounded-md px-2.5 text-sm transition-colors duration-quick motion-reduce:transition-none",
+          "group/nav-item relative flex h-7 w-full min-w-0 items-center gap-2.5 rounded-md px-2.5 text-left text-sm transition-colors duration-quick motion-reduce:transition-none",
           looks[look],
           "aria-[current=page]:font-medium",
           tone === "destructive" && "text-destructive-ink aria-[current=page]:text-destructive-ink hover:text-destructive-ink",

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "cn"
+import { useMergedRefs } from "@/components/ui/use-genie"
 import { Line, LineChart, YAxis } from "recharts"
 
 import { ArrowDownIcon, ArrowUpIcon } from "@/components/icons"
@@ -46,10 +47,28 @@ function StatCardTabs({
     mark: "selected",
   })
   const choose = React.useCallback((next: string) => onValueChange(next), [onValueChange])
+  // Below 768, while more tabs sit past the right edge, a fade says so.
+  const row = React.useRef<HTMLDivElement>(null)
+  const ref = useMergedRefs(glide, row)
+  const [more, setMore] = React.useState(false)
+  React.useEffect(() => {
+    const element = row.current
+    if (!element) return
+    const measure = () => setMore(element.scrollLeft + element.clientWidth < element.scrollWidth - 1)
+    measure()
+    element.addEventListener("scroll", measure, { passive: true })
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    return () => {
+      element.removeEventListener("scroll", measure)
+      observer.disconnect()
+    }
+  }, [])
   return (
     <StatCardTabsContext.Provider value={{ value, choose }}>
+      <div data-slot="stat-card-tabs-frame" className="relative min-w-0">
       <div
-        ref={glide}
+        ref={ref}
         role="radiogroup"
         data-slot="stat-card-tabs"
         onKeyDown={(event) => {
@@ -78,6 +97,13 @@ function StatCardTabs({
           className="pointer-events-none absolute top-0 left-0 rounded-md border border-border bg-card opacity-0"
         />
         {children}
+      </div>
+      {more && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-linear-to-l from-sheet to-transparent md:hidden"
+        />
+      )}
       </div>
     </StatCardTabsContext.Provider>
   )

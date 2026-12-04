@@ -29,12 +29,14 @@ function SiteNavBlock() {
 
   return (
     <header className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-6">
-      <div className="flex flex-1">
-        <a href="#" className="flex shrink-0 items-center gap-2.5">
+      <div className="flex min-w-0 flex-1">
+        <a href="#" className="flex min-w-0 items-center gap-2.5">
           <BrandMark>
             <WavesIcon />
           </BrandMark>
-          <Text variant="strong">Maré</Text>
+          <Text variant="strong" className="truncate">
+            Maré
+          </Text>
         </a>
       </div>
 

@@ -123,8 +123,9 @@ function BreadcrumbSection({ className, children, ...props }: React.ComponentPro
       className={cn("inline-flex shrink-0 items-center gap-3 text-foreground", className)}
       {...props}
     >
-      {children}
-      <span role="presentation" aria-hidden="true" className="text-muted-foreground">
+      {/* A name that does not fit ends in an ellipsis; the "/" always shows. */}
+      {typeof children === "string" ? <span className="min-w-0 truncate">{children}</span> : children}
+      <span role="presentation" aria-hidden="true" className="shrink-0 text-muted-foreground">
         /
       </span>
     </li>
