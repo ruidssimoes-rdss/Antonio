@@ -30,7 +30,7 @@ import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Popup, PopupContent, PopupGroup, PopupGroupLabel, PopupItem, PopupTrigger } from "@/components/ui/popup"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
-import { ScrollProgress } from "@/components/ui/scroll-progress"
+import { ScrollEdge, ScrollProgress } from "@/components/ui/scroll-progress"
 import { Separator } from "@/components/ui/separator"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import {
@@ -981,12 +981,15 @@ function StripSectionRow({
   quiet,
   onToggle,
   onPicked,
+  pagesApart = false,
 }: {
   item: AppShellNavItem
   open: boolean
   quiet: boolean
   onToggle: () => void
   onPicked?: () => void
+  // The open section's pages are drawn elsewhere (the pinned tree).
+  pagesApart?: boolean
 }) {
   const labels = React.useContext(LabelsContext)
   const { label, href, active, count, items, onSelect } = item
@@ -1028,7 +1031,7 @@ function StripSectionRow({
         )}
         {hasPages && <span className="sr-only">{fill(open ? labels.sectionOpen : labels.sectionClosed, { name: label })}</span>}
       </NavItem>
-      {hasPages && open && (
+      {hasPages && open && !pagesApart && (
         <NavItemChildren aria-label={label}>
           {items!.map((page) => (
             <StripNavRow key={page.label} item={page} onPicked={onPicked} className="in-data-[slot=nav-item-children]:pl-5.5" />
@@ -1086,6 +1089,67 @@ function StripTree({ nav, navLabel, onPicked }: { nav: AppShellNavItem[]; navLab
   )
 }
 
+// The tree with its section rows pinned (Rui, 4 Dec): the rows down to the
+// open section stay at the top, the rows after it at the bottom, and only the
+// open section's pages scroll between them, in their own scroll area (whose
+// edge ticks App Shell draws on the panel's edge).
+function StripPinnedTree({
+  nav,
+  navLabel,
+  onPicked,
+  viewportRef,
+}: {
+  nav: AppShellNavItem[]
+  navLabel: string
+  onPicked?: () => void
+  viewportRef: (element: HTMLDivElement | null) => void
+}) {
+  const current = currentSection(nav)
+  const [open, setOpen] = React.useState<string | undefined>(current?.label)
+  const [wasCurrent, setWasCurrent] = React.useState(current?.label)
+  if (wasCurrent !== current?.label) {
+    setWasCurrent(current?.label)
+    if (current?.items?.length) setOpen(current.label)
+  }
+  const quiet = Boolean(current)
+  const at = nav.findIndex((item) => item.label === open && item.items?.length)
+  const section = at >= 0 ? nav[at] : undefined
+  const row = (item: AppShellNavItem) => (
+    <StripSectionRow
+      key={item.label}
+      item={item}
+      open={open === item.label}
+      quiet={quiet && item !== current}
+      pagesApart
+      onToggle={() => setOpen((was) => (was === item.label && !item.href ? undefined : item.label))}
+      onPicked={onPicked}
+    />
+  )
+  return (
+    <nav aria-label={navLabel} className="flex min-h-0 flex-1 flex-col gap-0.5">
+      <NavList hover="sidebar" className="shrink-0">
+        {(section ? nav.slice(0, at + 1) : nav).map(row)}
+      </NavList>
+      {section && (
+        <ScrollProgress className="min-h-0 flex-1" viewportRef={viewportRef} ticks={false}>
+          <NavList hover="sidebar">
+            <NavItemChildren aria-label={section.label}>
+              {section.items!.map((page) => (
+                <StripNavRow key={page.label} item={page} onPicked={onPicked} className="in-data-[slot=nav-item-children]:pl-5.5" />
+              ))}
+            </NavItemChildren>
+          </NavList>
+        </ScrollProgress>
+      )}
+      {section && at < nav.length - 1 && (
+        <NavList hover="sidebar" className="shrink-0">
+          {nav.slice(at + 1).map(row)}
+        </NavList>
+      )}
+    </nav>
+  )
+}
+
 function StripFoot({ foot, settings, compact, onPicked }: { foot?: AppShellFootRow[]; settings?: AppShellNavItem; compact?: boolean; onPicked?: () => void }) {
   const rows: AppShellFootRow[] = foot && foot.length > 0 ? foot : settings ? [settings] : []
   if (rows.length === 0) return null
@@ -1107,9 +1171,14 @@ function StripSidebar({
   end,
   compact,
   onPicked,
+  onViewport,
 }: StripRows & {
   compact?: boolean
   onPicked?: () => void
+  // The list's scroll area, for the shell's edge ticks (Rui's frame, 4 Dec):
+  // set, the ticks sit on the panel's edge instead of inside the list, and
+  // the list keeps its full width.
+  onViewport?: (element: HTMLDivElement | null) => void
 }) {
   const sidebar = React.useRef<HTMLDivElement>(null)
   // Scroll Progress has measured by now (its effect runs first), so the
@@ -1119,6 +1188,8 @@ function StripSidebar({
   }, [])
   const [viewport, setViewport] = React.useState<HTMLDivElement | null>(null)
   React.useLayoutEffect(() => revealCurrent(viewport), [viewport])
+  React.useEffect(() => onViewport?.(viewport), [onViewport, viewport])
+  const edge = Boolean(onViewport)
   return (
     <div ref={sidebar} data-slot="app-shell-strip-sidebar" className="flex h-full min-h-0 flex-col gap-6">
       {compact && (
@@ -1132,11 +1203,15 @@ function StripSidebar({
           )}
         </div>
       )}
-      <ScrollProgress className="min-h-0 flex-1" viewportRef={setViewport}>
-        <div data-gutter-list="" suppressHydrationWarning className={cn(tickGutter, firstGutter)}>
-          <StripTree nav={nav} navLabel={navLabel} onPicked={onPicked} />
-        </div>
-      </ScrollProgress>
+      {edge ? (
+        <StripPinnedTree nav={nav} navLabel={navLabel} onPicked={onPicked} viewportRef={setViewport} />
+      ) : (
+        <ScrollProgress className="min-h-0 flex-1" viewportRef={setViewport}>
+          <div data-gutter-list="" suppressHydrationWarning className={cn(tickGutter, firstGutter)}>
+            <StripTree nav={nav} navLabel={navLabel} onPicked={onPicked} />
+          </div>
+        </ScrollProgress>
+      )}
       <div className="flex shrink-0 flex-col gap-0.5">
         {compact && end && <div className="flex items-center justify-between pl-2.5">{end}</div>}
         <StripFoot foot={foot} settings={settings} onPicked={onPicked} />
@@ -1666,6 +1741,7 @@ function AppShell({
   // The right panel fills the screen with Back: on a phone, in either look.
   const panelFull = strip ? narrow : Boolean(phone)
   const [menuOpen, setMenuOpen] = React.useState(false)
+  const [sidebarViewport, setSidebarViewport] = React.useState<HTMLDivElement | null>(null)
   // Strip: the content under the pinned top row has scrolled, so a rule shows under the row.
   const [scrolled, setScrolled] = React.useState(false)
   const phoneBack = React.useRef<HTMLButtonElement>(null)
@@ -1835,7 +1911,7 @@ function AppShell({
   )
 
   const page = (
-    <ScrollProgress className="min-h-0 flex-1" viewportRef={setMainRefs}>
+    <ScrollProgress className="min-h-0 flex-1" viewportRef={setMainRefs} corner="var(--radius-lg)">
       <div
         className={cn(
           "flex min-h-full flex-col gap-6 p-6 @3xl/app-shell:p-8",
@@ -2140,13 +2216,20 @@ function AppShell({
             {!narrow && (
               <div data-slot="app-shell-sidebar" className={cn(column, "h-full overflow-hidden @max-3xl/app-shell:hidden", canFold && "group-data-folded/app-shell:overflow-visible")}>
                 <div className={cn("h-full w-56", canFold && "group-data-folded/app-shell:hidden")}>
-                  <StripSidebar {...rows} />
+                  <StripSidebar {...rows} onViewport={setSidebarViewport} />
                 </div>
                 {canFold && (
                   <div className="hidden h-full group-data-folded/app-shell:block">
                     <StripRail {...rows} />
                   </div>
                 )}
+              </div>
+            )}
+            {!narrow && (
+              // The sidebar's edge ticks, on the panel's left edge, the panel's
+              // full height; a zero width spot that takes back the gap it adds.
+              <div aria-hidden="true" className={cn("relative -mr-3 w-0 shrink-0 @max-3xl/app-shell:hidden", canFold && "group-data-folded/app-shell:hidden")}>
+                <ScrollEdge target={sidebarViewport} corner="var(--radius-lg)" className="absolute inset-y-0 right-0 w-1.5" />
               </div>
             )}
             <div

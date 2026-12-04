@@ -15,7 +15,7 @@ import {
   InputGroup,
   InputGroupAddon,
 } from "@/components/ui/input-group"
-import { ScrollTicks } from "@/components/ui/scroll-progress"
+import { ScrollEdge } from "@/components/ui/scroll-progress"
 import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
 import { useMergedRefs } from "@/components/ui/use-genie"
 import { SearchIcon, CheckIcon } from "@/components/icons"
@@ -105,8 +105,8 @@ function CommandInput({
   )
 }
 
-// The list scrolls with António's ticks (Scroll Progress) at its right edge,
-// and gives them 8px of room while it overflows. One highlight (António's
+// The list scrolls with António's waveform scroll on its inner right edge,
+// and keeps 12 clear for it while it overflows. One highlight (António's
 // fluid hover) glides to the selected row, by pointer and by arrow keys;
 // it stays on the row Enter would pick, so it does not fade.
 function CommandList({
@@ -123,7 +123,7 @@ function CommandList({
         ref={ref}
         data-slot="command-list"
         className={cn(
-          "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none data-overflowing:pr-2 *:[[cmdk-list-sizer]]:relative",
+          "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none data-overflowing:pr-3 *:[[cmdk-list-sizer]]:relative",
           className
         )}
         {...props}
@@ -131,7 +131,7 @@ function CommandList({
         <div aria-hidden="true" data-fluid-mark="hover" className={cn(fluidMark, "bg-popover-accent")} />
         {children}
       </CommandPrimitive.List>
-      <ScrollTicks target={list} className="absolute top-1/2 right-1 -translate-y-1/2" />
+      <ScrollEdge target={list} side="inside" edge="right" corners="end" corner="var(--radius-xl)" className="absolute inset-y-0 right-0 w-1.5" />
     </div>
   )
 }

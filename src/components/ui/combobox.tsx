@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react"
 import { cn } from "cn"
+import { ScrollEdge } from "@/components/ui/scroll-progress"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -13,7 +14,7 @@ import {
 } from "@/components/ui/input-group"
 import { ChevronDownIcon, XIcon, CheckIcon } from "@/components/icons"
 import { MenuGlide, useMenuGlide } from "@/components/ui/dropdown-menu"
-import { growFromTrigger } from "@/components/ui/use-genie"
+import { growFromTrigger, useMergedRefs } from "@/components/ui/use-genie"
 import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 import { useStageTheme } from "@/components/ui/stage-theme"
 
@@ -135,13 +136,20 @@ function ComboboxContent({
 // highlight (António's fluid hover), so the highlight scrolls with the rows.
 function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
   const glide = useMenuGlide<HTMLDivElement>()
+  const [list, setList] = React.useState<HTMLDivElement | null>(null)
+  const ref = useMergedRefs(glide, setList)
+  // The waveform scroll on the list's inner right edge, outside the scrolling
+  // box so it stays put; the frame's corners meet it at the bottom only.
   return (
-    <div
-      ref={glide}
-      className="no-scrollbar relative max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1.5 overflow-y-auto overscroll-contain p-1.5 has-data-empty:p-0"
-    >
-      <MenuGlide />
-      <ComboboxPrimitive.List data-slot="combobox-list" className={className} {...props} />
+    <div className="relative">
+      <div
+        ref={ref}
+        className="no-scrollbar relative max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1.5 overflow-y-auto overscroll-contain p-1.5 has-data-empty:p-0 data-overflowing:pr-3"
+      >
+        <MenuGlide />
+        <ComboboxPrimitive.List data-slot="combobox-list" className={className} {...props} />
+      </div>
+      <ScrollEdge target={list} side="inside" edge="right" corners="end" corner="var(--radius-xl)" className="absolute inset-y-0 right-0 w-1.5" />
     </div>
   )
 }

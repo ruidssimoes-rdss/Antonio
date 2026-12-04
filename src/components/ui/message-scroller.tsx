@@ -35,8 +35,9 @@ function MessageScroller({
   )
 }
 
-// Scrolls with António's ticks (Scroll Progress) in place of the native bar,
-// with 8px of room for them while it overflows. That room, or a window
+// Scrolls with António's waveform scroll in place of the native bar, with
+// 12px of room for it while it overflows; the thread's own jumps (a new
+// message landing) do not set it off, only the reader's scrolling. That room, or a window
 // resize, narrows the thread and its text rewraps, taller or shorter; a
 // thread sitting at its end stays at its end (it opened 22px short of it at
 // 390: it scrolled to the end, then the room came and the text grew 22px).
@@ -79,12 +80,12 @@ function MessageScrollerViewport({
         ref={setRefs}
         data-slot="message-scroller-viewport"
         className={cn(
-          "no-scrollbar size-full min-h-0 min-w-0 scroll-fade-b overflow-y-auto overscroll-contain contain-content data-overflowing:pr-2 data-pending-scroll:invisible",
+          "no-scrollbar size-full min-h-0 min-w-0 scroll-fade-b overflow-y-auto overscroll-contain contain-content data-overflowing:pr-3 data-pending-scroll:invisible",
           className
         )}
         {...props}
       />
-      <ScrollTicks target={viewport} className="absolute top-1/2 right-1 -translate-y-1/2" />
+      <ScrollTicks target={viewport} userOnly className="absolute inset-y-0 right-0 w-1.5" />
     </>
   )
 }

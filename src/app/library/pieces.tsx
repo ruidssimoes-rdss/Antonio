@@ -3043,20 +3043,22 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     name: "Scroll Progress",
     group: "Layout",
     icon: ScrollDepthIcon,
-    description: "A scroll area whose scrollbar is a column of ticks that shows while in use.",
+    description: "A scroll area with António's waveform scroll: ticks on its edge that swell with the scroll's speed and settle flat at rest.",
     Demo: ScrollProgressDemo,
-    code: `import { PageScrollProgress, ScrollProgress } from "@/components/ui/scroll-progress"
+    code: `import { ScrollEdge, ScrollProgress } from "@/components/ui/scroll-progress"
 
-<ScrollProgress className="h-80 w-48 rounded-md border">
+// A box that scrolls on its own: the wave on its inner right edge.
+<ScrollProgress className="h-80 w-48 rounded-xl border" corner="var(--radius-xl)">
   <div className="p-4">{/* long list of bookings */}</div>
 </ScrollProgress>
 
-// Once per page, for the window's own scroll.
-<PageScrollProgress />`,
+// A list beside a frame: the wave on the frame's outer edge.
+<ScrollEdge target={list} side="outside" edge="left" corner="var(--radius-lg)" />`,
     use: [
-      "Any box or panel that scrolls on its own, like a side list, a preview or a code panel.",
-      "Give it a height or a max height. Padding goes on the content inside.",
-      "Use PageScrollProgress once on a page to track the window.",
+      "Any box or panel that scrolls on its own, like a side list, a preview or a code panel. Give it a height or a max height; padding goes on the content inside.",
+      "Inside its own frame (menus, popups, flush panels) the wave sits on the inner edge, 4 wide at most, and the list keeps 12 clear for it while it overflows.",
+      "Outside, on a frame's outer face, for bordered things on an open canvas (the sidebar beside the panel, a table). It needs about 10 clear outside the border.",
+      "Pass corner (the frame's radius) so the end ticks follow its curve. The page's own scroll keeps the system's scrollbar.",
     ],
   },
   {

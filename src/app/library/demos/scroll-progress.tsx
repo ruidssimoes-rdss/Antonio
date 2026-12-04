@@ -31,7 +31,7 @@ function ScrollProgressDemo() {
           <TagList items={tags} />
         </ScrollProgress>
       </Row>
-      <Row label="Fits, so no ticks and no fade">
+      <Row label="Fits, so no wave and no fade">
         <ScrollProgress gutter className="max-h-80 w-96 max-w-full rounded-md border">
           <TagList items={tags.slice(0, 3)} />
         </ScrollProgress>

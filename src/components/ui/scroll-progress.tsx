@@ -210,12 +210,36 @@ function useScrollTicks(el: HTMLElement | null, axis: Axis = "y") {
   return { state, visible }
 }
 
-// The ticks for an element that scrolls, placed by the caller: inside a
-// positioned box that holds the element. Nothing shows while it fits.
-function ScrollTicks({ target, axis = "y", className }: { target: HTMLElement | null; axis?: Axis; className?: string }) {
-  const { state, visible } = useScrollTicks(target, axis)
-  if (!state.overflow) return null
-  return <Ticks count={state.count} index={state.index} visible={visible} axis={axis} className={className} />
+// The waveform scroll for an element that scrolls, placed by the caller
+// inside a positioned box that holds the element (since 4 Dec the wave, on
+// the inner edge: right for y, bottom for x). Nothing shows while it fits.
+function ScrollTicks({
+  target,
+  axis = "y",
+  corner,
+  corners,
+  userOnly,
+  className,
+}: {
+  target: HTMLElement | null
+  axis?: Axis
+  corner?: string
+  corners?: "both" | "end" | "none"
+  userOnly?: boolean
+  className?: string
+}) {
+  return (
+    <ScrollEdge
+      target={target}
+      side="inside"
+      axis={axis}
+      edge={axis === "y" ? "right" : "bottom"}
+      corner={corner}
+      corners={corners}
+      userOnly={userOnly}
+      className={className}
+    />
+  )
 }
 
 // Wraps any scrolling area. className and props go on the outer box, which
@@ -228,10 +252,12 @@ function ScrollProgress({
   children,
   viewportRef,
   gutter = false,
+  ticks = true,
+  corner,
   ...props
-}: ComponentProps<"div"> & { viewportRef?: Ref<HTMLDivElement>; gutter?: boolean }) {
+}: ComponentProps<"div"> & { viewportRef?: Ref<HTMLDivElement>; gutter?: boolean; ticks?: boolean; corner?: string }) {
   const [viewport, setViewport] = useState<HTMLDivElement | null>(null)
-  const { state, visible } = useScrollTicks(viewport)
+  const { state } = useScrollTicks(viewport)
   const setRefs = useMergedRefs(setViewport, viewportRef)
 
   return (
@@ -252,14 +278,263 @@ function ScrollProgress({
       >
         {children}
       </div>
-      {state.overflow && (
-        <Ticks
-          count={state.count}
-          index={state.index}
-          visible={visible}
-          className="absolute top-1/2 right-1 -translate-y-1/2"
-        />
+      {/* The waveform scroll on the area's inner right edge (corner: the
+          radius of the frame it sits in, when it fills one). */}
+      {ticks && (
+        <ScrollEdge target={viewport} side="inside" edge="right" corner={corner} className="absolute inset-y-0 right-0 w-1.5" />
       )}
+    </div>
+  )
+}
+
+// Edge ticks, the scroll's waveform (Rui's frame and idea, 4 Dec): a column
+// of ticks the full height of its own box, 3 tall on a 6 pitch, right
+// aligned on an edge (App Shell puts it on the panel's left edge, for the
+// sidebar's list). At rest they lie flat in the edge. Scrolling sends energy
+// into them: the faster the scroll, the more they swell out, in a bell
+// around where the reader is in the list, with a quick ripple running
+// through it; when the scroll stops the energy decays and they settle flat
+// again. Each tick eases toward its target every frame, so fast scrolls
+// never stutter. Reduced motion: the bell shows while scrolling, no ripple,
+// no easing.
+const edgePitch = 6
+const edgeTick = 3
+// The bell's peak at full energy, and the most a ripple may add to it.
+const edgeWidest = 6
+const edgeCap = 9
+// Inside a frame the wave swells over the frame's own content, so it stays
+// smaller: 4 at full energy, 5 at most. Such a frame keeps 12 clear on the
+// wave's side while it overflows (edgeGutter), so the wave never touches a
+// check, a shortcut or a figure.
+const insideWidest = 4
+const insideCap = 5
+const edgeGutter = 12
+// The bell's spread, in ticks: about 22 ticks show at full energy.
+const edgeSpread = 4
+// How much one pixel of scroll adds, how fast it fades each frame, how far
+// a tick moves toward its target each frame, and the ripple's strength.
+const edgeGain = 0.04
+const edgeDecay = 0.9
+const edgeEase = 0.2
+const edgeRipple = 2
+
+// Where the edge it sits on curves into a corner (corner, a CSS length such
+// as "var(--radius-lg)"), the end ticks follow the curve: each sits on the
+// arc and points out along it, square to the curve.
+function cornerTurn(centre: number, radius: number) {
+  if (radius <= 0 || centre >= radius) return undefined
+  const rise = radius - centre
+  const inset = radius - Math.sqrt(radius * radius - rise * rise)
+  const angle = (Math.asin(rise / radius) * 180) / Math.PI
+  return { inset, angle }
+}
+
+function ScrollEdge({
+  target,
+  corner,
+  side = "outside",
+  axis = "y",
+  edge = axis === "y" ? "left" : "bottom",
+  corners = "both",
+  userOnly = false,
+  className,
+}: {
+  target: HTMLElement | null
+  corner?: string
+  // outside: on the outer face of a frame beside the list (the sidebar beside
+  // the panel), ticks growing away from the frame. inside: on the inner face
+  // of the list's own frame (a menu, a table, a card), growing into it.
+  side?: "outside" | "inside"
+  // y: a column on a right or left edge for scrolling down; x: a row on the
+  // bottom edge for scrolling sideways, ticks growing up.
+  axis?: Axis
+  // Which edge of the frame it sits on: left or right for y, bottom for x.
+  edge?: "left" | "right" | "bottom"
+  // Which ends of the edge meet a rounded corner: both, or only the end (a
+  // list under a search field meets the frame's corners at the bottom only).
+  corners?: "both" | "end" | "none"
+  // Only scrolls the reader makes move it (wheel, touch, keys, a drag), not
+  // the list's own jumps (a chat landing on a new message).
+  userOnly?: boolean
+  className?: string
+}) {
+  const [overflow, setOverflow] = useState(false)
+  const [radius, setRadius] = useState(0)
+  const [length, setLength] = useState(0)
+  const box = useRef<HTMLDivElement>(null)
+  const across = axis === "y"
+
+  // Whether the list overflows on this axis, and the box's length.
+  useEffect(() => {
+    if (!target) return
+    // data-overflowing on the list lets its frame keep the gutter (edgeGutter).
+    const update = () => {
+      const next = across ? target.scrollHeight - target.clientHeight > 1 : target.scrollWidth - target.clientWidth > 1
+      if (across) target.toggleAttribute("data-overflowing", next)
+      setOverflow(next)
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(target)
+    for (const child of target.children) observer.observe(child)
+    return () => observer.disconnect()
+  }, [target, across])
+
+  useEffect(() => {
+    const element = box.current
+    if (!element) return
+    const measure = () => setLength(across ? element.clientHeight : element.clientWidth)
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    measure()
+    return () => observer.disconnect()
+  }, [overflow, across])
+
+  const count = overflow && length > edgeTick ? Math.floor((length - edgeTick) / edgePitch) + 1 : 0
+
+  // The corner's radius in pixels, read from the theme.
+  useEffect(() => {
+    const element = box.current
+    if (!element || !corner) return
+    // Resolved by the browser (a calc or a var), through a probe's width.
+    const probe = document.createElement("span")
+    probe.style.cssText = `position:absolute;visibility:hidden;width:${corner}`
+    element.appendChild(probe)
+    const px = probe.getBoundingClientRect().width
+    probe.remove()
+    // Inside, the curve is the frame's inner one: its radius less the border.
+    setRadius(Number.isFinite(px) ? Math.max(0, px - (side === "inside" ? 1 : 0)) : 0)
+  }, [corner, overflow, side])
+
+  // The wave: energy from the scroll's speed, a bell at the reader's place.
+  useEffect(() => {
+    const element = box.current
+    if (!target || !element || count === 0) return
+    const ticks = [...element.children] as HTMLElement[]
+    const sizes = ticks.map(() => 0)
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const widest = side === "inside" ? insideWidest : edgeWidest
+    const cap = side === "inside" ? insideCap : edgeCap
+    const position = () => (across ? target.scrollTop : Math.abs(target.scrollLeft))
+    // The other axis, so a diagonal swipe only moves the wave of the axis it
+    // moves most (one wave at a time in a corner).
+    const other = () => (across ? Math.abs(target.scrollLeft) : target.scrollTop)
+    const range = () => (across ? target.scrollHeight - target.clientHeight : target.scrollWidth - target.clientWidth)
+    let last = position()
+    let lastOther = other()
+    let touched = 0
+    const touch = () => {
+      touched = performance.now()
+    }
+    let energy = 0
+    let frame = 0
+    let running = false
+    let previous = 0
+
+    const draw = (time: number) => {
+      // Decay and easing are per 60 Hz frame, scaled by the real frame time,
+      // so the wave feels the same at 60, 120 or 144 Hz.
+      const frames = previous ? Math.min(4, (time - previous) / 16.67) : 1
+      previous = time
+      const decay = Math.pow(edgeDecay, frames)
+      const ease = 1 - Math.pow(1 - edgeEase, frames)
+      const span = range()
+      const place = span > 1 ? (position() / span) * (count - 1) : 0
+      energy = reduced ? (energy > 0.05 ? energy * decay : 0) : energy * decay
+      if (energy < 0.001) energy = 0
+      let moving = energy > 0
+      for (let i = 0; i < count; i++) {
+        const distance = i - place
+        const bell = Math.exp(-(distance * distance) / (2 * edgeSpread * edgeSpread))
+        const ripple = reduced ? 0 : Math.sin(time * 0.025 + i * 0.8) * edgeRipple * bell * energy
+        const goal = Math.min(cap, Math.max(0, bell * widest * Math.min(1, energy) + ripple))
+        sizes[i] = reduced ? goal : sizes[i] + (goal - sizes[i]) * ease
+        if (sizes[i] < 0.05) sizes[i] = 0
+        else moving = true
+        ticks[i].style[across ? "width" : "height"] = `${sizes[i].toFixed(2)}px`
+      }
+      if (moving) frame = requestAnimationFrame(draw)
+      else {
+        running = false
+        previous = 0
+      }
+    }
+
+    const onScroll = () => {
+      const now = position()
+      const nowOther = other()
+      const moved = Math.abs(now - last)
+      const movedOther = Math.abs(nowOther - lastOther)
+      last = now
+      lastOther = nowOther
+      if (moved === 0 || movedOther > moved) return
+      if (userOnly && performance.now() - touched > 400) return
+      energy = Math.min(1.5, energy + moved * edgeGain)
+      if (!running) {
+        running = true
+        frame = requestAnimationFrame(draw)
+      }
+    }
+    const inputs = ["wheel", "touchmove", "pointerdown", "keydown"] as const
+    target.addEventListener("scroll", onScroll, { passive: true })
+    for (const name of inputs) target.addEventListener(name, touch, { passive: true })
+    return () => {
+      target.removeEventListener("scroll", onScroll)
+      for (const name of inputs) target.removeEventListener(name, touch)
+      cancelAnimationFrame(frame)
+    }
+  }, [target, count, across, side, userOnly])
+
+  // The way the ticks grow: away from the frame outside, into it inside.
+  const grows =
+    edge === "bottom" ? (side === "outside" ? "down" : "up") : (edge === "left") === (side === "outside") ? "left" : "right"
+
+  if (!overflow) return null
+  return (
+    <div
+      ref={box}
+      aria-hidden="true"
+      data-slot="scroll-progress-edge"
+      data-side={side}
+      className={cn(
+        // The ticks' size changes every frame: contained, so the page around
+        // (a long table, a list) is never laid out again for it.
+        "pointer-events-none flex justify-between contain-layout contain-style",
+        across ? "flex-col" : "flex-row",
+        grows === "left" || grows === "up" ? "items-end" : "items-start",
+        className
+      )}
+    >
+      {Array.from({ length: count }, (_, i) => {
+        // The tick's centre, from the start of the edge and from its end.
+        const step = count > 1 ? (length - edgeTick) / (count - 1) : 0
+        const fromStart = i * step + edgeTick / 2
+        const start = corners === "both" ? cornerTurn(fromStart, radius) : undefined
+        const end = corners === "none" ? undefined : cornerTurn(length - fromStart, radius)
+        const turn = start ?? end
+        // Near a corner a tick sits on the arc (the edge moves in toward the
+        // frame there) and points square to it, away from the frame outside,
+        // into it inside. The turn's direction depends only on the edge.
+        let transform: string | undefined
+        if (turn) {
+          const atStart = start ? 1 : -1
+          if (across) {
+            const shift = edge === "left" ? turn.inset : -turn.inset
+            const turnSign = (edge === "left" ? 1 : -1) * atStart
+            transform = `translateX(${shift.toFixed(2)}px) rotate(${(turnSign * turn.angle).toFixed(1)}deg)`
+          } else {
+            transform = `translateY(${(-turn.inset).toFixed(2)}px) rotate(${(atStart * turn.angle).toFixed(1)}deg)`
+          }
+        }
+        const origin = grows === "left" ? "right center" : grows === "right" ? "left center" : grows === "up" ? "center bottom" : "center top"
+        return (
+          <span
+            key={i}
+            style={transform ? { transform, transformOrigin: origin } : undefined}
+            className={cn("shrink-0 rounded-full bg-muted-foreground/40", across ? "h-0.75 w-0" : "h-0 w-0.75")}
+          />
+        )
+      })}
     </div>
   )
 }
@@ -303,4 +578,4 @@ function PageScrollProgress() {
   )
 }
 
-export { ScrollProgress, ScrollTicks, PageScrollProgress, rippleDelay }
+export { ScrollProgress, ScrollTicks, ScrollEdge, PageScrollProgress, rippleDelay, edgeGutter }

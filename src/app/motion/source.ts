@@ -37,7 +37,7 @@ function readSource() {
     pageTransitions: between(css, "html[data-page-nav] {", "/* Clicks go to the live page"),
     genie: lines(genie, /^const (opening|closing) = /),
     springs: lines(slider, /^const (firm|rubber|sway) = /),
-    ripple: between(scrollProgress, "const rippleStep", "\n\n// Vertical ticks"),
+    wave: between(scrollProgress, "const edgePitch", "\n\n// Where the edge it sits on"),
     resizable: lines(resizable, /^const (HOLD|STILL_MS|STILL_PX|REPLACE_MS|KEEP|STEP) = /),
     favourite: between(resizable, "function favourite", "\nconst storageKey"),
     drum: lines(drum, /^const (fade|blur|every) = /),
