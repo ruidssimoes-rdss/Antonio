@@ -357,6 +357,9 @@ const marks: Mark[] = [
   // Meter and Progress review: blocks round honestly, Progress spans its
   // row and spaces like Meter, both follow reduced motion.
   ...blockAudit("updated", ["library/meter", "library/progress"]),
+  // App Shell's tree opens a section on its own only when one of its pages
+  // is current, not on the section's own index.
+  ...blockAudit("updated", ["library/app-shell"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

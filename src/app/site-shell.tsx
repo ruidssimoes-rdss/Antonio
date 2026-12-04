@@ -180,7 +180,9 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
     href: section.href,
     icon: sectionIcons[section.href],
     count: section.count === undefined ? undefined : String(section.count),
-    active: pathname === section.href,
+    // A section without a list (Get started) stays current on the pages
+    // under it (its install page).
+    active: pathname === section.href || (section.pages.length === 0 && pathname.startsWith(`${section.href}/`)),
     items:
       section.pages.length > 0
         ? section.pages.map((page) => ({
