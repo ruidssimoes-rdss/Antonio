@@ -280,6 +280,13 @@ const edgeTick = 3
 // The bell's peak at full energy, and the most a ripple may add to it.
 const edgeWidest = 6
 const edgeCap = 9
+// Inside a frame the wave swells over the frame's own content, so it stays
+// smaller: 4 at full energy, 5 at most. Such a frame keeps 12 clear on the
+// wave's side while it overflows (edgeGutter), so the wave never touches a
+// check, a shortcut or a figure.
+const insideWidest = 4
+const insideCap = 5
+const edgeGutter = 12
 // The bell's spread, in ticks: about 22 ticks show at full energy.
 const edgeSpread = 4
 // How much one pixel of scroll adds, how fast it fades each frame, how far
@@ -365,9 +372,15 @@ function ScrollEdge({
     const ticks = [...element.children] as HTMLElement[]
     const sizes = ticks.map(() => 0)
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const widest = side === "inside" ? insideWidest : edgeWidest
+    const cap = side === "inside" ? insideCap : edgeCap
     const position = () => (across ? target.scrollTop : Math.abs(target.scrollLeft))
+    // The other axis, so a diagonal swipe only moves the wave of the axis it
+    // moves most (one wave at a time in a corner).
+    const other = () => (across ? Math.abs(target.scrollLeft) : target.scrollTop)
     const range = () => (across ? target.scrollHeight - target.clientHeight : target.scrollWidth - target.clientWidth)
     let last = position()
+    let lastOther = other()
     let energy = 0
     let frame = 0
     let running = false
@@ -382,7 +395,7 @@ function ScrollEdge({
         const distance = i - place
         const bell = Math.exp(-(distance * distance) / (2 * edgeSpread * edgeSpread))
         const ripple = reduced ? 0 : Math.sin(time * 0.025 + i * 0.8) * edgeRipple * bell * energy
-        const goal = Math.min(edgeCap, Math.max(0, bell * edgeWidest * Math.min(1, energy) + ripple))
+        const goal = Math.min(cap, Math.max(0, bell * widest * Math.min(1, energy) + ripple))
         sizes[i] = reduced ? goal : sizes[i] + (goal - sizes[i]) * edgeEase
         if (sizes[i] < 0.05) sizes[i] = 0
         else moving = true
@@ -394,8 +407,13 @@ function ScrollEdge({
 
     const onScroll = () => {
       const now = position()
-      energy = Math.min(1.5, energy + Math.abs(now - last) * edgeGain)
+      const nowOther = other()
+      const moved = Math.abs(now - last)
+      const movedOther = Math.abs(nowOther - lastOther)
       last = now
+      lastOther = nowOther
+      if (moved === 0 || movedOther > moved) return
+      energy = Math.min(1.5, energy + moved * edgeGain)
       if (!running) {
         running = true
         frame = requestAnimationFrame(draw)
@@ -406,7 +424,7 @@ function ScrollEdge({
       target.removeEventListener("scroll", onScroll)
       cancelAnimationFrame(frame)
     }
-  }, [target, count, across])
+  }, [target, count, across, side])
 
   if (!overflow) return null
   return (
@@ -489,4 +507,4 @@ function PageScrollProgress() {
   )
 }
 
-export { ScrollProgress, ScrollTicks, ScrollEdge, PageScrollProgress, rippleDelay }
+export { ScrollProgress, ScrollTicks, ScrollEdge, PageScrollProgress, rippleDelay, edgeGutter }

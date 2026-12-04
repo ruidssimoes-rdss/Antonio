@@ -26,7 +26,8 @@ function MenuDemo() {
   return (
     <div className="relative h-80 w-64 overflow-hidden rounded-xl border border-popover-border bg-popover p-1.5 shadow-paper">
       <ScrollProgress id="wave-menu" className="h-full" viewportRef={setViewport} ticks={false}>
-        <NavList>
+        {/* 12 clear on the wave's side (Scroll Progress's edgeGutter). */}
+        <NavList className="pr-3">
           {options.map((option) => (
             <NavItem key={option} look="plain" href="#" onClick={(event) => event.preventDefault()}>
               {option}
