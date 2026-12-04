@@ -626,6 +626,7 @@
         "@antonio/button",
         "@antonio/dropdown-menu",
         "@antonio/input-group",
+        "@antonio/scroll-progress",
         "@antonio/stage-theme",
         "@antonio/use-genie",
         "@antonio/use-reduced-motion"
@@ -764,6 +765,7 @@
         "@antonio/dropdown-menu",
         "@antonio/input-group",
         "@antonio/item",
+        "@antonio/scroll-progress",
         "@antonio/search-input",
         "@antonio/table",
         "@antonio/use-mobile",
@@ -1886,6 +1888,7 @@
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/dropdown-menu",
+        "@antonio/scroll-progress",
         "@antonio/stage-theme",
         "@antonio/use-genie",
         "@antonio/use-reduced-motion"
