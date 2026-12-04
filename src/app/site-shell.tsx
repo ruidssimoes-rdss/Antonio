@@ -240,12 +240,7 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
 // frames pass through; everything else sits in the shell.
 function SiteFrame({ sections, children }: { sections: SiteSection[]; children: ReactNode }) {
   const pathname = usePathname()
-  if (
-    pathname === "/" ||
-    pathname.startsWith("/scratch") ||
-    /^\/(library|blocks)\/[^/]+\/(preview|phone)$/.test(pathname)
-  )
-    return children
+  if (pathname === "/" || /^\/(library|blocks)\/[^/]+\/(preview|phone)$/.test(pathname)) return children
   return <SiteShell sections={sections}>{children}</SiteShell>
 }
 

@@ -1043,8 +1043,16 @@ function revealCurrent(viewport: HTMLElement | null) {
   if (!viewport || !row) return
   const box = viewport.getBoundingClientRect()
   const { top, bottom, height } = row.getBoundingClientRect()
-  if (top >= box.top && bottom <= box.bottom) return
-  viewport.scrollTop += top + height / 2 - (box.top + box.bottom) / 2
+  // A row under the list's faded edges counts as out of view.
+  if (top >= box.top + height && bottom <= box.bottom - height) return
+  // A card still growing in is scaled: measure in its own pixels.
+  const scale = box.height / viewport.offsetHeight || 1
+  viewport.scrollTop += (top + height / 2 - (box.top + box.bottom) / 2) / scale
+}
+
+// The flyout's list, once it is laid out.
+function revealSoon(viewport: HTMLElement | null) {
+  if (viewport) requestAnimationFrame(() => revealCurrent(viewport))
 }
 
 function StripTree({ nav, navLabel, onPicked }: { nav: AppShellNavItem[]; navLabel: string; onPicked?: () => void }) {
@@ -1141,7 +1149,7 @@ function RailFace({ item }: { item: AppShellFootRow }) {
   if (item.initials)
     return (
       <Avatar className="size-5">
-        <AvatarFallback className="text-[10px]">{item.initials}</AvatarFallback>
+        <AvatarFallback className="text-tag">{item.initials}</AvatarFallback>
       </Avatar>
     )
   const Icon = item.icon
@@ -1187,7 +1195,7 @@ function RailSection({ item }: { item: AppShellNavItem }) {
           <span className="truncate">{item.label}</span>
           {item.count && <span className="text-xs font-normal text-muted-foreground tabular-nums">{item.count}</span>}
         </div>
-        <ScrollProgress className="max-h-[min(30rem,70vh)]" viewportRef={revealCurrent}>
+        <ScrollProgress className="max-h-120" viewportRef={revealSoon}>
           <div className={cn("px-1 pb-1", tickGutter)}>
             <NavList>
               {pages.map((page) => (
@@ -1256,7 +1264,7 @@ function StripSearch({ onSearch }: { onSearch: () => void }) {
       aria-haspopup="dialog"
       onClick={onSearch}
       data-slot="app-shell-search"
-      className="flex h-7 w-60 max-w-full items-center gap-2 rounded-md border border-border bg-sheet pr-1 pl-2.5 text-sm text-muted-foreground transition-colors duration-quick ease-even outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none"
+      className="flex h-7 w-60 max-w-full items-center gap-2 rounded-md border border-border bg-sheet pr-1 pl-2.5 text-sm text-muted-foreground transition-colors duration-quick ease-even outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
     >
       <SearchIcon className="size-4 shrink-0" />
       <span className="min-w-0 flex-1 truncate text-left text-muted-foreground/60">{labels.search}</span>
@@ -2089,18 +2097,22 @@ function AppShell({
             {!narrow && (
               <>
                 {mark}
-                <div className="relative flex min-w-0 flex-1 items-center gap-2 pl-1.5 @max-3xl/app-shell:hidden">
-                  {foldToggle}
-                  <div className="min-w-0 flex-1 @5xl/app-shell:max-w-[calc(50%-8.5rem)]">
+                {/* Over the panel, three columns: the two sides share what Search
+                    leaves, so Search sits on the panel's centre. */}
+                <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 @max-3xl/app-shell:hidden">
+                  <div className="flex min-w-0 items-center gap-2 pl-1.5">
+                    {foldToggle}
                     <StripCrumbs nav={allRows} breadcrumb={breadcrumb} />
                   </div>
-                  <div className="absolute left-1/2 hidden -translate-x-1/2 @5xl/app-shell:block">
+                  <div className="hidden @5xl/app-shell:block">
                     <StripSearch onSearch={onSearch} />
                   </div>
-                  <Button variant="ghost" size="icon" aria-label={labels.search} aria-haspopup="dialog" onClick={onSearch} className="@5xl/app-shell:hidden">
-                    <SearchIcon />
-                  </Button>
-                  {stripEnd && <div className="ml-auto flex shrink-0 items-center gap-1">{stripEnd}</div>}
+                  <div className="col-start-3 flex items-center justify-end gap-1">
+                    <Button variant="ghost" size="icon" aria-label={labels.search} aria-haspopup="dialog" onClick={onSearch} className="@5xl/app-shell:hidden">
+                      <SearchIcon />
+                    </Button>
+                    {stripEnd}
+                  </div>
                 </div>
               </>
             )}
