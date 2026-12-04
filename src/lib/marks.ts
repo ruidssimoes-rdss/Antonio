@@ -246,7 +246,7 @@ const marks: Mark[] = [
   // disabled marks, read-only fields, and the Foundations fixes. These
   // replace the earlier Updated entries for the same pages.
   ...batch36("updated", [
-    "library/page-header",
+    "library/breadcrumb",
     "library/stat-card",
     "library/field",
     "library/input",
@@ -333,7 +333,7 @@ const marks: Mark[] = [
     "library/badge",
     "library/chart",
     "library/stat-card",
-    "library/page-header",
+    "library/breadcrumb",
     "library/navigation-menu",
     "library/nav-item",
     "blocks/table-with-filters",

@@ -2091,7 +2091,8 @@
         "@antonio/antonio-icons",
         "@antonio/card",
         "@antonio/chart",
-        "@antonio/use-fluid-hover"
+        "@antonio/use-fluid-hover",
+        "@antonio/use-genie"
       ],
       "files": [
         {
