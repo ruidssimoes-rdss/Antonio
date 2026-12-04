@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { cn } from "cn"
 
-import { AntonioMark } from "@/components/antonio-mark"
+import { GlassMark } from "./glass-mark"
 import { Link } from "@/components/ui/link"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { PageTransition } from "@/app/page-transition"
@@ -43,9 +43,7 @@ function Hero() {
       aria-label="António"
       className="-mx-1 -my-1 grid gap-3 @3xl/app-shell:-mx-7 @3xl/app-shell:-my-7 lg:h-(--size-panel-fill) lg:min-h-140 lg:grid-cols-2"
     >
-      <div className={`${half} flex h-60 items-center justify-center lg:h-auto`}>
-        <AntonioMark size={188} className="max-lg:size-24" />
-      </div>
+      <GlassMark className={`${half} h-60 overflow-hidden lg:h-auto`} />
       <div className={`${half} @container/half flex min-w-0 flex-col gap-10 p-6 @3xl/app-shell:p-12`}>
         <div className="max-lg:hidden">
           <Release hidden />
