@@ -36,7 +36,9 @@ const toprow = cn(
   "*:data-[slot=search-input]:col-span-2 *:data-[slot=search-input]:row-start-2 *:data-[slot=search-input]:w-full",
   "@2xl/page-header:*:data-[slot=search-input]:col-span-1 @2xl/page-header:*:data-[slot=search-input]:col-start-2 @2xl/page-header:*:data-[slot=search-input]:row-start-1 @2xl/page-header:*:data-[slot=search-input]:w-59",
   "*:data-[slot=page-header-actions]:col-start-2 *:data-[slot=page-header-actions]:row-start-1 *:data-[slot=page-header-actions]:justify-self-end @2xl/page-header:*:data-[slot=page-header-actions]:col-start-3",
-  "[&_[data-slot=breadcrumb-list]]:flex-nowrap [&_[data-slot=breadcrumb-list]]:gap-3 [&_[data-slot=breadcrumb-list]]:text-foreground [&_[data-slot=breadcrumb-item]]:min-w-0 [&_[data-slot=breadcrumb-page]]:truncate [&_[data-slot=breadcrumb-page]]:text-muted-foreground [&_[data-slot=breadcrumb-separator]]:text-muted-foreground"
+  "[&_[data-slot=breadcrumb-list]]:flex-nowrap [&_[data-slot=breadcrumb-list]]:gap-3 [&_[data-slot=breadcrumb-list]]:text-foreground [&_[data-slot=breadcrumb-item]]:min-w-0 [&_[data-slot=breadcrumb-page]]:truncate [&_[data-slot=breadcrumb-page]]:text-muted-foreground [&_[data-slot=breadcrumb-separator]]:text-muted-foreground",
+  // A long section name gives way to the actions: it shrinks and ends in an ellipsis.
+  "[&_[data-slot=breadcrumb-section]]:min-w-0 [&_[data-slot=breadcrumb-section]]:shrink [&_[data-slot=breadcrumb-section]_[data-slot=breadcrumb-link]]:min-w-0 [&_[data-slot=breadcrumb-section]_[data-slot=breadcrumb-link]]:truncate"
 )
 
 function PageHeader({

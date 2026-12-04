@@ -2533,8 +2533,8 @@ function RightPanelsBlock() {
               <Breadcrumb>
                 <BreadcrumbList>
                   {/* A section with no views: its name alone, no "/" after it. */}
-                  <BreadcrumbItem className="shrink-0" aria-current="page">
-                    Bookings
+                  <BreadcrumbItem className="min-w-0" aria-current="page">
+                    <span className="truncate">Bookings</span>
                   </BreadcrumbItem>
                 </BreadcrumbList>
               </Breadcrumb>

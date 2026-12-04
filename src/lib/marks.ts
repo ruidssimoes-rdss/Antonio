@@ -105,6 +105,10 @@ const f3Gaps = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch26 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
 
+// Block audit, 4 Dec 2026.
+const blockAudit = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-04", release: "2.0.0" }))
+
 const marks: Mark[] = [
   ...batch11("updated", [
     // Sections: the Library grid (4 per row) and the Blocks tiles.
@@ -320,6 +324,23 @@ const marks: Mark[] = [
     "library/button",
     "library/file-upload",
     "library/toast",
+  ]),
+  // Long text no longer breaks: Badge ends in an ellipsis, the heatmap's
+  // labels stop at the next one, metric tabs show more past the edge on a
+  // phone, the top row's section name gives way to the actions, nav links
+  // and rows stay on one line.
+  ...blockAudit("updated", [
+    "library/badge",
+    "library/chart",
+    "library/stat-card",
+    "library/page-header",
+    "library/navigation-menu",
+    "library/nav-item",
+    "blocks/table-with-filters",
+    "blocks/dashboard-header",
+    "blocks/right-panels",
+    "blocks/site-nav",
+    "blocks/sign-in",
   ]),
 ]
 

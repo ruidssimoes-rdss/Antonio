@@ -155,7 +155,7 @@ function NavigationMenuLink({
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "relative flex items-center gap-2 rounded-lg p-2 text-sm transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-md data-active:bg-selected [&_svg:not([class*='size-'])]:size-4",
+        "relative flex items-center gap-2 rounded-lg p-2 text-sm transition-all not-in-data-[slot=navigation-menu-content]:whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-md data-active:bg-selected [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...asChild(props)}
