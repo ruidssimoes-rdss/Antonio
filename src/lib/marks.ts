@@ -225,7 +225,7 @@ const marks: Mark[] = [
   // the breadcrumb), the box look of Empty and Error State, the wide stage.
   // These replace the Batch 27 entries for the same pages.
   ...batch29("updated", [
-    "library/breadcrumb",
+    "library/page-header",
     "library/empty",
     "library/error-state",
     "blocks/settings",
@@ -327,8 +327,8 @@ const marks: Mark[] = [
   ]),
   // Long text no longer breaks: Badge ends in an ellipsis, the heatmap's
   // labels stop at the next one, metric tabs show more past the edge on a
-  // phone, the top row's section name gives way to the actions, nav links
-  // and rows stay on one line.
+  // phone, a section name keeps its "/" when cut, nav links and rows stay
+  // on one line.
   ...blockAudit("updated", [
     "library/badge",
     "library/chart",
