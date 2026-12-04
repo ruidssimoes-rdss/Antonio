@@ -279,10 +279,12 @@ function DataTableColumnMenu<TData extends object>({
   table,
   triggerRef,
   secondary = false,
+  onHide,
 }: {
   table: ReactTable<DataTableFeatures, TData>
   triggerRef: React.Ref<HTMLButtonElement>
   secondary?: boolean
+  onHide: (columnId: string) => void
 }) {
   const labels = React.useContext(LabelsContext)
   const columns = table.getAllLeafColumns().filter((column) => column.getCanHide() && !isFixed(column))
@@ -303,7 +305,7 @@ function DataTableColumnMenu<TData extends object>({
               checked={column.getIsVisible()}
               // At least one column stays on.
               disabled={column.getIsVisible() && shown === 1}
-              onCheckedChange={(checked) => column.toggleVisibility(checked)}
+              onCheckedChange={(checked) => (checked ? column.toggleVisibility(true) : onHide(column.id))}
               closeOnClick={false}
             >
               {columnName(column)}
@@ -518,13 +520,19 @@ function DataTable<TData extends object>({
     )
   }, [focusColumns, columnVisibility, allColumns])
 
+  // Unpaged (pagination off, or grouped): one page as long as the rows, kept
+  // in step with data, so rows that arrive after the first render (an empty
+  // table while loading) all show. Initial state is read once, so it cannot.
+  const allRows = React.useMemo(() => ({ pageIndex: 0, pageSize: Math.max(data.length, 1) }), [data.length])
+
   const table = useTable({
     features: dataTableFeatures,
     columns: allColumns,
     data,
     getRowId,
-    initialState: { pagination: { pageIndex: 0, pageSize: paged ? pageSize : Math.max(data.length, 1) } },
+    initialState: { pagination: { pageIndex: 0, pageSize } },
     state: {
+      ...(paged ? {} : { pagination: allRows }),
       columnOrder,
       columnVisibility: shownVisibility,
       ...(selectedRowIds ? { rowSelection: Object.fromEntries(selectedRowIds.map((rowId) => [rowId, true as const])) } : {}),
@@ -586,6 +594,9 @@ function DataTable<TData extends object>({
   // Where focus goes when the header menu closes.
   const afterMenu = React.useRef<"header" | "filter" | "columns">("header")
   const suppressClick = React.useRef(false)
+  // A header drag's window listeners, let go if the table leaves mid drag.
+  const stopDrag = React.useRef<(() => void) | null>(null)
+  React.useEffect(() => () => stopDrag.current?.(), [])
 
   const filter = filterColumn ? table.getColumn(filterColumn) : undefined
   const rows = table.getRowModel().rows
@@ -622,10 +633,11 @@ function DataTable<TData extends object>({
     if (id) {
       const stored = readStored(id)
       // Storage is read before the first paint, so the stored layout never flashes.
+      // A new id starts from the defaults: nothing carries over from the last one.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (stored.widths) setWidths(stored.widths)
-      if (Array.isArray(stored.order)) setColumnOrder(stored.order)
-      if (stored.hidden) setColumnVisibility(stored.hidden)
+      setWidths(stored.widths ?? {})
+      setColumnOrder(Array.isArray(stored.order) ? stored.order : [])
+      setColumnVisibility(stored.hidden ?? {})
     }
     setLoaded(true)
   }, [id])
@@ -737,20 +749,37 @@ function DataTable<TData extends object>({
     const startX = event.clientX
     const startWidth = width(columnId) ?? heads.current.get(columnId)?.getBoundingClientRect().width ?? minWidth
     handle.dataset.dragging = ""
-    const move = (moveEvent: PointerEvent) => setWidth(columnId, startWidth + moveEvent.clientX - startX)
+    // While held, the column and the table are sized on the page directly,
+    // so the rows do not render again on every move; the width is kept once
+    // the edge is let go.
+    const col = cols.current.get(columnId)
+    const element = tableRef.current
+    const others = total - (width(columnId) ?? 0)
+    let next: number | null = null
+    const move = (moveEvent: PointerEvent) => {
+      next = Math.max(minWidth, Math.ceil(startWidth + moveEvent.clientX - startX))
+      if (col) col.style.width = `${next}px`
+      if (element) element.style.width = `max(100%, ${others + next}px)`
+    }
     const end = () => {
       delete handle.dataset.dragging
       handle.removeEventListener("pointermove", move)
       handle.removeEventListener("pointerup", end)
       handle.removeEventListener("pointercancel", end)
+      if (next !== null) setWidth(columnId, next)
     }
     handle.addEventListener("pointermove", move)
     handle.addEventListener("pointerup", end)
     handle.addEventListener("pointercancel", end)
   }
 
+  // Every column id in order: a stored order keeps the ids that still exist,
+  // and columns added since it was stored follow at the end, as they show.
   function fullOrder() {
-    return columnOrder.length ? columnOrder : table.getAllLeafColumns().map((column) => column.id)
+    const all = table.getAllLeafColumns().map((column) => column.id)
+    if (!columnOrder.length) return all
+    const kept = columnOrder.filter((columnId) => all.includes(columnId))
+    return [...kept, ...all.filter((columnId) => !kept.includes(columnId))]
   }
 
   // Header drag: past a few pixels the header follows the pointer, the
@@ -768,31 +797,49 @@ function DataTable<TData extends object>({
     const own = edges[from]
     const frameLeft = frameRef.current?.getBoundingClientRect().left ?? 0
     const startX = event.clientX
+    const head = heads.current.get(columnId)
+    const isReduced = prefersReducedMotion(tableRef.current)
     let current: Drag | null = null
     const move = (moveEvent: PointerEvent) => {
       const dx = moveEvent.clientX - startX
       if (!current && Math.abs(dx) < dragSlop) return
       if (!current) {
         setMenu(null)
-        setReduced(prefersReducedMotion(tableRef.current))
+        setReduced(isReduced)
       }
       const centre = own.left + own.width / 2 + dx
       const target = edges.filter((edge, index) => index !== from && edge.left + edge.width / 2 < centre).length
+      // The dragged header follows the pointer on the page directly; the
+      // table renders again only when the place it would land changes.
+      if (head && !isReduced) head.style.transform = `translateX(${dx}px)`
+      const changed = !current || current.target !== target
       current = { id: columnId, dx, from, target, edges, frameLeft }
-      setDrag(current)
+      if (changed) setDrag(current)
     }
-    const end = () => {
+    const stop = () => {
       window.removeEventListener("pointermove", move)
       window.removeEventListener("pointerup", end)
       window.removeEventListener("pointercancel", end)
+      if (stopDrag.current === stop) stopDrag.current = null
+    }
+    const end = () => {
+      stop()
       if (!current) return
+      // The click that follows a drag on the same header is not a click.
+      // Released anywhere else no click comes, so the flag goes on the next
+      // turn either way and the next header click is never lost.
       suppressClick.current = true
+      setTimeout(() => {
+        suppressClick.current = false
+      })
       const { from: start, target } = current
       if (target !== start) {
         setColumnOrder(moveColumn(fullOrder(), columnId, movable[target].id, target > start))
       }
       setDrag(null)
     }
+    stopDrag.current?.()
+    stopDrag.current = stop
     window.addEventListener("pointermove", move)
     window.addEventListener("pointerup", end)
     window.addEventListener("pointercancel", end)
@@ -832,6 +879,16 @@ function DataTable<TData extends object>({
   function openFilter(columnId: string) {
     setFiltering((old) => (old.includes(columnId) ? old : [...old, columnId]))
     setFocusFilter(columnId)
+  }
+
+  // A column people hide lets go of its filter, so no rows stay hidden by a
+  // field nobody can see. The toolbar's own filter column keeps its value:
+  // its field stays in view.
+  function hideColumn(columnId: string) {
+    table.getColumn(columnId)?.toggleVisibility(false)
+    if (columnId === filterColumn) return
+    table.getColumn(columnId)?.setFilterValue(undefined)
+    setFiltering((old) => old.filter((each) => each !== columnId))
   }
 
   function closeFilter(columnId: string) {
@@ -885,20 +942,44 @@ function DataTable<TData extends object>({
   // the label spans from there up to the first column with a value.
   function renderTotals(lines: DataTableTotal[]) {
     const start = Math.max(0, leaves.findIndex((column) => !isFixed(column)))
+    // pinFirst: the foot's pinned cells stay put with the columns above them,
+    // in the sheet with the foot's tint laid over it.
+    const pinnedFoot = (index: number) => {
+      const pin = pinned(index, true)
+      return pin.className ? { style: pin.style, className: cn(pin.className, "bg-linear-to-r from-muted/50 to-muted/50") } : {}
+    }
     return (
       <TableFooter className={cn(pinHead && "sticky bottom-0 z-2 bg-sheet [&>tr]:bg-muted/50")}>
         {lines.map((line, lineIndex) => {
           const values = line.values ?? {}
           const firstValue = leaves.findIndex((column, index) => index > start && column.id in values)
           const end = firstValue === -1 ? leaves.length : firstValue
+          // Pinned, the label keeps to the pinned column, so it stays with it;
+          // an empty cell takes the rest of its span.
+          const labelEnd = pinnedCount > start ? Math.min(end, pinnedCount) : end
           return (
             <TableTotalRow key={lineIndex} kind={line.kind}>
-              {leaves.slice(0, start).map((column) => (
-                <TableCell key={column.id} aria-hidden="true" className="px-3 first:pl-4" />
+              {leaves.slice(0, start).map((column, index) => (
+                <TableCell
+                  key={column.id}
+                  aria-hidden="true"
+                  style={pinnedFoot(index).style}
+                  className={cn("px-3 first:pl-4", pinnedFoot(index).className)}
+                />
               ))}
-              <TableCell colSpan={end - start} className={cn("px-3 first:pl-4", end === leaves.length && "pr-4")}>
+              <TableCell
+                colSpan={labelEnd - start}
+                style={pinnedFoot(start).style}
+                className={cn(
+                  "px-3 first:pl-4",
+                  labelEnd === leaves.length && "pr-4",
+                  labelEnd < end && "overflow-hidden text-ellipsis",
+                  pinnedFoot(start).className
+                )}
+              >
                 {line.label}
               </TableCell>
+              {labelEnd < end && <TableCell aria-hidden="true" colSpan={end - labelEnd} className="p-0" />}
               {leaves.slice(end).map((column, index) => (
                 <TableCell
                   key={column.id}
@@ -987,9 +1068,19 @@ function DataTable<TData extends object>({
         detail={group.detail}
         span={endIndex === 0 ? shownColumns : before}
         controls={bodyId}
+        // Pinned, the fold button sticks to the frame, and its cover stays
+        // inside it: a click anywhere else on the row folds it too.
+        onClick={
+          pinnedCount > 0
+            ? (event) => {
+                if ((event.target as Element).closest("button, a, input, [role=checkbox], [role=menuitem]")) return
+                toggleGroup(group.id)
+              }
+            : undefined
+        }
         className={cn(
           "[&>td:first-child]:px-3 [&>td:first-child]:pl-4",
-          pinnedCount > 0 && "[&>td:first-child]:overflow-visible [&_[data-slot=table-group-toggle]]:sticky [&_[data-slot=table-group-toggle]]:left-4"
+          pinnedCount > 0 && "cursor-pointer [&>td:first-child]:overflow-visible [&_[data-slot=table-group-toggle]]:sticky [&_[data-slot=table-group-toggle]]:left-4"
         )}
       >
         {endColumn && endIndex > 0 && (
@@ -1021,7 +1112,7 @@ function DataTable<TData extends object>({
       <div data-slot="data-table" className={cn("flex flex-col gap-3", toolbar === "columns" && "gap-2.5", className)}>
         {toolbar === "columns" && (
           <div data-slot="data-table-controls" className="flex min-h-7 items-center justify-between gap-3">
-            <DataTableColumnMenu table={table} triggerRef={columnsButton} secondary />
+            <DataTableColumnMenu table={table} triggerRef={columnsButton} secondary onHide={hideColumn} />
             {controls}
           </div>
         )}
@@ -1041,7 +1132,7 @@ function DataTable<TData extends object>({
           ) : (
             <span />
           )}
-          <DataTableColumnMenu table={table} triggerRef={columnsButton} />
+          <DataTableColumnMenu table={table} triggerRef={columnsButton} onHide={hideColumn} />
         </div>
         )}
         {(phone || unmeasured) && phoneRow && (
@@ -1229,8 +1320,12 @@ function DataTable<TData extends object>({
               ))}
               {shownFilters.length > 0 && (
                 <TableRow>
-                  {leaves.map((column) => (
-                    <TableHead key={column.id} className="h-9 px-3 py-0 first:pl-4">
+                  {leaves.map((column, index) => (
+                    <TableHead
+                      key={column.id}
+                      style={pinned(index, true).style}
+                      className={cn("h-9 px-3 py-0 first:pl-4", pinned(index, true).className)}
+                    >
                       {shownFilters.includes(column.id) && (
                         <DataTableColumnFilter
                           name={columnName(column)}
@@ -1334,7 +1429,7 @@ function DataTable<TData extends object>({
             }}
             onHide={() => {
               afterMenu.current = "columns"
-              menuColumn.toggleVisibility(false)
+              hideColumn(menuColumn.id)
             }}
           />
         </DropdownMenu>
@@ -1404,7 +1499,7 @@ function DataTableHeaderButton<TData extends object>({
 }
 
 // The resize edge on a header's end: drag it, double click to fit the
-// content, or focus it and use the arrow keys (8px a press).
+// content, or focus it and use the arrow keys (8px a press) and Enter to fit.
 function DataTableResizeEdge({
   name,
   width,
@@ -1434,6 +1529,11 @@ function DataTableResizeEdge({
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault()
           onStep(event.key === "ArrowLeft" ? -keyStep : keyStep)
+        }
+        // Enter fits the column to its content, as a double click does.
+        if (event.key === "Enter") {
+          event.preventDefault()
+          onFit()
         }
       }}
       className="group/resize absolute inset-y-0 right-0 z-10 flex w-2 cursor-col-resize touch-none justify-center outline-none"
