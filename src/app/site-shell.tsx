@@ -193,7 +193,7 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
     <div className="h-dvh">
       <AppShell
         id="site"
-        brand={{ name: "António", mark: <AntonioMark /> }}
+        brand={{ name: "António", mark: <AntonioMark />, href: "/" }}
         nav={nav}
         navLabel="Sections"
         stripEnd={<ThemeToggle />}

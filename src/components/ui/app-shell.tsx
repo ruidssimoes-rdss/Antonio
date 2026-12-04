@@ -144,6 +144,9 @@ type AppShellBrand = {
   // A full mark, drawn as given in place of the logo and the name.
   mark?: React.ReactNode
   detail?: string
+  // Strip: where the mark goes when clicked (the app's home). Without it the
+  // mark is a picture, not a link.
+  href?: string
 }
 
 type AppShellNavItem = {
@@ -1254,6 +1257,23 @@ function StripRail({ nav, navLabel, settings, foot }: StripRows) {
   )
 }
 
+// The strip's mark as a link home: the app's own link (Next's Link on the
+// site) when one is given, so it moves without a reload.
+function StripHomeLink({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
+  const { link: Link } = React.useContext(RoutingContext)
+  const className =
+    "flex rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+  return Link ? (
+    <Link href={href} aria-label={label} className={className}>
+      {children}
+    </Link>
+  ) : (
+    <a href={href} aria-label={label} className={className}>
+      {children}
+    </a>
+  )
+}
+
 // The top strip's Search: a field's face, 240 wide, centred on the panel
 // (so it moves with the panel's edge as the sidebar folds), opening Command.
 function StripSearch({ onSearch }: { onSearch: () => void }) {
@@ -2016,27 +2036,32 @@ function AppShell({
       "shrink-0 transition-[width] duration-move ease-even motion-reduce:transition-none",
       canFold ? "w-56 group-data-folded/app-shell:w-7" : "w-56"
     )
+    // The mark stands on one spot, open or folded: a 28 square at the
+    // sidebar's left edge (a wider full mark runs on from there), so folding
+    // swaps nothing under it.
+    const markFace = (compact: boolean) =>
+      brand.mark && (!compact || !brand.logo) ? (
+        <AppShellFullMark brand={brand} compact={compact} />
+      ) : (
+        <BrandMark size="sm" look="plain" role="img" aria-label={brand.name}>
+          {brand.logo}
+        </BrandMark>
+      )
+    const markHome = (face: React.ReactNode) =>
+      brand.href ? (
+        <StripHomeLink href={brand.href} label={brand.name}>
+          {face}
+        </StripHomeLink>
+      ) : (
+        face
+      )
     const mark = (
       <div className={cn(column, "flex h-7 items-center overflow-hidden")}>
-        <div className={cn("flex h-7 items-center px-2.5", canFold && "group-data-folded/app-shell:hidden")}>
-          {brand.mark ? (
-            <AppShellFullMark brand={brand} />
-          ) : (
-            <BrandMark size="sm" look="plain" role="img" aria-label={brand.name}>
-              {brand.logo}
-            </BrandMark>
-          )}
+        <div className={cn("flex h-7 min-w-7 items-center justify-center", canFold && "group-data-folded/app-shell:hidden")}>
+          {markHome(markFace(false))}
         </div>
         {canFold && (
-          <div className="hidden w-7 justify-center group-data-folded/app-shell:flex">
-            {brand.mark && !brand.logo ? (
-              <AppShellFullMark brand={brand} compact />
-            ) : (
-              <BrandMark size="sm" look="plain" role="img" aria-label={brand.name}>
-                {brand.logo}
-              </BrandMark>
-            )}
-          </div>
+          <div className="hidden w-7 justify-center group-data-folded/app-shell:flex">{markHome(markFace(true))}</div>
         )}
       </div>
     )
@@ -2078,13 +2103,7 @@ function AppShell({
           <div data-slot="app-shell-strip" className="flex h-7 shrink-0 items-center gap-3">
             {mayBeNarrow && (
               <div className="flex min-w-0 flex-1 items-center gap-2 px-3 @3xl/app-shell:hidden">
-                {brand.mark && !brand.logo ? (
-                  <AppShellFullMark brand={brand} compact />
-                ) : (
-                  <BrandMark size="sm" look="plain" role="img" aria-label={brand.name}>
-                    {brand.logo}
-                  </BrandMark>
-                )}
+                {markHome(markFace(true))}
                 <Button variant="ghost" size="icon" className="relative after:absolute after:-inset-2" aria-label={labels.openMenu} onClick={() => setMenuOpen(true)}>
                   <PanelLeftIcon />
                 </Button>
