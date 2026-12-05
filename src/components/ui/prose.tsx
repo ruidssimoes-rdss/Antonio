@@ -1,0 +1,71 @@
+import * as React from "react"
+import { cn } from "cn"
+
+// Prose: formatted text from Markdown or a rich text field (an assistant's
+// answer, a doc page, a comment) on António's type. It styles the plain
+// elements inside it, so an app renders its Markdown to HTML or React with
+// whatever it already uses and puts the result in Prose; Prose itself parses
+// nothing.
+// Body text is the reading step, 13 on 20, in the text colour. Headings stay
+// small, as befits a panel: h1 16, h2 13 weight 500, h3 and h4 13 weight 500
+// in the muted grey; 20 above a heading, 8 under it. Paragraphs and lists 12
+// apart. Lists indent 20, markers in the quiet grey. Inline code in Geist
+// Mono on the muted fill, corners 4. A code block (pre) on the muted fill,
+// corners 6, padding 12, scrolling sideways in its own box. A blockquote is
+// a 2px rule on the left in the control edge, its text muted. A table keeps
+// the Table piece's look: 12 quiet head, rows on thin rules, scrolling in its
+// own box. hr is a thin rule with 20 above and below. Links are the inline
+// Link look (a quiet underline that turns to ink on hover). Images fill the
+// width with corners 6. Nothing is bold above 500.
+// size "sm" is for comments and notes in a narrow panel: 12 on 16, the
+// gaps one step smaller.
+// The first and last children lose their outer margins, so Prose sits in a
+// Message or a Card with that box's own padding only.
+
+const prose = [
+  "min-w-0 text-[length:var(--text-reading)] leading-(--text-reading--line-height) text-foreground wrap-break-word",
+  "*:first:mt-0 *:last:mb-0",
+  // Blocks
+  "[&_p]:my-3",
+  "[&_h1]:mt-5 [&_h1]:mb-2 [&_h1]:text-base [&_h1]:leading-6 [&_h1]:font-medium",
+  "[&_h2]:mt-5 [&_h2]:mb-2 [&_h2]:font-medium",
+  "[&_h3]:mt-5 [&_h3]:mb-2 [&_h3]:font-medium [&_h3]:text-muted-foreground",
+  "[&_h4]:mt-4 [&_h4]:mb-1 [&_h4]:font-medium [&_h4]:text-muted-foreground",
+  // Lists
+  "[&_ul]:my-3 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:my-3 [&_ol]:list-decimal [&_ol]:ps-5",
+  "[&_li]:my-1 [&_li]:ps-1 [&_li::marker]:text-quiet-foreground [&_ol>li::marker]:tabular-nums",
+  "[&_li>ul]:my-1 [&_li>ol]:my-1 [&_li>p]:my-1",
+  // Inline
+  "[&_strong]:font-medium [&_b]:font-medium",
+  "[&_a]:underline [&_a]:decoration-control-edge [&_a]:underline-offset-4 [&_a]:transition-[text-decoration-color] [&_a]:duration-quick [&_a:hover]:decoration-foreground",
+  "[&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-muted [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-xs",
+  "[&_kbd]:rounded-sm [&_kbd]:bg-muted [&_kbd]:px-1 [&_kbd]:font-sans [&_kbd]:text-xs [&_kbd]:text-muted-foreground",
+  "[&_mark]:rounded-xs [&_mark]:bg-selected [&_mark]:px-0.5 [&_mark]:text-foreground",
+  // Code blocks
+  "[&_pre]:my-3 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-muted [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-5",
+  // Quotes and rules
+  "[&_blockquote]:my-3 [&_blockquote]:border-s-2 [&_blockquote]:border-control-edge [&_blockquote]:ps-3 [&_blockquote]:text-muted-foreground",
+  "[&_hr]:my-5 [&_hr]:border-border",
+  // Tables: in their own scrolling box when wrapped in a div, else they shrink to fit.
+  "[&_table]:my-3 [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_table]:tabular-nums",
+  "[&_th]:h-7 [&_th]:border-b [&_th]:border-border [&_th]:px-2 [&_th]:text-start [&_th]:text-xs [&_th]:font-normal [&_th]:text-quiet-foreground [&_th:first-child]:ps-0",
+  "[&_td]:h-8 [&_td]:border-b [&_td]:border-border [&_td]:px-2 [&_td:first-child]:ps-0 [&_tr:last-child>td]:border-b-0",
+  "[&_img]:my-3 [&_img]:w-full [&_img]:rounded-md",
+].join(" ")
+
+const small = [
+  "text-xs leading-4",
+  "[&_p]:my-2 [&_ul]:my-2 [&_ol]:my-2 [&_pre]:my-2 [&_blockquote]:my-2 [&_table]:my-2",
+  "[&_h1]:mt-4 [&_h1]:text-sm [&_h1]:leading-4 [&_h2]:mt-4 [&_h3]:mt-4 [&_h4]:mt-3",
+  "[&_li]:my-0.5 [&_hr]:my-4 [&_table]:text-xs [&_pre]:p-2.5",
+].join(" ")
+
+function Prose({
+  className,
+  size = "default",
+  ...props
+}: React.ComponentProps<"div"> & { size?: "default" | "sm" }) {
+  return <div data-slot="prose" data-size={size} className={cn(prose, size === "sm" && small, className)} {...props} />
+}
+
+export { Prose }

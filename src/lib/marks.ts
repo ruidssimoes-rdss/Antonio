@@ -113,6 +113,10 @@ const batch26 = (kind: MarkKind, pages: string[]): Mark[] =>
 const blockAudit = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-04", release: "2.0.0" }))
 
+// New pieces from the 4 Dec review, 5 Dec 2026. They ship with 3.0.0.
+const reviewPieces = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
+
 const marks: Mark[] = [
   ...batch11("updated", [
     // Sections: the Library grid (4 per row) and the Blocks tiles.
@@ -390,6 +394,10 @@ const marks: Mark[] = [
     "library/nav-item",
     "library/attachment",
   ]),
+  // Prose, Inspector, Swatch Picker, Notification Inbox and Shortcut Sheet;
+  // Chart gains area, stacked bars and the strip type.
+  ...reviewPieces("new", ["library/prose", "library/inspector", "library/swatch-picker", "library/notification-inbox", "library/shortcut-sheet"]),
+  ...reviewPieces("updated", ["library/chart"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

@@ -22,6 +22,12 @@ Version 3.0.0
 - **Ambient**: a new Library group for Glass Mark, Halftone Field and Orb.
 - **Questionnaire block**: a guided booking, one question at a time, in two states, Booking and First school.
 - **Slide to Confirm study**: on the Motion pages, with the spring and rubber it shares with Slider.
+- **Prose**: formatted text from Markdown (headings, lists, inline code, code blocks, quotes, tables) on the `13px` reading step, with a `sm` size for comments.
+- **Inspector**: a record's properties in two columns, each value edited in place as text, a choice or a date, in `28px` rows.
+- **Swatch Picker**: pick a tag or category color from theme tokens only; the value is the token's name. New `--swatch-1` to `--swatch-5` run ink to paper in Day and Night.
+- **Notification Inbox**: a bell with an unread dot that opens notifications grouped by day, with Mark all read.
+- **Shortcut Sheet**: every keyboard shortcut on one dialog that opens on `?`, grouped and filterable.
+- **Chart**: `ChartArea` for area charts, stacked bars with `stackId` and `corners="none"` on `ChartBar`, and `ChartStrip`, a whole split into its parts on one bar.
 
 ### Updated
 

@@ -2,6 +2,8 @@ import type { ComponentType } from "react"
 
 import {
   AccordionOpenIcon,
+  KeyboardIcon,
+  PaletteIcon,
   AlertDialogIcon,
   AppShellIcon,
   KeyframeIcon,
@@ -230,6 +232,11 @@ import { TooltipDemo } from "./demos/tooltip"
 import { TraceDemo } from "./demos/trace"
 import { TreeViewDemo } from "./demos/tree-view"
 import { TruncateDemo } from "./demos/truncate"
+import { InspectorDemo } from "./demos/inspector"
+import { NotificationInboxDemo } from "./demos/notification-inbox"
+import { ProseDemo } from "./demos/prose"
+import { ShortcutSheetDemo } from "./demos/shortcut-sheet"
+import { SwatchPickerDemo } from "./demos/swatch-picker"
 
 // The filter's groups, in menu order.
 const groups = ["Actions", "Inputs", "Overlays", "Navigation", "Display", "Ambient", "Feedback", "Conversation", "Layout"] as const
@@ -996,13 +1003,16 @@ import {
     name: "Chart",
     group: "Display",
     icon: BarChartIcon,
-    description: "Bar, line and other charts, coloured by the theme chart tokens.",
+    description: "Bar, line, area, strip and other charts, coloured by the theme chart tokens.",
     Demo: ChartDemo,
-    code: `import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
+    code: `import { AreaChart, Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 
 import {
+  ChartArea,
+  ChartBar,
   ChartContainer,
   ChartMatrix,
+  ChartStrip,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
@@ -1030,10 +1040,39 @@ const config = {
     { key: "2026-11-02", label: "Nov", value: 3340, selected: true, title: "Week of 2 Nov", amount: "€3,340" },
     { key: "2026-11-09", label: "Nov", value: null, selected: true, title: "Week of 9 Nov", amount: "No data" },
   ]}
+/>
+
+// Area: a line over a 12% fill. Stack series with one stackId.
+<ChartContainer config={config} className="h-64 w-full">
+  <AreaChart data={weeks}>
+    <XAxis dataKey="week" tickLine={false} axisLine={false} />
+    <ChartArea dataKey="ios" stackId="bookings" />
+    <ChartArea dataKey="web" stackId="bookings" />
+  </AreaChart>
+</ChartContainer>
+
+// Stacked bars: one stackId, square corners on every segment but the top.
+<ChartContainer config={config} className="h-64 w-full">
+  <BarChart data={months}>
+    <ChartBar dataKey="lessons" stackId="takings" fill="var(--color-lessons)" corners="none" />
+    <ChartBar dataKey="shop" stackId="takings" fill="var(--color-shop)" />
+  </BarChart>
+</ChartContainer>
+
+// The strip type: a whole split into its parts on one bar, a legend under it.
+<ChartStrip
+  summary="November's 412 bookings by source"
+  parts={[
+    { key: "app", label: "Maré app", value: 198 },
+    { key: "web", label: "Website", value: 121 },
+    { key: "held", label: "Held for weather", value: 9, token: "cobalt" },
+  ]}
 />`,
     use: [
       "ChartHeatmap, the heatmap type: a year by week or a week by hour, one ink at five steps, a tooltip on every square and a summary for screen readers.",
       "ChartMatrix, the matrix type: an amount per week or month as whole squares, the chosen period in ink, losses under a zero line, a card on the column people point at.",
+      "ChartStrip, the strip type: a whole split into its parts on one bar, with each part's amount and share under it. For parts of one total; for parts over time, stacked bars.",
+      "ChartArea for a total over time, stacked with one stackId when its parts matter. ChartBar with a stackId for parts per month, corners=\"none\" on every segment but the top.",
       "Bars to compare amounts across categories or months. Lines to show a trend over time.",
       "One or two numbers read better as plain text or a Card than as a chart.",
       "Always give the container a height, or it renders empty.",
@@ -2091,6 +2130,53 @@ import {
     ],
   },
   {
+    slug: "inspector",
+    name: "Inspector",
+    group: "Inputs",
+    icon: KeyValueIcon,
+    description: "A record's properties in two columns, each value edited where it sits: text, a choice or a date.",
+    Demo: InspectorDemo,
+    code: `import { StatusDot } from "@/components/ui/status-dot"
+import {
+  Inspector,
+  InspectorDate,
+  InspectorItem,
+  InspectorSelect,
+  InspectorText,
+  InspectorValue,
+} from "@/components/ui/inspector"
+
+const statuses = [
+  { value: "open", label: "Open", icon: <StatusDot tone="success" /> },
+  { value: "held", label: "Held for weather", icon: <StatusDot tone="info" fill="half" /> },
+]
+
+<Inspector>
+  <InspectorItem label="Status">
+    <InspectorSelect options={statuses} value={status} onValueChange={setStatus} />
+  </InspectorItem>
+  <InspectorItem label="Title">
+    {/* onSave may be async; a returned string keeps the field open with it. */}
+    <InspectorText value={title} onSave={saveTitle} />
+  </InspectorItem>
+  <InspectorItem label="Date">
+    <InspectorDate value={date} onValueChange={setDate} />
+  </InspectorItem>
+  <InspectorItem label="Created">
+    <InspectorValue>28 Nov 2026, 14:02</InspectorValue>
+  </InspectorItem>
+</Inspector>
+
+// Under 280 wide, each label over its value.
+<Inspector layout="stacked">...</Inspector>`,
+    use: [
+      "The properties of one record in a side panel, where people change one value at a time: a slot, a booking, a ticket.",
+      "Each value saves on its own, so there is no Save button. For a form people fill in and send as a whole, use Field.",
+      "Values that never change (ids, created dates) go in InspectorValue, in the quiet grey, so nothing looks clickable that is not.",
+      "Read only facts with nothing to edit read better as a Description List.",
+    ],
+  },
+  {
     slug: "item",
     name: "Item",
     group: "Display",
@@ -2586,6 +2672,42 @@ import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components
     ],
   },
   {
+    slug: "notification-inbox",
+    name: "Notification Inbox",
+    group: "Feedback",
+    icon: BellIcon,
+    description: "A bell that opens the notifications waiting for someone, grouped by day, with Mark all read.",
+    Demo: NotificationInboxDemo,
+    code: `import { CloudRainIcon } from "@/components/icons"
+import { Link } from "@/components/ui/link"
+import { NotificationInbox, type Notification } from "@/components/ui/notification-inbox"
+
+const notifications: Notification[] = [
+  {
+    id: "n2",
+    title: "Weather hold at Ribeira d'Ilhas",
+    description: "Swell under 1 m after 14:00. Two afternoon slots held.",
+    time: new Date(2026, 11, 5, 7, 5),
+    media: <CloudRainIcon />,
+  },
+]
+
+<NotificationInbox
+  notifications={notifications}
+  // Pass the server's time so the first paint matches.
+  now={now}
+  onSelect={(item) => markRead(item.id)}
+  onMarkAllRead={markAllRead}
+  foot={<Link href="/settings/notifications">Notification settings</Link>}
+/>`,
+    use: [
+      "Things that happened while someone was away and still need a look: a moved lesson, a reply, a payout.",
+      "For a moment's feedback on what someone just did, use Toast. For a notice about the whole page, Banner.",
+      "Choosing a row marks it read and should take people to the thing it is about.",
+      "NotificationList is the same list without the bell, for an Inbox page or a panel.",
+    ],
+  },
+  {
     slug: "number-field",
     name: "Number Field",
     group: "Inputs",
@@ -2851,6 +2973,36 @@ import { PromptBox } from "@/components/ui/prompt-box"
       "The input at the foot of an assistant or agent chat.",
       "Enter sends, Shift Enter breaks the line. Pass each step as it starts; the tray folds away when running ends.",
       "For a plain message thread between people, use Textarea with a Button.",
+    ],
+  },
+  {
+    slug: "prose",
+    name: "Prose",
+    group: "Display",
+    icon: PilcrowIcon,
+    description: "Formatted text from Markdown on António's type: headings, lists, code, quotes and tables.",
+    Demo: ProseDemo,
+    code: `import { Prose } from "@/components/ui/prose"
+
+// Render the Markdown with what the app already uses, then put the result
+// in Prose. It styles the elements; it parses nothing itself.
+<Prose>
+  <h2>Saturday at Ribeira d'Ilhas</h2>
+  <p>Swell drops to <strong>1.2 m</strong> by the afternoon.</p>
+  <ul>
+    <li>10:30 improver group, 6 of 8 places</li>
+    <li>15:00 beginners, moved from <code>slot_7f3a92</code></li>
+  </ul>
+  <blockquote>Wind turns onshore after 16:00.</blockquote>
+</Prose>
+
+// For a comment or a note in a narrow panel.
+<Prose size="sm">{comment}</Prose>`,
+    use: [
+      "Text written by someone else, or by an agent: an answer in a Message, a doc page, a comment, a release note.",
+      "Headings stay small (16 at most) so an answer never shouts over the screen around it.",
+      "For a code sample people copy, use Code Block; inside Prose a pre is a plain block.",
+      "Text the app writes itself (labels, descriptions) uses Text, not Prose.",
     ],
   },
   {
@@ -3131,6 +3283,42 @@ import {
       "It suits longer forms and detail views.",
       "For a short question or a confirmation, use Dialog. For navigation that stays on screen, use Sidebar.",
       "Any of four sides, no swipe. For a sheet on a phone that people swipe down to close, use Drawer.",
+    ],
+  },
+  {
+    slug: "shortcut-sheet",
+    name: "Shortcut Sheet",
+    group: "Overlays",
+    icon: KeyboardIcon,
+    description: "Every keyboard shortcut on one dialog that opens on ?, grouped and filterable.",
+    Demo: ShortcutSheetDemo,
+    code: `import { ShortcutSheet, type ShortcutGroup } from "@/components/ui/shortcut-sheet"
+
+const groups: ShortcutGroup[] = [
+  {
+    title: "Global",
+    shortcuts: [
+      { label: "Search", keys: ["⌘", "K"] },
+      { label: "Fold the sidebar", keys: ["⌘", "B"] },
+    ],
+  },
+  {
+    title: "Go to",
+    // A sequence: G, then I.
+    shortcuts: [{ label: "Inbox", keys: [["G"], ["I"]] }],
+  },
+]
+
+// Mount it once, near the app's root: it listens for ? itself.
+<ShortcutSheet groups={groups} />
+
+// Opened from a Help menu instead: control it and turn the key off.
+<ShortcutSheet groups={groups} open={open} onOpenChange={setOpen} hotkey={false} />`,
+    use: [
+      "One per app, mounted once, listing every shortcut the app has, so ? always answers.",
+      "Write keys as the app shows them on that system (⌘ on a Mac, Ctrl elsewhere).",
+      "? never fires while someone is typing in a field.",
+      "For one shortcut beside its action, put a Kbd in the menu row or the tooltip instead.",
     ],
   },
   {
@@ -3464,6 +3652,36 @@ import { SplitView, SplitViewDetail, SplitViewItem, SplitViewList } from "@/comp
       "Horizontal over a form, vertical beside it or for longer step names.",
       "For one question at a time, use Questionnaire.",
       "Look plain explains rather than tracks: every step the same mark, a ruler tick as the Slider draws its steps, with the number before the title; no status. Orientation responsive answers the Stepper's own width.",
+    ],
+  },
+  {
+    slug: "swatch-picker",
+    name: "Swatch Picker",
+    group: "Inputs",
+    icon: PaletteIcon,
+    description: "Pick a colour for a tag or a category from the theme's tokens, never a free colour.",
+    Demo: SwatchPickerDemo,
+    code: `import { useState } from "react"
+import { Swatch, SwatchPicker, swatchSets } from "@/components/ui/swatch-picker"
+
+// The value is a token's name, so it follows Day, Night and brand.css.
+const [token, setToken] = useState<string | null>("swatch-2")
+
+<SwatchPicker aria-label="Tag colour" value={token} onValueChange={setToken} />
+
+// Cobalt and the status colours, with a first swatch for no colour.
+<SwatchPicker aria-label="Label colour" swatches={swatchSets.accents} none="No colour" />
+
+// Your own brand tokens: --brand-1 in brand.css is "brand-1".
+<SwatchPicker swatches={[{ token: "brand-1", label: "Sea" }]} />
+
+// The dot alone, in a trigger, a tag or a legend.
+<Swatch token={token} />`,
+    use: [
+      "A colour people give to their own things: a tag, a calendar category, a label.",
+      "Save the token's name and paint with var(--name), so the colour follows Day and Night.",
+      "Put it in a Popover when the choice is rare; inline when it is the point of the form.",
+      "Never for brand or theme colours themselves: those live in brand.css.",
     ],
   },
   {

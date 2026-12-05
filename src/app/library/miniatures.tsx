@@ -5,6 +5,12 @@ import { cn } from "cn"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 import { AsteriskIcon, WavesIcon, AlignCenterIcon, AlignLeftIcon, AlignRightIcon, ArrowLeftIcon, BoldIcon, BookOpenIcon, BookmarkIcon, BoxIcon, CalendarIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon, CircleCheckIcon, CircleDashedIcon, CircleDotIcon, CircleUserIcon, CopyIcon, DownloadIcon, FileCodeIcon, FileIcon, FileTextIcon, FileWarningIcon, HomeIcon, InfoIcon, ItalicIcon, LayersIcon, LibraryIcon, MoreHorizontalIcon, PaletteIcon, PencilIcon, PlusIcon, RefreshCwIcon, SchoolIcon, SearchIcon, TagIcon, TrashIcon, Trash2Icon, TriangleAlertIcon, UnderlineIcon, UserIcon, WalletIcon, XIcon } from "@/components/icons"
 import { Tile, TileIcon } from "@/components/tile"
+import { Prose } from "@/components/ui/prose"
+import { Inspector, InspectorItem } from "@/components/ui/inspector"
+import { SwatchPicker, swatchSets } from "@/components/ui/swatch-picker"
+import { NotificationList } from "@/components/ui/notification-inbox"
+import { ShortcutKeys } from "@/components/ui/shortcut-sheet"
+import { StatusDot as StatusDotE } from "@/components/ui/status-dot"
 import { Badge } from "@/components/ui/badge"
 import { BrandMark } from "@/components/ui/brand-mark"
 import { Text } from "@/components/ui/text"
@@ -3010,6 +3016,106 @@ function AnimatedIconMini({ awake }: MiniatureProps) {
   )
 }
 
+// Part E: the review's new pieces, 5 Dec 2026 -----------------------------------
+
+// A short answer: a heading, a line, a list. Static.
+function ProseMini() {
+  return (
+    <Prose size="sm" className="w-56">
+      <h2>Saturday at Ribeira</h2>
+      <p>
+        Swell drops to <strong>1.2 m</strong>, so the improvers move to <code>10:30</code>.
+      </p>
+      <ul>
+        <li>6 of 8 places taken</li>
+        <li>Board hire open all day</li>
+      </ul>
+    </Prose>
+  )
+}
+
+// A slot's properties, drawn at rest (the values are plain text). Awake:
+// the hover fills the Status row, as pointing at it does.
+function InspectorMini({ awake }: { awake: boolean }) {
+  const value = "-mx-2 flex h-(--size-row) min-w-0 items-center gap-2 rounded-lg px-2 text-foreground transition-colors duration-quick"
+  return (
+    <Inspector className="w-64">
+      <InspectorItem label="Status">
+        <span className={cn(value, awake && "bg-muted")}>
+          <StatusDotE tone="success" />
+          Open
+          <ChevronDownIcon className={cn("ms-auto size-3.5 text-muted-foreground opacity-0 transition-opacity duration-quick", awake && "opacity-100")} />
+        </span>
+      </InspectorItem>
+      <InspectorItem label="Date">
+        <span className={cn(value, "tabular-nums")}>Sat 5 Dec 2026</span>
+      </InspectorItem>
+      <InspectorItem label="Instructor">
+        <span className={value}>Ana Vieira</span>
+      </InspectorItem>
+      <InspectorItem label="Level">
+        <span className={value}>Improver</span>
+      </InspectorItem>
+    </Inspector>
+  )
+}
+
+// The inks. Awake: the choice moves from Slate to Ink.
+function SwatchPickerMini({ awake }: { awake: boolean }) {
+  return <SwatchPicker aria-label="Tag colour" className="w-56 justify-center" swatches={swatchSets.inks} value={awake ? "swatch-1" : "swatch-2"} tabIndex={-1} />
+}
+
+// Drawn open, static: the popover paper with two rows, one unread.
+function NotificationInboxMini() {
+  const now = new Date(2026, 11, 5, 9, 40)
+  return (
+    <div className="flex w-72 flex-col rounded-xl border border-popover-border bg-popover text-popover-foreground shadow-paper">
+      <div className="flex h-10 items-center gap-2 border-b border-popover-border px-4">
+        <span className="text-sm font-medium">Notifications</span>
+        <span className="text-sm text-muted-foreground">1 unread</span>
+      </div>
+      <NotificationList
+        className="p-1.5"
+        now={now}
+        notifications={[
+          { id: "a", title: "Weather hold at Ribeira", description: "Two afternoon slots held.", time: new Date(2026, 11, 5, 7, 5) },
+          { id: "b", title: "New booking: private lesson", time: new Date(2026, 11, 4, 18, 12), read: true },
+        ]}
+      />
+    </div>
+  )
+}
+
+// Drawn open, static: the dialog's paper with three shortcuts.
+function ShortcutSheetMini() {
+  const rows: [string, string[] | string[][]][] = [
+    ["Search", ["⌘", "K"]],
+    ["Fold the sidebar", ["⌘", "B"]],
+    ["Inbox", [["G"], ["I"]]],
+  ]
+  return (
+    <div className="flex w-64 flex-col gap-2 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10">
+      <span className="font-medium">Keyboard shortcuts</span>
+      <div className="flex flex-col">
+        {rows.map(([label, keys]) => (
+          <div key={label} className="flex h-(--size-row) items-center gap-3">
+            <span className="flex-1 truncate">{label}</span>
+            <ShortcutKeys keys={keys} />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const miniaturesE: Record<string, ComponentType<{ awake: boolean }>> = {
+  prose: ProseMini,
+  inspector: InspectorMini,
+  "swatch-picker": SwatchPickerMini,
+  "notification-inbox": NotificationInboxMini,
+  "shortcut-sheet": ShortcutSheetMini,
+}
+
 const miniatures: Record<string, Miniature> = {
   "animated-icon": AnimatedIconMini,
   "app-shell": AppShellMini,
@@ -3017,6 +3123,7 @@ const miniatures: Record<string, Miniature> = {
   ...miniaturesB,
   ...miniaturesC,
   ...miniaturesD,
+  ...miniaturesE,
   badge: BadgeMini,
   button: ButtonMini,
   checkbox: CheckboxMini,

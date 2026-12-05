@@ -774,15 +774,20 @@ function useRadiusToken(name: string) {
   )
 }
 
+// corners "none" (added for stacked bars): a segment under another in the
+// same stack (stackId) keeps square corners, so only the top one is rounded.
 function ChartBar({
   highlight,
   radius = "--radius-xs",
+  corners = "top",
   ...props
 }: Omit<React.ComponentProps<typeof RechartsPrimitive.Bar>, "radius" | "ref" | "shape"> & {
   highlight?: number
   radius?: `--radius-${string}`
+  corners?: "top" | "none"
 }) {
-  const corner = useRadiusToken(radius)
+  const token = useRadiusToken(radius)
+  const corner = corners === "none" ? 0 : token
   return (
     <RechartsPrimitive.Bar
       isAnimationActive={false}
@@ -802,9 +807,119 @@ function ChartBar({
   )
 }
 
+// Chart area (5 Dec, from the review): an area series for a total over time,
+// a line on top in its series colour (1.5) over a flat fill of the same
+// colour at 12 percent, so stacked areas (stackId) stay readable where they
+// meet and gridlines show through. Monotone curve, no dots; the active dot
+// on hover is 6 in the series colour with a page coloured edge. Put it in an
+// AreaChart inside ChartContainer, as the library's own Area. Nothing moves
+// on load: pass useChartAnimation's answer to animate a data change.
+function ChartArea({
+  dataKey,
+  ...props
+}: Omit<React.ComponentProps<typeof RechartsPrimitive.Area>, "ref"> & { dataKey: string }) {
+  const color = `var(--color-${dataKey})`
+  return (
+    <RechartsPrimitive.Area
+      type="monotone"
+      isAnimationActive={false}
+      stroke={color}
+      strokeWidth={1.5}
+      fill={color}
+      fillOpacity={0.12}
+      dot={false}
+      activeDot={{ r: 3, fill: color, stroke: "var(--background)", strokeWidth: 1.5 }}
+      {...props}
+      dataKey={dataKey}
+    />
+  )
+}
+
+// Chart, type strip (5 Dec, from the review): a whole split into its parts
+// on one bar, 8 tall, the parts 2 apart with corners 2 and the ends round;
+// under it a legend row per part: its dot, its name, its amount and its
+// share, in tabular figures. Pointing at a part (on the bar or its legend
+// row) fades the others to 32 percent; a part's tooltip names it. Colours
+// run ink to paper (--swatch-1 to --swatch-5, the same order in Day and
+// Night) unless a part names its own token; keep it to five parts or fewer.
+// Parts under half a percent still get a 2 sliver so they are not lost.
+// To a screen reader the bar is one picture described by summary, and the
+// legend is a plain list. A change of data slides the widths, 300 on the
+// even curve; nothing moves on load.
+type ChartStripPart = { key: string; label: string; value: number; token?: string }
+
+const stripTokens = ["swatch-1", "swatch-2", "swatch-3", "swatch-4", "swatch-5"]
+
+function ChartStrip({
+  parts,
+  formatValue = (value: number) => value.toLocaleString("en-GB"),
+  summary,
+  total,
+  legend = true,
+  className,
+}: {
+  parts: ChartStripPart[]
+  formatValue?: (value: number) => string
+  summary: string
+  total?: React.ReactNode
+  legend?: boolean
+  className?: string
+}) {
+  const [active, setActive] = React.useState<string | null>(null)
+  const sum = parts.reduce((acc, part) => acc + Math.max(0, part.value), 0)
+  const share = (value: number) => (sum ? Math.max(0, value) / sum : 0)
+  const percent = (value: number) => {
+    const raw = share(value) * 100
+    return raw > 0 && raw < 1 ? "<1%" : `${Math.round(raw)}%`
+  }
+  const tokenOf = (part: ChartStripPart, index: number) => part.token ?? stripTokens[index % stripTokens.length]
+  return (
+    <div data-slot="chart-strip" className={cn("flex w-full min-w-0 flex-col gap-3 text-sm", className)} onPointerLeave={() => setActive(null)}>
+      {total && <div className="flex items-baseline justify-between gap-3 text-muted-foreground">{total}</div>}
+      <div role="img" aria-label={summary} className="flex h-2 w-full min-w-0 gap-0.5">
+        {parts.map((part, index) =>
+          part.value > 0 ? (
+            <span
+              key={part.key}
+              title={`${part.label}: ${formatValue(part.value)}, ${percent(part.value)}`}
+              onPointerEnter={() => setActive(part.key)}
+              className={cn(
+                "h-full min-w-0.5 rounded-xs transition-[flex-grow,opacity] duration-move ease-even first:rounded-s-full last:rounded-e-full motion-reduce:transition-none",
+                active && active !== part.key && "opacity-32"
+              )}
+              style={{ flexGrow: share(part.value), flexBasis: 0, background: `var(--${tokenOf(part, index)})` }}
+            />
+          ) : null
+        )}
+      </div>
+      {legend && (
+        <ul className="flex flex-col">
+          {parts.map((part, index) => (
+            <li
+              key={part.key}
+              onPointerEnter={() => setActive(part.key)}
+              className={cn(
+                "flex h-7 min-w-0 items-center gap-2 transition-opacity duration-quick motion-reduce:transition-none",
+                active && active !== part.key && "opacity-32"
+              )}
+            >
+              <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ background: `var(--${tokenOf(part, index)})` }} />
+              <span className="min-w-0 flex-1 truncate text-foreground">{part.label}</span>
+              <span className="shrink-0 text-foreground tabular-nums">{formatValue(part.value)}</span>
+              <span className="w-10 shrink-0 text-end text-quiet-foreground tabular-nums">{percent(part.value)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
 export {
   ChartContainer,
   ChartBar,
+  ChartArea,
+  ChartStrip,
   ChartTooltip,
   ChartTooltipContent,
   ChartLegend,
@@ -815,4 +930,4 @@ export {
   useChartAnimation,
 }
 
-export type { ChartMatrixColumn }
+export type { ChartMatrixColumn, ChartStripPart }
