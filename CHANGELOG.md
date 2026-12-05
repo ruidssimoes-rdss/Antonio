@@ -33,6 +33,13 @@ Version 3.0.0
 - **Team and permissions**: an invite row, the members table, the role changed in the right panel, pending invites with Resend and Revoke, and what each role can do.
 - **Onboarding checklist**: setup progress and six steps in a vertical Stepper, the current step with its action and Skip, and a done message at the end.
 - **Command palette**: App Shell's Search and `⌘K` wired to a full palette, with recent items, scopes on `Tab`, actions with their keys and a key hint foot.
+- **Reconciliation block**: a bill checked line by line against its invoice, with the invoice in a half-width aside. Picking a line that differs scrolls the invoice to it, and the total stays in the attention ink until nothing is left to explain.
+- **Unsaved changes block**: a form with no Save button until something changes, then a bar with the change count, Reset and Save. The count opens every change, old value beside new.
+- **Agent approval block**: an assistant's proposals as cards with a folded trace, each value old beside new, and Approve, or Hold to Confirm when the change cannot be undone.
+- **Document Viewer**: `marks`, `activeMark` and `onMarkSelect` draw boxes over a page, scroll the active one into view and make each box pressable.
+- **Action Bar**: `summary` replaces the count with a control of your own, and `closeButton={false}` hides the close button.
+- **App Shell**: `floating` places a bar over the foot of the content, `12px` above the edge and clear of its scroll, and `asideSheetOpen` with `onAsideSheetOpenChange` opens the aside's Sheet below `1024px` from your own controls.
+- **Page Header**: actions take `disabled`.
 
 ### Updated
 

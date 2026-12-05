@@ -121,6 +121,10 @@ const reviewPieces = (kind: MarkKind, pages: string[]): Mark[] =>
 const newBlocks = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
 
+// Ops blocks, 5 Dec 2026, shipping with 3.0.0.
+const opsBlocks = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
+
 const marks: Mark[] = [
   ...batch11("updated", [
     // Sections: the Library grid (4 per row) and the Blocks tiles.
@@ -407,6 +411,11 @@ const marks: Mark[] = [
   // detail and foot.
   ...newBlocks("new", ["blocks/site-hero", "blocks/billing-usage", "blocks/team-permissions", "blocks/onboarding-checklist", "blocks/command-palette"]),
   ...newBlocks("updated", ["library/app-shell", "library/page-header", "library/stepper", "library/command"]),
+  // Ops blocks: Reconciliation, Unsaved changes and Agent approval, with
+  // marks on Document Viewer, Action Bar's summary, App Shell's floating slot,
+  // its controlled aside Sheet and Page Header's disabled action.
+  ...opsBlocks("new", ["blocks/reconciliation", "blocks/unsaved-changes", "blocks/agent-approval"]),
+  ...opsBlocks("updated", ["library/document-viewer", "library/action-bar", "library/app-shell", "library/page-header"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

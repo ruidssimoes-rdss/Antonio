@@ -1,7 +1,9 @@
 import type { ComponentType } from "react"
 
 import {
+  AiSparkleFilledIcon,
   ErrorStateIcon,
+  FileSearchIcon,
   HeadingIcon,
   KpiCardIcon,
   LayoutCardsIcon,
@@ -20,8 +22,10 @@ import {
   PanelTopIcon,
   RocketIcon,
   UsersIcon,
+  FormFieldsIcon,
   type IconComponent,
 } from "@/components/icons"
+import { AgentApprovalBlock } from "@/components/blocks/agent-approval"
 import { DashboardHeaderBlock } from "@/components/blocks/dashboard-header"
 import { EmptyStatesBlock } from "@/components/blocks/empty-states"
 import { FaqBlock } from "@/components/blocks/faq"
@@ -29,6 +33,7 @@ import { FeatureGridBlock } from "@/components/blocks/feature-grid"
 import { FooterBlock } from "@/components/blocks/footer"
 import { PricingBlock } from "@/components/blocks/pricing"
 import { QuestionnaireBlock } from "@/components/blocks/questionnaire"
+import { ReconciliationBlock } from "@/components/blocks/reconciliation"
 import { RightPanelsBlock } from "@/components/blocks/right-panels"
 import { SectionHeaderBlock } from "@/components/blocks/section-header"
 import { SettingsBlock } from "@/components/blocks/settings"
@@ -41,6 +46,7 @@ import { BillingUsageBlock } from "@/components/blocks/billing-usage"
 import { TeamPermissionsBlock } from "@/components/blocks/team-permissions"
 import { OnboardingChecklistBlock } from "@/components/blocks/onboarding-checklist"
 import { CommandPaletteBlock } from "@/components/blocks/command-palette"
+import { UnsavedChangesBlock } from "@/components/blocks/unsaved-changes"
 
 // A block's props when it has states the stage switches between.
 type BlockProps = { state?: string; onStateChange?: (state: string) => void }
@@ -358,6 +364,53 @@ const blocks: Block[] = [
     use: [
       "One place to find any record and run any action, from every page of an app.",
       "Recent items first while nothing is typed; a scope narrows what is searched, Tab moves through them; every action shows its own key.",
+    ],
+  },
+  {
+    slug: "reconciliation",
+    group: "App",
+    name: "Reconciliation",
+    icon: FileSearchIcon,
+    description: "A bill checked against what arrived: the lines in a framed table with a totals foot, the invoice in a half-width aside; picking a line that differs finds it on the invoice.",
+    file: "src/components/blocks/reconciliation.tsx",
+    Block: ReconciliationBlock as ComponentType<BlockProps>,
+    use: [
+      "Bills against delivery notes, payouts against bookings, a statement against the ledger: anything checked line by line against a document.",
+      "Each difference shows old beside new and is settled one at a time; the total stays in the attention ink until nothing is left to explain.",
+    ],
+  },
+  {
+    slug: "unsaved-changes",
+    group: "App",
+    name: "Unsaved changes",
+    icon: FormFieldsIcon,
+    description: "A record's form with no Save button until something changes; then a bar at the foot of the panel counts the changes, lists them old beside new, and offers Reset and Save.",
+    file: "src/components/blocks/unsaved-changes.tsx",
+    Block: UnsavedChangesBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "edited", label: "With changes" },
+      { value: "saved", label: "Saved" },
+    ],
+    use: [
+      "Long forms people edit in passing: a booking, a student, a school's details.",
+      "Every change is listed before it is saved; changing a field back takes it off the list.",
+    ],
+  },
+  {
+    slug: "agent-approval",
+    group: "App",
+    name: "Agent approval",
+    icon: AiSparkleFilledIcon,
+    description: "An assistant's proposals as cards: what it will do, how it got there in a folded trace, each value old beside new, then Approve, or Hold to Confirm when it cannot be undone.",
+    file: "src/components/blocks/agent-approval.tsx",
+    Block: AgentApprovalBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "waiting", label: "Waiting" },
+      { value: "decided", label: "Decided" },
+    ],
+    use: [
+      "Any change an assistant prepares that a person signs off: moving lessons, refunds, messages to customers.",
+      "Approve for what can be undone; Hold to Confirm for what cannot, and say so in the card.",
     ],
   },
 ]
