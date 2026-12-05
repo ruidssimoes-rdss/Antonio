@@ -1,6 +1,6 @@
 import { habitsIntro, habitsList, tokensRule } from "@/app/blocks/habits"
 import { add, install, siteUrl } from "@/app/get-started/install"
-import { pickRule } from "@/app/library/pick-rule"
+import { pickRule, textRule } from "@/app/library/pick-rule"
 import { markdown, mdUrl, pages } from "@/app/md/markdown"
 
 // /llms.txt: what António is, how to install it, the rules an agent
@@ -62,6 +62,7 @@ ${install.brand}
 - ${tokensRule}
 - Icons come from @/components/icons (António's own set). No other icon library.
 - Picking a text field with suggestions. ${pickRule}
+- Setting text. ${textRule}
 - Two font weights: 400 and 500.
 - Motion runs on the motion variables only: ease-drum for things arriving, ease-even for things resizing or leaving, duration-overlay (100), duration-quick (150), duration-move (300), duration-theme (400, the Day and Night reveal only). Nothing moves on page load. Reduced motion turns movement off; content only fades.
 - Day and Night, always. No pure black. Night ceiling: no Night colour is lighter than #e2e2e1.

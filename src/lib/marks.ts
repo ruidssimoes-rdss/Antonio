@@ -134,6 +134,12 @@ const signatureInputs = (kind: MarkKind, pages: string[]): Mark[] =>
 const topStrip = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
 
+// After 3.0.0, 5 Dec 2026, shipping with 3.0.0: Badge's neutral tone, the
+// Swatches on Colour, and the text pick rule on Text and Code Block. Data
+// Table, Document Viewer and Right panels already carry a 3.0.0 mark.
+const post3 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
+
 const marks: Mark[] = [
   ...batch11("updated", [
     // Sections: the Library grid (4 per row) and the Blocks tiles.
@@ -430,6 +436,7 @@ const marks: Mark[] = [
   ...signatureInputs("updated", ["library/filter-bar", "library/number-field"]),
   ...signatureInputs("new", ["library/density-strip"]),
   ...topStrip("updated", ["library/data-table", "library/search-input", "library/breadcrumb", "blocks/settings", "blocks/table-with-filters", "blocks/dashboard-header", "blocks/empty-states", "blocks/right-panels"]),
+  ...post3("updated", ["library/badge", "library/text", "library/code-block", "foundations/colour"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

@@ -57,12 +57,20 @@ Version 3.0.0
 - **App Shell**: a page's trail and view switcher sit in the top strip through `breadcrumb`, and the panel no longer repeats them. On a phone the strip shows the last part, the switcher included.
 - **Page Header**: `look="toprow"` holds the page's own Search and actions only; the Breadcrumb moves to App Shell.
 - **Data Table**: `controls` sit `8px` apart, so a list's own search can sit before its Filter Bar.
+- **Data Table**: `defaultHidden` lists columns hidden at first, back from Columns; a column with `meta: { truncate: true }` cuts long text to one line so the figures keep their room.
+- **Badge**: `tone="neutral"`, a quiet grey for a settled state such as Refunded or Waitlist.
+- **Right panels**: kind G edits its Properties in an Inspector, Beach as text and Instructor as a choice; a past lesson shows them read only.
+- **Colour**: the Swatches group shows `--swatch-1` to `--swatch-5` in Day and Night.
+- **Document Viewer**: the Library page shows marks, two lines that differ, picked with a press.
+- **Prose, Text, Code Block**: one line on each page says which to pick. The same line is in `/llms.txt` and the agent skill.
 - **Table with filters, Team, Empty states**: the list's search is an icon in the controls row that opens on click, so it no longer looks like the app's search. Dashboard header and Right panels drop their page search.
 - **App blocks**: the trail moves to the top strip in all twelve. Agent approval, Settings and Unsaved changes have no top row left, so their content starts at the top.
 
 ### Fixed
 
 - **Library**: Orb sits in its alphabetical place in the list, not after Slider.
+- **App Shell**: no hydration warning at phone width when the sidebar starts folded.
+- **Density Strip**: the Library demo's Amount column sits at the right edge again.
 
 ## 4 December 2026
 

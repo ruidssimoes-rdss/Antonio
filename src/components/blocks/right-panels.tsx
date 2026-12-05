@@ -68,6 +68,7 @@ import { CodeBlock, CodeBlockContent } from "@/components/ui/code-block"
 import { CopyButton } from "@/components/ui/copy-button"
 import { DatePicker } from "@/components/ui/date-picker"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
+import { Inspector, InspectorItem, InspectorSelect, InspectorText, InspectorValue, type InspectorOption } from "@/components/ui/inspector"
 import { Empty, EmptyBox, EmptyContent, EmptyDescription, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import {
   ErrorState,
@@ -1316,6 +1317,18 @@ const slotRecord = `{
 }`
 
 // G Inspector: everything about one calendar slot.
+const slotPerson = (initials: string) => (
+  <Avatar size="sm">
+    <AvatarFallback>{initials}</AvatarFallback>
+  </Avatar>
+)
+
+const slotInstructors: InspectorOption[] = [
+  { value: "ana", label: "Ana Vieira", icon: slotPerson("AV") },
+  { value: "rita", label: "Rita Gomes", icon: slotPerson("RG") },
+  { value: "tiago", label: "Tiago Neves", icon: slotPerson("TN") },
+]
+
 function inspector(state: PanelState): Panel {
   const foot = (disabled: boolean) => (
     <WithHints>
@@ -1394,32 +1407,37 @@ function inspector(state: PanelState): Panel {
           </div>
         </Section>
         <Section title="Properties">
-          <DescriptionList layout="half">
-            <Pair term="ID">
-              <Text inline mono>
-                slot_7f3a92
-              </Text>
-              <CopyButton value="slot_7f3a92" label="Copy ID" size="icon-xs" />
-            </Pair>
-            <Pair term="Created">
-              <Text inline mono>
-                28 Nov 2026, 14:02
-              </Text>
-            </Pair>
-            <Pair term="Updated">
-              <Text inline mono>
-                2 Dec 2026, 06:10
-              </Text>
-            </Pair>
-            <Pair term="Source">
-              <RefreshCwIcon />
-              Calendar sync
-            </Pair>
-            <Pair term="Beach">Ribeira d&apos;Ilhas</Pair>
-            <Pair term="Instructor">
-              <Person initials="AV" name="Ana Vieira" />
-            </Pair>
-          </DescriptionList>
+          {/* Inspector: the values that can change edit where they sit; in
+              the past the slot is read only, so they stay plain values. */}
+          <Inspector>
+            <InspectorItem label="Beach">
+              {past ? <InspectorValue>Ribeira d&apos;Ilhas</InspectorValue> : <InspectorText defaultValue="Ribeira d'Ilhas" />}
+            </InspectorItem>
+            <InspectorItem label="Instructor">
+              {past ? (
+                <InspectorValue>Ana Vieira</InspectorValue>
+              ) : (
+                <InspectorSelect options={slotInstructors} defaultValue="ana" />
+              )}
+            </InspectorItem>
+            <InspectorItem label="Source">
+              <InspectorValue>Calendar sync</InspectorValue>
+            </InspectorItem>
+            <InspectorItem label="ID">
+              <InspectorValue>
+                <Text inline mono>
+                  slot_7f3a92
+                </Text>
+                <CopyButton value="slot_7f3a92" label="Copy ID" size="icon-xs" />
+              </InspectorValue>
+            </InspectorItem>
+            <InspectorItem label="Created">
+              <InspectorValue>28 Nov 2026, 14:02</InspectorValue>
+            </InspectorItem>
+            <InspectorItem label="Updated">
+              <InspectorValue>2 Dec 2026, 06:10</InspectorValue>
+            </InspectorItem>
+          </Inspector>
         </Section>
         <Section title="Tags">
           <div className="flex flex-wrap gap-1.5">

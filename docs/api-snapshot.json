@@ -1962,6 +1962,7 @@
       "controls",
       "currentRowId",
       "data",
+      "defaultHidden",
       "empty",
       "filterColumn",
       "filterPlaceholder",
