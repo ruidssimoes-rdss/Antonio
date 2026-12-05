@@ -286,16 +286,18 @@ function ReconciliationBlock() {
         brand={{ name: "Maré", logo: <AsteriskIcon /> }}
         nav={nav}
         settings={{ label: "Settings", icon: SettingsIcon }}
+        breadcrumb={
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbSection>Bills</BreadcrumbSection>
+              <BreadcrumbItem className="min-w-0" aria-current="page">
+                <span className="truncate">AP-2026-118</span>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+        }
         header={
           <PageHeader look="toprow">
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbSection>Bills</BreadcrumbSection>
-                <BreadcrumbItem className="min-w-0" aria-current="page">
-                  <span className="truncate">AP-2026-118</span>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
             <PageHeaderActions
               primary={{
                 label: approved ? "Approved" : queried ? "On hold" : "Approve bill",

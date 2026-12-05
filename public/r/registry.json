@@ -2630,7 +2630,6 @@
         "@antonio/dropdown-menu",
         "@antonio/field",
         "@antonio/input-group",
-        "@antonio/page-header",
         "@antonio/select",
         "@antonio/switch"
       ],
@@ -2687,7 +2686,6 @@
         "@antonio/dropdown-menu",
         "@antonio/link",
         "@antonio/page-header",
-        "@antonio/search-input",
         "@antonio/segmented-control",
         "@antonio/stat-card"
       ],
@@ -3129,7 +3127,6 @@
         "@antonio/diff",
         "@antonio/field",
         "@antonio/input-group",
-        "@antonio/page-header",
         "@antonio/popover",
         "@antonio/select",
         "@antonio/separator",
@@ -3160,7 +3157,6 @@
         "@antonio/diff",
         "@antonio/hold-to-confirm",
         "@antonio/message",
-        "@antonio/page-header",
         "@antonio/separator",
         "@antonio/text",
         "@antonio/trace"

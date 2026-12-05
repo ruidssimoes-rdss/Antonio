@@ -416,8 +416,10 @@ function DataTable<TData extends object>({
   onRowClick?: (row: TData) => void
   // The row above the table. default: the filter field and Columns at the
   // end. columns: the controls row of an app panel, 28 tall, Columns
-  // (Secondary, its chevron first) at the start and `controls` (a Filter
-  // Bar) at the end, 10 above the table. none: no row.
+  // (Secondary, its chevron first) at the start and `controls` at the end,
+  // 8 apart: the list's own search first (a Search Input, expandable, so it
+  // never reads as the app's search in the top strip), then a Filter Bar.
+  // 10 above the table. none: no row.
   toolbar?: "default" | "columns" | "none"
   controls?: React.ReactNode
   // Page through the rows (the default), or show them all.
@@ -1113,7 +1115,7 @@ function DataTable<TData extends object>({
         {toolbar === "columns" && (
           <div data-slot="data-table-controls" className="flex min-h-7 items-center justify-between gap-3">
             <DataTableColumnMenu table={table} triggerRef={columnsButton} secondary onHide={hideColumn} />
-            {controls}
+            {controls && <div className="flex min-w-0 items-center gap-2">{controls}</div>}
           </div>
         )}
         {toolbar === "default" && (

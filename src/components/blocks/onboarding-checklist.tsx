@@ -161,16 +161,18 @@ function OnboardingChecklistBlock({
       brand={{ name: "Maré", logo: <AsteriskIcon /> }}
       nav={nav}
       settings={{ label: "Settings", icon: SettingsIcon }}
+      breadcrumb={
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbSection>Overview</BreadcrumbSection>
+            <BreadcrumbItem>
+              <BreadcrumbPage>Get started</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      }
       header={
         <PageHeader look="toprow">
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbSection>Overview</BreadcrumbSection>
-              <BreadcrumbItem>
-                <BreadcrumbPage>Get started</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
           {!hidden && next && <PageHeaderActions secondary={[{ label: "Hide checklist", onClick: () => setHidden(true) }]} />}
         </PageHeader>
       }

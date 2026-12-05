@@ -36,7 +36,6 @@ import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm }
 import { DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu"
 import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldSeparator, FieldTitle } from "@/components/ui/field"
 import { InputGroup, InputGroupInput, InputGroupTextarea } from "@/components/ui/input-group"
-import { PageHeader } from "@/components/ui/page-header"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
 
@@ -104,32 +103,30 @@ function SettingsBlock() {
       brand={{ name: "Maré", logo: <AsteriskIcon /> }}
       nav={nav}
       settings={{ label: "Settings", icon: SettingsIcon, active: true }}
-      header={
-        <PageHeader look="toprow">
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbSection>Settings</BreadcrumbSection>
-              <BreadcrumbSwitcher label={current.label} aria-label={`Settings view: ${current.label}`}>
-                <DropdownMenuRadioGroup
-                  value={section}
-                  onValueChange={(value) => {
-                    const next = settingsSections.find((each) => each.id === value)
-                    if (next) setSection(next.id)
-                  }}
-                >
-                  {settingsSections.map(({ id, label }) => (
-                    <React.Fragment key={id}>
-                      {id === "danger" && <DropdownMenuSeparator />}
-                      <DropdownMenuRadioItem value={id} variant={id === "danger" ? "destructive" : undefined} closeOnClick>
-                        {label}
-                      </DropdownMenuRadioItem>
-                    </React.Fragment>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </BreadcrumbSwitcher>
-            </BreadcrumbList>
-          </Breadcrumb>
-        </PageHeader>
+      breadcrumb={
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbSection>Settings</BreadcrumbSection>
+            <BreadcrumbSwitcher label={current.label} aria-label={`Settings view: ${current.label}`}>
+              <DropdownMenuRadioGroup
+                value={section}
+                onValueChange={(value) => {
+                  const next = settingsSections.find((each) => each.id === value)
+                  if (next) setSection(next.id)
+                }}
+              >
+                {settingsSections.map(({ id, label }) => (
+                  <React.Fragment key={id}>
+                    {id === "danger" && <DropdownMenuSeparator />}
+                    <DropdownMenuRadioItem value={id} variant={id === "danger" ? "destructive" : undefined} closeOnClick>
+                      {label}
+                    </DropdownMenuRadioItem>
+                  </React.Fragment>
+                ))}
+              </DropdownMenuRadioGroup>
+            </BreadcrumbSwitcher>
+          </BreadcrumbList>
+        </Breadcrumb>
       }
     >
       <section aria-label={current.label} className="mx-auto flex w-full max-w-100 flex-col">

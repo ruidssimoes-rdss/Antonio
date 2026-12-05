@@ -36,7 +36,8 @@ const views = [
   { value: "danger", label: "Danger zone" },
 ]
 
-// An app page's top row: the section, then its views in a switcher.
+// An app page's trail (App Shell's breadcrumb): the section, then its views
+// in a switcher. Shown here on a top row, which styles it as the strip does.
 function SwitcherRow() {
   const [view, setView] = React.useState("profile")
   const current = views.find((each) => each.value === view) ?? views[0]

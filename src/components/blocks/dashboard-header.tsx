@@ -27,7 +27,6 @@ import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
 import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
 import { Link } from "@/components/ui/link"
 import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
-import { SearchInput } from "@/components/ui/search-input"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { StatCard, StatCardTabs } from "@/components/ui/stat-card"
 
@@ -270,31 +269,32 @@ function DashboardHeaderBlock() {
       brand={{ name: "Maré", logo: <AsteriskIcon /> }}
       nav={nav}
       settings={{ label: "Settings", icon: SettingsIcon }}
+      breadcrumb={
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbSection>
+              <BreadcrumbLink href="#">Bookings</BreadcrumbLink>
+            </BreadcrumbSection>
+            <BreadcrumbSwitcher label={currentPage.label} aria-label={`Bookings view: ${currentPage.label}`}>
+              <DropdownMenuRadioGroup
+                value={page}
+                onValueChange={(value) => {
+                  const next = pages.find((each) => each.value === value)
+                  if (next) setPage(next.value)
+                }}
+              >
+                {pages.map((each) => (
+                  <DropdownMenuRadioItem key={each.value} value={each.value} closeOnClick>
+                    {each.label}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+            </BreadcrumbSwitcher>
+          </BreadcrumbList>
+        </Breadcrumb>
+      }
       header={
         <PageHeader look="toprow">
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbSection>
-                <BreadcrumbLink href="#">Bookings</BreadcrumbLink>
-              </BreadcrumbSection>
-              <BreadcrumbSwitcher label={currentPage.label} aria-label={`Bookings view: ${currentPage.label}`}>
-                <DropdownMenuRadioGroup
-                  value={page}
-                  onValueChange={(value) => {
-                    const next = pages.find((each) => each.value === value)
-                    if (next) setPage(next.value)
-                  }}
-                >
-                  {pages.map((each) => (
-                    <DropdownMenuRadioItem key={each.value} value={each.value} closeOnClick>
-                      {each.label}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </BreadcrumbSwitcher>
-            </BreadcrumbList>
-          </Breadcrumb>
-          <SearchInput aria-label="Search bookings" placeholder="Search" />
           <PageHeaderActions primary={{ label: "New booking" }} />
         </PageHeader>
       }

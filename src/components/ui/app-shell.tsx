@@ -40,7 +40,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // surface. No header bar. The sidebar: the brand's mark, a Search row that
 // opens Command over the nav, the nav rows (Nav Item, look plain) centred
 // between the top and the Settings row pinned at the foot. The panel pads
-// 40 (16 on a phone). The header (Page Header, look toprow) is pinned to
+// 40 (16 on a phone). The trail is in the top strip (breadcrumb), never in
+// the panel. The header (Page Header, look toprow: the page's own Search
+// and actions, no Breadcrumb) is pinned to
 // the panel's top, the panel's padding above it; the content scrolls under
 // it, and a thin rule shows under the row once the content has scrolled
 // (none at rest). The content sits in the space under the top row: centred
@@ -1106,11 +1108,13 @@ function CrumbLink({ href, onClick, children }: { href: string; onClick: (event:
   )
 }
 
-// The breadcrumb: the current section, then the current page. A section
-// with its own page links to it.
+// The breadcrumb: the page's own trail when it passes one (styled as the
+// toprow's was: parents in the text colour, the current part quiet, 12
+// apart), else the current section, then the current page. A section with
+// its own page links to it.
 function StripCrumbs({ nav, breadcrumb }: { nav: AppShellNavItem[]; breadcrumb?: React.ReactNode }) {
   const labels = React.useContext(LabelsContext)
-  if (breadcrumb) return <div className="min-w-0 truncate text-sm">{breadcrumb}</div>
+  if (breadcrumb) return <div className={"min-w-0 text-sm [&_[data-slot=breadcrumb-list]]:flex-nowrap [&_[data-slot=breadcrumb-list]]:gap-3 [&_[data-slot=breadcrumb-list]]:text-foreground [&_[data-slot=breadcrumb-item]]:min-w-0 [&_[data-slot=breadcrumb-page]]:truncate [&_[data-slot=breadcrumb-page]]:text-muted-foreground"}>{breadcrumb}</div>
   const section = currentSection(nav)
   const page = currentPage(nav)
   if (!section) return null
@@ -1321,7 +1325,7 @@ function AppShell({
   onSearch?: () => void
   /** Strip: the top strip's end, after Search (a theme switch). On a phone it sits over the menu's foot. */
   stripEnd?: React.ReactNode
-  /** Strip: the top strip's breadcrumb in place of the one drawn from the nav (the current section, then the current page). */
+  /** Strip: the page's trail in the top strip, in place of the one drawn from the nav (a Breadcrumb: Breadcrumb Section for each level, then the page or its Breadcrumb Switcher). The panel never repeats it. On a phone only the last part shows. */
   breadcrumb?: React.ReactNode
   // Added. Every string the shell shows or reads out, in English unless set.
   labels?: Partial<AppShellLabels>
@@ -1867,7 +1871,11 @@ function AppShell({
               <Button variant="ghost" size="icon" className="relative after:absolute after:-inset-2" aria-label={labels.openMenu} onClick={() => setMenuOpen(true)}>
                 <PanelLeftIcon />
               </Button>
-              <span className="min-w-0 flex-1 truncate text-sm">{currentPage(allRows)?.label ?? currentSection(allRows)?.label}</span>
+              {breadcrumb ? (
+                <div className="min-w-0 flex-1 text-sm [&_[data-slot=breadcrumb-section]]:hidden [&_[data-slot=breadcrumb-list]]:flex-nowrap [&_[data-slot=breadcrumb-item]]:min-w-0">{breadcrumb}</div>
+              ) : (
+                <span className="min-w-0 flex-1 truncate text-sm">{currentPage(allRows)?.label ?? currentSection(allRows)?.label}</span>
+              )}
               <Button variant="ghost" size="icon" className="relative after:absolute after:-inset-2" aria-label={labels.search} aria-haspopup="dialog" onClick={onSearch}>
                 <SearchIcon />
               </Button>

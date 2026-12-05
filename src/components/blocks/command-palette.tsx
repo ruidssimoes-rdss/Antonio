@@ -190,16 +190,18 @@ function CommandPaletteBlock({
       nav={nav}
       settings={{ label: "Settings", icon: SettingsIcon }}
       onSearch={() => setOpenAndSay(true)}
+      breadcrumb={
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbSection>Bookings</BreadcrumbSection>
+            <BreadcrumbItem>
+              <BreadcrumbPage>Today</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      }
       header={
         <PageHeader look="toprow">
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbSection>Bookings</BreadcrumbSection>
-              <BreadcrumbItem>
-                <BreadcrumbPage>Today</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
           <PageHeaderActions primary={{ label: "New booking" }} />
         </PageHeader>
       }
