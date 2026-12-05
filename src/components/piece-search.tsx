@@ -24,6 +24,7 @@ const searchPages: { href: string; name: string }[] = [
   { href: "/foundations", name: "Foundations" },
   { href: "/motion", name: "Motion" },
   { href: "/blocks", name: "Blocks" },
+  { href: "/patterns", name: "Patterns" },
   { href: "/get-started", name: "Get started" },
   { href: "/get-started/install", name: "Install in full" },
 ]

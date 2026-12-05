@@ -44,8 +44,11 @@ Version 3.0.0
 - **Filter Bar**: `FilterQuery`, one field where filters are typed as `key:value` (`status:pending`, `amount:>500`) or picked from suggestions, shown as operator pills with a live count of matching rows.
 - **Number Field**: `scrub` with `label`, to drag the label and change the value, `2px` a step, Shift for ten steps and Alt for a tenth.
 
+- **Patterns**: a new section of the site with 13 composition rules, each with a check you can count (actions, bands, metrics, colour columns, columns that fit at `1440px`), and two heavy screens built twice, before and after the rules. Also at `/patterns.md` for agents.
+
 ### Updated
 
+- **Agent skill**: opens with a five step "Before you build a screen" checklist and the 13 composition rules with their checks; /llms.txt carries them too.
 - **Card**: documented as four surfaces by job (default, plain, section, paper) with slots for icon, media, action and footer, and the `selected` prop.
 - **Drawer**: the swipe handle shows by default.
 - **Marker**: moves to the Conversation group.
@@ -68,6 +71,7 @@ Version 3.0.0
 
 ### Fixed
 
+- **Alert**: the action has a column of its own beside the text, so a long label no longer runs over the description; below `640px` it sits under the text.
 - **Library**: Orb sits in its alphabetical place in the list, not after Slider.
 - **App Shell**: no hydration warning at phone width when the sidebar starts folded.
 - **Density Strip**: the Library demo's Amount column sits at the right edge again.

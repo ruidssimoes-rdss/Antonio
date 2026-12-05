@@ -7,6 +7,32 @@ description: Build UI the António way in an app that uses António, a component
 
 António is a component library for calm product UI: pieces, a theme of tokens and motion, and ready screens called blocks, in Day and Night. Site: https://www.antonio-ui.com. The full reference for agents: https://www.antonio-ui.com/llms.txt (every page in one file: https://www.antonio-ui.com/llms-full.txt).
 
+## Before you build a screen
+
+Work through these five steps in order, every time:
+
+1. Name the screen's job in one line, such as "chase what is unpaid today" (rule 1).
+2. Start from the closest App block: a starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`) or a filled one. With none close, App Shell with a Page Header top row. On a new app, `npx antonio-ui add app-starter` first.
+3. Inside the panel, sections on thin rules (Card's `section` look), never a box inside a box (rule 4).
+4. Hold the quantities in the rules below: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, 1 group open past 50 rows.
+5. Build it twice: worst data, phone, Day and Night (rule 13). Then check every rule below before you call it done.
+
+The composition rules, each with its check (in full, with two worked screens: https://www.antonio-ui.com/patterns.md):
+
+1. **One job per screen.** The job fits in one line, and the first thing under the top row serves it.
+2. **One primary action, at most two others.** 1 primary, 2 secondary at most, 0 destructive actions outside More. An action about some rows goes on the warning it answers or in the bulk bar.
+3. **At most two bands before the content.** 2 bands at most; at 1440px by 900px the first row of data starts in the top half of the panel.
+4. **Sections, not boxes.** 1 framed surface at most per column of the panel, usually the table.
+5. **Metrics earn their place.** 4 metric cards at most on a list, 0 that repeat a total, 0 on a record with a totals row.
+6. **One colour column per table.** 1 status colour column at most; amber and red only on what needs action now. Other states in plain text or Badge's `neutral` tone.
+7. **One problem, one place.** Each problem appears in 1 place, plus 1 pointer at most.
+8. **Columns fit the panel.** At 1440px, with the aside as the screen opens it, every shown column fits: 7 at most, no sideways scroll. The rest under Columns (`defaultHidden`); money is never cut.
+9. **What is hidden comes back whole.** With every column shown, the first column stays in view (`pinFirst`); with a document open, 2 columns are left (`focusColumns`).
+10. **Long lists fold.** Over 50 rows: paged, or 1 group open; titles and totals in view while rows scroll (`pinHead`).
+11. **Edit in one place.** 0 edit controls repeated down a column.
+12. **Records read top to bottom by use.** The job, the facts, then history and notes last.
+13. **Build it twice.** Looked at with words 2.5 times longer, the most rows, empty and error, at 1440px, 1024px and 390px, in Day and Night.
+
 ## 1. António first
 
 Before you build any UI by hand:
@@ -66,6 +92,7 @@ Say what was needed, where, and the closest piece. Do not build a custom version
 ## Before you finish
 
 - [ ] Every bit of UI is an António piece or block, or composes them.
+- [ ] Every screen passes the 13 composition rules above, checked with worst data.
 - [ ] No new colours, sizes, radii or shadows outside brand.css.
 - [ ] Checked in Day and in Night.
 - [ ] No em or en dashes in anything written.

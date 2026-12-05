@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const pagesOf = (section: string, list: { slug: string; name: string }[]) =>
   list.map(({ slug, name }) => ({ href: `${section}/${slug}`, name }))
 
-// The site nav's five sections, in order. Counts come from the lists.
+// The site nav's six sections, in order. Counts come from the lists.
 const sections: SiteSection[] = [
   { href: "/get-started", name: "Get started", pages: [] },
   { href: "/foundations", name: "Foundations", pages: pagesOf("/foundations", foundations) },
@@ -49,6 +49,7 @@ const sections: SiteSection[] = [
     hint: `${blocks.length} blocks`,
     pages: pagesOf("/blocks", blocks),
   },
+  { href: "/patterns", name: "Patterns", pages: [] },
 ]
 
 // Each section's nav order, its index first, for the page transitions.

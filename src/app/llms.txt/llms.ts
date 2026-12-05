@@ -2,6 +2,7 @@ import { habitsIntro, habitsList, tokensRule } from "@/app/blocks/habits"
 import { add, install, siteUrl } from "@/app/get-started/install"
 import { pickRule, textRule } from "@/app/library/pick-rule"
 import { markdown, mdUrl, pages } from "@/app/md/markdown"
+import { checklist, rules } from "@/app/patterns/patterns"
 
 // /llms.txt: what António is, how to install it, the rules an agent
 // building with it follows, and every page as a link to its .md.
@@ -71,6 +72,16 @@ ${install.brand}
 - Never edit an António file (a piece, the icons, a hook); wrap or compose it in the app's own file, so an update never loses work.
 - ${habitsIntro}
 ${habitsList("  ")}
+
+## Composing a screen
+
+Pieces hold on their own; screens break when they carry too many things at the same weight. Before you build a screen:
+
+${checklist.map((step, index) => `${index + 1}. ${step}`).join("\n")}
+
+The rules, each with its check (in full, with two worked screens: ${siteUrl}/patterns.md):
+
+${rules.map(({ number, title, check }) => `${number}. ${title}. Check: ${check}`).join("\n")}
 
 ## Library
 
