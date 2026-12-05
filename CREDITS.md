@@ -36,10 +36,6 @@ António is built on the open source projects below. Full licence texts are at t
 - **Inter** · Text typeface · SIL OFL 1.1 · Copyright (c) 2016 The Inter Project Authors
 - **Geist Mono** · Code typeface · SIL OFL 1.1 · Copyright 2026 The Geist Project Authors
 
-## Icons
-
-- **IconMCP** · Every icon, from iconmcp.com · MIT
-
 ## Licences
 
 ### MIT License
