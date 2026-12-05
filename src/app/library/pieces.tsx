@@ -26,6 +26,7 @@ import {
   CopyIcon,
   CropRatioIcon,
   CalendarRangeIcon,
+  ColumnChartIcon,
   FileTextIcon,
   HalftoneIcon,
   DateFieldIcon,
@@ -153,6 +154,7 @@ import { ContextMeterDemo } from "./demos/context-meter"
 import { CopyButtonDemo } from "./demos/copy-button"
 import { DataTableDemo } from "./demos/data-table"
 import { DatePickerDemo } from "./demos/date-picker"
+import { DensityStripDemo } from "./demos/density-strip"
 import { PeriodPickerDemo } from "./demos/period-picker"
 import { GlassMarkDemo } from "./demos/glass-mark"
 import { HalftoneFieldDemo } from "./demos/halftone-field"
@@ -1475,6 +1477,39 @@ const columns = helper.columns([
     ],
   },
   {
+    slug: "density-strip",
+    name: "Density Strip",
+    group: "Inputs",
+    icon: ColumnChartIcon,
+    description: "A slim strip of bars showing where rows fall in time, with a window you drag to narrow them.",
+    Demo: DensityStripDemo,
+    code: `import { useState } from "react"
+import { DataTable } from "@/components/ui/data-table"
+import { DensityStrip, type DensityWindow } from "@/components/ui/density-strip"
+import { PeriodPicker, periodRange, type Period } from "@/components/ui/period-picker"
+
+const [period, setPeriod] = useState<Period>({ kind: "quarter", key: "2026-Q4" })
+const [span, setSpan] = useState<DensityWindow | null>(null)
+
+// One bin a day: { date, count }.
+const bins = binsFor(period)
+const { from, to } = span ?? periodRange(period)
+const rows = bookings.filter((b) => b.date >= from && b.date <= to)
+
+<PeriodPicker value={period} onValueChange={(next) => { setPeriod(next); setSpan(null) }} />
+<DensityStrip aria-label="Bookings by day" bins={bins} value={span} onValueChange={setSpan} />
+<DataTable columns={columns} data={rows} />
+
+// Weeks instead of days for a year.
+<DensityStrip bins={weeks} binDays={7} />`,
+    use: [
+      "Above a long table with dates, under its Period Picker: the picker sets the stretch, the strip narrows it.",
+      "Drag to draw a window, drag inside to move it, drag an edge to resize; the rows follow live. Double click or Escape clears it.",
+      "The edges are sliders: Arrow keys move one bin, Shift moves seven.",
+      "For a chart people read rather than drag, use Chart.",
+    ],
+  },
+  {
     slug: "description-list",
     name: "Description List",
     group: "Display",
@@ -1799,7 +1834,7 @@ import { Input } from "@/components/ui/input"
     name: "Filter Bar",
     group: "Actions",
     icon: FilterLinesIcon,
-    description: "The filters on a list as removable chips, with Add filter and Clear all.",
+    description: "The filters on a list as removable chips, typed as key:value or picked, with a live count.",
     Demo: FilterBarDemo,
     code: `import { FilterAdd, FilterBar, FilterChip, FilterClear, FilterOptions } from "@/components/ui/filter-bar"
 
@@ -1816,9 +1851,32 @@ import { Input } from "@/components/ui/input"
     />
   </FilterAdd>
   {filters.length > 0 && <FilterClear onClick={() => setFilters([])} />}
-</FilterBar>`,
+</FilterBar>
+
+// Typed or picked: status:pending amount:>500, with a live count.
+import { FilterQuery, filterQueryMatch, type FilterField, type FilterTerm } from "@/components/ui/filter-bar"
+
+const fields: FilterField<Booking>[] = [
+  { key: "status", label: "Status", options: ["Confirmed", "Pending", "Refunded"] },
+  { key: "amount", label: "Amount", kind: "number" },
+  { key: "student", label: "Student", kind: "text" },
+]
+const [terms, setTerms] = useState<FilterTerm[]>([])
+const rows = bookings.filter((row) => filterQueryMatch(row, terms, fields))
+
+<FilterQuery
+  aria-label="Filter bookings"
+  fields={fields}
+  value={terms}
+  onValueChange={setTerms}
+  count={rows.length}
+  total={bookings.length}
+  noun="bookings"
+/>`,
     use: [
       "Narrowing a list or table by a few fields, with what is on always in view.",
+      "Filter Query for long lists and people who type: key:value terms (status:pending, amount:>500, status:!refunded, student:\"Marta Silva\"), suggestions as they type, Tab to take the quiet completion, Backspace twice to remove the last pill.",
+      "In Filter Query, terms on one field with is match any of them; every other term must match too.",
       "Removing a chip sends focus to Add filter. Clear all shows only when a filter is on.",
       "For one text filter, a Search Input is enough.",
     ],
@@ -2731,9 +2789,13 @@ const notifications: Notification[] = [
 
 <NumberField aria-label="Discount" suffix="%" defaultValue={15} min={0} max={100} />
 <NumberField aria-label="Students" disabled />
-<NumberField aria-label="Students" invalid />`,
+<NumberField aria-label="Students" invalid />
+
+// Drag the label to change the value: Shift for ten steps, Alt for a tenth.
+<NumberField label="Price" aria-label="Lesson price in euros" scrub prefix="€" defaultValue={45} min={0} />`,
     use: [
       "Counts, amounts and percentages. Arrow keys step; Shift steps by ten.",
+      "With scrub, drag the label sideways: one step every 2px, Shift for ten, Alt for a tenth. Good for values people tune by feel, such as sizes and prices in a settings panel.",
       "Set min and max so the steppers stop at the limits.",
       "For a rough value on a scale, use Slider.",
     ],

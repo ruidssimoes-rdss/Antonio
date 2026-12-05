@@ -125,6 +125,10 @@ const newBlocks = (kind: MarkKind, pages: string[]): Mark[] =>
 const opsBlocks = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
 
+// Signature inputs, 5 Dec 2026, shipping with 3.0.0.
+const signatureInputs = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
+
 const marks: Mark[] = [
   ...batch11("updated", [
     // Sections: the Library grid (4 per row) and the Blocks tiles.
@@ -416,6 +420,10 @@ const marks: Mark[] = [
   // its controlled aside Sheet and Page Header's disabled action.
   ...opsBlocks("new", ["blocks/reconciliation", "blocks/unsaved-changes", "blocks/agent-approval"]),
   ...opsBlocks("updated", ["library/document-viewer", "library/action-bar", "library/app-shell", "library/page-header"]),
+  // Filter Query (typed key:value filters with a live count), scrub on
+  // Number Field, and the Density Strip, a new piece.
+  ...signatureInputs("updated", ["library/filter-bar", "library/number-field"]),
+  ...signatureInputs("new", ["library/density-strip"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

@@ -53,6 +53,7 @@ import { Popover, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigge
 import { DataTable, createDataTableColumns, dataTableSelectColumn } from "@/components/ui/data-table"
 import { DatePicker } from "@/components/ui/date-picker"
 import { PeriodPicker } from "@/components/ui/period-picker"
+import { DensityStrip } from "@/components/ui/density-strip"
 import { GlassMark } from "@/components/ui/glass-mark"
 import { HalftoneField } from "@/components/ui/halftone-field"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
@@ -1161,6 +1162,25 @@ function DatePickerMini({ awake }: MiniatureProps) {
   )
 }
 
+// Density strip -----------------------------------------------------------------
+
+// Five weeks of days, busier at weekends. Awake: the window moves a week on.
+const densityBins = Array.from({ length: 35 }, (_, i) => ({
+  date: new Date(2026, 9, 1 + i),
+  count: [3, 2, 4, 3, 5, 9, 8][i % 7] - (i > 10 && i < 17 ? 2 : 0),
+}))
+
+function DensityStripMini({ awake }: MiniatureProps) {
+  return (
+    <DensityStrip
+      aria-label="Bookings by day"
+      className="w-64"
+      bins={densityBins}
+      value={awake ? { from: new Date(2026, 9, 15), to: new Date(2026, 9, 28) } : { from: new Date(2026, 9, 8), to: new Date(2026, 9, 21) }}
+    />
+  )
+}
+
 // Description list ------------------------------------------------------------
 
 // A booking's details in two columns. Static.
@@ -1734,6 +1754,7 @@ function MenubarMini({ awake }: MiniatureProps) {
 const miniaturesB: Record<string, ComponentType<{ awake: boolean }>> = {
   "data-table": DataTableMini,
   "date-picker": DatePickerMini,
+  "density-strip": DensityStripMini,
   "description-list": DescriptionListMini,
   diff: DiffMini,
   drawer: DrawerMini,

@@ -40,6 +40,9 @@ Version 3.0.0
 - **Action Bar**: `summary` replaces the count with a control of your own, and `closeButton={false}` hides the close button.
 - **App Shell**: `floating` places a bar over the foot of the content, `12px` above the edge and clear of its scroll, and `asideSheetOpen` with `onAsideSheetOpenChange` opens the aside's Sheet below `1024px` from your own controls.
 - **Page Header**: actions take `disabled`.
+- **Density Strip**: a slim strip of daily bars over a list's dates, with a window you drag to narrow the rows live (`npx antonio-ui add density-strip`).
+- **Filter Bar**: `FilterQuery`, one field where filters are typed as `key:value` (`status:pending`, `amount:>500`) or picked from suggestions, shown as operator pills with a live count of matching rows.
+- **Number Field**: `scrub` with `label`, to drag the label and change the value, `2px` a step, Shift for ten steps and Alt for a tenth.
 
 ### Updated
 
