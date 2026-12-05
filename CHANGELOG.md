@@ -18,6 +18,8 @@ Version 3.0.0
 
 ### New
 
+- **Installer**: `npx antonio-ui update` lists the pieces António has changed since the app added them, says what changed in each, and updates the ones the app did not edit. `--check` only looks, `--yes` skips the question, and `--replace` keeps the app's copy in `.antonio-backup` first.
+- **Install**: a package manager switch (npm, pnpm, bun, yarn) on every install command, remembered between visits.
 - **Slider**: `minGap` keeps two thumbs a set distance apart and pushes the other thumb on arrow keys.
 - **Ambient**: a new Library group for Glass Mark, Halftone Field and Orb.
 - **Questionnaire block**: a guided booking, one question at a time, in two states, Booking and First school.
@@ -55,6 +57,8 @@ Version 3.0.0
 - **Agent skill**: opens with a five step "Before you build a screen" checklist and the 13 composition rules with their checks; /llms.txt carries them too.
 - **Card**: `look="plain"` has no box (no border, fill or padding), so it no longer draws the same box as `default`. Pricing and Feature grid sit on the page.
 - **App Shell, Card**: the pages say where to start a screen, that the panel pads `40px`, and that a part of the panel is a `section` card, never a box inside a box.
+- **Installer**: `init` adds the theme's packages with the app's own package manager, read from `packageManager` in package.json or a lockfile here or in a folder above.
+- **Installer**: a piece edited in the app is never replaced by an update of another piece that brings it; that update waits and says why.
 - **Card**: documented as four surfaces by job (default, plain, section, paper) with slots for icon, media, action and footer, and the `selected` prop.
 - **Drawer**: the swipe handle shows by default.
 - **Marker**: moves to the Conversation group.

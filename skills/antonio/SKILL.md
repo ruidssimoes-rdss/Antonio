@@ -52,7 +52,7 @@ Is the app set up? Look for components.json with an "@antonio" registry, or anto
 
 The pieces (components/ui), the icons (components/icons), the hooks and antonio.css belong to António. Wrap or compose them in a file of the app's own, so an update never loses work.
 
-- To update a piece: `node scripts/antonio-check.mjs`, then add the piece again.
+- To update: `npx antonio-ui update --check` to see what changed, then `npx antonio-ui update --yes`. It never touches a piece the app edited.
 - The installer refuses to replace a file the app edited. Use `--replace` only when the person asks for it.
 
 ## 3. Theme first

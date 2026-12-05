@@ -8,8 +8,8 @@
 // It exits 1 when the third list is not empty, else 0.
 //
 // The rule: an app never edits an António file. It wraps or composes the
-// piece in a file of its own. To update: run this check, then add the piece
-// again (npx antonio-ui add <name>).
+// piece in a file of its own. To update: npx antonio-ui update, which runs
+// the same comparison, says what changed and updates what is safe.
 //
 // How it tells an edit from an upstream change: the installer records the
 // hash of every file it writes in antonio-installed.json, on its own, after
@@ -138,7 +138,17 @@ for (let i = 0; i < present.length; i += 8) {
 files.sort((a, b) => a.path.localeCompare(b.path))
 
 if (recording) {
-  const record = { registry: template, recorded: new Date().toISOString(), files: Object.fromEntries(files.map((file) => [file.path, hash(file.local)])) }
+  // The installer's own notes (upstream, items) are kept; a file that is the
+  // same as the registry's copy is noted as António's latest.
+  const kept = existsSync(join(root, recordFile)) ? readJson(join(root, recordFile)) : {}
+  const upstream = { ...kept.upstream, ...Object.fromEntries(files.filter((file) => file.local === file.upstream).map((file) => [file.path, hash(file.upstream)])) }
+  const record = {
+    registry: template,
+    recorded: new Date().toISOString(),
+    files: Object.fromEntries(files.map((file) => [file.path, hash(file.local)])),
+    upstream: Object.fromEntries(Object.entries(upstream).sort(([a], [b]) => a.localeCompare(b))),
+    ...(kept.items ? { items: kept.items } : {}),
+  }
   writeFileSync(join(root, recordFile), `${JSON.stringify(record, null, 2)}\n`)
   const differ = files.filter((file) => file.local !== file.upstream)
   console.log(`António check: recorded ${files.length} file${files.length === 1 ? "" : "s"} in ${recordFile}.`)

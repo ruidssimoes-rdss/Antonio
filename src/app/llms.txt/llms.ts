@@ -37,7 +37,7 @@ It looks before it writes. It keeps the app's own setup, adds the theme as its o
 
 Night: put the dark class on the html element. Day is the default.
 
-Then add pieces one at a time, or every piece. To update a piece, add it again:
+Then add pieces one at a time, or every piece. A piece brings the packages it needs, added with the app's own package manager:
 
 \`\`\`sh
 ${install.example}
@@ -56,7 +56,14 @@ An app never edits an António file: it wraps or composes the piece in a file of
 ${install.replace}
 \`\`\`
 
-After every add it type checks the app and shows only the errors the add brought. Pieces take asChild as well as render, so code written the asChild way (\`<DialogTrigger asChild><Button /></DialogTrigger>\`, \`<Button asChild><Link /></Button>\`) works as it is. \`${install.check}\` lists every António file as unchanged, changed upstream only or edited locally, without writing anything.
+After every add it type checks the app and shows only the errors the add brought. Pieces take asChild as well as render, so code written the asChild way (\`<DialogTrigger asChild><Button /></DialogTrigger>\`, \`<Button asChild><Link /></Button>\`) works as it is.
+
+To update, run update. It lists the pieces António has changed since the app added them, with what changed, and updates the ones the app did not edit after asking (\`--yes\` skips the question). An edited piece stays as it is and is named, with any piece it holds back. \`--replace\` with a piece's name takes António's file anyway and keeps the app's copy in .antonio-backup first. \`--check\` only looks:
+
+\`\`\`sh
+${install.update}
+${install.updateCheck}
+\`\`\`
 
 An app's own accent goes in brand.css, the only file an app sets over António; the installer imports it after antonio.css:
 

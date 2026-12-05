@@ -18,6 +18,20 @@ const add = (items: string[]) => `${runner} add ${items.map((item) => item.repla
 
 const checkRun = "node scripts/antonio-check.mjs"
 
+// The same commands for each package manager's own runner, so a visitor
+// copies the one their app uses. npm is the default and what /llms.txt and
+// the .md pages show.
+const managers = ["npm", "pnpm", "bun", "yarn"] as const
+type Manager = (typeof managers)[number]
+const runners: Record<Manager, string> = {
+  npm: "npx antonio-ui",
+  pnpm: "pnpm dlx antonio-ui",
+  bun: "bunx antonio-ui",
+  yarn: "yarn dlx antonio-ui",
+}
+const forManager = (line: string, manager: Manager) =>
+  installerFrom === "npm" && line.startsWith(runners.npm) ? runners[manager] + line.slice(runners.npm.length) : line
+
 const install = {
   runner,
   setup: [`${runner} init`],
@@ -27,6 +41,8 @@ const install = {
   starter: add(["app-starter", "starter-list"]),
   brand: add(["antonio-brand"]),
   replace: `${add(["button"])} --replace`,
+  update: `${runner} update`,
+  updateCheck: `${runner} update --check`,
   check: checkRun,
 }
 
@@ -53,4 +69,5 @@ function addCommand(code: string) {
   return items.length > 0 ? add(items) : install.setup[0]
 }
 
-export { siteUrl, installerFrom, install, add, itemsIn, pieceItem, addCommand }
+export { siteUrl, installerFrom, install, add, itemsIn, pieceItem, addCommand, managers, forManager }
+export type { Manager }
