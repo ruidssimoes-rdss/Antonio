@@ -11,15 +11,22 @@ import { Empty, EmptyBox, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedi
 // above the box (ErrorStateBox) with the title and the line, the action
 // (ErrorStateContent) 16 under it at the box's width.
 
+// kind defaults to error, so a tile (ErrorStateMedia variant tile) is red;
+// pass kind no-access for a page the person cannot open. scale passes
+// Empty's size (page, card or inline) through, for the tile look.
 function ErrorState({
   size = "panel",
+  kind = "error",
+  scale,
   className,
   ...props
-}: React.ComponentProps<typeof Empty> & { size?: "panel" | "page" }) {
+}: Omit<React.ComponentProps<typeof Empty>, "size"> & { size?: "panel" | "page"; scale?: React.ComponentProps<typeof Empty>["size"] }) {
   return (
     <Empty
       data-slot="error-state"
-      data-size={size}
+      kind={kind}
+      size={scale}
+      data-error-size={size}
       className={cn("group/error-state", size === "page" && "min-h-80 gap-5 p-10", className)}
       {...props}
     />
@@ -35,7 +42,10 @@ function ErrorStateMedia({
   variant = "icon",
   className,
   ...props
-}: React.ComponentProps<"div"> & { tone?: "destructive" | "neutral"; variant?: "icon" | "plain" }) {
+}: React.ComponentProps<"div"> & { tone?: "destructive" | "neutral"; variant?: "icon" | "plain" | "tile" }) {
+  // variant "tile": Empty's tile, red for a failure, grey for not found.
+  if (variant === "tile")
+    return <EmptyMedia variant="tile" tone={tone === "neutral" ? "quiet" : undefined} className={className} {...props} />
   if (variant === "plain")
     return (
       <EmptyMedia
@@ -50,7 +60,7 @@ function ErrorStateMedia({
       data-tone={tone}
       className={cn(
         tone === "destructive" && "bg-destructive/10 text-destructive-ink dark:bg-destructive/20",
-        "group-data-[size=page]/error-state:size-10 group-data-[size=page]/error-state:[&_svg:not([class*='size-'])]:size-5",
+        "group-data-[error-size=page]/error-state:size-10 group-data-[error-size=page]/error-state:[&_svg:not([class*='size-'])]:size-5",
         className
       )}
       {...props}
@@ -63,7 +73,7 @@ function ErrorStateTitle({ className, ...props }: React.ComponentProps<"div">) {
     <EmptyTitle
       role="heading"
       aria-level={2}
-      className={cn("group-data-[size=page]/error-state:text-xl", className)}
+      className={cn("group-data-[error-size=page]/error-state:text-xl", className)}
       {...props}
     />
   )

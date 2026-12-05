@@ -1,4 +1,15 @@
-import { ArrowUpRightIcon, CalendarIcon, PaletteIcon, PlusIcon, SearchIcon } from "@/components/icons"
+import {
+  ArrowUpRightIcon,
+  CalendarIcon,
+  CircleCheckIcon,
+  FilterLinesIcon,
+  LockIcon,
+  PaletteIcon,
+  PlusIcon,
+  SearchIcon,
+  TriangleAlertIcon,
+  type IconComponent,
+} from "@/components/icons"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -9,13 +20,72 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
+  type EmptyKind,
 } from "@/components/ui/empty"
 
 import { Row } from "./row"
 
+// The six kinds, each with its own tile colour, at size card.
+const kinds: { kind: EmptyKind; icon: IconComponent; title: string; line: string }[] = [
+  { kind: "first-run", icon: CalendarIcon, title: "No bookings yet", line: "Bookings show here once students book." },
+  { kind: "no-results", icon: SearchIcon, title: "Nothing matches \u201cSagres\u201d", line: "Check the spelling or search every school." },
+  { kind: "filtered", icon: FilterLinesIcon, title: "No confirmed bookings", line: "Two filters hide every row this week." },
+  { kind: "error", icon: TriangleAlertIcon, title: "Bookings could not load", line: "The service did not answer." },
+  { kind: "no-access", icon: LockIcon, title: "Payouts are private", line: "Ask an owner for access to this page." },
+  { kind: "done", icon: CircleCheckIcon, title: "Every review answered", line: "New reviews show here as they come in." },
+]
+
 function EmptyDemo() {
   return (
     <>
+    <Row label="Page: the tile, a larger title and two actions">
+      <Empty kind="first-run" size="page" className="max-w-xl">
+        <EmptyMedia variant="tile">
+          <CalendarIcon />
+        </EmptyMedia>
+        <EmptyHeader>
+          <EmptyTitle>No bookings yet</EmptyTitle>
+          <EmptyDescription>Bookings show here once students book.</EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <div className="flex gap-2">
+            <Button>
+              <PlusIcon data-icon="inline-start" />
+              Open a slot
+            </Button>
+            <Button variant="ghost">How bookings work</Button>
+          </div>
+        </EmptyContent>
+      </Empty>
+    </Row>
+    <Row label="Kinds: each with its own tile colour">
+      <div className="grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
+        {kinds.map(({ kind, icon: Icon, title, line }) => (
+          <Empty key={kind} kind={kind} size="card" className="rounded-xl border">
+            <EmptyMedia variant="tile">
+              <Icon />
+            </EmptyMedia>
+            <EmptyHeader>
+              <EmptyTitle>{title}</EmptyTitle>
+              <EmptyDescription>{line}</EmptyDescription>
+            </EmptyHeader>
+          </Empty>
+        ))}
+      </div>
+    </Row>
+    <Row label="Inline: one line, inside a table row or a menu">
+      <Empty kind="filtered" size="inline">
+        <EmptyMedia variant="tile">
+          <FilterLinesIcon />
+        </EmptyMedia>
+        <EmptyTitle>No confirmed bookings</EmptyTitle>
+        <EmptyContent>
+          <Button variant="ghost" size="sm">
+            Clear filters
+          </Button>
+        </EmptyContent>
+      </Empty>
+    </Row>
     <Row label="Box: the message in a box, the action at its width">
       <Empty look="box" className="w-120 max-w-full flex-none">
         <EmptyMedia>
