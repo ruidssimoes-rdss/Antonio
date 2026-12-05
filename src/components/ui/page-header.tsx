@@ -144,6 +144,8 @@ type PageHeaderAction = {
   onClick?: () => void
   icon?: IconComponent
   variant?: "destructive"
+  // Added: shown but not yet available (Approve while figures differ).
+  disabled?: boolean
 }
 
 // Secondary actions sit before the primary one, as in a Card footer. When
@@ -171,7 +173,7 @@ function PageHeaderActions({
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-48">
           {plain.map((action) => (
-            <DropdownMenuItem key={action.label} onClick={action.onClick}>
+            <DropdownMenuItem key={action.label} disabled={action.disabled} onClick={action.onClick}>
               {action.icon && <action.icon />}
               {action.label}
             </DropdownMenuItem>
@@ -196,6 +198,7 @@ function PageHeaderActions({
               <Button
                 key={action.label}
                 variant={action.variant === "destructive" ? "destructive" : "outline"}
+                disabled={action.disabled}
                 onClick={action.onClick}
               >
                 {action.icon && <action.icon data-icon="inline-start" />}
@@ -208,7 +211,7 @@ function PageHeaderActions({
         </>
       )}
       {primary && (
-        <Button onClick={primary.onClick}>
+        <Button disabled={primary.disabled} onClick={primary.onClick}>
           {primary.icon && <primary.icon data-icon="inline-start" />}
           {primary.label}
         </Button>

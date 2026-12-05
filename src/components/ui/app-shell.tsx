@@ -1257,6 +1257,9 @@ function AppShell({
   phoneLayout,
   asideOpen,
   onAsideOpenChange,
+  asideSheetOpen: asideSheetOpenOuter,
+  floating,
+  onAsideSheetOpenChange,
   footer,
   scrollRef,
   foldable = true,
@@ -1295,6 +1298,13 @@ function AppShell({
   // Strip: whether a closable aside shows; open unless set.
   asideOpen?: boolean
   onAsideOpenChange?: (open: boolean) => void
+  // Below 1024: whether the aside's Sheet is open, so a row can open it
+  // (a document beside its record). Open only from its button unless set.
+  asideSheetOpen?: boolean
+  // Strip: something that floats over the foot of the content, outside its
+  // scroll (an Action Bar for unsaved changes); it sits 12 above the edge.
+  floating?: React.ReactNode
+  onAsideSheetOpenChange?: (open: boolean) => void
   // Added. Pinned at the foot of the main panel (the next step), a line
   // above it while the content runs on under it.
   footer?: React.ReactNode
@@ -1352,7 +1362,15 @@ function AppShell({
   const dockLayout = phoneLayout?.layout === "dock"
   const asideTitleId = React.useId()
   // Below 1024: the Sheet's own open state.
-  const [asideSheetOpen, setAsideSheetOpen] = React.useState(false)
+  const [asideSheetOpenInner, setAsideSheetOpenInner] = React.useState(false)
+  const asideSheetOpen = asideSheetOpenOuter ?? asideSheetOpenInner
+  const setAsideSheetOpen = React.useCallback(
+    (open: boolean) => {
+      if (asideSheetOpenOuter === undefined) setAsideSheetOpenInner(open)
+      onAsideSheetOpenChange?.(open)
+    },
+    [asideSheetOpenOuter, onAsideSheetOpenChange]
+  )
   // From 1024: a closable aside shows unless closed.
   const [asideShownInner, setAsideShownInner] = React.useState(true)
   const asideShown = !aside?.closable || (asideOpen ?? asideShownInner)
@@ -1757,6 +1775,12 @@ function AppShell({
           </div>
         </div>
       </ScrollProgress>
+      {floating && (
+        // Over the content's foot, outside its scroll and its edge fade.
+        <div data-slot="app-shell-floating" className="relative z-10 h-0 shrink-0">
+          {floating}
+        </div>
+      )}
       {footerBlock}
     </Main>
   )

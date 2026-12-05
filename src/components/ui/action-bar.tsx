@@ -14,12 +14,18 @@ import { Separator } from "@/components/ui/separator"
 // out over 100ms; reduced motion keeps only the fade. clearLabel names the
 // close button for screen readers ("Clear selection" by default; a save bar
 // says "Discard changes").
+// summary (added) takes the count's place with something to press, such as
+// a Popover's trigger listing what changed; the count is still announced.
+// In App Shell, pass it as floating: it then sits over the content's foot,
+// clear of the scroll and its edge fade.
 
 function ActionBar({
   count,
   onClear,
   noun = "selected",
   clearLabel = "Clear selection",
+  summary,
+  closeButton = true,
   className,
   children,
   ...props
@@ -28,6 +34,10 @@ function ActionBar({
   onClear: () => void
   noun?: string
   clearLabel?: string
+  summary?: React.ReactNode
+  // Added: false leaves out the close button when the bar's own actions
+  // already clear it (Reset beside Save); Escape still clears.
+  closeButton?: boolean
   children?: React.ReactNode
 }) {
   const open = count > 0
@@ -46,18 +56,22 @@ function ActionBar({
         "absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-xl border border-popover-border bg-popover p-1.5 pl-3 text-sm text-popover-foreground shadow-paper",
         "invisible opacity-0 transition-[opacity,translate,visibility] duration-overlay ease-even motion-safe:not-data-open:translate-y-1",
         "data-open:visible data-open:opacity-100 data-open:duration-quick data-open:ease-drum",
+        summary != null && "pl-1.5",
         className
       )}
       {...props}
     >
-      <span aria-live="polite" className="pr-1.5 whitespace-nowrap tabular-nums">
+      <span aria-live="polite" className={cn("pr-1.5 whitespace-nowrap tabular-nums", summary && "sr-only")}>
         {open ? `${count} ${noun}` : ""}
       </span>
+      {summary}
       <Separator orientation="vertical" className="my-1 data-vertical:self-stretch" />
       {children}
-      <Button variant="ghost" size="icon" aria-label={clearLabel} onClick={onClear}>
-        <XIcon />
-      </Button>
+      {closeButton && (
+        <Button variant="ghost" size="icon" aria-label={clearLabel} onClick={onClear}>
+          <XIcon />
+        </Button>
+      )}
     </div>
   )
 }
