@@ -17,5 +17,21 @@
       "target": "@ui/orb.tsx"
     }
   ],
-  "type": "registry:ui"
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-04",
+        "version": "2.0.0",
+        "kind": "Fixed",
+        "text": "recovers from a lost graphics context, falls back without WebGL, and keeps tracking the pointer after a hidden tab."
+      },
+      {
+        "date": "2026-12-02",
+        "kind": "New",
+        "text": "a soft turning orb in the theme's colours."
+      }
+    ]
+  }
 }

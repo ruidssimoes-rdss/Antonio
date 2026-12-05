@@ -26,5 +26,16 @@
       "target": "@components/blocks/agent-approval.tsx"
     }
   ],
-  "type": "registry:block"
+  "type": "registry:block",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "New",
+        "text": "an assistant's proposals as cards with a folded trace, each value old beside new, and Approve, or Hold to Confirm when the change cannot be undone."
+      }
+    ]
+  }
 }

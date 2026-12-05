@@ -9,12 +9,24 @@ import { Separator } from "@/components/ui/separator"
 
 // No list role: items are often links or buttons, which a list item role
 // would hide, and a list may hold only list items.
-function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
+// variant "outline" (added): a bordered row list, one frame with the card's
+// line and a 6 corner, the rows touching with a hairline between them. Its
+// rows drop their own frame and corners; a row that is a link or a button
+// keeps its hover, clipped by the frame. Size sm makes the rows 32.
+function ItemGroup({
+  className,
+  variant = "default",
+  ...props
+}: React.ComponentProps<"div"> & { variant?: "default" | "outline" }) {
   return (
     <div
       data-slot="item-group"
+      data-variant={variant}
       className={cn(
-        "group/item-group flex w-full flex-col gap-4 has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2",
+        "group/item-group flex w-full flex-col",
+        variant === "outline"
+          ? "gap-0 overflow-hidden rounded-lg border *:data-[slot=item]:rounded-none *:data-[slot=item]:border-0 *:data-[slot=item]:border-border *:data-[slot=item]:not-last:border-b"
+          : "gap-4 has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2",
         className
       )}
       {...props}

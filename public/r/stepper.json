@@ -17,5 +17,16 @@
       "target": "@ui/stepper.tsx"
     }
   ],
-  "type": "registry:ui"
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "Updated",
+        "text": "a step's children sit `8px` under its description, for the current step's own action."
+      }
+    ]
+  }
 }

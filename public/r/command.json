@@ -23,5 +23,16 @@
       "target": "@ui/command.tsx"
     }
   ],
-  "type": "registry:ui"
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "Updated",
+        "text": "`CommandDetail` for a quiet line at an item's end, and `CommandFooter` for key hints."
+      }
+    ]
+  }
 }

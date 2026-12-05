@@ -21,5 +21,8 @@
       "target": "@ui/toggle-group.tsx"
     }
   ],
-  "type": "registry:ui"
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0"
+  }
 }

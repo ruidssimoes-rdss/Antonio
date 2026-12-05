@@ -22,7 +22,7 @@ npx antonio-ui add button card dialog
 npx antonio-ui add all
 ```
 
-Pieces are named as on the site: button, menu, date-picker. A piece brings what it imports: other pieces, the icons and the hooks. Blocks are added the same way, by name. To update a piece, add it again.
+Pieces are named as on the site: button, menu, date-picker. A piece brings what it imports: other pieces, the icons and the hooks. Blocks are added the same way, by name. The packages a piece needs are added with the app's own package manager (npm, pnpm, bun or yarn, from its lockfile or the packageManager field).
 
 An app never edits an António file: it wraps or composes the piece in a file of its own. The installer records what it writes in antonio-installed.json, so it never replaces a file the app edited, or a file that is not António's (the app's own, or a stock copy), and it lists which of the app's imports a replacement would break. Nothing is written until the app says so:
 
@@ -32,7 +32,17 @@ npx antonio-ui add button --replace
 
 After every add it type checks the app and shows only the errors the add brought. Pieces take asChild as well as render, so code written the asChild way works as it is.
 
-`node scripts/antonio-check.mjs` lists every António file as unchanged, changed upstream only or edited locally, without writing anything.
+## Update
+
+```sh
+npx antonio-ui update
+npx antonio-ui update data-table
+npx antonio-ui update --check
+```
+
+Lists the pieces António has changed since the app added them, says what changed in each, and asks before it updates the ones the app did not edit. A piece the app edited stays as it is and is named, with any piece that waits on it. To take António's file anyway, name it with `--replace`: the app's copy is kept in .antonio-backup first. `--check` only looks; `--yes` skips the question, for scripts and agents.
+
+Pieces added before the installer kept its record show as having no record: an edit cannot be told from an update. If the app never edited them, `npx antonio-ui update --replace` brings them current and starts the record.
 
 ## Set the brand
 

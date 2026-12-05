@@ -46,6 +46,7 @@
     "form",
     "glass-mark",
     "halftone-field",
+    "theme-toggle",
     "hold-to-confirm",
     "hover-card",
     "image-compare",
@@ -119,6 +120,10 @@
     "truncate"
   ],
   "blocks": [
+    "starter-list",
+    "starter-detail",
+    "starter-settings",
+    "starter-overview",
     "sign-in",
     "settings",
     "table-with-filters",

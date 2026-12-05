@@ -16,5 +16,8 @@
       "target": "@components/blocks/section-header.tsx"
     }
   ],
-  "type": "registry:block"
+  "type": "registry:block",
+  "meta": {
+    "release": "3.0.0"
+  }
 }

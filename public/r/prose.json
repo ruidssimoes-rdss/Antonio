@@ -14,5 +14,22 @@
       "target": "@ui/prose.tsx"
     }
   ],
-  "type": "registry:ui"
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "New",
+        "text": "formatted text from Markdown (headings, lists, inline code, code blocks, quotes, tables) on the `13px` reading step, with a `sm` size for comments."
+      },
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "Updated",
+        "text": "one line on each page says which to pick. The same line is in `/llms.txt` and the agent skill."
+      }
+    ]
+  }
 }

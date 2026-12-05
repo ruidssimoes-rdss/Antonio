@@ -112,6 +112,7 @@ import {
   UserCircleIcon,
   VerticalTimelineIcon,
   HoldToRecordIcon,
+  MoonIcon,
   BeforeAfterIcon,
   NumberFormatIcon,
   ContextWindowIcon,
@@ -156,6 +157,7 @@ import { DataTableDemo } from "./demos/data-table"
 import { DatePickerDemo } from "./demos/date-picker"
 import { DensityStripDemo } from "./demos/density-strip"
 import { PeriodPickerDemo } from "./demos/period-picker"
+import { ThemeToggleDemo } from "./demos/theme-toggle"
 import { GlassMarkDemo } from "./demos/glass-mark"
 import { HalftoneFieldDemo } from "./demos/halftone-field"
 import { DocumentViewerDemo } from "./demos/document-viewer"
@@ -479,6 +481,7 @@ import { AppShell } from "@/components/ui/app-shell"
 // the panel, the scroll area for the page, the phone's dock, and the app's
 // own words.
 import { BookOpenIcon, HomeIcon, SettingsIcon } from "@/components/icons"
+import { ThemeToggle } from "@/components/ui/theme-toggle"
 
 <AppShell
   id="mare-course"
@@ -510,10 +513,13 @@ import { BookOpenIcon, HomeIcon, SettingsIcon } from "@/components/icons"
 </AppShell>`,
     use: [
       "One look, strip: the sidebar sits on the page colour with no border, the panel on --sheet is the only surface. Inside it no surfaces stack: sections sit on thin rules, tables keep their frame.",
+      "Start a new screen from a starter block (List, Detail, Settings or Overview starter) rather than an empty shell, so the arrangement is right before the content goes in. npx antonio-ui add app-starter brings the shell, Page Header and the agent skill.",
+      "The panel pads 24px up to a 1680px window, 40px from there and 16px on a phone: never add padding of your own around the content. No boxes inside it: Card look section for each part, a thin rule above its head, 32px between sections. A default Card inside the panel is a box inside a box.",
       "Strip's top strip sits above the panel, on the page colour: the mark over the sidebar, then over the panel the fold button and the breadcrumb (the page's trail from `breadcrumb`, else the current section, then the current page; the panel never repeats it), Search 240 wide and centred on the panel (Cmd+K), and stripEnd (a theme switch) at its end. The panel starts 12 under it, corner 6.",
       "onSearch hands Search and Cmd+K to the app's own command palette (a CommandDialog it holds open state for), in place of the built-in Go to list.",
       "Strip's sidebar is a tree, 224 wide: a nav item with items is a section that opens in place, its pages 12 in, one section open at a time. Once a page is current the other sections go quiet. The nav starts level with the panel's top and scrolls on its own, the current page brought into view.",
-      "Strip folds to a rail of icons (the fold button or Cmd+B, kept per shell id). A section's icon goes to its own page; hovering it shows only that section's pages beside it. Until the person folds or opens it, the sidebar is folded below 1280 and open from there. foldable={false} keeps it open.",
+      "Strip folds to a rail of icons (the fold button or Cmd+B, kept per shell id). A section's icon goes to its own page; hovering it shows only that section's pages beside it. Until the person folds or opens it, the sidebar starts folded when keeping it open would leave the content under 1000px of room, the docked aside counted: at 1512px a screen with a 360px aside folds and a settings page stays open, at 1920px everything stays open. foldBelow sets a fixed window width instead. foldable={false} keeps it open.",
+      "The panel pads 24 up to a 1680 window and 40 from there, and a phone is 16. gutter=\"default\" keeps 40 from 768 for a roomier app.",
       "Strip pins the header (Page Header's top row) to the panel's top; the content scrolls under it and sits centred under it while it is shorter.",
       "Strip on a phone: the strip holds the mark, the menu, the page's name and Search; the menu opens the tree, the strip's end and the foot in a Sheet.",
       "contentAlign=\"top\" for a table or a list: it starts right under the top row at every height. Forms and messages keep the default, centred.",
@@ -955,8 +961,8 @@ import {
 // Selectable: a record in a grid of cards.
 <Card selected={picked} onSelect={pick} onOpen={open}>{/* header */}</Card>`,
     use: [
-      "Four surfaces, by job. default: a card that does something, with a header action or footer buttons. plain: a card that only tells, like a feature or a plan in a grid. section: a part of an app panel, no box, a thin rule above the head, so sections never stack surfaces. paper: a page in a preview, on the popover surface with the paper shadow.",
-      "default and plain draw the same box today; pick by job, so a later change to either lands where it should.",
+      "Four surfaces, by job. default: a card that does something, with a header action or footer buttons. plain: a card that only tells, like a feature or a plan in a grid, with no box at all: no border, no fill, no padding. section: a part of an app panel, no box, a thin rule above the head, so sections never stack surfaces. paper: a page in a preview, on the popover surface with the paper shadow.",
+      "Inside App Shell's panel, use section. The panel is already the one surface: a default card inside it is a box inside a box. Never put a card inside a card.",
       "Slots do the rest: CardIcon, in the header, is a muted tile at its end that marks what kind of thing the card is. CardMedia, first in the card, puts a picture inside its padding. CardAction is for the card itself, like a more menu. CardFooter holds its buttons.",
       "Footer actions sit at the end, Secondary before Primary. Text buttons share the row, an icon button keeps its square.",
       "onSelect and onOpen make it selectable, a record in a grid of cards: a click selects, a double click or Enter opens. selected marks the chosen one.",
@@ -1984,6 +1990,31 @@ import { Input } from "@/components/ui/input"
     ],
   },
   {
+    slug: "theme-toggle",
+    name: "Theme Toggle",
+    group: "Actions",
+    icon: MoonIcon,
+    description: "Switches between Day and Night, the new theme growing as a circle from the button.",
+    Demo: ThemeToggleDemo,
+    code: `import { ThemeProvider } from "next-themes"
+import { ThemeToggle } from "@/components/ui/theme-toggle"
+
+// In the root layout, once: the classes António's theme reads.
+<ThemeProvider attribute="class" value={{ light: "theme-light", dark: "dark" }} defaultTheme="system" enableSystem disableTransitionOnChange>
+  ...
+</ThemeProvider>
+
+// Anywhere inside it.
+<ThemeToggle />
+
+// At the end of App Shell's top strip: stripEnd={<ThemeToggle />}.`,
+    use: [
+      "One per app, where people expect it: the end of the top strip, or a row at the sidebar's foot.",
+      "The circle grows from the button to the farthest corner in 400ms. With reduced motion, or in a browser without view transitions, the theme swaps at once.",
+      "It remembers the choice and follows the system setting until one is made.",
+    ],
+  },
+  {
     slug: "hold-to-confirm",
     name: "Hold to Confirm",
     group: "Actions",
@@ -2279,6 +2310,7 @@ import {
     use: [
       "One entry in a list: a booking, a school, a person or a release.",
       "Group items with ItemGroup. Render it as a link when the whole row should open something.",
+      "For a short list of label and value rows in a side panel or a card, use ItemGroup with variant=\"outline\" and size sm items: one frame, 32px rows, a hairline between them.",
       "Use Table when entries are compared column by column, and Card when one entry needs a panel of its own.",
     ],
   },

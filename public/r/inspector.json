@@ -23,5 +23,16 @@
       "target": "@ui/inspector.tsx"
     }
   ],
-  "type": "registry:ui"
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "New",
+        "text": "a record's properties in two columns, each value edited in place as text, a choice or a date, in `28px` rows."
+      }
+    ]
+  }
 }

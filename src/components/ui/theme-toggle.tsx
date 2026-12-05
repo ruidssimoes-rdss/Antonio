@@ -8,6 +8,11 @@ import { MoonIcon, SunIcon } from "@/components/icons"
 import { motionMs } from "@/components/ui/use-fluid-hover"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
+// Theme Toggle: a ghost icon button that switches Day and Night. Not a
+// shadcn piece. It works inside next-themes' ThemeProvider set up as
+// António's install sets it: attribute "class", value { light:
+// "theme-light", dark: "dark" }, enableSystem.
+
 // The classes the ThemeProvider puts on <html> for each theme.
 const themeClass = { light: "theme-light", dark: "dark" }
 

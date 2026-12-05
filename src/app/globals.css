@@ -196,6 +196,8 @@
   --size-row-lg: 32px;
   /* Data Table pinHead: the most a table's own frame takes before its rows scroll inside it (the window less the top row and controls). */
   --size-table-pinned: calc(100dvh - 9rem);
+  /* A wide window (1680px), for container queries: App Shell's compact gutter is 24 below it and 40 from it (@wide/app-shell). */
+  --container-wide: 105rem;
   --size-row-label: 26px;
   /* Small pills: the header tabs, the Library's view switch, the icon
      lab's buttons and the Slider's value tag. */

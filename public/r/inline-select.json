@@ -24,5 +24,16 @@
       "target": "@ui/inline-select.tsx"
     }
   ],
-  "type": "registry:ui"
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "Breaking",
+        "text": "renamed Inline Select. Imports move to `@/components/ui/inline-select`, and every part is now `InlineSelect*`."
+      }
+    ]
+  }
 }

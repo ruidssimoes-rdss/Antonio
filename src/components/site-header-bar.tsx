@@ -7,7 +7,7 @@ import { cn } from "cn"
 
 import { PieceSearch } from "@/components/piece-search"
 import type { SearchIndex } from "@/components/search-index"
-import { ThemeToggle } from "@/components/theme-toggle"
+import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { AnimatedIcon } from "@/components/ui/animated-icon"
 import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"

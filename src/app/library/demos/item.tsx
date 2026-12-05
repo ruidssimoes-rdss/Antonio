@@ -1,6 +1,7 @@
 import { BoxIcon, ChevronRightIcon, PaletteIcon, TagIcon, TrashIcon } from "@/components/icons"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Item,
@@ -100,6 +101,26 @@ function ItemDemo() {
               <ItemDescription>12 lessons, Sat 28 Nov</ItemDescription>
             </ItemContent>
           </Item>
+        </ItemGroup>
+      </Row>
+      <Row label="Bordered list" id="bordered-list">
+        <ItemGroup variant="outline" className="w-80">
+          {[
+            { label: "Lessons booked", value: "128", badge: null, href: false },
+            { label: "Boards out", value: "14", badge: "Due today", href: false },
+            { label: "Instructors on", value: "6", badge: null, href: true },
+          ].map((row) => (
+            <Item key={row.label} size="sm" render={row.href ? <a href="#" /> : undefined}>
+              <ItemContent>
+                <ItemTitle className="font-normal">{row.label}</ItemTitle>
+              </ItemContent>
+              <ItemActions>
+                <span className="tabular-nums">{row.value}</span>
+                {row.badge && <Badge variant="secondary">{row.badge}</Badge>}
+                {row.href && <ChevronRightIcon className="size-4 text-muted-foreground" />}
+              </ItemActions>
+            </Item>
+          ))}
         </ItemGroup>
       </Row>
       <Row label="Destructive" id="destructive">

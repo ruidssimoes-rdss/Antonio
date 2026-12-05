@@ -47,6 +47,10 @@ import { TeamPermissionsBlock } from "@/components/blocks/team-permissions"
 import { OnboardingChecklistBlock } from "@/components/blocks/onboarding-checklist"
 import { CommandPaletteBlock } from "@/components/blocks/command-palette"
 import { UnsavedChangesBlock } from "@/components/blocks/unsaved-changes"
+import { StarterListBlock } from "@/components/blocks/starter-list"
+import { StarterDetailBlock } from "@/components/blocks/starter-detail"
+import { StarterSettingsBlock } from "@/components/blocks/starter-settings"
+import { StarterOverviewBlock } from "@/components/blocks/starter-overview"
 
 // A block's props when it has states the stage switches between.
 type BlockProps = { state?: string; onStateChange?: (state: string) => void }
@@ -71,8 +75,61 @@ type Block = {
   use: string[]
 }
 
-// In the order they were added.
+// The four starters first: bare App screens with no domain in them, to
+// start a new app from. Then the rest, in the order they were added.
 const blocks: Block[] = [
+  {
+    slug: "starter-list",
+    group: "App",
+    name: "List starter",
+    icon: TableIcon,
+    description: "A bare list page to start an app from: the trail in the top strip, one action in the top row, Search and filters on the list's toolbar, the framed Data Table, a row opening the right panel.",
+    file: "src/components/blocks/starter-list.tsx",
+    Block: StarterListBlock as ComponentType<BlockProps>,
+    use: [
+      "The first list in a new app: rename the record and swap the columns, keep the arrangement.",
+      "Search is the icon on the list's toolbar; the app's one Search stays in the top strip.",
+    ],
+  },
+  {
+    slug: "starter-detail",
+    group: "App",
+    name: "Detail starter",
+    icon: SideSheetIcon,
+    description: "A bare record page to start an app from: the record's work in sections on thin rules, its properties in an Inspector in a docked aside that closes and comes back.",
+    file: "src/components/blocks/starter-detail.tsx",
+    Block: StarterDetailBlock as ComponentType<BlockProps>,
+    use: [
+      "One record and everything about it: a project, a customer, an order.",
+      "Values that can change edit where they sit in the aside; the content keeps the record's own work.",
+    ],
+  },
+  {
+    slug: "starter-settings",
+    group: "App",
+    name: "Settings starter",
+    icon: SettingsIcon,
+    description: "A bare settings page to start an app from: one 400px column centred in the panel, sections on thin rules, each a title, a line and its fields, Save in the top row, Delete last behind an Alert Dialog.",
+    file: "src/components/blocks/starter-settings.tsx",
+    Block: StarterSettingsBlock as ComponentType<BlockProps>,
+    use: [
+      "Every setting on one page while there are a handful of sections; past that, split them with the trail's switcher, as Settings does.",
+      "Save sits in the top row, so it stays in reach however far the page scrolls.",
+    ],
+  },
+  {
+    slug: "starter-overview",
+    group: "App",
+    name: "Overview starter",
+    icon: KpiCardIcon,
+    description: "A bare first page to start an app from: metric tabs, the chosen metric per day in a section, the latest records in a framed table, the period in the trail's switcher.",
+    file: "src/components/blocks/starter-overview.tsx",
+    Block: StarterOverviewBlock as ComponentType<BlockProps>,
+    use: [
+      "The page an app opens on: a few numbers, how one moved, what changed last.",
+      "A chosen metric tab is a state, not a card; nothing inside the panel sits in a box.",
+    ],
+  },
   {
     slug: "sign-in",
     group: "App",

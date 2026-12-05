@@ -3,7 +3,7 @@ import type { ReactNode } from "react"
 import { cn } from "cn"
 
 import { AiSparkleFilledIcon } from "@/components/icons"
-import { ThemeToggle } from "@/components/theme-toggle"
+import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { BrandMark } from "@/components/ui/brand-mark"

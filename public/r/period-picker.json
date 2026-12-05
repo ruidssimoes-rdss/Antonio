@@ -23,5 +23,16 @@
       "target": "@ui/period-picker.tsx"
     }
   ],
-  "type": "registry:ui"
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-03",
+        "version": "1.0.0",
+        "kind": "New",
+        "text": "step through months, quarters and years, or pick a custom range."
+      }
+    ]
+  }
 }

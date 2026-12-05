@@ -2338,6 +2338,28 @@
       ]
     },
     {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "Theme Toggle",
+      "description": "Switches between Day and Night, the new theme growing as a circle from the button.",
+      "dependencies": [
+        "next-themes@^0.4.6"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/use-fluid-hover",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/theme-toggle.tsx",
+          "type": "registry:ui",
+          "target": "@ui/theme-toggle.tsx"
+        }
+      ]
+    },
+    {
       "name": "time-picker",
       "type": "registry:ui",
       "title": "Time Picker",
@@ -2586,6 +2608,112 @@
           "path": "src/components/ui/use-reduced-motion.ts",
           "type": "registry:hook",
           "target": "@ui/use-reduced-motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "starter-list",
+      "type": "registry:block",
+      "title": "List starter",
+      "description": "A bare list page to start an app from: the trail in the top strip, one action in the top row, Search and filters on the list's toolbar, the framed Data Table, a row opening the right panel.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/badge",
+        "@antonio/breadcrumb",
+        "@antonio/button",
+        "@antonio/data-table",
+        "@antonio/description-list",
+        "@antonio/dropdown-menu",
+        "@antonio/empty",
+        "@antonio/filter-bar",
+        "@antonio/page-header",
+        "@antonio/search-input"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/starter-list.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/starter-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "starter-detail",
+      "type": "registry:block",
+      "title": "Detail starter",
+      "description": "A bare record page to start an app from: the record's work in sections on thin rules, its properties in an Inspector in a docked aside that closes and comes back.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/breadcrumb",
+        "@antonio/card",
+        "@antonio/checkbox",
+        "@antonio/inspector",
+        "@antonio/item",
+        "@antonio/page-header",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/starter-detail.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/starter-detail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "starter-settings",
+      "type": "registry:block",
+      "title": "Settings starter",
+      "description": "A bare settings page to start an app from: one 400px column centred in the panel, sections on thin rules, each a title, a line and its fields, Save in the top row, Delete last behind an Alert Dialog.",
+      "registryDependencies": [
+        "@antonio/alert-dialog",
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/breadcrumb",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/field",
+        "@antonio/input-group",
+        "@antonio/page-header",
+        "@antonio/select",
+        "@antonio/switch"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/starter-settings.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/starter-settings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "starter-overview",
+      "type": "registry:block",
+      "title": "Overview starter",
+      "description": "A bare first page to start an app from: metric tabs, the chosen metric per day in a section, the latest records in a framed table, the period in the trail's switcher.",
+      "dependencies": [
+        "recharts@^3.8.0"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/badge",
+        "@antonio/breadcrumb",
+        "@antonio/card",
+        "@antonio/chart",
+        "@antonio/data-table",
+        "@antonio/dropdown-menu",
+        "@antonio/link",
+        "@antonio/page-header",
+        "@antonio/stat-card"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/starter-overview.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/starter-overview.tsx"
         }
       ]
     },
@@ -3284,6 +3412,7 @@
         "@antonio/tags-input",
         "@antonio/text",
         "@antonio/textarea",
+        "@antonio/theme-toggle",
         "@antonio/time-picker",
         "@antonio/timeline",
         "@antonio/toast",
@@ -3294,6 +3423,24 @@
         "@antonio/trace",
         "@antonio/tree-view",
         "@antonio/truncate"
+      ]
+    },
+    {
+      "name": "app-starter",
+      "type": "registry:item",
+      "title": "App starter",
+      "description": "A new app's frame in one add: App Shell, Page Header, the safe update check and António's agent skill (.claude/skills/antonio/SKILL.md). Run init first for the theme, then add a starter block for the first screen: starter-list, starter-detail, starter-settings or starter-overview.",
+      "registryDependencies": [
+        "@antonio/app-shell",
+        "@antonio/page-header",
+        "@antonio/antonio-check"
+      ],
+      "files": [
+        {
+          "path": "skills/antonio/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/antonio/SKILL.md"
+        }
       ]
     }
   ]

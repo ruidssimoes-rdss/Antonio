@@ -11,5 +11,8 @@
       "target": "~/src/app/brand.css"
     }
   ],
-  "type": "registry:file"
+  "type": "registry:file",
+  "meta": {
+    "release": "3.0.0"
+  }
 }

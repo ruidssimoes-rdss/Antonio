@@ -18,6 +18,8 @@ Version 3.0.0
 
 ### New
 
+- **Installer**: `npx antonio-ui update` lists the pieces António has changed since the app added them, says what changed in each, and updates the ones the app did not edit. `--check` only looks, `--yes` skips the question, and `--replace` keeps the app's copy in `.antonio-backup` first.
+- **Install**: a package manager switch (npm, pnpm, bun, yarn) on every install command, remembered between visits.
 - **Slider**: `minGap` keeps two thumbs a set distance apart and pushes the other thumb on arrow keys.
 - **Ambient**: a new Library group for Glass Mark, Halftone Field and Orb.
 - **Questionnaire block**: a guided booking, one question at a time, in two states, Booking and First school.
@@ -43,9 +45,21 @@ Version 3.0.0
 - **Density Strip**: a slim strip of daily bars over a list's dates, with a window you drag to narrow the rows live (`npx antonio-ui add density-strip`).
 - **Filter Bar**: `FilterQuery`, one field where filters are typed as `key:value` (`status:pending`, `amount:>500`) or picked from suggestions, shown as operator pills with a live count of matching rows.
 - **Number Field**: `scrub` with `label`, to drag the label and change the value, `2px` a step, Shift for ten steps and Alt for a tenth.
+- **Starter blocks**: List, Detail, Settings and Overview starters, bare App screens with no domain in them, first under Blocks, App (`npx antonio-ui add starter-list`).
+- **App starter**: `npx antonio-ui add app-starter` brings App Shell, Page Header, the update check and the agent skill for a new app's first screen. `init` still brings the theme only.
+- **Patterns**: a new section of the site with 13 composition rules, each with a check you can count (actions, bands, metrics, colour columns, columns that fit at `1440px`), and two heavy screens built twice, before and after the rules. Also at `/patterns.md` for agents.
+- **Theme Toggle**: the Day and Night switch as a piece (`npx antonio-ui add theme-toggle`), the new theme growing as a circle from the button in `400ms`.
+- **App Shell**: `foldBelow` sets the window width below which the sidebar starts folded, and `gutter` sets the panel's padding.
+- **Item**: `ItemGroup` with `variant="outline"` is a bordered row list, one frame with a hairline between rows, `32px` rows with size `sm`.
 
 ### Updated
 
+- **App Shell**: the sidebar starts folded when keeping it open would leave the content under `1000px`, the docked aside counted (was below a `1280px` window), and the panel pads `24px` up to `1680px` and `40px` from there (was `40px` from `768px`). `gutter="default"` keeps the old padding.
+- **Agent skill**: opens with a five step "Before you build a screen" checklist and the 13 composition rules with their checks; /llms.txt carries them too.
+- **Card**: `look="plain"` has no box (no border, fill or padding), so it no longer draws the same box as `default`. Pricing and Feature grid sit on the page.
+- **App Shell, Card**: the pages say where to start a screen, that the panel pads itself, and that a part of the panel is a `section` card, never a box inside a box.
+- **Installer**: `init` adds the theme's packages with the app's own package manager, read from `packageManager` in package.json or a lockfile here or in a folder above.
+- **Installer**: a piece edited in the app is never replaced by an update of another piece that brings it; that update waits and says why.
 - **Card**: documented as four surfaces by job (default, plain, section, paper) with slots for icon, media, action and footer, and the `selected` prop.
 - **Drawer**: the swipe handle shows by default.
 - **Marker**: moves to the Conversation group.
@@ -58,6 +72,8 @@ Version 3.0.0
 - **Page Header**: `look="toprow"` holds the page's own Search and actions only; the Breadcrumb moves to App Shell.
 - **Data Table**: `controls` sit `8px` apart, so a list's own search can sit before its Filter Bar.
 - **Data Table**: `defaultHidden` lists columns hidden at first, back from Columns; a column with `meta: { truncate: true }` cuts long text to one line so the figures keep their room.
+- **Scroll Progress**: the `64px` edge fade starts inside a row pinned to that edge, so a sticky table head or totals row stays solid.
+- **Chart**: on the matrix type, a column one square across widens to fill its room, so 53 weeks run the card's full width.
 - **Badge**: `tone="neutral"`, a quiet grey for a settled state such as Refunded or Waitlist.
 - **Right panels**: kind G edits its Properties in an Inspector, Beach as text and Instructor as a choice; a past lesson shows them read only.
 - **Colour**: the Swatches group shows `--swatch-1` to `--swatch-5` in Day and Night.
@@ -68,6 +84,7 @@ Version 3.0.0
 
 ### Fixed
 
+- **Alert**: the action has a column of its own beside the text, so a long label no longer runs over the description; below `640px` it sits under the text.
 - **Library**: Orb sits in its alphabetical place in the list, not after Slider.
 - **App Shell**: no hydration warning at phone width when the sidebar starts folded.
 - **Density Strip**: the Library demo's Amount column sits at the right edge again.

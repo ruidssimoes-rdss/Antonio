@@ -19,5 +19,22 @@
       "target": "@ui/slider.tsx"
     }
   ],
-  "type": "registry:ui"
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "Breaking",
+        "text": "removed. Use Slider with two values and `minGap` (`npx antonio-ui add slider`)."
+      },
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "New",
+        "text": "`minGap` keeps two thumbs a set distance apart and pushes the other thumb on arrow keys."
+      }
+    ]
+  }
 }

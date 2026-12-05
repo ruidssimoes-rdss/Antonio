@@ -547,7 +547,9 @@ function ChartHeatmap({
 // at 32; a square not filled is the track; a column with no data is the
 // muted fill, whole height. Where a column has room for more than one
 // square across (twelve months on a wide chart) it is a block of squares,
-// filled row by row. Squares 2 apart, corners 2. The axis on the left
+// filled row by row. Where it has room for less than two (53 weeks), each
+// column widens to fill its room, its squares at most 18 tall, so the chart
+// always runs the card's full width. Squares 2 apart, corners 2. The axis on the left
 // (top, middle and zero, 12 quiet grey, through formatValue) and the
 // labels under the columns, each shown where it changes. A card on the
 // popover surface rests on the column at rest (the last with data unless
@@ -617,8 +619,12 @@ function ChartMatrix({
   const pitch = block ? 16 : Math.max(4, Math.min(20, room))
   const gap = 2
   const across = block ? Math.floor(room / pitch) - 1 : 1
-  const columnPitch = block ? room : pitch
+  // A column one square across takes the whole of its room: its squares
+  // stay 18 tall and widen to fill it, so the chart runs to the card's end.
+  const columnPitch = block ? room : Math.max(4, room)
   const cell = pitch - gap
+  const cellWidth = block ? cell : Math.max(cell, room - gap)
+  const columnWidth = block ? across * pitch - gap : cellWidth
   const rows = Math.max(4, Math.floor((height - bottom) / pitch))
   const gridHeight = rows * pitch - gap
   const top = height - bottom - gridHeight
@@ -650,7 +656,7 @@ function ChartMatrix({
           const row = where === "up" ? up - 1 - layer : up + layer
           const fill = column.value === null ? "fill-muted" : where === side && at < count ? ink : "fill-track"
           cells.push(
-            <rect key={`${where}${at}`} x={x + (at % across) * pitch} y={row * pitch} width={cell} height={cell} rx={2} className={fill} />
+            <rect key={`${where}${at}`} x={x + (at % across) * pitch} y={row * pitch} width={cellWidth} height={cell} rx={2} className={fill} />
           )
         }
       }
@@ -658,11 +664,11 @@ function ChartMatrix({
     })
     // filled reads step, up, down and across, all in the list.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [columns, width, columnPitch, pitch, cell, up, down, across, step])
+  }, [columns, width, columnPitch, pitch, cell, cellWidth, up, down, across, step])
 
-  const gridWidth = (count - 1) * columnPitch + across * pitch - gap
+  const gridWidth = (count - 1) * columnPitch + columnWidth
   const columnX = left + active * columnPitch
-  const columnMid = columnX + (across * pitch - gap) / 2
+  const columnMid = columnX + columnWidth / 2
   const filledAbove = item && item.value !== null && item.value > 0 ? Math.ceil(filled(item.value, up * across) / across) : 0
   const guide = !item || item.value === null ? gridHeight : Math.max(0, (up - filledAbove) * pitch - gap)
   const opensRight = active < columns.length / 2
@@ -735,7 +741,7 @@ function ChartMatrix({
             aria-hidden="true"
             data-slot="chart-matrix-card"
             className="pointer-events-none absolute z-10 flex flex-col gap-0.5 rounded-lg border border-popover-border bg-popover px-3 py-2 whitespace-nowrap text-popover-foreground shadow-paper"
-            style={opensRight ? { left: columnX + across * pitch + 12, top } : { right: width - columnX + 12, top }}
+            style={opensRight ? { left: columnX + columnWidth + 12, top } : { right: width - columnX + 12, top }}
           >
             <span className="text-muted-foreground">{item.title}</span>
             <span className={cn("text-sm tabular-nums", item.value === null ? "text-muted-foreground" : "font-medium")}>{item.amount}</span>

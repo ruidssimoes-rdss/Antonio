@@ -21,5 +21,16 @@
       "target": "@ui/notification-inbox.tsx"
     }
   ],
-  "type": "registry:ui"
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "New",
+        "text": "a bell with an unread dot that opens notifications grouped by day, with Mark all read."
+      }
+    ]
+  }
 }

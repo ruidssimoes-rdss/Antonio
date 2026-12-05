@@ -18,9 +18,10 @@ import {
   MoreHorizontalIcon,
   MotionRingIcon,
   RocketIcon,
+  RulerIcon,
   type IconComponent,
 } from "@/components/icons"
-import { ThemeToggle } from "@/components/theme-toggle"
+import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
 import { useCopied } from "@/components/ui/copy-button"
@@ -44,6 +45,7 @@ const sectionIcons: Record<string, IconComponent> = {
   "/motion": MotionRingIcon,
   "/library": LibraryIcon,
   "/blocks": LayoutBentoIcon,
+  "/patterns": RulerIcon,
 }
 
 function sectionOf(sections: SiteSection[], pathname: string) {
@@ -158,7 +160,7 @@ function PageActions({ prompt, install }: { prompt?: string; install: string }) 
 
 // The site's frame is App Shell's Strip, as an app would use it: the top
 // strip (the mark, the fold button, the breadcrumb, Search and the theme
-// switch), the five sections as a tree with their pages, folded a rail of
+// switch), the six sections as a tree with their pages, folded a rail of
 // their icons with each section's pages on hover, Changelog and Credits at
 // the foot. The
 // page's own actions (Copy prompt, Install, the Library's filter) sit in the
@@ -251,7 +253,7 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
 // frames pass through; everything else sits in the shell.
 function SiteFrame({ sections, children }: { sections: SiteSection[]; children: ReactNode }) {
   const pathname = usePathname()
-  if (pathname === "/" || /^\/(library|blocks)\/[^/]+\/(preview|phone)$/.test(pathname)) return children
+  if (pathname === "/" || /^\/(library|blocks|patterns)\/[^/]+\/(preview|phone)$/.test(pathname)) return children
   return <SiteShell sections={sections}>{children}</SiteShell>
 }
 

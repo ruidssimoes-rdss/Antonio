@@ -252,9 +252,14 @@ const foldEvent = "antonio:app-shell-fold"
 
 // Strip's fold, kept per shell. The script runs as the shell's markup
 // arrives, so a folded sidebar is folded on the first paint.
-// Until the person folds or opens it themselves, the sidebar is folded below
-// 1280 and open from there.
-const foldedBelow = 1280
+// Until the person folds or opens it themselves, the sidebar starts folded
+// when keeping it open would leave the content under 1000 of room: the
+// window less the 224 sidebar, the 12 margins either side and the 24 gap,
+// less the docked aside (from 1024) when it shows. So a screen with an aside
+// folds sooner than a list or a form. foldBelow (added) sets a fixed window
+// width instead.
+const foldRoom = 1000
+const foldChrome = 224 + 12 * 2 + 24
 
 function readFold(id: string): "1" | "0" | null {
   try {
@@ -286,8 +291,10 @@ const tickGutter = "[[data-overflowing]>&]:pr-5"
 const firstGutter = "data-tick-gutter:pr-5"
 const gutterScript = `(function(s){if(s)s.querySelectorAll("[data-gutter-list]").forEach(function(l){var v=l.parentElement;if(v.scrollHeight-v.clientHeight>1)l.setAttribute("data-tick-gutter","")})})(document.currentScript&&document.currentScript.parentElement)`
 
-const foldScript = (id: string) =>
-  `try{var p=document.currentScript.parentElement,v=localStorage.getItem(${JSON.stringify(foldKey(id))});if(v==="1"||(v!=="0"&&p.offsetWidth<${foldedBelow}))p.setAttribute("data-folded","")}catch(e){}`
+// asideWidth: the docked aside's width when it shows (0 for none, -1 for
+// half), read the same way as the shell does, so nothing jumps on load.
+const foldScript = (id: string, foldedBelow: number | undefined, asideWidth: number) =>
+  `try{var p=document.currentScript.parentElement,v=localStorage.getItem(${JSON.stringify(foldKey(id))}),w=p.offsetWidth,a=${asideWidth};if(w<1024)a=0;else if(a<0)a=(w-${foldChrome})/2;else if(a){var s=+localStorage.getItem(${JSON.stringify(asideWidthKey(id))});if([${asideWidths.join(",")}].indexOf(s)>-1)a=s}if(v==="1"||(v!=="0"&&${foldedBelow === undefined ? `w-${foldChrome}-a<${foldRoom}` : `w<${foldedBelow}`}))p.setAttribute("data-folded","")}catch(e){}`
 
 // Whether a scroll area's content runs on under its foot (it is not at its
 // end), and whether that has been measured once, so the foot's line shows
@@ -397,7 +404,8 @@ function AppShellAsidePanel({
       <div
         data-slot="app-shell-aside-head"
         data-scrolled={scrolled || undefined}
-        className="shrink-0 border-b border-transparent px-6 pt-10 pb-3.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none"
+        // Its top on the top row's line: 24 in a compact shell up to 1680.
+        className="shrink-0 border-b border-transparent px-6 pt-10 pb-3.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none group-data-[gutter=compact]/app-shell:pt-6 @wide/app-shell:group-data-[gutter=compact]/app-shell:pt-10"
       >
         <div className="@container/aside-head flex h-7 items-center gap-3">
           <h2 id={titleId} className="min-w-0 flex-1 truncate text-sm font-medium">
@@ -1267,6 +1275,8 @@ function AppShell({
   footer,
   scrollRef,
   foldable = true,
+  foldBelow: foldedBelow,
+  gutter = "compact",
   stripEnd,
   breadcrumb,
   linkComponent,
@@ -1299,6 +1309,14 @@ function AppShell({
   takeover?: AppShellTakeover
   // The phone layout (below 768): the menu button unless set, or the dock.
   phoneLayout?: AppShellPhoneLayout
+  // Added: the width below which the sidebar starts folded until the person
+  // folds or opens it. Unless set, it folds when the content would be left
+  // under 1000 of room (the aside counted).
+  foldBelow?: number
+  // Added: the panel's padding. "compact", the default since 5 Dec, is 24
+  // up to a 1680 window and 40 from there; "default" is 40 from 768 (its
+  // name kept so apps that set it keep working). A phone is 16 either way.
+  gutter?: "default" | "compact"
   // Strip: whether a closable aside shows; open unless set.
   asideOpen?: boolean
   onAsideOpenChange?: (open: boolean) => void
@@ -1394,8 +1412,18 @@ function AppShell({
   // Strip's fold: the DOM attribute (set before paint by the script) draws
   // it; the stored value names the toggle once hydrated.
   const canFold = foldable
+  const compact = gutter === "compact"
   const storedFold = React.useSyncExternalStore(subscribeFold, () => (canFold ? readFold(id) : null), () => null)
-  const folded = canFold && (storedFold === "1" || (storedFold === null && width !== null && width < foldedBelow))
+  // The docked aside's room in the fold's sum, while it shows from 1024.
+  const asideRoom =
+    aside && asideShown && width !== null && width >= 1024
+      ? asideHalf
+        ? (width - foldChrome) / 2
+        : (readAsideWidth(id) ?? asideDefault)
+      : 0
+  const crowded =
+    width !== null && (foldedBelow === undefined ? width - foldChrome - asideRoom < foldRoom : width < foldedBelow)
+  const folded = canFold && (storedFold === "1" || (storedFold === null && crowded))
   React.useLayoutEffect(() => {
     if (canFold && width !== null) root.current?.toggleAttribute("data-folded", folded)
   }, [canFold, folded, width])
@@ -1596,7 +1624,8 @@ function AppShell({
       data-slot="app-shell-footer"
       className={cn(
         "relative shrink-0 pt-3",
-        "px-4 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] @3xl/app-shell:px-10 @3xl/app-shell:pb-10",
+        "px-4 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))]",
+        compact ? "@3xl/app-shell:px-6 @3xl/app-shell:pb-6 @wide/app-shell:px-10 @wide/app-shell:pb-10" : "@3xl/app-shell:px-10 @3xl/app-shell:pb-10",
         dockLayout && "pb-3"
       )}
     >
@@ -1738,7 +1767,10 @@ function AppShell({
           data-slot="app-shell-top"
           data-scrolled={scrolled || undefined}
           className={cn(
-            "shrink-0 border-b border-transparent px-4 pt-4 pb-2.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none @3xl/app-shell:px-10 @3xl/app-shell:pt-10 @3xl/app-shell:pb-3.75",
+            "shrink-0 border-b border-transparent px-4 pt-4 pb-2.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none @3xl/app-shell:pb-3.75",
+            compact
+              ? "@3xl/app-shell:px-6 @3xl/app-shell:pt-6 @wide/app-shell:px-10 @wide/app-shell:pt-10"
+              : "@3xl/app-shell:px-10 @3xl/app-shell:pt-10",
             // Before the measure: a row that holds only the aside's toggle stays out where it has none.
             !header && aside && !aside.closable && "@5xl/app-shell:hidden"
           )}
@@ -1765,9 +1797,13 @@ function AppShell({
       >
         <div
           className={cn(
-            "flex min-h-full flex-col px-4 @3xl/app-shell:px-10",
-            footer ? "pb-3 @3xl/app-shell:pb-6" : dockLayout ? "pb-4 @3xl/app-shell:pb-10" : "pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] @3xl/app-shell:pb-10",
-            header || asideButton || asideToggle ? "pt-3 @3xl/app-shell:pt-6" : "pt-4 @3xl/app-shell:pt-10"
+            "flex min-h-full flex-col px-4",
+            compact ? "@3xl/app-shell:px-6 @wide/app-shell:px-10" : "@3xl/app-shell:px-10",
+            footer ? "pb-3 @3xl/app-shell:pb-6" : dockLayout ? "pb-4" : "pb-[calc(--spacing(4)+env(safe-area-inset-bottom))]",
+            !footer && (compact ? "@3xl/app-shell:pb-6 @wide/app-shell:pb-10" : "@3xl/app-shell:pb-10"),
+            header || asideButton || asideToggle
+              ? "pt-3 @3xl/app-shell:pt-6"
+              : cn("pt-4", compact ? "@3xl/app-shell:pt-6 @wide/app-shell:pt-10" : "@3xl/app-shell:pt-10")
           )}
         >
           <div
@@ -1849,6 +1885,7 @@ function AppShell({
       data-slot="app-shell"
       data-look="strip"
       data-app-shell-foldable={canFold ? "" : undefined}
+      data-gutter={gutter}
       // The fold script below sets data-folded before React hydrates (a
       // narrow window, or the stored choice), so the first paint is already
       // right; React is told that attribute is meant to differ.
@@ -1858,7 +1895,7 @@ function AppShell({
         className
       )}
     >
-      {canFold && <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: foldScript(id) }} />}
+      {canFold && <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: foldScript(id, foldedBelow, aside && asideShown ? (asideHalf ? -1 : asideDefault) : 0) }} />}
       {skipLink}
       <div
         inert={takeoverOpen || (panelFull && panelOpen)}

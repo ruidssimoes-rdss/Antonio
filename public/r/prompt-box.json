@@ -20,5 +20,8 @@
       "target": "@ui/prompt-box.tsx"
     }
   ],
-  "type": "registry:ui"
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0"
+  }
 }

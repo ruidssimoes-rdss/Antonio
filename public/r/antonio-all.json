@@ -112,6 +112,7 @@
     "@antonio/tags-input",
     "@antonio/text",
     "@antonio/textarea",
+    "@antonio/theme-toggle",
     "@antonio/time-picker",
     "@antonio/timeline",
     "@antonio/toast",
@@ -123,5 +124,8 @@
     "@antonio/tree-view",
     "@antonio/truncate"
   ],
-  "type": "registry:item"
+  "type": "registry:item",
+  "meta": {
+    "release": "3.0.0"
+  }
 }

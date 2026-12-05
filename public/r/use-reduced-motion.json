@@ -10,5 +10,8 @@
       "target": "@ui/use-reduced-motion.ts"
     }
   ],
-  "type": "registry:hook"
+  "type": "registry:hook",
+  "meta": {
+    "release": "3.0.0"
+  }
 }

@@ -98,10 +98,17 @@ export default function Install() {
           </Step>
           <Step n={2} title="Add pieces">
             <p className={prose}>
-              A piece brings what it imports: other pieces, the icons and the hooks. To update, add it again.
+              A piece brings what it imports: other pieces, the icons and the hooks, and adds the packages they need with
+              the app&apos;s own package manager.
             </p>
             <Commands title="One piece" lines={[install.example]} />
             <Commands title="Or every piece" lines={[install.all]} />
+            <p className={prose}>
+              For a new app&apos;s first screen, App starter brings App Shell, Page Header, the update check and the
+              agent skill, and a starter block brings a bare screen to build on: starter-list, starter-detail,
+              starter-settings or starter-overview.
+            </p>
+            <Commands title="First screen" lines={[install.starter]} />
             <p className={prose}>
               An app never edits an António file: it wraps or composes the piece in a file of its own. The installer
               records what it writes, so it never replaces a file the app edited, or one that is not António&apos;s (the
@@ -113,6 +120,13 @@ export default function Install() {
               After every add it type checks the app and shows only what the add broke. Pieces take asChild as well as
               render, so code written the asChild way works as it is.
             </p>
+            <p className={prose}>
+              To update, run update. It lists the pieces António has changed since the app added them, says what changed,
+              and asks before it updates the ones the app did not edit. An edited piece stays as it is and is named, with
+              what it holds back. To take António&apos;s file anyway, name the piece with --replace: the app&apos;s copy
+              is kept in .antonio-backup first. With --check it only looks.
+            </p>
+            <Commands title="Update" lines={[install.update]} />
           </Step>
           <Step n={3} title="Set the brand">
             <p className={prose}>

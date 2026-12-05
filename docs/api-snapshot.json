@@ -156,9 +156,11 @@
       "className",
       "contentAlign",
       "floating",
+      "foldBelow",
       "foldable",
       "foot",
       "footer",
+      "gutter",
       "header",
       "id",
       "labels",
@@ -2828,7 +2830,9 @@
     "ItemContent": [],
     "ItemDescription": [],
     "ItemFooter": [],
-    "ItemGroup": [],
+    "ItemGroup": [
+      "variant"
+    ],
     "ItemHeader": [],
     "ItemMedia": [
       "variant"
@@ -4235,6 +4239,11 @@
   "textarea.tsx": {
     "Textarea": [
       "mode"
+    ]
+  },
+  "theme-toggle.tsx": {
+    "ThemeToggle": [
+      "className"
     ]
   },
   "time-picker.tsx": {

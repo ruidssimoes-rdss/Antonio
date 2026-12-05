@@ -439,6 +439,70 @@ items.push({
   registryDependencies: [`${ns}/antonio-theme`, ...pieceItems.map((name) => `${ns}/${name}`)],
 })
 
+// The app starter: what a new app's first screen needs beyond the theme
+// (init stays the theme only). App Shell and Page Header, the safe update
+// check, and the agent skill, so agents build the next screens the António
+// way. A starter block (starter-list and the rest) then gives the first
+// screen itself.
+items.push({
+  name: "app-starter",
+  type: "registry:item",
+  title: "App starter",
+  description:
+    "A new app's frame in one add: App Shell, Page Header, the safe update check and António's agent skill (.claude/skills/antonio/SKILL.md). Run init first for the theme, then add a starter block for the first screen: starter-list, starter-detail, starter-settings or starter-overview.",
+  registryDependencies: [`${ns}/app-shell`, `${ns}/page-header`, `${ns}/antonio-check`],
+  files: [{ path: "skills/antonio/SKILL.md", type: "registry:file", target: "~/.claude/skills/antonio/SKILL.md" }],
+})
+// What changed, per item, from CHANGELOG.md: the lines whose piece name is
+// the item's title (or one of a comma list of names), newest first, with
+// their day, group and release. The installer's update shows the ones newer
+// than the day the app last took the item. They ride in each item's meta,
+// in public/r only: the index stays as it was.
+function changesByItem() {
+  const months = { January: 1, February: 2, March: 3, April: 4, May: 5, June: 6, July: 7, August: 8, September: 9, October: 10, November: 11, December: 12 }
+  const byName = new Map()
+  for (const item of items) {
+    byName.set(item.title.toLowerCase(), item.name)
+    byName.set(item.name.replace(/-/g, " "), item.name)
+  }
+  // The changelog's names for items whose title differs, and the 3.0.0 names
+  // that now live in another item (the installer's aliases).
+  const named = { theme: "antonio-theme", installer: null, "separator with label": "separator", "range slider": "slider", popup: "inline-select", "antonio-check": "antonio-check" }
+  const itemFor = (name) => {
+    const key = name.toLowerCase().replace(/ block$/, "")
+    return key in named ? named[key] : (byName.get(key) ?? byName.get(name.toLowerCase()))
+  }
+  const changes = new Map()
+  let date = null
+  let version = null
+  let kind = null
+  for (const line of read("CHANGELOG.md").split("\n")) {
+    const day = line.match(/^## (\d{1,2}) (\w+) (\d{4})$/)
+    if (day) {
+      date = `${day[3]}-${String(months[day[2]]).padStart(2, "0")}-${day[1].padStart(2, "0")}`
+      version = null
+      kind = null
+      continue
+    }
+    const release = line.match(/^Version (\d+\.\d+\.\d+)$/)
+    if (release) version = release[1]
+    const group = line.match(/^### (\w+)/)
+    if (group) kind = group[1]
+    const entry = line.match(/^- \*\*([^*]+)\*\*: (.+)$/)
+    if (!entry || !date) continue
+    for (const name of entry[1].split(/,\s*/)) {
+      const item = itemFor(name)
+      if (!item) continue
+      if (!changes.has(item)) changes.set(item, [])
+      const list = changes.get(item)
+      if (list.length < 12) list.push({ date, ...(version ? { version } : {}), kind, text: entry[2] })
+    }
+  }
+  return changes
+}
+const changes = changesByItem()
+const releaseVersion = pkg.version
+
 for (const item of items) {
   if (item.dependencies?.length === 0) delete item.dependencies
   if (item.registryDependencies?.length === 0) delete item.registryDependencies
@@ -539,6 +603,7 @@ for (const { type, ...item } of items) {
     ...item,
     ...(item.files ? { files: item.files.map((file) => ({ path: file.path, content: read(file.path), type: file.type, ...(file.target ? { target: file.target } : {}) })) } : {}),
     type,
+    meta: { release: releaseVersion, ...(changes.has(item.name) ? { changes: changes.get(item.name) } : {}) },
   }
   writeFileSync(join(root, `public/r/${item.name}.json`), `${JSON.stringify(built, null, 2)}\n`)
 }

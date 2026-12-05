@@ -6,6 +6,10 @@
 //                                  `add all` adds every piece. --replace lets it replace
 //                                  files that are not António's.
 //   antonio-ui add skill           writes António's agent skill to .claude/skills/antonio.
+//   antonio-ui update [name...]    finds the pieces in the app that António has
+//                                  changed since, says what changed, and updates
+//                                  the ones the app did not edit. --check only
+//                                  looks; --yes skips the question.
 //
 // It looks before it writes. A new app and an existing one take the same
 // command: init never runs the stock setup over an app that has one, never
@@ -20,9 +24,10 @@
 // its own output goes to a log file. No dependencies of its own.
 import { spawn } from "node:child_process"
 import { createHash } from "node:crypto"
-import { createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
+import { copyFileSync, createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
+import { createInterface } from "node:readline/promises"
 
 const installer = "shadcn@4.23.1"
 // ANTONIO_REGISTRY_URL points the installer at another copy of the site,
@@ -147,11 +152,38 @@ function majorOf(range) {
   return match ? Number(match[1]) : null
 }
 
+// The app's own package manager, so a dependency lands in the lockfile the
+// app already keeps: the packageManager field in package.json, else the
+// lockfile here or in a folder above (an app inside a workspace), else npm.
+// The registry installer underneath finds it the same way for the pieces'
+// dependencies.
 function packageManager() {
-  if (existsSync(at("pnpm-lock.yaml"))) return { name: "pnpm", add: ["add"] }
-  if (existsSync(at("yarn.lock"))) return { name: "yarn", add: ["add"] }
-  if (existsSync(at("bun.lockb")) || existsSync(at("bun.lock"))) return { name: "bun", add: ["add"] }
-  return { name: "npm", add: ["install"] }
+  const commands = { npm: ["install"], pnpm: ["add"], yarn: ["add"], bun: ["add"] }
+  const lockfiles = [
+    ["pnpm-lock.yaml", "pnpm"],
+    ["pnpm-workspace.yaml", "pnpm"],
+    ["bun.lock", "bun"],
+    ["bun.lockb", "bun"],
+    ["yarn.lock", "yarn"],
+    ["package-lock.json", "npm"],
+    ["npm-shrinkwrap.json", "npm"],
+  ]
+  let dir = root
+  while (true) {
+    const pkgFile = join(dir, "package.json")
+    if (existsSync(pkgFile)) {
+      try {
+        const field = String(JSON.parse(readFileSync(pkgFile, "utf8")).packageManager ?? "").split("@")[0]
+        if (commands[field]) return { name: field, add: commands[field] }
+      } catch {}
+    }
+    const found = lockfiles.find(([file]) => existsSync(join(dir, file)))
+    if (found) return { name: found[1], add: commands[found[1]] }
+    const up = dirname(dir)
+    if (up === dir) break
+    dir = up
+  }
+  return { name: "npm", add: commands.npm }
 }
 
 // Where "@/" points: tsconfig's paths, else src/ when there is one.
@@ -325,18 +357,38 @@ function readRecord() {
   return existsSync(at(recordFile)) ? readJson(recordFile) : { files: {} }
 }
 
-// Written only when a hash or the registry changed, so a run that changed
-// nothing leaves no diff.
-function writeRecord(paths) {
+// The record, antonio-installed.json, keeps three things:
+//   files     each António file as the app has it, right after the installer
+//             wrote it: a file that no longer matches was edited in the app.
+//   upstream  each file as António's registry sent it: when the registry's
+//             copy no longer matches, António changed it since.
+//   items     the day the app last took each item, so update can say what
+//             changed after it.
+// Written only when something in it changed, so a run that changed nothing
+// leaves no diff.
+const sorted = (object) => Object.fromEntries(Object.entries(object).sort(([a], [b]) => a.localeCompare(b)))
+function writeRecord(files, itemNames = []) {
   const record = readRecord()
-  const before = JSON.stringify({ registry: record.registry, files: record.files })
+  const keep = (r) => JSON.stringify({ registry: r.registry, files: r.files, upstream: r.upstream, items: r.items })
+  const before = keep(record)
   record.registry = registryUrl
   record.files ??= {}
-  for (const path of paths) if (existsSync(at(path))) record.files[path] = hash(read(path))
-  record.files = Object.fromEntries(Object.entries(record.files).sort(([a], [b]) => a.localeCompare(b)))
-  if (existsSync(at(recordFile)) && JSON.stringify({ registry: record.registry, files: record.files }) === before) return
+  record.upstream ??= {}
+  record.items ??= {}
+  for (const file of files) {
+    if (!existsSync(at(file.path))) continue
+    record.files[file.path] = hash(read(file.path))
+    if (file.content !== undefined) record.upstream[file.path] = hash(file.content)
+  }
+  const today = new Date().toISOString().slice(0, 10)
+  for (const name of itemNames) record.items[name] = today
+  record.files = sorted(record.files)
+  record.upstream = sorted(record.upstream)
+  record.items = sorted(record.items)
+  if (existsSync(at(recordFile)) && keep(record) === before) return
   record.recorded = new Date().toISOString()
-  write(recordFile, `${JSON.stringify({ registry: record.registry, recorded: record.recorded, files: record.files }, null, 2)}\n`)
+  const { registry, recorded, files: hashes, upstream, items } = record
+  write(recordFile, `${JSON.stringify({ registry, recorded, files: hashes, upstream, items }, null, 2)}\n`)
 }
 
 // ---------- components.json ----------
@@ -477,7 +529,7 @@ async function init() {
   const missing = ["tw-animate-css", "shadcn", "cn"].filter((name) => !dependencyVersion(pkg, name))
   if (missing.length) {
     const pm = packageManager()
-    await mustRun(`Installing what the theme imports: ${missing.join(", ")}`, pm.name, [...pm.add, ...missing])
+    await mustRun(`Installing what the theme imports, with ${pm.name}: ${missing.join(", ")}`, pm.name, [...pm.add, ...missing])
   }
 
   // 4. The font, once: Inter on --font-sans in the root layout.
@@ -506,7 +558,7 @@ async function writeTheme(config, entry) {
   const before = existsSync(at(path)) ? read(path) : null
   write(path, file.content)
   step(before === null ? `Wrote the theme to ${path}` : before === file.content ? `The theme in ${path} is current` : `Updated the theme in ${path}`)
-  writeRecord([path])
+  writeRecord([{ path, content: normal(file.content) }], ["antonio-theme"])
 
   const placed = placeTheme(entry, file.content)
   if (!placed.hadImport) note(`${entry} imports it, at the top`)
@@ -607,6 +659,95 @@ async function writeSkill() {
 
 // ---------- add ----------
 
+// Every file adding these items writes: the items and what they bring, as
+// the app will have them.
+async function collect(wanted, config, base, entry) {
+  const files = []
+  const seen = new Set()
+  const queue = [...wanted]
+  while (queue.length) {
+    const name = queue.shift()
+    if (seen.has(name) || name === "antonio-theme" || name === "antonio-font") continue
+    seen.add(name)
+    const item = await fetchItem(name)
+    for (const file of item.files ?? []) files.push({ item: name, path: localPath(file, config, base, entry), content: normal(asWritten(file.content, config)) })
+    for (const dep of item.registryDependencies ?? []) if (dep.startsWith("@antonio/")) queue.push(dep.replace(/^@antonio\//, ""))
+  }
+  return { files, items: [...seen] }
+}
+
+// Where one António file stands in the app:
+//   new       not in the app yet
+//   current   the same as António's copy, or as António wrote it with
+//             nothing changed on either side since
+//   behind    António changed it since, and the app did not
+//   edited    the app changed it since António wrote it
+//   unknown   different from António's copy, with no record of what António
+//             wrote: an edit cannot be told from an update
+function statusOf(file, record) {
+  if (!existsSync(at(file.path))) return "new"
+  const local = normal(read(file.path))
+  if (local === file.content) return "current"
+  const mine = record.files?.[file.path]
+  if (!mine) return "unknown"
+  if (hash(local) !== mine) return "edited"
+  const sent = record.upstream?.[file.path]
+  if (sent && sent === hash(file.content)) return "current"
+  return "behind"
+}
+
+// A copy of each file in .antonio-backup/<time>/, before it is replaced. A
+// dot folder, so the type check and the build leave the copies alone.
+function backUp(paths) {
+  if (!paths.length) return null
+  const folder = `.antonio-backup/${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-")}`
+  for (const path of paths) {
+    if (!existsSync(at(path))) continue
+    mkdirSync(dirname(at(`${folder}/${path}`)), { recursive: true })
+    copyFileSync(at(path), at(`${folder}/${path}`))
+  }
+  return folder
+}
+
+// Writes the items through the registry installer, which also adds their
+// dependencies with the app's own package manager, then records what it
+// wrote and type checks the app before and after.
+async function writeItems(wanted, collected, label = "Fetching and writing the files") {
+  const before = await typeErrors()
+  const was = new Map(collected.files.map((file) => [file.path, existsSync(at(file.path)) ? normal(read(file.path)) : null]))
+  await mustRun(label, "npx", ["--yes", installer, "add", ...wanted.map((name) => `@antonio/${name}`), "--yes", "--overwrite"])
+  // A file the installer left as it was, still unlike António's copy, was not
+  // written (the app's components.json points at another registry, say): it
+  // is not recorded as António's latest.
+  const unwritten = collected.files.filter((file) => {
+    const now = existsSync(at(file.path)) ? normal(read(file.path)) : null
+    return now !== file.content && now === was.get(file.path)
+  })
+  if (unwritten.length) {
+    attention.push(
+      `${unwritten.length} file${unwritten.length === 1 ? " was" : "s were"} not written, so ${unwritten.length === 1 ? "it stays" : "they stay"} as before: ${unwritten.map((file) => file.path).join(", ")}. Check that components.json's "@antonio" registry is ${registryUrl}.`
+    )
+  }
+  writeRecord(
+    collected.files.filter((file) => !unwritten.includes(file)),
+    collected.items
+  )
+  step(`Recorded ${collected.files.length} António file${collected.files.length === 1 ? "" : "s"} in ${recordFile}`)
+
+  const after = before && (await typeErrors())
+  if (after) {
+    const added = [...after].filter((line) => !before.has(line))
+    if (added.length) {
+      attention.push(
+        `The type check found ${added.length} new error${added.length === 1 ? "" : "s"}:\n${added
+          .slice(0, 20)
+          .map((line) => `      ${line}`)
+          .join("\n")}${added.length > 20 ? `\n      and ${added.length - 20} more` : ""}`
+      )
+    } else step("Type check: nothing new")
+  }
+}
+
 async function add(names, replace) {
   packageJson()
   // The skill needs no setup, so it comes first, and alone it is all there is to do.
@@ -639,21 +780,11 @@ async function add(names, replace) {
   }
   if (!wanted.length) return finish("Done.")
 
-  // Every file the add will write: the items and what they bring.
-  const files = []
-  const seen = new Set()
-  const queue = [...wanted]
-  while (queue.length) {
-    const name = queue.shift()
-    if (seen.has(name) || name === "antonio-theme" || name === "antonio-font") continue
-    seen.add(name)
-    const item = await fetchItem(name)
-    for (const file of item.files ?? []) files.push({ item: name, path: localPath(file, config, base, entry), content: normal(asWritten(file.content, config)) })
-    for (const dep of item.registryDependencies ?? []) if (dep.startsWith("@antonio/")) queue.push(dep.replace(/^@antonio\//, ""))
-  }
+  const collected = await collect(wanted, config, base, entry)
+  const { files } = collected
 
   // Look before writing.
-  const record = readRecord().files ?? {}
+  const record = readRecord()
   const app = sourceFiles(base.replace(/\/$/, "")).filter((file) => !files.some((f) => f.path === file))
   const foreign = []
   const edited = []
@@ -661,14 +792,11 @@ async function add(names, replace) {
   let fresh = 0
   let updates = 0
   for (const file of files) {
-    if (!existsSync(at(file.path))) {
-      fresh++
-      continue
-    }
-    const local = normal(read(file.path))
-    if (local === file.content) continue
-    if (record[file.path] === hash(local)) updates++
-    else if (record[file.path]) edited.push(file.path)
+    const status = statusOf(file, record)
+    if (status === "new") fresh++
+    if (status === "new" || status === "current") continue
+    if (status === "behind") updates++
+    else if (status === "edited") edited.push(file.path)
     else foreign.push(file.path)
 
     const modulePath = `@/${file.path.slice(base.length).replace(/\.(tsx?|jsx?)$/, "")}`
@@ -703,36 +831,202 @@ async function add(names, replace) {
       }
       process.exit(1)
     }
-    say("\n--replace: replacing them.")
+    const folder = backUp([...edited, ...foreign])
+    say(`\n--replace: replacing them.${folder ? ` The app's copies are kept in ${folder}.` : ""}`)
   }
 
-  const before = await typeErrors()
-  await mustRun("Fetching and writing the files", "npx", ["--yes", installer, "add", ...wanted.map((name) => `@antonio/${name}`), "--yes", "--overwrite"])
-  writeRecord(files.map((file) => file.path))
-  step(`Recorded ${files.length} António file${files.length === 1 ? "" : "s"} in ${recordFile}`)
-
-  const after = before && (await typeErrors())
-  if (after) {
-    const added = [...after].filter((line) => !before.has(line))
-    if (added.length) {
-      attention.push(
-        `The type check found ${added.length} new error${added.length === 1 ? "" : "s"} after the add:\n${added
-          .slice(0, 20)
-          .map((line) => `      ${line}`)
-          .join("\n")}${added.length > 20 ? `\n      and ${added.length - 20} more` : ""}`
-      )
-    } else step("Type check: nothing new")
-  }
+  await writeItems(wanted, collected)
   finish("Done.")
 }
 
-function finish(done) {
+// ---------- update ----------
+
+const width = Math.min(process.stdout.columns || 88, 100)
+
+// Words wrapped to the terminal, the first line after a label column.
+function wrapped(label, text, column) {
+  const room = Math.max(width - column, 32)
+  const lines = []
+  let line = ""
+  for (const word of text.split(/\s+/)) {
+    if (line && line.length + word.length + 1 > room) {
+      lines.push(line)
+      line = word
+    } else line = line ? `${line} ${word}` : word
+  }
+  if (line) lines.push(line)
+  return lines.map((text, i) => `${(i === 0 ? label : "").padEnd(column)}${text}`)
+}
+
+const plain = (text) => text.replace(/`([^`]+)`/g, "$1")
+const list = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`)
+const sentence = (text) => text.replace(/^[a-z]/, (letter) => letter.toUpperCase())
+const shortDate = (date) => {
+  const [, month, day] = date.split("-").map(Number)
+  return `${day} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][month - 1]}`
+}
+
+// What changed in an item since the app took it, from the registry's notes.
+function changesSince(item, since) {
+  const all = item.meta?.changes ?? []
+  if (!since) return { lines: all.slice(0, 2), known: false }
+  return { lines: all.filter((change) => change.date >= since), known: true }
+}
+
+// Items the app keeps as its own, or that are only a list of others.
+const notUpdated = new Set(["antonio-brand", "antonio-all", "antonio-font"])
+
+async function update(names, { replace, yes, check }) {
+  packageJson()
+  const config = readConfig()
+  if (!config?.registries?.["@antonio"]) stop("This app is not set up for António yet. Run antonio-ui init first.")
+  const entry = cssEntry(config)
+  const base = baseDir() ?? ""
+  const record = readRecord()
+  const index = await fetchItem("registry")
+
+  // The António items in this app: those with a file here.
+  const present = index.items.filter(
+    (item) => !notUpdated.has(item.name) && item.files?.some((file) => entry !== null || !file.target?.startsWith("~/src/app/") ? existsSync(at(localPath(file, config, base, entry))) : false)
+  )
+  const asked = names.map(itemName)
+  for (const name of asked) {
+    if (!present.some((item) => item.name === name)) stop(`${name} is not in this app. To add it: antonio-ui add ${name}`)
+  }
+  const looked = asked.length ? present.filter((item) => asked.includes(item.name)) : present
+
+  const items = []
+  for (let i = 0; i < looked.length; i += 8) items.push(...(await Promise.all(looked.slice(i, i + 8).map((item) => fetchItem(item.name)))))
+  const release = items.find((item) => item.meta?.release)?.meta.release
+
+  const rows = []
+  for (const item of items) {
+    const files = (item.files ?? []).map((file) => ({
+      path: localPath(file, config, base, entry),
+      content: normal(item.name === "antonio-theme" ? file.content : asWritten(file.content, config)),
+    }))
+    const statuses = files.map((file) => ({ ...file, status: statusOf(file, record) }))
+    const worst = ["edited", "unknown", "behind", "new"].find((status) => statuses.some((file) => file.status === status)) ?? "current"
+    rows.push({ item, status: worst === "new" ? "behind" : worst, files: statuses })
+  }
+  const by = (status) => rows.filter((row) => row.status === status)
+  const behind = by("behind")
+  const edited = by("edited")
+  const unknown = by("unknown")
+
+  // An item is held back when adding it would also replace a file of
+  // another item that the app edited (it brings that item with it).
+  const replacing = new Set(replace ? [...edited, ...unknown].map((row) => row.item.name) : [])
+  const held = []
+  const ready = []
+  for (const row of behind) {
+    if (row.item.name === "antonio-theme") {
+      ready.push(row)
+      continue
+    }
+    const { files } = await collect([row.item.name], config, base, entry)
+    const blocking = files.filter((file) => !replacing.has(file.item) && ["edited", "unknown"].includes(statusOf(file, record)))
+    if (blocking.length) held.push({ ...row, because: [...new Map(blocking.map((file) => [file.item, statusOf(file, record)])).entries()] })
+    else ready.push(row)
+  }
+  const titleOf = (name) => rows.find((row) => row.item.name === name)?.item.title ?? name
+
+  // The report.
+  const column = Math.min(Math.max(...rows.map((row) => row.item.title.length), 8) + 6, 26)
+  say(`António update\n`)
+  step(`Checked ${rows.length} António item${rows.length === 1 ? "" : "s"} in this app against António${release ? ` ${release}` : ""}`)
+
+  if (ready.length) {
+    say(`\n  Ready to update: ${ready.length}`)
+    for (const row of ready) {
+      const { lines, known } = changesSince(row.item, record.items?.[row.item.name])
+      if (!lines.length) {
+        say(`    ${row.item.title.padEnd(column - 4)}Small fixes, nothing to note`)
+        continue
+      }
+      lines.forEach((change, i) => {
+        const text = `${change.kind === "Breaking" ? "Breaking: " : ""}${plain(sentence(change.text))}`
+        const [first, ...more] = wrapped("", text, column + 8)
+        say(`${(i === 0 ? `    ${row.item.title}` : "").padEnd(column)}${(i > 0 && lines[i - 1].date === change.date ? "" : shortDate(change.date)).padEnd(8)}${first.trimStart()}`)
+        for (const line of more) say(line)
+      })
+      if (!known) say(`${"".padEnd(column + 8)}(the latest notes: there is no record of when this app took it)`)
+    }
+  }
+  if (held.length) {
+    say(`\n  Waiting on another piece: ${held.length}`)
+    for (const row of held) {
+      for (const line of wrapped(`    ${row.item.title}`, `It brings ${list(row.because.map(([name, status]) => `${titleOf(name)} (${status === "edited" ? "edited here" : "no record"})`))} with it, so it waits until ${row.because.length === 1 ? "that is" : "those are"} sorted.`, column)) say(line)
+    }
+  }
+  if (edited.length) {
+    say(`\n  Edited in this app${replace ? ", replaced (your copies are kept)" : ", left as they are"}: ${edited.length}`)
+    for (const row of edited) {
+      const changed = row.files.filter((file) => file.status === "edited").map((file) => file.path)
+      const upstream = record.upstream ? row.files.some((file) => file.status === "edited" && record.upstream[file.path] && record.upstream[file.path] !== hash(file.content)) : null
+      for (const line of wrapped(`    ${row.item.title}`, `${changed.join(", ")}${upstream ? ". António changed it too." : upstream === false ? ". António has not changed it since." : ""}`, column)) say(line)
+    }
+    if (!replace) {
+      say("")
+      for (const line of wrapped("", "To keep an edit through updates, move it into a file of the app's own that wraps or composes the piece. To take António's file anyway: antonio-ui update <name> --replace. Your copy is kept in .antonio-backup/ first.", 4)) say(line)
+    }
+  }
+  if (unknown.length) {
+    say(`\n  Different from António's, with no record of what António wrote: ${unknown.length}`)
+    for (const row of unknown) {
+      const paths = row.files.filter((file) => file.status === "unknown").map((file) => file.path)
+      for (const line of wrapped(`    ${row.item.title}`, paths.join(", "), column)) say(line)
+    }
+    if (!replace) {
+      say("")
+      for (const line of wrapped("", "These were added before the installer kept a record, or by hand, so an edit cannot be told from an update. If the app never edited them: antonio-ui update --replace. Your copies are kept in .antonio-backup/ first.", 4)) say(line)
+    }
+  }
+  const current = by("current").length
+  if (current) say(`\n  Current: ${current}`)
+
+  const toWrite = [...ready, ...(replace ? [...edited, ...unknown] : [])]
+  if (!toWrite.length) {
+    say(behind.length || edited.length || unknown.length ? "\nNothing to update on its own." : "\nEverything is current.")
+    return logStream?.end()
+  }
+  if (check) {
+    say(`\n${toWrite.length} to update. Nothing was written: run antonio-ui update to update them.`)
+    return logStream?.end()
+  }
+  const breaking = ready.some((row) => changesSince(row.item, record.items?.[row.item.name]).lines.some((change) => change.kind === "Breaking"))
+  const question = `\nUpdate ${toWrite.length === 1 ? toWrite[0].item.title : `these ${toWrite.length}`}?${breaking ? " Breaking changes are listed above: the type check after the update shows what they touch." : ""}`
+  if (!yes) {
+    if (!process.stdin.isTTY) {
+      say(`${question}\nRun antonio-ui update --yes to update them.`)
+      return logStream?.end()
+    }
+    const prompt = createInterface({ input: process.stdin, output: process.stdout })
+    const answer = (await prompt.question(`${question} (Y/n) `)).trim().toLowerCase()
+    prompt.close()
+    if (answer && !["y", "yes"].includes(answer)) {
+      say("Nothing was written.")
+      return logStream?.end()
+    }
+  }
+  say("")
+
+  const theme = toWrite.find((row) => row.item.name === "antonio-theme")
+  const pieces = toWrite.filter((row) => row !== theme).map((row) => row.item.name)
+  const folder = replace ? backUp([...edited, ...unknown].flatMap((row) => row.files.filter((file) => ["edited", "unknown"].includes(file.status)).map((file) => file.path))) : null
+  if (folder) step(`Kept the app's copies in ${folder}`)
+  if (theme) await writeTheme(config, entry)
+  if (pieces.length) await writeItems(pieces, await collect(pieces, config, base, entry), `Updating ${pieces.map(titleOf).join(", ")}`)
+  finish(`Updated ${toWrite.length}: ${toWrite.map((row) => row.item.title).join(", ")}.`, { night: false })
+}
+
+function finish(done, { night = true } = {}) {
   if (attention.length) {
     say("\nNeeds your eye:")
     for (const line of attention) say(`  - ${line}`)
   }
   say(`\n${done}`)
-  say("Night: put the dark class on <html> (class=\"dark\"). Day is the default.")
+  if (night) say("Night: put the dark class on <html> (class=\"dark\"). Day is the default.")
   logStream?.end()
 }
 
@@ -746,20 +1040,28 @@ const help = `António
   antonio-ui add brand            Add brand.css, for the app's own accent.
   antonio-ui add theme            Update the theme file.
   antonio-ui add skill            Add António's agent skill, so agents build the António way.
+  antonio-ui update               See what António changed since, and update the pieces this app did not edit.
+  antonio-ui update <name...>     The same for some pieces only.
 
-  --replace   let add replace files that are not António's, or that the app edited
+  --replace   let add or update replace files that are not António's, or that the app edited
+              (update keeps a copy of each in .antonio-backup/ first)
+  --check     update only looks: nothing is written
+  --yes       update without asking
 
 Pieces are named as on the site: button, menu, date-picker.`
 
 const [command, ...rest] = process.argv.slice(2)
 const replace = rest.includes("--replace")
-const names = rest.filter((arg) => !arg.startsWith("--"))
+const yes = rest.includes("--yes") || rest.includes("-y")
+const check = rest.includes("--check")
+const names = rest.filter((arg) => !arg.startsWith("-"))
 
 if (command === "init") await init()
 else if (command === "add") {
   if (names.length === 0) stop("Name the pieces to add, like: antonio-ui add button")
   await add(names, replace)
-} else {
+} else if (command === "update") await update(names, { replace, yes, check })
+else {
   say(help)
   if (command && !["help", "--help", "-h"].includes(command)) process.exit(1)
 }

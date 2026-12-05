@@ -5,7 +5,7 @@ import { flushSync } from "react-dom"
 
 import { BoxIcon, CalendarIcon, CopyIcon, HomeIcon, PencilIcon, SchoolIcon, TagIcon, TrashIcon } from "@/components/icons"
 import { WordDrum } from "@/components/landing/word-drum"
-import { ThemeToggle } from "@/components/theme-toggle"
+import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
