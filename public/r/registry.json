@@ -209,7 +209,7 @@
       "name": "app-shell",
       "type": "registry:ui",
       "title": "App Shell",
-      "description": "The frame of an app. Strip, the default: a quiet sidebar on the page and one panel. Rail: the icon sidebar that folds. Both with a right panel and a full takeover.",
+      "description": "The frame of an app: a quiet sidebar on the page and one panel, with a docked aside, a right panel and a full takeover.",
       "dependencies": [
         "cn@^0.5.2",
         "react-resizable-panels@^4.24.3"
@@ -225,13 +225,10 @@
         "@antonio/hover-card",
         "@antonio/kbd",
         "@antonio/nav-item",
-        "@antonio/popover",
-        "@antonio/popup",
         "@antonio/resizable",
         "@antonio/scroll-progress",
         "@antonio/separator",
         "@antonio/sheet",
-        "@antonio/sidebar",
         "@antonio/text",
         "@antonio/tooltip",
         "@antonio/use-genie"
@@ -498,7 +495,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "A box with a header, content and optional footer actions.",
+      "description": "A surface for one thing with a title: default, plain, section or paper, with slots for an icon, media, an action and a footer.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -900,7 +897,7 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
-      "description": "A panel that slides in from an edge of the screen and can be swiped away.",
+      "description": "A sheet that rises from the bottom of the screen on touch and swipes down to close.",
       "dependencies": [
         "@base-ui/react@^1.9.0",
         "cn@^0.5.2"
@@ -1177,6 +1174,32 @@
       ]
     },
     {
+      "name": "inline-select",
+      "type": "registry:ui",
+      "title": "Inline Select",
+      "description": "A short list that opens where it is clicked, with the current choice right under the pointer, for picking a value in place.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/dropdown-menu",
+        "@antonio/select",
+        "@antonio/stage-theme",
+        "@antonio/use-genie",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/inline-select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/inline-select.tsx"
+        }
+      ]
+    },
+    {
       "name": "input-group",
       "type": "registry:ui",
       "title": "Input Group",
@@ -1336,7 +1359,7 @@
       "name": "marker",
       "type": "registry:ui",
       "title": "Marker",
-      "description": "A quiet inline note for events and status, like who joined, what is loading or where a day starts.",
+      "description": "A system note in a conversation or feed, full width and quiet: who joined, what is loading, where a day starts.",
       "dependencies": [
         "@base-ui/react@^1.9.0",
         "class-variance-authority@^0.7.1",
@@ -1642,32 +1665,6 @@
       ]
     },
     {
-      "name": "popup",
-      "type": "registry:ui",
-      "title": "Popup",
-      "description": "A short list that opens where it is clicked, with the current choice right under the pointer, for picking a value in place.",
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "cn@^0.5.2"
-      ],
-      "registryDependencies": [
-        "@antonio/antonio-icons",
-        "@antonio/button",
-        "@antonio/dropdown-menu",
-        "@antonio/select",
-        "@antonio/stage-theme",
-        "@antonio/use-genie",
-        "@antonio/use-reduced-motion"
-      ],
-      "files": [
-        {
-          "path": "src/components/ui/popup.tsx",
-          "type": "registry:ui",
-          "target": "@ui/popup.tsx"
-        }
-      ]
-    },
-    {
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
@@ -1707,27 +1704,6 @@
       ]
     },
     {
-      "name": "questionnaire",
-      "type": "registry:ui",
-      "title": "Questionnaire",
-      "description": "A form that asks one question at a time, with choices and next and previous steps.",
-      "dependencies": [
-        "@shadcn/react@^0.3.1",
-        "cn@^0.5.2"
-      ],
-      "registryDependencies": [
-        "@antonio/antonio-icons",
-        "@antonio/button"
-      ],
-      "files": [
-        {
-          "path": "src/components/ui/questionnaire.tsx",
-          "type": "registry:ui",
-          "target": "@ui/questionnaire.tsx"
-        }
-      ]
-    },
-    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio Group",
@@ -1741,22 +1717,6 @@
           "path": "src/components/ui/radio-group.tsx",
           "type": "registry:ui",
           "target": "@ui/radio-group.tsx"
-        }
-      ]
-    },
-    {
-      "name": "range-slider",
-      "type": "registry:ui",
-      "title": "Range Slider",
-      "description": "A slider with two thumbs for a low and a high value, with an optional minimum gap.",
-      "registryDependencies": [
-        "@antonio/slider"
-      ],
-      "files": [
-        {
-          "path": "src/components/ui/range-slider.tsx",
-          "type": "registry:ui",
-          "target": "@ui/range-slider.tsx"
         }
       ]
     },
@@ -1925,7 +1885,7 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
-      "description": "A thin line that divides content, across or upright.",
+      "description": "A thin line that divides content, across or upright, with an optional label on the line.",
       "dependencies": [
         "@base-ui/react@^1.9.0",
         "cn@^0.5.2"
@@ -2005,27 +1965,6 @@
           "path": "src/components/ui/skeleton.tsx",
           "type": "registry:ui",
           "target": "@ui/skeleton.tsx"
-        }
-      ]
-    },
-    {
-      "name": "slide-to-confirm",
-      "type": "registry:ui",
-      "title": "Slide to Confirm",
-      "description": "A track with a thumb to drag to the end, to confirm an action that should not happen by a slip.",
-      "dependencies": [
-        "cn@^0.5.2"
-      ],
-      "registryDependencies": [
-        "@antonio/antonio-icons",
-        "@antonio/slider",
-        "@antonio/use-reduced-motion"
-      ],
-      "files": [
-        {
-          "path": "src/components/ui/slide-to-confirm.tsx",
-          "type": "registry:ui",
-          "target": "@ui/slide-to-confirm.tsx"
         }
       ]
     },
@@ -2843,13 +2782,13 @@
         "@antonio/page-header",
         "@antonio/prompt-box",
         "@antonio/radio-group",
-        "@antonio/range-slider",
         "@antonio/rating",
         "@antonio/search-input",
         "@antonio/segmented-control",
         "@antonio/select",
         "@antonio/separator",
         "@antonio/skeleton",
+        "@antonio/slider",
         "@antonio/stat-card",
         "@antonio/status-dot",
         "@antonio/switch",
@@ -2864,6 +2803,34 @@
           "path": "src/components/blocks/right-panels.tsx",
           "type": "registry:component",
           "target": "@components/blocks/right-panels.tsx"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:block",
+      "title": "Questionnaire",
+      "description": "A guided booking that asks one question at a time, centred under its headline: choices, a typed answer, several picks, Next, Previous and Skip.",
+      "dependencies": [
+        "@shadcn/react@^0.3.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/page-header",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/questionnaire.tsx",
+          "type": "registry:ui",
+          "target": "@ui/questionnaire.tsx"
+        },
+        {
+          "path": "src/components/blocks/questionnaire.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/questionnaire.tsx"
         }
       ]
     },
@@ -2924,6 +2891,7 @@
         "@antonio/hover-card",
         "@antonio/image-compare",
         "@antonio/inline-edit",
+        "@antonio/inline-select",
         "@antonio/input",
         "@antonio/input-group",
         "@antonio/input-otp",
@@ -2947,12 +2915,9 @@
         "@antonio/password-input",
         "@antonio/period-picker",
         "@antonio/popover",
-        "@antonio/popup",
         "@antonio/progress",
         "@antonio/prompt-box",
-        "@antonio/questionnaire",
         "@antonio/radio-group",
-        "@antonio/range-slider",
         "@antonio/rating",
         "@antonio/resizable",
         "@antonio/rolling-counter",
@@ -2965,7 +2930,6 @@
         "@antonio/sheet",
         "@antonio/sidebar",
         "@antonio/skeleton",
-        "@antonio/slide-to-confirm",
         "@antonio/slider",
         "@antonio/spinner",
         "@antonio/split-view",

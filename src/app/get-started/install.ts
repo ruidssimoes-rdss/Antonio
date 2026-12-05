@@ -35,8 +35,7 @@ function itemsIn(code: string) {
 }
 
 // A piece's own item: the file named after it, or else the file whose name
-// ends in it or starts it (Menu is dropdown-menu, Separator with label is
-// separator), or else the first its code imports. The same rule as
+// ends in it or starts it (Menu is dropdown-menu), or else the first its code imports. The same rule as
 // scripts/registry.mjs.
 function pieceItem({ slug, code }: { slug: string; code: string }) {
   const items = itemsIn(code)

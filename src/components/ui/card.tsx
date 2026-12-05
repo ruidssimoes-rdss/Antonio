@@ -1,7 +1,8 @@
 import * as React from "react"
 import { cn } from "cn"
 
-// Card. One padding on the card itself (20, or 16 for size="sm"), the same
+// Card: four surfaces by job (default, plain, section, paper), slots for the
+// rest. One padding on the card itself (20, or 16 for size="sm"), the same
 // on all four sides, and the same step between its blocks (media, header,
 // content, footer), so everything inside starts on one left edge.
 // size="compact" is a low card for one line: 12 above and below, 20 at the

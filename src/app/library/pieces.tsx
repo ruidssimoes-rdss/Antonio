@@ -15,7 +15,6 @@ import {
   ButtonIcon,
   CarouselIcon,
   CheckboxCheckedIcon,
-  CheckboxGroupIcon,
   CircleAlertIcon,
   CodeSquareIcon,
   ComboboxIcon,
@@ -30,7 +29,6 @@ import {
   DateFieldIcon,
   DatePickerIcon,
   DiffIcon,
-  DividerOrnamentIcon,
   DrawerIcon,
   DropdownIcon,
   ErrorStateIcon,
@@ -77,7 +75,6 @@ import {
   PopoverIcon,
   QuotaBarIcon,
   RadioGroupIcon,
-  RangeSliderIcon,
   RequiredFieldIcon,
   SearchCircleIcon,
   SearchFieldIcon,
@@ -114,13 +111,14 @@ import {
   HoldToRecordIcon,
   BeforeAfterIcon,
   NumberFormatIcon,
-  SlideToStopIcon,
   ContextWindowIcon,
   PointerIcon,
   PromptComposerIcon,
+  WavesIcon,
   type IconComponent,
 } from "@/components/icons"
 
+import { pickRule } from "./pick-rule"
 import { AccordionDemo } from "./demos/accordion"
 import { ActionBarDemo } from "./demos/action-bar"
 import { AlertDemo } from "./demos/alert"
@@ -193,12 +191,10 @@ import { PageHeaderDemo } from "./demos/page-header"
 import { PaginationDemo } from "./demos/pagination"
 import { PasswordInputDemo } from "./demos/password-input"
 import { PopoverDemo } from "./demos/popover"
-import { PopupDemo } from "./demos/popup"
+import { InlineSelectDemo } from "./demos/inline-select"
 import { ProgressDemo } from "./demos/progress"
 import { PromptBoxDemo } from "./demos/prompt-box"
-import { QuestionnaireDemo } from "./demos/questionnaire"
 import { RadioGroupDemo } from "./demos/radio-group"
-import { RangeSliderDemo } from "./demos/range-slider"
 import { RatingDemo } from "./demos/rating"
 import { ResizableDemo } from "./demos/resizable"
 import { RollingCounterDemo } from "./demos/rolling-counter"
@@ -208,11 +204,9 @@ import { SearchInputDemo } from "./demos/search-input"
 import { SegmentedControlDemo } from "./demos/segmented-control"
 import { SelectDemo } from "./demos/select"
 import { SeparatorDemo } from "./demos/separator"
-import { SeparatorWithLabelDemo } from "./demos/separator-with-label"
 import { SheetDemo } from "./demos/sheet"
 import { SidebarDemo } from "./demos/sidebar"
 import { SkeletonDemo } from "./demos/skeleton"
-import { SlideToConfirmDemo } from "./demos/slide-to-confirm"
 import { SliderDemo } from "./demos/slider"
 import { OrbDemo } from "./demos/orb"
 import { SpinnerDemo } from "./demos/spinner"
@@ -238,7 +232,7 @@ import { TreeViewDemo } from "./demos/tree-view"
 import { TruncateDemo } from "./demos/truncate"
 
 // The filter's groups, in menu order.
-const groups = ["Actions", "Inputs", "Overlays", "Navigation", "Display", "Feedback", "Conversation", "Layout"] as const
+const groups = ["Actions", "Inputs", "Overlays", "Navigation", "Display", "Ambient", "Feedback", "Conversation", "Layout"] as const
 
 type Group = (typeof groups)[number]
 
@@ -250,6 +244,7 @@ const groupIcons: Record<Group | "all", IconComponent> = {
   Overlays: PopoverIcon,
   Navigation: BreadcrumbIcon,
   Display: LayoutCardsIcon,
+  Ambient: WavesIcon,
   Feedback: CircleAlertIcon,
   Conversation: MessagesIcon,
   Layout: LayoutSplitIcon,
@@ -421,13 +416,13 @@ import { Button } from "@/components/ui/button"
     name: "App Shell",
     group: "Layout",
     icon: AppShellIcon,
-    description: "The frame of an app. Strip, the default: a quiet sidebar on the page and one panel. Rail: the icon sidebar that folds. Both with a right panel and a full takeover.",
+    description: "The frame of an app: a quiet sidebar on the page and one panel, with a docked aside, a right panel and a full takeover.",
     Demo: AppShellDemo,
     code: `import { AsteriskIcon, CircleUserIcon, MoonIcon } from "@/components/icons"
 
 import { AppShell } from "@/components/ui/app-shell"
 
-// Strip, the default: no icons, Settings pinned at the foot, Search opens
+// No icons, Settings pinned at the foot, Search opens
 // Command over the nav. The panel scrolls, not the window.
 <div className="h-svh">
   <AppShell
@@ -503,61 +498,9 @@ import { BookOpenIcon, HomeIcon, SettingsIcon } from "@/components/icons"
   header={<LessonTopRow />}
 >
   <Lesson />
-</AppShell>
-
-// Rail: look="rail", icons, the folding sidebar and the account.
-import { CalendarIcon, HomeIcon, LogOutIcon, WavesIcon } from "@/components/icons"
-import { AppShell } from "@/components/ui/app-shell"
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
-import { PageHeader, PageHeaderContent, PageHeaderRow, PageHeaderTitle } from "@/components/ui/page-header"
-
-// Give it the window's height. Below 1024 the sidebar is a Sheet.
-// Below 768 the page's name opens the sections (the switcher);
-// phoneLayout={{ layout: "drawer" }} gives a menu and drawer instead.
-<div className="h-svh">
-  <AppShell
-    id="mare-admin"
-    look="rail"
-    brand={{ name: "Maré", detail: "Admin", logo: <WavesIcon /> }}
-    nav={[
-      { label: "Overview", icon: HomeIcon, href: "/" },
-      { label: "Bookings", icon: CalendarIcon, href: "/bookings", active: true, count: "104" },
-    ]}
-    account={{
-      name: "António Ferreira",
-      detail: "Head of Product",
-      initials: "AF",
-      menu: (
-        <DropdownMenuItem>
-          <LogOutIcon />
-          Sign out
-        </DropdownMenuItem>
-      ),
-    }}
-    title="Bookings"
-    header={
-      <PageHeader>
-        <PageHeaderRow>
-          <PageHeaderContent>
-            <PageHeaderTitle>Bookings</PageHeaderTitle>
-          </PageHeaderContent>
-        </PageHeaderRow>
-      </PageHeader>
-    }
-    panel={{
-      open: Boolean(booking),
-      onOpenChange: (open) => !open && setBooking(null),
-      title: "Marta Silva",
-      description: "MR-2041",
-      children: <BookingDetails />,
-    }}
-    takeover={{ open: adding, onOpenChange: setAdding, title: "New lesson slot", children: <SlotForm /> }}
-  >
-    <BookingList onPick={setBooking} />
-  </AppShell>
-</div>`,
+</AppShell>`,
     use: [
-      "Strip is the default: the sidebar sits on the page colour with no border, the panel on --sheet is the only surface. Inside it no surfaces stack: sections sit on thin rules, tables keep their frame.",
+      "One look, strip: the sidebar sits on the page colour with no border, the panel on --sheet is the only surface. Inside it no surfaces stack: sections sit on thin rules, tables keep their frame.",
       "Strip's top strip sits above the panel, on the page colour: the mark over the sidebar, then over the panel the fold button and the breadcrumb (the current section, then the current page), Search 240 wide and centred on the panel (Cmd+K), and stripEnd (a theme switch) at its end. The panel starts 12 under it, corner 6.",
       "Strip's sidebar is a tree, 224 wide: a nav item with items is a section that opens in place, its pages 12 in, one section open at a time. Once a page is current the other sections go quiet. The nav starts level with the panel's top and scrolls on its own, the current page brought into view.",
       "Strip folds to a rail of icons (the fold button or Cmd+B, kept per shell id). A section's icon goes to its own page; hovering it shows only that section's pages beside it. Until the person folds or opens it, the sidebar is folded below 1280 and open from there. foldable={false} keeps it open.",
@@ -568,18 +511,17 @@ import { PageHeader, PageHeaderContent, PageHeaderRow, PageHeaderTitle } from "@
       "brand.href makes the mark a link home (the app's own link when linkComponent is set). The mark stands on one spot, open or folded, so folding moves nothing under it.",
       "brand.menu puts a menu on the mark: Context Menu items, opened by a right click or a long press where the pointer is. A plain click still goes home. The site's own holds quick actions: the setup and agent skill commands, a link to the page, the source and the mark's files.",
       "aside docks a panel beside the content, behind one thin rule, 360 wide: a head on the top row's line (a title, one control), a body that scrolls, a foot pinned at the bottom. Below 1024 it opens as a Sheet from an icon button in the top row. It is a landmark named by its title, after the content in Tab order.",
-      "sidebarContent is Rail's only: the screen's own block under the nav. In Strip, give a section items instead.",
+      "For the screen's own block in the sidebar (a course's lessons), give a section items: it opens in place as a tree.",
       "Rows without an icon show their first letter when folded; every folded row names itself in a tooltip.",
       "footer pins the next step at the foot of the main panel. A line shows above it while the content runs on under it, as the top row's rule does once scrolled; the aside's foot does the same.",
       "scrollRef hands the page the main panel's scroll area, for a page that scrolls itself (keeping a line in the middle while audio plays).",
-      "phoneLayout dock: on a phone a bar at the foot holds the first four nav items and Menu, which opens the sidebar with its content as a Sheet. Both looks.",
+      "phoneLayout dock: on a phone a bar at the foot holds the first four nav items and Menu, which opens the sidebar as a Sheet.",
       "labels sets every word the shell shows or reads out, English unless set; {title} and {name} are filled in.",
       "foot takes a list of rows for the sidebar's foot: Settings and the account in an app (a row with initials shows them on an Avatar, folded too), Credits on a site, each a nav row (a row with a menu opens it above). A row's action is one ghost icon button at its end, its own hover and its own Tab stop after the row: the theme switch beside the account, labelled for what it does (\"Switch to Night\"). Several rows still work (a theme row, then the account). On a phone each row shows its icon only and its action stays beside it. One row, or settings, behaves as before.",
       "Once per app, around every signed in page. The brand's name and logo are props; their colour comes from the brand layer.",
-      "Rail: Cmd B folds the sidebar to its icons. The brand, the nav and the account are the Sidebar's own rows, so their icons stay on one line as it folds and their names show in tooltips.",
       "The right panel for details of one thing beside its list. Esc closes it and focus goes back to the row.",
       "The takeover for one focused task, like a form that needs the whole screen. Keep it short, with one main action.",
-      "Rail on a phone: the page's name is a button that opens the sections, with the nav's group titles (a nav item's group); the account sits at the end of the bar. Give phoneLayout an action to put the page's one action in the bar.",
+      "Give phoneLayout an action to put the page's one action in the phone's top bar.",
     ],
   },
   {
@@ -681,6 +623,7 @@ const [query, setQuery] = React.useState("")
   </AutocompleteContent>
 </Autocomplete>`,
     use: [
+      pickRule,
       "Free text with help, like a city, a name or a search, where any answer is allowed.",
       "The matched part of each suggestion shows in weight 500.",
       "When the answer must be one of the options, use Combobox or Select.",
@@ -948,7 +891,7 @@ const [date, setDate] = useState<Date | undefined>(new Date(2026, 11, 4))
     name: "Card",
     group: "Display",
     icon: LayoutCardsIcon,
-    description: "A box with a header, content and optional footer actions.",
+    description: "A surface for one thing with a title: default, plain, section or paper, with slots for an icon, media, an action and a footer.",
     Demo: CardDemo,
     code: `import { WavesIcon } from "@/components/icons"
 
@@ -977,7 +920,7 @@ import {
   </CardFooter>
 </Card>
 
-// Plain look, with an icon and a picture on top.
+// Plain: a card that only tells, with an icon and a picture on top.
 <Card look="plain">
   <CardMedia>
     {/* the picture, full width, about 112 tall */}
@@ -989,16 +932,23 @@ import {
     <CardTitle>Ericeira, Saturday</CardTitle>
     <CardDescription>Swell 1.2 m, offshore</CardDescription>
   </CardHeader>
-</Card>`,
+</Card>
+
+// Section: a part of an app panel, no box.
+<Card look="section">{/* header and content */}</Card>
+
+// Paper: a page in a preview.
+<Card look="paper">{/* the page */}</Card>
+
+// Selectable: a record in a grid of cards.
+<Card selected={picked} onSelect={pick} onOpen={open}>{/* header */}</Card>`,
     use: [
-      "look=\"section\" inside an app panel: no box, a thin rule above the head, so sections never stack surfaces.",
-      "One thing with a title: a summary, a setting group, a record.",
-      "The header action is for the card itself, like a more menu.",
-      "Footer actions sit at the end, Secondary before Primary.",
-      "One padding, 20 on every side, and the same step between media, header, content and footer, so everything starts on one left edge. No band behind the title, no strip above the footer.",
-      "Footer: text buttons share the row, an icon button keeps its square; the order is yours.",
-      "Look: default or plain. Both draw the border and the content; plain stays for cards in a grid that carry no actions.",
-      "CardIcon, in the header, is a muted tile at its end that marks what kind of thing the card is. CardMedia, first in the card, puts a picture inside its padding. Both work with either look.",
+      "Four surfaces, by job. default: a card that does something, with a header action or footer buttons. plain: a card that only tells, like a feature or a plan in a grid. section: a part of an app panel, no box, a thin rule above the head, so sections never stack surfaces. paper: a page in a preview, on the popover surface with the paper shadow.",
+      "default and plain draw the same box today; pick by job, so a later change to either lands where it should.",
+      "Slots do the rest: CardIcon, in the header, is a muted tile at its end that marks what kind of thing the card is. CardMedia, first in the card, puts a picture inside its padding. CardAction is for the card itself, like a more menu. CardFooter holds its buttons.",
+      "Footer actions sit at the end, Secondary before Primary. Text buttons share the row, an icon button keeps its square.",
+      "onSelect and onOpen make it selectable, a record in a grid of cards: a click selects, a double click or Enter opens. selected marks the chosen one.",
+      "One padding, 20 on every side, and the same step between media, header, content and footer, so everything starts on one left edge.",
       "Until its picture covers it, CardMedia shows the muted fill, with any icon inside in the muted text colour.",
     ],
   },
@@ -1198,6 +1148,7 @@ import {
   </ComboboxContent>
 </Combobox>`,
     use: [
+      pickRule,
       "Choosing from a long list where typing is faster than scrolling.",
       "Use the chips version when several picks are allowed.",
       "Under about ten fixed options, Select is simpler.",
@@ -1621,7 +1572,7 @@ import { DocumentViewer } from "@/components/ui/document-viewer"
     name: "Drawer",
     group: "Overlays",
     icon: DrawerIcon,
-    description: "A panel that slides in from an edge of the screen and can be swiped away.",
+    description: "A sheet that rises from the bottom of the screen on touch and swipes down to close.",
     Demo: DrawerDemo,
     code: `import { Button } from "@/components/ui/button"
 import {
@@ -1647,9 +1598,9 @@ import {
   </DrawerContent>
 </Drawer>`,
     use: [
-      "A task or detail view on mobile, or a side panel people can swipe away.",
-      "Set swipeDirection to choose the edge.",
-      "On desktop, a short task often fits a Dialog better. Use Sheet for a side panel with no swipe.",
+      "A task or detail view on a phone, which people swipe down to put away.",
+      "Bottom only, with its handle by default. For a panel from any side (top, right, bottom or left), use Sheet.",
+      "On desktop, a short task often fits a Dialog better.",
     ],
   },
   {
@@ -1883,7 +1834,7 @@ import { Input } from "@/components/ui/input"
   {
     slug: "glass-mark",
     name: "Glass Mark",
-    group: "Display",
+    group: "Ambient",
     icon: PrismLightIcon,
     description: "António's mark as five lit glass pills with slow weather inside, and a light that follows the pointer.",
     Demo: GlassMarkDemo,
@@ -1904,7 +1855,7 @@ import { Input } from "@/components/ui/input"
   {
     slug: "halftone-field",
     name: "Halftone Field",
-    group: "Display",
+    group: "Ambient",
     icon: HalftoneIcon,
     description: "A quiet texture of tiny squares drifting in slow clouds, in the theme's greys, for behind a header.",
     Demo: HalftoneFieldDemo,
@@ -2021,6 +1972,33 @@ async function save(value: string) {
       "Renaming in place, like a page title or a row's name, where a whole form is too much.",
       "Leaving the field saves too. Escape puts the old text back.",
       "For several fields at once, use a Form or a Dialog.",
+    ],
+  },
+  {
+    slug: "inline-select",
+    name: "Inline Select",
+    group: "Inputs",
+    icon: PointerIcon,
+    description: "A short list that opens where it is clicked, with the current choice right under the pointer, for picking a value in place.",
+    Demo: InlineSelectDemo,
+    code: `import { InlineSelect, InlineSelectContent, InlineSelectItem, InlineSelectTrigger, InlineSelectValue } from "@/components/ui/inline-select"
+
+<InlineSelect value={level} onValueChange={setLevel}>
+  <InlineSelectTrigger aria-label="Lesson level">
+    <InlineSelectValue />
+  </InlineSelectTrigger>
+  <InlineSelectContent>
+    <InlineSelectItem value="Beginner">Beginner</InlineSelectItem>
+    <InlineSelectItem value="Improver">Improver</InlineSelectItem>
+    <InlineSelectItem value="Intermediate">Intermediate</InlineSelectItem>
+    <InlineSelectItem value="Advanced">Advanced</InlineSelectItem>
+  </InlineSelectContent>
+</InlineSelect>`,
+    use: [
+      "Changing one value where it is read: a cell in a table, a word in a sentence.",
+      "Keep the list short, up to about seven. Enter, Space or Arrow keys open it with the current choice focused.",
+      "In a form, use Select. For a long list people search, use Combobox.",
+      "For a title that opens a list, like App Shell's phone switcher, give the trigger look=\"button\": it reads as a button with a chevron. InlineSelectGroup and InlineSelectGroupLabel title a run of rows.",
     ],
   },
   {
@@ -2251,9 +2229,9 @@ const items: LightboxItem[] = [
   {
     slug: "marker",
     name: "Marker",
-    group: "Display",
+    group: "Conversation",
     icon: HighlighterIcon,
-    description: "A quiet inline note for events and status, like who joined, what is loading or where a day starts.",
+    description: "A system note in a conversation or feed, full width and quiet: who joined, what is loading, where a day starts.",
     Demo: MarkerDemo,
     code: `import { CheckIcon } from "@/components/icons"
 
@@ -2274,6 +2252,7 @@ import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
       "The separator variant splits a timeline. The border variant suits a list of steps.",
       "Give it a status role when it shows live progress.",
       "Use Alert when the note needs attention, and Message when someone is saying it.",
+      "Not a Badge: a Badge labels one thing in a row; a Marker is a line of its own between messages. Not a Separator: use Separator with a label to split content outside a conversation.",
     ],
   },
   {
@@ -2636,6 +2615,31 @@ import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components
     ],
   },
   {
+    slug: "orb",
+    name: "Orb",
+    group: "Ambient",
+    icon: SphereIcon,
+    description: "A soft, slowly turning orb in the theme's colours, for a hero or an empty canvas.",
+    Demo: OrbDemo,
+    code: `import { Orb } from "@/components/ui/orb"
+
+<Orb tone="ink" className="size-40" />
+<Orb tone="sea" className="size-40" />
+<Orb tone="dusk" className="size-40" />
+
+<div className="aspect-video w-full">
+  <Orb interactive size={0.8} />
+</div>
+
+<Orb className="size-24" size={0.7} intensity={0.6} speed={0.5} />`,
+    use: [
+      "One per screen, as the picture in a hero or behind an empty canvas. It moves from load, the named exception beside the landing field.",
+      "Ink fits every screen; Sea and Dusk only where colour is the point.",
+      "For your own colours, set --orb-1, --orb-2 and --orb-3 on the Orb or above it, a Day and a Night value each.",
+      "Never behind text that must be read, and never as a loading state: use Spinner.",
+    ],
+  },
+  {
     slug: "page-header",
     name: "Page Header",
     group: "Layout",
@@ -2804,33 +2808,6 @@ import {
     ],
   },
   {
-    slug: "popup",
-    name: "Popup",
-    group: "Inputs",
-    icon: PointerIcon,
-    description: "A short list that opens where it is clicked, with the current choice right under the pointer, for picking a value in place.",
-    Demo: PopupDemo,
-    code: `import { Popup, PopupContent, PopupItem, PopupTrigger, PopupValue } from "@/components/ui/popup"
-
-<Popup value={level} onValueChange={setLevel}>
-  <PopupTrigger aria-label="Lesson level">
-    <PopupValue />
-  </PopupTrigger>
-  <PopupContent>
-    <PopupItem value="Beginner">Beginner</PopupItem>
-    <PopupItem value="Improver">Improver</PopupItem>
-    <PopupItem value="Intermediate">Intermediate</PopupItem>
-    <PopupItem value="Advanced">Advanced</PopupItem>
-  </PopupContent>
-</Popup>`,
-    use: [
-      "Changing one value where it is read: a cell in a table, a word in a sentence.",
-      "Keep the list short, up to about seven. Enter, Space or Arrow keys open it with the current choice focused.",
-      "In a form, use Select. For a long list people search, use Combobox.",
-      "For a title that opens a list, like App Shell's phone switcher, give the trigger look=\"button\": it reads as a button with a chevron. PopupGroup and PopupGroupLabel title a run of rows.",
-    ],
-  },
-  {
     slug: "progress",
     name: "Progress",
     group: "Feedback",
@@ -2877,52 +2854,6 @@ import { PromptBox } from "@/components/ui/prompt-box"
     ],
   },
   {
-    slug: "questionnaire",
-    name: "Questionnaire",
-    group: "Inputs",
-    icon: CheckboxGroupIcon,
-    description: "A form that asks one question at a time, with choices and next and previous steps.",
-    Demo: QuestionnaireDemo,
-    code: `import {
-  Questionnaire,
-  QuestionnaireActions,
-  QuestionnaireChoice,
-  QuestionnaireChoices,
-  QuestionnaireError,
-  QuestionnaireItem,
-  QuestionnaireNext,
-  QuestionnairePrevious,
-  QuestionnaireProgress,
-  QuestionnaireSubmit,
-  QuestionnaireTitle,
-} from "@/components/ui/questionnaire"
-
-<Questionnaire
-  defaultItem="lesson"
-  items={[{ name: "lesson", required: true, choices: [{ value: "beginner" }, { value: "improver" }] }]}
->
-  <QuestionnaireProgress />
-  <QuestionnaireItem name="lesson" required>
-    <QuestionnaireTitle>Which lesson suits the group best?</QuestionnaireTitle>
-    <QuestionnaireChoices>
-      <QuestionnaireChoice value="beginner">Beginner</QuestionnaireChoice>
-      <QuestionnaireChoice value="improver">Improver</QuestionnaireChoice>
-    </QuestionnaireChoices>
-    <QuestionnaireError />
-  </QuestionnaireItem>
-  <QuestionnaireActions>
-    <QuestionnairePrevious />
-    <QuestionnaireNext />
-    <QuestionnaireSubmit>Save answers</QuestionnaireSubmit>
-  </QuestionnaireActions>
-</Questionnaire>`,
-    use: [
-      "A short guided set of questions where one at a time keeps people focused, like a setup flow.",
-      "Choices can be single, multiple or typed.",
-      "For a form people scan and fill in any order, use Field with normal inputs.",
-    ],
-  },
-  {
     slug: "radio-group",
     name: "Radio Group",
     group: "Inputs",
@@ -2949,31 +2880,6 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
       "Two to five options where seeing them all helps the choice. Only one can be on.",
       "For longer lists use Select.",
       "For on or off settings use Switch or Checkbox.",
-    ],
-  },
-  {
-    slug: "range-slider",
-    name: "Range Slider",
-    group: "Inputs",
-    icon: RangeSliderIcon,
-    description: "A slider with two thumbs for a low and a high value, with an optional minimum gap.",
-    Demo: RangeSliderDemo,
-    code: `import { RangeSlider } from "@/components/ui/range-slider"
-
-<RangeSlider label="Lesson price" defaultValue={[20, 80]} format={(v) => "€" + v} />
-
-<RangeSlider
-  label="Lesson hours"
-  min={6}
-  max={22}
-  minGap={2}
-  defaultValue={[9, 11]}
-  format={(v) => v + ":00"}
-/>`,
-    use: [
-      "Filtering by a span, like a price or a time window.",
-      "Set minGap when the two ends must stay apart.",
-      "For exact numbers, pair it with two Number Fields or use them instead.",
     ],
   },
   {
@@ -3100,6 +3006,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 <SearchInput aria-label="Search releases" value={query} onValueChange={setQuery} loading={loading} />
 <SearchInput expandable aria-label="Search lessons" placeholder="Search lessons" />`,
     use: [
+      pickRule,
       "Searching or filtering a page or list. Escape and the clear button empty it.",
       "Show the spinner while results load, in place of the clear button.",
       "expandable rests as a 28px icon in a crowded toolbar and opens to its full width on click or focus. Escape or leaving it empty closes it.",
@@ -3166,9 +3073,12 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     name: "Separator",
     group: "Display",
     icon: HorizontalRuleIcon,
-    description: "A thin line that divides content, across or upright.",
+    description: "A thin line that divides content, across or upright, with an optional label on the line.",
     Demo: SeparatorDemo,
     code: `import { Separator } from "@/components/ui/separator"
+
+<Separator label="or" />
+<Separator label="Today" align="start" />
 
 <div className="flex h-5 items-center gap-4 text-sm">
   <div>Bookings</div>
@@ -3179,28 +3089,9 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 </div>`,
     use: [
       "Splitting groups that sit close together, like links in a row or rows in a list.",
-      "Upright lines need a parent with a height.",
+      "Upright lines need a parent with a height. Vertical separators take no label.",
+      "A label centred for a choice between two ways, like a code or a passkey; at the start for a heading over a run of items, like a day in a feed. Keep it to a word or two.",
       "If spacing alone makes the groups clear, leave the line out.",
-    ],
-  },
-  {
-    slug: "separator-with-label",
-    name: "Separator with label",
-    group: "Layout",
-    icon: DividerOrnamentIcon,
-    description: "A Separator with short text on the line, centred or at the start.",
-    Demo: SeparatorWithLabelDemo,
-    code: `import { Separator } from "@/components/ui/separator"
-
-<Separator label="or" />
-<Separator label="Today" align="start" />
-
-// Vertical separators take no label.
-<Separator orientation="vertical" />`,
-    use: [
-      "Centred for a choice between two ways, like a code or a passkey.",
-      "Start aligned for a heading over a run of items, like a day in a feed.",
-      "Keep the label to a word or two.",
     ],
   },
   {
@@ -3239,6 +3130,7 @@ import {
       "Editing or inspecting something without leaving the page, like a lesson or a row in a table.",
       "It suits longer forms and detail views.",
       "For a short question or a confirmation, use Dialog. For navigation that stays on screen, use Sidebar.",
+      "Any of four sides, no swipe. For a sheet on a phone that people swipe down to close, use Drawer.",
     ],
   },
   {
@@ -3396,27 +3288,6 @@ const groups = [
     ],
   },
   {
-    slug: "slide-to-confirm",
-    name: "Slide to Confirm",
-    group: "Actions",
-    icon: SlideToStopIcon,
-    description: "A track with a thumb to drag to the end, to confirm an action that should not happen by a slip.",
-    Demo: SlideToConfirmDemo,
-    code: `import { SlideToConfirm } from "@/components/ui/slide-to-confirm"
-
-<SlideToConfirm
-  tone="danger"
-  label="Slide to cancel the lesson"
-  doneLabel="Lesson cancelled"
-  onConfirm={cancelLesson}
-/>`,
-    use: [
-      "A risky action on touch screens, where a tap could be a slip: cancelling a lesson, sending payouts.",
-      "Let go short of the end and it springs back. Keyboard: Enter or Space takes hold, then Arrow Right to the end.",
-      "Keep the label a full instruction. For desktop first screens, Hold to Confirm or Alert Dialog read more plainly.",
-    ],
-  },
-  {
     slug: "slider",
     name: "Slider",
     group: "Inputs",
@@ -3436,38 +3307,14 @@ const sizes = [
 <Slider label="Alert volume" defaultValue={64} />
 <Slider label="Wetsuit size" marks={sizes} defaultValue={50} />
 <Slider label="Lesson places filled" defaultValue={100} />
-<Slider label="Lesson price" defaultValue={[20, 80]} />
+<Slider label="Lesson price" defaultValue={[20, 80]} format={(v) => "€" + v} />
+<Slider label="Lesson hours" min={6} max={22} minGap={2} defaultValue={[9, 11]} />
 <Slider label="Alert volume" defaultValue={40} disabled />
 <Slider defaultValue={50} orientation="vertical" aria-label="Swell, Ericeira" />`,
     use: [
       "When a rough value is fine and seeing the position helps, like opacity or volume.",
-      "Two handles pick a range.",
-      "When the exact number matters, use an Input with type number.",
-    ],
-  },
-  {
-    slug: "orb",
-    name: "Orb",
-    group: "Display",
-    icon: SphereIcon,
-    description: "A soft, slowly turning orb in the theme's colours, for a hero or an empty canvas.",
-    Demo: OrbDemo,
-    code: `import { Orb } from "@/components/ui/orb"
-
-<Orb tone="ink" className="size-40" />
-<Orb tone="sea" className="size-40" />
-<Orb tone="dusk" className="size-40" />
-
-<div className="aspect-video w-full">
-  <Orb interactive size={0.8} />
-</div>
-
-<Orb className="size-24" size={0.7} intensity={0.6} speed={0.5} />`,
-    use: [
-      "One per screen, as the picture in a hero or behind an empty canvas. It moves from load, the named exception beside the landing field.",
-      "Ink fits every screen; Sea and Dusk only where colour is the point.",
-      "For your own colours, set --orb-1, --orb-2 and --orb-3 on the Orb or above it, a Day and a Night value each.",
-      "Never behind text that must be read, and never as a loading state: use Spinner.",
+      "Give defaultValue two numbers for a range, like a price or a time window. Set minGap when the two ends must stay apart.",
+      "When the exact number matters, use a Number Field, or two for a range.",
     ],
   },
   {

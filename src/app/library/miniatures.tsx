@@ -13,7 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { menuLabel, menuPaper, menuRow, menuSeparator, menuShortcut } from "@/components/ui/dropdown-menu"
 import { Label } from "@/components/ui/label"
-import { rubber, Slider, Spring } from "@/components/ui/slider"
+import { Slider } from "@/components/ui/slider"
 import { Spinner } from "@/components/ui/spinner"
 import { Orb } from "@/components/ui/orb"
 import { Switch } from "@/components/ui/switch"
@@ -74,9 +74,7 @@ import { PageHeader, PageHeaderActions, PageHeaderContent, PageHeaderDescription
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination"
 import { PasswordInput } from "@/components/ui/password-input"
 import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress"
-import { Questionnaire, QuestionnaireChoice, QuestionnaireChoices, QuestionnaireItem, QuestionnaireTitle } from "@/components/ui/questionnaire"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { RangeSlider } from "@/components/ui/range-slider"
 import { PromptBox } from "@/components/ui/prompt-box"
 import { Rating } from "@/components/ui/rating"
 import { RollingCounter } from "@/components/ui/rolling-counter"
@@ -2069,26 +2067,6 @@ function ProgressMini({ awake }: MiniaturePropsC) {
   )
 }
 
-// One question with two choices. Awake: the answer moves from Beginner to
-// Improver.
-function QuestionnaireMini({ awake }: MiniaturePropsC) {
-  return (
-    <Questionnaire defaultItem="lesson" className="w-72">
-      <QuestionnaireItem name="lesson" required>
-        <QuestionnaireTitle>Which lesson suits the group best?</QuestionnaireTitle>
-        <QuestionnaireChoices>
-          <QuestionnaireChoice value="beginner" checked={!awake}>
-            Beginner
-          </QuestionnaireChoice>
-          <QuestionnaireChoice value="improver" checked={awake}>
-            Improver
-          </QuestionnaireChoice>
-        </QuestionnaireChoices>
-      </QuestionnaireItem>
-    </Questionnaire>
-  )
-}
-
 // Three lessons. Awake: the pick moves from Beginner to Improver.
 function RadioGroupMini({ awake }: MiniaturePropsC) {
   return (
@@ -2100,16 +2078,6 @@ function RadioGroupMini({ awake }: MiniaturePropsC) {
         </div>
       ))}
     </RadioGroup>
-  )
-}
-
-// Lesson price between two thumbs. Awake: they spring in from 20 and 80 to
-// 30 and 70.
-function RangeSliderMini({ awake }: MiniaturePropsC) {
-  return (
-    <div className="w-56">
-      <RangeSlider label="Lesson price" value={awake ? [30, 70] : [20, 80]} format={(v) => `€${v}`} />
-    </div>
   )
 }
 
@@ -2281,9 +2249,7 @@ const miniaturesC: Record<string, ComponentType<{ awake: boolean }>> = {
   "period-picker": PeriodPickerMini,
   popover: PopoverMini,
   progress: ProgressMini,
-  questionnaire: QuestionnaireMini,
   "radio-group": RadioGroupMini,
-  "range-slider": RangeSliderMini,
   rating: RatingMini,
   resizable: ResizableMini,
   "scroll-area": ScrollAreaMini,
@@ -2351,17 +2317,6 @@ const noteD =
   "Maré 2.4 brings group bookings to every school on the coast: up to eight students in one go, a Beginner, Improver or Private lesson, boards and wetsuits in each size, and one payment. Payouts to schools go out each Monday."
 
 // Miniatures ------------------------------------------------------------------
-
-// Static: two lines of copy split by a centred "or".
-function SeparatorWithLabelMini() {
-  return (
-    <div className="flex w-64 flex-col gap-4 text-sm">
-      <p>Sign in with the code sent to Tomás Amaro.</p>
-      <Separator label="or" />
-      <p>Use a passkey on this device.</p>
-    </div>
-  )
-}
 
 // Drawn open, static: a page with the sheet open on the right. Overlay and
 // panel classes from sheet.tsx (SheetOverlay, SheetContent side right, its
@@ -2791,7 +2746,6 @@ function TruncateMini() {
 }
 
 const miniaturesD: Record<string, ComponentType<{ awake: boolean }>> = {
-  "separator-with-label": SeparatorWithLabelMini,
   sheet: SheetMini,
   sidebar: SidebarMini,
   skeleton: SkeletonMini,
@@ -2894,71 +2848,6 @@ function ImageCompareMini({ awake }: MiniatureProps) {
   )
 }
 
-// Drawn with the classes from slide-to-confirm.tsx (the real one only moves
-// under a hand). Awake: the thumb travels just past halfway, then is let go
-// and springs back on the Slider's rubber spring, as the real one does.
-function SlideToConfirmMini({ awake }: MiniatureProps) {
-  const [progress, setProgress] = useState(0)
-
-  useEffect(() => {
-    if (!awake) return
-    const spring = new Spring(0, rubber.stiffness, rubber.damping, 0.001)
-    const reach = 0.55
-    const travel = 450
-    const start = performance.now()
-    let last = start
-    let letGo = false
-    let frame = 0
-    const tick = (now: number) => {
-      if (!letGo) {
-        const t = Math.min(1, (now - start) / travel)
-        spring.value = reach * (1 - (1 - t) ** 3)
-        setProgress(spring.value)
-        // A short hold at the far point, then the hand lets go.
-        if (now - start >= travel + 150) {
-          letGo = true
-          spring.target = 0
-          last = now
-        }
-      } else {
-        spring.step(Math.min(0.05, (now - last) / 1000))
-        last = now
-        // The track's start is a wall, as in the real one.
-        if (spring.value < 0) {
-          spring.value = 0
-          spring.velocity = 0
-        }
-        setProgress(spring.settled ? 0 : spring.value)
-        if (spring.settled) return
-      }
-      frame = requestAnimationFrame(tick)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [awake])
-
-  return (
-    <div className="relative h-7 w-72 overflow-hidden rounded-md bg-muted">
-      <span
-        style={{ width: `calc(${progress} * (100% - 36px) + 36px)` }}
-        className="absolute inset-y-0 left-0 rounded-md bg-selected"
-      />
-      <span
-        style={{ opacity: Math.max(0, 1 - progress * 1.6) }}
-        className="absolute inset-0 flex items-center justify-center gap-1.5 pl-7 text-sm text-muted-foreground"
-      >
-        Slide to send the payouts
-      </span>
-      <div
-        style={{ left: `calc(2px + ${progress} * (100% - 36px))` }}
-        className="absolute top-0.5 z-10 flex h-6 w-8 items-center justify-center rounded-thumb bg-background shadow-thumb dark:bg-foreground"
-      >
-        <ChevronRightIcon className="size-4 text-muted-foreground dark:text-background" />
-      </div>
-    </div>
-  )
-}
-
 // Drawn with the classes from hold-to-confirm.tsx on the real Button (the
 // real one only fills under a held press). Awake: the fill sweeps half way
 // at the hold's even pace (1.2s for all of it), then drains, 300 on the
@@ -3011,10 +2900,10 @@ function ContextMeterMini({ awake }: MiniatureProps) {
 }
 
 // Drawn open, static: a booking row with its level trigger at the end (the
-// classes from popup.tsx), and the list opened on it with Select's rows, the
+// classes from inline-select.tsx), and the list opened on it with Select's rows, the
 // current level's row centred on the trigger, as the real one opens under
 // the pointer.
-function PopupMini() {
+function InlineSelectMini() {
   const row = "relative flex h-(--size-row) w-full items-center gap-2.5 rounded-md pr-8 pl-2 text-sm"
   const levels = ["Beginner", "Improver", "Intermediate", "Advanced"]
   return (
@@ -3141,10 +3030,9 @@ const miniatures: Record<string, Miniature> = {
   switch: SwitchMini,
   "rolling-counter": RollingCounterMini,
   "image-compare": ImageCompareMini,
-  "slide-to-confirm": SlideToConfirmMini,
   "hold-to-confirm": HoldToConfirmMini,
   "context-meter": ContextMeterMini,
-  popup: PopupMini,
+  "inline-select": InlineSelectMini,
   "prompt-box": PromptBoxMini,
 }
 

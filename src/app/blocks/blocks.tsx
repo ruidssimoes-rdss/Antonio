@@ -10,6 +10,7 @@ import {
   MessageQuestionIcon,
   PasswordFieldIcon,
   PricingColumnsIcon,
+  CheckboxGroupIcon,
   SettingsIcon,
   SideSheetIcon,
   SolutionStepsIcon,
@@ -22,6 +23,7 @@ import { FaqBlock } from "@/components/blocks/faq"
 import { FeatureGridBlock } from "@/components/blocks/feature-grid"
 import { FooterBlock } from "@/components/blocks/footer"
 import { PricingBlock } from "@/components/blocks/pricing"
+import { QuestionnaireBlock } from "@/components/blocks/questionnaire"
 import { RightPanelsBlock } from "@/components/blocks/right-panels"
 import { SectionHeaderBlock } from "@/components/blocks/section-header"
 import { SettingsBlock } from "@/components/blocks/settings"
@@ -249,6 +251,24 @@ const blocks: Block[] = [
     use: [
       "Details, edits and tools for what is picked in the content, beside it, so the list stays in view.",
       "One title and one control in the head, one or two actions in the foot; Loading, Empty and Error keep the head in place.",
+    ],
+  },
+  {
+    slug: "questionnaire",
+    group: "App",
+    name: "Questionnaire",
+    icon: CheckboxGroupIcon,
+    description: "A guided booking that asks one question at a time, centred under its headline: choices, a typed answer, several picks, Next, Previous and Skip.",
+    file: "src/components/blocks/questionnaire.tsx",
+    Block: QuestionnaireBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "booking", label: "Booking" },
+      { value: "first-school", label: "First school" },
+    ],
+    use: [
+      "A short guided set of questions where one at a time keeps people focused, like a first booking or a setup flow.",
+      "Choices can be single, multiple or typed; letters pick a choice. Keep it under about seven questions.",
+      "For a form people scan and fill in any order, use the Settings block's form: Field with normal inputs.",
     ],
   },
 ]

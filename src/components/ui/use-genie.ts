@@ -24,7 +24,7 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 // Grow from the trigger (Rui's pick A, Batch 14): every other floating
 // surface that opens from a trigger (Popover, Hover Card, Tooltip, Select,
-// Combobox, Autocomplete, Context Menu, Popup and the pieces built on them)
+// Combobox, Autocomplete, Context Menu, Inline Select and the pieces built on them)
 // scales from 0.96 with a fade, 150 on the even curve, and leaves in 100,
 // its transform origin at the trigger (Base UI's --transform-origin). The
 // one definition: a popup takes these classes and spreads

@@ -92,7 +92,7 @@ className="bg-scrim"
 Day:   --scrim: ${day.scrim};
 Night: --scrim: ${night.scrim};
 
-/* Thumbs: Slider, Image Compare, Slide to Confirm */
+/* Thumbs: Slider, Image Compare */
 className="shadow-thumb"
 Day:   --thumb-shadow: ${day["thumb-shadow"]};
 Night: --thumb-shadow: ${night["thumb-shadow"]};

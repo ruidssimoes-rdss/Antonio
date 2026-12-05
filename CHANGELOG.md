@@ -2,6 +2,40 @@
 
 What changed in António, newest first.
 
+## 5 December 2026
+
+Version 3.0.0
+
+### Breaking
+
+- **Range Slider**: removed. Use Slider with two values and `minGap` (`npx antonio-ui add slider`).
+- **Separator with label**: removed. Separator takes `label` and `align` itself.
+- **Popup**: renamed Inline Select. Imports move to `@/components/ui/inline-select`, and every part is now `InlineSelect*`.
+- **Slide to Confirm**: no longer a piece. It lives on as a Motion study; use Hold to Confirm in apps.
+- **Questionnaire**: now a block under Blocks, App (`npx antonio-ui add questionnaire`), no longer listed under Inputs.
+- **Drawer**: the bottom touch sheet only. `swipeDirection` is gone; use Sheet for the other sides.
+- **App Shell**: the Rail look is gone, with `account`, `title`, `defaultSidebarOpen` and `sidebarContent`. Phone layouts are the menu button (default) and `dock`.
+
+### New
+
+- **Slider**: `minGap` keeps two thumbs a set distance apart and pushes the other thumb on arrow keys.
+- **Ambient**: a new Library group for Glass Mark, Halftone Field and Orb.
+- **Questionnaire block**: a guided booking, one question at a time, in two states, Booking and First school.
+- **Slide to Confirm study**: on the Motion pages, with the spring and rubber it shares with Slider.
+
+### Updated
+
+- **Card**: documented as four surfaces by job (default, plain, section, paper) with slots for icon, media, action and footer, and the `selected` prop.
+- **Drawer**: the swipe handle shows by default.
+- **Marker**: moves to the Conversation group.
+- **Autocomplete, Combobox, Search Input**: one line on each page says which to pick. The same line is in `/llms.txt` and the agent skill.
+- **Item, Nav item, Attachment**: share two row heights, `28px` (`--size-row`, size `xs`) and `32px` (the new `--size-row-lg`, size `sm`), with `10px` between icon and text (`8px` on the smallest Attachment) and a `150ms` hover.
+- **Old addresses**: the five pages that moved redirect to their new place, and the installer still accepts `range-slider`, `separator-with-label` and `popup`.
+
+### Fixed
+
+- **Library**: Orb sits in its alphabetical place in the list, not after Slider.
+
 ## 4 December 2026
 
 Version 2.0.0

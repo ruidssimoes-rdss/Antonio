@@ -49,6 +49,7 @@
     "hover-card",
     "image-compare",
     "inline-edit",
+    "inline-select",
     "input",
     "input-group",
     "input-otp",
@@ -67,17 +68,15 @@
     "nav-item",
     "navigation-menu",
     "number-field",
+    "orb",
     "page-header",
     "pagination",
     "password-input",
     "period-picker",
     "popover",
-    "popup",
     "progress",
     "prompt-box",
-    "questionnaire",
     "radio-group",
-    "range-slider",
     "rating",
     "resizable",
     "rolling-counter",
@@ -87,13 +86,10 @@
     "segmented-control",
     "select",
     "separator",
-    "separator-with-label",
     "sheet",
     "sidebar",
     "skeleton",
-    "slide-to-confirm",
     "slider",
-    "orb",
     "spinner",
     "split-view",
     "stat-card",
@@ -129,7 +125,8 @@
     "feature-grid",
     "steps",
     "pricing",
-    "right-panels"
+    "right-panels",
+    "questionnaire"
   ],
   "foundations": [
     "colour",
@@ -160,6 +157,7 @@
     "spinners",
     "reduced-motion",
     "overlay-entrances",
-    "animated-icons"
+    "animated-icons",
+    "slide-to-confirm"
   ]
 }

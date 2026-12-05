@@ -33,7 +33,8 @@ const root = process.cwd()
 const recordFile = "antonio-installed.json"
 
 // Short names for the items that carry an antonio- prefix in the registry,
-// and the site's names for pieces that live in another piece's file.
+// and the site's names for pieces that live in another piece's file or
+// were folded into one (3.0.0).
 const aliases = {
   all: "antonio-all",
   theme: "antonio-theme",
@@ -43,6 +44,8 @@ const aliases = {
   font: "antonio-font",
   menu: "dropdown-menu",
   "separator-with-label": "separator",
+  "range-slider": "slider",
+  popup: "inline-select",
 }
 const itemName = (name) => aliases[name] ?? name.replace(/^@antonio\//, "")
 

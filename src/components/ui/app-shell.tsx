@@ -8,10 +8,8 @@ import {
   ChevronDownIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
-  ChevronsUpDownIcon,
   ChevronUpIcon,
   CloseIcon,
-  LayoutListIcon,
   MenuIcon,
   PanelLeftIcon,
   SearchIcon,
@@ -28,35 +26,15 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/h
 import { Kbd } from "@/components/ui/kbd"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components/ui/nav-item"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Popup, PopupContent, PopupGroup, PopupGroupLabel, PopupItem, PopupTrigger } from "@/components/ui/popup"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
 import { ScrollEdge, ScrollProgress } from "@/components/ui/scroll-progress"
 import { Separator } from "@/components/ui/separator"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarProvider,
-  SidebarRail,
-  SidebarTrigger,
-  useSidebar,
-  useSidebarRailAnchor,
-} from "@/components/ui/sidebar"
 import { Text } from "@/components/ui/text"
 import { useMergedRefs } from "@/components/ui/use-genie"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
-// App Shell: the frame of an app. Two looks.
-// look "strip" (the default): the window on the page colour, a 256 sidebar
+// App Shell: the frame of an app, in one look, strip: the window on the page colour, a 256 sidebar
 // on it with no border or fill, and one panel on --sheet, 12 from the
 // window's edges and 24 from the sidebar, its corner the card's: the only
 // surface. No header bar. The sidebar: the brand's mark, a Search row that
@@ -72,31 +50,11 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // bottom. The panel scrolls itself, not the window. Below 768 the
 // sidebar hides, the panel runs edge to edge, and a menu button at its top
 // left opens the same rows in a Sheet. The right panel sits over the right
-// of the page; the takeover covers the shell, as in Rail.
-// look "rail": the frame below, kept as it was.
-// Rail is built on the Sidebar. At the left the
-// Sidebar, collapsible to icons, with the app's brand on top (name and logo,
-// the logo on Primary, which the brand layer sets), the nav, and the account
-// at the foot (Avatar and name, opening a Menu). In the middle the main
-// panel: a 48px bar with the sidebar toggle and the page's name, then an
-// optional Page Header and the page, scrolling with ticks. At the right an
-// optional panel (details, a booking) that opens and closes, resizable on
-// Resizable, its width kept per shell id. Over everything, an optional
-// takeover: a focused task that fills the shell.
-// Below 1024 the sidebar is a Sheet.
-// When pushing the page aside would leave it narrower than 768 (a list's
-// columns, a filter row), the right panel sits over the right of the page
-// instead, with no dimming; with room, it pushes the page as before.
-// On a phone (below 768) the shell takes a phone layout: C, the switcher, by
-// default, or A, the drawer, through phoneLayout. C, switcher: the page's
-// name is a button (a chevron after it) opening the sections in a Popup,
-// with the sidebar's group titles as the list's group labels, then the
-// page's one action and the account (a 44 avatar button). A, drawer: a top
-// bar with the menu button, the page's name and one action; the menu opens
-// the whole sidebar as a sheet. In both the right panel and the takeover
-// fill the screen with a Back control, the bars keep clear of the safe
-// areas, and every control in the shell's own bars and sheets is at least
-// 44 square.
+// of the page, a focused task (the takeover) covers the shell. On a phone
+// the right panel and the takeover fill the screen with a Back control, the
+// bars keep clear of the safe areas, and every control in the shell's own
+// bars and sheets is at least 44 square. (Rail, the older icon sidebar
+// look, was removed in 3.0.0.)
 // Since Batch 30: brand.mark, a full mark (an app's own wordmark or lockup)
 // drawn as given in the brand's slot, no square: its own width up to the
 // slot's, 28 tall at most; the name is read to screen readers, not drawn.
@@ -155,7 +113,7 @@ type AppShellBrand = {
 
 type AppShellNavItem = {
   label: string
-  // Rail shows it; Strip's rows have none.
+  // The folded sidebar's icon for the row.
   icon?: IconComponent
   href?: string
   active?: boolean
@@ -206,21 +164,7 @@ type AppShellAside = {
   closable?: boolean
 }
 
-type AppShellAccount = { name: string; detail?: string; initials: string; menu: React.ReactNode }
-
 type AppShellAction = { label: string; icon: IconComponent; onClick: () => void }
-
-// The screen's own block in the sidebar (a course's lessons, a directory).
-// Strip: beside the nav, which becomes a column of icons; Rail: under the
-// nav. It scrolls on its own once it fills. Folded, a button
-// (its icon, its label in a tooltip) opens the same children in a Popover,
-// with folded (a few marks) under it.
-type AppShellSidebarContent = {
-  label: string
-  icon?: IconComponent
-  children: React.ReactNode
-  folded?: React.ReactNode
-}
 
 // Every string App Shell puts on screen or in front of a screen reader, in
 // English unless set. {title} and {name} are filled in.
@@ -276,11 +220,9 @@ function fill(text: string, values: Record<string, string>) {
 }
 
 type AppShellPhoneLayout = {
-  // Rail: the switcher unless set. dock (added, both looks): a bar at the
-  // foot with the first four nav items and Menu, which opens the sidebar,
-  // its content included, as a Sheet. Strip takes dock or nothing (its
-  // menu button at the top).
-  layout?: "drawer" | "switcher" | "dock"
+  // dock: a bar at the foot with the first four nav items and Menu, which
+  // opens the sidebar as a Sheet. Unset: the menu button at the top.
+  layout?: "dock"
   // The page's one action, in the phone's top bar. The Page Header's own
   // actions then stay off the phone page, so it is not there twice.
   action?: AppShellAction
@@ -395,34 +337,6 @@ function RailTip({ label, row, children }: { label: string; row?: boolean; child
   )
 }
 
-// The content's button when folded: its icon, its label in a tooltip,
-// opening the same children in a Popover at its right.
-function FoldedContentButton({ content, render }: { content: AppShellSidebarContent; render?: React.ReactElement }) {
-  const Icon = content.icon ?? LayoutListIcon
-  return (
-    <Popover>
-      {render ? (
-        <PopoverTrigger render={render}>
-          <Icon />
-        </PopoverTrigger>
-      ) : (
-        <RailTip label={content.label}>
-          <PopoverTrigger render={<Button variant="ghost" size="icon" aria-label={content.label} />}>
-            <Icon />
-          </PopoverTrigger>
-        </RailTip>
-      )}
-      <PopoverContent side="right" align="start" aria-label={content.label} className="w-72 gap-0 p-0">
-        <div className="px-3 pt-3">
-          <Text variant="eyebrow">{content.label}</Text>
-        </div>
-        <ScrollProgress className="max-h-120">
-          <div className={cn("p-3", tickGutter)}>{content.children}</div>
-        </ScrollProgress>
-      </PopoverContent>
-    </Popover>
-  )
-}
 const asideWidthKey = (id: string) => `antonio:app-shell:${id}:aside`
 
 // The aside's width set by hand, if any.
@@ -536,9 +450,6 @@ function AppShellAsidePanel({
   )
 }
 
-// The page keeps at least this much width beside a pushing right panel.
-const pageRoom = 768
-
 function readPanelWidth(id: string) {
   if (typeof window === "undefined") return 360
   try {
@@ -568,226 +479,11 @@ function AppShellFullMark({ brand, compact }: { brand: AppShellBrand; compact?: 
   )
 }
 
-// The brand row: the Sidebar's large button, not a control: the logo on a
-// Brand Mark in the icon column, then the name where the nav labels start.
-function AppShellBrandRow({ brand, phone }: { brand: AppShellBrand; phone?: boolean }) {
-  const { state, isMobile } = useSidebar()
-  const compact = phone || (state === "collapsed" && !isMobile)
-  if (brand.mark && (!compact || !brand.logo))
-    return (
-      <SidebarMenuButton size="lg" render={<div />}>
-        <AppShellFullMark brand={brand} compact={compact} />
-      </SidebarMenuButton>
-    )
-  return (
-    <SidebarMenuButton size="lg" render={<div />}>
-      <BrandMark>{brand.logo}</BrandMark>
-      <span className="flex min-w-0 flex-col">
-        <span className="truncate font-medium">{brand.name}</span>
-        {brand.detail && <span className="truncate text-xs text-muted-foreground">{brand.detail}</span>}
-      </span>
-    </SidebarMenuButton>
-  )
-}
-
-// Nav items are Nav items; folded to icons each keeps its icon in the column
-// and shows its name in a tooltip on the right of the icon's square.
-function AppShellNavRow({ item, folded, tall }: { item: AppShellNavItem; folded: boolean; tall?: boolean }) {
-  const { setOpenMobile } = useSidebar()
-  const anchor = useSidebarRailAnchor()
-  const { label: name, icon: Icon, href = "#", active, count, onSelect } = item
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <NavItem
-            href={href}
-            active={active}
-            aria-label={folded ? name : undefined}
-            className={tall ? "h-11" : undefined}
-            onClick={(event) => {
-              if (onSelect) {
-                event.preventDefault()
-                onSelect()
-                setOpenMobile(false)
-              }
-            }}
-          />
-        }
-      >
-        {Icon && <Icon />}
-        <span className="truncate">{name}</span>
-        {count && <NavItemTrailing>{count}</NavItemTrailing>}
-      </TooltipTrigger>
-      <TooltipContent side="right" anchor={anchor} hidden={!folded}>
-        {name}
-      </TooltipContent>
-    </Tooltip>
-  )
-}
-
-// The nav in its groups, in order: a run of items with the same group (or
-// none) is one group.
-function navGroups(items: AppShellNavItem[]) {
-  const groups: { title?: string; items: AppShellNavItem[] }[] = []
-  for (const item of items) {
-    const last = groups.at(-1)
-    if (last && last.title === item.group) last.items.push(item)
-    else groups.push({ title: item.group, items: [item] })
-  }
-  return groups
-}
-
-function AppShellNavList({ items, label, tall }: { items: AppShellNavItem[]; label: string; tall?: boolean }) {
-  const { state, isMobile } = useSidebar()
-  const folded = state === "collapsed" && !isMobile
-  return (
-    <SidebarGroup>
-      <SidebarGroupContent>
-        <nav aria-label={label}>
-          {navGroups(items).map((group, index) => (
-            <React.Fragment key={group.title ?? index}>
-              {group.title && <SidebarGroupLabel className={cn(index > 0 && "mt-2")}>{group.title}</SidebarGroupLabel>}
-              <SidebarMenu>
-                {group.items.map((item) => (
-                  <SidebarMenuItem key={item.label}>
-                    <AppShellNavRow item={item} folded={folded} tall={tall} />
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </React.Fragment>
-          ))}
-        </nav>
-      </SidebarGroupContent>
-    </SidebarGroup>
-  )
-}
-
-// The account at the foot: the Sidebar's large button with the Avatar in
-// the icon column, name and a detail, opening a Menu above. Folded, its name
-// shows in a tooltip.
-function AppShellAccountMenu({ account }: { account: AppShellAccount }) {
-  const labels = React.useContext(LabelsContext)
-  return (
-    <SidebarMenu>
-      <SidebarMenuItem>
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={<SidebarMenuButton size="lg" aria-label={fill(labels.account, { name: account.name })} tooltip={account.name} />}
-          >
-            <Avatar className="size-8 shrink-0">
-              <AvatarFallback>{account.initials}</AvatarFallback>
-            </Avatar>
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate font-medium">{account.name}</span>
-              {account.detail && <span className="truncate text-xs text-muted-foreground">{account.detail}</span>}
-            </span>
-            <ChevronsUpDownIcon className="text-muted-foreground" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent side="top" align="start" className="w-56">
-            {account.menu}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </SidebarMenuItem>
-    </SidebarMenu>
-  )
-}
-
 // Go to a section: its own handler, or its address.
 function goTo(item: AppShellNavItem | undefined, navigate?: (href: string) => void) {
   if (!item) return
   if (item.onSelect) item.onSelect()
   else if (item.href) (navigate ?? ((href: string) => window.location.assign(href)))(item.href)
-}
-
-// The account's Menu from a 44 avatar button, for the phone's top bar.
-function PhoneAccountButton({ account }: { account: AppShellAccount }) {
-  const labels = React.useContext(LabelsContext)
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={<Button variant="ghost" size="icon" className="size-11 rounded-full" aria-label={fill(labels.account, { name: account.name })} />}
-      >
-        <Avatar className="size-8">
-          <AvatarFallback>{account.initials}</AvatarFallback>
-        </Avatar>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent side="bottom" align="end" className="w-56">
-        {account.menu}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
-}
-
-// The phone's top bar, below the top safe area.
-function PhoneBar({
-  layout,
-  title,
-  action,
-  nav,
-  account,
-}: {
-  layout: "drawer" | "switcher" | "dock"
-  title?: React.ReactNode
-  action?: AppShellAction
-  nav: AppShellNavItem[]
-  account?: AppShellAccount
-}) {
-  const { setOpenMobile } = useSidebar()
-  const labels = React.useContext(LabelsContext)
-  const current = nav.find((item) => item.active)
-  return (
-    <div data-slot="app-shell-phone-bar" className="shrink-0 border-b border-border pt-[env(safe-area-inset-top)]">
-      <div className="flex h-14 items-center gap-1 px-1.5">
-        {layout === "drawer" && (
-          <Button variant="ghost" size="icon" className="size-11" aria-label={labels.openMenu} onClick={() => setOpenMobile(true)}>
-            <MenuIcon />
-          </Button>
-        )}
-        {layout === "switcher" ? (
-          <div className="min-w-0 flex-1">
-            <Popup value={current?.label ?? null} onValueChange={(value) => goTo(nav.find((item) => item.label === value))}>
-              <PopupTrigger look="button" aria-label={fill(labels.section, { name: current?.label ?? "" })} className="h-11 max-w-full">
-                {title}
-              </PopupTrigger>
-              <PopupContent className="min-w-56">
-                {navGroups(nav).map((group, index) =>
-                  group.title ? (
-                    <PopupGroup key={group.title}>
-                      <PopupGroupLabel>{group.title}</PopupGroupLabel>
-                      {group.items.map(({ label, icon: Icon }) => (
-                        <PopupItem key={label} value={label} className="min-h-11">
-                          {Icon && <Icon />}
-                          {label}
-                        </PopupItem>
-                      ))}
-                    </PopupGroup>
-                  ) : (
-                    <React.Fragment key={index}>
-                      {group.items.map(({ label, icon: Icon }) => (
-                        <PopupItem key={label} value={label} className="min-h-11">
-                          {Icon && <Icon />}
-                          {label}
-                        </PopupItem>
-                      ))}
-                    </React.Fragment>
-                  )
-                )}
-              </PopupContent>
-            </Popup>
-          </div>
-        ) : (
-          <span className="min-w-0 flex-1 truncate pl-1 text-sm font-medium">{title}</span>
-        )}
-        {action && (
-          <Button variant="ghost" size="icon" className="size-11" aria-label={action.label} onClick={action.onClick}>
-            <action.icon />
-          </Button>
-        )}
-        {layout === "switcher" && account && <PhoneAccountButton account={account} />}
-      </div>
-    </div>
-  )
 }
 
 // On a phone the right panel and the takeover fill the screen, with Back.
@@ -1486,35 +1182,6 @@ function PhoneDock({ nav, navLabel, onMenu }: { nav: AppShellNavItem[]; navLabel
   )
 }
 
-// Rail's dock: Menu opens the Sidebar's own Sheet.
-function RailDock({ nav, navLabel }: { nav: AppShellNavItem[]; navLabel: string }) {
-  const { setOpenMobile } = useSidebar()
-  return <PhoneDock nav={nav} navLabel={navLabel} onMenu={() => setOpenMobile(true)} />
-}
-
-// Rail's content (added): open, a group with its label under the nav;
-// folded, the Sidebar's icon button opening it in a Popover, and its marks.
-function RailContent({ content }: { content: AppShellSidebarContent }) {
-  const { state, isMobile } = useSidebar()
-  if (state === "collapsed" && !isMobile)
-    return (
-      <SidebarGroup data-slot="app-shell-sidebar-content" className="w-(--sidebar-width-icon)">
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <FoldedContentButton content={content} render={<SidebarMenuButton tooltip={content.label} aria-label={content.label} />} />
-          </SidebarMenuItem>
-        </SidebarMenu>
-        {content.folded && <div className="flex flex-col items-center gap-2.5 pt-2.5">{content.folded}</div>}
-      </SidebarGroup>
-    )
-  return (
-    <SidebarGroup data-slot="app-shell-sidebar-content" role="region" aria-label={content.label}>
-      <SidebarGroupLabel>{content.label}</SidebarGroupLabel>
-      <SidebarGroupContent>{content.children}</SidebarGroupContent>
-    </SidebarGroup>
-  )
-}
-
 // The aside as a Sheet (below 1024): its body scrolls, its foot is pinned
 // with the same line above it while the body runs on under it.
 function AsideSheetBody({ aside }: { aside: AppShellAside }) {
@@ -1577,24 +1244,19 @@ function useOwnWidth(ref: React.RefObject<HTMLElement | null>) {
 
 function AppShell({
   id = "app-shell",
-  look = "strip",
   brand,
   nav,
   navLabel = "Main",
   settings,
   foot,
-  account,
-  title,
   header,
   contentAlign = "center",
   aside,
   panel,
   takeover,
-  defaultSidebarOpen = true,
   phoneLayout,
   asideOpen,
   onAsideOpenChange,
-  sidebarContent,
   footer,
   scrollRef,
   foldable = true,
@@ -1609,8 +1271,8 @@ function AppShell({
 }: {
   // Keeps the right panel's width between visits.
   id?: string
-  // strip, the default, or rail, the icon sidebar that folds.
-  look?: "strip" | "rail"
+  // strip, the one look since 3.0.0 (rail, the icon sidebar, is gone).
+  look?: "strip"
   brand: AppShellBrand
   nav: AppShellNavItem[]
   navLabel?: string
@@ -1618,10 +1280,6 @@ function AppShell({
   settings?: AppShellNavItem
   // Strip: rows at the sidebar's foot, in place of settings (a theme switch, then the account).
   foot?: AppShellFootRow[]
-  // Rail: the account at the sidebar's foot.
-  account?: AppShellAccount
-  // The current page's name in the main bar.
-  title?: React.ReactNode
   // A Page Header, above the page.
   header?: React.ReactNode
   // Strip: "center" (the default) centres short content under the top row
@@ -1631,14 +1289,11 @@ function AppShell({
   aside?: AppShellAside
   panel?: AppShellPanel
   takeover?: AppShellTakeover
-  defaultSidebarOpen?: boolean
-  // The phone layout (below 768): the switcher unless set, or the drawer.
+  // The phone layout (below 768): the menu button unless set, or the dock.
   phoneLayout?: AppShellPhoneLayout
   // Strip: whether a closable aside shows; open unless set.
   asideOpen?: boolean
   onAsideOpenChange?: (open: boolean) => void
-  // Added. The screen's own block in the sidebar, below the nav.
-  sidebarContent?: AppShellSidebarContent
   // Added. Pinned at the foot of the main panel (the next step), a line
   // above it while the content runs on under it.
   footer?: React.ReactNode
@@ -1710,12 +1365,10 @@ function AppShell({
   const asidePanel = React.useRef<PanelImperativeHandle | null>(null)
   const asideHalf = aside?.width === "half"
   const asideDefault: AppShellAsideWidth = aside?.width === "half" ? 360 : (aside?.width ?? 360)
-  const strip = look === "strip"
   const [searching, setSearching] = React.useState(false)
-  const phone = narrow && !strip ? (phoneLayout?.layout ?? "switcher") : null
   // Strip's fold: the DOM attribute (set before paint by the script) draws
   // it; the stored value names the toggle once hydrated.
-  const canFold = strip && foldable
+  const canFold = foldable
   const storedFold = React.useSyncExternalStore(subscribeFold, () => (canFold ? readFold(id) : null), () => null)
   const folded = canFold && (storedFold === "1" || (storedFold === null && width !== null && width < foldedBelow))
   React.useLayoutEffect(() => {
@@ -1752,7 +1405,6 @@ function AppShell({
   // Cmd+K (Ctrl+K) opens Strip's Search: when focus is in this shell, or
   // when nothing has focus and it is the only Strip shell on the page.
   React.useEffect(() => {
-    if (!strip) return
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey) || event.shiftKey || event.altKey) return
       const element = root.current
@@ -1765,9 +1417,9 @@ function AppShell({
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
-  }, [strip])
-  // The right panel fills the screen with Back: on a phone, in either look.
-  const panelFull = strip ? narrow : Boolean(phone)
+  }, [])
+  // The right panel fills the screen with Back: on a phone.
+  const panelFull = narrow
   const [menuOpen, setMenuOpen] = React.useState(false)
   const [sidebarViewport, setSidebarViewport] = React.useState<HTMLDivElement | null>(null)
   // Strip: the content under the pinned top row has scrolled, so a rule shows under the row.
@@ -1775,18 +1427,7 @@ function AppShell({
   const phoneBack = React.useRef<HTMLButtonElement>(null)
   const panelOpen = Boolean(panel?.open)
   const takeoverOpen = Boolean(takeover?.open)
-  // The width of the page and panel area, to choose push or over.
-  const area = React.useRef<HTMLDivElement>(null)
-  const [areaWidth, setAreaWidth] = React.useState(0)
-  React.useLayoutEffect(() => {
-    const element = area.current
-    if (!element) return
-    const observer = new ResizeObserver(([entry]) => setAreaWidth(entry.contentRect.width))
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [])
   const panelWidth = readPanelWidth(id)
-  const panelOver = areaWidth - panelWidth < pageRoom
   // The takeover stays on screen while it fades out (100, even curve).
   const [takeoverWasOpen, setTakeoverWasOpen] = React.useState(takeoverOpen)
   const [takeoverLeaving, setTakeoverLeaving] = React.useState(false)
@@ -1823,7 +1464,7 @@ function AppShell({
   // listener, so Esc in a popup (portalled outside the shell) never reaches it.
   const closeTakeover = takeover?.onOpenChange
   const closePanel = panel?.onOpenChange
-  const asideClosable = Boolean(aside?.closable) && !asideNarrow && look === "strip"
+  const asideClosable = Boolean(aside?.closable) && !asideNarrow
   React.useEffect(() => {
     const element = root.current
     if (!element) return
@@ -1855,7 +1496,7 @@ function AppShell({
   }, [asideShown])
 
   // The aside's width: one set by hand for this shell, else the content's own.
-  const asideDocked = Boolean(aside) && !asideNarrow && look === "strip" && asideShown
+  const asideDocked = Boolean(aside) && !asideNarrow && asideShown
   // A panel added again (shown after Close) starts at it; one already in
   // place moves to it when the content changes. Not before hydration, so the
   // first paint matches the server's.
@@ -1929,27 +1570,13 @@ function AppShell({
       data-slot="app-shell-footer"
       className={cn(
         "relative shrink-0 pt-3",
-        strip ? "px-4 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] @3xl/app-shell:px-10 @3xl/app-shell:pb-10" : "px-6 pb-6 @3xl/app-shell:px-8 @3xl/app-shell:pb-8",
+        "px-4 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] @3xl/app-shell:px-10 @3xl/app-shell:pb-10",
         dockLayout && "pb-3"
       )}
     >
       <FootRule {...footerRule} />
       {footer}
     </div>
-  )
-
-  const page = (
-    <ScrollProgress className="min-h-0 flex-1" viewportRef={setMainRefs} corner="var(--radius-lg)">
-      <div
-        className={cn(
-          "flex min-h-full flex-col gap-6 p-6 @3xl/app-shell:p-8",
-          !strip && phoneLayout?.action && "@max-3xl/app-shell:[&_[data-slot=page-header-actions]]:hidden"
-        )}
-      >
-        {header}
-        {children}
-      </div>
-    </ScrollProgress>
   )
 
   const panelBody = panel && (
@@ -2043,460 +1670,345 @@ function AppShell({
     </>
   )
 
-  if (strip) {
-    const rows = { brand, nav, navLabel, settings, foot, end: stripEnd }
-    // Every row a page can be on, for the breadcrumb: the nav, Settings, the foot.
-    const allRows = [...nav, ...(settings ? [settings] : []), ...(foot ?? [])]
-    const onSearch = () => setSearching(true)
-    // The aside sits in the row from 1024; narrower, an icon button opens it as a Sheet.
-    const docked = Boolean(aside) && !asideNarrow
-    const asideButton = aside && mayBeAsideNarrow && (
-      <Button
-        variant="ghost"
-        size="icon"
-        className="@5xl/app-shell:hidden"
-        aria-label={fill(labels.openPanel, { title: aside.title })}
-        onClick={() => setAsideSheetOpen(true)}
-      >
-        <SideSheetIcon />
-      </Button>
-    )
-    // From 1024, a closable aside's toggle at the end of the top row.
-    const asideToggle = docked && aside?.closable && (
-      <Button
-        ref={asideToggleRef}
-        variant="ghost"
-        size="icon"
-        aria-label={asideShown ? labels.hidePanel : labels.showPanel}
-        aria-expanded={asideShown}
-        onClick={() => setAsideShown(!asideShown)}
-        className="@max-5xl/app-shell:hidden"
-      >
-        <SideSheetIcon />
-      </Button>
-    )
-    const main = (
-      <Main
-        id={mainId}
-        tabIndex={-1}
-        className={cn("flex flex-1 flex-col outline-none", docked ? "h-full min-w-0" : "min-h-0")}
-      >
-        {(header || asideButton || asideToggle) && (
-          <div
-            data-slot="app-shell-top"
-            data-scrolled={scrolled || undefined}
-            className={cn(
-              "shrink-0 border-b border-transparent px-4 pt-4 pb-2.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none @3xl/app-shell:px-10 @3xl/app-shell:pt-10 @3xl/app-shell:pb-3.75",
-              // Before the measure: a row that holds only the aside's toggle stays out where it has none.
-              !header && aside && !aside.closable && "@5xl/app-shell:hidden"
-            )}
-          >
-            {asideButton || asideToggle ? (
-              <div className="flex items-start gap-3">
-                <div className="min-w-0 flex-1">{header}</div>
-                {asideButton}
-                {asideToggle}
-              </div>
-            ) : (
-              header
-            )}
-          </div>
-        )}
-        <ScrollProgress
-          className="min-h-0 flex-1"
-          viewportRef={setMainRefs}
-          onScrollCapture={(event) => {
-            const target = event.target
-            if (target instanceof HTMLElement && target.dataset.slot === "scroll-progress-viewport")
-              setScrolled(target.scrollTop > 0)
-          }}
-        >
-          <div
-            className={cn(
-              "flex min-h-full flex-col px-4 @3xl/app-shell:px-10",
-              footer ? "pb-3 @3xl/app-shell:pb-6" : dockLayout ? "pb-4 @3xl/app-shell:pb-10" : "pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] @3xl/app-shell:pb-10",
-              header || asideButton || asideToggle ? "pt-3 @3xl/app-shell:pt-6" : "pt-4 @3xl/app-shell:pt-10"
-            )}
-          >
-            <div
-              data-slot="app-shell-content"
-              data-align={contentAlign}
-              className={cn("flex w-full min-w-0 flex-col gap-2.5", contentAlign === "center" && "@3xl/app-shell:my-auto")}
-            >
-              {children}
-            </div>
-          </div>
-        </ScrollProgress>
-        {footerBlock}
-      </Main>
-    )
-    const go = (item: AppShellNavItem) => {
-      setSearching(false)
-      goTo(item, onNavigate)
-    }
-    // The sidebar's width, folded or open, on both the strip's first column
-    // and the sidebar under it, so the two move as one.
-    const column = cn(
-      "shrink-0 transition-[width] duration-move ease-even motion-reduce:transition-none",
-      canFold ? "w-56 group-data-folded/app-shell:w-7" : "w-56"
-    )
-    // The mark stands on one spot, open or folded: a 28 square at the
-    // sidebar's left edge (a wider full mark runs on from there), so folding
-    // swaps nothing under it.
-    const markFace = (compact: boolean) =>
-      brand.mark && (!compact || !brand.logo) ? (
-        <AppShellFullMark brand={brand} compact={compact} />
-      ) : (
-        <BrandMark size="sm" look="plain" role="img" aria-label={brand.name}>
-          {brand.logo}
-        </BrandMark>
-      )
-    const markHome = (face: React.ReactNode) => {
-      const home = brand.href ? (
-        <StripHomeLink href={brand.href} label={brand.name}>
-          {face}
-        </StripHomeLink>
-      ) : (
-        face
-      )
-      return brand.menu ? <StripMarkMenu menu={brand.menu}>{home}</StripMarkMenu> : home
-    }
-    const mark = (
-      <div className={cn(column, "flex h-7 items-center overflow-hidden")}>
-        <div className={cn("flex h-7 min-w-7 items-center justify-center", canFold && "group-data-folded/app-shell:hidden")}>
-          {markHome(markFace(false))}
-        </div>
-        {canFold && (
-          <div className="hidden w-7 justify-center group-data-folded/app-shell:flex">{markHome(markFace(true))}</div>
-        )}
-      </div>
-    )
-    const foldToggle = canFold && (
-      <RailTip label={folded ? labels.unfoldSidebar : labels.foldSidebar}>
-        <Button variant="ghost" size="icon" aria-label={folded ? labels.unfoldSidebar : labels.foldSidebar} onClick={toggleFold} className="shrink-0">
-          <PanelLeftIcon />
-        </Button>
-      </RailTip>
-    )
-    // Search's command: every section, then each section's pages under its name.
-    const searchGroups = [
-      { heading: labels.searchGroup, items: [...nav, ...(settings ? [settings] : [])] },
-      ...nav.filter((item) => item.items?.length).map((item) => ({ heading: item.label, items: item.items! })),
-    ]
-    return (
-      <LabelsContext.Provider value={labels}>
-      <RoutingContext.Provider value={routing}>
-      <div
-        ref={root}
-        data-slot="app-shell"
-        data-look="strip"
-        data-app-shell-foldable={canFold ? "" : undefined}
-        className={cn(
-          "group/app-shell @container/app-shell relative isolate flex h-full w-full flex-col overflow-hidden bg-background",
-          className
-        )}
-      >
-        {canFold && <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: foldScript(id) }} />}
-        {skipLink}
+  const rows = { brand, nav, navLabel, settings, foot, end: stripEnd }
+  // Every row a page can be on, for the breadcrumb: the nav, Settings, the foot.
+  const allRows = [...nav, ...(settings ? [settings] : []), ...(foot ?? [])]
+  const onSearch = () => setSearching(true)
+  // The aside sits in the row from 1024; narrower, an icon button opens it as a Sheet.
+  const docked = Boolean(aside) && !asideNarrow
+  const asideButton = aside && mayBeAsideNarrow && (
+    <Button
+      variant="ghost"
+      size="icon"
+      className="@5xl/app-shell:hidden"
+      aria-label={fill(labels.openPanel, { title: aside.title })}
+      onClick={() => setAsideSheetOpen(true)}
+    >
+      <SideSheetIcon />
+    </Button>
+  )
+  // From 1024, a closable aside's toggle at the end of the top row.
+  const asideToggle = docked && aside?.closable && (
+    <Button
+      ref={asideToggleRef}
+      variant="ghost"
+      size="icon"
+      aria-label={asideShown ? labels.hidePanel : labels.showPanel}
+      aria-expanded={asideShown}
+      onClick={() => setAsideShown(!asideShown)}
+      className="@max-5xl/app-shell:hidden"
+    >
+      <SideSheetIcon />
+    </Button>
+  )
+  const main = (
+    <Main
+      id={mainId}
+      tabIndex={-1}
+      className={cn("flex flex-1 flex-col outline-none", docked ? "h-full min-w-0" : "min-h-0")}
+    >
+      {(header || asideButton || asideToggle) && (
         <div
-          inert={takeoverOpen || (panelFull && panelOpen)}
-          className="flex min-h-0 flex-1 flex-col gap-3 p-3 pr-[calc(--spacing(3)+env(safe-area-inset-right))] pl-[calc(--spacing(3)+env(safe-area-inset-left))] pt-[calc(--spacing(3)+env(safe-area-inset-top))]"
+          data-slot="app-shell-top"
+          data-scrolled={scrolled || undefined}
+          className={cn(
+            "shrink-0 border-b border-transparent px-4 pt-4 pb-2.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none @3xl/app-shell:px-10 @3xl/app-shell:pt-10 @3xl/app-shell:pb-3.75",
+            // Before the measure: a row that holds only the aside's toggle stays out where it has none.
+            !header && aside && !aside.closable && "@5xl/app-shell:hidden"
+          )}
         >
-          {/* The top strip: from 768 the mark over the sidebar, then over the
-              panel the fold button and the breadcrumb, Search centred on the
-              panel and the strip's end (a theme switch) at its end. On a
-              phone the mark, the menu, the page's name and Search's icon. */}
-          <div data-slot="app-shell-strip" className="flex h-7 shrink-0 items-center gap-3">
-            {mayBeNarrow && (
-              <div className="flex min-w-0 flex-1 items-center gap-2 px-3 @3xl/app-shell:hidden">
-                {markHome(markFace(true))}
-                <Button variant="ghost" size="icon" className="relative after:absolute after:-inset-2" aria-label={labels.openMenu} onClick={() => setMenuOpen(true)}>
-                  <PanelLeftIcon />
-                </Button>
-                <span className="min-w-0 flex-1 truncate text-sm">{currentPage(allRows)?.label ?? currentSection(allRows)?.label}</span>
-                <Button variant="ghost" size="icon" className="relative after:absolute after:-inset-2" aria-label={labels.search} aria-haspopup="dialog" onClick={onSearch}>
-                  <SearchIcon />
-                </Button>
-              </div>
-            )}
-            {!narrow && (
-              <>
-                {mark}
-                {/* Over the panel, three columns: the two sides share what Search
-                    leaves, so Search sits on the panel's centre. */}
-                <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 @max-3xl/app-shell:hidden">
-                  <div className="flex min-w-0 items-center gap-2 pl-1.5">
-                    {foldToggle}
-                    <StripCrumbs nav={allRows} breadcrumb={breadcrumb} />
-                  </div>
-                  <div className="hidden @5xl/app-shell:block">
-                    <StripSearch onSearch={onSearch} />
-                  </div>
-                  <div className="col-start-3 flex items-center justify-end gap-1">
-                    <Button variant="ghost" size="icon" aria-label={labels.search} aria-haspopup="dialog" onClick={onSearch} className="@5xl/app-shell:hidden">
-                      <SearchIcon />
-                    </Button>
-                    {stripEnd}
-                  </div>
-                </div>
-              </>
-            )}
-          </div>
-          <div className="flex min-h-0 flex-1 gap-3">
-            {/* The sidebar clips its list while it opens, with 4 of room past
-                the rows on each side, so their focus ring and fills are never cut. */}
-            {!narrow && (
-              <div
-                data-slot="app-shell-sidebar"
-                className={cn(
-                  column,
-                  "-mx-1 h-full overflow-hidden px-1 @max-3xl/app-shell:hidden",
-                  canFold ? "w-58 group-data-folded/app-shell:w-9 group-data-folded/app-shell:overflow-visible" : "w-58"
-                )}
-              >
-                <div className={cn("h-full w-56", canFold && "group-data-folded/app-shell:hidden")}>
-                  <StripSidebar {...rows} onViewport={setSidebarViewport} />
-                </div>
-                {canFold && (
-                  <div className="hidden h-full group-data-folded/app-shell:block">
-                    <StripRail {...rows} />
-                  </div>
-                )}
-              </div>
-            )}
-            {!narrow && (
-              // The sidebar's edge ticks, on the panel's left edge, the panel's
-              // full height; a zero width spot that takes back the gap it adds.
-              <div aria-hidden="true" className={cn("relative -mr-3 w-0 shrink-0 @max-3xl/app-shell:hidden", canFold && "group-data-folded/app-shell:hidden")}>
-                <ScrollEdge target={sidebarViewport} corner="var(--radius-lg)" className="absolute inset-y-0 right-0 w-1.5" />
-              </div>
-            )}
-            <div
-              data-slot="app-shell-panel"
-              className={cn(
-                "relative flex min-w-0 flex-1 overflow-hidden rounded-lg border border-border bg-sheet",
-                docked ? "flex-row" : "flex-col"
-              )}
-            >
-              {docked && aside ? (
-                // Before the measure, below 1024 the edge and the aside stay out
-                // (their own inline display needs the important flag).
-                <ResizablePanelGroup orientation="horizontal" className="min-w-0 flex-1 @max-5xl/app-shell:[&>:not(:first-child)]:hidden!">
-                  <ResizablePanel id="main" minSize={320}>
-                    {main}
-                  </ResizablePanel>
-                  {asideShown && (
-                    <>
-                      <ResizableHandle data-aside-edge="" aria-label={labels.panelWidth} />
-                      <ResizablePanel
-                        id="aside"
-                        panelRef={asidePanel}
-                        defaultSize={asideStart}
-                        minSize={asideWidths[0]}
-                        maxSize={asideHalf ? undefined : asideWidths[asideWidths.length - 1]}
-                        groupResizeBehavior={asideHalf ? "preserve-relative-size" : "preserve-pixel-size"}
-                      >
-                        <aside ref={asideElement} aria-labelledby={asideTitleId} data-slot="app-shell-aside" className="flex h-full flex-col">
-                          <AppShellAsidePanel aside={aside} titleId={asideTitleId} onClose={() => setAsideShown(false)} />
-                        </aside>
-                      </ResizablePanel>
-                    </>
-                  )}
-                </ResizablePanelGroup>
-              ) : (
-                main
-              )}
-              {panel && panelOpen && !narrow && (
-                <aside
-                  aria-label={panel.title}
-                  style={{ width: `min(${panelWidth}px, 60%)` }}
-                  className="absolute inset-y-0 right-0 z-10 flex flex-col border-l border-border bg-sheet shadow-paper"
-                >
-                  {panelBody}
-                </aside>
-              )}
-              {mayBeNarrow && dockLayout && (
-                <div className="contents @3xl/app-shell:hidden">
-                  <PhoneDock nav={nav} navLabel={navLabel} onMenu={() => setMenuOpen(true)} />
-                </div>
-              )}
+          {asideButton || asideToggle ? (
+            <div className="flex items-start gap-3">
+              <div className="min-w-0 flex-1">{header}</div>
+              {asideButton}
+              {asideToggle}
             </div>
+          ) : (
+            header
+          )}
+        </div>
+      )}
+      <ScrollProgress
+        className="min-h-0 flex-1"
+        viewportRef={setMainRefs}
+        onScrollCapture={(event) => {
+          const target = event.target
+          if (target instanceof HTMLElement && target.dataset.slot === "scroll-progress-viewport")
+            setScrolled(target.scrollTop > 0)
+        }}
+      >
+        <div
+          className={cn(
+            "flex min-h-full flex-col px-4 @3xl/app-shell:px-10",
+            footer ? "pb-3 @3xl/app-shell:pb-6" : dockLayout ? "pb-4 @3xl/app-shell:pb-10" : "pb-[calc(--spacing(4)+env(safe-area-inset-bottom))] @3xl/app-shell:pb-10",
+            header || asideButton || asideToggle ? "pt-3 @3xl/app-shell:pt-6" : "pt-4 @3xl/app-shell:pt-10"
+          )}
+        >
+          <div
+            data-slot="app-shell-content"
+            data-align={contentAlign}
+            className={cn("flex w-full min-w-0 flex-col gap-2.5", contentAlign === "center" && "@3xl/app-shell:my-auto")}
+          >
+            {children}
           </div>
         </div>
-
-        {mayBeNarrow && (
-          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-            <SheetContent
-              side="left"
-              closeLabel={labels.close}
-              className="w-75 p-3 pt-[calc(--spacing(3)+env(safe-area-inset-top))] pb-[calc(--spacing(3)+env(safe-area-inset-bottom))]"
-            >
-              <SheetHeader className="sr-only">
-                <SheetTitle>{brand.name}</SheetTitle>
-                <SheetDescription>{navLabel}</SheetDescription>
-              </SheetHeader>
-              <StripSidebar {...rows} compact onPicked={() => setMenuOpen(false)} />
-            </SheetContent>
-          </Sheet>
-        )}
-
-        {aside && mayBeAsideNarrow && (
-          <Sheet open={asideSheetOpen} onOpenChange={setAsideSheetOpen}>
-            <SheetContent
-              side="right"
-              closeLabel={labels.close}
-              className="gap-0 p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] data-[side=right]:w-(--size-aside) data-[side=right]:max-w-full"
-            >
-              <div className="flex h-14 shrink-0 items-center gap-3 border-b border-border pr-12 pl-4">
-                <SheetTitle className="min-w-0 flex-1 truncate text-sm font-medium">{aside.title}</SheetTitle>
-                {aside.control}
-              </div>
-              <SheetDescription className="sr-only">{aside.title}</SheetDescription>
-              <AsideSheetBody aside={aside} />
-            </SheetContent>
-          </Sheet>
-        )}
-
-        <CommandDialog
-          open={searching}
-          onOpenChange={setSearching}
-          title={labels.search}
-          description={fill(labels.searchDescription, { name: brand.name })}
-        >
-          <Command>
-            <CommandInput placeholder={labels.searchPlaceholder} />
-            <CommandList>
-              <CommandEmpty>{labels.searchEmpty}</CommandEmpty>
-              {searchGroups.map((group) => (
-                <CommandGroup key={group.heading} heading={group.heading}>
-                  {group.items.map((item) => (
-                    <CommandItem key={item.label} value={`${group.heading} ${item.label}`} onSelect={() => go(item)}>
-                      {item.label}
-                    </CommandItem>
-                  ))}
-                </CommandGroup>
-              ))}
-            </CommandList>
-          </Command>
-        </CommandDialog>
-
-        {overlays}
-      </div>
-      </RoutingContext.Provider>
-      </LabelsContext.Provider>
-    )
+      </ScrollProgress>
+      {footerBlock}
+    </Main>
+  )
+  const go = (item: AppShellNavItem) => {
+    setSearching(false)
+    goTo(item, onNavigate)
   }
-
+  // The sidebar's width, folded or open, on both the strip's first column
+  // and the sidebar under it, so the two move as one.
+  const column = cn(
+    "shrink-0 transition-[width] duration-move ease-even motion-reduce:transition-none",
+    canFold ? "w-56 group-data-folded/app-shell:w-7" : "w-56"
+  )
+  // The mark stands on one spot, open or folded: a 28 square at the
+  // sidebar's left edge (a wider full mark runs on from there), so folding
+  // swaps nothing under it.
+  const markFace = (compact: boolean) =>
+    brand.mark && (!compact || !brand.logo) ? (
+      <AppShellFullMark brand={brand} compact={compact} />
+    ) : (
+      <BrandMark size="sm" look="plain" role="img" aria-label={brand.name}>
+        {brand.logo}
+      </BrandMark>
+    )
+  const markHome = (face: React.ReactNode) => {
+    const home = brand.href ? (
+      <StripHomeLink href={brand.href} label={brand.name}>
+        {face}
+      </StripHomeLink>
+    ) : (
+      face
+    )
+    return brand.menu ? <StripMarkMenu menu={brand.menu}>{home}</StripMarkMenu> : home
+  }
+  const mark = (
+    <div className={cn(column, "flex h-7 items-center overflow-hidden")}>
+      <div className={cn("flex h-7 min-w-7 items-center justify-center", canFold && "group-data-folded/app-shell:hidden")}>
+        {markHome(markFace(false))}
+      </div>
+      {canFold && (
+        <div className="hidden w-7 justify-center group-data-folded/app-shell:flex">{markHome(markFace(true))}</div>
+      )}
+    </div>
+  )
+  const foldToggle = canFold && (
+    <RailTip label={folded ? labels.unfoldSidebar : labels.foldSidebar}>
+      <Button variant="ghost" size="icon" aria-label={folded ? labels.unfoldSidebar : labels.foldSidebar} onClick={toggleFold} className="shrink-0">
+        <PanelLeftIcon />
+      </Button>
+    </RailTip>
+  )
+  // Search's command: every section, then each section's pages under its name.
+  const searchGroups = [
+    { heading: labels.searchGroup, items: [...nav, ...(settings ? [settings] : [])] },
+    ...nav.filter((item) => item.items?.length).map((item) => ({ heading: item.label, items: item.items! })),
+  ]
   return (
     <LabelsContext.Provider value={labels}>
-    <div ref={root} data-slot="app-shell" data-phone-layout={phone ?? undefined}
+    <RoutingContext.Provider value={routing}>
+    <div
+      ref={root}
+      data-slot="app-shell"
+      data-look="strip"
+      data-app-shell-foldable={canFold ? "" : undefined}
       className={cn(
-        "@container/app-shell relative isolate flex h-full w-full overflow-hidden bg-background",
+        "group/app-shell @container/app-shell relative isolate flex h-full w-full flex-col overflow-hidden bg-background",
         className
       )}
     >
+      {canFold && <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: foldScript(id) }} />}
       {skipLink}
-      <SidebarProvider
-        defaultOpen={defaultSidebarOpen}
-        mobileBreakpoint={1024}
-        mobile={width === null ? undefined : width < 1024}
-        inert={takeoverOpen || Boolean(phone && panelOpen)}
-        className="h-full min-h-0 @max-3xl/app-shell:pr-[env(safe-area-inset-right)] @max-3xl/app-shell:pl-[env(safe-area-inset-left)]"
+      <div
+        inert={takeoverOpen || (panelFull && panelOpen)}
+        className="flex min-h-0 flex-1 flex-col gap-3 p-3 pr-[calc(--spacing(3)+env(safe-area-inset-right))] pl-[calc(--spacing(3)+env(safe-area-inset-left))] pt-[calc(--spacing(3)+env(safe-area-inset-top))]"
       >
-        {(!phone || phone === "drawer" || phone === "dock") && (
-          // Below 1024 the sidebar is a Sheet; before the measure it stays out of the first paint.
-          <div className="contents @max-5xl/app-shell:hidden">
-          <Sidebar
-            collapsible="icon"
-            mobileTitle={labels.sidebar}
-            mobileDescription={labels.sidebarDescription}
-            className="absolute h-full"
-          >
-            <SidebarHeader>
-              <AppShellBrandRow brand={brand} phone={narrow} />
-            </SidebarHeader>
-            <SidebarContent>
-              <AppShellNavList items={nav} label={navLabel} tall={phone === "drawer" || phone === "dock"} />
-              {sidebarContent && <RailContent content={sidebarContent} />}
-            </SidebarContent>
-            {account && (
-              <SidebarFooter>
-                <AppShellAccountMenu account={account} />
-              </SidebarFooter>
-            )}
-            <SidebarRail aria-label={labels.toggleSidebar} title={labels.toggleSidebar} />
-          </Sidebar>
-          </div>
-        )}
-
-        <div className="flex min-w-0 flex-1 flex-col">
+        {/* The top strip: from 768 the mark over the sidebar, then over the
+            panel the fold button and the breadcrumb, Search centred on the
+            panel and the strip's end (a theme switch) at its end. On a
+            phone the mark, the menu, the page's name and Search's icon. */}
+        <div data-slot="app-shell-strip" className="flex h-7 shrink-0 items-center gap-3">
           {mayBeNarrow && (
-            <div className="contents @3xl/app-shell:hidden">
-              <PhoneBar layout={phoneLayout?.layout ?? "switcher"} title={title} action={phoneLayout?.action} nav={nav} account={account} />
+            <div className="flex min-w-0 flex-1 items-center gap-2 px-3 @3xl/app-shell:hidden">
+              {markHome(markFace(true))}
+              <Button variant="ghost" size="icon" className="relative after:absolute after:-inset-2" aria-label={labels.openMenu} onClick={() => setMenuOpen(true)}>
+                <PanelLeftIcon />
+              </Button>
+              <span className="min-w-0 flex-1 truncate text-sm">{currentPage(allRows)?.label ?? currentSection(allRows)?.label}</span>
+              <Button variant="ghost" size="icon" className="relative after:absolute after:-inset-2" aria-label={labels.search} aria-haspopup="dialog" onClick={onSearch}>
+                <SearchIcon />
+              </Button>
             </div>
           )}
-          {!phone && (
-            <div className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-3 @max-3xl/app-shell:hidden">
-              <SidebarTrigger label={labels.toggleSidebar} />
-              {title && (
-                <>
-                  <Separator orientation="vertical" className="my-auto h-4" />
-                  <span className="truncate pl-1 text-sm font-medium">{title}</span>
-                </>
+          {!narrow && (
+            <>
+              {mark}
+              {/* Over the panel, three columns: the two sides share what Search
+                  leaves, so Search sits on the panel's centre. */}
+              <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 @max-3xl/app-shell:hidden">
+                <div className="flex min-w-0 items-center gap-2 pl-1.5">
+                  {foldToggle}
+                  <StripCrumbs nav={allRows} breadcrumb={breadcrumb} />
+                </div>
+                <div className="hidden @5xl/app-shell:block">
+                  <StripSearch onSearch={onSearch} />
+                </div>
+                <div className="col-start-3 flex items-center justify-end gap-1">
+                  <Button variant="ghost" size="icon" aria-label={labels.search} aria-haspopup="dialog" onClick={onSearch} className="@5xl/app-shell:hidden">
+                    <SearchIcon />
+                  </Button>
+                  {stripEnd}
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+        <div className="flex min-h-0 flex-1 gap-3">
+          {/* The sidebar clips its list while it opens, with 4 of room past
+              the rows on each side, so their focus ring and fills are never cut. */}
+          {!narrow && (
+            <div
+              data-slot="app-shell-sidebar"
+              className={cn(
+                column,
+                "-mx-1 h-full overflow-hidden px-1 @max-3xl/app-shell:hidden",
+                canFold ? "w-58 group-data-folded/app-shell:w-9 group-data-folded/app-shell:overflow-visible" : "w-58"
+              )}
+            >
+              <div className={cn("h-full w-56", canFold && "group-data-folded/app-shell:hidden")}>
+                <StripSidebar {...rows} onViewport={setSidebarViewport} />
+              </div>
+              {canFold && (
+                <div className="hidden h-full group-data-folded/app-shell:block">
+                  <StripRail {...rows} />
+                </div>
               )}
             </div>
           )}
-          <div ref={area} className="relative min-h-0 flex-1">
-            {/* The page stays mounted while the panel comes and goes. */}
-            <ResizablePanelGroup id={`${id}-panels`} orientation="horizontal">
-              <ResizablePanel id="main" minSize={320}>
-                <Main id={mainId} tabIndex={-1} className="flex h-full flex-col outline-none">
-                  {page}
-                  {footerBlock}
-                </Main>
-              </ResizablePanel>
-              {panel && panelOpen && !narrow && !panelOver && (
-                <>
-                  <ResizableHandle />
-                  <ResizablePanel
-                    id="panel"
-                    defaultSize={readPanelWidth(id)}
-                    minSize={280}
-                    maxSize="60%"
-                    groupResizeBehavior="preserve-pixel-size"
-                    onResize={(size) => {
-                      try {
-                        window.localStorage.setItem(panelWidthKey(id), String(Math.round(size.inPixels)))
-                      } catch {}
-                    }}
-                  >
-                    <aside aria-label={panel.title} className="flex h-full flex-col bg-background">
-                      {panelBody}
-                    </aside>
-                  </ResizablePanel>
-                </>
-              )}
-            </ResizablePanelGroup>
-            {panel && panelOpen && !narrow && panelOver && (
+          {!narrow && (
+            // The sidebar's edge ticks, on the panel's left edge, the panel's
+            // full height; a zero width spot that takes back the gap it adds.
+            <div aria-hidden="true" className={cn("relative -mr-3 w-0 shrink-0 @max-3xl/app-shell:hidden", canFold && "group-data-folded/app-shell:hidden")}>
+              <ScrollEdge target={sidebarViewport} corner="var(--radius-lg)" className="absolute inset-y-0 right-0 w-1.5" />
+            </div>
+          )}
+          <div
+            data-slot="app-shell-panel"
+            className={cn(
+              "relative flex min-w-0 flex-1 overflow-hidden rounded-lg border border-border bg-sheet",
+              docked ? "flex-row" : "flex-col"
+            )}
+          >
+            {docked && aside ? (
+              // Before the measure, below 1024 the edge and the aside stay out
+              // (their own inline display needs the important flag).
+              <ResizablePanelGroup orientation="horizontal" className="min-w-0 flex-1 @max-5xl/app-shell:[&>:not(:first-child)]:hidden!">
+                <ResizablePanel id="main" minSize={320}>
+                  {main}
+                </ResizablePanel>
+                {asideShown && (
+                  <>
+                    <ResizableHandle data-aside-edge="" aria-label={labels.panelWidth} />
+                    <ResizablePanel
+                      id="aside"
+                      panelRef={asidePanel}
+                      defaultSize={asideStart}
+                      minSize={asideWidths[0]}
+                      maxSize={asideHalf ? undefined : asideWidths[asideWidths.length - 1]}
+                      groupResizeBehavior={asideHalf ? "preserve-relative-size" : "preserve-pixel-size"}
+                    >
+                      <aside ref={asideElement} aria-labelledby={asideTitleId} data-slot="app-shell-aside" className="flex h-full flex-col">
+                        <AppShellAsidePanel aside={aside} titleId={asideTitleId} onClose={() => setAsideShown(false)} />
+                      </aside>
+                    </ResizablePanel>
+                  </>
+                )}
+              </ResizablePanelGroup>
+            ) : (
+              main
+            )}
+            {panel && panelOpen && !narrow && (
               <aside
                 aria-label={panel.title}
                 style={{ width: `min(${panelWidth}px, 60%)` }}
-                className="absolute inset-y-0 right-0 z-10 flex flex-col border-l border-border bg-background shadow-paper"
+                className="absolute inset-y-0 right-0 z-10 flex flex-col border-l border-border bg-sheet shadow-paper"
               >
                 {panelBody}
               </aside>
             )}
+            {mayBeNarrow && dockLayout && (
+              <div className="contents @3xl/app-shell:hidden">
+                <PhoneDock nav={nav} navLabel={navLabel} onMenu={() => setMenuOpen(true)} />
+              </div>
+            )}
           </div>
-          {mayBeNarrow && dockLayout && (
-            <div className="contents @3xl/app-shell:hidden">
-              <RailDock nav={nav} navLabel={navLabel} />
-            </div>
-          )}
         </div>
-      </SidebarProvider>
+      </div>
+
+      {mayBeNarrow && (
+        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+          <SheetContent
+            side="left"
+            closeLabel={labels.close}
+            className="w-75 p-3 pt-[calc(--spacing(3)+env(safe-area-inset-top))] pb-[calc(--spacing(3)+env(safe-area-inset-bottom))]"
+          >
+            <SheetHeader className="sr-only">
+              <SheetTitle>{brand.name}</SheetTitle>
+              <SheetDescription>{navLabel}</SheetDescription>
+            </SheetHeader>
+            <StripSidebar {...rows} compact onPicked={() => setMenuOpen(false)} />
+          </SheetContent>
+        </Sheet>
+      )}
+
+      {aside && mayBeAsideNarrow && (
+        <Sheet open={asideSheetOpen} onOpenChange={setAsideSheetOpen}>
+          <SheetContent
+            side="right"
+            closeLabel={labels.close}
+            className="gap-0 p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] data-[side=right]:w-(--size-aside) data-[side=right]:max-w-full"
+          >
+            <div className="flex h-14 shrink-0 items-center gap-3 border-b border-border pr-12 pl-4">
+              <SheetTitle className="min-w-0 flex-1 truncate text-sm font-medium">{aside.title}</SheetTitle>
+              {aside.control}
+            </div>
+            <SheetDescription className="sr-only">{aside.title}</SheetDescription>
+            <AsideSheetBody aside={aside} />
+          </SheetContent>
+        </Sheet>
+      )}
+
+      <CommandDialog
+        open={searching}
+        onOpenChange={setSearching}
+        title={labels.search}
+        description={fill(labels.searchDescription, { name: brand.name })}
+      >
+        <Command>
+          <CommandInput placeholder={labels.searchPlaceholder} />
+          <CommandList>
+            <CommandEmpty>{labels.searchEmpty}</CommandEmpty>
+            {searchGroups.map((group) => (
+              <CommandGroup key={group.heading} heading={group.heading}>
+                {group.items.map((item) => (
+                  <CommandItem key={item.label} value={`${group.heading} ${item.label}`} onSelect={() => go(item)}>
+                    {item.label}
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            ))}
+          </CommandList>
+        </Command>
+      </CommandDialog>
 
       {overlays}
     </div>
+    </RoutingContext.Provider>
     </LabelsContext.Provider>
   )
 }
@@ -2508,12 +2020,10 @@ export type {
   AppShellAsideWidth,
   AppShellBrand,
   AppShellNavItem,
-  AppShellAccount,
   AppShellAside,
   AppShellFootRow,
   AppShellPanel,
   AppShellLabels,
   AppShellPhoneLayout,
-  AppShellSidebarContent,
   AppShellTakeover,
 }

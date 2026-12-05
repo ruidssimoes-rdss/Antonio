@@ -160,7 +160,7 @@ function OverlayEntrancesStage() {
     <>
       <Rule
         name="Popups grow from their trigger"
-        detail="Scale from 0.96 and fade, 150 on the even curve; out in 100. Origin at the trigger. Every popup that opens from a trigger: Popover, Hover Card, Tooltip, Select, Combobox, the pickers, Context Menu, Popup and Navigation Menu. Menus keep the Genie."
+        detail="Scale from 0.96 and fade, 150 on the even curve; out in 100. Origin at the trigger. Every popup that opens from a trigger: Popover, Hover Card, Tooltip, Select, Combobox, the pickers, Context Menu, Inline Select and Navigation Menu. Menus keep the Genie."
       >
         <OverlayPopover />
         <OverlayHoverCard />

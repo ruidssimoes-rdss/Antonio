@@ -145,7 +145,6 @@
   },
   "app-shell.tsx": {
     "AppShell": [
-      "account",
       "aside",
       "asideOpen",
       "brand",
@@ -153,7 +152,6 @@
       "children",
       "className",
       "contentAlign",
-      "defaultSidebarOpen",
       "foldable",
       "foot",
       "footer",
@@ -171,12 +169,9 @@
       "phoneLayout",
       "scrollRef",
       "settings",
-      "sidebarContent",
       "stripEnd",
-      "takeover",
-      "title"
+      "takeover"
     ],
-    "AppShellAccount": null,
     "AppShellAction": null,
     "AppShellAside": null,
     "AppShellAsidePanel": [
@@ -194,7 +189,6 @@
     "AppShellNavItem": null,
     "AppShellPanel": null,
     "AppShellPhoneLayout": null,
-    "AppShellSidebarContent": null,
     "AppShellTakeover": null
   },
   "as-child.ts": {
@@ -1954,7 +1948,6 @@
       "snapPoint",
       "snapPoints",
       "snapToSequentialPoints",
-      "swipeDirection",
       "triggerId"
     ],
     "DrawerClose": [
@@ -2412,6 +2405,77 @@
       "saving",
       "size",
       "value"
+    ]
+  },
+  "inline-select.tsx": {
+    "InlineSelect": [
+      "actionsRef",
+      "autoComplete",
+      "children",
+      "defaultOpen",
+      "defaultValue",
+      "disabled",
+      "form",
+      "highlightItemOnHover",
+      "id",
+      "inputRef",
+      "isItemEqualToValue",
+      "itemToStringLabel",
+      "itemToStringValue",
+      "items",
+      "modal",
+      "multiple",
+      "name",
+      "onOpenChange",
+      "onOpenChangeComplete",
+      "onValueChange",
+      "open",
+      "readOnly",
+      "required",
+      "value"
+    ],
+    "InlineSelectContent": [
+      "children",
+      "className",
+      "finalFocus",
+      "render",
+      "style"
+    ],
+    "InlineSelectGroup": [
+      "className",
+      "render",
+      "style"
+    ],
+    "InlineSelectGroupLabel": [
+      "className",
+      "render",
+      "style"
+    ],
+    "InlineSelectItem": [
+      "children",
+      "className",
+      "disabled",
+      "label",
+      "nativeButton",
+      "render",
+      "style",
+      "value"
+    ],
+    "InlineSelectTrigger": [
+      "children",
+      "className",
+      "disabled",
+      "look",
+      "nativeButton",
+      "render",
+      "style"
+    ],
+    "InlineSelectValue": [
+      "children",
+      "className",
+      "placeholder",
+      "render",
+      "style"
     ]
   },
   "input-group.tsx": {
@@ -3019,77 +3083,6 @@
       "style"
     ]
   },
-  "popup.tsx": {
-    "Popup": [
-      "actionsRef",
-      "autoComplete",
-      "children",
-      "defaultOpen",
-      "defaultValue",
-      "disabled",
-      "form",
-      "highlightItemOnHover",
-      "id",
-      "inputRef",
-      "isItemEqualToValue",
-      "itemToStringLabel",
-      "itemToStringValue",
-      "items",
-      "modal",
-      "multiple",
-      "name",
-      "onOpenChange",
-      "onOpenChangeComplete",
-      "onValueChange",
-      "open",
-      "readOnly",
-      "required",
-      "value"
-    ],
-    "PopupContent": [
-      "children",
-      "className",
-      "finalFocus",
-      "render",
-      "style"
-    ],
-    "PopupGroup": [
-      "className",
-      "render",
-      "style"
-    ],
-    "PopupGroupLabel": [
-      "className",
-      "render",
-      "style"
-    ],
-    "PopupItem": [
-      "children",
-      "className",
-      "disabled",
-      "label",
-      "nativeButton",
-      "render",
-      "style",
-      "value"
-    ],
-    "PopupTrigger": [
-      "children",
-      "className",
-      "disabled",
-      "look",
-      "nativeButton",
-      "render",
-      "style"
-    ],
-    "PopupValue": [
-      "children",
-      "className",
-      "placeholder",
-      "render",
-      "style"
-    ]
-  },
   "progress.tsx": {
     "Progress": [
       "aria-valuetext",
@@ -3242,35 +3235,6 @@
       "style",
       "value"
     ]
-  },
-  "range-slider.tsx": {
-    "RangeSlider": [
-      "className",
-      "defaultValue",
-      "disabled",
-      "form",
-      "format",
-      "label",
-      "largeStep",
-      "locale",
-      "marks",
-      "max",
-      "min",
-      "minGap",
-      "minStepsBetweenValues",
-      "name",
-      "onValueChange",
-      "onValueCommitted",
-      "orientation",
-      "render",
-      "showValue",
-      "step",
-      "style",
-      "thumbAlignment",
-      "thumbCollisionBehavior",
-      "value"
-    ],
-    "RangeSliderProps": null
   },
   "rating.tsx": {
     "Rating": [
@@ -3663,15 +3627,6 @@
       "shape"
     ]
   },
-  "slide-to-confirm.tsx": {
-    "SlideToConfirm": [
-      "disabled",
-      "doneLabel",
-      "label",
-      "onConfirm",
-      "tone"
-    ]
-  },
   "slider.tsx": {
     "rubber": null,
     "Slider": [
@@ -3686,6 +3641,7 @@
       "marks",
       "max",
       "min",
+      "minGap",
       "minStepsBetweenValues",
       "name",
       "onValueChange",

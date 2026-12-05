@@ -193,8 +193,11 @@
    a step on the spacing scale (4px a step: h-7.5 is 30, p-0.75 is 3). */
 @theme {
   /* Rows: a row in a menu, select, combobox or list, and the hover mark
-     that slides from row to row. A menu's group label. */
+     that slides from row to row. A menu's group label. --size-row-lg is
+     the roomier row: Item and Attachment at size sm. Item, Nav item and
+     Attachment share these two heights. */
   --size-row: 28px;
+  --size-row-lg: 32px;
   /* Data Table pinHead: the most a table's own frame takes before its rows scroll inside it (the window less the top row and controls). */
   --size-table-pinned: calc(100dvh - 9rem);
   --size-row-label: 26px;

@@ -3,11 +3,14 @@
 import * as React from "react"
 
 import { Button } from "@/components/ui/button"
-import { SlideToConfirm } from "@/components/ui/slide-to-confirm"
+import { Row } from "@/app/library/demos/row"
 
-import { Row } from "./row"
+import { SlideToConfirm } from "./slide-to-confirm"
 
-function SlideToConfirmDemo() {
+// The Slide to Confirm study: the Slider's rubber spring on a thumb that
+// confirms at the end of its track. Not in the kit: Hold to Confirm is the
+// pick for confirming a risky action.
+function SlideToConfirmStage() {
   const [round, setRound] = React.useState(0)
   const [cancelled, setCancelled] = React.useState(false)
 
@@ -46,4 +49,4 @@ function SlideToConfirmDemo() {
   )
 }
 
-export { SlideToConfirmDemo }
+export { SlideToConfirmStage }

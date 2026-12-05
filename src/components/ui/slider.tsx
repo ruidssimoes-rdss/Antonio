@@ -14,9 +14,12 @@ type SliderProps = Omit<SliderPrimitive.Root.Props, "format"> & {
   marks?: SliderMark[]
   format?: (value: number) => string
   showValue?: boolean
+  // With two thumbs: the least distance kept between them. A thumb pushed
+  // into the gap moves the other one along, by pointer and by keyboard alike.
+  minGap?: number
 }
 
-// The one spring in António, shared with Slide to Confirm. Semi-implicit Euler in small steps, so it stays
+// The one spring in António, shared with the Slide to Confirm study. Semi-implicit Euler in small steps, so it stays
 // steady at any frame rate. Settles to the target exactly.
 class Spring {
   value: number
@@ -117,6 +120,10 @@ function Slider({
   disabled,
   onValueChange,
   onValueCommitted,
+  minGap = 0,
+  step = 1,
+  largeStep = 10,
+  onKeyDownCapture,
   ...props
 }: SliderProps) {
   const vertical = orientation === "vertical"
@@ -248,6 +255,55 @@ function Slider({
     onValueChange?.(emit(nextValues), details)
   }
 
+  // Keys stop at the gap on their own; a key that would cross it pushes the
+  // other thumb along instead, as a drag does.
+  const gapSteps = Math.ceil(minGap / step)
+  const gap = gapSteps * step
+  function pushOnKey(event: Parameters<NonNullable<SliderPrimitive.Root.Props["onKeyDownCapture"]>>[0]) {
+    onKeyDownCapture?.(event)
+    if (event.defaultPrevented || disabled || gap <= 0 || values.length !== 2) return
+    const thumbs = [...event.currentTarget.querySelectorAll("[data-slot=slider-thumb]")]
+    const index = thumbs.findIndex((thumb) => thumb.contains(event.target as Node))
+    if (index < 0) return
+    const deltas: Record<string, number> = {
+      ArrowRight: event.shiftKey ? largeStep : step,
+      ArrowUp: event.shiftKey ? largeStep : step,
+      ArrowLeft: event.shiftKey ? -largeStep : -step,
+      ArrowDown: event.shiftKey ? -largeStep : -step,
+      PageUp: largeStep,
+      PageDown: -largeStep,
+      End: max - values[index],
+      Home: min - values[index],
+    }
+    const delta = deltas[event.key] ?? 0
+    const [low, high] = values
+    let next: number[] | null = null
+    if (index === 0 && delta > 0 && low + delta > high - gap) {
+      const moved = Math.min(low + delta, max - gap)
+      next = [moved, Math.max(high, moved + gap)]
+    } else if (index === 1 && delta < 0 && high + delta < low + gap) {
+      const moved = Math.max(high + delta, min + gap)
+      next = [Math.min(low, moved - gap), moved]
+    }
+    if (!next) return
+    event.preventDefault()
+    event.stopPropagation()
+    if (next[0] === low && next[1] === high) return
+    setActive(index)
+    showRuler(false)
+    if (value === undefined) setInner(next)
+    onValueChange?.(next, {
+      reason: "keyboard",
+      event: event.nativeEvent,
+      cancel: () => {},
+      allowPropagation: () => {},
+      isCanceled: false,
+      isPropagationAllowed: false,
+      trigger: event.currentTarget,
+      activeThumbIndex: index,
+    })
+  }
+
   function handleCommit(next: number | readonly number[], details: SliderPrimitive.Root.CommitEventDetails) {
     let committed = toArray(next, min)
     // Marks are detents: a drag or a press lets go on the nearest one, with a small pop.
@@ -357,6 +413,10 @@ function Slider({
       max={max}
       orientation={orientation}
       disabled={disabled}
+      step={step}
+      largeStep={largeStep}
+      minStepsBetweenValues={gapSteps || undefined}
+      onKeyDownCapture={pushOnKey}
       thumbAlignment="center"
       onValueChange={handleChange}
       onValueCommitted={handleCommit}

@@ -97,7 +97,7 @@ function needsOf(path, self) {
 // The piece entries: name and description for each item, read from the
 // source of pieces.tsx (its demos are not loaded). A piece's item is the
 // one named after it, or else the one whose name ends in it or starts it
-// (Menu is dropdown-menu, Separator with label is separator), or else the
+// (Menu is dropdown-menu), or else the
 // first its code imports: the same rule as pieceItem in
 // src/app/get-started/install.ts.
 function pieceEntries() {
@@ -413,13 +413,19 @@ for (const block of blockEntries()) {
     continue
   }
   blockFiles.delete(`${block.slug}.tsx`)
+  // A block named like a piece file (Questionnaire, a piece until 3.0.0)
+  // takes over that item: adding it brings the piece's file and the block.
+  const pieceIndex = items.findIndex((item) => item.name === block.slug)
+  const piece = pieceIndex >= 0 ? items.splice(pieceIndex, 1)[0] : undefined
+  const needs = needsOf(block.file, block.slug)
   items.push({
     name: block.slug,
     type: "registry:block",
     title: block.name,
     description: block.description,
-    ...needsOf(block.file, block.slug),
-    files: [{ path: block.file, type: "registry:component", target: `@components/blocks/${block.slug}.tsx` }],
+    dependencies: [...new Set([...(piece?.dependencies ?? []), ...needs.dependencies])].sort(),
+    registryDependencies: [...new Set([...(piece?.registryDependencies ?? []), ...needs.registryDependencies])].sort(),
+    files: [...(piece?.files ?? []), { path: block.file, type: "registry:component", target: `@components/blocks/${block.slug}.tsx` }],
   })
 }
 for (const file of blockFiles) problems.push(`src/components/blocks/${file} has no entry in src/app/blocks/blocks.tsx`)

@@ -8,6 +8,7 @@ import {
   LoaderIcon,
   MagnetIcon,
   PauseCircleIcon,
+  SlideToStopIcon,
   PopoverIcon,
   PushTransitionIcon,
   RulerIcon,
@@ -32,6 +33,7 @@ import {
   ReducedMotionArt,
   ResizableArt,
   SidebarArt,
+  SlideToConfirmArt,
   SpinnersArt,
   SpringsArt,
   TicksArt,
@@ -55,6 +57,7 @@ import {
 } from "./stages"
 import { AnimatedIconsStage } from "./icon-lab"
 import { OverlayEntrancesStage } from "./overlay-lab"
+import { SlideToConfirmStage } from "./slide-lab"
 import { TimingTable } from "./timings"
 
 // The Motion section: one page per behaviour, in the sidebar's order. Every
@@ -223,7 +226,7 @@ thumb.animate([
 
 /* Track colour 320, hover 1.035 over --duration-quick.
    Reduced motion: no springs, no stretch, no squish. */`,
-    usedBy: ["slider", "range-slider", "switch"],
+    usedBy: ["slider", "switch"],
   },
   {
     slug: "genie",
@@ -471,7 +474,7 @@ if (reduce) setTheme(next)
    --duration-move on --ease-even, fading over the last
    --duration-quick; a swiped toast keeps going the way it was swiped.
    Reduced motion: a fade, in and out. */`,
-    usedBy: ["popover", "hover-card", "tooltip", "select", "combobox", "autocomplete", "context-menu", "popup", "navigation-menu", "dialog", "alert-dialog", "toast"],
+    usedBy: ["popover", "hover-card", "tooltip", "select", "combobox", "autocomplete", "context-menu", "inline-select", "navigation-menu", "dialog", "alert-dialog", "toast"],
   },
   {
     slug: "animated-icons",
@@ -501,6 +504,30 @@ import { Button } from "@/components/ui/button"
 // Copy to capture: the back square fades, the front square moves to the
 // centre and four corners draw in, 350 on the drum curve; back in a 100 fade.`,
     usedBy: ["animated-icon", "copy-button", "code-block"],
+  },
+  {
+    slug: "slide-to-confirm",
+    name: "Slide to Confirm",
+    title: "Slide to Confirm study",
+    icon: SlideToStopIcon,
+    why: "A study: a thumb dragged to the end confirms, on the Slider's rubber spring.",
+    Art: SlideToConfirmArt,
+    Stage: SlideToConfirmStage,
+    code: `/* A study, not a piece: the kit confirms a risky action with
+   Hold to Confirm (or Alert Dialog). The code lives with the
+   Motion pages, in src/app/motion/slide-to-confirm.tsx. */
+
+/* The thumb rides the Slider's rubber spring, in slider.tsx */
+import { rubber, Spring } from "@/components/ui/slider"
+const spring = new Spring(0, rubber.stiffness, rubber.damping, 0.001)
+
+/* Let go short of the end: the thumb springs back to the start,
+   the track's start a wall. Reach the end: the track fills and
+   the label turns to the done text. The grab offset is kept, so
+   the thumb never jumps under the finger. Keyboard: Enter or
+   Space takes hold, Arrow Right moves a quarter at a time.
+   Reduced motion: no spring, it goes straight back. */`,
+    usedBy: [{ href: "/library/hold-to-confirm", name: "Hold to Confirm, the piece to use" }],
   },
 ]
 

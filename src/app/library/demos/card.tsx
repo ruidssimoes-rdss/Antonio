@@ -49,7 +49,7 @@ function Dawn({ id }: { id: string }) {
 function CardDemo() {
   return (
     <>
-      <Row label="A Default">
+      <Row label="Default: a card that does something" id="default">
         <Card className="w-75 max-w-full">
           <CardHeader>
             <CardTitle>Ericeira, Saturday</CardTitle>
@@ -63,7 +63,7 @@ function CardDemo() {
           </CardFooter>
         </Card>
       </Row>
-      <Row label="B Plain">
+      <Row label="Plain: a card that only tells" id="plain">
         <Card look="plain" className="w-75 max-w-full">
           <CardHeader>
             <CardTitle>Ericeira, Saturday</CardTitle>
@@ -71,7 +71,35 @@ function CardDemo() {
           </CardHeader>
         </Card>
       </Row>
-      <Row label="C Icon">
+      <Row label="Section: a part of an app panel, no box" id="section-inside-an-app-panel">
+        <div className="w-140 max-w-full">
+          <Card look="section">
+            <CardHeader>
+              <CardTitle>Recent bookings</CardTitle>
+              <CardDescription>The last seven days, every school</CardDescription>
+              <CardAction>
+                <Button variant="ghost">View all</Button>
+              </CardAction>
+            </CardHeader>
+            <CardContent className="text-muted-foreground">104 bookings, 7 cancelled.</CardContent>
+          </Card>
+        </div>
+      </Row>
+      <Row label="Paper: a page in a preview" id="paper">
+        <div className="w-100 max-w-full">
+          <Card look="paper">
+            <div className="flex items-baseline justify-between gap-3">
+              <Text variant="strong">Maré Surf Schools, liability waiver</Text>
+              <Text variant="small">Page 1 of 2</Text>
+            </div>
+            <Text variant="reading">
+              I can swim 50 metres without help. I will follow the instructor, stay inside the area they set, and leave the
+              water when they say.
+            </Text>
+          </Card>
+        </div>
+      </Row>
+      <Row label="Slot: icon" id="icon">
         <Card className="w-75 max-w-full">
           <CardHeader>
             <CardTitle>Ericeira, Saturday</CardTitle>
@@ -86,7 +114,7 @@ function CardDemo() {
           </CardFooter>
         </Card>
       </Row>
-      <Row label="D Media">
+      <Row label="Slot: media" id="media">
         <Card className="w-100 max-w-full">
           <CardMedia>
             <Dawn id="card-d" />
@@ -100,18 +128,7 @@ function CardDemo() {
           </CardFooter>
         </Card>
       </Row>
-      <Row label="E Plain with media">
-        <Card look="plain" className="w-100 max-w-full">
-          <CardMedia>
-            <Dawn id="card-e" />
-          </CardMedia>
-          <CardHeader>
-            <CardTitle>Ericeira, Saturday</CardTitle>
-            <CardDescription>12 lessons booked, 3 on weather hold.</CardDescription>
-          </CardHeader>
-        </Card>
-      </Row>
-      <Row label="F With action and footer" id="with-action-and-footer">
+      <Row label="Slots: action and footer" id="with-action-and-footer">
         <Card className="w-100 max-w-full">
           <CardHeader>
             <CardTitle>Maré 2.4</CardTitle>
@@ -139,35 +156,18 @@ function CardDemo() {
           </CardFooter>
         </Card>
       </Row>
-      <Row label="G Section, inside an app panel" id="section-inside-an-app-panel">
-        <div className="w-140 max-w-full">
-          <Card look="section">
-            <CardHeader>
-              <CardTitle>Recent bookings</CardTitle>
-              <CardDescription>The last seven days, every school</CardDescription>
-              <CardAction>
-                <Button variant="ghost">View all</Button>
-              </CardAction>
-            </CardHeader>
-            <CardContent className="text-muted-foreground">104 bookings, 7 cancelled.</CardContent>
-          </Card>
-        </div>
+      <Row label="Plain with media" id="plain-with-media">
+        <Card look="plain" className="w-100 max-w-full">
+          <CardMedia>
+            <Dawn id="card-e" />
+          </CardMedia>
+          <CardHeader>
+            <CardTitle>Ericeira, Saturday</CardTitle>
+            <CardDescription>12 lessons booked, 3 on weather hold.</CardDescription>
+          </CardHeader>
+        </Card>
       </Row>
-      <Row label="H Paper, a page in a preview" id="paper">
-        <div className="w-100 max-w-full">
-          <Card look="paper">
-            <div className="flex items-baseline justify-between gap-3">
-              <Text variant="strong">Maré Surf Schools, liability waiver</Text>
-              <Text variant="small">Page 1 of 2</Text>
-            </div>
-            <Text variant="reading">
-              I can swim 50 metres without help. I will follow the instructor, stay inside the area they set, and leave the
-              water when they say.
-            </Text>
-          </Card>
-        </div>
-      </Row>
-      <Row label="I Selectable: a click selects, a double click or Enter opens" id="selectable">
+      <Row label="Selectable: a click selects, a double click or Enter opens" id="selectable">
         <SelectableCards />
       </Row>
     </>

@@ -12,18 +12,18 @@ import { growFromTrigger, useMergedRefs } from "@/components/ui/use-genie"
 import { useReducedMotionAttribute } from "@/components/ui/use-reduced-motion"
 import { useStageTheme } from "@/components/ui/stage-theme"
 
-// Popup: a short list that opens where it is clicked, with the current
+// Inline Select: a short list that opens where it is clicked, with the current
 // choice right under the pointer, for picking a value in place (a cell, a
 // word in a sentence). It is Select underneath (Base UI Select: listbox
 // roles, typeahead, Arrow keys, Enter, Escape, the current item focused on
 // open), with Select's own rows. Select can line its current row up with the
-// trigger, but only with the trigger's box; Popup anchors to the click point
+// trigger, but only with the trigger's box; InlineSelect anchors to the click point
 // instead, a virtual element, and moves the list so the current row's
 // centre sits on it. From the keyboard (Enter, Space or Arrow keys on the
 // trigger) the point is the trigger's centre. It grows from that point
 // (growFromTrigger in use-genie.ts): from 0.96 with a fade, in 150 and out 100.
 
-const Popup = SelectPrimitive.Root
+const InlineSelect = SelectPrimitive.Root
 
 // The trigger keeps the press point on itself (data-point-x and -y), where
 // the list's anchor reads it; a key press clears it.
@@ -32,7 +32,7 @@ const Popup = SelectPrimitive.Root
 // "button" reads as a button, for a title that opens a list (App Shell's
 // phone switcher): a ghost Button's hover and open fill, the text in the
 // text colour and a chevron after it.
-function PopupTrigger({
+function InlineSelectTrigger({
   className,
   children,
   onPointerDown,
@@ -42,7 +42,7 @@ function PopupTrigger({
 }: SelectPrimitive.Trigger.Props & { look?: "text" | "button" }) {
   return (
     <SelectPrimitive.Trigger
-      data-slot="popup-trigger"
+      data-slot="inline-select-trigger"
       onPointerDown={(event) => {
         event.currentTarget.dataset.pointX = String(event.clientX)
         event.currentTarget.dataset.pointY = String(event.clientY)
@@ -76,9 +76,9 @@ function PopupTrigger({
   )
 }
 
-const PopupValue = SelectPrimitive.Value
+const InlineSelectValue = SelectPrimitive.Value
 
-function PopupContent({ className, children, ref, ...props }: SelectPrimitive.Popup.Props) {
+function InlineSelectContent({ className, children, ref, ...props }: SelectPrimitive.Popup.Props) {
   const glide = useMenuGlide<HTMLDivElement>()
   const own = React.useRef<HTMLDivElement>(null)
   const popup = useMergedRefs(glide, own, ref)
@@ -90,7 +90,7 @@ function PopupContent({ className, children, ref, ...props }: SelectPrimitive.Po
   const anchor = React.useCallback(
     () => ({
       getBoundingClientRect: () => {
-        const trigger = document.querySelector<HTMLElement>("[data-slot=popup-trigger][data-popup-open]")
+        const trigger = document.querySelector<HTMLElement>("[data-slot=inline-select-trigger][data-popup-open]")
         const box = trigger?.getBoundingClientRect()
         const px = trigger?.dataset.pointX
         const py = trigger?.dataset.pointY
@@ -128,7 +128,7 @@ function PopupContent({ className, children, ref, ...props }: SelectPrimitive.Po
         <SelectPrimitive.Popup
           ref={popup}
           {...reducedScope}
-          data-slot="popup-content"
+          data-slot="inline-select-content"
           className={cn(
             "relative isolate z-50 max-h-(--available-height) min-w-36 overflow-x-hidden overflow-y-auto rounded-xl border border-popover-border bg-popover p-1.5 text-popover-foreground shadow-paper",
             growFromTrigger,
@@ -144,13 +144,13 @@ function PopupContent({ className, children, ref, ...props }: SelectPrimitive.Po
   )
 }
 
-const PopupItem = SelectItem
+const InlineSelectItem = SelectItem
 
 // A titled group of rows, as Select's: the title is a group label, not a row.
-function PopupGroup({ className, ...props }: SelectPrimitive.Group.Props) {
+function InlineSelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return <SelectGroup className={cn("p-0", className)} {...props} />
 }
 
-const PopupGroupLabel = SelectLabel
+const InlineSelectGroupLabel = SelectLabel
 
-export { Popup, PopupContent, PopupGroup, PopupGroupLabel, PopupItem, PopupTrigger, PopupValue }
+export { InlineSelect, InlineSelectContent, InlineSelectGroup, InlineSelectGroupLabel, InlineSelectItem, InlineSelectTrigger, InlineSelectValue }

@@ -56,6 +56,10 @@ const batch27 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch29 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
 
+// The 3.0.0 cleanup, 5 Dec 2026.
+const cleanup = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
+
 // Batch 32, 1 Dec 2026.
 const batch32 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-01", release: "0.1.0" }))
@@ -362,6 +366,30 @@ const marks: Mark[] = [
   // App Shell's tree opens a section on its own only when one of its pages
   // is current, not on the section's own index.
   ...blockAudit("updated", ["library/app-shell"]),
+  // The 3.0.0 cleanup: Questionnaire becomes a block, Slide to Confirm a
+  // Motion study, Popup is Inline Select; Slider takes the range gap,
+  // Separator the label, Card four surfaces, Drawer the bottom sheet only;
+  // the Ambient group; one row height for Item, Nav item and Attachment;
+  // the pick rule on the three text fields with suggestions.
+  ...cleanup("new", ["blocks/questionnaire", "motion/slide-to-confirm", "library/inline-select"]),
+  ...cleanup("updated", [
+    "library/slider",
+    "library/separator",
+    "library/card",
+    "library/drawer",
+    "library/sheet",
+    "library/marker",
+    "library/app-shell",
+    "library/glass-mark",
+    "library/halftone-field",
+    "library/orb",
+    "library/autocomplete",
+    "library/combobox",
+    "library/search-input",
+    "library/item",
+    "library/nav-item",
+    "library/attachment",
+  ]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where
