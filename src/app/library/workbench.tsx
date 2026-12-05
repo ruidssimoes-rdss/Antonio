@@ -12,14 +12,8 @@ import {
 } from "react"
 import { cn } from "cn"
 
-import {
-  ArrowUpRightIcon,
-  CodeIcon,
-  MonitorIcon,
-  MonitorWideIcon,
-  SmartphoneIcon,
-  TabletIcon,
-} from "@/components/icons"
+import { ArrowUpRightIcon, MonitorIcon } from "@/components/icons"
+import { CodeIcon, MonitorWideIcon, SmartphoneIcon, TabletIcon } from "@/components/site-icons"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
   CodeBlock,

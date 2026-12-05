@@ -1,4 +1,5 @@
-import { RocketIcon, Trash2Icon } from "@/components/icons"
+import { Trash2Icon } from "@/components/icons"
+import { RocketIcon } from "@/components/site-icons"
 
 import {
   AlertDialog,

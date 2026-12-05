@@ -1,10 +1,5 @@
-import {
-  ArrowDownIcon,
-  ArrowUpIcon,
-  BoldIcon,
-  ItalicIcon,
-  UnderlineIcon,
-} from "@/components/icons"
+import { ArrowDownIcon, ArrowUpIcon, BoldIcon, ItalicIcon } from "@/components/icons"
+import { UnderlineIcon } from "@/components/site-icons"
 
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 

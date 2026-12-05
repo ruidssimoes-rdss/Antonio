@@ -753,9 +753,52 @@ html[data-page-nav="back"]::view-transition-new(.page) {
   pointer-events: none;
 }
 
-/* Icon strokes draw at 1 CSS px at any icon size. */
+/* Icon strokes draw at 1.4 CSS px at any icon size. */
 .icon * {
   vector-effect: non-scaling-stroke;
+}
+
+/*
+  Icons draw in two layers. At rest the details (.i2) sit at 40% and the
+  parts marked .if are outlines. Hover lifts the details to full; an active
+  control (current page, pressed, selected, on) also fills those parts.
+*/
+.icon .i2 {
+  opacity: 0.4;
+}
+.icon .if {
+  fill: transparent;
+}
+.icon :is(.i2, .if) {
+  transition-property: opacity, fill;
+  transition-duration: var(--duration-quick);
+}
+:is(a, button, [role="menuitem"], [role="option"], [role="tab"]):is(:hover, [data-highlighted], [data-selected="true"]) .icon .i2,
+:is(
+    [aria-current="page"],
+    [aria-pressed="true"],
+    [aria-selected="true"],
+    [data-active="true"],
+    [data-state="active"],
+    [data-state="on"],
+    [data-state="checked"]
+  )
+  .icon
+  .i2 {
+  opacity: 1;
+}
+:is(
+    [aria-current="page"],
+    [aria-pressed="true"],
+    [aria-selected="true"],
+    [data-active="true"],
+    [data-state="active"],
+    [data-state="on"],
+    [data-state="checked"]
+  )
+  .icon
+  .if {
+  fill: currentColor;
 }
 
 /*

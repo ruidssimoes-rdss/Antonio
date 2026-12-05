@@ -13,14 +13,11 @@ import {
   AwardIcon,
   HistoryIcon,
   LayersIcon,
-  LayoutBentoIcon,
   LibraryIcon,
   MoreHorizontalIcon,
-  MotionRingIcon,
-  RocketIcon,
-  RulerIcon,
   type IconComponent,
 } from "@/components/icons"
+import { LayoutBentoIcon, MotionRingIcon, RocketIcon, RulerIcon } from "@/components/site-icons"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"

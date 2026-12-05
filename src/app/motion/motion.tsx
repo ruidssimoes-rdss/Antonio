@@ -1,5 +1,6 @@
 import type { ComponentType } from "react"
 
+import { type IconComponent } from "@/components/icons"
 import {
   CollapseLeftPanelIcon,
   EaseOutIcon,
@@ -17,8 +18,7 @@ import {
   ThemeToggleIcon,
   TimePickerIcon,
   TooltipInfoIcon,
-  type IconComponent,
-} from "@/components/icons"
+} from "@/components/site-icons"
 import { getPiece } from "@/app/library/pieces"
 
 import {

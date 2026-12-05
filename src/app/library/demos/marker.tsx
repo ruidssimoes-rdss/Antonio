@@ -1,4 +1,5 @@
-import { CheckIcon, CircleUserIcon, FileTextIcon, GitBranchIcon, SearchIcon } from "@/components/icons"
+import { CheckIcon, CircleUserIcon, FileTextIcon, SearchIcon } from "@/components/icons"
+import { GitBranchIcon } from "@/components/site-icons"
 
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
 import { Spinner } from "@/components/ui/spinner"

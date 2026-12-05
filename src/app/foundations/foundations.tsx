@@ -1,20 +1,22 @@
 import type { ComponentType } from "react"
 
 import {
-  ButtonIcon,
-  CheckboxCheckedIcon,
   CircleDashedIcon,
   CircleDotIcon,
-  CropRatioIcon,
-  GridViewIcon,
-  HorizontalRuleIcon,
   LayersIcon,
-  LayoutDashboardIcon,
   MoonIcon,
   PaletteIcon,
   TypeIcon,
   type IconComponent,
 } from "@/components/icons"
+import {
+  ButtonIcon,
+  CheckboxCheckedIcon,
+  CropRatioIcon,
+  GridViewIcon,
+  HorizontalRuleIcon,
+  LayoutDashboardIcon,
+} from "@/components/site-icons"
 
 import {
   ColourArt,

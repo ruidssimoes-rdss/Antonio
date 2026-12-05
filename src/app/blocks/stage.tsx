@@ -6,16 +6,8 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, typ
 import { useTheme } from "next-themes"
 import { cn } from "cn"
 
-import {
-  ArrowUpRightIcon,
-  CheckIcon,
-  MonitorIcon,
-  MoonIcon,
-  PromptIcon,
-  SmartphoneIcon,
-  SunIcon,
-  TabletIcon,
-} from "@/components/icons"
+import { ArrowUpRightIcon, CheckIcon, MonitorIcon, MoonIcon, SunIcon } from "@/components/icons"
+import { PromptIcon, SmartphoneIcon, TabletIcon } from "@/components/site-icons"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { useCopied } from "@/components/ui/copy-button"
 import {

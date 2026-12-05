@@ -78,7 +78,7 @@ function FilledMore() {
 
 function IconsPage() {
   const values = iconsValues()
-  const { names, references, unused, grid, stroke, nonScaling, hidden, sizes, inButton, inRow, line, buttons } = values
+  const { names, kitCount, references, unused, grid, stroke, nonScaling, hidden, sizes, inButton, inRow, line, buttons } = values
   const count = names.length
   const short = (name: string) => name.replace(/Icon$/, "")
   const defaultSize = sizes.find(({ px }) => px === inButton.icon)
@@ -88,7 +88,7 @@ function IconsPage() {
     <FoundationPage>
       <PageHead
         title="Icons"
-        intro={`One icon set, drawn on a ${grid} grid, strokes always ${stroke}px at any size. ${count} icons live in icons.tsx; import them by name, never paste an svg.`}
+        intro={`One icon set, drawn on a ${grid} grid, strokes always ${stroke}px at any size. ${kitCount} come with the pieces in icons.tsx; the other ${count - kitCount} are the site's own. Each draws in two layers: the details sit at 40% at rest and lift on hover, and on an active control one part also fills. Import them by name, never paste an svg.`}
         facts={[
           { label: "Icons", value: count },
           { label: "Grid", value: grid },
@@ -98,7 +98,7 @@ function IconsPage() {
 
       <Section
         title="Every icon"
-        caption={`Rendered from icons.tsx, not redrawn. ${
+        caption={`Rendered from icons.tsx and site-icons.tsx, not redrawn. ${
           unused.length === 0
             ? "Every icon has a reference."
             : `${unused.length} ${unused.length === 1 ? "has" : "have"} no references: ${joinNames(unused.map(short))}.`

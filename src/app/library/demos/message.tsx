@@ -1,13 +1,11 @@
+import { CopyIcon, MoreHorizontalIcon, TrashIcon } from "@/components/icons"
 import {
-  CopyIcon,
   ForwardIcon,
   MessagePinIcon,
   MessageReplyIcon,
-  MoreHorizontalIcon,
   RefreshCcwIcon,
   SmilePlusIcon,
-  TrashIcon,
-} from "@/components/icons"
+} from "@/components/site-icons"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"

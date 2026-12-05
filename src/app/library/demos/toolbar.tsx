@@ -3,22 +3,24 @@
 import * as React from "react"
 
 import {
-  AlignCenterIcon,
-  AlignLeftIcon,
-  AlignRightIcon,
   BoldIcon,
   CalendarCheckIcon,
   ChevronDownIcon,
-  CodeIcon,
   ItalicIcon,
   LinkIcon,
   MessagesIcon,
   SchoolIcon,
   SettingsIcon,
-  UnderlineIcon,
   UsersIcon,
   WalletIcon,
 } from "@/components/icons"
+import {
+  AlignCenterIcon,
+  AlignLeftIcon,
+  AlignRightIcon,
+  CodeIcon,
+  UnderlineIcon,
+} from "@/components/site-icons"
 import {
   DropdownMenu,
   DropdownMenuContent,

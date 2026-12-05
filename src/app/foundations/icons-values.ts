@@ -4,8 +4,8 @@ import { join } from "node:path"
 import { theme } from "./theme"
 import { sources } from "./uses"
 
-// The Icons page's facts, read at build time: the set from icons.tsx (one
-// entry per drawing, aliases folded into the drawing they name), the grid
+// The Icons page's facts, read at build time: the set from icons.tsx and
+// site-icons.tsx (one entry per drawing, aliases folded into the drawing they name), the grid
 // and stroke from the Icon base and globals.css, each icon's references in
 // src (imports included, icons.tsx and the Foundations pages left out), the
 // explicit uses of each icon size, the icon in a Button from button.tsx and
@@ -81,6 +81,7 @@ const iconSizes = [
 
 function iconsValues() {
   const icons = read("src/components/icons.tsx")
+  const siteIcons = read("src/components/site-icons.tsx")
   const button = read("src/components/ui/button.tsx")
   const globals = read("src/app/globals.css")
   // dropdown-menu.tsx is a client module: read its row classes as text.
@@ -89,18 +90,24 @@ function iconsValues() {
 
   // The set: every exported name, folded onto the drawings. A drawing is a
   // function in icons.tsx; an alias is const XIcon = CloseIcon.
-  const exported = found(icons, /export \{([^}]*)\}/, "the export list")[1]
-    .split(",")
-    .map((name) => name.trim())
-    .filter((name) => /^\w+Icon$/.test(name))
-  const drawn = new Set([...icons.matchAll(/^function (\w+Icon)\(/gm)].map((match) => match[1]))
-  const aliases = new Map([...icons.matchAll(/^const (\w+Icon) = (\w+Icon)$/gm)].map((match) => [match[1], match[2]]))
+  // Both files: icons.tsx ships with the pieces, site-icons.tsx is the site's own.
+  const exportsOf = (text: string) =>
+    found(text, /^export \{([^}]*)\}/m, "the export list")[1]
+      .split(",")
+      .map((name) => name.trim())
+      .filter((name) => /^\w+Icon$/.test(name))
+  const exported = [...exportsOf(icons), ...exportsOf(siteIcons)]
+  const kit = new Set(exportsOf(icons))
+  const both = icons + siteIcons
+  const drawn = new Set([...both.matchAll(/^function (\w+Icon)\(/gm)].map((match) => match[1]))
+  const aliases = new Map([...both.matchAll(/^const (\w+Icon) = (\w+Icon)$/gm)].map((match) => [match[1], match[2]]))
   // A to Z by the name shown (without Icon), so Calendar comes before
   // CalendarCheck.
   const shown = (name: string) => name.replace(/Icon$/, "")
   const names = exported.filter((name) => drawn.has(name)).sort((a, b) => shown(a).localeCompare(shown(b)))
 
-  const files = sources().filter(({ path }) => path !== join("src", "components", "icons.tsx"))
+  const iconFiles = [join("src", "components", "icons.tsx"), join("src", "components", "site-icons.tsx")]
+  const files = sources().filter(({ path }) => !iconFiles.includes(path))
   const references: Record<string, number> = {}
   for (const name of names) references[name] = 0
   for (const { text } of files) {
@@ -153,6 +160,7 @@ function iconsValues() {
 
   return {
     names,
+    kitCount: names.filter((name) => kit.has(name)).length,
     references,
     unused,
     grid,

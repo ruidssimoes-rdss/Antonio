@@ -3,18 +3,19 @@
 import { useState } from "react"
 import { cn } from "cn"
 
-import * as iconSet from "@/components/icons"
+import * as kitIcons from "@/components/icons"
 import type { IconComponent } from "@/components/icons"
+import * as siteIcons from "@/components/site-icons"
 import { useCopied } from "@/components/ui/copy-button"
 import { SearchInput } from "@/components/ui/search-input"
 
-// Every icon in src/components/icons.tsx, A to Z, one tile per drawing
+// Every icon in src/components/icons.tsx and site-icons.tsx, A to Z, one tile per drawing
 // (names from the page's build time read, so an alias such as XIcon does
 // not show twice): the Search Input filters by name as typed, the count says
 // how many show, and a click copies the component's name. The name reads
 // Copied for 1.5 seconds, with a polite live region, as Copy Button does
 // (its own helper). Hover or focus shows the tile's references in src.
-const set = iconSet as unknown as Record<string, IconComponent>
+const set = { ...kitIcons, ...siteIcons } as unknown as Record<string, IconComponent>
 
 function IconBrowser({ names, references, note }: { names: string[]; references: Record<string, number>; note: string }) {
   const [query, setQuery] = useState("")

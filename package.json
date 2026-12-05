@@ -18,7 +18,8 @@
     "registry:build": "node scripts/registry.mjs",
     "check:blocks": "node scripts/check-blocks.mjs",
     "check:merge": "node scripts/check-merge.mjs",
-    "brand:export": "node scripts/brand-export.mjs"
+    "brand:export": "node scripts/brand-export.mjs",
+    "icons:build": "node scripts/build-icons.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -51,6 +52,7 @@
     "pixelmatch": "^8.0.0",
     "playwright": "^1.65.1",
     "pngjs": "^7.0.0",
+    "svgo": "^4.1.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

@@ -1,4 +1,5 @@
-import { BoldIcon, BookmarkIcon, ItalicIcon, UnderlineIcon } from "@/components/icons"
+import { BoldIcon, ItalicIcon } from "@/components/icons"
+import { BookmarkIcon, UnderlineIcon } from "@/components/site-icons"
 
 import { Toggle } from "@/components/ui/toggle"
 

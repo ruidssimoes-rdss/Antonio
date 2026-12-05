@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { LayoutListIcon } from "@/components/icons"
+import { LayoutListIcon } from "@/components/site-icons"
 import { Badge } from "@/components/ui/badge"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"

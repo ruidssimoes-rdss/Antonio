@@ -1,10 +1,5 @@
-import {
-  FileSearchIcon,
-  FileTextIcon,
-  FileWarningIcon,
-  TagIcon,
-  TerminalIcon,
-} from "@/components/icons"
+import { FileSearchIcon, FileTextIcon, TagIcon, TerminalIcon } from "@/components/icons"
+import { FileWarningIcon } from "@/components/site-icons"
 
 import {
   Trace,
