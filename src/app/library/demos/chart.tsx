@@ -1,12 +1,14 @@
 "use client"
 
-import { Bar, BarChart, CartesianGrid, Line, LineChart, XAxis } from "recharts"
+import { AreaChart, Bar, BarChart, CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
 
 import * as React from "react"
 
 import {
+  ChartArea,
   ChartBar,
   ChartContainer,
+  ChartStrip,
   ChartHeatmap,
   ChartMatrix,
   ChartLegend,
@@ -16,6 +18,7 @@ import {
   useChartAnimation,
   type ChartConfig,
   type ChartMatrixColumn,
+  type ChartStripPart,
 } from "@/components/ui/chart"
 
 import { Row } from "./row"
@@ -110,6 +113,54 @@ const monthColumns: ChartMatrixColumn[] = [3200, 4100, 6900, 9800, 14200, 19800,
   note: value < 0 ? "Board fleet renewed" : undefined,
 }))
 
+// Bookings by week for the last 12 weeks, web and iOS stacked.
+const weeklyData = [
+  { week: "14 Sep", web: 58, ios: 41 },
+  { week: "21 Sep", web: 52, ios: 44 },
+  { week: "28 Sep", web: 47, ios: 39 },
+  { week: "5 Oct", web: 40, ios: 36 },
+  { week: "12 Oct", web: 36, ios: 31 },
+  { week: "19 Oct", web: 31, ios: 30 },
+  { week: "26 Oct", web: 24, ios: 22 },
+  { week: "2 Nov", web: 20, ios: 19 },
+  { week: "9 Nov", web: 17, ios: 18 },
+  { week: "16 Nov", web: 16, ios: 15 },
+  { week: "23 Nov", web: 18, ios: 17 },
+  { week: "30 Nov", web: 21, ios: 19 },
+]
+
+// Takings by month, lessons, board hire and shop stacked.
+const takingsData = [
+  { month: "Jun", lessons: 14.2, hire: 3.1, shop: 1.2 },
+  { month: "Jul", lessons: 19.8, hire: 4.6, shop: 1.9 },
+  { month: "Aug", lessons: 24.6, hire: 5.2, shop: 2.4 },
+  { month: "Sep", lessons: 18.4, hire: 3.9, shop: 1.6 },
+  { month: "Oct", lessons: 9.9, hire: 2.1, shop: 0.9 },
+  { month: "Nov", lessons: 5.6, hire: 1.2, shop: 0.7 },
+]
+
+const takingsConfig = {
+  lessons: { label: "Lessons", color: "var(--chart-5)" },
+  hire: { label: "Board hire", color: "var(--chart-1)" },
+  shop: { label: "Shop", color: "var(--chart-7)" },
+} satisfies ChartConfig
+
+// Where November's 412 bookings came from.
+const sources: ChartStripPart[] = [
+  { key: "app", label: "Maré app", value: 198 },
+  { key: "web", label: "Website", value: 121 },
+  { key: "desk", label: "Front desk", value: 54 },
+  { key: "partners", label: "Hotels and hostels", value: 36 },
+  { key: "phone", label: "Phone", value: 3 },
+]
+
+// Seats in Saturday's slots: taken, held for weather, free.
+const seats: ChartStripPart[] = [
+  { key: "taken", label: "Taken", value: 38 },
+  { key: "held", label: "Held for weather", value: 9, token: "cobalt" },
+  { key: "free", label: "Free", value: 17, token: "track" },
+]
+
 function ChartDemo() {
   const lessonsMove = useChartAnimation(lessonsData)
   const bookingsMove = useChartAnimation(bookingsData)
@@ -184,6 +235,57 @@ function ChartDemo() {
           <ChartBar dataKey="revenue" highlight={27} />
         </BarChart>
       </ChartContainer>
+    </Row>
+    <Row label="Area, bookings per week, stacked" id="area">
+      <ChartContainer config={bookingsConfig} className="h-64 w-full max-w-xl">
+        <AreaChart accessibilityLayer data={weeklyData} margin={{ left: 12, right: 12 }}>
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="week" tickLine={false} axisLine={false} tickMargin={8} interval={2} />
+          <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
+          <ChartLegend content={<ChartLegendContent />} />
+          <ChartArea dataKey="ios" stackId="bookings" />
+          <ChartArea dataKey="web" stackId="bookings" />
+        </AreaChart>
+      </ChartContainer>
+    </Row>
+    <Row label="Area, one series" id="area-single">
+      <ChartContainer config={{ web: { label: "Web", color: "var(--chart-5)" } }} className="h-40 w-full max-w-xl">
+        <AreaChart accessibilityLayer data={weeklyData} margin={{ left: 12, right: 12 }}>
+          <XAxis dataKey="week" tickLine={false} axisLine={false} tickMargin={8} interval={3} />
+          <ChartTooltip cursor={false} content={<ChartTooltipContent hideIndicator />} />
+          <ChartArea dataKey="web" />
+        </AreaChart>
+      </ChartContainer>
+    </Row>
+    <Row label="Stacked bar, takings by month" id="stacked-bar">
+      <ChartContainer config={takingsConfig} className="h-64 w-full max-w-xl">
+        <BarChart accessibilityLayer data={takingsData}>
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} />
+          <YAxis tickLine={false} axisLine={false} width={40} tickFormatter={(value: number) => `€${value}k`} />
+          <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+          <ChartLegend content={<ChartLegendContent />} />
+          <ChartBar dataKey="lessons" stackId="takings" fill="var(--color-lessons)" corners="none" />
+          <ChartBar dataKey="hire" stackId="takings" fill="var(--color-hire)" corners="none" />
+          <ChartBar dataKey="shop" stackId="takings" fill="var(--color-shop)" />
+        </BarChart>
+      </ChartContainer>
+    </Row>
+    <Row label="Strip, where bookings came from" id="strip">
+      <ChartStrip
+        className="max-w-md"
+        parts={sources}
+        summary="November's 412 bookings by source: the app 198, the website 121, the front desk 54, hotels and hostels 36, phone 3"
+        total={
+          <>
+            <span>November, by source</span>
+            <span className="text-foreground tabular-nums">412 bookings</span>
+          </>
+        }
+      />
+    </Row>
+    <Row label="Strip, bar only, with its own colours" id="strip-bar">
+      <ChartStrip className="max-w-md" parts={seats} legend={false} summary="Saturday's 64 seats: 38 taken, 9 held for weather, 17 free" />
     </Row>
     <Row label="Line, bookings per platform">
       <ChartContainer config={bookingsConfig} className="h-64 w-full max-w-xl">

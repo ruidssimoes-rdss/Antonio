@@ -5,6 +5,12 @@ import { cn } from "cn"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 import { AsteriskIcon, WavesIcon, AlignCenterIcon, AlignLeftIcon, AlignRightIcon, ArrowLeftIcon, BoldIcon, BookOpenIcon, BookmarkIcon, BoxIcon, CalendarIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon, CircleCheckIcon, CircleDashedIcon, CircleDotIcon, CircleUserIcon, CopyIcon, DownloadIcon, FileCodeIcon, FileIcon, FileTextIcon, FileWarningIcon, HomeIcon, InfoIcon, ItalicIcon, LayersIcon, LibraryIcon, MoreHorizontalIcon, PaletteIcon, PencilIcon, PlusIcon, RefreshCwIcon, SchoolIcon, SearchIcon, TagIcon, TrashIcon, Trash2Icon, TriangleAlertIcon, UnderlineIcon, UserIcon, WalletIcon, XIcon } from "@/components/icons"
 import { Tile, TileIcon } from "@/components/tile"
+import { Prose } from "@/components/ui/prose"
+import { Inspector, InspectorItem } from "@/components/ui/inspector"
+import { SwatchPicker, swatchSets } from "@/components/ui/swatch-picker"
+import { NotificationList } from "@/components/ui/notification-inbox"
+import { ShortcutKeys } from "@/components/ui/shortcut-sheet"
+import { StatusDot as StatusDotE } from "@/components/ui/status-dot"
 import { Badge } from "@/components/ui/badge"
 import { BrandMark } from "@/components/ui/brand-mark"
 import { Text } from "@/components/ui/text"
@@ -13,7 +19,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { menuLabel, menuPaper, menuRow, menuSeparator, menuShortcut } from "@/components/ui/dropdown-menu"
 import { Label } from "@/components/ui/label"
-import { rubber, Slider, Spring } from "@/components/ui/slider"
+import { Slider } from "@/components/ui/slider"
 import { Spinner } from "@/components/ui/spinner"
 import { Orb } from "@/components/ui/orb"
 import { Switch } from "@/components/ui/switch"
@@ -47,6 +53,7 @@ import { Popover, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigge
 import { DataTable, createDataTableColumns, dataTableSelectColumn } from "@/components/ui/data-table"
 import { DatePicker } from "@/components/ui/date-picker"
 import { PeriodPicker } from "@/components/ui/period-picker"
+import { DensityStrip } from "@/components/ui/density-strip"
 import { GlassMark } from "@/components/ui/glass-mark"
 import { HalftoneField } from "@/components/ui/halftone-field"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
@@ -74,9 +81,7 @@ import { PageHeader, PageHeaderActions, PageHeaderContent, PageHeaderDescription
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination"
 import { PasswordInput } from "@/components/ui/password-input"
 import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress"
-import { Questionnaire, QuestionnaireChoice, QuestionnaireChoices, QuestionnaireItem, QuestionnaireTitle } from "@/components/ui/questionnaire"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { RangeSlider } from "@/components/ui/range-slider"
 import { PromptBox } from "@/components/ui/prompt-box"
 import { Rating } from "@/components/ui/rating"
 import { RollingCounter } from "@/components/ui/rolling-counter"
@@ -1157,6 +1162,25 @@ function DatePickerMini({ awake }: MiniatureProps) {
   )
 }
 
+// Density strip -----------------------------------------------------------------
+
+// Five weeks of days, busier at weekends. Awake: the window moves a week on.
+const densityBins = Array.from({ length: 35 }, (_, i) => ({
+  date: new Date(2026, 9, 1 + i),
+  count: [3, 2, 4, 3, 5, 9, 8][i % 7] - (i > 10 && i < 17 ? 2 : 0),
+}))
+
+function DensityStripMini({ awake }: MiniatureProps) {
+  return (
+    <DensityStrip
+      aria-label="Bookings by day"
+      className="w-64"
+      bins={densityBins}
+      value={awake ? { from: new Date(2026, 9, 15), to: new Date(2026, 9, 28) } : { from: new Date(2026, 9, 8), to: new Date(2026, 9, 21) }}
+    />
+  )
+}
+
 // Description list ------------------------------------------------------------
 
 // A booking's details in two columns. Static.
@@ -1730,6 +1754,7 @@ function MenubarMini({ awake }: MiniatureProps) {
 const miniaturesB: Record<string, ComponentType<{ awake: boolean }>> = {
   "data-table": DataTableMini,
   "date-picker": DatePickerMini,
+  "density-strip": DensityStripMini,
   "description-list": DescriptionListMini,
   diff: DiffMini,
   drawer: DrawerMini,
@@ -2069,26 +2094,6 @@ function ProgressMini({ awake }: MiniaturePropsC) {
   )
 }
 
-// One question with two choices. Awake: the answer moves from Beginner to
-// Improver.
-function QuestionnaireMini({ awake }: MiniaturePropsC) {
-  return (
-    <Questionnaire defaultItem="lesson" className="w-72">
-      <QuestionnaireItem name="lesson" required>
-        <QuestionnaireTitle>Which lesson suits the group best?</QuestionnaireTitle>
-        <QuestionnaireChoices>
-          <QuestionnaireChoice value="beginner" checked={!awake}>
-            Beginner
-          </QuestionnaireChoice>
-          <QuestionnaireChoice value="improver" checked={awake}>
-            Improver
-          </QuestionnaireChoice>
-        </QuestionnaireChoices>
-      </QuestionnaireItem>
-    </Questionnaire>
-  )
-}
-
 // Three lessons. Awake: the pick moves from Beginner to Improver.
 function RadioGroupMini({ awake }: MiniaturePropsC) {
   return (
@@ -2100,16 +2105,6 @@ function RadioGroupMini({ awake }: MiniaturePropsC) {
         </div>
       ))}
     </RadioGroup>
-  )
-}
-
-// Lesson price between two thumbs. Awake: they spring in from 20 and 80 to
-// 30 and 70.
-function RangeSliderMini({ awake }: MiniaturePropsC) {
-  return (
-    <div className="w-56">
-      <RangeSlider label="Lesson price" value={awake ? [30, 70] : [20, 80]} format={(v) => `€${v}`} />
-    </div>
   )
 }
 
@@ -2281,9 +2276,7 @@ const miniaturesC: Record<string, ComponentType<{ awake: boolean }>> = {
   "period-picker": PeriodPickerMini,
   popover: PopoverMini,
   progress: ProgressMini,
-  questionnaire: QuestionnaireMini,
   "radio-group": RadioGroupMini,
-  "range-slider": RangeSliderMini,
   rating: RatingMini,
   resizable: ResizableMini,
   "scroll-area": ScrollAreaMini,
@@ -2351,17 +2344,6 @@ const noteD =
   "Maré 2.4 brings group bookings to every school on the coast: up to eight students in one go, a Beginner, Improver or Private lesson, boards and wetsuits in each size, and one payment. Payouts to schools go out each Monday."
 
 // Miniatures ------------------------------------------------------------------
-
-// Static: two lines of copy split by a centred "or".
-function SeparatorWithLabelMini() {
-  return (
-    <div className="flex w-64 flex-col gap-4 text-sm">
-      <p>Sign in with the code sent to Tomás Amaro.</p>
-      <Separator label="or" />
-      <p>Use a passkey on this device.</p>
-    </div>
-  )
-}
 
 // Drawn open, static: a page with the sheet open on the right. Overlay and
 // panel classes from sheet.tsx (SheetOverlay, SheetContent side right, its
@@ -2791,7 +2773,6 @@ function TruncateMini() {
 }
 
 const miniaturesD: Record<string, ComponentType<{ awake: boolean }>> = {
-  "separator-with-label": SeparatorWithLabelMini,
   sheet: SheetMini,
   sidebar: SidebarMini,
   skeleton: SkeletonMini,
@@ -2894,71 +2875,6 @@ function ImageCompareMini({ awake }: MiniatureProps) {
   )
 }
 
-// Drawn with the classes from slide-to-confirm.tsx (the real one only moves
-// under a hand). Awake: the thumb travels just past halfway, then is let go
-// and springs back on the Slider's rubber spring, as the real one does.
-function SlideToConfirmMini({ awake }: MiniatureProps) {
-  const [progress, setProgress] = useState(0)
-
-  useEffect(() => {
-    if (!awake) return
-    const spring = new Spring(0, rubber.stiffness, rubber.damping, 0.001)
-    const reach = 0.55
-    const travel = 450
-    const start = performance.now()
-    let last = start
-    let letGo = false
-    let frame = 0
-    const tick = (now: number) => {
-      if (!letGo) {
-        const t = Math.min(1, (now - start) / travel)
-        spring.value = reach * (1 - (1 - t) ** 3)
-        setProgress(spring.value)
-        // A short hold at the far point, then the hand lets go.
-        if (now - start >= travel + 150) {
-          letGo = true
-          spring.target = 0
-          last = now
-        }
-      } else {
-        spring.step(Math.min(0.05, (now - last) / 1000))
-        last = now
-        // The track's start is a wall, as in the real one.
-        if (spring.value < 0) {
-          spring.value = 0
-          spring.velocity = 0
-        }
-        setProgress(spring.settled ? 0 : spring.value)
-        if (spring.settled) return
-      }
-      frame = requestAnimationFrame(tick)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [awake])
-
-  return (
-    <div className="relative h-7 w-72 overflow-hidden rounded-md bg-muted">
-      <span
-        style={{ width: `calc(${progress} * (100% - 36px) + 36px)` }}
-        className="absolute inset-y-0 left-0 rounded-md bg-selected"
-      />
-      <span
-        style={{ opacity: Math.max(0, 1 - progress * 1.6) }}
-        className="absolute inset-0 flex items-center justify-center gap-1.5 pl-7 text-sm text-muted-foreground"
-      >
-        Slide to send the payouts
-      </span>
-      <div
-        style={{ left: `calc(2px + ${progress} * (100% - 36px))` }}
-        className="absolute top-0.5 z-10 flex h-6 w-8 items-center justify-center rounded-thumb bg-background shadow-thumb dark:bg-foreground"
-      >
-        <ChevronRightIcon className="size-4 text-muted-foreground dark:text-background" />
-      </div>
-    </div>
-  )
-}
-
 // Drawn with the classes from hold-to-confirm.tsx on the real Button (the
 // real one only fills under a held press). Awake: the fill sweeps half way
 // at the hold's even pace (1.2s for all of it), then drains, 300 on the
@@ -3011,10 +2927,10 @@ function ContextMeterMini({ awake }: MiniatureProps) {
 }
 
 // Drawn open, static: a booking row with its level trigger at the end (the
-// classes from popup.tsx), and the list opened on it with Select's rows, the
+// classes from inline-select.tsx), and the list opened on it with Select's rows, the
 // current level's row centred on the trigger, as the real one opens under
 // the pointer.
-function PopupMini() {
+function InlineSelectMini() {
   const row = "relative flex h-(--size-row) w-full items-center gap-2.5 rounded-md pr-8 pl-2 text-sm"
   const levels = ["Beginner", "Improver", "Intermediate", "Advanced"]
   return (
@@ -3121,6 +3037,106 @@ function AnimatedIconMini({ awake }: MiniatureProps) {
   )
 }
 
+// Part E: the review's new pieces, 5 Dec 2026 -----------------------------------
+
+// A short answer: a heading, a line, a list. Static.
+function ProseMini() {
+  return (
+    <Prose size="sm" className="w-56">
+      <h2>Saturday at Ribeira</h2>
+      <p>
+        Swell drops to <strong>1.2 m</strong>, so the improvers move to <code>10:30</code>.
+      </p>
+      <ul>
+        <li>6 of 8 places taken</li>
+        <li>Board hire open all day</li>
+      </ul>
+    </Prose>
+  )
+}
+
+// A slot's properties, drawn at rest (the values are plain text). Awake:
+// the hover fills the Status row, as pointing at it does.
+function InspectorMini({ awake }: { awake: boolean }) {
+  const value = "-mx-2 flex h-(--size-row) min-w-0 items-center gap-2 rounded-lg px-2 text-foreground transition-colors duration-quick"
+  return (
+    <Inspector className="w-64">
+      <InspectorItem label="Status">
+        <span className={cn(value, awake && "bg-muted")}>
+          <StatusDotE tone="success" />
+          Open
+          <ChevronDownIcon className={cn("ms-auto size-3.5 text-muted-foreground opacity-0 transition-opacity duration-quick", awake && "opacity-100")} />
+        </span>
+      </InspectorItem>
+      <InspectorItem label="Date">
+        <span className={cn(value, "tabular-nums")}>Sat 5 Dec 2026</span>
+      </InspectorItem>
+      <InspectorItem label="Instructor">
+        <span className={value}>Ana Vieira</span>
+      </InspectorItem>
+      <InspectorItem label="Level">
+        <span className={value}>Improver</span>
+      </InspectorItem>
+    </Inspector>
+  )
+}
+
+// The inks. Awake: the choice moves from Slate to Ink.
+function SwatchPickerMini({ awake }: { awake: boolean }) {
+  return <SwatchPicker aria-label="Tag colour" className="w-56 justify-center" swatches={swatchSets.inks} value={awake ? "swatch-1" : "swatch-2"} tabIndex={-1} />
+}
+
+// Drawn open, static: the popover paper with two rows, one unread.
+function NotificationInboxMini() {
+  const now = new Date(2026, 11, 5, 9, 40)
+  return (
+    <div className="flex w-72 flex-col rounded-xl border border-popover-border bg-popover text-popover-foreground shadow-paper">
+      <div className="flex h-10 items-center gap-2 border-b border-popover-border px-4">
+        <span className="text-sm font-medium">Notifications</span>
+        <span className="text-sm text-muted-foreground">1 unread</span>
+      </div>
+      <NotificationList
+        className="p-1.5"
+        now={now}
+        notifications={[
+          { id: "a", title: "Weather hold at Ribeira", description: "Two afternoon slots held.", time: new Date(2026, 11, 5, 7, 5) },
+          { id: "b", title: "New booking: private lesson", time: new Date(2026, 11, 4, 18, 12), read: true },
+        ]}
+      />
+    </div>
+  )
+}
+
+// Drawn open, static: the dialog's paper with three shortcuts.
+function ShortcutSheetMini() {
+  const rows: [string, string[] | string[][]][] = [
+    ["Search", ["⌘", "K"]],
+    ["Fold the sidebar", ["⌘", "B"]],
+    ["Inbox", [["G"], ["I"]]],
+  ]
+  return (
+    <div className="flex w-64 flex-col gap-2 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10">
+      <span className="font-medium">Keyboard shortcuts</span>
+      <div className="flex flex-col">
+        {rows.map(([label, keys]) => (
+          <div key={label} className="flex h-(--size-row) items-center gap-3">
+            <span className="flex-1 truncate">{label}</span>
+            <ShortcutKeys keys={keys} />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const miniaturesE: Record<string, ComponentType<{ awake: boolean }>> = {
+  prose: ProseMini,
+  inspector: InspectorMini,
+  "swatch-picker": SwatchPickerMini,
+  "notification-inbox": NotificationInboxMini,
+  "shortcut-sheet": ShortcutSheetMini,
+}
+
 const miniatures: Record<string, Miniature> = {
   "animated-icon": AnimatedIconMini,
   "app-shell": AppShellMini,
@@ -3128,6 +3144,7 @@ const miniatures: Record<string, Miniature> = {
   ...miniaturesB,
   ...miniaturesC,
   ...miniaturesD,
+  ...miniaturesE,
   badge: BadgeMini,
   button: ButtonMini,
   checkbox: CheckboxMini,
@@ -3141,10 +3158,9 @@ const miniatures: Record<string, Miniature> = {
   switch: SwitchMini,
   "rolling-counter": RollingCounterMini,
   "image-compare": ImageCompareMini,
-  "slide-to-confirm": SlideToConfirmMini,
   "hold-to-confirm": HoldToConfirmMini,
   "context-meter": ContextMeterMini,
-  popup: PopupMini,
+  "inline-select": InlineSelectMini,
   "prompt-box": PromptBoxMini,
 }
 

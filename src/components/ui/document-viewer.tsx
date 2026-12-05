@@ -6,6 +6,7 @@ import { cn } from "cn"
 import { MaximizeIcon, RotateCwIcon, ZoomInIcon, ZoomOutIcon } from "@/components/icons"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Lightbox, LightboxTrigger } from "@/components/ui/lightbox"
+import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 
 // Document Viewer: a scanned document's pages, one under the other, with a
 // toolbar pinned over them. The toolbar: the page count at the start, then
@@ -18,6 +19,13 @@ import { Lightbox, LightboxTrigger } from "@/components/ui/lightbox"
 // image, or a canvas the app draws a PDF page on) with its own width and
 // height, so turning it keeps its shape. Made for the docked aside of App
 // Shell (width "half"): the toolbar sticks to the top of the aside's body.
+// marks (added, for a record checked against its document): boxes drawn
+// over a page in the page's own units, a figure that does not match, in
+// the warning tone at 10 percent with a 1px edge. activeMark picks one: its
+// fill and edge step up, and the viewer scrolls it to the middle of the
+// view (smooth, at once with reduced motion), and says which page it is on.
+// A mark turns with its page. onMarkSelect makes the marks buttons, so a
+// press on the document picks the line it belongs to.
 
 type DocumentPage = {
   id: string
@@ -39,6 +47,20 @@ const documentViewerLabels = {
   rotate: "Rotate",
   fullScreen: "Full screen",
   pageTitle: "Page {number}",
+  markShown: "{label}, on page {number}",
+}
+
+// A box over a page, in the page's own units (as its width and height).
+type DocumentMark = {
+  id: string
+  // The id of the page it sits on.
+  page: string
+  x: number
+  y: number
+  width: number
+  height: number
+  // Read out, and the button's name: "Leash 8ft, invoiced 10, received 8".
+  label: string
 }
 
 type DocumentViewerLabels = Record<keyof typeof documentViewerLabels, string>
@@ -57,9 +79,15 @@ function DocumentViewer({
   pages,
   tools,
   labels: labelsSet,
+  marks,
+  activeMark,
+  onMarkSelect,
   className,
 }: {
   pages: DocumentPage[]
+  marks?: DocumentMark[]
+  activeMark?: string | null
+  onMarkSelect?: (id: string) => void
   // The app's file tools, after the rule: ghost icon buttons.
   tools?: React.ReactNode
   labels?: Partial<DocumentViewerLabels>
@@ -79,6 +107,20 @@ function DocumentViewer({
     observer.observe(element)
     return () => observer.disconnect()
   }, [])
+
+  // The picked mark comes to the middle of the view, after the pages are drawn.
+  const reduced = useReducedMotion()
+  React.useEffect(() => {
+    if (!activeMark || room === 0) return
+    const element = ref.current?.querySelector<HTMLElement>(`[data-mark="${CSS.escape(activeMark)}"]`)
+    element?.scrollIntoView({ block: "center", inline: "center", behavior: reduced ? "auto" : "smooth" })
+    // Only a new pick, or the first draw, moves the view; zoom and turns keep it where it is.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeMark, room > 0])
+
+  const shownMark = activeMark ? marks?.find((each) => each.id === activeMark) : undefined
+  const shownPage = shownMark ? pages.findIndex((page) => page.id === shownMark.page) + 1 : 0
+  const shown = shownMark && shownPage > 0 ? fill(labels.markShown, { label: shownMark.label, number: String(shownPage) }) : ""
 
   const sideways = turns % 2 === 1
   const titled = pages.map((page, index) => ({ ...page, title: page.title ?? fill(labels.pageTitle, { number: String(index + 1) }) }))
@@ -162,6 +204,34 @@ function DocumentViewer({
                       style={{ ...inner, transform: `translate(-50%, -50%) rotate(${turns * 90}deg)` }}
                     >
                       {page.content}
+                      {marks
+                        ?.filter((mark) => mark.page === page.id)
+                        .map((mark) => {
+                          const active = mark.id === activeMark
+                          const Mark = onMarkSelect ? "button" : "span"
+                          return (
+                            <Mark
+                              key={mark.id}
+                              data-mark={mark.id}
+                              data-slot="document-viewer-mark"
+                              data-active={active || undefined}
+                              {...(onMarkSelect
+                                ? { type: "button" as const, "aria-label": mark.label, "aria-pressed": active, onClick: () => onMarkSelect(mark.id) }
+                                : { "aria-hidden": true })}
+                              className={cn(
+                                "absolute rounded-sm bg-warning/10 ring-1 ring-warning/40 transition-[background-color,box-shadow] duration-quick ease-even outline-none motion-reduce:transition-none",
+                                onMarkSelect && "cursor-pointer hover:bg-warning/20 focus-visible:ring-2 focus-visible:ring-ring",
+                                active && "bg-warning/20 ring-2 ring-warning"
+                              )}
+                              style={{
+                                left: `${(mark.x / page.width) * 100}%`,
+                                top: `${(mark.y / page.height) * 100}%`,
+                                width: `${(mark.width / page.width) * 100}%`,
+                                height: `${(mark.height / page.height) * 100}%`,
+                              }}
+                            />
+                          )
+                        })}
                     </div>
                   </figure>
                 )
@@ -169,10 +239,13 @@ function DocumentViewer({
             </div>
           )}
         </div>
+        <span className="sr-only" aria-live="polite">
+          {shown}
+        </span>
       </div>
     </Lightbox>
   )
 }
 
 export { DocumentViewer, documentViewerLabels }
-export type { DocumentPage, DocumentViewerLabels }
+export type { DocumentMark, DocumentPage, DocumentViewerLabels }

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "marker",
   "title": "Marker",
-  "description": "A quiet inline note for events and status, like who joined, what is loading or where a day starts.",
+  "description": "A system note in a conversation or feed, full width and quiet: who joined, what is loading, where a day starts.",
   "dependencies": [
     "@base-ui/react@^1.9.0",
     "class-variance-authority@^0.7.1",

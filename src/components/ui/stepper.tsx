@@ -15,6 +15,9 @@ import { CheckIcon } from "@/components/icons"
 // the same mark, a ruler tick as the Slider draws its steps, the step's
 // number before its title, the title in the text colour and the description
 // in the body size; no status, so StepperItem's status can be left out.
+// Children (added) sit under the description, 8 below it: the step's own
+// action, a button or two, for a checklist where the current step is done
+// from the list itself.
 
 type StepperOrientation = "horizontal" | "vertical" | "responsive"
 
@@ -101,6 +104,7 @@ function StepperItem({
   title,
   description,
   className,
+  children,
   ...props
 }: Omit<React.ComponentProps<"li">, "title"> & {
   status?: StepStatus
@@ -145,6 +149,11 @@ function StepperItem({
         {description && (
           <span data-slot="stepper-description" className={cn("text-xs text-muted-foreground", plainDescription)}>
             {description}
+          </span>
+        )}
+        {children && (
+          <span data-slot="stepper-content" className="mt-2 flex flex-wrap items-center gap-2">
+            {children}
           </span>
         )}
       </span>

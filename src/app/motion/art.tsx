@@ -1,4 +1,4 @@
-import { CopyIcon, LibraryIcon } from "@/components/icons"
+import { ChevronRightIcon, CopyIcon, LibraryIcon } from "@/components/icons"
 
 // The overview plates, one still drawing per behaviour, on António's tokens.
 // Nothing moves on load or hover: these are drawings, not live pieces.
@@ -192,7 +192,19 @@ function AnimatedIconsArt() {
   )
 }
 
+function SlideToConfirmArt() {
+  return (
+    <div className="relative h-7 w-44 overflow-hidden rounded-md bg-muted">
+      <span className="absolute inset-y-0 left-0 w-22 rounded-md bg-selected" />
+      <span className="absolute top-0.5 left-14 flex h-6 w-8 items-center justify-center rounded-thumb bg-background shadow-thumb dark:bg-foreground">
+        <ChevronRightIcon className="size-4 text-muted-foreground dark:text-background" />
+      </span>
+    </div>
+  )
+}
+
 export {
+  SlideToConfirmArt,
   AnimatedIconsArt,
   OverlayEntrancesArt,
   CurvesArt,

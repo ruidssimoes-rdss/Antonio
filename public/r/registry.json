@@ -209,7 +209,7 @@
       "name": "app-shell",
       "type": "registry:ui",
       "title": "App Shell",
-      "description": "The frame of an app. Strip, the default: a quiet sidebar on the page and one panel. Rail: the icon sidebar that folds. Both with a right panel and a full takeover.",
+      "description": "The frame of an app: a quiet sidebar on the page and one panel, with a docked aside, a right panel and a full takeover.",
       "dependencies": [
         "cn@^0.5.2",
         "react-resizable-panels@^4.24.3"
@@ -225,13 +225,10 @@
         "@antonio/hover-card",
         "@antonio/kbd",
         "@antonio/nav-item",
-        "@antonio/popover",
-        "@antonio/popup",
         "@antonio/resizable",
         "@antonio/scroll-progress",
         "@antonio/separator",
         "@antonio/sheet",
-        "@antonio/sidebar",
         "@antonio/text",
         "@antonio/tooltip",
         "@antonio/use-genie"
@@ -498,7 +495,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "A box with a header, content and optional footer actions.",
+      "description": "A surface for one thing with a title: default, plain, section or paper, with slots for an icon, media, an action and a footer.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -535,7 +532,7 @@
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
-      "description": "Bar, line and other charts, coloured by the theme chart tokens.",
+      "description": "Bar, line, area, strip and other charts, coloured by the theme chart tokens.",
       "dependencies": [
         "cn@^0.5.2",
         "recharts@^3.8.0"
@@ -805,6 +802,22 @@
       ]
     },
     {
+      "name": "density-strip",
+      "type": "registry:ui",
+      "title": "Density Strip",
+      "description": "A slim strip of bars showing where rows fall in time, with a window you drag to narrow them.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/density-strip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/density-strip.tsx"
+        }
+      ]
+    },
+    {
       "name": "description-list",
       "type": "registry:ui",
       "title": "Description List",
@@ -886,7 +899,8 @@
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/button",
-        "@antonio/lightbox"
+        "@antonio/lightbox",
+        "@antonio/use-reduced-motion"
       ],
       "files": [
         {
@@ -900,7 +914,7 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
-      "description": "A panel that slides in from an edge of the screen and can be swiped away.",
+      "description": "A sheet that rises from the bottom of the screen on touch and swipes down to close.",
       "dependencies": [
         "@base-ui/react@^1.9.0",
         "cn@^0.5.2"
@@ -1024,7 +1038,7 @@
       "name": "filter-bar",
       "type": "registry:ui",
       "title": "Filter Bar",
-      "description": "The filters on a list as removable chips, with Add filter and Clear all.",
+      "description": "The filters on a list as removable chips, typed as key:value or picked, with a live count.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -1032,7 +1046,10 @@
         "@antonio/antonio-icons",
         "@antonio/badge",
         "@antonio/button",
-        "@antonio/popover"
+        "@antonio/dropdown-menu",
+        "@antonio/popover",
+        "@antonio/rolling-counter",
+        "@antonio/stage-theme"
       ],
       "files": [
         {
@@ -1177,6 +1194,32 @@
       ]
     },
     {
+      "name": "inline-select",
+      "type": "registry:ui",
+      "title": "Inline Select",
+      "description": "A short list that opens where it is clicked, with the current choice right under the pointer, for picking a value in place.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/dropdown-menu",
+        "@antonio/select",
+        "@antonio/stage-theme",
+        "@antonio/use-genie",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/inline-select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/inline-select.tsx"
+        }
+      ]
+    },
+    {
       "name": "input-group",
       "type": "registry:ui",
       "title": "Input Group",
@@ -1233,6 +1276,31 @@
           "path": "src/components/ui/input.tsx",
           "type": "registry:ui",
           "target": "@ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inspector",
+      "type": "registry:ui",
+      "title": "Inspector",
+      "description": "A record's properties in two columns, each value edited where it sits: text, a choice or a date.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "date-fns@^4.4.0"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/calendar",
+        "@antonio/inline-edit",
+        "@antonio/popover",
+        "@antonio/select"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/inspector.tsx",
+          "type": "registry:ui",
+          "target": "@ui/inspector.tsx"
         }
       ]
     },
@@ -1336,7 +1404,7 @@
       "name": "marker",
       "type": "registry:ui",
       "title": "Marker",
-      "description": "A quiet inline note for events and status, like who joined, what is loading or where a day starts.",
+      "description": "A system note in a conversation or feed, full width and quiet: who joined, what is loading, where a day starts.",
       "dependencies": [
         "@base-ui/react@^1.9.0",
         "class-variance-authority@^0.7.1",
@@ -1492,6 +1560,29 @@
       ]
     },
     {
+      "name": "notification-inbox",
+      "type": "registry:ui",
+      "title": "Notification Inbox",
+      "description": "A bell that opens the notifications waiting for someone, grouped by day, with Mark all read.",
+      "dependencies": [
+        "cn@^0.5.2",
+        "date-fns@^4.4.0"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/popover",
+        "@antonio/scroll-area"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/notification-inbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/notification-inbox.tsx"
+        }
+      ]
+    },
+    {
       "name": "number-field",
       "type": "registry:ui",
       "title": "Number Field",
@@ -1502,7 +1593,8 @@
       ],
       "registryDependencies": [
         "@antonio/antonio-icons",
-        "@antonio/input-group"
+        "@antonio/input-group",
+        "@antonio/rolling-counter"
       ],
       "files": [
         {
@@ -1642,32 +1734,6 @@
       ]
     },
     {
-      "name": "popup",
-      "type": "registry:ui",
-      "title": "Popup",
-      "description": "A short list that opens where it is clicked, with the current choice right under the pointer, for picking a value in place.",
-      "dependencies": [
-        "@base-ui/react@^1.9.0",
-        "cn@^0.5.2"
-      ],
-      "registryDependencies": [
-        "@antonio/antonio-icons",
-        "@antonio/button",
-        "@antonio/dropdown-menu",
-        "@antonio/select",
-        "@antonio/stage-theme",
-        "@antonio/use-genie",
-        "@antonio/use-reduced-motion"
-      ],
-      "files": [
-        {
-          "path": "src/components/ui/popup.tsx",
-          "type": "registry:ui",
-          "target": "@ui/popup.tsx"
-        }
-      ]
-    },
-    {
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
@@ -1707,23 +1773,18 @@
       ]
     },
     {
-      "name": "questionnaire",
+      "name": "prose",
       "type": "registry:ui",
-      "title": "Questionnaire",
-      "description": "A form that asks one question at a time, with choices and next and previous steps.",
+      "title": "Prose",
+      "description": "Formatted text from Markdown on António's type: headings, lists, code, quotes and tables.",
       "dependencies": [
-        "@shadcn/react@^0.3.1",
         "cn@^0.5.2"
-      ],
-      "registryDependencies": [
-        "@antonio/antonio-icons",
-        "@antonio/button"
       ],
       "files": [
         {
-          "path": "src/components/ui/questionnaire.tsx",
+          "path": "src/components/ui/prose.tsx",
           "type": "registry:ui",
-          "target": "@ui/questionnaire.tsx"
+          "target": "@ui/prose.tsx"
         }
       ]
     },
@@ -1741,22 +1802,6 @@
           "path": "src/components/ui/radio-group.tsx",
           "type": "registry:ui",
           "target": "@ui/radio-group.tsx"
-        }
-      ]
-    },
-    {
-      "name": "range-slider",
-      "type": "registry:ui",
-      "title": "Range Slider",
-      "description": "A slider with two thumbs for a low and a high value, with an optional minimum gap.",
-      "registryDependencies": [
-        "@antonio/slider"
-      ],
-      "files": [
-        {
-          "path": "src/components/ui/range-slider.tsx",
-          "type": "registry:ui",
-          "target": "@ui/range-slider.tsx"
         }
       ]
     },
@@ -1925,7 +1970,7 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
-      "description": "A thin line that divides content, across or upright.",
+      "description": "A thin line that divides content, across or upright, with an optional label on the line.",
       "dependencies": [
         "@base-ui/react@^1.9.0",
         "cn@^0.5.2"
@@ -1958,6 +2003,27 @@
           "path": "src/components/ui/sheet.tsx",
           "type": "registry:ui",
           "target": "@ui/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shortcut-sheet",
+      "type": "registry:ui",
+      "title": "Shortcut Sheet",
+      "description": "Every keyboard shortcut on one dialog that opens on ?, grouped and filterable.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/dialog",
+        "@antonio/kbd",
+        "@antonio/search-input"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/shortcut-sheet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/shortcut-sheet.tsx"
         }
       ]
     },
@@ -2005,27 +2071,6 @@
           "path": "src/components/ui/skeleton.tsx",
           "type": "registry:ui",
           "target": "@ui/skeleton.tsx"
-        }
-      ]
-    },
-    {
-      "name": "slide-to-confirm",
-      "type": "registry:ui",
-      "title": "Slide to Confirm",
-      "description": "A track with a thumb to drag to the end, to confirm an action that should not happen by a slip.",
-      "dependencies": [
-        "cn@^0.5.2"
-      ],
-      "registryDependencies": [
-        "@antonio/antonio-icons",
-        "@antonio/slider",
-        "@antonio/use-reduced-motion"
-      ],
-      "files": [
-        {
-          "path": "src/components/ui/slide-to-confirm.tsx",
-          "type": "registry:ui",
-          "target": "@ui/slide-to-confirm.tsx"
         }
       ]
     },
@@ -2157,6 +2202,22 @@
           "path": "src/components/ui/stepper.tsx",
           "type": "registry:ui",
           "target": "@ui/stepper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "swatch-picker",
+      "type": "registry:ui",
+      "title": "Swatch Picker",
+      "description": "Pick a colour for a tag or a category from the theme's tokens, never a free colour.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/swatch-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/swatch-picker.tsx"
         }
       ]
     },
@@ -2843,13 +2904,13 @@
         "@antonio/page-header",
         "@antonio/prompt-box",
         "@antonio/radio-group",
-        "@antonio/range-slider",
         "@antonio/rating",
         "@antonio/search-input",
         "@antonio/segmented-control",
         "@antonio/select",
         "@antonio/separator",
         "@antonio/skeleton",
+        "@antonio/slider",
         "@antonio/stat-card",
         "@antonio/status-dot",
         "@antonio/switch",
@@ -2864,6 +2925,251 @@
           "path": "src/components/blocks/right-panels.tsx",
           "type": "registry:component",
           "target": "@components/blocks/right-panels.tsx"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:block",
+      "title": "Questionnaire",
+      "description": "A guided booking that asks one question at a time, centred under its headline: choices, a typed answer, several picks, Next, Previous and Skip.",
+      "dependencies": [
+        "@shadcn/react@^0.3.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/page-header",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/questionnaire.tsx",
+          "type": "registry:ui",
+          "target": "@ui/questionnaire.tsx"
+        },
+        {
+          "path": "src/components/blocks/questionnaire.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/questionnaire.tsx"
+        }
+      ]
+    },
+    {
+      "name": "site-hero",
+      "type": "registry:block",
+      "title": "Site hero",
+      "description": "The top of a front page: a line on what is new, the one h1 at the display size, two lines, one action and a quiet one, the rating as proof, a Halftone Field beside or under it.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/halftone-field",
+        "@antonio/page-header",
+        "@antonio/rating",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/site-hero.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/site-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "billing-usage",
+      "type": "registry:block",
+      "title": "Billing and usage",
+      "description": "A month's use against the plan in the App Shell (Strip): the plan and a Period Picker, four metric tabs, the chosen one as a Meter and daily bars, the charges with the bill as totals; Invoices in the switcher.",
+      "dependencies": [
+        "recharts@^3.8.0"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/badge",
+        "@antonio/breadcrumb",
+        "@antonio/card",
+        "@antonio/chart",
+        "@antonio/data-table",
+        "@antonio/dropdown-menu",
+        "@antonio/meter",
+        "@antonio/page-header",
+        "@antonio/period-picker",
+        "@antonio/stat-card",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/billing-usage.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/billing-usage.tsx"
+        }
+      ]
+    },
+    {
+      "name": "team-permissions",
+      "type": "registry:block",
+      "title": "Team and permissions",
+      "description": "Who can do what, in the App Shell (Strip): an invite row (email, role, Invite), the members in the framed Data Table, a row opens the member in the right panel to change the role, pending invites under a rule.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/badge",
+        "@antonio/breadcrumb",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/confirm-popover",
+        "@antonio/data-table",
+        "@antonio/description-list",
+        "@antonio/dropdown-menu",
+        "@antonio/empty",
+        "@antonio/field",
+        "@antonio/input-group",
+        "@antonio/item",
+        "@antonio/page-header",
+        "@antonio/search-input",
+        "@antonio/select",
+        "@antonio/table"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/team-permissions.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/team-permissions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-checklist",
+      "type": "registry:block",
+      "title": "Onboarding checklist",
+      "description": "First run in the App Shell (Strip): how far setup is as a Progress, the six steps as a vertical Stepper, the current one with its action; at the end, a done message with the next place to go.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/breadcrumb",
+        "@antonio/button",
+        "@antonio/empty",
+        "@antonio/page-header",
+        "@antonio/progress",
+        "@antonio/stepper",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/onboarding-checklist.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/onboarding-checklist.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:block",
+      "title": "Command palette",
+      "description": "App Shell's Search and Cmd+K wired to a full palette: recent items while empty, scopes (All, Bookings, Students, Actions) on Tab, actions with their keys, the keys that work in its foot.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/badge",
+        "@antonio/breadcrumb",
+        "@antonio/command",
+        "@antonio/data-table",
+        "@antonio/kbd",
+        "@antonio/page-header",
+        "@antonio/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/command-palette.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/command-palette.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reconciliation",
+      "type": "registry:block",
+      "title": "Reconciliation",
+      "description": "A bill checked against what arrived: the lines in a framed table with a totals foot, the invoice in a half-width aside; picking a line that differs finds it on the invoice.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/badge",
+        "@antonio/breadcrumb",
+        "@antonio/button",
+        "@antonio/diff",
+        "@antonio/document-viewer",
+        "@antonio/page-header",
+        "@antonio/table",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/reconciliation.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/reconciliation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "unsaved-changes",
+      "type": "registry:block",
+      "title": "Unsaved changes",
+      "description": "A record's form with no Save button until something changes; then a bar at the foot of the panel counts the changes, lists them old beside new, and offers Reset and Save.",
+      "registryDependencies": [
+        "@antonio/action-bar",
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/breadcrumb",
+        "@antonio/button",
+        "@antonio/diff",
+        "@antonio/field",
+        "@antonio/input-group",
+        "@antonio/page-header",
+        "@antonio/popover",
+        "@antonio/select",
+        "@antonio/separator",
+        "@antonio/switch",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/unsaved-changes.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/unsaved-changes.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-approval",
+      "type": "registry:block",
+      "title": "Agent approval",
+      "description": "An assistant's proposals as cards: what it will do, how it got there in a folded trace, each value old beside new, then Approve, or Hold to Confirm when it cannot be undone.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/badge",
+        "@antonio/breadcrumb",
+        "@antonio/bubble",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/diff",
+        "@antonio/hold-to-confirm",
+        "@antonio/message",
+        "@antonio/page-header",
+        "@antonio/separator",
+        "@antonio/text",
+        "@antonio/trace"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/agent-approval.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/agent-approval.tsx"
         }
       ]
     },
@@ -2906,6 +3212,7 @@
         "@antonio/copy-button",
         "@antonio/data-table",
         "@antonio/date-picker",
+        "@antonio/density-strip",
         "@antonio/description-list",
         "@antonio/dialog",
         "@antonio/diff",
@@ -2924,9 +3231,11 @@
         "@antonio/hover-card",
         "@antonio/image-compare",
         "@antonio/inline-edit",
+        "@antonio/inline-select",
         "@antonio/input",
         "@antonio/input-group",
         "@antonio/input-otp",
+        "@antonio/inspector",
         "@antonio/item",
         "@antonio/kbd",
         "@antonio/label",
@@ -2940,6 +3249,7 @@
         "@antonio/native-select",
         "@antonio/nav-item",
         "@antonio/navigation-menu",
+        "@antonio/notification-inbox",
         "@antonio/number-field",
         "@antonio/orb",
         "@antonio/page-header",
@@ -2947,12 +3257,10 @@
         "@antonio/password-input",
         "@antonio/period-picker",
         "@antonio/popover",
-        "@antonio/popup",
         "@antonio/progress",
         "@antonio/prompt-box",
-        "@antonio/questionnaire",
+        "@antonio/prose",
         "@antonio/radio-group",
-        "@antonio/range-slider",
         "@antonio/rating",
         "@antonio/resizable",
         "@antonio/rolling-counter",
@@ -2963,15 +3271,16 @@
         "@antonio/select",
         "@antonio/separator",
         "@antonio/sheet",
+        "@antonio/shortcut-sheet",
         "@antonio/sidebar",
         "@antonio/skeleton",
-        "@antonio/slide-to-confirm",
         "@antonio/slider",
         "@antonio/spinner",
         "@antonio/split-view",
         "@antonio/stat-card",
         "@antonio/status-dot",
         "@antonio/stepper",
+        "@antonio/swatch-picker",
         "@antonio/switch",
         "@antonio/table",
         "@antonio/tabs",

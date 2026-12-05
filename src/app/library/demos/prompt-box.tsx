@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { Button } from "@/components/ui/button"
 import { PaperclipIcon } from "@/components/icons"
-import { Popup, PopupContent, PopupItem, PopupTrigger, PopupValue } from "@/components/ui/popup"
+import { InlineSelect, InlineSelectContent, InlineSelectItem, InlineSelectTrigger, InlineSelectValue } from "@/components/ui/inline-select"
 import { PromptBox } from "@/components/ui/prompt-box"
 
 // A scripted run in the Maré team: each step shows for a moment, then the
@@ -71,15 +71,15 @@ function PromptBoxDemo() {
             </Button>
           }
           model={
-            <Popup value={model} onValueChange={(value) => value && setModel(value)}>
-              <PopupTrigger aria-label={`Model, ${model}`} className="mx-0 text-muted-foreground">
-                <PopupValue />
-              </PopupTrigger>
-              <PopupContent>
-                <PopupItem value="Quick">Quick</PopupItem>
-                <PopupItem value="Thorough">Thorough</PopupItem>
-              </PopupContent>
-            </Popup>
+            <InlineSelect value={model} onValueChange={(value) => value && setModel(value)}>
+              <InlineSelectTrigger aria-label={`Model, ${model}`} className="mx-0 text-muted-foreground">
+                <InlineSelectValue />
+              </InlineSelectTrigger>
+              <InlineSelectContent>
+                <InlineSelectItem value="Quick">Quick</InlineSelectItem>
+                <InlineSelectItem value="Thorough">Thorough</InlineSelectItem>
+              </InlineSelectContent>
+            </InlineSelect>
           }
         />
       </div>

@@ -12,24 +12,9 @@ import {
 
 import { Row } from "./row"
 
-const sides = [
-  { side: "up", name: "Top" },
-  { side: "right", name: "Right" },
-  { side: "down", name: "Bottom" },
-  { side: "left", name: "Left" },
-] as const
-
-function ReleaseDrawer({
-  swipeDirection,
-  showSwipeHandle,
-  label,
-}: {
-  swipeDirection?: (typeof sides)[number]["side"]
-  showSwipeHandle?: boolean
-  label: string
-}) {
+function ReleaseDrawer({ showSwipeHandle, label }: { showSwipeHandle?: boolean; label: string }) {
   return (
-    <Drawer swipeDirection={swipeDirection} showSwipeHandle={showSwipeHandle}>
+    <Drawer showSwipeHandle={showSwipeHandle}>
       <DrawerTrigger render={<Button variant="outline" />}>{label}</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
@@ -56,16 +41,11 @@ function ReleaseDrawer({
 function DrawerDemo() {
   return (
     <>
-    <Row label="Default, from the bottom">
+    <Row label="Default, with its swipe handle">
       <ReleaseDrawer label="Open release" />
     </Row>
-    <Row label="Sides">
-      {sides.map(({ side, name }) => (
-        <ReleaseDrawer key={side} swipeDirection={side} label={name} />
-      ))}
-    </Row>
-    <Row label="With swipe handle">
-      <ReleaseDrawer showSwipeHandle label="Open release" />
+    <Row label="Without the handle">
+      <ReleaseDrawer showSwipeHandle={false} label="Open release" />
     </Row>
     </>
   )

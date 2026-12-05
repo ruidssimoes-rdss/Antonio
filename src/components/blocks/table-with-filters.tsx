@@ -9,7 +9,6 @@ import {
   CalendarIcon,
   CircleUserIcon,
   HomeIcon,
-  LogOutIcon,
   MessagesIcon,
   PlusIcon,
   SchoolIcon,
@@ -17,24 +16,19 @@ import {
   SettingsIcon,
   StarIcon,
   SurfboardIcon,
-  UserIcon,
   UsersIcon,
   WalletIcon,
-  WavesIcon,
   type IconComponent,
 } from "@/components/icons"
-import { AppShell, type AppShellNavItem, type AppShellPhoneLayout } from "@/components/ui/app-shell"
+import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
 import { Breadcrumb, BreadcrumbLink, BreadcrumbList, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
 import {
-  DropdownMenuGroup,
-  DropdownMenuItem,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
-  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldDescription, FieldGroup } from "@/components/ui/field"
@@ -184,40 +178,6 @@ const stripIcons: Record<string, IconComponent> = {
   Reports: BarChartIcon,
 }
 
-// Rail's rows, for App Shell's Phone section, which shows Rail's phone layouts.
-const sections = [
-  { label: "Overview", icon: HomeIcon },
-  { label: "Bookings", icon: CalendarIcon, count: "104" },
-  { label: "Schools", icon: SchoolIcon },
-  { label: "Instructors", icon: UsersIcon },
-  { label: "Payouts", icon: WalletIcon },
-]
-
-const account = {
-  name: "António Ferreira",
-  detail: "Head of Product",
-  initials: "AF",
-  menu: (
-    <>
-      <DropdownMenuGroup>
-        <DropdownMenuItem>
-          <UserIcon />
-          Profile
-        </DropdownMenuItem>
-        <DropdownMenuItem>
-          <SettingsIcon />
-          Settings
-        </DropdownMenuItem>
-      </DropdownMenuGroup>
-      <DropdownMenuSeparator />
-      <DropdownMenuItem>
-        <LogOutIcon />
-        Sign out
-      </DropdownMenuItem>
-    </>
-  ),
-}
-
 function matches(booking: Booking, filters: Filter[], search: string) {
   const text = search.trim().toLowerCase()
   if (text && !`${booking.student} ${booking.id}`.toLowerCase().includes(text)) return false
@@ -230,9 +190,10 @@ function matches(booking: Booking, filters: Filter[], search: string) {
   })
 }
 
-// phoneLayout is for App Shell's Phone section only (the layout, with the
-// page's action in the bar); unset, the phone gets the shell's default.
-function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: AppShellPhoneLayout["layout"] } = {}) {
+// phoneLayout is for App Shell's Phone section only ("menu", the default, or
+// "dock", with the page's action in the bar); unset, the phone gets the
+// shell's default.
+function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: "menu" | "dock" } = {}) {
   const [filters, setFilters] = React.useState<Filter[]>([{ field: "Level", value: "Beginner" }])
   const [search, setSearch] = React.useState("")
   const [view, setView] = React.useState<View>("overview")
@@ -250,10 +211,7 @@ function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: AppShellPhoneLay
         : [...current, { field, value }]
     )
 
-  const rail = Boolean(phoneLayout)
-  const nav: AppShellNavItem[] = rail
-    ? sections.map((section) => ({ ...section, active: section.label === "Bookings" }))
-    : stripNav.map((label) => ({ label, icon: stripIcons[label], count: label === "Bookings" ? "104" : undefined, active: label === "Bookings" }))
+  const nav: AppShellNavItem[] = stripNav.map((label) => ({ label, icon: stripIcons[label], count: label === "Bookings" ? "104" : undefined, active: label === "Bookings" }))
 
   const filterChoices = filterFields.map(({ field, options }) => (
     <FilterOptions
@@ -268,16 +226,13 @@ function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: AppShellPhoneLay
   return (
     <AppShell
       id="mare-bookings"
-      look={rail ? "rail" : "strip"}
       contentAlign="top"
-      brand={rail ? { name: "Maré", detail: "Admin", logo: <WavesIcon /> } : { name: "Maré", logo: <AsteriskIcon /> }}
+      brand={{ name: "Maré", logo: <AsteriskIcon /> }}
       nav={nav}
       settings={{ label: "Settings", icon: SettingsIcon }}
-      account={account}
-      title="Bookings"
       phoneLayout={
         phoneLayout && {
-          layout: phoneLayout,
+          layout: phoneLayout === "dock" ? "dock" : undefined,
           action: { label: "New booking", icon: PlusIcon, onClick: () => setBooking(true) },
         }
       }

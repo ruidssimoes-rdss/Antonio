@@ -16,6 +16,8 @@ Before you build any UI by hand:
 3. **Start a screen from a block** when one fits (settings, table-with-filters, dashboard-header, sign-in and the rest): `npx antonio-ui add <block>`, or read its .md and compose the same pieces.
 4. **If nothing fits, do not build a one-off.** A missing piece is an António gap, fixed in António, not in the app. Stop and log it (see "Gaps" below), then carry on with the rest of the work, or ask the person how to proceed if the screen cannot wait.
 
+Picking a text field with suggestions. Which one: Autocomplete keeps free text, Combobox picks from a closed or creatable set, Search Input queries a view or a global index.
+
 Is the app set up? Look for components.json with an "@antonio" registry, or antonio.css beside the app's main CSS file. If neither is there, run `npx antonio-ui init`. It works on a new app and an existing one, looks before it writes and keeps the app's own setup.
 
 ## 2. Never edit an António file

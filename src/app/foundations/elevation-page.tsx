@@ -21,7 +21,6 @@ const pieceNames: Record<string, string> = {
   chart: "the chart tooltip",
   "image-compare": "Image Compare",
   "navigation-menu": "Navigation Menu",
-  "slide-to-confirm": "Slide to Confirm",
   tabs: "the Tabs indicator",
 }
 const nameOf = (piece: string) =>
@@ -69,7 +68,7 @@ function ElevationPage() {
       pieces: [...notes.stock.entries()].filter(([, shadows]) => shadows.includes(shadow)).map(([piece]) => nameOf(piece)),
     }))
     .filter(({ pieces }) => pieces.length > 0)
-  const thumbOrder = ["slider", "slide-to-confirm", "image-compare"]
+  const thumbOrder = ["slider", "image-compare"]
   const overlayOrder = ["dialog", "alert-dialog", "sheet", "drawer"]
   const overlays = [...overlayFiles].sort((a, b) => overlayOrder.indexOf(a) - overlayOrder.indexOf(b)).map(nameOf)
   const thumbs = [...notes.thumbPieces].sort((a, b) => thumbOrder.indexOf(a) - thumbOrder.indexOf(b)).map(nameOf)

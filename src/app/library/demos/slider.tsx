@@ -32,7 +32,17 @@ function SliderDemo() {
       </Row>
       <Row label="Range">
         <div className="w-80">
-          <Slider label="Lesson price" defaultValue={[20, 80]} />
+          <Slider label="Lesson price" defaultValue={[20, 80]} format={(v) => `€${v}`} />
+        </div>
+      </Row>
+      <Row label="Range, minimum gap of 2 hours">
+        <div className="w-80">
+          <Slider label="Lesson hours" min={6} max={22} minGap={2} defaultValue={[9, 11]} format={(v) => `${v}:00`} />
+        </div>
+      </Row>
+      <Row label="Range, step of 5">
+        <div className="w-80">
+          <Slider label="Chance of rain" step={5} defaultValue={[30, 70]} format={(v) => `${v}%`} />
         </div>
       </Row>
       <Row label="Disabled">

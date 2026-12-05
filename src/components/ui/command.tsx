@@ -202,7 +202,7 @@ function CommandItem({
       {...props}
     >
       {children}
-      <CheckIcon className="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
+      <CheckIcon className="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-has-data-[slot=command-detail]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
     </CommandPrimitive.Item>
   )
 }
@@ -223,8 +223,45 @@ function CommandShortcut({
   )
 }
 
+// Added. A line about the item at its end (the student's level, a
+// booking's time, "Page"), quiet, 12 on 16, cut with an ellipsis before
+// it pushes the item's name. Unlike CommandShortcut it is words, not keys.
+function CommandDetail({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-slot="command-detail"
+      className={cn("ml-auto min-w-0 truncate pl-3 text-xs text-quiet-foreground", className)}
+      {...props}
+    />
+  )
+}
+
+// Added. The foot of a palette: a thin rule, then the keys that work in it
+// ("Enter to open", "Tab to change scope"), quiet, 12 on 16, spread with
+// 12 between. Put Kbd hints in it. Hidden from the listbox, so it never
+// takes the arrow keys.
+function CommandFooter({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="command-footer"
+      className={cn(
+        "-mx-1 -mb-1 mt-1 flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1 border-t border-border px-3 py-2 text-xs text-quiet-foreground",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
 export {
   Command,
+  CommandFooter,
   CommandDialog,
   CommandInput,
   CommandList,
@@ -232,5 +269,6 @@ export {
   CommandGroup,
   CommandItem,
   CommandShortcut,
+  CommandDetail,
   CommandSeparator,
 }

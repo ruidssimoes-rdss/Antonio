@@ -2,6 +2,63 @@
 
 What changed in António, newest first.
 
+## 5 December 2026
+
+Version 3.0.0
+
+### Breaking
+
+- **Range Slider**: removed. Use Slider with two values and `minGap` (`npx antonio-ui add slider`).
+- **Separator with label**: removed. Separator takes `label` and `align` itself.
+- **Popup**: renamed Inline Select. Imports move to `@/components/ui/inline-select`, and every part is now `InlineSelect*`.
+- **Slide to Confirm**: no longer a piece. It lives on as a Motion study; use Hold to Confirm in apps.
+- **Questionnaire**: now a block under Blocks, App (`npx antonio-ui add questionnaire`), no longer listed under Inputs.
+- **Drawer**: the bottom touch sheet only. `swipeDirection` is gone; use Sheet for the other sides.
+- **App Shell**: the Rail look is gone, with `account`, `title`, `defaultSidebarOpen` and `sidebarContent`. Phone layouts are the menu button (default) and `dock`.
+
+### New
+
+- **Slider**: `minGap` keeps two thumbs a set distance apart and pushes the other thumb on arrow keys.
+- **Ambient**: a new Library group for Glass Mark, Halftone Field and Orb.
+- **Questionnaire block**: a guided booking, one question at a time, in two states, Booking and First school.
+- **Slide to Confirm study**: on the Motion pages, with the spring and rubber it shares with Slider.
+- **Prose**: formatted text from Markdown (headings, lists, inline code, code blocks, quotes, tables) on the `13px` reading step, with a `sm` size for comments.
+- **Inspector**: a record's properties in two columns, each value edited in place as text, a choice or a date, in `28px` rows.
+- **Swatch Picker**: pick a tag or category colour from theme tokens only; the value is the token's name. New `--swatch-1` to `--swatch-5` run ink to paper in Day and Night.
+- **Notification Inbox**: a bell with an unread dot that opens notifications grouped by day, with Mark all read.
+- **Shortcut Sheet**: every keyboard shortcut on one dialog that opens on `?`, grouped and filterable.
+- **Chart**: `ChartArea` for area charts, stacked bars with `stackId` and `corners="none"` on `ChartBar`, and `ChartStrip`, a whole split into its parts on one bar.
+- **Site hero**: the top of a front page, with one display title, two lines, a primary and a quiet action, the rating as proof and a Halftone Field beside or under it.
+- **Billing and usage**: a month's use against the plan, with a Period Picker, four metric tabs, a block Meter and daily bars, the charges with the bill as totals, and the invoices.
+- **Team and permissions**: an invite row, the members table, the role changed in the right panel, pending invites with Resend and Revoke, and what each role can do.
+- **Onboarding checklist**: setup progress and six steps in a vertical Stepper, the current step with its action and Skip, and a done message at the end.
+- **Command palette**: App Shell's Search and `⌘K` wired to a full palette, with recent items, scopes on `Tab`, actions with their keys and a key hint foot.
+- **Reconciliation block**: a bill checked line by line against its invoice, with the invoice in a half-width aside. Picking a line that differs scrolls the invoice to it, and the total stays in the attention ink until nothing is left to explain.
+- **Unsaved changes block**: a form with no Save button until something changes, then a bar with the change count, Reset and Save. The count opens every change, old value beside new.
+- **Agent approval block**: an assistant's proposals as cards with a folded trace, each value old beside new, and Approve, or Hold to Confirm when the change cannot be undone.
+- **Document Viewer**: `marks`, `activeMark` and `onMarkSelect` draw boxes over a page, scroll the active one into view and make each box pressable.
+- **Action Bar**: `summary` replaces the count with a control of your own, and `closeButton={false}` hides the close button.
+- **App Shell**: `onSearch` opens your own command palette from Search and `⌘K`; `floating` places a bar over the foot of the content, `12px` above the edge and clear of its scroll; `asideSheetOpen` with `onAsideSheetOpenChange` opens the aside's Sheet below `1024px` from your own controls.
+- **Page Header**: `size="display"` on the title (`32px` on `36px`, wrapping instead of cut), and actions take `disabled`.
+- **Density Strip**: a slim strip of daily bars over a list's dates, with a window you drag to narrow the rows live (`npx antonio-ui add density-strip`).
+- **Filter Bar**: `FilterQuery`, one field where filters are typed as `key:value` (`status:pending`, `amount:>500`) or picked from suggestions, shown as operator pills with a live count of matching rows.
+- **Number Field**: `scrub` with `label`, to drag the label and change the value, `2px` a step, Shift for ten steps and Alt for a tenth.
+
+### Updated
+
+- **Card**: documented as four surfaces by job (default, plain, section, paper) with slots for icon, media, action and footer, and the `selected` prop.
+- **Drawer**: the swipe handle shows by default.
+- **Marker**: moves to the Conversation group.
+- **Autocomplete, Combobox, Search Input**: one line on each page says which to pick. The same line is in `/llms.txt` and the agent skill.
+- **Item, Nav item, Attachment**: share two row heights, `28px` (`--size-row`, size `xs`) and `32px` (the new `--size-row-lg`, size `sm`), with `10px` between icon and text (`8px` on the smallest Attachment) and a `150ms` hover.
+- **Old addresses**: the five pages that moved redirect to their new place, and the installer still accepts `range-slider`, `separator-with-label` and `popup`.
+- **Stepper**: a step's children sit `8px` under its description, for the current step's own action.
+- **Command**: `CommandDetail` for a quiet line at an item's end, and `CommandFooter` for key hints.
+
+### Fixed
+
+- **Library**: Orb sits in its alphabetical place in the list, not after Slider.
+
 ## 4 December 2026
 
 Version 2.0.0

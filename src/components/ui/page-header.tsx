@@ -103,22 +103,27 @@ function PageHeaderContent({ className, ...props }: React.ComponentProps<"div">)
 // section) is wrong: a site's page has one h1, and each section under it an
 // h2 at the page size. size "heading" is the title under an eyebrow: the
 // heading step, 18 on 24, weight 500 (spelled out, since the class merger
-// reads a named text step as a colour).
+// reads a named text step as a colour). size "display" (added) is the one
+// title at the top of a site's page, a hero: the display step, 32 on 36,
+// weight 500, and it wraps (balanced) instead of ending in an ellipsis.
 function PageHeaderTitle({
   className,
   level,
   size = "default",
   ...props
-}: React.ComponentProps<"h1"> & { level?: 1 | 2 | 3; size?: "default" | "heading" }) {
+}: React.ComponentProps<"h1"> & { level?: 1 | 2 | 3; size?: "default" | "heading" | "display" }) {
   const section = React.useContext(PageHeaderSizeContext) === "section"
   const Heading = level ? (`h${level}` as const) : section ? "h2" : "h1"
   return (
     <Heading
       data-slot="page-header-title"
-      data-size={size === "heading" ? size : undefined}
+      data-size={size === "heading" || size === "display" ? size : undefined}
       className={cn(
-        "truncate font-medium text-foreground",
-        size === "heading"
+        "font-medium text-foreground",
+        size === "display" ? "text-balance" : "truncate",
+        size === "display"
+          ? "text-[length:var(--text-display)] leading-(--text-display--line-height) tracking-(--text-display--letter-spacing)"
+          : size === "heading"
           ? "text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-tight"
           : section
             ? "text-sm"
@@ -139,6 +144,8 @@ type PageHeaderAction = {
   onClick?: () => void
   icon?: IconComponent
   variant?: "destructive"
+  // Added: shown but not yet available (Approve while figures differ).
+  disabled?: boolean
 }
 
 // Secondary actions sit before the primary one, as in a Card footer. When
@@ -166,7 +173,7 @@ function PageHeaderActions({
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-48">
           {plain.map((action) => (
-            <DropdownMenuItem key={action.label} onClick={action.onClick}>
+            <DropdownMenuItem key={action.label} disabled={action.disabled} onClick={action.onClick}>
               {action.icon && <action.icon />}
               {action.label}
             </DropdownMenuItem>
@@ -191,6 +198,7 @@ function PageHeaderActions({
               <Button
                 key={action.label}
                 variant={action.variant === "destructive" ? "destructive" : "outline"}
+                disabled={action.disabled}
                 onClick={action.onClick}
               >
                 {action.icon && <action.icon data-icon="inline-start" />}
@@ -203,7 +211,7 @@ function PageHeaderActions({
         </>
       )}
       {primary && (
-        <Button onClick={primary.onClick}>
+        <Button disabled={primary.disabled} onClick={primary.onClick}>
           {primary.icon && <primary.icon data-icon="inline-start" />}
           {primary.label}
         </Button>

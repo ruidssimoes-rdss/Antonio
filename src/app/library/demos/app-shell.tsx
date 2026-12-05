@@ -9,7 +9,6 @@ import {
   AsteriskIcon,
   BarChartIcon,
   BookOpenIcon,
-  CalendarIcon,
   ChevronDownIcon,
   CircleUserIcon,
   HomeIcon,
@@ -17,19 +16,13 @@ import {
   LogOutIcon,
   MoonIcon,
   PlayIcon,
-  PlusIcon,
-  SchoolIcon,
   SettingsIcon,
   SunIcon,
   TrashIcon,
   UploadIcon,
   UserIcon,
-  UsersIcon,
-  WalletIcon,
-  WavesIcon,
 } from "@/components/icons"
 import { AppShell, type AppShellLabels, type AppShellNavItem } from "@/components/ui/app-shell"
-import { Badge } from "@/components/ui/badge"
 import { Breadcrumb, BreadcrumbList, BreadcrumbPage, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
@@ -45,17 +38,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Field, FieldGroup } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
-import { Label } from "@/components/ui/label"
 import { NavItem, NavList } from "@/components/ui/nav-item"
 import {
   PageHeader,
   PageHeaderActions,
-  PageHeaderContent,
-  PageHeaderDescription,
-  PageHeaderRow,
   PageHeaderTitle,
 } from "@/components/ui/page-header"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
@@ -65,14 +52,6 @@ import { Text } from "@/components/ui/text"
 
 import { Row } from "./row"
 import { ScanPage } from "./scan-page"
-
-const sections = [
-  { label: "Overview", icon: HomeIcon, line: "Today across the seven schools." },
-  { label: "Bookings", icon: CalendarIcon, line: "Lessons booked for this week.", count: "104" },
-  { label: "Schools", icon: SchoolIcon, line: "Seven schools from Ericeira to Sagres." },
-  { label: "Instructors", icon: UsersIcon, line: "Twenty two instructors on the rota." },
-  { label: "Payouts", icon: WalletIcon, line: "Paid to schools every Friday." },
-]
 
 const bookings = [
   { id: "MR-2041", student: "Marta Silva", school: "Ericeira", lesson: "Beginner", when: "Mon 30 Nov, 09:00", instructor: "Miguel Costa" },
@@ -389,132 +368,6 @@ function TwoRowFootDemo() {
           <Text>The account row opens its menu; the icon at its end switches Day and Night. On a phone the row shows its icon only.</Text>
         </AppShell>
       </StripBox>
-    </Row>
-  )
-}
-
-// Rail: the Maré admin in a 560 tall box: the nav switches the page, a
-// booking opens the right panel, New slot opens the takeover.
-function RailDemo() {
-  const [current, setCurrent] = React.useState("Bookings")
-  const [picked, setPicked] = React.useState<string | null>(null)
-  const [adding, setAdding] = React.useState(false)
-  const section = sections.find((each) => each.label === current) ?? sections[0]
-  const booking = bookings.find((each) => each.id === picked)
-
-  const nav: AppShellNavItem[] = sections.map(({ label, icon, count }) => ({
-    label,
-    icon,
-    count,
-    active: label === current,
-    onSelect: () => {
-      setCurrent(label)
-      setPicked(null)
-    },
-  }))
-
-  return (
-    <Row label="Rail: icon sidebar that folds, right panel, takeover">
-      <div className="h-140 w-224 max-w-full overflow-hidden rounded-lg border">
-        <AppShell
-          id="mare-admin-demo"
-          look="rail"
-          brand={{ name: "Maré", detail: "Admin", logo: <WavesIcon /> }}
-          nav={nav}
-          account={account}
-          title={current}
-          header={
-            <PageHeader>
-              <PageHeaderRow>
-                <PageHeaderContent>
-                  <PageHeaderTitle level={2}>{section.label}</PageHeaderTitle>
-                  <PageHeaderDescription>{section.line}</PageHeaderDescription>
-                </PageHeaderContent>
-                <PageHeaderActions primary={{ label: "New slot", icon: PlusIcon, onClick: () => setAdding(true) }} />
-              </PageHeaderRow>
-            </PageHeader>
-          }
-          panel={
-            booking && {
-              open: Boolean(booking),
-              onOpenChange: (open) => !open && setPicked(null),
-              title: booking.student,
-              description: booking.id,
-              children: (
-                <DescriptionList>
-                  <DescriptionItem>
-                    <DescriptionTerm>School</DescriptionTerm>
-                    <DescriptionDetails>{booking.school}</DescriptionDetails>
-                  </DescriptionItem>
-                  <DescriptionItem>
-                    <DescriptionTerm>Lesson</DescriptionTerm>
-                    <DescriptionDetails>
-                      <Badge variant="secondary">{booking.lesson}</Badge>
-                    </DescriptionDetails>
-                  </DescriptionItem>
-                  <DescriptionItem>
-                    <DescriptionTerm>When</DescriptionTerm>
-                    <DescriptionDetails>{booking.when}</DescriptionDetails>
-                  </DescriptionItem>
-                  <DescriptionItem>
-                    <DescriptionTerm>Instructor</DescriptionTerm>
-                    <DescriptionDetails>{booking.instructor}</DescriptionDetails>
-                  </DescriptionItem>
-                </DescriptionList>
-              ),
-            }
-          }
-          takeover={{
-            open: adding,
-            onOpenChange: setAdding,
-            title: "New lesson slot",
-            actions: (
-              <Button onClick={() => setAdding(false)}>Add slot</Button>
-            ),
-            children: (
-              <FieldGroup>
-                <Field>
-                  <InputGroup>
-                    <InputGroupInput id="slot-school" defaultValue="Ericeira" />
-                    <InputGroupAddon align="block-start">
-                      <Label htmlFor="slot-school">School</Label>
-                    </InputGroupAddon>
-                  </InputGroup>
-                </Field>
-                <Field>
-                  <InputGroup>
-                    <InputGroupInput id="slot-when" defaultValue="Sat 12 Dec, 09:00" />
-                    <InputGroupAddon align="block-start">
-                      <Label htmlFor="slot-when">When</Label>
-                    </InputGroupAddon>
-                  </InputGroup>
-                </Field>
-              </FieldGroup>
-            ),
-          }}
-        >
-          {current === "Bookings" ? (
-            <NavList aria-label="Bookings this week">
-              {bookings.map((each) => (
-                <NavItem
-                  key={each.id}
-                  render={<button type="button" />}
-                  active={each.id === picked}
-                  onClick={() => setPicked(each.id)}
-                  className="h-auto min-h-7 py-1.5 text-left"
-                >
-                  <CalendarIcon />
-                  {/* On a phone the name wraps rather than cutting off; the day stays whole. */}
-                  <span className="min-w-0">{each.student}</span>
-                  <span className="ml-auto shrink-0 text-muted-foreground">{each.when}</span>
-                </NavItem>
-              ))}
-            </NavList>
-          ) : (
-            <p className="text-sm text-muted-foreground">Pick Bookings to open one in the right panel.</p>
-          )}
-        </AppShell>
-      </div>
     </Row>
   )
 }
@@ -846,7 +699,6 @@ function AppShellDemo() {
       <SidebarContentDemo />
       <PageScrollDemo />
       <LabelsDemo />
-      <RailDemo />
     </div>
   )
 }

@@ -2543,6 +2543,20 @@ function AwardIcon(props: IconProps) {
   )
 }
 
+// keyboard (iconmcp, devices): the Shortcut Sheet.
+function KeyboardIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="1.75" y="3.5" width="12.5" height="9" rx="2" />
+      <circle cx="4.5" cy="6.5" r="0.66" fill="currentColor" stroke="none" />
+      <circle cx="6.85" cy="6.5" r="0.66" fill="currentColor" stroke="none" />
+      <circle cx="9.15" cy="6.5" r="0.66" fill="currentColor" stroke="none" />
+      <circle cx="11.5" cy="6.5" r="0.66" fill="currentColor" stroke="none" />
+      <line x1="5.25" y1="9.5" x2="10.75" y2="9.5" />
+    </Icon>
+  )
+}
+
 function CoffeeIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -2554,7 +2568,32 @@ function CoffeeIcon(props: IconProps) {
   )
 }
 
+function MoveHorizontalIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <line x1="8" y1="3.5" x2="8" y2="12.5" />
+      <line x1="2.5" y1="8" x2="5.25" y2="8" />
+      <path d="M4.75 5.75 L2.5 8 L4.75 10.25" />
+      <line x1="10.75" y1="8" x2="13.5" y2="8" />
+      <path d="M11.25 5.75 L13.5 8 L11.25 10.25" />
+    </Icon>
+  )
+}
+
+function ColumnChartIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.25 2.25 L2.25 12.75 C2.25 13.302 2.698 13.75 3.25 13.75 L13.75 13.75" />
+      <line x1="5.5" y1="11" x2="5.5" y2="8.5" />
+      <line x1="8.75" y1="11" x2="8.75" y2="4.75" />
+      <line x1="12" y1="11" x2="12" y2="6.75" />
+    </Icon>
+  )
+}
+
 export {
+  MoveHorizontalIcon,
+  ColumnChartIcon,
   VolumeIcon,
   PlayIcon,
   MailIcon,
@@ -2797,4 +2836,5 @@ export {
   PointerIcon,
   PromptComposerIcon,
   StopIcon,
+  KeyboardIcon,
 }

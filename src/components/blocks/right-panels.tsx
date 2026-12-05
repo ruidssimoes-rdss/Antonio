@@ -89,13 +89,13 @@ import { Meter } from "@/components/ui/meter"
 import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { PromptBox } from "@/components/ui/prompt-box"
 import { RadioGroup, RadioGroupCard } from "@/components/ui/radio-group"
-import { RangeSlider } from "@/components/ui/range-slider"
 import { RatingDisplay } from "@/components/ui/rating"
 import { SearchInput } from "@/components/ui/search-input"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
+import { Slider } from "@/components/ui/slider"
 import { StatCard } from "@/components/ui/stat-card"
 import { StatusDot } from "@/components/ui/status-dot"
 import { Switch } from "@/components/ui/switch"
@@ -1291,7 +1291,7 @@ function filters(state: PanelState): Panel {
           </div>
         </Section>
         <Section title="Price" end={<Text variant="small">€30 to €90</Text>}>
-          <RangeSlider aria-label="Price" min={0} max={150} defaultValue={[30, 90]} format={(value) => `€${value}`} showValue={false} />
+          <Slider aria-label="Price" min={0} max={150} defaultValue={[30, 90]} format={(value) => `€${value}`} showValue={false} />
         </Section>
         {long && (
           <Section title="Payment">

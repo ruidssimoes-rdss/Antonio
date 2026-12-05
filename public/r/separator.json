@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "separator",
   "title": "Separator",
-  "description": "A thin line that divides content, across or upright.",
+  "description": "A thin line that divides content, across or upright, with an optional label on the line.",
   "dependencies": [
     "@base-ui/react@^1.9.0",
     "cn@^0.5.2"

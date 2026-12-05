@@ -49,6 +49,21 @@ function SeparatorDemo() {
           ))}
         </div>
       </Row>
+      <Row label="Label, centred">
+        <div className="flex w-full max-w-md flex-col gap-4 text-sm">
+          <p>Sign in with the code sent to Tomás Amaro.</p>
+          <Separator label="or" />
+          <p>Use a passkey on this device.</p>
+        </div>
+      </Row>
+      <Row label="Label, start aligned">
+        <div className="flex w-full max-w-md flex-col gap-3 text-sm">
+          <Separator label="Today" align="start" />
+          <p>Booking moved from Pending to Confirmed.</p>
+          <Separator label="Yesterday" align="start" />
+          <p>Tomás Amaro booked a Beginner lesson in Ericeira.</p>
+        </div>
+      </Row>
       <Row label="In a list">
         <div className="flex w-full max-w-md flex-col gap-2 text-sm">
           {prices.map((price, i) => (

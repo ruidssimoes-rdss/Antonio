@@ -56,6 +56,10 @@ const batch27 = (kind: MarkKind, pages: string[]): Mark[] =>
 const batch29 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-11-30", release: "0.1.0" }))
 
+// The 3.0.0 cleanup, 5 Dec 2026.
+const cleanup = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
+
 // Batch 32, 1 Dec 2026.
 const batch32 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-01", release: "0.1.0" }))
@@ -108,6 +112,22 @@ const batch26 = (kind: MarkKind, pages: string[]): Mark[] =>
 // Block audit, 4 Dec 2026.
 const blockAudit = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-04", release: "2.0.0" }))
+
+// New pieces from the 4 Dec review, 5 Dec 2026. They ship with 3.0.0.
+const reviewPieces = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
+
+// Five new blocks, 5 Dec 2026, in the 3.0.0 release.
+const newBlocks = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
+
+// Ops blocks, 5 Dec 2026, shipping with 3.0.0.
+const opsBlocks = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
+
+// Signature inputs, 5 Dec 2026, shipping with 3.0.0.
+const signatureInputs = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
 
 const marks: Mark[] = [
   ...batch11("updated", [
@@ -362,6 +382,48 @@ const marks: Mark[] = [
   // App Shell's tree opens a section on its own only when one of its pages
   // is current, not on the section's own index.
   ...blockAudit("updated", ["library/app-shell"]),
+  // The 3.0.0 cleanup: Questionnaire becomes a block, Slide to Confirm a
+  // Motion study, Popup is Inline Select; Slider takes the range gap,
+  // Separator the label, Card four surfaces, Drawer the bottom sheet only;
+  // the Ambient group; one row height for Item, Nav item and Attachment;
+  // the pick rule on the three text fields with suggestions.
+  ...cleanup("new", ["blocks/questionnaire", "motion/slide-to-confirm", "library/inline-select"]),
+  ...cleanup("updated", [
+    "library/slider",
+    "library/separator",
+    "library/card",
+    "library/drawer",
+    "library/sheet",
+    "library/marker",
+    "library/app-shell",
+    "library/glass-mark",
+    "library/halftone-field",
+    "library/orb",
+    "library/autocomplete",
+    "library/combobox",
+    "library/search-input",
+    "library/item",
+    "library/nav-item",
+    "library/attachment",
+  ]),
+  // Prose, Inspector, Swatch Picker, Notification Inbox and Shortcut Sheet;
+  // Chart gains area, stacked bars and the strip type.
+  ...reviewPieces("new", ["library/prose", "library/inspector", "library/swatch-picker", "library/notification-inbox", "library/shortcut-sheet"]),
+  ...reviewPieces("updated", ["library/chart"]),
+  // Five new blocks, and the piece additions they needed: App Shell's
+  // onSearch, Page Header's display title, Stepper's step actions, Command's
+  // detail and foot.
+  ...newBlocks("new", ["blocks/site-hero", "blocks/billing-usage", "blocks/team-permissions", "blocks/onboarding-checklist", "blocks/command-palette"]),
+  ...newBlocks("updated", ["library/app-shell", "library/page-header", "library/stepper", "library/command"]),
+  // Ops blocks: Reconciliation, Unsaved changes and Agent approval, with
+  // marks on Document Viewer, Action Bar's summary, App Shell's floating slot,
+  // its controlled aside Sheet and Page Header's disabled action.
+  ...opsBlocks("new", ["blocks/reconciliation", "blocks/unsaved-changes", "blocks/agent-approval"]),
+  ...opsBlocks("updated", ["library/document-viewer", "library/action-bar", "library/app-shell", "library/page-header"]),
+  // Filter Query (typed key:value filters with a live count), scrub on
+  // Number Field, and the Density Strip, a new piece.
+  ...signatureInputs("updated", ["library/filter-bar", "library/number-field"]),
+  ...signatureInputs("new", ["library/density-strip"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

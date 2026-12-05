@@ -8,6 +8,11 @@ import { Row } from "./row"
 function NumberFieldDemo() {
   return (
     <>
+      <Row label="Scrub: drag the label" id="scrub">
+        <NumberField label="Wave" aria-label="Wave height in metres" scrub steppers={false} suffix="m" defaultValue={1.8} min={0} max={8} step={0.1} format={{ minimumFractionDigits: 1, maximumFractionDigits: 2 }} className="w-36" />
+        <NumberField label="Price" aria-label="Lesson price in euros" scrub steppers={false} prefix="€" defaultValue={45} min={0} max={500} className="w-36" />
+        <NumberField label="Spots" aria-label="Spots in the lesson" scrub defaultValue={8} min={1} max={20} className="w-40" />
+      </Row>
       <Row label="Steppers, 1 to 20">
         <NumberField aria-label="Students" defaultValue={5} min={1} max={20} />
         <NumberField aria-label="Students at the limit" defaultValue={20} min={1} max={20} />

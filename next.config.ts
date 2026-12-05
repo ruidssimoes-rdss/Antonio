@@ -6,9 +6,23 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  // The Motion foundation became the Motion section's first page.
+  // The Motion foundation became the Motion section's first page. 3.0.0
+  // folded or moved five Library pages; their old addresses (and .md) follow.
   async redirects() {
-    return [{ source: "/foundations/motion", destination: "/motion/curves-and-timings", permanent: true }];
+    const moved: [string, string][] = [
+      ["/library/range-slider", "/library/slider"],
+      ["/library/separator-with-label", "/library/separator"],
+      ["/library/popup", "/library/inline-select"],
+      ["/library/slide-to-confirm", "/motion/slide-to-confirm"],
+      ["/library/questionnaire", "/blocks/questionnaire"],
+    ];
+    return [
+      { source: "/foundations/motion", destination: "/motion/curves-and-timings", permanent: true },
+      ...moved.flatMap(([source, destination]) => [
+        { source, destination, permanent: true },
+        { source: `${source}.md`, destination: `${destination}.md`, permanent: true },
+      ]),
+    ];
   },
   // Every page as Markdown for agents, at its own address plus .md (src/app/md).
   async rewrites() {
