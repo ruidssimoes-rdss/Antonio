@@ -140,6 +140,11 @@ const topStrip = (kind: MarkKind, pages: string[]): Mark[] =>
 const post3 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
 
+// Starter blocks, 5 Dec 2026, shipping with 3.0.0: four bare App screens,
+// and Card's plain look losing its box.
+const starters = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
+
 const marks: Mark[] = [
   ...batch11("updated", [
     // Sections: the Library grid (4 per row) and the Blocks tiles.
@@ -437,6 +442,8 @@ const marks: Mark[] = [
   ...signatureInputs("new", ["library/density-strip"]),
   ...topStrip("updated", ["library/data-table", "library/search-input", "library/breadcrumb", "blocks/settings", "blocks/table-with-filters", "blocks/dashboard-header", "blocks/empty-states", "blocks/right-panels"]),
   ...post3("updated", ["library/badge", "library/text", "library/code-block", "foundations/colour"]),
+  ...starters("new", ["blocks/starter-list", "blocks/starter-detail", "blocks/starter-settings", "blocks/starter-overview"]),
+  ...starters("updated", ["library/card", "library/app-shell", "blocks/pricing", "blocks/feature-grid"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

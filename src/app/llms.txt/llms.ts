@@ -44,6 +44,12 @@ ${install.example}
 ${install.all}
 \`\`\`
 
+For a new app's first screen, \`app-starter\` brings App Shell, Page Header, the update check and the agent skill (.claude/skills/antonio/SKILL.md), and a starter block brings a bare screen with no domain in it: \`starter-list\`, \`starter-detail\`, \`starter-settings\` or \`starter-overview\`. Build the next screens from a starter, not from a blank App Shell:
+
+\`\`\`sh
+${install.starter}
+\`\`\`
+
 An app never edits an António file: it wraps or composes the piece in a file of its own. The installer records what it writes (antonio-installed.json), so it never replaces a file the app edited, or a file that is not António's (the app's own, or a stock copy), without being told to, and it lists which of the app's imports a replacement would break. Nothing is written until then. To replace them anyway:
 
 \`\`\`sh

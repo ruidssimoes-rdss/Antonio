@@ -24,6 +24,7 @@ const install = {
   theme: add(["antonio-theme"]),
   example: add(["button"]),
   all: add(["antonio-all"]),
+  starter: add(["app-starter", "starter-list"]),
   brand: add(["antonio-brand"]),
   replace: `${add(["button"])} --replace`,
   check: checkRun,

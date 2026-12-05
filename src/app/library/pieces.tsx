@@ -510,6 +510,8 @@ import { BookOpenIcon, HomeIcon, SettingsIcon } from "@/components/icons"
 </AppShell>`,
     use: [
       "One look, strip: the sidebar sits on the page colour with no border, the panel on --sheet is the only surface. Inside it no surfaces stack: sections sit on thin rules, tables keep their frame.",
+      "Start a new screen from a starter block (List, Detail, Settings or Overview starter) rather than an empty shell, so the arrangement is right before the content goes in. npx antonio-ui add app-starter brings the shell, Page Header and the agent skill.",
+      "The panel pads 40px (16px on a phone): never add padding of your own around the content. No boxes inside it: Card look section for each part, a thin rule above its head, 32px between sections. A default Card inside the panel is a box inside a box.",
       "Strip's top strip sits above the panel, on the page colour: the mark over the sidebar, then over the panel the fold button and the breadcrumb (the page's trail from `breadcrumb`, else the current section, then the current page; the panel never repeats it), Search 240 wide and centred on the panel (Cmd+K), and stripEnd (a theme switch) at its end. The panel starts 12 under it, corner 6.",
       "onSearch hands Search and Cmd+K to the app's own command palette (a CommandDialog it holds open state for), in place of the built-in Go to list.",
       "Strip's sidebar is a tree, 224 wide: a nav item with items is a section that opens in place, its pages 12 in, one section open at a time. Once a page is current the other sections go quiet. The nav starts level with the panel's top and scrolls on its own, the current page brought into view.",
@@ -955,8 +957,8 @@ import {
 // Selectable: a record in a grid of cards.
 <Card selected={picked} onSelect={pick} onOpen={open}>{/* header */}</Card>`,
     use: [
-      "Four surfaces, by job. default: a card that does something, with a header action or footer buttons. plain: a card that only tells, like a feature or a plan in a grid. section: a part of an app panel, no box, a thin rule above the head, so sections never stack surfaces. paper: a page in a preview, on the popover surface with the paper shadow.",
-      "default and plain draw the same box today; pick by job, so a later change to either lands where it should.",
+      "Four surfaces, by job. default: a card that does something, with a header action or footer buttons. plain: a card that only tells, like a feature or a plan in a grid, with no box at all: no border, no fill, no padding. section: a part of an app panel, no box, a thin rule above the head, so sections never stack surfaces. paper: a page in a preview, on the popover surface with the paper shadow.",
+      "Inside App Shell's panel, use section. The panel is already the one surface: a default card inside it is a box inside a box. Never put a card inside a card.",
       "Slots do the rest: CardIcon, in the header, is a muted tile at its end that marks what kind of thing the card is. CardMedia, first in the card, puts a picture inside its padding. CardAction is for the card itself, like a more menu. CardFooter holds its buttons.",
       "Footer actions sit at the end, Secondary before Primary. Text buttons share the row, an icon button keeps its square.",
       "onSelect and onOpen make it selectable, a record in a grid of cards: a click selects, a double click or Enter opens. selected marks the chosen one.",

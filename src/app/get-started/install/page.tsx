@@ -103,6 +103,12 @@ export default function Install() {
             <Commands title="One piece" lines={[install.example]} />
             <Commands title="Or every piece" lines={[install.all]} />
             <p className={prose}>
+              For a new app&apos;s first screen, App starter brings App Shell, Page Header, the update check and the
+              agent skill, and a starter block brings a bare screen to build on: starter-list, starter-detail,
+              starter-settings or starter-overview.
+            </p>
+            <Commands title="First screen" lines={[install.starter]} />
+            <p className={prose}>
               An app never edits an António file: it wraps or composes the piece in a file of its own. The installer
               records what it writes, so it never replaces a file the app edited, or one that is not António&apos;s (the
               app&apos;s own, or a stock one), and says which of the app&apos;s imports a replacement would break.

@@ -43,12 +43,15 @@ Version 3.0.0
 - **Density Strip**: a slim strip of daily bars over a list's dates, with a window you drag to narrow the rows live (`npx antonio-ui add density-strip`).
 - **Filter Bar**: `FilterQuery`, one field where filters are typed as `key:value` (`status:pending`, `amount:>500`) or picked from suggestions, shown as operator pills with a live count of matching rows.
 - **Number Field**: `scrub` with `label`, to drag the label and change the value, `2px` a step, Shift for ten steps and Alt for a tenth.
-
+- **Starter blocks**: List, Detail, Settings and Overview starters, bare App screens with no domain in them, first under Blocks, App (`npx antonio-ui add starter-list`).
+- **App starter**: `npx antonio-ui add app-starter` brings App Shell, Page Header, the update check and the agent skill for a new app's first screen. `init` still brings the theme only.
 - **Patterns**: a new section of the site with 13 composition rules, each with a check you can count (actions, bands, metrics, colour columns, columns that fit at `1440px`), and two heavy screens built twice, before and after the rules. Also at `/patterns.md` for agents.
 
 ### Updated
 
 - **Agent skill**: opens with a five step "Before you build a screen" checklist and the 13 composition rules with their checks; /llms.txt carries them too.
+- **Card**: `look="plain"` has no box (no border, fill or padding), so it no longer draws the same box as `default`. Pricing and Feature grid sit on the page.
+- **App Shell, Card**: the pages say where to start a screen, that the panel pads `40px`, and that a part of the panel is a `section` card, never a box inside a box.
 - **Card**: documented as four surfaces by job (default, plain, section, paper) with slots for icon, media, action and footer, and the `selected` prop.
 - **Drawer**: the swipe handle shows by default.
 - **Marker**: moves to the Conversation group.

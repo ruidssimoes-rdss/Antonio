@@ -439,6 +439,21 @@ items.push({
   registryDependencies: [`${ns}/antonio-theme`, ...pieceItems.map((name) => `${ns}/${name}`)],
 })
 
+// The app starter: what a new app's first screen needs beyond the theme
+// (init stays the theme only). App Shell and Page Header, the safe update
+// check, and the agent skill, so agents build the next screens the António
+// way. A starter block (starter-list and the rest) then gives the first
+// screen itself.
+items.push({
+  name: "app-starter",
+  type: "registry:item",
+  title: "App starter",
+  description:
+    "A new app's frame in one add: App Shell, Page Header, the safe update check and António's agent skill (.claude/skills/antonio/SKILL.md). Run init first for the theme, then add a starter block for the first screen: starter-list, starter-detail, starter-settings or starter-overview.",
+  registryDependencies: [`${ns}/app-shell`, `${ns}/page-header`, `${ns}/antonio-check`],
+  files: [{ path: "skills/antonio/SKILL.md", type: "registry:file", target: "~/.claude/skills/antonio/SKILL.md" }],
+})
+
 for (const item of items) {
   if (item.dependencies?.length === 0) delete item.dependencies
   if (item.registryDependencies?.length === 0) delete item.registryDependencies
