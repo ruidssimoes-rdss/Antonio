@@ -18,6 +18,8 @@ Before you build any UI by hand:
 
 Picking a text field with suggestions. Which one: Autocomplete keeps free text, Combobox picks from a closed or creatable set, Search Input queries a view or a global index.
 
+Setting text. Which one: Text for the interface's own lines (a hint, a caption, a figure), Prose for long writing that arrives as Markdown (an article, a policy, help), Code Block for code or a raw record people copy.
+
 Is the app set up? Look for components.json with an "@antonio" registry, or antonio.css beside the app's main CSS file. If neither is there, run `npx antonio-ui init`. It works on a new app and an existing one, looks before it writes and keeps the app's own setup.
 
 ## 2. Never edit an António file

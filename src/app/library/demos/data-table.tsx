@@ -229,6 +229,28 @@ const weekTotals: DataTableTotal[] = [
   { kind: "total", label: "This week, 5 lessons", values: { amount: euros.format(sum()) } },
 ]
 
+// A note per booking, the long text a table has to give way to.
+const notes: Record<string, string> = {
+  "MR-2041": "First lesson. Bring a wetsuit in size M, the school lends boards. Parking at the north car park.",
+  "MR-2042": "Moved twice for the swell. Prefers mornings, call before 9:00 if the forecast changes again.",
+  "MR-2043": "Private with Ana. Wants video of the session for the coaching review afterwards.",
+  "MR-2044": "Cancelled by the student, refund sent.",
+  "MR-2045": "Second week of the improver course, working on the pop up and reading the set.",
+  "MR-2046": "Group of four friends booked as one private, all beginners, one under 16 with a signed form.",
+}
+const notedBookings = weekBookings.map((booking) => ({ ...booking, note: notes[booking.id] ?? "" }))
+const noteHelper = createDataTableColumns<Booking & { note: string }>()
+const noteColumns = noteHelper.columns([
+  noteHelper.accessor("student", { header: "Student", meta: { emphasis: "strong" } }),
+  noteHelper.accessor("note", { header: "Note", meta: { truncate: true, emphasis: "muted" } }),
+  noteHelper.accessor("date", { header: "Date", cell: ({ getValue }) => <span className="tabular-nums">{formatDate(getValue())}</span> }),
+  noteHelper.accessor("amount", {
+    header: "Amount",
+    meta: { align: "end", numeric: true },
+    cell: ({ getValue }) => euros.format(getValue()),
+  }),
+])
+
 // The body holds five rows' height, so filtering does not move the pager.
 function DataTableDemo() {
   return (
@@ -278,6 +300,29 @@ function DataTableDemo() {
             ) : undefined,
           })}
           className="w-240 max-w-full"
+        />
+      </Row>
+      <Row label="School and Instructor hidden at first, back from Columns">
+        <DataTable
+          columns={columns}
+          data={bookings}
+          getRowId={(booking) => booking.id}
+          defaultHidden={["school", "instructor"]}
+          filterColumn="student"
+          filterPlaceholder="Filter students"
+          className="w-240 max-w-full"
+          bodyClassName="min-h-61.75"
+          empty={noMatch}
+        />
+      </Row>
+      <Row label="A long note gives way to the figures">
+        <DataTable
+          columns={noteColumns}
+          data={notedBookings}
+          getRowId={(booking) => booking.id}
+          toolbar="none"
+          pagination={false}
+          className="w-180 max-w-full"
         />
       </Row>
       <Row label="Totals under the rows">

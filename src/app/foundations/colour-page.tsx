@@ -106,6 +106,16 @@ const roleGroups: { group: string; roles: [token: string, job: string][] }[] = [
       ["scrim", "Dims the page behind Dialog and Sheet"],
     ],
   },
+  {
+    group: "Swatches",
+    roles: [
+      ["swatch-1", "Swatch Picker ink 1, the strongest"],
+      ["swatch-2", "Swatch Picker ink 2"],
+      ["swatch-3", "Swatch Picker ink 3"],
+      ["swatch-4", "Swatch Picker ink 4"],
+      ["swatch-5", "Swatch Picker ink 5, nearest the paper"],
+    ],
+  },
 ]
 
 const allRoles = roleGroups.flatMap(({ roles }) => roles.map(([token]) => token))

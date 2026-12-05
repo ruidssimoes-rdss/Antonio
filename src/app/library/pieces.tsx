@@ -121,7 +121,7 @@ import {
   type IconComponent,
 } from "@/components/icons"
 
-import { pickRule } from "./pick-rule"
+import { pickRule, textRule } from "./pick-rule"
 import { AccordionDemo } from "./demos/accordion"
 import { ActionBarDemo } from "./demos/action-bar"
 import { AlertDemo } from "./demos/alert"
@@ -683,7 +683,7 @@ const [query, setQuery] = React.useState("")
 <Badge>Confirmed</Badge>
 <Badge variant="destructive">Failed</Badge>`,
     use: [
-      "look=\"status\" with tone success, warning or destructive marks a booking's state: the Level tag's shape on the tone at 10 percent, the text in its ink.",
+      "look=\"status\" with tone success, warning or destructive marks a booking's state: the Level tag's shape on the tone at 10 percent, the text in its ink. tone neutral is the quiet grey, for a settled state that asks nothing (Refunded, Waitlist).",
       "One or two words of status in a row, card or title.",
       "Destructive only for states that need attention.",
       "Never as a button. Badges do not do anything when clicked.",
@@ -1130,6 +1130,7 @@ import { Label } from "@/components/ui/label"
   <CodeBlockContent>mare release 2.4 --tag</CodeBlockContent>
 </CodeBlock>`,
     use: [
+      textRule,
       "Code, commands or logs someone will read or copy.",
       "Add the useHighlightedCode hook for syntax colours, and the line variants for diffs.",
       "Destructive for error output. A token name inside a sentence needs Kbd or plain text, not a block.",
@@ -1429,6 +1430,10 @@ const columns = helper.columns([
   ]}
 />
 
+// A wide table that opens on the columns the job needs; the rest wait in Columns.
+// A long text column with meta: { truncate: true } gives way to the figures.
+<DataTable columns={columns} data={bookings} defaultHidden={["school", "instructor"]} />
+
 // Every word it shows or reads out, through labels.
 <DataTable columns={columns} data={bookings} labels={{ columns: "Colunas", page: "Página {page} de {pages}" }} />`,
     use: [
@@ -1437,6 +1442,8 @@ const columns = helper.columns([
       "Keep columns, data and getRowId stable, outside the render or in state. Give the table an id to keep its layout between visits.",
       "For a short fixed list with nothing to sort, use Table.",
       "Groups for records that fall into sections (lessons by week, orders by month). A grouped table shows every row, unpaged; control the open groups with openGroups and onOpenGroupsChange.",
+      "Beyond seven columns, open on the ones the job needs with defaultHidden; people bring the rest back from Columns.",
+      "A long text column (a note, an address) takes meta truncate, so money and the job's figure are never the column that gets cut.",
     ],
   },
   {
@@ -3066,6 +3073,7 @@ import { PromptBox } from "@/components/ui/prompt-box"
 // For a comment or a note in a narrow panel.
 <Prose size="sm">{comment}</Prose>`,
     use: [
+      textRule,
       "Text written by someone else, or by an agent: an answer in a Message, a doc page, a comment, a release note.",
       "Headings stay small (16 at most) so an answer never shouts over the screen around it.",
       "For a code sample people copy, use Code Block; inside Prose a pre is a plain block.",
@@ -3908,6 +3916,7 @@ import { Text } from "@/components/ui/text"
 // Eyebrow: the small label above a title.
 <Text variant="eyebrow">Lesson 3 of 8</Text>`,
     use: [
+      textRule,
       "A line that is not a label, a description or an error: the way to the other form, a sent message.",
       "Under a field use Field Description; for a page's subtitle use Page Header.",
       "Variants for a site: strong (a name beside its Brand Mark, a column's heading), small (the small print) and figure (one large number, like a price). A figure at size=\"display\" takes the display step, 32, for the prices on a pricing page. trim starts a line at its capitals' top, to line up with a box beside it, as a footer's column names with the Brand Mark.",

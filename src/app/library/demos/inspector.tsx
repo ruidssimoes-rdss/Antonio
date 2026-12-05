@@ -16,8 +16,8 @@ const statuses: InspectorOption[] = [
 ]
 
 const person = (initials: string) => (
-  <Avatar size="sm" className="size-5">
-    <AvatarFallback className="text-tag">{initials}</AvatarFallback>
+  <Avatar size="sm">
+    <AvatarFallback>{initials}</AvatarFallback>
   </Avatar>
 )
 

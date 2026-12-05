@@ -1849,6 +1849,10 @@ function AppShell({
       data-slot="app-shell"
       data-look="strip"
       data-app-shell-foldable={canFold ? "" : undefined}
+      // The fold script below sets data-folded before React hydrates (a
+      // narrow window, or the stored choice), so the first paint is already
+      // right; React is told that attribute is meant to differ.
+      suppressHydrationWarning
       className={cn(
         "group/app-shell @container/app-shell relative isolate flex h-full w-full flex-col overflow-hidden bg-background",
         className

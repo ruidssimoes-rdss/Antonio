@@ -110,7 +110,10 @@ const dataTableFeatures = tableFeatures({
   // numbers (header and cells); kind picks the header icon; fixed columns (selection, actions)
   // do not resize, move or open a menu; emphasis is the Table cell's
   // (strong for the cell that names the row, muted for a quieter one);
-  // numeric sets the cells in tabular figures, so numbers line up.
+  // numeric sets the cells in tabular figures, so numbers line up;
+  // truncate (added) lets a long text column (a note, an address) give way:
+  // it takes the width the other columns leave and its text ends in an
+  // ellipsis, so the figures beside it are never squeezed.
   columnMeta: metaHelper<{
     label?: string
     align?: "start" | "end"
@@ -118,6 +121,7 @@ const dataTableFeatures = tableFeatures({
     fixed?: boolean
     emphasis?: "strong" | "muted"
     numeric?: boolean
+    truncate?: boolean
   }>(),
 })
 
@@ -391,6 +395,7 @@ function DataTable<TData extends object>({
   currentRowId,
   totals,
   focusColumns,
+  defaultHidden,
   pinFirst = false,
   pinHead = false,
   selectedRowIds,
@@ -452,6 +457,10 @@ function DataTable<TData extends object>({
   // the screen sets it when an aside takes half the panel, and the columns
   // people chose come back when it is unset. Never stored.
   focusColumns?: string[]
+  // Columns (by id) hidden until people show them from Columns (added): a
+  // wide table opens on the ones the job needs. What people choose after
+  // is kept as usual.
+  defaultHidden?: string[]
   // The selection column and the first data column stay put while the rest
   // scroll sideways, and an edge shows there is more to either side (added).
   // For a table on App Shell's panel (the pinned cells take --sheet).
@@ -487,7 +496,13 @@ function DataTable<TData extends object>({
     onOpenGroupsChange?.(next)
   }
   const [columnOrder, setColumnOrder] = React.useState<ColumnOrderState>([])
-  const [columnVisibility, setColumnVisibility] = React.useState<ColumnVisibilityState>({})
+  const hiddenAtFirst = React.useMemo<ColumnVisibilityState>(
+    () => Object.fromEntries((defaultHidden ?? []).map((columnId) => [columnId, false])),
+    // Read once, as a default.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  )
+  const [columnVisibility, setColumnVisibility] = React.useState<ColumnVisibilityState>(hiddenAtFirst)
   // Widths people set, and widths measured from the first layout.
   const [widths, setWidths] = React.useState<Record<string, number>>({})
   const [measured, setMeasured] = React.useState<Record<string, number>>({})
@@ -639,10 +654,10 @@ function DataTable<TData extends object>({
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setWidths(stored.widths ?? {})
       setColumnOrder(Array.isArray(stored.order) ? stored.order : [])
-      setColumnVisibility(stored.hidden ?? {})
+      setColumnVisibility(stored.hidden ?? hiddenAtFirst)
     }
     setLoaded(true)
-  }, [id])
+  }, [id, hiddenAtFirst])
 
   // Measures the shown columns that have no width yet.
   const missing = loaded ? leaves.filter((column) => width(column.id) === undefined).map((column) => column.id) : []
@@ -1045,6 +1060,7 @@ function DataTable<TData extends object>({
               index === cells.length - 1 && "pr-4",
               cell.column.columnDef.meta?.align === "end" && "text-right",
               fixed && "overflow-hidden text-ellipsis",
+              cell.column.columnDef.meta?.truncate && "max-w-0 w-full truncate",
               pinned(index).className
             )}
           >

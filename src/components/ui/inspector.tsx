@@ -22,7 +22,8 @@ import { Select, SelectContent, SelectItem } from "@/components/ui/select"
 //                    the old text back (Inline Edit underneath, so onSave
 //                    may be async and return a message).
 //   InspectorSelect  one of a set: a status, a person, a level. Each
-//                    option may carry an icon (a Status Dot, an Avatar).
+//                    option may carry an icon (a Status Dot, an Avatar);
+//                    an Avatar is drawn at 20, its initials at the tag size.
 //   InspectorDate    a day, on the Calendar in a popover.
 //   InspectorValue   a value that cannot change (an id, a created date),
 //                    in the quiet grey, no hover.
@@ -107,6 +108,9 @@ function InspectorText({
   )
 }
 
+// An Avatar in an option fits the 28 row: 20 across, initials at the tag size.
+const optionIcon = "[&_[data-slot=avatar]]:size-5! [&_[data-slot=avatar-fallback]]:text-tag!"
+
 type InspectorOption = { value: string; label: string; icon?: React.ReactNode }
 
 function InspectorSelect({
@@ -146,7 +150,7 @@ function InspectorSelect({
         className={cn("group/value", valueBox, className)}
       >
         {chosen ? (
-          <span className="flex min-w-0 flex-1 items-center gap-2">
+          <span className={cn("flex min-w-0 flex-1 items-center gap-2", optionIcon)}>
             {chosen.icon}
             <span className="truncate">{chosen.label}</span>
           </span>
@@ -158,7 +162,7 @@ function InspectorSelect({
       <SelectContent align="start" alignItemWithTrigger={false} className="w-auto min-w-48">
         {options.map((option) => (
           <SelectItem key={option.value} value={option.value}>
-            <span className="flex min-w-0 items-center gap-2">
+            <span className={cn("flex min-w-0 items-center gap-2", optionIcon)}>
               {option.icon}
               {option.label}
             </span>
