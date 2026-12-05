@@ -252,10 +252,14 @@ const foldEvent = "antonio:app-shell-fold"
 
 // Strip's fold, kept per shell. The script runs as the shell's markup
 // arrives, so a folded sidebar is folded on the first paint.
-// Until the person folds or opens it themselves, the sidebar is folded below
-// 1280 and open from there. foldBelow (added) moves that width, for an app
-// whose screens need the room on a laptop (1680 folds it up to a 1512 laptop).
-const foldedBelowDefault = 1280
+// Until the person folds or opens it themselves, the sidebar starts folded
+// when keeping it open would leave the content under 1000 of room: the
+// window less the 224 sidebar, the 12 margins either side and the 24 gap,
+// less the docked aside (from 1024) when it shows. So a screen with an aside
+// folds sooner than a list or a form. foldBelow (added) sets a fixed window
+// width instead.
+const foldRoom = 1000
+const foldChrome = 224 + 12 * 2 + 24
 
 function readFold(id: string): "1" | "0" | null {
   try {
@@ -287,8 +291,10 @@ const tickGutter = "[[data-overflowing]>&]:pr-5"
 const firstGutter = "data-tick-gutter:pr-5"
 const gutterScript = `(function(s){if(s)s.querySelectorAll("[data-gutter-list]").forEach(function(l){var v=l.parentElement;if(v.scrollHeight-v.clientHeight>1)l.setAttribute("data-tick-gutter","")})})(document.currentScript&&document.currentScript.parentElement)`
 
-const foldScript = (id: string, foldedBelow: number) =>
-  `try{var p=document.currentScript.parentElement,v=localStorage.getItem(${JSON.stringify(foldKey(id))});if(v==="1"||(v!=="0"&&p.offsetWidth<${foldedBelow}))p.setAttribute("data-folded","")}catch(e){}`
+// asideWidth: the docked aside's width when it shows (0 for none, -1 for
+// half), read the same way as the shell does, so nothing jumps on load.
+const foldScript = (id: string, foldedBelow: number | undefined, asideWidth: number) =>
+  `try{var p=document.currentScript.parentElement,v=localStorage.getItem(${JSON.stringify(foldKey(id))}),w=p.offsetWidth,a=${asideWidth};if(w<1024)a=0;else if(a<0)a=(w-${foldChrome})/2;else if(a){var s=+localStorage.getItem(${JSON.stringify(asideWidthKey(id))});if([${asideWidths.join(",")}].indexOf(s)>-1)a=s}if(v==="1"||(v!=="0"&&${foldedBelow === undefined ? `w-${foldChrome}-a<${foldRoom}` : `w<${foldedBelow}`}))p.setAttribute("data-folded","")}catch(e){}`
 
 // Whether a scroll area's content runs on under its foot (it is not at its
 // end), and whether that has been measured once, so the foot's line shows
@@ -1269,8 +1275,8 @@ function AppShell({
   footer,
   scrollRef,
   foldable = true,
-  foldBelow: foldedBelow = foldedBelowDefault,
-  gutter = "default",
+  foldBelow: foldedBelow,
+  gutter = "compact",
   stripEnd,
   breadcrumb,
   linkComponent,
@@ -1304,11 +1310,12 @@ function AppShell({
   // The phone layout (below 768): the menu button unless set, or the dock.
   phoneLayout?: AppShellPhoneLayout
   // Added: the width below which the sidebar starts folded until the person
-  // folds or opens it (1280 unless set).
+  // folds or opens it. Unless set, it folds when the content would be left
+  // under 1000 of room (the aside counted).
   foldBelow?: number
-  // Added: the panel's padding. "default" is 40 from 768; "compact" is 24
-  // up to a 1680 window and 40 from there, for dense screens on a laptop.
-  // A phone is 16 either way.
+  // Added: the panel's padding. "compact", the default since 5 Dec, is 24
+  // up to a 1680 window and 40 from there; "default" is 40 from 768 (its
+  // name kept so apps that set it keep working). A phone is 16 either way.
   gutter?: "default" | "compact"
   // Strip: whether a closable aside shows; open unless set.
   asideOpen?: boolean
@@ -1407,7 +1414,16 @@ function AppShell({
   const canFold = foldable
   const compact = gutter === "compact"
   const storedFold = React.useSyncExternalStore(subscribeFold, () => (canFold ? readFold(id) : null), () => null)
-  const folded = canFold && (storedFold === "1" || (storedFold === null && width !== null && width < foldedBelow))
+  // The docked aside's room in the fold's sum, while it shows from 1024.
+  const asideRoom =
+    aside && asideShown && width !== null && width >= 1024
+      ? asideHalf
+        ? (width - foldChrome) / 2
+        : (readAsideWidth(id) ?? asideDefault)
+      : 0
+  const crowded =
+    width !== null && (foldedBelow === undefined ? width - foldChrome - asideRoom < foldRoom : width < foldedBelow)
+  const folded = canFold && (storedFold === "1" || (storedFold === null && crowded))
   React.useLayoutEffect(() => {
     if (canFold && width !== null) root.current?.toggleAttribute("data-folded", folded)
   }, [canFold, folded, width])
@@ -1879,7 +1895,7 @@ function AppShell({
         className
       )}
     >
-      {canFold && <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: foldScript(id, foldedBelow) }} />}
+      {canFold && <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: foldScript(id, foldedBelow, aside && asideShown ? (asideHalf ? -1 : asideDefault) : 0) }} />}
       {skipLink}
       <div
         inert={takeoverOpen || (panelFull && panelOpen)}

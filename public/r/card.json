@@ -28,7 +28,7 @@
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "Updated",
-        "text": "the pages say where to start a screen, that the panel pads `40px`, and that a part of the panel is a `section` card, never a box inside a box."
+        "text": "the pages say where to start a screen, that the panel pads itself, and that a part of the panel is a `section` card, never a box inside a box."
       },
       {
         "date": "2026-12-05",

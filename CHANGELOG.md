@@ -49,14 +49,15 @@ Version 3.0.0
 - **App starter**: `npx antonio-ui add app-starter` brings App Shell, Page Header, the update check and the agent skill for a new app's first screen. `init` still brings the theme only.
 - **Patterns**: a new section of the site with 13 composition rules, each with a check you can count (actions, bands, metrics, colour columns, columns that fit at `1440px`), and two heavy screens built twice, before and after the rules. Also at `/patterns.md` for agents.
 - **Theme Toggle**: the Day and Night switch as a piece (`npx antonio-ui add theme-toggle`), the new theme growing as a circle from the button in `400ms`.
-- **App Shell**: `foldBelow` sets the window width below which the sidebar starts folded (`1280px` unless set), and `gutter="compact"` pads the panel `24px` up to a `1680px` window and `40px` from there.
+- **App Shell**: `foldBelow` sets the window width below which the sidebar starts folded, and `gutter` sets the panel's padding.
 - **Item**: `ItemGroup` with `variant="outline"` is a bordered row list, one frame with a hairline between rows, `32px` rows with size `sm`.
 
 ### Updated
 
+- **App Shell**: the sidebar starts folded when keeping it open would leave the content under `1000px`, the docked aside counted (was below a `1280px` window), and the panel pads `24px` up to `1680px` and `40px` from there (was `40px` from `768px`). `gutter="default"` keeps the old padding.
 - **Agent skill**: opens with a five step "Before you build a screen" checklist and the 13 composition rules with their checks; /llms.txt carries them too.
 - **Card**: `look="plain"` has no box (no border, fill or padding), so it no longer draws the same box as `default`. Pricing and Feature grid sit on the page.
-- **App Shell, Card**: the pages say where to start a screen, that the panel pads `40px`, and that a part of the panel is a `section` card, never a box inside a box.
+- **App Shell, Card**: the pages say where to start a screen, that the panel pads itself, and that a part of the panel is a `section` card, never a box inside a box.
 - **Installer**: `init` adds the theme's packages with the app's own package manager, read from `packageManager` in package.json or a lockfile here or in a folder above.
 - **Installer**: a piece edited in the app is never replaced by an update of another piece that brings it; that update waits and says why.
 - **Card**: documented as four surfaces by job (default, plain, section, paper) with slots for icon, media, action and footer, and the `selected` prop.
