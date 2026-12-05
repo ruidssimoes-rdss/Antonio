@@ -56,6 +56,8 @@ Version 3.0.0
 - **Command**: `CommandDetail` for a quiet line at an item's end, and `CommandFooter` for key hints.
 - **App Shell**: a page's trail and view switcher sit in the top strip through `breadcrumb`, and the panel no longer repeats them. On a phone the strip shows the last part, the switcher included.
 - **Page Header**: `look="toprow"` holds the page's own Search and actions only; the Breadcrumb moves to App Shell.
+- **Data Table**: `controls` sit `8px` apart, so a list's own search can sit before its Filter Bar.
+- **Table with filters, Team, Empty states**: the list's search is an icon in the controls row that opens on click, so it no longer looks like the app's search. Dashboard header and Right panels drop their page search.
 - **App blocks**: the trail moves to the top strip in all twelve. Agent approval, Settings and Unsaved changes have no top row left, so their content starts at the top.
 
 ### Fixed

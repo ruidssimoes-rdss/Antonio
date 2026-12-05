@@ -429,7 +429,7 @@ const marks: Mark[] = [
   // Number Field, and the Density Strip, a new piece.
   ...signatureInputs("updated", ["library/filter-bar", "library/number-field"]),
   ...signatureInputs("new", ["library/density-strip"]),
-  ...topStrip("updated", ["library/breadcrumb", "blocks/settings", "blocks/table-with-filters", "blocks/dashboard-header", "blocks/empty-states", "blocks/right-panels"]),
+  ...topStrip("updated", ["library/data-table", "library/search-input", "library/breadcrumb", "blocks/settings", "blocks/table-with-filters", "blocks/dashboard-header", "blocks/empty-states", "blocks/right-panels"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

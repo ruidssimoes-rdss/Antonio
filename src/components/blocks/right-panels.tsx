@@ -2540,7 +2540,6 @@ function RightPanelsBlock() {
           }
           header={
             <PageHeader look="toprow">
-              <SearchInput aria-label="Search bookings" placeholder="Search" />
               <PageHeaderActions primary={{ label: "New booking", onClick: () => {} }} />
             </PageHeader>
           }

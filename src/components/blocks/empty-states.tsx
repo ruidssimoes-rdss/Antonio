@@ -217,7 +217,6 @@ function EmptyStatesBlock({
       }
       header={
         <PageHeader look="toprow">
-          <SearchInput aria-label="Search bookings" placeholder="Search" />
           <PageHeaderActions primary={{ label: "New booking", onClick: () => start("booking") }} />
         </PageHeader>
       }
@@ -275,18 +274,21 @@ function EmptyStatesBlock({
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
-          <FilterBar size="default" aria-label="Filters for bookings">
-            {filtered && <FilterChip field="Status" value="Confirmed" onRemove={() => go("list")} />}
-            <FilterAdd>
-              <FilterOptions
-                field="Status"
-                options={["Confirmed", "Pending", "Cancelled"]}
-                selected={filtered ? ["Confirmed"] : []}
-                onToggle={() => {}}
-              />
-            </FilterAdd>
-            {filtered && <FilterClear onClick={() => go("list")} />}
-          </FilterBar>
+          <div className="flex min-w-0 items-center gap-2">
+            <SearchInput aria-label="Search bookings" placeholder="Search bookings" expandable />
+            <FilterBar size="default" aria-label="Filters for bookings">
+              {filtered && <FilterChip field="Status" value="Confirmed" onRemove={() => go("list")} />}
+              <FilterAdd>
+                <FilterOptions
+                  field="Status"
+                  options={["Confirmed", "Pending", "Cancelled"]}
+                  selected={filtered ? ["Confirmed"] : []}
+                  onToggle={() => {}}
+                />
+              </FilterAdd>
+              {filtered && <FilterClear onClick={() => go("list")} />}
+            </FilterBar>
+          </div>
         </div>
       )}
 

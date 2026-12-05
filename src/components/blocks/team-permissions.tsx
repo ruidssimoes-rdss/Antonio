@@ -243,7 +243,6 @@ function TeamPermissionsBlock() {
       }
       header={
         <PageHeader look="toprow">
-          <SearchInput aria-label="Search members" placeholder="Search" value={search} onValueChange={setSearch} />
           <PageHeaderActions
             primary={{
               label: "Invite people",
@@ -352,7 +351,18 @@ function TeamPermissionsBlock() {
               setOpenId(member.id)
               setPanelRole(member.role)
             }}
-            toolbar="none"
+            toolbar="columns"
+            controls={
+              <SearchInput
+                aria-label="Search members"
+                placeholder="Search members"
+                expandable
+                value={search}
+                onValueChange={setSearch}
+                matches={search ? shown.length : undefined}
+                total={search ? team.length : undefined}
+              />
+            }
             pagination={false}
             empty={
               <Empty>

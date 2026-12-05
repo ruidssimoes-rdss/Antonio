@@ -38,11 +38,11 @@ import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { SearchInput } from "@/components/ui/search-input"
 
 // Table with filters: the Maré bookings in the App Shell (Strip). The top
-// row: where the page sits ("Bookings / Overview", the second part a
+// strip: where the page sits ("Bookings / Overview", the second part a
 // switcher of the views: Overview, Upcoming, Past and Cancelled, each
-// filtering the rows), Search (by student or booking) and New booking.
-// The controls row: Columns, then the filters as chips, Add filter and
-// Clear all. Then the framed Data Table, paging its rows. A row, clicked or
+// filtering the rows). The panel's top row: New booking. The controls row:
+// Columns, then Search (an icon that opens; by student or booking), the
+// filters as chips, Add filter and Clear all. Then the framed Data Table, paging its rows. A row, clicked or
 // Enter, opens the booking in the right panel; Esc closes it and focus goes
 // back to the row. New booking opens the takeover, a focused form over the
 // whole shell. On a phone the controls are Columns and Filters, and the
@@ -262,7 +262,6 @@ function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: "menu" | "dock" 
       }
       header={
         <PageHeader look="toprow">
-          <SearchInput aria-label="Search bookings" placeholder="Search" value={search} onValueChange={setSearch} />
           <PageHeaderActions primary={{ label: "New booking", onClick: () => setBooking(true) }} />
         </PageHeader>
       }
@@ -344,6 +343,15 @@ function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: "menu" | "dock" 
         toolbar="columns"
         controls={
           <>
+            <SearchInput
+              aria-label="Search bookings"
+              placeholder="Search bookings"
+              expandable
+              value={search}
+              onValueChange={setSearch}
+              matches={search ? shown.length : undefined}
+              total={search ? bookings.filter((booking) => currentView.shows(booking)).length : undefined}
+            />
             <FilterBar size="default" aria-label="Filters for bookings" className="hidden justify-end md:flex">
               {filters.map((filter) => (
                 <FilterChip

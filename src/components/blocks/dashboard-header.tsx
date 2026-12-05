@@ -27,7 +27,6 @@ import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
 import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
 import { Link } from "@/components/ui/link"
 import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
-import { SearchInput } from "@/components/ui/search-input"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { StatCard, StatCardTabs } from "@/components/ui/stat-card"
 
@@ -296,7 +295,6 @@ function DashboardHeaderBlock() {
       }
       header={
         <PageHeader look="toprow">
-          <SearchInput aria-label="Search bookings" placeholder="Search" />
           <PageHeaderActions primary={{ label: "New booking" }} />
         </PageHeader>
       }

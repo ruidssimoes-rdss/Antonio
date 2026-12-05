@@ -3229,6 +3229,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
       "Searching or filtering a page or list. Escape and the clear button empty it.",
       "Show the spinner while results load, in place of the clear button.",
       "expandable rests as a 28px icon in a crowded toolbar and opens to its full width on click or focus. Escape or leaving it empty closes it.",
+      "In an app, a list's own search is expandable and sits in the list's controls row, so it never reads as the app's search in App Shell's top strip.",
       "To search the whole site from anywhere, use Command.",
     ],
   },
