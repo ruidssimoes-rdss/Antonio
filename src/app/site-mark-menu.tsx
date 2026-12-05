@@ -6,13 +6,13 @@ import { useTheme } from "next-themes"
 import { install, siteUrl } from "@/app/get-started/install"
 import {
   AiSparkleFilledIcon,
-  CodeIcon,
   CopyIcon,
   DownloadIcon,
   LinkIcon,
   PaletteIcon,
   TerminalIcon,
 } from "@/components/icons"
+import { CodeIcon } from "@/components/site-icons"
 import {
   ContextMenuGroup,
   ContextMenuItem,

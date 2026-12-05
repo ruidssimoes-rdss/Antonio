@@ -5,7 +5,8 @@ import { Fragment, useState, useSyncExternalStore, type CSSProperties, type Reac
 import { cn } from "cn"
 
 import { ChangeTag } from "@/components/change-tag"
-import { ArrowUpRightIcon, FilterLinesIcon, GridViewIcon, ListViewIcon } from "@/components/icons"
+import { ArrowUpRightIcon, FilterLinesIcon, ListViewIcon } from "@/components/icons"
+import { GridViewIcon } from "@/components/site-icons"
 import {
   DropdownMenu,
   DropdownMenuContent,

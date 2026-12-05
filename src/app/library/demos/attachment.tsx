@@ -5,13 +5,12 @@ import * as React from "react"
 import {
   CheckIcon,
   ClockIcon,
-  FileArchiveIcon,
   FileCodeIcon,
   FileTextIcon,
-  FileWarningIcon,
   RefreshCwIcon,
   XIcon,
 } from "@/components/icons"
+import { FileArchiveIcon, FileWarningIcon } from "@/components/site-icons"
 
 import {
   Attachment,

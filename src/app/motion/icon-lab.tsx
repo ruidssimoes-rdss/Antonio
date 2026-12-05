@@ -1,6 +1,7 @@
 "use client"
 
-import { LayersIcon, LayoutBentoIcon, LibraryIcon, MotionRingIcon, type IconComponent } from "@/components/icons"
+import { LayersIcon, LibraryIcon, type IconComponent } from "@/components/icons"
+import { LayoutBentoIcon, MotionRingIcon } from "@/components/site-icons"
 import { AnimatedIcon, type AnimatedIconName } from "@/components/ui/animated-icon"
 import { Button } from "@/components/ui/button"
 import { CopyButton } from "@/components/ui/copy-button"

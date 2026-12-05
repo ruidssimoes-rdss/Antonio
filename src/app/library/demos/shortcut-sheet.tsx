@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { KeyboardIcon } from "@/components/icons"
+import { KeyboardIcon } from "@/components/site-icons"
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
 import { ShortcutKeys, ShortcutSheet, type ShortcutGroup } from "@/components/ui/shortcut-sheet"

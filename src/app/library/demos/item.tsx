@@ -1,4 +1,5 @@
-import { BoxIcon, ChevronRightIcon, PaletteIcon, TagIcon, TrashIcon } from "@/components/icons"
+import { ChevronRightIcon, PaletteIcon, TagIcon, TrashIcon } from "@/components/icons"
+import { BoxIcon } from "@/components/site-icons"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"

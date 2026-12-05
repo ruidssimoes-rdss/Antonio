@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { SlashIcon } from "@/components/icons"
+import { SlashIcon } from "@/components/site-icons"
 
 import {
   Breadcrumb,

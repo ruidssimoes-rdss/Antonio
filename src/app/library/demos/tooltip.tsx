@@ -1,4 +1,5 @@
-import { InfoIcon, SaveIcon } from "@/components/icons"
+import { InfoIcon } from "@/components/icons"
+import { SaveIcon } from "@/components/site-icons"
 
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"

@@ -2,29 +2,31 @@ import type { ComponentType } from "react"
 
 import {
   AiSparkleFilledIcon,
-  ErrorStateIcon,
   FileSearchIcon,
+  MessageQuestionIcon,
+  SettingsIcon,
+  SideSheetIcon,
+  CreditCardIcon,
+  UsersIcon,
+  type IconComponent,
+} from "@/components/icons"
+import {
+  ErrorStateIcon,
   HeadingIcon,
   KpiCardIcon,
   LayoutCardsIcon,
   LayoutFooterIcon,
   LayoutHeaderIcon,
-  MessageQuestionIcon,
   PasswordFieldIcon,
   PricingColumnsIcon,
   CheckboxGroupIcon,
-  SettingsIcon,
-  SideSheetIcon,
   SolutionStepsIcon,
   TableIcon,
   CommandPaletteIcon,
-  CreditCardIcon,
   PanelTopIcon,
   RocketIcon,
-  UsersIcon,
   FormFieldsIcon,
-  type IconComponent,
-} from "@/components/icons"
+} from "@/components/site-icons"
 import { AgentApprovalBlock } from "@/components/blocks/agent-approval"
 import { DashboardHeaderBlock } from "@/components/blocks/dashboard-header"
 import { EmptyStatesBlock } from "@/components/blocks/empty-states"

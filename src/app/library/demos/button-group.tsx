@@ -1,13 +1,11 @@
 import {
-  AlignCenterIcon,
-  AlignLeftIcon,
-  AlignRightIcon,
   ArrowLeftIcon,
   ArrowRightIcon,
   ChevronDownIcon,
   MinusIcon,
   PlusIcon,
 } from "@/components/icons"
+import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from "@/components/site-icons"
 
 import { Button } from "@/components/ui/button"
 import {

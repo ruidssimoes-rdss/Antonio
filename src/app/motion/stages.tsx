@@ -3,7 +3,8 @@
 import { useRef, useState, type ReactNode } from "react"
 import { flushSync } from "react-dom"
 
-import { BoxIcon, CalendarIcon, CopyIcon, HomeIcon, PencilIcon, SchoolIcon, TagIcon, TrashIcon } from "@/components/icons"
+import { CalendarIcon, CopyIcon, HomeIcon, PencilIcon, SchoolIcon, TagIcon, TrashIcon } from "@/components/icons"
+import { BoxIcon } from "@/components/site-icons"
 import { WordDrum } from "@/components/landing/word-drum"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { Badge } from "@/components/ui/badge"

@@ -1,6 +1,5 @@
 import {
   BookOpenIcon,
-  BoxIcon,
   CalendarIcon,
   ChevronDownIcon,
   ClockIcon,
@@ -12,6 +11,7 @@ import {
   TagIcon,
   WavesIcon,
 } from "@/components/icons"
+import { BoxIcon } from "@/components/site-icons"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { BrandMark } from "@/components/ui/brand-mark"

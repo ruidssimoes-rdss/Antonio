@@ -15,6 +15,7 @@ Version 3.0.0
 - **Questionnaire**: now a block under Blocks, App (`npx antonio-ui add questionnaire`), no longer listed under Inputs.
 - **Drawer**: the bottom touch sheet only. `swipeDirection` is gone; use Sheet for the other sides.
 - **App Shell**: the Rail look is gone, with `account`, `title`, `defaultSidebarOpen` and `sidebarContent`. Phone layouts are the menu button (default) and `dock`.
+- **Icons**: `antonio-icons` now installs the 105 icons the pieces, blocks and code samples use, down from 245. The site's own icons no longer ship, and four unused icons (Range Slider, Copy Captured, Divider Ornament, Motion Path) are gone.
 
 ### New
 

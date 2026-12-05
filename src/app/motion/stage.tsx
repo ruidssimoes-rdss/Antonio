@@ -3,7 +3,7 @@
 import NextLink from "next/link"
 import { createContext, use, useEffect, useId, useRef, useState, type ReactNode } from "react"
 
-import { RefreshCcwIcon } from "@/components/icons"
+import { RefreshCcwIcon } from "@/components/site-icons"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Link } from "@/components/ui/link"
