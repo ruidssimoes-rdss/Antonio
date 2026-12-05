@@ -13,5 +13,8 @@
       "target": "@ui/use-fluid-hover.ts"
     }
   ],
-  "type": "registry:hook"
+  "type": "registry:hook",
+  "meta": {
+    "release": "3.0.0"
+  }
 }

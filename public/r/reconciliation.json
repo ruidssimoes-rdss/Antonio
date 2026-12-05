@@ -23,5 +23,16 @@
       "target": "@components/blocks/reconciliation.tsx"
     }
   ],
-  "type": "registry:block"
+  "type": "registry:block",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "New",
+        "text": "a bill checked line by line against its invoice, with the invoice in a half-width aside. Picking a line that differs scrolls the invoice to it, and the total stays in the attention ink until nothing is left to explain."
+      }
+    ]
+  }
 }

@@ -20,5 +20,16 @@
       "target": "@components/blocks/site-hero.tsx"
     }
   ],
-  "type": "registry:block"
+  "type": "registry:block",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "New",
+        "text": "the top of a front page, with one display title, two lines, a primary and a quiet action, the rating as proof and a Halftone Field beside or under it."
+      }
+    ]
+  }
 }

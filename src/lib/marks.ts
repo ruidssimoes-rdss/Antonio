@@ -452,6 +452,8 @@ const marks: Mark[] = [
   ...starters("updated", ["library/card", "library/app-shell", "blocks/pricing", "blocks/feature-grid"]),
   ...appAsks("new", ["library/theme-toggle"]),
   ...appAsks("updated", ["library/scroll-progress", "library/item", "library/chart"]),
+  ...starters("new", ["patterns"]),
+  ...starters("updated", ["library/alert", "get-started", "get-started/install"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

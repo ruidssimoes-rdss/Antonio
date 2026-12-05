@@ -12,5 +12,8 @@
       "latin"
     ]
   },
-  "type": "registry:font"
+  "type": "registry:font",
+  "meta": {
+    "release": "3.0.0"
+  }
 }

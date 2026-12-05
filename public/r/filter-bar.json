@@ -23,5 +23,16 @@
       "target": "@ui/filter-bar.tsx"
     }
   ],
-  "type": "registry:ui"
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "New",
+        "text": "`FilterQuery`, one field where filters are typed as `key:value` (`status:pending`, `amount:>500`) or picked from suggestions, shown as operator pills with a live count of matching rows."
+      }
+    ]
+  }
 }

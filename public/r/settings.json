@@ -24,5 +24,8 @@
       "target": "@components/blocks/settings.tsx"
     }
   ],
-  "type": "registry:block"
+  "type": "registry:block",
+  "meta": {
+    "release": "3.0.0"
+  }
 }

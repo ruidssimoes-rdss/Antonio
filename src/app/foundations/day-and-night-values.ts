@@ -32,7 +32,7 @@ function lightnessOf(value: string) {
 function dayAndNightValues(roles: string[]) {
   const { scale, night, day } = theme()
   const css = read("src/app/globals.css")
-  const toggle = read("src/components/theme-toggle.tsx")
+  const toggle = read("src/components/ui/theme-toggle.tsx")
   const layout = read("src/app/layout.tsx")
   const avatar = read("src/components/ui/avatar.tsx")
   const checkbox = read("src/components/ui/checkbox.tsx")

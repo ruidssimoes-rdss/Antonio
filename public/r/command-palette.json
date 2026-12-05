@@ -22,5 +22,16 @@
       "target": "@components/blocks/command-palette.tsx"
     }
   ],
-  "type": "registry:block"
+  "type": "registry:block",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "New",
+        "text": "App Shell's Search and `⌘K` wired to a full palette, with recent items, scopes on `Tab`, actions with their keys and a key hint foot."
+      }
+    ]
+  }
 }

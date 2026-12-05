@@ -13,5 +13,8 @@
       "target": "@ui/stage-theme.ts"
     }
   ],
-  "type": "registry:lib"
+  "type": "registry:lib",
+  "meta": {
+    "release": "3.0.0"
+  }
 }

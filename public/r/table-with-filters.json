@@ -27,5 +27,16 @@
       "target": "@components/blocks/table-with-filters.tsx"
     }
   ],
-  "type": "registry:block"
+  "type": "registry:block",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "Updated",
+        "text": "the list's search is an icon in the controls row that opens on click, so it no longer looks like the app's search. Dashboard header and Right panels drop their page search."
+      }
+    ]
+  }
 }

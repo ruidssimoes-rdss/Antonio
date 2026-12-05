@@ -17,5 +17,16 @@
       "target": "@ui/table.tsx"
     }
   ],
-  "type": "registry:ui"
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-03",
+        "version": "1.0.0",
+        "kind": "New",
+        "text": "totals rows (`TableTotalRow`, Data Table `totals`) and folding row groups (`TableGroupRow`, Data Table `groupBy`)."
+      }
+    ]
+  }
 }

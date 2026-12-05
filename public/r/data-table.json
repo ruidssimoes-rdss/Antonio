@@ -28,5 +28,34 @@
       "target": "@ui/data-table.tsx"
     }
   ],
-  "type": "registry:ui"
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "Updated",
+        "text": "`controls` sit `8px` apart, so a list's own search can sit before its Filter Bar."
+      },
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "Updated",
+        "text": "`defaultHidden` lists columns hidden at first, back from Columns; a column with `meta: { truncate: true }` cuts long text to one line so the figures keep their room."
+      },
+      {
+        "date": "2026-12-04",
+        "version": "2.0.0",
+        "kind": "New",
+        "text": "`pinFirst`, `pinHead`, `focusColumns` and controlled row selection (`selectedRowIds`)."
+      },
+      {
+        "date": "2026-12-04",
+        "version": "2.0.0",
+        "kind": "Fixed",
+        "text": "rows that load after the first render, column drag cleanup, pinned filter and totals alignment, and resize performance."
+      }
+    ]
+  }
 }

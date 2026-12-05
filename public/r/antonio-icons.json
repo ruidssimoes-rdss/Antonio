@@ -11,5 +11,8 @@
       "target": "@components/icons.tsx"
     }
   ],
-  "type": "registry:component"
+  "type": "registry:component",
+  "meta": {
+    "release": "3.0.0"
+  }
 }

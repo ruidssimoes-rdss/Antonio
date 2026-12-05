@@ -19,5 +19,22 @@
       "target": "@ui/drawer.tsx"
     }
   ],
-  "type": "registry:ui"
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "Breaking",
+        "text": "the bottom touch sheet only. `swipeDirection` is gone; use Sheet for the other sides."
+      },
+      {
+        "date": "2026-12-05",
+        "version": "3.0.0",
+        "kind": "Updated",
+        "text": "the swipe handle shows by default."
+      }
+    ]
+  }
 }
