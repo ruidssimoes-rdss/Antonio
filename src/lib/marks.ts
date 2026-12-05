@@ -454,6 +454,8 @@ const marks: Mark[] = [
   ...appAsks("updated", ["library/scroll-progress", "library/item", "library/chart"]),
   ...starters("new", ["patterns"]),
   ...starters("updated", ["library/alert", "get-started", "get-started/install"]),
+  // Period Picker: the period label centred in its trigger.
+  ...post3("updated", ["library/period-picker"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

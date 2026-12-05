@@ -305,10 +305,12 @@ function PeriodPicker({
           aria-label={fill(labels.period, { period: formatPeriod(period) })}
           // One width for every month, quarter and year (176 fits "September
           // 2026"), so the bar never moves as it steps; only a custom range
-          // that needs more grows it.
-          className="min-w-44 justify-between gap-2 font-normal"
+          // that needs more grows it. The label sits in the middle: a blank
+          // the chevron's width on the left balances the chevron on the right.
+          className="min-w-44 gap-2 font-normal"
         >
-          <span className="tabular-nums">{formatPeriod(period)}</span>
+          <span aria-hidden="true" className="size-4 shrink-0" />
+          <span className="flex-1 text-center tabular-nums">{formatPeriod(period)}</span>
           <ChevronDownIcon className="text-muted-foreground" />
         </PopoverTrigger>
         <PopoverContent

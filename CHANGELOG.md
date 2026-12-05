@@ -90,6 +90,7 @@ Version 3.0.0
 - **Library**: Orb sits in its alphabetical place in the list, not after Slider.
 - **App Shell**: no hydration warning at phone width when the sidebar starts folded.
 - **Density Strip**: the Library demo's Amount column sits at the right edge again.
+- **Period Picker**: the period label is centred between the Previous and Next buttons, with the chevron at the right edge; the trigger keeps its `176px` width as it steps.
 
 ## 4 December 2026
 
