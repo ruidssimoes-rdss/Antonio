@@ -117,6 +117,10 @@ const blockAudit = (kind: MarkKind, pages: string[]): Mark[] =>
 const reviewPieces = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
 
+// Five new blocks, 5 Dec 2026, in the 3.0.0 release.
+const newBlocks = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
+
 const marks: Mark[] = [
   ...batch11("updated", [
     // Sections: the Library grid (4 per row) and the Blocks tiles.
@@ -398,6 +402,11 @@ const marks: Mark[] = [
   // Chart gains area, stacked bars and the strip type.
   ...reviewPieces("new", ["library/prose", "library/inspector", "library/swatch-picker", "library/notification-inbox", "library/shortcut-sheet"]),
   ...reviewPieces("updated", ["library/chart"]),
+  // Five new blocks, and the piece additions they needed: App Shell's
+  // onSearch, Page Header's display title, Stepper's step actions, Command's
+  // detail and foot.
+  ...newBlocks("new", ["blocks/site-hero", "blocks/billing-usage", "blocks/team-permissions", "blocks/onboarding-checklist", "blocks/command-palette"]),
+  ...newBlocks("updated", ["library/app-shell", "library/page-header", "library/stepper", "library/command"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

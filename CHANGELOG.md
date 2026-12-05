@@ -28,6 +28,11 @@ Version 3.0.0
 - **Notification Inbox**: a bell with an unread dot that opens notifications grouped by day, with Mark all read.
 - **Shortcut Sheet**: every keyboard shortcut on one dialog that opens on `?`, grouped and filterable.
 - **Chart**: `ChartArea` for area charts, stacked bars with `stackId` and `corners="none"` on `ChartBar`, and `ChartStrip`, a whole split into its parts on one bar.
+- **Site hero**: the top of a front page, with one display title, two lines, a primary and a quiet action, the rating as proof and a Halftone Field beside or under it.
+- **Billing and usage**: a month's use against the plan, with a Period Picker, four metric tabs, a block Meter and daily bars, the charges with the bill as totals, and the invoices.
+- **Team and permissions**: an invite row, the members table, the role changed in the right panel, pending invites with Resend and Revoke, and what each role can do.
+- **Onboarding checklist**: setup progress and six steps in a vertical Stepper, the current step with its action and Skip, and a done message at the end.
+- **Command palette**: App Shell's Search and `⌘K` wired to a full palette, with recent items, scopes on `Tab`, actions with their keys and a key hint foot.
 
 ### Updated
 
@@ -37,6 +42,10 @@ Version 3.0.0
 - **Autocomplete, Combobox, Search Input**: one line on each page says which to pick. The same line is in `/llms.txt` and the agent skill.
 - **Item, Nav item, Attachment**: share two row heights, `28px` (`--size-row`, size `xs`) and `32px` (the new `--size-row-lg`, size `sm`), with `10px` between icon and text (`8px` on the smallest Attachment) and a `150ms` hover.
 - **Old addresses**: the five pages that moved redirect to their new place, and the installer still accepts `range-slider`, `separator-with-label` and `popup`.
+- **App Shell**: `onSearch` opens your own command palette from Search and `⌘K` in place of the built-in list.
+- **Page Header**: `size="display"` on the title, `32px` on `36px`, wrapping instead of cut.
+- **Stepper**: a step's children sit `8px` under its description, for the current step's own action.
+- **Command**: `CommandDetail` for a quiet line at an item's end, and `CommandFooter` for key hints.
 
 ### Fixed
 

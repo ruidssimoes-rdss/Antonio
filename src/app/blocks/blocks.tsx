@@ -15,6 +15,11 @@ import {
   SideSheetIcon,
   SolutionStepsIcon,
   TableIcon,
+  CommandPaletteIcon,
+  CreditCardIcon,
+  PanelTopIcon,
+  RocketIcon,
+  UsersIcon,
   type IconComponent,
 } from "@/components/icons"
 import { DashboardHeaderBlock } from "@/components/blocks/dashboard-header"
@@ -31,6 +36,11 @@ import { SignInBlock } from "@/components/blocks/sign-in"
 import { SiteNavBlock } from "@/components/blocks/site-nav"
 import { StepsBlock } from "@/components/blocks/steps"
 import { TableWithFiltersBlock } from "@/components/blocks/table-with-filters"
+import { SiteHeroBlock } from "@/components/blocks/site-hero"
+import { BillingUsageBlock } from "@/components/blocks/billing-usage"
+import { TeamPermissionsBlock } from "@/components/blocks/team-permissions"
+import { OnboardingChecklistBlock } from "@/components/blocks/onboarding-checklist"
+import { CommandPaletteBlock } from "@/components/blocks/command-palette"
 
 // A block's props when it has states the stage switches between.
 type BlockProps = { state?: string; onStateChange?: (state: string) => void }
@@ -269,6 +279,85 @@ const blocks: Block[] = [
       "A short guided set of questions where one at a time keeps people focused, like a first booking or a setup flow.",
       "Choices can be single, multiple or typed; letters pick a choice. Keep it under about seven questions.",
       "For a form people scan and fill in any order, use the Settings block's form: Field with normal inputs.",
+    ],
+  },
+  {
+    slug: "site-hero",
+    group: "Site",
+    name: "Site hero",
+    icon: PanelTopIcon,
+    description: "The top of a front page: a line on what is new, the one h1 at the display size, two lines, one action and a quiet one, the rating as proof, a Halftone Field beside or under it.",
+    file: "src/components/blocks/site-hero.tsx",
+    Block: SiteHeroBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "split", label: "Split" },
+      { value: "center", label: "Centre" },
+    ],
+    use: [
+      "The first thing under the Site nav on a front page, once per site.",
+      "One h1 that says what people get, two lines at most under it, one primary action. Swap the field for a real picture when there is one.",
+    ],
+  },
+  {
+    slug: "billing-usage",
+    group: "App",
+    name: "Billing and usage",
+    icon: CreditCardIcon,
+    description: "A month's use against the plan in the App Shell (Strip): the plan and a Period Picker, four metric tabs, the chosen one as a Meter and daily bars, the charges with the bill as totals; Invoices in the switcher.",
+    file: "src/components/blocks/billing-usage.tsx",
+    Block: BillingUsageBlock as ComponentType<BlockProps>,
+    use: [
+      "An account's billing page: what is used, what it costs, what was invoiced.",
+      "The bill is the totals row, so no metric tab repeats it; the invoice status is the one colour column.",
+    ],
+  },
+  {
+    slug: "team-permissions",
+    group: "App",
+    name: "Team and permissions",
+    icon: UsersIcon,
+    description: "Who can do what, in the App Shell (Strip): an invite row (email, role, Invite), the members in the framed Data Table, a row opens the member in the right panel to change the role, pending invites under a rule.",
+    file: "src/components/blocks/team-permissions.tsx",
+    Block: TeamPermissionsBlock as ComponentType<BlockProps>,
+    use: [
+      "A school's or a workspace's people, their roles and the invites still out.",
+      "Roles change in the panel, one member at a time, never in a Select on every row; removing someone sits last, behind a Confirm Popover.",
+    ],
+  },
+  {
+    slug: "onboarding-checklist",
+    group: "App",
+    name: "Onboarding checklist",
+    icon: RocketIcon,
+    description: "First run in the App Shell (Strip): how far setup is as a Progress, the six steps as a vertical Stepper, the current one with its action; at the end, a done message with the next place to go.",
+    file: "src/components/blocks/onboarding-checklist.tsx",
+    Block: OnboardingChecklistBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "start", label: "Start" },
+      { value: "halfway", label: "Halfway" },
+      { value: "done", label: "Done" },
+    ],
+    use: [
+      "The first page a new account lands on, until setup is done or hidden.",
+      "Six steps at most, each a verb first title and one line; only the current step has an action, and any step can be skipped.",
+    ],
+  },
+  {
+    slug: "command-palette",
+    group: "App",
+    name: "Command palette",
+    icon: CommandPaletteIcon,
+    description: "App Shell's Search and Cmd+K wired to a full palette: recent items while empty, scopes (All, Bookings, Students, Actions) on Tab, actions with their keys, the keys that work in its foot.",
+    file: "src/components/blocks/command-palette.tsx",
+    Block: CommandPaletteBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "open", label: "Open" },
+      { value: "scoped", label: "Scoped" },
+      { value: "closed", label: "Closed" },
+    ],
+    use: [
+      "One place to find any record and run any action, from every page of an app.",
+      "Recent items first while nothing is typed; a scope narrows what is searched, Tab moves through them; every action shows its own key.",
     ],
   },
 ]

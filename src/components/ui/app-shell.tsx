@@ -1264,6 +1264,7 @@ function AppShell({
   breadcrumb,
   linkComponent,
   onNavigate,
+  onSearch: onSearchProp,
   labels: labelsSet,
   mainAs: Main = "main",
   className,
@@ -1306,6 +1307,8 @@ function AppShell({
   linkComponent?: AppShellLink
   /** The app's own way to go to an address (the router's push), for Search. */
   onNavigate?: (href: string) => void
+  /** Added. Strip: the app's own command palette. Search and Cmd+K call it in place of the built-in Go to list. */
+  onSearch?: () => void
   /** Strip: the top strip's end, after Search (a theme switch). On a phone it sits over the menu's foot. */
   stripEnd?: React.ReactNode
   /** Strip: the top strip's breadcrumb in place of the one drawn from the nav (the current section, then the current page). */
@@ -1413,11 +1416,12 @@ function AppShell({
       const alone = (!active || active === document.body) && document.querySelectorAll('[data-slot="app-shell"][data-look="strip"]').length === 1
       if (!mine && !alone) return
       event.preventDefault()
-      setSearching(true)
+      if (onSearchProp) onSearchProp()
+      else setSearching(true)
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
-  }, [])
+  }, [onSearchProp])
   // The right panel fills the screen with Back: on a phone.
   const panelFull = narrow
   const [menuOpen, setMenuOpen] = React.useState(false)
@@ -1673,7 +1677,7 @@ function AppShell({
   const rows = { brand, nav, navLabel, settings, foot, end: stripEnd }
   // Every row a page can be on, for the breadcrumb: the nav, Settings, the foot.
   const allRows = [...nav, ...(settings ? [settings] : []), ...(foot ?? [])]
-  const onSearch = () => setSearching(true)
+  const onSearch = onSearchProp ?? (() => setSearching(true))
   // The aside sits in the row from 1024; narrower, an icon button opens it as a Sheet.
   const docked = Boolean(aside) && !asideNarrow
   const asideButton = aside && mayBeAsideNarrow && (

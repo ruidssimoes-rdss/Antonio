@@ -509,6 +509,7 @@ import { BookOpenIcon, HomeIcon, SettingsIcon } from "@/components/icons"
     use: [
       "One look, strip: the sidebar sits on the page colour with no border, the panel on --sheet is the only surface. Inside it no surfaces stack: sections sit on thin rules, tables keep their frame.",
       "Strip's top strip sits above the panel, on the page colour: the mark over the sidebar, then over the panel the fold button and the breadcrumb (the current section, then the current page), Search 240 wide and centred on the panel (Cmd+K), and stripEnd (a theme switch) at its end. The panel starts 12 under it, corner 6.",
+      "onSearch hands Search and Cmd+K to the app's own command palette (a CommandDialog it holds open state for), in place of the built-in Go to list.",
       "Strip's sidebar is a tree, 224 wide: a nav item with items is a section that opens in place, its pages 12 in, one section open at a time. Once a page is current the other sections go quiet. The nav starts level with the panel's top and scrolls on its own, the current page brought into view.",
       "Strip folds to a rail of icons (the fold button or Cmd+B, kept per shell id). A section's icon goes to its own page; hovering it shows only that section's pages beside it. Until the person folds or opens it, the sidebar is folded below 1280 and open from there. foldable={false} keeps it open.",
       "Strip pins the header (Page Header's top row) to the panel's top; the content scrolls under it and sits centred under it while it is shorter.",
@@ -1223,6 +1224,7 @@ import {
       "A keyboard first menu that jumps to pages or runs actions.",
       "Wrap it in CommandDialog for a palette opened from a button or a shortcut.",
       "Use Combobox when people are picking a value for a form field.",
+      "CommandDetail puts a quiet line at an item's end (a booking's time, \"Page\"); CommandShortcut is for keys only. CommandFooter, last in Command, lists the keys that work in a palette as Kbd hints.",
     ],
   },
   {
@@ -2810,6 +2812,7 @@ import {
       "It answers its own width: under 448px the secondary actions fold into a More menu.",
       "Leave the Breadcrumb out on top level pages.",
       "Under an eyebrow, the title takes size=\"heading\": 18 on 24, weight 500.",
+      "A site's front page title takes size=\"display\": 32 on 36, weight 500, wrapping balanced instead of cut. Once a page, as its h1.",
     ],
   },
   {
@@ -3652,6 +3655,7 @@ import { SplitView, SplitViewDetail, SplitViewItem, SplitViewList } from "@/comp
       "Horizontal over a form, vertical beside it or for longer step names.",
       "For one question at a time, use Questionnaire.",
       "Look plain explains rather than tracks: every step the same mark, a ruler tick as the Slider draws its steps, with the number before the title; no status. Orientation responsive answers the Stepper's own width.",
+      "A step's children sit 8 under its description: the current step's own action, for a checklist done from the list itself. Give an action to the current step only.",
     ],
   },
   {

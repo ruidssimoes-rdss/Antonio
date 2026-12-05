@@ -103,22 +103,27 @@ function PageHeaderContent({ className, ...props }: React.ComponentProps<"div">)
 // section) is wrong: a site's page has one h1, and each section under it an
 // h2 at the page size. size "heading" is the title under an eyebrow: the
 // heading step, 18 on 24, weight 500 (spelled out, since the class merger
-// reads a named text step as a colour).
+// reads a named text step as a colour). size "display" (added) is the one
+// title at the top of a site's page, a hero: the display step, 32 on 36,
+// weight 500, and it wraps (balanced) instead of ending in an ellipsis.
 function PageHeaderTitle({
   className,
   level,
   size = "default",
   ...props
-}: React.ComponentProps<"h1"> & { level?: 1 | 2 | 3; size?: "default" | "heading" }) {
+}: React.ComponentProps<"h1"> & { level?: 1 | 2 | 3; size?: "default" | "heading" | "display" }) {
   const section = React.useContext(PageHeaderSizeContext) === "section"
   const Heading = level ? (`h${level}` as const) : section ? "h2" : "h1"
   return (
     <Heading
       data-slot="page-header-title"
-      data-size={size === "heading" ? size : undefined}
+      data-size={size === "heading" || size === "display" ? size : undefined}
       className={cn(
-        "truncate font-medium text-foreground",
-        size === "heading"
+        "font-medium text-foreground",
+        size === "display" ? "text-balance" : "truncate",
+        size === "display"
+          ? "text-[length:var(--text-display)] leading-(--text-display--line-height) tracking-(--text-display--letter-spacing)"
+          : size === "heading"
           ? "text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-tight"
           : section
             ? "text-sm"
