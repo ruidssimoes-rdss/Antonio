@@ -90,14 +90,14 @@ function StarterSettingsBlock() {
         </PageHeader>
       }
     >
-      <form className="flex min-w-0 flex-col gap-8" onSubmit={(event) => event.preventDefault()}>
+      <form className="mx-auto flex w-full max-w-100 min-w-0 flex-col gap-8" onSubmit={(event) => event.preventDefault()}>
         <Card look="section">
           <CardHeader>
             <CardTitle>Profile</CardTitle>
             <CardDescription>How the workspace shows to the people in it.</CardDescription>
           </CardHeader>
           <CardContent>
-            <FieldGroup className="max-w-100 gap-3">
+            <FieldGroup className="gap-3">
               <Field>
                 <InputGroup>
                   <InputGroupInput id="starter-settings-name" label="Workspace name" defaultValue="Workspace" />
@@ -118,7 +118,7 @@ function StarterSettingsBlock() {
             <CardDescription>The language, and the time zone dates are shown in.</CardDescription>
           </CardHeader>
           <CardContent>
-            <FieldGroup className="max-w-100 gap-3">
+            <FieldGroup className="gap-3">
               <Field>
                 <FieldLabel htmlFor="starter-settings-language">Language</FieldLabel>
                 <Select items={languages} defaultValue="en-GB">
@@ -159,7 +159,7 @@ function StarterSettingsBlock() {
             <CardDescription>Which emails the workspace sends you.</CardDescription>
           </CardHeader>
           <CardContent>
-            <FieldGroup className="max-w-100 gap-3">
+            <FieldGroup className="gap-3">
               {notifications.map(({ key, label, line, on }, index) => (
                 <React.Fragment key={key}>
                   {index > 0 && <FieldSeparator />}

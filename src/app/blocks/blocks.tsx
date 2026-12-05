@@ -109,7 +109,7 @@ const blocks: Block[] = [
     group: "App",
     name: "Settings starter",
     icon: SettingsIcon,
-    description: "A bare settings page to start an app from: sections on thin rules, each a title, a line and fields up to 400px wide, Save in the top row, Delete last behind an Alert Dialog.",
+    description: "A bare settings page to start an app from: one 400px column centred in the panel, sections on thin rules, each a title, a line and its fields, Save in the top row, Delete last behind an Alert Dialog.",
     file: "src/components/blocks/starter-settings.tsx",
     Block: StarterSettingsBlock as ComponentType<BlockProps>,
     use: [
