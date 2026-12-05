@@ -347,7 +347,7 @@ items.push(
     name: "antonio-icons",
     type: "registry:component",
     title: "António icons",
-    description: "Every icon the pieces, blocks and code samples use: 16 grid, currentColor, 1px strokes.",
+    description: "Every icon the pieces, blocks and code samples use: 16 grid, currentColor, 1.4px strokes in two layers: details lift on hover, one part fills when active.",
     ...needsOf("src/components/icons.tsx", "antonio-icons"),
     files: [{ path: "src/components/icons.tsx", type: "registry:component", target: "@components/icons.tsx" }],
   },

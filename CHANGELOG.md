@@ -55,6 +55,7 @@ Version 3.0.0
 
 ### Updated
 
+- **Icons**: the 105 icons that come with the pieces are redrawn as António's own, on the 16px grid with a `1.4px` stroke and `2px` corners, in two layers. At rest the details sit at 40%. Hover lifts them to full; on an active control (current page, pressed, selected, on) one part of the icon also fills. Every icon on the site now draws at `1.4px`.
 - **App Shell**: the sidebar starts folded when keeping it open would leave the content under `1000px`, the docked aside counted (was below a `1280px` window), and the panel pads `24px` up to `1680px` and `40px` from there (was `40px` from `768px`). `gutter="default"` keeps the old padding.
 - **Agent skill**: opens with a five step "Before you build a screen" checklist and the 13 composition rules with their checks; /llms.txt carries them too.
 - **Card**: `look="plain"` has no box (no border, fill or padding), so it no longer draws the same box as `default`. Pricing and Feature grid sit on the page.

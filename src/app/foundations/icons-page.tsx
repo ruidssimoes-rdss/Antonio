@@ -88,7 +88,7 @@ function IconsPage() {
     <FoundationPage>
       <PageHead
         title="Icons"
-        intro={`One icon set, drawn on a ${grid} grid, strokes always ${stroke}px at any size. ${kitCount} come with the pieces in icons.tsx; the other ${count - kitCount} are the site's own. Import them by name, never paste an svg.`}
+        intro={`One icon set, drawn on a ${grid} grid, strokes always ${stroke}px at any size. ${kitCount} come with the pieces in icons.tsx; the other ${count - kitCount} are the site's own. Each draws in two layers: the details sit at 40% at rest and lift on hover, and on an active control one part also fills. Import them by name, never paste an svg.`}
         facts={[
           { label: "Icons", value: count },
           { label: "Grid", value: grid },
