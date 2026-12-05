@@ -46,6 +46,9 @@ Version 3.0.0
 - **Starter blocks**: List, Detail, Settings and Overview starters, bare App screens with no domain in them, first under Blocks, App (`npx antonio-ui add starter-list`).
 - **App starter**: `npx antonio-ui add app-starter` brings App Shell, Page Header, the update check and the agent skill for a new app's first screen. `init` still brings the theme only.
 - **Patterns**: a new section of the site with 13 composition rules, each with a check you can count (actions, bands, metrics, colour columns, columns that fit at `1440px`), and two heavy screens built twice, before and after the rules. Also at `/patterns.md` for agents.
+- **Theme Toggle**: the Day and Night switch as a piece (`npx antonio-ui add theme-toggle`), the new theme growing as a circle from the button in `400ms`.
+- **App Shell**: `foldBelow` sets the window width below which the sidebar starts folded (`1280px` unless set), and `gutter="compact"` pads the panel `24px` up to a `1680px` window and `40px` from there.
+- **Item**: `ItemGroup` with `variant="outline"` is a bordered row list, one frame with a hairline between rows, `32px` rows with size `sm`.
 
 ### Updated
 
@@ -64,6 +67,8 @@ Version 3.0.0
 - **Page Header**: `look="toprow"` holds the page's own Search and actions only; the Breadcrumb moves to App Shell.
 - **Data Table**: `controls` sit `8px` apart, so a list's own search can sit before its Filter Bar.
 - **Data Table**: `defaultHidden` lists columns hidden at first, back from Columns; a column with `meta: { truncate: true }` cuts long text to one line so the figures keep their room.
+- **Scroll Progress**: the `64px` edge fade starts inside a row pinned to that edge, so a sticky table head or totals row stays solid.
+- **Chart**: on the matrix type, a column one square across widens to fill its room, so 53 weeks run the card's full width.
 - **Badge**: `tone="neutral"`, a quiet grey for a settled state such as Refunded or Waitlist.
 - **Right panels**: kind G edits its Properties in an Inspector, Beach as text and Instructor as a choice; a past lesson shows them read only.
 - **Colour**: the Swatches group shows `--swatch-1` to `--swatch-5` in Day and Night.

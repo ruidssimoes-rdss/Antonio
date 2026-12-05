@@ -112,6 +112,7 @@ import {
   UserCircleIcon,
   VerticalTimelineIcon,
   HoldToRecordIcon,
+  MoonIcon,
   BeforeAfterIcon,
   NumberFormatIcon,
   ContextWindowIcon,
@@ -156,6 +157,7 @@ import { DataTableDemo } from "./demos/data-table"
 import { DatePickerDemo } from "./demos/date-picker"
 import { DensityStripDemo } from "./demos/density-strip"
 import { PeriodPickerDemo } from "./demos/period-picker"
+import { ThemeToggleDemo } from "./demos/theme-toggle"
 import { GlassMarkDemo } from "./demos/glass-mark"
 import { HalftoneFieldDemo } from "./demos/halftone-field"
 import { DocumentViewerDemo } from "./demos/document-viewer"
@@ -479,6 +481,7 @@ import { AppShell } from "@/components/ui/app-shell"
 // the panel, the scroll area for the page, the phone's dock, and the app's
 // own words.
 import { BookOpenIcon, HomeIcon, SettingsIcon } from "@/components/icons"
+import { ThemeToggle } from "@/components/ui/theme-toggle"
 
 <AppShell
   id="mare-course"
@@ -515,7 +518,8 @@ import { BookOpenIcon, HomeIcon, SettingsIcon } from "@/components/icons"
       "Strip's top strip sits above the panel, on the page colour: the mark over the sidebar, then over the panel the fold button and the breadcrumb (the page's trail from `breadcrumb`, else the current section, then the current page; the panel never repeats it), Search 240 wide and centred on the panel (Cmd+K), and stripEnd (a theme switch) at its end. The panel starts 12 under it, corner 6.",
       "onSearch hands Search and Cmd+K to the app's own command palette (a CommandDialog it holds open state for), in place of the built-in Go to list.",
       "Strip's sidebar is a tree, 224 wide: a nav item with items is a section that opens in place, its pages 12 in, one section open at a time. Once a page is current the other sections go quiet. The nav starts level with the panel's top and scrolls on its own, the current page brought into view.",
-      "Strip folds to a rail of icons (the fold button or Cmd+B, kept per shell id). A section's icon goes to its own page; hovering it shows only that section's pages beside it. Until the person folds or opens it, the sidebar is folded below 1280 and open from there. foldable={false} keeps it open.",
+      "Strip folds to a rail of icons (the fold button or Cmd+B, kept per shell id). A section's icon goes to its own page; hovering it shows only that section's pages beside it. Until the person folds or opens it, the sidebar is folded below 1280 and open from there; foldBelow moves that width (1680 keeps it folded on a 1512 laptop). foldable={false} keeps it open.",
+      "gutter=\"compact\" pads the panel 24 instead of 40 up to a 1680 window, for dense screens on a laptop; from 1680 it is 40 again, and a phone is 16 either way.",
       "Strip pins the header (Page Header's top row) to the panel's top; the content scrolls under it and sits centred under it while it is shorter.",
       "Strip on a phone: the strip holds the mark, the menu, the page's name and Search; the menu opens the tree, the strip's end and the foot in a Sheet.",
       "contentAlign=\"top\" for a table or a list: it starts right under the top row at every height. Forms and messages keep the default, centred.",
@@ -1986,6 +1990,31 @@ import { Input } from "@/components/ui/input"
     ],
   },
   {
+    slug: "theme-toggle",
+    name: "Theme Toggle",
+    group: "Actions",
+    icon: MoonIcon,
+    description: "Switches between Day and Night, the new theme growing as a circle from the button.",
+    Demo: ThemeToggleDemo,
+    code: `import { ThemeProvider } from "next-themes"
+import { ThemeToggle } from "@/components/ui/theme-toggle"
+
+// In the root layout, once: the classes António's theme reads.
+<ThemeProvider attribute="class" value={{ light: "theme-light", dark: "dark" }} defaultTheme="system" enableSystem disableTransitionOnChange>
+  ...
+</ThemeProvider>
+
+// Anywhere inside it.
+<ThemeToggle />
+
+// At the end of App Shell's top strip: stripEnd={<ThemeToggle />}.`,
+    use: [
+      "One per app, where people expect it: the end of the top strip, or a row at the sidebar's foot.",
+      "The circle grows from the button to the farthest corner in 400ms. With reduced motion, or in a browser without view transitions, the theme swaps at once.",
+      "It remembers the choice and follows the system setting until one is made.",
+    ],
+  },
+  {
     slug: "hold-to-confirm",
     name: "Hold to Confirm",
     group: "Actions",
@@ -2281,6 +2310,7 @@ import {
     use: [
       "One entry in a list: a booking, a school, a person or a release.",
       "Group items with ItemGroup. Render it as a link when the whole row should open something.",
+      "For a short list of label and value rows in a side panel or a card, use ItemGroup with variant=\"outline\" and size sm items: one frame, 32px rows, a hairline between them.",
       "Use Table when entries are compared column by column, and Card when one entry needs a panel of its own.",
     ],
   },

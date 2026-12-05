@@ -148,13 +148,67 @@ function Ticks({
 }
 
 // Where content carries on past an edge, that edge fades over 64px. The mask
-// only reads alpha, so any opaque token does for the solid part.
-function edgeFade({ overflow, atStart, atEnd }: TickState): CSSProperties | undefined {
+// only reads alpha, so any opaque token does for the solid part. A row pinned
+// to that edge (a sticky table head, a totals row) stays solid: the fade
+// starts just inside it, so only the rows scrolling under it fade.
+type Pins = { top: number; bottom: number }
+
+const unpinned: Pins = { top: 0, bottom: 0 }
+
+function edgeFade({ overflow, atStart, atEnd }: TickState, pins: Pins = unpinned): CSSProperties | undefined {
   if (!overflow) return undefined
-  const top = atStart ? "var(--foreground) 0" : `transparent 0, var(--foreground) ${fade}px`
-  const bottom = atEnd ? "var(--foreground) 100%" : `var(--foreground) calc(100% - ${fade}px), transparent 100%`
+  const solid = "var(--foreground)"
+  const top = atStart
+    ? `${solid} 0`
+    : pins.top > 0
+      ? `${solid} 0, ${solid} ${pins.top}px, transparent ${pins.top}px, ${solid} ${pins.top + fade}px`
+      : `transparent 0, ${solid} ${fade}px`
+  const bottom = atEnd
+    ? `${solid} 100%`
+    : pins.bottom > 0
+      ? `${solid} calc(100% - ${pins.bottom + fade}px), transparent calc(100% - ${pins.bottom}px), ${solid} calc(100% - ${pins.bottom}px), ${solid} 100%`
+      : `${solid} calc(100% - ${fade}px), transparent 100%`
   const image = `linear-gradient(to bottom, ${top}, ${bottom})`
   return { maskImage: image, WebkitMaskImage: image }
+}
+
+// What is pinned to the area's top and bottom edges right now: sticky table
+// heads and footers, anything with the sticky class and anything marked
+// data-pin, measured while it sits in an edge's 64px. A row stuck sideways (a
+// pinned first column) has no top or bottom and is left out.
+const pinSelector = "thead, tfoot, .sticky, [data-pin]"
+
+function measurePins(el: HTMLElement): Pins {
+  const box = el.getBoundingClientRect()
+  let top = 0
+  let bottom = 0
+  for (const node of el.querySelectorAll<HTMLElement>(pinSelector)) {
+    const style = getComputedStyle(node)
+    if (style.position !== "sticky") continue
+    const rect = node.getBoundingClientRect()
+    if (rect.height === 0) continue
+    if (style.top !== "auto" && rect.top < box.top + fade && rect.bottom > box.top)
+      top = Math.max(top, Math.round(rect.bottom - box.top))
+    if (style.bottom !== "auto" && rect.bottom > box.bottom - fade && rect.top < box.bottom)
+      bottom = Math.max(bottom, Math.round(box.bottom - rect.top))
+  }
+  return { top, bottom }
+}
+
+function usePins(el: HTMLElement | null, state: TickState) {
+  const [pins, setPins] = useState<Pins>(unpinned)
+  useEffect(() => {
+    // While it fits there is no fade, so the pins are not read.
+    if (!el || !state.overflow) return
+    const update = () => {
+      const next = measurePins(el)
+      setPins((prev) => (prev.top === next.top && prev.bottom === next.bottom ? prev : next))
+    }
+    update()
+    el.addEventListener("scroll", update, { passive: true })
+    return () => el.removeEventListener("scroll", update)
+  }, [el, state])
+  return pins
 }
 
 // Ticks for any element that scrolls: pass the element, get its state and
@@ -258,6 +312,7 @@ function ScrollProgress({
 }: ComponentProps<"div"> & { viewportRef?: Ref<HTMLDivElement>; gutter?: boolean; ticks?: boolean; corner?: string }) {
   const [viewport, setViewport] = useState<HTMLDivElement | null>(null)
   const { state } = useScrollTicks(viewport)
+  const pins = usePins(viewport, state)
   const setRefs = useMergedRefs(setViewport, viewportRef)
 
   return (
@@ -269,7 +324,7 @@ function ScrollProgress({
         // focus outline is drawn on the frame (globals.css): the edge fade
         // would hide one drawn here.
         tabIndex={state.overflow ? 0 : undefined}
-        style={edgeFade(state)}
+        style={edgeFade(state, pins)}
         // gutter: while it overflows, 12 clear on the ticks' side, as Scroll Area.
         className={cn(
           "min-h-0 flex-1 overflow-auto outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",

@@ -145,6 +145,12 @@ const post3 = (kind: MarkKind, pages: string[]): Mark[] =>
 const starters = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
 
+// App asks, 5 Dec 2026, shipping with 3.0.0: Theme Toggle as a piece, App
+// Shell's foldBelow and gutter, the edge fade clear of pinned rows, Item
+// Group's bordered list and Chart Matrix columns that fill the card.
+const appAsks = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
+
 const marks: Mark[] = [
   ...batch11("updated", [
     // Sections: the Library grid (4 per row) and the Blocks tiles.
@@ -444,6 +450,8 @@ const marks: Mark[] = [
   ...post3("updated", ["library/badge", "library/text", "library/code-block", "foundations/colour"]),
   ...starters("new", ["blocks/starter-list", "blocks/starter-detail", "blocks/starter-settings", "blocks/starter-overview"]),
   ...starters("updated", ["library/card", "library/app-shell", "blocks/pricing", "blocks/feature-grid"]),
+  ...appAsks("new", ["library/theme-toggle"]),
+  ...appAsks("updated", ["library/scroll-progress", "library/item", "library/chart"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

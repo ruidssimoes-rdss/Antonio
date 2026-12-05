@@ -21,7 +21,7 @@ import {
   RulerIcon,
   type IconComponent,
 } from "@/components/icons"
-import { ThemeToggle } from "@/components/theme-toggle"
+import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
 import { useCopied } from "@/components/ui/copy-button"
