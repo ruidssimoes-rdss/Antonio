@@ -236,30 +236,32 @@ function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: "menu" | "dock" 
           action: { label: "New booking", icon: PlusIcon, onClick: () => setBooking(true) },
         }
       }
+      breadcrumb={
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbSection>
+              <BreadcrumbLink href="#">Bookings</BreadcrumbLink>
+            </BreadcrumbSection>
+            <BreadcrumbSwitcher label={currentView.label} aria-label={`Bookings view: ${currentView.label}`}>
+              <DropdownMenuRadioGroup
+                value={view}
+                onValueChange={(value) => {
+                  const next = views.find((each) => each.value === value)
+                  if (next) setView(next.value)
+                }}
+              >
+                {views.map((each) => (
+                  <DropdownMenuRadioItem key={each.value} value={each.value} closeOnClick>
+                    {each.label}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+            </BreadcrumbSwitcher>
+          </BreadcrumbList>
+        </Breadcrumb>
+      }
       header={
         <PageHeader look="toprow">
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbSection>
-                <BreadcrumbLink href="#">Bookings</BreadcrumbLink>
-              </BreadcrumbSection>
-              <BreadcrumbSwitcher label={currentView.label} aria-label={`Bookings view: ${currentView.label}`}>
-                <DropdownMenuRadioGroup
-                  value={view}
-                  onValueChange={(value) => {
-                    const next = views.find((each) => each.value === value)
-                    if (next) setView(next.value)
-                  }}
-                >
-                  {views.map((each) => (
-                    <DropdownMenuRadioItem key={each.value} value={each.value} closeOnClick>
-                      {each.label}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </BreadcrumbSwitcher>
-            </BreadcrumbList>
-          </Breadcrumb>
           <SearchInput aria-label="Search bookings" placeholder="Search" value={search} onValueChange={setSearch} />
           <PageHeaderActions primary={{ label: "New booking", onClick: () => setBooking(true) }} />
         </PageHeader>

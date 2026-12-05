@@ -2528,16 +2528,18 @@ function RightPanelsBlock() {
           brand={{ name: "Maré", logo: <AsteriskIcon /> }}
           nav={nav}
           settings={{ label: "Settings", icon: SettingsIcon }}
+          breadcrumb={
+            <Breadcrumb>
+              <BreadcrumbList>
+                {/* A section with no views: its name alone, no "/" after it. */}
+                <BreadcrumbItem className="min-w-0" aria-current="page">
+                  <span className="truncate">Bookings</span>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          }
           header={
             <PageHeader look="toprow">
-              <Breadcrumb>
-                <BreadcrumbList>
-                  {/* A section with no views: its name alone, no "/" after it. */}
-                  <BreadcrumbItem className="min-w-0" aria-current="page">
-                    <span className="truncate">Bookings</span>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
               <SearchInput aria-label="Search bookings" placeholder="Search" />
               <PageHeaderActions primary={{ label: "New booking", onClick: () => {} }} />
             </PageHeader>

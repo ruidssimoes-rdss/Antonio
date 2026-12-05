@@ -25,7 +25,6 @@ import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader,
 import { Diff, DiffValue } from "@/components/ui/diff"
 import { HoldToConfirm } from "@/components/ui/hold-to-confirm"
 import { Message, MessageContent } from "@/components/ui/message"
-import { PageHeader } from "@/components/ui/page-header"
 import { Separator } from "@/components/ui/separator"
 import { Text } from "@/components/ui/text"
 import {
@@ -109,16 +108,14 @@ function AgentApprovalBlock({ state = "waiting", onStateChange }: { state?: stri
       brand={{ name: "Maré", logo: <AsteriskIcon /> }}
       nav={nav}
       settings={{ label: "Settings", icon: SettingsIcon }}
-      header={
-        <PageHeader look="toprow">
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem className="min-w-0" aria-current="page">
-                <span className="truncate">Assistant</span>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-        </PageHeader>
+      breadcrumb={
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem className="min-w-0" aria-current="page">
+              <span className="truncate">Assistant</span>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
       }
     >
       <div className="mx-auto flex w-full max-w-140 flex-col gap-6">

@@ -22,7 +22,6 @@ import { Button } from "@/components/ui/button"
 import { Diff, DiffValue } from "@/components/ui/diff"
 import { Field, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field"
 import { InputGroup, InputGroupInput, InputGroupTextarea } from "@/components/ui/input-group"
-import { PageHeader } from "@/components/ui/page-header"
 import { Popover, PopoverContent, PopoverHeader, PopoverTitle, PopoverTrigger } from "@/components/ui/popover"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
@@ -149,17 +148,15 @@ function UnsavedChangesBlock({ state = "edited", onStateChange }: { state?: stri
       brand={{ name: "Maré", logo: <AsteriskIcon /> }}
       nav={nav}
       settings={{ label: "Settings", icon: SettingsIcon }}
-      header={
-        <PageHeader look="toprow">
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbSection>Bookings</BreadcrumbSection>
-              <BreadcrumbItem className="min-w-0" aria-current="page">
-                <span className="truncate">{form.student}</span>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-        </PageHeader>
+      breadcrumb={
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbSection>Bookings</BreadcrumbSection>
+            <BreadcrumbItem className="min-w-0" aria-current="page">
+              <span className="truncate">{form.student}</span>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
       }
       floating={
         <ActionBar

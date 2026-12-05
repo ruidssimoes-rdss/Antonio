@@ -262,6 +262,7 @@ function BillingUsageBlock() {
   const monthName = `${monthNames[month]} 2026`
   const nav: AppShellNavItem[] = stripNav.map((label) => ({ label, icon: stripIcons[label], count: label === "Bookings" ? "104" : undefined }))
 
+  const actions = <PageHeaderActions primary={{ label: "Change plan" }} more={[{ label: "Download invoices" }]} />
   return (
     <AppShell
       id="mare-billing"
@@ -269,12 +270,12 @@ function BillingUsageBlock() {
       brand={{ name: "Maré", logo: <AsteriskIcon /> }}
       nav={nav}
       settings={{ label: "Settings", icon: SettingsIcon, active: true }}
-      header={
-        <PageHeader look="toprow">
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbSection>Billing</BreadcrumbSection>
-              <BreadcrumbSwitcher label={currentView.label} aria-label={`Billing view: ${currentView.label}`}>
+      breadcrumb={
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbSection>Settings</BreadcrumbSection>
+            <BreadcrumbSection>Billing</BreadcrumbSection>
+            <BreadcrumbSwitcher label={currentView.label} aria-label={`Billing view: ${currentView.label}`}>
                 <DropdownMenuRadioGroup
                   value={view}
                   onValueChange={(value) => {
@@ -289,11 +290,10 @@ function BillingUsageBlock() {
                   ))}
                 </DropdownMenuRadioGroup>
               </BreadcrumbSwitcher>
-            </BreadcrumbList>
-          </Breadcrumb>
-          <PageHeaderActions primary={{ label: "Change plan" }} more={[{ label: "Download invoices" }]} />
-        </PageHeader>
+          </BreadcrumbList>
+        </Breadcrumb>
       }
+      header={<PageHeader look="toprow">{actions}</PageHeader>}
     >
       {view === "usage" ? (
         <div className="flex min-w-0 flex-col gap-8">

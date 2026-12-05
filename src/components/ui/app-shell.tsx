@@ -1110,7 +1110,7 @@ function CrumbLink({ href, onClick, children }: { href: string; onClick: (event:
 // with its own page links to it.
 function StripCrumbs({ nav, breadcrumb }: { nav: AppShellNavItem[]; breadcrumb?: React.ReactNode }) {
   const labels = React.useContext(LabelsContext)
-  if (breadcrumb) return <div className="min-w-0 truncate text-sm">{breadcrumb}</div>
+  if (breadcrumb) return <div className={"min-w-0 text-sm [&_[data-slot=breadcrumb-list]]:flex-nowrap [&_[data-slot=breadcrumb-list]]:gap-3 [&_[data-slot=breadcrumb-list]]:text-foreground [&_[data-slot=breadcrumb-item]]:min-w-0 [&_[data-slot=breadcrumb-page]]:truncate [&_[data-slot=breadcrumb-page]]:text-muted-foreground"}>{breadcrumb}</div>
   const section = currentSection(nav)
   const page = currentPage(nav)
   if (!section) return null
@@ -1867,7 +1867,11 @@ function AppShell({
               <Button variant="ghost" size="icon" className="relative after:absolute after:-inset-2" aria-label={labels.openMenu} onClick={() => setMenuOpen(true)}>
                 <PanelLeftIcon />
               </Button>
-              <span className="min-w-0 flex-1 truncate text-sm">{currentPage(allRows)?.label ?? currentSection(allRows)?.label}</span>
+              {breadcrumb ? (
+                <div className="min-w-0 flex-1 text-sm [&_[data-slot=breadcrumb-section]]:hidden [&_[data-slot=breadcrumb-list]]:flex-nowrap [&_[data-slot=breadcrumb-item]]:min-w-0">{breadcrumb}</div>
+              ) : (
+                <span className="min-w-0 flex-1 truncate text-sm">{currentPage(allRows)?.label ?? currentSection(allRows)?.label}</span>
+              )}
               <Button variant="ghost" size="icon" className="relative after:absolute after:-inset-2" aria-label={labels.search} aria-haspopup="dialog" onClick={onSearch}>
                 <SearchIcon />
               </Button>

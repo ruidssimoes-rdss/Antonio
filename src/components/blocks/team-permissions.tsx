@@ -218,28 +218,31 @@ function TeamPermissionsBlock() {
       brand={{ name: "Maré", logo: <AsteriskIcon /> }}
       nav={nav}
       settings={{ label: "Settings", icon: SettingsIcon, active: true }}
+      breadcrumb={
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbSection>Settings</BreadcrumbSection>
+            <BreadcrumbSection>Team</BreadcrumbSection>
+            <BreadcrumbSwitcher label={currentView.label} aria-label={`Team view: ${currentView.label}`}>
+              <DropdownMenuRadioGroup
+                value={view}
+                onValueChange={(value) => {
+                  const next = views.find((each) => each.value === value)
+                  if (next) setView(next.value)
+                }}
+              >
+                {views.map((each) => (
+                  <DropdownMenuRadioItem key={each.value} value={each.value} closeOnClick>
+                    {each.label}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+            </BreadcrumbSwitcher>
+          </BreadcrumbList>
+        </Breadcrumb>
+      }
       header={
         <PageHeader look="toprow">
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbSection>Team</BreadcrumbSection>
-              <BreadcrumbSwitcher label={currentView.label} aria-label={`Team view: ${currentView.label}`}>
-                <DropdownMenuRadioGroup
-                  value={view}
-                  onValueChange={(value) => {
-                    const next = views.find((each) => each.value === value)
-                    if (next) setView(next.value)
-                  }}
-                >
-                  {views.map((each) => (
-                    <DropdownMenuRadioItem key={each.value} value={each.value} closeOnClick>
-                      {each.label}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </BreadcrumbSwitcher>
-            </BreadcrumbList>
-          </Breadcrumb>
           <SearchInput aria-label="Search members" placeholder="Search" value={search} onValueChange={setSearch} />
           <PageHeaderActions
             primary={{
