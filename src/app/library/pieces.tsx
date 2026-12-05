@@ -510,7 +510,7 @@ import { BookOpenIcon, HomeIcon, SettingsIcon } from "@/components/icons"
 </AppShell>`,
     use: [
       "One look, strip: the sidebar sits on the page colour with no border, the panel on --sheet is the only surface. Inside it no surfaces stack: sections sit on thin rules, tables keep their frame.",
-      "Strip's top strip sits above the panel, on the page colour: the mark over the sidebar, then over the panel the fold button and the breadcrumb (the current section, then the current page), Search 240 wide and centred on the panel (Cmd+K), and stripEnd (a theme switch) at its end. The panel starts 12 under it, corner 6.",
+      "Strip's top strip sits above the panel, on the page colour: the mark over the sidebar, then over the panel the fold button and the breadcrumb (the page's trail from `breadcrumb`, else the current section, then the current page; the panel never repeats it), Search 240 wide and centred on the panel (Cmd+K), and stripEnd (a theme switch) at its end. The panel starts 12 under it, corner 6.",
       "onSearch hands Search and Cmd+K to the app's own command palette (a CommandDialog it holds open state for), in place of the built-in Go to list.",
       "Strip's sidebar is a tree, 224 wide: a nav item with items is a section that opens in place, its pages 12 in, one section open at a time. Once a page is current the other sections go quiet. The nav starts level with the panel's top and scrolls on its own, the current page brought into view.",
       "Strip folds to a rail of icons (the fold button or Cmd+B, kept per shell id). A section's icon goes to its own page; hovering it shows only that section's pages beside it. Until the person folds or opens it, the sidebar is folded below 1280 and open from there. foldable={false} keeps it open.",
@@ -753,8 +753,8 @@ import { BrandMark } from "@/components/ui/brand-mark"
   BreadcrumbSeparator,
   BreadcrumbSwitcher,
 } from "@/components/ui/breadcrumb"
+import { AppShell } from "@/components/ui/app-shell"
 import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
-import { PageHeader } from "@/components/ui/page-header"
 
 <Breadcrumb>
   <BreadcrumbList>
@@ -772,25 +772,27 @@ import { PageHeader } from "@/components/ui/page-header"
   </BreadcrumbList>
 </Breadcrumb>
 
-// An app page's top row: the section, then its views in a switcher.
-<PageHeader look="toprow">
-  <Breadcrumb>
-    <BreadcrumbList>
-      <BreadcrumbSection>Bookings</BreadcrumbSection>
-      <BreadcrumbSwitcher label="Overview">
-        <DropdownMenuRadioGroup value={view} onValueChange={setView}>
-          <DropdownMenuRadioItem value="overview" closeOnClick>Overview</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="upcoming" closeOnClick>Upcoming</DropdownMenuRadioItem>
-        </DropdownMenuRadioGroup>
-      </BreadcrumbSwitcher>
-    </BreadcrumbList>
-  </Breadcrumb>
-</PageHeader>`,
+// An app page's trail, in App Shell's top strip: the section, then its views in a switcher.
+<AppShell
+  breadcrumb={
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbSection>Bookings</BreadcrumbSection>
+        <BreadcrumbSwitcher label="Overview">
+          <DropdownMenuRadioGroup value={view} onValueChange={setView}>
+            <DropdownMenuRadioItem value="overview" closeOnClick>Overview</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="upcoming" closeOnClick>Upcoming</DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+        </BreadcrumbSwitcher>
+      </BreadcrumbList>
+    </Breadcrumb>
+  }
+/>`,
     use: [
       "Pages three or more levels deep, at the top of the content.",
       "The last item is the current page and is not a link.",
       "Collapse the middle with an ellipsis when the trail is long. Use Tabs for moving between siblings.",
-      "On an app page's top row: Breadcrumb Section for the section, then Breadcrumb Switcher listing its views, the current one checked. The section part has one width on every page, so the switcher never moves.",
+      "In an app, the trail goes in App Shell's breadcrumb, in the top strip, never in the panel: Breadcrumb Section for each level, then Breadcrumb Switcher listing the views, the current one checked.",
     ],
   },
   {
@@ -2868,7 +2870,7 @@ import {
   </PageHeaderRow>
 </PageHeader>`,
     use: [
-      "look=\"toprow\" is an app panel's first row, 28 tall: a Breadcrumb at the start (Section, then the view switcher), a 236 Search Input truly centred, the actions at the end.",
+      "look=\"toprow\" is an app panel's first row, 28 tall: the page's own 236 Search Input truly centred and the actions at the end. The trail goes in App Shell's top strip, not here; a page with no search or actions has no top row.",
       "Once at the top of each page, with the one main action on the end.",
       "On a site, align center heads a section where what follows is centred too; level sets the heading tag (one h1 a page, h2 for each section).",
       "It answers its own width: under 448px the secondary actions fold into a More menu.",

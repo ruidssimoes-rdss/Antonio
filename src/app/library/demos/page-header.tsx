@@ -28,17 +28,6 @@ function PageHeaderDemo() {
     <div className={demoColumns["2xl"]}>
       <Row label="Top row of the app panel">
         <PageHeader look="toprow">
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink href="#">Bookings</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator>/</BreadcrumbSeparator>
-              <BreadcrumbItem>
-                <BreadcrumbPage>Overview</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
           <SearchInput aria-label="Search bookings" placeholder="Search" />
           <PageHeaderActions primary={{ label: "New booking" }} />
         </PageHeader>

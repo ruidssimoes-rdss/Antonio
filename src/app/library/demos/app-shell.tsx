@@ -119,22 +119,24 @@ function StripDemo() {
           brand={{ name: "Maré", logo: <AsteriskIcon /> }}
           nav={stripNav.map(row)}
           settings={row("Settings")}
+          breadcrumb={
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbSection>{current}</BreadcrumbSection>
+                <BreadcrumbSwitcher label={views.find((each) => each.value === view)?.label} aria-label={`${current} view`}>
+                  <DropdownMenuRadioGroup value={view} onValueChange={(value) => setView(String(value))}>
+                    {views.map((each) => (
+                      <DropdownMenuRadioItem key={each.value} value={each.value} closeOnClick>
+                        {each.label}
+                      </DropdownMenuRadioItem>
+                    ))}
+                  </DropdownMenuRadioGroup>
+                </BreadcrumbSwitcher>
+              </BreadcrumbList>
+            </Breadcrumb>
+          }
           header={
             <PageHeader look="toprow">
-              <Breadcrumb>
-                <BreadcrumbList>
-                  <BreadcrumbSection>{current}</BreadcrumbSection>
-                  <BreadcrumbSwitcher label={views.find((each) => each.value === view)?.label} aria-label={`${current} view`}>
-                    <DropdownMenuRadioGroup value={view} onValueChange={(value) => setView(String(value))}>
-                      {views.map((each) => (
-                        <DropdownMenuRadioItem key={each.value} value={each.value} closeOnClick>
-                          {each.label}
-                        </DropdownMenuRadioItem>
-                      ))}
-                    </DropdownMenuRadioGroup>
-                  </BreadcrumbSwitcher>
-                </BreadcrumbList>
-              </Breadcrumb>
               <PageHeaderActions primary={{ label: "New booking" }} />
             </PageHeader>
           }
@@ -192,17 +194,15 @@ function StripBox({ children }: { children: React.ReactNode }) {
   )
 }
 
-// A top row with the section and the page's name.
-function SimpleTopRow({ section, page }: { section: string; page: string }) {
+// The top strip's trail: the section and the page's name.
+function SimpleTrail({ section, page }: { section: string; page: string }) {
   return (
-    <PageHeader look="toprow">
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbSection>{section}</BreadcrumbSection>
-          <BreadcrumbPage>{page}</BreadcrumbPage>
-        </BreadcrumbList>
-      </Breadcrumb>
-    </PageHeader>
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbSection>{section}</BreadcrumbSection>
+        <BreadcrumbPage>{page}</BreadcrumbPage>
+      </BreadcrumbList>
+    </Breadcrumb>
   )
 }
 
@@ -233,7 +233,7 @@ function FullMarkDemo() {
           brand={{ name: "Maré", mark: <MareLockup /> }}
           nav={plainNav("Bookings")}
           settings={{ label: "Settings" }}
-          header={<SimpleTopRow section="Bookings" page="Overview" />}
+          breadcrumb={<SimpleTrail section="Bookings" page="Overview" />}
         >
           <Text>On a phone the mark is clipped to a 28 square from its start, unless a logo is given.</Text>
         </AppShell>
@@ -272,7 +272,7 @@ function DockedPanelDemo() {
           brand={{ name: "Maré", logo: <AsteriskIcon /> }}
           nav={["Today", "Lessons", "Progress", "Messages"].map((label) => ({ label, active: label === "Lessons" }))}
           settings={{ label: "Settings" }}
-          header={<SimpleTopRow section="Lessons" page="Reading the waves" />}
+          breadcrumb={<SimpleTrail section="Lessons" page="Reading the waves" />}
           contentAlign="top"
           aside={{
             title: "Coach notes",
@@ -363,7 +363,7 @@ function TwoRowFootDemo() {
                 : { label: "Switch to Night", icon: MoonIcon, onClick: () => setNight(true) },
             },
           ]}
-          header={<SimpleTopRow section="Bookings" page="Overview" />}
+          breadcrumb={<SimpleTrail section="Bookings" page="Overview" />}
         >
           <Text>The account row opens its menu; the icon at its end switches Day and Night. On a phone the row shows its icon only.</Text>
         </AppShell>
@@ -492,7 +492,7 @@ function PageScrollDemo() {
           brand={{ name: "Maré", logo: <AsteriskIcon /> }}
           nav={plainNav("Lessons")}
           settings={{ label: "Settings" }}
-          header={<SimpleTopRow section="Lessons" page="Reading the waves" />}
+          breadcrumb={<SimpleTrail section="Lessons" page="Reading the waves" />}
           contentAlign="top"
           scrollRef={scroll}
           footer={
@@ -577,7 +577,7 @@ function LabelsDemo() {
             { label: "Mensagens", icon: MessagesIcon },
           ]}
           settings={{ label: "Definições", icon: SettingsIcon }}
-          header={<SimpleTopRow section="Aulas" page="Ler as ondas" />}
+          breadcrumb={<SimpleTrail section="Aulas" page="Ler as ondas" />}
           phoneLayout={{ layout: "dock" }}
         >
           <Text className="max-w-xl">
@@ -633,7 +633,7 @@ function HalfAsideDemo() {
           brand={{ name: "Maré", logo: <AsteriskIcon /> }}
           nav={["Today", "Invoices", "Payouts", "Schools"].map((label) => ({ label, active: label === "Invoices" }))}
           settings={{ label: "Settings" }}
-          header={<SimpleTopRow section="Invoices" page="AP-2026-118" />}
+          breadcrumb={<SimpleTrail section="Invoices" page="AP-2026-118" />}
           contentAlign="top"
           aside={{
             title: "Scan",

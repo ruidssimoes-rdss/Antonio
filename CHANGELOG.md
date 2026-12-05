@@ -54,6 +54,9 @@ Version 3.0.0
 - **Old addresses**: the five pages that moved redirect to their new place, and the installer still accepts `range-slider`, `separator-with-label` and `popup`.
 - **Stepper**: a step's children sit `8px` under its description, for the current step's own action.
 - **Command**: `CommandDetail` for a quiet line at an item's end, and `CommandFooter` for key hints.
+- **App Shell**: a page's trail and view switcher sit in the top strip through `breadcrumb`, and the panel no longer repeats them. On a phone the strip shows the last part, the switcher included.
+- **Page Header**: `look="toprow"` holds the page's own Search and actions only; the Breadcrumb moves to App Shell.
+- **App blocks**: the trail moves to the top strip in all twelve. Agent approval, Settings and Unsaved changes have no top row left, so their content starts at the top.
 
 ### Fixed
 

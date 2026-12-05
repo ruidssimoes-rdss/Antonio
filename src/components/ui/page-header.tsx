@@ -23,10 +23,10 @@ import {
 // body size, weight 500. align "center" centres the title, subtitle and
 // actions, for the head of a section on a site; the row then always stacks.
 // look "toprow" is the app panel's first row (App Shell's Strip), 28 tall:
-// a Breadcrumb at the start ("Bookings / Overview": the parent in the text
-// colour, "/" 12 from either side, the current part quiet grey), a Search
-// Input 236 wide truly centred (three columns, the outer two equal), and
-// PageHeaderActions at the end. Put the three straight in it, in any order.
+// a Search Input 236 wide truly centred (three columns, the outer two
+// equal) and PageHeaderActions at the end. The page's trail goes in App
+// Shell's breadcrumb, in the top strip, not here. (A Breadcrumb put in it
+// still sits at the start, styled as the strip's.)
 // Below 672 of its own width the search drops to a second row, full width.
 type PageHeaderSize = "page" | "section"
 const PageHeaderSizeContext = React.createContext<PageHeaderSize>("page")
