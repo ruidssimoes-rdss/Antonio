@@ -9,10 +9,10 @@ import {
   CalendarIcon,
   ChevronDownIcon,
   CircleUserIcon,
+  FilterLinesIcon,
   HomeIcon,
   MessagesIcon,
   SchoolIcon,
-  SearchIcon,
   SettingsIcon,
   StarIcon,
   SurfboardIcon,
@@ -35,12 +35,12 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Empty, EmptyBox, EmptyContent, EmptyDescription, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import {
   ErrorState,
-  ErrorStateBox,
   ErrorStateContent,
   ErrorStateDescription,
+  ErrorStateHeader,
   ErrorStateMedia,
   ErrorStateTitle,
 } from "@/components/ui/error-state"
@@ -54,10 +54,11 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 
 // Empty states: the Maré bookings page in the App Shell (Strip), in its
 // three empty moments. First run: no bookings yet, with the one action that
-// starts them. No results: a filter left nothing, with Clear filters. Error:
+// starts them. Filtered: a filter left nothing, with Clear filters. Error:
 // the bookings could not load, with Try again. Each message sits in the
-// middle of the space under the top row, its title and line in a box
-// (Empty's look box), the action under it at the box's width. The top
+// middle of the space under the top row at size page: the tile in its
+// kind's colour (Empty's kind and EmptyMedia variant tile), the title, the
+// line and the action. The top
 // row's switcher has the views of Table with filters. Controlled by
 // `state` when given;
 // its own actions move it on and tell onStateChange ("list" is the page
@@ -293,16 +294,16 @@ function EmptyStatesBlock({
       )}
 
       {current === "first-run" && (
-        <Empty look="box">
-          <EmptyMedia>
+        <Empty kind="first-run" size="page">
+          <EmptyMedia variant="tile">
             <CalendarIcon />
           </EmptyMedia>
-          <EmptyBox>
+          <EmptyHeader>
             <EmptyTitle>No bookings yet</EmptyTitle>
             <EmptyDescription>
               Bookings show here once students book. Open a lesson slot at a school to take the first one.
             </EmptyDescription>
-          </EmptyBox>
+          </EmptyHeader>
           <EmptyContent>
             <Button onClick={() => start("slot")}>Open a lesson slot</Button>
           </EmptyContent>
@@ -310,14 +311,14 @@ function EmptyStatesBlock({
       )}
 
       {current === "no-results" && (
-        <Empty look="box">
-          <EmptyMedia>
-            <SearchIcon />
+        <Empty kind="filtered" size="page">
+          <EmptyMedia variant="tile">
+            <FilterLinesIcon />
           </EmptyMedia>
-          <EmptyBox>
+          <EmptyHeader>
             <EmptyTitle>No booking matches</EmptyTitle>
             <EmptyDescription>Nothing matches these filters this week.</EmptyDescription>
-          </EmptyBox>
+          </EmptyHeader>
           <EmptyContent>
             <Button variant="secondary" onClick={() => go("list")}>
               Clear filters
@@ -327,14 +328,14 @@ function EmptyStatesBlock({
       )}
 
       {current === "error" && (
-        <ErrorState look="box">
-          <ErrorStateMedia variant="plain">
+        <ErrorState scale="page">
+          <ErrorStateMedia variant="tile">
             <TriangleAlertIcon />
           </ErrorStateMedia>
-          <ErrorStateBox>
+          <ErrorStateHeader>
             <ErrorStateTitle>Bookings could not load</ErrorStateTitle>
             <ErrorStateDescription>The booking service did not answer. Nothing was lost.</ErrorStateDescription>
-          </ErrorStateBox>
+          </ErrorStateHeader>
           <ErrorStateContent>
             <Button variant="secondary" onClick={retry} disabled={retrying}>
               {retrying && <Spinner data-icon="inline-start" />}

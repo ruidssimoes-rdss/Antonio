@@ -42,6 +42,20 @@ function RetryButton() {
 function ErrorStateDemo() {
   return (
     <div className={demoColumns["2xl"]}>
+      <Row label="Tile: Empty's tile in red, at size page">
+        <ErrorState scale="page">
+          <ErrorStateMedia variant="tile">
+            <TriangleAlertIcon />
+          </ErrorStateMedia>
+          <ErrorStateHeader>
+            <ErrorStateTitle>Bookings could not load</ErrorStateTitle>
+            <ErrorStateDescription>The booking service did not answer. Nothing was lost.</ErrorStateDescription>
+          </ErrorStateHeader>
+          <ErrorStateContent>
+            <RetryButton />
+          </ErrorStateContent>
+        </ErrorState>
+      </Row>
       <Row label="Box: the message in a box, Try again at its width">
         <ErrorState look="box">
           <ErrorStateMedia variant="plain">

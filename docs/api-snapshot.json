@@ -2415,21 +2415,29 @@
   "empty.tsx": {
     "Empty": [
       "bordered",
-      "look"
+      "kind",
+      "look",
+      "size"
     ],
     "EmptyBox": [],
     "EmptyContent": [],
     "EmptyDescription": [],
     "EmptyHeader": [],
+    "EmptyKind": null,
     "EmptyMedia": [
+      "tone",
       "variant"
     ],
-    "EmptyTitle": []
+    "EmptySize": null,
+    "EmptyTitle": [],
+    "EmptyTone": null
   },
   "error-state.tsx": {
     "ErrorState": [
       "bordered",
+      "kind",
       "look",
+      "scale",
       "size"
     ],
     "ErrorStateBox": [],

@@ -446,7 +446,7 @@ const marks: Mark[] = [
   // Number Field, and the Density Strip, a new piece.
   ...signatureInputs("updated", ["library/filter-bar", "library/number-field"]),
   ...signatureInputs("new", ["library/density-strip"]),
-  ...topStrip("updated", ["library/data-table", "library/search-input", "library/breadcrumb", "blocks/settings", "blocks/table-with-filters", "blocks/dashboard-header", "blocks/empty-states", "blocks/right-panels"]),
+  ...topStrip("updated", ["library/data-table", "library/search-input", "library/breadcrumb", "blocks/settings", "blocks/table-with-filters", "blocks/dashboard-header", "blocks/right-panels"]),
   ...post3("updated", ["library/badge", "library/text", "library/code-block", "foundations/colour"]),
   ...starters("new", ["blocks/starter-list", "blocks/starter-detail", "blocks/starter-settings", "blocks/starter-overview"]),
   ...starters("updated", ["library/card", "library/app-shell", "blocks/pricing", "blocks/feature-grid"]),
@@ -456,6 +456,8 @@ const marks: Mark[] = [
   ...starters("updated", ["library/alert", "get-started", "get-started/install"]),
   // Period Picker: the period label centred in its trigger.
   ...post3("updated", ["library/period-picker"]),
+  // Empty: kinds, sizes and the tile; Error State's tile; the block on it.
+  ...post3("updated", ["library/empty", "library/error-state", "blocks/empty-states"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where
