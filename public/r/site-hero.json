@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "site-hero",
+  "title": "Site hero",
+  "description": "The top of a front page: a line on what is new, the one h1 at the display size, two lines, one action and a quiet one, the rating as proof, a Halftone Field beside or under it.",
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/button",
+    "@antonio/card",
+    "@antonio/halftone-field",
+    "@antonio/page-header",
+    "@antonio/rating",
+    "@antonio/text"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/site-hero.tsx",
+      "content": "\"use client\"\n\nimport { ArrowRightIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { CardMedia } from \"@/components/ui/card\"\nimport { HalftoneField } from \"@/components/ui/halftone-field\"\nimport { PageHeader, PageHeaderContent, PageHeaderTitle } from \"@/components/ui/page-header\"\nimport { RatingDisplay } from \"@/components/ui/rating\"\nimport { Text } from \"@/components/ui/text\"\n\n// Site hero: the top of a site's front page, under the Site nav. A small\n// line above the title (what is new), the page's one h1 at the display\n// step, two lines that say what the product does, one primary action and\n// one quiet one, and the proof under them (the rating and how many said\n// so). Beside it a Halftone Field in a media frame, the drifting texture\n// that stands in for a picture until there is a real one. Two states: split\n// (words on the start side, the field on the end, from 768) and centre\n// (the words centred, the field a wide band under them). On a phone both\n// stack: words first, then the field.\n\ntype SiteHeroState = \"split\" | \"center\"\n\nfunction HeroWords({ center }: { center: boolean }) {\n  return (\n    <PageHeader align={center ? \"center\" : \"start\"} className=\"gap-6\">\n      <PageHeaderContent className=\"max-w-xl gap-3\">\n        <Text variant=\"eyebrow\">Winter lessons now open in Peniche</Text>\n        <PageHeaderTitle level={1} size=\"display\">\n          Surf lessons on seven beaches, booked in a minute\n        </PageHeaderTitle>\n        <Text variant=\"reading\">\n          Small groups, boards and wetsuits included, and the forecast checked the evening before. Move a lesson for\n          free up to 24 hours ahead.\n        </Text>\n      </PageHeaderContent>\n      <div className=\"flex flex-wrap items-center gap-2\">\n        <Button size=\"lg\">Book a lesson</Button>\n        <Button size=\"lg\" variant=\"ghost\">\n          See the beaches\n          <ArrowRightIcon data-icon=\"inline-end\" />\n        </Button>\n      </div>\n      <div className=\"flex items-center gap-2\">\n        <RatingDisplay value={4.9} />\n        <Text variant=\"quiet\">4.9 from 2,140 reviews</Text>\n      </div>\n    </PageHeader>\n  )\n}\n\nfunction SiteHeroBlock({ state }: { state?: SiteHeroState }) {\n  const center = (state ?? \"split\") === \"center\"\n\n  if (center)\n    return (\n      <section aria-label=\"Introduction\" className=\"mx-auto flex w-full max-w-6xl flex-col items-center gap-12 px-6 py-16 md:gap-16 md:py-24\">\n        <HeroWords center />\n        <CardMedia className=\"aspect-video w-full\">\n          <HalftoneField seed=\"mare-hero\" className=\"size-full\" />\n        </CardMedia>\n      </section>\n    )\n\n  return (\n    <section\n      aria-label=\"Introduction\"\n      className=\"mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:gap-16 md:py-24\"\n    >\n      <HeroWords center={false} />\n      <CardMedia className=\"aspect-video w-full md:aspect-square\">\n        <HalftoneField seed=\"mare-hero\" className=\"size-full\" />\n      </CardMedia>\n    </section>\n  )\n}\n\nexport { SiteHeroBlock }\nexport type { SiteHeroState }\n",
+      "type": "registry:component",
+      "target": "@components/blocks/site-hero.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -38,8 +38,8 @@ Version 3.0.0
 - **Agent approval block**: an assistant's proposals as cards with a folded trace, each value old beside new, and Approve, or Hold to Confirm when the change cannot be undone.
 - **Document Viewer**: `marks`, `activeMark` and `onMarkSelect` draw boxes over a page, scroll the active one into view and make each box pressable.
 - **Action Bar**: `summary` replaces the count with a control of your own, and `closeButton={false}` hides the close button.
-- **App Shell**: `floating` places a bar over the foot of the content, `12px` above the edge and clear of its scroll, and `asideSheetOpen` with `onAsideSheetOpenChange` opens the aside's Sheet below `1024px` from your own controls.
-- **Page Header**: actions take `disabled`.
+- **App Shell**: `onSearch` opens your own command palette from Search and `⌘K`; `floating` places a bar over the foot of the content, `12px` above the edge and clear of its scroll; `asideSheetOpen` with `onAsideSheetOpenChange` opens the aside's Sheet below `1024px` from your own controls.
+- **Page Header**: `size="display"` on the title (`32px` on `36px`, wrapping instead of cut), and actions take `disabled`.
 - **Density Strip**: a slim strip of daily bars over a list's dates, with a window you drag to narrow the rows live (`npx antonio-ui add density-strip`).
 - **Filter Bar**: `FilterQuery`, one field where filters are typed as `key:value` (`status:pending`, `amount:>500`) or picked from suggestions, shown as operator pills with a live count of matching rows.
 - **Number Field**: `scrub` with `label`, to drag the label and change the value, `2px` a step, Shift for ten steps and Alt for a tenth.
@@ -52,8 +52,6 @@ Version 3.0.0
 - **Autocomplete, Combobox, Search Input**: one line on each page says which to pick. The same line is in `/llms.txt` and the agent skill.
 - **Item, Nav item, Attachment**: share two row heights, `28px` (`--size-row`, size `xs`) and `32px` (the new `--size-row-lg`, size `sm`), with `10px` between icon and text (`8px` on the smallest Attachment) and a `150ms` hover.
 - **Old addresses**: the five pages that moved redirect to their new place, and the installer still accepts `range-slider`, `separator-with-label` and `popup`.
-- **App Shell**: `onSearch` opens your own command palette from Search and `⌘K` in place of the built-in list.
-- **Page Header**: `size="display"` on the title, `32px` on `36px`, wrapping instead of cut.
 - **Stepper**: a step's children sit `8px` under its description, for the current step's own action.
 - **Command**: `CommandDetail` for a quiet line at an item's end, and `CommandFooter` for key hints.
 

@@ -40,9 +40,11 @@
     "ActionBar": [
       "children",
       "clearLabel",
+      "closeButton",
       "count",
       "noun",
-      "onClear"
+      "onClear",
+      "summary"
     ]
   },
   "alert-dialog.tsx": {
@@ -147,11 +149,13 @@
     "AppShell": [
       "aside",
       "asideOpen",
+      "asideSheetOpen",
       "brand",
       "breadcrumb",
       "children",
       "className",
       "contentAlign",
+      "floating",
       "foldable",
       "foot",
       "footer",
@@ -164,7 +168,9 @@
       "nav",
       "navLabel",
       "onAsideOpenChange",
+      "onAsideSheetOpenChange",
       "onNavigate",
+      "onSearch",
       "panel",
       "phoneLayout",
       "scrollRef",
@@ -575,6 +581,197 @@
     "useCarousel": null
   },
   "chart.tsx": {
+    "ChartArea": [
+      "activeDot",
+      "animationBegin",
+      "animationDuration",
+      "animationEasing",
+      "baseLine",
+      "baseValue",
+      "children",
+      "className",
+      "connectNulls",
+      "data",
+      "dataKey",
+      "dot",
+      "hide",
+      "id",
+      "isAnimationActive",
+      "isRange",
+      "label",
+      "legendType",
+      "name",
+      "onAbort",
+      "onAbortCapture",
+      "onAnimationEnd",
+      "onAnimationEndCapture",
+      "onAnimationIteration",
+      "onAnimationIterationCapture",
+      "onAnimationStart",
+      "onAnimationStartCapture",
+      "onAuxClick",
+      "onAuxClickCapture",
+      "onBeforeInput",
+      "onBeforeInputCapture",
+      "onBlur",
+      "onBlurCapture",
+      "onCanPlay",
+      "onCanPlayCapture",
+      "onCanPlayThrough",
+      "onCanPlayThroughCapture",
+      "onChange",
+      "onChangeCapture",
+      "onClick",
+      "onClickCapture",
+      "onCompositionEnd",
+      "onCompositionEndCapture",
+      "onCompositionStart",
+      "onCompositionStartCapture",
+      "onCompositionUpdate",
+      "onCompositionUpdateCapture",
+      "onContextMenu",
+      "onContextMenuCapture",
+      "onCopy",
+      "onCopyCapture",
+      "onCut",
+      "onCutCapture",
+      "onDoubleClick",
+      "onDoubleClickCapture",
+      "onDrag",
+      "onDragCapture",
+      "onDragEnd",
+      "onDragEndCapture",
+      "onDragEnter",
+      "onDragEnterCapture",
+      "onDragExit",
+      "onDragExitCapture",
+      "onDragLeave",
+      "onDragLeaveCapture",
+      "onDragOver",
+      "onDragOverCapture",
+      "onDragStart",
+      "onDragStartCapture",
+      "onDrop",
+      "onDropCapture",
+      "onDurationChange",
+      "onDurationChangeCapture",
+      "onEmptied",
+      "onEmptiedCapture",
+      "onEncrypted",
+      "onEncryptedCapture",
+      "onEnded",
+      "onEndedCapture",
+      "onError",
+      "onErrorCapture",
+      "onFocus",
+      "onFocusCapture",
+      "onGotPointerCapture",
+      "onGotPointerCaptureCapture",
+      "onInput",
+      "onInputCapture",
+      "onInvalid",
+      "onInvalidCapture",
+      "onKeyDown",
+      "onKeyDownCapture",
+      "onKeyPress",
+      "onKeyPressCapture",
+      "onKeyUp",
+      "onKeyUpCapture",
+      "onLoad",
+      "onLoadCapture",
+      "onLoadStart",
+      "onLoadStartCapture",
+      "onLoadedData",
+      "onLoadedDataCapture",
+      "onLoadedMetadata",
+      "onLoadedMetadataCapture",
+      "onLostPointerCapture",
+      "onLostPointerCaptureCapture",
+      "onMouseDown",
+      "onMouseDownCapture",
+      "onMouseEnter",
+      "onMouseLeave",
+      "onMouseMove",
+      "onMouseMoveCapture",
+      "onMouseOut",
+      "onMouseOutCapture",
+      "onMouseOver",
+      "onMouseOverCapture",
+      "onMouseUp",
+      "onMouseUpCapture",
+      "onPaste",
+      "onPasteCapture",
+      "onPause",
+      "onPauseCapture",
+      "onPlay",
+      "onPlayCapture",
+      "onPlaying",
+      "onPlayingCapture",
+      "onPointerCancel",
+      "onPointerCancelCapture",
+      "onPointerDown",
+      "onPointerDownCapture",
+      "onPointerEnter",
+      "onPointerEnterCapture",
+      "onPointerLeave",
+      "onPointerLeaveCapture",
+      "onPointerMove",
+      "onPointerMoveCapture",
+      "onPointerOut",
+      "onPointerOutCapture",
+      "onPointerOver",
+      "onPointerOverCapture",
+      "onPointerUp",
+      "onPointerUpCapture",
+      "onProgress",
+      "onProgressCapture",
+      "onRateChange",
+      "onRateChangeCapture",
+      "onReset",
+      "onResetCapture",
+      "onScroll",
+      "onScrollCapture",
+      "onSeeked",
+      "onSeekedCapture",
+      "onSeeking",
+      "onSeekingCapture",
+      "onSelect",
+      "onSelectCapture",
+      "onStalled",
+      "onStalledCapture",
+      "onSubmit",
+      "onSubmitCapture",
+      "onSuspend",
+      "onSuspendCapture",
+      "onTimeUpdate",
+      "onTimeUpdateCapture",
+      "onTouchCancel",
+      "onTouchCancelCapture",
+      "onTouchEnd",
+      "onTouchEndCapture",
+      "onTouchMove",
+      "onTouchMoveCapture",
+      "onTouchStart",
+      "onTouchStartCapture",
+      "onTransitionEnd",
+      "onTransitionEndCapture",
+      "onVolumeChange",
+      "onVolumeChangeCapture",
+      "onWaiting",
+      "onWaitingCapture",
+      "onWheel",
+      "onWheelCapture",
+      "stackId",
+      "stroke",
+      "strokeDasharray",
+      "strokeWidth",
+      "tooltipType",
+      "type",
+      "unit",
+      "xAxisId",
+      "yAxisId",
+      "zIndex"
+    ],
     "ChartBar": [
       "activeBar",
       "animationBegin",
@@ -584,6 +781,7 @@
       "barSize",
       "children",
       "className",
+      "corners",
       "dangerouslySetInnerHTML",
       "dataKey",
       "hide",
@@ -1147,6 +1345,15 @@
       "summary"
     ],
     "ChartMatrixColumn": null,
+    "ChartStrip": [
+      "className",
+      "formatValue",
+      "legend",
+      "parts",
+      "summary",
+      "total"
+    ],
+    "ChartStripPart": null,
     "ChartStyle": [
       "config",
       "id"
@@ -1455,6 +1662,7 @@
       "value",
       "vimBindings"
     ],
+    "CommandDetail": [],
     "CommandDialog": [
       "actionsRef",
       "children",
@@ -1476,6 +1684,7 @@
       "asChild",
       "children"
     ],
+    "CommandFooter": [],
     "CommandGroup": [
       "asChild",
       "children",
@@ -1822,6 +2031,23 @@
     ],
     "DateRangePreset": null
   },
+  "density-strip.tsx": {
+    "DensityBin": null,
+    "DensityStrip": [
+      "aria-label",
+      "binDays",
+      "bins",
+      "className",
+      "defaultValue",
+      "formatDate",
+      "labels",
+      "onValueChange",
+      "value"
+    ],
+    "densityStripLabels": null,
+    "DensityStripLabels": null,
+    "DensityWindow": null
+  },
   "description-list.tsx": {
     "DescriptionDetails": [
       "numeric"
@@ -1920,10 +2146,14 @@
     "useDirection": null
   },
   "document-viewer.tsx": {
+    "DocumentMark": null,
     "DocumentPage": null,
     "DocumentViewer": [
+      "activeMark",
       "className",
       "labels",
+      "marks",
+      "onMarkSelect",
       "pages",
       "tools"
     ],
@@ -2290,12 +2520,30 @@
       "style",
       "variant"
     ],
+    "FilterField": null,
+    "FilterOperator": null,
     "FilterOptions": [
       "field",
       "onToggle",
       "options",
       "selected"
-    ]
+    ],
+    "FilterQuery": [
+      "aria-label",
+      "className",
+      "count",
+      "defaultValue",
+      "fields",
+      "labels",
+      "noun",
+      "onValueChange",
+      "total",
+      "value"
+    ],
+    "filterQueryLabels": null,
+    "FilterQueryLabels": null,
+    "filterQueryMatch": null,
+    "FilterTerm": null
   },
   "form.tsx": {
     "Fieldset": [
@@ -2527,6 +2775,46 @@
   },
   "input.tsx": {
     "Input": []
+  },
+  "inspector.tsx": {
+    "Inspector": [
+      "layout"
+    ],
+    "InspectorDate": [
+      "className",
+      "dateFormat",
+      "defaultValue",
+      "disabled",
+      "onValueChange",
+      "placeholder",
+      "value"
+    ],
+    "InspectorItem": [
+      "children",
+      "label"
+    ],
+    "InspectorOption": null,
+    "InspectorSelect": [
+      "className",
+      "defaultValue",
+      "disabled",
+      "onValueChange",
+      "options",
+      "placeholder",
+      "value"
+    ],
+    "InspectorText": [
+      "aria-label",
+      "className",
+      "defaultEditing",
+      "defaultValue",
+      "error",
+      "onSave",
+      "placeholder",
+      "saving",
+      "value"
+    ],
+    "InspectorValue": []
   },
   "item.tsx": {
     "Item": [
@@ -2918,6 +3206,33 @@
     ],
     "navigationMenuTriggerStyle": null
   },
+  "notification-inbox.tsx": {
+    "Notification": null,
+    "NotificationInbox": [
+      "align",
+      "className",
+      "defaultOpen",
+      "foot",
+      "formatTime",
+      "labels",
+      "notifications",
+      "now",
+      "onMarkAllRead",
+      "onOpenChange",
+      "onSelect",
+      "open"
+    ],
+    "notificationLabels": null,
+    "NotificationLabels": null,
+    "NotificationList": [
+      "className",
+      "formatTime",
+      "labels",
+      "notifications",
+      "now",
+      "onSelect"
+    ]
+  },
   "number-field.tsx": {
     "NumberField": [
       "allowOutOfRange",
@@ -2931,6 +3246,7 @@
       "id",
       "inputRef",
       "invalid",
+      "label",
       "largeStep",
       "locale",
       "max",
@@ -2943,6 +3259,7 @@
       "readOnly",
       "render",
       "required",
+      "scrub",
       "smallStep",
       "snapOnStep",
       "step",
@@ -3129,6 +3446,11 @@
       "placeholder",
       "running",
       "steps"
+    ]
+  },
+  "prose.tsx": {
+    "Prose": [
+      "size"
     ]
   },
   "questionnaire.tsx": {
@@ -3541,6 +3863,25 @@
       "style"
     ]
   },
+  "shortcut-sheet.tsx": {
+    "Shortcut": null,
+    "ShortcutGroup": null,
+    "ShortcutKeys": [
+      "className",
+      "keys",
+      "then"
+    ],
+    "ShortcutSheet": [
+      "className",
+      "defaultOpen",
+      "groups",
+      "hotkey",
+      "labels",
+      "onOpenChange",
+      "open"
+    ],
+    "shortcutSheetLabels": null
+  },
   "sidebar.tsx": {
     "Sidebar": [
       "collapsible",
@@ -3767,6 +4108,21 @@
       "title"
     ],
     "StepStatus": null
+  },
+  "swatch-picker.tsx": {
+    "Swatch": [
+      "token"
+    ],
+    "SwatchOption": null,
+    "SwatchPicker": [
+      "defaultValue",
+      "disabled",
+      "none",
+      "onValueChange",
+      "swatches",
+      "value"
+    ],
+    "swatchSets": null
   },
   "switch.tsx": {
     "Switch": [
