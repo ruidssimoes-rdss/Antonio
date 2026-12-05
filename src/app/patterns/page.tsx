@@ -10,7 +10,7 @@ import { PatternStage } from "./stage"
 
 export const metadata: Metadata = {
   title: "Patterns",
-  description: "How many things a screen can carry, and where each one goes.",
+  description: "How much a screen can carry, and where each piece goes.",
 }
 
 // Text with `code` in it: the backticked parts in mono.
@@ -70,7 +70,7 @@ export default function Patterns() {
       <div data-page-content className="mx-auto flex w-full max-w-(--size-page) flex-col gap-10 pt-4">
         <PageHead
           title="Patterns"
-          intro="Every piece works on its own. A screen breaks when it carries too many of them at the same weight. These rules say how many a screen can carry and where each one goes, each with a check you can answer."
+          intro="Every piece works on its own. A screen breaks when it carries too many of them at the same weight. These rules set how much a screen can carry and where each piece goes, with a check you can answer for every rule."
           facts={[
             { label: "Rules", value: rules.length },
             { label: "Worked screens", value: workedScreens.length },
@@ -89,7 +89,7 @@ export default function Patterns() {
           </ol>
         </Section>
 
-        <Section title="Rules" caption="Each has a check: a number, or a yes or no.">
+        <Section title="Rules" caption="Each rule has a check: a number, or a yes or no.">
           <ol className="grid gap-x-6 md:grid-cols-2">
             {rules.map(({ number, title, rule, check }) => (
               <Row key={number} id={`rule-${number}`} mark={String(number)} pair>
@@ -108,7 +108,7 @@ export default function Patterns() {
 
         {workedScreens.map(({ slug, name, job, before, changes }) => (
           <Section key={slug} title={name} caption={`The job: ${job}`}>
-            <Lead>Before: {before} After: the same data and the same pieces, with the rules.</Lead>
+            <Lead>Before: {before} After: the same data and pieces, with the rules applied.</Lead>
             <PatternStage slug={slug} name={name} />
             <ol className="grid gap-x-6 md:grid-cols-2">
               {changes.map(({ rules: numbers, text }, index) => (
