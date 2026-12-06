@@ -14,7 +14,7 @@ function save(value: string) {
 function InlineEditDemo() {
   return (
     <>
-      <Row label="Title size, click or press Enter to edit">
+      <Row label="Title size">
         <div className="w-96 px-2">
           <InlineEdit aria-label="Release name" size="title" defaultValue="Maré 2.4" onSave={save} />
         </div>

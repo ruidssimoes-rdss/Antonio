@@ -409,7 +409,7 @@ import { Button } from "@/components/ui/button"
     name: "Animated Icon",
     group: "Display",
     icon: KeyframeIcon,
-    description: "An icon whose own parts move once, when its control is hovered or focused. The header tabs and every copy swap use it.",
+    description: "An icon whose parts move once when its control is hovered or focused.",
     Demo: AnimatedIconDemo,
     code: `import { AnimatedCopyCapture, AnimatedIcon } from "@/components/ui/animated-icon"
 import { Button } from "@/components/ui/button"
@@ -424,7 +424,7 @@ import { Button } from "@/components/ui/button"
 </Button>`,
     use: [
       "Only where the rule on the Animated icons Motion page allows: header tabs, tiles as they wake, empty states after an action, result swaps.",
-      "One gesture, once, 300 to 400; reduced motion shows the static icon.",
+      "One gesture, once, 300ms to 400ms. Reduced motion shows the static icon.",
     ],
   },
   {
@@ -432,7 +432,7 @@ import { Button } from "@/components/ui/button"
     name: "App Shell",
     group: "Layout",
     icon: AppShellIcon,
-    description: "The frame of an app: a quiet sidebar on the page and one panel, with a docked aside, a right panel and a full takeover.",
+    description: "An app's frame: a sidebar on the page and one panel, with a docked aside, a right panel and a takeover.",
     Demo: AppShellDemo,
     code: `import { AsteriskIcon, CircleUserIcon, MoonIcon } from "@/components/icons"
 
@@ -517,32 +517,26 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
   <Lesson />
 </AppShell>`,
     use: [
-      "One look, strip: the sidebar sits on the page colour with no border, the panel on --sheet is the only surface. Inside it no surfaces stack: sections sit on thin rules, tables keep their frame.",
-      "Start a new screen from a starter block (List, Detail, Settings or Overview starter) rather than an empty shell, so the arrangement is right before the content goes in. npx antonio-ui add app-starter brings the shell, Page Header and the agent skill.",
-      "The panel pads 24px up to a 1680px window, 40px from there and 16px on a phone: never add padding of your own around the content. No boxes inside it: Card look section for each part, a thin rule above its head, 32px between sections. A default Card inside the panel is a box inside a box.",
-      "Strip's top strip sits above the panel, on the page colour: the mark over the sidebar, then over the panel the fold button and the breadcrumb (the page's trail from `breadcrumb`, else the current section, then the current page; the panel never repeats it), Search 240 wide and centred on the panel (Cmd+K), and stripEnd (a theme switch) at its end. The panel starts 12 under it, corner 6.",
-      "onSearch hands Search and Cmd+K to the app's own command palette (a CommandDialog it holds open state for), in place of the built-in Go to list.",
-      "Strip's sidebar is a tree, 224 wide: a nav item with items is a section that opens in place, its pages 12 in, one section open at a time. Once a page is current the other sections go quiet. The nav starts level with the panel's top and scrolls on its own, the current page brought into view.",
-      "Strip folds to a rail of icons (the fold button or Cmd+B, kept per shell id). A section's icon goes to its own page; hovering it shows only that section's pages beside it. Until the person folds or opens it, the sidebar starts folded when keeping it open would leave the content under 1000px of room, the docked aside counted: at 1512px a screen with a 360px aside folds and a settings page stays open, at 1920px everything stays open. foldBelow sets a fixed window width instead. foldable={false} keeps it open.",
-      "The panel pads 24 up to a 1680 window and 40 from there, and a phone is 16. gutter=\"default\" keeps 40 from 768 for a roomier app.",
-      "Strip pins the header (Page Header's top row) to the panel's top; the content scrolls under it and sits centred under it while it is shorter.",
-      "Strip on a phone: the strip holds the mark, the menu, the page's name and Search; the menu opens the tree, the strip's end and the foot in a Sheet.",
-      "contentAlign=\"top\" for a table or a list: it starts right under the top row at every height. Forms and messages keep the default, centred.",
-      "brand.mark takes an app's own wordmark or lockup, drawn as given, 28 tall at most. Folded or on a phone the logo shows if given, else the mark is clipped to a 28 square from its start.",
-      "brand.href makes the mark a link home (the app's own link when linkComponent is set). The mark stands on one spot, open or folded, so folding moves nothing under it.",
-      "brand.menu puts a menu on the mark: Context Menu items, opened by a right click or a long press where the pointer is. A plain click still goes home. The site's own holds quick actions: the setup and agent skill commands, a link to the page, the source and the mark's files.",
-      "aside docks a panel beside the content, behind one thin rule, 360 wide: a head on the top row's line (a title, one control), a body that scrolls, a foot pinned at the bottom. Below 1024 it opens as a Sheet from an icon button in the top row. It is a landmark named by its title, after the content in Tab order.",
-      "For the screen's own block in the sidebar (a course's lessons), give a section items: it opens in place as a tree.",
-      "Rows without an icon show their first letter when folded; every folded row names itself in a tooltip.",
-      "footer pins the next step at the foot of the main panel. A line shows above it while the content runs on under it, as the top row's rule does once scrolled; the aside's foot does the same.",
-      "scrollRef hands the page the main panel's scroll area, for a page that scrolls itself (keeping a line in the middle while audio plays).",
-      "phoneLayout dock: on a phone a bar at the foot holds the first four nav items and Menu, which opens the sidebar as a Sheet.",
-      "labels sets every word the shell shows or reads out, English unless set; {title} and {name} are filled in.",
-      "foot takes a list of rows for the sidebar's foot: Settings and the account in an app (a row with initials shows them on an Avatar, folded too), Credits on a site, each a nav row (a row with a menu opens it above). A row's action is one ghost icon button at its end, its own hover and its own Tab stop after the row: the theme switch beside the account, labelled for what it does (\"Switch to Night\"). Several rows still work (a theme row, then the account). On a phone each row shows its icon only and its action stays beside it. One row, or settings, behaves as before.",
-      "Once per app, around every signed in page. The brand's name and logo are props; their colour comes from the brand layer.",
-      "The right panel for details of one thing beside its list. Esc closes it and focus goes back to the row.",
-      "The takeover for one focused task, like a form that needs the whole screen. Keep it short, with one main action.",
-      "Give phoneLayout an action to put the page's one action in the phone's top bar.",
+      "One look, strip: the sidebar sits on the page colour with no border; the panel on `--sheet` is the only surface. Nothing stacks inside it: sections sit on thin rules, tables keep their frame.",
+      "Start a new screen from a starter block (List, Detail, Settings or Overview), not an empty shell. `npx antonio-ui add app-starter` brings the shell, Page Header and the agent skill.",
+      "The panel pads 24px up to a 1680px window, 40px from there, 16px on a phone. `gutter=\"default\"` keeps 40px from 768px. Never add your own padding around the content.",
+      "No boxes inside the panel: Card `look=\"section\"` for each part, a thin rule above its head, 32px between sections. A default Card in the panel is a box in a box.",
+      "The top strip sits above the panel on the page colour: the mark over the sidebar; over the panel the fold button and the breadcrumb (from `breadcrumb`, else section then page; the panel never repeats it), Search 240px wide centred on the panel (Cmd+K), and `stripEnd` (a theme switch) at the end. The panel starts 12px below it, corner 6px.",
+      "`onSearch` hands Search and Cmd+K to the app's own command palette (a CommandDialog whose open state it holds) instead of the built-in Go to list.",
+      "The sidebar is a tree, 224px wide. A nav item with `items` is a section that opens in place, its pages indented 12px, one section open at a time. Once a page is current the other sections go quiet. The nav starts level with the panel's top, scrolls on its own and brings the current page into view.",
+      "Fold: the fold button or Cmd+B folds to an icon rail, kept per shell id. A section's icon goes to its page; hovering it shows that section's pages beside it. Until the user chooses, it starts folded when staying open would leave the content under 1000px (aside counted): at 1512px a screen with a 360px aside folds and a settings page stays open; at 1920px everything stays open. `foldBelow` sets a fixed window width; `foldable={false}` keeps it open.",
+      "Folded rows without an icon show their first letter, and every folded row names itself in a tooltip.",
+      "Page Header's top row is pinned to the panel's top. Content scrolls under it, centred under it while shorter. `contentAlign=\"top\"` for tables and lists starts content right under the top row; forms and messages keep the default.",
+      "`aside` docks a 360px panel beside the content, behind one thin rule: a head on the top row's line (a title, one control), a scrolling body, a pinned foot. Below 1024px it opens as a Sheet from an icon button in the top row. It is a landmark named by its title, after the content in Tab order.",
+      "`footer` pins the next step at the panel's foot. A line shows above it while content runs under it; the aside's foot does the same.",
+      "`scrollRef` hands the page the panel's scroll area, for a page that scrolls itself (keeping a line centred while audio plays).",
+      "`brand.mark`: an app's wordmark or lockup, as given, 28px tall at most. Folded or on a phone: the logo if given, else the mark clipped to a 28px square. `brand.href` links it home (through `linkComponent` when set), and it stays put when the sidebar folds. `brand.menu`: Context Menu items on right click or long press; a plain click still goes home. Name and logo are props; their colour comes from the brand layer.",
+      "`foot`: rows for the sidebar's foot. Settings and the account in an app (initials on an Avatar, folded too), Credits on a site. A row with a menu opens it above. A row's action is one ghost icon button at its end, with its own Tab stop, labelled for what it does (\"Switch to Night\"). On a phone each row shows its icon only.",
+      "Phone: the strip holds the mark, the menu, the page's name and Search; the menu opens the tree, the strip's end and the foot in a Sheet. `phoneLayout={{ layout: \"dock\" }}` puts the first four nav items and Menu in a bar at the foot. `phoneLayout.action` puts the page's one action in the top bar.",
+      "`labels` sets every word the shell shows or reads out, English by default; `{title}` and `{name}` are filled in.",
+      "Once per app, around every signed-in page.",
+      "Right panel: details of one item beside its list. Esc closes it and focus returns to the row.",
+      "Takeover: one focused task, like a form that needs the whole screen. Keep it short, with one main action.",
     ],
   },
   {
@@ -694,7 +688,7 @@ const [query, setQuery] = React.useState("")
 <Badge>Confirmed</Badge>
 <Badge variant="destructive">Failed</Badge>`,
     use: [
-      "look=\"status\" with tone success, warning or destructive marks a booking's state: the Level tag's shape on the tone at 10 percent, the text in its ink. tone neutral is the quiet grey, for a settled state that asks nothing (Refunded, Waitlist).",
+      "look=\"status\" with tone success, warning or destructive marks a booking's state: the Level tag's shape on the tone at 10%, the text in its ink. tone neutral is the quiet grey, for a settled state that asks nothing (Refunded, Waitlist).",
       "One or two words of status in a row, card or title.",
       "Destructive only for states that need attention.",
       "Never as a button. Badges do not do anything when clicked.",
@@ -729,7 +723,7 @@ const [query, setQuery] = React.useState("")
     name: "Brand Mark",
     group: "Display",
     icon: BrandIcon,
-    description: "An app's logo on a Primary square, so the brand layer colours it. 32, or 40 for a screen that stands alone.",
+    description: "An app's logo on a Primary square in the brand colour. 32px, or 40px on a standalone screen.",
     Demo: BrandMarkDemo,
     code: `import { WavesIcon } from "@/components/icons"
 import { BrandMark } from "@/components/ui/brand-mark"
@@ -971,7 +965,7 @@ import {
       "Slots do the rest: CardIcon, in the header, is a muted tile at its end that marks what kind of thing the card is. CardMedia, first in the card, puts a picture inside its padding. CardAction is for the card itself, like a more menu. CardFooter holds its buttons.",
       "Footer actions sit at the end, Secondary before Primary. Text buttons share the row, an icon button keeps its square.",
       "onSelect and onOpen make it selectable, a record in a grid of cards: a click selects, a double click or Enter opens. selected marks the chosen one.",
-      "One padding, 20 on every side, and the same step between media, header, content and footer, so everything starts on one left edge.",
+      "One padding, 20px on every side, and the same step between media, header, content and footer, so everything starts on one left edge.",
       "Until its picture covers it, CardMedia shows the muted fill, with any icon inside in the muted text colour.",
     ],
   },
@@ -1019,7 +1013,7 @@ import {
     name: "Chart",
     group: "Display",
     icon: BarChartIcon,
-    description: "Bar, line, area, strip and other charts, coloured by the theme chart tokens.",
+    description: "Bar, line, area, strip and other charts, coloured by the chart tokens.",
     Demo: ChartDemo,
     code: `import { AreaChart, Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 
@@ -1354,7 +1348,7 @@ const segments = [
     name: "Copy Button",
     group: "Actions",
     icon: CopyIcon,
-    description: "A button that copies a value and shows the copied icon for a moment, and Snippet, a one line command with copy.",
+    description: "Copies a value and shows the copied icon for 1.5s. Snippet: a one-line command with copy.",
     Demo: CopyButtonDemo,
     code: `import { CopyButton, Snippet } from "@/components/ui/copy-button"
 
@@ -1742,8 +1736,8 @@ import {
   </EmptyContent>
 </Empty>`,
     use: [
-      "In an app panel, look box: the 20 icon in quiet grey, 20 above a 400 box with the title and line, the action 16 under it at the box's width.",
-      "The default look has no box: the 20 icon, the title, one line at most 360 wide, then one action.",
+      "In an app panel, look box: the 20px icon in quiet grey, 20px above a 400px box with the title and line, the action 16px under it at the box's width.",
+      "The default look has no box: the 20px icon, the title, one line at most 360px wide, then one action.",
       "An empty list, a first run or a search with no results. Say what happened and give the next step.",
       "Use Skeleton while content is still loading.",
       "Use Alert for an error that blocks the work.",
@@ -1754,7 +1748,7 @@ import {
     name: "Error State",
     group: "Feedback",
     icon: ErrorStateIcon,
-    description: "Empty's sibling for when content fails to load or does not exist, in a panel or across a page.",
+    description: "For content that failed to load or doesn't exist, in a panel or across a page.",
     Demo: ErrorStateDemo,
     code: `import { RefreshCwIcon, TriangleAlertIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
@@ -1999,7 +1993,7 @@ import { Input } from "@/components/ui/input"
     name: "Theme Toggle",
     group: "Actions",
     icon: MoonIcon,
-    description: "Switches between Day and Night, the new theme growing as a circle from the button.",
+    description: "Switches between Day and Night with a circular reveal from the button.",
     Demo: ThemeToggleDemo,
     code: `import { ThemeProvider } from "next-themes"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
@@ -2024,7 +2018,7 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
     name: "Hold to Confirm",
     group: "Actions",
     icon: HoldToRecordIcon,
-    description: "A button that acts only after it is held, with a fill that sweeps across while held and drains back if let go early.",
+    description: "Acts only once held. A fill sweeps across while held and drains back if released early.",
     Demo: HoldToConfirmDemo,
     code: `import { Trash2Icon } from "@/components/icons"
 
@@ -2077,7 +2071,7 @@ import {
     name: "Screen Stage",
     group: "Display",
     icon: ImageZoomIcon,
-    description: "A real screen at its true size, scaled down and cropped like a window, for a portfolio tile or a case study; as a link, a bar with the name rises on hover.",
+    description: "A real screen at its true size, scaled and cropped like a window. As a link, a name bar rises on hover.",
     Demo: ScreenStageDemo,
     code: `import { ScreenStage, ScreenStageBar } from "@/components/ui/screen-stage"
 
@@ -2092,7 +2086,7 @@ import {
 <ScreenStageBar href="/work/sign-in" title="Sign in" />`,
     use: [
       "Show the work as it is: a picture of the real screen at its true size, not a mock-up. Give a Night picture too, so the work follows the page.",
-      "Treat every project the same: one shape, one scale, the screen 32 in. Pan with offset only for a close-up.",
+      "Treat every project the same: one shape, one scale, the screen 32px in. Pan with offset only for a close-up.",
       "As a link the whole stage is the target. Keep the title short; it is the project's name, nothing more.",
     ],
   },
@@ -2115,7 +2109,7 @@ import {
 <ImageCompare orientation="vertical" before={before} after={after} />`,
     use: [
       "Showing what an edit changed: a photo grade, a redesigned screen, a cleaned up map.",
-      "Drag anywhere on it. On the handle, Arrow keys move it 5 percent, Home and End go to either edge.",
+      "Drag anywhere on it. On the handle, Arrow keys move it 5%, Home and End go to either edge.",
       "Both images should share a size and framing, or the comparison misleads.",
     ],
   },
@@ -2692,7 +2686,7 @@ import {
     use: [
       "A level that is not a task in progress: storage, seats, a monthly quota.",
       "Set warning and danger so the fill turns tone as it gets full. The text stays neutral. Say the state in valueText when it matters, since tone is colour only.",
-      "Blocks need about 240 wide at 60; set fewer blocks in a narrow column.",
+      "Blocks need about 240px wide at 60; set fewer blocks in a narrow column.",
       "For how far a task has got, use Progress.",
     ],
   },
@@ -2938,13 +2932,13 @@ import {
   </PageHeaderRow>
 </PageHeader>`,
     use: [
-      "look=\"toprow\" is an app panel's first row, 28 tall: the page's own 236 Search Input truly centred and the actions at the end. The trail goes in App Shell's top strip, not here; a page with no search or actions has no top row.",
+      "look=\"toprow\" is an app panel's first row, 28px tall: the page's own 236px Search Input truly centred and the actions at the end. The trail goes in App Shell's top strip, not here; a page with no search or actions has no top row.",
       "Once at the top of each page, with the one main action on the end.",
       "On a site, align center heads a section where what follows is centred too; level sets the heading tag (one h1 a page, h2 for each section).",
       "It answers its own width: under 448px the secondary actions fold into a More menu.",
       "Leave the Breadcrumb out on top level pages.",
-      "Under an eyebrow, the title takes size=\"heading\": 18 on 24, weight 500.",
-      "A site's front page title takes size=\"display\": 32 on 36, weight 500, wrapping balanced instead of cut. Once a page, as its h1.",
+      "Under an eyebrow, the title takes size=\"heading\": 18px on 24px, weight 500.",
+      "A site's front page title takes size=\"display\": 32px on 36px, weight 500, wrapping balanced instead of cut. Once a page, as its h1.",
     ],
   },
   {
@@ -3159,7 +3153,7 @@ import { PromptBox } from "@/components/ui/prompt-box"
     use: [
       textRule,
       "Text written by someone else, or by an agent: an answer in a Message, a doc page, a comment, a release note.",
-      "Headings stay small (16 at most) so an answer never shouts over the screen around it.",
+      "Headings stay small (16px at most) so an answer never shouts over the screen around it.",
       "For a code sample people copy, use Code Block; inside Prose a pre is a plain block.",
       "Text the app writes itself (labels, descriptions) uses Text, not Prose.",
     ],
@@ -3285,7 +3279,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     name: "Scroll Progress",
     group: "Layout",
     icon: ScrollDepthIcon,
-    description: "A scroll area with António's waveform scroll: ticks on its edge that swell with the scroll's speed and settle flat at rest.",
+    description: "A scroll area whose edge ticks swell with scroll speed, then settle flat.",
     Demo: ScrollProgressDemo,
     code: `import { ScrollEdge, ScrollProgress } from "@/components/ui/scroll-progress"
 
@@ -3298,8 +3292,8 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 <ScrollEdge target={list} side="outside" edge="left" corner="var(--radius-lg)" />`,
     use: [
       "Any box or panel that scrolls on its own, like a side list, a preview or a code panel. Give it a height or a max height; padding goes on the content inside.",
-      "Inside its own frame (menus, popups, flush panels) the wave sits on the inner edge, 4 wide at most, and the list keeps 12 clear for it while it overflows.",
-      "Outside, on a frame's outer face, for bordered things on an open canvas (the sidebar beside the panel, a table). It needs about 10 clear outside the border.",
+      "Inside its own frame (menus, popups, flush panels) the wave sits on the inner edge, 4px wide at most, and the list keeps 12px clear for it while it overflows.",
+      "Outside, on a frame's outer face, for bordered things on an open canvas (the sidebar beside the panel, a table). It needs about 10px clear outside the border.",
       "Pass corner (the frame's radius) so the end ticks follow its curve. The page's own scroll keeps the system's scrollbar.",
     ],
   },
@@ -3609,7 +3603,7 @@ const groups = [
 </SidebarProvider>`,
     use: [
       "Once per app, for the top level sections people move between all day.",
-      "It collapses to give the page more room. With collapsible=\"icon\" it folds to a 48 rail: every icon sits in one 32 column, open and folded, labels start at 48 and fade as the edge passes, and a row's fill becomes a square round its icon. Lead each row with its icon, and a large row with a 32 Brand Mark or Avatar.",
+      "It collapses to give the page more room. With collapsible=\"icon\" it folds to a 48px rail: every icon sits in one 32px column, open and folded, labels start at 48px and fade as the edge passes, and a row's fill becomes a square round its icon. Lead each row with its icon, and a large row with a 32px Brand Mark or Avatar.",
       "For a few sections on one page, use Tabs. For a temporary panel, use Sheet.",
     ],
   },
@@ -3983,7 +3977,7 @@ import { Label } from "@/components/ui/label"
     name: "Text",
     group: "Display",
     icon: PilcrowIcon,
-    description: "A quiet line in the body size, muted, for the lines around a form or a list. A Link inside keeps its colour.",
+    description: "Muted body text for notes around a form or list. A Link inside keeps its colour.",
     Demo: TextDemo,
     code: `import { Link } from "@/components/ui/link"
 import { Text } from "@/components/ui/text"
@@ -4003,8 +3997,8 @@ import { Text } from "@/components/ui/text"
       textRule,
       "A line that is not a label, a description or an error: the way to the other form, a sent message.",
       "Under a field use Field Description; for a page's subtitle use Page Header.",
-      "Variants for a site: strong (a name beside its Brand Mark, a column's heading), small (the small print) and figure (one large number, like a price). A figure at size=\"display\" takes the display step, 32, for the prices on a pricing page. trim starts a line at its capitals' top, to line up with a box beside it, as a footer's column names with the Brand Mark.",
-      "eyebrow is the small label above a title: 12, weight 500, quiet, in sentence case. No uppercase and no letter spacing. The title under it is Page Header's title at size=\"heading\", 18 on 24.",
+      "Variants for a site: strong (a name beside its Brand Mark, a column's heading), small (the small print) and figure (one large number, like a price). A figure at size=\"display\" takes the display step, 32px, for the prices on a pricing page. trim starts a line at its capitals' top, to line up with a box beside it, as a footer's column names with the Brand Mark.",
+      "eyebrow is the small label above a title: 12px, weight 500, quiet, in sentence case. No uppercase and no letter spacing. The title under it is Page Header's title at size=\"heading\", 18px on 24px.",
     ],
   },
   {
@@ -4125,7 +4119,7 @@ import { Toaster, toast } from "@/components/ui/toast"
     use: [
       "Confirming something just happened, like a save or a delete. Offer Undo where possible.",
       "Keep it to one line. Several stack as a deck; hovering or focusing the deck fans them out to read.",
-      "It pours out of the bottom right corner and, timed out or closed, slides back out to the right; a swiped toast keeps going the way it was swiped.",
+      "It enters from the bottom right corner and, timed out or closed, slides out to the right. A swiped toast keeps going the way it was swiped.",
       "If people must read or answer it, use Dialog or Alert instead. Mount one Toaster per app.",
     ],
   },

@@ -10,7 +10,7 @@ function RatingDemo() {
   const [score, setScore] = React.useState(3)
   return (
     <>
-      <Row label="Pick a rating, arrow keys move it">
+      <Row label="Pick a rating">
         <div className="flex items-center gap-3">
           <Rating aria-label="Rate the Beginner lesson" value={score} onValueChange={setScore} />
           <span className="w-10 text-sm text-muted-foreground tabular-nums">{score} of 5</span>

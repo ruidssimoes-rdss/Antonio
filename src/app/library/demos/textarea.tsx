@@ -11,7 +11,7 @@ import { Row } from "./row"
 function TextareaDemo() {
   return (
     <>
-    <Row label="Fixed: holds its height, drag the corner to resize">
+    <Row label="Fixed height, resizable">
       <Textarea
         mode="fixed"
         className="max-w-sm"

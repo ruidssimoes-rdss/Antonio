@@ -9,7 +9,7 @@ const shots = "/blocks/portfolio"
 function ScreenStageDemo() {
   return (
     <>
-      <Row label="Tile, hover for the bar">
+      <Row label="Tile, with the hover bar">
         <div className="grid w-full max-w-3xl grid-cols-2 gap-6">
           <ScreenStage href="#" title="Team overview" src={`${shots}/overview-day.webp`} srcDark={`${shots}/overview-night.webp`} alt="An overview page with four numbers, a chart and the latest projects." />
           <ScreenStage src={`${shots}/overview-day.webp`} srcDark={`${shots}/overview-night.webp`} scale={1.2} offset={[-296, -135]} alt="Close up of the four numbers." />

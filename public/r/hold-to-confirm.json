@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "hold-to-confirm",
   "title": "Hold to Confirm",
-  "description": "A button that acts only after it is held, with a fill that sweeps across while held and drains back if let go early.",
+  "description": "Acts only once held. A fill sweeps across while held and drains back if released early.",
   "dependencies": [
     "cn@^0.5.2"
   ],

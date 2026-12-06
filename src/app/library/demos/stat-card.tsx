@@ -16,7 +16,7 @@ function StatCardDemo() {
   const [tab, setTab] = React.useState("bookings")
   return (
     <>
-      <Row label="Tabs: one metric chosen, arrow keys move">
+      <Row label="Tabs: one metric chosen">
         <StatCardTabs aria-label="Metric" value={tab} onValueChange={setTab} className="w-xl max-w-full">
           {tabs.map((each) => (
             <StatCard key={each.value} look="tab" tabValue={each.value} label={each.label} value={each.figure} change={each.change} />

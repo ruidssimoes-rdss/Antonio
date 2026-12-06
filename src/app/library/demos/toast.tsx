@@ -105,7 +105,7 @@ function ToastDemo() {
         Error
       </Button>
     </Row>
-    <Row label="Stack: hover or focus it to fan out">
+    <Row label="Stack, fans out on hover or focus">
       <Button variant="outline" onClick={sendThree}>
         Send three
       </Button>

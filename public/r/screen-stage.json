@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "screen-stage",
   "title": "Screen Stage",
-  "description": "A real screen at its true size, scaled down and cropped like a window, for a portfolio tile or a case study; as a link, a bar with the name rises on hover.",
+  "description": "A real screen at its true size, scaled and cropped like a window. As a link, a name bar rises on hover.",
   "dependencies": [
     "cn@^0.5.2"
   ],

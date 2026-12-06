@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "scroll-progress",
   "title": "Scroll Progress",
-  "description": "A scroll area with António's waveform scroll: ticks on its edge that swell with the scroll's speed and settle flat at rest.",
+  "description": "A scroll area whose edge ticks swell with scroll speed, then settle flat.",
   "dependencies": [
     "cn@^0.5.2"
   ],

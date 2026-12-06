@@ -9,7 +9,7 @@ const spots = ["Arrifana", "Baleal", "Carcavelos", "Costa da Caparica", "Ericeir
 function TagsInputDemo() {
   return (
     <>
-      <Row label="Type and press Enter, Backspace removes the last">
+      <Row label="Typed chips">
         <TagsInput aria-label="Labels" placeholder="Add a label" defaultValue={["Maré 2.4", "iOS"]} />
       </Row>
       <Row label="Max count, 3">

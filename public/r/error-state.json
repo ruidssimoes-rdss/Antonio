@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "error-state",
   "title": "Error State",
-  "description": "Empty's sibling for when content fails to load or does not exist, in a panel or across a page.",
+  "description": "For content that failed to load or doesn't exist, in a panel or across a page.",
   "dependencies": [
     "cn@^0.5.2"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "app-shell",
   "title": "App Shell",
-  "description": "The frame of an app: a quiet sidebar on the page and one panel, with a docked aside, a right panel and a full takeover.",
+  "description": "An app's frame: a sidebar on the page and one panel, with a docked aside, a right panel and a takeover.",
   "dependencies": [
     "cn@^0.5.2",
     "react-resizable-panels@^4.24.3"

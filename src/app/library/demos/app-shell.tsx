@@ -177,7 +177,7 @@ function StripDemo() {
               ))}
             </NavList>
           ) : (
-            <p className="text-sm text-muted-foreground">Pick Bookings to open one in the right panel.</p>
+            <p className="text-sm text-muted-foreground">Nothing open.</p>
           )}
         </AppShell>
       </div>
@@ -235,7 +235,7 @@ function FullMarkDemo() {
           settings={{ label: "Settings" }}
           breadcrumb={<SimpleTrail section="Bookings" page="Overview" />}
         >
-          <Text>On a phone the mark is clipped to a 28 square from its start, unless a logo is given.</Text>
+          <Text>On a phone the mark is clipped to a 28px square, unless a logo is given.</Text>
         </AppShell>
       </StripBox>
     </Row>
@@ -365,7 +365,7 @@ function TwoRowFootDemo() {
           ]}
           breadcrumb={<SimpleTrail section="Bookings" page="Overview" />}
         >
-          <Text>The account row opens its menu; the icon at its end switches Day and Night. On a phone the row shows its icon only.</Text>
+          <Text>The account row opens its menu. Its end icon switches Day and Night. On a phone the row shows its icon only.</Text>
         </AppShell>
       </StripBox>
     </Row>

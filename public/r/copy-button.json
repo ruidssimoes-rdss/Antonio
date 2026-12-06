@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "copy-button",
   "title": "Copy Button",
-  "description": "A button that copies a value and shows the copied icon for a moment, and Snippet, a one line command with copy.",
+  "description": "Copies a value and shows the copied icon for 1.5s. Snippet: a one-line command with copy.",
   "dependencies": [
     "cn@^0.5.2"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "text",
   "title": "Text",
-  "description": "A quiet line in the body size, muted, for the lines around a form or a list. A Link inside keeps its colour.",
+  "description": "Muted body text for notes around a form or list. A Link inside keeps its colour.",
   "dependencies": [
     "cn@^0.5.2"
   ],
