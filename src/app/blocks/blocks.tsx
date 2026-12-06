@@ -7,6 +7,7 @@ import {
   SettingsIcon,
   SideSheetIcon,
   CreditCardIcon,
+  CalendarIcon,
   UsersIcon,
   type IconComponent,
 } from "@/components/icons"
@@ -53,6 +54,7 @@ import { StarterListBlock } from "@/components/blocks/starter-list"
 import { StarterDetailBlock } from "@/components/blocks/starter-detail"
 import { StarterSettingsBlock } from "@/components/blocks/starter-settings"
 import { StarterOverviewBlock } from "@/components/blocks/starter-overview"
+import { TodayBlock } from "@/components/blocks/today"
 import { PortfolioHomeBlock } from "@/components/blocks/portfolio-home"
 import { ProjectPageBlock } from "@/components/blocks/project-page"
 
@@ -526,6 +528,25 @@ const blocks: Block[] = [
       "Parts: Cards: what it will do, how it got there in a folded trace, each value old beside new, then Approve, or Hold to Confirm when it cannot be undone.",
       "Any change an assistant prepares that a person signs off: moving lessons, refunds, messages to customers.",
       "Approve for what can be undone; Hold to Confirm for what cannot, and say so in the card.",
+    ],
+  },
+  {
+    slug: "today",
+    group: "App",
+    name: "Today",
+    icon: CalendarIcon,
+    description: "A learner's first page: days of practice and the next step.",
+    file: "src/components/blocks/today.tsx",
+    Block: TodayBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "today", label: "Today" },
+      { value: "first-day", label: "First day" },
+      { value: "all", label: "All units" },
+    ],
+    use: [
+      "Parts: Split Layout on the brand ground, an Activity Calendar centred in the start card, a picture with the greeting, the lesson to pick up and folded pages in the end card, the level in the foot with a Page Strip. The grid button swaps the cards for Page Grid covers.",
+      "The page a course, a habit or a plan opens on: how often, where it stopped, what comes next.",
+      "On a phone the cards stack with the next step first. A first day keeps the empty calendar and says what fills it.",
     ],
   },
 ]

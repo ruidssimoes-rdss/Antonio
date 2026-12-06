@@ -1,0 +1,135 @@
+"use client"
+
+import * as React from "react"
+
+import { TodayBlock } from "@/components/blocks/today"
+import { ActivityCalendar } from "@/components/ui/activity-calendar"
+import { PageGrid } from "@/components/ui/page-grid"
+import { SplitLayout } from "@/components/ui/split-layout"
+import { useStageTheme } from "@/components/ui/stage-theme"
+
+import { Row } from "./row"
+
+function Box({ children }: { children: React.ReactNode }) {
+  const night = useStageTheme()?.startsWith("dark") ?? false
+  return (
+    <div className="h-140 w-224 max-w-full overflow-hidden rounded-lg border md:in-data-[stage-width=wide]:h-225 md:in-data-[stage-width=wide]:w-360">
+      <div className={night ? "brand-sample dark h-full bg-background text-foreground" : "brand-sample light h-full bg-background text-foreground"}>{children}</div>
+    </div>
+  )
+}
+
+function SplitLayoutDemo() {
+  return (
+    <>
+      <Row label="A Today, on the brand ground">
+        <Box>
+          <TodayBlock />
+        </Box>
+      </Row>
+      <Row label="B Plain ground, 3:2, centred">
+        <div className="flex h-96 w-224 max-w-full overflow-hidden rounded-lg border bg-sheet">
+          <SplitLayout
+            ground="plain"
+            ratio="3:2"
+            align="center"
+            start={<p className="text-sm text-muted-foreground">Start, centred both ways</p>}
+            end={<p className="text-sm text-muted-foreground">End, centred both ways</p>}
+            foot={<p className="text-sm text-muted-foreground">A 44px foot</p>}
+          />
+        </div>
+      </Row>
+    </>
+  )
+}
+
+// Fifteen weeks ending on 6 December 2026, fixed so the demo never moves.
+function sampleDays() {
+  const days: Record<string, number> = {}
+  for (let at = 0; at < 105; at += 1) {
+    const date = new Date(2026, 11, 6 - at)
+    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`
+    const wave = (Math.sin(at * 1.7) + Math.cos(at * 0.6)) * 2
+    days[key] = Math.max(0, Math.round(wave))
+  }
+  return days
+}
+
+function ActivityCalendarDemo() {
+  const days = React.useMemo(() => sampleDays(), [])
+  return (
+    <>
+      <Row label="A Fifteen weeks, Monday first">
+        <ActivityCalendar days={days} today="2026-12-06" />
+      </Row>
+      <Row label="B First day, empty">
+        <ActivityCalendar days={{}} today="2026-12-06" weeks={8} empty="Your calendar starts today. Each day in the water fills a square." />
+      </Row>
+      <Row label="C 20px cells, Sunday first">
+        <ActivityCalendar days={days} today="2026-12-06" weeks={10} weekStart={0} cellSize={20} />
+      </Row>
+    </>
+  )
+}
+
+const covers = [
+  { id: "1.1", title: "Water safety", pages: 18, done: true },
+  { id: "1.2", title: "Your board and leash", pages: 14, done: true },
+  { id: "1.3", title: "Reading the waves", pages: 22, read: 9, marked: true },
+  { id: "1.4", title: "Paddling out", pages: 16 },
+  { id: "1.5", title: "The pop-up", pages: 20, marked: true },
+  { id: "1.6", title: "Riding white water", pages: 24 },
+  { id: "1.7", title: "Falling well", pages: 12 },
+  { id: "1.8", title: "Turning around", pages: 15 },
+  { id: "1.9", title: "Catching a green wave", pages: 26 },
+  { id: "1.10", title: "Right of way in the line-up", pages: 18 },
+  { id: "1.11", title: "Tides, wind and swell", pages: 21 },
+  { id: "1.12", title: "Level 1 water check", pages: 10 },
+]
+
+// An app's own cover: here a coarse dither of brand squares, its own
+// pattern per unit, full strength on the current one.
+const tones = ["bg-primary", "bg-primary/50", "bg-primary/20", "bg-transparent"]
+function DotCover({ at, current }: { at: number; current: boolean }) {
+  return (
+    <span aria-hidden="true" className="absolute inset-0 grid grid-cols-16 grid-rows-9">
+      {Array.from({ length: 144 }, (_, cell) => {
+        const x = cell % 16
+        const y = Math.floor(cell / 16)
+        const wave = Math.sin(x * 0.5 + at * 1.3) + Math.cos(y * 0.8 + at * 0.7) + ((x * 7 + y * 13 + at * 5) % 5) / 3
+        const tone = wave > 1.4 ? 0 : wave > 0.6 ? 1 : wave > -0.2 ? 2 : 3
+        return <span key={cell} className={current ? tones[tone] : tone === 0 ? tones[1] : tones[Math.min(3, tone + 1)]} />
+      })}
+    </span>
+  )
+}
+
+function PageGridCoverDemo() {
+  const [unit, setUnit] = React.useState("1.3")
+  return (
+    <Row label="B Covers, Level 1's twelve units">
+      <div className="brand-sample flex w-224 max-w-full flex-col rounded-lg border bg-card p-6">
+        <PageGrid
+          look="cover"
+          pages={covers}
+          page={unit}
+          onPageChange={setUnit}
+          renderThumb={(id) => <DotCover at={covers.findIndex((each) => each.id === id)} current={id === unit} />}
+          renderMeta={(id) => {
+            const each = covers.find((one) => one.id === id)!
+            return `${each.id} · ${each.pages} pages`
+          }}
+          renderStatus={(id) => {
+            const each = covers.find((one) => one.id === id)!
+            if (each.done) return "Passed"
+            if (id === unit) return `Now · page ${each.read ?? 1}`
+            return "Not started"
+          }}
+          labels={{ grid: "Level 1 units", thumb: "Unit {title}" }}
+        />
+      </div>
+    </Row>
+  )
+}
+
+export { ActivityCalendarDemo, PageGridCoverDemo, SplitLayoutDemo }

@@ -47,6 +47,21 @@
       "summary"
     ]
   },
+  "activity-calendar.tsx": {
+    "ActivityCalendar": [
+      "cellSize",
+      "className",
+      "days",
+      "empty",
+      "labels",
+      "today",
+      "weekStart",
+      "weeks"
+    ],
+    "activityCalendarLabels": null,
+    "ActivityCalendarLabels": null,
+    "ActivityLevel": null
+  },
   "alert-dialog.tsx": {
     "AlertDialog": [
       "actionsRef",
@@ -3314,12 +3329,16 @@
     "PageGrid": [
       "className",
       "filter",
+      "filters",
       "labels",
+      "look",
       "onClose",
       "onFilterChange",
       "onPageChange",
       "page",
       "pages",
+      "renderMeta",
+      "renderStatus",
       "renderThumb",
       "spread"
     ],
@@ -4132,6 +4151,26 @@
       "variant"
     ],
     "SpinnerVariant": null
+  },
+  "split-layout.tsx": {
+    "SplitLayout": [
+      "align",
+      "className",
+      "end",
+      "foot",
+      "footLabel",
+      "ground",
+      "inset",
+      "labels",
+      "ratio",
+      "stackBelow",
+      "stackOrder",
+      "start"
+    ],
+    "SplitLayoutAlign": null,
+    "SplitLayoutInset": null,
+    "SplitLayoutRatio": null,
+    "SplitLayoutStackBelow": null
   },
   "split-view.tsx": {
     "SplitView": [

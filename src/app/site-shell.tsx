@@ -219,7 +219,8 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
         linkComponent={Link}
         onNavigate={router.push}
         scrollRef={viewport}
-        contentAlign="top"
+        // Get started lays itself out on the whole panel (Split Layout).
+        contentAlign={pathname === "/get-started" ? "fill" : "top"}
         // The top row only where a page has its own actions (Copy prompt,
         // Install, the Library's filter, the overviews' Grid or List).
         header={

@@ -455,6 +455,8 @@ const marks: Mark[] = [
   ...pulse("new", ["library/pulse"]),
   ...cuts("updated", ["library/truncate", "library/file-upload", "library/attachment", "library/document-viewer"]),
   // Portfolio: Screen Stage, Portfolio home and Project page.
+  // Today: Split Layout, Activity Calendar, Page Grid covers, the Today block.
+  ...portfolio("new", ["library/split-layout", "library/activity-calendar", "blocks/today"]),
   // Paged reading: Paged Reader, Page Grid, Page Strip and Corner Fold.
   ...portfolio("new", ["library/paged-reader", "library/page-grid", "library/page-strip", "library/corner-fold"]),
   ...portfolio("new", ["library/screen-stage", "blocks/portfolio-home", "blocks/project-page"]),

@@ -18,6 +18,15 @@ import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmente
 // Arrow keys move between thumbnails (up and down by a row), Home and End
 // to the first and last, Enter or a click opens the page, Escape calls
 // onClose. Paged Reader shows it in place of its pages.
+//
+// look "cover": a grid of wide covers for a list of parts (chapters, units)
+// rather than one read's pages. The app draws each cover with renderThumb;
+// under it a meta line (renderMeta), the title on one line, cut with an
+// ellipsis, and a status line (renderStatus), in the brand on the current
+// one. The current cover has a 2px brand ring, a marked one the Corner Fold
+// mark. Columns follow the grid's own width: 2 on a phone, 3 from 512, 4
+// from 672 and 6 from 896 (a 1000 panel), 12 apart, rows 16 apart. No
+// filter unless filters is set. Keys as above.
 
 const pageGridLabels = {
   // The grid's name for screen readers.
@@ -52,6 +61,11 @@ function PlainThumb() {
   )
 }
 
+// A cover with no drawing of its own: the faint brand ground and its grain.
+function PlainCover() {
+  return <span aria-hidden="true" className="absolute inset-0 bg-[color-mix(in_oklab,var(--primary)_8%,var(--card))] bg-(image:--grain)" />
+}
+
 function PageGrid({
   pages,
   page,
@@ -61,6 +75,10 @@ function PageGrid({
   filter: filterSet,
   onFilterChange,
   onClose,
+  look = "page",
+  renderMeta,
+  renderStatus,
+  filters: filtersSet,
   labels: labelsSet,
   className,
 }: {
@@ -78,12 +96,22 @@ function PageGrid({
   onFilterChange?: (filter: "all" | "marked") => void
   // Escape.
   onClose?: () => void
+  // "page": portrait page thumbnails (default). "cover": wide covers with a meta, title and status line.
+  look?: "page" | "cover"
+  // The line over a cover's title ("A1.2 · 22 pages").
+  renderMeta?: (id: string) => React.ReactNode
+  // The line under a cover's title ("Not started", "Now · page 9").
+  renderStatus?: (id: string) => React.ReactNode
+  // The All or Folded filter: on for pages, off for covers, unless set.
+  filters?: boolean
   labels?: Partial<PageGridLabels>
   className?: string
 }) {
   const labels = { ...pageGridLabels, ...labelsSet }
+  const cover = look === "cover"
+  const showFilters = filtersSet ?? !cover
   const [filterInner, setFilterInner] = React.useState<"all" | "marked">("all")
-  const filter = filterSet ?? filterInner
+  const filter = showFilters ? (filterSet ?? filterInner) : "all"
   const setFilter = (next: "all" | "marked") => {
     if (filterSet === undefined) setFilterInner(next)
     onFilterChange?.(next)
@@ -98,10 +126,13 @@ function PageGrid({
 
   // Opening the grid brings the current page into view and focus to it, so
   // the arrows, Enter and Escape work at once.
+  // Covers sit in a page of their own, so they leave focus where it is.
   React.useEffect(() => {
+    if (cover) return
     const current = list.current?.querySelector<HTMLElement>("[aria-current=page]") ?? list.current?.querySelector<HTMLElement>("[data-slot=page-grid-thumb]")
     current?.scrollIntoView({ block: "nearest" })
     current?.focus({ preventScroll: true })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const move = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -139,23 +170,69 @@ function PageGrid({
       }}
       className={cn("@container/page-grid flex min-h-0 flex-1 flex-col gap-3", className)}
     >
-      <div className="flex shrink-0 items-center">
-        <SegmentedControl value={filter} onValueChange={(next) => setFilter(next as "all" | "marked")} aria-label={labels.grid}>
-          <SegmentedControlItem value="all">{labels.filterAll}</SegmentedControlItem>
-          <SegmentedControlItem value="marked">{labels.filterMarked}</SegmentedControlItem>
-        </SegmentedControl>
-      </div>
+      {showFilters && (
+        <div className="flex shrink-0 items-center">
+          <SegmentedControl value={filter} onValueChange={(next) => setFilter(next as "all" | "marked")} aria-label={labels.grid}>
+            <SegmentedControlItem value="all">{labels.filterAll}</SegmentedControlItem>
+            <SegmentedControlItem value="marked">{labels.filterMarked}</SegmentedControlItem>
+          </SegmentedControl>
+        </div>
+      )}
       <div
         ref={list}
         role="group"
         aria-label={labels.grid}
         onKeyDown={move}
-        className="-m-1 grid min-h-0 flex-1 auto-rows-min grid-cols-2 gap-x-3 gap-y-4 overflow-y-auto p-1 @md/page-grid:grid-cols-3 @2xl/page-grid:grid-cols-4 @4xl/page-grid:grid-cols-5 @6xl/page-grid:grid-cols-6"
+        data-look={look}
+        className={cn(
+          "-m-1 grid min-h-0 flex-1 auto-rows-min grid-cols-2 gap-x-3 gap-y-4 overflow-y-auto p-1",
+          cover
+            ? "@lg/page-grid:grid-cols-3 @2xl/page-grid:grid-cols-4 @4xl/page-grid:grid-cols-6"
+            : "@md/page-grid:grid-cols-3 @2xl/page-grid:grid-cols-4 @4xl/page-grid:grid-cols-5 @6xl/page-grid:grid-cols-6"
+        )}
       >
         {listed.length === 0 && <p className="col-span-full py-10 text-center text-sm text-muted-foreground">{labels.empty}</p>}
         {listed.map((each) => {
           const states = [each.current && labels.current, each.done && labels.done, each.marked && labels.folded].filter(Boolean).join(", ")
           const name = fillLabel(labels.thumb, { n: each.number, title: each.title })
+          if (cover) {
+            const meta = renderMeta?.(each.id)
+            const status = renderStatus?.(each.id)
+            return (
+              <button
+                key={each.id}
+                type="button"
+                data-slot="page-grid-thumb"
+                data-id={each.id}
+                tabIndex={each.id === tabId ? 0 : -1}
+                aria-label={states ? `${name}, ${states}` : name}
+                aria-current={each.current ? "page" : undefined}
+                onFocus={() => setFocusId(each.id)}
+                onClick={() => onPageChange(each.id)}
+                className="group/thumb flex min-w-0 flex-col gap-3 rounded-lg text-left outline-none"
+              >
+                <span
+                  className={cn(
+                    "relative block aspect-video w-full overflow-hidden rounded-xs bg-card outline-offset-0 transition-[outline-color] duration-quick ease-even motion-reduce:transition-none",
+                    each.current ? "outline-2 outline-primary" : "outline-1 -outline-offset-1 outline-border group-hover/thumb:outline-muted-foreground/40"
+                  )}
+                >
+                  {renderThumb ? renderThumb(each.id) : <PlainCover />}
+                  {each.marked && <CornerFoldMark className="absolute top-1.5 right-1.5" />}
+                </span>
+                <span className="flex min-w-0 flex-col gap-0.5 text-xs">
+                  {meta && <span className="truncate text-quiet-foreground tabular-nums">{meta}</span>}
+                  <span className="truncate text-sm text-foreground">{each.title}</span>
+                  {(status || each.done) && (
+                    <span className={cn("flex min-w-0 items-center gap-1.5", each.current ? "text-primary" : "text-muted-foreground")}>
+                      <span className="truncate">{status}</span>
+                      {each.done && <CheckIcon className="size-3 shrink-0" />}
+                    </span>
+                  )}
+                </span>
+              </button>
+            )
+          }
           return (
             <button
               key={each.id}

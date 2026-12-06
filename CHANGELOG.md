@@ -12,11 +12,15 @@ What changed in António, newest first.
 - **Blocks**: Organised into four groups (Starters, App, Workflows, Site) in the sidebar and overview. Shortened captions to fit a single title line and moved each block's full parts list into its agent guidance.
 - **App Shell**: Grouped sidebar sections fold under their own row (one group open at a time, current page first), and the folded flyout lists pages under group titles.
 - **Truncate**: `TruncateLine` adds `cut` (`end` default, `middle` to keep file extensions, `start` for paths) and `keep` for middle-cut character count. Added `TruncateText` without a Tooltip.
+- **Page Grid**: `look="cover"` lists parts as wide `16:9` covers the app draws, with `renderMeta` and `renderStatus` lines, a one-line title, a `2px` brand ring on the current one and 2, 3, 4 or 6 columns by width (6 from `896px`).
 - **App Shell**: `contentAlign="fill"` gives the page the whole panel with no padding and no shell scroll, and `stripActions` puts a page's own actions in the top strip before its end, on a phone too.
 - **File Upload, Attachment and Document Viewer**: File Upload and Document Viewer (`name` prop) now truncate long file names in the middle so extensions stay visible; `AttachmentTitle` accepts `cut`.
 
 ### New
 
+- **Split Layout**: Two cards side by side that fill the app panel, `12px` apart on the faint brand ground or the panel's own, with an optional `44px` foot card. `ratio` sets the widths (`1:1` default); below a `1000px` panel they stack (`stackOrder="end-first"` puts the end card on top). Each card starts at the top or centres both ways (`align`). Get started now sits on it.
+- **Activity Calendar**: Days of activity as a vertical calendar: seven day columns, one row per week oldest first, month names beside the rows, four levels plus empty, today ringed inside its square, a Less to More legend or an `empty` line. `28px` squares by default (`cellSize`).
+- **Today**: App block for a learner's first page on Split Layout: an Activity Calendar, the lesson to pick up and the level in the foot, with a grid button that swaps in every unit as Page Grid covers.
 - **Paged Reader**: A long read as numbered pages in the app panel, in three views: `spread` (two facing pages `12px` apart), `single` (one page at `640px`) and `continuous`. A spread shows from a `1000px` panel and never with pages under `440px`. Turns with the arrow keys, a swipe or the folio in a `150ms` cross fade, on a ground with a faint grain, and moves focus to the new page's heading. `PagedReaderOptions` and `PagedReaderGridButton` sit in App Shell's top strip.
 - **Page Grid**: The whole read as `3:4` thumbnails with numbers and titles, marking the current, done and folded pages, with an All or Folded filter and arrow key moves.
 - **Page Strip**: One tick per page (`6px` by `4px`, current `10px` by `6px`) for done, current, upcoming and marked pages, each a button that jumps to its page; groups past 40 pages.

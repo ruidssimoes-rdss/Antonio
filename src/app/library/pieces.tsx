@@ -33,6 +33,7 @@ import {
   MoonIcon,
   WavesIcon,
   type IconComponent,
+  CalendarCheckIcon,
 } from "@/components/icons"
 import {
   AccordionOpenIcon,
@@ -126,6 +127,7 @@ import {
   PointerIcon,
   PromptComposerIcon,
   BookmarkIcon,
+  LayoutBentoIcon,
 } from "@/components/site-icons"
 
 import { cutRule, pickRule, textRule } from "./pick-rule"
@@ -182,6 +184,7 @@ import { HoverCardDemo } from "./demos/hover-card"
 import { ImageCompareDemo } from "./demos/image-compare"
 import { ScreenStageDemo } from "./demos/screen-stage"
 import { CornerFoldDemo, PageGridDemo, PageStripDemo, PagedReaderDemo } from "./demos/paged-reader"
+import { ActivityCalendarDemo, SplitLayoutDemo } from "./demos/split-layout"
 import { InlineEditDemo } from "./demos/inline-edit"
 import { InputDemo } from "./demos/input"
 import { InputGroupDemo } from "./demos/input-group"
@@ -339,6 +342,28 @@ import { DropdownMenu } from "@/components/ui/dropdown-menu"
       "Bulk actions on picked rows in a list or table, out of the way until something is picked.",
       "Close and Escape clear the selection. Send focus back to the list when it closes.",
       "Two or three actions at most; the rest go in its More menu.",
+    ],
+  },
+  {
+    slug: "activity-calendar",
+    name: "Activity Calendar",
+    group: "Data and Display",
+    icon: CalendarCheckIcon,
+    description: "Days of activity as a vertical calendar of squares: weeks down, days across, four levels and today ringed.",
+    Demo: ActivityCalendarDemo,
+    code: `import { ActivityCalendar } from "@/components/ui/activity-calendar"
+
+// days: "2026-12-06" to a level, 1 to 4. Pass today from the server.
+<ActivityCalendar
+  days={days}
+  today="2026-12-06"
+  weeks={15}
+  empty="Your calendar starts today. Each day in the water fills a square."
+/>`,
+    use: [
+      "Seven day columns under their letters (`weekStart`, Monday by default), one row per week, oldest at the top, the month's name on the row it begins. Squares are `28px` (`cellSize`), `4px` apart.",
+      "Each day is empty or one of four levels, from a faint brand to the full brand; today has a `2px` ring inside its square, and later days in the last week are left out.",
+      "A Less to More legend sits under it; while no day has activity, the `empty` line takes its place. Words, weekdays and months are `labels`.",
     ],
   },
   {
@@ -2939,10 +2964,22 @@ const notifications: Notification[] = [
   onPageChange={openPage}
   renderThumb={(id) => <PageSketch id={id} />}
   onClose={closeGrid}
+/>
+
+// Covers: one per chapter, drawn by the app.
+<PageGrid
+  look="cover"
+  pages={chapters}
+  page={current}
+  onPageChange={openChapter}
+  renderThumb={(id) => <Cover id={id} />}
+  renderMeta={(id) => metaOf(id)}
+  renderStatus={(id) => statusOf(id)}
 />`,
     use: [
       "Thumbnails are 3 by 4 and fill the width, two to six a row. The current page (both pages of a spread) is outlined in the brand, a done page has a check, a marked page the Corner Fold mark.",
       "Draw each thumbnail with `renderThumb`, a sketch of the page's blocks; without it plain lines stand in.",
+      "`look=\"cover\"` lists parts (chapters, units) as wide `16:9` covers the app draws with `renderThumb`, a `renderMeta` line, the title on one line and a `renderStatus` line, in the brand on the current one, which has a `2px` brand ring. Columns follow the grid's width: 2, 3 from `512px`, 4 from `672px`, 6 from `896px`; `12px` apart, rows `16px`. No filter unless `filters`.",
       "Arrow keys move between thumbnails, Enter opens, Escape calls `onClose`. The filter shows all pages or the folded ones; its words are `labels`.",
     ],
   },
@@ -3808,6 +3845,32 @@ import { Spinner } from "@/components/ui/spinner"
       "Short waits tied to one action, inside a button, badge or field. Disable the button while it spins.",
       "For whole sections that are loading, use Skeleton.",
       "For measurable progress, use Progress.",
+    ],
+  },
+  {
+    slug: "split-layout",
+    name: "Split Layout",
+    group: "Layout",
+    icon: LayoutBentoIcon,
+    description: "Two cards side by side that fill the app panel, with an optional bar card pinned under them.",
+    Demo: SplitLayoutDemo,
+    code: `import { AppShell } from "@/components/ui/app-shell"
+import { SplitLayout } from "@/components/ui/split-layout"
+
+// The layout fills the panel.
+<AppShell brand={brand} nav={nav} contentAlign="fill">
+  <SplitLayout
+    align={{ start: "center" }}
+    stackOrder="end-first"
+    start={<DaysInTheWater />}
+    end={<NextLesson />}
+    foot={<LevelBar />}
+  />
+</AppShell>`,
+    use: [
+      "Cards have a `6px` radius and a `1px` border, `12px` apart and `12px` in from the panel, on the faint brand ground (`ground=\"plain\"` for the panel's own). `foot` is a `44px` bar card `12px` under them, as Paged Reader's folio.",
+      "From a `1000px` panel the cards share the row by `ratio` (`1:1` default) and fill its height, each scrolling on its own. Below, they stack and scroll; `stackOrder=\"end-first\"` puts the end card on top.",
+      "`align=\"center\"` centres a card's content both ways, per card with `{ start, end }`. Cards have `24px` of room inside, `48px` once `512px` wide; `inset=\"none\"` for a picture to the edge. Without `end`, one card fills the row.",
     ],
   },
   {

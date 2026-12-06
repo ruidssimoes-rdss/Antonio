@@ -24,6 +24,7 @@ import { useStageTheme } from "@/components/ui/stage-theme"
 
 import { handbook, type HandbookPage } from "./reading-sample"
 import { Row } from "./row"
+import { PageGridCoverDemo } from "./split-layout"
 
 function HandbookBody({ page }: { page: HandbookPage }) {
   return (
@@ -200,17 +201,20 @@ function PagedReaderDemo() {
 function PageGridDemo() {
   const [page, setPage] = React.useState("pop-up")
   return (
-    <Row label="All pages, three folded">
-      <div className="flex h-140 w-224 max-w-full flex-col rounded-lg border bg-sheet p-3">
-        <PageGrid
-          pages={handbook}
-          page={page}
-          spread
-          onPageChange={setPage}
-          renderThumb={(pageId) => <HandbookThumb page={handbook.find((each) => each.id === pageId)!} />}
-        />
-      </div>
-    </Row>
+    <>
+      <Row label="A All pages, three folded">
+        <div className="flex h-140 w-224 max-w-full flex-col rounded-lg border bg-sheet p-3">
+          <PageGrid
+            pages={handbook}
+            page={page}
+            spread
+            onPageChange={setPage}
+            renderThumb={(pageId) => <HandbookThumb page={handbook.find((each) => each.id === pageId)!} />}
+          />
+        </div>
+      </Row>
+      <PageGridCoverDemo />
+    </>
   )
 }
 

@@ -2,6 +2,7 @@
   "library": [
     "accordion",
     "action-bar",
+    "activity-calendar",
     "alert",
     "alert-dialog",
     "animated-icon",
@@ -103,6 +104,7 @@
     "skeleton",
     "slider",
     "spinner",
+    "split-layout",
     "split-view",
     "stat-card",
     "status-dot",
@@ -153,7 +155,8 @@
     "command-palette",
     "reconciliation",
     "unsaved-changes",
-    "agent-approval"
+    "agent-approval",
+    "today"
   ],
   "foundations": [
     "colour",

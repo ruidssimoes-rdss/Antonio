@@ -146,6 +146,22 @@
       ]
     },
     {
+      "name": "activity-calendar",
+      "type": "registry:ui",
+      "title": "Activity Calendar",
+      "description": "Days of activity as a vertical calendar of squares: weeks down, days across, four levels and today ringed.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/activity-calendar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/activity-calendar.tsx"
+        }
+      ]
+    },
+    {
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert Dialog",
@@ -2237,6 +2253,22 @@
       ]
     },
     {
+      "name": "split-layout",
+      "type": "registry:ui",
+      "title": "Split Layout",
+      "description": "Two cards side by side that fill the app panel, with an optional bar card pinned under them.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/split-layout.tsx",
+          "type": "registry:ui",
+          "target": "@ui/split-layout.tsx"
+        }
+      ]
+    },
+    {
       "name": "split-view",
       "type": "registry:ui",
       "title": "Split View",
@@ -3465,6 +3497,32 @@
       ]
     },
     {
+      "name": "today",
+      "type": "registry:block",
+      "title": "Today",
+      "description": "A learner's first page: days of practice and the next step.",
+      "registryDependencies": [
+        "@antonio/activity-calendar",
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/halftone-field",
+        "@antonio/page-grid",
+        "@antonio/page-strip",
+        "@antonio/paged-reader",
+        "@antonio/split-layout",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/today.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/today.tsx"
+        }
+      ]
+    },
+    {
       "name": "antonio-all",
       "type": "registry:item",
       "title": "Every piece",
@@ -3473,6 +3531,7 @@
         "@antonio/antonio-theme",
         "@antonio/accordion",
         "@antonio/action-bar",
+        "@antonio/activity-calendar",
         "@antonio/alert",
         "@antonio/alert-dialog",
         "@antonio/animated-icon",
@@ -3573,6 +3632,7 @@
         "@antonio/skeleton",
         "@antonio/slider",
         "@antonio/spinner",
+        "@antonio/split-layout",
         "@antonio/split-view",
         "@antonio/stat-card",
         "@antonio/status-dot",
