@@ -96,6 +96,7 @@ import {
   SegmentedControlIcon,
   SelectAllIcon,
   PrismLightIcon,
+  PulseIcon,
   SphereIcon,
   SelectBoxIcon,
   SelectedRowIcon,
@@ -218,6 +219,7 @@ import { SidebarDemo } from "./demos/sidebar"
 import { SkeletonDemo } from "./demos/skeleton"
 import { SliderDemo } from "./demos/slider"
 import { OrbDemo } from "./demos/orb"
+import { PulseDemo } from "./demos/pulse"
 import { SpinnerDemo } from "./demos/spinner"
 import { SplitViewDemo } from "./demos/split-view"
 import { StatCardDemo } from "./demos/stat-card"
@@ -3106,6 +3108,29 @@ import { PromptBox } from "@/components/ui/prompt-box"
       "The input at the foot of an assistant or agent chat.",
       "Enter sends, Shift Enter breaks the line. Pass each step as it starts; the tray folds away when running ends.",
       "For a plain message thread between people, use Textarea with a Button.",
+    ],
+  },
+  {
+    slug: "pulse",
+    name: "Pulse",
+    group: "Conversation",
+    icon: PulseIcon,
+    description: "What an assistant is doing right now, in seven states: the Orb in a breathing air of dots from 48px up, a ball of dots below.",
+    Demo: PulseDemo,
+    code: `import { Pulse } from "@/components/ui/pulse"
+
+// Beside a reply, in a row, and as the assistant's avatar.
+<Pulse state="thinking" size="sm" />
+<Pulse state="searching" size="md" />
+<Pulse state="speaking" size="lg" level={voiceLevel} />
+
+// Any size in px. The label is what a screen reader hears.
+<Pulse state="error" size={128} label="The payouts file did not load" />`,
+    use: [
+      "Say what the assistant is doing: idle, listening, thinking, searching, speaking, done or error. States blend; change state as the work moves on.",
+      "sm (20px) beside a line of text, md (28px) in a row, lg (64px) or larger as the assistant's avatar. From 48px up it wraps the Orb, so keep those to a few per screen.",
+      "Pass level (0 to 1) from the microphone or the voice to drive listening and speaking; without it a gentle made up cadence stands in.",
+      "For a plain wait with no assistant, use Spinner. For decoration with no state, use Orb.",
     ],
   },
   {

@@ -987,6 +987,24 @@ function PromptIcon(props: IconProps) {
   )
 }
 
+function PulseIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="8" cy="8" r="3.4" />
+      <circle cx="8" cy="1.9" r=".55" fill="currentColor" stroke="none" className="i2" />
+      <circle cx="11.17" cy="3.63" r=".55" fill="currentColor" stroke="none" className="i2" />
+      <circle cx="13.8" cy="6.11" r=".55" fill="currentColor" stroke="none" className="i2" />
+      <circle cx="13.14" cy="9.67" r=".55" fill="currentColor" stroke="none" className="i2" />
+      <circle cx="11.59" cy="12.94" r=".55" fill="currentColor" stroke="none" className="i2" />
+      <circle cx="8" cy="13.4" r=".55" fill="currentColor" stroke="none" className="i2" />
+      <circle cx="4.41" cy="12.94" r=".55" fill="currentColor" stroke="none" className="i2" />
+      <circle cx="2.86" cy="9.67" r=".55" fill="currentColor" stroke="none" className="i2" />
+      <circle cx="2.2" cy="6.11" r=".55" fill="currentColor" stroke="none" className="i2" />
+      <circle cx="4.83" cy="3.63" r=".55" fill="currentColor" stroke="none" className="i2" />
+    </Icon>
+  )
+}
+
 function PushTransitionIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1543,6 +1561,7 @@ export {
   PrismLightIcon,
   PromptComposerIcon,
   PromptIcon,
+  PulseIcon,
   PushTransitionIcon,
   QuotaBarIcon,
   RadioGroupIcon,
