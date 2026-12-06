@@ -280,7 +280,8 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "@antonio/button"
+        "@antonio/button",
+        "@antonio/truncate"
       ],
       "files": [
         {
@@ -900,6 +901,7 @@
         "@antonio/antonio-icons",
         "@antonio/button",
         "@antonio/lightbox",
+        "@antonio/truncate",
         "@antonio/use-reduced-motion"
       ],
       "files": [
@@ -1024,7 +1026,8 @@
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/button",
-        "@antonio/progress"
+        "@antonio/progress",
+        "@antonio/truncate"
       ],
       "files": [
         {

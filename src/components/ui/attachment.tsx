@@ -5,6 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
+import { TruncateText, type TruncateCut } from "@/components/ui/truncate"
 
 const attachmentVariants = cva(
   "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl border bg-card text-card-foreground transition-colors duration-quick focus-within:ring-1 focus-within:ring-ring/50 has-[>a,>button]:hover:bg-muted data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
@@ -93,10 +94,15 @@ function AttachmentContent({
   )
 }
 
+// cut (added): where a long title gives way. "middle" keeps a file name's
+// last part and extension; it needs the title as plain text.
 function AttachmentTitle({
   className,
+  cut,
+  children,
   ...props
-}: React.ComponentProps<"span">) {
+}: React.ComponentProps<"span"> & { cut?: TruncateCut }) {
+  const text = cut && cut !== "end" && typeof children === "string" ? children : null
   return (
     <span
       data-slot="attachment-title"
@@ -105,7 +111,9 @@ function AttachmentTitle({
         className
       )}
       {...props}
-    />
+    >
+      {text != null ? <TruncateText cut={cut}>{text}</TruncateText> : children}
+    </span>
   )
 }
 

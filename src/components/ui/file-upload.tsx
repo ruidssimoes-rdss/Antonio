@@ -6,6 +6,7 @@ import { cn } from "cn"
 import { FileIcon, PaperclipIcon, UploadIcon, XIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
+import { TruncateLine } from "@/components/ui/truncate"
 
 // A native file input behind a drop zone, a list of files with their size,
 // progress and errors, and a compact button for a single file. Uploading is
@@ -153,7 +154,10 @@ function FileListItem({
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex items-baseline gap-2">
-          <span className="truncate text-sm font-medium">{name}</span>
+          {/* Cut in the middle, so the end of the name and its extension show. */}
+          <TruncateLine cut="middle" className="font-medium">
+            {name}
+          </TruncateLine>
           <span className="ml-auto shrink-0 text-xs text-muted-foreground tabular-nums">
             {uploading ? `${Math.round(progress)}% of ${formatBytes(size)}` : formatBytes(size)}
           </span>
@@ -204,7 +208,7 @@ function FileUploadButton({
       </Button>
       {file ? (
         <>
-          <span className="min-w-0 truncate text-sm">{file.name}</span>
+          <TruncateLine cut="middle">{file.name}</TruncateLine>
           <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{formatBytes(file.size)}</span>
           <Button
             variant="ghost"

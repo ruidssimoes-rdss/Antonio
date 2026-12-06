@@ -48,6 +48,7 @@ function DocumentViewerDemo() {
       <div className="h-140 w-120 max-w-full overflow-y-auto rounded-xl border bg-sheet px-6 pb-6">
         <DocumentViewer
           pages={pages}
+          name="atlantico-pranchas-invoice-AP-2026-118.pdf"
           tools={
             <>
               <Button variant="ghost" size="icon" aria-label="Replace the scan">

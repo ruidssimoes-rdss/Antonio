@@ -357,7 +357,7 @@ function TypePage() {
         </div>
       </Section>
 
-      <Section title="Truncation" caption="Long text gives way, the layout does not. Truncate in rows; never wrap a button or a tab.">
+      <Section title="Truncation" caption="Long text gives way, the layout does not. Cut where lines repeat: the end of a title, the middle of a file name, the start of a path. Never wrap a button or a tab.">
         <div className="grid gap-6 md:grid-cols-3">
           <Panel className="gap-4">
             <p className="text-xs text-muted-foreground">One line, full text on hover</p>

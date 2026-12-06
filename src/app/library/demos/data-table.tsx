@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { TruncateLine } from "@/components/ui/truncate"
 
 import { Row } from "./row"
 
@@ -238,11 +239,24 @@ const notes: Record<string, string> = {
   "MR-2045": "Second week of the improver course, working on the pop up and reading the set.",
   "MR-2046": "Group of four friends booked as one private, all beginners, one under 16 with a signed form.",
 }
-const notedBookings = weekBookings.map((booking) => ({ ...booking, note: notes[booking.id] ?? "" }))
-const noteHelper = createDataTableColumns<Booking & { note: string }>()
+// The signed waiver on file: names that share their start and differ at
+// the end, the student's surname.
+const slug = (text: string) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-")
+const waiver = (booking: Booking) => `waiver-2026-${slug(booking.school)}-${slug(booking.student)}.pdf`
+const notedBookings = weekBookings.map((booking) => ({ ...booking, note: notes[booking.id] ?? "", waiver: waiver(booking) }))
+const noteHelper = createDataTableColumns<Booking & { note: string; waiver: string }>()
 const noteColumns = noteHelper.columns([
   noteHelper.accessor("student", { header: "Student", meta: { emphasis: "strong" } }),
   noteHelper.accessor("note", { header: "Note", meta: { truncate: true, emphasis: "muted" } }),
+  noteHelper.accessor("waiver", {
+    header: "Waiver",
+    // A file name gives way in the middle, so its end still tells rows apart.
+    cell: ({ getValue }) => (
+      <TruncateLine cut="middle" className="w-40">
+        {getValue()}
+      </TruncateLine>
+    ),
+  }),
   noteHelper.accessor("date", { header: "Date", cell: ({ getValue }) => <span className="tabular-nums">{formatDate(getValue())}</span> }),
   noteHelper.accessor("amount", {
     header: "Amount",
@@ -315,7 +329,7 @@ function DataTableDemo() {
           empty={noMatch}
         />
       </Row>
-      <Row label="A long note gives way to the figures">
+      <Row label="A long note gives way to the figures, a file name in the middle">
         <DataTable
           columns={noteColumns}
           data={notedBookings}
