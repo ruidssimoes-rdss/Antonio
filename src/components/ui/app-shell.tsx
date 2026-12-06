@@ -746,9 +746,7 @@ function StripSectionRow({
       </NavItem>
       {hasPages && open && !pagesApart && (
         <NavItemChildren aria-label={label}>
-          {withGroupTitles(items!, (page) => (
-            <StripNavRow key={page.label} item={page} onPicked={onPicked} className="in-data-[slot=nav-item-children]:pl-5.5" />
-          ), "pl-5.5")}
+          <GroupedPages pages={items!} onPicked={onPicked} />
         </NavItemChildren>
       )}
     </>
@@ -855,9 +853,7 @@ function StripPinnedTree({
         <ScrollProgress className="-m-1 min-h-0 flex-initial" viewportRef={viewportRef} ticks={false}>
           <NavList hover="sidebar" className="p-1">
             <NavItemChildren aria-label={section.label}>
-              {withGroupTitles(section.items!, (page) => (
-                <StripNavRow key={page.label} item={page} onPicked={onPicked} className="in-data-[slot=nav-item-children]:pl-5.5" />
-              ), "pl-5.5")}
+              <GroupedPages pages={section.items!} onPicked={onPicked} />
             </NavItemChildren>
           </NavList>
         </ScrollProgress>
@@ -871,8 +867,62 @@ function StripPinnedTree({
   )
 }
 
-// A section's pages with a title over each run of pages that share a group,
-// in the order they come. Pages with no group get no title.
+// A section's pages in the sidebar tree. Pages that share a `group` fold
+// under a row of their own, one level in, and one group is open at a time,
+// as with sections: the current page's group opens on its own, a click on a
+// group's row opens it or closes it. Pages with no group stay plain rows.
+function GroupedPages({ pages, onPicked }: { pages: AppShellNavItem[]; onPicked?: () => void }) {
+  const labels = React.useContext(LabelsContext)
+  const holding = pages.find((page) => page.active)?.group
+  const [open, setOpen] = React.useState<string | undefined>(holding)
+  const [wasHolding, setWasHolding] = React.useState(holding)
+  if (wasHolding !== holding) {
+    setWasHolding(holding)
+    if (holding) setOpen(holding)
+  }
+  const out: React.ReactNode[] = []
+  let last: string | undefined
+  for (const page of pages) {
+    const group = page.group
+    if (group && group !== last) {
+      const shown = open === group
+      out.push(
+        <NavItem
+          key={`group ${group}`}
+          look="plain"
+          data-slot="nav-group"
+          aria-expanded={shown}
+          render={<button type="button" />}
+          onClick={() => setOpen((was) => (was === group ? undefined : group))}
+          className={cn("in-data-[slot=nav-item-children]:pl-5.5", shown && "text-foreground")}
+        >
+          <span className="truncate">{group}</span>
+          <ChevronRightIcon
+            aria-hidden="true"
+            data-open={shown || undefined}
+            className="ml-auto size-4 shrink-0 text-muted-foreground/60 transition-transform duration-quick ease-drum data-open:rotate-90 motion-reduce:transition-none"
+          />
+          <span className="sr-only">{fill(shown ? labels.sectionOpen : labels.sectionClosed, { name: group })}</span>
+        </NavItem>
+      )
+    }
+    last = group
+    if (group && open !== group) continue
+    out.push(
+      <StripNavRow
+        key={page.label}
+        item={page}
+        onPicked={onPicked}
+        className={group ? "in-data-[slot=nav-item-children]:pl-8.5" : "in-data-[slot=nav-item-children]:pl-5.5"}
+      />
+    )
+  }
+  return out
+}
+
+// The folded rail's flyout: a section's pages with a title over each run of
+// pages that share a group, in the order they come. Pages with no group get
+// no title.
 function withGroupTitles(pages: AppShellNavItem[], row: (page: AppShellNavItem) => React.ReactNode, indent: string) {
   const out: React.ReactNode[] = []
   let last: string | undefined
