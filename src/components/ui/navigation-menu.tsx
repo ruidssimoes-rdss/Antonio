@@ -8,6 +8,7 @@ import { ChevronDownIcon } from "@/components/icons"
 import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
 import { useMergedRefs } from "@/components/ui/use-genie"
 import { useStageTheme } from "@/components/ui/stage-theme"
+import * as React from "react"
 
 function NavigationMenu({
   align = "start",
@@ -115,6 +116,40 @@ function NavigationMenuContent({
   )
 }
 
+// Moving between triggers, the positioner jumps to its new place (it is
+// placed by top and left, which must not animate). The panel glides there
+// instead: it starts translated back to where it was on screen, mid-glide
+// included, and its translate eases to nothing (300, drum). Only translate
+// moves, so the layout is never redone per frame.
+function useGlide() {
+  return React.useCallback((node: HTMLDivElement | null) => {
+    if (!node) return
+    let left = node.offsetLeft
+    let top = node.offsetTop
+    const watch = new MutationObserver(() => {
+      const panel = node.firstElementChild as HTMLElement | null
+      const nextLeft = node.offsetLeft
+      const nextTop = node.offsetTop
+      const dx = left - nextLeft
+      const dy = top - nextTop
+      left = nextLeft
+      top = nextTop
+      if (!panel || (dx === 0 && dy === 0)) return
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+      if (panel.hasAttribute("data-starting-style") || panel.hasAttribute("data-ending-style")) return
+      // Where the panel shows now, a glide still running included.
+      const [x = 0, y = 0] = getComputedStyle(panel).translate.split(" ").map((part) => parseFloat(part) || 0)
+      panel.style.transition = "none"
+      panel.style.translate = `${dx + x}px ${dy + y}px`
+      void panel.offsetWidth
+      panel.style.transition = ""
+      panel.style.translate = ""
+    })
+    watch.observe(node, { attributes: true, attributeFilter: ["style"] })
+    return () => watch.disconnect()
+  }, [])
+}
+
 function NavigationMenuPositioner({
   className,
   side = "bottom",
@@ -124,9 +159,11 @@ function NavigationMenuPositioner({
   ...props
 }: NavigationMenuPrimitive.Positioner.Props) {
   const stage = useStageTheme()
+  const glide = useGlide()
   return (
     <NavigationMenuPrimitive.Portal className={stage}>
       <NavigationMenuPrimitive.Positioner
+        ref={glide}
         side={side}
         sideOffset={sideOffset}
         align={align}
@@ -139,8 +176,8 @@ function NavigationMenuPositioner({
       >
         {/* Grows from its trigger as growFromTrigger (use-genie.ts) does, in
             transitions, since the panel also resizes between items (300, drum).
-            Moving between triggers, the panel takes its new place at once and
-            only its size and content move: no top or left animates. */}
+            Moving between triggers, the panel glides by translate (useGlide):
+            no top or left animates. */}
         <NavigationMenuPrimitive.Popup className="data-[ending-style]:easing-[ease] xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-xl border border-popover-border bg-popover text-popover-foreground shadow-paper [transition:opacity_var(--duration-quick)_var(--ease-even),scale_var(--duration-quick)_var(--ease-even),transform_var(--duration-move)_var(--ease-drum),translate_var(--duration-move)_var(--ease-drum),width_var(--duration-move)_var(--ease-drum),height_var(--duration-move)_var(--ease-drum)] outline-none motion-reduce:transition-opacity data-ending-style:opacity-0 data-ending-style:[transition-duration:var(--duration-overlay)] data-starting-style:opacity-0 motion-safe:data-ending-style:scale-[.96] motion-safe:data-starting-style:scale-[.96]">
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
         </NavigationMenuPrimitive.Popup>
