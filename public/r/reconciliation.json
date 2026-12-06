@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "reconciliation",
   "title": "Reconciliation",
-  "description": "A bill checked against what arrived: the lines in a framed table with a totals foot, the invoice in a half-width aside; picking a line that differs finds it on the invoice.",
+  "description": "A bill checked line by line against its invoice.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/app-shell",

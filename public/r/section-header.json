@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "section-header",
   "title": "Section header",
-  "description": "The head of a part of a page: a title, one short line and an optional action, on the start side or centred.",
+  "description": "The head of a page section: a title, one line, an optional action.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/button",

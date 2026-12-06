@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "site-nav",
   "title": "Site nav",
-  "description": "The top of a site: the brand, four links with the current one marked, one action; on a phone the links fold into a Sheet.",
+  "description": "The top of a site: brand, four links and one action.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/brand-mark",

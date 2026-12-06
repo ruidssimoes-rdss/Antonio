@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "team-permissions",
   "title": "Team and permissions",
-  "description": "Who can do what, in the App Shell (Strip): an invite row (email, role, Invite), the members in the framed Data Table, a row opens the member in the right panel to change the role, pending invites under a rule.",
+  "description": "Members, their roles and pending invites.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/app-shell",

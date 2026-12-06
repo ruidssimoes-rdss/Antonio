@@ -20,6 +20,7 @@ What changed in António, newest first.
 - **Attachment**: `AttachmentTitle` takes `cut`.
 - **Document Viewer**: takes `name`, the file's name at the toolbar's start, cut in the middle, before the page count.
 - **Library**: tile captions, demo labels and the guidance in Copy prompt and the `.md` pages cut to cheat-sheet length, with units on every number. App Shell's guidance is one rule per line, from about 1,000 words to 750.
+- **Blocks**: each block's caption fits its page's title line, and the full list of its parts opens its guidance in Copy prompt and the `.md` page.
 
 ### New
 

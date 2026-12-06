@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "footer",
   "title": "Footer",
-  "description": "The end of a site: the brand and one line, three columns of quiet links, the small print under a rule.",
+  "description": "The end of a site: brand, link columns and small print.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/brand-mark",

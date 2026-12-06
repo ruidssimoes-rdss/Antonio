@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "empty-states",
   "title": "Empty states",
-  "description": "A list page in the App Shell (Strip) with nothing to show: first run, no results after a filter, and an error, each message in a box in the middle of the panel.",
+  "description": "A list page with nothing to show: first run, no results, an error.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/app-shell",

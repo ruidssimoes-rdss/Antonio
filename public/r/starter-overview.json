@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "starter-overview",
   "title": "Overview starter",
-  "description": "A bare first page to start an app from: metric tabs, the chosen metric per day in a section, the latest records in a framed table, the period in the trail's switcher.",
+  "description": "A bare first page to start an app from.",
   "dependencies": [
     "recharts@^3.8.0"
   ],

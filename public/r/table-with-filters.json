@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "table-with-filters",
   "title": "Table with filters",
-  "description": "A list page in the App Shell (Strip): the top row, the controls row, the framed table with status tags; a row opens the right panel, New booking the takeover.",
+  "description": "A list page with filters, status tags and a right panel.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/app-shell",

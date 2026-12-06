@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "settings",
   "title": "Settings",
-  "description": "Settings in the App Shell (Strip): the sections in the top row's switcher, a 400 wide form centred under it, Save at its foot, Delete behind an Alert Dialog.",
+  "description": "Account settings in sections, with Save and a danger zone.",
   "registryDependencies": [
     "@antonio/alert-dialog",
     "@antonio/antonio-icons",

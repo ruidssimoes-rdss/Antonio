@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "starter-list",
   "title": "List starter",
-  "description": "A bare list page to start an app from: the trail in the top strip, one action in the top row, Search and filters on the list's toolbar, the framed Data Table, a row opening the right panel.",
+  "description": "A bare list page to start an app from.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/app-shell",

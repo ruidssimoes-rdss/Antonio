@@ -2657,7 +2657,7 @@
       "name": "starter-list",
       "type": "registry:block",
       "title": "List starter",
-      "description": "A bare list page to start an app from: the trail in the top strip, one action in the top row, Search and filters on the list's toolbar, the framed Data Table, a row opening the right panel.",
+      "description": "A bare list page to start an app from.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/app-shell",
@@ -2684,7 +2684,7 @@
       "name": "starter-detail",
       "type": "registry:block",
       "title": "Detail starter",
-      "description": "A bare record page to start an app from: the record's work in sections on thin rules, its properties in an Inspector in a docked aside that closes and comes back.",
+      "description": "A bare record page to start an app from.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/app-shell",
@@ -2708,7 +2708,7 @@
       "name": "starter-settings",
       "type": "registry:block",
       "title": "Settings starter",
-      "description": "A bare settings page to start an app from: one 400px column centred in the panel, sections on thin rules, each a title, a line and its fields, Save in the top row, Delete last behind an Alert Dialog.",
+      "description": "A bare settings page to start an app from.",
       "registryDependencies": [
         "@antonio/alert-dialog",
         "@antonio/antonio-icons",
@@ -2734,7 +2734,7 @@
       "name": "starter-overview",
       "type": "registry:block",
       "title": "Overview starter",
-      "description": "A bare first page to start an app from: metric tabs, the chosen metric per day in a section, the latest records in a framed table, the period in the trail's switcher.",
+      "description": "A bare first page to start an app from.",
       "dependencies": [
         "recharts@^3.8.0"
       ],
@@ -2763,7 +2763,7 @@
       "name": "sign-in",
       "type": "registry:block",
       "title": "Sign in",
-      "description": "Sign in, sign up and reset password: the mark and a list of links beside a 400 wide form, centred in the window; an error on a wrong password.",
+      "description": "Sign in, sign up and reset password, centred in the window.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/brand-mark",
@@ -2789,7 +2789,7 @@
       "name": "settings",
       "type": "registry:block",
       "title": "Settings",
-      "description": "Settings in the App Shell (Strip): the sections in the top row's switcher, a 400 wide form centred under it, Save at its foot, Delete behind an Alert Dialog.",
+      "description": "Account settings in sections, with Save and a danger zone.",
       "registryDependencies": [
         "@antonio/alert-dialog",
         "@antonio/antonio-icons",
@@ -2815,7 +2815,7 @@
       "name": "table-with-filters",
       "type": "registry:block",
       "title": "Table with filters",
-      "description": "A list page in the App Shell (Strip): the top row, the controls row, the framed table with status tags; a row opens the right panel, New booking the takeover.",
+      "description": "A list page with filters, status tags and a right panel.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/app-shell",
@@ -2844,7 +2844,7 @@
       "name": "dashboard-header",
       "type": "registry:block",
       "title": "Dashboard header",
-      "description": "An overview in the App Shell (Strip): six metric tabs, the chosen one over time as a heatmap, and the recent bookings.",
+      "description": "An overview: six metric tabs, a heatmap and recent bookings.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/app-shell",
@@ -2871,7 +2871,7 @@
       "name": "empty-states",
       "type": "registry:block",
       "title": "Empty states",
-      "description": "A list page in the App Shell (Strip) with nothing to show: first run, no results after a filter, and an error, each message in a box in the middle of the panel.",
+      "description": "A list page with nothing to show: first run, no results, an error.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/app-shell",
@@ -2901,7 +2901,7 @@
       "name": "site-nav",
       "type": "registry:block",
       "title": "Site nav",
-      "description": "The top of a site: the brand, four links with the current one marked, one action; on a phone the links fold into a Sheet.",
+      "description": "The top of a site: brand, four links and one action.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/brand-mark",
@@ -2923,7 +2923,7 @@
       "name": "footer",
       "type": "registry:block",
       "title": "Footer",
-      "description": "The end of a site: the brand and one line, three columns of quiet links, the small print under a rule.",
+      "description": "The end of a site: brand, link columns and small print.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/brand-mark",
@@ -2943,7 +2943,7 @@
       "name": "section-header",
       "type": "registry:block",
       "title": "Section header",
-      "description": "The head of a part of a page: a title, one short line and an optional action, on the start side or centred.",
+      "description": "The head of a page section: a title, one line, an optional action.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/button",
@@ -2961,7 +2961,7 @@
       "name": "faq",
       "type": "registry:block",
       "title": "FAQ",
-      "description": "A Section header and six questions in an Accordion, in one column or beside the header on wide screens.",
+      "description": "Six questions in an Accordion under a Section header.",
       "registryDependencies": [
         "@antonio/accordion",
         "@antonio/page-header",
@@ -2979,7 +2979,7 @@
       "name": "feature-grid",
       "type": "registry:block",
       "title": "Feature grid",
-      "description": "A Section header and six plain Cards, three across, each with an icon or a picture on top.",
+      "description": "Six plain Cards, three across, under a Section header.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/aspect-ratio",
@@ -2998,7 +2998,7 @@
       "name": "steps",
       "type": "registry:block",
       "title": "Steps",
-      "description": "A Section header and how something works in four numbered steps, across on wide screens, down on a phone.",
+      "description": "How something works, in four numbered steps.",
       "registryDependencies": [
         "@antonio/page-header",
         "@antonio/stepper"
@@ -3015,7 +3015,7 @@
       "name": "pricing",
       "type": "registry:block",
       "title": "Pricing",
-      "description": "A Section header with a monthly or yearly switch, three plans as plain Cards, the popular one marked.",
+      "description": "Three plans with a monthly or yearly switch.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/badge",
@@ -3038,7 +3038,7 @@
       "name": "right-panels",
       "type": "registry:block",
       "title": "Right panels",
-      "description": "App Shell's docked panel beside the bookings table, in fourteen kinds (a booking, a student, activity, comments, a form, filters, an inspector, a file, a selection, revenue, logs, access, an instructor, a cancel), each in seven states.",
+      "description": "App Shell's docked panel in fourteen kinds and seven states.",
       "dependencies": [
         "recharts@^3.8.0"
       ],
@@ -3101,7 +3101,7 @@
       "name": "questionnaire",
       "type": "registry:block",
       "title": "Questionnaire",
-      "description": "A guided booking that asks one question at a time, centred under its headline: choices, a typed answer, several picks, Next, Previous and Skip.",
+      "description": "A guided flow that asks one question at a time.",
       "dependencies": [
         "@shadcn/react@^0.3.1",
         "cn@^0.5.2"
@@ -3129,7 +3129,7 @@
       "name": "portfolio-home",
       "type": "registry:block",
       "title": "Portfolio home",
-      "description": "One person's front page: a 440 column with the Orb, name and role, a short bio and links, then each project as a square Screen Stage; hover a project for its name and the open button.",
+      "description": "One person's front page: bio, links and project screens.",
       "registryDependencies": [
         "@antonio/link",
         "@antonio/orb",
@@ -3149,7 +3149,7 @@
       "name": "project-page",
       "type": "registry:block",
       "title": "Project page",
-      "description": "One project, told short: name, one line, role, client and year, a wide Screen Stage, the story in two parts, two close-ups, what changed in numbers and the next project.",
+      "description": "A short case study built around a wide screen.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/button",
@@ -3170,7 +3170,7 @@
       "name": "site-hero",
       "type": "registry:block",
       "title": "Site hero",
-      "description": "The top of a front page: a line on what is new, the one h1 at the display size, two lines, one action and a quiet one, the rating as proof, a Halftone Field beside or under it.",
+      "description": "The top of a front page: headline, actions and a rating.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/button",
@@ -3192,7 +3192,7 @@
       "name": "billing-usage",
       "type": "registry:block",
       "title": "Billing and usage",
-      "description": "A month's use against the plan in the App Shell (Strip): the plan and a Period Picker, four metric tabs, the chosen one as a Meter and daily bars, the charges with the bill as totals; Invoices in the switcher.",
+      "description": "Monthly usage against the plan, plus the bill.",
       "dependencies": [
         "recharts@^3.8.0"
       ],
@@ -3223,7 +3223,7 @@
       "name": "team-permissions",
       "type": "registry:block",
       "title": "Team and permissions",
-      "description": "Who can do what, in the App Shell (Strip): an invite row (email, role, Invite), the members in the framed Data Table, a row opens the member in the right panel to change the role, pending invites under a rule.",
+      "description": "Members, their roles and pending invites.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/app-shell",
@@ -3256,7 +3256,7 @@
       "name": "onboarding-checklist",
       "type": "registry:block",
       "title": "Onboarding checklist",
-      "description": "First run in the App Shell (Strip): how far setup is as a Progress, the six steps as a vertical Stepper, the current one with its action; at the end, a done message with the next place to go.",
+      "description": "First-run setup as a checklist with progress.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/app-shell",
@@ -3280,7 +3280,7 @@
       "name": "command-palette",
       "type": "registry:block",
       "title": "Command palette",
-      "description": "App Shell's Search and Cmd+K wired to a full palette: recent items while empty, scopes (All, Bookings, Students, Actions) on Tab, actions with their keys, the keys that work in its foot.",
+      "description": "Search and Cmd+K wired to a full command palette.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/app-shell",
@@ -3304,7 +3304,7 @@
       "name": "reconciliation",
       "type": "registry:block",
       "title": "Reconciliation",
-      "description": "A bill checked against what arrived: the lines in a framed table with a totals foot, the invoice in a half-width aside; picking a line that differs finds it on the invoice.",
+      "description": "A bill checked line by line against its invoice.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/app-shell",
@@ -3329,7 +3329,7 @@
       "name": "unsaved-changes",
       "type": "registry:block",
       "title": "Unsaved changes",
-      "description": "A record's form with no Save button until something changes; then a bar at the foot of the panel counts the changes, lists them old beside new, and offers Reset and Save.",
+      "description": "A form that shows Save only once something changes.",
       "registryDependencies": [
         "@antonio/action-bar",
         "@antonio/antonio-icons",
@@ -3357,7 +3357,7 @@
       "name": "agent-approval",
       "type": "registry:block",
       "title": "Agent approval",
-      "description": "An assistant's proposals as cards: what it will do, how it got there in a folded trace, each value old beside new, then Approve, or Hold to Confirm when it cannot be undone.",
+      "description": "Assistant proposals ready for review and approval.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/app-shell",

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "pricing",
   "title": "Pricing",
-  "description": "A Section header with a monthly or yearly switch, three plans as plain Cards, the popular one marked.",
+  "description": "Three plans with a monthly or yearly switch.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/badge",

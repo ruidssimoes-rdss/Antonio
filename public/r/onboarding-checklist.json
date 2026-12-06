@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "onboarding-checklist",
   "title": "Onboarding checklist",
-  "description": "First run in the App Shell (Strip): how far setup is as a Progress, the six steps as a vertical Stepper, the current one with its action; at the end, a done message with the next place to go.",
+  "description": "First-run setup as a checklist with progress.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/app-shell",

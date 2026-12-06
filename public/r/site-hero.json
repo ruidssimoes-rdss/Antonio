@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "site-hero",
   "title": "Site hero",
-  "description": "The top of a front page: a line on what is new, the one h1 at the display size, two lines, one action and a quiet one, the rating as proof, a Halftone Field beside or under it.",
+  "description": "The top of a front page: headline, actions and a rating.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/button",

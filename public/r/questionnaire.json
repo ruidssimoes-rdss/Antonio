@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "questionnaire",
   "title": "Questionnaire",
-  "description": "A guided booking that asks one question at a time, centred under its headline: choices, a typed answer, several picks, Next, Previous and Skip.",
+  "description": "A guided flow that asks one question at a time.",
   "dependencies": [
     "@shadcn/react@^0.3.1",
     "cn@^0.5.2"

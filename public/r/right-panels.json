@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "right-panels",
   "title": "Right panels",
-  "description": "App Shell's docked panel beside the bookings table, in fourteen kinds (a booking, a student, activity, comments, a form, filters, an inspector, a file, a selection, revenue, logs, access, an instructor, a cancel), each in seven states.",
+  "description": "App Shell's docked panel in fourteen kinds and seven states.",
   "dependencies": [
     "recharts@^3.8.0"
   ],

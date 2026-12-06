@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "steps",
   "title": "Steps",
-  "description": "A Section header and how something works in four numbered steps, across on wide screens, down on a phone.",
+  "description": "How something works, in four numbered steps.",
   "registryDependencies": [
     "@antonio/page-header",
     "@antonio/stepper"

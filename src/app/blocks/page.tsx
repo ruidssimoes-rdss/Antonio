@@ -26,7 +26,7 @@ export default function Blocks() {
       <div data-page-content className="mx-auto w-full max-w-(--size-page)">
         <h1 className="sr-only">Blocks</h1>
         <p className="text-sm text-muted-foreground">
-          Ready-made screens made only from António pieces and tokens, following four habits, so an improved piece flows into every block on its own.
+          Ready-made screens built only from António pieces and tokens. Improve a piece and every block picks it up.
         </p>
         {blockGroups.map((group) => (
           <section key={group} aria-labelledby={`blocks-${group}`} className="mt-10">

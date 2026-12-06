@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "billing-usage",
   "title": "Billing and usage",
-  "description": "A month's use against the plan in the App Shell (Strip): the plan and a Period Picker, four metric tabs, the chosen one as a Meter and daily bars, the charges with the bill as totals; Invoices in the switcher.",
+  "description": "Monthly usage against the plan, plus the bill.",
   "dependencies": [
     "recharts@^3.8.0"
   ],

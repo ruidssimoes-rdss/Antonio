@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sign-in",
   "title": "Sign in",
-  "description": "Sign in, sign up and reset password: the mark and a list of links beside a 400 wide form, centred in the window; an error on a wrong password.",
+  "description": "Sign in, sign up and reset password, centred in the window.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/brand-mark",

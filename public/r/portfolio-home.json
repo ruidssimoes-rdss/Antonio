@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "portfolio-home",
   "title": "Portfolio home",
-  "description": "One person's front page: a 440 column with the Orb, name and role, a short bio and links, then each project as a square Screen Stage; hover a project for its name and the open button.",
+  "description": "One person's front page: bio, links and project screens.",
   "registryDependencies": [
     "@antonio/link",
     "@antonio/orb",

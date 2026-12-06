@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "agent-approval",
   "title": "Agent approval",
-  "description": "An assistant's proposals as cards: what it will do, how it got there in a folded trace, each value old beside new, then Approve, or Hold to Confirm when it cannot be undone.",
+  "description": "Assistant proposals ready for review and approval.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/app-shell",

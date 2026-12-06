@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dashboard-header",
   "title": "Dashboard header",
-  "description": "An overview in the App Shell (Strip): six metric tabs, the chosen one over time as a heatmap, and the recent bookings.",
+  "description": "An overview: six metric tabs, a heatmap and recent bookings.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/app-shell",

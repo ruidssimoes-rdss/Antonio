@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "faq",
   "title": "FAQ",
-  "description": "A Section header and six questions in an Accordion, in one column or beside the header on wide screens.",
+  "description": "Six questions in an Accordion under a Section header.",
   "registryDependencies": [
     "@antonio/accordion",
     "@antonio/page-header",

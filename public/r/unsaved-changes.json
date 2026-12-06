@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "unsaved-changes",
   "title": "Unsaved changes",
-  "description": "A record's form with no Save button until something changes; then a bar at the foot of the panel counts the changes, lists them old beside new, and offers Reset and Save.",
+  "description": "A form that shows Save only once something changes.",
   "registryDependencies": [
     "@antonio/action-bar",
     "@antonio/antonio-icons",

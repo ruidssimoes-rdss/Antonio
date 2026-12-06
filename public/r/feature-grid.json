@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "feature-grid",
   "title": "Feature grid",
-  "description": "A Section header and six plain Cards, three across, each with an icon or a picture on top.",
+  "description": "Six plain Cards, three across, under a Section header.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/aspect-ratio",

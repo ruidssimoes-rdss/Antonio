@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "project-page",
   "title": "Project page",
-  "description": "One project, told short: name, one line, role, client and year, a wide Screen Stage, the story in two parts, two close-ups, what changed in numbers and the next project.",
+  "description": "A short case study built around a wide screen.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/button",
