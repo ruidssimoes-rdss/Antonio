@@ -176,6 +176,7 @@ import { FormDemo } from "./demos/form"
 import { HoldToConfirmDemo } from "./demos/hold-to-confirm"
 import { HoverCardDemo } from "./demos/hover-card"
 import { ImageCompareDemo } from "./demos/image-compare"
+import { ScreenStageDemo } from "./demos/screen-stage"
 import { InlineEditDemo } from "./demos/inline-edit"
 import { InputDemo } from "./demos/input"
 import { InputGroupDemo } from "./demos/input-group"
@@ -2067,6 +2068,30 @@ import {
       "A preview of a person or a school behind a link, for those who want it.",
       "It does not open on touch, so never put something essential inside.",
       "Use Tooltip for a short label. Use Popover when the content has buttons or fields.",
+    ],
+  },
+  {
+    slug: "screen-stage",
+    name: "Screen Stage",
+    group: "Display",
+    icon: ImageZoomIcon,
+    description: "A real screen at its true size, scaled down and cropped like a window, for a portfolio tile or a case study; as a link, a bar with the name rises on hover.",
+    Demo: ScreenStageDemo,
+    code: `import { ScreenStage, ScreenStageBar } from "@/components/ui/screen-stage"
+
+// A tile: the screen 32 in, running off two edges. Day and Night pictures.
+<ScreenStage href="/work/overview" title="Team overview" src="/work/overview-day.webp" srcDark="/work/overview-night.webp" alt="The overview page" />
+
+// The lead picture of a case study, and a close-up panned to a detail.
+<ScreenStage shape="wide" src="/work/overview-day.webp" alt="The overview page" />
+<ScreenStage scale={1.2} offset={[-296, -135]} src="/work/overview-day.webp" alt="The four numbers" />
+
+// The bar on its own: the next project.
+<ScreenStageBar href="/work/sign-in" title="Sign in" />`,
+    use: [
+      "Show the work as it is: a picture of the real screen at its true size, not a mock-up. Give a Night picture too, so the work follows the page.",
+      "Treat every project the same: one shape, one scale, the screen 32 in. Pan with offset only for a close-up.",
+      "As a link the whole stage is the target. Keep the title short; it is the project's name, nothing more.",
     ],
   },
   {
