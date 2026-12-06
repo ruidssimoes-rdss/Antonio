@@ -6,6 +6,7 @@ What changed in António, newest first.
 
 ### Updated
 
+- **Activity Calendar**: `from` and `until` show a fixed span in place of `weeks` (a quarter, say): days outside it are blank, days after today are quiet tiles at half the empty fill that take no tooltip, focus or select, and the summary counts only days lived. `todayLook="dither"` marks today with a `2px` ring of `1px` checks in the brand and its faint level instead of the `2px` text colour ring.
 - **Patterns**: Now a section of 11 patterns in three groups: Screens, States and Flows. Each pattern shows a live screen with numbered notes pinned on it, each tied to a rule, plus the block to start from, what to test it with and a prompt for your agent. The 13 rules and the checklist moved to `/patterns/rules`, and every pattern has its own `.md` page.
 - **Activity Calendar**: `describe` gives every day up to today a Tooltip on hover, keyboard focus and tap (Escape closes it); the grid becomes one Tab stop with arrow keys by day and week and Home and End along the row, each day reads its own name (`labels.day`), and `onDaySelect` runs on click, Enter and Space. `align="days"` centres the seven day columns in the width given, with month names hanging to their left. Without these props nothing changes.
 - **Today**: The calendar centres on its day columns and names each day's sessions on hover, focus or tap.

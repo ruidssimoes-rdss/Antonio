@@ -11,7 +11,12 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // top and the week with today at the foot; a month's name sits in a column
 // at the start, on the row where that month begins. Each day is empty or one
 // of four levels, from a faint brand to the full brand. Today carries a ring
-// drawn inside its square; days after today in the last week are left out.
+// drawn inside its square (todayLook "ring"), or a ring of fine checks in
+// the brand and its faint level ("dither"); days after today in the last
+// week are left out. With from and until the calendar shows that span
+// instead of the last `weeks`: rows from the week holding from to the week
+// holding until, days outside the span left blank, and days after today as
+// quiet tiles that take no tooltip, focus or select.
 // Under it a legend runs Less to More, or, when no day has any activity and
 // an empty line is given, that line in its place. Cells are 28 square by
 // default, 4 apart.
@@ -59,6 +64,21 @@ const levelFill: Record<ActivityLevel, string> = {
   4: "bg-primary",
 }
 
+// Days still to come in a span: the empty fill at half strength.
+const futureFill = "bg-[color-mix(in_oklab,var(--muted)_50%,var(--card))]"
+
+// Today's dither: a 2px ring inside the square, 1px checks of the brand and
+// its faint level, cut out of a full square by a mask.
+const ditherStyle: React.CSSProperties = {
+  backgroundImage: "repeating-conic-gradient(var(--primary) 0 25%, color-mix(in oklab, var(--primary) 25%, var(--card)) 0 50%)",
+  backgroundSize: "2px 2px",
+  mask: "linear-gradient(var(--primary) 0 0) content-box exclude, linear-gradient(var(--primary) 0 0)",
+}
+
+function TodayDither() {
+  return <span aria-hidden="true" data-slot="activity-calendar-dither" style={ditherStyle} className="pointer-events-none absolute inset-0 rounded-xs p-0.5" />
+}
+
 function dayKey(date: Date) {
   const month = String(date.getMonth() + 1).padStart(2, "0")
   const day = String(date.getDate()).padStart(2, "0")
@@ -84,7 +104,10 @@ type DayPayload = { date: string; level: ActivityLevel }
 function ActivityCalendar({
   days,
   today: todaySet,
-  weeks = 15,
+  weeks: weeksSet = 15,
+  from: fromSet,
+  until: untilSet,
+  todayLook = "ring",
   weekStart = 1,
   cellSize = 28,
   align = "grid",
@@ -101,6 +124,13 @@ function ActivityCalendar({
   today?: Date | string
   // Rows, one per week, the week with today last.
   weeks?: number
+  // A fixed span ("2026-10-01" to "2026-12-31"), future days included; it
+  // replaces weeks. Both or neither.
+  from?: Date | string
+  until?: Date | string
+  // Today's mark: a 2px ring in the text colour, or 2px of fine checks in
+  // the brand and its faint level.
+  todayLook?: "ring" | "dither"
   // The first column: 1 Monday (default), 0 Sunday, 6 Saturday.
   weekStart?: 0 | 1 | 6
   // A day's square in px; the gap stays 4.
@@ -120,8 +150,18 @@ function ActivityCalendar({
 }) {
   const labels = { ...activityCalendarLabels, ...labelsSet }
   const today = parseDay(todaySet ?? new Date())
-  const lead = (today.getDay() - weekStart + 7) % 7
-  const first = addDays(today, -lead - (weeks - 1) * 7)
+  const span = fromSet !== undefined && untilSet !== undefined
+  const from = span ? parseDay(fromSet) : null
+  const until = span ? parseDay(untilSet) : null
+  const weekOf = (date: Date) => addDays(date, -((date.getDay() - weekStart + 7) % 7))
+  const first = from ? weekOf(from) : addDays(weekOf(today), -(weeksSet - 1) * 7)
+  const weeks = until ? Math.round((weekOf(until).getTime() - first.getTime()) / 864e5 / 7) + 1 : weeksSet
+  // The last day that can be pointed at, and the first.
+  const lastLived = until && until < today ? until : today
+  // The summary's {weeks}: in a span, only the weeks lived so far.
+  const livedWeeks = span ? Math.max(0, Math.round((weekOf(lastLived).getTime() - first.getTime()) / 864e5 / 7) + 1) : weeks
+  const firstDay = from ?? first
+  const inSpan = (date: Date) => !from || !until || (date >= from && date <= until)
   const columns = Array.from({ length: 7 }, (_, at) => (weekStart + at) % 7)
   const interactive = describe !== undefined || onDaySelect !== undefined
 
@@ -131,32 +171,33 @@ function ActivityCalendar({
   }
   const rows = Array.from({ length: weeks }, (_, row) => Array.from({ length: 7 }, (_, column) => addDays(first, row * 7 + column)))
   let count = 0
-  for (const row of rows) for (const date of row) if (date <= today && level(date) > 0) count += 1
+  for (const row of rows) for (const date of row) if (inSpan(date) && date <= today && level(date) > 0) count += 1
 
   // A month's name on the row it begins in; the first row names its own.
   const monthOf = (row: Date[], at: number) => {
-    const start = row.find((date) => date.getDate() === 1 && date <= today)
+    const start = row.find((date) => date.getDate() === 1 && (span ? inSpan(date) : date <= today))
     if (start) return labels.months[start.getMonth()]
-    return at === 0 ? labels.months[row[0].getMonth()] : null
+    return at === 0 ? labels.months[(from ?? row[0]).getMonth()] : null
   }
 
   const quiet = count === 0 && empty !== undefined
+  const dither = todayLook === "dither"
   const hang = align === "days"
   // Grid lines: the month column is 1, days start at 2.
   const dayColumn = (at: number) => at + 2
 
   // The one day that takes Tab, roving with the arrows; today until moved.
-  const todayKey = dayKey(today)
   const [focusSet, setFocus] = React.useState<string | null>(null)
-  const firstKey = dayKey(first)
-  const focusKey = focusSet && focusSet >= firstKey && focusSet <= todayKey ? focusSet : todayKey
+  const firstKey = dayKey(firstDay)
+  const lastKey = dayKey(lastLived)
+  const focusKey = focusSet && focusSet >= firstKey && focusSet <= lastKey ? focusSet : lastKey
   const gridRef = React.useRef<HTMLDivElement>(null)
   const [handle] = React.useState(() => TooltipPrimitive.createHandle<DayPayload>())
   const idBase = React.useId()
   const cellId = (key: string) => `${idBase}-${key}`
 
   const moveTo = (date: Date) => {
-    const next = date < first ? first : date > today ? today : date
+    const next = date < firstDay ? firstDay : date > lastLived ? lastLived : date
     const key = dayKey(next)
     setFocus(key)
     gridRef.current?.querySelector<HTMLElement>(`[data-day="${key}"]`)?.focus()
@@ -198,14 +239,14 @@ function ActivityCalendar({
     cn(
       "size-(--cell) rounded-xs",
       at !== null && levelFill[at],
-      isToday && "ring-2 ring-foreground ring-inset"
+      isToday && (dither ? "relative" : "ring-2 ring-foreground ring-inset")
     )
 
   const grid = (
     <div
       ref={gridRef}
       role={interactive ? "grid" : "img"}
-      aria-label={fillLabel(labels.summary, { count, weeks })}
+      aria-label={fillLabel(labels.summary, { count, weeks: livedWeeks })}
       data-align={align}
       className={cn(
         "grid items-center gap-1",
@@ -242,8 +283,13 @@ function ActivityCalendar({
             const after = date > today
             const isToday = date.getTime() === today.getTime()
             const key = dayKey(date)
-            const at = after ? null : level(date)
             const style = { gridRow: rowAt + 2, gridColumn: dayColumn(column) }
+            // Outside the span: blank. After today in a span: a quiet tile.
+            if (!inSpan(date)) return <span key={key} aria-hidden="true" style={style} className="size-(--cell)" />
+            if (after && span) {
+              return <span key={key} aria-hidden="true" data-future="" style={style} className={cn("size-(--cell) rounded-xs", futureFill)} />
+            }
+            const at = after ? null : level(date)
             if (!interactive || at === null) {
               return (
                 <span
@@ -253,7 +299,9 @@ function ActivityCalendar({
                   data-today={isToday || undefined}
                   style={style}
                   className={square(date, at, isToday)}
-                />
+                >
+                  {isToday && dither && <TodayDither />}
+                </span>
               )
             }
             const cellProps = {
@@ -281,7 +329,7 @@ function ActivityCalendar({
                 onDaySelect && "cursor-pointer"
               ),
             }
-            if (!describe) return <span key={key} {...cellProps} />
+            if (!describe) return <span key={key} {...cellProps}>{isToday && dither && <TodayDither />}</span>
             return (
               <TooltipTrigger
                 key={key}
@@ -294,7 +342,9 @@ function ActivityCalendar({
                 onPointerUp={(event: React.PointerEvent<HTMLElement>) => {
                   if (event.pointerType !== "mouse") handle.open(cellId(key))
                 }}
-              />
+              >
+                {isToday && dither && <TodayDither />}
+              </TooltipTrigger>
             )
           })}
         </div>

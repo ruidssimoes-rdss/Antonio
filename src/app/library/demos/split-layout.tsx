@@ -86,6 +86,12 @@ function ActivityCalendarDemo() {
           <p className="text-sm text-muted-foreground">{picked ? `Opened ${describeDay(picked, days[picked] ?? 0).split(" · ")[0]}` : "Click a day, or Tab in and press Enter"}</p>
         </div>
       </Row>
+      <Row label="E A quarter, 1 October to 31 December">
+        <ActivityCalendar days={days} today="2026-12-06" from="2026-10-01" until="2026-12-31" describe={describeDay} />
+      </Row>
+      <Row label="F Today in dither">
+        <ActivityCalendar days={days} today="2026-12-06" from="2026-10-01" until="2026-12-31" todayLook="dither" describe={describeDay} />
+      </Row>
     </>
   )
 }

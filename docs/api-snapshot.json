@@ -55,9 +55,12 @@
       "days",
       "describe",
       "empty",
+      "from",
       "labels",
       "onDaySelect",
       "today",
+      "todayLook",
+      "until",
       "weekStart",
       "weeks"
     ],
