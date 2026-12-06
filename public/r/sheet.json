@@ -23,18 +23,6 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.0.0",
-    "changes": [
-      {
-        "date": "2026-12-06",
-        "kind": "Fixed",
-        "text": "no shadow, matching Dialog, Alert Dialog and Drawer: the scrim and the edge set it apart."
-      },
-      {
-        "date": "2026-12-06",
-        "kind": "Fixed",
-        "text": "leaves in `200ms` instead of `300ms`, and its scrim in `100ms`. New `--duration-leave` (`200ms`): something that travelled in on `300ms` leaving."
-      }
-    ]
+    "release": "3.0.0"
   }
 }

@@ -24,12 +24,12 @@
       {
         "date": "2026-12-06",
         "kind": "New",
-        "text": "shows a real screen at its true size, scaled and cropped like a window, in a square tile (`440px` design width) or a wide stage (`920px` by `600px`), with Day and Night pictures. As a link, a bar with the name and an open button rises on hover in `150ms`; touch screens show it at rest. `ScreenStageBar` is the bar on its own. Keyboard focus is a soft `1px` line `2px` outside."
+        "text": "Renders a real screen at true scale, cropped as a square tile (`440px` design width) or wide stage (`920px` by `600px`), with Day and Night images. Linked stages reveal a title bar on hover (`150ms`) and at rest on touch; `ScreenStageBar` is exported standalone."
       },
       {
         "date": "2026-12-06",
         "kind": "Fixed",
-        "text": "a picture that does not load leaves an empty window instead of a broken image."
+        "text": "Failed images render an empty window instead of a broken image icon."
       }
     ]
   }

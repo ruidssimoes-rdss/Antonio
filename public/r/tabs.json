@@ -22,13 +22,6 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.0.0",
-    "changes": [
-      {
-        "date": "2026-12-06",
-        "kind": "Fixed",
-        "text": "the moving indicator takes the thumb shadow, like the Slider thumb."
-      }
-    ]
+    "release": "3.0.0"
   }
 }

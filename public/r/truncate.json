@@ -25,7 +25,7 @@
       {
         "date": "2026-12-06",
         "kind": "Updated",
-        "text": "`TruncateLine` takes `cut`: `end` (default), `middle` keeps a file name's last part and extension (`-signed.pdf`), `start` keeps the end of a path. `keep` sets how many characters a middle cut keeps. `TruncateText` is the cut on its own, without the Tooltip."
+        "text": "`TruncateLine` adds `cut` (`end` default, `middle` to keep file extensions, `start` for paths) and `keep` for middle-cut character count. Added `TruncateText` without a Tooltip."
       }
     ]
   }

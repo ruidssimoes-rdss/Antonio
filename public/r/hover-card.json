@@ -23,13 +23,6 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.0.0",
-    "changes": [
-      {
-        "date": "2026-12-06",
-        "kind": "Fixed",
-        "text": "waits `300ms` before the first card opens; while one is open and for `400ms` after, the next opens at once, as Tooltip does. **App Shell**'s folded sidebar flyout follows."
-      }
-    ]
+    "release": "3.0.0"
   }
 }

@@ -25,7 +25,7 @@
       {
         "date": "2026-12-06",
         "kind": "New",
-        "text": "what an assistant is doing right now, in seven states (idle, listening, thinking, searching, speaking, done, error), at `20px`, `28px`, `64px` or any size. From `48px` up the Orb sits in an air of dots that its breathing pushes outward as a ripple; the air pulls into a tight band while the assistant works and drifts loose at rest. Below `48px` it is a ball of dots. Takes a voice `level`, reads a label to screen readers on each change, and stops off screen, in a hidden tab and under reduced motion."
+        "text": "Live assistant state indicator in seven states (`idle`, `listening`, `thinking`, `searching`, `speaking`, `done`, `error`) at `20px`, `28px`, `64px` or any size. Renders a dot sphere below `48px` and an Orb surrounded by a reactive dot field from `48px` up. Supports voice `level`, announces state changes to screen readers, and pauses off screen, in hidden tabs and under reduced motion."
       }
     ]
   }

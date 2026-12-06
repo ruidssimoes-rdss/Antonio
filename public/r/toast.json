@@ -25,13 +25,6 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.0.0",
-    "changes": [
-      {
-        "date": "2026-12-06",
-        "kind": "Fixed",
-        "text": "leaves in `200ms`, quicker than it arrives, fading over the last `100ms`."
-      }
-    ]
+    "release": "3.0.0"
   }
 }

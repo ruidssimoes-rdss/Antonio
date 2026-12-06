@@ -27,7 +27,7 @@
       {
         "date": "2026-12-06",
         "kind": "Updated",
-        "text": "long file names give way in the middle, so the extension always shows."
+        "text": "File Upload and Document Viewer (`name` prop) now truncate long file names in the middle so extensions stay visible; `AttachmentTitle` accepts `cut`."
       }
     ]
   }

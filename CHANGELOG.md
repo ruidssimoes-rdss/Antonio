@@ -6,46 +6,33 @@ What changed in António, newest first.
 
 ### Updated
 
-- **Foundations**: every page's copy cut to cheat-sheet length. Rules and values stay; hover hints, repeated captions and the "In the code" notes are gone, and every number carries its unit. Layout now describes the sidebar's adaptive fold, and the Icons tile gives the real `1.4px` stroke.
-- **Foundations**: Marks is now Selection (`/foundations/selection`) and Elevation is now Surfaces (`/foundations/surfaces`); the old addresses redirect. Pages are ordered by layer (Visual, Geometry, Interaction), and the overview has the Library's Grid or List switch.
-- **Foundations**: Layout reads App Shell's gutters correctly: `16px` on phones, `24px` from `md`, `40px` from a `1680px` window.
-- **Motion**: a new Principles page sets seven rules for every moving part: intent, interruptible, quicker exits, hover warm-up, frame-rate independence, spatial origin and cheap properties, plus press feedback.
-- **Motion**: every page's copy cut to cheat-sheet length, with units on every number. Day and Night is now Theme switch (`/motion/theme-switch`), Tooltip grow is Tooltip (`/motion/tooltip`), the scroll wave moves to `/motion/scroll-wave` and Sidebar give back is Sidebar reflow (`/motion/sidebar-reflow`); the old addresses redirect. Pages are grouped (System, Layout and navigation, Overlays, Controls and feedback, Studies), and the overview has the Grid or List switch.
-- **Motion**: Reduced motion opens with its three layers (CSS, View Transitions, canvas and WebGL), and Overlay entrances with which entrance each overlay takes.
-- **Library**: pieces sit in 11 groups, in the sidebar and the overview's filter: Layout, Navigation, Actions, Inputs, Selection and Pickers, Data and Display, Media and Charts, Overlays, Feedback, Conversation and Ambient. A to Z inside each. Nav item is now Nav Item, and Empty is now Empty State.
-- **Blocks**: four groups, Starters, App, Workflows and Site, in the sidebar and on the overview.
-- **App Shell**: a section's pages that share a `group` fold under a row of their own in the sidebar, one group open at a time, the current page's first. The folded flyout lists them under small group titles.
-- **Truncate**: `TruncateLine` takes `cut`: `end` (default), `middle` keeps a file name's last part and extension (`-signed.pdf`), `start` keeps the end of a path. `keep` sets how many characters a middle cut keeps. `TruncateText` is the cut on its own, without the Tooltip.
-- **File Upload**: long file names give way in the middle, so the extension always shows.
-- **Attachment**: `AttachmentTitle` takes `cut`.
-- **Document Viewer**: takes `name`, the file's name at the toolbar's start, cut in the middle, before the page count.
-- **Library**: tile captions, demo labels and the guidance in Copy prompt and the `.md` pages cut to cheat-sheet length, with units on every number. App Shell's guidance is one rule per line, from about 1,000 words to 750.
-- **Blocks**: each block's caption fits its page's title line, and the full list of its parts opens its guidance in Copy prompt and the `.md` page.
+- **Foundations**: Cut copy across all 12 pages to cheat-sheet length with units on every number, removed internal "In the code" notes, fixed the Icons tile stroke (`1.4px`) and Layout gutters (`16px` phone, `24px` from `md`, `40px` at `1680px`) plus the adaptive sidebar fold. Renamed Marks to Selection (`/foundations/selection`) and Elevation to Surfaces (`/foundations/surfaces`) with redirects, ordered pages by layer (Visual, Geometry, Interaction), and added the Grid or List switch on the overview.
+- **Motion**: Added a Principles page covering the seven motion rules and press feedback, cut copy across all pages to cheat-sheet length, and added three-layer and decision summaries to Reduced motion and Overlay entrances. Renamed Day and Night to Theme switch (`/motion/theme-switch`), Tooltip grow to Tooltip (`/motion/tooltip`) and Sidebar give back to Sidebar reflow (`/motion/sidebar-reflow`), and moved Scroll wave to `/motion/scroll-wave`, all with redirects. Grouped pages into five groups and added the Grid or List switch on the overview.
+- **Library**: Organised all 120 pieces into 11 groups (A to Z inside each) in the sidebar and overview filter, renamed Nav item to Nav Item and Empty to Empty State, and tightened tile captions, demo labels and agent guidance (Copy prompt and `.md` pages) with explicit units.
+- **Blocks**: Organised into four groups (Starters, App, Workflows, Site) in the sidebar and overview. Shortened captions to fit a single title line and moved each block's full parts list into its agent guidance.
+- **App Shell**: Grouped sidebar sections fold under their own row (one group open at a time, current page first), and the folded flyout lists pages under group titles.
+- **Truncate**: `TruncateLine` adds `cut` (`end` default, `middle` to keep file extensions, `start` for paths) and `keep` for middle-cut character count. Added `TruncateText` without a Tooltip.
+- **File Upload, Attachment and Document Viewer**: File Upload and Document Viewer (`name` prop) now truncate long file names in the middle so extensions stay visible; `AttachmentTitle` accepts `cut`.
 
 ### New
 
-- **Pulse**: what an assistant is doing right now, in seven states (idle, listening, thinking, searching, speaking, done, error), at `20px`, `28px`, `64px` or any size. From `48px` up the Orb sits in an air of dots that its breathing pushes outward as a ripple; the air pulls into a tight band while the assistant works and drifts loose at rest. Below `48px` it is a ball of dots. Takes a voice `level`, reads a label to screen readers on each change, and stops off screen, in a hidden tab and under reduced motion.
-- **Screen Stage**: shows a real screen at its true size, scaled and cropped like a window, in a square tile (`440px` design width) or a wide stage (`920px` by `600px`), with Day and Night pictures. As a link, a bar with the name and an open button rises on hover in `150ms`; touch screens show it at rest. `ScreenStageBar` is the bar on its own. Keyboard focus is a soft `1px` line `2px` outside.
-- **Portfolio home**: a site block for one person's front page: a `440px` column with the Orb, name and role, bio and links, then each project as a Screen Stage.
-- **Project page**: a site block for one project: name, role, client and year, a wide Screen Stage, the story in two parts, two close-ups, results and the next project.
+- **Pulse**: Live assistant state indicator in seven states (`idle`, `listening`, `thinking`, `searching`, `speaking`, `done`, `error`) at `20px`, `28px`, `64px` or any size. Renders a dot sphere below `48px` and an Orb surrounded by a reactive dot field from `48px` up. Supports voice `level`, announces state changes to screen readers, and pauses off screen, in hidden tabs and under reduced motion.
+- **Screen Stage**: Renders a real screen at true scale, cropped as a square tile (`440px` design width) or wide stage (`920px` by `600px`), with Day and Night images. Linked stages reveal a title bar on hover (`150ms`) and at rest on touch; `ScreenStageBar` is exported standalone.
+- **Portfolio home**: Site block for a personal front page with a `440px` column (Orb, bio, links) and Screen Stage project tiles.
+- **Project page**: Site block for a short case study with a wide Screen Stage, two-part story, close-ups, results and next project.
 
 ### Fixed
 
-- **Portfolio home** and **Project page**: the installer now adds their demo screen pictures to the app's `public/blocks/portfolio` folder, so they show as on the site. `npx antonio-ui update` adds them to apps that already have the blocks. A picture the app already has is never replaced.
-- **Screen Stage**: a picture that does not load leaves an empty window instead of a broken image.
-- **Checkbox** and **Radio**: checked and invalid now keep the red edge in Day as well as Night, as the Switch does.
-- **Sheet**: no shadow, matching Dialog, Alert Dialog and Drawer: the scrim and the edge set it apart.
-- **Toast**, **Chart** tooltip and floating **Sidebar**: the paper shadow instead of a stock shadow.
-- **Tabs**: the moving indicator takes the thumb shadow, like the Slider thumb.
-- **Tooltip**: glass with its border only, no shadow.
-- **Navigation Menu**: the indicator drops its shadow. The inset **Sidebar** panel takes an edge instead of a shadow.
-- **Dialog** and **Alert Dialog**: fade only over the scrim, no scale from the screen centre. In `150ms`, out `100ms`, as a transition, so a dialog reopened mid-close reverses from where it is.
-- **Popover**, **Tooltip**, **Select**, **Combobox**, **Hover Card**, **Context Menu** and the other popups that grow from their trigger: reopened while closing, they turn back from where they are instead of starting over. Lightbox and Navigation Menu too.
-- **Sheet**: leaves in `200ms` instead of `300ms`, and its scrim in `100ms`. New `--duration-leave` (`200ms`): something that travelled in on `300ms` leaving.
-- **Toast**: leaves in `200ms`, quicker than it arrives, fading over the last `100ms`.
-- **Hover Card**: waits `300ms` before the first card opens; while one is open and for `400ms` after, the next opens at once, as Tooltip does. **App Shell**'s folded sidebar flyout follows.
-- **Navigation Menu**: moving between items, the panel takes its new place at once; only its size and content move.
-- **Button**, **Badge**, **Toggle**, **Accordion**, **Input OTP**, **Dropdown Menu**, **Navigation Menu** and **Sidebar**: transitions name their properties instead of `transition-all`.
+- **Portfolio home and Project page**: The installer and `npx antonio-ui update` now copy demo images into `public/blocks/portfolio` without overwriting existing files.
+- **Screen Stage**: Failed images render an empty window instead of a broken image icon.
+- **Checkbox and Radio**: Checked invalid states now keep the red border in Day as well as Night, matching Switch.
+- **Surfaces and shadows**: Removed shadows on Sheet, Tooltip, Navigation Menu indicator and inset Sidebar (matching Dialog, Alert Dialog and Drawer). Switched Toast, Chart tooltip and floating Sidebar to `--paper-shadow`, and gave the Tabs indicator the thumb shadow.
+- **Dialog and Alert Dialog**: Fade only over the scrim (no centre scale), `150ms` in and `100ms` out, using transitions so reopening mid-close reverses smoothly.
+- **Trigger popups**: Popover, Tooltip, Select, Combobox, Hover Card, Context Menu, Lightbox and Navigation Menu now reverse smoothly when reopened mid-close instead of restarting.
+- **Sheet and Toast**: Faster exits at `200ms` with a new `--duration-leave` token (entrances stay `300ms`), and a `100ms` scrim fade on Sheet.
+- **Hover Card and App Shell**: Standardised hover warm-up to a `300ms` open delay with instant handoff within `400ms` across Hover Card and the folded sidebar flyout, matching Tooltip.
+- **Navigation Menu**: The panel glides between items using `translate`, so it never animates `top` or `left`.
+- **Transitions**: Replaced `transition-all` with explicit properties on Button, Badge, Toggle, Accordion, Input OTP, Dropdown Menu, Navigation Menu and Sidebar.
 
 ## 5 December 2026
 
@@ -64,7 +51,7 @@ Version 3.0.0
 
 ### New
 
-- **Installer**: `npx antonio-ui update` lists the pieces António has changed since the app added them, says what changed in each, and updates the ones the app did not edit. `--check` only looks, `--yes` skips the question, and `--replace` keeps the app's copy in `.antonio-backup` first.
+- **Installer**: `npx antonio-ui update` lists the pieces António has changed since the app added them, says what changed in each, and updates the ones the app did not edit. `--check` checks without writing, `--yes` skips the question, and `--replace` keeps the app's copy in `.antonio-backup` first.
 - **Install**: a package manager switch (npm, pnpm, bun, yarn) on every install command, remembered between visits.
 - **Slider**: `minGap` keeps two thumbs a set distance apart and pushes the other thumb on arrow keys.
 - **Ambient**: a new Library group for Glass Mark, Halftone Field and Orb.
@@ -105,7 +92,7 @@ Version 3.0.0
 - **Empty states**: each moment shows its tile at page size, with no box around the message.
 - **Icons**: the 105 icons that come with the pieces are redrawn as António's own, on the 16px grid with a `1.4px` stroke and `2px` corners, in two layers. At rest the details sit at 40%. Hover lifts them to full; on an active control (current page, pressed, selected, on) one part of the icon also fills. The site's own 132 icons and Animated Icon are redrawn the same way, so every icon in António is now its own drawing.
 - **App Shell**: the sidebar starts folded when keeping it open would leave the content under `1000px`, the docked aside counted (was below a `1280px` window), and the panel pads `24px` up to `1680px` and `40px` from there (was `40px` from `768px`). `gutter="default"` keeps the old padding.
-- **Agent skill**: opens with a five step "Before you build a screen" checklist and the 13 composition rules with their checks; /llms.txt carries them too.
+- **Agent skill**: opens with a five-step "Before you build a screen" checklist and the 13 composition rules with their checks; /llms.txt carries them too.
 - **Card**: `look="plain"` has no box (no border, fill or padding), so it no longer draws the same box as `default`. Pricing and Feature grid sit on the page.
 - **App Shell, Card**: the pages say where to start a screen, that the panel pads itself, and that a part of the panel is a `section` card, never a box inside a box.
 - **Installer**: `init` adds the theme's packages with the app's own package manager, read from `packageManager` in package.json or a lockfile here or in a folder above.
@@ -125,7 +112,7 @@ Version 3.0.0
 - **Scroll Progress**: the `64px` edge fade starts inside a row pinned to that edge, so a sticky table head or totals row stays solid.
 - **Chart**: on the matrix type, a column one square across widens to fill its room, so 53 weeks run the card's full width.
 - **Badge**: `tone="neutral"`, a quiet grey for a settled state such as Refunded or Waitlist.
-- **Right panels**: kind G edits its Properties in an Inspector, Beach as text and Instructor as a choice; a past lesson shows them read only.
+- **Right panels**: kind G edits its Properties in an Inspector, Beach as text and Instructor as a choice; a past lesson shows them read-only.
 - **Colour**: the Swatches group shows `--swatch-1` to `--swatch-5` in Day and Night.
 - **Document Viewer**: the Library page shows marks, two lines that differ, picked with a press.
 - **Prose, Text, Code Block**: one line on each page says which to pick. The same line is in `/llms.txt` and the agent skill.

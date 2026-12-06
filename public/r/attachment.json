@@ -25,11 +25,6 @@
     "release": "3.0.0",
     "changes": [
       {
-        "date": "2026-12-06",
-        "kind": "Updated",
-        "text": "`AttachmentTitle` takes `cut`."
-      },
-      {
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "Updated",

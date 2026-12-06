@@ -25,7 +25,7 @@
       {
         "date": "2026-12-06",
         "kind": "New",
-        "text": "a site block for one person's front page: a `440px` column with the Orb, name and role, bio and links, then each project as a Screen Stage."
+        "text": "Site block for a personal front page with a `440px` column (Orb, bio, links) and Screen Stage project tiles."
       }
     ],
     "assets": [

@@ -26,11 +26,6 @@
     "release": "3.0.0",
     "changes": [
       {
-        "date": "2026-12-06",
-        "kind": "Updated",
-        "text": "takes `name`, the file's name at the toolbar's start, cut in the middle, before the page count."
-      },
-      {
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "New",

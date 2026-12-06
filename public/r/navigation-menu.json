@@ -30,12 +30,7 @@
       {
         "date": "2026-12-06",
         "kind": "Fixed",
-        "text": "the indicator drops its shadow. The inset **Sidebar** panel takes an edge instead of a shadow."
-      },
-      {
-        "date": "2026-12-06",
-        "kind": "Fixed",
-        "text": "moving between items, the panel takes its new place at once; only its size and content move."
+        "text": "The panel glides between items using `translate`, so it never animates `top` or `left`."
       }
     ]
   }

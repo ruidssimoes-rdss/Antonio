@@ -9,16 +9,23 @@ type Item = { lead: string; text: string }
 type Group = { title: string; items: Item[] }
 type Day = { date: string; label: string; version: string; groups: Group[] }
 
-// Text with `code` spans (props, tokens and commands in the mono face) and [links](url).
+// Text with `code` spans (props, tokens and commands in the mono face),
+// **bold** names (at 500, like a line's lead) and [links](url).
 function Inline({ text }: { text: string }) {
   return (
     <>
-      {text.split(/(`[^`]+`|\[[^\]]+\]\([^)]+\))/).map((part, i) => {
+      {text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/).map((part, i) => {
         if (part.startsWith("`") && part.endsWith("`"))
           return (
             <code key={i} className="font-mono text-xs">
               {part.slice(1, -1)}
             </code>
+          )
+        if (part.startsWith("**") && part.endsWith("**") && part.length > 4)
+          return (
+            <span key={i} className="font-medium text-foreground">
+              {part.slice(2, -2)}
+            </span>
           )
         const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
         if (link)

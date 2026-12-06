@@ -41,7 +41,7 @@
       {
         "date": "2026-12-06",
         "kind": "Updated",
-        "text": "a section's pages that share a `group` fold under a row of their own in the sidebar, one group open at a time, the current page's first. The folded flyout lists them under small group titles."
+        "text": "Grouped sidebar sections fold under their own row (one group open at a time, current page first), and the folded flyout lists pages under group titles."
       },
       {
         "date": "2026-12-05",
