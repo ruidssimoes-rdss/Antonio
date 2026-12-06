@@ -105,46 +105,16 @@ const checklist: string[] = [
   "Build it twice: test with worst-case data, phone width, and Day and Night (rule 13), then check every rule on this page.",
 ]
 
-type Change = { rules: number[]; text: string }
-
 type WorkedScreen = {
   slug: string
   name: string
   // The screen's job, in one line (rule 1).
   job: string
-  before: string
-  changes: Change[]
 }
 
 const workedScreens: WorkedScreen[] = [
-  {
-    slug: "heavy-list",
-    name: "Heavy list",
-    job: "Chase what is unpaid today.",
-    before: "340 bookings over ten days, 11 columns, saved views, 4 filters, selection, groups, totals, 4 metric cards, a warning and 5 actions in the top row.",
-    changes: [
-      { rules: [2], text: "Five top-row actions became New booking, Export and More." },
-      { rules: [3, 5], text: "The four metric cards are gone: they described the week, not today's work. Rows now start in the top third." },
-      { rules: [2, 7], text: "Send reminders moved onto the warning it answers, and into the bulk bar for selected rows." },
-      { rules: [6], text: "Status is the one colour column. Lesson and Payment read as plain text; Cancelled, Waitlist and Refunded use the neutral tone." },
-      { rules: [8, 9], text: "11 columns became 7. Booking, Instructor, Price and Source wait under Columns, and the student stays pinned when they come back." },
-      { rules: [10], text: "Only the first day is open. Titles and totals stay in view while rows scroll." },
-    ],
-  },
-  {
-    slug: "heavy-record",
-    name: "Heavy record",
-    job: "Approve this payout.",
-    before: "One school's payout with 46 lines and an edit control in every row, totals that do not match the school's statement, 4 metric cards, a warning, facts, history, notes, the statement open beside it and 6 actions.",
-    changes: [
-      { rules: [1, 12], text: "The lines come first, then the facts, then history and notes." },
-      { rules: [2], text: "Six actions became Approve payout, Download statement and More. Delete draft lives in More." },
-      { rules: [5], text: "The metric cards are gone: they repeated the totals row." },
-      { rules: [7], text: "The top warning is gone. The €50.00 difference shows once, beside the lines, and in the attention row." },
-      { rules: [11], text: "All 46 Add buttons are gone. The two adjustments read as plain figures." },
-      { rules: [8, 9, 10], text: "The statement opens on demand. While it is open, the table keeps Student and Net. The titles and totals stay in view while the lines scroll." },
-    ],
-  },
+  { slug: "heavy-list", name: "Heavy list", job: "Chase what is unpaid today." },
+  { slug: "heavy-record", name: "Heavy record", job: "Approve this payout." },
 ]
 
 
@@ -157,7 +127,7 @@ const patternGroups: PatternGroup[] = ["Screens", "States", "Flows"]
 // What each group holds, in one line under its name.
 const patternGroupLines: Record<PatternGroup, string> = {
   Screens: "The screens most apps are made of.",
-  States: "What a list shows when there is nothing to show.",
+  States: "When a list has nothing to display.",
   Flows: "Moments where people check, change or approve work.",
 }
 
@@ -170,6 +140,9 @@ type Stage = { kind: "worked"; slug: string } | { kind: "block"; slug: string; s
 // `target`, so it follows the screen at any width; with no such element in
 // view, the pin hides and the note stays.
 type Note = { rules: number[]; text: string; target: string }
+
+// A build step in the prompt, with the rules it follows.
+type Step = { rules: number[]; text: string }
 
 type Pattern = {
   slug: string
@@ -186,6 +159,10 @@ type Pattern = {
   // The pieces it is made of, as Library slugs.
   pieces: string[]
   notes: Note[]
+  // The prompt's build steps, when the notes describe changes from Before
+  // (List and Record): direct instructions for an agent starting fresh.
+  // Without them, the prompt uses the notes.
+  prompt?: Step[]
   // What to test it with before it ships (rule 13).
   test: string[]
 }
@@ -209,14 +186,22 @@ const patterns: Pattern[] = [
       { rules: [8, 9], text: "11 columns became 7. The rest wait under Columns, and the student stays pinned when they come back.", target: "Columns" },
       { rules: [10], text: "Only the first day is open. Titles and totals stay in view while rows scroll.", target: "Tue 1 Dec" },
     ],
-    test: ["Names 2.5 times longer", "340 rows over ten days", "A 1024px panel with the aside open", "A 390px phone", "Day and Night"],
+    prompt: [
+      { rules: [2], text: "Top row: New booking, Export and More." },
+      { rules: [3, 5], text: "No metric cards above the table; start rows in the top third." },
+      { rules: [2, 7], text: "Place Send reminders on the warning it answers, and in the bulk bar for selected rows." },
+      { rules: [6], text: "Status is the one colour column. Lesson and Payment read as plain text." },
+      { rules: [8, 9], text: "Show 7 columns by default; hide the rest under Columns with the student column pinned when revealed." },
+      { rules: [10], text: "Open only the first day by default. Pin column titles and totals while rows scroll." },
+    ],
+    test: ["Names 2.5 times longer", "340 rows over 10 days", "A 1024px panel with the aside open", "A 390px phone", "Day and Night"],
   },
   {
     slug: "record",
     name: "Record",
     group: "Screens",
     sketch: "record",
-    caption: "One thing in full: its lines first, then its facts, then history.",
+    caption: "One record in full: lines first, then facts, then history.",
     job: "Approve this payout.",
     stage: { kind: "worked", slug: "heavy-record" },
     start: "starter-detail",
@@ -227,6 +212,13 @@ const patterns: Pattern[] = [
       { rules: [7], text: "The €50.00 difference shows once, beside the lines, and nowhere else.", target: "€50.00 off the statement" },
       { rules: [11], text: "No edit control in every row. The two adjustments read as plain figures.", target: "Adjusted" },
       { rules: [5, 10], text: "The totals row is the metric, and it stays in view while the lines scroll.", target: "Lines" },
+    ],
+    prompt: [
+      { rules: [1, 12], text: "Lead with the lines, then the facts, then history and notes." },
+      { rules: [2], text: "Top row: Approve payout, Download statement and More. Put Delete draft in More." },
+      { rules: [7], text: "Show the €50.00 difference once, beside the lines, and nowhere else." },
+      { rules: [11], text: "No edit control in every row. Show adjustments as plain figures." },
+      { rules: [5, 10], text: "Use the totals row as the metric, and pin it while the lines scroll." },
     ],
     test: ["46 lines and more", "Names 2.5 times longer", "The statement open beside the lines", "A 390px phone", "Day and Night"],
   },
@@ -263,14 +255,14 @@ const patterns: Pattern[] = [
       { rules: [4], text: "Sections sit on thin rules, each a title and one line on what it holds.", target: "Profile" },
       { rules: [12], text: "Each choice says what it does in one line, under its name.", target: "An email when someone mentions you." },
     ],
-    test: ["Twelve sections", "Labels 2.5 times longer", "An error on a field", "A 390px phone", "Day and Night"],
+    test: ["12 sections", "Labels 2.5 times longer", "An error on a field", "A 390px phone", "Day and Night"],
   },
   {
     slug: "sign-in",
     name: "Sign in",
     group: "Screens",
     sketch: "sign-in",
-    caption: "The one screen before an app, with nothing around it.",
+    caption: "The entry screen before the app, with nothing around it.",
     job: "Get in.",
     stage: { kind: "block", slug: "sign-in", state: "sign-in" },
     start: "sign-in",
@@ -287,7 +279,7 @@ const patterns: Pattern[] = [
     name: "First run",
     group: "States",
     sketch: "empty",
-    caption: "Before anything exists: say what goes here and how to add the first one.",
+    caption: "Before anything exists: say what belongs here and how to add the first item.",
     job: "Get the first booking in.",
     stage: { kind: "block", slug: "empty-states", state: "first-run" },
     start: "empty-states",
@@ -314,14 +306,14 @@ const patterns: Pattern[] = [
       { rules: [1], text: "Say that nothing matches, not that nothing exists.", target: "No booking matches" },
       { rules: [2], text: "One way out: clear the filters.", target: "Clear filters" },
     ],
-    test: ["Six filters at once", "A 390px phone", "Day and Night"],
+    test: ["6 filters at once", "A 390px phone", "Day and Night"],
   },
   {
     slug: "error",
     name: "Error",
     group: "States",
     sketch: "error",
-    caption: "When loading fails: say what failed and offer the one way out.",
+    caption: "When loading fails: say what happened and offer one way out.",
     job: "Get the bookings back.",
     stage: { kind: "block", slug: "empty-states", state: "error" },
     start: "empty-states",
@@ -367,7 +359,7 @@ const patterns: Pattern[] = [
       { rules: [2], text: "Save shows only once something changed.", target: "Save" },
       { rules: [4], text: "The form's sections sit on headings, not in boxes.", target: "Lesson" },
     ],
-    test: ["Twenty changes at once", "A field changed back", "A 390px phone", "Day and Night"],
+    test: ["20 changes at once", "A field changed back", "A 390px phone", "Day and Night"],
   },
   {
     slug: "review-agent-work",
@@ -385,7 +377,7 @@ const patterns: Pattern[] = [
       { rules: [9], text: "How it got there stays folded until asked for.", target: "Checked 3 sources" },
       { rules: [2], text: "One primary action per card. What cannot be undone asks for a hold instead.", target: "Approve" },
     ],
-    test: ["Ten proposals at once", "A proposal that cannot be undone", "A 390px phone", "Day and Night"],
+    test: ["10 proposals at once", "A proposal that cannot be undone", "A 390px phone", "Day and Night"],
   },
 ]
 
@@ -403,15 +395,21 @@ function patternsFor(rule: number) {
   return patterns.filter((pattern) => patternRules(pattern).includes(rule))
 }
 
+// A test item inside a sentence: its first letter lowercased, except for
+// names that keep their capitals (Day and Night).
+function inSentence(line: string) {
+  return /^(Day|Night)\b/.test(line) ? line : `${line.charAt(0).toLowerCase()}${line.slice(1)}`
+}
+
 // Copy prompt: what an agent needs to build this pattern, in plain words.
 function patternPrompt(pattern: Pattern, siteUrl: string) {
   const numbers = patternRules(pattern)
   return [
-    `Build a ${pattern.name.toLowerCase()} screen with António.`,
+    `Build the ${pattern.name} pattern with António.`,
     `The job: ${pattern.job.charAt(0).toLowerCase()}${pattern.job.slice(1)}`,
     `Start from the ${pattern.start} block: npx antonio-ui add ${pattern.start}`,
-    ...pattern.notes.map((note) => `- ${note.text} (rule${note.rules.length > 1 ? "s" : ""} ${note.rules.join(", ")})`),
-    `Check rules ${numbers.join(", ")} at ${siteUrl}/patterns/rules, then test it with: ${pattern.test.join("; ")}.`,
+    ...(pattern.prompt ?? pattern.notes).map((step) => `- ${step.text} (rule${step.rules.length > 1 ? "s" : ""} ${step.rules.join(", ")})`),
+    `Check rules ${numbers.join(", ")} at ${siteUrl}/patterns/rules, then test it with: ${pattern.test.map(inSentence).join("; ")}.`,
     `The pattern in full: ${siteUrl}/patterns/${pattern.slug}.md`,
   ].join("\n")
 }
@@ -494,4 +492,4 @@ export {
   rules,
   workedScreens,
 }
-export type { Change, Note, Pattern, PatternGroup, Rule, Sketch, Stage, WorkedScreen }
+export type { Note, Pattern, PatternGroup, Rule, Sketch, Stage, Step, WorkedScreen }

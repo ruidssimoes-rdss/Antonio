@@ -37,7 +37,7 @@ export default function Rules() {
         <h1 className="sr-only">Rules</h1>
         <p className="w-full max-w-150 px-2.5 py-1.5 text-sm leading-4 text-muted-foreground">
           Every piece works on its own. A screen breaks when it carries too many of them at the same weight. These rules set
-          how much a screen can carry and where each piece goes, each with a check you can answer.
+          what a screen can carry and where each piece goes, each with a concrete check.
         </p>
 
         <Section title="Before you build a screen">

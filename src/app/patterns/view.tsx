@@ -348,9 +348,7 @@ function PatternView({
             <h2 id="pattern-notes" className="text-sm font-medium">
               What it does, and why
             </h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {worked ? "Each note is a change from Before, pinned where it shows on After." : "Each note is pinned where it shows on the screen."}
-            </p>
+            {worked && <p className="mt-1 text-sm text-muted-foreground">Changes from Before, pinned on After.</p>}
             <ol className="mt-4 flex flex-col">
               {notes.map((note, index) => {
                 const n = index + 1
