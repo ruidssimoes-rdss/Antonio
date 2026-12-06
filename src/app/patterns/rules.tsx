@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Fragment, useEffect, useState } from "react";
 
 import { NavItem, NavList } from "@/components/ui/nav-item";
@@ -7,14 +8,15 @@ import { NavItem, NavList } from "@/components/ui/nav-item";
 import { Inline } from "./inline";
 
 type Rule = { number: number; title: string; rule: string; check: string };
+type UsedIn = Record<number, { href: string; name: string }[]>;
 
 const fromHash = (hash: string) => Number(/^#rule-(\d+)$/.exec(hash)?.[1] ?? 0);
 
 // The rules as a list and a reader: the 13 titles on the left in the sidebar
 // row look, the one picked on the right, its rule in a framed box and its
-// check under it on the sidebar hover fill. A link to #rule-n (a change's
+// check under it on the sidebar hover fill, then the patterns that follow it. A link to #rule-n (a change's
 // rule chip) picks that rule and brings the list into view.
-function RulesReader({ rules }: { rules: Rule[] }) {
+function RulesReader({ rules, usedIn }: { rules: Rule[]; usedIn: UsedIn }) {
   const [current, setCurrent] = useState(rules[0].number);
 
   useEffect(() => {
@@ -36,6 +38,19 @@ function RulesReader({ rules }: { rules: Rule[] }) {
       <p className="rounded-xs bg-sidebar-hover p-3 text-xs leading-4 text-secondary-foreground">
         Check: {rule.check}
       </p>
+      {(usedIn[rule.number] ?? []).length > 0 && (
+        <p className="px-3 text-xs leading-4 text-muted-foreground">
+          In{" "}
+          {usedIn[rule.number].map((pattern, index, all) => (
+            <Fragment key={pattern.href}>
+              {index > 0 && (index === all.length - 1 ? " and " : ", ")}
+              <Link href={pattern.href} className="rounded-xs text-foreground underline-offset-4 hover:underline">
+                {pattern.name}
+              </Link>
+            </Fragment>
+          ))}
+        </p>
+      )}
     </>
   );
 

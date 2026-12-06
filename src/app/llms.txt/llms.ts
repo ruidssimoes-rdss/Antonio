@@ -93,7 +93,7 @@ Pieces hold on their own; screens break when they carry too many things at the s
 
 ${checklist.map((step, index) => `${index + 1}. ${step}`).join("\n")}
 
-The rules, each with its check (in full, with two worked screens: ${siteUrl}/patterns.md):
+The rules, each with its check (in full: ${siteUrl}/patterns/rules, and every pattern: ${siteUrl}/patterns.md):
 
 ${rules.map(({ number, title, check }) => `${number}. ${title}. Check: ${check}`).join("\n")}
 
@@ -120,6 +120,12 @@ ${add(["<name>"])}
 App blocks fill their parent (App Shell, or a centred screen), so a page renders one in a full-height parent: \`<div className="h-svh"><SettingsBlock /></div>\`. Site blocks are sections and size to their content.
 
 ${list("blocks")}
+
+## Patterns
+
+A pattern is one screen most apps need, built from a block, with each choice tied to a rule above. Start a screen from the closest one.
+
+${list("patterns")}
 `
 }
 

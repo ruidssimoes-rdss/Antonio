@@ -12,12 +12,12 @@ António is a component library for calm product UI: pieces, a theme of tokens a
 Work through these five steps in order, every time:
 
 1. Name the screen's job in one line, such as "chase what is unpaid today" (rule 1).
-2. Start from the closest App block: a starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`) or a filled screen. If none fits, start from App Shell with a Page Header top row. On a new app, `npx antonio-ui add app-starter` first.
+2. Start from the closest pattern (https://www.antonio-ui.com/patterns.md lists them) and the block it names: a starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`) or a filled screen. If none fits, start from App Shell with a Page Header top row. On a new app, `npx antonio-ui add app-starter` first.
 3. Inside the panel, separate sections with thin rules (Card's `section` look), never a box inside a box (rule 4).
 4. Stick to the limits in the rules below: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows.
 5. Build it twice: test with worst-case data, phone width, and Day and Night (rule 13). Then check every rule below before you call it done.
 
-The composition rules, each with its check (in full, with two worked screens: https://www.antonio-ui.com/patterns.md):
+The composition rules, each with its check (in full: https://www.antonio-ui.com/patterns/rules; every pattern, each tied to these rules: https://www.antonio-ui.com/patterns.md):
 
 1. **One job per screen.** The job fits in one line, and the first thing under the top row serves it.
 2. **One primary action, at most two others.** 1 primary, 2 secondary at most, 0 destructive actions outside More. An action that applies to some rows goes on the warning it answers or in the bulk bar.

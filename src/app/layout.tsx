@@ -6,6 +6,7 @@ import { groups, pieces } from "@/app/library/pieces"
 import { foundations } from "@/app/foundations/foundations"
 import { behaviours } from "@/app/motion/motion"
 import { blocks } from "@/app/blocks/blocks"
+import { patterns } from "@/app/patterns/patterns"
 import { PageNavMark, SiteTransition } from "@/app/page-transition"
 import { SiteFrame, type SiteSection } from "@/app/site-shell"
 import "./globals.css"
@@ -54,7 +55,13 @@ const sections: SiteSection[] = [
     hint: `${blocks.length} blocks`,
     pages: pagesOf("/blocks", blocks),
   },
-  { href: "/patterns", name: "Patterns", pages: [] },
+  {
+    href: "/patterns",
+    name: "Patterns",
+    count: patterns.length,
+    hint: `${patterns.length} patterns`,
+    pages: [{ href: "/patterns/rules", name: "Rules", group: "Start here" }, ...pagesOf("/patterns", patterns)],
+  },
 ]
 
 // Each section's nav order, its index first, for the page transitions.

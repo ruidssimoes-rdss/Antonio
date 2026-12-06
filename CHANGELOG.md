@@ -6,6 +6,7 @@ What changed in António, newest first.
 
 ### Updated
 
+- **Patterns**: Now a section of 11 patterns in three groups: Screens, States and Flows. Each pattern shows a live screen with numbered notes pinned on it, each tied to a rule, plus the block to start from, what to test it with and a prompt for your agent. The 13 rules and the checklist moved to `/patterns/rules`, and every pattern has its own `.md` page.
 - **Activity Calendar**: `describe` gives every day up to today a Tooltip on hover, keyboard focus and tap (Escape closes it); the grid becomes one Tab stop with arrow keys by day and week and Home and End along the row, each day reads its own name (`labels.day`), and `onDaySelect` runs on click, Enter and Space. `align="days"` centres the seven day columns in the width given, with month names hanging to their left. Without these props nothing changes.
 - **Today**: The calendar centres on its day columns and names each day's sessions on hover, focus or tap.
 - **Pulse**: `pressable` makes it answer a click, Enter or Space: the outline wobbles like jelly from the pressed side, a spray of dots flies off, and it settles back into its state within about `1s`. Off by default, still under reduced motion.

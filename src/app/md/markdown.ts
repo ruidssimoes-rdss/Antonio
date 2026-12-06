@@ -1,5 +1,5 @@
-// The .md pages and /llms.txt: every Library, Foundations, Motion and Blocks
-// page as plain text for agents, built from the pages' own entries.
+// The .md pages and /llms.txt: every Library, Foundations, Motion, Blocks
+// and Patterns page as plain text for agents, built from the pages' own entries.
 import { blocks } from "@/app/blocks/blocks"
 import { blockCode, blockFrame, blockPieces } from "@/app/blocks/prompt"
 import { foundations } from "@/app/foundations/foundations"
@@ -7,8 +7,9 @@ import { add, addCommand, install, pieceItem, siteUrl } from "@/app/get-started/
 import { splitImports } from "@/app/library/prompt"
 import { pieces } from "@/app/library/pieces"
 import { behaviours, usedByLinks } from "@/app/motion/motion"
+import { patternMarkdown, patterns } from "@/app/patterns/patterns"
 
-const sections = ["library", "foundations", "motion", "blocks"] as const
+const sections = ["library", "foundations", "motion", "blocks", "patterns"] as const
 type Section = (typeof sections)[number]
 
 const fence = (language: string, code: string) => `\`\`\`${language}\n${code}\n\`\`\``
@@ -77,6 +78,7 @@ function blockMarkdown(slug: string) {
 }
 
 function markdown(section: Section, slug: string) {
+  if (section === "patterns") return patternMarkdown(slug, siteUrl)
   const parts =
     section === "library"
       ? pieceMarkdown(slug)
@@ -94,6 +96,7 @@ const pages = [
   ...foundations.map(({ slug, name, why }) => ({ section: "foundations" as const, slug, name, description: why })),
   ...behaviours.map(({ slug, name, why }) => ({ section: "motion" as const, slug, name, description: why })),
   ...blocks.map(({ slug, name, description }) => ({ section: "blocks" as const, slug, name, description })),
+  ...patterns.map(({ slug, name, caption }) => ({ section: "patterns" as const, slug, name, description: caption })),
 ]
 
 const mdUrl = ({ section, slug }: { section: Section; slug: string }) => `${siteUrl}/${section}/${slug}.md`

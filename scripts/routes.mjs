@@ -1,5 +1,5 @@
 // Writes src/routes.json: every page slug in each section (the Library's
-// pieces, the Blocks, Foundations and Motion), read from their lists. The
+// pieces, the Blocks, Foundations, Motion and Patterns), read from their lists. The
 // proxy (src/proxy.ts) reads it to answer an unknown slug with a 404: the
 // pages themselves stream their shell before they know a slug is unknown,
 // so on their own they can only answer 200. Runs before every build.
@@ -33,6 +33,7 @@ const routes = {
   blocks: slugsOf("src/app/blocks/blocks.tsx", "blocks"),
   foundations: slugsOf("src/app/foundations/foundations.tsx", "foundations"),
   motion: slugsOf("src/app/motion/motion.tsx", "behaviours"),
+  patterns: ["rules", ...slugsOf("src/app/patterns/patterns.ts", "patterns")],
 }
 writeFileSync(join(root, "src/routes.json"), `${JSON.stringify(routes, null, 2)}\n`)
 console.log(`routes: ${Object.values(routes).flat().length} slugs in src/routes.json`)

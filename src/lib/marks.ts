@@ -153,6 +153,11 @@ const topStrip = (kind: MarkKind, pages: string[]): Mark[] =>
 // After 3.0.0, 5 Dec 2026, shipping with 3.0.0: Badge's neutral tone, the
 // Swatches on Colour, and the text pick rule on Text and Code Block. Data
 // Table, Document Viewer and Right panels already carry a 3.0.0 mark.
+// Patterns as a catalogue, 6 Dec 2026, shipping with 3.0.0: a page per
+// pattern, the rules on a page of their own.
+const catalogue = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-06", release: "3.0.0" }))
+
 const post3 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
 
@@ -477,7 +482,6 @@ const marks: Mark[] = [
   ...starters("updated", ["library/card", "library/app-shell", "blocks/pricing", "blocks/feature-grid"]),
   ...appAsks("new", ["library/theme-toggle"]),
   ...appAsks("updated", ["library/scroll-progress", "library/item", "library/chart"]),
-  ...starters("new", ["patterns"]),
   ...starters("updated", ["library/alert", "get-started", "get-started/install"]),
   // Period Picker: the period label centred in its trigger.
   ...post3("updated", ["library/period-picker"]),
@@ -487,6 +491,21 @@ const marks: Mark[] = [
   ...audit("updated", ["library/checkbox", "library/radio-group", "library/sheet", "library/toast", "library/tabs", "library/tooltip"]),
   // Motion fixes: popups reverse, quicker exits, Hover Card warm-up, group titles.
   ...audit("updated", ["library/popover", "library/hover-card", "library/navigation-menu", "library/app-shell", "motion/overlay-entrances"]),
+  // Patterns: a catalogue of screens, states and flows, the rules on their own page.
+  ...catalogue("updated", ["patterns", "patterns/rules"]),
+  ...catalogue("new", [
+    "patterns/list",
+    "patterns/record",
+    "patterns/overview",
+    "patterns/settings",
+    "patterns/sign-in",
+    "patterns/first-run",
+    "patterns/no-results",
+    "patterns/error",
+    "patterns/document-check",
+    "patterns/unsaved-changes",
+    "patterns/review-agent-work",
+  ]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

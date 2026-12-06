@@ -190,5 +190,19 @@
     "spinners",
     "animated-icons",
     "slide-to-confirm"
+  ],
+  "patterns": [
+    "rules",
+    "list",
+    "record",
+    "overview",
+    "settings",
+    "sign-in",
+    "first-run",
+    "no-results",
+    "error",
+    "document-check",
+    "unsaved-changes",
+    "review-agent-work"
   ]
 }

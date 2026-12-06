@@ -122,13 +122,14 @@ function ActionButtons({
 
 // What a page's own buttons will be, by its address: Copy prompt and
 // Install on a page of Foundations, Motion and the Library, Install alone on
-// a block. The page's buttons arrive with its scripts, seconds after the
+// a block and a pattern (the block it starts from), none on the rules. The page's buttons arrive with its scripts, seconds after the
 // first paint on a slow phone; until then the shell draws the same buttons,
 // inert and hidden from assistive tech, so nothing in the top row moves when
 // the page's own replace them (the slot hides these once they are in).
 function actionsFor(sections: SiteSection[], pathname: string): "prompt" | "install" | null {
   const section = sectionOf(sections, pathname)
   if (!section?.pages.some(({ href }) => href === pathname)) return null
+  if (section.href === "/patterns") return pathname === "/patterns/rules" ? null : "install"
   return section.href === "/blocks" ? "install" : "prompt"
 }
 

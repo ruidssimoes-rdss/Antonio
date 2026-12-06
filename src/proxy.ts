@@ -29,5 +29,6 @@ export const config = {
     "/blocks/:slug/all",
     "/foundations/:slug",
     "/motion/:slug",
+    "/patterns/:slug",
   ],
 }
