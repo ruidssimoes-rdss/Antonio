@@ -101,8 +101,8 @@ function pourFromCorner(element: HTMLElement | null) {
 // --toast-index). Hovering or focusing the stack fans them out into a list
 // with 12px gaps on the toast's own spring, and leaving folds them back. A
 // toast arrives out of the corner (pourFromCorner) and leaves by sliding back
-// out to the right, off the window's edge, 300 on the even curve (the pair
-// for something travelling as it leaves), fading over the last 150; swiped,
+// out to the right, off the window's edge, 200 on the even curve (quicker
+// than it came in), fading over the last 100; swiped,
 // it travels off the way it was swiped. Reduced motion: nothing travels,
 // toasts fade in and out and the fanned list shows at once.
 function Toast({ className, ref, ...props }: ToastPrimitive.Root.Props) {
@@ -122,7 +122,7 @@ function Toast({ className, ref, ...props }: ToastPrimitive.Root.Props) {
         // Leaving on its own (not swiped): back out to the right on translate,
         // which composes with the stack's transform (the stack's transform
         // loses its height while a toast leaves, so it cannot carry this).
-        "motion-safe:not-data-[swipe-direction]:data-ending-style:[translate:calc(100%+--spacing(8))_0] motion-safe:not-data-[swipe-direction]:data-ending-style:[transition:translate_var(--duration-move)_var(--ease-even),transform_var(--duration-move)_var(--ease-even),opacity_var(--duration-quick)_var(--ease-even)_var(--duration-quick),height_var(--duration-quick)_var(--ease-even)]",
+        "motion-safe:not-data-[swipe-direction]:data-ending-style:[translate:calc(100%+--spacing(8))_0] motion-safe:not-data-[swipe-direction]:data-ending-style:[transition:translate_var(--duration-leave)_var(--ease-even),transform_var(--duration-leave)_var(--ease-even),opacity_var(--duration-overlay)_var(--ease-even)_var(--duration-overlay),height_var(--duration-quick)_var(--ease-even)]",
         "data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))]",
         "data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]",
         "data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]",

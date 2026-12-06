@@ -26,7 +26,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { PageHeader } from "@/components/ui/page-header"
 
 // A section of the site: its index, its count and its pages A to Z.
-type SitePage = { href: string; name: string }
+type SitePage = { href: string; name: string; group?: string }
 type SiteSection = {
   href: string
   name: string
@@ -188,6 +188,7 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
             label: page.name,
             href: page.href,
             active: pathname === page.href,
+            group: page.group,
             badge: <ChangeTag page={page.href} />,
           }))
         : undefined,
@@ -220,9 +221,9 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
         scrollRef={viewport}
         contentAlign="top"
         // The top row only where a page has its own actions (Copy prompt,
-        // Install, the Library's filter).
+        // Install, the Library's filter, the overviews' Grid or List).
         header={
-          (ghost || pathname === "/library") && (
+          (ghost || pathname === "/library" || pathname === "/foundations" || pathname === "/motion") && (
             <PageHeader look="toprow">
               <div className="min-w-0 flex-1" />
               <div

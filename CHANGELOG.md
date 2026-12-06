@@ -6,10 +6,20 @@ What changed in António, newest first.
 
 ### Updated
 
+- **Foundations**: every page's copy cut to cheat-sheet length. Rules and values stay; hover hints, repeated captions and the "In the code" notes are gone, and every number carries its unit. Layout now describes the sidebar's adaptive fold, and the Icons tile gives the real `1.4px` stroke.
+- **Foundations**: Marks is now Selection (`/foundations/selection`) and Elevation is now Surfaces (`/foundations/surfaces`); the old addresses redirect. Pages are ordered by layer (Visual, Geometry, Interaction), and the overview has the Library's Grid or List switch.
+- **Foundations**: Layout reads App Shell's gutters correctly: `16px` on phones, `24px` from `md`, `40px` from a `1680px` window.
+- **Motion**: a new Principles page sets seven rules for every moving part: intent, interruptible, quicker exits, hover warm-up, frame-rate independence, spatial origin and cheap properties, plus press feedback.
+- **Motion**: every page's copy cut to cheat-sheet length, with units on every number. Day and Night is now Theme switch (`/motion/theme-switch`), Tooltip grow is Tooltip (`/motion/tooltip`), the scroll wave moves to `/motion/scroll-wave` and Sidebar give back is Sidebar reflow (`/motion/sidebar-reflow`); the old addresses redirect. Pages are grouped (System, Layout and navigation, Overlays, Controls and feedback, Studies), and the overview has the Grid or List switch.
+- **Motion**: Reduced motion opens with its three layers (CSS, View Transitions, canvas and WebGL), and Overlay entrances with which entrance each overlay takes.
+- **Library**: pieces sit in 11 groups, in the sidebar and the overview's filter: Layout, Navigation, Actions, Inputs, Selection and Pickers, Data and Display, Media and Charts, Overlays, Feedback, Conversation and Ambient. A to Z inside each. Nav item is now Nav Item, and Empty is now Empty State.
+- **Blocks**: four groups, Starters, App, Workflows and Site, in the sidebar and on the overview.
+- **App Shell**: a section's pages that share a `group` fold under a row of their own in the sidebar, one group open at a time, the current page's first. The folded flyout lists them under small group titles.
 - **Truncate**: `TruncateLine` takes `cut`: `end` (default), `middle` keeps a file name's last part and extension (`-signed.pdf`), `start` keeps the end of a path. `keep` sets how many characters a middle cut keeps. `TruncateText` is the cut on its own, without the Tooltip.
 - **File Upload**: long file names give way in the middle, so the extension always shows.
 - **Attachment**: `AttachmentTitle` takes `cut`.
 - **Document Viewer**: takes `name`, the file's name at the toolbar's start, cut in the middle, before the page count.
+- **Library**: tile captions, demo labels and the guidance in Copy prompt and the `.md` pages cut to cheat-sheet length, with units on every number. App Shell's guidance is one rule per line, from about 1,000 words to 750.
 
 ### New
 
@@ -28,6 +38,13 @@ What changed in António, newest first.
 - **Tabs**: the moving indicator takes the thumb shadow, like the Slider thumb.
 - **Tooltip**: glass with its border only, no shadow.
 - **Navigation Menu**: the indicator drops its shadow. The inset **Sidebar** panel takes an edge instead of a shadow.
+- **Dialog** and **Alert Dialog**: fade only over the scrim, no scale from the screen centre. In `150ms`, out `100ms`, as a transition, so a dialog reopened mid-close reverses from where it is.
+- **Popover**, **Tooltip**, **Select**, **Combobox**, **Hover Card**, **Context Menu** and the other popups that grow from their trigger: reopened while closing, they turn back from where they are instead of starting over. Lightbox and Navigation Menu too.
+- **Sheet**: leaves in `200ms` instead of `300ms`, and its scrim in `100ms`. New `--duration-leave` (`200ms`): something that travelled in on `300ms` leaving.
+- **Toast**: leaves in `200ms`, quicker than it arrives, fading over the last `100ms`.
+- **Hover Card**: waits `300ms` before the first card opens; while one is open and for `400ms` after, the next opens at once, as Tooltip does. **App Shell**'s folded sidebar flyout follows.
+- **Navigation Menu**: moving between items, the panel takes its new place at once; only its size and content move.
+- **Button**, **Badge**, **Toggle**, **Accordion**, **Input OTP**, **Dropdown Menu**, **Navigation Menu** and **Sidebar**: transitions name their properties instead of `transition-all`.
 
 ## 5 December 2026
 

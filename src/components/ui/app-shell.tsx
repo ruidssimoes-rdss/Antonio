@@ -746,9 +746,7 @@ function StripSectionRow({
       </NavItem>
       {hasPages && open && !pagesApart && (
         <NavItemChildren aria-label={label}>
-          {items!.map((page) => (
-            <StripNavRow key={page.label} item={page} onPicked={onPicked} className="in-data-[slot=nav-item-children]:pl-5.5" />
-          ))}
+          <GroupedPages pages={items!} onPicked={onPicked} />
         </NavItemChildren>
       )}
     </>
@@ -855,9 +853,7 @@ function StripPinnedTree({
         <ScrollProgress className="-m-1 min-h-0 flex-initial" viewportRef={viewportRef} ticks={false}>
           <NavList hover="sidebar" className="p-1">
             <NavItemChildren aria-label={section.label}>
-              {section.items!.map((page) => (
-                <StripNavRow key={page.label} item={page} onPicked={onPicked} className="in-data-[slot=nav-item-children]:pl-5.5" />
-              ))}
+              <GroupedPages pages={section.items!} onPicked={onPicked} />
             </NavItemChildren>
           </NavList>
         </ScrollProgress>
@@ -869,6 +865,83 @@ function StripPinnedTree({
       )}
     </nav>
   )
+}
+
+// A section's pages in the sidebar tree. Pages that share a `group` fold
+// under a row of their own, one level in, and one group is open at a time,
+// as with sections: the current page's group opens on its own, a click on a
+// group's row opens it or closes it. Pages with no group stay plain rows.
+function GroupedPages({ pages, onPicked }: { pages: AppShellNavItem[]; onPicked?: () => void }) {
+  const labels = React.useContext(LabelsContext)
+  const holding = pages.find((page) => page.active)?.group
+  const [open, setOpen] = React.useState<string | undefined>(holding)
+  const [wasHolding, setWasHolding] = React.useState(holding)
+  if (wasHolding !== holding) {
+    setWasHolding(holding)
+    if (holding) setOpen(holding)
+  }
+  const out: React.ReactNode[] = []
+  let last: string | undefined
+  for (const page of pages) {
+    const group = page.group
+    if (group && group !== last) {
+      const shown = open === group
+      out.push(
+        <NavItem
+          key={`group ${group}`}
+          look="plain"
+          data-slot="nav-group"
+          aria-expanded={shown}
+          render={<button type="button" />}
+          onClick={() => setOpen((was) => (was === group ? undefined : group))}
+          className={cn("in-data-[slot=nav-item-children]:pl-5.5", shown && "text-foreground")}
+        >
+          <span className="truncate">{group}</span>
+          <ChevronRightIcon
+            aria-hidden="true"
+            data-open={shown || undefined}
+            className="ml-auto size-4 shrink-0 text-muted-foreground/60 transition-transform duration-quick ease-drum data-open:rotate-90 motion-reduce:transition-none"
+          />
+          <span className="sr-only">{fill(shown ? labels.sectionOpen : labels.sectionClosed, { name: group })}</span>
+        </NavItem>
+      )
+    }
+    last = group
+    if (group && open !== group) continue
+    out.push(
+      <StripNavRow
+        key={page.label}
+        item={page}
+        onPicked={onPicked}
+        className={group ? "in-data-[slot=nav-item-children]:pl-8.5" : "in-data-[slot=nav-item-children]:pl-5.5"}
+      />
+    )
+  }
+  return out
+}
+
+// The folded rail's flyout: a section's pages with a title over each run of
+// pages that share a group, in the order they come. Pages with no group get
+// no title.
+function withGroupTitles(pages: AppShellNavItem[], row: (page: AppShellNavItem) => React.ReactNode, indent: string) {
+  const out: React.ReactNode[] = []
+  let last: string | undefined
+  for (const page of pages) {
+    if (page.group && page.group !== last) {
+      out.push(
+        <span
+          key={`group ${page.group}`}
+          data-slot="nav-group-title"
+          className={cn("flex h-7 shrink-0 items-end pb-1.5 text-xs text-quiet-foreground select-none not-first:mt-2", indent)}
+        >
+          {page.group}
+        </span>
+      )
+    }
+    last = page.group
+    out.push(row(page))
+  }
+  return out
 }
 
 function StripFoot({ foot, settings, compact, onPicked }: { foot?: AppShellFootRow[]; settings?: AppShellNavItem; compact?: boolean; onPicked?: () => void }) {
@@ -986,7 +1059,7 @@ function RailSection({ item }: { item: AppShellNavItem }) {
     )
   return (
     <HoverCard>
-      <HoverCardTrigger data-slot="nav-item" delay={120} closeDelay={160} render={row}>
+      <HoverCardTrigger data-slot="nav-item" closeDelay={160} render={row}>
         <RailFace item={item} />
       </HoverCardTrigger>
       <HoverCardContent side="right" align="start" sideOffset={10} alignOffset={0} className="w-56 p-0">
@@ -997,9 +1070,9 @@ function RailSection({ item }: { item: AppShellNavItem }) {
         <ScrollProgress className="max-h-120" viewportRef={revealSoon}>
           <div className={cn("px-1 pb-1", tickGutter)}>
             <NavList>
-              {pages.map((page) => (
+              {withGroupTitles(pages, (page) => (
                 <StripNavRow key={page.label} item={page} />
-              ))}
+              ), "pl-2")}
             </NavList>
           </div>
         </ScrollProgress>

@@ -271,7 +271,7 @@ function StatesPage() {
           <CopyClass value="hover:bg-tint-*" />
         </span>
       ),
-      does: `One step of tone. Filled pieces mix ${values.tintMix} toward foreground with bg-tint-*; Primary fades to ${values.primaryFade}.`,
+      does: `One tone step. Filled pieces mix ${values.tintMix} toward foreground (bg-tint-*). Primary fades to ${values.primaryFade}.`,
       uses: uses.hover,
     },
     {
@@ -285,25 +285,25 @@ function StatesPage() {
     {
       state: "Selected",
       classes: <CopyClass value="bg-selected" />,
-      does: "A step stronger than hover, so hover on a selected row still reads.",
+      does: "One step above hover, so hover still shows on a selected row.",
       uses: uses.selected,
     },
     {
       state: "Focus",
       classes: <CopyClass value="focus-visible:" />,
-      does: "The only edge a state adds. Keyboard only; see Focus.",
+      does: "The only edge a state adds. Keyboard only.",
       uses: uses.focus,
     },
     {
       state: "Disabled",
       classes: <CopyClass value={values.disabledClass} />,
-      does: `Half opacity and no pointer. Fields also take a faint fill, ${values.inputDisabledFill}.`,
+      does: `50% opacity, no pointer. Fields also get a faint fill (${values.inputDisabledFill}).`,
       uses: uses.disabled,
     },
     {
       state: "Invalid",
       classes: <CopyClass value="aria-invalid:border-destructive" />,
-      does: `Red edge plus a ${values.ringWidth}px red ring at ${values.ringDay}%, ${values.ringNight}% in Night, and a message in ${values.errorColour} (Field Error).`,
+      does: `Red edge, ${values.ringWidth}px red ring at ${values.ringDay}% (${values.ringNight}% in Night), message in ${values.errorColour}.`,
       uses: uses.invalid,
     },
     {
@@ -314,14 +314,14 @@ function StatesPage() {
           <span className="ml-1">+ Spinner</span>
         </span>
       ),
-      does: `Only ${values.busyPieces} have it.${values.buttonHasLoading ? "" : " Button has no loading state."}`,
+      does: `Built into ${values.busyPieces}. Elsewhere, a Spinner takes the icon's place.`,
       uses: uses.loading,
     },
     {
       state: "Read-only",
       classes: <CopyClass value="read-only:" />,
       does: values.inputHasReadOnly
-        ? `${values.selectHasReadOnly ? "Input and Select" : "Input"}: the muted fill and no edge. Focus brings the edge back with its ring.`
+        ? `${values.selectHasReadOnly ? "Input and Select" : "Input"}: muted fill, no edge. Focus restores the edge and ring.`
         : "No style in Input.",
       uses: uses.readOnly,
     },
@@ -331,7 +331,7 @@ function StatesPage() {
     <FoundationPage>
       <PageHead
         title="States"
-        intro="Tone shifts only: hover is one step, selected is two. No edges or rings, except keyboard focus and an invalid field."
+        intro="Tone shifts only. Hover is one step, selected is two. Edges and rings only for keyboard focus and invalid fields."
         facts={[
           { label: "Hover", value: "one tone step" },
           { label: "Selected", value: "--selected" },
@@ -340,10 +340,10 @@ function StatesPage() {
       />
 
       <MarkScope className="flex flex-col gap-10">
-        <Section title="Buttons" caption="Every variant, every state. Hover a column to compare it down the page.">
+        <Section title="Buttons" caption="Every variant, every state.">
           <StateGrid columns={buttonColumns} rows={buttons.map(buttonRow)} />
         </Section>
-        <Section title="Fields" caption="Fields add the two states buttons do not have: invalid and read-only.">
+        <Section title="Fields" caption="Fields add invalid and read-only.">
           <StateGrid columns={fieldColumns} rows={fieldRows()} />
         </Section>
         <Section title="Tabs, links, rows and switches">
@@ -351,7 +351,7 @@ function StatesPage() {
         </Section>
       </MarkScope>
 
-      <Section title="How each state is made" caption="Uses count the variant in src. Click to copy.">
+      <Section title="How each state is made" caption="Click to copy.">
         <SpecTable
           columns={[{ label: "State" }, { label: "Class" }, { label: "What it does", wide: true }, { label: "Uses", align: "end" }]}
         >
@@ -370,7 +370,7 @@ function StatesPage() {
         <DoDont
           stageClassName="h-auto"
           doDemo={<Cities rows={[{ name: "Lisbon", active: true }, { name: "Porto", className: "bg-muted" }, { name: "Faro" }]} />}
-          doText="Selected is a tone and a weight, hover one step lighter. The row never moves."
+          doText="Selected is tone plus weight. Hover is one step lighter. The row never moves."
           dontDemo={
             <Cities
               rows={[
@@ -380,16 +380,16 @@ function StatesPage() {
               ]}
             />
           }
-          dontText="A solid fill for selected and a 1px edge for hover. Both shout, and the edge looks like focus."
+          dontText="Solid fill for selected, 1px edge for hover. The edge reads as focus."
         />
       </Section>
 
       <Rules
         items={[
-          "A state changes tone, never size, position or weight, except selected, which may go to 500.",
+          "A state changes tone, never size, position or weight. Selected may go to 500.",
           "Only keyboard focus and invalid draw an edge. Hover never does.",
-          `Disabled is opacity ${values.disabledPercent} and no pointer. Do not grey out text by hand.`,
-          "Keep the label when loading. The spinner takes the icon's place, so the button keeps its width.",
+          `Disabled is ${values.disabledPercent}% opacity and no pointer. Never grey out text by hand.`,
+          "Keep the label when loading. A Spinner takes the icon's place, so the width holds.",
         ]}
       />
     </FoundationPage>

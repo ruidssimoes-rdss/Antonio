@@ -26,7 +26,7 @@ const marks: DocumentMark[] = [
 function MarksDemo() {
   const [active, setActive] = React.useState<string | null>(null)
   return (
-    <Row label="Marks: two lines that differ, press one to pick it">
+    <Row label="Marks: two lines that differ">
       <div className="h-140 w-120 max-w-full overflow-y-auto rounded-xl border bg-sheet px-6 pb-6">
         <DocumentViewer
           pages={pages}

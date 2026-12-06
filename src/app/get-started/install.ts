@@ -5,8 +5,8 @@ const siteUrl = "https://www.antonio-ui.com"
 
 // Every command is the António installer (packages/cli/bin/antonio-ui.mjs).
 // It looks before it writes: a new app and an existing one take the same
-// commands. The one switch is where a visitor runs it from: "npm" once Rui
-// has published antonio-ui there, "site" until then (the build copies the
+// commands. The one switch is where a visitor runs it from: "npm" once
+// antonio-ui is published there, "site" until then (the build copies the
 // installer to /antonio-ui.mjs, and node runs it from there).
 const installerFrom = "npm" as "npm" | "site"
 

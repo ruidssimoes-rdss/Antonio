@@ -40,7 +40,7 @@ function useReplay(play: () => void | (() => void)) {
 // demo at most 640 wide, as the Motion column was; the controls sit above
 // the tiles on their left edge. The switch forces reduced motion on this stage only (and the popups
 // it opens), through data-reduced-motion and ReducedMotionScope.
-function MotionStage({ usedBy, children }: { usedBy: UsedBy[]; children: ReactNode }) {
+function MotionStage({ usedBy, still = false, children }: { usedBy: UsedBy[]; still?: boolean; children: ReactNode }) {
   const [run, setRun] = useState(0)
   const [reduced, setReduced] = useState(false)
   const switchId = useId()
@@ -52,7 +52,7 @@ function MotionStage({ usedBy, children }: { usedBy: UsedBy[]; children: ReactNo
           data-reduced-motion={reduced ? "" : undefined}
           className="flex flex-col gap-4 [--demo-width:--spacing(160)]"
         >
-          <div className="flex items-center justify-between gap-4 md:mb-2">
+          <div className={still ? "hidden" : "flex items-center justify-between gap-4 md:mb-2"}>
             <Button variant="outline" size="sm" onClick={() => setRun((count) => count + 1)}>
               <RefreshCcwIcon data-icon="inline-start" />
               Replay

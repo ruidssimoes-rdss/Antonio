@@ -40,7 +40,7 @@ function CopyDone() {
 function AnimatedIconDemo() {
   return (
     <>
-      <Row label="Hover or focus a button">
+      <Row label="On hover or focus">
         {icons.map(({ name, label }) => (
           <Button key={name} variant="ghost">
             <AnimatedIcon name={name} data-icon="inline-start" />

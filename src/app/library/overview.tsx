@@ -244,4 +244,4 @@ function LibraryOverview({
   )
 }
 
-export { LibraryOverview }
+export { LibraryOverview, ViewSwitch }

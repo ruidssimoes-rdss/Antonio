@@ -4,7 +4,6 @@ import { ShellMap } from "./layout-shell"
 import { layout } from "./layout-values"
 import { MarkScope, SideRow } from "./page-marks"
 import {
-  CodeNotes,
   DoDont,
   FoundationPage,
   ListAndStage,
@@ -43,17 +42,17 @@ function LayoutPage() {
     { mark: "panel", name: "Panel", value: `${l.panelAt}, r ${l.panelCorner}` },
     { mark: "header", name: "Header", value: `pt ${l.headerTop}, pb ${l.headerBottom}` },
     { mark: "content", name: "Content", value: `pt ${l.contentTop}, pb ${l.contentBottom}` },
-    { mark: "gutters", name: "Gutters", value: `${l.gutter} a side` },
+    { mark: "gutters", name: "Gutters", value: `${l.gutter} a side, ${l.gutterWide} from ${l.wideFrom}` },
     { mark: "page", name: "Page", value: `max ${l.page}` },
   ]
   const regions = [
-    { name: "Shell", classes: l.regions.shell, job: `${l.shellPad} around, ${l.shellGap} between the top strip, the sidebar and the panel` },
-    { name: "Sidebar", classes: l.regions.sidebar, job: `Hidden below md, a ${l.rail} rail until xl, ${l.sidebar} from xl unless folded` },
-    { name: "Panel", classes: l.regions.panel, job: `The one surface, ${l.panelCorner} corner and a border, at every width` },
+    { name: "Shell", classes: l.regions.shell, job: `${l.shellPad}px around, ${l.shellGap}px between the top strip, sidebar and panel` },
+    { name: "Sidebar", classes: l.regions.sidebar, job: `Hidden below md. Starts folded (${l.rail}px) when open would leave the content under ${l.foldRoom}px` },
+    { name: "Panel", classes: l.regions.panel, job: `The one surface: ${l.panelCorner}px corner and a border, at every width` },
     { name: "Header", classes: l.regions.header, job: "Breadcrumb and search. Its border shows only once the page scrolls" },
-    { name: "Content", classes: l.regions.content, job: `${l.gutterPhone} gutters on phones, ${l.gutter} from md` },
-    { name: "Page", classes: l.regions.page, job: `${l.page} at most, centred. Binds from a ${l.capFrom} window` },
-    { name: "Gutter", classes: l.regions.gutter, job: `${l.gutter} a side from md, ${l.gutterPhone} below` },
+    { name: "Content", classes: l.regions.content, job: `${l.gutterPhone}px gutters on phones, ${l.gutter}px from md, ${l.gutterWide}px from a ${l.wideFrom}px window` },
+    { name: "Page", classes: l.regions.page, job: `${l.page}px at most, centred. Capped from a ${l.capFrom}px window` },
+    { name: "Gutter", classes: l.regions.gutter, job: `${l.gutterPhone}px a side on phones, ${l.gutter}px from md, ${l.gutterWide}px from ${l.wideFrom}px` },
   ]
   // The ruler runs from 0 to a little past the cap, so its label fits.
   const ticks = [...l.breakpoints.map(({ name, px }) => ({ name, px })), { name: "cap", px: l.capFrom }]
@@ -64,20 +63,20 @@ function LayoutPage() {
     <FoundationPage>
       <PageHead
         title="Layout"
-        intro={`One shell for every page: a sidebar, a panel, and the page inside it, never wider than ${l.page}. Five breakpoints, the standard ones; md is the one that changes the shell.`}
+        intro={`One shell: sidebar, panel, and a page capped at ${l.page}px. Standard breakpoints. md changes the shell.`}
         facts={[
           { label: "Page", value: String(l.page) },
-          { label: "Gutters", value: `${l.gutterPhone}, ${l.gutter} from md` },
-          { label: "Sidebar", value: `${l.sidebar} from xl` },
+          { label: "Gutters", value: `${l.gutterPhone}, ${l.gutter}, ${l.gutterWide}` },
+          { label: "Sidebar", value: `${l.sidebar}, ${l.rail} folded` },
         ]}
       />
 
       <MarkScope>
-        <Section title="The shell" caption="This page, to scale, measured from App Shell, which the site uses. Hover a region.">
+        <Section title="The shell">
           <ListAndStage
             list={
               <SideList
-                lead={`At ${l.reference} the panel is ${l.panelAt} wide and the page ${l.pageAt === l.panelAt - 2 * l.border - 2 * l.gutter ? "fills it" : `is ${l.pageAt}`}. The ${l.page} cap binds from a ${l.capFrom} window.`}
+                lead={`At ${l.reference}px the panel is ${l.panelAt}px wide${l.pageAt === l.panelAt - 2 * l.border - 2 * l.gutter ? "" : ` and the page ${l.pageAt}px`}. The ${l.page}px cap applies from a ${l.capFrom}px window.`}
               >
                 {shellRows.map(({ mark, name, value }) => (
                   <SideRow key={mark} mark={mark} className="grid grid-cols-[--spacing(26)_minmax(0,1fr)] items-baseline">
@@ -95,7 +94,7 @@ function LayoutPage() {
         </Section>
       </MarkScope>
 
-      <Section title="Regions" caption="Click a class string to copy it.">
+      <Section title="Regions" caption="Click to copy.">
         <SpecTable columns={[{ label: "Region" }, { label: "Classes" }, { label: "Job", wide: true }]}>
           {regions.map(({ name, classes, job }) => (
             <SpecRow key={name}>
@@ -113,7 +112,7 @@ function LayoutPage() {
 
       <Section
         title="Breakpoints"
-        caption={`The standard ones; ${l.noBreakpoint ? "globals.css sets no --breakpoint" : "globals.css sets its own"}. Uses count the prefix in src.${most.prefix === "md:" ? " md does most of the work." : ""}`}
+        caption={`Standard breakpoints.${most.prefix === "md:" ? " md does most of the work." : ""}`}
       >
         <div className="flex flex-col gap-6">
           <div className="overflow-x-auto">
@@ -179,31 +178,21 @@ function LayoutPage() {
         </SpecTable>
       </Section>
 
-      <Section title="Do and don't" caption="The page width is also a reading width.">
+      <Section title="Do and don't">
         <DoDont
           stageClassName="h-auto justify-start"
           doDemo={<div className="flex max-w-sm flex-col gap-1">{meetingNotes}</div>}
-          doText="Long text sits in a column of about 60 to 75 characters, even when the page is wide."
+          doText="Long text in a 60 to 75 character column, even on wide pages."
           dontDemo={<div className="flex flex-col gap-1">{meetingNotes}</div>}
-          dontText="A paragraph run to the full panel. Lines this long lose the reader at every return."
+          dontText="A paragraph across the full panel. Lines too long to read."
         />
       </Section>
 
-      <CodeNotes
-        items={[
-          `The header pads with pb-${l.headerBottomPhone / 4} and @3xl/app-shell:pb-${l.headerBottom / 4}, ${l.headerBottomPhone} and ${l.headerBottom}. With its 1px border they make ${l.headerBottomPhone + 1} and ${l.headerBottom + 1}, but the numbers are off the scale.`,
-          l.libraryNavUses === 0
-            ? `One nav width: the site sidebar is ${l.sidebarClass}, ${l.sidebar}. --size-library-nav, ${l.libraryNav}, is left from the old Library nav and nothing uses it.`
-            : `Two nav widths: the site sidebar is ${l.sidebarClass}, ${l.sidebar}, and the Library nav is --size-library-nav, ${l.libraryNav}.`,
-          `Blocks use ${l.blockClass}, ${l.blockWidth}, a stock width, not a --size token.`,
-        ]}
-      />
-
       <Rules
         items={[
-          "Every page sits in max-w-(--size-page), centred. Never set a page width by hand.",
-          `Gutters come from the shell: ${l.gutterPhone} on phones, ${l.gutter} from md. A page adds none.`,
-          "Use md for shell changes and container queries for pieces. A piece should not know the window.",
+          "Every page uses max-w-(--size-page), centred. Never set a page width by hand.",
+          `Gutters come from the shell: ${l.gutterPhone}px on phones, ${l.gutter}px from md, ${l.gutterWide}px from a ${l.wideFrom}px window. Pages add none.`,
+          "md for shell changes, container queries for pieces. Pieces never read the window size.",
           "Below md the sidebar is a Sheet. Nothing else moves off screen.",
         ]}
       />

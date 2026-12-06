@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: "What António is, how to add it to an app and how to point agents at it.",
 }
 
-// The docs home's first screen (Rui's frame, 4 Dec): two halves inside the
+// The docs home's first screen: two halves inside the
 // panel, 12 in from its edge (the shell pads pages 40, 16 on a phone, so the
 // halves pull out by the difference). Left, the mark on its own. Right, what
 // António is, the install in two tabs (for you, for agents) and, at the

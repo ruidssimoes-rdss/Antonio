@@ -13,7 +13,7 @@ import { MarkScope, Marked, SideRow } from "./page-marks"
 import { DoDont, FoundationPage, ListAndStage, PageHead, Rules, Section, SideList, SpecCell, SpecRow, SpecTable, Stage } from "./page-parts"
 import { theme } from "./theme"
 import { CopyClass } from "./type-copy"
-import { classUses, faces, styleRows, subsetNames, weights } from "./type-values"
+import { faces, styleRows, subsetNames, weights } from "./type-values"
 
 // The Type page (Batch 34, from Rui's frame): a bookings header, two stat
 // cards and a table whose styles light up from the list, every style with
@@ -21,7 +21,6 @@ import { classUses, faces, styleRows, subsetNames, weights } from "./type-values
 // truncation, do and don't, rules. Sizes come from globals.css and
 // Tailwind's theme, faces from layout.tsx, uses from src, at build time.
 
-const words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"]
 
 // The styles the bookings piece is built from, in the frame's order.
 const pieceStyles = ["small", "small-medium", "body", "medium", "page-title", "figure"]
@@ -209,7 +208,7 @@ function TypePage() {
   const reading = rows.find(({ key }) => key === "reading")
   const shown = pieceStyles.flatMap((key) => rows.filter((row) => row.key === key))
   const shownWeights = new Set(shown.map(({ weight }) => weight))
-  const appSizes = [...new Set([body?.px, small?.px])].join(" and ")
+  const appSizes = [...new Set([small?.px, body?.px])].map((px) => `${px}px`).join(" and ")
   const weightWords = weightList.join(" and ")
   const subsets = (inter?.subsets ?? []).map((name) => subsetNames[name] ?? name).join(" and ")
 
@@ -217,7 +216,7 @@ function TypePage() {
     <FoundationPage>
       <PageHead
         title="Type"
-        intro={`Inter for words, Geist Mono for code. Two weights, ${weightWords}. ${words[rows.length] ?? rows.length} styles exist, but app screens are built from two sizes, ${appSizes}; the rest are for titles, figures and heroes.`}
+        intro={`Inter for text, Geist Mono for code. Weights ${weightWords}. App screens use two sizes, ${appSizes}. The rest are for titles, figures and heroes.`}
         facts={[
           { label: "Faces", value: faces().map(({ name }) => name).join(", ") },
           { label: "Weights", value: weightList.join(", ") },
@@ -226,7 +225,7 @@ function TypePage() {
       />
 
       <MarkScope>
-        <Section title="In a real piece" caption="A bookings page header, two stat cards and a table. Hover a style to find it.">
+        <Section title="In a real piece">
           <ListAndStage
             list={
               <SideList
@@ -253,7 +252,7 @@ function TypePage() {
 
       <Section
         title="Styles"
-        caption="Every style in globals.css and the classes that make the rest. Uses count class strings in src. Click a class to copy it."
+        caption="Click a class to copy."
       >
         <SpecTable
           columns={[
@@ -302,7 +301,7 @@ function TypePage() {
               face: inter,
               className: "font-sans",
               lines: ["ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz", "0123456789 € £ % & ( ) ? !", "ã ç é õ ü ß ø"],
-              text: `Words: every label, title and paragraph. ${subsets}, ${weightWords} only.`,
+              text: `Labels, titles and paragraphs. ${subsets}. ${weightWords} only.`,
             },
             {
               face: mono,
@@ -313,7 +312,7 @@ function TypePage() {
                 "0123456789 { } [ ] < > = /",
                 `--size-row: ${size["size-row"]}px;`,
               ],
-              text: `Code and tokens. ${classUses("font-mono")} uses of font-mono: code blocks, the copy field, chart values, key hints, the licences, the clock and a booking reference.`,
+              text: "Code, tokens, key hints and chart values.",
             },
           ].map(({ face, className, lines, text }) => (
             <Panel key={face?.name} className="gap-5 pb-10">
@@ -337,12 +336,12 @@ function TypePage() {
         </div>
       </Section>
 
-      <Section title="Numbers" caption="Anything that is counted, priced or compared uses tabular figures.">
+      <Section title="Numbers" caption="Counted, priced or compared values use tabular figures.">
         <div className="grid gap-6 md:grid-cols-2">
           <figure className="flex min-w-0 flex-col gap-3">
             <Figures tabular={false} />
             <figcaption className="text-sm leading-5 text-muted-foreground">
-              Proportional, the Inter default. The ones are narrow, so columns wobble.
+              Proportional (Inter default). Columns do not line up.
             </figcaption>
           </figure>
           <figure className="flex min-w-0 flex-col gap-3">
@@ -350,14 +349,14 @@ function TypePage() {
             <figcaption className="flex items-baseline gap-4 text-sm leading-5 text-muted-foreground">
               <code className="shrink-0 font-mono text-xs">tabular-nums</code>
               <span>
-                Every figure is one width, so columns line up and live values do not jitter. {classUses("tabular-nums")} uses.
+                Fixed width. Columns line up and live values do not jitter.
               </span>
             </figcaption>
           </figure>
         </div>
       </Section>
 
-      <Section title="Truncation" caption="Long text gives way, the layout does not. Cut where lines repeat: the end of a title, the middle of a file name, the start of a path. Never wrap a button or a tab.">
+      <Section title="Truncation" caption="Truncate text in rows: the end of a title, the middle of a file name, the start of a path. Never wrap or cut a button or tab label.">
         <div className="grid gap-6 md:grid-cols-3">
           <Panel className="gap-4">
             <p className="text-xs text-muted-foreground">One line, full text on hover</p>
@@ -367,7 +366,7 @@ function TypePage() {
             </div>
             <div className="flex flex-col gap-1">
               <code className="font-mono text-xs text-muted-foreground">TruncateLine</code>
-              <p className="text-xs text-muted-foreground">When cut, a Tooltip shows the rest and the line joins the Tab order.</p>
+              <p className="text-xs text-muted-foreground">When cut, a Tooltip shows the full text and the line becomes focusable.</p>
             </div>
           </Panel>
           <Panel className="gap-4">
@@ -378,7 +377,7 @@ function TypePage() {
             </Truncate>
             <div className="flex flex-col gap-1">
               <code className="font-mono text-xs text-muted-foreground">Truncate lines={"{2}"}</code>
-              <p className="text-xs text-muted-foreground">Show more appears only when the text is longer.</p>
+              <p className="text-xs text-muted-foreground">Show more appears only when text overflows.</p>
             </div>
           </Panel>
           <Panel className="gap-4">
@@ -393,30 +392,30 @@ function TypePage() {
             <div className="flex flex-col gap-1">
               <code className="font-mono text-xs text-muted-foreground">truncate</code>
               <p className="text-xs text-muted-foreground">
-                {classUses("truncate")} uses, on rows, names, titles and field values. Button and Tabs never cut their label.
+                Rows, names, titles and field values.
               </p>
             </div>
           </Panel>
         </div>
       </Section>
 
-      <Section title="Do and don't" caption="Hierarchy comes from weight and colour, not from size, case or more weights.">
+      <Section title="Do and don't" caption="Build hierarchy with weight and colour, not size, case or extra weights.">
         <DoDont
           stageClassName="h-64"
           doDemo={<CancelCard />}
-          doText="Title at 13 medium, the description in muted 13, buttons at 13 medium. One size does it."
+          doText="Title 13px medium, description 13px muted, buttons 13px medium. One size."
           dontDemo={<CancelCard dont />}
-          dontText="Three sizes, four weights, caps with tracking and italics inside a card. The eye has nowhere to land, and 600, 700 and 800 are not part of the system."
+          dontText="Three sizes, four weights, tracked caps and italics in one card. 600, 700 and 800 are not part of the system."
         />
       </Section>
 
       <Rules
         items={[
-          `Use ${body?.px} for reading and ${small?.px} for meta. Reach for a bigger style only for a figure or a hero.`,
-          `Reading, ${reading?.px} on ${reading?.line}, for text of two lines or more.`,
-          "Two weights. 500 marks what you act on or scan for; 400 is everything else.",
-          "Secondary text is muted-foreground, never a smaller size of the same thing.",
-          "Tabular figures for anything in a column or anything that changes live.",
+          `${body?.px}px for body, ${small?.px}px for meta. Larger styles only for figures and heroes.`,
+          `Reading (${reading?.px}px on ${reading?.line}px) for text of two lines or more.`,
+          "Two weights. 500 for what you act on or scan for, 400 for everything else.",
+          "Secondary text is muted-foreground, never a smaller size.",
+          "Tabular figures for columns and live values.",
         ]}
       />
     </FoundationPage>

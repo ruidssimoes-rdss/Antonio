@@ -28,11 +28,10 @@ import { Toaster, createToastManager } from "@/components/ui/toast"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { Row } from "@/app/library/demos/row"
 
-// Overlay entrances, the rule (Batch 14, from the Batch 11 lab, Rui's pick
-// A). The real pieces: every popup grows from its trigger (growFromTrigger in
-// use-genie.ts), Dialog opens in 150 beside them, and toasts pour out of the
-// bottom right corner and slide back out to the right (toast.tsx). Reduced
-// motion fades only.
+// Overlay entrances, with the real pieces: every popup scales from its trigger
+// (growFromTrigger in use-genie.ts), Dialog fades over the scrim, and toasts
+// enter from the bottom right corner and slide back out to the right
+// (toast.tsx). Reduced motion fades only.
 
 function OverlayPopover() {
   return (
@@ -143,6 +142,15 @@ function OverlayToasts() {
   )
 }
 
+// The decision rule: which entrance each kind of overlay takes.
+const entrances = [
+  ["Menus", "Genie."],
+  ["Popups", "Scale from their trigger."],
+  ["Tooltips", "Scale and fade, on glass."],
+  ["Dialogs", "Fade over the scrim."],
+  ["Toasts", "Enter from the corner."],
+] as const
+
 // One rule as a demo row: its name at the left, what it does above the pieces.
 function Rule({ name, detail, children }: { name: string; detail: string; children: ReactNode }) {
   return (
@@ -158,26 +166,36 @@ function Rule({ name, detail, children }: { name: string; detail: string; childr
 function OverlayEntrancesStage() {
   return (
     <>
+      <Row label="Which entrance">
+        <dl className="grid w-full grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-6 text-sm">
+          {entrances.map(([kind, how]) => (
+            <div key={kind} className="col-span-2 grid grid-cols-subgrid border-t border-border py-2 first:border-t-0">
+              <dt className="font-medium">{kind}</dt>
+              <dd className="text-muted-foreground">{how}</dd>
+            </div>
+          ))}
+        </dl>
+      </Row>
       <Rule
-        name="Popups grow from their trigger"
-        detail="Scale from 0.96 and fade, 150 on the even curve; out in 100. Origin at the trigger. Every popup that opens from a trigger: Popover, Hover Card, Tooltip, Select, Combobox, the pickers, Context Menu, Inline Select and Navigation Menu. Menus keep the Genie."
+        name="Popups scale from their trigger"
+        detail="Scale from 0.96 and fade, 150ms on the even curve, out in 100ms. Origin at the trigger. Every popup that opens from a trigger: Popover, Hover Card, Tooltip, Select, Combobox, the pickers, Context Menu, Inline Select and Navigation Menu. Menus keep the Genie."
       >
         <OverlayPopover />
         <OverlayHoverCard />
         <OverlayTooltip />
         <OverlaySelect />
       </Rule>
-      <Rule name="Dialog opens in 150" detail="Dialog and Alert Dialog fade and grow in over 150 and leave in 100.">
+      <Rule name="Dialogs fade over the scrim" detail="Dialog and Alert Dialog fade only, no scale: in 150ms, out 100ms.">
         <OverlayDialog />
       </Rule>
       <Rule
-        name="Toasts pour out of the corner"
-        detail="A small Genie out of the bottom right corner on two springs, settled by about 250, no overshoot; the stack peels on the same spring. Timed out or closed, a toast slides back out to the right, 300 on the even curve, fading over the last 150; a swiped one keeps going the way it was swiped."
+        name="Toasts enter from the corner"
+        detail="A small Genie from the bottom right corner on two springs, settled in about 250ms, no overshoot. The stack peels on the same spring. Timed out or closed, a toast slides out to the right, 300ms on the even curve, fading over the last 150ms. A swiped toast keeps going the way it was swiped."
       >
         <OverlayToasts />
       </Rule>
       <Row>
-        <p className="text-sm text-muted-foreground">Reduced motion: every one of them only fades.</p>
+        <p className="text-sm text-muted-foreground">Reduced motion: all of them only fade.</p>
       </Row>
     </>
   )

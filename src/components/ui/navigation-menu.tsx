@@ -72,7 +72,7 @@ function NavigationMenuItem({
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted data-open:bg-muted"
+  "group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted data-open:bg-muted"
 )
 
 function NavigationMenuTrigger({
@@ -104,7 +104,7 @@ function NavigationMenuContent({
       ref={hover}
       data-slot="navigation-menu-content"
       className={cn(
-        "relative data-ending-style:data-activation-direction=left:translate-x-[50%] data-ending-style:data-activation-direction=right:translate-x-[-50%] data-starting-style:data-activation-direction=left:translate-x-[-50%] data-starting-style:data-activation-direction=right:translate-x-[50%] h-full w-auto p-1.5 transition-[opacity,transform,translate] duration-move ease-drum motion-reduce:transition-opacity motion-reduce:[--tw-enter-translate-x:0] motion-reduce:[--tw-exit-translate-x:0] motion-reduce:[--tw-enter-scale:1] motion-reduce:[--tw-exit-scale:1] group-data-[viewport=false]/navigation-menu:rounded-xl group-data-[viewport=false]/navigation-menu:border group-data-[viewport=false]/navigation-menu:border-popover-border group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:shadow-paper group-data-[viewport=false]/navigation-menu:duration-move data-ending-style:opacity-0 data-starting-style:opacity-0 data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 data-[motion^=from-]:animate-in data-[motion^=from-]:fade-in data-[motion^=to-]:animate-out data-[motion^=to-]:fade-out **:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none group-data-[viewport=false]/navigation-menu:data-open:animate-in group-data-[viewport=false]/navigation-menu:data-open:fade-in-0 group-data-[viewport=false]/navigation-menu:data-open:zoom-in-95 group-data-[viewport=false]/navigation-menu:data-closed:animate-out group-data-[viewport=false]/navigation-menu:data-closed:fade-out-0 group-data-[viewport=false]/navigation-menu:data-closed:zoom-out-95",
+        "relative data-ending-style:data-activation-direction=left:translate-x-[50%] data-ending-style:data-activation-direction=right:translate-x-[-50%] data-starting-style:data-activation-direction=left:translate-x-[-50%] data-starting-style:data-activation-direction=right:translate-x-[50%] h-full w-auto p-1.5 transition-[opacity,transform,translate] duration-move ease-drum motion-reduce:transition-opacity group-data-[viewport=false]/navigation-menu:rounded-xl group-data-[viewport=false]/navigation-menu:border group-data-[viewport=false]/navigation-menu:border-popover-border group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:shadow-paper group-data-[viewport=false]/navigation-menu:duration-move data-ending-style:opacity-0 data-starting-style:opacity-0 **:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none",
         className
       )}
       {...props}
@@ -132,13 +132,15 @@ function NavigationMenuPositioner({
         align={align}
         alignOffset={alignOffset}
         className={cn(
-          "isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-move ease-drum data-instant:transition-none data-[side=bottom]:before:-top-2.5 data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0",
+          "isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) data-[side=bottom]:before:-top-2.5 data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0",
           className
         )}
         {...props}
       >
         {/* Grows from its trigger as growFromTrigger (use-genie.ts) does, in
-            transitions, since the panel also resizes between items (300, drum). */}
+            transitions, since the panel also resizes between items (300, drum).
+            Moving between triggers, the panel takes its new place at once and
+            only its size and content move: no top or left animates. */}
         <NavigationMenuPrimitive.Popup className="data-[ending-style]:easing-[ease] xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-xl border border-popover-border bg-popover text-popover-foreground shadow-paper [transition:opacity_var(--duration-quick)_var(--ease-even),scale_var(--duration-quick)_var(--ease-even),transform_var(--duration-move)_var(--ease-drum),translate_var(--duration-move)_var(--ease-drum),width_var(--duration-move)_var(--ease-drum),height_var(--duration-move)_var(--ease-drum)] outline-none motion-reduce:transition-opacity data-ending-style:opacity-0 data-ending-style:[transition-duration:var(--duration-overlay)] data-starting-style:opacity-0 motion-safe:data-ending-style:scale-[.96] motion-safe:data-starting-style:scale-[.96]">
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
         </NavigationMenuPrimitive.Popup>
@@ -155,7 +157,7 @@ function NavigationMenuLink({
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "relative flex items-center gap-2 rounded-lg p-2 text-sm transition-all not-in-data-[slot=navigation-menu-content]:whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-md data-active:bg-selected [&_svg:not([class*='size-'])]:size-4",
+        "relative flex items-center gap-2 rounded-lg p-2 text-sm transition not-in-data-[slot=navigation-menu-content]:whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-md data-active:bg-selected [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...asChild(props)}

@@ -6,7 +6,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  // The Motion foundation became the Motion section's first page. 3.0.0
+  // The Motion foundation became the Motion section's first page; Marks and
+  // Elevation became Selection and Surfaces. 3.0.0
   // folded or moved five Library pages; their old addresses (and .md) follow.
   async redirects() {
     const moved: [string, string][] = [
@@ -18,6 +19,19 @@ const nextConfig: NextConfig = {
     ];
     return [
       { source: "/foundations/motion", destination: "/motion/curves-and-timings", permanent: true },
+      { source: "/foundations/marks", destination: "/foundations/selection", permanent: true },
+      { source: "/foundations/marks.md", destination: "/foundations/selection.md", permanent: true },
+      { source: "/foundations/elevation", destination: "/foundations/surfaces", permanent: true },
+      { source: "/foundations/elevation.md", destination: "/foundations/surfaces.md", permanent: true },
+      ...[
+        ["day-and-night", "theme-switch"],
+        ["tooltip-drop-in", "tooltip"],
+        ["ticks-ripple", "scroll-wave"],
+        ["sidebar-give-back", "sidebar-reflow"],
+      ].flatMap(([from, to]) => [
+        { source: `/motion/${from}`, destination: `/motion/${to}`, permanent: true },
+        { source: `/motion/${from}.md`, destination: `/motion/${to}.md`, permanent: true },
+      ]),
       ...moved.flatMap(([source, destination]) => [
         { source, destination, permanent: true },
         { source: `${source}.md`, destination: `${destination}.md`, permanent: true },

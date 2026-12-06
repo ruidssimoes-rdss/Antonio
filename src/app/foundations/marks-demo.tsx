@@ -49,7 +49,7 @@ function MarksRealPiece() {
     <MarkScope>
       <ListAndStage
         list={
-          <SideList lead="A Switch that acts now, a parent Checkbox showing some, and a Radio pair, saved together.">
+          <SideList>
             {rows.map((row) => (
               <SideRow key={row.mark} mark={row.mark} className="flex items-baseline justify-between gap-3 py-2.5">
                 <span>{row.name}</span>

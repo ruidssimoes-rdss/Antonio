@@ -74,7 +74,7 @@ const items: LightboxItem[] = [
 function LightboxDemo() {
   return (
     <Lightbox items={items}>
-      <Row label="Images and a PDF page, click to open">
+      <Row label="Images and a PDF page">
         {scenes.map((scene, index) => (
           <LightboxTrigger key={items[index].id} index={index} aria-label={`Open ${items[index].title}`}>
             <Plate scene={scene} className="w-40 rounded-none" />

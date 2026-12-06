@@ -131,8 +131,8 @@ function Density() {
   const shipped = sizeSource("size-row")
   const shares =
     size["size-row"] === heights.default
-      ? `As shipped. Rows share the ${heights.default} of the controls, so a row and a button line up.`
-      : `As shipped. Rows are ${size["size-row"]}, the controls ${heights.default}.`
+      ? `Default. Rows match the ${heights.default}px control height.`
+      : `Default. Rows are ${size["size-row"]}, the controls ${heights.default}px.`
   const figure = (style: CSSProperties | undefined, value: string, text: string) => (
     <figure className="flex min-w-0 flex-col gap-3">
       <Stage>
@@ -152,7 +152,7 @@ function Density() {
       {figure(
         { "--size-row": compactRow } as CSSProperties,
         compactRow,
-        "A compact density is one token away: every menu, select and combobox row follows."
+        "Compact. One token changes every menu, select and combobox row."
       )}
     </div>
   )
@@ -193,13 +193,13 @@ function SizePage() {
   const hit = hitArea()
   const def = heights.default
   const list = steps.map(({ px }) => px)
-  const listWords = (values: number[]) => `${values.slice(0, -1).join(", ")} and ${values.at(-1)}`
+  const listWords = (values: number[]) => `${values.slice(0, -1).map((v) => `${v}px`).join(", ")} and ${values.at(-1)}px`
 
   return (
     <FoundationPage>
       <PageHead
         title="Size"
-        intro={`${words[steps.length] ?? steps.length} control heights. ${def} is the default, and everything in one row shares it. Every other fixed size has a name, so a density mode can change it in one place.`}
+        intro={`${words[steps.length] ?? steps.length} control heights. ${def}px is the default, shared by everything in a row. Other fixed sizes are named tokens.`}
         facts={[
           { label: "Default", value: `${def}, h-${def / 4}` },
           { label: "Heights", value: list.join(", ") },
@@ -208,14 +208,14 @@ function SizePage() {
       />
 
       <MarkScope>
-        <Section title="In a real piece" caption="Measured from the page. Hover a height to see what shares it.">
+        <Section title="In a real piece">
           <Stage className="justify-start py-13">
             <RealPiece />
           </Stage>
         </Section>
       </MarkScope>
 
-      <Section title="Control heights" caption="Buttons, inputs and tabs come in these four. Uses count the h class in src.">
+      <Section title="Control heights" caption="Buttons, inputs and tabs.">
         <SpecTable
           columns={[{ label: "Height" }, { label: "Class" }, { label: "Step" }, { label: "Job", wide: true }, { label: "Uses", align: "end" }]}
         >
@@ -249,8 +249,7 @@ function SizePage() {
               none
             </SpecCell>
             <SpecCell wide className="text-muted-foreground">
-              Not a control height. Used by table heads, a sparkline and two drawings, and by two controls that break the rule:
-              Navigation Menu&apos;s trigger and Inline Edit&apos;s title.
+              Not a control height. For table heads and charts.
             </SpecCell>
             <SpecCell mono align="end" className="text-muted-foreground">
               {off.map(({ uses }) => uses).join(", ")}
@@ -259,7 +258,7 @@ function SizePage() {
         </SpecTable>
       </Section>
 
-      <Section title="Named sizes" caption="Read with the variable form, h-(--size-row). Click to copy.">
+      <Section title="Named sizes" caption="Use the variable form: h-(--size-row). Click to copy.">
         <SpecTable columns={[{ label: "Token" }, { label: "Value" }, { label: "Job", wide: true }, { label: "Uses", align: "end" }]}>
           {groups.map(({ label, rows }) => [
             <SpecGroup key={label} label={label} span={4} />,
@@ -285,7 +284,7 @@ function SizePage() {
         </SpecTable>
       </Section>
 
-      <Section title="Hit targets" caption="Small marks get a bigger invisible area, so they are easy to hit without looking bigger.">
+      <Section title="Hit targets" caption="Small marks get a larger invisible hit area.">
         <div className="grid gap-6 md:grid-cols-3">
           <HitTarget name="Checkbox" of="[data-slot=checkbox]" note={<code className="font-mono text-xs text-muted-foreground">{hit.classes}</code>}>
             <Checkbox defaultChecked aria-label="Paid" />
@@ -295,8 +294,7 @@ function SizePage() {
             of="[data-slot=switch]"
             note={
               <p className="text-xs text-muted-foreground">
-                {hit.switchToo ? "The same invisible after: area." : "No after: area."}
-                {hit.radioToo ? " Radio does it too." : ""}
+                {hit.switchToo ? (hit.radioToo ? "Same invisible hit area as Radio." : "Same invisible hit area.") : "No invisible hit area."}
               </p>
             }
           >
@@ -305,7 +303,7 @@ function SizePage() {
           <HitTarget
             name="Icon button"
             of="[data-slot=button]"
-            note={<p className="text-xs text-muted-foreground">Above the 24 minimum of WCAG 2.2. Below 44, so on touch keep 8 between targets.</p>}
+            note={<p className="text-xs text-muted-foreground">Above the 24px WCAG 2.2 minimum. Below 44px, so keep 8px between touch targets.</p>}
           >
             <Button variant="secondary" size="icon" aria-label="More">
               <MoreHorizontalIcon />
@@ -318,22 +316,22 @@ function SizePage() {
         <Density />
       </Section>
 
-      <Section title="Do and don't" caption="Controls that sit in one row are one height.">
+      <Section title="Do and don't">
         <DoDont
           stageClassName="h-auto"
           doDemo={<ControlRow />}
-          doText={`Input, select and button at ${def}. Their text and edges line up across the row.`}
+          doText={`Input, select and button at ${def}px. Text and edges line up.`}
           dontDemo={<ControlRow wrong />}
-          dontText={`${listWords([classPx(dont.input), heights.sm, classPx(dont.button)])} side by side. The baselines drift, and ${classPx(dont.button)} is not a control height.`}
+          dontText={`${listWords([classPx(dont.input), heights.sm, classPx(dont.button)])} in one row. Baselines drift, and ${classPx(dont.button)}px is not a control height.`}
         />
       </Section>
 
       <Rules
         items={[
-          `Start at ${def}. Go to ${heights.sm} or ${heights.xs} only inside dense panels, and to ${heights.lg} only for the one main action.`,
+          `Default to ${def}px. Use ${heights.sm}px or ${heights.xs}px only in dense panels, ${heights.lg}px only for the main action.`,
           "Everything in one row is one height.",
-          "A fixed size that is not a control height gets a --size token with its job, never a number in a class.",
-          "Small marks keep their after: hit area. Do not remove it to fix a layout.",
+          "Other fixed sizes get a named --size token, never a raw number in a class.",
+          "Never remove a small mark's after: hit area to fix a layout.",
         ]}
       />
     </FoundationPage>

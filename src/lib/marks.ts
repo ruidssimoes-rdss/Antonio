@@ -185,7 +185,7 @@ const marks: Mark[] = [
     "library/table",
     // Every block: the sidebar shade, the token changes.
     // Foundations and Motion pages that changed.
-    "motion/day-and-night",
+    "motion/theme-switch",
   ]),
   // Rui's Batch 12 review notes (113 to 133) and the Card lab. These replace
   // Batch 11's entries for the same pages.
@@ -201,7 +201,7 @@ const marks: Mark[] = [
     "library/context-menu",
     "library/tags-input",
     "motion/genie",
-    "motion/tooltip-drop-in",
+    "motion/tooltip",
     "motion/curves-and-timings",
     "motion/reduced-motion",
     // Part 3: the new Motion icon and its gesture.
@@ -296,7 +296,7 @@ const marks: Mark[] = [
   // replace the Batch 32 updated entries. Layout keeps its Batch 32 New.
   ...batch34("updated", [
     "foundations/icons",
-    "foundations/elevation",
+    "foundations/surfaces",
   ]),
   // Batch 35: the Right panels block.
   ...batch35("new", ["blocks/right-panels"]),
@@ -313,7 +313,7 @@ const marks: Mark[] = [
     "foundations/type",
     "foundations/spacing",
     "foundations/states",
-    "foundations/marks",
+    "foundations/selection",
     "foundations/day-and-night",
     "foundations/size",
     "foundations/focus",
@@ -481,6 +481,8 @@ const marks: Mark[] = [
   ...post3("updated", ["library/empty", "library/error-state", "blocks/empty-states"]),
   // Audit: checked and invalid marks keep the red edge; shadows to the tokens.
   ...audit("updated", ["library/checkbox", "library/radio-group", "library/sheet", "library/toast", "library/tabs", "library/tooltip"]),
+  // Motion fixes: popups reverse, quicker exits, Hover Card warm-up, group titles.
+  ...audit("updated", ["library/popover", "library/hover-card", "library/navigation-menu", "library/app-shell", "motion/overlay-entrances"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

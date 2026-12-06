@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "brand-mark",
   "title": "Brand Mark",
-  "description": "An app's logo on a Primary square, so the brand layer colours it. 32, or 40 for a screen that stands alone.",
+  "description": "An app's logo on a Primary square in the brand colour. 32px, or 40px on a standalone screen.",
   "dependencies": [
     "cn@^0.5.2"
   ],

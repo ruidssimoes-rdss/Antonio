@@ -1,11 +1,10 @@
-// The overview's Grid or List choice, set before paint: a stored List shows
-// List at once; with nothing stored it is Grid.
-const libraryViewScript = `try{if(localStorage.getItem("antonio:library-view")==="list")document.documentElement.dataset.libraryView="list"}catch(e){}`
+import { viewChoiceScript } from "@/app/view-choice"
 
+// The overview's Grid or List choice, set before paint (view-choice.ts).
 export default function LibraryLayout({ children }: LayoutProps<"/library">) {
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: libraryViewScript }} />
+      <script dangerouslySetInnerHTML={{ __html: viewChoiceScript }} />
       {children}
     </>
   )

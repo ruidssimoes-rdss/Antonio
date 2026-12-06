@@ -277,7 +277,7 @@ function SpringsStage() {
   const slider = useRef<HTMLDivElement>(null)
 
   // The Switch goes on and back off; the Slider's thumb is held, dragged past
-  // the end of the track and let go.
+  // the end of the track and released.
   useReplay(() => {
     const stopSwitch = schedule([
       [0, () => setOn(true)],
@@ -356,7 +356,7 @@ function DayAndNightStage() {
   })
 
   return (
-    <Part label="The header's Day and Night button">
+    <Part label="Theme toggle in the header">
       <span ref={toggle} className="inline-flex rounded-md border border-border">
         <ThemeToggle />
       </span>
@@ -461,7 +461,7 @@ function DrumStage() {
   )
 }
 
-// Tooltip grow ---------------------------------------------------------------
+// Tooltip -------------------------------------------------------------------
 
 function TooltipStage() {
   const [open, setOpen] = useState(false)
@@ -518,7 +518,7 @@ function TicksStage({ names }: { names: string[] }) {
   )
 }
 
-// Sidebar give back ----------------------------------------------------------
+// Sidebar reflow ------------------------------------------------------------
 
 const navRows = [
   { title: "Overview", icon: HomeIcon, active: true },
@@ -658,7 +658,7 @@ function ResizableStage() {
         </div>
         <div className="flex items-center gap-3">
           <p className="flex-1 text-xs text-muted-foreground">
-            Let go near the same width three times. The edge then holds there; a short pause lets go.
+            Release near the same width three times and the edge snaps there. Pause 300ms to release it.
           </p>
           <span className="text-xs text-muted-foreground tabular-nums">{width === null ? "" : `${width}px`}</span>
           <Button variant="ghost" size="sm" onClick={() => forgetLearnedWidths(snapGroup)}>
@@ -711,19 +711,25 @@ const slides = [
   { name: "Payouts", description: "Paid to instructors on Fridays." },
 ]
 
-// What each moving thing does with reduced motion on, from CLAUDE.md and the code.
+// The three layers, then what each moving thing does with reduced motion on.
+const reducedLayers = [
+  ["CSS", "Fades only. No travel or scale."],
+  ["View Transitions", "An instant swap. No circle."],
+  ["Canvas and WebGL", "One still frame, never a blank box."],
+] as const
+
 const reducedRules = [
   ["Moving highlights", "Tabs, Toggle Group and Segmented Control jump to the pick; list hover fades in place."],
-  ["Content entering and leaving", "Only fades: 150 in, 100 out."],
-  ["Genie", "No shape: menus fade in 150 and out 100."],
+  ["Content entering and leaving", "Only fades: 150ms in, 100ms out."],
+  ["Genie", "No shape: menus fade in 150ms and out 100ms."],
   ["Springs", "Off: no Slider thumb spring, swaying tag or rubber stretch, no Switch squish."],
-  ["Day and Night", "The theme swaps at once, no circle."],
+  ["Theme switch", "The theme swaps at once, no circle."],
   ["Page transitions", "Slides become fades."],
-  ["Overlays growing", "The fade stays, the grow from 0.96 goes."],
-  ["Spinners", "The same look, slowed to a 3s cycle."],
-  ["Drum", "Only the active word shows; nothing rolls, nothing blurs."],
+  ["Overlays scaling", "The fade stays, the scale from 0.96 goes."],
+  ["Spinners", "The same variant, slowed to a 3s cycle."],
+  ["Drum", "Only the active item shows. Nothing rolls or blurs."],
   ["Scroll wave", "Shows while scrolling, with no ripple and no easing."],
-  ["Sidebar give back, preview width, code panel", "Jump to the new size."],
+  ["Sidebar reflow, preview width, code panel", "Jump to the new size."],
   ["Sidebar scroll to the current page", "Placed at once, no glide."],
   ["Library tiles", "Do not wake: the miniature stays still on hover and focus."],
 ] as const
@@ -815,10 +821,20 @@ function ReducedMotionStage() {
 
   return (
     <>
+      <Row label="Three layers">
+        <dl className="grid w-full grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-6 text-sm">
+          {reducedLayers.map(([layer, what]) => (
+            <div key={layer} className="col-span-2 grid grid-cols-subgrid border-t border-border py-2 first:border-t-0">
+              <dt className="font-medium">{layer}</dt>
+              <dd className="text-muted-foreground">{what}</dd>
+            </div>
+          ))}
+        </dl>
+      </Row>
       <Part label="Switch: squish, or a plain move">
         <Switch aria-label="Weather hold" checked={on} onCheckedChange={setOn} />
       </Part>
-      <Part label="Select: grows, or a fade">
+      <Part label="Select: scales, or a fade">
         <Select value={school} onValueChange={setSchool} open={open} onOpenChange={setOpen}>
           <SelectTrigger aria-label="School" className="w-48">
             <SelectValue />

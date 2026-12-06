@@ -48,8 +48,14 @@ import { DayAndNightPage } from "./day-and-night-page"
 import { theme } from "./theme"
 import { TypePage, typeSizeCount } from "./type-page"
 
+type FoundationGroup = "Visual" | "Geometry" | "Interaction"
+
+// The sidebar and overview order, by layer.
+const foundationGroups: FoundationGroup[] = ["Visual", "Geometry", "Interaction"]
+
 type Foundation = {
   slug: string
+  group: FoundationGroup
   name: string
   icon: IconComponent
   why: string
@@ -116,111 +122,123 @@ const dayAndNightCode = `/* The root carries .dark (Night) or .theme-light (Day)
 const foundations: Foundation[] = [
   {
     slug: "colour",
+    group: "Visual",
     name: "Colour",
     icon: PaletteIcon,
-    why: "One warm grey scale, plus red, the status colours and cobalt.",
+    why: "Warm grey scale, status colours and cobalt.",
     Art: ColourArt,
     Page: ColourPage,
     code: code.colour,
   },
   {
+    slug: "day-and-night",
+    group: "Visual",
+    name: "Day and Night",
+    icon: MoonIcon,
+    why: "Night never goes lighter than step 300.",
+    Art: DayAndNightArt,
+    Page: DayAndNightPage,
+    code: dayAndNightCode,
+  },
+  {
     slug: "type",
+    group: "Visual",
     name: "Type",
     icon: TypeIcon,
-    why: `Inter in ${typeSizeCount()} sizes, Geist Mono for code, weights 400 and 500.`,
+    why: `Inter in ${typeSizeCount()} sizes, Geist Mono for code. 400 and 500.`,
     Art: TypeArt,
     Page: TypePage,
     code: code.type,
   },
   {
+    slug: "icons",
+    group: "Visual",
+    name: "Icons",
+    icon: GridViewIcon,
+    why: "One set, 16px grid, 1.4px stroke at every size.",
+    Art: IconsArt,
+    Page: IconsPage,
+    code: iconsCode,
+  },
+  {
+    slug: "selection",
+    group: "Visual",
+    name: "Selection",
+    icon: CheckboxCheckedIcon,
+    why: "Checkbox, Radio and Switch.",
+    Art: MarksArt,
+    Page: MarksPage,
+    code: marksCode,
+  },
+  {
     slug: "size",
+    group: "Geometry",
     name: "Size",
     icon: ButtonIcon,
-    why: "Four control heights, 28 the default.",
+    why: "Four control heights. 28px is the default.",
     Art: SizeArt,
     Page: SizePage,
     code: `${code.size}\n\n/* Named sizes */\n${code.sizes}`,
   },
   {
-    slug: "corners",
-    name: "Corners",
-    icon: CropRatioIcon,
-    why: `${corners.count} steps, ${corners.min} to ${corners.max}. Outer equals inner plus padding.`,
-    Art: CornersArt,
-    Page: CornersPage,
-    code: code.radius,
-  },
-  {
     slug: "spacing",
+    group: "Geometry",
     name: "Spacing",
     icon: HorizontalRuleIcon,
-    why: "4px a step: the class number times 4.",
+    why: "4px steps. The class number times 4.",
     Art: SpacingArt,
     Page: SpacingPage,
     code: spacingCode(),
   },
   {
+    slug: "corners",
+    group: "Geometry",
+    name: "Corners",
+    icon: CropRatioIcon,
+    why: `${corners.count} radii, ${corners.min}px to ${corners.max}px. Outer is inner plus padding.`,
+    Art: CornersArt,
+    Page: CornersPage,
+    code: code.radius,
+  },
+  {
     slug: "layout",
+    group: "Geometry",
     name: "Layout",
     icon: LayoutDashboardIcon,
-    why: "The page width, breakpoints and App Shell's regions.",
+    why: "Page width, breakpoints and App Shell regions.",
     Art: LayoutArt,
     Page: LayoutPage,
     code: code.layout,
   },
   {
+    slug: "surfaces",
+    group: "Geometry",
+    name: "Surfaces",
+    icon: LayersIcon,
+    why: "Flat, paper for floating, scrim for dialogs.",
+    Art: ElevationArt,
+    Page: ElevationPage,
+    code: elevationCode,
+  },
+  {
     slug: "states",
+    group: "Interaction",
     name: "States",
     icon: CircleDashedIcon,
-    why: "Hover and pressed shift tone. Rings only for focus and errors.",
+    why: "Tone shifts for state. Rings for focus and errors only.",
     Art: StatesArt,
     Page: StatesPage,
     code: code.variants,
   },
   {
     slug: "focus",
+    group: "Interaction",
     name: "Focus",
     icon: CircleDotIcon,
-    why: "Keyboard focus gets an outline, fields a halo.",
+    why: "Keyboard gets an outline. Fields get a halo.",
     Art: FocusArt,
     Page: FocusPage,
     code: code.focus,
-  },
-  {
-    slug: "marks",
-    name: "Marks",
-    icon: CheckboxCheckedIcon,
-    why: "One solid square mark, one ring, one Switch.",
-    Art: MarksArt,
-    Page: MarksPage,
-    code: marksCode,
-  },
-  {
-    slug: "icons",
-    name: "Icons",
-    icon: GridViewIcon,
-    why: "One icon set, 16 grid, strokes always 1px.",
-    Art: IconsArt,
-    Page: IconsPage,
-    code: iconsCode,
-  },
-  {
-    slug: "elevation",
-    name: "Elevation",
-    icon: LayersIcon,
-    why: "Flat, paper when floating, a scrim behind dialogs.",
-    Art: ElevationArt,
-    Page: ElevationPage,
-    code: elevationCode,
-  },
-  {
-    slug: "day-and-night",
-    name: "Day and Night",
-    icon: MoonIcon,
-    why: "Night is never brighter than 300.",
-    Art: DayAndNightArt,
-    Page: DayAndNightPage,
-    code: dayAndNightCode,
   },
 ]
 
@@ -228,4 +246,5 @@ function getFoundation(slug: string) {
   return foundations.find((foundation) => foundation.slug === slug)
 }
 
-export { foundations, getFoundation }
+export { foundationGroups, foundations, getFoundation }
+export type { FoundationGroup }

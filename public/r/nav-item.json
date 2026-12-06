@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "nav-item",
-  "title": "Nav item",
+  "title": "Nav Item",
   "description": "A link in a side list, with an optional icon, count and nested links.",
   "dependencies": [
     "@base-ui/react@^1.9.0",

@@ -226,7 +226,7 @@ function DoDont({
   )
 }
 
-// Rules and "In the code" notes: two columns, 24 apart, read across; a rule
+// Rules: two columns, 24 apart, read across; a rule
 // on top of each column and under each item, items 12 top and bottom, a
 // mono 12 quiet number (or letter) in a 24 column, the sentence 13 on 20.
 function NumberedList({ items, marks }: { items: ReactNode[]; marks: string[] }) {
@@ -253,14 +253,6 @@ function Rules({ items }: { items: ReactNode[] }) {
   )
 }
 
-function CodeNotes({ items }: { items: ReactNode[] }) {
-  return (
-    <Section title="In the code">
-      <NumberedList items={items} marks={items.map((_, index) => String.fromCharCode(97 + index))} />
-    </Section>
-  )
-}
-
 type Neighbour = { href: string; name: string }
 
 // The foot: the previous page on the left, the next on the right.
@@ -278,7 +270,6 @@ function PageFoot({ prev, next }: { prev: Neighbour; next: Neighbour }) {
 }
 
 export {
-  CodeNotes,
   DoDont,
   FoundationPage,
   Lead,

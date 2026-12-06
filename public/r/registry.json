@@ -189,7 +189,7 @@
       "name": "animated-icon",
       "type": "registry:ui",
       "title": "Animated Icon",
-      "description": "An icon whose own parts move once, when its control is hovered or focused. The header tabs and every copy swap use it.",
+      "description": "An icon whose parts move once when its control is hovered or focused.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -209,7 +209,7 @@
       "name": "app-shell",
       "type": "registry:ui",
       "title": "App Shell",
-      "description": "The frame of an app: a quiet sidebar on the page and one panel, with a docked aside, a right panel and a full takeover.",
+      "description": "An app's frame: a sidebar on the page and one panel, with a docked aside, a right panel and a takeover.",
       "dependencies": [
         "cn@^0.5.2",
         "react-resizable-panels@^4.24.3"
@@ -377,7 +377,7 @@
       "name": "brand-mark",
       "type": "registry:ui",
       "title": "Brand Mark",
-      "description": "An app's logo on a Primary square, so the brand layer colours it. 32, or 40 for a screen that stands alone.",
+      "description": "An app's logo on a Primary square in the brand colour. 32px, or 40px on a standalone screen.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -533,7 +533,7 @@
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
-      "description": "Bar, line, area, strip and other charts, coloured by the theme chart tokens.",
+      "description": "Bar, line, area, strip and other charts, coloured by the chart tokens.",
       "dependencies": [
         "cn@^0.5.2",
         "recharts@^3.8.0"
@@ -732,7 +732,7 @@
       "name": "copy-button",
       "type": "registry:ui",
       "title": "Copy Button",
-      "description": "A button that copies a value and shows the copied icon for a moment, and Snippet, a one line command with copy.",
+      "description": "Copies a value and shows the copied icon for 1.5s. Snippet: a one-line command with copy.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -961,7 +961,7 @@
     {
       "name": "empty",
       "type": "registry:ui",
-      "title": "Empty",
+      "title": "Empty State",
       "description": "The message shown where content would be, when there is none yet or nothing matches.",
       "dependencies": [
         "class-variance-authority@^0.7.1",
@@ -979,7 +979,7 @@
       "name": "error-state",
       "type": "registry:ui",
       "title": "Error State",
-      "description": "Empty's sibling for when content fails to load or does not exist, in a panel or across a page.",
+      "description": "For content that failed to load or doesn't exist, in a panel or across a page.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -1121,7 +1121,7 @@
       "name": "hold-to-confirm",
       "type": "registry:ui",
       "title": "Hold to Confirm",
-      "description": "A button that acts only after it is held, with a fill that sweeps across while held and drains back if let go early.",
+      "description": "Acts only once held. A fill sweeps across while held and drains back if released early.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -1520,7 +1520,7 @@
     {
       "name": "nav-item",
       "type": "registry:ui",
-      "title": "Nav item",
+      "title": "Nav Item",
       "description": "A link in a side list, with an optional icon, count and nested links.",
       "dependencies": [
         "@base-ui/react@^1.9.0",
@@ -1888,7 +1888,7 @@
       "name": "screen-stage",
       "type": "registry:ui",
       "title": "Screen Stage",
-      "description": "A real screen at its true size, scaled down and cropped like a window, for a portfolio tile or a case study; as a link, a bar with the name rises on hover.",
+      "description": "A real screen at its true size, scaled and cropped like a window. As a link, a name bar rises on hover.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -1927,7 +1927,7 @@
       "name": "scroll-progress",
       "type": "registry:ui",
       "title": "Scroll Progress",
-      "description": "A scroll area with António's waveform scroll: ticks on its edge that swell with the scroll's speed and settle flat at rest.",
+      "description": "A scroll area whose edge ticks swell with scroll speed, then settle flat.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -2348,7 +2348,7 @@
       "name": "text",
       "type": "registry:ui",
       "title": "Text",
-      "description": "A quiet line in the body size, muted, for the lines around a form or a list. A Link inside keeps its colour.",
+      "description": "Muted body text for notes around a form or list. A Link inside keeps its colour.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -2383,7 +2383,7 @@
       "name": "theme-toggle",
       "type": "registry:ui",
       "title": "Theme Toggle",
-      "description": "Switches between Day and Night, the new theme growing as a circle from the button.",
+      "description": "Switches between Day and Night with a circular reveal from the button.",
       "dependencies": [
         "next-themes@^0.4.6"
       ],

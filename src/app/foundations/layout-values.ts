@@ -19,6 +19,21 @@ function classAfter(source: string, anchor: string) {
   return /className=(?:"([^"]+)"|\{cn\(\s*"([^"]+)")/.exec(source.slice(at))?.slice(1).find(Boolean) ?? ""
 }
 
+// One class per variant and utility, the first: a cn() lists the compact
+// gutter branch (the default) before the wide one, so this keeps compact.
+function firstPerUtility(classes: string) {
+  const seen = new Set<string>()
+  return classes
+    .split(/\s+/)
+    .filter((name) => {
+      const key = name.replace(/-[^-:/]+$/, "")
+      if (!name || seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
+    .join(" ")
+}
+
 // Every class string in a stretch of a file, joined (a cn() with branches).
 function classesBetween(source: string, from: string, to: string) {
   const start = source.indexOf(from)
@@ -57,8 +72,8 @@ function readLayout() {
     shell: classAfter(shellSource, "inert={takeoverOpen || (panelFull && panelOpen)}"),
     sidebar: classesBetween(shellSource, "const column = cn(", ")\n"),
     panel: classAfter(shellSource, 'data-slot="app-shell-panel"'),
-    header: classAfter(shellSource, 'data-slot="app-shell-top"'),
-    content: classesBetween(shellSource, "onScrollCapture", 'data-slot="app-shell-content"'),
+    header: firstPerUtility(classesBetween(shellSource, 'data-slot="app-shell-top"', "// Before the measure")),
+    content: firstPerUtility(classesBetween(shellSource, "viewportRef={setMainRefs}", 'data-slot="app-shell-content"')),
     page: classAfter(routeSource, "data-page-content"),
     sheet: classAfter(shellSource, 'side="left"\n              closeLabel={labels.close}'),
   }
@@ -67,6 +82,8 @@ function readLayout() {
   const shellPad = step(raw.shell, "p")
   const shellGap = step(raw.shell, "gap")
   const rail = step(raw.sidebar, "group-data-folded/app-shell:w")
+  // The content room under which the sidebar starts folded.
+  const foldRoom = Number(/const foldRoom = (\d+)/.exec(shellSource)?.[1] ?? NaN)
   const sidebar = step(raw.sidebar, "w")
   const corner = /rounded-([\w-]+)/.exec(raw.panel)?.[1]
   const panelCorner = corner ? (radius[`radius-${corner}`] ?? NaN) : NaN
@@ -75,9 +92,12 @@ function readLayout() {
   const headerBottom = step(raw.header, `${wide}pb`)
   const headerBottomPhone = step(raw.header, "pb")
   const contentTop = step(raw.content, `${wide}pt`)
-  const contentBottom = step(raw.content, `${wide}pb`, true)
+  const contentBottom = step(raw.content, `${wide}pb`)
   const gutterPhone = step(raw.content, "px")
   const gutter = step(raw.content, `${wide}px`)
+  // The compact gutter's wide step, from a window of --container-wide.
+  const gutterWide = step(raw.content, "@wide/app-shell:px")
+  const wideFrom = Number(/--container-wide:\s*([\d.]+)rem/.exec(css)?.[1] ?? NaN) * 16
   const border = /(?:^|\s)border(?=\s|$)/.test(raw.panel) ? 1 : 0
 
   // At the frame's 1440 window: the panel and the page inside it, and the
@@ -108,14 +128,14 @@ function readLayout() {
 
   const rows = [
     { prefix: "sm:", from: sm, changes: "Grids go to 2 and 3 columns, dialog footers to a row", uses: prefixUses("sm") },
-    { prefix: "md:", from: md, changes: `The sidebar appears, as its ${rail} rail; ${gutter} gutters`, uses: prefixUses("md") },
+    { prefix: "md:", from: md, changes: `The sidebar appears: ${sidebar}px open, ${rail}px folded. ${gutter}px gutters`, uses: prefixUses("md") },
     { prefix: "lg:", from: lg, changes: "Search shows as a field in the top strip", uses: prefixUses("lg") },
     ...breakpoints
       .filter(({ name }) => !["sm", "md", "lg"].includes(name))
       .map(({ name, px }) => ({
         prefix: `${name}:`,
         from: px,
-        changes: name === "xl" ? `The full ${sidebar} sidebar, unless the reader folded it` : "",
+        changes: "",
         uses: prefixUses(name),
       })),
   ].map((row) => ({ ...row, changes: row.uses === 0 ? "No uses" : row.changes }))
@@ -165,6 +185,7 @@ function readLayout() {
     shellGap,
     rail,
     sidebar,
+    foldRoom,
     panelCorner,
     headerTop,
     headerBottom,
@@ -173,6 +194,8 @@ function readLayout() {
     contentBottom,
     gutter,
     gutterPhone,
+    gutterWide,
+    wideFrom,
     border,
     md,
     lg,

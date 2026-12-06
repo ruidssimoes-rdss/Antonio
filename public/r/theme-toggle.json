@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme-toggle",
   "title": "Theme Toggle",
-  "description": "Switches between Day and Night, the new theme growing as a circle from the button.",
+  "description": "Switches between Day and Night with a circular reveal from the button.",
   "dependencies": [
     "next-themes@^0.4.6"
   ],
