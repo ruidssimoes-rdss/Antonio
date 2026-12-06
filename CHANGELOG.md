@@ -14,7 +14,7 @@ What changed in António, newest first.
 ### New
 
 - **Pulse**: what an assistant is doing right now, in seven states (idle, listening, thinking, searching, speaking, done, error), at `20px`, `28px`, `64px` or any size. From `48px` up the Orb sits in an air of dots that its breathing pushes outward as a ripple; the air pulls into a tight band while the assistant works and drifts loose at rest. Below `48px` it is a ball of dots. Takes a voice `level`, reads a label to screen readers on each change, and stops off screen, in a hidden tab and under reduced motion.
-- **Screen Stage**: shows a real screen at its true size, scaled and cropped like a window, in a square tile (`440px` design width) or a wide stage (`920px` by `600px`), with Day and Night pictures. As a link, a bar with the name and an open button rises on hover in `150ms`; touch screens show it at rest. `ScreenStageBar` is the bar on its own.
+- **Screen Stage**: shows a real screen at its true size, scaled and cropped like a window, in a square tile (`440px` design width) or a wide stage (`920px` by `600px`), with Day and Night pictures. As a link, a bar with the name and an open button rises on hover in `150ms`; touch screens show it at rest. `ScreenStageBar` is the bar on its own. Keyboard focus is a soft `1px` line `2px` outside.
 - **Portfolio home**: a site block for one person's front page: a `440px` column with the Orb, name and role, bio and links, then each project as a Screen Stage.
 - **Project page**: a site block for one project: name, role, client and year, a wide Screen Stage, the story in two parts, two close-ups, results and the next project.
 

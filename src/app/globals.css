@@ -809,11 +809,20 @@ html[data-page-nav="back"]::view-transition-new(.page) {
 :is(button, a, [role="checkbox"], [role="radio"], [role="switch"], [role="tab"]):focus-visible:not(
     [data-slot="select-trigger"],
     [data-slot="combobox-trigger"],
-    [data-slot="native-select"]
+    [data-slot="native-select"],
+    [data-slot="screen-stage-link"],
+    [data-slot="screen-stage-bar"]
   ) {
   outline: var(--size-focus) solid var(--ring);
   outline-offset: 1px;
   --tw-ring-shadow: 0 0 #0000;
+}
+
+/* Screen Stage: a picture card whose name bar rises on focus, so its outline
+   only whispers: 1px, 2px out, the field edge mixed 45% toward the page. */
+:is([data-slot="screen-stage-link"], [data-slot="screen-stage-bar"]):focus-visible {
+  outline: 1px solid color-mix(in oklch, var(--field-focus) 45%, var(--background));
+  outline-offset: 2px;
 }
 
 /* A Tabs panel and a Scroll Progress area take Tab focus too: the same
