@@ -12,12 +12,14 @@ export const metadata: Metadata = {
 
 // What each group holds, in one line under its name.
 const groupLines = {
+  Starters: "Bare screens to start a new app from.",
   App: "Screens inside a product.",
+  Workflows: "Steps that check, confirm or approve work.",
   Site: "The parts of a product's site.",
 } as const
 
-// The overview layout: title, the rule in one line, then the groups (App,
-// then Site), each a tile per block with its miniature. No filter yet.
+// The overview layout: title, the rule in one line, then the groups
+// (Starters, App, Workflows, Site), each a tile per block with its miniature. No filter yet.
 export default function Blocks() {
   return (
     <PageTransition>

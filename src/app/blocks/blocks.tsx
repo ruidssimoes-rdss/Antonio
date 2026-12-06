@@ -61,9 +61,9 @@ type BlockProps = { state?: string; onStateChange?: (state: string) => void }
 
 // App blocks are screens inside a product (wave 1); Site blocks are the
 // parts of its marketing pages (wave 2).
-type BlockGroup = "App" | "Site"
+type BlockGroup = "Starters" | "App" | "Workflows" | "Site"
 
-const blockGroups: BlockGroup[] = ["App", "Site"]
+const blockGroups: BlockGroup[] = ["Starters", "App", "Workflows", "Site"]
 
 type Block = {
   slug: string
@@ -84,7 +84,7 @@ type Block = {
 const blocks: Block[] = [
   {
     slug: "starter-list",
-    group: "App",
+    group: "Starters",
     name: "List starter",
     icon: TableIcon,
     description: "A bare list page to start an app from: the trail in the top strip, one action in the top row, Search and filters on the list's toolbar, the framed Data Table, a row opening the right panel.",
@@ -97,7 +97,7 @@ const blocks: Block[] = [
   },
   {
     slug: "starter-detail",
-    group: "App",
+    group: "Starters",
     name: "Detail starter",
     icon: SideSheetIcon,
     description: "A bare record page to start an app from: the record's work in sections on thin rules, its properties in an Inspector in a docked aside that closes and comes back.",
@@ -110,7 +110,7 @@ const blocks: Block[] = [
   },
   {
     slug: "starter-settings",
-    group: "App",
+    group: "Starters",
     name: "Settings starter",
     icon: SettingsIcon,
     description: "A bare settings page to start an app from: one 400px column centred in the panel, sections on thin rules, each a title, a line and its fields, Save in the top row, Delete last behind an Alert Dialog.",
@@ -123,7 +123,7 @@ const blocks: Block[] = [
   },
   {
     slug: "starter-overview",
-    group: "App",
+    group: "Starters",
     name: "Overview starter",
     icon: KpiCardIcon,
     description: "A bare first page to start an app from: metric tabs, the chosen metric per day in a section, the latest records in a framed table, the period in the trail's switcher.",
@@ -437,7 +437,7 @@ const blocks: Block[] = [
   },
   {
     slug: "command-palette",
-    group: "App",
+    group: "Workflows",
     name: "Command palette",
     icon: CommandPaletteIcon,
     description: "App Shell's Search and Cmd+K wired to a full palette: recent items while empty, scopes (All, Bookings, Students, Actions) on Tab, actions with their keys, the keys that work in its foot.",
@@ -455,7 +455,7 @@ const blocks: Block[] = [
   },
   {
     slug: "reconciliation",
-    group: "App",
+    group: "Workflows",
     name: "Reconciliation",
     icon: FileSearchIcon,
     description: "A bill checked against what arrived: the lines in a framed table with a totals foot, the invoice in a half-width aside; picking a line that differs finds it on the invoice.",
@@ -468,7 +468,7 @@ const blocks: Block[] = [
   },
   {
     slug: "unsaved-changes",
-    group: "App",
+    group: "Workflows",
     name: "Unsaved changes",
     icon: FormFieldsIcon,
     description: "A record's form with no Save button until something changes; then a bar at the foot of the panel counts the changes, lists them old beside new, and offers Reset and Save.",
@@ -485,7 +485,7 @@ const blocks: Block[] = [
   },
   {
     slug: "agent-approval",
-    group: "App",
+    group: "Workflows",
     name: "Agent approval",
     icon: AiSparkleFilledIcon,
     description: "An assistant's proposals as cards: what it will do, how it got there in a folded trace, each value old beside new, then Approve, or Hold to Confirm when it cannot be undone.",
@@ -505,6 +505,40 @@ const blocks: Block[] = [
 function getBlock(slug: string) {
   return blocks.find((block) => block.slug === slug)
 }
+
+// The order the sidebar and the overview show, group by group.
+const order = [
+  "List starter",
+  "Detail starter",
+  "Settings starter",
+  "Overview starter",
+  "Sign in",
+  "Settings",
+  "Billing and usage",
+  "Team and permissions",
+  "Onboarding checklist",
+  "Table with filters",
+  "Dashboard header",
+  "Right panels",
+  "Empty states",
+  "Questionnaire",
+  "Command palette",
+  "Reconciliation",
+  "Unsaved changes",
+  "Agent approval",
+  "Site hero",
+  "Site nav",
+  "Section header",
+  "Feature grid",
+  "Steps",
+  "Pricing",
+  "FAQ",
+  "Footer",
+  "Portfolio home",
+  "Project page",
+]
+
+blocks.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name))
 
 export { blocks, blockGroups, getBlock }
 export type { Block }

@@ -961,7 +961,7 @@
     {
       "name": "empty",
       "type": "registry:ui",
-      "title": "Empty",
+      "title": "Empty State",
       "description": "The message shown where content would be, when there is none yet or nothing matches.",
       "dependencies": [
         "class-variance-authority@^0.7.1",
@@ -1520,7 +1520,7 @@
     {
       "name": "nav-item",
       "type": "registry:ui",
-      "title": "Nav item",
+      "title": "Nav Item",
       "description": "A link in a side list, with an optional icon, count and nested links.",
       "dependencies": [
         "@base-ui/react@^1.9.0",

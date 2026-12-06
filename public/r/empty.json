@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "empty",
-  "title": "Empty",
+  "title": "Empty State",
   "description": "The message shown where content would be, when there is none yet or nothing matches.",
   "dependencies": [
     "class-variance-authority@^0.7.1",

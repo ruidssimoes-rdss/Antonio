@@ -248,7 +248,7 @@ import { ShortcutSheetDemo } from "./demos/shortcut-sheet"
 import { SwatchPickerDemo } from "./demos/swatch-picker"
 
 // The filter's groups, in menu order.
-const groups = ["Actions", "Inputs", "Overlays", "Navigation", "Display", "Ambient", "Feedback", "Conversation", "Layout"] as const
+const groups = ["Layout", "Navigation", "Actions", "Inputs", "Selection and Pickers", "Data and Display", "Media and Charts", "Overlays", "Feedback", "Conversation", "Ambient"] as const
 
 type Group = (typeof groups)[number]
 
@@ -259,7 +259,9 @@ const groupIcons: Record<Group | "all", IconComponent> = {
   Inputs: TextInputIcon,
   Overlays: PopoverIcon,
   Navigation: BreadcrumbIcon,
-  Display: LayoutCardsIcon,
+  "Selection and Pickers": DatePickerIcon,
+  "Data and Display": LayoutCardsIcon,
+  "Media and Charts": BarChartIcon,
   Ambient: WavesIcon,
   Feedback: CircleAlertIcon,
   Conversation: MessagesIcon,
@@ -282,7 +284,7 @@ const pieces: Piece[] = [
   {
     slug: "accordion",
     name: "Accordion",
-    group: "Display",
+    group: "Data and Display",
     icon: AccordionOpenIcon,
     description: "A stack of headings that each open to show more text.",
     Demo: AccordionDemo,
@@ -407,7 +409,7 @@ import { Button } from "@/components/ui/button"
   {
     slug: "animated-icon",
     name: "Animated Icon",
-    group: "Display",
+    group: "Media and Charts",
     icon: KeyframeIcon,
     description: "An icon whose parts move once when its control is hovered or focused.",
     Demo: AnimatedIconDemo,
@@ -542,7 +544,7 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
   {
     slug: "aspect-ratio",
     name: "Aspect Ratio",
-    group: "Display",
+    group: "Layout",
     icon: CropRatioIcon,
     description: "A box that keeps a fixed width to height ratio at any size.",
     Demo: AspectRatioDemo,
@@ -564,7 +566,7 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
   {
     slug: "attachment",
     name: "Attachment",
-    group: "Display",
+    group: "Media and Charts",
     icon: PaperclipIcon,
     description: "A file tile with an icon, name, details and actions, in five upload states.",
     Demo: AttachmentDemo,
@@ -603,7 +605,7 @@ import {
   {
     slug: "autocomplete",
     name: "Autocomplete",
-    group: "Inputs",
+    group: "Selection and Pickers",
     icon: ListSearchIcon,
     description: "A text field that suggests matches as it is typed in, and keeps whatever is typed.",
     Demo: AutocompleteDemo,
@@ -647,7 +649,7 @@ const [query, setQuery] = React.useState("")
   {
     slug: "avatar",
     name: "Avatar",
-    group: "Display",
+    group: "Data and Display",
     icon: CircleUserIcon,
     description: "A round picture or initials that stand for a person.",
     Demo: AvatarDemo,
@@ -679,7 +681,7 @@ const [query, setQuery] = React.useState("")
   {
     slug: "badge",
     name: "Badge",
-    group: "Display",
+    group: "Data and Display",
     icon: LabelPillIcon,
     description: "A short status or label next to something else.",
     Demo: BadgeDemo,
@@ -721,7 +723,7 @@ const [query, setQuery] = React.useState("")
   {
     slug: "brand-mark",
     name: "Brand Mark",
-    group: "Display",
+    group: "Ambient",
     icon: BrandIcon,
     description: "An app's logo on a Primary square in the brand colour. 32px, or 40px on a standalone screen.",
     Demo: BrandMarkDemo,
@@ -879,7 +881,7 @@ import { Input } from "@/components/ui/input"
   {
     slug: "calendar",
     name: "Calendar",
-    group: "Inputs",
+    group: "Selection and Pickers",
     icon: DatePickerIcon,
     description: "A month grid for picking one date or a range of dates.",
     Demo: CalendarDemo,
@@ -906,7 +908,7 @@ const [date, setDate] = useState<Date | undefined>(new Date(2026, 11, 4))
   {
     slug: "card",
     name: "Card",
-    group: "Display",
+    group: "Layout",
     icon: LayoutCardsIcon,
     description: "A surface for one thing with a title: default, plain, section or paper, with slots for an icon, media, an action and a footer.",
     Demo: CardDemo,
@@ -972,7 +974,7 @@ import {
   {
     slug: "carousel",
     name: "Carousel",
-    group: "Display",
+    group: "Media and Charts",
     icon: CarouselIcon,
     description: "A row of slides people move through with arrows, swipe or the arrow keys.",
     Demo: CarouselDemo,
@@ -1011,7 +1013,7 @@ import {
   {
     slug: "chart",
     name: "Chart",
-    group: "Display",
+    group: "Media and Charts",
     icon: BarChartIcon,
     description: "Bar, line, area, strip and other charts, coloured by the chart tokens.",
     Demo: ChartDemo,
@@ -1092,7 +1094,7 @@ const config = {
   {
     slug: "checkbox",
     name: "Checkbox",
-    group: "Inputs",
+    group: "Selection and Pickers",
     icon: CheckboxCheckedIcon,
     description: "Turns one option on or off in a list or form.",
     Demo: CheckboxDemo,
@@ -1112,7 +1114,7 @@ import { Label } from "@/components/ui/label"
   {
     slug: "code-block",
     name: "Code Block",
-    group: "Display",
+    group: "Data and Display",
     icon: CodeSquareIcon,
     description: "A box for showing code, with an optional title, copy button, line numbers and highlighting.",
     Demo: CodeBlockDemo,
@@ -1144,7 +1146,7 @@ import { Label } from "@/components/ui/label"
   {
     slug: "collapsible",
     name: "Collapsible",
-    group: "Display",
+    group: "Layout",
     icon: ToggleListIcon,
     description: "A section people can open and close to show or hide extra content.",
     Demo: CollapsibleDemo,
@@ -1173,7 +1175,7 @@ import {
   {
     slug: "combobox",
     name: "Combobox",
-    group: "Inputs",
+    group: "Selection and Pickers",
     icon: ComboboxIcon,
     description: "A text field that filters a list as people type, for picking one or several options.",
     Demo: ComboboxDemo,
@@ -1207,7 +1209,7 @@ import {
   {
     slug: "command",
     name: "Command",
-    group: "Overlays",
+    group: "Navigation",
     icon: CommandPaletteIcon,
     description: "A searchable list of commands and destinations, shown inline or in a dialog.",
     Demo: CommandDemo,
@@ -1365,7 +1367,7 @@ const segments = [
   {
     slug: "data-table",
     name: "Data Table",
-    group: "Display",
+    group: "Data and Display",
     icon: SortColumnIcon,
     description: "A Table that sorts, filters, resizes, reorders and hides columns, selects rows and pages.",
     Demo: DataTableDemo,
@@ -1454,7 +1456,7 @@ const columns = helper.columns([
   {
     slug: "date-picker",
     name: "Date Picker",
-    group: "Inputs",
+    group: "Selection and Pickers",
     icon: DateFieldIcon,
     description: "A field that opens a calendar to pick one date or a range, with optional presets.",
     Demo: DatePickerDemo,
@@ -1493,7 +1495,7 @@ const columns = helper.columns([
   {
     slug: "density-strip",
     name: "Density Strip",
-    group: "Inputs",
+    group: "Data and Display",
     icon: ColumnChartIcon,
     description: "A slim strip of bars showing where rows fall in time, with a window you drag to narrow them.",
     Demo: DensityStripDemo,
@@ -1526,7 +1528,7 @@ const rows = bookings.filter((b) => b.date >= from && b.date <= to)
   {
     slug: "description-list",
     name: "Description List",
-    group: "Display",
+    group: "Data and Display",
     icon: KeyValueIcon,
     description: "Label and value pairs for one record, stacked or in two columns.",
     Demo: DescriptionListDemo,
@@ -1602,7 +1604,7 @@ import {
   {
     slug: "diff",
     name: "Diff",
-    group: "Display",
+    group: "Data and Display",
     icon: DiffIcon,
     description: "What changed between two texts, inline or side by side, and a single value's change.",
     Demo: DiffDemo,
@@ -1625,7 +1627,7 @@ import {
   {
     slug: "document-viewer",
     name: "Document Viewer",
-    group: "Display",
+    group: "Media and Charts",
     icon: FileTextIcon,
     description: "A scanned document's pages with zoom, rotate and full screen, and room for the app's file tools.",
     Demo: DocumentViewerDemo,
@@ -1695,8 +1697,8 @@ import {
   },
   {
     slug: "empty",
-    name: "Empty",
-    group: "Display",
+    name: "Empty State",
+    group: "Feedback",
     icon: InboxIcon,
     description: "The message shown where content would be, when there is none yet or nothing matches.",
     Demo: EmptyDemo,
@@ -1846,7 +1848,7 @@ import { Input } from "@/components/ui/input"
   {
     slug: "filter-bar",
     name: "Filter Bar",
-    group: "Actions",
+    group: "Inputs",
     icon: FilterLinesIcon,
     description: "The filters on a list as removable chips, typed as key:value or picked, with a live count.",
     Demo: FilterBarDemo,
@@ -2069,7 +2071,7 @@ import {
   {
     slug: "screen-stage",
     name: "Screen Stage",
-    group: "Display",
+    group: "Media and Charts",
     icon: ImageZoomIcon,
     description: "A real screen at its true size, scaled and cropped like a window. As a link, a name bar rises on hover.",
     Demo: ScreenStageDemo,
@@ -2093,7 +2095,7 @@ import {
   {
     slug: "image-compare",
     name: "Image Compare",
-    group: "Display",
+    group: "Media and Charts",
     icon: BeforeAfterIcon,
     description: "Two images, before and after, with a handle to drag between them.",
     Demo: ImageCompareDemo,
@@ -2139,7 +2141,7 @@ async function save(value: string) {
   {
     slug: "inline-select",
     name: "Inline Select",
-    group: "Inputs",
+    group: "Selection and Pickers",
     icon: PointerIcon,
     description: "A short list that opens where it is clicked, with the current choice right under the pointer, for picking a value in place.",
     Demo: InlineSelectDemo,
@@ -2302,7 +2304,7 @@ const statuses = [
   {
     slug: "item",
     name: "Item",
-    group: "Display",
+    group: "Data and Display",
     icon: LayoutListIcon,
     description: "A row with optional media, a title, a description and actions.",
     Demo: ItemDemo,
@@ -2340,7 +2342,7 @@ import {
   {
     slug: "kbd",
     name: "Kbd",
-    group: "Actions",
+    group: "Data and Display",
     icon: CommandIcon,
     description: "A small key cap that shows a keyboard key or shortcut.",
     Demo: KbdDemo,
@@ -2383,7 +2385,7 @@ import { Label } from "@/components/ui/label"
   {
     slug: "lightbox",
     name: "Lightbox",
-    group: "Display",
+    group: "Media and Charts",
     icon: ImageZoomIcon,
     description: "An image or a document page at full size, with a caption and Previous and Next.",
     Demo: LightboxDemo,
@@ -2557,7 +2559,7 @@ import { Kbd } from "@/components/ui/kbd"
   {
     slug: "menubar",
     name: "Menubar",
-    group: "Overlays",
+    group: "Navigation",
     icon: PanelTopIcon,
     description: "A horizontal bar of menus, like the File and View menus in a desktop app.",
     Demo: MenubarDemo,
@@ -2693,7 +2695,7 @@ import {
   {
     slug: "native-select",
     name: "Native Select",
-    group: "Inputs",
+    group: "Selection and Pickers",
     icon: SelectBoxIcon,
     description: "A styled version of the browser's own select menu.",
     Demo: NativeSelectDemo,
@@ -2722,7 +2724,7 @@ import {
   },
   {
     slug: "nav-item",
-    name: "Nav item",
+    name: "Nav Item",
     group: "Navigation",
     icon: SelectedRowIcon,
     description: "A link in a side list, with an optional icon, count and nested links.",
@@ -2998,7 +3000,7 @@ import { PasswordInput } from "@/components/ui/password-input"
   {
     slug: "period-picker",
     name: "Period Picker",
-    group: "Inputs",
+    group: "Selection and Pickers",
     icon: CalendarRangeIcon,
     description: "A report's period: a month, quarter, year or custom range, stepped with Previous and Next.",
     Demo: PeriodPickerDemo,
@@ -3130,7 +3132,7 @@ import { PromptBox } from "@/components/ui/prompt-box"
   {
     slug: "prose",
     name: "Prose",
-    group: "Display",
+    group: "Data and Display",
     icon: PilcrowIcon,
     description: "Formatted text from Markdown on António's type: headings, lists, code, quotes and tables.",
     Demo: ProseDemo,
@@ -3161,7 +3163,7 @@ import { PromptBox } from "@/components/ui/prompt-box"
   {
     slug: "radio-group",
     name: "Radio Group",
-    group: "Inputs",
+    group: "Selection and Pickers",
     icon: RadioGroupIcon,
     description: "A set of options where only one can be picked.",
     Demo: RadioGroupDemo,
@@ -3190,7 +3192,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
   {
     slug: "rating",
     name: "Rating",
-    group: "Inputs",
+    group: "Selection and Pickers",
     icon: StarIcon,
     description: "Five marks to give a score, or to show one read only, halves included.",
     Demo: RatingDemo,
@@ -3236,7 +3238,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
   {
     slug: "rolling-counter",
     name: "Rolling Counter",
-    group: "Display",
+    group: "Data and Display",
     icon: NumberFormatIcon,
     description: "A number whose digits roll like an odometer when it changes. Only the digits that change move.",
     Demo: RollingCounterDemo,
@@ -3277,7 +3279,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
   {
     slug: "scroll-progress",
     name: "Scroll Progress",
-    group: "Layout",
+    group: "Feedback",
     icon: ScrollDepthIcon,
     description: "A scroll area whose edge ticks swell with scroll speed, then settle flat.",
     Demo: ScrollProgressDemo,
@@ -3322,7 +3324,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
   {
     slug: "segmented-control",
     name: "Segmented Control",
-    group: "Inputs",
+    group: "Actions",
     icon: SegmentedControlIcon,
     description: "A few options on one track where exactly one is on, like a view or a theme.",
     Demo: SegmentedControlDemo,
@@ -3347,7 +3349,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
   {
     slug: "select",
     name: "Select",
-    group: "Inputs",
+    group: "Selection and Pickers",
     icon: DropdownIcon,
     description: "Picks one value from a short list.",
     Demo: SelectDemo,
@@ -3377,7 +3379,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
   {
     slug: "separator",
     name: "Separator",
-    group: "Display",
+    group: "Layout",
     icon: HorizontalRuleIcon,
     description: "A thin line that divides content, across or upright, with an optional label on the line.",
     Demo: SeparatorDemo,
@@ -3478,7 +3480,7 @@ const groups: ShortcutGroup[] = [
   {
     slug: "sidebar",
     name: "Sidebar",
-    group: "Navigation",
+    group: "Layout",
     icon: PanelLeftIcon,
     description: "The main side navigation for an app, with a header, menu groups and a footer. It can collapse.",
     Demo: SidebarDemo,
@@ -3632,7 +3634,7 @@ const groups = [
   {
     slug: "slider",
     name: "Slider",
-    group: "Inputs",
+    group: "Selection and Pickers",
     icon: SliderHorizontalIcon,
     description: "A track with one or more handles for picking a value or a range.",
     Demo: SliderDemo,
@@ -3722,7 +3724,7 @@ import { SplitView, SplitViewDetail, SplitViewItem, SplitViewList } from "@/comp
   {
     slug: "stat-card",
     name: "Stat Card",
-    group: "Display",
+    group: "Data and Display",
     icon: KpiCardIcon,
     description: "One number with its label, its change and an optional sparkline.",
     Demo: StatCardDemo,
@@ -3751,7 +3753,7 @@ import { SplitView, SplitViewDetail, SplitViewItem, SplitViewList } from "@/comp
   {
     slug: "status-dot",
     name: "Status Dot",
-    group: "Feedback",
+    group: "Data and Display",
     icon: TourHotspotIcon,
     description: "A small dot in a status tone, alone or with a label. It never pulses.",
     Demo: StatusDotDemo,
@@ -3812,7 +3814,7 @@ import { SplitView, SplitViewDetail, SplitViewItem, SplitViewList } from "@/comp
   {
     slug: "swatch-picker",
     name: "Swatch Picker",
-    group: "Inputs",
+    group: "Selection and Pickers",
     icon: PaletteIcon,
     description: "Pick a colour for a tag or a category from the theme's tokens, never a free colour.",
     Demo: SwatchPickerDemo,
@@ -3842,7 +3844,7 @@ const [token, setToken] = useState<string | null>("swatch-2")
   {
     slug: "switch",
     name: "Switch",
-    group: "Inputs",
+    group: "Selection and Pickers",
     icon: ToggleOnIcon,
     description: "Turns a setting on or off, straight away.",
     Demo: SwitchDemo,
@@ -3861,7 +3863,7 @@ import { Label } from "@/components/ui/label"
   {
     slug: "table",
     name: "Table",
-    group: "Display",
+    group: "Data and Display",
     icon: TableIcon,
     description: "Rows of records with the same columns.",
     Demo: TableDemo,
@@ -3975,7 +3977,7 @@ import { Label } from "@/components/ui/label"
   {
     slug: "text",
     name: "Text",
-    group: "Display",
+    group: "Data and Display",
     icon: PilcrowIcon,
     description: "Muted body text for notes around a form or list. A Link inside keeps its colour.",
     Demo: TextDemo,
@@ -4033,7 +4035,7 @@ import { Textarea } from "@/components/ui/textarea"
   {
     slug: "time-picker",
     name: "Time Picker",
-    group: "Inputs",
+    group: "Selection and Pickers",
     icon: TimeFieldIcon,
     description: "A time field with hour and minute segments, 24 or 12 hour, stepped by arrow keys.",
     Demo: TimePickerDemo,
@@ -4060,7 +4062,7 @@ import { Textarea } from "@/components/ui/textarea"
   {
     slug: "timeline",
     name: "Timeline",
-    group: "Display",
+    group: "Data and Display",
     icon: HistoryIcon,
     description: "An activity feed grouped by day: who did what, status changes and when.",
     Demo: TimelineDemo,
@@ -4105,7 +4107,7 @@ import {
   {
     slug: "toast",
     name: "Toast",
-    group: "Overlays",
+    group: "Feedback",
     icon: BellIcon,
     description: "A short message that appears in a corner after an action, then goes away on its own.",
     Demo: ToastDemo,
@@ -4168,7 +4170,7 @@ import { Toggle } from "@/components/ui/toggle"
   {
     slug: "toolbar",
     name: "Toolbar",
-    group: "Actions",
+    group: "Navigation",
     icon: FloatingToolbarIcon,
     description: "A row of buttons, toggles and menus with one Tab stop and arrow keys between them, or a dock that grows under the pointer.",
     Demo: ToolbarDemo,
@@ -4247,7 +4249,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
   {
     slug: "trace",
     name: "Trace",
-    group: "Feedback",
+    group: "Conversation",
     icon: VerticalTimelineIcon,
     description: "A list of steps an agent or process took, each with a status and optional detail.",
     Demo: TraceDemo,
@@ -4286,7 +4288,7 @@ import {
   {
     slug: "tree-view",
     name: "Tree View",
-    group: "Display",
+    group: "Data and Display",
     icon: TreeViewIcon,
     description: "Nested folders and files that open and close, with keyboard moves between rows.",
     Demo: TreeViewDemo,
@@ -4320,7 +4322,7 @@ const files: TreeNode[] = [
   {
     slug: "truncate",
     name: "Truncate",
-    group: "Display",
+    group: "Data and Display",
     icon: TextTruncateIcon,
     description: "Long text cut to a few lines with Show more, or to one line with the rest in a Tooltip.",
     Demo: TruncateDemo,

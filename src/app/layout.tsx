@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { Inter, Geist_Mono } from "next/font/google"
 import { ThemeProvider } from "next-themes"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import { pieces } from "@/app/library/pieces"
+import { groups, pieces } from "@/app/library/pieces"
 import { foundations } from "@/app/foundations/foundations"
 import { behaviours } from "@/app/motion/motion"
 import { blocks } from "@/app/blocks/blocks"
@@ -26,10 +26,14 @@ export const metadata: Metadata = {
   description: "A component library: every piece with its code, the foundations and the motion, in Day and Night.",
 }
 
-// A section's pages in its list's order.
-// A page's group (Foundations' layers, Motion's kinds) titles it in the sidebar.
-const pagesOf = (section: string, list: { slug: string; name: string; group?: string }[]) =>
-  list.map(({ slug, name, group }) => ({ href: `${section}/${slug}`, name, group }))
+// A section's pages in its list's order, or group by group when given the
+// groups' order, A to Z inside each (the Library's list runs A to Z across
+// its groups). A page's
+// group folds it under that group's row in the sidebar.
+const pagesOf = (section: string, list: { slug: string; name: string; group?: string }[], order?: readonly string[]) =>
+  (order ? [...list].sort((a, b) => order.indexOf(a.group ?? "") - order.indexOf(b.group ?? "") || a.name.localeCompare(b.name)) : list).map(
+    ({ slug, name, group }) => ({ href: `${section}/${slug}`, name, group })
+  )
 
 // The site nav's six sections, in order. Counts come from the lists.
 const sections: SiteSection[] = [
@@ -41,7 +45,7 @@ const sections: SiteSection[] = [
     name: "Library",
     count: pieces.length,
     hint: `${pieces.length} pieces`,
-    pages: pagesOf("/library", pieces),
+    pages: pagesOf("/library", pieces, groups),
   },
   {
     href: "/blocks",
