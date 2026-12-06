@@ -35,7 +35,7 @@
       {
         "date": "2026-12-06",
         "kind": "Fixed",
-        "text": "moving between items, the panel glides to its new place by translate, never by its top and left, as it resizes."
+        "text": "moving between items, the panel takes its new place at once; only its size and content move."
       }
     ]
   }
