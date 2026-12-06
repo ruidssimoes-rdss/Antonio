@@ -23,6 +23,7 @@ import { Label } from "@/components/ui/label"
 import { Slider } from "@/components/ui/slider"
 import { Spinner } from "@/components/ui/spinner"
 import { Orb } from "@/components/ui/orb"
+import { Pulse } from "@/components/ui/pulse"
 import { Switch } from "@/components/ui/switch"
 import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
@@ -328,6 +329,11 @@ function SliderMini({ awake }: MiniatureProps) {
 // Awake: the orb drifts; at rest it holds still.
 function OrbMini({ awake }: MiniatureProps) {
   return <Orb className="size-28" speed={awake ? 1 : 0} />
+}
+
+// At rest it holds still, ready; awake, it thinks.
+function PulseMini({ awake }: MiniatureProps) {
+  return <Pulse state={awake ? "thinking" : "idle"} size={112} paused={!awake} />
 }
 
 // Still at rest; awake, it drifts.
@@ -3153,6 +3159,7 @@ const miniatures: Record<string, Miniature> = {
   menu: MenuMini,
   slider: SliderMini,
   orb: OrbMini,
+  pulse: PulseMini,
   "glass-mark": GlassMarkMini,
   "halftone-field": HalftoneFieldMini,
   spinner: SpinnerMini,

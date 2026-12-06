@@ -3466,6 +3466,20 @@
       "size"
     ]
   },
+  "pulse.tsx": {
+    "Pulse": [
+      "label",
+      "level",
+      "paused",
+      "size",
+      "speed",
+      "state"
+    ],
+    "pulseLabels": null,
+    "PulseProps": null,
+    "PulseState": null,
+    "pulseStates": null
+  },
   "questionnaire.tsx": {
     "Questionnaire": [
       "defaultItem",

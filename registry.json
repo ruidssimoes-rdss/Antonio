@@ -1789,6 +1789,26 @@
       ]
     },
     {
+      "name": "pulse",
+      "type": "registry:ui",
+      "title": "Pulse",
+      "description": "What an assistant is doing right now, in seven states: the Orb in a breathing air of dots from 48px up, a ball of dots below.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/orb",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/pulse.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pulse.tsx"
+        }
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio Group",
@@ -3445,6 +3465,7 @@
         "@antonio/progress",
         "@antonio/prompt-box",
         "@antonio/prose",
+        "@antonio/pulse",
         "@antonio/radio-group",
         "@antonio/rating",
         "@antonio/resizable",

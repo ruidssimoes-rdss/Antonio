@@ -85,6 +85,7 @@
     "@antonio/progress",
     "@antonio/prompt-box",
     "@antonio/prose",
+    "@antonio/pulse",
     "@antonio/radio-group",
     "@antonio/rating",
     "@antonio/resizable",
