@@ -3637,6 +3637,24 @@
       "value"
     ]
   },
+  "screen-stage.tsx": {
+    "ScreenStage": [
+      "alt",
+      "href",
+      "offset",
+      "scale",
+      "screenHeight",
+      "screenWidth",
+      "shape",
+      "src",
+      "srcDark",
+      "title"
+    ],
+    "ScreenStageBar": [
+      "href",
+      "title"
+    ]
+  },
   "scroll-area.tsx": {
     "ScrollArea": [
       "className",

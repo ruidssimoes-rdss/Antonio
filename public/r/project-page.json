@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "project-page",
+  "title": "Project page",
+  "description": "One project, told short: name, one line, role, client and year, a wide Screen Stage, the story in two parts, two close-ups, what changed in numbers and the next project.",
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/button",
+    "@antonio/description-list",
+    "@antonio/screen-stage",
+    "@antonio/text",
+    "@antonio/theme-toggle"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/project-page.tsx",
+      "content": "import { ArrowLeftIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from \"@/components/ui/description-list\"\nimport { ScreenStage, ScreenStageBar } from \"@/components/ui/screen-stage\"\nimport { Text } from \"@/components/ui/text\"\nimport { ThemeToggle } from \"@/components/ui/theme-toggle\"\n\n// Project page: one project, told short. The same 440 column as Portfolio\n// home: the name, one line, then role, client and year. One wide Screen\n// Stage (920) with the real screen, the story in two short parts, two\n// close-ups of the same screen side by side, what changed in numbers, and\n// the next project as a resting bar. Pictures get 96 around them; the two\n// parts of the story sit 48 apart, so they read as one.\n// The back button and the theme switch sit in the top corners.\n\nconst shots = \"/blocks/portfolio\"\nconst screen = { src: `${shots}/overview-day.webp`, srcDark: `${shots}/overview-night.webp` }\n\nconst facts = [\n  { term: \"Role\", details: \"Product and operations\" },\n  { term: \"For\", details: \"A team of 26\" },\n  { term: \"Year\", details: \"2025\", mono: true },\n]\n\nconst story = [\n  {\n    heading: \"The problem\",\n    body: [\"Every morning started with the same questions: what moved, what stalled, who is waiting on whom. The answers lived in three spreadsheets and a weekly email.\"],\n  },\n  {\n    heading: \"What I did\",\n    body: [\n      \"I sat with the team for a week and wrote down every question asked before ten. Then I designed one page that answers them before anyone asks.\",\n      \"Four numbers, the work done per day and the latest projects sit on one page, and it updates as people finish things.\",\n    ],\n  },\n]\n\nconst results = [\n  { term: \"Status questions a day\", details: \"−31%\" },\n  { term: \"Time to find a project\", details: \"40 s, was 4 min\" },\n  { term: \"Spreadsheets retired\", details: \"3\" },\n]\n\nfunction Prose({ heading, body }: { heading: string; body: string[] }) {\n  return (\n    <section className=\"flex flex-col gap-2\">\n      <Text variant=\"strong\">{heading}</Text>\n      {body.map((p) => (\n        <Text key={p.slice(0, 24)} variant=\"reading\">\n          {p}\n        </Text>\n      ))}\n    </section>\n  )\n}\n\nfunction ProjectPageBlock() {\n  return (\n    <div className=\"relative min-h-svh\">\n      <div className=\"absolute top-4 left-6\">\n        <Button variant=\"ghost\" size=\"icon\" asChild aria-label=\"Back to work\">\n          <a href=\"#\">\n            <ArrowLeftIcon />\n          </a>\n        </Button>\n      </div>\n      <div className=\"absolute top-4 right-6\">\n        <ThemeToggle />\n      </div>\n\n      <main className=\"mx-auto flex w-full max-w-242 flex-col items-center gap-24 px-6 pt-24 pb-40 md:pt-64\">\n        <header className=\"flex w-full max-w-110 flex-col gap-10\">\n          <div className=\"flex flex-col\">\n            <Text variant=\"strong\" role=\"heading\" aria-level={1}>\n              Team overview\n            </Text>\n            <Text>The page a team of 26 opens every morning.</Text>\n          </div>\n          <DescriptionList className=\"flex flex-row flex-wrap gap-10\">\n            {facts.map((f) => (\n              <DescriptionItem key={f.term} className=\"gap-0\">\n                <DescriptionTerm>\n                  <Text inline variant=\"quiet\">{f.term}</Text>\n                </DescriptionTerm>\n                <DescriptionDetails>\n                  <Text inline mono={f.mono}>{f.details}</Text>\n                </DescriptionDetails>\n              </DescriptionItem>\n            ))}\n          </DescriptionList>\n        </header>\n\n        <ScreenStage shape=\"wide\" scale={0.75} offset={[40, 40]} {...screen} alt=\"The overview page: four numbers, work done per day and the latest projects.\" />\n\n        <div className=\"flex w-full max-w-110 flex-col gap-12\">\n          {story.map((s) => (\n            <Prose key={s.heading} {...s} />\n          ))}\n        </div>\n\n        <div className=\"grid w-full grid-cols-1 gap-10 md:grid-cols-2\">\n          <ScreenStage {...screen} scale={1.2} offset={[-306, -135]} alt=\"Close up of the four numbers.\" />\n          <ScreenStage {...screen} scale={1.2} offset={[-306, -617]} alt=\"Close up of the latest projects table.\" />\n        </div>\n\n        <section className=\"flex w-full max-w-110 flex-col gap-2\">\n          <Text variant=\"strong\">What changed</Text>\n          <DescriptionList layout=\"half\">\n            {results.map((r) => (\n              <DescriptionItem key={r.term}>\n                <DescriptionTerm>{r.term}</DescriptionTerm>\n                <DescriptionDetails numeric className=\"justify-end\">\n                  <Text inline mono>{r.details}</Text>\n                </DescriptionDetails>\n              </DescriptionItem>\n            ))}\n          </DescriptionList>\n        </section>\n\n        <nav aria-label=\"Next project\" className=\"flex w-full max-w-110 flex-col gap-3\">\n          <Text variant=\"quiet\">Next</Text>\n          <ScreenStageBar href=\"#\" title=\"Sign in\" />\n        </nav>\n      </main>\n    </div>\n  )\n}\n\nexport { ProjectPageBlock }\n",
+      "type": "registry:component",
+      "target": "@components/blocks/project-page.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-06",
+        "kind": "New",
+        "text": "a site block for one project: name, role, client and year, a wide Screen Stage, the story in two parts, two close-ups, results and the next project."
+      }
+    ]
+  }
+}

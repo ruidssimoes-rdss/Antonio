@@ -89,6 +89,7 @@
     "@antonio/rating",
     "@antonio/resizable",
     "@antonio/rolling-counter",
+    "@antonio/screen-stage",
     "@antonio/scroll-area",
     "@antonio/scroll-progress",
     "@antonio/search-input",

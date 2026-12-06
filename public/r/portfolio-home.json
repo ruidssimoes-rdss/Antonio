@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "portfolio-home",
+  "title": "Portfolio home",
+  "description": "One person's front page: a 440 column with the Orb, name and role, a short bio and links, then each project as a square Screen Stage; hover a project for its name and the open button.",
+  "registryDependencies": [
+    "@antonio/link",
+    "@antonio/orb",
+    "@antonio/screen-stage",
+    "@antonio/text",
+    "@antonio/theme-toggle"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/portfolio-home.tsx",
+      "content": "import { Link } from \"@/components/ui/link\"\nimport { Orb } from \"@/components/ui/orb\"\nimport { ScreenStage } from \"@/components/ui/screen-stage\"\nimport { Text } from \"@/components/ui/text\"\nimport { ThemeToggle } from \"@/components/ui/theme-toggle\"\n\n// Portfolio home: one person's front page. A 440 column in the middle of the\n// window: the Orb as their mark, name and role, a short bio and their links,\n// then the work, one square Screen Stage per project, each a real screen\n// cropped like a window. Hover a project for its name and the open button.\n// The theme switch sits in the top end corner; nothing else is on the page.\n\ntype Project = {\n  title: string\n  href: string\n  // The screen for Day and for Night, and what it shows.\n  src: string\n  srcDark?: string\n  alt: string\n  offset?: [number, number]\n}\n\ntype Person = {\n  name: string\n  role: string\n  // The first line, in the text colour, then the rest of the bio.\n  lead: string\n  bio: string\n  links: { label: string; href: string }[]\n}\n\nconst person: Person = {\n  name: \"António Ferreira\",\n  role: \"Product and operations, Lisbon\",\n  lead: \"Front desk manager turned tool builder.\",\n  bio: \"I design the software small teams run on: booking flows, rotas and the quiet admin nobody sees.\",\n  links: [\n    { label: \"Email\", href: \"#\" },\n    { label: \"Profile\", href: \"#\" },\n    { label: \"CV\", href: \"#\" },\n  ],\n}\n\nconst shots = \"/blocks/portfolio\"\n\nconst projects: Project[] = [\n  { title: \"Team overview\", href: \"#\", src: `${shots}/overview-day.webp`, srcDark: `${shots}/overview-night.webp`, alt: \"An overview page with four numbers, a bar chart and the latest projects.\" },\n  { title: \"Sign in\", href: \"#\", src: `${shots}/sign-in-day.webp`, srcDark: `${shots}/sign-in-night.webp`, alt: \"A sign in form beside the app's mark.\", offset: [-118, -48] },\n  { title: \"Project list\", href: \"#\", src: `${shots}/list-day.webp`, srcDark: `${shots}/list-night.webp`, alt: \"A list of projects with their status, owner and date.\" },\n  { title: \"Project record\", href: \"#\", src: `${shots}/detail-day.webp`, srcDark: `${shots}/detail-night.webp`, alt: \"One project's page with its details and a side panel.\" },\n]\n\nfunction PortfolioHomeBlock({\n  owner = person,\n  work = projects,\n}: {\n  owner?: Person\n  work?: Project[]\n}) {\n  return (\n    <div className=\"relative min-h-svh\">\n      <div className=\"absolute top-4 right-6\">\n        <ThemeToggle />\n      </div>\n      <main className=\"mx-auto flex w-full max-w-122 flex-col gap-24 px-6 pt-24 pb-40 md:pt-64\">\n        <section className=\"flex flex-col gap-10\">\n          <div className=\"flex items-center gap-3\">\n            <Orb tone=\"dusk\" size={1.1} intensity={1.5} className=\"size-8\" />\n            <div className=\"flex flex-col\">\n              <Text variant=\"strong\">{owner.name}</Text>\n              <Text>{owner.role}</Text>\n            </div>\n          </div>\n          <Text variant=\"reading\">\n            <Text inline variant=\"strong\">{owner.lead}</Text> {owner.bio}\n          </Text>\n          <nav aria-label=\"Links\" className=\"flex flex-wrap gap-6\">\n            {owner.links.map((l) => (\n              <Text key={l.label}>\n                <Link href={l.href}>{l.label}</Link>\n              </Text>\n            ))}\n          </nav>\n        </section>\n\n        <section aria-label=\"Work\" className=\"flex flex-col gap-16\">\n          {work.map((p) => (\n            <ScreenStage key={p.title} href={p.href} title={p.title} src={p.src} srcDark={p.srcDark} alt={p.alt} offset={p.offset} />\n          ))}\n        </section>\n      </main>\n    </div>\n  )\n}\n\nexport { PortfolioHomeBlock }\nexport type { Person as PortfolioPerson, Project as PortfolioProject }\n",
+      "type": "registry:component",
+      "target": "@components/blocks/portfolio-home.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-06",
+        "kind": "New",
+        "text": "a site block for one person's front page: a `440px` column with the Orb, name and role, bio and links, then each project as a Screen Stage."
+      }
+    ]
+  }
+}
