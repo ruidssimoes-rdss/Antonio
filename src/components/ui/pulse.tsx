@@ -58,7 +58,21 @@ type PulseProps = Omit<React.ComponentProps<"span">, "children"> & {
   level?: number
   // What a screen reader hears. Defaults to the state in plain words.
   label?: string
+  // Answers a press: a click, Enter or Space wobbles it like jelly from the
+  // side that was pressed and throws off a spray of dots, then it settles
+  // back into its state.
+  pressable?: boolean
 }
+
+// The press: how far the outline moves (share of its radius), how fast it
+// wobbles (per second), how long the wobble lasts (time constant, seconds),
+// how much of it leans toward the pressed side (0 all round, 1 one side),
+// and how many dots fly off, how fast (share of the size per second) and
+// how widely (radians).
+const feel = { amp: 0.17, rate: 2.2, fade: 0.48, lean: 1, dots: 22, throw: 0.55, spread: 1.9 }
+
+type Poke = { at: number; angle: number }
+type Spark = { at: number; angle: number; speed: number; from: number }
 
 // From this size up, the Orb in its air; below, the ball of dots.
 const airFrom = 48
@@ -235,8 +249,10 @@ function orbEdge(angle: number, size: number, time: number, rotation: number) {
   return radius
 }
 
-function Pulse({ state = "idle", size = "md", speed = 1, paused = false, level, label, className, style, ...props }: PulseProps) {
+function Pulse({ state = "idle", size = "md", speed = 1, paused = false, level, label, pressable = false, className, style, onClick, onKeyDown, ...props }: PulseProps) {
   const rootRef = React.useRef<HTMLSpanElement>(null)
+  const orbRef = React.useRef<HTMLDivElement>(null)
+  const pokeRef = React.useRef<(angle: number) => void>(() => {})
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const reduced = useReducedMotion()
   const safeState: PulseState = pulseStates.includes(state) ? state : "idle"
@@ -274,6 +290,24 @@ function Pulse({ state = "idle", size = "md", speed = 1, paused = false, level, 
     let time = 0
     // The Orb's own clock: it runs on speed alone, whatever the state.
     let orbClock = 0
+    // Presses, on the Orb's clock, and the dots they threw.
+    const pokes: Poke[] = []
+    const sparks: Spark[] = []
+    // How far the outline is pushed in a direction at a moment, as a share
+    // of its radius: in first, then a wobble that dies away.
+    const jelly = (angle: number, clock: number) => {
+      let sum = 0
+      for (const poke of pokes) {
+        const since = clock - poke.at
+        if (since <= 0 || since > feel.fade * 7) continue
+        const wobble = -Math.sin(Math.PI * 2 * feel.rate * since) * Math.exp(-since / feel.fade)
+        const facing = Math.cos(angle - poke.angle)
+        const round = 0.55 + 0.45 * Math.cos(2 * (angle - poke.angle))
+        const side = Math.max(0, facing) ** 2 * 1.5 - 0.15
+        sum += feel.amp * wobble * (round * (1 - feel.lean) + side * feel.lean)
+      }
+      return sum
+    }
     let turn = 0.4
     let travel = 0.6
     let frame = 0
@@ -314,8 +348,8 @@ function Pulse({ state = "idle", size = "md", speed = 1, paused = false, level, 
     layer.width = side
     layer.height = side
     const layerContext = layer.getContext("2d")
-    const stamp = (layer: Float32Array, cx: number, cy: number, strength = 1) => {
-      const reach = dot + 0.5
+    const stamp = (layer: Float32Array, cx: number, cy: number, strength = 1, grow = 1) => {
+      const reach = dot * grow + 0.5
       const x0 = Math.max(0, Math.floor(cx - reach))
       const x1 = Math.min(side - 1, Math.ceil(cx + reach))
       const y0 = Math.max(0, Math.floor(cy - reach))
@@ -370,7 +404,7 @@ function Pulse({ state = "idle", size = "md", speed = 1, paused = false, level, 
             const here = orbEdge(angle, orbSize, now, ((now - 2) * 0.3) % (Math.PI * 2))
             const before = orbEdge(angle, orbSize, then, ((then - 2) * 0.3) % (Math.PI * 2))
             const pushed = here + 0.7 * (here - before)
-            outline[l][k] = mean + (pushed - mean) * 1.8
+            outline[l][k] = mean + (pushed - mean) * 1.8 + mean * jelly(angle, now)
           }
         }
       }
@@ -507,7 +541,7 @@ function Pulse({ state = "idle", size = "md", speed = 1, paused = false, level, 
         tone = clamp(tone, 0, 0.97)
 
         const shift = mix.danger > 0.01 && y > breakAt ? 0.045 * mix.danger : 0
-        const radius = air ? airReach(x, y, up) : scale
+        const radius = air ? airReach(x, y, up) : scale * (1 + (pokes.length ? jelly(Math.atan2(-y, x), 2 + orbClock) : 0))
         const cx = (half + (x + shift) * (1 + h) * radius) * ratio
         const cy = (half + y * (1 + h) * radius) * ratio
         // Air seen face on is thinner than at the rim, where you look
@@ -516,6 +550,31 @@ function Pulse({ state = "idle", size = "md", speed = 1, paused = false, level, 
         stamp(tone > threshold ? lit : dim, cx, cy, seen)
       }
 
+      // The dots a press threw: out fast, slowing as the air catches them,
+      // fading as they go.
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const spark = sparks[i]
+        const since = 2 + orbClock - spark.at
+        if (since > 0.9) {
+          sparks.splice(i, 1)
+          continue
+        }
+        if (since < 0) continue
+        const out = spark.from + spark.speed * 0.32 * (1 - Math.exp(-since / 0.32))
+        const fade = Math.pow(1 - since / 0.9, 1.5)
+        stamp(lit, (half + Math.cos(spark.angle) * out) * ratio, (half - Math.sin(spark.angle) * out) * ratio, fade, air ? 2.2 : 1.6)
+      }
+      // The Orb gives under the press too: squashed toward the pressed side,
+      // then springing back with the air.
+      const orb = orbRef.current
+      if (orb) {
+        const poke = pokes[pokes.length - 1]
+        const since = poke ? 2 + orbClock - poke.at : 99
+          if (since > 0 && since < feel.fade * 7) {
+          const give = feel.amp * -Math.sin(Math.PI * 2 * feel.rate * since) * Math.exp(-since / feel.fade)
+          orb.style.transform = `rotate(${-poke.angle}rad) scale(${1 + give}, ${1 - give * 0.6}) rotate(${poke.angle}rad)`
+        } else if (orb.style.transform) orb.style.transform = ""
+      }
       const r = Math.round(ink[0] + (danger[0] - ink[0]) * mix.danger)
       const g = Math.round(ink[1] + (danger[1] - ink[1]) * mix.danger)
       const b = Math.round(ink[2] + (danger[2] - ink[2]) * mix.danger)
@@ -582,6 +641,21 @@ function Pulse({ state = "idle", size = "md", speed = 1, paused = false, level, 
     }
     wakeRef.current = wake
 
+    pokeRef.current = (angle: number) => {
+      const { paused: hold, speed: pace, reduced: calm } = latest.current
+      // Held still, or reduced motion: a press changes nothing on screen.
+      if (hold || calm || !(finite(pace, 1) > 0)) return
+      const at = 2 + orbClock
+      pokes.push({ at, angle })
+      while (pokes.length > 3) pokes.shift()
+      const edge = air ? 0.55 * orbSize * (px / 2) * 1.25 : px * ballRadius
+      for (let i = 0; i < feel.dots; i++) {
+        const spread = angle + (Math.random() - 0.5) * feel.spread
+        sparks.push({ at, angle: spread, speed: px * feel.throw * (0.5 + 0.9 * Math.random()), from: edge })
+      }
+      wake()
+    }
+
     recolour()
     draw()
     wake()
@@ -604,23 +678,57 @@ function Pulse({ state = "idle", size = "md", speed = 1, paused = false, level, 
     return () => {
       cancelAnimationFrame(frame)
       wakeRef.current = () => {}
+      pokeRef.current = () => {}
       viewWatch.disconnect()
       themeWatch.disconnect()
       document.removeEventListener("visibilitychange", wake)
     }
   }, [px, air])
 
+  // A press from the pointer starts from where it landed; from the keyboard,
+  // from the top left, where the light comes from.
+  const press = (event: React.MouseEvent<HTMLSpanElement>) => {
+    const box = event.currentTarget.getBoundingClientRect()
+    const fromKeys = event.detail === 0
+    const dx = fromKeys ? -1 : event.clientX - (box.left + box.width / 2)
+    const dy = fromKeys ? -1 : event.clientY - (box.top + box.height / 2)
+    pokeRef.current(Math.atan2(-dy, dx))
+  }
+
   return (
     <span
       ref={rootRef}
       data-slot="pulse"
       data-state={safeState}
-      className={cn("relative inline-flex shrink-0 align-middle text-muted-foreground", className)}
+      role={pressable ? "button" : undefined}
+      tabIndex={pressable ? 0 : undefined}
+      aria-label={pressable ? text : undefined}
+      className={cn(
+        "relative inline-flex shrink-0 align-middle text-muted-foreground",
+        pressable && "cursor-pointer rounded-full outline-none select-none focus-visible:ring-2 focus-visible:ring-ring/50",
+        className
+      )}
       style={{ width: px, height: px, ...style }}
+      onClick={(event) => {
+        if (pressable) press(event)
+        onClick?.(event)
+      }}
+      onKeyDown={(event) => {
+        onKeyDown?.(event)
+        if (!pressable || event.defaultPrevented) return
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault()
+          event.currentTarget.click()
+        }
+      }}
       {...props}
     >
-      <span role="img" aria-label={text} className="relative block size-full">
-        {air ? <Orb aria-hidden="true" className="absolute inset-0" size={orbSize} speed={paused ? 0 : speed} /> : null}
+      <span role={pressable ? undefined : "img"} aria-label={pressable ? undefined : text} className="relative block size-full">
+        {air ? (
+          <div ref={orbRef} aria-hidden="true" className="absolute inset-0">
+            <Orb className="absolute inset-0" size={orbSize} speed={paused ? 0 : speed} />
+          </div>
+        ) : null}
         <canvas ref={canvasRef} aria-hidden="true" className="relative block size-full" />
       </span>
       <span aria-live="polite" className="sr-only">

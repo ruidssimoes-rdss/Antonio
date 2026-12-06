@@ -3277,11 +3277,16 @@ import { PromptBox } from "@/components/ui/prompt-box"
 <Pulse state="speaking" size="lg" level={voiceLevel} />
 
 // Any size in px. The label is what a screen reader hears.
-<Pulse state="error" size={128} label="The payouts file did not load" />`,
+<Pulse state="error" size={128} label="The payouts file did not load" />
+
+// A mark that answers a press: it wobbles from where it was pressed,
+// throws off dots, then settles back into its state.
+<Pulse state="thinking" size={96} pressable />`,
     use: [
       "Say what the assistant is doing: idle, listening, thinking, searching, speaking, done or error. States blend; change state as the work moves on.",
       "sm (20px) beside a line of text, md (28px) in a row, lg (64px) or larger as the assistant's avatar. From 48px up it wraps the Orb, so keep those to a few per screen.",
       "Pass level (0 to 1) from the microphone or the voice to drive listening and speaking; without it a gentle made up cadence stands in.",
+      "pressable makes it answer a click, Enter or Space with a jelly wobble and a spray of dots, settling back within about a second. Off by default; nothing moves under reduced motion or paused. Best from 64px up.",
       "For a plain wait with no assistant, use Spinner. For decoration with no state, use Orb.",
     ],
   },
