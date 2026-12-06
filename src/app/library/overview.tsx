@@ -6,7 +6,7 @@ import { cn } from "cn"
 
 import { ChangeTag } from "@/components/change-tag"
 import { ArrowUpRightIcon, FilterLinesIcon, ListViewIcon } from "@/components/icons"
-import { GridViewIcon } from "@/components/site-icons"
+import { GridViewIcon } from "@/components/icons"
 import {
   DropdownMenu,
   DropdownMenuContent,

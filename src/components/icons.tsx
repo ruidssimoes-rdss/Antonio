@@ -483,6 +483,17 @@ function GaugeIcon(props: IconProps) {
   )
 }
 
+function GridViewIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="4.5" height="4.5" x="2.5" y="2.5" className="if" rx="1.25" />
+      <rect width="4.5" height="4.5" x="9" y="2.5" className="i2" rx="1.25" />
+      <rect width="4.5" height="4.5" x="2.5" y="9" className="i2" rx="1.25" />
+      <rect width="4.5" height="4.5" x="9" y="9" className="i2" rx="1.25" />
+    </Icon>
+  )
+}
+
 function HashIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -891,6 +902,19 @@ function SliderHorizontalIcon(props: IconProps) {
   )
 }
 
+function SlidersIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <line x1="2.5" x2="8.25" y1="5" y2="5" className="i2" />
+      <circle cx="10" cy="5" r="1.75" className="if" />
+      <line x1="11.75" x2="13.5" y1="5" y2="5" className="i2" />
+      <line x1="2.5" x2="4.25" y1="11" y2="11" className="i2" />
+      <circle cx="6" cy="11" r="1.75" className="if" />
+      <line x1="7.75" x2="13.5" y1="11" y2="11" className="i2" />
+    </Icon>
+  )
+}
+
 function StarIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1127,6 +1151,7 @@ export {
   FolderIcon,
   FolderOpenIcon,
   GaugeIcon,
+  GridViewIcon,
   HashIcon,
   HistoryIcon,
   HomeIcon,
@@ -1168,6 +1193,7 @@ export {
   SettingsIcon,
   SideSheetIcon,
   SliderHorizontalIcon,
+  SlidersIcon,
   StarIcon,
   StopIcon,
   SunIcon,

@@ -1,7 +1,8 @@
 "use client"
 
 import { ListViewIcon } from "@/components/icons"
-import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon, GridViewIcon } from "@/components/site-icons"
+import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from "@/components/site-icons"
+import { GridViewIcon } from "@/components/icons"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 
 import { Row } from "./row"

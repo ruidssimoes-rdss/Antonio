@@ -12,10 +12,15 @@ What changed in António, newest first.
 - **Blocks**: Organised into four groups (Starters, App, Workflows, Site) in the sidebar and overview. Shortened captions to fit a single title line and moved each block's full parts list into its agent guidance.
 - **App Shell**: Grouped sidebar sections fold under their own row (one group open at a time, current page first), and the folded flyout lists pages under group titles.
 - **Truncate**: `TruncateLine` adds `cut` (`end` default, `middle` to keep file extensions, `start` for paths) and `keep` for middle-cut character count. Added `TruncateText` without a Tooltip.
+- **App Shell**: `contentAlign="fill"` gives the page the whole panel with no padding and no shell scroll, and `stripActions` puts a page's own actions in the top strip before its end, on a phone too.
 - **File Upload, Attachment and Document Viewer**: File Upload and Document Viewer (`name` prop) now truncate long file names in the middle so extensions stay visible; `AttachmentTitle` accepts `cut`.
 
 ### New
 
+- **Paged Reader**: A long read as numbered pages in the app panel, in three views: `spread` (two facing pages `12px` apart), `single` (one page at `640px`) and `continuous`. A spread shows from a `1000px` panel and never with pages under `440px`. Turns with the arrow keys, a swipe or the folio in a `150ms` cross fade, on a ground with a faint grain, and moves focus to the new page's heading. `PagedReaderOptions` and `PagedReaderGridButton` sit in App Shell's top strip.
+- **Page Grid**: The whole read as `3:4` thumbnails with numbers and titles, marking the current, done and folded pages, with an All or Folded filter and arrow key moves.
+- **Page Strip**: One tick per page (`6px` by `4px`, current `10px` by `6px`) for done, current, upcoming and marked pages, each a button that jumps to its page; groups past 40 pages.
+- **Corner Fold**: A dog-ear toggle on a page's outer top corner, `16px` open and `36px` folded, with `aria-pressed`, a `44px` hit area and an optional key. `CornerFoldMark` is the `12px` mark for menus and thumbnails.
 - **Pulse**: Live assistant state indicator in seven states (`idle`, `listening`, `thinking`, `searching`, `speaking`, `done`, `error`) at `20px`, `28px`, `64px` or any size. Renders a dot sphere below `48px` and an Orb surrounded by a reactive dot field from `48px` up. Supports voice `level`, announces state changes to screen readers, and pauses off screen, in hidden tabs and under reduced motion.
 - **Screen Stage**: Renders a real screen at true scale, cropped as a square tile (`440px` design width) or wide stage (`920px` by `600px`), with Day and Night images. Linked stages reveal a title bar on hover (`150ms`) and at rest on touch; `ScreenStageBar` is exported standalone.
 - **Portfolio home**: Site block for a personal front page with a `440px` column (Orb, bio, links) and Screen Stage project tiles.

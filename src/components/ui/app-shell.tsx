@@ -1351,6 +1351,7 @@ function AppShell({
   foldBelow: foldedBelow,
   gutter = "compact",
   stripEnd,
+  stripActions,
   breadcrumb,
   linkComponent,
   onNavigate,
@@ -1375,7 +1376,10 @@ function AppShell({
   header?: React.ReactNode
   // Strip: "center" (the default) centres short content under the top row
   // (forms, messages); "top" starts it right under the row (a table, a list).
-  contentAlign?: "center" | "top"
+  // Added: "fill" gives the page the whole panel, edge to edge, with no
+  // padding and no scroll of the shell's own, for a page that lays itself
+  // out and scrolls itself (a Paged Reader).
+  contentAlign?: "center" | "top" | "fill"
   // Strip: a panel docked beside the content.
   aside?: AppShellAside
   panel?: AppShellPanel
@@ -1416,6 +1420,8 @@ function AppShell({
   onSearch?: () => void
   /** Strip: the top strip's end, after Search (a theme switch). On a phone it sits over the menu's foot. */
   stripEnd?: React.ReactNode
+  /** Added. Strip: the page's own actions in the top strip, just before its end (a reader's Options and its grid button). On a phone they stay in the strip, before Search. */
+  stripActions?: React.ReactNode
   /** Strip: the page's trail in the top strip, in place of the one drawn from the nav (a Breadcrumb: Breadcrumb Section for each level, then the page or its Breadcrumb Switcher). The panel never repeats it. On a phone only the last part shows. */
   breadcrumb?: React.ReactNode
   // Added. Every string the shell shows or reads out, in English unless set.
@@ -1859,6 +1865,11 @@ function AppShell({
           )}
         </div>
       )}
+      {contentAlign === "fill" ? (
+        <div ref={setMainRefs} data-slot="app-shell-content" data-align="fill" className="flex min-h-0 flex-1 flex-col">
+          {children}
+        </div>
+      ) : (
       <ScrollProgress
         className="min-h-0 flex-1"
         viewportRef={setMainRefs}
@@ -1888,6 +1899,7 @@ function AppShell({
           </div>
         </div>
       </ScrollProgress>
+      )}
       {floating && (
         // Over the content's foot, outside its scroll and its edge fade.
         <div data-slot="app-shell-floating" className="relative z-10 h-0 shrink-0">
@@ -1990,6 +2002,7 @@ function AppShell({
               ) : (
                 <span className="min-w-0 flex-1 truncate text-sm">{currentPage(allRows)?.label ?? currentSection(allRows)?.label}</span>
               )}
+              {stripActions && <div className="flex shrink-0 items-center gap-1">{stripActions}</div>}
               <Button variant="ghost" size="icon" className="relative after:absolute after:-inset-2" aria-label={labels.search} aria-haspopup="dialog" onClick={onSearch}>
                 <SearchIcon />
               </Button>
@@ -2012,6 +2025,7 @@ function AppShell({
                   <Button variant="ghost" size="icon" aria-label={labels.search} aria-haspopup="dialog" onClick={onSearch} className="@5xl/app-shell:hidden">
                     <SearchIcon />
                   </Button>
+                  {stripActions && <div className="mr-2 flex items-center gap-3">{stripActions}</div>}
                   {stripEnd}
                 </div>
               </div>

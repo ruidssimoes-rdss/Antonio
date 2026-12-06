@@ -478,17 +478,6 @@ function GitBranchIcon(props: IconProps) {
   )
 }
 
-function GridViewIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <rect width="4.5" height="4.5" x="2.5" y="2.5" className="if" rx="1.25" />
-      <rect width="4.5" height="4.5" x="9" y="2.5" className="i2" rx="1.25" />
-      <rect width="4.5" height="4.5" x="2.5" y="9" className="i2" rx="1.25" />
-      <rect width="4.5" height="4.5" x="9" y="9" className="i2" rx="1.25" />
-    </Icon>
-  )
-}
-
 function HalftoneIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1515,7 +1504,6 @@ export {
   ForwardIcon,
   GenieLampIcon,
   GitBranchIcon,
-  GridViewIcon,
   HalftoneIcon,
   HeadingIcon,
   HighlighterIcon,

@@ -2,6 +2,8 @@ import type { ComponentType } from "react"
 
 import {
   PaletteIcon,
+  BookOpenIcon,
+  GridViewIcon,
   BarChartIcon,
   BellIcon,
   BoldIcon,
@@ -123,6 +125,7 @@ import {
   ContextWindowIcon,
   PointerIcon,
   PromptComposerIcon,
+  BookmarkIcon,
 } from "@/components/site-icons"
 
 import { cutRule, pickRule, textRule } from "./pick-rule"
@@ -178,6 +181,7 @@ import { HoldToConfirmDemo } from "./demos/hold-to-confirm"
 import { HoverCardDemo } from "./demos/hover-card"
 import { ImageCompareDemo } from "./demos/image-compare"
 import { ScreenStageDemo } from "./demos/screen-stage"
+import { CornerFoldDemo, PageGridDemo, PageStripDemo, PagedReaderDemo } from "./demos/paged-reader"
 import { InlineEditDemo } from "./demos/inline-edit"
 import { InputDemo } from "./demos/input"
 import { InputGroupDemo } from "./demos/input-group"
@@ -532,6 +536,7 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
       "`aside` docks a 360px panel beside the content, behind one thin rule: a head on the top row's line (a title, one control), a scrolling body, a pinned foot. Below 1024px it opens as a Sheet from an icon button in the top row. It is a landmark named by its title, after the content in Tab order.",
       "`footer` pins the next step at the panel's foot. A line shows above it while content runs under it; the aside's foot does the same.",
       "`scrollRef` hands the page the panel's scroll area, for a page that scrolls itself (keeping a line centred while audio plays).",
+      "`contentAlign=\"fill\"` gives a page that lays itself out the whole panel, edge to edge, with no padding and no shell scroll (a Paged Reader). `stripActions` puts the page's own actions in the top strip, `12px` apart, just before `stripEnd`; on a phone they stay in the strip before Search.",
       "`brand.mark`: an app's wordmark or lockup, as given, 28px tall at most. Folded or on a phone: the logo if given, else the mark clipped to a 28px square. `brand.href` links it home (through `linkComponent` when set), and it stays put when the sidebar folds. `brand.menu`: Context Menu items on right click or long press; a plain click still goes home. Name and logo are props; their colour comes from the brand layer.",
       "`foot`: rows for the sidebar's foot. Settings and the account in an app (initials on an Avatar, folded too), Credits on a site. A row with a menu opens it above. A row's action is one ghost icon button at its end, with its own Tab stop, labelled for what it does (\"Switch to Night\"). On a phone each row shows its icon only.",
       "Phone: the strip holds the mark, the menu, the page's name and Search; the menu opens the tree, the strip's end and the foot in a Sheet. `phoneLayout={{ layout: \"dock\" }}` puts the first four nav items and Menu in a bar at the foot. `phoneLayout.action` puts the page's one action in the top bar.",
@@ -1362,6 +1367,33 @@ const segments = [
       "Ids, tokens, links and commands people paste somewhere else.",
       "Icon only needs a label for screen readers. The copied icon, a square inside capture corners, shows for 1.5 seconds.",
       "Snippet for one command. Longer code goes in a Code Block.",
+    ],
+  },
+  {
+    slug: "corner-fold",
+    name: "Corner Fold",
+    group: "Actions",
+    icon: BookmarkIcon,
+    description: "A dog-ear on a page's outer top corner that marks the page, as folding a paper page does; its small filled mark goes in menus and thumbnails.",
+    Demo: CornerFoldDemo,
+    code: `import { CornerFold, CornerFoldMark } from "@/components/ui/corner-fold"
+
+// Inside a page card (position relative). side="left" on a left-hand page.
+<CornerFold
+  side="right"
+  folded={marked}
+  onFoldedChange={setMarked}
+  label={{ fold: "Fold the corner of page 9", unfold: "Unfold the corner of page 9" }}
+  tooltip="Fold the corner"
+  shortcut="d"
+/>
+
+// The mark on its own, 12px unless sized.
+<CornerFoldMark />`,
+    use: [
+      "Open it is a quiet `16px` corner that grows to `20px` on hover and focus. Folded it is a `36px` flap in the faint brand, and the cut corner shows `--corner-fold-backdrop` (the surface behind the page).",
+      "A real toggle: `aria-pressed`, a `44px` hit area and a label that names the page. Give `shortcut` to one fold at a time; in a spread, the right-hand page.",
+      "Keep top-row controls out from under it. Use `CornerFoldMark` wherever a marked page is listed.",
     ],
   },
   {
@@ -2892,6 +2924,29 @@ const notifications: Notification[] = [
     ],
   },
   {
+    slug: "page-grid",
+    name: "Page Grid",
+    group: "Navigation",
+    icon: GridViewIcon,
+    description: "The whole read as portrait thumbnails with their numbers and titles, to see it at once and jump to a page.",
+    Demo: PageGridDemo,
+    code: `import { PageGrid } from "@/components/ui/page-grid"
+
+<PageGrid
+  pages={pages}
+  page={page}
+  spread
+  onPageChange={openPage}
+  renderThumb={(id) => <PageSketch id={id} />}
+  onClose={closeGrid}
+/>`,
+    use: [
+      "Thumbnails are 3 by 4 and fill the width, two to six a row. The current page (both pages of a spread) is outlined in the brand, a done page has a check, a marked page the Corner Fold mark.",
+      "Draw each thumbnail with `renderThumb`, a sketch of the page's blocks; without it plain lines stand in.",
+      "Arrow keys move between thumbnails, Enter opens, Escape calls `onClose`. The filter shows all pages or the folded ones; its words are `labels`.",
+    ],
+  },
+  {
     slug: "page-header",
     name: "Page Header",
     group: "Layout",
@@ -2941,6 +2996,70 @@ import {
       "Leave the Breadcrumb out on top level pages.",
       "Under an eyebrow, the title takes size=\"heading\": 18px on 24px, weight 500.",
       "A site's front page title takes size=\"display\": 32px on 36px, weight 500, wrapping balanced instead of cut. Once a page, as its h1.",
+    ],
+  },
+  {
+    slug: "page-strip",
+    name: "Page Strip",
+    group: "Navigation",
+    icon: PageDotsIcon,
+    description: "One tick per page under a page count: done, current, still to come and marked, each a button that jumps to its page.",
+    Demo: PageStripDemo,
+    code: `import { PageStrip } from "@/components/ui/page-strip"
+
+// Clickable: each tick goes to its page.
+<PageStrip pages={pages} page={page} spread onPageChange={setPage} />
+
+// A picture: hidden from screen readers, the count beside it says it.
+<PageStrip pages={pages} page={page} />`,
+    use: [
+      "Ticks are `6px` by `4px`: ink when done, the border grey when still to come, the brand and `10px` wide when current (two in a spread), `10px` tall with a brand cap when marked.",
+      "With `onPageChange` each tick is a button labelled with its page and state; without it the strip is hidden from screen readers.",
+      "Over 40 pages (`maxTicks`) pages share ticks, so the strip never outgrows its slot.",
+    ],
+  },
+  {
+    slug: "paged-reader",
+    name: "Paged Reader",
+    group: "Layout",
+    icon: BookOpenIcon,
+    description: "A long read as numbered pages in the app panel: two facing pages, one page or one scroll, with a folio to turn them.",
+    Demo: PagedReaderDemo,
+    code: `import { AppShell } from "@/components/ui/app-shell"
+import { PagedReader, PagedReaderGridButton, PagedReaderOptions } from "@/components/ui/paged-reader"
+import { ThemeToggle } from "@/components/ui/theme-toggle"
+
+// The reader fills the panel; Options and the grid sit in the top strip.
+<AppShell
+  brand={brand}
+  nav={nav}
+  contentAlign="fill"
+  stripActions={
+    <>
+      <PagedReaderGridButton pressed={grid} onPressedChange={setGrid} />
+      <PagedReaderOptions view={shown} spreadFits={fits} onViewChange={setView} />
+    </>
+  }
+  stripEnd={<ThemeToggle />}
+>
+  <PagedReader
+    pages={pages}
+    page={page}
+    onPageChange={setPage}
+    view={view}
+    onShownViewChange={(next, spreadFits) => setShown(next, spreadFits)}
+    grid={grid}
+    onGridChange={setGrid}
+    renderPage={(id) => <Page id={id} />}
+    onMarkedChange={setMarked}
+    foldShortcut="d"
+  />
+</AppShell>`,
+    use: [
+      "Three views: `spread` (two facing pages, even pages on the left), `single` (one page at `640px`) and `continuous` (one scroll). Unless the person picks, a spread shows from a `1000px` panel, never with pages under `440px`, and a phone shows one page.",
+      "Turn with the Left and Right arrows, a swipe, the folio or the strip. A spread turns two pages. No page motion: the new pages cross fade over the old in `150ms`, at once with reduced motion. Focus moves to the new page's heading and the count is announced.",
+      "Each page is a card with a running head, the body at `13px` on `18px` and the number in the outer corner; a long page scrolls on its own. `folioSlot` puts the app's control beside the count.",
+      "Use it for reads people come back to: handbooks, manuals, policies, course chapters. For a short page or a feed, keep one scroll.",
     ],
   },
   {

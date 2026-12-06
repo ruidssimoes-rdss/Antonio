@@ -177,6 +177,7 @@
       "phoneLayout",
       "scrollRef",
       "settings",
+      "stripActions",
       "stripEnd",
       "takeover"
     ],
@@ -1957,6 +1958,18 @@
     ],
     "useCopied": null
   },
+  "corner-fold.tsx": {
+    "CornerFold": [
+      "className",
+      "folded",
+      "label",
+      "onFoldedChange",
+      "shortcut",
+      "side",
+      "tooltip"
+    ],
+    "CornerFoldMark": []
+  },
   "data-table.tsx": {
     "createDataTableColumns": null,
     "DataTable": [
@@ -3297,6 +3310,22 @@
     "OrbProps": null,
     "OrbTone": null
   },
+  "page-grid.tsx": {
+    "PageGrid": [
+      "className",
+      "filter",
+      "labels",
+      "onClose",
+      "onFilterChange",
+      "onPageChange",
+      "page",
+      "pages",
+      "renderThumb",
+      "spread"
+    ],
+    "pageGridLabels": null,
+    "PageGridLabels": null
+  },
   "page-header.tsx": {
     "PageHeader": [
       "align",
@@ -3317,6 +3346,56 @@
       "level",
       "size"
     ]
+  },
+  "page-strip.tsx": {
+    "PagedPage": null,
+    "pagesShown": null,
+    "PageStrip": [
+      "className",
+      "labels",
+      "maxTicks",
+      "onPageChange",
+      "page",
+      "pages",
+      "spread"
+    ],
+    "pageStripLabels": null,
+    "PageStripLabels": null
+  },
+  "paged-reader.tsx": {
+    "PagedReader": [
+      "className",
+      "foldShortcut",
+      "folioSlot",
+      "grid",
+      "labels",
+      "onGridChange",
+      "onMarkedChange",
+      "onPageChange",
+      "onShownViewChange",
+      "page",
+      "pages",
+      "renderHead",
+      "renderPage",
+      "renderThumb",
+      "view"
+    ],
+    "PagedReaderGridButton": [
+      "label",
+      "onPressedChange",
+      "pressed"
+    ],
+    "pagedReaderLabels": null,
+    "PagedReaderLabels": null,
+    "PagedReaderOptions": [
+      "children",
+      "labels",
+      "onViewChange",
+      "spreadFits",
+      "view"
+    ],
+    "PagedReaderOptionsLabels": null,
+    "PagedReaderView": null
   },
   "pagination.tsx": {
     "Pagination": [],

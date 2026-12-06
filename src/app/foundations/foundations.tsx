@@ -3,6 +3,7 @@ import type { ComponentType } from "react"
 import {
   CircleDashedIcon,
   CircleDotIcon,
+  GridViewIcon,
   LayersIcon,
   MoonIcon,
   PaletteIcon,
@@ -13,7 +14,6 @@ import {
   ButtonIcon,
   CheckboxCheckedIcon,
   CropRatioIcon,
-  GridViewIcon,
   HorizontalRuleIcon,
   LayoutDashboardIcon,
 } from "@/components/site-icons"

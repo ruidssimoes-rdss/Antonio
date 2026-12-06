@@ -749,6 +749,25 @@
       ]
     },
     {
+      "name": "corner-fold",
+      "type": "registry:ui",
+      "title": "Corner Fold",
+      "description": "A dog-ear on a page's outer top corner that marks the page, as folding a paper page does; its small filled mark goes in menus and thumbnails.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/corner-fold.tsx",
+          "type": "registry:ui",
+          "target": "@ui/corner-fold.tsx"
+        }
+      ]
+    },
+    {
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data Table",
@@ -1627,6 +1646,28 @@
       ]
     },
     {
+      "name": "page-grid",
+      "type": "registry:ui",
+      "title": "Page Grid",
+      "description": "The whole read as portrait thumbnails with their numbers and titles, to see it at once and jump to a page.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/corner-fold",
+        "@antonio/page-strip",
+        "@antonio/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/page-grid.tsx",
+          "type": "registry:ui",
+          "target": "@ui/page-grid.tsx"
+        }
+      ]
+    },
+    {
       "name": "page-header",
       "type": "registry:ui",
       "title": "Page Header",
@@ -1644,6 +1685,48 @@
           "path": "src/components/ui/page-header.tsx",
           "type": "registry:ui",
           "target": "@ui/page-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-strip",
+      "type": "registry:ui",
+      "title": "Page Strip",
+      "description": "One tick per page under a page count: done, current, still to come and marked, each a button that jumps to its page.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/page-strip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/page-strip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "paged-reader",
+      "type": "registry:ui",
+      "title": "Paged Reader",
+      "description": "A long read as numbered pages in the app panel: two facing pages, one page or one scroll, with a folio to turn them.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/corner-fold",
+        "@antonio/page-grid",
+        "@antonio/page-strip",
+        "@antonio/popover",
+        "@antonio/segmented-control",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/paged-reader.tsx",
+          "type": "registry:ui",
+          "target": "@ui/paged-reader.tsx"
         }
       ]
     },
@@ -3418,6 +3501,7 @@
         "@antonio/context-menu",
         "@antonio/context-meter",
         "@antonio/copy-button",
+        "@antonio/corner-fold",
         "@antonio/data-table",
         "@antonio/date-picker",
         "@antonio/density-strip",
@@ -3460,7 +3544,10 @@
         "@antonio/notification-inbox",
         "@antonio/number-field",
         "@antonio/orb",
+        "@antonio/page-grid",
         "@antonio/page-header",
+        "@antonio/page-strip",
+        "@antonio/paged-reader",
         "@antonio/pagination",
         "@antonio/password-input",
         "@antonio/period-picker",
