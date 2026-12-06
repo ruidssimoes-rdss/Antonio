@@ -27,6 +27,16 @@
         "kind": "New",
         "text": "a site block for one person's front page: a `440px` column with the Orb, name and role, bio and links, then each project as a Screen Stage."
       }
+    ],
+    "assets": [
+      "/blocks/portfolio/overview-day.webp",
+      "/blocks/portfolio/overview-night.webp",
+      "/blocks/portfolio/sign-in-day.webp",
+      "/blocks/portfolio/sign-in-night.webp",
+      "/blocks/portfolio/list-day.webp",
+      "/blocks/portfolio/list-night.webp",
+      "/blocks/portfolio/detail-day.webp",
+      "/blocks/portfolio/detail-night.webp"
     ]
   }
 }

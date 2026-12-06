@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { cn } from "cn"
 
@@ -38,6 +40,24 @@ type ScreenStageProps = Omit<React.ComponentProps<"div">, "title"> & {
   offset?: [number, number]
   href?: string
   title?: string
+}
+
+// One picture of the screen. A picture that does not load (not added to the
+// app yet, a wrong path) leaves the empty window, never a broken image icon
+// and its alt text: checked on mount too, for a picture that failed before
+// the page came alive.
+function Screen({ src, alt, className }: { src: string; alt: string; className?: string }) {
+  const [failed, setFailed] = React.useState(false)
+  const ref = React.useRef<HTMLImageElement>(null)
+  React.useEffect(() => {
+    const img = ref.current
+    if (img?.complete && img.naturalWidth === 0) setFailed(true)
+  }, [src])
+  if (failed) return null
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img ref={ref} src={src} alt={alt} onError={() => setFailed(true)} className={cn("size-full object-cover object-left-top", className)} />
+  )
 }
 
 // Stage pixels at the design width, as a share of the stage's width.
@@ -84,12 +104,8 @@ function ScreenStage({
           className="absolute overflow-hidden rounded-md border bg-background shadow-paper"
           style={screen}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={alt} className={cn("block size-full object-cover object-left-top", srcDark && "dark:hidden")} />
-          {srcDark && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={srcDark} alt={alt} className="hidden size-full object-cover object-left-top dark:block" />
-          )}
+          <Screen src={src} alt={alt} className={cn("block", srcDark && "dark:hidden")} />
+          {srcDark && <Screen src={srcDark} alt={alt} className="hidden dark:block" />}
         </span>
         {link && title && (
           <span

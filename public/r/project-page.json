@@ -28,6 +28,10 @@
         "kind": "New",
         "text": "a site block for one project: name, role, client and year, a wide Screen Stage, the story in two parts, two close-ups, results and the next project."
       }
+    ],
+    "assets": [
+      "/blocks/portfolio/overview-day.webp",
+      "/blocks/portfolio/overview-night.webp"
     ]
   }
 }

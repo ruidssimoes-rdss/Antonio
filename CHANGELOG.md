@@ -18,6 +18,11 @@ What changed in António, newest first.
 - **Portfolio home**: a site block for one person's front page: a `440px` column with the Orb, name and role, bio and links, then each project as a Screen Stage.
 - **Project page**: a site block for one project: name, role, client and year, a wide Screen Stage, the story in two parts, two close-ups, results and the next project.
 
+### Fixed
+
+- **Portfolio home** and **Project page**: the installer now adds their demo screen pictures to the app's `public/blocks/portfolio` folder, so they show as on the site. `npx antonio-ui update` adds them to apps that already have the blocks. A picture the app already has is never replaced.
+- **Screen Stage**: a picture that does not load leaves an empty window instead of a broken image.
+
 ## 5 December 2026
 
 Version 3.0.0
