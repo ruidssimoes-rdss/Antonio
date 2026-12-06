@@ -1,5 +1,10 @@
+"use client"
+
 import * as React from "react"
+import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "cn"
+
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
 // Activity Calendar: days of activity as a vertical calendar of squares.
 // Seven day columns under their letters, one row per week, oldest at the
@@ -9,8 +14,20 @@ import { cn } from "cn"
 // drawn inside its square; days after today in the last week are left out.
 // Under it a legend runs Less to More, or, when no day has any activity and
 // an empty line is given, that line in its place. Cells are 28 square by
-// default, 4 apart. The whole is one picture for screen readers, named by
-// its count of active days.
+// default, 4 apart.
+//
+// Without describe or onDaySelect the whole is one picture for screen
+// readers, named by its count of active days. With either, every day up to
+// today can be pointed at: the grid is one Tab stop, arrows walk it by day
+// and week, Home and End go to the row's ends, and each day reads its own
+// name. describe gives the day a Tooltip on hover, keyboard focus and tap;
+// Escape closes it. onDaySelect runs on click, Enter and Space.
+//
+// align "grid" centres the whole, month names included; "days" fills the
+// width it is given and centres the seven day columns in it, so they line up
+// under what sits above and below, with the month names hanging to their
+// left. Where there is too little room to hang them, the whole slides right
+// until the names fit, rather than cutting them.
 
 type ActivityLevel = 0 | 1 | 2 | 3 | 4
 
@@ -22,6 +39,13 @@ const activityCalendarLabels = {
   // Sunday first, as Date.getDay counts; weekStart picks the first column.
   weekdays: ["S", "M", "T", "W", "T", "F", "S"],
   months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+  // A day's name for screen readers, when describe gives no plain text:
+  // {weekday} {day} {month} {year} {level}, and {date} as 2026-12-06.
+  day: "{weekday} {day} {month}: {level}",
+  // Sunday first, for {weekday}.
+  weekdayNames: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+  // No activity, then levels 1 to 4, for {level}.
+  levels: ["No activity", "Light", "Moderate", "High", "Very high"],
 }
 
 type ActivityCalendarLabels = typeof activityCalendarLabels
@@ -55,13 +79,18 @@ function fillLabel(text: string, values: Record<string, string | number>) {
   return text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ""))
 }
 
+type DayPayload = { date: string; level: ActivityLevel }
+
 function ActivityCalendar({
   days,
   today: todaySet,
   weeks = 15,
   weekStart = 1,
   cellSize = 28,
+  align = "grid",
   empty,
+  describe,
+  onDaySelect,
   labels: labelsSet,
   className,
 }: {
@@ -76,8 +105,16 @@ function ActivityCalendar({
   weekStart?: 0 | 1 | 6
   // A day's square in px; the gap stays 4.
   cellSize?: number
+  // "grid" centres the whole; "days" centres the day columns and hangs the
+  // month names to their left.
+  align?: "grid" | "days"
   // Shown in the legend's place while no day has activity.
   empty?: React.ReactNode
+  // A day's tooltip, for every day up to today. Plain text also becomes the
+  // day's name for screen readers; anything else falls back to labels.day.
+  describe?: (date: string, level: ActivityLevel) => React.ReactNode
+  // Runs on click, Enter and Space on a day up to today.
+  onDaySelect?: (date: string) => void
   labels?: Partial<ActivityCalendarLabels>
   className?: string
 }) {
@@ -86,6 +123,7 @@ function ActivityCalendar({
   const lead = (today.getDay() - weekStart + 7) % 7
   const first = addDays(today, -lead - (weeks - 1) * 7)
   const columns = Array.from({ length: 7 }, (_, at) => (weekStart + at) % 7)
+  const interactive = describe !== undefined || onDaySelect !== undefined
 
   const level = (date: Date): ActivityLevel => {
     const value = Math.round(Number(days[dayKey(date)] ?? 0))
@@ -103,49 +141,182 @@ function ActivityCalendar({
   }
 
   const quiet = count === 0 && empty !== undefined
+  const hang = align === "days"
+  // Grid lines: the month column is 1, days start at 2.
+  const dayColumn = (at: number) => at + 2
+
+  // The one day that takes Tab, roving with the arrows; today until moved.
+  const todayKey = dayKey(today)
+  const [focusSet, setFocus] = React.useState<string | null>(null)
+  const firstKey = dayKey(first)
+  const focusKey = focusSet && focusSet >= firstKey && focusSet <= todayKey ? focusSet : todayKey
+  const gridRef = React.useRef<HTMLDivElement>(null)
+  const [handle] = React.useState(() => TooltipPrimitive.createHandle<DayPayload>())
+  const idBase = React.useId()
+  const cellId = (key: string) => `${idBase}-${key}`
+
+  const moveTo = (date: Date) => {
+    const next = date < first ? first : date > today ? today : date
+    const key = dayKey(next)
+    setFocus(key)
+    gridRef.current?.querySelector<HTMLElement>(`[data-day="${key}"]`)?.focus()
+  }
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLElement>, date: Date) => {
+    const column = (date.getDay() - weekStart + 7) % 7
+    const steps: Record<string, number> = {
+      ArrowLeft: -1,
+      ArrowRight: 1,
+      ArrowUp: -7,
+      ArrowDown: 7,
+      Home: -column,
+      End: 6 - column,
+    }
+    if (event.key in steps) {
+      event.preventDefault()
+      moveTo(addDays(date, steps[event.key]))
+    } else if ((event.key === "Enter" || event.key === " ") && onDaySelect) {
+      event.preventDefault()
+      onDaySelect(dayKey(date))
+    }
+  }
+
+  const dayName = (date: Date, at: ActivityLevel) => {
+    const text = describe?.(dayKey(date), at)
+    if (typeof text === "string" || typeof text === "number") return String(text)
+    return fillLabel(labels.day, {
+      weekday: labels.weekdayNames[date.getDay()],
+      day: date.getDate(),
+      month: labels.months[date.getMonth()],
+      year: date.getFullYear(),
+      level: labels.levels[at],
+      date: dayKey(date),
+    })
+  }
+
+  const square = (date: Date, at: ActivityLevel | null, isToday: boolean) =>
+    cn(
+      "size-(--cell) rounded-xs",
+      at !== null && levelFill[at],
+      isToday && "ring-2 ring-foreground ring-inset"
+    )
+
+  const grid = (
+    <div
+      ref={gridRef}
+      role={interactive ? "grid" : "img"}
+      aria-label={fillLabel(labels.summary, { count, weeks })}
+      data-align={align}
+      className={cn(
+        "grid items-center gap-1",
+        // Days: the month column and an empty one on the right share the
+        // room left over, so the days sit in the middle; the month column
+        // never goes below its names.
+        hang
+          ? "w-full grid-cols-[minmax(max-content,1fr)_repeat(7,var(--cell))_minmax(0,1fr)]"
+          : "grid-cols-[auto_repeat(7,var(--cell))]"
+      )}
+    >
+      <div aria-hidden="true" className="contents">
+        <span className="h-4" style={{ gridRow: 1, gridColumn: 1 }} />
+        {columns.map((day, at) => (
+          <span
+            key={at}
+            style={{ gridRow: 1, gridColumn: dayColumn(at) }}
+            className="flex h-4 items-center justify-center self-end text-xs text-muted-foreground"
+          >
+            {labels.weekdays[day]}
+          </span>
+        ))}
+      </div>
+      {rows.map((row, rowAt) => (
+        <div key={dayKey(row[0])} role={interactive ? "row" : undefined} className="contents">
+          <span
+            aria-hidden="true"
+            style={{ gridRow: rowAt + 2, gridColumn: 1 }}
+            className="pr-2 text-right text-sm whitespace-nowrap text-muted-foreground"
+          >
+            {monthOf(row, rowAt)}
+          </span>
+          {row.map((date, column) => {
+            const after = date > today
+            const isToday = date.getTime() === today.getTime()
+            const key = dayKey(date)
+            const at = after ? null : level(date)
+            const style = { gridRow: rowAt + 2, gridColumn: dayColumn(column) }
+            if (!interactive || at === null) {
+              return (
+                <span
+                  key={key}
+                  aria-hidden="true"
+                  data-level={at ?? undefined}
+                  data-today={isToday || undefined}
+                  style={style}
+                  className={square(date, at, isToday)}
+                />
+              )
+            }
+            const cellProps = {
+              role: "gridcell",
+              "data-slot": "activity-calendar-day",
+              "data-day": key,
+              "data-level": at,
+              "data-today": isToday || undefined,
+              "aria-label": dayName(date, at),
+              "aria-current": isToday ? ("date" as const) : undefined,
+              tabIndex: key === focusKey ? 0 : -1,
+              style,
+              onFocus: () => setFocus(key),
+              onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => onKeyDown(event, date),
+              onClick: onDaySelect ? () => onDaySelect(key) : undefined,
+              className: cn(
+                square(date, at, isToday),
+                // Focus: António's outline drawn inside the square, so the
+                // grid's edge never clips it; inside today's ring on today.
+                "outline-none focus-visible:outline-(length:--size-focus) focus-visible:outline-ring focus-visible:outline-solid",
+                // A card line inside it keeps it clear of any fill.
+                isToday
+                  ? "focus-visible:-outline-offset-4"
+                  : "focus-visible:-outline-offset-(--size-focus) focus-visible:inset-ring-(length:--size-focus) focus-visible:inset-ring-card",
+                onDaySelect && "cursor-pointer"
+              ),
+            }
+            if (!describe) return <span key={key} {...cellProps} />
+            return (
+              <TooltipTrigger
+                key={key}
+                id={cellId(key)}
+                handle={handle}
+                payload={{ date: key, level: at }}
+                closeOnClick={false}
+                render={<span {...cellProps} />}
+                // A tap opens it too: touch has no hover.
+                onPointerUp={(event: React.PointerEvent<HTMLElement>) => {
+                  if (event.pointerType !== "mouse") handle.open(cellId(key))
+                }}
+              />
+            )
+          })}
+        </div>
+      ))}
+    </div>
+  )
 
   return (
     <div
       data-slot="activity-calendar"
       style={{ "--cell": `${cellSize}px` } as React.CSSProperties}
-      className={cn("flex flex-col items-center gap-6", className)}
+      className={cn("flex flex-col items-center gap-6", hang && "w-full", className)}
     >
-      <div
-        role="img"
-        aria-label={fillLabel(labels.summary, { count, weeks })}
-        className="grid grid-cols-[auto_repeat(7,var(--cell))] items-center gap-1"
-      >
-        <span aria-hidden="true" className="h-4" />
-        {columns.map((day, at) => (
-          <span key={at} aria-hidden="true" className="flex h-4 items-center justify-center self-end text-xs text-muted-foreground">
-            {labels.weekdays[day]}
-          </span>
-        ))}
-        {rows.map((row, at) => (
-          <React.Fragment key={dayKey(row[0])}>
-            <span aria-hidden="true" className="pr-2 text-right text-sm whitespace-nowrap text-muted-foreground">
-              {monthOf(row, at)}
-            </span>
-            {row.map((date) => {
-              const after = date > today
-              const isToday = date.getTime() === today.getTime()
-              return (
-                <span
-                  key={dayKey(date)}
-                  aria-hidden="true"
-                  data-level={after ? undefined : level(date)}
-                  data-today={isToday || undefined}
-                  className={cn(
-                    "size-(--cell) rounded-xs",
-                    !after && levelFill[level(date)],
-                    isToday && "ring-2 ring-foreground ring-inset"
-                  )}
-                />
-              )
-            })}
-          </React.Fragment>
-        ))}
-      </div>
+      {grid}
+      {describe && (
+        <Tooltip handle={handle}>
+          {({ payload }) => {
+            const day = payload as DayPayload | undefined
+            return day ? <TooltipContent>{describe(day.date, day.level)}</TooltipContent> : null
+          }}
+        </Tooltip>
+      )}
       {quiet ? (
         <div data-slot="activity-calendar-empty" className="max-w-80 text-center text-sm text-muted-foreground">
           {empty}

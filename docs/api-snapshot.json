@@ -49,11 +49,14 @@
   },
   "activity-calendar.tsx": {
     "ActivityCalendar": [
+      "align",
       "cellSize",
       "className",
       "days",
+      "describe",
       "empty",
       "labels",
+      "onDaySelect",
       "today",
       "weekStart",
       "weeks"

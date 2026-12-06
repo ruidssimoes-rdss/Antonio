@@ -358,12 +358,17 @@ import { DropdownMenu } from "@/components/ui/dropdown-menu"
   days={days}
   today="2026-12-06"
   weeks={15}
+  align="days"
+  describe={(date, level) => \`\${date} · \${level} sessions\`}
+  onDaySelect={(date) => openDay(date)}
   empty="Your calendar starts today. Each day in the water fills a square."
 />`,
     use: [
       "Seven day columns under their letters (`weekStart`, Monday by default), one row per week, oldest at the top, the month's name on the row it begins. Squares are `28px` (`cellSize`), `4px` apart.",
       "Each day is empty or one of four levels, from a faint brand to the full brand; today has a `2px` ring inside its square, and later days in the last week are left out.",
       "A Less to More legend sits under it; while no day has activity, the `empty` line takes its place. Words, weekdays and months are `labels`.",
+      "`describe` makes days you can point at: a Tooltip on hover, keyboard focus and tap, Escape to close. The grid is one Tab stop; arrows move by day and week, Home and End along the row. Each day reads `describe`'s plain text, or `labels.day`. `onDaySelect` runs on click, Enter and Space. Days after today stay still.",
+      "`align=\"days\"` centres the seven day columns in the width it is given, so they line up under a title or legend, with month names hanging to the left; on a narrow screen it slides right rather than cutting a name.",
     ],
   },
   {

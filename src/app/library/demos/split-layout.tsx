@@ -55,8 +55,19 @@ function sampleDays() {
   return days
 }
 
+// "Thursday, 20 November · 2 sessions"
+const weekday = new Intl.DateTimeFormat("en-GB", { weekday: "long" })
+const dayMonth = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long" })
+function describeDay(key: string, level: number) {
+  const [year, month, day] = key.split("-").map(Number)
+  const date = new Date(year, month - 1, day)
+  const sessions = level === 0 ? "No time in the water" : level === 1 ? "1 session" : `${level} sessions`
+  return `${weekday.format(date)}, ${dayMonth.format(date)} · ${sessions}`
+}
+
 function ActivityCalendarDemo() {
   const days = React.useMemo(() => sampleDays(), [])
+  const [picked, setPicked] = React.useState<string | null>(null)
   return (
     <>
       <Row label="A Fifteen weeks, Monday first">
@@ -67,6 +78,13 @@ function ActivityCalendarDemo() {
       </Row>
       <Row label="C 20px cells, Sunday first">
         <ActivityCalendar days={days} today="2026-12-06" weeks={10} weekStart={0} cellSize={20} />
+      </Row>
+      <Row label="D Days you can point at, centred on the days">
+        <div className="flex w-full flex-col items-center gap-6">
+          <p className="text-sm font-medium">Sunday, 6 December</p>
+          <ActivityCalendar days={days} today="2026-12-06" weeks={10} align="days" describe={describeDay} onDaySelect={setPicked} />
+          <p className="text-sm text-muted-foreground">{picked ? `Opened ${describeDay(picked, days[picked] ?? 0).split(" · ")[0]}` : "Click a day, or Tab in and press Enter"}</p>
+        </div>
       </Row>
     </>
   )

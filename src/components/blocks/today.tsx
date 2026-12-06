@@ -15,7 +15,8 @@ import { SplitLayout } from "@/components/ui/split-layout"
 import { Text } from "@/components/ui/text"
 
 // Today: a learner's first page, on Split Layout. Start, the days spent in
-// the water as an Activity Calendar under today's date, centred both ways.
+// the water as an Activity Calendar under today's date, centred both ways
+// on its day columns; each day names its sessions on hover, focus or tap.
 // End, a picture with the greeting on it, the lesson to pick up, the pages
 // folded for later and what comes next. The foot is the level: its name,
 // the units as a Page Strip, the next level. The grid button in the top
@@ -53,6 +54,16 @@ const days: Record<string, number> = Object.fromEntries(
     return [key, at < 3 ? [4, 3, 0][at] : gap || noise > 7 ? 0 : (noise % 4) + 1]
   })
 )
+
+// A day's line for the calendar's tooltip: "Thursday, 20 November · 2 sessions".
+const weekday = new Intl.DateTimeFormat("en-GB", { weekday: "long" })
+const dayMonth = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long" })
+function describeDay(key: string, level: number) {
+  const [year, month, day] = key.split("-").map(Number)
+  const date = new Date(year, month - 1, day)
+  const sessions = level === 0 ? "No time in the water" : level === 1 ? "1 session" : `${level} sessions`
+  return `${weekday.format(date)}, ${dayMonth.format(date)} · ${sessions}`
+}
 
 const nav: AppShellNavItem[] = [
   { label: "Today", icon: HomeIcon, active: true },
@@ -118,11 +129,13 @@ function TodayBlock({ state, onStateChange }: { state?: string; onStateChange?: 
   const [unit, setUnit] = React.useState("1.3")
 
   const calendar = (
-    <div className="flex flex-col items-center gap-10">
+    <div className="flex w-full flex-col items-center gap-10">
       <Text variant="strong">Sunday, 6 December</Text>
       <ActivityCalendar
         days={first ? {} : days}
         today={today}
+        align="days"
+        describe={describeDay}
         empty="Your calendar starts today. Each day in the water fills a square."
         labels={{ summary: "{count} days in the water in the last {weeks} weeks" }}
       />
