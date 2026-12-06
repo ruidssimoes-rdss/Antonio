@@ -18,7 +18,7 @@ import { Commands } from "../commands"
 import { add, install } from "../install"
 
 export const metadata: Metadata = {
-  title: "Install in full",
+  title: "Full install guide",
   description: "How to add António to a project, its pieces, a brand and agents.",
 }
 
@@ -82,7 +82,7 @@ export default function Install() {
   return (
     <PageTransition>
       <div data-page-content className="mx-auto w-full max-w-(--size-page)">
-        <h1 className="sr-only">Install in full</h1>
+        <h1 className="sr-only">Full install guide</h1>
         <div className="grid gap-x-10 gap-y-12 lg:grid-cols-2">
           <Step n={1} title="Add António">
             <p className={prose}>
