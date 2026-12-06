@@ -121,6 +121,10 @@ const reviewPieces = (kind: MarkKind, pages: string[]): Mark[] =>
 const newBlocks = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
 
+// Portfolio blocks, 6 Dec 2026, in the current release.
+const portfolio = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-06", release }))
+
 // Ops blocks, 5 Dec 2026, shipping with 3.0.0.
 const opsBlocks = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
@@ -435,6 +439,8 @@ const marks: Mark[] = [
   // Five new blocks, and the piece additions they needed: App Shell's
   // onSearch, Page Header's display title, Stepper's step actions, Command's
   // detail and foot.
+  // Portfolio: Screen Stage, Portfolio home and Project page.
+  ...portfolio("new", ["library/screen-stage", "blocks/portfolio-home", "blocks/project-page"]),
   ...newBlocks("new", ["blocks/site-hero", "blocks/billing-usage", "blocks/team-permissions", "blocks/onboarding-checklist", "blocks/command-palette"]),
   ...newBlocks("updated", ["library/app-shell", "library/page-header", "library/stepper", "library/command"]),
   // Ops blocks: Reconciliation, Unsaved changes and Agent approval, with

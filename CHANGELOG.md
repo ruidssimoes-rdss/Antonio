@@ -2,6 +2,14 @@
 
 What changed in António, newest first.
 
+## 6 December 2026
+
+### New
+
+- **Screen Stage**: shows a real screen at its true size, scaled and cropped like a window, in a square tile (`440px` design width) or a wide stage (`920px` by `600px`), with Day and Night pictures. As a link, a bar with the name and an open button rises on hover in `150ms`; touch screens show it at rest. `ScreenStageBar` is the bar on its own.
+- **Portfolio home**: a site block for one person's front page: a `440px` column with the Orb, name and role, bio and links, then each project as a Screen Stage.
+- **Project page**: a site block for one project: name, role, client and year, a wide Screen Stage, the story in two parts, two close-ups, results and the next project.
+
 ## 5 December 2026
 
 Version 3.0.0

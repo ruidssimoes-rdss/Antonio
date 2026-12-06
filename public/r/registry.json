@@ -1862,6 +1862,25 @@
       ]
     },
     {
+      "name": "screen-stage",
+      "type": "registry:ui",
+      "title": "Screen Stage",
+      "description": "A real screen at its true size, scaled down and cropped like a window, for a portfolio tile or a case study; as a link, a bar with the name rises on hover.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/screen-stage.tsx",
+          "type": "registry:ui",
+          "target": "@ui/screen-stage.tsx"
+        }
+      ]
+    },
+    {
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll Area",
@@ -3084,6 +3103,47 @@
       ]
     },
     {
+      "name": "portfolio-home",
+      "type": "registry:block",
+      "title": "Portfolio home",
+      "description": "One person's front page: a 440 column with the Orb, name and role, a short bio and links, then each project as a square Screen Stage; hover a project for its name and the open button.",
+      "registryDependencies": [
+        "@antonio/link",
+        "@antonio/orb",
+        "@antonio/screen-stage",
+        "@antonio/text",
+        "@antonio/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/portfolio-home.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/portfolio-home.tsx"
+        }
+      ]
+    },
+    {
+      "name": "project-page",
+      "type": "registry:block",
+      "title": "Project page",
+      "description": "One project, told short: name, one line, role, client and year, a wide Screen Stage, the story in two parts, two close-ups, what changed in numbers and the next project.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/description-list",
+        "@antonio/screen-stage",
+        "@antonio/text",
+        "@antonio/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/project-page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "site-hero",
       "type": "registry:block",
       "title": "Site hero",
@@ -3389,6 +3449,7 @@
         "@antonio/rating",
         "@antonio/resizable",
         "@antonio/rolling-counter",
+        "@antonio/screen-stage",
         "@antonio/scroll-area",
         "@antonio/scroll-progress",
         "@antonio/search-input",

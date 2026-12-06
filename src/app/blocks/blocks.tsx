@@ -53,6 +53,8 @@ import { StarterListBlock } from "@/components/blocks/starter-list"
 import { StarterDetailBlock } from "@/components/blocks/starter-detail"
 import { StarterSettingsBlock } from "@/components/blocks/starter-settings"
 import { StarterOverviewBlock } from "@/components/blocks/starter-overview"
+import { PortfolioHomeBlock } from "@/components/blocks/portfolio-home"
+import { ProjectPageBlock } from "@/components/blocks/project-page"
 
 // A block's props when it has states the stage switches between.
 type BlockProps = { state?: string; onStateChange?: (state: string) => void }
@@ -344,6 +346,32 @@ const blocks: Block[] = [
       "A short guided set of questions where one at a time keeps people focused, like a first booking or a setup flow.",
       "Choices can be single, multiple or typed; letters pick a choice. Keep it under about seven questions.",
       "For a form people scan and fill in any order, use the Settings block's form: Field with normal inputs.",
+    ],
+  },
+  {
+    slug: "portfolio-home",
+    group: "Site",
+    name: "Portfolio home",
+    icon: LayoutCardsIcon,
+    description: "One person's front page: a 440 column with the Orb, name and role, a short bio and links, then each project as a square Screen Stage; hover a project for its name and the open button.",
+    file: "src/components/blocks/portfolio-home.tsx",
+    Block: PortfolioHomeBlock as ComponentType<BlockProps>,
+    use: [
+      "Show real screens of the work, the same way for every project. No captions under the tiles: the name comes on hover.",
+      "No chips or filters until there are more than about eight projects.",
+    ],
+  },
+  {
+    slug: "project-page",
+    group: "Site",
+    name: "Project page",
+    icon: LayoutHeaderIcon,
+    description: "One project, told short: name, one line, role, client and year, a wide Screen Stage, the story in two parts, two close-ups, what changed in numbers and the next project.",
+    file: "src/components/blocks/project-page.tsx",
+    Block: ProjectPageBlock as ComponentType<BlockProps>,
+    use: [
+      "Lead with the screen, then the story. Keep each part to a paragraph or two.",
+      "Close-ups come from the same screen, panned to the detail the story is about.",
     ],
   },
   {
