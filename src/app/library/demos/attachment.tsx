@@ -30,7 +30,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { Row } from "./row"
 
 const files = [
-  { name: "mare-2.4-notes.pdf", meta: "PDF · 240 KB", Icon: FileTextIcon },
+  { name: "mare-2.4-release-notes-for-schools-final.pdf", meta: "PDF · 240 KB", Icon: FileTextIcon },
   { name: "tide-tables.json", meta: "JSON · 18 KB", Icon: FileCodeIcon },
   { name: "school-photos.zip", meta: "ZIP · 4.2 MB", Icon: FileArchiveIcon },
 ]
@@ -65,7 +65,7 @@ function Files({ vertical = false }: { vertical?: boolean }) {
           <Icon />
         </AttachmentMedia>
         <AttachmentContent>
-          <AttachmentTitle>{name}</AttachmentTitle>
+          <AttachmentTitle cut="middle">{name}</AttachmentTitle>
           <AttachmentDescription>{meta}</AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>

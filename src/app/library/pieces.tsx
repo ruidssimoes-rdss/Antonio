@@ -125,7 +125,7 @@ import {
   PromptComposerIcon,
 } from "@/components/site-icons"
 
-import { pickRule, textRule } from "./pick-rule"
+import { cutRule, pickRule, textRule } from "./pick-rule"
 import { AccordionDemo } from "./demos/accordion"
 import { ActionBarDemo } from "./demos/action-bar"
 import { AlertDemo } from "./demos/alert"
@@ -4334,10 +4334,14 @@ const files: TreeNode[] = [
 
 <Truncate lines={3}>{releaseNote}</Truncate>
 
-<TruncateLine>mare-app/app/bookings/booking-card-actions.tsx</TruncateLine>`,
+<TruncateLine>Move Saturday's beginner lessons to Sunday morning</TruncateLine>
+<TruncateLine cut="middle">waiver-marta-silva-ericeira-signed.pdf</TruncateLine>
+<TruncateLine cut="start">mare-app/app/bookings/booking-card-actions.tsx</TruncateLine>`,
     use: [
       "Notes and descriptions that would push the rest of a view down.",
       "TruncateLine for names and paths in tight columns. Its Tooltip shows only when the text is cut.",
+      cutRule,
+      "TruncateText is the cut alone, without the Tooltip, for text inside a button, a link or Attachment.",
       "Never cut text people must read in full to act, like an error.",
     ],
   },

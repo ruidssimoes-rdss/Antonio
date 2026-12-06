@@ -6,6 +6,7 @@ import { cn } from "cn"
 import { MaximizeIcon, RotateCwIcon, ZoomInIcon, ZoomOutIcon } from "@/components/icons"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Lightbox, LightboxTrigger } from "@/components/ui/lightbox"
+import { TruncateLine } from "@/components/ui/truncate"
 import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 
 // Document Viewer: a scanned document's pages, one under the other, with a
@@ -77,6 +78,7 @@ const iconButton = "text-muted-foreground"
 
 function DocumentViewer({
   pages,
+  name,
   tools,
   labels: labelsSet,
   marks,
@@ -85,6 +87,9 @@ function DocumentViewer({
   className,
 }: {
   pages: DocumentPage[]
+  // The file's name (added), at the toolbar's start, cut in the middle so
+  // its end and extension always show; the page count follows it.
+  name?: string
   marks?: DocumentMark[]
   activeMark?: string | null
   onMarkSelect?: (id: string) => void
@@ -132,9 +137,20 @@ function DocumentViewer({
           data-slot="document-viewer-toolbar"
           className="sticky top-0 z-10 flex h-12 shrink-0 items-center gap-1 border-b bg-sheet"
         >
-          <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground tabular-nums">
-            {pages.length === 1 ? labels.page : fill(labels.pages, { count: String(pages.length) })}
-          </span>
+          {name ? (
+            <span className="flex min-w-0 flex-1 items-baseline gap-2">
+              <TruncateLine cut="middle" className="font-medium">
+                {name}
+              </TruncateLine>
+              <span className="shrink-0 text-sm text-muted-foreground tabular-nums">
+                {pages.length === 1 ? labels.page : fill(labels.pages, { count: String(pages.length) })}
+              </span>
+            </span>
+          ) : (
+            <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground tabular-nums">
+              {pages.length === 1 ? labels.page : fill(labels.pages, { count: String(pages.length) })}
+            </span>
+          )}
           <Button
             variant="ghost"
             size="icon"

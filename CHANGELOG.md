@@ -4,6 +4,13 @@ What changed in António, newest first.
 
 ## 6 December 2026
 
+### Updated
+
+- **Truncate**: `TruncateLine` takes `cut`: `end` (default), `middle` keeps a file name's last part and extension (`-signed.pdf`), `start` keeps the end of a path. `keep` sets how many characters a middle cut keeps. `TruncateText` is the cut on its own, without the Tooltip.
+- **File Upload**: long file names give way in the middle, so the extension always shows.
+- **Attachment**: `AttachmentTitle` takes `cut`.
+- **Document Viewer**: takes `name`, the file's name at the toolbar's start, cut in the middle, before the page count.
+
 ### New
 
 - **Pulse**: what an assistant is doing right now, in seven states (idle, listening, thinking, searching, speaking, done, error), at `20px`, `28px`, `64px` or any size. From `48px` up the Orb sits in an air of dots that its breathing pushes outward as a ripple; the air pulls into a tight band while the assistant works and drifts loose at rest. Below `48px` it is a ball of dots. Takes a voice `level`, reads a label to screen readers on each change, and stops off screen, in a hidden tab and under reduced motion.

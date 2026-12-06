@@ -129,6 +129,10 @@ const portfolio = (kind: MarkKind, pages: string[]): Mark[] =>
 const pulse = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-06", release }))
 
+// Truncate's three cuts, 6 Dec 2026, in the current release.
+const cuts = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-06", release }))
+
 // Ops blocks, 5 Dec 2026, shipping with 3.0.0.
 const opsBlocks = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
@@ -445,6 +449,7 @@ const marks: Mark[] = [
   // detail and foot.
   // Pulse: the assistant's live state.
   ...pulse("new", ["library/pulse"]),
+  ...cuts("updated", ["library/truncate", "library/file-upload", "library/attachment", "library/document-viewer"]),
   // Portfolio: Screen Stage, Portfolio home and Project page.
   ...portfolio("new", ["library/screen-stage", "blocks/portfolio-home", "blocks/project-page"]),
   ...newBlocks("new", ["blocks/site-hero", "blocks/billing-usage", "blocks/team-permissions", "blocks/onboarding-checklist", "blocks/command-palette"]),

@@ -233,7 +233,9 @@
     "AttachmentMedia": [
       "variant"
     ],
-    "AttachmentTitle": [],
+    "AttachmentTitle": [
+      "cut"
+    ],
     "AttachmentTrigger": [
       "render"
     ]
@@ -2156,6 +2158,7 @@
       "className",
       "labels",
       "marks",
+      "name",
       "onMarkSelect",
       "pages",
       "tools"
@@ -4558,9 +4561,17 @@
     "Truncate": [
       "lines"
     ],
+    "TruncateCut": null,
     "TruncateLine": [
       "children",
+      "cut",
+      "keep",
       "tooltip"
+    ],
+    "TruncateText": [
+      "children",
+      "cut",
+      "keep"
     ]
   },
   "use-fluid-hover.ts": {
