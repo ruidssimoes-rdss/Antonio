@@ -15,8 +15,7 @@ import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import surf from "../../../public/foundations/surf.jpg"
 
-import { allRoles, pairs, ratio, roleGroups } from "./colour-page"
-import { contrast } from "./colour-values"
+import { allRoles, ratio, roleGroups } from "./colour-page"
 import { dayAndNightValues } from "./day-and-night-values"
 import { Tag } from "./page-marks"
 import { DoDont, FoundationPage, PageHead, Rules, Section, SpecCell, SpecRow, SpecTable } from "./page-parts"
@@ -124,34 +123,16 @@ function Payout({ broken = false }: { broken?: boolean }) {
 
 function DayAndNightPage() {
   const values = dayAndNightValues(allRoles)
-  const { ceiling, steps, unused, lowest, lightestValues, lightestInk, brand } = values
+  const { ceiling, steps, lowest, lightestValues, lightestInk, brand } = values
   const top = ceiling?.step ?? ""
 
   // How switching works: each row stays only while the code bears it out.
   const switching = [
-    values.themeClass && {
-      title: "The toggle asks next-themes for the other theme",
-      line: `theme-toggle.tsx, classes ${values.themeClass} on html`,
-    },
-    {
-      title: values.scriptTests === 0 ? "Tokens swap, and no piece asks for the theme" : "Tokens swap",
-      line: `The .dark block in globals.css re-points every role. ${
-        values.scriptTests === 0 ? "No piece reads the theme in script; " : ""
-      }${values.darkFiles} files in src/components/ui add dark: classes, ${values.darkClasses} in all, where a role alone falls short.`,
-    },
-    values.circle && {
-      title: "The new theme grows as a circle from the button",
-      line: `document.startViewTransition, clip-path circle over --duration-theme ${values.themeMs} on --ease-even`,
-    },
-    values.atOnce &&
-      values.heldOneFrame && {
-        title: "Reduced motion or no View Transitions: at once",
-        line: "Transitions are held off for one frame, so nothing fades through the change",
-      },
-    values.darkVariant && {
-      title: "A part of the page can keep its own theme",
-      line: `dark: is (${values.darkVariant}), so .light inside Night brings Day back`,
-    },
+    values.themeClass && { title: "The toggle switches the theme.", line: `${values.themeClass} on html` },
+    { title: "Every role updates.", line: values.scriptTests === 0 ? "No piece reads the theme in script." : "" },
+    values.circle && { title: `A circle reveal from the button, ${values.themeMs}ms.`, line: "View Transitions on --ease-even" },
+    values.atOnce && values.heldOneFrame && { title: "With reduced motion, the switch is instant.", line: "" },
+    values.darkVariant && { title: "Any part of the page can pin its theme with .light or .dark.", line: "" },
   ].filter((row): row is { title: string; line: string } => Boolean(row))
 
   // The lightest Night values: what each is.
@@ -160,33 +141,25 @@ function DayAndNightPage() {
   jobs.range = "The Slider's filled part"
   if (lightestInk) jobs[lightestInk] = "The lightest status ink, under the ceiling"
 
-  // Rule 3: true only while every Colour page pair clears its level in both.
-  const pairsClear = pairs
-    .filter(({ kind }) => kind !== "decorative")
-    .every(({ text, on, tint, kind }) =>
-      (["day", "night"] as const).every((mode) => contrast(text, on, mode, tint) >= (kind === "edge" ? 3 : 4.5))
-    )
-
   const pageStep = values.stepOf("background")
   const textStep = values.stepOf("foreground")
   const primaryStep = values.stepOf("primary")
-  const checkStep = values.stepOf("primary-foreground")
 
   return (
     <FoundationPage>
       <PageHead
         title="Day and Night"
-        intro={`Night is never brighter than ${top}. Every piece reads its roles, the roles change, and nothing else has to know which theme it is in.`}
+        intro={`Night never goes lighter than step ${top}. Pieces use roles, and roles change per theme.`}
         facts={[
           { label: "Switch", value: values.onHtml ? "class on html" : "attribute on html" },
-          { label: "Change", value: `circle, ${values.themeMs}` },
+          { label: "Change", value: `circle, ${values.themeMs}ms` },
           { label: "Ceiling", value: `${top} ${ceiling?.hex ?? ""}` },
         ]}
       />
 
       <Section
         title="In a real piece"
-        caption="The same card in both, side by side. This works because .light and .dark can be set on any part of the page."
+        caption="The same card in Day and Night."
       >
         <div className="grid overflow-hidden rounded-md border border-border md:grid-cols-2">
           {themes.map((theme) => (
@@ -206,7 +179,7 @@ function DayAndNightPage() {
             <span aria-hidden="true" className="dark absolute top-7.5 right-7.5 size-92 translate-x-1/2 -translate-y-1/2 rounded-full bg-background dark:hidden" />
             <span aria-hidden="true" className="light absolute top-7.5 right-7.5 hidden size-92 translate-x-1/2 -translate-y-1/2 rounded-full bg-background dark:block" />
             <ThemeToggle className="absolute top-4 right-4 bg-background" />
-            <Tag className="absolute bottom-4 left-4">circle from the button, {values.themeMs}</Tag>
+            <Tag className="absolute bottom-4 left-4">circle from the button, {values.themeMs}ms</Tag>
           </div>
           <ol className="flex flex-col border-t border-border">
             {switching.map(({ title, line }, index) => (
@@ -217,7 +190,7 @@ function DayAndNightPage() {
                 <span className="font-mono text-xs text-muted-foreground">{index + 1}</span>
                 <span className="flex flex-col gap-1">
                   <span className="text-sm leading-5">{title}</span>
-                  <span className="text-xs text-muted-foreground">{line}</span>
+                  {line && <span className="text-xs text-muted-foreground">{line}</span>}
                 </span>
               </li>
             ))}
@@ -227,9 +200,7 @@ function DayAndNightPage() {
 
       <Section
         title={`The ${top} ceiling`}
-        caption={`Night uses the scale from ${lowest?.step ?? ""} up to ${top} and stops. The number under a step is how many Night roles point at it. Day steps ${
-          unused[0]?.step ?? ""
-        } to ${unused.at(-1)?.step ?? ""} are never used in Night.`}
+        caption={`Night uses steps ${lowest?.step ?? ""} to ${top}. Numbers show how many roles use each step.`}
       >
         <div className="overflow-x-auto rounded-md border border-border">
           <ul className="flex min-w-max">
@@ -296,7 +267,7 @@ function DayAndNightPage() {
             title="Photos keep their colour"
             text={`No filter, no dimming.${
               values.avatarEdge
-                ? " Avatar draws its edge with after:border-border, mix-blend darken in Day and lighten in Night, so a dark photo still has an edge."
+                ? " Avatars keep a visible edge on dark photos."
                 : ""
             }`}
           />
@@ -316,11 +287,10 @@ function DayAndNightPage() {
             }
             title="Marks and icons invert"
             text={[
-              values.iconsCurrent && values.plainMark && "Icons and the Brand Mark take currentColor.",
+              values.iconsCurrent && values.plainMark && "Icons and the Brand Mark use currentColor.",
               values.checkboxPrimary &&
-                `On marks are Primary, so a Night Checkbox is a ${primaryStep ?? ""} square with a ${checkStep ?? ""} check.`,
-              values.thumbMuted && "The off Switch thumb turns muted-foreground.",
-            ]
+                "Active marks use Primary.",
+                          ]
               .filter(Boolean)
               .join(" ")}
           />
@@ -335,9 +305,7 @@ function DayAndNightPage() {
               </Split>
             }
             title="A brand keeps its hue"
-            text={`.brand-sample carries a brand to ${brand.toPrimary ? "Primary and the ring" : "Primary"}: ${brand.day ?? ""} in Day, ${
-              brand.night ?? ""
-            } in Night, lifted so it reads on ${values.nightBackground}.`}
+            text={`A brand colour maps to ${brand.toPrimary ? "Primary and the ring" : "Primary"}, lifted in Night for contrast.`}
           />
         </div>
       </Section>
@@ -346,22 +314,20 @@ function DayAndNightPage() {
         <DoDont
           stageClassName="h-auto"
           doDemo={<Payout />}
-          doText={`Night from the tokens: a ${pageStep ?? ""} page, ${textStep ?? ""} text and a ${primaryStep ?? ""} Primary. Quiet, and its text ${
+          doText={`From the tokens: step ${pageStep ?? ""} page, step ${textStep ?? ""} text, step ${primaryStep ?? ""} Primary. Text ${
             values.doText >= 4.5 ? "clears 4.5:1" : `reads ${ratio(values.doText)}:1`
           }.`}
           dontDemo={<Payout broken />}
-          dontText="Pure black and pure white. The contrast is 21:1, it glares, and the card no longer sits on the page."
+          dontText="Pure black and pure white. 21:1 contrast glares and flattens the card."
         />
       </Section>
 
       <Rules
         items={[
-          "Never write a colour for Night. Use the role; the .dark block does the rest.",
-          `Nothing in Night is lighter than ${top}. If text looks dim, the surface is too light, not the text too dark.`,
-          pairsClear
-            ? "Check both themes. The pairs on the Colour page clear 4.5:1 for text and 3:1 for edges in Day and in Night; a new pair has to as well."
-            : "Check both themes. A pair has to clear 4.5:1 for text and 3:1 for edges in Day and in Night; check the Colour page for the ones that fall short.",
-          "A sample, a code block or a preview may pin its theme with .light or .dark. A page may not.",
+          "Never write a Night colour. Use the role.",
+          `Nothing in Night is lighter than ${top}. If text looks dim, darken the surface, not the text.`,
+          "Check both themes. Every pair needs 4.5:1 for text and 3:1 for edges, in Day and Night.",
+          "Samples, code blocks and previews may pin .light or .dark. Pages may not.",
         ]}
       />
     </FoundationPage>

@@ -107,7 +107,7 @@ function FocusPage() {
     <FoundationPage>
       <PageHead
         title="Focus"
-        intro="Keyboard only, never after a click. One outline for things you press, one darker edge for things you type in, and the order follows the page."
+        intro="Keyboard only, never on click. An outline for controls, a darker edge for fields. Tab order follows the page."
         facts={[
           { label: "Width", value: `${values.width}, --size-focus` },
           { label: "Offset", value: values.offset },
@@ -117,15 +117,12 @@ function FocusPage() {
 
       <Section
         title="In a real piece"
-        caption="A dialog with the Email field focused. Numbers are the Tab order, read from the DOM. Hover one."
+        caption="Numbers show the Tab order."
       >
         <FocusRealPiece />
       </Section>
 
-      <Section
-        title="Three indicators"
-        caption="From the Focus E block in globals.css. It sits outside any layer, so it wins over the stock ring utilities."
-      >
+      <Section title="Three indicators">
         <div className="grid gap-6 md:grid-cols-3">
           <Indicator
             demo={
@@ -144,13 +141,13 @@ function FocusPage() {
               </div>
             }
             title="Outline"
-            text={`${values.outlineFor}. ${values.width} solid ring, ${values.offset} away from the edge.`}
+            text={`${values.outlineFor}. ${values.width}px solid ring, ${values.offset}px offset.`}
             code={values.outline}
           />
           <Indicator
             demo={<Input aria-label="Student name" defaultValue="Tomás Amaro" tabIndex={-1} className={cn("w-45", fieldFocus)} />}
             title="Field"
-            text={`${values.fieldFor}. The edge darkens to ${values.edgeToken} and a soft ${values.haloWidth}px halo grows outside, on any focus, a click included.`}
+            text={`${values.fieldFor}. Edge darkens to ${values.edgeToken}, plus a ${values.haloWidth}px halo. Shows on click too.`}
             code={values.fieldCode}
           />
           <Indicator
@@ -166,13 +163,13 @@ function FocusPage() {
               </Table>
             }
             title="Row"
-            text="A clickable table row. The same outline, drawn inside so the table frame never clips it."
+            text="Clickable table rows. Same outline, drawn inside so it never clips."
             code={values.rowOffset}
           />
         </div>
       </Section>
 
-      <Section title="Contrast" caption="A focus indicator needs 3:1 against what is next to it.">
+      <Section title="Contrast" caption="Focus indicators need 3:1 against their surroundings.">
         <SpecTable
           columns={[
             { label: "Indicator" },
@@ -209,7 +206,7 @@ function FocusPage() {
 
       <Section
         title="Overlays trap focus"
-        caption="Dialog, Alert Dialog, Sheet and Drawer are modal: focus moves in, stays in, and goes back. App Shell's takeover does the same with its own trapTab."
+        caption="Dialog, Alert Dialog, Sheet and Drawer trap focus and return it on close."
       >
         <OverlayStage />
       </Section>
@@ -218,18 +215,18 @@ function FocusPage() {
         <DoDont
           stageClassName="h-auto"
           doDemo={<ExportPair />}
-          doText="focus-visible: the ring appears for the keyboard and stays away for the mouse."
+          doText="focus-visible: ring for keyboard, none for mouse."
           dontDemo={<ExportPair dont />}
-          dontText="A cobalt glow on click, and outline: none with nothing in its place for the keyboard."
+          dontText="Cobalt glow on click. outline: none with no keyboard replacement."
         />
       </Section>
 
       <Rules
         items={[
-          "Use focus-visible, never focus. A click should not leave a ring behind.",
+          "Use focus-visible, never focus. A click leaves no ring.",
           "Never remove the outline without a replacement that reaches 3:1.",
-          "Tab order is DOM order. Do not use a positive tabindex to fix a layout.",
-          "An overlay takes focus on open, keeps it while open, and returns it to the trigger on close. A confirm puts it on Cancel.",
+          "Tab order is DOM order. Never use a positive tabindex.",
+          "Overlays take focus on open, trap it, and return it to the trigger on close. Confirms focus Cancel.",
         ]}
       />
     </FoundationPage>

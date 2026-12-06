@@ -160,16 +160,12 @@ function FocusRealPiece() {
     ? order.stops.map((stop) => ({ ...stop, name: stops.find(({ key }) => key === stop.key)?.name ?? stop.key }))
     : stops.map((stop) => ({ ...stop, kind: stop.key === "name" || stop.key === "email" ? "Field" : "Outline" }))
   const count = order ? order.stops.length : stops.length
-  const verdict =
-    order && (order.skipped || order.jumps)
-      ? [order.skipped && "A stop is skipped.", order.jumps && "The order jumps."].filter(Boolean).join(" ")
-      : "Nothing is skipped and nothing jumps."
 
   return (
     <MarkScope>
       <ListAndStage
         list={
-          <SideList lead={`${count} stops, top to bottom, left to right. ${verdict}`}>
+          <SideList lead={`${count} stops, top to bottom, left to right.`}>
             {rows.map((row, index) => (
               <SideRow key={row.key} mark={row.key} className="grid grid-cols-[--spacing(6)_minmax(0,1fr)_auto] items-baseline gap-x-2">
                 <span className="text-muted-foreground tabular-nums">{index + 1}</span>

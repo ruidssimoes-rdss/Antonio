@@ -69,7 +69,7 @@ function IconBrowser({ names, references, note }: { names: string[]; references:
           })}
         </ul>
       ) : (
-        <p className="text-sm text-muted-foreground">No icon by that name. Ask for one rather than drawing it inline.</p>
+        <p className="text-sm text-muted-foreground">No icon found. Never draw one inline.</p>
       )}
       <span aria-live="polite" className="sr-only">
         {copied && picked ? `${picked} copied to the clipboard` : ""}

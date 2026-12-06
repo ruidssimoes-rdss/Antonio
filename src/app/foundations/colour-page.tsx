@@ -342,7 +342,7 @@ function ColourPage() {
     <FoundationPage>
       <PageHead
         title="Colour"
-        intro="One warm grey scale, 50 to 990, and roles that point into it. Colour only ever means something: red is danger, green, amber and blue are status, cobalt says look here."
+        intro="Warm grey scale (50 to 990) with semantic roles mapped to it. Red is danger. Green, amber and blue are status. Cobalt marks today and new items."
         facts={[
           { label: "Scale", value: `${scale.length} steps` },
           { label: "Roles", value: allRoles.length },
@@ -351,10 +351,10 @@ function ColourPage() {
       />
 
       <MarkScope>
-        <Section title="In a real piece" caption="A booking card, as shipped. Hover a role to find it in the card.">
+        <Section title="In a real piece">
           <ListAndStage
             list={
-              <SideList lead={`${cardRoles.length} roles, ${accents} accent, ${inks} status inks. Everything else is grey.`}>
+              <SideList lead={`${cardRoles.length} roles, ${accents} accent, ${inks} status inks.`}>
                 {cardRoles.map((token) => (
                   <SideRow key={token} mark={token} className="flex items-center gap-4 py-2">
                     <Swatch token={token} />
@@ -378,14 +378,14 @@ function ColourPage() {
 
       <Section
         title="Scale"
-        caption={`The same ${scale.length} steps in Day and Night. A dot marks a step a role points to in the current mode. Click to copy.`}
+        caption={`${scale.length} steps. Dots mark active roles. Click to copy.`}
       >
-        <ScaleStrip steps={steps} lead="Roles point into the scale. Hover a step to see which roles use it, in Day and in Night." />
+        <ScaleStrip steps={steps} lead="" />
       </Section>
 
       <Section
         title="Roles"
-        caption="Use the role, never the step. Day and Night values are computed from globals.css; uses are class and var() references in src/components and src/app."
+        caption="Use the role, never the scale step."
       >
         <SpecTable
           columns={[{ label: "" }, { label: "Token" }, { label: "Job", wide: true }, { label: "Day" }, { label: "Night" }, { label: "Uses", align: "end" }]}
@@ -399,7 +399,7 @@ function ColourPage() {
 
       <Section
         title="Contrast"
-        caption="Computed from the shipped values for the pairs António actually puts together. Text needs 4.5:1, edges that carry meaning need 3:1."
+        caption="4.5:1 minimum for text. 3:1 for borders and controls."
       >
         <SpecTable
           columns={[{ label: "" }, { label: "Pair" }, { label: "Tokens", wide: true }, { label: "Day" }, { label: "Night" }, { label: "Level", align: "end" }]}
@@ -433,22 +433,22 @@ function ColourPage() {
         </SpecTable>
       </Section>
 
-      <Section title="Do and don't" caption="Colour is a signal. Spend it on the one thing that needs it.">
+      <Section title="Do and don't">
         <DoDont
           stageClassName="h-auto"
           doDemo={<PaymentCard />}
-          doText="Grey does the layout. Red appears once, as ink on a tint, where the problem is."
+          doText="Grey for layout. Red once, as ink on a tint, where the problem is."
           dontDemo={<PaymentCard dont />}
-          dontText="Red title, blue text, solid status fills and a cobalt button: four signals, none of them wins, and white on cobalt is not a role."
+          dontText="Red title, blue text, solid status fills and a cobalt button. Four signals compete, and white on cobalt is not a role."
         />
       </Section>
 
       <Rules
         items={[
-          "Use the role token, never a scale step or a hex. Roles are what change in Night.",
-          "One Primary per view. Everything else is Secondary, Ghost or Outline.",
-          "Status text uses its -ink token on a 10 percent tint of its colour. Solid status fills are not part of the system.",
-          "Cobalt is never a button and never an error. It marks today and new things, nothing else.",
+          "Use role tokens, never scale steps or hex values. Roles are what change in Night.",
+          "One Primary action per view. Everything else is Secondary, Ghost or Outline.",
+          "Status text uses its -ink token on a 10% tint. No solid status fills.",
+          "Cobalt marks today and new items only. Never buttons or errors.",
         ]}
       />
     </FoundationPage>

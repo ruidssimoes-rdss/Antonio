@@ -180,33 +180,6 @@ function MarksPage() {
   const { checkbox, radio } = values
   const toggle = values.switch
 
-  const keepPrimary = [checkbox.keepsPrimary && "Checkbox", radio.keepsPrimary && "Radio"].filter(
-    (name): name is string => Boolean(name)
-  )
-  const dayOnly = !(checkbox.nightKeepsPrimary && radio.nightKeepsPrimary)
-  const keepsRed = [dayOnly && "in Night", !toggle.keepsPrimary && "on the Switch"].filter((part): part is string => Boolean(part))
-  const checkedNote =
-    keepPrimary.length === 0
-      ? ""
-      : `; once a ${joinNames(keepPrimary, "or")} is checked, the edge stays Primary${dayOnly ? " in Day" : ""} and only the ring says it${
-          keepsRed.length > 0 ? `. ${joinNames(keepsRed).replace(/^./, (first) => first.toUpperCase())}, the red edge stays` : ""
-        }`
-
-  // Who fades when disabled, read from the classes each mark carries.
-  const fading = [
-    { name: "Checkbox", fades: checkbox.fades, inField: checkbox.fadesInField },
-    { name: "Radio", fades: radio.fades, inField: radio.fadesInField },
-    { name: "Switch", fades: toggle.fades, inField: false },
-  ]
-  const faded = fading.filter(({ fades }) => fades).map(({ name }) => name)
-  const unfaded = fading.filter(({ fades }) => !fades)
-  const disabledNote =
-    unfaded.length === 0
-      ? `Disabled is ${checkbox.disabled}%.`
-      : `Disabled is ${checkbox.disabled}% on the ${joinNames(faded)} only. ${joinNames(unfaded.map(({ name }) => name))} carry disabled:opacity-${checkbox.disabled}, which their span never matches: ${unfaded
-          .map(({ name, inField }) => `${name} ${inField ? "fades only inside a Field" : "never fades"}`)
-          .join(", ")}.`
-
   const anatomy: { mark: string; size: string; corner: string; made: ReactNode }[] = [
     {
       mark: "Checkbox",
@@ -237,15 +210,15 @@ function MarksPage() {
       mark: "Switch sm",
       size: `${toggle.smWidth} by ${toggle.smHeight}, thumb ${toggle.smThumb}`,
       corner: 'size="sm"',
-      made: `Dense rows and table cells only. ${toggle.smUses === 0 ? "No uses yet" : `${toggle.smUses} uses`}`,
+      made: "Dense rows and table cells only.",
     },
   ]
 
   return (
     <FoundationPage>
       <PageHead
-        title="Marks"
-        intro="One solid square mark, one ring, one Switch. Off is an edge, on is a Primary fill, and the Switch is the only mark that acts by itself."
+        title="Selection"
+        intro="Checkbox, Radio and Switch. Off is an edge, on is a Primary fill. Only the Switch acts on its own."
         facts={[
           { label: "Checkbox", value: `${checkbox.size}, r ${checkbox.cornerPx}` },
           { label: "Radio", value: `${radio.size}, ${radio.round ? "round" : "square"}` },
@@ -253,13 +226,13 @@ function MarksPage() {
         ]}
       />
 
-      <Section title="In a real piece" caption="A notifications card. Hover a mark.">
+      <Section title="In a real piece">
         <MarksRealPiece />
       </Section>
 
       <Section
         title="Every state"
-        caption={`${disabledNote} Invalid adds a red edge and a ${checkbox.invalidRing}px red ring${checkedNote}.`}
+        caption={`Disabled is ${checkbox.disabled}% opacity. Invalid adds a red edge and a ${checkbox.invalidRing}px red ring.`}
       >
         <MarkScope>
           <StateGrid columns={columns} rows={rows} />
@@ -267,7 +240,7 @@ function MarksPage() {
       </Section>
 
       <Section title="Anatomy">
-        <SpecTable columns={[{ label: "Mark" }, { label: "Size" }, { label: "Corner" }, { label: "Made of", wide: true }]}>
+        <SpecTable columns={[{ label: "Control" }, { label: "Size" }, { label: "Corner" }, { label: "Made of", wide: true }]}>
           {anatomy.map((row) => (
             <SpecRow key={row.mark}>
               <SpecCell className="font-medium">
@@ -300,7 +273,7 @@ function MarksPage() {
                 <Switch id="choice-instant" defaultChecked />
               </Field>
             }
-            text="A setting that applies the moment it flips, like a light switch. No Save button anywhere near it."
+            text="Applies the moment it flips. No Save button."
           />
           <Choice
             title="Checkbox: it happens on Save"
@@ -310,7 +283,7 @@ function MarksPage() {
                 <FieldLabel htmlFor="choice-rules">I agree to the house rules</FieldLabel>
               </Field>
             }
-            text="A choice that is part of a form, a consent, or picking items from a list. It does nothing until the form is sent."
+            text="Part of a form, a consent or a multi-select. Nothing happens until the form is submitted."
           />
         </div>
       </Section>
@@ -319,18 +292,18 @@ function MarksPage() {
         <DoDont
           stageClassName="h-auto"
           doDemo={<CancelCard />}
-          doText="Checkboxes in a form that only acts on the button."
+          doText="Checkboxes in a form that saves on submit."
           dontDemo={<CancelCard switches />}
-          dontText="Switches in a form. They look like they acted already, then the user wonders if Back undoes them."
+          dontText="Switches in a form. They look applied before the form is saved."
         />
       </Section>
 
       <Rules
         items={[
           "A Switch acts at once. If there is a Save button, use a Checkbox.",
-          "A parent Checkbox shows indeterminate when some, not all, children are on. Clicking it turns them all on.",
-          "Radios for two to five choices you can see at once. More than that is a Select.",
-          `Marks keep their ${checkbox.size} size and their hit area. Put the label on the right and make it clickable too.`,
+          "Parent Checkbox is indeterminate when some children are on. Clicking it turns all on.",
+          "Radios for 2 to 5 visible choices. More than 5 is a Select.",
+          `Marks keep their ${checkbox.size}px size and hit area. Label on the right, also clickable.`,
         ]}
       />
     </FoundationPage>

@@ -6,6 +6,9 @@ What changed in António, newest first.
 
 ### Updated
 
+- **Foundations**: every page's copy cut to cheat-sheet length. Rules and values stay; hover hints, repeated captions and the "In the code" notes are gone, and every number carries its unit. Layout now describes the sidebar's adaptive fold, and the Icons tile gives the real `1.4px` stroke.
+- **Foundations**: Marks is now Selection (`/foundations/selection`) and Elevation is now Surfaces (`/foundations/surfaces`); the old addresses redirect. Pages are ordered by layer (Visual, Geometry, Interaction), and the overview has the Library's Grid or List switch.
+- **Foundations**: Layout reads App Shell's gutters correctly: `16px` on phones, `24px` from `md`, `40px` from a `1680px` window.
 - **Truncate**: `TruncateLine` takes `cut`: `end` (default), `middle` keeps a file name's last part and extension (`-signed.pdf`), `start` keeps the end of a path. `keep` sets how many characters a middle cut keeps. `TruncateText` is the cut on its own, without the Tooltip.
 - **File Upload**: long file names give way in the middle, so the extension always shows.
 - **Attachment**: `AttachmentTitle` takes `cut`.

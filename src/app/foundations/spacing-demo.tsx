@@ -111,7 +111,7 @@ function SpacingScale({ steps, base }: { steps: Step[]; base: number }) {
             {rule}
             <span className="text-muted-foreground">{shown.pieces.join(", ")}</span>
             {rule}
-            <span className="text-muted-foreground">{shown.uses} uses in src/components</span>
+            <span className="text-muted-foreground">{shown.uses} uses</span>
           </p>
         ) : (
           <p className="text-muted-foreground">

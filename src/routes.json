@@ -153,17 +153,17 @@
   ],
   "foundations": [
     "colour",
+    "day-and-night",
     "type",
-    "size",
-    "corners",
-    "spacing",
-    "layout",
-    "states",
-    "focus",
-    "marks",
     "icons",
-    "elevation",
-    "day-and-night"
+    "selection",
+    "size",
+    "spacing",
+    "corners",
+    "layout",
+    "surfaces",
+    "states",
+    "focus"
   ],
   "motion": [
     "curves-and-timings",

@@ -5,16 +5,12 @@ import { Card, CardTitle } from "@/components/ui/card"
 
 import { BookingMenu, ElevationRealPiece, GlassCompare, GlassTooltip } from "./elevation-demo"
 import { elevationValues } from "./elevation-values"
-import { CodeNotes, DoDont, FoundationPage, PageHead, Rules, Section, SpecCell, SpecRow, SpecTable, Stage } from "./page-parts"
+import { DoDont, FoundationPage, PageHead, Rules, Section, SpecCell, SpecRow, SpecTable, Stage } from "./page-parts"
 
 // The Elevation page (Batch 34, from Rui's frame): the levels in a real
 // piece, each level's look, the values, glass, then Do and don't, the notes
 // and the rules. Every value, use count and claim is read at build time
 // (elevation-values.ts).
-
-function list(items: string[]) {
-  return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`
-}
 
 const pieceNames: Record<string, string> = {
   "alert-dialog": "Alert Dialog",
@@ -57,44 +53,18 @@ function Glass({ demo, name, piece, classes, text, className }: { demo: ReactNod
 
 function ElevationPage() {
   const values = elevationValues()
-  const { rows, blur, inkSteps, mainInk, exceptions, deeper, surfaceLighter, levels, overlayFiles, glass, notes } = values
-  const tooltipBlack = notes.blackStock.includes("tooltip")
+  const { rows, blur, inkSteps, deeper, surfaceLighter, levels, overlayFiles, glass } = values
 
-  // In the code: each note is kept only while the code bears it out.
-  const order = ["shadow-lg", "shadow-xl", "shadow-md", "shadow-sm", "shadow-2xs", "shadow-xs", "shadow-2xl"]
-  const byShadow = order
-    .map((shadow) => ({
-      shadow,
-      pieces: [...notes.stock.entries()].filter(([, shadows]) => shadows.includes(shadow)).map(([piece]) => nameOf(piece)),
-    }))
-    .filter(({ pieces }) => pieces.length > 0)
-  const thumbOrder = ["slider", "image-compare"]
   const overlayOrder = ["dialog", "alert-dialog", "sheet", "drawer"]
   const overlays = [...overlayFiles].sort((a, b) => overlayOrder.indexOf(a) - overlayOrder.indexOf(b)).map(nameOf)
-  const thumbs = [...notes.thumbPieces].sort((a, b) => thumbOrder.indexOf(a) - thumbOrder.indexOf(b)).map(nameOf)
-  const codeNotes = [
-    byShadow.length > 0 &&
-      `Stock shadows sit where paper is meant: ${byShadow
-        .map(({ shadow, pieces }, index) => `${list(pieces)}${index === 0 ? " use" : ""} ${shadow}`)
-        .join(", ")}.`,
-    values.scrimSame &&
-      `--scrim is ${values.scrimAlpha}% in Night too. On ${values.nightBackground} it barely dims the page, so a Night overlay reads by its surface alone.`,
-    notes.dialogRingNoShadow &&
-      notes.sheetHasStock &&
-      "Dialog uses a ring and no shadow; Sheet uses a stock shadow. The two overlays look different for no reason.",
-    thumbs.length > 0 &&
-      `The thumb shadow is on ${list(thumbs)} thumbs.${notes.switchThumbShadow ? "" : " The Switch thumb, the other thumb, has none."}`,
-  ].filter((note): note is string => typeof note === "string")
 
-  const inkCaption = `Shadows are drawn in antonio ${mainInk}, never black${
-    exceptions.length > 0 ? ` (the ${list(exceptions)})` : ""
-  }.${deeper && surfaceLighter ? " In Night they deepen and the surface itself gets a step lighter." : ""}`
+  const inkCaption = `Shadows use warm grey, never black.${deeper && surfaceLighter ? " In Night they deepen and surfaces go one step lighter." : ""}`
 
   return (
     <FoundationPage>
       <PageHead
-        title="Elevation"
-        intro="Flat by default. Paper for things that float, a scrim for things that stop the page, and glass for the one surface that should not hide what is under it."
+        title="Surfaces"
+        intro="Flat by default. Paper for floating surfaces, a scrim for modals, glass for tooltips."
         facts={[
           { label: "Levels", value: "Flat, Paper, Overlay" },
           { label: "Shadow", value: "--paper-shadow" },
@@ -102,11 +72,9 @@ function ElevationPage() {
         ]}
       />
 
-      <Section title="In a real piece" caption="A card with its menu open and a tooltip. Hover a level.">
+      <Section title="In a real piece">
         <ElevationRealPiece
-          lead={`Four surfaces, one shadow each at most. ${
-            tooltipBlack ? "Only the Tooltip's stock shadow-2xs, in Day, is black." : "Nothing is pure black."
-          }`}
+          lead="Four surfaces, one shadow each at most."
           levels={[
             { mark: "flat", name: "Flat", note: `Card: a 10% ring, ${levels.flat.shadow ? "and a shadow" : "no shadow"}` },
             { mark: "paper", name: "Paper", note: "Menu: popover, its border, paper shadow" },
@@ -120,7 +88,7 @@ function ElevationPage() {
         <div className="grid gap-6 md:grid-cols-3">
           <Level
             name="Flat"
-            text="Cards, stat cards, tables. Sits on the page, so it gets an edge and nothing else."
+            text="Cards, stat cards, tables. An edge, no shadow."
             classes={levels.flat.classes}
             uses={`${levels.flat.uses} uses of the ring`}
           >
@@ -128,7 +96,7 @@ function ElevationPage() {
           </Level>
           <Level
             name="Paper"
-            text="Menus, selects, popovers, the combobox list. Floats over the page while you pick."
+            text="Menus, selects, popovers, combobox lists."
             classes={levels.paper.classes}
             uses={`${levels.paper.uses} uses of shadow-paper`}
           >
@@ -136,7 +104,7 @@ function ElevationPage() {
           </Level>
           <Level
             name="Overlay"
-            text={`${overlays.join(", ")}. The page goes behind a scrim and focus is trapped.`}
+            text={`${overlays.join(", ")}. Scrim behind, focus trapped.`}
             classes={levels.overlay.classes}
             uses={`${levels.overlay.uses} uses of bg-scrim`}
           >
@@ -156,8 +124,8 @@ function ElevationPage() {
               <SpecCell mono wide className="w-1/2 text-muted-foreground">
                 {day}
               </SpecCell>
-              <SpecCell mono wide className={cn("w-1/2", night.unchanged && token === "--scrim" ? "text-destructive-ink" : "text-muted-foreground")}>
-                {night.unchanged && token === "--scrim" ? `${day}, unchanged` : night.text}
+              <SpecCell mono wide className="w-1/2 text-muted-foreground">
+                {night.text}
               </SpecCell>
               <SpecCell align="end">{uses}</SpecCell>
             </SpecRow>
@@ -190,25 +158,24 @@ function ElevationPage() {
         <DoDont
           stageClassName="h-50"
           doDemo={<BookingMenu short />}
-          doText="One paper shadow on the one thing that floats. The card under it stays flat."
+          doText="One paper shadow on what floats. The card below stays flat."
           dontDemo={
             <Card className="w-70 max-w-full shadow-2xl">
               <CardTitle>Private lesson, Ericeira</CardTitle>
               <div className="rounded-md bg-muted p-3 shadow-md">Sat 5 Dec, €90.00</div>
             </Card>
           }
-          dontText="A big black shadow on a card that does not move, with a filled box inside it. It floats over nothing."
+          dontText="A heavy black shadow on a static card, with a filled box inside."
         />
       </Section>
 
-      {codeNotes.length > 0 && <CodeNotes items={codeNotes} />}
 
       <Rules
         items={[
-          "Flat is the default. A surface earns a shadow only if it floats over other content.",
-          "Use --paper-shadow for anything that floats. Never a stock shadow utility.",
-          "An overlay dims the page with --scrim and traps focus. It does not add a second shadow.",
-          "Glass is for small, short-lived surfaces, like a tooltip. Never a card or a panel.",
+          "Flat by default. A shadow only if the surface floats over content.",
+          "--paper-shadow for anything that floats. Never a stock shadow utility.",
+          "Overlays dim the page with --scrim and trap focus. No second shadow.",
+          "Glass for small, short-lived surfaces like tooltips. Never cards or panels.",
         ]}
       />
     </FoundationPage>

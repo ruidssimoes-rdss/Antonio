@@ -296,7 +296,7 @@ const marks: Mark[] = [
   // replace the Batch 32 updated entries. Layout keeps its Batch 32 New.
   ...batch34("updated", [
     "foundations/icons",
-    "foundations/elevation",
+    "foundations/surfaces",
   ]),
   // Batch 35: the Right panels block.
   ...batch35("new", ["blocks/right-panels"]),
@@ -313,7 +313,7 @@ const marks: Mark[] = [
     "foundations/type",
     "foundations/spacing",
     "foundations/states",
-    "foundations/marks",
+    "foundations/selection",
     "foundations/day-and-night",
     "foundations/size",
     "foundations/focus",

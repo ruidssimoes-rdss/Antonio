@@ -17,10 +17,6 @@ import { DoDont, FoundationPage, Lead, PageHead, Rules, Section, Stage } from ".
 // at build time (icons-values.ts). The cobalt lines and outlines are
 // annotation: the icon's box, and the centre line it sits on.
 
-function joinNames(names: string[]) {
-  return names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`
-}
-
 // A cobalt hairline through the middle of what it wraps: the line the icon
 // and the words are centred on.
 function CentreLine({ children, className }: { children: ReactNode; className?: string }) {
@@ -78,9 +74,8 @@ function FilledMore() {
 
 function IconsPage() {
   const values = iconsValues()
-  const { names, kitCount, references, unused, grid, stroke, nonScaling, hidden, sizes, inButton, inRow, line, buttons } = values
+  const { names, references, grid, stroke, nonScaling, hidden, sizes, inButton, inRow, line } = values
   const count = names.length
-  const short = (name: string) => name.replace(/Icon$/, "")
   const defaultSize = sizes.find(({ px }) => px === inButton.icon)
   const rowSize = sizes.find(({ px }) => px === inRow.icon)
 
@@ -88,7 +83,7 @@ function IconsPage() {
     <FoundationPage>
       <PageHead
         title="Icons"
-        intro={`One icon set, drawn on a ${grid} grid, strokes always ${stroke}px at any size. ${kitCount} come with the pieces in icons.tsx; the other ${count - kitCount} are the site's own. Each draws in two layers: the details sit at 40% at rest and lift on hover, and on an active control one part also fills. Import them by name, never paste an svg.`}
+        intro={`One set: ${grid}px grid, ${stroke}px stroke at every size. Two layers: details at 40% opacity, lifting on hover. One part fills on active controls.`}
         facts={[
           { label: "Icons", value: count },
           { label: "Grid", value: grid },
@@ -96,24 +91,17 @@ function IconsPage() {
         ]}
       />
 
-      <Section
-        title="Every icon"
-        caption={`Rendered from icons.tsx and site-icons.tsx, not redrawn. ${
-          unused.length === 0
-            ? "Every icon has a reference."
-            : `${unused.length} ${unused.length === 1 ? "has" : "have"} no references: ${joinNames(unused.map(short))}.`
-        }`}
-      >
+      <Section title="Every icon">
         <IconBrowser
           names={names}
           references={references}
-          note="Click to copy the component. Numbers are references in src, imports included."
+          note="Click to copy."
         />
       </Section>
 
       <Section
         title="Sizes"
-        caption={`The stroke stays ${stroke}px as the icon grows: the Icon base's icon class sets vector-effect: non-scaling-stroke.`}
+        caption={`Stroke stays ${stroke}px at every size.`}
       >
         <ul className="grid divide-y divide-border overflow-hidden rounded-md border border-border md:grid-cols-5 md:divide-x md:divide-y-0">
           {sizes.map(({ className, px, job, uses }) => (
@@ -144,12 +132,12 @@ function IconsPage() {
                 </Button>
               </CentreLine>
             }
-            text={`${inButton.icon} at ${inButton.gap} from the label, centred on the ${inButton.height} height. The side with the icon pads ${inButton.iconSide} instead of ${inButton.padding}.`}
+            text={`${inButton.icon}px icon, ${inButton.gap}px from the label, centred. The icon side pads ${inButton.iconSide}px, not ${inButton.padding}px.`}
           />
           <WithText
             title="In a row"
             demo={<RowInMenu />}
-            text={`${inRow.icon} at ${inRow.gap} from the label, in ${inRow.colour}, so the words lead.`}
+            text={`${inRow.icon}px icon, ${inRow.gap}px from the label, in ${inRow.colour}.`}
           />
           <WithText
             title="In a line of text"
@@ -160,7 +148,7 @@ function IconsPage() {
                 </span>
               </CentreLine>
             }
-            text={`${inButton.icon} in a ${line} line box, centred on the x-height, never on the baseline.`}
+            text={`${inButton.icon}px in a ${line}px line, centred on the x-height, not the baseline.`}
           />
         </div>
       </Section>
@@ -172,7 +160,7 @@ function IconsPage() {
               <HeldTooltip />
             }
             code={'<Button size="icon" aria-label="Delete booking">'}
-            text={`An icon button names its action in aria-label, and a Tooltip shows the same words on hover and focus. ${buttons.named} of ${buttons.total} icon buttons in src carry a name.`}
+            text="Icon buttons need an aria-label and a matching Tooltip."
           />
           <Label
             demo={
@@ -184,8 +172,8 @@ function IconsPage() {
             code="aria-hidden on the svg"
             text={
               hidden
-                ? "Next to a word, the icon is decoration: the Icon base sets aria-hidden, so readers hear Paid once."
-                : "Next to a word, the icon is decoration: give it aria-hidden, so readers hear Paid once."
+                ? "Beside a word, the icon is decorative and hidden from screen readers."
+                : "Beside a word, the icon is decorative. Give it aria-hidden."
             }
           />
         </div>
@@ -205,7 +193,7 @@ function IconsPage() {
               </Button>
             </div>
           }
-          doText={`Icons from the set: ${grid} grid, ${stroke}px stroke, round ends, currentColor.`}
+          doText={`From the set: ${grid}px grid, ${stroke}px stroke, round ends, currentColor.`}
           dontDemo={
             <div className="flex items-center gap-3">
               <Button variant="secondary">
@@ -217,16 +205,16 @@ function IconsPage() {
               </Button>
             </div>
           }
-          dontText="A pasted 24 grid icon at 2px and a filled glyph. Both look heavier than every other icon on the page."
+          dontText="A pasted 24px icon at 2px stroke, and a filled glyph. Both too heavy."
         />
       </Section>
 
       <Rules
         items={[
-          "Import from @/components/icons. If an icon is missing, add it to the set; never paste an svg into a piece.",
-          `${defaultSize?.px ?? inButton.icon} by default, ${rowSize?.px ?? inRow.icon} in rows and small buttons. Other sizes need a reason.`,
-          "An icon on its own is a button with an aria-label and a Tooltip. An icon beside a word stays hidden from readers.",
-          "Icons take currentColor. Colour them by their text, never on their own.",
+          "Import from @/components/icons. If one is missing, add it to the set. Never paste an SVG.",
+          `${defaultSize?.px ?? inButton.icon}px by default, ${rowSize?.px ?? inRow.icon}px in rows and small buttons. Other sizes need a reason.`,
+          "A lone icon is a button with an aria-label and Tooltip. Beside a word, it is hidden from screen readers.",
+          "Icons use currentColor. Colour the text, never the icon alone.",
         ]}
       />
     </FoundationPage>

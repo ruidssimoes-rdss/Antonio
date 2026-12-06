@@ -220,9 +220,9 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
         scrollRef={viewport}
         contentAlign="top"
         // The top row only where a page has its own actions (Copy prompt,
-        // Install, the Library's filter).
+        // Install, the Library's filter, the overviews' Grid or List).
         header={
-          (ghost || pathname === "/library") && (
+          (ghost || pathname === "/library" || pathname === "/foundations") && (
             <PageHeader look="toprow">
               <div className="min-w-0 flex-1" />
               <div
