@@ -3572,6 +3572,7 @@
       "label",
       "level",
       "paused",
+      "pressable",
       "size",
       "speed",
       "state"

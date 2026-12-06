@@ -34,6 +34,9 @@ function PulseDemo() {
           </SegmentedControl>
         </div>
       </Row>
+      <Row label="Pressable: press it">
+        <Pulse state="thinking" size={160} pressable />
+      </Row>
       <Row label="As the assistant's avatar, through a turn">
         <div className="flex items-center gap-4">
           <Pulse state={live} size="lg" />
