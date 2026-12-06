@@ -55,6 +55,40 @@ function Tip({ label, children }: { label: string; children: ReactElement }) {
   )
 }
 
+// A block in a frame scrolls only inside the frame. The browser's own
+// scrollIntoView also scrolls every page around the frame, so a block that
+// brings a row into view as it opens (Command palette, Reconciliation)
+// would pull the Blocks overview, or a block's own page, down to it.
+function keepScrollInFrame() {
+  if (window.parent === window) return
+  Element.prototype.scrollIntoView = function (options?: boolean | ScrollIntoViewOptions) {
+    const block = typeof options === "object" ? (options.block ?? "start") : options === false ? "end" : "start"
+    const inline = typeof options === "object" ? (options.inline ?? "nearest") : "nearest"
+    const shift = (near: number, far: number, boxNear: number, boxFar: number, align: ScrollLogicalPosition) =>
+      align === "center"
+        ? (near + far) / 2 - (boxNear + boxFar) / 2
+        : align === "end"
+          ? far - boxFar
+          : align === "nearest"
+            ? near < boxNear
+              ? near - boxNear
+              : far > boxFar
+                ? far - boxFar
+                : 0
+            : near - boxNear
+    for (let box = this.parentElement; box; box = box.parentElement) {
+      const { overflowX, overflowY } = getComputedStyle(box)
+      const scrollsY = box.scrollHeight > box.clientHeight && /auto|scroll/.test(overflowY)
+      const scrollsX = box.scrollWidth > box.clientWidth && /auto|scroll/.test(overflowX)
+      if (!scrollsY && !scrollsX) continue
+      const row = this.getBoundingClientRect()
+      const area = box.getBoundingClientRect()
+      if (scrollsY) box.scrollTop += shift(row.top, row.bottom, area.top, area.bottom, block)
+      if (scrollsX) box.scrollLeft += shift(row.left, row.right, area.left, area.right, inline)
+    }
+  }
+}
+
 function isFromFrame(data: unknown): data is FromFrame {
   return typeof data === "object" && data !== null && "type" in data && typeof data.type === "string" && data.type.startsWith("antonio-block-")
 }
@@ -72,6 +106,7 @@ function BlockFrame({ slug }: { slug: string }) {
   const [state, setState] = useState<string | undefined>(undefined)
 
   useLayoutEffect(() => {
+    keepScrollInFrame()
     const params = new URLSearchParams(window.location.search)
     const asked = params.get("theme")
     // Read once before paint from the frame's own address.

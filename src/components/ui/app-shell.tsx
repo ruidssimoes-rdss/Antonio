@@ -758,14 +758,18 @@ function StripSectionRow({
 // link, Search or the landing) leaves the tree closed, and the index shows
 // the pages. Clicking a closed section's row still opens it on the way to
 // its index. A page picked elsewhere (Search, a link in the page) opens
-// its section.
+// its section. Leaving for another section folds the one left open, so
+// only the current page's section stays open.
 function useOpenSection(current: AppShellNavItem | undefined) {
   const holding = current && currentPage([current]) ? current.label : undefined
   const [open, setOpen] = React.useState<string | undefined>(holding)
-  const [wasHolding, setWasHolding] = React.useState(holding)
-  if (wasHolding !== holding) {
-    setWasHolding(holding)
+  const [was, setWas] = React.useState({ holding, section: current?.label })
+  if (was.holding !== holding || was.section !== current?.label) {
+    setWas({ holding, section: current?.label })
+    // The section left folds. One opened on the way out (its own row,
+    // clicked from another section) stays open on its index.
     if (holding) setOpen(holding)
+    else if (open !== undefined && open === was.section) setOpen(undefined)
   }
   return [open, setOpen] as const
 }
