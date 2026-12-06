@@ -19,7 +19,7 @@ import { add, install } from "../install"
 
 export const metadata: Metadata = {
   title: "Full install guide",
-  description: "How to add António to a project, its pieces, a brand and agents.",
+  description: "Add António and its pieces, set a brand, and point agents at it.",
 }
 
 const brandTokens = `:root, .light {
@@ -45,6 +45,11 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
 }
 
 const prose = "max-w-prose text-sm text-muted-foreground"
+
+// A file, class, flag or command name inside the prose.
+function C({ children }: { children: ReactNode }) {
+  return <code className="font-mono text-xs whitespace-nowrap text-foreground">{children}</code>
+}
 
 // What the brand.css above does, Day and Night: Primary, a Badge and the
 // focus outline in the Maré teal, on this sample only.
@@ -86,53 +91,51 @@ export default function Install() {
         <div className="grid gap-x-10 gap-y-12 lg:grid-cols-2">
           <Step n={1} title="Add António">
             <p className={prose}>
-              In the app&apos;s folder, new or existing, the same command. It looks before it writes: it keeps the app&apos;s own
-              setup, adds the theme as its own file, antonio.css, imported once at the top of the app&apos;s CSS, and takes out only the
-              stock theme António replaces. Anything of the app&apos;s own that clashes with António, it lists. Safe to run
-              again.
+              Run it in your app&apos;s folder, new or existing. It keeps your setup, adds the theme as <C>antonio.css</C>{" "}
+              (imported once at the top of your CSS) and removes only the stock theme it replaces. Clashes are listed, never
+              overwritten. Safe to run again.
             </p>
             <Commands title="Terminal" lines={install.setup} />
             <p className={prose}>
-              Night: put the dark class on the page&apos;s html element. Day is the default.
+              Night: add the <C>dark</C> class to <C>&lt;html&gt;</C>. Day is the default.
             </p>
           </Step>
           <Step n={2} title="Add pieces">
             <p className={prose}>
-              A piece brings what it imports: other pieces, the icons and the hooks, and adds the packages they need with
-              the app&apos;s own package manager.
+              A piece brings what it imports (other pieces, icons, hooks) and installs their packages with your package
+              manager.
             </p>
             <Commands title="One piece" lines={[install.example]} />
             <Commands title="Or every piece" lines={[install.all]} />
             <p className={prose}>
-              For a new app&apos;s first screen, App starter brings App Shell, Page Header, the update check and the
-              agent skill, and a starter block brings a bare screen to build on: starter-list, starter-detail,
-              starter-settings or starter-overview.
+              First screen: App starter brings App Shell, Page Header, the update check and the agent skill. Add one
+              starter block to build on: <C>starter-list</C>, <C>starter-detail</C>, <C>starter-settings</C> or{" "}
+              <C>starter-overview</C>.
             </p>
             <Commands title="First screen" lines={[install.starter]} />
             <p className={prose}>
-              An app never edits an António file: it wraps or composes the piece in a file of its own. The installer
-              records what it writes, so it never replaces a file the app edited, or one that is not António&apos;s (the
-              app&apos;s own, or a stock one), and says which of the app&apos;s imports a replacement would break.
-              Nothing is written until the app says so.
+              Never edit an António file. Wrap or compose the piece in a file of your own. The installer never replaces a
+              file you edited or one that isn&apos;t António&apos;s. It names the imports a replacement would break and
+              writes nothing until you confirm.
             </p>
             <Commands title="Replace them anyway" lines={[install.replace]} />
             <p className={prose}>
-              After every add it type checks the app and shows only what the add broke. Pieces take asChild as well as
-              render, so code written the asChild way works as it is.
+              After every add it type checks your app and shows only what the add broke. Pieces take <C>asChild</C> as
+              well as <C>render</C>.
             </p>
             <p className={prose}>
-              To update, run update. It lists the pieces António has changed since the app added them, says what changed,
-              and asks before it updates the ones the app did not edit. An edited piece stays as it is and is named, with
-              what it holds back. To take António&apos;s file anyway, name the piece with --replace: the app&apos;s copy
-              is kept in .antonio-backup first. With --check it only looks.
+              <C>update</C> lists the pieces António changed since you added them and what changed, then asks before
+              updating the ones you didn&apos;t edit. Edited pieces are kept and named. <C>--replace</C> takes
+              António&apos;s file anyway and backs yours up to <C>.antonio-backup</C> first. <C>--check</C> checks
+              without writing.
             </p>
             <Commands title="Update" lines={[install.update]} />
           </Step>
           <Step n={3} title="Set the brand">
             <p className={prose}>
-              An app sets two tokens, Day and Night: its accent and the text on it. They carry Primary, the focus
-              outline, the Slider range and today in calendars. Nothing else is set by an app. The starter brand.css
-              lists the contrast checks, and the installer imports it after antonio.css.
+              Set two tokens for Day and Night: the accent and the text on it. They drive Primary, the focus outline,
+              the Slider range and today in calendars. Set nothing else. The starter <C>brand.css</C> lists the contrast
+              checks, and the installer imports it after <C>antonio.css</C>.
             </p>
             <Commands title="Terminal" lines={[install.brand]} />
             <CodeBlock size="sm">
@@ -148,25 +151,22 @@ export default function Install() {
           </Step>
           <Step n={4} title="For agents">
             <p className={prose}>
-              <Link href="/llms.txt">/llms.txt</Link> says what António is, how to install it,
-              the rules to follow and every page. Every Library, Foundations, Motion and Blocks page is also plain Markdown at
-              its address plus .md, like{" "}
-              <Link href="/library/button.md">/library/button.md</Link>. <Link href="/llms-full.txt">/llms-full.txt</Link> is
-              every page in one file.
+              <Link href="/llms.txt">/llms.txt</Link>: what António is, how to install it, the rules and every page.{" "}
+              <Link href="/llms-full.txt">/llms-full.txt</Link>: every page in one file. Any docs page as Markdown: add{" "}
+              <C>.md</C> to its address, like <Link href="/library/button.md">/library/button.md</Link>.
             </p>
             <p className={prose}>
-              <Link href="/skill.md">/skill.md</Link> is the same rules as an agent skill: look in António before building
-              by hand, add what fits, and log what is missing in ANTONIO-GAPS.md instead of building a one-off. To put it in an
-              app, so its agents follow it without being told:
+              <Link href="/skill.md">/skill.md</Link>: the same rules as an agent skill. Check António before building by
+              hand, add what fits, and log gaps in <C>ANTONIO-GAPS.md</C> instead of building one-offs. Add it to your app
+              so its agents follow it unprompted:
             </p>
             <Commands title="Terminal" lines={[add(["skill"])]} />
             <p className={prose}>
-              On every Library, Foundations, Motion and Blocks page, Copy prompt at the top of the page copies a ready prompt: the
-              install command, the imports, when to use the piece, its code and the one rule, tokens and pieces only.
+              Copy prompt at the top of every page copies the install command, imports, usage notes, code and the one rule:
+              tokens and pieces only.
             </p>
             <p className={prose}>
-              Blocks follow the same rules, plus four habits of their own, in{" "}
-              <Link href="/llms.txt">/llms.txt</Link>: pieces only, through their props.
+              Blocks follow the same rules plus four habits of their own, listed in <Link href="/llms.txt">/llms.txt</Link>.
             </p>
           </Step>
         </div>
