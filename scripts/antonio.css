@@ -133,7 +133,7 @@
 }
 
 /* Tailwind has no theme namespace for durations, so the motion durations
-   get their own utilities: duration-overlay, -quick, -move and -theme. */
+   get their own utilities: duration-overlay, -quick, -leave, -move and -theme. */
 @utility duration-overlay {
   --tw-duration: var(--duration-overlay);
   transition-duration: var(--duration-overlay);
@@ -142,6 +142,11 @@
 @utility duration-quick {
   --tw-duration: var(--duration-quick);
   transition-duration: var(--duration-quick);
+}
+
+@utility duration-leave {
+  --tw-duration: var(--duration-leave);
+  transition-duration: var(--duration-leave);
 }
 
 @utility duration-move {
@@ -377,13 +382,15 @@
    arriving (fast start, long settle), the even curve for things resizing or
    leaving. 100 overlays leaving and the tooltip out; 150 colour, content
    entering, the tooltip in and ticks in; 300 anything that travels or
-   resizes, and ticks out; 400 the Day and Night reveal only.
+   resizes, and ticks out; 200 something that travelled in on 300 leaving
+   (a third quicker, as 100 is to 150); 400 the Day and Night reveal only.
    --grain is the fine noise laid over glass surfaces, tiled at 120px. */
 :root {
   --ease-drum: cubic-bezier(.2, .7, .2, 1);
   --ease-even: cubic-bezier(.4, 0, .2, 1);
   --duration-overlay: 100ms;
   --duration-quick: 150ms;
+  --duration-leave: 200ms;
   --duration-move: 300ms;
   --duration-theme: 400ms;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='.14'/%3E%3C/svg%3E");
@@ -677,11 +684,20 @@
 :is(button, a, [role="checkbox"], [role="radio"], [role="switch"], [role="tab"]):focus-visible:not(
     [data-slot="select-trigger"],
     [data-slot="combobox-trigger"],
-    [data-slot="native-select"]
+    [data-slot="native-select"],
+    [data-slot="screen-stage-link"],
+    [data-slot="screen-stage-bar"]
   ) {
   outline: var(--size-focus) solid var(--ring);
   outline-offset: 1px;
   --tw-ring-shadow: 0 0 #0000;
+}
+
+/* Screen Stage: a picture card whose name bar rises on focus, so its outline
+   only whispers: 1px, 2px out, the field edge mixed 45% toward the page. */
+:is([data-slot="screen-stage-link"], [data-slot="screen-stage-bar"]):focus-visible {
+  outline: 1px solid color-mix(in oklch, var(--field-focus) 45%, var(--background));
+  outline-offset: 2px;
 }
 
 /* A Tabs panel and a Scroll Progress area take Tab focus too: the same

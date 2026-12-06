@@ -26,9 +26,10 @@ export const metadata: Metadata = {
   description: "A component library: every piece with its code, the foundations and the motion, in Day and Night.",
 }
 
-// A section's pages in its list's order (A to Z), as the old sidebar had them.
-const pagesOf = (section: string, list: { slug: string; name: string }[]) =>
-  list.map(({ slug, name }) => ({ href: `${section}/${slug}`, name }))
+// A section's pages in its list's order.
+// A page's group (Foundations' layers, Motion's kinds) titles it in the sidebar.
+const pagesOf = (section: string, list: { slug: string; name: string; group?: string }[]) =>
+  list.map(({ slug, name, group }) => ({ href: `${section}/${slug}`, name, group }))
 
 // The site nav's six sections, in order. Counts come from the lists.
 const sections: SiteSection[] = [

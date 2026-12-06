@@ -481,6 +481,8 @@ const marks: Mark[] = [
   ...post3("updated", ["library/empty", "library/error-state", "blocks/empty-states"]),
   // Audit: checked and invalid marks keep the red edge; shadows to the tokens.
   ...audit("updated", ["library/checkbox", "library/radio-group", "library/sheet", "library/toast", "library/tabs", "library/tooltip"]),
+  // Motion fixes: popups reverse, quicker exits, Hover Card warm-up, group titles.
+  ...audit("updated", ["library/popover", "library/hover-card", "library/navigation-menu", "library/app-shell", "motion/overlay-entrances"]),
 ]
 
 // A page's mark at a moment, or none. Pages are built ahead of time, where

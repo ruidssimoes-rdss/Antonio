@@ -26,11 +26,13 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 // surface that opens from a trigger (Popover, Hover Card, Tooltip, Select,
 // Combobox, Autocomplete, Context Menu, Inline Select and the pieces built on them)
 // scales from 0.96 with a fade, 150 on the even curve, and leaves in 100,
-// its transform origin at the trigger (Base UI's --transform-origin). The
-// one definition: a popup takes these classes and spreads
+// its transform origin at the trigger (Base UI's --transform-origin). It is
+// a transition on Base UI's starting and ending styles, not a keyframe, so a
+// popup reopened while it closes turns back from where it is instead of
+// starting over. The one definition: a popup takes these classes and spreads
 // useReducedMotionAttribute(), so reduced motion keeps the fade only.
 const growFromTrigger =
-  "origin-(--transform-origin) data-open:animate-in data-open:fade-in-0 data-open:duration-quick data-open:ease-even data-closed:animate-out data-closed:fade-out-0 data-closed:duration-overlay data-closed:ease-even motion-safe:[--tw-enter-scale:.96] motion-safe:[--tw-exit-scale:.96]"
+  "origin-(--transform-origin) transition-[opacity,scale] duration-quick ease-even data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-overlay motion-safe:data-starting-style:scale-96 motion-safe:data-ending-style:scale-96 motion-reduce:transition-opacity"
 
 type Spring = { k: number; c: number }
 type State = { pf: number; vf: number; pb: number; vb: number }

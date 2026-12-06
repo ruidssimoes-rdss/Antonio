@@ -12,6 +12,7 @@ What changed in António, newest first.
 - **Motion**: a new Principles page sets seven rules for every moving part: intent, interruptible, quicker exits, hover warm-up, frame-rate independence, spatial origin and cheap properties, plus press feedback.
 - **Motion**: every page's copy cut to cheat-sheet length, with units on every number. Day and Night is now Theme switch (`/motion/theme-switch`), Tooltip grow is Tooltip (`/motion/tooltip`), the scroll wave moves to `/motion/scroll-wave` and Sidebar give back is Sidebar reflow (`/motion/sidebar-reflow`); the old addresses redirect. Pages are grouped (System, Layout and navigation, Overlays, Controls and feedback, Studies), and the overview has the Grid or List switch.
 - **Motion**: Reduced motion opens with its three layers (CSS, View Transitions, canvas and WebGL), and Overlay entrances with which entrance each overlay takes.
+- **App Shell**: a section's pages with a `group` show under a small group title, in the sidebar and the folded flyout.
 - **Truncate**: `TruncateLine` takes `cut`: `end` (default), `middle` keeps a file name's last part and extension (`-signed.pdf`), `start` keeps the end of a path. `keep` sets how many characters a middle cut keeps. `TruncateText` is the cut on its own, without the Tooltip.
 - **File Upload**: long file names give way in the middle, so the extension always shows.
 - **Attachment**: `AttachmentTitle` takes `cut`.
@@ -35,6 +36,12 @@ What changed in António, newest first.
 - **Tooltip**: glass with its border only, no shadow.
 - **Navigation Menu**: the indicator drops its shadow. The inset **Sidebar** panel takes an edge instead of a shadow.
 - **Dialog** and **Alert Dialog**: fade only over the scrim, no scale from the screen centre. In `150ms`, out `100ms`, as a transition, so a dialog reopened mid-close reverses from where it is.
+- **Popover**, **Tooltip**, **Select**, **Combobox**, **Hover Card**, **Context Menu** and the other popups that grow from their trigger: reopened while closing, they turn back from where they are instead of starting over. Lightbox and Navigation Menu too.
+- **Sheet**: leaves in `200ms` instead of `300ms`, and its scrim in `100ms`. New `--duration-leave` (`200ms`): something that travelled in on `300ms` leaving.
+- **Toast**: leaves in `200ms`, quicker than it arrives, fading over the last `100ms`.
+- **Hover Card**: waits `300ms` before the first card opens; while one is open and for `400ms` after, the next opens at once, as Tooltip does. **App Shell**'s folded sidebar flyout follows.
+- **Navigation Menu**: moving between items, the panel takes its new place at once; only its size and content move.
+- **Button**, **Badge**, **Toggle**, **Accordion**, **Input OTP**, **Dropdown Menu**, **Navigation Menu** and **Sidebar**: transitions name their properties instead of `transition-all`.
 
 ## 5 December 2026
 
