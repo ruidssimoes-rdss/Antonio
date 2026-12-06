@@ -5,6 +5,7 @@ import { CopyButton } from "@/components/ui/copy-button"
 import { GlassMark } from "@/components/ui/glass-mark"
 import { Link } from "@/components/ui/link"
 import { PageTransition } from "@/app/page-transition"
+import { latestRelease } from "@/lib/changelog"
 
 import { Commands } from "./commands"
 import { add, install, siteUrl } from "./install"
@@ -22,12 +23,15 @@ export const metadata: Metadata = {
 // that line at the top keeps the middle centred. From 1024 the halves sit
 // side by side and fill the panel's height (the window less the strip, the
 // panel's foot and the 12s); below, they stack.
+// The release line is the newest day of CHANGELOG.md, read at build, so it
+// moves on with every release by itself.
 function Release({ hidden = false }: { hidden?: boolean }) {
+  const latest = latestRelease()
+  if (!latest) return null
   return (
     <p aria-hidden={hidden || undefined} className={cn("text-xs text-muted-foreground", hidden && "invisible")}>
       <span>
-        <span className="font-medium">Navigation, refined.</span> Top strip addition, section tree in the sidebar, and a folded
-        rail.
+        {latest.text}
       </span>{" "}
       <span className="font-medium whitespace-nowrap">
         {hidden ? "See the changelog →" : <Link href="/changelog">See the changelog →</Link>}
@@ -38,7 +42,7 @@ function Release({ hidden = false }: { hidden?: boolean }) {
 
 // One prompt a coding agent can take from here to a working setup: install,
 // learn António, and read it before building.
-const agentPrompt = `Set up António in this app. Run ${install.setup[0]}, then ${add(["skill"])}. Before you build any screen, read ${siteUrl.replace("https://", "")}/llms.txt and use António's pieces instead of writing your own.`
+const agentPrompt = `Set up António in this app. Run ${install.setup[0]}, then ${add(["skill"])}. Before you build a screen, read ${siteUrl.replace("https://", "")}/llms.txt and build it from António's pieces.`
 
 function Hero() {
   const half = "rounded-md border border-border bg-background"
@@ -57,18 +61,15 @@ function Hero() {
         </div>
         <div className="my-auto flex w-full flex-col gap-6">
           <div className="flex flex-col gap-6">
-            <p className="text-sm text-foreground">Make any interface feel consistently polished.</p>
-            <p className="text-sm text-muted-foreground">
-              António brings your work into one family: a shared protocol for consistent themes, foundations, and craft across
-              every screen.
-            </p>
+            <p className="text-sm text-foreground">A component library for calm product UI.</p>
+            <p className="text-sm text-muted-foreground">Owned code, shared tokens and motion, in Day and Night.</p>
           </div>
           <div className="flex flex-col gap-3">
             <Commands title="Prompt for your agent" lines={[agentPrompt]} prompt className="min-w-0" />
             <Commands title="Or run it yourself" lines={[...install.setup, install.example]} className="min-w-0" />
           </div>
           <p className="text-xs text-muted-foreground">
-            Brand, updates and every option: <Link href="/get-started/install">Install in full</Link>
+            <Link href="/get-started/install">Full install guide</Link>: brand, updates and options
           </p>
         </div>
         <Release />

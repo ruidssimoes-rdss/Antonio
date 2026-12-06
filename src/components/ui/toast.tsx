@@ -112,7 +112,7 @@ function Toast({ className, ref, ...props }: ToastPrimitive.Root.Props) {
       ref={root}
       data-slot="toast"
       className={cn(
-        "group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-xl border bg-popover text-popover-foreground shadow-lg shadow-antonio-990/10 will-change-transform outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        "group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-xl border bg-popover text-popover-foreground shadow-paper will-change-transform outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50",
         "[--gap:--spacing(3)] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:--spacing(3)] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]",
         "h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_var(--toast-peel-duration,var(--duration-move))_var(--toast-peel,var(--ease-drum)),opacity_var(--duration-overlay)_var(--ease-even),height_var(--duration-quick)_var(--ease-even)] motion-reduce:[transition:opacity_var(--duration-quick)_var(--ease-even)] motion-reduce:data-starting-style:opacity-0 motion-reduce:data-ending-style:opacity-0",
         "after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']",

@@ -25,7 +25,7 @@
 // The rule for apps, in these notes as on Get started and /llms.txt: an app
 // never edits an António file; it wraps or composes in its own file. To
 // update, run the check, then add again.
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import ts from "typescript"
 
@@ -503,6 +503,23 @@ function changesByItem() {
 const changes = changesByItem()
 const releaseVersion = pkg.version
 
+// Pictures a block shows that live in the site's public folder. A registry
+// item carries text only, so the installer fetches these from the site and
+// writes them to the app's public folder at the same path (never over a
+// file the app already has). They ride in the item's meta.
+const assets = {
+  "portfolio-home": portfolioShots(["overview", "sign-in", "list", "detail"]),
+  "project-page": portfolioShots(["overview"]),
+}
+function portfolioShots(names) {
+  return names.flatMap((name) => ["day", "night"].map((theme) => `/blocks/portfolio/${name}-${theme}.webp`))
+}
+for (const [name, paths] of Object.entries(assets)) {
+  for (const path of paths) {
+    if (!existsSync(join(root, "public", path))) throw new Error(`registry: ${name} ships ${path}, which is not in public/`)
+  }
+}
+
 for (const item of items) {
   if (item.dependencies?.length === 0) delete item.dependencies
   if (item.registryDependencies?.length === 0) delete item.registryDependencies
@@ -603,7 +620,7 @@ for (const { type, ...item } of items) {
     ...item,
     ...(item.files ? { files: item.files.map((file) => ({ path: file.path, content: read(file.path), type: file.type, ...(file.target ? { target: file.target } : {}) })) } : {}),
     type,
-    meta: { release: releaseVersion, ...(changes.has(item.name) ? { changes: changes.get(item.name) } : {}) },
+    meta: { release: releaseVersion, ...(changes.has(item.name) ? { changes: changes.get(item.name) } : {}), ...(assets[item.name] ? { assets: assets[item.name] } : {}) },
   }
   writeFileSync(join(root, `public/r/${item.name}.json`), `${JSON.stringify(built, null, 2)}\n`)
 }

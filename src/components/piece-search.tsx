@@ -26,7 +26,7 @@ const searchPages: { href: string; name: string }[] = [
   { href: "/blocks", name: "Blocks" },
   { href: "/patterns", name: "Patterns" },
   { href: "/get-started", name: "Get started" },
-  { href: "/get-started/install", name: "Install in full" },
+  { href: "/get-started/install", name: "Full install guide" },
 ]
 
 // The search: by default a 240px field with Cmd+K at its end, or an icon

@@ -663,6 +663,7 @@ async function writeSkill() {
 // the app will have them.
 async function collect(wanted, config, base, entry) {
   const files = []
+  const pictures = new Set()
   const seen = new Set()
   const queue = [...wanted]
   while (queue.length) {
@@ -671,9 +672,10 @@ async function collect(wanted, config, base, entry) {
     seen.add(name)
     const item = await fetchItem(name)
     for (const file of item.files ?? []) files.push({ item: name, path: localPath(file, config, base, entry), content: normal(asWritten(file.content, config)) })
+    for (const path of item.meta?.assets ?? []) pictures.add(path)
     for (const dep of item.registryDependencies ?? []) if (dep.startsWith("@antonio/")) queue.push(dep.replace(/^@antonio\//, ""))
   }
-  return { files, items: [...seen] }
+  return { files, items: [...seen], pictures: [...pictures] }
 }
 
 // Where one António file stands in the app:
@@ -709,6 +711,29 @@ function backUp(paths) {
   return folder
 }
 
+// The pictures a block shows (its meta.assets, paths on António's site),
+// fetched and written to the app's public folder at the same path. A
+// picture the app already has is left alone: it may be the app's own.
+function missingPictures(paths) {
+  return paths.filter((path) => !existsSync(at(join("public", path))))
+}
+async function writePictures(paths) {
+  const missing = missingPictures(paths)
+  if (!missing.length) return
+  for (const path of missing) {
+    let response
+    try {
+      response = await fetch(`${site}${path}`)
+    } catch (error) {
+      stop(`Could not fetch the picture ${site}${path}: ${error.message}`)
+    }
+    if (!response.ok) stop(`António's site answered ${response.status} for the picture ${site}${path}.`)
+    write(join("public", path), Buffer.from(await response.arrayBuffer()))
+  }
+  const folders = [...new Set(missing.map((path) => join("public", dirname(path))))]
+  step(`Added ${missing.length} picture${missing.length === 1 ? "" : "s"} to ${folders.join(", ")}`)
+}
+
 // Writes the items through the registry installer, which also adds their
 // dependencies with the app's own package manager, then records what it
 // wrote and type checks the app before and after.
@@ -733,6 +758,7 @@ async function writeItems(wanted, collected, label = "Fetching and writing the f
     collected.items
   )
   step(`Recorded ${collected.files.length} António file${collected.files.length === 1 ? "" : "s"} in ${recordFile}`)
+  await writePictures(collected.pictures ?? [])
 
   const after = before && (await typeErrors())
   if (after) {
@@ -984,6 +1010,17 @@ async function update(names, { replace, yes, check }) {
   }
   const current = by("current").length
   if (current) say(`\n  Current: ${current}`)
+
+  // Pictures a block in the app shows but the app is missing (blocks added
+  // before the installer brought them). Adding one never replaces anything.
+  const pictures = missingPictures([...new Set(items.flatMap((item) => item.meta?.assets ?? []))])
+  if (pictures.length) {
+    if (check) say(`\n  Missing pictures: ${pictures.length}, added on the next antonio-ui update`)
+    else {
+      say("")
+      await writePictures(pictures)
+    }
+  }
 
   const toWrite = [...ready, ...(replace ? [...edited, ...unknown] : [])]
   if (!toWrite.length) {

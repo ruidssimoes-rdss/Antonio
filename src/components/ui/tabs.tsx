@@ -106,7 +106,7 @@ function TabsList({
           "pointer-events-none absolute top-0 left-0 transition-[translate,width,height] duration-move ease-drum group-data-resizing/tabs-list:transition-none motion-reduce:transition-none",
           variant === "line"
             ? "bg-foreground group-data-horizontal/tabs:h-0.5 group-data-horizontal/tabs:w-(--active-tab-width) group-data-horizontal/tabs:translate-x-(--active-tab-left) group-data-horizontal/tabs:translate-y-[calc(var(--active-tab-top)+var(--active-tab-height)+--spacing(0.75))] group-data-vertical/tabs:h-(--active-tab-height) group-data-vertical/tabs:w-0.5 group-data-vertical/tabs:translate-x-[calc(var(--active-tab-left)+var(--active-tab-width)+--spacing(0.5))] group-data-vertical/tabs:translate-y-(--active-tab-top)"
-            : "h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) rounded-md border border-transparent bg-background shadow-sm shadow-antonio-990/10 dark:border-input dark:bg-input/30"
+            : "h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) rounded-md border border-transparent bg-background shadow-thumb dark:border-input dark:bg-input/30"
         )}
       />
       {children}
@@ -122,7 +122,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
         "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors duration-quick group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 motion-reduce:transition-none dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         "data-active:text-foreground dark:data-active:text-foreground",
         // The first paint, before the indicator is placed: the chosen tab wears the indicator's look.
-        "in-[[data-slot=tabs-list][data-variant=default]:not([data-ready])]:data-active:bg-background in-[[data-slot=tabs-list][data-variant=default]:not([data-ready])]:data-active:shadow-sm in-[[data-slot=tabs-list][data-variant=default]:not([data-ready])]:data-active:shadow-antonio-990/10 dark:in-[[data-slot=tabs-list][data-variant=default]:not([data-ready])]:data-active:border-input dark:in-[[data-slot=tabs-list][data-variant=default]:not([data-ready])]:data-active:bg-input/30",
+        "in-[[data-slot=tabs-list][data-variant=default]:not([data-ready])]:data-active:bg-background in-[[data-slot=tabs-list][data-variant=default]:not([data-ready])]:data-active:shadow-thumb dark:in-[[data-slot=tabs-list][data-variant=default]:not([data-ready])]:data-active:border-input dark:in-[[data-slot=tabs-list][data-variant=default]:not([data-ready])]:data-active:bg-input/30",
         className
       )}
       {...props}
