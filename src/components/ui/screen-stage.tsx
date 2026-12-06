@@ -20,7 +20,8 @@ import { ArrowUpRightIcon } from "@/components/icons"
 // With href and title the whole stage is one link: on hover and focus a bar
 // rises inside its foot with the title and an open button, 150 on the even
 // curve; with reduced motion it only fades. Touch screens show the bar at
-// rest, since they cannot hover.
+// rest, since they cannot hover. Keyboard focus is a quiet 1px line 2px
+// outside (in globals.css), since the bar already says which one it is.
 // Screen Stage Bar is that bar on its own, a resting link to a project (the
 // next project at the foot of a case study).
 
@@ -93,11 +94,11 @@ function ScreenStage({
   return (
     <div data-slot="screen-stage" data-shape={shape} className={cn("@container w-full", className)} {...props}>
       <Stage
-        {...(link ? { href } : {})}
+        {...(link ? { href, "data-slot": "screen-stage-link" } : {})}
         className={cn(
           "group/stage relative block w-full overflow-hidden rounded-md border bg-muted",
           shape === "square" ? "aspect-square" : "aspect-[23/15]",
-          link && "transition-colors duration-quick ease-even hover:border-quiet-foreground focus-visible:border-quiet-foreground"
+          link && "transition-colors duration-quick ease-even hover:border-quiet-foreground"
         )}
       >
         <span
