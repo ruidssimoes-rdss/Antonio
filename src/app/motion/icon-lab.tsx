@@ -83,7 +83,7 @@ function AnimatedIconsStage() {
       <Row label="Where they may go">
         <div className="flex w-full flex-col gap-3 text-sm">
         <p className="text-muted-foreground">
-          One gesture per icon, played once on hover or focus, 300 to 400 on the drum and even curves. Never loops. Reduced motion: no motion at all.
+          One gesture per icon, played once on hover or focus, 300ms to 400ms on the drum and even curves. Never loops. Reduced motion: no motion at all.
         </p>
         <div className="grid gap-6 sm:grid-cols-2">
           <div className="flex flex-col gap-2">

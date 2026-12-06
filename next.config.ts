@@ -23,6 +23,15 @@ const nextConfig: NextConfig = {
       { source: "/foundations/marks.md", destination: "/foundations/selection.md", permanent: true },
       { source: "/foundations/elevation", destination: "/foundations/surfaces", permanent: true },
       { source: "/foundations/elevation.md", destination: "/foundations/surfaces.md", permanent: true },
+      ...[
+        ["day-and-night", "theme-switch"],
+        ["tooltip-drop-in", "tooltip"],
+        ["ticks-ripple", "scroll-wave"],
+        ["sidebar-give-back", "sidebar-reflow"],
+      ].flatMap(([from, to]) => [
+        { source: `/motion/${from}`, destination: `/motion/${to}`, permanent: true },
+        { source: `/motion/${from}.md`, destination: `/motion/${to}.md`, permanent: true },
+      ]),
       ...moved.flatMap(([source, destination]) => [
         { source, destination, permanent: true },
         { source: `${source}.md`, destination: `${destination}.md`, permanent: true },

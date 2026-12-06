@@ -21,14 +21,18 @@ function FoundationsViewSwitch() {
   )
 }
 
-// List: the three layers side by side (stacked on phones), each a heading
-// and its pages as rows. Hover is the fluid hover, as on the Library's list.
-function FoundationsList({ groups }: { groups: Group[] }) {
+// List: the groups side by side (stacked on phones), each a heading and its
+// pages as rows. Hover is the fluid hover, as on the Library's list. Also the
+// Motion overview's list, with base "/motion".
+function FoundationsList({ groups, base = "/foundations" }: { groups: Group[]; base?: string }) {
   const hover = useFluidHover<HTMLDivElement>({ rows: "a", axis: "both" })
   return (
     <div
       ref={hover}
-      className="relative hidden grid-cols-1 gap-x-1.5 gap-y-6 in-data-[library-view=list]:grid sm:grid-cols-3"
+      className={cn(
+        "relative hidden grid-cols-1 gap-x-1.5 gap-y-6 in-data-[library-view=list]:grid sm:grid-cols-3",
+        groups.length > 3 && "lg:grid-cols-5"
+      )}
     >
       <span role="none" data-fluid-mark="hover" className={cn(fluidMark, "bg-muted")} />
       {groups.map(({ name, pages }) => (
@@ -38,12 +42,12 @@ function FoundationsList({ groups }: { groups: Group[] }) {
             {pages.map(({ slug, name: page }) => (
               <li key={slug} className="min-w-0">
                 <Link
-                  href={`/foundations/${slug}`}
+                  href={`${base}/${slug}`}
                   data-change-row
                   className="group relative flex h-(--size-row) items-center gap-1.5 rounded-md pr-7 pl-2.5 text-sm"
                 >
                   <span className="truncate">{page}</span>
-                  <ChangeTag page={`/foundations/${slug}`} />
+                  <ChangeTag page={`${base}/${slug}`} />
                   <ArrowUpRightIcon className="absolute right-2.5 size-3.5 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" />
                 </Link>
               </li>

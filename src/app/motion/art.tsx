@@ -3,6 +3,20 @@ import { ChevronRightIcon, CopyIcon, LibraryIcon } from "@/components/icons"
 // The overview plates, one still drawing per behaviour, on António's tokens.
 // Nothing moves on load or hover: these are drawings, not live pieces.
 
+// Principles: the first rules as a short numbered list.
+function PrinciplesArt() {
+  return (
+    <div className="flex w-40 flex-col text-sm">
+      {["Intent", "Interruptible", "Quick exits"].map((name, index) => (
+        <span key={name} className="flex h-7 items-center gap-2 border-t border-border first:border-t-0">
+          <span className="text-muted-foreground tabular-nums">{index + 1}</span>
+          {name}
+        </span>
+      ))}
+    </div>
+  )
+}
+
 function CurvesArt() {
   return (
     <svg viewBox="0 0 120 64" className="icon h-16 w-30 text-foreground" fill="none" aria-hidden="true">
@@ -204,6 +218,7 @@ function SlideToConfirmArt() {
 }
 
 export {
+  PrinciplesArt,
   SlideToConfirmArt,
   AnimatedIconsArt,
   OverlayEntrancesArt,

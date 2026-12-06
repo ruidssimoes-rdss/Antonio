@@ -185,7 +185,7 @@ const marks: Mark[] = [
     "library/table",
     // Every block: the sidebar shade, the token changes.
     // Foundations and Motion pages that changed.
-    "motion/day-and-night",
+    "motion/theme-switch",
   ]),
   // Rui's Batch 12 review notes (113 to 133) and the Card lab. These replace
   // Batch 11's entries for the same pages.
@@ -201,7 +201,7 @@ const marks: Mark[] = [
     "library/context-menu",
     "library/tags-input",
     "motion/genie",
-    "motion/tooltip-drop-in",
+    "motion/tooltip",
     "motion/curves-and-timings",
     "motion/reduced-motion",
     // Part 3: the new Motion icon and its gesture.

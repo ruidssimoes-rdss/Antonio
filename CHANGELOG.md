@@ -9,6 +9,9 @@ What changed in António, newest first.
 - **Foundations**: every page's copy cut to cheat-sheet length. Rules and values stay; hover hints, repeated captions and the "In the code" notes are gone, and every number carries its unit. Layout now describes the sidebar's adaptive fold, and the Icons tile gives the real `1.4px` stroke.
 - **Foundations**: Marks is now Selection (`/foundations/selection`) and Elevation is now Surfaces (`/foundations/surfaces`); the old addresses redirect. Pages are ordered by layer (Visual, Geometry, Interaction), and the overview has the Library's Grid or List switch.
 - **Foundations**: Layout reads App Shell's gutters correctly: `16px` on phones, `24px` from `md`, `40px` from a `1680px` window.
+- **Motion**: a new Principles page sets seven rules for every moving part: intent, interruptible, quicker exits, hover warm-up, frame-rate independence, spatial origin and cheap properties, plus press feedback.
+- **Motion**: every page's copy cut to cheat-sheet length, with units on every number. Day and Night is now Theme switch (`/motion/theme-switch`), Tooltip grow is Tooltip (`/motion/tooltip`), the scroll wave moves to `/motion/scroll-wave` and Sidebar give back is Sidebar reflow (`/motion/sidebar-reflow`); the old addresses redirect. Pages are grouped (System, Layout and navigation, Overlays, Controls and feedback, Studies), and the overview has the Grid or List switch.
+- **Motion**: Reduced motion opens with its three layers (CSS, View Transitions, canvas and WebGL), and Overlay entrances with which entrance each overlay takes.
 - **Truncate**: `TruncateLine` takes `cut`: `end` (default), `middle` keeps a file name's last part and extension (`-signed.pdf`), `start` keeps the end of a path. `keep` sets how many characters a middle cut keeps. `TruncateText` is the cut on its own, without the Tooltip.
 - **File Upload**: long file names give way in the middle, so the extension always shows.
 - **Attachment**: `AttachmentTitle` takes `cut`.
@@ -31,6 +34,7 @@ What changed in António, newest first.
 - **Tabs**: the moving indicator takes the thumb shadow, like the Slider thumb.
 - **Tooltip**: glass with its border only, no shadow.
 - **Navigation Menu**: the indicator drops its shadow. The inset **Sidebar** panel takes an edge instead of a shadow.
+- **Dialog** and **Alert Dialog**: fade only over the scrim, no scale from the screen centre. In `150ms`, out `100ms`, as a transition, so a dialog reopened mid-close reverses from where it is.
 
 ## 5 December 2026
 

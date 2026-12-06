@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/motion/[slug]">):
 export default async function BehaviourPage({ params }: PageProps<"/motion/[slug]">) {
   const behaviour = getBehaviour((await params).slug)
   if (!behaviour) notFound()
-  const { name, why, Stage, code, tall } = behaviour
+  const { name, why, Stage, code, tall, still } = behaviour
   const { prev, next } = neighbours(behaviours, behaviour, "/motion")
 
   return (
@@ -37,7 +37,7 @@ export default async function BehaviourPage({ params }: PageProps<"/motion/[slug
       prev={prev}
       next={next}
     >
-      <MotionStage usedBy={usedByLinks(behaviour)}>
+      <MotionStage usedBy={usedByLinks(behaviour)} still={still}>
         <Stage />
       </MotionStage>
     </PieceView>

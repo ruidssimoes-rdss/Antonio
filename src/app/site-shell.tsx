@@ -222,7 +222,7 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
         // The top row only where a page has its own actions (Copy prompt,
         // Install, the Library's filter, the overviews' Grid or List).
         header={
-          (ghost || pathname === "/library" || pathname === "/foundations") && (
+          (ghost || pathname === "/library" || pathname === "/foundations" || pathname === "/motion") && (
             <PageHeader look="toprow">
               <div className="min-w-0 flex-1" />
               <div
