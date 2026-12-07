@@ -46,10 +46,10 @@ import {
   PageHeaderTitle,
 } from "@/components/ui/page-header"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
-import { useStageTheme } from "@/components/ui/stage-theme"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 import { Text } from "@/components/ui/text"
 
+import { useDemoTheme } from "./demo-theme"
 import { Row } from "./row"
 import { ScanPage } from "./scan-page"
 
@@ -343,9 +343,8 @@ function DockedPanelDemo() {
 // Foot: the account row, the theme switch as an icon button at its end. It
 // starts on the stage's own theme and then flips the demo's state only.
 function TwoRowFootDemo() {
-  const stageNight = useStageTheme()?.startsWith("dark") ?? false
   const [picked, setNight] = React.useState<boolean | null>(null)
-  const night = picked ?? stageNight
+  const { night } = useDemoTheme(picked)
   return (
     <Row label="Foot: account and theme" id="two-row-foot" alsoAt={["foot"]} anchorAt="end">
       <StripBox>

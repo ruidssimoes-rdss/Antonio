@@ -2,6 +2,12 @@
 
 What changed in António, newest first.
 
+## 7 December 2026
+
+### Fixed
+
+- **Library**: The Paged Reader, Split Layout and Page Grid cover previews now follow Night, with the Maré teal in its Night value, and the App Shell foot demo offers Day when the site is in Night.
+
 ## 6 December 2026
 
 ### Updated

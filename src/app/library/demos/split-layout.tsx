@@ -1,20 +1,21 @@
 "use client"
 
 import * as React from "react"
+import { cn } from "cn"
 
 import { TodayBlock } from "@/components/blocks/today"
 import { ActivityCalendar } from "@/components/ui/activity-calendar"
 import { PageGrid } from "@/components/ui/page-grid"
 import { SplitLayout } from "@/components/ui/split-layout"
-import { useStageTheme } from "@/components/ui/stage-theme"
 
+import { useDemoTheme } from "./demo-theme"
 import { Row } from "./row"
 
 function Box({ children }: { children: React.ReactNode }) {
-  const night = useStageTheme()?.startsWith("dark") ?? false
+  const { themeClass } = useDemoTheme()
   return (
     <div className="h-140 w-224 max-w-full overflow-hidden rounded-lg border md:in-data-[stage-width=wide]:h-225 md:in-data-[stage-width=wide]:w-360">
-      <div className={night ? "brand-sample dark h-full bg-background text-foreground" : "brand-sample light h-full bg-background text-foreground"}>{children}</div>
+      <div className={cn("brand-sample h-full bg-background text-foreground", themeClass)}>{children}</div>
     </div>
   )
 }

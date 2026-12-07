@@ -1013,7 +1013,8 @@ table td > [data-slot="table-group-toggle"][aria-expanded]:focus-visible {
 /*
   Get started's brand sample: the Maré teal of the starter brand.css,
   carried to Primary and the focus outline on the sample only. The site's
-  own accent never changes. Put .light or .dark on the sample with it.
+  own accent never changes. It follows the theme around it, or .light or
+  .dark on the sample itself.
 */
 .brand-sample {
   --brand: #0f766e;
@@ -1023,7 +1024,8 @@ table td > [data-slot="table-group-toggle"][aria-expanded]:focus-visible {
   --ring: var(--brand);
 }
 
-.brand-sample.dark {
+.brand-sample.dark,
+.dark .brand-sample:not(.light, .light *) {
   --brand: #5fb8ac;
   --brand-foreground: #1f1f1e;
 }

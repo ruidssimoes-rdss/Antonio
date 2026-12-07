@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { cn } from "cn"
 
 import { AsteriskIcon, BookOpenIcon, ChevronDownIcon, HomeIcon, MoonIcon, SunIcon, UsersIcon } from "@/components/icons"
 import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
@@ -20,8 +21,8 @@ import { PageStrip } from "@/components/ui/page-strip"
 import { PagedReader, PagedReaderGridButton, PagedReaderOptions, type PagedReaderView } from "@/components/ui/paged-reader"
 import { Switch } from "@/components/ui/switch"
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table"
-import { useStageTheme } from "@/components/ui/stage-theme"
 
+import { useDemoTheme } from "./demo-theme"
 import { handbook, type HandbookPage } from "./reading-sample"
 import { Row } from "./row"
 import { PageGridCoverDemo } from "./split-layout"
@@ -91,9 +92,8 @@ const nav = (): AppShellNavItem[] => [
 // the reader in the panel, Options and the grid button in the top strip, a
 // menu of the folded pages in the folio. Three pages start folded.
 function ReadingApp({ id = "mare-handbook", startView, startNight }: { id?: string; startView?: PagedReaderView; startNight?: boolean }) {
-  const stageNight = useStageTheme()?.startsWith("dark") ?? false
   const [nightPicked, setNight] = React.useState<boolean | null>(startNight ?? null)
-  const night = nightPicked ?? stageNight
+  const { night, themeClass } = useDemoTheme(nightPicked)
   const [pages, setPages] = React.useState(handbook)
   const [page, setPage] = React.useState("pop-up")
   const [view, setView] = React.useState<PagedReaderView | undefined>(startView)
@@ -104,7 +104,7 @@ function ReadingApp({ id = "mare-handbook", startView, startNight }: { id?: stri
   const byId = (pageId: string) => pages.find((each) => each.id === pageId)!
 
   return (
-    <div className={night ? "brand-sample dark h-full bg-background text-foreground" : "brand-sample light h-full bg-background text-foreground"}>
+    <div className={cn("brand-sample h-full bg-background text-foreground", themeClass)}>
       <AppShell
         id={id}
         mainAs="section"
