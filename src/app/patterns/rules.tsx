@@ -6,23 +6,37 @@ import { Fragment, useEffect, useState } from "react";
 import { NavItem, NavList } from "@/components/ui/nav-item";
 
 import { Inline } from "./inline";
+import { legacyNumbers, ruleAnchor } from "./patterns";
 
 type Rule = { number: number; title: string; rule: string; check: string };
 type UsedIn = Record<number, { href: string; name: string }[]>;
 
-const fromHash = (hash: string) => Number(/^#rule-(\d+)$/.exec(hash)?.[1] ?? 0);
+// The rule a hash names: its anchor (#columns-fit-the-panel), or an old
+// #rule-<n> link from before the rules were renumbered.
+function fromHash(rules: Rule[], hash: string) {
+  const legacy = /^#rule-(\d+)$/.exec(hash)?.[1];
+  if (legacy) return { number: legacyNumbers[Number(legacy)] ?? 0, legacy: true };
+  return { number: rules.find((rule) => `#${ruleAnchor(rule)}` === hash)?.number ?? 0, legacy: false };
+}
 
 // The rules as a list and a reader: the titles on the left in the sidebar
 // row look, the one picked on the right, its rule in a framed box and its
-// check under it on the sidebar hover fill, then the patterns that follow it. A link to #rule-n (a change's
-// rule chip) picks that rule and brings the list into view.
+// check under it on the sidebar hover fill, then the patterns that follow it. A link to a rule's anchor
+// (#columns-fit-the-panel) picks that rule and brings the list into view;
+// an old #rule-n link picks the rule it meant and takes its anchor.
 function RulesReader({ rules, usedIn }: { rules: Rule[]; usedIn: UsedIn }) {
   const [current, setCurrent] = useState(rules[0].number);
 
   useEffect(() => {
     function pick() {
-      const number = fromHash(window.location.hash);
-      if (rules.some((rule) => rule.number === number)) setCurrent(number);
+      const { number, legacy } = fromHash(rules, window.location.hash);
+      const rule = rules.find((each) => each.number === number);
+      if (!rule) return;
+      setCurrent(number);
+      if (legacy) {
+        window.history.replaceState(null, "", `#${ruleAnchor(rule)}`);
+        document.getElementById(ruleAnchor(rule))?.scrollIntoView({ block: "start" });
+      }
     }
     pick();
     window.addEventListener("hashchange", pick);
@@ -64,7 +78,7 @@ function RulesReader({ rules, usedIn }: { rules: Rule[]; usedIn: UsedIn }) {
         {rules.map(({ number, title }) => (
           <Fragment key={number}>
             <NavItem
-              id={`rule-${number}`}
+              id={ruleAnchor({ title })}
               look="plain"
               render={<button type="button" />}
               aria-current={number === current ? "true" : undefined}

@@ -16,7 +16,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { PageTransition } from "@/app/page-transition"
 
-import { buildTwice, type Note, type Stage } from "./patterns"
+import { buildTwice, ruleAnchor, rules as allRules, type Note, type Stage } from "./patterns"
 
 // One pattern page: the title row (name / caption), the screen live in a
 // frame with its notes pinned on it, then the notes in order with their
@@ -85,7 +85,10 @@ function RuleLinks({ rules }: { rules: number[] }) {
       {rules.map((number, index) => (
         <span key={number}>
           {index > 0 && ", "}
-          <Link href={`/patterns/rules#rule-${number}`} className="rounded-xs tabular-nums hover:text-foreground">
+          <Link
+            href={`/patterns/rules#${ruleAnchor(allRules.find((rule) => rule.number === number) ?? { title: "" })}`}
+            className="rounded-xs tabular-nums hover:text-foreground"
+          >
             {number}
           </Link>
         </span>

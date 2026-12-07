@@ -16,8 +16,8 @@ What changed in António, newest first.
 
 - **Text**: `tone="muted"` for the quiet half of a two-tone heading, and `italic` for one word.
 - **Page Header**: `PageHeaderTitle` takes `wrap` to run to more lines instead of ending in an ellipsis.
-- **Patterns**: The page now says how a pattern differs from a block. The rules are now 12: Columns covers what is hidden and what comes back, actions that fix a problem move to One problem, one place, the aside is defined, and every check passes or fails. Each prompt is a full spec with the data, the build steps, loading, empty and error states, and the checks pasted in, and every pattern's `.md` page carries it.
-- **Rules**: The rules live in one place, `/patterns/rules`, now also at `/patterns/rules.md`; `/patterns.md`, `/llms.txt` and the agent skill link to it.
+- **Patterns**: The page now says how a pattern differs from a block. The rules are now 12: Columns covers what is hidden and what comes back, actions that fix a problem move to One problem, one place, the aside is defined, and every check passes or fails. Each prompt is a full spec with the data, the build steps, loading, empty and error states, and the checks pasted in, and every pattern's `.md` page carries it. The List and Record prompts also say how the screen reads on a phone and with a keyboard. On List, Payment is now the colour column, since unpaid is the job. A key under the intro explains the New and Updated marks.
+- **Rules**: The rules live in one place, `/patterns/rules`, now also at `/patterns/rules.md`; `/patterns.md`, `/llms.txt` and the agent skill link to it. Links to a rule use its name (`#columns-fit-the-panel`); old numbered links still open the rule they meant.
 - **Changelog**: A line under the title explains the New and Updated marks used across the site.
 
 ### Fixed

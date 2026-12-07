@@ -113,14 +113,13 @@ const paymentTone: Record<Payment, Tone> = {
   Refunded: "info",
 }
 
-// After (rule 6): amber and red only for what needs action now; the
-// states nobody acts on read in the quiet grey.
-const statusTone: Record<Status, Tone> = {
-  Confirmed: "success",
-  Pending: "warning",
-  Cancelled: "neutral",
-  "No-show": "destructive",
-  Waitlist: "neutral",
+// After (rule 6): the job is chasing what is unpaid, so Payment is the one
+// colour column: red for Unpaid, amber for Part-paid, the rest neutral.
+// Status reads as plain text.
+const paymentToneAfter: Record<Payment, Tone> = {
+  Paid: "neutral",
+  "Part-paid": "warning",
+  Unpaid: "destructive",
   Refunded: "neutral",
 }
 
@@ -157,28 +156,28 @@ const columnsBefore = helper.columns([
   helper.accessor("source", { header: "Source", meta: { kind: "text", emphasis: "muted" } }),
 ])
 
-// After (rule 8): who the row is, when, the one status, the figure the job
-// is about, then the rest; Booking, Instructor, Price and Source wait
+// After (rule 8): who the row is, when, the figure the job is about, the
+// one status, then the rest; Booking, Instructor, Price and Source wait
 // under Columns.
 const columnsAfter = helper.columns([
   dataTableSelectColumn<Booking>(),
   helper.accessor("student", { header: "Student", meta: { kind: "person", emphasis: "strong" } }),
   helper.accessor("date", { header: "When", meta: { kind: "date", numeric: true }, cell: ({ getValue }) => formatDate(getValue()) }),
-  helper.accessor("status", {
-    header: "Status",
-    meta: { kind: "status" },
-    cell: ({ getValue }) => (
-      <Badge look="status" tone={statusTone[getValue()]}>
-        {getValue()}
-      </Badge>
-    ),
-  }),
   helper.accessor("balance", {
     header: "Balance",
     meta: { kind: "number", align: "end", numeric: true },
     cell: ({ getValue }) => (getValue() ? euros.format(getValue()) : ""),
   }),
-  helper.accessor("payment", { header: "Payment", meta: { kind: "text", emphasis: "muted" } }),
+  helper.accessor("payment", {
+    header: "Payment",
+    meta: { kind: "status" },
+    cell: ({ getValue }) => (
+      <Badge look="status" tone={paymentToneAfter[getValue()]}>
+        {getValue()}
+      </Badge>
+    ),
+  }),
+  helper.accessor("status", { header: "Status", meta: { kind: "text", emphasis: "muted" } }),
   helper.accessor("level", { header: "Lesson", meta: { kind: "text", emphasis: "muted", truncate: true } }),
   helper.accessor("school", { header: "School", meta: { kind: "text", emphasis: "muted", truncate: true } }),
   helper.accessor("id", { header: "Booking", meta: { kind: "text", numeric: true } }),
@@ -440,10 +439,10 @@ function HeavyListAfter() {
           }
           phoneRow={(booking) => ({
             title: booking.student,
-            description: formatDate(booking.date),
+            description: booking.balance ? `${formatDate(booking.date)}, ${euros.format(booking.balance)} due` : formatDate(booking.date),
             end: (
-              <Badge look="status" tone={statusTone[booking.status]}>
-                {booking.status}
+              <Badge look="status" tone={paymentToneAfter[booking.payment]}>
+                {booking.payment}
               </Badge>
             ),
           })}

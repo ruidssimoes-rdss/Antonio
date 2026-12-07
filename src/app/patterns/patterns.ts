@@ -65,7 +65,7 @@ const rules: Rule[] = [
     number: 8,
     title: "Columns fit the panel",
     rule: "Order the columns by priority: who or what the row is, the figure the job is about, the one status, then the rest. Money and the job's figure are never hidden. Show seven columns at most and keep the rest under Columns (`defaultHidden`). When people bring them back, the first column stays pinned while the rest scroll (`pinFirst`), with an edge that shows there is more. When a document opens in the aside, the table narrows to who the row is and the job's figure (`focusColumns`). The aside is App Shell's panel docked to the right of the content, 360px wide by default.",
-    check: "At 1440px with the aside closed: 7 columns at most and no sideways scroll. With every column shown: the first column stays in view. With a document open in the aside: 2 columns remain.",
+    check: "At 1440px with the aside closed: 7 columns at most and no sideways scroll. With every column shown: the first column stays in view. When the screen opens a document in the aside: 2 columns remain.",
   },
   {
     number: 9,
@@ -92,6 +92,15 @@ const rules: Rule[] = [
     check: "Tested with text 2.5 times longer, the most rows, empty, loading and error states, at 1440px, 1024px and 390px, in Day and Night.",
   },
 ]
+
+// A rule's anchor on the Rules page, from its title: #columns-fit-the-panel.
+function ruleAnchor(rule: Pick<Rule, "title">) {
+  return rule.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+}
+
+// Links made before 7 Dec 2026 used #rule-<n> with the old 13 numbers: the
+// old number of each rule, read by the Rules page to pick the right one.
+const legacyNumbers: Record<number, number> = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 8, 10: 9, 11: 10, 12: 11, 13: 12 }
 
 // The rule every pattern is tested against before it ships.
 const buildTwice = 12
@@ -166,6 +175,10 @@ type Pattern = {
   // values that change how it looks. The block's source has the rest.
   data: string
   states: PatternState[]
+  // How the screen reads below 768px, and with a keyboard or a screen
+  // reader, when the block's source does not already say (worked screens).
+  phone?: string
+  access?: string
   notes: Note[]
   // The prompt's build steps, when the notes describe changes from Before
   // (List and Record): direct instructions for an agent starting fresh.
@@ -197,19 +210,22 @@ const patterns: Pattern[] = [
       { rules: [2], text: "Five top-row actions became New booking, Export and More.", target: "New booking" },
       { rules: [3, 5], text: "The four metric cards are gone: they described the week, not today's work. The first row now starts in the top half.", target: "23 bookings unpaid for more than 7 days" },
       { rules: [7], text: "Send reminders sits on the warning it answers, and in the bulk bar for selected rows.", target: "Send reminders" },
-      { rules: [6], text: "Status is the one colour column. Lesson and Payment read as plain text.", target: "Status" },
+      { rules: [6], text: "Payment is the one colour column, because unpaid is the job: Unpaid red, Part-paid amber. Status and Lesson read as plain text.", target: "Payment" },
       { rules: [8], text: "11 columns became 7. The rest wait under Columns, and the student stays pinned when they come back.", target: "Columns" },
-      { rules: [9], text: "Only the first day is open. Titles and totals stay in view while rows scroll.", target: "Tue 1 Dec" },
+      { rules: [9], text: "Days run oldest first and only the oldest is open. The column titles and the Outstanding total stay in view while rows scroll.", target: "Tue 1 Dec" },
     ],
+    phone: "Below 768px each row becomes a list item (`phoneRow`): the student as its title, the date and the balance due under it, the payment badge at its end. The filters fold into one Filters button, and the bulk bar floats at the foot of the screen as on every width.",
+    access: "Each row's checkbox is reached with Tab and toggled with Space, its label naming the student; the Action Bar announces how many rows are picked, and Escape in it clears them. After a bulk action, clear the selection and move focus to the table's select all checkbox, and announce what happened (\"Reminders sent to 12 students\").",
     prompt: [
       { rules: [2], text: "Top row: New booking (primary), Export, and More for the rest." },
       { rules: [3, 5], text: "No metric cards. Under the top row: one warning, \"23 bookings unpaid for more than 7 days\", with the line \"Reminders went out on Mon 30 Nov.\", then the controls row. The first row starts in the top half of the panel." },
       { rules: [7], text: "Send reminders sits on that warning, and in the bulk bar when rows are selected." },
-      { rules: [6], text: "Status is the one colour column: Confirmed green, Pending amber, No-show red, the rest in Badge's neutral tone. Payment and Lesson are plain text." },
-      { rules: [8], text: "Show 7 columns: student, date, status, balance, payment, lesson, school. Booking number, instructor, price and source wait under Columns (`defaultHidden`), with the student pinned (`pinFirst`). A blank balance stays blank." },
-      { rules: [9], text: "Group rows by day with only the first day open. Column titles and totals stay pinned while rows scroll (`pinHead`)." },
+      { rules: [3], text: "The controls row (`toolbar=\"columns\"`): Columns at its start; at its end the list's own search (an expandable Search Input) and a Filter Bar over Status, Payment, School and Instructor, opening on Payment: Unpaid and Payment: Part-paid." },
+      { rules: [6], text: "Payment is the one colour column, because unpaid is the job: Unpaid red, Part-paid amber, Paid and Refunded in Badge's neutral tone. Status and Lesson are plain text." },
+      { rules: [8], text: "Show 7 columns: student, date, balance, payment, status, lesson, school. Booking number, instructor, price and source wait under Columns (`defaultHidden`), with the student pinned (`pinFirst`). A blank balance stays blank. There is no aside on this screen: nothing opens beside the table." },
+      { rules: [9], text: "Group rows by day, oldest first, with only the oldest day open: the oldest debts are chased first. One total at the foot, Outstanding: the balance due across every row shown. Column titles and that total stay pinned while rows scroll (`pinHead`)." },
     ],
-    test: ["Names 2.5 times longer", "340 rows over 10 days", "A 1440px panel and a 1024px panel with the aside open", "A 390px phone", "Day and Night"],
+    test: ["Names 2.5 times longer", "340 rows over 10 days", "A 1440px panel and a 1024px panel", "A 390px phone", "Day and Night"],
   },
   {
     slug: "record",
@@ -234,6 +250,8 @@ const patterns: Pattern[] = [
       { rules: [10], text: "No edit control in every row. The two adjustments read as plain figures.", target: "Adjusted" },
       { rules: [5, 9], text: "The totals row is the metric, and it stays in view while the lines scroll.", target: "Lines" },
     ],
+    phone: "Below 768px the lines become a list (`phoneRow`): the student as the title, the date under it, the net at the end; the totals stay at the foot. Below 1024px the statement opens as a Sheet instead of the aside.",
+    access: "The statement's toggle is a button that says whether it is open; Escape inside the aside closes it and focus goes back to the toggle. Approve payout says what it approves (\"Approve payout of €4,212.50\") to screen readers.",
     prompt: [
       { rules: [11], text: "Lead with the lines, then the facts across the panel's width, then history and notes." },
       { rules: [2], text: "Top row: Approve payout (primary), Download statement, and More. Delete draft goes in More." },
@@ -494,12 +512,17 @@ function patternPrompt(pattern: Pattern, siteUrl: string, startName: string) {
     "States:",
     ...pattern.states.map(({ name, text }) => `- ${name}: ${text}`),
     "",
+    ...(pattern.phone ? [`Phone: ${pattern.phone}`, ""] : []),
+    ...(pattern.access ? [`Keyboard and screen readers: ${pattern.access}`, ""] : []),
     "Checks, each must pass before you finish:",
     ...numbers
       .map(ruleOf)
       .filter((rule): rule is Rule => Boolean(rule))
-      .map(({ number, title, check }) => `- Rule ${number}, ${title}: ${check}`),
-    `- Tested with: ${pattern.test.map(inSentence).join("; ")}.`,
+      .map(({ number, title, check }) =>
+        number === buildTwice
+          ? `- Rule ${number}, ${title}: ${check} For this screen: ${pattern.test.map(inSentence).join("; ")}.`
+          : `- Rule ${number}, ${title}: ${check}`
+      ),
     "",
     `The pattern in full: ${siteUrl}/patterns/${pattern.slug}.md. Every rule: ${siteUrl}/patterns/rules.md`,
   ].join("\n")
@@ -591,6 +614,8 @@ ${patternGroups
 
 export {
   buildTwice,
+  legacyNumbers,
+  ruleAnchor,
   checklist,
   getPattern,
   patternGroupLines,

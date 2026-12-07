@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { ChangeTag } from "@/components/change-tag"
+import { AiSparkleFilledIcon } from "@/components/icons"
 import { Tile } from "@/components/tile"
 import { PageTransition } from "@/app/page-transition"
 
@@ -27,6 +28,11 @@ export default function Patterns() {
             the {rules.length} rules
           </Link>
           .
+        </p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          <AiSparkleFilledIcon aria-label="Sparkle" className="inline size-3 -translate-y-px text-cobalt" /> marks a
+          new pattern; a <span aria-label="dot" role="img" className="inline-block size-1.5 -translate-y-0.5 rounded-full bg-cobalt" />{" "}
+          marks one updated recently.
         </p>
         {patternGroups.map((group) => (
           <section key={group} aria-labelledby={`patterns-${group}`} className="mt-10">
