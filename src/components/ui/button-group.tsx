@@ -22,17 +22,31 @@ const buttonGroupVariants = cva(
   }
 )
 
+// look "tray": the buttons stay apart on one secondary tray, 4px in, 4px
+// apart, so a site header can hold its links as one control. Inside it an
+// outline button is raised on the page colour with no edge, and ghost
+// buttons darken the tray's own fill on hover. On touch each button reaches
+// 44px tall through an invisible margin.
+const trayLook =
+  "items-center gap-1 rounded-lg bg-secondary p-1 *:data-[slot=button]:relative *:data-[slot=button]:rounded-sm *:data-[slot=button]:after:absolute *:data-[slot=button]:after:inset-x-0 *:data-[slot=button]:after:-inset-y-1.5 pointer-fine:*:data-[slot=button]:after:hidden [&>[data-variant=ghost]]:hover:bg-tint-secondary [&>[data-variant=outline]]:border-transparent [&>[data-variant=outline]]:bg-background [&>[data-variant=outline]]:hover:bg-background [&>[data-variant=outline]]:dark:bg-background"
+
 function ButtonGroup({
   className,
   orientation,
+  look = "joined",
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof buttonGroupVariants>) {
+}: React.ComponentProps<"div"> &
+  VariantProps<typeof buttonGroupVariants> & {
+    // joined (default): the buttons share edges. tray: they sit apart on one fill.
+    look?: "joined" | "tray"
+  }) {
   return (
     <div
       role="group"
       data-slot="button-group"
       data-orientation={orientation}
-      className={cn(buttonGroupVariants({ orientation }), className)}
+      data-look={look}
+      className={cn(look === "tray" ? cn("flex w-fit", trayLook) : buttonGroupVariants({ orientation }), className)}
       {...props}
     />
   )

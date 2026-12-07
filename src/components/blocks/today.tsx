@@ -107,7 +107,7 @@ function Folded() {
         {rows.map((row) => (
           <div key={row.page} className="flex items-center justify-between gap-3">
             <Text variant="strong">{row.title}</Text>
-            <Text variant="quiet">p. {row.page}</Text>
+            <Text variant="quiet" className="whitespace-nowrap">p. {row.page}</Text>
           </div>
         ))}
       </CardContent>
@@ -210,16 +210,16 @@ function TodayBlock({ state, onStateChange }: { state?: string; onStateChange?: 
           <div className="flex w-full items-center gap-3">
             <div className="flex min-w-0 flex-1">
               <Text variant="strong" className="truncate">
-                Level 1 · Beginner
+                Level 1<span className="max-sm:hidden"> · Beginner</span>
               </Text>
             </div>
             <div className="flex items-center gap-3">
               <Text className="max-md:hidden">Unit 3 of 12 · 2 passed</Text>
               <PageStrip pages={units} page={unit} />
             </div>
-            <div className="flex min-w-0 flex-1 justify-end">
+            <div className="flex flex-1 justify-end">
               <Button variant="ghost">
-                Level 2 · Improver
+                Level 2<span className="max-sm:hidden"> · Improver</span>
                 <ChevronRightIcon data-icon="inline-end" />
               </Button>
             </div>

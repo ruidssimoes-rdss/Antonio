@@ -222,6 +222,14 @@ function PagedReader({
   const root = React.useRef<HTMLDivElement>(null)
   const width = useOwnWidth(root)
   const phone = width !== null && width < phoneBelow
+  const [stripArea, setStripArea] = React.useState<HTMLDivElement | null>(null)
+  const [stripRoom, setStripRoom] = React.useState<number | null>(null)
+  React.useLayoutEffect(() => {
+    if (!stripArea) return
+    const observer = new ResizeObserver(([entry]) => setStripRoom(Math.round(entry.contentRect.width)))
+    observer.observe(stripArea)
+    return () => observer.disconnect()
+  }, [stripArea])
   const fits = width !== null && width >= spreadFits
   const wanted = viewPicked ?? (width !== null && width >= spreadDefault ? "spread" : "single")
   const view: PagedReaderView = phone ? "single" : wanted === "spread" && !fits ? "single" : wanted
@@ -518,8 +526,12 @@ function PagedReader({
     }
   }
 
+  // On a phone the strip gets the room between the arrows and the app's
+  // slot: a tick takes 8 (6 wide, 2 apart), so pages share ticks sooner on
+  // a narrow screen and the strip never runs under its neighbours.
+  const stripTicks = phone ? Math.min(24, Math.max(6, stripRoom === null ? 24 : Math.floor((stripRoom - 2) / 8))) : 40
   const strip = (
-    <PageStrip pages={pages} page={page} spread={spread} onPageChange={(id) => turnTo(pages.findIndex((each) => each.id === id))} maxTicks={phone ? 24 : 40} labels={labels} />
+    <PageStrip pages={pages} page={page} spread={spread} onPageChange={(id) => turnTo(pages.findIndex((each) => each.id === id))} maxTicks={stripTicks} labels={labels} />
   )
   const nextTitle = nextShown.length ? fillLabel(labels.nextTitle, { title: pages[nextShown[0]].title }) : labels.next
 
@@ -529,7 +541,7 @@ function PagedReader({
         <Button variant="ghost" className="size-11 p-0" aria-label={labels.previous} disabled={!previousShown.length} onClick={goPrevious}>
           <ChevronLeftIcon />
         </Button>
-        <div className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
+        <div ref={setStripArea} className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
           <span className="text-xs tabular-nums">{count}</span>
           {strip}
         </div>

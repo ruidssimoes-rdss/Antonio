@@ -452,6 +452,7 @@
   },
   "button-group.tsx": {
     "ButtonGroup": [
+      "look",
       "orientation"
     ],
     "ButtonGroupSeparator": [

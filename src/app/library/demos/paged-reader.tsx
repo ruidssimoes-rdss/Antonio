@@ -41,7 +41,7 @@ function HandbookBody({ page }: { page: HandbookPage }) {
               {page.table.map(([term, detail]) => (
                 <TableRow key={term}>
                   <TableCell className="w-24 font-medium">{term}</TableCell>
-                  <TableCell>{detail}</TableCell>
+                  <TableCell className="whitespace-normal">{detail}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

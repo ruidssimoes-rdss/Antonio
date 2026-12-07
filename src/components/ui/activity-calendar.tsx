@@ -237,7 +237,7 @@ function ActivityCalendar({
 
   const square = (date: Date, at: ActivityLevel | null, isToday: boolean) =>
     cn(
-      "size-(--cell) rounded-xs",
+      "aspect-square w-full rounded-xs",
       at !== null && levelFill[at],
       isToday && (dither ? "relative" : "ring-2 ring-foreground ring-inset")
     )
@@ -253,9 +253,13 @@ function ActivityCalendar({
         // Days: the month column and an empty one on the right share the
         // room left over, so the days sit in the middle; the month column
         // never goes below its names.
+        // In a narrow place (a phone, a Split Layout half) the day columns
+        // give way, so the squares shrink below cellSize and the seven days
+        // still fit beside the month names.
+        "max-w-full",
         hang
-          ? "w-full grid-cols-[minmax(max-content,1fr)_repeat(7,var(--cell))_minmax(0,1fr)]"
-          : "grid-cols-[auto_repeat(7,var(--cell))]"
+          ? "w-full grid-cols-[minmax(max-content,1fr)_repeat(7,minmax(0,var(--cell)))_minmax(0,1fr)]"
+          : "grid-cols-[auto_repeat(7,minmax(0,var(--cell)))]"
       )}
     >
       <div aria-hidden="true" className="contents">
@@ -285,9 +289,9 @@ function ActivityCalendar({
             const key = dayKey(date)
             const style = { gridRow: rowAt + 2, gridColumn: dayColumn(column) }
             // Outside the span: blank. After today in a span: a quiet tile.
-            if (!inSpan(date)) return <span key={key} aria-hidden="true" style={style} className="size-(--cell)" />
+            if (!inSpan(date)) return <span key={key} aria-hidden="true" style={style} className="aspect-square w-full" />
             if (after && span) {
-              return <span key={key} aria-hidden="true" data-future="" style={style} className={cn("size-(--cell) rounded-xs", futureFill)} />
+              return <span key={key} aria-hidden="true" data-future="" style={style} className={cn("aspect-square w-full rounded-xs", futureFill)} />
             }
             const at = after ? null : level(date)
             if (!interactive || at === null) {
@@ -356,7 +360,7 @@ function ActivityCalendar({
     <div
       data-slot="activity-calendar"
       style={{ "--cell": `${cellSize}px` } as React.CSSProperties}
-      className={cn("flex flex-col items-center gap-6", hang && "w-full", className)}
+      className={cn("flex max-w-full flex-col items-center gap-6", hang && "w-full", className)}
     >
       {grid}
       {describe && (

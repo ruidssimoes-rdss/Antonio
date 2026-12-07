@@ -19,9 +19,16 @@ What changed in António, newest first.
 - **Patterns**: The page now says how a pattern differs from a block. The rules are now 12: Columns covers what is hidden and what comes back, actions that fix a problem move to One problem, one place, the aside is defined, and every check passes or fails. Each prompt is a full spec with the data, the build steps, loading, empty and error states, and the checks pasted in, and every pattern's `.md` page carries it. The List and Record prompts also say how the screen reads on a phone and with a keyboard. On List, Payment is now the colour column, since unpaid is the job. A key under the intro explains the New and Updated marks.
 - **Rules**: The rules live in one place, `/patterns/rules`, now also at `/patterns/rules.md`; `/patterns.md`, `/llms.txt` and the agent skill link to it. Links to a rule use its name (`#columns-fit-the-panel`); old numbered links still open the rule they meant.
 - **Changelog**: A line under the title explains the New and Updated marks used across the site.
+- **Button Group**: `look="tray"` sets the buttons apart on one secondary fill, `4px` in and `4px` apart; an outline button sits raised on the page colour and ghost buttons darken the tray on hover. On touch each button reaches `44px` tall.
+- **Editorial page**: The header holds FAQ and the contact action on one tray, with a `32px` theme switch beside it.
+- **Activity Calendar**: In a narrow place, such as a phone or half of a Split Layout, the squares shrink below `cellSize` so all seven days fit beside the month names.
+- **Paged Reader**: On a phone the page dots take only the room between the arrows, so pages share dots sooner and the strip never runs under its neighbours.
+- **Patterns**: On a phone a pattern's title wraps instead of ending in an ellipsis, the live frame is `70%` of the screen tall so the page scrolls past it, and the pins, rule links and copy button reach `44px` targets.
 
 ### Fixed
 
+- **Today**: On a phone the foot shows Level 1 and Level 2 without their names, so the next level no longer covers the unit dots, and page numbers stay on one line.
+- **Library**: The Paged Reader demo's table wraps its longer lines on a phone instead of cutting them off.
 - **Library**: The Paged Reader, Split Layout and Page Grid cover previews now follow Night, with the Maré teal in its Night value, and the App Shell foot demo offers Day when the site is in Night.
 
 ## 6 December 2026

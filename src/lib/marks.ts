@@ -468,6 +468,8 @@ const marks: Mark[] = [
   // Editorial page: its four pieces, the block, and Text and Page Header additions.
   ...editorial("new", ["library/media-slot", "library/brand-sphere", "library/peek-card", "library/site-column", "blocks/editorial-page"]),
   ...editorial("updated", ["library/text", "library/page-header"]),
+  // Phone pass: Button Group's tray look (the Editorial page header).
+  ...editorial("updated", ["library/button-group"]),
   // Portfolio: Screen Stage, Portfolio home and Project page.
   // Today: Split Layout, Activity Calendar, Page Grid covers, the Today block.
   ...portfolio("new", ["library/split-layout", "library/activity-calendar", "blocks/today"]),

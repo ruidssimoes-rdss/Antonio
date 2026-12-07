@@ -3362,6 +3362,7 @@
         "@antonio/antonio-icons",
         "@antonio/brand-sphere",
         "@antonio/button",
+        "@antonio/button-group",
         "@antonio/halftone-field",
         "@antonio/link",
         "@antonio/media-slot",

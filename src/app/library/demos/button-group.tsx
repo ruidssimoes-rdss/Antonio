@@ -33,6 +33,16 @@ function ButtonGroupDemo() {
         <Button variant="outline">Private</Button>
       </ButtonGroup>
     </Row>
+    <Row label="Tray, for a site header">
+      <ButtonGroup look="tray" aria-label="Main">
+        <Button variant="ghost" size="lg">
+          FAQ
+        </Button>
+        <Button variant="outline" size="lg">
+          Get in touch
+        </Button>
+      </ButtonGroup>
+    </Row>
     <Row label="Icons">
       <ButtonGroup aria-label="Text alignment">
         <Button variant="outline" size="icon" aria-label="Align left">

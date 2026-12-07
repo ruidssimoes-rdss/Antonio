@@ -65,6 +65,7 @@ function Button({
   const classes = cn(buttonVariants({ variant, size: variant === "chip" ? null : size, className }))
   const props = {
     ...own,
+    "data-variant": variant,
     ...(empty ? { "data-empty": "" } : {}),
     ...(attention ? { "data-attention": "" } : {}),
   }

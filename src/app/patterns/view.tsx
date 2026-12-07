@@ -87,7 +87,7 @@ function RuleLinks({ rules }: { rules: number[] }) {
           {index > 0 && ", "}
           <Link
             href={`/patterns/rules#${ruleAnchor(allRules.find((rule) => rule.number === number) ?? { title: "" })}`}
-            className="rounded-xs tabular-nums hover:text-foreground"
+            className="relative rounded-xs tabular-nums after:absolute after:-inset-x-1 after:-inset-y-3.5 hover:text-foreground pointer-fine:after:hidden"
           >
             {number}
           </Link>
@@ -238,7 +238,7 @@ function PatternView({
   return (
     <PageTransition key={slug}>
       <div data-page-content className="flex flex-col">
-        <h1 className="truncate text-sm" title={`${name} / ${caption}`}>
+        <h1 className="text-sm md:truncate" title={`${name} / ${caption}`}>
           <span className="font-medium text-foreground">{name}</span>
           <span className="mx-2 text-muted-foreground">/</span>
           <span className="text-muted-foreground">{caption}</span>
@@ -246,7 +246,7 @@ function PatternView({
 
         <section
           aria-label="Preview"
-          className="mt-7 flex h-[max(var(--size-stage-block),calc(100dvh-var(--size-stage-offset)))] flex-col overflow-hidden rounded-xl border border-border bg-background"
+          className="mt-7 flex h-[max(var(--size-stage-block),calc(100dvh-var(--size-stage-offset)))] flex-col max-md:h-[70dvh] overflow-hidden rounded-xl border border-border bg-background"
         >
           <div className="flex h-11 shrink-0 items-center gap-2 border-b border-border px-3">
             <Tip label={themeLabel}>
@@ -335,7 +335,7 @@ function PatternView({
                     onBlur={() => setActive(null)}
                     style={{ left: pin.x, top: pin.y }}
                     className={cn(
-                      "absolute flex size-5 -translate-1/2 items-center justify-center rounded-full text-xs tabular-nums ring-3 ring-background transition-colors duration-quick ease-even",
+                      "absolute flex size-5 -translate-1/2 items-center justify-center rounded-full text-xs tabular-nums ring-3 ring-background transition-colors duration-quick ease-even after:absolute after:-inset-3 pointer-fine:after:hidden",
                       active === pin.n ? "bg-primary text-primary-foreground" : "bg-foreground text-background"
                     )}
                   >
@@ -423,7 +423,7 @@ function PatternView({
                   <Button
                     variant="ghost"
                     size="icon-xs"
-                    className="ml-auto"
+                    className="relative ml-auto after:absolute after:-inset-3 pointer-fine:after:hidden"
                     aria-label={promptCopy.copied ? "Copied" : "Copy prompt"}
                     onClick={() => promptCopy.copy(prompt)}
                   >
@@ -439,11 +439,11 @@ function PatternView({
           </div>
         </div>
 
-        <nav aria-label="Patterns" className="mt-10 flex items-center justify-between gap-4 text-sm">
-          <Link href={prev.href} rel="prev" className="rounded-md text-muted-foreground hover:text-foreground">
+        <nav aria-label="Patterns" className="mt-7 flex items-center justify-between gap-4 text-sm">
+          <Link href={prev.href} rel="prev" className="rounded-md py-3 text-muted-foreground hover:text-foreground">
             ‹ {prev.name}
           </Link>
-          <Link href={next.href} rel="next" className="rounded-md text-muted-foreground hover:text-foreground">
+          <Link href={next.href} rel="next" className="rounded-md py-3 text-muted-foreground hover:text-foreground">
             {next.name} ›
           </Link>
         </nav>

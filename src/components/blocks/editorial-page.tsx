@@ -4,6 +4,7 @@ import { ArrowUpRightIcon } from "@/components/icons"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { BrandSphere } from "@/components/ui/brand-sphere"
 import { Button } from "@/components/ui/button"
+import { ButtonGroup } from "@/components/ui/button-group"
 import { HalftoneField } from "@/components/ui/halftone-field"
 import { Link } from "@/components/ui/link"
 import { MediaSlot } from "@/components/ui/media-slot"
@@ -16,8 +17,8 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
 
 // Editorial page: a whole one-page site for a small business that takes
 // orders by message: a studio, a maker, a small shop. One Site Column, 440
-// wide, on the grammar of the portfolio: the logo and name, FAQ, one contact
-// action and the theme switch; a hero (media, display heading, a line, two
+// wide, on the grammar of the portfolio: the logo and name, then FAQ and the
+// one contact action on a tray (Button Group look "tray") and the theme switch; a hero (media, display heading, a line, two
 // buttons and a reassurance line); a photo with its caption; the story; a
 // two-up gallery; how ordering works, a Peek Card that breaks out to 680;
 // an invitation tile; questions; and a one-line footer over a still
@@ -140,14 +141,16 @@ function EditorialHeader({ data = site }: { data?: EditorialSite }) {
         {data.logo ?? <BrandSphere color={data.brand} />}
         <Text variant="strong" className="truncate">{data.name}</Text>
       </a>
-      <nav aria-label="Main" className="flex items-center gap-1">
-        <Button variant="ghost" size="sm" asChild>
-          <a href="#questions">FAQ</a>
-        </Button>
-        <Button variant="outline" size="sm" asChild>
-          <a href={data.contact.href}>{data.contact.label}</a>
-        </Button>
-        <ThemeToggle />
+      <nav aria-label="Main" className="flex shrink-0 items-center gap-1.5">
+        <ButtonGroup look="tray">
+          <Button variant="ghost" size="lg" asChild>
+            <a href="#questions">FAQ</a>
+          </Button>
+          <Button variant="outline" size="lg" asChild>
+            <a href={data.contact.href}>{data.contact.label}</a>
+          </Button>
+        </ButtonGroup>
+        <ThemeToggle className="size-8" />
       </nav>
     </header>
   )
