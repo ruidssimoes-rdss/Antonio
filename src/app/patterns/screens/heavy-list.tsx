@@ -397,7 +397,7 @@ function HeavyListAfter() {
           <AlertTitle>23 bookings unpaid for more than 7 days</AlertTitle>
           <AlertDescription>Reminders went out on Mon 30 Nov. Three of them are company invoices past their due date.</AlertDescription>
           <AlertAction>
-            {/* Rule 2: the action about these rows sits on what it answers. */}
+            {/* Rule 7: the action about these rows sits on what it answers. */}
             <Button variant="outline">Send reminders</Button>
           </AlertAction>
         </Alert>
@@ -407,7 +407,7 @@ function HeavyListAfter() {
           defaultHidden={["id", "instructor", "price", "source"]}
           data={shown}
           getRowId={(booking) => booking.id}
-          // Rules 9 and 10: the student stays in view while other columns
+          // Rules 8 and 9: the student stays in view while other columns
           // come back; the titles and the total stay while rows scroll.
           pinFirst
           pinHead
@@ -415,7 +415,7 @@ function HeavyListAfter() {
           onSelectedRowIdsChange={setSelected}
           toolbar="columns"
           groupBy={(booking) => booking.date.slice(0, 10)}
-          // Rule 10: over 50 rows, only the first day open.
+          // Rule 9: over 50 rows, only the first day open.
           groups={days.map((day, index) => ({
             id: day,
             label: formatDate(day),

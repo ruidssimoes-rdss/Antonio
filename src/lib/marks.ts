@@ -122,6 +122,8 @@ const newBlocks = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
 
 // Editorial page, 7 Dec 2026, in the current release.
+const patternFixes = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-07", release }))
 const editorial = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-07", release }))
 
@@ -499,7 +501,7 @@ const marks: Mark[] = [
   // Motion fixes: popups reverse, quicker exits, Hover Card warm-up, group titles.
   ...audit("updated", ["library/popover", "library/hover-card", "library/navigation-menu", "library/app-shell", "motion/overlay-entrances"]),
   // Patterns: a catalogue of screens, states and flows, the rules on their own page.
-  ...catalogue("updated", ["patterns", "patterns/rules"]),
+  ...patternFixes("updated", ["patterns", "patterns/rules", "blocks"]),
   ...catalogue("new", [
     "patterns/list",
     "patterns/record",

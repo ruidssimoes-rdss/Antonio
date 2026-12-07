@@ -16,7 +16,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { PageTransition } from "@/app/page-transition"
 
-import type { Note, Stage } from "./patterns"
+import { buildTwice, type Note, type Stage } from "./patterns"
 
 // One pattern page: the title row (name / caption), the screen live in a
 // frame with its notes pinned on it, then the notes in order with their
@@ -400,6 +400,7 @@ function PatternView({
               <h2 id="pattern-test" className="text-sm font-medium">
                 Test it with
               </h2>
+              <RuleLinks rules={[buildTwice]} />
               <ul className="mt-2 flex flex-col gap-1.5">
                 {test.map((line) => (
                   <li key={line} className="flex items-start gap-2 text-sm text-muted-foreground">

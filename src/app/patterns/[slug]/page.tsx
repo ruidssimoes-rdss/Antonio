@@ -25,6 +25,7 @@ export default async function PatternPage({ params }: PageProps<"/patterns/[slug
   const pattern = getPattern((await params).slug)
   if (!pattern) notFound()
   const { prev, next } = neighbours(patterns, pattern, "/patterns")
+  const startName = getBlock(pattern.start)?.name ?? pattern.start
   return (
     <>
       <PageActions install={add([pattern.start])} />
@@ -35,10 +36,10 @@ export default async function PatternPage({ params }: PageProps<"/patterns/[slug
         stage={pattern.stage}
         notes={pattern.notes}
         start={pattern.start}
-        startName={getBlock(pattern.start)?.name ?? pattern.start}
+        startName={startName}
         pieces={pattern.pieces.map((slug) => ({ slug, name: pieces.find((piece) => piece.slug === slug)?.name ?? slug }))}
         test={pattern.test}
-        prompt={patternPrompt(pattern, siteUrl)}
+        prompt={patternPrompt(pattern, siteUrl, startName)}
         prev={prev}
         next={next}
       />

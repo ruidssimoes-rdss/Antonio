@@ -78,7 +78,7 @@ function blockMarkdown(slug: string) {
 }
 
 function markdown(section: Section, slug: string) {
-  if (section === "patterns") return patternMarkdown(slug, siteUrl)
+  if (section === "patterns") return patternMarkdown(slug, siteUrl, (block) => blocks.find((entry) => entry.slug === block)?.name ?? block)
   const parts =
     section === "library"
       ? pieceMarkdown(slug)
@@ -96,6 +96,7 @@ const pages = [
   ...foundations.map(({ slug, name, why }) => ({ section: "foundations" as const, slug, name, description: why })),
   ...behaviours.map(({ slug, name, why }) => ({ section: "motion" as const, slug, name, description: why })),
   ...blocks.map(({ slug, name, description }) => ({ section: "blocks" as const, slug, name, description })),
+  { section: "patterns" as const, slug: "rules", name: "Rules", description: "How much a screen can carry and where each piece goes, each rule with a check that passes or fails." },
   ...patterns.map(({ slug, name, caption }) => ({ section: "patterns" as const, slug, name, description: caption })),
 ]
 

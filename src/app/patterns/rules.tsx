@@ -12,7 +12,7 @@ type UsedIn = Record<number, { href: string; name: string }[]>;
 
 const fromHash = (hash: string) => Number(/^#rule-(\d+)$/.exec(hash)?.[1] ?? 0);
 
-// The rules as a list and a reader: the 13 titles on the left in the sidebar
+// The rules as a list and a reader: the titles on the left in the sidebar
 // row look, the one picked on the right, its rule in a framed box and its
 // check under it on the sidebar hover fill, then the patterns that follow it. A link to #rule-n (a change's
 // rule chip) picks that rule and brings the list into view.

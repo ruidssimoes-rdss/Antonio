@@ -328,7 +328,7 @@ function HeavyRecordAfter() {
         </PageHeader>
       }
     >
-      {/* Rules 1 and 12: the job (the money) first, then the facts, then
+      {/* Rules 1 and 11: the job (the money) first, then the facts, then
           history and notes. Rules 5 and 7: no metric cards and no warning;
           the totals row is the metric, and the difference shows once, by
           the lines. */}
@@ -338,10 +338,10 @@ function HeavyRecordAfter() {
             id="patterns-record-after-lines"
             columns={columnsAfter}
             defaultHidden={["booking", "lesson"]}
-            // Rule 9: with the statement open, the table keeps who and the net.
+            // Rule 8: with the statement open, the table keeps who and the net.
             focusColumns={statementOpen ? ["student", "net"] : undefined}
             pinFirst
-            // Rule 10: the titles and the totals, with the difference, stay
+            // Rule 9: the titles and the totals, with the difference, stay
             // in view while the lines scroll.
             pinHead
             data={lines}

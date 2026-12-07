@@ -1,17 +1,20 @@
-// Patterns: how António's pieces become a screen that holds up. The rules
-// (each with a check a review, or an agent, can answer), the checklist, and
-// the patterns themselves: one real screen each, grouped as Screens, States
-// and Flows, with numbered notes pinned on the screen and tied to the rules.
+// Patterns: how António's pieces become a screen that holds up. A block is
+// a screen you install; a pattern is how to arrange one so it holds up: a
+// block, the rules behind it, and a prompt. Here: the rules (each with a
+// check a review, or an agent, can answer pass or fail), the checklist, and
+// the patterns themselves, grouped as Screens, States and Flows, with
+// numbered notes pinned on the screen and tied to the rules.
 // One source for the section (/patterns, /patterns/rules,
-// /patterns/<slug>), its Markdown (/patterns.md, /patterns/<slug>.md),
-// /llms.txt and the agent skill's checklist, so the wording never drifts.
+// /patterns/<slug>), its Markdown (/patterns.md, /patterns/rules.md,
+// /patterns/<slug>.md) and /llms.txt. The rules are written out in full only
+// at /patterns/rules and /patterns/rules.md; every other place links there.
 
 type Rule = {
   number: number
   title: string
-  // The rule, one or two plain sentences.
+  // The rule, a few plain sentences.
   rule: string
-  // What to check, with the number.
+  // What to check, with the number: it passes or it fails.
   check: string
 }
 
@@ -20,30 +23,30 @@ const rules: Rule[] = [
     number: 1,
     title: "One job per screen",
     rule: "Name the screen's job in one line before building it, such as \"chase what is unpaid today\" or \"approve this payout\". What serves that job comes first and stays in view; everything else is demoted, folded or moved.",
-    check: "The job fits in one line, and the first thing under the top row serves it.",
+    check: "The job fits in one line, and the first thing on the screen (under the top row, when there is one) serves it.",
   },
   {
     number: 2,
     title: "One primary action, at most two others",
-    rule: "The top row holds one primary action and at most two secondary ones; the rest go in More. Destructive actions always go in More. An action that applies to some rows belongs next to those rows: on the warning it answers, or in the bulk bar.",
+    rule: "The top row holds one primary action and at most two secondary ones; the rest go in More. Destructive actions always go in More.",
     check: "1 primary, 2 secondary at most, 0 destructive actions outside More.",
   },
   {
     number: 3,
     title: "At most two bands before the content",
-    rule: "Between the top row and the first row of data sit at most two bands, such as a warning and the controls row. Metrics and a warning compete for the same space: keep the one that changes what people do right now.",
-    check: "2 bands at most; at 1440px by 900px, the first row of data starts in the top half of the panel.",
+    rule: "Between the top row and the first row of content sit at most two bands. A band is a strip across the panel, such as a warning, a row of metrics or the controls row.",
+    check: "2 bands at most; at 1440px by 900px, the first row of content starts in the top half of the panel.",
   },
   {
     number: 4,
     title: "Sections, not boxes",
-    rule: "Inside the app panel, sections sit on thin rules (Card's `section` look), not inside bordered boxes. A table keeps its frame. Never put a box inside a box, and never stack three framed surfaces in one column.",
-    check: "1 framed surface at most per column of the panel, usually the table.",
+    rule: "Inside the app panel, sections sit on thin rules (Card's `section` look), not inside bordered boxes. Keep one framed surface per column of the panel, usually the table, and never put a box inside a box.",
+    check: "1 framed surface at most per column of the panel, and 0 boxes inside a box.",
   },
   {
     number: 5,
     title: "Metrics earn their place",
-    rule: "Add a metric card only when its number changes a decision on this screen, and never repeat a figure the table's totals already show. On a record, the totals row is the metric. Metric rows follow the panel's width, not the window's.",
+    rule: "Add a metric card only when its number changes a decision on this screen, and never repeat a figure the table's totals already show. On a record, the totals row is the metric. A row of metrics is a band (rule 3): when a warning needs the space, the warning wins. Metric rows follow the panel's width, not the window's.",
     check: "4 metric cards at most on a list, 0 that repeat a total, 0 on a record with a totals row.",
   },
   {
@@ -55,54 +58,51 @@ const rules: Rule[] = [
   {
     number: 7,
     title: "One problem, one place",
-    rule: "Show a problem where it is fixed (the attention total, the row), plus one short pointer near the top at most. Never repeat the same message in three places.",
-    check: "Each problem appears in 1 place, plus 1 pointer at most.",
+    rule: "Show a problem where it is fixed (the attention total, the row), plus one short pointer near the top at most. Never repeat the same message in three places. The action that fixes it sits with it: on the warning it answers, or in the bulk bar for the selected rows, not in the top row.",
+    check: "Each problem appears in 1 place plus 1 pointer at most, and its action sits on that pointer or in the bulk bar, never in the top row.",
   },
   {
     number: 8,
     title: "Columns fit the panel",
-    rule: "Order the columns by priority: who or what the row is, the figure the job is about, the one status, then the rest. Money and the job's key figure are never the columns that get cut. Past seven columns, hide the rest under Columns (`defaultHidden`). When a document and a table cannot both fit at half width, open the document on demand.",
-    check: "At 1440px, with the aside in its default state, every shown column fits: 7 at most, no sideways scroll.",
+    rule: "Order the columns by priority: who or what the row is, the figure the job is about, the one status, then the rest. Money and the job's figure are never hidden. Show seven columns at most and keep the rest under Columns (`defaultHidden`). When people bring them back, the first column stays pinned while the rest scroll (`pinFirst`), with an edge that shows there is more. When a document opens in the aside, the table narrows to who the row is and the job's figure (`focusColumns`). The aside is App Shell's panel docked to the right of the content, 360px wide by default.",
+    check: "At 1440px with the aside closed: 7 columns at most and no sideways scroll. With every column shown: the first column stays in view. With a document open in the aside: 2 columns remain.",
   },
   {
     number: 9,
-    title: "What is hidden comes back whole",
-    rule: "When hidden columns come back from Columns, the row's identity stays in view: the first column stays pinned while the rest scroll (`pinFirst`), with an edge that shows there is more. When a document opens beside a table, the table narrows to who the row is and the job's figure (`focusColumns`). A name never shrinks below its first words.",
-    check: "With every column shown, the first column stays in view; with a document open, 2 columns remain.",
-  },
-  {
-    number: 10,
     title: "Long lists fold",
     rule: "Over 50 rows, paginate the list, or group it with only the current group open. Totals stay at the foot of what is shown. When people expand everything anyway, the column titles and totals stay pinned while the rows scroll (`pinHead`).",
     check: "Over 50 rows: paginated, or 1 group open; titles and totals stay in view while rows scroll.",
   },
   {
-    number: 11,
+    number: 10,
     title: "Edit in one place",
-    rule: "Do not put an edit control in every row. Row edits happen in the aside or on the focused row; a column shows its values as plain text, and stays empty when there is no value.",
-    check: "0 edit controls repeated down a column.",
+    rule: "Do not put an edit control in every row. Row edits happen in the aside or on the focused row. A column shows its values as plain text, and a cell with no value is left blank.",
+    check: "0 edit controls repeated down a column, and 0 dashes or placeholders in cells with no value.",
+  },
+  {
+    number: 11,
+    title: "Records read top to bottom by use",
+    rule: "A record leads with what is being decided (the lines, the figure to approve), followed by its facts, then history and notes. Facts use the panel's full width rather than sitting in a narrow column with empty space beside them.",
+    check: "From the top: what is being decided, then the facts, then history and notes; the facts span the panel's width.",
   },
   {
     number: 12,
-    title: "Records read top to bottom by use",
-    rule: "A record leads with the job (the lines, the figure), followed by its facts, then history and notes. Facts use the panel's full width rather than sitting in a narrow column with empty space beside them.",
-    check: "Order: the job first, the facts second, history and notes last.",
-  },
-  {
-    number: 13,
     title: "Build it twice",
-    rule: "Check every screen with its demo data and its worst-case data: the longest names, the most rows, every status at once, empty, error, the narrowest panel, and both Day and Night. A screen that only works with demo data is not done.",
-    check: "Tested with text 2.5 times longer, the most rows, empty and error states, at 1440px, 1024px and 390px, in Day and Night.",
+    rule: "Check every screen with its demo data and its worst-case data: the longest names, the most rows, every status at once, empty, loading and error, the narrowest panel, and both Day and Night. A screen that only works with demo data is not done.",
+    check: "Tested with text 2.5 times longer, the most rows, empty, loading and error states, at 1440px, 1024px and 390px, in Day and Night.",
   },
 ]
 
-// The checklist at the top of the page and of the agent skill.
+// The rule every pattern is tested against before it ships.
+const buildTwice = 12
+
+// The checklist at the top of the Rules page and of the agent skill.
 const checklist: string[] = [
   "Name the screen's job in one line (rule 1).",
   "Start from the closest pattern and the block it names: a starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`) or a filled screen. If none fits, start from App Shell with a Page Header top row.",
   "Inside the panel, separate sections with thin rules (Card's `section` look), never a box inside a box (rule 4).",
-  "Stick to the limits: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows (rules 2 to 10).",
-  "Build it twice: test with worst-case data, phone width, and Day and Night (rule 13), then check every rule on this page.",
+  "Stick to the limits: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows (rules 2 to 9).",
+  "Build it twice: test with worst-case data, phone width, and Day and Night (rule 12), then check every rule on this page.",
 ]
 
 type WorkedScreen = {
@@ -118,7 +118,7 @@ const workedScreens: WorkedScreen[] = [
 ]
 
 
-// A pattern: one real screen, live in a frame. A worked screen (built twice,
+// A pattern: one screen live in a frame. A worked screen (built twice,
 // before the rules and after) or a block, held on one of its states.
 type PatternGroup = "Screens" | "States" | "Flows"
 
@@ -127,7 +127,7 @@ const patternGroups: PatternGroup[] = ["Screens", "States", "Flows"]
 // What each group holds, in one line under its name.
 const patternGroupLines: Record<PatternGroup, string> = {
   Screens: "The screens most apps are made of.",
-  States: "When a list has nothing to display.",
+  States: "What a screen shows when nothing exists yet, nothing matches or loading fails. All three come from one block, Empty states.",
   Flows: "Moments where people check, change or approve work.",
 }
 
@@ -138,11 +138,15 @@ type Stage = { kind: "worked"; slug: string } | { kind: "block"; slug: string; s
 
 // A note pinned on the screen. Its pin finds the element whose own text is
 // `target`, so it follows the screen at any width; with no such element in
-// view, the pin hides and the note stays.
+// view, the pin hides and the note stays. `rules` is empty when no rule
+// covers the choice.
 type Note = { rules: number[]; text: string; target: string }
 
 // A build step in the prompt, with the rules it follows.
 type Step = { rules: number[]; text: string }
+
+// How the screen looks while it loads, with nothing in it, when it fails.
+type PatternState = { name: string; text: string }
 
 type Pattern = {
   slug: string
@@ -158,12 +162,16 @@ type Pattern = {
   start: string
   // The pieces it is made of, as Library slugs.
   pieces: string[]
+  // What the screen shows, in plain words: one item, its fields and the
+  // values that change how it looks. The block's source has the rest.
+  data: string
+  states: PatternState[]
   notes: Note[]
   // The prompt's build steps, when the notes describe changes from Before
   // (List and Record): direct instructions for an agent starting fresh.
   // Without them, the prompt uses the notes.
   prompt?: Step[]
-  // What to test it with before it ships (rule 13).
+  // What to test it with before it ships (rule 12).
   test: string[]
 }
 
@@ -173,72 +181,92 @@ const patterns: Pattern[] = [
     name: "List",
     group: "Screens",
     sketch: "list",
-    caption: "Many rows and one job. The rows start high and one column carries colour.",
+    caption: "A long table people work through, with one warning above it and one colour column.",
     job: "Chase what is unpaid today.",
     stage: { kind: "worked", slug: "heavy-list" },
     start: "starter-list",
     pieces: ["data-table", "filter-bar", "page-header", "alert", "badge"],
+    data: "One row per booking: student, date and time, status (Confirmed, Pending, Cancelled, No-show, Waitlist or Refunded), balance due, payment (Paid, Part-paid, Unpaid or Refunded), lesson, school, booking number, instructor, price and source. Rows group by day; money in euros.",
+    states: [
+      { name: "Loading", text: "The top row and the controls row stay; Skeleton rows stand in for the table, at its row height." },
+      { name: "Empty", text: "No bookings yet: the First run pattern, in place of the table." },
+      { name: "No results", text: "A filter finds nothing: the No results pattern, with the filters still in view." },
+      { name: "Error", text: "The bookings fail to load: the Error pattern, in place of the table." },
+    ],
     notes: [
       { rules: [2], text: "Five top-row actions became New booking, Export and More.", target: "New booking" },
-      { rules: [3, 5], text: "The four metric cards are gone: they described the week, not today's work. Rows start in the top third.", target: "23 bookings unpaid for more than 7 days" },
-      { rules: [2, 7], text: "Send reminders sits on the warning it answers, and in the bulk bar for selected rows.", target: "Send reminders" },
+      { rules: [3, 5], text: "The four metric cards are gone: they described the week, not today's work. The first row now starts in the top half.", target: "23 bookings unpaid for more than 7 days" },
+      { rules: [7], text: "Send reminders sits on the warning it answers, and in the bulk bar for selected rows.", target: "Send reminders" },
       { rules: [6], text: "Status is the one colour column. Lesson and Payment read as plain text.", target: "Status" },
-      { rules: [8, 9], text: "11 columns became 7. The rest wait under Columns, and the student stays pinned when they come back.", target: "Columns" },
-      { rules: [10], text: "Only the first day is open. Titles and totals stay in view while rows scroll.", target: "Tue 1 Dec" },
+      { rules: [8], text: "11 columns became 7. The rest wait under Columns, and the student stays pinned when they come back.", target: "Columns" },
+      { rules: [9], text: "Only the first day is open. Titles and totals stay in view while rows scroll.", target: "Tue 1 Dec" },
     ],
     prompt: [
-      { rules: [2], text: "Top row: New booking, Export and More." },
-      { rules: [3, 5], text: "No metric cards above the table; start rows in the top third." },
-      { rules: [2, 7], text: "Place Send reminders on the warning it answers, and in the bulk bar for selected rows." },
-      { rules: [6], text: "Status is the one colour column. Lesson and Payment read as plain text." },
-      { rules: [8, 9], text: "Show 7 columns by default; hide the rest under Columns with the student column pinned when revealed." },
-      { rules: [10], text: "Open only the first day by default. Pin column titles and totals while rows scroll." },
+      { rules: [2], text: "Top row: New booking (primary), Export, and More for the rest." },
+      { rules: [3, 5], text: "No metric cards. Under the top row: one warning, \"23 bookings unpaid for more than 7 days\", with the line \"Reminders went out on Mon 30 Nov.\", then the controls row. The first row starts in the top half of the panel." },
+      { rules: [7], text: "Send reminders sits on that warning, and in the bulk bar when rows are selected." },
+      { rules: [6], text: "Status is the one colour column: Confirmed green, Pending amber, No-show red, the rest in Badge's neutral tone. Payment and Lesson are plain text." },
+      { rules: [8], text: "Show 7 columns: student, date, status, balance, payment, lesson, school. Booking number, instructor, price and source wait under Columns (`defaultHidden`), with the student pinned (`pinFirst`). A blank balance stays blank." },
+      { rules: [9], text: "Group rows by day with only the first day open. Column titles and totals stay pinned while rows scroll (`pinHead`)." },
     ],
-    test: ["Names 2.5 times longer", "340 rows over 10 days", "A 1024px panel with the aside open", "A 390px phone", "Day and Night"],
+    test: ["Names 2.5 times longer", "340 rows over 10 days", "A 1440px panel and a 1024px panel with the aside open", "A 390px phone", "Day and Night"],
   },
   {
     slug: "record",
     name: "Record",
     group: "Screens",
     sketch: "record",
-    caption: "One record in full: lines first, then facts, then history.",
+    caption: "One item in full: what needs deciding first, then its details, then its history.",
     job: "Approve this payout.",
     stage: { kind: "worked", slug: "heavy-record" },
     start: "starter-detail",
     pieces: ["data-table", "page-header", "badge", "inspector", "document-viewer"],
+    data: "One payout to a school: its lines (date, booking, student, lesson, gross, fee, refund, adjustment and net, in euros), the facts (school, period, bank account, the day it pays), the history of what happened to it, notes, and the statement it is checked against.",
+    states: [
+      { name: "Loading", text: "The top row stays; Skeleton lines stand in for the lines table and the facts." },
+      { name: "Empty", text: "A payout with no lines: say so in the table's place, with Approve payout turned off." },
+      { name: "Error", text: "The payout fails to load: the Error pattern, in place of the record." },
+    ],
     notes: [
-      { rules: [1, 12], text: "The lines come first, then the facts, then history and notes.", target: "46 lessons" },
+      { rules: [11], text: "The lines come first, then the facts, then history and notes.", target: "46 lessons" },
       { rules: [2], text: "Six actions became Approve payout, Download statement and More. Delete draft lives in More.", target: "Approve payout" },
       { rules: [7], text: "The €50.00 difference shows once, beside the lines, and nowhere else.", target: "€50.00 off the statement" },
-      { rules: [11], text: "No edit control in every row. The two adjustments read as plain figures.", target: "Adjusted" },
-      { rules: [5, 10], text: "The totals row is the metric, and it stays in view while the lines scroll.", target: "Lines" },
+      { rules: [10], text: "No edit control in every row. The two adjustments read as plain figures.", target: "Adjusted" },
+      { rules: [5, 9], text: "The totals row is the metric, and it stays in view while the lines scroll.", target: "Lines" },
     ],
     prompt: [
-      { rules: [1, 12], text: "Lead with the lines, then the facts, then history and notes." },
-      { rules: [2], text: "Top row: Approve payout, Download statement and More. Put Delete draft in More." },
-      { rules: [7], text: "Show the €50.00 difference once, beside the lines, and nowhere else." },
-      { rules: [11], text: "No edit control in every row. Show adjustments as plain figures." },
-      { rules: [5, 10], text: "Use the totals row as the metric, and pin it while the lines scroll." },
+      { rules: [11], text: "Lead with the lines, then the facts across the panel's width, then history and notes." },
+      { rules: [2], text: "Top row: Approve payout (primary), Download statement, and More. Delete draft goes in More." },
+      { rules: [7], text: "Show the difference against the statement once, beside the lines (\"€50.00 off the statement\"), and nowhere else." },
+      { rules: [10], text: "No edit control in any row. Show adjustments as plain figures." },
+      { rules: [5, 9], text: "No metric cards: the totals row is the metric, pinned while the lines scroll (`pinHead`)." },
+      { rules: [8], text: "The statement opens in the aside on demand, at half width; the lines narrow to who and the net (`focusColumns`)." },
     ],
-    test: ["46 lines and more", "Names 2.5 times longer", "The statement open beside the lines", "A 390px phone", "Day and Night"],
+    test: ["46 lines and more", "Names 2.5 times longer", "The statement open beside the lines", "A 1440px panel and a 1024px panel", "A 390px phone", "Day and Night"],
   },
   {
     slug: "overview",
     name: "Overview",
     group: "Screens",
     sketch: "overview",
-    caption: "A few numbers, how one of them moved, and what changed last.",
+    caption: "A few key numbers, a chart of the one picked, and the latest changes.",
     job: "See how the work moved this month.",
     stage: { kind: "block", slug: "starter-overview" },
     start: "starter-overview",
     pieces: ["stat-card", "chart", "table", "page-header", "badge"],
+    data: "Four metrics, each a label, a figure for the period and its change up or down; a figure per day for the picked metric; the latest projects, each a name, owner, status (Active, Paused or Done) and when it last changed.",
+    states: [
+      { name: "Loading", text: "The metric tabs keep their size with Skeleton figures; the chart and the table show Skeleton in their place." },
+      { name: "Empty", text: "A period with no data: the figures read 0, and the chart says there is nothing for this period." },
+      { name: "Error", text: "The numbers fail to load: an Error State in the chart's place, with Try again." },
+    ],
     notes: [
       { rules: [2], text: "One action in the top row.", target: "New project" },
       { rules: [5], text: "Four metrics, each one a tab. The chosen one is a state, not a card.", target: "Items done" },
       { rules: [4], text: "The chart sits in a section on a thin rule, not in a box.", target: "Per day, last 30 days" },
       { rules: [4, 6], text: "The table keeps its frame, and Status is its one colour column.", target: "Status" },
     ],
-    test: ["Metrics with 7 digits", "A period with no data", "A 1024px panel", "A 390px phone", "Day and Night"],
+    test: ["Metrics with 7 digits", "A period with no data", "A 1440px panel and a 1024px panel", "A 390px phone", "Day and Night"],
   },
   {
     slug: "settings",
@@ -250,29 +278,39 @@ const patterns: Pattern[] = [
     stage: { kind: "block", slug: "starter-settings" },
     start: "starter-settings",
     pieces: ["field", "input-group", "select", "switch", "page-header", "alert-dialog"],
+    data: "Sections (Profile, Region, Notifications, Delete workspace), each a title, one line on what it holds, and its fields: text inputs, selects and switches, each with a label and one line on what it does.",
+    states: [
+      { name: "Loading", text: "Section titles show; Skeleton fields stand in until the values arrive." },
+      { name: "Saving", text: "Save changes shows a Spinner and stays where it is." },
+      { name: "Error", text: "A field that fails shows its message under it; a save that fails shows a toast and keeps every edit." },
+    ],
     notes: [
       { rules: [2], text: "Save sits in the top row, so it stays in reach however far the page scrolls.", target: "Save changes" },
       { rules: [4], text: "Sections sit on thin rules, each a title and one line on what it holds.", target: "Profile" },
-      { rules: [12], text: "Each choice says what it does in one line, under its name.", target: "An email when someone mentions you." },
+      { rules: [], text: "Each choice says what it does in one line, under its name.", target: "An email when someone mentions you." },
     ],
-    test: ["12 sections", "Labels 2.5 times longer", "An error on a field", "A 390px phone", "Day and Night"],
+    test: ["12 sections", "Labels 2.5 times longer", "An error on a field", "A 1440px panel and a 1024px panel", "A 390px phone", "Day and Night"],
   },
   {
     slug: "sign-in",
     name: "Sign in",
     group: "Screens",
     sketch: "sign-in",
-    caption: "The entry screen before the app, with nothing around it.",
+    caption: "The entry screen before the app: one form and nothing around it.",
     job: "Get in.",
     stage: { kind: "block", slug: "sign-in", state: "sign-in" },
     start: "sign-in",
-    pieces: ["field", "input-group", "password-input", "button"],
+    pieces: ["field", "input-group", "password-input", "button", "link"],
+    data: "The app's name and one line on what it is for; an email and a password; the screen's three states: sign in, sign up and reset password.",
+    states: [
+      { name: "Signing in", text: "Sign in shows a Spinner and the fields stay filled." },
+      { name: "Error", text: "A wrong email or password: one message under the field it is about, never a banner as well." },
+    ],
     notes: [
       { rules: [1], text: "One line says what the app is for. Nothing else competes with the form.", target: "Lessons, schools and bookings in one place." },
-      { rules: [2], text: "One primary action. The other ways in are quieter.", target: "Sign in" },
-      { rules: [2], text: "A second way in, as a secondary action.", target: "Email me a sign in link" },
+      { rules: [2], text: "Sign in is the one primary action. Emailing a sign in link is the other way in, and it is quieter.", target: "Sign in" },
     ],
-    test: ["A wrong password", "A long email address", "A 390px phone", "Day and Night"],
+    test: ["A wrong password", "A long email address", "A 1440px window and a 1024px window", "A 390px phone", "Day and Night"],
   },
   {
     slug: "first-run",
@@ -284,29 +322,37 @@ const patterns: Pattern[] = [
     stage: { kind: "block", slug: "empty-states", state: "first-run" },
     start: "empty-states",
     pieces: ["empty", "button", "page-header"],
-    notes: [
-      { rules: [1], text: "The title names what is missing, the line says what fills it.", target: "No bookings yet" },
-      { rules: [2], text: "One action that moves it on.", target: "Open a lesson slot" },
-      { rules: [7], text: "The page around it stays, top row included.", target: "New booking" },
+    data: "What is missing (bookings), one line on what fills it, and the one action that adds the first item.",
+    states: [
+      { name: "Loading", text: "Until the app knows the list is empty, show the list's Skeleton, never this state." },
     ],
-    test: ["A message 2.5 times longer", "A 390px phone", "Day and Night"],
+    notes: [
+      { rules: [], text: "The title names what is missing, the line says what fills it.", target: "No bookings yet" },
+      { rules: [2], text: "One action that moves it on.", target: "Open a lesson slot" },
+      { rules: [], text: "The page around it stays, top row included.", target: "New booking" },
+    ],
+    test: ["A message 2.5 times longer", "A 1440px panel and a 1024px panel", "A 390px phone", "Day and Night"],
   },
   {
     slug: "no-results",
     name: "No results",
     group: "States",
     sketch: "filtered",
-    caption: "After a filter: keep the filters in view and offer to clear them.",
+    caption: "After a filter finds nothing: keep the filters in view and offer to clear them.",
     job: "Get back to the bookings.",
     stage: { kind: "block", slug: "empty-states", state: "no-results" },
     start: "empty-states",
     pieces: ["empty", "filter-bar", "button"],
+    data: "The filters and search in use, and the count of items they hide.",
+    states: [
+      { name: "Loading", text: "While a new filter runs, the rows keep their place under a quiet Spinner; this state shows only once the answer is none." },
+    ],
     notes: [
       { rules: [7], text: "The filters stay in view, so the cause shows where it is fixed.", target: "Add filter" },
-      { rules: [1], text: "Say that nothing matches, not that nothing exists.", target: "No booking matches" },
+      { rules: [], text: "Say that nothing matches, not that nothing exists.", target: "No booking matches" },
       { rules: [2], text: "One way out: clear the filters.", target: "Clear filters" },
     ],
-    test: ["6 filters at once", "A 390px phone", "Day and Night"],
+    test: ["6 filters at once", "A 1440px panel and a 1024px panel", "A 390px phone", "Day and Night"],
   },
   {
     slug: "error",
@@ -317,13 +363,17 @@ const patterns: Pattern[] = [
     job: "Get the bookings back.",
     stage: { kind: "block", slug: "empty-states", state: "error" },
     start: "empty-states",
-    pieces: ["empty", "button"],
+    pieces: ["error-state", "spinner", "button"],
+    data: "What failed to load, what happened in plain words, and whether anything was lost.",
+    states: [
+      { name: "Trying again", text: "Try again shows a Spinner and the words \"Trying again\", then the content or the same error." },
+    ],
     notes: [
       { rules: [7], text: "The problem shows once, where the content would be.", target: "Bookings could not load" },
-      { rules: [1], text: "Say what happened and that nothing was lost.", target: "The booking service did not answer. Nothing was lost." },
+      { rules: [], text: "Say what happened and that nothing was lost.", target: "The booking service did not answer. Nothing was lost." },
       { rules: [2], text: "One way out.", target: "Try again" },
     ],
-    test: ["A message 2.5 times longer", "A 390px phone", "Day and Night"],
+    test: ["A message 2.5 times longer", "A 1440px panel and a 1024px panel", "A 390px phone", "Day and Night"],
   },
   {
     slug: "document-check",
@@ -334,50 +384,67 @@ const patterns: Pattern[] = [
     job: "Approve this bill once every difference is explained.",
     stage: { kind: "block", slug: "reconciliation" },
     start: "reconciliation",
-    pieces: ["table", "document-viewer", "badge", "button"],
+    pieces: ["table", "document-viewer", "diff", "badge", "button"],
+    data: "One bill: its lines, each an item with what was received (quantity and price, or none) and what was invoiced; where each line sits on the document's pages; and each difference's outcome (open, accepted or queried).",
+    states: [
+      { name: "Loading", text: "The lines show Skeleton rows; the document shows a Skeleton page." },
+      { name: "Nothing to explain", text: "Every line matches: no colour in Check, and Approve bill is ready." },
+      { name: "Error", text: "The document fails to load: an Error State in the aside, and the lines stay usable." },
+    ],
     notes: [
       { rules: [2], text: "Approve waits until nothing is left to explain.", target: "Approve bill" },
       { rules: [6], text: "Check is the one colour column: only lines that differ take colour.", target: "Check" },
       { rules: [7], text: "The amount still open shows once, in the totals.", target: "Left to explain" },
       { rules: [8], text: "The document opens beside the lines, in a half-width aside.", target: "Invoice AP-2026-118" },
-      { rules: [11], text: "Each difference is settled in one place, one at a time.", target: "Accept invoice figure" },
+      { rules: [10], text: "Each difference is settled in one place, one at a time.", target: "Accept invoice figure" },
     ],
-    test: ["A 40-line bill", "A document of 12 pages", "A 1024px panel", "A 390px phone", "Day and Night"],
+    test: ["A 40-line bill", "A document of 12 pages", "A 1440px panel and a 1024px panel", "A 390px phone", "Day and Night"],
   },
   {
     slug: "unsaved-changes",
     name: "Unsaved changes",
     group: "Flows",
     sketch: "unsaved",
-    caption: "Hold edits in one bar, old beside new, until they are saved or reset.",
+    caption: "Edits held in one bar, old beside new, until they are saved or reset.",
     job: "Change a booking without losing track.",
     stage: { kind: "block", slug: "unsaved-changes", state: "edited" },
     start: "unsaved-changes",
-    pieces: ["field", "select", "switch", "button", "diff"],
+    pieces: ["field", "select", "switch", "button", "diff", "action-bar"],
+    data: "One booking as saved and as edited: student, email, lesson, date, time, instructor, price, board hire and notes. A change is any field that differs from the saved value.",
+    states: [
+      { name: "Saving", text: "Save shows a Spinner; the bar stays until the save lands." },
+      { name: "Error", text: "A save that fails keeps every change in the bar and says why, with Save ready to try again." },
+    ],
     notes: [
       { rules: [7], text: "One bar counts the changes and lists each one, old beside new.", target: "4 unsaved changes" },
       { rules: [2], text: "Save shows only once something changed.", target: "Save" },
       { rules: [4], text: "The form's sections sit on headings, not in boxes.", target: "Lesson" },
     ],
-    test: ["20 changes at once", "A field changed back", "A 390px phone", "Day and Night"],
+    test: ["20 changes at once", "A field changed back", "A 1440px panel and a 1024px panel", "A 390px phone", "Day and Night"],
   },
   {
     slug: "review-agent-work",
     name: "Review agent work",
     group: "Flows",
     sketch: "agent",
-    caption: "What the assistant will do, how it got there, and a clear yes or no.",
+    caption: "What the assistant wants to do, how it got there, and a clear yes or no.",
     job: "Decide what the assistant may do.",
     stage: { kind: "block", slug: "agent-approval", state: "waiting" },
     start: "agent-approval",
     pieces: ["trace", "diff", "badge", "button", "hold-to-confirm"],
+    data: "Proposals from the assistant, each a title, what it would change (old beside new), the steps it took to get there, whether it can be undone, and a decision (waiting, approved or declined).",
+    states: [
+      { name: "Working", text: "While the assistant still works, the card shows its steps as they land and no actions yet." },
+      { name: "Nothing waiting", text: "No proposals: an Empty in the list's place that says nothing needs a decision." },
+      { name: "Error", text: "A proposal that fails to run turns its status red and says what failed; nothing else changes." },
+    ],
     notes: [
       { rules: [1], text: "One line says what is waiting and that nothing happens until you decide.", target: "Two changes to approve. Nothing happens until you decide." },
-      { rules: [6], text: "One status per card, in the attention colour while it waits.", target: "Waiting for you" },
-      { rules: [9], text: "How it got there stays folded until asked for.", target: "Checked 3 sources" },
+      { rules: [], text: "One status per card, in the attention colour while it waits.", target: "Waiting for you" },
+      { rules: [], text: "How it got there stays folded until asked for.", target: "Checked 3 sources" },
       { rules: [2], text: "One primary action per card. What cannot be undone asks for a hold instead.", target: "Approve" },
     ],
-    test: ["10 proposals at once", "A proposal that cannot be undone", "A 390px phone", "Day and Night"],
+    test: ["10 proposals at once", "A proposal that cannot be undone", "A 1440px panel and a 1024px panel", "A 390px phone", "Day and Night"],
   },
 ]
 
@@ -385,9 +452,13 @@ function getPattern(slug: string) {
   return patterns.find((pattern) => pattern.slug === slug)
 }
 
-// The rules a pattern follows, in order, from its notes.
+const ruleOf = (number: number) => rules.find((rule) => rule.number === number)
+const unique = (numbers: number[]) => [...new Set(numbers)].sort((a, b) => a - b)
+
+// The rules a pattern follows, in order: its notes' and build steps', and
+// Build it twice, which every pattern is tested against.
 function patternRules(pattern: Pattern) {
-  return [...new Set(pattern.notes.flatMap((note) => note.rules))].sort((a, b) => a - b)
+  return unique([...[...pattern.notes, ...(pattern.prompt ?? [])].flatMap((item) => item.rules), buildTwice])
 }
 
 // The patterns that follow a rule.
@@ -401,29 +472,56 @@ function inSentence(line: string) {
   return /^(Day|Night)\b/.test(line) ? line : `${line.charAt(0).toLowerCase()}${line.slice(1)}`
 }
 
-// Copy prompt: what an agent needs to build this pattern, in plain words.
-function patternPrompt(pattern: Pattern, siteUrl: string) {
-  const numbers = patternRules(pattern)
+const cites = (numbers: number[]) => (numbers.length === 0 ? "" : ` (rule${numbers.length > 1 ? "s" : ""} ${numbers.join(", ")})`)
+
+// Copy prompt: a full spec for an agent starting fresh. The job, the block
+// to start from (whose source the agent reads), the data, the build steps,
+// every state, then the checks pasted in, so nothing waits on another page.
+// startName is the block's name, from the Blocks list.
+function patternPrompt(pattern: Pattern, siteUrl: string, startName: string) {
+  const numbers = unique([1, ...patternRules(pattern)])
   return [
     `Build the ${pattern.name} pattern with António.`,
-    `The job: ${pattern.job.charAt(0).toLowerCase()}${pattern.job.slice(1)}`,
-    `Start from the ${pattern.start} block: npx antonio-ui add ${pattern.start}`,
-    ...(pattern.prompt ?? pattern.notes).map((step) => `- ${step.text} (rule${step.rules.length > 1 ? "s" : ""} ${step.rules.join(", ")})`),
-    `Check rules ${numbers.join(", ")} at ${siteUrl}/patterns/rules, then test it with: ${pattern.test.map(inSentence).join("; ")}.`,
-    `The pattern in full: ${siteUrl}/patterns/${pattern.slug}.md`,
+    "",
+    `Job: ${pattern.job}`,
+    `Start from the ${startName} block: npx antonio-ui add ${pattern.start}. Read its source before you change it: it already sets up the pieces and their props. Change the data and the copy, not the pieces.`,
+    "",
+    `Data: ${pattern.data}`,
+    "",
+    "Build:",
+    ...(pattern.prompt ?? pattern.notes).map((step) => `- ${step.text}${cites(step.rules)}`),
+    "",
+    "States:",
+    ...pattern.states.map(({ name, text }) => `- ${name}: ${text}`),
+    "",
+    "Checks, each must pass before you finish:",
+    ...numbers
+      .map(ruleOf)
+      .filter((rule): rule is Rule => Boolean(rule))
+      .map(({ number, title, check }) => `- Rule ${number}, ${title}: ${check}`),
+    `- Tested with: ${pattern.test.map(inSentence).join("; ")}.`,
+    "",
+    `The pattern in full: ${siteUrl}/patterns/${pattern.slug}.md. Every rule: ${siteUrl}/patterns/rules.md`,
   ].join("\n")
 }
 
-function patternMarkdown(slug: string, siteUrl: string) {
+// /patterns/<slug>.md. nameOf gives a block's name from its slug.
+function patternMarkdown(slug: string, siteUrl: string, nameOf: (block: string) => string) {
+  if (slug === "rules") return rulesMarkdown(siteUrl)
   const pattern = getPattern(slug)
   if (!pattern) return undefined
+  const startName = nameOf(pattern.start)
   return `# ${pattern.name}
 
 ${pattern.caption}
 
-Group: ${pattern.group}. Job: ${pattern.job}
+Group: ${pattern.group}.
+
+Job: ${pattern.job}
 
 ## Start from
+
+The [${startName}](${siteUrl}/blocks/${pattern.start}.md) block:
 
 \`\`\`sh
 npx antonio-ui add ${pattern.start}
@@ -433,52 +531,66 @@ Pieces: ${pattern.pieces.map((piece) => `[${piece}](${siteUrl}/library/${piece}.
 
 ## What it does, and why
 
-${pattern.notes.map((note, index) => `${index + 1}. ${note.text} (rule${note.rules.length > 1 ? "s" : ""} ${note.rules.join(", ")})`).join("\n")}
+${pattern.notes.map((note, index) => `${index + 1}. ${note.text}${cites(note.rules)}`).join("\n")}
 
 ## Test it with
 
 ${pattern.test.map((line) => `- ${line}`).join("\n")}
 
-## The rules it follows
+## Prompt for your agent
 
-${patternRules(pattern)
-  .map((number) => rules.find((rule) => rule.number === number))
-  .filter((rule): rule is Rule => Boolean(rule))
-  .map(({ number, title, check }) => `${number}. ${title}. Check: ${check}`)
-  .join("\n")}
+\`\`\`text
+${patternPrompt(pattern, siteUrl, startName)}
+\`\`\`
 
-Page: ${siteUrl}/patterns/${pattern.slug}
+Rules: ${siteUrl}/patterns/rules.md. Page: ${siteUrl}/patterns/${pattern.slug}
+`
+}
+
+// /patterns/rules.md: the one place the rules are written out in full.
+function rulesMarkdown(siteUrl: string) {
+  return `# Rules
+
+How much a screen can carry and where each piece goes. Every piece works on its own; a screen breaks when it carries too many of them at the same weight. Each rule has a check that passes or fails. Page: ${siteUrl}/patterns/rules
+
+## Before you build a screen
+
+${checklist.map((step, index) => `${index + 1}. ${step}`).join("\n")}
+
+## The rules
+
+${rules
+  .map(({ number, title, rule, check }) => {
+    const usedIn = patternsFor(number).map(({ slug, name }) => `[${name}](${siteUrl}/patterns/${slug}.md)`)
+    return `### ${number}. ${title}\n\n${rule}\n\nCheck: ${check}${usedIn.length > 0 ? `\n\nIn: ${usedIn.join(", ")}.` : ""}`
+  })
+  .join("\n\n")}
 `
 }
 
 function patternsMarkdown(siteUrl: string) {
   return `# Patterns
 
-How António's pieces become a screen that holds up: the rules for how much a screen can carry, each with a check, and a pattern for each screen most apps need. Page: ${siteUrl}/patterns
+A block is a screen you install. A pattern is how to arrange one so it holds up: a block, the rules behind it, and a prompt for your agent. Page: ${siteUrl}/patterns
 
-## Before you build a screen
-
-${checklist.map((step, index) => `${index + 1}. ${step}`).join("\n")}
+The ${rules.length} rules, each with a check that passes or fails, and the checklist to work through before you build a screen: ${siteUrl}/patterns/rules.md
 
 ## Patterns
 
 ${patternGroups
   .map(
     (group) =>
-      `### ${group}\n\n${patterns
+      `### ${group}\n\n${patternGroupLines[group]}\n\n${patterns
         .filter((pattern) => pattern.group === group)
         .map((pattern) => `- [${pattern.name}](${siteUrl}/patterns/${pattern.slug}.md): ${pattern.caption}`)
         .join("\n")}`
   )
   .join("\n\n")}
-
-## Rules
-
-${rules.map(({ number, title, rule, check }) => `### ${number}. ${title}\n\n${rule}\n\nCheck: ${check}`).join("\n\n")}
 `
 }
 
 export {
+  buildTwice,
   checklist,
   getPattern,
   patternGroupLines,
@@ -490,6 +602,7 @@ export {
   patternsFor,
   patternsMarkdown,
   rules,
+  rulesMarkdown,
   workedScreens,
 }
-export type { Note, Pattern, PatternGroup, Rule, Sketch, Stage, Step, WorkedScreen }
+export type { Note, Pattern, PatternGroup, PatternState, Rule, Sketch, Stage, Step, WorkedScreen }

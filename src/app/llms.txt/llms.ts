@@ -93,9 +93,7 @@ Pieces hold on their own; screens break when they carry too many things at the s
 
 ${checklist.map((step, index) => `${index + 1}. ${step}`).join("\n")}
 
-The rules, each with its check (in full: ${siteUrl}/patterns/rules, and every pattern: ${siteUrl}/patterns.md):
-
-${rules.map(({ number, title, check }) => `${number}. ${title}. Check: ${check}`).join("\n")}
+The ${rules.length} composition rules, each with a check that passes or fails, live in one place: ${siteUrl}/patterns/rules.md. Read them before you build a screen, and check every one before you call it done. Every pattern: ${siteUrl}/patterns.md.
 
 ## Library
 
@@ -123,7 +121,7 @@ ${list("blocks")}
 
 ## Patterns
 
-A pattern is one screen most apps need, built from a block, with each choice tied to a rule above. Start a screen from the closest one.
+A block is a screen you install. A pattern is how to arrange one so it holds up: a block, the rules behind it, and a prompt with the data, the states and the checks. Start a screen from the closest one.
 
 ${list("patterns")}
 `

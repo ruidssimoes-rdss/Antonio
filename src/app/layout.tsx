@@ -60,7 +60,7 @@ const sections: SiteSection[] = [
     name: "Patterns",
     count: patterns.length,
     hint: `${patterns.length} patterns`,
-    pages: [{ href: "/patterns/rules", name: "Rules", group: "Start here" }, ...pagesOf("/patterns", patterns)],
+    pages: [{ href: "/patterns/rules", name: "Rules" }, ...pagesOf("/patterns", patterns)],
   },
 ]
 

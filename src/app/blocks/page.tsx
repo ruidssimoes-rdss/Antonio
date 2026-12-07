@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import { PageTransition } from "@/app/page-transition"
 
@@ -26,7 +27,11 @@ export default function Blocks() {
       <div data-page-content className="mx-auto w-full max-w-(--size-page)">
         <h1 className="sr-only">Blocks</h1>
         <p className="text-sm text-muted-foreground">
-          Ready-made screens built only from António pieces and tokens. Improve a piece and every block picks it up.
+          Ready-made screens built only from António pieces and tokens. Improve a piece and every block picks it up.{" "}
+          <Link href="/patterns" className="text-foreground underline-offset-4 hover:underline">
+            Patterns
+          </Link>{" "}
+          show how to arrange them so they hold up.
         </p>
         {blockGroups.map((group) => (
           <section key={group} aria-labelledby={`blocks-${group}`} className="mt-10">
