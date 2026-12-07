@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "media-slot",
+  "title": "Media Slot",
+  "description": "A fixed-shape place for a picture, a film or a cutout. Empty, it is a quiet placeholder.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/use-reduced-motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/media-slot.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { useReducedMotion } from \"@/components/ui/use-reduced-motion\"\n\n// Media Slot: the place for a site's picture, film or cutout, in a fixed\n// shape so the page holds its layout before anything is chosen. Empty, it is\n// a quiet muted block with a hairline, radius 12: the template's placeholder.\n// kind \"image\" fills the shape (cover); \"video\" plays muted and looping, and\n// with reduced motion it rests on its poster; \"cutout\" is a transparent\n// picture (a product on no ground) set inside the shape with no fill or\n// line. ratio is the shape: square, 4:5 (a product), 4:3 (a photo), 16:9 (a\n// hero or a film).\n\nconst ratios = {\n  square: \"aspect-square\",\n  \"4:5\": \"aspect-[4/5]\",\n  \"4:3\": \"aspect-[4/3]\",\n  \"16:9\": \"aspect-video\",\n} as const\n\ntype MediaSlotProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  ratio?: keyof typeof ratios\n  kind?: \"image\" | \"video\" | \"cutout\"\n  // The file. Leave it out for the empty placeholder.\n  src?: string\n  // What it shows, for people who cannot see it. For an empty slot, what\n  // belongs there.\n  alt?: string\n  // A still for a video, shown before it plays and with reduced motion.\n  poster?: string\n}\n\nfunction MediaSlot({ ratio = \"4:3\", kind = \"image\", src, alt = \"\", poster, className, ...props }: MediaSlotProps) {\n  const reduced = useReducedMotion()\n  const empty = !src\n  const cutout = kind === \"cutout\" && !empty\n  return (\n    <div\n      data-slot=\"media-slot\"\n      data-kind={empty ? \"empty\" : kind}\n      role={empty && alt ? \"img\" : undefined}\n      aria-label={empty && alt ? alt : undefined}\n      className={cn(\n        \"relative w-full overflow-hidden rounded-xl\",\n        ratios[ratio],\n        !cutout && \"border border-border bg-muted\",\n        className\n      )}\n      {...props}\n    >\n      {!empty && kind === \"video\" ? (\n        <video\n          src={src}\n          poster={poster}\n          aria-label={alt || undefined}\n          muted\n          loop\n          playsInline\n          autoPlay={!reduced}\n          className=\"absolute inset-0 size-full object-cover\"\n        />\n      ) : !empty ? (\n        // eslint-disable-next-line @next/next/no-img-element\n        <img src={src} alt={alt} className={cn(\"absolute inset-0 size-full\", cutout ? \"object-contain\" : \"object-cover\")} />\n      ) : null}\n    </div>\n  )\n}\n\nexport { MediaSlot }\n",
+      "type": "registry:ui",
+      "target": "@ui/media-slot.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-07",
+        "kind": "New",
+        "text": "a fixed-shape place for a picture, a film or a cutout (`square`, `4:5`, `4:3`, `16:9`). Empty, it is a muted placeholder with a hairline and `12px` corners."
+      }
+    ]
+  }
+}

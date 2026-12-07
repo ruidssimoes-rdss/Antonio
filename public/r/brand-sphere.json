@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-sphere",
+  "title": "Brand Sphere",
+  "description": "A small round mark in the brand colour, lit from above. Empty tone for the other side of a thread.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/brand-sphere.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Brand Sphere: a small round mark in the site owner's brand colour, lit\n// from above: a soft gradient from a lighter step at the top, through the\n// colour, to a deeper step at the foot. One colour makes all three, so any\n// brand gets the same sphere in its own colour. It reads --brand (then\n// --primary); color sets it for one sphere. tone \"empty\" is the other side of\n// a conversation: a plain muted circle with a hairline. Still, no motion.\n// Sizes: sm 20, default 24, lg 32.\n\nconst sizes = { sm: \"size-5\", default: \"size-6\", lg: \"size-8\" } as const\n\nfunction BrandSphere({\n  tone = \"brand\",\n  size = \"default\",\n  color,\n  className,\n  style,\n  ...props\n}: Omit<React.ComponentProps<\"span\">, \"color\" | \"children\"> & {\n  tone?: \"brand\" | \"empty\"\n  size?: keyof typeof sizes\n  // Any CSS colour; leave it out to follow the brand token.\n  color?: string\n}) {\n  return (\n    <span\n      aria-hidden=\"true\"\n      data-slot=\"brand-sphere\"\n      data-tone={tone}\n      className={cn(\n        \"inline-block shrink-0 rounded-full\",\n        sizes[size],\n        tone === \"brand\"\n          ? \"[background:linear-gradient(to_bottom,color-mix(in_oklab,var(--sphere)_50%,white),var(--sphere)_55%,color-mix(in_oklab,var(--sphere)_60%,black))]\"\n          : \"border border-border bg-muted\",\n        className\n      )}\n      style={{ \"--sphere\": color ?? \"var(--brand, var(--primary))\", ...style } as React.CSSProperties}\n      {...props}\n    />\n  )\n}\n\nexport { BrandSphere }\n",
+      "type": "registry:ui",
+      "target": "@ui/brand-sphere.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-07",
+        "kind": "New",
+        "text": "a still round mark in the brand colour, a gradient from a lighter top to a deeper foot made from one colour; `tone=\"empty\"` for the other side of a thread. Sizes `20px`, `24px` and `32px`."
+      }
+    ]
+  }
+}

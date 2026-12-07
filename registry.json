@@ -410,6 +410,22 @@
       ]
     },
     {
+      "name": "brand-sphere",
+      "type": "registry:ui",
+      "title": "Brand Sphere",
+      "description": "A small round mark in the brand colour, lit from above. Empty tone for the other side of a thread.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/brand-sphere.tsx",
+          "type": "registry:ui",
+          "target": "@ui/brand-sphere.tsx"
+        }
+      ]
+    },
+    {
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",
@@ -1461,6 +1477,25 @@
       ]
     },
     {
+      "name": "media-slot",
+      "type": "registry:ui",
+      "title": "Media Slot",
+      "description": "A fixed-shape place for a picture, a film or a cutout. Empty, it is a quiet placeholder.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/media-slot.tsx",
+          "type": "registry:ui",
+          "target": "@ui/media-slot.tsx"
+        }
+      ]
+    },
+    {
       "name": "menubar",
       "type": "registry:ui",
       "title": "Menubar",
@@ -1788,6 +1823,22 @@
           "path": "src/components/ui/password-input.tsx",
           "type": "registry:ui",
           "target": "@ui/password-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "peek-card",
+      "type": "registry:ui",
+      "title": "Peek Card",
+      "description": "A card in two halves: an intro, and a panel that peeks in from the edge. Stacks below 768px.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/peek-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/peek-card.tsx"
         }
       ]
     },
@@ -2200,6 +2251,22 @@
           "path": "src/components/ui/sidebar.tsx",
           "type": "registry:ui",
           "target": "@ui/sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "site-column",
+      "type": "registry:ui",
+      "title": "Site Column",
+      "description": "The 440px column a small site sits in. Grows by a quarter from 1680px, type included.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/site-column.tsx",
+          "type": "registry:ui",
+          "target": "@ui/site-column.tsx"
         }
       ]
     },
@@ -3286,6 +3353,34 @@
       ]
     },
     {
+      "name": "editorial-page",
+      "type": "registry:block",
+      "title": "Editorial page",
+      "description": "A whole one-page site for a small business that takes orders by message.",
+      "registryDependencies": [
+        "@antonio/accordion",
+        "@antonio/antonio-icons",
+        "@antonio/brand-sphere",
+        "@antonio/button",
+        "@antonio/halftone-field",
+        "@antonio/link",
+        "@antonio/media-slot",
+        "@antonio/page-header",
+        "@antonio/peek-card",
+        "@antonio/separator",
+        "@antonio/site-column",
+        "@antonio/text",
+        "@antonio/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/editorial-page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/editorial-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "site-hero",
       "type": "registry:block",
       "title": "Site hero",
@@ -3547,6 +3642,7 @@
         "@antonio/badge",
         "@antonio/banner",
         "@antonio/brand-mark",
+        "@antonio/brand-sphere",
         "@antonio/breadcrumb",
         "@antonio/bubble",
         "@antonio/button",
@@ -3597,6 +3693,7 @@
         "@antonio/lightbox",
         "@antonio/link",
         "@antonio/marker",
+        "@antonio/media-slot",
         "@antonio/menubar",
         "@antonio/message",
         "@antonio/message-scroller",
@@ -3613,6 +3710,7 @@
         "@antonio/paged-reader",
         "@antonio/pagination",
         "@antonio/password-input",
+        "@antonio/peek-card",
         "@antonio/period-picker",
         "@antonio/popover",
         "@antonio/progress",
@@ -3633,6 +3731,7 @@
         "@antonio/sheet",
         "@antonio/shortcut-sheet",
         "@antonio/sidebar",
+        "@antonio/site-column",
         "@antonio/skeleton",
         "@antonio/slider",
         "@antonio/spinner",

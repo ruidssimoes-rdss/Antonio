@@ -26,7 +26,9 @@ import { cn } from "cn"
 // and tone, one of the status inks or cobalt for a word that carries a
 // status (a rise, a log level, a mention). inline draws it as a span, for a
 // word inside a sentence or a value: it takes the size and colour around it
-// unless a variant is given.
+// unless a variant is given. tone muted is the quiet half of a two-tone
+// heading: the claim in the text colour, the rest muted at the same size.
+// italic sets one word in Inter's italic, never a whole line.
 
 const textVariants = {
   default: "text-sm text-muted-foreground",
@@ -45,6 +47,7 @@ const textTones = {
   warning: "text-warning-ink",
   destructive: "text-destructive-ink",
   cobalt: "text-cobalt",
+  muted: "text-muted-foreground",
 } as const
 
 // The display step's own tokens, spelled out: the class merger reads
@@ -60,6 +63,7 @@ function Text({
   mono = false,
   tone,
   inline = false,
+  italic = false,
   ...props
 }: React.ComponentProps<"p"> & {
   variant?: keyof typeof textVariants
@@ -68,6 +72,7 @@ function Text({
   mono?: boolean
   tone?: keyof typeof textTones
   inline?: boolean
+  italic?: boolean
 }) {
   const Tag = inline ? "span" : "p"
   const look = variant ?? (inline ? undefined : "default")
@@ -80,6 +85,7 @@ function Text({
         look === "figure" && size === "display" ? figureDisplay : look && textVariants[look],
         trim && "[text-box:trim-start_cap_alphabetic]",
         mono && "font-mono",
+        italic && "italic",
         tone && textTones[tone],
         className
       )}

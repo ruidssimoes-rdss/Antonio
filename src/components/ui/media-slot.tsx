@@ -1,0 +1,73 @@
+"use client"
+
+import * as React from "react"
+import { cn } from "cn"
+
+import { useReducedMotion } from "@/components/ui/use-reduced-motion"
+
+// Media Slot: the place for a site's picture, film or cutout, in a fixed
+// shape so the page holds its layout before anything is chosen. Empty, it is
+// a quiet muted block with a hairline, radius 12: the template's placeholder.
+// kind "image" fills the shape (cover); "video" plays muted and looping, and
+// with reduced motion it rests on its poster; "cutout" is a transparent
+// picture (a product on no ground) set inside the shape with no fill or
+// line. ratio is the shape: square, 4:5 (a product), 4:3 (a photo), 16:9 (a
+// hero or a film).
+
+const ratios = {
+  square: "aspect-square",
+  "4:5": "aspect-[4/5]",
+  "4:3": "aspect-[4/3]",
+  "16:9": "aspect-video",
+} as const
+
+type MediaSlotProps = Omit<React.ComponentProps<"div">, "children"> & {
+  ratio?: keyof typeof ratios
+  kind?: "image" | "video" | "cutout"
+  // The file. Leave it out for the empty placeholder.
+  src?: string
+  // What it shows, for people who cannot see it. For an empty slot, what
+  // belongs there.
+  alt?: string
+  // A still for a video, shown before it plays and with reduced motion.
+  poster?: string
+}
+
+function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, className, ...props }: MediaSlotProps) {
+  const reduced = useReducedMotion()
+  const empty = !src
+  const cutout = kind === "cutout" && !empty
+  return (
+    <div
+      data-slot="media-slot"
+      data-kind={empty ? "empty" : kind}
+      role={empty && alt ? "img" : undefined}
+      aria-label={empty && alt ? alt : undefined}
+      className={cn(
+        "relative w-full overflow-hidden rounded-xl",
+        ratios[ratio],
+        !cutout && "border border-border bg-muted",
+        className
+      )}
+      {...props}
+    >
+      {!empty && kind === "video" ? (
+        <video
+          src={src}
+          poster={poster}
+          aria-label={alt || undefined}
+          muted
+          loop
+          playsInline
+          autoPlay={!reduced}
+          className="absolute inset-0 size-full object-cover"
+        />
+      ) : !empty ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt={alt} className={cn("absolute inset-0 size-full", cutout ? "object-contain" : "object-cover")} />
+      ) : null}
+    </div>
+  )
+}
+
+export { MediaSlot }

@@ -106,12 +106,15 @@ function PageHeaderContent({ className, ...props }: React.ComponentProps<"div">)
 // reads a named text step as a colour). size "display" (added) is the one
 // title at the top of a site's page, a hero: the display step, 32 on 36,
 // weight 500, and it wraps (balanced) instead of ending in an ellipsis.
+// wrap lets any other size run to more lines (a two-tone section heading on
+// a site's page) instead of ending in an ellipsis.
 function PageHeaderTitle({
   className,
   level,
   size = "default",
+  wrap = false,
   ...props
-}: React.ComponentProps<"h1"> & { level?: 1 | 2 | 3; size?: "default" | "heading" | "display" }) {
+}: React.ComponentProps<"h1"> & { level?: 1 | 2 | 3; size?: "default" | "heading" | "display"; wrap?: boolean }) {
   const section = React.useContext(PageHeaderSizeContext) === "section"
   const Heading = level ? (`h${level}` as const) : section ? "h2" : "h1"
   return (
@@ -120,7 +123,7 @@ function PageHeaderTitle({
       data-size={size === "heading" || size === "display" ? size : undefined}
       className={cn(
         "font-medium text-foreground",
-        size === "display" ? "text-balance" : "truncate",
+        size === "display" ? "text-balance" : wrap ? "text-pretty" : "truncate",
         size === "display"
           ? "text-[length:var(--text-display)] leading-(--text-display--line-height) tracking-(--text-display--letter-spacing)"
           : size === "heading"

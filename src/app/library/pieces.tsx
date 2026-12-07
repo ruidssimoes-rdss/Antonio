@@ -183,6 +183,10 @@ import { HoldToConfirmDemo } from "./demos/hold-to-confirm"
 import { HoverCardDemo } from "./demos/hover-card"
 import { ImageCompareDemo } from "./demos/image-compare"
 import { ScreenStageDemo } from "./demos/screen-stage"
+import { MediaSlotDemo } from "./demos/media-slot"
+import { BrandSphereDemo } from "./demos/brand-sphere"
+import { PeekCardDemo } from "./demos/peek-card"
+import { SiteColumnDemo } from "./demos/site-column"
 import { CornerFoldDemo, PageGridDemo, PageStripDemo, PagedReaderDemo } from "./demos/paged-reader"
 import { ActivityCalendarDemo, SplitLayoutDemo } from "./demos/split-layout"
 import { InlineEditDemo } from "./demos/inline-edit"
@@ -2153,6 +2157,94 @@ import {
       "Show the work as it is: a picture of the real screen at its true size, not a mock-up. Give a Night picture too, so the work follows the page.",
       "Treat every project the same: one shape, one scale, the screen 32px in. Pan with offset only for a close-up.",
       "As a link the whole stage is the target. Keep the title short; it is the project's name, nothing more.",
+    ],
+  },
+  {
+    slug: "media-slot",
+    name: "Media Slot",
+    group: "Media and Charts",
+    icon: ImageZoomIcon,
+    description: "A fixed-shape place for a picture, a film or a cutout. Empty, it is a quiet placeholder.",
+    Demo: MediaSlotDemo,
+    code: `import { MediaSlot } from "@/components/ui/media-slot"
+
+// Empty: the placeholder, in the shape the page needs.
+<MediaSlot ratio="16:9" alt="A short film of the work" />
+
+// A picture, a film (muted, looping, still with reduced motion) or a cutout.
+<MediaSlot ratio="4:5" src="/work/board.jpg" alt="A finished board" />
+<MediaSlot ratio="16:9" kind="video" src="/work/shaping.mp4" poster="/work/shaping.jpg" alt="Shaping a board" />
+<MediaSlot ratio="square" kind="cutout" src="/work/fin.png" alt="A fin" />`,
+    use: [
+      "Pick the shape first: square, 4:5 (a product), 4:3 (a photo) or 16:9 (a hero or a film). The page keeps its layout before anything is chosen.",
+      "Give alt every time. On an empty slot it says what belongs there.",
+      "A cutout has no fill or line, so use a transparent picture.",
+    ],
+  },
+  {
+    slug: "brand-sphere",
+    name: "Brand Sphere",
+    group: "Data and Display",
+    icon: SphereIcon,
+    description: "A small round mark in the brand colour, lit from above. Empty tone for the other side of a thread.",
+    Demo: BrandSphereDemo,
+    code: `import { BrandSphere } from "@/components/ui/brand-sphere"
+
+// Follows --brand (then --primary); color sets one sphere.
+<BrandSphere />
+<BrandSphere size="lg" color="#3d6b45" />
+
+// The customer's side of a conversation.
+<BrandSphere tone="empty" size="sm" />`,
+    use: [
+      "One colour makes all three steps: a lighter top, the colour, a deeper foot. Give the brand colour, never a gradient.",
+      "Use it as the owner's mark in a thread or a small logo stand-in. It is still: for a live state use Pulse or the Orb.",
+    ],
+  },
+  {
+    slug: "peek-card",
+    name: "Peek Card",
+    group: "Layout",
+    icon: LayoutSplitIcon,
+    description: "A card in two halves: an intro, and a panel that peeks in from the edge. Stacks below 768px.",
+    Demo: PeekCardDemo,
+    code: `import { BrandSphere } from "@/components/ui/brand-sphere"
+import { PeekCard, PeekCardIntro, PeekCardTitle, PeekCardDescription, PeekCardPanel } from "@/components/ui/peek-card"
+
+<PeekCard>
+  <PeekCardIntro>
+    <BrandSphere />
+    <PeekCardTitle>Order by message</PeekCardTitle>
+    <PeekCardDescription>Send a photo, get a price within a day.</PeekCardDescription>
+  </PeekCardIntro>
+  <PeekCardPanel title="A new order">{/* the thread */}</PeekCardPanel>
+</PeekCard>`,
+    use: [
+      "For a site's how it works: show a glimpse of the real thing (a thread, an order, a booking), not a list of steps.",
+      "Keep the panel to two or three rows. It runs off the card's end and foot, so nothing important goes at its edges.",
+      "On a narrow column, break it out to 680px with md:-mx-30.",
+    ],
+  },
+  {
+    slug: "site-column",
+    name: "Site Column",
+    group: "Layout",
+    icon: LayoutHeaderIcon,
+    description: "The 440px column a small site sits in. Grows by a quarter from 1680px, type included.",
+    Demo: SiteColumnDemo,
+    code: `import { PeekCard } from "@/components/ui/peek-card"
+import { SiteColumn } from "@/components/ui/site-column"
+
+<SiteColumn>
+  <header>{/* logo, links */}</header>
+  <main className="flex flex-col gap-32">{/* sections */}</main>
+</SiteColumn>
+
+// A part that needs room breaks out to 680px from 768px.
+<PeekCard className="md:-mx-30" />`,
+    use: [
+      "Keep text in the 440px column: about 70 characters a line. Only cards and pictures that need room break out to 680px.",
+      "From 1680px the whole column grows by a quarter, so a line holds the same words. grow={false} keeps it at 440px.",
     ],
   },
   {

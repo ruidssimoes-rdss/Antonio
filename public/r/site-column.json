@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "site-column",
+  "title": "Site Column",
+  "description": "The 440px column a small site sits in. Grows by a quarter from 1680px, type included.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/site-column.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Site Column: the narrow column a small site's page sits in: 440 of\n// content in the middle of the window (24 each side on a phone). A part\n// that needs more room breaks out to 680 from 768px with md:-mx-30. On wide\n// screens (1680px and up) the whole column grows by a quarter, type,\n// spacing and breakouts together, so a line holds the same words and the\n// page keeps its shape, only larger. grow={false} keeps it at 440.\n\nfunction SiteColumn({\n  grow = true,\n  className,\n  ...props\n}: React.ComponentProps<\"div\"> & { grow?: boolean }) {\n  return (\n    <div\n      data-slot=\"site-column\"\n      className={cn(\"mx-auto flex w-full max-w-122 flex-col px-6\", grow && \"min-[1680px]:[zoom:1.25]\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { SiteColumn }\n",
+      "type": "registry:ui",
+      "target": "@ui/site-column.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-07",
+        "kind": "New",
+        "text": "the `440px` column for a small site, with parts breaking out to `680px` from `768px`; from `1680px` the whole column grows by a quarter, type included."
+      }
+    ]
+  }
+}

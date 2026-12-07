@@ -4,6 +4,19 @@ What changed in António, newest first.
 
 ## 7 December 2026
 
+### New
+
+- **Editorial page**: a site block for a whole one-page site for a small business that takes orders by message: header, hero, photo, story, two-up gallery, how it works, an invitation tile, questions and footer, fed by one data object. Every section is exported on its own.
+- **Media Slot**: a fixed-shape place for a picture, a film or a cutout (`square`, `4:5`, `4:3`, `16:9`). Empty, it is a muted placeholder with a hairline and `12px` corners.
+- **Brand Sphere**: a still round mark in the brand colour, a gradient from a lighter top to a deeper foot made from one colour; `tone="empty"` for the other side of a thread. Sizes `20px`, `24px` and `32px`.
+- **Peek Card**: a card in two halves, an intro and a panel that peeks in from the end and foot edges; stacks below `768px`.
+- **Site Column**: the `440px` column for a small site, with parts breaking out to `680px` from `768px`; from `1680px` the whole column grows by a quarter, type included.
+
+### Updated
+
+- **Text**: `tone="muted"` for the quiet half of a two-tone heading, and `italic` for one word.
+- **Page Header**: `PageHeaderTitle` takes `wrap` to run to more lines instead of ending in an ellipsis.
+
 ### Fixed
 
 - **Library**: The Paged Reader, Split Layout and Page Grid cover previews now follow Night, with the Maré teal in its Night value, and the App Shell foot demo offers Day when the site is in Night.

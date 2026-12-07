@@ -401,6 +401,13 @@
       "size"
     ]
   },
+  "brand-sphere.tsx": {
+    "BrandSphere": [
+      "color",
+      "size",
+      "tone"
+    ]
+  },
   "breadcrumb.tsx": {
     "Breadcrumb": [],
     "BreadcrumbEllipsis": [],
@@ -2925,6 +2932,15 @@
     "MarkerIcon": [],
     "markerVariants": null
   },
+  "media-slot.tsx": {
+    "MediaSlot": [
+      "alt",
+      "kind",
+      "poster",
+      "ratio",
+      "src"
+    ]
+  },
   "menubar.tsx": {
     "Menubar": [
       "className",
@@ -3369,7 +3385,8 @@
     "PageHeaderRow": [],
     "PageHeaderTitle": [
       "level",
-      "size"
+      "size",
+      "wrap"
     ]
   },
   "page-strip.tsx": {
@@ -3449,6 +3466,15 @@
       "strength"
     ],
     "passwordScore": null
+  },
+  "peek-card.tsx": {
+    "PeekCard": [],
+    "PeekCardDescription": [],
+    "PeekCardIntro": [],
+    "PeekCardPanel": [
+      "title"
+    ],
+    "PeekCardTitle": []
   },
   "period-picker.tsx": {
     "formatPeriod": null,
@@ -4116,6 +4142,11 @@
     "useSidebar": null,
     "useSidebarRailAnchor": null
   },
+  "site-column.tsx": {
+    "SiteColumn": [
+      "grow"
+    ]
+  },
   "skeleton.tsx": {
     "Skeleton": [
       "shape"
@@ -4397,6 +4428,7 @@
   "text.tsx": {
     "Text": [
       "inline",
+      "italic",
       "mono",
       "size",
       "tone",

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "peek-card",
+  "title": "Peek Card",
+  "description": "A card in two halves: an intro, and a panel that peeks in from the edge. Stacks below 768px.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/peek-card.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Peek Card: a card in two halves for a site's \"how it works\": the intro on\n// the start side (a mark, a title, a short line), and on the end side a panel\n// that peeks in from the edge, running off the card's end and foot like a\n// window into the product (a message thread, an order, a booking). The card\n// is a hairline box, radius 12, on the card surface; the panel sits on the\n// page colour with its own hairline and a 12 corner where it shows. Below\n// 768px the halves stack and the panel peeks in under the intro.\n// PeekCardPanel takes a title for its top row; its children are the content.\n\nfunction PeekCard({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"peek-card\"\n      className={cn(\"grid overflow-hidden rounded-xl border border-border bg-card text-card-foreground md:grid-cols-2\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction PeekCardIntro({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"peek-card-intro\" className={cn(\"flex flex-col gap-4 p-6\", className)} {...props} />\n}\n\nfunction PeekCardTitle({ className, ...props }: React.ComponentProps<\"h3\">) {\n  return <h3 data-slot=\"peek-card-title\" className={cn(\"text-base font-medium text-foreground\", className)} {...props} />\n}\n\nfunction PeekCardDescription({ className, ...props }: React.ComponentProps<\"p\">) {\n  return <p data-slot=\"peek-card-description\" className={cn(\"text-sm text-muted-foreground\", className)} {...props} />\n}\n\nfunction PeekCardPanel({\n  title,\n  className,\n  children,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"title\"> & { title?: React.ReactNode }) {\n  return (\n    <div data-slot=\"peek-card-panel\" className={cn(\"flex min-h-0 pl-6 md:pt-6\", className)} {...props}>\n      <div className=\"flex min-w-0 flex-1 flex-col rounded-tl-xl border-t border-l border-border bg-background\">\n        {title ? <div className=\"flex h-10 items-center border-b border-border px-4 text-sm text-muted-foreground\">{title}</div> : null}\n        <div className=\"flex flex-col gap-5 p-4 pb-6\">{children}</div>\n      </div>\n    </div>\n  )\n}\n\nexport { PeekCard, PeekCardIntro, PeekCardTitle, PeekCardDescription, PeekCardPanel }\n",
+      "type": "registry:ui",
+      "target": "@ui/peek-card.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.0.0",
+    "changes": [
+      {
+        "date": "2026-12-07",
+        "kind": "New",
+        "text": "a card in two halves, an intro and a panel that peeks in from the end and foot edges; stacks below `768px`."
+      }
+    ]
+  }
+}

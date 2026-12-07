@@ -121,6 +121,10 @@ const reviewPieces = (kind: MarkKind, pages: string[]): Mark[] =>
 const newBlocks = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
 
+// Editorial page, 7 Dec 2026, in the current release.
+const editorial = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-07", release }))
+
 // Portfolio blocks, 6 Dec 2026, in the current release.
 const portfolio = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-06", release }))
@@ -459,6 +463,9 @@ const marks: Mark[] = [
   // Pulse: the assistant's live state.
   ...pulse("new", ["library/pulse"]),
   ...cuts("updated", ["library/truncate", "library/file-upload", "library/attachment", "library/document-viewer"]),
+  // Editorial page: its four pieces, the block, and Text and Page Header additions.
+  ...editorial("new", ["library/media-slot", "library/brand-sphere", "library/peek-card", "library/site-column", "blocks/editorial-page"]),
+  ...editorial("updated", ["library/text", "library/page-header"]),
   // Portfolio: Screen Stage, Portfolio home and Project page.
   // Today: Split Layout, Activity Calendar, Page Grid covers, the Today block.
   ...portfolio("new", ["library/split-layout", "library/activity-calendar", "blocks/today"]),

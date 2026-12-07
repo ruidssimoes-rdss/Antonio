@@ -16,6 +16,7 @@ import {
   HeadingIcon,
   KpiCardIcon,
   LayoutCardsIcon,
+  LayoutBentoIcon,
   LayoutFooterIcon,
   LayoutHeaderIcon,
   PasswordFieldIcon,
@@ -57,6 +58,7 @@ import { StarterOverviewBlock } from "@/components/blocks/starter-overview"
 import { TodayBlock } from "@/components/blocks/today"
 import { PortfolioHomeBlock } from "@/components/blocks/portfolio-home"
 import { ProjectPageBlock } from "@/components/blocks/project-page"
+import { EditorialPageBlock } from "@/components/blocks/editorial-page"
 
 // A block's props when it has states the stage switches between.
 type BlockProps = { state?: string; onStateChange?: (state: string) => void }
@@ -394,6 +396,21 @@ const blocks: Block[] = [
       "Parts: Name, one line, role, client and year, a wide Screen Stage, the story in two parts, two close-ups, results in numbers and the next project.",
       "Lead with the screen, then the story. Keep each part to a paragraph or two.",
       "Close-ups come from the same screen, panned to the detail the story is about.",
+    ],
+  },
+  {
+    slug: "editorial-page",
+    group: "Site",
+    name: "Editorial page",
+    icon: LayoutBentoIcon,
+    description: "A whole one-page site for a small business that takes orders by message.",
+    file: "src/components/blocks/editorial-page.tsx",
+    Block: EditorialPageBlock as ComponentType<BlockProps>,
+    use: [
+      "Parts: In a 440px Site Column: logo and name, FAQ, one contact action and the theme switch; a hero (Media Slot, display heading, a line, two buttons, a reassurance line); a photo with a caption; the story; a two-up gallery; how ordering works as a Peek Card breaking out to 680px; an invitation tile; questions; a one-line footer over a still halftone band.",
+      "Fill the one data object: name, brand colour, the contact action and each part's words. Every picture is a Media Slot, empty until the owner adds one.",
+      "Headings are two-tone: the claim in the text colour, the rest muted at the same size. One italic word at most, in the hero.",
+      "Sections are exported one by one (EditorialHero, EditorialHow and so on) to drop or reorder.",
     ],
   },
   {
