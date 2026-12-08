@@ -5,6 +5,7 @@ What changed in António, newest first.
 ## 8 December 2026
 
 Version 3.3.0
+Installer 0.3.0
 
 ### New
 
