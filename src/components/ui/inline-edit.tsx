@@ -99,7 +99,7 @@ function InlineEdit({
         aria-label={`${ariaLabel}: ${saved || placeholder}. Edit`}
         onClick={start}
         className={cn(
-          "group/inline-edit -mx-2 flex w-full min-w-0 items-center gap-2 rounded-lg text-left transition-colors duration-quick hover:bg-muted motion-reduce:transition-none",
+          "group/inline-edit -mx-2 flex w-full min-w-0 items-center gap-2 rounded-lg text-left transition-colors duration-quick hover:bg-accent motion-reduce:transition-none",
           box[size],
           size === "title" && "font-medium",
           className

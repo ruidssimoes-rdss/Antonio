@@ -70,7 +70,7 @@ function HitTarget({
           {measured && (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute rounded-xs border border-dashed border-cobalt bg-cobalt/10"
+              className="pointer-events-none absolute rounded-xs border border-dashed border-cobalt bg-cobalt-subtle"
               style={{
                 top: measured.hit.top,
                 left: measured.hit.left,

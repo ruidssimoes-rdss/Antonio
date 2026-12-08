@@ -221,7 +221,7 @@ function BookingCard() {
           </CardDescription>
           <CardAction>
             <Marked mark="cobalt" inline className="flex">
-              <Badge variant="secondary" className="bg-cobalt/10 text-cobalt">
+              <Badge variant="secondary" className="bg-cobalt-subtle text-cobalt">
                 New
               </Badge>
             </Marked>

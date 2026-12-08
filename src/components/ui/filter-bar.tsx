@@ -69,7 +69,7 @@ function FilterChip({
         size="icon-xs"
         aria-label={`Remove filter ${field} ${value}`}
         onClick={onRemove}
-        className="size-5 rounded-full text-muted-foreground hover:bg-tint-secondary hover:text-foreground"
+        className="size-5 rounded-full text-muted-foreground hover:bg-secondary-hover hover:text-foreground"
       >
         <XIcon />
       </Button>
@@ -626,7 +626,7 @@ function FilterQuery<TRow = never>({
                 tabIndex={-1}
                 aria-label={fill(labels.changeOperator, { operator: operatorText[term.operator] })}
                 onClick={() => cycle(index)}
-                className="h-full rounded-sm px-1 text-muted-foreground tabular-nums outline-none hover:bg-tint-secondary hover:text-foreground"
+                className="h-full rounded-sm px-1 text-muted-foreground tabular-nums outline-none hover:bg-secondary-hover hover:text-foreground"
               >
                 {operatorText[term.operator]}
               </button>
@@ -635,7 +635,7 @@ function FilterQuery<TRow = never>({
                 tabIndex={-1}
                 aria-label={fill(labels.editValue, { term: label })}
                 onClick={() => edit(index)}
-                className="h-full truncate rounded-sm px-0.5 font-medium tabular-nums outline-none hover:bg-tint-secondary"
+                className="h-full truncate rounded-sm px-0.5 font-medium tabular-nums outline-none hover:bg-secondary-hover"
               >
                 {term.value}
               </button>
@@ -646,7 +646,7 @@ function FilterQuery<TRow = never>({
                   setTerms(terms.filter((_, i) => i !== index))
                   input.current?.focus()
                 }}
-                className="ml-0.5 flex size-5 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-tint-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 [&_svg]:size-3"
+                className="ml-0.5 flex size-5 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-secondary-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 [&_svg]:size-3"
               >
                 <XIcon />
               </button>

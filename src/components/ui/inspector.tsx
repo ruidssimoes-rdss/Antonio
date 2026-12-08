@@ -82,7 +82,7 @@ function InspectorItem({
 // The value's box at rest: the row height, text from 8 in, the muted hover.
 // -mx-2 lines the text up with the column's edge, as Inline Edit does.
 const valueBox =
-  "-mx-2 flex h-(--size-row) w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left text-sm text-foreground outline-none transition-colors duration-quick hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-muted disabled:pointer-events-none disabled:text-muted-foreground motion-reduce:transition-none [&_svg]:shrink-0"
+  "-mx-2 flex h-(--size-row) w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left text-sm text-foreground outline-none transition-colors duration-quick hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-muted disabled:pointer-events-none disabled:text-muted-foreground motion-reduce:transition-none [&_svg]:shrink-0"
 
 const chevron =
   "ms-auto size-3.5 text-muted-foreground opacity-0 transition-opacity duration-quick group-hover/value:opacity-100 group-focus-visible/value:opacity-100 group-data-popup-open/value:opacity-100 motion-reduce:transition-none [@media(hover:none)]:opacity-100"

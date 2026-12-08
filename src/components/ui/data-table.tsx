@@ -1168,7 +1168,7 @@ function DataTable<TData extends object>({
                           aria-expanded={isOpen}
                           aria-controls={listId}
                           onClick={() => toggleGroup(group.id)}
-                          className="flex min-h-10 w-full min-w-0 items-center gap-2 px-4 py-2 text-left text-sm transition-colors hover:bg-muted"
+                          className="flex min-h-10 w-full min-w-0 items-center gap-2 px-4 py-2 text-left text-sm transition-colors hover:bg-accent"
                         >
                           <ChevronRightIcon
                             aria-hidden="true"

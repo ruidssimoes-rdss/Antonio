@@ -50,7 +50,7 @@ function RadioGroupCard({
     <label
       data-slot="radio-group-card"
       className={cn(
-        "flex w-full cursor-pointer items-start gap-3 rounded-lg border border-border p-3 transition-colors duration-quick ease-even motion-reduce:transition-none not-has-data-checked:hover:bg-muted has-data-checked:bg-selected has-aria-invalid:border-destructive has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
+        "flex w-full cursor-pointer items-start gap-3 rounded-lg border border-border p-3 transition-colors duration-quick ease-even motion-reduce:transition-none not-has-data-checked:hover:bg-accent has-data-checked:bg-selected has-aria-invalid:border-destructive has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
         className
       )}
     >

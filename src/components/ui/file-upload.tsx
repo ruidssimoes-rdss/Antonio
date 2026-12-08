@@ -73,7 +73,7 @@ function FileDropZone({
         if (files.length) onFiles?.(multiple ? files : files.slice(0, 1))
       }}
       className={cn(
-        "flex w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-control-edge px-6 py-8 text-center transition-colors duration-quick hover:bg-muted has-focus-visible:outline-(length:--size-focus) has-focus-visible:outline-offset-1 has-focus-visible:outline-ring has-focus-visible:outline-solid focus-visible:outline-(length:--size-focus) focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid data-dragging:border-field-focus data-dragging:bg-selected data-disabled:pointer-events-none data-disabled:opacity-50 motion-reduce:transition-none",
+        "flex w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-control-edge px-6 py-8 text-center transition-colors duration-quick hover:bg-accent has-focus-visible:outline-(length:--size-focus) has-focus-visible:outline-offset-1 has-focus-visible:outline-ring has-focus-visible:outline-solid focus-visible:outline-(length:--size-focus) focus-visible:outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid data-dragging:border-field-focus data-dragging:bg-selected data-disabled:pointer-events-none data-disabled:opacity-50 motion-reduce:transition-none",
         className
       )}
     >

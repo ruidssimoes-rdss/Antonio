@@ -11,15 +11,15 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        default: "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active disabled:opacity-100 disabled:bg-disabled disabled:text-disabled-foreground",
         outline:
-          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-muted",
+          "border-border bg-background hover:bg-accent hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-accent disabled:opacity-100 disabled:text-disabled-foreground",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-tint-secondary aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "bg-secondary text-secondary-foreground hover:bg-secondary-hover active:bg-secondary-active aria-expanded:bg-secondary-active aria-expanded:text-secondary-foreground disabled:opacity-100 disabled:bg-disabled disabled:text-disabled-foreground",
         ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
+          "hover:bg-accent hover:text-foreground active:bg-selected aria-expanded:bg-selected aria-expanded:text-foreground disabled:opacity-100 disabled:text-disabled-foreground",
         destructive:
-          "bg-destructive/10 text-destructive-ink hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
+          "bg-destructive-subtle text-destructive-ink hover:bg-destructive-subtle-hover focus-visible:border-destructive-border focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 disabled:opacity-100 disabled:bg-disabled disabled:text-disabled-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         // A value changed in place (a line's category, a supplier): 24 tall,
         // no fill at rest, the text at 400, the caller's chevron always
@@ -27,7 +27,7 @@ const buttonVariants = cva(
         // empty: nothing chosen yet, a dashed edge and the quiet grey.
         // attention: nothing chosen and it is needed: the dashed edge in
         // warning, the label and chevron in warning ink.
-        chip: "h-6 max-w-full min-w-0 gap-1 rounded-md px-2 font-normal text-foreground hover:bg-muted aria-expanded:bg-selected has-data-[icon=inline-end]:pr-1.5 data-empty:border-dashed data-empty:border-control-edge data-empty:text-muted-foreground data-attention:border-dashed data-attention:border-warning data-attention:text-warning-ink [&_svg:not([class*='size-'])]:size-3.5 [&_svg]:text-muted-foreground data-attention:[&_svg]:text-warning-ink",
+        chip: "h-6 max-w-full min-w-0 gap-1 rounded-md px-2 font-normal text-foreground hover:bg-accent aria-expanded:bg-selected has-data-[icon=inline-end]:pr-1.5 data-empty:border-dashed data-empty:border-control-edge data-empty:text-muted-foreground data-attention:border-dashed data-attention:border-warning data-attention:text-warning-ink [&_svg:not([class*='size-'])]:size-3.5 [&_svg]:text-muted-foreground data-attention:[&_svg]:text-warning-ink",
       },
       size: {
         default:

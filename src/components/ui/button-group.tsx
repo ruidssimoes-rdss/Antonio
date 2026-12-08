@@ -28,7 +28,7 @@ const buttonGroupVariants = cva(
 // buttons darken the tray's own fill on hover. On touch each button reaches
 // 44px tall through an invisible margin.
 const trayLook =
-  "items-center gap-1 rounded-lg bg-secondary p-1 *:data-[slot=button]:relative *:data-[slot=button]:rounded-sm *:data-[slot=button]:after:absolute *:data-[slot=button]:after:inset-x-0 *:data-[slot=button]:after:-inset-y-1.5 pointer-fine:*:data-[slot=button]:after:hidden [&>[data-variant=ghost]]:hover:bg-tint-secondary [&>[data-variant=outline]]:border-transparent [&>[data-variant=outline]]:bg-background [&>[data-variant=outline]]:hover:bg-background [&>[data-variant=outline]]:dark:bg-background"
+  "items-center gap-1 rounded-lg bg-secondary p-1 *:data-[slot=button]:relative *:data-[slot=button]:rounded-sm *:data-[slot=button]:after:absolute *:data-[slot=button]:after:inset-x-0 *:data-[slot=button]:after:-inset-y-1.5 pointer-fine:*:data-[slot=button]:after:hidden [&>[data-variant=ghost]]:hover:bg-secondary-hover [&>[data-variant=outline]]:border-transparent [&>[data-variant=outline]]:bg-background [&>[data-variant=outline]]:hover:bg-background [&>[data-variant=outline]]:dark:bg-background"
 
 function ButtonGroup({
   className,

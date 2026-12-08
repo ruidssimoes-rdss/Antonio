@@ -73,7 +73,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b transition-colors hover:bg-muted has-aria-expanded:bg-muted data-[state=selected]:bg-selected",
+        "border-b transition-colors hover:bg-accent has-aria-expanded:bg-muted data-[state=selected]:bg-selected",
         className
       )}
       {...props}
@@ -110,7 +110,7 @@ function TableGroupRow({
     <tr
       data-slot="table-group-row"
       data-state={open ? "open" : "closed"}
-      className={cn("relative border-b transition-colors hover:bg-muted", className)}
+      className={cn("relative border-b transition-colors hover:bg-accent", className)}
       {...props}
     >
       <td colSpan={span} className="overflow-hidden p-2 align-middle whitespace-nowrap">

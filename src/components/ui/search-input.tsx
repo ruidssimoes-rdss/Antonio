@@ -84,7 +84,7 @@ function SearchInput({
         className,
         expandable && "overflow-hidden transition-[width,background-color] duration-quick ease-even motion-reduce:transition-none",
         expandable && (grow === "end" ? "me-auto" : "ms-auto"),
-        closed && "w-7 hover:bg-muted"
+        closed && "w-7 hover:bg-accent"
       )}
     >
       <InputGroupAddon

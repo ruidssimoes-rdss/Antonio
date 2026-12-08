@@ -48,7 +48,7 @@ function statesValues() {
 
   // Hover: bg-tint-*'s mix, from the utility in globals.css; Primary's own fade.
   const tintMix = classIn(globals, /var\(--foreground\) \d+%/).replace(/\D+/g, "") + "%"
-  const primaryFade = classIn(button, /hover:bg-primary\/\d+/).replace(/^.*\//, "") + "%"
+  const primaryHover = classIn(button, /hover:bg-primary-[\w-]+/).replace(/^hover:/, "")
 
   // Toggles that stay pressed: Toggle's aria-pressed fill.
   const toggleUsesSelected = /aria-pressed:bg-selected/.test(toggle)
@@ -73,7 +73,7 @@ function statesValues() {
   const selectHasReadOnly = /data-readonly:/.test(select)
 
   const uses = {
-    hover: countUses(/hover:bg-muted(?![\w-])/g) + countUses(/hover:bg-tint-[\w-]+/g),
+    hover: countUses(/hover:bg-(?:accent|secondary-hover|primary-hover|muted)(?![\w-])/g) + countUses(/hover:bg-tint-[\w-]+/g),
     pressed: countUses(new RegExp(escape(pressedClass), "g")),
     selected: countUses(/bg-selected(?![\w-])/g),
     focus: countUses(/focus-visible:/g),
@@ -88,7 +88,7 @@ function statesValues() {
     disabledPercent,
     pressedClass,
     tintMix,
-    primaryFade,
+    primaryHover,
     toggleUsesSelected,
     ringWidth,
     ringDay,

@@ -136,7 +136,7 @@ function ShellMap({ cap }: { cap: number }) {
             mark="shell"
             box={{ x: 0, y: 0, w: m.win.w, h: m.win.h }}
             scale={scale}
-            className="rounded-md border border-border data-on:border-cobalt data-on:bg-cobalt/15"
+            className="rounded-md border border-border data-on:border-cobalt data-on:bg-cobalt-subtle"
           />
           {m.side && (
             <Region
@@ -160,25 +160,25 @@ function ShellMap({ cap }: { cap: number }) {
             mark="content"
             box={m.content}
             scale={scale}
-            className="border-t border-transparent data-on:bg-cobalt/15"
+            className="border-t border-transparent data-on:bg-cobalt-subtle"
           />
           <Region
             mark="gutters"
             box={{ x: m.content.x, y: m.content.y, w: m.pad.left, h: m.content.h }}
             scale={scale}
-            className="data-on:bg-cobalt/15"
+            className="data-on:bg-cobalt-subtle"
           />
           <Region
             mark="gutters"
             box={{ x: m.content.x + m.content.w - m.pad.right, y: m.content.y, w: m.pad.right, h: m.content.h }}
             scale={scale}
-            className="data-on:bg-cobalt/15"
+            className="data-on:bg-cobalt-subtle"
           />
           <Region
             mark="header"
             box={m.header}
             scale={scale}
-            className="flex items-end justify-between gap-4 rounded-t-sm data-on:bg-cobalt/15"
+            className="flex items-end justify-between gap-4 rounded-t-sm data-on:bg-cobalt-subtle"
           >
             <span className={cn(bar, "mb-1.5")} style={{ marginLeft: m.pad.left * scale, width: 160 * scale }} />
             <span

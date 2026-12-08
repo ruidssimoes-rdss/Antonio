@@ -12,15 +12,15 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
+        default: "bg-primary text-primary-foreground [a]:hover:bg-primary-hover",
         secondary:
-          "bg-secondary text-secondary-foreground [a]:hover:bg-tint-secondary",
+          "bg-secondary text-secondary-foreground [a]:hover:bg-secondary-hover",
         destructive:
-          "bg-destructive/10 text-destructive-ink focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 [a]:hover:bg-destructive/20",
+          "bg-destructive-subtle-hover text-destructive-ink focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 [a]:hover:bg-destructive-subtle-hover",
         outline:
-          "border-border text-foreground [tr[data-state=selected]_&]:border-popover-border [a]:hover:bg-muted [a]:hover:text-muted-foreground",
+          "border-border text-foreground [tr[data-state=selected]_&]:border-popover-border [a]:hover:bg-accent [a]:hover:text-muted-foreground",
         ghost:
-          "hover:bg-muted hover:text-muted-foreground",
+          "hover:bg-accent hover:text-muted-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
     },
@@ -36,10 +36,10 @@ const badgeVariants = cva(
 // destructive (red ink) or neutral (added: the quiet grey, for a state
 // that is settled and asks nothing, as Refunded or Waitlist).
 const statusTones = {
-  success: "bg-success/10 text-success-ink",
-  warning: "bg-warning/10 text-warning-ink",
+  success: "bg-success-subtle text-success-ink",
+  warning: "bg-warning-subtle text-warning-ink",
   info: "bg-info/10 text-info-ink",
-  destructive: "bg-destructive/10 text-destructive-ink",
+  destructive: "bg-destructive-subtle-hover text-destructive-ink",
   neutral: "bg-muted-foreground/10 text-muted-foreground",
 } as const
 

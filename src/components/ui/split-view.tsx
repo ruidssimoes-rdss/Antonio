@@ -58,7 +58,7 @@ function SplitViewItem({
         aria-current={selected || undefined}
         data-slot="split-view-item"
         className={cn(
-          "flex w-full min-w-0 flex-col items-start gap-0.5 rounded-md px-2.5 py-2 text-left text-sm transition-colors duration-quick outline-none hover:bg-muted aria-current:bg-selected",
+          "flex w-full min-w-0 flex-col items-start gap-0.5 rounded-md px-2.5 py-2 text-left text-sm transition-colors duration-quick outline-none hover:bg-accent aria-current:bg-selected",
           className
         )}
         {...props}

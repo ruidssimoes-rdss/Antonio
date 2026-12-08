@@ -94,7 +94,7 @@ function Card({
 // selected table row's fill with the card keeping its frame. Hover is the
 // page's muted; focus is the ring, as every control.
 const SELECTABLE =
-  "cursor-default transition-colors duration-quick outline-none select-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 data-[selected]:bg-selected data-[selected]:ring-foreground/25 data-[selected]:hover:bg-selected motion-reduce:transition-none"
+  "cursor-default transition-colors duration-quick outline-none select-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 data-[selected]:bg-selected data-[selected]:ring-foreground/25 data-[selected]:hover:bg-selected motion-reduce:transition-none"
 
 // The header: title, then its description a tight step under it, in the
 // first column. CardIcon and CardAction take columns at the end, top aligned.

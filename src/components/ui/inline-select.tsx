@@ -56,7 +56,7 @@ function InlineSelectTrigger({
       className={cn(
         look === "button"
           ? cn(buttonVariants({ variant: "ghost" }), "min-w-0 justify-start data-popup-open:bg-muted")
-          : "-mx-1 inline-flex h-6 items-center gap-1 rounded-md px-1 text-sm whitespace-nowrap outline-none select-none hover:bg-muted data-popup-open:bg-muted [&_svg]:pointer-events-none [&_svg]:shrink-0",
+          : "-mx-1 inline-flex h-6 items-center gap-1 rounded-md px-1 text-sm whitespace-nowrap outline-none select-none hover:bg-accent data-popup-open:bg-muted [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       {...props}

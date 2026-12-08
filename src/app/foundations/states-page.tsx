@@ -266,12 +266,12 @@ function StatesPage() {
       state: "Hover",
       classes: (
         <span className="flex flex-wrap items-baseline font-mono text-xs">
-          <CopyClass value="hover:bg-muted" />
+          <CopyClass value="hover:bg-accent" />
           <span className="mr-1">,</span>
-          <CopyClass value="hover:bg-tint-*" />
+          <CopyClass value="hover:bg-secondary-hover" />
         </span>
       ),
-      does: `One tone step. Filled pieces mix ${values.tintMix} toward foreground (bg-tint-*). Primary fades to ${values.primaryFade}.`,
+      does: `One tone step. Transparent pieces take bg-accent, filled ones bg-secondary-hover, Primary ${values.primaryHover}.`,
       uses: uses.hover,
     },
     {

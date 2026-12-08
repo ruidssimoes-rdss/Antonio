@@ -87,6 +87,24 @@
   --color-info: var(--info);
   --color-warning: var(--warning);
   --color-cobalt: var(--cobalt);
+  --color-sunken: var(--sunken);
+  --color-on-sunken: var(--on-sunken);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-active: var(--secondary-active);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-disabled: var(--disabled);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-border-subtle: var(--border-subtle);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-destructive-subtle-hover: var(--destructive-subtle-hover);
+  --color-destructive-border: var(--destructive-border);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-border: var(--success-border);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-border: var(--warning-border);
+  --color-cobalt-subtle: var(--cobalt-subtle);
+  --color-cobalt-border: var(--cobalt-border);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -277,11 +295,13 @@
 
 /* Translucent greys: fills, hovers and borders are black (Day) or
    white (Night) at a set opacity, so they sit cleanly on any surface. Fill,
-   hover, pressed: 6, 9, 12 percent in Day, 7, 11, 13 in Night. Borders 6
+   hover, pressed: 6, 9, 12 percent in Day, 7, 11, 13 in Night; a
+   transparent control hovers at 6 and 11, presses at 9 and 13. Borders 6
    and 7, the strong edge 15 and 17. Surfaces step up from the frame:
    Day frame, page and panel #ffffff (the panel shows by its border), card #fcfcfc, popover #ffffff;
-   Night frame #050505 (never pure black), page and panel #0b0b0b, card
-   #151515, popover #222222. Text: Day #202020, #646464, #707070; Night
+   Night frame #050505 (never pure black), page and panel #111111, card
+   #1b1b1b, popover #222222. Sunken wells: black 5 Day, 40 Night, with
+   --on-sunken for what sits in them. Primary hover and press: 80 and 70. Text: Day #202020, #646464, #707070; Night
    #efefef, #b4b4b4, #8a8a8a, each at 4.5:1 or more on its surfaces.
    Greys come from the antonio scale, neutral (light to dark), which lives in
    the --antonio-50 to --antonio-990 variables in the :root block below.
@@ -488,17 +508,38 @@
   --paper-shadow: 0 1px 2px rgb(32 32 32 / 6%), 0 10px 28px -8px rgb(32 32 32 / 16%);
   --thumb-shadow: 0 0 0 0.5px rgb(25 25 25 / 10%), 0 1px 2px rgb(25 25 25 / 12%), 0 3px 8px rgb(25 25 25 / 10%);
   --range: #0d0d0d;
-  --scrim: rgb(25 25 25 / 10%);
+  --scrim: rgb(0 0 0 / 40%);
   --bubble-tint: oklch(from var(--primary) 0.93 calc(c * 0.4) h);
   --bubble-tint-hover: oklch(from var(--primary) 0.88 calc(c * 0.5) h);
+  /* Profile roles (3.5.0): sunken wells and what sits on them, the filled
+     control's hover and press, Primary's hover and press, disabled, the
+     faintest border, and the status and cobalt tints with their edges. */
+  --sunken: rgb(0 0 0 / 5%);
+  --on-sunken: #ffffff;
+  --secondary-hover: rgb(0 0 0 / 9%);
+  --secondary-active: rgb(0 0 0 / 12%);
+  --primary-hover: #333333;
+  --primary-active: #4d4d4d;
+  --disabled: rgb(0 0 0 / 6%);
+  --disabled-foreground: #bababa;
+  --border-subtle: rgb(0 0 0 / 2%);
+  --destructive-subtle: rgb(255 32 0 / 3%);
+  --destructive-subtle-hover: rgb(245 43 0 / 9%);
+  --destructive-border: rgb(249 45 0 / 31%);
+  --success-subtle: rgb(0 164 51 / 10%);
+  --success-border: rgb(0 150 60 / 32%);
+  --warning-subtle: rgb(255 156 0 / 16%);
+  --warning-border: rgb(255 129 0 / 49%);
+  --cobalt-subtle: oklch(from var(--cobalt) l c h / 10%);
+  --cobalt-border: oklch(from var(--cobalt) l c h / 33%);
 }
 
 .dark {
-  --background: #0b0b0b;
+  --background: #111111;
   --foreground: #efefef;
-  --card: #151515;
+  --card: #1b1b1b;
   --card-foreground: #efefef;
-  --sheet: #0b0b0b;
+  --sheet: #111111;
   --popover: #222222;
   --popover-foreground: #efefef;
   --primary: #efefef;
@@ -508,13 +549,13 @@
   --muted: rgb(255 255 255 / 4%);
   --muted-foreground: #b4b4b4;
   --quiet-foreground: #8a8a8a;
-  --accent: rgb(255 255 255 / 7%);
+  --accent: rgb(255 255 255 / 11%);
   --accent-foreground: #efefef;
   --destructive: #e54d2e;
-  --destructive-ink: #ff977d;
+  --destructive-ink: #ec6143;
   --success: #30a46c;
-  --success-ink: #3dd68c;
-  --warning-ink: #ffa057;
+  --success-ink: #33b074;
+  --warning-ink: #ff801f;
   --info-ink: oklch(0.78 0.115 250);
   --info: oklch(0.704 0.115 250);
   --warning: #f76b15;
@@ -546,28 +587,46 @@
   --swatch-4: var(--chart-6);
   --swatch-5: var(--chart-7);
   --sidebar: #050505;
-  --sidebar-hover: rgb(255 255 255 / 7%);
+  --sidebar-hover: rgb(255 255 255 / 11%);
   --sidebar-foreground: #efefef;
   --sidebar-primary: #efefef;
   --sidebar-primary-foreground: #111111;
-  --sidebar-accent: rgb(255 255 255 / 11%);
+  --sidebar-accent: rgb(255 255 255 / 13%);
   --sidebar-accent-foreground: #efefef;
   --sidebar-border: rgb(255 255 255 / 7%);
   --sidebar-ring: #efefef;
-  --selected: rgb(255 255 255 / 11%);
+  --selected: rgb(255 255 255 / 13%);
   --tooltip: #222222;
   --tooltip-foreground: #efefef;
   --tooltip-border: rgb(255 255 255 / 7%);
   --track: rgb(255 255 255 / 7%);
   --popover-border: rgb(255 255 255 / 7%);
-  --popover-accent: rgb(255 255 255 / 7%);
-  --popover-selected: rgb(255 255 255 / 11%);
+  --popover-accent: rgb(255 255 255 / 11%);
+  --popover-selected: rgb(255 255 255 / 13%);
   --paper-shadow: 0 1px 2px rgb(5 5 5 / 40%), 0 12px 32px -8px rgb(5 5 5 / 70%);
   --thumb-shadow: 0 0 0 0.5px rgb(5 5 5 / 50%), 0 1px 2px rgb(5 5 5 / 50%), 0 3px 8px rgb(5 5 5 / 45%);
   --range: #cccccc;
-  --scrim: rgb(5 5 5 / 10%);
+  --scrim: rgb(5 5 5 / 60%);
   --bubble-tint: oklch(from var(--primary) 0.3 calc(c * 0.4) h);
   --bubble-tint-hover: oklch(from var(--primary) 0.35 calc(c * 0.5) h);
+  --sunken: rgb(5 5 5 / 40%);
+  --on-sunken: #2a2a2a;
+  --secondary-hover: rgb(255 255 255 / 11%);
+  --secondary-active: rgb(255 255 255 / 13%);
+  --primary-hover: #cfcfcf;
+  --primary-active: #b8b8b8;
+  --disabled: rgb(255 255 255 / 4%);
+  --disabled-foreground: #606060;
+  --border-subtle: rgb(255 255 255 / 4%);
+  --destructive-subtle: rgb(255 85 51 / 6%);
+  --destructive-subtle-hover: rgb(255 53 35 / 17%);
+  --destructive-border: rgb(255 79 56 / 39%);
+  --success-subtle: rgb(34 255 153 / 12%);
+  --success-border: rgb(68 255 170 / 29%);
+  --warning-subtle: rgb(251 106 0 / 15%);
+  --warning-border: rgb(253 117 4 / 36%);
+  --cobalt-subtle: oklch(from var(--cobalt) l c h / 23%);
+  --cobalt-border: oklch(from var(--cobalt) l c h / 50%);
 }
 
 /* The António Orb (src/components/ui/orb.tsx). Three colours per tone, a
