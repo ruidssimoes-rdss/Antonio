@@ -160,7 +160,7 @@ function SpacingPage() {
               <div className="flex items-center gap-4">
                 <span aria-hidden="true" className="flex w-16 shrink-0">
                   <span
-                    className="h-4 rounded-xs bg-cobalt/25 ring-1 ring-cobalt/40 ring-inset"
+                    className="h-4 rounded-xs bg-cobalt-subtle ring-1 ring-cobalt-border ring-inset"
                     style={{ width: `${Number(step) * 4}px` }}
                   />
                 </span>

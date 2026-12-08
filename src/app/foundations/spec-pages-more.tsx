@@ -369,7 +369,7 @@ function StatesPage() {
       <SpecSection title="Buttons">
         <SpecList>
           <SpecItem chips={[{ value: "rest", copy: false }]}>{buttons({})}</SpecItem>
-          <SpecItem chips={["hover:bg-tint-*", { value: `${v.tintMix} mix`, copy: false }]}>{buttons({ "data-hover": "" })}</SpecItem>
+          <SpecItem chips={["hover:bg-accent", "hover:bg-secondary-hover", `hover:${v.primaryHover}`]}>{buttons({ "data-hover": "" })}</SpecItem>
           <SpecItem chips={[v.pressedClass]}>{buttons({ "data-hover": "" }, "translate-y-px")}</SpecItem>
           <SpecItem chips={["focus-visible:outline-ring"]}>{buttons({}, keyboardOutline)}</SpecItem>
           <SpecItem chips={[v.disabledClass]}>{buttons({ disabled: true })}</SpecItem>
