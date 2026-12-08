@@ -25,13 +25,14 @@ import {
   CodeBlockTitle,
 } from "@/components/ui/code-block"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { motionMs } from "@/components/ui/use-fluid-hover"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
-import { tileRoom, tileStack } from "./demos/row"
+import { tileStack } from "./demos/row"
 
 type Width = "phone" | "tablet" | "full" | "wide"
 
@@ -39,6 +40,11 @@ type Width = "phone" | "tablet" | "full" | "wide"
 const wideWidth = 1440
 
 const maxWidths: Record<Width, number | undefined> = { phone: 390, tablet: 768, full: undefined, wide: wideWidth }
+
+// What the stage adds on each side of a demo: its 40 padding and 1px border.
+// A stage width (Phone, Tablet, Wide) is the demo's own; the stage grows by
+// twice this.
+const stageRoom = 41
 
 const isWidth = (value: unknown): value is Width =>
   value === "phone" || value === "tablet" || value === "full" || value === "wide"
@@ -210,7 +216,7 @@ function useWideZoom(frame: RefObject<HTMLDivElement | null>, wide: boolean) {
     if (!wide || !el || !parent) return
     const update = () => {
       const rows = el.querySelector("[data-slot=demo-row]")
-      setZoom(Math.min(1, parent.clientWidth / (wideWidth + (rows ? 2 * tileRoom : 0))))
+      setZoom(Math.min(1, parent.clientWidth / (wideWidth + (rows ? 2 * stageRoom : 0))))
     }
     update()
     const observer = new ResizeObserver(update)
@@ -225,20 +231,52 @@ function useWideZoom(frame: RefObject<HTMLDivElement | null>, wide: boolean) {
 // its scripts run instead of at 1440 and shrinking seconds later. Below 768
 // it does nothing: there wide is drawn at the phone's width (the frame's
 // max-md classes), and the page switches to Phone once it runs.
-const wideZoomScript = `(function(f){var p=f&&f.parentElement;if(!p||innerWidth<768)return;var r=f.querySelector("[data-slot=demo-row]");f.style.zoom=Math.min(1,p.clientWidth/(${wideWidth}+(r?${2 * tileRoom}:0)))})(document.currentScript&&document.currentScript.previousElementSibling)`
+const wideZoomScript = `(function(f){var p=f&&f.parentElement;if(!p||innerWidth<768)return;var r=f.querySelector("[data-slot=demo-row]");f.style.zoom=Math.min(1,p.clientWidth/(${wideWidth}+(r?${2 * stageRoom}:0)))})(document.currentScript&&document.currentScript.previousElementSibling)`
 
 const noStore = () => () => {}
 
-// The stage, with no box: the toolbar, then the demos, in the page's
-// column: one tile per demo (Row), 16 apart, every tile the column's width.
-// At full width the column is centred and as wide as the widest demo and
-// its tile's padding, at least 720, never wider than the panel. A width
-// sets the demo's own width: the frame adds the tile's padding and border
-// around it. At wide the frame is 1440 and zoomed
-// down to fit; demos can answer it with in-data-[stage-width=wide]:
-// classes. The demos sit on the panel in the page's theme. defaultWidth:
-// as before (App Shell opens at wide). tall is kept on the API but has
-// nothing to do now: with no box the stage always shows whole.
+// A demo's name on the stage: its row's label without the leading letter
+// ("A Default" reads "Default"), or "Demo 2" for a row with no label.
+function demoName(row: HTMLElement, index: number) {
+  const label = row.querySelector(":scope > p")
+  const text = (label?.querySelector("span:last-child") ?? label)?.textContent?.trim()
+  return text || `Demo ${index + 1}`
+}
+
+// The demos of a page: its rows that sit in no other row.
+function stageRows(frame: HTMLElement) {
+  return [...frame.querySelectorAll<HTMLElement>("[data-slot=demo-row]")].filter(
+    (row) => !row.parentElement?.closest("[data-slot=demo-row]")
+  )
+}
+
+// Picks which demo the one stage shows, in the top row before the widths.
+// Only on a page with more than one demo.
+function DemoSwitcher({ demos, active, onActive }: { demos: string[]; active: number; onActive: (index: number) => void }) {
+  return (
+    <Select value={String(active)} onValueChange={(value) => onActive(Number(value))}>
+      <SelectTrigger size="sm" aria-label="Demo" className="max-w-56 border-transparent hover:bg-accent">
+        <SelectValue>{(value: string) => demos[Number(value)]}</SelectValue>
+      </SelectTrigger>
+      <SelectContent align="end" className="w-auto max-w-80">
+        {demos.map((demo, index) => (
+          <SelectItem key={index} value={String(index)}>
+            {demo}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  )
+}
+
+// The stage: one bordered box, the content's width, filling the room under
+// the top row, 40 padding, its demo centred both ways. A page with several
+// demos shows one at a time, picked from the menu in the top row; the rest
+// stay mounted, hidden. A width sets the demo's own width: the frame adds
+// the stage's padding and border around it. At wide the frame is 1440 and
+// zoomed down to fit; demos can answer it with in-data-[stage-width=wide]:
+// classes. defaultWidth: as before (App Shell opens at wide). tall is kept
+// on the API but has nothing to do now.
 function Workbench({
   previewHref,
   file,
@@ -266,6 +304,33 @@ function Workbench({
 
   const maxWidth = maxWidths[width]
 
+  // One stage, one demo at a time (Rui's 1920 frame, 8 Dec): the page's
+  // demos are read from its rows once it runs, the first shows until then,
+  // and a link to a demo's #id opens on that demo.
+  const [demos, setDemos] = useState<string[]>([])
+  const [active, setActive] = useState(0)
+  useLayoutEffect(() => {
+    const el = frame.current
+    if (!el) return
+    const rows = stageRows(el)
+    rows.forEach((row) => row.setAttribute("data-stage-row", ""))
+    setDemos(rows.map(demoName))
+    const fromHash = () => {
+      const hash = decodeURIComponent(window.location.hash.slice(1))
+      const index = hash ? rows.findIndex((row) => row.id === hash || row.querySelector(`[id="${CSS.escape(hash)}"]`)) : -1
+      if (index >= 0) setActive(index)
+    }
+    fromHash()
+    window.addEventListener("hashchange", fromHash)
+    return () => window.removeEventListener("hashchange", fromHash)
+  }, [frame])
+  useLayoutEffect(() => {
+    const el = frame.current
+    if (!el) return
+    stageRows(el).forEach((row, index) => row.toggleAttribute("data-stage-active", index === active))
+    el.setAttribute("data-ready", "")
+  }, [frame, active, demos])
+
   return (
     <div className="flex flex-1 flex-col">
       <TopRowActions>
@@ -279,11 +344,17 @@ function Workbench({
             }}
             code={<CodePopover file={file} code={code} previewHref={previewHref} />}
           />
+          {demos.length > 1 && (
+            <>
+              <Separator orientation="vertical" className="mx-2 my-auto h-4" />
+              <DemoSwitcher demos={demos} active={active} onActive={setActive} />
+            </>
+          )}
         </div>
       </TopRowActions>
-      {/* Only the demos centre, so the toolbar never moves with them. */}
-      <div className="flex flex-1 flex-col justify-center py-7">
-        <section aria-label="Preview" className="flex flex-col text-foreground">
+      {/* The stage fills the room under the top row, 80 under it and 40 above the foot. */}
+      <div className="flex flex-1 flex-col pt-10 pb-10">
+        <section aria-label="Preview" className="flex min-h-80 flex-1 flex-col text-foreground">
           <div
             ref={frame}
             data-demo-stage=""
@@ -294,7 +365,16 @@ function Workbench({
               // each side (2 by tileRoom). A demo with no named rows at all
               // is one tile: the stage itself, its demo centred, 64 above and
               // below it, where a named tile's demo starts (16, the name, 32).
-              "mx-auto flex flex-col gap-6 [--stage-room:--spacing(8.5)] not-has-[[data-slot=demo-row]]:items-center not-has-[[data-slot=demo-row]]:rounded-xl not-has-[[data-slot=demo-row]]:border not-has-[[data-slot=demo-row]]:border-border not-has-[[data-slot=demo-row]]:px-4 not-has-[[data-slot=demo-row]]:py-16",
+              "mx-auto flex flex-1 flex-col justify-center gap-6 [--stage-room:--spacing(20.5)] not-has-[[data-slot=demo-row]]:items-center not-has-[[data-slot=demo-row]]:rounded-xl not-has-[[data-slot=demo-row]]:border not-has-[[data-slot=demo-row]]:border-border not-has-[[data-slot=demo-row]]:p-10",
+              // One demo at a time: before the page runs, a row's later
+              // siblings hide; after, every demo but the picked one.
+              "not-data-ready:[&_[data-slot=demo-row]~[data-slot=demo-row]]:hidden data-ready:[&_[data-stage-row]:not([data-stage-active])]:hidden",
+              // The shown demo is the stage: it fills the room, 40 padding,
+              // the demo centred both ways, its name in the switcher instead.
+              // A column that holds the demos stretches with them.
+              "[&_:has(>[data-slot=demo-row])]:flex [&_:has(>[data-slot=demo-row])]:flex-1 [&_:has(>[data-slot=demo-row])]:flex-col",
+              "[&_[data-slot=demo-row]:not([data-slot=demo-row]_*)]:flex-1 [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)]:p-10 [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>p]:sr-only",
+              "[&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:flex-1 [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:content-center [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:items-center [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:justify-center [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:py-0",
               tileStack,
               width === "wide"
                 ? "w-[calc(var(--stage-max)+var(--stage-room))] shrink-0 max-md:w-full max-md:max-w-[calc(var(--stage-phone)+var(--stage-room))] max-md:shrink"

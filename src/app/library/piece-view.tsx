@@ -14,13 +14,10 @@ import { Workbench } from "./workbench"
 type Neighbour = { href: string; name: string }
 
 // One piece page, a column of the page's width centred in the panel and as
-// tall as the panel's body: the stage (its toolbar at the top, the demos
-// centred top to bottom in the space under it), a page's lab, then the
-// previous and next pieces at the body's foot. Taller than the body, it
-// starts under the top row and scrolls. No visible heading: the top row's breadcrumb names the page,
-// and an h1 stays for screen readers. With an intro, the page's quiet line
-// (rule 13) sits first, 40 above the stage. Copy prompt and Install sit in
-// the top row.
+// tall as the panel's body: the one stage (its controls in the top row, one
+// demo at a time), a page's lab, then the previous and next pieces at the
+// foot. No visible heading or line: the breadcrumb names the page, and the
+// h1 and the line stay for screen readers (rule 13).
 function PieceView({
   previewHref,
   file,

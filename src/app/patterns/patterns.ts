@@ -94,7 +94,7 @@ const rules: Rule[] = [
   {
     number: 13,
     title: "One page skeleton",
-    rule: "Every screen in an app is laid out the same way, so nothing moves between pages. Every page has the Page Header top row, and content starts under it. No title in the panel: the breadcrumb names the page. The top row holds only the page's buttons, at its end: no line of text above the content. One gutter on every page, 5% of the window (24px to 96px), never extra padding of a page's own. Sections sit 40px apart, each headed 13px medium with its quiet line 4px under. Reading text sits in one 600px column on the gutter, never centred. A preview or stage takes the content's full width with 12px corners. Index pages use one tile everywhere, named, with no caption.",
+    rule: "Every screen in an app is laid out the same way, so nothing moves between pages. Every page has the Page Header top row, and content starts under it. No title in the panel: the breadcrumb names the page. The top row holds only the page's buttons, at its end: no line of text above the content. One gutter on every page, 5% of the window (24px to 96px), never extra padding of a page's own. Sections sit 40px apart, each headed 13px medium with its quiet line 4px under. Reading text sits in one 600px column on the gutter, never centred. A preview or stage takes the content's full width with 12px corners; a piece page has one stage that fills the panel's height, showing one demo at a time, picked in the top row. Index pages use one tile everywhere, named, with no caption.",
     check: "Opened one after another, any two pages keep the top row, the first line, the left edge and the gap between sections in the same place.",
   },
 ]

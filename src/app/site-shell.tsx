@@ -204,6 +204,8 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
     <div className="h-dvh">
       <AppShell
         id="site"
+        // The page column fills the panel's height, so a piece's one stage can too.
+        className="[&_[data-slot=app-shell-content]:has(>[data-slot=page-column])]:flex-1"
         brand={{ name: "António", mark: (
             <span className="flex size-7 items-center justify-center">
               <AntonioMark />
