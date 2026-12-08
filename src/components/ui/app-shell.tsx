@@ -1396,8 +1396,10 @@ function AppShell({
   foldBelow?: number
   // Added: the panel's padding. "compact", the default since 5 Dec, is 24
   // up to a 1680 window and 40 from there; "default" is 40 from 768 (its
-  // name kept so apps that set it keep working). A phone is 16 either way.
-  gutter?: "default" | "compact"
+  // name kept so apps that set it keep working). "fluid" is 5% of the
+  // window from 768, never under 24 or over 96 (96 at 1920, 72 at 1440).
+  // A phone is 16 whichever is set.
+  gutter?: "default" | "compact" | "fluid"
   // Strip: whether a closable aside shows; open unless set.
   asideOpen?: boolean
   onAsideOpenChange?: (open: boolean) => void
@@ -1496,6 +1498,7 @@ function AppShell({
   // it; the stored value names the toggle once hydrated.
   const canFold = foldable
   const compact = gutter === "compact"
+  const fluid = gutter === "fluid"
   const storedFold = React.useSyncExternalStore(subscribeFold, () => (canFold ? readFold(id) : null), () => null)
   // The docked aside's room in the fold's sum, while it shows from 1024.
   const asideRoom =
@@ -1708,7 +1711,11 @@ function AppShell({
       className={cn(
         "relative shrink-0 pt-3",
         "px-4 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))]",
-        compact ? "@3xl/app-shell:px-6 @3xl/app-shell:pb-6 @wide/app-shell:px-10 @wide/app-shell:pb-10" : "@3xl/app-shell:px-10 @3xl/app-shell:pb-10",
+        fluid
+          ? "@3xl/app-shell:px-(--gutter-fluid) @3xl/app-shell:pb-(--gutter-fluid)"
+          : compact
+            ? "@3xl/app-shell:px-6 @3xl/app-shell:pb-6 @wide/app-shell:px-10 @wide/app-shell:pb-10"
+            : "@3xl/app-shell:px-10 @3xl/app-shell:pb-10",
         dockLayout && "pb-3"
       )}
     >
@@ -1851,9 +1858,11 @@ function AppShell({
           data-scrolled={scrolled || undefined}
           className={cn(
             "shrink-0 border-b border-transparent px-4 pt-4 pb-2.75 transition-colors duration-quick ease-even data-scrolled:border-border motion-reduce:transition-none @3xl/app-shell:pb-3.75",
-            compact
-              ? "@3xl/app-shell:px-6 @3xl/app-shell:pt-6 @wide/app-shell:px-10 @wide/app-shell:pt-10"
-              : "@3xl/app-shell:px-10 @3xl/app-shell:pt-10",
+            fluid
+              ? "@3xl/app-shell:px-(--gutter-fluid) @3xl/app-shell:pt-(--gutter-fluid)"
+              : compact
+                ? "@3xl/app-shell:px-6 @3xl/app-shell:pt-6 @wide/app-shell:px-10 @wide/app-shell:pt-10"
+                : "@3xl/app-shell:px-10 @3xl/app-shell:pt-10",
             // Before the measure: a row that holds only the aside's toggle stays out where it has none.
             !header && aside && !aside.closable && "@5xl/app-shell:hidden"
           )}
@@ -1886,12 +1895,12 @@ function AppShell({
         <div
           className={cn(
             "flex min-h-full flex-col px-4",
-            compact ? "@3xl/app-shell:px-6 @wide/app-shell:px-10" : "@3xl/app-shell:px-10",
+            fluid ? "@3xl/app-shell:px-(--gutter-fluid)" : compact ? "@3xl/app-shell:px-6 @wide/app-shell:px-10" : "@3xl/app-shell:px-10",
             footer ? "pb-3 @3xl/app-shell:pb-6" : dockLayout ? "pb-4" : "pb-[calc(--spacing(4)+env(safe-area-inset-bottom))]",
-            !footer && (compact ? "@3xl/app-shell:pb-6 @wide/app-shell:pb-10" : "@3xl/app-shell:pb-10"),
+            !footer && (fluid ? "@3xl/app-shell:pb-(--gutter-fluid)" : compact ? "@3xl/app-shell:pb-6 @wide/app-shell:pb-10" : "@3xl/app-shell:pb-10"),
             header || asideButton || asideToggle
               ? "pt-3 @3xl/app-shell:pt-6"
-              : cn("pt-4", compact ? "@3xl/app-shell:pt-6 @wide/app-shell:pt-10" : "@3xl/app-shell:pt-10")
+              : cn("pt-4", fluid ? "@3xl/app-shell:pt-(--gutter-fluid)" : compact ? "@3xl/app-shell:pt-6 @wide/app-shell:pt-10" : "@3xl/app-shell:pt-10")
           )}
         >
           <div

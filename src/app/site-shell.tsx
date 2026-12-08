@@ -204,7 +204,11 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
     <div className="h-dvh">
       <AppShell
         id="site"
-        brand={{ name: "António", mark: <AntonioMark />, href: "/", menu: <SiteMarkMenu /> }}
+        brand={{ name: "António", mark: (
+            <span className="flex size-7 items-center justify-center">
+              <AntonioMark />
+            </span>
+          ), href: "/", menu: <SiteMarkMenu /> }}
         nav={nav}
         navLabel="Sections"
         stripEnd={<ThemeToggle />}
@@ -227,8 +231,8 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
         scrollRef={viewport}
         // Get started lays itself out on the whole panel (Split Layout).
         contentAlign={pathname === "/get-started" ? "fill" : "top"}
-        // 40 from 768 on every page: the page skeleton's one gutter.
-        gutter="default"
+        // 5% of the window from 768 (96 at 1920, 72 at 1440): the page skeleton's one gutter.
+        gutter="fluid"
         // One page skeleton (rule 13): every page has the top row, empty or
         // not, so content starts at the same height everywhere. Get started
         // fills the panel (Split Layout) and has none.
