@@ -100,7 +100,9 @@ function PieceView({
         {bottom ?? (
           <>
             <ShowCode code={code} previewHref={previewHref} />
-            {reference}
+            {/* Lists under the stage sit in the same 768 column as the
+                cards at the foot, as on Library pages. */}
+            {reference && <div className={specColumn}>{reference}</div>}
           </>
         )}
 
