@@ -2,6 +2,14 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.7.2
+
+8 December 2026
+
+### Fixed
+
+- **App Shell**: Group rows in the sidebar take the hover highlight like every other row, and the whole sidebar tree scrolls as one list.
+
 ## 3.7.1
 
 8 December 2026
