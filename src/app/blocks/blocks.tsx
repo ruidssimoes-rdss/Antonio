@@ -585,6 +585,7 @@ const order = [
   "Onboarding checklist",
   "Table with filters",
   "Dashboard header",
+  "Today",
   "Right panels",
   "Empty states",
   "Questionnaire",
@@ -602,9 +603,13 @@ const order = [
   "Footer",
   "Portfolio home",
   "Project page",
+  "Editorial page",
 ]
 
-blocks.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name))
+// Group first, then the order above. A block missing from the list goes last
+// in its own group, so its group never splits into two runs in the sidebar.
+const rank = (name: string) => (order.includes(name) ? order.indexOf(name) : order.length)
+blocks.sort((a, b) => blockGroups.indexOf(a.group) - blockGroups.indexOf(b.group) || rank(a.name) - rank(b.name))
 
 export { blocks, blockGroups, getBlock }
 export type { Block }
