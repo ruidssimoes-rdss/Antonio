@@ -19,7 +19,7 @@ export default function Changelog() {
   const days = readChangelog()
   return (
     <PageTransition>
-      <main data-page-content className="w-full max-w-150 pb-24">
+      <main data-page-content className="mx-auto w-full max-w-150 pb-24">
         <PageIntro title="Changelog">
           A <AiSparkleFilledIcon aria-label="sparkle" className="inline size-3 -translate-y-px text-cobalt" /> marks a new
           page and a <span aria-label="dot" role="img" className="inline-block size-1.5 -translate-y-0.5 rounded-full bg-cobalt" />{" "}

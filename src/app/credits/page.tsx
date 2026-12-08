@@ -68,7 +68,7 @@ export default function Credits() {
   const { intro, groups, licences } = readCredits()
   return (
     <PageTransition>
-      <main data-page-content className="w-full max-w-150 pb-24">
+      <main data-page-content className="mx-auto w-full max-w-150 pb-24">
         <PageIntro title="Credits">{intro}</PageIntro>
         <div className="flex flex-col gap-10">
           {groups.map((group) => (
