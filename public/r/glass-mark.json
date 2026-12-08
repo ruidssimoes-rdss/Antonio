@@ -23,7 +23,7 @@
     "changes": [
       {
         "date": "2026-12-08",
-        "version": "3.3.0",
+        "version": "3.4.0",
         "kind": "Updated",
         "text": "Now drawn in about 3,200 dots, one grey per pill. The pointer pushes them and they spring home; a press throws them out and they gather back into the mark. Same props as before."
       },
@@ -31,7 +31,7 @@
         "date": "2026-12-04",
         "version": "2.0.0",
         "kind": "New",
-        "text": "the António mark as five lit glass pills that follow the pointer (`npx antonio-ui add glass-mark`)."
+        "text": "The António mark as five lit glass pills that follow the pointer."
       }
     ]
   }

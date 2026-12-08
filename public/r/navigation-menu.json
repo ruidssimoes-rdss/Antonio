@@ -31,7 +31,7 @@
         "date": "2026-12-06",
         "version": "3.1.0",
         "kind": "Fixed",
-        "text": "The panel glides between items using `translate`, so it never animates `top` or `left`."
+        "text": "Shadows removed or switched to `--paper-shadow`, to match the other surfaces."
       }
     ]
   }

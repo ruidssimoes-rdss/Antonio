@@ -63,20 +63,6 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "3.7.0",
-    "changes": [
-      {
-        "date": "2026-12-05",
-        "version": "3.0.0",
-        "kind": "Updated",
-        "text": "kind G edits its Properties in an Inspector, Beach as text and Instructor as a choice; a past lesson shows them read-only."
-      },
-      {
-        "date": "2026-12-02",
-        "version": "0.1.0",
-        "kind": "New",
-        "text": "a block of side panels beside a bookings table."
-      }
-    ]
+    "release": "3.7.0"
   }
 }

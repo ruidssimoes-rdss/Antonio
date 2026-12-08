@@ -27,19 +27,13 @@
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "New",
-        "text": "`ChartArea` for area charts, stacked bars with `stackId` and `corners=\"none\"` on `ChartBar`, and `ChartStrip`, a whole split into its parts on one bar."
-      },
-      {
-        "date": "2026-12-05",
-        "version": "3.0.0",
-        "kind": "Updated",
-        "text": "on the matrix type, a column one square across widens to fill its room, so 53 weeks run the card's full width."
+        "text": "`ChartArea` for area charts, stacked bars with `stackId`, and `ChartStrip`, a whole split into its parts on one bar."
       },
       {
         "date": "2026-12-03",
         "version": "1.0.0",
         "kind": "New",
-        "text": "`ChartMatrix`, a dot matrix chart, and two more chart colours (`--chart-6`, `--chart-7`)."
+        "text": "`ChartMatrix`, a dot matrix chart, and two more chart colours."
       }
     ]
   }

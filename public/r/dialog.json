@@ -24,6 +24,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.7.0"
+    "release": "3.7.0",
+    "changes": [
+      {
+        "date": "2026-12-06",
+        "version": "3.1.0",
+        "kind": "Fixed",
+        "text": "Fade only over the scrim, `150ms` in and `100ms` out, and reverse smoothly when reopened mid-close."
+      }
+    ]
   }
 }

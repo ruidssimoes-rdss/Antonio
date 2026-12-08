@@ -26,25 +26,13 @@
         "date": "2026-12-07",
         "version": "3.2.0",
         "kind": "Updated",
-        "text": "In a narrow place, such as a phone or half of a Split Layout, the squares shrink below `cellSize` so all seven days fit beside the month names."
-      },
-      {
-        "date": "2026-12-06",
-        "version": "3.1.0",
-        "kind": "Updated",
-        "text": "`from` and `until` show a fixed span in place of `weeks` (a quarter, say): days outside it are blank, days after today are quiet tiles at half the empty fill that take no tooltip, focus or select, and the summary counts only days lived. `todayLook=\"dither\"` marks today with a `2px` ring of `1px` checks in the brand and its faint level instead of the `2px` text colour ring."
-      },
-      {
-        "date": "2026-12-06",
-        "version": "3.1.0",
-        "kind": "Updated",
-        "text": "`describe` gives every day up to today a Tooltip on hover, keyboard focus and tap (Escape closes it); the grid becomes one Tab stop with arrow keys by day and week and Home and End along the row, each day reads its own name (`labels.day`), and `onDaySelect` runs on click, Enter and Space. `align=\"days\"` centres the seven day columns in the width given, with month names hanging to their left. Without these props nothing changes."
+        "text": "In a narrow place the squares shrink below `cellSize`, so all seven days fit."
       },
       {
         "date": "2026-12-06",
         "version": "3.1.0",
         "kind": "New",
-        "text": "Days of activity as a vertical calendar: seven day columns, one row per week oldest first, month names beside the rows, four levels plus empty, today ringed inside its square, a Less to More legend or an `empty` line. `28px` squares by default (`cellSize`)."
+        "text": "Days of activity as a vertical calendar, with four levels plus empty and today ringed. `from` and `until` show a fixed span, `describe` gives each day a Tooltip and keyboard moves, and `onDaySelect` runs on click, Enter and Space."
       }
     ]
   }

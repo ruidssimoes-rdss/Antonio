@@ -24,14 +24,6 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "3.7.0",
-    "changes": [
-      {
-        "date": "2026-12-05",
-        "version": "3.0.0",
-        "kind": "New",
-        "text": "setup progress and six steps in a vertical Stepper, the current step with its action and Skip, and a done message at the end."
-      }
-    ]
+    "release": "3.7.0"
   }
 }

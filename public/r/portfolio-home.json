@@ -26,7 +26,7 @@
         "date": "2026-12-06",
         "version": "3.1.0",
         "kind": "New",
-        "text": "Site block for a personal front page with a `440px` column (Orb, bio, links) and Screen Stage project tiles."
+        "text": "A site block for a personal front page with a bio, links and project tiles."
       }
     ],
     "assets": [

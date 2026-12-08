@@ -28,7 +28,7 @@
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "New",
-        "text": "`scrub` with `label`, to drag the label and change the value, `2px` a step, Shift for ten steps and Alt for a tenth."
+        "text": "`scrub` with `label`, to drag the label and change the value."
       }
     ]
   }

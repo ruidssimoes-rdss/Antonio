@@ -27,7 +27,7 @@
         "date": "2026-12-07",
         "version": "3.2.0",
         "kind": "Updated",
-        "text": "`look=\"tray\"` sets the buttons apart on one secondary fill, `4px` in and `4px` apart; an outline button sits raised on the page colour and ghost buttons darken the tray on hover. On touch each button reaches `44px` tall."
+        "text": "`look=\"tray\"` sets the buttons on one secondary fill, `4px` in and `4px` apart, `44px` tall on touch."
       }
     ]
   }

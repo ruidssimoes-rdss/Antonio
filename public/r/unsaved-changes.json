@@ -28,14 +28,6 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "3.7.0",
-    "changes": [
-      {
-        "date": "2026-12-05",
-        "version": "3.0.0",
-        "kind": "New",
-        "text": "a form with no Save button until something changes, then a bar with the change count, Reset and Save. The count opens every change, old value beside new."
-      }
-    ]
+    "release": "3.7.0"
   }
 }

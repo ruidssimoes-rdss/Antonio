@@ -31,14 +31,14 @@
       {
         "date": "2026-12-07",
         "version": "3.2.0",
-        "kind": "Updated",
-        "text": "On a phone the page dots take only the room between the arrows, so pages share dots sooner and the strip never runs under its neighbours."
+        "kind": "Fixed",
+        "text": "On a phone the page dots never run under the arrows."
       },
       {
         "date": "2026-12-06",
         "version": "3.1.0",
         "kind": "New",
-        "text": "A long read as numbered pages in the app panel, in three views: `spread` (two facing pages `12px` apart), `single` (one page at `640px`) and `continuous`. A spread shows from a `1000px` panel and never with pages under `440px`. Turns with the arrow keys, a swipe or the folio in a `150ms` cross fade, on a ground with a faint grain, and moves focus to the new page's heading. `PagedReaderOptions` and `PagedReaderGridButton` sit in App Shell's top strip."
+        "text": "A long read as numbered pages in the app panel, as a two-page `spread`, a `single` page or `continuous`, turned with the arrow keys, a swipe or the folio."
       }
     ]
   }

@@ -13,14 +13,6 @@
   ],
   "type": "registry:file",
   "meta": {
-    "release": "3.7.0",
-    "changes": [
-      {
-        "date": "2026-12-01",
-        "version": "0.1.0",
-        "kind": "New",
-        "text": "lists which António files in your app you have edited."
-      }
-    ]
+    "release": "3.7.0"
   }
 }

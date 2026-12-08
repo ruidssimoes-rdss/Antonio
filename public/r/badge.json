@@ -26,8 +26,8 @@
       {
         "date": "2026-12-05",
         "version": "3.0.0",
-        "kind": "Updated",
-        "text": "`tone=\"neutral\"`, a quiet grey for a settled state such as Refunded or Waitlist."
+        "kind": "New",
+        "text": "`tone=\"neutral\"`, a quiet grey for a settled state."
       }
     ]
   }

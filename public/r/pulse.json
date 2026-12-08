@@ -25,14 +25,8 @@
       {
         "date": "2026-12-06",
         "version": "3.1.0",
-        "kind": "Updated",
-        "text": "`pressable` makes it answer a click, Enter or Space: the outline wobbles like jelly from the pressed side, a spray of dots flies off, and it settles back into its state within about `1s`. Off by default, still under reduced motion."
-      },
-      {
-        "date": "2026-12-06",
-        "version": "3.1.0",
         "kind": "New",
-        "text": "Live assistant state indicator in seven states (`idle`, `listening`, `thinking`, `searching`, `speaking`, `done`, `error`) at `20px`, `28px`, `64px` or any size. Renders a dot sphere below `48px` and an Orb surrounded by a reactive dot field from `48px` up. Supports voice `level`, announces state changes to screen readers, and pauses off screen, in hidden tabs and under reduced motion."
+        "text": "A live assistant state indicator in seven states (`idle`, `listening`, `thinking`, `searching`, `speaking`, `done`, `error`) at any size. `pressable` makes it answer a press."
       }
     ]
   }

@@ -28,7 +28,7 @@
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "New",
-        "text": "the Day and Night switch as a piece (`npx antonio-ui add theme-toggle`), the new theme growing as a circle from the button in `400ms`."
+        "text": "The Day and Night switch as a piece, the new theme growing as a circle from the button in `400ms`."
       }
     ]
   }

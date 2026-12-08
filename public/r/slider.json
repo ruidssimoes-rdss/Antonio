@@ -27,13 +27,13 @@
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "Breaking",
-        "text": "removed. Use Slider with two values and `minGap` (`npx antonio-ui add slider`)."
+        "text": "Removed. Use Slider with two values and `minGap`."
       },
       {
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "New",
-        "text": "`minGap` keeps two thumbs a set distance apart and pushes the other thumb on arrow keys."
+        "text": "`minGap` keeps two thumbs a set distance apart."
       }
     ]
   }

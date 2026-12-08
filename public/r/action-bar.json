@@ -21,14 +21,6 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.7.0",
-    "changes": [
-      {
-        "date": "2026-12-05",
-        "version": "3.0.0",
-        "kind": "New",
-        "text": "`summary` replaces the count with a control of your own, and `closeButton={false}` hides the close button."
-      }
-    ]
+    "release": "3.7.0"
   }
 }

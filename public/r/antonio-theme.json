@@ -24,27 +24,33 @@
     "changes": [
       {
         "date": "2026-12-08",
-        "version": "3.3.0",
+        "version": "3.5.0",
         "kind": "New",
-        "text": "New roles for the colour profile: `--sunken` wells with `--on-sunken` for what sits in them, hover and press steps for Primary and filled controls, `--disabled` and `--disabled-foreground`, `--border-subtle`, and a tint and edge for each status colour and for cobalt (`--success-subtle`, `--destructive-border` and so on). Button, Badge and Tabs use them. Transparent controls hover at 6% in Day and 11% in Night, the Night panel is `#111111` and the dialog backdrop is deeper (40% Day, 60% Night)."
+        "text": "New roles for the colour profile: `--sunken` wells with `--on-sunken`, hover and press steps for Primary and filled controls, `--disabled` and `--disabled-foreground`, `--border-subtle`, and a tint and edge for each status colour and for cobalt (`--success-subtle`, `--destructive-border` and so on). Button, Badge and Tabs use them."
       },
       {
         "date": "2026-12-08",
-        "version": "3.3.0",
+        "version": "3.5.0",
         "kind": "Updated",
-        "text": "A new colour profile. The greys are neutral. Fills, hovers and borders are see-through black in Day and white in Night, so they sit cleanly on any surface. In Night, App Shell's panel sits on a near-black frame (`#050505`), the Night page is `#0b0b0b` and Night text goes up to `#efefef`. Red, green and amber are redrawn, each at 4.5:1 or more as text."
+        "text": "Transparent controls hover at 6% in Day and 11% in Night, the Night panel is `#111111` and the dialog backdrop is deeper (40% Day, 60% Night)."
+      },
+      {
+        "date": "2026-12-08",
+        "version": "3.4.0",
+        "kind": "Updated",
+        "text": "A new colour profile. The greys are neutral, and fills, hovers and borders are see-through black in Day and white in Night, so they sit cleanly on any surface. Night text goes up to `#efefef`, and in Night App Shell's panel sits on a near-black frame (`#050505`). Red, green and amber are redrawn, each at 4.5:1 or more as text."
       },
       {
         "date": "2026-12-07",
         "version": "3.2.0",
         "kind": "Updated",
-        "text": "`--font-sans` and `--font-mono` end in the system's own sans and mono, so text never falls back to a serif when the fonts are not loaded."
+        "text": "`--font-sans` and `--font-mono` end in the system's own fonts, so text never falls back to a serif."
       },
       {
-        "date": "2026-11-26",
+        "date": "2026-12-02",
         "version": "0.1.0",
         "kind": "New",
-        "text": "the warm grey scale, Day and Night, the type scale and `28px` controls."
+        "text": "Day and Night, the type scale and `28px` controls, with `brand.css` for your own accent."
       }
     ]
   }

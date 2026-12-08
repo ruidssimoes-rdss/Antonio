@@ -25,7 +25,7 @@
         "date": "2026-12-07",
         "version": "3.2.0",
         "kind": "New",
-        "text": "a fixed-shape place for a picture, a film or a cutout (`square`, `4:5`, `4:3`, `16:9`). Empty, it is a muted placeholder with a hairline and `12px` corners."
+        "text": "A fixed-shape place for a picture, a film or a cutout (`square`, `4:5`, `4:3`, `16:9`), with a muted placeholder when empty."
       }
     ]
   }

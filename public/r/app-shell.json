@@ -48,67 +48,43 @@
         "date": "2026-12-06",
         "version": "3.1.0",
         "kind": "Updated",
-        "text": "Grouped sidebar sections fold under their own row (one group open at a time, current page first), and the folded flyout lists pages under group titles."
-      },
-      {
-        "date": "2026-12-06",
-        "version": "3.1.0",
-        "kind": "Updated",
-        "text": "`contentAlign=\"fill\"` gives the page the whole panel with no padding and no shell scroll, and `stripActions` puts a page's own actions in the top strip before its end, on a phone too."
+        "text": "Grouped sidebar sections fold under their own row. `contentAlign=\"fill\"` gives the page the whole panel, and `stripActions` puts a page's own actions in the top strip."
       },
       {
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "Breaking",
-        "text": "the Rail look is gone, with `account`, `title`, `defaultSidebarOpen` and `sidebarContent`. Phone layouts are the menu button (default) and `dock`."
+        "text": "The Rail look is gone, with `account`, `title`, `defaultSidebarOpen` and `sidebarContent`. Phone layouts are the menu button (default) and `dock`."
       },
       {
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "New",
-        "text": "`onSearch` opens your own command palette from Search and `⌘K`; `floating` places a bar over the foot of the content, `12px` above the edge and clear of its scroll; `asideSheetOpen` with `onAsideSheetOpenChange` opens the aside's Sheet below `1024px` from your own controls."
-      },
-      {
-        "date": "2026-12-05",
-        "version": "3.0.0",
-        "kind": "New",
-        "text": "`foldBelow` sets the window width below which the sidebar starts folded, and `gutter` sets the panel's padding."
+        "text": "`onSearch` opens your own command palette, `floating` places a bar over the foot of the content, `foldBelow` and `gutter` set the fold and the padding, and `breadcrumb` puts the trail in the top strip."
       },
       {
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "Updated",
-        "text": "the sidebar starts folded when keeping it open would leave the content under `1000px`, the docked aside counted (was below a `1280px` window), and the panel pads `24px` up to `1680px` and `40px` from there (was `40px` from `768px`). `gutter=\"default\"` keeps the old padding."
-      },
-      {
-        "date": "2026-12-05",
-        "version": "3.0.0",
-        "kind": "Updated",
-        "text": "the pages say where to start a screen, that the panel pads itself, and that a part of the panel is a `section` card, never a box inside a box."
-      },
-      {
-        "date": "2026-12-05",
-        "version": "3.0.0",
-        "kind": "Updated",
-        "text": "a page's trail and view switcher sit in the top strip through `breadcrumb`, and the panel no longer repeats them. On a phone the strip shows the last part, the switcher included."
+        "text": "The sidebar starts folded when keeping it open would leave the content under `1000px`, and the panel pads `24px` up to `1680px`."
       },
       {
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "Fixed",
-        "text": "no hydration warning at phone width when the sidebar starts folded."
+        "text": "No hydration warning at phone width when the sidebar starts folded."
       },
       {
         "date": "2026-12-04",
         "version": "2.0.0",
         "kind": "Breaking",
-        "text": "Strip has a new top bar and a section tree in the sidebar, `224px` wide (was `256px`), folded by default below `1280px`. `sidebarContent` now works with Rail only."
+        "text": "Strip has a new top bar and a section tree in the sidebar, `224px` wide (was `256px`), folded by default below `1280px`."
       },
       {
         "date": "2026-12-04",
         "version": "2.0.0",
         "kind": "New",
-        "text": "a top bar with breadcrumb and centred `⌘K` search, a section tree that folds to an icon rail, and `brand.menu` for right-click actions on the logo."
+        "text": "A top bar with breadcrumb and centred `⌘K` search, a section tree that folds to an icon rail, and `brand.menu` for actions on the logo."
       }
     ]
   }

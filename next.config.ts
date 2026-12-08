@@ -17,7 +17,11 @@ const nextConfig: NextConfig = {
       ["/library/slide-to-confirm", "/motion/slide-to-confirm"],
       ["/library/questionnaire", "/blocks/questionnaire"],
     ];
+    // The Changelog left the site: its old addresses open CHANGELOG.md in the repo.
+    const changelog = "https://github.com/ruidssimoes-rdss/antonio/blob/main/CHANGELOG.md";
     return [
+      { source: "/changelog", destination: changelog, permanent: false },
+      { source: "/changelog.md", destination: changelog, permanent: false },
       { source: "/foundations/motion", destination: "/motion/curves-and-timings", permanent: true },
       { source: "/foundations/type", destination: "/foundations/text", permanent: true },
       { source: "/foundations/type.md", destination: "/foundations/text.md", permanent: true },

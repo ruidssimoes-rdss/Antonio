@@ -25,9 +25,9 @@
     "changes": [
       {
         "date": "2026-12-08",
-        "version": "3.3.0",
+        "version": "3.6.0",
         "kind": "New",
-        "text": "a guided walk through a screen, one step at a time. Each step is a `320px` card on the popover paper pointing at a part of the screen, with the scrim over the rest and a cut-out ring round the part. A step with no target, or a hidden one, sits in the middle. Esc skips, the arrows go back and next, and below `768px` the card docks to the bottom. Every label is a prop."
+        "text": "A guided walk through a screen, one step at a time. Each step is a `320px` card pointing at a part of the screen, with the scrim over the rest and a cut-out ring round the part. A step with no target sits in the middle. Esc skips, the arrows go back and next, and below `768px` the card docks to the bottom. Every label is a prop."
       }
     ]
   }

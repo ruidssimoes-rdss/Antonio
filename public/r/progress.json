@@ -24,12 +24,6 @@
         "version": "2.0.0",
         "kind": "Breaking",
         "text": "`value` must be a number. Use Spinner when the end is unknown."
-      },
-      {
-        "date": "2026-12-04",
-        "version": "2.0.0",
-        "kind": "Updated",
-        "text": "fills its row, with an `8px` label gap and a `150ms` width transition."
       }
     ]
   }

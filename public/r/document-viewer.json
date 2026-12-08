@@ -26,22 +26,22 @@
     "release": "3.7.0",
     "changes": [
       {
-        "date": "2026-12-05",
-        "version": "3.0.0",
-        "kind": "New",
-        "text": "`marks`, `activeMark` and `onMarkSelect` draw boxes over a page, scroll the active one into view and make each box pressable."
+        "date": "2026-12-06",
+        "version": "3.1.0",
+        "kind": "Updated",
+        "text": "Long file names are cut in the middle, so extensions stay visible."
       },
       {
         "date": "2026-12-05",
         "version": "3.0.0",
-        "kind": "Updated",
-        "text": "the Library page shows marks, two lines that differ, picked with a press."
+        "kind": "New",
+        "text": "`marks`, `activeMark` and `onMarkSelect` draw pressable boxes over a page."
       },
       {
         "date": "2026-12-03",
         "version": "1.0.0",
         "kind": "New",
-        "text": "a document's pages under a pinned toolbar with zoom from `50%` to `300%`, rotate and full screen."
+        "text": "A document's pages under a pinned toolbar, with zoom from `50%` to `300%`, rotate and full screen."
       }
     ]
   }

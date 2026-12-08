@@ -23,7 +23,7 @@
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "Updated",
-        "text": "`kind` (first-run, no-results, filtered, error, no-access, done) and `size` (page, card, inline). The new `tile` media holds the icon in a `40px` tile coloured by its kind (`48px` at page size, `24px` inline), and `tone` sets the colour by hand."
+        "text": "`kind` and `size`, with a `tile` for the icon coloured by its kind."
       }
     ]
   }

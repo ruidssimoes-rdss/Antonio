@@ -26,10 +26,22 @@
     "release": "3.7.0",
     "changes": [
       {
+        "date": "2026-12-06",
+        "version": "3.1.0",
+        "kind": "Fixed",
+        "text": "Shadows removed or switched to `--paper-shadow`, to match the other surfaces."
+      },
+      {
+        "date": "2026-12-06",
+        "version": "3.1.0",
+        "kind": "Fixed",
+        "text": "Reverse smoothly when reopened mid-close instead of restarting."
+      },
+      {
         "date": "2026-12-04",
         "version": "2.0.0",
         "kind": "Updated",
-        "text": "no beak, a `6px` trigger offset, and a `300ms` open delay with instant moves between neighbouring tooltips."
+        "text": "No beak, a `6px` trigger offset, and a `300ms` open delay with instant moves between neighbours."
       }
     ]
   }

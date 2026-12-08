@@ -455,7 +455,8 @@ items.push({
 })
 // What changed, per item, from CHANGELOG.md: the lines whose piece name is
 // the item's title (or one of a comma list of names), newest first, with
-// their day, group and release. The installer's update shows the ones newer
+// their release, its day (the line under each "## x.y.z" heading, the last
+// day when it spans several) and group. The installer's update shows the ones newer
 // than the day the app last took the item. They ride in each item's meta,
 // in public/r only: the index stays as it was.
 function changesByItem() {
@@ -477,15 +478,18 @@ function changesByItem() {
   let version = null
   let kind = null
   for (const line of read("CHANGELOG.md").split("\n")) {
-    const day = line.match(/^## (\d{1,2}) (\w+) (\d{4})$/)
-    if (day) {
-      date = `${day[3]}-${String(months[day[2]]).padStart(2, "0")}-${day[1].padStart(2, "0")}`
-      version = null
+    const release = line.match(/^## (\d+\.\d+\.\d+)$/)
+    if (release) {
+      version = release[1]
+      date = null
       kind = null
       continue
     }
-    const release = line.match(/^Version (\d+\.\d+\.\d+)$/)
-    if (release) version = release[1]
+    const day = !date && version && line.match(/(\d{1,2}) (\w+) (\d{4})$/)
+    if (day && day[2] in months) {
+      date = `${day[3]}-${String(months[day[2]]).padStart(2, "0")}-${day[1].padStart(2, "0")}`
+      continue
+    }
     const group = line.match(/^### (\w+)/)
     if (group) kind = group[1]
     const entry = line.match(/^- \*\*([^*]+)\*\*: (.+)$/)

@@ -25,6 +25,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.7.0"
+    "release": "3.7.0",
+    "changes": [
+      {
+        "date": "2026-12-04",
+        "version": "2.0.0",
+        "kind": "Updated",
+        "text": "Submenus open `4px` clear of their parent."
+      }
+    ]
   }
 }

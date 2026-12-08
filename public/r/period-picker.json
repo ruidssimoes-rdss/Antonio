@@ -31,13 +31,13 @@
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "Fixed",
-        "text": "the period label is centred between the Previous and Next buttons, with the chevron at the right edge; the trigger keeps its `176px` width as it steps."
+        "text": "The label is centred and the trigger keeps its `176px` width."
       },
       {
         "date": "2026-12-03",
         "version": "1.0.0",
         "kind": "New",
-        "text": "step through months, quarters and years, or pick a custom range."
+        "text": "Step through months, quarters and years, or pick a custom range."
       }
     ]
   }

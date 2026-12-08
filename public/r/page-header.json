@@ -32,14 +32,8 @@
       {
         "date": "2026-12-05",
         "version": "3.0.0",
-        "kind": "New",
-        "text": "`size=\"display\"` on the title (`32px` on `36px`, wrapping instead of cut), and actions take `disabled`."
-      },
-      {
-        "date": "2026-12-05",
-        "version": "3.0.0",
         "kind": "Updated",
-        "text": "`look=\"toprow\"` holds the page's own Search and actions only; the Breadcrumb moves to App Shell."
+        "text": "`look=\"toprow\"` holds the page's own search and actions only; `size=\"display\"` for a large title."
       }
     ]
   }

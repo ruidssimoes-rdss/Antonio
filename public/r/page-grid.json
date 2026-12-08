@@ -27,14 +27,8 @@
       {
         "date": "2026-12-06",
         "version": "3.1.0",
-        "kind": "Updated",
-        "text": "`look=\"cover\"` lists parts as wide `16:9` covers the app draws, with `renderMeta` and `renderStatus` lines, a one-line title, a `2px` brand ring on the current one and 2, 3, 4 or 6 columns by width (6 from `896px`)."
-      },
-      {
-        "date": "2026-12-06",
-        "version": "3.1.0",
         "kind": "New",
-        "text": "The whole read as `3:4` thumbnails with numbers and titles, marking the current, done and folded pages, with an All or Folded filter and arrow key moves."
+        "text": "The whole read as `3:4` thumbnails marking current, done and folded pages; `look=\"cover\"` shows wide `16:9` covers instead."
       }
     ]
   }

@@ -22,7 +22,7 @@
         "date": "2026-12-07",
         "version": "3.2.0",
         "kind": "New",
-        "text": "the `440px` column for a small site, with parts breaking out to `680px` from `768px`; from `1680px` the whole column grows by a quarter, type included."
+        "text": "The `440px` column for a small site, with parts breaking out to `680px` from `768px`."
       }
     ]
   }

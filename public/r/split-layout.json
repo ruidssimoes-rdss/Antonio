@@ -22,7 +22,7 @@
         "date": "2026-12-06",
         "version": "3.1.0",
         "kind": "New",
-        "text": "Two cards side by side that fill the app panel, `12px` apart on the faint brand ground or the panel's own, with an optional `44px` foot card. `ratio` sets the widths (`1:1` default); below a `1000px` panel they stack (`stackOrder=\"end-first\"` puts the end card on top). Each card starts at the top or centres both ways (`align`). Get started now sits on it."
+        "text": "Two cards side by side that fill the app panel, `12px` apart, with an optional `44px` foot card. `ratio` sets the widths, and below a `1000px` panel they stack."
       }
     ]
   }

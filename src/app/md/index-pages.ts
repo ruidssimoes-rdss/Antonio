@@ -1,7 +1,6 @@
 // The .md copies of the pages that are not one entry of a section: the four
 // section overviews (/library.md, /foundations.md, /motion.md,
-// /blocks.md), Get started, the install guide, the Changelog and the
-// Credits. Each is made from the same source as its page, at build time.
+// /blocks.md), Get started, the install guide and the Credits. Each is made from the same source as its page, at build time.
 // /patterns.md has its own route beside the Patterns pages.
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
@@ -103,15 +102,11 @@ Page: ${siteUrl}/get-started/install
 `
 }
 
-// Fixed paths, so the build traces only these two files.
-function changelogMarkdown() {
-  return `${readFileSync(join(process.cwd(), "CHANGELOG.md"), "utf8").trimEnd()}\n\nPage: ${siteUrl}/changelog\n`
-}
-
+// A fixed path, so the build traces only this file.
 function creditsMarkdown() {
   return `${readFileSync(join(process.cwd(), "CREDITS.md"), "utf8").trimEnd()}\n\nPage: ${siteUrl}/credits\n`
 }
 
 const markdownResponse = (body: string) => new Response(body, { headers: { "Content-Type": "text/markdown; charset=utf-8" } })
 
-export { sectionMarkdown, getStartedMarkdown, installMarkdown, changelogMarkdown, creditsMarkdown, markdownResponse }
+export { sectionMarkdown, getStartedMarkdown, installMarkdown, creditsMarkdown, markdownResponse }

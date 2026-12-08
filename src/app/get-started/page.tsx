@@ -6,7 +6,6 @@ import { GlassMark } from "@/components/ui/glass-mark"
 import { Link } from "@/components/ui/link"
 import { SplitLayout } from "@/components/ui/split-layout"
 import { PageTransition } from "@/app/page-transition"
-import { latestRelease } from "@/lib/changelog"
 
 import { Commands } from "./commands"
 import { add, install, requirementsLine, siteUrl } from "./install"
@@ -18,28 +17,9 @@ export const metadata: Metadata = {
 
 // The docs home's first screen: two halves on Split Layout, on the panel's
 // own ground (12 in from its edge, 12 apart). Start, the mark on its own,
-// edge to edge. End, what António is, the install for agents and for you
-// and, at the foot, the latest release with a link to the Changelog; a
-// hidden copy of that line at the top keeps the middle centred. From an 896
-// panel the halves sit side by side and fill its height; below, they stack.
-// The release line is the newest day of CHANGELOG.md, read at build, so it
-// moves on with every release by itself.
-function Release({ hidden = false }: { hidden?: boolean }) {
-  const latest = latestRelease()
-  if (!latest) return null
-  return (
-    <p aria-hidden={hidden || undefined} className={cn("text-xs text-muted-foreground", hidden && "invisible")}>
-      <span>
-        {latest.version && `${latest.version}. `}
-        {latest.text}
-      </span>{" "}
-      <span className="font-medium whitespace-nowrap">
-        {hidden ? "See the changelog →" : <Link href="/changelog">See the changelog →</Link>}
-      </span>
-    </p>
-  )
-}
-
+// edge to edge. End, what António is and the install for agents and for
+// you, centred. From an 896 panel the halves sit side by side and fill its
+// height; below, they stack.
 // One prompt a coding agent can take from here to a working setup: install,
 // learn António, and read it before building.
 const agentPrompt = `Set up António in this app. Run ${install.setup[0]}, then ${add(["skill"])}. Before you build a screen, read ${siteUrl.replace("https://", "")}/llms.txt and build it from António's pieces.`
@@ -59,9 +39,6 @@ function Hero() {
       }
       end={
         <div className="flex min-w-0 flex-1 flex-col gap-10">
-          <div className="@max-4xl/split-layout:hidden">
-            <Release hidden />
-          </div>
           <div className="my-auto flex w-full flex-col gap-6">
             <div className="flex flex-col gap-6">
               <p className="text-sm text-foreground">A component library for calm product UI.</p>
@@ -80,7 +57,6 @@ function Hero() {
               </p>
             </div>
           </div>
-          <Release />
         </div>
       }
     />

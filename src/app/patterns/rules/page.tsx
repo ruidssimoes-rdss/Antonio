@@ -24,7 +24,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-// The rules: one 600 column on the gutter, as on the Changelog, the
+// The rules: one 600 column on the gutter, as on Credits, the
 // breadcrumb in the strip naming the page: the intro, the checklist (the same six lines as
 // the agent skill), then the rules as a list and a reader, each with its
 // check and the patterns that follow it.

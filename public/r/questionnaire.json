@@ -35,13 +35,7 @@
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "Breaking",
-        "text": "now a block under Blocks, App (`npx antonio-ui add questionnaire`), no longer listed under Inputs."
-      },
-      {
-        "date": "2026-12-05",
-        "version": "3.0.0",
-        "kind": "New",
-        "text": "a guided booking, one question at a time, in two states, Booking and First school."
+        "text": "Now a block (`npx antonio-ui add questionnaire`)."
       }
     ]
   }

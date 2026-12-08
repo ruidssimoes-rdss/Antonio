@@ -25,7 +25,7 @@
         "date": "2026-12-06",
         "version": "3.1.0",
         "kind": "New",
-        "text": "A dog-ear toggle on a page's outer top corner, `16px` open and `36px` folded, with `aria-pressed`, a `44px` hit area and an optional key. `CornerFoldMark` is the `12px` mark for menus and thumbnails."
+        "text": "A dog-ear toggle on a page's top corner to keep its place."
       }
     ]
   }

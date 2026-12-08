@@ -22,13 +22,7 @@
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "New",
-        "text": "a slim strip of daily bars over a list's dates, with a window you drag to narrow the rows live (`npx antonio-ui add density-strip`)."
-      },
-      {
-        "date": "2026-12-05",
-        "version": "3.0.0",
-        "kind": "Fixed",
-        "text": "the Library demo's Amount column sits at the right edge again."
+        "text": "A slim strip of daily bars over a list's dates, with a window you drag to narrow the rows."
       }
     ]
   }

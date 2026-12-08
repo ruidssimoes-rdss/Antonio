@@ -19,14 +19,6 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.7.0",
-    "changes": [
-      {
-        "date": "2026-12-05",
-        "version": "3.0.0",
-        "kind": "Updated",
-        "text": "`ErrorStateMedia` takes `variant=\"tile\"`, and `scale` passes Empty's page, card or inline size through."
-      }
-    ]
+    "release": "3.7.0"
   }
 }

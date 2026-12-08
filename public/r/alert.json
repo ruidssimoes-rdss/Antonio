@@ -23,7 +23,7 @@
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "Fixed",
-        "text": "the action has a column of its own beside the text, so a long label no longer runs over the description; below `640px` it sits under the text."
+        "text": "A long action label no longer runs over the description."
       }
     ]
   }

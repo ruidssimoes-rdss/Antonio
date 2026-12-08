@@ -25,7 +25,7 @@
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "Updated",
-        "text": "the `64px` edge fade starts inside a row pinned to that edge, so a sticky table head or totals row stays solid."
+        "text": "The edge fade spares a sticky table head or totals row."
       }
     ]
   }

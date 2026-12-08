@@ -24,7 +24,7 @@
         "date": "2026-12-05",
         "version": "3.0.0",
         "kind": "New",
-        "text": "`npx antonio-ui add app-starter` brings App Shell, Page Header, the update check and the agent skill for a new app's first screen. `init` still brings the theme only."
+        "text": "`npx antonio-ui add app-starter` brings App Shell, Page Header, the update check and the agent skill for a new app's first screen."
       }
     ]
   }

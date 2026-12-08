@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next"
 import { siteUrl } from "@/app/get-started/install"
 import routes from "@/routes.json"
 
-// /sitemap.xml: the landing, Get started and its install page, Changelog, Credits, the five section
+// /sitemap.xml: the landing, Get started and its install page, Credits, the five section
 // indexes and every page in them, from src/routes.json (written before
 // every build by scripts/routes.mjs from the sections' own lists).
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,7 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/get-started",
     "/get-started/install",
     ...sections.flatMap(([section, slugs]) => [`/${section}`, ...slugs.map((slug) => `/${section}/${slug}`)]),
-    "/changelog",
     "/credits",
   ]
   return paths.map((path) => ({ url: `${siteUrl}${path}` }))

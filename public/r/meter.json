@@ -17,14 +17,6 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.7.0",
-    "changes": [
-      {
-        "date": "2026-12-04",
-        "version": "2.0.0",
-        "kind": "Fixed",
-        "text": "empty ranges, values out of range and block rounding."
-      }
-    ]
+    "release": "3.7.0"
   }
 }
