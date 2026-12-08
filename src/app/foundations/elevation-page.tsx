@@ -58,7 +58,7 @@ function ElevationPage() {
   const overlayOrder = ["dialog", "alert-dialog", "sheet", "drawer"]
   const overlays = [...overlayFiles].sort((a, b) => overlayOrder.indexOf(a) - overlayOrder.indexOf(b)).map(nameOf)
 
-  const inkCaption = `Shadows use cool grey, never black.${deeper && surfaceLighter ? " In Night they deepen and surfaces go one step lighter." : ""}`
+  const inkCaption = `Shadows use neutral grey, never pure black.${deeper && surfaceLighter ? " In Night they deepen and surfaces go one step lighter." : ""}`
 
   return (
     <FoundationPage>

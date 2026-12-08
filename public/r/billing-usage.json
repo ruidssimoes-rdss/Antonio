@@ -31,7 +31,7 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "3.3.0",
+    "release": "3.4.0",
     "changes": [
       {
         "date": "2026-12-05",

@@ -2,11 +2,11 @@
    file in the app's main CSS file, right after antonio.css, so it wins.
    Set --brand and --brand-foreground in both blocks, then check:
    1. --brand-foreground on --brand: 4.5:1 or more, Day and Night.
-   2. --brand on the background (#ffffff Day, #1f1f1f Night) and on the
-      app panel (--sheet: #ffffff Day, #353535 Night): 4.5:1 or more on
+   2. --brand on the background (#ffffff Day, #0b0b0b Night) and on the
+      app panel (--sheet: #ffffff Day, #0b0b0b Night): 4.5:1 or more on
       all four, since it colours text (today in calendars, outline badges).
       Maré teal: 5.5 and 5.5 Day, 7.0 and 5.2 Night.
-   3. Night --brand no lighter than antonio 300 #e2e2e3 (the Night ceiling).
+   3. Night --brand no lighter than #efefef (the Night ceiling).
    The lines under the two settings carry the brand to Primary, the focus
    outline, the Slider range, the Sidebar's primary and cobalt. Leave them
    as they are: nothing else in António is set by an app. */
@@ -16,26 +16,26 @@
   /* --brand: #0f766e; */
   /* --brand-foreground: #ffffff; */
 
-  --primary: var(--brand, #353535);
+  --primary: var(--brand, #0d0d0d);
   --primary-foreground: var(--brand-foreground, #ffffff);
   --cobalt: var(--brand, oklch(0.56 0.219 263));
-  --ring: var(--brand, #353535);
-  --range: var(--brand, #353535);
-  --sidebar-primary: var(--brand, #353535);
+  --ring: var(--brand, #202020);
+  --range: var(--brand, #0d0d0d);
+  --sidebar-primary: var(--brand, #0d0d0d);
   --sidebar-primary-foreground: var(--brand-foreground, #ffffff);
-  --sidebar-ring: var(--brand, #353535);
+  --sidebar-ring: var(--brand, #202020);
 }
 
 .dark {
   /* --brand: #5fb8ac; */
-  /* --brand-foreground: #1f1f1f; */
+  /* --brand-foreground: #111111; */
 
-  --primary: var(--brand, #e2e2e3);
-  --primary-foreground: var(--brand-foreground, #1f1f1f);
+  --primary: var(--brand, #efefef);
+  --primary-foreground: var(--brand-foreground, #111111);
   --cobalt: var(--brand, oklch(0.70 0.15 263));
-  --ring: var(--brand, #e2e2e3);
-  --range: var(--brand, #bebebf);
-  --sidebar-primary: var(--brand, #e2e2e3);
-  --sidebar-primary-foreground: var(--brand-foreground, #1f1f1f);
-  --sidebar-ring: var(--brand, #e2e2e3);
+  --ring: var(--brand, #efefef);
+  --range: var(--brand, #cccccc);
+  --sidebar-primary: var(--brand, #efefef);
+  --sidebar-primary-foreground: var(--brand-foreground, #111111);
+  --sidebar-ring: var(--brand, #efefef);
 }

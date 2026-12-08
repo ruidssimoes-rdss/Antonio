@@ -1989,7 +1989,7 @@ function AppShell({
       // right; React is told that attribute is meant to differ.
       suppressHydrationWarning
       className={cn(
-        "group/app-shell @container/app-shell relative isolate flex h-full w-full flex-col overflow-hidden bg-background",
+        "group/app-shell @container/app-shell relative isolate flex h-full w-full flex-col overflow-hidden bg-sidebar",
         className
       )}
     >

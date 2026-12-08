@@ -98,7 +98,7 @@ ${install.brand}
 - Cutting long text to one line with TruncateLine. ${cutRule}
 - Two font weights: 400 and 500.
 - Motion runs on the motion variables only: ease-drum for things arriving, ease-even for things resizing or leaving, duration-overlay (100), duration-quick (150), duration-move (300), duration-theme (400, the Day and Night reveal only). Nothing moves on page load. Reduced motion turns movement off; content only fades.
-- Day and Night, always. No pure black. Night ceiling: no Night colour is lighter than #e2e2e3.
+- Day and Night, always. No pure black. Night ceiling: no Night colour is lighter than #efefef.
 - Example content lives in one world: Maré, a Lisbon company whose app books surf lessons. António Ferreira is Head of Product.
 - No em or en dashes in copy, comments or docs.
 - Never edit an António file (a piece, the icons, a hook); wrap or compose it in the app's own file, so an update never loses work.

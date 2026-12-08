@@ -111,7 +111,7 @@ const dayAndNightCode = `/* Night: .dark on <html>. Day is the default: no class
    sets nothing. To pin one part of a page, a sample or a preview, use
    .light or .dark on that part. */
 
-/* Night ceiling: nothing lighter than 300. */
+/* Night ceiling: nothing lighter than 200. */
 .dark {
   --foreground: ${night.foreground};
   --primary: ${night.primary};
@@ -125,7 +125,7 @@ const foundations: Foundation[] = [
     group: "Visual",
     name: "Colour",
     icon: PaletteIcon,
-    why: "Cool grey scale, status colours and cobalt.",
+    why: "Neutral grey scale, status colours and cobalt.",
     Art: ColourArt,
     Page: ColourPage,
     code: code.colour,
@@ -135,7 +135,7 @@ const foundations: Foundation[] = [
     group: "Visual",
     name: "Day and Night",
     icon: MoonIcon,
-    why: "Night never goes lighter than step 300.",
+    why: "Night never goes lighter than step 200.",
     Art: DayAndNightArt,
     Page: DayAndNightPage,
     code: dayAndNightCode,

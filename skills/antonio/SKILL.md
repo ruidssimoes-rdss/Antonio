@@ -58,7 +58,7 @@ The pieces (components/ui), the icons (components/icons), the hooks and antonio.
 
 - Every screen works in both. Night is the `dark` class on the html element; Day is the default.
 - Look at both before you call the work done.
-- Never pure black. No Night colour is lighter than #e2e2e3, so text never glares. The tokens already keep both rules; hand set colours are how they break.
+- Never pure black. No Night colour is lighter than #efefef, so text never glares. The tokens already keep both rules; hand set colours are how they break.
 
 ## 5. Motion
 

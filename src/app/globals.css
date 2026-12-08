@@ -271,7 +271,15 @@
   background-color: color-mix(in oklch, --value(--color-*), var(--foreground) 5%);
 }
 
-/* Greys come from Rui's antonio warm scale (light to dark), which lives in
+/* Translucent greys (8 Dec): fills, hovers and borders are black (Day) or
+   white (Night) at a set opacity, so they sit cleanly on any surface. Fill,
+   hover, pressed: 6, 9, 12 percent in Day, 7, 11, 13 in Night. Borders 6
+   and 7, the strong edge 15 and 17. Surfaces step up from the frame:
+   Day frame, page and panel #ffffff (the panel shows by its border), card #fcfcfc, popover #ffffff;
+   Night frame #050505 (never pure black), page and panel #0b0b0b, card
+   #151515, popover #222222. Text: Day #202020, #646464, #707070; Night
+   #efefef, #b4b4b4, #8a8a8a, each at 4.5:1 or more on its surfaces.
+   Greys come from the antonio scale, neutral since 8 Dec (light to dark), which lives in
    the --antonio-50 to --antonio-990 variables in the :root block below.
    Steps 975 and 990 added for Night. Red stays stock.
    Focus E: --ring is the keyboard outline on buttons, marks and tabs;
@@ -296,19 +304,19 @@
    Radio, the off Switch), at 3:1 on the page; --control-edge stays the
    quieter edge everywhere else.
    --scrim dims the page behind Dialog, Alert Dialog, Sheet and Drawer, and
-   shadows are drawn in antonio 990: no pure black.
-   --sidebar is the page background, as on the site: a sidebar is set apart
-   by its border only. --sidebar-hover is the hover inside sidebars, the
+   shadows are drawn in near black greys: no pure black.
+   --sidebar is the frame: the canvas App Shell's panel sits on, and the
+   ground of a sidebar beside the page. --sidebar-hover is the hover inside sidebars, the
    section sidebars' step.
-   Day base: the page, card, popover, sidebar and tooltip are white,
+   Day base: the page, popover and tooltip are white,
    #ffffff, since Batch 30b (the off white antonio 50 read yellow beside
-   white), and so is the text on a dark fill; the cool greys start at the
+   white), and so is the text on a dark fill; the neutral greys start at the
    first step above it.
    --sheet is the app panel in App Shell's Strip look, the one surface
    inside the app: Day white, #ffffff, since Batch 30, so in Day the panel
    and the page are one colour and the panel shows by its border alone;
-   Night the same rule since Batch 31e: antonio 975, the Night page's step,
-   so borders, fields and fills inside it keep the page's values.
+   Night the same rule: #0b0b0b, the Night page, so borders, fields and
+   fills inside it keep the page's values.
    --bubble-tint and --bubble-tint-hover are the Primary-tinted bubble.
    --quiet-foreground is text a step below --muted-foreground (Batch 33):
    the top row search's placeholder, Cmd+K, group labels and pin. Night
@@ -318,23 +326,23 @@
    is wrong" (today in calendars, the New and Updated tags). Night keeps
    its hue, lifted to 0.70 so it reads at 6:1 on the Night background.
    --info stays the status colour.
-   Night ceiling: no Night value is lighter than 300 #e2e2e3, so text and Primary never glare. */
+   Night ceiling: no Night value is lighter than 200 #efefef, so text and Primary never glare. */
 
 /* The antonio scale, the same in Day and Night. */
 :root {
-  --antonio-50: #fcfcfd; /* kept; Day surfaces no longer use it (white since Batch 30b) */
-  --antonio-100: #f8f8f9;
-  --antonio-150: #f5f5f6;
-  --antonio-200: #efeff0;
-  --antonio-250: #eaeaeb;
-  --antonio-300: #e2e2e3;
-  --antonio-350: #d9d9da;
-  --antonio-400: #cccccd;
-  --antonio-450: #bebebf;
-  --antonio-500: #adadae;
+  --antonio-50: #fcfcfc; /* kept; Day surfaces no longer use it (white since Batch 30b) */
+  --antonio-100: #f8f8f8;
+  --antonio-150: #f5f5f5;
+  --antonio-200: #efefef;
+  --antonio-250: #eaeaea;
+  --antonio-300: #e2e2e2;
+  --antonio-350: #d9d9d9;
+  --antonio-400: #cccccc;
+  --antonio-450: #bebebe;
+  --antonio-500: #adadad;
   --antonio-550: #9b9c9c;
   --antonio-600: #8e8e8e;
-  --antonio-650: #808081;
+  --antonio-650: #808080;
   --antonio-700: #747575;
   --antonio-750: #696969;
   --antonio-800: #5e5e5e;
@@ -405,44 +413,44 @@
 :root,
 .light {
   --background: #ffffff;
-  --foreground: #353535;
-  --card: #ffffff;
-  --card-foreground: #353535;
+  --foreground: #202020;
+  --card: #fcfcfc;
+  --card-foreground: #202020;
   --sheet: #ffffff; /* the Day app panel, white like the page since Batch 30b */
   --popover: #ffffff;
-  --popover-foreground: #353535;
-  --primary: #353535;
+  --popover-foreground: #202020;
+  --primary: #0d0d0d;
   --primary-foreground: #ffffff;
-  --secondary: #efeff0;
-  --secondary-foreground: #353535;
-  --muted: #f8f8f9;
-  --muted-foreground: #696969;
-  --quiet-foreground: var(--antonio-700);
-  --accent: #f5f5f6;
-  --accent-foreground: #353535;
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-ink: oklch(0.46 0.245 27.325);
-  --success: oklch(0.54 0.147 150);
-  --success-ink: oklch(0.48 0.147 150);
-  --warning-ink: oklch(0.48 0.147 70);
+  --secondary: rgb(0 0 0 / 6%);
+  --secondary-foreground: #202020;
+  --muted: rgb(0 0 0 / 3%);
+  --muted-foreground: #646464;
+  --quiet-foreground: #707070;
+  --accent: rgb(0 0 0 / 6%);
+  --accent-foreground: #202020;
+  --destructive: #d13415;
+  --destructive-ink: #bc2f13;
+  --success: #218358;
+  --success-ink: #1e764f;
+  --warning-ink: #ad4200;
   --info-ink: oklch(0.48 0.147 250);
   --info: oklch(0.54 0.147 250);
-  --warning: oklch(0.54 0.147 70);
+  --warning: #cc4e00;
   --cobalt: oklch(0.56 0.219 263);
-  --border: #eaeaeb;
-  --input: #eaeaeb;
-  --ring: #353535;
+  --border: rgb(0 0 0 / 6%);
+  --input: rgb(0 0 0 / 6%);
+  --ring: #202020;
   --field-focus: #8e8e8e;
-  --halo: rgb(53 53 53 / 9%);
-  --control-edge: #cccccd;
-  --mark-edge: #808081;
+  --halo: rgb(32 32 32 / 9%);
+  --control-edge: rgb(0 0 0 / 15%);
+  --mark-edge: #808080;
   --chart-1: #8e8e8e;
-  --chart-2: #747575;
+  --chart-2: #757575;
   --chart-3: #5e5e5e;
   --chart-4: #494949;
   --chart-5: #353535;
-  --chart-6: #adadae; /* 6 and 7: the two quietest steps, for a sixth and seventh series (3 Dec, F3 work) */
-  --chart-7: #cccccd;
+  --chart-6: #adadad; /* 6 and 7: the two quietest steps, for a sixth and seventh series (3 Dec, F3 work) */
+  --chart-7: #cccccc;
   /* António's mark, five pills from ink to paper (3 Dec, round 2 of the logo): chart 5, 3, 1, 6, 7 */
   --logo-1: var(--chart-5);
   --logo-2: var(--chart-3);
@@ -457,68 +465,68 @@
   --swatch-5: var(--chart-7);
   --radius: 0.375rem;
   --sidebar: #ffffff;
-  --sidebar-hover: #f5f5f6;
-  --sidebar-foreground: #353535;
-  --sidebar-primary: #353535;
+  --sidebar-hover: rgb(0 0 0 / 6%);
+  --sidebar-foreground: #202020;
+  --sidebar-primary: #0d0d0d;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #efeff0;
-  --sidebar-accent-foreground: #353535;
-  --sidebar-border: #eaeaeb;
-  --sidebar-ring: #353535;
-  --selected: #efeff0;
+  --sidebar-accent: rgb(0 0 0 / 9%);
+  --sidebar-accent-foreground: #202020;
+  --sidebar-border: rgb(0 0 0 / 6%);
+  --sidebar-ring: #202020;
+  --selected: rgb(0 0 0 / 9%);
   --tooltip: #ffffff;
-  --tooltip-foreground: #353535;
-  --tooltip-border: #e2e2e3;
-  --track: #efeff0;
-  --popover-border: #e2e2e3;
-  --popover-accent: #f5f5f6;
-  --popover-selected: #efeff0;
-  --paper-shadow: 0 1px 2px rgb(53 53 53 / 6%), 0 10px 28px -8px rgb(53 53 53 / 16%);
+  --tooltip-foreground: #202020;
+  --tooltip-border: rgb(0 0 0 / 6%);
+  --track: rgb(0 0 0 / 6%);
+  --popover-border: rgb(0 0 0 / 6%);
+  --popover-accent: rgb(0 0 0 / 6%);
+  --popover-selected: rgb(0 0 0 / 9%);
+  --paper-shadow: 0 1px 2px rgb(32 32 32 / 6%), 0 10px 28px -8px rgb(32 32 32 / 16%);
   --thumb-shadow: 0 0 0 0.5px rgb(25 25 25 / 10%), 0 1px 2px rgb(25 25 25 / 12%), 0 3px 8px rgb(25 25 25 / 10%);
-  --range: #353535;
+  --range: #0d0d0d;
   --scrim: rgb(25 25 25 / 10%);
   --bubble-tint: oklch(from var(--primary) 0.93 calc(c * 0.4) h);
   --bubble-tint-hover: oklch(from var(--primary) 0.88 calc(c * 0.5) h);
 }
 
 .dark {
-  --background: #1f1f1f;
-  --foreground: #e2e2e3;
-  --card: #1f1f1f;
-  --card-foreground: #e2e2e3;
-  --sheet: var(--antonio-975);
-  --popover: #2b2b2b;
-  --popover-foreground: #e2e2e3;
-  --primary: #e2e2e3;
-  --primary-foreground: #1f1f1f;
-  --secondary: #353535;
-  --secondary-foreground: #e2e2e3;
-  --muted: #2b2b2b;
-  --muted-foreground: #adadae;
-  --quiet-foreground: var(--antonio-550);
-  --accent: #2b2b2b;
-  --accent-foreground: #e2e2e3;
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-ink: oklch(0.82 0.191 22.216);
-  --success: oklch(0.704 0.115 150);
-  --success-ink: oklch(0.78 0.115 150);
-  --warning-ink: oklch(0.78 0.115 70);
+  --background: #0b0b0b;
+  --foreground: #efefef;
+  --card: #151515;
+  --card-foreground: #efefef;
+  --sheet: #0b0b0b;
+  --popover: #222222;
+  --popover-foreground: #efefef;
+  --primary: #efefef;
+  --primary-foreground: #111111;
+  --secondary: rgb(255 255 255 / 7%);
+  --secondary-foreground: #efefef;
+  --muted: rgb(255 255 255 / 4%);
+  --muted-foreground: #b4b4b4;
+  --quiet-foreground: #8a8a8a;
+  --accent: rgb(255 255 255 / 7%);
+  --accent-foreground: #efefef;
+  --destructive: #e54d2e;
+  --destructive-ink: #ff977d;
+  --success: #30a46c;
+  --success-ink: #3dd68c;
+  --warning-ink: #ffa057;
   --info-ink: oklch(0.78 0.115 250);
   --info: oklch(0.704 0.115 250);
-  --warning: oklch(0.704 0.115 70);
+  --warning: #f76b15;
   --cobalt: oklch(0.70 0.15 263);
-  --border: #353535;
-  --input: #353535;
-  --ring: #e2e2e3;
+  --border: rgb(255 255 255 / 7%);
+  --input: rgb(255 255 255 / 7%);
+  --ring: #efefef;
   --field-focus: #747575;
-  --halo: rgb(226 226 227 / 9%);
-  --control-edge: #404040;
-  --mark-edge: #747575;
-  --chart-1: #e2e2e3;
-  --chart-2: #cccccd;
-  --chart-3: #adadae;
+  --halo: rgb(239 239 239 / 9%);
+  --control-edge: rgb(255 255 255 / 17%);
+  --mark-edge: #757575;
+  --chart-1: #e2e2e2;
+  --chart-2: #cccccc;
+  --chart-3: #adadad;
   --chart-4: #8e8e8e;
-  --chart-5: #747575;
+  --chart-5: #757575;
   --chart-6: #5e5e5e;
   --chart-7: #494949;
   /* the mark from mist to night: chart 1, 3, 4, 6, 7 */
@@ -533,27 +541,27 @@
   --swatch-3: var(--chart-4);
   --swatch-4: var(--chart-6);
   --swatch-5: var(--chart-7);
-  --sidebar: #1f1f1f;
-  --sidebar-hover: #2b2b2b;
-  --sidebar-foreground: #e2e2e3;
-  --sidebar-primary: #e2e2e3;
-  --sidebar-primary-foreground: #1f1f1f;
-  --sidebar-accent: #2b2b2b;
-  --sidebar-accent-foreground: #e2e2e3;
-  --sidebar-border: #353535;
-  --sidebar-ring: #e2e2e3;
-  --selected: #353535;
-  --tooltip: #2b2b2b;
-  --tooltip-foreground: #e2e2e3;
-  --tooltip-border: #404040;
-  --track: #353535;
-  --popover-border: #404040;
-  --popover-accent: #353535;
-  --popover-selected: #404040;
-  --paper-shadow: 0 1px 2px rgb(25 25 25 / 30%), 0 12px 32px -8px rgb(25 25 25 / 55%);
-  --thumb-shadow: 0 0 0 0.5px rgb(25 25 25 / 40%), 0 1px 2px rgb(25 25 25 / 40%), 0 3px 8px rgb(25 25 25 / 35%);
-  --range: #bebebf;
-  --scrim: rgb(25 25 25 / 10%);
+  --sidebar: #050505;
+  --sidebar-hover: rgb(255 255 255 / 7%);
+  --sidebar-foreground: #efefef;
+  --sidebar-primary: #efefef;
+  --sidebar-primary-foreground: #111111;
+  --sidebar-accent: rgb(255 255 255 / 11%);
+  --sidebar-accent-foreground: #efefef;
+  --sidebar-border: rgb(255 255 255 / 7%);
+  --sidebar-ring: #efefef;
+  --selected: rgb(255 255 255 / 11%);
+  --tooltip: #222222;
+  --tooltip-foreground: #efefef;
+  --tooltip-border: rgb(255 255 255 / 7%);
+  --track: rgb(255 255 255 / 7%);
+  --popover-border: rgb(255 255 255 / 7%);
+  --popover-accent: rgb(255 255 255 / 7%);
+  --popover-selected: rgb(255 255 255 / 11%);
+  --paper-shadow: 0 1px 2px rgb(5 5 5 / 40%), 0 12px 32px -8px rgb(5 5 5 / 70%);
+  --thumb-shadow: 0 0 0 0.5px rgb(5 5 5 / 50%), 0 1px 2px rgb(5 5 5 / 50%), 0 3px 8px rgb(5 5 5 / 45%);
+  --range: #cccccc;
+  --scrim: rgb(5 5 5 / 10%);
   --bubble-tint: oklch(from var(--primary) 0.3 calc(c * 0.4) h);
   --bubble-tint-hover: oklch(from var(--primary) 0.35 calc(c * 0.5) h);
 }
@@ -1035,5 +1043,5 @@ table td > [data-slot="table-group-toggle"][aria-expanded]:focus-visible {
 .brand-sample.dark,
 .dark .brand-sample:not(.light, .light *) {
   --brand: #5fb8ac;
-  --brand-foreground: #1f1f1f;
+  --brand-foreground: #111111;
 }

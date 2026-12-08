@@ -4,6 +4,7 @@ What changed in António, newest first.
 
 ## 8 December 2026
 
+Version 3.4.0
 Version 3.3.0
 Installer 0.3.0
 
@@ -17,7 +18,7 @@ Installer 0.3.0
 - **Site**: Every page now follows rule 13. Content starts at the same height on every page, the panel's padding is 5% of the window from `768px` (`96px` at `1920px`, `72px` at `1440px`), Changelog, Credits and Rules sit in one centred `600px` column instead of their own padding, and Blocks and Patterns have Grid or List.
 - **Library**: Pieces are grouped as in the sidebar, tiles show only the name, and each piece has one stage that fills the panel, one demo at a time, picked from a menu in the top row beside the width and code controls, Copy prompt and Install.
 - **Library pages**: under the stage, every piece page shows how to use it, the install command and the import, then a props table with each prop's type, default and what it does, read from the source. The `.md` copy carries the same tables.
-- **Theme**: The grey scale is cool instead of warm, every step at the same lightness, Day and Night.
+- **Theme**: A new colour profile. The greys are neutral. Fills, hovers and borders are see-through black in Day and white in Night, so they sit cleanly on any surface. In Night, App Shell's panel sits on a near-black frame (`#050505`), the Night page is `#0b0b0b` and Night text goes up to `#efefef`. Red, green and amber are redrawn, each at 4.5:1 or more as text.
 - **App Shell**: `gutter="fluid"` pads the panel 5% of the window, from `24px` to `96px`.
 - **Foundations**: Each page opens on its content instead of a title; section captions sit under their heads; every stage has `12px` corners and `32px` padding.
 

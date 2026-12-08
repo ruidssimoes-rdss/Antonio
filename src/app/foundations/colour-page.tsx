@@ -342,7 +342,7 @@ function ColourPage() {
     <FoundationPage>
       <PageHead
         title="Colour"
-        intro="Cool grey scale (50 to 990) with semantic roles mapped to it. Red is danger. Green, amber and blue are status. Cobalt marks today and new items."
+        intro="Neutral grey scale (50 to 990) with semantic roles mapped to it. Red is danger. Green, amber and blue are status. Cobalt marks today and new items."
         facts={[
           { label: "Scale", value: `${scale.length} steps` },
           { label: "Roles", value: allRoles.length },
