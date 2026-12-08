@@ -125,7 +125,7 @@ const foundations: Foundation[] = [
     group: "Visual",
     name: "Colour",
     icon: PaletteIcon,
-    why: "Warm grey scale, status colours and cobalt.",
+    why: "Cool grey scale, status colours and cobalt.",
     Art: ColourArt,
     Page: ColourPage,
     code: code.colour,

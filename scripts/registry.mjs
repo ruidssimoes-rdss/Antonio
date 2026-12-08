@@ -276,11 +276,11 @@ const brandCss = `/* Brand: an app's own accent over António. The installer imp
    file in the app's main CSS file, right after antonio.css, so it wins.
    Set --brand and --brand-foreground in both blocks, then check:
    1. --brand-foreground on --brand: 4.5:1 or more, Day and Night.
-   2. --brand on the background (#ffffff Day, #1f1f1e Night) and on the
+   2. --brand on the background (#ffffff Day, #1f1f1f Night) and on the
       app panel (--sheet: #ffffff Day, #353535 Night): 4.5:1 or more on
       all four, since it colours text (today in calendars, outline badges).
       Maré teal: 5.5 and 5.5 Day, 7.0 and 5.2 Night.
-   3. Night --brand no lighter than antonio 300 #e2e2e1 (the Night ceiling).
+   3. Night --brand no lighter than antonio 300 #e2e2e3 (the Night ceiling).
    The lines under the two settings carry the brand to Primary, the focus
    outline, the Slider range, the Sidebar's primary and cobalt. Leave them
    as they are: nothing else in António is set by an app. */
@@ -295,7 +295,7 @@ ${brandBlock(Object.fromEntries(branded.map((name) => [name, cssVars.light[name]
 
 .dark {
   /* --brand: #5fb8ac; */
-  /* --brand-foreground: #1f1f1e; */
+  /* --brand-foreground: #1f1f1f; */
 
 ${brandBlock(Object.fromEntries(branded.map((name) => [name, cssVars.dark[name]])))}
 }
@@ -315,7 +315,7 @@ items.push(
     name: "antonio-theme",
     type: "registry:item",
     title: "António theme",
-    description: `Every António token, Day and Night, in one file, antonio.css: the warm grey scale, colours, radii, type sizes, the motion curves and durations, the Night ceiling, the custom variants and the focus rules. The app's globals.css imports it right after Tailwind: @import "./antonio.css". It is never merged into the app's own CSS. António is built on open source work: the credits and licences are at ${siteUrl}/credits.`,
+    description: `Every António token, Day and Night, in one file, antonio.css: the cool grey scale, colours, radii, type sizes, the motion curves and durations, the Night ceiling, the custom variants and the focus rules. The app's globals.css imports it right after Tailwind: @import "./antonio.css". It is never merged into the app's own CSS. António is built on open source work: the credits and licences are at ${siteUrl}/credits.`,
     dependencies: ["tw-animate-css", "shadcn"].map((name) => `${name}@${pkg.dependencies[name] ?? pkg.devDependencies[name]}`),
     registryDependencies: [`${ns}/utils`],
     files: [{ path: "scripts/antonio.css", type: "registry:file", target: "~/src/app/antonio.css" }],

@@ -6,10 +6,10 @@ import sharp from "sharp"
 
 // The two ramps, the theme's --logo-1 to --logo-5: Day for light grounds,
 // Night for dark ones. The grounds are the page colours.
-const DAY = ["#353535", "#5e5e5d", "#8e8e8d", "#adadac", "#cccccb"]
-const NIGHT_RAMP = ["#e2e2e1", "#adadac", "#8e8e8d", "#5e5e5d", "#494948"]
+const DAY = ["#353535", "#5e5e5e", "#8e8e8e", "#adadae", "#cccccd"]
+const NIGHT_RAMP = ["#e2e2e3", "#adadae", "#8e8e8e", "#5e5e5e", "#494949"]
 const PAPER = "#FFFFFF"
-const NIGHT = "#1F1F1E"
+const NIGHT = "#1F1F1F"
 const RAMPS = { day: DAY, night: NIGHT_RAMP }
 
 const OUT = "public/brand"

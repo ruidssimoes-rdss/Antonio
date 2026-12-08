@@ -30,7 +30,7 @@ const brandTokens = `:root, .light {
 
 .dark {
   --brand: #5fb8ac;
-  --brand-foreground: #1f1f1e;
+  --brand-foreground: #1f1f1f;
 }`
 
 function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {

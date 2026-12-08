@@ -54,8 +54,8 @@ const allow = [
   { file: "src/app/get-started/install/page.tsx", text: "#0f766e", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
   { file: "src/app/get-started/install/page.tsx", text: "#ffffff", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
   { file: "src/app/get-started/install/page.tsx", text: "#5fb8ac", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
-  { file: "src/app/get-started/install/page.tsx", text: "#1f1f1e", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
-  { file: "src/app/llms.txt/llms.ts", text: "#e2e2e1", rule: "colour", why: "Example text: the Night ceiling stated in the agent rules, not a colour in use." },
+  { file: "src/app/get-started/install/page.tsx", text: "#1f1f1f", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
+  { file: "src/app/llms.txt/llms.ts", text: "#e2e2e3", rule: "colour", why: "Example text: the Night ceiling stated in the agent rules, not a colour in use." },
   // motion
   { file: "src/components/ui/switch.tsx", text: "duration-[320ms", rule: "arbitrary", why: "Rui's pick (E21): the Switch's squish, a physical control; 320 is part of its feel." },
   { file: "src/components/ui/drawer.tsx", text: "400ms", rule: "arbitrary", why: "Stock: the drawer's swipe-scaled close." },

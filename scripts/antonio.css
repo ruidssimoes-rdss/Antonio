@@ -230,6 +230,8 @@
      The Library's nav column. */
   --size-page: 1280px;
   --size-page-gutters: calc(var(--size-page) + 3rem);
+  /* App Shell gutter="fluid": 5% of the window, 24 to 96 (96 at 1920, 72 at 1440). */
+  --gutter-fluid: clamp(1.5rem, 5vw, 6rem);
   --size-library-nav: 262px;
   /* Stages: a piece's workbench and a block's stage are never shorter than
      these, else the window less the header and page head above them
@@ -298,7 +300,7 @@
    section sidebars' step.
    Day base: the page, card, popover, sidebar and tooltip are white,
    #ffffff, since Batch 30b (the off white antonio 50 read yellow beside
-   white), and so is the text on a dark fill; the warm greys start at the
+   white), and so is the text on a dark fill; the cool greys start at the
    first step above it.
    --sheet is the app panel in App Shell's Strip look, the one surface
    inside the app: Day white, #ffffff, since Batch 30, so in Day the panel
@@ -314,33 +316,33 @@
    is wrong" (today in calendars, the New and Updated tags). Night keeps
    its hue, lifted to 0.70 so it reads at 6:1 on the Night background.
    --info stays the status colour.
-   Night ceiling: no Night value is lighter than 300 #e2e2e1, so text and Primary never glare. */
+   Night ceiling: no Night value is lighter than 300 #e2e2e3, so text and Primary never glare. */
 
 /* The antonio scale, the same in Day and Night. */
 :root {
-  --antonio-50: #fcfcfb; /* kept; Day surfaces no longer use it (white since Batch 30b) */
-  --antonio-100: #f8f8f7;
-  --antonio-150: #f5f5f4;
-  --antonio-200: #efefee;
-  --antonio-250: #eaeae9;
-  --antonio-300: #e2e2e1;
-  --antonio-350: #d9d9d8;
-  --antonio-400: #cccccb;
-  --antonio-450: #bebebd;
-  --antonio-500: #adadac;
-  --antonio-550: #9b9c9b;
-  --antonio-600: #8e8e8d;
-  --antonio-650: #808080;
-  --antonio-700: #747574;
-  --antonio-750: #696968;
-  --antonio-800: #5e5e5d;
-  --antonio-825: #525352;
-  --antonio-850: #494948;
-  --antonio-875: #40403f;
+  --antonio-50: #fcfcfd; /* kept; Day surfaces no longer use it (white since Batch 30b) */
+  --antonio-100: #f8f8f9;
+  --antonio-150: #f5f5f6;
+  --antonio-200: #efeff0;
+  --antonio-250: #eaeaeb;
+  --antonio-300: #e2e2e3;
+  --antonio-350: #d9d9da;
+  --antonio-400: #cccccd;
+  --antonio-450: #bebebf;
+  --antonio-500: #adadae;
+  --antonio-550: #9b9c9c;
+  --antonio-600: #8e8e8e;
+  --antonio-650: #808081;
+  --antonio-700: #747575;
+  --antonio-750: #696969;
+  --antonio-800: #5e5e5e;
+  --antonio-825: #525353;
+  --antonio-850: #494949;
+  --antonio-875: #404040;
   --antonio-900: #353535;
   --antonio-950: #2b2b2b;
-  --antonio-975: #1f1f1e;
-  --antonio-990: #191918;
+  --antonio-975: #1f1f1f;
+  --antonio-990: #191919;
 }
 
 /* Code colours (Code Block's syntax colours), the same names in Day and
@@ -409,12 +411,12 @@
   --popover-foreground: #353535;
   --primary: #353535;
   --primary-foreground: #ffffff;
-  --secondary: #efefee;
+  --secondary: #efeff0;
   --secondary-foreground: #353535;
-  --muted: #f8f8f7;
-  --muted-foreground: #696968;
+  --muted: #f8f8f9;
+  --muted-foreground: #696969;
   --quiet-foreground: var(--antonio-700);
-  --accent: #f5f5f4;
+  --accent: #f5f5f6;
   --accent-foreground: #353535;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-ink: oklch(0.46 0.245 27.325);
@@ -425,20 +427,20 @@
   --info: oklch(0.54 0.147 250);
   --warning: oklch(0.54 0.147 70);
   --cobalt: oklch(0.56 0.219 263);
-  --border: #eaeae9;
-  --input: #eaeae9;
+  --border: #eaeaeb;
+  --input: #eaeaeb;
   --ring: #353535;
-  --field-focus: #8e8e8d;
+  --field-focus: #8e8e8e;
   --halo: rgb(53 53 53 / 9%);
-  --control-edge: #cccccb;
-  --mark-edge: #808080;
-  --chart-1: #8e8e8d;
-  --chart-2: #747574;
-  --chart-3: #5e5e5d;
-  --chart-4: #494948;
+  --control-edge: #cccccd;
+  --mark-edge: #808081;
+  --chart-1: #8e8e8e;
+  --chart-2: #747575;
+  --chart-3: #5e5e5e;
+  --chart-4: #494949;
   --chart-5: #353535;
-  --chart-6: #adadac; /* 6 and 7: the two quietest steps, for a sixth and seventh series (3 Dec, F3 work) */
-  --chart-7: #cccccb;
+  --chart-6: #adadae; /* 6 and 7: the two quietest steps, for a sixth and seventh series (3 Dec, F3 work) */
+  --chart-7: #cccccd;
   /* António's mark, five pills from ink to paper (3 Dec, round 2 of the logo): chart 5, 3, 1, 6, 7 */
   --logo-1: var(--chart-5);
   --logo-2: var(--chart-3);
@@ -453,47 +455,47 @@
   --swatch-5: var(--chart-7);
   --radius: 0.375rem;
   --sidebar: #ffffff;
-  --sidebar-hover: #f5f5f4;
+  --sidebar-hover: #f5f5f6;
   --sidebar-foreground: #353535;
   --sidebar-primary: #353535;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #efefee;
+  --sidebar-accent: #efeff0;
   --sidebar-accent-foreground: #353535;
-  --sidebar-border: #eaeae9;
+  --sidebar-border: #eaeaeb;
   --sidebar-ring: #353535;
-  --selected: #efefee;
+  --selected: #efeff0;
   --tooltip: #ffffff;
   --tooltip-foreground: #353535;
-  --tooltip-border: #e2e2e1;
-  --track: #efefee;
-  --popover-border: #e2e2e1;
-  --popover-accent: #f5f5f4;
-  --popover-selected: #efefee;
+  --tooltip-border: #e2e2e3;
+  --track: #efeff0;
+  --popover-border: #e2e2e3;
+  --popover-accent: #f5f5f6;
+  --popover-selected: #efeff0;
   --paper-shadow: 0 1px 2px rgb(53 53 53 / 6%), 0 10px 28px -8px rgb(53 53 53 / 16%);
-  --thumb-shadow: 0 0 0 0.5px rgb(25 25 24 / 10%), 0 1px 2px rgb(25 25 24 / 12%), 0 3px 8px rgb(25 25 24 / 10%);
+  --thumb-shadow: 0 0 0 0.5px rgb(25 25 25 / 10%), 0 1px 2px rgb(25 25 25 / 12%), 0 3px 8px rgb(25 25 25 / 10%);
   --range: #353535;
-  --scrim: rgb(25 25 24 / 10%);
+  --scrim: rgb(25 25 25 / 10%);
   --bubble-tint: oklch(from var(--primary) 0.93 calc(c * 0.4) h);
   --bubble-tint-hover: oklch(from var(--primary) 0.88 calc(c * 0.5) h);
 }
 
 .dark {
-  --background: #1f1f1e;
-  --foreground: #e2e2e1;
-  --card: #1f1f1e;
-  --card-foreground: #e2e2e1;
+  --background: #1f1f1f;
+  --foreground: #e2e2e3;
+  --card: #1f1f1f;
+  --card-foreground: #e2e2e3;
   --sheet: var(--antonio-975);
   --popover: #2b2b2b;
-  --popover-foreground: #e2e2e1;
-  --primary: #e2e2e1;
-  --primary-foreground: #1f1f1e;
+  --popover-foreground: #e2e2e3;
+  --primary: #e2e2e3;
+  --primary-foreground: #1f1f1f;
   --secondary: #353535;
-  --secondary-foreground: #e2e2e1;
+  --secondary-foreground: #e2e2e3;
   --muted: #2b2b2b;
-  --muted-foreground: #adadac;
+  --muted-foreground: #adadae;
   --quiet-foreground: var(--antonio-550);
   --accent: #2b2b2b;
-  --accent-foreground: #e2e2e1;
+  --accent-foreground: #e2e2e3;
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-ink: oklch(0.82 0.191 22.216);
   --success: oklch(0.704 0.115 150);
@@ -505,18 +507,18 @@
   --cobalt: oklch(0.70 0.15 263);
   --border: #353535;
   --input: #353535;
-  --ring: #e2e2e1;
-  --field-focus: #747574;
-  --halo: rgb(226 226 225 / 9%);
-  --control-edge: #40403f;
-  --mark-edge: #747574;
-  --chart-1: #e2e2e1;
-  --chart-2: #cccccb;
-  --chart-3: #adadac;
-  --chart-4: #8e8e8d;
-  --chart-5: #747574;
-  --chart-6: #5e5e5d;
-  --chart-7: #494948;
+  --ring: #e2e2e3;
+  --field-focus: #747575;
+  --halo: rgb(226 226 227 / 9%);
+  --control-edge: #404040;
+  --mark-edge: #747575;
+  --chart-1: #e2e2e3;
+  --chart-2: #cccccd;
+  --chart-3: #adadae;
+  --chart-4: #8e8e8e;
+  --chart-5: #747575;
+  --chart-6: #5e5e5e;
+  --chart-7: #494949;
   /* the mark from mist to night: chart 1, 3, 4, 6, 7 */
   --logo-1: var(--chart-1);
   --logo-2: var(--chart-3);
@@ -529,27 +531,27 @@
   --swatch-3: var(--chart-4);
   --swatch-4: var(--chart-6);
   --swatch-5: var(--chart-7);
-  --sidebar: #1f1f1e;
+  --sidebar: #1f1f1f;
   --sidebar-hover: #2b2b2b;
-  --sidebar-foreground: #e2e2e1;
-  --sidebar-primary: #e2e2e1;
-  --sidebar-primary-foreground: #1f1f1e;
+  --sidebar-foreground: #e2e2e3;
+  --sidebar-primary: #e2e2e3;
+  --sidebar-primary-foreground: #1f1f1f;
   --sidebar-accent: #2b2b2b;
-  --sidebar-accent-foreground: #e2e2e1;
+  --sidebar-accent-foreground: #e2e2e3;
   --sidebar-border: #353535;
-  --sidebar-ring: #e2e2e1;
+  --sidebar-ring: #e2e2e3;
   --selected: #353535;
   --tooltip: #2b2b2b;
-  --tooltip-foreground: #e2e2e1;
-  --tooltip-border: #40403f;
+  --tooltip-foreground: #e2e2e3;
+  --tooltip-border: #404040;
   --track: #353535;
-  --popover-border: #40403f;
+  --popover-border: #404040;
   --popover-accent: #353535;
-  --popover-selected: #40403f;
-  --paper-shadow: 0 1px 2px rgb(25 25 24 / 30%), 0 12px 32px -8px rgb(25 25 24 / 55%);
-  --thumb-shadow: 0 0 0 0.5px rgb(25 25 24 / 40%), 0 1px 2px rgb(25 25 24 / 40%), 0 3px 8px rgb(25 25 24 / 35%);
-  --range: #bebebd;
-  --scrim: rgb(25 25 24 / 10%);
+  --popover-selected: #404040;
+  --paper-shadow: 0 1px 2px rgb(25 25 25 / 30%), 0 12px 32px -8px rgb(25 25 25 / 55%);
+  --thumb-shadow: 0 0 0 0.5px rgb(25 25 25 / 40%), 0 1px 2px rgb(25 25 25 / 40%), 0 3px 8px rgb(25 25 25 / 35%);
+  --range: #bebebf;
+  --scrim: rgb(25 25 25 / 10%);
   --bubble-tint: oklch(from var(--primary) 0.3 calc(c * 0.4) h);
   --bubble-tint-hover: oklch(from var(--primary) 0.35 calc(c * 0.5) h);
 }
