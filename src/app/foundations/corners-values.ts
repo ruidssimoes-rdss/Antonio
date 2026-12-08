@@ -148,7 +148,7 @@ function piecePadding() {
   }
 }
 
-// A real 6, 2 and 4 nest (Batch 38): Menubar, its
+// A real 6, 2 and 4 nest: Menubar, its
 // bar's corner and padding and its trigger's corner, read from
 // menubar.tsx. A step's px comes from the theme, padding from the class.
 function menubarNesting() {

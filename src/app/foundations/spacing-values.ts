@@ -8,7 +8,7 @@ import { countUses, sources } from "./uses"
 // the base, its uses in src/components, the pieces that use it most, and
 // whether each vertical rhythm claim is still true in the file it names.
 
-// The scale and each step's job: the page's own list (Rui's frame). The
+// The scale and each step's job: the page's own list. The
 // code has no list of allowed steps; any multiple of 0.5 is a step.
 const scale = [
   { step: "0.5", job: "Label to hint" },

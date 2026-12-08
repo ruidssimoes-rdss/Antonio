@@ -7,7 +7,7 @@ import { BookingMenu, ElevationRealPiece, GlassCompare, GlassTooltip } from "./e
 import { elevationValues } from "./elevation-values"
 import { DoDont, FoundationPage, PageHead, Rules, Section, SpecCell, SpecRow, SpecTable, Stage } from "./page-parts"
 
-// The Elevation page (Batch 34, from Rui's frame): the levels in a real
+// The Elevation page: the levels in a real
 // piece, each level's look, the values, glass, then Do and don't, the notes
 // and the rules. Every value, use count and claim is read at build time
 // (elevation-values.ts).

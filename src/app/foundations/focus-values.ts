@@ -4,7 +4,7 @@ import { join } from "node:path"
 import { contrast, type Mode } from "./colour-values"
 import { theme } from "./theme"
 
-// The Focus page's facts, read at build time: the Focus E block in
+// The Focus page's facts, read at build time: the focus rules block in
 // globals.css (its width, offset and colour, the pieces each rule reaches,
 // the declarations each indicator is drawn with), the halo's strength and
 // width, and the contrast of each indicator on what sits next to it.
@@ -48,7 +48,7 @@ function focusValues() {
   const input = read("src/components/ui/input.tsx")
   const { size, day } = theme()
 
-  const block = globals.slice(globals.indexOf("Focus E. Outside any layer"))
+  const block = globals.slice(globals.indexOf("The focus rules. Outside any layer"))
 
   // The outline: what it reaches, and how it is drawn.
   const outlineRule = found(block, /:is\(([^)]*)\):focus-visible:not\([^{]*\{([^}]*)\}/, "the outline rule")

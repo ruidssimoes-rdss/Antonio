@@ -59,7 +59,7 @@ type Foundation = {
   icon: IconComponent
   why: string
   Art: ComponentType
-  // The page (Batch 34): head, sections and all, from page-parts.tsx.
+  // The page: head, sections and all, from page-parts.tsx.
   Page: ComponentType
   code: string
 }

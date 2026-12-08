@@ -7,8 +7,8 @@ import { cn } from "cn"
 // content, footer), so everything inside starts on one left edge.
 // size="compact" is a low card for one line: 12 above and below, 20 at the
 // sides (the landing's wordmark). No band
-// behind the title, no strip or rule above the footer. look "plain" (since
-// 5 Dec 2026) has no box: no border, no fill and no padding, so a card that
+// behind the title, no strip or rule above the footer. look "plain"
+// has no box: no border, no fill and no padding, so a card that
 // only tells (a feature, a plan in a grid) sits on the page itself, its
 // content on the grid's left edge. Only "default" draws the box, so plain
 // and default never look the same. Two slots: CardIcon, a muted tile at the header's end; CardMedia,
@@ -16,7 +16,7 @@ import { cn } from "cn"
 // look "section" has no box: a part of an app panel, on a thin full width
 // rule, the head 16 below it (title 13 at 500, a line under it 4 apart, an
 // action on the title's line), the body 16 under the head.
-// look "paper" (Batch 37): a sheet of paper in the flow, on the surface
+// look "paper": a sheet of paper in the flow, on the surface
 // Popover Content uses (the popover fill, its edge and the paper shadow),
 // corners 12, padding 20 (a file's page in a preview).
 // onSelect and onOpen make the card a record in a grid of cards, as a table

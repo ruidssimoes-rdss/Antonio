@@ -57,7 +57,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // bars keep clear of the safe areas, and every control in the shell's own
 // bars and sheets is at least 44 square. (Rail, the older icon sidebar
 // look, was removed in 3.0.0.)
-// Since Batch 30: brand.mark, a full mark (an app's own wordmark or lockup)
+// brand.mark, a full mark (an app's own wordmark or lockup)
 // drawn as given in the brand's slot, no square: its own width up to the
 // slot's, 28 tall at most; the name is read to screen readers, not drawn.
 // Folded or on a phone the logo shows if given, else the mark clipped to a
@@ -74,7 +74,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // button at its end, 28 square, with its own hover (the list's gliding one
 // steps away while the pointer is on it). On a phone each row shows its
 // icon only; the action stays beside it.
-// Since Batch 37, the docked aside: its head, body and foot are one export,
+// The docked aside: its head, body and foot are one export,
 // AppShellAsidePanel, which the aside and any review of it share. The body
 // is full height: an Empty or an Error State in it sits centred top to
 // bottom. aside.width is the content's own width, 280, 360 (the default),
@@ -815,7 +815,7 @@ function StripTree({ nav, navLabel, onPicked }: { nav: AppShellNavItem[]; navLab
   )
 }
 
-// The tree with its section rows pinned (Rui, 4 Dec): the rows down to the
+// The tree with its section rows pinned: the rows down to the
 // open section stay at the top and only the open section's pages scroll, in
 // their own scroll area (whose edge ticks App Shell draws on the panel's
 // edge). The rows after it follow the pages, and reach the bottom only once
@@ -973,7 +973,7 @@ function StripSidebar({
 }: StripRows & {
   compact?: boolean
   onPicked?: () => void
-  // The list's scroll area, for the shell's edge ticks (Rui's frame, 4 Dec):
+  // The list's scroll area, for the shell's edge ticks:
   // set, the ticks sit on the panel's edge instead of inside the list, and
   // the list keeps its full width.
   onViewport?: (element: HTMLDivElement | null) => void
@@ -1394,7 +1394,7 @@ function AppShell({
   // folds or opens it. Unless set, it folds when the content would be left
   // under 1000 of room (the aside counted).
   foldBelow?: number
-  // Added: the panel's padding. "compact", the default since 5 Dec, is 24
+  // Added: the panel's padding. "compact", the default, is 24
   // up to a 1680 window and 40 from there; "default" is 40 from 768 (its
   // name kept so apps that set it keep working). "fluid" is 5% of the
   // window from 768, never under 24 or over 96 (96 at 1920, 72 at 1440).

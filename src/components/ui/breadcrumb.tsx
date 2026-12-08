@@ -115,8 +115,8 @@ function BreadcrumbEllipsis({
 // The first part of an app page's trail (App Shell's breadcrumb, in the
 // top strip): the
 // section's name in the text colour, then "/" 12 after it in quiet grey.
-// With the list's 12 the switcher sits right after the "/" (Batch 30: no
-// fixed width any more, so the switcher follows the section's name).
+// With the list's 12 the switcher sits right after the "/" (no fixed
+// width, so the switcher follows the section's name).
 function BreadcrumbSection({ className, children, ...props }: React.ComponentProps<"li">) {
   return (
     <li

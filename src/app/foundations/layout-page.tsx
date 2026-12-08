@@ -18,7 +18,7 @@ import {
 } from "./page-parts"
 import { CopyClass } from "./type-copy"
 
-// The Layout page (Batch 34, from Rui's frame): this page's shell drawn to
+// The Layout page: this page's shell drawn to
 // scale from the page, the shell's regions with their classes, the
 // breakpoints with their uses, the other widths in the code, do and don't,
 // notes and rules. Every number and class string is read at build time

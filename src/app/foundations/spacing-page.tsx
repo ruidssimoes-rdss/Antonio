@@ -3,7 +3,7 @@ import { DoDont, FoundationPage, PageHead, Rules, Section } from "./page-parts"
 import { PairDemo, RealPiece, Rhythm, SpacingScale } from "./spacing-demo"
 import { rhythmRows, spacingBase, spacingSteps } from "./spacing-values"
 
-// The Spacing page (Batch 34, from Rui's frame): the scale with each step's
+// The Spacing page: the scale with each step's
 // job and uses, a Notifications card with every gap measured from the page,
 // the vertical rhythm of a settings page, do and don't, rules. The base,
 // the px and the uses come from Tailwind's theme and src at build time.

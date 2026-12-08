@@ -29,7 +29,7 @@ function Message({
   )
 }
 
-// align "top" (Batch 37) sits the avatar beside the message's first line, for
+// align "top" sits the avatar beside the message's first line, for
 // notes in a narrow panel; "bottom", the default, beside its last.
 function MessageAvatar({
   className,

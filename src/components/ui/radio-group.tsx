@@ -35,7 +35,7 @@ function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
   )
 }
 
-// The card look (Batch 37): each choice a bordered row, corners 6, padding
+// The card look: each choice a bordered row, corners 6, padding
 // 12, the dot then a title (13 at 500) over a description (13, muted). The
 // whole row picks it. It takes the page's muted hover; the checked row sits
 // on the selected fill. An invalid choice (aria-invalid) draws its edge in

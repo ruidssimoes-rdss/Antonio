@@ -538,7 +538,7 @@ function ChartHeatmap({
   )
 }
 
-// Chart, type matrix (added for F3's overview): one column per period
+// Chart, type matrix: one column per period
 // (a week or a month), each a stack of small squares counted up from a
 // zero line, one square a round step of the value (1, 2, 2.5 or 5 times a
 // power of ten, the smallest that fits every column). A value below zero
@@ -758,7 +758,7 @@ function ChartMatrix({
   )
 }
 
-// Chart bar (Batch 37): a bar series whose corners read a radius token
+// Chart bar: a bar series whose corners read a radius token
 // (--radius-xs, 2, on the top corners) instead of a number. highlight picks
 // one bar by its place in the data: it is drawn in Primary and every other
 // bar in the quiet grey (--quiet-foreground), so one day stands out. Put it
@@ -813,7 +813,7 @@ function ChartBar({
   )
 }
 
-// Chart area (5 Dec, from the review): an area series for a total over time,
+// Chart area: an area series for a total over time,
 // a line on top in its series colour (1.5) over a flat fill of the same
 // colour at 12 percent, so stacked areas (stackId) stay readable where they
 // meet and gridlines show through. Monotone curve, no dots; the active dot
@@ -841,7 +841,7 @@ function ChartArea({
   )
 }
 
-// Chart, type strip (5 Dec, from the review): a whole split into its parts
+// Chart, type strip: a whole split into its parts
 // on one bar, 8 tall, the parts 2 apart with corners 2 and the ends round;
 // under it a legend row per part: its dot, its name, its amount and its
 // share, in tabular figures. Pointing at a part (on the bar or its legend

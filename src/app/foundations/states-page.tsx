@@ -18,13 +18,13 @@ import { StateGrid, type StateColumn, type StateRow } from "./states-grid"
 import { statesValues } from "./states-values"
 import { CopyClass } from "./type-copy"
 
-// The States page (Batch 34, from Rui's frame): every Button variant in
+// The States page: every Button variant in
 // every state, fields with invalid and read-only, tabs, links, rows and
 // switches, then how each state is made, with uses counted in src at build
 // time. Each cell is the real piece. Hover and pressed set data-hover, which
 // the theme's hover variant also matches, so the cell shows the piece's own
 // hover. Keyboard focus cannot be held on a still page: the Focus cells carry
-// the outline the unlayered Focus E rule in globals.css draws (buttons,
+// the outline the unlayered focus rule in globals.css draws (buttons,
 // tabs, links, rows, switches) or a field's focus edge and halo, as local
 // classes.
 

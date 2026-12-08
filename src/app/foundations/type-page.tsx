@@ -15,7 +15,7 @@ import { theme } from "./theme"
 import { CopyClass } from "./type-copy"
 import { faces, styleRows, subsetNames, weights } from "./type-values"
 
-// The Type page (Batch 34, from Rui's frame): a bookings header, two stat
+// The Type page: a bookings header, two stat
 // cards and a table whose styles light up from the list, every style with
 // its size, weight, class and uses, the two faces, tabular figures,
 // truncation, do and don't, rules. Sizes come from globals.css and

@@ -1,4 +1,4 @@
-# Waveform scroll: the rules (draft, 4 Dec 2026)
+# Waveform scroll: the rules
 
 - At rest it is invisible: ticks lie flat in the edge. Scroll speed swells a bell around the reader's place, with a ripple; it settles flat when scrolling stops. One grey, no accent.
 - Outside the frame for bordered things on an open canvas (App Shell's sidebar beside the panel, Data Table, standalone Cards): the wave sits on the frame's outer face, growing away from it, up to 6 wide (9 on a hard flick). It needs about 10 clear outside the border; where that room is not sure (full bleed on a phone, flush in a Dialog or Sheet), use inside.

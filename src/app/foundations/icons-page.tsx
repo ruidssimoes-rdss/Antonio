@@ -11,7 +11,7 @@ import { HeldTooltip, RowInMenu } from "./icons-demo"
 import { iconsValues } from "./icons-values"
 import { DoDont, FoundationPage, Lead, PageHead, Rules, Section, Stage } from "./page-parts"
 
-// The Icons page (Batch 34, from Rui's frame): every icon in the set, the
+// The Icons page: every icon in the set, the
 // sizes in use, an icon beside text in a button, a row and a line, how an
 // icon gets its name, then Do and don't and the rules. Every number is read
 // at build time (icons-values.ts). The cobalt lines and outlines are

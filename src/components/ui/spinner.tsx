@@ -1,7 +1,7 @@
 import * as React from "react"
 import { cn } from "cn"
 
-// Spinner: six looks from Rui's picks board, Dots by default. Every look is
+// Spinner: six looks, Dots by default. Every look is
 // drawn in currentColor, so it takes the text colour it sits in (Primary
 // button text included), and scales with the size class (size-4 by default).
 // --spinner-base is a look's own cycle in seconds; times are written against

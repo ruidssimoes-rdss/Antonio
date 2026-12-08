@@ -8,10 +8,10 @@ import { cn } from "cn"
 // primary colour until the value reaches `warning`, then the warning tone,
 // and the destructive tone from `danger`. Only the fill changes tone; the
 // label and value stay neutral.
-// look "blocks" (added, Rui's pick A): the track as a row of thin upright
+// look "blocks": the track as a row of thin upright
 // blocks, 12 tall, 2 apart, as many as `blocks` (60 unless set); the used
 // share of them takes the fill's tone, the rest the track. In blocks the
-// warning step is the info blue instead of the warning amber (Rui's call).
+// warning step is the info blue instead of the warning amber.
 // Blocks round honestly: any use above min lights at least one block, and
 // anything short of max leaves at least one dark. 60 blocks need about 240px;
 // set fewer blocks in a narrow column.

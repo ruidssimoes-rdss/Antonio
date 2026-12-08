@@ -22,7 +22,7 @@ export async function generateMetadata({
   return foundation ? { title: foundation.name, description: foundation.why } : {}
 }
 
-// One Foundations page (Batch 34): the page's column from the top of the
+// One Foundations page: the page's column from the top of the
 // panel, no stage and no tiles. Each page (Page) draws its own head and
 // sections with the parts in page-parts.tsx. Previous and Next at the foot.
 // Copy prompt and Install stay in the top row. The 16 on top puts the title

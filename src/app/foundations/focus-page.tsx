@@ -14,11 +14,11 @@ import { focusValues } from "./focus-values"
 import { Tag } from "./page-marks"
 import { DoDont, FoundationPage, PageHead, Rules, Section, SpecCell, SpecRow, SpecTable, Stage } from "./page-parts"
 
-// The Focus page (Batch 34, from Rui's frame): the Tab order of a real
-// dialog, the three indicators from the Focus E block in globals.css, their
+// The Focus page: the Tab order of a real
+// dialog, the three indicators from the focus rules block in globals.css, their
 // contrast computed from the shipped values, how overlays hold focus, then
 // Do and don't and the rules. Keyboard focus cannot be held on a still page:
-// the indicators carry the outline Focus E draws, or a field's focus edge
+// the indicators carry the outline the focus rules draw, or a field's focus edge
 // and halo, as local classes, as on the States page.
 
 const keyboardOutline = "outline-(length:--size-focus) outline-offset-1 outline-ring outline-solid"

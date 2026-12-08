@@ -6,7 +6,7 @@ Blocks use pieces only through their props and the tokens, so an improved Button
 
 1. **Blocks import pieces and never paste their code in.**
 2. **No one-off styling inside blocks.** If a block needs something new, it becomes a piece change: a prop, a size, a new piece.
-3. **Piece APIs stay stable.** Add props, never rename or remove one. A removal needs Rui's word.
+3. **Piece APIs stay stable.** Add props, never rename or remove one. A removal needs the maintainer's sign-off.
 4. **Every block has a quick visual check**, so a piece change that shifts a block shows up at once.
 
 ## How each is guarded
@@ -41,7 +41,7 @@ When it fails it lists the blocks that changed and prints the refresh command to
 
 ## The app shell
 
-App blocks sit in App Shell's Strip look, the default: the sidebar on the page colour with no border or fill, and one panel on `--sheet`, 12 from the window and 24 from the sidebar, the only surface. Each page starts with Page Header's top row (Breadcrumb, a centred Search Input, the action), pinned to the panel's top: the content scrolls under it, and a thin rule shows under it once it has scrolled. The Breadcrumb is "Section / switcher": Breadcrumb Section holds the section's name and its "/", 12 apart, and Breadcrumb Switcher, which opens the section's views in a Dropdown Menu, sits 12 after the "/" (since Batch 30 it follows the name; the section no longer holds a fixed width). The content sits in the space under the top row, centred both ways while it is shorter, 40 under the row once taller; on a phone 24 under it, never centred top to bottom. A table or a list sets `contentAlign="top"` on App Shell (Table with filters, Dashboard header): it starts right under the top row at every height; forms and messages keep the centred default. A page with a docked panel (a lesson and its coach notes) passes `aside`: one thin rule between it and the content, no second surface. Empty and Error State take look box there. Inside the panel there are no stacked surfaces: sections sit on thin rules (Card's section surface), tables keep their frame, a selected metric tile is a state, not a card.
+App blocks sit in App Shell's Strip look, the default: the sidebar on the page colour with no border or fill, and one panel on `--sheet`, 12 from the window and 24 from the sidebar, the only surface. Each page starts with Page Header's top row (Breadcrumb, a centred Search Input, the action), pinned to the panel's top: the content scrolls under it, and a thin rule shows under it once it has scrolled. The Breadcrumb is "Section / switcher": Breadcrumb Section holds the section's name and its "/", 12 apart, and Breadcrumb Switcher, which opens the section's views in a Dropdown Menu, sits 12 after the "/" (it follows the name; the section no longer holds a fixed width). The content sits in the space under the top row, centred both ways while it is shorter, 40 under the row once taller; on a phone 24 under it, never centred top to bottom. A table or a list sets `contentAlign="top"` on App Shell (Table with filters, Dashboard header): it starts right under the top row at every height; forms and messages keep the centred default. A page with a docked panel (a lesson and its coach notes) passes `aside`: one thin rule between it and the content, no second surface. Empty and Error State take look box there. Inside the panel there are no stacked surfaces: sections sit on thin rules (Card's section surface), tables keep their frame, a selected metric tile is a state, not a card.
 
 ## Adding a block
 

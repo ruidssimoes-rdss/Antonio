@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { CopyButton } from "@/components/ui/copy-button"
 import { Row } from "@/app/library/demos/row"
 
-// Animated icons, the rule (Batch 14, from the Batch 11 lab). What is live:
+// Animated icons, the rule. What is live:
 // the header's four tab icons, at their real 14px in a dock built like the
 // header's and at 28px, each beside its static icon; and Copy Button's copy
 // to capture swap, the real piece. Then where animated icons may go.

@@ -2806,7 +2806,7 @@ const miniaturesD: Record<string, ComponentType<{ awake: boolean }>> = {
   truncate: TruncateMini,
 }
 
-// Batch 05: the pieces added in Batch 04 -----------------------------------------
+// More pieces ---------------------------------------------------------------
 
 // Bookings today. Awake: the units roll one step, 128 to 129.
 function RollingCounterMini({ awake }: MiniatureProps) {
@@ -2986,7 +2986,7 @@ function PromptBoxMini({ awake }: MiniatureProps) {
   )
 }
 
-// Batch 27: App Shell, Strip. The sidebar on the page colour (the mark,
+// App Shell, Strip. The sidebar on the page colour (the mark,
 // plain nav rows, Bookings chosen) beside the one panel on --sheet with its
 // top row and a framed table. Awake: a row lights.
 function AppShellMini({ awake }: MiniatureProps) {
@@ -3031,8 +3031,8 @@ function AppShellMini({ awake }: MiniatureProps) {
   )
 }
 
-// Batch 11: Animated Icon. The four header tab icons, still, and a copy
-// button; awake, copy turns into capture (Batch 14).
+// Animated Icon. The four header tab icons, still, and a copy
+// button; awake, copy turns into capture.
 function AnimatedIconMini({ awake }: MiniatureProps) {
   return (
     <div className="flex items-center gap-4">
@@ -3046,7 +3046,7 @@ function AnimatedIconMini({ awake }: MiniatureProps) {
   )
 }
 
-// Part E: the review's new pieces, 5 Dec 2026 -----------------------------------
+// More pieces ---------------------------------------------------------------
 
 // A short answer: a heading, a line, a list. Static.
 function ProseMini() {

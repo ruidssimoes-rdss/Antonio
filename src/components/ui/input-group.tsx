@@ -118,7 +118,7 @@ function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
 }
 
 // With `label`, the label sits inside the field, small on top, the value
-// below it (Rui's tweak 9; the look is in globals.css), as on Password
+// below it (the look is in globals.css), as on Password
 // Input. The input takes the given id, or one of its own.
 function InputGroupInput({
   className,

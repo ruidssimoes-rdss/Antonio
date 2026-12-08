@@ -19,7 +19,7 @@ import { DoDont, FoundationPage, PageHead, Rules, Section, SpecCell, SpecRow, Sp
 import { theme } from "./theme"
 import { CopyClass } from "./type-copy"
 
-// The Corners page (Batch 34, from Rui's frame): a menu, a field row and a
+// The Corners page: a menu, a field row and a
 // card with every corner read from the page; every radius in the code with
 // its uses; nesting; do and don't; findings in the code; rules. Values come
 // from globals.css, paddings from the pieces and uses from src, at build

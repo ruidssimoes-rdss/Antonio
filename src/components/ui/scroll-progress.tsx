@@ -265,7 +265,7 @@ function useScrollTicks(el: HTMLElement | null, axis: Axis = "y") {
 }
 
 // The waveform scroll for an element that scrolls, placed by the caller
-// inside a positioned box that holds the element (since 4 Dec the wave, on
+// inside a positioned box that holds the element (the wave, on
 // the inner edge: right for y, bottom for x). Nothing shows while it fits.
 function ScrollTicks({
   target,
@@ -342,7 +342,7 @@ function ScrollProgress({
   )
 }
 
-// Edge ticks, the scroll's waveform (Rui's frame and idea, 4 Dec): a column
+// Edge ticks, the scroll's waveform: a column
 // of ticks the full height of its own box, 3 tall on a 6 pitch, right
 // aligned on an edge (App Shell puts it on the panel's left edge, for the
 // sidebar's list). At rest they lie flat in the edge. Scrolling sends energy

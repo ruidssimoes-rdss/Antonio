@@ -15,7 +15,7 @@
 // docs/api-snapshot.json. A name or prop that disappears (a rename is one)
 // stops the build; additions just update the snapshot. To remove one on
 // purpose, edit the snapshot by hand in the same commit: that edit is the
-// sign Rui agreed.
+// sign the removal was agreed.
 //
 // Also built here: antonio-theme (globals.css as one file, antonio.css), the Inter
 // font, antonio-icons, antonio-brand (a starter brand.css), antonio-check

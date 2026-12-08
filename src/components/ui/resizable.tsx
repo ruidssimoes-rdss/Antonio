@@ -4,7 +4,7 @@ import * as React from "react"
 import { cn } from "cn"
 import * as ResizablePrimitive from "react-resizable-panels"
 
-// Resizable learns (Rui's pick C). Every let go of a handle is a sample in
+// Resizable learns. Every let go of a handle is a sample in
 // pixels; a let go within 2s of the previous one replaces it; the last 40 are
 // kept. The learned width is where recent samples cluster (favourite below).
 // While dragging within 10px of it the edge holds there and the line

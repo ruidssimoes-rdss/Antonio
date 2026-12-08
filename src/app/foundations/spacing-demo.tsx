@@ -15,7 +15,7 @@ import { Switch } from "@/components/ui/switch"
 import { Measure, SideRow, useMark, useMarkOn, type Gap, type MeasuredGap } from "./page-marks"
 import { ListAndStage, SideList, Stage } from "./page-parts"
 
-// The Spacing page's live parts (Batch 34): the scale strip and its
+// The Spacing page's live parts: the scale strip and its
 // readout, the Notifications card with every gap measured from the page and
 // the list built from those measurements, the vertical rhythm stage, and
 // the Do and don't cards. Every mark is the gap's px, so a step, its rows

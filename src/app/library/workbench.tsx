@@ -304,7 +304,7 @@ function Workbench({
 
   const maxWidth = maxWidths[width]
 
-  // One stage, one demo at a time (Rui's 1920 frame, 8 Dec): the page's
+  // One stage, one demo at a time: the page's
   // demos are read from its rows once it runs, the first shows until then,
   // and a link to a demo's #id opens on that demo.
   const [demos, setDemos] = useState<string[]>([])

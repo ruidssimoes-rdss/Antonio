@@ -5,7 +5,7 @@ import * as React from "react"
 import { motionMs } from "@/components/ui/use-fluid-hover"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
-// Genie (Rui's pick A), for menus (Dropdown Menu and Menubar): a popup pours out of its trigger on two springs and
+// Genie, for menus (Dropdown Menu and Menubar): a popup pours out of its trigger on two springs and
 // back in. The front edge (far from the trigger) and the back edge (nearest
 // it) each run a spring, mass 1. The back spring also drives the cross axis,
 // from half the trigger's cross size at the trigger's centre to the popup's
@@ -22,7 +22,7 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 // speed. Reduced motion: no shape; the popup fades in over 150 and out over
 // 100 on António's curves.
 
-// Grow from the trigger (Rui's pick A, Batch 14): every other floating
+// Grow from the trigger: every other floating
 // surface that opens from a trigger (Popover, Hover Card, Tooltip, Select,
 // Combobox, Autocomplete, Context Menu, Inline Select and the pieces built on them)
 // scales from 0.96 with a fade, 150 on the even curve, and leaves in 100,

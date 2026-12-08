@@ -13,7 +13,7 @@ const shown = "group-hover/tile:opacity-100 group-has-[a:focus-visible]/tile:opa
 // a 150px well (190 from 1024) holding one slot (an icon or a still), the
 // label row with the name, an optional tag and the arrow, whose room is
 // always kept. No caption under the name: the tile names the page and the
-// page says the rest (Rui's 1920 frames, 8 Dec). The well is inert,
+// page says the rest. The well is inert,
 // since some stills hold real controls; one link covers the whole tile, so
 // right click and Cmd click work anywhere on it. Corners are concentric: 6 = 4 + 2.
 function Tile({

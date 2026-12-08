@@ -25,8 +25,8 @@
 //   sample     every component and icon a Library, Foundations or Motion
 //              code sample uses is imported in that sample
 // The allowlist below names the few places a rule is broken on purpose, each
-// with its reason. "Look" entries are open questions for Rui (see
-// docs/briefs/AUDIT-batch06.md); "Stock" entries are shadcn's own code.
+// with its reason. "Look" entries are open design questions; "Stock"
+// entries are shadcn's own code.
 
 import { readFileSync, readdirSync, statSync } from "node:fs"
 import { join, relative } from "node:path"
@@ -57,12 +57,12 @@ const allow = [
   { file: "src/app/get-started/install/page.tsx", text: "#111111", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
   { file: "src/app/llms.txt/llms.ts", text: "#efefef", rule: "colour", why: "Example text: the Night ceiling stated in the agent rules, not a colour in use." },
   // motion
-  { file: "src/components/ui/switch.tsx", text: "duration-[320ms", rule: "arbitrary", why: "Rui's pick (E21): the Switch's squish, a physical control; 320 is part of its feel." },
+  { file: "src/components/ui/switch.tsx", text: "duration-[320ms", rule: "arbitrary", why: "The Switch's squish, a physical control; 320 is part of its feel." },
   { file: "src/components/ui/drawer.tsx", text: "400ms", rule: "arbitrary", why: "Stock: the drawer's swipe-scaled close." },
-  { file: "src/components/ui/drawer.tsx", text: "duration-450", rule: "duration", why: "Rui's pick (E19): stock drawer, 450, tuned to the swipe." },
-  { file: "src/components/ui/drawer.tsx", text: "ease-[cubic-bezier", rule: "arbitrary", why: "Rui's pick (E19): the drawer's curves are tuned to a finger's swipe, a physical control." },
-  { file: "src/components/landing/word-drum.tsx", text: "duration-700", rule: "duration", why: "Rui's pick (S11): the landing drum, 700 on the drum curve, the one named exception." },
-  { file: "src/app/motion/motion.tsx", text: "duration-700", rule: "duration", why: "Rui's pick (S11): the landing drum's code sample." },
+  { file: "src/components/ui/drawer.tsx", text: "duration-450", rule: "duration", why: "Stock drawer, 450, tuned to the swipe." },
+  { file: "src/components/ui/drawer.tsx", text: "ease-[cubic-bezier", rule: "arbitrary", why: "The drawer's curves are tuned to a finger's swipe, a physical control." },
+  { file: "src/components/landing/word-drum.tsx", text: "duration-700", rule: "duration", why: "The landing drum, 700 on the drum curve, the one named exception." },
+  { file: "src/app/motion/motion.tsx", text: "duration-700", rule: "duration", why: "The landing drum's code sample." },
   { file: "src/components/ui/input-otp.tsx", text: "duration-1000", rule: "duration", why: "Stock: the caret blink." },
   { file: "src/app/library/miniatures.tsx", text: "duration-1000", rule: "duration", why: "Stock: the caret blink, in the Input OTP miniature." },
   // weight
@@ -185,7 +185,7 @@ const layout = [
   /^aspect-(?:auto|square|video)$/,
   /^(?:truncate|whitespace-(?:normal|nowrap|pre|pre-line|pre-wrap)|sr-only|not-sr-only)$/,
   // Tabular figures are not here: a block asks Table, Data Table or
-  // Description List for them with numeric (S21).
+  // Description List for them with numeric.
 ]
 const blockImports = [/^@\/components\/ui\/[a-z0-9-]+$/, /^@\/components\/icons$/, /^react$/, /^recharts$/]
 

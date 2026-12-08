@@ -9,7 +9,7 @@ import { cn } from "cn"
 // below that the description (13 quiet grey on the 16 line), at most 360
 // wide, then 24 below the action. bordered draws the dashed 1px edge around
 // it, where a drop target or a placeholder needs one.
-// look "box" (Rui's frame 73:5044) holds the message in a box like Sign in's
+// look "box" holds the message in a box like Sign in's
 // fields: the icon (EmptyMedia) 20 above a 400 wide box (EmptyBox: no fill,
 // the field border, corner 6, padding 16) with the title and, 12 under it,
 // the line, both centred; 16 under the box the action (EmptyContent), the

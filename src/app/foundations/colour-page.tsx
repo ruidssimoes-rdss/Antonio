@@ -28,7 +28,7 @@ import {
 import { theme } from "./theme"
 import { tokenUses } from "./uses"
 
-// The Colour page (Batch 34, from Rui's frame): a booking card whose roles
+// The Colour page: a booking card whose roles
 // light up from the list, the scale, every role with its Day and Night value
 // and its uses, the contrast of the pairs António puts together, do and
 // don't, rules. Every value is read from globals.css at build time.

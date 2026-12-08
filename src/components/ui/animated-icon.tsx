@@ -15,7 +15,7 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 // or takes keyboard focus, 300 to 400 on António's curves. It never loops,
 // and a gesture still playing is not restarted. Reduced motion: no motion.
 //
-// AnimatedCopyCapture is Copy Button's result swap (Batch 14): copy to
+// AnimatedCopyCapture is Copy Button's result swap: copy to
 // capture. When `done` turns on, the back square fades out while the front
 // square moves to the centre and four corner brackets draw in around it,
 // like a capture frame, 350 on the drum curve; every frame shows a drawing,

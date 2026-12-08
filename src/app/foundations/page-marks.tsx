@@ -17,7 +17,7 @@ import { useCopied } from "@/components/ui/copy-button"
 
 import { sideRowClass } from "./page-parts"
 
-// Hover marking, redlines and tags for the Foundations pages (Batch 34).
+// Hover marking, redlines and tags for the Foundations pages.
 // A MarkScope holds which mark is on. Hovering or focusing a SideRow turns
 // its mark on; so does hovering a Marked part of the demo or a redline. A
 // mark that is on gives its row the selected fill, its parts a cobalt

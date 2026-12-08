@@ -8,8 +8,8 @@ import { CheckIcon, XIcon } from "@/components/icons"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Text } from "@/components/ui/text"
 
-// The parts every Foundations page is built from (Batch 34, from Rui's
-// frames). Sizes are the frames' at the 1054 column; the page column is
+// The parts every Foundations page is built from. Sizes are the design's
+// at the 1054 column; the page column is
 // --size-page wide, so at 1920 it is 1280 and the parts stretch. Below md
 // everything stacks.
 

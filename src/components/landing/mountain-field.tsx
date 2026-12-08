@@ -5,7 +5,7 @@ import * as React from "react"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 // The landing's full screen picture: three rock towers drawn only with
-// vertical lines, ported from the Tre Cime prototype Rui approved. Same
+// vertical lines, ported from the Tre Cime prototype. Same
 // maths, numbers and easing. Width is shade, snow is where a line stops,
 // the sky draws nothing so the page shows through. The cells
 // come from two PNGs in public/landing.

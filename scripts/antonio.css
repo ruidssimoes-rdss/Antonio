@@ -131,7 +131,7 @@
   --radius-2xl: 16px;
   --radius-3xl: 20px;
   --radius-4xl: calc(var(--radius) * 4);
-  /* The site shell's panel (Batch 31): the value of --radius-lg. App Shell
+  /* The site shell's panel: the value of --radius-lg. App Shell
      keeps its own corner. */
   --radius-panel: var(--radius);
   --ease-drum: var(--ease-drum);
@@ -165,7 +165,7 @@
   transition-duration: var(--duration-theme);
 }
 
-/* Tweak 11, type: Rui's 13px small size, as at tag antonio-look-26nov. */
+/* Type: a 13px small size and a 12px extra small, both on a 16px line. */
 @theme {
   --text-xs: 12px;
   --text-xs--line-height: 16px;
@@ -181,11 +181,11 @@
   --text-heading: 18px;
   --text-heading--line-height: 24px;
   /* Page title step: Page Header's title, 13 on the body's 16, weight 500
-     from the piece (Batch 36; was 20). */
+     from the piece. */
   --text-page-title: 13px;
   --text-page-title--line-height: 16px;
   /* Figure step: one large number, Text figure and Stat Card's value, 16 on
-     20 (Batch 36; was 24). */
+     20. */
   --text-figure: 16px;
   --text-figure--line-height: 20px;
   /* Reading step: the body size on a taller line, for text of two lines or
@@ -228,7 +228,7 @@
   /* Tooltip: the bubble's padding on one line and stacked (a hint). */
   --size-tooltip-y: 5px;
   --size-tooltip-y-stacked: 7px;
-  /* Focus E: the keyboard outline's width. */
+  /* Focus: the keyboard outline's width. */
   --size-focus: 1.5px;
   /* The edge of a ring Status Dot (not done, part done). */
   --size-dot-ring: 1.5px;
@@ -257,9 +257,9 @@
   --size-tile: 150px;
   --size-tile-lg: 190px;
   /* An app page's top row: the widest section name in the Maré nav,
-     "Instructors" (66), 12 and the "/" (4.7). Breadcrumb Section held this
-     width until Batch 30; it now hugs its name so the switcher sits right
-     after the "/". Kept, since tokens are never removed. */
+     "Instructors" (66), 12 and the "/" (4.7). Breadcrumb Section no longer
+     uses it: it hugs its name so the switcher sits right after the "/".
+     Kept, since tokens are never removed. */
   --size-breadcrumb-section: 83px;
   /* App Shell's Strip aside: the docked panel beside the content. */
   --size-aside: 360px;
@@ -275,7 +275,7 @@
   background-color: color-mix(in oklch, --value(--color-*), var(--foreground) 5%);
 }
 
-/* Translucent greys (8 Dec): fills, hovers and borders are black (Day) or
+/* Translucent greys: fills, hovers and borders are black (Day) or
    white (Night) at a set opacity, so they sit cleanly on any surface. Fill,
    hover, pressed: 6, 9, 12 percent in Day, 7, 11, 13 in Night. Borders 6
    and 7, the strong edge 15 and 17. Surfaces step up from the frame:
@@ -283,10 +283,10 @@
    Night frame #050505 (never pure black), page and panel #0b0b0b, card
    #151515, popover #222222. Text: Day #202020, #646464, #707070; Night
    #efefef, #b4b4b4, #8a8a8a, each at 4.5:1 or more on its surfaces.
-   Greys come from the antonio scale, neutral since 8 Dec (light to dark), which lives in
+   Greys come from the antonio scale, neutral (light to dark), which lives in
    the --antonio-50 to --antonio-990 variables in the :root block below.
    Steps 975 and 990 added for Night. Red stays stock.
-   Focus E: --ring is the keyboard outline on buttons, marks and tabs;
+   Focus: --ring is the keyboard outline on buttons, marks and tabs;
    --field-focus is the darker field edge, --halo the soft ring outside it.
    Stock border-ring and ring-ring utilities point at --field-focus.
    --selected is the fill for every selected or pressed state, a step
@@ -313,20 +313,20 @@
    ground of a sidebar beside the page. --sidebar-hover is the hover inside sidebars, the
    section sidebars' step.
    Day base: the page, popover and tooltip are white,
-   #ffffff, since Batch 30b (the off white antonio 50 read yellow beside
+   #ffffff (the off white antonio 50 read yellow beside
    white), and so is the text on a dark fill; the neutral greys start at the
    first step above it.
    --sheet is the app panel in App Shell's Strip look, the one surface
-   inside the app: Day white, #ffffff, since Batch 30, so in Day the panel
+   inside the app: Day white, #ffffff, so in Day the panel
    and the page are one colour and the panel shows by its border alone;
    Night the same rule: #0b0b0b, the Night page, so borders, fields and
    fills inside it keep the page's values.
    --bubble-tint and --bubble-tint-hover are the Primary-tinted bubble.
-   --quiet-foreground is text a step below --muted-foreground (Batch 33):
+   --quiet-foreground is text a step below --muted-foreground:
    the top row search's placeholder, Cmd+K, group labels and pin. Night
    antonio 550, Day antonio 700 (lifted in 1.0 from 750 and 600), each at
    least 4.5:1 on the page, the panel and the popover.
-   Cobalt: Rui's blue, oklch(0.56 0.219 263) in Day (#2867f2; a step darker than his #3373FF since Batch 11, to read at 4.5:1), an accent for "look here, nothing
+   Cobalt: the accent blue, oklch(0.56 0.219 263) in Day (#2867f2; a step darker than #3373FF, to read at 4.5:1), an accent for "look here, nothing
    is wrong" (today in calendars, the New and Updated tags). Night keeps
    its hue, lifted to 0.70 so it reads at 6:1 on the Night background.
    --info stays the status colour.
@@ -334,7 +334,7 @@
 
 /* The antonio scale, the same in Day and Night. */
 :root {
-  --antonio-50: #fcfcfc; /* kept; Day surfaces no longer use it (white since Batch 30b) */
+  --antonio-50: #fcfcfc; /* kept; Day surfaces use white instead */
   --antonio-100: #f8f8f8;
   --antonio-150: #f5f5f5;
   --antonio-200: #efefef;
@@ -420,7 +420,7 @@
   --foreground: #202020;
   --card: #fcfcfc;
   --card-foreground: #202020;
-  --sheet: #ffffff; /* the Day app panel, white like the page since Batch 30b */
+  --sheet: #ffffff; /* the Day app panel, white like the page */
   --popover: #ffffff;
   --popover-foreground: #202020;
   --primary: #0d0d0d;
@@ -453,15 +453,15 @@
   --chart-3: #5e5e5e;
   --chart-4: #494949;
   --chart-5: #353535;
-  --chart-6: #adadad; /* 6 and 7: the two quietest steps, for a sixth and seventh series (3 Dec, F3 work) */
+  --chart-6: #adadad; /* 6 and 7: the two quietest steps, for a sixth and seventh series */
   --chart-7: #cccccc;
-  /* António's mark, five pills from ink to paper (3 Dec, round 2 of the logo): chart 5, 3, 1, 6, 7 */
+  /* António's mark, five pills from ink to paper: chart 5, 3, 1, 6, 7 */
   --logo-1: var(--chart-5);
   --logo-2: var(--chart-3);
   --logo-3: var(--chart-1);
   --logo-4: var(--chart-6);
   --logo-5: var(--chart-7);
-  /* Swatch Picker's inks (5 Dec): ink to paper in both themes, so a tag keeps its weight in Night. Chart 5, 3, 1, 6, 7 */
+  /* Swatch Picker's inks: ink to paper in both themes, so a tag keeps its weight in Night. Chart 5, 3, 1, 6, 7 */
   --swatch-1: var(--chart-5);
   --swatch-2: var(--chart-3);
   --swatch-3: var(--chart-1);
@@ -695,7 +695,7 @@
 }
 
 /*
-  Focus E. Outside any layer so it wins over the stock ring utilities.
+  The focus rules. Outside any layer so they win over the stock ring utilities.
 */
 
 /* Buttons, marks, switch, tabs, links: a crisp outline, keyboard only. */

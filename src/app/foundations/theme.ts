@@ -141,7 +141,7 @@ function readTheme() {
       ].join("\n"),
       variants: between(button, "      variant: {", "\n      },"),
       focus: between(css, "/* Buttons, marks, switch, tabs, links", "/* A Select opened"),
-      icons: between(css, "/* Icon strokes", "/*\n  Focus E."),
+      icons: between(css, "/* Icon strokes", "/*\n  The focus rules."),
     },
   }
 }

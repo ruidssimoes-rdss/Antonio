@@ -14,12 +14,12 @@ import { MarkScope } from "./page-marks"
 import { DoDont, FoundationPage, PageHead, Rules, Section, SpecCell, SpecRow, SpecTable } from "./page-parts"
 import { StateGrid, type StateColumn, type StateRow } from "./states-grid"
 
-// The Marks page (Batch 34, from Rui's frame): a notifications card with
+// The Marks page: a notifications card with
 // every mark in it, each mark in every state, their anatomy read from
 // checkbox.tsx, radio-group.tsx and switch.tsx, when a Switch and when a
 // Checkbox, then Do and don't and the rules. Every cell is the real piece,
 // held in its state (checked and readOnly). Keyboard focus cannot be held on
-// a still page: the Focus cells carry the outline the unlayered Focus E rule
+// a still page: the Focus cells carry the outline the unlayered focus rule
 // draws, as local classes, as on the States page.
 
 const keyboardOutline = "outline-(length:--size-focus) outline-offset-1 outline-ring outline-solid"

@@ -44,7 +44,7 @@ function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
   )
 }
 
-// Arriving (Rui's pick A, Batch 14): a small Genie out of the bottom right
+// Arriving: a small Genie out of the bottom right
 // corner on two critically damped springs (no overshoot), as the Genie's
 // front and back edges: the front (the toast's height) settles in about
 // 180ms, the back (its width) in about 250ms.

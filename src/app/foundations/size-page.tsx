@@ -17,7 +17,7 @@ import { controlHeights, hitArea, namedSizes, offHeights, sizeSource, sizeTokenC
 import { theme } from "./theme"
 import { CopyClass } from "./type-copy"
 
-// The Size page (Batch 34, from Rui's frame): Button's four heights and the
+// The Size page: Button's four heights and the
 // controls that share the default, measured from the page; the heights and
 // every named size with their uses; hit areas, measured; density; do and
 // don't; rules. Heights come from button.tsx, sizes from globals.css and

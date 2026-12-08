@@ -19,7 +19,7 @@ import { cn } from "cn"
 // quiet colour, sentence case as written (no uppercase, no letter spacing).
 // reading is the default on a taller line, 13 on 20 (--text-reading), for
 // text of two lines or more.
-// Since Batch 37: title, 16 at weight 500 in the text colour (a person's or
+// title, 16 at weight 500 in the text colour (a person's or
 // a record's name at the top of a panel); quiet, 12 in the quiet colour
 // (--quiet-foreground: a line under a name, a key hint, a count). Any
 // variant takes mono, Geist Mono for codes, times, counts and log lines,

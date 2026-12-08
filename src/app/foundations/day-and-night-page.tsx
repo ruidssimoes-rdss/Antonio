@@ -20,7 +20,7 @@ import { dayAndNightValues } from "./day-and-night-values"
 import { Tag } from "./page-marks"
 import { DoDont, FoundationPage, PageHead, Rules, Section, SpecCell, SpecRow, SpecTable } from "./page-parts"
 
-// The Day and Night page (Batch 34, from Rui's frame): the same card in both
+// The Day and Night page: the same card in both
 // themes, how the switch is made, the Night ceiling on the scale, images and
 // marks in Night, do and don't, rules. Every number and claim is read at
 // build time (day-and-night-values.ts); the Night halves are pinned with
@@ -36,7 +36,7 @@ function list(items: string[]) {
 // The Don't card breaks the Night rule on purpose: pure black and white.
 const pureBlackAndWhite = { card: "bg-black text-white ring-0", text: "text-white", button: "bg-white text-black hover:bg-white" }
 
-// The one photo (Batch 36): a surfer paddling out past a breaking wave,
+// The one photo: a surfer paddling out past a breaking wave,
 // cropped to a wide band for the card's strip. The same file in either
 // theme, as a photo is.
 // Imported, not addressed by its path: the proxy answers every

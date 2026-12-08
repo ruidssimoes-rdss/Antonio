@@ -1,7 +1,7 @@
 import { cn } from "cn"
 
 // A loading look, like the spinners: with reduced motion the pulse slows to
-// a 3s cycle instead of stopping. shape "circle" (Batch 37) is round, for
+// a 3s cycle instead of stopping. shape "circle" is round, for
 // an avatar's place.
 function Skeleton({
   className,
