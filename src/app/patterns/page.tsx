@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { ChangeTag } from "@/components/change-tag"
-import { AiSparkleFilledIcon } from "@/components/icons"
 import { Tile } from "@/components/tile"
 import { SectionHead, PageIntro } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
@@ -29,20 +28,14 @@ export default function Patterns() {
     <PageTransition>
       <div data-page-content className="mx-auto w-full max-w-(--size-page)">
         <PageIntro title="Patterns">
-          A block is a screen you install. A pattern is how to arrange one so it holds up: a block, the rules behind it,
-          and a prompt for your agent. Screens, states and flows, each with its key choices pinned to{" "}
+          How to arrange a block so it holds up: the block, the rules behind it and a prompt, pinned to{" "}
           <Link href="/patterns/rules" className="text-foreground underline-offset-4 hover:underline">
             the {rules.length} rules
           </Link>
           .
         </PageIntro>
-        <p className="mt-2 max-w-150 text-sm text-muted-foreground">
-          <AiSparkleFilledIcon aria-label="Sparkle" className="inline size-3 -translate-y-px text-cobalt" /> marks a
-          new pattern; a <span aria-label="dot" role="img" className="inline-block size-1.5 -translate-y-0.5 rounded-full bg-cobalt" />{" "}
-          marks one updated recently.
-        </p>
         <FoundationsViewSwitch />
-        <div className="mt-10">
+        <div>
           <FoundationsList groups={listGroups} base="/patterns" />
           <div className="flex flex-col gap-10 in-data-[library-view=list]:hidden">
         {patternGroups.map((group) => (

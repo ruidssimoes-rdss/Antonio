@@ -1,16 +1,27 @@
-import type { ReactNode } from "react"
-import { cn } from "cn"
+"use client"
+
+import { useContext, type ReactNode } from "react"
+import { createPortal } from "react-dom"
+
+import { TopRowStartSlot } from "@/app/site-shell"
 
 // The page skeleton's first line (rule 13): the page's h1 for screen readers
-// only, since the top strip's breadcrumb names the page, then one quiet line
-// saying what is on it, at most 600 wide. Content follows 40 under it.
-function PageIntro({ title, className, children }: { title: string; className?: string; children: ReactNode }) {
+// only, since the top strip's breadcrumb names the page, and one quiet line
+// saying what is on it, at the start of the top row with the page's buttons
+// at its end. Two lines at most, so it never cuts off: written to fit one at
+// 1440, it wraps only where the buttons leave less room.
+function PageIntro({ title, children }: { title: string; children: ReactNode }) {
+  const slot = useContext(TopRowStartSlot)
   return (
     <>
       <h1 className="sr-only">{title}</h1>
-      <p data-slot="page-intro" className={cn("max-w-150 text-sm text-muted-foreground", className)}>
-        {children}
-      </p>
+      {slot &&
+        createPortal(
+          <p data-slot="page-intro" className="line-clamp-2 min-w-0 text-sm text-muted-foreground">
+            {children}
+          </p>,
+          slot
+        )}
     </>
   )
 }

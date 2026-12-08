@@ -27,7 +27,7 @@ export default function Motion() {
       <div data-page-content className="mx-auto w-full max-w-(--size-page)">
         <PageIntro title="Motion">How António moves: the curves, springs and timings every piece shares.</PageIntro>
         <FoundationsViewSwitch />
-        <div className="mt-10">
+        <div>
           <FoundationsList groups={groups} base="/motion" />
           <ul className="grid grid-cols-2 gap-5 in-data-[library-view=list]:hidden sm:grid-cols-3 lg:grid-cols-4">
             {behaviours.map(({ slug, name, why, Art }) => (

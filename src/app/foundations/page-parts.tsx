@@ -2,6 +2,8 @@ import Link from "next/link"
 import type { ReactNode } from "react"
 import { cn } from "cn"
 
+import { PageIntro } from "@/app/page-intro"
+
 import { CheckIcon, XIcon } from "@/components/icons"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Text } from "@/components/ui/text"
@@ -19,17 +21,12 @@ function FoundationPage({ children }: { children: ReactNode }) {
 type Fact = { label: string; value: ReactNode }
 
 // The head: the page's h1 for screen readers only (the breadcrumb names the
-// page), then the intro (Text reading, 13 on 20), at most 600 wide, on the left; the facts on the right, 24 apart, a 12
-// quiet label over a mono 12 value. Bottom aligned.
+// page), the intro as the top row's quiet line (rule 13), then the facts
+// at the content's start, 24 apart, a 12 quiet label over a mono 12 value.
 function PageHead({ title, intro, facts = [] }: { title: string; intro: ReactNode; facts?: Fact[] }) {
   return (
-    <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-      <div className="flex max-w-150 flex-col">
-        <h1 className="sr-only">{title}</h1>
-        <Text variant="reading" className="text-muted-foreground">
-          {intro}
-        </Text>
-      </div>
+    <header className="flex flex-col">
+      <PageIntro title={title}>{intro}</PageIntro>
       {facts.length > 0 && (
         <dl className="flex shrink-0 flex-wrap gap-x-6 gap-y-3">
           {facts.map(({ label, value }) => (

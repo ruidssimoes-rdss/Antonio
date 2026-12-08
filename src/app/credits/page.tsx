@@ -70,7 +70,7 @@ export default function Credits() {
     <PageTransition>
       <main data-page-content className="w-full max-w-150 pb-24">
         <PageIntro title="Credits">{intro}</PageIntro>
-        <div className="mt-10 flex flex-col gap-10">
+        <div className="flex flex-col gap-10">
           {groups.map((group) => (
             <section key={group.title} className="flex min-w-0 flex-col gap-3">
               <SectionHead title={group.title} />

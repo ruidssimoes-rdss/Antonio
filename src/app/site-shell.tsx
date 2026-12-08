@@ -54,6 +54,10 @@ function sectionOf(sections: SiteSection[], pathname: string) {
 // top row's end slot, so its state stays with the page (the Library's filter).
 const TopRowSlot = createContext<HTMLElement | null>(null)
 
+// The top row's start: the page's quiet line (PageIntro), so a page's line
+// and its buttons share one row and nothing stacks above the content.
+const TopRowStartSlot = createContext<HTMLElement | null>(null)
+
 function TopRowActions({ children }: { children: ReactNode }) {
   const slot = useContext(TopRowSlot)
   return slot
@@ -167,6 +171,7 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
   const pathname = usePathname()
   const router = useRouter()
   const [slot, setSlot] = useState<HTMLElement | null>(null)
+  const [start, setStart] = useState<HTMLElement | null>(null)
   const viewport = useRef<HTMLDivElement>(null)
 
   // A new page starts at the top of the panel.
@@ -229,8 +234,13 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
         // fills the panel (Split Layout) and has none.
         header={
           pathname !== "/get-started" && (
-            <PageHeader look="toprow">
-              <div className="min-w-0 flex-1" />
+            // No search in the site's top row: two columns, the quiet line
+            // taking all the room the buttons leave.
+            <PageHeader
+              look="toprow"
+              className="[&>[data-slot=page-header-toprow]]:grid-cols-[minmax(0,1fr)_auto]! [&_[data-slot=page-header-actions]]:col-start-2!"
+            >
+              <div ref={setStart} data-slot="page-header-start" className="flex min-w-0 flex-1 items-center" />
               <div
                 ref={setSlot}
                 data-slot="page-header-actions"
@@ -246,7 +256,9 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
           )
         }
       >
-        <TopRowSlot.Provider value={slot}>{children}</TopRowSlot.Provider>
+        <TopRowSlot.Provider value={slot}>
+          <TopRowStartSlot.Provider value={start}>{children}</TopRowStartSlot.Provider>
+        </TopRowSlot.Provider>
       </AppShell>
     </div>
   )
@@ -260,5 +272,5 @@ function SiteFrame({ sections, children }: { sections: SiteSection[]; children: 
   return <SiteShell sections={sections}>{children}</SiteShell>
 }
 
-export { SiteFrame, TopRowActions, PageActions }
+export { SiteFrame, TopRowActions, TopRowStartSlot, PageActions }
 export type { SiteSection }

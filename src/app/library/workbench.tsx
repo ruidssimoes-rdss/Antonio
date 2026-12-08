@@ -1,5 +1,6 @@
 "use client"
 
+import { TopRowActions } from "@/app/site-shell"
 import {
   useLayoutEffect,
   useRef,
@@ -103,8 +104,9 @@ function CodePopover({ file, code, previewHref }: { file: string; code: string; 
   )
 }
 
-// The stage toolbar: one cluster at the stage's start, where a block's and a
-// pattern's toolbar sits (rule 13). The widths, the code. Wide desktop shows only on pages that open at wide (App Shell),
+// The stage toolbar: the widths and the code, in the top row before Copy
+// prompt and Install, a hairline between them, so the page has one row of
+// controls (rule 13). Wide desktop shows only on pages that open at wide (App Shell),
 // where it helps.
 function Toolbar({
   width,
@@ -266,15 +268,19 @@ function Workbench({
 
   return (
     <div className="flex flex-1 flex-col">
-      <Toolbar
-        width={width}
-        wide={defaultWidth === "wide"}
-        onWidth={(next) => {
-          measure()
-          setWidth(next)
-        }}
-        code={<CodePopover file={file} code={code} previewHref={previewHref} />}
-      />
+      <TopRowActions>
+        <div className="order-first flex items-center border-r border-border pr-2">
+          <Toolbar
+            width={width}
+            wide={defaultWidth === "wide"}
+            onWidth={(next) => {
+              measure()
+              setWidth(next)
+            }}
+            code={<CodePopover file={file} code={code} previewHref={previewHref} />}
+          />
+        </div>
+      </TopRowActions>
       {/* Only the demos centre, so the toolbar never moves with them. */}
       <div className="flex flex-1 flex-col justify-center py-7">
         <section aria-label="Preview" className="flex flex-col text-foreground">

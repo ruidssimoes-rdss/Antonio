@@ -34,14 +34,14 @@ export default function Blocks() {
     <PageTransition>
       <div data-page-content className="mx-auto w-full max-w-(--size-page)">
         <PageIntro title="Blocks">
-          Ready-made screens built only from António pieces and tokens. Improve a piece and every block picks it up.{" "}
+          Ready-made screens built only from António pieces.{" "}
           <Link href="/patterns" className="text-foreground underline-offset-4 hover:underline">
             Patterns
           </Link>{" "}
-          show how to arrange them so they hold up.
+          show how to arrange them.
         </PageIntro>
         <FoundationsViewSwitch />
-        <div className="mt-10">
+        <div>
           <FoundationsList groups={listGroups} base="/blocks" />
           <div className="flex flex-col gap-10 in-data-[library-view=list]:hidden">
             {blockGroups.map((group) => (

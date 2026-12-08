@@ -14,7 +14,7 @@ Work through these six steps in order, every time:
 1. Name the screen's job in one line, such as "chase what is unpaid today" (rule 1).
 2. Start from the closest pattern (https://www.antonio-ui.com/patterns.md lists them) and the block it names: a starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`) or a filled screen. If none fits, start from App Shell with a Page Header top row. On a new app, `npx antonio-ui add app-starter` first.
 3. Inside the panel, separate sections with thin rules (Card's `section` look), never a box inside a box (rule 4).
-4. Lay every page out on one skeleton: the top row on every page, no title in the panel, one quiet line, one gutter, sections 40px apart (rule 13).
+4. Lay every page out on one skeleton: the top row on every page, no title in the panel, its quiet line in the top row, one gutter, sections 40px apart (rule 13).
 5. Stick to the limits in the rules: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows.
 6. Build it twice: test with worst-case data, phone width, and Day and Night (rule 12). Then check every rule before you call it done.
 

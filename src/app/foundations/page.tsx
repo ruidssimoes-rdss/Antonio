@@ -26,7 +26,7 @@ export default function Foundations() {
       <div data-page-content className="mx-auto w-full max-w-(--size-page)">
         <PageIntro title="Foundations">The tokens every piece is drawn from: colour, type, size, shape and how they behave.</PageIntro>
         <FoundationsViewSwitch />
-        <div className="mt-10">
+        <div>
           <FoundationsList groups={groups} />
           <ul className="grid grid-cols-2 gap-5 in-data-[library-view=list]:hidden sm:grid-cols-3 lg:grid-cols-4">
             {foundations.map(({ slug, name, why, Art }) => (

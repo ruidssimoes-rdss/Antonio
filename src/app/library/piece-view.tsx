@@ -82,7 +82,7 @@ function PieceView({
     <PageTransition key={name}>
       <div data-page-content className="mx-auto flex w-full max-w-(--size-page) flex-1 flex-col">
         {intro ? (
-          <PageIntro title={name} className="mb-10">
+          <PageIntro title={name}>
             {intro}
           </PageIntro>
         ) : (

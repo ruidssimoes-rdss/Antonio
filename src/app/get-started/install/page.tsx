@@ -91,7 +91,7 @@ export default function Install() {
         <PageIntro title="Full install guide">
           Add António to an app, add pieces, set the brand and point your agent at it.
         </PageIntro>
-        <div className="mt-10 grid gap-x-10 gap-y-10 lg:grid-cols-2">
+        <div className="grid gap-x-10 gap-y-10 lg:grid-cols-2">
           <Step n={1} title="Add António">
             <p className={prose}>
               Run it in your app&apos;s folder, new or existing. It keeps your setup, adds the theme as <C>antonio.css</C>{" "}

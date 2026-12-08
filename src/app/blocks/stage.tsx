@@ -333,7 +333,7 @@ function BlockView({
 
         <section
           aria-label="Preview"
-          className="mt-10 flex h-[max(var(--size-stage-block),calc(100dvh-var(--size-stage-offset)))] flex-col overflow-hidden rounded-xl border border-border bg-background"
+          className="flex h-[max(var(--size-stage-block),calc(100dvh-var(--size-stage-offset)))] flex-col overflow-hidden rounded-xl border border-border bg-background"
         >
           <StageBar
             dark={dark}

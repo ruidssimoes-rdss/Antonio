@@ -252,7 +252,7 @@ function LibraryOverview({
         <TypeFilter groups={groups} icons={groupIcons} items={items} value={filter} onChange={setFilter} />
         <ViewSwitch />
       </TopRowActions>
-      <div className="mt-10">
+      <div>
         <ListView items={shown} />
         <GridView items={shown} groups={groups} />
       </div>

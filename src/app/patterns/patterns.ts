@@ -94,7 +94,7 @@ const rules: Rule[] = [
   {
     number: 13,
     title: "One page skeleton",
-    rule: "Every screen in an app is laid out the same way, so nothing moves between pages. Every page has the Page Header top row, even when it holds no actions, and content starts under it. No title in the panel: the breadcrumb names the page. One quiet line says what is on the page, at most 600px wide, 40px above the content. One gutter on every page, never extra padding of a page's own. Sections sit 40px apart, each headed 13px medium with its quiet line 4px under. Reading text sits in one 600px column on the gutter, never centred. A preview or stage takes the content's full width with 12px corners. Index pages use one tile everywhere.",
+    rule: "Every screen in an app is laid out the same way, so nothing moves between pages. Every page has the Page Header top row, and content starts under it. No title in the panel: the breadcrumb names the page. One quiet line at the start of the top row says what is on the page, with the page's buttons at its end, so the page has one row above its content. One gutter on every page, never extra padding of a page's own. Sections sit 40px apart, each headed 13px medium with its quiet line 4px under. Reading text sits in one 600px column on the gutter, never centred. A preview or stage takes the content's full width with 12px corners. Index pages use one tile everywhere.",
     check: "Opened one after another, any two pages keep the top row, the first line, the left edge and the gap between sections in the same place.",
   },
 ]
@@ -116,7 +116,7 @@ const checklist: string[] = [
   "Name the screen's job in one line (rule 1).",
   "Start from the closest pattern and the block it names: a starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`) or a filled screen. If none fits, start from App Shell with a Page Header top row.",
   "Inside the panel, separate sections with thin rules (Card's `section` look), never a box inside a box (rule 4).",
-  "Lay every page out on one skeleton: the top row on every page, no title in the panel, one quiet line, one gutter, sections 40px apart (rule 13).",
+  "Lay every page out on one skeleton: the top row on every page, no title in the panel, its quiet line in the top row, one gutter, sections 40px apart (rule 13).",
   "Stick to the limits: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows (rules 2 to 9).",
   "Build it twice: test with worst-case data, phone width, and Day and Night (rule 12), then check every rule on this page.",
 ]

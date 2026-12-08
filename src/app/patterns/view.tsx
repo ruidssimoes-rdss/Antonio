@@ -243,7 +243,7 @@ function PatternView({
 
         <section
           aria-label="Preview"
-          className="mt-10 flex h-[max(var(--size-stage-block),calc(100dvh-var(--size-stage-offset)))] flex-col max-md:h-[70dvh] overflow-hidden rounded-xl border border-border bg-background"
+          className="flex h-[max(var(--size-stage-block),calc(100dvh-var(--size-stage-offset)))] flex-col max-md:h-[70dvh] overflow-hidden rounded-xl border border-border bg-background"
         >
           <div className="flex h-11 shrink-0 items-center gap-2 border-b border-border px-3">
             <Tip label={themeLabel}>
