@@ -4,18 +4,20 @@ import { cn } from "cn"
 
 import { ArrowUpRightIcon } from "@/components/icons"
 
-// Hover or keyboard focus: tile and well swap fills.
-const lit = "hover:bg-muted has-[a:focus-visible]:bg-muted"
-const litWell = "group-hover/tile:bg-background group-has-[a:focus-visible]/tile:bg-background"
+// Hover or keyboard focus: the well's fill and border step up one notch.
+const litWell =
+  "group-hover/tile:border-foreground/12 group-hover/tile:bg-foreground/5 group-has-[a:focus-visible]/tile:border-foreground/12 group-has-[a:focus-visible]/tile:bg-foreground/5"
 const shown = "group-hover/tile:opacity-100 group-has-[a:focus-visible]/tile:opacity-100"
 
-// The one overview tile (rule 13), the same on every index: a bordered tile,
-// a 150px well (190 from 1024) holding one slot (an icon or a still), the
-// label row with the name, an optional tag and the arrow, whose room is
-// always kept. No caption under the name: the tile names the page and the
-// page says the rest. The well is inert,
-// since some stills hold real controls; one link covers the whole tile, so
-// right click and Cmd click work anywhere on it. Corners are concentric: 6 = 4 + 2.
+// The one overview tile (rule 13), the same on every index: one surface, a
+// 150px well (190 from 1024) holding one slot (an icon or a still), with a
+// hairline border and a fill just off the panel (the text colour at 2.5%),
+// so the still inside carries the colour. The label row sits under the well
+// on the panel itself: the name, an optional tag and the arrow, whose room
+// is always kept. No caption under the name: the tile names the page and the
+// page says the rest. The well is inert, since some stills hold real
+// controls; one link covers the whole tile, so right click and Cmd click
+// work anywhere on it.
 function Tile({
   href,
   name,
@@ -34,21 +36,18 @@ function Tile({
   return (
     <div
       data-change-row
-      className={cn(
-        "group/tile relative flex h-full flex-col rounded-md border border-border p-0.5 transition-colors duration-quick ease-even",
-        lit
-      )}
+      className="group/tile relative flex h-full flex-col"
     >
       <div
         inert
         className={cn(
-          "flex h-(--size-tile) items-center justify-center overflow-hidden rounded-sm border border-border bg-accent transition-colors duration-quick ease-even lg:h-(--size-tile-lg)",
+          "flex h-(--size-tile) items-center justify-center overflow-hidden rounded-md border border-border bg-foreground/2.5 transition-colors duration-quick ease-even lg:h-(--size-tile-lg)",
           litWell
         )}
       >
         {children}
       </div>
-      <div className="px-2.5 pt-2.5 pb-1.5">
+      <div className="px-0.5 pt-2.5">
         <div className="flex h-5 items-center gap-1.5 text-sm font-medium">
           <span className="truncate">{name}</span>
           {tag}
@@ -60,7 +59,7 @@ function Tile({
           />
         </div>
       </div>
-      <Link href={href} aria-label={name} className="absolute -inset-px rounded-md" />
+      <Link href={href} aria-label={name} className="absolute inset-0 rounded-md" />
     </div>
   )
 }
