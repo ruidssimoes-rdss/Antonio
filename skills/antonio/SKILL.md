@@ -9,15 +9,16 @@ António is a component library for calm product UI: pieces, a theme of tokens a
 
 ## Before you build a screen
 
-Work through these five steps in order, every time:
+Work through these six steps in order, every time:
 
 1. Name the screen's job in one line, such as "chase what is unpaid today" (rule 1).
 2. Start from the closest pattern (https://www.antonio-ui.com/patterns.md lists them) and the block it names: a starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`) or a filled screen. If none fits, start from App Shell with a Page Header top row. On a new app, `npx antonio-ui add app-starter` first.
 3. Inside the panel, separate sections with thin rules (Card's `section` look), never a box inside a box (rule 4).
-4. Stick to the limits in the rules: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows.
-5. Build it twice: test with worst-case data, phone width, and Day and Night (rule 12). Then check every rule before you call it done.
+4. Lay every page out on one skeleton: the top row on every page, no title in the panel, one quiet line, one gutter, sections 40px apart (rule 13).
+5. Stick to the limits in the rules: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows.
+6. Build it twice: test with worst-case data, phone width, and Day and Night (rule 12). Then check every rule before you call it done.
 
-The composition rules, each with a check that passes or fails, live in one place: https://www.antonio-ui.com/patterns/rules.md. Read them before step 3, and check every one in step 5. Each pattern (https://www.antonio-ui.com/patterns.md) has a prompt with its data, states and checks pasted in.
+The composition rules, each with a check that passes or fails, live in one place: https://www.antonio-ui.com/patterns/rules.md. Read them before step 3, and check every one in step 6. Each pattern (https://www.antonio-ui.com/patterns.md) has a prompt with its data, states and checks pasted in.
 
 ## 1. António first
 
@@ -80,7 +81,7 @@ Say what was needed, where, and the closest piece. Do not build a custom version
 ## Before you finish
 
 - [ ] Every bit of UI is an António piece or block, or composes them.
-- [ ] Every screen passes the 12 composition rules, checked with worst data.
+- [ ] Every screen passes the 13 composition rules, checked with worst data.
 - [ ] No new colours, sizes, radii or shadows outside brand.css.
 - [ ] Checked in Day and in Night.
 - [ ] No em or en dashes in anything written.

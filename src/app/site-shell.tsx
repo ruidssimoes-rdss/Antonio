@@ -222,10 +222,13 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
         scrollRef={viewport}
         // Get started lays itself out on the whole panel (Split Layout).
         contentAlign={pathname === "/get-started" ? "fill" : "top"}
-        // The top row only where a page has its own actions (Copy prompt,
-        // Install, the Library's filter, the overviews' Grid or List).
+        // 40 from 768 on every page: the page skeleton's one gutter.
+        gutter="default"
+        // One page skeleton (rule 13): every page has the top row, empty or
+        // not, so content starts at the same height everywhere. Get started
+        // fills the panel (Split Layout) and has none.
         header={
-          (ghost || pathname === "/library" || pathname === "/foundations" || pathname === "/motion") && (
+          pathname !== "/get-started" && (
             <PageHeader look="toprow">
               <div className="min-w-0 flex-1" />
               <div

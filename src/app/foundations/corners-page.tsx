@@ -83,7 +83,7 @@ function RealPiece() {
 function NestFigure({ demo, lead, text }: { demo: ReactNode; lead: string; text: string }) {
   return (
     <figure className="flex min-w-0 flex-col gap-3">
-      <Stage className="h-45 px-4">{demo}</Stage>
+      <Stage className="h-45">{demo}</Stage>
       <figcaption>
         <Text variant="reading">
           <span className="font-medium text-foreground">{lead}</span> {text}
@@ -174,7 +174,7 @@ function CornersPage() {
 
       <MarkScope>
         <Section title="In a real piece">
-          <Stage className="py-12">
+          <Stage>
             <RealPiece />
           </Stage>
         </Section>

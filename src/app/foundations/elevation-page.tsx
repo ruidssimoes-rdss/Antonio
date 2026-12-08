@@ -25,7 +25,7 @@ const nameOf = (piece: string) =>
 function Level({ name, text, classes, uses, children, className }: { name: string; text: string; classes: string; uses: string; children: ReactNode; className?: string }) {
   return (
     <Card className="min-w-0">
-      <Stage className={cn("relative h-30 overflow-hidden px-4 py-0 max-md:px-4", className)}>{children}</Stage>
+      <Stage className={cn("relative h-30 overflow-hidden", className)}>{children}</Stage>
       <div className="flex flex-col gap-3">
         <CardTitle>{name}</CardTitle>
         <p className="text-xs text-muted-foreground">{text}</p>

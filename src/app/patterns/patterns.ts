@@ -91,6 +91,12 @@ const rules: Rule[] = [
     rule: "Check every screen with its demo data and its worst-case data: the longest names, the most rows, every status at once, empty, loading and error, the narrowest panel, and both Day and Night. A screen that only works with demo data is not done.",
     check: "Tested with text 2.5 times longer, the most rows, empty, loading and error states, at 1440px, 1024px and 390px, in Day and Night.",
   },
+  {
+    number: 13,
+    title: "One page skeleton",
+    rule: "Every screen in an app is laid out the same way, so nothing moves between pages. Every page has the Page Header top row, even when it holds no actions, and content starts under it. No title in the panel: the breadcrumb names the page. One quiet line says what is on the page, at most 600px wide, 40px above the content. One gutter on every page, never extra padding of a page's own. Sections sit 40px apart, each headed 13px medium with its quiet line 4px under. Reading text sits in one 600px column on the gutter, never centred. A preview or stage takes the content's full width with 12px corners. Index pages use one tile everywhere.",
+    check: "Opened one after another, any two pages keep the top row, the first line, the left edge and the gap between sections in the same place.",
+  },
 ]
 
 // A rule's anchor on the Rules page, from its title: #columns-fit-the-panel.
@@ -110,6 +116,7 @@ const checklist: string[] = [
   "Name the screen's job in one line (rule 1).",
   "Start from the closest pattern and the block it names: a starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`) or a filled screen. If none fits, start from App Shell with a Page Header top row.",
   "Inside the panel, separate sections with thin rules (Card's `section` look), never a box inside a box (rule 4).",
+  "Lay every page out on one skeleton: the top row on every page, no title in the panel, one quiet line, one gutter, sections 40px apart (rule 13).",
   "Stick to the limits: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows (rules 2 to 9).",
   "Build it twice: test with worst-case data, phone width, and Day and Night (rule 12), then check every rule on this page.",
 ]

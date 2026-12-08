@@ -36,6 +36,7 @@ export default async function PiecePage({ params }: PageProps<"/library/[slug]">
       install={add([pieceItem(piece)])}
       prev={prev}
       next={next}
+      intro={piece.description}
       foot={slug === "app-shell" ? <PhoneLab /> : undefined}
       defaultWidth={slug === "app-shell" ? "wide" : undefined}
     >

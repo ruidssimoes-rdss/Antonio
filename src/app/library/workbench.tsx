@@ -103,7 +103,8 @@ function CodePopover({ file, code, previewHref }: { file: string; code: string; 
   )
 }
 
-// The stage toolbar: one centred cluster. The widths, the code. Wide desktop shows only on pages that open at wide (App Shell),
+// The stage toolbar: one cluster at the stage's start, where a block's and a
+// pattern's toolbar sits (rule 13). The widths, the code. Wide desktop shows only on pages that open at wide (App Shell),
 // where it helps.
 function Toolbar({
   width,
@@ -117,7 +118,7 @@ function Toolbar({
   code: ReactNode
 }) {
   return (
-    <div className="flex items-center justify-center gap-2">
+    <div className="flex items-center justify-start gap-2">
       {/* Below 768 every width is the phone's own, so only the code shows. */}
       <ToggleGroup
         className="max-md:hidden"
@@ -293,7 +294,7 @@ function Workbench({
                 ? "w-[calc(var(--stage-max)+var(--stage-room))] shrink-0 max-md:w-full max-md:max-w-[calc(var(--stage-phone)+var(--stage-room))] max-md:shrink"
                 : maxWidth
                   ? "w-full max-w-[calc(var(--stage-max)+var(--stage-room))]"
-                  : "w-fit max-w-full min-w-[min(--spacing(180),100%)]"
+                  : "w-full"
             )}
           >
             {children}

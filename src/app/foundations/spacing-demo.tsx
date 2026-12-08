@@ -442,7 +442,7 @@ function Rhythm({ rows, base }: { rows: RhythmRow[]; base: number }) {
         </SideList>
       }
     >
-      <Stage className="py-10">
+      <Stage>
         <Measure gaps={rhythmGaps} className="w-100">
           <RhythmDemo />
         </Measure>

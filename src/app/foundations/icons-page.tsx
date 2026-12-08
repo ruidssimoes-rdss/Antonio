@@ -31,7 +31,7 @@ function CentreLine({ children, className }: { children: ReactNode; className?: 
 function WithText({ title, demo, text }: { title: string; demo: ReactNode; text: string }) {
   return (
     <Card className="min-w-0">
-      <Stage className="h-22 px-4 py-0 max-md:px-4">{demo}</Stage>
+      <Stage className="h-22">{demo}</Stage>
       <div className="flex flex-col gap-2.5">
         <CardTitle>{title}</CardTitle>
         <p className="text-xs text-muted-foreground">{text}</p>

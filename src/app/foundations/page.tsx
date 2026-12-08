@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
 import { Tile } from "@/components/tile"
+import { PageIntro } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
 
 import { foundationGroups, foundations } from "./foundations"
@@ -23,18 +24,20 @@ export default function Foundations() {
   return (
     <PageTransition>
       <div data-page-content className="mx-auto w-full max-w-(--size-page)">
-        <h1 className="sr-only">Foundations</h1>
+        <PageIntro title="Foundations">The tokens every piece is drawn from: colour, type, size, shape and how they behave.</PageIntro>
         <FoundationsViewSwitch />
-        <FoundationsList groups={groups} />
-        <ul className="grid grid-cols-2 gap-5 in-data-[library-view=list]:hidden sm:grid-cols-3 lg:grid-cols-4">
-          {foundations.map(({ slug, name, why, Art }) => (
-            <li key={slug} className="min-w-0">
-              <Tile href={`/foundations/${slug}`} name={name} caption={why}>
-                <Art />
-              </Tile>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-10">
+          <FoundationsList groups={groups} />
+          <ul className="grid grid-cols-2 gap-5 in-data-[library-view=list]:hidden sm:grid-cols-3 lg:grid-cols-4">
+            {foundations.map(({ slug, name, why, Art }) => (
+              <li key={slug} className="min-w-0">
+                <Tile href={`/foundations/${slug}`} name={name} caption={why}>
+                  <Art />
+                </Tile>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </PageTransition>
   )

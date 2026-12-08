@@ -36,6 +36,7 @@ export default async function BehaviourPage({ params }: PageProps<"/motion/[slug
       install={addCommand(code)}
       prev={prev}
       next={next}
+      intro={why}
     >
       <MotionStage usedBy={usedByLinks(behaviour)} still={still}>
         <Stage />

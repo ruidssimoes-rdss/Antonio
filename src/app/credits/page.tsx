@@ -3,6 +3,7 @@ import { join } from "node:path"
 
 import type { Metadata } from "next"
 
+import { PageIntro, SectionHead } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 
@@ -67,17 +68,16 @@ export default function Credits() {
   const { intro, groups, licences } = readCredits()
   return (
     <PageTransition>
-      <main data-page-content className="mx-auto w-full max-w-(--size-page-gutters) px-6 pt-10 pb-24">
-        <h1 className="text-sm font-medium">Credits</h1>
-        <p className="mt-4 max-w-prose text-sm text-muted-foreground">{intro}</p>
+      <main data-page-content className="w-full max-w-150 pb-24">
+        <PageIntro title="Credits">{intro}</PageIntro>
         <div className="mt-10 flex flex-col gap-10">
           {groups.map((group) => (
             <section key={group.title} className="flex min-w-0 flex-col gap-3">
-              <h2 className="text-sm font-medium">{group.title}</h2>
-              <ul className="flex flex-col gap-2">
+              <SectionHead title={group.title} />
+              <ul className="flex flex-col border-t border-border">
                 {group.credits.map((credit) => (
-                  <li key={credit.name} className="text-sm text-muted-foreground">
-                    <span className="text-foreground">{credit.name}</span>
+                  <li key={credit.name} className="border-b border-border py-2.5 text-sm text-muted-foreground">
+                    <span className="font-medium text-foreground">{credit.name}</span>
                     {credit.parts.map((part) => (
                       <span key={part}>
                         <span aria-hidden className="px-1.5">·</span>
@@ -89,8 +89,8 @@ export default function Credits() {
               </ul>
             </section>
           ))}
-          <section className="flex min-w-0 max-w-prose flex-col gap-3">
-            <h2 className="text-sm font-medium">Licences</h2>
+          <section className="flex min-w-0 flex-col gap-3">
+            <SectionHead title="Licences" />
             <Accordion>
               {licences.map((licence) => (
                 <AccordionItem key={licence.title} value={licence.title}>

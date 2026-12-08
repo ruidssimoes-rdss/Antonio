@@ -209,7 +209,7 @@ function SizePage() {
 
       <MarkScope>
         <Section title="In a real piece">
-          <Stage className="justify-start py-13">
+          <Stage className="justify-start">
             <RealPiece />
           </Stage>
         </Section>

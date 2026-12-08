@@ -59,7 +59,7 @@ function MarksRealPiece() {
           </SideList>
         }
       >
-        <Stage className="py-12">
+        <Stage>
           <Card className="w-95 max-w-full">
             <CardHeader>
               <CardTitle>Notifications</CardTitle>

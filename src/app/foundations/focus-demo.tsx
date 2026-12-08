@@ -176,7 +176,7 @@ function FocusRealPiece() {
           </SideList>
         }
       >
-        <Stage className="py-16">
+        <Stage>
           <div ref={box} className="relative w-96 max-w-full">
             <InviteDialog order={order} />
           </div>

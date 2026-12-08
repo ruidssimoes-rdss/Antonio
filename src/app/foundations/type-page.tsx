@@ -181,7 +181,7 @@ function CancelCard({ dont = false }: { dont?: boolean }) {
 // A box in the Faces, Numbers and Truncation rows: the stage's edge and
 // corner, the content from the top left.
 function Panel({ children, className }: { children: ReactNode; className?: string }) {
-  return <Stage className={`flex-col items-stretch justify-start p-5 max-md:px-5 ${className ?? ""}`}>{children}</Stage>
+  return <Stage className={`flex-col items-stretch justify-start${className ?? ""}`}>{children}</Stage>
 }
 
 function Figures({ tabular }: { tabular: boolean }) {
@@ -243,7 +243,7 @@ function TypePage() {
               </SideList>
             }
           >
-            <Stage className="py-12">
+            <Stage>
               <BookingsPiece />
             </Stage>
           </ListAndStage>

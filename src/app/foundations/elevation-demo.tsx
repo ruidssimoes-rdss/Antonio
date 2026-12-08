@@ -98,7 +98,7 @@ function ElevationRealPiece({ lead, levels }: { lead: string; levels: Level[] })
           </SideList>
         }
       >
-        <Stage className="h-99 items-start justify-start pt-18 pb-0 md:pl-18 max-md:h-auto max-md:py-8">
+        <Stage className="h-99 items-start justify-start max-md:h-auto">
           <div className="relative w-85 max-w-full">
             <Marked mark="flat" className="rounded-xl">
               <Card>

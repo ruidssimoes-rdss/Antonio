@@ -14,11 +14,12 @@ import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmente
 import { Separator } from "@/components/ui/separator"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { PageIntro } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
 
 import { buildTwice, ruleAnchor, rules as allRules, type Note, type Stage } from "./patterns"
 
-// One pattern page: the title row (name / caption), the screen live in a
+// One pattern page: the quiet line (the caption), the screen live in a
 // frame with its notes pinned on it, then the notes in order with their
 // rules, and beside them where to start, what to test it with and the
 // prompt for an agent. Option (Alt) with the arrows walks the list.
@@ -238,15 +239,11 @@ function PatternView({
   return (
     <PageTransition key={slug}>
       <div data-page-content className="flex flex-col">
-        <h1 className="text-sm md:truncate" title={`${name} / ${caption}`}>
-          <span className="font-medium text-foreground">{name}</span>
-          <span className="mx-2 text-muted-foreground">/</span>
-          <span className="text-muted-foreground">{caption}</span>
-        </h1>
+        <PageIntro title={name}>{caption}</PageIntro>
 
         <section
           aria-label="Preview"
-          className="mt-7 flex h-[max(var(--size-stage-block),calc(100dvh-var(--size-stage-offset)))] flex-col max-md:h-[70dvh] overflow-hidden rounded-xl border border-border bg-background"
+          className="mt-10 flex h-[max(var(--size-stage-block),calc(100dvh-var(--size-stage-offset)))] flex-col max-md:h-[70dvh] overflow-hidden rounded-xl border border-border bg-background"
         >
           <div className="flex h-11 shrink-0 items-center gap-2 border-b border-border px-3">
             <Tip label={themeLabel}>

@@ -209,12 +209,14 @@ function LiveTile({
   href,
   name,
   tag,
+  caption,
   icon,
 }: {
   slug: string
   href: string
   name: string
   tag?: ReactNode
+  caption?: ReactNode
   icon: ReactNode
 }) {
   const reduce = useReducedMotion()
@@ -224,7 +226,7 @@ function LiveTile({
 
   if (!Mini) {
     return (
-      <Tile href={href} name={name} tag={tag} large>
+      <Tile href={href} name={name} tag={tag} caption={caption}>
         <TileIcon>{icon}</TileIcon>
       </Tile>
     )
@@ -247,7 +249,7 @@ function LiveTile({
       onFocus={(event: FocusEvent<HTMLElement>) => event.target.matches(":focus-visible") && wake()}
       onBlur={sleep}
     >
-      <Tile href={href} name={name} tag={tag} large>
+      <Tile href={href} name={name} tag={tag} caption={caption}>
         <MiniatureWell awake={awake}>
           <Mini key={rest} awake={awake} />
         </MiniatureWell>

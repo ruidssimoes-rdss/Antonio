@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { useEffect, type ReactNode } from "react"
 import { cn } from "cn"
 
+import { PageIntro } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
 import { PageActions } from "@/app/site-shell"
 
@@ -17,8 +18,9 @@ type Neighbour = { href: string; name: string }
 // centred top to bottom in the space under it), a page's lab, then the
 // previous and next pieces at the body's foot. Taller than the body, it
 // starts under the top row and scrolls. No visible heading: the top row's breadcrumb names the page,
-// and an h1 stays for screen readers. Copy prompt and Install sit in the
-// top row.
+// and an h1 stays for screen readers. With an intro, the page's quiet line
+// (rule 13) sits first, 40 above the stage. Copy prompt and Install sit in
+// the top row.
 function PieceView({
   previewHref,
   file,
@@ -31,6 +33,7 @@ function PieceView({
   tall,
   defaultWidth,
   foot,
+  intro,
   children,
 }: {
   previewHref: string | null
@@ -41,6 +44,8 @@ function PieceView({
   defaultWidth?: "phone" | "tablet" | "full" | "wide"
   // Under the stage, before Previous and Next: a page's lab.
   foot?: ReactNode
+  // The page's quiet line, 40 above the stage.
+  intro?: ReactNode
   name: string
   code: string
   prompt: string
@@ -76,7 +81,13 @@ function PieceView({
   return (
     <PageTransition key={name}>
       <div data-page-content className="mx-auto flex w-full max-w-(--size-page) flex-1 flex-col">
-        <h1 className="sr-only">{name}</h1>
+        {intro ? (
+          <PageIntro title={name} className="mb-10">
+            {intro}
+          </PageIntro>
+        ) : (
+          <h1 className="sr-only">{name}</h1>
+        )}
         <PageActions prompt={prompt} install={install} />
 
         <Workbench previewHref={previewHref} file={file} code={code} tall={tall} defaultWidth={defaultWidth}>

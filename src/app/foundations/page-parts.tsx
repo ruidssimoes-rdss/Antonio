@@ -18,15 +18,17 @@ function FoundationPage({ children }: { children: ReactNode }) {
 
 type Fact = { label: string; value: ReactNode }
 
-// The head: the title (the page's h1, 18 on 24) and 4 under it the intro
-// (Text reading, 13 on 20), at most 520 wide, on the left; the facts on the right, 24 apart, a 12
+// The head: the page's h1 for screen readers only (the breadcrumb names the
+// page), then the intro (Text reading, 13 on 20), at most 600 wide, on the left; the facts on the right, 24 apart, a 12
 // quiet label over a mono 12 value. Bottom aligned.
 function PageHead({ title, intro, facts = [] }: { title: string; intro: ReactNode; facts?: Fact[] }) {
   return (
     <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-      <div className="flex max-w-130 flex-col gap-1">
-        <h1 className="text-heading font-medium">{title}</h1>
-        <Text variant="reading">{intro}</Text>
+      <div className="flex max-w-150 flex-col">
+        <h1 className="sr-only">{title}</h1>
+        <Text variant="reading" className="text-muted-foreground">
+          {intro}
+        </Text>
       </div>
       {facts.length > 0 && (
         <dl className="flex shrink-0 flex-wrap gap-x-6 gap-y-3">
@@ -42,8 +44,8 @@ function PageHead({ title, intro, facts = [] }: { title: string; intro: ReactNod
   )
 }
 
-// A section: its head (title 13 medium left, caption 13 quiet right, one
-// line) and 16 under it the body.
+// A section: its head (title 13 medium on a 16 line, the caption quiet 4
+// under it, as on every site page) and 16 under it the body.
 function Section({
   title,
   caption,
@@ -57,9 +59,9 @@ function Section({
 }) {
   return (
     <section className={cn("flex min-w-0 flex-col gap-4", className)}>
-      <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-6">
-        <h2 className="shrink-0 text-sm leading-5 font-medium">{title}</h2>
-        {caption && <p className="text-sm leading-5 text-muted-foreground md:text-right">{caption}</p>}
+      <div className="flex flex-col gap-1">
+        <h2 className="text-sm leading-4 font-medium">{title}</h2>
+        {caption && <p className="max-w-150 text-sm text-muted-foreground">{caption}</p>}
       </div>
       {children}
     </section>
@@ -75,14 +77,14 @@ function Lead({ children, className }: { children: ReactNode; className?: string
   )
 }
 
-// The stage: a 1px border, corner 6, the page colour, the demo centred,
-// padding 32 by 64. The demo inside is a real piece.
+// The stage: a 1px border, corner 12 like every stage on the site, the page
+// colour, the demo centred, padding 32 (24 on a phone), one value everywhere. The demo inside is a real piece.
 function Stage({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div
       data-foundation-stage=""
       className={cn(
-        "flex min-w-0 items-center justify-center overflow-x-auto rounded-md border border-border bg-background px-16 py-8 max-md:px-6",
+        "flex min-w-0 items-center justify-center overflow-x-auto rounded-xl border border-border bg-background p-8 max-md:p-6",
         className
       )}
     >
@@ -206,7 +208,7 @@ function DoDont({
 }) {
   const figure = (good: boolean, demo: ReactNode, text: ReactNode) => (
     <figure className="flex min-w-0 flex-col gap-3">
-      <Stage className={cn("h-72 p-10 max-md:px-10", stageClassName)}>{demo}</Stage>
+      <Stage className={cn("h-72", stageClassName)}>{demo}</Stage>
       <figcaption className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-baseline gap-x-1.5 text-sm leading-5">
         {good ? (
           <CheckIcon aria-hidden="true" className="size-3 mt-1 self-start" />

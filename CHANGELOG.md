@@ -2,6 +2,15 @@
 
 What changed in António, newest first.
 
+## 8 December 2026
+
+### Updated
+
+- **Rules**: Rule 13, One page skeleton: every page keeps the top row, no title in the panel, one quiet line at most `600px` wide, one gutter, sections `40px` apart, reading text in one `600px` column and full-width stages. The checklist and the agent skill have the step too.
+- **Site**: Every page now follows rule 13. Content starts at the same height on every page, the panel's padding is `40px` from `768px`, Changelog, Credits and Rules sit on the gutter instead of their own padding, and Blocks and Patterns have Grid or List.
+- **Library**: Pieces are grouped as in the sidebar, each tile shows the piece's one line, and the stage takes the page's full width with its width and code controls at its start.
+- **Foundations**: Each page opens on its line instead of a title; section captions sit under their heads; every stage has `12px` corners and `32px` padding.
+
 ## 7 December 2026
 
 ### New

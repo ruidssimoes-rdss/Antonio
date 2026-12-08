@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
 import { Tile } from "@/components/tile"
+import { PageIntro } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
 
 import { FoundationsList, FoundationsViewSwitch } from "@/app/foundations/overview-list"
@@ -24,18 +25,20 @@ export default function Motion() {
   return (
     <PageTransition>
       <div data-page-content className="mx-auto w-full max-w-(--size-page)">
-        <h1 className="sr-only">Motion</h1>
+        <PageIntro title="Motion">How António moves: the curves, springs and timings every piece shares.</PageIntro>
         <FoundationsViewSwitch />
-        <FoundationsList groups={groups} base="/motion" />
-        <ul className="grid grid-cols-2 gap-5 in-data-[library-view=list]:hidden sm:grid-cols-3 lg:grid-cols-4">
-          {behaviours.map(({ slug, name, why, Art }) => (
-            <li key={slug} className="min-w-0">
-              <Tile href={`/motion/${slug}`} name={name} caption={why}>
-                <Art />
-              </Tile>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-10">
+          <FoundationsList groups={groups} base="/motion" />
+          <ul className="grid grid-cols-2 gap-5 in-data-[library-view=list]:hidden sm:grid-cols-3 lg:grid-cols-4">
+            {behaviours.map(({ slug, name, why, Art }) => (
+              <li key={slug} className="min-w-0">
+                <Tile href={`/motion/${slug}`} name={name} caption={why}>
+                  <Art />
+                </Tile>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </PageTransition>
   )

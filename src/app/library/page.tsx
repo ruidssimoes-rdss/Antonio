@@ -11,13 +11,12 @@ export const metadata: Metadata = {
   description: "Every António piece with its kinds, states and code.",
 }
 
-// The index: at most the page's width, centred in the panel; List is also
-// centred top to bottom while it is shorter than the panel, Grid starts
-// under the top row. The filter and the view switch sit in the top row.
+// The index on the page skeleton (rule 13): the quiet line, then List or
+// Grid 40 under it. The filter and the view switch sit in the top row.
 export default function Library() {
   const items = [...pieces]
     .sort((a, b) => a.name.localeCompare(b.name))
-    .map(({ slug, name, group, icon: Icon }) => ({ slug, name, group, icon: <Icon /> }))
+    .map(({ slug, name, group, description, icon: Icon }) => ({ slug, name, group, description, icon: <Icon /> }))
 
   const icons = Object.fromEntries(
     Object.entries(groupIcons).map(([group, Icon]) => [group, <Icon key={group} />])
@@ -25,7 +24,7 @@ export default function Library() {
 
   return (
     <PageTransition>
-      <div data-page-content className="mx-auto w-full max-w-(--size-page) md:in-data-[library-view=list]:my-auto">
+      <div data-page-content className="mx-auto w-full max-w-(--size-page)">
         <LibraryOverview items={items} groups={[...groups]} groupIcons={icons} />
       </div>
     </PageTransition>

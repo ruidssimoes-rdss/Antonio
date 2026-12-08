@@ -24,6 +24,7 @@ import { Separator } from "@/components/ui/separator"
 import { StageThemeProvider } from "@/components/ui/stage-theme"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { PageIntro } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
 
 import { getBlock } from "./blocks"
@@ -247,7 +248,7 @@ function StageBar({
 
 type Neighbour = { href: string; name: string }
 
-// One block page: the title row (name / description), the stage across the
+// One block page: the quiet line (the description), the stage across the
 // content width, the block's one file with Copy and Copy prompt, then the
 // previous and next blocks. Option (Alt) with the arrows walks the list.
 function BlockView({
@@ -328,15 +329,11 @@ function BlockView({
   return (
     <PageTransition key={slug}>
       <div data-page-content className="flex flex-col">
-        <h1 className="truncate text-sm" title={`${name} / ${description}`}>
-          <span className="font-medium text-foreground">{name}</span>
-          <span className="mx-2 text-muted-foreground">/</span>
-          <span className="text-muted-foreground">{description}</span>
-        </h1>
+        <PageIntro title={name}>{description}</PageIntro>
 
         <section
           aria-label="Preview"
-          className="mt-7 flex h-[max(var(--size-stage-block),calc(100dvh-var(--size-stage-offset)))] flex-col overflow-hidden rounded-xl border border-border bg-background"
+          className="mt-10 flex h-[max(var(--size-stage-block),calc(100dvh-var(--size-stage-offset)))] flex-col overflow-hidden rounded-xl border border-border bg-background"
         >
           <StageBar
             dark={dark}

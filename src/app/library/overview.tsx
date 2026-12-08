@@ -20,12 +20,13 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
 
+import { PageIntro, SectionHead } from "@/app/page-intro"
 import { TopRowActions } from "@/app/site-shell"
 
 import { LiveTile } from "./miniatures"
 import type { Group } from "./pieces"
 
-type OverviewItem = { slug: string; name: string; group: Group; icon: ReactNode }
+type OverviewItem = { slug: string; name: string; group: Group; description: string; icon: ReactNode }
 
 type View = "list" | "grid"
 
@@ -199,23 +200,36 @@ function ListView({ items }: { items: OverviewItem[] }) {
   )
 }
 
-// Four columns (three below 1024, two below 640), A to Z row by row. Each
-// tile shows a live miniature of its piece (miniatures.tsx), or its icon.
-function GridView({ items }: { items: OverviewItem[] }) {
+// One section per group, 40 apart, as on Blocks and Patterns: four columns
+// (three below 1024, two below 640), A to Z row by row. Each tile shows a
+// live miniature of its piece (miniatures.tsx), or its icon, and its line.
+function GridView({ items, groups }: { items: OverviewItem[]; groups: Group[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-5 in-data-[library-view=list]:hidden sm:grid-cols-3 lg:grid-cols-4">
-      {items.map(({ slug, name, icon }) => (
-        <li key={slug} className="min-w-0">
-          <LiveTile
-            slug={slug}
-            href={`/library/${slug}`}
-            name={name}
-            tag={<ChangeTag page={`/library/${slug}`} />}
-            icon={icon}
-          />
-        </li>
-      ))}
-    </ul>
+    <div className="flex flex-col gap-10 in-data-[library-view=list]:hidden">
+      {groups.map((group) => {
+        const inGroup = items.filter((item) => item.group === group)
+        if (inGroup.length === 0) return null
+        return (
+          <section key={group} aria-labelledby={`library-${group}`} className="flex flex-col gap-3">
+            <SectionHead id={`library-${group}`} title={group} />
+            <ul className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+              {inGroup.map(({ slug, name, description, icon }) => (
+                <li key={slug} className="min-w-0">
+                  <LiveTile
+                    slug={slug}
+                    href={`/library/${slug}`}
+                    name={name}
+                    tag={<ChangeTag page={`/library/${slug}`} />}
+                    caption={description}
+                    icon={icon}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      })}
+    </div>
   )
 }
 
@@ -233,13 +247,15 @@ function LibraryOverview({
 
   return (
     <div className="flex flex-col">
-      <h1 className="sr-only">Library</h1>
+      <PageIntro title="Library">Every António piece, with its kinds, states and code.</PageIntro>
       <TopRowActions>
         <TypeFilter groups={groups} icons={groupIcons} items={items} value={filter} onChange={setFilter} />
         <ViewSwitch />
       </TopRowActions>
-      <ListView items={shown} />
-      <GridView items={shown} />
+      <div className="mt-10">
+        <ListView items={shown} />
+        <GridView items={shown} groups={groups} />
+      </div>
     </div>
   )
 }

@@ -87,7 +87,7 @@ function LayoutPage() {
               </SideList>
             }
           >
-            <Stage className="px-8 max-md:px-4">
+            <Stage>
               <ShellMap cap={l.page} />
             </Stage>
           </ListAndStage>

@@ -31,7 +31,7 @@ const ratio = (value: number) => (Math.floor(value * 100) / 100).toFixed(2)
 function Indicator({ demo, title, text, code }: { demo: ReactNode; title: string; text: string; code: string }) {
   return (
     <Card className="min-w-0 gap-3">
-      <Stage className="mb-2 h-18 px-6 py-0 max-md:px-6">{demo}</Stage>
+      <Stage className="mb-2 h-18">{demo}</Stage>
       <h3 className="font-medium">{title}</h3>
       <p className="leading-5 text-muted-foreground">{text}</p>
       <code className="font-mono text-xs break-all text-muted-foreground">{code}</code>

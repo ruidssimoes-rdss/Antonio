@@ -12,6 +12,7 @@ import {
   CodeBlockTitle,
 } from "@/components/ui/code-block"
 import { Link } from "@/components/ui/link"
+import { PageIntro } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
 
 import { Commands } from "../commands"
@@ -35,7 +36,7 @@ const brandTokens = `:root, .light {
 function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
     <section className="flex min-w-0 flex-col gap-3">
-      <h2 className="flex items-baseline gap-2 text-sm font-medium">
+      <h2 className="flex items-baseline gap-2 text-sm leading-4 font-medium">
         <span className="text-muted-foreground tabular-nums">{n}</span>
         {title}
       </h2>
@@ -87,8 +88,10 @@ export default function Install() {
   return (
     <PageTransition>
       <div data-page-content className="mx-auto w-full max-w-(--size-page)">
-        <h1 className="sr-only">Full install guide</h1>
-        <div className="grid gap-x-10 gap-y-12 lg:grid-cols-2">
+        <PageIntro title="Full install guide">
+          Add António to an app, add pieces, set the brand and point your agent at it.
+        </PageIntro>
+        <div className="mt-10 grid gap-x-10 gap-y-10 lg:grid-cols-2">
           <Step n={1} title="Add António">
             <p className={prose}>
               Run it in your app&apos;s folder, new or existing. It keeps your setup, adds the theme as <C>antonio.css</C>{" "}
