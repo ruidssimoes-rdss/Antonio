@@ -103,8 +103,10 @@ function FiveSteps() {
   }
   const steps: TourStep[] = [
     {
+      eyebrow: "Welcome",
       title: "Welcome to Maré",
       body: "A quick look round the back office: five stops, under a minute. You can leave at any point and come back from Help.",
+      nextLabel: "Show me around",
     },
     {
       target: within(box, '[data-slot="app-shell-sidebar"]'),
@@ -146,6 +148,7 @@ function FiveSteps() {
       align: "end",
       title: "Help is always here",
       body: "Open the guide, see the keyboard shortcuts or take this tour again.",
+      nextLabel: "Start booking",
     },
   ]
   return (

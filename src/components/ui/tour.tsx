@@ -39,6 +39,12 @@ type TourStep = {
   // Where the card sits beside the target; it flips when there is no room.
   side?: TourSide
   align?: TourAlign
+  // The small line over the title; by default the labels' eyebrow and the
+  // count ("Tour · 2 of 5"). null hides it; the count is still read out.
+  eyebrow?: React.ReactNode
+  // The main button's label on this step; by default Next, or Done on the
+  // last step.
+  nextLabel?: React.ReactNode
 }
 
 // Every string the tour shows or reads out, in English unless set.
@@ -524,9 +530,22 @@ function Tour({
         }}
       >
         <div className="flex flex-col gap-1">
-          <p data-slot="tour-eyebrow" className="text-xs text-muted-foreground" aria-live="polite">
-            {labels.eyebrow} · {labels.count(index + 1, total)}
-          </p>
+          {current.eyebrow === undefined ? (
+            <p data-slot="tour-eyebrow" className="text-xs text-muted-foreground" aria-live="polite">
+              {labels.eyebrow} · {labels.count(index + 1, total)}
+            </p>
+          ) : (
+            <>
+              {current.eyebrow !== null && (
+                <p data-slot="tour-eyebrow" className="text-xs text-muted-foreground">
+                  {current.eyebrow}
+                </p>
+              )}
+              <p className="sr-only" aria-live="polite">
+                {labels.count(index + 1, total)}
+              </p>
+            </>
+          )}
           <h2 id={titleId} data-slot="tour-title" className="text-sm font-medium">
             {current.title}
           </h2>
@@ -553,7 +572,7 @@ function Tour({
               </Button>
             )}
             <Button size="sm" onClick={next}>
-              {last ? labels.done : labels.next}
+              {current.nextLabel ?? (last ? labels.done : labels.next)}
             </Button>
           </div>
         </div>

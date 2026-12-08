@@ -4547,8 +4547,13 @@ import { Button } from "@/components/ui/button"
 import { Tour, type TourStep } from "@/components/ui/tour"
 
 const steps: TourStep[] = [
-  // No target: a centred welcome.
-  { title: "Welcome to Maré", body: "A quick look round the back office." },
+  // No target: a centred welcome, with its own eyebrow and button.
+  {
+    eyebrow: "Welcome",
+    title: "Welcome to Maré",
+    body: "A quick look round the back office.",
+    nextLabel: "Show me around",
+  },
   // A ref, a selector or a function that finds the element.
   { target: searchRef, side: "bottom", title: "Find anything", body: "Press ⌘K from any screen." },
   { target: "[data-tour=help]", side: "bottom", align: "end", title: "Help is always here" },
@@ -4576,6 +4581,7 @@ const steps: TourStep[] = [
       "A step with no target, or one whose target is hidden (a folded sidebar, a phone), shows in the middle.",
       "Esc skips, the arrows go back and next. Below `768px` the card docks to the bottom, above App Shell's dock.",
       "It stores nothing: remember in the app that it was seen, and offer it again from Help.",
+      "A step can set its own `eyebrow` and `nextLabel`, such as Welcome and Show me around on a first step; `eyebrow: null` hides the line.",
       "Every label is a prop (`labels`), so the tour reads in the app's own language.",
     ],
   },

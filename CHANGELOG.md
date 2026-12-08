@@ -2,6 +2,14 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.8.0
+
+8 December 2026
+
+### New
+
+- **Tour**: A step can set its own `eyebrow` and `nextLabel`, so a first step can read Welcome with Show me around. `eyebrow: null` hides the line; the defaults stay as before.
+
 ## 3.7.2
 
 8 December 2026
