@@ -1,6 +1,5 @@
 "use client"
 
-import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, type ReactNode } from "react"
 import { cn } from "cn"
@@ -9,15 +8,18 @@ import { PageIntro } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
 import { PageActions } from "@/app/site-shell"
 
+import { specColumn } from "@/app/foundations/spec-list"
+
+import { FootCards } from "./piece-bottom"
 import { Workbench } from "./workbench"
 
 type Neighbour = { href: string; name: string }
 
 // One piece page, a column of the page's width centred in the panel and as
 // tall as the panel's body: the one stage (its controls in the top row, one
-// demo at a time), then under it the piece's reference (Use, Install,
-// Import, then the props tables), a page's lab, and the previous and next
-// pieces at the foot. Nothing written above the stage: the breadcrumb names
+// demo at a time), then under it the part under the stage (bottom: the code
+// row, Use, Props and the cards either side; a Motion page passes its own
+// reference instead and gets the same cards), and a page's lab. Nothing written above the stage: the breadcrumb names
 // the page, and the h1 and its line stay for screen readers (rule 13).
 function PieceView({
   previewHref,
@@ -32,13 +34,13 @@ function PieceView({
   defaultWidth,
   foot,
   intro,
-  head,
   reference,
+  bottom,
   children,
 }: {
-  // Under the stage: Use, Install and Import.
-  head?: ReactNode
-  // Under the demos, before a lab: the props tables.
+  // Replaces head, reference and the foot links: the part under the stage.
+  bottom?: ReactNode
+  // Under the stage on a page with no bottom (Motion): its specs.
   reference?: ReactNode
   previewHref: string | null
   // The code's file name in the Code popover.
@@ -98,19 +100,15 @@ function PieceView({
           {children}
         </Workbench>
 
-        {head}
-        {reference}
+        {bottom ?? reference}
 
         {foot}
 
-        <nav aria-label="Pieces" className={cn("flex items-center justify-between gap-4 text-sm", foot && !reference && "mt-7")}>
-          <Link href={prev.href} rel="prev" className="rounded-md text-muted-foreground hover:text-foreground">
-            ‹ {prev.name}
-          </Link>
-          <Link href={next.href} rel="next" className="rounded-md text-muted-foreground hover:text-foreground">
-            {next.name} ›
-          </Link>
-        </nav>
+        {!bottom && (
+          <div className={cn(specColumn, "mb-10", (reference || foot) && "mt-10")}>
+            <FootCards prev={prev} next={next} />
+          </div>
+        )}
       </div>
     </PageTransition>
   )

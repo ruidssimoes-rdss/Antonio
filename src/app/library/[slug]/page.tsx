@@ -1,10 +1,11 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
-import { add, addCommand, pieceItem } from "@/app/get-started/install"
+import { add, pieceItem } from "@/app/get-started/install"
 import { buildPrompt } from "@/app/library/prompt"
 import { PhoneLab } from "../phone-lab"
-import { PieceHead, PieceProps } from "../piece-reference"
+import { PieceBottom } from "../piece-bottom"
+import { importedComponents } from "../props"
 import { PieceView } from "../piece-view"
 import { getPiece, pieces } from "../pieces"
 import { neighbours } from "@/lib/neighbours"
@@ -24,7 +25,7 @@ export async function generateMetadata({
 export default async function PiecePage({ params }: PageProps<"/library/[slug]">) {
   const piece = getPiece((await params).slug)
   if (!piece) notFound()
-  const { slug, name, Demo, code, use, description } = piece
+  const { slug, name, Demo, code, use } = piece
   const { prev, next } = neighbours(pieces, piece, "/library")
   const command = add([pieceItem(piece)])
 
@@ -36,12 +37,21 @@ export default async function PiecePage({ params }: PageProps<"/library/[slug]">
       code={code}
       prompt={buildPrompt({ name, use, code })}
       install={command}
-      head={<PieceHead name={name} description={description} use={use} install={addCommand(code)} code={code} />}
-      reference={<PieceProps code={code} />}
+      bottom={
+        <PieceBottom
+          use={use}
+          code={code}
+          components={importedComponents(code)
+            .filter(({ file }) => file === pieceItem(piece))
+            .map(({ component }) => component)}
+          prev={prev}
+          next={next}
+          lab={slug === "app-shell" ? <PhoneLab /> : undefined}
+        />
+      }
       prev={prev}
       next={next}
       intro={piece.description}
-      foot={slug === "app-shell" ? <PhoneLab /> : undefined}
       defaultWidth={slug === "app-shell" ? "wide" : undefined}
     >
       <Demo />
