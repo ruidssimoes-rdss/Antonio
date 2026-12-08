@@ -132,6 +132,7 @@
     "@antonio/toggle-group",
     "@antonio/toolbar",
     "@antonio/tooltip",
+    "@antonio/tour",
     "@antonio/trace",
     "@antonio/tree-view",
     "@antonio/truncate"

@@ -280,6 +280,16 @@ function CircleDotIcon(props: IconProps) {
   )
 }
 
+function CircleHelpIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="8" cy="8" r="6" className="i2" />
+      <path d="M6.15 6.4A1.85 1.85 0 1 1 8.7 8.11c-.45.19-.7.55-.7 1.04v.35" />
+      <circle cx="8" cy="11.1" r=".8" fill="currentColor" stroke="none" />
+    </Icon>
+  )
+}
+
 function CircleUserIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1131,6 +1141,7 @@ export {
   CircleCheckIcon,
   CircleDashedIcon,
   CircleDotIcon,
+  CircleHelpIcon,
   CircleUserIcon,
   ClockIcon,
   CloseIcon,

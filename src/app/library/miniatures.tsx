@@ -3138,12 +3138,36 @@ function ShortcutSheetMini() {
   )
 }
 
+// Drawn, static: a cut-out ring round a button and the tour's card under it.
+function TourMini() {
+  return (
+    <div className="flex w-64 flex-col items-start gap-3">
+      <span className="ml-2 inline-flex h-7 items-center rounded-md bg-primary px-2.5 text-sm text-primary-foreground ring-2 ring-primary ring-offset-4 ring-offset-popover">
+        New booking
+      </span>
+      <div className="flex w-full flex-col gap-3 rounded-xl border border-popover-border bg-popover p-4 text-sm text-popover-foreground shadow-paper">
+        <div className="flex flex-col gap-1">
+          <span className="text-xs text-muted-foreground">Tour · 3 of 5</span>
+          <span className="font-medium">Add a booking</span>
+        </div>
+        <span className="leading-5 text-muted-foreground">Pick the school, a free slot and send the confirmation.</span>
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-muted-foreground">Skip</span>
+          <span className="ml-auto inline-flex h-6 items-center rounded-md border border-border px-2.5 text-xs">Back</span>
+          <span className="inline-flex h-6 items-center rounded-md bg-primary px-2.5 text-xs text-primary-foreground">Next</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 const miniaturesE: Record<string, ComponentType<{ awake: boolean }>> = {
   prose: ProseMini,
   inspector: InspectorMini,
   "swatch-picker": SwatchPickerMini,
   "notification-inbox": NotificationInboxMini,
   "shortcut-sheet": ShortcutSheetMini,
+  tour: TourMini,
 }
 
 const miniatures: Record<string, Miniature> = {

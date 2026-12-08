@@ -4674,6 +4674,27 @@
       "style"
     ]
   },
+  "tour.tsx": {
+    "Tour": [
+      "allowTargetClick",
+      "className",
+      "defaultOpen",
+      "defaultStep",
+      "labels",
+      "onFinish",
+      "onOpenChange",
+      "onSkip",
+      "onStepChange",
+      "open",
+      "step",
+      "steps"
+    ],
+    "TourAlign": null,
+    "TourLabels": null,
+    "TourSide": null,
+    "TourStep": null,
+    "TourTarget": null
+  },
   "trace.tsx": {
     "Trace": [],
     "TraceCollapsible": [

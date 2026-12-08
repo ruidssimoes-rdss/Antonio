@@ -8085,6 +8085,89 @@
    "also": "TooltipPrimitive.Popup.Props, Pick< TooltipPrimitive.Positioner.Props, \"align\" | \"alignOffset\" | \"side\" | \"sideOffset\" | \"collisionAvoidance\" | \"collisionPadding\" | \"anchor\" >"
   }
  ],
+ "tour": [
+  {
+   "name": "Tour",
+   "props": [
+    {
+     "name": "steps",
+     "type": "TourStep[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false,
+     "description": "Whether the tour shows; the app decides when (after sign-up, from Help)."
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "required": false,
+     "description": "Whether it starts open, when you do not control it.",
+     "default": "false"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false,
+     "description": "Called with the new open state."
+    },
+    {
+     "name": "step",
+     "type": "number",
+     "required": false,
+     "description": "The current step, from 0."
+    },
+    {
+     "name": "defaultStep",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "0"
+    },
+    {
+     "name": "onStepChange",
+     "type": "(step: number) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onSkip",
+     "type": "(step: number) => void",
+     "required": false,
+     "description": "Skip or Esc, with the step it was on."
+    },
+    {
+     "name": "onFinish",
+     "type": "() => void",
+     "required": false,
+     "description": "Done on the last step."
+    },
+    {
+     "name": "allowTargetClick",
+     "type": "boolean",
+     "required": false,
+     "description": "Lets the target take clicks through the cut-out; the rest of the page stays inert either way.",
+     "default": "false"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<TourLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "The card's own classes."
+    }
+   ],
+   "also": ""
+  }
+ ],
  "trace": [
   {
    "name": "Trace",

@@ -2736,6 +2736,27 @@
       ]
     },
     {
+      "name": "tour",
+      "type": "registry:ui",
+      "title": "Tour",
+      "description": "A guided walk through a screen, one step at a time, each a small card pointing at a part of it.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/button",
+        "@antonio/stage-theme",
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tour.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tour.tsx"
+        }
+      ]
+    },
+    {
       "name": "trace",
       "type": "registry:ui",
       "title": "Trace",
@@ -3756,6 +3777,7 @@
         "@antonio/toggle-group",
         "@antonio/toolbar",
         "@antonio/tooltip",
+        "@antonio/tour",
         "@antonio/trace",
         "@antonio/tree-view",
         "@antonio/truncate"

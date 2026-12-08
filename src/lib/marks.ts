@@ -103,6 +103,11 @@ const starters = (kind: MarkKind, pages: string[]): Mark[] =>
 const appAsks = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-05", release: "3.0.0" }))
 
+// Tour, 8 Dec 2026, in the current release: a guided walk through a screen,
+// and a help icon.
+const tour = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-08", release }))
+
 const marks: Mark[] = [
   // The 3.0.0 cleanup: Questionnaire becomes a block, Slide to Confirm a
   // Motion study, Popup is Inline Select; Slider takes the range gap,
@@ -186,6 +191,7 @@ const marks: Mark[] = [
     "foundations/surfaces",
     "foundations/day-and-night",
   ]),
+  ...tour("new", ["library/tour"]),
   ...catalogue("new", [
     "patterns/list",
     "patterns/record",

@@ -128,6 +128,7 @@ import {
   PromptComposerIcon,
   BookmarkIcon,
   LayoutBentoIcon,
+  TourIcon,
 } from "@/components/site-icons"
 
 import { cutRule, pickRule, textRule } from "./pick-rule"
@@ -249,6 +250,7 @@ import { ToggleDemo } from "./demos/toggle"
 import { ToggleGroupDemo } from "./demos/toggle-group"
 import { ToolbarDemo } from "./demos/toolbar"
 import { TooltipDemo } from "./demos/tooltip"
+import { TourDemo } from "./demos/tour"
 import { TraceDemo } from "./demos/trace"
 import { TreeViewDemo } from "./demos/tree-view"
 import { TruncateDemo } from "./demos/truncate"
@@ -4530,6 +4532,51 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
       "Add a hint for a second line that says what is behind a control.",
       "Never put anything people need only in a tooltip.",
       "For richer content, use Hover Card or Popover.",
+    ],
+  },
+  {
+    slug: "tour",
+    name: "Tour",
+    group: "Overlays",
+    icon: TourIcon,
+    description: "A guided walk through a screen, one step at a time, each a small card pointing at a part of it.",
+    Demo: TourDemo,
+    code: `import { CircleHelpIcon } from "@/components/icons"
+import { AppShell } from "@/components/ui/app-shell"
+import { Button } from "@/components/ui/button"
+import { Tour, type TourStep } from "@/components/ui/tour"
+
+const steps: TourStep[] = [
+  // No target: a centred welcome.
+  { title: "Welcome to Maré", body: "A quick look round the back office." },
+  // A ref, a selector or a function that finds the element.
+  { target: searchRef, side: "bottom", title: "Find anything", body: "Press ⌘K from any screen." },
+  { target: "[data-tour=help]", side: "bottom", align: "end", title: "Help is always here" },
+]
+
+// The app decides when it shows and remembers that it was seen.
+<Tour
+  steps={steps}
+  open={open}
+  onOpenChange={setOpen}
+  onFinish={() => markSeen("tour")}
+  onSkip={() => markSeen("tour")}
+/>
+
+// Help in every screen's top strip: App Shell's stripEnd.
+<AppShell
+  stripEnd={
+    <Button variant="ghost" size="icon" aria-label="Help" data-tour="help">
+      <CircleHelpIcon />
+    </Button>
+  }
+/>`,
+    use: [
+      "A first run after sign-up, or a new part of a screen: three to six steps, each one idea.",
+      "A step with no target, or one whose target is hidden (a folded sidebar, a phone), shows in the middle.",
+      "Esc skips, the arrows go back and next. Below `768px` the card docks to the bottom, above App Shell's dock.",
+      "It stores nothing: remember in the app that it was seen, and offer it again from Help.",
+      "Every label is a prop (`labels`), so the tour reads in the app's own language.",
     ],
   },
   {

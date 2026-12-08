@@ -1438,6 +1438,17 @@ function TourHotspotIcon(props: IconProps) {
   )
 }
 
+function TourIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="4" cy="4" r="1.75" className="if" />
+      <rect width="8" height="7" x="6" y="6.5" rx="2" />
+      <line x1="8.25" x2="11.75" y1="9.25" y2="9.25" className="i2" />
+      <line x1="8.25" x2="10.25" y1="11.25" y2="11.25" className="i2" />
+    </Icon>
+  )
+}
+
 function UnderlineIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1592,6 +1603,7 @@ export {
   TooltipInfoIcon,
   TopBannerIcon,
   TourHotspotIcon,
+  TourIcon,
   UnderlineIcon,
   VerticalTimelineIcon,
 }

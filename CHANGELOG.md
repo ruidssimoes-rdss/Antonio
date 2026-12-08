@@ -4,6 +4,7 @@ What changed in António, newest first.
 
 ## 8 December 2026
 
+Version 3.6.0
 Version 3.5.0
 Version 3.4.0
 Version 3.3.0
@@ -11,6 +12,8 @@ Installer 0.3.0
 
 ### New
 
+- **Tour**: a guided walk through a screen, one step at a time. Each step is a `320px` card on the popover paper pointing at a part of the screen, with the scrim over the rest and a cut-out ring round the part. A step with no target, or a hidden one, sits in the middle. Esc skips, the arrows go back and next, and below `768px` the card docks to the bottom. Every label is a prop.
+- **Icons**: `CircleHelpIcon`, a question mark in a circle, for Help.
 - **Theme**: New roles for the colour profile: `--sunken` wells with `--on-sunken` for what sits in them, hover and press steps for Primary and filled controls, `--disabled` and `--disabled-foreground`, `--border-subtle`, and a tint and edge for each status colour and for cobalt (`--success-subtle`, `--destructive-border` and so on). Button, Badge and Tabs use them. Transparent controls hover at 6% in Day and 11% in Night, the Night panel is `#111111` and the dialog backdrop is deeper (40% Day, 60% Night).
 - **Installer**: `npx antonio-ui check` reads an app against António's rules and lists each break with its file, line, rule and fix: colours, sizes, spacing, weights, motion, icons, dashes, tokens set over António's and edited António files. It exits with 1 when there is a break. Hints from the composition rules, such as a box inside a box or more than 7 columns, are listed as worth a look. `--json` gives every finding to agents and scripts.
 
