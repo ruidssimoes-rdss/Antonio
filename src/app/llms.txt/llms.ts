@@ -77,6 +77,12 @@ ${install.update}
 ${install.updateCheck}
 \`\`\`
 
+To read the app against António's rules, run check. It lists each break with its file, line, rule and fix (colours, sizes, spacing, weights, motion, icons, dashes, tokens set over António's and edited António files) and exits 1 when there is one. What code can only hint at from the composition rules, such as a box inside a box or more than seven columns, is listed as worth a look. \`--json\` gives every finding to an agent:
+
+\`\`\`sh
+${install.rules}
+\`\`\`
+
 An app's own accent goes in brand.css, the only file an app sets over António; the installer imports it after antonio.css:
 
 \`\`\`sh

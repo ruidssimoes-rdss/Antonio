@@ -49,6 +49,7 @@ const install = {
   replace: `${add(["button"])} --replace`,
   update: `${runner} update`,
   updateCheck: `${runner} update --check`,
+  rules: `${runner} check`,
   check: checkRun,
 }
 

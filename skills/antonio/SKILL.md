@@ -43,6 +43,7 @@ The pieces (components/ui), the icons (components/icons), the hooks and antonio.
 
 - To update: `npx antonio-ui update --check` to see what changed, then `npx antonio-ui update --yes`. It never touches a piece the app edited.
 - The installer refuses to replace a file the app edited. Use `--replace` only when the person asks for it.
+- To read the app against these rules: `npx antonio-ui check` (`--json` for the findings). Fix every break; a line kept on purpose gets `antonio-check-ignore <rule>: why` above it.
 
 ## 3. Theme first
 
@@ -86,4 +87,4 @@ Say what was needed, where, and the closest piece. Do not build a custom version
 - [ ] Checked in Day and in Night.
 - [ ] No em or en dashes in anything written.
 - [ ] Gaps logged in ANTONIO-GAPS.md and named in the reply.
-- [ ] `node scripts/antonio-check.mjs` shows no edited António file.
+- [ ] `npx antonio-ui check` shows no breaks (an edited António file is one), and each finding worth a look is fixed or kept on purpose.

@@ -4,6 +4,10 @@ What changed in António, newest first.
 
 ## 8 December 2026
 
+### New
+
+- **Installer**: `npx antonio-ui check` reads an app against António's rules and lists each break with its file, line, rule and fix: colours, sizes, spacing, weights, motion, icons, dashes, tokens set over António's and edited António files. It exits with 1 when there is a break. Hints from the composition rules, such as a box inside a box or more than 7 columns, are listed as worth a look. `--json` gives every finding to agents and scripts.
+
 ### Updated
 
 - **Rules**: Rule 13, One page skeleton: every page keeps the top row, no title in the panel, only the page's buttons in the top row, one gutter, sections `40px` apart, reading text in one `600px` column centred in the page and full-width stages. The checklist and the agent skill have the step too.
