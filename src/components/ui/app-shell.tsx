@@ -875,6 +875,7 @@ function StripPinnedTree({
 // under a row of their own, one level in, and one group is open at a time,
 // as with sections: the current page's group opens on its own, a click on a
 // group's row opens it or closes it. Pages with no group stay plain rows.
+// A group's row is a nav row like the pages, so the list's hover reaches it.
 function GroupedPages({ pages, onPicked }: { pages: AppShellNavItem[]; onPicked?: () => void }) {
   const labels = React.useContext(LabelsContext)
   const holding = pages.find((page) => page.active)?.group
@@ -894,7 +895,6 @@ function GroupedPages({ pages, onPicked }: { pages: AppShellNavItem[]; onPicked?
         <NavItem
           key={`group ${group}`}
           look="plain"
-          data-slot="nav-group"
           aria-expanded={shown}
           render={<button type="button" />}
           onClick={() => setOpen((was) => (was === group ? undefined : group))}
@@ -1170,11 +1170,11 @@ function StripSearch({ onSearch }: { onSearch: () => void }) {
       aria-haspopup="dialog"
       onClick={onSearch}
       data-slot="app-shell-search"
-      className="flex h-7 w-60 max-w-full items-center gap-2 rounded-md border border-border bg-sheet pr-1 pl-2.5 text-sm text-muted-foreground transition-colors duration-quick ease-even outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+      className="group/search flex h-7 w-60 max-w-full items-center gap-2 rounded-md border border-border bg-sheet pr-1 pl-2.5 text-sm text-muted-foreground transition-colors duration-quick ease-even outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
     >
       <SearchIcon className="size-4 shrink-0" />
-      <span className="min-w-0 flex-1 truncate text-left text-muted-foreground/60">{labels.search}</span>
-      <Kbd className="bg-transparent text-muted-foreground/60">⌘K</Kbd>
+      <span className="min-w-0 flex-1 truncate text-left text-muted-foreground/60 transition-colors duration-quick ease-even group-hover/search:text-muted-foreground motion-reduce:transition-none">{labels.search}</span>
+      <Kbd className="bg-transparent text-muted-foreground/60 transition-colors duration-quick ease-even group-hover/search:text-muted-foreground motion-reduce:transition-none">⌘K</Kbd>
     </button>
   )
 }
