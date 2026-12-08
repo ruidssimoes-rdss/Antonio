@@ -238,7 +238,10 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
             // taking all the room the buttons leave.
             <PageHeader
               look="toprow"
-              className="[&>[data-slot=page-header-toprow]]:grid-cols-[minmax(0,1fr)_auto]! [&_[data-slot=page-header-actions]]:col-start-2!"
+              // Capped at the page's width and centred, as the content under
+              // it is, so the line and the content share one left edge at
+              // every width (rule 13).
+              className="mx-auto max-w-(--size-page) [&>[data-slot=page-header-toprow]]:grid-cols-[minmax(0,1fr)_auto]! [&_[data-slot=page-header-actions]]:col-start-2!"
             >
               <div ref={setStart} data-slot="page-header-start" className="flex min-w-0 flex-1 items-center" />
               <div
@@ -257,7 +260,17 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
         }
       >
         <TopRowSlot.Provider value={slot}>
-          <TopRowStartSlot.Provider value={start}>{children}</TopRowStartSlot.Provider>
+          <TopRowStartSlot.Provider value={start}>
+            {/* One column for every page, the page's width centred, under the
+                top row's own: one left edge on wide screens too. */}
+            {pathname === "/get-started" ? (
+              children
+            ) : (
+              <div data-slot="page-column" className="mx-auto flex w-full max-w-(--size-page) flex-1 flex-col">
+                {children}
+              </div>
+            )}
+          </TopRowStartSlot.Provider>
         </TopRowSlot.Provider>
       </AppShell>
     </div>
