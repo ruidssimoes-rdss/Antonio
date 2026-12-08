@@ -19,15 +19,17 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.0.0",
+    "release": "3.2.0",
     "changes": [
       {
         "date": "2026-12-06",
+        "version": "3.1.0",
         "kind": "New",
         "text": "Renders a real screen at true scale, cropped as a square tile (`440px` design width) or wide stage (`920px` by `600px`), with Day and Night images. Linked stages reveal a title bar on hover (`150ms`) and at rest on touch; `ScreenStageBar` is exported standalone."
       },
       {
         "date": "2026-12-06",
+        "version": "3.1.0",
         "kind": "Fixed",
         "text": "Failed images render an empty window instead of a broken image icon."
       }

@@ -16,10 +16,11 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.0.0",
+    "release": "3.2.0",
     "changes": [
       {
         "date": "2026-12-07",
+        "version": "3.2.0",
         "kind": "New",
         "text": "a card in two halves, an intro and a panel that peeks in from the end and foot edges; stacks below `768px`."
       }

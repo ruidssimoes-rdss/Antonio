@@ -870,7 +870,7 @@ import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/d
     name: "Button",
     group: "Actions",
     icon: ButtonIcon,
-    description: "Starts an action. Five kinds, three sizes, and an icon only form.",
+    description: "Starts an action. Five kinds, four sizes (20px to 32px), a chip and an icon only form.",
     Demo: ButtonDemo,
     code: `import { EyeIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"

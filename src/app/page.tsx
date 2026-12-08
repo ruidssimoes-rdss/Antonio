@@ -10,6 +10,8 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Text } from "@/components/ui/text"
+import { licence, npmUrl, repoUrl } from "@/app/get-started/install"
+import { version } from "../../package.json"
 
 // Every piece the registry ships.
 const pieceCount = registry.items.filter(({ type }) => type === "registry:ui").length
@@ -20,7 +22,8 @@ const pieceCount = registry.items.filter(({ type }) => type === "registry:ui").l
 // here. Below 768 the card spans the window 16 in, the wordmark's card sits
 // above it on the right, every control is 44.
 // From 768 to 1024 the card is 320 wide, then 340. Its two buttons share
-// the card's width in two equal columns.
+// the card's width in two equal columns; under them one quiet line of
+// links: Library, Blocks, the source, the installer on npm and the licence.
 export default function Home() {
   return (
     <main className="h-dvh overflow-hidden bg-background">
@@ -53,6 +56,24 @@ export default function Home() {
               </Button>
               <SearchPalette index={searchIndex()} className="w-full max-md:h-11 max-md:pr-3" />
             </div>
+            <nav aria-label="More" className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+              {[
+                { label: "Library", href: "/library" },
+                { label: "Blocks", href: "/blocks" },
+                { label: "Source", href: repoUrl },
+                { label: "npm", href: npmUrl },
+                { label: `${licence.name} licence`, href: licence.url },
+              ].map(({ label, href }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  className="rounded-xs outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 max-md:py-2"
+                >
+                  {label}
+                </Link>
+              ))}
+              <span className="ml-auto tabular-nums">{version}</span>
+            </nav>
           </CardContent>
         </Card>
       </div>

@@ -1,6 +1,6 @@
 {
   "name": "antonio-ui",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Add António, a component library for calm product UI, to an app.",
   "type": "module",
   "bin": {

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "button",
   "title": "Button",
-  "description": "Starts an action. Five kinds, three sizes, and an icon only form.",
+  "description": "Starts an action. Five kinds, four sizes (20px to 32px), a chip and an icon only form.",
   "dependencies": [
     "@base-ui/react@^1.9.0",
     "class-variance-authority@^0.7.1",
@@ -21,6 +21,6 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.0.0"
+    "release": "3.2.0"
   }
 }

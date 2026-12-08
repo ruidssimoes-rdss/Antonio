@@ -14,7 +14,8 @@ function dates(heading: string) {
 }
 
 // CHANGELOG.md at the root, read at build time: a day per ## heading, an
-// optional "Version x.y.z" line, then ### groups (Breaking, New, Updated,
+// "Version x.y.z" line (the release the day shipped in), an "Installer
+// x.y.z" line on a day antonio-ui was published, then ### groups (Breaking, New, Updated,
 // Fixed) of "- **Piece**: text" lines.
 export function readChangelog(): Day[] {
   const source = readFileSync(join(process.cwd(), "CHANGELOG.md"), "utf8")
@@ -23,10 +24,11 @@ export function readChangelog(): Day[] {
     .slice(1)
     .map((part) => {
       const [heading, ...lines] = part.split("\n")
-      const day: Day = { ...dates(heading.trim()), version: "", groups: [] }
+      const day: Day = { ...dates(heading.trim()), version: "", installer: "", groups: [] }
       for (const raw of lines) {
         const line = raw.trim()
         if (line.startsWith("Version ")) day.version = line.slice(8)
+        else if (line.startsWith("Installer ")) day.installer = line.slice(10)
         else if (line.startsWith("### ")) day.groups.push({ title: line.slice(4), items: [] })
         else if (line.startsWith("- ") && day.groups.length > 0) {
           const match = line.slice(2).match(/^\*\*(.+?)\*\*(.*?):\s*(.*)$/)

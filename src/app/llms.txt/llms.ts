@@ -1,5 +1,5 @@
 import { habitsIntro, habitsList, tokensRule } from "@/app/blocks/habits"
-import { add, install, siteUrl } from "@/app/get-started/install"
+import { add, install, licence, newApp, npmUrl, repoUrl, requirements, siteUrl } from "@/app/get-started/install"
 import { cutRule, pickRule, textRule } from "@/app/library/pick-rule"
 import { markdown, mdUrl, pages } from "@/app/md/markdown"
 import { checklist, rules } from "@/app/patterns/patterns"
@@ -19,11 +19,23 @@ function llms() {
 > A component library for calm product UI.
 > Every piece comes with its code, the theme's tokens and its motion, in Day and Night.
 
-Every page below in one file: ${siteUrl}/llms-full.txt. The rules as an agent skill: ${siteUrl}/skill.md (into an app: \`${add(["skill"])}\`, or \`npx skills add ruidssimoes-rdss/antonio\`).
+${licence.name} licence. Source: ${repoUrl}. Installer on npm: ${npmUrl}. Every page below in one file: ${siteUrl}/llms-full.txt. The rules as an agent skill: ${siteUrl}/skill.md (into an app: \`${add(["skill"])}\`, or \`npx skills add ruidssimoes-rdss/antonio\`).
 
 ## António first
 
 Before building any UI by hand, look for it in António: ${siteUrl}/r/registry.json lists every piece and block, and the lists below say what each is for. If a piece fits, add it and use it through its props in the app's own files. If a block fits a screen, start from it. If nothing fits, do not build a one-off: a missing piece, prop or icon is an António gap. Add one dated line to ANTONIO-GAPS.md at the app's root (what was needed, where, the closest piece) and name the gap in the reply or pull request.
+
+## Requirements
+
+${requirements.map(({ name, need }) => `- \`${name}\`: ${need}`).join("\n")}
+
+Other frameworks and bundlers are not supported. init checks every requirement first; if any is missing, it lists them all and writes nothing. A new app with all of them:
+
+\`\`\`sh
+${newApp}
+\`\`\`
+
+Full list: ${siteUrl}/get-started/install#requirements
 
 ## Install
 

@@ -163,7 +163,7 @@ function elevationValues() {
     scrimSame: day.scrim === night.scrim,
     scrimAlpha: inks(day.scrim)[0]?.alpha,
     levels: {
-      flat: { classes: "bg-card ring-1 ring-foreground/10", shadow: /(?<![\w-])shadow-/.test(card), uses: countUses(/(?<![\w-])ring-foreground\/10(?![\w-])/g) },
+      flat: { classes: "bg-card ring-1 ring-foreground/10", shadow: /(?<![\w-])shadow-(?!paper)/.test(card), uses: countUses(/(?<![\w-])ring-foreground\/10(?![\w-])/g) },
       paper: { classes: "bg-popover border-popover-border shadow-paper", uses: countUses(/(?<![\w-])shadow-paper(?![\w-])/g) },
       overlay: { classes: "bg-popover ring-1 over bg-scrim", uses: countUses(/(?<![\w-])bg-scrim(?![\w-])/g) },
     },

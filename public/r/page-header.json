@@ -21,10 +21,11 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.0.0",
+    "release": "3.2.0",
     "changes": [
       {
         "date": "2026-12-07",
+        "version": "3.2.0",
         "kind": "Updated",
         "text": "`PageHeaderTitle` takes `wrap` to run to more lines instead of ending in an ellipsis."
       },

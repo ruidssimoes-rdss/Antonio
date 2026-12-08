@@ -35,7 +35,7 @@ Setting text. Which one: Text for the interface's own lines (a hint, a caption, 
 
 Cutting long text to one line with TruncateLine. Where it cuts: keep the part that tells lines apart. The end for titles and messages (the default), the middle for file names (the last part and extension stay), the start for paths (the file at the end stays). Use `cut="middle"` or `cut="start"`; never write a hand-made ellipsis.
 
-Is the app set up? Look for components.json with an "@antonio" registry, or antonio.css beside the app's main CSS file. If neither is there, run `npx antonio-ui init`. It works on a new app and an existing one, looks before it writes and keeps the app's own setup.
+Is the app set up? Look for components.json with an "@antonio" registry, or antonio.css beside the app's main CSS file. If neither is there, run `npx antonio-ui init`. It works on a new app and an existing one, looks before it writes and keeps the app's own setup. It needs next 15 or newer with the App Router, react 19, tailwindcss 4, TypeScript with the `@/*` alias and Node 20.18 or newer; if any is missing it lists them and writes nothing. Other frameworks and bundlers are not supported: tell the person rather than working around it.
 
 ## 2. Never edit an António file
 

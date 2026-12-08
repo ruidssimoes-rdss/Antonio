@@ -15,9 +15,10 @@ type Neighbour = { href: string; name: string }
 
 // One piece page, a column of the page's width centred in the panel and as
 // tall as the panel's body: the one stage (its controls in the top row, one
-// demo at a time), a page's lab, then the previous and next pieces at the
-// foot. No visible heading or line: the breadcrumb names the page, and the
-// h1 and the line stay for screen readers (rule 13).
+// demo at a time), then under it the piece's reference (Use, Install,
+// Import, then the props tables), a page's lab, and the previous and next
+// pieces at the foot. Nothing written above the stage: the breadcrumb names
+// the page, and the h1 and its line stay for screen readers (rule 13).
 function PieceView({
   previewHref,
   file,
@@ -31,8 +32,14 @@ function PieceView({
   defaultWidth,
   foot,
   intro,
+  head,
+  reference,
   children,
 }: {
+  // Under the stage: Use, Install and Import.
+  head?: ReactNode
+  // Under the demos, before a lab: the props tables.
+  reference?: ReactNode
   previewHref: string | null
   // The code's file name in the Code popover.
   file: string
@@ -91,9 +98,12 @@ function PieceView({
           {children}
         </Workbench>
 
+        {head}
+        {reference}
+
         {foot}
 
-        <nav aria-label="Pieces" className={cn("flex items-center justify-between gap-4 text-sm", foot && "mt-7")}>
+        <nav aria-label="Pieces" className={cn("flex items-center justify-between gap-4 text-sm", foot && !reference && "mt-7")}>
           <Link href={prev.href} rel="prev" className="rounded-md text-muted-foreground hover:text-foreground">
             ‹ {prev.name}
           </Link>

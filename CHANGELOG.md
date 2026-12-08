@@ -9,11 +9,14 @@ What changed in António, newest first.
 - **Rules**: Rule 13, One page skeleton: every page keeps the top row, no title in the panel, only the page's buttons in the top row, one gutter, sections `40px` apart, reading text in one `600px` column centred in the page and full-width stages. The checklist and the agent skill have the step too.
 - **Site**: Every page now follows rule 13. Content starts at the same height on every page, the panel's padding is 5% of the window from `768px` (`96px` at `1920px`, `72px` at `1440px`), Changelog, Credits and Rules sit in one centred `600px` column instead of their own padding, and Blocks and Patterns have Grid or List.
 - **Library**: Pieces are grouped as in the sidebar, tiles show only the name, and each piece has one stage that fills the panel, one demo at a time, picked from a menu in the top row beside the width and code controls, Copy prompt and Install.
+- **Library pages**: under the stage, every piece page shows how to use it, the install command and the import, then a props table with each prop's type, default and what it does, read from the source. The `.md` copy carries the same tables.
 - **Theme**: The grey scale is cool instead of warm, every step at the same lightness, Day and Night.
 - **App Shell**: `gutter="fluid"` pads the panel 5% of the window, from `24px` to `96px`.
 - **Foundations**: Each page opens on its content instead of a title; section captions sit under their heads; every stage has `12px` corners and `32px` padding.
 
 ## 7 December 2026
+
+Version 3.2.0
 
 ### New
 
@@ -21,6 +24,8 @@ What changed in António, newest first.
 - **Media Slot**: a fixed-shape place for a picture, a film or a cutout (`square`, `4:5`, `4:3`, `16:9`). Empty, it is a muted placeholder with a hairline and `12px` corners.
 - **Brand Sphere**: a still round mark in the brand colour, a gradient from a lighter top to a deeper foot made from one colour; `tone="empty"` for the other side of a thread. Sizes `20px`, `24px` and `32px`.
 - **Peek Card**: a card in two halves, an intro and a panel that peeks in from the end and foot edges; stacks below `768px`.
+- **Requirements**: Get started, the install guide, `/llms.txt` and the agent skill list what an app needs: `next` 15 or newer with the App Router, `react` 19, `tailwindcss` 4, TypeScript with the `@/*` alias, and Node 20.18 or newer.
+- **Markdown copies**: the Library, Foundations, Motion and Blocks overviews, Get started, the install guide, the Changelog and Credits now have `.md` copies too.
 - **Site Column**: the `440px` column for a small site, with parts breaking out to `680px` from `768px`; from `1680px` the whole column grows by a quarter, type included.
 
 ### Updated
@@ -29,20 +34,27 @@ What changed in António, newest first.
 - **Page Header**: `PageHeaderTitle` takes `wrap` to run to more lines instead of ending in an ellipsis.
 - **Patterns**: The page now says how a pattern differs from a block. The rules are now 12: Columns covers what is hidden and what comes back, actions that fix a problem move to One problem, one place, the aside is defined, and every check passes or fails. Each prompt is a full spec with the data, the build steps, loading, empty and error states, and the checks pasted in, and every pattern's `.md` page carries it. The List and Record prompts also say how the screen reads on a phone and with a keyboard. On List, Payment is now the colour column, since unpaid is the job. A key under the intro explains the New and Updated marks.
 - **Rules**: The rules live in one place, `/patterns/rules`, now also at `/patterns/rules.md`; `/patterns.md`, `/llms.txt` and the agent skill link to it. Links to a rule use its name (`#columns-fit-the-panel`); old numbered links still open the rule they meant.
-- **Changelog**: A line under the title explains the New and Updated marks used across the site.
+- **Changelog**: A line under the title explains the New and Updated marks used across the site. Every day shows the release it shipped in, and the installer's version on the days it was published.
 - **Button Group**: `look="tray"` sets the buttons apart on one secondary fill, `4px` in and `4px` apart; an outline button sits raised on the page colour and ghost buttons darken the tray on hover. On touch each button reaches `44px` tall.
 - **Editorial page**: The header holds FAQ and the contact action on one tray, with a `32px` theme switch beside it.
 - **Activity Calendar**: In a narrow place, such as a phone or half of a Split Layout, the squares shrink below `cellSize` so all seven days fit beside the month names.
 - **Paged Reader**: On a phone the page dots take only the room between the arrows, so pages share dots sooner and the strip never runs under its neighbours.
 - **Patterns**: On a phone a pattern's title wraps instead of ending in an ellipsis, the live frame is `70%` of the screen tall so the page scrolls past it, and the pins, rule links and copy button reach `44px` targets.
+- **Installer**: `init` checks every requirement before it writes anything and lists all that are missing in one message, with a link to the requirements. It adds Geist Mono beside Inter in the root layout.
+- **Theme**: `--font-sans` and `--font-mono` end in the system's own sans and mono, so text never falls back to a serif when the fonts are not loaded.
+- **Site**: the sidebar foot shows the release beside Changelog, the licence beside Credits, and links to the source. Home and Credits link to the source, the installer on npm and the MIT licence.
 
 ### Fixed
 
+- **Foundations**: the Corners, Surfaces and Size cards match their pages (three radii, four surfaces), Flat is described without a shadow everywhere, Button shows all four of its sizes, and Day and Night explains `.theme-light` beside `.light`.
 - **Today**: On a phone the foot shows Level 1 and Level 2 without their names, so the next level no longer covers the unit dots, and page numbers stay on one line.
 - **Library**: The Paged Reader demo's table wraps its longer lines on a phone instead of cutting them off.
 - **Library**: The Paged Reader, Split Layout and Page Grid cover previews now follow Night, with the Maré teal in its Night value, and the App Shell foot demo offers Day when the site is in Night.
 
 ## 6 December 2026
+
+Version 3.1.0
+Installer 0.2.1
 
 ### Updated
 
@@ -91,6 +103,7 @@ What changed in António, newest first.
 ## 5 December 2026
 
 Version 3.0.0
+Installer 0.2.0
 
 ### Breaking
 
@@ -216,6 +229,7 @@ Version 2.0.0
 ## 3 December 2026
 
 Version 1.0.0
+Installer 0.1.3
 
 ### New
 
@@ -241,6 +255,8 @@ Version 1.0.0
 
 ## 2 December 2026
 
+Version 0.1.0
+
 ### New
 
 - **Orb**: a soft turning orb in the theme's colours.
@@ -253,6 +269,8 @@ Version 1.0.0
 
 ## 1 December 2026
 
+Version 0.1.0
+
 ### New
 
 - **Foundations**: Layout and Icons pages.
@@ -263,6 +281,8 @@ Version 1.0.0
 - **Site**: every page sits in one panel shell.
 
 ## 30 November 2026
+
+Version 0.1.0
 
 ### New
 
@@ -275,6 +295,8 @@ Version 1.0.0
 
 ## 29 November 2026
 
+Version 0.1.0
+
 ### New
 
 - **Registry**: every piece at `/r/<name>.json`, plus `/llms.txt`.
@@ -283,6 +305,8 @@ Version 1.0.0
 
 ## 28 November 2026
 
+Version 0.1.0
+
 ### New
 
 - **Pieces**: Rolling Counter, Image Compare, Slide to Confirm, Hold to Confirm, Context Meter, Popup, Prompt Box and Animated Icon.
@@ -290,12 +314,16 @@ Version 1.0.0
 
 ## 27 November 2026
 
+Version 0.1.0
+
 ### New
 
 - **Pieces**: the core set across Inputs, Display, Actions, Feedback, Navigation and Layout.
 - **Motion**: the Motion section and page transitions.
 
 ## 26 November 2026
+
+Version 0.1.0
 
 ### New
 

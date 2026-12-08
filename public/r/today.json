@@ -26,20 +26,23 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "3.0.0",
+    "release": "3.2.0",
     "changes": [
       {
         "date": "2026-12-07",
+        "version": "3.2.0",
         "kind": "Fixed",
         "text": "On a phone the foot shows Level 1 and Level 2 without their names, so the next level no longer covers the unit dots, and page numbers stay on one line."
       },
       {
         "date": "2026-12-06",
+        "version": "3.1.0",
         "kind": "Updated",
         "text": "The calendar centres on its day columns and names each day's sessions on hover, focus or tap."
       },
       {
         "date": "2026-12-06",
+        "version": "3.1.0",
         "kind": "New",
         "text": "App block for a learner's first page on Split Layout: an Activity Calendar, the lesson to pick up and the level in the foot, with a grid button that swaps in every unit as Page Grid covers."
       }

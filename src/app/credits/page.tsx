@@ -5,6 +5,8 @@ import type { Metadata } from "next"
 
 import { PageIntro, SectionHead } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
+import { licence, npmUrl, repoUrl } from "@/app/get-started/install"
+import { Link } from "@/components/ui/link"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 
 export const metadata: Metadata = {
@@ -71,6 +73,14 @@ export default function Credits() {
       <main data-page-content className="mx-auto w-full max-w-150 pb-24">
         <PageIntro title="Credits">{intro}</PageIntro>
         <div className="flex flex-col gap-10">
+          <section aria-labelledby="credits-antonio" className="flex flex-col gap-3">
+            <SectionHead id="credits-antonio" title="António" />
+            <p className="text-sm text-muted-foreground">
+              António itself is open source under the <Link href={licence.url}>{licence.name} licence</Link>. Its code,
+              issues and changes are in the <Link href={repoUrl}>source repository</Link>; the installer is{" "}
+              <Link href={npmUrl}>antonio-ui on npm</Link>. To report a problem or suggest a change, open an issue there.
+            </p>
+          </section>
           {groups.map((group) => (
             <section key={group.title} className="flex min-w-0 flex-col gap-3">
               <SectionHead title={group.title} />

@@ -29,15 +29,17 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "3.0.0",
+    "release": "3.2.0",
     "changes": [
       {
         "date": "2026-12-07",
+        "version": "3.2.0",
         "kind": "New",
         "text": "a site block for a whole one-page site for a small business that takes orders by message: header, hero, photo, story, two-up gallery, how it works, an invitation tile, questions and footer, fed by one data object. Every section is exported on its own."
       },
       {
         "date": "2026-12-07",
+        "version": "3.2.0",
         "kind": "Updated",
         "text": "The header holds FAQ and the contact action on one tray, with a `32px` theme switch beside it."
       }

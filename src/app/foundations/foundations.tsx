@@ -34,7 +34,6 @@ import {
 } from "./art"
 import { ColourPage } from "./colour-page"
 import { CornersPage } from "./corners-page"
-import { radiusInUse } from "./corners-values"
 import { FocusPage } from "./focus-page"
 import { LayoutPage } from "./layout-page"
 import { MarksPage } from "./marks-page"
@@ -65,8 +64,7 @@ type Foundation = {
   code: string
 }
 
-const { code, day, night } = theme()
-const corners = radiusInUse()
+const { code, day, night, radius } = theme()
 
 
 const marksCode = `import { Checkbox } from "@/components/ui/checkbox"
@@ -108,8 +106,10 @@ Night: --thumb-shadow: ${night["thumb-shadow"]};
 /* Glass: Tooltip, Image Compare's labels; grain on Tooltip */
 className="backdrop-blur-(--blur-glass) bg-(image:--grain)"`
 
-const dayAndNightCode = `/* The root carries .dark (Night) or .theme-light (Day); the pick is
-   stored in this browser, the system setting until one is made. */
+const dayAndNightCode = `/* Night: .dark on <html>. Day is the default: no class needed.
+   The site's own toggle marks Day on <html> as .theme-light, a name that
+   sets nothing. To pin one part of a page, a sample or a preview, use
+   .light or .dark on that part. */
 
 /* Night ceiling: nothing lighter than 300. */
 .dark {
@@ -195,7 +195,7 @@ const foundations: Foundation[] = [
     group: "Geometry",
     name: "Corners",
     icon: CropRatioIcon,
-    why: `${corners.count} radii, ${corners.min}px to ${corners.max}px. Outer is inner plus padding.`,
+    why: `Three radii: ${radius["radius-sm"]}px, ${radius["radius-md"]}px and ${radius["radius-xl"]}px. Outer is inner plus padding.`,
     Art: CornersArt,
     Page: CornersPage,
     code: code.radius,
@@ -215,7 +215,7 @@ const foundations: Foundation[] = [
     group: "Geometry",
     name: "Surfaces",
     icon: LayersIcon,
-    why: "Flat, paper for floating, scrim for dialogs.",
+    why: "Four surfaces: Flat, Paper, Overlay and Glass.",
     Art: ElevationArt,
     Page: ElevationPage,
     code: elevationCode,

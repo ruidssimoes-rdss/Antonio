@@ -22,10 +22,11 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.0.0",
+    "release": "3.2.0",
     "changes": [
       {
         "date": "2026-12-06",
+        "version": "3.1.0",
         "kind": "Updated",
         "text": "File Upload and Document Viewer (`name` prop) now truncate long file names in the middle so extensions stay visible; `AttachmentTitle` accepts `cut`."
       }

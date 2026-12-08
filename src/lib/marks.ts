@@ -5,8 +5,8 @@ import { version } from "../../package.json"
 // read it. Each entry is a page (its path without the leading slash:
 // "library/button", "blocks/sign-in", "motion/genie", or a section's
 // overview, "library"), new or updated, the day (yyyy-mm-dd, Lisbon) and the
-// release it ships in. A mark shows only while its release is the current
-// one (the version in package.json) and for 30 days after its day; New wins
+// release it ships in. A mark shows only while its release is in the current
+// major line (the version in package.json) and for 30 days after its day; New wins
 // over Updated. Every batch that adds a piece or block adds `new`; every
 // batch that changes one visibly adds `updated`, and clears the entries it
 // replaces.
@@ -15,8 +15,11 @@ type MarkKind = "new" | "updated"
 
 type Mark = { page: string; kind: MarkKind; date: string; release: string }
 
-// The current release: the site's version.
+// The current release: the site's version. A mark shows through the
+// release line it shipped in (3.0.0, 3.1.0 and 3.2.0 are one line), so a
+// day's minor release does not clear the marks of the days before it.
 const release = version
+const major = (value: string) => value.split(".")[0]
 
 const span = 30 * 24 * 60 * 60 * 1000
 
@@ -125,6 +128,12 @@ const newBlocks = (kind: MarkKind, pages: string[]): Mark[] =>
 const patternFixes = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-07", release }))
 const editorial = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-07", release }))
+
+// Adopter fixes, 7 Dec 2026, in the current release: piece pages with a
+// head and props tables, Requirements, Foundations that agree with their
+// cards.
+const adopterFixes = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-07", release }))
 
 // Portfolio blocks, 6 Dec 2026, in the current release.
@@ -493,7 +502,7 @@ const marks: Mark[] = [
   ...starters("updated", ["library/card", "library/app-shell", "blocks/pricing", "blocks/feature-grid"]),
   ...appAsks("new", ["library/theme-toggle"]),
   ...appAsks("updated", ["library/scroll-progress", "library/item", "library/chart"]),
-  ...starters("updated", ["library/alert", "get-started", "get-started/install"]),
+  ...starters("updated", ["library/alert"]),
   // Period Picker: the period label centred in its trigger.
   ...post3("updated", ["library/period-picker"]),
   // Empty: kinds, sizes and the tile; Error State's tile; the block on it.
@@ -504,6 +513,15 @@ const marks: Mark[] = [
   ...audit("updated", ["library/popover", "library/hover-card", "library/navigation-menu", "library/app-shell", "motion/overlay-entrances"]),
   // Patterns: a catalogue of screens, states and flows, the rules on their own page.
   ...patternFixes("updated", ["patterns", "patterns/rules", "blocks"]),
+  ...adopterFixes("updated", [
+    "library",
+    "library/button",
+    "get-started",
+    "get-started/install",
+    "foundations/corners",
+    "foundations/surfaces",
+    "foundations/day-and-night",
+  ]),
   ...catalogue("new", [
     "patterns/list",
     "patterns/record",
@@ -524,7 +542,7 @@ const marks: Mark[] = [
 // release and the browser drops one once its 30 days are over.
 function markOf(page: string, now: number): Mark | undefined {
   const live = marks.filter(
-    (mark) => mark.page === page && mark.release === release && now < Date.parse(`${mark.date}T00:00:00Z`) + span
+    (mark) => mark.page === page && major(mark.release) === major(release) && now < Date.parse(`${mark.date}T00:00:00Z`) + span
   )
   return live.find((mark) => mark.kind === "new") ?? live.find((mark) => mark.kind === "updated")
 }

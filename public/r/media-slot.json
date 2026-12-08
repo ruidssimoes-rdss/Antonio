@@ -19,10 +19,11 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.0.0",
+    "release": "3.2.0",
     "changes": [
       {
         "date": "2026-12-07",
+        "version": "3.2.0",
         "kind": "New",
         "text": "a fixed-shape place for a picture, a film or a cutout (`square`, `4:5`, `4:3`, `16:9`). Empty, it is a muted placeholder with a hairline and `12px` corners."
       }

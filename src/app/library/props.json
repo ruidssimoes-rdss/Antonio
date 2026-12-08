@@ -1,0 +1,8242 @@
+{
+ "accordion": [
+  {
+   "name": "Accordion",
+   "props": [],
+   "also": "AccordionPrimitive.Root.Props"
+  },
+  {
+   "name": "AccordionItem",
+   "props": [],
+   "also": "AccordionPrimitive.Item.Props"
+  },
+  {
+   "name": "AccordionTrigger",
+   "props": [],
+   "also": "AccordionPrimitive.Trigger.Props"
+  },
+  {
+   "name": "AccordionContent",
+   "props": [],
+   "also": "AccordionPrimitive.Panel.Props"
+  }
+ ],
+ "action-bar": [
+  {
+   "name": "ActionBar",
+   "props": [
+    {
+     "name": "count",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onClear",
+     "type": "() => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "noun",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"selected\""
+    },
+    {
+     "name": "clearLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Clear selection\""
+    },
+    {
+     "name": "summary",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "closeButton",
+     "type": "boolean",
+     "required": false,
+     "description": "Added: false leaves out the close button when the bar's own actions already clear it (Reset beside Save); Escape still clears.",
+     "default": "true"
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The content."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "activity-calendar": [
+  {
+   "name": "ActivityCalendar",
+   "props": [
+    {
+     "name": "days",
+     "type": "Record<string, ActivityLevel | number>",
+     "required": true,
+     "description": "A day (\"2026-12-06\") to its level, 1 to 4; missing or 0 is no activity."
+    },
+    {
+     "name": "today",
+     "type": "Date | string",
+     "required": false,
+     "description": "The last day shown, ringed."
+    },
+    {
+     "name": "weeks",
+     "type": "number",
+     "required": false,
+     "description": "Rows, one per week, the week with today last.",
+     "default": "15"
+    },
+    {
+     "name": "from",
+     "type": "Date | string",
+     "required": false,
+     "description": "A fixed span (\"2026-10-01\" to \"2026-12-31\"), future days included; it replaces weeks."
+    },
+    {
+     "name": "until",
+     "type": "Date | string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "todayLook",
+     "type": "\"ring\" | \"dither\"",
+     "required": false,
+     "description": "Today's mark: a 2px ring in the text colour, or 2px of fine checks in the brand and its faint level.",
+     "default": "\"ring\""
+    },
+    {
+     "name": "weekStart",
+     "type": "0 | 1 | 6",
+     "required": false,
+     "description": "The first column: 1 Monday (default), 0 Sunday, 6 Saturday.",
+     "default": "1"
+    },
+    {
+     "name": "cellSize",
+     "type": "number",
+     "required": false,
+     "description": "A day's square in px; the gap stays 4.",
+     "default": "28"
+    },
+    {
+     "name": "align",
+     "type": "\"grid\" | \"days\"",
+     "required": false,
+     "description": "\"grid\" centres the whole; \"days\" centres the day columns and hangs the month names to their left.",
+     "default": "\"grid\""
+    },
+    {
+     "name": "empty",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Shown in the legend's place while no day has activity."
+    },
+    {
+     "name": "describe",
+     "type": "(date: string, level: ActivityLevel) => React.ReactNode",
+     "required": false,
+     "description": "A day's tooltip, for every day up to today."
+    },
+    {
+     "name": "onDaySelect",
+     "type": "(date: string) => void",
+     "required": false,
+     "description": "Runs on click, Enter and Space on a day up to today."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ActivityCalendarLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "alert-dialog": [
+  {
+   "name": "AlertDialog",
+   "props": [],
+   "also": "AlertDialogPrimitive.Root.Props"
+  },
+  {
+   "name": "AlertDialogTrigger",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    }
+   ],
+   "also": "AlertDialogPrimitive.Trigger.Props"
+  },
+  {
+   "name": "AlertDialogPortal",
+   "props": [],
+   "also": "AlertDialogPrimitive.Portal.Props"
+  },
+  {
+   "name": "AlertDialogOverlay",
+   "props": [],
+   "also": "AlertDialogPrimitive.Backdrop.Props"
+  },
+  {
+   "name": "AlertDialogContent",
+   "props": [
+    {
+     "name": "size",
+     "type": "\"default\" | \"sm\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "AlertDialogPrimitive.Popup.Props"
+  },
+  {
+   "name": "AlertDialogHeader",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "AlertDialogFooter",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "AlertDialogMedia",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "AlertDialogTitle",
+   "props": [],
+   "also": "ComponentProps<typeof AlertDialogPrimitive.Title>"
+  },
+  {
+   "name": "AlertDialogDescription",
+   "props": [],
+   "also": "ComponentProps<typeof AlertDialogPrimitive.Description>"
+  },
+  {
+   "name": "AlertDialogAction",
+   "props": [],
+   "also": "ComponentProps<typeof Button>"
+  },
+  {
+   "name": "AlertDialogCancel",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    }
+   ],
+   "also": "AlertDialogPrimitive.Close.Props, Pick<React.ComponentProps<typeof Button>, \"variant\" | \"size\">"
+  }
+ ],
+ "alert": [
+  {
+   "name": "Alert",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"default\" | \"destructive\" | \"warning\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "AlertTitle",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "AlertDescription",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "AlertAction",
+   "props": [],
+   "also": "<div>"
+  }
+ ],
+ "animated-icon": [
+  {
+   "name": "AnimatedIcon",
+   "props": [
+    {
+     "name": "name",
+     "type": "AnimatedIconName",
+     "required": true,
+     "description": "The field's name in a submitted form."
+    }
+   ],
+   "also": "ComponentProps<\"svg\"> (without children)"
+  },
+  {
+   "name": "AnimatedCopyCheck",
+   "props": [
+    {
+     "name": "done",
+     "type": "boolean",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"svg\"> (without children)"
+  },
+  {
+   "name": "AnimatedCopyCapture",
+   "props": [
+    {
+     "name": "done",
+     "type": "boolean",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"svg\"> (without children)"
+  }
+ ],
+ "app-shell": [
+  {
+   "name": "AppShellAsidePanel",
+   "props": [
+    {
+     "name": "aside",
+     "type": "AppShellAside",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "titleId",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "width",
+     "type": "AppShellAsideWidth",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onClose",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "AppShell",
+   "props": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "description": "Keeps the right panel's width between visits.",
+     "default": "\"app-shell\""
+    },
+    {
+     "name": "look",
+     "type": "\"strip\"",
+     "required": false,
+     "description": "strip, the one look since 3.0.0 (rail, the icon sidebar, is gone)."
+    },
+    {
+     "name": "brand",
+     "type": "AppShellBrand",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "nav",
+     "type": "AppShellNavItem[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "navLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Main\""
+    },
+    {
+     "name": "settings",
+     "type": "AppShellNavItem",
+     "required": false,
+     "description": "Strip: the row pinned at the sidebar's foot."
+    },
+    {
+     "name": "foot",
+     "type": "AppShellFootRow[]",
+     "required": false,
+     "description": "Strip: rows at the sidebar's foot, in place of settings (a theme switch, then the account)."
+    },
+    {
+     "name": "header",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "A Page Header, above the page."
+    },
+    {
+     "name": "contentAlign",
+     "type": "\"center\" | \"top\" | \"fill\"",
+     "required": false,
+     "description": "Strip: \"center\" (the default) centres short content under the top row (forms, messages); \"top\" starts it right under the row (a table, a list).",
+     "default": "\"center\""
+    },
+    {
+     "name": "aside",
+     "type": "AppShellAside",
+     "required": false,
+     "description": "Strip: a panel docked beside the content."
+    },
+    {
+     "name": "panel",
+     "type": "AppShellPanel",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "takeover",
+     "type": "AppShellTakeover",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "phoneLayout",
+     "type": "AppShellPhoneLayout",
+     "required": false,
+     "description": "The phone layout (below 768px): the menu button unless set, or the dock."
+    },
+    {
+     "name": "foldBelow",
+     "type": "number",
+     "required": false,
+     "description": "Added: the width below which the sidebar starts folded until the person folds or opens it."
+    },
+    {
+     "name": "gutter",
+     "type": "\"default\" | \"compact\" | \"fluid\"",
+     "required": false,
+     "description": "Added: the panel's padding.",
+     "default": "\"compact\""
+    },
+    {
+     "name": "asideOpen",
+     "type": "boolean",
+     "required": false,
+     "description": "Strip: whether a closable aside shows; open unless set."
+    },
+    {
+     "name": "onAsideOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "asideSheetOpen",
+     "type": "boolean",
+     "required": false,
+     "description": "Below 1024px: whether the aside's Sheet is open, so a row can open it (a document beside its record)."
+    },
+    {
+     "name": "floating",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Strip: something that floats over the foot of the content, outside its scroll (an Action Bar for unsaved changes); it sits 12px above the edge."
+    },
+    {
+     "name": "onAsideSheetOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "footer",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Added."
+    },
+    {
+     "name": "scrollRef",
+     "type": "React.Ref<HTMLDivElement>",
+     "required": false,
+     "description": "Added."
+    },
+    {
+     "name": "foldable",
+     "type": "boolean",
+     "required": false,
+     "description": "Added.",
+     "default": "true"
+    },
+    {
+     "name": "linkComponent",
+     "type": "AppShellLink",
+     "required": false,
+     "description": "The app's own link for the nav's rows (Next's Link), so a row goes there without a full load."
+    },
+    {
+     "name": "onNavigate",
+     "type": "(href: string) => void",
+     "required": false,
+     "description": "The app's own way to go to an address (the router's push), for Search."
+    },
+    {
+     "name": "onSearch",
+     "type": "() => void",
+     "required": false,
+     "description": "Added."
+    },
+    {
+     "name": "stripEnd",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Strip: the top strip's end, after Search (a theme switch)."
+    },
+    {
+     "name": "stripActions",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Added."
+    },
+    {
+     "name": "breadcrumb",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Strip: the page's trail in the top strip, in place of the one drawn from the nav (a Breadcrumb: Breadcrumb Section for each level, then the page or its..."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<AppShellLabels>",
+     "required": false,
+     "description": "Added."
+    },
+    {
+     "name": "mainAs",
+     "type": "\"main\" | \"section\"",
+     "required": false,
+     "description": "Added.",
+     "default": "\"main\""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The content."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "aspect-ratio": [
+  {
+   "name": "AspectRatio",
+   "props": [
+    {
+     "name": "ratio",
+     "type": "number",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": "<div>"
+  }
+ ],
+ "attachment": [
+  {
+   "name": "Attachment",
+   "props": [
+    {
+     "name": "size",
+     "type": "\"default\" | \"sm\" | \"xs\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "orientation",
+     "type": "\"horizontal\" | \"vertical\"",
+     "required": false,
+     "description": "Lays it out in a row (horizontal) or a column (vertical).",
+     "default": "\"horizontal\""
+    },
+    {
+     "name": "state",
+     "type": "\"idle\" | \"uploading\" | \"processing\" | \"error\" | \"done\"",
+     "required": false,
+     "description": "",
+     "default": "\"done\""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "AttachmentMedia",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"icon\" | \"image\"",
+     "required": false,
+     "description": "",
+     "default": "\"icon\""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "AttachmentContent",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "AttachmentTitle",
+   "props": [
+    {
+     "name": "cut",
+     "type": "TruncateCut",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "<span>"
+  },
+  {
+   "name": "AttachmentDescription",
+   "props": [],
+   "also": "<span>"
+  },
+  {
+   "name": "AttachmentActions",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "AttachmentAction",
+   "props": [],
+   "also": "ComponentProps<typeof Button>"
+  },
+  {
+   "name": "AttachmentTrigger",
+   "props": [],
+   "also": "useRender.ComponentProps<\"button\">"
+  },
+  {
+   "name": "AttachmentGroup",
+   "props": [],
+   "also": "<div>"
+  }
+ ],
+ "autocomplete": [
+  {
+   "name": "AutocompleteInput",
+   "props": [
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The content."
+    }
+   ],
+   "also": "AutocompletePrimitive.Input.Props"
+  },
+  {
+   "name": "AutocompleteContent",
+   "props": [],
+   "also": "AutocompletePrimitive.Popup.Props, Pick<AutocompletePrimitive.Positioner.Props, \"sideOffset\" | \"align\">"
+  },
+  {
+   "name": "AutocompleteList",
+   "props": [],
+   "also": "AutocompletePrimitive.List.Props"
+  },
+  {
+   "name": "AutocompleteItem",
+   "props": [],
+   "also": "AutocompletePrimitive.Item.Props"
+  },
+  {
+   "name": "AutocompleteEmpty",
+   "props": [],
+   "also": "AutocompletePrimitive.Empty.Props"
+  },
+  {
+   "name": "AutocompleteHighlight",
+   "props": [
+    {
+     "name": "text",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "query",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "avatar": [
+  {
+   "name": "Avatar",
+   "props": [
+    {
+     "name": "size",
+     "type": "\"default\" | \"sm\" | \"lg\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "AvatarPrimitive.Root.Props"
+  },
+  {
+   "name": "AvatarImage",
+   "props": [],
+   "also": "AvatarPrimitive.Image.Props"
+  },
+  {
+   "name": "AvatarFallback",
+   "props": [],
+   "also": "AvatarPrimitive.Fallback.Props"
+  },
+  {
+   "name": "AvatarBadge",
+   "props": [],
+   "also": "<span>"
+  },
+  {
+   "name": "AvatarGroup",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "AvatarGroupCount",
+   "props": [],
+   "also": "<div>"
+  }
+ ],
+ "badge": [
+  {
+   "name": "Badge",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    },
+    {
+     "name": "variant",
+     "type": "\"default\" | \"secondary\" | \"destructive\" | \"outline\" | \"ghost\" | \"link\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "look",
+     "type": "\"status\"",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "tone",
+     "type": "keyof typeof statusTones",
+     "required": false,
+     "description": "",
+     "default": "\"success\""
+    }
+   ],
+   "also": "useRender.ComponentProps<\"span\">"
+  }
+ ],
+ "banner": [
+  {
+   "name": "Banner",
+   "props": [
+    {
+     "name": "tone",
+     "type": "keyof typeof toneIcon",
+     "required": false,
+     "description": "",
+     "default": "\"info\""
+    },
+    {
+     "name": "onDismiss",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "BannerText",
+   "props": [],
+   "also": "<p>"
+  },
+  {
+   "name": "BannerAction",
+   "props": [],
+   "also": "ComponentProps<typeof Button>"
+  }
+ ],
+ "brand-mark": [
+  {
+   "name": "BrandMark",
+   "props": [
+    {
+     "name": "size",
+     "type": "keyof typeof sizes",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "look",
+     "type": "\"tile\" | \"plain\"",
+     "required": false,
+     "description": "",
+     "default": "\"tile\""
+    }
+   ],
+   "also": "<span>"
+  }
+ ],
+ "brand-sphere": [
+  {
+   "name": "BrandSphere",
+   "props": [
+    {
+     "name": "tone",
+     "type": "\"brand\" | \"empty\"",
+     "required": false,
+     "description": "",
+     "default": "\"brand\""
+    },
+    {
+     "name": "size",
+     "type": "keyof typeof sizes",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "color",
+     "type": "string",
+     "required": false,
+     "description": "Any CSS colour; leave it out to follow the brand token."
+    }
+   ],
+   "also": "ComponentProps<\"span\"> (without color, children)"
+  }
+ ],
+ "breadcrumb": [
+  {
+   "name": "Breadcrumb",
+   "props": [],
+   "also": "<nav>"
+  },
+  {
+   "name": "BreadcrumbList",
+   "props": [],
+   "also": "<ol>"
+  },
+  {
+   "name": "BreadcrumbItem",
+   "props": [],
+   "also": "<li>"
+  },
+  {
+   "name": "BreadcrumbLink",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    }
+   ],
+   "also": "useRender.ComponentProps<\"a\">"
+  },
+  {
+   "name": "BreadcrumbPage",
+   "props": [],
+   "also": "<span>"
+  },
+  {
+   "name": "BreadcrumbSeparator",
+   "props": [],
+   "also": "<li>"
+  },
+  {
+   "name": "BreadcrumbEllipsis",
+   "props": [],
+   "also": "<span>"
+  },
+  {
+   "name": "BreadcrumbSection",
+   "props": [],
+   "also": "<li>"
+  },
+  {
+   "name": "BreadcrumbSwitcher",
+   "props": [
+    {
+     "name": "label",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The visible label."
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The content."
+    }
+   ],
+   "also": "ComponentProps<typeof DropdownMenuTrigger> (without children)"
+  }
+ ],
+ "bubble": [
+  {
+   "name": "BubbleGroup",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "Bubble",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"default\" | \"secondary\" | \"muted\" | \"tinted\" | \"outline\" | \"ghost\" | \"destructive\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "align",
+     "type": "\"start\" | \"end\"",
+     "required": false,
+     "description": "How it lines up with its trigger or its row.",
+     "default": "\"start\""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "BubbleContent",
+   "props": [],
+   "also": "useRender.ComponentProps<\"div\">"
+  },
+  {
+   "name": "BubbleReactions",
+   "props": [
+    {
+     "name": "align",
+     "type": "\"start\" | \"end\"",
+     "required": false,
+     "description": "How it lines up with its trigger or its row.",
+     "default": "\"end\""
+    },
+    {
+     "name": "side",
+     "type": "\"top\" | \"bottom\"",
+     "required": false,
+     "description": "Which side of its trigger it opens on.",
+     "default": "\"bottom\""
+    }
+   ],
+   "also": "<div>"
+  }
+ ],
+ "button-group": [
+  {
+   "name": "ButtonGroup",
+   "props": [
+    {
+     "name": "orientation",
+     "type": "\"horizontal\" | \"vertical\"",
+     "required": false,
+     "description": "Lays it out in a row (horizontal) or a column (vertical).",
+     "default": "\"horizontal\""
+    },
+    {
+     "name": "look",
+     "type": "\"joined\" | \"tray\"",
+     "required": false,
+     "description": "joined (default): the buttons share edges.",
+     "default": "\"joined\""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "ButtonGroupText",
+   "props": [],
+   "also": "useRender.ComponentProps<\"div\">"
+  },
+  {
+   "name": "ButtonGroupSeparator",
+   "props": [],
+   "also": "ComponentProps<typeof Separator>"
+  }
+ ],
+ "button": [
+  {
+   "name": "Button",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"default\" | \"outline\" | \"secondary\" | \"ghost\" | \"destructive\" | \"link\" | \"chip\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "size",
+     "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    },
+    {
+     "name": "empty",
+     "type": "boolean",
+     "required": false,
+     "description": "The chip's states (variant \"chip\")."
+    },
+    {
+     "name": "attention",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ButtonPrimitive.Props"
+  }
+ ],
+ "calendar": [
+  {
+   "name": "Calendar",
+   "props": [
+    {
+     "name": "buttonVariant",
+     "type": "React.ComponentProps<typeof Button>[\"variant\"]",
+     "required": false,
+     "description": "",
+     "default": "\"ghost\""
+    }
+   ],
+   "also": "ComponentProps<typeof DayPicker>"
+  },
+  {
+   "name": "CalendarDayButton",
+   "props": [
+    {
+     "name": "locale",
+     "type": "Partial<Locale>",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<typeof DayButton>"
+  }
+ ],
+ "card": [
+  {
+   "name": "Card",
+   "props": [
+    {
+     "name": "size",
+     "type": "\"default\" | \"sm\" | \"compact\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "look",
+     "type": "\"default\" | \"plain\" | \"section\" | \"paper\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "selected",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onSelect",
+     "type": "() => void",
+     "required": false,
+     "description": "Called when an item is chosen."
+    },
+    {
+     "name": "onOpen",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without onSelect)"
+  },
+  {
+   "name": "CardHeader",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "CardTitle",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "CardDescription",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "CardAction",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "CardContent",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "CardFooter",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "CardIcon",
+   "props": [],
+   "also": "<span>"
+  },
+  {
+   "name": "CardMedia",
+   "props": [],
+   "also": "<div>"
+  }
+ ],
+ "carousel": [
+  {
+   "name": "Carousel",
+   "props": [
+    {
+     "name": "opts",
+     "type": "CarouselOptions",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "plugins",
+     "type": "CarouselPlugin",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "orientation",
+     "type": "\"horizontal\" | \"vertical\"",
+     "required": false,
+     "description": "Lays it out in a row (horizontal) or a column (vertical).",
+     "default": "\"horizontal\""
+    },
+    {
+     "name": "setApi",
+     "type": "(api: CarouselApi) => void",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "CarouselContent",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "CarouselItem",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "CarouselPrevious",
+   "props": [],
+   "also": "ComponentProps<typeof Button>"
+  },
+  {
+   "name": "CarouselNext",
+   "props": [],
+   "also": "ComponentProps<typeof Button>"
+  }
+ ],
+ "chart": [
+  {
+   "name": "ChartContainer",
+   "props": [
+    {
+     "name": "config",
+     "type": "ChartConfig",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "children",
+     "type": "React.ComponentProps< typeof RechartsPrimitive.ResponsiveContainer >[\"children\"]",
+     "required": true,
+     "description": "The content."
+    },
+    {
+     "name": "initialDimension",
+     "type": "{ width: number height: number }",
+     "required": false,
+     "description": "",
+     "default": "INITIAL_DIMENSION"
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "ChartStyle",
+   "props": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": true,
+     "description": "The element's id."
+    },
+    {
+     "name": "config",
+     "type": "ChartConfig",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "ChartTooltipContent",
+   "props": [
+    {
+     "name": "hideLabel",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "hideIndicator",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "indicator",
+     "type": "\"line\" | \"dot\" | \"dashed\"",
+     "required": false,
+     "description": "",
+     "default": "\"dot\""
+    },
+    {
+     "name": "nameKey",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labelKey",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<typeof RechartsPrimitive.Tooltip>, <div>, RechartsPrimitive.DefaultTooltipContentProps< TooltipValueType, TooltipNameType > (without accessibilityLayer)"
+  },
+  {
+   "name": "ChartLegendContent",
+   "props": [
+    {
+     "name": "hideIcon",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "nameKey",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "<div>, RechartsPrimitive.DefaultLegendContentProps"
+  },
+  {
+   "name": "ChartHeatmap",
+   "props": [
+    {
+     "name": "values",
+     "type": "number[][]",
+     "required": true,
+     "description": "values[row][column]"
+    },
+    {
+     "name": "columnLabels",
+     "type": "(string | undefined)[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "rowLabels",
+     "type": "(string | undefined)[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "describe",
+     "type": "(row: number, column: number, value: number) => string",
+     "required": true,
+     "description": "The tooltip of one square: \"12 bookings on Tue 4 Mar\"."
+    },
+    {
+     "name": "summary",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "total",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "squareColumns",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "phoneColumns",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "fewer",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Fewer\""
+    },
+    {
+     "name": "more",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"More\""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "ChartMatrix",
+   "props": [
+    {
+     "name": "columns",
+     "type": "ChartMatrixColumn[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "summary",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "rest",
+     "type": "number",
+     "required": false,
+     "description": "The column the card rests on; the last with data unless set."
+    },
+    {
+     "name": "formatValue",
+     "type": "(value: number) => string",
+     "required": false,
+     "description": "",
+     "default": "(value) => String(value)"
+    },
+    {
+     "name": "height",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "240"
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "ChartBar",
+   "props": [
+    {
+     "name": "highlight",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "radius",
+     "type": "`--radius-${string}`",
+     "required": false,
+     "description": "",
+     "default": "\"--radius-xs\""
+    },
+    {
+     "name": "corners",
+     "type": "\"top\" | \"none\"",
+     "required": false,
+     "description": "",
+     "default": "\"top\""
+    }
+   ],
+   "also": "ComponentProps<typeof RechartsPrimitive.Bar> (without radius, ref, shape)"
+  },
+  {
+   "name": "ChartArea",
+   "props": [
+    {
+     "name": "dataKey",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<typeof RechartsPrimitive.Area> (without ref)"
+  },
+  {
+   "name": "ChartStrip",
+   "props": [
+    {
+     "name": "parts",
+     "type": "ChartStripPart[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "formatValue",
+     "type": "(value: number) => string",
+     "required": false,
+     "description": "",
+     "default": "(value: number) => value.toLocaleString(\"en-GB\")"
+    },
+    {
+     "name": "summary",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "total",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "legend",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "checkbox": [
+  {
+   "name": "Checkbox",
+   "props": [],
+   "also": "CheckboxPrimitive.Root.Props"
+  },
+  {
+   "name": "CheckboxMark",
+   "props": [
+    {
+     "name": "checked",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "indeterminate",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": "Turns the control off: it cannot be focused or changed.",
+     "default": "false"
+    }
+   ],
+   "also": "ComponentProps<\"span\"> (without children)"
+  }
+ ],
+ "code-block": [
+  {
+   "name": "CodeBlock",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"default\" | \"destructive\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "size",
+     "type": "\"default\" | \"sm\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "CodeBlockHeader",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "CodeBlockTitle",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "CodeBlockActions",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "CodeBlockCopyButton",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true,
+     "description": "The current value, to control it. Pair it with its change handler."
+    }
+   ],
+   "also": "ComponentProps<typeof Button>"
+  },
+  {
+   "name": "CodeBlockContent",
+   "props": [
+    {
+     "name": "wrap",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "lineNumbers",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "startLine",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "1"
+    }
+   ],
+   "also": "<pre>"
+  },
+  {
+   "name": "CodeBlockLine",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"default\" | \"added\" | \"removed\" | \"highlighted\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "<span>"
+  },
+  {
+   "name": "CodeBlockFooter",
+   "props": [],
+   "also": "<div>"
+  }
+ ],
+ "collapsible": [
+  {
+   "name": "Collapsible",
+   "props": [],
+   "also": "CollapsiblePrimitive.Root.Props"
+  },
+  {
+   "name": "CollapsibleTrigger",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    }
+   ],
+   "also": "CollapsiblePrimitive.Trigger.Props"
+  },
+  {
+   "name": "CollapsibleContent",
+   "props": [],
+   "also": "CollapsiblePrimitive.Panel.Props"
+  }
+ ],
+ "combobox": [
+  {
+   "name": "ComboboxValue",
+   "props": [],
+   "also": "ComboboxPrimitive.Value.Props"
+  },
+  {
+   "name": "ComboboxTrigger",
+   "props": [],
+   "also": "ComboboxPrimitive.Trigger.Props"
+  },
+  {
+   "name": "ComboboxInput",
+   "props": [
+    {
+     "name": "showTrigger",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "showClear",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "also": "ComboboxPrimitive.Input.Props"
+  },
+  {
+   "name": "ComboboxContent",
+   "props": [],
+   "also": "ComboboxPrimitive.Popup.Props, Pick< ComboboxPrimitive.Positioner.Props, \"side\" | \"align\" | \"sideOffset\" | \"alignOffset\" | \"anchor\" >"
+  },
+  {
+   "name": "ComboboxList",
+   "props": [],
+   "also": "ComboboxPrimitive.List.Props"
+  },
+  {
+   "name": "ComboboxItem",
+   "props": [],
+   "also": "ComboboxPrimitive.Item.Props"
+  },
+  {
+   "name": "ComboboxGroup",
+   "props": [],
+   "also": "ComboboxPrimitive.Group.Props"
+  },
+  {
+   "name": "ComboboxLabel",
+   "props": [],
+   "also": "ComboboxPrimitive.GroupLabel.Props"
+  },
+  {
+   "name": "ComboboxScope",
+   "props": [
+    {
+     "name": "count",
+     "type": "number",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "ComboboxCollection",
+   "props": [],
+   "also": "ComboboxPrimitive.Collection.Props"
+  },
+  {
+   "name": "ComboboxEmpty",
+   "props": [],
+   "also": "ComboboxPrimitive.Empty.Props"
+  },
+  {
+   "name": "ComboboxSeparator",
+   "props": [],
+   "also": "ComboboxPrimitive.Separator.Props"
+  },
+  {
+   "name": "ComboboxChips",
+   "props": [],
+   "also": "ComponentPropsWithRef<typeof ComboboxPrimitive.Chips>, ComboboxPrimitive.Chips.Props"
+  },
+  {
+   "name": "ComboboxChip",
+   "props": [
+    {
+     "name": "showRemove",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    }
+   ],
+   "also": "ComboboxPrimitive.Chip.Props"
+  },
+  {
+   "name": "ComboboxChipsInput",
+   "props": [],
+   "also": "ComboboxPrimitive.Input.Props"
+  }
+ ],
+ "command": [
+  {
+   "name": "Command",
+   "props": [],
+   "also": "ComponentProps<typeof CommandPrimitive>"
+  },
+  {
+   "name": "CommandDialog",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": "The title.",
+     "default": "\"Command Palette\""
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "required": false,
+     "description": "The line under the title.",
+     "default": "\"Search for a command to run...\""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    },
+    {
+     "name": "showCloseButton",
+     "type": "boolean",
+     "required": false,
+     "description": "Shows the close button in the corner.",
+     "default": "false"
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The content."
+    }
+   ],
+   "also": "ComponentProps<typeof Dialog> (without children)"
+  },
+  {
+   "name": "CommandInput",
+   "props": [],
+   "also": "ComponentProps<typeof CommandPrimitive.Input>"
+  },
+  {
+   "name": "CommandList",
+   "props": [],
+   "also": "ComponentProps<typeof CommandPrimitive.List>"
+  },
+  {
+   "name": "CommandEmpty",
+   "props": [],
+   "also": "ComponentProps<typeof CommandPrimitive.Empty>"
+  },
+  {
+   "name": "CommandGroup",
+   "props": [],
+   "also": "ComponentProps<typeof CommandPrimitive.Group>"
+  },
+  {
+   "name": "CommandSeparator",
+   "props": [],
+   "also": "ComponentProps<typeof CommandPrimitive.Separator>"
+  },
+  {
+   "name": "CommandItem",
+   "props": [],
+   "also": "ComponentProps<typeof CommandPrimitive.Item>"
+  },
+  {
+   "name": "CommandShortcut",
+   "props": [],
+   "also": "<span>"
+  },
+  {
+   "name": "CommandDetail",
+   "props": [],
+   "also": "<span>"
+  },
+  {
+   "name": "CommandFooter",
+   "props": [],
+   "also": "<div>"
+  }
+ ],
+ "confirm-popover": [
+  {
+   "name": "ConfirmPopoverContent",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "The title."
+    },
+    {
+     "name": "description",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The line under the title."
+    },
+    {
+     "name": "confirmLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Delete\""
+    },
+    {
+     "name": "cancelLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Cancel\""
+    },
+    {
+     "name": "onConfirm",
+     "type": "() => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "align",
+     "type": "\"start\" | \"center\" | \"end\"",
+     "required": false,
+     "description": "How it lines up with its trigger or its row.",
+     "default": "\"center\""
+    },
+    {
+     "name": "side",
+     "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+     "required": false,
+     "description": "Which side of its trigger it opens on.",
+     "default": "\"bottom\""
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "context-menu": [
+  {
+   "name": "ContextMenu",
+   "props": [],
+   "also": "ContextMenuPrimitive.Root.Props"
+  },
+  {
+   "name": "ContextMenuPortal",
+   "props": [],
+   "also": "ContextMenuPrimitive.Portal.Props"
+  },
+  {
+   "name": "ContextMenuTrigger",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    }
+   ],
+   "also": "ContextMenuPrimitive.Trigger.Props"
+  },
+  {
+   "name": "ContextMenuContent",
+   "props": [],
+   "also": "ContextMenuPrimitive.Popup.Props, Pick< ContextMenuPrimitive.Positioner.Props, \"align\" | \"alignOffset\" | \"side\" | \"sideOffset\" >"
+  },
+  {
+   "name": "ContextMenuGroup",
+   "props": [],
+   "also": "ContextMenuPrimitive.Group.Props"
+  },
+  {
+   "name": "ContextMenuLabel",
+   "props": [
+    {
+     "name": "inset",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ContextMenuPrimitive.GroupLabel.Props"
+  },
+  {
+   "name": "ContextMenuItem",
+   "props": [
+    {
+     "name": "inset",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "variant",
+     "type": "\"default\" | \"destructive\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "ContextMenuPrimitive.Item.Props"
+  },
+  {
+   "name": "ContextMenuSub",
+   "props": [],
+   "also": "ContextMenuPrimitive.SubmenuRoot.Props"
+  },
+  {
+   "name": "ContextMenuSubTrigger",
+   "props": [
+    {
+     "name": "inset",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ContextMenuPrimitive.SubmenuTrigger.Props"
+  },
+  {
+   "name": "ContextMenuSubContent",
+   "props": [],
+   "also": "ComponentProps<typeof ContextMenuContent>"
+  },
+  {
+   "name": "ContextMenuCheckboxItem",
+   "props": [
+    {
+     "name": "inset",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ContextMenuPrimitive.CheckboxItem.Props"
+  },
+  {
+   "name": "ContextMenuRadioGroup",
+   "props": [],
+   "also": "ContextMenuPrimitive.RadioGroup.Props"
+  },
+  {
+   "name": "ContextMenuRadioItem",
+   "props": [
+    {
+     "name": "inset",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ContextMenuPrimitive.RadioItem.Props"
+  },
+  {
+   "name": "ContextMenuSeparator",
+   "props": [],
+   "also": "ContextMenuPrimitive.Separator.Props"
+  },
+  {
+   "name": "ContextMenuShortcut",
+   "props": [],
+   "also": "<span>"
+  }
+ ],
+ "context-meter": [
+  {
+   "name": "ContextMeter",
+   "props": [
+    {
+     "name": "segments",
+     "type": "ContextSegment[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "total",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "warning",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "danger",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"Context\""
+    }
+   ],
+   "also": "MeterPrimitive.Root.Props (without children, value, max)"
+  },
+  {
+   "name": "ContextMeterRing",
+   "props": [
+    {
+     "name": "segments",
+     "type": "ContextSegment[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "total",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "warning",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "danger",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"Context\""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "copy-button": [
+  {
+   "name": "CopyButton",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"Copy\""
+    },
+    {
+     "name": "showLabel",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "also": "ComponentProps<typeof Button> (without value, children, onClick)"
+  },
+  {
+   "name": "Snippet",
+   "props": [
+    {
+     "name": "command",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "prompt",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"$\""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "corner-fold": [
+  {
+   "name": "CornerFold",
+   "props": [
+    {
+     "name": "folded",
+     "type": "boolean",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onFoldedChange",
+     "type": "(folded: boolean) => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "side",
+     "type": "\"left\" | \"right\"",
+     "required": false,
+     "description": "Which side of its trigger it opens on.",
+     "default": "\"right\""
+    },
+    {
+     "name": "label",
+     "type": "{ fold: string; unfold: string }",
+     "required": true,
+     "description": "What the button does, for screen readers: \"Fold the corner of page 8\" while open, \"Unfold the corner of page 8\" while folded."
+    },
+    {
+     "name": "tooltip",
+     "type": "string",
+     "required": false,
+     "description": "The tooltip; the label's fold line unless set."
+    },
+    {
+     "name": "shortcut",
+     "type": "string",
+     "required": false,
+     "description": "A single key (d) that toggles this fold."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "CornerFoldMark",
+   "props": [],
+   "also": "<svg>"
+  }
+ ],
+ "data-table": [
+  {
+   "name": "DataTable",
+   "props": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "description": "Keeps widths, order and hidden columns between visits."
+    },
+    {
+     "name": "columns",
+     "type": "ColumnDef<DataTableFeatures, TData>[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "data",
+     "type": "TData[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "getRowId",
+     "type": "(row: TData) => string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "filterColumn",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "filterPlaceholder",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Filter\""
+    },
+    {
+     "name": "pageSize",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "5"
+    },
+    {
+     "name": "headerIcons",
+     "type": "boolean",
+     "required": false,
+     "description": "A small icon for each column's kind before its name.",
+     "default": "false"
+    },
+    {
+     "name": "empty",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onRowClick",
+     "type": "(row: TData) => void",
+     "required": false,
+     "description": "A click on a row, or Enter on it: rows take keyboard focus."
+    },
+    {
+     "name": "toolbar",
+     "type": "\"default\" | \"columns\" | \"none\"",
+     "required": false,
+     "description": "The row above the table.",
+     "default": "\"default\""
+    },
+    {
+     "name": "controls",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "pagination",
+     "type": "boolean",
+     "required": false,
+     "description": "Page through the rows (the default), or show them all.",
+     "default": "true"
+    },
+    {
+     "name": "phoneRow",
+     "type": "(row: TData) => { title: React.ReactNode; description?: React.ReactNode; end?: React.ReactNode }",
+     "required": false,
+     "description": "Below 768px the rows become a list, one Item each: its title, a line under it and what sits at its end (a status)."
+    },
+    {
+     "name": "groupBy",
+     "type": "(row: TData) => string",
+     "required": false,
+     "description": "Row groups: groupBy names each row's group, groups gives their order, labels and which start open (a group not listed follows, named by its id)."
+    },
+    {
+     "name": "groups",
+     "type": "DataTableGroup[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "groupEndColumn",
+     "type": "string",
+     "required": false,
+     "description": "The column whose cell holds each group's end content."
+    },
+    {
+     "name": "openGroups",
+     "type": "string[]",
+     "required": false,
+     "description": "The open groups' ids, to control them; onOpenGroupsChange hears every fold."
+    },
+    {
+     "name": "onOpenGroupsChange",
+     "type": "(open: string[]) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "hideHeaderWhenFolded",
+     "type": "boolean",
+     "required": false,
+     "description": "Hides the column titles while every group is folded.",
+     "default": "false"
+    },
+    {
+     "name": "currentRowId",
+     "type": "string",
+     "required": false,
+     "description": "The row (its getRowId) people are at now: marked current, aria-current."
+    },
+    {
+     "name": "totals",
+     "type": "DataTableTotal[]",
+     "required": false,
+     "description": "A totals foot under the rows, one Table Total Row each: its label from the first data column up to the first column with a value, and each value under its..."
+    },
+    {
+     "name": "focusColumns",
+     "type": "string[]",
+     "required": false,
+     "description": "Only these columns (by id), plus fixed ones, while it is set: the screen sets it when an aside takes half the panel, and the columns people chose come back..."
+    },
+    {
+     "name": "defaultHidden",
+     "type": "string[]",
+     "required": false,
+     "description": "Columns (by id) hidden until people show them from Columns: a wide table opens on the ones the job needs."
+    },
+    {
+     "name": "pinFirst",
+     "type": "boolean",
+     "required": false,
+     "description": "The selection column and the first data column stay put while the rest scroll sideways, and an edge shows there is more to either side.",
+     "default": "false"
+    },
+    {
+     "name": "pinHead",
+     "type": "boolean",
+     "required": false,
+     "description": "The column titles and the totals foot stay put while the rows scroll: the table scrolls inside its own frame, up to the window's height less the top row.",
+     "default": "false"
+    },
+    {
+     "name": "selectedRowIds",
+     "type": "string[]",
+     "required": false,
+     "description": "The selected rows (by getRowId), to control them, and every change: what a bulk Action Bar reads and clears."
+    },
+    {
+     "name": "onSelectedRowIdsChange",
+     "type": "(ids: string[]) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "scrollWave",
+     "type": "\"outside\" | \"inside\"",
+     "required": false,
+     "description": "Where the waveform scroll sits: outside the frame (the default, for a table on an open canvas, needing about 10px clear around it), or inside (a table flush...",
+     "default": "\"outside\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<DataTableLabels>",
+     "required": false,
+     "description": "Every word the table shows or reads out."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    },
+    {
+     "name": "bodyClassName",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "date-picker": [
+  {
+   "name": "DatePicker",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": "The quiet text shown while it is empty.",
+     "default": "\"Pick a date\""
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": "Turns the control off: it cannot be focused or changed."
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "required": false,
+     "description": "Marks it as failing validation: the error edge and aria-invalid."
+    },
+    {
+     "name": "disabledDays",
+     "type": "Matcher | Matcher[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "description": "The element's id."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "description": "The name read out by screen readers when there is no visible label."
+    },
+    {
+     "name": "value",
+     "type": "Date | null",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "defaultValue",
+     "type": "Date",
+     "required": false,
+     "description": "The value it starts with, when you do not control it."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(date: Date | undefined) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "presets",
+     "type": "DatePreset[] | (() => DatePreset[])",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultMonth",
+     "type": "Date",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "DateRangePicker",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": "The quiet text shown while it is empty.",
+     "default": "\"Pick dates\""
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": "Turns the control off: it cannot be focused or changed."
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "required": false,
+     "description": "Marks it as failing validation: the error edge and aria-invalid."
+    },
+    {
+     "name": "disabledDays",
+     "type": "Matcher | Matcher[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "description": "The element's id."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "description": "The name read out by screen readers when there is no visible label."
+    },
+    {
+     "name": "value",
+     "type": "DateRange | null",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "defaultValue",
+     "type": "DateRange",
+     "required": false,
+     "description": "The value it starts with, when you do not control it."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(range: DateRange | undefined) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "presets",
+     "type": "DateRangePreset[] | (() => DateRangePreset[])",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultMonth",
+     "type": "Date",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "density-strip": [
+  {
+   "name": "DensityStrip",
+   "props": [
+    {
+     "name": "bins",
+     "type": "DensityBin[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "DensityWindow | null",
+     "required": false,
+     "description": "The window, or null for the whole strip."
+    },
+    {
+     "name": "defaultValue",
+     "type": "DensityWindow | null",
+     "required": false,
+     "description": "The value it starts with, when you do not control it.",
+     "default": "null"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: DensityWindow | null) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "binDays",
+     "type": "number",
+     "required": false,
+     "description": "How many days one bin covers: 1 for days, 7 for weeks.",
+     "default": "1"
+    },
+    {
+     "name": "formatDate",
+     "type": "(date: Date) => string",
+     "required": false,
+     "description": "",
+     "default": "(date: Date) => dayMonth.format(date)"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<DensityStripLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "description": "The name read out by screen readers when there is no visible label."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "description-list": [
+  {
+   "name": "DescriptionList",
+   "props": [
+    {
+     "name": "layout",
+     "type": "\"vertical\" | \"columns\" | \"half\"",
+     "required": false,
+     "description": "",
+     "default": "\"vertical\""
+    }
+   ],
+   "also": "<dl>"
+  },
+  {
+   "name": "DescriptionItem",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "DescriptionTerm",
+   "props": [],
+   "also": "<dt>"
+  },
+  {
+   "name": "DescriptionDetails",
+   "props": [
+    {
+     "name": "numeric",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "also": "<dd>"
+  }
+ ],
+ "dialog": [
+  {
+   "name": "Dialog",
+   "props": [],
+   "also": "DialogPrimitive.Root.Props"
+  },
+  {
+   "name": "DialogTrigger",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    }
+   ],
+   "also": "DialogPrimitive.Trigger.Props"
+  },
+  {
+   "name": "DialogPortal",
+   "props": [],
+   "also": "DialogPrimitive.Portal.Props"
+  },
+  {
+   "name": "DialogClose",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    }
+   ],
+   "also": "DialogPrimitive.Close.Props"
+  },
+  {
+   "name": "DialogOverlay",
+   "props": [],
+   "also": "DialogPrimitive.Backdrop.Props"
+  },
+  {
+   "name": "DialogContent",
+   "props": [
+    {
+     "name": "showCloseButton",
+     "type": "boolean",
+     "required": false,
+     "description": "Shows the close button in the corner.",
+     "default": "true"
+    }
+   ],
+   "also": "DialogPrimitive.Popup.Props"
+  },
+  {
+   "name": "DialogHeader",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "DialogFooter",
+   "props": [
+    {
+     "name": "showCloseButton",
+     "type": "boolean",
+     "required": false,
+     "description": "Shows the close button in the corner.",
+     "default": "false"
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "DialogTitle",
+   "props": [],
+   "also": "DialogPrimitive.Title.Props"
+  },
+  {
+   "name": "DialogDescription",
+   "props": [],
+   "also": "DialogPrimitive.Description.Props"
+  }
+ ],
+ "diff": [
+  {
+   "name": "Diff",
+   "props": [
+    {
+     "name": "before",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "after",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "layout",
+     "type": "\"inline\" | \"split\"",
+     "required": false,
+     "description": "",
+     "default": "\"inline\""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  },
+  {
+   "name": "DiffValue",
+   "props": [
+    {
+     "name": "from",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "to",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "document-viewer": [
+  {
+   "name": "DocumentViewer",
+   "props": [
+    {
+     "name": "pages",
+     "type": "DocumentPage[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "The file's name, at the toolbar's start, cut in the middle so its end and extension always show; the page count follows it."
+    },
+    {
+     "name": "marks",
+     "type": "DocumentMark[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "activeMark",
+     "type": "string | null",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onMarkSelect",
+     "type": "(id: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "tools",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The app's file tools, after the rule: ghost icon buttons."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<DocumentViewerLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "drawer": [
+  {
+   "name": "Drawer",
+   "props": [
+    {
+     "name": "showSwipeHandle",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    }
+   ],
+   "also": "DrawerPrimitive.Root.Props (without swipeDirection)"
+  },
+  {
+   "name": "DrawerTrigger",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    }
+   ],
+   "also": "DrawerPrimitive.Trigger.Props"
+  },
+  {
+   "name": "DrawerPortal",
+   "props": [],
+   "also": "DrawerPrimitive.Portal.Props"
+  },
+  {
+   "name": "DrawerClose",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    }
+   ],
+   "also": "DrawerPrimitive.Close.Props"
+  },
+  {
+   "name": "DrawerOverlay",
+   "props": [],
+   "also": "DrawerPrimitive.Backdrop.Props"
+  },
+  {
+   "name": "DrawerSwipeHandle",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "DrawerContent",
+   "props": [],
+   "also": "DrawerPrimitive.Popup.Props"
+  },
+  {
+   "name": "DrawerHeader",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "DrawerFooter",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "DrawerTitle",
+   "props": [],
+   "also": "DrawerPrimitive.Title.Props"
+  },
+  {
+   "name": "DrawerDescription",
+   "props": [],
+   "also": "DrawerPrimitive.Description.Props"
+  }
+ ],
+ "dropdown-menu": [
+  {
+   "name": "MenuGlide",
+   "props": [],
+   "also": ""
+  },
+  {
+   "name": "MenuSwitchMark",
+   "props": [],
+   "also": ""
+  },
+  {
+   "name": "DropdownMenu",
+   "props": [],
+   "also": "MenuPrimitive.Root.Props"
+  },
+  {
+   "name": "DropdownMenuPortal",
+   "props": [],
+   "also": "MenuPrimitive.Portal.Props"
+  },
+  {
+   "name": "DropdownMenuTrigger",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    }
+   ],
+   "also": "MenuPrimitive.Trigger.Props"
+  },
+  {
+   "name": "DropdownMenuContent",
+   "props": [],
+   "also": "MenuPrimitive.Popup.Props, Pick< MenuPrimitive.Positioner.Props, \"align\" | \"alignOffset\" | \"side\" | \"sideOffset\" | \"anchor\" >"
+  },
+  {
+   "name": "DropdownMenuGroup",
+   "props": [],
+   "also": "MenuPrimitive.Group.Props"
+  },
+  {
+   "name": "DropdownMenuLabel",
+   "props": [
+    {
+     "name": "inset",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "MenuPrimitive.GroupLabel.Props"
+  },
+  {
+   "name": "DropdownMenuItem",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    },
+    {
+     "name": "inset",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "variant",
+     "type": "\"default\" | \"destructive\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "MenuPrimitive.Item.Props"
+  },
+  {
+   "name": "DropdownMenuSub",
+   "props": [],
+   "also": "MenuPrimitive.SubmenuRoot.Props"
+  },
+  {
+   "name": "DropdownMenuSubTrigger",
+   "props": [
+    {
+     "name": "inset",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "MenuPrimitive.SubmenuTrigger.Props"
+  },
+  {
+   "name": "DropdownMenuSubContent",
+   "props": [],
+   "also": "ComponentProps<typeof DropdownMenuContent>"
+  },
+  {
+   "name": "DropdownMenuCheckboxItem",
+   "props": [
+    {
+     "name": "inset",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "MenuPrimitive.CheckboxItem.Props"
+  },
+  {
+   "name": "DropdownMenuRadioGroup",
+   "props": [],
+   "also": "MenuPrimitive.RadioGroup.Props"
+  },
+  {
+   "name": "DropdownMenuRadioItem",
+   "props": [
+    {
+     "name": "inset",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "variant",
+     "type": "\"default\" | \"destructive\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "MenuPrimitive.RadioItem.Props"
+  },
+  {
+   "name": "DropdownMenuSeparator",
+   "props": [],
+   "also": "MenuPrimitive.Separator.Props"
+  },
+  {
+   "name": "DropdownMenuShortcut",
+   "props": [],
+   "also": "<span>"
+  }
+ ],
+ "empty": [
+  {
+   "name": "Empty",
+   "props": [
+    {
+     "name": "bordered",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "look",
+     "type": "\"default\" | \"box\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "kind",
+     "type": "EmptyKind",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "EmptySize",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "EmptyHeader",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "EmptyMedia",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"default\" | \"icon\" | \"tile\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "tone",
+     "type": "EmptyTone",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "EmptyTitle",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "EmptyDescription",
+   "props": [],
+   "also": "<p>"
+  },
+  {
+   "name": "EmptyContent",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "EmptyBox",
+   "props": [],
+   "also": "<div>"
+  }
+ ],
+ "error-state": [
+  {
+   "name": "ErrorState",
+   "props": [
+    {
+     "name": "size",
+     "type": "\"panel\" | \"page\"",
+     "required": false,
+     "description": "",
+     "default": "\"panel\""
+    },
+    {
+     "name": "scale",
+     "type": "React.ComponentProps<typeof Empty>[\"size\"]",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<typeof Empty> (without size)"
+  },
+  {
+   "name": "ErrorStateMedia",
+   "props": [
+    {
+     "name": "tone",
+     "type": "\"destructive\" | \"neutral\"",
+     "required": false,
+     "description": "",
+     "default": "\"destructive\""
+    },
+    {
+     "name": "variant",
+     "type": "\"icon\" | \"plain\" | \"tile\"",
+     "required": false,
+     "description": "",
+     "default": "\"icon\""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "ErrorStateTitle",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "ErrorStateCode",
+   "props": [],
+   "also": "<p>"
+  }
+ ],
+ "field": [
+  {
+   "name": "FieldSet",
+   "props": [],
+   "also": "<fieldset>"
+  },
+  {
+   "name": "FieldLegend",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"legend\" | \"label\"",
+     "required": false,
+     "description": "",
+     "default": "\"legend\""
+    }
+   ],
+   "also": "<legend>"
+  },
+  {
+   "name": "FieldGroup",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "Field",
+   "props": [
+    {
+     "name": "orientation",
+     "type": "\"vertical\" | \"horizontal\" | \"responsive\"",
+     "required": false,
+     "description": "Lays it out in a row (horizontal) or a column (vertical).",
+     "default": "\"vertical\""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "FieldContent",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "FieldLabel",
+   "props": [],
+   "also": "ComponentProps<typeof Label>"
+  },
+  {
+   "name": "FieldTitle",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "FieldDescription",
+   "props": [],
+   "also": "<p>"
+  },
+  {
+   "name": "FieldSeparator",
+   "props": [
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The content."
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "FieldError",
+   "props": [
+    {
+     "name": "errors",
+     "type": "Array<{ message?: string } | undefined>",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "<div>"
+  }
+ ],
+ "file-upload": [
+  {
+   "name": "FileDropZone",
+   "props": [
+    {
+     "name": "onFiles",
+     "type": "(files: File[]) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onBrowse",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "accept",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "multiple",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": "Turns the control off: it cannot be focused or changed."
+    },
+    {
+     "name": "dragging",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": "The title.",
+     "default": "\"Drop files here or browse\""
+    },
+    {
+     "name": "hint",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "FileList",
+   "props": [],
+   "also": "<ul>"
+  },
+  {
+   "name": "FileListItem",
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": "The field's name in a submitted form."
+    },
+    {
+     "name": "size",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "progress",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onRemove",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "FileUploadButton",
+   "props": [
+    {
+     "name": "file",
+     "type": "{ name: string; size: number } | null",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onFile",
+     "type": "(file: File | null) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "accept",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"Choose file\""
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": "Turns the control off: it cannot be focused or changed."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "filter-bar": [
+  {
+   "name": "FilterBar",
+   "props": [
+    {
+     "name": "size",
+     "type": "\"sm\" | \"default\"",
+     "required": false,
+     "description": "",
+     "default": "\"sm\""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "FilterChip",
+   "props": [
+    {
+     "name": "field",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": true,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "onRemove",
+     "type": "() => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "FilterAdd",
+   "props": [
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The content."
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false,
+     "description": "Whether it is open, to control it. Pair it with onOpenChange."
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false,
+     "description": "Called with the new open state."
+    },
+    {
+     "name": "triggerRef",
+     "type": "React.Ref<HTMLButtonElement>",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"Add filter\""
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "FilterOptions",
+   "props": [
+    {
+     "name": "field",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "options",
+     "type": "string[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "selected",
+     "type": "string[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onToggle",
+     "type": "(value: string) => void",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "FilterClear",
+   "props": [],
+   "also": "ComponentProps<typeof Button>"
+  },
+  {
+   "name": "FilterQuery",
+   "props": [
+    {
+     "name": "fields",
+     "type": "FilterField<TRow>[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "FilterTerm[]",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "defaultValue",
+     "type": "FilterTerm[]",
+     "required": false,
+     "description": "The value it starts with, when you do not control it."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(terms: FilterTerm[]) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "count",
+     "type": "number",
+     "required": false,
+     "description": "The rows the terms leave, of total, for the live count at the end."
+    },
+    {
+     "name": "total",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "noun",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"rows\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<FilterQueryLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "description": "The name read out by screen readers when there is no visible label."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "form": [
+  {
+   "name": "Form",
+   "props": [],
+   "also": "FormPrimitive.Props"
+  },
+  {
+   "name": "Fieldset",
+   "props": [],
+   "also": "FieldsetPrimitive.Root.Props"
+  },
+  {
+   "name": "FieldsetLegend",
+   "props": [],
+   "also": "FieldsetPrimitive.Legend.Props"
+  },
+  {
+   "name": "FormActions",
+   "props": [],
+   "also": "<div>"
+  }
+ ],
+ "glass-mark": [
+  {
+   "name": "GlassMark",
+   "props": [
+    {
+     "name": "size",
+     "type": "number",
+     "required": false,
+     "description": "The mark's side in px."
+    },
+    {
+     "name": "speed",
+     "type": "number",
+     "required": false,
+     "description": "Animation speed, 1 is the calm default; 0 holds it still.",
+     "default": "1"
+    },
+    {
+     "name": "interactive",
+     "type": "boolean",
+     "required": false,
+     "description": "The light follows the pointer and the weather stirs under it.",
+     "default": "true"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Read by screen readers.",
+     "default": "\"António\""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "halftone-field": [
+  {
+   "name": "HalftoneField",
+   "props": [
+    {
+     "name": "seed",
+     "type": "string",
+     "required": false,
+     "description": "A word: the same word draws the same field.",
+     "default": "\"antonio\""
+    },
+    {
+     "name": "speed",
+     "type": "number",
+     "required": false,
+     "description": "1 is the slow drift; 0 holds it still.",
+     "default": "1"
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "hold-to-confirm": [
+  {
+   "name": "HoldToConfirm",
+   "props": [
+    {
+     "name": "doneLabel",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": true,
+     "description": "The name read out by screen readers when there is no visible label."
+    },
+    {
+     "name": "tone",
+     "type": "\"default\" | \"danger\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "duration",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "1200"
+    },
+    {
+     "name": "onConfirm",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<typeof Button> (without onClick, variant)"
+  }
+ ],
+ "hover-card": [
+  {
+   "name": "HoverCard",
+   "props": [],
+   "also": "PreviewCardPrimitive.Root.Props"
+  },
+  {
+   "name": "HoverCardTrigger",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    }
+   ],
+   "also": "PreviewCardPrimitive.Trigger.Props"
+  },
+  {
+   "name": "HoverCardContent",
+   "props": [],
+   "also": "PreviewCardPrimitive.Popup.Props, Pick< PreviewCardPrimitive.Positioner.Props, \"align\" | \"alignOffset\" | \"side\" | \"sideOffset\" >"
+  }
+ ],
+ "image-compare": [
+  {
+   "name": "ImageCompare",
+   "props": [
+    {
+     "name": "before",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "after",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "beforeLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Before\""
+    },
+    {
+     "name": "afterLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"After\""
+    },
+    {
+     "name": "orientation",
+     "type": "\"horizontal\" | \"vertical\"",
+     "required": false,
+     "description": "Lays it out in a row (horizontal) or a column (vertical).",
+     "default": "\"horizontal\""
+    },
+    {
+     "name": "defaultPosition",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "50"
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "inline-edit": [
+  {
+   "name": "InlineEdit",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": "The value it starts with, when you do not control it.",
+     "default": "\"\""
+    },
+    {
+     "name": "onSave",
+     "type": "(value: string) => string | void | Promise<string | void>",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "\"title\" | \"body\"",
+     "required": false,
+     "description": "",
+     "default": "\"body\""
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": "The quiet text shown while it is empty.",
+     "default": "\"Empty\""
+    },
+    {
+     "name": "saving",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "error",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultEditing",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": true,
+     "description": "The name read out by screen readers when there is no visible label."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "inline-select": [
+  {
+   "name": "InlineSelectTrigger",
+   "props": [
+    {
+     "name": "look",
+     "type": "\"text\" | \"button\"",
+     "required": false,
+     "description": "",
+     "default": "\"text\""
+    }
+   ],
+   "also": "SelectPrimitive.Trigger.Props"
+  },
+  {
+   "name": "InlineSelectContent",
+   "props": [],
+   "also": "SelectPrimitive.Popup.Props"
+  },
+  {
+   "name": "InlineSelectGroup",
+   "props": [],
+   "also": "SelectPrimitive.Group.Props"
+  }
+ ],
+ "input-group": [
+  {
+   "name": "InputGroup",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "InputGroupAddon",
+   "props": [
+    {
+     "name": "align",
+     "type": "\"inline-start\" | \"inline-end\" | \"block-start\" | \"block-end\"",
+     "required": false,
+     "description": "How it lines up with its trigger or its row.",
+     "default": "\"inline-start\""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "InputGroupButton",
+   "props": [
+    {
+     "name": "size",
+     "type": "\"xs\" | \"sm\" | \"icon-xs\" | \"icon-sm\"",
+     "required": false,
+     "description": "",
+     "default": "\"xs\""
+    },
+    {
+     "name": "type",
+     "type": "\"button\" | \"submit\" | \"reset\"",
+     "required": false,
+     "description": "",
+     "default": "\"button\""
+    }
+   ],
+   "also": "ComponentProps<typeof Button> (without size, type)"
+  },
+  {
+   "name": "InputGroupText",
+   "props": [],
+   "also": "<span>"
+  },
+  {
+   "name": "InputGroupInput",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label."
+    }
+   ],
+   "also": "<input>"
+  },
+  {
+   "name": "InputGroupTextarea",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label."
+    }
+   ],
+   "also": "<textarea>"
+  }
+ ],
+ "input-otp": [
+  {
+   "name": "InputOTP",
+   "props": [
+    {
+     "name": "containerClassName",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<typeof OTPInput>"
+  },
+  {
+   "name": "InputOTPGroup",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "InputOTPSlot",
+   "props": [
+    {
+     "name": "index",
+     "type": "number",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "InputOTPSeparator",
+   "props": [],
+   "also": "<div>"
+  }
+ ],
+ "input": [
+  {
+   "name": "Input",
+   "props": [],
+   "also": "<input>"
+  }
+ ],
+ "inspector": [
+  {
+   "name": "Inspector",
+   "props": [
+    {
+     "name": "layout",
+     "type": "\"columns\" | \"stacked\"",
+     "required": false,
+     "description": "",
+     "default": "\"columns\""
+    }
+   ],
+   "also": "<dl>"
+  },
+  {
+   "name": "InspectorItem",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "The visible label."
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The content."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  },
+  {
+   "name": "InspectorText",
+   "props": [
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "description": "The name read out by screen readers when there is no visible label."
+    }
+   ],
+   "also": "ComponentProps<typeof InlineEdit> (without size, aria-label)"
+  },
+  {
+   "name": "InspectorSelect",
+   "props": [
+    {
+     "name": "options",
+     "type": "InspectorOption[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "string | null",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string | null",
+     "required": false,
+     "description": "The value it starts with, when you do not control it."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string | null) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": "The quiet text shown while it is empty.",
+     "default": "\"None\""
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": "Turns the control off: it cannot be focused or changed."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "InspectorDate",
+   "props": [
+    {
+     "name": "value",
+     "type": "Date | null",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "defaultValue",
+     "type": "Date | null",
+     "required": false,
+     "description": "The value it starts with, when you do not control it."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(date: Date | null) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": "The quiet text shown while it is empty.",
+     "default": "\"No date\""
+    },
+    {
+     "name": "dateFormat",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"EEE d MMM yyyy\""
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": "Turns the control off: it cannot be focused or changed."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "InspectorValue",
+   "props": [],
+   "also": "<div>"
+  }
+ ],
+ "item": [
+  {
+   "name": "ItemGroup",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"default\" | \"outline\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "ItemSeparator",
+   "props": [],
+   "also": "ComponentProps<typeof Separator>"
+  },
+  {
+   "name": "Item",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    },
+    {
+     "name": "variant",
+     "type": "\"default\" | \"outline\" | \"muted\" | \"destructive\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "size",
+     "type": "\"default\" | \"sm\" | \"xs\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "useRender.ComponentProps<\"div\">"
+  },
+  {
+   "name": "ItemMedia",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"default\" | \"icon\" | \"image\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "ItemContent",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "ItemTitle",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "ItemDescription",
+   "props": [],
+   "also": "<p>"
+  },
+  {
+   "name": "ItemActions",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "ItemHeader",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "ItemFooter",
+   "props": [],
+   "also": "<div>"
+  }
+ ],
+ "kbd": [
+  {
+   "name": "Kbd",
+   "props": [],
+   "also": "<kbd>"
+  },
+  {
+   "name": "KbdGroup",
+   "props": [],
+   "also": "<div>"
+  }
+ ],
+ "label": [
+  {
+   "name": "Label",
+   "props": [],
+   "also": "<label>"
+  }
+ ],
+ "lightbox": [
+  {
+   "name": "Lightbox",
+   "props": [
+    {
+     "name": "items",
+     "type": "LightboxItem[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The content."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "LightboxTrigger",
+   "props": [
+    {
+     "name": "index",
+     "type": "number",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": "<button>"
+  }
+ ],
+ "link": [
+  {
+   "name": "Link",
+   "props": [
+    {
+     "name": "variant",
+     "type": "keyof typeof linkVariants",
+     "required": false,
+     "description": "",
+     "default": "\"inline\""
+    },
+    {
+     "name": "external",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "also": "useRender.ComponentProps<\"a\">"
+  }
+ ],
+ "marker": [
+  {
+   "name": "Marker",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"default\" | \"separator\" | \"border\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "useRender.ComponentProps<\"div\">"
+  },
+  {
+   "name": "MarkerIcon",
+   "props": [],
+   "also": "<span>"
+  },
+  {
+   "name": "MarkerContent",
+   "props": [],
+   "also": "<span>"
+  }
+ ],
+ "media-slot": [
+  {
+   "name": "MediaSlot",
+   "props": [
+    {
+     "name": "ratio",
+     "type": "keyof typeof ratios",
+     "required": false,
+     "description": "",
+     "default": "\"4:3\""
+    },
+    {
+     "name": "kind",
+     "type": "\"image\" | \"video\" | \"cutout\"",
+     "required": false,
+     "description": "",
+     "default": "\"image\""
+    },
+    {
+     "name": "src",
+     "type": "string",
+     "required": false,
+     "description": "The file."
+    },
+    {
+     "name": "alt",
+     "type": "string",
+     "required": false,
+     "description": "What it shows, for people who cannot see it.",
+     "default": "\"\""
+    },
+    {
+     "name": "poster",
+     "type": "string",
+     "required": false,
+     "description": "A still for a video, shown before it plays and with reduced motion."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
+ "menubar": [
+  {
+   "name": "Menubar",
+   "props": [],
+   "also": "MenubarPrimitive.Props"
+  },
+  {
+   "name": "MenubarMenu",
+   "props": [],
+   "also": "ComponentProps<typeof DropdownMenu>"
+  },
+  {
+   "name": "MenubarGroup",
+   "props": [],
+   "also": "ComponentProps<typeof DropdownMenuGroup>"
+  },
+  {
+   "name": "MenubarPortal",
+   "props": [],
+   "also": "ComponentProps<typeof DropdownMenuPortal>"
+  },
+  {
+   "name": "MenubarTrigger",
+   "props": [],
+   "also": "ComponentProps<typeof DropdownMenuTrigger>"
+  },
+  {
+   "name": "MenubarContent",
+   "props": [],
+   "also": "ComponentProps<typeof DropdownMenuContent>"
+  },
+  {
+   "name": "MenubarItem",
+   "props": [],
+   "also": "ComponentProps<typeof DropdownMenuItem>"
+  },
+  {
+   "name": "MenubarCheckboxItem",
+   "props": [
+    {
+     "name": "inset",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "MenuPrimitive.CheckboxItem.Props"
+  },
+  {
+   "name": "MenubarRadioGroup",
+   "props": [],
+   "also": "ComponentProps<typeof DropdownMenuRadioGroup>"
+  },
+  {
+   "name": "MenubarRadioItem",
+   "props": [
+    {
+     "name": "inset",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "MenuPrimitive.RadioItem.Props"
+  },
+  {
+   "name": "MenubarLabel",
+   "props": [
+    {
+     "name": "inset",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<typeof DropdownMenuLabel>"
+  },
+  {
+   "name": "MenubarSeparator",
+   "props": [],
+   "also": "ComponentProps<typeof DropdownMenuSeparator>"
+  },
+  {
+   "name": "MenubarShortcut",
+   "props": [],
+   "also": "ComponentProps<typeof DropdownMenuShortcut>"
+  },
+  {
+   "name": "MenubarSub",
+   "props": [],
+   "also": "ComponentProps<typeof DropdownMenuSub>"
+  },
+  {
+   "name": "MenubarSubTrigger",
+   "props": [
+    {
+     "name": "inset",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<typeof DropdownMenuSubTrigger>"
+  },
+  {
+   "name": "MenubarSubContent",
+   "props": [],
+   "also": "ComponentProps<typeof DropdownMenuSubContent>"
+  }
+ ],
+ "message-scroller": [
+  {
+   "name": "MessageScrollerProvider",
+   "props": [],
+   "also": "ComponentProps<typeof MessageScrollerPrimitive.Provider>"
+  },
+  {
+   "name": "MessageScroller",
+   "props": [],
+   "also": "ComponentProps<typeof MessageScrollerPrimitive.Root>"
+  },
+  {
+   "name": "MessageScrollerViewport",
+   "props": [],
+   "also": "ComponentProps<typeof MessageScrollerPrimitive.Viewport>"
+  },
+  {
+   "name": "MessageScrollerContent",
+   "props": [],
+   "also": "ComponentProps<typeof MessageScrollerPrimitive.Content>"
+  },
+  {
+   "name": "MessageScrollerItem",
+   "props": [],
+   "also": "ComponentProps<typeof MessageScrollerPrimitive.Item>"
+  },
+  {
+   "name": "MessageScrollerButton",
+   "props": [],
+   "also": "ComponentProps<typeof MessageScrollerPrimitive.Button>, Pick<React.ComponentProps<typeof Button>, \"variant\" | \"size\">"
+  }
+ ],
+ "message": [
+  {
+   "name": "MessageGroup",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "Message",
+   "props": [
+    {
+     "name": "align",
+     "type": "\"start\" | \"end\"",
+     "required": false,
+     "description": "How it lines up with its trigger or its row.",
+     "default": "\"start\""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "MessageAvatar",
+   "props": [
+    {
+     "name": "align",
+     "type": "\"top\" | \"bottom\"",
+     "required": false,
+     "description": "How it lines up with its trigger or its row.",
+     "default": "\"bottom\""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "MessageContent",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "MessageHeader",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "MessageFooter",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "MessageBody",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "MessageActions",
+   "props": [],
+   "also": "<div>"
+  }
+ ],
+ "meter": [
+  {
+   "name": "Meter",
+   "props": [
+    {
+     "name": "label",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The visible label."
+    },
+    {
+     "name": "valueText",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "warning",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "danger",
+     "type": "number",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "MeterPrimitive.Root.Props (without children), | { look?: \"bar\"; blocks?: never } | { look: \"blocks\"; blocks?: number }"
+  }
+ ],
+ "native-select": [
+  {
+   "name": "NativeSelect",
+   "props": [
+    {
+     "name": "size",
+     "type": "\"sm\" | \"default\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "ComponentProps<\"select\"> (without size)"
+  },
+  {
+   "name": "NativeSelectOption",
+   "props": [],
+   "also": "<option>"
+  },
+  {
+   "name": "NativeSelectOptGroup",
+   "props": [],
+   "also": "<optgroup>"
+  }
+ ],
+ "nav-item": [
+  {
+   "name": "NavItem",
+   "props": [
+    {
+     "name": "active",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "look",
+     "type": "NavItemLook",
+     "required": false,
+     "description": "",
+     "default": "\"icon\""
+    },
+    {
+     "name": "tone",
+     "type": "\"destructive\"",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "useRender.ComponentProps<\"a\">"
+  },
+  {
+   "name": "NavList",
+   "props": [
+    {
+     "name": "hover",
+     "type": "\"muted\" | \"sidebar\"",
+     "required": false,
+     "description": "",
+     "default": "\"muted\""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "NavItemTrailing",
+   "props": [],
+   "also": "<span>"
+  },
+  {
+   "name": "NavItemChildren",
+   "props": [],
+   "also": "<div>"
+  }
+ ],
+ "navigation-menu": [
+  {
+   "name": "NavigationMenu",
+   "props": [],
+   "also": "NavigationMenuPrimitive.Root.Props, Pick<NavigationMenuPrimitive.Positioner.Props, \"align\">"
+  },
+  {
+   "name": "NavigationMenuList",
+   "props": [],
+   "also": "ComponentPropsWithRef<typeof NavigationMenuPrimitive.List>"
+  },
+  {
+   "name": "NavigationMenuItem",
+   "props": [],
+   "also": "ComponentPropsWithRef<typeof NavigationMenuPrimitive.Item>"
+  },
+  {
+   "name": "NavigationMenuTrigger",
+   "props": [],
+   "also": "NavigationMenuPrimitive.Trigger.Props"
+  },
+  {
+   "name": "NavigationMenuContent",
+   "props": [],
+   "also": "NavigationMenuPrimitive.Content.Props"
+  },
+  {
+   "name": "NavigationMenuPositioner",
+   "props": [],
+   "also": "NavigationMenuPrimitive.Positioner.Props"
+  },
+  {
+   "name": "NavigationMenuLink",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    }
+   ],
+   "also": "NavigationMenuPrimitive.Link.Props"
+  },
+  {
+   "name": "NavigationMenuIndicator",
+   "props": [],
+   "also": "ComponentPropsWithRef<typeof NavigationMenuPrimitive.Icon>"
+  }
+ ],
+ "notification-inbox": [
+  {
+   "name": "NotificationList",
+   "props": [
+    {
+     "name": "notifications",
+     "type": "Notification[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onSelect",
+     "type": "(notification: Notification) => void",
+     "required": false,
+     "description": "Called when an item is chosen."
+    },
+    {
+     "name": "now",
+     "type": "Date",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "formatTime",
+     "type": "(time: Date, now: Date) => string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<NotificationLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "NotificationInbox",
+   "props": [
+    {
+     "name": "notifications",
+     "type": "Notification[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onSelect",
+     "type": "(notification: Notification) => void",
+     "required": false,
+     "description": "Called when an item is chosen."
+    },
+    {
+     "name": "now",
+     "type": "Date",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "formatTime",
+     "type": "(time: Date, now: Date) => string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<NotificationLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    },
+    {
+     "name": "onMarkAllRead",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "foot",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false,
+     "description": "Whether it is open, to control it. Pair it with onOpenChange."
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "required": false,
+     "description": "Whether it starts open, when you do not control it."
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false,
+     "description": "Called with the new open state."
+    },
+    {
+     "name": "align",
+     "type": "\"start\" | \"center\" | \"end\"",
+     "required": false,
+     "description": "How it lines up with its trigger or its row.",
+     "default": "\"end\""
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "number-field": [
+  {
+   "name": "NumberField",
+   "props": [
+    {
+     "name": "prefix",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "suffix",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "steppers",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "required": false,
+     "description": "Marks it as failing validation: the error edge and aria-invalid."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": "The quiet text shown while it is empty."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "description": "The name read out by screen readers when there is no visible label."
+    },
+    {
+     "name": "label",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The field's name inside it, at the start."
+    },
+    {
+     "name": "scrub",
+     "type": "boolean",
+     "required": false,
+     "description": "Drag the label to change the value.",
+     "default": "false"
+    }
+   ],
+   "also": "NumberFieldPrimitive.Root.Props"
+  }
+ ],
+ "orb": [
+  {
+   "name": "Orb",
+   "props": [
+    {
+     "name": "tone",
+     "type": "OrbTone",
+     "required": false,
+     "description": "The colour family.",
+     "default": "\"ink\""
+    },
+    {
+     "name": "size",
+     "type": "number",
+     "required": false,
+     "description": "How much of its box the orb fills, 0.3 to 1.2.",
+     "default": "1"
+    },
+    {
+     "name": "speed",
+     "type": "number",
+     "required": false,
+     "description": "Animation speed, 1 is the calm default.",
+     "default": "1"
+    },
+    {
+     "name": "intensity",
+     "type": "number",
+     "required": false,
+     "description": "Strength of the orb against the page, 0 to 1.5.",
+     "default": "1"
+    },
+    {
+     "name": "interactive",
+     "type": "boolean",
+     "required": false,
+     "description": "The orb leans a little toward the pointer.",
+     "default": "false"
+    }
+   ],
+   "also": "<div>"
+  }
+ ],
+ "page-grid": [
+  {
+   "name": "PageGrid",
+   "props": [
+    {
+     "name": "pages",
+     "type": "PagedPage[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "page",
+     "type": "string",
+     "required": true,
+     "description": "The current page's id."
+    },
+    {
+     "name": "spread",
+     "type": "boolean",
+     "required": false,
+     "description": "Two pages show at once: both are outlined.",
+     "default": "false"
+    },
+    {
+     "name": "onPageChange",
+     "type": "(id: string) => void",
+     "required": true,
+     "description": "Opens a page."
+    },
+    {
+     "name": "renderThumb",
+     "type": "(id: string) => React.ReactNode",
+     "required": false,
+     "description": "The thumbnail's drawing, inside a 3 by 4 card."
+    },
+    {
+     "name": "filter",
+     "type": "\"all\" | \"marked\"",
+     "required": false,
+     "description": "All pages or the marked ones; kept inside unless set."
+    },
+    {
+     "name": "onFilterChange",
+     "type": "(filter: \"all\" | \"marked\") => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onClose",
+     "type": "() => void",
+     "required": false,
+     "description": "Escape."
+    },
+    {
+     "name": "look",
+     "type": "\"page\" | \"cover\"",
+     "required": false,
+     "description": "\"page\": portrait page thumbnails (default).",
+     "default": "\"page\""
+    },
+    {
+     "name": "renderMeta",
+     "type": "(id: string) => React.ReactNode",
+     "required": false,
+     "description": "The line over a cover's title (\"A1.2 · 22 pages\")."
+    },
+    {
+     "name": "renderStatus",
+     "type": "(id: string) => React.ReactNode",
+     "required": false,
+     "description": "The line under a cover's title (\"Not started\", \"Now · page 9\")."
+    },
+    {
+     "name": "filters",
+     "type": "boolean",
+     "required": false,
+     "description": "The All or Folded filter: on for pages, off for covers, unless set."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<PageGridLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "page-header": [
+  {
+   "name": "PageHeader",
+   "props": [
+    {
+     "name": "size",
+     "type": "PageHeaderSize",
+     "required": false,
+     "description": "",
+     "default": "\"page\""
+    },
+    {
+     "name": "align",
+     "type": "\"start\" | \"center\"",
+     "required": false,
+     "description": "How it lines up with its trigger or its row.",
+     "default": "\"start\""
+    },
+    {
+     "name": "look",
+     "type": "\"default\" | \"toprow\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "<header>"
+  },
+  {
+   "name": "PageHeaderRow",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "PageHeaderContent",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "PageHeaderTitle",
+   "props": [
+    {
+     "name": "level",
+     "type": "1 | 2 | 3",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "\"default\" | \"heading\" | \"display\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "wrap",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "also": "<h1>"
+  },
+  {
+   "name": "PageHeaderDescription",
+   "props": [],
+   "also": "<p>"
+  },
+  {
+   "name": "PageHeaderActions",
+   "props": [
+    {
+     "name": "primary",
+     "type": "PageHeaderAction",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "secondary",
+     "type": "PageHeaderAction[]",
+     "required": false,
+     "description": "",
+     "default": "[]"
+    },
+    {
+     "name": "more",
+     "type": "PageHeaderAction[]",
+     "required": false,
+     "description": "",
+     "default": "[]"
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "page-strip": [
+  {
+   "name": "PageStrip",
+   "props": [
+    {
+     "name": "pages",
+     "type": "PagedPage[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "page",
+     "type": "string",
+     "required": true,
+     "description": "The current page's id."
+    },
+    {
+     "name": "spread",
+     "type": "boolean",
+     "required": false,
+     "description": "Two pages show at once: both are current.",
+     "default": "false"
+    },
+    {
+     "name": "onPageChange",
+     "type": "(id: string) => void",
+     "required": false,
+     "description": "Makes each tick a button that goes to its page."
+    },
+    {
+     "name": "maxTicks",
+     "type": "number",
+     "required": false,
+     "description": "Most ticks before pages share them: 40 unless set (fewer on a phone).",
+     "default": "40"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<PageStripLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "paged-reader": [
+  {
+   "name": "PagedReader",
+   "props": [
+    {
+     "name": "pages",
+     "type": "PagedPage[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "page",
+     "type": "string",
+     "required": true,
+     "description": "The current page's id; in a spread, either of its two pages."
+    },
+    {
+     "name": "onPageChange",
+     "type": "(id: string) => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "view",
+     "type": "PagedReaderView",
+     "required": false,
+     "description": "The view the person picked; unless set the panel's width decides."
+    },
+    {
+     "name": "onShownViewChange",
+     "type": "(view: PagedReaderView, spreadFits: boolean) => void",
+     "required": false,
+     "description": "The view that shows, and whether a spread fits: for the Options popover."
+    },
+    {
+     "name": "renderPage",
+     "type": "(id: string) => React.ReactNode",
+     "required": true,
+     "description": "A page's body."
+    },
+    {
+     "name": "renderHead",
+     "type": "(id: string, side: \"left\" | \"right\") => React.ReactNode",
+     "required": false,
+     "description": "A page's running head; its group unless set."
+    },
+    {
+     "name": "grid",
+     "type": "boolean",
+     "required": false,
+     "description": "Page Grid in place of the pages.",
+     "default": "false"
+    },
+    {
+     "name": "onGridChange",
+     "type": "(grid: boolean) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "renderThumb",
+     "type": "(id: string) => React.ReactNode",
+     "required": false,
+     "description": "Page Grid's thumbnails."
+    },
+    {
+     "name": "onMarkedChange",
+     "type": "(id: string, marked: boolean) => void",
+     "required": false,
+     "description": "Gives each page a Corner Fold; marked comes from the pages."
+    },
+    {
+     "name": "foldShortcut",
+     "type": "string",
+     "required": false,
+     "description": "A key that folds the current page (in a spread, the right-hand one)."
+    },
+    {
+     "name": "folioSlot",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The app's own control beside the count (a menu of the marked pages)."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<PagedReaderLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "PagedReaderOptions",
+   "props": [
+    {
+     "name": "view",
+     "type": "PagedReaderView",
+     "required": true,
+     "description": "The view that shows (Paged Reader's onShownViewChange)."
+    },
+    {
+     "name": "onViewChange",
+     "type": "(view: PagedReaderView) => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "spreadFits",
+     "type": "boolean",
+     "required": false,
+     "description": "Book is off where a spread does not fit.",
+     "default": "true"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<PagedReaderOptionsLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The app's own rows, under the view."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "PagedReaderGridButton",
+   "props": [
+    {
+     "name": "pressed",
+     "type": "boolean",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onPressedChange",
+     "type": "(pressed: boolean) => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"All pages\""
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "pagination": [
+  {
+   "name": "Pagination",
+   "props": [],
+   "also": "<nav>"
+  },
+  {
+   "name": "PaginationContent",
+   "props": [],
+   "also": "<ul>"
+  },
+  {
+   "name": "PaginationItem",
+   "props": [],
+   "also": "<li>"
+  },
+  {
+   "name": "PaginationLink",
+   "props": [
+    {
+     "name": "isActive",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "Pick<React.ComponentProps<typeof Button>, \"size\">, <a>"
+  },
+  {
+   "name": "PaginationPrevious",
+   "props": [
+    {
+     "name": "text",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Previous\""
+    }
+   ],
+   "also": "ComponentProps<typeof PaginationLink>"
+  },
+  {
+   "name": "PaginationNext",
+   "props": [
+    {
+     "name": "text",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Next\""
+    }
+   ],
+   "also": "ComponentProps<typeof PaginationLink>"
+  },
+  {
+   "name": "PaginationEllipsis",
+   "props": [],
+   "also": "<span>"
+  }
+ ],
+ "password-input": [
+  {
+   "name": "PasswordInput",
+   "props": [
+    {
+     "name": "strength",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "required": false,
+     "description": "Marks it as failing validation: the error edge and aria-invalid."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label."
+    }
+   ],
+   "also": "ComponentProps<\"input\"> (without type)"
+  }
+ ],
+ "peek-card": [
+  {
+   "name": "PeekCard",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "PeekCardIntro",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "PeekCardTitle",
+   "props": [],
+   "also": "<h3>"
+  },
+  {
+   "name": "PeekCardDescription",
+   "props": [],
+   "also": "<p>"
+  },
+  {
+   "name": "PeekCardPanel",
+   "props": [
+    {
+     "name": "title",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The title."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without title)"
+  }
+ ],
+ "period-picker": [
+  {
+   "name": "PeriodPicker",
+   "props": [
+    {
+     "name": "value",
+     "type": "Period",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "defaultValue",
+     "type": "Period",
+     "required": false,
+     "description": "The value it starts with, when you do not control it."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(period: Period) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "bounds",
+     "type": "{ from: Date; to: Date }",
+     "required": false,
+     "description": "The first and last day the data covers."
+    },
+    {
+     "name": "status",
+     "type": "(period: Period) => PeriodStatus | undefined",
+     "required": false,
+     "description": "Marks a month, quarter or year: partial, or none (no data, not pickable)."
+    },
+    {
+     "name": "kinds",
+     "type": "(PeriodKind | \"custom\")[]",
+     "required": false,
+     "description": "The views offered, in this order; four unless set.",
+     "default": "[\"month\", \"quarter\", \"year\", \"custom\"]"
+    },
+    {
+     "name": "presets",
+     "type": "PeriodPreset[] | (() => PeriodPreset[])",
+     "required": false,
+     "description": "Ranges beside Custom's calendar."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<PeriodPickerLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "popover": [
+  {
+   "name": "Popover",
+   "props": [],
+   "also": "PopoverPrimitive.Root.Props"
+  },
+  {
+   "name": "PopoverTrigger",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    }
+   ],
+   "also": "PopoverPrimitive.Trigger.Props"
+  },
+  {
+   "name": "PopoverContent",
+   "props": [],
+   "also": "PopoverPrimitive.Popup.Props, Pick< PopoverPrimitive.Positioner.Props, \"align\" | \"alignOffset\" | \"side\" | \"sideOffset\" >"
+  },
+  {
+   "name": "PopoverHeader",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "PopoverTitle",
+   "props": [],
+   "also": "PopoverPrimitive.Title.Props"
+  },
+  {
+   "name": "PopoverDescription",
+   "props": [],
+   "also": "PopoverPrimitive.Description.Props"
+  }
+ ],
+ "progress": [
+  {
+   "name": "Progress",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "required": true,
+     "description": "The current value, to control it. Pair it with its change handler."
+    }
+   ],
+   "also": "ProgressPrimitive.Root.Props (without value)"
+  },
+  {
+   "name": "ProgressTrack",
+   "props": [],
+   "also": "ProgressPrimitive.Track.Props"
+  },
+  {
+   "name": "ProgressIndicator",
+   "props": [],
+   "also": "ProgressPrimitive.Indicator.Props"
+  },
+  {
+   "name": "ProgressLabel",
+   "props": [],
+   "also": "ProgressPrimitive.Label.Props"
+  },
+  {
+   "name": "ProgressValue",
+   "props": [],
+   "also": "ProgressPrimitive.Value.Props"
+  }
+ ],
+ "prompt-box": [
+  {
+   "name": "PromptBox",
+   "props": [
+    {
+     "name": "onSend",
+     "type": "(text: string) => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onStop",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "running",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "steps",
+     "type": "string[]",
+     "required": false,
+     "description": "Every step so far; the last is the one running now.",
+     "default": "[]"
+    },
+    {
+     "name": "attach",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "model",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": "The quiet text shown while it is empty.",
+     "default": "\"Ask anything\""
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "description": "The name read out by screen readers when there is no visible label."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "prose": [
+  {
+   "name": "Prose",
+   "props": [
+    {
+     "name": "size",
+     "type": "\"default\" | \"sm\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "<div>"
+  }
+ ],
+ "pulse": [
+  {
+   "name": "Pulse",
+   "props": [
+    {
+     "name": "state",
+     "type": "PulseState",
+     "required": false,
+     "description": "",
+     "default": "\"idle\""
+    },
+    {
+     "name": "size",
+     "type": "keyof typeof pulseSizes | number",
+     "required": false,
+     "description": "sm 20px beside 13px text, md 28px for a row, lg 64px as an avatar, or px.",
+     "default": "\"md\""
+    },
+    {
+     "name": "speed",
+     "type": "number",
+     "required": false,
+     "description": "1 is the calm default; 0 holds it still.",
+     "default": "1"
+    },
+    {
+     "name": "paused",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "level",
+     "type": "number",
+     "required": false,
+     "description": "Voice level, 0 to 1, for listening and speaking."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "What a screen reader hears."
+    },
+    {
+     "name": "pressable",
+     "type": "boolean",
+     "required": false,
+     "description": "Answers a press: a click, Enter or Space wobbles it like jelly from the side that was pressed and throws off a spray of dots, then it settles back into its...",
+     "default": "false"
+    }
+   ],
+   "also": "ComponentProps<\"span\"> (without children)"
+  }
+ ],
+ "questionnaire": [
+  {
+   "name": "Questionnaire",
+   "props": [],
+   "also": "ComponentProps<typeof QuestionnairePrimitive.Root>"
+  },
+  {
+   "name": "QuestionnaireProgress",
+   "props": [],
+   "also": "ComponentProps<typeof QuestionnairePrimitive.Progress>"
+  },
+  {
+   "name": "QuestionnaireItem",
+   "props": [],
+   "also": "ComponentProps<typeof QuestionnairePrimitive.Item>"
+  },
+  {
+   "name": "QuestionnaireTitle",
+   "props": [],
+   "also": "ComponentProps<typeof QuestionnairePrimitive.Title>"
+  },
+  {
+   "name": "QuestionnaireDescription",
+   "props": [],
+   "also": "ComponentProps<typeof QuestionnairePrimitive.Description>"
+  },
+  {
+   "name": "QuestionnaireChoices",
+   "props": [],
+   "also": "ComponentProps<typeof QuestionnairePrimitive.Choices>"
+  },
+  {
+   "name": "QuestionnaireChoice",
+   "props": [],
+   "also": "ComponentProps<typeof QuestionnairePrimitive.Choice>"
+  },
+  {
+   "name": "QuestionnaireChoiceDescription",
+   "props": [],
+   "also": "<span>"
+  },
+  {
+   "name": "QuestionnaireInput",
+   "props": [],
+   "also": "ComponentProps<typeof QuestionnairePrimitive.Input>"
+  },
+  {
+   "name": "QuestionnaireError",
+   "props": [],
+   "also": "ComponentProps<typeof QuestionnairePrimitive.Error>"
+  },
+  {
+   "name": "QuestionnaireActions",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "QuestionnairePrevious",
+   "props": [],
+   "also": "ComponentProps<typeof QuestionnairePrimitive.Previous>, Pick<React.ComponentProps<typeof Button>, \"size\" | \"variant\">"
+  },
+  {
+   "name": "QuestionnaireSkip",
+   "props": [],
+   "also": "ComponentProps<typeof QuestionnairePrimitive.Skip>, Pick<React.ComponentProps<typeof Button>, \"size\" | \"variant\">"
+  },
+  {
+   "name": "QuestionnaireNext",
+   "props": [],
+   "also": "ComponentProps<typeof QuestionnairePrimitive.Next>, Pick<React.ComponentProps<typeof Button>, \"size\" | \"variant\">"
+  },
+  {
+   "name": "QuestionnaireSubmit",
+   "props": [],
+   "also": "ComponentProps<typeof QuestionnairePrimitive.Submit>, Pick<React.ComponentProps<typeof Button>, \"size\" | \"variant\">"
+  }
+ ],
+ "radio-group": [
+  {
+   "name": "RadioGroup",
+   "props": [],
+   "also": "RadioGroupPrimitive.Props"
+  },
+  {
+   "name": "RadioGroupItem",
+   "props": [],
+   "also": "RadioPrimitive.Root.Props"
+  },
+  {
+   "name": "RadioGroupCard",
+   "props": [
+    {
+     "name": "title",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The title."
+    },
+    {
+     "name": "description",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The line under the title."
+    }
+   ],
+   "also": "RadioPrimitive.Root.Props"
+  }
+ ],
+ "rating": [
+  {
+   "name": "Rating",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "defaultValue",
+     "type": "number",
+     "required": false,
+     "description": "The value it starts with, when you do not control it."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: number) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": "Turns the control off: it cannot be focused or changed."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "description": "The name read out by screen readers when there is no visible label."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "RatingDisplay",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "required": true,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "resizable": [
+  {
+   "name": "ResizablePanelGroup",
+   "props": [],
+   "also": "ResizablePrimitive.GroupProps"
+  },
+  {
+   "name": "ResizablePanel",
+   "props": [],
+   "also": "ResizablePrimitive.PanelProps"
+  },
+  {
+   "name": "ResizableHandle",
+   "props": [
+    {
+     "name": "withHandle",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ResizablePrimitive.SeparatorProps"
+  }
+ ],
+ "rolling-counter": [
+  {
+   "name": "RollingCounter",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "required": true,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "format",
+     "type": "Intl.NumberFormatOptions",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"en-GB\""
+    }
+   ],
+   "also": "ComponentProps<\"span\"> (without children)"
+  }
+ ],
+ "screen-stage": [
+  {
+   "name": "ScreenStage",
+   "props": [
+    {
+     "name": "src",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "srcDark",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "alt",
+     "type": "string",
+     "required": true,
+     "description": "What the screen shows, for people who cannot see it."
+    },
+    {
+     "name": "shape",
+     "type": "keyof typeof designWidth",
+     "required": false,
+     "description": "",
+     "default": "\"square\""
+    },
+    {
+     "name": "screenWidth",
+     "type": "number",
+     "required": false,
+     "description": "The screen's true size in pixels.",
+     "default": "1280"
+    },
+    {
+     "name": "screenHeight",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "1000"
+    },
+    {
+     "name": "scale",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "offset",
+     "type": "[number, number]",
+     "required": false,
+     "description": "",
+     "default": "[32, 32]"
+    },
+    {
+     "name": "href",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": "The title."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without title)"
+  },
+  {
+   "name": "ScreenStageBar",
+   "props": [
+    {
+     "name": "href",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "The title."
+    }
+   ],
+   "also": "ComponentProps<\"a\"> (without title)"
+  }
+ ],
+ "scroll-area": [
+  {
+   "name": "ScrollArea",
+   "props": [
+    {
+     "name": "gutter",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "also": "ScrollAreaPrimitive.Root.Props"
+  },
+  {
+   "name": "ScrollBar",
+   "props": [
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    },
+    {
+     "name": "orientation",
+     "type": "\"vertical\" | \"horizontal\"",
+     "required": false,
+     "description": "Lays it out in a row (horizontal) or a column (vertical).",
+     "default": "\"vertical\""
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "scroll-progress": [
+  {
+   "name": "ScrollTicks",
+   "props": [
+    {
+     "name": "target",
+     "type": "HTMLElement | null",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "axis",
+     "type": "Axis",
+     "required": false,
+     "description": "",
+     "default": "\"y\""
+    },
+    {
+     "name": "corner",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "corners",
+     "type": "\"both\" | \"end\" | \"none\"",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "userOnly",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "ScrollProgress",
+   "props": [
+    {
+     "name": "viewportRef",
+     "type": "Ref<HTMLDivElement>",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "gutter",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "ticks",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "corner",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"div\">"
+  },
+  {
+   "name": "ScrollEdge",
+   "props": [
+    {
+     "name": "target",
+     "type": "HTMLElement | null",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "corner",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "side",
+     "type": "\"outside\" | \"inside\"",
+     "required": false,
+     "description": "outside: on the outer face of a frame beside the list (the sidebar beside the panel), ticks growing away from the frame.",
+     "default": "\"outside\""
+    },
+    {
+     "name": "axis",
+     "type": "Axis",
+     "required": false,
+     "description": "y: a column on a right or left edge for scrolling down; x: a row on the bottom edge for scrolling sideways, ticks growing up.",
+     "default": "\"y\""
+    },
+    {
+     "name": "edge",
+     "type": "\"left\" | \"right\" | \"bottom\"",
+     "required": false,
+     "description": "Which edge of the frame it sits on: left or right for y, bottom for x.",
+     "default": "axis === \"y\" ? \"left\" : \"bottom\""
+    },
+    {
+     "name": "corners",
+     "type": "\"both\" | \"end\" | \"none\"",
+     "required": false,
+     "description": "Which ends of the edge meet a rounded corner: both, or only the end (a list under a search field meets the frame's corners at the bottom only).",
+     "default": "\"both\""
+    },
+    {
+     "name": "userOnly",
+     "type": "boolean",
+     "required": false,
+     "description": "Only scrolls the reader makes move it (wheel, touch, keys, a drag), not the list's own jumps (a chat landing on a new message).",
+     "default": "false"
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "PageScrollProgress",
+   "props": [],
+   "also": ""
+  }
+ ],
+ "search-input": [
+  {
+   "name": "SearchInput",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": "The value it starts with, when you do not control it."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "loading",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "shortcut",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "expandable",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "grow",
+     "type": "\"start\" | \"end\"",
+     "required": false,
+     "description": "",
+     "default": "\"start\""
+    },
+    {
+     "name": "matches",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "total",
+     "type": "number",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"input\"> (without type, value, defaultValue)"
+  }
+ ],
+ "segmented-control": [
+  {
+   "name": "SegmentedControl",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": "The value it starts with, when you do not control it."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "size",
+     "type": "\"default\" | \"sm\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "fullWidth",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": "Turns the control off: it cannot be focused or changed."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The content."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "description": "The name read out by screen readers when there is no visible label."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "SegmentedControlItem",
+   "props": [],
+   "also": "ComponentProps<typeof ToggleGroupItem>"
+  }
+ ],
+ "select": [
+  {
+   "name": "SelectGroup",
+   "props": [],
+   "also": "SelectPrimitive.Group.Props"
+  },
+  {
+   "name": "SelectValue",
+   "props": [],
+   "also": "SelectPrimitive.Value.Props"
+  },
+  {
+   "name": "SelectTrigger",
+   "props": [
+    {
+     "name": "size",
+     "type": "\"sm\" | \"default\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "SelectPrimitive.Trigger.Props"
+  },
+  {
+   "name": "SelectContent",
+   "props": [],
+   "also": "SelectPrimitive.Popup.Props, Pick< SelectPrimitive.Positioner.Props, \"align\" | \"alignOffset\" | \"side\" | \"sideOffset\" | \"alignItemWithTrigger\" >"
+  },
+  {
+   "name": "SelectLabel",
+   "props": [],
+   "also": "SelectPrimitive.GroupLabel.Props"
+  },
+  {
+   "name": "SelectItem",
+   "props": [],
+   "also": "SelectPrimitive.Item.Props"
+  },
+  {
+   "name": "SelectSeparator",
+   "props": [],
+   "also": "SelectPrimitive.Separator.Props"
+  },
+  {
+   "name": "SelectScrollUpButton",
+   "props": [],
+   "also": "ComponentProps<typeof SelectPrimitive.ScrollUpArrow>"
+  },
+  {
+   "name": "SelectScrollDownButton",
+   "props": [],
+   "also": "ComponentProps<typeof SelectPrimitive.ScrollDownArrow>"
+  }
+ ],
+ "separator": [
+  {
+   "name": "Separator",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label."
+    },
+    {
+     "name": "align",
+     "type": "\"center\" | \"start\"",
+     "required": false,
+     "description": "How it lines up with its trigger or its row.",
+     "default": "\"center\""
+    }
+   ],
+   "also": "SeparatorPrimitive.Props"
+  }
+ ],
+ "sheet": [
+  {
+   "name": "Sheet",
+   "props": [],
+   "also": "SheetPrimitive.Root.Props"
+  },
+  {
+   "name": "SheetTrigger",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    }
+   ],
+   "also": "SheetPrimitive.Trigger.Props"
+  },
+  {
+   "name": "SheetClose",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    }
+   ],
+   "also": "SheetPrimitive.Close.Props"
+  },
+  {
+   "name": "SheetContent",
+   "props": [
+    {
+     "name": "side",
+     "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+     "required": false,
+     "description": "Which side of its trigger it opens on.",
+     "default": "\"right\""
+    },
+    {
+     "name": "showCloseButton",
+     "type": "boolean",
+     "required": false,
+     "description": "Shows the close button in the corner.",
+     "default": "true"
+    },
+    {
+     "name": "closeLabel",
+     "type": "string",
+     "required": false,
+     "description": "The close button's name for screen readers: an app's own language.",
+     "default": "\"Close\""
+    }
+   ],
+   "also": "SheetPrimitive.Popup.Props"
+  },
+  {
+   "name": "SheetHeader",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "SheetFooter",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "SheetTitle",
+   "props": [],
+   "also": "SheetPrimitive.Title.Props"
+  },
+  {
+   "name": "SheetDescription",
+   "props": [],
+   "also": "SheetPrimitive.Description.Props"
+  }
+ ],
+ "shortcut-sheet": [
+  {
+   "name": "ShortcutKeys",
+   "props": [
+    {
+     "name": "keys",
+     "type": "Shortcut[\"keys\"]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "then",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "shortcutSheetLabels.then"
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "ShortcutSheet",
+   "props": [
+    {
+     "name": "groups",
+     "type": "ShortcutGroup[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false,
+     "description": "Whether it is open, to control it. Pair it with onOpenChange."
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "required": false,
+     "description": "Whether it starts open, when you do not control it.",
+     "default": "false"
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false,
+     "description": "Called with the new open state."
+    },
+    {
+     "name": "hotkey",
+     "type": "string | false",
+     "required": false,
+     "description": "",
+     "default": "\"?\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof shortcutSheetLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "sidebar": [
+  {
+   "name": "SidebarProvider",
+   "props": [
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "required": false,
+     "description": "Whether it starts open, when you do not control it.",
+     "default": "true"
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false,
+     "description": "Whether it is open, to control it. Pair it with onOpenChange."
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": false,
+     "description": "Called with the new open state."
+    },
+    {
+     "name": "mobileBreakpoint",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "mobile",
+     "type": "boolean",
+     "required": false,
+     "description": "Added."
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "Sidebar",
+   "props": [
+    {
+     "name": "side",
+     "type": "\"left\" | \"right\"",
+     "required": false,
+     "description": "Which side of its trigger it opens on.",
+     "default": "\"left\""
+    },
+    {
+     "name": "variant",
+     "type": "\"sidebar\" | \"floating\" | \"inset\"",
+     "required": false,
+     "description": "",
+     "default": "\"sidebar\""
+    },
+    {
+     "name": "collapsible",
+     "type": "\"offcanvas\" | \"icon\" | \"none\"",
+     "required": false,
+     "description": "",
+     "default": "\"offcanvas\""
+    },
+    {
+     "name": "mobileTitle",
+     "type": "string",
+     "required": false,
+     "description": "The mobile Sheet's names for screen readers: an app's own language.",
+     "default": "\"Sidebar\""
+    },
+    {
+     "name": "mobileDescription",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Displays the mobile sidebar.\""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "SidebarTrigger",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "Its name for screen readers: an app's own language.",
+     "default": "\"Toggle Sidebar\""
+    }
+   ],
+   "also": "ComponentProps<typeof Button>"
+  },
+  {
+   "name": "SidebarRail",
+   "props": [],
+   "also": "<button>"
+  },
+  {
+   "name": "SidebarInset",
+   "props": [
+    {
+     "name": "mainAs",
+     "type": "\"main\" | \"section\"",
+     "required": false,
+     "description": "",
+     "default": "\"main\""
+    }
+   ],
+   "also": "<main>"
+  },
+  {
+   "name": "SidebarInput",
+   "props": [],
+   "also": "ComponentProps<typeof Input>"
+  },
+  {
+   "name": "SidebarHeader",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "SidebarFooter",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "SidebarSeparator",
+   "props": [],
+   "also": "ComponentProps<typeof Separator>"
+  },
+  {
+   "name": "SidebarContent",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "SidebarGroup",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "SidebarGroupLabel",
+   "props": [],
+   "also": "useRender.ComponentProps<\"div\">, <div>"
+  },
+  {
+   "name": "SidebarGroupAction",
+   "props": [],
+   "also": "useRender.ComponentProps<\"button\">, <button>"
+  },
+  {
+   "name": "SidebarGroupContent",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "SidebarMenu",
+   "props": [],
+   "also": "<ul>"
+  },
+  {
+   "name": "SidebarMenuItem",
+   "props": [],
+   "also": "<li>"
+  },
+  {
+   "name": "SidebarMenuButton",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    },
+    {
+     "name": "isActive",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "tooltip",
+     "type": "string | React.ComponentProps<typeof TooltipContent>",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "variant",
+     "type": "\"default\" | \"outline\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "size",
+     "type": "\"default\" | \"sm\" | \"lg\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "useRender.ComponentProps<\"button\">, <button>"
+  },
+  {
+   "name": "SidebarMenuAction",
+   "props": [
+    {
+     "name": "showOnHover",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "also": "useRender.ComponentProps<\"button\">, <button>"
+  },
+  {
+   "name": "SidebarMenuBadge",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "SidebarMenuSkeleton",
+   "props": [
+    {
+     "name": "showIcon",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "SidebarMenuSub",
+   "props": [],
+   "also": "<ul>"
+  },
+  {
+   "name": "SidebarMenuSubItem",
+   "props": [],
+   "also": "<li>"
+  },
+  {
+   "name": "SidebarMenuSubButton",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    },
+    {
+     "name": "size",
+     "type": "\"sm\" | \"md\"",
+     "required": false,
+     "description": "",
+     "default": "\"md\""
+    },
+    {
+     "name": "isActive",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "also": "useRender.ComponentProps<\"a\">, <a>"
+  }
+ ],
+ "site-column": [
+  {
+   "name": "SiteColumn",
+   "props": [
+    {
+     "name": "grow",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    }
+   ],
+   "also": "<div>"
+  }
+ ],
+ "skeleton": [
+  {
+   "name": "Skeleton",
+   "props": [
+    {
+     "name": "shape",
+     "type": "\"default\" | \"circle\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "<div>"
+  }
+ ],
+ "slider": [
+  {
+   "name": "Slider",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label."
+    },
+    {
+     "name": "marks",
+     "type": "SliderMark[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "format",
+     "type": "(value: number) => string",
+     "required": false,
+     "description": "",
+     "default": "defaultFormat"
+    },
+    {
+     "name": "showValue",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "minGap",
+     "type": "number",
+     "required": false,
+     "description": "With two thumbs: the least distance kept between them.",
+     "default": "0"
+    }
+   ],
+   "also": "SliderPrimitive.Root.Props (without format)"
+  }
+ ],
+ "spinner": [
+  {
+   "name": "Spinner",
+   "props": [
+    {
+     "name": "variant",
+     "type": "SpinnerVariant",
+     "required": false,
+     "description": "",
+     "default": "\"dots\""
+    }
+   ],
+   "also": "<span>"
+  }
+ ],
+ "split-layout": [
+  {
+   "name": "SplitLayout",
+   "props": [
+    {
+     "name": "start",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The two cards' content: start is the left card (or the first stacked)."
+    },
+    {
+     "name": "end",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "foot",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "A 44px tall bar card pinned under the cards: a level, a count, a next step."
+    },
+    {
+     "name": "ratio",
+     "type": "SplitLayoutRatio",
+     "required": false,
+     "description": "The cards' widths once side by side.",
+     "default": "\"1:1\""
+    },
+    {
+     "name": "align",
+     "type": "PerSide<SplitLayoutAlign>",
+     "required": false,
+     "description": "\"top\" (default) starts a card's content at its top; \"center\" centres it both ways."
+    },
+    {
+     "name": "inset",
+     "type": "PerSide<SplitLayoutInset>",
+     "required": false,
+     "description": "\"default\" gives a card 24px of room inside (48px once it is 512px wide); \"none\" none."
+    },
+    {
+     "name": "stackOrder",
+     "type": "\"start-first\" | \"end-first\"",
+     "required": false,
+     "description": "Below a 1000px panel the cards stack; \"end-first\" puts the end card on top.",
+     "default": "\"start-first\""
+    },
+    {
+     "name": "stackBelow",
+     "type": "SplitLayoutStackBelow",
+     "required": false,
+     "description": "The panel width below which the cards stack: 1000px (default), 896px or 768px.",
+     "default": "1000"
+    },
+    {
+     "name": "ground",
+     "type": "\"brand\" | \"plain\"",
+     "required": false,
+     "description": "\"brand\": the faint brand ground with grain, as Paged Reader.",
+     "default": "\"brand\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<Record<SplitLayoutSide, string>>",
+     "required": false,
+     "description": "Each card is a region; name them for screen readers."
+    },
+    {
+     "name": "footLabel",
+     "type": "string",
+     "required": false,
+     "description": "The foot is a landmark when named."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "split-view": [
+  {
+   "name": "SplitView",
+   "props": [],
+   "also": "ComponentProps<typeof ResizablePanelGroup>"
+  },
+  {
+   "name": "SplitViewList",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "The visible label."
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The content."
+    }
+   ],
+   "also": "ComponentProps<typeof ResizablePanel> (without children)"
+  },
+  {
+   "name": "SplitViewItem",
+   "props": [
+    {
+     "name": "selected",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "<button>"
+  },
+  {
+   "name": "SplitViewDetail",
+   "props": [],
+   "also": "ComponentProps<typeof ResizablePanel>"
+  }
+ ],
+ "stat-card": [
+  {
+   "name": "StatCardTabs",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void",
+     "required": true,
+     "description": "Called with the new value on every change."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without onChange)"
+  },
+  {
+   "name": "StatCard",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "The visible label."
+    },
+    {
+     "name": "value",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "Text, or a node such as a Rolling Counter."
+    },
+    {
+     "name": "change",
+     "type": "StatCardChange",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "caption",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "sparkline",
+     "type": "number[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "look",
+     "type": "\"card\" | \"tab\"",
+     "required": false,
+     "description": "card, the default, or tab, inside StatCardTabs (with tabValue).",
+     "default": "\"card\""
+    },
+    {
+     "name": "tabValue",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<typeof Card> (without children, look)"
+  }
+ ],
+ "status-dot": [
+  {
+   "name": "StatusDot",
+   "props": [
+    {
+     "name": "tone",
+     "type": "StatusTone",
+     "required": false,
+     "description": "",
+     "default": "\"neutral\""
+    },
+    {
+     "name": "fill",
+     "type": "StatusFill",
+     "required": false,
+     "description": "",
+     "default": "\"solid\""
+    }
+   ],
+   "also": "<span>"
+  }
+ ],
+ "stepper": [
+  {
+   "name": "Stepper",
+   "props": [
+    {
+     "name": "orientation",
+     "type": "StepperOrientation",
+     "required": false,
+     "description": "Lays it out in a row (horizontal) or a column (vertical).",
+     "default": "\"horizontal\""
+    },
+    {
+     "name": "look",
+     "type": "\"default\" | \"plain\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "<ol>"
+  },
+  {
+   "name": "StepperItem",
+   "props": [
+    {
+     "name": "status",
+     "type": "StepStatus",
+     "required": false,
+     "description": "",
+     "default": "\"upcoming\""
+    },
+    {
+     "name": "title",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The title."
+    },
+    {
+     "name": "description",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The line under the title."
+    }
+   ],
+   "also": "ComponentProps<\"li\"> (without title)"
+  }
+ ],
+ "swatch-picker": [
+  {
+   "name": "Swatch",
+   "props": [
+    {
+     "name": "token",
+     "type": "string | null",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": "<span>"
+  },
+  {
+   "name": "SwatchPicker",
+   "props": [
+    {
+     "name": "swatches",
+     "type": "SwatchOption[]",
+     "required": false,
+     "description": "",
+     "default": "swatchSets.inks"
+    },
+    {
+     "name": "value",
+     "type": "string | null",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string | null",
+     "required": false,
+     "description": "The value it starts with, when you do not control it.",
+     "default": "null"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(token: string | null) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "none",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": "Turns the control off: it cannot be focused or changed."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without defaultValue, onChange)"
+  }
+ ],
+ "switch": [
+  {
+   "name": "Switch",
+   "props": [
+    {
+     "name": "size",
+     "type": "\"sm\" | \"default\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "SwitchPrimitive.Root.Props"
+  }
+ ],
+ "table": [
+  {
+   "name": "Table",
+   "props": [
+    {
+     "name": "bordered",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "also": "<table>"
+  },
+  {
+   "name": "TableHeader",
+   "props": [],
+   "also": "<thead>"
+  },
+  {
+   "name": "TableBody",
+   "props": [],
+   "also": "<tbody>"
+  },
+  {
+   "name": "TableFooter",
+   "props": [],
+   "also": "<tfoot>"
+  },
+  {
+   "name": "TableRow",
+   "props": [],
+   "also": "<tr>"
+  },
+  {
+   "name": "TableGroupRow",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": true,
+     "description": "Whether it is open, to control it. Pair it with onOpenChange."
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": true,
+     "description": "Called with the new open state."
+    },
+    {
+     "name": "label",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The visible label."
+    },
+    {
+     "name": "detail",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "span",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "1"
+    },
+    {
+     "name": "controls",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The content."
+    }
+   ],
+   "also": "ComponentProps<\"tr\"> (without children)"
+  },
+  {
+   "name": "TableHead",
+   "props": [],
+   "also": "<th>"
+  },
+  {
+   "name": "TableTotalRow",
+   "props": [
+    {
+     "name": "kind",
+     "type": "keyof typeof totalKinds",
+     "required": false,
+     "description": "",
+     "default": "\"total\""
+    }
+   ],
+   "also": "<tr>"
+  },
+  {
+   "name": "TableCell",
+   "props": [
+    {
+     "name": "emphasis",
+     "type": "keyof typeof cellEmphasis",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "numeric",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "also": "<td>"
+  },
+  {
+   "name": "TableCaption",
+   "props": [],
+   "also": "<caption>"
+  }
+ ],
+ "tabs": [
+  {
+   "name": "Tabs",
+   "props": [],
+   "also": "TabsPrimitive.Root.Props"
+  },
+  {
+   "name": "TabsList",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"default\" | \"line\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "TabsPrimitive.List.Props"
+  },
+  {
+   "name": "TabsTrigger",
+   "props": [],
+   "also": "TabsPrimitive.Tab.Props"
+  },
+  {
+   "name": "TabsContent",
+   "props": [],
+   "also": "TabsPrimitive.Panel.Props"
+  }
+ ],
+ "tags-input": [
+  {
+   "name": "TagsInput",
+   "props": [
+    {
+     "name": "value",
+     "type": "string[]",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string[]",
+     "required": false,
+     "description": "The value it starts with, when you do not control it."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(tags: string[]) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "suggestions",
+     "type": "string[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "required": false,
+     "description": "The quiet text shown while it is empty.",
+     "default": "\"Add a tag\""
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "required": false,
+     "description": "Marks it as failing validation: the error edge and aria-invalid."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": "Turns the control off: it cannot be focused or changed."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "description": "The name read out by screen readers when there is no visible label."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "text": [
+  {
+   "name": "Text",
+   "props": [
+    {
+     "name": "variant",
+     "type": "keyof typeof textVariants",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "size",
+     "type": "\"default\" | \"display\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "trim",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "mono",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "tone",
+     "type": "keyof typeof textTones",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "inline",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "italic",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "also": "<p>"
+  }
+ ],
+ "textarea": [
+  {
+   "name": "Textarea",
+   "props": [
+    {
+     "name": "mode",
+     "type": "\"fixed\" | \"grow\"",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "<textarea>"
+  }
+ ],
+ "theme-toggle": [
+  {
+   "name": "ThemeToggle",
+   "props": [
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "time-picker": [
+  {
+   "name": "TimePicker",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": "The value it starts with, when you do not control it."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "hourCycle",
+     "type": "12 | 24",
+     "required": false,
+     "description": "",
+     "default": "24"
+    },
+    {
+     "name": "step",
+     "type": "TimeStep",
+     "required": false,
+     "description": "",
+     "default": "15"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "required": false,
+     "description": "Marks it as failing validation: the error edge and aria-invalid."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "required": false,
+     "description": "Turns the control off: it cannot be focused or changed."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "The field's name in a submitted form."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "description": "The element's id."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "description": "The name read out by screen readers when there is no visible label."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "DateTimePicker",
+   "props": [
+    {
+     "name": "date",
+     "type": "Date | null",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultDate",
+     "type": "Date",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onDateChange",
+     "type": "(date: Date | undefined) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "time",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultTime",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onTimeChange",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "hourCycle",
+     "type": "12 | 24",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "step",
+     "type": "TimeStep",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "disabledDays",
+     "type": "React.ComponentProps<typeof DatePicker>[\"disabledDays\"]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    },
+    {
+     "name": "aria-label",
+     "type": "string",
+     "required": false,
+     "description": "The name read out by screen readers when there is no visible label."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "timeline": [
+  {
+   "name": "Timeline",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "TimelineGroup",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "The visible label."
+    }
+   ],
+   "also": "<section>"
+  },
+  {
+   "name": "TimelineItem",
+   "props": [],
+   "also": "<li>"
+  },
+  {
+   "name": "TimelineMark",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "TimelineContent",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "TimelineTitle",
+   "props": [],
+   "also": "<p>"
+  },
+  {
+   "name": "TimelineTime",
+   "props": [],
+   "also": "<time>"
+  }
+ ],
+ "toast": [
+  {
+   "name": "ToastProvider",
+   "props": [],
+   "also": "ToastPrimitive.Provider.Props"
+  },
+  {
+   "name": "ToastPortal",
+   "props": [],
+   "also": "ToastPrimitive.Portal.Props"
+  },
+  {
+   "name": "ToastViewport",
+   "props": [],
+   "also": "ToastPrimitive.Viewport.Props"
+  },
+  {
+   "name": "Toast",
+   "props": [],
+   "also": "ToastPrimitive.Root.Props"
+  },
+  {
+   "name": "ToastContent",
+   "props": [],
+   "also": "ToastPrimitive.Content.Props"
+  },
+  {
+   "name": "ToastTitle",
+   "props": [],
+   "also": "ToastPrimitive.Title.Props"
+  },
+  {
+   "name": "ToastDescription",
+   "props": [],
+   "also": "ToastPrimitive.Description.Props"
+  },
+  {
+   "name": "ToastAction",
+   "props": [],
+   "also": "ToastPrimitive.Action.Props"
+  },
+  {
+   "name": "ToastClose",
+   "props": [],
+   "also": "ToastPrimitive.Close.Props"
+  },
+  {
+   "name": "Toaster",
+   "props": [],
+   "also": "ToastPrimitive.Provider.Props"
+  }
+ ],
+ "toggle-group": [
+  {
+   "name": "ToggleGroup",
+   "props": [
+    {
+     "name": "spacing",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "2"
+    },
+    {
+     "name": "orientation",
+     "type": "\"horizontal\" | \"vertical\"",
+     "required": false,
+     "description": "Lays it out in a row (horizontal) or a column (vertical).",
+     "default": "\"horizontal\""
+    }
+   ],
+   "also": "ToggleGroupPrimitive.Props"
+  },
+  {
+   "name": "ToggleGroupItem",
+   "props": [],
+   "also": "TogglePrimitive.Props"
+  }
+ ],
+ "toggle": [
+  {
+   "name": "Toggle",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"default\" | \"outline\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    },
+    {
+     "name": "size",
+     "type": "\"default\" | \"sm\" | \"lg\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "TogglePrimitive.Props"
+  }
+ ],
+ "toolbar": [
+  {
+   "name": "Toolbar",
+   "props": [
+    {
+     "name": "variant",
+     "type": "\"default\" | \"dock\"",
+     "required": false,
+     "description": "",
+     "default": "\"default\""
+    }
+   ],
+   "also": "ToolbarPrimitive.Root.Props"
+  },
+  {
+   "name": "ToolbarButton",
+   "props": [
+    {
+     "name": "size",
+     "type": "\"default\" | \"icon\"",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "tooltip",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ToolbarPrimitive.Button.Props"
+  },
+  {
+   "name": "ToolbarGroup",
+   "props": [],
+   "also": "ToolbarPrimitive.Group.Props"
+  },
+  {
+   "name": "ToolbarSeparator",
+   "props": [],
+   "also": "ToolbarPrimitive.Separator.Props"
+  }
+ ],
+ "tooltip": [
+  {
+   "name": "TooltipProvider",
+   "props": [],
+   "also": "TooltipPrimitive.Provider.Props"
+  },
+  {
+   "name": "Tooltip",
+   "props": [],
+   "also": "TooltipPrimitive.Root.Props"
+  },
+  {
+   "name": "TooltipTrigger",
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "required": false,
+     "description": "Renders its one child element with this piece's look and behaviour instead of its own element."
+    }
+   ],
+   "also": "TooltipPrimitive.Trigger.Props"
+  },
+  {
+   "name": "TooltipContent",
+   "props": [
+    {
+     "name": "hint",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "TooltipPrimitive.Popup.Props, Pick< TooltipPrimitive.Positioner.Props, \"align\" | \"alignOffset\" | \"side\" | \"sideOffset\" | \"collisionAvoidance\" | \"collisionPadding\" | \"anchor\" >"
+  }
+ ],
+ "trace": [
+  {
+   "name": "Trace",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "TraceLine",
+   "props": [
+    {
+     "name": "status",
+     "type": "\"running\" | \"error\" | \"pending\"",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "<span>"
+  },
+  {
+   "name": "TraceIcon",
+   "props": [],
+   "also": "<span>"
+  },
+  {
+   "name": "TraceTitle",
+   "props": [],
+   "also": "<span>"
+  },
+  {
+   "name": "TraceDescription",
+   "props": [],
+   "also": "<span>"
+  },
+  {
+   "name": "TraceCollapsible",
+   "props": [],
+   "also": "ComponentProps<typeof Collapsible> (without open), | { open?: undefined } | { open: boolean onOpenChange: NonNullable< React.ComponentProps<typeof Collapsible>[\"onOpenChange\"] > }"
+  },
+  {
+   "name": "TraceCollapsibleTrigger",
+   "props": [],
+   "also": "ComponentProps<typeof CollapsibleTrigger>"
+  },
+  {
+   "name": "TraceCollapsibleContent",
+   "props": [],
+   "also": "ComponentProps<typeof CollapsibleContent>"
+  }
+ ],
+ "tree-view": [
+  {
+   "name": "TreeView",
+   "props": [
+    {
+     "name": "items",
+     "type": "TreeNode[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "defaultExpanded",
+     "type": "string[]",
+     "required": false,
+     "description": "",
+     "default": "[]"
+    },
+    {
+     "name": "defaultSelected",
+     "type": "string | null",
+     "required": false,
+     "description": "",
+     "default": "null"
+    },
+    {
+     "name": "onSelect",
+     "type": "(node: TreeNode) => void",
+     "required": false,
+     "description": "Called when an item is chosen."
+    }
+   ],
+   "also": "ComponentProps<\"ul\"> (without onSelect)"
+  }
+ ],
+ "truncate": [
+  {
+   "name": "Truncate",
+   "props": [
+    {
+     "name": "lines",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "3"
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "TruncateText",
+   "props": [
+    {
+     "name": "children",
+     "type": "string",
+     "required": true,
+     "description": "The content."
+    },
+    {
+     "name": "cut",
+     "type": "TruncateCut",
+     "required": false,
+     "description": "",
+     "default": "\"end\""
+    },
+    {
+     "name": "keep",
+     "type": "number",
+     "required": false,
+     "description": "Characters a middle cut keeps at the end, when the default does not fit."
+    }
+   ],
+   "also": "ComponentProps<\"span\"> (without children)"
+  },
+  {
+   "name": "TruncateLine",
+   "props": [
+    {
+     "name": "children",
+     "type": "string",
+     "required": true,
+     "description": "The content."
+    },
+    {
+     "name": "cut",
+     "type": "TruncateCut",
+     "required": false,
+     "description": "Where the ellipsis goes; end by default.",
+     "default": "\"end\""
+    },
+    {
+     "name": "keep",
+     "type": "number",
+     "required": false,
+     "description": "Characters a middle cut keeps at the end, when the default does not fit."
+    },
+    {
+     "name": "tooltip",
+     "type": "Pick<React.ComponentProps<typeof TooltipContent>, \"side\" | \"align\" | \"collisionAvoidance\" | \"collisionPadding\" | \"className\">",
+     "required": false,
+     "description": "Where the full text opens, for a list that needs it somewhere else."
+    }
+   ],
+   "also": "ComponentProps<\"span\"> (without children)"
+  }
+ ]
+}

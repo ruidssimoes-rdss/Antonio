@@ -16,7 +16,7 @@ import { PageIntro } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
 
 import { Commands } from "../commands"
-import { add, install } from "../install"
+import { add, install, newApp, requirements } from "../install"
 
 export const metadata: Metadata = {
   title: "Full install guide",
@@ -83,6 +83,37 @@ function BrandSample() {
   )
 }
 
+// What an app needs before step 1, from the same list init checks. The
+// anchor is where init's message points when something is missing.
+function Requirements() {
+  return (
+    <section id="requirements" aria-labelledby="requirements-title" className="mb-12 flex scroll-mt-16 flex-col gap-3">
+      <h2 id="requirements-title" className="text-sm font-medium">
+        Requirements
+      </h2>
+      <div className="grid gap-x-10 gap-y-6 lg:grid-cols-2">
+        <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 border-t border-border pt-3 text-sm">
+          {requirements.map(({ name, need }) => (
+            <div key={name} className="contents">
+              <dt>
+                <C>{name}</C>
+              </dt>
+              <dd className="text-muted-foreground">{need}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="flex min-w-0 flex-col gap-3">
+          <p className={prose}>
+            Other frameworks and bundlers are not supported. <C>init</C> checks every requirement first; if any is
+            missing, it lists them all and writes nothing. A new app with all of them:
+          </p>
+          <Commands title="New app" lines={[newApp]} />
+        </div>
+      </div>
+    </section>
+  )
+}
+
 // The four steps in the overview layout, two by two from 1024.
 export default function Install() {
   return (
@@ -91,6 +122,7 @@ export default function Install() {
         <PageIntro title="Full install guide">
           Add António to an app, add pieces, set the brand and point your agent at it.
         </PageIntro>
+        <Requirements />
         <div className="grid gap-x-10 gap-y-10 lg:grid-cols-2">
           <Step n={1} title="Add António">
             <p className={prose}>

@@ -36,7 +36,7 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.0.0",
+    "release": "3.2.0",
     "changes": [
       {
         "date": "2026-12-08",
@@ -45,11 +45,13 @@
       },
       {
         "date": "2026-12-06",
+        "version": "3.1.0",
         "kind": "Updated",
         "text": "Grouped sidebar sections fold under their own row (one group open at a time, current page first), and the folded flyout lists pages under group titles."
       },
       {
         "date": "2026-12-06",
+        "version": "3.1.0",
         "kind": "Updated",
         "text": "`contentAlign=\"fill\"` gives the page the whole panel with no padding and no shell scroll, and `stripActions` puts a page's own actions in the top strip before its end, on a phone too."
       },

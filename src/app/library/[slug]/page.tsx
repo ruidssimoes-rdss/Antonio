@@ -1,9 +1,10 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
-import { add, pieceItem } from "@/app/get-started/install"
+import { add, addCommand, pieceItem } from "@/app/get-started/install"
 import { buildPrompt } from "@/app/library/prompt"
 import { PhoneLab } from "../phone-lab"
+import { PieceHead, PieceProps } from "../piece-reference"
 import { PieceView } from "../piece-view"
 import { getPiece, pieces } from "../pieces"
 import { neighbours } from "@/lib/neighbours"
@@ -23,8 +24,9 @@ export async function generateMetadata({
 export default async function PiecePage({ params }: PageProps<"/library/[slug]">) {
   const piece = getPiece((await params).slug)
   if (!piece) notFound()
-  const { slug, name, Demo, code, use } = piece
+  const { slug, name, Demo, code, use, description } = piece
   const { prev, next } = neighbours(pieces, piece, "/library")
+  const command = add([pieceItem(piece)])
 
   return (
     <PieceView
@@ -33,7 +35,9 @@ export default async function PiecePage({ params }: PageProps<"/library/[slug]">
       name={name}
       code={code}
       prompt={buildPrompt({ name, use, code })}
-      install={add([pieceItem(piece)])}
+      install={command}
+      head={<PieceHead name={name} description={description} use={use} install={addCommand(code)} code={code} />}
+      reference={<PieceProps code={code} />}
       prev={prev}
       next={next}
       intro={piece.description}

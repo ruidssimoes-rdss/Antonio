@@ -11,13 +11,14 @@ const buttonVariants = [
   { variant: "destructive", name: "Destructive" },
 ] as const
 
-const buttonSizes = ["sm", "default", "lg"] as const
+const buttonSizes = ["xs", "sm", "default", "lg"] as const
+const sizeNames = { xs: "Extra small", sm: "Small", default: "Default", lg: "Large" } as const
 
 function ButtonDemo() {
   return (
     <>
     {buttonSizes.map((size) => (
-      <Row key={size} label={size === "default" ? "Default" : size === "sm" ? "Small" : "Large"}>
+      <Row key={size} label={sizeNames[size]}>
         {buttonVariants.map(({ variant, name }) => (
           <Button key={variant} variant={variant} size={size}>
             {name}

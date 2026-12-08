@@ -39,11 +39,17 @@
   }
 }
 
+/* The fonts, with a full stack under each: the root layout loads Inter on
+   --font-sans and Geist Mono on --font-geist-mono (init adds both), and
+   either one missing falls back to the system's own sans or mono. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono, ui-monospace), ui-monospace, monospace;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);

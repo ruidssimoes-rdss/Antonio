@@ -6,6 +6,7 @@ import { foundations } from "@/app/foundations/foundations"
 import { add, addCommand, install, pieceItem, siteUrl } from "@/app/get-started/install"
 import { splitImports } from "@/app/library/prompt"
 import { pieces } from "@/app/library/pieces"
+import { importedComponents } from "@/app/library/props"
 import { behaviours, usedByLinks } from "@/app/motion/motion"
 import { patternMarkdown, patterns } from "@/app/patterns/patterns"
 
@@ -14,6 +15,28 @@ type Section = (typeof sections)[number]
 
 const fence = (language: string, code: string) => `\`\`\`${language}\n${code}\n\`\`\``
 const languageOf = (code: string) => (/^import |className=|<[A-Z]/m.test(code) ? "tsx" : "css")
+
+// The props tables, as on the page: one per imported component with props
+// of its own, read from the source.
+function propsMarkdown(code: string) {
+  const cell = (text: string) => text.replace(/\|/g, "\\|")
+  const tables = importedComponents(code)
+    .filter(({ component }) => component.props.length > 0)
+    .map(({ component }) =>
+      [
+        `### ${component.name}`,
+        "",
+        "| Prop | Type | Default | What it does |",
+        "| --- | --- | --- | --- |",
+        ...component.props.map(
+          (prop) =>
+            `| \`${prop.name}\`${prop.required ? " (required)" : ""} | \`${cell(prop.type)}\` | ${prop.default ? `\`${cell(prop.default)}\`` : ""} | ${cell(prop.description)} |`
+        ),
+        component.also ? `\nAlso takes the props of \`${component.also}\`.` : "",
+      ].join("\n")
+    )
+  return tables.length ? `## Props\n\n${tables.join("\n\n")}` : ""
+}
 
 function pieceMarkdown(slug: string) {
   const piece = pieces.find((entry) => entry.slug === slug)
@@ -28,6 +51,7 @@ function pieceMarkdown(slug: string) {
     imports ? `## Import\n\n${fence("tsx", imports)}` : "",
     `## Use\n\n${piece.use.map((line) => `- ${line}`).join("\n")}`,
     sample ? `## Example\n\n${fence("tsx", sample)}` : "",
+    propsMarkdown(piece.code),
     `Page: ${siteUrl}/library/${piece.slug}`,
   ]
 }

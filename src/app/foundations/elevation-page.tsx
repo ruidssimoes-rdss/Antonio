@@ -64,9 +64,9 @@ function ElevationPage() {
     <FoundationPage>
       <PageHead
         title="Surfaces"
-        intro="Flat by default. Paper for floating surfaces, a scrim for modals, glass for tooltips."
+        intro="Four surfaces. Flat by default, Paper for floating surfaces, Overlay for modals over a scrim, Glass for tooltips."
         facts={[
-          { label: "Levels", value: "Flat, Paper, Overlay" },
+          { label: "Surfaces", value: "Flat, Paper, Overlay, Glass" },
           { label: "Shadow", value: "--paper-shadow" },
           { label: "Ink", value: `antonio ${inkSteps.join(", ")}` },
         ]}
@@ -74,7 +74,7 @@ function ElevationPage() {
 
       <Section title="In a real piece">
         <ElevationRealPiece
-          lead="Four surfaces, one shadow each at most."
+          lead="Three of the four in one piece, and the thumb shadow. One shadow each at most."
           levels={[
             { mark: "flat", name: "Flat", note: `Card: a 10% ring, ${levels.flat.shadow ? "and a shadow" : "no shadow"}` },
             { mark: "paper", name: "Paper", note: "Menu: popover, its border, paper shadow" },

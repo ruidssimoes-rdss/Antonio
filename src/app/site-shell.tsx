@@ -17,7 +17,9 @@ import {
   MoreHorizontalIcon,
   type IconComponent,
 } from "@/components/icons"
-import { LayoutBentoIcon, MotionRingIcon, RocketIcon, RulerIcon } from "@/components/site-icons"
+import { GitBranchIcon, LayoutBentoIcon, MotionRingIcon, RocketIcon, RulerIcon } from "@/components/site-icons"
+import { licence, repoUrl } from "@/app/get-started/install"
+import { version } from "../../package.json"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
@@ -163,8 +165,8 @@ function PageActions({ prompt, install }: { prompt?: string; install: string }) 
 // The site's frame is App Shell's Strip, as an app would use it: the top
 // strip (the mark, the fold button, the breadcrumb, Search and the theme
 // switch), the six sections as a tree with their pages, folded a rail of
-// their icons with each section's pages on hover, Changelog and Credits at
-// the foot. The
+// their icons with each section's pages on hover, Changelog (with the
+// release), Credits (with the licence) and the source at the foot. The
 // page's own actions (Copy prompt, Install, the Library's filter) sit in the
 // panel's top row, portalled from the page into its end.
 function SiteShell({ sections, children }: { sections: SiteSection[]; children: ReactNode }) {
@@ -220,12 +222,19 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
             icon: HistoryIcon,
             href: "/changelog",
             active: pathname === "/changelog",
+            count: version,
           },
           {
             label: "Credits",
             icon: AwardIcon,
             href: "/credits",
             active: pathname === "/credits",
+            count: licence.name,
+          },
+          {
+            label: "Source",
+            icon: GitBranchIcon,
+            href: repoUrl,
           },
         ]}
         linkComponent={Link}

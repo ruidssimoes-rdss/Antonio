@@ -16,10 +16,11 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.0.0",
+    "release": "3.2.0",
     "changes": [
       {
         "date": "2026-12-06",
+        "version": "3.1.0",
         "kind": "New",
         "text": "One tick per page (`6px` by `4px`, current `10px` by `6px`) for done, current, upcoming and marked pages, each a button that jumps to its page; groups past 40 pages."
       }

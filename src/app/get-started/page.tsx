@@ -9,7 +9,7 @@ import { PageTransition } from "@/app/page-transition"
 import { latestRelease } from "@/lib/changelog"
 
 import { Commands } from "./commands"
-import { add, install, siteUrl } from "./install"
+import { add, install, requirementsLine, siteUrl } from "./install"
 
 export const metadata: Metadata = {
   title: "Get started",
@@ -30,6 +30,7 @@ function Release({ hidden = false }: { hidden?: boolean }) {
   return (
     <p aria-hidden={hidden || undefined} className={cn("text-xs text-muted-foreground", hidden && "invisible")}>
       <span>
+        {latest.version && `${latest.version}. `}
         {latest.text}
       </span>{" "}
       <span className="font-medium whitespace-nowrap">
@@ -70,9 +71,14 @@ function Hero() {
               <Commands title="Prompt for your agent" lines={[agentPrompt]} prompt className="min-w-0" />
               <Commands title="Or run it yourself" lines={[...install.setup, install.example]} className="min-w-0" />
             </div>
-            <p className="text-xs text-muted-foreground">
-              <Link href="/get-started/install">Full install guide</Link>: brand, updates and options
-            </p>
+            <div className="flex flex-col gap-2 text-xs text-muted-foreground">
+              <p>
+                {requirementsLine} <Link href="/get-started/install#requirements">Requirements</Link>
+              </p>
+              <p>
+                <Link href="/get-started/install">Full install guide</Link>: brand, updates and options
+              </p>
+            </div>
           </div>
           <Release />
         </div>

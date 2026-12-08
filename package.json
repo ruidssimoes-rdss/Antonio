@@ -1,6 +1,6 @@
 {
   "name": "antonio",
-  "version": "3.0.0",
+  "version": "3.2.0",
   "private": true,
   "license": "MIT",
   "description": "António, a component library for calm product UI, and its site.",
@@ -11,7 +11,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "prebuild": "npm run registry:build && node scripts/routes.mjs",
+    "prebuild": "npm run registry:build && node scripts/routes.mjs && node scripts/props.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint && node scripts/check-rules.mjs",

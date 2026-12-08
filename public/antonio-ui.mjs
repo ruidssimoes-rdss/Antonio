@@ -479,19 +479,54 @@ async function typeErrors() {
 
 // ---------- init ----------
 
+// What António needs, checked all at once before anything is written, so
+// an app that misses two things hears about both in one run. The same list
+// as the Requirements on the site (get-started/install#requirements).
+const requirementsUrl = `${site}/get-started/install#requirements`
+
+function versionAtLeast(version, [major, minor = 0]) {
+  const [a, b] = String(version).split(".").map(Number)
+  return a > major || (a === major && b >= minor)
+}
+
+function requirementProblems(pkg, base, entry) {
+  const problems = []
+  if (!versionAtLeast(process.versions.node, [20, 18])) {
+    problems.push(`Node 20.18 or newer. This is Node ${process.versions.node}.`)
+  }
+  const next = majorOf(dependencyVersion(pkg, "next"))
+  if (next === null) {
+    problems.push("next 15 or newer with the App Router, in package.json. António's pieces are written for it; other frameworks and bundlers are not supported.")
+  } else if (next < 15) {
+    problems.push(`next 15 or newer. This app has ${dependencyVersion(pkg, "next")}.`)
+  } else if (!layoutFile()) {
+    problems.push("The App Router: a root layout at app/layout.tsx or src/app/layout.tsx. The pages router alone is not supported.")
+  }
+  const react = majorOf(dependencyVersion(pkg, "react"))
+  if (react === null) problems.push("react 19 in package.json.")
+  else if (react < 19) problems.push(`react 19. This app has ${dependencyVersion(pkg, "react")}.`)
+  const tailwind = majorOf(dependencyVersion(pkg, "tailwindcss"))
+  if (tailwind !== 4) problems.push(`tailwindcss 4 in package.json. This app has ${dependencyVersion(pkg, "tailwindcss") ?? "none"}.`)
+  if (!existsSync(at("tsconfig.json"))) problems.push("TypeScript: a tsconfig.json. The pieces are .tsx files.")
+  else if (base === null) problems.push('The "@/" import alias. In tsconfig.json, under compilerOptions: "paths": { "@/*": ["./src/*"] } (or "./*" without a src folder).')
+  if (tailwind === 4 && !entry) problems.push('A CSS file with @import "tailwindcss" (like src/app/globals.css). António\'s theme is imported from there.')
+  return problems
+}
+
 async function init() {
   const pkg = packageJson()
   say("Setting up António\n")
 
-  // 1. What the app is.
-  const tailwind = majorOf(dependencyVersion(pkg, "tailwindcss"))
-  if (tailwind !== 4) stop(`António needs tailwindcss 4 in package.json. This app has ${dependencyVersion(pkg, "tailwindcss") ?? "none"}.`)
-  if (!dependencyVersion(pkg, "react")) stop("António's pieces are React components, and this app has no react in package.json.")
+  // 1. What the app is: every requirement, checked before anything is written.
   const base = baseDir()
-  if (base === null) stop('António\'s pieces import from "@/...". Add the alias to tsconfig.json: "paths": { "@/*": ["./src/*"] } (or "./*" without a src folder).')
   let config = readConfig()
   const entry = cssEntry(config)
-  if (!entry) stop('Found no CSS file with @import "tailwindcss" (like src/app/globals.css). António\'s theme is imported from there.')
+  const problems = requirementProblems(pkg, base, entry)
+  if (problems.length) {
+    stop(
+      `Nothing was written. This app is missing what António needs:\n${problems.map((line) => `  - ${line}`).join("\n")}\n\nEvery requirement, and how to start a new app that has them: ${requirementsUrl}`
+    )
+  }
   const next = majorOf(dependencyVersion(pkg, "next"))
   const fresh = !config
   step(`Found the app, its main CSS file ${entry}${fresh ? "" : " and its components.json"}`)
@@ -532,8 +567,9 @@ async function init() {
     await mustRun(`Installing what the theme imports, with ${pm.name}: ${missing.join(", ")}`, pm.name, [...pm.add, ...missing])
   }
 
-  // 4. The font, once: Inter on --font-sans in the root layout.
-  if (next) addFont()
+  // 4. The fonts, once: Inter on --font-sans and Geist Mono on
+  // --font-geist-mono in the root layout.
+  addFont()
 
   // 5. The theme: its own file, imported once.
   await writeTheme(config, entry)
@@ -586,31 +622,46 @@ async function writeTheme(config, entry) {
   }
 }
 
-// Inter on --font-sans: one import, one line and the variable on <html>,
-// beside whatever the layout already has. Never run twice.
+// The fonts: Inter on --font-sans for text and Geist Mono on
+// --font-geist-mono for code, each one import line, one const and its
+// variable on <html>, beside whatever the layout already has. A font the
+// layout already loads is left alone, so running again changes nothing.
+// Without them the theme falls back to the system's own sans and mono.
+const fonts = [
+  { name: "Inter", call: "Inter", local: "inter", variable: "--font-sans" },
+  { name: "Geist Mono", call: "Geist_Mono", local: "geistMono", variable: "--font-geist-mono" },
+]
+
 function addFont() {
   const layout = layoutFile()
-  if (!layout) return note("No root layout found: load Inter on --font-sans yourself.")
+  if (!layout) return note("No root layout found: load Inter on --font-sans and Geist Mono on --font-geist-mono yourself.")
   let source = read(layout)
-  if (/\bInter\b/.test(source)) return step("Inter is already in the root layout")
+  const wanted = fonts.filter(({ call, variable }) => !new RegExp(`\\b${call}\\b`).test(source) && !source.includes(`"${variable}"`))
+  if (wanted.length === 0) return step("The fonts are already in the root layout")
   const html = source.match(/<html\b[^>]*>/)
-  if (!html) return attention.push(`${layout} has no <html> element: load Inter on --font-sans there yourself.`)
+  if (!html) return attention.push(`${layout} has no <html> element: load ${wanted.map(({ name, variable }) => `${name} on ${variable}`).join(" and ")} there yourself.`)
+  const variables = wanted.map(({ local }) => `\${${local}.variable}`).join(" ")
   let tag = html[0]
   const literal = tag.match(/className="([^"]*)"/)
   const template = tag.match(/className=\{`([^`]*)`\}/)
   const expression = tag.match(/className=\{([^}]*(?:\([^)]*\))?[^}]*)\}/)
-  if (literal) tag = tag.replace(literal[0], `className={\`\${inter.variable} ${literal[1]}\`}`)
-  else if (template) tag = tag.replace(template[0], `className={\`\${inter.variable} ${template[1]}\`}`)
-  else if (expression) tag = tag.replace(expression[0], `className={\`\${inter.variable} \${${expression[1]}}\`}`)
-  else tag = tag.replace(/<html\b/, "<html className={inter.variable}")
+  if (literal) tag = tag.replace(literal[0], `className={\`${variables} ${literal[1]}\`}`)
+  else if (template) tag = tag.replace(template[0], `className={\`${variables} ${template[1]}\`}`)
+  else if (expression) tag = tag.replace(expression[0], `className={\`${variables} \${${expression[1]}}\`}`)
+  else tag = tag.replace(/<html\b/, `<html className={\`${variables}\`}`)
   source = source.replace(html[0], tag)
   const imports = [...source.matchAll(/^import[^;]*;?\s*$/gm)]
   const last = imports.at(-1)
   const end = last ? last.index + last[0].length : 0
   const semi = /;\s*$/m.test(last?.[0] ?? ";") ? ";" : ""
-  source = `${source.slice(0, end)}\nimport { Inter } from "next/font/google"${semi}\n\nconst inter = Inter({ subsets: ["latin"], variable: "--font-sans" })${semi}\n${source.slice(end)}`
+  const lines = [
+    `import { ${wanted.map(({ call }) => call).join(", ")} } from "next/font/google"${semi}`,
+    "",
+    ...wanted.map(({ call, local, variable }) => `const ${local} = ${call}({ subsets: ["latin"], variable: "${variable}" })${semi}`),
+  ]
+  source = `${source.slice(0, end)}\n${lines.join("\n")}\n${source.slice(end)}`
   write(layout, source)
-  step(`Added Inter to ${layout}`)
+  step(`Added ${wanted.map(({ name }) => name).join(" and ")} to ${layout}`)
 }
 
 async function writeCheck() {
