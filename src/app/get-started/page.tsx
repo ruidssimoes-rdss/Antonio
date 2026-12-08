@@ -73,7 +73,7 @@ function Hero() {
             </div>
             <div className="flex flex-col gap-2 text-xs text-muted-foreground">
               <p>
-                {requirementsLine} <Link href="/get-started/install#requirements">Requirements</Link>
+                <Link href="/get-started/install#requirements">Requirements</Link>: {requirementsLine.replace(/^Needs /, "")}
               </p>
               <p>
                 <Link href="/get-started/install">Full install guide</Link>: brand, updates and options

@@ -115,7 +115,7 @@ function PropsTable({ component }: { component: Component }) {
                   {prop.required && <span className="text-muted-foreground"> (required)</span>}
                 </Mono>
               </TableCell>
-              <TableCell className="max-w-72 py-3 whitespace-normal">
+              <TableCell className="min-w-48 max-w-80 py-3 whitespace-normal">
                 <Mono className="break-words text-muted-foreground">{prop.type}</Mono>
               </TableCell>
               <TableCell className="py-3">{prop.default ? <Mono className="text-muted-foreground">{prop.default}</Mono> : null}</TableCell>

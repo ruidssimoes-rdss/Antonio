@@ -107,7 +107,7 @@ function Requirements() {
             Other frameworks and bundlers are not supported. <C>init</C> checks every requirement first; if any is
             missing, it lists them all and writes nothing. A new app with all of them:
           </p>
-          <Commands title="New app" lines={[newApp]} />
+          <Commands title="New app" lines={[newApp]} wrap />
         </div>
       </div>
     </section>

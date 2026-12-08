@@ -206,7 +206,7 @@
      "name": "size",
      "type": "\"default\" | \"sm\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
     }
    ],
@@ -263,7 +263,7 @@
      "name": "variant",
      "type": "\"default\" | \"destructive\" | \"warning\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     }
    ],
@@ -593,7 +593,7 @@
      "name": "size",
      "type": "\"default\" | \"sm\" | \"xs\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
     },
     {
@@ -620,7 +620,7 @@
      "name": "variant",
      "type": "\"icon\" | \"image\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"icon\""
     }
    ],
@@ -729,7 +729,7 @@
      "name": "size",
      "type": "\"default\" | \"sm\" | \"lg\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
     }
    ],
@@ -775,7 +775,7 @@
      "name": "variant",
      "type": "\"default\" | \"secondary\" | \"destructive\" | \"outline\" | \"ghost\" | \"link\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     },
     {
@@ -834,7 +834,7 @@
      "name": "size",
      "type": "keyof typeof sizes",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
     },
     {
@@ -863,7 +863,7 @@
      "name": "size",
      "type": "keyof typeof sizes",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
     },
     {
@@ -956,7 +956,7 @@
      "name": "variant",
      "type": "\"default\" | \"secondary\" | \"muted\" | \"tinted\" | \"outline\" | \"ghost\" | \"destructive\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     },
     {
@@ -1035,14 +1035,14 @@
      "name": "variant",
      "type": "\"default\" | \"outline\" | \"secondary\" | \"ghost\" | \"destructive\" | \"link\" | \"chip\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     },
     {
      "name": "size",
      "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
     },
     {
@@ -1102,7 +1102,7 @@
      "name": "size",
      "type": "\"default\" | \"sm\" | \"compact\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
     },
     {
@@ -1572,14 +1572,14 @@
      "name": "variant",
      "type": "\"default\" | \"destructive\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     },
     {
      "name": "size",
      "type": "\"default\" | \"sm\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
     }
    ],
@@ -1646,7 +1646,7 @@
      "name": "variant",
      "type": "\"default\" | \"added\" | \"removed\" | \"highlighted\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     }
    ],
@@ -1992,7 +1992,7 @@
      "name": "variant",
      "type": "\"default\" | \"destructive\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     }
    ],
@@ -3077,7 +3077,7 @@
      "name": "variant",
      "type": "\"default\" | \"destructive\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     }
    ],
@@ -3135,7 +3135,7 @@
      "name": "variant",
      "type": "\"default\" | \"destructive\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     }
    ],
@@ -3180,7 +3180,7 @@
      "name": "size",
      "type": "EmptySize",
      "required": false,
-     "description": ""
+     "description": "Which of the piece's sizes it takes."
     }
    ],
    "also": "<div>"
@@ -3197,7 +3197,7 @@
      "name": "variant",
      "type": "\"default\" | \"icon\" | \"tile\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     },
     {
@@ -3238,7 +3238,7 @@
      "name": "size",
      "type": "\"panel\" | \"page\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"panel\""
     },
     {
@@ -3264,7 +3264,7 @@
      "name": "variant",
      "type": "\"icon\" | \"plain\" | \"tile\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"icon\""
     }
    ],
@@ -3294,7 +3294,7 @@
      "name": "variant",
      "type": "\"legend\" | \"label\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"legend\""
     }
    ],
@@ -3444,7 +3444,7 @@
      "name": "size",
      "type": "number",
      "required": true,
-     "description": ""
+     "description": "Which of the piece's sizes it takes."
     },
     {
      "name": "progress",
@@ -3525,7 +3525,7 @@
      "name": "size",
      "type": "\"sm\" | \"default\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"sm\""
     }
    ],
@@ -3919,7 +3919,7 @@
      "name": "size",
      "type": "\"title\" | \"body\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"body\""
     },
     {
@@ -4015,7 +4015,7 @@
      "name": "size",
      "type": "\"xs\" | \"sm\" | \"icon-xs\" | \"icon-sm\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"xs\""
     },
     {
@@ -4258,7 +4258,7 @@
      "name": "variant",
      "type": "\"default\" | \"outline\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     }
    ],
@@ -4282,14 +4282,14 @@
      "name": "variant",
      "type": "\"default\" | \"outline\" | \"muted\" | \"destructive\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     },
     {
      "name": "size",
      "type": "\"default\" | \"sm\" | \"xs\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
     }
    ],
@@ -4302,7 +4302,7 @@
      "name": "variant",
      "type": "\"default\" | \"icon\" | \"image\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     }
    ],
@@ -4398,7 +4398,7 @@
      "name": "variant",
      "type": "keyof typeof linkVariants",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"inline\""
     },
     {
@@ -4420,7 +4420,7 @@
      "name": "variant",
      "type": "\"default\" | \"separator\" | \"border\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     }
    ],
@@ -4718,7 +4718,7 @@
      "name": "size",
      "type": "\"sm\" | \"default\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
     }
    ],
@@ -5161,7 +5161,7 @@
      "name": "size",
      "type": "PageHeaderSize",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"page\""
     },
     {
@@ -5204,7 +5204,7 @@
      "name": "size",
      "type": "\"default\" | \"heading\" | \"display\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
     },
     {
@@ -5798,7 +5798,7 @@
      "name": "size",
      "type": "\"default\" | \"sm\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
     }
    ],
@@ -6436,7 +6436,7 @@
      "name": "size",
      "type": "\"default\" | \"sm\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
     },
     {
@@ -6497,7 +6497,7 @@
      "name": "size",
      "type": "\"sm\" | \"default\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
     }
    ],
@@ -6762,7 +6762,7 @@
      "name": "variant",
      "type": "\"sidebar\" | \"floating\" | \"inset\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"sidebar\""
     },
     {
@@ -6901,14 +6901,14 @@
      "name": "variant",
      "type": "\"default\" | \"outline\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     },
     {
      "name": "size",
      "type": "\"default\" | \"sm\" | \"lg\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
     }
    ],
@@ -6968,7 +6968,7 @@
      "name": "size",
      "type": "\"sm\" | \"md\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"md\""
     },
     {
@@ -7061,7 +7061,7 @@
      "name": "variant",
      "type": "SpinnerVariant",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"dots\""
     }
    ],
@@ -7398,7 +7398,7 @@
      "name": "size",
      "type": "\"sm\" | \"default\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
     }
    ],
@@ -7544,7 +7544,7 @@
      "name": "variant",
      "type": "\"default\" | \"line\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     }
    ],
@@ -7638,13 +7638,13 @@
      "name": "variant",
      "type": "keyof typeof textVariants",
      "required": false,
-     "description": ""
+     "description": "Which of the piece's looks it takes."
     },
     {
      "name": "size",
      "type": "\"default\" | \"display\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
     },
     {
@@ -7992,14 +7992,14 @@
      "name": "variant",
      "type": "\"default\" | \"outline\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     },
     {
      "name": "size",
      "type": "\"default\" | \"sm\" | \"lg\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
     }
    ],
@@ -8014,7 +8014,7 @@
      "name": "variant",
      "type": "\"default\" | \"dock\"",
      "required": false,
-     "description": "",
+     "description": "Which of the piece's looks it takes.",
      "default": "\"default\""
     }
    ],
@@ -8027,7 +8027,7 @@
      "name": "size",
      "type": "\"default\" | \"icon\"",
      "required": false,
-     "description": ""
+     "description": "Which of the piece's sizes it takes."
     },
     {
      "name": "tooltip",

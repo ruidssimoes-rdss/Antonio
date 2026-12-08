@@ -57,11 +57,14 @@ function Commands({
   title,
   lines,
   prompt = false,
+  wrap = false,
   className,
 }: {
   title: string
   lines: string[]
   prompt?: boolean
+  // Wraps a line too long for its box instead of scrolling it.
+  wrap?: boolean
   className?: string
 }) {
   const [manager, setManager] = useManager()
@@ -92,7 +95,7 @@ function Commands({
           <CodeBlockCopyButton value={value} />
         </CodeBlockActions>
       </CodeBlockHeader>
-      <CodeBlockContent wrap={prompt}>{value}</CodeBlockContent>
+      <CodeBlockContent wrap={prompt || wrap}>{value}</CodeBlockContent>
     </CodeBlock>
   )
 }

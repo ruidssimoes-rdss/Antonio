@@ -239,6 +239,8 @@ function componentsIn(file) {
 // above them: the same meaning everywhere, so one line each.
 const shared = {
   className: "Classes added to the piece's outer element.",
+  variant: "Which of the piece's looks it takes.",
+  size: "Which of the piece's sizes it takes.",
   children: "The content.",
   "aria-label": "The name read out by screen readers when there is no visible label.",
   disabled: "Turns the control off: it cannot be focused or changed.",
