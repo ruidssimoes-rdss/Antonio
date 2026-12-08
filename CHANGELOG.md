@@ -14,6 +14,7 @@ Installer 0.3.0
 
 ### Updated
 
+- **Glass Mark**: Now drawn in about 3,200 dots, one grey per pill. The pointer pushes them and they spring home; a press throws them out and they gather back into the mark. Same props as before.
 - **Rules**: Rule 13, One page skeleton: every page keeps the top row, no title in the panel, only the page's buttons in the top row, one gutter, sections `40px` apart, reading text in one `600px` column centred in the page and full-width stages. The checklist and the agent skill have the step too.
 - **Site**: Every page now follows rule 13. Content starts at the same height on every page, the panel's padding is 5% of the window from `768px` (`96px` at `1920px`, `72px` at `1440px`), Changelog, Credits and Rules sit in one centred `600px` column instead of their own padding, and Blocks and Patterns have Grid or List.
 - **Library**: Pieces are grouped as in the sidebar, tiles show only the name, and each piece has one stage that fills the panel, one demo at a time, picked from a menu in the top row beside the width and code controls, Copy prompt and Install.

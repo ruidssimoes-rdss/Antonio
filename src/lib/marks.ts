@@ -82,6 +82,10 @@ const topStrip = (kind: MarkKind, pages: string[]): Mark[] =>
 // Table, Document Viewer and Right panels already carry a 3.0.0 mark.
 // Patterns as a catalogue, 6 Dec 2026, shipping with 3.0.0: a page per
 // pattern, the rules on a page of their own.
+// The Glass Mark drawn in dots, 8 Dec 2026.
+const dotMark = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-08", release }))
+
 const catalogue = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-06", release: "3.0.0" }))
 
@@ -195,6 +199,7 @@ const marks: Mark[] = [
     "patterns/unsaved-changes",
     "patterns/review-agent-work",
   ]),
+  ...dotMark("updated", ["library/glass-mark"]),
 ]
 
 

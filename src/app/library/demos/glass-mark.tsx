@@ -2,8 +2,8 @@ import { GlassMark } from "@/components/ui/glass-mark"
 
 import { Row } from "./row"
 
-// As a hero picture: the mark fills its share of a big box and follows the
-// pointer. Then the sizes, and still.
+// As a hero picture: the mark fills its share of a big box, the pointer
+// pushes its dots and a press scatters them. Then the sizes, and still.
 function GlassMarkDemo() {
   return (
     <>

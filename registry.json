@@ -1138,7 +1138,7 @@
       "name": "glass-mark",
       "type": "registry:ui",
       "title": "Glass Mark",
-      "description": "António's mark as five lit glass pills with slow weather inside, and a light that follows the pointer.",
+      "description": "António's mark drawn in dots that the pointer pushes and a press scatters; they spring back into the mark.",
       "dependencies": [
         "cn@^0.5.2"
       ],

@@ -2018,19 +2018,20 @@ import { Input } from "@/components/ui/input"
     name: "Glass Mark",
     group: "Ambient",
     icon: PrismLightIcon,
-    description: "António's mark as five lit glass pills with slow weather inside, and a light that follows the pointer.",
+    description: "António's mark drawn in dots that the pointer pushes and a press scatters; they spring back into the mark.",
     Demo: GlassMarkDemo,
     code: `import { GlassMark } from "@/components/ui/glass-mark"
 
 // Fills its box and centres the mark, about a third of the box.
 <GlassMark className="aspect-video w-full" />
 
-// A set size in px; speed 0 holds it still.
+// A set size in px; speed 0 holds it still. interactive={false} leaves the
+// pointer alone.
 <GlassMark size={96} className="size-48" />
 <GlassMark speed={0} interactive={false} className="size-48" />`,
     use: [
       "One per screen, as the picture in a hero or the docs home. It moves from load, like the Orb.",
-      "Its colours are the mark's: --logo-1 to --logo-5, with the page and the ink for light and shade, Day and Night.",
+      "Its colours are the mark's: --logo-1 to --logo-5, one grey per pill, Day and Night.",
       "Never as a loading state: use Spinner.",
     ],
   },

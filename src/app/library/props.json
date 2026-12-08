@@ -3744,7 +3744,7 @@
      "name": "interactive",
      "type": "boolean",
      "required": false,
-     "description": "The light follows the pointer and the weather stirs under it.",
+     "description": "The pointer pushes the dots and a press scatters them.",
      "default": "true"
     },
     {
