@@ -1,5 +1,7 @@
 "use client"
 
+import { SpecChip } from "@/app/foundations/spec-chip"
+
 import * as React from "react"
 
 import { AiSparkleFilledIcon, TerminalIcon } from "@/components/icons"
@@ -100,4 +102,25 @@ function Commands({
   )
 }
 
-export { Commands }
+// The package manager switch on its own, for a section's label row: every
+// command chip and block on the page follows it.
+function ManagerSwitch() {
+  const [manager, setManager] = useManager()
+  return (
+    <SegmentedControl size="sm" aria-label="Package manager" value={manager} onValueChange={(next) => setManager(next as Manager)}>
+      {managers.map((name) => (
+        <SegmentedControlItem key={name} value={name}>
+          {name}
+        </SegmentedControlItem>
+      ))}
+    </SegmentedControl>
+  )
+}
+
+// One command as a specimen row's chip, in the chosen package manager.
+function CommandChip({ line }: { line: string }) {
+  const [manager] = useManager()
+  return <SpecChip value={forManager(line, manager)} />
+}
+
+export { CommandChip, Commands, ManagerSwitch }

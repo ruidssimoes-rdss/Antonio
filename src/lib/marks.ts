@@ -108,6 +108,11 @@ const appAsks = (kind: MarkKind, pages: string[]): Mark[] =>
 const tour = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-08", release }))
 
+// Foundations on the specimen list, Type in five pages, the install guide
+// and Curves and timings on the same list, 8 Dec 2026, in the current release.
+const specimenLists = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-08", release }))
+
 const marks: Mark[] = [
   // The 3.0.0 cleanup: Questionnaire becomes a block, Slide to Confirm a
   // Motion study, Popup is Inline Select; Slider takes the range gap,
@@ -192,6 +197,28 @@ const marks: Mark[] = [
     "foundations/day-and-night",
   ]),
   ...tour("new", ["library/tour"]),
+  ...specimenLists("new", [
+    "foundations/faces",
+    "foundations/text",
+    "foundations/headings",
+    "foundations/figures",
+    "foundations/code",
+  ]),
+  ...specimenLists("updated", [
+    "foundations/colour",
+    "foundations/day-and-night",
+    "foundations/icons",
+    "foundations/selection",
+    "foundations/size",
+    "foundations/spacing",
+    "foundations/corners",
+    "foundations/layout",
+    "foundations/surfaces",
+    "foundations/states",
+    "foundations/focus",
+    "get-started/install",
+    "motion/curves-and-timings",
+  ]),
   ...catalogue("new", [
     "patterns/list",
     "patterns/record",

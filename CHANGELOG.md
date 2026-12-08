@@ -4,6 +4,7 @@ What changed in António, newest first.
 
 ## 8 December 2026
 
+Version 3.7.0
 Version 3.6.0
 Version 3.5.0
 Version 3.4.0
@@ -12,6 +13,7 @@ Installer 0.3.0
 
 ### New
 
+- **Foundations**: Type is now five pages, Faces, Text, Headings, Figures and Code, in their own Type group. The old Type address opens Text.
 - **Tour**: a guided walk through a screen, one step at a time. Each step is a `320px` card on the popover paper pointing at a part of the screen, with the scrim over the rest and a cut-out ring round the part. A step with no target, or a hidden one, sits in the middle. Esc skips, the arrows go back and next, and below `768px` the card docks to the bottom. Every label is a prop.
 - **Icons**: `CircleHelpIcon`, a question mark in a circle, for Help.
 - **Theme**: New roles for the colour profile: `--sunken` wells with `--on-sunken` for what sits in them, hover and press steps for Primary and filled controls, `--disabled` and `--disabled-foreground`, `--border-subtle`, and a tint and edge for each status colour and for cobalt (`--success-subtle`, `--destructive-border` and so on). Button, Badge and Tabs use them. Transparent controls hover at 6% in Day and 11% in Night, the Night panel is `#111111` and the dialog backdrop is deeper (40% Day, 60% Night).
@@ -27,6 +29,13 @@ Installer 0.3.0
 - **Theme**: A new colour profile. The greys are neutral. Fills, hovers and borders are see-through black in Day and white in Night, so they sit cleanly on any surface. In Night, App Shell's panel sits on a near-black frame (`#050505`), the Night page is `#0b0b0b` and Night text goes up to `#efefef`. Red, green and amber are redrawn, each at 4.5:1 or more as text.
 - **App Shell**: `gutter="fluid"` pads the panel 5% of the window, from `24px` to `96px`.
 - **Foundations**: Each page opens on its content instead of a title; section captions sit under their heads; every stage has `12px` corners and `32px` padding.
+- **Foundations**: Every page is a set of specimen lists in one centred `768px` column: the specimen on the left, its prop, class and size on the right, click a chip to copy it. Colour shows its roles as tiles, then contrast. Every page ends with its rules.
+- **Install guide**: Requirements, commands, notes, brand and agent files as specimen lists. The package manager switch sits on the Commands label.
+- **Curves and timings**: The curves and the five durations are listed under the stage, with their classes.
+
+### Fixed
+
+- **Foundations**: Type and Size showed wrong values (`NaN`, `14/20`) after the fonts moved into their own theme block.
 
 ## 7 December 2026
 

@@ -83,7 +83,10 @@ function readTheme() {
   const dayBody = blockBody(css, ":root,\n.light")
   const nightBody = blockBody(css, ".dark")
   const scaleBody = blockBody(css, ":root")
-  const typeBody = blockBody(css, "@theme")
+  // The plain @theme blocks, found by what they hold (the fonts' block sits
+  // first since 8 Dec, so order alone would read the wrong one).
+  const themeBodies = blockBodies(css, "@theme")
+  const typeBody = themeBodies.find((body) => body.includes("--text-xs:")) ?? ""
   const inlineBody = blockBody(css, "@theme inline")
 
   const scale = Object.entries(variables(scaleBody))
@@ -91,7 +94,7 @@ function readTheme() {
     .map(([name, hex]) => ({ step: name.slice("antonio-".length), hex: hex.toLowerCase() }))
 
   const day = variables(dayBody)
-  const sizes = variables(blockBodies(css, "@theme")[1] ?? "")
+  const sizes = variables(themeBodies.find((body) => body.includes("--size-row:")) ?? "")
   const inline = variables(inlineBody)
   // Every length the pages show, in px: the radius steps (which read
   // --radius), the sizes, and the breakpoints from the default theme.

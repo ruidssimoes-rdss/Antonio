@@ -4,6 +4,7 @@ import {
   CircleDashedIcon,
   CircleDotIcon,
   GridViewIcon,
+  HashIcon,
   LayersIcon,
   MoonIcon,
   PaletteIcon,
@@ -13,7 +14,9 @@ import {
 import {
   ButtonIcon,
   CheckboxCheckedIcon,
+  CodeIcon,
   CropRatioIcon,
+  HeadingIcon,
   HorizontalRuleIcon,
   LayoutDashboardIcon,
 } from "@/components/site-icons"
@@ -32,25 +35,16 @@ import {
   StatesArt,
   TypeArt,
 } from "./art"
-import { ColourPage } from "./colour-page"
-import { CornersPage } from "./corners-page"
-import { FocusPage } from "./focus-page"
-import { LayoutPage } from "./layout-page"
-import { MarksPage } from "./marks-page"
-import { SizePage } from "./size-page"
-import { SpacingPage } from "./spacing-page"
-import { StatesPage } from "./states-page"
+import { ColourPage, CornersPage, SizePage, SpacingPage } from "./spec-pages"
+import { DayAndNightPage, FocusPage, IconsPage, LayoutPage, SelectionPage, StatesPage, SurfacesPage } from "./spec-pages-more"
+import { CodePage, FacesPage, FiguresPage, HeadingsPage, TextPage } from "./type-pages"
 import { spacingCode } from "./spacing-values"
-import { IconsPage } from "./icons-page"
-import { ElevationPage } from "./elevation-page"
-import { DayAndNightPage } from "./day-and-night-page"
 import { theme } from "./theme"
-import { TypePage, typeSizeCount } from "./type-page"
 
-type FoundationGroup = "Visual" | "Geometry" | "Interaction"
+type FoundationGroup = "Visual" | "Type" | "Geometry" | "Interaction"
 
 // The sidebar and overview order, by layer.
-const foundationGroups: FoundationGroup[] = ["Visual", "Geometry", "Interaction"]
+const foundationGroups: FoundationGroup[] = ["Visual", "Type", "Geometry", "Interaction"]
 
 type Foundation = {
   slug: string
@@ -59,7 +53,7 @@ type Foundation = {
   icon: IconComponent
   why: string
   Art: ComponentType
-  // The page: head, sections and all, from page-parts.tsx.
+  // The page: sections of specimen lists, from spec-list.tsx.
   Page: ComponentType
   code: string
 }
@@ -141,16 +135,6 @@ const foundations: Foundation[] = [
     code: dayAndNightCode,
   },
   {
-    slug: "type",
-    group: "Visual",
-    name: "Type",
-    icon: TypeIcon,
-    why: `Inter in ${typeSizeCount()} sizes, Geist Mono for code. 400 and 500.`,
-    Art: TypeArt,
-    Page: TypePage,
-    code: code.type,
-  },
-  {
     slug: "icons",
     group: "Visual",
     name: "Icons",
@@ -167,8 +151,58 @@ const foundations: Foundation[] = [
     icon: CheckboxCheckedIcon,
     why: "Checkbox, Radio and Switch.",
     Art: MarksArt,
-    Page: MarksPage,
+    Page: SelectionPage,
     code: marksCode,
+  },
+  {
+    slug: "faces",
+    group: "Type",
+    name: "Faces",
+    icon: TypeIcon,
+    why: "Inter for text, Geist Mono for code. 400 and 500.",
+    Art: TypeArt,
+    Page: FacesPage,
+    code: code.type,
+  },
+  {
+    slug: "text",
+    group: "Type",
+    name: "Text",
+    icon: TypeIcon,
+    why: "Body 13px. Secondary text changes colour, never size.",
+    Art: TypeArt,
+    Page: TextPage,
+    code: code.type,
+  },
+  {
+    slug: "headings",
+    group: "Type",
+    name: "Headings",
+    icon: HeadingIcon,
+    why: "Five steps, all weight 500.",
+    Art: TypeArt,
+    Page: HeadingsPage,
+    code: code.type,
+  },
+  {
+    slug: "figures",
+    group: "Type",
+    name: "Figures",
+    icon: HashIcon,
+    why: "Tabular figures for counted, priced or compared values.",
+    Art: TypeArt,
+    Page: FiguresPage,
+    code: code.type,
+  },
+  {
+    slug: "code",
+    group: "Type",
+    name: "Code",
+    icon: CodeIcon,
+    why: "Geist Mono for code, tokens, keys and counts.",
+    Art: TypeArt,
+    Page: CodePage,
+    code: code.type,
   },
   {
     slug: "size",
@@ -217,7 +251,7 @@ const foundations: Foundation[] = [
     icon: LayersIcon,
     why: "Four surfaces: Flat, Paper, Overlay and Glass.",
     Art: ElevationArt,
-    Page: ElevationPage,
+    Page: SurfacesPage,
     code: elevationCode,
   },
   {

@@ -7,6 +7,7 @@ import { PieceView } from "@/app/library/piece-view"
 
 import { behaviours, getBehaviour, usedByLinks } from "../motion"
 import { MotionStage } from "../stage"
+import { TimingSpecs } from "../timing-specs"
 import { neighbours } from "@/lib/neighbours"
 
 export function generateStaticParams() {
@@ -37,6 +38,7 @@ export default async function BehaviourPage({ params }: PageProps<"/motion/[slug
       prev={prev}
       next={next}
       intro={why}
+      reference={behaviour.slug === "curves-and-timings" ? <TimingSpecs /> : undefined}
     >
       <MotionStage usedBy={usedByLinks(behaviour)} still={still}>
         <Stage />

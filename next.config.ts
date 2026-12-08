@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
     ];
     return [
       { source: "/foundations/motion", destination: "/motion/curves-and-timings", permanent: true },
+      { source: "/foundations/type", destination: "/foundations/text", permanent: true },
+      { source: "/foundations/type.md", destination: "/foundations/text.md", permanent: true },
       { source: "/foundations/marks", destination: "/foundations/selection", permanent: true },
       { source: "/foundations/marks.md", destination: "/foundations/selection.md", permanent: true },
       { source: "/foundations/elevation", destination: "/foundations/surfaces", permanent: true },

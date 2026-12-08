@@ -7,8 +7,8 @@ import { PageTransition } from "@/app/page-transition"
 import { PageActions } from "@/app/site-shell"
 
 import { foundations, getFoundation } from "../foundations"
-import { PageFoot } from "../page-parts"
-import { NeighbourKeys } from "../page-marks"
+import { NeighbourKeys, PageFoot } from "../page-foot"
+import { specColumn } from "../spec-list"
 import { neighbours } from "@/lib/neighbours"
 
 export function generateStaticParams() {
@@ -22,11 +22,9 @@ export async function generateMetadata({
   return foundation ? { title: foundation.name, description: foundation.why } : {}
 }
 
-// One Foundations page: the page's column from the top of the
-// panel, no stage and no tiles. Each page (Page) draws its own head and
-// sections with the parts in page-parts.tsx. Previous and Next at the foot.
-// Copy prompt and Install stay in the top row. The 16 on top puts the title
-// where the frames draw it, 138 down at 1440.
+// One Foundations page: the centred reading column, the page's specimen
+// lists (spec-list.tsx), Previous and Next at the foot. Copy prompt and
+// Install stay in the top row.
 export default async function FoundationRoute({ params }: PageProps<"/foundations/[slug]">) {
   const foundation = getFoundation((await params).slug)
   if (!foundation) notFound()
@@ -38,8 +36,10 @@ export default async function FoundationRoute({ params }: PageProps<"/foundation
       <div data-page-content className="mx-auto flex w-full max-w-(--size-page) flex-col gap-10 pt-4">
         <PageActions prompt={buildPrompt({ name, use: [why], code })} install={addCommand(code)} />
         <NeighbourKeys prev={prev.href} next={next.href} />
-        <Page />
-        <PageFoot prev={prev} next={next} />
+        <div className={specColumn}>
+          <Page />
+          <PageFoot prev={prev} next={next} />
+        </div>
       </div>
     </PageTransition>
   )

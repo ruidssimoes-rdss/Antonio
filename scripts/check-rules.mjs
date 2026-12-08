@@ -40,7 +40,6 @@ const tokensFile = "src/app/globals.css"
 // contains `text` is allowed.
 const allow = [
   // colour
-  { file: "src/app/foundations/day-and-night-page.tsx", text: "const pureBlackAndWhite =", rule: "colour", why: "The Day and Night page's Don't card: pure black and white shown on purpose, as the thing not to do." },
   { file: "src/components/ui/chart.tsx", text: "#", rule: "colour", why: "Stock: selectors for the colours the chart library draws with by default, so they can be replaced by tokens." },
   { file: "src/app/library/pieces.tsx", text: "#1F6F8", rule: "colour", why: "Example text: a token value typed into a field, not a colour in use." },
   { file: "src/app/library/demos/input.tsx", text: "#1F6F8", rule: "colour", why: "Example text: a token value typed into a field, not a colour in use." },
@@ -65,8 +64,6 @@ const allow = [
   { file: "src/app/motion/motion.tsx", text: "duration-700", rule: "duration", why: "The landing drum's code sample." },
   { file: "src/components/ui/input-otp.tsx", text: "duration-1000", rule: "duration", why: "Stock: the caret blink." },
   { file: "src/app/library/miniatures.tsx", text: "duration-1000", rule: "duration", why: "Stock: the caret blink, in the Input OTP miniature." },
-  // weight
-  { file: "src/app/foundations/type-page.tsx", text: "const dontLooks =", rule: "weight", why: "The Type page's Don't card: 600, 700 and 800 shown on purpose, as the thing not to do." },
   // shadow
   { file: "src/components/ui/sidebar.tsx", text: "shadow-[0_0_0_1px_var(", rule: "arbitrary", why: "Stock: the sidebar's outline variant, a 1px ring in token colours." },
   // size
