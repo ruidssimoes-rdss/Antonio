@@ -739,7 +739,7 @@ function StripSectionRow({
           <ChevronRightIcon
             aria-hidden="true"
             data-open={open || undefined}
-            className="ml-auto size-4 shrink-0 text-muted-foreground/60 transition-transform duration-quick ease-drum data-open:rotate-90 motion-reduce:transition-none"
+            className="ml-auto size-4 shrink-0 text-muted-foreground/60 transition-[rotate,color] duration-quick ease-drum data-open:rotate-90 motion-reduce:transition-none"
           />
         )}
         {hasPages && <span className="sr-only">{fill(open ? labels.sectionOpen : labels.sectionClosed, { name: label })}</span>}
@@ -904,7 +904,7 @@ function GroupedPages({ pages, onPicked }: { pages: AppShellNavItem[]; onPicked?
           <ChevronRightIcon
             aria-hidden="true"
             data-open={shown || undefined}
-            className="ml-auto size-4 shrink-0 text-muted-foreground/60 transition-transform duration-quick ease-drum data-open:rotate-90 motion-reduce:transition-none"
+            className="ml-auto size-4 shrink-0 text-muted-foreground/60 transition-[rotate,color] duration-quick ease-drum data-open:rotate-90 motion-reduce:transition-none"
           />
           <span className="sr-only">{fill(shown ? labels.sectionOpen : labels.sectionClosed, { name: group })}</span>
         </NavItem>

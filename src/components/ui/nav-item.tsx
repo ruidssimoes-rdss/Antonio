@@ -20,6 +20,9 @@ import { fluidMark, useFluidHover } from "@/components/ui/use-fluid-hover"
 // look "plain" is the row with no icon (App Shell's Strip sidebar, a
 // settings section list): quiet grey at rest, the current row on the muted
 // fill in weight 500 and the text colour; a NavItemTrailing count at 13.
+// Under the list's hover highlight (data-lit, set by the fluid hover) a
+// plain row's text and icons lift to the text colour, and an icon row's
+// icon does too, over the same 150ms as the highlight.
 // look "text" is a link list with no fill at all (Sign in's list): no
 // inset, quiet grey, the current row in weight 500 and the text colour, the
 // text colour on hover. tone "destructive" sets the text in the red ink
@@ -29,9 +32,9 @@ type NavItemLook = "icon" | "plain" | "text"
 const looks: Record<NavItemLook, string> = {
   icon: cn(
     "text-foreground aria-[current=page]:bg-selected",
-    "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground aria-[current=page]:[&_svg]:text-foreground"
+    "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground aria-[current=page]:[&_svg]:text-foreground data-lit:[&_svg]:text-foreground"
   ),
-  plain: "text-muted-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground",
+  plain: "text-muted-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground data-lit:text-foreground data-lit:[&_svg]:text-foreground",
   text: "px-0 text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground",
 }
 
@@ -52,7 +55,7 @@ function NavItem({
       {
         "aria-current": active ? "page" : undefined,
         className: cn(
-          "group/nav-item relative flex h-(--size-row) w-full min-w-0 items-center gap-2.5 rounded-md px-2.5 text-left text-sm transition-colors duration-quick motion-reduce:transition-none",
+          "group/nav-item relative flex h-(--size-row) w-full min-w-0 items-center gap-2.5 rounded-md px-2.5 text-left text-sm transition-colors duration-quick ease-even motion-reduce:transition-none",
           looks[look],
           "aria-[current=page]:font-medium",
           tone === "destructive" && "text-destructive-ink aria-[current=page]:text-destructive-ink hover:text-destructive-ink",
@@ -89,7 +92,7 @@ function NavItemTrailing({ className, ...props }: React.ComponentProps<"span">) 
     <span
       data-slot="nav-item-trailing"
       className={cn(
-        "ml-auto shrink-0 text-xs font-normal text-muted-foreground tabular-nums group-data-[look=plain]/nav-item:text-sm",
+        "ml-auto shrink-0 text-xs font-normal text-muted-foreground tabular-nums transition-colors duration-quick ease-even group-data-[look=plain]/nav-item:text-sm group-data-lit/nav-item:text-foreground motion-reduce:transition-none",
         className
       )}
       {...props}

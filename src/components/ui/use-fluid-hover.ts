@@ -37,7 +37,10 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 // The container holds the mark, marked data-fluid-mark="<mark>" (default
 // "hover"), as a direct child or inside an inner box; the mark's parent must
 // be positioned. Rows paint above it, so a row's own selected fill stays as
-// it is. The hook returns the container's ref.
+// it is. With `rows`, the row under the mark carries data-lit, so its text
+// can lift to the text colour in step with the mark (data-lit:text-foreground)
+// instead of on the pointer's own hover, which misses the gaps between rows.
+// The hook returns the container's ref.
 
 type FluidHoverOptions = {
   rows?: string
@@ -185,6 +188,10 @@ function useFluidHover<C extends HTMLElement>({
       }
       el.style.opacity = "1"
       shown = true
+      if (rows && current !== item) {
+        current?.removeAttribute("data-lit")
+        item.setAttribute("data-lit", "")
+      }
       current = item
     }
 
@@ -193,6 +200,7 @@ function useFluidHover<C extends HTMLElement>({
       el.style.transition = fadeOut
       el.style.opacity = "0"
       shown = false
+      current?.removeAttribute("data-lit")
       current = null
     }
 
@@ -322,6 +330,7 @@ function useFluidHover<C extends HTMLElement>({
     window.addEventListener("scroll", onScroll, true)
 
     return () => {
+      current?.removeAttribute("data-lit")
       changes.disconnect()
       resize.disconnect()
       box.removeEventListener("pointermove", onMove)

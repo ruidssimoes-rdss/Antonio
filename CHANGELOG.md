@@ -2,6 +2,14 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.7.1
+
+8 December 2026
+
+### Updated
+
+- **Nav Item, Tabs**: The row or tab under the hover highlight lifts its text, count and icons to the text colour over `150ms`.
+
 ## 3.7.0
 
 8 December 2026
