@@ -56,7 +56,7 @@ const students = [
   "Joana Pacheco",
   "Maria Inês Albuquerque de Vasconcelos Sampaio",
   "Team offsite, 14 people",
-  "Rui Barata",
+  "Duarte Barata",
   "School trip, year 6, 22 pupils",
   "Lena Fischer",
   "Tomás Amaro",
