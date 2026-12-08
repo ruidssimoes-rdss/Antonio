@@ -12,20 +12,20 @@ const shown = "group-hover/tile:opacity-100 group-has-[a:focus-visible]/tile:opa
 // The one overview tile (rule 13), the same on every index: a bordered tile,
 // a 150px well (190 from 1024) holding one slot (an icon or a still), the
 // label row with the name, an optional tag and the arrow, whose room is
-// always kept, and two lines of caption, kept even when empty so every tile
-// in a row is the same height (write it to fit; the clamp is a safety net). The well is inert,
+// always kept. No caption under the name: the tile names the page and the
+// page says the rest (Rui's 1920 frames, 8 Dec). The well is inert,
 // since some stills hold real controls; one link covers the whole tile, so
 // right click and Cmd click work anywhere on it. Corners are concentric: 6 = 4 + 2.
 function Tile({
   href,
   name,
   tag,
-  caption,
   children,
 }: {
   href: string
   name: string
   tag?: ReactNode
+  // Kept so callers that pass it still build: tiles no longer show a caption.
   caption?: ReactNode
   // Kept so callers that pass it still build: every well is now the large one.
   large?: boolean
@@ -59,7 +59,6 @@ function Tile({
             )}
           />
         </div>
-        <p className="mt-1 line-clamp-2 min-h-8 text-sm text-muted-foreground">{caption}</p>
       </div>
       <Link href={href} aria-label={name} className="absolute -inset-px rounded-md" />
     </div>

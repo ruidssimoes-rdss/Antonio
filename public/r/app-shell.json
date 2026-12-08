@@ -39,6 +39,11 @@
     "release": "3.0.0",
     "changes": [
       {
+        "date": "2026-12-08",
+        "kind": "Updated",
+        "text": "`gutter=\"fluid\"` pads the panel 5% of the window, from `24px` to `96px`."
+      },
+      {
         "date": "2026-12-06",
         "kind": "Updated",
         "text": "Grouped sidebar sections fold under their own row (one group open at a time, current page first), and the folded flyout lists pages under group titles."
@@ -101,12 +106,6 @@
         "version": "2.0.0",
         "kind": "New",
         "text": "a top bar with breadcrumb and centred `⌘K` search, a section tree that folds to an icon rail, and `brand.menu` for right-click actions on the logo."
-      },
-      {
-        "date": "2026-12-03",
-        "version": "1.0.0",
-        "kind": "New",
-        "text": "a half-width resizable aside, sidebar content, folding, a footer and a phone dock."
       }
     ]
   }

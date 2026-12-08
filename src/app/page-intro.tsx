@@ -1,27 +1,16 @@
 "use client"
 
-import { useContext, type ReactNode } from "react"
-import { createPortal } from "react-dom"
+import type { ReactNode } from "react"
 
-import { TopRowStartSlot } from "@/app/site-shell"
-
-// The page skeleton's first line (rule 13): the page's h1 for screen readers
-// only, since the top strip's breadcrumb names the page, and one quiet line
-// saying what is on it, at the start of the top row with the page's buttons
-// at its end. Two lines at most, so it never cuts off: written to fit one at
-// 1440, it wraps only where the buttons leave less room.
+// The page skeleton's first line (rule 13): the page's h1 and its one line
+// for screen readers only. The top strip's breadcrumb names the page and the
+// top row holds only the page's buttons, so nothing written sits above the
+// content (Rui's 1920 frames, 8 Dec).
 function PageIntro({ title, children }: { title: string; children: ReactNode }) {
-  const slot = useContext(TopRowStartSlot)
   return (
     <>
       <h1 className="sr-only">{title}</h1>
-      {slot &&
-        createPortal(
-          <p data-slot="page-intro" className="line-clamp-2 min-w-0 text-sm text-muted-foreground">
-            {children}
-          </p>,
-          slot
-        )}
+      <p className="sr-only">{children}</p>
     </>
   )
 }

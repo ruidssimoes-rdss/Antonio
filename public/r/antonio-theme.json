@@ -23,6 +23,11 @@
     "release": "3.0.0",
     "changes": [
       {
+        "date": "2026-12-08",
+        "kind": "Updated",
+        "text": "The grey scale is cool instead of warm, every step at the same lightness, Day and Night."
+      },
+      {
         "date": "2026-11-26",
         "kind": "New",
         "text": "the warm grey scale, Day and Night, the type scale and `28px` controls."

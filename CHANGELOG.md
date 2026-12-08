@@ -6,10 +6,12 @@ What changed in António, newest first.
 
 ### Updated
 
-- **Rules**: Rule 13, One page skeleton: every page keeps the top row, no title in the panel, one quiet line in the top row beside the page's buttons, one gutter, sections `40px` apart, reading text in one `600px` column and full-width stages. The checklist and the agent skill have the step too.
-- **Site**: Every page now follows rule 13. Content starts at the same height on every page, the panel's padding is `40px` from `768px`, Changelog, Credits and Rules sit on the gutter instead of their own padding, and Blocks and Patterns have Grid or List.
-- **Library**: Pieces are grouped as in the sidebar, each tile shows the piece's one line, and the stage takes the page's full width, its width and code controls in the top row beside Copy prompt and Install.
-- **Foundations**: Each page opens on its line instead of a title; section captions sit under their heads; every stage has `12px` corners and `32px` padding.
+- **Rules**: Rule 13, One page skeleton: every page keeps the top row, no title in the panel, only the page's buttons in the top row, one gutter, sections `40px` apart, reading text in one `600px` column and full-width stages. The checklist and the agent skill have the step too.
+- **Site**: Every page now follows rule 13. Content starts at the same height on every page, the panel's padding is 5% of the window from `768px` (`96px` at `1920px`, `72px` at `1440px`), Changelog, Credits and Rules sit on the gutter instead of their own padding, and Blocks and Patterns have Grid or List.
+- **Library**: Pieces are grouped as in the sidebar, tiles show only the name, and the stage takes the page's full width, its width and code controls in the top row beside Copy prompt and Install.
+- **Theme**: The grey scale is cool instead of warm, every step at the same lightness, Day and Night.
+- **App Shell**: `gutter="fluid"` pads the panel 5% of the window, from `24px` to `96px`.
+- **Foundations**: Each page opens on its content instead of a title; section captions sit under their heads; every stage has `12px` corners and `32px` padding.
 
 ## 7 December 2026
 
