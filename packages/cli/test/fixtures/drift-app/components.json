@@ -1,0 +1,6 @@
+{
+  "style": "base-nova",
+  "tailwind": { "css": "src/app/globals.css" },
+  "aliases": { "components": "@/components", "utils": "@/lib/utils", "ui": "@/components/ui", "lib": "@/lib", "hooks": "@/hooks" },
+  "registries": { "@antonio": "https://www.antonio-ui.com/r/{name}.json" }
+}

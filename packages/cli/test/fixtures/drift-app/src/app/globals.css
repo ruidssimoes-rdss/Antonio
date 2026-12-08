@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import "./antonio.css";
+
+:root {
+  /* The surf conditions, one colour each: the app's own tokens. */
+  --swell-flat: #9bb7c4;
+  --primary: #0f766e;
+}
+
+.lesson-card {
+  background: #f5f5f4;
+  font-weight: 600;
+}

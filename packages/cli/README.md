@@ -44,6 +44,28 @@ Lists the pieces António has changed since the app added them, says what change
 
 Pieces added before the installer kept its record show as having no record: an edit cannot be told from an update. If the app never edited them, `npx antonio-ui update --replace` brings them current and starts the record.
 
+## Check the app against António's rules
+
+```sh
+npx antonio-ui check
+npx antonio-ui check src/app/invoices
+npx antonio-ui check --json
+```
+
+Reads the app's own files and says where they break António's rules, each with the file and line, the rule and how to fix it. It writes nothing.
+
+Breaks are the theme's rules, read exactly: a colour, size, radius, shadow, weight or curve that does not come from a token, spacing between the 4px steps, an icon from outside António, an em or en dash in copy, a token the app's CSS sets over António's, and an António file edited in the app. When there is one, the check exits with 1, so it can run before a merge.
+
+Worth a look are the composition rules that code can only hint at: a box inside a box, more than one primary and two other actions in the top row, more than four metrics, more than seven columns shown, an edit control in every row, a dash in an empty cell, a page without its Page Header top row, a title in the panel, and colours the app names as its own tokens. They never fail the check. The rest of the composition rules need eyes; the check names them.
+
+António's own files and brand.css are left out of the theme rules, and so are tests. To keep a line on purpose, name its rule and say why, on the line or the one above:
+
+```tsx
+{/* antonio-check-ignore colour: the partner school's logo colour, given by them */}
+```
+
+`--json` gives every finding with its rule, fix and place, for agents and scripts. `--all` lists every finding instead of the first eight of each rule. The composition rules read the code with the app's own TypeScript; without it in node_modules they are skipped, and the check says so.
+
 ## Set the brand
 
 ```sh

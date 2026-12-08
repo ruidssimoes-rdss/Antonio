@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Local screenshot and audit scripts, gitignored.
     "screenshots/**",
+    // The installer check's test app, drift on purpose.
+    "packages/cli/test/fixtures/**",
     // Thread worktrees and their builds.
     ".claude/**",
   ]),

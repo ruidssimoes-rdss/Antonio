@@ -1,0 +1,17 @@
+{
+  "registry": "https://www.antonio-ui.com/r/{name}.json",
+  "recorded": "2026-12-08T10:00:00.000Z",
+  "files": {
+    "src/components/ui/app-shell.tsx": "09369dc24f6d7d9530a940d04cd16c0ddc7ff7bf07987c2e1db35d0425ad4a38",
+    "src/components/ui/button.tsx": "0000000000000000000000000000000000000000000000000000000000000000",
+    "src/components/ui/card.tsx": "0133a501fd6c615768bdb8724600036eb4a1d89555615df8975f75f5e365f764",
+    "src/components/ui/data-table.tsx": "d4fdd604a3651412aa2ca14052b19d4ac8cedfe0090e062e23c08fa2ad4dc091",
+    "src/components/ui/input.tsx": "dadecfe18e77bebbfce27be490719d6dee7cad450194c74468ec55c2e5dbea52",
+    "src/components/ui/page-header.tsx": "887c04e3437367fd7191d7e7c22995bf5dfbd598262afb9a568890de14488277",
+    "src/components/ui/stat-card.tsx": "dd70bcac15e26c43f4081fd21ceea162b571a6c016bf149b3d34ef39cc40285e",
+    "src/components/ui/table.tsx": "43fb6f65d17920ade776aec7ba99c6cae3c035246602bb01bbab8e3b7be8f914",
+    "src/app/antonio.css": "98cc9a879686b41dc1d6c85dcc3ae47ca4ff3b21df384d026bbeb5634580f9dc"
+  },
+  "upstream": {},
+  "items": {}
+}

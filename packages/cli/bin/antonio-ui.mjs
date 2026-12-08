@@ -10,6 +10,11 @@
 //                                  changed since, says what changed, and updates
 //                                  the ones the app did not edit. --check only
 //                                  looks; --yes skips the question.
+//   antonio-ui check [path...]     reads the app's own files against António's
+//                                  rules and says where they break, with the
+//                                  file, line and fix. Writes nothing. --json
+//                                  for agents and scripts; --all lists every
+//                                  finding.
 //
 // It looks before it writes. A new app and an existing one take the same
 // command: init never runs the stock setup over an app that has one, never
@@ -25,6 +30,7 @@
 import { spawn } from "node:child_process"
 import { createHash } from "node:crypto"
 import { copyFileSync, createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
+import { createRequire } from "node:module"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { createInterface } from "node:readline/promises"
@@ -925,7 +931,8 @@ function wrapped(label, text, column) {
   const room = Math.max(width - column, 32)
   const lines = []
   let line = ""
-  for (const word of text.split(/\s+/)) {
+  // Split on plain spaces only: a no-break space holds a command together.
+  for (const word of text.split(/[ \t\n]+/)) {
     if (line && line.length + word.length + 1 > room) {
       lines.push(line)
       line = word
@@ -1118,6 +1125,421 @@ function finish(done, { night = true } = {}) {
   logStream?.end()
 }
 
+// ---------- check ----------
+
+// antonio-ui check reads the app's own files against António's rules and
+// says where they break: the file and line, the rule, and how to fix it. It
+// never writes. Two kinds of finding:
+//   breaks        the theme's rules, read exactly: a colour, size, radius,
+//                 weight or curve that does not come from a token, an icon
+//                 from outside António, a dash, a token the app sets over
+//                 António's, an António file edited in the app. The check
+//                 exits 1 when there is one, so it can run before a merge.
+//   worth a look  the composition rules (António's Patterns rules) that code
+//                 can only hint at: a box inside a box, too many actions in
+//                 the top row, too many metrics or columns, an edit control
+//                 in every row, a dash in an empty cell, a page without its
+//                 top row. Shown, never failing.
+// The rest of the Patterns rules need eyes, not a check; the report names them.
+// António's own files (its record, components/ui, the icons, antonio.css)
+// and brand.css are left out of the theme rules: they are where the tokens
+// and the accent live. A line is skipped on purpose with a comment on it or
+// the line above: antonio-check-ignore <rule>: why
+// The composition rules read the app's code with the app's own TypeScript;
+// without it they are skipped, and the report says so.
+
+const rulesUrl = `${site}/patterns/rules`
+
+// Each rule: its name in the report and how to fix it. Ids are what an
+// ignore comment and --json name.
+const checkRules = {
+  colour: { kind: "break", name: "Colours come from the theme", fix: "Use a token class (bg-background, text-muted-foreground, border-border, bg-destructive/10 with text-destructive-ink) or var(--token). The app's own accent goes in brand.css as --brand. Never pure black or white." },
+  value: { kind: "break", name: "No one-off values", fix: "A bracketed colour, radius, shadow, font, duration or curve: use the theme's (rounded-md, shadow-paper, duration-quick, ease-drum), or a bracket that only reads a token, like bg-(--brand)." },
+  size: { kind: "break", name: "Sizes from the scale", fix: "A pixel or rem size in brackets: use a spacing step (h-7, w-80) or a size token (h-(--size-row)). 1px hairlines are fine." },
+  spacing: { kind: "break", name: "Spacing on the 4px steps", fix: "Padding, margin and gaps step 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48 and 64px: classes 0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 16. Nothing between." },
+  motion: { kind: "break", name: "Motion on the theme's variables", fix: "Use duration-overlay (100ms), duration-quick (150ms) or duration-move (300ms), not a number step." },
+  weight: { kind: "break", name: "Two weights", fix: "Use font-normal (400) or font-medium (500)." },
+  icons: { kind: "break", name: "Icons from António", fix: 'Import icons from "@/components/icons" (npx antonio-ui add icons). A missing icon is a gap: log it in ANTONIO-GAPS.md.' },
+  dashes: { kind: "break", name: "No em or en dashes", fix: "Use a comma, colon, full stop or hyphen." },
+  theme: { kind: "break", name: "António's tokens stay António's", fix: "The app's CSS sets a name antonio.css sets, and the app's value wins. Rename yours; the accent belongs in brand.css (npx antonio-ui add brand)." },
+  edited: { kind: "break", name: "António files stay as António wrote them", fix: "Move the change into a file of the app's own that wraps or composes the piece, then npx antonio-ui update <name> --replace. A missing prop is a gap: log it in ANTONIO-GAPS.md." },
+  "app-colours": { kind: "look", name: "Colours of the app's own", fix: "Tokens the app names in its own CSS. Fine for what António has no token for, such as categories; an accent belongs in brand.css, and every one needs a Night value too." },
+  boxes: { kind: "look", rule: "Sections, not boxes", name: "A box inside a box", fix: 'Inside the panel, sections sit on thin rules: give the inner Card look="section", or the outer one.' },
+  actions: { kind: "look", rule: "One primary action, at most two others", name: "Too much in the top row", fix: "One primary and at most two secondary actions; the rest go in more. A destructive action always goes in more." },
+  metrics: { kind: "look", rule: "Metrics earn their place", name: "More than four metrics", fix: "Keep the metrics whose number changes a decision on this screen, four at most, and none that repeat a total." },
+  columns: { kind: "look", rule: "Columns fit the panel", name: "More than seven columns shown", fix: "Order by priority and keep the rest under Columns with defaultHidden; pinFirst keeps the first column in view." },
+  "edit-in-rows": { kind: "look", rule: "Edit in one place", name: "An edit control in every row", fix: "Show values as plain text; edit in the aside or on the focused row." },
+  "empty-cells": { kind: "look", rule: "Edit in one place", name: "A placeholder in an empty cell", fix: "Leave a cell with no value blank: no dash, N/A or None." },
+  "top-row": { kind: "look", rule: "One page skeleton", name: "A page without its top row", fix: "Start every page with the Page Header top row (PageHeader look=\"toprow\"), even with no actions, so nothing moves between pages." },
+  "panel-title": { kind: "look", rule: "One page skeleton", name: "A title in the panel", fix: "The breadcrumb in the top strip names the page: drop PageHeaderTitle from the page." },
+}
+
+// The Patterns rules no check can read from code.
+const byEye = [
+  [1, "One job per screen"],
+  [3, "At most two bands before the content"],
+  [6, "One colour column per table"],
+  [7, "One problem, one place"],
+  [9, "Long lists fold"],
+  [11, "Records read top to bottom by use"],
+  [12, "Build it twice"],
+]
+
+const palette = "black|white|(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\\d{2,3}"
+const colourUtility = "bg|text|border(?:-[xytrblse])?|ring|ring-offset|outline|fill|stroke|from|via|to|decoration|caret|accent|divide|placeholder|shadow"
+const spacingSteps = new Set(["0", "px", "0.5", "1", "1.5", "2", "2.5", "3", "4", "5", "6", "8", "10", "12", "16"])
+
+// Sizes: a pixel or rem in brackets, but not 0px or 1px, and not radius,
+// shadow, font or motion, which have rules of their own.
+function bracketSize(match) {
+  const value = match[1] ?? match[2]
+  if (/^-?(?:rounded|shadow|inset-shadow|drop-shadow|font|duration|delay|ease)(?:-|$)/.test(match[0].replace(/^-/, ""))) return false
+  return [...value.matchAll(/(?<![a-zA-Z0-9.])-?(\d*\.?\d+)(px|rem)(?![a-zA-Z0-9])/g)].some(([, n, unit]) => !(unit === "px" && (n === "0" || n === "1")))
+}
+
+// A bracketed value is fine when it only reads tokens.
+function oneOff(match) {
+  const [, util, value] = match
+  // A colour in the brackets is the colour rule's to report.
+  if (/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\(/.test(value)) return false
+  if (util === "font") return !/^var\(--[\w-]+\)$/.test(value)
+  const readsTokens = value.includes("var(--")
+  if (/^(bg|text|border|ring|outline|fill|stroke|from|via|to|decoration|caret|accent|divide|placeholder)/.test(util)) {
+    if (/^-?[\d.]+(px|rem|em|%)?$/.test(value) || /^(length|number|percentage):/.test(value)) return false
+    return !(readsTokens && !/#|\b(rgba?|hsla?|oklch)\(/.test(value))
+  }
+  if (util.startsWith("rounded")) return !(value === "inherit" || readsTokens)
+  if (util === "duration" || util === "delay") return !/^var\(--duration-[a-z]+\)$/.test(value)
+  if (util === "ease") return !/^var\(--ease-[a-z]+\)$/.test(value)
+  return !/^var\(--[\w-]+\)$/.test(value)
+}
+
+const codeChecks = [
+  // Six or eight digits always; three or four only with a letter in them and in one case, so "#123" and "#Fee" in copy are left alone.
+  { rule: "colour", re: /(?<![\w&#/-])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|(?=[0-9]*[a-fA-F])(?:[0-9a-f]{3,4}|[0-9A-F]{3,4}))(?![\w-])/g },
+  { rule: "colour", re: /\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\(/g },
+  { rule: "colour", re: new RegExp(`(?<![\\w-])(?:${colourUtility})-(?:${palette})(?:/\\d+)?(?![\\w-])`, "g") },
+  { rule: "value", re: /(?<![\w-])-?(bg|text|border(?:-[xytrblse])?|ring|ring-offset|outline|fill|stroke|from|via|to|decoration|caret|accent|divide|placeholder|shadow|inset-shadow|drop-shadow|rounded(?:-[a-z]+)?|font|duration|delay|ease)-\[((?:[^[\]]|\[[^\]]*\])*)\]/g, test: oneOff },
+  { rule: "size", re: /(?<![\w-])-?(?:[a-z][a-z0-9-]*-\[((?:[^[\]]|\[[^\]]*\])*)\]|\[(-{0,2}[a-z][\w-]*:(?:[^[\]]|\[[^\]]*\])*)\])(?!:)/g, test: bracketSize },
+  { rule: "spacing", re: /(?<![\w-])-?(?:p[xytrblse]?|m[xytrblse]?|gap(?:-[xy])?|space-[xy])-(\d+(?:\.\d+)?)(?![\w.-])/g, test: (match) => !spacingSteps.has(match[1]) },
+  { rule: "motion", re: /(?<![\w-])(?:duration|delay)-(?!0(?![\w.]))\d+(?![\w-])/g },
+  { rule: "weight", re: /(?<![\w-])font-(?:thin|extralight|light|semibold|bold|extrabold|black)(?![\w-])|fontWeight:\s*["']?(?!(?:400|500)\b|["']?normal)[\w"']+|font-weight:\s*(?!(?:400|500|normal|inherit|var)\b)\w+/g },
+]
+const cssChecks = [codeChecks[0], codeChecks[1], codeChecks[7], { rule: "colour", re: /@apply[^;]*/g, test: (match) => new RegExp(`(?:${colourUtility})-(?:${palette})`).test(match[0]) }]
+
+// The text with its comments blanked out, line breaks kept, so the theme
+// rules read code and copy, never a note about them. Strings stay.
+function withoutComments(text, css) {
+  let out = ""
+  let i = 0
+  let quote = null
+  while (i < text.length) {
+    const c = text[i]
+    if (quote) {
+      out += c
+      if (c === "\\") {
+        out += text[i + 1] ?? ""
+        i += 2
+        continue
+      }
+      if (c === quote || (c === "\n" && quote !== "`")) quote = null
+      i++
+      continue
+    }
+    if (c === "/" && text[i + 1] === "*") {
+      const end = text.indexOf("*/", i + 2)
+      const stop = end === -1 ? text.length : end + 2
+      out += text.slice(i, stop).replace(/[^\n]/g, " ")
+      i = stop
+      continue
+    }
+    if (!css && c === "/" && text[i + 1] === "/" && text[i - 1] !== ":") {
+      const end = text.indexOf("\n", i)
+      const stop = end === -1 ? text.length : end
+      out += " ".repeat(stop - i)
+      i = stop
+      continue
+    }
+    if (c === '"' || c === "'" || (!css && c === "`")) quote = c
+    out += c
+    i++
+  }
+  return out
+}
+
+// The app's files: its source and its CSS, never node_modules, builds or dot folders.
+function appFiles(dir, out = []) {
+  if (!existsSync(at(dir || "."))) return out
+  for (const entry of readdirSync(at(dir || "."))) {
+    if (["node_modules", "public", "dist", "build", "out", "coverage"].includes(entry) || entry.startsWith(".")) continue
+    const path = dir ? `${dir}/${entry}` : entry
+    const stat = statSync(at(path))
+    if (stat.isDirectory()) appFiles(path, out)
+    else if (/\.(tsx?|jsx?|mdx|css)$/.test(entry) && !/\.d\.ts$/.test(entry) && !/^(next|tailwind|postcss|eslint|vite|vitest|jest|playwright)\.config\./.test(entry)) out.push(path)
+  }
+  return out
+}
+
+function loadTypeScript() {
+  try {
+    return createRequire(at("package.json"))("typescript")
+  } catch {
+    return null
+  }
+}
+
+async function checkApp(paths, { json, all }) {
+  packageJson()
+  const config = readConfig()
+  const base = baseDir() ?? ""
+  const entry = cssEntry(config)
+  const record = readRecord()
+  const recorded = new Set(Object.keys(record.files ?? {}))
+  const a = aliasesOf(config)
+  const onDisk = (alias) => (alias.startsWith("@/") ? base + alias.slice(2) : alias)
+  const uiDir = `${onDisk(a.ui)}/`
+  const iconsFile = `${onDisk(a.components)}/icons.tsx`
+  const themeFile = [...recorded].find((path) => /(^|\/)antonio\.css$/.test(path)) ?? (entry ? join(dirname(entry), "antonio.css") : null)
+  const antonios = (path) => recorded.has(path) || path.startsWith(uiDir) || path === iconsFile || /(^|\/)(antonio|brand)\.css$/.test(path) || path === "scripts/antonio-check.mjs"
+  if (!config?.registries?.["@antonio"] && !existsSync(at(themeFile ?? "antonio.css"))) stop("This app is not set up for António yet. Run antonio-ui init first.")
+
+  const scope = paths.map((path) => path.replace(/^\.\//, "").replace(/\/$/, ""))
+  const inScope = (path) => !scope.length || scope.some((s) => path === s || path.startsWith(`${s}/`))
+  // The app's source: the folder "@/" points at, else the usual folders at
+  // the root. Tests are left out: they hold values on purpose.
+  const roots = base ? [base.replace(/\/$/, "")] : ["app", "components", "lib", "hooks", "styles"]
+  const isTest = (path) => /(^|\/)(__tests__|__mocks__|tests?)\/|\.(test|spec|stories)\.[jt]sx?$/.test(path)
+  const everything = roots.flatMap((dir) => appFiles(dir)).filter((path) => !isTest(path))
+  const files = everything.filter(inScope)
+  const own = files.filter((path) => !antonios(path))
+  const findings = []
+  const ignored = (lines, i, rule) => [lines[i], lines[i - 1] ?? ""].some((line) => new RegExp(`antonio-check-ignore\\s+(?:[\\w-]+\\s*,\\s*)*${rule}\\b`).test(line))
+  const add = (file, lines, i, rule, found, column = 0) => {
+    if (ignored(lines, i, rule)) return
+    findings.push({ file, line: i + 1, column: column + 1, rule, found: found.trim().slice(0, 60) })
+  }
+
+  // 1. The theme's rules, line by line.
+  const antonioNames = themeFile && existsSync(at(themeFile)) ? new Set(declared(read(themeFile)).map((d) => d.name)) : new Set()
+  for (const file of own) {
+    const text = read(file)
+    const css = file.endsWith(".css")
+    const lines = text.split("\n")
+    const code = withoutComments(text, css).split("\n")
+    lines.forEach((line, i) => {
+      // A page's theme colour for the browser's own bar has to be a literal.
+      if (/\bthemeColor\b|name=["']theme-color["']/.test(code[i])) return
+      for (const check of css ? cssChecks : codeChecks) {
+        // A colour the app names as its own token in its CSS (a category or
+        // chart colour) is its call: worth a look, not a break.
+        const rule = css && check.rule === "colour" && /^\s*--[\w-]+\s*:/.test(code[i]) ? "app-colours" : check.rule
+        for (const match of code[i].matchAll(check.re)) if (!check.test || check.test(match)) add(file, lines, i, rule, match[0], match.index)
+      }
+      // In copy only: a note in a comment is the app's own business.
+      for (const match of code[i].matchAll(/[\u2013\u2014]|&[mn]dash;/g)) add(file, lines, i, "dashes", code[i].slice(Math.max(0, match.index - 24), match.index + 24), match.index)
+      if (!css) {
+        for (const match of code[i].matchAll(/(?:from|import)\s*\(?\s*["']([^"']+)["']/g)) {
+          const from = match[1]
+          if (/icon/i.test(from) && !/^(\.|@\/|~\/)/.test(from)) add(file, lines, i, "icons", `"${from}"`, match.index)
+        }
+      }
+      if (css) {
+        for (const match of code[i].matchAll(/(--[\w-]+)\s*:/g)) if (antonioNames.has(match[1])) add(file, lines, i, "theme", match[1], match.index)
+      }
+    })
+  }
+
+  // 2. António's files, as António wrote them.
+  const unrecorded = []
+  for (const path of [...recorded].filter(inScope)) {
+    if (!existsSync(at(path)) || /(^|\/)brand\.css$/.test(path)) continue
+    if (hash(read(path)) !== record.files[path]) findings.push({ file: path, line: 0, column: 0, rule: "edited", found: "changed since António wrote it" })
+  }
+  for (const path of files.filter((path) => path.startsWith(uiDir) && !recorded.has(path))) unrecorded.push(path)
+
+  // 3. The composition rules, from the syntax tree.
+  const ts = loadTypeScript()
+  if (ts) {
+    const uiModule = (from) => from.startsWith(`${a.ui}/`) || /\/components\/ui\/[\w-]+$/.test(from)
+    const usesShell = everything.some((file) => !antonios(file) && /\bAppShell\b/.test(read(file)))
+    const sources = new Map()
+    const parse = (file) => {
+      if (!sources.has(file)) sources.set(file, ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX))
+      return sources.get(file)
+    }
+    for (const file of own.filter((path) => /\.(tsx|jsx)$/.test(path))) {
+      const source = parse(file)
+      const lines = source.text.split("\n")
+      const lineOf = (node) => source.getLineAndCharacterOfPosition(node.getStart(source)).line
+      const report = (node, rule, found) => add(file, lines, lineOf(node), rule, found)
+      // The António pieces this file imports, by the local name.
+      const pieces = new Map()
+      for (const statement of source.statements) {
+        if (!ts.isImportDeclaration(statement) || !uiModule(statement.moduleSpecifier.text)) continue
+        const bindings = statement.importClause?.namedBindings
+        if (bindings && ts.isNamedImports(bindings)) for (const element of bindings.elements) pieces.set(element.name.text, (element.propertyName ?? element.name).text)
+      }
+      if (!pieces.size) continue
+      const tagOf = (node) => (ts.isJsxElement(node) ? node.openingElement : ts.isJsxSelfClosingElement(node) ? node : null)
+      const pieceOf = (node) => {
+        const tag = tagOf(node)
+        return tag ? pieces.get(tag.tagName.getText(source)) : undefined
+      }
+      const attribute = (node, name) => tagOf(node)?.attributes.properties.find((p) => ts.isJsxAttribute(p) && p.name.getText(source) === name)
+      const stringAttribute = (node, name) => {
+        const value = attribute(node, name)?.initializer
+        return value && ts.isStringLiteral(value) ? value.text : undefined
+      }
+      const expressionOf = (attr) => (attr?.initializer && ts.isJsxExpression(attr.initializer) ? attr.initializer.expression : undefined)
+      // An identifier's array: const columns = [...], or useMemo(() => [...]).
+      const arrayOf = (expression) => {
+        if (!expression) return null
+        if (ts.isArrayLiteralExpression(expression)) return expression
+        if (ts.isIdentifier(expression)) {
+          let found = null
+          const look = (node) => {
+            if (found) return
+            if (ts.isVariableDeclaration(node) && node.name.getText(source) === expression.text && node.initializer) found = arrayOf(node.initializer)
+            ts.forEachChild(node, look)
+          }
+          look(source)
+          return found
+        }
+        if (ts.isCallExpression(expression) && expression.arguments[0] && (ts.isArrowFunction(expression.arguments[0]) || ts.isFunctionExpression(expression.arguments[0]))) {
+          const body = expression.arguments[0].body
+          if (ts.isParenthesizedExpression(body)) return arrayOf(body.expression)
+          return arrayOf(body)
+        }
+        if (ts.isAsExpression(expression) || ts.isSatisfiesExpression?.(expression) || ts.isParenthesizedExpression(expression)) return arrayOf(expression.expression)
+        return null
+      }
+      const propertyOf = (object, name) => (ts.isObjectLiteralExpression(object) ? object.properties.find((p) => ts.isPropertyAssignment(p) && p.name.getText(source) === name) : undefined)
+      const boxed = (node) => {
+        const look = stringAttribute(node, "look")
+        return pieceOf(node) === "Card" && (look === undefined || look === "default" || look === "paper")
+      }
+      const editControls = new Set(["Input", "Textarea", "Select", "NativeSelect", "Switch", "NumberField", "Combobox", "Autocomplete", "DatePicker"])
+      let metrics = []
+      const visit = (node, inBox, inCell) => {
+        const piece = pieceOf(node)
+        if (piece && boxed(node) && inBox) report(node, "boxes", "<Card> inside a <Card>")
+        if (piece === "StatCard") metrics.push(node)
+        if (piece && editControls.has(piece) && inCell) report(node, "edit-in-rows", `<${tagOf(node).tagName.getText(source)}> in a table cell`)
+        if (inCell && (ts.isStringLiteral(node) || ts.isJsxText(node)) && /^\s*(-|\u2013|\u2014|N\/A|n\/a|None)\s*$/.test(node.text) && node.text.trim()) report(node, "empty-cells", `"${node.text.trim()}"`)
+        if (piece === "PageHeaderActions") {
+          const secondary = arrayOf(expressionOf(attribute(node, "secondary")))
+          if (secondary && secondary.elements.length > 2) report(node, "actions", `${secondary.elements.length} secondary actions`)
+          for (const name of ["primary", "secondary"]) {
+            const value = expressionOf(attribute(node, name))
+            const objects = value ? (ts.isObjectLiteralExpression(value) ? [value] : arrayOf(value)?.elements ?? []) : []
+            for (const object of objects) {
+              const variant = propertyOf(object, "variant")
+              if (variant && ts.isStringLiteral(variant.initializer) && variant.initializer.text === "destructive") report(object, "actions", `a destructive ${name} action`)
+            }
+          }
+        }
+        if (piece === "DataTable") {
+          const columns = arrayOf(expressionOf(attribute(node, "columns")))
+          const shown = columns?.elements.filter((column) => {
+            const id = ts.isObjectLiteralExpression(column) ? propertyOf(column, "id") : undefined
+            return !(id && ts.isStringLiteral(id.initializer) && ["select", "actions"].includes(id.initializer.text))
+          })
+          if (shown && shown.length > 7 && !attribute(node, "defaultHidden")) report(node, "columns", `${shown.length} columns, none hidden`)
+        }
+        if (piece === "PageHeaderTitle" && usesShell && /(^|\/)app\//.test(file)) report(node, "panel-title", "<PageHeaderTitle>")
+        const cell = inCell || piece === "TableCell" || (ts.isPropertyAssignment(node) && node.name.getText(source) === "cell")
+        ts.forEachChild(node, (child) => visit(child, inBox || (piece !== undefined && boxed(node)), cell))
+      }
+      visit(source, false, false)
+      if (metrics.length > 4) report(metrics[4], "metrics", `${metrics.length} StatCards in one file`)
+    }
+
+    // Every page in an App Shell app starts with its top row: in the page,
+    // a layout above it, or a file of the app's own that the page imports.
+    if (usesShell) {
+      const appDir = everything.find((path) => /(^|\/)app\/layout\.(tsx|jsx)$/.test(path))?.replace(/layout\.(tsx|jsx)$/, "")
+      const resolve = (from, specifier) => {
+        const stem = specifier.startsWith("@/") ? base + specifier.slice(2) : specifier.startsWith(".") ? join(dirname(from), specifier) : null
+        if (!stem) return null
+        return [".tsx", ".ts", ".jsx", "/index.tsx"].map((ext) => stem + ext).find((path) => existsSync(at(path))) ?? null
+      }
+      // A file, or one of the app's own that it imports (two steps deep), that says this.
+      const says = (word, file, depth = 0) => {
+        if (new RegExp(`\\b${word}\\b`).test(read(file))) return true
+        if (depth > 1) return false
+        return [...read(file).matchAll(/from\s+["']([^"']+)["']/g)].some(([, specifier]) => {
+          const path = resolve(file, specifier)
+          return path && !antonios(path) && says(word, path, depth + 1)
+        })
+      }
+      // The page and the layouts above it, up to the app folder.
+      const chain = (page) => {
+        const out = [page]
+        let dir = dirname(page)
+        while (true) {
+          const layout = ["layout.tsx", "layout.jsx"].map((name) => `${dir}/${name}`).find((path) => existsSync(at(path)))
+          if (layout) out.push(layout)
+          if (`${dir}/` === appDir || dir === "." || dir === dirname(dir)) break
+          dir = dirname(dir)
+        }
+        return out
+      }
+      const outside = new Set()
+      for (const page of own.filter((path) => appDir && path.startsWith(appDir) && /(^|\/)page\.(tsx|jsx)$/.test(path))) {
+        const files = chain(page)
+        // Sign in, print sheets and the like sit outside the shell: the rule is for the panel.
+        if (!files.some((file) => says("AppShell", file))) {
+          outside.add(page)
+          continue
+        }
+        if (!files.some((file) => says("PageHeader", file)) && !/\bredirect\(|\bnotFound\(/.test(read(page))) findings.push({ file: page, line: 1, column: 1, rule: "top-row", found: "no PageHeader in the page or its layouts" })
+      }
+      for (let i = findings.length - 1; i >= 0; i--) if (findings[i].rule === "panel-title" && outside.has(findings[i].file)) findings.splice(i, 1)
+    }
+  }
+
+  // The report.
+  const breaks = findings.filter((f) => checkRules[f.rule].kind === "break")
+  const looks = findings.filter((f) => checkRules[f.rule].kind === "look")
+  if (json) {
+    console.log(JSON.stringify({ files: files.length, breaks: breaks.length, worthALook: looks.length, findings: findings.map((f) => ({ ...f, kind: checkRules[f.rule].kind, name: checkRules[f.rule].name, fix: checkRules[f.rule].fix, patternsRule: checkRules[f.rule].rule })), byEye: byEye.map(([number, name]) => ({ number, name })), composition: Boolean(ts), unrecorded }, null, 2))
+    process.exit(breaks.length ? 1 : 0)
+  }
+
+  say("António check\n")
+  step(`Read ${own.length} of the app's own file${own.length === 1 ? "" : "s"}${scope.length ? ` in ${scope.join(", ")}` : ""} and ${files.length - own.length} of António's`)
+  const shown = all ? Infinity : 8
+  const section = (title, list) => {
+    if (!list.length) return
+    say(`\n${title}: ${list.length}`)
+    const groups = Object.keys(checkRules).map((rule) => [rule, list.filter((f) => f.rule === rule)]).filter(([, group]) => group.length).sort((x, y) => y[1].length - x[1].length)
+    for (const [rule, group] of groups) {
+      const { name, fix, rule: pattern } = checkRules[rule]
+      say(`\n  ${name}${pattern ? `  (rule: ${pattern})` : ""}  ${group.length}`)
+      for (const line of wrapped("", fix, 4)) say(line)
+      const places = group.slice(0, shown).map((f) => [f.line ? `${f.file}:${f.line}` : f.file, f.found])
+      const column = Math.min(Math.max(...places.map(([place]) => place.length)) + 6, 64)
+      for (const [place, found] of places) say(`    ${place.padEnd(column - 4)}${found}`)
+      if (group.length > shown) say(`    and ${group.length - shown} more (--all lists every one)`)
+    }
+  }
+  section("Breaks", breaks)
+  section("Worth a look", looks)
+  if (!findings.length) say("\n  Nothing breaks António's rules here.")
+
+  say("")
+  if (unrecorded.length) for (const line of wrapped("", `${unrecorded.length} António file${unrecorded.length === 1 ? " has" : "s have"} no record, so an edit there cannot be told from an update: antonio-ui update --check lists ${unrecorded.length === 1 ? "it" : "them"}.`, 2)) say(line)
+  if (!ts) for (const line of wrapped("", "The composition rules were skipped: they read the code with the app's TypeScript, and there is none in node_modules. Install the app's packages and run again.", 2)) say(line)
+  for (const line of wrapped("", `Read these by eye, no check can see them: rules ${list(byEye.map(([number]) => String(number)))} on ${rulesUrl}`, 2)) say(line)
+  if (findings.length) {
+    const ids = Object.keys(checkRules).filter((rule) => rule !== "edited" && findings.some((f) => f.rule === rule))
+    for (const line of wrapped("", `To keep a line on purpose, name its rule and say why, on the line or the one above: ${`// antonio-check-ignore ${ids[0]}: the reason`.replace(/ /g, "\u00a0")}. The rules in this run: ${ids.join(", ")}.`, 2)) say(line)
+  }
+  say(`\n${breaks.length ? `${breaks.length} break${breaks.length === 1 ? "" : "s"}` : "No breaks"}, ${looks.length} worth a look.`)
+  logStream?.end()
+  process.exit(breaks.length ? 1 : 0)
+}
+
 // ---------- main ----------
 
 const help = `António
@@ -1130,11 +1552,15 @@ const help = `António
   antonio-ui add skill            Add António's agent skill, so agents build the António way.
   antonio-ui update               See what António changed since, and update the pieces this app did not edit.
   antonio-ui update <name...>     The same for some pieces only.
+  antonio-ui check                Read this app against António's rules: where it breaks them, and the fix.
+  antonio-ui check <path...>      The same for some folders or files only.
 
   --replace   let add or update replace files that are not António's, or that the app edited
               (update keeps a copy of each in .antonio-backup/ first)
   --check     update only looks: nothing is written
   --yes       update without asking
+  --json      check answers in JSON, for agents and scripts
+  --all       check lists every finding, not the first 8 of each rule
 
 Pieces are named as on the site: button, menu, date-picker.`
 
@@ -1149,6 +1575,7 @@ else if (command === "add") {
   if (names.length === 0) stop("Name the pieces to add, like: antonio-ui add button")
   await add(names, replace)
 } else if (command === "update") await update(names, { replace, yes, check })
+else if (command === "check") await checkApp(names, { json: rest.includes("--json"), all: rest.includes("--all") })
 else {
   say(help)
   if (command && !["help", "--help", "-h"].includes(command)) process.exit(1)
