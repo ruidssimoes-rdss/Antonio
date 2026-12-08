@@ -16,7 +16,7 @@ type MarkKind = "new" | "updated"
 type Mark = { page: string; kind: MarkKind; date: string; release: string }
 
 // The current release: the site's version. A mark shows through the
-// release line it shipped in (3.0.0, 3.1.0 and 3.2.0 are one line), so a
+// release line it shipped in (3.0.0 to 3.3.0 are one line), so a
 // day's minor release does not clear the marks of the days before it.
 const release = version
 const major = (value: string) => value.split(".")[0]

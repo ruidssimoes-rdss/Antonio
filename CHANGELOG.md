@@ -4,6 +4,8 @@ What changed in António, newest first.
 
 ## 8 December 2026
 
+Version 3.3.0
+
 ### New
 
 - **Installer**: `npx antonio-ui check` reads an app against António's rules and lists each break with its file, line, rule and fix: colours, sizes, spacing, weights, motion, icons, dashes, tokens set over António's and edited António files. It exits with 1 when there is a break. Hints from the composition rules, such as a box inside a box or more than 7 columns, are listed as worth a look. `--json` gives every finding to agents and scripts.

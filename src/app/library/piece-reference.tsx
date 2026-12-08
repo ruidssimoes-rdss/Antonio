@@ -90,6 +90,22 @@ function Mono({ children, className }: { children: ReactNode; className?: string
   return <code className={cn("font-mono text-xs", className)}>{children}</code>
 }
 
+// A union wraps between its members, never inside one ("icon-xs" stays
+// whole), and each bar stays at the end of its line; a member longer than
+// the cell may still break.
+function TypeTokens({ type }: { type: string }) {
+  const parts = type.split(" | ")
+  return parts.map((part, i) => (
+    <span key={i}>
+      <span className={part.length <= 32 ? "whitespace-nowrap" : undefined}>
+        {part}
+        {i < parts.length - 1 && " |"}
+      </span>
+      {i < parts.length - 1 && " "}
+    </span>
+  ))
+}
+
 function PropsTable({ component }: { component: Component }) {
   return (
     <div className="flex min-w-0 flex-col gap-2">
@@ -116,7 +132,9 @@ function PropsTable({ component }: { component: Component }) {
                 </Mono>
               </TableCell>
               <TableCell className="min-w-48 max-w-80 py-3 whitespace-normal">
-                <Mono className="break-words text-muted-foreground">{prop.type}</Mono>
+                <Mono className="break-words text-muted-foreground">
+                  <TypeTokens type={prop.type} />
+                </Mono>
               </TableCell>
               <TableCell className="py-3">{prop.default ? <Mono className="text-muted-foreground">{prop.default}</Mono> : null}</TableCell>
               <TableCell className="w-full min-w-60 py-3 whitespace-normal text-muted-foreground">{prop.description}</TableCell>
