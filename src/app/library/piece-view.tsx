@@ -10,7 +10,7 @@ import { PageActions } from "@/app/site-shell"
 
 import { specColumn } from "@/app/foundations/spec-list"
 
-import { FootCards } from "./piece-bottom"
+import { FootCards, ShowCode } from "./piece-bottom"
 import { Workbench } from "./workbench"
 
 type Neighbour = { href: string; name: string }
@@ -23,7 +23,6 @@ type Neighbour = { href: string; name: string }
 // the page, and the h1 and its line stay for screen readers (rule 13).
 function PieceView({
   previewHref,
-  file,
   name,
   code,
   prompt,
@@ -43,8 +42,6 @@ function PieceView({
   // Under the stage on a page with no bottom (Motion): its specs.
   reference?: ReactNode
   previewHref: string | null
-  // The code's file name in the Code popover.
-  file: string
   tall?: boolean
   // The width the preview opens at.
   defaultWidth?: "phone" | "tablet" | "full" | "wide"
@@ -96,11 +93,16 @@ function PieceView({
         )}
         <PageActions prompt={prompt} install={install} />
 
-        <Workbench previewHref={previewHref} file={file} code={code} tall={tall} defaultWidth={defaultWidth}>
+        <Workbench tall={tall} defaultWidth={defaultWidth}>
           {children}
         </Workbench>
 
-        {bottom ?? reference}
+        {bottom ?? (
+          <>
+            <ShowCode code={code} previewHref={previewHref} />
+            {reference}
+          </>
+        )}
 
         {foot}
 

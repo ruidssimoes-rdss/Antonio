@@ -32,7 +32,6 @@ export default async function PiecePage({ params }: PageProps<"/library/[slug]">
   return (
     <PieceView
       previewHref={`/library/${slug}/preview`}
-      file={`${slug}.tsx`}
       name={name}
       code={code}
       prompt={buildPrompt({ name, use, code })}
@@ -46,6 +45,7 @@ export default async function PiecePage({ params }: PageProps<"/library/[slug]">
             .map(({ component }) => component)}
           prev={prev}
           next={next}
+          previewHref={`/library/${slug}/preview`}
           lab={slug === "app-shell" ? <PhoneLab /> : undefined}
         />
       }

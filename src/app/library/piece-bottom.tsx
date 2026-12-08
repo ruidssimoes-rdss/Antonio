@@ -4,7 +4,9 @@ import Link from "next/link"
 import { useState, type ReactNode } from "react"
 import { cn } from "cn"
 
-import { ArrowLeftIcon, ArrowRightIcon, ChevronRightIcon } from "@/components/icons"
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, ChevronRightIcon } from "@/components/icons"
+import { buttonVariants } from "@/components/ui/button"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { CodeBlockContent, CodeBlockCopyButton, CodeBlock } from "@/components/ui/code-block"
 import { SpecChip } from "@/app/foundations/spec-chip"
 import { SpecItem, SpecList, SpecSection, specColumn } from "@/app/foundations/spec-list"
@@ -115,12 +117,13 @@ function UseList({ use }: { use: string[] }) {
   )
 }
 
-// The code as a row under the stage, closed by default; open, the
-// whole sample with line numbers; copy at its end either way.
-function ShowCode({ code }: { code: string }) {
+// The code as a row under the stage, 8 under it, closed by default; open,
+// the whole sample with line numbers; at its end Open in a new tab (when
+// the page has a preview) and Copy either way.
+function ShowCode({ code, previewHref }: { code: string; previewHref?: string | null }) {
   const [open, setOpen] = useState(false)
   return (
-    <CodeBlock className="rounded-xl border-border bg-card dark:bg-card">
+    <CodeBlock className="-mt-8 mb-10 rounded-xl border-border bg-card dark:bg-card">
       <div className="flex h-10 items-center gap-2 pr-2 pl-3">
         <button
           type="button"
@@ -131,6 +134,24 @@ function ShowCode({ code }: { code: string }) {
           <ChevronRightIcon className={cn("size-3.5 transition-transform", open && "rotate-90")} />
           {open ? "Hide code" : "Show code"}
         </button>
+        {previewHref && (
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <a
+                  href={previewHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Open in a new tab"
+                  className={buttonVariants({ variant: "ghost", size: "icon-xs" })}
+                />
+              }
+            >
+              <ArrowUpRightIcon />
+            </TooltipTrigger>
+            <TooltipContent>Open in a new tab</TooltipContent>
+          </Tooltip>
+        )}
         <CodeBlockCopyButton value={code} />
       </div>
       {open && (
@@ -173,7 +194,9 @@ function PieceBottom({
   prev,
   next,
   lab,
+  previewHref,
 }: {
+  previewHref?: string | null
   // A page's lab, full width, before the cards (App Shell's phone lab).
   lab?: ReactNode
   use?: string[]
@@ -184,9 +207,7 @@ function PieceBottom({
 }) {
   return (
     <>
-      <div className="-mt-8 mb-10">
-        <ShowCode code={code} />
-      </div>
+      <ShowCode code={code} previewHref={previewHref} />
       <div className={cn(specColumn, "mb-10")}>
         {use && use.length > 0 && <UseList use={use} />}
         {components.length > 0 && <PropsList components={components} />}
@@ -201,4 +222,4 @@ function PieceBottom({
   )
 }
 
-export { FootCards, PieceBottom }
+export { FootCards, PieceBottom, ShowCode }

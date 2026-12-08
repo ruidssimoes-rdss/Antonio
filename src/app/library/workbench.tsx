@@ -13,18 +13,8 @@ import {
 } from "react"
 import { cn } from "cn"
 
-import { ArrowUpRightIcon, MonitorIcon } from "@/components/icons"
-import { CodeIcon, MonitorWideIcon, SmartphoneIcon, TabletIcon } from "@/components/site-icons"
-import { Button, buttonVariants } from "@/components/ui/button"
-import {
-  CodeBlock,
-  CodeBlockActions,
-  CodeBlockContent,
-  CodeBlockCopyButton,
-  CodeBlockHeader,
-  CodeBlockTitle,
-} from "@/components/ui/code-block"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { MonitorIcon } from "@/components/icons"
+import { MonitorWideIcon, SmartphoneIcon, TabletIcon } from "@/components/site-icons"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -62,72 +52,22 @@ function Tip({ label, children }: { label: string; children: ReactElement }) {
   )
 }
 
-// The piece's code in the real Popover, portalled, so opening it moves
-// nothing on the page: Code Block with the file name, Open in a new tab
-// (when the page has a preview) and Copy, the code scrolling inside a max
-// height of 60 percent of the panel (the window less its 12 above and
-// below). Esc closes it and focus goes back to the Code button.
-function CodePopover({ file, code, previewHref }: { file: string; code: string; previewHref: string | null }) {
-  return (
-    <Popover>
-      <Tooltip>
-        <TooltipTrigger
-          render={
-            <PopoverTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Code" />}>
-              <CodeIcon {...icon} />
-            </PopoverTrigger>
-          }
-        />
-        <TooltipContent>Code</TooltipContent>
-      </Tooltip>
-      <PopoverContent className="max-h-[calc((100dvh-var(--spacing)*6)*0.6)] w-160 max-w-[calc(100vw-var(--spacing)*8)]">
-        <CodeBlock className="min-h-0">
-          <CodeBlockHeader>
-            <CodeBlockTitle>{file}</CodeBlockTitle>
-            <CodeBlockActions>
-              {previewHref && (
-                <Tip label="Open in a new tab">
-                  <a
-                    href={previewHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Open in a new tab"
-                    className={buttonVariants({ variant: "ghost", size: "icon-xs" })}
-                  >
-                    <ArrowUpRightIcon />
-                  </a>
-                </Tip>
-              )}
-              <CodeBlockCopyButton value={code} />
-            </CodeBlockActions>
-          </CodeBlockHeader>
-          <CodeBlockContent lineNumbers className="text-xs">
-            {code}
-          </CodeBlockContent>
-        </CodeBlock>
-      </PopoverContent>
-    </Popover>
-  )
-}
-
-// The stage toolbar: the widths and the code, in the top row before Copy
-// prompt and Install, a hairline between them, so the page has one row of
-// controls (rule 13). Wide desktop shows only on pages that open at wide (App Shell),
+// The stage toolbar: the widths, in the top row before Copy prompt and
+// Install, so the page has one row of controls (rule 13). The code is the
+// Show code row under the stage. Below 768 every width is the phone's own,
+// so the widths hide. Wide desktop shows only on pages that open at wide (App Shell),
 // where it helps.
 function Toolbar({
   width,
   onWidth,
   wide,
-  code,
 }: {
   width: Width
   onWidth: (width: Width) => void
   wide: boolean
-  code: ReactNode
 }) {
   return (
-    <div className="flex items-center justify-start gap-2">
-      {/* Below 768 every width is the phone's own, so only the code shows. */}
+    <div className="flex items-center justify-start gap-2 max-md:hidden">
       <ToggleGroup
         className="max-md:hidden"
         aria-label="Preview width"
@@ -162,8 +102,6 @@ function Toolbar({
           </Tip>
         )}
       </ToggleGroup>
-      <Separator orientation="vertical" className="my-auto h-4 max-md:hidden" />
-      {code}
     </div>
   )
 }
@@ -278,17 +216,11 @@ function DemoSwitcher({ demos, active, onActive }: { demos: string[]; active: nu
 // classes. defaultWidth: as before (App Shell opens at wide). tall is kept
 // on the API but has nothing to do now.
 function Workbench({
-  previewHref,
-  file,
-  code,
   defaultWidth = "full",
   children,
 }: {
-  previewHref: string | null
-  file: string
   tall?: boolean
   defaultWidth?: Width
-  code: string
   children: ReactNode
 }) {
   // A page that opens at wide opens at Phone on a phone. The first paint
@@ -334,7 +266,7 @@ function Workbench({
   return (
     <div className="flex flex-1 flex-col">
       <TopRowActions>
-        <div className="order-first flex items-center border-r border-border pr-2">
+        <div className={cn("order-first flex items-center border-r border-border pr-2", demos.length <= 1 && "max-md:hidden")}>
           <Toolbar
             width={width}
             wide={defaultWidth === "wide"}
@@ -342,11 +274,10 @@ function Workbench({
               measure()
               setWidth(next)
             }}
-            code={<CodePopover file={file} code={code} previewHref={previewHref} />}
           />
           {demos.length > 1 && (
             <>
-              <Separator orientation="vertical" className="mx-2 my-auto h-4" />
+              <Separator orientation="vertical" className="mx-2 my-auto h-4 max-md:hidden" />
               <DemoSwitcher demos={demos} active={active} onActive={setActive} />
             </>
           )}
