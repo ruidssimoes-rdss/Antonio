@@ -113,19 +113,21 @@ const tour = (kind: MarkKind, pages: string[]): Mark[] =>
 const specimenLists = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-08", release }))
 
+// The long read, 10 Dec 2026, shipping with 3.9.0.
+const longRead = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-10", release: "3.9.0" }))
+
 const marks: Mark[] = [
   // The 3.0.0 cleanup: Questionnaire becomes a block, Slide to Confirm a
   // Motion study, Popup is Inline Select; Slider takes the range gap,
-  // Separator the label, Card four surfaces, Drawer the bottom sheet only;
+  // Card four surfaces, Drawer the bottom sheet only;
   // the Ambient group; one row height for Item, Nav item and Attachment;
   // the pick rule on the three text fields with suggestions.
   ...cleanup("new", ["blocks/questionnaire", "motion/slide-to-confirm", "library/inline-select"]),
   ...cleanup("updated", [
     "library/slider",
-    "library/separator",
     "library/card",
     "library/drawer",
-    "library/sheet",
     "library/marker",
     "library/app-shell",
     "library/glass-mark",
@@ -182,7 +184,7 @@ const marks: Mark[] = [
   // Empty: kinds, sizes and the tile; Error State's tile; the block on it.
   ...post3("updated", ["library/empty", "library/error-state", "blocks/empty-states"]),
   // Audit: checked and invalid marks keep the red edge; shadows to the tokens.
-  ...audit("updated", ["library/checkbox", "library/radio-group", "library/sheet", "library/toast", "library/tabs", "library/tooltip"]),
+  ...audit("updated", ["library/checkbox", "library/radio-group", "library/toast", "library/tabs", "library/tooltip"]),
   // Motion fixes: popups reverse, quicker exits, Hover Card warm-up, group titles.
   ...audit("updated", ["library/popover", "library/hover-card", "library/navigation-menu", "library/app-shell", "motion/overlay-entrances"]),
   // Patterns: a catalogue of screens, states and flows, the rules on their own page.
@@ -233,6 +235,10 @@ const marks: Mark[] = [
     "patterns/review-agent-work",
   ]),
   ...dotMark("updated", ["library/glass-mark"]),
+  // The long read: Reader and its block; Paged Reader's paper look and flow,
+  // Page Grid's paper thumbnails, Sheet floating, Separator dotted.
+  ...longRead("new", ["library/reader", "blocks/long-read"]),
+  ...longRead("updated", ["library/paged-reader", "library/page-grid", "library/sheet", "library/separator"]),
 ]
 
 
