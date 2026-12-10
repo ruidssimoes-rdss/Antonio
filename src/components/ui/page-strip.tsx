@@ -14,7 +14,8 @@ import { cn } from "cn"
 //
 // The page model and the spread rule live here, so Paged Reader and Page
 // Grid read the same pairs: page 1 stands alone on the right, then even
-// pages sit on the left (2 and 3, 4 and 5).
+// pages sit on the left (2 and 3, 4 and 5). With spreadStart "left" the
+// first spread is full: 1 and 2, then 3 and 4 (a read that opens on a spread).
 
 type PagedPage = {
   id: string
@@ -28,10 +29,14 @@ type PagedPage = {
 
 // The indexes (0 based) of the pages shown with page `index`: one page, or
 // the spread it belongs to.
-function pagesShown(index: number, total: number, spread: boolean): number[] {
+function pagesShown(index: number, total: number, spread: boolean, start: "right" | "left" = "right"): number[] {
   if (index < 0 || total === 0) return []
   if (!spread) return [index]
-  const number = index + 1
+  const number = start === "left" ? index + 2 : index + 1
+  if (start === "left") {
+    const left = number % 2 === 0 ? number : number - 1
+    return [left - 1, left].filter((n) => n >= 1 && n <= total).map((n) => n - 1)
+  }
   const left = number % 2 === 0 ? number : number - 1
   return [left, left + 1].filter((n) => n >= 1 && n <= total).map((n) => n - 1)
 }
@@ -55,6 +60,7 @@ function PageStrip({
   pages,
   page,
   spread = false,
+  spreadStart = "right",
   onPageChange,
   maxTicks = 40,
   labels: labelsSet,
@@ -65,6 +71,8 @@ function PageStrip({
   page: string
   // Two pages show at once: both are current.
   spread?: boolean
+  // Where page 1 sits in a spread: alone on the right (a book) or on the left.
+  spreadStart?: "right" | "left"
   // Makes each tick a button that goes to its page.
   onPageChange?: (id: string) => void
   // Most ticks before pages share them: 40 unless set (fewer on a phone).
@@ -74,7 +82,7 @@ function PageStrip({
 }) {
   const labels = { ...pageStripLabels, ...labelsSet }
   const index = pages.findIndex((each) => each.id === page)
-  const shown = new Set(pagesShown(index, pages.length, spread))
+  const shown = new Set(pagesShown(index, pages.length, spread, spreadStart))
   const size = Math.max(1, Math.ceil(pages.length / maxTicks))
   const ticks: { from: number; to: number }[] = []
   for (let from = 0; from < pages.length; from += size) ticks.push({ from, to: Math.min(pages.length, from + size) - 1 })

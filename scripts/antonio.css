@@ -754,6 +754,24 @@
 }
 
 /*
+  Full ink icons: inside .icons-ink every part of an icon sits at full ink
+  at rest, still as lines (no fills), for a calm frame where layered icons
+  read as faded (a reader's corner controls).
+*/
+.icons-ink .icon .i2 {
+  opacity: 1;
+}
+
+/* Separator look "dotted": 2px dots 6 apart in the control edge. */
+[data-slot="separator"][data-look="dotted"] {
+  background: radial-gradient(circle, var(--control-edge) 1px, transparent 1.25px) 0 0 / 6px 2px repeat-x;
+}
+[data-slot="separator"][data-look="dotted"][data-orientation="vertical"] {
+  background-size: 2px 6px;
+  background-repeat: repeat-y;
+}
+
+/*
   The focus rules. Outside any layer so they win over the stock ring utilities.
 */
 

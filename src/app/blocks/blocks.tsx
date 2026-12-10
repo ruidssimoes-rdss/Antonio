@@ -7,6 +7,7 @@ import {
   SettingsIcon,
   SideSheetIcon,
   CreditCardIcon,
+  BookOpenIcon,
   CalendarIcon,
   UsersIcon,
   type IconComponent,
@@ -55,6 +56,7 @@ import { StarterListBlock } from "@/components/blocks/starter-list"
 import { StarterDetailBlock } from "@/components/blocks/starter-detail"
 import { StarterSettingsBlock } from "@/components/blocks/starter-settings"
 import { StarterOverviewBlock } from "@/components/blocks/starter-overview"
+import { LongReadBlock } from "@/components/blocks/long-read"
 import { TodayBlock } from "@/components/blocks/today"
 import { PortfolioHomeBlock } from "@/components/blocks/portfolio-home"
 import { ProjectPageBlock } from "@/components/blocks/project-page"
@@ -566,6 +568,29 @@ const blocks: Block[] = [
       "On a phone the cards stack with the next step first. A first day keeps the empty calendar and says what fills it.",
     ],
   },
+  {
+    slug: "long-read",
+    group: "App",
+    name: "Long read",
+    icon: BookOpenIcon,
+    description: "A long read in a calm frame, cut into pages as a book is.",
+    file: "src/components/blocks/long-read.tsx",
+    Block: LongReadBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "book", label: "Book" },
+      { value: "page", label: "One page" },
+      { value: "scroll", label: "Scroll" },
+      { value: "search", label: "Search" },
+      { value: "grid", label: "Grid" },
+      { value: "focus", label: "Focus" },
+    ],
+    use: [
+      "Parts: Paged Reader with one flow of text that it cuts into pages and its folio as one Toolbar at the foot (Home, search; arrows, strip and count; grid, Options, theme, Focus). ReaderOpener at the start (cover, mark, title, meta, tags), ReaderNext at the end (two actions, what comes next). Search, or Cmd+K, opens ReaderSearch just above the toolbar: This book (the sections with their pages, the other chapters) or All books, filtered as you type.",
+      "Focus leaves only the pages and a line of progress; the toolbar comes back for a moment when the pointer moves.",
+      "A chapter, a lesson, a handbook or an article read like a book, not a web page.",
+      "Write the read once; the reader cuts it to fit the window and cuts again when the window or the view changes.",
+    ],
+  },
 ]
 
 function getBlock(slug: string) {
@@ -586,6 +611,7 @@ const order = [
   "Table with filters",
   "Dashboard header",
   "Today",
+  "Long read",
   "Right panels",
   "Empty states",
   "Questionnaire",

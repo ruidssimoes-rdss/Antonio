@@ -88,9 +88,7 @@ function HalftoneField({
   speed?: number
 }) {
   const rootRef = React.useRef<HTMLDivElement>(null)
-  const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const reduced = useReducedMotion()
-  const [failed, setFailed] = React.useState(false)
   const speedRef = React.useRef(speed)
   React.useEffect(() => {
     speedRef.current = speed
@@ -98,21 +96,25 @@ function HalftoneField({
 
   React.useEffect(() => {
     const root = rootRef.current
-    const canvas = canvasRef.current
-    if (!root || !canvas) return
+    if (!root) return
+    // A fresh canvas each time, handed back on the way out: browsers keep
+    // only about 16 drawing contexts alive at once.
+    const canvas = document.createElement("canvas")
+    canvas.className = "absolute inset-0 block size-full [image-rendering:pixelated]"
+    root.append(canvas)
     const gl = canvas.getContext("webgl", { antialias: false, premultipliedAlpha: false, powerPreference: "low-power" })
     const vertex = gl && compile(gl, gl.VERTEX_SHADER, vertexSource)
     const fragment = gl && compile(gl, gl.FRAGMENT_SHADER, fragmentSource)
     const program = gl?.createProgram()
     if (!gl || !vertex || !fragment || !program) {
-      setFailed(true)
+      canvas.remove()
       return
     }
     gl.attachShader(program, vertex)
     gl.attachShader(program, fragment)
     gl.linkProgram(program)
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      setFailed(true)
+      canvas.remove()
       return
     }
     gl.useProgram(program)
@@ -185,7 +187,7 @@ function HalftoneField({
     const themeWatch = new MutationObserver(recolour)
     themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] })
     document.addEventListener("visibilitychange", start)
-    const onLost = () => setFailed(true)
+    const onLost = () => canvas.remove()
     canvas.addEventListener("webglcontextlost", onLost)
 
     return () => {
@@ -199,6 +201,8 @@ function HalftoneField({
       gl.deleteProgram(program)
       gl.deleteShader(vertex)
       gl.deleteShader(fragment)
+      gl.getExtension("WEBGL_lose_context")?.loseContext()
+      canvas.remove()
     }
   }, [seed, reduced])
 
@@ -209,9 +213,7 @@ function HalftoneField({
       data-slot="halftone-field"
       className={cn("relative overflow-hidden bg-(--field-paper)", className)}
       {...props}
-    >
-      {!failed && <canvas ref={canvasRef} className="absolute inset-0 block size-full [image-rendering:pixelated]" />}
-    </div>
+    />
   )
 }
 

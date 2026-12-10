@@ -27,6 +27,16 @@ function SeparatorDemo() {
           <div>Book a lesson, pick a board, then check the tide.</div>
         </div>
       </Row>
+      <Row label="Dotted">
+        <div className="flex w-full max-w-md flex-col gap-4 text-sm">
+          <div className="flex flex-col gap-1">
+            <div className="leading-none font-medium">Riding the white water</div>
+            <div className="text-muted-foreground">Chapter 2 · 6 min</div>
+          </div>
+          <Separator look="dotted" />
+          <div>Stand in water to the waist and hold the tail.</div>
+        </div>
+      </Row>
       <Row label="Vertical">
         <div className="flex h-5 items-center gap-4 text-sm">
           <div>Bookings</div>

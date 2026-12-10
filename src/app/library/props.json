@@ -5083,6 +5083,13 @@
      "default": "false"
     },
     {
+     "name": "spreadStart",
+     "type": "\"right\" | \"left\"",
+     "required": false,
+     "description": "Where page 1 sits in a spread, as on Page Strip.",
+     "default": "\"right\""
+    },
+    {
      "name": "onPageChange",
      "type": "(id: string) => void",
      "required": true,
@@ -5279,6 +5286,13 @@
      "default": "false"
     },
     {
+     "name": "spreadStart",
+     "type": "\"right\" | \"left\"",
+     "required": false,
+     "description": "Where page 1 sits in a spread: alone on the right (a book) or on the left.",
+     "default": "\"right\""
+    },
+    {
      "name": "onPageChange",
      "type": "(id: string) => void",
      "required": false,
@@ -5314,8 +5328,33 @@
     {
      "name": "pages",
      "type": "PagedPage[]",
-     "required": true,
-     "description": ""
+     "required": false,
+     "description": "The pages, each drawn by renderPage.",
+     "default": "[]"
+    },
+    {
+     "name": "flow",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The read as one flow (Prose, tables, any blocks): the reader cuts it into pages that fit, as a book does."
+    },
+    {
+     "name": "spreadStart",
+     "type": "\"right\" | \"left\"",
+     "required": false,
+     "description": "Where page 1 sits in a spread: alone on the right, as in a book (default), or on the left so the read opens on a full spread (default with flow)."
+    },
+    {
+     "name": "marked",
+     "type": "string[]",
+     "required": false,
+     "description": "With flow: the folded pages' ids."
+    },
+    {
+     "name": "onFlowPages",
+     "type": "(pages: PagedPage[], outline: PagedOutline) => void",
+     "required": false,
+     "description": "With flow: the pages as cut, and each heading with the page it starts on, each time the cut changes (for a contents list)."
     },
     {
      "name": "page",
@@ -5344,14 +5383,14 @@
     {
      "name": "renderPage",
      "type": "(id: string) => React.ReactNode",
-     "required": true,
+     "required": false,
      "description": "A page's body."
     },
     {
      "name": "renderHead",
      "type": "(id: string, side: \"left\" | \"right\") => React.ReactNode",
      "required": false,
-     "description": "A page's running head; its group unless set."
+     "description": "A page's running head; none unless set."
     },
     {
      "name": "grid",
@@ -5391,6 +5430,26 @@
      "description": "The app's own control beside the count (a menu of the marked pages)."
     },
     {
+     "name": "folio",
+     "type": "\"bar\" | \"toolbar\"",
+     "required": false,
+     "description": "\"bar\": the folio across the foot (chapter, strip, count).",
+     "default": "\"bar\""
+    },
+    {
+     "name": "folioStart",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "In the toolbar folio: the controls before the turning group (search)."
+    },
+    {
+     "name": "focus",
+     "type": "boolean",
+     "required": false,
+     "description": "Only the pages: the folio fades out, a hairline under the pages shows how far the read is.",
+     "default": "false"
+    },
+    {
      "name": "labels",
      "type": "Partial<PagedReaderLabels>",
      "required": false,
@@ -5408,6 +5467,13 @@
   {
    "name": "PagedReaderOptions",
    "props": [
+    {
+     "name": "inToolbar",
+     "type": "boolean",
+     "required": false,
+     "description": "In a Toolbar (Paged Reader's toolbar folio): the trigger is one of its buttons.",
+     "default": "false"
+    },
     {
      "name": "view",
      "type": "PagedReaderView",
@@ -5463,6 +5529,13 @@
      "required": false,
      "description": "The visible label.",
      "default": "\"All pages\""
+    },
+    {
+     "name": "inToolbar",
+     "type": "boolean",
+     "required": false,
+     "description": "In a Toolbar (Paged Reader's toolbar folio): one of its buttons.",
+     "default": "false"
     }
    ],
    "also": ""
@@ -6029,6 +6102,170 @@
    "also": ""
   }
  ],
+ "reader": [
+  {
+   "name": "ReaderFrame",
+   "props": [
+    {
+     "name": "view",
+     "type": "\"spread\" | \"single\" | \"continuous\"",
+     "required": false,
+     "description": "The view that shows (Paged Reader's onShownViewChange): a scroll sits on the background."
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "ReaderOpener",
+   "props": [
+    {
+     "name": "mark",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "A short mark on the tile over the cover: a number, a section sign, an icon."
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "The title."
+    },
+    {
+     "name": "line",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "meta",
+     "type": "{ icon?: React.ReactNode; label: string }[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "tags",
+     "type": "string[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "ReaderSection",
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "description": "The title."
+    },
+    {
+     "name": "body",
+     "type": "React.ReactNode[]",
+     "required": false,
+     "description": "The paragraphs, each a string or a line with strong words in it."
+    }
+   ],
+   "also": "<section>"
+  },
+  {
+   "name": "ReaderTable",
+   "props": [
+    {
+     "name": "rows",
+     "type": "[React.ReactNode, React.ReactNode][]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "ReaderNext",
+   "props": [
+    {
+     "name": "actions",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "The title."
+    },
+    {
+     "name": "items",
+     "type": "{ title: string; meta?: string }[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "ReaderSearch",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": true,
+     "description": "Whether it is open, to control it. Pair it with onOpenChange."
+    },
+    {
+     "name": "onOpenChange",
+     "type": "(open: boolean) => void",
+     "required": true,
+     "description": "Called with the new open state."
+    },
+    {
+     "name": "container",
+     "type": "HTMLElement | null",
+     "required": false,
+     "description": "The frame the panel opens in (ReaderFrame's element); the window if not set."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof readerSearchLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "head",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Over the list: a Segmented Control of scopes, a row of places."
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "CommandGroups of CommandItems: sections with their page (CommandShortcut), chapters."
+    }
+   ],
+   "also": ""
+  }
+ ],
  "resizable": [
   {
    "name": "ResizablePanelGroup",
@@ -6550,6 +6787,13 @@
      "required": false,
      "description": "How it lines up with its trigger or its row.",
      "default": "\"center\""
+    },
+    {
+     "name": "look",
+     "type": "\"line\" | \"dotted\"",
+     "required": false,
+     "description": "",
+     "default": "\"line\""
     }
    ],
    "also": "SeparatorPrimitive.Props"
@@ -6594,6 +6838,19 @@
      "required": false,
      "description": "Which side of its trigger it opens on.",
      "default": "\"right\""
+    },
+    {
+     "name": "floating",
+     "type": "boolean",
+     "required": false,
+     "description": "A left or right sheet that floats inside the window instead of sitting on its edge: 16 in from the edges (8 on a phone), every corner rounded 12, a border...",
+     "default": "false"
+    },
+    {
+     "name": "container",
+     "type": "SheetPrimitive.Portal.Props[\"container\"]",
+     "required": false,
+     "description": "Where the sheet mounts: a box with a transform keeps it inside."
     },
     {
      "name": "showCloseButton",

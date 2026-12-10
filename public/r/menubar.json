@@ -22,7 +22,7 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.8.0",
+    "release": "3.9.0",
     "changes": [
       {
         "date": "2026-12-04",

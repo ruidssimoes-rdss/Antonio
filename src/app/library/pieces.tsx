@@ -189,6 +189,7 @@ import { BrandSphereDemo } from "./demos/brand-sphere"
 import { PeekCardDemo } from "./demos/peek-card"
 import { SiteColumnDemo } from "./demos/site-column"
 import { CornerFoldDemo, PageGridDemo, PageStripDemo, PagedReaderDemo } from "./demos/paged-reader"
+import { ReaderDemo } from "./demos/reader"
 import { ActivityCalendarDemo, SplitLayoutDemo } from "./demos/split-layout"
 import { InlineEditDemo } from "./demos/inline-edit"
 import { InputDemo } from "./demos/input"
@@ -3161,26 +3162,23 @@ import {
     name: "Paged Reader",
     group: "Layout",
     icon: BookOpenIcon,
-    description: "A long read as numbered pages in the app panel: two facing pages, one page or one scroll, with a folio to turn them.",
+    description: "A long read as numbered pages, calm like paper: two facing pages on one sheet, one page or one scroll, with a quiet folio to turn them.",
     Demo: PagedReaderDemo,
-    code: `import { AppShell } from "@/components/ui/app-shell"
-import { PagedReader, PagedReaderGridButton, PagedReaderOptions } from "@/components/ui/paged-reader"
+    code: `import { PagedReader, PagedReaderGridButton, PagedReaderOptions } from "@/components/ui/paged-reader"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 
-// The reader fills the panel; Options and the grid sit in the top strip.
-<AppShell
-  brand={brand}
-  nav={nav}
-  contentAlign="fill"
-  stripActions={
-    <>
+// A calm frame: the app's few controls in the corners, the reader fills the rest.
+<div className="flex h-svh flex-col">
+  <header className="flex h-12 items-center justify-between px-4">
+    <ContentsButton />
+    <div className="flex items-center gap-1">
       <PagedReaderGridButton pressed={grid} onPressedChange={setGrid} />
       <PagedReaderOptions view={shown} spreadFits={fits} onViewChange={setView} />
-    </>
-  }
-  stripEnd={<ThemeToggle />}
->
+      <ThemeToggle />
+    </div>
+  </header>
   <PagedReader
+    className="pt-0"
     pages={pages}
     page={page}
     onPageChange={setPage}
@@ -3192,12 +3190,59 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
     onMarkedChange={setMarked}
     foldShortcut="d"
   />
-</AppShell>`,
+</div>`,
     use: [
-      "Three views: `spread` (two facing pages, even pages on the left), `single` (one page at `640px`) and `continuous` (one scroll). Unless the person picks, a spread shows from a `1000px` panel, never with pages under `440px`, and a phone shows one page.",
-      "Turn with the Left and Right arrows, a swipe, the folio or the strip. A spread turns two pages. No page motion: the new pages cross fade over the old in `150ms`, at once with reduced motion. Focus moves to the new page's heading and the count is announced.",
-      "Each page is a card with a running head, the body at `13px` on `18px` and the number in the outer corner; a long page scrolls on its own. `folioSlot` puts the app's control beside the count.",
+      "Three views: `spread` (two facing pages on one sheet with a rule down the middle), `single` (one sheet at `720px`) and `continuous` (one scroll straight on the ground). Unless the person picks, a spread shows from `1000px`, never with pages under `440px`, and a phone shows one page.",
+      "Turn with the Left and Right arrows, a swipe, the folio's arrows or the strip. A spread turns two pages. No page motion: the new pages cross fade over the old in `150ms`, at once with reduced motion. Focus moves to the new page's heading and the count is announced.",
+      "Pages are paper on a quiet ground: no border, the body at `13px` on `20px`, `36px` margins (`20px` on a phone) and the number quiet in the outer corner. No running head unless `renderHead` gives one. `folioSlot` puts the app's control before the count.",
+      "It fills any box: a whole window with the controls in its corners (as above), or App Shell's panel with `contentAlign=\"fill\"`. `folio=\"toolbar\"` makes the folio one Toolbar floating at the foot, with the app's controls in `folioStart` and `folioSlot` (Paged Reader Options and the grid button take `inToolbar`). `focus` leaves only the pages and a line of progress.",
+      "Give it `pages` and `renderPage` for pages written one by one, or `flow` for a read written once: it cuts the flow into pages that fit and cuts again when the window, the text size or the view changes (see Reader).",
       "Use it for reads people come back to: handbooks, manuals, policies, course chapters. For a short page or a feed, keep one scroll.",
+    ],
+  },
+  {
+    slug: "reader",
+    name: "Reader",
+    group: "Layout",
+    icon: BookOpenIcon,
+    description: "The parts around and inside a long read: an opener, sections, a quiet table, what comes next, and search with the contents.",
+    Demo: ReaderDemo,
+    code: `import { CommandGroup, CommandItem, CommandShortcut } from "@/components/ui/command"
+import { SearchIcon } from "@/components/icons"
+import { PagedReader } from "@/components/ui/paged-reader"
+import { ReaderFrame, ReaderNext, ReaderOpener, ReaderSearch, ReaderSection, ReaderTable } from "@/components/ui/reader"
+import { ToolbarButton } from "@/components/ui/toolbar"
+
+<ReaderFrame ref={setFrame} view={shown}>
+  <PagedReader
+    flow={
+      <>
+        <ReaderOpener mark="2" title="In the water" line="The first hour with a new group" meta={meta} tags={["Instructors", "Beginners"]} />
+        <ReaderSection title="The pop up" body={paragraphs}>
+          <ReaderTable rows={[["One", "Hands beside the chest, push"]]} />
+        </ReaderSection>
+        <ReaderNext actions={<Buttons />} title="Next in this handbook" items={next} />
+      </>
+    }
+    folio="toolbar"
+    focus={focus}
+    folioStart={<ToolbarButton size="icon" aria-label="Search and contents" onClick={() => setSearch(true)}><SearchIcon /></ToolbarButton>}
+    folioSlot={<ReaderControls />}
+    page={page}
+    onPageChange={setPage}
+    onFlowPages={(pages, outline) => setOutline(outline)}
+  />
+  <ReaderSearch open={search} onOpenChange={setSearch} container={frame}>
+    <CommandGroup heading="2 · In the water">
+      <CommandItem onSelect={() => setPage("3")}>Paddling out<CommandShortcut>3</CommandShortcut></CommandItem>
+    </CommandGroup>
+  </ReaderSearch>
+</ReaderFrame>`,
+    use: [
+      "Write the read once and give it to Paged Reader as `flow`: it cuts the flow into pages that fit, as a book does, and cuts again when the window, the text size or the view changes. In a spread the read opens on a full spread (`spreadStart`).",
+      "`ReaderOpener` starts a chapter or a lesson: a cover band in the brand, a mark over its edge, the title at `20px`, a line, a meta row and tags, then a dotted rule. `ReaderNext` ends it: actions, a rule, what comes next.",
+      "`ReaderSection` is a heading in ink over muted body text; `strong` words turn to ink, for the words that matter (a term, a phrase to learn). `ReaderTable` puts terms beside their details with no frame. Headings and tables keep to one page where they can.",
+      "`onFlowPages` gives the pages as cut and the outline (each heading with the page it starts on) for `ReaderSearch`: the contents and the search in one panel, centred over the read in `ReaderFrame`. Each section's body goes in as `keywords`, so typing a word finds the section it is in.",
     ],
   },
   {

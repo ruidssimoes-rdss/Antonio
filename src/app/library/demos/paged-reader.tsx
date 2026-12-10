@@ -3,8 +3,7 @@
 import * as React from "react"
 import { cn } from "cn"
 
-import { AsteriskIcon, BookOpenIcon, ChevronDownIcon, HomeIcon, MoonIcon, SunIcon, UsersIcon } from "@/components/icons"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { CheckIcon, ChevronDownIcon, MenuIcon, MoonIcon, SunIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { CornerFold, CornerFoldMark } from "@/components/ui/corner-fold"
 import {
@@ -16,6 +15,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Label } from "@/components/ui/label"
+import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components/ui/nav-item"
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
 import { PageGrid } from "@/components/ui/page-grid"
 import { PageStrip } from "@/components/ui/page-strip"
 import { PagedReader, PagedReaderGridButton, PagedReaderOptions, type PagedReaderView } from "@/components/ui/paged-reader"
@@ -35,13 +36,13 @@ function HandbookBody({ page }: { page: HandbookPage }) {
         <p key={line}>{line}</p>
       ))}
       {page.table && (
-        <div className="overflow-hidden rounded-lg border border-border">
+        <div>
           <Table>
             <TableBody>
               {page.table.map(([term, detail]) => (
                 <TableRow key={term}>
-                  <TableCell className="w-24 font-medium">{term}</TableCell>
-                  <TableCell className="whitespace-normal">{detail}</TableCell>
+                  <TableCell className="w-24 ps-0 font-medium">{term}</TableCell>
+                  <TableCell className="pe-0 whitespace-normal text-muted-foreground">{detail}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -74,61 +75,100 @@ function HandbookThumb({ page }: { page: HandbookPage }) {
   )
 }
 
-const nav = (): AppShellNavItem[] => [
-  { label: "Today", icon: HomeIcon },
-  {
-    label: "Handbook",
-    icon: BookOpenIcon,
-    items: ["1 · Before the lesson", "2 · In the water", "3 · Safety", "4 · After the lesson"].map((label, at) => ({
-      label,
-      active: at === 1,
-      count: String([1, 7, 13, 17][at]),
-    })),
-  },
-  { label: "Students", icon: UsersIcon },
-]
+// The contents: a floating Sheet from the top left corner, opened on click.
+// Chapters as Nav Items, the current chapter open with its pages, a check on
+// the pages read, each page's number at the end.
+function Contents({ open, onOpenChange, container, pages, page, onPick }: {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  container: HTMLElement | null
+  pages: HandbookPage[]
+  page: string
+  onPick: (id: string) => void
+}) {
+  const chapters = [...new Set(pages.map((each) => each.group))]
+  const now = pages.find((each) => each.id === page)?.group
+  return (
+    <Sheet open={open} onOpenChange={onOpenChange}>
+      <SheetContent side="left" floating container={container} showCloseButton={false} className="w-80 gap-0 sm:max-w-80">
+        <div className="px-4 pt-4 pb-2">
+          <SheetTitle className="text-xs font-normal text-quiet-foreground">Contents</SheetTitle>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
+          <NavList>
+            {chapters.map((chapter) => {
+              const inChapter = pages.filter((each) => each.group === chapter)
+              const first = pages.indexOf(inChapter[0]) + 1
+              return (
+                <React.Fragment key={chapter}>
+                  <NavItem look="plain" render={<button type="button" />} className={chapter === now ? "text-foreground" : undefined} onClick={() => onPick(inChapter[0].id)}>
+                    <span className="min-w-0 truncate">{chapter}</span>
+                    <NavItemTrailing>{first}</NavItemTrailing>
+                  </NavItem>
+                  {chapter === now && (
+                    <NavItemChildren>
+                      {inChapter.map((each) => (
+                        <NavItem key={each.id} look="plain" render={<button type="button" />} active={each.id === page} className="pl-6" onClick={() => onPick(each.id)}>
+                          <span className="min-w-0 truncate">{each.title}</span>
+                          {each.done && <CheckIcon className="size-3.5 shrink-0 text-quiet-foreground" />}
+                          <NavItemTrailing>{pages.indexOf(each) + 1}</NavItemTrailing>
+                        </NavItem>
+                      ))}
+                    </NavItemChildren>
+                  )}
+                </React.Fragment>
+              )
+            })}
+          </NavList>
+        </div>
+      </SheetContent>
+    </Sheet>
+  )
+}
 
-// Maré's instructor handbook, 20 pages, in App Shell with the aside closed:
-// the reader in the panel, Options and the grid button in the top strip, a
-// menu of the folded pages in the folio. Three pages start folded.
-function ReadingApp({ id = "mare-handbook", startView, startNight }: { id?: string; startView?: PagedReaderView; startNight?: boolean }) {
+// Maré's instructor handbook, 20 pages, in a calm frame with no app
+// chrome: the title quiet in the top left corner, the grid button, Options
+// and the theme in the top right, the reader filling the rest, a menu of the
+// folded pages in the folio. Three pages start folded.
+function ReadingApp({ id = "mare-handbook", startView, startNight, startContents = false, startGrid = false }: { id?: string; startView?: PagedReaderView; startNight?: boolean; startContents?: boolean; startGrid?: boolean }) {
+  const [frame, setFrame] = React.useState<HTMLDivElement | null>(null)
+  const [contents, setContents] = React.useState(startContents)
   const [nightPicked, setNight] = React.useState<boolean | null>(startNight ?? null)
   const { night, themeClass } = useDemoTheme(nightPicked)
   const [pages, setPages] = React.useState(handbook)
   const [page, setPage] = React.useState("pop-up")
   const [view, setView] = React.useState<PagedReaderView | undefined>(startView)
   const [shown, setShown] = React.useState<{ view: PagedReaderView; fits: boolean }>({ view: "single", fits: false })
-  const [grid, setGrid] = React.useState(false)
+  const [grid, setGrid] = React.useState(startGrid)
   const [tips, setTips] = React.useState(true)
   const folded = pages.filter((each) => each.marked)
   const byId = (pageId: string) => pages.find((each) => each.id === pageId)!
 
   return (
-    <div className={cn("brand-sample h-full bg-background text-foreground", themeClass)}>
-      <AppShell
-        id={id}
-        mainAs="section"
-        brand={{ name: "Maré", logo: <AsteriskIcon /> }}
-        nav={nav()}
-        contentAlign="fill"
-        stripActions={
-          <>
-            <PagedReaderGridButton pressed={grid} onPressedChange={setGrid} />
-            <PagedReaderOptions view={shown.view} spreadFits={shown.fits} onViewChange={setView}>
-              <div className="flex items-center justify-between gap-3">
-                <Label htmlFor={`${id}-tips`}>Coaching tips</Label>
-                <Switch id={`${id}-tips`} checked={tips} onCheckedChange={setTips} />
-              </div>
-            </PagedReaderOptions>
-          </>
-        }
-        stripEnd={
-          <Button variant="ghost" size="icon" aria-label={night ? "Switch to Day" : "Switch to Night"} onClick={() => setNight(!night)}>
+    <div ref={setFrame} className={cn("brand-sample relative flex h-full transform-gpu flex-col overflow-hidden bg-[color-mix(in_oklab,var(--muted)_60%,var(--background))] text-foreground dark:bg-background", shown.view === "continuous" && "bg-background", themeClass)}>
+      <div className="flex h-12 shrink-0 items-center justify-between px-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <Button variant="ghost" size="icon" className="icons-ink" aria-label="Contents" aria-expanded={contents} onClick={() => setContents(true)}>
+            <MenuIcon />
+          </Button>
+          <span className="truncate text-xs text-quiet-foreground">Instructor handbook</span>
+        </div>
+        <div className="flex items-center gap-1">
+          <PagedReaderGridButton pressed={grid} onPressedChange={setGrid} />
+          <PagedReaderOptions view={shown.view} spreadFits={shown.fits} onViewChange={setView}>
+            <div className="mt-3 flex items-center justify-between gap-3">
+              <Label htmlFor={`${id}-tips`}>Coaching tips</Label>
+              <Switch id={`${id}-tips`} checked={tips} onCheckedChange={setTips} />
+            </div>
+          </PagedReaderOptions>
+          <Button variant="ghost" size="icon" className="icons-ink" aria-label={night ? "Switch to Day" : "Switch to Night"} onClick={() => setNight(!night)}>
             {night ? <SunIcon /> : <MoonIcon />}
           </Button>
-        }
-      >
+        </div>
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col">
         <PagedReader
+          className="pt-0"
           pages={pages}
           page={page}
           onPageChange={setPage}
@@ -137,7 +177,6 @@ function ReadingApp({ id = "mare-handbook", startView, startNight }: { id?: stri
           grid={grid}
           onGridChange={setGrid}
           renderPage={(pageId) => <HandbookBody page={byId(pageId)} />}
-          renderHead={(pageId, side) => (side === "left" ? `Instructor handbook · ${byId(pageId).group}` : byId(pageId).title)}
           renderThumb={(pageId) => <HandbookThumb page={byId(pageId)} />}
           onMarkedChange={(pageId, marked) => setPages((all) => all.map((each) => (each.id === pageId ? { ...each, marked } : each)))}
           foldShortcut="d"
@@ -145,7 +184,7 @@ function ReadingApp({ id = "mare-handbook", startView, startNight }: { id?: stri
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={
-                  <Button variant="ghost" size="sm" className="gap-1 px-1.5 tabular-nums" aria-label={`Folded pages, ${folded.length}`}>
+                  <Button variant="ghost" size="sm" className="gap-1 px-1.5 text-quiet-foreground tabular-nums" aria-label={`Folded pages, ${folded.length}`}>
                     <CornerFoldMark />
                     {folded.length}
                     <ChevronDownIcon />
@@ -168,7 +207,18 @@ function ReadingApp({ id = "mare-handbook", startView, startNight }: { id?: stri
             </DropdownMenu>
           }
         />
-      </AppShell>
+      </div>
+      <Contents
+        open={contents}
+        onOpenChange={setContents}
+        container={frame}
+        pages={pages}
+        page={page}
+        onPick={(pageId) => {
+          setPage(pageId)
+          setContents(false)
+        }}
+      />
     </div>
   )
 }
@@ -203,7 +253,7 @@ function PageGridDemo() {
   return (
     <>
       <Row label="A All pages, three folded">
-        <div className="flex h-140 w-224 max-w-full flex-col rounded-lg border bg-sheet p-3">
+        <div className="flex h-140 w-224 max-w-full flex-col rounded-lg border bg-[color-mix(in_oklab,var(--muted)_60%,var(--background))] p-4 dark:bg-background">
           <PageGrid
             pages={handbook}
             page={page}
@@ -240,7 +290,7 @@ function CornerFoldDemo() {
   const [left, setLeft] = React.useState(false)
   const [right, setRight] = React.useState(true)
   const sheet = (side: "left" | "right", folded: boolean, setFolded: (next: boolean) => void, n: number) => (
-    <div className="relative flex h-48 w-40 flex-col justify-end rounded-lg border border-border bg-card p-4 text-xs text-quiet-foreground">
+    <div className="relative flex h-48 w-40 flex-col justify-end rounded-md bg-background p-4 text-xs text-quiet-foreground dark:bg-card">
       <CornerFold
         side={side}
         folded={folded}
@@ -255,7 +305,7 @@ function CornerFoldDemo() {
   return (
     <>
       <Row label="A Left and right pages, D folds the right">
-        <div className="flex gap-3 rounded-lg bg-(--corner-fold-backdrop) p-3 [--corner-fold-backdrop:color-mix(in_oklab,var(--primary)_5%,var(--sheet))]">
+        <div className="flex gap-3 rounded-lg bg-(--corner-fold-backdrop) p-3 [--corner-fold-backdrop:color-mix(in_oklab,var(--muted)_60%,var(--background))] dark:[--corner-fold-backdrop:var(--background)]">
           {sheet("left", left, setLeft, 8)}
           {sheet("right", right, setRight, 9)}
         </div>

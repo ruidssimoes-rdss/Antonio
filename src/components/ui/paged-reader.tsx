@@ -10,43 +10,47 @@ import { PageGrid, pageGridLabels } from "@/components/ui/page-grid"
 import { PageStrip, pageStripLabels, pagesShown, type PagedPage } from "@/components/ui/page-strip"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
+import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from "@/components/ui/toolbar"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
-// Paged Reader: the main panel's body for a read made of numbered pages
-// (a chapter, a manual, an onboarding, a policy). It fills App Shell's
-// panel (contentAlign "fill"): a faint brand ground, grained, with 12 of room all
-// round, the pages on it, and the folio pinned under them.
+// Paged Reader: a read made of numbered pages (a chapter, a lesson, a
+// manual, a policy), calm like paper. It fills the box it is given: a whole
+// window with the app's few controls in its corners, or App Shell's panel
+// (contentAlign "fill"). A quiet ground with 16 of room all round, the
+// pages on it as paper, and the folio on the ground under them.
 //
-// Three views. spread: two facing pages, each its own card (radius 6, a 1px
-// border), 12 apart, even pages on the left and page 1 alone on the right.
-// single: one page centred at the reading width (640). continuous: every page
-// in one scroll, a break with the number between pages; the current page is
-// the one that fills most of the view. Unless the person picked a view, the
-// panel's width decides: a spread from 1000 wide, one page below; never a
-// spread where its pages would be under 440 each, and one page only on a
-// phone (under 768). onShownViewChange says which view shows, for the
-// Options popover.
+// Three views. spread: two facing pages on one sheet, a thin rule down the
+// middle that stops short of the edges, even pages on the left and page 1
+// alone on the right. single: one sheet centred at 720. continuous: every
+// page in one scroll straight on the ground, no sheet, a break with the
+// number between pages; the current page is the one that fills most of the
+// view. Unless the person picked a view, the width decides: a spread from
+// 1000 wide, one page below; never a spread where its pages would be under
+// 440 each, and one page only on a phone (under 768). onShownViewChange says
+// which view shows, for the Options popover.
 //
-// A page: the running head (left aligned on a left page, right aligned on
-// a right one), the body at 13 on 18, and the page number in the outer
-// bottom corner. A long page scrolls on its own; its number stays pinned.
-// With onMarkedChange each page has a Corner Fold on its outer top corner.
+// A sheet: no border, the page colour on the ground (the card colour in
+// Night), corners 6. A page: the body at António's reading step, 13 on 20,
+// 36 of margin (20 on a phone), and the page number quiet in the outer
+// bottom corner. No running head unless renderHead gives one. A long page
+// scrolls on its own; its number stays pinned. With onMarkedChange each page
+// has a Corner Fold on its outer top corner.
 //
-// The folio, its own card 12 under the pages and as wide as them: the
-// previous page on the left, the count centred with the Page Strip and an
-// app slot beside it, the next page's title on an outline button on the
-// right. On a phone it is a bottom bar with 44 buttons.
+// The folio, on the ground under the pages and as wide as them: the current
+// page's group quiet on the left, the Page Strip in the middle between two
+// small arrows, the count in Geist Mono on the right with an app slot
+// before it.
 //
 // Turning: the Left and Right arrows (outside fields and menus), a swipe on
-// touch, the folio and the strip. A spread turns two pages. No page motion:
-// the new pages cross fade over the old in 150ms, so the switch is soft and
-// the ground never shows between them; at once with reduced motion. Focus
-// goes to the new page's heading, its number is announced, and each page
-// starts at its top. With grid on, Page Grid stands in place of the
+// touch, the folio's arrows and the strip. A spread turns two pages. No page
+// motion: the new pages cross fade over the old in 150ms, so the switch is
+// soft and the ground never shows between them; at once with reduced motion.
+// Focus goes to the new page's heading, its number is announced, and each
+// page starts at its top. With grid on, Page Grid stands in place of the
 // pages; picking a page or Escape closes it.
 //
-// PagedReaderOptions is the tools button for App Shell's stripActions: a
-// Popover with the view as a Segmented Control, then the app's own rows.
+// PagedReaderOptions is the tools button: an icon button (icons at full ink) with
+// a Popover, the view as a Segmented Control, then the app's own rows.
 // PagedReaderGridButton opens and closes the grid beside it.
 
 type PagedReaderView = "spread" | "single" | "continuous"
@@ -68,6 +72,8 @@ const pagedReaderLabels = {
   foldTip: "Fold the corner",
   // The folio's name for screen readers.
   folio: "Pages",
+  // How far through the read, under the pages in focus.
+  progress: "Read so far",
 }
 
 type PagedReaderLabels = typeof pagedReaderLabels
@@ -93,7 +99,7 @@ function keysTaken(target: EventTarget | null) {
 
 // Widths, the panel's own: a spread needs two 440 pages, 12 between and 12
 // round them; it is the default from 1000; a phone is under 768.
-const spreadFits = 2 * 440 + 12 + 24
+const spreadFits = 2 * 440 + 32
 const spreadDefault = 1000
 const phoneBelow = 768
 
@@ -116,6 +122,8 @@ function PageFrame({
   head,
   flow = false,
   ghost = false,
+  joined = false,
+  fill = false,
   fold,
   children,
 }: {
@@ -127,6 +135,10 @@ function PageFrame({
   flow?: boolean
   // A copy drawn only for a turn's motion: not a page to find or focus.
   ghost?: boolean
+  // One half of a spread's sheet: square on the inner edge.
+  joined?: boolean
+  // The body fills the page and does not scroll (a flow's window).
+  fill?: boolean
   fold?: React.ReactNode
   children: React.ReactNode
 }) {
@@ -139,23 +151,25 @@ function PageFrame({
       aria-label={ghost ? undefined : page.title}
       tabIndex={ghost ? undefined : -1}
       className={cn(
-        "relative flex min-w-0 flex-col rounded-lg border border-border bg-card text-card-foreground outline-none",
-        flow ? "w-full" : "min-h-0 flex-1",
+        "relative flex min-w-0 flex-col text-foreground outline-none",
+        flow ? "w-full" : "min-h-0 flex-1 bg-background dark:bg-card",
+        !flow && (joined ? (side === "left" ? "rounded-s-md" : "rounded-e-md") : "rounded-md"),
         ghost && "h-full"
       )}
     >
       {fold}
       <div
         className={cn(
-          "flex flex-col px-5 pt-5 @3xl/paged-reader:px-10 @3xl/paged-reader:pt-10",
+          "flex flex-col",
+          flow ? "" : "px-5 pt-8 @3xl/paged-reader:px-9 @3xl/paged-reader:pt-9",
           // A page scrolls up and down; a sideways stroke turns it (a swipe).
-          flow ? "pb-5 @3xl/paged-reader:pb-10" : "min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain pb-4"
+          flow ? "py-2" : fill ? "min-h-0 flex-1 touch-pan-y overflow-hidden" : "min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain pb-4"
         )}
       >
         {head && (
           <div
             className={cn(
-              "mb-4 truncate text-xs text-muted-foreground",
+              "mb-6 truncate text-xs text-quiet-foreground",
               align,
               // Clear of the Corner Fold where the page's padding is narrower than it.
               fold && (side === "left" ? "@max-3xl/paged-reader:pl-5" : "@max-3xl/paged-reader:pr-5")
@@ -164,10 +178,10 @@ function PageFrame({
             {head}
           </div>
         )}
-        <div className="text-sm leading-4.5">{children}</div>
+        <div className={cn("text-reading", fill && "h-full")}>{children}</div>
       </div>
       {!flow && (
-        <div aria-hidden="true" className={cn("shrink-0 px-5 pb-4 text-xs text-quiet-foreground tabular-nums @3xl/paged-reader:px-10 @3xl/paged-reader:pb-6", align)}>
+        <div aria-hidden="true" className={cn("shrink-0 px-5 pt-3 pb-5 text-xs text-quiet-foreground tabular-nums @3xl/paged-reader:px-9 @3xl/paged-reader:pb-9", align)}>
           {number}
         </div>
       )}
@@ -175,8 +189,121 @@ function PageFrame({
   )
 }
 
+// The room between a flow's columns, unseen: each page shows one column.
+const flowGap = 64
+
+// A heading of a flow and the page (id) it starts on: the read's outline.
+type PagedOutline = { title: string; level: 1 | 2; page: string }[]
+
+type FlowCut = { count: number; heads: { title?: string; group?: string }[]; outline: PagedOutline; size: { w: number; h: number } }
+
+// One page's window onto a flow: the whole flow laid in columns as wide and
+// as tall as the page body, moved so this page's column shows. With onCut
+// it also counts the columns and finds the headings on each (h1 sets the
+// group, h1 or h2 the title), for the pages.
+function FlowWindow({ index, onCut, children }: { index: number; onCut?: (cut: FlowCut) => void; children: React.ReactNode }) {
+  const box = React.useRef<HTMLDivElement>(null)
+  const strip = React.useRef<HTMLDivElement>(null)
+  const [size, setSize] = React.useState<{ w: number; h: number } | null>(null)
+  React.useLayoutEffect(() => {
+    const element = box.current
+    if (!element) return
+    const observer = new ResizeObserver(([entry]) => setSize({ w: Math.floor(entry.contentRect.width), h: Math.floor(entry.contentRect.height) }))
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+  const latestCut = React.useRef(onCut)
+  React.useEffect(() => {
+    latestCut.current = onCut
+  })
+  React.useLayoutEffect(() => {
+    const element = strip.current
+    if (!size || !element || !latestCut.current) return
+    const cut = () => {
+      const step = size.w + flowGap
+      const count = Math.max(1, Math.round((element.scrollWidth + flowGap) / step))
+      // Where each heading's first line sits, read on screen: offsetLeft can
+      // name the column its box starts in, a line before the heading shows.
+      const origin = element.getBoundingClientRect().left
+      const scale = element.getBoundingClientRect().width / element.offsetWidth || 1
+      const marks = [...element.querySelectorAll<HTMLElement>("h1, h2")].map((heading) => ({
+        at: Math.max(0, Math.floor(((heading.getClientRects()[0]?.left ?? origin) - origin) / scale / step + 0.01)),
+        level: heading.tagName,
+        text: heading.textContent?.trim() ?? "",
+      }))
+      const heads: FlowCut["heads"] = []
+      let title: string | undefined
+      let group: string | undefined
+      // A page is named by the first heading on it, or else the last one before it.
+      let lastSeen: string | undefined
+      for (let at = 0; at < count; at++) {
+        title = undefined
+        for (const mark of marks) {
+          if (mark.at !== at) continue
+          if (mark.level === "H1") group = mark.text
+          title ??= mark.text
+          lastSeen = mark.text
+        }
+        heads.push({ title: title ?? lastBefore(at), group })
+      }
+      function lastBefore(at: number) {
+        return [...marks].reverse().find((mark) => mark.at < at)?.text ?? lastSeen
+      }
+      const outline: PagedOutline = marks.map((mark) => ({ title: mark.text, level: mark.level === "H1" ? 1 : 2, page: String(Math.min(count, mark.at + 1)) }))
+      latestCut.current?.({ count, heads, outline, size })
+    }
+    cut()
+    // Fonts and images change the cut as they load.
+    const observer = new ResizeObserver(cut)
+    observer.observe(element)
+    document.fonts?.ready.then(cut)
+    return () => observer.disconnect()
+  }, [size, children])
+  return (
+    <div ref={box} className="relative h-full w-full overflow-hidden">
+      {size && (
+        <div
+          ref={strip}
+          className="relative"
+          style={{ height: size.h, width: size.w, columnWidth: size.w, columnGap: flowGap, columnFill: "auto", transform: `translateX(${-index * (size.w + flowGap)}px)` }}
+        >
+          {children}
+        </div>
+      )}
+    </div>
+  )
+}
+
+// A flow page drawn small for Page Grid: the page's window at the size the
+// pages were cut at, scaled down to the thumbnail's width.
+function FlowThumb({ index, size, children }: { index: number; size: { w: number; h: number }; children: React.ReactNode }) {
+  const [scale, setScale] = React.useState(0)
+  const box = React.useRef<HTMLDivElement>(null)
+  const inset = 48
+  React.useLayoutEffect(() => {
+    const element = box.current
+    if (!element) return
+    const observer = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / (size.w + inset * 2)))
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [size.w])
+  return (
+    <div ref={box} aria-hidden inert className="pointer-events-none absolute inset-0 overflow-hidden text-reading text-muted-foreground">
+      {scale > 0 && (
+        <div className="origin-top-left" style={{ width: size.w + inset * 2, height: size.h + inset * 2, padding: inset, transform: `scale(${scale})` }}>
+          <FlowWindow index={index}>{children}</FlowWindow>
+        </div>
+      )}
+    </div>
+  )
+}
+
 function PagedReader({
-  pages,
+  pages: pagesGiven = [],
+  flow,
+  spreadStart: spreadStartSet,
+  marked,
+  onFlowPages,
   page,
   onPageChange,
   view: viewPicked,
@@ -189,10 +316,27 @@ function PagedReader({
   onMarkedChange,
   foldShortcut,
   folioSlot,
+  folio: folioLook = "bar",
+  folioStart,
+  focus = false,
   labels: labelsSet,
   className,
 }: {
-  pages: PagedPage[]
+  // The pages, each drawn by renderPage. Not needed with flow.
+  pages?: PagedPage[]
+  // The read as one flow (Prose, tables, any blocks): the reader cuts it
+  // into pages that fit, as a book does. Pages are then "1", "2" and on; a
+  // page's title is the last h1 or h2 on or before it, its group the last h1.
+  flow?: React.ReactNode
+  // Where page 1 sits in a spread: alone on the right, as in a book
+  // (default), or on the left so the read opens on a full spread (default
+  // with flow).
+  spreadStart?: "right" | "left"
+  // With flow: the folded pages' ids.
+  marked?: string[]
+  // With flow: the pages as cut, and each heading with the page it starts
+  // on, each time the cut changes (for a contents list).
+  onFlowPages?: (pages: PagedPage[], outline: PagedOutline) => void
   // The current page's id; in a spread, either of its two pages.
   page: string
   onPageChange: (id: string) => void
@@ -200,9 +344,9 @@ function PagedReader({
   view?: PagedReaderView
   // The view that shows, and whether a spread fits: for the Options popover.
   onShownViewChange?: (view: PagedReaderView, spreadFits: boolean) => void
-  // A page's body.
-  renderPage: (id: string) => React.ReactNode
-  // A page's running head; its group unless set.
+  // A page's body. Not needed with flow.
+  renderPage?: (id: string) => React.ReactNode
+  // A page's running head; none unless set.
   renderHead?: (id: string, side: "left" | "right") => React.ReactNode
   // Page Grid in place of the pages.
   grid?: boolean
@@ -214,7 +358,17 @@ function PagedReader({
   // A key that folds the current page (in a spread, the right-hand one).
   foldShortcut?: string
   // The app's own control beside the count (a menu of the marked pages).
+  // In the toolbar folio: the controls after the turning group.
   folioSlot?: React.ReactNode
+  // "bar": the folio across the foot (chapter, strip, count). "toolbar": the
+  // folio as one Toolbar floating at the foot, with the app's controls in it.
+  folio?: "bar" | "toolbar"
+  // In the toolbar folio: the controls before the turning group (search).
+  folioStart?: React.ReactNode
+  // Only the pages: the folio fades out, a hairline under the pages shows
+  // how far the read is. Moving the pointer, a tap or a key brings the
+  // folio back for a moment.
+  focus?: boolean
   labels?: Partial<PagedReaderLabels>
   className?: string
 }) {
@@ -224,6 +378,23 @@ function PagedReader({
   const phone = width !== null && width < phoneBelow
   const [stripArea, setStripArea] = React.useState<HTMLDivElement | null>(null)
   const [stripRoom, setStripRoom] = React.useState<number | null>(null)
+  // Focus: the folio shows for a moment after the pointer moves, a tap or a
+  // key, and while the pointer or the keyboard is in it.
+  const [awake, setAwake] = React.useState(false)
+  const sleep = React.useRef<ReturnType<typeof setTimeout> | null>(null)
+  const wake = React.useCallback(() => {
+    setAwake(true)
+    const later = () => {
+      const folioNow = root.current?.querySelector("[data-slot=paged-reader-folio]")
+      if (folioNow && (folioNow.matches(":hover") || folioNow.contains(document.activeElement))) sleep.current = setTimeout(later, 2400)
+      else setAwake(false)
+    }
+    if (sleep.current) clearTimeout(sleep.current)
+    sleep.current = setTimeout(later, 2400)
+  }, [])
+  React.useEffect(() => () => {
+    if (sleep.current) clearTimeout(sleep.current)
+  }, [])
   React.useLayoutEffect(() => {
     if (!stripArea) return
     const observer = new ResizeObserver(([entry]) => setStripRoom(Math.round(entry.contentRect.width)))
@@ -243,13 +414,46 @@ function PagedReader({
     if (width !== null) latestShown.current?.(view, fits && !phone)
   }, [view, fits, phone, width])
 
+  // flow: the cut, from the first page window that measures.
+  const [cut, setCut] = React.useState<FlowCut>({ count: 1, heads: [], outline: [], size: { w: 0, h: 0 } })
+  const takeCut = React.useCallback((next: FlowCut) => {
+    setCut((now) => (JSON.stringify(now) === JSON.stringify(next) ? now : next))
+  }, [])
+  const flowPages = React.useMemo<PagedPage[]>(
+    () =>
+      Array.from({ length: cut.count }, (_, at) => ({
+        id: String(at + 1),
+        title: cut.heads[at]?.title ?? String(at + 1),
+        group: cut.heads[at]?.group,
+        marked: marked?.includes(String(at + 1)),
+      })),
+    [cut, marked]
+  )
+  const pages = flow === undefined ? pagesGiven : flowPages
+  const spreadStart = spreadStartSet ?? (flow === undefined ? "right" : "left")
+  const latestFlowPages = React.useRef(onFlowPages)
+  React.useEffect(() => {
+    latestFlowPages.current = onFlowPages
+  })
+  React.useEffect(() => {
+    if (flow !== undefined) latestFlowPages.current?.(flowPages, cut.outline)
+  }, [flow, flowPages, cut.outline])
+  const bodyOf = (at: number, measure: boolean) =>
+    flow === undefined ? (
+      renderPage?.(pages[at].id)
+    ) : (
+      <FlowWindow index={at} onCut={measure ? takeCut : undefined}>
+        {flow}
+      </FlowWindow>
+    )
+
   const total = pages.length
   const index = Math.max(0, pages.findIndex((each) => each.id === page))
-  const shown = pagesShown(index, total, spread)
+  const shown = pagesShown(index, total, spread, spreadStart)
   const first = shown[0]
   const last = shown[shown.length - 1]
-  const previousShown = first > 0 ? pagesShown(first - 1, total, spread) : []
-  const nextShown = last < total - 1 ? pagesShown(last + 1, total, spread) : []
+  const previousShown = first > 0 ? pagesShown(first - 1, total, spread, spreadStart) : []
+  const nextShown = last < total - 1 ? pagesShown(last + 1, total, spread, spreadStart) : []
 
   const countOf = (indexes: number[], long: boolean) =>
     indexes.length === 2
@@ -423,10 +627,10 @@ function PagedReader({
         shortcut={current ? foldShortcut : undefined}
       />
     )
-  const headFor = (at: number, side: "left" | "right") => (renderHead ? renderHead(pages[at].id, side) : pages[at].group)
+  const headFor = (at: number, side: "left" | "right") => (renderHead ? renderHead(pages[at].id, side) : undefined)
 
   // A spread's sides: page 1 alone sits on the right, the last page alone on the left.
-  const sideOf = (at: number): "left" | "right" => (spread && (at + 1) % 2 === 0 ? "left" : "right")
+  const sideOf = (at: number): "left" | "right" => (spread && (at + (spreadStart === "left" ? 0 : 1)) % 2 === 0 ? "left" : "right")
   const foldTarget = spread ? last : first
 
   let body: React.ReactNode = null
@@ -437,7 +641,8 @@ function PagedReader({
           pages={pages}
           page={page}
           spread={spread}
-          renderThumb={renderThumb}
+          spreadStart={spreadStart}
+          renderThumb={renderThumb ?? (flow !== undefined && cut.size.w > 0 ? (id) => <FlowThumb index={Number(id) - 1} size={cut.size}>{flow}</FlowThumb> : undefined)}
           labels={labels}
           onClose={() => {
             focusAfter.current = true
@@ -450,21 +655,40 @@ function PagedReader({
           }}
         />
       )
+    } else if (view === "continuous" && flow !== undefined) {
+      // A flow in one scroll: the page is how far down the reader is.
+      body = (
+        <div
+          ref={pagesArea}
+          onScroll={(event) => {
+            const area = event.currentTarget
+            const room = area.scrollHeight - area.clientHeight
+            const at = room > 0 ? Math.min(total - 1, Math.floor((area.scrollTop / room) * total)) : 0
+            if (pages[at] && pages[at].id !== page) {
+              fromScroll.current = pages[at].id
+              onPageChange(pages[at].id)
+            }
+          }}
+          className="-mx-4 min-h-0 flex-1 overflow-y-auto overscroll-contain px-4"
+        >
+          <div className="mx-auto w-full max-w-160 py-10 text-reading">{flow}</div>
+        </div>
+      )
     } else if (view === "continuous") {
       body = (
-        <div ref={pagesArea} onScroll={onScroll} className="-mx-3 min-h-0 flex-1 overflow-y-auto overscroll-contain px-3">
-          <div className="mx-auto flex w-full max-w-160 flex-col">
+        <div ref={pagesArea} onScroll={onScroll} className="-mx-4 min-h-0 flex-1 overflow-y-auto overscroll-contain px-4">
+          <div className="mx-auto flex w-full max-w-160 flex-col py-6">
             {pages.map((each, at) => (
               <React.Fragment key={each.id}>
                 {at > 0 && (
-                  <div aria-hidden="true" className="flex items-center gap-3 py-3 text-xs text-quiet-foreground tabular-nums">
+                  <div aria-hidden="true" className="flex items-center gap-3 py-8 text-xs text-quiet-foreground tabular-nums">
                     <span className="h-px flex-1 bg-border" />
                     {at + 1}
                     <span className="h-px flex-1 bg-border" />
                   </div>
                 )}
                 <PageFrame page={each} number={at + 1} side="right" head={headFor(at, "right")} flow fold={foldFor(at, "right", at === index)}>
-                  {renderPage(each.id)}
+                  {renderPage?.(each.id)}
                 </PageFrame>
               </React.Fragment>
             ))}
@@ -477,21 +701,27 @@ function PagedReader({
         left: indexes.find((at) => sideOf(at) === "left"),
         right: indexes.find((at) => sideOf(at) === "right"),
       })
+      // A page that is gone (a flow cut again shorter while the old pages fade) draws as nothing.
       const frame = (at: number | undefined, ghost: boolean) =>
-        at === undefined ? (
+        at === undefined || !pages[at] ? (
           <div aria-hidden="true" className="min-w-0 flex-1" />
         ) : (
-          <PageFrame key={pages[at].id} page={pages[at]} number={at + 1} side={sideOf(at)} head={headFor(at, sideOf(at))} ghost={ghost} fold={foldFor(at, sideOf(at), !ghost && at === foldTarget)}>
-            {renderPage(pages[at].id)}
+          <PageFrame key={pages[at].id} page={pages[at]} number={at + 1} side={sideOf(at)} head={headFor(at, sideOf(at))} ghost={ghost} joined={spread} fill={flow !== undefined} fold={foldFor(at, sideOf(at), !ghost && at === foldTarget)}>
+            {bodyOf(at, !ghost && at === shown[0])}
           </PageFrame>
         )
+      // A spread's empty half (page 1 alone, the last page alone): still paper.
+      const blank = (side: "left" | "right") => (
+        <div aria-hidden="true" className={cn("min-w-0 flex-1 bg-background dark:bg-card", side === "left" ? "rounded-s-md" : "rounded-e-md")} />
+      )
       // A row of pages: a spread's left and right, or one page at the reading width.
       const row = (left: number | undefined, right: number | undefined, ghost: boolean, extra?: string) => (
-        <div aria-hidden={ghost || undefined} inert={ghost || undefined} className={cn("flex h-full min-h-0 w-full gap-3", !spread && "mx-auto max-w-160", extra)}>
+        <div aria-hidden={ghost || undefined} inert={ghost || undefined} className={cn("relative flex h-full min-h-0 w-full", !spread && "mx-auto max-w-180", extra)}>
           {spread ? (
             <>
-              {frame(left, ghost)}
-              {frame(right, ghost)}
+              {left === undefined ? blank("left") : frame(left, ghost)}
+              <span aria-hidden="true" className="absolute inset-y-9 left-1/2 z-10 w-px bg-border" />
+              {right === undefined ? blank("right") : frame(right, ghost)}
             </>
           ) : (
             frame(left ?? right, ghost)
@@ -529,56 +759,68 @@ function PagedReader({
   // On a phone the strip gets the room between the arrows and the app's
   // slot: a tick takes 8 (6 wide, 2 apart), so pages share ticks sooner on
   // a narrow screen and the strip never runs under its neighbours.
-  const stripTicks = phone ? Math.min(24, Math.max(6, stripRoom === null ? 24 : Math.floor((stripRoom - 2) / 8))) : 40
+  const stripTicks = phone ? Math.min(24, Math.max(6, stripRoom === null ? 12 : Math.floor((stripRoom - 2) / 8))) : 40
   const strip = (
-    <PageStrip pages={pages} page={page} spread={spread} onPageChange={(id) => turnTo(pages.findIndex((each) => each.id === id))} maxTicks={stripTicks} labels={labels} />
+    <PageStrip pages={pages} page={page} spread={spread} spreadStart={spreadStart} onPageChange={(id) => turnTo(pages.findIndex((each) => each.id === id))} maxTicks={stripTicks} labels={labels} />
   )
   const nextTitle = nextShown.length ? fillLabel(labels.nextTitle, { title: pages[nextShown[0]].title }) : labels.next
 
+  const turnGroup = (
+    <>
+      <ToolbarButton size="icon" className="icons-ink" aria-label={labels.previous} disabled={!previousShown.length} onClick={goPrevious}>
+        <ChevronLeftIcon />
+      </ToolbarButton>
+      {!phone && <div ref={setStripArea} className="flex min-w-0 justify-center overflow-hidden">{strip}</div>}
+      <ToolbarButton size="icon" className="icons-ink" aria-label={nextTitle} disabled={!nextShown.length} onClick={goNext}>
+        <ChevronRightIcon />
+      </ToolbarButton>
+      <span className="ms-1 me-2 font-mono text-xs whitespace-nowrap text-quiet-foreground tabular-nums" aria-hidden="true">
+        {(last ?? first) + 1} / {total}
+      </span>
+    </>
+  )
   const folio =
-    width === null ? null : phone ? (
-      <nav aria-label={labels.folio} data-slot="paged-reader-folio" className="flex shrink-0 items-center gap-1 rounded-lg border border-border bg-card p-1">
-        <Button variant="ghost" className="size-11 p-0" aria-label={labels.previous} disabled={!previousShown.length} onClick={goPrevious}>
-          <ChevronLeftIcon />
-        </Button>
-        <div ref={setStripArea} className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
-          <span className="text-xs tabular-nums">{count}</span>
-          {strip}
-        </div>
-        {folioSlot}
-        <Button variant="ghost" className="size-11 p-0" aria-label={nextTitle} disabled={!nextShown.length} onClick={goNext}>
-          <ChevronRightIcon />
-        </Button>
-      </nav>
+    width === null ? null : folioLook === "toolbar" ? (
+      <div
+        data-slot="paged-reader-folio"
+        data-hidden={(focus && !awake) || undefined}
+        className="pointer-events-none absolute inset-x-0 bottom-3 z-60 flex justify-center px-3 transition-opacity duration-move ease-even data-hidden:opacity-0 motion-reduce:transition-none"
+      >
+        <Toolbar aria-label={labels.folio} className="pointer-events-auto max-w-full in-data-hidden:pointer-events-none">
+          {folioStart && (
+            <>
+              <ToolbarGroup>{folioStart}</ToolbarGroup>
+              <ToolbarSeparator />
+            </>
+          )}
+          <ToolbarGroup className="min-w-0">{turnGroup}</ToolbarGroup>
+          {folioSlot && (
+            <>
+              <ToolbarSeparator />
+              <ToolbarGroup>{folioSlot}</ToolbarGroup>
+            </>
+          )}
+        </Toolbar>
+      </div>
     ) : (
       <nav
         aria-label={labels.folio}
         data-slot="paged-reader-folio"
-        className={cn(
-          "mx-auto grid h-11 shrink-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 rounded-lg border border-border bg-card px-2",
-          view === "spread" ? "w-full" : "w-full max-w-160"
-        )}
+        className={cn("mx-auto flex h-12 w-full shrink-0 items-center gap-3", view === "single" && "max-w-180", view === "continuous" && "max-w-160")}
       >
-        <div className="flex min-w-0">
-          {previousShown.length > 0 && (
-            <Button variant="ghost" className="relative max-w-full min-w-0 shrink text-muted-foreground after:absolute after:-inset-2 pointer-fine:after:hidden" onClick={goPrevious} aria-label={labels.previous}>
-              <ChevronLeftIcon data-icon="inline-start" />
-              <span className="truncate font-normal">{countOf(previousShown, false)}</span>
-            </Button>
-          )}
+        <span className="min-w-0 flex-1 truncate text-xs text-quiet-foreground max-sm:hidden">{pages[first]?.group}</span>
+        <div className="flex min-w-0 items-center gap-1 max-sm:flex-1">
+          <Button variant="ghost" size="icon-sm" className="icons-ink text-muted-foreground max-sm:size-11" aria-label={labels.previous} disabled={!previousShown.length} onClick={goPrevious}>
+            <ChevronLeftIcon />
+          </Button>
+          <div ref={setStripArea} className="flex min-w-0 flex-1 justify-center overflow-hidden">{strip}</div>
+          <Button variant="ghost" size="icon-sm" className="icons-ink text-muted-foreground max-sm:size-11" aria-label={nextTitle} disabled={!nextShown.length} onClick={goNext}>
+            <ChevronRightIcon />
+          </Button>
         </div>
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="text-sm whitespace-nowrap tabular-nums">{count}</span>
-          {strip}
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-2 max-sm:flex-none">
           {folioSlot}
-        </div>
-        <div className="flex min-w-0 justify-end">
-          {nextShown.length > 0 && (
-            <Button variant="outline" className="relative max-w-full min-w-0 shrink after:absolute after:-inset-2 pointer-fine:after:hidden" onClick={goNext}>
-              <span className="truncate">{nextTitle}</span>
-              <ChevronRightIcon data-icon="inline-end" />
-            </Button>
-          )}
+          <span className="font-mono text-xs whitespace-nowrap text-quiet-foreground tabular-nums">{phone ? `${(shown[0] ?? 0) + 1}/${total}` : count}</span>
         </div>
       </nav>
     )
@@ -588,13 +830,41 @@ function PagedReader({
       ref={root}
       data-slot="paged-reader"
       data-view={view}
+      data-folio={folioLook}
+      data-focus={focus || undefined}
+      onPointerMove={focus ? (event) => event.pointerType === "mouse" && wake() : undefined}
+      onPointerDown={focus ? wake : undefined}
+      onKeyDown={focus ? wake : undefined}
       className={cn(
-        "@container/paged-reader flex h-full min-h-0 w-full flex-1 flex-col gap-3 bg-(--corner-fold-backdrop) bg-(image:--grain) p-3 [--corner-fold-backdrop:color-mix(in_oklab,var(--primary)_5%,var(--sheet))]",
+        "@container/paged-reader relative flex h-full min-h-0 w-full flex-1 flex-col bg-(--corner-fold-backdrop) px-4 pt-4 data-[folio=toolbar]:pb-16 data-focus:pb-4 [--corner-fold-backdrop:color-mix(in_oklab,var(--muted)_60%,var(--background))] data-[view=continuous]:[--corner-fold-backdrop:var(--background)] dark:[--corner-fold-backdrop:var(--background)]",
         className
       )}
     >
+      {flow !== undefined && (grid || view === "continuous") && (
+        // Unseen: the flow cut as one page cuts it, so the count, the grid
+        // and a contents list keep their pages while no page shows.
+        <div aria-hidden inert className="pointer-events-none invisible absolute inset-x-4 top-4 bottom-12 mx-auto flex max-w-180 flex-col">
+          <div className="min-h-0 flex-1 px-5 pt-8 pb-12 text-reading @3xl:px-9 @3xl:pt-9 @3xl:pb-14">
+            <FlowWindow index={0} onCut={takeCut}>
+              {flow}
+            </FlowWindow>
+          </div>
+        </div>
+      )}
       {body}
       {folio}
+      {focus && width !== null && !grid && (
+        <div
+          role="progressbar"
+          aria-label={labels.progress}
+          aria-valuemin={1}
+          aria-valuemax={total}
+          aria-valuenow={(last ?? first) + 1}
+          className="pointer-events-none absolute inset-x-4 bottom-1.5 h-0.5 overflow-hidden rounded-full bg-border"
+        >
+          <div className="h-full rounded-full bg-primary transition-[width] duration-move ease-even" style={{ width: `${(((last ?? first) + 1) / Math.max(1, total)) * 100}%` }} />
+        </div>
+      )}
       <div aria-live="polite" className="sr-only">
         {width !== null && !grid ? count : ""}
       </div>
@@ -607,8 +877,11 @@ function PagedReaderOptions({
   onViewChange,
   spreadFits = true,
   labels: labelsSet,
+  inToolbar = false,
   children,
 }: {
+  // In a Toolbar (Paged Reader's toolbar folio): the trigger is one of its buttons.
+  inToolbar?: boolean
   // The view that shows (Paged Reader's onShownViewChange).
   view: PagedReaderView
   onViewChange: (view: PagedReaderView) => void
@@ -623,10 +896,15 @@ function PagedReaderOptions({
     <Popover>
       <PopoverTrigger
         render={
-          <Button variant="outline" aria-label={labels.options} className="@max-3xl/app-shell:size-7 @max-3xl/app-shell:px-0">
-            <SlidersIcon data-icon="inline-start" className="@max-3xl/app-shell:m-0" />
-            <span className="@max-3xl/app-shell:sr-only">{labels.options}</span>
-          </Button>
+          inToolbar ? (
+            <ToolbarButton size="icon" aria-label={labels.options} className="icons-ink">
+              <SlidersIcon />
+            </ToolbarButton>
+          ) : (
+            <Button variant="ghost" size="icon" aria-label={labels.options} className="icons-ink">
+              <SlidersIcon />
+            </Button>
+          )
         }
       />
       <PopoverContent align="end" className="w-64">
@@ -650,17 +928,25 @@ function PagedReaderGridButton({
   pressed,
   onPressedChange,
   label = "All pages",
+  inToolbar = false,
 }: {
   pressed: boolean
   onPressedChange: (pressed: boolean) => void
   label?: string
+  // In a Toolbar (Paged Reader's toolbar folio): one of its buttons.
+  inToolbar?: boolean
 }) {
-  return (
-    <Button variant="ghost" size="icon" aria-label={label} aria-pressed={pressed} onClick={() => onPressedChange(!pressed)} className="aria-pressed:bg-muted">
+  const props = { "aria-label": label, "aria-pressed": pressed, onClick: () => onPressedChange(!pressed), className: "icons-ink aria-pressed:bg-muted" }
+  return inToolbar ? (
+    <ToolbarButton size="icon" {...props}>
+      <GridViewIcon />
+    </ToolbarButton>
+  ) : (
+    <Button variant="ghost" size="icon" {...props}>
       <GridViewIcon />
     </Button>
   )
 }
 
 export { PagedReader, PagedReaderGridButton, PagedReaderOptions, pagedReaderLabels }
-export type { PagedReaderLabels, PagedReaderOptionsLabels, PagedReaderView }
+export type { PagedOutline, PagedReaderLabels, PagedReaderOptionsLabels, PagedReaderView }

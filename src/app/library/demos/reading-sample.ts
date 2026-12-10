@@ -102,6 +102,10 @@ const handbook: HandbookPage[] = [
     body: [
       "Hands flat beside the chest, push up, bring the back foot to the tail, then the front foot between the hands. Look up, not down.",
       "Teach it in three counts and only join them once each count is clean.",
+      "Start on the sand with the boards flat and the fins pushed into the sand so nothing slides. Let the group watch you once at full speed, then once slowly, saying each count out loud.",
+      "Watch the back foot first. Most students bring it up too far forward, which leaves the weight on the nose; the board then dives as soon as it meets the water. A foot on the tail pad keeps the nose up.",
+      "Then watch the eyes. A student who looks at their feet will fall towards them. Pick a point on the beach for each person and ask them to tell you what they see when they stand.",
+      "Ten clean pop ups on the sand is enough. More than that and legs get tired before the water, which is where the pop up matters.",
     ],
     table: [
       ["One", "Hands beside the chest, push"],
@@ -117,6 +121,10 @@ const handbook: HandbookPage[] = [
       "Stand in water to the waist. Hold the tail, turn the board to the beach, and push the student into the white water as it reaches you.",
       "Call the pop up as the board starts to glide, not before. Give one thing to fix after each wave, never three.",
       "Most students stand by their fifth wave. If someone has not by the tenth, go back to the sand for two minutes.",
+      "Choose the wave, not the student. The first waves should be small and already broken, with white water at least knee deep; a wave that is still building will either stall or throw the board.",
+      "Keep the group in a line beside you, never behind or in front, so you can see every face and every board. Count heads after each wave. If the line drifts down the beach with the current, walk everyone back up before the next set.",
+      "Praise the part that went right before you name what to fix. A student who hears only the mistake stops trying the part that worked.",
+      "When someone stands for the first time, let them ride it to the sand. The walk back is the best moment for a word of advice: they are listening, and the next wave is still a minute away.",
     ],
   },
   {

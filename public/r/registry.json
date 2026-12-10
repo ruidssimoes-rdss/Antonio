@@ -1763,7 +1763,7 @@
       "name": "paged-reader",
       "type": "registry:ui",
       "title": "Paged Reader",
-      "description": "A long read as numbered pages in the app panel: two facing pages, one page or one scroll, with a folio to turn them.",
+      "description": "A long read as numbered pages, calm like paper: two facing pages on one sheet, one page or one scroll, with a quiet folio to turn them.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -1775,6 +1775,7 @@
         "@antonio/page-strip",
         "@antonio/popover",
         "@antonio/segmented-control",
+        "@antonio/toolbar",
         "@antonio/use-reduced-motion"
       ],
       "files": [
@@ -1999,6 +2000,31 @@
           "path": "src/components/ui/rating.tsx",
           "type": "registry:ui",
           "target": "@ui/rating.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reader",
+      "type": "registry:ui",
+      "title": "Reader",
+      "description": "The parts around and inside a long read: an opener, sections, a quiet table, what comes next, and search with the contents.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/badge",
+        "@antonio/command",
+        "@antonio/dialog",
+        "@antonio/halftone-field",
+        "@antonio/item",
+        "@antonio/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/reader.tsx",
+          "type": "registry:ui",
+          "target": "@ui/reader.tsx"
         }
       ]
     },
@@ -3644,6 +3670,29 @@
       ]
     },
     {
+      "name": "long-read",
+      "type": "registry:block",
+      "title": "Long read",
+      "description": "A long read in a calm frame, cut into pages as a book is.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/command",
+        "@antonio/paged-reader",
+        "@antonio/reader",
+        "@antonio/segmented-control",
+        "@antonio/theme-toggle",
+        "@antonio/toolbar"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/long-read.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/long-read.tsx"
+        }
+      ]
+    },
+    {
       "name": "antonio-all",
       "type": "registry:item",
       "title": "Every piece",
@@ -3741,6 +3790,7 @@
         "@antonio/pulse",
         "@antonio/radio-group",
         "@antonio/rating",
+        "@antonio/reader",
         "@antonio/resizable",
         "@antonio/rolling-counter",
         "@antonio/screen-stage",

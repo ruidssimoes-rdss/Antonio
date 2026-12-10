@@ -96,6 +96,7 @@
     "@antonio/pulse",
     "@antonio/radio-group",
     "@antonio/rating",
+    "@antonio/reader",
     "@antonio/resizable",
     "@antonio/rolling-counter",
     "@antonio/screen-stage",
@@ -139,6 +140,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "3.8.0"
+    "release": "3.9.0"
   }
 }

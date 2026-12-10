@@ -9,7 +9,8 @@ import { pagesShown, type PagedPage } from "@/components/ui/page-strip"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 
 // Page Grid: the whole read as thumbnails, to see it at once and jump. A
-// grid of portrait thumbnails (3 by 4) that fills its width, each with its
+// grid of portrait thumbnails (3 by 4), small sheets of paper with no border
+// (put it on a ground a step from the page), that fills its width, each with its
 // number and short title under it: the current page (both pages of a
 // spread) outlined in the brand, a done page with a check after its title,
 // a marked page with the folded corner mark. The app draws each thumbnail
@@ -70,6 +71,7 @@ function PageGrid({
   pages,
   page,
   spread = false,
+  spreadStart = "right",
   onPageChange,
   renderThumb,
   filter: filterSet,
@@ -87,6 +89,8 @@ function PageGrid({
   page: string
   // Two pages show at once: both are outlined.
   spread?: boolean
+  // Where page 1 sits in a spread, as on Page Strip.
+  spreadStart?: "right" | "left"
   // Opens a page.
   onPageChange: (id: string) => void
   // The thumbnail's drawing, inside a 3 by 4 card.
@@ -117,7 +121,7 @@ function PageGrid({
     onFilterChange?.(next)
   }
   const index = pages.findIndex((each) => each.id === page)
-  const shown = new Set(pagesShown(index, pages.length, spread))
+  const shown = new Set(pagesShown(index, pages.length, spread, spreadStart))
   const listed = pages.map((each, at) => ({ ...each, number: at + 1, current: shown.has(at) })).filter((each) => filter === "all" || each.marked)
   // The thumbnail that takes Tab: the current page, else the first.
   const [focusId, setFocusId] = React.useState<string | null>(null)
@@ -185,10 +189,10 @@ function PageGrid({
         onKeyDown={move}
         data-look={look}
         className={cn(
-          "-m-1 grid min-h-0 flex-1 auto-rows-min grid-cols-2 gap-x-3 gap-y-4 overflow-y-auto p-1",
+          "-m-1 grid min-h-0 flex-1 auto-rows-min grid-cols-2 gap-x-3 gap-y-4 overflow-y-auto p-1 data-[look=page]:-m-1.5 data-[look=page]:p-1.5",
           cover
             ? "@lg/page-grid:grid-cols-3 @2xl/page-grid:grid-cols-4 @4xl/page-grid:grid-cols-6"
-            : "@md/page-grid:grid-cols-3 @2xl/page-grid:grid-cols-4 @4xl/page-grid:grid-cols-5 @6xl/page-grid:grid-cols-6"
+            : "gap-x-5 gap-y-6 @md/page-grid:grid-cols-3 @2xl/page-grid:grid-cols-4 @4xl/page-grid:grid-cols-5 @6xl/page-grid:grid-cols-6"
         )}
       >
         {listed.length === 0 && <p className="col-span-full py-10 text-center text-sm text-muted-foreground">{labels.empty}</p>}
@@ -248,8 +252,8 @@ function PageGrid({
             >
               <span
                 className={cn(
-                  "relative block aspect-3/4 w-full overflow-hidden rounded-lg border border-border bg-card transition-colors duration-quick ease-even group-hover/thumb:border-muted-foreground/40 motion-reduce:transition-none",
-                  each.current && "border-primary outline-1 outline-primary group-hover/thumb:border-primary"
+                  "relative block aspect-3/4 w-full overflow-hidden rounded-md bg-background outline-1 -outline-offset-1 outline-transparent transition-[outline-color] duration-quick ease-even group-hover/thumb:outline-control-edge motion-reduce:transition-none dark:bg-card",
+                  each.current && "outline-2 outline-offset-2 outline-primary group-hover/thumb:outline-primary"
                 )}
               >
                 {renderThumb ? renderThumb(each.id) : <PlainThumb />}

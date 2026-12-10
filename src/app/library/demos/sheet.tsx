@@ -76,6 +76,17 @@ function SheetDemo() {
         </SheetContent>
       </Sheet>
     </Row>
+    <Row label="Floating">
+      <Sheet>
+        <SheetTrigger render={<Button variant="outline" />}>Contents</SheetTrigger>
+        <SheetContent side="left" floating>
+          <SheetHeader>
+            <SheetTitle>Contents</SheetTitle>
+            <SheetDescription>Instructor handbook, 20 pages.</SheetDescription>
+          </SheetHeader>
+        </SheetContent>
+      </Sheet>
+    </Row>
     <Row label="Sides">
       {sheetSides.map(({ side, name }) => (
         <Sheet key={side}>

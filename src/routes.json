@@ -84,6 +84,7 @@
     "page-header",
     "page-strip",
     "paged-reader",
+    "reader",
     "pagination",
     "password-input",
     "period-picker",
@@ -162,7 +163,8 @@
     "reconciliation",
     "unsaved-changes",
     "agent-approval",
-    "today"
+    "today",
+    "long-read"
   ],
   "foundations": [
     "colour",

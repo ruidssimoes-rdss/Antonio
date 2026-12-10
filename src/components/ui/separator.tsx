@@ -6,13 +6,16 @@ import { cn } from "cn"
 // With a label, a horizontal separator puts short text on the line: centred,
 // or at the start with the line running after it. The label also names the
 // separator for screen readers. Vertical separators take no label.
+// look "dotted" (added): a row of 2px dots 6 apart in the control edge
+// instead of the line, for a quiet break in a read (a lesson's opener).
 function Separator({
   className,
   orientation = "horizontal",
   label,
   align = "center",
+  look = "line",
   ...props
-}: SeparatorPrimitive.Props & { label?: string; align?: "center" | "start" }) {
+}: SeparatorPrimitive.Props & { label?: string; align?: "center" | "start"; look?: "line" | "dotted" }) {
   if (label && orientation === "horizontal") {
     return (
       <SeparatorPrimitive
@@ -36,8 +39,10 @@ function Separator({
     <SeparatorPrimitive
       data-slot="separator"
       orientation={orientation}
+      data-look={look === "dotted" ? "dotted" : undefined}
       className={cn(
         "shrink-0 bg-border data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch",
+        look === "dotted" && "data-horizontal:h-0.5 data-vertical:w-0.5",
         className
       )}
       {...props}

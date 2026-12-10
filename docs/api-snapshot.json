@@ -459,6 +459,7 @@
       "align",
       "className",
       "label",
+      "look",
       "orientation",
       "render",
       "style"
@@ -2894,6 +2895,7 @@
       "align",
       "className",
       "label",
+      "look",
       "orientation",
       "render",
       "style"
@@ -3363,7 +3365,8 @@
       "renderMeta",
       "renderStatus",
       "renderThumb",
-      "spread"
+      "spread",
+      "spreadStart"
     ],
     "pageGridLabels": null,
     "PageGridLabels": null
@@ -3400,18 +3403,26 @@
       "onPageChange",
       "page",
       "pages",
-      "spread"
+      "spread",
+      "spreadStart"
     ],
     "pageStripLabels": null,
     "PageStripLabels": null
   },
   "paged-reader.tsx": {
+    "PagedOutline": null,
     "PagedReader": [
       "className",
+      "flow",
+      "focus",
       "foldShortcut",
+      "folio",
       "folioSlot",
+      "folioStart",
       "grid",
       "labels",
+      "marked",
+      "onFlowPages",
       "onGridChange",
       "onMarkedChange",
       "onPageChange",
@@ -3421,9 +3432,11 @@
       "renderHead",
       "renderPage",
       "renderThumb",
+      "spreadStart",
       "view"
     ],
     "PagedReaderGridButton": [
+      "inToolbar",
       "label",
       "onPressedChange",
       "pressed"
@@ -3432,6 +3445,7 @@
     "PagedReaderLabels": null,
     "PagedReaderOptions": [
       "children",
+      "inToolbar",
       "labels",
       "onViewChange",
       "spreadFits",
@@ -3734,6 +3748,42 @@
       "value"
     ]
   },
+  "reader.tsx": {
+    "ReaderFrame": [
+      "view"
+    ],
+    "ReaderNext": [
+      "actions",
+      "className",
+      "items",
+      "title"
+    ],
+    "ReaderOpener": [
+      "className",
+      "line",
+      "mark",
+      "meta",
+      "tags",
+      "title"
+    ],
+    "ReaderSearch": [
+      "children",
+      "container",
+      "head",
+      "labels",
+      "onOpenChange",
+      "open"
+    ],
+    "readerSearchLabels": null,
+    "ReaderSection": [
+      "body",
+      "title"
+    ],
+    "ReaderTable": [
+      "className",
+      "rows"
+    ]
+  },
   "resizable.tsx": {
     "forgetLearnedWidths": null,
     "ResizableHandle": [
@@ -3984,6 +4034,7 @@
       "align",
       "className",
       "label",
+      "look",
       "orientation",
       "render",
       "style"
@@ -4013,7 +4064,9 @@
     "SheetContent": [
       "className",
       "closeLabel",
+      "container",
       "finalFocus",
+      "floating",
       "initialFocus",
       "render",
       "showCloseButton",
@@ -4123,6 +4176,7 @@
       "align",
       "className",
       "label",
+      "look",
       "orientation",
       "render",
       "style"

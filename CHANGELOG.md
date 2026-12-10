@@ -2,6 +2,27 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.9.0
+
+10 December 2026
+
+### Updated
+
+- **Paged Reader**: Calm like paper. A spread is one sheet with a rule down the middle, one page is a `720px` sheet, continuous runs straight on the ground. Sheets have no border and sit on a quiet ground (no brand tint or grain), the body is `13px` on `20px` with `36px` margins, and there is no running head unless `renderHead` gives one. The folio sits on the ground: the chapter, the Page Strip between two small arrows, the count. It fills any box, a whole window or App Shell's panel.
+- **Paged Reader**: `flow` takes a read written once and cuts it into pages that fit, as a book does; it cuts again when the window, the text size or the view changes. Each page is named by its first heading, and `onFlowPages` gives the pages and the outline (each heading with the page it starts on). `spreadStart` sets where page 1 sits in a spread: alone on the right, as in a book, or on the left so the read opens on a full spread (the default with `flow`). In the grid, flow pages show as real small pages. `folio="toolbar"` turns the folio into one Toolbar floating at the foot, with the app's controls before and after the arrows, strip and count. `focus` leaves only the pages and a line of progress; the toolbar comes back for a moment when the pointer moves, on a tap or a key.
+- **Paged Reader Options**: An icon button, like the grid button beside it. Both take `inToolbar` to sit in the toolbar folio.
+- **Page Strip** and **Page Grid**: `spreadStart`, to pair pages as Paged Reader does.
+
+### New
+
+- **Full ink icons**: Inside `.icons-ink`, icons show every part at full ink, still as lines.
+- **Sheet**: `floating` sets a left or right sheet `16px` in from the window's edges, rounded all round.
+- **Separator**: `look="dotted"` draws a row of dots instead of the line.
+- **Reader**: The parts around and inside a long read. `ReaderFrame` is the bare box the read fills, with no bars; `ReaderOpener` starts a chapter with a cover band in the brand, a mark over its edge, the title, a meta row and tags; `ReaderSection` sets muted body text with key words in ink; `ReaderTable` puts terms beside their details with no frame; `ReaderNext` ends with actions and what comes next; `ReaderSearch` is the contents and the search in one panel that opens just above the toolbar, the field at its foot: the sections with the page each starts on, filtered as you type, with an optional `head` for scopes. The toolbar stays clear and in use while it is open.
+- **Halftone Field**: Hands its drawing context back when it leaves the page, so a screen that mounts many fields no longer loses the oldest.
+- **Long read** block: A chapter written once and cut into pages, with its opener and its end, one toolbar at the foot, search and contents on Cmd+K, and Focus.
+- **Page Grid**: Page thumbnails are small sheets of paper with no border; the current page has a brand outline set `2px` off the sheet.
+
 ## 3.8.0
 
 8 December 2026

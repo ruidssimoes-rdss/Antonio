@@ -10,15 +10,21 @@
   "files": [
     {
       "path": "src/components/ui/separator.tsx",
-      "content": "\"use client\"\n\nimport { Separator as SeparatorPrimitive } from \"@base-ui/react/separator\"\nimport { cn } from \"cn\"\n\n// With a label, a horizontal separator puts short text on the line: centred,\n// or at the start with the line running after it. The label also names the\n// separator for screen readers. Vertical separators take no label.\nfunction Separator({\n  className,\n  orientation = \"horizontal\",\n  label,\n  align = \"center\",\n  ...props\n}: SeparatorPrimitive.Props & { label?: string; align?: \"center\" | \"start\" }) {\n  if (label && orientation === \"horizontal\") {\n    return (\n      <SeparatorPrimitive\n        data-slot=\"separator\"\n        data-align={align}\n        orientation=\"horizontal\"\n        aria-label={label}\n        className={cn(\n          \"flex w-full shrink-0 items-center gap-3 text-xs text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border data-[align=start]:before:hidden\",\n          className\n        )}\n        {...props}\n      >\n        <span aria-hidden=\"true\" className=\"shrink-0\">\n          {label}\n        </span>\n      </SeparatorPrimitive>\n    )\n  }\n  return (\n    <SeparatorPrimitive\n      data-slot=\"separator\"\n      orientation={orientation}\n      className={cn(\n        \"shrink-0 bg-border data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Separator }\n",
+      "content": "\"use client\"\n\nimport { Separator as SeparatorPrimitive } from \"@base-ui/react/separator\"\nimport { cn } from \"cn\"\n\n// With a label, a horizontal separator puts short text on the line: centred,\n// or at the start with the line running after it. The label also names the\n// separator for screen readers. Vertical separators take no label.\n// look \"dotted\" (added): a row of 2px dots 6 apart in the control edge\n// instead of the line, for a quiet break in a read (a lesson's opener).\nfunction Separator({\n  className,\n  orientation = \"horizontal\",\n  label,\n  align = \"center\",\n  look = \"line\",\n  ...props\n}: SeparatorPrimitive.Props & { label?: string; align?: \"center\" | \"start\"; look?: \"line\" | \"dotted\" }) {\n  if (label && orientation === \"horizontal\") {\n    return (\n      <SeparatorPrimitive\n        data-slot=\"separator\"\n        data-align={align}\n        orientation=\"horizontal\"\n        aria-label={label}\n        className={cn(\n          \"flex w-full shrink-0 items-center gap-3 text-xs text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border data-[align=start]:before:hidden\",\n          className\n        )}\n        {...props}\n      >\n        <span aria-hidden=\"true\" className=\"shrink-0\">\n          {label}\n        </span>\n      </SeparatorPrimitive>\n    )\n  }\n  return (\n    <SeparatorPrimitive\n      data-slot=\"separator\"\n      orientation={orientation}\n      data-look={look === \"dotted\" ? \"dotted\" : undefined}\n      className={cn(\n        \"shrink-0 bg-border data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch\",\n        look === \"dotted\" && \"data-horizontal:h-0.5 data-vertical:w-0.5\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Separator }\n",
       "type": "registry:ui",
       "target": "@ui/separator.tsx"
     }
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.8.0",
+    "release": "3.9.0",
     "changes": [
+      {
+        "date": "2026-12-10",
+        "version": "3.9.0",
+        "kind": "New",
+        "text": "`look=\"dotted\"` draws a row of dots instead of the line."
+      },
       {
         "date": "2026-12-05",
         "version": "3.0.0",
