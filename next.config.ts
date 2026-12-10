@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
       ["/library/popup", "/library/inline-select"],
       ["/library/slide-to-confirm", "/motion/slide-to-confirm"],
       ["/library/questionnaire", "/blocks/questionnaire"],
+      ["/library/site-column", "/blocks/editorial-page"],
     ];
     // The Changelog left the site: its old addresses open CHANGELOG.md in the repo.
     const changelog = "https://github.com/ruidssimoes-rdss/antonio/blob/main/CHANGELOG.md";

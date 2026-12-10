@@ -149,7 +149,7 @@
       "name": "activity-calendar",
       "type": "registry:ui",
       "title": "Activity Calendar",
-      "description": "Days of activity as a vertical calendar of squares: weeks down, days across, four levels and today ringed.",
+      "description": "Days of activity as a heat map of squares: weeks left to right, four levels and today ringed.",
       "dependencies": [
         "@base-ui/react@^1.9.0",
         "cn@^0.5.2"
@@ -1747,9 +1747,12 @@
       "name": "page-strip",
       "type": "registry:ui",
       "title": "Page Strip",
-      "description": "One tick per page under a page count: done, current, still to come and marked, each a button that jumps to its page.",
+      "description": "Where a paged read is and the way through it: a back button, five page numbers and a filled next button in one pill.",
       "dependencies": [
         "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons"
       ],
       "files": [
         {
@@ -2283,8 +2286,7 @@
     {
       "name": "site-column",
       "type": "registry:ui",
-      "title": "Site Column",
-      "description": "The 440px column a small site sits in. Grows by a quarter from 1680px, type included.",
+      "title": "site-column",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -3803,7 +3805,6 @@
         "@antonio/sheet",
         "@antonio/shortcut-sheet",
         "@antonio/sidebar",
-        "@antonio/site-column",
         "@antonio/skeleton",
         "@antonio/slider",
         "@antonio/spinner",

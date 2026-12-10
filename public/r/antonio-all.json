@@ -109,7 +109,6 @@
     "@antonio/sheet",
     "@antonio/shortcut-sheet",
     "@antonio/sidebar",
-    "@antonio/site-column",
     "@antonio/skeleton",
     "@antonio/slider",
     "@antonio/spinner",
@@ -140,6 +139,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "3.9.0"
+    "release": "3.10.0"
   }
 }

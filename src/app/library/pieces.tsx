@@ -187,7 +187,6 @@ import { ScreenStageDemo } from "./demos/screen-stage"
 import { MediaSlotDemo } from "./demos/media-slot"
 import { BrandSphereDemo } from "./demos/brand-sphere"
 import { PeekCardDemo } from "./demos/peek-card"
-import { SiteColumnDemo } from "./demos/site-column"
 import { CornerFoldDemo, PageGridDemo, PageStripDemo, PagedReaderDemo } from "./demos/paged-reader"
 import { ReaderDemo } from "./demos/reader"
 import { ActivityCalendarDemo, SplitLayoutDemo } from "./demos/split-layout"
@@ -356,7 +355,7 @@ import { DropdownMenu } from "@/components/ui/dropdown-menu"
     name: "Activity Calendar",
     group: "Data and Display",
     icon: CalendarCheckIcon,
-    description: "Days of activity as a vertical calendar of squares: weeks down, days across, four levels and today ringed.",
+    description: "Days of activity as a heat map of squares: weeks left to right, four levels and today ringed.",
     Demo: ActivityCalendarDemo,
     code: `import { ActivityCalendar } from "@/components/ui/activity-calendar"
 
@@ -364,19 +363,17 @@ import { DropdownMenu } from "@/components/ui/dropdown-menu"
 <ActivityCalendar
   days={days}
   today="2026-12-06"
-  weeks={15}
-  align="days"
+  weeks={53}
   describe={(date, level) => \`\${date} · \${level} sessions\`}
   onDaySelect={(date) => openDay(date)}
   empty="Your calendar starts today. Each day in the water fills a square."
 />`,
     use: [
-      "Seven day columns under their letters (`weekStart`, Monday by default), one row per week, oldest at the top, the month's name on the row it begins. Squares are `28px` (`cellSize`), `4px` apart.",
-      "Each day is empty or one of four levels, from a faint brand to the full brand; today has a `2px` ring inside its square, and later days in the last week are left out.",
-      "A Less to More legend sits under it; while no day has activity, the `empty` line takes its place. Words, weekdays and months are `labels`.",
+      "Left to right by default: one column per week, the week with today on the right, seven day rows with Mon, Wed and Fri named, month names along the top. A year (`weeks={53}`) of `12px` squares, `4px` apart, fits in `848px`; in less room the weeks scroll sideways and open on today.",
+      "Each day is empty or one of four levels, from a faint brand to the full brand; today has a `2px` ring inside its square, and later days in the last week are left out. A Less to More legend sits under it; while no day has activity, the `empty` line takes its place. Words, weekdays and months are `labels`.",
       "`describe` makes days you can point at: a Tooltip on hover, keyboard focus and tap, Escape to close. The grid is one Tab stop; arrows move by day and week, Home and End along the row. Each day reads `describe`'s plain text, or `labels.day`. `onDaySelect` runs on click, Enter and Space. Days after today stay still.",
       "`from` and `until` show a fixed span instead of the last `weeks`, future days included: days outside the span are blank, days after today are quiet tiles that take no tooltip or focus, and arrows stop at today. `todayLook=\"dither\"` swaps today's ring for `2px` of `1px` checks in the brand and its faint level.",
-      "`align=\"days\"` centres the seven day columns in the width it is given, so they line up under a title or legend, with month names hanging to the left; on a narrow screen it slides right rather than cutting a name.",
+      "`orientation=\"vertical\"` turns it on its side for a narrow column: seven day columns under their letters (`weekStart`), one row per week, `28px` squares. There, `align=\"days\"` centres the day columns under a title, with month names hanging to the left.",
     ],
   },
   {
@@ -2230,28 +2227,6 @@ import { PeekCard, PeekCardIntro, PeekCardTitle, PeekCardDescription, PeekCardPa
     ],
   },
   {
-    slug: "site-column",
-    name: "Site Column",
-    group: "Layout",
-    icon: LayoutHeaderIcon,
-    description: "The 440px column a small site sits in. Grows by a quarter from 1680px, type included.",
-    Demo: SiteColumnDemo,
-    code: `import { PeekCard } from "@/components/ui/peek-card"
-import { SiteColumn } from "@/components/ui/site-column"
-
-<SiteColumn>
-  <header>{/* logo, links */}</header>
-  <main className="flex flex-col gap-32">{/* sections */}</main>
-</SiteColumn>
-
-// A part that needs room breaks out to 680px from 768px.
-<PeekCard className="md:-mx-30" />`,
-    use: [
-      "Keep text in the 440px column: about 70 characters a line. Only cards and pictures that need room break out to 680px.",
-      "From 1680px the whole column grows by a quarter, so a line holds the same words. grow={false} keeps it at 440px.",
-    ],
-  },
-  {
     slug: "image-compare",
     name: "Image Compare",
     group: "Media and Charts",
@@ -3142,19 +3117,19 @@ import {
     name: "Page Strip",
     group: "Navigation",
     icon: PageDotsIcon,
-    description: "One tick per page under a page count: done, current, still to come and marked, each a button that jumps to its page.",
+    description: "Where a paged read is and the way through it: a back button, five page numbers and a filled next button in one pill.",
     Demo: PageStripDemo,
     code: `import { PageStrip } from "@/components/ui/page-strip"
 
-// Clickable: each tick goes to its page.
+// Back, five numbers, next: each goes to its page.
 <PageStrip pages={pages} page={page} spread onPageChange={setPage} />
 
-// A picture: hidden from screen readers, the count beside it says it.
+// A picture: numbers only, hidden from screen readers.
 <PageStrip pages={pages} page={page} />`,
     use: [
-      "Ticks are `6px` by `4px`: ink when done, the border grey when still to come, the brand and `10px` wide when current (two in a spread), `10px` tall with a brand cap when marked.",
-      "With `onPageChange` each tick is a button labelled with its page and state; without it the strip is hidden from screen readers.",
-      "Over 40 pages (`maxTicks`) pages share ticks, so the strip never outgrows its slot.",
+      "A `32px` pill on the muted fill: a raised back button, five page numbers around the current one (ink, then muted, then quiet), and a next button filled in Primary. Numbers keep two digits under 100.",
+      "In a spread both pages are one place (\"08 09\"). A marked page has a small brand dot under its number.",
+      "With `onPageChange` the numbers and buttons go to their page, named with its title and state; without it the strip is a picture, numbers only, hidden from screen readers. `buttons={false}` keeps the numbers and drops back and next, as Paged Reader does while its turn buttons sit on the page.",
     ],
   },
   {
@@ -3193,9 +3168,9 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
 </div>`,
     use: [
       "Three views: `spread` (two facing pages on one sheet with a rule down the middle), `single` (one sheet at `720px`) and `continuous` (one scroll straight on the ground). Unless the person picks, a spread shows from `1000px`, never with pages under `440px`, and a phone shows one page.",
-      "Turn with the Left and Right arrows, a swipe, the folio's arrows or the strip. A spread turns two pages. No page motion: the new pages cross fade over the old in `150ms`, at once with reduced motion. Focus moves to the new page's heading and the count is announced.",
+      "Turn with the buttons on the page (previous at the bottom left, next at the bottom right, beside the number), the Left and Right arrow keys, a swipe or the strip. A spread turns two pages. `turnOn=\"folio\"` moves the buttons back into the folio. No page motion: the new pages cross fade over the old in `150ms`, at once with reduced motion. Focus moves to the new page's heading and the count is announced.",
       "Pages are paper on a quiet ground: no border, the body at `13px` on `20px`, `36px` margins (`20px` on a phone) and the number quiet in the outer corner. No running head unless `renderHead` gives one. `folioSlot` puts the app's control before the count.",
-      "It fills any box: a whole window with the controls in its corners (as above), or App Shell's panel with `contentAlign=\"fill\"`. `folio=\"toolbar\"` makes the folio one Toolbar floating at the foot, with the app's controls in `folioStart` and `folioSlot` (Paged Reader Options and the grid button take `inToolbar`). `focus` leaves only the pages and a line of progress.",
+      "It fills any box: a whole window with the controls in its corners (as above), or App Shell's panel with `contentAlign=\"fill\"`. `folio=\"toolbar\"` makes the folio one Toolbar floating at the foot, with the app's controls in `folioStart` and `folioSlot` (Paged Reader Options and the grid button take `inToolbar`). `focus` leaves only the pages and a line of progress. A full reader screen with that toolbar is the Long read block.",
       "Give it `pages` and `renderPage` for pages written one by one, or `flow` for a read written once: it cuts the flow into pages that fit and cuts again when the window, the text size or the view changes (see Reader).",
       "Use it for reads people come back to: handbooks, manuals, policies, course chapters. For a short page or a feed, keep one scroll.",
     ],

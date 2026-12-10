@@ -31,18 +31,21 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 //
 // A sheet: no border, the page colour on the ground (the card colour in
 // Night), corners 6. A page: the body at António's reading step, 13 on 20,
-// 36 of margin (20 on a phone), and the page number quiet in the outer
-// bottom corner. No running head unless renderHead gives one. A long page
+// 36 of margin (20 on a phone), and the page's foot: the number quiet in
+// the outer bottom corner, the turn buttons on the page itself (previous at
+// the bottom left, next at the bottom right; in a spread, previous on the
+// left page and next on the right), 44 square on a phone. No running head unless renderHead gives one. A long page
 // scrolls on its own; its number stays pinned. With onMarkedChange each page
 // has a Corner Fold on its outer top corner.
 //
 // The folio, on the ground under the pages and as wide as them: the current
-// page's group quiet on the left, the Page Strip in the middle between two
-// small arrows, the count in Geist Mono on the right with an app slot
-// before it.
+// page's group quiet on the left, the Page Strip in the middle, the count
+// in Geist Mono on the right with an app slot before it. The strip shows
+// its numbers; its back and next buttons only with turnOn "folio", in one
+// scroll and over the grid, where no page foot shows.
 //
 // Turning: the Left and Right arrows (outside fields and menus), a swipe on
-// touch, the folio's arrows and the strip. A spread turns two pages. No page
+// touch, the buttons on the page and the strip. A spread turns two pages. No page
 // motion: the new pages cross fade over the old in 150ms, so the switch is
 // soft and the ground never shows between them; at once with reduced motion.
 // Focus goes to the new page's heading, its number is announced, and each
@@ -125,10 +128,16 @@ function PageFrame({
   joined = false,
   fill = false,
   fold,
+  previous,
+  next,
   children,
 }: {
   page: PagedPage
   number: number
+  // The turn buttons on the page's foot: previous at the bottom left, next
+  // at the bottom right, beside the number in the outer corner.
+  previous?: React.ReactNode
+  next?: React.ReactNode
   side: "left" | "right"
   head?: React.ReactNode
   // continuous: the page is as tall as its content, and the break carries its number.
@@ -180,11 +189,22 @@ function PageFrame({
         )}
         <div className={cn("text-reading", fill && "h-full")}>{children}</div>
       </div>
-      {!flow && (
+      {!flow && (previous || next) ? (
+        <div className="flex h-14 shrink-0 items-center justify-between gap-2 px-3 pb-2 @3xl/paged-reader:h-16 @3xl/paged-reader:px-7 @3xl/paged-reader:pb-4">
+          <div className="flex items-center gap-1">
+            {previous}
+            {side === "left" && <span aria-hidden="true" className="px-1 text-xs text-quiet-foreground tabular-nums">{number}</span>}
+          </div>
+          <div className="flex items-center gap-1">
+            {side === "right" && <span aria-hidden="true" className="px-1 text-xs text-quiet-foreground tabular-nums">{number}</span>}
+            {next}
+          </div>
+        </div>
+      ) : !flow ? (
         <div aria-hidden="true" className={cn("shrink-0 px-5 pt-3 pb-5 text-xs text-quiet-foreground tabular-nums @3xl/paged-reader:px-9 @3xl/paged-reader:pb-9", align)}>
           {number}
         </div>
-      )}
+      ) : null}
     </section>
   )
 }
@@ -319,6 +339,7 @@ function PagedReader({
   foldShortcut,
   folioSlot,
   folio: folioLook = "bar",
+  turnOn = "page",
   folioStart,
   focus = false,
   labels: labelsSet,
@@ -362,6 +383,9 @@ function PagedReader({
   // The app's own control beside the count (a menu of the marked pages).
   // In the toolbar folio: the controls after the turning group.
   folioSlot?: React.ReactNode
+  // Where the turn buttons sit: on the page's foot (default), previous at
+  // the bottom left and next at the bottom right; or in the folio.
+  turnOn?: "page" | "folio"
   // "bar": the folio across the foot (chapter, strip, count). "toolbar": the
   // folio as one Toolbar floating at the foot, with the app's controls in it.
   folio?: "bar" | "toolbar"
@@ -378,8 +402,6 @@ function PagedReader({
   const root = React.useRef<HTMLDivElement>(null)
   const width = useOwnWidth(root)
   const phone = width !== null && width < phoneBelow
-  const [stripArea, setStripArea] = React.useState<HTMLDivElement | null>(null)
-  const [stripRoom, setStripRoom] = React.useState<number | null>(null)
   // Focus: the folio shows for a moment after the pointer moves, a tap or a
   // key, and while the pointer or the keyboard is in it.
   const [awake, setAwake] = React.useState(false)
@@ -397,12 +419,6 @@ function PagedReader({
   React.useEffect(() => () => {
     if (sleep.current) clearTimeout(sleep.current)
   }, [])
-  React.useLayoutEffect(() => {
-    if (!stripArea) return
-    const observer = new ResizeObserver(([entry]) => setStripRoom(Math.round(entry.contentRect.width)))
-    observer.observe(stripArea)
-    return () => observer.disconnect()
-  }, [stripArea])
   const fits = width !== null && width >= spreadFits
   const wanted = viewPicked ?? (width !== null && width >= spreadDefault ? "spread" : "single")
   const view: PagedReaderView = phone ? "single" : wanted === "spread" && !fits ? "single" : wanted
@@ -498,6 +514,26 @@ function PagedReader({
   const goNext = () => nextShown.length && turnTo(nextShown[0])
 
   // The arrows, anywhere outside fields and menus, while the pages show.
+  // The turn buttons on a page's foot: quiet, ink on hover, 44 on a phone.
+  const onPage = turnOn === "page"
+  const turnButton = (way: "previous" | "next") => {
+    const can = way === "previous" ? previousShown.length > 0 : nextShown.length > 0
+    if (!can) return undefined
+    const label = way === "previous" ? labels.previous : fillLabel(labels.nextTitle, { title: pages[nextShown[0]].title })
+    return (
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        data-slot={`paged-reader-${way}`}
+        className="icons-ink text-muted-foreground hover:text-foreground max-sm:size-11"
+        aria-label={label}
+        onClick={way === "previous" ? goPrevious : goNext}
+      >
+        {way === "previous" ? <ChevronLeftIcon /> : <ChevronRightIcon />}
+      </Button>
+    )
+  }
+
   const latestTurn = React.useRef({ goPrevious, goNext })
   React.useEffect(() => {
     latestTurn.current = { goPrevious, goNext }
@@ -708,7 +744,10 @@ function PagedReader({
         at === undefined || !pages[at] ? (
           <div aria-hidden="true" className="min-w-0 flex-1" />
         ) : (
-          <PageFrame key={pages[at].id} page={pages[at]} number={at + 1} side={sideOf(at)} head={headFor(at, sideOf(at))} ghost={ghost} joined={spread} fill={flow !== undefined} fold={foldFor(at, sideOf(at), !ghost && at === foldTarget)}>
+          <PageFrame key={pages[at].id} page={pages[at]} number={at + 1} side={sideOf(at)} head={headFor(at, sideOf(at))} ghost={ghost} joined={spread} fill={flow !== undefined} fold={foldFor(at, sideOf(at), !ghost && at === foldTarget)}
+            previous={onPage && (!spread || sideOf(at) === "left") ? turnButton("previous") : undefined}
+            next={onPage && (!spread || sideOf(at) === "right") ? turnButton("next") : undefined}
+          >
             {bodyOf(at, !ghost && at === shown[0])}
           </PageFrame>
         )
@@ -758,25 +797,14 @@ function PagedReader({
     }
   }
 
-  // On a phone the strip gets the room between the arrows and the app's
-  // slot: a tick takes 8 (6 wide, 2 apart), so pages share ticks sooner on
-  // a narrow screen and the strip never runs under its neighbours.
-  const stripTicks = phone ? Math.min(24, Math.max(6, stripRoom === null ? 12 : Math.floor((stripRoom - 2) / 8))) : 40
   const strip = (
-    <PageStrip pages={pages} page={page} spread={spread} spreadStart={spreadStart} onPageChange={(id) => turnTo(pages.findIndex((each) => each.id === id))} maxTicks={stripTicks} labels={labels} />
+    <PageStrip pages={pages} page={page} spread={spread} spreadStart={spreadStart} onPageChange={(id) => turnTo(pages.findIndex((each) => each.id === id))} buttons={!onPage || view === "continuous" || grid} labels={labels} />
   )
-  const nextTitle = nextShown.length ? fillLabel(labels.nextTitle, { title: pages[nextShown[0]].title }) : labels.next
 
   const turnGroup = (
     <>
-      <ToolbarButton size="icon" className="icons-ink" aria-label={labels.previous} disabled={!previousShown.length} onClick={goPrevious}>
-        <ChevronLeftIcon />
-      </ToolbarButton>
-      {!phone && <div ref={setStripArea} className="flex min-w-0 justify-center overflow-hidden">{strip}</div>}
-      <ToolbarButton size="icon" className="icons-ink" aria-label={nextTitle} disabled={!nextShown.length} onClick={goNext}>
-        <ChevronRightIcon />
-      </ToolbarButton>
-      <span className="ms-1 me-2 font-mono text-xs whitespace-nowrap text-quiet-foreground tabular-nums" aria-hidden="true">
+      {!phone && <div className="ms-1 flex min-w-0 justify-center overflow-hidden">{strip}</div>}
+      <span className="ms-2 me-2 font-mono text-xs whitespace-nowrap text-quiet-foreground tabular-nums" aria-hidden="true">
         {(last ?? first) + 1} / {total}
       </span>
     </>
@@ -812,13 +840,7 @@ function PagedReader({
       >
         <span className="min-w-0 flex-1 truncate text-xs text-quiet-foreground max-sm:hidden">{pages[first]?.group}</span>
         <div className="flex min-w-0 items-center gap-1 max-sm:flex-1">
-          <Button variant="ghost" size="icon-sm" className="icons-ink text-muted-foreground max-sm:size-11" aria-label={labels.previous} disabled={!previousShown.length} onClick={goPrevious}>
-            <ChevronLeftIcon />
-          </Button>
-          <div ref={setStripArea} className="flex min-w-0 flex-1 justify-center overflow-hidden">{strip}</div>
-          <Button variant="ghost" size="icon-sm" className="icons-ink text-muted-foreground max-sm:size-11" aria-label={nextTitle} disabled={!nextShown.length} onClick={goNext}>
-            <ChevronRightIcon />
-          </Button>
+          <div className="flex min-w-0 flex-1 justify-center overflow-hidden">{strip}</div>
         </div>
         <div className="flex min-w-0 flex-1 items-center justify-end gap-2 max-sm:flex-none">
           {folioSlot}

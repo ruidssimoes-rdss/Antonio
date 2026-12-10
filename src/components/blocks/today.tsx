@@ -134,6 +134,7 @@ function TodayBlock({ state, onStateChange }: { state?: string; onStateChange?: 
       <ActivityCalendar
         days={first ? {} : days}
         today={today}
+        orientation="vertical"
         align="days"
         describe={describeDay}
         empty="Your calendar starts today. Each day in the water fills a square."

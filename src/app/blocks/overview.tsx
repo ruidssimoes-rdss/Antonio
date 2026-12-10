@@ -12,16 +12,28 @@ type OverviewBlock = { slug: string; name: string; description: string }
 const noop = () => () => {}
 
 // The block at 1280 by 800 in a frame of its own, scaled to fit the well
-// inside 16px, inert and hidden from assistive tech. It loads once the tile
-// comes near the viewport, and follows the site's Day or Night.
+// inside 16px, inert and hidden from assistive tech. It follows the site's
+// Day or Night.
+// It loads once the tile comes within 600px of the panel's view, watched
+// here rather than left to the browser's own lazy loading, which some
+// browsers never wake inside a panel that scrolls on its own. It shows on
+// the frame's hello, or on its load event if the hello was missed (the
+// frame keeps itself hidden until it knows its theme, so neither way
+// flashes Day in Night).
 function BlockMiniature({ slug }: { slug: string }) {
   const well = useRef<HTMLDivElement>(null)
   const frame = useRef<HTMLIFrameElement>(null)
   const [scale, setScale] = useState<number | null>(null)
   const [ready, setReady] = useState(false)
+  const [near, setNear] = useState(false)
   const mounted = useSyncExternalStore(noop, () => true, () => false)
   const { resolvedTheme } = useTheme()
   const theme = resolvedTheme === "dark" ? "dark" : "light"
+  // The theme now, for a hello that comes after the frame was shown.
+  const themeNow = useRef(theme)
+  useEffect(() => {
+    themeNow.current = theme
+  }, [theme])
 
   useEffect(() => {
     const box = well.current
@@ -34,10 +46,28 @@ function BlockMiniature({ slug }: { slug: string }) {
   }, [])
 
   useEffect(() => {
+    const box = well.current
+    if (!box || near) return
+    let root: HTMLElement | null = box.parentElement
+    while (root && !/auto|scroll/.test(getComputedStyle(root).overflowY)) root = root.parentElement
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) setNear(true)
+      },
+      { root, rootMargin: "600px 0px" }
+    )
+    observer.observe(box)
+    return () => observer.disconnect()
+  }, [near])
+
+  useEffect(() => {
     function onMessage(event: MessageEvent) {
       if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow) return
       const data: unknown = event.data
-      if (typeof data === "object" && data !== null && "type" in data && data.type === "antonio-block-ready") setReady(true)
+      if (typeof data === "object" && data !== null && "type" in data && data.type === "antonio-block-ready") {
+        setReady(true)
+        frame.current?.contentWindow?.postMessage({ type: "antonio-block", theme: themeNow.current }, window.location.origin)
+      }
     }
     window.addEventListener("message", onMessage)
     return () => window.removeEventListener("message", onMessage)
@@ -48,7 +78,7 @@ function BlockMiniature({ slug }: { slug: string }) {
   }, [ready, theme])
 
   const [src, setSrc] = useState<string | null>(null)
-  if (mounted && resolvedTheme && src === null) setSrc(`/blocks/${slug}/preview?theme=${theme}`)
+  if (mounted && resolvedTheme && near && src === null) setSrc(`/blocks/${slug}/preview?theme=${theme}`)
 
   return (
     <div ref={well} aria-hidden="true" className="pointer-events-none relative size-full select-none">
@@ -62,7 +92,7 @@ function BlockMiniature({ slug }: { slug: string }) {
             src={src}
             title=""
             tabIndex={-1}
-            loading="lazy"
+            onLoad={() => setReady(true)}
             className={cn("size-full bg-background transition-opacity duration-quick ease-drum", ready ? "opacity-100" : "opacity-0")}
           />
         </div>

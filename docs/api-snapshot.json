@@ -58,6 +58,7 @@
       "from",
       "labels",
       "onDaySelect",
+      "orientation",
       "today",
       "todayLook",
       "until",
@@ -3397,6 +3398,7 @@
     "PagedPage": null,
     "pagesShown": null,
     "PageStrip": [
+      "buttons",
       "className",
       "labels",
       "maxTicks",
@@ -3433,6 +3435,7 @@
       "renderPage",
       "renderThumb",
       "spreadStart",
+      "turnOn",
       "view"
     ],
     "PagedReaderGridButton": [

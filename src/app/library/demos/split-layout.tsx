@@ -44,10 +44,10 @@ function SplitLayoutDemo() {
   )
 }
 
-// Fifteen weeks ending on 6 December 2026, fixed so the demo never moves.
+// A year ending on 6 December 2026, fixed so the demo never moves.
 function sampleDays() {
   const days: Record<string, number> = {}
-  for (let at = 0; at < 105; at += 1) {
+  for (let at = 0; at < 371; at += 1) {
     const date = new Date(2026, 11, 6 - at)
     const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`
     const wave = (Math.sin(at * 1.7) + Math.cos(at * 0.6)) * 2
@@ -71,27 +71,35 @@ function ActivityCalendarDemo() {
   const [picked, setPicked] = React.useState<string | null>(null)
   return (
     <>
-      <Row label="A Fifteen weeks, Monday first">
-        <ActivityCalendar days={days} today="2026-12-06" />
+      <Row label="A A year, left to right">
+        <ActivityCalendar days={days} today="2026-12-06" weeks={53} describe={describeDay} />
       </Row>
-      <Row label="B First day, empty">
-        <ActivityCalendar days={{}} today="2026-12-06" weeks={8} empty="Your calendar starts today. Each day in the water fills a square." />
+      <Row label="B A quarter, 16px cells">
+        <ActivityCalendar days={days} today="2026-12-06" from="2026-10-01" until="2026-12-31" cellSize={16} describe={describeDay} />
       </Row>
-      <Row label="C 20px cells, Sunday first">
-        <ActivityCalendar days={days} today="2026-12-06" weeks={10} weekStart={0} cellSize={20} />
+      <Row label="C First day, empty">
+        <ActivityCalendar days={{}} today="2026-12-06" weeks={26} empty="Your calendar starts today. Each day in the water fills a square." />
       </Row>
-      <Row label="D Days you can point at, centred on the days">
+      <Row label="D On its side, fifteen weeks">
+        <ActivityCalendar days={days} today="2026-12-06" orientation="vertical" />
+      </Row>
+      <Row label="E On its side, days you can point at">
         <div className="flex w-full flex-col items-center gap-6">
           <p className="text-sm font-medium">Sunday, 6 December</p>
-          <ActivityCalendar days={days} today="2026-12-06" weeks={10} align="days" describe={describeDay} onDaySelect={setPicked} />
+          <ActivityCalendar
+            days={days}
+            today="2026-12-06"
+            weeks={10}
+            orientation="vertical"
+            align="days"
+            describe={describeDay}
+            onDaySelect={setPicked}
+          />
           <p className="text-sm text-muted-foreground">{picked ? `Opened ${describeDay(picked, days[picked] ?? 0).split(" · ")[0]}` : "Click a day, or Tab in and press Enter"}</p>
         </div>
       </Row>
-      <Row label="E A quarter, 1 October to 31 December">
-        <ActivityCalendar days={days} today="2026-12-06" from="2026-10-01" until="2026-12-31" describe={describeDay} />
-      </Row>
       <Row label="F Today in dither">
-        <ActivityCalendar days={days} today="2026-12-06" from="2026-10-01" until="2026-12-31" todayLook="dither" describe={describeDay} />
+        <ActivityCalendar days={days} today="2026-12-06" from="2026-10-01" until="2026-12-31" cellSize={16} todayLook="dither" describe={describeDay} />
       </Row>
     </>
   )

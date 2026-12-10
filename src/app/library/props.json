@@ -120,21 +120,27 @@
      "name": "weekStart",
      "type": "0 | 1 | 6",
      "required": false,
-     "description": "The first column: 1 Monday (default), 0 Sunday, 6 Saturday.",
+     "description": "The first day of a week: 1 Monday (default), 0 Sunday, 6 Saturday.",
      "default": "1"
+    },
+    {
+     "name": "orientation",
+     "type": "\"horizontal\" | \"vertical\"",
+     "required": false,
+     "description": "Weeks left to right (default), or weeks down with days across.",
+     "default": "\"horizontal\""
     },
     {
      "name": "cellSize",
      "type": "number",
      "required": false,
-     "description": "A day's square in px; the gap stays 4.",
-     "default": "28"
+     "description": "A day's square in px: 12 left to right, 28 on its side."
     },
     {
      "name": "align",
      "type": "\"grid\" | \"days\"",
      "required": false,
-     "description": "\"grid\" centres the whole; \"days\" centres the day columns and hangs the month names to their left.",
+     "description": "On its side only: \"grid\" centres the whole; \"days\" centres the day columns and hangs the month names to their left.",
      "default": "\"grid\""
     },
     {
@@ -5296,14 +5302,20 @@
      "name": "onPageChange",
      "type": "(id: string) => void",
      "required": false,
-     "description": "Makes each tick a button that goes to its page."
+     "description": "Makes the numbers and buttons go to their page."
     },
     {
      "name": "maxTicks",
      "type": "number",
      "required": false,
-     "description": "Most ticks before pages share them: 40 unless set (fewer on a phone).",
-     "default": "40"
+     "description": "Kept so callers that pass it still build: the strip shows five numbers."
+    },
+    {
+     "name": "buttons",
+     "type": "boolean",
+     "required": false,
+     "description": "The back and next buttons; false where the turn buttons live elsewhere (on Paged Reader's pages), leaving the numbers.",
+     "default": "true"
     },
     {
      "name": "labels",
@@ -5428,6 +5440,13 @@
      "type": "React.ReactNode",
      "required": false,
      "description": "The app's own control beside the count (a menu of the marked pages)."
+    },
+    {
+     "name": "turnOn",
+     "type": "\"page\" | \"folio\"",
+     "required": false,
+     "description": "Where the turn buttons sit: on the page's foot (default), previous at the bottom left and next at the bottom right; or in the folio.",
+     "default": "\"page\""
     },
     {
      "name": "folio",

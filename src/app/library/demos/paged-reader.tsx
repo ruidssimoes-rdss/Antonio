@@ -269,18 +269,24 @@ function PageGridDemo() {
 }
 
 function PageStripDemo() {
-  const [page, setPage] = React.useState("pop-up")
-  const long = Array.from({ length: 120 }, (_, at) => ({ id: `p${at}`, title: `Page ${at + 1}`, done: at < 50, marked: at === 12 || at === 77 }))
+  const lesson = Array.from({ length: 24 }, (_, at) => ({ id: `l${at + 1}`, title: `Page ${at + 1}`, done: at < 12, marked: at === 13 }))
+  const long = Array.from({ length: 120 }, (_, at) => ({ id: `p${at + 1}`, title: `Page ${at + 1}`, done: at < 50 }))
+  const [one, setOne] = React.useState("l13")
+  const [two, setTwo] = React.useState("pop-up")
+  const [three, setThree] = React.useState("p50")
   return (
     <>
-      <Row label="A Spread, click a tick">
-        <PageStrip pages={handbook} page={page} spread onPageChange={setPage} />
+      <Row label="A One page of 24, page 14 marked">
+        <PageStrip pages={lesson} page={one} onPageChange={setOne} />
       </Row>
-      <Row label="B One page">
-        <PageStrip pages={handbook} page="white-water" />
+      <Row label="B A spread">
+        <PageStrip pages={handbook} page={two} spread onPageChange={setTwo} />
       </Row>
-      <Row label="C 120 pages, grouped">
-        <PageStrip pages={long} page="p50" />
+      <Row label="C 120 pages">
+        <PageStrip pages={long} page={three} onPageChange={setThree} />
+      </Row>
+      <Row label="D A picture, no buttons">
+        <PageStrip pages={lesson} page="l5" />
       </Row>
     </>
   )

@@ -95,7 +95,7 @@ function Report() {
 
 function DensityStripDemo() {
   return (
-    <div className="flex w-3xl max-w-full flex-col gap-8">
+    <div className="flex w-3xl max-w-full flex-col gap-8 in-data-[demo-stage]:w-full in-data-[demo-stage]:[--demo-width:var(--container-3xl)]">
       <Row label="Period, window and table" id="report">
         <Report />
       </Row>

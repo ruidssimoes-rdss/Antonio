@@ -117,6 +117,10 @@ const specimenLists = (kind: MarkKind, pages: string[]): Mark[] =>
 const longRead = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-10", release: "3.9.0" }))
 
+// The 3.10.0 review fixes, 10 Dec 2026.
+const review310 = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-10", release: "3.10.0" }))
+
 const marks: Mark[] = [
   // The 3.0.0 cleanup: Questionnaire becomes a block, Slide to Confirm a
   // Motion study, Popup is Inline Select; Slider takes the range gap,
@@ -151,7 +155,7 @@ const marks: Mark[] = [
   ...pulse("new", ["library/pulse"]),
   ...cuts("updated", ["library/truncate", "library/file-upload", "library/attachment", "library/document-viewer"]),
   // Editorial page: its four pieces, the block, and Text and Page Header additions.
-  ...editorial("new", ["library/media-slot", "library/brand-sphere", "library/peek-card", "library/site-column", "blocks/editorial-page"]),
+  ...editorial("new", ["library/media-slot", "library/brand-sphere", "library/peek-card", "blocks/editorial-page"]),
   ...editorial("updated", ["library/text", "library/page-header"]),
   // Phone pass: Button Group's tray look (the Editorial page header).
   ...editorial("updated", ["library/button-group"]),
@@ -239,6 +243,9 @@ const marks: Mark[] = [
   // Page Grid's paper thumbnails, Sheet floating, Separator dotted.
   ...longRead("new", ["library/reader", "blocks/long-read"]),
   ...longRead("updated", ["library/paged-reader", "library/page-grid", "library/sheet", "library/separator"]),
+  // 3.10.0: Page Strip's pill, Paged Reader's turn buttons on the page,
+  // Activity Calendar left to right.
+  ...review310("updated", ["library/page-strip", "library/paged-reader", "library/activity-calendar"]),
 ]
 
 

@@ -2,6 +2,17 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.10.0
+
+10 December 2026
+
+### Updated
+
+- **Activity Calendar**: Left to right by default, as a heat map: one column per week with today on the right, Mon, Wed and Fri named, month names along the top, `12px` squares. A year (`weeks={53}`) fits in `848px`; in less room the weeks scroll sideways and open on today. `orientation="vertical"` keeps the calendar on its side (the look before 3.10.0, `28px` squares).
+- **Paged Reader**: The turn buttons sit on the page: previous at the bottom left, next at the bottom right, beside the page number. The folio keeps the chapter, the strip and the count; `turnOn="folio"` puts the buttons back in it.
+- **Page Strip**: A new look: one `32px` pill with a raised back button, five page numbers fading away from the current one and a next button filled in Primary. A spread shows as a pair ("08 09"), a marked page as a brand dot. `buttons={false}` keeps the numbers only. `maxTicks` no longer does anything.
+- **Site Column**: No longer has a Library page of its own. It still installs with the Editorial page block, and its old address opens that block.
+
 ## 3.9.0
 
 10 December 2026

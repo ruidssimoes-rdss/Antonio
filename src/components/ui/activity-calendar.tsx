@@ -6,10 +6,16 @@ import { cn } from "cn"
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
-// Activity Calendar: days of activity as a vertical calendar of squares.
-// Seven day columns under their letters, one row per week, oldest at the
-// top and the week with today at the foot; a month's name sits in a column
-// at the start, on the row where that month begins. Each day is empty or one
+// Activity Calendar: days of activity as a calendar of squares.
+// Left to right by default (orientation "horizontal"): one column per week,
+// oldest on the left and the week with today on the right, seven day rows
+// with Mon, Wed and Fri named at the start, and a month's name along the top
+// over the week it begins in. A year (53 weeks) of 12px squares fits in
+// 848px; where it does not fit, the weeks scroll sideways and open on today.
+// orientation "vertical" turns it on its side: seven day columns under their
+// letters, one row per week, oldest at the top and the week with today at
+// the foot, a month's name in a column at the start, on the row where that
+// month begins. Each day is empty or one
 // of four levels, from a faint brand to the full brand. Today carries a ring
 // drawn inside its square (todayLook "ring"), or a ring of fine checks in
 // the brand and its faint level ("dither"); days after today in the last
@@ -18,8 +24,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // holding until, days outside the span left blank, and days after today as
 // quiet tiles that take no tooltip, focus or select.
 // Under it a legend runs Less to More, or, when no day has any activity and
-// an empty line is given, that line in its place. Cells are 28 square by
-// default, 4 apart.
+// an empty line is given, that line in its place. Cells are 12 square left
+// to right and 28 on their side by default, 4 apart.
 //
 // Without describe or onDaySelect the whole is one picture for screen
 // readers, named by its count of active days. With either, every day up to
@@ -28,7 +34,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // name. describe gives the day a Tooltip on hover, keyboard focus and tap;
 // Escape closes it. onDaySelect runs on click, Enter and Space.
 //
-// align "grid" centres the whole, month names included; "days" fills the
+// On its side, align "grid" centres the whole, month names included; "days" fills the
 // width it is given and centres the seven day columns in it, so they line up
 // under what sits above and below, with the month names hanging to their
 // left. Where there is too little room to hang them, the whole slides right
@@ -109,7 +115,8 @@ function ActivityCalendar({
   until: untilSet,
   todayLook = "ring",
   weekStart = 1,
-  cellSize = 28,
+  orientation = "horizontal",
+  cellSize: cellSizeSet,
   align = "grid",
   empty,
   describe,
@@ -131,12 +138,14 @@ function ActivityCalendar({
   // Today's mark: a 2px ring in the text colour, or 2px of fine checks in
   // the brand and its faint level.
   todayLook?: "ring" | "dither"
-  // The first column: 1 Monday (default), 0 Sunday, 6 Saturday.
+  // The first day of a week: 1 Monday (default), 0 Sunday, 6 Saturday.
   weekStart?: 0 | 1 | 6
-  // A day's square in px; the gap stays 4.
+  // Weeks left to right (default), or weeks down with days across.
+  orientation?: "horizontal" | "vertical"
+  // A day's square in px: 12 left to right, 28 on its side. The gap stays 4.
   cellSize?: number
-  // "grid" centres the whole; "days" centres the day columns and hangs the
-  // month names to their left.
+  // On its side only: "grid" centres the whole; "days" centres the day
+  // columns and hangs the month names to their left.
   align?: "grid" | "days"
   // Shown in the legend's place while no day has activity.
   empty?: React.ReactNode
@@ -149,6 +158,8 @@ function ActivityCalendar({
   className?: string
 }) {
   const labels = { ...activityCalendarLabels, ...labelsSet }
+  const across = orientation === "horizontal"
+  const cellSize = cellSizeSet ?? (across ? 12 : 28)
   const today = parseDay(todaySet ?? new Date())
   const span = fromSet !== undefined && untilSet !== undefined
   const from = span ? parseDay(fromSet) : null
@@ -182,9 +193,29 @@ function ActivityCalendar({
 
   const quiet = count === 0 && empty !== undefined
   const dither = todayLook === "dither"
-  const hang = align === "days"
-  // Grid lines: the month column is 1, days start at 2.
-  const dayColumn = (at: number) => at + 2
+  const hang = !across && align === "days"
+  // Grid lines. On its side: the month column is 1, days start at 2, weeks
+  // run down from row 2. Left to right: weekday names in column 1, weeks
+  // from column 2; month names in row 1, days from row 2.
+  const place = (week: number, day: number): React.CSSProperties =>
+    across ? { gridRow: day + 2, gridColumn: week + 2 } : { gridRow: week + 2, gridColumn: day + 2 }
+  // Left to right, a month's name over the week it begins in, running until
+  // the next one; a name with under three weeks of room is left out.
+  const monthStarts = rows.flatMap((row, at) => {
+    const name = monthOf(row, at)
+    return name ? [{ at, name }] : []
+  })
+  // What a screen reader walks as rows: weeks on its side, weekdays left to
+  // right, so a row is what the eye reads as one.
+  const lines = across
+    ? columns.map((_, day) => ({ key: `day-${day}`, cells: rows.map((row, week) => ({ date: row[day], week, day })) }))
+    : rows.map((row, week) => ({ key: dayKey(row[0]), cells: row.map((date, day) => ({ date, week, day })) }))
+  const scroller = React.useRef<HTMLDivElement>(null)
+  React.useLayoutEffect(() => {
+    // Open on today: the newest weeks are on the right.
+    const box = scroller.current
+    if (box) box.scrollLeft = box.scrollWidth
+  }, [])
 
   // The one day that takes Tab, roving with the arrows; today until moved.
   const [focusSet, setFocus] = React.useState<string | null>(null)
@@ -205,14 +236,10 @@ function ActivityCalendar({
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLElement>, date: Date) => {
     const column = (date.getDay() - weekStart + 7) % 7
-    const steps: Record<string, number> = {
-      ArrowLeft: -1,
-      ArrowRight: 1,
-      ArrowUp: -7,
-      ArrowDown: 7,
-      Home: -column,
-      End: 6 - column,
-    }
+    const week = Math.round((weekOf(date).getTime() - first.getTime()) / 864e5 / 7)
+    const steps: Record<string, number> = across
+      ? { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1, Home: -week * 7, End: (weeks - 1 - week) * 7 }
+      : { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -column, End: 6 - column }
     if (event.key in steps) {
       event.preventDefault()
       moveTo(addDays(date, steps[event.key]))
@@ -257,37 +284,72 @@ function ActivityCalendar({
         // give way, so the squares shrink below cellSize and the seven days
         // still fit beside the month names.
         "max-w-full",
-        hang
-          ? "w-full grid-cols-[minmax(max-content,1fr)_repeat(7,minmax(0,var(--cell)))_minmax(0,1fr)]"
-          : "grid-cols-[auto_repeat(7,minmax(0,var(--cell)))]"
+        across
+          ? "w-max grid-cols-[auto_repeat(var(--weeks),var(--cell))] grid-rows-[auto_repeat(7,var(--cell))]"
+          : hang
+            ? "w-full grid-cols-[minmax(max-content,1fr)_repeat(7,minmax(0,var(--cell)))_minmax(0,1fr)]"
+            : "grid-cols-[auto_repeat(7,minmax(0,var(--cell)))]"
       )}
+      style={{ "--weeks": weeks } as React.CSSProperties}
     >
-      <div aria-hidden="true" className="contents">
-        <span className="h-4" style={{ gridRow: 1, gridColumn: 1 }} />
-        {columns.map((day, at) => (
-          <span
-            key={at}
-            style={{ gridRow: 1, gridColumn: dayColumn(at) }}
-            className="flex h-4 items-center justify-center self-end text-xs text-muted-foreground"
-          >
-            {labels.weekdays[day]}
-          </span>
-        ))}
-      </div>
-      {rows.map((row, rowAt) => (
-        <div key={dayKey(row[0])} role={interactive ? "row" : undefined} className="contents">
-          <span
-            aria-hidden="true"
-            style={{ gridRow: rowAt + 2, gridColumn: 1 }}
-            className="pr-2 text-right text-sm whitespace-nowrap text-muted-foreground"
-          >
-            {monthOf(row, rowAt)}
-          </span>
-          {row.map((date, column) => {
+      {across ? (
+        <div aria-hidden="true" className="contents">
+          <span style={{ gridRow: 1, gridColumn: 1 }} />
+          {monthStarts.map(({ at, name }, index) => {
+            const until = monthStarts[index + 1]?.at ?? weeks
+            if (until - at < 3) return null
+            return (
+              <span
+                key={at}
+                style={{ gridRow: 1, gridColumn: `${at + 2} / ${until + 2}` }}
+                className="h-4 truncate pb-1 text-xs leading-3 text-muted-foreground"
+              >
+                {name.slice(0, 3)}
+              </span>
+            )
+          })}
+          {columns.map((day, at) =>
+            at % 2 === 0 && at < 6 ? (
+              <span
+                key={at}
+                style={{ gridRow: at + 2, gridColumn: 1 }}
+                className="pr-2 text-xs leading-none whitespace-nowrap text-muted-foreground"
+              >
+                {labels.weekdayNames[day].slice(0, 3)}
+              </span>
+            ) : null
+          )}
+        </div>
+      ) : (
+        <div aria-hidden="true" className="contents">
+          <span className="h-4" style={{ gridRow: 1, gridColumn: 1 }} />
+          {columns.map((day, at) => (
+            <span
+              key={at}
+              style={{ gridRow: 1, gridColumn: at + 2 }}
+              className="flex h-4 items-center justify-center self-end text-xs text-muted-foreground"
+            >
+              {labels.weekdays[day]}
+            </span>
+          ))}
+        </div>
+      )}
+      {lines.map(({ key: lineKey, cells }, rowAt) => (
+        <div key={lineKey} role={interactive ? "row" : undefined} className="contents">
+          {!across && (
+            <span
+              aria-hidden="true"
+              style={{ gridRow: rowAt + 2, gridColumn: 1 }}
+              className="pr-2 text-right text-sm whitespace-nowrap text-muted-foreground"
+            >
+              {monthOf(rows[rowAt], rowAt)}
+            </span>
+          )}
+          {cells.map(({ date, week, day: column }) => {
             const after = date > today
             const isToday = date.getTime() === today.getTime()
             const key = dayKey(date)
-            const style = { gridRow: rowAt + 2, gridColumn: dayColumn(column) }
+            const style = place(week, column)
             // Outside the span: blank. After today in a span: a quiet tile.
             if (!inSpan(date)) return <span key={key} aria-hidden="true" style={style} className="aspect-square w-full" />
             if (after && span) {
@@ -360,9 +422,21 @@ function ActivityCalendar({
     <div
       data-slot="activity-calendar"
       style={{ "--cell": `${cellSize}px` } as React.CSSProperties}
-      className={cn("flex max-w-full flex-col items-center gap-6", hang && "w-full", className)}
+      className={cn(
+        "flex max-w-full flex-col",
+        across ? "w-fit gap-3" : "items-center gap-6",
+        hang && "w-full",
+        className
+      )}
     >
-      {grid}
+      {across ? (
+        // Wider than its room: the weeks scroll sideways, opened on today.
+        <div ref={scroller} data-slot="activity-calendar-weeks" className="max-w-full overflow-x-auto overscroll-x-contain">
+          {grid}
+        </div>
+      ) : (
+        grid
+      )}
       {describe && (
         <Tooltip handle={handle}>
           {({ payload }) => {
@@ -372,11 +446,11 @@ function ActivityCalendar({
         </Tooltip>
       )}
       {quiet ? (
-        <div data-slot="activity-calendar-empty" className="max-w-80 text-center text-sm text-muted-foreground">
+        <div data-slot="activity-calendar-empty" className={cn("max-w-80 text-sm text-muted-foreground", across ? "self-start" : "text-center")}>
           {empty}
         </div>
       ) : (
-        <div data-slot="activity-calendar-legend" aria-hidden="true" className="flex items-center gap-2 text-xs text-muted-foreground">
+        <div data-slot="activity-calendar-legend" aria-hidden="true" className={cn("flex items-center gap-2 text-xs text-muted-foreground", across && "self-end")}>
           <span>{labels.less}</span>
           <span className="flex gap-1">
             {([0, 1, 2, 3, 4] as const).map((each) => (
