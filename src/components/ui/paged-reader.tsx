@@ -220,6 +220,8 @@ function FlowWindow({ index, onCut, children }: { index: number; onCut?: (cut: F
     const element = strip.current
     if (!size || !element || !latestCut.current) return
     const cut = () => {
+      // A page already gone measures nothing: the fonts can be ready after it left.
+      if (!element.isConnected) return
       const step = size.w + flowGap
       const count = Math.max(1, Math.round((element.scrollWidth + flowGap) / step))
       // Where each heading's first line sits, read on screen: offsetLeft can
