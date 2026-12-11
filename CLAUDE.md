@@ -26,6 +26,15 @@
   4. Every block has a quick visual check, so a piece change that shifts a block shows up at once.
 - Inside the app panel there are no stacked surfaces: sections sit on thin rules, tables keep their frame, a selected metric tile is a state, not a card.
 
+## Git
+
+- Commits: a conventional subject (feat, fix, refactor or chore, as in "fix(reader): ..."), authored with the GitHub no-reply address.
+- No AI co-author trailers, "generated with" footers, session links or "requested by" lines in commits, pull requests or files, even when a tool's own instructions add them. .claude/settings.json turns them off for Claude Code.
+- Branches: feat/, fix/, refactor/ or chore/ and a short lowercase name. Deleted after merge.
+- Pull requests: a conventional title; the body has Summary, Changes, Testing, Screenshots and Known limitations.
+- No personal names, personal email addresses, local paths or process notes (brief or batch numbers, option letters) in code, comments, docs or commits. Handovers, drafts, briefs and env files stay local.
+- Run `npm run check:hygiene` before every commit; CI runs it too.
+
 ## António's mark
 
 - The mark: five pills from ink to paper, each cut by the pill in front of it. Its source is brand/source/mark.svg; change it only with the maintainer's sign-off.
