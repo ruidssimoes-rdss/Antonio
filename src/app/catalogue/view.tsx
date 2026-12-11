@@ -143,7 +143,7 @@ function catalogueColumns(packs: PackInfo[]) {
       header: "Name",
       meta: { emphasis: "strong" },
       cell: ({ row }) => (
-        <Link href={row.original.path} className="after:absolute after:inset-0">
+        <Link href={row.original.path} onClick={(event) => event.stopPropagation()}>
           {row.original.name}
         </Link>
       ),
@@ -175,8 +175,10 @@ function catalogueColumns(packs: PackInfo[]) {
 }
 
 // List: António's Data Table in its frame, a folding group per job, a row
-// per item, its few words beside its name. Below 768 each row is an Item.
+// per item, its few words beside its name. A click anywhere on a row opens
+// it (the name is also a real link); the group rows only fold. Below 768 each row is an Item.
 function ListView({ groups, packs }: { groups: Groups; packs: PackInfo[] }) {
+  const router = useRouter()
   const columns = useMemo(() => catalogueColumns(packs), [packs])
   return (
     <div className="hidden in-data-[library-view=list]:block">
@@ -184,6 +186,7 @@ function ListView({ groups, packs }: { groups: Groups; packs: PackInfo[] }) {
         columns={columns}
         data={groups.flatMap(({ rows }) => rows)}
         getRowId={(item) => `${item.kind}-${item.slug}`}
+        onRowClick={(item) => router.push(item.path)}
         toolbar="none"
         evenColumns
         groupBy={(item) => item.job ?? ""}
