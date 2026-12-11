@@ -2,6 +2,18 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.13.0
+
+11 December 2026
+
+### New
+
+- **Installer**: `suggest` says what António has for an app: archived pieces it still has and what replaced them, what is new since it last took any, and the pieces that go with the ones it uses. The MCP server gains the same as a `suggest` tool.
+
+### Fixed
+
+- **Paged Reader**: On the first and last page, the page number sits on the same line as the facing page's.
+
 ## 3.12.0
 
 11 December 2026

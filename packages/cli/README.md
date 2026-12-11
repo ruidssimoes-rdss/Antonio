@@ -83,13 +83,22 @@ npx antonio-ui resolve "let people choose a country" --json
 
 Say what the screen has to do. It gives the piece that answers, why, the runner-up and how to add it, the same answer as https://www.antonio-ui.com/resolve and the same every time. When a nearby ask belongs to another piece, the reason says so: a long or searchable list gets Combobox over Select.
 
+## See what António has for this app
+
+```sh
+npx antonio-ui suggest
+npx antonio-ui suggest --json
+```
+
+Reads which of António's pieces the app has and which each screen uses, then says three things: archived pieces it still has and what replaced them, pieces and blocks António added since the app last took any (the ones near what it uses first), and pieces that go with the ones it uses (named as a pair, or built together in António's own blocks). Nothing is written.
+
 ## Give agents António
 
 ```sh
 npx antonio-ui mcp
 ```
 
-Runs António as an MCP server for agents and app builders, with three tools: `resolve` (an ask to a piece, with the reason and the runner-up), `example` (a piece's page as Markdown: when to use it, its code, its props) and `install` (adds pieces to the app, with the same care as `add`). In an agent's MCP settings, the command is `npx` with the arguments `antonio-ui mcp`.
+Runs António as an MCP server for agents and app builders, with four tools: `resolve` (an ask to a piece, with the reason and the runner-up), `example` (a piece's page as Markdown: when to use it, its code, its props), `suggest` (the same as the command above) and `install` (adds pieces to the app, with the same care as `add`). In an agent's MCP settings, the command is `npx` with the arguments `antonio-ui mcp`.
 
 ## See what António has
 

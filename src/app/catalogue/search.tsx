@@ -50,6 +50,21 @@ function remember(href: string) {
   } catch {}
 }
 
+// Every typed word starts a word of the row's name or its other words, so
+// "modal" finds Dialog (its synonym) but not every name with an m, o, d, a
+// and l in it. A match in the name ranks above one in the other words.
+function strict(value: string, search: string, keywords?: string[]) {
+  const typed = search.toLowerCase().split(/\s+/).filter(Boolean)
+  if (!typed.length) return 1
+  const starts = (text: string) => {
+    const words = text.toLowerCase().split(/[^a-z0-9]+/)
+    return typed.every((t) => words.some((word) => word.startsWith(t)))
+  }
+  if (starts(value)) return 1
+  if (starts((keywords ?? []).join(" "))) return 0.5
+  return 0
+}
+
 // Group labels quiet, as the top row's search.
 const quietHeading =
   "**:[[cmdk-group-heading]]:flex **:[[cmdk-group-heading]]:h-7 **:[[cmdk-group-heading]]:items-center **:[[cmdk-group-heading]]:font-normal **:[[cmdk-group-heading]]:text-quiet-foreground"
@@ -98,7 +113,7 @@ function CatalogueSearch({ rows, open, onOpenChange }: { rows: CatalogueRow[]; o
 
   return (
     <CommandDialog open={open} onOpenChange={change} title="Search" description="Search every piece, block, pattern and page.">
-      <Command>
+      <Command filter={strict}>
         <CommandInput placeholder="Search pieces, blocks and pages" value={query} onValueChange={setQuery} />
         <CommandList>
           {!best && <CommandEmpty>Nothing matches that. Try what it does, as in “pick a date”.</CommandEmpty>}

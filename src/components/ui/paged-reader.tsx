@@ -518,7 +518,9 @@ function PagedReader({
   const onPage = turnOn === "page"
   const turnButton = (way: "previous" | "next") => {
     const can = way === "previous" ? previousShown.length > 0 : nextShown.length > 0
-    if (!can) return undefined
+    // The first or last page keeps the button's room, so its number sits on
+    // the same line as the facing page's.
+    if (!can) return <span aria-hidden="true" className="size-6 max-sm:size-11" />
     const label = way === "previous" ? labels.previous : fillLabel(labels.nextTitle, { title: pages[nextShown[0]].title })
     return (
       <Button

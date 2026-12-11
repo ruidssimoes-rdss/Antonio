@@ -132,15 +132,15 @@ function ListView({ groups, packs }: { groups: { job: string; rows: CatalogueRow
   const packName = (slug?: string) => packs.find((pack) => pack.slug === slug)?.name ?? ""
   return (
     <div className="hidden in-data-[library-view=list]:block">
-      <Table className="table-fixed">
+      <Table className="md:table-fixed">
         <TableHeader>
           <TableRow>
-            <TableHead className="w-52">Name</TableHead>
-            <TableHead>What it is</TableHead>
-            <TableHead className="w-20">Kind</TableHead>
-            <TableHead className="w-28">Pack</TableHead>
-            <TableHead className="w-32">Status</TableHead>
-            <TableHead className="w-44">Used by</TableHead>
+            <TableHead className="md:w-52">Name</TableHead>
+            <TableHead className="hidden md:table-cell">What it is</TableHead>
+            <TableHead className="hidden w-20 md:table-cell">Kind</TableHead>
+            <TableHead className="w-24 md:w-28">Pack</TableHead>
+            <TableHead className="w-28 md:w-32">Status</TableHead>
+            <TableHead className="hidden w-44 lg:table-cell">Used by</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -158,18 +158,18 @@ function ListView({ groups, packs }: { groups: { job: string; rows: CatalogueRow
                 {open &&
                   rows.map((item) => (
                     <TableRow key={`${item.kind}-${item.slug}`} className="relative">
-                      <TableCell className="font-medium">
+                      <TableCell className="truncate font-medium">
                         <Link href={item.path} className="after:absolute after:inset-0">
                           {item.name}
                         </Link>
                       </TableCell>
-                      <TableCell className="truncate text-muted-foreground">{item.line}</TableCell>
-                      <TableCell className="text-muted-foreground">{item.kind === "block" ? "Block" : "Piece"}</TableCell>
+                      <TableCell className="hidden truncate text-muted-foreground md:table-cell">{item.line}</TableCell>
+                      <TableCell className="hidden text-muted-foreground md:table-cell">{item.kind === "block" ? "Block" : "Piece"}</TableCell>
                       <TableCell className="text-muted-foreground">{packName(item.pack)}</TableCell>
                       <TableCell>
                         <Status item={item} />
                       </TableCell>
-                      <TableCell className="truncate text-muted-foreground" title={item.usedBy.map(usedLabel).join("; ")}>
+                      <TableCell className="hidden truncate text-muted-foreground lg:table-cell" title={item.usedBy.map(usedLabel).join("; ")}>
                         {item.usedBy.length ? `${item.usedBy.length} screen${item.usedBy.length === 1 ? "" : "s"}` : ""}
                       </TableCell>
                     </TableRow>

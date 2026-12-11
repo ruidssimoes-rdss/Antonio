@@ -12,8 +12,11 @@
 //                                  looks; --yes skips the question.
 //   antonio-ui resolve "<ask>"     the piece that answers an ask, why, the
 //                                  runner-up and how to add it.
+//   antonio-ui suggest             what António has for this app: archived
+//                                  pieces it still uses, what is new since it
+//                                  last took any, what goes with what it uses.
 //   antonio-ui mcp                 António as an MCP server on stdio: resolve,
-//                                  example and install.
+//                                  example, suggest and install.
 //   antonio-ui list [job|pack]     prints the catalogue by job: core, stable,
 //                                  experimental. --json for agents.
 //   antonio-ui add pack <name>     adds every piece and block in a pack.
@@ -82,7 +85,10 @@ const step = (line) => console.log(`  ${line}`)
 const note = (line) => console.log(`    ${line}`)
 const attention = []
 
+// Inside the MCP server a stop answers the one call instead of ending the server.
+let serving = false
 function stop(message) {
+  if (serving) throw new Error(message)
   console.error(`\n${message}`)
   process.exit(1)
 }
@@ -164,6 +170,8 @@ async function fetchItem(name) {
 let catalogueAnswer
 async function fetchCatalogue({ needed = false } = {}) {
   catalogueAnswer ??= (async () => {
+    // Tests read a catalogue file instead of the site.
+    if (process.env.ANTONIO_CATALOGUE_FILE) return JSON.parse(readFileSync(process.env.ANTONIO_CATALOGUE_FILE, "utf8"))
     try {
       const response = await fetch(`${site}/catalogue.json`)
       if (response.ok) return response.json()
@@ -1642,7 +1650,10 @@ async function checkApp(paths, { json, all }) {
 // António's files. Written to antonio-usage.json; António's catalogue reads
 // these files to know which pieces real screens use, so a piece is only
 // called stable once one does.
-async function usage() {
+// The app as António sees it: which of António's pieces and blocks are in
+// it, and which each screen uses (following each page's imports, and its
+// layouts', down to António's files).
+async function scanApp() {
   const pkg = packageJson()
   const config = readConfig()
   if (!config?.registries?.["@antonio"]) stop("This app is not set up for António yet. Run antonio-ui init first.")
@@ -1693,6 +1704,12 @@ async function usage() {
     const name = dirname(page).slice(appDir.length - 1).replace(/\/\([^)]+\)/g, "").replace(/^\//, "") || "home"
     if (used.size) screens[name] = [...used].sort()
   }
+  const installed = new Set([...owner].filter(([path]) => ["", ".tsx", ".ts", ".jsx", ".js"].some((ext) => onDisk.has(path + ext))).map(([, slug]) => slug))
+  return { pkg, catalogue, screens, installed }
+}
+
+async function usage() {
+  const { pkg, screens } = await scanApp()
   const app = (pkg.name ?? "app").replace(/^@[^/]+\//, "")
   const file = "antonio-usage.json"
   write(file, `${JSON.stringify({ app, verified: true, source: `Written by antonio-ui check --usage on ${new Date().toISOString().slice(0, 10)}.`, screens: Object.fromEntries(Object.entries(screens).sort()) }, null, 2)}\n`)
@@ -1700,6 +1717,90 @@ async function usage() {
   say("António usage\n")
   step(`${Object.keys(screens).length} screen${Object.keys(screens).length === 1 ? "" : "s"} use ${count} António piece${count === 1 ? "" : "s"} and block${count === 1 ? "" : "s"}. Written to ${file}.`)
   for (const line of wrapped("", `To tell António which pieces this app uses, copy ${file} into António as src/catalogue/usage/${app}.json.`, 2)) say(line)
+}
+
+// ---------- suggest ----------
+
+// What António has for this app now, from what the app already uses:
+//   still here     archived pieces the app has, and what replaced them;
+//   new since      pieces and blocks António added after the app last took
+//                  any, the ones near what it uses first;
+//   goes with      pieces that sit beside the ones it uses: named as a pair
+//                  on a card, or built together in two or more of António's
+//                  blocks.
+// Nothing is written. --json for agents.
+async function suggestions() {
+  const { catalogue, screens, installed } = await scanApp()
+  const record = readRecord()
+  const live = (item) => (item.kind === "piece" || item.kind === "block") && (item.status === "stable" || item.status === "experimental")
+  const find = (slug, kind) => catalogue.items.find((i) => i.slug === slug && (!kind || i.kind === kind))
+  const used = new Set(Object.values(screens).flat())
+  const have = new Set([...installed, ...used])
+  const lastTaken = Object.values(record.items ?? {}).sort().at(-1) ?? null
+  const usedItems = [...have].map((slug) => find(slug)).filter(Boolean)
+  const usedJobs = new Set(usedItems.map((item) => item.job))
+
+  const archived = usedItems
+    .filter((item) => item.status === "archived" && item.supersededBy)
+    .map((item) => ({ slug: item.slug, name: item.name, use: item.supersededBy, useName: find(item.supersededBy, item.kind)?.name ?? item.supersededBy }))
+
+  const fresh = lastTaken
+    ? catalogue.items
+        .filter((item) => live(item) && item.added && item.added.date > lastTaken && !have.has(item.slug))
+        .map((item) => ({ item, near: usedJobs.has(item.job) }))
+        .sort((a, b) => Number(b.near) - Number(a.near) || b.item.added.date.localeCompare(a.item.added.date) || a.item.name.localeCompare(b.item.name))
+        .map(({ item, near }) => ({ slug: item.slug, name: item.name, kind: item.kind, line: item.line, added: item.added.date, status: item.status, near }))
+    : []
+
+  // Pairs: named on the cards, then built together in António's own blocks.
+  const together = new Map()
+  const blocks = catalogue.items.filter((item) => item.kind === "block" && live(item))
+  for (const item of usedItems) {
+    for (const slug of item.pairsWith ?? []) together.set(slug, { score: 100, with: item.name })
+    for (const block of blocks) {
+      const parts = block.composedOf.filter((ref) => ref.kind === "piece").map((ref) => ref.slug)
+      if (!parts.includes(item.slug)) continue
+      for (const slug of parts) {
+        if (slug === item.slug) continue
+        const was = together.get(slug) ?? { score: 0, with: item.name }
+        together.set(slug, { score: was.score + 1, with: was.with })
+      }
+    }
+  }
+  const pairs = [...together]
+    .filter(([slug, { score }]) => score >= 2 && !have.has(slug) && live(find(slug, "piece") ?? {}))
+    .sort((a, b) => b[1].score - a[1].score || a[0].localeCompare(b[0]))
+    .slice(0, 8)
+    .map(([slug, { with: alongside }]) => ({ slug, name: find(slug, "piece").name, line: find(slug, "piece").line, with: alongside }))
+
+  return { lastTaken, uses: [...have].sort(), archived, fresh, pairs }
+}
+
+const short = (line) => (line.length > 72 ? `${line.slice(0, 71).replace(/[\s,.:;]+\S*$/, "")}...` : line)
+
+async function suggest({ json }) {
+  const result = await suggestions()
+  if (json) {
+    console.log(JSON.stringify(result, null, 2))
+    return
+  }
+  say("António for this app\n")
+  step(`It uses ${result.uses.length} of António's pieces and blocks${result.lastTaken ? `, last taken on ${result.lastTaken}` : ""}.`)
+  if (result.archived.length) {
+    say("\n  Archived, with what replaced them")
+    for (const a of result.archived) note(`${a.name}: use ${a.useName} (antonio-ui add ${a.use})`)
+  }
+  if (result.fresh.length) {
+    say(`\n  New since ${result.lastTaken}`)
+    for (const f of result.fresh.slice(0, 8)) note(`${f.slug.padEnd(22)}${short(f.line)}${f.status === "experimental" ? " (experimental)" : ""}`)
+    if (result.fresh.length > 8) note(`and ${result.fresh.length - 8} more (--json lists them all)`)
+  }
+  if (result.pairs.length) {
+    say("\n  Goes with what it uses")
+    for (const p of result.pairs) note(`${p.slug.padEnd(22)}with ${p.with}: ${short(p.line)}`)
+  }
+  if (!result.archived.length && !result.fresh.length && !result.pairs.length) step("Nothing to suggest: the app is up to date with what it uses.")
+  say("\nAdd any of them with antonio-ui add <name>.")
 }
 
 // ---------- resolve and the MCP server ----------
@@ -1732,6 +1833,7 @@ async function resolveCommand(ask, { json }) {
 // code and props) and install (adds pieces to the app the server runs in).
 // No dependencies: the protocol is JSON lines on stdin and stdout.
 async function mcp() {
+  serving = true
   const version = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "package.json"), "utf8")).version
   const tools = [
     {
@@ -1743,6 +1845,11 @@ async function mcp() {
       name: "example",
       description: "An António piece or block's page as Markdown: when to use it, its code and its props. Name it as the catalogue does: date-picker, alert-dialog, sign-in.",
       inputSchema: { type: "object", properties: { name: { type: "string" } }, required: ["name"] },
+    },
+    {
+      name: "suggest",
+      description: "What António has for the app this server runs in: archived pieces it still uses and their replacements, pieces and blocks added since it last took any, and pieces that go with the ones it uses.",
+      inputSchema: { type: "object", properties: {} },
     },
     {
       name: "install",
@@ -1768,6 +1875,13 @@ async function mcp() {
         return text(await response.text())
       } catch (error) {
         return text(`Could not reach António's site: ${error.message}`, true)
+      }
+    }
+    if (name === "suggest") {
+      try {
+        return text(await suggestions())
+      } catch (error) {
+        return text(`Could not read this app: ${error.message}`, true)
       }
     }
     if (name === "install") {
@@ -1800,7 +1914,7 @@ async function mcp() {
     else if (method === "ping") send({ id, result: {} })
     else if (method === "tools/list") send({ id, result: { tools } })
     else if (method === "tools/call") {
-      const result = await call(params?.name, params?.arguments)
+      const result = await call(params?.name, params?.arguments).catch((error) => text(error.message, true))
       if (result) send({ id, result })
       else send({ id, error: { code: -32602, message: `Unknown tool: ${params?.name}` } })
     } else send({ id, error: { code: -32601, message: `Method not found: ${method}` } })
@@ -1823,6 +1937,7 @@ const help = `António
   antonio-ui check <path...>      The same for some folders or files only.
   antonio-ui check --usage        Write antonio-usage.json: which António pieces each screen uses.
   antonio-ui resolve "<ask>"      Which piece answers what the screen has to do, and why. --json for agents.
+  antonio-ui suggest              What António has for this app: replacements, what is new, what goes with it.
   antonio-ui mcp                  Run António as an MCP server for agents: resolve, example and install.
   antonio-ui list [job or pack]   What António has, by job: which are core and which experimental.
   antonio-ui add pack <name>      Add a pack: every piece and block for one kind of app, like: add pack reading
@@ -1850,6 +1965,7 @@ else if (command === "add") {
 else if (command === "check" && rest.includes("--usage")) await usage()
 else if (command === "resolve") await resolveCommand(rest.filter((arg) => !arg.startsWith("--")).join(" "), { json: rest.includes("--json") })
 else if (command === "mcp") await mcp()
+else if (command === "suggest") await suggest({ json: rest.includes("--json") })
 else if (command === "list") await listCatalogue(names, { json: rest.includes("--json") })
 else if (command === "check") await checkApp(names, { json: rest.includes("--json"), all: rest.includes("--all") })
 else {
