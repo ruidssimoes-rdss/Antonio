@@ -1,6 +1,6 @@
 # On every push and pull request: the hygiene check (no personal details,
 # AI attribution or process notes; conventional commits and branch names),
-# install, lint (with the rules check) and build (which writes the registry and type checks). The blocks' visual
+# install, lint (with the rules check), the installer's tests and build (which writes the registry and type checks). The blocks' visual
 # check needs a browser and runs before a merge with npm run check:merge.
 name: Check
 
@@ -22,4 +22,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: node --test packages/cli/test/check.test.mjs packages/cli/test/resolve.test.mjs packages/cli/test/suggest.test.mjs
       - run: npm run build

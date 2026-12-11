@@ -187,7 +187,10 @@
     "show daily activity as a heat map",
     "streak calendar"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-06"
+   }
   },
   {
    "kind": "piece",
@@ -2212,7 +2215,10 @@
     "--primary"
    ],
    "size": 2238,
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-06"
+   }
   },
   {
    "kind": "piece",
@@ -2432,7 +2438,11 @@
    "intents": [
     "show where rows fall in time and narrow them"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "piece",
@@ -3234,7 +3244,11 @@
    "intents": [
     "switch between light and dark mode"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "piece",
@@ -3366,7 +3380,10 @@
    "usedBy": [],
    "requiresTokens": [],
    "size": 2455,
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-06"
+   }
   },
   {
    "kind": "piece",
@@ -3395,7 +3412,10 @@
    "usedBy": [],
    "requiresTokens": [],
    "size": 1131,
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-07"
+   }
   },
   {
    "kind": "piece",
@@ -3427,7 +3447,10 @@
     "--primary"
    ],
    "size": 805,
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-07"
+   }
   },
   {
    "kind": "piece",
@@ -3456,7 +3479,10 @@
    "usedBy": [],
    "requiresTokens": [],
    "size": 864,
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-07"
+   }
   },
   {
    "kind": "piece",
@@ -3918,7 +3944,11 @@
    "intents": [
     "edit a record's properties in a panel"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "piece",
@@ -4703,7 +4733,11 @@
    "intents": [
     "show notifications in a bell menu"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "piece",
@@ -4839,7 +4873,10 @@
     "--primary"
    ],
    "size": 4066,
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-06"
+   }
   },
   {
    "kind": "piece",
@@ -5024,7 +5061,10 @@
    ],
    "requiresTokens": [],
    "size": 3144,
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-06"
+   }
   },
   {
    "kind": "piece",
@@ -5099,13 +5139,16 @@
     "--ease-even",
     "--muted"
    ],
-   "size": 12482,
+   "size": 12540,
    "synonyms": [],
    "intents": [
     "show a long read as pages",
     "book reader"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-06"
+   }
   },
   {
    "kind": "piece",
@@ -5169,7 +5212,11 @@
     "--primary"
    ],
    "size": 3270,
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-10",
+    "release": "3.9.0"
+   }
   },
   {
    "kind": "piece",
@@ -5542,7 +5589,10 @@
    "intents": [
     "show what an assistant is doing right now"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-06"
+   }
   },
   {
    "kind": "piece",
@@ -5580,7 +5630,11 @@
     "render markdown",
     "show formatted long text"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "piece",
@@ -6393,7 +6447,11 @@
    "intents": [
     "list keyboard shortcuts"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "piece",
@@ -6668,7 +6726,10 @@
    "intents": [
     "two cards side by side filling the panel"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-06"
+   }
   },
   {
    "kind": "piece",
@@ -6890,7 +6951,11 @@
    "intents": [
     "pick a colour for a tag"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "piece",
@@ -7781,7 +7846,10 @@
     "walk someone through a screen",
     "product tour"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-08"
+   }
   },
   {
    "kind": "piece",
@@ -7987,7 +8055,11 @@
     "start a list page",
     "new app list screen"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "block",
@@ -8049,7 +8121,11 @@
    "intents": [
     "start a record detail page"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "block",
@@ -8119,7 +8195,11 @@
    "intents": [
     "start a settings page"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "block",
@@ -8191,7 +8271,11 @@
    "intents": [
     "start an overview or home page for an app"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "block",
@@ -9098,7 +9182,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "block",
@@ -9142,7 +9230,10 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-06"
+   }
   },
   {
    "kind": "block",
@@ -9186,7 +9277,10 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-06"
+   }
   },
   {
    "kind": "block",
@@ -9262,7 +9356,10 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-07"
+   }
   },
   {
    "kind": "block",
@@ -9314,7 +9411,11 @@
    "intents": [
     "hero at the top of a landing page"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "block",
@@ -9392,7 +9493,11 @@
    "intents": [
     "show usage against a plan and the bill"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "block",
@@ -9488,7 +9593,11 @@
    "intents": [
     "manage team members and roles"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "block",
@@ -9548,7 +9657,11 @@
    "intents": [
     "first run setup checklist"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "block",
@@ -9608,7 +9721,11 @@
    "intents": [
     "wire Cmd K to a command palette"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "block",
@@ -9679,7 +9796,11 @@
    "intents": [
     "check a bill against its invoice line by line"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "block",
@@ -9758,7 +9879,11 @@
     "show save only after a change",
     "warn about unsaved changes"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "block",
@@ -9836,7 +9961,11 @@
    "intents": [
     "review and approve what an assistant proposes"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "block",
@@ -9902,7 +10031,10 @@
     "reading-app/hoje"
    ],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-06"
+   }
   },
   {
    "kind": "block",
@@ -9960,7 +10092,11 @@
    "intents": [
     "a long read cut into pages"
    ],
-   "notFor": []
+   "notFor": [],
+   "added": {
+    "date": "2026-12-10",
+    "release": "3.9.0"
+   }
   },
   {
    "kind": "pattern",
@@ -9976,7 +10112,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-06",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "pattern",
@@ -9992,7 +10132,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-06",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "pattern",
@@ -10008,7 +10152,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-06",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "pattern",
@@ -10024,7 +10172,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-06",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "pattern",
@@ -10040,7 +10192,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-06",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "pattern",
@@ -10056,7 +10212,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-06",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "pattern",
@@ -10072,7 +10232,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-06",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "pattern",
@@ -10088,7 +10252,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-06",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "pattern",
@@ -10104,7 +10272,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-06",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "pattern",
@@ -10120,7 +10292,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-06",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "pattern",
@@ -10136,7 +10312,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-06",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "foundation",
@@ -10218,7 +10398,10 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-08"
+   }
   },
   {
    "kind": "foundation",
@@ -10236,7 +10419,10 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-08"
+   }
   },
   {
    "kind": "foundation",
@@ -10252,7 +10438,10 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-08"
+   }
   },
   {
    "kind": "foundation",
@@ -10268,7 +10457,10 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-08"
+   }
   },
   {
    "kind": "foundation",
@@ -10284,7 +10476,10 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-08"
+   }
   },
   {
    "kind": "foundation",
@@ -10682,7 +10877,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "added": {
+    "date": "2026-12-05",
+    "release": "3.0.0"
+   }
   },
   {
    "kind": "rule",

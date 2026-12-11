@@ -336,6 +336,24 @@ for (const [k, entry] of Object.entries(intents)) {
 }
 for (const c of byKey.values()) if (c.layer === "core" && (c.status === "stable" || c.status === "experimental") && !intents[key(c.kind, c.slug)]) fail(`${key(c.kind, c.slug)}: core, but no intents in src/catalogue/intents.ts`)
 
+// When each piece and block arrived: the day and release of its New mark
+// in src/lib/marks.ts. The installer's suggest command reads it to say what
+// is new since an app last took António's pieces.
+const marksSource = read("src/lib/marks.ts")
+const markDates = new Map()
+for (const [, name, rest] of marksSource.matchAll(/const (\w+) = \(kind: MarkKind[^\n]*=>\n([^\n]*)/g)) {
+  const date = rest.match(/date: "([\d-]+)"/)?.[1]
+  const release = rest.match(/release: "([\d.]+)"/)?.[1]
+  // A helper that says only `release` ships in whatever version was current: the day is what counts.
+  if (date) markDates.set(name, release ? { date, release } : { date })
+}
+const added = new Map()
+for (const [, name, list] of marksSource.matchAll(/\.\.\.(\w+)\("new", \[([\s\S]*?)\]\)/g)) {
+  const when = markDates.get(name)
+  if (!when) fail(`src/lib/marks.ts: no day found for ${name}`)
+  else for (const [, page] of list.matchAll(/"([^"]+)"/g)) if (!added.has(page)) added.set(page, when)
+}
+
 // A line must be plain text in the section's list, or set on the card.
 for (const c of byKey.values()) {
   const entry = lists[c.kind].find((e) => e.slug === c.slug)
@@ -384,6 +402,7 @@ const items = [...byKey.values()].map((c) => {
     ...(intents[key(c.kind, c.slug)] && { intents: intents[key(c.kind, c.slug)].intents, notFor: intents[key(c.kind, c.slug)].notFor ?? [] }),
     ...(c.a11y && { a11y: c.a11y }),
     ...(c.since && { since: c.since }),
+    ...(added.has(pathOf(c)) && { added: added.get(pathOf(c)) }),
   }
 })
 

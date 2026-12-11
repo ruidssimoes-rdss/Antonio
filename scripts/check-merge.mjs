@@ -23,7 +23,7 @@ function step(name, command, args) {
 }
 
 step("lint and rules", "npm", ["run", "lint"])
-step("installer tests", "node", ["--test", "packages/cli/test/check.test.mjs", "packages/cli/test/resolve.test.mjs"])
+step("installer tests", "node", ["--test", "packages/cli/test/check.test.mjs", "packages/cli/test/resolve.test.mjs", "packages/cli/test/suggest.test.mjs"])
 step("build", "npm", ["run", "build"])
 step("type check", "npx", ["tsc", "--noEmit"])
 
