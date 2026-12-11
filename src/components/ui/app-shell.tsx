@@ -1875,7 +1875,7 @@ function AppShell({
   const sideTab = side && !narrow && (
     <div
       data-slot="app-shell-tab"
-      className="flex h-7 min-w-0 shrink items-center gap-2 rounded-md border border-border bg-muted pr-2.5 pl-1 @max-3xl/app-shell:hidden"
+      className={cn("flex h-7 min-w-0 shrink items-center gap-2 rounded-md border border-border bg-muted pr-2.5 @max-3xl/app-shell:hidden", canFold ? "pl-1" : "pl-2.5")}
     >
       {canFold && (
         // Above the tab, so it never covers the breadcrumb.
