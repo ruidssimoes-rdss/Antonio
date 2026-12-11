@@ -123,7 +123,7 @@ function UseList({ use }: { use: string[] }) {
 function ShowCode({ code, previewHref }: { code: string; previewHref?: string | null }) {
   const [open, setOpen] = useState(false)
   return (
-    <CodeBlock className="-mt-8 mb-10 rounded-xl border-border bg-card dark:bg-card">
+    <CodeBlock className="mb-3 rounded-xl border-border bg-card dark:bg-card">
       <div className="flex h-10 items-center gap-2 pr-2 pl-3">
         <button
           type="button"

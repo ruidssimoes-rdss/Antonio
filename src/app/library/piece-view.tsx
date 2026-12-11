@@ -1,12 +1,12 @@
 "use client"
 
 import { useRouter } from "next/navigation"
-import { useEffect, type ReactNode } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 import { cn } from "cn"
 
 import { PageIntro } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
-import { PageActions } from "@/app/site-shell"
+import { PageActions, TopRowSlot } from "@/app/site-shell"
 
 import { specColumn } from "@/app/foundations/spec-list"
 import { PageFoot } from "@/app/foundations/page-foot"
@@ -60,6 +60,7 @@ function PieceView({
   children: ReactNode
 }) {
   const router = useRouter()
+  const [actions, setActions] = useState<HTMLElement | null>(null)
 
   // Option (Alt) with the left and right arrows walks the nav order,
   // except while typing, where those keys move the caret by word.
@@ -84,7 +85,10 @@ function PieceView({
   // The page's content leaves and arrives as one on a page change.
   return (
     <PageTransition key={name}>
-      <div data-page-content className="mx-auto flex w-full max-w-(--size-page) flex-1 flex-col">
+      {/* One 768 column, centred in the panel: the page's controls (preview
+          width, the demo, Copy prompt, Install) in a row of their own, then
+          the stage, the code row and the lists, 12 apart. */}
+      <div data-page-content className="mx-auto flex w-full max-w-192 flex-col pt-14 max-md:pt-0">
         {intro ? (
           <PageIntro title={name}>
             {intro}
@@ -92,28 +96,33 @@ function PieceView({
         ) : (
           <h1 className="sr-only">{name}</h1>
         )}
-        <PageActions prompt={prompt} install={install} />
+        <div
+          ref={setActions}
+          data-slot="piece-actions"
+          className="@container/page-header mb-3 flex min-h-7 min-w-0 flex-wrap items-center justify-end gap-2 [&_.order-first]:mr-auto [&_.order-first]:border-r-0"
+        />
+        <TopRowSlot.Provider value={actions}>
+          <PageActions prompt={prompt} install={install} />
 
-        <Workbench tall={tall} defaultWidth={defaultWidth}>
-          {children}
-        </Workbench>
+          <Workbench tall={tall} defaultWidth={defaultWidth}>
+            {children}
+          </Workbench>
 
-        {bottom ?? (
-          <>
-            <ShowCode code={code} previewHref={previewHref} />
-            {/* Lists under the stage sit in the same 768 column as the
-                cards at the foot, as on Library pages. */}
-            {reference && <div className={specColumn}>{reference}</div>}
-          </>
-        )}
+          {bottom ?? (
+            <>
+              <ShowCode code={code} previewHref={previewHref} />
+              {reference && <div className={specColumn}>{reference}</div>}
+            </>
+          )}
 
-        {foot}
+          {foot}
 
-        {!bottom && (
-          <div className={cn("mb-10", (reference || foot) && "mt-10")}>
-            <PageFoot label="Pieces" prev={prev} next={next} />
-          </div>
-        )}
+          {!bottom && (
+            <div className={cn("mb-10", (reference || foot) && "mt-10")}>
+              <PageFoot label="Pieces" prev={prev} next={next} />
+            </div>
+          )}
+        </TopRowSlot.Provider>
       </div>
     </PageTransition>
   )

@@ -142,7 +142,8 @@ function ActionButtons({
 // inert and hidden from assistive tech, so nothing in the top row moves when
 // the page's own replace them (the slot hides these once they are in).
 function actionsFor(sections: SiteSection[], pathname: string): "prompt" | "install" | null {
-  if (/^\/library\/[^/]+$/.test(pathname)) return "prompt"
+  // Piece and Motion pages hold their buttons in a row of their own, over the stage.
+  if (/^\/(library|motion)\/[^/]+$/.test(pathname)) return null
   if (/^\/blocks\/[^/]+$/.test(pathname)) return "install"
   const section = sectionOf(sections, pathname)
   if (!section?.pages.some(({ href }) => href === pathname)) return null
@@ -323,5 +324,5 @@ function SiteFrame({ sections, crumbs, search, children }: { sections: SiteSecti
   )
 }
 
-export { SiteFrame, TopRowActions, TopRowStartSlot, PageActions }
+export { SiteFrame, TopRowActions, TopRowSlot, TopRowStartSlot, PageActions }
 export type { SiteSection, SiteCrumbs }
