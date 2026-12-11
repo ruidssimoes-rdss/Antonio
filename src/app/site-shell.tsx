@@ -244,7 +244,7 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
         look="sidebar"
         // The page column fills the panel's height, so a piece's one stage
         // can too. The panel's padding: 5% of the window, at most 64.
-        className="[--gutter-fluid:var(--gutter-site)] [&_[data-slot=app-shell-top]>div]:mx-auto [&_[data-slot=app-shell-top]>div]:max-w-(--size-page) [&_[data-slot=app-shell-content]:has(>[data-slot=page-column])]:flex-1"
+        className="[--gutter-fluid:var(--gutter-site)] [&_[data-slot=app-shell-top]>div]:mr-auto [&_[data-slot=app-shell-top]>div]:max-w-(--size-page) [&_[data-slot=app-shell-content]:has(>[data-slot=page-column])]:flex-1"
         brand={{ name: "António", mark: (
             <span className="flex size-7 items-center justify-center">
               <AntonioMark />
@@ -299,7 +299,7 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
             {pathname === "/get-started" ? (
               children
             ) : (
-              <div data-slot="page-column" className="mx-auto flex w-full max-w-(--size-page) flex-1 flex-col">
+              <div data-slot="page-column" className="mr-auto flex w-full max-w-(--size-page) flex-1 flex-col">
                 {children}
               </div>
             )}

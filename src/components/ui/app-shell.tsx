@@ -337,11 +337,11 @@ function FootRule({ runsOn, settled }: { runsOn: boolean; settled: boolean }) {
 }
 
 // A tooltip at the right of a folded row or icon button.
-function RailTip({ label, row, children }: { label: string; row?: boolean; children: React.ReactElement }) {
+function RailTip({ label, row, side = "right", children }: { label: string; row?: boolean; side?: "right" | "top"; children: React.ReactElement }) {
   return (
     <Tooltip>
       <TooltipTrigger {...(row && { "data-slot": "nav-item" })} render={children} />
-      <TooltipContent side="right">{label}</TooltipContent>
+      <TooltipContent side={side}>{label}</TooltipContent>
     </Tooltip>
   )
 }
@@ -1878,7 +1878,8 @@ function AppShell({
       className="flex h-7 min-w-0 shrink items-center gap-2 rounded-md border border-border bg-muted pr-2.5 pl-1 @max-3xl/app-shell:hidden"
     >
       {canFold && (
-        <RailTip label={folded ? labels.unfoldSidebar : labels.foldSidebar}>
+        // Above the tab, so it never covers the breadcrumb.
+        <RailTip side="top" label={folded ? labels.unfoldSidebar : labels.foldSidebar}>
           <Button variant="ghost" size="icon" aria-label={folded ? labels.unfoldSidebar : labels.foldSidebar} onClick={toggleFold} className="size-6 shrink-0">
             <PanelLeftIcon />
           </Button>

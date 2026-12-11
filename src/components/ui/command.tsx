@@ -55,11 +55,14 @@ function CommandDialog({
   children,
   className,
   showCloseButton = false,
+  size = "default",
   ...props
 }: Omit<React.ComponentProps<typeof Dialog>, "children"> & {
   title?: string
   description?: string
   className?: string
+  // Added: "lg" for a site or app search: 640 wide, a 40 field, a taller list.
+  size?: "default" | "lg"
   showCloseButton?: boolean
   children: React.ReactNode
 }) {
@@ -70,8 +73,10 @@ function CommandDialog({
         <DialogDescription>{description}</DialogDescription>
       </DialogHeader>
       <DialogContent
+        data-size={size}
         className={cn(
           "top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0",
+          size === "lg" && "top-1/5 sm:max-w-160 [&_[data-slot=command-input-wrapper]]:p-2 [&_[data-slot=command-input-wrapper]]:pb-1 [&_[data-slot=command-list]]:max-h-96 [&_[data-slot=input-group]]:h-10!",
           className
         )}
         showCloseButton={showCloseButton}

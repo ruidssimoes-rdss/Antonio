@@ -1713,6 +1713,7 @@
       "onOpenChangeComplete",
       "open",
       "showCloseButton",
+      "size",
       "title",
       "triggerId"
     ],

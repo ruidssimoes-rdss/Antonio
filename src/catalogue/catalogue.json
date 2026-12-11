@@ -542,7 +542,7 @@
     "--sheet",
     "--size-aside"
    ],
-   "size": 25745,
+   "size": 25800,
    "synonyms": [
     "layout",
     "sidebar layout",
@@ -1992,7 +1992,7 @@
    "requiresTokens": [
     "--radius-xl"
    ],
-   "size": 2898,
+   "size": 3037,
    "synonyms": [
     "command palette",
     "cmd k",
