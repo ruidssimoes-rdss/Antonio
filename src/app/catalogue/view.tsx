@@ -125,7 +125,7 @@ function FilterMenu({
 }
 
 // The Catalogue's own view: every piece and block A to Z in one index, a
-// letter over each run, a name and its few words on each line, as a book's
+// letter over each run, a name on each line (its line shows on hover), as a book's
 // index reads. Nothing is grouped by job or pack: a name is found by its
 // first letter, or by Search.
 function IndexView({ rows }: { rows: CatalogueRow[] }) {
@@ -152,8 +152,7 @@ function IndexView({ rows }: { rows: CatalogueRow[] }) {
                   title={item.line}
                   className="-mx-2 flex h-7 min-w-0 items-center gap-2 rounded-md px-2 text-sm hover:bg-muted"
                 >
-                  <span className="shrink-0">{item.name}</span>
-                  <span className="min-w-0 truncate text-muted-foreground">{item.short ?? item.line}</span>
+                  <span className="min-w-0 truncate">{item.name}</span>
                   <span className="ml-auto flex shrink-0 items-center gap-1.5">
                     <ChangeTag page={item.path} />
                     {item.status === "experimental" && <ExperimentalTag />}

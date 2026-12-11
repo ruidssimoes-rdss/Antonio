@@ -45,8 +45,16 @@ function Inbox({ defaultOpen }: { defaultOpen?: boolean }) {
 function NotificationInboxDemo() {
   return (
     <>
-      <Row label="The bell, three unread">
-        <Inbox />
+      <Row label="In an app's top strip, three unread">
+        <div className="w-full max-w-md overflow-hidden rounded-xl border">
+          <div className="flex h-11 items-center justify-between border-b px-3">
+            <span className="text-sm font-medium">Bookings</span>
+            <Inbox />
+          </div>
+          <div className="p-1.5">
+            <NotificationList notifications={start.slice(0, 3)} now={now} />
+          </div>
+        </div>
       </Row>
       <Row label="The list alone, in a panel">
         <div className="w-88 max-w-full rounded-xl border border-border p-1.5">

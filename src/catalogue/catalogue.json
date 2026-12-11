@@ -1792,7 +1792,7 @@
     "site/library"
    ],
    "requiresTokens": [],
-   "size": 2209,
+   "size": 2227,
    "synonyms": [
     "snippet",
     "pre"
@@ -2735,7 +2735,7 @@
     "site/patterns/record"
    ],
    "requiresTokens": [],
-   "size": 3767,
+   "size": 3908,
    "synonyms": [],
    "intents": [
     "show a scanned document",
@@ -3184,7 +3184,7 @@
     "--logo-1",
     "--logo-5"
    ],
-   "size": 4445,
+   "size": 4560,
    "synonyms": []
   },
   {

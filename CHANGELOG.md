@@ -2,6 +2,20 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.14.2
+
+11 December 2026
+
+### Fixed
+
+- **Document Viewer**: Under `320px` wide, the toolbar keeps the file name, Rotate, Full screen and your tools; the zoom buttons and page count step out instead of running into each other.
+- **Code Block**: Tabbing onto a code box that scrolls now shows the focus ring.
+- **Project page**: On a wide screen the name starts `128px` down, so the screen shows in the first view.
+
+### Updated
+
+- **Glass Mark**: Rests until the pointer moves over it. `drift` brings back the slow stir from load.
+
 ## 3.14.1
 
 11 December 2026

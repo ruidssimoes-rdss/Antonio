@@ -327,7 +327,7 @@ function ScrollProgress({
         style={edgeFade(state, pins)}
         // gutter: while it overflows, 12 clear on the ticks' side, as Scroll Area.
         className={cn(
-          "min-h-0 flex-1 overflow-auto outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          "min-h-0 flex-1 overflow-auto outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           gutter && state.overflow && "pe-3"
         )}
       >

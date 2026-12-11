@@ -10,15 +10,16 @@ import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 // pushed away from the pointer and spring home behind it; press and a
 // shockwave throws them out, and they gather back into the mark. A moving
 // dot is drawn a little long along its path, so a burst reads as a splash,
-// not a scatter. With no pointer over it, a slow stand-in drifts across the
-// mark and stirs it gently. The geometry is the mark's own (five 8 by 20
+// not a scatter. With no pointer over it the mark rests; drift sends a slow
+// stand-in across it to stir it gently. The geometry is the mark's own (five 8 by 20
 // pills on a 24 box, each cut 1.2 clear of the one in front), so at rest it
 // is the mark.
 // Colours come from the theme's --logo-1 to --logo-5, read again on a theme
 // change. Drawn on a 2D canvas. It fills its box and centres the mark in it;
 // size sets the mark in px, or it takes about a third of the box.
-// Motion: a named exception like the Orb, it moves from load. It pauses off
-// screen and in a hidden tab. Reduced motion, or speed 0, draws the mark
+// Motion: it moves only under the pointer, unless drift is on (then it moves
+// from load, a named exception like the Orb). It pauses off screen and in a
+// hidden tab. Reduced motion, or speed 0, draws the mark
 // still and leaves the pointer alone. Until the canvas draws, the plain mark
 // shows.
 
@@ -30,6 +31,9 @@ type GlassMarkProps = Omit<React.ComponentProps<"div">, "children"> & {
   speed?: number
   // The pointer pushes the dots and a press scatters them.
   interactive?: boolean
+  // With no pointer over it, a slow stand-in drifts across and stirs the
+  // dots. Off by default: the mark rests until someone moves over it.
+  drift?: boolean
   // Read by screen readers. Empty hides it from them.
   label?: string
 }
@@ -106,15 +110,15 @@ function homes(): Dot[] {
 const finite = (value: number | undefined, fallback: number) =>
   value !== undefined && Number.isFinite(value) ? value : fallback
 
-function GlassMark({ size, speed = 1, interactive = true, label = "António", className, style, ...props }: GlassMarkProps) {
+function GlassMark({ size, speed = 1, interactive = true, drift = false, label = "António", className, style, ...props }: GlassMarkProps) {
   const id = `gm${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`
   const rootRef = React.useRef<HTMLDivElement>(null)
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const reduced = useReducedMotion()
   // The props the draw loop reads without restarting.
-  const settings = React.useRef({ size, speed: finite(speed, 1), interactive })
+  const settings = React.useRef({ size, speed: finite(speed, 1), interactive, drift })
   React.useEffect(() => {
-    settings.current = { size, speed: finite(speed, 1), interactive }
+    settings.current = { size, speed: finite(speed, 1), interactive, drift }
   })
   const still = reduced || finite(speed, 1) <= 0
   // The box's shorter side, for the plain mark before the canvas draws.
@@ -201,17 +205,17 @@ function GlassMark({ size, speed = 1, interactive = true, label = "António", cl
     const step = (dt: number) => {
       const f = dt * 60
       const live = settings.current.interactive ? hand : null
-      // Without a pointer, a slow stand-in drifts over the mark.
+      // Without a pointer, a slow stand-in drifts over the mark, if drift is on.
       const t = time * 0.45
-      const push = live ?? { x: 12 + Math.sin(t * 1.3) * 8, y: 12 + Math.sin(t * 2.1) * 7 }
+      const push = live ?? (settings.current.drift ? { x: 12 + Math.sin(t * 1.3) * 8, y: 12 + Math.sin(t * 2.1) * 7 } : null)
       const reach = 7
       const strength = live ? 0.26 : 0.13
       const damp = Math.pow(0.84, f)
       for (const d of dots) {
-        const dx = d.x - push.x
-        const dy = d.y - push.y
+        const dx = push ? d.x - push.x : 0
+        const dy = push ? d.y - push.y : 0
         const dd = Math.hypot(dx, dy)
-        if (dd < reach && dd > 0.001) {
+        if (push && dd < reach && dd > 0.001) {
           const k = (1 - dd / reach) ** 2 * strength * f
           d.vx += (dx / dd) * k
           d.vy += (dy / dd) * k
