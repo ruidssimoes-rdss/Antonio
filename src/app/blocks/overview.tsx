@@ -4,10 +4,6 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { useTheme } from "next-themes"
 import { cn } from "cn"
 
-import { ChangeTag } from "@/components/change-tag"
-import { Tile } from "@/components/tile"
-
-type OverviewBlock = { slug: string; name: string; description: string }
 
 const noop = () => () => {}
 
@@ -111,20 +107,4 @@ function BlockMiniature({ slug }: { slug: string }) {
   )
 }
 
-// Three columns from 1024, two from 640, one below: blocks are screens, so
-// their tiles are wider than the Library's.
-function BlocksGrid({ items }: { items: OverviewBlock[] }) {
-  return (
-    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map(({ slug, name, description }) => (
-        <li key={slug} className="min-w-0">
-          <Tile href={`/blocks/${slug}`} name={name} tag={<ChangeTag page={`/blocks/${slug}`} />} caption={description}>
-            <BlockMiniature slug={slug} />
-          </Tile>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-export { BlocksGrid }
+export { BlockMiniature }
