@@ -110,7 +110,7 @@ function PieceView({
         {foot}
 
         {!bottom && (
-          <div className={cn(specColumn, "mb-10", (reference || foot) && "mt-10")}>
+          <div className={cn("mb-10", (reference || foot) && "mt-10")}>
             <PageFoot label="Pieces" prev={prev} next={next} />
           </div>
         )}

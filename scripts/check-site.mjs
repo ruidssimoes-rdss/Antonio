@@ -17,6 +17,8 @@
 //   5. No text cut off without an ellipsis, outside a piece's own demo.
 //   6. Every button and link has a name.
 //   7. No broken pictures and no errors in the console.
+//   8. Previous and next span the content: the next link ends on the right
+//      edge of the widest block on the page, not part way across.
 //
 // The pictures: the first screen of one page of each kind, at 1440px and on
 // a phone, in Day and Night, compared with tests/site/<platform>. Rendering
@@ -110,6 +112,14 @@ function probe() {
   const actions = document.querySelector("[data-slot=page-header-actions]")?.getBoundingClientRect()
   if (column && actions && actions.width > 1 && (actions.right > column.right + 1 || actions.left < column.left - 1)) {
     problems.push(`the top row's buttons run ${Math.round(Math.max(actions.right - column.right, column.left - actions.left))}px outside the page column`)
+  }
+
+  const next = document.querySelector("[data-page-content] a[rel=next]")
+  if (next && shown(next)) {
+    const content = next.closest("[data-page-content]")
+    const edge = Math.max(...[...content.children].filter(shown).map((child) => child.getBoundingClientRect().right))
+    const gap = Math.round(edge - next.getBoundingClientRect().right)
+    if (gap > 2) problems.push(`the next link stops ${gap}px short of the content's right edge`)
   }
 
   for (const trail of document.querySelectorAll("[data-slot=breadcrumb-list]")) {

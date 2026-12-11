@@ -193,7 +193,7 @@ function stageRows(frame: HTMLElement) {
 function DemoSwitcher({ demos, active, onActive }: { demos: string[]; active: number; onActive: (index: number) => void }) {
   return (
     <Select value={String(active)} onValueChange={(value) => onActive(Number(value))}>
-      <SelectTrigger size="sm" aria-label="Demo" className="max-w-56 min-w-0 border-transparent hover:bg-accent max-md:max-w-36">
+      <SelectTrigger size="sm" aria-label="Demo" className="max-w-72 min-w-0 border-transparent hover:bg-accent max-md:max-w-36">
         <SelectValue className="min-w-0">{(value: string) => <span className="min-w-0 truncate">{demos[Number(value)]}</span>}</SelectValue>
       </SelectTrigger>
       <SelectContent align="end" className="w-auto max-w-80">
