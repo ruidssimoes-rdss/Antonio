@@ -2,6 +2,16 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.16.1
+
+11 December 2026
+
+### Updated
+
+- **Status Dot**, **File Upload**, **Stepper**, **Pulse**, **Orb**, **Screen Stage**, **Portfolio home** and **Project page**: Now Stable, as real apps use them.
+- **Today**: Now Experimental, as no app uses it at the moment.
+- **Catalogue**: Experimental items no longer carry a tag on tiles, rows, Search or the page's breadcrumb. They install and work as before; the list's Used by column shows "None yet".
+
 ## 3.16.0
 
 11 December 2026

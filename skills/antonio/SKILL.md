@@ -12,14 +12,14 @@ António is a component library for calm product UI: pieces, a theme of tokens a
 
 Core pieces, the ones every screen is built from: alert, alert-dialog, avatar, badge, breadcrumb, button, button-group, calendar, card, checkbox, combobox, command, date-picker, dialog, empty, field, form, input, input-group, label, link, menu, popover, progress, radio-group, segmented-control, select, separator, sheet, skeleton, slider, spinner, switch, table, tabs, text, textarea, toast, toggle, toggle-group, tooltip.
 
-- Frame: app-shell, collapsible, nav-item, page-header, resizable, split-layout, toolbar, starter-list, starter-detail, starter-settings, starter-overview.
-- Forms: action-bar, copy-button, filter-bar, theme-toggle, inline-edit, inspector, password-input, period-picker, search-input, sign-in, unsaved-changes.
-- Data: accordion, activity-calendar, chart, data-table, description-list, diff, item, kbd, rolling-counter, stat-card, timeline, truncate, reconciliation.
-- Content: code-block, corner-fold, document-viewer, lightbox, page-grid, page-strip, paged-reader, reader, today, long-read.
+- Frame: app-shell, collapsible, nav-item, page-header, resizable, split-layout, stepper, toolbar, starter-list, starter-detail, starter-settings, starter-overview.
+- Forms: action-bar, copy-button, file-upload, filter-bar, theme-toggle, inline-edit, inspector, password-input, period-picker, search-input, sign-in, unsaved-changes.
+- Data: accordion, activity-calendar, chart, data-table, description-list, diff, item, kbd, rolling-counter, stat-card, status-dot, timeline, truncate, reconciliation.
+- Content: code-block, corner-fold, document-viewer, screen-stage, lightbox, page-grid, page-strip, paged-reader, reader, long-read.
 - Overlays: context-menu, hover-card, tour.
 - Feedback: error-state, empty-states.
-- Conversation: bubble, message, trace, agent-approval.
-- Site: animated-icon, brand-mark, halftone-field.
+- Conversation: bubble, message, pulse, trace, agent-approval.
+- Site: animated-icon, brand-mark, halftone-field, orb, portfolio-home, project-page.
 
 Not sure which piece? Say what the screen has to do: https://www.antonio-ui.com/resolve?intent=pick%20a%20date%20range or `npx antonio-ui resolve "pick a date range"` gives the piece, why, and the runner-up.
 

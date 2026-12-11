@@ -72,8 +72,8 @@ const sections: SiteSection[] = [
 ]
 
 // What the top strip names a piece or block page that the sidebar does not
-// list, and whether it is still experimental.
-const catalogueCrumbs = Object.fromEntries(built.map(({ path, name, status, job }) => [path, { name, job: job!, experimental: status === "experimental" }]))
+// list.
+const catalogueCrumbs = Object.fromEntries(built.map(({ path, name, job }) => [path, { name, job: job! }]))
 
 // Search: every live item, slim.
 const searchRows = items.filter((item) => isLive(item) && item.kind !== "rule").map(row)
