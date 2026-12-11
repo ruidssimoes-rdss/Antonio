@@ -54,8 +54,8 @@ function ActionBarDemo() {
                       setPicked((current) => (checked ? [...current, lesson.id] : current.filter((id) => id !== lesson.id)))
                     }
                   />
-                  <span className="flex-1">{lesson.name}</span>
-                  <span className="text-muted-foreground">{lesson.status}</span>
+                  <span className="min-w-0 flex-1 truncate">{lesson.name}</span>
+                  <span className="shrink-0 text-muted-foreground">{lesson.status}</span>
                 </label>
               </li>
             )

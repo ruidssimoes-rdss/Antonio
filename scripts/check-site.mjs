@@ -30,6 +30,7 @@ import { PNG } from "pngjs"
 import pixelmatch from "pixelmatch"
 
 const root = join(import.meta.dirname, "..")
+const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"))
 const args = process.argv.slice(2)
 const port = args.find((arg) => /^\d+$/.test(arg)) ?? "3000"
 const updating = args.includes("--update")
@@ -216,6 +217,14 @@ if (!rulesOnly && (updating || existsSync(dir))) {
         await page.reload({ waitUntil: "load" })
       }
       await settle(page, true)
+      // The release number shows on the landing and in the sidebar: it reads
+      // 0.0.0 in the pictures, so a release does not move every one.
+      await page.evaluate((current) => {
+        const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+        for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+          if (node.nodeValue?.trim() === current) node.nodeValue = node.nodeValue.replace(current, "0.0.0")
+        }
+      }, version)
       const shot = await page.screenshot({ animations: "disabled", caret: "hide" })
       if (view === "list") await page.evaluate(() => localStorage.removeItem("antonio:library-view"))
       shots++

@@ -125,6 +125,10 @@ const filing = (kind: MarkKind, pages: string[]): Mark[] =>
 const evenColumns = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-11", release: "3.14.0" }))
 
+// 3.14.2: the single-page fixes, 11 Dec 2026.
+const pageFixes = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-11", release: "3.14.2" }))
+
 // The 3.10.0 review fixes, 10 Dec 2026.
 const review310 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-10", release: "3.10.0" }))
@@ -257,6 +261,9 @@ const marks: Mark[] = [
   ...filing("new", ["catalogue", "packs"]),
   // 3.14.0: Data Table's evenColumns.
   ...evenColumns("updated", ["library/data-table"]),
+  // 3.14.2: Document Viewer on a narrow aside, Code Block's focus ring,
+  // Project page's first view.
+  ...pageFixes("updated", ["library/document-viewer", "library/code-block", "blocks/project-page"]),
 ]
 
 

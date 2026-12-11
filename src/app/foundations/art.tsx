@@ -22,8 +22,51 @@ function ColourArt() {
   )
 }
 
-function TypeArt() {
-  return <span className="text-display-lg font-medium">Aa</span>
+// The type plates: one sample each, so the five type pages read apart.
+// Faces: the two faces side by side.
+function FacesArt() {
+  return (
+    <div className="flex items-baseline gap-4">
+      <span className="text-display-lg font-medium">Aa</span>
+      <span className="font-mono text-display-lg">Aa</span>
+    </div>
+  )
+}
+
+// Text: a short paragraph at the reading step.
+function TextArt() {
+  return (
+    <p className="w-44 text-reading text-muted-foreground">
+      <span className="text-foreground">Lessons move with the tide.</span> Pick a slot, we confirm by noon.
+    </p>
+  )
+}
+
+// Headings: a heading, a section head and its quiet line.
+function HeadingsArt() {
+  return (
+    <div className="flex w-44 flex-col gap-1">
+      <span className="text-heading font-medium">This week</span>
+      <span className="text-sm font-medium">Bookings</span>
+      <span className="text-sm text-muted-foreground">Five lessons, two on hold</span>
+    </div>
+  )
+}
+
+// Figures: one amount at the display step, its unit quiet.
+function FiguresArt() {
+  return (
+    <span className="text-display font-medium tabular-nums">
+      <span className="text-muted-foreground">€</span>1,280.50
+    </span>
+  )
+}
+
+// Code: one command in the mono face.
+function CodeArt() {
+  return (
+    <code className="rounded-md bg-muted px-2.5 py-1.5 font-mono text-sm ring-1 ring-foreground/10">npx antonio-ui add button</code>
+  )
 }
 
 function SizeArt() {
@@ -140,7 +183,11 @@ function DayAndNightArt() {
 
 export {
   ColourArt,
-  TypeArt,
+  FacesArt,
+  TextArt,
+  HeadingsArt,
+  FiguresArt,
+  CodeArt,
   SizeArt,
   CornersArt,
   SpacingArt,

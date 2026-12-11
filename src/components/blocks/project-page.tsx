@@ -11,7 +11,8 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
 // close-ups of the same screen side by side, what changed in numbers, and
 // the next project as a resting bar. Pictures get 96 around them; the two
 // parts of the story sit 48 apart, so they read as one.
-// The back button and the theme switch sit in the top corners.
+// The back button and the theme switch sit in the top corners. The name
+// starts 128 down on a wide screen, so the screen shows in the first view.
 
 const shots = "/blocks/portfolio"
 const screen = { src: `${shots}/overview-day.webp`, srcDark: `${shots}/overview-night.webp` }
@@ -69,7 +70,7 @@ function ProjectPageBlock() {
         <ThemeToggle />
       </div>
 
-      <main className="mx-auto flex w-full max-w-242 flex-col items-center gap-24 px-6 pt-24 pb-40 md:pt-64">
+      <main className="mx-auto flex w-full max-w-242 flex-col items-center gap-24 px-6 pt-24 pb-40 md:pt-32">
         <header className="flex w-full max-w-110 flex-col gap-10">
           <div className="flex flex-col">
             <Text variant="strong" role="heading" aria-level={1}>

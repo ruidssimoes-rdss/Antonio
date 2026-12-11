@@ -19,7 +19,7 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.14.1",
+    "release": "3.14.2",
     "changes": [
       {
         "date": "2026-12-10",

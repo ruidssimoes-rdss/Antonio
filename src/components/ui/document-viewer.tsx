@@ -14,7 +14,8 @@ import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 // Zoom out, the zoom (Fit at 100, the width the viewer has; a press goes
 // back to Fit), Zoom in, Rotate (a quarter turn each press) and Full screen
 // (every page in the Lightbox), then the app's own file tools (Replace,
-// Open, Remove) after a thin rule. Zoom runs from 50 to 300 in steps of 25.
+// Open, Remove) after a thin rule. Under 320px wide the zoom buttons and
+// the page count beside a name hide. Zoom runs from 50 to 300 in steps of 25.
 // Pages sit on the white paper with a 1px border and corners 6, 16 apart;
 // wider than the viewer, they scroll sideways. A page is any content (an
 // image, or a canvas the app draws a PDF page on) with its own width and
@@ -75,6 +76,10 @@ function fill(text: string, values: Record<string, string>) {
 }
 
 const iconButton = "text-muted-foreground"
+// Under 320px of its own width (a phone's aside) the toolbar keeps the
+// name, Rotate, Full screen and the app's tools: the zoom buttons and the
+// page count beside a name step out, as a phone zooms with two fingers.
+const narrowHidden = "@max-xs/document-viewer:hidden"
 
 function DocumentViewer({
   pages,
@@ -132,7 +137,7 @@ function DocumentViewer({
 
   return (
     <Lightbox items={titled.map((page) => ({ id: page.id, title: page.title, content: page.content }))}>
-      <div data-slot="document-viewer" className={cn("flex min-w-0 flex-col", className)}>
+      <div data-slot="document-viewer" className={cn("@container/document-viewer flex min-w-0 flex-col", className)}>
         <div
           data-slot="document-viewer-toolbar"
           className="sticky top-0 z-10 flex h-12 shrink-0 items-center gap-1 border-b bg-sheet"
@@ -142,7 +147,7 @@ function DocumentViewer({
               <TruncateLine cut="middle" className="font-medium">
                 {name}
               </TruncateLine>
-              <span className="shrink-0 text-sm text-muted-foreground tabular-nums">
+              <span className="shrink-0 text-sm text-muted-foreground tabular-nums @max-xs/document-viewer:hidden">
                 {pages.length === 1 ? labels.page : fill(labels.pages, { count: String(pages.length) })}
               </span>
             </span>
@@ -157,7 +162,7 @@ function DocumentViewer({
             aria-label={labels.zoomOut}
             disabled={zoom <= zoomMin}
             onClick={() => setZoom(Math.max(zoomMin, zoom - zoomStep))}
-            className={iconButton}
+            className={cn(iconButton, narrowHidden)}
           >
             <ZoomOutIcon />
           </Button>
@@ -165,7 +170,7 @@ function DocumentViewer({
             variant="ghost"
             aria-label={zoom === 100 ? labels.fit : fill(labels.resetZoom, { zoom: String(zoom) })}
             onClick={() => setZoom(100)}
-            className="w-14 px-0 font-normal text-muted-foreground tabular-nums"
+            className={cn("w-14 px-0 font-normal text-muted-foreground tabular-nums", narrowHidden)}
           >
             {zoom === 100 ? labels.fit : `${zoom}%`}
           </Button>
@@ -175,7 +180,7 @@ function DocumentViewer({
             aria-label={labels.zoomIn}
             disabled={zoom >= zoomMax}
             onClick={() => setZoom(Math.min(zoomMax, zoom + zoomStep))}
-            className={iconButton}
+            className={cn(iconButton, narrowHidden)}
           >
             <ZoomInIcon />
           </Button>
