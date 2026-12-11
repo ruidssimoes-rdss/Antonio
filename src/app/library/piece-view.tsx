@@ -9,8 +9,9 @@ import { PageTransition } from "@/app/page-transition"
 import { PageActions } from "@/app/site-shell"
 
 import { specColumn } from "@/app/foundations/spec-list"
+import { PageFoot } from "@/app/foundations/page-foot"
 
-import { FootCards, ShowCode } from "./piece-bottom"
+import { ShowCode } from "./piece-bottom"
 import { Workbench } from "./workbench"
 
 type Neighbour = { href: string; name: string }
@@ -110,7 +111,7 @@ function PieceView({
 
         {!bottom && (
           <div className={cn(specColumn, "mb-10", (reference || foot) && "mt-10")}>
-            <FootCards prev={prev} next={next} />
+            <PageFoot label="Pieces" prev={prev} next={next} />
           </div>
         )}
       </div>

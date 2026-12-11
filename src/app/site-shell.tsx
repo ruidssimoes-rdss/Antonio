@@ -199,22 +199,20 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
   const [searching, setSearching] = useState(false)
   const crumb = crumbs[pathname]
   const listed = sections.some(({ pages }) => pages.some(({ href }) => href === pathname))
-  // A piece or block the sidebar does not list: the trail names it under the
-  // Catalogue, and says when it is still experimental.
+  // A piece or block the sidebar does not list, or one still experimental:
+  // the trail names it under the Catalogue and says it is experimental. On a
+  // phone only the page's name shows, as on every other page.
+  const narrowHidden = "@max-3xl/app-shell:hidden"
   const trail = crumb && (!listed || crumb.experimental) && (
     <Breadcrumb>
       <BreadcrumbList className="gap-1.5!">
-        <BreadcrumbItem>
+        <BreadcrumbItem className={narrowHidden}>
           <BreadcrumbLink render={<Link href="/catalogue" />}>Catalogue</BreadcrumbLink>
         </BreadcrumbItem>
-        <BreadcrumbSeparator className="text-muted-foreground/60">/</BreadcrumbSeparator>
-        <BreadcrumbItem>
-          <BreadcrumbLink render={<Link href={`/catalogue?job=${crumb.job.toLowerCase()}`} />}>{crumb.job}</BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator className="text-muted-foreground/60">/</BreadcrumbSeparator>
-        <BreadcrumbItem>
+        <BreadcrumbSeparator className={cn("text-muted-foreground/60", narrowHidden)}>/</BreadcrumbSeparator>
+        <BreadcrumbItem className="gap-2">
           <BreadcrumbPage>{crumb.name}</BreadcrumbPage>
-          {crumb.experimental && <ExperimentalTag />}
+          {crumb.experimental && <ExperimentalTag className={cn("shrink-0", narrowHidden)} />}
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
@@ -292,13 +290,13 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
               // Capped at the page's width and centred, as the content under
               // it is, so the line and the content share one left edge at
               // every width (rule 13).
-              className="mx-auto max-w-(--size-page) [&>[data-slot=page-header-toprow]]:grid-cols-[minmax(0,1fr)_auto]! [&_[data-slot=page-header-actions]]:col-start-2!"
+              className="mx-auto max-w-(--size-page) [&>[data-slot=page-header-toprow]]:grid-cols-[minmax(0,1fr)_minmax(0,auto)]! [&_[data-slot=page-header-actions]]:col-start-2!"
             >
               <div ref={setStart} data-slot="page-header-start" className="flex min-w-0 flex-1 items-center" />
               <div
                 ref={setSlot}
                 data-slot="page-header-actions"
-                className="flex shrink-0 items-center gap-2 has-[>[data-page-actions]]:*:data-actions-ghost:hidden"
+                className="flex min-w-0 flex-wrap items-center justify-end gap-2 has-[>[data-page-actions]]:*:data-actions-ghost:hidden"
               >
                 {ghost && (
                   <div data-actions-ghost="" aria-hidden="true" inert className="contents">

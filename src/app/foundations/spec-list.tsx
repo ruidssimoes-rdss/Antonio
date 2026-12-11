@@ -13,9 +13,9 @@ import { SpecChip } from "./spec-chip"
 // Nothing written beyond the specimen and the chips. Below sm the chips
 // drop under the specimen.
 
-// The column a specimen page and its foot sit in: centred at 768 inside the
-// 1280 page column, as the site's other reading pages.
-const specColumn = "mx-auto flex w-full max-w-192 min-w-0 flex-col gap-10"
+// The column a specimen page and its foot sit in: 768 wide, on the 1280 page
+// column's left edge, so every page starts on one edge (rule 13).
+const specColumn = "mr-auto flex w-full max-w-192 min-w-0 flex-col gap-10"
 
 // A page: the h1 and its line for screen readers (the breadcrumb names the
 // page, rule 13), then the sections 40 apart.

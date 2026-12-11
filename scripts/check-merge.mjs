@@ -5,7 +5,8 @@
 // the production build (which writes the API snapshot and stops on a removed
 // prop, and writes the route types the type check reads, so it works on a
 // cleared .next), the type check, then starts the built site, runs the
-// blocks' visual check against it and stops the site again. Exits non-zero
+// blocks' visual check and the site's check (every page against the layout
+// rules; the pictures where this system has a set) and stops the site again. Exits non-zero
 // on the first step that fails, and says which; exits 0 after "all clean".
 import { spawn, spawnSync } from "node:child_process"
 import { join } from "node:path"
@@ -50,5 +51,6 @@ if (!up) {
 }
 
 step("blocks visual check", "node", ["scripts/check-blocks.mjs", port])
+step("site check", "node", ["scripts/check-site.mjs", port])
 console.log("\ncheck:merge: all clean")
 process.exit(0)

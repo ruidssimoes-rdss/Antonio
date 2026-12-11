@@ -1,7 +1,10 @@
 # On every push and pull request: the hygiene check (no personal details,
 # AI attribution or process notes; conventional commits and branch names),
-# install, lint (with the rules check), the installer's tests and build (which writes the registry and type checks). The blocks' visual
-# check needs a browser and runs before a merge with npm run check:merge.
+# install, lint (with the rules check), the installer's tests and build (which writes the registry and type checks), then the site's
+# own check on the built site: every page against the layout rules, and a
+# page of each kind against its pictures in tests/site/linux. It runs in the
+# Playwright image, so the pictures render the same as when they were made.
+# The blocks' visual check runs before a merge with npm run check:merge.
 name: Check
 
 on:
@@ -11,10 +14,12 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.65.1-noble
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: node scripts/check-hygiene.mjs
       - uses: actions/setup-node@v4
         with:
@@ -24,3 +29,14 @@ jobs:
       - run: npm run lint
       - run: node --test packages/cli/test/check.test.mjs packages/cli/test/resolve.test.mjs packages/cli/test/suggest.test.mjs
       - run: npm run build
+      - name: Site check
+        run: |
+          npx next start -p 3290 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3290/ && break; sleep 1; done
+          node scripts/check-site.mjs 3290
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-check-diff
+          path: tests/site/diff
+          if-no-files-found: ignore

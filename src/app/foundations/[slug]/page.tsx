@@ -33,7 +33,7 @@ export default async function FoundationRoute({ params }: PageProps<"/foundation
 
   return (
     <PageTransition key={name}>
-      <div data-page-content className="mx-auto flex w-full max-w-(--size-page) flex-col gap-10 pt-4">
+      <div data-page-content className="mx-auto flex w-full max-w-(--size-page) flex-col gap-10">
         <PageActions prompt={buildPrompt({ name, use: [why], code })} install={addCommand(code)} />
         <NeighbourKeys prev={prev.href} next={next.href} />
         <div className={specColumn}>

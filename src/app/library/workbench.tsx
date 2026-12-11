@@ -193,8 +193,8 @@ function stageRows(frame: HTMLElement) {
 function DemoSwitcher({ demos, active, onActive }: { demos: string[]; active: number; onActive: (index: number) => void }) {
   return (
     <Select value={String(active)} onValueChange={(value) => onActive(Number(value))}>
-      <SelectTrigger size="sm" aria-label="Demo" className="max-w-56 border-transparent hover:bg-accent">
-        <SelectValue>{(value: string) => demos[Number(value)]}</SelectValue>
+      <SelectTrigger size="sm" aria-label="Demo" className="max-w-56 min-w-0 border-transparent hover:bg-accent max-md:max-w-36">
+        <SelectValue className="min-w-0">{(value: string) => <span className="min-w-0 truncate">{demos[Number(value)]}</span>}</SelectValue>
       </SelectTrigger>
       <SelectContent align="end" className="w-auto max-w-80">
         {demos.map((demo, index) => (
@@ -283,8 +283,9 @@ function Workbench({
           )}
         </div>
       </TopRowActions>
-      {/* The stage fills the room under the top row, 80 under it and 40 above the foot. */}
-      <div className="flex flex-1 flex-col pt-10 pb-10">
+      {/* The stage fills the room under the top row, its first line where
+          every page's is (rule 13), and 40 above the foot. */}
+      <div className="flex flex-1 flex-col pb-10">
         <section aria-label="Preview" className="flex min-h-80 flex-1 flex-col text-foreground">
           <div
             ref={frame}
