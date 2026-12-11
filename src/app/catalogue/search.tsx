@@ -3,7 +3,8 @@
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 
-import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@/components/ui/command"
+import { Command, CommandDialog, CommandEmpty, CommandFooter, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@/components/ui/command"
+import { Kbd } from "@/components/ui/kbd"
 import type { CatalogueRow } from "@/catalogue"
 import { resolve } from "../../../packages/cli/bin/resolve.mjs"
 
@@ -112,7 +113,7 @@ function CatalogueSearch({ rows, open, onOpenChange }: { rows: CatalogueRow[]; o
   )
 
   return (
-    <CommandDialog open={open} onOpenChange={change} title="Search" description="Search every piece, block, pattern and page.">
+    <CommandDialog size="lg" open={open} onOpenChange={change} title="Search" description="Search every piece, block, pattern and page.">
       <Command filter={strict}>
         <CommandInput placeholder="Search pieces, blocks and pages" value={query} onValueChange={setQuery} />
         <CommandList>
@@ -149,6 +150,12 @@ function CatalogueSearch({ rows, open, onOpenChange }: { rows: CatalogueRow[]; o
             </CommandGroup>
           ))}
         </CommandList>
+        {/* The keys, for a first visit: move, open, close. */}
+        <CommandFooter className="mx-0 mb-0 gap-x-4">
+          <span className="flex items-center gap-1.5"><Kbd>↑</Kbd><Kbd>↓</Kbd>Move</span>
+          <span className="flex items-center gap-1.5"><Kbd>↵</Kbd>Open</span>
+          <span className="flex items-center gap-1.5"><Kbd>esc</Kbd>Close</span>
+        </CommandFooter>
       </Command>
     </CommandDialog>
   )

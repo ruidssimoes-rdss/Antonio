@@ -289,7 +289,7 @@ function LayoutPage() {
       </SpecSection>
       <SpecRules
         items={[
-          "Every page uses max-w-(--size-page), centred. Never set a page width by hand.",
+          "Every page uses max-w-(--size-page), from the panel's left edge, so its padding holds when the sidebar folds. Never set a page width by hand.",
           "Padding comes from the shell. Pages add none.",
           "md for shell changes, container queries for pieces. Pieces never read the window size.",
           "Below md the sidebar is a Sheet. Nothing else moves off screen.",

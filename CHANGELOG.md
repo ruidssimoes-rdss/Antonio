@@ -2,6 +2,15 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.16.0
+
+11 December 2026
+
+### Updated
+
+- **Command**: `size="lg"` on the dialog makes it `640px` wide with a `40px` field and a taller list; add `CommandFooter` for key hints.
+- **App Shell**: In the sidebar look, the fold button's tooltip opens above the tab, so it no longer covers the breadcrumb.
+
 ## 3.15.0
 
 11 December 2026

@@ -1826,6 +1826,13 @@
      "description": "Classes added to the piece's outer element."
     },
     {
+     "name": "size",
+     "type": "\"default\" | \"lg\"",
+     "required": false,
+     "description": "Added: \"lg\" for a site or app search: 640px wide, a 40 field, a taller list.",
+     "default": "\"default\""
+    },
+    {
      "name": "showCloseButton",
      "type": "boolean",
      "required": false,

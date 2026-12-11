@@ -142,7 +142,8 @@ function ActionButtons({
 // inert and hidden from assistive tech, so nothing in the top row moves when
 // the page's own replace them (the slot hides these once they are in).
 function actionsFor(sections: SiteSection[], pathname: string): "prompt" | "install" | null {
-  if (/^\/library\/[^/]+$/.test(pathname)) return "prompt"
+  // Piece and Motion pages hold their buttons in a row of their own, over the stage.
+  if (/^\/(library|motion)\/[^/]+$/.test(pathname)) return null
   if (/^\/blocks\/[^/]+$/.test(pathname)) return "install"
   const section = sectionOf(sections, pathname)
   if (!section?.pages.some(({ href }) => href === pathname)) return null
@@ -242,9 +243,11 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
       <AppShell
         id="site"
         look="sidebar"
+        // The site's sidebar stays open: no fold button, no Cmd+B.
+        foldable={false}
         // The page column fills the panel's height, so a piece's one stage
         // can too. The panel's padding: 5% of the window, at most 64.
-        className="[--gutter-fluid:var(--gutter-site)] [&_[data-slot=app-shell-top]>div]:mx-auto [&_[data-slot=app-shell-top]>div]:max-w-(--size-page) [&_[data-slot=app-shell-content]:has(>[data-slot=page-column])]:flex-1"
+        className="[--gutter-fluid:var(--gutter-site)] [&_[data-slot=app-shell-top]>div]:mr-auto [&_[data-slot=app-shell-top]>div]:max-w-(--size-page) [&_[data-slot=app-shell-content]:has(>[data-slot=page-column])]:flex-1"
         brand={{ name: "António", mark: (
             <span className="flex size-7 items-center justify-center">
               <AntonioMark />
@@ -299,7 +302,7 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
             {pathname === "/get-started" ? (
               children
             ) : (
-              <div data-slot="page-column" className="mx-auto flex w-full max-w-(--size-page) flex-1 flex-col">
+              <div data-slot="page-column" className="mr-auto flex w-full max-w-(--size-page) flex-1 flex-col">
                 {children}
               </div>
             )}
@@ -323,5 +326,5 @@ function SiteFrame({ sections, crumbs, search, children }: { sections: SiteSecti
   )
 }
 
-export { SiteFrame, TopRowActions, TopRowStartSlot, PageActions }
+export { SiteFrame, TopRowActions, TopRowSlot, TopRowStartSlot, PageActions }
 export type { SiteSection, SiteCrumbs }
