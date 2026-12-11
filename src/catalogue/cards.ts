@@ -124,7 +124,7 @@ const cards: Card[] = [
   { kind: "piece", slug: "file-upload", short: "Drop files to upload them", job: "Forms", pack: "base", layer: "composed", status: "experimental", synonyms: ["dropzone", "upload"] },
   { kind: "piece", slug: "filter-bar", short: "A list's filters as chips", job: "Forms", pack: "base", layer: "composed", status: "stable", pairsWith: ["data-table"] },
   { kind: "piece", slug: "form", short: "A form in fieldsets", job: "Forms", pack: "base", layer: "core", status: "stable", pairsWith: ["field"] },
-  { kind: "piece", slug: "glass-mark", short: "António's mark in dots", job: "Site", pack: "ambient", layer: "composed", status: "stable" },
+  { kind: "piece", slug: "glass-mark", short: "António's mark in dots", job: "Site", pack: "ambient", layer: "composed", status: "experimental" },
   { kind: "piece", slug: "halftone-field", short: "A quiet drifting texture", job: "Site", pack: "ambient", layer: "composed", status: "stable" },
   { kind: "piece", slug: "theme-toggle", short: "Switches Day and Night", job: "Forms", pack: "base", layer: "composed", status: "stable", synonyms: ["dark mode", "light mode"] },
   { kind: "piece", slug: "hold-to-confirm", job: "Forms", pack: "base", layer: "composed", status: "internal", redirectTo: "library/confirm-popover" },

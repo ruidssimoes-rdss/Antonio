@@ -129,6 +129,10 @@ const evenColumns = (kind: MarkKind, pages: string[]): Mark[] =>
 const pageFixes = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-11", release: "3.14.2" }))
 
+// App Shell's sidebar look, 11 Dec 2026, in 3.15.0.
+const sidebarLook = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-11", release: "3.15.0" }))
+
 // The 3.10.0 review fixes, 10 Dec 2026.
 const review310 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-10", release: "3.10.0" }))
@@ -264,6 +268,8 @@ const marks: Mark[] = [
   // 3.14.2: Document Viewer on a narrow aside, Code Block's focus ring,
   // Project page's first view, Glass Mark at rest.
   ...pageFixes("updated", ["library/document-viewer", "library/code-block", "library/glass-mark", "blocks/project-page"]),
+  // 3.15.0: App Shell's sidebar look.
+  ...sidebarLook("updated", ["library/app-shell"]),
 ]
 
 

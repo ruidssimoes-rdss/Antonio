@@ -542,7 +542,7 @@
     "--sheet",
     "--size-aside"
    ],
-   "size": 24806,
+   "size": 25745,
    "synonyms": [
     "layout",
     "sidebar layout",
@@ -3164,7 +3164,7 @@
    "line": "António's mark drawn in dots that the pointer pushes and a press scatters; they spring back into the mark.",
    "short": "António's mark in dots",
    "path": "/library/glass-mark",
-   "status": "stable",
+   "status": "experimental",
    "job": "Site",
    "tags": [],
    "pack": "ambient",
@@ -3177,9 +3177,7 @@
    "pairsWith": [],
    "composedOf": [],
    "usedIn": [],
-   "usedBy": [
-    "site/get-started"
-   ],
+   "usedBy": [],
    "requiresTokens": [
     "--logo-1",
     "--logo-5"
@@ -6820,8 +6818,7 @@
     }
    ],
    "usedBy": [
-    "reading-app/hoje",
-    "site/get-started"
+    "reading-app/hoje"
    ],
    "requiresTokens": [
     "--grain",

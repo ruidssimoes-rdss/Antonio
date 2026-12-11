@@ -1,10 +1,5 @@
 import type { Metadata } from "next"
-import { cn } from "cn"
-
-import { CopyButton } from "@/components/ui/copy-button"
-import { GlassMark } from "@/components/ui/glass-mark"
 import { Link } from "@/components/ui/link"
-import { SplitLayout } from "@/components/ui/split-layout"
 import { PageTransition } from "@/app/page-transition"
 
 import { Commands } from "./commands"
@@ -15,51 +10,26 @@ export const metadata: Metadata = {
   description: "What António is, how to add it to an app and how to point agents at it.",
 }
 
-// The docs home's first screen: two halves on Split Layout, on the panel's
-// own ground (12 in from its edge, 12 apart). Start, the mark on its own,
-// edge to edge. End, what António is and the install for agents and for
-// you, centred. From an 896 panel the halves sit side by side and fill its
-// height; below, they stack.
 // One prompt a coding agent can take from here to a working setup: install,
 // learn António, and read it before building.
 const agentPrompt = `Set up António in this app. Run ${install.setup[0]}, then ${add(["skill"])}. Before you build a screen, read ${siteUrl.replace("https://", "")}/llms.txt and build it from António's pieces.`
 
+// The docs home's first screen: the install for agents and for you, then
+// what it needs, one 400 column centred in the panel.
 function Hero() {
   return (
-    <SplitLayout
-      ground="plain"
-      stackBelow={896}
-      inset={{ start: "none" }}
-      labels={{ start: "Glass Mark", end: "António" }}
-      start={
-        <div className="relative min-h-60 flex-1 overflow-hidden">
-          <GlassMark className="size-full" />
-          <CopyButton value={add(["glass-mark"])} label="Copy the Glass Mark's add command" className="absolute top-3 right-3" />
-        </div>
-      }
-      end={
-        <div className="flex min-w-0 flex-1 flex-col gap-10">
-          <div className="my-auto flex w-full flex-col gap-6">
-            <div className="flex flex-col gap-6">
-              <p className="text-sm text-foreground">A component library for calm product UI.</p>
-              <p className="text-sm text-muted-foreground">Owned code, shared tokens and motion, in Day and Night.</p>
-            </div>
-            <div className="flex flex-col gap-3">
-              <Commands title="Prompt for your agent" lines={[agentPrompt]} prompt className="min-w-0" />
-              <Commands title="Or run it yourself" lines={[...install.setup, install.example]} className="min-w-0" />
-            </div>
-            <div className="flex flex-col gap-2 text-xs text-muted-foreground">
-              <p>
-                <Link href="/get-started/install#requirements">Requirements</Link>: {requirementsLine.replace(/^Needs /, "")}
-              </p>
-              <p>
-                <Link href="/get-started/install">Full install guide</Link>: brand, updates and options
-              </p>
-            </div>
-          </div>
-        </div>
-      }
-    />
+    <div className="mx-auto flex w-full max-w-100 flex-col gap-5">
+      <Commands title="Prompt for your agent" lines={[agentPrompt]} prompt plain className="min-w-0" />
+      <Commands title="Or run it yourself" lines={[...install.setup, install.example]} plain className="min-w-0" />
+      <div className="flex flex-col gap-5 rounded-md border border-border bg-muted p-2.5 text-xs leading-5">
+        <p>
+          <Link href="/get-started/install#requirements" className="font-medium">Requirements</Link>: {requirementsLine.replace(/^Needs /, "")}
+        </p>
+        <p>
+          <Link href="/get-started/install" className="font-medium">Full install guide</Link>: brand, updates and options
+        </p>
+      </div>
+    </div>
   )
 }
 
@@ -68,7 +38,7 @@ function Hero() {
 export default function GetStarted() {
   return (
     <PageTransition>
-      <div data-page-content className="flex h-full min-h-0 w-full flex-1 flex-col">
+      <div data-page-content className="flex w-full flex-col">
         <h1 className="sr-only">Get started</h1>
         <Hero />
       </div>

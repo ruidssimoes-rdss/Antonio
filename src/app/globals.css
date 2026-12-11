@@ -252,6 +252,7 @@
   --size-page-gutters: calc(var(--size-page) + 3rem);
   /* App Shell gutter="fluid": 5% of the window, 24 to 96 (96 at 1920, 72 at 1440). */
   --gutter-fluid: clamp(1.5rem, 5vw, 6rem);
+  --gutter-site: clamp(1.5rem, 5vw, 4rem); /* the site's panel padding: 64 at most */
   --size-library-nav: 262px;
   /* Stages: a piece's workbench and a block's stage are never shorter than
      these, else the window less the header and page head above them
@@ -484,7 +485,7 @@
   --swatch-4: var(--chart-6);
   --swatch-5: var(--chart-7);
   --radius: 0.375rem;
-  --sidebar: #ffffff;
+  --sidebar: var(--antonio-150); /* the Day frame behind the white panel */
   --sidebar-hover: rgb(0 0 0 / 6%);
   --sidebar-foreground: #202020;
   --sidebar-primary: #0d0d0d;

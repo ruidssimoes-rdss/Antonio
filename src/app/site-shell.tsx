@@ -10,15 +10,12 @@ import { AntonioMark } from "@/components/antonio-mark"
 import { SiteMarkMenu } from "@/app/site-mark-menu"
 import { ChangeTag } from "@/components/change-tag"
 import {
-  AwardIcon,
   LayersIcon,
   LibraryIcon,
   MoreHorizontalIcon,
   type IconComponent,
 } from "@/components/icons"
-import { BoxIcon, GitBranchIcon, MotionRingIcon, RocketIcon, RulerIcon } from "@/components/site-icons"
-import { licence, repoUrl } from "@/app/get-started/install"
-import { version } from "../../package.json"
+import { BoxIcon, MotionRingIcon, RocketIcon, RulerIcon } from "@/components/site-icons"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
@@ -176,11 +173,11 @@ function PageActions({ prompt, install }: { prompt?: string; install: string }) 
   )
 }
 
-// The site's frame is App Shell's Strip, as an app would use it: the top
-// strip (the mark, the fold button, the breadcrumb, Search and the theme
-// switch), the six sections as a tree with their pages, folded a rail of
-// their icons with each section's pages on hover, Credits (with the
-// licence) and the source (with the release) at the foot. The
+// The site's frame is App Shell's sidebar look, as an app would use it: the
+// mark, Search and the six sections as a tree with their pages in the
+// sidebar (folded, a rail of their icons with each section's pages on
+// hover), the theme switch at its foot, and the panel's tab (the fold
+// button and the breadcrumb) at the start of its top row. The
 // page's own actions (Copy prompt, Install, the Library's filter) sit in the
 // panel's top row, portalled from the page into its end.
 function SiteShell({ sections, crumbs, search, children }: { sections: SiteSection[]; crumbs: SiteCrumbs; search: CatalogueRow[]; children: ReactNode }) {
@@ -244,8 +241,10 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
     <div className="h-dvh">
       <AppShell
         id="site"
-        // The page column fills the panel's height, so a piece's one stage can too.
-        className="[&_[data-slot=app-shell-content]:has(>[data-slot=page-column])]:flex-1"
+        look="sidebar"
+        // The page column fills the panel's height, so a piece's one stage
+        // can too. The panel's padding: 5% of the window, at most 64.
+        className="[--gutter-fluid:var(--gutter-site)] [&_[data-slot=app-shell-top]>div]:mx-auto [&_[data-slot=app-shell-top]>div]:max-w-(--size-page) [&_[data-slot=app-shell-content]:has(>[data-slot=page-column])]:flex-1"
         brand={{ name: "António", mark: (
             <span className="flex size-7 items-center justify-center">
               <AntonioMark />
@@ -255,27 +254,12 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
         navLabel="Sections"
         breadcrumb={trail || undefined}
         onSearch={() => setSearching(true)}
-        stripEnd={<ThemeToggle />}
-        foot={[
-          {
-            label: "Credits",
-            icon: AwardIcon,
-            href: "/credits",
-            active: pathname === "/credits",
-            count: licence.name,
-          },
-          {
-            label: "Source",
-            icon: GitBranchIcon,
-            href: repoUrl,
-            count: version,
-          },
-        ]}
+        stripEnd={<ThemeToggle className="border border-border bg-sheet" />}
         linkComponent={Link}
         onNavigate={router.push}
         scrollRef={viewport}
         // Get started lays itself out on the whole panel (Split Layout).
-        contentAlign={pathname === "/get-started" ? "fill" : "top"}
+        contentAlign={pathname === "/get-started" ? "center" : "top"}
         // 5% of the window from 768 (96 at 1920, 72 at 1440): the page skeleton's one gutter.
         gutter="fluid"
         // One page skeleton (rule 13): every page has the top row, empty or

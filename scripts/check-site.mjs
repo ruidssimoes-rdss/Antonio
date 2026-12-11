@@ -123,7 +123,7 @@ function probe() {
   }
 
   for (const trail of document.querySelectorAll("[data-slot=breadcrumb-list]")) {
-    if (shown(trail) && site(trail) && trail.closest("[data-slot=app-shell-strip]") && trail.getBoundingClientRect().height > 24) problems.push(`the breadcrumb runs onto ${Math.round(trail.getBoundingClientRect().height / 16)} lines`)
+    if (shown(trail) && site(trail) && trail.closest("[data-slot=app-shell-strip],[data-slot=app-shell-tab]") && trail.getBoundingClientRect().height > 24) problems.push(`the breadcrumb runs onto ${Math.round(trail.getBoundingClientRect().height / 16)} lines`)
   }
 
   for (const el of document.querySelectorAll("body *")) {
