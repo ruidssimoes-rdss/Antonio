@@ -107,7 +107,6 @@
     "@antonio/slider",
     "@antonio/spinner",
     "@antonio/split-layout",
-    "@antonio/split-view",
     "@antonio/stat-card",
     "@antonio/status-dot",
     "@antonio/stepper",
@@ -133,6 +132,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "3.11.0"
+    "release": "3.12.0"
   }
 }

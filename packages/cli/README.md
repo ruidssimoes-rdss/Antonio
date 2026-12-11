@@ -74,6 +74,23 @@ António's own files and brand.css are left out of the theme rules, and so are t
 
 `--json` gives every finding with its rule, fix and place, for agents and scripts. `--all` lists every finding instead of the first eight of each rule. The composition rules read the code with the app's own TypeScript; without it in node_modules they are skipped, and the check says so.
 
+## Find the piece for a job
+
+```sh
+npx antonio-ui resolve "pick a date range"
+npx antonio-ui resolve "let people choose a country" --json
+```
+
+Say what the screen has to do. It gives the piece that answers, why, the runner-up and how to add it, the same answer as https://www.antonio-ui.com/resolve and the same every time. When a nearby ask belongs to another piece, the reason says so: a long or searchable list gets Combobox over Select.
+
+## Give agents António
+
+```sh
+npx antonio-ui mcp
+```
+
+Runs António as an MCP server for agents and app builders, with three tools: `resolve` (an ask to a piece, with the reason and the runner-up), `example` (a piece's page as Markdown: when to use it, its code, its props) and `install` (adds pieces to the app, with the same care as `add`). In an agent's MCP settings, the command is `npx` with the arguments `antonio-ui mcp`.
+
 ## See what António has
 
 ```sh

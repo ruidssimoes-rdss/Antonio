@@ -5,12 +5,15 @@ import { useState } from "react"
 
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@/components/ui/command"
 import type { CatalogueRow } from "@/catalogue"
+import { resolve } from "../../../packages/cli/bin/resolve.mjs"
 
 // The site's Search (Cmd K): the sections, then every live piece, block,
 // pattern, foundation and Motion page from the catalogue. A row matches on
 // its name, its line and the other words people use for it ("modal" finds
 // Dialog). With nothing typed, the pages opened last come first, kept in
-// this browser only.
+// this browser only. With an ask typed ("pick a date range"), the piece that
+// answers it comes first, worked out by the same resolver as /resolve and
+// the installer, with the piece it was picked over.
 const pages: { href: string; name: string }[] = [
   { href: "/catalogue", name: "Catalogue" },
   { href: "/packs", name: "Packs" },
@@ -73,6 +76,10 @@ function CatalogueSearch({ rows, open, onOpenChange }: { rows: CatalogueRow[]; o
   const byPath = new Map(rows.map((item) => [item.path, item]))
   const recentRows = recent.map((href) => byPath.get(href)).filter((item): item is CatalogueRow => Boolean(item))
 
+  // The piece that answers the ask, once there are a few letters to go on.
+  const answer = query.trim().length >= 3 ? resolve({ items: rows }, query) : null
+  const best = answer && byPath.get(new URL(answer.piece.page).pathname)
+
   const row = (item: CatalogueRow, prefix = "") => (
     <CommandItem
       key={`${prefix}${item.kind}-${item.slug}`}
@@ -94,7 +101,21 @@ function CatalogueSearch({ rows, open, onOpenChange }: { rows: CatalogueRow[]; o
       <Command>
         <CommandInput placeholder="Search pieces, blocks and pages" value={query} onValueChange={setQuery} />
         <CommandList>
-          <CommandEmpty>Nothing matches that. Try what it does, as in “pick a date”.</CommandEmpty>
+          {!best && <CommandEmpty>Nothing matches that. Try what it does, as in “pick a date”.</CommandEmpty>}
+          {best && (
+            <CommandGroup heading="Best match" className={quietHeading} forceMount>
+              <CommandItem
+                value={`best ${best.name}`}
+                forceMount
+                data-href={best.path}
+                onSelect={() => go(best.path)}
+                className="flex-col items-start gap-0.5 py-2"
+              >
+                <span>{best.name}</span>
+                <span className="text-xs text-muted-foreground">{answer.reason.replace(/^It answers /, "For ")}</span>
+              </CommandItem>
+            </CommandGroup>
+          )}
           {!query && recentRows.length > 0 && (
             <CommandGroup heading="Recent" className={quietHeading}>
               {recentRows.map((item) => row(item, "recent "))}

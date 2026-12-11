@@ -2,6 +2,20 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.12.0
+
+11 December 2026
+
+### New
+
+- **Resolve**: Say what a screen has to do and get the piece that answers it, why, and the runner-up: `/resolve?intent=pick a date range`, or `npx antonio-ui resolve "pick a date range"`. The same ask gets the same piece every time. Pick rules say when a nearby ask belongs elsewhere: a long or searchable list gets Combobox over Select, a destructive confirm gets Alert Dialog over Dialog.
+- **MCP server**: `npx antonio-ui mcp` gives agents three tools: `resolve`, `example` (a piece's page as Markdown) and `install`.
+
+### Updated
+
+- **Search**: An ask typed in Search shows its best match first, with the piece it was picked over.
+- **/llms.txt, agent skill**: A Pick by intent list: each piece, the asks it answers and when to use another.
+
 ## 3.11.0
 
 11 December 2026

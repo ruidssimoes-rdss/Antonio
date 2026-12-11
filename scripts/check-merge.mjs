@@ -1,6 +1,7 @@
 // Before a merge, in one command: npm run check:merge (or with a port,
 // npm run check:merge -- 3290). Runs the lint (ESLint and the rules check),
-// the installer's check command against its test app,
+// the installer's tests (its check command against its test app, and
+// the resolver against the catalogue's asks),
 // the production build (which writes the API snapshot and stops on a removed
 // prop, and writes the route types the type check reads, so it works on a
 // cleared .next), the type check, then starts the built site, runs the
@@ -22,7 +23,7 @@ function step(name, command, args) {
 }
 
 step("lint and rules", "npm", ["run", "lint"])
-step("installer check test", "node", ["--test", "packages/cli/test/check.test.mjs"])
+step("installer tests", "node", ["--test", "packages/cli/test/check.test.mjs", "packages/cli/test/resolve.test.mjs"])
 step("build", "npm", ["run", "build"])
 step("type check", "npx", ["tsc", "--noEmit"])
 

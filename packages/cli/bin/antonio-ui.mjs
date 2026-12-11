@@ -10,6 +10,10 @@
 //                                  changed since, says what changed, and updates
 //                                  the ones the app did not edit. --check only
 //                                  looks; --yes skips the question.
+//   antonio-ui resolve "<ask>"     the piece that answers an ask, why, the
+//                                  runner-up and how to add it.
+//   antonio-ui mcp                 António as an MCP server on stdio: resolve,
+//                                  example and install.
 //   antonio-ui list [job|pack]     prints the catalogue by job: core, stable,
 //                                  experimental. --json for agents.
 //   antonio-ui add pack <name>     adds every piece and block in a pack.
@@ -39,6 +43,10 @@ import { createRequire } from "node:module"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { createInterface } from "node:readline/promises"
+import { createInterface as lines } from "node:readline"
+import { fileURLToPath } from "node:url"
+
+import { resolve as resolveAsk } from "./resolve.mjs"
 
 const installer = "shadcn@4.23.1"
 // ANTONIO_REGISTRY_URL points the installer at another copy of the site,
@@ -1694,6 +1702,111 @@ async function usage() {
   for (const line of wrapped("", `To tell António which pieces this app uses, copy ${file} into António as src/catalogue/usage/${app}.json.`, 2)) say(line)
 }
 
+// ---------- resolve and the MCP server ----------
+
+// antonio-ui resolve "<ask>": the piece that answers it, why, the
+// runner-up, and how to add it. The same answer the site's /resolve gives.
+async function resolveCommand(ask, { json }) {
+  if (!ask) stop('Say what the screen has to do, like: antonio-ui resolve "pick a date range"')
+  const catalogue = await fetchCatalogue({ needed: true })
+  const answer = resolveAsk(catalogue, ask, { site })
+  if (json) {
+    console.log(JSON.stringify(answer ?? { ask, piece: null }, null, 2))
+    process.exit(answer ? 0 : 1)
+  }
+  if (!answer) {
+    say(`Nothing in António answers "${ask}" yet. If an app needs it, log it as a gap.`)
+    process.exit(1)
+  }
+  say(`${answer.piece.name}${answer.piece.status === "experimental" ? " (experimental)" : ""}\n`)
+  for (const line of wrapped("", answer.reason, 2)) say(line)
+  if (answer.runnerUp) step(`Runner-up: ${answer.runnerUp.name}.`)
+  say("")
+  step(answer.piece.install)
+  step(`Example: ${answer.piece.example}`)
+}
+
+// antonio-ui mcp: António as an MCP server on stdio, for agents and app
+// builders. Three tools: resolve (an ask to a piece, with the reason and
+// the runner-up), example (a piece's page as Markdown: what it is for, its
+// code and props) and install (adds pieces to the app the server runs in).
+// No dependencies: the protocol is JSON lines on stdin and stdout.
+async function mcp() {
+  const version = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "package.json"), "utf8")).version
+  const tools = [
+    {
+      name: "resolve",
+      description: "Find the António piece or block for what a screen has to do, like 'pick a date range' or 'confirm a destructive action'. Returns the piece, why it fits, the runner-up, its install command and where its example is. Same ask, same answer, every time.",
+      inputSchema: { type: "object", properties: { ask: { type: "string", description: "What the UI has to do, in plain words." } }, required: ["ask"] },
+    },
+    {
+      name: "example",
+      description: "An António piece or block's page as Markdown: when to use it, its code and its props. Name it as the catalogue does: date-picker, alert-dialog, sign-in.",
+      inputSchema: { type: "object", properties: { name: { type: "string" } }, required: ["name"] },
+    },
+    {
+      name: "install",
+      description: "Add António pieces or blocks to the app this server runs in (npx antonio-ui add). It never replaces a file that is not António's or one the app edited. An archived name adds its replacement.",
+      inputSchema: { type: "object", properties: { names: { type: "array", items: { type: "string" }, minItems: 1 } }, required: ["names"] },
+    },
+  ]
+  const text = (value, isError = false) => ({ content: [{ type: "text", text: typeof value === "string" ? value : JSON.stringify(value, null, 2) }], ...(isError && { isError: true }) })
+  async function call(name, args = {}) {
+    if (name === "resolve") {
+      const catalogue = await fetchCatalogue()
+      if (!catalogue) return text(`Could not read António's catalogue at ${site}/catalogue.json.`, true)
+      const answer = resolveAsk(catalogue, String(args.ask ?? ""), { site })
+      return answer ? text(answer) : text(`Nothing in António answers "${args.ask}" yet. Build it from core pieces and log the gap.`, true)
+    }
+    if (name === "example") {
+      const catalogue = await fetchCatalogue()
+      const item = catalogue?.items.find((i) => (i.kind === "piece" || i.kind === "block") && (i.slug === args.name || i.aliases.some((alias) => alias.split("/").pop() === args.name)))
+      if (!item) return text(`There is no António piece or block called "${args.name}". Use resolve to find one.`, true)
+      try {
+        const response = await fetch(`${site}${item.status === "archived" && item.supersededBy ? item.path.replace(item.slug, item.supersededBy) : item.path}.md`)
+        if (!response.ok) return text(`António's site answered ${response.status} for ${item.name}'s page.`, true)
+        return text(await response.text())
+      } catch (error) {
+        return text(`Could not reach António's site: ${error.message}`, true)
+      }
+    }
+    if (name === "install") {
+      const names = Array.isArray(args.names) ? args.names.map(String).filter((n) => /^[a-z0-9@/-]+$/.test(n)) : []
+      if (!names.length) return text("Name the pieces to add, like [\"date-picker\"].", true)
+      const result = await new Promise((done) => {
+        const child = spawn(process.execPath, [fileURLToPath(import.meta.url), "add", ...names], { cwd: root, env: process.env })
+        let output = ""
+        child.stdout.on("data", (chunk) => (output += chunk))
+        child.stderr.on("data", (chunk) => (output += chunk))
+        child.on("close", (code) => done({ code, output }))
+      })
+      return text(result.output.trim() || `antonio-ui add ended with ${result.code}`, result.code !== 0)
+    }
+    return null
+  }
+  const send = (message) => process.stdout.write(`${JSON.stringify({ jsonrpc: "2.0", ...message })}\n`)
+  for await (const line of lines({ input: process.stdin })) {
+    if (!line.trim()) continue
+    let message
+    try {
+      message = JSON.parse(line)
+    } catch {
+      send({ id: null, error: { code: -32700, message: "Parse error" } })
+      continue
+    }
+    const { id, method, params } = message
+    if (id === undefined) continue // a notification
+    if (method === "initialize") send({ id, result: { protocolVersion: params?.protocolVersion ?? "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "antonio", version } } })
+    else if (method === "ping") send({ id, result: {} })
+    else if (method === "tools/list") send({ id, result: { tools } })
+    else if (method === "tools/call") {
+      const result = await call(params?.name, params?.arguments)
+      if (result) send({ id, result })
+      else send({ id, error: { code: -32602, message: `Unknown tool: ${params?.name}` } })
+    } else send({ id, error: { code: -32601, message: `Method not found: ${method}` } })
+  }
+}
+
 // ---------- main ----------
 
 const help = `António
@@ -1709,6 +1822,8 @@ const help = `António
   antonio-ui check                Read this app against António's rules: where it breaks them, and the fix.
   antonio-ui check <path...>      The same for some folders or files only.
   antonio-ui check --usage        Write antonio-usage.json: which António pieces each screen uses.
+  antonio-ui resolve "<ask>"      Which piece answers what the screen has to do, and why. --json for agents.
+  antonio-ui mcp                  Run António as an MCP server for agents: resolve, example and install.
   antonio-ui list [job or pack]   What António has, by job: which are core and which experimental.
   antonio-ui add pack <name>      Add a pack: every piece and block for one kind of app, like: add pack reading
 
@@ -1733,6 +1848,8 @@ else if (command === "add") {
   await add(names, replace)
 } else if (command === "update") await update(names, { replace, yes, check })
 else if (command === "check" && rest.includes("--usage")) await usage()
+else if (command === "resolve") await resolveCommand(rest.filter((arg) => !arg.startsWith("--")).join(" "), { json: rest.includes("--json") })
+else if (command === "mcp") await mcp()
 else if (command === "list") await listCatalogue(names, { json: rest.includes("--json") })
 else if (command === "check") await checkApp(names, { json: rest.includes("--json"), all: rest.includes("--all") })
 else {

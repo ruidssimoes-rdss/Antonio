@@ -11,6 +11,17 @@ import { built, jobs, packs } from "@/catalogue"
 function llms() {
   // Pieces or blocks by job, stable first; experimental ones listed apart,
   // as they work but no real screen uses them yet.
+  // Each piece and block with its asks, and the pick rules that send a
+  // nearby ask elsewhere.
+  const byIntent = () =>
+    built
+      .filter((item) => item.intents?.length)
+      .map((item) => {
+        const rules = (item.notFor ?? []).map((rule) => `when ${rule.when}, ${built.find((i) => i.kind === item.kind && i.slug === rule.use)?.name ?? rule.use}`)
+        return `- ${item.name}: ${item.intents!.join("; ")}.${rules.length ? ` Not for: ${rules.join("; ")}.` : ""}`
+      })
+      .join("\n")
+
   const byJob = (kind: "piece" | "block") => {
     const line = (item: (typeof built)[number]) => `- [${item.name}](${siteUrl}${item.path}.md): ${item.line}`
     const stable = jobs
@@ -133,6 +144,12 @@ The ${rules.length} composition rules, each with a check that passes or fails, l
 Every piece and block below is in the Catalogue, by job (${jobs.join(", ")}), pack and status: ${siteUrl}/catalogue. As data, with what each is made of, what uses it and what to use instead: ${siteUrl}/catalogue.json. Core pieces are the ones every screen is built from; stable ones are used by a real screen; experimental ones work but are not proven yet.
 
 Packs, each added with one command (\`${add(["pack", "<name>"])}\`): ${packs.filter(({ slug }) => slug !== "base").map(({ slug, line }) => `${slug} (${line.replace(/\.$/, "")})`).join("; ")}.
+
+## Pick by intent
+
+Start from what the screen has to do. Each line is a piece, the asks it answers, and when a nearby ask belongs to another piece. The same answers, one ask at a time, with the reason and the runner-up: ${siteUrl}/resolve?intent=pick%20a%20date%20range (or \`npx antonio-ui resolve "pick a date range"\`).
+
+${byIntent()}
 
 ## Library
 

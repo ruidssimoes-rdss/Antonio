@@ -90,7 +90,12 @@
     "disclosure",
     "collapse",
     "faq"
-   ]
+   ],
+   "intents": [
+    "show questions that open to answers",
+    "stack of collapsible sections"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -131,7 +136,12 @@
    ],
    "requiresTokens": [],
    "size": 1347,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "act on selected rows",
+    "bulk actions on a list"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -172,7 +182,12 @@
     "--size-focus"
    ],
    "size": 6895,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "show daily activity as a heat map",
+    "streak calendar"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -211,6 +226,22 @@
     "callout",
     "notice",
     "inline message"
+   ],
+   "intents": [
+    "show a message box on the page",
+    "warn about a problem on the page"
+   ],
+   "notFor": [
+    {
+     "when": "it spans the whole page or app as a notice",
+     "signals": [
+      "banner",
+      "full width",
+      "site wide",
+      "announcement"
+     ],
+     "use": "banner"
+    }
    ]
   },
   {
@@ -260,6 +291,24 @@
     "confirm",
     "are you sure",
     "destructive confirm"
+   ],
+   "intents": [
+    "confirm a destructive action",
+    "ask yes or no before deleting",
+    "are you sure prompt",
+    "delete confirmation"
+   ],
+   "notFor": [
+    {
+     "when": "a small ask right next to the button is enough",
+     "signals": [
+      "inline",
+      "next to",
+      "small",
+      "beside the button"
+     ],
+     "use": "confirm-popover"
+    }
    ]
   },
   {
@@ -489,7 +538,12 @@
     "sidebar layout",
     "frame",
     "dashboard layout"
-   ]
+   ],
+   "intents": [
+    "lay out an app with a sidebar and panel",
+    "app frame with navigation"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -644,7 +698,11 @@
    "synonyms": [
     "profile picture",
     "initials"
-   ]
+   ],
+   "intents": [
+    "show a person's picture or initials"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -744,6 +802,21 @@
     "pill",
     "label",
     "status"
+   ],
+   "intents": [
+    "show a status label",
+    "tag next to a name",
+    "count next to an item"
+   ],
+   "notFor": [
+    {
+     "when": "a dot is enough",
+     "signals": [
+      "dot",
+      "online"
+     ],
+     "use": "status-dot"
+    }
    ]
   },
   {
@@ -778,7 +851,12 @@
    "synonyms": [
     "announcement",
     "site notice"
-   ]
+   ],
+   "intents": [
+    "show a notice across the whole page",
+    "announcement bar"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -947,7 +1025,12 @@
     "trail",
     "breadcrumbs",
     "path"
-   ]
+   ],
+   "intents": [
+    "show where a page sits",
+    "trail of parent pages"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -1265,7 +1348,14 @@
     "--radius-md"
    ],
    "size": 1792,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "start an action",
+    "submit a form",
+    "add a primary action to a page",
+    "icon only button"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -1299,7 +1389,12 @@
    "usedBy": [],
    "requiresTokens": [],
    "size": 1283,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "join related buttons into one control",
+    "split button with a menu"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -1347,8 +1442,23 @@
    ],
    "size": 2537,
    "synonyms": [
-    "date",
-    "month"
+    "month grid",
+    "date grid"
+   ],
+   "intents": [
+    "show a month grid to pick dates",
+    "pick a range of dates on a calendar"
+   ],
+   "notFor": [
+    {
+     "when": "it sits in a form as a field",
+     "signals": [
+      "field",
+      "form",
+      "input"
+     ],
+     "use": "date-picker"
+    }
    ]
   },
   {
@@ -1435,7 +1545,11 @@
    ],
    "requiresTokens": [],
    "size": 2811,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "group one thing on a surface with a title"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -1464,7 +1578,11 @@
    "usedBy": [],
    "requiresTokens": [],
    "size": 1765,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "show slides people swipe through"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -1530,7 +1648,12 @@
    "synonyms": [
     "graph",
     "plot"
-   ]
+   ],
+   "intents": [
+    "show a chart",
+    "bar or line chart of numbers"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -1579,6 +1702,24 @@
    "synonyms": [
     "tick",
     "check"
+   ],
+   "intents": [
+    "turn one option on or off in a form",
+    "pick several options from a list",
+    "agree to terms"
+   ],
+   "notFor": [
+    {
+     "when": "a setting takes effect straight away",
+     "signals": [
+      "setting",
+      "instantly",
+      "immediately",
+      "straight away",
+      "preference"
+     ],
+     "use": "switch"
+    }
    ]
   },
   {
@@ -1628,7 +1769,11 @@
    "synonyms": [
     "snippet",
     "pre"
-   ]
+   ],
+   "intents": [
+    "show code with a copy button"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -1666,7 +1811,11 @@
    "synonyms": [
     "disclosure",
     "expand"
-   ]
+   ],
+   "intents": [
+    "show or hide extra content"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -1723,6 +1872,23 @@
     "typeahead",
     "searchable select",
     "multi select"
+   ],
+   "intents": [
+    "pick from a long list by typing",
+    "searchable select",
+    "autocomplete a value",
+    "pick several options with search",
+    "pick a country from a long list"
+   ],
+   "notFor": [
+    {
+     "when": "the list is short and fixed (under about 10 options)",
+     "signals": [
+      "short",
+      "few"
+     ],
+     "use": "select"
+    }
    ]
   },
   {
@@ -1801,7 +1967,12 @@
     "command palette",
     "cmd k",
     "spotlight"
-   ]
+   ],
+   "intents": [
+    "search commands and destinations",
+    "command palette list"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -1843,7 +2014,11 @@
    "usedBy": [],
    "requiresTokens": [],
    "size": 768,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "confirm a delete next to its button"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -1895,7 +2070,11 @@
    "size": 1592,
    "synonyms": [
     "right click menu"
-   ]
+   ],
+   "intents": [
+    "open a menu on right click"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -1983,7 +2162,12 @@
    ],
    "requiresTokens": [],
    "size": 1403,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "copy a value to the clipboard",
+    "copy a command"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -2135,7 +2319,14 @@
     "datagrid",
     "spreadsheet",
     "sortable table"
-   ]
+   ],
+   "intents": [
+    "sortable table",
+    "sort and filter a table",
+    "select rows in a table",
+    "table with pagination"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -2186,6 +2377,33 @@
    "synonyms": [
     "date range",
     "calendar field"
+   ],
+   "intents": [
+    "pick a date",
+    "pick a date range",
+    "date field with presets"
+   ],
+   "notFor": [
+    {
+     "when": "the ask is a report period: a month, quarter or year",
+     "signals": [
+      "month",
+      "quarter",
+      "year",
+      "period",
+      "report"
+     ],
+     "use": "period-picker"
+    },
+    {
+     "when": "it is a time of day",
+     "signals": [
+      "time",
+      "hour",
+      "minute"
+     ],
+     "use": "time-picker"
+    }
    ]
   },
   {
@@ -2210,7 +2428,11 @@
    "usedBy": [],
    "requiresTokens": [],
    "size": 3269,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "show where rows fall in time and narrow them"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -2267,7 +2489,11 @@
     "key value",
     "details",
     "properties"
-   ]
+   ],
+   "intents": [
+    "show a record's fields as label and value"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -2334,6 +2560,37 @@
    "synonyms": [
     "modal",
     "window"
+   ],
+   "intents": [
+    "open a window over the page for a short task",
+    "modal with a form",
+    "show a popup window"
+   ],
+   "notFor": [
+    {
+     "when": "it asks before something that can't be undone",
+     "signals": [
+      "delete",
+      "destroy",
+      "destructive",
+      "remove",
+      "irreversible",
+      "cannot be undone",
+      "confirm",
+      "are you sure"
+     ],
+     "use": "alert-dialog"
+    },
+    {
+     "when": "the task is long or sits beside the page",
+     "signals": [
+      "side panel",
+      "from the side",
+      "long form",
+      "beside"
+     ],
+     "use": "sheet"
+    }
    ]
   },
   {
@@ -2379,7 +2636,11 @@
     "--success"
    ],
    "size": 1768,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "show what changed between two texts"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -2425,7 +2686,12 @@
    ],
    "requiresTokens": [],
    "size": 3767,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "show a scanned document",
+    "view a PDF page"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -2455,7 +2721,12 @@
    "size": 2808,
    "synonyms": [
     "bottom sheet"
-   ]
+   ],
+   "intents": [
+    "bottom sheet on a phone",
+    "panel that swipes down to close"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -2520,6 +2791,24 @@
     "empty state",
     "no data",
     "zero state"
+   ],
+   "intents": [
+    "show that there is nothing here yet",
+    "no results message",
+    "first run message"
+   ],
+   "notFor": [
+    {
+     "when": "the content failed to load or doesn't exist",
+     "signals": [
+      "error",
+      "failed",
+      "broken",
+      "not found",
+      "404"
+     ],
+     "use": "error-state"
+    }
    ]
   },
   {
@@ -2568,7 +2857,12 @@
     "404",
     "not found",
     "failed"
-   ]
+   ],
+   "intents": [
+    "show that content failed to load",
+    "page not found"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -2645,7 +2939,13 @@
    ],
    "requiresTokens": [],
    "size": 2670,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "label input and error text together",
+    "show a validation error under a field",
+    "help text under a field"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -2687,7 +2987,13 @@
    "synonyms": [
     "dropzone",
     "upload"
-   ]
+   ],
+   "intents": [
+    "upload files",
+    "drop files to upload",
+    "attach a file"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -2755,7 +3061,12 @@
     "--size-row"
    ],
    "size": 8464,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "filter a list with chips",
+    "show active filters"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -2781,7 +3092,13 @@
    "usedBy": [],
    "requiresTokens": [],
    "size": 613,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "build a form with sections",
+    "group fields into fieldsets",
+    "show errors on submit"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -2913,7 +3230,11 @@
    "synonyms": [
     "dark mode",
     "light mode"
-   ]
+   ],
+   "intents": [
+    "switch between light and dark mode"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -3007,7 +3328,12 @@
    "synonyms": [
     "preview card",
     "profile card"
-   ]
+   ],
+   "intents": [
+    "preview details on hover",
+    "show a profile on hover"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -3187,7 +3513,11 @@
     "--size-thumb"
    ],
    "size": 1875,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "compare before and after images"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -3223,7 +3553,12 @@
    ],
    "requiresTokens": [],
    "size": 1847,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "edit text where it sits",
+    "rename in place"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -3317,7 +3652,50 @@
    ],
    "requiresTokens": [],
    "size": 608,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "type a single line of text",
+    "text field",
+    "enter an email or name"
+   ],
+   "notFor": [
+    {
+     "when": "the text runs to several lines",
+     "signals": [
+      "multiline",
+      "paragraph",
+      "several lines",
+      "comment",
+      "long text"
+     ],
+     "use": "textarea"
+    },
+    {
+     "when": "it is a password",
+     "signals": [
+      "password"
+     ],
+     "use": "password-input"
+    },
+    {
+     "when": "it is a number with steps, limits or a currency",
+     "signals": [
+      "number",
+      "amount",
+      "currency",
+      "quantity",
+      "price"
+     ],
+     "use": "number-field"
+    },
+    {
+     "when": "it searches a list or the app",
+     "signals": [
+      "search"
+     ],
+     "use": "search-input"
+    }
+   ]
   },
   {
    "kind": "piece",
@@ -3443,7 +3821,13 @@
    ],
    "requiresTokens": [],
    "size": 1743,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "put an icon or button inside a text field",
+    "field with a prefix or suffix",
+    "label inside the field"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -3471,7 +3855,12 @@
     "one time code",
     "2fa",
     "verification code"
-   ]
+   ],
+   "intents": [
+    "enter a one time code",
+    "verification code"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -3525,7 +3914,11 @@
     "--size-row"
    ],
    "size": 2809,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "edit a record's properties in a panel"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -3585,7 +3978,11 @@
     "--size-row-lg"
    ],
    "size": 1703,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "show a row with icon title and actions"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -3649,9 +4046,13 @@
    "requiresTokens": [],
    "size": 396,
    "synonyms": [
-    "shortcut",
-    "key"
-   ]
+    "key cap",
+    "keyboard key"
+   ],
+   "intents": [
+    "show a keyboard shortcut"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -3709,7 +4110,11 @@
    ],
    "requiresTokens": [],
    "size": 302,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "name a form control"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -3747,7 +4152,12 @@
    ],
    "requiresTokens": [],
    "size": 1781,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "show an image full size",
+    "view photos one by one"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -3807,7 +4217,12 @@
    ],
    "requiresTokens": [],
    "size": 973,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "link to another page",
+    "external link"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -3962,6 +4377,31 @@
     "actions menu",
     "kebab",
     "more menu"
+   ],
+   "intents": [
+    "open a list of actions from a button",
+    "more actions menu",
+    "dropdown menu of actions"
+   ],
+   "notFor": [
+    {
+     "when": "it opens on right click over an area",
+     "signals": [
+      "right click",
+      "long press",
+      "context"
+     ],
+     "use": "context-menu"
+    },
+    {
+     "when": "it picks a value rather than running an action",
+     "signals": [
+      "value",
+      "choose a value",
+      "pick a value"
+     ],
+     "use": "select"
+    }
    ]
   },
   {
@@ -4028,7 +4468,12 @@
    ],
    "requiresTokens": [],
    "size": 1109,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "show a chat message",
+    "one turn in a conversation"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -4096,7 +4541,12 @@
    "usedBy": [],
    "requiresTokens": [],
    "size": 1558,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "show how much of a quota is used",
+    "storage used"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -4249,7 +4699,11 @@
    "usedBy": [],
    "requiresTokens": [],
    "size": 3213,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "show notifications in a bell menu"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -4287,7 +4741,13 @@
    "synonyms": [
     "stepper input",
     "quantity"
-   ]
+   ],
+   "intents": [
+    "enter a number with steppers",
+    "enter an amount of money",
+    "enter a percentage"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -4520,7 +4980,11 @@
     "--text-page-title--line-height"
    ],
    "size": 2949,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "top of a page with title and actions"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -4636,7 +5100,12 @@
     "--muted"
    ],
    "size": 12482,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "show a long read as pages",
+    "book reader"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -4732,7 +5201,11 @@
    "synonyms": [
     "pager",
     "pages"
-   ]
+   ],
+   "intents": [
+    "move between pages of a long list"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -4772,7 +5245,13 @@
    ],
    "requiresTokens": [],
    "size": 1582,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "enter a password",
+    "show or hide a password",
+    "password strength hint"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -4823,7 +5302,12 @@
    ],
    "requiresTokens": [],
    "size": 4538,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "pick a report period",
+    "step through months or quarters"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -4899,6 +5383,21 @@
    "synonyms": [
     "flyout",
     "bubble"
+   ],
+   "intents": [
+    "open a small panel next to a button",
+    "show a small form next to a button"
+   ],
+   "notFor": [
+    {
+     "when": "it only explains a control in a few words",
+     "signals": [
+      "label",
+      "hint",
+      "explain"
+     ],
+     "use": "tooltip"
+    }
    ]
   },
   {
@@ -4938,6 +5437,23 @@
    "synonyms": [
     "progress bar",
     "loading bar"
+   ],
+   "intents": [
+    "show how far a task has got",
+    "progress bar"
+   ],
+   "notFor": [
+    {
+     "when": "it shows how much of a quota or storage is used",
+     "signals": [
+      "quota",
+      "storage",
+      "usage",
+      "used",
+      "limit"
+     ],
+     "use": "meter"
+    }
    ]
   },
   {
@@ -4986,7 +5502,12 @@
    "synonyms": [
     "composer",
     "chat input"
-   ]
+   ],
+   "intents": [
+    "chat composer for an assistant",
+    "type a prompt"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -5017,7 +5538,11 @@
     "--destructive"
    ],
    "size": 10750,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "show what an assistant is doing right now"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -5050,7 +5575,12 @@
     "markdown",
     "rich text",
     "article"
-   ]
+   ],
+   "intents": [
+    "render markdown",
+    "show formatted long text"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -5084,7 +5614,12 @@
    ],
    "requiresTokens": [],
    "size": 1101,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "pick one option with all options visible",
+    "choose one of a few labelled options"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -5119,7 +5654,12 @@
    "size": 1278,
    "synonyms": [
     "stars"
-   ]
+   ],
+   "intents": [
+    "give a score out of five",
+    "star rating"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -5171,7 +5711,11 @@
    "synonyms": [
     "split pane",
     "splitter"
-   ]
+   ],
+   "intents": [
+    "panels with a draggable divider"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -5248,7 +5792,11 @@
    "usedBy": [],
    "requiresTokens": [],
    "size": 938,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "scroll a box with its own scrollbar"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -5418,7 +5966,12 @@
    "synonyms": [
     "search field",
     "search bar"
-   ]
+   ],
+   "intents": [
+    "search a list",
+    "search field with clear button"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -5493,7 +6046,13 @@
    "synonyms": [
     "toggle buttons",
     "view switch"
-   ]
+   ],
+   "intents": [
+    "switch between a few views or modes",
+    "pick exactly one of two to five options on one track",
+    "pick a size small medium or large"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -5574,6 +6133,41 @@
     "dropdown",
     "picker",
     "choose one"
+   ],
+   "intents": [
+    "pick one option from a list",
+    "dropdown to choose a value",
+    "choose one from a short list"
+   ],
+   "notFor": [
+    {
+     "when": "the list is long (more than about 10 options) or loads as people type",
+     "signals": [
+      "many",
+      "long list",
+      "searchable",
+      "search",
+      "type to filter",
+      "async",
+      "load",
+      "filter",
+      "hundreds",
+      "countries"
+     ],
+     "use": "combobox"
+    },
+    {
+     "when": "two to four options should all stay in view",
+     "signals": [
+      "visible",
+      "in view",
+      "handful",
+      "two",
+      "three",
+      "four"
+     ],
+     "use": "radio-group"
+    }
    ]
   },
   {
@@ -5673,7 +6267,11 @@
    ],
    "requiresTokens": [],
    "size": 746,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "divide content with a line"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -5736,6 +6334,22 @@
     "side panel",
     "slide over",
     "off canvas"
+   ],
+   "intents": [
+    "slide in a panel from the side",
+    "show details in a side panel"
+   ],
+   "notFor": [
+    {
+     "when": "a phone bottom sheet that swipes down to close",
+     "signals": [
+      "phone",
+      "mobile",
+      "swipe",
+      "bottom sheet"
+     ],
+     "use": "drawer"
+    }
    ]
   },
   {
@@ -5775,7 +6389,11 @@
     "--size-row"
    ],
    "size": 2516,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "list keyboard shortcuts"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -5870,7 +6488,12 @@
     "placeholder",
     "shimmer",
     "loading"
-   ]
+   ],
+   "intents": [
+    "show a placeholder while content loads",
+    "loading placeholder"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -5915,7 +6538,13 @@
    "size": 6607,
    "synonyms": [
     "range"
-   ]
+   ],
+   "intents": [
+    "pick a value on a track",
+    "pick a range between two values",
+    "volume or price range"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -5980,6 +6609,23 @@
    "synonyms": [
     "loader",
     "loading"
+   ],
+   "intents": [
+    "show that something is loading",
+    "loading indicator"
+   ],
+   "notFor": [
+    {
+     "when": "the shape of the content is known while it loads",
+     "signals": [
+      "shape",
+      "placeholder",
+      "list loading",
+      "page loading",
+      "content loading"
+     ],
+     "use": "skeleton"
+    }
    ]
   },
   {
@@ -6018,7 +6664,11 @@
     "--sheet"
    ],
    "size": 2569,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "two cards side by side filling the panel"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -6116,7 +6766,12 @@
    "synonyms": [
     "kpi",
     "metric"
-   ]
+   ],
+   "intents": [
+    "show one key number with its change",
+    "metric tile"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -6152,7 +6807,12 @@
     "--warning"
    ],
    "size": 962,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "show a status as a dot",
+    "online or offline indicator"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -6193,7 +6853,12 @@
    "synonyms": [
     "wizard",
     "steps"
-   ]
+   ],
+   "intents": [
+    "show the steps of a flow",
+    "wizard steps"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -6221,7 +6886,11 @@
     "--swatch-5"
    ],
    "size": 2070,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "pick a colour for a tag"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -6276,6 +6945,23 @@
    "synonyms": [
     "toggle",
     "on off"
+   ],
+   "intents": [
+    "turn a setting on or off straight away",
+    "enable or disable a feature"
+   ],
+   "notFor": [
+    {
+     "when": "the choice only counts once the form is saved",
+     "signals": [
+      "form",
+      "submit",
+      "terms",
+      "agree",
+      "several"
+     ],
+     "use": "checkbox"
+    }
    ]
   },
   {
@@ -6339,6 +7025,25 @@
    "synonyms": [
     "rows",
     "list"
+   ],
+   "intents": [
+    "show rows of records",
+    "list records in columns"
+   ],
+   "notFor": [
+    {
+     "when": "rows sort, filter, select or page",
+     "signals": [
+      "sort",
+      "filter",
+      "select rows",
+      "paging",
+      "pagination",
+      "hide columns",
+      "resize columns"
+     ],
+     "use": "data-table"
+    }
    ]
   },
   {
@@ -6367,6 +7072,21 @@
    "size": 2161,
    "synonyms": [
     "tab bar"
+   ],
+   "intents": [
+    "switch between views of the same thing",
+    "tabbed sections"
+   ],
+   "notFor": [
+    {
+     "when": "it switches a mode or view in a small control",
+     "signals": [
+      "mode",
+      "small switch",
+      "view switch"
+     ],
+     "use": "segmented-control"
+    }
    ]
   },
   {
@@ -6399,7 +7119,12 @@
    "synonyms": [
     "chips input",
     "multi value"
-   ]
+   ],
+   "intents": [
+    "type tags into a field",
+    "add several keywords"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -6530,7 +7255,11 @@
    "synonyms": [
     "paragraph",
     "help text"
-   ]
+   ],
+   "intents": [
+    "show muted helper text"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -6590,7 +7319,13 @@
     "--radius-lg"
    ],
    "size": 1028,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "type several lines of text",
+    "write a comment or note",
+    "multiline text field"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -6626,7 +7361,12 @@
    "synonyms": [
     "clock",
     "hour"
-   ]
+   ],
+   "intents": [
+    "pick a time of day",
+    "enter hours and minutes"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -6657,7 +7397,12 @@
    ],
    "requiresTokens": [],
    "size": 897,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "show an activity feed",
+    "history of changes"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -6704,6 +7449,23 @@
     "snackbar",
     "notification",
     "flash message"
+   ],
+   "intents": [
+    "show a short message after an action",
+    "show a success message after saving",
+    "notification that goes away"
+   ],
+   "notFor": [
+    {
+     "when": "the message must stay on the page until read",
+     "signals": [
+      "persistent",
+      "stay",
+      "permanent",
+      "until dismissed"
+     ],
+     "use": "alert"
+    }
    ]
   },
   {
@@ -6743,7 +7505,12 @@
     "--radius-md"
    ],
    "size": 832,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "a button that stays pressed",
+    "bold or italic button"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -6795,6 +7562,21 @@
    "size": 1497,
    "synonyms": [
     "formatting buttons"
+   ],
+   "intents": [
+    "several on and off buttons in a row",
+    "formatting buttons"
+   ],
+   "notFor": [
+    {
+     "when": "exactly one option is on at a time",
+     "signals": [
+      "exactly one",
+      "only one",
+      "single"
+     ],
+     "use": "segmented-control"
+    }
    ]
   },
   {
@@ -6844,7 +7626,12 @@
     "--ease-drum"
    ],
    "size": 2771,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "row of tool buttons",
+    "floating dock of actions"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -6932,6 +7719,22 @@
    "synonyms": [
     "hint",
     "title"
+   ],
+   "intents": [
+    "explain a control on hover",
+    "label an icon button"
+   ],
+   "notFor": [
+    {
+     "when": "it holds more detail or something to click",
+     "signals": [
+      "interactive",
+      "click inside",
+      "details",
+      "preview"
+     ],
+     "use": "hover-card"
+    }
    ]
   },
   {
@@ -6973,7 +7776,12 @@
     "onboarding",
     "coachmarks",
     "walkthrough"
-   ]
+   ],
+   "intents": [
+    "walk someone through a screen",
+    "product tour"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -7009,7 +7817,11 @@
    ],
    "requiresTokens": [],
    "size": 1365,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "show the steps an agent took"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -7040,7 +7852,11 @@
     "--size-focus"
    ],
    "size": 2689,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "show nested folders and files"
+   ],
+   "notFor": []
   },
   {
    "kind": "piece",
@@ -7092,7 +7908,11 @@
     "--size-focus"
    ],
    "size": 2758,
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "cut long text with show more"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -7162,7 +7982,12 @@
     "site/patterns/list"
    ],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "start a list page",
+    "new app list screen"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -7220,7 +8045,11 @@
     "site/patterns/record"
    ],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "start a record detail page"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -7286,7 +8115,11 @@
     "site/patterns/settings"
    ],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "start a settings page"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -7354,7 +8187,11 @@
    "requiresTokens": [
     "--primary"
    ],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "start an overview or home page for an app"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -7420,7 +8257,13 @@
     "site/patterns/sign-in"
    ],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "sign in screen",
+    "login page",
+    "sign up and reset password"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -7484,7 +8327,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "account settings with a danger zone"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -7560,7 +8407,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "list page with filters and a right panel"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -7712,7 +8563,11 @@
     "site/patterns/no-results"
    ],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "list page with nothing to show"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -7760,7 +8615,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "top navigation of a website"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -7800,7 +8659,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "footer of a website"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -7868,7 +8731,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "frequently asked questions section"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -7988,7 +8855,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "pricing plans with monthly and yearly"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -8439,7 +9310,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "hero at the top of a landing page"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -8513,7 +9388,11 @@
    "requiresTokens": [
     "--primary"
    ],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "show usage against a plan and the bill"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -8605,7 +9484,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "manage team members and roles"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -8661,7 +9544,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "first run setup checklist"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -8717,7 +9604,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "wire Cmd K to a command palette"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -8784,7 +9675,11 @@
     "--antonio-900",
     "--font-sans"
    ],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "check a bill against its invoice line by line"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -8858,7 +9753,12 @@
     "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "show save only after a change",
+    "warn about unsaved changes"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -8932,7 +9832,11 @@
     "site/patterns/review-agent-work"
    ],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "review and approve what an assistant proposes"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -9052,7 +9956,11 @@
     "reading-app/lesson"
    ],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "a long read cut into pages"
+   ],
+   "notFor": []
   },
   {
    "kind": "pattern",

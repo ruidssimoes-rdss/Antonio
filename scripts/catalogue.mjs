@@ -26,6 +26,8 @@ const read = (path) => readFileSync(join(root, path), "utf8")
 const checkOnly = process.argv.includes("--check")
 
 const { cards, jobs, packs, packInfo, kinds, statuses } = await import(join(root, "src/catalogue/cards.ts"))
+const { intents } = await import(join(root, "src/catalogue/intents.ts"))
+const { resolve, words } = await import(join(root, "packages/cli/bin/resolve.mjs"))
 
 // Cards before this release were filed in one go; the stricter checks
 // (preview, example, a11y, size) apply to every card after it.
@@ -305,6 +307,35 @@ for (const [, kind, slug] of read("src/lib/marks.ts").matchAll(/"(library|blocks
   if (!c || c.status === "archived" || c.status === "internal") fail(`src/lib/marks.ts marks ${kind}/${slug}, which is not a live page`)
 }
 
+// Intents: on live pieces and blocks, each ask claimed by one item only,
+// pick rules pointing at another live item. Every core piece has some.
+const intentSchema = z.strictObject({
+  intents: z.array(z.string().min(6)).min(1),
+  notFor: z.array(z.strictObject({ when: z.string().min(10), signals: z.array(z.string().min(2)).min(1), use: z.string() })).optional(),
+})
+const claimed = new Map()
+for (const [k, entry] of Object.entries(intents)) {
+  const c = byKey.get(k)
+  if (!c || !["piece", "block"].includes(c.kind)) fail(`intents: ${k} is not a piece or block`)
+  else if (c.status !== "stable" && c.status !== "experimental") fail(`intents: ${k} is ${c.status}, so nothing should resolve to it`)
+  const parsed = intentSchema.safeParse(entry)
+  if (!parsed.success) {
+    fail(`intents: ${k}: ${parsed.error.issues.map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`)
+    continue
+  }
+  for (const intent of entry.intents) {
+    const said = words(intent).join(" ")
+    if (claimed.has(said)) fail(`intents: "${intent}" is claimed by ${claimed.get(said)} and ${k}`)
+    claimed.set(said, k)
+  }
+  for (const rule of entry.notFor ?? []) {
+    const target = byKey.get(key(c?.kind ?? "piece", rule.use))
+    if (!target || (target.status !== "stable" && target.status !== "experimental")) fail(`intents: ${k} sends asks to ${rule.use}, which is not a live ${c?.kind}`)
+    if (rule.use === c?.slug) fail(`intents: ${k} sends asks to itself`)
+  }
+}
+for (const c of byKey.values()) if (c.layer === "core" && (c.status === "stable" || c.status === "experimental") && !intents[key(c.kind, c.slug)]) fail(`${key(c.kind, c.slug)}: core, but no intents in src/catalogue/intents.ts`)
+
 // A line must be plain text in the section's list, or set on the card.
 for (const c of byKey.values()) {
   const entry = lists[c.kind].find((e) => e.slug === c.slug)
@@ -350,6 +381,7 @@ const items = [...byKey.values()].map((c) => {
     requiresTokens: tokensOf(c),
     ...(sizes.has(c) && { size: sizes.get(c) }),
     synonyms: c.synonyms ?? [],
+    ...(intents[key(c.kind, c.slug)] && { intents: intents[key(c.kind, c.slug)].intents, notFor: intents[key(c.kind, c.slug)].notFor ?? [] }),
     ...(c.a11y && { a11y: c.a11y }),
     ...(c.since && { since: c.since }),
   }
@@ -365,6 +397,26 @@ const catalogue = {
 }
 const json = `${JSON.stringify(catalogue, null, 1)}\n`
 
+// Same ask, same piece: every intent must resolve to its own item, and every
+// pick rule must win when its signal is in the ask.
+const misses = []
+for (const [k, entry] of Object.entries(intents)) {
+  const slug = k.split("/")[1]
+  for (const intent of entry.intents) {
+    const answer = resolve(catalogue, intent)
+    if (answer?.piece.slug !== slug) misses.push(`"${intent}" resolves to ${answer?.piece.slug ?? "nothing"}, not ${slug}`)
+  }
+  for (const rule of entry.notFor ?? []) {
+    const ask = `${entry.intents[0]} ${rule.signals[0]}`
+    const answer = resolve(catalogue, ask)
+    if (answer?.piece.slug !== rule.use) misses.push(`"${ask}" resolves to ${answer?.piece.slug ?? "nothing"}, not ${rule.use} (${k}'s pick rule)`)
+  }
+}
+if (misses.length) {
+  console.error(`catalogue: ${misses.length} ask${misses.length === 1 ? "" : "s"} resolve to the wrong piece\n${misses.map((m) => `  - ${m}`).join("\n")}`)
+  process.exit(1)
+}
+
 // The skill's own list: core first, then each pack, written between its marks.
 const skillPath = "skills/antonio/SKILL.md"
 const named = (list) => list.map((item) => item.slug).join(", ")
@@ -379,6 +431,8 @@ const skillBlock = [
     const list = pieceList.filter((item) => item.layer !== "core" && item.job === job)
     return list.length ? `- ${job}: ${named(list)}.` : null
   }).filter(Boolean),
+  "",
+  "Not sure which piece? Say what the screen has to do: https://www.antonio-ui.com/resolve?intent=pick%20a%20date%20range or `npx antonio-ui resolve \"pick a date range\"` gives the piece, why, and the runner-up.",
   "",
   "Experimental pieces exist too: they install and work, but no real screen uses them yet. Prefer a stable piece when one fits. The full list, with jobs, packs and status: https://www.antonio-ui.com/catalogue (and as data: https://www.antonio-ui.com/catalogue.json).",
   "<!-- catalogue:end -->",
@@ -408,5 +462,6 @@ console.log(
     `\n  debt on older cards: ${Object.entries(debt).map(([miss, list]) => `${list.length} without ${miss === "size" ? `a size under ${sizeBudget}` : miss}`).join(", ")}` +
     (unverified.size ? `\n  ${unverified.size} screens come from hand-seeded usage files, not yet from the apps' code` : "") +
     (items.some((item) => item.layer === "core" && !item.usedBy.length) ? `\n  core without a screen yet: ${items.filter((item) => item.layer === "core" && !item.usedBy.length).map((item) => item.slug).join(", ")}` : "") +
+    `\n  intents: ${Object.values(intents).reduce((n, e) => n + e.intents.length, 0)} asks on ${Object.keys(intents).length} pieces and blocks, every one resolving to its own` +
     (ready.length ? `\n  ready to promote to stable (a screen uses them): ${ready.map((item) => item.slug).join(", ")}` : "")
 )

@@ -3796,7 +3796,6 @@
         "@antonio/slider",
         "@antonio/spinner",
         "@antonio/split-layout",
-        "@antonio/split-view",
         "@antonio/stat-card",
         "@antonio/status-dot",
         "@antonio/stepper",

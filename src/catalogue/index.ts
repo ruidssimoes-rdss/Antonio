@@ -29,6 +29,9 @@ type CatalogueItem = {
   usedBy: string[]
   requiresTokens: string[]
   synonyms: string[]
+  // The asks it answers, and the asks it sends elsewhere (src/catalogue/intents.ts).
+  intents?: string[]
+  notFor?: { when: string; signals: string[]; use: string }[]
   size?: number
   a11y?: string
   since?: string
@@ -53,9 +56,9 @@ const core = built.filter((item) => item.layer === "core")
 const packOf = (slug: string) => packs.find((pack) => pack.slug === slug)
 
 // The fields Search and the Catalogue need on the client, and nothing more.
-type CatalogueRow = Pick<CatalogueItem, "kind" | "slug" | "name" | "line" | "path" | "status" | "job" | "pack" | "layer" | "usedBy" | "synonyms">
+type CatalogueRow = Pick<CatalogueItem, "kind" | "slug" | "name" | "line" | "path" | "status" | "job" | "pack" | "layer" | "usedBy" | "synonyms" | "intents" | "notFor">
 
-const row = ({ kind, slug, name, line, path, status, job, pack, layer, usedBy, synonyms }: CatalogueItem): CatalogueRow => ({
+const row = ({ kind, slug, name, line, path, status, job, pack, layer, usedBy, synonyms, intents, notFor }: CatalogueItem): CatalogueRow => ({
   kind,
   slug,
   name,
@@ -67,6 +70,7 @@ const row = ({ kind, slug, name, line, path, status, job, pack, layer, usedBy, s
   layer,
   usedBy,
   synonyms,
+  ...(intents && { intents, notFor }),
 })
 
 export { items, jobs, packs, built, core, isLive, isBuilt, packOf, row }
