@@ -3,7 +3,7 @@ import { Inter, Geist_Mono } from "next/font/google"
 import { ThemeProvider } from "next-themes"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { pieces } from "@/app/library/pieces"
-import { built, core, isLive, items, jobs, packs, row } from "@/catalogue"
+import { built, isLive, items, packs, row } from "@/catalogue"
 import { foundations } from "@/app/foundations/foundations"
 import { behaviours } from "@/app/motion/motion"
 import { blocks } from "@/app/blocks/blocks"
@@ -38,10 +38,7 @@ const pagesOf = (section: string, list: { slug: string; name: string; group?: st
   )
 
 // The site nav: six fixed sections, built from the catalogue. Catalogue
-// holds only the core pieces, by job; everything else is one search or one
-// filter away on the Catalogue page, so the nav keeps its size however many
-// pieces arrive. Packs lists the installable sets.
-const coreJobs = jobs.filter((job) => core.some((item) => item.job === job))
+// lists every piece and block A to Z; Packs lists the installable sets.
 const sections: SiteSection[] = [
   { href: "/get-started", name: "Get started", pages: [] },
   { href: "/foundations", name: "Foundations", pages: pagesOf("/foundations", foundations) },
@@ -53,10 +50,11 @@ const sections: SiteSection[] = [
     hint: `${built.length} pieces and blocks`,
     // Every piece and block page is in the Catalogue, listed in the sidebar or not.
     match: ["/library", "/blocks"],
-    pages: core
+    // Every piece and block, A to Z, one flat list, as the old Library read.
+    pages: built
       .slice()
-      .sort((a, b) => coreJobs.indexOf(a.job!) - coreJobs.indexOf(b.job!) || a.name.localeCompare(b.name))
-      .map(({ path, name, job }) => ({ href: path, name, group: job })),
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(({ path, name }) => ({ href: path, name })),
   },
   {
     href: "/packs",

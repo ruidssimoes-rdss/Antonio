@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { useMemo, type ReactNode } from "react"
+import { Fragment, useMemo, type ReactNode } from "react"
 import { cn } from "cn"
 
 import { ChangeTag } from "@/components/change-tag"
@@ -51,32 +51,28 @@ function matches(item: CatalogueRow, facets: Facets, query: string, skip?: Facet
     .every((word) => text.includes(word))
 }
 
-// One facet as a menu: the choices with how many rows each would leave,
-// given the other facets. A choice that would leave none is not offered.
-function FacetMenu({
-  label,
-  any,
-  facet,
-  options,
+// The filters, folded into one menu: each facet a radio group, its choices
+// with how many rows each would leave, given the others. A choice that
+// would leave none is not offered. The button reads "Filter", or how many
+// filters are on.
+type MenuFacet = { label: string; any: string; facet: Facet; options: Option[] }
+
+function FilterMenu({
+  menus,
   rows,
   facets,
   query,
+  fixed,
   onChange,
 }: {
-  label: string
-  any: string
-  facet: Facet
-  options: Option[]
+  menus: MenuFacet[]
   rows: CatalogueRow[]
   facets: Facets
   query: string
+  fixed?: Facet
   onChange: (facet: Facet, value: string) => void
 }) {
-  const others = rows.filter((item) => matches(item, facets, query, facet))
-  const counted = options
-    .map((option) => ({ ...option, count: others.filter((item) => matches(item, { ...facets, [facet]: option.value }, query)).length }))
-    .filter((option) => option.count > 0 || option.value === facets[facet])
-  const current = options.find((option) => option.value === facets[facet])
+  const on = menus.filter(({ facet }) => facet !== fixed && facets[facet] !== anyValue).length
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -85,35 +81,89 @@ function FacetMenu({
             type="button"
             className={cn(
               "inline-flex h-7 items-center rounded-lg pr-0.75 pl-2.5 text-sm hover:bg-tint-accent aria-expanded:bg-tint-accent",
-              current ? "bg-selected" : "bg-accent"
+              on ? "bg-selected" : "bg-accent"
             )}
           />
         }
       >
-        {current?.name ?? label}
+        {on ? `${on} filter${on === 1 ? "" : "s"}` : "Filter"}
         <span className="inline-flex h-(--size-pill) w-6 items-center justify-center">
           <FilterLinesIcon className="size-4" />
         </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>{label}</DropdownMenuLabel>
-          <DropdownMenuRadioGroup value={facets[facet]} onValueChange={(value: string) => onChange(facet, value)}>
-            <DropdownMenuRadioItem value={anyValue}>
-              {any}
-              <span className="ml-auto text-muted-foreground tabular-nums">{others.length}</span>
-            </DropdownMenuRadioItem>
-            <DropdownMenuSeparator />
-            {counted.map((option) => (
-              <DropdownMenuRadioItem key={option.value} value={option.value}>
-                {option.name}
-                <span className="ml-auto text-muted-foreground tabular-nums">{option.count}</span>
-              </DropdownMenuRadioItem>
-            ))}
-          </DropdownMenuRadioGroup>
-        </DropdownMenuGroup>
+        {menus.map(({ label, any, facet, options }, index) => {
+          const others = rows.filter((item) => matches(item, facets, query, facet))
+          const counted = options
+            .map((option) => ({ ...option, count: others.filter((item) => matches(item, { ...facets, [facet]: option.value }, query)).length }))
+            .filter((option) => option.count > 0 || option.value === facets[facet])
+          return (
+            <Fragment key={facet}>
+              {index > 0 && <DropdownMenuSeparator />}
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>{label}</DropdownMenuLabel>
+                <DropdownMenuRadioGroup value={facets[facet]} onValueChange={(value: string) => onChange(facet, value)}>
+                  <DropdownMenuRadioItem value={anyValue}>
+                    {any}
+                    <span className="ml-auto text-muted-foreground tabular-nums">{others.length}</span>
+                  </DropdownMenuRadioItem>
+                  {counted.map((option) => (
+                    <DropdownMenuRadioItem key={option.value} value={option.value}>
+                      {option.name}
+                      <span className="ml-auto text-muted-foreground tabular-nums">{option.count}</span>
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </DropdownMenuGroup>
+            </Fragment>
+          )
+        })}
       </DropdownMenuContent>
     </DropdownMenu>
+  )
+}
+
+// The Catalogue's own view: every piece and block A to Z in one index, a
+// letter over each run, a name and its few words on each line, as a book's
+// index reads. Nothing is grouped by job or pack: a name is found by its
+// first letter, or by Search.
+function IndexView({ rows }: { rows: CatalogueRow[] }) {
+  const sorted = [...rows].sort((a, b) => a.name.localeCompare(b.name))
+  const letters: { letter: string; rows: CatalogueRow[] }[] = []
+  for (const item of sorted) {
+    const letter = item.name[0].toUpperCase()
+    const last = letters.at(-1)
+    if (last?.letter === letter) last.rows.push(item)
+    else letters.push({ letter, rows: [item] })
+  }
+  return (
+    <div className="columns-1 gap-12 sm:columns-2 xl:columns-3">
+      {letters.map(({ letter, rows }) => (
+        <section key={letter} aria-labelledby={`index-${letter}`} className="mb-6 break-inside-avoid">
+          <h2 id={`index-${letter}`} className="mb-1 border-b border-border pb-1.5 text-sm leading-4 font-medium text-muted-foreground">
+            {letter}
+          </h2>
+          <ul>
+            {rows.map((item) => (
+              <li key={`${item.kind}-${item.slug}`}>
+                <Link
+                  href={item.path}
+                  title={item.line}
+                  className="-mx-2 flex h-7 min-w-0 items-center gap-2 rounded-md px-2 text-sm hover:bg-muted"
+                >
+                  <span className="shrink-0">{item.name}</span>
+                  <span className="min-w-0 truncate text-muted-foreground">{item.short ?? item.line}</span>
+                  <span className="ml-auto flex shrink-0 items-center gap-1.5">
+                    <ChangeTag page={item.path} />
+                    {item.status === "experimental" && <ExperimentalTag />}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   )
 }
 
@@ -282,21 +332,37 @@ function CatalogueView({
 
   const shown = rows.filter((item) => matches(item, facets, query))
   const groups = jobs.map((job) => ({ job, rows: shown.filter((item) => item.job === job) })).filter(({ rows }) => rows.length > 0)
-  const menu = { rows, facets, query, onChange: set }
+  const menus: MenuFacet[] = [
+    { label: "Kind", any: "Pieces and blocks", facet: "kind", options: kindOptions },
+    { label: "Status", any: "Any status", facet: "status", options: statusOptions },
+    ...(pack ? [] : [{ label: "Pack", any: "Every pack", facet: "pack" as Facet, options: packs.map(({ slug, name }) => ({ value: slug, name })) }]),
+    { label: "Job", any: "Every job", facet: "job", options: jobs.map((job) => ({ value: job.toLowerCase(), name: job })) },
+  ]
+  // The Catalogue itself is the A to Z index, to find a thing by its name;
+  // a pack's page shows its set as tiles, to look through.
+  const index = !pack
 
   return (
     <div className="flex flex-col">
       <PageIntro title={title}>{line}</PageIntro>
       <TopRowActions>
-        <SearchInput expandable aria-label="Search the catalogue" placeholder="Search" value={query} onValueChange={(value) => set("q", value)} />
-        <FacetMenu label="Kind" any="Pieces and blocks" facet="kind" options={kindOptions} {...menu} />
-        <FacetMenu label="Job" any="Every job" facet="job" options={jobs.map((job) => ({ value: job.toLowerCase(), name: job }))} {...menu} />
-        {!pack && <FacetMenu label="Pack" any="Every pack" facet="pack" options={packs.map(({ slug, name }) => ({ value: slug, name }))} {...menu} />}
-        <FacetMenu label="Status" any="Any status" facet="status" options={statusOptions} {...menu} />
-        <ViewSwitch />
+        <SearchInput
+          className={index ? "w-80" : undefined}
+          expandable={!index}
+          aria-label="Search the catalogue"
+          placeholder={index ? `Search ${rows.length} pieces and blocks` : "Search"}
+          value={query}
+          onValueChange={(value) => set("q", value)}
+          matches={shown.length}
+          total={rows.length}
+        />
+        <FilterMenu menus={menus} rows={rows} facets={facets} query={query} fixed={pack ? "pack" : undefined} onChange={set} />
+        {!index && <ViewSwitch />}
       </TopRowActions>
-      {groups.length === 0 ? (
+      {shown.length === 0 ? (
         <p className="py-16 text-center text-sm text-muted-foreground">Nothing matches. Clear a filter, or search by what it does.</p>
+      ) : index ? (
+        <IndexView rows={shown} />
       ) : (
         <div>
           <ListView groups={groups} packs={packs} />
