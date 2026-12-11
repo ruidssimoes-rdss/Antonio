@@ -2445,6 +2445,13 @@
      "default": "\"outside\""
     },
     {
+     "name": "evenColumns",
+     "type": "boolean",
+     "required": false,
+     "description": "Every data column the same width, sharing the frame evenly, for an index where no column leads.",
+     "default": "false"
+    },
+    {
      "name": "labels",
      "type": "Partial<DataTableLabels>",
      "required": false,

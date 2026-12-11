@@ -189,6 +189,7 @@ function ListView({ groups, packs }: { groups: Groups; packs: PackInfo[] }) {
         data={groups.flatMap(({ rows }) => rows)}
         getRowId={(item) => `${item.kind}-${item.slug}`}
         toolbar="none"
+        evenColumns
         groupBy={(item) => item.job ?? ""}
         groups={groups.map(({ job, rows }) => ({ id: job, label: job, detail: rows.length, defaultOpen: true }))}
         phoneRow={(item) => ({ title: item.name, description: item.short ?? item.line, end: <Status item={item} /> })}

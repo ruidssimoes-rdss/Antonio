@@ -107,7 +107,7 @@ const card = z
     pairsWith: z.array(slug).optional(),
     synonyms: z.array(z.string().min(2)).optional(),
     line: z.string().min(10).optional(),
-    short: z.string().min(4).max(40).regex(/[^.]$/).optional(),
+    short: z.string().min(4).max(28).regex(/[^.]$/).optional(),
     a11y: z.string().min(10).optional(),
     since: z.string().regex(/^\d+\.\d+\.\d+$/).optional(),
   })
