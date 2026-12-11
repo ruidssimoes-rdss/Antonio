@@ -164,7 +164,7 @@ function catalogueColumns(packs: PackInfo[]) {
     helper.accessor((item) => item.usedBy.length, {
       id: "used",
       header: "Used by",
-      meta: { align: "end", numeric: true },
+      meta: { numeric: true },
       cell: ({ row }) => (
         <span className={row.original.usedBy.length ? undefined : "text-muted-foreground"} title={row.original.usedBy.map(usedLabel).join("; ")}>
           {usedText(row.original)}
