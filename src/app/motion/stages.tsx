@@ -60,7 +60,7 @@ import { useReplay, useStage } from "./stage"
 function Part({ label, children }: { label: string; children: ReactNode }) {
   return (
     <Row label={label}>
-      <div className="flex min-h-7 w-full flex-wrap items-center gap-3">{children}</div>
+      <div className="flex min-h-7 w-full flex-wrap items-center justify-center gap-3">{children}</div>
     </Row>
   )
 }

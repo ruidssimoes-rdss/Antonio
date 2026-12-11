@@ -189,10 +189,9 @@ function PieceBottom({
         {components.length > 0 && <PropsList components={components} />}
       </div>
       {lab}
-      <div className={cn(specColumn, "mb-10", lab && "mt-10")}>
-        <div className="border-t border-border pt-10">
-          <PageFoot label="Pieces" prev={prev} next={next} />
-        </div>
+      {/* Previous and next span the page, as on every page with a stage. */}
+      <div className={cn("mb-10", lab && "mt-10")}>
+        <PageFoot label="Pieces" prev={prev} next={next} />
       </div>
     </>
   )
