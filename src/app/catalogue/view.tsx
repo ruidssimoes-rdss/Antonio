@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { Fragment, useState, type ReactNode } from "react"
+import { useMemo, type ReactNode } from "react"
 import { cn } from "cn"
 
 import { ChangeTag } from "@/components/change-tag"
@@ -18,7 +18,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { SearchInput } from "@/components/ui/search-input"
-import { Table, TableBody, TableCell, TableGroupRow, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Badge } from "@/components/ui/badge"
+import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
 
 import { PageIntro, SectionHead } from "@/app/page-intro"
 import { TopRowActions } from "@/app/site-shell"
@@ -121,64 +122,78 @@ const usedLabel = (screen: string) => {
   return app === "site" ? `Site, ${rest.join(" ")}` : `${app.replace(/-/g, " ").replace(/^./, (l) => l.toUpperCase())}, ${rest.join(" ")}`
 }
 
+// Status as a Badge, one look each, as the Data Table shows record states:
+// Core filled, Stable outlined, Experimental the quiet status tag.
 function Status({ item }: { item: CatalogueRow }) {
   if (item.status === "experimental") return <ExperimentalTag />
-  return <span className="text-muted-foreground">{item.layer === "core" ? "Core" : "Stable"}</span>
+  return item.layer === "core" ? <Badge variant="secondary">Core</Badge> : <Badge variant="outline">Stable</Badge>
 }
 
-// List: one framed table, a folding group per job, a row per item.
-function ListView({ groups, packs }: { groups: { job: string; rows: CatalogueRow[] }[]; packs: PackInfo[] }) {
-  const [closed, setClosed] = useState<string[]>([])
+const usedText = (item: CatalogueRow) =>
+  item.usedBy.length ? `${item.usedBy.length} screen${item.usedBy.length === 1 ? "" : "s"}` : "None yet"
+
+type Groups = { job: string; rows: CatalogueRow[] }[]
+
+const helper = createDataTableColumns<CatalogueRow>()
+
+function catalogueColumns(packs: PackInfo[]) {
   const packName = (slug?: string) => packs.find((pack) => pack.slug === slug)?.name ?? ""
+  return helper.columns([
+    helper.accessor("name", {
+      header: "Name",
+      meta: { emphasis: "strong" },
+      cell: ({ row }) => (
+        <Link href={row.original.path} className="after:absolute after:inset-0">
+          {row.original.name}
+        </Link>
+      ),
+    }),
+    helper.accessor((item) => item.short ?? item.line, {
+      id: "what",
+      header: "What it is",
+      meta: { truncate: true, emphasis: "muted" },
+      cell: ({ row, getValue }) => <span title={row.original.line}>{getValue()}</span>,
+    }),
+    helper.accessor((item) => (item.kind === "block" ? "Block" : "Piece"), {
+      id: "kind",
+      header: "Kind",
+      cell: ({ getValue }) => <span className="text-muted-foreground">{getValue()}</span>,
+    }),
+    helper.accessor((item) => packName(item.pack), {
+      id: "pack",
+      header: "Pack",
+      cell: ({ getValue }) => <span className="text-muted-foreground">{getValue()}</span>,
+    }),
+    helper.accessor("status", { header: "Status", cell: ({ row }) => <Status item={row.original} /> }),
+    helper.accessor((item) => item.usedBy.length, {
+      id: "used",
+      header: "Used by",
+      meta: { align: "end", numeric: true },
+      cell: ({ row }) => (
+        <span className={row.original.usedBy.length ? undefined : "text-muted-foreground"} title={row.original.usedBy.map(usedLabel).join("; ")}>
+          {usedText(row.original)}
+        </span>
+      ),
+    }),
+  ])
+}
+
+// List: António's Data Table in its frame, a folding group per job, a row
+// per item, its few words beside its name. Below 768 each row is an Item.
+function ListView({ groups, packs }: { groups: Groups; packs: PackInfo[] }) {
+  const columns = useMemo(() => catalogueColumns(packs), [packs])
   return (
     <div className="hidden in-data-[library-view=list]:block">
-      <Table className="md:table-fixed">
-        <TableHeader>
-          <TableRow>
-            <TableHead className="md:w-52">Name</TableHead>
-            <TableHead className="hidden md:table-cell">What it is</TableHead>
-            <TableHead className="hidden w-20 md:table-cell">Kind</TableHead>
-            <TableHead className="w-24 md:w-28">Pack</TableHead>
-            <TableHead className="w-28 md:w-32">Status</TableHead>
-            <TableHead className="hidden w-44 lg:table-cell">Used by</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {groups.map(({ job, rows }) => {
-            const open = !closed.includes(job)
-            return (
-              <Fragment key={job}>
-                <TableGroupRow
-                  span={6}
-                  open={open}
-                  onOpenChange={(next) => setClosed((list) => (next ? list.filter((g) => g !== job) : [...list, job]))}
-                  label={job}
-                  detail={rows.length}
-                />
-                {open &&
-                  rows.map((item) => (
-                    <TableRow key={`${item.kind}-${item.slug}`} className="relative">
-                      <TableCell className="truncate font-medium">
-                        <Link href={item.path} className="after:absolute after:inset-0">
-                          {item.name}
-                        </Link>
-                      </TableCell>
-                      <TableCell className="hidden truncate text-muted-foreground md:table-cell">{item.line}</TableCell>
-                      <TableCell className="hidden text-muted-foreground md:table-cell">{item.kind === "block" ? "Block" : "Piece"}</TableCell>
-                      <TableCell className="text-muted-foreground">{packName(item.pack)}</TableCell>
-                      <TableCell>
-                        <Status item={item} />
-                      </TableCell>
-                      <TableCell className="hidden truncate text-muted-foreground lg:table-cell" title={item.usedBy.map(usedLabel).join("; ")}>
-                        {item.usedBy.length ? `${item.usedBy.length} screen${item.usedBy.length === 1 ? "" : "s"}` : ""}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-              </Fragment>
-            )
-          })}
-        </TableBody>
-      </Table>
+      <DataTable
+        columns={columns}
+        data={groups.flatMap(({ rows }) => rows)}
+        getRowId={(item) => `${item.kind}-${item.slug}`}
+        toolbar="none"
+        groupBy={(item) => item.job ?? ""}
+        groups={groups.map(({ job, rows }) => ({ id: job, label: job, detail: rows.length, defaultOpen: true }))}
+        phoneRow={(item) => ({ title: item.name, description: item.short ?? item.line, end: <Status item={item} /> })}
+        className="w-full"
+      />
     </div>
   )
 }
