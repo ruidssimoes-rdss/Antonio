@@ -1,5 +1,6 @@
-# On every push and pull request: install, lint (with the rules check) and
-# build (which writes the registry and type checks). The blocks' visual
+# On every push and pull request: the hygiene check (no personal details,
+# AI attribution or process notes; conventional commits and branch names),
+# install, lint (with the rules check) and build (which writes the registry and type checks). The blocks' visual
 # check needs a browser and runs before a merge with npm run check:merge.
 name: Check
 
@@ -12,6 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: node scripts/check-hygiene.mjs
       - uses: actions/setup-node@v4
         with:
           node-version: 24

@@ -18,6 +18,7 @@
     "registry:build": "node scripts/registry.mjs",
     "check:blocks": "node scripts/check-blocks.mjs",
     "check:merge": "node scripts/check-merge.mjs",
+    "check:hygiene": "node scripts/check-hygiene.mjs",
     "brand:export": "node scripts/brand-export.mjs",
     "icons:build": "node scripts/build-icons.mjs"
   },
