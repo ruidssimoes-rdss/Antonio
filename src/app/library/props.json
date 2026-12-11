@@ -3761,6 +3761,13 @@
      "default": "true"
     },
     {
+     "name": "drift",
+     "type": "boolean",
+     "required": false,
+     "description": "With no pointer over it, a slow stand-in drifts across and stirs the dots.",
+     "default": "false"
+    },
+    {
      "name": "label",
      "type": "string",
      "required": false,

@@ -12,6 +12,10 @@ What changed in António, one entry per release, newest first. Small fixes and c
 - **Code Block**: Tabbing onto a code box that scrolls now shows the focus ring.
 - **Project page**: On a wide screen the name starts `128px` down, so the screen shows in the first view.
 
+### Updated
+
+- **Glass Mark**: Rests until the pointer moves over it. `drift` brings back the slow stir from load.
+
 ## 3.14.1
 
 11 December 2026

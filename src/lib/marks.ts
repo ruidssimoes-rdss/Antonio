@@ -262,8 +262,8 @@ const marks: Mark[] = [
   // 3.14.0: Data Table's evenColumns.
   ...evenColumns("updated", ["library/data-table"]),
   // 3.14.2: Document Viewer on a narrow aside, Code Block's focus ring,
-  // Project page's first view.
-  ...pageFixes("updated", ["library/document-viewer", "library/code-block", "blocks/project-page"]),
+  // Project page's first view, Glass Mark at rest.
+  ...pageFixes("updated", ["library/document-viewer", "library/code-block", "library/glass-mark", "blocks/project-page"]),
 ]
 
 

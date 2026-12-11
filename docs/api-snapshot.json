@@ -2628,6 +2628,7 @@
   },
   "glass-mark.tsx": {
     "GlassMark": [
+      "drift",
       "interactive",
       "label",
       "size",
