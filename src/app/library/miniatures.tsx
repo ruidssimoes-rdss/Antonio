@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useRef, useState, type ComponentType, type FocusEvent, type ReactNode } from "react"
 import { cn } from "cn"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
-import { AsteriskIcon, WavesIcon, ArrowLeftIcon, BoldIcon, BookOpenIcon, CalendarIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon, CircleCheckIcon, CircleDashedIcon, CircleDotIcon, CircleUserIcon, CopyIcon, DownloadIcon, FileCodeIcon, FileTextIcon, HomeIcon, InfoIcon, ItalicIcon, LayersIcon, LibraryIcon, MoreHorizontalIcon, PaletteIcon, PencilIcon, PlusIcon, RefreshCwIcon, SchoolIcon, SearchIcon, TagIcon, TrashIcon, TriangleAlertIcon, UserIcon, WalletIcon, XIcon } from "@/components/icons"
+import { AsteriskIcon, WavesIcon, ArrowLeftIcon, BoldIcon, BookOpenIcon, CalendarIcon, ClockIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon, CircleCheckIcon, CircleDashedIcon, CircleDotIcon, CircleUserIcon, CopyIcon, DownloadIcon, FileCodeIcon, FileTextIcon, HomeIcon, InfoIcon, ItalicIcon, LayersIcon, LibraryIcon, MoreHorizontalIcon, PaletteIcon, PencilIcon, PlusIcon, RefreshCwIcon, SchoolIcon, SearchIcon, TagIcon, TrashIcon, TriangleAlertIcon, UserIcon, WalletIcon, XIcon } from "@/components/icons"
 import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon, BookmarkIcon, BoxIcon, FileWarningIcon, UnderlineIcon } from "@/components/site-icons"
 import { Tile, TileIcon } from "@/components/tile"
 import { Prose } from "@/components/ui/prose"
@@ -107,6 +107,20 @@ import { Toolbar, ToolbarButton, ToolbarSeparator } from "@/components/ui/toolba
 import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from "@/components/ui/trace"
 import { TreeView, type TreeNode } from "@/components/ui/tree-view"
 import { Truncate } from "@/components/ui/truncate"
+import { ActivityCalendar } from "@/components/ui/activity-calendar"
+import { BrandSphere } from "@/components/ui/brand-sphere"
+import { CornerFold } from "@/components/ui/corner-fold"
+import { DocumentViewer } from "@/components/ui/document-viewer"
+import { MediaSlot } from "@/components/ui/media-slot"
+import { PageGrid } from "@/components/ui/page-grid"
+import { PageStrip } from "@/components/ui/page-strip"
+import { PeekCard, PeekCardDescription, PeekCardIntro, PeekCardPanel, PeekCardTitle } from "@/components/ui/peek-card"
+import { ReaderOpener, ReaderSection } from "@/components/ui/reader"
+import { ScreenStage } from "@/components/ui/screen-stage"
+import { SplitLayout } from "@/components/ui/split-layout"
+import { ThemeToggle } from "@/components/ui/theme-toggle"
+import { handbook } from "./demos/reading-sample"
+import { ScanPage } from "./demos/scan-page"
 // The Library grid's live tiles. Each tile's well shows a quiet miniature of
 // the real piece, keyed by slug: the piece itself, scaled down to fit the
 // well inside a 16px padding, inert and hidden from assistive tech. At rest
@@ -2940,6 +2954,248 @@ const miniaturesE: Record<string, ComponentType<{ awake: boolean }>> = {
   tour: TourMini,
 }
 
+// Part F: the reading, site and frame pieces ---------------------------------
+
+// The ground a paged read sits on, as Paged Reader sets it.
+const readGround =
+  "bg-(--corner-fold-backdrop) [--corner-fold-backdrop:color-mix(in_oklab,var(--muted)_60%,var(--background))] dark:[--corner-fold-backdrop:var(--background)]"
+// A sheet of paper, as Paged Reader draws one.
+const readSheet = "relative flex min-w-0 flex-1 flex-col bg-background dark:bg-card"
+const noopF = () => {}
+
+// Sixteen weeks of days in the water, fixed so the tile never moves.
+const waterDays = (() => {
+  const days: Record<string, number> = {}
+  for (let at = 0; at < 120; at += 1) {
+    const date = new Date(2026, 11, 6 - at)
+    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`
+    days[key] = Math.max(0, Math.round((Math.sin(at * 1.7) + Math.cos(at * 0.6)) * 2))
+  }
+  return days
+})()
+
+// Sixteen weeks, left to right, with the legend. Static.
+function ActivityCalendarMini() {
+  return <ActivityCalendar days={waterDays} today="2026-12-06" weeks={16} />
+}
+
+// A left and a right page on the read's ground. Awake: the left corner folds.
+function CornerFoldMini({ awake }: MiniatureProps) {
+  const sheet = (side: "left" | "right", folded: boolean, n: number) => (
+    <div className="relative flex h-40 w-32 flex-col justify-end rounded-md bg-background p-3 text-xs text-quiet-foreground dark:bg-card">
+      <CornerFold side={side} folded={folded} onFoldedChange={noopF} label={{ fold: "Fold", unfold: "Unfold" }} />
+      <span className={side === "right" ? "text-right" : undefined}>{n}</span>
+    </div>
+  )
+  return (
+    <div className={cn("flex gap-3 rounded-lg p-3", readGround)}>
+      {sheet("left", awake, 8)}
+      {sheet("right", true, 9)}
+    </div>
+  )
+}
+
+// A page's sketch for a thumbnail: its title and a few lines.
+function HandbookSketch({ lines }: { lines: number }) {
+  return (
+    <div aria-hidden="true" className="flex h-full flex-col gap-1.5 p-3">
+      <span className="mb-1 h-1.5 w-3/5 rounded-full bg-muted-foreground/40" />
+      {Array.from({ length: lines }, (_, at) => (
+        <span key={at} className="flex flex-col gap-1">
+          <span className="h-1 w-full rounded-full bg-border" />
+          <span className="h-1 w-4/5 rounded-full bg-border" />
+        </span>
+      ))}
+    </div>
+  )
+}
+
+// The first six pages of the handbook, a spread current. Awake: the next spread.
+function PageGridMini({ awake }: MiniatureProps) {
+  return (
+    <div className={cn("w-130 rounded-lg p-4", readGround)}>
+      <PageGrid pages={handbook.slice(0, 6)} page={awake ? "your-day" : "welcome"} spread onPageChange={noopF} renderThumb={() => <HandbookSketch lines={3} />} />
+    </div>
+  )
+}
+
+const stripPages = Array.from({ length: 24 }, (_, at) => ({ id: `l${at + 1}`, title: `Page ${at + 1}`, done: at < 12, marked: at === 13 }))
+
+// One page of 24, with its buttons. Awake: a page on.
+function PageStripMini({ awake }: MiniatureProps) {
+  return <PageStrip pages={stripPages} page={awake ? "l14" : "l13"} onPageChange={noopF} />
+}
+
+// A spread of the handbook on its ground, the Page Strip under it as the
+// folio. Awake: the right page's corner folds.
+function PagedReaderMini({ awake }: MiniatureProps) {
+  const page = (at: number, side: "left" | "right", folded: boolean) => (
+    <div className={cn(readSheet, "gap-2 p-6 text-xs text-muted-foreground", side === "left" ? "rounded-s-md" : "rounded-e-md")}>
+      <CornerFold side={side} folded={folded} onFoldedChange={noopF} label={{ fold: "Fold", unfold: "Unfold" }} />
+      <p className="text-sm font-medium text-foreground">{handbook[at].title}</p>
+      {handbook[at].body.slice(0, 2).map((line) => (
+        <p key={line}>{line}</p>
+      ))}
+      <span className={cn("mt-auto text-quiet-foreground tabular-nums", side === "right" && "text-right")}>{at + 1}</span>
+    </div>
+  )
+  return (
+    <div className={cn("flex w-130 flex-col gap-3 rounded-lg p-3", readGround)}>
+      <div className="relative flex h-64">
+        {page(1, "left", false)}
+        <span aria-hidden="true" className="absolute inset-y-6 left-1/2 z-10 w-px bg-border" />
+        {page(2, "right", awake)}
+      </div>
+      <div className="flex justify-center">
+        <PageStrip pages={handbook} page="your-day" spread />
+      </div>
+    </div>
+  )
+}
+
+// A chapter's opening on one sheet: the cover band, its mark, the title,
+// the meta and the first section. Static.
+function ReaderMini() {
+  return (
+    <div className={cn("rounded-lg p-3", readGround)}>
+      <div className={cn(readSheet, "w-96 rounded-md px-8 pt-8 pb-6 text-sm")}>
+        <ReaderOpener
+          mark="2"
+          title="In the water"
+          line="The first hour with a new group"
+          meta={[
+            { icon: <BookOpenIcon />, label: "Chapter 2" },
+            { icon: <ClockIcon />, label: "14 min" },
+          ]}
+        />
+        <ReaderSection title={handbook[6].title} body={handbook[6].body.slice(0, 1)} />
+      </div>
+    </div>
+  )
+}
+
+// Two cards on the faint brand ground: a day's line and its calendar on its side. Static.
+function SplitLayoutMini() {
+  return (
+    <div className="h-80 w-130 overflow-hidden rounded-lg border">
+      <SplitLayout
+        align="center"
+        start={
+          <div className="flex flex-col gap-1 text-center">
+            <p className="text-sm font-medium">Sunday, 6 December</p>
+            <p className="text-sm text-muted-foreground">Two sessions at Ribeira</p>
+          </div>
+        }
+        end={<ActivityCalendar days={waterDays} today="2026-12-06" weeks={8} orientation="vertical" />}
+      />
+    </div>
+  )
+}
+
+const scanPages = [{ id: "p1", width: 595, height: 842, content: <ScanPage page={1} /> }]
+const scanMarks = [{ id: "board-7", page: "p1", x: 62, y: 296, width: 471, height: 22, label: "Soft-top board 7'0" }]
+
+// A scanned invoice under its toolbar, the line that differs marked. Static.
+function DocumentViewerMini() {
+  return (
+    <div className="h-90 w-100 overflow-hidden rounded-xl border bg-sheet px-5">
+      <DocumentViewer pages={scanPages} marks={scanMarks} name="atlantico-pranchas-AP-118.pdf" />
+    </div>
+  )
+}
+
+// The switch at the end of a top strip, as an app places it. Static.
+function ThemeToggleMini() {
+  return (
+    <div className="flex h-10 w-64 items-center justify-between rounded-lg border px-3">
+      <span className="text-sm text-muted-foreground">Bookings</span>
+      <ThemeToggle />
+    </div>
+  )
+}
+
+const portfolioShots = "/blocks/portfolio"
+
+// A project tile: the screen inside its window. Static.
+function ScreenStageMini() {
+  return (
+    <ScreenStage
+      className="w-80"
+      title="Team overview"
+      src={`${portfolioShots}/overview-day.webp`}
+      srcDark={`${portfolioShots}/overview-night.webp`}
+      alt=""
+    />
+  )
+}
+
+// The empty slots in their shapes. Static.
+function MediaSlotMini() {
+  return (
+    <div className="flex w-80 flex-col gap-2">
+      <MediaSlot ratio="16:9" />
+      <div className="grid grid-cols-3 items-start gap-2">
+        <MediaSlot ratio="square" />
+        <MediaSlot ratio="4:5" />
+        <MediaSlot ratio="4:3" />
+      </div>
+    </div>
+  )
+}
+
+// One brand colour in three sizes, then the empty tone. Static.
+function BrandSphereMini() {
+  return (
+    <div className="flex items-center gap-4">
+      <BrandSphere size="sm" />
+      <BrandSphere />
+      <BrandSphere size="lg" />
+      <BrandSphere tone="empty" />
+    </div>
+  )
+}
+
+// How ordering works, with a thread peeking in. Static.
+function PeekCardMini() {
+  return (
+    <PeekCard className="w-160 grid-cols-2!">
+      <PeekCardIntro>
+        <BrandSphere />
+        <div className="flex flex-col gap-2">
+          <PeekCardTitle>Order by message</PeekCardTitle>
+          <PeekCardDescription>Send a photo of what you want, and get a price back within a day.</PeekCardDescription>
+        </div>
+      </PeekCardIntro>
+      <PeekCardPanel title="A new order">
+        <div className="flex gap-3">
+          <BrandSphere tone="empty" size="sm" />
+          <Text>Could you shape a 6&apos;2 fish for small summer waves?</Text>
+        </div>
+        <div className="flex gap-3">
+          <BrandSphere size="sm" />
+          <Text>Yes: 640 euros, ready in three weeks.</Text>
+        </div>
+      </PeekCardPanel>
+    </PeekCard>
+  )
+}
+
+const miniaturesF: Record<string, ComponentType<{ awake: boolean }>> = {
+  "activity-calendar": ActivityCalendarMini,
+  "corner-fold": CornerFoldMini,
+  "page-grid": PageGridMini,
+  "page-strip": PageStripMini,
+  "paged-reader": PagedReaderMini,
+  reader: ReaderMini,
+  "split-layout": SplitLayoutMini,
+  "document-viewer": DocumentViewerMini,
+  "theme-toggle": ThemeToggleMini,
+  "screen-stage": ScreenStageMini,
+  "media-slot": MediaSlotMini,
+  "brand-sphere": BrandSphereMini,
+  "peek-card": PeekCardMini,
+}
+
 const miniatures: Record<string, Miniature> = {
   "animated-icon": AnimatedIconMini,
   "app-shell": AppShellMini,
@@ -2948,6 +3204,7 @@ const miniatures: Record<string, Miniature> = {
   ...miniaturesC,
   ...miniaturesD,
   ...miniaturesE,
+  ...miniaturesF,
   badge: BadgeMini,
   button: ButtonMini,
   checkbox: CheckboxMini,

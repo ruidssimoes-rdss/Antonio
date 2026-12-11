@@ -25,7 +25,8 @@ import { PageIntro, SectionHead } from "@/app/page-intro"
 import { TopRowActions } from "@/app/site-shell"
 import { ViewSwitch } from "@/app/library/overview"
 import { LiveTile } from "@/app/library/miniatures"
-import { BlocksGrid } from "@/app/blocks/overview"
+import { BlockMiniature } from "@/app/blocks/overview"
+import { Tile } from "@/components/tile"
 import type { CatalogueRow, PackInfo } from "@/catalogue"
 
 import { ExperimentalTag } from "./tags"
@@ -192,10 +193,14 @@ function catalogueColumns(packs: PackInfo[]) {
     helper.accessor("name", {
       header: "Name",
       meta: { emphasis: "strong" },
+      // The name, then its New or Updated mark while it shows.
       cell: ({ row }) => (
-        <Link href={row.original.path} onClick={(event) => event.stopPropagation()}>
-          {row.original.name}
-        </Link>
+        <span className="inline-flex items-center gap-1.5">
+          <Link href={row.original.path} onClick={(event) => event.stopPropagation()}>
+            {row.original.name}
+          </Link>
+          <ChangeTag page={row.original.path} />
+        </span>
       ),
     }),
     helper.accessor((item) => item.short ?? item.line, {
@@ -248,32 +253,31 @@ function ListView({ groups, packs }: { groups: Groups; packs: PackInfo[] }) {
   )
 }
 
-// Grid: a section per job, the pieces' live tiles then the blocks' screens.
+// Grid: a section per job, one grid of tiles of one size: the pieces' live
+// miniatures, then the blocks' screens. A tile carries one mark, Experimental
+// where it applies; New and Updated show in the list and in Search.
 function GridView({ groups, icons }: { groups: { job: string; rows: CatalogueRow[] }[]; icons: Record<string, ReactNode> }) {
-  const tag = (item: CatalogueRow) => (
-    <>
-      {item.status === "experimental" && <ExperimentalTag className="relative z-1" />}
-      <ChangeTag page={item.path} />
-    </>
-  )
+  const tag = (item: CatalogueRow) => (item.status === "experimental" ? <ExperimentalTag className="relative z-1" /> : undefined)
   return (
     <div className="flex flex-col gap-10 in-data-[library-view=list]:hidden">
       {groups.map(({ job, rows }) => {
-        const pieces = rows.filter((item) => item.kind === "piece")
-        const blocks = rows.filter((item) => item.kind === "block")
+        const ordered = [...rows.filter((item) => item.kind === "piece"), ...rows.filter((item) => item.kind === "block")]
         return (
           <section key={job} aria-labelledby={`catalogue-${job}`} className="flex flex-col gap-3">
             <SectionHead id={`catalogue-${job}`} title={job} />
-            {pieces.length > 0 && (
-              <ul className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
-                {pieces.map((item) => (
-                  <li key={item.slug} className="min-w-0">
-                    <LiveTile slug={item.slug} href={item.path} name={item.name} tag={tag(item)} caption={item.line} icon={icons[`piece/${item.slug}`]} />
-                  </li>
-                ))}
-              </ul>
-            )}
-            {blocks.length > 0 && <BlocksGrid items={blocks.map(({ slug, name, line }) => ({ slug, name, description: line }))} />}
+            <ul className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+              {ordered.map((item) => (
+                <li key={`${item.kind}-${item.slug}`} className="min-w-0">
+                  {item.kind === "piece" ? (
+                    <LiveTile slug={item.slug} href={item.path} name={item.name} tag={tag(item)} icon={icons[`piece/${item.slug}`]} />
+                  ) : (
+                    <Tile href={item.path} name={item.name} tag={tag(item)}>
+                      <BlockMiniature slug={item.slug} />
+                    </Tile>
+                  )}
+                </li>
+              ))}
+            </ul>
           </section>
         )
       })}
