@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 
-import { Command, CommandDialog, CommandEmpty, CommandFooter, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@/components/ui/command"
+import { Command, CommandDialog, CommandEmpty, CommandFooter, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { Kbd } from "@/components/ui/kbd"
 import type { CatalogueRow } from "@/catalogue"
 import { resolve } from "../../../packages/cli/bin/resolve.mjs"
@@ -106,9 +106,6 @@ function CatalogueSearch({ rows, open, onOpenChange }: { rows: CatalogueRow[]; o
       className="h-(--size-row)"
     >
       {item.name}
-      {item.status === "experimental" && (
-        <CommandShortcut className="tracking-normal text-quiet-foreground group-data-selected/command-item:text-quiet-foreground">Experimental</CommandShortcut>
-      )}
     </CommandItem>
   )
 

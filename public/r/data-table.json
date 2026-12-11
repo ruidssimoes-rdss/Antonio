@@ -30,7 +30,7 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.16.0",
+    "release": "3.16.1",
     "changes": [
       {
         "date": "2026-12-11",

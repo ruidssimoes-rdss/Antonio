@@ -29,7 +29,6 @@ import { BlockMiniature } from "@/app/blocks/overview"
 import { Tile } from "@/components/tile"
 import type { CatalogueRow, PackInfo } from "@/catalogue"
 
-import { ExperimentalTag } from "./tags"
 
 // The facets, each in the address (?job=forms&status=stable), so any view
 // can be shared and an agent can open it directly. Values are lower case.
@@ -155,7 +154,6 @@ function IndexView({ rows }: { rows: CatalogueRow[] }) {
                   <span className="min-w-0 truncate">{item.name}</span>
                   <span className="ml-auto flex shrink-0 items-center gap-1.5">
                     <ChangeTag page={item.path} />
-                    {item.status === "experimental" && <ExperimentalTag />}
                   </span>
                 </Link>
               </li>
@@ -173,9 +171,10 @@ const usedLabel = (screen: string) => {
 }
 
 // Status as a Badge, one look each, as the Data Table shows record states:
-// Core filled, Stable outlined, Experimental the quiet status tag.
+// Core filled, Stable outlined. An item no screen uses yet carries no mark;
+// its Used by cell says so.
 function Status({ item }: { item: CatalogueRow }) {
-  if (item.status === "experimental") return <ExperimentalTag />
+  if (item.status === "experimental") return null
   return item.layer === "core" ? <Badge variant="secondary">Core</Badge> : <Badge variant="outline">Stable</Badge>
 }
 
@@ -253,10 +252,9 @@ function ListView({ groups, packs }: { groups: Groups; packs: PackInfo[] }) {
 }
 
 // Grid: a section per job, one grid of tiles of one size: the pieces' live
-// miniatures, then the blocks' screens. A tile carries one mark, Experimental
-// where it applies; New and Updated show in the list and in Search.
+// miniatures, then the blocks' screens. Tiles carry no marks; New and
+// Updated show in the list and in Search.
 function GridView({ groups, icons }: { groups: { job: string; rows: CatalogueRow[] }[]; icons: Record<string, ReactNode> }) {
-  const tag = (item: CatalogueRow) => (item.status === "experimental" ? <ExperimentalTag className="relative z-1" /> : undefined)
   return (
     <div className="flex flex-col gap-10 in-data-[library-view=list]:hidden">
       {groups.map(({ job, rows }) => {
@@ -268,9 +266,9 @@ function GridView({ groups, icons }: { groups: { job: string; rows: CatalogueRow
               {ordered.map((item) => (
                 <li key={`${item.kind}-${item.slug}`} className="min-w-0">
                   {item.kind === "piece" ? (
-                    <LiveTile slug={item.slug} href={item.path} name={item.name} tag={tag(item)} icon={icons[`piece/${item.slug}`]} />
+                    <LiveTile slug={item.slug} href={item.path} name={item.name} icon={icons[`piece/${item.slug}`]} />
                   ) : (
-                    <Tile href={item.path} name={item.name} tag={tag(item)}>
+                    <Tile href={item.path} name={item.name}>
                       <BlockMiniature slug={item.slug} />
                     </Tile>
                   )}

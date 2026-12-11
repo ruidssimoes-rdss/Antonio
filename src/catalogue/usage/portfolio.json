@@ -1,0 +1,25 @@
+{
+  "app": "portfolio",
+  "verified": true,
+  "source": "Scanned on 11 Dec 2026 from the app's code: what each page and its layouts import, plus blocks installed and built into pages, plus open branches.",
+  "screens": {
+    "home": [
+      "link",
+      "portfolio-home",
+      "pulse",
+      "screen-stage",
+      "tabs",
+      "text",
+      "theme-toggle"
+    ],
+    "work/[slug]": [
+      "button",
+      "description-list",
+      "link",
+      "project-page",
+      "screen-stage",
+      "text",
+      "theme-toggle"
+    ]
+  }
+}

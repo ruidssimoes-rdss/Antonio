@@ -26,8 +26,14 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "3.16.0",
+    "release": "3.16.1",
     "changes": [
+      {
+        "date": "2026-12-11",
+        "version": "3.16.1",
+        "kind": "Updated",
+        "text": "Now Experimental, as no app uses it at the moment."
+      },
       {
         "date": "2026-12-07",
         "version": "3.2.0",
