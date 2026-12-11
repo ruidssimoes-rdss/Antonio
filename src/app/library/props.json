@@ -378,9 +378,10 @@
     },
     {
      "name": "look",
-     "type": "\"strip\"",
+     "type": "\"strip\" | \"sidebar\"",
      "required": false,
-     "description": "strip, the one look since 3.0.0 (rail, the icon sidebar, is gone)."
+     "description": "strip, the default: the top strip over the sidebar and the panel.",
+     "default": "\"strip\""
     },
     {
      "name": "brand",

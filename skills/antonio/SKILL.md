@@ -19,7 +19,7 @@ Core pieces, the ones every screen is built from: alert, alert-dialog, avatar, b
 - Overlays: context-menu, hover-card, tour.
 - Feedback: error-state, empty-states.
 - Conversation: bubble, message, trace, agent-approval.
-- Site: animated-icon, brand-mark, glass-mark, halftone-field.
+- Site: animated-icon, brand-mark, halftone-field.
 
 Not sure which piece? Say what the screen has to do: https://www.antonio-ui.com/resolve?intent=pick%20a%20date%20range or `npx antonio-ui resolve "pick a date range"` gives the piece, why, and the runner-up.
 

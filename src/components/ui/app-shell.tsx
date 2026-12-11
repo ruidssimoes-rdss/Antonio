@@ -1105,6 +1105,78 @@ function StripMarkMenu({ menu, children }: { menu: React.ReactNode; children: Re
   )
 }
 
+// Sidebar look: Search as a field's face the sidebar's width, opening Command.
+function SideSearch({ onSearch }: { onSearch: () => void }) {
+  const labels = React.useContext(LabelsContext)
+  return (
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      onClick={onSearch}
+      data-slot="app-shell-search"
+      className="group/search flex h-7 w-full shrink-0 items-center gap-2 rounded-md border border-border bg-sheet pr-1 pl-2.5 text-sm text-muted-foreground transition-colors duration-quick ease-even outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+    >
+      <SearchIcon className="size-4 shrink-0" />
+      <span className="min-w-0 flex-1 truncate text-left">{labels.search}</span>
+      <Kbd className="bg-transparent text-muted-foreground">⌘K</Kbd>
+    </button>
+  )
+}
+
+// Sidebar look, from 768: the mark, Search 16 under it and the nav 12 under
+// that, the strip's end (a theme switch) at the foot. Folded, one icon wide:
+// the mark, Search's icon, the sections' icons and the strip's end.
+function SideSidebar({
+  rows,
+  mark,
+  foldedMark,
+  onSearch,
+  onViewport,
+}: {
+  rows: StripRows
+  mark: React.ReactNode
+  foldedMark?: React.ReactNode
+  onSearch: () => void
+  onViewport: (element: HTMLDivElement | null) => void
+}) {
+  const labels = React.useContext(LabelsContext)
+  const folds = foldedMark !== undefined
+  const open = folds ? "group-data-folded/app-shell:hidden" : undefined
+  const shut = "hidden group-data-folded/app-shell:flex"
+  return (
+    <div
+      data-slot="app-shell-side"
+      className="flex h-full min-h-0 w-69 flex-col gap-4 py-5 pr-4 pl-3 group-data-folded/app-shell:w-13 group-data-folded/app-shell:pr-3"
+    >
+      <div className={cn("flex h-7 shrink-0 items-center", open)}>{mark}</div>
+      {folds && <div className={cn("h-7 w-7 shrink-0 items-center justify-center", shut)}>{foldedMark}</div>}
+      <div className="flex min-h-0 flex-1 flex-col gap-3">
+        <div className={cn("flex shrink-0", open)}>
+          <SideSearch onSearch={onSearch} />
+        </div>
+        {folds && (
+          <div className={cn("shrink-0", shut)}>
+            <RailTip label={labels.search}>
+              <Button variant="ghost" size="icon" aria-label={labels.search} aria-haspopup="dialog" onClick={onSearch}>
+                <SearchIcon />
+              </Button>
+            </RailTip>
+          </div>
+        )}
+        <div className={cn("min-h-0 flex-1", open)}>
+          <StripSidebar {...rows} end={undefined} onViewport={onViewport} />
+        </div>
+        {folds && (
+          <div className="hidden min-h-0 flex-1 group-data-folded/app-shell:block">
+            <StripRail {...rows} />
+          </div>
+        )}
+      </div>
+      {rows.end && <div className="flex shrink-0 items-center">{rows.end}</div>}
+    </div>
+  )
+}
+
 // The top strip's Search: a field's face, 240 wide, centred on the panel
 // (so it moves with the panel's edge as the sidebar folds), opening Command.
 function StripSearch({ onSearch }: { onSearch: () => void }) {
@@ -1278,6 +1350,7 @@ function useOwnWidth(ref: React.RefObject<HTMLElement | null>) {
 
 function AppShell({
   id = "app-shell",
+  look = "strip",
   brand,
   nav,
   navLabel = "Main",
@@ -1312,8 +1385,13 @@ function AppShell({
 }: {
   // Keeps the right panel's width between visits.
   id?: string
-  // strip, the one look since 3.0.0 (rail, the icon sidebar, is gone).
-  look?: "strip"
+  // strip, the default: the top strip over the sidebar and the panel.
+  // Added: sidebar, no top strip. The mark, Search (a field's face, the
+  // sidebar's width) and the nav sit in the sidebar, the strip's end (a
+  // theme switch) at its foot; the panel stands 4 from the window's edges
+  // with a 16 corner, and its top row starts with a tab: the fold button
+  // and the breadcrumb. A phone is the same in both looks.
+  look?: "strip" | "sidebar"
   brand: AppShellBrand
   nav: AppShellNavItem[]
   navLabel?: string
@@ -1444,6 +1522,7 @@ function AppShell({
   const canFold = foldable
   const compact = gutter === "compact"
   const fluid = gutter === "fluid"
+  const side = look === "sidebar"
   const storedFold = React.useSyncExternalStore(subscribeFold, () => (canFold ? readFold(id) : null), () => null)
   // The docked aside's room in the fold's sum, while it shows from 1024.
   const asideRoom =
@@ -1494,7 +1573,7 @@ function AppShell({
       const element = root.current
       const active = document.activeElement
       const mine = Boolean(element && active && element.contains(active))
-      const alone = (!active || active === document.body) && document.querySelectorAll('[data-slot="app-shell"][data-look="strip"]').length === 1
+      const alone = (!active || active === document.body) && document.querySelectorAll('[data-slot="app-shell"][data-look]').length === 1
       if (!mine && !alone) return
       event.preventDefault()
       if (onSearchProp) onSearchProp()
@@ -1791,13 +1870,30 @@ function AppShell({
       <SideSheetIcon />
     </Button>
   )
+  // Sidebar: the tab at the start of the panel's top row, from 768: the
+  // fold button and the breadcrumb on a quiet fill, 28 tall.
+  const sideTab = side && !narrow && (
+    <div
+      data-slot="app-shell-tab"
+      className="flex h-7 min-w-0 shrink items-center gap-2 rounded-md border border-border bg-muted pr-2.5 pl-1 @max-3xl/app-shell:hidden"
+    >
+      {canFold && (
+        <RailTip label={folded ? labels.unfoldSidebar : labels.foldSidebar}>
+          <Button variant="ghost" size="icon" aria-label={folded ? labels.unfoldSidebar : labels.foldSidebar} onClick={toggleFold} className="size-6 shrink-0">
+            <PanelLeftIcon />
+          </Button>
+        </RailTip>
+      )}
+      <StripCrumbs nav={allRows} breadcrumb={breadcrumb} />
+    </div>
+  )
   const main = (
     <Main
       id={mainId}
       tabIndex={-1}
       className={cn("flex flex-1 flex-col outline-none", docked ? "h-full min-w-0" : "min-h-0")}
     >
-      {(header || asideButton || asideToggle) && (
+      {(header || asideButton || asideToggle || sideTab) && (
         <div
           data-slot="app-shell-top"
           data-scrolled={scrolled || undefined}
@@ -1809,10 +1905,19 @@ function AppShell({
                 ? "@3xl/app-shell:px-6 @3xl/app-shell:pt-6 @wide/app-shell:px-10 @wide/app-shell:pt-10"
                 : "@3xl/app-shell:px-10 @3xl/app-shell:pt-10",
             // Before the measure: a row that holds only the aside's toggle stays out where it has none.
-            !header && aside && !aside.closable && "@5xl/app-shell:hidden"
+            !header && aside && !aside.closable && "@5xl/app-shell:hidden",
+            // Sidebar: a row that holds only the tab stays out on a phone.
+            !header && !asideButton && !asideToggle && "@max-3xl/app-shell:hidden"
           )}
         >
-          {asideButton || asideToggle ? (
+          {sideTab ? (
+            <div className="flex items-center gap-3">
+              {sideTab}
+              <div className="min-w-0 flex-1">{header}</div>
+              {asideButton}
+              {asideToggle}
+            </div>
+          ) : asideButton || asideToggle ? (
             <div className="flex items-start gap-3">
               <div className="min-w-0 flex-1">{header}</div>
               {asideButton}
@@ -1843,7 +1948,7 @@ function AppShell({
             fluid ? "@3xl/app-shell:px-(--gutter-fluid)" : compact ? "@3xl/app-shell:px-6 @wide/app-shell:px-10" : "@3xl/app-shell:px-10",
             footer ? "pb-3 @3xl/app-shell:pb-6" : dockLayout ? "pb-4" : "pb-[calc(--spacing(4)+env(safe-area-inset-bottom))]",
             !footer && (fluid ? "@3xl/app-shell:pb-(--gutter-fluid)" : compact ? "@3xl/app-shell:pb-6 @wide/app-shell:pb-10" : "@3xl/app-shell:pb-10"),
-            header || asideButton || asideToggle
+            header || asideButton || asideToggle || sideTab
               ? "pt-3 @3xl/app-shell:pt-6"
               : cn("pt-4", fluid ? "@3xl/app-shell:pt-(--gutter-fluid)" : compact ? "@3xl/app-shell:pt-6 @wide/app-shell:pt-10" : "@3xl/app-shell:pt-10")
           )}
@@ -1926,7 +2031,7 @@ function AppShell({
     <div
       ref={root}
       data-slot="app-shell"
-      data-look="strip"
+      data-look={look}
       data-app-shell-foldable={canFold ? "" : undefined}
       data-gutter={gutter}
       // The fold script below sets data-folded before React hydrates (a
@@ -1942,13 +2047,16 @@ function AppShell({
       {skipLink}
       <div
         inert={takeoverOpen || (panelFull && panelOpen)}
-        className="flex min-h-0 flex-1 flex-col gap-3 p-3 pr-[calc(--spacing(3)+env(safe-area-inset-right))] pl-[calc(--spacing(3)+env(safe-area-inset-left))] pt-[calc(--spacing(3)+env(safe-area-inset-top))]"
+        className={cn(
+          "flex min-h-0 flex-1 flex-col gap-3 p-3 pr-[calc(--spacing(3)+env(safe-area-inset-right))] pl-[calc(--spacing(3)+env(safe-area-inset-left))] pt-[calc(--spacing(3)+env(safe-area-inset-top))]",
+          side && "@3xl/app-shell:gap-0 @3xl/app-shell:p-1"
+        )}
       >
         {/* The top strip: from 768 the mark over the sidebar, then over the
             panel the fold button and the breadcrumb, Search centred on the
             panel and the strip's end (a theme switch) at its end. On a
             phone the mark, the menu, the page's name and Search's icon. */}
-        <div data-slot="app-shell-strip" className="flex h-7 shrink-0 items-center gap-3">
+        <div data-slot="app-shell-strip" className={cn("flex h-7 shrink-0 items-center gap-3", side && "@3xl/app-shell:hidden")}>
           {mayBeNarrow && (
             <div className="flex min-w-0 flex-1 items-center gap-2 px-3 @3xl/app-shell:hidden">
               {markHome(markFace(true))}
@@ -1966,7 +2074,7 @@ function AppShell({
               </Button>
             </div>
           )}
-          {!narrow && (
+          {!narrow && !side && (
             <>
               {mark}
               {/* Over the panel, three columns: the two sides share what Search
@@ -1990,10 +2098,27 @@ function AppShell({
             </>
           )}
         </div>
-        <div className="flex min-h-0 flex-1 gap-3">
+        <div className={cn("flex min-h-0 flex-1 gap-3", side && "@3xl/app-shell:gap-1")}>
+          {!narrow && side && (
+            <div
+              data-slot="app-shell-sidebar"
+              className={cn(
+                "h-full shrink-0 overflow-hidden transition-[width] duration-move ease-even motion-reduce:transition-none @max-3xl/app-shell:hidden",
+                canFold ? "w-69 group-data-folded/app-shell:w-13 group-data-folded/app-shell:overflow-visible" : "w-69"
+              )}
+            >
+              <SideSidebar
+                rows={rows}
+                mark={markHome(markFace(false))}
+                foldedMark={canFold ? markHome(markFace(true)) : undefined}
+                onSearch={onSearch}
+                onViewport={setSidebarViewport}
+              />
+            </div>
+          )}
           {/* The sidebar clips its list while it opens, with 4 of room past
               the rows on each side, so their focus ring and fills are never cut. */}
-          {!narrow && (
+          {!narrow && !side && (
             <div
               data-slot="app-shell-sidebar"
               className={cn(
@@ -2015,7 +2140,7 @@ function AppShell({
           {!narrow && (
             // The sidebar's edge ticks, on the panel's left edge, the panel's
             // full height; a zero width spot that takes back the gap it adds.
-            <div aria-hidden="true" className={cn("relative -mr-3 w-0 shrink-0 @max-3xl/app-shell:hidden", canFold && "group-data-folded/app-shell:hidden")}>
+            <div aria-hidden="true" className={cn("relative w-0 shrink-0 @max-3xl/app-shell:hidden", side ? "-mr-1" : "-mr-3", canFold && "group-data-folded/app-shell:hidden")}>
               <ScrollEdge target={sidebarViewport} corner="var(--radius-lg)" className="absolute inset-y-0 right-0 w-1.5" />
             </div>
           )}
@@ -2023,6 +2148,7 @@ function AppShell({
             data-slot="app-shell-panel"
             className={cn(
               "relative flex min-w-0 flex-1 overflow-hidden rounded-lg border border-border bg-sheet",
+              side && "@3xl/app-shell:rounded-2xl",
               docked ? "flex-row" : "flex-col"
             )}
           >

@@ -60,6 +60,7 @@ function Commands({
   lines,
   prompt = false,
   wrap = false,
+  plain = false,
   className,
 }: {
   title: string
@@ -67,6 +68,8 @@ function Commands({
   prompt?: boolean
   // Wraps a line too long for its box instead of scrolling it.
   wrap?: boolean
+  // A quiet title with no icon (Get started's first screen).
+  plain?: boolean
   className?: string
 }) {
   const [manager, setManager] = useManager()
@@ -75,8 +78,8 @@ function Commands({
   return (
     <CodeBlock size="sm" className={className}>
       <CodeBlockHeader>
-        <CodeBlockTitle>
-          {prompt ? <AiSparkleFilledIcon /> : <TerminalIcon />}
+        <CodeBlockTitle className={plain ? "text-xs text-muted-foreground" : undefined}>
+          {!plain && (prompt ? <AiSparkleFilledIcon /> : <TerminalIcon />)}
           {title}
         </CodeBlockTitle>
         <CodeBlockActions>

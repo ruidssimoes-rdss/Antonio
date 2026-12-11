@@ -2,6 +2,19 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.15.0
+
+11 December 2026
+
+### New
+
+- **App Shell**: `look="sidebar"` drops the top strip. The mark, Search and the nav sit in a `280px` sidebar with the theme switch at its foot; the panel stands `4px` from the window's edges with `16px` corners, and its top row starts with a tab holding the fold button and the breadcrumb.
+
+### Updated
+
+- **Theme**: In Day, the frame App Shell's panel sits on is `#f5f5f5`, down from `#ffffff`, so the white panel reads as a panel.
+- **Glass Mark**: Now Experimental.
+
 ## 3.14.2
 
 11 December 2026
