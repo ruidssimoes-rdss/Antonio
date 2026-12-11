@@ -1,15 +1,15 @@
 "use client"
 
-import Link from "next/link"
 import { useState, type ReactNode } from "react"
 import { cn } from "cn"
 
-import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, ChevronRightIcon } from "@/components/icons"
+import { ArrowUpRightIcon, ChevronRightIcon } from "@/components/icons"
 import { buttonVariants } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { CodeBlockContent, CodeBlockCopyButton, CodeBlock } from "@/components/ui/code-block"
 import { SpecChip } from "@/app/foundations/spec-chip"
 import { SpecItem, SpecList, SpecSection, specColumn } from "@/app/foundations/spec-list"
+import { PageFoot } from "@/app/foundations/page-foot"
 
 import type { Prop, PropsComponent } from "./props"
 
@@ -163,30 +163,6 @@ function ShowCode({ code, previewHref }: { code: string; previewHref?: string | 
   )
 }
 
-// The foot: the pieces either side as two cards.
-function FootCards({ prev, next }: { prev: Neighbour; next: Neighbour }) {
-  const card =
-    "group flex min-h-16 flex-1 items-center gap-3 rounded-xl bg-card px-4 py-3 ring-1 ring-foreground/10 transition-colors hover:bg-muted"
-  return (
-    <nav aria-label="Pieces" className="flex gap-3 max-sm:flex-col">
-      <Link href={prev.href} rel="prev" className={card}>
-        <ArrowLeftIcon className="size-4 text-muted-foreground" />
-        <span className="ml-auto flex flex-col items-end">
-          <span className="text-xs text-quiet-foreground">Previous</span>
-          <span className="text-sm">{prev.name}</span>
-        </span>
-      </Link>
-      <Link href={next.href} rel="next" className={card}>
-        <span className="flex flex-col">
-          <span className="text-xs text-quiet-foreground">Next</span>
-          <span className="text-sm">{next.name}</span>
-        </span>
-        <ArrowRightIcon className="ml-auto size-4 text-muted-foreground" />
-      </Link>
-    </nav>
-  )
-}
-
 function PieceBottom({
   use,
   code,
@@ -215,11 +191,11 @@ function PieceBottom({
       {lab}
       <div className={cn(specColumn, "mb-10", lab && "mt-10")}>
         <div className="border-t border-border pt-10">
-          <FootCards prev={prev} next={next} />
+          <PageFoot label="Pieces" prev={prev} next={next} />
         </div>
       </div>
     </>
   )
 }
 
-export { FootCards, PieceBottom, ShowCode }
+export { PieceBottom, ShowCode }

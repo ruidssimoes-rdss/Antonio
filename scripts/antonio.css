@@ -299,7 +299,7 @@
    transparent control hovers at 6 and 11, presses at 9 and 13. Borders 6
    and 7, the strong edge 15 and 17. Surfaces step up from the frame:
    Day frame, page and panel #ffffff (the panel shows by its border), card #fcfcfc, popover #ffffff;
-   Night frame #050505 (never pure black), page and panel #111111, card
+   Night frame #0b0b0b (never pure black), page and panel #111111, card
    #1b1b1b, popover #222222. Sunken wells: black 5 Day, 40 Night, with
    --on-sunken for what sits in them. Primary hover and press: 80 and 70. Text: Day #202020, #646464, #707070; Night
    #efefef, #b4b4b4, #8a8a8a, each at 4.5:1 or more on its surfaces.
@@ -586,7 +586,7 @@
   --swatch-3: var(--chart-4);
   --swatch-4: var(--chart-6);
   --swatch-5: var(--chart-7);
-  --sidebar: #050505;
+  --sidebar: #0b0b0b;
   --sidebar-hover: rgb(255 255 255 / 11%);
   --sidebar-foreground: #efefef;
   --sidebar-primary: #efefef;

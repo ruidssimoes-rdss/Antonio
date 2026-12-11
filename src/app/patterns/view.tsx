@@ -16,6 +16,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { PageIntro } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
+import { PageFoot } from "@/app/foundations/page-foot"
 
 import { buildTwice, ruleAnchor, rules as allRules, type Note, type Stage } from "./patterns"
 
@@ -436,14 +437,7 @@ function PatternView({
           </div>
         </div>
 
-        <nav aria-label="Patterns" className="mt-7 flex items-center justify-between gap-4 text-sm">
-          <Link href={prev.href} rel="prev" className="rounded-md py-3 text-muted-foreground hover:text-foreground">
-            ‹ {prev.name}
-          </Link>
-          <Link href={next.href} rel="next" className="rounded-md py-3 text-muted-foreground hover:text-foreground">
-            {next.name} ›
-          </Link>
-        </nav>
+        <PageFoot label="Patterns" prev={prev} next={next} className="mt-10" />
       </div>
     </PageTransition>
   )

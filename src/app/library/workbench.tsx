@@ -283,8 +283,9 @@ function Workbench({
           )}
         </div>
       </TopRowActions>
-      {/* The stage fills the room under the top row, 80 under it and 40 above the foot. */}
-      <div className="flex flex-1 flex-col pt-10 pb-10">
+      {/* The stage fills the room under the top row, its first line where
+          every page's is (rule 13), and 40 above the foot. */}
+      <div className="flex flex-1 flex-col pb-10">
         <section aria-label="Preview" className="flex min-h-80 flex-1 flex-col text-foreground">
           <div
             ref={frame}

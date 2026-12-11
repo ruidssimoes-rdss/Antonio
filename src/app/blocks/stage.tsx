@@ -1,6 +1,5 @@
 "use client"
 
-import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactElement } from "react"
 import { useTheme } from "next-themes"
@@ -26,6 +25,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { PageIntro } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
+import { PageFoot } from "@/app/foundations/page-foot"
 
 import { getBlock } from "./blocks"
 
@@ -384,14 +384,7 @@ function BlockView({
           </CodeBlockContent>
         </CodeBlock>
 
-        <nav aria-label="Blocks" className="mt-7 flex items-center justify-between gap-4 text-sm">
-          <Link href={prev.href} rel="prev" className="rounded-md text-muted-foreground hover:text-foreground">
-            ‹ {prev.name}
-          </Link>
-          <Link href={next.href} rel="next" className="rounded-md text-muted-foreground hover:text-foreground">
-            {next.name} ›
-          </Link>
-        </nav>
+        <PageFoot label="Blocks" prev={prev} next={next} className="mt-10" />
       </div>
     </PageTransition>
   )

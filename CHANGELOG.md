@@ -2,6 +2,14 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.14.1
+
+11 December 2026
+
+### Fixed
+
+- **Theme**: In Night, the frame App Shell's panel sits on is `#0b0b0b`, up from `#050505`, so it never reads as black beside the `#111111` panel.
+
 ## 3.14.0
 
 11 December 2026
