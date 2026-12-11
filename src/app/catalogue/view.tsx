@@ -154,14 +154,10 @@ function catalogueColumns(packs: PackInfo[]) {
       meta: { truncate: true, emphasis: "muted" },
       cell: ({ row, getValue }) => <span title={row.original.line}>{getValue()}</span>,
     }),
-    helper.accessor((item) => (item.kind === "block" ? "Block" : "Piece"), {
+    // Kind and pack in one, as a person would say it: "Base piece".
+    helper.accessor((item) => `${packName(item.pack)} ${item.kind}`, {
       id: "kind",
       header: "Kind",
-      cell: ({ getValue }) => <span className="text-muted-foreground">{getValue()}</span>,
-    }),
-    helper.accessor((item) => packName(item.pack), {
-      id: "pack",
-      header: "Pack",
       cell: ({ getValue }) => <span className="text-muted-foreground">{getValue()}</span>,
     }),
     helper.accessor("status", { header: "Status", cell: ({ row }) => <Status item={row.original} /> }),
