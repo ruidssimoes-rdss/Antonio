@@ -66,7 +66,7 @@ function PropsList({ components }: { components: PropsComponent[] }) {
           return (
             <li key={component.name} className="flex flex-col divide-y divide-border">
               {(several || plain) && (
-                <div className={cn("flex min-h-10 items-center gap-4 px-4 py-2", !plain && "bg-muted/50")}>
+                <div className={cn("flex min-h-10 items-center gap-4 px-4 py-2", !plain && "bg-muted")}>
                   <Mono className="text-sm text-foreground">{component.name}</Mono>
                   {component.also && (
                     <span className="ml-auto truncate text-xs text-quiet-foreground">

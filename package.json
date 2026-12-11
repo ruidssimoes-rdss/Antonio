@@ -17,6 +17,7 @@
     "lint": "eslint && node scripts/check-rules.mjs && npm run catalogue -- --check",
     "registry:build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/registry.mjs",
     "check:blocks": "node scripts/check-blocks.mjs",
+    "check:site": "node scripts/check-site.mjs",
     "check:merge": "node scripts/check-merge.mjs",
     "check:hygiene": "node scripts/check-hygiene.mjs",
     "brand:export": "node scripts/brand-export.mjs",
