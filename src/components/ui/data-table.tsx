@@ -401,6 +401,7 @@ function DataTable<TData extends object>({
   selectedRowIds,
   onSelectedRowIdsChange,
   scrollWave = "outside",
+  evenColumns = false,
   labels: labelsSet,
   className,
   bodyClassName,
@@ -477,6 +478,9 @@ function DataTable<TData extends object>({
   // for a table on an open canvas, needing about 10 clear around it), or
   // inside (a table flush in a Sheet, a Dialog or a box that clips).
   scrollWave?: "outside" | "inside"
+  // Every data column the same width, sharing the frame evenly (added), for
+  // an index where no column leads. Columns people drag keep their width.
+  evenColumns?: boolean
   // Every word the table shows or reads out (added).
   labels?: Partial<DataTableLabels>
   className?: string
@@ -676,6 +680,10 @@ function DataTable<TData extends object>({
     // it; widths are set in the table's own pixels, so the scale comes out.
     const scale = tableElement && tableElement.offsetWidth ? tableElement.getBoundingClientRect().width / tableElement.offsetWidth : 1
     const fits = !!tableElement && !!frame && tableElement.getBoundingClientRect().width / scale <= frame.clientWidth
+    // evenColumns: the frame less the fixed columns, shared by the data columns.
+    const dataColumns = leaves.filter((column) => !isFixed(column))
+    const fixedRoom = leaves.filter(isFixed).reduce((sum, column) => sum + (heads.current.get(column.id)?.getBoundingClientRect().width ?? 0) / scale, 0)
+    const share = evenColumns && frame && dataColumns.length ? Math.floor((frame.clientWidth - fixedRoom) / dataColumns.length) : undefined
     for (const columnId of missingKey.split(" ")) {
       const head = heads.current.get(columnId)
       const column = table.getColumn(columnId)
@@ -686,12 +694,12 @@ function DataTable<TData extends object>({
       // With pinFirst the pinned data column keeps to pinnedMax, so it never
       // takes half the frame; its text ends in an ellipsis.
       const capped = pinFirst && columnId === firstDataId ? Math.min(natural, pinnedMax) : natural
-      next[columnId] = isFixed(column) ? natural : Math.max(minWidth, capped)
+      next[columnId] = isFixed(column) ? natural : Math.max(minWidth, share ?? capped)
     }
     // Measured from the layout, before paint: the documented use of a layout effect.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMeasured((old) => ({ ...old, ...next }))
-  }, [missingKey, table, phone, pinFirst, firstDataId])
+  }, [missingKey, table, phone, pinFirst, firstDataId, evenColumns, leaves])
 
   // When the frame's width changes (a docked aside dragged, the window
   // resized), measured widths are laid out again, so the columns share the

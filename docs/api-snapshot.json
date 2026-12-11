@@ -2012,6 +2012,7 @@
       "data",
       "defaultHidden",
       "empty",
+      "evenColumns",
       "filterColumn",
       "filterPlaceholder",
       "focusColumns",

@@ -107,12 +107,16 @@ const card = z
     pairsWith: z.array(slug).optional(),
     synonyms: z.array(z.string().min(2)).optional(),
     line: z.string().min(10).optional(),
+    short: z.string().min(4).max(28).regex(/[^.]$/).optional(),
     a11y: z.string().min(10).optional(),
     since: z.string().regex(/^\d+\.\d+\.\d+$/).optional(),
   })
   .strict()
   .superRefine((value, ctx) => {
     const built = value.kind === "piece" || value.kind === "block"
+    const live = value.status === "experimental" || value.status === "stable"
+    if (built && live && !value.short) ctx.addIssue({ code: "custom", message: "needs short, its few words for the Catalogue list" })
+    if (!built && value.short) ctx.addIssue({ code: "custom", message: "short is for pieces and blocks only" })
     if (built) for (const field of ["job", "pack", "layer"]) if (!value[field]) ctx.addIssue({ code: "custom", message: `needs ${field}` })
     if (!built) for (const field of ["job", "tags", "pack", "layer"]) if (value[field]) ctx.addIssue({ code: "custom", message: `${field} is for pieces and blocks only` })
     if (value.status === "archived" && !value.supersededBy) ctx.addIssue({ code: "custom", message: "archived needs supersededBy" })
@@ -380,6 +384,7 @@ const items = [...byKey.values()].map((c) => {
     slug: c.slug,
     name: entry?.name ?? c.slug.replace(/-/g, " ").replace(/^./, (l) => l.toUpperCase()),
     line: c.line ?? entry?.line ?? "",
+    ...(c.short && { short: c.short }),
     path: `/${pathOf(c)}`,
     status: c.status,
     ...(c.job && { job: c.job, tags: c.tags ?? [], pack: c.pack, layer: c.layer }),

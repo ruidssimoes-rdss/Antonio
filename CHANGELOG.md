@@ -2,6 +2,14 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.14.0
+
+11 December 2026
+
+### Updated
+
+- **Data Table**: `evenColumns` gives every data column the same width, sharing the frame.
+
 ## 3.13.0
 
 11 December 2026

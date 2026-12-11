@@ -121,6 +121,10 @@ const longRead = (kind: MarkKind, pages: string[]): Mark[] =>
 const filing = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-11", release: "3.11.0" }))
 
+// 3.14.0: Data Table's even columns, 11 Dec 2026.
+const evenColumns = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-11", release: "3.14.0" }))
+
 // The 3.10.0 review fixes, 10 Dec 2026.
 const review310 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-10", release: "3.10.0" }))
@@ -179,7 +183,7 @@ const marks: Mark[] = [
   // Number Field, and the Density Strip, a new piece.
   ...signatureInputs("updated", ["library/filter-bar", "library/number-field"]),
   ...signatureInputs("new", ["library/density-strip"]),
-  ...topStrip("updated", ["library/data-table", "library/search-input", "library/breadcrumb", "blocks/settings", "blocks/table-with-filters", "blocks/dashboard-header", "blocks/right-panels"]),
+  ...topStrip("updated", ["library/search-input", "library/breadcrumb", "blocks/settings", "blocks/table-with-filters", "blocks/dashboard-header", "blocks/right-panels"]),
   ...post3("updated", ["library/badge", "library/text", "library/code-block", "foundations/colour"]),
   ...starters("new", ["blocks/starter-list", "blocks/starter-detail", "blocks/starter-settings", "blocks/starter-overview"]),
   ...starters("updated", ["library/card", "library/app-shell", "blocks/pricing", "blocks/feature-grid"]),
@@ -251,6 +255,8 @@ const marks: Mark[] = [
   // 3.11.0: one Catalogue for pieces and blocks, filtered by job, pack and
   // status; packs with one install each.
   ...filing("new", ["catalogue", "packs"]),
+  // 3.14.0: Data Table's evenColumns.
+  ...evenColumns("updated", ["library/data-table"]),
 ]
 
 

@@ -12,6 +12,7 @@ type CatalogueItem = {
   slug: string
   name: string
   line: string
+  short?: string
   path: string
   status: "experimental" | "stable" | "archived" | "internal"
   job?: string
@@ -56,13 +57,14 @@ const core = built.filter((item) => item.layer === "core")
 const packOf = (slug: string) => packs.find((pack) => pack.slug === slug)
 
 // The fields Search and the Catalogue need on the client, and nothing more.
-type CatalogueRow = Pick<CatalogueItem, "kind" | "slug" | "name" | "line" | "path" | "status" | "job" | "pack" | "layer" | "usedBy" | "synonyms" | "intents" | "notFor">
+type CatalogueRow = Pick<CatalogueItem, "kind" | "slug" | "name" | "line" | "short" | "path" | "status" | "job" | "pack" | "layer" | "usedBy" | "synonyms" | "intents" | "notFor">
 
-const row = ({ kind, slug, name, line, path, status, job, pack, layer, usedBy, synonyms, intents, notFor }: CatalogueItem): CatalogueRow => ({
+const row = ({ kind, slug, name, line, short, path, status, job, pack, layer, usedBy, synonyms, intents, notFor }: CatalogueItem): CatalogueRow => ({
   kind,
   slug,
   name,
   line,
+  ...(short && { short }),
   path,
   status,
   job,
