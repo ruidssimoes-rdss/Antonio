@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "antonio-pack-business",
+  "title": "Business pack",
+  "description": "Money and operations: periods, documents, checks, billing, teams and records. Every piece and block in António's Business pack, with the theme.",
+  "registryDependencies": [
+    "@antonio/antonio-theme",
+    "@antonio/billing-usage",
+    "@antonio/density-strip",
+    "@antonio/document-viewer",
+    "@antonio/inspector",
+    "@antonio/number-field",
+    "@antonio/period-picker",
+    "@antonio/reconciliation",
+    "@antonio/swatch-picker",
+    "@antonio/team-permissions"
+  ],
+  "type": "registry:item",
+  "meta": {
+    "release": "3.11.0"
+  }
+}

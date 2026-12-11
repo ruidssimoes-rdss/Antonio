@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "antonio-pack-reading",
+  "title": "Reading pack",
+  "description": "Long reads, books and lessons: paged and scrolled, with their contents and progress. Every piece and block in António's Reading pack, with the theme.",
+  "registryDependencies": [
+    "@antonio/antonio-theme",
+    "@antonio/activity-calendar",
+    "@antonio/corner-fold",
+    "@antonio/long-read",
+    "@antonio/page-grid",
+    "@antonio/page-strip",
+    "@antonio/paged-reader",
+    "@antonio/prose",
+    "@antonio/reader",
+    "@antonio/today"
+  ],
+  "type": "registry:item",
+  "meta": {
+    "release": "3.11.0"
+  }
+}

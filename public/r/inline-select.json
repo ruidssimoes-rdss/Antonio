@@ -1,8 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "inline-select",
-  "title": "Inline Select",
-  "description": "A short list that opens where it is clicked, with the current choice right under the pointer, for picking a value in place.",
+  "title": "inline-select",
   "dependencies": [
     "@base-ui/react@^1.9.0",
     "cn@^0.5.2"
@@ -26,8 +25,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.10.0",
+    "release": "3.11.0",
     "changes": [
+      {
+        "date": "2026-12-11",
+        "version": "3.11.0",
+        "kind": "Breaking",
+        "text": "Archived. Their pages lead to the piece that does the job (Combobox, Select, Menu, Select), and `npx antonio-ui add` with an old name adds the replacement and says so. Apps that already have them keep working: the files stay in the registry."
+      },
       {
         "date": "2026-12-05",
         "version": "3.0.0",

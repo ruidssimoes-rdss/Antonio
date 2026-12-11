@@ -1,0 +1,11 @@
+{
+  "app": "finance-app",
+  "verified": false,
+  "source": "Seeded by hand from project notes on 11 Dec 2026. The next `npx antonio-ui check --usage` in the app replaces this file with what its code imports.",
+  "screens": {
+    "shell": ["app-shell"],
+    "overview": ["stat-card", "chart", "tooltip", "card", "period-picker", "halftone-field"],
+    "invoices": ["table", "data-table"],
+    "scan": ["document-viewer"]
+  }
+}

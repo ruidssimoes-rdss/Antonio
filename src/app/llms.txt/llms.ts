@@ -3,11 +3,26 @@ import { add, install, licence, newApp, npmUrl, repoUrl, requirements, siteUrl }
 import { cutRule, pickRule, textRule } from "@/app/library/pick-rule"
 import { markdown, mdUrl, pages } from "@/app/md/markdown"
 import { checklist, rules } from "@/app/patterns/patterns"
+import { built, jobs, packs } from "@/catalogue"
 
 // /llms.txt: what António is, how to install it, the rules an agent
 // building with it follows, and every page as a link to its .md.
 // /llms-full.txt is the same, followed by every page in full.
 function llms() {
+  // Pieces or blocks by job, stable first; experimental ones listed apart,
+  // as they work but no real screen uses them yet.
+  const byJob = (kind: "piece" | "block") => {
+    const line = (item: (typeof built)[number]) => `- [${item.name}](${siteUrl}${item.path}.md): ${item.line}`
+    const stable = jobs
+      .map((job) => {
+        const list = built.filter((item) => item.kind === kind && item.job === job && item.status === "stable")
+        return list.length ? `### ${job}\n\n${list.map(line).join("\n")}` : ""
+      })
+      .filter(Boolean)
+      .join("\n\n")
+    const trying = built.filter((item) => item.kind === kind && item.status === "experimental")
+    return `${stable}\n\n### Experimental\n\nThey install and work, but no real screen uses them yet: prefer a stable ${kind} when one fits.\n\n${trying.map(line).join("\n")}`
+  }
   const list = (section: string) =>
     pages
       .filter((page) => page.section === section)
@@ -113,9 +128,15 @@ ${checklist.map((step, index) => `${index + 1}. ${step}`).join("\n")}
 
 The ${rules.length} composition rules, each with a check that passes or fails, live in one place: ${siteUrl}/patterns/rules.md. Read them before you build a screen, and check every one before you call it done. Every pattern: ${siteUrl}/patterns.md.
 
+## Catalogue
+
+Every piece and block below is in the Catalogue, by job (${jobs.join(", ")}), pack and status: ${siteUrl}/catalogue. As data, with what each is made of, what uses it and what to use instead: ${siteUrl}/catalogue.json. Core pieces are the ones every screen is built from; stable ones are used by a real screen; experimental ones work but are not proven yet.
+
+Packs, each added with one command (\`${add(["pack", "<name>"])}\`): ${packs.filter(({ slug }) => slug !== "base").map(({ slug, line }) => `${slug} (${line.replace(/\.$/, "")})`).join("; ")}.
+
 ## Library
 
-${list("library")}
+${byJob("piece")}
 
 ## Foundations
 
@@ -135,7 +156,7 @@ ${add(["<name>"])}
 
 App blocks fill their parent (App Shell, or a centred screen), so a page renders one in a full-height parent: \`<div className="h-svh"><SettingsBlock /></div>\`. Site blocks are sections and size to their content.
 
-${list("blocks")}
+${byJob("block")}
 
 ## Patterns
 

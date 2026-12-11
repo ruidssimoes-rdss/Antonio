@@ -1,8 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "hold-to-confirm",
-  "title": "Hold to Confirm",
-  "description": "Acts only once held. A fill sweeps across while held and drains back if released early.",
+  "title": "hold-to-confirm",
   "dependencies": [
     "cn@^0.5.2"
   ],
@@ -20,6 +19,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.10.0"
+    "release": "3.11.0",
+    "changes": [
+      {
+        "date": "2026-12-11",
+        "version": "3.11.0",
+        "kind": "Breaking",
+        "text": "No longer pieces of their own. They stay as parts of what uses them, and their pages lead to Confirm Popover, Scroll Area, the Editorial page block and Split Layout."
+      }
+    ]
   }
 }

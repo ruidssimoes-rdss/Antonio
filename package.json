@@ -1,6 +1,6 @@
 {
   "name": "antonio",
-  "version": "3.10.0",
+  "version": "3.11.0",
   "private": true,
   "license": "MIT",
   "description": "António, a component library for calm product UI, and its site.",
@@ -11,16 +11,17 @@
   },
   "scripts": {
     "dev": "next dev",
-    "prebuild": "npm run registry:build && node scripts/routes.mjs && node scripts/props.mjs",
+    "prebuild": "npm run registry:build && npm run catalogue && node scripts/routes.mjs && node scripts/props.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint && node scripts/check-rules.mjs",
-    "registry:build": "node scripts/registry.mjs",
+    "lint": "eslint && node scripts/check-rules.mjs && npm run catalogue -- --check",
+    "registry:build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/registry.mjs",
     "check:blocks": "node scripts/check-blocks.mjs",
     "check:merge": "node scripts/check-merge.mjs",
     "check:hygiene": "node scripts/check-hygiene.mjs",
     "brand:export": "node scripts/brand-export.mjs",
-    "icons:build": "node scripts/build-icons.mjs"
+    "icons:build": "node scripts/build-icons.mjs",
+    "catalogue": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/catalogue.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -55,6 +56,7 @@
     "pngjs": "^7.0.0",
     "svgo": "^4.1.0",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "zod": "^4.6.7"
   }
 }

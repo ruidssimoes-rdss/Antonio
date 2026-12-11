@@ -1,4 +1,6 @@
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { NextConfig } from "next";
 import { PHASE_PRODUCTION_BUILD } from "next/constants";
 
@@ -6,40 +8,31 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  // The Motion foundation became the Motion section's first page; Marks and
-  // Elevation became Selection and Surfaces. 3.0.0
-  // folded or moved five Library pages; their old addresses (and .md) follow.
+  // Old addresses come from the catalogue (src/catalogue/catalogue.json):
+  // each item's aliases send to it; an archived item's page sends to the
+  // item that replaced it, an internal one's to where it lives now. The .md
+  // copies follow. The Library and Blocks indexes are the Catalogue now.
   async redirects() {
-    const moved: [string, string][] = [
-      ["/library/range-slider", "/library/slider"],
-      ["/library/separator-with-label", "/library/separator"],
-      ["/library/popup", "/library/inline-select"],
-      ["/library/slide-to-confirm", "/motion/slide-to-confirm"],
-      ["/library/questionnaire", "/blocks/questionnaire"],
-      ["/library/site-column", "/blocks/editorial-page"],
-    ];
+    const catalogue = JSON.parse(readFileSync(join(import.meta.dirname, "src/catalogue/catalogue.json"), "utf8")) as {
+      items: { kind: string; path: string; status: string; aliases: string[]; supersededBy?: string; redirectTo?: string }[];
+    };
+    const section: Record<string, string> = { piece: "library", block: "blocks", pattern: "patterns", foundation: "foundations", motion: "motion" };
+    const pairs: [string, string][] = [];
+    for (const item of catalogue.items) {
+      if (item.kind === "rule") continue;
+      const live = item.status === "stable" || item.status === "experimental";
+      const to = live ? item.path : item.redirectTo ?? `/${section[item.kind]}/${item.supersededBy}`;
+      if (!live) pairs.push([item.path, to]);
+      for (const alias of item.aliases) pairs.push([`/${alias}`, to]);
+    }
     // The Changelog left the site: its old addresses open CHANGELOG.md in the repo.
     const changelog = "https://github.com/ruidssimoes-rdss/antonio/blob/main/CHANGELOG.md";
     return [
       { source: "/changelog", destination: changelog, permanent: false },
       { source: "/changelog.md", destination: changelog, permanent: false },
-      { source: "/foundations/motion", destination: "/motion/curves-and-timings", permanent: true },
-      { source: "/foundations/type", destination: "/foundations/text", permanent: true },
-      { source: "/foundations/type.md", destination: "/foundations/text.md", permanent: true },
-      { source: "/foundations/marks", destination: "/foundations/selection", permanent: true },
-      { source: "/foundations/marks.md", destination: "/foundations/selection.md", permanent: true },
-      { source: "/foundations/elevation", destination: "/foundations/surfaces", permanent: true },
-      { source: "/foundations/elevation.md", destination: "/foundations/surfaces.md", permanent: true },
-      ...[
-        ["day-and-night", "theme-switch"],
-        ["tooltip-drop-in", "tooltip"],
-        ["ticks-ripple", "scroll-wave"],
-        ["sidebar-give-back", "sidebar-reflow"],
-      ].flatMap(([from, to]) => [
-        { source: `/motion/${from}`, destination: `/motion/${to}`, permanent: true },
-        { source: `/motion/${from}.md`, destination: `/motion/${to}.md`, permanent: true },
-      ]),
-      ...moved.flatMap(([source, destination]) => [
+      { source: "/library", destination: "/catalogue?kind=piece", permanent: false },
+      { source: "/blocks", destination: "/catalogue?kind=block", permanent: false },
+      ...pairs.flatMap(([source, destination]) => [
         { source, destination, permanent: true },
         { source: `${source}.md`, destination: `${destination}.md`, permanent: true },
       ]),

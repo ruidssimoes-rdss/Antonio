@@ -77,18 +77,14 @@ import {
   LayoutHeaderIcon,
   LayoutListIcon,
   LayoutSplitIcon,
-  ListDetailIcon,
-  ListSearchIcon,
   LoaderCircleIcon,
   MegaphoneIcon,
   ModalIcon,
   MouseScrollIcon,
-  ScrollDepthIcon,
   NumberFieldIcon,
   OtpIcon,
   OverlayLayoutIcon,
   PageDotsIcon,
-  PanelTopIcon,
   PasswordFieldIcon,
   PopoverIcon,
   QuotaBarIcon,
@@ -101,7 +97,6 @@ import {
   PrismLightIcon,
   PulseIcon,
   SphereIcon,
-  SelectBoxIcon,
   SelectedRowIcon,
   SkeletonLoaderIcon,
   SolutionStepsIcon,
@@ -120,11 +115,9 @@ import {
   TopBannerIcon,
   TourHotspotIcon,
   VerticalTimelineIcon,
-  HoldToRecordIcon,
   BeforeAfterIcon,
   NumberFormatIcon,
   ContextWindowIcon,
-  PointerIcon,
   PromptComposerIcon,
   BookmarkIcon,
   LayoutBentoIcon,
@@ -140,7 +133,6 @@ import { AnimatedIconDemo } from "./demos/animated-icon"
 import { AppShellDemo } from "./demos/app-shell"
 import { AspectRatioDemo } from "./demos/aspect-ratio"
 import { AttachmentDemo } from "./demos/attachment"
-import { AutocompleteDemo } from "./demos/autocomplete"
 import { AvatarDemo } from "./demos/avatar"
 import { BadgeDemo } from "./demos/badge"
 import { BannerDemo } from "./demos/banner"
@@ -180,7 +172,6 @@ import { FieldDemo } from "./demos/field"
 import { FileUploadDemo } from "./demos/file-upload"
 import { FilterBarDemo } from "./demos/filter-bar"
 import { FormDemo } from "./demos/form"
-import { HoldToConfirmDemo } from "./demos/hold-to-confirm"
 import { HoverCardDemo } from "./demos/hover-card"
 import { ImageCompareDemo } from "./demos/image-compare"
 import { ScreenStageDemo } from "./demos/screen-stage"
@@ -201,11 +192,9 @@ import { LightboxDemo } from "./demos/lightbox"
 import { LinkDemo } from "./demos/link"
 import { MarkerDemo } from "./demos/marker"
 import { MenuDemo } from "./demos/menu"
-import { MenubarDemo } from "./demos/menubar"
 import { MessageDemo } from "./demos/message"
 import { MessageScrollerDemo } from "./demos/message-scroller"
 import { MeterDemo } from "./demos/meter"
-import { NativeSelectDemo } from "./demos/native-select"
 import { NavItemDemo } from "./demos/nav-item"
 import { NavigationMenuDemo } from "./demos/navigation-menu"
 import { NumberFieldDemo } from "./demos/number-field"
@@ -213,7 +202,6 @@ import { PageHeaderDemo } from "./demos/page-header"
 import { PaginationDemo } from "./demos/pagination"
 import { PasswordInputDemo } from "./demos/password-input"
 import { PopoverDemo } from "./demos/popover"
-import { InlineSelectDemo } from "./demos/inline-select"
 import { ProgressDemo } from "./demos/progress"
 import { PromptBoxDemo } from "./demos/prompt-box"
 import { RadioGroupDemo } from "./demos/radio-group"
@@ -221,7 +209,6 @@ import { RatingDemo } from "./demos/rating"
 import { ResizableDemo } from "./demos/resizable"
 import { RollingCounterDemo } from "./demos/rolling-counter"
 import { ScrollAreaDemo } from "./demos/scroll-area"
-import { ScrollProgressDemo } from "./demos/scroll-progress"
 import { SearchInputDemo } from "./demos/search-input"
 import { SegmentedControlDemo } from "./demos/segmented-control"
 import { SelectDemo } from "./demos/select"
@@ -233,7 +220,6 @@ import { SliderDemo } from "./demos/slider"
 import { OrbDemo } from "./demos/orb"
 import { PulseDemo } from "./demos/pulse"
 import { SpinnerDemo } from "./demos/spinner"
-import { SplitViewDemo } from "./demos/split-view"
 import { StatCardDemo } from "./demos/stat-card"
 import { StatusDotDemo } from "./demos/status-dot"
 import { StepperDemo } from "./demos/stepper"
@@ -640,50 +626,6 @@ import {
       "Files someone has added or is uploading, in a form or a message.",
       "Set state to idle, uploading, processing, error or done so people see progress.",
       "Group several in AttachmentGroup. Use Item for list rows that are not files.",
-    ],
-  },
-  {
-    slug: "autocomplete",
-    name: "Autocomplete",
-    group: "Selection and Pickers",
-    icon: ListSearchIcon,
-    description: "A text field that suggests matches as it is typed in, and keeps whatever is typed.",
-    Demo: AutocompleteDemo,
-    code: `import * as React from "react"
-
-import { SearchIcon } from "@/components/icons"
-import {
-  Autocomplete,
-  AutocompleteContent,
-  AutocompleteEmpty,
-  AutocompleteHighlight,
-  AutocompleteInput,
-  AutocompleteItem,
-  AutocompleteList,
-} from "@/components/ui/autocomplete"
-
-const [query, setQuery] = React.useState("")
-
-<Autocomplete items={topics} value={query} onValueChange={setQuery}>
-  <AutocompleteInput aria-label="Help topic" placeholder="Search help">
-    <SearchIcon />
-  </AutocompleteInput>
-  <AutocompleteContent>
-    <AutocompleteEmpty>No topic matches. The text stays as typed.</AutocompleteEmpty>
-    <AutocompleteList>
-      {(item: string) => (
-        <AutocompleteItem key={item} value={item}>
-          <AutocompleteHighlight text={item} query={query} />
-        </AutocompleteItem>
-      )}
-    </AutocompleteList>
-  </AutocompleteContent>
-</Autocomplete>`,
-    use: [
-      pickRule,
-      "Free text with help, like a city, a name or a search, where any answer is allowed.",
-      "The matched part of each suggestion shows in weight 500.",
-      "When the answer must be one of the options, use Combobox or Select.",
     ],
   },
   {
@@ -2084,31 +2026,6 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
     ],
   },
   {
-    slug: "hold-to-confirm",
-    name: "Hold to Confirm",
-    group: "Actions",
-    icon: HoldToRecordIcon,
-    description: "Acts only once held. A fill sweeps across while held and drains back if released early.",
-    Demo: HoldToConfirmDemo,
-    code: `import { Trash2Icon } from "@/components/icons"
-
-import { HoldToConfirm } from "@/components/ui/hold-to-confirm"
-
-<HoldToConfirm
-  tone="danger"
-  aria-label="Hold to delete booking"
-  doneLabel="Booking deleted"
-  onConfirm={deleteBooking}
->
-  <Trash2Icon /> Hold to delete booking
-</HoldToConfirm>`,
-    use: [
-      "A destructive action in a place where a dialog would be too much, like deleting one booking from a list.",
-      "Say hold in the label and in aria-label. Space or Enter held down does the same as a press held down.",
-      "1.2s by default. For a step that must be read first, use Alert Dialog.",
-    ],
-  },
-  {
     slug: "hover-card",
     name: "Hover Card",
     group: "Overlays",
@@ -2270,33 +2187,6 @@ async function save(value: string) {
       "Renaming in place, like a page title or a row's name, where a whole form is too much.",
       "Leaving the field saves too. Escape puts the old text back.",
       "For several fields at once, use a Form or a Dialog.",
-    ],
-  },
-  {
-    slug: "inline-select",
-    name: "Inline Select",
-    group: "Selection and Pickers",
-    icon: PointerIcon,
-    description: "A short list that opens where it is clicked, with the current choice right under the pointer, for picking a value in place.",
-    Demo: InlineSelectDemo,
-    code: `import { InlineSelect, InlineSelectContent, InlineSelectItem, InlineSelectTrigger, InlineSelectValue } from "@/components/ui/inline-select"
-
-<InlineSelect value={level} onValueChange={setLevel}>
-  <InlineSelectTrigger aria-label="Lesson level">
-    <InlineSelectValue />
-  </InlineSelectTrigger>
-  <InlineSelectContent>
-    <InlineSelectItem value="Beginner">Beginner</InlineSelectItem>
-    <InlineSelectItem value="Improver">Improver</InlineSelectItem>
-    <InlineSelectItem value="Intermediate">Intermediate</InlineSelectItem>
-    <InlineSelectItem value="Advanced">Advanced</InlineSelectItem>
-  </InlineSelectContent>
-</InlineSelect>`,
-    use: [
-      "Changing one value where it is read: a cell in a table, a word in a sentence.",
-      "Keep the list short, up to about seven. Enter, Space or Arrow keys open it with the current choice focused.",
-      "In a form, use Select. For a long list people search, use Combobox.",
-      "For a title that opens a list, like App Shell's phone switcher, give the trigger look=\"button\": it reads as a button with a chevron. InlineSelectGroup and InlineSelectGroupLabel title a run of rows.",
     ],
   },
   {
@@ -2691,54 +2581,6 @@ import { Kbd } from "@/components/ui/kbd"
     ],
   },
   {
-    slug: "menubar",
-    name: "Menubar",
-    group: "Navigation",
-    icon: PanelTopIcon,
-    description: "A horizontal bar of menus, like the File and View menus in a desktop app.",
-    Demo: MenubarDemo,
-    code: `import { CopyIcon, FileIcon } from "@/components/icons"
-
-import {
-  Menubar,
-  MenubarContent,
-  MenubarItem,
-  MenubarMenu,
-  MenubarShortcut,
-  MenubarTrigger,
-} from "@/components/ui/menubar"
-import { Kbd } from "@/components/ui/kbd"
-
-<Menubar>
-  <MenubarMenu>
-    <MenubarTrigger>File</MenubarTrigger>
-    <MenubarContent>
-      <MenubarItem>
-        <FileIcon />
-        New booking
-        <MenubarShortcut>
-          <Kbd>⌘</Kbd>
-          <Kbd>N</Kbd>
-        </MenubarShortcut>
-      </MenubarItem>
-      <MenubarItem>
-        <CopyIcon />
-        Duplicate
-        <MenubarShortcut>
-          <Kbd>⌘</Kbd>
-          <Kbd>D</Kbd>
-        </MenubarShortcut>
-      </MenubarItem>
-    </MenubarContent>
-  </MenubarMenu>
-</Menubar>`,
-    use: [
-      "Tool screens that need several menus of commands side by side.",
-      "Each menu supports items, checkboxes, radio groups, submenus and shortcuts.",
-      "Use Menu for a single menu behind one button, and Navigation Menu for moving between pages.",
-    ],
-  },
-  {
     slug: "message",
     name: "Message",
     group: "Conversation",
@@ -2824,36 +2666,6 @@ import {
       "Set warning and danger so the fill turns tone as it gets full. The text stays neutral. Say the state in valueText when it matters, since tone is colour only.",
       "Blocks need about 240px wide at 60; set fewer blocks in a narrow column.",
       "For how far a task has got, use Progress.",
-    ],
-  },
-  {
-    slug: "native-select",
-    name: "Native Select",
-    group: "Selection and Pickers",
-    icon: SelectBoxIcon,
-    description: "A styled version of the browser's own select menu.",
-    Demo: NativeSelectDemo,
-    code: `import {
-  NativeSelect,
-  NativeSelectOptGroup,
-  NativeSelectOption,
-} from "@/components/ui/native-select"
-
-<NativeSelect aria-label="School" defaultValue="">
-  <NativeSelectOption value="">Choose a school</NativeSelectOption>
-  <NativeSelectOptGroup label="Near Lisbon">
-    <NativeSelectOption value="ericeira">Ericeira</NativeSelectOption>
-    <NativeSelectOption value="carcavelos">Carcavelos</NativeSelectOption>
-  </NativeSelectOptGroup>
-  <NativeSelectOptGroup label="Further out">
-    <NativeSelectOption value="peniche">Peniche (Baleal)</NativeSelectOption>
-    <NativeSelectOption value="nazare">Nazaré</NativeSelectOption>
-  </NativeSelectOptGroup>
-</NativeSelect>`,
-    use: [
-      "When the phone's own picker matters more than looks, like long lists in forms used on mobile.",
-      "It works with plain form posts and needs no JavaScript.",
-      "Use Select when options need icons, custom styling or richer content.",
     ],
   },
   {
@@ -3559,29 +3371,6 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     ],
   },
   {
-    slug: "scroll-progress",
-    name: "Scroll Progress",
-    group: "Feedback",
-    icon: ScrollDepthIcon,
-    description: "A scroll area whose edge ticks swell with scroll speed, then settle flat.",
-    Demo: ScrollProgressDemo,
-    code: `import { ScrollEdge, ScrollProgress } from "@/components/ui/scroll-progress"
-
-// A box that scrolls on its own: the wave on its inner right edge.
-<ScrollProgress className="h-80 w-48 rounded-xl border" corner="var(--radius-xl)">
-  <div className="p-4">{/* long list of bookings */}</div>
-</ScrollProgress>
-
-// A list beside a frame: the wave on the frame's outer edge.
-<ScrollEdge target={list} side="outside" edge="left" corner="var(--radius-lg)" />`,
-    use: [
-      "Any box or panel that scrolls on its own, like a side list, a preview or a code panel. Give it a height or a max height; padding goes on the content inside.",
-      "Inside its own frame (menus, popups, flush panels) the wave sits on the inner edge, 4px wide at most, and the list keeps 12px clear for it while it overflows.",
-      "Outside, on a frame's outer face, for bordered things on an open canvas (the sidebar beside the panel, a table). It needs about 10px clear outside the border.",
-      "Pass corner (the frame's radius) so the end ticks follow its curve. The page's own scroll keeps the system's scrollbar.",
-    ],
-  },
-  {
     slug: "search-input",
     name: "Search Input",
     group: "Inputs",
@@ -3997,36 +3786,6 @@ import { SplitLayout } from "@/components/ui/split-layout"
       "Cards have a `6px` radius and a `1px` border, `12px` apart and `12px` in from the panel, on the faint brand ground (`ground=\"plain\"` for the panel's own). `foot` is a `44px` bar card `12px` under them, as Paged Reader's folio.",
       "From a `1000px` panel the cards share the row by `ratio` (`1:1` default) and fill its height, each scrolling on its own. Below, they stack and scroll; `stackOrder=\"end-first\"` puts the end card on top.",
       "`align=\"center\"` centres a card's content both ways, per card with `{ start, end }`. Cards have `24px` of room inside, `48px` once `512px` wide; `inset=\"none\"` for a picture to the edge. Without `end`, one card fills the row.",
-    ],
-  },
-  {
-    slug: "split-view",
-    name: "Split View",
-    group: "Layout",
-    icon: ListDetailIcon,
-    description: "A list pane and a detail pane side by side, resizable, with an empty detail when nothing is picked.",
-    Demo: SplitViewDemo,
-    code: `import { Empty } from "@/components/ui/empty"
-import { SplitView, SplitViewDetail, SplitViewItem, SplitViewList } from "@/components/ui/split-view"
-
-<div className="h-80">
-  <SplitView>
-    <SplitViewList label="Tickets">
-      {tickets.map((t) => (
-        <SplitViewItem key={t.id} selected={t.id === selected} onClick={() => setSelected(t.id)}>
-          {t.name}
-        </SplitViewItem>
-      ))}
-    </SplitViewList>
-    <SplitViewDetail>
-      {ticket ? <TicketDetails ticket={ticket} /> : <Empty>{/* No ticket picked */}</Empty>}
-    </SplitViewDetail>
-  </SplitView>
-</div>`,
-    use: [
-      "Browsing records one at a time, like a mail list or support tickets with their details.",
-      "Give the parent a height. Both panes scroll on their own with ticks.",
-      "On a phone, show the list and the detail as two screens instead.",
     ],
   },
   {

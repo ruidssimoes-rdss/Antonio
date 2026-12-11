@@ -117,6 +117,10 @@ const specimenLists = (kind: MarkKind, pages: string[]): Mark[] =>
 const longRead = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-10", release: "3.9.0" }))
 
+// The filing system, 11 Dec 2026: the Catalogue and the packs.
+const filing = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-11", release: "3.11.0" }))
+
 // The 3.10.0 review fixes, 10 Dec 2026.
 const review310 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-10", release: "3.10.0" }))
@@ -127,7 +131,7 @@ const marks: Mark[] = [
   // Card four surfaces, Drawer the bottom sheet only;
   // the Ambient group; one row height for Item, Nav item and Attachment;
   // the pick rule on the three text fields with suggestions.
-  ...cleanup("new", ["blocks/questionnaire", "motion/slide-to-confirm", "library/inline-select"]),
+  ...cleanup("new", ["blocks/questionnaire", "motion/slide-to-confirm"]),
   ...cleanup("updated", [
     "library/slider",
     "library/card",
@@ -137,7 +141,6 @@ const marks: Mark[] = [
     "library/glass-mark",
     "library/halftone-field",
     "library/orb",
-    "library/autocomplete",
     "library/combobox",
     "library/search-input",
     "library/item",
@@ -181,7 +184,7 @@ const marks: Mark[] = [
   ...starters("new", ["blocks/starter-list", "blocks/starter-detail", "blocks/starter-settings", "blocks/starter-overview"]),
   ...starters("updated", ["library/card", "library/app-shell", "blocks/pricing", "blocks/feature-grid"]),
   ...appAsks("new", ["library/theme-toggle"]),
-  ...appAsks("updated", ["library/scroll-progress", "library/item", "library/chart"]),
+  ...appAsks("updated", ["library/item", "library/chart"]),
   ...starters("updated", ["library/alert"]),
   // Period Picker: the period label centred in its trigger.
   ...post3("updated", ["library/period-picker"]),
@@ -192,9 +195,8 @@ const marks: Mark[] = [
   // Motion fixes: popups reverse, quicker exits, Hover Card warm-up, group titles.
   ...audit("updated", ["library/popover", "library/hover-card", "library/navigation-menu", "library/app-shell", "motion/overlay-entrances"]),
   // Patterns: a catalogue of screens, states and flows, the rules on their own page.
-  ...patternFixes("updated", ["patterns", "patterns/rules", "blocks"]),
+  ...patternFixes("updated", ["patterns", "patterns/rules"]),
   ...adopterFixes("updated", [
-    "library",
     "library/button",
     "get-started",
     "get-started/install",
@@ -246,6 +248,9 @@ const marks: Mark[] = [
   // 3.10.0: Page Strip's pill, Paged Reader's turn buttons on the page,
   // Activity Calendar left to right.
   ...review310("updated", ["library/page-strip", "library/paged-reader", "library/activity-calendar"]),
+  // 3.11.0: one Catalogue for pieces and blocks, filtered by job, pack and
+  // status; packs with one install each.
+  ...filing("new", ["catalogue", "packs"]),
 ]
 
 

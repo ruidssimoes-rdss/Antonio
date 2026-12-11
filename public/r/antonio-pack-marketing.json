@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "antonio-pack-marketing",
+  "title": "Marketing pack",
+  "description": "Sites and portfolios: heroes, sections, pricing, case studies and screens shown off. Every piece and block in António's Marketing pack, with the theme.",
+  "registryDependencies": [
+    "@antonio/antonio-theme",
+    "@antonio/brand-sphere",
+    "@antonio/editorial-page",
+    "@antonio/faq",
+    "@antonio/feature-grid",
+    "@antonio/footer",
+    "@antonio/media-slot",
+    "@antonio/peek-card",
+    "@antonio/portfolio-home",
+    "@antonio/pricing",
+    "@antonio/project-page",
+    "@antonio/screen-stage",
+    "@antonio/section-header",
+    "@antonio/site-hero",
+    "@antonio/site-nav",
+    "@antonio/steps"
+  ],
+  "type": "registry:item",
+  "meta": {
+    "release": "3.11.0"
+  }
+}

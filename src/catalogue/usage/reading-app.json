@@ -1,0 +1,11 @@
+{
+  "app": "reading-app",
+  "verified": false,
+  "source": "Seeded by hand from project notes on 11 Dec 2026. The next `npx antonio-ui check --usage` replaces this file with what its code imports.",
+  "screens": {
+    "library": ["table", "data-table", "description-list", "empty", "filter-bar"],
+    "hoje": ["split-layout", "activity-calendar", "page-grid", "today"],
+    "lesson": ["paged-reader", "reader", "page-strip", "page-grid", "corner-fold", "long-read"],
+    "tour": ["tour"]
+  }
+}

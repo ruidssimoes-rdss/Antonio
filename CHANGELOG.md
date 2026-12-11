@@ -2,6 +2,28 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.11.0
+
+11 December 2026
+
+### Breaking
+
+- **Autocomplete, Inline Select, Menubar, Native Select**: Archived. Their pages lead to the piece that does the job (Combobox, Select, Menu, Select), and `npx antonio-ui add` with an old name adds the replacement and says so. Apps that already have them keep working: the files stay in the registry.
+- **Hold to Confirm, Scroll Progress, Site Column, Split View**: No longer pieces of their own. They stay as parts of what uses them, and their pages lead to Confirm Popover, Scroll Area, the Editorial page block and Split Layout.
+
+### New
+
+- **Catalogue**: One page for every piece and block, grouped by job (Frame, Forms, Data, Content, Overlays, Feedback, Conversation, Site) and filtered by kind, job, pack and status. Filters live in the address, so a view can be shared. It replaces the Library and Blocks indexes; the sidebar lists the core pieces only.
+- **Packs**: Reading, Business, Assistant, Marketing and Ambient, the pieces and blocks for one kind of app, each with one install: `npx antonio-ui add pack reading`.
+- **Experimental**: New pieces and blocks arrive marked Experimental and may still change. One becomes Stable once a real screen uses it.
+- **catalogue.json**: Every piece, block, pattern and foundation with its job, pack, status, parts, the screens that use it, its old names and what replaced it, at `/catalogue.json`.
+- **Installer**: `list` prints the catalogue by job (`--json` for agents), `add pack <name>` adds a pack, and `check --usage` writes the António pieces each screen uses to `antonio-usage.json`.
+
+### Updated
+
+- **Search**: Finds pieces by the words people use for them ("modal" finds Dialog) and lists the pages opened last.
+- **/llms.txt, agent skill**: Pieces and blocks listed by job, core and stable first, experimental apart.
+
 ## 3.10.0
 
 10 December 2026

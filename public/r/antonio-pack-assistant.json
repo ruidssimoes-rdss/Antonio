@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "antonio-pack-assistant",
+  "title": "Assistant pack",
+  "description": "Conversations with an assistant: messages, the composer, its state and the steps it took. Every piece and block in António's Assistant pack, with the theme.",
+  "registryDependencies": [
+    "@antonio/antonio-theme",
+    "@antonio/agent-approval",
+    "@antonio/bubble",
+    "@antonio/context-meter",
+    "@antonio/marker",
+    "@antonio/message",
+    "@antonio/message-scroller",
+    "@antonio/prompt-box",
+    "@antonio/pulse",
+    "@antonio/trace"
+  ],
+  "type": "registry:item",
+  "meta": {
+    "release": "3.11.0"
+  }
+}

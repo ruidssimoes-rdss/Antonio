@@ -19,8 +19,8 @@
 //
 // Also built here: antonio-theme (globals.css as one file, antonio.css), the Inter
 // font, antonio-icons, antonio-brand (a starter brand.css), antonio-check
-// (the safe update check, scripts/antonio-check.mjs) and antonio-all (every
-// piece in one command).
+// (the safe update check, scripts/antonio-check.mjs), antonio-all (every
+// piece in one command) and antonio-pack-<pack> (each pack in one command).
 //
 // The rule for apps, in these notes as on Get started and /llms.txt: an app
 // never edits an António file; it wraps or composes in its own file. To
@@ -438,6 +438,26 @@ items.push({
   description: "Every António piece, with the theme. An app never edits an António file; it wraps or composes in its own file. To update, run the check (antonio-check), then add again.",
   registryDependencies: [`${ns}/antonio-theme`, ...pieceItems.map((name) => `${ns}/${name}`)],
 })
+
+// The packs: each one an item that brings its pieces and blocks, so
+// `npx antonio-ui add pack reading` is one add. Which pack an item ships in
+// is on its card (src/catalogue/cards.ts); archived and internal items join
+// no pack. Base is the default install and has no item of its own.
+const { cards, packs, packInfo } = await import(join(root, "src/catalogue/cards.ts"))
+const itemNames = new Set(items.map((item) => item.name))
+for (const pack of packs.filter((name) => name !== "base")) {
+  const members = cards
+    .filter((card) => card.pack === pack && (card.status === "stable" || card.status === "experimental"))
+    .map((card) => (card.slug === "menu" ? "dropdown-menu" : card.slug))
+  for (const name of members) if (!itemNames.has(name)) throw new Error(`registry: pack ${pack} names ${name}, which is not an item`)
+  items.push({
+    name: `antonio-pack-${pack}`,
+    type: "registry:item",
+    title: `${packInfo[pack].name} pack`,
+    description: `${packInfo[pack].line} Every piece and block in António's ${packInfo[pack].name} pack, with the theme.`,
+    registryDependencies: [`${ns}/antonio-theme`, ...members.sort().map((name) => `${ns}/${name}`)],
+  })
+}
 
 // The app starter: what a new app's first screen needs beyond the theme
 // (init stays the theme only). App Shell and Page Header, the safe update

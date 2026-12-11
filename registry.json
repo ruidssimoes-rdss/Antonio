@@ -314,8 +314,7 @@
     {
       "name": "autocomplete",
       "type": "registry:ui",
-      "title": "Autocomplete",
-      "description": "A text field that suggests matches as it is typed in, and keeps whatever is typed.",
+      "title": "autocomplete",
       "dependencies": [
         "@base-ui/react@^1.9.0",
         "cn@^0.5.2"
@@ -1175,8 +1174,7 @@
     {
       "name": "hold-to-confirm",
       "type": "registry:ui",
-      "title": "Hold to Confirm",
-      "description": "Acts only once held. A fill sweeps across while held and drains back if released early.",
+      "title": "hold-to-confirm",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -1254,8 +1252,7 @@
     {
       "name": "inline-select",
       "type": "registry:ui",
-      "title": "Inline Select",
-      "description": "A short list that opens where it is clicked, with the current choice right under the pointer, for picking a value in place.",
+      "title": "inline-select",
       "dependencies": [
         "@base-ui/react@^1.9.0",
         "cn@^0.5.2"
@@ -1498,8 +1495,7 @@
     {
       "name": "menubar",
       "type": "registry:ui",
-      "title": "Menubar",
-      "description": "A horizontal bar of menus, like the File and View menus in a desktop app.",
+      "title": "menubar",
       "dependencies": [
         "@base-ui/react@^1.9.0",
         "cn@^0.5.2"
@@ -1575,8 +1571,7 @@
     {
       "name": "native-select",
       "type": "registry:ui",
-      "title": "Native Select",
-      "description": "A styled version of the browser's own select menu.",
+      "title": "native-select",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -2109,8 +2104,7 @@
     {
       "name": "scroll-progress",
       "type": "registry:ui",
-      "title": "Scroll Progress",
-      "description": "A scroll area whose edge ticks swell with scroll speed, then settle flat.",
+      "title": "scroll-progress",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -2370,8 +2364,7 @@
     {
       "name": "split-view",
       "type": "registry:ui",
-      "title": "Split View",
-      "description": "A list pane and a detail pane side by side, resizable, with an empty detail when nothing is picked.",
+      "title": "split-view",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -3710,7 +3703,6 @@
         "@antonio/app-shell",
         "@antonio/aspect-ratio",
         "@antonio/attachment",
-        "@antonio/autocomplete",
         "@antonio/avatar",
         "@antonio/badge",
         "@antonio/banner",
@@ -3751,11 +3743,9 @@
         "@antonio/form",
         "@antonio/glass-mark",
         "@antonio/halftone-field",
-        "@antonio/hold-to-confirm",
         "@antonio/hover-card",
         "@antonio/image-compare",
         "@antonio/inline-edit",
-        "@antonio/inline-select",
         "@antonio/input",
         "@antonio/input-group",
         "@antonio/input-otp",
@@ -3767,11 +3757,9 @@
         "@antonio/link",
         "@antonio/marker",
         "@antonio/media-slot",
-        "@antonio/menubar",
         "@antonio/message",
         "@antonio/message-scroller",
         "@antonio/meter",
-        "@antonio/native-select",
         "@antonio/nav-item",
         "@antonio/navigation-menu",
         "@antonio/notification-inbox",
@@ -3797,7 +3785,6 @@
         "@antonio/rolling-counter",
         "@antonio/screen-stage",
         "@antonio/scroll-area",
-        "@antonio/scroll-progress",
         "@antonio/search-input",
         "@antonio/segmented-control",
         "@antonio/select",
@@ -3809,7 +3796,6 @@
         "@antonio/slider",
         "@antonio/spinner",
         "@antonio/split-layout",
-        "@antonio/split-view",
         "@antonio/stat-card",
         "@antonio/status-dot",
         "@antonio/stepper",
@@ -3832,6 +3818,97 @@
         "@antonio/trace",
         "@antonio/tree-view",
         "@antonio/truncate"
+      ]
+    },
+    {
+      "name": "antonio-pack-reading",
+      "type": "registry:item",
+      "title": "Reading pack",
+      "description": "Long reads, books and lessons: paged and scrolled, with their contents and progress. Every piece and block in António's Reading pack, with the theme.",
+      "registryDependencies": [
+        "@antonio/antonio-theme",
+        "@antonio/activity-calendar",
+        "@antonio/corner-fold",
+        "@antonio/long-read",
+        "@antonio/page-grid",
+        "@antonio/page-strip",
+        "@antonio/paged-reader",
+        "@antonio/prose",
+        "@antonio/reader",
+        "@antonio/today"
+      ]
+    },
+    {
+      "name": "antonio-pack-business",
+      "type": "registry:item",
+      "title": "Business pack",
+      "description": "Money and operations: periods, documents, checks, billing, teams and records. Every piece and block in António's Business pack, with the theme.",
+      "registryDependencies": [
+        "@antonio/antonio-theme",
+        "@antonio/billing-usage",
+        "@antonio/density-strip",
+        "@antonio/document-viewer",
+        "@antonio/inspector",
+        "@antonio/number-field",
+        "@antonio/period-picker",
+        "@antonio/reconciliation",
+        "@antonio/swatch-picker",
+        "@antonio/team-permissions"
+      ]
+    },
+    {
+      "name": "antonio-pack-assistant",
+      "type": "registry:item",
+      "title": "Assistant pack",
+      "description": "Conversations with an assistant: messages, the composer, its state and the steps it took. Every piece and block in António's Assistant pack, with the theme.",
+      "registryDependencies": [
+        "@antonio/antonio-theme",
+        "@antonio/agent-approval",
+        "@antonio/bubble",
+        "@antonio/context-meter",
+        "@antonio/marker",
+        "@antonio/message",
+        "@antonio/message-scroller",
+        "@antonio/prompt-box",
+        "@antonio/pulse",
+        "@antonio/trace"
+      ]
+    },
+    {
+      "name": "antonio-pack-marketing",
+      "type": "registry:item",
+      "title": "Marketing pack",
+      "description": "Sites and portfolios: heroes, sections, pricing, case studies and screens shown off. Every piece and block in António's Marketing pack, with the theme.",
+      "registryDependencies": [
+        "@antonio/antonio-theme",
+        "@antonio/brand-sphere",
+        "@antonio/editorial-page",
+        "@antonio/faq",
+        "@antonio/feature-grid",
+        "@antonio/footer",
+        "@antonio/media-slot",
+        "@antonio/peek-card",
+        "@antonio/portfolio-home",
+        "@antonio/pricing",
+        "@antonio/project-page",
+        "@antonio/screen-stage",
+        "@antonio/section-header",
+        "@antonio/site-hero",
+        "@antonio/site-nav",
+        "@antonio/steps"
+      ]
+    },
+    {
+      "name": "antonio-pack-ambient",
+      "type": "registry:item",
+      "title": "Ambient pack",
+      "description": "Quiet moving textures and marks for a hero or an empty space. Every piece and block in António's Ambient pack, with the theme.",
+      "registryDependencies": [
+        "@antonio/antonio-theme",
+        "@antonio/glass-mark",
+        "@antonio/halftone-field",
+        "@antonio/orb",
+        "@antonio/rolling-counter"
       ]
     },
     {

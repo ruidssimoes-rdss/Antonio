@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useRef, useState, type ComponentType, type FocusEvent, type ReactNode } from "react"
 import { cn } from "cn"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
-import { AsteriskIcon, WavesIcon, ArrowLeftIcon, BoldIcon, BookOpenIcon, CalendarIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon, CircleCheckIcon, CircleDashedIcon, CircleDotIcon, CircleUserIcon, CopyIcon, DownloadIcon, FileCodeIcon, FileIcon, FileTextIcon, HomeIcon, InfoIcon, ItalicIcon, LayersIcon, LibraryIcon, MoreHorizontalIcon, PaletteIcon, PencilIcon, PlusIcon, RefreshCwIcon, SchoolIcon, SearchIcon, TagIcon, TrashIcon, Trash2Icon, TriangleAlertIcon, UserIcon, WalletIcon, XIcon } from "@/components/icons"
+import { AsteriskIcon, WavesIcon, ArrowLeftIcon, BoldIcon, BookOpenIcon, CalendarIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon, CircleCheckIcon, CircleDashedIcon, CircleDotIcon, CircleUserIcon, CopyIcon, DownloadIcon, FileCodeIcon, FileTextIcon, HomeIcon, InfoIcon, ItalicIcon, LayersIcon, LibraryIcon, MoreHorizontalIcon, PaletteIcon, PencilIcon, PlusIcon, RefreshCwIcon, SchoolIcon, SearchIcon, TagIcon, TrashIcon, TriangleAlertIcon, UserIcon, WalletIcon, XIcon } from "@/components/icons"
 import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon, BookmarkIcon, BoxIcon, FileWarningIcon, UnderlineIcon } from "@/components/site-icons"
 import { Tile, TileIcon } from "@/components/tile"
 import { Prose } from "@/components/ui/prose"
@@ -32,7 +32,6 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Attachment, AttachmentContent, AttachmentDescription, AttachmentMedia, AttachmentTitle } from "@/components/ui/attachment"
-import { Autocomplete, AutocompleteHighlight, AutocompleteInput } from "@/components/ui/autocomplete"
 import { AnimatedCopyCapture, AnimatedIcon } from "@/components/ui/animated-icon"
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from "@/components/ui/avatar"
 import { Banner, BannerAction, BannerText } from "@/components/ui/banner"
@@ -72,10 +71,8 @@ import { Input } from "@/components/ui/input"
 import { InputOTPGroup, InputOTPSeparator } from "@/components/ui/input-otp"
 import { Link } from "@/components/ui/link"
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
-import { MenubarShortcut } from "@/components/ui/menubar"
 import { Message, MessageContent } from "@/components/ui/message"
 import { Meter } from "@/components/ui/meter"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { NavItem, NavItemTrailing } from "@/components/ui/nav-item"
 import { navigationMenuTriggerStyle } from "@/components/ui/navigation-menu"
 import { NumberField } from "@/components/ui/number-field"
@@ -88,7 +85,6 @@ import { PromptBox } from "@/components/ui/prompt-box"
 import { Rating } from "@/components/ui/rating"
 import { RollingCounter } from "@/components/ui/rolling-counter"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { ScrollProgress } from "@/components/ui/scroll-progress"
 import { SearchInput } from "@/components/ui/search-input"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Select, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -96,7 +92,6 @@ import { Separator } from "@/components/ui/separator"
 import { Sheet, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuItem } from "@/components/ui/sidebar"
 import { Skeleton } from "@/components/ui/skeleton"
-import { SplitViewItem } from "@/components/ui/split-view"
 import { StatCard } from "@/components/ui/stat-card"
 import { StatusDot } from "@/components/ui/status-dot"
 import { Stepper, StepperItem } from "@/components/ui/stepper"
@@ -567,39 +562,6 @@ function AttachmentMini() {
   )
 }
 
-// Drawn open: the real field (in a closed Autocomplete root) with the list
-// drawn under it, paper and item classes from autocomplete.tsx, the matched
-// part marked by the real AutocompleteHighlight. Awake, the highlight
-// (bg-popover-accent, the menus' glide) moves from the first row to the second.
-const topicsA = ["Beginner lessons", "Group lessons", "Private lessons"]
-const queryA = "lessons"
-const autocompleteItemA = "relative flex h-(--size-row) w-full items-center gap-2.5 rounded-md px-2 text-sm"
-
-function AutocompleteMini({ awake }: MiniaturePropsA) {
-  return (
-    <div className="flex w-60 flex-col gap-1.5">
-      <Autocomplete items={topicsA} defaultValue={queryA}>
-        <AutocompleteInput aria-label="Help topic" placeholder="Search help" className="w-full">
-          <SearchIcon />
-        </AutocompleteInput>
-      </Autocomplete>
-      <div className="overflow-hidden rounded-xl border border-popover-border bg-popover text-popover-foreground shadow-paper">
-        <div className="relative p-1.5">
-          <GlideRowsA
-            awake={awake}
-            mark="h-(--size-row) rounded-md bg-popover-accent"
-            travel="translate-y-(--size-row)"
-            rows={topicsA.map((topic) => (
-              <div key={topic} className={autocompleteItemA}>
-                <AutocompleteHighlight text={topic} query={queryA} />
-              </div>
-            ))}
-          />
-        </div>
-      </div>
-    </div>
-  )
-}
 
 // Avatar: a group of instructors with a count. Static.
 function AvatarMini() {
@@ -1050,7 +1012,6 @@ const miniaturesA: Record<string, ComponentType<{ awake: boolean }>> = {
   "alert-dialog": AlertDialogMini,
   "aspect-ratio": AspectRatioMini,
   attachment: AttachmentMini,
-  autocomplete: AutocompleteMini,
   avatar: AvatarMini,
   banner: BannerMini,
   "brand-mark": BrandMarkMini,
@@ -1074,29 +1035,6 @@ const miniaturesA: Record<string, ComponentType<{ awake: boolean }>> = {
 
 
 const noopB = () => {}
-
-// Menu paper and rows, from dropdown-menu.tsx (menuPaper, menuRow,
-// menuSeparator), which Menubar's menus use. Awake, the row highlight
-// (bg-popover-accent, the menu's own fluid hover) glides from the first row
-// to the second: 150 on the drum curve.
-const menuPaperB = "rounded-xl border border-popover-border bg-popover p-1.5 text-popover-foreground shadow-paper"
-const menuRowB =
-  "relative flex h-(--size-row) items-center gap-2.5 rounded-md px-2 text-sm [&_svg]:size-3.5 [&_svg]:shrink-0 *:[svg]:text-muted-foreground"
-const menuSeparatorB = "-mx-1.5 my-1 h-px bg-popover-border"
-
-function MenuGlideRowsB({ awake, rows }: { awake: boolean; rows: ReactNode[] }) {
-  return (
-    <div className="relative flex flex-col">
-      <span
-        className={cn(
-          "absolute inset-x-0 top-0 h-(--size-row) rounded-md bg-popover-accent transition-[translate] duration-quick ease-drum",
-          awake && "translate-y-(--size-row)"
-        )}
-      />
-      {rows}
-    </div>
-  )
-}
 
 // Popover paper, from popover.tsx (PopoverContent's popup classes).
 const popoverPaperB =
@@ -1719,47 +1657,6 @@ function MarkerMini() {
 // listens on the window for its hover), File shown open, and its menu drawn
 // with the dropdown-menu.tsx paper and rows. Awake: the highlight glides from
 // New booking to Duplicate.
-function MenubarMini({ awake }: MiniatureProps) {
-  const trigger = "relative flex items-center rounded-sm px-1.5 py-0.75 text-sm font-medium outline-hidden select-none"
-  return (
-    <div className="flex flex-col items-start gap-2">
-      <div className="relative flex h-7 items-center gap-0.5 rounded-lg border p-0.5">
-        <span className={cn(trigger, "bg-muted")}>File</span>
-        <span className={trigger}>View</span>
-        <span className={trigger}>Schools</span>
-      </div>
-      <div className={cn(menuPaperB, "w-60")}>
-        <MenuGlideRowsB
-          awake={awake}
-          rows={[
-            <div key="new" className={menuRowB}>
-              <FileIcon />
-              New booking
-              <MenubarShortcut>
-                <Kbd>⌘</Kbd>
-                <Kbd>N</Kbd>
-              </MenubarShortcut>
-            </div>,
-            <div key="copy" className={menuRowB}>
-              <CopyIcon />
-              Duplicate
-              <MenubarShortcut>
-                <Kbd>⌘</Kbd>
-                <Kbd>D</Kbd>
-              </MenubarShortcut>
-            </div>,
-          ]}
-        />
-        <div className={menuSeparatorB} />
-        <div className={cn(menuRowB, "text-destructive *:[svg]:text-destructive")}>
-          <TrashIcon />
-          Delete booking
-        </div>
-      </div>
-    </div>
-  )
-}
-
 const miniaturesB: Record<string, ComponentType<{ awake: boolean }>> = {
   "data-table": DataTableMini,
   "date-picker": DatePickerMini,
@@ -1784,7 +1681,6 @@ const miniaturesB: Record<string, ComponentType<{ awake: boolean }>> = {
   lightbox: LightboxMini,
   link: LinkMini,
   marker: MarkerMini,
-  menubar: MenubarMini,
 }
 
 // Part C ----------------------------------------------------------------------
@@ -1898,22 +1794,6 @@ function MeterMini({ awake }: MiniaturePropsC) {
 }
 
 // A labelled lesson select with a hint. Static.
-function NativeSelectMini() {
-  return (
-    <Field className="w-56">
-      <FieldLabel>Lesson</FieldLabel>
-      <NativeSelect aria-label="Lesson" defaultValue="Beginner" className="w-full">
-        {modesC.map((mode) => (
-          <NativeSelectOption key={mode} value={mode}>
-            {mode}
-          </NativeSelectOption>
-        ))}
-      </NativeSelect>
-      <FieldDescription>Private lessons are one to one.</FieldDescription>
-    </Field>
-  )
-}
-
 // Four admin rows with icons, Overview current. Awake: the current page moves
 // to Bookings. The list box takes NavList's classes from nav-item.tsx, drawn
 // without its fluid hover, which listens on the window.
@@ -2168,22 +2048,6 @@ function ScrollAreaMini() {
 
 // A framed list of bookings with its bottom edge faded where it carries on.
 // Static: its ticks show on scroll or pointer only.
-function ScrollProgressMini() {
-  return (
-    <ScrollProgress className="h-36 w-48 rounded-md border">
-      <div className="p-4">
-        <h4 className="mb-4 text-sm leading-none font-medium">Bookings</h4>
-        {bookingsC.map((booking, i) => (
-          <Fragment key={booking}>
-            {i > 0 && <Separator className="my-2" />}
-            <div className="text-sm">{booking}</div>
-          </Fragment>
-        ))}
-      </div>
-    </ScrollProgress>
-  )
-}
-
 // An empty search with its shortcut key cap. Static.
 function SearchInputMini() {
   return <SearchInput aria-label="Search bookings" placeholder="Search bookings" shortcut="⌘K" className="w-64" />
@@ -2275,7 +2139,6 @@ const miniaturesC: Record<string, ComponentType<{ awake: boolean }>> = {
   message: MessageMini,
   "message-scroller": MessageScrollerMini,
   meter: MeterMini,
-  "native-select": NativeSelectMini,
   "nav-item": NavItemMini,
   "navigation-menu": NavigationMenuMini,
   "number-field": NumberFieldMini,
@@ -2289,7 +2152,6 @@ const miniaturesC: Record<string, ComponentType<{ awake: boolean }>> = {
   rating: RatingMini,
   resizable: ResizableMini,
   "scroll-area": ScrollAreaMini,
-  "scroll-progress": ScrollProgressMini,
   "search-input": SearchInputMini,
   "segmented-control": SegmentedControlMini,
   select: SelectMini,
@@ -2309,12 +2171,6 @@ const navD = [
   { title: "Bookings", icon: CalendarIcon },
   { title: "Schools", icon: SchoolIcon },
   { title: "Releases", icon: TagIcon, count: "1" },
-]
-
-const ticketsD = [
-  { id: "refund", name: "Refund", group: "Payments", status: "Solved", note: "A lesson in Peniche cancelled for a weather hold." },
-  { id: "wetsuit", name: "Wetsuit size", group: "Bookings", status: "Open", note: "Swap an M for an L on Sat 5 Dec, Ericeira." },
-  { id: "reschedule", name: "Reschedule", group: "Bookings", status: "Open", note: "Move a Beginner lesson to Sun 6 Dec, 10:00." },
 ]
 
 const schoolsD = [
@@ -2447,32 +2303,6 @@ function SkeletonMini() {
 // window: the frame, panes and handle line from split-view.tsx and
 // resizable.tsx, with the real list rows. Awake, the pick moves from
 // Refund to Wetsuit size and the detail follows.
-function SplitViewMini({ awake }: MiniaturePropsD) {
-  const ticket = awake ? ticketsD[1] : ticketsD[0]
-  return (
-    <div className="flex h-44 w-100 rounded-xl border">
-      <ul aria-label="Tickets" className="flex w-44 shrink-0 flex-col gap-0.5 p-1.5">
-        {ticketsD.map((t) => (
-          <SplitViewItem key={t.id} selected={t.id === ticket.id}>
-            <span className="font-medium">{t.name}</span>
-            <span className="text-xs text-muted-foreground">{t.group}</span>
-          </SplitViewItem>
-        ))}
-      </ul>
-      <div className="w-px bg-border" />
-      <div className="flex min-h-full flex-1 flex-col gap-3 p-5">
-        <div className="flex flex-col gap-1">
-          <h3 className="text-base font-medium">{ticket.name}</h3>
-          <p className="text-sm text-muted-foreground">{ticket.note}</p>
-        </div>
-        <div>
-          <Badge variant={ticket.status === "Solved" ? "default" : "secondary"}>{ticket.status}</Badge>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 // Static: bookings this week, up 35, with its sparkline.
 function StatCardMini() {
   return (
@@ -2785,7 +2615,6 @@ const miniaturesD: Record<string, ComponentType<{ awake: boolean }>> = {
   sheet: SheetMini,
   sidebar: SidebarMini,
   skeleton: SkeletonMini,
-  "split-view": SplitViewMini,
   "stat-card": StatCardMini,
   "status-dot": StatusDotMini,
   stepper: StepperMini,
@@ -2888,34 +2717,6 @@ function ImageCompareMini({ awake }: MiniatureProps) {
 // real one only fills under a held press). Awake: the fill sweeps half way
 // at the hold's even pace (1.2s for all of it), then drains, 300 on the
 // even curve, as when let go early.
-function HoldToConfirmMini({ awake }: MiniatureProps) {
-  const [drained, setDrained] = useState(false)
-  const held = awake && !drained
-  const sweep = 600
-
-  useEffect(() => {
-    if (!awake) return
-    const timer = window.setTimeout(() => setDrained(true), sweep)
-    return () => window.clearTimeout(timer)
-  }, [awake])
-
-  const timing = held
-    ? { transitionDuration: `${sweep}ms`, transitionTimingFunction: "linear" }
-    : { transitionDuration: "var(--duration-move)", transitionTimingFunction: "var(--ease-even)" }
-
-  return (
-    <Button variant="destructive" tabIndex={-1} className="relative overflow-hidden">
-      <span
-        style={{ ...timing, transform: `scaleX(${held ? 0.5 : 0})` }}
-        className="absolute inset-0 origin-left bg-destructive/20 transition-transform dark:bg-destructive/30"
-      />
-      <span className="relative inline-flex items-center gap-1.5">
-        <Trash2Icon /> Hold to delete booking
-      </span>
-    </Button>
-  )
-}
-
 // A Maré team agent session. Awake: History grows a step, 84k to 110k of
 // 200k, on the meter's own 150 width change.
 function ContextMeterMini({ awake }: MiniatureProps) {
@@ -2939,37 +2740,6 @@ function ContextMeterMini({ awake }: MiniatureProps) {
 // classes from inline-select.tsx), and the list opened on it with Select's rows, the
 // current level's row centred on the trigger, as the real one opens under
 // the pointer.
-function InlineSelectMini() {
-  const row = "relative flex h-(--size-row) w-full items-center gap-2.5 rounded-md pr-8 pl-2 text-sm"
-  const levels = ["Beginner", "Improver", "Intermediate", "Advanced"]
-  return (
-    <div className="relative h-40 w-88">
-      {/* The row ends 32 short, so the list has room past its end. */}
-      <div className="absolute top-10 right-8 left-0 flex items-center gap-4 rounded-lg border px-3 py-2 text-sm">
-        <span className="font-medium">Tomás Amaro</span>
-        <span className="text-muted-foreground">Sat 5 Dec</span>
-        <span className="relative ml-auto inline-flex h-6 items-center gap-1 rounded-md bg-muted px-1">
-          <span className="underline decoration-control-edge decoration-dotted underline-offset-4">Improver</span>
-          <ChevronsUpDownIcon className="size-3 text-muted-foreground" />
-          {/* Improver's centre (1 + 6 + 30 + 15 down the list) on the trigger's. */}
-          <span className="absolute -top-10 left-1/2 w-36 -translate-x-1/2 rounded-xl border border-popover-border bg-popover p-1.5 text-popover-foreground shadow-paper">
-            {levels.map((level) => (
-              <span key={level} className={cn(row, level === "Improver" && "bg-popover-selected")}>
-                {level}
-                {level === "Improver" && (
-                  <span className="absolute right-2 flex size-4 items-center justify-center">
-                    <CheckIcon />
-                  </span>
-                )}
-              </span>
-            ))}
-          </span>
-        </span>
-      </div>
-    </div>
-  )
-}
-
 // The composer, idle at rest. Awake: the model starts, and the tray opens
 // above the field with its first step (300 on the even curve) without
 // moving it. Room is kept above for the tray.
@@ -3192,9 +2962,7 @@ const miniatures: Record<string, Miniature> = {
   switch: SwitchMini,
   "rolling-counter": RollingCounterMini,
   "image-compare": ImageCompareMini,
-  "hold-to-confirm": HoldToConfirmMini,
   "context-meter": ContextMeterMini,
-  "inline-select": InlineSelectMini,
   "prompt-box": PromptBoxMini,
 }
 

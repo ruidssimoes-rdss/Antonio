@@ -7,6 +7,23 @@ description: Build UI the António way in an app that uses António, a component
 
 António is a component library for calm product UI: pieces, a theme of tokens and motion, and ready screens called blocks, in Day and Night. Site: https://www.antonio-ui.com. The full reference for agents: https://www.antonio-ui.com/llms.txt (every page in one file: https://www.antonio-ui.com/llms-full.txt).
 
+<!-- catalogue:start (written by scripts/catalogue.mjs) -->
+## What António has
+
+Core pieces, the ones every screen is built from: alert, alert-dialog, avatar, badge, breadcrumb, button, button-group, calendar, card, checkbox, combobox, command, date-picker, dialog, empty, field, form, input, input-group, label, link, menu, popover, progress, radio-group, segmented-control, select, separator, sheet, skeleton, slider, spinner, switch, table, tabs, text, textarea, toast, toggle, toggle-group, tooltip.
+
+- Frame: app-shell, collapsible, nav-item, page-header, resizable, split-layout, toolbar, starter-list, starter-detail, starter-settings, starter-overview.
+- Forms: action-bar, copy-button, filter-bar, theme-toggle, inline-edit, inspector, password-input, period-picker, search-input, sign-in, unsaved-changes.
+- Data: accordion, activity-calendar, chart, data-table, description-list, diff, item, kbd, rolling-counter, stat-card, timeline, truncate, reconciliation.
+- Content: code-block, corner-fold, document-viewer, lightbox, page-grid, page-strip, paged-reader, reader, today, long-read.
+- Overlays: context-menu, hover-card, tour.
+- Feedback: error-state, empty-states.
+- Conversation: bubble, message, trace, agent-approval.
+- Site: animated-icon, brand-mark, glass-mark, halftone-field.
+
+Experimental pieces exist too: they install and work, but no real screen uses them yet. Prefer a stable piece when one fits. The full list, with jobs, packs and status: https://www.antonio-ui.com/catalogue (and as data: https://www.antonio-ui.com/catalogue.json).
+<!-- catalogue:end -->
+
 ## Before you build a screen
 
 Work through these six steps in order, every time:

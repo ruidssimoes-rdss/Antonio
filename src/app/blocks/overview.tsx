@@ -60,12 +60,19 @@ function BlockMiniature({ slug }: { slug: string }) {
     return () => observer.disconnect()
   }, [near])
 
+  // A block that focuses a field on load (Command palette) would take the
+  // page's focus into the tile, and the keys with it, Cmd K among them.
+  function giveFocusBack() {
+    if (document.activeElement === frame.current) frame.current?.blur()
+  }
+
   useEffect(() => {
     function onMessage(event: MessageEvent) {
       if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow) return
       const data: unknown = event.data
       if (typeof data === "object" && data !== null && "type" in data && data.type === "antonio-block-ready") {
         setReady(true)
+        giveFocusBack()
         frame.current?.contentWindow?.postMessage({ type: "antonio-block", theme: themeNow.current }, window.location.origin)
       }
     }
@@ -92,7 +99,10 @@ function BlockMiniature({ slug }: { slug: string }) {
             src={src}
             title=""
             tabIndex={-1}
-            onLoad={() => setReady(true)}
+            onLoad={() => {
+              setReady(true)
+              giveFocusBack()
+            }}
             className={cn("size-full bg-background transition-opacity duration-quick ease-drum", ready ? "opacity-100" : "opacity-0")}
           />
         </div>

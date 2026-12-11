@@ -16,7 +16,7 @@ import {
   MoreHorizontalIcon,
   type IconComponent,
 } from "@/components/icons"
-import { GitBranchIcon, LayoutBentoIcon, MotionRingIcon, RocketIcon, RulerIcon } from "@/components/site-icons"
+import { BoxIcon, GitBranchIcon, MotionRingIcon, RocketIcon, RulerIcon } from "@/components/site-icons"
 import { licence, repoUrl } from "@/app/get-started/install"
 import { version } from "../../package.json"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
@@ -25,6 +25,10 @@ import { Button } from "@/components/ui/button"
 import { useCopied } from "@/components/ui/copy-button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { PageHeader } from "@/components/ui/page-header"
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
+import { CatalogueSearch } from "@/app/catalogue/search"
+import { ExperimentalTag } from "@/app/catalogue/tags"
+import type { CatalogueRow } from "@/catalogue"
 
 // A section of the site: its index, its count and its pages A to Z.
 type SitePage = { href: string; name: string; group?: string }
@@ -33,21 +37,30 @@ type SiteSection = {
   name: string
   count?: number
   hint?: string
+  // Other addresses that belong to the section (the Catalogue's piece and
+  // block pages, listed in its sidebar or not).
+  match?: string[]
   pages: SitePage[]
 }
+
+// A piece or block page the sidebar may not list: its name and job for the
+// top strip's trail, and whether it is still experimental.
+type SiteCrumbs = Record<string, { name: string; job: string; experimental: boolean }>
 
 // The sections' icons, for the folded rail.
 const sectionIcons: Record<string, IconComponent> = {
   "/get-started": RocketIcon,
   "/foundations": LayersIcon,
   "/motion": MotionRingIcon,
-  "/library": LibraryIcon,
-  "/blocks": LayoutBentoIcon,
+  "/catalogue": LibraryIcon,
+  "/packs": BoxIcon,
   "/patterns": RulerIcon,
 }
 
+const within = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`)
+
 function sectionOf(sections: SiteSection[], pathname: string) {
-  return sections.find(({ href }) => pathname === href || pathname.startsWith(`${href}/`))
+  return sections.find(({ href, match = [] }) => [href, ...match].some((base) => within(pathname, base)))
 }
 
 // Where a page puts its own end of the top row. WIRE: a page renders
@@ -132,6 +145,8 @@ function ActionButtons({
 // inert and hidden from assistive tech, so nothing in the top row moves when
 // the page's own replace them (the slot hides these once they are in).
 function actionsFor(sections: SiteSection[], pathname: string): "prompt" | "install" | null {
+  if (/^\/library\/[^/]+$/.test(pathname)) return "prompt"
+  if (/^\/blocks\/[^/]+$/.test(pathname)) return "install"
   const section = sectionOf(sections, pathname)
   if (!section?.pages.some(({ href }) => href === pathname)) return null
   if (section.href === "/patterns") return pathname === "/patterns/rules" ? null : "install"
@@ -168,7 +183,7 @@ function PageActions({ prompt, install }: { prompt?: string; install: string }) 
 // licence) and the source (with the release) at the foot. The
 // page's own actions (Copy prompt, Install, the Library's filter) sit in the
 // panel's top row, portalled from the page into its end.
-function SiteShell({ sections, children }: { sections: SiteSection[]; children: ReactNode }) {
+function SiteShell({ sections, crumbs, search, children }: { sections: SiteSection[]; crumbs: SiteCrumbs; search: CatalogueRow[]; children: ReactNode }) {
   const pathname = usePathname()
   const router = useRouter()
   const [slot, setSlot] = useState<HTMLElement | null>(null)
@@ -181,6 +196,29 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
   }, [pathname])
 
   const ghost = actionsFor(sections, pathname)
+  const [searching, setSearching] = useState(false)
+  const crumb = crumbs[pathname]
+  const listed = sections.some(({ pages }) => pages.some(({ href }) => href === pathname))
+  // A piece or block the sidebar does not list: the trail names it under the
+  // Catalogue, and says when it is still experimental.
+  const trail = crumb && (!listed || crumb.experimental) && (
+    <Breadcrumb>
+      <BreadcrumbList className="gap-1.5!">
+        <BreadcrumbItem>
+          <BreadcrumbLink render={<Link href="/catalogue" />}>Catalogue</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator className="text-muted-foreground/60">/</BreadcrumbSeparator>
+        <BreadcrumbItem>
+          <BreadcrumbLink render={<Link href={`/catalogue?job=${crumb.job.toLowerCase()}`} />}>{crumb.job}</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator className="text-muted-foreground/60">/</BreadcrumbSeparator>
+        <BreadcrumbItem>
+          <BreadcrumbPage>{crumb.name}</BreadcrumbPage>
+          {crumb.experimental && <ExperimentalTag />}
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
   const nav: AppShellNavItem[] = sections.map((section) => ({
     label: section.name,
     href: section.href,
@@ -188,7 +226,10 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
     count: section.count === undefined ? undefined : String(section.count),
     // A section without a list (Get started) stays current on the pages
     // under it (its install page).
-    active: pathname === section.href || (section.pages.length === 0 && pathname.startsWith(`${section.href}/`)),
+    active:
+      pathname === section.href ||
+      (section.pages.length === 0 && pathname.startsWith(`${section.href}/`)) ||
+      (!listed && (section.match ?? []).some((base) => within(pathname, base))),
     items:
       section.pages.length > 0
         ? section.pages.map((page) => ({
@@ -214,6 +255,8 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
           ), href: "/", menu: <SiteMarkMenu /> }}
         nav={nav}
         navLabel="Sections"
+        breadcrumb={trail || undefined}
+        onSearch={() => setSearching(true)}
         stripEnd={<ThemeToggle />}
         foot={[
           {
@@ -281,17 +324,22 @@ function SiteShell({ sections, children }: { sections: SiteSection[]; children: 
           </TopRowStartSlot.Provider>
         </TopRowSlot.Provider>
       </AppShell>
+      <CatalogueSearch rows={search} open={searching} onOpenChange={setSearching} />
     </div>
   )
 }
 
 // Which frame a route gets: the landing and the bare previews and phone
 // frames pass through; everything else sits in the shell.
-function SiteFrame({ sections, children }: { sections: SiteSection[]; children: ReactNode }) {
+function SiteFrame({ sections, crumbs, search, children }: { sections: SiteSection[]; crumbs: SiteCrumbs; search: CatalogueRow[]; children: ReactNode }) {
   const pathname = usePathname()
   if (pathname === "/" || /^\/(library|blocks|patterns)\/[^/]+\/(preview|phone)$/.test(pathname)) return children
-  return <SiteShell sections={sections}>{children}</SiteShell>
+  return (
+    <SiteShell sections={sections} crumbs={crumbs} search={search}>
+      {children}
+    </SiteShell>
+  )
 }
 
 export { SiteFrame, TopRowActions, TopRowStartSlot, PageActions }
-export type { SiteSection }
+export type { SiteSection, SiteCrumbs }

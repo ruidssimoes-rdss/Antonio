@@ -10,6 +10,11 @@
 //                                  changed since, says what changed, and updates
 //                                  the ones the app did not edit. --check only
 //                                  looks; --yes skips the question.
+//   antonio-ui list [job|pack]     prints the catalogue by job: core, stable,
+//                                  experimental. --json for agents.
+//   antonio-ui add pack <name>     adds every piece and block in a pack.
+//   antonio-ui check --usage       writes antonio-usage.json: the António
+//                                  pieces each screen uses, for the catalogue.
 //   antonio-ui check [path...]     reads the app's own files against António's
 //                                  rules and says where they break, with the
 //                                  file, line and fix. Writes nothing. --json
@@ -56,7 +61,7 @@ const aliases = {
   menu: "dropdown-menu",
   "separator-with-label": "separator",
   "range-slider": "slider",
-  popup: "inline-select",
+  popup: "select",
 }
 const itemName = (name) => aliases[name] ?? name.replace(/^@antonio\//, "")
 
@@ -133,6 +138,7 @@ async function fetchItem(name) {
         } catch (error) {
           stop(`Could not reach António's registry at ${url}: ${error.message}`)
         }
+        if (response.status === 404 && name.startsWith("antonio-pack-")) stop(`There is no pack called "${name.slice(13)}". antonio-ui list shows the packs.`)
         if (response.status === 404) stop(`There is no António item called "${name}". Pieces are named as on the site: button, menu, date-picker.`)
         if (!response.ok) stop(`António's registry answered ${response.status} for ${url}.`)
         return response.json()
@@ -140,6 +146,81 @@ async function fetchItem(name) {
     )
   }
   return items.get(name)
+}
+
+// ---------- the catalogue ----------
+
+// The site's catalogue: every piece and block with its job, pack, status,
+// the names it went by before, and what replaced it when it was archived.
+// add reads it to point an old name at the right piece; list prints it.
+let catalogueAnswer
+async function fetchCatalogue({ needed = false } = {}) {
+  catalogueAnswer ??= (async () => {
+    try {
+      const response = await fetch(`${site}/catalogue.json`)
+      if (response.ok) return response.json()
+    } catch {}
+    if (needed) stop(`Could not read António's catalogue at ${site}/catalogue.json.`)
+    return null
+  })()
+  return catalogueAnswer
+}
+
+const special = new Set(["all", "theme", "brand", "icons", "check", "font", "skill"])
+
+// Each asked name as the catalogue has it now: an archived piece is swapped
+// for the one that replaced it, an old name for the current one, and each
+// swap is said out loud so people and agents learn the new name.
+async function currentNames(names) {
+  const catalogue = await fetchCatalogue()
+  if (!catalogue) return names
+  const built = catalogue.items.filter((item) => item.kind === "piece" || item.kind === "block")
+  return names.map((raw) => {
+    const name = raw.replace(/^@antonio\//, "")
+    if (special.has(name) || name.startsWith("antonio-")) return raw
+    const item = built.find((i) => i.slug === name) ?? built.find((i) => i.aliases.some((alias) => alias.split("/").pop() === name))
+    if (!item) return raw
+    if (item.status === "archived" && item.supersededBy) {
+      const next = built.find((i) => i.kind === item.kind && i.slug === item.supersededBy)
+      step(`${item.name} was archived. Adding ${next?.name ?? item.supersededBy} instead, which does its job.`)
+      return item.supersededBy
+    }
+    if (item.status === "internal") step(`${item.name} is a part of other pieces now, not one to build with. Adding it anyway.`)
+    if (item.slug !== name) step(`${name} is called ${item.slug} now.`)
+    return item.slug
+  })
+}
+
+// antonio-ui list [job or pack...]: what António has, by job, with the
+// status of each. Experimental pieces may still change.
+async function listCatalogue(filters, { json }) {
+  const catalogue = await fetchCatalogue({ needed: true })
+  const wanted = filters.map((f) => f.toLowerCase())
+  const live = catalogue.items.filter(
+    (item) =>
+      (item.kind === "piece" || item.kind === "block") &&
+      (item.status === "stable" || item.status === "experimental") &&
+      (!wanted.length || wanted.includes(item.job.toLowerCase()) || wanted.includes(item.pack) || wanted.includes(item.kind) || wanted.includes(`${item.kind}s`))
+  )
+  if (json) {
+    console.log(JSON.stringify(live.map(({ kind, slug, name, line, job, pack, status, layer }) => ({ kind, slug, name, line, job, pack, status, core: layer === "core", add: `npx antonio-ui add ${slug}` })), null, 2))
+    return
+  }
+  if (!live.length) stop(`Nothing matches ${filters.join(", ")}. Jobs: ${catalogue.jobs.map((j) => j.toLowerCase()).join(", ")}. Packs: ${catalogue.packs.map((p) => p.slug).join(", ")}.`)
+  say(`António${filters.length ? `: ${filters.join(", ")}` : ""}\n`)
+  const column = Math.max(...live.map((item) => item.slug.length)) + 4
+  for (const job of catalogue.jobs) {
+    const rows = live.filter((item) => item.job === job)
+    if (!rows.length) continue
+    say(`  ${job}`)
+    for (const item of rows) {
+      const tag = item.status === "experimental" ? "experimental  " : item.layer === "core" ? "core          " : "              "
+      say(`    ${item.slug.padEnd(column)}${tag}${item.kind === "block" ? "block" : ""}`)
+    }
+    say("")
+  }
+  say(`${live.length} item${live.length === 1 ? "" : "s"}. Add one with antonio-ui add <name>, or a pack with antonio-ui add pack <name>.`)
+  say(`Packs: ${catalogue.packs.filter((p) => p.slug !== "base").map((p) => p.slug).join(", ")}. Every piece with its picture: ${site}/catalogue`)
 }
 
 // ---------- the app ----------
@@ -843,7 +924,15 @@ async function add(names, replace) {
   if (!config?.registries?.["@antonio"]) stop("This app is not set up for António yet. Run antonio-ui init first.")
   const entry = cssEntry(config)
   const base = baseDir() ?? ""
-  say(`Adding ${names.join(", ")}\n`)
+  // add pack reading: every piece and block in the pack, as one item.
+  let label = names.join(", ")
+  if (names[0] === "pack") {
+    if (names.length === 1) stop("Name the pack, like: antonio-ui add pack reading. antonio-ui list shows them.")
+    label = `the ${names.slice(1).join(" and ")} pack${names.length > 2 ? "s" : ""}`
+    names = names.slice(1).map((pack) => `antonio-pack-${pack}`)
+  }
+  say(`Adding ${label}\n`)
+  names = await currentNames(names)
 
   // The special items.
   const wanted = []
@@ -853,8 +942,8 @@ async function add(names, replace) {
     else if (name === "antonio-brand") await writeBrand(config, entry)
     else if (name === "antonio-check") await writeCheck()
     else if (name === "antonio-font") addFont()
-    else if (name === "antonio-all") {
-      const all = await fetchItem("antonio-all")
+    else if (name === "antonio-all" || name.startsWith("antonio-pack-")) {
+      const all = await fetchItem(name)
       for (const dep of all.registryDependencies ?? []) {
         const depName = dep.replace(/^@antonio\//, "")
         if (depName !== "antonio-theme") wanted.push(depName)
@@ -1540,6 +1629,71 @@ async function checkApp(paths, { json, all }) {
   process.exit(breaks.length ? 1 : 0)
 }
 
+// antonio-ui check --usage: which António pieces and blocks each screen of
+// the app uses, following the page's own imports (and its layouts') down to
+// António's files. Written to antonio-usage.json; António's catalogue reads
+// these files to know which pieces real screens use, so a piece is only
+// called stable once one does.
+async function usage() {
+  const pkg = packageJson()
+  const config = readConfig()
+  if (!config?.registries?.["@antonio"]) stop("This app is not set up for António yet. Run antonio-ui init first.")
+  const base = baseDir() ?? ""
+  const entry = cssEntry(config)
+  const catalogue = await fetchCatalogue({ needed: true })
+  const stem = (path) => path.replace(/\.(tsx|ts|jsx|js)$/, "")
+  const owner = new Map()
+  for (const item of catalogue.items) for (const target of item.files ?? []) owner.set(stem(localPath({ path: target, target }, config, base, entry)), item.slug)
+  const everything = appFiles("")
+  const onDisk = new Set(everything)
+  const appDir = everything.find((path) => /(^|\/)app\/layout\.(tsx|jsx)$/.test(path))?.replace(/layout\.(tsx|jsx)$/, "")
+  if (appDir === undefined) stop("Could not find the app folder (app/layout.tsx). check --usage reads Next.js apps.")
+  const resolve = (from, spec) => {
+    let path
+    if (spec.startsWith(".")) path = join(dirname(from), spec)
+    else if (spec.startsWith("@/")) path = base + spec.slice(2)
+    else return null
+    if (owner.has(stem(path))) return path
+    for (const ext of ["", ".tsx", ".ts", ".jsx", ".js", "/index.tsx", "/index.ts"]) if (onDisk.has(path + ext)) return path + ext
+    return null
+  }
+  const screens = {}
+  for (const page of everything.filter((path) => path.startsWith(appDir) && /(^|\/)page\.(tsx|jsx)$/.test(path))) {
+    const roots = [page]
+    for (let dir = dirname(page); `${dir}/`.startsWith(appDir); dir = dirname(dir)) {
+      const layout = ["layout.tsx", "layout.jsx"].map((name) => `${dir}/${name}`).find((path) => onDisk.has(path))
+      if (layout) roots.push(layout)
+      if (`${dir}/` === appDir) break
+    }
+    const seen = new Set()
+    const used = new Set()
+    const queue = [...roots]
+    while (queue.length) {
+      const file = queue.pop()
+      if (seen.has(file)) continue
+      seen.add(file)
+      const slug = owner.get(stem(file))
+      if (slug) {
+        used.add(slug)
+        continue
+      }
+      for (const match of read(file).matchAll(/(?:from|import)\s*\(?\s*["']([^"']+)["']/g)) {
+        const next = resolve(file, match[1])
+        if (next) queue.push(next)
+      }
+    }
+    const name = dirname(page).slice(appDir.length - 1).replace(/\/\([^)]+\)/g, "").replace(/^\//, "") || "home"
+    if (used.size) screens[name] = [...used].sort()
+  }
+  const app = (pkg.name ?? "app").replace(/^@[^/]+\//, "")
+  const file = "antonio-usage.json"
+  write(file, `${JSON.stringify({ app, verified: true, source: `Written by antonio-ui check --usage on ${new Date().toISOString().slice(0, 10)}.`, screens: Object.fromEntries(Object.entries(screens).sort()) }, null, 2)}\n`)
+  const count = new Set(Object.values(screens).flat()).size
+  say("António usage\n")
+  step(`${Object.keys(screens).length} screen${Object.keys(screens).length === 1 ? "" : "s"} use ${count} António piece${count === 1 ? "" : "s"} and block${count === 1 ? "" : "s"}. Written to ${file}.`)
+  for (const line of wrapped("", `To tell António which pieces this app uses, copy ${file} into António as src/catalogue/usage/${app}.json.`, 2)) say(line)
+}
+
 // ---------- main ----------
 
 const help = `António
@@ -1554,6 +1708,9 @@ const help = `António
   antonio-ui update <name...>     The same for some pieces only.
   antonio-ui check                Read this app against António's rules: where it breaks them, and the fix.
   antonio-ui check <path...>      The same for some folders or files only.
+  antonio-ui check --usage        Write antonio-usage.json: which António pieces each screen uses.
+  antonio-ui list [job or pack]   What António has, by job: which are core and which experimental.
+  antonio-ui add pack <name>      Add a pack: every piece and block for one kind of app, like: add pack reading
 
   --replace   let add or update replace files that are not António's, or that the app edited
               (update keeps a copy of each in .antonio-backup/ first)
@@ -1575,6 +1732,8 @@ else if (command === "add") {
   if (names.length === 0) stop("Name the pieces to add, like: antonio-ui add button")
   await add(names, replace)
 } else if (command === "update") await update(names, { replace, yes, check })
+else if (command === "check" && rest.includes("--usage")) await usage()
+else if (command === "list") await listCatalogue(names, { json: rest.includes("--json") })
 else if (command === "check") await checkApp(names, { json: rest.includes("--json"), all: rest.includes("--all") })
 else {
   say(help)

@@ -14,7 +14,6 @@
     "@antonio/app-shell",
     "@antonio/aspect-ratio",
     "@antonio/attachment",
-    "@antonio/autocomplete",
     "@antonio/avatar",
     "@antonio/badge",
     "@antonio/banner",
@@ -55,11 +54,9 @@
     "@antonio/form",
     "@antonio/glass-mark",
     "@antonio/halftone-field",
-    "@antonio/hold-to-confirm",
     "@antonio/hover-card",
     "@antonio/image-compare",
     "@antonio/inline-edit",
-    "@antonio/inline-select",
     "@antonio/input",
     "@antonio/input-group",
     "@antonio/input-otp",
@@ -71,11 +68,9 @@
     "@antonio/link",
     "@antonio/marker",
     "@antonio/media-slot",
-    "@antonio/menubar",
     "@antonio/message",
     "@antonio/message-scroller",
     "@antonio/meter",
-    "@antonio/native-select",
     "@antonio/nav-item",
     "@antonio/navigation-menu",
     "@antonio/notification-inbox",
@@ -101,7 +96,6 @@
     "@antonio/rolling-counter",
     "@antonio/screen-stage",
     "@antonio/scroll-area",
-    "@antonio/scroll-progress",
     "@antonio/search-input",
     "@antonio/segmented-control",
     "@antonio/select",
@@ -139,6 +133,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "3.10.0"
+    "release": "3.11.0"
   }
 }

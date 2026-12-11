@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "antonio-pack-ambient",
+  "title": "Ambient pack",
+  "description": "Quiet moving textures and marks for a hero or an empty space. Every piece and block in António's Ambient pack, with the theme.",
+  "registryDependencies": [
+    "@antonio/antonio-theme",
+    "@antonio/glass-mark",
+    "@antonio/halftone-field",
+    "@antonio/orb",
+    "@antonio/rolling-counter"
+  ],
+  "type": "registry:item",
+  "meta": {
+    "release": "3.11.0"
+  }
+}

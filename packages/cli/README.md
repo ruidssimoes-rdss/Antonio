@@ -30,6 +30,14 @@ An app never edits an António file: it wraps or composes the piece in a file of
 npx antonio-ui add button --replace
 ```
 
+A pack adds every piece and block for one kind of app at once: Reading, Business, Assistant, Marketing or Ambient.
+
+```sh
+npx antonio-ui add pack reading
+```
+
+An archived piece is never a dead end: asked for by its old name, the installer says what replaced it and adds that instead (Autocomplete adds Combobox). A renamed piece works by its old name too.
+
 After every add it type checks the app and shows only the errors the add brought. Pieces take asChild as well as render, so code written the asChild way works as it is.
 
 ## Update
@@ -65,6 +73,24 @@ António's own files and brand.css are left out of the theme rules, and so are t
 ```
 
 `--json` gives every finding with its rule, fix and place, for agents and scripts. `--all` lists every finding instead of the first eight of each rule. The composition rules read the code with the app's own TypeScript; without it in node_modules they are skipped, and the check says so.
+
+## See what António has
+
+```sh
+npx antonio-ui list
+npx antonio-ui list forms
+npx antonio-ui list reading --json
+```
+
+Prints the catalogue by job (Frame, Forms, Data, Content, Overlays, Feedback, Conversation, Site), marking the core pieces and the experimental ones, which may still change. Name a job, a pack or a kind to narrow it. `--json` gives each with its line and add command, for agents.
+
+## Tell António what the app uses
+
+```sh
+npx antonio-ui check --usage
+```
+
+Follows each page's imports, and its layouts', down to António's files, and writes the pieces and blocks each screen uses to antonio-usage.json. Copied into António, it tells the catalogue which pieces real screens use: a piece is only called stable once one does.
 
 ## Set the brand
 
