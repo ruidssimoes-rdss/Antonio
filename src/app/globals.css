@@ -248,7 +248,7 @@
   --size-dot-ring: 1.5px;
   /* Page frame: the content width, and with its gutters (px-6 a side).
      The Library's nav column. */
-  --size-page: 1280px;
+  --size-page: 1536px;
   --size-page-gutters: calc(var(--size-page) + 3rem);
   /* App Shell gutter="fluid": 5% of the window, 24 to 96 (96 at 1920, 72 at 1440). */
   --gutter-fluid: clamp(1.5rem, 5vw, 6rem);
