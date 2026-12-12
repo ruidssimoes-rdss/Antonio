@@ -722,6 +722,10 @@
 .icon .if {
   fill: transparent;
 }
+/* An icon given fill="currentColor" (a state drawn filled) fills its .if parts. */
+.icon[fill="currentColor"] .if {
+  fill: currentColor;
+}
 .icon :is(.i2, .if) {
   transition-property: opacity, fill;
   transition-duration: var(--duration-quick);
@@ -803,6 +807,14 @@
 [data-slot="scroll-progress"]:has(> [data-slot="scroll-progress-viewport"]:focus-visible) {
   outline: var(--size-focus) solid var(--ring);
   outline-offset: 1px;
+}
+
+/* A Chart takes Tab focus for its arrow key reading: the same outline, 2px
+   out, keyboard only. */
+[data-slot="chart"] .recharts-surface:focus-visible {
+  outline: var(--size-focus) solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
 /* A clickable table row (Data Table's onRowClick): the same outline, drawn

@@ -51,6 +51,7 @@ const notes = [
   "Never edit an António file. Wrap it in a file of your own.",
   "update keeps pieces you edited and names them.",
   "Night: the dark class on <html>. Day is the default.",
+  "Right click the mark (press and hold on a phone) for the setup command, a link to the page and the mark's files.",
 ]
 
 const agentFiles: { href: string; job: string }[] = [

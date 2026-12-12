@@ -180,12 +180,26 @@ function MovingHighlightStage() {
   const [range, setRange] = useState(ranges[1])
   const nav = useRef<HTMLDivElement>(null)
   const strip = useRef<HTMLDivElement>(null)
+  const [menu, setMenu] = useState(false)
+  const menuTrigger = useRef<HTMLButtonElement>(null)
 
   // The chosen tab and range move first; then a pointer runs down the nav
-  // list and across the tab strip, and the fluid hover follows it.
+  // list and across the tab strip, and the fluid hover follows it; last the
+  // menu opens and Arrow Down moves its highlight two rows, then it closes
+  // and focus goes back to where it was.
   useReplay(() => {
     const rows = (box: HTMLElement | null, selector: string) => [...(box?.querySelectorAll(selector) ?? [])]
+    const before = document.activeElement
+    const arrowDown = () =>
+      document.activeElement?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", code: "ArrowDown", bubbles: true, cancelable: true }))
     const stops = [
+      schedule([
+        [4400, () => menuTrigger.current?.checkVisibility() && setMenu(true)],
+        [5100, arrowDown],
+        [5500, arrowDown],
+        [6200, () => setMenu(false)],
+        [6700, () => before instanceof HTMLElement && before.focus({ preventScroll: true })],
+      ]),
       schedule([
         [0, () => (setTab(tabs[1]), setRange(ranges[2]))],
         [500, () => (setTab(tabs[2]), setRange(ranges[0]))],
@@ -238,8 +252,8 @@ function MovingHighlightStage() {
         </ToggleGroup>
       </Part>
       <Part label="Menu: move along the rows">
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="secondary" />}>Booking options</DropdownMenuTrigger>
+        <DropdownMenu open={menu} onOpenChange={setMenu}>
+          <DropdownMenuTrigger ref={menuTrigger} render={<Button variant="secondary" />}>Booking options</DropdownMenuTrigger>
           <MenuRows />
         </DropdownMenu>
       </Part>
@@ -884,6 +898,8 @@ function ReducedMotionStage() {
 }
 
 export {
+  path,
+  playDrag,
   CurvesStage,
   MovingHighlightStage,
   SpringsStage,

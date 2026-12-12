@@ -8,6 +8,7 @@ import {
   type DayButton,
   type Locale,
 } from "react-day-picker"
+import { enGB } from "react-day-picker/locale"
 
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from "@/components/icons"
@@ -18,7 +19,8 @@ function Calendar({
   showOutsideDays = true,
   captionLayout = "label",
   buttonVariant = "ghost",
-  locale,
+  locale = enGB,
+  weekStartsOn = 1,
   formatters,
   labels,
   components,
@@ -39,6 +41,7 @@ function Calendar({
       )}
       captionLayout={captionLayout}
       locale={locale}
+      weekStartsOn={weekStartsOn}
       formatters={{
         formatMonthDropdown: (date) =>
           date.toLocaleString(locale?.code, { month: "short" }),
@@ -48,7 +51,7 @@ function Calendar({
         // The spoken name holds the visible number as a word ("3", not
         // "3rd"), so a voice user can say what they see.
         labelDayButton: (date, modifiers, options) => {
-          let label = date.toLocaleDateString(options?.locale?.code ?? "en-US", {
+          let label = date.toLocaleDateString(options?.locale?.code ?? "en-GB", {
             weekday: "long",
             day: "numeric",
             month: "long",
@@ -58,6 +61,8 @@ function Calendar({
           if (modifiers.selected) label = `${label}, selected`
           return label
         },
+        labelPrevious: () => "Previous month",
+        labelNext: () => "Next month",
         ...labels,
       }}
       classNames={{

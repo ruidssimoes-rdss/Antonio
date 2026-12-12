@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { cn } from "cn"
 
+import { RowBody } from "../stage"
 import { RowAnchor } from "./row-anchor"
 
 // A demo row. On a page's stage (inside data-demo-stage), a tile: a 1px
@@ -51,7 +52,7 @@ function Row({
           )}
         </p>
       )}
-      <div
+      <RowBody
         className={cn(
           label === undefined
             ? "flex flex-col in-data-[demo-stage]:mx-auto in-data-[demo-stage]:w-full in-data-[demo-stage]:max-w-(--demo-width)"
@@ -59,7 +60,7 @@ function Row({
         )}
       >
         {children}
-      </div>
+      </RowBody>
     </div>
   )
 }

@@ -72,7 +72,9 @@ function TooltipDemo() {
     <Row label="On a disabled button">
       <Tooltip>
         <TooltipTrigger render={<span className="inline-block w-fit" />}>
-          <Button variant="outline" disabled>
+          {/* Focusable while off (aria-disabled), so Tab reaches it and the
+              tooltip says why; the span takes the hover. */}
+          <Button variant="outline" disabled focusableWhenDisabled className="data-disabled:pointer-events-none data-disabled:text-disabled-foreground">
             Tag release
           </Button>
         </TooltipTrigger>

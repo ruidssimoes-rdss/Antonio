@@ -18,6 +18,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { SearchInput } from "@/components/ui/search-input"
+import { Button } from "@/components/ui/button"
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Badge } from "@/components/ui/badge"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
 
@@ -361,7 +363,22 @@ function CatalogueView({
         {!index && <ViewSwitch />}
       </TopRowActions>
       {shown.length === 0 ? (
-        <p className="py-16 text-center text-sm text-muted-foreground">Nothing matches. Clear a filter, or search by what it does.</p>
+        // The No results pattern: the filters stay in the top row, one line
+        // says nothing matches, one way out.
+        <Empty kind="filtered" size="page" className="py-16">
+          <EmptyMedia variant="tile">
+            <FilterLinesIcon />
+          </EmptyMedia>
+          <EmptyHeader>
+            <EmptyTitle>Nothing matches</EmptyTitle>
+            <EmptyDescription>Clear a filter, or search by what it does.</EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button variant="secondary" onClick={() => router.replace(pathname, { scroll: false })}>
+              Clear filters
+            </Button>
+          </EmptyContent>
+        </Empty>
       ) : index ? (
         <IndexView rows={shown} />
       ) : (

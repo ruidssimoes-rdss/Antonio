@@ -23,6 +23,7 @@ import { motionMs } from "@/components/ui/use-fluid-hover"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 import { tileStack } from "./demos/row"
+import { StageActive, stageRows } from "./stage"
 
 type Width = "phone" | "tablet" | "full" | "wide"
 
@@ -181,13 +182,6 @@ function demoName(row: HTMLElement, index: number) {
   return text || `Demo ${index + 1}`
 }
 
-// The demos of a page: its rows that sit in no other row.
-function stageRows(frame: HTMLElement) {
-  return [...frame.querySelectorAll<HTMLElement>("[data-slot=demo-row]")].filter(
-    (row) => !row.parentElement?.closest("[data-slot=demo-row]")
-  )
-}
-
 // Picks which demo the one stage shows, in the top row before the widths.
 // Only on a page with more than one demo.
 function DemoSwitcher({ demos, active, onActive }: { demos: string[]; active: number; onActive: (index: number) => void }) {
@@ -210,7 +204,7 @@ function DemoSwitcher({ demos, active, onActive }: { demos: string[]; active: nu
 // The stage: one bordered box, the content's width, filling the room under
 // the top row, 40 padding, its demo centred both ways. A page with several
 // demos shows one at a time, picked from the menu in the top row; the rest
-// stay mounted, hidden. A width sets the demo's own width: the frame adds
+// keep their tile, hidden, with their demo unmounted (RowBody). A width sets the demo's own width: the frame adds
 // the stage's padding and border around it. At wide the frame is 1440 and
 // zoomed down to fit; demos can answer it with in-data-[stage-width=wide]:
 // classes. defaultWidth: as before (App Shell opens at wide). tall is kept
@@ -266,7 +260,7 @@ function Workbench({
   return (
     <div className="flex flex-1 flex-col">
       <TopRowActions>
-        <div className={cn("order-first flex items-center border-r border-border pr-2", demos.length <= 1 && "max-md:hidden")}>
+        <div data-slot="stage-controls" className={cn("flex items-center pr-2", demos.length <= 1 && "max-md:hidden")}>
           <Toolbar
             width={width}
             wide={defaultWidth === "wide"}
@@ -291,6 +285,11 @@ function Workbench({
             ref={frame}
             data-demo-stage=""
             data-stage-width={width}
+            // A demo's stand-in links (href "#") stay put: no jump to the
+            // top, no "#" in the address. Their own handlers still run.
+            onClickCapture={(event) => {
+              if (event.target instanceof Element && event.target.closest("a[href='#']")) event.preventDefault()
+            }}
             style={{ "--stage-max": maxWidth ? `${maxWidth}px` : undefined, "--stage-phone": `${maxWidths.phone}px`, zoom: width === "wide" ? zoom : undefined } as CSSProperties}
             className={cn(
               // Every stage is tiles, so the room is a tile's padding and border
@@ -315,7 +314,7 @@ function Workbench({
                   : "w-full"
             )}
           >
-            {children}
+            <StageActive.Provider value={demos.length > 1 ? active : null}>{children}</StageActive.Provider>
           </div>
           {serverMarkup && width === "wide" && <script dangerouslySetInnerHTML={{ __html: wideZoomScript }} />}
         </section>

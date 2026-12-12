@@ -70,7 +70,7 @@ export default function Credits() {
   const { intro, groups, licences } = readCredits()
   return (
     <PageTransition>
-      <main data-page-content className="mx-auto w-full max-w-150 pb-24">
+      <div data-page-content className="mx-auto w-full max-w-150 pb-24">
         <PageIntro title="Credits">{intro}</PageIntro>
         <div className="flex flex-col gap-10">
           <section aria-labelledby="credits-antonio" className="flex flex-col gap-3">
@@ -113,7 +113,7 @@ export default function Credits() {
             </Accordion>
           </section>
         </div>
-      </main>
+      </div>
     </PageTransition>
   )
 }

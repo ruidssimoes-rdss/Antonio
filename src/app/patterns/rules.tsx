@@ -46,6 +46,7 @@ function RulesReader({ rules, usedIn }: { rules: Rule[]; usedIn: UsedIn }) {
   const rule = rules.find((each) => each.number === current) ?? rules[0];
   const reader = (
     <>
+      <p className="px-3 text-xs leading-4 text-quiet-foreground tabular-nums">Rule {rule.number}</p>
       <p className="rounded-md border border-border p-3 text-sm leading-4 text-muted-foreground">
         <Inline text={rule.rule} />
       </p>
@@ -69,11 +70,11 @@ function RulesReader({ rules, usedIn }: { rules: Rule[]; usedIn: UsedIn }) {
   );
 
   return (
-    <div className="flex flex-col md:flex-row md:items-start md:gap-12">
+    <div className="flex flex-col md:flex-row md:items-start md:gap-8">
       <NavList
         hover="sidebar"
         aria-label="Rules"
-        className="w-full md:w-66 md:shrink-0"
+        className="w-full md:w-74 md:shrink-0"
       >
         {rules.map(({ number, title }) => (
           <Fragment key={number}>
@@ -82,10 +83,16 @@ function RulesReader({ rules, usedIn }: { rules: Rule[]; usedIn: UsedIn }) {
               look="plain"
               render={<button type="button" />}
               aria-current={number === current ? "true" : undefined}
-              onClick={() => setCurrent(number)}
-              className="scroll-mt-16 aria-[current=true]:bg-sidebar-hover aria-[current=true]:text-foreground"
+              onClick={() => {
+                setCurrent(number);
+                // The address names the rule, so it can be linked to.
+                window.history.replaceState(window.history.state, "", `#${ruleAnchor({ title })}`);
+              }}
+              className="scroll-mt-16 gap-1.5 aria-[current=true]:bg-sidebar-hover aria-[current=true]:text-foreground"
             >
-              {title}
+              {/* Its number, as the patterns and prompts cite it. */}
+              <span className="w-4 shrink-0 text-quiet-foreground tabular-nums">{number}</span>{" "}
+              <span className="min-w-0 truncate">{title}</span>
             </NavItem>
             {/* On a phone the picked rule opens under its row. */}
             {number === current && (
@@ -96,7 +103,7 @@ function RulesReader({ rules, usedIn }: { rules: Rule[]; usedIn: UsedIn }) {
       </NavList>
       <div
         aria-live="polite"
-        className="hidden w-72 shrink-0 flex-col gap-3 md:sticky md:top-4 md:flex"
+        className="hidden w-68 shrink-0 flex-col gap-3 md:sticky md:top-4 md:flex"
       >
         {reader}
       </div>

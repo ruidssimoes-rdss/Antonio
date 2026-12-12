@@ -41,9 +41,17 @@ function ThemeToggle({ className }: { className?: string }) {
       const hold = document.createElement("style")
       hold.textContent = "*,*::before,*::after{transition:none!important}"
       document.head.append(hold)
+      // A toggle in a reduced motion scope (a Motion stage's switch) marks
+      // the page reduced for the swap, so code that moves on a theme change
+      // outside the scope (the mark's recolour) swaps at once too.
+      const mark = !root.hasAttribute("data-reduced-motion")
+      if (mark) root.setAttribute("data-reduced-motion", "")
       apply()
       void document.body.offsetHeight
-      requestAnimationFrame(() => hold.remove())
+      requestAnimationFrame(() => {
+        hold.remove()
+        if (mark) root.removeAttribute("data-reduced-motion")
+      })
       return
     }
 

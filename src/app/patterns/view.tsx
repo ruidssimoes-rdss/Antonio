@@ -83,15 +83,15 @@ function measure(frame: HTMLIFrameElement | null, notes: Note[]): Pin[] {
 function RuleLinks({ rules }: { rules: number[] }) {
   return (
     <span className="text-xs text-muted-foreground">
-      {rules.length > 1 ? "Rules " : "Rule "}
       {rules.map((number, index) => (
         <span key={number}>
           {index > 0 && ", "}
+          {/* The whole "Rule 2" is the link, 24 tall with a mouse, 44 by touch. */}
           <Link
             href={`/patterns/rules#${ruleAnchor(allRules.find((rule) => rule.number === number) ?? { title: "" })}`}
-            className="relative rounded-xs tabular-nums after:absolute after:-inset-x-1 after:-inset-y-3.5 hover:text-foreground pointer-fine:after:hidden"
+            className="relative rounded-xs tabular-nums after:absolute after:-inset-x-1 after:-inset-y-3.5 hover:text-foreground pointer-fine:after:-inset-x-0.5 pointer-fine:after:-inset-y-1"
           >
-            {number}
+            Rule {number}
           </Link>
         </span>
       ))}
@@ -308,18 +308,8 @@ function PatternView({
           </div>
           <div className={cn("flex min-h-0 flex-1 justify-center", mounted && theme, width !== "full" && "bg-muted")}>
             <div className="relative h-full max-w-full" style={{ width: widths[width] }}>
-              {firstSrc && (
-                <iframe
-                  ref={frame}
-                  src={firstSrc}
-                  title={`${name} preview`}
-                  className={cn(
-                    "h-full w-full bg-background [transition:opacity_var(--duration-quick)_var(--ease-drum)] motion-reduce:transition-none",
-                    width !== "full" && "border-x border-border",
-                    ready ? "opacity-100" : "opacity-0"
-                  )}
-                />
-              )}
+              {/* The pins come before the preview in the tab order, so the
+                  keyboard reaches them before the preview's own controls. */}
               {showPins &&
                 pins.map((pin) => (
                   <button
@@ -333,13 +323,25 @@ function PatternView({
                     onBlur={() => setActive(null)}
                     style={{ left: pin.x, top: pin.y }}
                     className={cn(
-                      "absolute flex size-5 -translate-1/2 items-center justify-center rounded-full text-xs tabular-nums ring-3 ring-background transition-colors duration-quick ease-even after:absolute after:-inset-3 pointer-fine:after:hidden",
+                      "absolute z-10 flex size-6 -translate-1/2 items-center justify-center rounded-full text-xs tabular-nums ring-3 ring-background transition-colors duration-quick ease-even after:absolute after:-inset-2.5 pointer-fine:after:hidden",
                       active === pin.n ? "bg-primary text-primary-foreground" : "bg-foreground text-background"
                     )}
                   >
                     {pin.n}
                   </button>
                 ))}
+              {firstSrc && (
+                <iframe
+                  ref={frame}
+                  src={firstSrc}
+                  title={`${name} preview`}
+                  className={cn(
+                    "h-full w-full bg-background [transition:opacity_var(--duration-quick)_var(--ease-drum)] motion-reduce:transition-none",
+                    width !== "full" && "border-x border-border",
+                    ready ? "opacity-100" : "opacity-0"
+                  )}
+                />
+              )}
             </div>
           </div>
         </section>
@@ -421,7 +423,7 @@ function PatternView({
                   <Button
                     variant="ghost"
                     size="icon-xs"
-                    className="relative ml-auto after:absolute after:-inset-3 pointer-fine:after:hidden"
+                    className="relative ml-auto after:absolute after:-inset-3 pointer-fine:after:-inset-0.5"
                     aria-label={promptCopy.copied ? "Copied" : "Copy prompt"}
                     onClick={() => promptCopy.copy(prompt)}
                   >

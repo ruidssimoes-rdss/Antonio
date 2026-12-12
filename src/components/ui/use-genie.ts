@@ -245,6 +245,7 @@ function attachGenie(popup: HTMLElement) {
   // so the springs go on from where they are towards the new shape.
   const start = (open: boolean, resized = false, again = false) => {
     if (target === open && !resized && !again) return
+    if (open !== target) settleFocus(popup, open)
     // A popup that waited to be placed opens from closed.
     const from = again ? closed : now()
     target = open
@@ -371,7 +372,24 @@ function attachGenie(popup: HTMLElement) {
     stop()
     showPaper()
     popup.style.removeProperty("opacity")
+    popup.inert = false
   }
+}
+
+// A closing popup stays mounted while its springs run, so it goes inert at
+// once, and focus inside it goes back to its trigger (the element that
+// names it) now rather than when it unmounts: Escape then Enter never runs
+// the item that was highlighted. Reopened, it takes input again.
+function settleFocus(popup: HTMLElement, open: boolean) {
+  if (open) {
+    popup.inert = false
+    return
+  }
+  const inside = popup.contains(document.activeElement)
+  const triggerId = popup.getAttribute("aria-labelledby")
+  const trigger = triggerId ? document.getElementById(triggerId) : null
+  popup.inert = true
+  if (inside && trigger) trigger.focus({ preventScroll: true })
 }
 
 // Sets one ref; returns how to clear it.

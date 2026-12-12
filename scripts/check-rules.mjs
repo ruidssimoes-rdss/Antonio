@@ -22,8 +22,11 @@
 //              carry text), and on chart parts from recharts no look props
 //              (fill, stroke, radius and the like) unless they read a token.
 //              A block that needs a look gets it from a piece (docs/blocks.md).
+//   chrome     no faded text (text-muted-foreground/60) in the site's frame
 //   sample     every component and icon a Library, Foundations or Motion
 //              code sample uses is imported in that sample
+//   locale     no US locale fallbacks ("en-US"): dates read the UK way
+//              (en-GB) and weeks start on Monday
 // The allowlist below names the few places a rule is broken on purpose, each
 // with its reason. "Look" entries are open design questions; "Stock"
 // entries are shadcn's own code.
@@ -100,7 +103,11 @@ const checks = [
   { rule: "duration", re: /(?<![\w-])(?:duration|delay)-(?!0(?![\w.]))\d+(?![\w-])/g, say: "use duration-overlay, -quick, -move or -theme" },
   { rule: "lucide", re: /["']lucide-react["']/g, say: "icons come from @/components/icons" },
   { rule: "weight", re: /(?<![\w-])font-(?:thin|extralight|light|semibold|bold|extrabold|black)(?![\w-])|fontWeight:\s*["']?(?!(?:400|500)\b|["']?normal)[\w"']+|font-weight:\s*(?!(?:400|500|normal|inherit)\b)\w+/g, say: "weights 400 and 500 only" },
+  { rule: "locale", re: /["'`]en-US["'`]/g, say: "dates read the UK way: use en-GB" },
   { rule: "dash", re: /[\u2013\u2014]|&[mn]dash;|\\u201[34]/g, say: "no em or en dashes; use a comma, colon, full stop or hyphen" },
+  // The site's frame (the sidebar, the top row, Search) reads at 4.5:1: no
+  // text faded with an alpha; text-quiet-foreground is the quietest step.
+  { rule: "chrome", only: ["src/components/ui/app-shell.tsx", "src/app/site-shell.tsx", "src/app/catalogue/search.tsx"], re: /(?<![\w-])text-(?:muted-|quiet-)?foreground\/\d+(?![\w-])/g, say: "faded text in the site's frame; use text-muted-foreground or text-quiet-foreground" },
   // A utility or property in brackets (h-[30px], [--lh:28px]); not a variant (min-[390px]:).
   { rule: "size", re: /(?<![\w-])-?(?:[a-z][a-z0-9-]*-\[((?:[^[\]]|\[[^\]]*\])*)\]|\[(-{0,2}[a-z][\w-]*:(?:[^[\]]|\[[^\]]*\])*)\])(?!:)/g, test: size },
 ]
@@ -146,6 +153,7 @@ for (const path of files) {
   lines.forEach((line, i) => {
     for (const check of checks) {
       if (check.tokens === false && file === tokensFile) continue
+      if (check.only && !check.only.includes(file)) continue
       for (const match of line.matchAll(check.re)) {
         const say = check.test ? check.test(match) : check.say
         if (!say) continue

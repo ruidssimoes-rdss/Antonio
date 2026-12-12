@@ -103,19 +103,36 @@ function PropsList({ components }: { components: PropsComponent[] }) {
   )
 }
 
+// A Use note is written as markdown (the .md pages and /llms.txt print it
+// as is): each `name` in it shows as code, in the props' grey chip.
+function withCode(line: string) {
+  return line.split(/`([^`]+)`/).map((part, index) =>
+    index % 2 ? (
+      <Mono key={index} className="rounded-sm bg-muted px-1 text-foreground">
+        {part}
+      </Mono>
+    ) : (
+      part
+    )
+  )
+}
+
 function UseList({ use }: { use: string[] }) {
   return (
     <SpecSection title="Use">
       <SpecList>
         {use.map((line) => (
           <SpecItem key={line}>
-            <p className="text-sm leading-5">{line}</p>
+            <p data-slot="piece-use" className="text-sm leading-5">{withCode(line)}</p>
           </SpecItem>
         ))}
       </SpecList>
     </SpecSection>
   )
 }
+
+// The code row's two buttons: 24 targets, their glyphs at the chrome's 14.
+const codeIcon = "[&_svg:not([class*='size-'])]:size-3.5"
 
 // The code as a row under the stage, 8 under it, closed by default; open,
 // the whole sample with line numbers; at its end Open in a new tab (when
@@ -124,7 +141,7 @@ function ShowCode({ code, previewHref }: { code: string; previewHref?: string | 
   const [open, setOpen] = useState(false)
   return (
     <CodeBlock className="mb-3 rounded-xl border-border bg-card dark:bg-card">
-      <div className="flex h-10 items-center gap-2 pr-2 pl-3">
+      <div data-slot="show-code" className="flex h-10 items-center gap-2 pr-2 pl-3">
         <button
           type="button"
           aria-expanded={open}
@@ -143,7 +160,7 @@ function ShowCode({ code, previewHref }: { code: string; previewHref?: string | 
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Open in a new tab"
-                  className={buttonVariants({ variant: "ghost", size: "icon-xs" })}
+                  className={buttonVariants({ variant: "ghost", size: "icon-sm", className: codeIcon })}
                 />
               }
             >
@@ -152,7 +169,7 @@ function ShowCode({ code, previewHref }: { code: string; previewHref?: string | 
             <TooltipContent>Open in a new tab</TooltipContent>
           </Tooltip>
         )}
-        <CodeBlockCopyButton value={code} />
+        <CodeBlockCopyButton value={code} size="icon-sm" className={codeIcon} />
       </div>
       {open && (
         <CodeBlockContent lineNumbers className="border-t border-border text-xs">

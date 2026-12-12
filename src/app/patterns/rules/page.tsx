@@ -34,7 +34,7 @@ export default function Rules() {
   )
   return (
     <PageTransition>
-      <main data-page-content className="mx-auto flex w-full max-w-150 flex-col gap-10 pb-24">
+      <div data-page-content className="mx-auto flex w-full max-w-150 flex-col gap-10 pb-24">
         <PageIntro title="Rules">
           A screen breaks when it carries too many pieces at the same weight. These rules set what it can carry and where
           each piece goes.
@@ -53,7 +53,7 @@ export default function Rules() {
         <Section title="Rules">
           <RulesReader rules={rules} usedIn={usedIn} />
         </Section>
-      </main>
+      </div>
     </PageTransition>
   )
 }

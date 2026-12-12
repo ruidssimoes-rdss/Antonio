@@ -2252,14 +2252,16 @@ import {
     icon: OtpIcon,
     description: "A row of single character slots for typing a one time code.",
     Demo: InputOtpDemo,
-    code: `import {
+    code: `import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp"
+
+import {
   InputOTP,
   InputOTPGroup,
   InputOTPSeparator,
   InputOTPSlot,
 } from "@/components/ui/input-otp"
 
-<InputOTP maxLength={6}>
+<InputOTP maxLength={6} pattern={REGEXP_ONLY_DIGITS_AND_CHARS}>
   <InputOTPGroup>
     <InputOTPSlot index={0} />
     <InputOTPSlot index={1} />
@@ -2274,7 +2276,7 @@ import {
 </InputOTP>`,
     use: [
       "Short codes of a fixed length, like a sign in code or a PIN.",
-      "Set maxLength to the code length and add a pattern to allow digits only.",
+      "Set maxLength to the code length. With no pattern a slot takes any character, spaces and accents included: pass one, letters and digits for a sign in code, digits only for a PIN.",
       "Use a plain Input for passwords or any code whose length varies.",
     ],
   },
@@ -4311,6 +4313,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
       "Add a hint for a second line that says what is behind a control.",
       "Never put anything people need only in a tooltip.",
       "For richer content, use Hover Card or Popover.",
+      "On a disabled button, wrap it in a span trigger and give the Button focusableWhenDisabled, so the reason it is off reaches the keyboard too.",
     ],
   },
   {

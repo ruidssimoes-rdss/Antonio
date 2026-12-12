@@ -21,6 +21,11 @@ export async function generateMetadata({
   return piece ? { title: piece.name, description: piece.description } : {}
 }
 
+// Pieces whose layout follows their own panel's width open at wide (1440,
+// zoomed to fit), so the page shows their full layout: App Shell, and Split
+// Layout, which stacks below a 1000 panel. Phone and Tablet show the stack.
+const opensWide = new Set(["app-shell", "split-layout"])
+
 // The piece before and after this one in the sidebar order, wrapping around.
 export default async function PiecePage({ params }: PageProps<"/library/[slug]">) {
   const piece = getPiece((await params).slug)
@@ -52,7 +57,7 @@ export default async function PiecePage({ params }: PageProps<"/library/[slug]">
       prev={prev}
       next={next}
       intro={piece.description}
-      defaultWidth={slug === "app-shell" ? "wide" : undefined}
+      defaultWidth={opensWide.has(slug) ? "wide" : undefined}
     >
       <Demo />
     </PieceView>
