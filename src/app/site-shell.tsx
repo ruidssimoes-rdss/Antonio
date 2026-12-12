@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { createContext, useContext, useLayoutEffect, useRef, useState, type ReactNode } from "react"
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { createPortal } from "react-dom"
 import { cn } from "cn"
 
@@ -43,6 +43,12 @@ type SiteSection = {
 // top strip's trail.
 type SiteCrumbs = Record<string, { name: string; job: string }>
 
+// Pages no section lists, by address: what the top row's trail calls them.
+const outsidePages: Record<string, { parent?: { href: string; name: string }; name: string }> = {
+  "/get-started/install": { parent: { href: "/get-started", name: "Get started" }, name: "Full install guide" },
+  "/credits": { name: "Credits" },
+}
+
 // The sections' icons, for the folded rail.
 const sectionIcons: Record<string, IconComponent> = {
   "/get-started": RocketIcon,
@@ -67,6 +73,27 @@ const TopRowSlot = createContext<HTMLElement | null>(null)
 // The top row's start: the page's quiet line (PageIntro), so a page's line
 // and its buttons share one row and nothing stacks above the content.
 const TopRowStartSlot = createContext<HTMLElement | null>(null)
+
+// Opens the site's one Search, from anywhere in a page (the not found
+// page's button, the landing's).
+const SiteSearchOpen = createContext<(() => void) | null>(null)
+
+function useSiteSearch() {
+  return useContext(SiteSearchOpen)
+}
+
+// A page the shell cannot name by its address (the not found page) gives
+// the top row's trail its name while it is on screen.
+const PageNameSlot = createContext<((name: string | null) => void) | null>(null)
+
+function PageName({ name }: { name: string }) {
+  const set = useContext(PageNameSlot)
+  useEffect(() => {
+    set?.(name)
+    return () => set?.(null)
+  }, [set, name])
+  return null
+}
 
 function TopRowActions({ children }: { children: ReactNode }) {
   const slot = useContext(TopRowSlot)
@@ -187,27 +214,66 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
   const [start, setStart] = useState<HTMLElement | null>(null)
   const viewport = useRef<HTMLDivElement>(null)
 
-  // A new page starts at the top of the panel.
+  // A new page starts at the top of the panel; Back and Forward return to
+  // where the page was left. Each address keeps its last scroll position
+  // while the tab is open.
+  const scrolls = useRef(new Map<string, number>())
+  const here = useRef("")
+  const popped = useRef(false)
+  useEffect(() => {
+    const onPop = () => {
+      popped.current = true
+    }
+    window.addEventListener("popstate", onPop)
+    return () => window.removeEventListener("popstate", onPop)
+  }, [])
+  useEffect(() => {
+    const element = viewport.current
+    if (!element) return
+    const onScroll = () => {
+      if (here.current) scrolls.current.set(here.current, element.scrollTop)
+    }
+    element.addEventListener("scroll", onScroll, { passive: true })
+    return () => element.removeEventListener("scroll", onScroll)
+  }, [])
   useLayoutEffect(() => {
-    if (viewport.current) viewport.current.scrollTop = 0
+    const element = viewport.current
+    here.current = window.location.pathname + window.location.search
+    if (!element) return
+    const back = popped.current ? scrolls.current.get(here.current) : undefined
+    popped.current = false
+    element.scrollTop = back ?? 0
+    // A list that fills in after the first paint gets a second try.
+    if (back) requestAnimationFrame(() => (element.scrollTop = back))
   }, [pathname])
 
   const ghost = actionsFor(sections, pathname)
   const [searching, setSearching] = useState(false)
+  const [openSearch] = useState(() => () => setSearching(true))
   const crumb = crumbs[pathname]
   const listed = sections.some(({ pages }) => pages.some(({ href }) => href === pathname))
-  // A piece or block the sidebar does not list: the trail names it under the
-  // Catalogue. On a phone only the page's name shows, as on every other page.
+  // The page's own name when it has one to give (the not found page), else
+  // a page outside the sidebar's lists by its address, else a piece or block
+  // the sidebar does not list, named under the Catalogue.
+  const [named, setNamed] = useState<string | null>(null)
+  const parted: { parent?: { href: string; name: string }; name: string } | undefined = named
+    ? { name: named }
+    : (outsidePages[pathname] ?? (crumb && !listed ? { parent: { href: "/catalogue", name: "Catalogue" }, name: crumb.name } : undefined))
+  // On a phone only the page's name shows, as on every other page.
   const narrowHidden = "@max-3xl/app-shell:hidden"
-  const trail = crumb && !listed && (
+  const trail = parted && (
     <Breadcrumb>
       <BreadcrumbList className="gap-1.5!">
-        <BreadcrumbItem className={narrowHidden}>
-          <BreadcrumbLink render={<Link href="/catalogue" />}>Catalogue</BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator className={cn("text-muted-foreground/60", narrowHidden)}>/</BreadcrumbSeparator>
+        {parted.parent && (
+          <>
+            <BreadcrumbItem className={narrowHidden}>
+              <BreadcrumbLink render={<Link href={parted.parent.href} />}>{parted.parent.name}</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator className={cn("text-quiet-foreground", narrowHidden)}>/</BreadcrumbSeparator>
+          </>
+        )}
         <BreadcrumbItem className="gap-2">
-          <BreadcrumbPage>{crumb.name}</BreadcrumbPage>
+          <BreadcrumbPage>{parted.name}</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
@@ -253,7 +319,7 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
         nav={nav}
         navLabel="Sections"
         breadcrumb={trail || undefined}
-        onSearch={() => setSearching(true)}
+        onSearch={openSearch}
         stripEnd={<ThemeToggle className="border border-border bg-sheet" />}
         linkComponent={Link}
         onNavigate={router.push}
@@ -292,6 +358,8 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
           )
         }
       >
+        <SiteSearchOpen.Provider value={openSearch}>
+        <PageNameSlot.Provider value={setNamed}>
         <TopRowSlot.Provider value={slot}>
           <TopRowStartSlot.Provider value={start}>
             {/* One column for every page, the page's width centred, under the
@@ -305,9 +373,32 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
             )}
           </TopRowStartSlot.Provider>
         </TopRowSlot.Provider>
+        </PageNameSlot.Provider>
+        </SiteSearchOpen.Provider>
       </AppShell>
       <CatalogueSearch rows={search} open={searching} onOpenChange={setSearching} />
     </div>
+  )
+}
+
+// The landing has no shell, but the same Search: its own button and Cmd K
+// (Ctrl K) open it.
+function LandingSearch({ search, children }: { search: CatalogueRow[]; children: ReactNode }) {
+  const [searching, setSearching] = useState(false)
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey) || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      setSearching((was) => !was)
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [])
+  return (
+    <SiteSearchOpen.Provider value={() => setSearching(true)}>
+      {children}
+      <CatalogueSearch rows={search} open={searching} onOpenChange={setSearching} />
+    </SiteSearchOpen.Provider>
   )
 }
 
@@ -315,7 +406,8 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
 // frames pass through; everything else sits in the shell.
 function SiteFrame({ sections, crumbs, search, children }: { sections: SiteSection[]; crumbs: SiteCrumbs; search: CatalogueRow[]; children: ReactNode }) {
   const pathname = usePathname()
-  if (pathname === "/" || /^\/(library|blocks|patterns)\/[^/]+\/(preview|phone)$/.test(pathname)) return children
+  if (pathname === "/") return <LandingSearch search={search}>{children}</LandingSearch>
+  if (/^\/(library|blocks|patterns)\/[^/]+\/(preview|phone)$/.test(pathname)) return children
   return (
     <SiteShell sections={sections} crumbs={crumbs} search={search}>
       {children}
@@ -323,5 +415,5 @@ function SiteFrame({ sections, crumbs, search, children }: { sections: SiteSecti
   )
 }
 
-export { SiteFrame, TopRowActions, TopRowSlot, TopRowStartSlot, PageActions }
+export { SiteFrame, TopRowActions, TopRowSlot, TopRowStartSlot, PageActions, PageName, useSiteSearch }
 export type { SiteSection, SiteCrumbs }

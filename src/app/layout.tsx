@@ -75,8 +75,8 @@ const sections: SiteSection[] = [
 // list.
 const catalogueCrumbs = Object.fromEntries(built.map(({ path, name, job }) => [path, { name, job: job! }]))
 
-// Search: every live item, slim.
-const searchRows = items.filter((item) => isLive(item) && item.kind !== "rule").map(row)
+// Search: every live item (the rules too), slim.
+const searchRows = items.filter(isLive).map(row)
 
 // Each section's nav order, its index first, for the page transitions. The
 // Library and Blocks pages keep their own lists' order.

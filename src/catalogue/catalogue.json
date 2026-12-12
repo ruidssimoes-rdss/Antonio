@@ -575,7 +575,7 @@
     "--sheet",
     "--size-aside"
    ],
-   "size": 25804,
+   "size": 26124,
    "synonyms": [
     "layout",
     "sidebar layout",
@@ -2191,7 +2191,7 @@
    "requiresTokens": [
     "--radius-xl"
    ],
-   "size": 3037,
+   "size": 3085,
    "synonyms": [
     "command palette",
     "cmd k",
@@ -3101,10 +3101,12 @@
     "finance-app/transactions",
     "finance-app/transactions/[month]",
     "reading-app/biblioteca/conjugacoes/[verb]",
+    "site/catalogue",
     "site/patterns/error",
     "site/patterns/first-run",
     "site/patterns/list",
-    "site/patterns/no-results"
+    "site/patterns/no-results",
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 2510,
@@ -11419,7 +11421,13 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [
+    "color",
+    "colors",
+    "colours",
+    "palette",
+    "greys"
+   ]
   },
   {
    "kind": "foundation",
@@ -11435,7 +11443,12 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [
+    "dark mode",
+    "light mode",
+    "theme",
+    "themes"
+   ]
   },
   {
    "kind": "foundation",
@@ -11451,7 +11464,10 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [
+    "icon",
+    "iconography"
+   ]
   },
   {
    "kind": "foundation",
@@ -11485,7 +11501,14 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": [],
+   "synonyms": [
+    "font",
+    "fonts",
+    "typeface",
+    "weight",
+    "bold",
+    "heavy"
+   ],
    "added": {
     "date": "2026-12-08"
    }
@@ -11506,7 +11529,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": [],
+   "synonyms": [
+    "type",
+    "typography",
+    "font size"
+   ],
    "added": {
     "date": "2026-12-08"
    }
@@ -11598,7 +11625,12 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [
+    "space",
+    "padding",
+    "margin",
+    "gap"
+   ]
   },
   {
    "kind": "foundation",
@@ -11614,7 +11646,12 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [
+    "radius",
+    "radii",
+    "rounded",
+    "border radius"
+   ]
   },
   {
    "kind": "foundation",
@@ -11648,7 +11685,12 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [
+    "shadow",
+    "shadows",
+    "elevation",
+    "depth"
+   ]
   },
   {
    "kind": "foundation",

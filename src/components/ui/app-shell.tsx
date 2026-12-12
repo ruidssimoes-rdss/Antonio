@@ -728,7 +728,7 @@ function StripSectionRow({
           }
           onPicked?.()
         }}
-        className={cn(quiet && !open && "text-muted-foreground/60", open && "text-foreground")}
+        className={cn(quiet && !open && "text-muted-foreground", open && "text-foreground")}
       >
         <span className="truncate">{label}</span>
         {count && !hasPages && <NavItemTrailing>{count}</NavItemTrailing>}
@@ -736,7 +736,7 @@ function StripSectionRow({
           <ChevronRightIcon
             aria-hidden="true"
             data-open={open || undefined}
-            className="ml-auto size-4 shrink-0 text-muted-foreground/60 transition-[rotate,color] duration-quick ease-drum data-open:rotate-90 motion-reduce:transition-none"
+            className="ml-auto size-4 shrink-0 text-quiet-foreground transition-[rotate,color] duration-quick ease-drum data-open:rotate-90 motion-reduce:transition-none"
           />
         )}
         {hasPages && <span className="sr-only">{fill(open ? labels.sectionOpen : labels.sectionClosed, { name: label })}</span>}
@@ -845,7 +845,7 @@ function GroupedPages({ pages, onPicked }: { pages: AppShellNavItem[]; onPicked?
           <ChevronRightIcon
             aria-hidden="true"
             data-open={shown || undefined}
-            className="ml-auto size-4 shrink-0 text-muted-foreground/60 transition-[rotate,color] duration-quick ease-drum data-open:rotate-90 motion-reduce:transition-none"
+            className="ml-auto size-4 shrink-0 text-quiet-foreground transition-[rotate,color] duration-quick ease-drum data-open:rotate-90 motion-reduce:transition-none"
           />
           <span className="sr-only">{fill(shown ? labels.sectionOpen : labels.sectionClosed, { name: group })}</span>
         </NavItem>
@@ -926,7 +926,10 @@ function StripSidebar({
     sidebar.current?.querySelector("[data-tick-gutter]")?.removeAttribute("data-tick-gutter")
   }, [])
   const [viewport, setViewport] = React.useState<HTMLDivElement | null>(null)
-  React.useLayoutEffect(() => revealCurrent(viewport), [viewport])
+  // On the first paint, and again whenever the current page changes (a link
+  // in the page or Search picking one far down a long list).
+  const here = currentPage(nav)?.href ?? currentSection(nav)?.href
+  React.useLayoutEffect(() => revealCurrent(viewport), [viewport, here])
   React.useEffect(() => onViewport?.(viewport), [onViewport, viewport])
   const edge = Boolean(onViewport)
   return (
@@ -1105,9 +1108,21 @@ function StripMarkMenu({ menu, children }: { menu: React.ReactNode; children: Re
   )
 }
 
+// Cmd+K's key cap as this computer writes it: ⌘K on a Mac (and before the
+// page runs), Ctrl K elsewhere.
+const noSubscribe = () => () => {}
+function useSearchShortcut() {
+  return React.useSyncExternalStore(
+    noSubscribe,
+    () => (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K"),
+    () => "⌘K"
+  )
+}
+
 // Sidebar look: Search as a field's face the sidebar's width, opening Command.
 function SideSearch({ onSearch }: { onSearch: () => void }) {
   const labels = React.useContext(LabelsContext)
+  const shortcut = useSearchShortcut()
   return (
     <button
       type="button"
@@ -1118,7 +1133,7 @@ function SideSearch({ onSearch }: { onSearch: () => void }) {
     >
       <SearchIcon className="size-4 shrink-0" />
       <span className="min-w-0 flex-1 truncate text-left">{labels.search}</span>
-      <Kbd className="bg-transparent text-muted-foreground">⌘K</Kbd>
+      <Kbd className="bg-transparent text-muted-foreground pointer-coarse:hidden">{shortcut}</Kbd>
     </button>
   )
 }
@@ -1181,6 +1196,7 @@ function SideSidebar({
 // (so it moves with the panel's edge as the sidebar folds), opening Command.
 function StripSearch({ onSearch }: { onSearch: () => void }) {
   const labels = React.useContext(LabelsContext)
+  const shortcut = useSearchShortcut()
   return (
     <button
       type="button"
@@ -1190,8 +1206,8 @@ function StripSearch({ onSearch }: { onSearch: () => void }) {
       className="group/search flex h-7 w-60 max-w-full items-center gap-2 rounded-md border border-border bg-sheet pr-1 pl-2.5 text-sm text-muted-foreground transition-colors duration-quick ease-even outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
     >
       <SearchIcon className="size-4 shrink-0" />
-      <span className="min-w-0 flex-1 truncate text-left text-muted-foreground/60 transition-colors duration-quick ease-even group-hover/search:text-muted-foreground motion-reduce:transition-none">{labels.search}</span>
-      <Kbd className="bg-transparent text-muted-foreground/60 transition-colors duration-quick ease-even group-hover/search:text-muted-foreground motion-reduce:transition-none">⌘K</Kbd>
+      <span className="min-w-0 flex-1 truncate text-left">{labels.search}</span>
+      <Kbd className="bg-transparent text-quiet-foreground transition-colors duration-quick ease-even group-hover/search:text-muted-foreground motion-reduce:transition-none pointer-coarse:hidden">{shortcut}</Kbd>
     </button>
   )
 }
@@ -1234,7 +1250,7 @@ function StripCrumbs({ nav, breadcrumb }: { nav: AppShellNavItem[]; breadcrumb?:
         </li>
         {page && (
           <>
-            <li aria-hidden="true" className="text-muted-foreground/60">
+            <li aria-hidden="true" className="text-quiet-foreground">
               /
             </li>
             <li aria-current="page" className="min-w-0 truncate text-muted-foreground">
@@ -1872,7 +1888,8 @@ function AppShell({
   )
   // Sidebar: the tab at the start of the panel's top row, from 768: the
   // fold button and the breadcrumb on a quiet fill, 28 tall.
-  const sideTab = side && !narrow && (
+  // With no trail and no fold button the tab is left out, not drawn empty.
+  const sideTab = side && !narrow && (canFold || Boolean(breadcrumb) || Boolean(currentSection(allRows))) && (
     <div
       data-slot="app-shell-tab"
       className={cn("flex h-7 min-w-0 shrink items-center gap-2 rounded-md border border-border bg-muted pr-2.5 @max-3xl/app-shell:hidden", canFold ? "pl-1" : "pl-2.5")}
@@ -2262,7 +2279,7 @@ function AppShell({
   )
 }
 
-export { AppShell, AppShellAsidePanel }
+export { AppShell, AppShellAsidePanel, useSearchShortcut }
 export type {
   AppShellAction,
   AppShellAsideStepper,

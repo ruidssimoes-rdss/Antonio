@@ -15,7 +15,7 @@ import { resolve } from "../../../packages/cli/bin/resolve.mjs"
 // this browser only. With an ask typed ("pick a date range"), the piece that
 // answers it comes first, worked out by the same resolver as /resolve and
 // the installer, with the piece it was picked over.
-const pages: { href: string; name: string }[] = [
+const pages: { href: string; name: string; keywords?: string[] }[] = [
   { href: "/catalogue", name: "Catalogue" },
   { href: "/packs", name: "Packs" },
   { href: "/foundations", name: "Foundations" },
@@ -23,7 +23,8 @@ const pages: { href: string; name: string }[] = [
   { href: "/patterns", name: "Patterns" },
   { href: "/patterns/rules", name: "Rules" },
   { href: "/get-started", name: "Get started" },
-  { href: "/get-started/install", name: "Full install guide" },
+  { href: "/get-started/install", name: "Full install guide", keywords: ["install", "setup"] },
+  { href: "/credits", name: "Credits", keywords: ["licence", "license", "open source"] },
 ]
 
 const groups: { kind: CatalogueRow["kind"]; heading: string }[] = [
@@ -32,6 +33,7 @@ const groups: { kind: CatalogueRow["kind"]; heading: string }[] = [
   { kind: "pattern", heading: "Patterns" },
   { kind: "foundation", heading: "Foundations" },
   { kind: "motion", heading: "Motion" },
+  { kind: "rule", heading: "Rules" },
 ]
 
 const recentKey = "antonio:recent"
@@ -66,6 +68,18 @@ function strict(value: string, search: string, keywords?: string[]) {
   return 0
 }
 
+// A row named exactly what was typed, or with it as one of its other words
+// ("color" for Colour, "radius" for Corners): it is the best match, above
+// the piece the resolver would pick. A rule's number does not count
+// ("1. One job per screen" is "one job per screen").
+type Named = { href: string; name: string; words: string[]; line: string }
+function exactly(named: Named[], query: string) {
+  const typed = query.trim().toLowerCase().replace(/\s+/g, " ")
+  if (!typed) return undefined
+  const plain = (text: string) => text.toLowerCase().replace(/^\d+\.\s*/, "").trim()
+  return named.find(({ name }) => plain(name) === typed) ?? named.find(({ words }) => words.some((word) => plain(word) === typed))
+}
+
 // Group labels quiet, as the top row's search.
 const quietHeading =
   "**:[[cmdk-group-heading]]:flex **:[[cmdk-group-heading]]:h-7 **:[[cmdk-group-heading]]:items-center **:[[cmdk-group-heading]]:font-normal **:[[cmdk-group-heading]]:text-quiet-foreground"
@@ -74,13 +88,15 @@ function CatalogueSearch({ rows, open, onOpenChange }: { rows: CatalogueRow[]; o
   const router = useRouter()
   const [query, setQuery] = useState("")
   const [recent, setRecent] = useState<string[]>([])
-
-  function change(next: boolean) {
-    if (next) {
+  // Every opening starts fresh, however it was opened (Cmd K, the sidebar's
+  // Search, a page's own button): nothing typed, the pages opened last.
+  const [wasOpen, setWasOpen] = useState(false)
+  if (open !== wasOpen) {
+    setWasOpen(open)
+    if (open) {
       setRecent(readRecent())
       setQuery("")
     }
-    onOpenChange(next)
   }
 
   function go(href: string) {
@@ -93,8 +109,14 @@ function CatalogueSearch({ rows, open, onOpenChange }: { rows: CatalogueRow[]; o
   const recentRows = recent.map((href) => byPath.get(href)).filter((item): item is CatalogueRow => Boolean(item))
 
   // The piece that answers the ask, once there are a few letters to go on.
-  const answer = query.trim().length >= 3 ? resolve({ items: rows }, query) : null
-  const best = answer && byPath.get(new URL(answer.piece.page).pathname)
+  const named: Named[] = [
+    ...pages.map(({ href, name, keywords = [] }) => ({ href, name, words: keywords, line: "Page" })),
+    ...rows.map((item) => ({ href: item.path, name: item.name, words: item.synonyms, line: item.line })),
+  ]
+  const exact = exactly(named, query)
+  const answer = !exact && query.trim().length >= 3 ? resolve({ items: rows }, query) : null
+  const picked = answer && byPath.get(new URL(answer.piece.page).pathname)
+  const best = exact ?? (picked ? { href: picked.path, name: picked.name, line: answer.reason.replace(/^It answers /, "For ") } : undefined)
 
   const row = (item: CatalogueRow, prefix = "") => (
     <CommandItem
@@ -110,7 +132,7 @@ function CatalogueSearch({ rows, open, onOpenChange }: { rows: CatalogueRow[]; o
   )
 
   return (
-    <CommandDialog size="lg" open={open} onOpenChange={change} title="Search" description="Search every piece, block, pattern and page.">
+    <CommandDialog size="lg" open={open} onOpenChange={onOpenChange} title="Search" description="Search every piece, block, pattern and page.">
       <Command filter={strict}>
         <CommandInput placeholder="Search pieces, blocks and pages" value={query} onValueChange={setQuery} />
         <CommandList>
@@ -120,12 +142,12 @@ function CatalogueSearch({ rows, open, onOpenChange }: { rows: CatalogueRow[]; o
               <CommandItem
                 value={`best ${best.name}`}
                 forceMount
-                data-href={best.path}
-                onSelect={() => go(best.path)}
+                data-href={best.href}
+                onSelect={() => go(best.href)}
                 className="flex-col items-start gap-0.5 py-2"
               >
                 <span>{best.name}</span>
-                <span className="text-xs text-muted-foreground">{answer.reason.replace(/^It answers /, "For ")}</span>
+                <span className="text-xs text-muted-foreground">{best.line}</span>
               </CommandItem>
             </CommandGroup>
           )}
@@ -135,8 +157,8 @@ function CatalogueSearch({ rows, open, onOpenChange }: { rows: CatalogueRow[]; o
             </CommandGroup>
           )}
           <CommandGroup heading="Pages" className={quietHeading}>
-            {pages.map(({ href, name }) => (
-              <CommandItem key={href} value={`${name} page`} data-href={href} onSelect={() => go(href)} className="h-(--size-row)">
+            {pages.map(({ href, name, keywords }) => (
+              <CommandItem key={href} value={`${name} page`} keywords={keywords} data-href={href} onSelect={() => go(href)} className="h-(--size-row)">
                 {name}
               </CommandItem>
             ))}
@@ -147,8 +169,9 @@ function CatalogueSearch({ rows, open, onOpenChange }: { rows: CatalogueRow[]; o
             </CommandGroup>
           ))}
         </CommandList>
-        {/* The keys, for a first visit: move, open, close. */}
-        <CommandFooter className="mx-0 mb-0 gap-x-4">
+        {/* The keys, for a first visit: move, open, close. Not on a touch
+            screen, which has none of them. */}
+        <CommandFooter className="mx-0 mb-0 gap-x-4 pointer-coarse:hidden">
           <span className="flex items-center gap-1.5"><Kbd>↑</Kbd><Kbd>↓</Kbd>Move</span>
           <span className="flex items-center gap-1.5"><Kbd>↵</Kbd>Open</span>
           <span className="flex items-center gap-1.5"><Kbd>esc</Kbd>Close</span>

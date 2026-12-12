@@ -4,8 +4,7 @@ import registry from "../../registry.json"
 import { AntonioMark } from "@/components/antonio-mark"
 import { Clock } from "@/components/landing/clock"
 import { MountainField } from "@/components/landing/mountain-field"
-import { SearchPalette } from "@/components/landing/search-palette"
-import { searchIndex } from "@/components/search-index"
+import { SearchButton } from "@/components/landing/search-button"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -52,7 +51,7 @@ export default function Home() {
               <Button nativeButton={false} render={<Link href="/get-started" />} className="w-full max-md:h-11">
                 Get started
               </Button>
-              <SearchPalette index={searchIndex()} className="w-full max-md:h-11 max-md:pr-3" />
+              <SearchButton className="w-full max-md:h-11 max-md:pr-3" />
             </div>
           </CardContent>
         </Card>

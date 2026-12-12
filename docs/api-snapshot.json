@@ -220,7 +220,8 @@
     "AppShellNavItem": null,
     "AppShellPanel": null,
     "AppShellPhoneLayout": null,
-    "AppShellTakeover": null
+    "AppShellTakeover": null,
+    "useSearchShortcut": null
   },
   "as-child.ts": {
     "asChild": null,

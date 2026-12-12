@@ -19,6 +19,17 @@
 //   7. No broken pictures and no errors in the console.
 //   8. Previous and next span the content: the next link ends on the right
 //      edge of the widest block on the page, not part way across.
+//   9. One main landmark, at the top level, and landmarks named apart (axe's
+//      landmark rules at 1440), outside a piece's own demo.
+// And, at 1440, what the site's frame does:
+//   - the sidebar's text reads at 4.5:1 in Day and Night (axe color-contrast);
+//   - Search opens empty every time, shows Recent after a pick, finds pages,
+//     rules and foundations by name and by the other words for them (US
+//     spelling too), and gives the landing the same answers as the shell;
+//   - an unknown address shows Empty with a way back and a named trail;
+//   - the Catalogue's empty result is Empty with Clear filters;
+//   - the Rules list shows each rule's number;
+//   - the sidebar brings the current page into view after a link in the page.
 //
 // The pictures: the first screen of one page of each kind, at 1440px and on
 // a phone, in Day and Night, compared with tests/site/<platform>. Rendering
@@ -27,6 +38,7 @@
 // set for the platform it runs on, the pictures are skipped and said so.
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join, relative } from "node:path"
+import { createRequire } from "node:module"
 import { chromium } from "playwright"
 import { PNG } from "pngjs"
 import pixelmatch from "pixelmatch"
@@ -72,6 +84,8 @@ const pictures = {
 
 // Pixels allowed to differ before a picture counts as changed, and how far a
 // pixel's colour may move first (as in the blocks' check).
+const axeSource = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8")
+
 const tolerance = 10
 const colourThreshold = 0.01
 
@@ -122,6 +136,13 @@ function probe() {
     if (gap > 2) problems.push(`the next link stops ${gap}px short of the content's right edge`)
   }
 
+  // One main landmark (a piece's demo may hold an app's frame with its own).
+  const mains = [...document.querySelectorAll("main,[role=main]")].filter(site)
+  if (mains.length > 1) problems.push(`${mains.length} main landmarks: ${mains.slice(1).map(name).join(", ")}`)
+
+  const tab = document.querySelector("[data-slot=app-shell-tab]")
+  if (tab && shown(tab) && !tab.textContent.trim()) problems.push("the top row's tab is drawn with no trail in it")
+
   for (const trail of document.querySelectorAll("[data-slot=breadcrumb-list]")) {
     if (shown(trail) && site(trail) && trail.closest("[data-slot=app-shell-strip],[data-slot=app-shell-tab]") && trail.getBoundingClientRect().height > 24) problems.push(`the breadcrumb runs onto ${Math.round(trail.getBoundingClientRect().height / 16)} lines`)
   }
@@ -148,6 +169,120 @@ async function settle(page, still = false) {
     await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {})
     await page.waitForTimeout(1000)
   } else await page.waitForTimeout(300)
+}
+
+// axe's own verdict on a page: the rules named, inside `include` when given.
+async function axe(page, { runOnly, include }) {
+  if (!(await page.evaluate(() => "axe" in window))) await page.addScriptTag({ content: axeSource })
+  const violations = await page.evaluate(
+    ({ runOnly, include, demos }) =>
+      window.axe.run({ include: [include ?? "html"], exclude: demos }, { runOnly: { type: "rule", values: runOnly }, resultTypes: ["violations"] }).then(({ violations }) =>
+        violations.map(({ id, nodes }) => `axe ${id}: ${nodes.slice(0, 3).map((node) => node.target.join(" ")).join(", ")}`)
+      ),
+    // A piece's own demo may hold an app's whole frame (its main, its nav).
+    { runOnly, include, demos: ["[data-demo-stage]", "[data-slot=screen-stage]", "[data-preview]"] }
+  )
+  return violations
+}
+
+// What the site's frame does, at 1440: the checks a page load alone cannot make.
+async function frameChecks() {
+  const problems = []
+  for (const colorScheme of ["light", "dark"]) {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme, reducedMotion: "reduce" })
+    const page = await context.newPage()
+    for (const path of ["/catalogue", "/library/button", "/credits"]) {
+      await page.goto(base + path, { waitUntil: "load" })
+      await settle(page)
+      for (const problem of await axe(page, { runOnly: ["color-contrast"], include: "[data-slot=app-shell-side]" })) problems.push(`${path} (${colorScheme === "light" ? "Day" : "Night"}): the sidebar: ${problem}`)
+    }
+    await context.close()
+  }
+
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: "light", reducedMotion: "reduce" })
+  const page = await context.newPage()
+  const modifier = process.platform === "darwin" ? "Meta" : "Control"
+  const input = page.locator("[role=dialog] [cmdk-input]")
+  async function ask(text) {
+    await page.keyboard.press(`${modifier}+k`)
+    await input.waitFor()
+    await input.fill(text)
+    await page.waitForTimeout(150)
+    const first = (await page.locator("[role=dialog] [cmdk-item]").first().innerText().catch(() => "")).split("\n")[0].trim()
+    await page.keyboard.press("Escape")
+    await input.waitFor({ state: "detached" })
+    return first
+  }
+
+  // Search opens empty, and shows Recent after a pick.
+  await page.goto(`${base}/catalogue`, { waitUntil: "load" })
+  await settle(page)
+  await ask("modal")
+  await page.keyboard.press(`${modifier}+k`)
+  await input.waitFor()
+  if ((await input.inputValue()) !== "") problems.push("Search: reopened with the last words still typed")
+  await input.fill("Toast")
+  await page.waitForTimeout(150)
+  await page.keyboard.press("Enter")
+  await page.waitForURL(/\/library\/toast$/)
+  await settle(page)
+  await page.keyboard.press(`${modifier}+k`)
+  await input.waitFor()
+  if (!(await page.locator("[role=dialog] [cmdk-group-heading]", { hasText: "Recent" }).count())) problems.push("Search: no Recent group after a pick")
+  await page.keyboard.press("Escape")
+
+  // Names, the other words for them and US spelling, in the shell and on the landing.
+  const answers = { color: "Colour", colour: "Colour", radius: "Corners", shadow: "Surfaces", credits: "Credits", licence: "Credits", "one job per screen": "1. One job per screen", theme: "Day and Night", "pick a date": "Date Picker" }
+  for (const path of ["/catalogue", "/"]) {
+    await page.goto(base + path, { waitUntil: "load" })
+    await settle(page)
+    for (const [words, name] of Object.entries(answers)) {
+      const first = await ask(words)
+      if (first !== name) problems.push(`Search on ${path}: "${words}" gives ${first || "nothing"} first, not ${name}`)
+    }
+  }
+
+  // An unknown address: Empty, a way back, a named trail, not the framework's page.
+  const missing = await page.goto(`${base}/this-page-does-not-exist`, { waitUntil: "load" })
+  await settle(page)
+  if (missing?.status() !== 404) problems.push(`an unknown address answers ${missing?.status()}, not 404`)
+  if (!(await page.locator("[data-slot=empty]").count())) problems.push("an unknown address shows no Empty")
+  if (!(await page.locator('[data-slot=app-shell-content] a[href="/catalogue"]').count())) problems.push("an unknown address has no link to the Catalogue")
+  if (await page.getByText("This page could not be found").count()) problems.push("an unknown address shows the framework's own page")
+  if (!(await page.locator("[data-slot=app-shell-tab]").innerText()).includes("Page not found")) problems.push("an unknown address's trail does not say Page not found")
+
+  // The Catalogue's empty result is the No results pattern.
+  await page.goto(`${base}/catalogue?job=nothing`, { waitUntil: "load" })
+  await settle(page)
+  if (!(await page.locator("[data-slot=empty] button", { hasText: "Clear filters" }).count())) problems.push("the Catalogue's empty result has no Empty with Clear filters")
+
+  // The Rules list shows each rule's number.
+  await page.goto(`${base}/patterns/rules`, { waitUntil: "load" })
+  await settle(page)
+  const rows = await page.locator("[aria-label=Rules] button").allInnerTexts()
+  rows.forEach((text, index) => {
+    if (!text.trim().startsWith(String(index + 1))) problems.push(`the Rules list: row ${index + 1} does not start with its number ("${text.trim().slice(0, 30)}")`)
+  })
+
+  // After a link in the page, the sidebar shows the current page.
+  await page.goto(`${base}/catalogue`, { waitUntil: "load" })
+  await settle(page)
+  await page.locator('[data-slot=app-shell-content] a[href="/library/tooltip"]').first().click()
+  await page.waitForURL(/\/library\/tooltip$/)
+  await settle(page)
+  const inView = await page.evaluate(() => {
+    const row = document.querySelector('[data-slot=app-shell-side] [aria-current="page"]')
+    let box = row?.parentElement
+    while (box && !/auto|scroll/.test(getComputedStyle(box).overflowY)) box = box.parentElement
+    if (!row || !box) return false
+    const r = row.getBoundingClientRect()
+    const b = box.getBoundingClientRect()
+    return r.top >= b.top && r.bottom <= b.bottom
+  })
+  if (!inView) problems.push("the sidebar leaves the current page out of view after a link in the page")
+
+  await context.close()
+  return problems
 }
 
 const browser = await chromium.launch()
@@ -178,6 +313,7 @@ if (!updating) {
           }
           await settle(page)
           const problems = [...(await page.evaluate(probe)), ...errors.map((error) => `console error: ${error}`)]
+          if (!look.isMobile) problems.push(...(await axe(page, { runOnly: ["landmark-main-is-top-level", "landmark-unique"] })))
           for (const problem of problems) failures.push(`${path} (${look.label}): ${problem}`)
         }
         await page.close()
@@ -185,7 +321,8 @@ if (!updating) {
     )
     await context.close()
   }
-  console.log(`check:site: rules checked on ${all.length} pages at 1440px in Day and on a phone in Night`)
+  for (const problem of await frameChecks()) failures.push(problem)
+  console.log(`check:site: rules checked on ${all.length} pages at 1440px in Day and on a phone in Night, and the frame's behaviour at 1440px`)
 }
 
 // The pictures.
