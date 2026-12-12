@@ -25,6 +25,12 @@
     "changes": [
       {
         "date": "2026-12-12",
+        "version": "3.20.0",
+        "kind": "Updated",
+        "text": "The status look's info tone sits on `--info-subtle`, like the other tones."
+      },
+      {
+        "date": "2026-12-12",
         "version": "3.19.0",
         "kind": "New",
         "text": "words to learn with their meaning, status and listen. SentenceList for sentences with their translations."

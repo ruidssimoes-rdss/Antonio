@@ -38,7 +38,7 @@ const badgeVariants = cva(
 const statusTones = {
   success: "bg-success-subtle text-success-ink",
   warning: "bg-warning-subtle text-warning-ink",
-  info: "bg-info/10 text-info-ink",
+  info: "bg-info-subtle text-info-ink",
   destructive: "bg-destructive-subtle-hover text-destructive-ink",
   neutral: "bg-muted-foreground/10 text-muted-foreground",
 } as const

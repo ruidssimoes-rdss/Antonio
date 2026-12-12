@@ -153,6 +153,10 @@ const sitePass = (kind: MarkKind, pages: string[]): Mark[] =>
 const finesse = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-12", release: "3.18.0" }))
 
+// 3.20.0: solved tints, 12 Dec 2026.
+const solvedTints = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-12", release: "3.20.0" }))
+
 // The 3.10.0 review fixes, 10 Dec 2026.
 const review310 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-10", release: "3.10.0" }))
@@ -295,7 +299,9 @@ const marks: Mark[] = [
   // 3.17.0: filled stars, UK calendar, Error State title, Chart focus, Paged
   // Reader's continuous view, Label in a disabled Field, menus on Escape,
   // App Shell's sidebar greys.
-  ...finesse("updated", ["foundations/colour", "foundations/surfaces", "library/text", "library/button"]),
+  ...finesse("updated", ["foundations/surfaces", "library/text", "library/button"]),
+  // 3.20.0: solved tints.
+  ...solvedTints("updated", ["foundations/colour", "library/badge"]),
   // 3.19.0: the Learning pack.
   ...learning("new", ["library/course-frame", "library/intro-card", "library/stat-row", "library/question", "library/exam-part", "library/section-reader", "library/word-card", "library/word-list", "library/forms-table", "library/course-outline", "library/flashcard", "blocks/course-home", "blocks/chapter", "blocks/lesson", "blocks/practice", "blocks/exam", "blocks/results", "blocks/verb-forms", "blocks/words", "blocks/word", "blocks/flashcards"]),
   // 3.21.0: Answer Field, Listen Player, Word Tiles; Practice's Language state.

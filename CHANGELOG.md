@@ -17,6 +17,15 @@ What changed in António, one entry per release, newest first. Small fixes and c
 
 - **Practice**: a Language state with write, reply, listen and write, and build the sentence; the waiting questions use Answer Field and Listen Player.
 
+## 3.20.0
+
+12 December 2026
+
+### Updated
+
+- **Theme**: Tints of a colour keep their colour instead of turning grey. Each one is a solved colour and alpha for its theme's page, at the same lightness as before, so text contrast is unchanged. In Night, selected text, `--cobalt-subtle` and `--cobalt-border` read as cobalt, and `--destructive-subtle`, `--destructive-border` and `--success-border` are richer; in Day, `--success-subtle` and `--success-border` are. New token `--info-subtle`.
+- **Badge, Word List**: The status look's info tone sits on `--info-subtle`, like the other tones.
+
 ## 3.19.0
 
 12 December 2026
