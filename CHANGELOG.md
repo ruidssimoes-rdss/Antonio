@@ -2,6 +2,21 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.20.0
+
+12 December 2026
+
+### New
+
+- **Answer Field**: a typed answer with Check. Case, spaces and end punctuation never count, `accept` takes other right answers, and a miss only on accents shows as almost with the letters to fix underlined. `AnswerScene` sets up a reply; `markAnswer` is exported.
+- **Listen Player**: one short recording in a framed row with play, progress, a 0.75x take and play again. Plays `src` itself, or calls `onPlay` for text to speech.
+- **Word Tiles**: build a sentence from sorted words with distractors, marked like Answer Field.
+- **Icons**: Pause.
+
+### Updated
+
+- **Practice**: a Language state with write, reply, listen and write, and build the sentence; the waiting questions use Answer Field and Listen Player.
+
 ## 3.19.0
 
 12 December 2026

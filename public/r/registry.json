@@ -226,6 +226,28 @@
       ]
     },
     {
+      "name": "answer-field",
+      "type": "registry:ui",
+      "title": "Answer Field",
+      "description": "A typed answer with Check, marked kindly: right, almost (only the accents) or not quite, with the answer and why.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/input",
+        "@antonio/question"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/answer-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/answer-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:ui",
       "title": "App Shell",
@@ -1586,6 +1608,28 @@
           "path": "src/components/ui/link.tsx",
           "type": "registry:ui",
           "target": "@ui/link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "listen-player",
+      "type": "registry:ui",
+      "title": "Listen Player",
+      "description": "One short recording in a framed row: play, where it is, a slower take and play again.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/progress",
+        "@antonio/toggle"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/listen-player.tsx",
+          "type": "registry:ui",
+          "target": "@ui/listen-player.tsx"
         }
       ]
     },
@@ -3115,6 +3159,27 @@
       ]
     },
     {
+      "name": "word-tiles",
+      "type": "registry:ui",
+      "title": "Word Tiles",
+      "description": "Build a sentence from words in a tray, with a few that do not belong; Check marks it.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/answer-field",
+        "@antonio/button",
+        "@antonio/question"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/word-tiles.tsx",
+          "type": "registry:ui",
+          "target": "@ui/word-tiles.tsx"
+        }
+      ]
+    },
+    {
       "name": "starter-list",
       "type": "registry:block",
       "title": "List starter",
@@ -4005,14 +4070,16 @@
       "title": "Practice",
       "description": "A lesson's questions on one scrolling page.",
       "registryDependencies": [
+        "@antonio/answer-field",
         "@antonio/antonio-icons",
         "@antonio/button",
         "@antonio/course-frame",
-        "@antonio/input",
+        "@antonio/listen-player",
         "@antonio/question",
         "@antonio/radio-group",
         "@antonio/text",
-        "@antonio/toolbar"
+        "@antonio/toolbar",
+        "@antonio/word-tiles"
       ],
       "files": [
         {
@@ -4165,6 +4232,7 @@
         "@antonio/alert",
         "@antonio/alert-dialog",
         "@antonio/animated-icon",
+        "@antonio/answer-field",
         "@antonio/app-shell",
         "@antonio/aspect-ratio",
         "@antonio/attachment",
@@ -4226,6 +4294,7 @@
         "@antonio/label",
         "@antonio/lightbox",
         "@antonio/link",
+        "@antonio/listen-player",
         "@antonio/marker",
         "@antonio/media-slot",
         "@antonio/message",
@@ -4293,7 +4362,8 @@
         "@antonio/tree-view",
         "@antonio/truncate",
         "@antonio/word-card",
-        "@antonio/word-list"
+        "@antonio/word-list",
+        "@antonio/word-tiles"
       ]
     },
     {
@@ -4321,6 +4391,7 @@
       "description": "Courses and lessons: openings, lessons in three views, practice, exams, results and words to learn. Every piece and block in António's Learning pack, with the theme.",
       "registryDependencies": [
         "@antonio/antonio-theme",
+        "@antonio/answer-field",
         "@antonio/chapter",
         "@antonio/course-frame",
         "@antonio/course-home",
@@ -4332,6 +4403,7 @@
         "@antonio/forms-table",
         "@antonio/intro-card",
         "@antonio/lesson",
+        "@antonio/listen-player",
         "@antonio/practice",
         "@antonio/question",
         "@antonio/results",
@@ -4341,6 +4413,7 @@
         "@antonio/word",
         "@antonio/word-card",
         "@antonio/word-list",
+        "@antonio/word-tiles",
         "@antonio/words"
       ]
     },

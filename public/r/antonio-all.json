@@ -11,6 +11,7 @@
     "@antonio/alert",
     "@antonio/alert-dialog",
     "@antonio/animated-icon",
+    "@antonio/answer-field",
     "@antonio/app-shell",
     "@antonio/aspect-ratio",
     "@antonio/attachment",
@@ -72,6 +73,7 @@
     "@antonio/label",
     "@antonio/lightbox",
     "@antonio/link",
+    "@antonio/listen-player",
     "@antonio/marker",
     "@antonio/media-slot",
     "@antonio/message",
@@ -139,10 +141,11 @@
     "@antonio/tree-view",
     "@antonio/truncate",
     "@antonio/word-card",
-    "@antonio/word-list"
+    "@antonio/word-list",
+    "@antonio/word-tiles"
   ],
   "type": "registry:item",
   "meta": {
-    "release": "3.19.0"
+    "release": "3.20.0"
   }
 }

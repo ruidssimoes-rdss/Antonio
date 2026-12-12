@@ -1,0 +1,209 @@
+"use client"
+
+import * as React from "react"
+import { cn } from "cn"
+
+import { VolumeIcon } from "@/components/icons"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { QuestionFeedback } from "@/components/ui/question"
+
+// Answer Field: the typed answer for a Question. A field and Check in one
+// row; once checked, the field takes the result's edge and a tinted box
+// under it says so. Marking is kind: case, spaces and end punctuation never
+// count, any answer in accept is right, and one that is wrong only on its
+// accents is "almost", with the letters to fix underlined in the answer.
+// The app keeps the score; onResult tells it what the learner got.
+// AnswerScene sets up a reply: a quiet line for the scene, then the line
+// being answered as a bubble with its own listen button.
+
+type AnswerMark = "right" | "almost" | "wrong"
+
+const plain = (text: string) =>
+  text
+    .toLocaleLowerCase()
+    .replace(/[.,!?;:¡¿«»"“”]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+const bare = (text: string) => plain(text).normalize("NFD").replace(/\p{M}/gu, "")
+
+function markAnswer(value: string, answer: string, accept: string[] = []): AnswerMark {
+  const all = [answer, ...accept]
+  if (all.some((one) => plain(one) === plain(value))) return "right"
+  if (all.some((one) => bare(one) === bare(value))) return "almost"
+  return "wrong"
+}
+
+// The answer with the letters the learner had differently underlined.
+function AnswerDiff({ answer, value }: { answer: string; value: string }) {
+  const typed = [...value]
+  return (
+    <>
+      {[...answer].map((letter, at) => (
+        <span
+          key={at}
+          className={cn(
+            typed[at] !== undefined &&
+              typed[at].toLocaleLowerCase() !== letter.toLocaleLowerCase() &&
+              "underline decoration-warning-ink decoration-2 underline-offset-4"
+          )}
+        >
+          {letter}
+        </span>
+      ))}
+    </>
+  )
+}
+
+const defaultLabels = {
+  check: "Check",
+  placeholder: "Your answer",
+  field: "Your answer",
+  right: "Right.",
+  almost: "Almost.",
+  wrong: "Not quite.",
+  accent: "Mind the accent.",
+  answerIs: "The answer is:",
+}
+
+function AnswerField({
+  answer,
+  accept,
+  why,
+  value: valueProp,
+  defaultValue = "",
+  onValueChange,
+  checked: checkedProp,
+  defaultChecked = false,
+  onCheckedChange,
+  onResult,
+  lang,
+  labels: labelsProp,
+  className,
+}: {
+  answer: string
+  accept?: string[]
+  // Why the answer is what it is: shown once checked.
+  why?: React.ReactNode
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  checked?: boolean
+  defaultChecked?: boolean
+  onCheckedChange?: (checked: boolean) => void
+  onResult?: (mark: AnswerMark, value: string) => void
+  // The language the learner types in, for spelling and voice input.
+  lang?: string
+  labels?: Partial<typeof defaultLabels>
+  className?: string
+}) {
+  const labels = { ...defaultLabels, ...labelsProp }
+  const [valueState, setValueState] = React.useState(defaultValue)
+  const [checkedState, setCheckedState] = React.useState(defaultChecked)
+  const value = valueProp ?? valueState
+  const checked = checkedProp ?? checkedState
+  const mark = checked ? markAnswer(value, answer, accept) : undefined
+  const id = React.useId()
+
+  const setValue = (next: string) => {
+    if (valueProp === undefined) setValueState(next)
+    onValueChange?.(next)
+  }
+  const check = () => {
+    if (!value.trim() || checked) return
+    if (checkedProp === undefined) setCheckedState(true)
+    onCheckedChange?.(true)
+    onResult?.(markAnswer(value, answer, accept), value)
+  }
+
+  return (
+    <div data-slot="answer-field" data-mark={mark} className={cn("flex flex-col gap-4", className)}>
+      <form
+        className="flex items-center gap-2"
+        onSubmit={(event) => {
+          event.preventDefault()
+          check()
+        }}
+      >
+        <Input
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
+          readOnly={checked}
+          placeholder={labels.placeholder}
+          aria-label={labels.field}
+          aria-describedby={mark ? id : undefined}
+          aria-invalid={mark === "wrong" || undefined}
+          lang={lang}
+          autoComplete="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          className={cn(
+            "h-9 text-base md:text-base",
+            "data-[slot=input]:read-only:not-disabled:bg-transparent data-[slot=input]:read-only:not-disabled:not-focus-visible:border-input",
+            mark === "right" && "data-[slot=input]:read-only:not-disabled:not-focus-visible:border-success-ink",
+            mark === "almost" && "data-[slot=input]:read-only:not-disabled:not-focus-visible:border-warning-ink"
+          )}
+        />
+        <Button type="submit" size="lg" disabled={!value.trim() || checked}>
+          {labels.check}
+        </Button>
+      </form>
+      {mark && (
+        <div
+          id={id}
+          data-slot="answer-field-result"
+          className={cn(
+            "flex flex-col gap-1 rounded-lg p-3",
+            mark === "right" ? "bg-success-subtle" : mark === "almost" ? "bg-warning-subtle" : "bg-destructive-subtle"
+          )}
+        >
+          <QuestionFeedback result={mark === "wrong" ? "wrong" : "right"} title={labels[mark]}>
+            {mark === "almost" ? labels.accent : mark === "wrong" ? labels.answerIs : why}
+          </QuestionFeedback>
+          {mark !== "right" && (
+            <p lang={lang} className="ps-6 text-base text-foreground">
+              {mark === "almost" ? <AnswerDiff answer={answer} value={value} /> : answer}
+            </p>
+          )}
+          {mark !== "right" && why && <p className="ps-6 text-sm text-muted-foreground">{why}</p>}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function AnswerScene({
+  scene,
+  line,
+  lang,
+  onListen,
+  listenLabel = "Listen",
+  className,
+}: {
+  // Who says it and what the learner should answer, in their own language.
+  scene?: React.ReactNode
+  // The line being answered, in the language being learnt.
+  line: string
+  lang?: string
+  onListen?: () => void
+  listenLabel?: string
+  className?: string
+}) {
+  return (
+    <div data-slot="answer-scene" className={cn("flex flex-col gap-3", className)}>
+      {scene && <p className="text-sm text-muted-foreground">{scene}</p>}
+      <div className="flex w-fit items-center gap-1 rounded-xl rounded-ss-sm bg-muted py-1.5 ps-4 pe-1.5">
+        <q lang={lang} className="text-base font-medium text-foreground before:content-none after:content-none">
+          {line}
+        </q>
+        {onListen && (
+          <Button variant="ghost" size="icon-sm" aria-label={`${listenLabel}: ${line}`} onClick={onListen}>
+            <VolumeIcon />
+          </Button>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export { AnswerField, AnswerScene, markAnswer, type AnswerMark }

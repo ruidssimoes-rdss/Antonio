@@ -6,6 +6,7 @@ import { cn } from "cn"
 import { ChapterBlock } from "@/components/blocks/chapter"
 import { CircleHelpIcon, InfoIcon, TypeIcon, WavesIcon } from "@/components/icons"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { AnswerField, AnswerScene } from "@/components/ui/answer-field"
 import { Button } from "@/components/ui/button"
 import { CardContent, CardHeader } from "@/components/ui/card"
 import { CourseOutline } from "@/components/ui/course-outline"
@@ -13,6 +14,7 @@ import { ExamPart } from "@/components/ui/exam-part"
 import { Flashcard } from "@/components/ui/flashcard"
 import { FormsTable } from "@/components/ui/forms-table"
 import { IntroCard, IntroCardFloat } from "@/components/ui/intro-card"
+import { ListenPlayer } from "@/components/ui/listen-player"
 import { Prose } from "@/components/ui/prose"
 import { Question, QuestionFeedback, QuestionGap, QuestionList } from "@/components/ui/question"
 import { SectionReader } from "@/components/ui/section-reader"
@@ -20,6 +22,7 @@ import { StatRow } from "@/components/ui/stat-row"
 import { Text } from "@/components/ui/text"
 import { WordCard } from "@/components/ui/word-card"
 import { SentenceList, WordList } from "@/components/ui/word-list"
+import { WordTiles } from "@/components/ui/word-tiles"
 
 import { useDemoTheme } from "./demo-theme"
 import { Row } from "./row"
@@ -293,16 +296,59 @@ function FlashcardDemo() {
   )
 }
 
+function AnswerFieldDemo() {
+  return (
+    <>
+      <Row label="Reply, then Check">
+        <Brand className="flex flex-col gap-4">
+          <AnswerScene scene="A friend on the sand asks what time it is. It is noon." line="Que horas são?" lang="pt-PT" onListen={() => {}} />
+          <AnswerField answer="É meio-dia." lang="pt-PT" why="Meio-dia is noon; é, not são, because it is one hour." />
+        </Brand>
+      </Row>
+      <Row label="Almost: only the accent">
+        <Brand>
+          <AnswerField answer="É meio-dia." lang="pt-PT" defaultValue="E meio-dia." defaultChecked why="Meio-dia is noon; é, not são, because it is one hour." />
+        </Brand>
+      </Row>
+    </>
+  )
+}
+
+function ListenPlayerDemo() {
+  const [playing, setPlaying] = React.useState(false)
+  return (
+    <Row label="Listen, slower, again">
+      <Brand className="flex flex-col gap-4">
+        <ListenPlayer duration={3} value={playing ? 35 : 0} playing={playing} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+        <AnswerField answer="A maré está a subir." lang="pt-PT" />
+      </Brand>
+    </Row>
+  )
+}
+
+function WordTilesDemo() {
+  return (
+    <Row label="Build the sentence">
+      <Brand>
+        <WordTiles tiles={["O", "Natal", "é", "em", "dezembro"]} distractors={["no", "está"]} lang="pt-PT" why="Months take em: em dezembro." />
+      </Brand>
+    </Row>
+  )
+}
+
 export {
+  AnswerFieldDemo,
   CourseFrameDemo,
   CourseOutlineDemo,
   ExamPartDemo,
   FlashcardDemo,
   FormsTableDemo,
   IntroCardDemo,
+  ListenPlayerDemo,
   QuestionDemo,
   SectionReaderDemo,
   StatRowDemo,
   WordCardDemo,
   WordListDemo,
+  WordTilesDemo,
 }

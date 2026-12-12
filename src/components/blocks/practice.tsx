@@ -5,11 +5,13 @@ import * as React from "react"
 import { BookOpenIcon, CircleHelpIcon, CloseIcon, FileTextIcon, HomeIcon, LibraryIcon, PencilIcon, TypeIcon, VolumeIcon, WavesIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { CourseFrame, type CourseFrameSidebar } from "@/components/ui/course-frame"
-import { Input } from "@/components/ui/input"
+import { AnswerField, AnswerScene } from "@/components/ui/answer-field"
+import { ListenPlayer } from "@/components/ui/listen-player"
 import { Question, QuestionFeedback, QuestionGap, QuestionList } from "@/components/ui/question"
 import { RadioGroup, RadioGroupCard } from "@/components/ui/radio-group"
 import { Text } from "@/components/ui/text"
 import { ToolbarButton, ToolbarSeparator } from "@/components/ui/toolbar"
+import { WordTiles } from "@/components/ui/word-tiles"
 
 // Practice: a lesson's questions as one scrolling page. Answered ones fold
 // to a line with the answer and a tick or a cross (open one to see why),
@@ -34,7 +36,47 @@ const sidebar: CourseFrameSidebar = {
   trail: "Practice",
 }
 
+// The language state: a Portuguese practice with the four kinds a course
+// asks most, write, reply, listen and write, and build the sentence.
+function LanguagePractice({ state }: { state: string }) {
+  return (
+    <CourseFrame
+      sidebar={state === "sidebar" ? sidebar : undefined}
+      back={{ label: "Lesson 2.1", href: "#" }}
+      barLabel="Practice"
+      bar={
+        <>
+          <ToolbarButton><CloseIcon /><span className="max-sm:hidden">End</span></ToolbarButton>
+          <Text inline variant="small" className="px-2 whitespace-nowrap">1 right · 1 to look at</Text>
+        </>
+      }
+    >
+      <Text>Lesson 2.1 · 10 questions · about 6 minutes. Type in Portuguese; accents count, but a missed one is only nearly wrong.</Text>
+      <QuestionList title="Practice · At the beach" value={30} count="3 of 10" className="mt-3">
+        <Question n={1} kind="Write it in Portuguese" state="answered" result="right" prompt="I'm going to the beach on Saturday." answer="Vou à praia no sábado.">
+          <QuestionFeedback result="right" title="Right.">À is a plus a: to the beach.</QuestionFeedback>
+        </Question>
+        <Question n={2} kind="Reply" state="open">
+          <AnswerScene scene="A friend on the sand asks what time it is. It is noon." line="Que horas são?" lang="pt-PT" onListen={() => {}} />
+          <AnswerField answer="É meio-dia." lang="pt-PT" defaultValue="E meio-dia." defaultChecked why="Meio-dia is noon; é, not são, because it is one hour." />
+        </Question>
+        <Question n={3} kind="Listen and write" state="open">
+          <ListenPlayer duration={3} value={35} />
+          <AnswerField answer="A maré está a subir." lang="pt-PT" defaultValue="A maré está a" />
+        </Question>
+        <Question n={4} kind="Build the sentence" state="waiting" prompt="Christmas is in December.">
+          <WordTiles tiles={["O", "Natal", "é", "em", "dezembro"]} distractors={["no", "está"]} lang="pt-PT" />
+        </Question>
+      </QuestionList>
+    </CourseFrame>
+  )
+}
+
 function PracticeBlock({ state = "practice" }: { state?: string }) {
+  return state === "language" ? <LanguagePractice state={state} /> : <LessonPractice state={state} />
+}
+
+function LessonPractice({ state }: { state: string }) {
   const [choice, setChoice] = React.useState<string>()
   const [checked, setChecked] = React.useState(false)
   return (
@@ -84,8 +126,8 @@ function PracticeBlock({ state = "practice" }: { state?: string }) {
             </div>
           )}
         </Question>
-        <Question n={6} kind="Type the answer" state="waiting" prompt="In your own words: why paddle out in the lull?">
-          <Input placeholder="Your answer" className="max-w-80" />
+        <Question n={6} kind="Type the answer" state="waiting" prompt="What is the calm between two sets called?">
+          <AnswerField answer="The lull" accept={["Lull", "A lull"]} />
         </Question>
         <Question n={7} kind="Choose" state="waiting" prompt="Which break peaks in the same spot every time?">
           <RadioGroup>
@@ -94,7 +136,8 @@ function PracticeBlock({ state = "practice" }: { state?: string }) {
           </RadioGroup>
         </Question>
         <Question n={8} kind="Listen and write" state="waiting" prompt="Write the word you hear.">
-          <Input placeholder="Your answer" className="max-w-80" />
+          <ListenPlayer duration={2} />
+          <AnswerField answer="shoulder" />
         </Question>
       </QuestionList>
     </CourseFrame>

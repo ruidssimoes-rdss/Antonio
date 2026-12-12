@@ -1437,6 +1437,18 @@
      "slug": "flashcard"
     },
     {
+     "kind": "piece",
+     "slug": "answer-field"
+    },
+    {
+     "kind": "piece",
+     "slug": "listen-player"
+    },
+    {
+     "kind": "piece",
+     "slug": "word-tiles"
+    },
+    {
      "kind": "block",
      "slug": "starter-list"
     },
@@ -4201,12 +4213,12 @@
      "slug": "sidebar"
     },
     {
-     "kind": "block",
-     "slug": "right-panels"
+     "kind": "piece",
+     "slug": "answer-field"
     },
     {
      "kind": "block",
-     "slug": "practice"
+     "slug": "right-panels"
     }
    ],
    "usedBy": [
@@ -6331,6 +6343,10 @@
     {
      "kind": "piece",
      "slug": "course-outline"
+    },
+    {
+     "kind": "piece",
+     "slug": "listen-player"
     },
     {
      "kind": "block",
@@ -8786,6 +8802,10 @@
     {
      "kind": "piece",
      "slug": "toggle-group"
+    },
+    {
+     "kind": "piece",
+     "slug": "listen-player"
     }
    ],
    "usedBy": [
@@ -9581,6 +9601,14 @@
    ],
    "usedIn": [
     {
+     "kind": "piece",
+     "slug": "answer-field"
+    },
+    {
+     "kind": "piece",
+     "slug": "word-tiles"
+    },
+    {
      "kind": "block",
      "slug": "practice"
     },
@@ -9999,6 +10027,170 @@
    "added": {
     "date": "2026-12-12",
     "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "answer-field",
+   "name": "Answer Field",
+   "line": "A typed answer with Check, marked kindly: right, almost (only the accents) or not quite, with the answer and why.",
+   "short": "A typed answer, marked",
+   "path": "/library/answer-field",
+   "status": "experimental",
+   "job": "Forms",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/answer-field.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "input"
+    },
+    {
+     "kind": "piece",
+     "slug": "question"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "piece",
+     "slug": "word-tiles"
+    },
+    {
+     "kind": "block",
+     "slug": "practice"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 2418,
+   "synonyms": [],
+   "intents": [
+    "type an answer and check it",
+    "translate a sentence and mark it"
+   ],
+   "notFor": [],
+   "a11y": "A form, so Enter checks. The field is labelled and points at the result with aria-describedby; a wrong answer sets aria-invalid. Answer Scene's line is a quote with its language set.",
+   "since": "3.20.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.20.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "listen-player",
+   "name": "Listen Player",
+   "line": "One short recording in a framed row: play, where it is, a slower take and play again.",
+   "short": "A short recording to play",
+   "path": "/library/listen-player",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/listen-player.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "progress"
+    },
+    {
+     "kind": "piece",
+     "slug": "toggle"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "practice"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1535,
+   "synonyms": [],
+   "intents": [
+    "play a short audio clip to listen and write"
+   ],
+   "notFor": [],
+   "a11y": "Play names itself Play or Pause, the slower take is a toggle with aria-pressed and the Progress line is labelled.",
+   "since": "3.20.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.20.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "word-tiles",
+   "name": "Word Tiles",
+   "line": "Build a sentence from words in a tray, with a few that do not belong; Check marks it.",
+   "short": "Build a sentence from words",
+   "path": "/library/word-tiles",
+   "status": "experimental",
+   "job": "Forms",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/word-tiles.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "answer-field"
+    },
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "question"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "practice"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1810,
+   "synonyms": [],
+   "intents": [
+    "build a sentence from word tiles"
+   ],
+   "notFor": [],
+   "a11y": "The sentence and the tray are labelled groups of buttons with their language set; a used word leaves the tray's tab order.",
+   "since": "3.20.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.20.0"
    }
   },
   {
@@ -12400,6 +12592,10 @@
    "composedOf": [
     {
      "kind": "piece",
+     "slug": "answer-field"
+    },
+    {
+     "kind": "piece",
      "slug": "button"
     },
     {
@@ -12408,7 +12604,7 @@
     },
     {
      "kind": "piece",
-     "slug": "input"
+     "slug": "listen-player"
     },
     {
      "kind": "piece",
@@ -12425,6 +12621,10 @@
     {
      "kind": "piece",
      "slug": "toolbar"
+    },
+    {
+     "kind": "piece",
+     "slug": "word-tiles"
     }
    ],
    "usedIn": [],
