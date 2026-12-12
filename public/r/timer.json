@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timer",
+  "title": "Timer",
+  "description": "The time left on a test, small enough for a Toolbar: counting down, paused, the last minutes and time up.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/antonio-icons"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/timer.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { ClockIcon } from \"@/components/icons\"\n\n// Timer: the time left on a test, small enough for a Toolbar. A clock and\n// the minutes and seconds in tabular figures. Running, it counts down by\n// itself from duration (or shows remaining when the app keeps the time);\n// paused, it holds in grey with the word Paused; in the last warnAt seconds\n// it turns the warning ink; at zero it says Time's up in the destructive ink\n// and calls onTimeUp once. The clock is role timer and stays quiet; a\n// polite line tells screen readers when the warning starts and when time\n// is up.\n\nconst timerLabels = { paused: \"Paused\", up: \"Time's up\", warn: \"{time} left\" }\n\nconst clock = (seconds: number) => {\n  const s = Math.max(0, Math.ceil(seconds))\n  const h = Math.floor(s / 3600)\n  const m = Math.floor((s % 3600) / 60)\n  const pad = (n: number) => String(n).padStart(2, \"0\")\n  return h ? `${h}:${pad(m)}:${pad(s % 60)}` : `${m}:${pad(s % 60)}`\n}\n\nfunction Timer({\n  duration,\n  remaining: remainingProp,\n  running = true,\n  warnAt = 300,\n  onTimeUp,\n  labels: labelsProp,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"span\">, \"children\"> & {\n  // Seconds to count down from, when the Timer keeps the time.\n  duration?: number\n  // Seconds left, when the app keeps the time.\n  remaining?: number\n  running?: boolean\n  // Seconds left when the warning starts.\n  warnAt?: number\n  onTimeUp?: () => void\n  labels?: Partial<typeof timerLabels>\n}) {\n  const labels = { ...timerLabels, ...labelsProp }\n  const [left, setLeft] = React.useState(duration ?? 0)\n  const remaining = remainingProp ?? left\n  const counting = remainingProp === undefined && running && remaining > 0\n\n  React.useEffect(() => {\n    if (!counting) return\n    const end = Date.now() + left * 1000\n    const tick = window.setInterval(() => setLeft(Math.max(0, (end - Date.now()) / 1000)), 250)\n    return () => window.clearInterval(tick)\n    // Restart only when it starts or stops counting, not on every tick.\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [counting])\n\n  const up = remaining <= 0\n  const warn = !up && remaining <= warnAt\n  const fired = React.useRef(false)\n  React.useEffect(() => {\n    if (up && !fired.current) {\n      fired.current = true\n      onTimeUp?.()\n    }\n    if (!up) fired.current = false\n  }, [up, onTimeUp])\n\n  const state = up ? \"up\" : !running ? \"paused\" : warn ? \"warn\" : \"running\"\n  return (\n    <span\n      data-slot=\"timer\"\n      data-state={state}\n      className={cn(\n        \"inline-flex items-center gap-1.5 px-2 text-sm whitespace-nowrap tabular-nums\",\n        state === \"up\" ? \"text-destructive-ink\" : state === \"warn\" ? \"text-warning-ink\" : state === \"paused\" ? \"text-muted-foreground\" : \"text-foreground\",\n        className\n      )}\n      {...props}\n    >\n      <ClockIcon className=\"size-4 shrink-0\" />\n      <span role=\"timer\" aria-live=\"off\">{clock(remaining)}</span>\n      {state === \"paused\" && <span>{labels.paused}</span>}\n      {state === \"up\" && <span className=\"font-medium\">{labels.up}</span>}\n      <span className=\"sr-only\" aria-live=\"polite\">\n        {up ? labels.up : warn ? labels.warn.replace(\"{time}\", clock(warnAt)) : \"\"}\n      </span>\n    </span>\n  )\n}\n\nexport { Timer, timerLabels }\n",
+      "type": "registry:ui",
+      "target": "@ui/timer.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.22.0",
+    "changes": [
+      {
+        "date": "2026-12-12",
+        "version": "3.22.0",
+        "kind": "New",
+        "text": "the time left on a test, for a Toolbar. Counts down from `duration` or shows `remaining`; paused, the last `warnAt` seconds in the warning ink, and time up with `onTimeUp`."
+      }
+    ]
+  }
+}

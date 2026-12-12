@@ -157,7 +157,7 @@ function AnswerField({
             mark === "right" ? "bg-success-subtle" : mark === "almost" ? "bg-warning-subtle" : "bg-destructive-subtle"
           )}
         >
-          <QuestionFeedback result={mark === "wrong" ? "wrong" : "right"} title={labels[mark]}>
+          <QuestionFeedback result={mark} title={labels[mark]}>
             {mark === "almost" ? labels.accent : mark === "wrong" ? labels.answerIs : why}
           </QuestionFeedback>
           {mark !== "right" && (

@@ -15,13 +15,15 @@ import { StatRow, type StatRowItem } from "@/components/ui/stat-row"
 // and at the foot either key points on a thin rule or actions. From 768 the
 // two sides sit next to each other (the picture a little wider); below,
 // they stack, picture first. breakout lets it run 160 past the text column
-// on each side from 768, so it reads as the page's cover. The title is the
+// on each side from 1024 (where the window has room), so it reads as the
+// page's cover. Points and actions can both show: the points, then the
+// actions under them. A point's title can carry its language (lang). The title is the
 // page's heading (h1 unless titleAs says otherwise).
 
 // The brand in a Halftone Field: ink in the brand, paper a step lighter.
 const brandField = "[--field-ink:var(--primary)] [--field-paper:color-mix(in_oklab,var(--primary)_80%,var(--background))]"
 
-type IntroCardPoint = { title: string; text: React.ReactNode }
+type IntroCardPoint = { title: React.ReactNode; text: React.ReactNode; lang?: string }
 
 function IntroCardFloat({ className, ...props }: React.ComponentProps<typeof Card>) {
   return <Card look="paper" size="sm" data-slot="intro-card-float" className={cn("relative w-full max-w-64", className)} {...props} />
@@ -57,7 +59,7 @@ function IntroCard({
   titleAs?: "h1" | "h2" | "h3"
 }) {
   return (
-    <Card data-slot="intro-card" className={cn(breakout && "md:-mx-40", className)} {...props}>
+    <Card data-slot="intro-card" className={cn(breakout && "lg:-mx-40", className)} {...props}>
       <CardContent>
         <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
           <div className={cn("relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg p-4", !media && brandField)}>
@@ -73,17 +75,21 @@ function IntroCard({
               </div>
               {description && <p className="text-sm text-muted-foreground">{description}</p>}
             </div>
-            {points && points.length > 0 && (
-              <div className="flex flex-col">
-                {points.map((point, at) => (
-                  <div key={point.title} className={cn("flex flex-col gap-1", at === 0 ? "pb-4" : "border-t pt-4")}>
-                    <p className="text-sm font-medium text-foreground">{point.title}</p>
-                    <p className="text-sm text-muted-foreground">{point.text}</p>
+            {((points && points.length > 0) || actions) && (
+              <div className="flex flex-col gap-6">
+                {points && points.length > 0 && (
+                  <div className="flex flex-col">
+                    {points.map((point, at) => (
+                      <div key={at} className={cn("flex flex-col gap-1", at === 0 ? "pb-4" : "border-t pt-4")}>
+                        <p lang={point.lang} className="text-sm font-medium text-foreground">{point.title}</p>
+                        <p className="text-sm text-muted-foreground">{point.text}</p>
+                      </div>
+                    ))}
                   </div>
-                ))}
+                )}
+                {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
               </div>
             )}
-            {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
           </div>
         </div>
       </CardContent>

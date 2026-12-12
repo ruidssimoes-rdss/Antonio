@@ -131,6 +131,7 @@
     "@antonio/theme-toggle",
     "@antonio/time-picker",
     "@antonio/timeline",
+    "@antonio/timer",
     "@antonio/toast",
     "@antonio/toggle",
     "@antonio/toggle-group",
@@ -146,6 +147,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "3.21.0"
+    "release": "3.22.0"
   }
 }

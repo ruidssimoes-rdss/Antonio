@@ -20,6 +20,7 @@ import { Question, QuestionFeedback, QuestionGap, QuestionList } from "@/compone
 import { SectionReader } from "@/components/ui/section-reader"
 import { StatRow } from "@/components/ui/stat-row"
 import { Text } from "@/components/ui/text"
+import { Timer } from "@/components/ui/timer"
 import { WordCard } from "@/components/ui/word-card"
 import { SentenceList, WordList } from "@/components/ui/word-list"
 import { WordTiles } from "@/components/ui/word-tiles"
@@ -97,6 +98,22 @@ function IntroCardDemo() {
           />
         </Brand>
       </Row>
+      <Row label="C Points and actions">
+        <Brand className="max-w-200">
+          <IntroCard
+            titleAs="h2"
+            icon={<WavesIcon />}
+            eyebrow="Lesson 2.1 · Chapter 2"
+            title="At the beach"
+            description="Ask the time, say where you are going and read the tide."
+            points={[
+              { title: "Que horas são?", lang: "pt-PT", text: "Ask the time and answer it." },
+              { title: "Vou à praia", lang: "pt-PT", text: "Say where you are going." },
+            ]}
+            actions={<Button>Start the lesson</Button>}
+          />
+        </Brand>
+      </Row>
     </>
   )
 }
@@ -145,7 +162,8 @@ function QuestionDemo() {
           <QuestionList title="Reading" value={50} count="3 of 6" upcoming="folded" sticky={false}>
             <Question n={1} kind="Choose" state="answered" result="right" prompt="Which way does the beach face?" answer="South west" />
             <Question n={2} kind="True or false" state="answered" result="wrong" prompt="The bar forms at high tide." answer="True" />
-            <Question n={3} kind="Choose" state="waiting" />
+            <Question n={3} kind="Write it" state="answered" result="almost" prompt="The tide is rising." answer="A mare está a subir." />
+            <Question n={4} kind="Choose" state="waiting" />
           </QuestionList>
         </Brand>
       </Row>
@@ -192,16 +210,17 @@ const readerSections = [
 ]
 
 function SectionReaderDemo() {
+  const [marked, setMarked] = React.useState<string[]>(["what"])
   return (
     <>
-      <Row label="A Scroll">
-        <Box className="h-120"><div className="mx-auto max-w-160 p-6"><SectionReader sections={readerSections} tools={<Button variant="ghost" size="icon" aria-label="Text size"><TypeIcon /></Button>} /></div></Box>
+      <Row label="A Scroll, with bookmarks">
+        <Box className="h-120"><div className="mx-auto max-w-160 p-6"><SectionReader sections={readerSections} marked={marked} onMarkedChange={setMarked} tools={<Button variant="ghost" size="icon" aria-label="Text size"><TypeIcon /></Button>} /></div></Box>
       </Row>
       <Row label="B Pages">
         <Box className="h-120"><div className="mx-auto max-w-160 p-6"><SectionReader sections={readerSections} defaultView="pages" defaultPage={1} head={<Text variant="strong">Where the peak breaks</Text>} /></div></Box>
       </Row>
       <Row label="C Grid">
-        <Box className="h-120"><div className="mx-auto max-w-200 p-6"><SectionReader sections={readerSections} defaultView="grid" defaultPage={1} read={["what"]} head={<Text variant="strong">Where the peak breaks</Text>} /></div></Box>
+        <Box className="h-120"><div className="mx-auto max-w-200 p-6"><SectionReader sections={readerSections} defaultView="grid" defaultPage={1} read={["what"]} marked={marked} head={<Text variant="strong">Where the peak breaks</Text>} /></div></Box>
       </Row>
     </>
   )
@@ -226,9 +245,9 @@ function WordListDemo() {
           <WordList
             onListen={() => {}}
             words={[
-              { term: "a onda", meaning: "the wave", kind: "fem.", status: "known" },
-              { term: "o pico", meaning: "the peak", kind: "masc.", status: "learning" },
-              { term: "remar", meaning: "to paddle", kind: "verb", status: "new" },
+              { term: "a onda", meaning: "the wave", kind: "fem.", status: "known", href: "#a-onda" },
+              { term: "o pico", meaning: "the peak", kind: "masc.", status: "learning", href: "#o-pico" },
+              { term: "remar", meaning: "to paddle", kind: "verb", status: "new", href: "#remar" },
             ]}
           />
         </Brand>
@@ -256,6 +275,17 @@ function FormsTableDemo() {
       </Row>
       <Row label="B Narrow: one tense at a time">
         <Brand className="max-w-90"><FormsTable label="remar" persons={persons} sets={sets} stem="rem" onListen={() => {}} /></Brand>
+      </Row>
+      <Row label="C Narrow, six tenses: the switch scrolls">
+        <Brand className="max-w-90">
+          <FormsTable
+            label="remar"
+            persons={persons}
+            sets={[...sets, { name: "Imperfect", forms: ["remava", "remavas", "remava", "remávamos", "remáveis", "remavam"] }, { name: "Conditional", forms: ["remaria", "remarias", "remaria", "remaríamos", "remaríeis", "remariam"] }, { name: "Subjunctive", forms: ["reme", "remes", "reme", "rememos", "remeis", "remem"] }]}
+            stem="rem"
+            onListen={() => {}}
+          />
+        </Brand>
       </Row>
     </>
   )
@@ -336,6 +366,23 @@ function WordTilesDemo() {
   )
 }
 
+function TimerDemo() {
+  return (
+    <>
+      <Row label="A Counting down">
+        <Brand className="flex flex-wrap items-center gap-4"><Timer duration={18 * 60 + 42} /></Brand>
+      </Row>
+      <Row label="B Paused, the last five minutes, time up">
+        <Brand className="flex flex-wrap items-center gap-4">
+          <Timer remaining={12 * 60 + 5} running={false} />
+          <Timer remaining={4 * 60 + 30} />
+          <Timer remaining={0} />
+        </Brand>
+      </Row>
+    </>
+  )
+}
+
 export {
   AnswerFieldDemo,
   CourseFrameDemo,
@@ -348,6 +395,7 @@ export {
   QuestionDemo,
   SectionReaderDemo,
   StatRowDemo,
+  TimerDemo,
   WordCardDemo,
   WordListDemo,
   WordTilesDemo,

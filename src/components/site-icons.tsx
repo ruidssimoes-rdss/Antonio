@@ -106,14 +106,6 @@ function BeforeAfterIcon(props: IconProps) {
   )
 }
 
-function BookmarkIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M4 3.5A1.5 1.5 0 0 1 5.5 2h5A1.5 1.5 0 0 1 12 3.5v10.25L8 11l-4 2.75Z" className="if" />
-    </Icon>
-  )
-}
-
 function BoxIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1480,7 +1472,6 @@ export {
   AlignRightIcon,
   AppShellIcon,
   BeforeAfterIcon,
-  BookmarkIcon,
   BoxIcon,
   BrandIcon,
   BreadcrumbIcon,

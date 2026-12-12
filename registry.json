@@ -2884,6 +2884,25 @@
       ]
     },
     {
+      "name": "timer",
+      "type": "registry:ui",
+      "title": "Timer",
+      "description": "The time left on a test, small enough for a Toolbar: counting down, paused, the last minutes and time up.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/timer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/timer.tsx"
+        }
+      ]
+    },
+    {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
@@ -4102,6 +4121,7 @@
         "@antonio/question",
         "@antonio/radio-group",
         "@antonio/text",
+        "@antonio/timer",
         "@antonio/toolbar"
       ],
       "files": [
@@ -4352,6 +4372,7 @@
         "@antonio/theme-toggle",
         "@antonio/time-picker",
         "@antonio/timeline",
+        "@antonio/timer",
         "@antonio/toast",
         "@antonio/toggle",
         "@antonio/toggle-group",
@@ -4409,6 +4430,7 @@
         "@antonio/results",
         "@antonio/section-reader",
         "@antonio/stat-row",
+        "@antonio/timer",
         "@antonio/verb-forms",
         "@antonio/word",
         "@antonio/word-card",

@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cn } from "cn"
 
-import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "@/components/icons"
+import { BookmarkIcon, CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { HalftoneField } from "@/components/ui/halftone-field"
@@ -24,9 +24,12 @@ import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmente
 // number and title under it; the current page ringed, the read ones ticked.
 // end follows the last section (what comes next), in Scroll and on the last
 // page. Arrow keys turn pages in Pages; focus moves to the new heading.
+// A section's lang marks its title's language wherever the title shows.
+// With onMarkedChange, each heading gets a bookmark toggle and a marked
+// section's card in Grid shows the bookmark.
 
 type SectionReaderView = "scroll" | "pages" | "grid"
-type SectionReaderSection = { id: string; title: string; content: React.ReactNode }
+type SectionReaderSection = { id: string; title: string; content: React.ReactNode; lang?: string }
 
 const sectionReaderLabels = {
   view: "View",
@@ -41,6 +44,9 @@ const sectionReaderLabels = {
   notRead: "Not read yet",
   previous: "Previous",
   next: "Next",
+  // {title} the section's title.
+  mark: "Bookmark {title}",
+  marked: "Bookmarked",
 }
 
 // A section's text: the reading size, body in the secondary grey with key
@@ -48,12 +54,26 @@ const sectionReaderLabels = {
 const body =
   "text-[length:var(--text-reading)] leading-(--text-reading--line-height) text-muted-foreground [&_[data-slot=prose]]:text-muted-foreground [&_strong]:font-medium [&_strong]:text-foreground"
 
-function SectionHeading({ n, title, className, ...props }: React.ComponentProps<"h2"> & { n: React.ReactNode; title: React.ReactNode }) {
-  return (
-    <h2 data-slot="section-heading" className={cn("mb-4 flex flex-col gap-1 break-after-avoid", className)} {...props}>
+function SectionHeading({
+  n,
+  title,
+  lang,
+  mark,
+  className,
+  ...props
+}: Omit<React.ComponentProps<"h2">, "title"> & { n: React.ReactNode; title: React.ReactNode; lang?: string; mark?: React.ReactNode }) {
+  const heading = (
+    <h2 data-slot="section-heading" className={cn("flex flex-col gap-1 break-after-avoid", !mark && "mb-4", className)} {...props}>
       <span className="text-xs text-muted-foreground tabular-nums">{n}</span>
-      <span className="text-base font-medium text-foreground">{title}</span>
+      <span lang={lang} className="text-base font-medium text-foreground">{title}</span>
     </h2>
+  )
+  if (!mark) return heading
+  return (
+    <div className="mb-4 flex items-start justify-between gap-3">
+      {heading}
+      {mark}
+    </div>
   )
 }
 
@@ -70,6 +90,8 @@ function SectionReader({
   defaultPage = 0,
   onPageChange,
   read = [],
+  marked = [],
+  onMarkedChange,
   labels: labelsProp,
   className,
 }: {
@@ -87,6 +109,10 @@ function SectionReader({
   onPageChange?: (page: number) => void
   // Ids of the sections already read.
   read?: string[]
+  // Ids of the sections the learner bookmarked; with onMarkedChange each
+  // heading carries the toggle.
+  marked?: string[]
+  onMarkedChange?: (marked: string[]) => void
   labels?: Partial<typeof sectionReaderLabels>
   className?: string
 }) {
@@ -117,6 +143,22 @@ function SectionReader({
 
   const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ""))
   const section = sections[page]
+  const markFor = (s: SectionReaderSection) => {
+    if (!onMarkedChange) return undefined
+    const on = marked.includes(s.id)
+    return (
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-pressed={on}
+        aria-label={fill(labels.mark, { title: s.title })}
+        onClick={() => onMarkedChange(on ? marked.filter((id) => id !== s.id) : [...marked, s.id])}
+        className="shrink-0"
+      >
+        <BookmarkIcon />
+      </Button>
+    )
+  }
 
   const switcher = (
     <div data-slot="section-reader-bar" className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 bg-background py-3">
@@ -144,7 +186,7 @@ function SectionReader({
         <div className="pt-6">
           {sections.map((s, at) => (
             <div key={s.id} id={s.id} className="mt-12 first:mt-0">
-              <SectionHeading n={at + 1} title={s.title} />
+              <SectionHeading n={at + 1} title={s.title} lang={s.lang} mark={markFor(s)} />
               <div className={body}>{s.content}</div>
             </div>
           ))}
@@ -170,7 +212,7 @@ function SectionReader({
           {switcher}
         </div>
         <div ref={headingRef} className="flex-1 pt-8 [&_[data-slot=section-heading]]:outline-none" aria-live="polite">
-          <SectionHeading n={page + 1} title={section.title} tabIndex={-1} />
+          <SectionHeading n={page + 1} title={section.title} lang={section.lang} mark={markFor(section)} tabIndex={-1} />
           <div className={body}>{section.content}</div>
           {page === sections.length - 1 && end && <div className="mt-12">{end}</div>}
         </div>
@@ -179,7 +221,7 @@ function SectionReader({
             {page > 0 && (
               <Button variant="outline" onClick={() => setPage(page - 1)} aria-label={`${labels.previous}: ${sections[page - 1].title}`}>
                 <ChevronLeftIcon />
-                <span className="max-w-32 truncate max-sm:hidden">{sections[page - 1].title}</span>
+                <span lang={sections[page - 1].lang} className="max-w-32 truncate max-sm:hidden">{sections[page - 1].title}</span>
               </Button>
             )}
           </div>
@@ -191,7 +233,7 @@ function SectionReader({
           <div className="flex flex-1 justify-end">
             {page < sections.length - 1 && (
               <Button onClick={() => setPage(page + 1)} aria-label={`${labels.next}: ${sections[page + 1].title}`}>
-                <span className="max-w-40 truncate">{sections[page + 1].title}</span>
+                <span lang={sections[page + 1].lang} className="max-w-40 truncate">{sections[page + 1].title}</span>
                 <ChevronRightIcon data-icon="inline-end" />
               </Button>
             )}
@@ -211,34 +253,39 @@ function SectionReader({
           const done = read.includes(s.id)
           const current = at === page
           return (
-            <li key={s.id}>
-              <button
-                type="button"
-                onClick={() => {
-                  setPage(at)
-                  setView("pages")
-                }}
-                aria-current={current ? "page" : undefined}
-                className="block w-full rounded-xl text-start"
-              >
-                <Card size="sm" className={cn(current && "ring-2 ring-foreground")}>
-                  <CardContent>
-                    <div className="relative aspect-[3/4] overflow-hidden rounded-md bg-background" aria-hidden="true">
-                      <div inert className="pointer-events-none absolute top-0 left-0 w-160 origin-top-left scale-[0.28] p-6">
-                        <SectionHeading n={at + 1} title={s.title} />
-                        <div className={body}>{s.content}</div>
-                      </div>
+            <li key={s.id} className="relative">
+              <Card size="sm" className={cn("has-focus-visible:ring-3 has-focus-visible:ring-ring/50", current && "ring-2 ring-foreground")}>
+                <CardContent>
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-md bg-background" aria-hidden="true">
+                    <div inert className="pointer-events-none absolute top-0 left-0 w-160 origin-top-left scale-[0.28] p-6">
+                      <SectionHeading n={at + 1} title={s.title} lang={s.lang} />
+                      <div className={body}>{s.content}</div>
                     </div>
-                  </CardContent>
-                  <CardHeader>
-                    <div className="flex items-center justify-between gap-2">
-                      <CardTitle className="truncate">{at + 1} · {s.title}</CardTitle>
-                      {done && <CheckIcon className="size-4 shrink-0 text-success-ink" aria-label={labels.read} />}
-                    </div>
+                  </div>
+                </CardContent>
+                <CardHeader>
+                  <CardTitle className="line-clamp-2 whitespace-normal leading-5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPage(at)
+                        setView("pages")
+                      }}
+                      aria-current={current ? "page" : undefined}
+                      className="text-start outline-none after:absolute after:inset-0 after:rounded-xl"
+                    >
+                      {at + 1} · <span lang={s.lang}>{s.title}</span>
+                    </button>
+                  </CardTitle>
+                  <div className="flex items-center justify-between gap-2">
                     <CardDescription>{current ? labels.here : done ? labels.read : labels.notRead}</CardDescription>
-                  </CardHeader>
-                </Card>
-              </button>
+                    <span className="flex shrink-0 items-center gap-1">
+                      {marked.includes(s.id) && <BookmarkIcon fill="currentColor" className="size-4 text-foreground" role="img" aria-hidden={false} aria-label={labels.marked} />}
+                      {done && <CheckIcon className="size-4 text-success-ink" role="img" aria-hidden={false} aria-label={labels.read} />}
+                    </span>
+                  </div>
+                </CardHeader>
+              </Card>
             </li>
           )
         })}

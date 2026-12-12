@@ -1,6 +1,8 @@
 import type { ComponentType } from "react"
 
 import {
+  BookmarkIcon,
+  ClockIcon,
   PaletteIcon,
   BookOpenIcon,
   GridViewIcon,
@@ -119,7 +121,6 @@ import {
   NumberFormatIcon,
   ContextWindowIcon,
   PromptComposerIcon,
-  BookmarkIcon,
   LayoutBentoIcon,
   TourIcon,
 } from "@/components/site-icons"
@@ -234,6 +235,7 @@ import {
   QuestionDemo,
   SectionReaderDemo,
   StatRowDemo,
+  TimerDemo,
   WordCardDemo,
   WordListDemo,
 } from "./demos/learning"
@@ -4440,6 +4442,21 @@ import {
       "The history of a record or a project: edits, comments and status changes, newest first.",
       "A person's change gets their Avatar; a status change gets a Status Dot in the new status's tone.",
       "For the steps of one running process, use Trace.",
+    ],
+  },
+  {
+    slug: "timer",
+    name: "Timer",
+    group: "Data and Display",
+    icon: ClockIcon,
+    description: "The time left on a test, small enough for a Toolbar: counting down, paused, the last minutes and time up.",
+    Demo: TimerDemo,
+    code: `import { Timer } from "@/components/ui/timer"
+
+<Timer duration={45 * 60} running={!paused} warnAt={300} onTimeUp={handIn} />`,
+    use: [
+      "Give it duration and it counts down by itself; pass remaining instead when the app keeps the time.",
+      "It turns the warning ink in the last warnAt seconds and says Time's up at zero, calling onTimeUp once. Screen readers hear both, not every second.",
     ],
   },
   {

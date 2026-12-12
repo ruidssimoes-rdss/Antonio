@@ -23,6 +23,7 @@
     "@antonio/results",
     "@antonio/section-reader",
     "@antonio/stat-row",
+    "@antonio/timer",
     "@antonio/verb-forms",
     "@antonio/word",
     "@antonio/word-card",
@@ -32,7 +33,7 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "3.21.0",
+    "release": "3.22.0",
     "changes": [
       {
         "date": "2026-12-12",

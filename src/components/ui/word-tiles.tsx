@@ -134,7 +134,7 @@ function WordTiles({
         </div>
       )}
       {mark && (
-        <QuestionFeedback result={mark === "wrong" ? "wrong" : "right"} title={labels[mark]}>
+        <QuestionFeedback result={mark} title={labels[mark]}>
           {mark === "right" ? why : <>{labels.answerIs} <span lang={lang} className="text-foreground">{target}</span>{why && <> {why}</>}</>}
         </QuestionFeedback>
       )}

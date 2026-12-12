@@ -221,6 +221,7 @@ const intents: Record<string, Intents> = {
   "piece/answer-field": { intents: ["type an answer and check it", "translate a sentence and mark it"] },
   "piece/listen-player": { intents: ["play a short audio clip to listen and write"] },
   "piece/word-tiles": { intents: ["build a sentence from word tiles"] },
+  "piece/timer": { intents: ["show the time left on a timed test"] },
 
   // Conversation
   "piece/message": { intents: ["show a chat message", "one turn in a conversation"] },

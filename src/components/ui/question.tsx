@@ -15,7 +15,8 @@ import { Progress } from "@/components/ui/progress"
 // QuestionGap, an Input, the Check button). answered: it folds to one line,
 // the number, the prompt cut to fit, the answer in the success or
 // destructive ink (from 640) and a tick or a cross; a tap opens it again to
-// see why. waiting: what comes later. With upcoming "shown" (the default)
+// see why; result "almost" (a slip of an accent or a letter) shows the
+// answer and its tick in the warning ink. waiting: what comes later. With upcoming "shown" (the default)
 // it shows dimmed and inert, so the whole page can be read ahead; with
 // upcoming "folded" it is one quiet line with its number and kind, for
 // exams where reading ahead is not wanted.
@@ -79,9 +80,9 @@ function Question({
   // The question in one line: shown when it is answered or waiting.
   prompt?: React.ReactNode
   state: "open" | "answered" | "waiting"
-  result?: "right" | "wrong"
+  result?: "right" | "almost" | "wrong"
   answer?: React.ReactNode
-  labels?: { right: string; wrong: string }
+  labels?: { right: string; wrong: string; almost?: string }
 }) {
   const upcoming = React.useContext(UpcomingContext)
   const [again, setAgain] = React.useState(false)
@@ -100,8 +101,12 @@ function Question({
         >
           <span className="w-5 text-xs text-muted-foreground tabular-nums">{n}</span>
           <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground">{prompt}</span>
-          {answer && <span className={cn("text-sm whitespace-nowrap max-sm:hidden", right ? "text-success-ink" : "text-destructive-ink")}>{answer}</span>}
-          {right ? (
+          {answer && (
+            <span className={cn("text-sm whitespace-nowrap max-sm:hidden", result === "almost" ? "text-warning-ink" : right ? "text-success-ink" : "text-destructive-ink")}>{answer}</span>
+          )}
+          {result === "almost" ? (
+            <CheckIcon className="size-4 text-warning-ink" role="img" aria-hidden={false} aria-label={labels.almost ?? "Almost"} />
+          ) : right ? (
             <CheckIcon className="size-4 text-success-ink" aria-label={labels.right} />
           ) : (
             <CloseIcon className="size-4 text-destructive-ink" aria-label={labels.wrong} />
@@ -196,10 +201,14 @@ function QuestionGap({
   )
 }
 
-function QuestionFeedback({ result, title, children }: { result: "right" | "wrong"; title: string; children?: React.ReactNode }) {
+function QuestionFeedback({ result, title, children }: { result: "right" | "almost" | "wrong"; title: string; children?: React.ReactNode }) {
   return (
     <div data-slot="question-feedback" role="status" className="flex items-start gap-2">
-      {result === "right" ? <CheckIcon className="mt-0.5 size-4 shrink-0 text-success-ink" /> : <CloseIcon className="mt-0.5 size-4 shrink-0 text-destructive-ink" />}
+      {result === "wrong" ? (
+        <CloseIcon className="mt-0.5 size-4 shrink-0 text-destructive-ink" />
+      ) : (
+        <CheckIcon className={cn("mt-0.5 size-4 shrink-0", result === "almost" ? "text-warning-ink" : "text-success-ink")} />
+      )}
       <p className="text-sm text-muted-foreground">
         <span className="font-medium text-foreground">{title}</span> {children}
       </p>

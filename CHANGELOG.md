@@ -2,6 +2,25 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.22.0
+
+12 December 2026
+
+### New
+
+- **Timer**: the time left on a test, for a Toolbar. Counts down from `duration` or shows `remaining`; paused, the last `warnAt` seconds in the warning ink, and time up with `onTimeUp`.
+- **Icons**: Bookmark is now part of the kit.
+
+### Updated
+
+- **Section Reader**: `lang` per section for its title everywhere it shows; `marked` and `onMarkedChange` add a bookmark per section; the Grid's cards no longer put the miniature inside a button.
+- **Intro Card**: `breakout` starts at `1024px` instead of `768px`; points and actions can show together, and a point takes `lang` and a node title.
+- **Forms Table**: with more than four sets, the phone switch scrolls instead of clipping.
+- **Word List**: `href` per word makes the word a link over its row, with `link` for the app's own link component.
+- **Question, Question Feedback**: `result="almost"` for a slip of an accent or a letter, in the warning ink. Answer Field and Word Tiles use it.
+- **Exam Part**: `labels` for its part name and eyebrow.
+- **Exam**: the time left is a Timer.
+
 ## 3.21.0
 
 12 December 2026
