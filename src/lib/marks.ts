@@ -125,6 +125,10 @@ const learning = (kind: MarkKind, pages: string[]): Mark[] =>
 const answers = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-12", release: "3.21.0" }))
 
+// Elísio's asks for the Learning pack, 12 Dec 2026.
+const asks = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-12", release: "3.22.0" }))
+
 // The filing system, 11 Dec 2026: the Catalogue and the packs.
 const filing = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-11", release: "3.11.0" }))
@@ -307,6 +311,10 @@ const marks: Mark[] = [
   // 3.21.0: Answer Field, Listen Player, Word Tiles; Practice's Language state.
   ...answers("new", ["library/answer-field", "library/listen-player", "library/word-tiles"]),
   ...answers("updated", ["blocks/practice"]),
+  // 3.22.0: Timer; Section Reader, Intro Card, Forms Table, Word List,
+  // Question and Exam Part from a real app's asks; Exam uses Timer.
+  ...asks("new", ["library/timer"]),
+  ...asks("updated", ["library/section-reader", "library/intro-card", "library/forms-table", "library/word-list", "library/question", "library/exam-part", "blocks/exam"]),
   ...sitePass("updated", ["library/rating", "blocks/site-hero", "library/calendar", "library/date-picker", "library/error-state", "library/chart", "library/paged-reader", "library/label", "library/menu", "library/app-shell"]),
 ]
 

@@ -3624,6 +3624,12 @@
      "type": "{ title: React.ReactNode; description?: React.ReactNode; paragraphs: string[] }",
      "required": false,
      "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof examPartLabels>",
+     "required": false,
+     "description": "{n} the part, {of} the parts, {title} its name."
     }
    ],
    "also": "ComponentProps<\"section\"> (without title)"
@@ -6754,7 +6760,7 @@
     },
     {
      "name": "result",
-     "type": "\"right\" | \"wrong\"",
+     "type": "\"right\" | \"almost\" | \"wrong\"",
      "required": false,
      "description": ""
     },
@@ -6766,7 +6772,7 @@
     },
     {
      "name": "labels",
-     "type": "{ right: string; wrong: string }",
+     "type": "{ right: string; wrong: string; almost?: string }",
      "required": false,
      "description": "Its built-in words, to translate or reword them.",
      "default": "{ right: \"Right\", wrong: \"Wrong\" }"
@@ -6834,7 +6840,7 @@
    "props": [
     {
      "name": "result",
-     "type": "\"right\" | \"wrong\"",
+     "type": "\"right\" | \"almost\" | \"wrong\"",
      "required": true,
      "description": ""
     },
@@ -7583,9 +7589,21 @@
      "type": "React.ReactNode",
      "required": true,
      "description": "The title."
+    },
+    {
+     "name": "lang",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "mark",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
     }
    ],
-   "also": "<h2>"
+   "also": "ComponentProps<\"h2\"> (without title)"
   },
   {
    "name": "SectionReader",
@@ -7664,6 +7682,19 @@
      "required": false,
      "description": "Ids of the sections already read.",
      "default": "[]"
+    },
+    {
+     "name": "marked",
+     "type": "string[]",
+     "required": false,
+     "description": "Ids of the sections the learner bookmarked; with onMarkedChange each heading carries the toggle.",
+     "default": "[]"
+    },
+    {
+     "name": "onMarkedChange",
+     "type": "(marked: string[]) => void",
+     "required": false,
+     "description": ""
     },
     {
      "name": "labels",
@@ -9241,6 +9272,52 @@
    "also": "<time>"
   }
  ],
+ "timer": [
+  {
+   "name": "Timer",
+   "props": [
+    {
+     "name": "duration",
+     "type": "number",
+     "required": false,
+     "description": "Seconds to count down from, when the Timer keeps the time."
+    },
+    {
+     "name": "remaining",
+     "type": "number",
+     "required": false,
+     "description": "Seconds left, when the app keeps the time."
+    },
+    {
+     "name": "running",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    },
+    {
+     "name": "warnAt",
+     "type": "number",
+     "required": false,
+     "description": "Seconds left when the warning starts.",
+     "default": "300"
+    },
+    {
+     "name": "onTimeUp",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof timerLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"span\"> (without children)"
+  }
+ ],
  "toast": [
   {
    "name": "ToastProvider",
@@ -9713,6 +9790,13 @@
      "required": false,
      "description": "",
      "default": "\"pt-PT\""
+    },
+    {
+     "name": "link",
+     "type": "React.ElementType",
+     "required": false,
+     "description": "The element a word with href renders as: \"a\" or the app's link.",
+     "default": "\"a\""
     },
     {
      "name": "labels",

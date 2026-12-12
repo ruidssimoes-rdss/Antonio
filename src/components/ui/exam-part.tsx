@@ -16,6 +16,8 @@ import { Progress } from "@/components/ui/progress"
 // questions (a QuestionList with upcoming "folded"). locked: a dashed row
 // with its number, name and when it opens. Parts are 40 apart.
 
+const examPartLabels = { name: "Part {n} · {title}", eyebrow: "Part {n} of {of}" }
+
 function ExamPart({
   n,
   of,
@@ -23,6 +25,7 @@ function ExamPart({
   state,
   line,
   passage,
+  labels: labelsProp,
   className,
   children,
   ...props
@@ -33,7 +36,11 @@ function ExamPart({
   state: "done" | "current" | "locked"
   line?: React.ReactNode
   passage?: { title: React.ReactNode; description?: React.ReactNode; paragraphs: string[] }
+  // {n} the part, {of} the parts, {title} its name.
+  labels?: Partial<typeof examPartLabels>
 }) {
+  const fill = (text: string) => text.replace("{n}", String(n)).replace("{of}", String(of)).replace("{title}", title)
+  const labels = { ...examPartLabels, ...labelsProp }
   const [open, setOpen] = React.useState(false)
   const id = React.useId()
 
@@ -49,7 +56,7 @@ function ExamPart({
         >
           <CheckIcon className="size-4 text-success-ink" />
           <span className="flex flex-1 flex-col">
-            <span className="text-sm font-medium text-foreground">Part {n} · {title}</span>
+            <span className="text-sm font-medium text-foreground">{fill(labels.name)}</span>
             {line && <span className="text-xs text-muted-foreground">{line}</span>}
           </span>
           <ChevronDownIcon className={cn("size-4 text-muted-foreground transition-transform duration-quick motion-reduce:transition-none", open && "rotate-180")} />
@@ -63,7 +70,7 @@ function ExamPart({
       <section data-slot="exam-part" data-state="locked" className={cn("flex items-center gap-3 rounded-lg border border-dashed px-4 py-3", className)} {...props}>
         <LockIcon className="size-4 text-muted-foreground" />
         <div className="flex flex-1 flex-col">
-          <h2 className="text-sm font-medium text-foreground">Part {n} · {title}</h2>
+          <h2 className="text-sm font-medium text-foreground">{fill(labels.name)}</h2>
           {line && <p className="text-xs text-muted-foreground">{line}</p>}
         </div>
       </section>
@@ -72,7 +79,7 @@ function ExamPart({
   return (
     <section data-slot="exam-part" data-state="current" aria-current="step" className={cn("flex flex-col gap-4", className)} {...props}>
       <div className="flex flex-col gap-1">
-        <p className="text-xs font-medium text-muted-foreground">Part {n} of {of}</p>
+        <p className="text-xs font-medium text-muted-foreground">{fill(labels.eyebrow)}</p>
         <h2 className="text-base font-medium text-foreground">{title}</h2>
       </div>
       {passage && (

@@ -9505,7 +9505,7 @@
     "--field-paper",
     "--primary"
    ],
-   "size": 2024,
+   "size": 2132,
    "synonyms": [],
    "intents": [
     "open a lesson or chapter with a wide cover card",
@@ -9623,7 +9623,7 @@
    ],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 2636,
+   "size": 2749,
    "synonyms": [],
    "intents": [
     "quiz questions on one scrolling page",
@@ -9681,7 +9681,7 @@
    ],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 1724,
+   "size": 1862,
    "synonyms": [],
    "intents": [
     "exam split into parts with a reading passage"
@@ -9745,7 +9745,7 @@
     "--text-reading",
     "--text-reading--line-height"
    ],
-   "size": 3612,
+   "size": 4165,
    "synonyms": [],
    "intents": [
     "read a lesson as scroll pages or grid"
@@ -9855,7 +9855,7 @@
    ],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 1337,
+   "size": 1638,
    "synonyms": [],
    "intents": [
     "vocabulary list with learning status",
@@ -9905,7 +9905,7 @@
    ],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 1421,
+   "size": 1573,
    "synonyms": [],
    "intents": [
     "verb conjugation table by tense"
@@ -10073,7 +10073,7 @@
    ],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 2418,
+   "size": 2411,
    "synonyms": [],
    "intents": [
     "type an answer and check it",
@@ -10180,7 +10180,7 @@
    ],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 1810,
+   "size": 1801,
    "synonyms": [],
    "intents": [
     "build a sentence from word tiles"
@@ -10191,6 +10191,46 @@
    "added": {
     "date": "2026-12-12",
     "release": "3.21.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "timer",
+   "name": "Timer",
+   "line": "The time left on a test, small enough for a Toolbar: counting down, paused, the last minutes and time up.",
+   "short": "The time left on a test",
+   "path": "/library/timer",
+   "status": "experimental",
+   "job": "Feedback",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/timer.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "exam"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1456,
+   "synonyms": [],
+   "intents": [
+    "show the time left on a timed test"
+   ],
+   "notFor": [],
+   "a11y": "The clock is role timer and stays quiet; a polite line says when the last minutes start and when time is up.",
+   "since": "3.22.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.22.0"
    }
   },
   {
@@ -12684,6 +12724,10 @@
     {
      "kind": "piece",
      "slug": "text"
+    },
+    {
+     "kind": "piece",
+     "slug": "timer"
     },
     {
      "kind": "piece",

@@ -2564,6 +2564,7 @@
   },
   "exam-part.tsx": {
     "ExamPart": [
+      "labels",
       "line",
       "n",
       "of",
@@ -4113,6 +4114,8 @@
   },
   "section-reader.tsx": {
     "SectionHeading": [
+      "lang",
+      "mark",
       "n",
       "title"
     ],
@@ -4124,6 +4127,8 @@
       "head",
       "intro",
       "labels",
+      "marked",
+      "onMarkedChange",
       "onPageChange",
       "onViewChange",
       "page",
@@ -4779,6 +4784,17 @@
     "TimelineTime": [],
     "TimelineTitle": []
   },
+  "timer.tsx": {
+    "Timer": [
+      "duration",
+      "labels",
+      "onTimeUp",
+      "remaining",
+      "running",
+      "warnAt"
+    ],
+    "timerLabels": null
+  },
   "toast.tsx": {
     "createToastManager": null,
     "toast": null,
@@ -5088,6 +5104,7 @@
     "WordList": [
       "labels",
       "lang",
+      "link",
       "onListen",
       "words"
     ],

@@ -35,6 +35,7 @@ function FormsTable({
   defaultSet,
   onListen,
   label = "Forms",
+  // {form} is replaced with the form, so each button is named after it.
   listenLabel = "Listen to {form}",
   className,
 }: {
@@ -77,9 +78,18 @@ function FormsTable({
         </table>
       </div>
       <div className="flex flex-col gap-4 @min-[35rem]:hidden">
-        <SegmentedControl value={shown} onValueChange={setShown} aria-label={label} fullWidth>
-          {sets.map((s) => <SegmentedControlItem key={s.name} value={s.name}>{s.name}</SegmentedControlItem>)}
-        </SegmentedControl>
+        {/* Up to four sets share the width; more scroll sideways at their own width. */}
+        <div className="overflow-x-auto [scrollbar-width:none]">
+          <SegmentedControl
+            value={shown}
+            onValueChange={setShown}
+            aria-label={label}
+            fullWidth={sets.length <= 4}
+            className={cn(sets.length > 4 && "w-max auto-cols-max")}
+          >
+            {sets.map((s) => <SegmentedControlItem key={s.name} value={s.name} className={cn(sets.length > 4 && "px-3")}>{s.name}</SegmentedControlItem>)}
+          </SegmentedControl>
+        </div>
         <ul className="flex flex-col border-b">
           {persons.map((person, at) => (
             <li key={person} className="flex items-center gap-4 border-t py-3">

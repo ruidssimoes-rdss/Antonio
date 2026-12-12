@@ -14,9 +14,12 @@ import { Button } from "@/components/ui/button"
 // SentenceList is the same rule look for sentences: the sentence in ink,
 // its translation under it in grey, listen at the end. lang marks the
 // language the words are in, so a screen reader says them in it.
+// A word with href opens its own page: the word is the link, stretched over
+// the row (the row takes the page hover), and listen stays its own button.
+// Pass link for the app's own link component.
 
 type WordListStatus = "new" | "learning" | "known"
-type WordListItem = { term: string; meaning: React.ReactNode; kind?: string; status?: WordListStatus }
+type WordListItem = { term: string; meaning: React.ReactNode; kind?: string; status?: WordListStatus; href?: string }
 
 const statusTone = { new: "neutral", learning: "info", known: "success" } as const
 const wordListLabels = { new: "New", learning: "Learning", known: "Known", listen: "Listen to {term}" }
@@ -25,6 +28,7 @@ function WordList({
   words,
   onListen,
   lang = "pt-PT",
+  link: Link = "a",
   labels: labelsProp,
   className,
   ...props
@@ -32,16 +36,28 @@ function WordList({
   words: WordListItem[]
   onListen?: (term: string) => void
   lang?: string
+  // The element a word with href renders as: "a" or the app's link.
+  link?: React.ElementType
   labels?: Partial<typeof wordListLabels>
 }) {
   const labels = { ...wordListLabels, ...labelsProp }
   return (
     <ul data-slot="word-list" className={cn("flex flex-col border-b", className)} {...props}>
       {words.map((word) => (
-        <li key={word.term} className="flex items-center gap-4 border-t py-3">
+        <li key={word.term} className={cn("flex items-center gap-4 border-t py-3", word.href && "relative transition-colors duration-quick hover:bg-muted motion-reduce:transition-none")}>
           <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-4">
             <div className="flex items-baseline gap-2 sm:w-48 sm:shrink-0">
-              <span lang={lang} className="text-base font-medium text-foreground">{word.term}</span>
+              {word.href ? (
+                <Link
+                  href={word.href}
+                  lang={lang}
+                  className="text-base font-medium text-foreground outline-none after:absolute after:inset-0 focus-visible:after:ring-3 focus-visible:after:ring-ring/50"
+                >
+                  {word.term}
+                </Link>
+              ) : (
+                <span lang={lang} className="text-base font-medium text-foreground">{word.term}</span>
+              )}
               {word.kind && <span className="text-xs text-muted-foreground">{word.kind}</span>}
             </div>
             <span className="text-sm text-muted-foreground sm:flex-1">{word.meaning}</span>
@@ -50,7 +66,7 @@ function WordList({
             {word.status && <Badge look="status" tone={statusTone[word.status]}>{labels[word.status]}</Badge>}
           </div>
           {onListen ? (
-            <Button variant="ghost" size="icon" aria-label={labels.listen.replace("{term}", word.term)} onClick={() => onListen(word.term)}>
+            <Button variant="ghost" size="icon" className="relative" aria-label={labels.listen.replace("{term}", word.term)} onClick={() => onListen(word.term)}>
               <VolumeIcon />
             </Button>
           ) : null}

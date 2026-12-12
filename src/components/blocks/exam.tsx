@@ -2,13 +2,14 @@
 
 import * as React from "react"
 
-import { BookOpenIcon, CircleDotIcon, ClockIcon, CloseIcon, FileTextIcon, HomeIcon, LibraryIcon, PencilIcon, TypeIcon, WavesIcon } from "@/components/icons"
+import { BookOpenIcon, CircleDotIcon, CloseIcon, FileTextIcon, HomeIcon, LibraryIcon, PencilIcon, TypeIcon, WavesIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { CourseFrame, type CourseFrameSidebar } from "@/components/ui/course-frame"
 import { ExamPart } from "@/components/ui/exam-part"
 import { Question, QuestionList } from "@/components/ui/question"
 import { RadioGroup, RadioGroupCard } from "@/components/ui/radio-group"
 import { Text } from "@/components/ui/text"
+import { Timer } from "@/components/ui/timer"
 import { ToolbarButton, ToolbarSeparator } from "@/components/ui/toolbar"
 
 // Exam: every part on one scrolling page. The part handed in folds to a
@@ -43,9 +44,7 @@ function ExamBlock({ state = "exam" }: { state?: string }) {
         <>
           <ToolbarButton><CloseIcon /><span className="max-sm:hidden">Leave</span></ToolbarButton>
           <ToolbarSeparator />
-          <Text inline variant="strong" role="timer" aria-label="Time left 18 minutes" className="flex items-center gap-1.5 px-2 whitespace-nowrap">
-            <ClockIcon className="size-4" />18:42
-          </Text>
+          <Timer remaining={18 * 60 + 42} />
           <ToolbarSeparator />
           <ToolbarButton size="icon" aria-label="Marked questions"><CircleDotIcon /></ToolbarButton>
           <Button className="ms-1">Hand in</Button>
