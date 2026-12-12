@@ -16,7 +16,7 @@
 //   4. The breadcrumb stays on one line, and no visible title in the panel: the breadcrumb names the page (rule 13).
 //   5. No text cut off without an ellipsis, outside a piece's own demo.
 //   6. Every button and link has a name.
-//   7. No broken pictures and no errors in the console.
+//   7. No broken pictures and no errors or warnings in the console.
 //   8. Previous and next span the content: the next link ends on the right
 //      edge of the widest block on the page, not part way across.
 //   9. One main landmark, at the top level, and landmarks named apart (axe's
@@ -31,6 +31,10 @@
 //      trigger at once, so a quick Enter runs nothing; Replay on each Motion
 //      page moves something on the stage within 1.5s; a Paged Reader page
 //      that scrolls fades its foot while more sits below (no half line).
+//  12. A piece page: its Use notes show code as code (no raw backticks), the
+//      Show code row's buttons are 24px or more, the top row's controls take
+//      focus left to right, and a demo's stand-in link (href "#") does not
+//      move the page.
 // And, at 1440, what the site's frame does:
 //   - the sidebar's text reads at 4.5:1 in Day and Night (axe color-contrast);
 //   - Search opens empty every time, shows Recent after a pick, finds pages,
@@ -202,6 +206,22 @@ function probe() {
       if (toggle && toggle.getAttribute("aria-checked") !== "true") problems.push("the stage's Reduced motion switch reads off while the system asks for reduced motion")
     }
   }
+  for (const note of document.querySelectorAll("[data-slot=piece-use]")) {
+    if (note.textContent.includes("`")) problems.push(`a Use note shows a raw backtick: "${note.textContent.trim().slice(0, 40)}"`)
+  }
+  for (const control of document.querySelectorAll("[data-slot=show-code] :is(button, a)")) {
+    const box = control.getBoundingClientRect()
+    if (shown(control) && (box.width < 24 || box.height < 24)) problems.push(`a Show code button under 24px (${Math.round(box.width)}x${Math.round(box.height)}): ${name(control)}`)
+  }
+  const row = [...document.querySelectorAll("[data-slot=piece-actions] :is(button, a[href], [tabindex]:not([tabindex='-1']))")].filter(shown)
+  for (let i = 1; i < row.length; i++) {
+    const before = row[i - 1].getBoundingClientRect()
+    const box = row[i].getBoundingClientRect()
+    if (Math.abs(box.top - before.top) < 4 && box.left < before.left) {
+      problems.push(`the top row's focus runs right to left: ${name(row[i - 1])} before ${name(row[i])}`)
+      break
+    }
+  }
   return [...new Set(problems)]
 }
 
@@ -262,6 +282,19 @@ async function interactions(browser) {
   }
   await context.close()
   return found
+}
+
+// Runs in the page: clicks each stand-in link (href "#") in the demo showing
+// and reports the ones that let the page jump.
+function standIns() {
+  const moved = []
+  for (const link of document.querySelectorAll("[data-demo-stage] a[href='#']")) {
+    const box = link.getBoundingClientRect()
+    if (box.width < 1 || box.height < 1) continue
+    if (link.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }))) moved.push(`a demo link to "#" moves the page: "${link.textContent.trim().slice(0, 30)}"`)
+  }
+  if (location.href.endsWith("#")) moved.push(`a demo link left "#" in the address`)
+  return [...new Set(moved)]
 }
 
 // Settled: fonts in, the tiles' previews loaded (they load as they come into
@@ -406,8 +439,9 @@ if (!updating) {
       Array.from({ length: 4 }, async () => {
         const page = await context.newPage()
         const errors = []
-        page.on("pageerror", (error) => errors.push(String(error.message ?? error).slice(0, 120)))
-        page.on("console", (message) => message.type() === "error" && errors.push(message.text().slice(0, 120)))
+        page.on("pageerror", (error) => errors.push(`error: ${String(error.message ?? error).slice(0, 120)}`))
+        // A graphics driver's own notes (software drawing in CI) are not the site's.
+        page.on("console", (message) => ["error", "warning"].includes(message.type()) && !message.text().includes("GL Driver Message") && errors.push(`${message.type()}: ${message.text().slice(0, 120)}`))
         for (let path = queue.shift(); path; path = queue.shift()) {
           errors.length = 0
           const response = await page.goto(base + path, { waitUntil: "load" })
@@ -416,7 +450,8 @@ if (!updating) {
             continue
           }
           await settle(page)
-          const problems = [...(await page.evaluate(probe)), ...errors.map((error) => `console error: ${error}`)]
+          const problems = [...(await page.evaluate(probe)), ...errors.map((error) => `console ${error}`)]
+          if (path.startsWith("/library/")) problems.push(...(await page.evaluate(standIns)))
           if (!look.isMobile) problems.push(...(await axe(page, { runOnly: ["landmark-main-is-top-level", "landmark-unique"] })))
           for (const problem of problems) failures.push(`${path} (${look.label}): ${problem}`)
         }

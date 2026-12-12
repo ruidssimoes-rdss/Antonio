@@ -61,6 +61,7 @@ function PieceView({
 }) {
   const router = useRouter()
   const [actions, setActions] = useState<HTMLElement | null>(null)
+  const [lead, setLead] = useState<HTMLElement | null>(null)
 
   // Option (Alt) with the left and right arrows walks the nav order,
   // except while typing, where those keys move the caret by word.
@@ -96,17 +97,24 @@ function PieceView({
         ) : (
           <h1 className="sr-only">{name}</h1>
         )}
+        {/* Two slots, so the keys move through the row as it reads: the
+            stage's own controls (the widths, the demo) first, on the left,
+            then Copy prompt and Install. */}
         <div
-          ref={setActions}
           data-slot="piece-actions"
-          className="@container/page-header mb-3 flex min-h-7 min-w-0 flex-wrap items-center justify-end gap-2 [&_.order-first]:mr-auto [&_.order-first]:border-r-0"
-        />
+          className="@container/page-header mb-3 flex min-h-7 min-w-0 flex-wrap items-center justify-end gap-2 [&_[data-slot=stage-controls]]:mr-auto"
+        >
+          <div ref={setLead} className="contents" />
+          <div ref={setActions} className="contents" />
+        </div>
         <TopRowSlot.Provider value={actions}>
           <PageActions prompt={prompt} install={install} />
 
-          <Workbench tall={tall} defaultWidth={defaultWidth}>
-            {children}
-          </Workbench>
+          <TopRowSlot.Provider value={lead}>
+            <Workbench tall={tall} defaultWidth={defaultWidth}>
+              {children}
+            </Workbench>
+          </TopRowSlot.Provider>
 
           {bottom ?? (
             <>
