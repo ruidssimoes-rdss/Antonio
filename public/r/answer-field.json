@@ -22,11 +22,11 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.20.0",
+    "release": "3.21.0",
     "changes": [
       {
         "date": "2026-12-12",
-        "version": "3.20.0",
+        "version": "3.21.0",
         "kind": "New",
         "text": "a typed answer with Check. Case, spaces and end punctuation never count, `accept` takes other right answers, and a miss only on accents shows as almost with the letters to fix underlined. `AnswerScene` sets up a reply; `markAnswer` is exported."
       }

@@ -22,11 +22,11 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.20.0",
+    "release": "3.21.0",
     "changes": [
       {
         "date": "2026-12-12",
-        "version": "3.20.0",
+        "version": "3.21.0",
         "kind": "New",
         "text": "one short recording in a framed row with play, progress, a 0.75x take and play again. Plays `src` itself, or calls `onPlay` for text to speech."
       }

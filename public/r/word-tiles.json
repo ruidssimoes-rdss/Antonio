@@ -21,11 +21,11 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.20.0",
+    "release": "3.21.0",
     "changes": [
       {
         "date": "2026-12-12",
-        "version": "3.20.0",
+        "version": "3.21.0",
         "kind": "New",
         "text": "build a sentence from sorted words with distractors, marked like Answer Field."
       }

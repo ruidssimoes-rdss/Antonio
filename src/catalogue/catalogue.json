@@ -10081,10 +10081,10 @@
    ],
    "notFor": [],
    "a11y": "A form, so Enter checks. The field is labelled and points at the result with aria-describedby; a wrong answer sets aria-invalid. Answer Scene's line is a quote with its language set.",
-   "since": "3.20.0",
+   "since": "3.21.0",
    "added": {
     "date": "2026-12-12",
-    "release": "3.20.0"
+    "release": "3.21.0"
    }
   },
   {
@@ -10134,10 +10134,10 @@
    ],
    "notFor": [],
    "a11y": "Play names itself Play or Pause, the slower take is a toggle with aria-pressed and the Progress line is labelled.",
-   "since": "3.20.0",
+   "since": "3.21.0",
    "added": {
     "date": "2026-12-12",
-    "release": "3.20.0"
+    "release": "3.21.0"
    }
   },
   {
@@ -10187,10 +10187,10 @@
    ],
    "notFor": [],
    "a11y": "The sentence and the tray are labelled groups of buttons with their language set; a used word leaves the tray's tab order.",
-   "since": "3.20.0",
+   "since": "3.21.0",
    "added": {
     "date": "2026-12-12",
-    "release": "3.20.0"
+    "release": "3.21.0"
    }
   },
   {

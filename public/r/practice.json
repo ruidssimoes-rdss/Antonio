@@ -25,11 +25,11 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "3.20.0",
+    "release": "3.21.0",
     "changes": [
       {
         "date": "2026-12-12",
-        "version": "3.20.0",
+        "version": "3.21.0",
         "kind": "Updated",
         "text": "a Language state with write, reply, listen and write, and build the sentence; the waiting questions use Answer Field and Listen Player."
       },

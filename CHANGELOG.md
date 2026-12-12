@@ -2,7 +2,7 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
-## 3.20.0
+## 3.21.0
 
 12 December 2026
 
