@@ -121,6 +121,10 @@ const longRead = (kind: MarkKind, pages: string[]): Mark[] =>
 const learning = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-12", release: "3.19.0" }))
 
+// The answer pieces, 12 Dec 2026.
+const answers = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-12", release: "3.21.0" }))
+
 // The filing system, 11 Dec 2026: the Catalogue and the packs.
 const filing = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-11", release: "3.11.0" }))
@@ -300,6 +304,9 @@ const marks: Mark[] = [
   ...solvedTints("updated", ["foundations/colour", "library/badge"]),
   // 3.19.0: the Learning pack.
   ...learning("new", ["library/course-frame", "library/intro-card", "library/stat-row", "library/question", "library/exam-part", "library/section-reader", "library/word-card", "library/word-list", "library/forms-table", "library/course-outline", "library/flashcard", "blocks/course-home", "blocks/chapter", "blocks/lesson", "blocks/practice", "blocks/exam", "blocks/results", "blocks/verb-forms", "blocks/words", "blocks/word", "blocks/flashcards"]),
+  // 3.21.0: Answer Field, Listen Player, Word Tiles; Practice's Language state.
+  ...answers("new", ["library/answer-field", "library/listen-player", "library/word-tiles"]),
+  ...answers("updated", ["blocks/practice"]),
   ...sitePass("updated", ["library/rating", "blocks/site-hero", "library/calendar", "library/date-picker", "library/error-state", "library/chart", "library/paged-reader", "library/label", "library/menu", "library/app-shell"]),
 ]
 

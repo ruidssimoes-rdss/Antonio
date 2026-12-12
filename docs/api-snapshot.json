@@ -167,6 +167,33 @@
     ],
     "AnimatedIconName": null
   },
+  "answer-field.tsx": {
+    "AnswerField": [
+      "accept",
+      "answer",
+      "checked",
+      "className",
+      "defaultChecked",
+      "defaultValue",
+      "labels",
+      "lang",
+      "onCheckedChange",
+      "onResult",
+      "onValueChange",
+      "value",
+      "why"
+    ],
+    "AnswerMark": null,
+    "AnswerScene": [
+      "className",
+      "lang",
+      "line",
+      "listenLabel",
+      "onListen",
+      "scene"
+    ],
+    "markAnswer": null
+  },
   "app-shell.tsx": {
     "AppShell": [
       "aside",
@@ -3050,6 +3077,21 @@
       "variant"
     ]
   },
+  "listen-player.tsx": {
+    "ListenPlayer": [
+      "className",
+      "duration",
+      "labels",
+      "onPause",
+      "onPlay",
+      "onSlowerChange",
+      "playing",
+      "slowRate",
+      "slower",
+      "src",
+      "value"
+    ]
+  },
   "marker.tsx": {
     "Marker": [
       "render",
@@ -5052,5 +5094,24 @@
     "WordListItem": null,
     "wordListLabels": null,
     "WordListStatus": null
+  },
+  "word-tiles.tsx": {
+    "WordTiles": [
+      "accept",
+      "answer",
+      "checked",
+      "className",
+      "defaultChecked",
+      "defaultValue",
+      "distractors",
+      "labels",
+      "lang",
+      "onCheckedChange",
+      "onResult",
+      "onValueChange",
+      "tiles",
+      "value",
+      "why"
+    ]
   }
 }

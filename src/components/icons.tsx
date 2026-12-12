@@ -816,6 +816,15 @@ function PaperclipIcon(props: IconProps) {
   )
 }
 
+function PauseIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="2.5" height="9.5" x="4.25" y="3.25" className="if" rx=".75" />
+      <rect width="2.5" height="9.5" x="9.25" y="3.25" className="if" rx=".75" />
+    </Icon>
+  )
+}
+
 function PencilIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1194,6 +1203,7 @@ export {
   PaletteIcon,
   PanelLeftIcon,
   PaperclipIcon,
+  PauseIcon,
   PencilIcon,
   PlayIcon,
   PlusIcon,

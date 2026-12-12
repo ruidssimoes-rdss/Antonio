@@ -329,6 +329,137 @@
    "also": "ComponentProps<\"svg\"> (without children)"
   }
  ],
+ "answer-field": [
+  {
+   "name": "AnswerField",
+   "props": [
+    {
+     "name": "answer",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "accept",
+     "type": "string[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "why",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Why the answer is what it is: shown once checked."
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "required": false,
+     "description": "The value it starts with, when you do not control it.",
+     "default": "\"\""
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "checked",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultChecked",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "onCheckedChange",
+     "type": "(checked: boolean) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onResult",
+     "type": "(mark: AnswerMark, value: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "lang",
+     "type": "string",
+     "required": false,
+     "description": "The language the learner types in, for spelling and voice input."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof defaultLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "AnswerScene",
+   "props": [
+    {
+     "name": "scene",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Who says it and what the learner should answer, in their own language."
+    },
+    {
+     "name": "line",
+     "type": "string",
+     "required": true,
+     "description": "The line being answered, in the language being learnt."
+    },
+    {
+     "name": "lang",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onListen",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "listenLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Listen\""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
  "app-shell": [
   {
    "name": "AppShellAsidePanel",
@@ -4946,6 +5077,81 @@
    "also": "useRender.ComponentProps<\"a\">"
   }
  ],
+ "listen-player": [
+  {
+   "name": "ListenPlayer",
+   "props": [
+    {
+     "name": "src",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "playing",
+     "type": "boolean",
+     "required": false,
+     "description": "Without src: the app says whether it plays, how far (0 to 100) and how long."
+    },
+    {
+     "name": "value",
+     "type": "number",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "duration",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onPlay",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onPause",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "slower",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onSlowerChange",
+     "type": "(slower: boolean) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "slowRate",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "0.75"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof defaultLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
  "marker": [
   {
    "name": "Marker",
@@ -9548,6 +9754,107 @@
     }
    ],
    "also": "ComponentProps<\"ul\"> (without children)"
+  }
+ ],
+ "word-tiles": [
+  {
+   "name": "WordTiles",
+   "props": [
+    {
+     "name": "tiles",
+     "type": "string[]",
+     "required": true,
+     "description": "The words of the answer, in any order."
+    },
+    {
+     "name": "distractors",
+     "type": "string[]",
+     "required": false,
+     "description": "",
+     "default": "[]"
+    },
+    {
+     "name": "answer",
+     "type": "string",
+     "required": false,
+     "description": "The sentence as it should read once the tiles are joined."
+    },
+    {
+     "name": "accept",
+     "type": "string[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "why",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "number[]",
+     "required": false,
+     "description": "The sentence so far, as indexes into the sorted words."
+    },
+    {
+     "name": "defaultValue",
+     "type": "number[]",
+     "required": false,
+     "description": "The value it starts with, when you do not control it.",
+     "default": "[]"
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: number[]) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "checked",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultChecked",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "onCheckedChange",
+     "type": "(checked: boolean) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onResult",
+     "type": "(mark: AnswerMark, sentence: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "lang",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof defaultLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
   }
  ]
 }

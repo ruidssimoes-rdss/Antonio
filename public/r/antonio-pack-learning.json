@@ -5,6 +5,7 @@
   "description": "Courses and lessons: openings, lessons in three views, practice, exams, results and words to learn. Every piece and block in António's Learning pack, with the theme.",
   "registryDependencies": [
     "@antonio/antonio-theme",
+    "@antonio/answer-field",
     "@antonio/chapter",
     "@antonio/course-frame",
     "@antonio/course-home",
@@ -16,6 +17,7 @@
     "@antonio/forms-table",
     "@antonio/intro-card",
     "@antonio/lesson",
+    "@antonio/listen-player",
     "@antonio/practice",
     "@antonio/question",
     "@antonio/results",
@@ -25,11 +27,12 @@
     "@antonio/word",
     "@antonio/word-card",
     "@antonio/word-list",
+    "@antonio/word-tiles",
     "@antonio/words"
   ],
   "type": "registry:item",
   "meta": {
-    "release": "3.20.0",
+    "release": "3.21.0",
     "changes": [
       {
         "date": "2026-12-12",

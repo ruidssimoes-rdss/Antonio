@@ -675,10 +675,12 @@ const blocks: Block[] = [
     Block: PracticeBlock as ComponentType<BlockProps>,
     states: [
       { value: "practice", label: "Practice" },
+      { value: "language", label: "Language" },
       { value: "sidebar", label: "With sidebar" }
     ],
     use: [
       "Parts: Course Frame with a Toolbar at the foot (End, the score so far, listen), a Question List: answered questions folded with a tick or a cross, the open one with a fill the gap, the ones to come dimmed.",
+      "The Language state shows a language course's kinds: write it (Answer Field), reply to a line (Answer Scene and Answer Field), listen and write (Listen Player) and build the sentence (Word Tiles).",
       "Practice after a lesson, a quiz, a check for understanding."
     ],
   },

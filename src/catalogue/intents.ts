@@ -218,6 +218,9 @@ const intents: Record<string, Intents> = {
   "piece/forms-table": { intents: ["verb conjugation table by tense"] },
   "piece/course-outline": { intents: ["course outline of lessons with progress"] },
   "piece/flashcard": { intents: ["flashcard to recall a word"] },
+  "piece/answer-field": { intents: ["type an answer and check it", "translate a sentence and mark it"] },
+  "piece/listen-player": { intents: ["play a short audio clip to listen and write"] },
+  "piece/word-tiles": { intents: ["build a sentence from word tiles"] },
 
   // Conversation
   "piece/message": { intents: ["show a chat message", "one turn in a conversation"] },

@@ -6,6 +6,7 @@
     "alert",
     "alert-dialog",
     "animated-icon",
+    "answer-field",
     "app-shell",
     "aspect-ratio",
     "attachment",
@@ -72,6 +73,7 @@
     "kbd",
     "label",
     "lightbox",
+    "listen-player",
     "link",
     "marker",
     "menu",
@@ -133,6 +135,7 @@
     "trace",
     "tree-view",
     "truncate",
+    "word-tiles",
     "word-card",
     "word-list"
   ],

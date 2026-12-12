@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "word-tiles",
+  "title": "Word Tiles",
+  "description": "Build a sentence from words in a tray, with a few that do not belong; Check marks it.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/answer-field",
+    "@antonio/button",
+    "@antonio/question"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/word-tiles.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { QuestionFeedback } from \"@/components/ui/question\"\nimport { markAnswer, type AnswerMark } from \"@/components/ui/answer-field\"\n\n// Word Tiles: build a sentence from words. The sentence sits in a framed\n// box (dashed while empty), the words to pick from in a muted tray under it,\n// with a few that do not belong. Tap a word to add it to the end, tap it in\n// the sentence to send it back; its place in the tray stays, so nothing\n// jumps. Check marks it like Answer Field (accents count as \"almost\"), and\n// the box takes the result's tint. Words come in sorted, so the order never\n// gives the answer away.\n\nconst defaultLabels = {\n  check: \"Check\",\n  clear: \"Clear\",\n  empty: \"Tap the words in order\",\n  sentence: \"Your sentence\",\n  words: \"Words\",\n  right: \"Right.\",\n  almost: \"Almost.\",\n  wrong: \"Not quite.\",\n  answerIs: \"It is:\",\n}\n\nfunction WordTiles({\n  tiles,\n  distractors = [],\n  answer,\n  accept,\n  why,\n  value: valueProp,\n  defaultValue = [],\n  onValueChange,\n  checked: checkedProp,\n  defaultChecked = false,\n  onCheckedChange,\n  onResult,\n  lang,\n  labels: labelsProp,\n  className,\n}: {\n  // The words of the answer, in any order.\n  tiles: string[]\n  distractors?: string[]\n  // The sentence as it should read once the tiles are joined.\n  answer?: string\n  accept?: string[]\n  why?: React.ReactNode\n  // The sentence so far, as indexes into the sorted words.\n  value?: number[]\n  defaultValue?: number[]\n  onValueChange?: (value: number[]) => void\n  checked?: boolean\n  defaultChecked?: boolean\n  onCheckedChange?: (checked: boolean) => void\n  onResult?: (mark: AnswerMark, sentence: string) => void\n  lang?: string\n  labels?: Partial<typeof defaultLabels>\n  className?: string\n}) {\n  const labels = { ...defaultLabels, ...labelsProp }\n  const words = React.useMemo(\n    () => [...tiles, ...distractors].sort((a, b) => a.localeCompare(b, lang)),\n    [tiles, distractors, lang]\n  )\n  const [valueState, setValueState] = React.useState(defaultValue)\n  const [checkedState, setCheckedState] = React.useState(defaultChecked)\n  const built = valueProp ?? valueState\n  const checked = checkedProp ?? checkedState\n  const target = answer ?? tiles.join(\" \")\n  const sentence = built.map((at) => words[at]).join(\" \")\n  const mark = checked ? markAnswer(sentence, target, accept) : undefined\n\n  const setBuilt = (next: number[]) => {\n    if (valueProp === undefined) setValueState(next)\n    onValueChange?.(next)\n  }\n  const check = () => {\n    if (!built.length || checked) return\n    if (checkedProp === undefined) setCheckedState(true)\n    onCheckedChange?.(true)\n    onResult?.(markAnswer(sentence, target, accept), sentence)\n  }\n\n  return (\n    <div data-slot=\"word-tiles\" data-mark={mark} className={cn(\"flex flex-col gap-4\", className)}>\n      <div\n        role=\"group\"\n        aria-label={labels.sentence}\n        lang={lang}\n        className={cn(\n          \"flex min-h-14 flex-wrap items-center gap-2 rounded-lg border p-2\",\n          !built.length && \"border-dashed\",\n          mark === \"right\" && \"border-success-ink bg-success-subtle\",\n          mark === \"almost\" && \"border-warning-ink bg-warning-subtle\",\n          mark === \"wrong\" && \"border-destructive-ink bg-destructive-subtle\"\n        )}\n      >\n        {built.map((at, place) => (\n          <Button\n            key={`${at}-${place}`}\n            variant=\"outline\"\n            className=\"bg-background\"\n            disabled={checked}\n            onClick={() => setBuilt(built.filter((_, other) => other !== place))}\n          >\n            {words[at]}\n          </Button>\n        ))}\n        {!built.length && <span className=\"px-2 text-sm text-muted-foreground\">{labels.empty}</span>}\n      </div>\n      <div role=\"group\" aria-label={labels.words} lang={lang} className=\"flex flex-wrap gap-2 rounded-lg bg-muted p-2\">\n        {words.map((word, at) => (\n          <Button\n            key={`${word}-${at}`}\n            variant=\"outline\"\n            className={cn(\"bg-background\", built.includes(at) && \"invisible\")}\n            disabled={checked || built.includes(at)}\n            onClick={() => setBuilt([...built, at])}\n          >\n            {word}\n          </Button>\n        ))}\n      </div>\n      {!checked && (\n        <div className=\"flex items-center gap-2\">\n          <Button size=\"lg\" disabled={!built.length} onClick={check}>{labels.check}</Button>\n          <Button variant=\"ghost\" size=\"lg\" disabled={!built.length} onClick={() => setBuilt([])}>{labels.clear}</Button>\n        </div>\n      )}\n      {mark && (\n        <QuestionFeedback result={mark === \"wrong\" ? \"wrong\" : \"right\"} title={labels[mark]}>\n          {mark === \"right\" ? why : <>{labels.answerIs} <span lang={lang} className=\"text-foreground\">{target}</span>{why && <> {why}</>}</>}\n        </QuestionFeedback>\n      )}\n    </div>\n  )\n}\n\nexport { WordTiles }\n",
+      "type": "registry:ui",
+      "target": "@ui/word-tiles.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.21.0",
+    "changes": [
+      {
+        "date": "2026-12-12",
+        "version": "3.21.0",
+        "kind": "New",
+        "text": "build a sentence from sorted words with distractors, marked like Answer Field."
+      }
+    ]
+  }
+}

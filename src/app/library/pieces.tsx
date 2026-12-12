@@ -225,7 +225,10 @@ import {
   CourseFrameDemo,
   CourseOutlineDemo,
   ExamPartDemo,
+  AnswerFieldDemo,
   FlashcardDemo,
+  ListenPlayerDemo,
+  WordTilesDemo,
   FormsTableDemo,
   IntroCardDemo,
   QuestionDemo,
@@ -465,6 +468,34 @@ import { Button } from "@/components/ui/button"
     use: [
       "Only where the rule on the Animated icons Motion page allows: header tabs, tiles as they wake, empty states after an action, result swaps.",
       "One gesture, once, 300ms to 400ms. Reduced motion shows the static icon.",
+    ],
+  },
+  {
+    slug: "answer-field",
+    name: "Answer Field",
+    group: "Inputs",
+    icon: TextInputIcon,
+    description: "A typed answer with Check, marked kindly: right, almost (only the accents) or not quite, with the answer and why.",
+    Demo: AnswerFieldDemo,
+    code: `import { AnswerField, AnswerScene } from "@/components/ui/answer-field"
+
+<AnswerScene
+  scene="A friend on the sand asks what time it is. It is noon."
+  line="Que horas são?"
+  lang="pt-PT"
+  onListen={play}
+/>
+<AnswerField
+  answer="É meio-dia."
+  accept={["É meio dia."]}
+  lang="pt-PT"
+  why="Meio-dia is noon."
+  onResult={(mark) => score(mark)}
+/>`,
+    use: [
+      "Put it inside an open Question. Case, spaces and end punctuation never count; any answer in accept is right.",
+      "A miss only on accents is almost: the answer shows with the letters to fix underlined. markAnswer is exported for the app's own scoring.",
+      "Answer Scene sets up a reply: the scene in the learner's language, the line in a bubble with its own listen button.",
     ],
   },
   {
@@ -2661,6 +2692,21 @@ const items: LightboxItem[] = [
     ],
   },
   {
+    slug: "listen-player",
+    name: "Listen Player",
+    group: "Data and Display",
+    icon: SliderHorizontalIcon,
+    description: "One short recording in a framed row: play, where it is, a slower take and play again.",
+    Demo: ListenPlayerDemo,
+    code: `import { ListenPlayer } from "@/components/ui/listen-player"
+
+<ListenPlayer src="/audio/a-mare-esta-a-subir.mp3" />`,
+    use: [
+      "Give it src and it plays the file itself. With text to speech, leave src out, call onPlay and pass playing, value and duration.",
+      "Put an Answer Field under it for listen and write.",
+    ],
+  },
+  {
     slug: "link",
     name: "Link",
     group: "Navigation",
@@ -4683,6 +4729,26 @@ const files: TreeNode[] = [
       cutRule,
       "TruncateText is the cut alone, without the Tooltip, for text inside a button, a link or Attachment.",
       "Never cut text people must read in full to act, like an error.",
+    ],
+  },
+  {
+    slug: "word-tiles",
+    name: "Word Tiles",
+    group: "Inputs",
+    icon: LabelPillIcon,
+    description: "Build a sentence from words in a tray, with a few that do not belong; Check marks it.",
+    Demo: WordTilesDemo,
+    code: `import { WordTiles } from "@/components/ui/word-tiles"
+
+<WordTiles
+  tiles={["O", "Natal", "é", "em", "dezembro"]}
+  distractors={["no", "está"]}
+  lang="pt-PT"
+  why="Months take em."
+/>`,
+    use: [
+      "The words come sorted, so their order never gives the answer away. Tap a word to add it, tap it in the sentence to send it back.",
+      "Marks like Answer Field: a sentence wrong only on accents is almost.",
     ],
   },
   {
