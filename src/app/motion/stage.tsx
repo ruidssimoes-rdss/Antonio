@@ -52,6 +52,7 @@ function MotionStage({ usedBy, still = false, children }: { usedBy: UsedBy[]; st
     <ReducedMotionScope reduced={reduced}>
       <StageContext value={{ run, reduced }}>
         <div
+          data-motion-stage=""
           data-reduced-motion={reduced ? "" : undefined}
           className="flex flex-col gap-4 [--demo-width:--spacing(160)]"
         >

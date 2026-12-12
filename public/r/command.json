@@ -25,8 +25,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.16.1",
+    "release": "3.17.0",
     "changes": [
+      {
+        "date": "2026-12-12",
+        "version": "3.17.0",
+        "kind": "Fixed",
+        "text": "`CommandDialog`'s hidden title and description sit inside the popup."
+      },
       {
         "date": "2026-12-11",
         "version": "3.16.0",

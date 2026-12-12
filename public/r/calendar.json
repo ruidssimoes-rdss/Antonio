@@ -21,6 +21,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.16.1"
+    "release": "3.17.0",
+    "changes": [
+      {
+        "date": "2026-12-12",
+        "version": "3.17.0",
+        "kind": "Updated",
+        "text": "Weeks start on Monday and dates read the UK way (`en-GB`); the month buttons are named \"Previous month\" and \"Next month\". `locale` and `weekStartsOn` still override."
+      }
+    ]
   }
 }

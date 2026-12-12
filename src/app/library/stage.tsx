@@ -15,8 +15,9 @@ function stageRows(frame: HTMLElement) {
 // A demo row's body. On a stage only the demo showing is mounted: the
 // others keep their tile and name (the switcher reads them) but drop their
 // demo, so a hidden chart does not measure itself at nothing and a hidden
-// canvas does not hold a drawing context. Until the page runs, and off a
-// stage (the bare previews), every row keeps its demo.
+// canvas does not hold a drawing context. Until the page runs, off a stage
+// (the bare previews) and on a Motion stage (its Replay drives every demo
+// under it), every row keeps its demo.
 function RowBody({ className, children }: { className?: string; children: ReactNode }) {
   const active = useContext(StageActive)
   const body = useRef<HTMLDivElement>(null)
@@ -24,7 +25,7 @@ function RowBody({ className, children }: { className?: string; children: ReactN
   useLayoutEffect(() => {
     const row = body.current?.closest<HTMLElement>("[data-slot=demo-row]")
     const frame = row?.closest<HTMLElement>("[data-demo-stage]")
-    if (!row || !frame) return
+    if (!row || !frame || row.closest("[data-motion-stage]")) return
     const at = stageRows(frame).indexOf(row)
     setIndex(at >= 0 ? at : null)
   }, [])

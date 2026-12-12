@@ -36,8 +36,20 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.16.1",
+    "release": "3.17.0",
     "changes": [
+      {
+        "date": "2026-12-12",
+        "version": "3.17.0",
+        "kind": "Updated",
+        "text": "Closed sections in the sidebar and the Search field's label read at full muted grey (4.5:1 or better in Day and Night). The Search key cap reads Ctrl K off a Mac and hides on touch screens (new export `useSearchShortcut`). The top row's tab is left out when it would be empty, and the sidebar scrolls the current page into view after every navigation."
+      },
+      {
+        "date": "2026-12-12",
+        "version": "3.17.0",
+        "kind": "Fixed",
+        "text": "Its panels' ids are unique, so two shells on one page never share one."
+      },
       {
         "date": "2026-12-11",
         "version": "3.16.0",
@@ -97,12 +109,6 @@
         "version": "2.0.0",
         "kind": "Breaking",
         "text": "Strip has a new top bar and a section tree in the sidebar, `224px` wide (was `256px`), folded by default below `1280px`."
-      },
-      {
-        "date": "2026-12-04",
-        "version": "2.0.0",
-        "kind": "New",
-        "text": "A top bar with breadcrumb and centred `⌘K` search, a section tree that folds to an icon rail, and `brand.menu` for actions on the logo."
       }
     ]
   }

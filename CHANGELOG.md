@@ -2,6 +2,26 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.17.0
+
+12 December 2026
+
+### Updated
+
+- **App Shell**: Closed sections in the sidebar and the Search field's label read at full muted grey (4.5:1 or better in Day and Night). The Search key cap reads Ctrl K off a Mac and hides on touch screens (new export `useSearchShortcut`). The top row's tab is left out when it would be empty, and the sidebar scrolls the current page into view after every navigation.
+- **Calendar, Date Picker**: Weeks start on Monday and dates read the UK way (`en-GB`); the month buttons are named "Previous month" and "Next month". `locale` and `weekStartsOn` still override.
+
+### Fixed
+
+- **Rating**: Chosen stars draw solid instead of as outlines, in Rating Display too. Any icon given `fill="currentColor"` fills its filled parts.
+- **Error State**: The page size title sits on a `28px` line, so a title that wraps no longer overlaps itself.
+- **Chart**: Shows the focus ring when Tab lands on it.
+- **Paged Reader**: `continuous` shows at any width and opens on the current page; a page that scrolls fades its foot while more sits below, so no half line shows.
+- **Label**: Dims with its Field when the Field is disabled.
+- **Menu**: Escape hands focus back to the trigger at once, in the dropdown and the menu bar, so a quick Enter no longer runs the highlighted item.
+- **App Shell**: Its panels' ids are unique, so two shells on one page never share one.
+- **Command**: `CommandDialog`'s hidden title and description sit inside the popup.
+
 ## 3.16.1
 
 11 December 2026

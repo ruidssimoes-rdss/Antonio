@@ -137,6 +137,10 @@ const sidebarLook = (kind: MarkKind, pages: string[]): Mark[] =>
 const shellRound2 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-11", release: "3.16.0" }))
 
+// The fixes from the full site pass, 12 Dec 2026, in 3.17.0.
+const sitePass = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-12", release: "3.17.0" }))
+
 // The 3.10.0 review fixes, 10 Dec 2026.
 const review310 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-10", release: "3.10.0" }))
@@ -276,6 +280,10 @@ const marks: Mark[] = [
   ...sidebarLook("updated", ["library/app-shell"]),
   // 3.16.0: the large Command dialog; App Shell tooltips above the tab.
   ...shellRound2("updated", ["library/command"]),
+  // 3.17.0: filled stars, UK calendar, Error State title, Chart focus, Paged
+  // Reader's continuous view, Label in a disabled Field, menus on Escape,
+  // App Shell's sidebar greys.
+  ...sitePass("updated", ["library/rating", "blocks/site-hero", "library/calendar", "library/date-picker", "library/error-state", "library/chart", "library/paged-reader", "library/label", "library/menu", "library/app-shell"]),
 ]
 
 

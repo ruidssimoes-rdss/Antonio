@@ -16,6 +16,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.16.1"
+    "release": "3.17.0",
+    "changes": [
+      {
+        "date": "2026-12-12",
+        "version": "3.17.0",
+        "kind": "Fixed",
+        "text": "Dims with its Field when the Field is disabled."
+      }
+    ]
   }
 }
