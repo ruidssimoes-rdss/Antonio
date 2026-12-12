@@ -2272,6 +2272,151 @@
    "also": "<svg>"
   }
  ],
+ "course-frame": [
+  {
+   "name": "CourseFrame",
+   "props": [
+    {
+     "name": "sidebar",
+     "type": "CourseFrameSidebar",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "back",
+     "type": "{ label: string; href?: string; onClick?: () => void }",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "tools",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "bar",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "barLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Actions\""
+    },
+    {
+     "name": "width",
+     "type": "\"text\" | \"wide\" | \"narrow\"",
+     "required": false,
+     "description": "",
+     "default": "\"text\""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The content."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "CourseHeading",
+   "props": [
+    {
+     "name": "eyebrow",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The title."
+    },
+    {
+     "name": "after",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "line",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "lang",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "CourseSection",
+   "props": [
+    {
+     "name": "title",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The title."
+    },
+    {
+     "name": "note",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "action",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"section\"> (without title)"
+  }
+ ],
+ "course-outline": [
+  {
+   "name": "CourseOutline",
+   "props": [
+    {
+     "name": "items",
+     "type": "CourseOutlineItem[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "doneLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Done\""
+    }
+   ],
+   "also": "ComponentProps<\"ol\"> (without children)"
+  }
+ ],
  "data-table": [
   {
    "name": "DataTable",
@@ -3309,6 +3454,75 @@
    "also": "<p>"
   }
  ],
+ "exam-part": [
+  {
+   "name": "ExamPart",
+   "props": [
+    {
+     "name": "n",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "of",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "The title."
+    },
+    {
+     "name": "state",
+     "type": "\"done\" | \"current\" | \"locked\"",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "line",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "passage",
+     "type": "{ title: React.ReactNode; description?: React.ReactNode; paragraphs: string[] }",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"section\"> (without title)"
+  },
+  {
+   "name": "ExamScoreList",
+   "props": [
+    {
+     "name": "parts",
+     "type": "ExamScore[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "waitingLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Waiting\""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
  "field": [
   {
    "name": "FieldSet",
@@ -3729,6 +3943,77 @@
    "also": ""
   }
  ],
+ "flashcard": [
+  {
+   "name": "Flashcard",
+   "props": [
+    {
+     "name": "term",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "detail",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "meaning",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "example",
+     "type": "{ text: string; translation: React.ReactNode }",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "revealed",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "media",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onListen",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "listenLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Listen to {term}\""
+    },
+    {
+     "name": "lang",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"pt-PT\""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
  "form": [
   {
    "name": "Form",
@@ -3749,6 +4034,71 @@
    "name": "FormActions",
    "props": [],
    "also": "<div>"
+  }
+ ],
+ "forms-table": [
+  {
+   "name": "FormsTable",
+   "props": [
+    {
+     "name": "persons",
+     "type": "string[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "sets",
+     "type": "FormsTableSet[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "stem",
+     "type": "string",
+     "required": false,
+     "description": "The part every form shares; the rest shows in the brand."
+    },
+    {
+     "name": "lang",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"pt-PT\""
+    },
+    {
+     "name": "defaultSet",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onListen",
+     "type": "(form: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label.",
+     "default": "\"Forms\""
+    },
+    {
+     "name": "listenLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Listen to {form}\""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
   }
  ],
  "glass-mark": [
@@ -4283,6 +4633,155 @@
    "name": "InspectorValue",
    "props": [],
    "also": "<div>"
+  }
+ ],
+ "intro-card": [
+  {
+   "name": "IntroCardFloat",
+   "props": [],
+   "also": "ComponentProps<typeof Card>"
+  },
+  {
+   "name": "IntroCard",
+   "props": [
+    {
+     "name": "title",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The title."
+    },
+    {
+     "name": "eyebrow",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "description",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The line under the title."
+    },
+    {
+     "name": "icon",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "aside",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "What floats on the picture: usually an IntroCardFloat."
+    },
+    {
+     "name": "media",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The picture."
+    },
+    {
+     "name": "seed",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "points",
+     "type": "IntroCardPoint[]",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "actions",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "breakout",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "titleAs",
+     "type": "\"h1\" | \"h2\" | \"h3\"",
+     "required": false,
+     "description": "",
+     "default": "\"h1\""
+    }
+   ],
+   "also": "ComponentProps<typeof Card> (without title, children)"
+  },
+  {
+   "name": "IntroCardScore",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "The visible label."
+    },
+    {
+     "name": "score",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "number",
+     "required": true,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "items",
+     "type": "StatRowItem[]",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "IntroCardTerm",
+   "props": [
+    {
+     "name": "term",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "lang",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"pt-PT\""
+    },
+    {
+     "name": "onListen",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "listenLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Listen to {term}\""
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The content."
+    }
+   ],
+   "also": ""
   }
  ],
  "item": [
@@ -5981,6 +6480,174 @@
    "also": "ComponentProps<\"span\"> (without children)"
   }
  ],
+ "question": [
+  {
+   "name": "QuestionList",
+   "props": [
+    {
+     "name": "title",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Without a title there is no head: a review of answers."
+    },
+    {
+     "name": "value",
+     "type": "number",
+     "required": false,
+     "description": "Done so far, 0 to 100."
+    },
+    {
+     "name": "count",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "\"4 of 8\"."
+    },
+    {
+     "name": "upcoming",
+     "type": "QuestionUpcoming",
+     "required": false,
+     "description": "",
+     "default": "\"shown\""
+    },
+    {
+     "name": "sticky",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "true"
+    }
+   ],
+   "also": "ComponentProps<\"section\"> (without title)"
+  },
+  {
+   "name": "Question",
+   "props": [
+    {
+     "name": "n",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "kind",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "prompt",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The question in one line: shown when it is answered or waiting."
+    },
+    {
+     "name": "state",
+     "type": "\"open\" | \"answered\" | \"waiting\"",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "result",
+     "type": "\"right\" | \"wrong\"",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "answer",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "{ right: string; wrong: string }",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them.",
+     "default": "{ right: \"Right\", wrong: \"Wrong\" }"
+    }
+   ],
+   "also": "ComponentProps<\"li\"> (without prompt)"
+  },
+  {
+   "name": "QuestionGap",
+   "props": [
+    {
+     "name": "before",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "after",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "choices",
+     "type": "string[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": false,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "checked",
+     "type": "boolean",
+     "required": false,
+     "description": "Once checked, the right word fills the gap and the other choices rest.",
+     "default": "false"
+    },
+    {
+     "name": "answer",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "QuestionFeedback",
+   "props": [
+    {
+     "name": "result",
+     "type": "\"right\" | \"wrong\"",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": "The title."
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The content."
+    }
+   ],
+   "also": ""
+  }
+ ],
  "questionnaire": [
   {
    "name": "Questionnaire",
@@ -6693,6 +7360,143 @@
     }
    ],
    "also": "ComponentProps<\"input\"> (without type, value, defaultValue)"
+  }
+ ],
+ "section-reader": [
+  {
+   "name": "SectionHeading",
+   "props": [
+    {
+     "name": "n",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The title."
+    }
+   ],
+   "also": "<h2>"
+  },
+  {
+   "name": "SectionReader",
+   "props": [
+    {
+     "name": "sections",
+     "type": "SectionReaderSection[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "intro",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "head",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "tools",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "end",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "view",
+     "type": "SectionReaderView",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "defaultView",
+     "type": "SectionReaderView",
+     "required": false,
+     "description": "",
+     "default": "\"scroll\""
+    },
+    {
+     "name": "onViewChange",
+     "type": "(view: SectionReaderView) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "page",
+     "type": "number",
+     "required": false,
+     "description": "The section shown in Pages and ringed in Grid, from 0."
+    },
+    {
+     "name": "defaultPage",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "0"
+    },
+    {
+     "name": "onPageChange",
+     "type": "(page: number) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "read",
+     "type": "string[]",
+     "required": false,
+     "description": "Ids of the sections already read.",
+     "default": "[]"
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof sectionReaderLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "SectionReaderHead",
+   "props": [
+    {
+     "name": "seed",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "eyebrow",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The title."
+    }
+   ],
+   "also": ""
   }
  ],
  "segmented-control": [
@@ -7566,6 +8370,27 @@
     }
    ],
    "also": "ComponentProps<typeof Card> (without children, look)"
+  }
+ ],
+ "stat-row": [
+  {
+   "name": "StatRow",
+   "props": [
+    {
+     "name": "items",
+     "type": "StatRowItem[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "look",
+     "type": "\"plain\" | \"framed\"",
+     "required": false,
+     "description": "",
+     "default": "\"plain\""
+    }
+   ],
+   "also": "ComponentProps<\"dl\"> (without children)"
   }
  ],
  "status-dot": [
@@ -8625,6 +9450,104 @@
     }
    ],
    "also": "ComponentProps<\"span\"> (without children)"
+  }
+ ],
+ "word-card": [
+  {
+   "name": "WordCard",
+   "props": [
+    {
+     "name": "term",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "meaning",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onListen",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "listenLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Listen to {term}\""
+    }
+   ],
+   "also": "ComponentProps<typeof Card> (without children)"
+  }
+ ],
+ "word-list": [
+  {
+   "name": "WordList",
+   "props": [
+    {
+     "name": "words",
+     "type": "WordListItem[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onListen",
+     "type": "(term: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "lang",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"pt-PT\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof wordListLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"ul\"> (without children)"
+  },
+  {
+   "name": "SentenceList",
+   "props": [
+    {
+     "name": "sentences",
+     "type": "{ text: string; translation: React.ReactNode }[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onListen",
+     "type": "(text: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "lang",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"pt-PT\""
+    },
+    {
+     "name": "listenLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Listen\""
+    }
+   ],
+   "also": "ComponentProps<\"ul\"> (without children)"
   }
  ]
 }

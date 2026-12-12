@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flashcards",
+  "title": "Flashcards",
+  "description": "A review of words due, one card at a time.",
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/button",
+    "@antonio/course-frame",
+    "@antonio/flashcard",
+    "@antonio/progress",
+    "@antonio/text",
+    "@antonio/toolbar"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/flashcards.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { BookOpenIcon, CheckIcon, CloseIcon, FileTextIcon, HomeIcon, LibraryIcon, PencilIcon, RotateCwIcon, TypeIcon, WavesIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { CourseFrame, type CourseFrameSidebar } from \"@/components/ui/course-frame\"\nimport { Flashcard } from \"@/components/ui/flashcard\"\nimport { Progress } from \"@/components/ui/progress\"\nimport { Text } from \"@/components/ui/text\"\nimport { ToolbarButton, ToolbarSeparator } from \"@/components/ui/toolbar\"\n\n// Flashcards: a review of the words due, one card at a time. A head with\n// End, a Progress line and the count; the Flashcard on its pile; a line of\n// advice under it. The Toolbar at the foot holds Show meaning, then, once\n// the meaning shows, Again, Hard and Got it. The sidebar state shows it in\n// Course Frame's sidebar.\n\nconst sidebar: CourseFrameSidebar = {\n  brand: { name: \"Maré\", logo: <WavesIcon /> },\n  navLabel: \"Course\",\n  nav: [\n    { label: \"Home\", icon: HomeIcon, href: \"#\" },\n    { label: \"Lessons\", icon: BookOpenIcon, href: \"#\", group: \"Course\" },\n    { label: \"Practice\", icon: PencilIcon, href: \"#\", active: true, group: \"Course\", count: \"3\" },\n    { label: \"Exams\", icon: FileTextIcon, href: \"#\", group: \"Course\" },\n    { label: \"Verb forms\", icon: TypeIcon, href: \"#\", group: \"Library\" },\n    { label: \"Words\", icon: LibraryIcon, href: \"#\", group: \"Library\", count: \"48\" },\n  ],\n  settings: { label: \"Settings\", href: \"#\" },\n  trail: \"Practice / Words due\",\n}\n\nfunction FlashcardsBlock({ state = \"front\", onStateChange }: { state?: string; onStateChange?: (state: string) => void }) {\n  const [revealed, setRevealed] = React.useState(state === \"back\")\n  // The stage's state picks the side; a click flips it until the state changes.\n  const [shownFor, setShownFor] = React.useState(state)\n  if (shownFor !== state) {\n    setShownFor(state)\n    setRevealed(state === \"back\")\n  }\n  return (\n    <CourseFrame\n      sidebar={state === \"sidebar\" ? sidebar : undefined}\n      width=\"narrow\"\n      barLabel=\"Review\"\n      bar={\n        revealed ? (\n          <>\n            <ToolbarButton onClick={() => setRevealed(false)}><RotateCwIcon />Again</ToolbarButton>\n            <ToolbarSeparator />\n            <ToolbarButton onClick={() => setRevealed(false)}>Hard</ToolbarButton>\n            <Button className=\"ms-1\" onClick={() => setRevealed(false)}><CheckIcon />Got it</Button>\n          </>\n        ) : (\n          <Button\n            onClick={() => {\n              setRevealed(true)\n              if (state !== \"sidebar\") onStateChange?.(\"back\")\n            }}\n          >\n            Show meaning\n          </Button>\n        )\n      }\n    >\n      <div className=\"flex flex-col gap-10\">\n        <div className=\"flex items-center gap-4\">\n          <Button variant=\"ghost\" size=\"icon\" aria-label=\"End review\" className=\"-ms-2\"><CloseIcon /></Button>\n          <Progress value={40} aria-label=\"Review done\" className=\"flex-1\" />\n          <Text variant=\"small\" className=\"whitespace-nowrap\">6 of 14</Text>\n        </div>\n        <Flashcard\n          term=\"a maré\"\n          detail=\"noun, feminine · from lesson 3.3\"\n          meaning=\"the tide\"\n          example={{ text: \"A maré está a subir.\", translation: \"The tide is coming in.\" }}\n          revealed={revealed}\n          onListen={() => {}}\n        />\n        <Text variant=\"small\" className=\"text-center\">{revealed ? \"Got it moves it to Known after 3 days in a row.\" : \"Say it out loud, then show the meaning.\"}</Text>\n      </div>\n    </CourseFrame>\n  )\n}\n\nexport { FlashcardsBlock }\n",
+      "type": "registry:component",
+      "target": "@components/blocks/flashcards.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "release": "3.19.0",
+    "changes": [
+      {
+        "date": "2026-12-12",
+        "version": "3.19.0",
+        "kind": "New",
+        "text": "ten blocks for a course, each with and without a sidebar."
+      }
+    ]
+  }
+}

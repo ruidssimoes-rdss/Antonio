@@ -206,6 +206,19 @@ const intents: Record<string, Intents> = {
   "piece/scroll-area": { intents: ["scroll a box with its own scrollbar"] },
   "piece/theme-toggle": { intents: ["switch between light and dark mode"] },
 
+  // Learning
+  "piece/course-frame": { intents: ["frame for course screens with or without a sidebar"] },
+  "piece/intro-card": { intents: ["open a lesson or chapter with a wide cover card", "lesson intro card with key points"] },
+  "piece/stat-row": { intents: ["a few figures with labels in a row"] },
+  "piece/question": { intents: ["quiz questions on one scrolling page", "fill the gap question with word choices"] },
+  "piece/exam-part": { intents: ["exam split into parts with a reading passage"] },
+  "piece/section-reader": { intents: ["read a lesson as scroll pages or grid"] },
+  "piece/word-card": { intents: ["vocabulary word with meaning and listen button"] },
+  "piece/word-list": { intents: ["vocabulary list with learning status", "example sentences with translations"] },
+  "piece/forms-table": { intents: ["verb conjugation table by tense"] },
+  "piece/course-outline": { intents: ["course outline of lessons with progress"] },
+  "piece/flashcard": { intents: ["flashcard to recall a word"] },
+
   // Conversation
   "piece/message": { intents: ["show a chat message", "one turn in a conversation"] },
   "piece/prompt-box": { intents: ["chat composer for an assistant", "type a prompt"] },
@@ -235,6 +248,16 @@ const intents: Record<string, Intents> = {
   "block/command-palette": { intents: ["wire Cmd K to a command palette"] },
   "block/reconciliation": { intents: ["check a bill against its invoice line by line"] },
   "block/long-read": { intents: ["a long read cut into pages"] },
+  "block/course-home": { intents: ["course home page for a learner"] },
+  "block/chapter": { intents: ["chapter page with its lessons"] },
+  "block/lesson": { intents: ["lesson page to read in sections"] },
+  "block/practice": { intents: ["practice questions after a lesson"] },
+  "block/exam": { intents: ["timed exam with parts and hand in"] },
+  "block/results": { intents: ["results after a quiz or exam with the score"] },
+  "block/verb-forms": { intents: ["grammar page for a verb in every tense"] },
+  "block/words": { intents: ["vocabulary page to search and filter words"] },
+  "block/word": { intents: ["dictionary entry page for one word"] },
+  "block/flashcards": { intents: ["review words with flashcards"] },
 }
 
 export { intents }

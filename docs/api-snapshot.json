@@ -2004,6 +2004,39 @@
     ],
     "CornerFoldMark": []
   },
+  "course-frame.tsx": {
+    "CourseFrame": [
+      "back",
+      "bar",
+      "barLabel",
+      "children",
+      "className",
+      "sidebar",
+      "tools",
+      "width"
+    ],
+    "CourseFrameSidebar": null,
+    "CourseHeading": [
+      "after",
+      "className",
+      "eyebrow",
+      "lang",
+      "line",
+      "title"
+    ],
+    "CourseSection": [
+      "action",
+      "note",
+      "title"
+    ]
+  },
+  "course-outline.tsx": {
+    "CourseOutline": [
+      "doneLabel",
+      "items"
+    ],
+    "CourseOutlineItem": null
+  },
   "data-table.tsx": {
     "createDataTableColumns": null,
     "DataTable": [
@@ -2502,6 +2535,22 @@
     ],
     "ErrorStateTitle": []
   },
+  "exam-part.tsx": {
+    "ExamPart": [
+      "line",
+      "n",
+      "of",
+      "passage",
+      "state",
+      "title"
+    ],
+    "ExamScore": null,
+    "ExamScoreList": [
+      "className",
+      "parts",
+      "waitingLabel"
+    ]
+  },
   "field.tsx": {
     "Field": [
       "orientation"
@@ -2607,6 +2656,20 @@
     "filterQueryMatch": null,
     "FilterTerm": null
   },
+  "flashcard.tsx": {
+    "Flashcard": [
+      "className",
+      "detail",
+      "example",
+      "lang",
+      "listenLabel",
+      "meaning",
+      "media",
+      "onListen",
+      "revealed",
+      "term"
+    ]
+  },
   "form.tsx": {
     "Fieldset": [
       "className",
@@ -2628,6 +2691,20 @@
       "validationMode"
     ],
     "FormActions": []
+  },
+  "forms-table.tsx": {
+    "FormsTable": [
+      "className",
+      "defaultSet",
+      "label",
+      "lang",
+      "listenLabel",
+      "onListen",
+      "persons",
+      "sets",
+      "stem"
+    ],
+    "FormsTableSet": null
   },
   "glass-mark.tsx": {
     "GlassMark": [
@@ -2878,6 +2955,47 @@
       "value"
     ],
     "InspectorValue": []
+  },
+  "intro-card.tsx": {
+    "IntroCard": [
+      "actions",
+      "aside",
+      "breakout",
+      "description",
+      "eyebrow",
+      "icon",
+      "look",
+      "media",
+      "onOpen",
+      "onSelect",
+      "points",
+      "seed",
+      "selected",
+      "size",
+      "title",
+      "titleAs"
+    ],
+    "IntroCardFloat": [
+      "look",
+      "onOpen",
+      "onSelect",
+      "selected",
+      "size"
+    ],
+    "IntroCardPoint": null,
+    "IntroCardScore": [
+      "items",
+      "label",
+      "score",
+      "value"
+    ],
+    "IntroCardTerm": [
+      "children",
+      "lang",
+      "listenLabel",
+      "onListen",
+      "term"
+    ]
   },
   "item.tsx": {
     "Item": [
@@ -3637,6 +3755,40 @@
     "PulseState": null,
     "pulseStates": null
   },
+  "question.tsx": {
+    "Question": [
+      "answer",
+      "kind",
+      "labels",
+      "n",
+      "prompt",
+      "result",
+      "state"
+    ],
+    "QuestionFeedback": [
+      "children",
+      "result",
+      "title"
+    ],
+    "QuestionGap": [
+      "after",
+      "answer",
+      "before",
+      "checked",
+      "choices",
+      "className",
+      "onValueChange",
+      "value"
+    ],
+    "QuestionList": [
+      "count",
+      "sticky",
+      "title",
+      "upcoming",
+      "value"
+    ],
+    "QuestionUpcoming": null
+  },
   "questionnaire.tsx": {
     "Questionnaire": [
       "defaultItem",
@@ -3916,6 +4068,36 @@
       "total",
       "value"
     ]
+  },
+  "section-reader.tsx": {
+    "SectionHeading": [
+      "n",
+      "title"
+    ],
+    "SectionReader": [
+      "className",
+      "defaultPage",
+      "defaultView",
+      "end",
+      "head",
+      "intro",
+      "labels",
+      "onPageChange",
+      "onViewChange",
+      "page",
+      "read",
+      "sections",
+      "tools",
+      "view"
+    ],
+    "SectionReaderHead": [
+      "eyebrow",
+      "seed",
+      "title"
+    ],
+    "sectionReaderLabels": null,
+    "SectionReaderSection": null,
+    "SectionReaderView": null
   },
   "segmented-control.tsx": {
     "SegmentedControl": [
@@ -4355,6 +4537,13 @@
       "onValueChange",
       "value"
     ]
+  },
+  "stat-row.tsx": {
+    "StatRow": [
+      "items",
+      "look"
+    ],
+    "StatRowItem": null
   },
   "status-dot.tsx": {
     "StatusDot": [
@@ -4833,5 +5022,35 @@
     ],
     "useReducedMotion": null,
     "useReducedMotionAttribute": null
+  },
+  "word-card.tsx": {
+    "WordCard": [
+      "listenLabel",
+      "look",
+      "meaning",
+      "onListen",
+      "onOpen",
+      "onSelect",
+      "selected",
+      "size",
+      "term"
+    ]
+  },
+  "word-list.tsx": {
+    "SentenceList": [
+      "lang",
+      "listenLabel",
+      "onListen",
+      "sentences"
+    ],
+    "WordList": [
+      "labels",
+      "lang",
+      "onListen",
+      "words"
+    ],
+    "WordListItem": null,
+    "wordListLabels": null,
+    "WordListStatus": null
   }
 }

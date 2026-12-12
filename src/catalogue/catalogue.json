@@ -22,6 +22,11 @@
    "line": "Long reads, books and lessons: paged and scrolled, with their contents and progress."
   },
   {
+   "slug": "learning",
+   "name": "Learning",
+   "line": "Courses and lessons: openings, lessons in three views, practice, exams, results and words to learn."
+  },
+  {
    "slug": "business",
    "name": "Business",
    "line": "Money and operations: periods, documents, checks, billing, teams and records."
@@ -215,6 +220,14 @@
     {
      "kind": "block",
      "slug": "right-panels"
+    },
+    {
+     "kind": "block",
+     "slug": "lesson"
+    },
+    {
+     "kind": "block",
+     "slug": "verb-forms"
     }
    ],
    "usedBy": [
@@ -465,6 +478,10 @@
     }
    ],
    "usedIn": [
+    {
+     "kind": "piece",
+     "slug": "course-frame"
+    },
     {
      "kind": "block",
      "slug": "starter-list"
@@ -801,6 +818,14 @@
      "slug": "reader"
     },
     {
+     "kind": "piece",
+     "slug": "exam-part"
+    },
+    {
+     "kind": "piece",
+     "slug": "word-list"
+    },
+    {
      "kind": "block",
      "slug": "starter-list"
     },
@@ -847,6 +872,18 @@
     {
      "kind": "block",
      "slug": "agent-approval"
+    },
+    {
+     "kind": "block",
+     "slug": "course-home"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter"
+    },
+    {
+     "kind": "block",
+     "slug": "word"
     }
    ],
    "usedBy": [
@@ -1368,6 +1405,38 @@
      "slug": "truncate"
     },
     {
+     "kind": "piece",
+     "slug": "course-frame"
+    },
+    {
+     "kind": "piece",
+     "slug": "intro-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "question"
+    },
+    {
+     "kind": "piece",
+     "slug": "section-reader"
+    },
+    {
+     "kind": "piece",
+     "slug": "word-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "word-list"
+    },
+    {
+     "kind": "piece",
+     "slug": "forms-table"
+    },
+    {
+     "kind": "piece",
+     "slug": "flashcard"
+    },
+    {
      "kind": "block",
      "slug": "starter-list"
     },
@@ -1450,6 +1519,42 @@
     {
      "kind": "block",
      "slug": "long-read"
+    },
+    {
+     "kind": "block",
+     "slug": "course-home"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter"
+    },
+    {
+     "kind": "block",
+     "slug": "lesson"
+    },
+    {
+     "kind": "block",
+     "slug": "practice"
+    },
+    {
+     "kind": "block",
+     "slug": "exam"
+    },
+    {
+     "kind": "block",
+     "slug": "results"
+    },
+    {
+     "kind": "block",
+     "slug": "verb-forms"
+    },
+    {
+     "kind": "block",
+     "slug": "word"
+    },
+    {
+     "kind": "block",
+     "slug": "flashcards"
     }
    ],
    "usedBy": [
@@ -1652,6 +1757,26 @@
      "slug": "stat-card"
     },
     {
+     "kind": "piece",
+     "slug": "intro-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "exam-part"
+    },
+    {
+     "kind": "piece",
+     "slug": "section-reader"
+    },
+    {
+     "kind": "piece",
+     "slug": "word-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "flashcard"
+    },
+    {
      "kind": "block",
      "slug": "starter-detail"
     },
@@ -1698,6 +1823,22 @@
     {
      "kind": "block",
      "slug": "today"
+    },
+    {
+     "kind": "block",
+     "slug": "course-home"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter"
+    },
+    {
+     "kind": "block",
+     "slug": "lesson"
+    },
+    {
+     "kind": "block",
+     "slug": "word"
     }
    ],
    "usedBy": [
@@ -3500,6 +3641,18 @@
      "slug": "reader"
     },
     {
+     "kind": "piece",
+     "slug": "intro-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "section-reader"
+    },
+    {
+     "kind": "piece",
+     "slug": "flashcard"
+    },
+    {
      "kind": "block",
      "slug": "editorial-page"
     },
@@ -3556,6 +3709,10 @@
     }
    ],
    "usedIn": [
+    {
+     "kind": "piece",
+     "slug": "course-frame"
+    },
     {
      "kind": "block",
      "slug": "portfolio-home"
@@ -4046,6 +4203,10 @@
     {
      "kind": "block",
      "slug": "right-panels"
+    },
+    {
+     "kind": "block",
+     "slug": "practice"
     }
    ],
    "usedBy": [
@@ -5503,6 +5664,10 @@
    ],
    "usedIn": [
     {
+     "kind": "piece",
+     "slug": "course-frame"
+    },
+    {
      "kind": "block",
      "slug": "starter-list"
     },
@@ -5843,6 +6008,14 @@
     {
      "kind": "block",
      "slug": "long-read"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter"
+    },
+    {
+     "kind": "block",
+     "slug": "lesson"
     }
    ],
    "usedBy": [
@@ -6144,8 +6317,36 @@
      "slug": "file-upload"
     },
     {
+     "kind": "piece",
+     "slug": "intro-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "question"
+    },
+    {
+     "kind": "piece",
+     "slug": "exam-part"
+    },
+    {
+     "kind": "piece",
+     "slug": "course-outline"
+    },
+    {
      "kind": "block",
      "slug": "onboarding-checklist"
+    },
+    {
+     "kind": "block",
+     "slug": "course-home"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter"
+    },
+    {
+     "kind": "block",
+     "slug": "flashcards"
     }
    ],
    "usedBy": [
@@ -6299,7 +6500,12 @@
    ],
    "pairsWith": [],
    "composedOf": [],
-   "usedIn": [],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "lesson"
+    }
+   ],
    "usedBy": [],
    "requiresTokens": [
     "--text-reading",
@@ -6347,6 +6553,14 @@
     {
      "kind": "block",
      "slug": "right-panels"
+    },
+    {
+     "kind": "block",
+     "slug": "practice"
+    },
+    {
+     "kind": "block",
+     "slug": "exam"
     }
    ],
    "usedBy": [
@@ -6736,6 +6950,10 @@
     {
      "kind": "block",
      "slug": "team-permissions"
+    },
+    {
+     "kind": "block",
+     "slug": "words"
     }
    ],
    "usedBy": [
@@ -6811,6 +7029,14 @@
      "slug": "period-picker"
     },
     {
+     "kind": "piece",
+     "slug": "section-reader"
+    },
+    {
+     "kind": "piece",
+     "slug": "forms-table"
+    },
+    {
      "kind": "block",
      "slug": "dashboard-header"
     },
@@ -6829,6 +7055,10 @@
     {
      "kind": "block",
      "slug": "long-read"
+    },
+    {
+     "kind": "block",
+     "slug": "words"
     }
    ],
    "usedBy": [
@@ -7043,6 +7273,10 @@
     {
      "kind": "piece",
      "slug": "sidebar"
+    },
+    {
+     "kind": "piece",
+     "slug": "flashcard"
     },
     {
      "kind": "block",
@@ -8183,6 +8417,34 @@
     {
      "kind": "block",
      "slug": "today"
+    },
+    {
+     "kind": "block",
+     "slug": "course-home"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter"
+    },
+    {
+     "kind": "block",
+     "slug": "lesson"
+    },
+    {
+     "kind": "block",
+     "slug": "practice"
+    },
+    {
+     "kind": "block",
+     "slug": "exam"
+    },
+    {
+     "kind": "block",
+     "slug": "words"
+    },
+    {
+     "kind": "block",
+     "slug": "flashcards"
     }
    ],
    "usedBy": [
@@ -8684,8 +8946,24 @@
      "slug": "paged-reader"
     },
     {
+     "kind": "piece",
+     "slug": "course-frame"
+    },
+    {
      "kind": "block",
      "slug": "long-read"
+    },
+    {
+     "kind": "block",
+     "slug": "practice"
+    },
+    {
+     "kind": "block",
+     "slug": "exam"
+    },
+    {
+     "kind": "block",
+     "slug": "flashcards"
     }
    ],
    "usedBy": [
@@ -9040,6 +9318,688 @@
     "cut long text with show more"
    ],
    "notFor": []
+  },
+  {
+   "kind": "piece",
+   "slug": "course-frame",
+   "name": "Course Frame",
+   "line": "The frame of a course's screens: a quiet top row, or the same content in App Shell's sidebar look, with an optional Toolbar at the foot.",
+   "short": "A course screen's frame",
+   "path": "/library/course-frame",
+   "status": "experimental",
+   "job": "Frame",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/course-frame.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "app-shell"
+    },
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "page-header"
+    },
+    {
+     "kind": "piece",
+     "slug": "theme-toggle"
+    },
+    {
+     "kind": "piece",
+     "slug": "toolbar"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "course-home"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter"
+    },
+    {
+     "kind": "block",
+     "slug": "lesson"
+    },
+    {
+     "kind": "block",
+     "slug": "practice"
+    },
+    {
+     "kind": "block",
+     "slug": "exam"
+    },
+    {
+     "kind": "block",
+     "slug": "results"
+    },
+    {
+     "kind": "block",
+     "slug": "verb-forms"
+    },
+    {
+     "kind": "block",
+     "slug": "words"
+    },
+    {
+     "kind": "block",
+     "slug": "word"
+    },
+    {
+     "kind": "block",
+     "slug": "flashcards"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 2054,
+   "synonyms": [],
+   "intents": [
+    "frame for course screens with or without a sidebar"
+   ],
+   "notFor": [],
+   "a11y": "A quiet top row with a back button and the tools; with a sidebar, App Shell's sidebar look. The foot Toolbar is labelled and every control in it is a real button.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "intro-card",
+   "name": "Intro Card",
+   "line": "A wide card that opens a lesson, a chapter, a word or a result: a picture with a floating card, the title and key points or actions.",
+   "short": "A wide card to open a page",
+   "path": "/library/intro-card",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/intro-card.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "card"
+    },
+    {
+     "kind": "piece",
+     "slug": "halftone-field"
+    },
+    {
+     "kind": "piece",
+     "slug": "progress"
+    },
+    {
+     "kind": "piece",
+     "slug": "stat-row"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "course-home"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter"
+    },
+    {
+     "kind": "block",
+     "slug": "lesson"
+    },
+    {
+     "kind": "block",
+     "slug": "results"
+    },
+    {
+     "kind": "block",
+     "slug": "word"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [
+    "--background",
+    "--field-ink",
+    "--field-paper",
+    "--primary"
+   ],
+   "size": 2024,
+   "synonyms": [],
+   "intents": [
+    "open a lesson or chapter with a wide cover card",
+    "lesson intro card with key points"
+   ],
+   "notFor": [],
+   "a11y": "The title is the page's heading (h1 unless titleAs says otherwise). The picture is decoration; the floating card's figures are a description list.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "stat-row",
+   "name": "Stat Row",
+   "line": "A few figures, each a value over its label, in a quiet grid or a framed strip.",
+   "short": "A few figures in a row",
+   "path": "/library/stat-row",
+   "status": "experimental",
+   "job": "Data",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/stat-row.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [
+    {
+     "kind": "piece",
+     "slug": "intro-card"
+    },
+    {
+     "kind": "block",
+     "slug": "course-home"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter"
+    },
+    {
+     "kind": "block",
+     "slug": "lesson"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 793,
+   "synonyms": [],
+   "intents": [
+    "a few figures with labels in a row"
+   ],
+   "notFor": [],
+   "a11y": "A description list: each figure is read with its label.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "question",
+   "name": "Question",
+   "line": "Practice and exam questions on one scrolling page: answered ones fold to a line, the current one is open, the rest wait.",
+   "short": "One question in a list",
+   "path": "/library/question",
+   "status": "experimental",
+   "job": "Forms",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/question.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "progress"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "practice"
+    },
+    {
+     "kind": "block",
+     "slug": "exam"
+    },
+    {
+     "kind": "block",
+     "slug": "results"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 2636,
+   "synonyms": [],
+   "intents": [
+    "quiz questions on one scrolling page",
+    "fill the gap question with word choices"
+   ],
+   "notFor": [],
+   "a11y": "Questions are an ordered list; the open one carries aria-current. An answered one is a button that opens its review (aria-expanded) and names right or wrong; waiting ones are inert.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "exam-part",
+   "name": "Exam Part",
+   "line": "One part of an exam as a section: handed in parts fold to a row, the current one carries its text, the next one is locked.",
+   "short": "One part of an exam",
+   "path": "/library/exam-part",
+   "status": "experimental",
+   "job": "Forms",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/exam-part.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "badge"
+    },
+    {
+     "kind": "piece",
+     "slug": "card"
+    },
+    {
+     "kind": "piece",
+     "slug": "progress"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "exam"
+    },
+    {
+     "kind": "block",
+     "slug": "results"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1724,
+   "synonyms": [],
+   "intents": [
+    "exam split into parts with a reading passage"
+   ],
+   "notFor": [],
+   "a11y": "Each part is a section with its name as a heading. A done part opens from a button with aria-expanded; the current one carries aria-current.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "section-reader",
+   "name": "Section Reader",
+   "line": "A read in sections, shown as a scroll, as one section a page, or as a grid of pages, switched under its opening.",
+   "short": "A read in three views",
+   "path": "/library/section-reader",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/section-reader.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "card"
+    },
+    {
+     "kind": "piece",
+     "slug": "halftone-field"
+    },
+    {
+     "kind": "piece",
+     "slug": "segmented-control"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "lesson"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [
+    "--background",
+    "--field-ink",
+    "--field-paper",
+    "--primary",
+    "--text-reading",
+    "--text-reading--line-height"
+   ],
+   "size": 3612,
+   "synonyms": [],
+   "intents": [
+    "read a lesson as scroll pages or grid"
+   ],
+   "notFor": [],
+   "a11y": "The view switch is a Segmented Control. In Pages the arrow keys turn and focus moves to the new heading; the foot nav names the previous and next sections. Grid cards are buttons with aria-current on the current page.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "word-card",
+   "name": "Word Card",
+   "line": "A word to learn as a small card: the word, its meaning and a listen button.",
+   "short": "A word with its meaning",
+   "path": "/library/word-card",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/word-card.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "card"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "course-home"
+    },
+    {
+     "kind": "block",
+     "slug": "lesson"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 643,
+   "synonyms": [],
+   "intents": [
+    "vocabulary word with meaning and listen button"
+   ],
+   "notFor": [],
+   "a11y": "The word carries its language (lang) and the listen button is named after it.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "word-list",
+   "name": "Word List",
+   "line": "Words to learn as rows with their kind, meaning, status and listen, and sentences with their translations.",
+   "short": "Words as rows with status",
+   "path": "/library/word-list",
+   "status": "experimental",
+   "job": "Data",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/word-list.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "badge"
+    },
+    {
+     "kind": "piece",
+     "slug": "button"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "verb-forms"
+    },
+    {
+     "kind": "block",
+     "slug": "words"
+    },
+    {
+     "kind": "block",
+     "slug": "word"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1337,
+   "synonyms": [],
+   "intents": [
+    "vocabulary list with learning status",
+    "example sentences with translations"
+   ],
+   "notFor": [],
+   "a11y": "A list; each word carries its language (lang), its status is a Badge and each listen button is named after its word.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "forms-table",
+   "name": "Forms Table",
+   "line": "A word's forms across its sets, such as a verb in every tense: one table where there is room, one set at a time where there is not.",
+   "short": "A word's forms by tense",
+   "path": "/library/forms-table",
+   "status": "experimental",
+   "job": "Data",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/forms-table.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "segmented-control"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "verb-forms"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1421,
+   "synonyms": [],
+   "intents": [
+    "verb conjugation table by tense"
+   ],
+   "notFor": [],
+   "a11y": "A real table with a caption and row and column headers where there is room; on a narrow width a Segmented Control picks the set and each form has a named listen button.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "course-outline",
+   "name": "Course Outline",
+   "line": "The lessons of a chapter or the chapters of a course in order, with what is done, what is next and how far the current one is.",
+   "short": "Lessons or chapters in order",
+   "path": "/library/course-outline",
+   "status": "experimental",
+   "job": "Data",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/course-outline.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "progress"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "course-home"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1063,
+   "synonyms": [],
+   "intents": [
+    "course outline of lessons with progress"
+   ],
+   "notFor": [],
+   "a11y": "An ordered list; the current row carries aria-current, a done row's tick is named.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "flashcard",
+   "name": "Flashcard",
+   "line": "A word to recall as a tall card on its pile, with the meaning and a sentence once it is shown.",
+   "short": "A card to recall a word",
+   "path": "/library/flashcard",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/flashcard.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "card"
+    },
+    {
+     "kind": "piece",
+     "slug": "halftone-field"
+    },
+    {
+     "kind": "piece",
+     "slug": "separator"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "flashcards"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [
+    "--background",
+    "--field-ink",
+    "--field-paper",
+    "--primary"
+   ],
+   "size": 1286,
+   "synonyms": [],
+   "intents": [
+    "flashcard to recall a word"
+   ],
+   "notFor": [],
+   "a11y": "The answer is announced when it shows (aria-live); the pile behind is hidden from screen readers.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
   },
   {
    "kind": "block",
@@ -11188,6 +12148,644 @@
    "added": {
     "date": "2026-12-10",
     "release": "3.9.0"
+   }
+  },
+  {
+   "kind": "block",
+   "slug": "course-home",
+   "name": "Course home",
+   "line": "Where a learner lands: the level, the chapters and words due.",
+   "short": "Where a learner lands",
+   "path": "/blocks/course-home",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@components/blocks/course-home.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "badge"
+    },
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "card"
+    },
+    {
+     "kind": "piece",
+     "slug": "course-frame"
+    },
+    {
+     "kind": "piece",
+     "slug": "course-outline"
+    },
+    {
+     "kind": "piece",
+     "slug": "intro-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "progress"
+    },
+    {
+     "kind": "piece",
+     "slug": "stat-row"
+    },
+    {
+     "kind": "piece",
+     "slug": "text"
+    },
+    {
+     "kind": "piece",
+     "slug": "word-card"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [],
+   "intents": [
+    "course home page for a learner"
+   ],
+   "notFor": [],
+   "a11y": "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "block",
+   "slug": "chapter",
+   "name": "Chapter",
+   "line": "A chapter's page: what it covers and its lessons.",
+   "short": "A chapter and its lessons",
+   "path": "/blocks/chapter",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@components/blocks/chapter.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "badge"
+    },
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "card"
+    },
+    {
+     "kind": "piece",
+     "slug": "course-frame"
+    },
+    {
+     "kind": "piece",
+     "slug": "course-outline"
+    },
+    {
+     "kind": "piece",
+     "slug": "intro-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "progress"
+    },
+    {
+     "kind": "piece",
+     "slug": "reader"
+    },
+    {
+     "kind": "piece",
+     "slug": "stat-row"
+    },
+    {
+     "kind": "piece",
+     "slug": "text"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [],
+   "intents": [
+    "chapter page with its lessons"
+   ],
+   "notFor": [],
+   "a11y": "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "block",
+   "slug": "lesson",
+   "name": "Lesson",
+   "line": "One lesson, read as a scroll, as pages or as a grid.",
+   "short": "A lesson in three views",
+   "path": "/blocks/lesson",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@components/blocks/lesson.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "alert"
+    },
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "card"
+    },
+    {
+     "kind": "piece",
+     "slug": "course-frame"
+    },
+    {
+     "kind": "piece",
+     "slug": "intro-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "prose"
+    },
+    {
+     "kind": "piece",
+     "slug": "reader"
+    },
+    {
+     "kind": "piece",
+     "slug": "section-reader"
+    },
+    {
+     "kind": "piece",
+     "slug": "stat-row"
+    },
+    {
+     "kind": "piece",
+     "slug": "text"
+    },
+    {
+     "kind": "piece",
+     "slug": "word-card"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [],
+   "intents": [
+    "lesson page to read in sections"
+   ],
+   "notFor": [],
+   "a11y": "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "block",
+   "slug": "practice",
+   "name": "Practice",
+   "line": "A lesson's questions on one scrolling page.",
+   "short": "Practice on one page",
+   "path": "/blocks/practice",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@components/blocks/practice.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "course-frame"
+    },
+    {
+     "kind": "piece",
+     "slug": "input"
+    },
+    {
+     "kind": "piece",
+     "slug": "question"
+    },
+    {
+     "kind": "piece",
+     "slug": "radio-group"
+    },
+    {
+     "kind": "piece",
+     "slug": "text"
+    },
+    {
+     "kind": "piece",
+     "slug": "toolbar"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [],
+   "intents": [
+    "practice questions after a lesson"
+   ],
+   "notFor": [],
+   "a11y": "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "block",
+   "slug": "exam",
+   "name": "Exam",
+   "line": "Every part of an exam on one scrolling page.",
+   "short": "An exam in parts",
+   "path": "/blocks/exam",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@components/blocks/exam.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "course-frame"
+    },
+    {
+     "kind": "piece",
+     "slug": "exam-part"
+    },
+    {
+     "kind": "piece",
+     "slug": "question"
+    },
+    {
+     "kind": "piece",
+     "slug": "radio-group"
+    },
+    {
+     "kind": "piece",
+     "slug": "text"
+    },
+    {
+     "kind": "piece",
+     "slug": "toolbar"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [],
+   "intents": [
+    "timed exam with parts and hand in"
+   ],
+   "notFor": [],
+   "a11y": "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "block",
+   "slug": "results",
+   "name": "Results",
+   "line": "The end of a practice or an exam: the score and why.",
+   "short": "A score and the answers",
+   "path": "/blocks/results",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@components/blocks/results.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "course-frame"
+    },
+    {
+     "kind": "piece",
+     "slug": "exam-part"
+    },
+    {
+     "kind": "piece",
+     "slug": "intro-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "question"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [],
+   "intents": [
+    "results after a quiz or exam with the score"
+   ],
+   "notFor": [],
+   "a11y": "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "block",
+   "slug": "verb-forms",
+   "name": "Verb forms",
+   "line": "A verb in every tense, with sentences.",
+   "short": "A verb in every tense",
+   "path": "/blocks/verb-forms",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@components/blocks/verb-forms.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "alert"
+    },
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "course-frame"
+    },
+    {
+     "kind": "piece",
+     "slug": "forms-table"
+    },
+    {
+     "kind": "piece",
+     "slug": "word-list"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [],
+   "intents": [
+    "grammar page for a verb in every tense"
+   ],
+   "notFor": [],
+   "a11y": "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "block",
+   "slug": "words",
+   "name": "Words",
+   "line": "A set of words to learn, searchable by status.",
+   "short": "A word list to filter",
+   "path": "/blocks/words",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@components/blocks/words.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "course-frame"
+    },
+    {
+     "kind": "piece",
+     "slug": "search-input"
+    },
+    {
+     "kind": "piece",
+     "slug": "segmented-control"
+    },
+    {
+     "kind": "piece",
+     "slug": "text"
+    },
+    {
+     "kind": "piece",
+     "slug": "word-list"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [],
+   "intents": [
+    "vocabulary page to search and filter words"
+   ],
+   "notFor": [],
+   "a11y": "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "block",
+   "slug": "word",
+   "name": "Word",
+   "line": "One word's page: meaning, sentences, related words.",
+   "short": "One word's page",
+   "path": "/blocks/word",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@components/blocks/word.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "badge"
+    },
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "card"
+    },
+    {
+     "kind": "piece",
+     "slug": "course-frame"
+    },
+    {
+     "kind": "piece",
+     "slug": "intro-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "word-list"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [],
+   "intents": [
+    "dictionary entry page for one word"
+   ],
+   "notFor": [],
+   "a11y": "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
+   }
+  },
+  {
+   "kind": "block",
+   "slug": "flashcards",
+   "name": "Flashcards",
+   "line": "A review of words due, one card at a time.",
+   "short": "A review, card by card",
+   "path": "/blocks/flashcards",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@components/blocks/flashcards.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "course-frame"
+    },
+    {
+     "kind": "piece",
+     "slug": "flashcard"
+    },
+    {
+     "kind": "piece",
+     "slug": "progress"
+    },
+    {
+     "kind": "piece",
+     "slug": "text"
+    },
+    {
+     "kind": "piece",
+     "slug": "toolbar"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [],
+   "intents": [
+    "review words with flashcards"
+   ],
+   "notFor": [],
+   "a11y": "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search.",
+   "since": "3.19.0",
+   "added": {
+    "date": "2026-12-12",
+    "release": "3.19.0"
    }
   },
   {

@@ -117,6 +117,10 @@ const specimenLists = (kind: MarkKind, pages: string[]): Mark[] =>
 const longRead = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-10", release: "3.9.0" }))
 
+// 3.19.0: the Learning pack, 12 Dec 2026.
+const learning = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-12", release: "3.19.0" }))
+
 // The filing system, 11 Dec 2026: the Catalogue and the packs.
 const filing = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-11", release: "3.11.0" }))
@@ -288,6 +292,8 @@ const marks: Mark[] = [
   // Reader's continuous view, Label in a disabled Field, menus on Escape,
   // App Shell's sidebar greys.
   ...finesse("updated", ["foundations/colour", "foundations/surfaces", "library/text", "library/button"]),
+  // 3.19.0: the Learning pack.
+  ...learning("new", ["library/course-frame", "library/intro-card", "library/stat-row", "library/question", "library/exam-part", "library/section-reader", "library/word-card", "library/word-list", "library/forms-table", "library/course-outline", "library/flashcard", "blocks/course-home", "blocks/chapter", "blocks/lesson", "blocks/practice", "blocks/exam", "blocks/results", "blocks/verb-forms", "blocks/words", "blocks/word", "blocks/flashcards"]),
   ...sitePass("updated", ["library/rating", "blocks/site-hero", "library/calendar", "library/date-picker", "library/error-state", "library/chart", "library/paged-reader", "library/label", "library/menu", "library/app-shell"]),
 ]
 

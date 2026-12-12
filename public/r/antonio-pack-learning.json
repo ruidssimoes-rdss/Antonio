@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "antonio-pack-learning",
+  "title": "Learning pack",
+  "description": "Courses and lessons: openings, lessons in three views, practice, exams, results and words to learn. Every piece and block in António's Learning pack, with the theme.",
+  "registryDependencies": [
+    "@antonio/antonio-theme",
+    "@antonio/chapter",
+    "@antonio/course-frame",
+    "@antonio/course-home",
+    "@antonio/course-outline",
+    "@antonio/exam",
+    "@antonio/exam-part",
+    "@antonio/flashcard",
+    "@antonio/flashcards",
+    "@antonio/forms-table",
+    "@antonio/intro-card",
+    "@antonio/lesson",
+    "@antonio/practice",
+    "@antonio/question",
+    "@antonio/results",
+    "@antonio/section-reader",
+    "@antonio/stat-row",
+    "@antonio/verb-forms",
+    "@antonio/word",
+    "@antonio/word-card",
+    "@antonio/word-list",
+    "@antonio/words"
+  ],
+  "type": "registry:item",
+  "meta": {
+    "release": "3.19.0",
+    "changes": [
+      {
+        "date": "2026-12-12",
+        "version": "3.19.0",
+        "kind": "New",
+        "text": "a new pack for courses and lessons. Add it with `npx antonio-ui add pack learning`."
+      }
+    ]
+  }
+}

@@ -221,6 +221,19 @@ import { OrbDemo } from "./demos/orb"
 import { PulseDemo } from "./demos/pulse"
 import { SpinnerDemo } from "./demos/spinner"
 import { StatCardDemo } from "./demos/stat-card"
+import {
+  CourseFrameDemo,
+  CourseOutlineDemo,
+  ExamPartDemo,
+  FlashcardDemo,
+  FormsTableDemo,
+  IntroCardDemo,
+  QuestionDemo,
+  SectionReaderDemo,
+  StatRowDemo,
+  WordCardDemo,
+  WordListDemo,
+} from "./demos/learning"
 import { StatusDotDemo } from "./demos/status-dot"
 import { StepperDemo } from "./demos/stepper"
 import { SwitchDemo } from "./demos/switch"
@@ -1374,6 +1387,50 @@ const segments = [
     ],
   },
   {
+    slug: "course-frame",
+    name: "Course Frame",
+    group: "Layout",
+    icon: AppShellIcon,
+    description: "The frame of a course's screens: a quiet top row, or the same content in App Shell's sidebar look, with an optional Toolbar at the foot.",
+    Demo: CourseFrameDemo,
+    code: `import { CourseFrame } from "@/components/ui/course-frame"
+
+<CourseFrame back={{ label: "Chapter 3", href: "/chapters/3" }} tools={<SearchButton />}>
+  <Lesson />
+</CourseFrame>
+
+// The same content with a sidebar.
+<CourseFrame sidebar={{ brand, nav, settings, trail: "Lessons / Chapter 3" }}>
+  <Lesson />
+</CourseFrame>`,
+    use: [
+      "Without a sidebar the page has only a top row: back on the left, the tools and the theme on the right. The column is `640px` (`width=\"text\"`) or `1152px` (`width=\"wide\"`), `20px` from the edges on a phone.",
+      "`sidebar` puts the same content in App Shell's sidebar look, the trail in the panel's top row, the tools at its end.",
+      "`bar` floats a Toolbar at the foot for a task's own actions (End, the timer, Hand in), `16px` above the window's foot (`24px` from `768px`), over the panel's foot with a sidebar."
+    ],
+  },
+  {
+    slug: "course-outline",
+    name: "Course Outline",
+    group: "Navigation",
+    icon: TreeViewIcon,
+    description: "The lessons of a chapter or the chapters of a course in order, with what is done, what is next and how far the current one is.",
+    Demo: CourseOutlineDemo,
+    code: `import { Button } from "@/components/ui/button"
+import { CourseOutline } from "@/components/ui/course-outline"
+
+<CourseOutline
+  items={[
+    { id: "3.1", number: "3.1", title: "What a wave is", meta: "10 min", status: "done" },
+    { id: "3.2", number: "3.2", title: "Where the peak breaks", status: "current", progress: 40, end: <Button size="sm">Continue</Button> },
+  ]}
+/>`,
+    use: [
+      "Done rows are ticked; the current one has a Progress line and your action; next rows are grey; a locked row takes a note in `end`.",
+      "For steps that must be done in order, with numbers on a line, use Stepper."
+    ],
+  },
+  {
     slug: "data-table",
     name: "Data Table",
     group: "Data and Display",
@@ -1805,6 +1862,27 @@ import {
     ],
   },
   {
+    slug: "exam-part",
+    name: "Exam Part",
+    group: "Data and Display",
+    icon: FileTextIcon,
+    description: "One part of an exam as a section: handed in parts fold to a row, the current one carries its text, the next one is locked.",
+    Demo: ExamPartDemo,
+    code: `import { ExamPart } from "@/components/ui/exam-part"
+import { QuestionList } from "@/components/ui/question"
+import { Text } from "@/components/ui/text"
+
+<ExamPart n={1} of={3} title="Listening" state="done" line="Handed in · 10 of 10 answered" />
+<ExamPart n={2} of={3} title="Reading" state="current" passage={{ title: "The beach in winter", body: <Text /> }}>
+  <QuestionList title="Reading" value={45} count="13 of 22" upcoming="folded">…</QuestionList>
+</ExamPart>
+<ExamPart n={3} of={3} title="Writing" state="locked" line="Opens when you hand in Reading" />`,
+    use: [
+      "The text to work from (`passage`) is a paper card floating in the flow, so it reads apart from the questions.",
+      "Set parts `40px` apart. A done part opens again on tap to show its answers."
+    ],
+  },
+  {
     slug: "field",
     name: "Field",
     group: "Inputs",
@@ -1907,6 +1985,27 @@ const rows = bookings.filter((row) => filterQueryMatch(row, terms, fields))
     ],
   },
   {
+    slug: "flashcard",
+    name: "Flashcard",
+    group: "Data and Display",
+    icon: CarouselIcon,
+    description: "A word to recall as a tall card on its pile, with the meaning and a sentence once it is shown.",
+    Demo: FlashcardDemo,
+    code: `import { Flashcard } from "@/components/ui/flashcard"
+
+<Flashcard
+  term="a maré"
+  detail="noun, feminine"
+  meaning="the tide"
+  example={{ text: "A maré está a subir.", translation: "The tide is coming in." }}
+  revealed={revealed}
+  onListen={play}
+/>`,
+    use: [
+      "Put Show meaning, then Again, Hard and Got it, in a Toolbar under it. The answer is announced as it shows."
+    ],
+  },
+  {
     slug: "form",
     name: "Form",
     group: "Inputs",
@@ -1956,6 +2055,27 @@ import { Input } from "@/components/ui/input"
     ],
   },
   {
+    slug: "forms-table",
+    name: "Forms Table",
+    group: "Data and Display",
+    icon: GridViewIcon,
+    description: "A word's forms across its sets, such as a verb in every tense: one table where there is room, one set at a time where there is not.",
+    Demo: FormsTableDemo,
+    code: `import { FormsTable } from "@/components/ui/forms-table"
+
+<FormsTable
+  label="remar"
+  persons={["eu", "tu", "ele, ela, você", "nós", "vós", "eles, elas, vocês"]}
+  sets={[{ name: "Present", forms: ["remo", "remas", "rema", "remamos", "remais", "remam"] }]}
+  stem="rem"
+  onListen={play}
+/>`,
+    use: [
+      "Its own width decides: from `560px` one table with a column per set; below, a Segmented Control of the sets over rows with listen.",
+      "`stem` sets the shared part in ink and the ending in the brand."
+    ],
+  },
+  {
     slug: "glass-mark",
     name: "Glass Mark",
     group: "Ambient",
@@ -1998,6 +2118,109 @@ import { Input } from "@/components/ui/input"
       "One per screen, behind a header, a sign in page or an empty panel. It moves from load, like the Orb.",
       "The ink sits one step from the page, so words over it stay readable. Keep it that way: for your own colours, set --field-ink and --field-paper, a Day and a Night value each.",
       "Never as a loading state: use Spinner.",
+    ],
+  },
+  {
+    slug: "intro-card",
+    name: "Intro Card",
+    group: "Data and Display",
+    icon: WavesIcon,
+    description: "A wide card that opens a lesson, a chapter, a word or a result: a picture with a floating card, the title and key points or actions.",
+    Demo: IntroCardDemo,
+    code: `import { WavesIcon } from "@/components/icons"
+import { CardContent, CardHeader } from "@/components/ui/card"
+import { IntroCard, IntroCardFloat } from "@/components/ui/intro-card"
+import { StatRow } from "@/components/ui/stat-row"
+import { Text } from "@/components/ui/text"
+
+<IntroCard
+  breakout
+  icon={<WavesIcon />}
+  eyebrow="Lesson 3.3 · Chapter 3"
+  title="Where the peak breaks"
+  description="Find the spot where each wave breaks first."
+  aside={
+    <IntroCardFloat>
+      <CardHeader><Text variant="eyebrow">In this lesson</Text></CardHeader>
+      <CardContent><StatRow items={figures} /></CardContent>
+    </IntroCardFloat>
+  }
+  points={[{ title: "Read the water", text: "Spot the peak from the beach." }]}
+/>`,
+    use: [
+      "From `768px` the picture and the words sit side by side, the picture a little wider; below, they stack. `breakout` runs it `160px` past the text column on each side.",
+      "The picture is a Halftone Field in the brand drawn from `seed`, or your own `media`. `aside` floats on it: figures, a score, the word itself.",
+      "The foot holds two key points on a rule (`points`) or buttons (`actions`). The title is the page's heading, `h1` unless `titleAs` says otherwise."
+    ],
+  },
+  {
+    slug: "question",
+    name: "Question",
+    group: "Inputs",
+    icon: MessageQuestionIcon,
+    description: "Practice and exam questions on one scrolling page: answered ones fold to a line, the current one is open, the rest wait.",
+    Demo: QuestionDemo,
+    code: `import { Button } from "@/components/ui/button"
+import { Question, QuestionFeedback, QuestionGap, QuestionList } from "@/components/ui/question"
+
+<QuestionList title="Practice · Where the peak breaks" value={50} count="4 of 8">
+  <Question n={1} kind="Choose" state="answered" result="right" prompt="Where does a wave break first?" answer="The peak">
+    <QuestionFeedback result="right" title="Right.">The peak is where white water first shows.</QuestionFeedback>
+  </Question>
+  <Question n={2} kind="Fill the gap" state="open">
+    <QuestionGap before="Most beaches give three to seven waves in a" after="." choices={choices} value={value} onValueChange={setValue} checked={checked} answer="set" />
+    <Button onClick={check}>Check</Button>
+  </Question>
+  <Question n={3} kind="Choose" state="waiting" prompt="Which break peaks in the same spot?" />
+</QuestionList>`,
+    use: [
+      "The list's head sticks to the top with the title, a Progress line and the count.",
+      "An answered question folds to one line: the prompt, the answer in green or red (from `640px`), a tick or a cross. A tap opens its review.",
+      "`upcoming=\"shown\"` (default) shows the questions to come dimmed and inert, so the page can be read ahead; `\"folded\"` keeps them to one line, for exams.",
+      "Any answer piece goes inside an open question: Radio Group cards, Input, or QuestionGap for fill the gap."
+    ],
+  },
+  {
+    slug: "section-reader",
+    name: "Section Reader",
+    group: "Layout",
+    icon: BookOpenIcon,
+    description: "A read in sections, shown as a scroll, as one section a page, or as a grid of pages, switched under its opening.",
+    Demo: SectionReaderDemo,
+    code: `import { IntroCard } from "@/components/ui/intro-card"
+import { Prose } from "@/components/ui/prose"
+import { ReaderNext } from "@/components/ui/reader"
+import { SectionReader } from "@/components/ui/section-reader"
+
+<SectionReader
+  sections={[{ id: "what", title: "What the peak is", content: <Prose>…</Prose> }]}
+  intro={<IntroCard … />}
+  head={<LessonHead />}
+  tools={<ListenButton />}
+  end={<ReaderNext … />}
+  read={["what"]}
+/>`,
+    use: [
+      "The switch (Scroll, Pages, Grid) sits under the opening with your tools at its end, and sticks to the top.",
+      "Pages shows one section a page, so a heading never strands at a page's foot. Previous and next name their sections; the arrow keys turn.",
+      "Grid shows every page as a card with a live miniature: the current one ringed, the read ones ticked. A card opens its page.",
+      "No toolbar and no book spread. For a book cut into pages that fit, use Paged Reader."
+    ],
+  },
+  {
+    slug: "stat-row",
+    name: "Stat Row",
+    group: "Data and Display",
+    icon: GaugeIcon,
+    description: "A few figures, each a value over its label, in a quiet grid or a framed strip.",
+    Demo: StatRowDemo,
+    code: `import { StatRow } from "@/components/ui/stat-row"
+
+<StatRow items={[{ value: "12 min", label: "to read" }, { value: "4", label: "sections" }]} />
+<StatRow look="framed" items={results} />`,
+    use: [
+      "`plain` (default): two across with no frame, for inside a card. `framed`: one strip of cells on thin rules, two across on a phone and all in a row from `640px`.",
+      "For one figure with its change and a sparkline, use Stat Card."
     ],
   },
   {
@@ -4460,6 +4683,36 @@ const files: TreeNode[] = [
       cutRule,
       "TruncateText is the cut alone, without the Tooltip, for text inside a button, a link or Attachment.",
       "Never cut text people must read in full to act, like an error.",
+    ],
+  },
+  {
+    slug: "word-card",
+    name: "Word Card",
+    group: "Data and Display",
+    icon: TypeIcon,
+    description: "A word to learn as a small card: the word, its meaning and a listen button.",
+    Demo: WordCardDemo,
+    code: `import { WordCard } from "@/components/ui/word-card"
+
+<WordCard term="o pico" meaning="the peak, where a wave breaks first" onListen={() => play("o pico")} />`,
+    use: [
+      "Two across in a lesson's words section. The listen button is named after the word."
+    ],
+  },
+  {
+    slug: "word-list",
+    name: "Word List",
+    group: "Data and Display",
+    icon: LibraryIcon,
+    description: "Words to learn as rows with their kind, meaning, status and listen, and sentences with their translations.",
+    Demo: WordListDemo,
+    code: `import { SentenceList, WordList } from "@/components/ui/word-list"
+
+<WordList words={[{ term: "a onda", meaning: "the wave", kind: "fem.", status: "known" }]} onListen={play} />
+<SentenceList sentences={[{ text: "A maré está a subir.", translation: "The tide is coming in." }]} onListen={play} />`,
+    use: [
+      "From `640px` the word, meaning, status and listen sit in columns; on a phone the meaning goes under the word and the status hides.",
+      "Status is a Badge: New, Learning or Known. `lang` (default `pt-PT`) marks the words' language."
     ],
   },
 ]

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chapter",
+  "title": "Chapter",
+  "description": "A chapter's page: what it covers and its lessons.",
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/badge",
+    "@antonio/button",
+    "@antonio/card",
+    "@antonio/course-frame",
+    "@antonio/course-outline",
+    "@antonio/intro-card",
+    "@antonio/progress",
+    "@antonio/reader",
+    "@antonio/stat-row",
+    "@antonio/text"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/chapter.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { ArrowRightIcon, BookOpenIcon, FileTextIcon, HomeIcon, LibraryIcon, PencilIcon, SearchIcon, TypeIcon, WavesIcon } from \"@/components/icons\"\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { CardContent, CardHeader } from \"@/components/ui/card\"\nimport { CourseFrame, CourseSection, type CourseFrameSidebar } from \"@/components/ui/course-frame\"\nimport { CourseOutline, type CourseOutlineItem } from \"@/components/ui/course-outline\"\nimport { IntroCard, IntroCardFloat } from \"@/components/ui/intro-card\"\nimport { Progress } from \"@/components/ui/progress\"\nimport { ReaderNext } from \"@/components/ui/reader\"\nimport { StatRow } from \"@/components/ui/stat-row\"\nimport { Text } from \"@/components/ui/text\"\n\n// Chapter: a chapter's page. The Intro Card opens it with the chapter's\n// progress and figures on the picture and two actions (continue the lesson\n// in progress, practise). Under it the lessons as a Course Outline: done\n// ones ticked, the current one with its Progress and Continue, the next in\n// grey, the check locked until the lesson before it. The next chapter\n// closes it. The sidebar state shows it in Course Frame's sidebar.\n\nconst sidebar: CourseFrameSidebar = {\n  brand: { name: \"Maré\", logo: <WavesIcon /> },\n  navLabel: \"Course\",\n  nav: [\n    { label: \"Home\", icon: HomeIcon, href: \"#\" },\n    { label: \"Lessons\", icon: BookOpenIcon, href: \"#\", active: true, group: \"Course\" },\n    { label: \"Practice\", icon: PencilIcon, href: \"#\", group: \"Course\", count: \"3\" },\n    { label: \"Exams\", icon: FileTextIcon, href: \"#\", group: \"Course\" },\n    { label: \"Verb forms\", icon: TypeIcon, href: \"#\", group: \"Library\" },\n    { label: \"Words\", icon: LibraryIcon, href: \"#\", group: \"Library\", count: \"48\" },\n  ],\n  settings: { label: \"Settings\", href: \"#\" },\n  trail: \"Lessons\",\n}\n\nconst lessons: CourseOutlineItem[] = [\n  { id: \"3.1\", number: \"3.1\", title: \"What a wave is\", meta: \"10 min\", status: \"done\", href: \"#\" },\n  { id: \"3.2\", number: \"3.2\", title: \"Sets and lulls\", meta: \"12 min\", status: \"done\", href: \"#\" },\n  { id: \"3.3\", number: \"3.3\", title: \"Where the peak breaks\", status: \"current\", progress: 40, href: \"#\", end: <Button size=\"sm\">Continue</Button> },\n  { id: \"3.4\", number: \"3.4\", title: \"Rips and currents\", meta: \"10 min\", status: \"next\", href: \"#\" },\n  { id: \"3.5\", number: \"3.5\", title: \"Chapter check\", meta: \"12 questions\", status: \"locked\", end: <Badge look=\"status\" tone=\"neutral\">After 3.4</Badge> },\n]\n\nfunction ChapterBlock({ state = \"chapter\" }: { state?: string }) {\n  return (\n    <CourseFrame\n      sidebar={state === \"sidebar\" ? sidebar : undefined}\n      back={{ label: \"Level 1\", href: \"#\" }}\n      tools={<Button variant=\"ghost\" size=\"icon\" aria-label=\"Search\"><SearchIcon /></Button>}\n    >\n      <div className=\"flex flex-col gap-10\">\n        <IntroCard\n          breakout\n          icon={<WavesIcon />}\n          eyebrow=\"Chapter 3 of 6\"\n          title=\"Reading the waves\"\n          description=\"Learn to read a beach from the sand: where waves break, when they come, and which water to stay out of.\"\n          aside={\n            <IntroCardFloat>\n              <CardHeader><Text variant=\"eyebrow\">This chapter</Text></CardHeader>\n              <CardContent className=\"flex flex-col gap-3\">\n                <Progress value={40} aria-label=\"Chapter done\"><Text variant=\"small\">2 of 5 lessons</Text></Progress>\n                <StatRow items={[{ value: \"56 min\", label: \"to read\" }, { value: \"18\", label: \"new words\" }]} />\n              </CardContent>\n            </IntroCardFloat>\n          }\n          actions={\n            <>\n              <Button>Continue lesson 3.3<ArrowRightIcon data-icon=\"inline-end\" /></Button>\n              <Button variant=\"outline\"><PencilIcon />Practise</Button>\n            </>\n          }\n        />\n        <CourseSection title=\"Lessons\" note=\"5 · 2 done\">\n          <CourseOutline items={lessons} />\n        </CourseSection>\n        <ReaderNext title=\"Next chapter\" items={[{ title: \"Paddling out\", meta: \"Chapter 4 · 4 lessons\" }]} />\n      </div>\n    </CourseFrame>\n  )\n}\n\nexport { ChapterBlock }\n",
+      "type": "registry:component",
+      "target": "@components/blocks/chapter.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "release": "3.19.0",
+    "changes": [
+      {
+        "date": "2026-12-12",
+        "version": "3.19.0",
+        "kind": "New",
+        "text": "ten blocks for a course, each with and without a sidebar."
+      }
+    ]
+  }
+}

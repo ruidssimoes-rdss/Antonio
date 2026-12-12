@@ -2,6 +2,25 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.19.0
+
+12 December 2026
+
+### New
+
+- **Learning pack**: a new pack for courses and lessons. Add it with `npx antonio-ui add pack learning`.
+- **Course Frame**: the frame of a course's screens. A quiet top row with back, the tools and the theme, or the same content in App Shell's sidebar look with `sidebar`. `bar` floats a Toolbar at the foot for a task's actions.
+- **Intro Card**: a wide card that opens a lesson, a chapter, a word or a result. A picture with a floating paper card, the title and two key points or actions. `breakout` runs it `160px` past the text column from `768px`.
+- **Stat Row**: a few figures over their labels, plain inside a card or `look="framed"` as a strip.
+- **Question**: practice and exam questions on one scrolling page. Answered ones fold to a line with a tick or a cross and open to show why; `upcoming` shows the rest dimmed or folds them. QuestionGap for fill the gap, QuestionFeedback for the line under an answer.
+- **Exam Part**: one part of an exam. A handed in part folds to a row, the current one carries its text as a paper card, the next one shows locked.
+- **Section Reader**: a read in sections as a scroll, as one section a page, or as a grid of pages, switched by a Segmented Control under its opening. No toolbar and no book spread.
+- **Word Card, Word List**: words to learn with their meaning, status and listen. SentenceList for sentences with their translations.
+- **Forms Table**: a word's forms by set, such as a verb in every tense. One table from `560px` of its own width, one set at a time below.
+- **Course Outline**: lessons or chapters in order, with done, current (with Progress), next and locked.
+- **Flashcard**: a word to recall on its pile, with the meaning and a sentence once shown.
+- **Course home, Chapter, Lesson, Practice, Exam, Results, Verb forms, Words, Word, Flashcards**: ten blocks for a course, each with and without a sidebar.
+
 ## 3.18.0
 
 12 December 2026

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { BookOpenIcon, MessagesIcon, WalletIcon, type IconComponent } from "@/components/icons"
+import { BookOpenIcon, MessagesIcon, PencilIcon, WalletIcon, type IconComponent } from "@/components/icons"
 import { HalftoneIcon, MegaphoneIcon } from "@/components/site-icons"
 import { Tile, TileIcon } from "@/components/tile"
 import { PageIntro } from "@/app/page-intro"
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 
 const packIcons: Record<string, IconComponent> = {
   reading: BookOpenIcon,
+  learning: PencilIcon,
   business: WalletIcon,
   assistant: MessagesIcon,
   marketing: MegaphoneIcon,

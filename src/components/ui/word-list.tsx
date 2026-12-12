@@ -1,0 +1,95 @@
+import * as React from "react"
+import { cn } from "cn"
+
+import { VolumeIcon } from "@/components/icons"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+
+// Word List: words to learn as rows on thin rules. Each row: the word (15,
+// in ink) with its kind beside it in the small grey ("fem.", "verb"), the
+// meaning, a status Badge (New, Learning, Known) and a listen button. From
+// 640 the four sit in columns (the word 192 wide, the status 96); on a phone
+// the meaning goes under the word, the status hides and listen stays at the
+// row's end.
+// SentenceList is the same rule look for sentences: the sentence in ink,
+// its translation under it in grey, listen at the end. lang marks the
+// language the words are in, so a screen reader says them in it.
+
+type WordListStatus = "new" | "learning" | "known"
+type WordListItem = { term: string; meaning: React.ReactNode; kind?: string; status?: WordListStatus }
+
+const statusTone = { new: "neutral", learning: "info", known: "success" } as const
+const wordListLabels = { new: "New", learning: "Learning", known: "Known", listen: "Listen to {term}" }
+
+function WordList({
+  words,
+  onListen,
+  lang = "pt-PT",
+  labels: labelsProp,
+  className,
+  ...props
+}: Omit<React.ComponentProps<"ul">, "children"> & {
+  words: WordListItem[]
+  onListen?: (term: string) => void
+  lang?: string
+  labels?: Partial<typeof wordListLabels>
+}) {
+  const labels = { ...wordListLabels, ...labelsProp }
+  return (
+    <ul data-slot="word-list" className={cn("flex flex-col border-b", className)} {...props}>
+      {words.map((word) => (
+        <li key={word.term} className="flex items-center gap-4 border-t py-3">
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-4">
+            <div className="flex items-baseline gap-2 sm:w-48 sm:shrink-0">
+              <span lang={lang} className="text-base font-medium text-foreground">{word.term}</span>
+              {word.kind && <span className="text-xs text-muted-foreground">{word.kind}</span>}
+            </div>
+            <span className="text-sm text-muted-foreground sm:flex-1">{word.meaning}</span>
+          </div>
+          <div className="w-24 shrink-0 max-sm:hidden">
+            {word.status && <Badge look="status" tone={statusTone[word.status]}>{labels[word.status]}</Badge>}
+          </div>
+          {onListen ? (
+            <Button variant="ghost" size="icon" aria-label={labels.listen.replace("{term}", word.term)} onClick={() => onListen(word.term)}>
+              <VolumeIcon />
+            </Button>
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function SentenceList({
+  sentences,
+  onListen,
+  lang = "pt-PT",
+  listenLabel = "Listen",
+  className,
+  ...props
+}: Omit<React.ComponentProps<"ul">, "children"> & {
+  sentences: { text: string; translation: React.ReactNode }[]
+  onListen?: (text: string) => void
+  lang?: string
+  listenLabel?: string
+}) {
+  return (
+    <ul data-slot="sentence-list" className={cn("flex flex-col border-b", className)} {...props}>
+      {sentences.map((s) => (
+        <li key={s.text} className="flex items-start gap-3 border-t py-3">
+          <div className="flex flex-1 flex-col gap-0.5">
+            <span lang={lang} className="text-sm font-medium text-foreground">{s.text}</span>
+            <span className="text-sm text-muted-foreground">{s.translation}</span>
+          </div>
+          {onListen && (
+            <Button variant="ghost" size="icon" aria-label={listenLabel} onClick={() => onListen(s.text)}>
+              <VolumeIcon />
+            </Button>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export { WordList, SentenceList, wordListLabels, type WordListItem, type WordListStatus }

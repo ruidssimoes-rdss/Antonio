@@ -22,12 +22,13 @@ const jobs = ["Frame", "Forms", "Data", "Content", "Overlays", "Feedback", "Conv
 
 // The installable sets. Base is the default install; each other pack has its
 // own page and installs as one: npx antonio-ui add pack <name>.
-const packs = ["base", "reading", "business", "assistant", "marketing", "ambient"] as const
+const packs = ["base", "reading", "learning", "business", "assistant", "marketing", "ambient"] as const
 
 // Each pack's page: its name and its line.
 const packInfo: Record<(typeof packs)[number], { name: string; line: string }> = {
   base: { name: "Base", line: "The default install: the core and the general pieces and blocks." },
   reading: { name: "Reading", line: "Long reads, books and lessons: paged and scrolled, with their contents and progress." },
+  learning: { name: "Learning", line: "Courses and lessons: openings, lessons in three views, practice, exams, results and words to learn." },
   business: { name: "Business", line: "Money and operations: periods, documents, checks, billing, teams and records." },
   assistant: { name: "Assistant", line: "Conversations with an assistant: messages, the composer, its state and the steps it took." },
   marketing: { name: "Marketing", line: "Sites and portfolios: heroes, sections, pricing, case studies and screens shown off." },
@@ -211,6 +212,17 @@ const cards: Card[] = [
   { kind: "piece", slug: "tree-view", short: "Folders and files that open", job: "Data", pack: "base", layer: "composed", status: "experimental" },
   { kind: "piece", slug: "truncate", short: "Long text cut short", job: "Data", pack: "base", layer: "composed", status: "stable" },
   // Blocks: ready screens.
+  { kind: "piece", slug: "course-frame", short: "A course screen's frame", job: "Frame", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "A quiet top row with a back button and the tools; with a sidebar, App Shell's sidebar look. The foot Toolbar is labelled and every control in it is a real button." },
+  { kind: "piece", slug: "intro-card", short: "A wide card to open a page", job: "Content", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "The title is the page's heading (h1 unless titleAs says otherwise). The picture is decoration; the floating card's figures are a description list." },
+  { kind: "piece", slug: "stat-row", short: "A few figures in a row", job: "Data", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "A description list: each figure is read with its label." },
+  { kind: "piece", slug: "question", short: "One question in a list", job: "Forms", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "Questions are an ordered list; the open one carries aria-current. An answered one is a button that opens its review (aria-expanded) and names right or wrong; waiting ones are inert." },
+  { kind: "piece", slug: "exam-part", short: "One part of an exam", job: "Forms", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "Each part is a section with its name as a heading. A done part opens from a button with aria-expanded; the current one carries aria-current." },
+  { kind: "piece", slug: "section-reader", short: "A read in three views", job: "Content", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "The view switch is a Segmented Control. In Pages the arrow keys turn and focus moves to the new heading; the foot nav names the previous and next sections. Grid cards are buttons with aria-current on the current page." },
+  { kind: "piece", slug: "word-card", short: "A word with its meaning", job: "Content", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "The word carries its language (lang) and the listen button is named after it." },
+  { kind: "piece", slug: "word-list", short: "Words as rows with status", job: "Data", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "A list; each word carries its language (lang), its status is a Badge and each listen button is named after its word." },
+  { kind: "piece", slug: "forms-table", short: "A word's forms by tense", job: "Data", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "A real table with a caption and row and column headers where there is room; on a narrow width a Segmented Control picks the set and each form has a named listen button." },
+  { kind: "piece", slug: "course-outline", short: "Lessons or chapters in order", job: "Data", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "An ordered list; the current row carries aria-current, a done row's tick is named." },
+  { kind: "piece", slug: "flashcard", short: "A card to recall a word", job: "Content", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "The answer is announced when it shows (aria-live); the pile behind is hidden from screen readers." },
   { kind: "block", slug: "starter-list", short: "A bare list page", job: "Frame", pack: "base", layer: "composed", status: "stable" },
   { kind: "block", slug: "starter-detail", short: "A bare record page", job: "Frame", pack: "base", layer: "composed", status: "stable" },
   { kind: "block", slug: "starter-settings", short: "A bare settings page", job: "Frame", pack: "base", layer: "composed", status: "stable" },
@@ -242,6 +254,16 @@ const cards: Card[] = [
   { kind: "block", slug: "agent-approval", short: "Proposals to approve", job: "Conversation", pack: "assistant", layer: "composed", status: "stable" },
   { kind: "block", slug: "today", short: "A learner's first page", job: "Content", pack: "reading", layer: "composed", status: "experimental" },
   { kind: "block", slug: "long-read", short: "A long read cut into pages", job: "Content", pack: "reading", layer: "composed", status: "stable" },
+  { kind: "block", slug: "course-home", short: "Where a learner lands", job: "Content", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search." },
+  { kind: "block", slug: "chapter", short: "A chapter and its lessons", job: "Content", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search." },
+  { kind: "block", slug: "lesson", short: "A lesson in three views", job: "Content", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search." },
+  { kind: "block", slug: "practice", short: "Practice on one page", job: "Content", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search." },
+  { kind: "block", slug: "exam", short: "An exam in parts", job: "Content", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search." },
+  { kind: "block", slug: "results", short: "A score and the answers", job: "Content", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search." },
+  { kind: "block", slug: "verb-forms", short: "A verb in every tense", job: "Content", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search." },
+  { kind: "block", slug: "words", short: "A word list to filter", job: "Content", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search." },
+  { kind: "block", slug: "word", short: "One word's page", job: "Content", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search." },
+  { kind: "block", slug: "flashcards", short: "A review, card by card", job: "Content", pack: "learning", layer: "composed", status: "experimental", since: "3.19.0", a11y: "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search." },
   // Patterns: how a screen is arranged.
   { kind: "pattern", slug: "list", status: "stable" },
   { kind: "pattern", slug: "record", status: "stable" },

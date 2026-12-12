@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "word-card",
+  "title": "Word Card",
+  "description": "A word to learn as a small card: the word, its meaning and a listen button.",
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/button",
+    "@antonio/card"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/word-card.tsx",
+      "content": "import * as React from \"react\"\n\nimport { VolumeIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\n\n// Word Card: one word to learn, as a small card: the word as the title, a\n// listen button at its end (ghost, 28 square) and the meaning under it.\n// Set them two across in a lesson's word section. The listen button's name\n// says the word (\"Listen to a onda\").\n\nfunction WordCard({\n  term,\n  meaning,\n  onListen,\n  listenLabel = \"Listen to {term}\",\n  className,\n  ...props\n}: Omit<React.ComponentProps<typeof Card>, \"children\"> & {\n  term: string\n  meaning: React.ReactNode\n  onListen?: () => void\n  listenLabel?: string\n}) {\n  return (\n    <Card size=\"sm\" data-slot=\"word-card\" className={className} {...props}>\n      <CardHeader>\n        <div className=\"flex items-center justify-between gap-2\">\n          <CardTitle lang=\"pt-PT\">{term}</CardTitle>\n          {onListen && (\n            <Button variant=\"ghost\" size=\"icon\" className=\"-my-1\" aria-label={listenLabel.replace(\"{term}\", term)} onClick={onListen}>\n              <VolumeIcon />\n            </Button>\n          )}\n        </div>\n        <CardDescription>{meaning}</CardDescription>\n      </CardHeader>\n    </Card>\n  )\n}\n\nexport { WordCard }\n",
+      "type": "registry:ui",
+      "target": "@ui/word-card.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.19.0",
+    "changes": [
+      {
+        "date": "2026-12-12",
+        "version": "3.19.0",
+        "kind": "New",
+        "text": "words to learn with their meaning, status and listen. SentenceList for sentences with their translations."
+      }
+    ]
+  }
+}

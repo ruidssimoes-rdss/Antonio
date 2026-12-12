@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "course-frame",
+  "title": "Course Frame",
+  "description": "The frame of a course's screens: a quiet top row, or the same content in App Shell's sidebar look, with an optional Toolbar at the foot.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/app-shell",
+    "@antonio/button",
+    "@antonio/page-header",
+    "@antonio/theme-toggle",
+    "@antonio/toolbar"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/course-frame.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { ChevronLeftIcon } from \"@/components/icons\"\nimport { AppShell, type AppShellBrand, type AppShellNavItem } from \"@/components/ui/app-shell\"\nimport { Button } from \"@/components/ui/button\"\nimport { PageHeader } from \"@/components/ui/page-header\"\nimport { ThemeToggle } from \"@/components/ui/theme-toggle\"\nimport { Toolbar } from \"@/components/ui/toolbar\"\n\n// Course Frame: the frame of a course's screens, with or without a sidebar,\n// from the same content. Without one (the default) the page has no chrome\n// but a quiet top row: back to where you came from on the left (a ghost\n// button with its chevron), the app's tools and the theme on the right; the\n// content sits in one column under it, 640 wide (text), 768 (wide) or 480\n// (narrow, for one card at a time), 20\n// from the edges on a phone. With sidebar, the same content sits in App\n// Shell's sidebar look: the brand, Search and the course's nav (Home,\n// Lessons, Practice, the library), the trail in the panel's top row with\n// the tools at its end. bar is an optional António Toolbar floating at the\n// foot for a task's own actions (End, the score, the timer, Hand in): fixed\n// 16 above the window's foot without a sidebar (24 from 768), and over the\n// panel's foot with one. Content leaves room for it.\n\ntype CourseFrameSidebar = {\n  brand: AppShellBrand\n  nav: AppShellNavItem[]\n  navLabel?: string\n  settings?: AppShellNavItem\n  trail?: React.ReactNode\n}\n\nfunction CourseFrame({\n  sidebar,\n  back,\n  tools,\n  bar,\n  barLabel = \"Actions\",\n  width = \"text\",\n  className,\n  children,\n}: {\n  sidebar?: CourseFrameSidebar\n  back?: { label: string; href?: string; onClick?: () => void }\n  tools?: React.ReactNode\n  bar?: React.ReactNode\n  barLabel?: string\n  width?: \"text\" | \"wide\" | \"narrow\"\n  className?: string\n  children: React.ReactNode\n}) {\n  const column = cn(\"mx-auto w-full\", width === \"text\" ? \"max-w-160\" : width === \"narrow\" ? \"max-w-120\" : \"max-w-192\")\n  const toolbar = bar && (\n    <Toolbar aria-label={barLabel} className=\"max-w-full shadow-paper\">\n      {bar}\n    </Toolbar>\n  )\n\n  if (sidebar)\n    return (\n      <AppShell\n        id=\"course-frame\"\n        look=\"sidebar\"\n        contentAlign=\"top\"\n        brand={sidebar.brand}\n        nav={sidebar.nav}\n        navLabel={sidebar.navLabel}\n        settings={sidebar.settings}\n        stripEnd={<ThemeToggle className=\"border border-border bg-sheet\" />}\n        breadcrumb={sidebar.trail}\n        header={\n          <PageHeader look=\"toprow\">\n            <div className=\"flex flex-1 items-center justify-end gap-1\">{tools}</div>\n          </PageHeader>\n        }\n        floating={toolbar && <div className=\"absolute inset-x-0 bottom-3 flex justify-center px-3\">{toolbar}</div>}\n        className={className}\n      >\n        <div data-slot=\"course-frame\" className={cn(column, bar && \"pb-20\")}>\n          {children}\n        </div>\n      </AppShell>\n    )\n\n  const BackTag = back?.href ? \"a\" : \"button\"\n  return (\n    <div data-slot=\"course-frame\" className={cn(\"min-h-svh bg-background\", bar ? \"pb-28\" : \"pb-16\", className)}>\n      <header className={cn(column, \"flex items-center justify-between gap-2 px-5 pt-4\", width !== \"wide\" && \"md:max-w-240\")}>\n        {back ? (\n          <Button variant=\"ghost\" size=\"sm\" className=\"-ms-2\" nativeButton={BackTag === \"button\"} render={<BackTag href={back.href} onClick={back.onClick} />}>\n            <ChevronLeftIcon />\n            {back.label}\n          </Button>\n        ) : (\n          <span />\n        )}\n        <div className=\"flex items-center gap-1\">\n          {tools}\n          <ThemeToggle />\n        </div>\n      </header>\n      <main className={cn(column, \"px-5 pt-6 md:pt-10\")}>{children}</main>\n      {toolbar && <div className=\"fixed inset-x-0 bottom-4 z-20 flex justify-center px-3 md:bottom-6\">{toolbar}</div>}\n    </div>\n  )\n}\n\n// CourseHeading: a screen's own heading inside the frame: an eyebrow (where\n// it sits), the title at 24 with something after it (a listen button), and\n// a quiet line. CourseSection: a part of a screen under a heading at 15,\n// with a quiet note or an action at the heading's end, 16 above its content.\n\nfunction CourseHeading({\n  eyebrow,\n  title,\n  after,\n  line,\n  lang,\n  className,\n}: {\n  eyebrow?: React.ReactNode\n  title: React.ReactNode\n  after?: React.ReactNode\n  line?: React.ReactNode\n  lang?: string\n  className?: string\n}) {\n  return (\n    <div data-slot=\"course-heading\" className={cn(\"flex flex-col gap-1\", className)}>\n      {eyebrow && <p className=\"text-xs font-medium text-muted-foreground\">{eyebrow}</p>}\n      <div className=\"flex items-center gap-3\">\n        <h1 lang={lang} className=\"text-2xl font-medium text-foreground\">{title}</h1>\n        {after}\n      </div>\n      {line && <p className=\"text-sm text-muted-foreground\">{line}</p>}\n    </div>\n  )\n}\n\nfunction CourseSection({\n  title,\n  note,\n  action,\n  className,\n  children,\n  ...props\n}: Omit<React.ComponentProps<\"section\">, \"title\"> & { title: React.ReactNode; note?: React.ReactNode; action?: React.ReactNode }) {\n  return (\n    <section data-slot=\"course-section\" className={cn(\"flex flex-col gap-4\", className)} {...props}>\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <h2 className=\"text-base font-medium text-foreground\">{title}</h2>\n        {note && <span className=\"text-xs text-muted-foreground\">{note}</span>}\n        {action}\n      </div>\n      {children}\n    </section>\n  )\n}\n\nexport { CourseFrame, CourseHeading, CourseSection, type CourseFrameSidebar }\n",
+      "type": "registry:ui",
+      "target": "@ui/course-frame.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.19.0",
+    "changes": [
+      {
+        "date": "2026-12-12",
+        "version": "3.19.0",
+        "kind": "New",
+        "text": "the frame of a course's screens. A quiet top row with back, the tools and the theme, or the same content in App Shell's sidebar look with `sidebar`. `bar` floats a Toolbar at the foot for a task's actions."
+      }
+    ]
+  }
+}

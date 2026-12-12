@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flashcard",
+  "title": "Flashcard",
+  "description": "A word to recall as a tall card on its pile, with the meaning and a sentence once it is shown.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/button",
+    "@antonio/card",
+    "@antonio/halftone-field",
+    "@antonio/separator"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/flashcard.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { VolumeIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { HalftoneField } from \"@/components/ui/halftone-field\"\nimport { Separator } from \"@/components/ui/separator\"\n\n// Flashcard: one word to recall, as a tall card with two cards stacked\n// behind it (the rest of the pile). A picture fills it (Halftone Field in\n// the brand by default), and a paper card sits at its foot with the word at\n// 24, a listen button and a quiet line. revealed adds the answer under a\n// dotted rule: the meaning, then a sentence with its translation. The app\n// puts its own buttons beside it (Show meaning; Again, Hard, Got it).\n// The answer is announced when it shows.\n\nconst brandField = \"[--field-ink:var(--primary)] [--field-paper:color-mix(in_oklab,var(--primary)_80%,var(--background))]\"\n\nfunction Flashcard({\n  term,\n  detail,\n  meaning,\n  example,\n  revealed = false,\n  media,\n  onListen,\n  listenLabel = \"Listen to {term}\",\n  lang = \"pt-PT\",\n  className,\n}: {\n  term: string\n  detail?: React.ReactNode\n  meaning: React.ReactNode\n  example?: { text: string; translation: React.ReactNode }\n  revealed?: boolean\n  media?: React.ReactNode\n  onListen?: () => void\n  listenLabel?: string\n  lang?: string\n  className?: string\n}) {\n  return (\n    <div data-slot=\"flashcard\" data-revealed={revealed || undefined} className={cn(\"relative\", className)}>\n      <div aria-hidden=\"true\" className=\"absolute inset-x-6 -bottom-3 h-full rounded-xl border bg-card\" />\n      <div aria-hidden=\"true\" className=\"absolute inset-x-3 -bottom-1.5 h-full rounded-xl border bg-card\" />\n      <Card className=\"relative\">\n        <CardContent>\n          <div className={cn(\"relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-lg p-4\", !media && brandField)}>\n            {media ?? <HalftoneField seed={term} speed={0} className=\"absolute inset-0\" />}\n            <Card look=\"paper\" className=\"relative w-full\">\n              <CardHeader>\n                <div className=\"flex items-center justify-between gap-2\">\n                  <CardTitle lang={lang} className=\"text-2xl leading-8\">{term}</CardTitle>\n                  {onListen && (\n                    <Button variant=\"ghost\" size=\"icon\" aria-label={listenLabel.replace(\"{term}\", term)} onClick={onListen}>\n                      <VolumeIcon />\n                    </Button>\n                  )}\n                </div>\n                {detail && <CardDescription>{detail}</CardDescription>}\n              </CardHeader>\n              <div aria-live=\"polite\">\n                {revealed && (\n                  <CardContent className=\"flex flex-col gap-3\">\n                    <Separator look=\"dotted\" />\n                    <p className=\"text-base font-medium text-foreground\">{meaning}</p>\n                    {example && (\n                      <p className=\"text-sm text-muted-foreground\">\n                        <span lang={lang} className=\"text-foreground\">{example.text}</span> {example.translation}\n                      </p>\n                    )}\n                  </CardContent>\n                )}\n              </div>\n            </Card>\n          </div>\n        </CardContent>\n      </Card>\n    </div>\n  )\n}\n\nexport { Flashcard }\n",
+      "type": "registry:ui",
+      "target": "@ui/flashcard.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.19.0",
+    "changes": [
+      {
+        "date": "2026-12-12",
+        "version": "3.19.0",
+        "kind": "New",
+        "text": "a word to recall on its pile, with the meaning and a sentence once shown."
+      }
+    ]
+  }
+}

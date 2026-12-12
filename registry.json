@@ -803,6 +803,50 @@
       ]
     },
     {
+      "name": "course-frame",
+      "type": "registry:ui",
+      "title": "Course Frame",
+      "description": "The frame of a course's screens: a quiet top row, or the same content in App Shell's sidebar look, with an optional Toolbar at the foot.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/button",
+        "@antonio/page-header",
+        "@antonio/theme-toggle",
+        "@antonio/toolbar"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/course-frame.tsx",
+          "type": "registry:ui",
+          "target": "@ui/course-frame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "course-outline",
+      "type": "registry:ui",
+      "title": "Course Outline",
+      "description": "The lessons of a chapter or the chapters of a course in order, with what is done, what is next and how far the current one is.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/progress"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/course-outline.tsx",
+          "type": "registry:ui",
+          "target": "@ui/course-outline.tsx"
+        }
+      ]
+    },
+    {
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data Table",
@@ -1049,6 +1093,28 @@
       ]
     },
     {
+      "name": "exam-part",
+      "type": "registry:ui",
+      "title": "Exam Part",
+      "description": "One part of an exam as a section: handed in parts fold to a row, the current one carries its text, the next one is locked.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/badge",
+        "@antonio/card",
+        "@antonio/progress"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/exam-part.tsx",
+          "type": "registry:ui",
+          "target": "@ui/exam-part.tsx"
+        }
+      ]
+    },
+    {
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
@@ -1117,6 +1183,29 @@
       ]
     },
     {
+      "name": "flashcard",
+      "type": "registry:ui",
+      "title": "Flashcard",
+      "description": "A word to recall as a tall card on its pile, with the meaning and a sentence once it is shown.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/halftone-field",
+        "@antonio/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/flashcard.tsx",
+          "type": "registry:ui",
+          "target": "@ui/flashcard.tsx"
+        }
+      ]
+    },
+    {
       "name": "form",
       "type": "registry:ui",
       "title": "Form",
@@ -1130,6 +1219,27 @@
           "path": "src/components/ui/form.tsx",
           "type": "registry:ui",
           "target": "@ui/form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "forms-table",
+      "type": "registry:ui",
+      "title": "Forms Table",
+      "description": "A word's forms across its sets, such as a verb in every tense: one table where there is room, one set at a time where there is not.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/forms-table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/forms-table.tsx"
         }
       ]
     },
@@ -1356,6 +1466,30 @@
           "path": "src/components/ui/inspector.tsx",
           "type": "registry:ui",
           "target": "@ui/inspector.tsx"
+        }
+      ]
+    },
+    {
+      "name": "intro-card",
+      "type": "registry:ui",
+      "title": "Intro Card",
+      "description": "A wide card that opens a lesson, a chapter, a word or a result: a picture with a floating card, the title and key points or actions.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/halftone-field",
+        "@antonio/progress",
+        "@antonio/stat-row"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/intro-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/intro-card.tsx"
         }
       ]
     },
@@ -1965,6 +2099,27 @@
       ]
     },
     {
+      "name": "question",
+      "type": "registry:ui",
+      "title": "Question",
+      "description": "Practice and exam questions on one scrolling page: answered ones fold to a line, the current one is open, the rest wait.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/progress"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/question.tsx",
+          "type": "registry:ui",
+          "target": "@ui/question.tsx"
+        }
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio Group",
@@ -2138,6 +2293,29 @@
           "path": "src/components/ui/search-input.tsx",
           "type": "registry:ui",
           "target": "@ui/search-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-reader",
+      "type": "registry:ui",
+      "title": "Section Reader",
+      "description": "A read in sections, shown as a scroll, as one section a page, or as a grid of pages, switched under its opening.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/halftone-field",
+        "@antonio/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/section-reader.tsx",
+          "type": "registry:ui",
+          "target": "@ui/section-reader.tsx"
         }
       ]
     },
@@ -2416,6 +2594,22 @@
           "path": "src/components/ui/stat-card.tsx",
           "type": "registry:ui",
           "target": "@ui/stat-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat-row",
+      "type": "registry:ui",
+      "title": "Stat Row",
+      "description": "A few figures, each a value over its label, in a quiet grid or a framed strip.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/stat-row.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stat-row.tsx"
         }
       ]
     },
@@ -2878,6 +3072,45 @@
           "path": "src/components/ui/use-reduced-motion.ts",
           "type": "registry:hook",
           "target": "@ui/use-reduced-motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "word-card",
+      "type": "registry:ui",
+      "title": "Word Card",
+      "description": "A word to learn as a small card: the word, its meaning and a listen button.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/card"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/word-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/word-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "word-list",
+      "type": "registry:ui",
+      "title": "Word List",
+      "description": "Words to learn as rows with their kind, meaning, status and listen, and sentences with their translations.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/badge",
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/word-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/word-list.tsx"
         }
       ]
     },
@@ -3688,6 +3921,238 @@
       ]
     },
     {
+      "name": "course-home",
+      "type": "registry:block",
+      "title": "Course home",
+      "description": "Where a learner lands: the level, the chapters and words due.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/badge",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/course-frame",
+        "@antonio/course-outline",
+        "@antonio/intro-card",
+        "@antonio/progress",
+        "@antonio/stat-row",
+        "@antonio/text",
+        "@antonio/word-card"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/course-home.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/course-home.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chapter",
+      "type": "registry:block",
+      "title": "Chapter",
+      "description": "A chapter's page: what it covers and its lessons.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/badge",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/course-frame",
+        "@antonio/course-outline",
+        "@antonio/intro-card",
+        "@antonio/progress",
+        "@antonio/reader",
+        "@antonio/stat-row",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/chapter.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/chapter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lesson",
+      "type": "registry:block",
+      "title": "Lesson",
+      "description": "One lesson, read as a scroll, as pages or as a grid.",
+      "registryDependencies": [
+        "@antonio/alert",
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/course-frame",
+        "@antonio/intro-card",
+        "@antonio/prose",
+        "@antonio/reader",
+        "@antonio/section-reader",
+        "@antonio/stat-row",
+        "@antonio/text",
+        "@antonio/word-card"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/lesson.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/lesson.tsx"
+        }
+      ]
+    },
+    {
+      "name": "practice",
+      "type": "registry:block",
+      "title": "Practice",
+      "description": "A lesson's questions on one scrolling page.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/course-frame",
+        "@antonio/input",
+        "@antonio/question",
+        "@antonio/radio-group",
+        "@antonio/text",
+        "@antonio/toolbar"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/practice.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/practice.tsx"
+        }
+      ]
+    },
+    {
+      "name": "exam",
+      "type": "registry:block",
+      "title": "Exam",
+      "description": "Every part of an exam on one scrolling page.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/course-frame",
+        "@antonio/exam-part",
+        "@antonio/question",
+        "@antonio/radio-group",
+        "@antonio/text",
+        "@antonio/toolbar"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/exam.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/exam.tsx"
+        }
+      ]
+    },
+    {
+      "name": "results",
+      "type": "registry:block",
+      "title": "Results",
+      "description": "The end of a practice or an exam: the score and why.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/course-frame",
+        "@antonio/exam-part",
+        "@antonio/intro-card",
+        "@antonio/question"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/results.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/results.tsx"
+        }
+      ]
+    },
+    {
+      "name": "verb-forms",
+      "type": "registry:block",
+      "title": "Verb forms",
+      "description": "A verb in every tense, with sentences.",
+      "registryDependencies": [
+        "@antonio/alert",
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/course-frame",
+        "@antonio/forms-table",
+        "@antonio/word-list"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/verb-forms.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/verb-forms.tsx"
+        }
+      ]
+    },
+    {
+      "name": "words",
+      "type": "registry:block",
+      "title": "Words",
+      "description": "A set of words to learn, searchable by status.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/course-frame",
+        "@antonio/search-input",
+        "@antonio/segmented-control",
+        "@antonio/text",
+        "@antonio/word-list"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/words.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/words.tsx"
+        }
+      ]
+    },
+    {
+      "name": "word",
+      "type": "registry:block",
+      "title": "Word",
+      "description": "One word's page: meaning, sentences, related words.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/badge",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/course-frame",
+        "@antonio/intro-card",
+        "@antonio/word-list"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/word.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/word.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flashcards",
+      "type": "registry:block",
+      "title": "Flashcards",
+      "description": "A review of words due, one card at a time.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/course-frame",
+        "@antonio/flashcard",
+        "@antonio/progress",
+        "@antonio/text",
+        "@antonio/toolbar"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/flashcards.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/flashcards.tsx"
+        }
+      ]
+    },
+    {
       "name": "antonio-all",
       "type": "registry:item",
       "title": "Every piece",
@@ -3726,6 +4191,8 @@
         "@antonio/context-meter",
         "@antonio/copy-button",
         "@antonio/corner-fold",
+        "@antonio/course-frame",
+        "@antonio/course-outline",
         "@antonio/data-table",
         "@antonio/date-picker",
         "@antonio/density-strip",
@@ -3737,10 +4204,13 @@
         "@antonio/dropdown-menu",
         "@antonio/empty",
         "@antonio/error-state",
+        "@antonio/exam-part",
         "@antonio/field",
         "@antonio/file-upload",
         "@antonio/filter-bar",
+        "@antonio/flashcard",
         "@antonio/form",
+        "@antonio/forms-table",
         "@antonio/glass-mark",
         "@antonio/halftone-field",
         "@antonio/hover-card",
@@ -3750,6 +4220,7 @@
         "@antonio/input-group",
         "@antonio/input-otp",
         "@antonio/inspector",
+        "@antonio/intro-card",
         "@antonio/item",
         "@antonio/kbd",
         "@antonio/label",
@@ -3778,6 +4249,7 @@
         "@antonio/prompt-box",
         "@antonio/prose",
         "@antonio/pulse",
+        "@antonio/question",
         "@antonio/radio-group",
         "@antonio/rating",
         "@antonio/reader",
@@ -3786,6 +4258,7 @@
         "@antonio/screen-stage",
         "@antonio/scroll-area",
         "@antonio/search-input",
+        "@antonio/section-reader",
         "@antonio/segmented-control",
         "@antonio/select",
         "@antonio/separator",
@@ -3797,6 +4270,7 @@
         "@antonio/spinner",
         "@antonio/split-layout",
         "@antonio/stat-card",
+        "@antonio/stat-row",
         "@antonio/status-dot",
         "@antonio/stepper",
         "@antonio/swatch-picker",
@@ -3817,7 +4291,9 @@
         "@antonio/tour",
         "@antonio/trace",
         "@antonio/tree-view",
-        "@antonio/truncate"
+        "@antonio/truncate",
+        "@antonio/word-card",
+        "@antonio/word-list"
       ]
     },
     {
@@ -3836,6 +4312,36 @@
         "@antonio/prose",
         "@antonio/reader",
         "@antonio/today"
+      ]
+    },
+    {
+      "name": "antonio-pack-learning",
+      "type": "registry:item",
+      "title": "Learning pack",
+      "description": "Courses and lessons: openings, lessons in three views, practice, exams, results and words to learn. Every piece and block in António's Learning pack, with the theme.",
+      "registryDependencies": [
+        "@antonio/antonio-theme",
+        "@antonio/chapter",
+        "@antonio/course-frame",
+        "@antonio/course-home",
+        "@antonio/course-outline",
+        "@antonio/exam",
+        "@antonio/exam-part",
+        "@antonio/flashcard",
+        "@antonio/flashcards",
+        "@antonio/forms-table",
+        "@antonio/intro-card",
+        "@antonio/lesson",
+        "@antonio/practice",
+        "@antonio/question",
+        "@antonio/results",
+        "@antonio/section-reader",
+        "@antonio/stat-row",
+        "@antonio/verb-forms",
+        "@antonio/word",
+        "@antonio/word-card",
+        "@antonio/word-list",
+        "@antonio/words"
       ]
     },
     {
