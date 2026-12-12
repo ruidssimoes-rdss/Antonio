@@ -25,6 +25,8 @@
 //   chrome     no faded text (text-muted-foreground/60) in the site's frame
 //   sample     every component and icon a Library, Foundations or Motion
 //              code sample uses is imported in that sample
+//   locale     no US locale fallbacks ("en-US"): dates read the UK way
+//              (en-GB) and weeks start on Monday
 // The allowlist below names the few places a rule is broken on purpose, each
 // with its reason. "Look" entries are open design questions; "Stock"
 // entries are shadcn's own code.
@@ -101,6 +103,7 @@ const checks = [
   { rule: "duration", re: /(?<![\w-])(?:duration|delay)-(?!0(?![\w.]))\d+(?![\w-])/g, say: "use duration-overlay, -quick, -move or -theme" },
   { rule: "lucide", re: /["']lucide-react["']/g, say: "icons come from @/components/icons" },
   { rule: "weight", re: /(?<![\w-])font-(?:thin|extralight|light|semibold|bold|extrabold|black)(?![\w-])|fontWeight:\s*["']?(?!(?:400|500)\b|["']?normal)[\w"']+|font-weight:\s*(?!(?:400|500|normal|inherit)\b)\w+/g, say: "weights 400 and 500 only" },
+  { rule: "locale", re: /["'`]en-US["'`]/g, say: "dates read the UK way: use en-GB" },
   { rule: "dash", re: /[\u2013\u2014]|&[mn]dash;|\\u201[34]/g, say: "no em or en dashes; use a comma, colon, full stop or hyphen" },
   // The site's frame (the sidebar, the top row, Search) reads at 4.5:1: no
   // text faded with an alpha; text-quiet-foreground is the quietest step.

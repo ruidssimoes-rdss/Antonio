@@ -54,7 +54,7 @@ function setTransition(el: HTMLElement, value: string) {
 }
 
 // "A system built for cohesion with" and a drum of words that rolls one word
-// every 2.2s. The timer only touches the drum's own elements through refs,
+// every 2.2s, paused off screen and in a hidden tab. The timer only touches the drum's own elements through refs,
 // so nothing else on the page re-renders. The drum pauses while hovered.
 // Words further from the active one sit softer, up to a 3.6px blur.
 // With reduced motion only the active word shows, nothing moves, no blur.
@@ -111,8 +111,14 @@ function WordDrum({ children }: { children?: React.ReactNode }) {
     render()
     if (reduced) return
 
+    // Like every loop: it stops off screen and in a hidden tab.
+    let inView = true
+    const viewWatch = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting
+    })
+    viewWatch.observe(drum)
     const timer = window.setInterval(() => {
-      if (hovering) return
+      if (hovering || !inView || document.hidden) return
       const previous = active
       active = (active + 1) % words.length
       render(previous)
@@ -123,6 +129,7 @@ function WordDrum({ children }: { children?: React.ReactNode }) {
     drum.addEventListener("pointerleave", onLeave)
     return () => {
       window.clearInterval(timer)
+      viewWatch.disconnect()
       drum.removeEventListener("pointerenter", onEnter)
       drum.removeEventListener("pointerleave", onLeave)
     }

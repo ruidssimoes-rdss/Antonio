@@ -21,6 +21,16 @@
 //      edge of the widest block on the page, not part way across.
 //   9. One main landmark, at the top level, and landmarks named apart (axe's
 //      landmark rules at 1440), outside a piece's own demo.
+//  10. Inside demos too: an icon given fill="currentColor" fills (its .if
+//      parts are not transparent); no id is used twice on a page, hidden
+//      demos included; no wrapped text whose line height is under its font
+//      size (the lines overlap); a label in a disabled Field dims; at 1440 a
+//      Split Layout with two cards shows them side by side; under the
+//      system's reduced motion a Motion stage's switch reads on.
+//  11. Keys, Replay and the reader: Escape on an open menu hands focus to its
+//      trigger at once, so a quick Enter runs nothing; Replay on each Motion
+//      page moves something on the stage within 1.5s; a Paged Reader page
+//      that scrolls fades its foot while more sits below (no half line).
 // And, at 1440, what the site's frame does:
 //   - the sidebar's text reads at 4.5:1 in Day and Night (axe color-contrast);
 //   - Search opens empty every time, shows Recent after a pick, finds pages,
@@ -156,8 +166,102 @@ function probe() {
     const control = el.tagName === "BUTTON" || el.tagName === "A" || el.getAttribute("role") === "button"
     if (control && !(el.getAttribute("aria-label") || el.getAttribute("aria-labelledby") || el.textContent.trim() || el.title)) problems.push(`a ${el.tagName.toLowerCase()} with no name: ${name(el)}`)
     if (el.tagName === "IMG" && el.complete && el.naturalWidth === 0) problems.push(`a broken picture: ${el.getAttribute("src")}`)
+    // Wrapped text whose lines overlap: line height under the font size.
+    const lineHeight = parseFloat(style.lineHeight)
+    const fontSize = parseFloat(style.fontSize)
+    if (text && lineHeight && lineHeight < fontSize - 0.5 && el.getBoundingClientRect().height > lineHeight * 1.5 && style.display !== "inline") problems.push(`text on a ${lineHeight}px line at ${fontSize}px wraps onto lines that overlap: ${name(el)}`)
+  }
+
+  // Rule 9, demos included.
+  // Drawn on screen, read aloud or not (a Rating's stars are aria-hidden).
+  const drawn = (el) => {
+    const box = el.getBoundingClientRect()
+    return box.width > 1 && box.height > 1 && el.checkVisibility({ visibilityProperty: true }) && !el.closest("[inert]")
+  }
+  for (const part of document.querySelectorAll('.icon[fill="currentColor"] .if')) {
+    if (drawn(part.closest("svg")) && getComputedStyle(part).fill === "rgba(0, 0, 0, 0)") problems.push(`an icon given fill draws as an outline: ${name(part.closest("svg").parentElement)}`)
+  }
+  const ids = new Map()
+  for (const el of document.querySelectorAll("[id]")) if (el.id) ids.set(el.id, (ids.get(el.id) ?? 0) + 1)
+  for (const [id, count] of ids) if (count > 1) problems.push(`the id "${id}" is used ${count} times`)
+  for (const label of document.querySelectorAll('[data-slot=field][data-disabled=true] [data-slot=label], [data-slot=field][data-disabled=true] [data-slot=field-label]')) {
+    if (shown(label) && getComputedStyle(label).opacity === "1") problems.push(`a label in a disabled field does not dim: ${name(label)}`)
+  }
+  if (innerWidth >= 1280) {
+    for (const layout of document.querySelectorAll("[data-slot=split-layout]")) {
+      const cards = [...layout.querySelectorAll("[data-slot=split-layout-card]")].filter(shown).map((card) => card.getBoundingClientRect())
+      if (cards.length === 2 && Math.abs(cards[0].top - cards[1].top) > 1) problems.push("a Split Layout stacks its two cards at 1440: open its page at a width it splits at")
+    }
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (const label of document.querySelectorAll("label")) {
+      if (!label.textContent.startsWith("Reduced motion")) continue
+      // The label names the switch's hidden input, which sits beside it.
+      const input = document.getElementById(label.htmlFor)
+      const toggle = input?.parentElement?.querySelector("[role=switch]")
+      if (toggle && toggle.getAttribute("aria-checked") !== "true") problems.push("the stage's Reduced motion switch reads off while the system asks for reduced motion")
+    }
   }
   return [...new Set(problems)]
+}
+
+// Rule 10: a menu's Escape and the Motion pages' Replay, in a real browser.
+async function interactions(browser) {
+  const found = []
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+  const page = await context.newPage()
+  await page.goto(`${base}/motion/genie`, { waitUntil: "load" })
+  await settle(page)
+  const trigger = page.locator("[data-slot=dropdown-menu-trigger]:visible").first()
+  await trigger.focus()
+  await page.keyboard.press("Enter")
+  await page.waitForTimeout(700)
+  await page.keyboard.press("ArrowDown")
+  await page.evaluate(() => {
+    window.__menuClicks = 0
+    document.addEventListener("click", (event) => event.target.closest?.("[role=menuitem]") && window.__menuClicks++, true)
+  })
+  await page.keyboard.press("Escape")
+  await page.waitForTimeout(50)
+  if (!(await trigger.evaluate((el) => el === document.activeElement))) found.push("/motion/genie: 50ms after Escape, focus is not back on the menu's trigger")
+  await page.keyboard.press("Enter")
+  await page.waitForTimeout(100)
+  if (await page.evaluate(() => window.__menuClicks)) found.push("/motion/genie: Enter just after Escape ran a menu item")
+
+  // A Paged Reader page that scrolls fades its foot while more sits below,
+  // so a line cut by the edge never shows half (the reader lays out once it
+  // knows its width, so this waits for it).
+  await page.goto(`${base}/library/paged-reader`, { waitUntil: "load" })
+  await page.waitForSelector("[data-slot=paged-reader-page]", { timeout: 5000 }).catch(() => {})
+  await page.waitForTimeout(500)
+  const cut = await page.evaluate(() =>
+    [...document.querySelectorAll("[data-slot=paged-reader-page]")].some((section) => {
+      const body = [...section.children].find((child) => /auto|scroll/.test(getComputedStyle(child).overflowY))
+      return body && body.clientHeight > 0 && body.scrollHeight - body.scrollTop - body.clientHeight > 1 && !body.hasAttribute("data-more")
+    })
+  )
+  if (cut) found.push("/library/paged-reader: a page that scrolls cuts its last line at the foot (no fade)")
+
+  const motion = (await routes()).filter((path) => path.startsWith("/motion/"))
+  for (const path of motion) {
+    await page.goto(base + path, { waitUntil: "load" })
+    await settle(page)
+    const replay = page.getByRole("button", { name: "Replay", exact: true })
+    if (!(await replay.isVisible().catch(() => false))) continue
+    await page.evaluate(() => {
+      window.__moves = 0
+      // The switch's hidden input changes on its own; anything else counts,
+      // the page's own theme included (Day and Night's Replay).
+      new MutationObserver((list) => (window.__moves += list.filter((change) => change.target.nodeName !== "INPUT").length)).observe(document.documentElement, { subtree: true, attributes: true, childList: true, characterData: true })
+    })
+    await replay.click()
+    await page.waitForTimeout(1500)
+    const moved = await page.evaluate(() => window.__moves > 0 || document.getAnimations().some((animation) => animation.playState === "running" || animation.playState === "finished"))
+    if (!moved) found.push(`${path}: Replay moves nothing on the stage`)
+    await page.keyboard.press("Escape").catch(() => {})
+  }
+  await context.close()
+  return found
 }
 
 // Settled: fonts in, the tiles' previews loaded (they load as they come into
@@ -323,6 +427,7 @@ if (!updating) {
   }
   for (const problem of await frameChecks()) failures.push(problem)
   console.log(`check:site: rules checked on ${all.length} pages at 1440px in Day and on a phone in Night, and the frame's behaviour at 1440px`)
+  failures.push(...(await interactions(browser)))
 }
 
 // The pictures.

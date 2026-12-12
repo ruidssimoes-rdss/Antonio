@@ -1,6 +1,6 @@
 "use client"
 
-import { REGEXP_ONLY_DIGITS } from "input-otp"
+import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp"
 
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
 import {
@@ -18,7 +18,7 @@ function InputOtpDemo() {
       <Row label="Default">
         <Field className="w-fit">
           <FieldLabel htmlFor="otp-default">Sign-in code</FieldLabel>
-          <InputOTP id="otp-default" maxLength={6}>
+          <InputOTP id="otp-default" maxLength={6} pattern={REGEXP_ONLY_DIGITS_AND_CHARS}>
             <InputOTPGroup>
               <InputOTPSlot index={0} />
               <InputOTPSlot index={1} />

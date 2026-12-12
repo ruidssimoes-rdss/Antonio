@@ -103,7 +103,10 @@ function SlideToConfirm({
     cancelAnimationFrame(live.current.frame)
     const left = thumb.current?.getBoundingClientRect().left ?? event.clientX
     drag.current = { offset: event.clientX - left, id: event.pointerId }
-    event.currentTarget.setPointerCapture(event.pointerId)
+    // A played pointer (the stage's Replay) has nothing to capture.
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId)
+    } catch {}
   }
 
   function onPointerMove(event: React.PointerEvent<HTMLDivElement>) {
@@ -167,7 +170,7 @@ function SlideToConfirm({
       data-done={done ? "" : undefined}
       aria-disabled={disabled || undefined}
       className={cn(
-        "relative h-7 w-72 overflow-hidden rounded-md bg-muted select-none aria-disabled:opacity-50",
+        "relative h-7 w-72 overflow-hidden rounded-md bg-muted select-none aria-disabled:opacity-50 data-done:has-[[role=slider]:focus-visible]:outline-(length:--size-focus) data-done:has-[[role=slider]:focus-visible]:outline-offset-1 data-done:has-[[role=slider]:focus-visible]:outline-ring data-done:has-[[role=slider]:focus-visible]:outline-solid",
         className
       )}
       {...props}
@@ -196,13 +199,15 @@ function SlideToConfirm({
       <div
         ref={thumb}
         role="slider"
-        tabIndex={disabled || done ? -1 : 0}
+        // Done, it keeps its place in the Tab order (focus never drops to
+        // the page) and says it can no longer move; the track draws the ring.
+        tabIndex={disabled ? -1 : 0}
         aria-label={label}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={percent}
         aria-valuetext={done ? doneLabel : grabbed ? `${percent} percent, Arrow Right to slide` : "Press Enter to take hold"}
-        aria-disabled={disabled || undefined}
+        aria-disabled={disabled || done || undefined}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Link } from "@/components/ui/link"
 import { Switch } from "@/components/ui/switch"
-import { ReducedMotionScope } from "@/components/ui/use-reduced-motion"
+import { ReducedMotionScope, useReducedMotion } from "@/components/ui/use-reduced-motion"
 import { Row } from "@/app/library/demos/row"
 
 type UsedBy = { href: string; name: string }
@@ -39,10 +39,13 @@ function useReplay(play: () => void | (() => void)) {
 // part is a tile (Row), a nameless one for a stage of one piece, each
 // demo at most 640 wide, as the Motion column was; the controls sit above
 // the tiles on their left edge. The switch forces reduced motion on this stage only (and the popups
-// it opens), through data-reduced-motion and ReducedMotionScope.
+// it opens), through data-reduced-motion and ReducedMotionScope. When the
+// system already asks for reduced motion the switch shows on and stays put,
+// and says why: the stage cannot show the full motion there.
 function MotionStage({ usedBy, still = false, children }: { usedBy: UsedBy[]; still?: boolean; children: ReactNode }) {
   const [run, setRun] = useState(0)
   const [reduced, setReduced] = useState(false)
+  const system = useReducedMotion()
   const switchId = useId()
 
   return (
@@ -58,8 +61,8 @@ function MotionStage({ usedBy, still = false, children }: { usedBy: UsedBy[]; st
               Replay
             </Button>
             <div className="flex items-center gap-2">
-              <Switch id={switchId} checked={reduced} onCheckedChange={setReduced} />
-              <Label htmlFor={switchId}>Reduced motion</Label>
+              <Switch id={switchId} checked={reduced || system} disabled={system} onCheckedChange={setReduced} />
+              <Label htmlFor={switchId}>{system ? "Reduced motion (on in your system settings)" : "Reduced motion"}</Label>
             </div>
           </div>
 

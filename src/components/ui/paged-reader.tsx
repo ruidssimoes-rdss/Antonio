@@ -26,7 +26,7 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 // number between pages; the current page is the one that fills most of the
 // view. Unless the person picked a view, the width decides: a spread from
 // 1000 wide, one page below; never a spread where its pages would be under
-// 440 each, and one page only on a phone (under 768). onShownViewChange says
+// 440 each, and never on a phone (under 768). onShownViewChange says
 // which view shows, for the Options popover.
 //
 // A sheet: no border, the page colour on the ground (the card colour in
@@ -152,6 +152,26 @@ function PageFrame({
   children: React.ReactNode
 }) {
   const align = side === "left" ? "text-left" : "text-right"
+  // A long page scrolls on its own: while more of it sits below, its foot
+  // fades over one line (20), so a line cut by the edge never shows half.
+  const body = React.useRef<HTMLDivElement>(null)
+  const scrolls = !flow && !fill
+  const [more, setMore] = React.useState(false)
+  React.useLayoutEffect(() => {
+    const element = body.current
+    if (!scrolls || !element) return
+    const measure = () => setMore(element.scrollHeight - element.scrollTop - element.clientHeight > 1)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    for (const child of element.children) observer.observe(child)
+    element.addEventListener("scroll", measure, { passive: true })
+    return () => {
+      observer.disconnect()
+      element.removeEventListener("scroll", measure)
+    }
+  }, [scrolls])
+  const footFade = "linear-gradient(to bottom, var(--foreground) calc(100% - 20px), transparent)"
   return (
     <section
       data-slot={ghost ? "paged-reader-ghost" : "paged-reader-page"}
@@ -168,6 +188,9 @@ function PageFrame({
     >
       {fold}
       <div
+        ref={body}
+        data-more={scrolls && more ? "" : undefined}
+        style={scrolls && more ? { maskImage: footFade, WebkitMaskImage: footFade } : undefined}
         className={cn(
           "flex flex-col",
           flow ? "" : "px-5 pt-8 @3xl/paged-reader:px-9 @3xl/paged-reader:pt-9",
@@ -421,7 +444,9 @@ function PagedReader({
   }, [])
   const fits = width !== null && width >= spreadFits
   const wanted = viewPicked ?? (width !== null && width >= spreadDefault ? "spread" : "single")
-  const view: PagedReaderView = phone ? "single" : wanted === "spread" && !fits ? "single" : wanted
+  // Only a spread needs the room: a phone or a narrow panel gets one page
+  // instead. Continuous and single show at any width.
+  const view: PagedReaderView = wanted === "spread" && (phone || !fits) ? "single" : wanted
   const spread = view === "spread"
 
   const latestShown = React.useRef(onShownViewChange)
@@ -592,9 +617,11 @@ function PagedReader({
     return () => animation.cancel()
   }, [turned.id, turned.from])
 
-  // continuous: bring the current page into view when it changed from outside.
+  // continuous: bring the current page into view when it changed from outside,
+  // and when a reader laid out hidden (no width) comes into view.
+  const laidOut = width !== null && width > 0
   React.useEffect(() => {
-    if (view !== "continuous" || grid) return
+    if (view !== "continuous" || grid || !laidOut) return
     if (fromScroll.current === page) return
     const area = pagesArea.current
     const section = area?.querySelector<HTMLElement>(`[data-slot=paged-reader-page][data-id="${page}"]`)
@@ -612,7 +639,7 @@ function PagedReader({
       settle()
     }
     // Only page changes and switching into continuous scroll; not each render.
-  }, [page, view, grid])
+  }, [page, view, grid, laidOut])
 
   // continuous: the current page is the one that fills most of the view.
   const onScroll = () => {

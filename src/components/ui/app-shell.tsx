@@ -1507,6 +1507,8 @@ function AppShell({
   const mayBeAsideNarrow = unmeasured || asideNarrow
   const dockLayout = phoneLayout?.layout === "dock"
   const asideTitleId = React.useId()
+  // The panels' own ids, unique on the page: two shells never share one.
+  const panelIds = React.useId()
   // Below 1024: the Sheet's own open state.
   const [asideSheetOpenInner, setAsideSheetOpenInner] = React.useState(false)
   const asideSheetOpen = asideSheetOpenOuter ?? asideSheetOpenInner
@@ -2174,14 +2176,14 @@ function AppShell({
               // Before the measure, below 1024 the edge and the aside stay out
               // (their own inline display needs the important flag).
               <ResizablePanelGroup orientation="horizontal" className="min-w-0 flex-1 @max-5xl/app-shell:[&>:not(:first-child)]:hidden!">
-                <ResizablePanel id="main" minSize={320}>
+                <ResizablePanel id={`${panelIds}main`} minSize={320}>
                   {main}
                 </ResizablePanel>
                 {asideShown && (
                   <>
                     <ResizableHandle data-aside-edge="" aria-label={labels.panelWidth} />
                     <ResizablePanel
-                      id="aside"
+                      id={`${panelIds}aside`}
                       panelRef={asidePanel}
                       defaultSize={asideStart}
                       minSize={asideWidths[0]}

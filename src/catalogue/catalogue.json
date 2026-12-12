@@ -575,7 +575,7 @@
     "--sheet",
     "--size-aside"
    ],
-   "size": 26124,
+   "size": 26178,
    "synonyms": [
     "layout",
     "sidebar layout",
@@ -1604,7 +1604,7 @@
    "requiresTokens": [
     "--radius-md"
    ],
-   "size": 2537,
+   "size": 2602,
    "synonyms": [
     "month grid",
     "date grid"
@@ -3178,7 +3178,7 @@
     "site/patterns/no-results"
    ],
    "requiresTokens": [],
-   "size": 1256,
+   "size": 1258,
    "synonyms": [
     "404",
     "not found",
@@ -3596,7 +3596,7 @@
     "--duration-theme",
     "--ease-even"
    ],
-   "size": 1440,
+   "size": 1580,
    "synonyms": [
     "dark mode",
     "light mode"
@@ -4641,7 +4641,7 @@
     "site/shell"
    ],
    "requiresTokens": [],
-   "size": 302,
+   "size": 315,
    "synonyms": [],
    "intents": [
     "name a form control"
@@ -5777,9 +5777,10 @@
     "--background",
     "--duration-quick",
     "--ease-even",
+    "--foreground",
     "--muted"
    ],
-   "size": 12540,
+   "size": 12944,
    "synonyms": [],
    "intents": [
     "show a long read as pages",

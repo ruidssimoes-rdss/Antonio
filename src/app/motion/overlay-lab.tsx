@@ -1,6 +1,6 @@
 "use client"
 
-import type { ReactNode } from "react"
+import { useRef, useState, type ReactNode, type Ref } from "react"
 
 import { InfoIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
@@ -28,14 +28,21 @@ import { Toaster, createToastManager } from "@/components/ui/toast"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { Row } from "@/app/library/demos/row"
 
+import { useReplay } from "./stage"
+
 // Overlay entrances, with the real pieces: every popup scales from its trigger
 // (growFromTrigger in use-genie.ts), Dialog fades over the scrim, and toasts
 // enter from the bottom right corner and slide back out to the right
-// (toast.tsx). Reduced motion fades only.
+// (toast.tsx). Reduced motion fades only. Replay plays the demo on show:
+// each popup opens and closes in turn, or the Dialog does; on the others
+// three toasts come in (they show over any demo).
 
-function OverlayPopover() {
+// Each popup is open while Replay holds it, and works by hand as ever.
+type Held = { open: boolean; onOpenChange: (open: boolean) => void }
+
+function OverlayPopover(held: Held) {
   return (
-    <Popover>
+    <Popover {...held}>
       <PopoverTrigger render={<Button variant="outline" />}>Popover</PopoverTrigger>
       <PopoverContent align="start">
         <PopoverHeader>
@@ -47,9 +54,9 @@ function OverlayPopover() {
   )
 }
 
-function OverlayHoverCard() {
+function OverlayHoverCard(held: Held) {
   return (
-    <HoverCard>
+    <HoverCard {...held}>
       <HoverCardTrigger
         href="#"
         onClick={(event) => event.preventDefault()}
@@ -65,9 +72,9 @@ function OverlayHoverCard() {
   )
 }
 
-function OverlayTooltip() {
+function OverlayTooltip(held: Held) {
   return (
-    <Tooltip>
+    <Tooltip {...held}>
       <TooltipTrigger render={<Button variant="outline" size="icon" aria-label="Weather" />}>
         <InfoIcon />
       </TooltipTrigger>
@@ -82,9 +89,9 @@ const levels = [
   { value: "private", label: "Private" },
 ]
 
-function OverlaySelect() {
+function OverlaySelect(held: Held) {
   return (
-    <Select items={levels} defaultValue="beginner">
+    <Select items={levels} defaultValue="beginner" {...held}>
       <SelectTrigger className="w-36" aria-label="Level">
         <SelectValue />
       </SelectTrigger>
@@ -100,9 +107,9 @@ function OverlaySelect() {
 }
 
 // E16: Dialog opens in 150 (closing stays 100).
-function OverlayDialog() {
+function OverlayDialog(held: Held) {
   return (
-    <Dialog>
+    <Dialog {...held}>
       <DialogTrigger render={<Button variant="outline" />}>Dialog</DialogTrigger>
       <DialogContent>
         <DialogHeader>
@@ -152,10 +159,10 @@ const entrances = [
 ] as const
 
 // One rule as a demo row: its name at the left, what it does above the pieces.
-function Rule({ name, detail, children }: { name: string; detail: string; children: ReactNode }) {
+function Rule({ name, detail, children, ref }: { name: string; detail: string; children: ReactNode; ref?: Ref<HTMLDivElement> }) {
   return (
     <Row label={name}>
-      <div className="flex w-full flex-col gap-3">
+      <div ref={ref} className="flex w-full flex-col gap-3">
         <p className="text-sm text-muted-foreground">{detail}</p>
         <div className="flex flex-wrap items-center gap-4">{children}</div>
       </div>
@@ -163,7 +170,36 @@ function Rule({ name, detail, children }: { name: string; detail: string; childr
   )
 }
 
+type Popup = "popover" | "hover-card" | "tooltip" | "select" | "dialog"
+
 function OverlayEntrancesStage() {
+  const [open, setOpen] = useState<Popup | null>(null)
+  const held = (popup: Popup): Held => ({
+    open: open === popup,
+    onOpenChange: (next) => setOpen((now) => (next ? popup : now === popup ? null : now)),
+  })
+
+  const popupsRow = useRef<HTMLDivElement>(null)
+  const dialogRow = useRef<HTMLDivElement>(null)
+
+  // Replay, on the demo on show: each popup opens for 900ms with 300ms
+  // between, or the Dialog opens for 1200ms; on any other demo three toasts
+  // come in. Focus then goes back to where it was.
+  useReplay(() => {
+    const before = document.activeElement
+    const showing = (row: HTMLElement | null) => Boolean(row?.checkVisibility())
+    const played: Popup[] = showing(popupsRow.current) ? ["popover", "hover-card", "tooltip", "select"] : showing(dialogRow.current) ? ["dialog"] : []
+    const steps: [number, () => void][] = played.flatMap((popup, i): [number, () => void][] => [
+      [i * 1200, () => setOpen(popup)],
+      [i * 1200 + (popup === "dialog" ? 1200 : 900), () => setOpen(null)],
+    ])
+    if (!played.length) steps.push([0, sendThree])
+    const end = played.length * 1200 + 300
+    steps.push([end, () => before instanceof HTMLElement && before.focus({ preventScroll: true })])
+    const timers = steps.map(([at, step]) => window.setTimeout(step, at))
+    return () => timers.forEach((timer) => window.clearTimeout(timer))
+  })
+
   return (
     <>
       <Row label="Which entrance">
@@ -177,16 +213,17 @@ function OverlayEntrancesStage() {
         </dl>
       </Row>
       <Rule
+        ref={popupsRow}
         name="Popups scale from their trigger"
         detail="Scale from 0.96 and fade, 150ms on the even curve, out in 100ms. Origin at the trigger. Every popup that opens from a trigger: Popover, Hover Card, Tooltip, Select, Combobox, the pickers, Context Menu, Inline Select and Navigation Menu. Menus keep the Genie."
       >
-        <OverlayPopover />
-        <OverlayHoverCard />
-        <OverlayTooltip />
-        <OverlaySelect />
+        <OverlayPopover {...held("popover")} />
+        <OverlayHoverCard {...held("hover-card")} />
+        <OverlayTooltip {...held("tooltip")} />
+        <OverlaySelect {...held("select")} />
       </Rule>
-      <Rule name="Dialogs fade over the scrim" detail="Dialog and Alert Dialog fade only, no scale: in 150ms, out 100ms.">
-        <OverlayDialog />
+      <Rule ref={dialogRow} name="Dialogs fade over the scrim" detail="Dialog and Alert Dialog fade only, no scale: in 150ms, out 100ms.">
+        <OverlayDialog {...held("dialog")} />
       </Rule>
       <Rule
         name="Toasts enter from the corner"
