@@ -8,6 +8,7 @@ import { cn } from "cn"
 
 import { AntonioMark } from "@/components/antonio-mark"
 import { SiteMarkMenu } from "@/app/site-mark-menu"
+import { ChangeTag } from "@/components/change-tag"
 import {
   LayersIcon,
   LibraryIcon,
@@ -57,11 +58,6 @@ const sectionIcons: Record<string, IconComponent> = {
   "/packs": BoxIcon,
   "/patterns": RulerIcon,
 }
-
-// Sections that stay one row in the sidebar, as in the frame: their pages
-// are found on the section's own page and through Search, so the sidebar
-// stays short. The others open their short lists.
-const oneRow = new Set(["/catalogue", "/packs"])
 
 const within = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`)
 
@@ -255,22 +251,14 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
   const [searching, setSearching] = useState(false)
   const [openSearch] = useState(() => () => setSearching(true))
   const crumb = crumbs[pathname]
-  const listed = sections.some(({ href, pages }) => !oneRow.has(href) && pages.some((page) => page.href === pathname))
-  // A page of a one row section: named under its section in the trail.
-  const rowSection = sections.find(({ href, pages }) => oneRow.has(href) && pages.some((page) => page.href === pathname))
-  const rowPage = rowSection?.pages.find(({ href }) => href === pathname)
+  const listed = sections.some(({ pages }) => pages.some(({ href }) => href === pathname))
   // The page's own name when it has one to give (the not found page), else
   // a page outside the sidebar's lists by its address, else a piece or block
   // the sidebar does not list, named under the Catalogue.
   const [named, setNamed] = useState<string | null>(null)
   const parted: { parent?: { href: string; name: string }; name: string } | undefined = named
     ? { name: named }
-    : (outsidePages[pathname] ??
-      (rowSection && rowPage && !crumb
-        ? { parent: { href: rowSection.href, name: rowSection.name }, name: rowPage.name }
-        : crumb && !listed
-          ? { parent: { href: "/catalogue", name: "Catalogue" }, name: crumb.name }
-          : undefined))
+    : (outsidePages[pathname] ?? (crumb && !listed ? { parent: { href: "/catalogue", name: "Catalogue" }, name: crumb.name } : undefined))
   // On a phone only the page's name shows, as on every other page.
   const narrowHidden = "@max-3xl/app-shell:hidden"
   const trail = parted && (
@@ -299,16 +287,16 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
     // under it (its install page).
     active:
       pathname === section.href ||
-      ((section.pages.length === 0 || oneRow.has(section.href)) && pathname.startsWith(`${section.href}/`)) ||
+      (section.pages.length === 0 && pathname.startsWith(`${section.href}/`)) ||
       (!listed && (section.match ?? []).some((base) => within(pathname, base))),
-    // New and Updated marks sit on the section pages, not in the sidebar.
     items:
-      section.pages.length > 0 && !oneRow.has(section.href)
+      section.pages.length > 0
         ? section.pages.map((page) => ({
             label: page.name,
             href: page.href,
             active: pathname === page.href,
             group: page.group,
+            badge: <ChangeTag page={page.href} />,
           }))
         : undefined,
   }))
@@ -320,6 +308,8 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
         look="sidebar"
         // The site's sidebar stays open: no fold button, no Cmd+B.
         foldable={false}
+        // The six sections stay in place; the open one's pages scroll between them.
+        navScroll="section"
         // The page column fills the panel's height, so a piece's one stage
         // can too. The panel's padding: 5% of the window, at most 64.
         className="[--gutter-fluid:var(--gutter-site)] [&_[data-slot=app-shell-top]>div]:mr-auto [&_[data-slot=app-shell-top]>div]:max-w-(--size-page) [&_[data-slot=app-shell-content]:has(>[data-slot=page-column])]:flex-1"
