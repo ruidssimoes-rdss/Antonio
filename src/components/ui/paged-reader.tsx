@@ -201,7 +201,7 @@ function PageFrame({
         {head && (
           <div
             className={cn(
-              "mb-6 truncate text-xs text-quiet-foreground",
+              "mb-6 truncate text-xs text-muted-foreground",
               align,
               // Clear of the Corner Fold where the page's padding is narrower than it.
               fold && (side === "left" ? "@max-3xl/paged-reader:pl-5" : "@max-3xl/paged-reader:pr-5")
@@ -216,15 +216,15 @@ function PageFrame({
         <div className="flex h-14 shrink-0 items-center justify-between gap-2 px-3 pb-2 @3xl/paged-reader:h-16 @3xl/paged-reader:px-7 @3xl/paged-reader:pb-4">
           <div className="flex items-center gap-1">
             {previous}
-            {side === "left" && <span aria-hidden="true" className="px-1 text-xs text-quiet-foreground tabular-nums">{number}</span>}
+            {side === "left" && <span aria-hidden="true" className="px-1 text-xs text-muted-foreground tabular-nums">{number}</span>}
           </div>
           <div className="flex items-center gap-1">
-            {side === "right" && <span aria-hidden="true" className="px-1 text-xs text-quiet-foreground tabular-nums">{number}</span>}
+            {side === "right" && <span aria-hidden="true" className="px-1 text-xs text-muted-foreground tabular-nums">{number}</span>}
             {next}
           </div>
         </div>
       ) : !flow ? (
-        <div aria-hidden="true" className={cn("shrink-0 px-5 pt-3 pb-5 text-xs text-quiet-foreground tabular-nums @3xl/paged-reader:px-9 @3xl/paged-reader:pb-9", align)}>
+        <div aria-hidden="true" className={cn("shrink-0 px-5 pt-3 pb-5 text-xs text-muted-foreground tabular-nums @3xl/paged-reader:px-9 @3xl/paged-reader:pb-9", align)}>
           {number}
         </div>
       ) : null}
@@ -748,7 +748,7 @@ function PagedReader({
             {pages.map((each, at) => (
               <React.Fragment key={each.id}>
                 {at > 0 && (
-                  <div aria-hidden="true" className="flex items-center gap-3 py-8 text-xs text-quiet-foreground tabular-nums">
+                  <div aria-hidden="true" className="flex items-center gap-3 py-8 text-xs text-muted-foreground tabular-nums">
                     <span className="h-px flex-1 bg-border" />
                     {at + 1}
                     <span className="h-px flex-1 bg-border" />
@@ -833,7 +833,7 @@ function PagedReader({
   const turnGroup = (
     <>
       {!phone && <div className="ms-1 flex min-w-0 justify-center overflow-hidden">{strip}</div>}
-      <span className="ms-2 me-2 font-mono text-xs whitespace-nowrap text-quiet-foreground tabular-nums" aria-hidden="true">
+      <span className="ms-2 me-2 font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums" aria-hidden="true">
         {(last ?? first) + 1} / {total}
       </span>
     </>
@@ -867,13 +867,13 @@ function PagedReader({
         data-slot="paged-reader-folio"
         className={cn("mx-auto flex h-12 w-full shrink-0 items-center gap-3", view === "single" && "max-w-180", view === "continuous" && "max-w-160")}
       >
-        <span className="min-w-0 flex-1 truncate text-xs text-quiet-foreground max-sm:hidden">{pages[first]?.group}</span>
+        <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground max-sm:hidden">{pages[first]?.group}</span>
         <div className="flex min-w-0 items-center gap-1 max-sm:flex-1">
           <div className="flex min-w-0 flex-1 justify-center overflow-hidden">{strip}</div>
         </div>
         <div className="flex min-w-0 flex-1 items-center justify-end gap-2 max-sm:flex-none">
           {folioSlot}
-          <span className="font-mono text-xs whitespace-nowrap text-quiet-foreground tabular-nums">{phone ? `${(shown[0] ?? 0) + 1}/${total}` : count}</span>
+          <span className="font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">{phone ? `${(shown[0] ?? 0) + 1}/${total}` : count}</span>
         </div>
       </nav>
     )

@@ -670,6 +670,7 @@ type StripRows = {
   settings?: AppShellNavItem
   foot?: AppShellFootRow[]
   end?: React.ReactNode
+  navScroll?: "list" | "section"
 }
 
 // The section holding the current page, else the current section itself.
@@ -691,12 +692,14 @@ function StripSectionRow({
   quiet,
   onToggle,
   onPicked,
+  section,
 }: {
   item: AppShellNavItem
   open: boolean
   quiet: boolean
   onToggle: () => void
   onPicked?: () => void
+  section?: (element: HTMLDivElement | null) => void
 }) {
   const labels = React.useContext(LabelsContext)
   const { label, href, active, count, items, onSelect } = item
@@ -741,10 +744,21 @@ function StripSectionRow({
         )}
         {hasPages && <span className="sr-only">{fill(open ? labels.sectionOpen : labels.sectionClosed, { name: label })}</span>}
       </NavItem>
-      {hasPages && open && (
+      {hasPages && open && !section && (
         <NavItemChildren aria-label={label}>
           <GroupedPages pages={items!} onPicked={onPicked} />
         </NavItemChildren>
+      )}
+      {hasPages && open && section && (
+        // Its own scroll, as tall as its pages and no taller than the room
+        // the other rows leave; its own hover, measured inside the scroll.
+        <ScrollProgress className="-mx-1 min-h-0 shrink" viewportRef={section} ticks={false}>
+          <NavItemChildren aria-label={label} className="px-1">
+            <NavList hover="sidebar">
+              <GroupedPages pages={items!} onPicked={onPicked} />
+            </NavList>
+          </NavItemChildren>
+        </ScrollProgress>
       )}
     </>
   )
@@ -790,13 +804,25 @@ function revealSoon(viewport: HTMLElement | null) {
   if (viewport) requestAnimationFrame(() => revealCurrent(viewport))
 }
 
-function StripTree({ nav, navLabel, onPicked }: { nav: AppShellNavItem[]; navLabel: string; onPicked?: () => void }) {
+function StripTree({
+  nav,
+  navLabel,
+  onPicked,
+  section,
+}: {
+  nav: AppShellNavItem[]
+  navLabel: string
+  onPicked?: () => void
+  // navScroll "section": the open section's pages scroll in a list of their
+  // own, so the sections' rows above and below it never leave the sidebar.
+  section?: (element: HTMLDivElement | null) => void
+}) {
   const current = currentSection(nav)
   const [open, setOpen] = useOpenSection(current)
   const quiet = Boolean(current)
   return (
-    <nav aria-label={navLabel}>
-      <NavList hover="sidebar">
+    <nav aria-label={navLabel} className={cn(section && "flex h-full min-h-0 flex-col")}>
+      <NavList hover="sidebar" className={cn(section && "min-h-0 flex-1 *:data-[slot=nav-item]:shrink-0")}>
         {nav.map((item) => (
           <StripSectionRow
             key={item.label}
@@ -805,6 +831,7 @@ function StripTree({ nav, navLabel, onPicked }: { nav: AppShellNavItem[]; navLab
             quiet={quiet && item !== current}
             onToggle={() => setOpen((was) => (was === item.label ? undefined : item.label))}
             onPicked={onPicked}
+            section={section}
           />
         ))}
       </NavList>
@@ -877,7 +904,7 @@ function withGroupTitles(pages: AppShellNavItem[], row: (page: AppShellNavItem) 
         <span
           key={`group ${page.group}`}
           data-slot="nav-group-title"
-          className={cn("flex h-7 shrink-0 items-end pb-1.5 text-xs text-quiet-foreground select-none not-first:mt-2", indent)}
+          className={cn("flex h-7 shrink-0 items-end pb-1.5 text-xs text-muted-foreground select-none not-first:mt-2", indent)}
         >
           {page.group}
         </span>
@@ -908,6 +935,7 @@ function StripSidebar({
   settings,
   foot,
   end,
+  navScroll = "list",
   compact,
   onPicked,
   onViewport,
@@ -945,7 +973,11 @@ function StripSidebar({
           )}
         </div>
       )}
-      {edge ? (
+      {navScroll === "section" && !compact ? (
+        <div className="-m-1 flex min-h-0 flex-1 flex-col p-1">
+          <StripTree nav={nav} navLabel={navLabel} onPicked={onPicked} section={setViewport} />
+        </div>
+      ) : edge ? (
         <ScrollProgress className="-m-1 min-h-0 flex-1" viewportRef={setViewport} ticks={false}>
           <div className="p-1">
             <StripTree nav={nav} navLabel={navLabel} onPicked={onPicked} />
@@ -1386,6 +1418,7 @@ function AppShell({
   footer,
   scrollRef,
   foldable = true,
+  navScroll = "list",
   foldBelow: foldedBelow,
   gutter = "compact",
   stripEnd,
@@ -1457,6 +1490,8 @@ function AppShell({
   // Added. Strip: the sidebar folds to icons from a toggle at the start of
   // the top row and Cmd+B, kept per shell id and folded on the first paint.
   foldable?: boolean
+  /** Added. Sidebar: how a long nav scrolls. "list" (default) scrolls the whole tree as one list; "section" keeps every section's row in place and scrolls the open section's pages between them. */
+  navScroll?: "list" | "section"
   /** The app's own link for the nav's rows (Next's Link), so a row goes there without a full load. */
   linkComponent?: AppShellLink
   /** The app's own way to go to an address (the router's push), for Search. */
@@ -1857,7 +1892,7 @@ function AppShell({
     </>
   )
 
-  const rows = { brand, nav, navLabel, settings, foot, end: stripEnd }
+  const rows = { brand, nav, navLabel, settings, foot, end: stripEnd, navScroll }
   // Every row a page can be on, for the breadcrumb: the nav, Settings, the foot.
   const allRows = [...nav, ...(settings ? [settings] : []), ...(foot ?? [])]
   const onSearch = onSearchProp ?? (() => setSearching(true))
@@ -1889,12 +1924,12 @@ function AppShell({
     </Button>
   )
   // Sidebar: the tab at the start of the panel's top row, from 768: the
-  // fold button and the breadcrumb on a quiet fill, 28 tall.
+  // fold button and the breadcrumb as plain text, no fill or edge, 28 tall.
   // With no trail and no fold button the tab is left out, not drawn empty.
   const sideTab = side && !narrow && (canFold || Boolean(breadcrumb) || Boolean(currentSection(allRows))) && (
     <div
       data-slot="app-shell-tab"
-      className={cn("flex h-7 min-w-0 shrink items-center gap-2 rounded-md border border-border bg-muted pr-2.5 @max-3xl/app-shell:hidden", canFold ? "pl-1" : "pl-2.5")}
+      className={cn("flex h-7 min-w-0 shrink items-center gap-2 @max-3xl/app-shell:hidden", canFold && "-ml-1")}
     >
       {canFold && (
         // Above the tab, so it never covers the breadcrumb.
@@ -2167,7 +2202,7 @@ function AppShell({
           <div
             data-slot="app-shell-panel"
             className={cn(
-              "relative flex min-w-0 flex-1 overflow-hidden rounded-lg border border-border bg-sheet",
+              "relative flex min-w-0 flex-1 overflow-hidden rounded-lg border border-(--panel-edge) bg-sheet shadow-(--panel-shadow)",
               side && "@3xl/app-shell:rounded-2xl",
               docked ? "flex-row" : "flex-col"
             )}

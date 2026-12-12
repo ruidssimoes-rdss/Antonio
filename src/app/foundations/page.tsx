@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { ChangeTag } from "@/components/change-tag"
 import { Tile } from "@/components/tile"
 import { PageIntro } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
@@ -31,7 +32,7 @@ export default function Foundations() {
           <ul className="grid grid-cols-2 gap-5 in-data-[library-view=list]:hidden sm:grid-cols-3 lg:grid-cols-4">
             {foundations.map(({ slug, name, why, Art }) => (
               <li key={slug} className="min-w-0">
-                <Tile href={`/foundations/${slug}`} name={name} caption={why}>
+                <Tile href={`/foundations/${slug}`} name={name} caption={why} tag={<ChangeTag page={`/foundations/${slug}`} />}>
                   <Art />
                 </Tile>
               </li>

@@ -115,7 +115,7 @@ function NotificationList({ notifications, onSelect, now: givenNow, formatTime, 
     <div data-slot="notification-list" className={cn("flex flex-col gap-3", className)}>
       {groupByDay(notifications, now ?? new Date(0), labels).map((group) => (
         <section key={group.label} aria-label={group.label} className="flex flex-col">
-          <h3 className="flex h-6 items-center px-2 text-xs text-quiet-foreground">{group.label}</h3>
+          <h3 className="flex h-6 items-center px-2 text-xs text-muted-foreground">{group.label}</h3>
           <ul className="flex flex-col">
             {group.items.map((item) => (
               <li key={item.id}>
@@ -139,7 +139,7 @@ function NotificationList({ notifications, onSelect, now: givenNow, formatTime, 
                         {item.title}
                       </span>
                       {now && (
-                        <time dateTime={item.time.toISOString()} className="shrink-0 text-xs leading-5 text-quiet-foreground tabular-nums">
+                        <time dateTime={item.time.toISOString()} className="shrink-0 text-xs leading-5 text-muted-foreground tabular-nums">
                           {formatTime ? formatTime(item.time, now) : defaultTime(item.time, now, labels)}
                         </time>
                       )}

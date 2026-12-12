@@ -88,7 +88,7 @@ const chevron =
   "ms-auto size-3.5 text-muted-foreground opacity-0 transition-opacity duration-quick group-hover/value:opacity-100 group-focus-visible/value:opacity-100 group-data-popup-open/value:opacity-100 motion-reduce:transition-none [@media(hover:none)]:opacity-100"
 
 function Empty({ text }: { text: string }) {
-  return <span className="min-w-0 flex-1 truncate text-quiet-foreground">{text}</span>
+  return <span className="min-w-0 flex-1 truncate text-muted-foreground">{text}</span>
 }
 
 function InspectorText({

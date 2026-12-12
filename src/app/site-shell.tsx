@@ -308,6 +308,8 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
         look="sidebar"
         // The site's sidebar stays open: no fold button, no Cmd+B.
         foldable={false}
+        // The six sections stay in place; the open one's pages scroll between them.
+        navScroll="section"
         // The page column fills the panel's height, so a piece's one stage
         // can too. The panel's padding: 5% of the window, at most 64.
         className="[--gutter-fluid:var(--gutter-site)] [&_[data-slot=app-shell-top]>div]:mr-auto [&_[data-slot=app-shell-top]>div]:max-w-(--size-page) [&_[data-slot=app-shell-content]:has(>[data-slot=page-column])]:flex-1"

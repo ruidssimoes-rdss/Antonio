@@ -82,7 +82,7 @@ function exactly(named: Named[], query: string) {
 
 // Group labels quiet, as the top row's search.
 const quietHeading =
-  "**:[[cmdk-group-heading]]:flex **:[[cmdk-group-heading]]:h-7 **:[[cmdk-group-heading]]:items-center **:[[cmdk-group-heading]]:font-normal **:[[cmdk-group-heading]]:text-quiet-foreground"
+  "**:[[cmdk-group-heading]]:flex **:[[cmdk-group-heading]]:h-7 **:[[cmdk-group-heading]]:items-center **:[[cmdk-group-heading]]:font-normal **:[[cmdk-group-heading]]:text-muted-foreground"
 
 function CatalogueSearch({ rows, open, onOpenChange }: { rows: CatalogueRow[]; open: boolean; onOpenChange: (open: boolean) => void }) {
   const router = useRouter()

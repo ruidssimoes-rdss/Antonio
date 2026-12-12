@@ -514,6 +514,13 @@
      "default": "true"
     },
     {
+     "name": "navScroll",
+     "type": "\"list\" | \"section\"",
+     "required": false,
+     "description": "Added.",
+     "default": "\"list\""
+    },
+    {
      "name": "linkComponent",
      "type": "AppShellLink",
      "required": false,

@@ -333,16 +333,18 @@
    #ffffff (the off white antonio 50 read yellow beside
    white), and so is the text on a dark fill; the neutral greys start at the
    first step above it.
-   --sheet is the app panel in App Shell's Strip look, the one surface
-   inside the app: Day white, #ffffff, so in Day the panel
-   and the page are one colour and the panel shows by its border alone;
-   Night the same rule: #0b0b0b, the Night page, so borders, fields and
-   fills inside it keep the page's values.
+   --sheet is App Shell's panel, the one surface inside the app: Day
+   white, #ffffff, lifted off the frame by --panel-shadow; Night #131313,
+   two steps above the #111111 page, so the panel reads as the raised
+   layer.
    --bubble-tint and --bubble-tint-hover are the Primary-tinted bubble.
-   --quiet-foreground is text a step below --muted-foreground:
-   the top row search's placeholder, Cmd+K, group labels and pin. Night
-   antonio 550, Day antonio 700 (lifted in 1.0 from 750 and 600), each at
-   least 4.5:1 on the page, the panel and the popover.
+   --quiet-foreground is a mark colour, never text: separators, chevrons,
+   pins and other marks that need 3:1, not 4.5:1. Day #8e8e8e, Night
+   #6f6f6f. Text has two greys: --foreground and --muted-foreground.
+   --panel-shadow lifts App Shell's panel off the frame: in Day one soft
+   shadow and no edge (--panel-edge transparent), in Night the 7% edge and
+   a 4% top light. --selection is selected text: cobalt at 18% Day, 28%
+   Night.
    Cobalt: the accent blue, oklch(0.56 0.219 263) in Day (#2867f2; a step darker than #3373FF, to read at 4.5:1), an accent for "look here, nothing
    is wrong" (today in calendars, the New and Updated tags). Night keeps
    its hue, lifted to 0.70 so it reads at 6:1 on the Night background.
@@ -446,7 +448,7 @@
   --secondary-foreground: #202020;
   --muted: rgb(0 0 0 / 3%);
   --muted-foreground: #646464;
-  --quiet-foreground: #707070;
+  --quiet-foreground: #8e8e8e;
   --accent: rgb(0 0 0 / 6%);
   --accent-foreground: #202020;
   --destructive: #d13415;
@@ -459,6 +461,9 @@
   --warning: #cc4e00;
   --cobalt: oklch(0.56 0.219 263);
   --border: rgb(0 0 0 / 6%);
+  --panel-edge: transparent;
+  --panel-shadow: 0 0 0 1px rgb(0 0 0 / 4%), 0 1px 2px rgb(0 0 0 / 4%), 0 4px 16px -4px rgb(0 0 0 / 5%);
+  --selection: oklch(from var(--cobalt) l c h / 18%);
   --input: rgb(0 0 0 / 6%);
   --ring: #202020;
   --field-focus: #8e8e8e;
@@ -536,7 +541,7 @@
   --foreground: #efefef;
   --card: #1b1b1b;
   --card-foreground: #efefef;
-  --sheet: #111111;
+  --sheet: #131313;
   --popover: #222222;
   --popover-foreground: #efefef;
   --primary: #efefef;
@@ -545,7 +550,7 @@
   --secondary-foreground: #efefef;
   --muted: rgb(255 255 255 / 4%);
   --muted-foreground: #b4b4b4;
-  --quiet-foreground: #8a8a8a;
+  --quiet-foreground: #6f6f6f;
   --accent: rgb(255 255 255 / 11%);
   --accent-foreground: #efefef;
   --destructive: #e54d2e;
@@ -558,6 +563,9 @@
   --warning: #f76b15;
   --cobalt: oklch(0.70 0.15 263);
   --border: rgb(255 255 255 / 7%);
+  --panel-edge: rgb(255 255 255 / 7%);
+  --panel-shadow: inset 0 1px 0 rgb(255 255 255 / 4%), 0 0 0 1px rgb(17 17 17 / 40%);
+  --selection: oklch(from var(--cobalt) l c h / 28%);
   --input: rgb(255 255 255 / 7%);
   --ring: #efefef;
   --field-focus: #747575;
@@ -699,6 +707,10 @@
   }
   html {
     @apply font-sans;
+  }
+  ::selection {
+    background-color: var(--selection);
+    color: inherit;
   }
 }
 

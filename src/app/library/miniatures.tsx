@@ -2982,7 +2982,7 @@ function ActivityCalendarMini() {
 // A left and a right page on the read's ground. Awake: the left corner folds.
 function CornerFoldMini({ awake }: MiniatureProps) {
   const sheet = (side: "left" | "right", folded: boolean, n: number) => (
-    <div className="relative flex h-40 w-32 flex-col justify-end rounded-md bg-background p-3 text-xs text-quiet-foreground dark:bg-card">
+    <div className="relative flex h-40 w-32 flex-col justify-end rounded-md bg-background p-3 text-xs text-muted-foreground dark:bg-card">
       <CornerFold side={side} folded={folded} onFoldedChange={noopF} label={{ fold: "Fold", unfold: "Unfold" }} />
       <span className={side === "right" ? "text-right" : undefined}>{n}</span>
     </div>
@@ -3036,7 +3036,7 @@ function PagedReaderMini({ awake }: MiniatureProps) {
       {handbook[at].body.slice(0, 2).map((line) => (
         <p key={line}>{line}</p>
       ))}
-      <span className={cn("mt-auto text-quiet-foreground tabular-nums", side === "right" && "text-right")}>{at + 1}</span>
+      <span className={cn("mt-auto text-muted-foreground tabular-nums", side === "right" && "text-right")}>{at + 1}</span>
     </div>
   )
   return (

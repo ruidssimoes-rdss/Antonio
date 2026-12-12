@@ -2,7 +2,17 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
-## 3.17.0
+## 3.18.0
+
+12 December 2026
+
+### Updated
+
+- **Theme**: Text has two greys, `--foreground` and `--muted-foreground`. `--quiet-foreground` is now a mark colour for separators, chevrons and dots (Day `#8e8e8e`, Night `#6f6f6f`), and every piece that set quiet text now sets it in the secondary grey. Selected text is a cobalt tint (18% Day, 28% Night) instead of the browser's blue. New tokens `--panel-shadow` and `--panel-edge`.
+- **App Shell**: The panel is lifted off the frame by one soft shadow in Day instead of a hairline; in Night it is `#131313` with its edge and a 4% top light. The sidebar look's breadcrumb is plain text, with no fill or edge. New `navScroll="section"` keeps every section's row in place and scrolls the open section's pages between them; `"list"`, the default, scrolls the whole tree as before.
+- **Text**: `variant="quiet"` is 12px in the secondary grey.
+- **Button**: The demo opens on the Default size.
+
 
 12 December 2026
 

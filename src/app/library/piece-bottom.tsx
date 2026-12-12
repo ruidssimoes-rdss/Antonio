@@ -69,7 +69,7 @@ function PropsList({ components }: { components: PropsComponent[] }) {
                 <div className={cn("flex min-h-10 items-center gap-4 px-4 py-2", !plain && "bg-muted")}>
                   <Mono className="text-sm text-foreground">{component.name}</Mono>
                   {component.also && (
-                    <span className="ml-auto truncate text-xs text-quiet-foreground">
+                    <span className="ml-auto truncate text-xs text-muted-foreground">
                       {plain ? "Every prop of " : "And every prop of "}
                       <Mono>{alsoName(component.also)}</Mono>
                     </span>
@@ -81,7 +81,7 @@ function PropsList({ components }: { components: PropsComponent[] }) {
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
                     <Mono className="text-sm leading-5">
                       {prop.name}
-                      {prop.required && <span className="text-quiet-foreground"> required</span>}
+                      {prop.required && <span className="text-muted-foreground"> required</span>}
                     </Mono>
                     {prop.description && <p className="text-sm leading-5 text-muted-foreground">{prop.description}</p>}
                   </div>
@@ -91,7 +91,7 @@ function PropsList({ components }: { components: PropsComponent[] }) {
                 </div>
               ))}
               {!several && !plain && component.also && (
-                <div className="flex min-h-10 items-center px-4 py-2 text-xs text-quiet-foreground">
+                <div className="flex min-h-10 items-center px-4 py-2 text-xs text-muted-foreground">
                   And every prop of&nbsp;<Mono>{alsoName(component.also)}</Mono>
                 </div>
               )}
@@ -140,7 +140,7 @@ const codeIcon = "[&_svg:not([class*='size-'])]:size-3.5"
 function ShowCode({ code, previewHref }: { code: string; previewHref?: string | null }) {
   const [open, setOpen] = useState(false)
   return (
-    <CodeBlock className="mb-3 rounded-xl border-border bg-card dark:bg-card">
+    <CodeBlock className="mb-3 rounded-xl border-transparent bg-muted dark:bg-muted">
       <div data-slot="show-code" className="flex h-10 items-center gap-2 pr-2 pl-3">
         <button
           type="button"

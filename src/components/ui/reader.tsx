@@ -163,7 +163,7 @@ function ReaderNext({
       <Separator look="dotted" className={actions ? "my-7" : "mb-7"} />
       <p className="text-sm font-medium text-foreground">
         {title}
-        <span className="ms-2 font-normal text-quiet-foreground tabular-nums">{items.length}</span>
+        <span className="ms-2 font-normal text-muted-foreground tabular-nums">{items.length}</span>
       </p>
       <ItemGroup className="mt-3">
         {items.map((each) => (

@@ -92,7 +92,7 @@ function Contents({ open, onOpenChange, container, pages, page, onPick }: {
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="left" floating container={container} showCloseButton={false} className="w-80 gap-0 sm:max-w-80">
         <div className="px-4 pt-4 pb-2">
-          <SheetTitle className="text-xs font-normal text-quiet-foreground">Contents</SheetTitle>
+          <SheetTitle className="text-xs font-normal text-muted-foreground">Contents</SheetTitle>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
           <NavList>
@@ -151,7 +151,7 @@ function ReadingApp({ id = "mare-handbook", startView, startNight, startContents
           <Button variant="ghost" size="icon" className="icons-ink" aria-label="Contents" aria-expanded={contents} onClick={() => setContents(true)}>
             <MenuIcon />
           </Button>
-          <span className="truncate text-xs text-quiet-foreground">Instructor handbook</span>
+          <span className="truncate text-xs text-muted-foreground">Instructor handbook</span>
         </div>
         <div className="flex items-center gap-1">
           <PagedReaderGridButton pressed={grid} onPressedChange={setGrid} />
@@ -184,7 +184,7 @@ function ReadingApp({ id = "mare-handbook", startView, startNight, startContents
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={
-                  <Button variant="ghost" size="sm" className="gap-1 px-1.5 text-quiet-foreground tabular-nums" aria-label={`Folded pages, ${folded.length}`}>
+                  <Button variant="ghost" size="sm" className="gap-1 px-1.5 text-muted-foreground tabular-nums" aria-label={`Folded pages, ${folded.length}`}>
                     <CornerFoldMark />
                     {folded.length}
                     <ChevronDownIcon />
@@ -199,7 +199,7 @@ function ReadingApp({ id = "mare-handbook", startView, startNight, startContents
                     <DropdownMenuItem key={each.id} onClick={() => setPage(each.id)}>
                       <CornerFoldMark />
                       <span className="min-w-0 flex-1 truncate">{each.title}</span>
-                      <span className="text-xs text-quiet-foreground tabular-nums">{pages.indexOf(each) + 1}</span>
+                      <span className="text-xs text-muted-foreground tabular-nums">{pages.indexOf(each) + 1}</span>
                     </DropdownMenuItem>
                   ))}
                 </DropdownMenuGroup>
@@ -296,7 +296,7 @@ function CornerFoldDemo() {
   const [left, setLeft] = React.useState(false)
   const [right, setRight] = React.useState(true)
   const sheet = (side: "left" | "right", folded: boolean, setFolded: (next: boolean) => void, n: number) => (
-    <div className="relative flex h-48 w-40 flex-col justify-end rounded-md bg-background p-4 text-xs text-quiet-foreground dark:bg-card">
+    <div className="relative flex h-48 w-40 flex-col justify-end rounded-md bg-background p-4 text-xs text-muted-foreground dark:bg-card">
       <CornerFold
         side={side}
         folded={folded}

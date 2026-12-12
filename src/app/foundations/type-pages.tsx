@@ -91,8 +91,8 @@ function TextPage() {
           <SpecItem chips={["text-muted-foreground"]}>
             <p className="text-sm text-muted-foreground">Secondary text</p>
           </SpecItem>
-          <SpecItem chips={['variant="quiet"', "text-quiet-foreground"]}>
-            <p className="text-sm text-quiet-foreground">Quiet text</p>
+          <SpecItem chips={['variant="quiet"', "text-xs text-muted-foreground"]}>
+            <p className="text-xs text-muted-foreground">Quiet text, 12px</p>
           </SpecItem>
           <SpecItem chips={['tone="success"']}>
             <Text tone="success">Paid</Text>

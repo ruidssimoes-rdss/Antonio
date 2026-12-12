@@ -15,14 +15,14 @@ const words = (token: string) => {
 
 const colourGroups: { group: string; tokens: string[] }[] = [
   { group: "Surfaces", tokens: ["sidebar", "background", "sheet", "card", "popover", "scrim"] },
-  { group: "Text", tokens: ["foreground", "muted-foreground", "quiet-foreground", "primary-foreground"] },
+  { group: "Text", tokens: ["foreground", "muted-foreground", "primary-foreground"] },
   {
     group: "Fills",
     tokens: ["primary", "secondary", "muted", "selected", "popover-accent", "popover-selected", "track", "range"],
   },
   {
     group: "Edges and focus",
-    tokens: ["border", "input", "control-edge", "mark-edge", "popover-border", "ring", "field-focus", "halo"],
+    tokens: ["border", "input", "control-edge", "mark-edge", "quiet-foreground", "popover-border", "ring", "field-focus", "halo"],
   },
   {
     group: "Status",
@@ -37,7 +37,7 @@ const names: Record<string, string> = {
   sheet: "Panel",
   foreground: "Text",
   "muted-foreground": "Secondary text",
-  "quiet-foreground": "Quiet text",
+  "quiet-foreground": "Marks",
   "primary-foreground": "On primary",
   "popover-accent": "Menu hover",
   "popover-selected": "Menu chosen",

@@ -302,11 +302,16 @@ function LayoutPage() {
 function SurfacesPage() {
   const sample = "flex h-12 w-40 items-center px-3 text-xs text-muted-foreground"
   return (
-    <SpecPage title="Surfaces" intro="Four surfaces: Flat, Paper, Overlay and Glass.">
+    <SpecPage title="Surfaces" intro="Five surfaces: Flat, Panel, Paper, Overlay and Glass.">
       <SpecSection title="Levels">
         <SpecList>
           <SpecItem chips={["bg-card ring-1 ring-foreground/10"]}>
             <div className={cn(sample, "rounded-xl bg-card ring-1 ring-foreground/10")}>Flat</div>
+          </SpecItem>
+          <SpecItem chips={["bg-sheet", "shadow-(--panel-shadow)", "border-(--panel-edge)"]}>
+            <div className="w-40 rounded-xl bg-sidebar p-2">
+              <div className={cn(sample, "h-8 w-full rounded-lg border border-(--panel-edge) bg-sheet shadow-(--panel-shadow)")}>Panel</div>
+            </div>
           </SpecItem>
           <SpecItem chips={["shadow-paper", "bg-popover"]}>
             <div className={cn(sample, "rounded-xl border border-popover-border bg-popover shadow-paper")}>Paper</div>
@@ -337,6 +342,7 @@ function SurfacesPage() {
       <SpecRules
         items={[
           "Flat by default. A shadow only if the surface floats over content.",
+          "The App Shell panel is the one raised layer: --panel-shadow, with no edge in Day and a 7% edge and top light in Night.",
           "--paper-shadow for anything that floats. Never a stock shadow utility.",
           "Overlays dim the page with --scrim and trap focus. No second shadow.",
           "Glass for small, short-lived surfaces like tooltips. Never cards or panels.",

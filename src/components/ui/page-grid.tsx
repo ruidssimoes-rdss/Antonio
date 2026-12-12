@@ -225,7 +225,7 @@ function PageGrid({
                   {each.marked && <CornerFoldMark className="absolute top-1.5 right-1.5" />}
                 </span>
                 <span className="flex min-w-0 flex-col gap-0.5 text-xs">
-                  {meta && <span className="truncate text-quiet-foreground tabular-nums">{meta}</span>}
+                  {meta && <span className="truncate text-muted-foreground tabular-nums">{meta}</span>}
                   <span className="truncate text-sm text-foreground">{each.title}</span>
                   {(status || each.done) && (
                     <span className={cn("flex min-w-0 items-center gap-1.5", each.current ? "text-primary" : "text-muted-foreground")}>
@@ -260,7 +260,7 @@ function PageGrid({
                 {each.marked && <CornerFoldMark className="absolute top-1.5 right-1.5" />}
               </span>
               <span className="flex min-w-0 items-center gap-1.5 text-xs">
-                <span className="shrink-0 text-quiet-foreground tabular-nums">{each.number}</span>
+                <span className="shrink-0 text-muted-foreground tabular-nums">{each.number}</span>
                 <span className={cn("min-w-0 truncate", each.current ? "text-foreground" : "text-muted-foreground")}>{each.title}</span>
                 {each.done && <CheckIcon className="size-3 shrink-0 text-muted-foreground" />}
               </span>

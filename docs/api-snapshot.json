@@ -191,6 +191,7 @@
       "mainAs",
       "nav",
       "navLabel",
+      "navScroll",
       "onAsideOpenChange",
       "onAsideSheetOpenChange",
       "onNavigate",

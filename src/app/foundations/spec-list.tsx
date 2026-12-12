@@ -99,7 +99,7 @@ function SpecItem({
       )}
     >
       {lead !== undefined && (
-        <span className="w-5 shrink-0 self-baseline font-mono text-xs leading-5 text-quiet-foreground tabular-nums max-sm:hidden">
+        <span className="w-5 shrink-0 self-baseline font-mono text-xs leading-5 text-muted-foreground tabular-nums max-sm:hidden">
           {lead}
         </span>
       )}
@@ -147,7 +147,7 @@ function Swatch({ name, token, look }: { name: ReactNode; token: string; look?: 
       />
       <span className="flex min-w-0 flex-col gap-0.5">
         <span className="truncate text-sm font-medium">{name}</span>
-        <span className="truncate font-mono text-xs text-quiet-foreground">{token}</span>
+        <span className="truncate font-mono text-xs text-muted-foreground">{token}</span>
       </span>
     </li>
   )

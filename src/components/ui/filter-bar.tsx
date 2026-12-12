@@ -658,7 +658,7 @@ function FilterQuery<TRow = never>({
         <span className="relative inline-grid h-6 min-w-20 flex-1 items-center text-sm">
           <span aria-hidden="true" className="pointer-events-none col-start-1 row-start-1 truncate whitespace-pre">
             <span className="invisible">{text}</span>
-            <span className="text-quiet-foreground">{ghost}</span>
+            <span className="text-muted-foreground">{ghost}</span>
           </span>
           <input
             ref={input}

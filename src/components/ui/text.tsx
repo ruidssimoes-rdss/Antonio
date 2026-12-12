@@ -20,8 +20,9 @@ import { cn } from "cn"
 // reading is the default on a taller line, 13 on 20 (--text-reading), for
 // text of two lines or more.
 // title, 16 at weight 500 in the text colour (a person's or
-// a record's name at the top of a panel); quiet, 12 in the quiet colour
-// (--quiet-foreground: a line under a name, a key hint, a count). Any
+// a record's name at the top of a panel); quiet, 12 in the secondary
+// colour (a line under a name, a key hint, a count; text has two greys,
+// --quiet-foreground is for marks only). Any
 // variant takes mono, Geist Mono for codes, times, counts and log lines,
 // and tone, one of the status inks or cobalt for a word that carries a
 // status (a rise, a log level, a mention). inline draws it as a span, for a
@@ -39,7 +40,7 @@ const textVariants = {
   eyebrow: "text-xs font-medium text-muted-foreground",
   reading: "text-[length:var(--text-reading)] leading-(--text-reading--line-height) text-muted-foreground",
   title: "text-base font-medium text-foreground",
-  quiet: "text-xs text-quiet-foreground",
+  quiet: "text-xs text-muted-foreground",
 } as const
 
 const textTones = {
