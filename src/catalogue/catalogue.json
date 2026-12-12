@@ -571,11 +571,13 @@
    ],
    "requiresTokens": [
     "--gutter-fluid",
+    "--panel-edge",
+    "--panel-shadow",
     "--radius-lg",
     "--sheet",
     "--size-aside"
    ],
-   "size": 26178,
+   "size": 26187,
    "synonyms": [
     "layout",
     "sidebar layout",
@@ -1820,7 +1822,7 @@
     "--swatch-1",
     "--swatch-5"
    ],
-   "size": 10495,
+   "size": 10493,
    "synonyms": [
     "graph",
     "plot"
@@ -2191,7 +2193,7 @@
    "requiresTokens": [
     "--radius-xl"
    ],
-   "size": 3085,
+   "size": 3082,
    "synonyms": [
     "command palette",
     "cmd k",
@@ -3404,7 +3406,7 @@
    "requiresTokens": [
     "--size-row"
    ],
-   "size": 8464,
+   "size": 8460,
    "synonyms": [],
    "intents": [
     "filter a list with chips",
@@ -4379,7 +4381,7 @@
    "requiresTokens": [
     "--size-row"
    ],
-   "size": 2809,
+   "size": 2805,
    "synonyms": [],
    "intents": [
     "edit a record's properties in a panel"
@@ -5308,7 +5310,7 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 3213,
+   "size": 3211,
    "synonyms": [],
    "intents": [
     "show notifications in a bell menu"
@@ -5465,7 +5467,7 @@
     "--grain",
     "--primary"
    ],
-   "size": 4066,
+   "size": 4061,
    "synonyms": [],
    "added": {
     "date": "2026-12-06"
@@ -5780,7 +5782,7 @@
     "--foreground",
     "--muted"
    ],
-   "size": 12944,
+   "size": 12940,
    "synonyms": [],
    "intents": [
     "show a long read as pages",
@@ -5862,7 +5864,7 @@
     "--muted",
     "--primary"
    ],
-   "size": 3270,
+   "size": 3266,
    "synonyms": [],
    "added": {
     "date": "2026-12-10",
@@ -6006,7 +6008,7 @@
     "finance-app/income-statement"
    ],
    "requiresTokens": [],
-   "size": 4538,
+   "size": 4535,
    "synonyms": [],
    "intents": [
     "pick a report period",
@@ -6303,7 +6305,7 @@
     "--text-reading",
     "--text-reading--line-height"
    ],
-   "size": 1732,
+   "size": 1729,
    "synonyms": [
     "markdown",
     "rich text",
@@ -7260,7 +7262,7 @@
    "requiresTokens": [
     "--size-row"
    ],
-   "size": 2516,
+   "size": 2512,
    "synonyms": [],
    "intents": [
     "list keyboard shortcuts"
@@ -8238,7 +8240,7 @@
     "--text-reading",
     "--text-reading--line-height"
    ],
-   "size": 1685,
+   "size": 1705,
    "synonyms": [
     "paragraph",
     "help text"

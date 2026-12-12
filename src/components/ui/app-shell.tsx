@@ -877,7 +877,7 @@ function withGroupTitles(pages: AppShellNavItem[], row: (page: AppShellNavItem) 
         <span
           key={`group ${page.group}`}
           data-slot="nav-group-title"
-          className={cn("flex h-7 shrink-0 items-end pb-1.5 text-xs text-quiet-foreground select-none not-first:mt-2", indent)}
+          className={cn("flex h-7 shrink-0 items-end pb-1.5 text-xs text-muted-foreground select-none not-first:mt-2", indent)}
         >
           {page.group}
         </span>
@@ -1889,12 +1889,12 @@ function AppShell({
     </Button>
   )
   // Sidebar: the tab at the start of the panel's top row, from 768: the
-  // fold button and the breadcrumb on a quiet fill, 28 tall.
+  // fold button and the breadcrumb as plain text, no fill or edge, 28 tall.
   // With no trail and no fold button the tab is left out, not drawn empty.
   const sideTab = side && !narrow && (canFold || Boolean(breadcrumb) || Boolean(currentSection(allRows))) && (
     <div
       data-slot="app-shell-tab"
-      className={cn("flex h-7 min-w-0 shrink items-center gap-2 rounded-md border border-border bg-muted pr-2.5 @max-3xl/app-shell:hidden", canFold ? "pl-1" : "pl-2.5")}
+      className={cn("flex h-7 min-w-0 shrink items-center gap-2 @max-3xl/app-shell:hidden", canFold && "-ml-1")}
     >
       {canFold && (
         // Above the tab, so it never covers the breadcrumb.
@@ -2167,7 +2167,7 @@ function AppShell({
           <div
             data-slot="app-shell-panel"
             className={cn(
-              "relative flex min-w-0 flex-1 overflow-hidden rounded-lg border border-border bg-sheet",
+              "relative flex min-w-0 flex-1 overflow-hidden rounded-lg border border-(--panel-edge) bg-sheet shadow-(--panel-shadow)",
               side && "@3xl/app-shell:rounded-2xl",
               docked ? "flex-row" : "flex-col"
             )}

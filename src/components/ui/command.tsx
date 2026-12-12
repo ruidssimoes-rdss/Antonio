@@ -239,7 +239,7 @@ function CommandDetail({
   return (
     <span
       data-slot="command-detail"
-      className={cn("ml-auto min-w-0 truncate pl-3 text-xs text-quiet-foreground", className)}
+      className={cn("ml-auto min-w-0 truncate pl-3 text-xs text-muted-foreground", className)}
       {...props}
     />
   )
@@ -257,7 +257,7 @@ function CommandFooter({
     <div
       data-slot="command-footer"
       className={cn(
-        "-mx-1 -mb-1 mt-1 flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1 border-t border-border px-3 py-2 text-xs text-quiet-foreground",
+        "-mx-1 -mb-1 mt-1 flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1 border-t border-border px-3 py-2 text-xs text-muted-foreground",
         className
       )}
       {...props}

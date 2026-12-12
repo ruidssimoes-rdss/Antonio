@@ -20,11 +20,11 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.17.0",
+    "release": "3.18.0",
     "changes": [
       {
         "date": "2026-12-12",
-        "version": "3.17.0",
+        "version": "3.18.0",
         "kind": "Fixed",
         "text": "Chosen stars draw solid instead of as outlines, in Rating Display too. Any icon given `fill=\"currentColor\"` fills its filled parts."
       }

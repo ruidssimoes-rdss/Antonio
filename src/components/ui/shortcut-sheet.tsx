@@ -54,7 +54,7 @@ function ShortcutKeys({ keys, then = shortcutSheetLabels.then, className }: { ke
     <span data-slot="shortcut-keys" className={cn("inline-flex shrink-0 items-center gap-1.5", className)}>
       {list.map((step, index) => (
         <React.Fragment key={index}>
-          {index > 0 && <span className="text-xs text-quiet-foreground">{then}</span>}
+          {index > 0 && <span className="text-xs text-muted-foreground">{then}</span>}
           <KbdGroup>
             {step.map((key) => (
               <Kbd key={key} className="bg-secondary">
@@ -152,7 +152,7 @@ function ShortcutSheet({
             <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
               {filtered.map((group) => (
                 <section key={group.title} aria-label={group.title} className="flex min-w-0 flex-col">
-                  <h3 className="flex h-6 items-center text-xs text-quiet-foreground">{group.title}</h3>
+                  <h3 className="flex h-6 items-center text-xs text-muted-foreground">{group.title}</h3>
                   <ul className="flex flex-col">
                     {group.shortcuts.map((shortcut) => (
                       <li key={shortcut.label} className="flex h-(--size-row) min-w-0 items-center gap-3 text-sm">

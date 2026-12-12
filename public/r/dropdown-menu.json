@@ -25,11 +25,11 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.17.0",
+    "release": "3.18.0",
     "changes": [
       {
         "date": "2026-12-12",
-        "version": "3.17.0",
+        "version": "3.18.0",
         "kind": "Fixed",
         "text": "Escape hands focus back to the trigger at once, in the dropdown and the menu bar, so a quick Enter no longer runs the highlighted item."
       },

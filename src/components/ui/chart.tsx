@@ -912,7 +912,7 @@ function ChartStrip({
               <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ background: `var(--${tokenOf(part, index)})` }} />
               <span className="min-w-0 flex-1 truncate text-foreground">{part.label}</span>
               <span className="shrink-0 text-foreground tabular-nums">{formatValue(part.value)}</span>
-              <span className="w-10 shrink-0 text-end text-quiet-foreground tabular-nums">{percent(part.value)}</span>
+              <span className="w-10 shrink-0 text-end text-muted-foreground tabular-nums">{percent(part.value)}</span>
             </li>
           ))}
         </ul>

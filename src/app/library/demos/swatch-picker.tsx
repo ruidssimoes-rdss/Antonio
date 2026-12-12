@@ -24,9 +24,9 @@ function CategoryColour() {
         <ChevronDownIcon data-icon="inline-end" className="text-muted-foreground" />
       </PopoverTrigger>
       <PopoverContent align="start" className="w-auto gap-2">
-        <p className="px-1 text-xs text-quiet-foreground">Inks</p>
+        <p className="px-1 text-xs text-muted-foreground">Inks</p>
         <SwatchPicker aria-label="Ink" swatches={swatchSets.inks} value={token} onValueChange={setToken} none="No colour" />
-        <p className="px-1 text-xs text-quiet-foreground">Accents</p>
+        <p className="px-1 text-xs text-muted-foreground">Accents</p>
         <SwatchPicker aria-label="Accent" swatches={swatchSets.accents} value={token} onValueChange={setToken} />
       </PopoverContent>
     </Popover>

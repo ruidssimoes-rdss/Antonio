@@ -141,6 +141,10 @@ const shellRound2 = (kind: MarkKind, pages: string[]): Mark[] =>
 const sitePass = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-12", release: "3.17.0" }))
 
+// The v4 pass's finesse picks, 12 Dec 2026.
+const finesse = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-12", release: "3.18.0" }))
+
 // The 3.10.0 review fixes, 10 Dec 2026.
 const review310 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-10", release: "3.10.0" }))
@@ -283,6 +287,7 @@ const marks: Mark[] = [
   // 3.17.0: filled stars, UK calendar, Error State title, Chart focus, Paged
   // Reader's continuous view, Label in a disabled Field, menus on Escape,
   // App Shell's sidebar greys.
+  ...finesse("updated", ["foundations/colour", "foundations/surfaces", "library/text", "library/button"]),
   ...sitePass("updated", ["library/rating", "blocks/site-hero", "library/calendar", "library/date-picker", "library/error-state", "library/chart", "library/paged-reader", "library/label", "library/menu", "library/app-shell"]),
 ]
 

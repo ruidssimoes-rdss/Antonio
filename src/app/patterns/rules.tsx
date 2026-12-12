@@ -46,7 +46,7 @@ function RulesReader({ rules, usedIn }: { rules: Rule[]; usedIn: UsedIn }) {
   const rule = rules.find((each) => each.number === current) ?? rules[0];
   const reader = (
     <>
-      <p className="px-3 text-xs leading-4 text-quiet-foreground tabular-nums">Rule {rule.number}</p>
+      <p className="px-3 text-xs leading-4 text-muted-foreground tabular-nums">Rule {rule.number}</p>
       <p className="rounded-md border border-border p-3 text-sm leading-4 text-muted-foreground">
         <Inline text={rule.rule} />
       </p>
@@ -91,7 +91,7 @@ function RulesReader({ rules, usedIn }: { rules: Rule[]; usedIn: UsedIn }) {
               className="scroll-mt-16 gap-1.5 aria-[current=true]:bg-sidebar-hover aria-[current=true]:text-foreground"
             >
               {/* Its number, as the patterns and prompts cite it. */}
-              <span className="w-4 shrink-0 text-quiet-foreground tabular-nums">{number}</span>{" "}
+              <span className="w-4 shrink-0 text-muted-foreground tabular-nums">{number}</span>{" "}
               <span className="min-w-0 truncate">{title}</span>
             </NavItem>
             {/* On a phone the picked rule opens under its row. */}

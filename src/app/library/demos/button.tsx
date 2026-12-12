@@ -11,7 +11,8 @@ const buttonVariants = [
   { variant: "destructive", name: "Destructive" },
 ] as const
 
-const buttonSizes = ["xs", "sm", "default", "lg"] as const
+// Default first: the page opens on the size most screens use.
+const buttonSizes = ["default", "sm", "xs", "lg"] as const
 const sizeNames = { xs: "Extra small", sm: "Small", default: "Default", lg: "Large" } as const
 
 function ButtonDemo() {

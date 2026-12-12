@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { ChangeTag } from "@/components/change-tag"
 import { Tile } from "@/components/tile"
 import { PageIntro } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
@@ -32,7 +33,7 @@ export default function Motion() {
           <ul className="grid grid-cols-2 gap-5 in-data-[library-view=list]:hidden sm:grid-cols-3 lg:grid-cols-4">
             {behaviours.map(({ slug, name, why, Art }) => (
               <li key={slug} className="min-w-0">
-                <Tile href={`/motion/${slug}`} name={name} caption={why}>
+                <Tile href={`/motion/${slug}`} name={name} caption={why} tag={<ChangeTag page={`/motion/${slug}`} />}>
                   <Art />
                 </Tile>
               </li>

@@ -33,7 +33,7 @@ const prose = [
   "[&_h4]:mt-4 [&_h4]:mb-1 [&_h4]:font-medium [&_h4]:text-muted-foreground",
   // Lists
   "[&_ul]:my-3 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:my-3 [&_ol]:list-decimal [&_ol]:ps-5",
-  "[&_li]:my-1 [&_li]:ps-1 [&_li::marker]:text-quiet-foreground [&_ol>li::marker]:tabular-nums",
+  "[&_li]:my-1 [&_li]:ps-1 [&_li::marker]:text-muted-foreground [&_ol>li::marker]:tabular-nums",
   "[&_li>ul]:my-1 [&_li>ol]:my-1 [&_li>p]:my-1",
   // Inline
   "[&_strong]:font-medium [&_b]:font-medium",
@@ -48,7 +48,7 @@ const prose = [
   "[&_hr]:my-5 [&_hr]:border-border",
   // Tables: in their own scrolling box when wrapped in a div, else they shrink to fit.
   "[&_table]:my-3 [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_table]:tabular-nums",
-  "[&_th]:h-7 [&_th]:border-b [&_th]:border-border [&_th]:px-2 [&_th]:text-start [&_th]:text-xs [&_th]:font-normal [&_th]:text-quiet-foreground [&_th:first-child]:ps-0",
+  "[&_th]:h-7 [&_th]:border-b [&_th]:border-border [&_th]:px-2 [&_th]:text-start [&_th]:text-xs [&_th]:font-normal [&_th]:text-muted-foreground [&_th:first-child]:ps-0",
   "[&_td]:h-8 [&_td]:border-b [&_td]:border-border [&_td]:px-2 [&_td:first-child]:ps-0 [&_tr:last-child>td]:border-b-0",
   "[&_img]:my-3 [&_img]:w-full [&_img]:rounded-md",
 ].join(" ")

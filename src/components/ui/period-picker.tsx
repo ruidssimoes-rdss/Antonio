@@ -161,7 +161,7 @@ function PeriodCell({
       className={cn(
         "flex h-7 items-center justify-center gap-1.5 rounded-md text-sm transition-colors duration-quick outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
         chosen ? "bg-primary text-primary-foreground" : !off && "hover:bg-popover-accent",
-        !chosen && (disabled ? "text-muted-foreground opacity-50" : status === "none" ? "text-quiet-foreground" : "text-foreground"),
+        !chosen && (disabled ? "text-muted-foreground opacity-50" : status === "none" ? "text-muted-foreground" : "text-foreground"),
         off && "cursor-default"
       )}
     >
