@@ -20,8 +20,14 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "3.19.0",
+    "release": "3.20.0",
     "changes": [
+      {
+        "date": "2026-12-12",
+        "version": "3.20.0",
+        "kind": "Updated",
+        "text": "Tints of a colour keep their colour instead of turning grey. Each one is a solved colour and alpha for its theme's page, at the same lightness as before, so text contrast is unchanged. In Night, selected text, `--cobalt-subtle` and `--cobalt-border` read as cobalt, and `--destructive-subtle`, `--destructive-border` and `--success-border` are richer; in Day, `--success-subtle` and `--success-border` are. New token `--info-subtle`."
+      },
       {
         "date": "2026-12-12",
         "version": "3.18.0",

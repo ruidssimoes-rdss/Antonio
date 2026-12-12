@@ -21,8 +21,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.19.0",
+    "release": "3.20.0",
     "changes": [
+      {
+        "date": "2026-12-12",
+        "version": "3.20.0",
+        "kind": "Updated",
+        "text": "The status look's info tone sits on `--info-subtle`, like the other tones."
+      },
       {
         "date": "2026-12-12",
         "version": "3.19.0",
