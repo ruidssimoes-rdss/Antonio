@@ -37,6 +37,8 @@
     "@antonio/context-meter",
     "@antonio/copy-button",
     "@antonio/corner-fold",
+    "@antonio/course-frame",
+    "@antonio/course-outline",
     "@antonio/data-table",
     "@antonio/date-picker",
     "@antonio/density-strip",
@@ -48,10 +50,13 @@
     "@antonio/dropdown-menu",
     "@antonio/empty",
     "@antonio/error-state",
+    "@antonio/exam-part",
     "@antonio/field",
     "@antonio/file-upload",
     "@antonio/filter-bar",
+    "@antonio/flashcard",
     "@antonio/form",
+    "@antonio/forms-table",
     "@antonio/glass-mark",
     "@antonio/halftone-field",
     "@antonio/hover-card",
@@ -61,6 +66,7 @@
     "@antonio/input-group",
     "@antonio/input-otp",
     "@antonio/inspector",
+    "@antonio/intro-card",
     "@antonio/item",
     "@antonio/kbd",
     "@antonio/label",
@@ -89,6 +95,7 @@
     "@antonio/prompt-box",
     "@antonio/prose",
     "@antonio/pulse",
+    "@antonio/question",
     "@antonio/radio-group",
     "@antonio/rating",
     "@antonio/reader",
@@ -97,6 +104,7 @@
     "@antonio/screen-stage",
     "@antonio/scroll-area",
     "@antonio/search-input",
+    "@antonio/section-reader",
     "@antonio/segmented-control",
     "@antonio/select",
     "@antonio/separator",
@@ -108,6 +116,7 @@
     "@antonio/spinner",
     "@antonio/split-layout",
     "@antonio/stat-card",
+    "@antonio/stat-row",
     "@antonio/status-dot",
     "@antonio/stepper",
     "@antonio/swatch-picker",
@@ -128,10 +137,12 @@
     "@antonio/tour",
     "@antonio/trace",
     "@antonio/tree-view",
-    "@antonio/truncate"
+    "@antonio/truncate",
+    "@antonio/word-card",
+    "@antonio/word-list"
   ],
   "type": "registry:item",
   "meta": {
-    "release": "3.18.0"
+    "release": "3.19.0"
   }
 }

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "course-home",
+  "title": "Course home",
+  "description": "Where a learner lands: the level, the chapters and words due.",
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/badge",
+    "@antonio/button",
+    "@antonio/card",
+    "@antonio/course-frame",
+    "@antonio/course-outline",
+    "@antonio/intro-card",
+    "@antonio/progress",
+    "@antonio/stat-row",
+    "@antonio/text",
+    "@antonio/word-card"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/course-home.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { ArrowRightIcon, BookOpenIcon, FileTextIcon, HomeIcon, LibraryIcon, PencilIcon, SearchIcon, TypeIcon, WavesIcon } from \"@/components/icons\"\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { CardContent, CardHeader } from \"@/components/ui/card\"\nimport { CourseFrame, CourseSection, type CourseFrameSidebar } from \"@/components/ui/course-frame\"\nimport { CourseOutline, type CourseOutlineItem } from \"@/components/ui/course-outline\"\nimport { IntroCard, IntroCardFloat } from \"@/components/ui/intro-card\"\nimport { Progress } from \"@/components/ui/progress\"\nimport { StatRow } from \"@/components/ui/stat-row\"\nimport { Text } from \"@/components/ui/text\"\nimport { WordCard } from \"@/components/ui/word-card\"\n\n// Course home: where a learner lands. The Intro Card greets them with the\n// level's progress and figures on the picture and the lesson to pick up as\n// its action. Then the chapters as a Course Outline (done, current with\n// its Progress, the rest to come, the exam locked) and a few words due for\n// review as Word Cards. The sidebar state shows it in Course Frame's\n// sidebar, Home in the nav.\n\nconst sidebar: CourseFrameSidebar = {\n  brand: { name: \"Maré\", logo: <WavesIcon /> },\n  navLabel: \"Course\",\n  nav: [\n    { label: \"Home\", icon: HomeIcon, href: \"#\", active: true },\n    { label: \"Lessons\", icon: BookOpenIcon, href: \"#\", group: \"Course\" },\n    { label: \"Practice\", icon: PencilIcon, href: \"#\", group: \"Course\", count: \"3\" },\n    { label: \"Exams\", icon: FileTextIcon, href: \"#\", group: \"Course\" },\n    { label: \"Verb forms\", icon: TypeIcon, href: \"#\", group: \"Library\" },\n    { label: \"Words\", icon: LibraryIcon, href: \"#\", group: \"Library\", count: \"48\" },\n  ],\n  settings: { label: \"Settings\", href: \"#\" },\n  trail: \"Home\",\n}\n\nconst chapters: CourseOutlineItem[] = [\n  { id: \"1\", number: \"1\", title: \"Safety first\", meta: \"4 lessons\", status: \"done\", href: \"#\" },\n  { id: \"2\", number: \"2\", title: \"Your board\", meta: \"5 lessons\", status: \"done\", href: \"#\" },\n  { id: \"3\", number: \"3\", title: \"Reading the waves\", status: \"current\", progress: 40, href: \"#\" },\n  { id: \"4\", number: \"4\", title: \"Paddling out\", meta: \"4 lessons\", status: \"next\", href: \"#\" },\n  { id: \"5\", number: \"5\", title: \"The pop up\", meta: \"5 lessons\", status: \"next\", href: \"#\" },\n  { id: \"6\", number: \"6\", title: \"Level 1 water check\", meta: \"3 parts\", status: \"locked\", end: <Badge look=\"status\" tone=\"neutral\">After chapter 5</Badge> },\n]\n\nconst due = [\n  { term: \"a maré\", meaning: \"the tide\" },\n  { term: \"remar\", meaning: \"to paddle\" },\n  { term: \"o pico\", meaning: \"the peak\" },\n  { term: \"a série\", meaning: \"the set\" },\n]\n\nfunction CourseHomeBlock({ state = \"home\" }: { state?: string }) {\n  return (\n    <CourseFrame\n      sidebar={state === \"sidebar\" ? sidebar : undefined}\n      tools={<Button variant=\"ghost\" size=\"icon\" aria-label=\"Search\"><SearchIcon /></Button>}\n    >\n      <div className=\"flex flex-col gap-10\">\n        <IntroCard\n          breakout\n          icon={<WavesIcon />}\n          eyebrow=\"Surf school · Level 1\"\n          title=\"Good morning, Inês\"\n          description=\"Day 4 in a row. Twelve minutes left in Where the peak breaks.\"\n          seed=\"Surf school, Level 1\"\n          aside={\n            <IntroCardFloat>\n              <CardHeader><Text variant=\"eyebrow\">Level 1</Text></CardHeader>\n              <CardContent className=\"flex flex-col gap-3\">\n                <Progress value={38} aria-label=\"Level done\"><Text variant=\"small\">11 of 29 lessons</Text></Progress>\n                <StatRow items={[{ value: \"4 days\", label: \"in a row\" }, { value: \"48\", label: \"words\" }]} />\n              </CardContent>\n            </IntroCardFloat>\n          }\n          actions={\n            <>\n              <Button>Continue lesson 3.3<ArrowRightIcon data-icon=\"inline-end\" /></Button>\n              <Button variant=\"outline\"><PencilIcon />Practise</Button>\n            </>\n          }\n        />\n        <CourseSection title=\"Chapters\" note=\"6 · 2 done\">\n          <CourseOutline items={chapters} />\n        </CourseSection>\n        <CourseSection title=\"Words to review\" action={<Button variant=\"ghost\" size=\"sm\">Review all</Button>}>\n          <div className=\"grid gap-3 sm:grid-cols-2\">\n            {due.map((w) => <WordCard key={w.term} term={w.term} meaning={w.meaning} onListen={() => {}} />)}\n          </div>\n        </CourseSection>\n      </div>\n    </CourseFrame>\n  )\n}\n\nexport { CourseHomeBlock }\n",
+      "type": "registry:component",
+      "target": "@components/blocks/course-home.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "release": "3.19.0",
+    "changes": [
+      {
+        "date": "2026-12-12",
+        "version": "3.19.0",
+        "kind": "New",
+        "text": "ten blocks for a course, each with and without a sidebar."
+      }
+    ]
+  }
+}

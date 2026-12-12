@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "word",
+  "title": "Word",
+  "description": "One word's page: meaning, sentences, related words.",
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/badge",
+    "@antonio/button",
+    "@antonio/card",
+    "@antonio/course-frame",
+    "@antonio/intro-card",
+    "@antonio/word-list"
+  ],
+  "files": [
+    {
+      "path": "src/components/blocks/word.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { BookOpenIcon, FileTextIcon, HomeIcon, LibraryIcon, PencilIcon, RotateCwIcon, TypeIcon, WavesIcon } from \"@/components/icons\"\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { CardDescription } from \"@/components/ui/card\"\nimport { CourseFrame, CourseSection, type CourseFrameSidebar } from \"@/components/ui/course-frame\"\nimport { IntroCard, IntroCardTerm } from \"@/components/ui/intro-card\"\nimport { WordList, SentenceList } from \"@/components/ui/word-list\"\n\n// Word: one word's page. The Intro Card carries the word itself on its\n// picture (a paper card with the word at 24 and listen), the meaning as its\n// title, how it is used and where it came from, and two actions. Then the\n// word in sentences and the words that go with it. The same card, turned\n// into a pile, is the Flashcard. The sidebar state shows it in Course\n// Frame's sidebar.\n\nconst sidebar: CourseFrameSidebar = {\n  brand: { name: \"Maré\", logo: <WavesIcon /> },\n  navLabel: \"Course\",\n  nav: [\n    { label: \"Home\", icon: HomeIcon, href: \"#\" },\n    { label: \"Lessons\", icon: BookOpenIcon, href: \"#\", group: \"Course\" },\n    { label: \"Practice\", icon: PencilIcon, href: \"#\", group: \"Course\", count: \"3\" },\n    { label: \"Exams\", icon: FileTextIcon, href: \"#\", group: \"Course\" },\n    { label: \"Verb forms\", icon: TypeIcon, href: \"#\", group: \"Library\" },\n    { label: \"Words\", icon: LibraryIcon, href: \"#\", active: true, group: \"Library\", count: \"48\" },\n  ],\n  settings: { label: \"Settings\", href: \"#\" },\n  trail: \"Words / a maré\",\n}\n\nfunction WordBlock({ state = \"word\" }: { state?: string }) {\n  return (\n    <CourseFrame sidebar={state === \"sidebar\" ? sidebar : undefined} back={{ label: \"In the water\", href: \"#\" }}>\n      <div className=\"flex flex-col gap-10\">\n        <IntroCard\n          breakout\n          seed=\"a maré\"\n          eyebrow=\"Noun, feminine · Lesson 3.3\"\n          title=\"the tide\"\n          description=\"The sea rising and falling twice a day. Surfers check it before every session, because the same beach works at one tide and not at another.\"\n          aside={\n            <IntroCardTerm term=\"a maré\" onListen={() => {}}>\n              <CardDescription>\n                <Badge look=\"status\" tone=\"info\">Learning</Badge>\n              </CardDescription>\n            </IntroCardTerm>\n          }\n          points={[\n            { title: \"Say it\", text: \"ma-RÉ, the stress on the last syllable.\" },\n            { title: \"Plural\", text: \"as marés\" },\n          ]}\n          actions={\n            <>\n              <Button><RotateCwIcon />Review with cards</Button>\n              <Button variant=\"outline\">Mark as known</Button>\n            </>\n          }\n        />\n        <CourseSection title=\"In a sentence\">\n          <SentenceList\n            onListen={() => {}}\n            sentences={[\n              { text: \"A maré está a subir.\", translation: \"The tide is coming in.\" },\n              { text: \"Com a maré baixa, o pico fica mais longe.\", translation: \"At low tide, the peak is further out.\" },\n            ]}\n          />\n        </CourseSection>\n        <CourseSection title=\"Goes with\">\n          <WordList\n            onListen={() => {}}\n            words={[\n              { term: \"a maré alta\", meaning: \"high tide\", kind: \"fem.\", status: \"new\" },\n              { term: \"a maré baixa\", meaning: \"low tide\", kind: \"fem.\", status: \"new\" },\n              { term: \"a corrente\", meaning: \"the current\", kind: \"fem.\", status: \"known\" },\n            ]}\n          />\n        </CourseSection>\n      </div>\n    </CourseFrame>\n  )\n}\n\nexport { WordBlock }\n",
+      "type": "registry:component",
+      "target": "@components/blocks/word.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "release": "3.19.0",
+    "changes": [
+      {
+        "date": "2026-12-12",
+        "version": "3.19.0",
+        "kind": "New",
+        "text": "ten blocks for a course, each with and without a sidebar."
+      }
+    ]
+  }
+}

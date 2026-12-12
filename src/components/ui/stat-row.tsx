@@ -1,0 +1,41 @@
+import * as React from "react"
+import { cn } from "cn"
+
+// Stat Row: a few figures, each a value over its label, as one quiet row.
+// look "plain" (the default) sets them in a grid of two with no frame, for
+// inside a card (Intro Card's floating card); look "framed" draws them as
+// one strip of cells on thin rules, two across on a phone and every one in a
+// row from 640. Values in the text colour at 13 (16 framed), labels muted at
+// 12. It is a description list, so a screen reader reads each label with
+// its value.
+
+type StatRowItem = { value: React.ReactNode; label: string }
+
+function StatRow({
+  items,
+  look = "plain",
+  className,
+  ...props
+}: Omit<React.ComponentProps<"dl">, "children"> & { items: StatRowItem[]; look?: "plain" | "framed" }) {
+  return (
+    <dl
+      data-slot="stat-row"
+      data-look={look}
+      className={cn(
+        look === "plain" && "grid grid-cols-2 gap-x-4 gap-y-3",
+        look === "framed" && "grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border sm:grid-flow-col sm:auto-cols-fr sm:grid-cols-none",
+        className
+      )}
+      {...props}
+    >
+      {items.map((item) => (
+        <div key={item.label} className={cn("flex flex-col-reverse gap-0.5", look === "framed" && "bg-background p-4")}>
+          <dt className="text-xs text-muted-foreground">{item.label}</dt>
+          <dd className={cn("font-medium text-foreground tabular-nums", look === "framed" ? "text-base" : "text-sm")}>{item.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+export { StatRow, type StatRowItem }

@@ -9,6 +9,15 @@ import {
   CreditCardIcon,
   BookOpenIcon,
   CalendarIcon,
+  CheckIcon,
+  HomeIcon,
+  LibraryIcon,
+  ListViewIcon,
+  PencilIcon,
+  RotateCwIcon,
+  TypeIcon,
+  FileTextIcon,
+  WavesIcon,
   UsersIcon,
   type IconComponent,
 } from "@/components/icons"
@@ -58,6 +67,16 @@ import { StarterSettingsBlock } from "@/components/blocks/starter-settings"
 import { StarterOverviewBlock } from "@/components/blocks/starter-overview"
 import { LongReadBlock } from "@/components/blocks/long-read"
 import { TodayBlock } from "@/components/blocks/today"
+import { CourseHomeBlock } from "@/components/blocks/course-home"
+import { ChapterBlock } from "@/components/blocks/chapter"
+import { LessonBlock } from "@/components/blocks/lesson"
+import { PracticeBlock } from "@/components/blocks/practice"
+import { ExamBlock } from "@/components/blocks/exam"
+import { ResultsBlock } from "@/components/blocks/results"
+import { VerbFormsBlock } from "@/components/blocks/verb-forms"
+import { WordsBlock } from "@/components/blocks/words"
+import { WordBlock } from "@/components/blocks/word"
+import { FlashcardsBlock } from "@/components/blocks/flashcards"
 import { PortfolioHomeBlock } from "@/components/blocks/portfolio-home"
 import { ProjectPageBlock } from "@/components/blocks/project-page"
 import { EditorialPageBlock } from "@/components/blocks/editorial-page"
@@ -589,6 +608,182 @@ const blocks: Block[] = [
       "Focus leaves only the pages and a line of progress; the toolbar comes back for a moment when the pointer moves.",
       "A chapter, a lesson, a handbook or an article read like a book, not a web page.",
       "Write the read once; the reader cuts it to fit the window and cuts again when the window or the view changes.",
+    ],
+  },
+  {
+    slug: "course-home",
+    group: "App",
+    name: "Course home",
+    icon: HomeIcon,
+    description: "Where a learner lands: the level, the chapters and words due.",
+    file: "src/components/blocks/course-home.tsx",
+    Block: CourseHomeBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "home", label: "Home" },
+      { value: "sidebar", label: "With sidebar" }
+    ],
+    use: [
+      "Parts: Course Frame, an Intro Card with the level's progress on its picture and Continue, the chapters as a Course Outline, Word Cards due for review.",
+      "The first page of a course, a programme or a level.",
+      "Without a sidebar the page has only a quiet top row; with one, the same content sits in App Shell's sidebar look."
+    ],
+  },
+  {
+    slug: "chapter",
+    group: "App",
+    name: "Chapter",
+    icon: ListViewIcon,
+    description: "A chapter's page: what it covers and its lessons.",
+    file: "src/components/blocks/chapter.tsx",
+    Block: ChapterBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "chapter", label: "Chapter" },
+      { value: "sidebar", label: "With sidebar" }
+    ],
+    use: [
+      "Parts: Course Frame, an Intro Card with the chapter's progress and two actions, the lessons as a Course Outline, what comes next from Reader.",
+      "Any part of a course with steps in it: a chapter, a module, a unit."
+    ],
+  },
+  {
+    slug: "lesson",
+    group: "App",
+    name: "Lesson",
+    icon: BookOpenIcon,
+    description: "One lesson, read as a scroll, as pages or as a grid.",
+    file: "src/components/blocks/lesson.tsx",
+    Block: LessonBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "scroll", label: "Scroll" },
+      { value: "pages", label: "Pages" },
+      { value: "grid", label: "Grid" },
+      { value: "sidebar", label: "With sidebar" }
+    ],
+    use: [
+      "Parts: Course Frame, an Intro Card wider than the text, Section Reader (Scroll, Pages, Grid) with Prose, the two Alert notes, a Prose table and Word Cards, and Reader's next list at the end.",
+      "No toolbar and no book spread: the view switch sits under the opening and sticks to the top. Pages show one section each, so a heading never strands at a page's foot.",
+      "A lesson, a guide or any read in sections."
+    ],
+  },
+  {
+    slug: "practice",
+    group: "App",
+    name: "Practice",
+    icon: PencilIcon,
+    description: "A lesson's questions on one scrolling page.",
+    file: "src/components/blocks/practice.tsx",
+    Block: PracticeBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "practice", label: "Practice" },
+      { value: "sidebar", label: "With sidebar" }
+    ],
+    use: [
+      "Parts: Course Frame with a Toolbar at the foot (End, the score so far, listen), a Question List: answered questions folded with a tick or a cross, the open one with a fill the gap, the ones to come dimmed.",
+      "Practice after a lesson, a quiz, a check for understanding."
+    ],
+  },
+  {
+    slug: "exam",
+    group: "App",
+    name: "Exam",
+    icon: FileTextIcon,
+    description: "Every part of an exam on one scrolling page.",
+    file: "src/components/blocks/exam.tsx",
+    Block: ExamBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "exam", label: "Exam" },
+      { value: "sidebar", label: "With sidebar" }
+    ],
+    use: [
+      "Parts: Course Frame with a Toolbar at the foot (Leave, the time left, marked questions, Hand in), Exam Parts: the part handed in folded, the current one with its text as a paper card and its questions with the rest folded, the next one locked.",
+      "A timed test in parts, where reading ahead is not wanted."
+    ],
+  },
+  {
+    slug: "results",
+    group: "App",
+    name: "Results",
+    icon: CheckIcon,
+    description: "The end of a practice or an exam: the score and why.",
+    file: "src/components/blocks/results.tsx",
+    Block: ResultsBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "practice", label: "Practice" },
+      { value: "exam", label: "Exam" },
+      { value: "sidebar", label: "With sidebar" }
+    ],
+    use: [
+      "Parts: Course Frame, an Intro Card with the score on its picture (figure, Progress, Stat Row) and what went well, two actions, then every answer folded (open one to see why) or each part with its score.",
+      "The page after any test, quiz or check."
+    ],
+  },
+  {
+    slug: "verb-forms",
+    group: "App",
+    name: "Verb forms",
+    icon: TypeIcon,
+    description: "A verb in every tense, with sentences.",
+    file: "src/components/blocks/verb-forms.tsx",
+    Block: VerbFormsBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "forms", label: "Forms" },
+      { value: "sidebar", label: "With sidebar" }
+    ],
+    use: [
+      "Parts: Course Frame, the verb's head with listen, a Forms Table (all tenses side by side where there is room, one tense at a time on a phone), a Good to know Alert and a Sentence List.",
+      "A grammar reference page: conjugations, declensions, any word with many forms."
+    ],
+  },
+  {
+    slug: "words",
+    group: "App",
+    name: "Words",
+    icon: LibraryIcon,
+    description: "A set of words to learn, searchable by status.",
+    file: "src/components/blocks/words.tsx",
+    Block: WordsBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "list", label: "Words" },
+      { value: "sidebar", label: "With sidebar" }
+    ],
+    use: [
+      "Parts: Course Frame, a head with the counts, Search Input and a Segmented Control (All, New, Learning, Known) that filter together, and a Word List.",
+      "A vocabulary list, a glossary with progress."
+    ],
+  },
+  {
+    slug: "word",
+    group: "App",
+    name: "Word",
+    icon: WavesIcon,
+    description: "One word's page: meaning, sentences, related words.",
+    file: "src/components/blocks/word.tsx",
+    Block: WordBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "word", label: "Word" },
+      { value: "sidebar", label: "With sidebar" }
+    ],
+    use: [
+      "Parts: Course Frame, an Intro Card with the word on its picture and the meaning as the title, a Sentence List and a Word List of the words that go with it.",
+      "A dictionary entry or a glossary term in a course."
+    ],
+  },
+  {
+    slug: "flashcards",
+    group: "App",
+    name: "Flashcards",
+    icon: RotateCwIcon,
+    description: "A review of words due, one card at a time.",
+    file: "src/components/blocks/flashcards.tsx",
+    Block: FlashcardsBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "front", label: "Word" },
+      { value: "back", label: "Meaning" },
+      { value: "sidebar", label: "With sidebar" }
+    ],
+    use: [
+      "Parts: Course Frame with a Toolbar at the foot (Show meaning; then Again, Hard, Got it), a head with End and Progress, the Flashcard on its pile.",
+      "Spaced review of words, terms or facts."
     ],
   },
 ]

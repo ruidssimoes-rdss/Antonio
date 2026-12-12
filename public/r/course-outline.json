@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "course-outline",
+  "title": "Course Outline",
+  "description": "The lessons of a chapter or the chapters of a course in order, with what is done, what is next and how far the current one is.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/antonio-icons",
+    "@antonio/progress"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/course-outline.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { CheckIcon } from \"@/components/icons\"\nimport { Progress } from \"@/components/ui/progress\"\n\n// Course Outline: the lessons of a chapter (or the chapters of a course) as\n// rows on thin rules. Each row: its number, its title and a quiet line\n// (time, questions), and an end. done: a tick. current: the title and\n// number in ink, a Progress line in place of the quiet line, and the app's\n// action at the end (Continue). next: the title in grey. locked: the title\n// in grey and a note at the end (a Badge: \"After 3.4\"). Each title can be a\n// link (href); the current row carries aria-current.\n\ntype CourseOutlineItem = {\n  id: string\n  number: string\n  title: string\n  meta?: string\n  status: \"done\" | \"current\" | \"next\" | \"locked\"\n  // The current row: how far, 0 to 100.\n  progress?: number\n  href?: string\n  end?: React.ReactNode\n}\n\nfunction CourseOutline({\n  items,\n  doneLabel = \"Done\",\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"ol\">, \"children\"> & { items: CourseOutlineItem[]; doneLabel?: string }) {\n  return (\n    <ol data-slot=\"course-outline\" className={cn(\"flex flex-col border-b\", className)} {...props}>\n      {items.map((item) => {\n        const current = item.status === \"current\"\n        const quiet = item.status === \"next\" || item.status === \"locked\"\n        const Title = item.href ? \"a\" : \"span\"\n        return (\n          <li key={item.id} aria-current={current ? \"step\" : undefined} className=\"flex items-center gap-3 border-t py-4\">\n            <span className={cn(\"w-7 shrink-0 text-xs tabular-nums\", current ? \"font-medium text-foreground\" : \"text-muted-foreground\")}>{item.number}</span>\n            <div className=\"flex min-w-0 flex-1 flex-col gap-1.5\">\n              <Title href={item.href} className={cn(\"truncate text-sm\", quiet ? \"text-muted-foreground\" : \"font-medium text-foreground\")}>{item.title}</Title>\n              {current && item.progress !== undefined ? (\n                <Progress value={item.progress} aria-label={item.title} className=\"max-w-48\" />\n              ) : item.meta ? (\n                <span className=\"text-xs text-muted-foreground\">{item.meta}</span>\n              ) : null}\n            </div>\n            <div className=\"flex items-center gap-2\">\n              {item.status === \"done\" && <CheckIcon className=\"size-4 text-success-ink\" aria-label={doneLabel} />}\n              {item.end}\n            </div>\n          </li>\n        )\n      })}\n    </ol>\n  )\n}\n\nexport { CourseOutline, type CourseOutlineItem }\n",
+      "type": "registry:ui",
+      "target": "@ui/course-outline.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.19.0",
+    "changes": [
+      {
+        "date": "2026-12-12",
+        "version": "3.19.0",
+        "kind": "New",
+        "text": "lessons or chapters in order, with done, current (with Progress), next and locked."
+      }
+    ]
+  }
+}
