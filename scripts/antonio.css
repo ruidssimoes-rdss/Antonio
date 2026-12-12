@@ -85,6 +85,7 @@
   --color-warning-ink: var(--warning-ink);
   --color-info-ink: var(--info-ink);
   --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
   --color-warning: var(--warning);
   --color-cobalt: var(--cobalt);
   --color-sunken: var(--sunken);
@@ -347,8 +348,17 @@
    #6f6f6f. Text has two greys: --foreground and --muted-foreground.
    --panel-shadow lifts App Shell's panel off the frame: in Day one soft
    shadow and no edge (--panel-edge transparent), in Night the 7% edge and
-   a 4% top light. --selection is selected text: cobalt at 18% Day, 28%
-   Night.
+   a 4% top light. --selection is selected text: cobalt at 18% Day; in
+   Night a solved tint (below).
+   Solved alpha: a tint of a hue is never the hue faded with opacity, which
+   turns it grey. Each tint is the colour it should show (the same
+   lightness the fade gave, the hue's own chroma) worked backwards into a
+   HEX and the lowest alpha that shows exactly that on the theme's ground,
+   #ffffff by Day, #111111 by Night, solved per theme. Shown = a times the
+   HEX plus (1 minus a) times the ground, per channel. Blue and red on
+   white already keep their colour, so Day selection, cobalt and red stay
+   as they were; green and blue (--info-subtle) are solved in Day, and
+   cobalt, red and green edges in Night.
    Cobalt: the accent blue, oklch(0.56 0.219 263) in Day (#2867f2; a step darker than #3373FF, to read at 4.5:1), an accent for "look here, nothing
    is wrong" (today in calendars, the New and Updated tags). Night keeps
    its hue, lifted to 0.70 so it reads at 6:1 on the Night background.
@@ -532,8 +542,9 @@
   --destructive-subtle: rgb(255 32 0 / 3%);
   --destructive-subtle-hover: rgb(245 43 0 / 9%);
   --destructive-border: rgb(249 45 0 / 31%);
-  --success-subtle: rgb(0 164 51 / 10%);
-  --success-border: rgb(0 150 60 / 32%);
+  --success-subtle: rgb(5 250 108 / 19%);
+  --success-border: rgb(5 202 97 / 46%);
+  --info-subtle: rgb(10 127 254 / 11%);
   --warning-subtle: rgb(255 156 0 / 16%);
   --warning-border: rgb(255 129 0 / 49%);
   --cobalt-subtle: oklch(from var(--cobalt) l c h / 10%);
@@ -569,7 +580,7 @@
   --border: rgb(255 255 255 / 7%);
   --panel-edge: rgb(255 255 255 / 7%);
   --panel-shadow: inset 0 1px 0 rgb(255 255 255 / 4%), 0 0 0 1px rgb(17 17 17 / 40%);
-  --selection: oklch(from var(--cobalt) l c h / 28%);
+  --selection: rgb(17 89 250 / 45%);
   --input: rgb(255 255 255 / 7%);
   --ring: #efefef;
   --field-focus: #747575;
@@ -627,15 +638,16 @@
   --disabled: rgb(255 255 255 / 4%);
   --disabled-foreground: #606060;
   --border-subtle: rgb(255 255 255 / 4%);
-  --destructive-subtle: rgb(255 85 51 / 6%);
+  --destructive-subtle: rgb(231 51 17 / 8%);
   --destructive-subtle-hover: rgb(255 53 35 / 17%);
-  --destructive-border: rgb(255 79 56 / 39%);
+  --destructive-border: rgb(253 59 19 / 42%);
   --success-subtle: rgb(34 255 153 / 12%);
-  --success-border: rgb(68 255 170 / 29%);
+  --success-border: rgb(31 253 146 / 30%);
+  --info-subtle: rgb(17 126 240 / 14%);
   --warning-subtle: rgb(251 106 0 / 15%);
   --warning-border: rgb(253 117 4 / 36%);
-  --cobalt-subtle: oklch(from var(--cobalt) l c h / 23%);
-  --cobalt-border: oklch(from var(--cobalt) l c h / 50%);
+  --cobalt-subtle: rgb(17 90 252 / 37%);
+  --cobalt-border: rgb(52 115 251 / 65%);
 }
 
 /* The António Orb (src/components/ui/orb.tsx). Three colours per tone, a
