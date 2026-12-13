@@ -5,7 +5,8 @@ import { cn } from "cn"
 
 import { ClockIcon } from "@/components/icons"
 
-// Timer: the time left on a test, small enough for a Toolbar. A clock and
+// Timer: the time left on a test, a muted pill 36 tall for a sticky row or
+// a Toolbar. A clock and
 // the minutes and seconds in tabular figures. Running, it counts down by
 // itself from duration (or shows remaining when the app keeps the time);
 // paused, it holds in grey with the word Paused; in the last warnAt seconds
@@ -75,7 +76,7 @@ function Timer({
       data-slot="timer"
       data-state={state}
       className={cn(
-        "inline-flex items-center gap-1.5 px-2 text-sm whitespace-nowrap tabular-nums",
+        "inline-flex h-9 items-center gap-1.5 rounded-lg bg-muted px-2.5 text-sm whitespace-nowrap tabular-nums",
         state === "up" ? "text-destructive-ink" : state === "warn" ? "text-warning-ink" : state === "paused" ? "text-muted-foreground" : "text-foreground",
         className
       )}

@@ -18,12 +18,14 @@ import { cn } from "cn"
 // Link look (a quiet underline that turns to ink on hover). Images fill the
 // width with corners 6. Nothing is bold above 500.
 // size "sm" is for comments and notes in a narrow panel: 12 on 16, the
-// gaps one step smaller.
+// gaps one step smaller. size "book" is for reading at length (a lesson, a
+// long read): the book step, 17 on 28, paragraphs and lists 20 apart, h1 at
+// 32, h2 at 24, h3 at 20, tables at 16 with rows 48 tall.
 // The first and last children lose their outer margins, so Prose sits in a
 // Message or a Card with that box's own padding only.
 
 const prose = [
-  "min-w-0 text-[length:var(--text-reading)] leading-(--text-reading--line-height) text-foreground wrap-break-word",
+  "min-w-0 text-foreground wrap-break-word",
   "*:first:mt-0 *:last:mb-0",
   // Blocks
   "[&_p]:my-3",
@@ -53,6 +55,8 @@ const prose = [
   "[&_img]:my-3 [&_img]:w-full [&_img]:rounded-md",
 ].join(" ")
 
+const reading = "text-[length:var(--text-reading)] leading-(--text-reading--line-height)"
+
 const small = [
   "text-xs leading-4",
   "[&_p]:my-2 [&_ul]:my-2 [&_ol]:my-2 [&_pre]:my-2 [&_blockquote]:my-2 [&_table]:my-2",
@@ -60,12 +64,30 @@ const small = [
   "[&_li]:my-0.5 [&_hr]:my-4 [&_table]:text-xs [&_pre]:p-2.5",
 ].join(" ")
 
+const book = [
+  "text-[length:var(--text-book)] leading-(--text-book--line-height)",
+  "[&_p]:my-5 [&_ul]:my-5 [&_ol]:my-5 [&_blockquote]:my-5 [&_pre]:my-5 [&_table]:my-5 [&_img]:my-5 [&_li]:my-2",
+  "[&_h1]:mt-12 [&_h1]:mb-4 [&_h1]:text-book-title-sm",
+  "[&_h2]:mt-12 [&_h2]:mb-4 [&_h2]:text-book-section",
+  "[&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:leading-7 [&_h3]:text-foreground",
+  "[&_h4]:mt-6 [&_h4]:mb-2 [&_h4]:text-foreground",
+  "[&_blockquote]:ps-4 [&_blockquote]:text-foreground [&_code]:text-sm [&_pre]:text-sm [&_pre]:leading-6 [&_pre]:p-4",
+  "[&_table]:text-base [&_th]:h-10 [&_th]:text-sm [&_td]:h-12 [&_hr]:my-10",
+].join(" ")
+
 function Prose({
   className,
   size = "default",
   ...props
-}: React.ComponentProps<"div"> & { size?: "default" | "sm" }) {
-  return <div data-slot="prose" data-size={size} className={cn(prose, size === "sm" && small, className)} {...props} />
+}: React.ComponentProps<"div"> & { size?: "default" | "sm" | "book" }) {
+  return (
+    <div
+      data-slot="prose"
+      data-size={size}
+      className={cn(prose, size === "sm" ? small : size === "book" ? book : reading, className)}
+      {...props}
+    />
+  )
 }
 
 export { Prose }

@@ -6,21 +6,23 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { HalftoneField } from "@/components/ui/halftone-field"
 import { Progress } from "@/components/ui/progress"
+import { Scene } from "@/components/ui/scene"
 import { StatRow, type StatRowItem } from "@/components/ui/stat-row"
 
-// Intro Card: the opening of a lesson, a chapter, a word or a result, as one
-// wide card. On one side a picture (Halftone Field in the brand by default,
-// or media) with a small paper card floating on it (aside: the figures, a
-// score, a word); on the other an icon, an eyebrow, the title at 24, a line,
-// and at the foot either key points on a thin rule or actions. From 768 the
-// two sides sit next to each other (the picture a little wider); below,
-// they stack, picture first. breakout lets it run 160 past the text column
-// on each side from 1024 (where the window has room), so it reads as the
-// page's cover. Points and actions can both show: the points, then the
-// actions under them. A point's title can carry its language (lang). The title is the
-// page's heading (h1 unless titleAs says otherwise).
+// Intro Card: the opening of a lesson, a chapter, a word or a result. Two
+// looks. page (the default): no box, the page's own head: an eyebrow, the
+// title at 44 (32 on phones), a lead at 20 (18), then a wide picture (Scene
+// in the brand by default, or media; media false leaves it out, for a page
+// led by its words) with a small paper card floating on
+// its foot corner (aside: the figures, a score, a word), then key points in
+// two columns on a thin rule, then actions at 44 tall. card: the earlier
+// look, one wide card with the picture on one side and the text on the
+// other (the title at 24); breakout lets it run 160 past the text column on
+// each side from 1024. icon shows in card only. A point's title can carry
+// its language (lang). The title is the page's heading (h1 unless titleAs
+// says otherwise).
 
-// The brand in a Halftone Field: ink in the brand, paper a step lighter.
+// The brand in a Halftone Field (card look only): ink in the brand, paper a step lighter.
 const brandField = "[--field-ink:var(--primary)] [--field-paper:color-mix(in_oklab,var(--primary)_80%,var(--background))]"
 
 type IntroCardPoint = { title: React.ReactNode; text: React.ReactNode; lang?: string }
@@ -39,31 +41,71 @@ function IntroCard({
   seed,
   points,
   actions,
+  look = "page",
   breakout = false,
   titleAs: Title = "h1",
+  titleLang,
+  after,
   className,
   ...props
-}: Omit<React.ComponentProps<typeof Card>, "title" | "children"> & {
+}: Omit<React.ComponentProps<typeof Card>, "title" | "children" | "look"> & {
   title: React.ReactNode
   eyebrow?: React.ReactNode
   description?: React.ReactNode
   icon?: React.ReactNode
-  // What floats on the picture: usually an IntroCardFloat.
   aside?: React.ReactNode
-  // The picture. Without it, a Halftone Field in the brand drawn from seed.
   media?: React.ReactNode
   seed?: string
   points?: IntroCardPoint[]
   actions?: React.ReactNode
+  look?: "page" | "card"
   breakout?: boolean
   titleAs?: "h1" | "h2" | "h3"
+  titleLang?: string
+  after?: React.ReactNode
 }) {
+  const drawn = seed ?? (typeof title === "string" ? title : "intro")
+  if (look === "page") {
+    // The card's own props (size, selected, onSelect, onOpen) mean nothing without a card.
+    const { size: _size, selected: _selected, onSelect: _onSelect, onOpen: _onOpen, ...rest } = props
+    void [_size, _selected, _onSelect, _onOpen]
+    return (
+      <div data-slot="intro-card" data-look="page" className={cn("flex flex-col", className)} {...rest}>
+        {eyebrow && <p className="text-sm text-muted-foreground">{eyebrow}</p>}
+        <div className={cn("flex items-start justify-between gap-4", eyebrow && "mt-3")}>
+          <Title lang={titleLang} className="text-[length:var(--text-book-title-sm)] leading-(--text-book-title-sm--line-height) tracking-(--text-book-title-sm--letter-spacing) font-medium text-foreground md:text-[length:var(--text-book-title)] md:leading-(--text-book-title--line-height) md:tracking-(--text-book-title--letter-spacing)">{title}</Title>
+          {after}
+        </div>
+        {description && <p className="mt-4 text-[length:var(--text-book-lead-sm)] leading-(--text-book-lead-sm--line-height) text-muted-foreground md:text-[length:var(--text-book-lead)] md:leading-(--text-book-lead--line-height)">{description}</p>}
+        {media !== false && (
+          <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-2xl md:aspect-[2/1]">
+            {media ?? <Scene seed={drawn} className="absolute inset-0" />}
+            {aside && <div className="absolute inset-x-4 bottom-4 sm:end-auto sm:w-68 [&_[data-slot=intro-card-float]]:max-w-none">{aside}</div>}
+          </div>
+        )}
+        {points && points.length > 0 && (
+          <div className={cn("grid gap-x-8 gap-y-4 border-t pt-5 sm:grid-cols-2", media === false ? "mt-8 border-b pb-5" : "mt-6")}>
+            {points.map((point, at) => (
+              <div key={at} className="flex flex-col gap-1">
+                <p lang={point.lang} className="text-base font-medium text-foreground">{point.title}</p>
+                <p className="text-base text-muted-foreground">{point.text}</p>
+              </div>
+            ))}
+          </div>
+        )}
+        {actions && (
+          <div className="mt-6 flex flex-wrap gap-2 [&>[data-slot=button]]:h-11 [&>[data-slot=button]]:px-5 [&>[data-slot=button]]:text-touch">{actions}</div>
+        )}
+      </div>
+    )
+  }
+
   return (
-    <Card data-slot="intro-card" className={cn(breakout && "lg:-mx-40", className)} {...props}>
+    <Card data-slot="intro-card" data-look="card" className={cn(breakout && "lg:-mx-40", className)} {...props}>
       <CardContent>
         <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
           <div className={cn("relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg p-4", !media && brandField)}>
-            {media ?? <HalftoneField seed={seed ?? (typeof title === "string" ? title : "intro")} speed={0} className="absolute inset-0" />}
+            {media ?? <HalftoneField seed={drawn} speed={0} className="absolute inset-0" />}
             {aside}
           </div>
           <div className="flex flex-col justify-between gap-8 py-1">
@@ -71,7 +113,10 @@ function IntroCard({
               {icon && <span className="text-foreground [&_svg]:size-5">{icon}</span>}
               <div className="flex flex-col gap-1">
                 {eyebrow && <p className="text-xs font-medium text-muted-foreground">{eyebrow}</p>}
-                <Title className="text-2xl font-medium text-foreground">{title}</Title>
+                <div className="flex items-start justify-between gap-3">
+                  <Title lang={titleLang} className="text-2xl font-medium text-foreground">{title}</Title>
+                  {after}
+                </div>
               </div>
               {description && <p className="text-sm text-muted-foreground">{description}</p>}
             </div>
@@ -97,7 +142,7 @@ function IntroCard({
   )
 }
 
-// IntroCardScore: the floating card as a result: a label, the score at 30,
+// IntroCardScore: the floating card as a result: a label, the score at 40,
 // a Progress line and a Stat Row. IntroCardTerm: the floating card as a
 // word: the word at 24 in its language with a listen button, and a line.
 
@@ -105,10 +150,10 @@ function IntroCardScore({ label, score, value, items }: { label: string; score: 
   return (
     <IntroCardFloat>
       <CardHeader>
-        <p className="text-xs font-medium text-muted-foreground">{label}</p>
+        <p className="text-sm text-muted-foreground">{label}</p>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        <span className="text-3xl font-medium text-foreground tabular-nums">{score}</span>
+        <span className="text-[length:var(--text-book-score)] leading-(--text-book-score--line-height) tracking-(--text-book-score--letter-spacing) font-medium text-foreground tabular-nums">{score}</span>
         <Progress value={value} aria-label={label} />
         {items && <StatRow items={items} className="pt-1" />}
       </CardContent>

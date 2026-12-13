@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "note",
+  "title": "Note",
+  "description": "A tinted aside in the text of a lesson or a read: Good to know, Watch out.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@antonio/antonio-icons"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/note.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { CircleCheckIcon, InfoIcon, OctagonXIcon, TriangleAlertIcon } from \"@/components/icons\"\n\n// Note: a short aside in the flow of a read, on a tinted fill with no edge:\n// Good to know (info), Watch out (warning), and the marks after an answer\n// (success, destructive). An icon, a title in medium and a line or two in\n// full ink, on 16px corners, at the size of the text around it. Not an\n// announcement: it is part of the page, so it carries no role; a result\n// that appears after a check sets live on the piece that shows it.\n\nconst kinds = {\n  info: { fill: \"bg-info-subtle\", ink: \"text-info-ink\", title: \"text-foreground\", Icon: InfoIcon },\n  warning: { fill: \"bg-warning-subtle\", ink: \"text-warning-ink\", title: \"text-warning-ink\", Icon: TriangleAlertIcon },\n  success: { fill: \"bg-success-subtle\", ink: \"text-success-ink\", title: \"text-success-ink\", Icon: CircleCheckIcon },\n  destructive: {\n    fill: \"bg-[color-mix(in_oklab,var(--destructive)_9%,var(--background))]\",\n    ink: \"text-destructive-ink\",\n    title: \"text-destructive-ink\",\n    Icon: OctagonXIcon,\n  },\n} as const\n\ntype NoteKind = keyof typeof kinds\n\nfunction Note({\n  kind = \"info\",\n  title,\n  icon,\n  className,\n  children,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"title\"> & { kind?: NoteKind; title?: React.ReactNode; icon?: React.ReactNode }) {\n  const k = kinds[kind]\n  return (\n    <div data-slot=\"note\" data-kind={kind} className={cn(\"flex gap-3 rounded-2xl p-4 text-base leading-6.5 text-foreground\", k.fill, className)} {...props}>\n      <span className={cn(\"mt-1 shrink-0 [&_svg]:size-5\", k.ink)} aria-hidden=\"true\">{icon ?? <k.Icon />}</span>\n      <div className=\"flex min-w-0 flex-col gap-0.5\">\n        {title && <p className={cn(\"font-medium\", k.title)}>{title}</p>}\n        {children && <div className=\"[&_p]:m-0\">{children}</div>}\n      </div>\n    </div>\n  )\n}\n\nexport { Note, type NoteKind }\n",
+      "type": "registry:ui",
+      "target": "@ui/note.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.23.0",
+    "changes": [
+      {
+        "date": "2026-12-13",
+        "version": "3.23.0",
+        "kind": "New",
+        "text": "a tinted aside in the text, `info`, `warning`, `success` or `destructive`, with its icon and title. No edge, corners `16px`, text at `16px` on `26px` in ink. Lessons use it for Good to know and Watch out in place of Alert."
+      }
+    ]
+  }
+}

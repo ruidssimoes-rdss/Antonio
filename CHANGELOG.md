@@ -2,6 +2,37 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.23.0
+
+13 December 2026
+
+Reading and Learning now share one page: a book page with a real type scale, ink body text, a drawn picture and no toolbar at the foot.
+
+### New
+
+- **Note**: a tinted aside in the text, `info`, `warning`, `success` or `destructive`, with its icon and title. No edge, corners `16px`, text at `16px` on `26px` in ink. Lessons use it for Good to know and Watch out in place of Alert.
+- **Scene**: a still picture drawn in the brand colour, a sun over bands, its layout taken from `seed`. Replaces Halftone Field as the cover of Learning and Reading pieces.
+- **Theme**: a book type scale: `text-book` (`17px` on `28px`), `text-book-lead` (`20px`), `text-book-section` (`24px`) and `text-book-title` (`44px`), with smaller steps for phones.
+- **Section Reader**: `SectionReaderContents`, the sections as a rail of links with the current one on a brand rule.
+- **Question**: `QuestionChoice` (choose one: framed rows `48px` tall with keys A to D, number keys pick), `QuestionPrompt` (the question at `20px`), `QuestionMarks` (one dash per question) and `QuestionDisc`; `marks` and `end` on QuestionList.
+- **Course Frame**: `rail` puts a column `200px` wide beside the text from `1024px`; `brand` shows the app's mark in the top row of a home screen.
+
+### Updated
+
+- **Intro Card**: a new default `look="page"`: no box, the title at `44px` (`32px` on a phone), a lead at `20px`, a wide Scene with the paper card floating on its corner, points on a rule and actions `44px` tall. `media={false}` leaves the picture out. `look="card"` keeps the earlier card.
+- **Section Reader**: the text at `17px` on `28px` in ink; sections numbered 01, 02 in the brand with their titles at `24px`; the switch and tools `36px`.
+- **Reader**: ReaderSection's text is ink, not grey; the opener and the next list use Scene; ReaderTable takes the size of the text around it.
+- **Prose**: `size="book"` for reading at length.
+- **Question, Question Feedback**: answered rows carry a filled disc, and an answer without a result (an exam not yet marked) stays quiet; feedback is a tinted box; the kind is a quiet line over the question.
+- **Exam Part**: a done part is a row with a disc, a locked part a dimmed row; the current part's title is `24px` and its passage reads at `16px` on `26px` in ink; `foot` holds Hand in on a phone.
+- **Course Frame**: the top row is `56px` across the window with `36px` buttons; the text column is `680px`. With a sidebar on a phone, tools are no longer shown twice. CourseHeading is on the book scale, with `size="task"` at `36px`; CourseSection headings are `24px`.
+- **Course Outline**: rows `64px` tall, titles at `17px`, a disc for done, the current number in the brand, locked rows dimmed with Locked.
+- **Answer Field, Word Tiles, Listen Player**: `48px` field and Check, `40px` tiles, a `44px` play button; results in a tinted box.
+- **Word List, Forms Table, Stat Row, Timer, Flashcard**: larger type and `40px` listen buttons; Timer is a muted pill `36px` tall; Flashcard is a picture with the word on a floating paper card, no pile.
+- **Course home, Chapter, Lesson, Results, Word**: on the Intro Card's page look, with a rail from `1024px` and Notes in place of Alerts.
+- **Practice, Exam, Flashcards**: no toolbar at the foot. Practice and Exam keep one dash per question in a sticky row; the Exam's row holds the Timer and Hand in part, which moves to the end of the part on a phone. Flashcards' answers sit under the card, `48px` tall.
+- **Long read**: on the lesson's page (Course Frame, Intro Card, Section Reader with Scroll, Pages and Grid, the contents rail) in place of the paper sheets and the foot toolbar. Search opens as a Command dialog. States are now Scroll, Pages, Grid and Search.
+
 ## 3.22.0
 
 12 December 2026

@@ -18,9 +18,11 @@
     "@antonio/intro-card",
     "@antonio/lesson",
     "@antonio/listen-player",
+    "@antonio/note",
     "@antonio/practice",
     "@antonio/question",
     "@antonio/results",
+    "@antonio/scene",
     "@antonio/section-reader",
     "@antonio/stat-row",
     "@antonio/timer",
@@ -33,7 +35,7 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "3.22.0",
+    "release": "3.23.0",
     "changes": [
       {
         "date": "2026-12-12",

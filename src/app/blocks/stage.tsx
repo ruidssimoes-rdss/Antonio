@@ -128,7 +128,7 @@ function BlockFrame({ slug }: { slug: string }) {
   const { Block } = block
 
   return (
-    <div className={cn("h-dvh overflow-auto bg-background text-foreground", theme ?? "invisible")}>
+    <div className={cn("h-dvh overflow-auto bg-background text-foreground", block.brand && "brand-sample", theme ?? "invisible")}>
       <StageThemeProvider theme={theme}>
         {/* The block mounts once the address is read (before paint), so it
             opens on the state it was asked for: Pricing on Yearly shows the

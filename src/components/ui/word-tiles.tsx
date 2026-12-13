@@ -94,7 +94,7 @@ function WordTiles({
         aria-label={labels.sentence}
         lang={lang}
         className={cn(
-          "flex min-h-14 flex-wrap items-center gap-2 rounded-lg border p-2",
+          "flex min-h-16 flex-wrap items-center gap-2 rounded-xl border p-3",
           !built.length && "border-dashed",
           mark === "right" && "border-success-ink bg-success-subtle",
           mark === "almost" && "border-warning-ink bg-warning-subtle",
@@ -105,21 +105,21 @@ function WordTiles({
           <Button
             key={`${at}-${place}`}
             variant="outline"
-            className="bg-background"
+            className="h-10 bg-background px-4 text-[length:var(--text-touch)] leading-(--text-touch--line-height)"
             disabled={checked}
             onClick={() => setBuilt(built.filter((_, other) => other !== place))}
           >
             {words[at]}
           </Button>
         ))}
-        {!built.length && <span className="px-2 text-sm text-muted-foreground">{labels.empty}</span>}
+        {!built.length && <span className="px-2 text-[length:var(--text-touch)] leading-(--text-touch--line-height) text-muted-foreground">{labels.empty}</span>}
       </div>
-      <div role="group" aria-label={labels.words} lang={lang} className="flex flex-wrap gap-2 rounded-lg bg-muted p-2">
+      <div role="group" aria-label={labels.words} lang={lang} className="flex flex-wrap gap-2 rounded-xl bg-muted p-3">
         {words.map((word, at) => (
           <Button
             key={`${word}-${at}`}
             variant="outline"
-            className={cn("bg-background", built.includes(at) && "invisible")}
+            className={cn("h-10 bg-background px-4 text-[length:var(--text-touch)] leading-(--text-touch--line-height)", built.includes(at) && "invisible")}
             disabled={checked || built.includes(at)}
             onClick={() => setBuilt([...built, at])}
           >
@@ -129,13 +129,13 @@ function WordTiles({
       </div>
       {!checked && (
         <div className="flex items-center gap-2">
-          <Button size="lg" disabled={!built.length} onClick={check}>{labels.check}</Button>
-          <Button variant="ghost" size="lg" disabled={!built.length} onClick={() => setBuilt([])}>{labels.clear}</Button>
+          <Button className="h-11 px-5 text-[length:var(--text-touch)] leading-(--text-touch--line-height)" disabled={!built.length} onClick={check}>{labels.check}</Button>
+          <Button variant="ghost" className="h-11 px-5 text-[length:var(--text-touch)] leading-(--text-touch--line-height)" disabled={!built.length} onClick={() => setBuilt([])}>{labels.clear}</Button>
         </div>
       )}
       {mark && (
         <QuestionFeedback result={mark} title={labels[mark]}>
-          {mark === "right" ? why : <>{labels.answerIs} <span lang={lang} className="text-foreground">{target}</span>{why && <> {why}</>}</>}
+          {mark === "right" ? why : <>{labels.answerIs} <span lang={lang} className="font-medium">{target}</span>{why && <span className="text-muted-foreground"> {why}</span>}</>}
         </QuestionFeedback>
       )}
     </div>

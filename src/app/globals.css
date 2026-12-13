@@ -207,6 +207,36 @@
      more (Text variant reading). */
   --text-reading: 13px;
   --text-reading--line-height: 20px;
+  /* Book steps: text read for minutes at a time (lessons, long reads,
+     words), in full ink. Body 17 on 28; a lead under a title 20 on 32 (18
+     on 28 on phones); a section heading 24 on 32; a page title 44 on 52 (32
+     on 40 on phones). */
+  --text-book: 17px;
+  --text-book--line-height: 28px;
+  --text-book-lead: 20px;
+  --text-book-lead--line-height: 32px;
+  --text-book-lead-sm: 18px;
+  --text-book-lead-sm--line-height: 28px;
+  --text-book-section: 24px;
+  --text-book-section--line-height: 32px;
+  --text-book-section--letter-spacing: -0.01em;
+  --text-book-title: 44px;
+  --text-book-title--line-height: 52px;
+  --text-book-title--letter-spacing: -0.02em;
+  --text-book-title-sm: 32px;
+  --text-book-title-sm--line-height: 40px;
+  --text-book-title-sm--letter-spacing: -0.02em;
+  --text-book-task: 36px;
+  --text-book-task--line-height: 44px;
+  --text-book-task--letter-spacing: -0.02em;
+  --text-book-task-sm: 28px;
+  --text-book-task-sm--line-height: 36px;
+  --text-book-task-sm--letter-spacing: -0.02em;
+  --text-book-score: 40px;
+  --text-book-score--line-height: 48px;
+  --text-book-score--letter-spacing: -0.02em;
+  --text-touch: 15px;
+  --text-touch--line-height: 24px;
   /* Tag step: the measured numbers and notes on the Foundations pages'
      redlines (the Tag in page-marks.tsx), and nothing else. */
   --text-tag: 10px;

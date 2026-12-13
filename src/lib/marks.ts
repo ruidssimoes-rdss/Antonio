@@ -129,6 +129,10 @@ const answers = (kind: MarkKind, pages: string[]): Mark[] =>
 const asks = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-12", release: "3.22.0" }))
 
+// Reading and Learning on one modern page, 13 Dec 2026.
+const bookPage = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-13", release: "3.23.0" }))
+
 // The filing system, 11 Dec 2026: the Catalogue and the packs.
 const filing = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-11", release: "3.11.0" }))
@@ -315,6 +319,10 @@ const marks: Mark[] = [
   // Question and Exam Part from a real app's asks; Exam uses Timer.
   ...asks("new", ["library/timer"]),
   ...asks("updated", ["library/section-reader", "library/intro-card", "library/forms-table", "library/word-list", "library/question", "library/exam-part", "blocks/exam"]),
+  // 3.23.0: Reading and Learning on one book page: Note, Scene, the book
+  // type scale, every Learning piece and block, Long read on the lesson look.
+  ...bookPage("new", ["library/note", "library/scene"]),
+  ...bookPage("updated", ["library/intro-card", "library/section-reader", "library/reader", "library/prose", "library/question", "library/exam-part", "library/course-frame", "library/course-outline", "library/stat-row", "library/answer-field", "library/listen-player", "library/word-tiles", "library/word-list", "library/forms-table", "library/flashcard", "library/timer", "foundations/text", "blocks/course-home", "blocks/chapter", "blocks/lesson", "blocks/practice", "blocks/exam", "blocks/results", "blocks/verb-forms", "blocks/words", "blocks/word", "blocks/flashcards", "blocks/long-read"]),
   ...sitePass("updated", ["library/rating", "blocks/site-hero", "library/calendar", "library/date-picker", "library/error-state", "library/chart", "library/paged-reader", "library/label", "library/menu", "library/app-shell"]),
 ]
 

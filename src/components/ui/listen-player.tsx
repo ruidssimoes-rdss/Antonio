@@ -75,7 +75,7 @@ function ListenPlayer({
   }
 
   return (
-    <div data-slot="listen-player" className={cn("flex items-center gap-3 rounded-lg border p-2", className)}>
+    <div data-slot="listen-player" className={cn("flex items-center gap-3 rounded-xl border p-2 pe-3", className)}>
       {src && (
         <audio
           ref={audio}
@@ -88,12 +88,12 @@ function ListenPlayer({
           onLoadedMetadata={(event) => setLength(event.currentTarget.duration)}
         />
       )}
-      <Button size="icon" className="rounded-full" aria-label={playing ? labels.pause : labels.play} onClick={() => (playing ? pause() : play())}>
+      <Button size="icon" className="size-11 rounded-full [&_svg]:size-5" aria-label={playing ? labels.pause : labels.play} onClick={() => (playing ? pause() : play())}>
         {playing ? <PauseIcon /> : <PlayIcon />}
       </Button>
       <Progress value={value} aria-label={labels.played} className="flex-1" />
       {total > 0 && (
-        <span className="text-xs whitespace-nowrap text-muted-foreground tabular-nums max-sm:hidden">
+        <span className="text-sm whitespace-nowrap text-muted-foreground tabular-nums max-sm:hidden">
           {time((value / 100) * total)} / {time(total)}
         </span>
       )}

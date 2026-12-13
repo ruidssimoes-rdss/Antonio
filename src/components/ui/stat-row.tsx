@@ -5,8 +5,8 @@ import { cn } from "cn"
 // look "plain" (the default) sets them in a grid of two with no frame, for
 // inside a card (Intro Card's floating card); look "framed" draws them as
 // one strip of cells on thin rules, two across on a phone and every one in a
-// row from 640. Values in the text colour at 13 (16 framed), labels muted at
-// 12. It is a description list, so a screen reader reads each label with
+// row from 640. Values in the text colour at 16 (20 framed), labels muted at
+// 13. It is a description list, so a screen reader reads each label with
 // its value.
 
 type StatRowItem = { value: React.ReactNode; label: string }
@@ -30,8 +30,8 @@ function StatRow({
     >
       {items.map((item) => (
         <div key={item.label} className={cn("flex flex-col-reverse gap-0.5", look === "framed" && "bg-background p-4")}>
-          <dt className="text-xs text-muted-foreground">{item.label}</dt>
-          <dd className={cn("font-medium text-foreground tabular-nums", look === "framed" ? "text-base" : "text-sm")}>{item.value}</dd>
+          <dt className="text-sm text-muted-foreground">{item.label}</dt>
+          <dd className={cn("font-medium text-foreground tabular-nums", look === "framed" ? "text-xl" : "text-base")}>{item.value}</dd>
         </div>
       ))}
     </dl>

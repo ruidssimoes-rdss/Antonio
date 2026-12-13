@@ -2,27 +2,28 @@
 
 import * as React from "react"
 
-import { ArrowRightIcon, BookOpenIcon, FileTextIcon, HomeIcon, InfoIcon, LibraryIcon, ListViewIcon, PencilIcon, SearchIcon, TriangleAlertIcon, TypeIcon, VolumeIcon, WavesIcon } from "@/components/icons"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { ArrowRightIcon, BookOpenIcon, FileTextIcon, HomeIcon, LibraryIcon, ListViewIcon, PencilIcon, SearchIcon, TypeIcon, VolumeIcon, WavesIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { CourseFrame, type CourseFrameSidebar } from "@/components/ui/course-frame"
 import { IntroCard, IntroCardFloat } from "@/components/ui/intro-card"
+import { Note } from "@/components/ui/note"
 import { Prose } from "@/components/ui/prose"
 import { ReaderNext, ReaderSection } from "@/components/ui/reader"
-import { SectionReader, SectionReaderHead, type SectionReaderSection, type SectionReaderView } from "@/components/ui/section-reader"
+import { SectionReader, SectionReaderContents, SectionReaderHead, type SectionReaderSection, type SectionReaderView } from "@/components/ui/section-reader"
 import { StatRow } from "@/components/ui/stat-row"
-import { Text } from "@/components/ui/text"
 import { WordCard } from "@/components/ui/word-card"
-import { CardContent, CardHeader } from "@/components/ui/card"
+import { CardContent } from "@/components/ui/card"
 
-// Lesson: one lesson, read three ways, with no toolbar. The Intro Card
-// opens it (the picture with the lesson's figures, the title, two key
-// points), wider than the text from 768. Under it Section Reader's switch:
-// Scroll (every section in a column), Pages (one section a page, a compact
-// head, previous and next at the foot) or Grid (every page as a card).
-// Sections hold Prose, the two Alert notes (Good to know, Watch out), a
-// Prose table and Word Cards; what comes next closes it. The sidebar state
-// shows the same lesson in Course Frame's sidebar.
+// Lesson: one lesson, read three ways, with no toolbar. It reads like a
+// book page: the Intro Card's page look opens it (the title at 44, a lead,
+// the picture with the lesson's figures on a floating paper card, two key
+// points), the body at 17 on 28 in ink, each section numbered 01, 02 at 24.
+// From 1024 the lesson's contents sit in a rail beside the text. Under the
+// intro Section Reader's switch: Scroll (every section in a column), Pages
+// (one section a page, a compact head, previous and next at the foot) or
+// Grid (every page as a card). Sections hold text, the two Notes (Good to
+// know, Watch out), a table and Word Cards; what comes next closes it. The
+// sidebar state shows the same lesson in Course Frame's sidebar.
 
 const sidebar: CourseFrameSidebar = {
   brand: { name: "Maré", logo: <WavesIcon /> },
@@ -58,11 +59,9 @@ const sections: SectionReaderSection[] = [
             "From the beach, the peak is the spot where white water first shows. Watch three or four sets before you paddle out and it will start to repeat.",
           ]}
         />
-        <Alert className="mt-6">
-          <InfoIcon />
-          <AlertTitle>Good to know</AlertTitle>
-          <AlertDescription>Peaks move with the tide. A spot that works at low tide can be empty two hours later.</AlertDescription>
-        </Alert>
+        <Note kind="info" title="Good to know" className="mt-6">
+          Peaks move with the tide. A spot that works at low tide can be empty two hours later.
+        </Note>
       </>
     ),
   },
@@ -71,7 +70,7 @@ const sections: SectionReaderSection[] = [
     title: "How to find it",
     content: (
       <>
-        <Prose>
+        <Prose size="book">
           <ol>
             <li>Stand still on the beach for five minutes before you go in.</li>
             <li>Pick two marks on land, a lifeguard tower and a rock, and line them up with the peak.</li>
@@ -79,11 +78,9 @@ const sections: SectionReaderSection[] = [
             <li>Paddle out in the lull, then sit just wide of your two marks.</li>
           </ol>
         </Prose>
-        <Alert variant="warning" className="mt-6">
-          <TriangleAlertIcon />
-          <AlertTitle>Watch out</AlertTitle>
-          <AlertDescription>Never sit right on the peak in your first weeks. That is where the most surfers are, and where the lip lands.</AlertDescription>
-        </Alert>
+        <Note kind="warning" title="Watch out" className="mt-6">
+          Never sit right on the peak in your first weeks. That is where the most surfers are, and where the lip lands.
+        </Note>
       </>
     ),
   },
@@ -92,7 +89,7 @@ const sections: SectionReaderSection[] = [
     title: "Three kinds of break",
     content: (
       <>
-        <Prose>
+        <Prose size="book">
           <table>
             <thead>
               <tr><th>Break</th><th>Where it peaks</th><th>Good for</th></tr>
@@ -122,14 +119,11 @@ const sections: SectionReaderSection[] = [
 function Intro() {
   return (
     <IntroCard
-      breakout
-      icon={<WavesIcon />}
       eyebrow="Lesson 3.3 · Chapter 3"
       title="Where the peak breaks"
       description="Find the spot where each wave breaks first, so you catch it instead of being caught by it."
       aside={
         <IntroCardFloat>
-          <CardHeader><Text variant="eyebrow">In this lesson</Text></CardHeader>
           <CardContent>
             <StatRow items={[{ value: "12 min", label: "to read" }, { value: "4", label: "sections" }, { value: "4", label: "new words" }, { value: "8", label: "questions" }]} />
           </CardContent>
@@ -149,6 +143,14 @@ function LessonBlock({ state = "scroll", onStateChange }: { state?: string; onSt
     <CourseFrame
       sidebar={state === "sidebar" ? sidebar : undefined}
       back={{ label: "Chapter 3", href: "#" }}
+      rail={
+        <SectionReaderContents
+          title="In this lesson"
+          items={sections.map(({ id, title }) => ({ id, title }))}
+          current={view === "pages" ? "find" : "what"}
+          foot="1 of 4 · 9 min left"
+        />
+      }
       tools={
         <>
           <Button variant="ghost" size="icon" aria-label="Contents"><ListViewIcon /></Button>

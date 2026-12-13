@@ -5,7 +5,7 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { cn } from "cn"
 
 import { Badge } from "@/components/ui/badge"
-import { HalftoneField } from "@/components/ui/halftone-field"
+import { Scene } from "@/components/ui/scene"
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { Command, CommandInput, CommandList } from "@/components/ui/command"
 import { DialogOverlay, DialogPortal } from "@/components/ui/dialog"
@@ -18,13 +18,12 @@ import { Separator } from "@/components/ui/separator"
 // over the background) under pages, the background itself in a scroll and
 // in Night. ReaderSearch opens inside it.
 // The read itself, as one flow: ReaderOpener at the start (a cover band of
-// Halftone Field in the brand, a mark over its lower edge, the title at 20,
-// a quiet line, a meta row of icon and label pairs, outline Badge tags, a
-// dotted rule), then ReaderSection after ReaderSection (a heading in ink,
-// body text in the muted grey with key words in strong turning to ink,
-// paragraphs 12 apart), ReaderTable for terms beside their details (no
-// frame, thin rules, the term in ink), and ReaderNext at the end (actions, a
-// dotted rule, what comes next as a list with small covers). Headings and
+// Scene in the brand, a mark over its lower edge, the title at 24, a quiet
+// line, a meta row of icon and label pairs, outline Badge tags, a rule),
+// then ReaderSection after ReaderSection (a heading in ink, body text in
+// ink, paragraphs 12 apart), ReaderTable for terms beside their details (no
+// frame, thin rules, the term in ink), and ReaderNext at the end (actions at
+// 44, a rule, what comes next as a list with small covers). Headings and
 // tables keep to one page where they can.
 // ReaderSearch is the contents and the search in one: a panel that opens
 // just above the toolbar, the search field at its foot (next to the button
@@ -54,9 +53,6 @@ function ReaderFrame({
   )
 }
 
-// The brand in a Halftone Field: ink in the brand, paper a step lighter.
-const brandField = "[--field-ink:var(--primary)] [--field-paper:color-mix(in_oklab,var(--primary)_80%,var(--background))]"
-
 function ReaderOpener({
   mark,
   title,
@@ -75,13 +71,11 @@ function ReaderOpener({
 }) {
   return (
     <header data-slot="reader-opener" className={cn("mb-8 break-inside-avoid", className)}>
-      <div className={cn("relative h-36 overflow-hidden rounded-lg", brandField)}>
-        <HalftoneField seed={title} speed={0} className="absolute inset-0" />
-      </div>
-      <div className="relative z-10 ms-4 -mt-9 flex size-18 items-center justify-center rounded-xl bg-primary text-2xl font-medium text-primary-foreground ring-4 ring-background dark:ring-card">
+      <Scene seed={title} className="h-36 rounded-2xl" />
+      <div className="relative z-10 ms-4 -mt-9 flex size-18 items-center justify-center rounded-2xl bg-background text-2xl font-medium text-primary shadow-paper dark:bg-card">
         {mark}
       </div>
-      <h1 className="mt-4 text-xl font-medium text-foreground">{title}</h1>
+      <h1 className="mt-4 text-[length:var(--text-book-section)] leading-(--text-book-section--line-height) tracking-(--text-book-section--letter-spacing) font-medium text-foreground">{title}</h1>
       {line && <p className="mt-0.5 text-sm text-muted-foreground">{line}</p>}
       {meta && meta.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground [&_svg]:size-3.5">
@@ -102,7 +96,7 @@ function ReaderOpener({
           ))}
         </div>
       )}
-      <Separator look="dotted" className="mt-7" />
+      <Separator className="mt-7" />
     </header>
   )
 }
@@ -121,7 +115,7 @@ function ReaderSection({
   return (
     <section data-slot="reader-section" className={cn("mt-8 first-of-type:mt-0", className)} {...props}>
       {title && <h2 className="mb-2 break-after-avoid font-medium text-foreground">{title}</h2>}
-      <div className="text-muted-foreground *:first:mt-0 *:last:mb-0 [&_p]:my-3 [&_strong]:font-medium [&_strong]:text-foreground">
+      <div className="text-foreground *:first:mt-0 *:last:mb-0 [&_p]:my-3 [&_strong]:font-medium [&_strong]:text-foreground">
         {body?.map((line, at) => <p key={at}>{line}</p>)}
         {children}
       </div>
@@ -131,14 +125,14 @@ function ReaderSection({
 
 function ReaderTable({ rows, className }: { rows: [React.ReactNode, React.ReactNode][]; className?: string }) {
   return (
-    <table data-slot="reader-table" className={cn("my-4 w-full break-inside-avoid border-collapse text-sm", className)}>
+    <table data-slot="reader-table" className={cn("my-4 w-full break-inside-avoid border-collapse", className)}>
       <tbody>
         {rows.map(([term, detail], at) => (
           <tr key={at} className="border-b border-border last:border-0">
-            <th scope="row" className="w-24 py-2.5 pe-4 text-start align-top font-medium text-foreground">
+            <th scope="row" className="w-24 py-3 pe-4 text-start align-top font-medium text-foreground">
               {term}
             </th>
-            <td className="py-2.5 align-top text-muted-foreground">{detail}</td>
+            <td className="py-3 align-top text-muted-foreground">{detail}</td>
           </tr>
         ))}
       </tbody>
@@ -159,17 +153,17 @@ function ReaderNext({
 }) {
   return (
     <footer data-slot="reader-next" className={cn("mt-8 break-inside-avoid", className)}>
-      {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
-      <Separator look="dotted" className={actions ? "my-7" : "mb-7"} />
-      <p className="text-sm font-medium text-foreground">
+      {actions && <div className="flex flex-wrap gap-2 [&>[data-slot=button]]:h-11 [&>[data-slot=button]]:px-5 [&>[data-slot=button]]:text-touch">{actions}</div>}
+      <Separator className={actions ? "my-8" : "mb-8"} />
+      <p className="text-base font-medium text-foreground">
         {title}
         <span className="ms-2 font-normal text-muted-foreground tabular-nums">{items.length}</span>
       </p>
       <ItemGroup className="mt-3">
         {items.map((each) => (
           <Item key={each.title} size="sm" className="px-0">
-            <ItemMedia variant="image" className={cn("relative", brandField)}>
-              <HalftoneField seed={each.title} speed={0} className="absolute inset-0" />
+            <ItemMedia variant="image" className="relative">
+              <Scene seed={each.title} className="absolute inset-0" />
             </ItemMedia>
             <ItemContent>
               <ItemTitle>{each.title}</ItemTitle>

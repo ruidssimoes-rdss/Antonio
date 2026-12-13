@@ -34,6 +34,8 @@ import {
   TypeIcon,
   MoonIcon,
   WavesIcon,
+  InfoIcon,
+  SunIcon,
   type IconComponent,
   CalendarCheckIcon,
 } from "@/components/icons"
@@ -232,7 +234,9 @@ import {
   WordTilesDemo,
   FormsTableDemo,
   IntroCardDemo,
+  NoteDemo,
   QuestionDemo,
+  SceneDemo,
   SectionReaderDemo,
   StatRowDemo,
   TimerDemo,
@@ -495,7 +499,7 @@ import { Button } from "@/components/ui/button"
   onResult={(mark) => score(mark)}
 />`,
     use: [
-      "Put it inside an open Question. Case, spaces and end punctuation never count; any answer in accept is right.",
+      "Put it inside an open Question. The field and Check are `48px` tall; once checked, a tinted box says right, almost or wrong and why. Case, spaces and end punctuation never count; any answer in accept is right.",
       "A miss only on accents is almost: the answer shows with the letters to fix underlined. markAnswer is exported for the app's own scoring.",
       "Answer Scene sets up a reply: the scene in the learner's language, the line in a bubble with its own listen button.",
     ],
@@ -1437,9 +1441,10 @@ const segments = [
   <Lesson />
 </CourseFrame>`,
     use: [
-      "Without a sidebar the page has only a top row: back on the left, the tools and the theme on the right. The column is `640px` (`width=\"text\"`) or `1152px` (`width=\"wide\"`), `20px` from the edges on a phone.",
-      "`sidebar` puts the same content in App Shell's sidebar look, the trail in the panel's top row, the tools at its end.",
-      "`bar` floats a Toolbar at the foot for a task's own actions (End, the timer, Hand in), `16px` above the window's foot (`24px` from `768px`), over the panel's foot with a sidebar."
+      "Without a sidebar the page has only a top row `56px` tall: back on the left (or the app's `brand` on a home screen), the tools and the theme on the right, every button `36px`. The column is `680px` (`width=\"text\"`), `768px` (`\"wide\"`) or `480px` (`\"narrow\"`), `20px` from the edges on a phone and `32px` from `768px`.",
+      "`rail` puts a column `200px` wide beside the text from `1024px`: Section Reader Contents, a course's places.",
+      "`sidebar` puts the same content in App Shell's sidebar look, the trail in the panel's top row, the tools at its end from `768px` (on a phone the shell's own row holds them).",
+      "CourseHeading sets a screen's title on the book scale (`44px`), or at `36px` with `size=\"task\"` for practice and exams. A task's actions sit in its sticky row or at its end, not in a toolbar."
     ],
   },
   {
@@ -1459,7 +1464,7 @@ import { CourseOutline } from "@/components/ui/course-outline"
   ]}
 />`,
     use: [
-      "Done rows are ticked; the current one has a Progress line and your action; next rows are grey; a locked row takes a note in `end`.",
+      "Rows are `64px` tall with the title at `17px`. Done rows carry a filled disc; the current one has its number in the brand and your action; a locked row is dimmed and says Locked unless `end` says more.",
       "For steps that must be done in order, with numbers on a line, use Stepper."
     ],
   },
@@ -1912,7 +1917,8 @@ import { Text } from "@/components/ui/text"
 <ExamPart n={3} of={3} title="Writing" state="locked" line="Opens when you hand in Reading" />`,
     use: [
       "The text to work from (`passage`) is a paper card floating in the flow, so it reads apart from the questions.",
-      "Set parts `40px` apart. A done part opens again on tap to show its answers."
+      "A done part is a row with a filled disc, opening again on tap to show its answers; a locked part is a dimmed row with a lock and when it opens.",
+      "`foot` sits under the current part's questions: Hand in on a phone, where the sticky row has no room for it."
     ],
   },
   {
@@ -2035,7 +2041,7 @@ const rows = bookings.filter((row) => filterQueryMatch(row, terms, fields))
   onListen={play}
 />`,
     use: [
-      "Put Show meaning, then Again, Hard and Got it, in a Toolbar under it. The answer is announced as it shows."
+      "Put Show meaning, then Again, Hard and Got it, under it as buttons `48px` tall across the column. The answer is announced as it shows."
     ],
   },
   {
@@ -2158,32 +2164,60 @@ import { Input } from "@/components/ui/input"
     name: "Intro Card",
     group: "Data and Display",
     icon: WavesIcon,
-    description: "A wide card that opens a lesson, a chapter, a word or a result: a picture with a floating card, the title and key points or actions.",
+    description: "The opening of a lesson, a chapter, a word or a result: the title at 44, a lead, a picture with a floating paper card, then key points or actions.",
     Demo: IntroCardDemo,
-    code: `import { WavesIcon } from "@/components/icons"
-import { CardContent, CardHeader } from "@/components/ui/card"
+    code: `import { CardContent } from "@/components/ui/card"
 import { IntroCard, IntroCardFloat } from "@/components/ui/intro-card"
 import { StatRow } from "@/components/ui/stat-row"
-import { Text } from "@/components/ui/text"
 
 <IntroCard
-  breakout
-  icon={<WavesIcon />}
   eyebrow="Lesson 3.3 · Chapter 3"
   title="Where the peak breaks"
   description="Find the spot where each wave breaks first."
   aside={
     <IntroCardFloat>
-      <CardHeader><Text variant="eyebrow">In this lesson</Text></CardHeader>
       <CardContent><StatRow items={figures} /></CardContent>
     </IntroCardFloat>
   }
   points={[{ title: "Read the water", text: "Spot the peak from the beach." }]}
 />`,
     use: [
-      "From `768px` the picture and the words sit side by side, the picture a little wider; below, they stack. `breakout` runs it `160px` past the text column on each side.",
-      "The picture is a Halftone Field in the brand drawn from `seed`, or your own `media`. `aside` floats on it: figures, a score, the word itself.",
-      "The foot holds two key points on a rule (`points`) or buttons (`actions`). The title is the page's heading, `h1` unless `titleAs` says otherwise."
+      "The page look (default) has no box: it is the page's own head. The title is `44px` (`32px` on a phone), the lead `20px`, the picture `2:1` (`16:9` on a phone) with corners `16px`.",
+      "The picture is a Scene in the brand drawn from `seed`, or your own `media`; `media={false}` leaves it out for a page led by its words. `aside` floats on its foot corner: figures, a score.",
+      "The foot holds two key points on a rule (`points`) and buttons `44px` tall (`actions`). The title is the page's heading, `h1` unless `titleAs` says otherwise.",
+      "`look=\"card\"` keeps the earlier wide card with a Halftone Field, for apps already on it."
+    ],
+  },
+  {
+    slug: "note",
+    name: "Note",
+    group: "Feedback",
+    icon: InfoIcon,
+    description: "A tinted aside in the text of a lesson or a read: Good to know, Watch out.",
+    Demo: NoteDemo,
+    code: `import { Note } from "@/components/ui/note"
+
+<Note kind="info" title="Good to know">Peaks move with the tide.</Note>
+<Note kind="warning" title="Watch out">Never sit right on the peak in your first weeks.</Note>`,
+    use: [
+      "A soft tint, no edge, corners `16px`, text at `16px` on `26px` in ink. The icon and the title carry the kind: info, warning, success or destructive.",
+      "For what the reader should keep in mind, beside the text. For a problem with the page or a form, use Alert.",
+    ],
+  },
+  {
+    slug: "scene",
+    name: "Scene",
+    group: "Data and Display",
+    icon: SunIcon,
+    description: "A calm drawn picture in the brand colour, a sun over bands, for a cover with no photo.",
+    Demo: SceneDemo,
+    code: `import { Scene } from "@/components/ui/scene"
+
+<Scene seed="Where the peak breaks" className="aspect-[2/1] rounded-2xl" />`,
+    use: [
+      "Each `seed` draws its own: the sun sits in a different place and the bands fall at different heights, so a course's covers differ without a photo.",
+      "It is still and drawn once: no motion, no canvas. Text over it goes on a paper card, never straight on the picture.",
+      "For a texture that drifts, use Halftone Field.",
     ],
   },
   {
@@ -2194,21 +2228,23 @@ import { Text } from "@/components/ui/text"
     description: "Practice and exam questions on one scrolling page: answered ones fold to a line, the current one is open, the rest wait.",
     Demo: QuestionDemo,
     code: `import { Button } from "@/components/ui/button"
-import { Question, QuestionFeedback, QuestionGap, QuestionList } from "@/components/ui/question"
+import { Question, QuestionChoice, QuestionFeedback, QuestionList, QuestionPrompt } from "@/components/ui/question"
 
-<QuestionList title="Practice · Where the peak breaks" value={50} count="4 of 8">
-  <Question n={1} kind="Choose" state="answered" result="right" prompt="Where does a wave break first?" answer="The peak">
+<QuestionList marks={["right", "open", "todo"]} count="1 of 3">
+  <Question n={1} kind="Choose one" state="answered" result="right" prompt="Where does a wave break first?" answer="The peak">
     <QuestionFeedback result="right" title="Right.">The peak is where white water first shows.</QuestionFeedback>
   </Question>
-  <Question n={2} kind="Fill the gap" state="open">
-    <QuestionGap before="Most beaches give three to seven waves in a" after="." choices={choices} value={value} onValueChange={setValue} checked={checked} answer="set" />
+  <Question n={2} kind="Choose one" state="open">
+    <QuestionPrompt>When do the waves break first at low tide?</QuestionPrompt>
+    <QuestionChoice choices={choices} value={value} onValueChange={setValue} checked={checked} answer={1} />
     <Button onClick={check}>Check</Button>
   </Question>
-  <Question n={3} kind="Choose" state="waiting" prompt="Which break peaks in the same spot?" />
+  <Question n={3} kind="Choose one" state="waiting" prompt="Which break peaks in the same spot?" />
 </QuestionList>`,
     use: [
-      "The list's head sticks to the top with the title, a Progress line and the count.",
-      "An answered question folds to one line: the prompt, the answer in green or red (from `640px`), a tick or a cross. A tap opens its review.",
+      "The list's head sticks to the top with the count and either a Progress line (`value`) or one dash per question (`marks`) in its result's colour. `end` takes a Timer or Hand in; with no questions inside, the head alone is the sticky row of a whole exam.",
+      "An answered question folds to one line: the prompt, the answer in green or red (from `640px`), a filled disc with a tick or a cross. A tap opens its review. Without a `result` (an exam not marked yet) the answer is quiet and there is no disc.",
+      "QuestionChoice is choose one: framed rows `48px` tall with keys A to D (number keys pick too). Checked, the right row fills green with a tick and a wrong pick red with a cross. QuestionFeedback is the tinted box that says why.",
       "`upcoming=\"shown\"` (default) shows the questions to come dimmed and inert, so the page can be read ahead; `\"folded\"` keeps them to one line, for exams.",
       "Any answer piece goes inside an open question: Radio Group cards, Input, or QuestionGap for fill the gap."
     ],
@@ -2237,6 +2273,8 @@ import { SectionReader } from "@/components/ui/section-reader"
       "The switch (Scroll, Pages, Grid) sits under the opening with your tools at its end, and sticks to the top.",
       "Pages shows one section a page, so a heading never strands at a page's foot. Previous and next name their sections; the arrow keys turn.",
       "Grid shows every page as a card with a live miniature: the current one ringed, the read ones ticked. A card opens its page.",
+      "The text is the book step, `17px` on `28px` in ink; each section opens with its number in the brand (01, 02) and its title at `24px`.",
+      "SectionReaderContents is the rail beside it from `1024px`: the sections as links, the current one on a `2px` brand rule. Put it in Course Frame's `rail`.",
       "No toolbar and no book spread. For a book cut into pages that fit, use Paged Reader."
     ],
   },
@@ -3523,6 +3561,7 @@ import { PromptBox } from "@/components/ui/prompt-box"
       textRule,
       "Text written by someone else, or by an agent: an answer in a Message, a doc page, a comment, a release note.",
       "Headings stay small (16px at most) so an answer never shouts over the screen around it.",
+      "`size=\"book\"` is for reading at length (a lesson, a long read): `17px` on `28px`, headings at `24px` and `20px`, paragraphs `20px` apart.",
       "For a code sample people copy, use Code Block; inside Prose a pre is a plain block.",
       "Text the app writes itself (labels, descriptions) uses Text, not Prose.",
     ],
@@ -4449,13 +4488,13 @@ import {
     name: "Timer",
     group: "Data and Display",
     icon: ClockIcon,
-    description: "The time left on a test, small enough for a Toolbar: counting down, paused, the last minutes and time up.",
+    description: "The time left on a test, a pill for a sticky row: counting down, paused, the last minutes and time up.",
     Demo: TimerDemo,
     code: `import { Timer } from "@/components/ui/timer"
 
 <Timer duration={45 * 60} running={!paused} warnAt={300} onTimeUp={handIn} />`,
     use: [
-      "Give it duration and it counts down by itself; pass remaining instead when the app keeps the time.",
+      "A muted pill `36px` tall, for a sticky row. Give it duration and it counts down by itself; pass remaining instead when the app keeps the time.",
       "It turns the warning ink in the last warnAt seconds and says Time's up at zero, calling onTimeUp once. Screen readers hear both, not every second.",
     ],
   },

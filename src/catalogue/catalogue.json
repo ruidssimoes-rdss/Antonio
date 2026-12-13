@@ -220,14 +220,6 @@
     {
      "kind": "block",
      "slug": "right-panels"
-    },
-    {
-     "kind": "block",
-     "slug": "lesson"
-    },
-    {
-     "kind": "block",
-     "slug": "verb-forms"
     }
    ],
    "usedBy": [
@@ -876,14 +868,6 @@
     {
      "kind": "block",
      "slug": "course-home"
-    },
-    {
-     "kind": "block",
-     "slug": "chapter"
-    },
-    {
-     "kind": "block",
-     "slug": "word"
     }
    ],
    "usedBy": [
@@ -1625,9 +1609,11 @@
     "site/shell"
    ],
    "requiresTokens": [
-    "--radius-md"
+    "--radius-md",
+    "--text-touch",
+    "--text-touch--line-height"
    ],
-   "size": 1792,
+   "size": 1885,
    "synonyms": [],
    "intents": [
     "start an action",
@@ -1774,19 +1760,11 @@
     },
     {
      "kind": "piece",
-     "slug": "exam-part"
-    },
-    {
-     "kind": "piece",
      "slug": "section-reader"
     },
     {
      "kind": "piece",
      "slug": "word-card"
-    },
-    {
-     "kind": "piece",
-     "slug": "flashcard"
     },
     {
      "kind": "block",
@@ -1838,6 +1816,10 @@
     },
     {
      "kind": "block",
+     "slug": "long-read"
+    },
+    {
+     "kind": "block",
      "slug": "course-home"
     },
     {
@@ -1847,10 +1829,6 @@
     {
      "kind": "block",
      "slug": "lesson"
-    },
-    {
-     "kind": "block",
-     "slug": "word"
     }
    ],
    "usedBy": [
@@ -3650,19 +3628,7 @@
    "usedIn": [
     {
      "kind": "piece",
-     "slug": "reader"
-    },
-    {
-     "kind": "piece",
      "slug": "intro-card"
-    },
-    {
-     "kind": "piece",
-     "slug": "section-reader"
-    },
-    {
-     "kind": "piece",
-     "slug": "flashcard"
     },
     {
      "kind": "block",
@@ -3680,12 +3646,10 @@
    "usedBy": [
     "reading-app/aula",
     "reading-app/aula/[id]",
-    "reading-app/aula/[id]/teste",
     "reading-app/biblioteca",
     "reading-app/biblioteca/conjugacoes/[verb]",
     "reading-app/definicoes",
     "reading-app/exames/[id]",
-    "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home"
    ],
@@ -3736,10 +3700,6 @@
     {
      "kind": "block",
      "slug": "editorial-page"
-    },
-    {
-     "kind": "block",
-     "slug": "long-read"
     }
    ],
    "usedBy": [
@@ -5934,10 +5894,6 @@
     {
      "kind": "block",
      "slug": "today"
-    },
-    {
-     "kind": "block",
-     "slug": "long-read"
     }
    ],
    "usedBy": [
@@ -6005,11 +5961,11 @@
     },
     {
      "kind": "piece",
-     "slug": "halftone-field"
+     "slug": "item"
     },
     {
      "kind": "piece",
-     "slug": "item"
+     "slug": "scene"
     },
     {
      "kind": "piece",
@@ -6044,12 +6000,12 @@
    ],
    "requiresTokens": [
     "--background",
-    "--field-ink",
-    "--field-paper",
     "--muted",
-    "--primary"
+    "--text-book-section",
+    "--text-book-section--letter-spacing",
+    "--text-book-section--line-height"
    ],
-   "size": 3266,
+   "size": 3211,
    "synonyms": [],
    "added": {
     "date": "2026-12-10",
@@ -6374,6 +6330,7 @@
     "finance-app/transactions",
     "finance-app/transactions/[month]",
     "reading-app/aula",
+    "reading-app/aula/[id]",
     "reading-app/guia"
    ],
    "requiresTokens": [],
@@ -6524,10 +6481,12 @@
    ],
    "usedBy": [],
    "requiresTokens": [
+    "--text-book",
+    "--text-book--line-height",
     "--text-reading",
     "--text-reading--line-height"
    ],
-   "size": 1729,
+   "size": 1992,
    "synonyms": [
     "markdown",
     "rich text",
@@ -6569,14 +6528,6 @@
     {
      "kind": "block",
      "slug": "right-panels"
-    },
-    {
-     "kind": "block",
-     "slug": "practice"
-    },
-    {
-     "kind": "block",
-     "slug": "exam"
     }
    ],
    "usedBy": [
@@ -7070,10 +7021,6 @@
     },
     {
      "kind": "block",
-     "slug": "long-read"
-    },
-    {
-     "kind": "block",
      "slug": "words"
     }
    ],
@@ -7289,10 +7236,6 @@
     {
      "kind": "piece",
      "slug": "sidebar"
-    },
-    {
-     "kind": "piece",
-     "slug": "flashcard"
     },
     {
      "kind": "block",
@@ -8444,18 +8387,6 @@
     },
     {
      "kind": "block",
-     "slug": "lesson"
-    },
-    {
-     "kind": "block",
-     "slug": "practice"
-    },
-    {
-     "kind": "block",
-     "slug": "exam"
-    },
-    {
-     "kind": "block",
      "slug": "words"
     },
     {
@@ -8968,22 +8899,6 @@
     {
      "kind": "piece",
      "slug": "course-frame"
-    },
-    {
-     "kind": "block",
-     "slug": "long-read"
-    },
-    {
-     "kind": "block",
-     "slug": "practice"
-    },
-    {
-     "kind": "block",
-     "slug": "exam"
-    },
-    {
-     "kind": "block",
-     "slug": "flashcards"
     }
    ],
    "usedBy": [
@@ -9382,6 +9297,10 @@
    "usedIn": [
     {
      "kind": "block",
+     "slug": "long-read"
+    },
+    {
+     "kind": "block",
      "slug": "course-home"
     },
     {
@@ -9421,9 +9340,33 @@
      "slug": "flashcards"
     }
    ],
-   "usedBy": [],
-   "requiresTokens": [],
-   "size": 2054,
+   "usedBy": [
+    "reading-app/aula/[id]"
+   ],
+   "requiresTokens": [
+    "--text-book-lead",
+    "--text-book-lead--line-height",
+    "--text-book-lead-sm",
+    "--text-book-lead-sm--line-height",
+    "--text-book-section",
+    "--text-book-section--letter-spacing",
+    "--text-book-section--line-height",
+    "--text-book-task",
+    "--text-book-task--letter-spacing",
+    "--text-book-task--line-height",
+    "--text-book-task-sm",
+    "--text-book-task-sm--letter-spacing",
+    "--text-book-task-sm--line-height",
+    "--text-book-title",
+    "--text-book-title--letter-spacing",
+    "--text-book-title--line-height",
+    "--text-book-title-sm",
+    "--text-book-title-sm--letter-spacing",
+    "--text-book-title-sm--line-height",
+    "--text-touch",
+    "--text-touch--line-height"
+   ],
+   "size": 2868,
    "synonyms": [],
    "intents": [
     "frame for course screens with or without a sidebar"
@@ -9440,7 +9383,7 @@
    "kind": "piece",
    "slug": "intro-card",
    "name": "Intro Card",
-   "line": "A wide card that opens a lesson, a chapter, a word or a result: a picture with a floating card, the title and key points or actions.",
+   "line": "The opening of a lesson, a chapter, a word or a result: the title at 44, a lead, a picture with a floating paper card, then key points or actions.",
    "short": "A wide card to open a page",
    "path": "/library/intro-card",
    "status": "experimental",
@@ -9473,10 +9416,18 @@
     },
     {
      "kind": "piece",
+     "slug": "scene"
+    },
+    {
+     "kind": "piece",
      "slug": "stat-row"
     }
    ],
    "usedIn": [
+    {
+     "kind": "block",
+     "slug": "long-read"
+    },
     {
      "kind": "block",
      "slug": "course-home"
@@ -9498,14 +9449,29 @@
      "slug": "word"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "reading-app/aula/[id]"
+   ],
    "requiresTokens": [
     "--background",
     "--field-ink",
     "--field-paper",
-    "--primary"
+    "--primary",
+    "--text-book-lead",
+    "--text-book-lead--line-height",
+    "--text-book-lead-sm",
+    "--text-book-lead-sm--line-height",
+    "--text-book-score",
+    "--text-book-score--letter-spacing",
+    "--text-book-score--line-height",
+    "--text-book-title",
+    "--text-book-title--letter-spacing",
+    "--text-book-title--line-height",
+    "--text-book-title-sm",
+    "--text-book-title-sm--letter-spacing",
+    "--text-book-title-sm--line-height"
    ],
-   "size": 2132,
+   "size": 2736,
    "synonyms": [],
    "intents": [
     "open a lesson or chapter with a wide cover card",
@@ -9545,6 +9511,10 @@
     },
     {
      "kind": "block",
+     "slug": "long-read"
+    },
+    {
+     "kind": "block",
      "slug": "course-home"
     },
     {
@@ -9556,9 +9526,11 @@
      "slug": "lesson"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "reading-app/aula/[id]"
+   ],
    "requiresTokens": [],
-   "size": 793,
+   "size": 792,
    "synonyms": [],
    "intents": [
     "a few figures with labels in a row"
@@ -9602,6 +9574,14 @@
    "usedIn": [
     {
      "kind": "piece",
+     "slug": "exam-part"
+    },
+    {
+     "kind": "piece",
+     "slug": "course-outline"
+    },
+    {
+     "kind": "piece",
      "slug": "answer-field"
     },
     {
@@ -9622,12 +9602,19 @@
     }
    ],
    "usedBy": [],
-   "requiresTokens": [],
-   "size": 2749,
+   "requiresTokens": [
+    "--background",
+    "--destructive",
+    "--foreground",
+    "--text-touch",
+    "--text-touch--line-height"
+   ],
+   "size": 4467,
    "synonyms": [],
    "intents": [
     "quiz questions on one scrolling page",
-    "fill the gap question with word choices"
+    "fill the gap question with word choices",
+    "multiple choice question with lettered rows"
    ],
    "notFor": [],
    "a11y": "Questions are an ordered list; the open one carries aria-current. An answered one is a button that opens its review (aria-expanded) and names right or wrong; waiting ones are inert.",
@@ -9662,11 +9649,11 @@
     },
     {
      "kind": "piece",
-     "slug": "card"
+     "slug": "progress"
     },
     {
      "kind": "piece",
-     "slug": "progress"
+     "slug": "question"
     }
    ],
    "usedIn": [
@@ -9680,8 +9667,16 @@
     }
    ],
    "usedBy": [],
-   "requiresTokens": [],
-   "size": 1862,
+   "requiresTokens": [
+    "--text-book",
+    "--text-book--line-height",
+    "--text-book-section",
+    "--text-book-section--letter-spacing",
+    "--text-book-section--line-height",
+    "--text-touch",
+    "--text-touch--line-height"
+   ],
+   "size": 2184,
    "synonyms": [],
    "intents": [
     "exam split into parts with a reading passage"
@@ -9723,7 +9718,7 @@
     },
     {
      "kind": "piece",
-     "slug": "halftone-field"
+     "slug": "scene"
     },
     {
      "kind": "piece",
@@ -9733,19 +9728,36 @@
    "usedIn": [
     {
      "kind": "block",
+     "slug": "long-read"
+    },
+    {
+     "kind": "block",
+     "slug": "course-home"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter"
+    },
+    {
+     "kind": "block",
      "slug": "lesson"
+    },
+    {
+     "kind": "block",
+     "slug": "word"
     }
    ],
-   "usedBy": [],
-   "requiresTokens": [
-    "--background",
-    "--field-ink",
-    "--field-paper",
-    "--primary",
-    "--text-reading",
-    "--text-reading--line-height"
+   "usedBy": [
+    "reading-app/aula/[id]"
    ],
-   "size": 4165,
+   "requiresTokens": [
+    "--text-book",
+    "--text-book--line-height",
+    "--text-book-section",
+    "--text-book-section--letter-spacing",
+    "--text-book-section--line-height"
+   ],
+   "size": 4693,
    "synonyms": [],
    "intents": [
     "read a lesson as scroll pages or grid"
@@ -9854,8 +9866,13 @@
     }
    ],
    "usedBy": [],
-   "requiresTokens": [],
-   "size": 1638,
+   "requiresTokens": [
+    "--text-book",
+    "--text-book--line-height",
+    "--text-touch",
+    "--text-touch--line-height"
+   ],
+   "size": 1707,
    "synonyms": [],
    "intents": [
     "vocabulary list with learning status",
@@ -9904,8 +9921,13 @@
     }
    ],
    "usedBy": [],
-   "requiresTokens": [],
-   "size": 1573,
+   "requiresTokens": [
+    "--text-book",
+    "--text-book--line-height",
+    "--text-touch",
+    "--text-touch--line-height"
+   ],
+   "size": 1623,
    "synonyms": [],
    "intents": [
     "verb conjugation table by tense"
@@ -9940,6 +9962,10 @@
     {
      "kind": "piece",
      "slug": "progress"
+    },
+    {
+     "kind": "piece",
+     "slug": "question"
     }
    ],
    "usedIn": [
@@ -9953,8 +9979,11 @@
     }
    ],
    "usedBy": [],
-   "requiresTokens": [],
-   "size": 1063,
+   "requiresTokens": [
+    "--text-book",
+    "--text-book--line-height"
+   ],
+   "size": 1273,
    "synonyms": [],
    "intents": [
     "course outline of lessons with progress"
@@ -9992,15 +10021,7 @@
     },
     {
      "kind": "piece",
-     "slug": "card"
-    },
-    {
-     "kind": "piece",
-     "slug": "halftone-field"
-    },
-    {
-     "kind": "piece",
-     "slug": "separator"
+     "slug": "scene"
     }
    ],
    "usedIn": [
@@ -10011,12 +10032,13 @@
    ],
    "usedBy": [],
    "requiresTokens": [
-    "--background",
-    "--field-ink",
-    "--field-paper",
-    "--primary"
+    "--text-book-title-sm",
+    "--text-book-title-sm--letter-spacing",
+    "--text-book-title-sm--line-height",
+    "--text-touch",
+    "--text-touch--line-height"
    ],
-   "size": 1286,
+   "size": 1168,
    "synonyms": [],
    "intents": [
     "flashcard to recall a word"
@@ -10072,8 +10094,13 @@
     }
    ],
    "usedBy": [],
-   "requiresTokens": [],
-   "size": 2411,
+   "requiresTokens": [
+    "--text-book",
+    "--text-book--line-height",
+    "--text-touch",
+    "--text-touch--line-height"
+   ],
+   "size": 2441,
    "synonyms": [],
    "intents": [
     "type an answer and check it",
@@ -10127,7 +10154,7 @@
    ],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 1535,
+   "size": 1555,
    "synonyms": [],
    "intents": [
     "play a short audio clip to listen and write"
@@ -10179,8 +10206,11 @@
     }
    ],
    "usedBy": [],
-   "requiresTokens": [],
-   "size": 1801,
+   "requiresTokens": [
+    "--text-touch",
+    "--text-touch--line-height"
+   ],
+   "size": 1861,
    "synonyms": [],
    "intents": [
     "build a sentence from word tiles"
@@ -10197,7 +10227,7 @@
    "kind": "piece",
    "slug": "timer",
    "name": "Timer",
-   "line": "The time left on a test, small enough for a Toolbar: counting down, paused, the last minutes and time up.",
+   "line": "The time left on a test, a pill for a sticky row: counting down, paused, the last minutes and time up.",
    "short": "The time left on a test",
    "path": "/library/timer",
    "status": "experimental",
@@ -10220,7 +10250,7 @@
    ],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 1456,
+   "size": 1491,
    "synonyms": [],
    "intents": [
     "show the time left on a timed test"
@@ -10231,6 +10261,164 @@
    "added": {
     "date": "2026-12-12",
     "release": "3.22.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "note",
+   "name": "Note",
+   "line": "A tinted aside in the text of a lesson or a read: Good to know, Watch out.",
+   "short": "A tinted aside in the text",
+   "path": "/library/note",
+   "status": "experimental",
+   "job": "Feedback",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/note.tsx"
+   ],
+   "alternativeTo": [
+    "alert"
+   ],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "long-read"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter"
+    },
+    {
+     "kind": "block",
+     "slug": "lesson"
+    },
+    {
+     "kind": "block",
+     "slug": "results"
+    },
+    {
+     "kind": "block",
+     "slug": "verb-forms"
+    },
+    {
+     "kind": "block",
+     "slug": "word"
+    }
+   ],
+   "usedBy": [
+    "reading-app/aula/[id]"
+   ],
+   "requiresTokens": [
+    "--background",
+    "--destructive"
+   ],
+   "size": 953,
+   "synonyms": [
+    "callout",
+    "good to know",
+    "watch out",
+    "tip"
+   ],
+   "intents": [
+    "good to know note in a lesson",
+    "watch out note beside the text",
+    "tinted callout in a read"
+   ],
+   "notFor": [
+    {
+     "when": "it reports a problem with the page or a form",
+     "signals": [
+      "error",
+      "failed",
+      "problem",
+      "form"
+     ],
+     "use": "alert"
+    }
+   ],
+   "a11y": "A plain aside: the title and text are read in order. The icon is decoration; the title carries the meaning.",
+   "since": "3.23.0",
+   "added": {
+    "date": "2026-12-13",
+    "release": "3.23.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "scene",
+   "name": "Scene",
+   "line": "A calm drawn picture in the brand colour, a sun over bands, for a cover with no photo.",
+   "short": "A drawn picture in the brand",
+   "path": "/library/scene",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/scene.tsx"
+   ],
+   "alternativeTo": [
+    "halftone-field"
+   ],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [
+    {
+     "kind": "piece",
+     "slug": "reader"
+    },
+    {
+     "kind": "piece",
+     "slug": "intro-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "section-reader"
+    },
+    {
+     "kind": "piece",
+     "slug": "flashcard"
+    }
+   ],
+   "usedBy": [
+    "reading-app/aula",
+    "reading-app/aula/[id]",
+    "reading-app/aula/[id]/teste",
+    "reading-app/biblioteca",
+    "reading-app/biblioteca/conjugacoes/[verb]",
+    "reading-app/definicoes",
+    "reading-app/exames/[id]",
+    "reading-app/exames/[id]/[part]",
+    "reading-app/guia",
+    "reading-app/home"
+   ],
+   "requiresTokens": [
+    "--background",
+    "--primary"
+   ],
+   "size": 1080,
+   "synonyms": [
+    "cover",
+    "illustration",
+    "placeholder picture"
+   ],
+   "intents": [
+    "a drawn cover picture in the brand colour",
+    "placeholder picture for a lesson or chapter"
+   ],
+   "notFor": [],
+   "a11y": "Decoration only: hidden from screen readers.",
+   "since": "3.23.0",
+   "added": {
+    "date": "2026-12-13",
+    "release": "3.23.0"
    }
   },
   {
@@ -12323,8 +12511,8 @@
    "kind": "block",
    "slug": "long-read",
    "name": "Long read",
-   "line": "A long read in a calm frame, cut into pages as a book is.",
-   "short": "A long read cut into pages",
+   "line": "A long read on the lesson's page: scroll, pages or grid.",
+   "short": "A long read, lesson style",
    "path": "/blocks/long-read",
    "status": "stable",
    "job": "Content",
@@ -12344,11 +12532,23 @@
     },
     {
      "kind": "piece",
+     "slug": "card"
+    },
+    {
+     "kind": "piece",
      "slug": "command"
     },
     {
      "kind": "piece",
-     "slug": "paged-reader"
+     "slug": "course-frame"
+    },
+    {
+     "kind": "piece",
+     "slug": "intro-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "note"
     },
     {
      "kind": "piece",
@@ -12356,15 +12556,11 @@
     },
     {
      "kind": "piece",
-     "slug": "segmented-control"
+     "slug": "section-reader"
     },
     {
      "kind": "piece",
-     "slug": "theme-toggle"
-    },
-    {
-     "kind": "piece",
-     "slug": "toolbar"
+     "slug": "stat-row"
     }
    ],
    "usedIn": [],
@@ -12431,6 +12627,10 @@
     },
     {
      "kind": "piece",
+     "slug": "section-reader"
+    },
+    {
+     "kind": "piece",
      "slug": "stat-row"
     },
     {
@@ -12478,10 +12678,6 @@
    "composedOf": [
     {
      "kind": "piece",
-     "slug": "badge"
-    },
-    {
-     "kind": "piece",
      "slug": "button"
     },
     {
@@ -12502,11 +12698,19 @@
     },
     {
      "kind": "piece",
+     "slug": "note"
+    },
+    {
+     "kind": "piece",
      "slug": "progress"
     },
     {
      "kind": "piece",
      "slug": "reader"
+    },
+    {
+     "kind": "piece",
+     "slug": "section-reader"
     },
     {
      "kind": "piece",
@@ -12553,10 +12757,6 @@
    "composedOf": [
     {
      "kind": "piece",
-     "slug": "alert"
-    },
-    {
-     "kind": "piece",
      "slug": "button"
     },
     {
@@ -12573,6 +12773,10 @@
     },
     {
      "kind": "piece",
+     "slug": "note"
+    },
+    {
+     "kind": "piece",
      "slug": "prose"
     },
     {
@@ -12586,10 +12790,6 @@
     {
      "kind": "piece",
      "slug": "stat-row"
-    },
-    {
-     "kind": "piece",
-     "slug": "text"
     },
     {
      "kind": "piece",
@@ -12652,18 +12852,6 @@
     },
     {
      "kind": "piece",
-     "slug": "radio-group"
-    },
-    {
-     "kind": "piece",
-     "slug": "text"
-    },
-    {
-     "kind": "piece",
-     "slug": "toolbar"
-    },
-    {
-     "kind": "piece",
      "slug": "word-tiles"
     }
    ],
@@ -12719,19 +12907,7 @@
     },
     {
      "kind": "piece",
-     "slug": "radio-group"
-    },
-    {
-     "kind": "piece",
-     "slug": "text"
-    },
-    {
-     "kind": "piece",
      "slug": "timer"
-    },
-    {
-     "kind": "piece",
-     "slug": "toolbar"
     }
    ],
    "usedIn": [],
@@ -12786,6 +12962,10 @@
     },
     {
      "kind": "piece",
+     "slug": "note"
+    },
+    {
+     "kind": "piece",
      "slug": "question"
     }
    ],
@@ -12825,10 +13005,6 @@
    "composedOf": [
     {
      "kind": "piece",
-     "slug": "alert"
-    },
-    {
-     "kind": "piece",
      "slug": "button"
     },
     {
@@ -12838,6 +13014,10 @@
     {
      "kind": "piece",
      "slug": "forms-table"
+    },
+    {
+     "kind": "piece",
+     "slug": "note"
     },
     {
      "kind": "piece",
@@ -12935,15 +13115,7 @@
    "composedOf": [
     {
      "kind": "piece",
-     "slug": "badge"
-    },
-    {
-     "kind": "piece",
      "slug": "button"
-    },
-    {
-     "kind": "piece",
-     "slug": "card"
     },
     {
      "kind": "piece",
@@ -12952,6 +13124,14 @@
     {
      "kind": "piece",
      "slug": "intro-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "note"
+    },
+    {
+     "kind": "piece",
+     "slug": "section-reader"
     },
     {
      "kind": "piece",
@@ -13011,10 +13191,6 @@
     {
      "kind": "piece",
      "slug": "text"
-    },
-    {
-     "kind": "piece",
-     "slug": "toolbar"
     }
    ],
    "usedIn": [],

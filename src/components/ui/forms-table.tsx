@@ -55,22 +55,22 @@ function FormsTable({
   return (
     <div data-slot="forms-table" className={cn("@container", className)}>
       <div className="overflow-x-auto @max-[35rem]:hidden">
-        <table className="w-full text-sm">
+        <table className="w-full text-base">
           <caption className="sr-only">{label}</caption>
           <thead>
             <tr className="border-b">
               <td />
               {sets.map((s) => (
-                <th key={s.name} scope="col" className="py-2 pe-4 text-start text-xs font-medium text-muted-foreground">{s.name}</th>
+                <th key={s.name} scope="col" className="py-3 pe-4 text-start text-sm font-medium text-muted-foreground">{s.name}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {persons.map((person, at) => (
               <tr key={person} className="border-b last:border-b-0">
-                <th scope="row" lang={lang} className="py-3 pe-4 text-start font-normal whitespace-nowrap text-muted-foreground">{person}</th>
+                <th scope="row" lang={lang} className="py-3.5 pe-4 text-start font-normal whitespace-nowrap text-muted-foreground">{person}</th>
                 {sets.map((s) => (
-                  <td key={s.name} lang={lang} className="py-3 pe-4 text-foreground"><Form form={s.forms[at]} stem={stem} /></td>
+                  <td key={s.name} lang={lang} className="py-3.5 pe-4 text-[length:var(--text-book)] leading-(--text-book--line-height) text-foreground"><Form form={s.forms[at]} stem={stem} /></td>
                 ))}
               </tr>
             ))}
@@ -92,9 +92,9 @@ function FormsTable({
         </div>
         <ul className="flex flex-col border-b">
           {persons.map((person, at) => (
-            <li key={person} className="flex items-center gap-4 border-t py-3">
-              <span lang={lang} className="w-32 shrink-0 text-sm text-muted-foreground">{person}</span>
-              <span lang={lang} className="flex-1 text-base text-foreground"><Form form={set.forms[at]} stem={stem} /></span>
+            <li key={person} className="flex min-h-14 items-center gap-4 border-t py-3">
+              <span lang={lang} className="w-32 shrink-0 text-[length:var(--text-touch)] leading-(--text-touch--line-height) text-muted-foreground">{person}</span>
+              <span lang={lang} className="flex-1 text-[length:var(--text-book)] leading-(--text-book--line-height) text-foreground"><Form form={set.forms[at]} stem={stem} /></span>
               {onListen && (
                 <Button variant="ghost" size="icon" aria-label={listenLabel.replace("{form}", set.forms[at])} onClick={() => onListen(set.forms[at])}>
                   <VolumeIcon />
