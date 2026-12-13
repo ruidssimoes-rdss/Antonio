@@ -6,7 +6,7 @@ import { cn } from "cn"
 import { BookmarkIcon, CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { HalftoneField } from "@/components/ui/halftone-field"
+import { Scene } from "@/components/ui/scene"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 
 // Section Reader: a lesson read three ways, with no toolbar and no book
@@ -14,7 +14,8 @@ import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmente
 // with the app's own tools at its end (listen, text size), and sticks to the
 // top as the page scrolls.
 // Scroll: the intro (an Intro Card) and then every section, one after the
-// other, each under a SectionHeading (its number, then its title).
+// other, each under a SectionHeading (its number in the brand, 01, then
+// its title at 24 on the same line).
 // Pages: one section a page, so a heading never strands at a page's foot.
 // The intro gives way to head (a compact row: a small picture and the
 // title) with the count beside the switch; at the foot, the previous
@@ -49,10 +50,9 @@ const sectionReaderLabels = {
   marked: "Bookmarked",
 }
 
-// A section's text: the reading size, body in the secondary grey with key
-// words and Prose's own headings and table terms in ink.
+// A section's text: the book size (17 on 28) in full ink.
 const body =
-  "text-[length:var(--text-reading)] leading-(--text-reading--line-height) text-muted-foreground [&_[data-slot=prose]]:text-muted-foreground [&_strong]:font-medium [&_strong]:text-foreground"
+  "text-[length:var(--text-book)] leading-(--text-book--line-height) text-foreground [&_[data-slot=prose]]:text-foreground [&_[data-slot=reader-section]_p]:my-5 [&_strong]:font-medium [&_strong]:text-foreground"
 
 function SectionHeading({
   n,
@@ -63,9 +63,9 @@ function SectionHeading({
   ...props
 }: Omit<React.ComponentProps<"h2">, "title"> & { n: React.ReactNode; title: React.ReactNode; lang?: string; mark?: React.ReactNode }) {
   const heading = (
-    <h2 data-slot="section-heading" className={cn("flex flex-col gap-1 break-after-avoid", !mark && "mb-4", className)} {...props}>
-      <span className="text-xs text-muted-foreground tabular-nums">{n}</span>
-      <span lang={lang} className="text-base font-medium text-foreground">{title}</span>
+    <h2 data-slot="section-heading" className={cn("flex items-baseline gap-3 break-after-avoid", !mark && "mb-4", className)} {...props}>
+      <span className="text-base text-primary tabular-nums">{typeof n === "number" ? String(n).padStart(2, "0") : n}</span>
+      <span lang={lang} className="text-[length:var(--text-book-section)] leading-(--text-book-section--line-height) tracking-(--text-book-section--letter-spacing) font-medium text-foreground">{title}</span>
     </h2>
   )
   if (!mark) return heading
@@ -161,15 +161,15 @@ function SectionReader({
   }
 
   const switcher = (
-    <div data-slot="section-reader-bar" className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 bg-background py-3">
-      <SegmentedControl value={view} onValueChange={(v) => setView(v as SectionReaderView)} aria-label={labels.view}>
-        <SegmentedControlItem value="scroll">{labels.scroll}</SegmentedControlItem>
-        <SegmentedControlItem value="pages">{labels.pages}</SegmentedControlItem>
-        <SegmentedControlItem value="grid">{labels.grid}</SegmentedControlItem>
+    <div data-slot="section-reader-bar" className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b bg-background py-3 [&>div>[data-slot=button]]:size-9">
+      <SegmentedControl value={view} onValueChange={(v) => setView(v as SectionReaderView)} aria-label={labels.view} className="h-9">
+        <SegmentedControlItem value="scroll" className="px-3 text-sm">{labels.scroll}</SegmentedControlItem>
+        <SegmentedControlItem value="pages" className="px-3 text-sm">{labels.pages}</SegmentedControlItem>
+        <SegmentedControlItem value="grid" className="px-3 text-sm">{labels.grid}</SegmentedControlItem>
       </SegmentedControl>
       <div className="flex items-center gap-1">
         {view !== "scroll" && (
-          <span className="me-1 text-xs text-muted-foreground tabular-nums">
+          <span className="me-1 text-sm text-muted-foreground tabular-nums">
             {view === "pages" ? fill(labels.count, { n: page + 1, count: sections.length }) : fill(labels.pageCount, { count: sections.length })}
           </span>
         )}
@@ -181,17 +181,17 @@ function SectionReader({
   if (view === "scroll")
     return (
       <div data-slot="section-reader" data-view="scroll" className={cn("flex flex-col", className)}>
-        {intro && <div className="mb-3">{intro}</div>}
+        {intro && <div className="mb-8">{intro}</div>}
         {switcher}
-        <div className="pt-6">
+        <div className="pt-10">
           {sections.map((s, at) => (
-            <div key={s.id} id={s.id} className="mt-12 first:mt-0">
+            <div key={s.id} id={s.id} className="mt-14 scroll-mt-20 first:mt-0">
               <SectionHeading n={at + 1} title={s.title} lang={s.lang} mark={markFor(s)} />
               <div className={body}>{s.content}</div>
             </div>
           ))}
         </div>
-        {end && <div className="mt-12">{end}</div>}
+        {end && <div className="mt-14">{end}</div>}
       </div>
     )
 
@@ -207,16 +207,16 @@ function SectionReader({
           if (event.key === "ArrowLeft") setPage(page - 1)
         }}
       >
-        <div className="flex flex-col gap-2 border-b pb-2">
+        <div className="flex flex-col gap-2">
           {head}
           {switcher}
         </div>
-        <div ref={headingRef} className="flex-1 pt-8 [&_[data-slot=section-heading]]:outline-none" aria-live="polite">
+        <div ref={headingRef} className="flex-1 pt-10 [&_[data-slot=section-heading]]:outline-none" aria-live="polite">
           <SectionHeading n={page + 1} title={section.title} lang={section.lang} mark={markFor(section)} tabIndex={-1} />
           <div className={body}>{section.content}</div>
           {page === sections.length - 1 && end && <div className="mt-12">{end}</div>}
         </div>
-        <nav aria-label={labels.pages} className="mt-8 flex items-center justify-between gap-3 border-t py-5">
+        <nav aria-label={labels.pages} className="mt-10 flex items-center justify-between gap-3 border-t py-5 [&_[data-slot=button]]:h-10 [&_[data-slot=button]]:px-4">
           <div className="flex-1">
             {page > 0 && (
               <Button variant="outline" onClick={() => setPage(page - 1)} aria-label={`${labels.previous}: ${sections[page - 1].title}`}>
@@ -295,21 +295,65 @@ function SectionReader({
 }
 
 // SectionReaderHead: the compact head Pages and Grid show in place of the
-// intro: a 48 square of the lesson's picture (Halftone Field in the brand
-// from seed), the eyebrow and the title.
+// intro: a 48 square of the lesson's picture (Scene in the brand from
+// seed), the eyebrow and the title.
 
 function SectionReaderHead({ seed, eyebrow, title }: { seed: string; eyebrow?: React.ReactNode; title: React.ReactNode }) {
   return (
     <div data-slot="section-reader-head" className="flex items-center gap-3">
-      <div aria-hidden="true" className="relative size-12 shrink-0 overflow-hidden rounded-lg [--field-ink:var(--primary)] [--field-paper:color-mix(in_oklab,var(--primary)_80%,var(--background))]">
-        <HalftoneField seed={seed} speed={0} className="absolute inset-0" />
-      </div>
+      <Scene seed={seed} aria-hidden="true" className="size-12 shrink-0 rounded-lg" />
       <div className="flex min-w-0 flex-col">
-        {eyebrow && <p className="text-xs font-medium text-muted-foreground">{eyebrow}</p>}
-        <p className="truncate text-sm font-medium text-foreground">{title}</p>
+        {eyebrow && <p className="text-sm text-muted-foreground">{eyebrow}</p>}
+        <p className="truncate text-base font-medium text-foreground">{title}</p>
       </div>
     </div>
   )
 }
 
-export { SectionReader, SectionReaderHead, SectionHeading, sectionReaderLabels, type SectionReaderView, type SectionReaderSection }
+// SectionReaderContents: the sections as a quiet list for a page's side
+// column (Course Frame's rail): the current one on a 2px brand rule in
+// medium, the rest on a hairline rule; a line under it (time left). Each
+// row is a link to its section's id.
+function SectionReaderContents({
+  title,
+  items,
+  current,
+  foot,
+  className,
+}: {
+  title: React.ReactNode
+  // href: a place of its own (a course's pages); without it, the section's anchor.
+  items: { id: string; title: string; lang?: string; href?: string }[]
+  current?: string
+  foot?: React.ReactNode
+  className?: string
+}) {
+  return (
+    <nav data-slot="section-reader-contents" aria-label={typeof title === "string" ? title : undefined} className={cn("flex flex-col", className)}>
+      <p className="text-xs text-muted-foreground">{title}</p>
+      <ol className="mt-3 flex flex-col">
+        {items.map((item) => {
+          const on = item.id === current
+          return (
+            <li key={item.id}>
+              <a
+                href={item.href ?? `#${item.id}`}
+                lang={item.lang}
+                aria-current={on ? "location" : undefined}
+                className={cn(
+                  "block border-s-2 py-1.5 ps-3 text-sm outline-none transition-colors duration-quick focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
+                  on ? "border-primary font-medium text-foreground" : "border-border text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {item.title}
+              </a>
+            </li>
+          )
+        })}
+      </ol>
+      {foot && <p className="mt-4 text-xs text-muted-foreground tabular-nums">{foot}</p>}
+    </nav>
+  )
+}
+
+export { SectionReader, SectionReaderContents, SectionReaderHead, SectionHeading, sectionReaderLabels, type SectionReaderView, type SectionReaderSection }

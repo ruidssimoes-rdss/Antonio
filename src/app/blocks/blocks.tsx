@@ -102,6 +102,8 @@ type Block = {
   // States the stage's toolbar switches between, first is the default.
   states?: { value: string; label: string }[]
   use: string[]
+  // Shown in the sample brand (the Maré teal), as an app on António would be.
+  brand?: boolean
 }
 
 // The four starters first: bare App screens with no domain in them, to
@@ -589,29 +591,28 @@ const blocks: Block[] = [
   },
   {
     slug: "long-read",
+    brand: true,
     group: "App",
     name: "Long read",
     icon: BookOpenIcon,
-    description: "A long read in a calm frame, cut into pages as a book is.",
+    description: "A long read on the lesson's page: scroll, pages or grid.",
     file: "src/components/blocks/long-read.tsx",
     Block: LongReadBlock as ComponentType<BlockProps>,
     states: [
-      { value: "book", label: "Book" },
-      { value: "page", label: "One page" },
       { value: "scroll", label: "Scroll" },
-      { value: "search", label: "Search" },
+      { value: "pages", label: "Pages" },
       { value: "grid", label: "Grid" },
-      { value: "focus", label: "Focus" },
+      { value: "search", label: "Search" },
     ],
     use: [
-      "Parts: Paged Reader with one flow of text that it cuts into pages and its folio as one Toolbar at the foot (Home, search; arrows, strip and count; grid, Options, theme, Focus). ReaderOpener at the start (cover, mark, title, meta, tags), ReaderNext at the end (two actions, what comes next). Search, or Cmd+K, opens ReaderSearch just above the toolbar: This book (the sections with their pages, the other chapters) or All books, filtered as you type.",
-      "Focus leaves only the pages and a line of progress; the toolbar comes back for a moment when the pointer moves.",
-      "A chapter, a lesson, a handbook or an article read like a book, not a web page.",
-      "Write the read once; the reader cuts it to fit the window and cuts again when the window or the view changes.",
+      "Parts: Course Frame with the contents in a rail from 1024, an Intro Card in its page look, Section Reader (Scroll, Pages, Grid) with ReaderSection, ReaderTable and the two Notes, ReaderNext at the end. Search, or Cmd+K, opens a Command dialog: this chapter's sections, then the other chapters.",
+      "The same page as a lesson: body at 17 on 28 in ink, sections numbered at 24, no toolbar at the foot and no book spread.",
+      "A chapter, a handbook or an article read at length.",
     ],
   },
   {
     slug: "course-home",
+    brand: true,
     group: "App",
     name: "Course home",
     icon: HomeIcon,
@@ -623,13 +624,14 @@ const blocks: Block[] = [
       { value: "sidebar", label: "With sidebar" }
     ],
     use: [
-      "Parts: Course Frame, an Intro Card with the level's progress on its picture and Continue, the chapters as a Course Outline, Word Cards due for review.",
+      "Parts: Course Frame with the brand in its top row and the course's places in a rail from 1024, an Intro Card in its page look with the level's progress on its picture and Continue, the chapters as a Course Outline, Word Cards due for review.",
       "The first page of a course, a programme or a level.",
       "Without a sidebar the page has only a quiet top row; with one, the same content sits in App Shell's sidebar look."
     ],
   },
   {
     slug: "chapter",
+    brand: true,
     group: "App",
     name: "Chapter",
     icon: ListViewIcon,
@@ -641,12 +643,13 @@ const blocks: Block[] = [
       { value: "sidebar", label: "With sidebar" }
     ],
     use: [
-      "Parts: Course Frame, an Intro Card with the chapter's progress and two actions, the lessons as a Course Outline, what comes next from Reader.",
+      "Parts: Course Frame with the level's chapters in a rail from 1024, an Intro Card in its page look with the chapter's progress and two actions, the lessons as a Course Outline, a Note on what opens the check, what comes next from Reader.",
       "Any part of a course with steps in it: a chapter, a module, a unit."
     ],
   },
   {
     slug: "lesson",
+    brand: true,
     group: "App",
     name: "Lesson",
     icon: BookOpenIcon,
@@ -660,13 +663,14 @@ const blocks: Block[] = [
       { value: "sidebar", label: "With sidebar" }
     ],
     use: [
-      "Parts: Course Frame, an Intro Card wider than the text, Section Reader (Scroll, Pages, Grid) with Prose, the two Alert notes, a Prose table and Word Cards, and Reader's next list at the end.",
+      "Parts: Course Frame with the lesson's contents in a rail from 1024, an Intro Card in its page look, Section Reader (Scroll, Pages, Grid) with Prose in its book size, the two Notes (Good to know, Watch out), a table and Word Cards, and Reader's next list at the end.",
       "No toolbar and no book spread: the view switch sits under the opening and sticks to the top. Pages show one section each, so a heading never strands at a page's foot.",
       "A lesson, a guide or any read in sections."
     ],
   },
   {
     slug: "practice",
+    brand: true,
     group: "App",
     name: "Practice",
     icon: PencilIcon,
@@ -679,13 +683,14 @@ const blocks: Block[] = [
       { value: "sidebar", label: "With sidebar" }
     ],
     use: [
-      "Parts: Course Frame with a Toolbar at the foot (End, the score so far, listen), a Question List: answered questions folded with a tick or a cross, the open one with a fill the gap, the ones to come dimmed.",
+      "Parts: Course Frame, a Course Heading at task size, a Question List with one dash per question in its sticky row: answered questions folded with a disc, the open one with Question Choice rows and its tinted feedback, the ones to come dimmed. No toolbar.",
       "The Language state shows a language course's kinds: write it (Answer Field), reply to a line (Answer Scene and Answer Field), listen and write (Listen Player) and build the sentence (Word Tiles).",
       "Practice after a lesson, a quiz, a check for understanding."
     ],
   },
   {
     slug: "exam",
+    brand: true,
     group: "App",
     name: "Exam",
     icon: FileTextIcon,
@@ -697,12 +702,14 @@ const blocks: Block[] = [
       { value: "sidebar", label: "With sidebar" }
     ],
     use: [
-      "Parts: Course Frame with a Toolbar at the foot (Leave, the time left, marked questions, Hand in), Exam Parts: the part handed in folded, the current one with its text as a paper card and its questions with the rest folded, the next one locked.",
+      "Parts: Course Frame, a Course Heading at task size, a sticky Question List head (the part, one dash per question, the Timer, Hand in part), Exam Parts: the part handed in folded with a disc, the current one with its text as a paper card and its questions with the rest folded, the next one locked. No toolbar.",
+      "On a phone Hand in leaves the sticky row and sits at the end of the part.",
       "A timed test in parts, where reading ahead is not wanted."
     ],
   },
   {
     slug: "results",
+    brand: true,
     group: "App",
     name: "Results",
     icon: CheckIcon,
@@ -715,12 +722,13 @@ const blocks: Block[] = [
       { value: "sidebar", label: "With sidebar" }
     ],
     use: [
-      "Parts: Course Frame, an Intro Card with the score on its picture (figure, Progress, Stat Row) and what went well, two actions, then every answer folded (open one to see why) or each part with its score.",
+      "Parts: Course Frame, an Intro Card in its page look with the score on its picture (figure, Progress, Stat Row) and two actions, two Notes (what went well, what to look at again), then every answer folded (open one to see why) or each part with its score.",
       "The page after any test, quiz or check."
     ],
   },
   {
     slug: "verb-forms",
+    brand: true,
     group: "App",
     name: "Verb forms",
     icon: TypeIcon,
@@ -732,12 +740,13 @@ const blocks: Block[] = [
       { value: "sidebar", label: "With sidebar" }
     ],
     use: [
-      "Parts: Course Frame, the verb's head with listen, a Forms Table (all tenses side by side where there is room, one tense at a time on a phone), a Good to know Alert and a Sentence List.",
+      "Parts: Course Frame, the verb's head with listen, a Forms Table (all tenses side by side where there is room, one tense at a time on a phone), a Good to know Note and a Sentence List.",
       "A grammar reference page: conjugations, declensions, any word with many forms."
     ],
   },
   {
     slug: "words",
+    brand: true,
     group: "App",
     name: "Words",
     icon: LibraryIcon,
@@ -755,6 +764,7 @@ const blocks: Block[] = [
   },
   {
     slug: "word",
+    brand: true,
     group: "App",
     name: "Word",
     icon: WavesIcon,
@@ -766,12 +776,13 @@ const blocks: Block[] = [
       { value: "sidebar", label: "With sidebar" }
     ],
     use: [
-      "Parts: Course Frame, an Intro Card with the word on its picture and the meaning as the title, a Sentence List and a Word List of the words that go with it.",
+      "Parts: Course Frame with the set's words in a rail from 1024, an Intro Card in its page look without a picture (the word as the title with listen, the meaning as the lead, how to say it and the plural), a Good to know Note, a Sentence List and a Word List of the words that go with it.",
       "A dictionary entry or a glossary term in a course."
     ],
   },
   {
     slug: "flashcards",
+    brand: true,
     group: "App",
     name: "Flashcards",
     icon: RotateCwIcon,
@@ -784,7 +795,7 @@ const blocks: Block[] = [
       { value: "sidebar", label: "With sidebar" }
     ],
     use: [
-      "Parts: Course Frame with a Toolbar at the foot (Show meaning; then Again, Hard, Got it), a head with End and Progress, the Flashcard on its pile.",
+      "Parts: Course Frame, a head with End and Progress, the Flashcard (the word on a paper card floating on its picture), then the answers 48 tall across the column (Show meaning; then Again, Hard, Got it). No toolbar.",
       "Spaced review of words, terms or facts."
     ],
   },

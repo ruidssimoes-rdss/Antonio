@@ -4,8 +4,7 @@ import * as React from "react"
 import { cn } from "cn"
 
 import { ChapterBlock } from "@/components/blocks/chapter"
-import { CircleHelpIcon, InfoIcon, TypeIcon, WavesIcon } from "@/components/icons"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { ArrowRightIcon, CircleHelpIcon, TypeIcon, WavesIcon } from "@/components/icons"
 import { AnswerField, AnswerScene } from "@/components/ui/answer-field"
 import { Button } from "@/components/ui/button"
 import { CardContent, CardHeader } from "@/components/ui/card"
@@ -15,8 +14,10 @@ import { Flashcard } from "@/components/ui/flashcard"
 import { FormsTable } from "@/components/ui/forms-table"
 import { IntroCard, IntroCardFloat } from "@/components/ui/intro-card"
 import { ListenPlayer } from "@/components/ui/listen-player"
+import { Note } from "@/components/ui/note"
 import { Prose } from "@/components/ui/prose"
-import { Question, QuestionFeedback, QuestionGap, QuestionList } from "@/components/ui/question"
+import { Question, QuestionChoice, QuestionFeedback, QuestionGap, QuestionList, QuestionPrompt } from "@/components/ui/question"
+import { Scene } from "@/components/ui/scene"
 import { SectionReader } from "@/components/ui/section-reader"
 import { StatRow } from "@/components/ui/stat-row"
 import { Text } from "@/components/ui/text"
@@ -65,17 +66,15 @@ const lessonFigures = [
 function IntroCardDemo() {
   return (
     <>
-      <Row label="A Key points">
-        <Brand className="max-w-200">
+      <Row label="A Page: figures on the picture, key points">
+        <Brand className="max-w-170">
           <IntroCard
             titleAs="h2"
-            icon={<WavesIcon />}
             eyebrow="Lesson 3.3 · Chapter 3"
             title="Where the peak breaks"
             description="Find the spot where each wave breaks first, so you catch it instead of being caught by it."
             aside={
               <IntroCardFloat>
-                <CardHeader><Text variant="eyebrow">In this lesson</Text></CardHeader>
                 <CardContent><StatRow items={lessonFigures} /></CardContent>
               </IntroCardFloat>
             }
@@ -86,11 +85,10 @@ function IntroCardDemo() {
           />
         </Brand>
       </Row>
-      <Row label="B Actions">
-        <Brand className="max-w-200">
+      <Row label="B Page: actions">
+        <Brand className="max-w-170">
           <IntroCard
             titleAs="h2"
-            icon={<WavesIcon />}
             eyebrow="Chapter 3 of 6"
             title="Reading the waves"
             description="Where waves break, when they come, and which water to stay out of."
@@ -98,11 +96,11 @@ function IntroCardDemo() {
           />
         </Brand>
       </Row>
-      <Row label="C Points and actions">
-        <Brand className="max-w-200">
+      <Row label="C Page without a picture: points and actions">
+        <Brand className="max-w-170">
           <IntroCard
             titleAs="h2"
-            icon={<WavesIcon />}
+            media={false}
             eyebrow="Lesson 2.1 · Chapter 2"
             title="At the beach"
             description="Ask the time, say where you are going and read the tide."
@@ -112,6 +110,47 @@ function IntroCardDemo() {
             ]}
             actions={<Button>Start the lesson</Button>}
           />
+        </Brand>
+      </Row>
+      <Row label="D Card: the earlier look">
+        <Brand className="max-w-200">
+          <IntroCard
+            look="card"
+            titleAs="h2"
+            icon={<WavesIcon />}
+            eyebrow="Chapter 3 of 6"
+            title="Reading the waves"
+            description="Where waves break, when they come, and which water to stay out of."
+            actions={<Button>Continue lesson 3.3</Button>}
+          />
+        </Brand>
+      </Row>
+    </>
+  )
+}
+
+function NoteDemo() {
+  return (
+    <Row label="A Info, warning, success, destructive">
+      <Brand className="flex flex-col gap-4">
+        <Note kind="info" title="Good to know">Peaks move with the tide. A spot that works at low tide can be empty two hours later.</Note>
+        <Note kind="warning" title="Watch out">Never sit right on the peak in your first weeks. That is where the lip lands.</Note>
+        <Note kind="success" title="You have this">Three clean pop ups in a row. Try the white water next.</Note>
+        <Note kind="destructive" title="Stay out">Red flag today: the rip by the rocks is running.</Note>
+      </Brand>
+    </Row>
+  )
+}
+
+function SceneDemo() {
+  return (
+    <>
+      <Row label="A Wide, as a cover">
+        <Brand className="max-w-170"><Scene seed="Where the peak breaks" className="aspect-[2/1] rounded-2xl" /></Brand>
+      </Row>
+      <Row label="B Each seed draws its own">
+        <Brand className="grid max-w-170 grid-cols-3 gap-3">
+          {["Safety first", "Your board", "Reading the waves"].map((seed) => <Scene key={seed} seed={seed} className="aspect-square rounded-xl" />)}
         </Brand>
       </Row>
     </>
@@ -136,9 +175,9 @@ function QuestionDemo() {
   const [checked, setChecked] = React.useState(false)
   return (
     <>
-      <Row label="A Practice: upcoming shown">
+      <Row label="A Practice: dashes, upcoming shown">
         <Brand>
-          <QuestionList title="Practice · Where the peak breaks" value={40} count="2 of 4" sticky={false}>
+          <QuestionList marks={["right", "open", "todo"]} count="1 of 3" sticky={false}>
             <Question n={1} kind="Choose" state="answered" result="right" prompt="Where does a wave break first?" answer="The peak">
               <QuestionFeedback result="right" title="Right.">The peak is where white water first shows.</QuestionFeedback>
             </Question>
@@ -154,6 +193,18 @@ function QuestionDemo() {
               )}
             </Question>
             <Question n={3} kind="Choose" state="waiting" prompt="Which break peaks in the same spot every time?" />
+          </QuestionList>
+        </Brand>
+      </Row>
+      <Row label="C Choose one, checked">
+        <Brand>
+          <QuestionList>
+            <Question n={1} kind="Choose one" state="open">
+              <QuestionPrompt>When do the waves break first at low tide?</QuestionPrompt>
+              <QuestionChoice choices={["Right at the water's edge", "On the sand bar, about 80 metres out", "Only when the tide is rising"]} value={0} checked answer={1} />
+              <QuestionFeedback result="wrong" title="Not quite.">At low tide the sand bar is close to the surface, so waves trip on it first.</QuestionFeedback>
+              <Button className="h-11 self-start px-5 text-[length:var(--text-touch)] leading-(--text-touch--line-height)">Next question<ArrowRightIcon data-icon="inline-end" /></Button>
+            </Question>
           </QuestionList>
         </Brand>
       </Row>
@@ -194,16 +245,12 @@ function ExamPartDemo() {
 }
 
 const readerSections = [
-  { id: "what", title: "What the peak is", content: <Prose className="text-muted-foreground"><p>Every wave breaks first at one point, the peak, and then peels away to one or both sides.</p></Prose> },
+  { id: "what", title: "What the peak is", content: <Prose size="book"><p>Every wave breaks first at one point, the peak, and then peels away to one or both sides.</p></Prose> },
   {
     id: "find",
     title: "How to find it",
     content: (
-      <Alert>
-        <InfoIcon />
-        <AlertTitle>Good to know</AlertTitle>
-        <AlertDescription>Peaks move with the tide.</AlertDescription>
-      </Alert>
+      <Note kind="info" title="Good to know">Peaks move with the tide.</Note>
     ),
   },
   { id: "words", title: "Words from this lesson", content: <div className="grid gap-3 sm:grid-cols-2"><WordCard term="o pico" meaning="the peak" /><WordCard term="a série" meaning="the set" /></div> },
@@ -392,7 +439,9 @@ export {
   FormsTableDemo,
   IntroCardDemo,
   ListenPlayerDemo,
+  NoteDemo,
   QuestionDemo,
+  SceneDemo,
   SectionReaderDemo,
   StatRowDemo,
   TimerDemo,

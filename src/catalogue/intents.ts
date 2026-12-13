@@ -210,7 +210,7 @@ const intents: Record<string, Intents> = {
   "piece/course-frame": { intents: ["frame for course screens with or without a sidebar"] },
   "piece/intro-card": { intents: ["open a lesson or chapter with a wide cover card", "lesson intro card with key points"] },
   "piece/stat-row": { intents: ["a few figures with labels in a row"] },
-  "piece/question": { intents: ["quiz questions on one scrolling page", "fill the gap question with word choices"] },
+  "piece/question": { intents: ["quiz questions on one scrolling page", "fill the gap question with word choices", "multiple choice question with lettered rows"] },
   "piece/exam-part": { intents: ["exam split into parts with a reading passage"] },
   "piece/section-reader": { intents: ["read a lesson as scroll pages or grid"] },
   "piece/word-card": { intents: ["vocabulary word with meaning and listen button"] },
@@ -222,6 +222,11 @@ const intents: Record<string, Intents> = {
   "piece/listen-player": { intents: ["play a short audio clip to listen and write"] },
   "piece/word-tiles": { intents: ["build a sentence from word tiles"] },
   "piece/timer": { intents: ["show the time left on a timed test"] },
+  "piece/note": {
+    intents: ["good to know note in a lesson", "watch out note beside the text", "tinted callout in a read"],
+    notFor: [{ when: "it reports a problem with the page or a form", signals: ["error", "failed", "problem", "form"], use: "alert" }],
+  },
+  "piece/scene": { intents: ["a drawn cover picture in the brand colour", "placeholder picture for a lesson or chapter"] },
 
   // Conversation
   "piece/message": { intents: ["show a chat message", "one turn in a conversation"] },

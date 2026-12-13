@@ -2036,8 +2036,10 @@
       "back",
       "bar",
       "barLabel",
+      "brand",
       "children",
       "className",
+      "rail",
       "sidebar",
       "tools",
       "width"
@@ -2049,6 +2051,7 @@
       "eyebrow",
       "lang",
       "line",
+      "size",
       "title"
     ],
     "CourseSection": [
@@ -2060,7 +2063,8 @@
   "course-outline.tsx": {
     "CourseOutline": [
       "doneLabel",
-      "items"
+      "items",
+      "lockedLabel"
     ],
     "CourseOutlineItem": null
   },
@@ -2564,6 +2568,7 @@
   },
   "exam-part.tsx": {
     "ExamPart": [
+      "foot",
       "labels",
       "line",
       "n",
@@ -2987,6 +2992,7 @@
   "intro-card.tsx": {
     "IntroCard": [
       "actions",
+      "after",
       "aside",
       "breakout",
       "description",
@@ -3001,7 +3007,8 @@
       "selected",
       "size",
       "title",
-      "titleAs"
+      "titleAs",
+      "titleLang"
     ],
     "IntroCardFloat": [
       "look",
@@ -3442,6 +3449,14 @@
     ],
     "navigationMenuTriggerStyle": null
   },
+  "note.tsx": {
+    "Note": [
+      "icon",
+      "kind",
+      "title"
+    ],
+    "NoteKind": null
+  },
   "notification-inbox.tsx": {
     "Notification": null,
     "NotificationInbox": [
@@ -3808,6 +3823,21 @@
       "result",
       "state"
     ],
+    "QuestionChoice": [
+      "answer",
+      "checked",
+      "choices",
+      "className",
+      "labels",
+      "name",
+      "onValueChange",
+      "value"
+    ],
+    "QuestionDisc": [
+      "className",
+      "label",
+      "result"
+    ],
     "QuestionFeedback": [
       "children",
       "result",
@@ -3825,11 +3855,18 @@
     ],
     "QuestionList": [
       "count",
+      "end",
+      "marks",
       "sticky",
       "title",
       "upcoming",
       "value"
     ],
+    "QuestionMark": null,
+    "QuestionMarks": [
+      "marks"
+    ],
+    "QuestionPrompt": [],
     "QuestionUpcoming": null
   },
   "questionnaire.tsx": {
@@ -4039,6 +4076,11 @@
       "value"
     ]
   },
+  "scene.tsx": {
+    "Scene": [
+      "seed"
+    ]
+  },
   "screen-stage.tsx": {
     "ScreenStage": [
       "alt",
@@ -4136,6 +4178,13 @@
       "sections",
       "tools",
       "view"
+    ],
+    "SectionReaderContents": [
+      "className",
+      "current",
+      "foot",
+      "items",
+      "title"
     ],
     "SectionReaderHead": [
       "eyebrow",

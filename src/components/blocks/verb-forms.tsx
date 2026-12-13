@@ -2,10 +2,10 @@
 
 import * as React from "react"
 
-import { BookOpenIcon, FileTextIcon, HomeIcon, InfoIcon, LibraryIcon, PencilIcon, SearchIcon, TypeIcon, VolumeIcon, WavesIcon } from "@/components/icons"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { BookOpenIcon, FileTextIcon, HomeIcon, LibraryIcon, PencilIcon, SearchIcon, TypeIcon, VolumeIcon, WavesIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { CourseFrame, CourseHeading, CourseSection, type CourseFrameSidebar } from "@/components/ui/course-frame"
+import { Note } from "@/components/ui/note"
 import { FormsTable } from "@/components/ui/forms-table"
 import { SentenceList } from "@/components/ui/word-list"
 
@@ -51,15 +51,13 @@ function VerbFormsBlock({ state = "forms" }: { state?: string }) {
           eyebrow="Library · Verbs · Regular -ar"
           title="remar"
           lang="pt-PT"
-          after={<Button variant="ghost" size="icon" aria-label="Listen to remar"><VolumeIcon /></Button>}
+          after={<Button variant="outline" size="icon-xl" aria-label="Listen to remar"><VolumeIcon /></Button>}
           line="to paddle · regular, like falar and nadar"
         />
         <FormsTable label="remar in four tenses" persons={persons} sets={sets} stem="rem" onListen={() => {}} />
-        <Alert>
-          <InfoIcon />
-          <AlertTitle>Good to know</AlertTitle>
-          <AlertDescription>In Portugal, nós remámos (past) takes an accent so it does not read as nós remamos (present).</AlertDescription>
-        </Alert>
+        <Note kind="info" title="Good to know">
+          In Portugal, nós remámos (past) takes an accent so it does not read as nós remamos (present).
+        </Note>
         <CourseSection title="In a sentence">
           <SentenceList
             onListen={() => {}}

@@ -8,16 +8,19 @@ import { Button } from "@/components/ui/button"
 import { CardContent, CardHeader } from "@/components/ui/card"
 import { CourseFrame, CourseSection, type CourseFrameSidebar } from "@/components/ui/course-frame"
 import { CourseOutline, type CourseOutlineItem } from "@/components/ui/course-outline"
+import { SectionReaderContents } from "@/components/ui/section-reader"
 import { IntroCard, IntroCardFloat } from "@/components/ui/intro-card"
 import { Progress } from "@/components/ui/progress"
 import { StatRow } from "@/components/ui/stat-row"
 import { Text } from "@/components/ui/text"
 import { WordCard } from "@/components/ui/word-card"
 
-// Course home: where a learner lands. The Intro Card greets them with the
-// level's progress and figures on the picture and the lesson to pick up as
-// its action. Then the chapters as a Course Outline (done, current with
-// its Progress, the rest to come, the exam locked) and a few words due for
+// Course home: where a learner lands. The app's mark tops it; the Intro
+// Card's page look greets them (the title at 44, the level's progress and
+// figures on a paper card floating on the picture, the lesson to pick up as
+// its action). From 1024 the course's places sit in a rail beside it. Then
+// the chapters as a Course Outline (done with a disc, current with its
+// Progress, the rest to come, the exam locked) and a few words due for
 // review as Word Cards. The sidebar state shows it in Course Frame's
 // sidebar, Home in the nav.
 
@@ -56,12 +59,19 @@ function CourseHomeBlock({ state = "home" }: { state?: string }) {
   return (
     <CourseFrame
       sidebar={state === "sidebar" ? sidebar : undefined}
+      brand={sidebar.brand}
+      rail={
+        <SectionReaderContents
+          title="Course"
+          items={sidebar.nav.map((n) => ({ id: n.label, title: n.label, href: "#" }))}
+          current="Home"
+          foot="Level 1 · Beginner"
+        />
+      }
       tools={<Button variant="ghost" size="icon" aria-label="Search"><SearchIcon /></Button>}
     >
-      <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-14">
         <IntroCard
-          breakout
-          icon={<WavesIcon />}
           eyebrow="Surf school · Level 1"
           title="Good morning, Inês"
           description="Day 4 in a row. Twelve minutes left in Where the peak breaks."
@@ -69,8 +79,8 @@ function CourseHomeBlock({ state = "home" }: { state?: string }) {
           aside={
             <IntroCardFloat>
               <CardHeader><Text variant="eyebrow">Level 1</Text></CardHeader>
-              <CardContent className="flex flex-col gap-3">
-                <Progress value={38} aria-label="Level done"><Text variant="small">11 of 29 lessons</Text></Progress>
+              <CardContent className="flex flex-col gap-4">
+                <Progress value={38} aria-label="Level done"><Text variant="strong">11 of 29 lessons</Text></Progress>
                 <StatRow items={[{ value: "4 days", label: "in a row" }, { value: "48", label: "words" }]} />
               </CardContent>
             </IntroCardFloat>
@@ -85,7 +95,7 @@ function CourseHomeBlock({ state = "home" }: { state?: string }) {
         <CourseSection title="Chapters" note="6 · 2 done">
           <CourseOutline items={chapters} />
         </CourseSection>
-        <CourseSection title="Words to review" action={<Button variant="ghost" size="sm">Review all</Button>}>
+        <CourseSection title="Words to review" action={<Button variant="ghost" className="h-9">Review all</Button>}>
           <div className="grid gap-3 sm:grid-cols-2">
             {due.map((w) => <WordCard key={w.term} term={w.term} meaning={w.meaning} onListen={() => {}} />)}
           </div>

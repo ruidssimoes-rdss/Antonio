@@ -2,21 +2,23 @@
 
 import * as React from "react"
 
-import { ArrowRightIcon, BookOpenIcon, CheckIcon, FileTextIcon, HomeIcon, LibraryIcon, PencilIcon, RotateCwIcon, TypeIcon, WavesIcon } from "@/components/icons"
+import { ArrowRightIcon, BookOpenIcon, FileTextIcon, HomeIcon, LibraryIcon, PencilIcon, RotateCwIcon, TypeIcon, WavesIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { CourseFrame, CourseSection, type CourseFrameSidebar } from "@/components/ui/course-frame"
 import { ExamScoreList, type ExamScore } from "@/components/ui/exam-part"
 import { IntroCard, IntroCardScore } from "@/components/ui/intro-card"
+import { Note } from "@/components/ui/note"
 import { Question, QuestionFeedback, QuestionList } from "@/components/ui/question"
 
 // Results: the end of a practice or an exam, in the lesson's own opening
-// look. An Intro Card carries the score on its picture (a paper card with
-// the figure at 30, a Progress line and two more figures), the verdict as
-// its title and what went well and what to look at again. Then two actions
-// and the detail: every answer folded to a line (open one to see why), or
-// for an exam each part with its Progress and score, and the part still
-// being marked as Waiting. The sidebar state shows it in Course Frame's
-// sidebar.
+// look. The Intro Card's page look carries the verdict as its title at 44
+// and the score on its picture (a paper card with the figure at 40, a
+// Progress line and two more figures), then two actions. Two Notes side by
+// side say what went well (info) and what to look at again (warning). Then
+// the detail: every answer folded to a line with its disc (open one to see
+// why), or for an exam each part with its Progress and score, and the part
+// still being marked as Waiting. The sidebar state shows it in Course
+// Frame's sidebar.
 
 const sidebar: CourseFrameSidebar = {
   brand: { name: "Maré", logo: <WavesIcon /> },
@@ -54,44 +56,39 @@ function ResultsBlock({ state = "practice" }: { state?: string }) {
   const exam = state === "exam"
   return (
     <CourseFrame sidebar={state === "sidebar" ? sidebar : undefined} back={{ label: exam ? "Level 1" : "Lesson 3.3", href: "#" }}>
-      <div className="flex flex-col gap-10">
-        {exam ? (
+      <div className="flex flex-col gap-14">
+        <div className="flex flex-col gap-10">
           <IntroCard
-            breakout
-            icon={<CheckIcon />}
-            eyebrow="Level 1 water check"
-            title="You passed"
-            description="Two parts marked. Writing comes back from your teacher by Tuesday."
-            aside={<IntroCardScore label="So far" score="88%" value={88} items={[{ value: "14 of 16", label: "right" }, { value: "70%", label: "to pass" }]} />}
-            points={[
-              { title: "Strongest", text: "Listening: 9 of 10, only the tide times slipped." },
-              { title: "Next", text: "Level 2 opens once Writing is marked." },
-            ]}
+            eyebrow={exam ? "Level 1 water check" : "Practice · Lesson 3.3"}
+            title={exam ? "You passed" : "Good session"}
+            description={exam ? "Two parts marked. Writing comes back from your teacher by Tuesday." : "Six right first time. Two to look at again before the chapter check."}
+            aside={
+              exam ? (
+                <IntroCardScore label="So far" score="88%" value={88} items={[{ value: "14 of 16", label: "right" }, { value: "70%", label: "to pass" }]} />
+              ) : (
+                <IntroCardScore label="Your score" score="6 of 8" value={75} items={[{ value: "4 min", label: "taken" }, { value: "3", label: "words learnt" }]} />
+              )
+            }
+            actions={
+              <>
+                <Button><RotateCwIcon />{exam ? "Review your answers" : "Practise the 2 again"}</Button>
+                <Button variant="outline">{exam ? "Back to the course" : "Next: Rips and currents"}<ArrowRightIcon data-icon="inline-end" /></Button>
+              </>
+            }
           />
-        ) : (
-          <IntroCard
-            breakout
-            icon={<CheckIcon />}
-            eyebrow="Practice · Lesson 3.3"
-            title="Good session"
-            description="Six right first time. Two to look at again before the chapter check."
-            aside={<IntroCardScore label="Your score" score="6 of 8" value={75} items={[{ value: "4 min", label: "taken" }, { value: "3", label: "words learnt" }]} />}
-            points={[
-              { title: "Got right", text: "Finding the peak, the lull, and the order to paddle out." },
-              { title: "Look again", text: "Matching the words, and which break peaks in one spot." },
-            ]}
-          />
-        )}
-        <div className="flex flex-wrap gap-2">
-          <Button><RotateCwIcon />{exam ? "Review your answers" : "Practise the 2 again"}</Button>
-          <Button variant="outline">{exam ? "Back to the course" : "Next: Rips and currents"}<ArrowRightIcon data-icon="inline-end" /></Button>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Note kind="info" title={exam ? "Strongest" : "Got right"}>
+              {exam ? "Listening: 9 of 10, only the tide times slipped." : "Finding the peak, the lull, and the order to paddle out."}
+            </Note>
+            <Note kind="warning" title="Look again">Matching the words, and which break peaks in one spot.</Note>
+          </div>
         </div>
         {exam ? (
-          <CourseSection title="By part">
+          <CourseSection title="By part" note="3 parts">
             <ExamScoreList parts={parts} />
           </CourseSection>
         ) : (
-          <CourseSection title="Your answers" note="Open one to see why">
+          <CourseSection title="Your answers" note="6 of 8 right">
             <QuestionList>
               {answers.map((a, at) => (
                 <Question key={a.prompt} n={at + 1} kind="" state="answered" result={a.right ? "right" : "wrong"} prompt={a.prompt} answer={a.answer}>

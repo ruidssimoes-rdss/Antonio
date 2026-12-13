@@ -1185,7 +1185,7 @@
     },
     {
      "name": "size",
-     "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\"",
+     "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"xl\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | \"icon-xl\"",
      "required": false,
      "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
@@ -2420,6 +2420,12 @@
      "description": ""
     },
     {
+     "name": "brand",
+     "type": "AppShellBrand",
+     "required": false,
+     "description": "Without back: the app's mark and name at the top row's start (a home screen)."
+    },
+    {
      "name": "tools",
      "type": "React.ReactNode",
      "required": false,
@@ -2444,6 +2450,12 @@
      "required": false,
      "description": "",
      "default": "\"text\""
+    },
+    {
+     "name": "rail",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Beside the text from 1024px: contents, a course's places."
     },
     {
      "name": "className",
@@ -2492,6 +2504,13 @@
      "type": "string",
      "required": false,
      "description": ""
+    },
+    {
+     "name": "size",
+     "type": "\"page\" | \"task\"",
+     "required": false,
+     "description": "Which of the piece's sizes it takes.",
+     "default": "\"page\""
     },
     {
      "name": "className",
@@ -2543,6 +2562,13 @@
      "required": false,
      "description": "",
      "default": "\"Done\""
+    },
+    {
+     "name": "lockedLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Locked\""
     }
    ],
    "also": "ComponentProps<\"ol\"> (without children)"
@@ -3621,9 +3647,15 @@
     },
     {
      "name": "passage",
-     "type": "{ title: React.ReactNode; description?: React.ReactNode; paragraphs: string[] }",
+     "type": "{ title: React.ReactNode; description?: React.ReactNode; paragraphs: string[]; lang?: string }",
      "required": false,
      "description": ""
+    },
+    {
+     "name": "foot",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Under the questions of the current part: Hand in on a phone."
     },
     {
      "name": "labels",
@@ -4809,13 +4841,13 @@
      "name": "aside",
      "type": "React.ReactNode",
      "required": false,
-     "description": "What floats on the picture: usually an IntroCardFloat."
+     "description": ""
     },
     {
      "name": "media",
      "type": "React.ReactNode",
      "required": false,
-     "description": "The picture."
+     "description": ""
     },
     {
      "name": "seed",
@@ -4836,6 +4868,13 @@
      "description": ""
     },
     {
+     "name": "look",
+     "type": "\"page\" | \"card\"",
+     "required": false,
+     "description": "",
+     "default": "\"page\""
+    },
+    {
      "name": "breakout",
      "type": "boolean",
      "required": false,
@@ -4848,9 +4887,21 @@
      "required": false,
      "description": "",
      "default": "\"h1\""
+    },
+    {
+     "name": "titleLang",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "after",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
     }
    ],
-   "also": "ComponentProps<typeof Card> (without title, children)"
+   "also": "ComponentProps<typeof Card> (without title, children, look)"
   },
   {
    "name": "IntroCardScore",
@@ -5579,6 +5630,33 @@
    "name": "NavigationMenuIndicator",
    "props": [],
    "also": "ComponentPropsWithRef<typeof NavigationMenuPrimitive.Icon>"
+  }
+ ],
+ "note": [
+  {
+   "name": "Note",
+   "props": [
+    {
+     "name": "kind",
+     "type": "NoteKind",
+     "required": false,
+     "description": "",
+     "default": "\"info\""
+    },
+    {
+     "name": "title",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The title."
+    },
+    {
+     "name": "icon",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without title)"
   }
  ],
  "notification-inbox": [
@@ -6628,7 +6706,7 @@
    "props": [
     {
      "name": "size",
-     "type": "\"default\" | \"sm\"",
+     "type": "\"default\" | \"sm\" | \"book\"",
      "required": false,
      "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
@@ -6727,6 +6805,18 @@
      "required": false,
      "description": "",
      "default": "true"
+    },
+    {
+     "name": "marks",
+     "type": "QuestionMark[]",
+     "required": false,
+     "description": "One dash per question in place of the Progress line."
+    },
+    {
+     "name": "end",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "After the count: a Timer, a Hand in button."
     }
    ],
    "also": "ComponentProps<\"section\"> (without title)"
@@ -6855,6 +6945,103 @@
      "type": "React.ReactNode",
      "required": false,
      "description": "The content."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "QuestionPrompt",
+   "props": [],
+   "also": "<p>"
+  },
+  {
+   "name": "QuestionMarks",
+   "props": [
+    {
+     "name": "marks",
+     "type": "QuestionMark[]",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "QuestionDisc",
+   "props": [
+    {
+     "name": "result",
+     "type": "\"right\" | \"almost\" | \"wrong\"",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "QuestionChoice",
+   "props": [
+    {
+     "name": "choices",
+     "type": "React.ReactNode[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "value",
+     "type": "number",
+     "required": false,
+     "description": "The index picked."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: number) => void",
+     "required": false,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "checked",
+     "type": "boolean",
+     "required": false,
+     "description": "Once checked, the right row and a wrong pick show; the rest rest.",
+     "default": "false"
+    },
+    {
+     "name": "answer",
+     "type": "number",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "{ yours: string }",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them.",
+     "default": "{ yours: \"Your answer\" }"
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "description": "The field's name in a submitted form."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
     }
    ],
    "also": ""
@@ -7242,6 +7429,21 @@
     }
    ],
    "also": "ComponentProps<\"span\"> (without children)"
+  }
+ ],
+ "scene": [
+  {
+   "name": "Scene",
+   "props": [
+    {
+     "name": "seed",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"scene\""
+    }
+   ],
+   "also": "<div>"
   }
  ],
  "screen-stage": [
@@ -7731,6 +7933,42 @@
      "type": "React.ReactNode",
      "required": true,
      "description": "The title."
+    }
+   ],
+   "also": ""
+  },
+  {
+   "name": "SectionReaderContents",
+   "props": [
+    {
+     "name": "title",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The title."
+    },
+    {
+     "name": "items",
+     "type": "{ id: string; title: string; lang?: string; href?: string }[]",
+     "required": true,
+     "description": "href: a place of its own (a course's pages); without it, the section's anchor."
+    },
+    {
+     "name": "current",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "foot",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
     }
    ],
    "also": ""

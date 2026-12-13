@@ -2,22 +2,27 @@
 
 import * as React from "react"
 
-import { BookOpenIcon, CheckIcon, ClockIcon, FileTextIcon, HomeIcon, MaximizeIcon, SearchIcon, VolumeIcon } from "@/components/icons"
+import { BookOpenIcon, CheckIcon, FileTextIcon, SearchIcon, TypeIcon, VolumeIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
-import { CommandEmpty, CommandGroup, CommandItem, CommandShortcut } from "@/components/ui/command"
-import { PagedReader, PagedReaderGridButton, PagedReaderOptions, type PagedOutline, type PagedReaderView } from "@/components/ui/paged-reader"
-import { ReaderFrame, ReaderNext, ReaderOpener, ReaderSearch, ReaderSection, ReaderTable } from "@/components/ui/reader"
-import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
-import { ThemeToggle } from "@/components/ui/theme-toggle"
-import { ToolbarButton, ToolbarSeparator } from "@/components/ui/toolbar"
+import { CardContent } from "@/components/ui/card"
+import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@/components/ui/command"
+import { CourseFrame } from "@/components/ui/course-frame"
+import { IntroCard, IntroCardFloat } from "@/components/ui/intro-card"
+import { Note } from "@/components/ui/note"
+import { ReaderNext, ReaderSection, ReaderTable } from "@/components/ui/reader"
+import { SectionReader, SectionReaderContents, SectionReaderHead, type SectionReaderSection, type SectionReaderView } from "@/components/ui/section-reader"
+import { StatRow } from "@/components/ui/stat-row"
 
-// Long read: a chapter, a lesson or an article in a calm frame. The contents button top left; the
-// grid, Options and the theme top right; Paged Reader fills the rest with
-// the read written once as a flow, which it cuts into pages that fit (and
-// cuts again when the window or the view changes). The read opens with
-// ReaderOpener and ends with ReaderNext; ReaderSection and ReaderTable
-// carry the text. Contents open on click as a floating panel, each section
-// with the page it starts on, from Paged Reader's outline.
+// Long read: a chapter, a handbook or an article, on the same page as a
+// lesson. Course Frame's quiet top row (back to the book; search and the
+// theme), the contents in a rail beside the text from 1024, the Intro
+// Card's page look to open it (the title at 44, a lead, the picture with
+// the read's figures on a floating paper card), then Section Reader: the
+// body at 17 on 28 in ink, sections numbered 01, 02 at 24, read three ways
+// (Scroll, Pages, Grid) from the sticky switch, with listen and text size
+// beside it. ReaderTable and the Notes (Good to know, Watch out) sit in the
+// text; ReaderNext closes it. Search opens as a dialog over the read: this
+// chapter's sections first, then the other chapters.
 
 type Section = { title: string; body: string[]; table?: [string, string][] | null }
 
@@ -100,62 +105,56 @@ const later = [
   { title: "After the lesson", meta: "Chapter 4 · 6 min" },
 ]
 
-const chapters = ["1 · Before the lesson", "2 · In the water", "3 · Safety", "4 · After the lesson"]
+const chapters = ["Before the lesson", "In the water", "Safety", "After the lesson"]
 const reading = 1
-// The reader's other books, with how far in each one is.
-const books = [
-  { title: "Surf school handbook", done: "40%" },
-  { title: "Board care", done: "100%" },
-  { title: "Reading the sea", done: "12%" },
-  { title: "Running a camp", done: "New" },
-]
 
-function Chapter() {
-  return (
+const id = (title: string) => title.toLowerCase().replaceAll(" ", "-")
+
+const read: SectionReaderSection[] = sections.map((section) => ({
+  id: id(section.title),
+  title: section.title,
+  content: (
     <>
-      <ReaderOpener
-        mark="2"
-        title="In the water"
-        line="The first hour with a new group"
-        meta={[
-          { icon: <BookOpenIcon />, label: "Chapter 2" },
-          { icon: <ClockIcon />, label: "14 min" },
-          { icon: <VolumeIcon />, label: "With audio" },
-        ]}
-        tags={["Instructors", "Beginners", "Lesson day"]}
-      />
-      {sections.map((section) => (
-        <ReaderSection key={section.title} title={section.title} body={section.body}>
-          {section.table && <ReaderTable rows={section.table} />}
-        </ReaderSection>
-      ))}
-      <ReaderNext
-        actions={
-          <>
-            <Button variant="outline">Listen</Button>
-            <Button>Practise</Button>
-          </>
-        }
-        title="Next in this handbook"
-        items={later}
-      />
+      <ReaderSection body={section.body}>{section.table && <ReaderTable rows={section.table} />}</ReaderSection>
+      {section.title === "The pop up" && (
+        <Note kind="warning" title="Watch out" className="mt-6">
+          Never let a student pop up on their knees first. It becomes a habit that takes weeks to undo.
+        </Note>
+      )}
+      {section.title === "Riding the white water" && (
+        <Note kind="info" title="Good to know" className="mt-6">
+          Small, broken waves are the kindest teachers. A wave still building will stall or throw the board.
+        </Note>
+      )}
     </>
+  ),
+}))
+
+function Intro() {
+  return (
+    <IntroCard
+      eyebrow="Instructor handbook · Chapter 2"
+      title="In the water"
+      description="The first hour with a new group: the sand, the pop up and the first waves."
+      aside={
+        <IntroCardFloat>
+          <CardContent>
+            <StatRow items={[{ value: "14 min", label: "to read" }, { value: "6", label: "sections" }, { value: "With", label: "audio" }, { value: "2 of 4", label: "chapters" }]} />
+          </CardContent>
+        </IntroCardFloat>
+      }
+    />
   )
 }
 
-const views: Record<string, PagedReaderView | undefined> = { book: "spread", page: "single", scroll: "continuous" }
-
-function LongReadBlock({ state = "book" }: { state?: string; onStateChange?: (state: string) => void }) {
-  const [frame, setFrame] = React.useState<HTMLDivElement | null>(null)
-  const [view, setView] = React.useState<PagedReaderView | undefined>(views[state])
-  const [shown, setShown] = React.useState<{ view: PagedReaderView; fits: boolean }>({ view: "single", fits: false })
-  const [page, setPage] = React.useState("1")
-  const [outline, setOutline] = React.useState<PagedOutline>([])
-  const [grid, setGrid] = React.useState(state === "grid")
+function LongReadBlock({ state = "scroll", onStateChange }: { state?: string; onStateChange?: (state: string) => void }) {
+  const view: SectionReaderView = state === "pages" || state === "grid" ? state : "scroll"
   const [search, setSearch] = React.useState(state === "search")
-  const [focus, setFocus] = React.useState(state === "focus")
-  const [marked, setMarked] = React.useState<string[]>([])
-  const [scope, setScope] = React.useState("book")
+  const [shownFor, setShownFor] = React.useState(state)
+  if (shownFor !== state) {
+    setShownFor(state)
+    setSearch(state === "search")
+  }
 
   // Cmd+K (Ctrl+K) opens search from anywhere in the read.
   React.useEffect(() => {
@@ -169,92 +168,69 @@ function LongReadBlock({ state = "book" }: { state?: string; onStateChange?: (st
     return () => window.removeEventListener("keydown", onKey)
   }, [])
 
-  // Each section's first page.
-  const startOf = (title: string) => outline.find((each) => each.title === title)?.page
-  const go = (id: string) => {
-    setPage(id)
-    setSearch(false)
-  }
-
   return (
-    <ReaderFrame ref={setFrame} view={shown.view} className="min-h-140">
-      <PagedReader
-        flow={<Chapter />}
-        folio="toolbar"
-        focus={focus}
-        folioStart={
-          <>
-            <ToolbarButton size="icon" aria-label="Home">
-              <HomeIcon />
-            </ToolbarButton>
-            <ToolbarSeparator />
-            <ToolbarButton size="icon" aria-label="Search and contents" onClick={() => setSearch(!search)}>
-              <SearchIcon />
-            </ToolbarButton>
-          </>
-        }
-        folioSlot={
-          <>
-            <PagedReaderGridButton inToolbar pressed={grid} onPressedChange={setGrid} />
-            <PagedReaderOptions inToolbar view={shown.view} spreadFits={shown.fits} onViewChange={setView} />
-            <ThemeToggle />
-            <ToolbarButton size="icon" aria-label="Focus" aria-pressed={focus} onClick={() => setFocus(!focus)}>
-              <MaximizeIcon />
-            </ToolbarButton>
-          </>
-        }
-        page={page}
-        onPageChange={setPage}
-        onFlowPages={(_, next) => setOutline(next)}
+    <CourseFrame
+      back={{ label: "Instructor handbook", href: "#" }}
+      rail={
+        <SectionReaderContents
+          title="In the water"
+          items={read.map(({ id, title }) => ({ id, title }))}
+          current={id(sections[view === "pages" ? 1 : 0].title)}
+          foot="Chapter 2 of 4 · 14 min"
+        />
+      }
+      tools={
+        <Button variant="ghost" size="icon" aria-label="Search and contents" onClick={() => setSearch(true)}>
+          <SearchIcon />
+        </Button>
+      }
+    >
+      <SectionReader
+        sections={read}
+        intro={<Intro />}
+        head={<SectionReaderHead seed="In the water" eyebrow="Instructor handbook · Chapter 2" title="In the water" />}
         view={view}
-        onShownViewChange={(next, fits) => setShown({ view: next, fits })}
-        grid={grid}
-        onGridChange={setGrid}
-        marked={marked}
-        onMarkedChange={(id, folded) => setMarked((all) => (folded ? [...all, id] : all.filter((each) => each !== id)))}
-      />
-      <ReaderSearch
-        open={search}
-        onOpenChange={setSearch}
-        container={frame}
-        head={
-          <SegmentedControl fullWidth value={scope} onValueChange={setScope} aria-label="Show">
-            <SegmentedControlItem value="book">This book</SegmentedControlItem>
-            <SegmentedControlItem value="all">All books</SegmentedControlItem>
-          </SegmentedControl>
-        }
-      >
-        <CommandEmpty>Nothing here matches.</CommandEmpty>
-        {scope === "all" ? (
-          <CommandGroup heading="Your books">
-            {books.map((book) => (
-              <CommandItem key={book.title} value={book.title} onSelect={() => setSearch(false)}>
-                <BookOpenIcon />
-                {book.title}
-                <CommandShortcut>{book.done}</CommandShortcut>
-              </CommandItem>
-            ))}
-          </CommandGroup>
-        ) : (
+        onViewChange={(next) => onStateChange?.(next)}
+        defaultPage={1}
+        read={[id(sections[0].title)]}
+        tools={
           <>
-            <CommandGroup heading={chapters[reading]}>
-              {sections.map((section) => {
-                const id = startOf(section.title)
-                return (
-                  <CommandItem key={section.title} value={section.title} keywords={section.body} onSelect={() => id && go(id)}>
-                    <FileTextIcon />
-                    {section.title}
-                    {id && <CommandShortcut>{id}</CommandShortcut>}
-                  </CommandItem>
-                )
-              })}
+            <Button variant="ghost" size="icon" aria-label="Listen"><VolumeIcon /></Button>
+            <Button variant="ghost" size="icon" aria-label="Text size"><TypeIcon /></Button>
+          </>
+        }
+        end={
+          <ReaderNext
+            title="Next in this handbook"
+            actions={
+              <>
+                <Button>Next: Safety in the water</Button>
+                <Button variant="outline"><VolumeIcon />Listen to this chapter</Button>
+              </>
+            }
+            items={later}
+          />
+        }
+      />
+      <CommandDialog open={search} onOpenChange={setSearch} size="lg" title="Search the handbook" description="Find a section or a chapter.">
+        <Command label="Search the handbook">
+          <CommandInput placeholder="Search the handbook" />
+          <CommandList>
+            <CommandEmpty>Nothing here matches.</CommandEmpty>
+            <CommandGroup heading={`Chapter 2 · ${chapters[reading]}`}>
+              {sections.map((section) => (
+                <CommandItem key={section.title} value={section.title} keywords={section.body} onSelect={() => setSearch(false)}>
+                  <FileTextIcon />
+                  {section.title}
+                </CommandItem>
+              ))}
             </CommandGroup>
             <CommandGroup heading="Chapters">
               {chapters.map((chapter, at) =>
                 at === reading ? null : (
                   <CommandItem key={chapter} value={chapter} onSelect={() => setSearch(false)}>
                     <BookOpenIcon />
-                    {chapter}
+                    {at + 1} · {chapter}
                     {at < reading && (
                       <CommandShortcut>
                         <CheckIcon />
@@ -264,10 +240,10 @@ function LongReadBlock({ state = "book" }: { state?: string; onStateChange?: (st
                 )
               )}
             </CommandGroup>
-          </>
-        )}
-      </ReaderSearch>
-    </ReaderFrame>
+          </CommandList>
+        </Command>
+      </CommandDialog>
+    </CourseFrame>
   )
 }
 

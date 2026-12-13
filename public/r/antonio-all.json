@@ -81,6 +81,7 @@
     "@antonio/meter",
     "@antonio/nav-item",
     "@antonio/navigation-menu",
+    "@antonio/note",
     "@antonio/notification-inbox",
     "@antonio/number-field",
     "@antonio/orb",
@@ -103,6 +104,7 @@
     "@antonio/reader",
     "@antonio/resizable",
     "@antonio/rolling-counter",
+    "@antonio/scene",
     "@antonio/screen-stage",
     "@antonio/scroll-area",
     "@antonio/search-input",
@@ -147,6 +149,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "3.22.0"
+    "release": "3.23.0"
   }
 }

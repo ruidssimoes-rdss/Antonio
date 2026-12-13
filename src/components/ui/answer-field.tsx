@@ -138,34 +138,31 @@ function AnswerField({
           autoCapitalize="off"
           spellCheck={false}
           className={cn(
-            "h-9 text-base md:text-base",
+            "h-12 rounded-xl px-4 text-base md:text-base",
             "data-[slot=input]:read-only:not-disabled:bg-transparent data-[slot=input]:read-only:not-disabled:not-focus-visible:border-input",
             mark === "right" && "data-[slot=input]:read-only:not-disabled:not-focus-visible:border-success-ink",
             mark === "almost" && "data-[slot=input]:read-only:not-disabled:not-focus-visible:border-warning-ink"
           )}
         />
-        <Button type="submit" size="lg" disabled={!value.trim() || checked}>
+        <Button type="submit" variant="secondary" className="h-12 rounded-xl px-5 text-[length:var(--text-touch)] leading-(--text-touch--line-height)" disabled={!value.trim() || checked}>
           {labels.check}
         </Button>
       </form>
       {mark && (
-        <div
-          id={id}
-          data-slot="answer-field-result"
-          className={cn(
-            "flex flex-col gap-1 rounded-lg p-3",
-            mark === "right" ? "bg-success-subtle" : mark === "almost" ? "bg-warning-subtle" : "bg-destructive-subtle"
-          )}
-        >
+        <div id={id} data-slot="answer-field-result">
           <QuestionFeedback result={mark} title={labels[mark]}>
-            {mark === "almost" ? labels.accent : mark === "wrong" ? labels.answerIs : why}
+            {mark === "right" ? (
+              why
+            ) : (
+              <div className="flex flex-col gap-1">
+                <p>{mark === "almost" ? labels.accent : labels.answerIs}</p>
+                <p lang={lang} className="text-[length:var(--text-book)] leading-(--text-book--line-height) font-medium">
+                  {mark === "almost" ? <AnswerDiff answer={answer} value={value} /> : answer}
+                </p>
+                {why && <p className="text-muted-foreground">{why}</p>}
+              </div>
+            )}
           </QuestionFeedback>
-          {mark !== "right" && (
-            <p lang={lang} className="ps-6 text-base text-foreground">
-              {mark === "almost" ? <AnswerDiff answer={answer} value={value} /> : answer}
-            </p>
-          )}
-          {mark !== "right" && why && <p className="ps-6 text-sm text-muted-foreground">{why}</p>}
         </div>
       )}
     </div>

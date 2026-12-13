@@ -2,20 +2,21 @@
 
 import * as React from "react"
 
-import { BookOpenIcon, FileTextIcon, HomeIcon, LibraryIcon, PencilIcon, RotateCwIcon, TypeIcon, WavesIcon } from "@/components/icons"
-import { Badge } from "@/components/ui/badge"
+import { BookOpenIcon, FileTextIcon, HomeIcon, LibraryIcon, PencilIcon, RotateCwIcon, TypeIcon, VolumeIcon, WavesIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
-import { CardDescription } from "@/components/ui/card"
 import { CourseFrame, CourseSection, type CourseFrameSidebar } from "@/components/ui/course-frame"
-import { IntroCard, IntroCardTerm } from "@/components/ui/intro-card"
+import { IntroCard } from "@/components/ui/intro-card"
+import { Note } from "@/components/ui/note"
+import { SectionReaderContents } from "@/components/ui/section-reader"
 import { WordList, SentenceList } from "@/components/ui/word-list"
 
-// Word: one word's page. The Intro Card carries the word itself on its
-// picture (a paper card with the word at 24 and listen), the meaning as its
-// title, how it is used and where it came from, and two actions. Then the
-// word in sentences and the words that go with it. The same card, turned
-// into a pile, is the Flashcard. The sidebar state shows it in Course
-// Frame's sidebar.
+// Word: one word's page, led by the word itself. The Intro Card's page look
+// without a picture: the word as its title at 44 with listen beside it, the
+// meaning as the lead, how to say it and its plural on a ruled row, two
+// actions. A Note keeps what is good to know; then the word in sentences
+// and the words that go with it. From 1024 the set's words sit in a rail
+// beside it. The Flashcard draws the same word on its picture. The sidebar
+// state shows it in Course Frame's sidebar.
 
 const sidebar: CourseFrameSidebar = {
   brand: { name: "Maré", logo: <WavesIcon /> },
@@ -34,24 +35,34 @@ const sidebar: CourseFrameSidebar = {
 
 function WordBlock({ state = "word" }: { state?: string }) {
   return (
-    <CourseFrame sidebar={state === "sidebar" ? sidebar : undefined} back={{ label: "In the water", href: "#" }}>
-      <div className="flex flex-col gap-10">
+    <CourseFrame
+      sidebar={state === "sidebar" ? sidebar : undefined}
+      back={{ label: "Words", href: "#" }}
+      rail={
+        <SectionReaderContents
+          title="In the water"
+          items={["a onda", "a prancha", "o pico", "a série", "a maré", "remar"].map((term) => ({ id: term, title: term, lang: "pt-PT", href: "#" }))}
+          current="a maré"
+          foot="8 words · 3 known"
+        />
+      }
+    >
+      <div className="flex flex-col gap-14">
+        <div className="flex flex-col gap-8">
         <IntroCard
-          breakout
-          seed="a maré"
+          media={false}
           eyebrow="Noun, feminine · Lesson 3.3"
-          title="the tide"
-          description="The sea rising and falling twice a day. Surfers check it before every session, because the same beach works at one tide and not at another."
-          aside={
-            <IntroCardTerm term="a maré" onListen={() => {}}>
-              <CardDescription>
-                <Badge look="status" tone="info">Learning</Badge>
-              </CardDescription>
-            </IntroCardTerm>
+          title="a maré"
+          titleLang="pt-PT"
+          after={
+            <Button variant="outline" size="icon-xl" className="mt-1 shrink-0" aria-label="Listen to a maré">
+              <VolumeIcon />
+            </Button>
           }
+          description="The tide. The sea rising and falling twice a day; surfers check it before every session."
           points={[
             { title: "Say it", text: "ma-RÉ, the stress on the last syllable." },
-            { title: "Plural", text: "as marés" },
+            { title: "Plural", text: <span lang="pt-PT">as marés</span> },
           ]}
           actions={
             <>
@@ -60,6 +71,10 @@ function WordBlock({ state = "word" }: { state?: string }) {
             </>
           }
         />
+        <Note kind="info" title="Good to know">
+          Maré is feminine, so it takes a: a maré alta, never o maré.
+        </Note>
+        </div>
         <CourseSection title="In a sentence">
           <SentenceList
             onListen={() => {}}

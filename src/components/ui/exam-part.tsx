@@ -3,18 +3,20 @@
 import * as React from "react"
 import { cn } from "cn"
 
-import { CheckIcon, ChevronDownIcon, LockIcon } from "@/components/icons"
+import { ChevronDownIcon, LockIcon } from "@/components/icons"
 import { Badge } from "@/components/ui/badge"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
+import { QuestionDisc } from "@/components/ui/question"
 
 // Exam Part: one part of an exam (Listening, Reading, Writing) as a section
-// of one scrolling page. done: folds to one framed row, a tick, the part's
-// name and a line ("Handed in · 10 of 10 answered"), opening again on tap.
-// current: an eyebrow ("Part 2 of 3"), the name as a heading, the text to
-// work from as a paper card floating in the flow (passage), then its
-// questions (a QuestionList with upcoming "folded"). locked: a dashed row
-// with its number, name and when it opens. Parts are 40 apart.
+// of one scrolling page. done: folds to one row on a thin rule, a filled
+// disc with a tick, the part's name and a line ("Handed in · 10 of 10
+// answered"), opening again on tap. current: a quiet line ("Part 2 of 3"),
+// the name as a heading at 24, the text to work from as a paper card
+// floating in the flow (passage, its body at 16 on 26 in ink), then its
+// questions (a QuestionList with upcoming "folded"), then foot (Hand in
+// the part, where a phone has no room for it in the sticky row). locked: a
+// dimmed row with a lock, the name and when it opens. Parts are 40 apart.
 
 const examPartLabels = { name: "Part {n} · {title}", eyebrow: "Part {n} of {of}" }
 
@@ -25,6 +27,7 @@ function ExamPart({
   state,
   line,
   passage,
+  foot,
   labels: labelsProp,
   className,
   children,
@@ -35,7 +38,9 @@ function ExamPart({
   title: string
   state: "done" | "current" | "locked"
   line?: React.ReactNode
-  passage?: { title: React.ReactNode; description?: React.ReactNode; paragraphs: string[] }
+  passage?: { title: React.ReactNode; description?: React.ReactNode; paragraphs: string[]; lang?: string }
+  // Under the questions of the current part: Hand in on a phone.
+  foot?: React.ReactNode
   // {n} the part, {of} the parts, {title} its name.
   labels?: Partial<typeof examPartLabels>
 }) {
@@ -46,61 +51,56 @@ function ExamPart({
 
   if (state === "done")
     return (
-      <section data-slot="exam-part" data-state="done" className={cn("flex flex-col gap-4", className)} {...props}>
+      <section data-slot="exam-part" data-state="done" className={cn("flex flex-col border-b", className)} {...props}>
         <button
           type="button"
           aria-expanded={open}
           aria-controls={id}
           onClick={() => setOpen((v) => !v)}
-          className="flex items-center gap-3 rounded-lg border px-4 py-3 text-start"
+          className="flex min-h-14 flex-wrap items-center gap-x-3 gap-y-1 py-3 text-start"
         >
-          <CheckIcon className="size-4 text-success-ink" />
-          <span className="flex flex-1 flex-col">
-            <span className="text-sm font-medium text-foreground">{fill(labels.name)}</span>
-            {line && <span className="text-xs text-muted-foreground">{line}</span>}
-          </span>
+          <QuestionDisc result="right" />
+          <span className="flex-1 text-[length:var(--text-touch)] leading-(--text-touch--line-height) text-foreground">{fill(labels.name)}</span>
+          {line && <span className="text-sm text-muted-foreground max-sm:order-last max-sm:basis-full max-sm:ps-8">{line}</span>}
           <ChevronDownIcon className={cn("size-4 text-muted-foreground transition-transform duration-quick motion-reduce:transition-none", open && "rotate-180")} />
         </button>
-        <div id={id} hidden={!open}>{children}</div>
+        <div id={id} hidden={!open} className="pb-6">{children}</div>
       </section>
     )
 
   if (state === "locked")
     return (
-      <section data-slot="exam-part" data-state="locked" className={cn("flex items-center gap-3 rounded-lg border border-dashed px-4 py-3", className)} {...props}>
-        <LockIcon className="size-4 text-muted-foreground" />
-        <div className="flex flex-1 flex-col">
-          <h2 className="text-sm font-medium text-foreground">{fill(labels.name)}</h2>
-          {line && <p className="text-xs text-muted-foreground">{line}</p>}
-        </div>
+      <section data-slot="exam-part" data-state="locked" className={cn("flex min-h-14 flex-wrap items-center gap-x-3 gap-y-1 border-y py-3 opacity-60", className)} {...props}>
+        <LockIcon className="size-5 text-muted-foreground" />
+        <h2 className="flex-1 text-[length:var(--text-touch)] leading-(--text-touch--line-height) text-foreground">{fill(labels.name)}</h2>
+        {line && <p className="text-sm text-muted-foreground max-sm:basis-full max-sm:ps-8">{line}</p>}
       </section>
     )
 
   return (
-    <section data-slot="exam-part" data-state="current" aria-current="step" className={cn("flex flex-col gap-4", className)} {...props}>
+    <section data-slot="exam-part" data-state="current" aria-current="step" className={cn("flex flex-col gap-5 pt-8", className)} {...props}>
       <div className="flex flex-col gap-1">
-        <p className="text-xs font-medium text-muted-foreground">{fill(labels.eyebrow)}</p>
-        <h2 className="text-base font-medium text-foreground">{title}</h2>
+        <p className="text-sm text-muted-foreground">{fill(labels.eyebrow)}</p>
+        <h2 className="text-[length:var(--text-book-section)] leading-(--text-book-section--line-height) tracking-(--text-book-section--letter-spacing) font-medium text-foreground">{title}</h2>
       </div>
       {passage && (
-        <Card look="paper">
-          <CardHeader>
-            <CardTitle>{passage.title}</CardTitle>
-            {passage.description && <CardDescription>{passage.description}</CardDescription>}
-          </CardHeader>
-          <CardContent className="flex flex-col gap-3 text-sm leading-6 text-muted-foreground">
+        <div data-slot="exam-part-passage" className="rounded-xl border border-popover-border bg-popover p-5 shadow-paper">
+          <p className="text-[length:var(--text-book)] leading-(--text-book--line-height) leading-6 font-medium text-foreground">{passage.title}</p>
+          {passage.description && <p className="mt-1 text-sm text-muted-foreground">{passage.description}</p>}
+          <div lang={passage.lang} className="mt-4 flex flex-col gap-3 text-base leading-6.5 text-foreground">
             {passage.paragraphs.map((p) => <p key={p}>{p}</p>)}
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       )}
       {children}
+      {foot && <div data-slot="exam-part-foot" className="flex flex-wrap gap-2 [&>[data-slot=button]]:h-11 [&>[data-slot=button]]:px-5 [&>[data-slot=button]]:text-touch">{foot}</div>}
     </section>
   )
 }
 
-// ExamScoreList: an exam's parts after it is handed in, as rows on thin
-// rules: the number, the name and a line, a Progress line and the score,
-// or a Waiting Badge for a part still being marked.
+// ExamScoreList: an exam's parts after it is handed in, as rows 64 tall on
+// thin rules: the number, the name at 17 and a line, a Progress line and
+// the score, or a Waiting Badge for a part still being marked.
 
 type ExamScore = { name: string; line?: string; score?: string; value?: number }
 
@@ -108,14 +108,14 @@ function ExamScoreList({ parts, waitingLabel = "Waiting", className }: { parts: 
   return (
     <ol data-slot="exam-score-list" className={cn("flex flex-col border-b", className)}>
       {parts.map((p, at) => (
-        <li key={p.name} className="flex items-center gap-4 border-t py-4">
-          <span className="w-4 text-xs text-muted-foreground tabular-nums">{at + 1}</span>
+        <li key={p.name} className="flex min-h-16 items-center gap-4 border-t py-3">
+          <span className="w-8 text-sm text-muted-foreground tabular-nums">{at + 1}</span>
           <div className="flex min-w-0 flex-1 flex-col">
-            <span className="text-sm font-medium text-foreground">{p.name}</span>
-            {p.line && <span className="truncate text-xs text-muted-foreground">{p.line}</span>}
+            <span className="text-[length:var(--text-book)] leading-(--text-book--line-height) leading-6 text-foreground">{p.name}</span>
+            {p.line && <span className="mt-0.5 truncate text-sm text-muted-foreground">{p.line}</span>}
           </div>
-          {p.value !== undefined ? <Progress value={p.value} aria-label={p.name} className="w-20 sm:w-40" /> : <Badge look="status" tone="neutral">{waitingLabel}</Badge>}
-          <span className="w-16 text-end text-sm text-muted-foreground tabular-nums">{p.score}</span>
+          {p.value !== undefined ? <Progress value={p.value} aria-label={p.name} className="w-20 sm:w-32" /> : <Badge look="status" tone="neutral">{waitingLabel}</Badge>}
+          {p.value !== undefined && <span className="w-14 text-end text-sm text-muted-foreground tabular-nums">{p.score}</span>}
         </li>
       ))}
     </ol>

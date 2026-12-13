@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scene",
+  "title": "Scene",
+  "description": "A calm drawn picture in the brand colour, a sun over bands, for a cover with no photo.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/scene.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Scene: a drawn picture in the brand colour, for where a page wants a\n// picture and has none yet (a lesson, a chapter, a word, a long read). A\n// sun and four soft bands, each a step deeper toward --primary on the\n// page's own ground, so it sits calm in Day and in Night and recolours\n// with the brand. seed picks the drawing: the same seed draws the same\n// scene (sun place, band rhythm). Fills its box and keeps its middle when\n// cropped; decorative, so hidden from screen readers. Children sit on top\n// (a floating paper card, a badge). A real picture goes in its place, not\n// over it.\n\nfunction hash(seed: string) {\n  let h = 2166136261\n  for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)\n  return (h >>> 0) / 4294967295\n}\n\nfunction Scene({ seed = \"scene\", className, children, ...props }: React.ComponentProps<\"div\"> & { seed?: string }) {\n  const r = hash(seed)\n  const r2 = hash(seed + \"·\")\n  const sun = { x: 480 + Math.round(r * 220), y: 110 + Math.round(r2 * 50) }\n  const phase = Math.round(r2 * 120)\n  return (\n    <div\n      data-slot=\"scene\"\n      className={cn(\"relative overflow-hidden bg-[color-mix(in_oklab,var(--primary)_14%,var(--background))]\", className)}\n      {...props}\n    >\n      <svg viewBox=\"0 0 800 450\" preserveAspectRatio=\"xMidYMid slice\" className=\"absolute inset-0 size-full\" aria-hidden=\"true\" focusable=\"false\">\n        <circle cx={sun.x} cy={sun.y} r=\"64\" style={{ fill: \"color-mix(in oklab, var(--primary) 30%, var(--background))\" }} />\n        {[0, 1, 2, 3].map((i) => {\n          const y = 250 + i * 48\n          const a = 40 + ((phase + i * 37) % 50)\n          return (\n            <path\n              key={i}\n              d={`M0 ${y} C 120 ${y - a}, 220 ${y + a}, 360 ${y} S 620 ${y - a}, 800 ${y + 5} L800 450 L0 450 Z`}\n              style={{ fill: `color-mix(in oklab, var(--primary) ${28 + i * 22}%, var(--background))` }}\n            />\n          )\n        })}\n      </svg>\n      {children}\n    </div>\n  )\n}\n\nexport { Scene }\n",
+      "type": "registry:ui",
+      "target": "@ui/scene.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "3.23.0",
+    "changes": [
+      {
+        "date": "2026-12-13",
+        "version": "3.23.0",
+        "kind": "New",
+        "text": "a still picture drawn in the brand colour, a sun over bands, its layout taken from `seed`. Replaces Halftone Field as the cover of Learning and Reading pieces."
+      }
+    ]
+  }
+}

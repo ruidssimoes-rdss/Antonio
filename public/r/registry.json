@@ -857,8 +857,8 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "@antonio/antonio-icons",
-        "@antonio/progress"
+        "@antonio/progress",
+        "@antonio/question"
       ],
       "files": [
         {
@@ -1125,8 +1125,8 @@
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/badge",
-        "@antonio/card",
-        "@antonio/progress"
+        "@antonio/progress",
+        "@antonio/question"
       ],
       "files": [
         {
@@ -1215,9 +1215,7 @@
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/button",
-        "@antonio/card",
-        "@antonio/halftone-field",
-        "@antonio/separator"
+        "@antonio/scene"
       ],
       "files": [
         {
@@ -1495,7 +1493,7 @@
       "name": "intro-card",
       "type": "registry:ui",
       "title": "Intro Card",
-      "description": "A wide card that opens a lesson, a chapter, a word or a result: a picture with a floating card, the title and key points or actions.",
+      "description": "The opening of a lesson, a chapter, a word or a result: the title at 44, a lead, a picture with a floating paper card, then key points or actions.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -1505,6 +1503,7 @@
         "@antonio/card",
         "@antonio/halftone-field",
         "@antonio/progress",
+        "@antonio/scene",
         "@antonio/stat-row"
       ],
       "files": [
@@ -1806,6 +1805,25 @@
           "path": "src/components/ui/navigation-menu.tsx",
           "type": "registry:ui",
           "target": "@ui/navigation-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "note",
+      "type": "registry:ui",
+      "title": "Note",
+      "description": "A tinted aside in the text of a lesson or a read: Good to know, Watch out.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/note.tsx",
+          "type": "registry:ui",
+          "target": "@ui/note.tsx"
         }
       ]
     },
@@ -2213,8 +2231,8 @@
         "@antonio/badge",
         "@antonio/command",
         "@antonio/dialog",
-        "@antonio/halftone-field",
         "@antonio/item",
+        "@antonio/scene",
         "@antonio/separator"
       ],
       "files": [
@@ -2258,6 +2276,22 @@
           "path": "src/components/ui/rolling-counter.tsx",
           "type": "registry:ui",
           "target": "@ui/rolling-counter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scene",
+      "type": "registry:ui",
+      "title": "Scene",
+      "description": "A calm drawn picture in the brand colour, a sun over bands, for a cover with no photo.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/scene.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scene.tsx"
         }
       ]
     },
@@ -2352,7 +2386,7 @@
         "@antonio/antonio-icons",
         "@antonio/button",
         "@antonio/card",
-        "@antonio/halftone-field",
+        "@antonio/scene",
         "@antonio/segmented-control"
       ],
       "files": [
@@ -2887,7 +2921,7 @@
       "name": "timer",
       "type": "registry:ui",
       "title": "Timer",
-      "description": "The time left on a test, small enough for a Toolbar: counting down, paused, the last minutes and time up.",
+      "description": "The time left on a test, a pill for a sticky row: counting down, paused, the last minutes and time up.",
       "dependencies": [
         "cn@^0.5.2"
       ],
@@ -3985,16 +4019,18 @@
       "name": "long-read",
       "type": "registry:block",
       "title": "Long read",
-      "description": "A long read in a calm frame, cut into pages as a book is.",
+      "description": "A long read on the lesson's page: scroll, pages or grid.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/button",
+        "@antonio/card",
         "@antonio/command",
-        "@antonio/paged-reader",
+        "@antonio/course-frame",
+        "@antonio/intro-card",
+        "@antonio/note",
         "@antonio/reader",
-        "@antonio/segmented-control",
-        "@antonio/theme-toggle",
-        "@antonio/toolbar"
+        "@antonio/section-reader",
+        "@antonio/stat-row"
       ],
       "files": [
         {
@@ -4018,6 +4054,7 @@
         "@antonio/course-outline",
         "@antonio/intro-card",
         "@antonio/progress",
+        "@antonio/section-reader",
         "@antonio/stat-row",
         "@antonio/text",
         "@antonio/word-card"
@@ -4037,14 +4074,15 @@
       "description": "A chapter's page: what it covers and its lessons.",
       "registryDependencies": [
         "@antonio/antonio-icons",
-        "@antonio/badge",
         "@antonio/button",
         "@antonio/card",
         "@antonio/course-frame",
         "@antonio/course-outline",
         "@antonio/intro-card",
+        "@antonio/note",
         "@antonio/progress",
         "@antonio/reader",
+        "@antonio/section-reader",
         "@antonio/stat-row",
         "@antonio/text"
       ],
@@ -4062,17 +4100,16 @@
       "title": "Lesson",
       "description": "One lesson, read as a scroll, as pages or as a grid.",
       "registryDependencies": [
-        "@antonio/alert",
         "@antonio/antonio-icons",
         "@antonio/button",
         "@antonio/card",
         "@antonio/course-frame",
         "@antonio/intro-card",
+        "@antonio/note",
         "@antonio/prose",
         "@antonio/reader",
         "@antonio/section-reader",
         "@antonio/stat-row",
-        "@antonio/text",
         "@antonio/word-card"
       ],
       "files": [
@@ -4095,9 +4132,6 @@
         "@antonio/course-frame",
         "@antonio/listen-player",
         "@antonio/question",
-        "@antonio/radio-group",
-        "@antonio/text",
-        "@antonio/toolbar",
         "@antonio/word-tiles"
       ],
       "files": [
@@ -4119,10 +4153,7 @@
         "@antonio/course-frame",
         "@antonio/exam-part",
         "@antonio/question",
-        "@antonio/radio-group",
-        "@antonio/text",
-        "@antonio/timer",
-        "@antonio/toolbar"
+        "@antonio/timer"
       ],
       "files": [
         {
@@ -4143,6 +4174,7 @@
         "@antonio/course-frame",
         "@antonio/exam-part",
         "@antonio/intro-card",
+        "@antonio/note",
         "@antonio/question"
       ],
       "files": [
@@ -4159,11 +4191,11 @@
       "title": "Verb forms",
       "description": "A verb in every tense, with sentences.",
       "registryDependencies": [
-        "@antonio/alert",
         "@antonio/antonio-icons",
         "@antonio/button",
         "@antonio/course-frame",
         "@antonio/forms-table",
+        "@antonio/note",
         "@antonio/word-list"
       ],
       "files": [
@@ -4202,11 +4234,11 @@
       "description": "One word's page: meaning, sentences, related words.",
       "registryDependencies": [
         "@antonio/antonio-icons",
-        "@antonio/badge",
         "@antonio/button",
-        "@antonio/card",
         "@antonio/course-frame",
         "@antonio/intro-card",
+        "@antonio/note",
+        "@antonio/section-reader",
         "@antonio/word-list"
       ],
       "files": [
@@ -4228,8 +4260,7 @@
         "@antonio/course-frame",
         "@antonio/flashcard",
         "@antonio/progress",
-        "@antonio/text",
-        "@antonio/toolbar"
+        "@antonio/text"
       ],
       "files": [
         {
@@ -4322,6 +4353,7 @@
         "@antonio/meter",
         "@antonio/nav-item",
         "@antonio/navigation-menu",
+        "@antonio/note",
         "@antonio/notification-inbox",
         "@antonio/number-field",
         "@antonio/orb",
@@ -4344,6 +4376,7 @@
         "@antonio/reader",
         "@antonio/resizable",
         "@antonio/rolling-counter",
+        "@antonio/scene",
         "@antonio/screen-stage",
         "@antonio/scroll-area",
         "@antonio/search-input",
@@ -4425,9 +4458,11 @@
         "@antonio/intro-card",
         "@antonio/lesson",
         "@antonio/listen-player",
+        "@antonio/note",
         "@antonio/practice",
         "@antonio/question",
         "@antonio/results",
+        "@antonio/scene",
         "@antonio/section-reader",
         "@antonio/stat-row",
         "@antonio/timer",
