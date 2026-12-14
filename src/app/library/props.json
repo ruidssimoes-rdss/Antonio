@@ -5270,6 +5270,13 @@
      "type": "string",
      "required": false,
      "description": "A still for a video, shown before it plays and with reduced motion."
+    },
+    {
+     "name": "loading",
+     "type": "\"lazy\" | \"eager\"",
+     "required": false,
+     "description": "\"lazy\" (the default) waits until the slot nears the window; \"eager\" loads at once, for the picture at the top of the page.",
+     "default": "\"lazy\""
     }
    ],
    "also": "ComponentProps<\"div\"> (without children)"
@@ -7453,7 +7460,7 @@
     {
      "name": "src",
      "type": "string",
-     "required": true,
+     "required": false,
      "description": ""
     },
     {

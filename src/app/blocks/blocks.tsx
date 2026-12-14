@@ -426,14 +426,20 @@ const blocks: Block[] = [
     group: "Site",
     name: "Editorial page",
     icon: LayoutBentoIcon,
-    description: "A whole one-page site for a small business that takes orders by message.",
+    description: "A calm site in one column: one page for a small business, or a product site with How it works.",
     file: "src/components/blocks/editorial-page.tsx",
     Block: EditorialPageBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "one-page", label: "One page" },
+      { value: "home", label: "Product home" },
+      { value: "how", label: "How it works" },
+    ],
     use: [
       "Parts: In a 440px Site Column: logo and name, FAQ, one contact action and the theme switch; a hero (Media Slot, display heading, a line, two buttons, a reassurance line); a photo with a caption; the story; a two-up gallery; how ordering works as a Peek Card breaking out to 680px; an invitation tile; questions; a one-line footer over a still halftone band.",
-      "Fill the one data object: name, brand colour, the contact action and each part's words. Every picture is a Media Slot, empty until the owner adds one.",
+      "Product home and How it works: the same column for a product of more than one page. Give pages for the header's tray (a menu on a phone) and wordmark to stand in for the mark and name. Home: hero, a Screen Stage in Day and Night, features as a two-up gallery of close-ups, plans on one Peek Card that switches between them, the invitation, questions. How it works: a numbered list of the steps, then each step with its screen.",
+      "Fill the one data object: name, brand colour, the contact action and each part's words. Every picture is a Media Slot and every screen a Screen Stage, empty until the owner adds one. Pictures load lazily, the hero's at once.",
       "Headings are two-tone: the claim in the text colour, the rest muted at the same size. One italic word at most, in the hero.",
-      "Sections are exported one by one (EditorialHero, EditorialHow and so on) to drop or reorder.",
+      "Sections are exported one by one (EditorialHero, EditorialPlans, EditorialSteps and so on) to drop or reorder; EditorialProductHome and EditorialHowPage are the two product pages whole.",
     ],
   },
   {

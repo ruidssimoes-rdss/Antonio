@@ -3113,6 +3113,7 @@
     "MediaSlot": [
       "alt",
       "kind",
+      "loading",
       "poster",
       "ratio",
       "src"

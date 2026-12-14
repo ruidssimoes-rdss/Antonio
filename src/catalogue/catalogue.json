@@ -847,6 +847,10 @@
     },
     {
      "kind": "block",
+     "slug": "editorial-page"
+    },
+    {
+     "kind": "block",
      "slug": "billing-usage"
     },
     {
@@ -3888,6 +3892,10 @@
     {
      "kind": "block",
      "slug": "project-page"
+    },
+    {
+     "kind": "block",
+     "slug": "editorial-page"
     }
    ],
    "usedBy": [
@@ -3895,7 +3903,7 @@
     "portfolio/work/[slug]"
    ],
    "requiresTokens": [],
-   "size": 2455,
+   "size": 2543,
    "synonyms": [],
    "added": {
     "date": "2026-12-06"
@@ -3928,7 +3936,7 @@
    ],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 1131,
+   "size": 1302,
    "synonyms": [],
    "added": {
     "date": "2026-12-07"
@@ -5023,6 +5031,10 @@
     {
      "kind": "block",
      "slug": "empty-states"
+    },
+    {
+     "kind": "block",
+     "slug": "editorial-page"
     },
     {
      "kind": "block",
@@ -7014,6 +7026,10 @@
     {
      "kind": "block",
      "slug": "right-panels"
+    },
+    {
+     "kind": "block",
+     "slug": "editorial-page"
     },
     {
      "kind": "block",
@@ -11749,7 +11765,7 @@
    "kind": "block",
    "slug": "editorial-page",
    "name": "Editorial page",
-   "line": "A whole one-page site for a small business that takes orders by message.",
+   "line": "A calm site in one column: one page for a small business, or a product site with How it works.",
    "short": "A one-page business site",
    "path": "/blocks/editorial-page",
    "status": "experimental",
@@ -11770,6 +11786,10 @@
     },
     {
      "kind": "piece",
+     "slug": "badge"
+    },
+    {
+     "kind": "piece",
      "slug": "brand-sphere"
     },
     {
@@ -11779,6 +11799,10 @@
     {
      "kind": "piece",
      "slug": "button-group"
+    },
+    {
+     "kind": "piece",
+     "slug": "menu"
     },
     {
      "kind": "piece",
@@ -11799,6 +11823,14 @@
     {
      "kind": "piece",
      "slug": "peek-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "screen-stage"
+    },
+    {
+     "kind": "piece",
+     "slug": "segmented-control"
     },
     {
      "kind": "piece",
