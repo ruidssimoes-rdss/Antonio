@@ -133,6 +133,10 @@ const asks = (kind: MarkKind, pages: string[]): Mark[] =>
 const bookPage = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-13", release: "3.23.0" }))
 
+// The Editorial page as a product site of more than one page, 14 Dec 2026.
+const productSite = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-14", release: "3.24.0" }))
+
 // The filing system, 11 Dec 2026: the Catalogue and the packs.
 const filing = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-11", release: "3.11.0" }))
@@ -323,6 +327,9 @@ const marks: Mark[] = [
   // type scale, every Learning piece and block, Long read on the lesson look.
   ...bookPage("new", ["library/note", "library/scene"]),
   ...bookPage("updated", ["library/intro-card", "library/section-reader", "library/reader", "library/prose", "library/question", "library/exam-part", "library/course-frame", "library/course-outline", "library/stat-row", "library/answer-field", "library/listen-player", "library/word-tiles", "library/word-list", "library/forms-table", "library/flashcard", "library/timer", "foundations/text", "blocks/course-home", "blocks/chapter", "blocks/lesson", "blocks/practice", "blocks/exam", "blocks/results", "blocks/verb-forms", "blocks/words", "blocks/word", "blocks/flashcards", "blocks/long-read"]),
+  // 3.24.0: Editorial page grows a product home and How it works; Media
+  // Slot and Screen Stage load lazily, Screen Stage has an empty window.
+  ...productSite("updated", ["blocks/editorial-page", "library/media-slot", "library/screen-stage"]),
   ...sitePass("updated", ["library/rating", "blocks/site-hero", "library/calendar", "library/date-picker", "library/error-state", "library/chart", "library/paged-reader", "library/label", "library/menu", "library/app-shell"]),
 ]
 

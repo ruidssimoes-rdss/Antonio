@@ -12,7 +12,8 @@ import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 // with reduced motion it rests on its poster; "cutout" is a transparent
 // picture (a product on no ground) set inside the shape with no fill or
 // line. ratio is the shape: square, 4:5 (a product), 4:3 (a photo), 16:9 (a
-// hero or a film).
+// hero or a film). Pictures load lazily, when they come near the window;
+// give the first one on the page (a hero) loading "eager".
 
 const ratios = {
   square: "aspect-square",
@@ -31,9 +32,12 @@ type MediaSlotProps = Omit<React.ComponentProps<"div">, "children"> & {
   alt?: string
   // A still for a video, shown before it plays and with reduced motion.
   poster?: string
+  // "lazy" (the default) waits until the slot nears the window; "eager"
+  // loads at once, for the picture at the top of the page.
+  loading?: "lazy" | "eager"
 }
 
-function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, className, ...props }: MediaSlotProps) {
+function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, loading = "lazy", className, ...props }: MediaSlotProps) {
   const reduced = useReducedMotion()
   const empty = !src
   const cutout = kind === "cutout" && !empty
@@ -55,6 +59,7 @@ function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, class
         <video
           src={src}
           poster={poster}
+          preload={loading === "lazy" ? "metadata" : "auto"}
           aria-label={alt || undefined}
           muted
           loop
@@ -64,7 +69,7 @@ function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, class
         />
       ) : !empty ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={alt} className={cn("absolute inset-0 size-full", cutout ? "object-contain" : "object-cover")} />
+        <img src={src} alt={alt} loading={loading} decoding="async" className={cn("absolute inset-0 size-full", cutout ? "object-contain" : "object-cover")} />
       ) : null}
     </div>
   )

@@ -2,6 +2,18 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.24.0
+
+14 December 2026
+
+Editorial page now makes a small product site of more than one page, in the same `440px` column.
+
+### Updated
+
+- **Editorial page**: two new states, Product home and How it works. Product home: the hero, a screen of the product in Day and Night, features as a two-up gallery of screen close-ups with captions, plans on one Peek Card that switches between them, the invitation and questions. How it works: a numbered list of the steps, then each step with its label, heading, words and screen. `pages` puts the site's pages on the header's tray (a menu on a phone), `account` gives the header its own action such as Sign in, and `wordmark` stands in for the mark and name in the header and footer. New sections: EditorialScreen, EditorialFeatures, EditorialPlans, EditorialSteps; whole pages: EditorialProductHome, EditorialHowPage. The one-page site is unchanged.
+- **Media Slot**: pictures load lazily; `loading="eager"` for the first one on a page. The hero's loads at once.
+- **Screen Stage**: `src` is optional: left out, the stage shows its empty window, a placeholder until the real screen is added. Screens load lazily.
+
 ## 3.23.0
 
 13 December 2026

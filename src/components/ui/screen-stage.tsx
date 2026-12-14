@@ -11,6 +11,8 @@ import { ArrowUpRightIcon } from "@/components/icons"
 // starts 32 in from the top and start edges and runs off the other two, so
 // it reads as a window you are looking into, not a sticker. Give src for Day
 // and srcDark for Night, so the work matches the page's theme.
+// Leave src out for the empty window, a template's placeholder until the
+// real screen is added. Screens load lazily, when they come near the window.
 // Two shapes: square (a tile on a home page, 440 wide in its design) and
 // wide (a case study's lead picture, 920 by 600). scale is the screen's size
 // at the design width (0.5 for square, 0.75 for wide); it grows and shrinks
@@ -29,7 +31,7 @@ const designWidth = { square: 440, wide: 920 } as const
 const defaultScale = { square: 0.5, wide: 0.75 } as const
 
 type ScreenStageProps = Omit<React.ComponentProps<"div">, "title"> & {
-  src: string
+  src?: string
   srcDark?: string
   // What the screen shows, for people who cannot see it.
   alt: string
@@ -57,7 +59,7 @@ function Screen({ src, alt, className }: { src: string; alt: string; className?:
   if (failed) return null
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img ref={ref} src={src} alt={alt} onError={() => setFailed(true)} className={cn("size-full object-cover object-left-top", className)} />
+    <img ref={ref} src={src} alt={alt} loading="lazy" decoding="async" onError={() => setFailed(true)} className={cn("size-full object-cover object-left-top", className)} />
   )
 }
 
@@ -105,8 +107,8 @@ function ScreenStage({
           className="absolute overflow-hidden rounded-md border bg-background shadow-paper"
           style={screen}
         >
-          <Screen src={src} alt={alt} className={cn("block", srcDark && "dark:hidden")} />
-          {srcDark && <Screen src={srcDark} alt={alt} className="hidden dark:block" />}
+          {src && <Screen src={src} alt={alt} className={cn("block", srcDark && "dark:hidden")} />}
+          {src && srcDark && <Screen src={srcDark} alt={alt} className="hidden dark:block" />}
         </span>
         {link && title && (
           <span
