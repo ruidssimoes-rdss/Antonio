@@ -133,6 +133,10 @@ const asks = (kind: MarkKind, pages: string[]): Mark[] =>
 const bookPage = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-13", release: "3.23.0" }))
 
+// The Editorial page as a services site, 15 Dec 2026.
+const servicesSite = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-15", release: "3.25.0" }))
+
 // The Editorial page as a product site of more than one page, 14 Dec 2026.
 const productSite = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-14", release: "3.24.0" }))
@@ -331,6 +335,9 @@ const marks: Mark[] = [
   // Slot and Screen Stage load lazily, Screen Stage has an empty window.
   ...productSite("updated", ["blocks/editorial-page", "library/media-slot", "library/screen-stage"]),
   ...sitePass("updated", ["library/rating", "blocks/site-hero", "library/calendar", "library/date-picker", "library/error-state", "library/chart", "library/paged-reader", "library/label", "library/menu", "library/app-shell"]),
+  // 3.25.0: Editorial page grows a services site (Services home, What we
+  // can do, a stepped enquiry); Media Slot takes a caption.
+  ...servicesSite("updated", ["blocks/editorial-page", "library/media-slot"]),
 ]
 
 

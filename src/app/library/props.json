@@ -5277,6 +5277,12 @@
      "required": false,
      "description": "\"lazy\" (the default) waits until the slot nears the window; \"eager\" loads at once, for the picture at the top of the page.",
      "default": "\"lazy\""
+    },
+    {
+     "name": "caption",
+     "type": "{ title: React.ReactNode; detail?: React.ReactNode }",
+     "required": false,
+     "description": "Words inside the slot, over its foot."
     }
    ],
    "also": "ComponentProps<\"div\"> (without children)"
