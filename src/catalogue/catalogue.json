@@ -3386,6 +3386,10 @@
     },
     {
      "kind": "block",
+     "slug": "editorial-page"
+    },
+    {
+     "kind": "block",
      "slug": "team-permissions"
     },
     {
@@ -3936,7 +3940,7 @@
    ],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 1302,
+   "size": 1656,
    "synonyms": [],
    "added": {
     "date": "2026-12-07"
@@ -4187,6 +4191,10 @@
     {
      "kind": "block",
      "slug": "right-panels"
+    },
+    {
+     "kind": "block",
+     "slug": "editorial-page"
     }
    ],
    "usedBy": [
@@ -6318,6 +6326,10 @@
     },
     {
      "kind": "block",
+     "slug": "editorial-page"
+    },
+    {
+     "kind": "block",
      "slug": "onboarding-checklist"
     },
     {
@@ -6540,6 +6552,10 @@
     {
      "kind": "block",
      "slug": "right-panels"
+    },
+    {
+     "kind": "block",
+     "slug": "editorial-page"
     }
    ],
    "usedBy": [
@@ -7922,6 +7938,10 @@
     {
      "kind": "block",
      "slug": "right-panels"
+    },
+    {
+     "kind": "block",
+     "slug": "editorial-page"
     }
    ],
    "usedBy": [
@@ -8507,6 +8527,10 @@
     {
      "kind": "block",
      "slug": "right-panels"
+    },
+    {
+     "kind": "block",
+     "slug": "editorial-page"
     }
    ],
    "usedBy": [
@@ -11765,7 +11789,7 @@
    "kind": "block",
    "slug": "editorial-page",
    "name": "Editorial page",
-   "line": "A calm site in one column: one page for a small business, or a product site with How it works.",
+   "line": "A calm site in one column: one page for a small business, a product site, or a services site with a stepped enquiry.",
    "short": "A one-page business site",
    "path": "/blocks/editorial-page",
    "status": "experimental",
@@ -11806,7 +11830,15 @@
     },
     {
      "kind": "piece",
+     "slug": "field"
+    },
+    {
+     "kind": "piece",
      "slug": "halftone-field"
+    },
+    {
+     "kind": "piece",
+     "slug": "input"
     },
     {
      "kind": "piece",
@@ -11826,6 +11858,14 @@
     },
     {
      "kind": "piece",
+     "slug": "progress"
+    },
+    {
+     "kind": "piece",
+     "slug": "radio-group"
+    },
+    {
+     "kind": "piece",
      "slug": "screen-stage"
     },
     {
@@ -11842,7 +11882,15 @@
     },
     {
      "kind": "piece",
+     "slug": "status-dot"
+    },
+    {
+     "kind": "piece",
      "slug": "text"
+    },
+    {
+     "kind": "piece",
+     "slug": "textarea"
     },
     {
      "kind": "piece",

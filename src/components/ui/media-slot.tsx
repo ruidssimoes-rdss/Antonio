@@ -14,6 +14,11 @@ import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 // line. ratio is the shape: square, 4:5 (a product), 4:3 (a photo), 16:9 (a
 // hero or a film). Pictures load lazily, when they come near the window;
 // give the first one on the page (a hero) loading "eager".
+// caption puts words inside the slot, over its foot: a name in the text
+// colour and a quiet detail under it, 16 from the edges (a tile on a
+// site's gallery). Over a picture the words turn white on a soft shade
+// rising from the foot, so they read on any photo; over the empty slot
+// they keep the page's colours.
 
 const ratios = {
   square: "aspect-square",
@@ -35,9 +40,11 @@ type MediaSlotProps = Omit<React.ComponentProps<"div">, "children"> & {
   // "lazy" (the default) waits until the slot nears the window; "eager"
   // loads at once, for the picture at the top of the page.
   loading?: "lazy" | "eager"
+  // Words inside the slot, over its foot.
+  caption?: { title: React.ReactNode; detail?: React.ReactNode }
 }
 
-function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, loading = "lazy", className, ...props }: MediaSlotProps) {
+function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, loading = "lazy", caption, className, ...props }: MediaSlotProps) {
   const reduced = useReducedMotion()
   const empty = !src
   const cutout = kind === "cutout" && !empty
@@ -70,6 +77,18 @@ function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, loadi
       ) : !empty ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={src} alt={alt} loading={loading} decoding="async" className={cn("absolute inset-0 size-full", cutout ? "object-contain" : "object-cover")} />
+      ) : null}
+      {caption ? (
+        <div
+          data-slot="media-slot-caption"
+          className={cn(
+            "absolute inset-x-0 bottom-0 flex flex-col gap-0.5 p-4",
+            empty ? "text-foreground" : "bg-linear-to-t from-scrim to-transparent pt-12 text-on-scrim"
+          )}
+        >
+          <span className="text-sm font-medium">{caption.title}</span>
+          {caption.detail ? <span className={cn("text-xs", empty ? "text-muted-foreground" : "text-on-scrim/80")}>{caption.detail}</span> : null}
+        </div>
       ) : null}
     </div>
   )

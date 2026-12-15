@@ -2,6 +2,18 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.25.0
+
+15 December 2026
+
+Editorial page now makes a services business's site of two pages, with a stepped enquiry as its one action.
+
+### Updated
+
+- **Editorial page**: two new states, Services home and What we can do, for a trade, a practice or an installer. Services home: the hero, with an open-now line from the opening hours; the services as a numbered index that opens in place, each with Ask about this; a customer's words with the figures under them; examples as a two-up of tiles with the words inside; plans; the enquiry; questions. What we can do: a filter by service and every example as a tile at `680px`, then one line on to the enquiry. The enquiry asks a few short questions one at a time on a Peek Card, the request filling in on the right, then the details and Send; a question can change with an earlier answer, and Ask about this starts it with that service. `onSend` hands the finished request to the site, such as a route that emails it. New sections: EditorialServiceList, EditorialProof, EditorialExamples, EditorialEnquiry; whole pages: EditorialServicesHome, EditorialExamplesPage. `hero.hours` adds the open-now line to any state. The other states are unchanged.
+- **Media Slot**: `caption` puts a name and a detail inside the slot, over its foot. Over a picture the words are white on a soft shade; over the empty slot they keep the page's colours.
+- **Theme**: `--on-scrim`, white in both themes, for words over a picture.
+
 ## 3.24.0
 
 14 December 2026

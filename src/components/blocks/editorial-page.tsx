@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type ReactNode } from "react"
+import { useId, useState, useSyncExternalStore, type ReactNode } from "react"
 
 import { ArrowRightIcon, ArrowUpRightIcon, MenuIcon } from "@/components/icons"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
@@ -9,16 +9,22 @@ import { BrandSphere } from "@/components/ui/brand-sphere"
 import { Button } from "@/components/ui/button"
 import { ButtonGroup } from "@/components/ui/button-group"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { HalftoneField } from "@/components/ui/halftone-field"
+import { Input } from "@/components/ui/input"
 import { Link } from "@/components/ui/link"
 import { MediaSlot } from "@/components/ui/media-slot"
 import { PageHeaderTitle } from "@/components/ui/page-header"
+import { RadioGroup, RadioGroupCard } from "@/components/ui/radio-group"
 import { PeekCard, PeekCardDescription, PeekCardIntro, PeekCardPanel, PeekCardTitle } from "@/components/ui/peek-card"
+import { Progress } from "@/components/ui/progress"
 import { ScreenStage } from "@/components/ui/screen-stage"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Separator } from "@/components/ui/separator"
 import { SiteColumn } from "@/components/ui/site-column"
+import { StatusDot } from "@/components/ui/status-dot"
 import { Text } from "@/components/ui/text"
+import { Textarea } from "@/components/ui/textarea"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 
 // Editorial page: a whole one-page site for a small business that takes
@@ -44,6 +50,19 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
 // The How it works page: a display heading, a numbered list of the steps,
 // then each step with its label, heading, words and screen. Every screen is
 // an empty window until the owner adds one.
+//
+// The same column also makes a services business's site of two pages
+// (states "Services home" and "What we can do"): a trade, a practice, an
+// installer. Home: the hero, with an open-now line from the opening hours;
+// the services as a numbered index that opens in place; a customer's words
+// with the figures under them; what you can do as a two-up of tiles with
+// the words inside; plans for looking after it; the enquiry; questions.
+// The enquiry is the one action: a few short questions on one Peek Card,
+// one at a time, the request filling in on the right, then the details and
+// Send. A question can change with an earlier answer. Ask about this on a
+// service starts the enquiry with that service. The site sends it (onSend,
+// such as a route that emails it). What we can do: a display heading, a
+// filter by service and every example as a tile, then one line to ask.
 
 type Heading = { claim: string; rest: string }
 type PageLink = { label: string; href: string }
@@ -72,6 +91,10 @@ type EditorialSite = {
     line: string
     second: { label: string; href: string }
     reassurance: string
+    // Opening hours: given, the reassurance line carries a dot, green while
+    // open. days are 0 (Sunday) to 6, times "08:00" in the site's own time
+    // zone; open and closed are the line's words for each.
+    hours?: { days: number[]; from: string; to: string; timeZone: string; open: string; closed: string }
   }
   photo: { src?: string; alt: string; caption: string }
   story: { heading: Heading; paragraphs: string[] }
@@ -367,7 +390,7 @@ function EditorialHero({ data = site }: { data?: Pick<EditorialSite, "contact" |
           </a>
         </Button>
         </div>
-        <Text variant="quiet">{hero.reassurance}</Text>
+        {hero.hours ? <OpenLine hours={hero.hours} /> : <Text variant="quiet">{hero.reassurance}</Text>}
       </div>
     </section>
   )
@@ -679,14 +702,572 @@ function EditorialHowPage({ data = product }: { data?: EditorialProduct }) {
   )
 }
 
-type EditorialState = "one-page" | "home" | "how"
+// Whether the business is open now, from its hours in its own time zone.
+// On the server and before the page wakes it is not known, so the line
+// shows without a dot; it reads the clock again each minute.
+type Hours = NonNullable<EditorialSite["hero"]["hours"]>
 
-// The one-page site, or the product site's home or How it works, as the
-// stage's state picks.
+function isOpen(hours: Hours, now: Date) {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: hours.timeZone, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(now)
+  const part = (type: string) => parts.find((p) => p.type === type)?.value ?? ""
+  const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(part("weekday"))
+  const time = `${part("hour")}:${part("minute")}`
+  return hours.days.includes(day) && time >= hours.from && time < hours.to
+}
+
+const minute = (notify: () => void) => {
+  const timer = window.setInterval(notify, 60_000)
+  return () => window.clearInterval(timer)
+}
+
+function OpenLine({ hours }: { hours: Hours }) {
+  const open = useSyncExternalStore(minute, () => isOpen(hours, new Date()), () => null)
+  if (open === null) return <Text variant="quiet">{hours.closed}</Text>
+  return (
+    <div className="flex items-center gap-2">
+      <StatusDot tone={open ? "success" : "neutral"} aria-label={open ? "Open" : "Closed"} />
+      <Text variant="quiet">{open ? hours.open : hours.closed}</Text>
+    </div>
+  )
+}
+
+// A services business's site: the home page and What we can do.
+type ServiceItem = { name: string; line: string; text: string; src?: string; alt: string; included: string[] }
+type Example = { name: string; detail: string; service: string; src?: string; alt: string }
+type EnquiryChoices = { question: string; line?: string; choices: string[] }
+type EnquiryStep = EnquiryChoices & {
+  // Its name in the request on the right, such as Service or Place.
+  label: string
+  // The question changes with an earlier answer: the step's label, then
+  // the words and choices for each answer. Answers not named keep the
+  // step's own.
+  after?: { step: string; answers: Record<string, EnquiryChoices> }
+}
+type Enquiry = {
+  heading: Heading
+  // The title over the request on the right.
+  panel: string
+  steps: EnquiryStep[]
+  details: { label: string; question: string; line: string; name: string; reach: string; reachHint: string; note: string; noteHint: string; send: string }
+  // Under the request while it is being filled in.
+  note: string
+  sent: { title: string; line: string; again: string }
+  back: string
+  next: string
+}
+
+type EditorialServices = SiteChrome & {
+  pages: PageLink[]
+  hero: EditorialSite["hero"]
+  services: { heading: Heading; ask: string; items: ServiceItem[] }
+  proof: { label: string; quote: Heading; name: string; place: string; figures: { label: string; value: string }[] }
+  examples: {
+    heading: Heading
+    more: PageLink
+    // The What we can do page: its display heading (one italic word in the
+    // rest), the line under it and the word for every service in the filter.
+    page: { claim: string; rest: [string, string, string]; line: string; all: string; ask: Heading }
+    items: Example[]
+  }
+  plans: EditorialProduct["plans"]
+  enquiry: Enquiry
+  questions: EditorialSite["questions"]
+  footer: EditorialSite["footer"]
+}
+
+const services: EditorialServices = {
+  name: "Brand name",
+  brand: "#3d6b45",
+  contact: { label: "Get a quote", href: "#quote" },
+  pages: [{ label: "What we can do", href: "#what-we-can-do" }],
+  hero: {
+    media: { alt: "A picture or a short film of the work, done well." },
+    claim: "Say what you do in a few words.",
+    rest: ["Then ", "where", " you do it."],
+    line: "One or two sentences on the work you take on, who it is for and why people trust you with it. Short enough to read at a glance.",
+    second: { label: "See what we can do", href: "#what-we-can-do" },
+    reassurance: "A short reassurance line: when you are open, or how fast you reply.",
+    hours: {
+      days: [1, 2, 3, 4, 5],
+      from: "08:00",
+      to: "17:00",
+      timeZone: "Europe/Lisbon",
+      open: "Open now. Replies within two hours.",
+      closed: "Closed now. We reply first thing on the next working day.",
+    },
+  },
+  services: {
+    heading: { claim: "What we do.", rest: "Every service on one list, open one to see more." },
+    ask: "Ask about this",
+    items: ["one", "two", "three", "four", "five", "six"].map((n) => ({
+      name: `Service ${n}`,
+      line: "One line on what it covers",
+      text: "Two sentences on this service: what you install or fix, the kind of place it suits and what people end up with.",
+      alt: "A picture of this service at work.",
+      included: ["What is included, one", "What is included, two", "What is included, three", "What is included, four"],
+    })),
+  },
+  proof: {
+    label: "What customers say",
+    quote: { claim: "“A customer’s words about the work,", rest: "in one or two sentences, the part that says it best.”" },
+    name: "Customer name",
+    place: "Their place or business",
+    figures: [
+      { label: "A figure people trust", value: "15 years" },
+      { label: "Another figure", value: "1,200 sites" },
+      { label: "A promise you keep", value: "4 hours" },
+    ],
+  },
+  examples: {
+    heading: { claim: "What we can do.", rest: "A look at the kind of jobs we take on." },
+    more: { label: "See all we can do", href: "#what-we-can-do" },
+    page: {
+      claim: "What we can do.",
+      rest: ["The kind of jobs we take on, ", "big", " and small."],
+      line: "One or two sentences on the range of work: the places you look after and how far you travel. Pick a service to see only that.",
+      all: "All",
+      ask: { claim: "Need something like this?", rest: "Tell us about yours, it takes a minute." },
+    },
+    items: [
+      ["one", "a home"],
+      ["two", "a business"],
+      ["three", "an estate"],
+      ["four", "a farm"],
+      ["one", "a business"],
+      ["two", "a home"],
+      ["three", "a farm"],
+      ["four", "an estate"],
+    ].map(([n, place]) => ({ name: "Example name", detail: `Service ${n}, ${place}`, service: `Service ${n}`, alt: "A picture of this example." })),
+  },
+  plans: {
+    heading: { claim: "Looking after it.", rest: "Plans that keep everything working after the job." },
+    panel: "What is in it",
+    items: [
+      { label: "Basic", title: "Plan name", line: "One line on who this plan suits and how often you visit.", points: ["What is in it, one", "What is in it, two", "What is in it, three"], action: { label: "Ask about this plan", href: "#quote" } },
+      { label: "Standard", title: "Plan name", line: "One line on who this plan suits and how often you visit.", points: ["Everything in Basic", "What is in it, four", "What is in it, five"], action: { label: "Ask about this plan", href: "#quote" } },
+      { label: "Full", title: "Plan name", line: "One line on who this plan suits and how often you visit.", points: ["Everything in Standard", "What is in it, six", "What is in it, seven"], action: { label: "Ask about this plan", href: "#quote" } },
+    ],
+  },
+  enquiry: {
+    heading: { claim: "Tell us what you need.", rest: "Four short questions, then it is on its way." },
+    panel: "Your request",
+    steps: [
+      { label: "Service", question: "What do you need?", line: "Pick the closest. You can add more in a note.", choices: ["Service one", "Service two", "Service three", "Service four", "Something else"] },
+      { label: "Place", question: "Where is it?", line: "The next question changes with your answer.", choices: ["A home", "A business", "An estate or complex", "A farm or plot"] },
+      {
+        label: "Size",
+        question: "How big is the job?",
+        line: "A rough idea is enough.",
+        choices: ["Small", "Medium", "Large", "Not sure yet"],
+        after: {
+          step: "Service",
+          answers: {
+            "Service two": { question: "How many points to cover?", line: "For Service two: count the places you want covered.", choices: ["Up to 4 points", "5 to 8 points", "More than 8", "Not sure yet"] },
+          },
+        },
+      },
+    ],
+    details: {
+      label: "Your details",
+      question: "How do we reach you?",
+      line: "Only to answer this request.",
+      name: "Name",
+      reach: "Phone or email",
+      reachHint: "Whichever you prefer",
+      note: "Anything else",
+      noteHint: "Optional: the address, a good time to call, a photo link",
+      send: "Send request",
+    },
+    note: "Sent to our inbox when you finish. We reply within a working day.",
+    sent: { title: "Sent. Thank you.", line: "It is in our inbox now. We reply within a working day.", again: "Send another" },
+    back: "Back",
+    next: "Next",
+  },
+  questions: {
+    heading: { claim: "Questions.", rest: "Anything else, ask in the form." },
+    items: [
+      { question: "Which areas do you cover?", answer: "Name the towns or the distance you travel, and whether call-outs cost more further out." },
+      { question: "Do you work on things you did not put in?", answer: "Say yes or no, and what you check first." },
+      { question: "How fast can you come out?", answer: "Give the usual wait, and what counts as urgent." },
+      { question: "Is there a guarantee?", answer: "Say how long, and what it covers." },
+    ],
+  },
+  footer: {
+    line: "A short line about the business.",
+    links: [
+      { label: "What we can do", href: "#what-we-can-do" },
+      { label: "Questions", href: "#questions" },
+      { label: "Get a quote", href: "#quote" },
+    ],
+    address: "Street and number, town. Areas covered. Registration number.",
+  },
+}
+
+const number = (i: number) => String(i + 1).padStart(2, "0")
+
+// The services as a numbered index: each row opens in place to its
+// picture, words and what is included, with Ask about this, which starts
+// the enquiry with that service.
+function EditorialServiceList({ data = services, onAsk }: { data?: Pick<EditorialServices, "services">; onAsk?: (service: string) => void }) {
+  const { services: list } = data
+  const id = useId()
+  return (
+    <section id="services" aria-labelledby={`${id}-title`} className="flex flex-col gap-6">
+      <TwoTone heading={list.heading} id={`${id}-title`} />
+      <div className="flex flex-col">
+        <Separator />
+        <Accordion defaultValue={[list.items[0]?.name]}>
+          {list.items.map((item, i) => (
+            <AccordionItem key={item.name} value={item.name}>
+              <AccordionTrigger>
+                <span className="flex flex-1 items-baseline gap-4">
+                  <Text inline variant="quiet" mono className="w-6">{number(i)}</Text>
+                  <Text inline variant="strong" className="flex-1">{item.name}</Text>
+                  <Text inline variant="quiet" className="max-sm:hidden">{item.line}</Text>
+                </span>
+              </AccordionTrigger>
+              <AccordionContent>
+                <div className="flex flex-col gap-4 pb-2 sm:pl-10">
+                  <MediaSlot ratio="16:9" src={item.src} alt={item.alt} />
+                  <Text>{item.text}</Text>
+                  <div className="flex flex-wrap gap-1.5">
+                    {item.included.map((point) => (
+                      <Badge key={point} variant="outline">{point}</Badge>
+                    ))}
+                  </div>
+                  <div className="flex">
+                    <Button variant="secondary" asChild>
+                      <a href="#quote" onClick={() => onAsk?.(item.name)}>
+                        {list.ask}
+                        <ArrowRightIcon data-icon="inline-end" />
+                      </a>
+                    </Button>
+                  </div>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+        <Separator />
+      </div>
+    </section>
+  )
+}
+
+// A customer's words at the display size, two-tone, who said them, then
+// the figures as rows.
+function EditorialProof({ data = services }: { data?: Pick<EditorialServices, "proof"> }) {
+  const { proof } = data
+  return (
+    <section aria-label={proof.label} className="flex flex-col gap-8">
+      <Text variant="eyebrow">{proof.label}</Text>
+      <figure className="flex flex-col gap-8">
+        <blockquote>
+          <PageHeaderTitle level={2} size="display" wrap>
+            {proof.quote.claim} <Text inline tone="muted">{proof.quote.rest}</Text>
+          </PageHeaderTitle>
+        </blockquote>
+        <figcaption className="flex items-center gap-3">
+          <BrandSphere tone="empty" />
+          <span className="flex flex-col">
+            <Text variant="strong">{proof.name}</Text>
+            <Text variant="quiet">{proof.place}</Text>
+          </span>
+        </figcaption>
+      </figure>
+      <dl className="flex flex-col">
+        {proof.figures.map((figure) => (
+          <div key={figure.label} className="flex flex-col">
+            <Separator />
+            <div className="flex items-baseline justify-between gap-4 py-3">
+              <dt><Text>{figure.label}</Text></dt>
+              <dd><Text variant="strong" mono>{figure.value}</Text></dd>
+            </div>
+          </div>
+        ))}
+        <Separator />
+      </dl>
+    </section>
+  )
+}
+
+// A tile with its words inside: Media Slot's caption.
+function ExampleTile({ item }: { item: Example }) {
+  return <MediaSlot ratio="4:5" src={item.src} alt={item.alt} caption={{ title: item.name, detail: item.detail }} />
+}
+
+// What we can do on the home page: the first four examples, two up, and a
+// link on to the whole page.
+function EditorialExamples({ data = services }: { data?: Pick<EditorialServices, "examples"> }) {
+  const { examples } = data
+  return (
+    <section aria-labelledby="examples" className="flex flex-col gap-6">
+      <TwoTone heading={examples.heading} id="examples" />
+      <div className="grid grid-cols-2 gap-2">
+        {examples.items.slice(0, 4).map((item, i) => (
+          <ExampleTile key={i} item={item} />
+        ))}
+      </div>
+      <div className="flex">
+        <Button variant="secondary" asChild>
+          <a href={examples.more.href}>
+            {examples.more.label}
+            <ArrowRightIcon data-icon="inline-end" />
+          </a>
+        </Button>
+      </div>
+    </section>
+  )
+}
+
+// The enquiry: one question at a time on a Peek Card, the request filling
+// in on the right; then the details and Send; then a thank-you. A step's
+// question can change with an earlier answer (after). start begins it
+// with a first answer already picked, from Ask about this. onSend gets the
+// answers by label and the details; the site sends them on (an email from
+// its own route). Until onSend settles the button waits; if it throws,
+// the request stays and the button asks again.
+type EnquiryRequest = { answers: Record<string, string>; name: string; reach: string; note: string }
+
+function EditorialEnquiry({
+  data = services,
+  start,
+  onSend,
+}: {
+  data?: Pick<EditorialServices, "brand" | "enquiry">
+  start?: string
+  onSend?: (request: EnquiryRequest) => Promise<void> | void
+}) {
+  const { enquiry } = data
+  const steps = enquiry.steps
+  const id = useId()
+  const [step, setStep] = useState(0)
+  const [answers, setAnswers] = useState<Record<string, string>>({})
+  const [details, setDetails] = useState({ name: "", reach: "", note: "" })
+  const [state, setState] = useState<"filling" | "sending" | "sent" | "failed">("filling")
+  const [seen, setSeen] = useState<string | undefined>(undefined)
+
+  // A new start from Ask about this: begin again with it picked.
+  if (start !== seen) {
+    setSeen(start)
+    if (start) {
+      setAnswers({ [steps[0].label]: start })
+      setStep(1)
+      setState("filling")
+    }
+  }
+
+  const total = steps.length + 1
+  const asking = state !== "sent" && step < steps.length
+  const current = asking ? steps[step] : undefined
+  const shown: EnquiryChoices | undefined = current && current.after ? (current.after.answers[answers[current.after.step]] ?? current) : current
+  const picked = current ? answers[current.label] : undefined
+  const ready = details.name.trim() !== "" && details.reach.trim() !== ""
+
+  const pick = (choice: string) => {
+    if (!current) return
+    // Later answers may no longer fit: drop them.
+    const kept: Record<string, string> = {}
+    for (const s of steps.slice(0, step)) if (answers[s.label]) kept[s.label] = answers[s.label]
+    setAnswers({ ...kept, [current.label]: choice })
+  }
+  const send = async () => {
+    setState("sending")
+    try {
+      await onSend?.({ answers, ...details })
+      setState("sent")
+    } catch {
+      setState("failed")
+    }
+  }
+  const restart = () => {
+    setAnswers({})
+    setDetails({ name: "", reach: "", note: "" })
+    setStep(0)
+    setState("filling")
+  }
+
+  return (
+    <section id="quote" aria-labelledby={`${id}-title`} className="flex flex-col gap-10">
+      <TwoTone heading={enquiry.heading} id={`${id}-title`} />
+      <PeekCard className="md:-mx-30">
+        <PeekCardIntro className="gap-6" aria-live="polite">
+          {state === "sent" ? (
+            <>
+              <BrandSphere color={data.brand} />
+              <div className="flex flex-col gap-2">
+                <PeekCardTitle>{enquiry.sent.title}</PeekCardTitle>
+                <PeekCardDescription>{enquiry.sent.line}</PeekCardDescription>
+              </div>
+              <div className="flex">
+                <Button variant="secondary" onClick={restart}>{enquiry.sent.again}</Button>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="flex flex-col gap-2">
+                <Text variant="quiet" mono>{step + 1} of {total}</Text>
+                <Progress value={((step + 1) / total) * 100} aria-label={`Question ${step + 1} of ${total}`} />
+              </div>
+              {shown && current ? (
+                <>
+                  <div className="flex flex-col gap-2">
+                    <PeekCardTitle id={`${id}-q`}>{shown.question}</PeekCardTitle>
+                    {shown.line ? <PeekCardDescription>{shown.line}</PeekCardDescription> : null}
+                  </div>
+                  <RadioGroup aria-labelledby={`${id}-q`} value={picked ?? null} onValueChange={(value) => pick(String(value))}>
+                    {shown.choices.map((choice) => (
+                      <RadioGroupCard key={choice} value={choice} title={choice} />
+                    ))}
+                  </RadioGroup>
+                </>
+              ) : (
+                <>
+                  <div className="flex flex-col gap-2">
+                    <PeekCardTitle>{enquiry.details.question}</PeekCardTitle>
+                    <PeekCardDescription>{enquiry.details.line}</PeekCardDescription>
+                  </div>
+                  <FieldGroup className="gap-4">
+                    <Field>
+                      <FieldLabel htmlFor={`${id}-name`}>{enquiry.details.name}</FieldLabel>
+                      <Input id={`${id}-name`} autoComplete="name" value={details.name} onChange={(e) => setDetails({ ...details, name: e.target.value })} />
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor={`${id}-reach`}>{enquiry.details.reach}</FieldLabel>
+                      <Input id={`${id}-reach`} placeholder={enquiry.details.reachHint} value={details.reach} onChange={(e) => setDetails({ ...details, reach: e.target.value })} />
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor={`${id}-note`}>{enquiry.details.note}</FieldLabel>
+                      <Textarea id={`${id}-note`} rows={3} placeholder={enquiry.details.noteHint} value={details.note} onChange={(e) => setDetails({ ...details, note: e.target.value })} />
+                    </Field>
+                  </FieldGroup>
+                </>
+              )}
+              <div className="flex gap-2">
+                {step > 0 ? (
+                  <Button variant="secondary" onClick={() => setStep(step - 1)}>{enquiry.back}</Button>
+                ) : null}
+                {current ? (
+                  <Button disabled={!picked} onClick={() => setStep(step + 1)}>
+                    {enquiry.next}
+                    <ArrowRightIcon data-icon="inline-end" />
+                  </Button>
+                ) : (
+                  <Button disabled={!ready || state === "sending"} onClick={send}>
+                    {enquiry.details.send}
+                    <ArrowRightIcon data-icon="inline-end" />
+                  </Button>
+                )}
+              </div>
+            </>
+          )}
+        </PeekCardIntro>
+        <PeekCardPanel title={enquiry.panel}>
+          {[...steps.map((s) => s.label), enquiry.details.label].map((label, i) => {
+            const value = i < steps.length ? answers[label] : state === "sent" ? details.name : undefined
+            return (
+              <div key={label} className="flex items-center gap-3">
+                <BrandSphere size="sm" {...(value ? { color: data.brand } : { tone: "empty" as const })} />
+                <Text className="flex-1">{label}</Text>
+                <Text variant={value ? "strong" : "quiet"}>{value ?? (i === step && state !== "sent" ? "Now" : "")}</Text>
+              </div>
+            )
+          })}
+          <Text variant="quiet">{state === "failed" ? "It did not send. Try again in a moment." : enquiry.note}</Text>
+        </PeekCardPanel>
+      </PeekCard>
+    </section>
+  )
+}
+
+// The services site's two pages, each a whole page in the column.
+function EditorialServicesHome({ data = services, onSend }: { data?: EditorialServices; onSend?: (request: EnquiryRequest) => Promise<void> | void }) {
+  const [asked, setAsked] = useState<string | undefined>(undefined)
+  return (
+    <SiteColumn>
+      <EditorialHeader data={data} />
+      <main className="flex flex-col gap-32 pt-16 pb-24 md:pt-24">
+        <EditorialHero data={data} />
+        <EditorialServiceList data={data} onAsk={setAsked} />
+        <EditorialProof data={data} />
+        <EditorialExamples data={data} />
+        <EditorialPlans data={data} />
+        <EditorialEnquiry data={data} start={asked} onSend={onSend} />
+        <EditorialQuestions data={data} />
+      </main>
+      <div className="pb-10">
+        <EditorialFooter data={data} />
+      </div>
+    </SiteColumn>
+  )
+}
+
+// What we can do: a display heading and a line, a filter by service (the
+// services that have examples), every example as a tile at 680, and one
+// line on to the enquiry.
+function EditorialExamplesPage({ data = services }: { data?: EditorialServices }) {
+  const { examples } = data
+  const { page } = examples
+  const [filter, setFilter] = useState("all")
+  const names = data.services.items.map((s) => s.name).filter((name) => examples.items.some((e) => e.service === name))
+  const shown = filter === "all" ? examples.items : examples.items.filter((e) => e.service === filter)
+  return (
+    <SiteColumn>
+      <EditorialHeader data={data} />
+      <main className="flex flex-col gap-16 pt-16 pb-24 md:pt-24">
+        <section aria-labelledby="examples-title" className="flex flex-col gap-6">
+          <PageHeaderTitle level={1} size="display" wrap id="examples-title">
+            {page.claim}{" "}
+            <Text inline tone="muted">
+              {page.rest[0]}
+              <Text inline italic>{page.rest[1]}</Text>
+              {page.rest[2]}
+            </Text>
+          </PageHeaderTitle>
+          <Text>{page.line}</Text>
+          <div className="flex overflow-x-auto">
+            <SegmentedControl value={filter} onValueChange={setFilter} aria-label="Services">
+              <SegmentedControlItem value="all">{page.all}</SegmentedControlItem>
+              {names.map((name) => (
+                <SegmentedControlItem key={name} value={name}>{name}</SegmentedControlItem>
+              ))}
+            </SegmentedControl>
+          </div>
+        </section>
+        <div className="grid grid-cols-2 gap-2 md:-mx-30">
+          {shown.map((item, i) => (
+            <ExampleTile key={i} item={item} />
+          ))}
+        </div>
+        <section aria-labelledby="examples-ask" className="flex flex-col gap-6">
+          <TwoTone heading={page.ask} id="examples-ask" />
+          <div className="flex">
+            <Button asChild>
+              <a href={data.contact.href}>
+                {data.contact.label}
+                <ArrowRightIcon data-icon="inline-end" />
+              </a>
+            </Button>
+          </div>
+        </section>
+      </main>
+      <div className="pb-10">
+        <EditorialFooter data={data} />
+      </div>
+    </SiteColumn>
+  )
+}
+
+type EditorialState = "one-page" | "home" | "how" | "services" | "can-do"
+
+// The one-page site, the product site's home or How it works, or the
+// services site's home or What we can do, as the stage's state picks.
 function EditorialPageBlock({ data = site, state = "one-page" }: { data?: EditorialSite; state?: string }) {
   const current = state as EditorialState
   if (current === "home") return <EditorialProductHome />
   if (current === "how") return <EditorialHowPage />
+  if (current === "services") return <EditorialServicesHome />
+  if (current === "can-do") return <EditorialExamplesPage />
   return (
     <SiteColumn>
       <EditorialHeader data={data} />
@@ -723,5 +1304,11 @@ export {
   EditorialFeatures,
   EditorialPlans,
   EditorialSteps,
+  EditorialServicesHome,
+  EditorialExamplesPage,
+  EditorialServiceList,
+  EditorialProof,
+  EditorialExamples,
+  EditorialEnquiry,
 }
-export type { EditorialSite, EditorialProduct }
+export type { EditorialSite, EditorialProduct, EditorialServices, EnquiryRequest }
