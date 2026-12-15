@@ -3774,7 +3774,8 @@
         "@antonio/status-dot",
         "@antonio/text",
         "@antonio/textarea",
-        "@antonio/theme-toggle"
+        "@antonio/theme-toggle",
+        "@antonio/toggle-group"
       ],
       "files": [
         {

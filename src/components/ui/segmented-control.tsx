@@ -9,7 +9,9 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 // the selected fill glides to it (Toggle Group's moving highlight). Arrow
 // keys move between options, Space or Enter picks. Two sizes: default sits at
 // the 28px control height, sm at 24px. Options share equal columns as wide as
-// the widest one, so no option is squeezed into its own padding.
+// the widest one, so no option is squeezed into its own padding. The
+// track never shrinks below its options: in a narrower place it runs past
+// the edge (put it in a row that scrolls sideways).
 
 type SegmentedControlProps = {
   value?: string
@@ -58,6 +60,7 @@ function SegmentedControl({
           "grid auto-cols-fr grid-flow-col rounded-lg bg-muted p-0.5 data-disabled:opacity-50 dark:bg-input/40",
           size === "sm" ? "h-6" : "h-7",
           fullWidth && "w-full",
+          "min-w-max",
           className
         )}
       >

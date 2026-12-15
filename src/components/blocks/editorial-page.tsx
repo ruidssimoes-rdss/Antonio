@@ -25,6 +25,7 @@ import { SiteColumn } from "@/components/ui/site-column"
 import { StatusDot } from "@/components/ui/status-dot"
 import { Text } from "@/components/ui/text"
 import { Textarea } from "@/components/ui/textarea"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 
 // Editorial page: a whole one-page site for a small business that takes
@@ -70,6 +71,8 @@ type PageLink = { label: string; href: string }
 type EditorialSite = {
   name: string
   brand: string
+  // Where the logo goes: the home page, such as "/".
+  home?: string
   logo?: ReactNode
   // A logo with the name drawn in: shown alone in place of the mark and
   // the name, in the header and the footer.
@@ -95,6 +98,9 @@ type EditorialSite = {
     // open. days are 0 (Sunday) to 6, times "08:00" in the site's own time
     // zone; open and closed are the line's words for each.
     hours?: { days: number[]; from: string; to: string; timeZone: string; open: string; closed: string }
+    // A second way in beside the line, such as a phone number with a
+    // tel: link.
+    call?: { label: string; href: string }
   }
   photo: { src?: string; alt: string; caption: string }
   story: { heading: Heading; paragraphs: string[] }
@@ -297,7 +303,7 @@ function TwoTone({ heading, id }: { heading: Heading; id?: string }) {
   )
 }
 
-type SiteChrome = Pick<EditorialSite, "name" | "brand" | "logo" | "wordmark" | "pages" | "account" | "contact">
+type SiteChrome = Pick<EditorialSite, "name" | "brand" | "home" | "logo" | "wordmark" | "pages" | "account" | "contact">
 
 function Brand({ data }: { data: SiteChrome }) {
   if (data.wordmark) return <span className="flex items-center">{data.wordmark}</span>
@@ -314,7 +320,7 @@ function EditorialHeader({ data = site }: { data?: SiteChrome }) {
   const action = data.account ?? data.contact
   return (
     <header className="flex h-16 items-center justify-between gap-4">
-      <a href="#" aria-label={data.wordmark ? data.name : undefined} className="flex min-w-0 items-center gap-2.5">
+      <a href={data.home ?? "#"} aria-label={data.wordmark ? data.name : undefined} className="flex min-w-0 items-center gap-2.5">
         <Brand data={data} />
       </a>
       <nav aria-label="Main" className="flex shrink-0 items-center gap-1.5">
@@ -390,7 +396,14 @@ function EditorialHero({ data = site }: { data?: Pick<EditorialSite, "contact" |
           </a>
         </Button>
         </div>
-        {hero.hours ? <OpenLine hours={hero.hours} /> : <Text variant="quiet">{hero.reassurance}</Text>}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          {hero.hours ? <OpenLine hours={hero.hours} /> : <Text variant="quiet">{hero.reassurance}</Text>}
+          {hero.call ? (
+            <Text variant="quiet">
+              <Link href={hero.call.href}>{hero.call.label}</Link>
+            </Text>
+          ) : null}
+        </div>
       </div>
     </section>
   )
@@ -795,6 +808,7 @@ const services: EditorialServices = {
       open: "Open now. Replies within two hours.",
       closed: "Closed now. We reply first thing on the next working day.",
     },
+    call: { label: "Or call 000 000 0000", href: "tel:+0000000000" },
   },
   services: {
     heading: { claim: "What we do.", rest: "Every service on one list, open one to see more." },
@@ -908,8 +922,10 @@ const number = (i: number) => String(i + 1).padStart(2, "0")
 // The services as a numbered index: each row opens in place to its
 // picture, words and what is included, with Ask about this, which starts
 // the enquiry with that service.
-function EditorialServiceList({ data = services, onAsk }: { data?: Pick<EditorialServices, "services">; onAsk?: (service: string) => void }) {
+function EditorialServiceList({ data = services, onAsk }: { data?: Pick<EditorialServices, "services"> & Partial<Pick<EditorialServices, "contact">>; onAsk?: (service: string) => void }) {
   const { services: list } = data
+  // Ask about this goes where the contact action goes: the enquiry.
+  const ask = data.contact?.href ?? "#quote"
   const id = useId()
   return (
     <section id="services" aria-labelledby={`${id}-title`} className="flex flex-col gap-6">
@@ -937,7 +953,7 @@ function EditorialServiceList({ data = services, onAsk }: { data?: Pick<Editoria
                   </div>
                   <div className="flex">
                     <Button variant="secondary" asChild>
-                      <a href="#quote" onClick={() => onAsk?.(item.name)}>
+                      <a href={ask} onClick={() => onAsk?.(item.name)}>
                         {list.ask}
                         <ArrowRightIcon data-icon="inline-end" />
                       </a>
@@ -1027,14 +1043,16 @@ function EditorialExamples({ data = services }: { data?: Pick<EditorialServices,
 // answers by label and the details; the site sends them on (an email from
 // its own route). Until onSend settles the button waits; if it throws,
 // the request stays and the button asks again.
-type EnquiryRequest = { answers: Record<string, string>; name: string; reach: string; note: string }
+// website is a trap field hidden from people: a request that fills it
+// came from a bot, and the site can drop it.
+type EnquiryRequest = { answers: Record<string, string>; name: string; reach: string; note: string; website: string }
 
 function EditorialEnquiry({
   data = services,
   start,
   onSend,
 }: {
-  data?: Pick<EditorialServices, "brand" | "enquiry">
+  data?: Pick<EditorialServices, "brand" | "enquiry"> & Partial<Pick<EditorialServices, "contact">>
   start?: string
   onSend?: (request: EnquiryRequest) => Promise<void> | void
 }) {
@@ -1043,7 +1061,7 @@ function EditorialEnquiry({
   const id = useId()
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<Record<string, string>>({})
-  const [details, setDetails] = useState({ name: "", reach: "", note: "" })
+  const [details, setDetails] = useState({ name: "", reach: "", note: "", website: "" })
   const [state, setState] = useState<"filling" | "sending" | "sent" | "failed">("filling")
   const [seen, setSeen] = useState<string | undefined>(undefined)
 
@@ -1082,13 +1100,13 @@ function EditorialEnquiry({
   }
   const restart = () => {
     setAnswers({})
-    setDetails({ name: "", reach: "", note: "" })
+    setDetails({ name: "", reach: "", note: "", website: "" })
     setStep(0)
     setState("filling")
   }
 
   return (
-    <section id="quote" aria-labelledby={`${id}-title`} className="flex flex-col gap-10">
+    <section id={data.contact?.href.startsWith("#") ? data.contact.href.slice(1) : "quote"} aria-labelledby={`${id}-title`} className="flex flex-col gap-10">
       <TwoTone heading={enquiry.heading} id={`${id}-title`} />
       <PeekCard className="md:-mx-30">
         <PeekCardIntro className="gap-6" aria-live="polite">
@@ -1140,6 +1158,7 @@ function EditorialEnquiry({
                       <FieldLabel htmlFor={`${id}-note`}>{enquiry.details.note}</FieldLabel>
                       <Textarea id={`${id}-note`} rows={3} placeholder={enquiry.details.noteHint} value={details.note} onChange={(e) => setDetails({ ...details, note: e.target.value })} />
                     </Field>
+                    <input type="text" name="website" hidden aria-hidden="true" tabIndex={-1} autoComplete="off" value={details.website} onChange={(e) => setDetails({ ...details, website: e.target.value })} />
                   </FieldGroup>
                 </>
               )}
@@ -1203,7 +1222,7 @@ function EditorialServicesHome({ data = services, onSend }: { data?: EditorialSe
 }
 
 // What we can do: a display heading and a line, a filter by service (the
-// services that have examples), every example as a tile at 680, and one
+// services that have examples, as a row of options that wraps), every example as a tile at 680, and one
 // line on to the enquiry.
 function EditorialExamplesPage({ data = services }: { data?: EditorialServices }) {
   const { examples } = data
@@ -1225,14 +1244,19 @@ function EditorialExamplesPage({ data = services }: { data?: EditorialServices }
             </Text>
           </PageHeaderTitle>
           <Text>{page.line}</Text>
-          <div className="flex overflow-x-auto">
-            <SegmentedControl value={filter} onValueChange={setFilter} aria-label="Services">
-              <SegmentedControlItem value="all">{page.all}</SegmentedControlItem>
-              {names.map((name) => (
-                <SegmentedControlItem key={name} value={name}>{name}</SegmentedControlItem>
-              ))}
-            </SegmentedControl>
-          </div>
+          <ToggleGroup
+            variant="outline"
+            spacing={1}
+            value={[filter]}
+            onValueChange={(next: string[]) => next[0] && setFilter(next[0])}
+            aria-label="Services"
+            className="flex-wrap"
+          >
+            <ToggleGroupItem value="all">{page.all}</ToggleGroupItem>
+            {names.map((name) => (
+              <ToggleGroupItem key={name} value={name}>{name}</ToggleGroupItem>
+            ))}
+          </ToggleGroup>
         </section>
         <div className="grid grid-cols-2 gap-2 md:-mx-30">
           {shown.map((item, i) => (

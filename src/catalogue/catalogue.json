@@ -7082,7 +7082,7 @@
     "site/patterns"
    ],
    "requiresTokens": [],
-   "size": 1162,
+   "size": 1238,
    "synonyms": [
     "toggle buttons",
     "view switch"
@@ -8851,6 +8851,10 @@
     {
      "kind": "block",
      "slug": "right-panels"
+    },
+    {
+     "kind": "block",
+     "slug": "editorial-page"
     }
    ],
    "usedBy": [
@@ -11895,6 +11899,10 @@
     {
      "kind": "piece",
      "slug": "theme-toggle"
+    },
+    {
+     "kind": "piece",
+     "slug": "toggle-group"
     }
    ],
    "usedIn": [],

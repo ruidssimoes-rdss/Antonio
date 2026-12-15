@@ -2,6 +2,21 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.25.1
+
+15 December 2026
+
+Fixes from the first services site built on the Editorial page.
+
+### Fixed
+
+- **Segmented Control**: options no longer squeeze into each other when there are more than fit. The track keeps its options' width and runs past the edge, so a row that scrolls sideways shows them all.
+- **Editorial page**: the filter on What we can do is now a row of options that wraps onto a second line, so seven or more services all show. Ask about this goes to the contact action's address, and the enquiry takes its place from it.
+
+### Updated
+
+- **Editorial page**: `home` links the logo to the home page from any page. `hero.call` adds a second way in beside the open line, such as a phone number with a `tel:` link (footer links take `tel:` too). The enquiry has a hidden trap field, passed to `onSend` as `website`: a request that fills it came from a bot.
+
 ## 3.25.0
 
 15 December 2026
