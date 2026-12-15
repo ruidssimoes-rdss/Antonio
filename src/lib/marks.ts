@@ -337,7 +337,7 @@ const marks: Mark[] = [
   ...sitePass("updated", ["library/rating", "blocks/site-hero", "library/calendar", "library/date-picker", "library/error-state", "library/chart", "library/paged-reader", "library/label", "library/menu", "library/app-shell"]),
   // 3.25.0: Editorial page grows a services site (Services home, What we
   // can do, a stepped enquiry); Media Slot takes a caption.
-  ...servicesSite("updated", ["blocks/editorial-page", "library/media-slot"]),
+  ...servicesSite("updated", ["blocks/editorial-page", "library/media-slot", "library/segmented-control"]),
 ]
 
 
