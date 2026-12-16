@@ -8,15 +8,21 @@
   "files": [
     {
       "path": "src/components/ui/site-column.tsx",
-      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Site Column: the narrow column a small site's page sits in: 440 of\n// content in the middle of the window (24 each side on a phone). A part\n// that needs more room breaks out to 680 from 768px with md:-mx-30. On wide\n// screens (1680px and up) the whole column grows by a quarter, type,\n// spacing and breakouts together, so a line holds the same words and the\n// page keeps its shape, only larger. grow={false} keeps it at 440.\n\nfunction SiteColumn({\n  grow = true,\n  className,\n  ...props\n}: React.ComponentProps<\"div\"> & { grow?: boolean }) {\n  return (\n    <div\n      data-slot=\"site-column\"\n      className={cn(\"mx-auto flex w-full max-w-122 flex-col px-6\", grow && \"min-[1680px]:[zoom:1.25]\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { SiteColumn }\n",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Site Column: the narrow column a small site's page sits in: 440 of\n// content in the middle of the window (24 each side on a phone). A part\n// that needs more room breaks out to 680 from 768px with md:-mx-30. On wide\n// screens (1680px and up) the whole column grows by an eighth, to 495, type,\n// spacing and breakouts together, so a line holds the same words and the\n// page keeps its shape, only a little larger. grow={false} keeps it at 440.\n\nfunction SiteColumn({\n  grow = true,\n  className,\n  ...props\n}: React.ComponentProps<\"div\"> & { grow?: boolean }) {\n  return (\n    <div\n      data-slot=\"site-column\"\n      className={cn(\"mx-auto flex w-full max-w-122 flex-col px-6\", grow && \"min-[1680px]:[zoom:1.125]\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { SiteColumn }\n",
       "type": "registry:ui",
       "target": "@ui/site-column.tsx"
     }
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.25.1",
+    "release": "3.25.2",
     "changes": [
+      {
+        "date": "2026-12-16",
+        "version": "3.25.2",
+        "kind": "Fixed",
+        "text": "on screens `1680px` and wider the column now grows by an eighth, to `495px`, instead of a quarter. Type and spacing grow with it, so text reads about 10% smaller than before on a big screen. Below `1680px` nothing changes, and `grow={false}` still keeps it at `440px`."
+      },
       {
         "date": "2026-12-11",
         "version": "3.11.0",

@@ -2,6 +2,16 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.25.2
+
+16 December 2026
+
+Small sites are calmer on big screens.
+
+### Fixed
+
+- **Site Column**: on screens `1680px` and wider the column now grows by an eighth, to `495px`, instead of a quarter. Type and spacing grow with it, so text reads about 10% smaller than before on a big screen. Below `1680px` nothing changes, and `grow={false}` still keeps it at `440px`.
+
 ## 3.25.1
 
 15 December 2026
