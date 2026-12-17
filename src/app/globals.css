@@ -106,6 +106,7 @@
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
   --color-quiet-foreground: var(--quiet-foreground);
+  --color-mark: var(--mark);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
@@ -490,6 +491,7 @@
   --muted: rgb(0 0 0 / 3%);
   --muted-foreground: #646464;
   --quiet-foreground: #8e8e8e;
+  --mark: #202020; /* data marks drawn in steps of one ink: heat cells, matrix columns */
   --accent: rgb(0 0 0 / 6%);
   --accent-foreground: #202020;
   --destructive: #d13415;
@@ -595,6 +597,7 @@
   --muted: rgb(255 255 255 / 4%);
   --muted-foreground: #b4b4b4;
   --quiet-foreground: #6f6f6f;
+  --mark: #efefef;
   --accent: rgb(255 255 255 / 11%);
   --accent-foreground: #efefef;
   --destructive: #e54d2e;

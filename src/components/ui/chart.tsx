@@ -392,7 +392,7 @@ function useChartAnimation(data: unknown) {
 // at the end. Every square has a tooltip; to a screen reader the grid is
 // one picture described by summary. Nothing moves on load. Below 768 only
 // the last phoneColumns columns show.
-const heatSteps = ["bg-muted dark:bg-track", "bg-foreground/14", "bg-foreground/32", "bg-foreground/56", "bg-foreground/85"]
+const heatSteps = ["bg-muted dark:bg-track", "bg-mark/14", "bg-mark/32", "bg-mark/56", "bg-mark/85"]
 
 function heatStep(value: number, max: number) {
   if (value <= 0 || max <= 0) return 0
@@ -647,7 +647,7 @@ function ChartMatrix({
       const x = index * columnPitch
       const side = (column.value ?? 0) < 0 ? "down" : "up"
       const count = column.value === null ? 0 : filled(column.value, (side === "up" ? up : down) * across)
-      const ink = column.selected ? "fill-foreground/85" : "fill-foreground/32"
+      const ink = column.selected ? "fill-mark/85" : "fill-mark/32"
       const cells: React.ReactNode[] = []
       for (const where of ["up", "down"] as const) {
         const total = (where === "up" ? up : down) * across

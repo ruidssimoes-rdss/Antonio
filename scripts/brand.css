@@ -1,12 +1,14 @@
 /* Brand: an app's own accent over António. The installer imports this
    file in the app's main CSS file, right after antonio.css, so it wins.
-   Set --brand and --brand-foreground in both blocks, then check:
-   1. --brand-foreground on --brand: 4.5:1 or more, Day and Night.
-   2. --brand on the background (#ffffff Day, #0b0b0b Night) and on the
-      app panel (--sheet: #ffffff Day, #0b0b0b Night): 4.5:1 or more on
-      all four, since it colours text (today in calendars, outline badges).
-      Maré teal: 5.5 and 5.5 Day, 7.0 and 5.2 Night.
-   3. Night --brand no lighter than #efefef (the Night ceiling).
+   Two ways to fill it:
+   1. Let António work it out: npx antonio-ui add brand --accent "#0f766e"
+      (and, if wanted, --base warm or cool, --contrast soft or high). It
+      writes this file whole, Day and Night, with every pair passing.
+   2. By hand: set --brand and --brand-foreground in both blocks.
+   Either way, npx antonio-ui check reads this file and says which pair
+   fails: the words on the brand, the brand on the page, a card and the app
+   panel (4.5:1 each, since it colours text too), the focus ring (3:1), and
+   a Night brand no lighter than #efefef.
    The lines under the two settings carry the brand to Primary, the focus
    outline, the Slider range, the Sidebar's primary and cobalt. Leave them
    as they are: nothing else in António is set by an app. */
