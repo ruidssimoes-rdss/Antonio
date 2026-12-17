@@ -126,6 +126,15 @@ npx antonio-ui add brand
 
 Adds a starter brand.css, the app's accent and the text on it, Day and Night, and imports it after antonio.css. It is the app's file: adding it again never overwrites it.
 
+Or let António work it out from one colour:
+
+```
+npx antonio-ui add brand --accent "#0f766e"
+npx antonio-ui add brand --accent "#0f766e" --base warm --contrast high
+```
+
+It writes brand.css whole, Day and Night: the nearest values to the accent that read at 4.5:1, light or dark words for buttons, and the accent carried to Primary, the focus ring, the range, selected text, the current row and chart marks. `--base` is neutral, warm or cool and tints the greys. `--contrast` is soft, standard or high. A file made this way is replaced when the line is run again; a hand written one is kept unless `--yes` is given. `antonio-ui check` reads brand.css either way and fails a pair that is hard to read.
+
 ## Teach the app's agents
 
 ```sh

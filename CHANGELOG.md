@@ -2,6 +2,22 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.26.0
+
+17 December 2026
+
+One accent in, a whole theme out. António now works an app's colours out for it, Day and Night, and checks that they read.
+
+### New
+
+- **Theme generator**: `npx antonio-ui add brand --accent "#0f766e"` writes the app's `brand.css` from one colour. It finds the Day and Night values that read at `4.5:1`, picks light or dark words for buttons, and carries the accent to Primary, the focus ring, the range, selected text, the current row and chart marks. Text, surfaces, edges and status colours stay as they are. Needs installer `0.6.0`.
+- **Base and contrast**: `--base warm` or `--base cool` tints the greys. `--contrast soft` or `--contrast high` sets how strong edges, marks and muted text are. Left out, both stay as António has them.
+- **Brand check**: `npx antonio-ui check` now reads `brand.css` and fails a pair that is hard to read, such as pale words on a pale button, hand written files included.
+
+### Updated
+
+- **Chart**: heat cells and matrix columns read a new token, `--mark`, so an accent reaches them. With no accent they look as before.
+
 ## 3.25.2
 
 16 December 2026
