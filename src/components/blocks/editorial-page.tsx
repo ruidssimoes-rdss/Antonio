@@ -1285,8 +1285,7 @@ function EditorialExamplesPage({ data = services }: { data?: EditorialServices }
 // More sections for any of the sites above, each on the column's own
 // measures: a heading, 24, then the content; rows 16 above and below with
 // a hairline between them only, none closing the list; the column in four,
-// labels in the first and content from the second. A section's way on is a
-// link, not a button. Take the ones a site needs. A statement at the
+// labels in the first and content from the second. Take the ones a site needs. A statement at the
 // display size; figures two up; names as words or logos; people as a small
 // portrait beside a name, a role and a line; a journal with the newest
 // post's picture and the rest as rows; a history by year; a price list in
@@ -1393,13 +1392,18 @@ const more: EditorialMore = {
   },
 }
 
-// A way on from a section: one standalone link, never a button, so each
-// page keeps its one filled action.
+// A way on from a section: the quiet button with an arrow, as on the
+// rest of the page.
 function More({ link }: { link: PageLink }) {
   return (
-    <Text variant="strong">
-      <Link variant="standalone" href={link.href}>{link.label}</Link>
-    </Text>
+    <div className="flex">
+      <Button variant="secondary" asChild>
+        <a href={link.href}>
+          {link.label}
+          <ArrowRightIcon data-icon="inline-end" />
+        </a>
+      </Button>
+    </div>
   )
 }
 
