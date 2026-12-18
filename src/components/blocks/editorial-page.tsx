@@ -32,11 +32,11 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
 // Editorial page: a whole one-page site for a small business that takes
 // orders by message: a studio, a maker, a small shop. One Site Column, 440
 // wide, on the grammar of the portfolio: the logo and name, then FAQ and the
-// one contact action on a tray (Button Group look "tray") and the theme switch; a hero (media, display heading, a line, two
-// buttons and a reassurance line); a photo with its caption; the story; a
-// two-up gallery; how ordering works, a Peek Card that breaks out to 680;
-// an invitation tile; questions; and a one-line footer over a still
-// halftone band. Headings are two-tone: the claim in the text colour, the
+// one contact action on a tray (Button Group look "tray") and the theme switch; a hero (media, display heading, a line and two
+// buttons); a photo with its caption; the story; a two-up gallery; how
+// ordering works, a Peek Card in the column; an invitation tile;
+// questions; and a footer (brand and line, Contact and Find us, a still
+// halftone band, the year and Back to top). Headings are two-tone: the claim in the text colour, the
 // rest muted. Every picture is a Media Slot, empty until the owner fills it,
 // and every line describes what goes there. One data object feeds it all;
 // brand is the owner's colour, carried by the spheres. Nothing moves on load.
@@ -102,8 +102,7 @@ type EditorialSite = {
     rest: [string, string, string]
     line: string
     second: { label: string; href: string }
-    reassurance: string
-    // Opening hours: given, the reassurance line carries a dot, green while
+    // Opening hours: given, a line under the buttons carries a dot, green while
     // open. days are 0 (Sunday) to 6, times "08:00" in the site's own time
     // zone; open and closed are the line's words for each.
     hours?: { days: number[]; from: string; to: string; timeZone: string; open: string; closed: string }
@@ -138,7 +137,6 @@ const site: EditorialSite = {
     rest: ["Then ", "who", " it is for."],
     line: "One or two sentences on how you work, where you are and what makes it yours. Short enough to read at a glance.",
     second: { label: "See the work", href: "#work" },
-    reassurance: "A short reassurance line: where you are, or how fast you reply.",
   },
   photo: { alt: "A photo of the place, the people or the work in progress.", caption: "A caption for the photo: what it shows, where or when." },
   story: {
@@ -241,7 +239,6 @@ const product: EditorialProduct = {
     rest: ["Then ", "who", " it is for."],
     line: "One or two sentences on how it works and what makes it yours. Short enough to read at a glance.",
     second: { label: "See how it works", href: "#how-it-works" },
-    reassurance: "A short reassurance line: free to try, or no card needed.",
   },
   screen: {
     alt: "A screen of the product.",
@@ -471,10 +468,12 @@ function EditorialHero({ data = site, media, align }: { data?: Pick<EditorialSit
         <PageHeaderTitle level={1} size="display" id="hero-title">{title}</PageHeaderTitle>
         <Text>{hero.line}</Text>
         <div className="flex flex-wrap gap-2">{actions}</div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          {hero.hours ? <OpenLine hours={hero.hours} /> : <Text variant="quiet">{hero.reassurance}</Text>}
-          {call}
-        </div>
+        {hero.hours || call ? (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            {hero.hours ? <OpenLine hours={hero.hours} /> : null}
+            {call}
+          </div>
+        ) : null}
       </div>
     </section>
   )
@@ -885,7 +884,6 @@ const services: EditorialServices = {
     rest: ["Then ", "where", " you do it."],
     line: "One or two sentences on the work you take on, who it is for and why people trust you with it. Short enough to read at a glance.",
     second: { label: "See what we can do", href: "#what-we-can-do" },
-    reassurance: "A short reassurance line: when you are open, or how fast you reply.",
     hours: {
       days: [1, 2, 3, 4, 5],
       from: "08:00",
