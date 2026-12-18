@@ -1282,7 +1282,370 @@ function EditorialExamplesPage({ data = services }: { data?: EditorialServices }
   )
 }
 
-type EditorialState = "one-page" | "home" | "how" | "services" | "can-do"
+// More sections for any of the sites above, each on the column's own
+// measures: a heading, 24, then the content; rows on hairlines; tiles two
+// up, or four up for small marks, with 8 between. Take the ones a site
+// needs. A statement at the display size; figures two up; names as a grid
+// of marks; people as a small portrait beside a name and a line; a journal
+// with the newest post's picture and the rest as dated rows; a history by
+// year; a price list in groups; where to find the place and when; and one
+// field to sign up.
+type EditorialMore = {
+  statement: { label: string; claim: string; rest: string; more: PageLink }
+  figures: { heading: Heading; items: { value: string; label: string }[] }
+  names: { heading: Heading; items: { src?: string; alt: string }[]; line: string }
+  people: { heading: Heading; items: { name: string; role: string; line: string; src?: string; alt: string }[] }
+  journal: { heading: Heading; lead: { src?: string; alt: string }; posts: { date: string; title: string; href: string }[]; more: PageLink }
+  history: { heading: Heading; items: { year: string; title: string; line: string }[] }
+  prices: { heading: Heading; groups: { name: string; items: { name: string; detail: string; price: string }[] }[]; note: string }
+  visit: { heading: Heading; src?: string; alt: string; rows: { label: string; value: string; href?: string }[]; more: PageLink }
+  signup: { heading: Heading; line: string; field: string; placeholder: string; action: string; note: string }
+}
+
+const more: EditorialMore = {
+  statement: {
+    label: "Short label",
+    claim: "One sentence you would stand behind in front of any customer.",
+    rest: "Then the half that says why it matters to them.",
+    more: { label: "Read the story", href: "#story" },
+  },
+  figures: {
+    heading: { claim: "In numbers.", rest: "Four figures, each with what it counts." },
+    items: [
+      { value: "00", label: "What this number counts" },
+      { value: "00", label: "What this number counts" },
+      { value: "00%", label: "What this share is of" },
+      { value: "0.0", label: "What this score measures" },
+    ],
+  },
+  names: {
+    heading: { claim: "Who you work with.", rest: "Eight names people will know." },
+    items: Array.from({ length: 8 }, () => ({ alt: "A logo." })),
+    line: "One line on the kind of customer these are.",
+  },
+  people: {
+    heading: { claim: "The people.", rest: "Who a customer will meet." },
+    items: [
+      { name: "Full name", role: "Role", line: "One line on what they do here and what to ask them about.", alt: "A portrait." },
+      { name: "Full name", role: "Role", line: "One line on what they do here and what to ask them about.", alt: "A portrait." },
+      { name: "Full name", role: "Role", line: "One line on what they do here and what to ask them about.", alt: "A portrait." },
+    ],
+  },
+  journal: {
+    heading: { claim: "Journal.", rest: "News, notes and work in progress." },
+    lead: { alt: "The picture of the newest post." },
+    posts: [
+      { date: "00 Mon", title: "The title of the newest post", href: "#" },
+      { date: "00 Mon", title: "The title of an earlier post", href: "#" },
+      { date: "00 Mon", title: "The title of an earlier post", href: "#" },
+      { date: "00 Mon", title: "The title of an earlier post", href: "#" },
+    ],
+    more: { label: "All posts", href: "#" },
+  },
+  history: {
+    heading: { claim: "So far.", rest: "The few moments that made the business." },
+    items: [
+      { year: "0000", title: "What happened", line: "One line on why it mattered." },
+      { year: "0000", title: "What happened", line: "One line on why it mattered." },
+      { year: "0000", title: "What happened", line: "One line on why it mattered." },
+      { year: "0000", title: "What happened", line: "One line on why it mattered." },
+    ],
+  },
+  prices: {
+    heading: { claim: "Prices.", rest: "What things cost, said plainly." },
+    groups: [
+      {
+        name: "Group name",
+        items: [
+          { name: "Item name", detail: "What it includes", price: "00" },
+          { name: "Item name", detail: "What it includes", price: "00" },
+          { name: "Item name", detail: "What it includes", price: "00" },
+        ],
+      },
+      {
+        name: "Group name",
+        items: [
+          { name: "Item name", detail: "What it includes", price: "00" },
+          { name: "Item name", detail: "What it includes", price: "00" },
+        ],
+      },
+    ],
+    note: "A line on what a price leaves out, or when it changes.",
+  },
+  visit: {
+    heading: { claim: "Find us.", rest: "Where to come and when." },
+    alt: "A map, or a photo of the door.",
+    rows: [
+      { label: "Address", value: "Street and number, town" },
+      { label: "Open", value: "Days, from and to" },
+      { label: "Call", value: "Phone number", href: "#" },
+      { label: "Write", value: "Email address", href: "#" },
+    ],
+    more: { label: "Get directions", href: "#" },
+  },
+  signup: {
+    heading: { claim: "Hear from us.", rest: "How often, and what about." },
+    line: "One line on what people get for their address.",
+    field: "Email",
+    placeholder: "name@example.com",
+    action: "Sign up",
+    note: "A promise about what you will not do with it.",
+  },
+}
+
+// One sentence at the display size under a small label, with a way on.
+function EditorialStatement({ data = more }: { data?: Pick<EditorialMore, "statement"> }) {
+  const { statement } = data
+  return (
+    <section aria-label={statement.label} className="flex flex-col gap-6">
+      <Text variant="eyebrow">{statement.label}</Text>
+      <PageHeaderTitle level={2} size="display" wrap>
+        {statement.claim} <Text inline tone="muted">{statement.rest}</Text>
+      </PageHeaderTitle>
+      <div className="flex">
+        <Button variant="secondary" asChild>
+          <a href={statement.more.href}>
+            {statement.more.label}
+            <ArrowRightIcon data-icon="inline-end" />
+          </a>
+        </Button>
+      </div>
+    </section>
+  )
+}
+
+// Figures two up, each a number at the display size on a hairline with
+// what it counts under it.
+function EditorialFigures({ data = more }: { data?: Pick<EditorialMore, "figures"> }) {
+  const { figures } = data
+  return (
+    <section aria-labelledby="figures" className="flex flex-col gap-6">
+      <TwoTone heading={figures.heading} id="figures" />
+      <dl className="grid grid-cols-2 gap-x-2 gap-y-6">
+        {figures.items.map((item, i) => (
+          <div key={i} className="flex flex-col gap-3">
+            <Separator />
+            <dd><Text variant="figure" size="display">{item.value}</Text></dd>
+            <dt><Text>{item.label}</Text></dt>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
+
+// Names as marks: four up, each logo a cutout in a square, and one line.
+function EditorialNames({ data = more }: { data?: Pick<EditorialMore, "names"> }) {
+  const { names } = data
+  return (
+    <section aria-labelledby="names" className="flex flex-col gap-6">
+      <TwoTone heading={names.heading} id="names" />
+      <div className="grid grid-cols-4 gap-2">
+        {names.items.map((item, i) => (
+          <MediaSlot key={i} ratio="square" kind="cutout" src={item.src} alt={item.alt} />
+        ))}
+      </div>
+      <Text variant="quiet">{names.line}</Text>
+    </section>
+  )
+}
+
+// People: a small portrait in the first of four columns, the name, role
+// and a line beside it.
+function EditorialPeople({ data = more }: { data?: Pick<EditorialMore, "people"> }) {
+  const { people } = data
+  return (
+    <section aria-labelledby="people" className="flex flex-col gap-6">
+      <TwoTone heading={people.heading} id="people" />
+      <div className="flex flex-col gap-2">
+        {people.items.map((item, i) => (
+          <div key={i} className="grid grid-cols-4 items-end gap-2">
+            <MediaSlot ratio="4:5" src={item.src} alt={item.alt} />
+            <div className="col-span-3 flex flex-col gap-2 pb-2 pl-4">
+              <Text>
+                <Text inline variant="strong">{item.name}</Text> {item.role}
+              </Text>
+              <Text>{item.line}</Text>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+// Journal: the newest post's picture, then every post as a dated row that
+// opens it, and a link to the rest.
+function EditorialJournal({ data = more }: { data?: Pick<EditorialMore, "journal"> }) {
+  const { journal } = data
+  return (
+    <section aria-labelledby="journal" className="flex flex-col gap-6">
+      <TwoTone heading={journal.heading} id="journal" />
+      <MediaSlot ratio="16:9" src={journal.lead.src} alt={journal.lead.alt} />
+      <div className="flex flex-col">
+        {journal.posts.map((post, i) => (
+          <div key={i} className="flex flex-col">
+            <Separator />
+            <a href={post.href} className="flex items-baseline gap-4 py-3">
+              <Text variant="quiet" mono className="w-14 shrink-0">{post.date}</Text>
+              <Text variant="strong" className="flex-1">{post.title}</Text>
+              <ArrowUpRightIcon className="self-center" />
+            </a>
+          </div>
+        ))}
+        <Separator />
+      </div>
+      <div className="flex">
+        <Button variant="secondary" asChild>
+          <a href={journal.more.href}>
+            {journal.more.label}
+            <ArrowRightIcon data-icon="inline-end" />
+          </a>
+        </Button>
+      </div>
+    </section>
+  )
+}
+
+// A history by year: the year in the first of four columns, what happened
+// and one line beside it.
+function EditorialHistory({ data = more }: { data?: Pick<EditorialMore, "history"> }) {
+  const { history } = data
+  return (
+    <section aria-labelledby="history" className="flex flex-col gap-6">
+      <TwoTone heading={history.heading} id="history" />
+      <div className="flex flex-col">
+        {history.items.map((item, i) => (
+          <div key={i} className="flex flex-col">
+            <Separator />
+            <div className="grid grid-cols-4 items-baseline gap-2 py-3">
+              <Text variant="quiet" mono>{item.year}</Text>
+              <div className="col-span-3 flex flex-col gap-1 pl-4">
+                <Text variant="strong">{item.title}</Text>
+                <Text>{item.line}</Text>
+              </div>
+            </div>
+          </div>
+        ))}
+        <Separator />
+      </div>
+    </section>
+  )
+}
+
+// A price list in groups: a name and what it includes, the price at the
+// end of the row, and a note under the last group.
+function EditorialPrices({ data = more }: { data?: Pick<EditorialMore, "prices"> }) {
+  const { prices } = data
+  return (
+    <section id="prices" aria-labelledby="prices-title" className="flex flex-col gap-6">
+      <TwoTone heading={prices.heading} id="prices-title" />
+      {prices.groups.map((group, g) => (
+        <div key={g} className="flex flex-col gap-3">
+          <Text variant="eyebrow">{group.name}</Text>
+          <div className="flex flex-col">
+            {group.items.map((item, i) => (
+              <div key={i} className="flex flex-col">
+                <Separator />
+                <div className="flex items-baseline justify-between gap-4 py-3">
+                  <Text>
+                    <Text inline variant="strong">{item.name}</Text> {item.detail}
+                  </Text>
+                  <Text variant="strong" mono>{item.price}</Text>
+                </div>
+              </div>
+            ))}
+            <Separator />
+          </div>
+        </div>
+      ))}
+      <Text variant="quiet">{prices.note}</Text>
+    </section>
+  )
+}
+
+// Where to find the place: a map or a photo, the details as rows, and a
+// way to get there.
+function EditorialVisit({ data = more }: { data?: Pick<EditorialMore, "visit"> }) {
+  const { visit } = data
+  return (
+    <section id="visit" aria-labelledby="visit-title" className="flex flex-col gap-6">
+      <TwoTone heading={visit.heading} id="visit-title" />
+      <MediaSlot ratio="16:9" src={visit.src} alt={visit.alt} />
+      <dl className="flex flex-col">
+        {visit.rows.map((row) => (
+          <div key={row.label} className="flex flex-col">
+            <Separator />
+            <div className="grid grid-cols-4 items-baseline gap-2 py-3">
+              <dt><Text variant="quiet">{row.label}</Text></dt>
+              <dd className="col-span-3 pl-4">
+                <Text variant="strong">{row.href ? <Link href={row.href}>{row.value}</Link> : row.value}</Text>
+              </dd>
+            </div>
+          </div>
+        ))}
+        <Separator />
+      </dl>
+      <div className="flex">
+        <Button variant="secondary" asChild>
+          <a href={visit.more.href}>
+            {visit.more.label}
+            <ArrowUpRightIcon data-icon="inline-end" />
+          </a>
+        </Button>
+      </div>
+    </section>
+  )
+}
+
+// One field to sign up: the address and the button on one row, and a
+// promise under it.
+function EditorialSignup({ data = more, onSignup }: { data?: Pick<EditorialMore, "signup">; onSignup?: (email: string) => void }) {
+  const { signup } = data
+  const [email, setEmail] = useState("")
+  return (
+    <section id="signup" aria-labelledby="signup-title" className="flex flex-col gap-6">
+      <TwoTone heading={signup.heading} id="signup-title" />
+      <Text>{signup.line}</Text>
+      <form
+        className="flex gap-2"
+        onSubmit={(event) => {
+          event.preventDefault()
+          onSignup?.(email)
+        }}
+      >
+        <Input type="email" required aria-label={signup.field} placeholder={signup.placeholder} value={email} onChange={(event) => setEmail(event.target.value)} className="flex-1" />
+        <Button type="submit">{signup.action}</Button>
+      </form>
+      <Text variant="quiet">{signup.note}</Text>
+    </section>
+  )
+}
+
+// Every extra section in the column, one after the other.
+function EditorialSectionsPage({ data = site }: { data?: EditorialSite }) {
+  return (
+    <SiteColumn>
+      <EditorialHeader data={data} />
+      <main className="flex flex-col gap-32 pt-16 pb-24 md:pt-24">
+        <EditorialStatement />
+        <EditorialFigures />
+        <EditorialNames />
+        <EditorialPeople />
+        <EditorialJournal />
+        <EditorialHistory />
+        <EditorialPrices />
+        <EditorialVisit />
+        <EditorialSignup />
+      </main>
+      <div className="pb-10">
+        <EditorialFooter data={data} />
+      </div>
+    </SiteColumn>
+  )
+}
+
+type EditorialState = "one-page" | "home" | "how" | "services" | "can-do" | "sections"
 
 // The one-page site, the product site's home or How it works, or the
 // services site's home or What we can do, as the stage's state picks.
@@ -1292,6 +1655,7 @@ function EditorialPageBlock({ data = site, state = "one-page" }: { data?: Editor
   if (current === "how") return <EditorialHowPage />
   if (current === "services") return <EditorialServicesHome />
   if (current === "can-do") return <EditorialExamplesPage />
+  if (current === "sections") return <EditorialSectionsPage data={data} />
   return (
     <SiteColumn>
       <EditorialHeader data={data} />
@@ -1334,5 +1698,14 @@ export {
   EditorialProof,
   EditorialExamples,
   EditorialEnquiry,
+  EditorialStatement,
+  EditorialFigures,
+  EditorialNames,
+  EditorialPeople,
+  EditorialJournal,
+  EditorialHistory,
+  EditorialPrices,
+  EditorialVisit,
+  EditorialSignup,
 }
-export type { EditorialSite, EditorialProduct, EditorialServices, EnquiryRequest }
+export type { EditorialSite, EditorialProduct, EditorialServices, EditorialMore, EnquiryRequest }
