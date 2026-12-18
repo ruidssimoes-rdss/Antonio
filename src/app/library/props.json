@@ -1178,7 +1178,7 @@
    "props": [
     {
      "name": "variant",
-     "type": "\"default\" | \"outline\" | \"secondary\" | \"ghost\" | \"destructive\" | \"link\" | \"chip\"",
+     "type": "\"default\" | \"outline\" | \"secondary\" | \"surface\" | \"ghost\" | \"destructive\" | \"link\" | \"chip\"",
      "required": false,
      "description": "Which of the piece's looks it takes.",
      "default": "\"default\""

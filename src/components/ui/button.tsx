@@ -16,6 +16,10 @@ const buttonVariants = cva(
           "border-border bg-background hover:bg-accent hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-accent disabled:opacity-100 disabled:text-disabled-foreground",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary-hover active:bg-secondary-active aria-expanded:bg-secondary-active aria-expanded:text-secondary-foreground disabled:opacity-100 disabled:bg-disabled disabled:text-disabled-foreground",
+        // For a button on a picture: the page's own colour, never see-through,
+        // so it reads over anything in Day and Night.
+        surface:
+          "bg-background text-foreground hover:bg-background/90 active:bg-background/80 disabled:opacity-100 disabled:bg-disabled disabled:text-disabled-foreground",
         ghost:
           "hover:bg-accent hover:text-foreground active:bg-selected aria-expanded:bg-selected aria-expanded:text-foreground disabled:opacity-100 disabled:text-disabled-foreground",
         destructive:

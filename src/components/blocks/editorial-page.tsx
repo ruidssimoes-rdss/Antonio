@@ -416,7 +416,7 @@ function EditorialHero({ data = site }: { data?: Pick<EditorialSite, "contact" |
       <Button asChild>
         <a href={data.contact.href}>{data.contact.label}</a>
       </Button>
-      <Button variant="secondary" asChild>
+      <Button variant={plain ? "surface" : "secondary"} asChild>
         <a href={hero.second.href}>
           {hero.second.label}
           <ArrowUpRightIcon data-icon="inline-end" />

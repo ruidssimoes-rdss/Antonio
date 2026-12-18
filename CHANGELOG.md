@@ -18,7 +18,7 @@ The Editorial page makes more kinds of site, all in the same narrow column.
 ### Updated
 
 - **Editorial page**: a second hero, full bleed. With `bleed` on the hero's media, the picture runs the whole width of the window behind the header and fades into the page, with the words under it in the column. `align: "center"` centres the words at a larger size, `56px`. `fade: false` keeps the picture whole and sets the words on it, dark or light as the picture asks, in Day and in Night. The first hero stays the default. Four new states show them.
-- **Media Slot**: `bleed` takes the slot out of its column, `720px` tall, fading slowly into the page; `fade={false}` keeps it whole, `800px` tall. `srcDark` is the picture's Night version: given, the two change places with the theme. The Editorial page's full bleed states now show a halftone sky in Day and Night.
+- **Media Slot**: `bleed` takes the slot out of its column, `720px` tall, fading slowly into the page; `fade={false}` keeps it whole, `800px` tall. `srcDark` is the picture's Night version: given, the two change places with the theme. The Editorial page's full bleed states now show a halftone sky in Day and Night. Button `variant="surface"` is for a button on a picture: the page's own colour, never see-through.
 - **Page Header**: a title takes `size="hero"`, `56px` on `60px` from `768px`.
 - **Editorial page**: the section that opens a page without a hero can lead it. Wrapped in `EditorialLead`, its heading takes the display size. The sign-up forms now answer with a line once sent.
 - **Editorial page**: every section heading now sits `24px` above its content. Three sections sat `40px` away and one `32px`.
