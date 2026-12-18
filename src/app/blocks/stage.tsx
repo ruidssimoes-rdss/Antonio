@@ -1,7 +1,7 @@
 "use client"
 
 import { useRouter } from "next/navigation"
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactElement } from "react"
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactElement, type ReactNode } from "react"
 import { useTheme } from "next-themes"
 import { cn } from "cn"
 
@@ -260,6 +260,7 @@ function BlockView({
   prompt,
   prev,
   next,
+  action,
 }: {
   slug: string
   name: string
@@ -269,6 +270,7 @@ function BlockView({
   prompt: string
   prev: Neighbour
   next: Neighbour
+  action?: ReactNode
 }) {
   const router = useRouter()
   const block = getBlock(slug)
@@ -330,6 +332,7 @@ function BlockView({
     <PageTransition key={slug}>
       <div data-page-content className="flex flex-col">
         <PageIntro title={name}>{description}</PageIntro>
+        {action && <div className="flex pb-6">{action}</div>}
 
         <section
           aria-label="Preview"

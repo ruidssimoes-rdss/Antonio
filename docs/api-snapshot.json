@@ -3112,12 +3112,15 @@
   "media-slot.tsx": {
     "MediaSlot": [
       "alt",
+      "bleed",
       "caption",
+      "fade",
       "kind",
       "loading",
       "poster",
       "ratio",
-      "src"
+      "src",
+      "srcDark"
     ]
   },
   "menubar.tsx": {

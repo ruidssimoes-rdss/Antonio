@@ -196,6 +196,9 @@
   --text-display: 32px;
   --text-display--line-height: 36px;
   --text-display--letter-spacing: -0.02em;
+  --text-hero: 56px;
+  --text-hero--line-height: 60px;
+  --text-hero--letter-spacing: -0.03em;
   --text-display-lg: 40px;
   --text-display-lg--line-height: 1;
   /* Heading step: a title under an eyebrow, 18 on 24 (Page Header's title, size "heading"). */

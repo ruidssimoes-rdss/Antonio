@@ -108,6 +108,11 @@ type Block = {
 
 // The four starters first: bare App screens with no domain in them, to
 // start a new app from. Then the rest, in the order they were added.
+// The Editorial page with the site's own hero pictures for its full bleed states.
+function EditorialDemo({ state }: BlockProps) {
+  return <EditorialPageBlock state={state} picture={{ src: "/blocks/editorial/clouds-day.webp", srcDark: "/blocks/editorial/clouds-night.webp" }} />
+}
+
 const blocks: Block[] = [
   {
     slug: "starter-list",
@@ -426,24 +431,34 @@ const blocks: Block[] = [
     group: "Site",
     name: "Editorial page",
     icon: LayoutBentoIcon,
-    description: "A calm site in one column: one page for a small business, a product site, or a services site with a stepped enquiry.",
+    description: "A calm site in one column: one page for a small business, a product site, a services site with a stepped enquiry, a fuller page of extra sections, or a feed with its entry page.",
     file: "src/components/blocks/editorial-page.tsx",
-    Block: EditorialPageBlock as ComponentType<BlockProps>,
+    Block: EditorialDemo as ComponentType<BlockProps>,
     states: [
       { value: "one-page", label: "One page" },
+      { value: "bleed", label: "Full bleed" },
+      { value: "bleed-centre", label: "Full bleed, centred" },
+      { value: "bleed-plain", label: "Full bleed, no fade" },
+      { value: "bleed-plain-centre", label: "No fade, centred" },
       { value: "home", label: "Product home" },
       { value: "how", label: "How it works" },
       { value: "services", label: "Services home" },
       { value: "can-do", label: "What we can do" },
+      { value: "sections", label: "Fuller page" },
+      { value: "feed", label: "Feed" },
+      { value: "entry", label: "Entry" },
     ],
     use: [
       "Parts: In a 440px Site Column: logo and name, FAQ, one contact action and the theme switch; a hero (Media Slot, display heading, a line, two buttons, a reassurance line); a photo with a caption; the story; a two-up gallery; how ordering works as a Peek Card breaking out to 680px; an invitation tile; questions; a one-line footer over a still halftone band.",
       "Product home and How it works: the same column for a product of more than one page. Give pages for the header's tray (a menu on a phone) and wordmark to stand in for the mark and name. Home: hero, a Screen Stage in Day and Night, features as a two-up gallery of close-ups, plans on one Peek Card that switches between them, the invitation, questions. How it works: a numbered list of the steps, then each step with its screen.",
+      "Full bleed: give the hero's media bleed and the picture runs the whole width behind the header and the words, fading into the page. align centres the words at hero size. fade false keeps the picture whole, 800px tall, with the words on it: that only reads on a picture with a calm, even area where the words sit (open sky, a plain wall), so choose or make the picture for it. srcDark is the same picture for Night; given, picture and words follow the theme.",
       "Fill the one data object: name, brand colour, the contact action and each part's words. Every picture is a Media Slot and every screen a Screen Stage, empty until the owner adds one. Pictures load lazily, the hero's at once.",
       "Headings are two-tone: the claim in the text colour, the rest muted at the same size. One italic word at most, in the hero.",
       "Services home and What we can do: two pages for a services business (a trade, a practice, an installer). Home: hero with an open-now line from hours, the services as a numbered index that opens in place, a customer's words with figures, examples as tiles with the words inside, plans, the enquiry, questions. What we can do: a filter by service and every example as a tile at 680px.",
       "The enquiry is the one action: short questions one at a time on a Peek Card, the request filling in on the right, then the details and Send. A question can change with an earlier answer (after). Ask about this on a service starts it with that service. Pass onSend to send it on, such as a route that emails it.",
-      "Sections are exported one by one (EditorialHero, EditorialPlans, EditorialSteps, EditorialServiceList, EditorialEnquiry and so on) to drop or reorder; EditorialProductHome, EditorialHowPage, EditorialServicesHome and EditorialExamplesPage are whole pages.",
+      "Fuller page: nine more sections on the same measures, to take as a site needs them. A statement at the display size, figures two up, names as words or logos, people with a small portrait, a journal with the newest post as a tile, a history by year, a price list in groups, Find us on a Peek Card with opening hours, and one field to sign up. Rows sit 16px above and below with a hairline between them only; the column splits in four, labels in the first part.",
+      "Feed and Entry: two pages for anything that comes in a stream, such as listings, posts, openings or events. Feed: a filter by kind, the newest entry whole, the rest as compact rows with a small picture, and a way to follow on a Peek Card. Entry: the lead picture with four small ones under it, the title, four key figures, the other facts as rows, the words, who to ask on a Peek Card with what happens next, all at the column's width, and more entries as tiles.",
+      "Sections are exported one by one (EditorialHero, EditorialPlans, EditorialSteps, EditorialServiceList, EditorialEnquiry, EditorialFigures, EditorialPrices, EditorialFeed, EditorialEntry and so on) to drop or reorder; EditorialProductHome, EditorialHowPage, EditorialServicesHome and EditorialExamplesPage are whole pages.",
     ],
   },
   {

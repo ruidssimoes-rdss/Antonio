@@ -13,12 +13,19 @@ import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 // picture (a product on no ground) set inside the shape with no fill or
 // line. ratio is the shape: square, 4:5 (a product), 4:3 (a photo), 16:9 (a
 // hero or a film). Pictures load lazily, when they come near the window;
-// give the first one on the page (a hero) loading "eager".
+// give the first one on the page (a hero) loading "eager". srcDark is the
+// picture's Night version: given, the two change places with the theme.
 // caption puts words inside the slot, over its foot: a name in the text
 // colour and a quiet detail under it, 16 from the edges (a tile on a
 // site's gallery). Over a picture the words turn white on a soft shade
 // rising from the foot, so they read on any photo; over the empty slot
 // they keep the page's colours.
+// bleed takes the slot out of its column: it runs the whole width of the
+// window from the top of the page, behind the header, 720 tall (480 on a
+// phone), with no line or corners, and fades slowly into the page from a
+// third of the way down so the words under it sit on the page's own colour. One per page,
+// for a hero. ratio does not apply. fade={false} keeps the picture whole,
+// with a clean foot, for words that sit on it.
 
 const ratios = {
   square: "aspect-square",
@@ -32,6 +39,8 @@ type MediaSlotProps = Omit<React.ComponentProps<"div">, "children"> & {
   kind?: "image" | "video" | "cutout"
   // The file. Leave it out for the empty placeholder.
   src?: string
+  // The same picture for Night. Given, the picture changes with the theme.
+  srcDark?: string
   // What it shows, for people who cannot see it. For an empty slot, what
   // belongs there.
   alt?: string
@@ -42,9 +51,14 @@ type MediaSlotProps = Omit<React.ComponentProps<"div">, "children"> & {
   loading?: "lazy" | "eager"
   // Words inside the slot, over its foot.
   caption?: { title: React.ReactNode; detail?: React.ReactNode }
+  // The whole width of the window, from the top, fading into the page.
+  bleed?: boolean
+  // With bleed: false keeps the picture whole to its foot, 800 tall (560 on
+  // a phone), for words set on the picture itself.
+  fade?: boolean
 }
 
-function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, loading = "lazy", caption, className, ...props }: MediaSlotProps) {
+function MediaSlot({ ratio = "4:3", kind = "image", src, srcDark, alt = "", poster, loading = "lazy", caption, bleed = false, fade = true, className, ...props }: MediaSlotProps) {
   const reduced = useReducedMotion()
   const empty = !src
   const cutout = kind === "cutout" && !empty
@@ -52,12 +66,13 @@ function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, loadi
     <div
       data-slot="media-slot"
       data-kind={empty ? "empty" : kind}
+      data-bleed={bleed || undefined}
       role={empty && alt ? "img" : undefined}
       aria-label={empty && alt ? alt : undefined}
       className={cn(
-        "relative w-full overflow-hidden rounded-xl",
-        ratios[ratio],
-        !cutout && "border border-border bg-muted",
+        "overflow-hidden",
+        bleed ? ["absolute inset-x-0 top-0 -z-10", fade ? "h-120 mask-b-from-30% md:h-180" : "h-180 md:h-200"] : ["relative w-full rounded-xl", ratios[ratio]],
+        !cutout && (bleed ? "bg-muted" : "border border-border bg-muted"),
         className
       )}
       {...props}
@@ -75,8 +90,14 @@ function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, loadi
           className="absolute inset-0 size-full object-cover"
         />
       ) : !empty ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={alt} loading={loading} decoding="async" className={cn("absolute inset-0 size-full", cutout ? "object-contain" : "object-cover")} />
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt={alt} loading={loading} decoding="async" className={cn("absolute inset-0 size-full", cutout ? "object-contain" : "object-cover", srcDark && "dark:hidden")} />
+          {srcDark ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img src={srcDark} alt={alt} loading={loading} decoding="async" className={cn("absolute inset-0 hidden size-full dark:block", cutout ? "object-contain" : "object-cover")} />
+          ) : null}
+        </>
       ) : null}
       {caption ? (
         <div

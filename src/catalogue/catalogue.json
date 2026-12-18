@@ -1617,7 +1617,7 @@
     "--text-touch",
     "--text-touch--line-height"
    ],
-   "size": 1885,
+   "size": 1978,
    "synonyms": [],
    "intents": [
     "start an action",
@@ -3940,7 +3940,7 @@
    ],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 1656,
+   "size": 2148,
    "synonyms": [],
    "added": {
     "date": "2026-12-07"
@@ -4827,6 +4827,10 @@
     {
      "kind": "piece",
      "slug": "document-viewer"
+    },
+    {
+     "kind": "block",
+     "slug": "editorial-page"
     }
    ],
    "usedBy": [
@@ -5794,10 +5798,13 @@
     "--text-display--line-height",
     "--text-heading",
     "--text-heading--line-height",
+    "--text-hero",
+    "--text-hero--letter-spacing",
+    "--text-hero--line-height",
     "--text-page-title",
     "--text-page-title--line-height"
    ],
-   "size": 2949,
+   "size": 3044,
    "synonyms": [],
    "intents": [
     "top of a page with title and actions"
@@ -11793,7 +11800,7 @@
    "kind": "block",
    "slug": "editorial-page",
    "name": "Editorial page",
-   "line": "A calm site in one column: one page for a small business, a product site, or a services site with a stepped enquiry.",
+   "line": "A calm site in one column: one page for a small business, a product site, a services site with a stepped enquiry, a fuller page of extra sections, or a feed with its entry page.",
    "short": "A one-page business site",
    "path": "/blocks/editorial-page",
    "status": "experimental",
@@ -11843,6 +11850,10 @@
     {
      "kind": "piece",
      "slug": "input"
+    },
+    {
+     "kind": "piece",
+     "slug": "lightbox"
     },
     {
      "kind": "piece",

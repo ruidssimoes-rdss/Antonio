@@ -2,6 +2,27 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.27.0
+
+18 December 2026
+
+The Editorial page makes more kinds of site, all in the same narrow column.
+
+### New
+
+- **Fuller page**: nine more sections for the Editorial page, to take as a site needs them. A statement at the display size, figures two up, names as words or logos, people with a small portrait, a journal with the newest post as a tile, a history by year, a price list in groups, Find us with opening hours on a card, and one field to sign up.
+- **Feed**: a page for anything that comes in a stream, such as listings, posts, openings or events. A filter by kind, the newest entry whole, the rest as compact rows with a small picture, and a way to follow by email.
+- **Compose an Editorial page**: a page on the site to put an Editorial page together. Tick the sections a site needs and move them into order. A ticked section lands where it reads best, two lists or two picture grids back to back are named, and one button arranges the page. The page draws itself as you go, on a phone or a desktop, and under it sits its code, or the same page as a prompt to paste to a coding agent. The address holds the choice, so a page can be sent as a link.
+- **Entry**: the page a feed row opens. The lead picture with four small ones under it, the title, four key figures, the other facts as rows, the words, who to ask with what happens next, and more entries as tiles. The pictures open in the Lightbox.
+
+### Updated
+
+- **Editorial page**: a second hero, full bleed. With `bleed` on the hero's media, the picture runs the whole width of the window behind the header and fades into the page, with the words under it in the column. `align: "center"` centres the words at a larger size, `56px`. `fade: false` keeps the picture whole and sets the words on it, dark or light as the picture asks, in Day and in Night. The first hero stays the default. Four new states show them.
+- **Media Slot**: `bleed` takes the slot out of its column, `720px` tall, fading slowly into the page; `fade={false}` keeps it whole, `800px` tall. `srcDark` is the picture's Night version: given, the two change places with the theme. The Editorial page's full bleed states now show a halftone sky in Day and Night. Button `variant="surface"` is for a button on a picture: the page's own colour, never see-through. The composer offers the hero's looks (standard, full bleed, centred, no fade) when the hero opens the page, and the code and the prompt carry the pick; `EditorialHero` takes `media` and `align` over its data.
+- **Page Header**: a title takes `size="hero"`, `56px` on `60px` from `768px`.
+- **Editorial page**: the section that opens a page without a hero can lead it. Wrapped in `EditorialLead`, its heading takes the display size. The sign-up forms now answer with a line once sent.
+- **Editorial page**: every section heading now sits `24px` above its content. Three sections sat `40px` away and one `32px`.
+
 ## 3.26.0
 
 17 December 2026
