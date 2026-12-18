@@ -185,8 +185,8 @@ function Composer() {
           </div>
         </div>
 
-        <div className="flex min-w-0 flex-col gap-6">
-          <div className="flex flex-col overflow-hidden rounded-xl border border-border lg:sticky lg:top-4">
+        <div className="min-w-0">
+          <div className="flex flex-col overflow-hidden rounded-xl border border-border bg-background lg:sticky lg:top-4">
             <div className="flex h-11 items-center justify-between gap-4 border-b border-border px-3">
               <Text variant="quiet">{order.length} sections</Text>
               <SegmentedControl value={width} onValueChange={setWidth} aria-label="Width">
@@ -210,21 +210,23 @@ function Composer() {
             </div>
           </div>
 
-          <CodeBlock>
-            <CodeBlockHeader>
-              <CodeBlockTitle>app/page.tsx</CodeBlockTitle>
-              <CodeBlockActions>
-                <CodeBlockCopyButton value={code} />
-              </CodeBlockActions>
-            </CodeBlockHeader>
-            <CodeBlockContent lineNumbers className="max-h-(--size-code-block) text-xs">
-              {code}
-            </CodeBlockContent>
-          </CodeBlock>
-          <Text variant="quiet">
-            First run <code className="font-mono text-foreground">npx antonio-ui add editorial-page</code>, then paste this page. Each section takes a data prop for its words and pictures.
-          </Text>
         </div>
+      </div>
+      <div className="flex flex-col gap-3">
+        <CodeBlock>
+          <CodeBlockHeader>
+            <CodeBlockTitle>app/page.tsx</CodeBlockTitle>
+            <CodeBlockActions>
+              <CodeBlockCopyButton value={code} />
+            </CodeBlockActions>
+          </CodeBlockHeader>
+          <CodeBlockContent lineNumbers className="max-h-(--size-code-block) text-xs">
+            {code}
+          </CodeBlockContent>
+        </CodeBlock>
+        <Text variant="quiet">
+          First run <code className="font-mono text-foreground">npx antonio-ui add editorial-page</code>, then paste this page. Each section takes a data prop for its words and pictures.
+        </Text>
       </div>
     </div>
   )
