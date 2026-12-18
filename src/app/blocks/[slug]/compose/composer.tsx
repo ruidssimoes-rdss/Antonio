@@ -40,7 +40,24 @@ const groups = ["Open", "Show", "Tell", "Prove", "Act"] as const
 const known = new Set(editorialSections.map((section) => section.id))
 const noop = () => () => {}
 
-function pageCode(ids: string[]) {
+// The hero's looks. Full bleed needs the hero to open the page.
+const heroes = [
+  { value: "standard", name: "Standard" },
+  { value: "bleed", name: "Full bleed" },
+  { value: "bleed-centre", name: "Full bleed, centred" },
+  { value: "bleed-plain", name: "No fade" },
+  { value: "bleed-plain-centre", name: "No fade, centred" },
+]
+
+function heroTag(hero: string) {
+  const props = [
+    ...(hero.includes("centre") ? [`align="center"`] : []),
+    `media={{ src: "/hero-day.jpg", srcDark: "/hero-night.jpg", alt: "", bleed: true${hero.includes("plain") ? ", fade: false" : ""} }}`,
+  ]
+  return `<EditorialHero ${props.join(" ")} />`
+}
+
+function pageCode(ids: string[], hero = "standard") {
   const chosen = ids.map((id) => editorialSections.find((section) => section.id === id)).filter((section) => section !== undefined)
   const leads = chosen[0] && chosen[0].shape !== "lead"
   const names = ["EditorialHeader", ...(leads ? ["EditorialLead"] : []), ...chosen.map((section) => section.export), "EditorialFooter"]
@@ -55,7 +72,13 @@ function pageCode(ids: string[]) {
     `    <SiteColumn>`,
     `      <EditorialHeader />`,
     `      <main className="flex flex-col gap-32 pt-16 pb-24 md:pt-24">`,
-    ...chosen.map((section, i) => (i === 0 && leads ? `        <EditorialLead><${section.export} /></EditorialLead>` : `        <${section.export} />`)),
+    ...chosen.map((section, i) =>
+      i === 0 && leads
+        ? `        <EditorialLead><${section.export} /></EditorialLead>`
+        : i === 0 && section.id === "hero" && hero !== "standard"
+          ? `        ${heroTag(hero)}`
+          : `        <${section.export} />`
+    ),
     `      </main>`,
     `      <div className="pb-10">`,
     `        <EditorialFooter />`,
@@ -68,13 +91,18 @@ function pageCode(ids: string[]) {
 
 // The same page as a brief for a coding agent: what to install, the page
 // itself, and what must stay as it is while the words become real.
-function pagePrompt(ids: string[]) {
+function pagePrompt(ids: string[], hero = "standard") {
   const chosen = ids.map((id) => editorialSections.find((section) => section.id === id)).filter((section) => section !== undefined)
   return [
     `Build this site's home page with António's Editorial page block.`,
     `1. Install it: npx antonio-ui add editorial-page`,
-    `2. Make app/page.tsx exactly this:\n\n${pageCode(ids)}`,
+    `2. Make app/page.tsx exactly this:\n\n${pageCode(ids, hero)}`,
     `3. The page has ${chosen.length} sections, top to bottom: ${chosen.map((section) => section.name).join(", ")}. Each takes a data prop. Give each one the real words and pictures of this business in place of its placeholders. Ask me for anything you do not have. Never invent a fact, a price, a name or a quote.`,
+    ...(hero !== "standard" && ids[0] === "hero"
+      ? [
+          `The hero is full bleed: its picture runs the whole width behind the header and the words. Ask me for the picture and its Night version and save them as public/hero-day.jpg and public/hero-night.jpg.${hero.includes("plain") ? " The words sit on the picture with no fade, so it must have a calm, even area where they stand (open sky, a plain wall). If mine has none, tell me before you build." : ""}`,
+        ]
+      : []),
     `4. Keep the sections and their order, the narrow column, the space between sections, and every piece with its look. Add no section, card, icon, gradient or colour of your own.`,
     `5. Colour comes only from the brand: npx antonio-ui add brand --accent "<the brand colour>"`,
     `6. Check the page in Day and in Night, on a phone and at 1920px.`,
@@ -89,6 +117,9 @@ function Composer() {
   const [ready, setReady] = useState(false)
   const [width, setWidth] = useState("full")
   const [order, setOrder] = useState<string[]>(starts[0].sections)
+  const [hero, setHero] = useState("standard")
+  const opens = order[0] === "hero"
+  const look = opens ? hero : "standard"
 
   // The address holds the page: read it once, keep it in step after.
   useEffect(() => {
@@ -97,15 +128,19 @@ function Composer() {
     // Read once from the address after the page wakes.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (ids?.length) setOrder(ids)
+    const look0 = new URLSearchParams(window.location.search).get("h")
+    if (look0 && heroes.some((item) => item.value === look0)) setHero(look0)
   }, [])
   useEffect(() => {
     if (!mounted) return
     const params = new URLSearchParams(window.location.search)
     params.set("s", order.join(","))
+    if (look === "standard") params.delete("h")
+    else params.set("h", look)
     window.history.replaceState(null, "", `?${params}`)
-  }, [mounted, order])
+  }, [mounted, order, look])
 
-  const state = `compose:${order.join(",")}`
+  const state = `compose:${order.join(",")}${look === "standard" ? "" : `|${look}`}`
   useEffect(() => {
     function onMessage(event: MessageEvent) {
       if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow) return
@@ -123,7 +158,7 @@ function Composer() {
   if (mounted && !first) setFirst(`/blocks/editorial-page/preview?theme=${theme}&state=${encodeURIComponent(state)}`)
 
   const [take, setTake] = useState("code")
-  const code = useMemo(() => (take === "prompt" ? pagePrompt(order) : pageCode(order)), [order, take])
+  const code = useMemo(() => (take === "prompt" ? pagePrompt(order, look) : pageCode(order, look)), [order, take, look])
   const start = starts.find((item) => item.sections.join() === order.join())?.name
 
   function toggle(id: string, on: boolean) {
@@ -167,6 +202,36 @@ function Composer() {
               ))}
             </ToggleGroup>
           </div>
+
+          {order.includes("hero") ? (
+            <div className="flex flex-col gap-2">
+              <Text variant="eyebrow">Hero</Text>
+              <ToggleGroup
+                variant="outline"
+                spacing={1}
+                value={[look]}
+                onValueChange={(next: string[]) => {
+                  if (next[0]) setHero(next[0])
+                }}
+                disabled={!opens}
+                aria-label="Hero"
+                className="flex-wrap"
+              >
+                {heroes.map((item) => (
+                  <ToggleGroupItem key={item.value} value={item.value}>{item.name}</ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+              <Text variant="quiet">
+                {!opens
+                  ? "Full bleed needs the hero to open the page. Move it to the top."
+                  : look.includes("plain")
+                    ? "The words sit on the picture: give it one with a calm, even area for them."
+                    : look === "standard"
+                      ? "Full bleed runs one picture the whole width behind the header and the words."
+                      : "The picture fades into the page under the words."}
+              </Text>
+            </div>
+          ) : null}
 
           <div className="flex flex-col gap-2">
             <Text variant="eyebrow">Your page, top to bottom</Text>

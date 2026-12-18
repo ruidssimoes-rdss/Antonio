@@ -398,8 +398,12 @@ function EditorialHeader({ data = site, tone = "" }: { data?: SiteChrome; tone?:
   )
 }
 
-function EditorialHero({ data = site }: { data?: Pick<EditorialSite, "contact" | "hero"> }) {
-  const { hero } = data
+type HeroMedia = NonNullable<EditorialSite["hero"]["media"]>
+
+// media and align lay over the data's own: a page can take the full bleed
+// hero by handing it a picture, with the words left as they are.
+function EditorialHero({ data = site, media, align }: { data?: Pick<EditorialSite, "contact" | "hero">; media?: Partial<HeroMedia>; align?: "start" | "center" }) {
+  const hero = media || align ? { ...data.hero, align: align ?? data.hero.align, media: { alt: "", ...data.hero.media, ...media } } : data.hero
   const plain = hero.media?.bleed === true && hero.media.fade === false
   const title = (
     <>
@@ -2258,13 +2262,19 @@ function placeEditorial(ids: string[], id: string) {
 
 // A page put together from a list of section ids, in that order. The
 // first section leads the page.
-function EditorialComposed({ sections, data = site }: { sections: string[]; data?: EditorialSite }) {
+// hero names a full bleed look for a page that opens on the hero ("bleed",
+// "bleed-centre", "bleed-plain", "bleed-plain-centre"); picture fills it.
+function EditorialComposed({ sections, data = site, hero, picture }: { sections: string[]; data?: EditorialSite; hero?: string; picture?: { src: string; srcDark?: string } }) {
   const chosen = sections.map((id) => editorialSections.find((section) => section.id === id)).filter((section) => section !== undefined)
+  const bleeds = hero?.startsWith("bleed") && chosen[0]?.id === "hero"
+  const media = bleeds ? { ...picture, bleed: true, fade: !hero?.includes("plain") } : undefined
+  const align = bleeds && hero?.includes("centre") ? ("center" as const) : undefined
+  const tone = media ? pictureTone({ ...data.hero, media: { alt: "", ...data.hero.media, ...media } }) : ""
   return (
     <SiteColumn>
-      <EditorialHeader data={data} />
+      <EditorialHeader data={data} tone={tone} />
       <main className="flex flex-col gap-32 pt-16 pb-24 md:pt-24">
-        {chosen.map(({ id, Section }, i) => (i === 0 ? <EditorialLead key={id}><Section /></EditorialLead> : <Section key={id} />))}
+        {chosen.map(({ id, Section }, i) => (i === 0 ? <EditorialLead key={id}>{media ? <EditorialHero data={data} media={media} align={align} /> : <Section />}</EditorialLead> : <Section key={id} />))}
       </main>
       <div className="pb-10">
         <EditorialFooter data={data} />
@@ -2289,7 +2299,10 @@ function EditorialPageBlock({ data = site, state = "one-page", picture }: { data
     const align = state.includes("centre") ? ("center" as const) : undefined
     return <EditorialPageBlock data={{ ...data, hero: { ...data.hero, align, media } }} />
   }
-  if (state.startsWith("compose:")) return <EditorialComposed sections={state.slice(8).split(",").filter(Boolean)} data={data} />
+  if (state.startsWith("compose:")) {
+    const [ids, hero] = state.slice(8).split("|")
+    return <EditorialComposed sections={ids.split(",").filter(Boolean)} data={data} hero={hero} picture={picture} />
+  }
   if (current === "entry") return <EditorialEntryPage data={data} />
   if (current === "feed") return <EditorialFeedPage data={data} />
   if (current === "sections") return <EditorialSectionsPage data={data} />
