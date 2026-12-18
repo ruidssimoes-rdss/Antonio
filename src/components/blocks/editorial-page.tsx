@@ -1288,8 +1288,9 @@ function EditorialExamplesPage({ data = services }: { data?: EditorialServices }
 // labels in the first and content from the second. Take the ones a site needs. A statement at the
 // display size; figures two up; names as words or logos; people as a small
 // portrait beside a name, a role and a line; a journal with the newest
-// post's picture and the rest as rows; a history by year; a price list in
-// groups; where to find the place and when; and one field to sign up.
+// post as a tile and the rest as rows; a history by year; a price list in
+// groups; where to find the place and when, on a Peek Card at 680; and one
+// field to sign up.
 type EditorialMore = {
   statement: { label: string; claim: string; rest: string; more: PageLink }
   figures: { heading: Heading; items: { value: string; label: string }[] }
@@ -1298,7 +1299,7 @@ type EditorialMore = {
   journal: { heading: Heading; lead: { src?: string; alt: string }; posts: { date: string; title: string; href: string }[]; more: PageLink }
   history: { heading: Heading; items: { year: string; title: string; line: string }[] }
   prices: { heading: Heading; groups: { name: string; items: { name: string; detail: string; price: string }[] }[]; note: string }
-  visit: { heading: Heading; src?: string; alt: string; rows: { label: string; value: string; href?: string }[]; more: PageLink }
+  visit: { heading: Heading; title: string; line: string; panel: string; rows: { label: string; value: string; href?: string }[]; more: PageLink }
   signup: { heading: Heading; field: string; placeholder: string; action: string; note: string }
 }
 
@@ -1374,12 +1375,14 @@ const more: EditorialMore = {
   },
   visit: {
     heading: { claim: "Find us.", rest: "Where to come and when." },
-    alt: "A map, or a photo of the door.",
+    title: "Street and number, town",
+    line: "One line on how to find the door, where to park or which bell to ring.",
+    panel: "Open",
     rows: [
-      { label: "Address", value: "Street and number, town" },
-      { label: "Open", value: "Days, from and to" },
-      { label: "Call", value: "Phone number", href: "#" },
-      { label: "Write", value: "Email address", href: "#" },
+      { label: "Days", value: "00:00 to 00:00" },
+      { label: "Days", value: "00:00 to 00:00" },
+      { label: "A day", value: "Closed" },
+      { label: "Call", value: "000 000 000", href: "#" },
     ],
     more: { label: "Get directions", href: "#" },
   },
@@ -1491,16 +1494,21 @@ function EditorialPeople({ data = more }: { data?: Pick<EditorialMore, "people">
   )
 }
 
-// Journal: the newest post's picture, then every post as a row that opens
-// it, its date at the end, and a link to the rest.
+// Journal: the newest post as a square tile with its title and date
+// inside, then the earlier posts as rows, the date at the end, and a link
+// to the rest.
 function EditorialJournal({ data = more }: { data?: Pick<EditorialMore, "journal"> }) {
   const { journal } = data
   return (
     <section aria-labelledby="journal" className="flex flex-col gap-6">
       <TwoTone heading={journal.heading} id="journal" />
-      <MediaSlot ratio="16:9" src={journal.lead.src} alt={journal.lead.alt} />
+      {journal.posts[0] ? (
+        <a href={journal.posts[0].href}>
+          <MediaSlot ratio="square" src={journal.lead.src} alt={journal.lead.alt} caption={{ title: journal.posts[0].title, detail: journal.posts[0].date }} />
+        </a>
+      ) : null}
       <div className="flex flex-col">
-        {journal.posts.map((post, i) => (
+        {journal.posts.slice(1).map((post, i) => (
           <div key={i} className="flex flex-col">
             {i > 0 ? <Separator /> : null}
             <a href={post.href} className="flex items-baseline justify-between gap-4 py-4">
@@ -1574,28 +1582,39 @@ function EditorialPrices({ data = more }: { data?: Pick<EditorialMore, "prices">
   )
 }
 
-// Where to find the place: a map or a photo, the details as rows, and a
-// way to get there.
-function EditorialVisit({ data = more }: { data?: Pick<EditorialMore, "visit"> }) {
+// Where to find the place, on a Peek Card that breaks out to 680: the
+// address, a line and the way there on the left, the opening hours and
+// how to reach you on the right.
+function EditorialVisit({ data = more, brand = site.brand }: { data?: Pick<EditorialMore, "visit">; brand?: string }) {
   const { visit } = data
   return (
     <section id="visit" aria-labelledby="visit-title" className="flex flex-col gap-6">
       <TwoTone heading={visit.heading} id="visit-title" />
-      <MediaSlot ratio="16:9" src={visit.src} alt={visit.alt} />
-      <dl className="flex flex-col">
-        {visit.rows.map((row, i) => (
-          <div key={row.label} className="flex flex-col">
-            {i > 0 ? <Separator /> : null}
-            <div className="grid grid-cols-4 items-baseline gap-2 py-4">
-              <dt><Text variant="quiet">{row.label}</Text></dt>
-              <dd className="col-span-3 pl-4">
-                <Text variant="strong">{row.href ? <Link variant="quiet" href={row.href}>{row.value}</Link> : row.value}</Text>
-              </dd>
-            </div>
+      <PeekCard className="md:-mx-30">
+        <PeekCardIntro className="gap-6">
+          <BrandSphere color={brand} />
+          <div className="flex flex-col gap-2">
+            <PeekCardTitle>{visit.title}</PeekCardTitle>
+            <PeekCardDescription>{visit.line}</PeekCardDescription>
           </div>
-        ))}
-      </dl>
-      <More link={visit.more} />
+          <div className="flex">
+            <Button asChild>
+              <a href={visit.more.href}>
+                {visit.more.label}
+                <ArrowUpRightIcon data-icon="inline-end" />
+              </a>
+            </Button>
+          </div>
+        </PeekCardIntro>
+        <PeekCardPanel title={visit.panel}>
+          {visit.rows.map((row) => (
+            <div key={row.label} className="flex items-baseline justify-between gap-4">
+              <Text>{row.label}</Text>
+              <Text variant="strong" mono>{row.href ? <Link variant="quiet" href={row.href}>{row.value}</Link> : row.value}</Text>
+            </div>
+          ))}
+        </PeekCardPanel>
+      </PeekCard>
     </section>
   )
 }
@@ -1625,10 +1644,13 @@ function EditorialSignup({ data = more, onSignup }: { data?: Pick<EditorialMore,
 
 // A feed in the same column: a page of entries, newest first, for
 // anything that comes in a stream: listings, posts, openings, events. A
-// display heading and a line, a filter by kind, then each entry on the
-// column's measures: when and what kind, its title at the heading size, a
-// few facts on one quiet row, a picture if it has one, a line or two, who
-// posted it and one way on. A hairline between entries, none closing.
+// display heading and a line, a filter by kind, then the newest entry
+// whole: its picture, kind and date, the title at the display size, a few
+// facts on one quiet row, a line or two, who posted it and one way on.
+// The rest are compact rows on hairlines, each one link: a small square
+// picture in the first of four columns, the kind, date, title and facts
+// beside it. Then a way to follow the feed on a Peek Card that breaks out
+// to 680, and a link to older entries.
 type FeedEntry = {
   kind: string
   when: string
@@ -1646,6 +1668,7 @@ type EditorialFeedData = {
   line: string
   all: string
   entries: FeedEntry[]
+  follow: { heading: Heading; title: string; line: string; field: string; placeholder: string; action: string; panel: string; points: string[] }
   older: PageLink
 }
 
@@ -1665,14 +1688,47 @@ const feed: EditorialFeedData = {
   rest: ["Everything ", "new", ", newest first."],
   line: "One line on what turns up here and how often.",
   all: "All",
-  entries: [entry("First kind", true), entry("Second kind", false), entry("First kind", true), entry("Second kind", false)],
+  entries: [entry("First kind", true), entry("Second kind", true), entry("First kind", true), entry("Second kind", true), entry("First kind", true)],
+  follow: {
+    heading: { claim: "Never miss one.", rest: "New entries, sent as they land." },
+    title: "Get them by email",
+    line: "One line on how often you write and how to stop.",
+    field: "Email",
+    placeholder: "name@example.com",
+    action: "Sign up",
+    panel: "What you get",
+    points: ["The first thing people get.", "The second thing people get.", "A promise about what you will not send."],
+  },
   older: { label: "Older entries", href: "#" },
 }
 
-function EditorialFeed({ data = feed }: { data?: EditorialFeedData }) {
+function FeedBy({ item }: { item: FeedEntry }) {
+  return (
+    <div className="flex items-center gap-3">
+      <BrandSphere tone="empty" size="sm" />
+      <Text>
+        <Text inline variant="strong">{item.by.name}</Text> {item.by.detail}
+      </Text>
+    </div>
+  )
+}
+
+function FeedFacts({ item }: { item: FeedEntry }) {
+  return (
+    <div className="flex flex-wrap gap-x-4 gap-y-1">
+      {item.facts.map((fact, f) => (
+        <Text key={f} variant="quiet">{fact}</Text>
+      ))}
+    </div>
+  )
+}
+
+function EditorialFeed({ data = feed, brand = site.brand, onSignup }: { data?: EditorialFeedData; brand?: string; onSignup?: (email: string) => void }) {
   const [filter, setFilter] = useState("all")
+  const [email, setEmail] = useState("")
   const kinds = [...new Set(data.entries.map((item) => item.kind))]
   const shown = filter === "all" ? data.entries : data.entries.filter((item) => item.kind === filter)
+  const [lead, ...rest] = shown
   return (
     <>
       <section aria-labelledby="feed-title" className="flex flex-col gap-6">
@@ -1699,38 +1755,75 @@ function EditorialFeed({ data = feed }: { data?: EditorialFeedData }) {
           ))}
         </ToggleGroup>
       </section>
-      <div className="flex flex-col gap-16">
-        {shown.map((item, i) => (
-          <article key={i} className="flex flex-col gap-16">
-            {i > 0 ? <Separator /> : null}
-            <div className="flex flex-col gap-6">
-              <div className="flex items-baseline justify-between gap-4">
-                <Text variant="eyebrow">{item.kind}</Text>
-                <Text variant="quiet" mono>{item.when}</Text>
-              </div>
-              <div className="flex flex-col gap-2">
-                <PageHeaderTitle level={2} size="heading" wrap>{item.title}</PageHeaderTitle>
-                <div className="flex flex-wrap gap-x-4 gap-y-1">
-                  {item.facts.map((fact, f) => (
-                    <Text key={f} variant="quiet">{fact}</Text>
-                  ))}
+      {lead ? (
+        <article className="flex flex-col gap-6">
+          <MediaSlot ratio="4:3" src={lead.src} alt={lead.alt ?? ""} loading="eager" />
+          <div className="flex items-baseline justify-between gap-4">
+            <Text variant="eyebrow">{lead.kind}</Text>
+            <Text variant="quiet" mono>{lead.when}</Text>
+          </div>
+          <div className="flex flex-col gap-2">
+            <PageHeaderTitle level={2} size="display" wrap>{lead.title}</PageHeaderTitle>
+            <FeedFacts item={lead} />
+          </div>
+          <Text>{lead.text}</Text>
+          <div className="flex items-center justify-between gap-4">
+            <FeedBy item={lead} />
+            <More link={lead.more} />
+          </div>
+        </article>
+      ) : null}
+      <div className="flex flex-col">
+        {rest.map((item, i) => (
+          <article key={i} className="flex flex-col">
+            <Separator />
+            <a href={item.more.href} className="grid grid-cols-4 gap-2 py-6">
+              <MediaSlot ratio="square" src={item.src} alt={item.alt ?? ""} />
+              <div className="col-span-3 flex flex-col justify-between gap-2 pl-4">
+                <div className="flex flex-col gap-1">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <Text variant="eyebrow">{item.kind}</Text>
+                    <Text variant="quiet" mono>{item.when}</Text>
+                  </div>
+                  <Text variant="title">{item.title}</Text>
                 </div>
+                <FeedFacts item={item} />
               </div>
-              {item.alt ? <MediaSlot ratio="4:3" src={item.src} alt={item.alt} /> : null}
-              <Text>{item.text}</Text>
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <BrandSphere tone="empty" size="sm" />
-                  <Text>
-                    <Text inline variant="strong">{item.by.name}</Text> {item.by.detail}
-                  </Text>
-                </div>
-                <More link={item.more} />
-              </div>
-            </div>
+            </a>
           </article>
         ))}
+        <Separator />
       </div>
+      <section aria-labelledby="feed-follow" className="flex flex-col gap-6">
+        <TwoTone heading={data.follow.heading} id="feed-follow" />
+        <PeekCard className="md:-mx-30">
+          <PeekCardIntro className="gap-6">
+            <BrandSphere color={brand} />
+            <div className="flex flex-col gap-2">
+              <PeekCardTitle>{data.follow.title}</PeekCardTitle>
+              <PeekCardDescription>{data.follow.line}</PeekCardDescription>
+            </div>
+            <form
+              className="flex gap-2"
+              onSubmit={(event) => {
+                event.preventDefault()
+                onSignup?.(email)
+              }}
+            >
+              <Input type="email" required aria-label={data.follow.field} placeholder={data.follow.placeholder} value={email} onChange={(event) => setEmail(event.target.value)} className="flex-1" />
+              <Button type="submit">{data.follow.action}</Button>
+            </form>
+          </PeekCardIntro>
+          <PeekCardPanel title={data.follow.panel}>
+            {data.follow.points.map((point) => (
+              <div key={point} className="flex items-center gap-3">
+                <BrandSphere size="sm" color={brand} />
+                <Text>{point}</Text>
+              </div>
+            ))}
+          </PeekCardPanel>
+        </PeekCard>
+      </section>
       <More link={data.older} />
     </>
   )
@@ -1741,7 +1834,7 @@ function EditorialFeedPage({ data = site }: { data?: EditorialSite }) {
     <SiteColumn>
       <EditorialHeader data={data} />
       <main className="flex flex-col gap-16 pt-16 pb-24 md:pt-24">
-        <EditorialFeed />
+        <EditorialFeed brand={data.brand} />
       </main>
       <div className="pb-10">
         <EditorialFooter data={data} />
@@ -1955,7 +2048,8 @@ function EditorialSectionsPage({ data = site }: { data?: EditorialSite }) {
         <EditorialNames />
         <EditorialHistory />
         <EditorialJournal />
-        <EditorialVisit />
+        <EditorialVisit brand={data.brand} />
+        <EditorialInvitation data={data} />
         <EditorialSignup />
       </main>
       <div className="pb-10">
