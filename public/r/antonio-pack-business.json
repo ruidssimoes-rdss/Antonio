@@ -6,6 +6,7 @@
   "registryDependencies": [
     "@antonio/antonio-theme",
     "@antonio/billing-usage",
+    "@antonio/bills",
     "@antonio/density-strip",
     "@antonio/document-viewer",
     "@antonio/inspector",

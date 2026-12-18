@@ -48,6 +48,7 @@ import { FooterBlock } from "@/components/blocks/footer"
 import { PricingBlock } from "@/components/blocks/pricing"
 import { QuestionnaireBlock } from "@/components/blocks/questionnaire"
 import { ReconciliationBlock } from "@/components/blocks/reconciliation"
+import { BillsBlock } from "@/components/blocks/bills"
 import { RightPanelsBlock } from "@/components/blocks/right-panels"
 import { SectionHeaderBlock } from "@/components/blocks/section-header"
 import { SettingsBlock } from "@/components/blocks/settings"
@@ -232,17 +233,19 @@ const blocks: Block[] = [
     group: "App",
     name: "Empty states",
     icon: ErrorStateIcon,
-    description: "A list page with nothing to show: first run, no results, an error.",
+    description: "A list page with nothing to show: first run, no results, an error, loading, not found.",
     file: "src/components/blocks/empty-states.tsx",
     Block: EmptyStatesBlock as ComponentType<BlockProps>,
     states: [
       { value: "first-run", label: "First run" },
       { value: "no-results", label: "No results" },
       { value: "error", label: "Error" },
+      { value: "loading", label: "Loading" },
+      { value: "not-found", label: "Not found" },
     ],
     use: [
       "Parts: Each message in a box in the middle of the panel.",
-      "Every list page needs all three: before anything exists, after a filter, and when loading fails.",
+      "Every list page needs all five: before anything exists, after a filter, when loading fails, while it loads, and at an address that leads nowhere.",
       "Each keeps the page around it, with one action that moves it on.",
     ],
   },
@@ -542,6 +545,26 @@ const blocks: Block[] = [
       "Parts: The lines in a framed table with a totals foot, the invoice in a half-width aside; picking a line that differs finds it on the invoice.",
       "Bills against delivery notes, payouts against bookings, a statement against the ledger: anything checked line by line against a document.",
       "Each difference shows old beside new and is settled one at a time; the total stays in the attention ink until nothing is left to explain.",
+    ],
+  },
+  {
+    slug: "bills",
+    group: "Workflows",
+    name: "Bills",
+    icon: FileTextIcon,
+    description: "What a business owes: the list, one bill, the bank statement, an import.",
+    file: "src/components/blocks/bills.tsx",
+    Block: BillsBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "list", label: "Bills" },
+      { value: "bill", label: "One bill" },
+      { value: "statement", label: "Statement" },
+      { value: "import", label: "Import" },
+    ],
+    use: [
+      "Parts: Figures in a framed row over a framed table; a bill as its facts, its lines with totals and what happened to it; statement lines tagged with what they paid; a dropped file read before it is saved.",
+      "Bills to pay, invoices to collect, expenses to match: any money list with a record behind each row and a bank account to check it against.",
+      "A row opens its record; an unmatched line carries the attention tag; an import shows what it read and leaves out what is already there.",
     ],
   },
   {

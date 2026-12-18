@@ -256,6 +256,7 @@ const intents: Record<string, Intents> = {
   "block/onboarding-checklist": { intents: ["first run setup checklist"] },
   "block/command-palette": { intents: ["wire Cmd K to a command palette"] },
   "block/reconciliation": { intents: ["check a bill against its invoice line by line"] },
+  "block/bills": { intents: ["list bills to pay and open one", "match a bank statement to bills", "import a bank statement"] },
   "block/long-read": { intents: ["a long read cut into pages"] },
   "block/course-home": { intents: ["course home page for a learner"] },
   "block/chapter": { intents: ["chapter page with its lessons"] },

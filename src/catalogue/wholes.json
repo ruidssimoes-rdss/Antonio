@@ -46,7 +46,7 @@
       "line": "Money and operations",
       "group": "app",
       "pack": "business",
-      "whole": false,
+      "whole": true,
       "cover": {
         "block": "reconciliation"
       },
@@ -59,16 +59,20 @@
           "block": "starter-overview"
         },
         {
-          "name": "Invoices",
+          "name": "Bills",
           "roles": [
             "list"
-          ]
+          ],
+          "block": "bills",
+          "state": "list"
         },
         {
-          "name": "Invoice",
+          "name": "Bill",
           "roles": [
             "record"
-          ]
+          ],
+          "block": "bills",
+          "state": "bill"
         },
         {
           "name": "Reconcile",
@@ -81,13 +85,17 @@
           "name": "Statement",
           "roles": [
             "record"
-          ]
+          ],
+          "block": "bills",
+          "state": "statement"
         },
         {
           "name": "Import",
           "roles": [
             "create"
-          ]
+          ],
+          "block": "bills",
+          "state": "import"
         },
         {
           "name": "Billing",
@@ -133,13 +141,17 @@
           "name": "Loading",
           "roles": [
             "loading"
-          ]
+          ],
+          "block": "empty-states",
+          "state": "loading"
         },
         {
           "name": "Not found",
           "roles": [
             "not-found"
-          ]
+          ],
+          "block": "empty-states",
+          "state": "not-found"
         }
       ]
     },

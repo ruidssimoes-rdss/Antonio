@@ -3450,7 +3450,7 @@
       "name": "empty-states",
       "type": "registry:block",
       "title": "Empty states",
-      "description": "A list page with nothing to show: first run, no results, an error.",
+      "description": "A list page with nothing to show: first run, no results, an error, loading, not found.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/app-shell",
@@ -3465,6 +3465,7 @@
         "@antonio/input-group",
         "@antonio/page-header",
         "@antonio/search-input",
+        "@antonio/skeleton",
         "@antonio/spinner",
         "@antonio/table"
       ],
@@ -3941,6 +3942,36 @@
           "path": "src/components/blocks/reconciliation.tsx",
           "type": "registry:component",
           "target": "@components/blocks/reconciliation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bills",
+      "type": "registry:block",
+      "title": "Bills",
+      "description": "What a business owes: the list, one bill, the bank statement, an import.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/badge",
+        "@antonio/breadcrumb",
+        "@antonio/button",
+        "@antonio/description-list",
+        "@antonio/file-upload",
+        "@antonio/page-header",
+        "@antonio/search-input",
+        "@antonio/segmented-control",
+        "@antonio/stat-row",
+        "@antonio/status-dot",
+        "@antonio/table",
+        "@antonio/text",
+        "@antonio/timeline"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/bills.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/bills.tsx"
         }
       ]
     },
@@ -4493,6 +4524,7 @@
       "registryDependencies": [
         "@antonio/antonio-theme",
         "@antonio/billing-usage",
+        "@antonio/bills",
         "@antonio/density-strip",
         "@antonio/document-viewer",
         "@antonio/inspector",
