@@ -1289,7 +1289,7 @@ function EditorialExamplesPage({ data = services }: { data?: EditorialServices }
 // display size; figures two up; names as words or logos; people as a small
 // portrait beside a name, a role and a line; a journal with the newest
 // post as a tile and the rest as rows; a history by year; a price list in
-// groups; where to find the place and when, on a Peek Card at 680; and one
+// groups; where to find the place and when, on a Peek Card in the column; and one
 // field to sign up.
 type EditorialMore = {
   statement: { label: string; claim: string; rest: string; more: PageLink }
@@ -1582,15 +1582,15 @@ function EditorialPrices({ data = more }: { data?: Pick<EditorialMore, "prices">
   )
 }
 
-// Where to find the place, on a Peek Card that breaks out to 680: the
-// address, a line and the way there on the left, the opening hours and
-// how to reach you on the right.
+// Where to find the place, on a Peek Card at the column's width: the
+// address, a line and the way there, then the opening hours and how to
+// reach you on the panel under them.
 function EditorialVisit({ data = more, brand = site.brand }: { data?: Pick<EditorialMore, "visit">; brand?: string }) {
   const { visit } = data
   return (
     <section id="visit" aria-labelledby="visit-title" className="flex flex-col gap-6">
       <TwoTone heading={visit.heading} id="visit-title" />
-      <PeekCard className="md:-mx-30">
+      <PeekCard className="md:grid-cols-1">
         <PeekCardIntro className="gap-6">
           <BrandSphere color={brand} />
           <div className="flex flex-col gap-2">
@@ -1606,7 +1606,7 @@ function EditorialVisit({ data = more, brand = site.brand }: { data?: Pick<Edito
             </Button>
           </div>
         </PeekCardIntro>
-        <PeekCardPanel title={visit.panel}>
+        <PeekCardPanel className="md:pt-0" title={visit.panel}>
           {visit.rows.map((row) => (
             <div key={row.label} className="flex items-baseline justify-between gap-4">
               <Text>{row.label}</Text>
@@ -1649,8 +1649,8 @@ function EditorialSignup({ data = more, onSignup }: { data?: Pick<EditorialMore,
 // facts on one quiet row, a line or two, who posted it and one way on.
 // The rest are compact rows on hairlines, each one link: a small square
 // picture in the first of four columns, the kind, date, title and facts
-// beside it. Then a way to follow the feed on a Peek Card that breaks out
-// to 680, and a link to older entries.
+// beside it. Then a way to follow the feed on a Peek Card at the column's
+// width, and a link to older entries.
 type FeedEntry = {
   kind: string
   when: string
@@ -1796,7 +1796,7 @@ function EditorialFeed({ data = feed, brand = site.brand, onSignup }: { data?: E
       </div>
       <section aria-labelledby="feed-follow" className="flex flex-col gap-6">
         <TwoTone heading={data.follow.heading} id="feed-follow" />
-        <PeekCard className="md:-mx-30">
+        <PeekCard className="md:grid-cols-1">
           <PeekCardIntro className="gap-6">
             <BrandSphere color={brand} />
             <div className="flex flex-col gap-2">
@@ -1814,7 +1814,7 @@ function EditorialFeed({ data = feed, brand = site.brand, onSignup }: { data?: E
               <Button type="submit">{data.follow.action}</Button>
             </form>
           </PeekCardIntro>
-          <PeekCardPanel title={data.follow.panel}>
+          <PeekCardPanel className="md:pt-0" title={data.follow.panel}>
             {data.follow.points.map((point) => (
               <div key={point} className="flex items-center gap-3">
                 <BrandSphere size="sm" color={brand} />
@@ -1848,9 +1848,9 @@ function EditorialFeedPage({ data = site }: { data?: EditorialSite }) {
 // rest four up under it, the last one saying how many more; the title at
 // the display size and one line; the four figures that decide it, four up;
 // the other facts as rows with the label in the first of four columns; the
-// words; who to ask, the page's one filled action, on a Peek Card that
-// breaks out to 680 with what happens next on the right; and more entries
-// as tiles with their words inside.
+// words; who to ask, the page's one filled action, on a Peek Card at the
+// column's width with what happens next on the panel under it; and more
+// entries as tiles with their words inside.
 type EditorialEntryData = {
   back: PageLink
   kind: string
@@ -1978,7 +1978,7 @@ function EditorialEntry({ data = entryPage, brand = site.brand }: { data?: Edito
       </section>
       <section id="contact" aria-labelledby="entry-ask" className="flex flex-col gap-6">
         <TwoTone heading={data.ask.heading} id="entry-ask" />
-        <PeekCard className="md:-mx-30">
+        <PeekCard className="md:grid-cols-1">
           <PeekCardIntro className="gap-6">
             <div className="flex items-center gap-3">
               <BrandSphere color={brand} />
@@ -1997,7 +1997,7 @@ function EditorialEntry({ data = entryPage, brand = site.brand }: { data?: Edito
               </Button>
             </div>
           </PeekCardIntro>
-          <PeekCardPanel title={data.ask.panel}>
+          <PeekCardPanel className="md:pt-0" title={data.ask.panel}>
             {data.ask.steps.map((step, i) => (
               <div key={i} className="flex items-baseline gap-3">
                 <Text variant="quiet" mono>{number(i)}</Text>
