@@ -19,6 +19,8 @@ type Kind = {
 }
 
 const kinds = data.kinds as Kind[]
+// Sample accents for the Make it yours bar.
+const accents = data.accents
 
 // How many of a kind's screens exist, and the ones still owed.
 function progress(kind: Kind) {
@@ -26,5 +28,5 @@ function progress(kind: Kind) {
   return { have: kind.screens.length - owed.length, of: kind.screens.length, owed }
 }
 
-export { kinds, progress }
+export { kinds, accents, progress }
 export type { Kind, Screen }

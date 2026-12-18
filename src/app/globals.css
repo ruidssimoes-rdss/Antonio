@@ -304,6 +304,9 @@
   /* Tiles in the Library and Blocks grids, and the large ones. */
   --size-tile: 150px;
   --size-tile-lg: 190px;
+  /* A pack's running app on its pack page: the window less the strip, the
+     page's insets, the two rows over it and the bar under it. */
+  --size-pack-stage: calc(100dvh - 310px);
   /* An app page's top row: the widest section name in the Maré nav,
      "Instructors" (66), 12 and the "/" (4.7). Breadcrumb Section no longer
      uses it: it hugs its name so the switcher sits right after the "/".

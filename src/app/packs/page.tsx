@@ -42,7 +42,7 @@ export default function Packs() {
                   return (
                     <li key={kind.slug} className="min-w-0">
                       <Tile
-                        href={`/packs/${kind.pack}`}
+                        href={kinds.filter((other) => other.pack === kind.pack).length > 1 ? `/packs/${kind.pack}?kind=${kind.slug}` : `/packs/${kind.pack}`}
                         name={kind.name}
                         tag={
                           <span className={count}>

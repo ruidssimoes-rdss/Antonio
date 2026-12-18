@@ -372,6 +372,7 @@
     "site/get-started/install",
     "site/library",
     "site/motion",
+    "site/packs",
     "site/patterns",
     "site/shell"
    ],
@@ -1598,6 +1599,7 @@
     "site/get-started/install",
     "site/library",
     "site/motion",
+    "site/packs",
     "site/patterns",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -2547,6 +2549,7 @@
     "site/get-started",
     "site/get-started/install",
     "site/library",
+    "site/packs",
     "site/patterns",
     "site/shell"
    ],
@@ -4228,6 +4231,7 @@
     "reading-app/home",
     "site/catalogue",
     "site/foundations",
+    "site/packs",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -6248,6 +6252,7 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
+    "site/packs",
     "site/patterns/error",
     "site/patterns/first-run",
     "site/patterns/list",
@@ -7079,6 +7084,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/get-started",
+    "site/packs",
     "site/patterns"
    ],
    "requiresTokens": [],
@@ -8462,6 +8468,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/foundations",
+    "site/packs",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -8804,6 +8811,7 @@
     "site/foundations",
     "site/get-started",
     "site/library",
+    "site/packs",
     "site/patterns"
    ],
    "requiresTokens": [
@@ -8881,6 +8889,7 @@
     "reading-app/home",
     "site/get-started",
     "site/library",
+    "site/packs",
     "site/patterns"
    ],
    "requiresTokens": [
@@ -8955,7 +8964,8 @@
     "reading-app/exames/[id]",
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
-    "reading-app/home"
+    "reading-app/home",
+    "site/packs"
    ],
    "requiresTokens": [
     "--duration-move",
@@ -9059,6 +9069,7 @@
     "reading-app/privacidade",
     "reading-app/termos",
     "site/library",
+    "site/packs",
     "site/patterns",
     "site/patterns/document-check",
     "site/patterns/error",
