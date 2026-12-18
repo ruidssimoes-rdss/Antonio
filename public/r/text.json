@@ -16,8 +16,20 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.27.0",
+    "release": "4.0.0",
     "changes": [
+      {
+        "date": "2026-12-19",
+        "version": "4.0.0",
+        "kind": "Breaking",
+        "text": "the default is now the text colour, not muted. Muted is asked for with `variant=\"muted\"`, and is kept for dates, counts, captions and help text."
+      },
+      {
+        "date": "2026-12-19",
+        "version": "4.0.0",
+        "kind": "New",
+        "text": "`accent` sets one word in a colour of the site's own, lifted in Night so it stays readable."
+      },
       {
         "date": "2026-12-12",
         "version": "3.18.0",

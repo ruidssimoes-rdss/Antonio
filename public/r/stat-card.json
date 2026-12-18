@@ -24,6 +24,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.27.0"
+    "release": "4.0.0",
+    "changes": [
+      {
+        "date": "2026-12-19",
+        "version": "4.0.0",
+        "kind": "Updated",
+        "text": "the figure is in the text colour at rest, at `28px`. The tab row lines its words up with the page's edge, and the chosen tab shows one signal."
+      }
+    ]
   }
 }

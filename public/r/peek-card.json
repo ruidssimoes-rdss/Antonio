@@ -16,8 +16,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.27.0",
+    "release": "4.0.0",
     "changes": [
+      {
+        "date": "2026-12-19",
+        "version": "4.0.0",
+        "kind": "Updated",
+        "text": "its two halves sit side by side only when the card is `576px` wide or more, so it stays inside a `440px` column."
+      },
       {
         "date": "2026-12-07",
         "version": "3.2.0",

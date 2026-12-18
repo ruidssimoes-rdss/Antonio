@@ -21,8 +21,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.27.0",
+    "release": "4.0.0",
     "changes": [
+      {
+        "date": "2026-12-19",
+        "version": "4.0.0",
+        "kind": "Updated",
+        "text": "display titles are trimmed to their cap height and hang their first letter on the text edge below."
+      },
       {
         "date": "2026-12-18",
         "version": "3.27.0",

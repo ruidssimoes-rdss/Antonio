@@ -41,8 +41,14 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "3.27.0",
+    "release": "4.0.0",
     "changes": [
+      {
+        "date": "2026-12-19",
+        "version": "4.0.0",
+        "kind": "Updated",
+        "text": "no italic in headings; one word takes the brand colour. How it works stays in the column. A new footer with the brand, Contact and Find us, a still halftone band, the year and Back to top. The reassurance line under the hero's buttons is gone."
+      },
       {
         "date": "2026-12-18",
         "version": "3.27.0",

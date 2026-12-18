@@ -14,6 +14,14 @@
   },
   "type": "registry:font",
   "meta": {
-    "release": "3.27.0"
+    "release": "4.0.0",
+    "changes": [
+      {
+        "date": "2026-12-19",
+        "version": "4.0.0",
+        "kind": "Breaking",
+        "text": "now served from the app, with open digits and a tailed l. `npx antonio-ui init` adds the font file (about `100 KB`, SIL OFL 1.1) beside the root layout and loads it with `next/font/local`. An app that loads Inter from Google keeps the stock letters, and the installer says how to switch. Needs installer `0.7.0`."
+      }
+    ]
   }
 }

@@ -2,6 +2,34 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 4.0.0
+
+19 December 2026
+
+One type scale with two registers, surfaces you can see, and text that leads with ink. Every screen changes, so this is a major version: run `npx antonio-ui update` and look at each app before it ships.
+
+### Breaking
+
+- **Text**: the default is now the text colour, not muted. Muted is asked for with `variant="muted"`, and is kept for dates, counts, captions and help text.
+- **Type**: one scale with an app register and a site register. In an app: body `13px` on `16px`, section heads `15px` on `20px`, page titles `20px` on `28px`, figures `28px` on `32px`. Inside Site Column: body `15px` on `24px`, section heads `24px` on `32px`, display `36px` on `40px` (`30px` on `36px` on a phone). Display type and figures are set at weight `400`, labels at `500`.
+- **Surfaces**: each step is visible. Day cards are white with one hairline at `8%`; Night cards are `#191919` on the `#111111` page with no edge. Every box carries one signal, a fill, an edge or a shadow, never two. Hover is `5%` and selected `10%` (Night `9%` and `15%`).
+- **Inter**: now served from the app, with open digits and a tailed l. `npx antonio-ui init` adds the font file (about `100 KB`, SIL OFL 1.1) beside the root layout and loads it with `next/font/local`. An app that loads Inter from Google keeps the stock letters, and the installer says how to switch. Needs installer `0.7.0`.
+
+### New
+
+- **Intervals**: spacing steps named by job, tight, near, block, part and section, read as `gap-(--space-part)`. App: `4`, `8`, `16`, `24`, `40`. Site: `8`, `16`, `24`, `40`, `128`.
+- **Text**: `accent` sets one word in a colour of the site's own, lifted in Night so it stays readable.
+
+### Updated
+
+- **Stat Card**: the figure is in the text colour at rest, at `28px`. The tab row lines its words up with the page's edge, and the chosen tab shows one signal.
+- **Card**: a section's title is at the section size, and a section that holds a Data Table drops its rule.
+- **Page Header**: display titles are trimmed to their cap height and hang their first letter on the text edge below.
+- **Media Slot**: an empty slot shows a still halftone instead of a grey box.
+- **Peek Card**: its two halves sit side by side only when the card is `576px` wide or more, so it stays inside a `440px` column.
+- **Overview starter**: a visible page title with its action, figures on the page's edge and `40px` between parts.
+- **Editorial page**: no italic in headings; one word takes the brand colour. How it works stays in the column. A new footer with the brand, Contact and Find us, a still halftone band, the year and Back to top. The reassurance line under the hero's buttons is gone.
+
 ## 3.27.0
 
 18 December 2026

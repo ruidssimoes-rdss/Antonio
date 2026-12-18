@@ -16,8 +16,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.27.0",
+    "release": "4.0.0",
     "changes": [
+      {
+        "date": "2026-12-19",
+        "version": "4.0.0",
+        "kind": "Updated",
+        "text": "a section's title is at the section size, and a section that holds a Data Table drops its rule."
+      },
       {
         "date": "2026-12-05",
         "version": "3.0.0",

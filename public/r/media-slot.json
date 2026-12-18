@@ -19,8 +19,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "3.27.0",
+    "release": "4.0.0",
     "changes": [
+      {
+        "date": "2026-12-19",
+        "version": "4.0.0",
+        "kind": "Updated",
+        "text": "an empty slot shows a still halftone instead of a grey box."
+      },
       {
         "date": "2026-12-18",
         "version": "3.27.0",

@@ -29,6 +29,14 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "3.27.0"
+    "release": "4.0.0",
+    "changes": [
+      {
+        "date": "2026-12-19",
+        "version": "4.0.0",
+        "kind": "Updated",
+        "text": "a visible page title with its action, figures on the page's edge and `40px` between parts."
+      }
+    ]
   }
 }
