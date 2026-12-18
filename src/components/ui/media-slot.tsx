@@ -50,7 +50,7 @@ type MediaSlotProps = Omit<React.ComponentProps<"div">, "children"> & {
   caption?: { title: React.ReactNode; detail?: React.ReactNode }
   // The whole width of the window, from the top, fading into the page.
   bleed?: boolean
-  // With bleed: false keeps the picture whole to its foot, 720 tall (560 on
+  // With bleed: false keeps the picture whole to its foot, 800 tall (560 on
   // a phone), for words set on the picture itself.
   fade?: boolean
 }
@@ -68,7 +68,7 @@ function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, loadi
       aria-label={empty && alt ? alt : undefined}
       className={cn(
         "overflow-hidden",
-        bleed ? ["absolute inset-x-0 top-0 -z-10 md:h-180", fade ? "h-120 mask-b-from-30%" : "h-140"] : ["relative w-full rounded-xl", ratios[ratio]],
+        bleed ? ["absolute inset-x-0 top-0 -z-10", fade ? "h-120 mask-b-from-30% md:h-180" : "h-140 md:h-200"] : ["relative w-full rounded-xl", ratios[ratio]],
         !cutout && (bleed ? "bg-muted" : "border border-border bg-muted"),
         className
       )}

@@ -5295,7 +5295,7 @@
      "name": "fade",
      "type": "boolean",
      "required": false,
-     "description": "With bleed: false keeps the picture whole to its foot, 720px tall (560 on a phone), for words set on the picture itself.",
+     "description": "With bleed: false keeps the picture whole to its foot, 800px tall (560 on a phone), for words set on the picture itself.",
      "default": "true"
     }
    ],

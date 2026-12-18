@@ -438,7 +438,7 @@ function EditorialHero({ data = site }: { data?: Pick<EditorialSite, "contact" |
     return (
       <section
         aria-labelledby="hero-title"
-        className={`flex flex-col gap-10 ${centre ? "items-center text-center md:-mx-30" : ""} ${plain ? "min-h-108 md:min-h-140" : ""}`}
+        className={`flex flex-col gap-10 ${centre ? "items-center text-center md:-mx-30" : ""} ${plain ? "min-h-108 md:min-h-160" : ""}`}
       >
         <MediaSlot bleed fade={!plain} kind={hero.media.kind} src={hero.media.src} alt={hero.media.alt} loading="eager" />
         {plain ? <div aria-hidden className="md:h-6" /> : <div aria-hidden className="h-52 md:h-88" />}
