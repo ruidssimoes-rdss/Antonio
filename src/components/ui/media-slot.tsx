@@ -72,7 +72,7 @@ function MediaSlot({ ratio = "4:3", kind = "image", src, srcDark, alt = "", post
       className={cn(
         "overflow-hidden",
         bleed ? ["absolute inset-x-0 top-0 -z-10", fade ? "h-120 mask-b-from-30% md:h-180" : "h-180 md:h-200"] : ["relative w-full rounded-xl", ratios[ratio]],
-        !cutout && (bleed ? "bg-muted" : "border border-border bg-muted"),
+        !cutout && (bleed ? "bg-muted" : "bg-sunken"),
         className
       )}
       {...props}

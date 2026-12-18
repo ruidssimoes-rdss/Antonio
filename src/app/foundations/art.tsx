@@ -65,7 +65,7 @@ function FiguresArt() {
 // Code: one command in the mono face.
 function CodeArt() {
   return (
-    <code className="rounded-md bg-muted px-2.5 py-1.5 font-mono text-sm ring-1 ring-foreground/10">npx antonio-ui add button</code>
+    <code className="rounded-md bg-muted px-2.5 py-1.5 font-mono text-sm ring-1 ring-border">npx antonio-ui add button</code>
   )
 }
 
@@ -81,7 +81,7 @@ function SizeArt() {
 
 function CornersArt() {
   return (
-    <div className="w-36 rounded-xl bg-background p-1.5 ring-1 ring-foreground/10">
+    <div className="w-36 rounded-xl bg-background p-1.5 ring-1 ring-border">
       <div className="flex h-(--size-row) items-center rounded-md bg-accent px-2 text-sm">Row</div>
     </div>
   )
@@ -99,13 +99,13 @@ function SpacingArt() {
 
 function LayoutArt() {
   return (
-    <div className="flex h-20 w-40 gap-1.5 rounded-xl bg-background p-1.5 ring-1 ring-foreground/10">
+    <div className="flex h-20 w-40 gap-1.5 rounded-xl bg-background p-1.5 ring-1 ring-border">
       <div className="flex w-9 flex-col gap-1 pt-1">
         {["w-6", "w-7", "w-5"].map((width) => (
           <span key={width} className={`h-1.5 rounded-full bg-muted-foreground ${width}`} />
         ))}
       </div>
-      <div className="flex-1 rounded-md bg-card ring-1 ring-foreground/10" />
+      <div className="flex-1 rounded-md bg-card ring-1 ring-border" />
       <div className="w-8 rounded-md bg-accent" />
     </div>
   )
@@ -161,7 +161,7 @@ function IconsArt() {
 function ElevationArt() {
   return (
     <div className="relative h-20 w-40">
-      <div className="absolute top-0 left-0 h-14 w-32 rounded-xl bg-card ring-1 ring-foreground/10" />
+      <div className="absolute top-0 left-0 h-14 w-32 rounded-xl bg-card ring-1 ring-border" />
       <div className="absolute right-0 bottom-0 h-14 w-32 rounded-xl border border-popover-border bg-popover shadow-paper" />
     </div>
   )
@@ -169,7 +169,7 @@ function ElevationArt() {
 
 function DayAndNightArt() {
   return (
-    <div className="flex h-20 w-40 overflow-hidden rounded-xl ring-1 ring-foreground/10">
+    <div className="flex h-20 w-40 overflow-hidden rounded-xl ring-1 ring-border">
       {(["light", "dark"] as const).map((mode) => (
         <div key={mode} className={`${mode} flex flex-1 flex-col justify-center gap-1.5 bg-background px-3 text-foreground`}>
           <span className="text-sm font-medium">Aa</span>

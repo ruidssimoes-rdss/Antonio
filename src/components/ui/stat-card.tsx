@@ -160,7 +160,7 @@ function StatCardTab({
           </span>
         )}
       </span>
-      <span className="text-base font-medium text-muted-foreground tabular-nums group-aria-checked/stat-tab:text-foreground">
+      <span className="text-[length:var(--text-figure)] leading-(--text-figure--line-height) tracking-(--text-figure--letter-spacing) weight-display text-foreground tabular-nums">
         {value}
       </span>
     </button>
@@ -218,7 +218,7 @@ function StatCardBox({
         <CardTitle>{label}</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-1">
-        <p className="text-[length:var(--text-figure)] leading-(--text-figure--line-height) font-medium tabular-nums">{value}</p>
+        <p className="text-[length:var(--text-figure)] leading-(--text-figure--line-height) tracking-(--text-figure--letter-spacing) weight-display tabular-nums">{value}</p>
         {(change || caption) && (
           <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
             {change && (

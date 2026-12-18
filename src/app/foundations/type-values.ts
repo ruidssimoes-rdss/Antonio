@@ -28,12 +28,14 @@ const styles: Style[] = [
   { key: "book-section", name: "Book section", size: "text-book-section", className: "text-[length:var(--text-book-section)] leading-(--text-book-section--line-height) tracking-(--text-book-section--letter-spacing) font-medium", job: "Section titles in a read" },
   { key: "book-title", name: "Book title", size: "text-book-title", className: "text-[length:var(--text-book-title)] leading-(--text-book-title--line-height) tracking-(--text-book-title--letter-spacing) font-medium", job: "A lesson's or a chapter's title" },
   { key: "medium", name: "Medium", size: "text-sm", className: "text-sm font-medium", job: "Labels, buttons, card titles" },
-  { key: "page-title", name: "Page title", size: "text-page-title", className: "text-page-title font-medium", job: "Page header title" },
+  { key: "lead", name: "Lead", size: "text-lead", className: "text-[length:var(--text-lead)] leading-(--text-lead--line-height) tracking-(--text-lead--letter-spacing)", job: "The line under a headline" },
+  { key: "section", name: "Section head", size: "text-section", className: "text-[length:var(--text-section)] leading-(--text-section--line-height) tracking-(--text-section--letter-spacing) font-medium", job: "A section's head inside a page" },
+  { key: "page-title", name: "Page title", size: "text-page-title", className: "text-[length:var(--text-page-title)] leading-(--text-page-title--line-height) tracking-(--text-page-title--letter-spacing) font-medium", job: "The visible start of an app page" },
   { key: "title", name: "Title", size: "text-base", className: "text-base font-medium", job: "Dialog and sheet titles" },
-  { key: "figure", name: "Figure", size: "text-figure", className: "text-figure font-medium tabular-nums", job: "Stat cards, totals" },
-  { key: "heading", name: "Heading", size: "text-heading", className: "text-heading font-medium", job: "Page headings in Blocks" },
-  { key: "display", name: "Display", size: "text-display", className: "text-display font-medium", job: "Marketing heroes" },
-  { key: "display-lg", name: "Display large", size: "text-display-lg", className: "text-display-lg font-medium", job: "The one hero line" },
+  { key: "figure", name: "Figure", size: "text-figure", className: "text-[length:var(--text-figure)] leading-(--text-figure--line-height) tracking-(--text-figure--letter-spacing) weight-display tabular-nums", job: "Stat cards, totals" },
+  { key: "heading", name: "Heading", size: "text-heading", className: "text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-(--text-heading--letter-spacing) font-medium", job: "A title under an eyebrow" },
+  { key: "display", name: "Display", size: "text-display", className: "text-[length:var(--text-display)] leading-(--text-display--line-height) tracking-(--text-display--letter-spacing) weight-display", job: "The one headline on a page" },
+  { key: "display-lg", name: "Display large", size: "text-display-lg", className: "text-display-lg weight-display", job: "Foundations specimens" },
 ]
 
 // Fixed paths, so the build traces only these files.

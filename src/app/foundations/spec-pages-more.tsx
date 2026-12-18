@@ -36,7 +36,7 @@ const row = "flex flex-wrap items-center gap-3"
 // .dark, each painted with the role itself.
 function Split({ token }: { token: string }) {
   return (
-    <span aria-hidden="true" className="flex h-8 w-16 shrink-0 overflow-hidden rounded-md ring-1 ring-foreground/10 ring-inset">
+    <span aria-hidden="true" className="flex h-8 w-16 shrink-0 overflow-hidden rounded-md ring-1 ring-border ring-inset">
       {(["light", "dark"] as const).map((mode) => (
         <span key={mode} className={cn(mode, "flex-1")} style={{ background: `var(--${token})` }} />
       ))}
@@ -99,7 +99,7 @@ function DayAndNightPage() {
         <SpecList>
           <SpecItem chips={["--antonio-200", { value: ceiling?.hex ?? "", copy: false }]}>
             <div className="flex items-center gap-4">
-              <span aria-hidden="true" className="h-8 w-16 shrink-0 rounded-md ring-1 ring-foreground/10 ring-inset" style={{ background: "var(--antonio-200)" }} />
+              <span aria-hidden="true" className="h-8 w-16 shrink-0 rounded-md ring-1 ring-border ring-inset" style={{ background: "var(--antonio-200)" }} />
               <span className="text-sm">The lightest any Night value goes</span>
             </div>
           </SpecItem>
@@ -302,11 +302,11 @@ function LayoutPage() {
 function SurfacesPage() {
   const sample = "flex h-12 w-40 items-center px-3 text-xs text-muted-foreground"
   return (
-    <SpecPage title="Surfaces" intro="Five surfaces: Flat, Panel, Paper, Overlay and Glass.">
+    <SpecPage title="Surfaces" intro="Five surfaces: Raised, Panel, Paper, Overlay and Glass. Each step is seen, not drawn.">
       <SpecSection title="Levels">
         <SpecList>
-          <SpecItem chips={["bg-card ring-1 ring-foreground/10"]}>
-            <div className={cn(sample, "rounded-xl bg-card ring-1 ring-foreground/10")}>Flat</div>
+          <SpecItem chips={["bg-card", "ring-(--raised-edge)"]}>
+            <div className={cn(sample, "rounded-xl bg-card ring-1 ring-(--raised-edge)")}>Raised</div>
           </SpecItem>
           <SpecItem chips={["bg-sheet", "shadow-(--panel-shadow)", "border-(--panel-edge)"]}>
             <div className="w-40 rounded-xl bg-sidebar p-2">
@@ -317,7 +317,7 @@ function SurfacesPage() {
             <div className={cn(sample, "rounded-xl border border-popover-border bg-popover shadow-paper")}>Paper</div>
           </SpecItem>
           <SpecItem chips={["bg-scrim"]}>
-            <div className="relative h-12 w-40 overflow-hidden rounded-xl bg-background ring-1 ring-foreground/10">
+            <div className="relative h-12 w-40 overflow-hidden rounded-xl bg-background ring-1 ring-border">
               <span className="absolute inset-0 bg-scrim" />
               <div className={cn(sample, "absolute inset-x-6 inset-y-2 h-auto w-auto rounded-md bg-popover")}>Overlay</div>
             </div>
@@ -341,8 +341,9 @@ function SurfacesPage() {
       </SpecSection>
       <SpecRules
         items={[
-          "Flat by default. A shadow only if the surface floats over content.",
-          "The App Shell panel is the one raised layer: --panel-shadow, with no edge in Day and a 7% edge and top light in Night.",
+          "One signal per box: a fill, an edge or a shadow, never two. A raised card is the hairline in Day and a lighter fill in Night.",
+          "Every step is at least 0.03 apart in lightness, so a layer reads without a line.",
+          "The App Shell panel lifts off the frame: --panel-shadow, with no edge in Day and the hairline and top light in Night.",
           "--paper-shadow for anything that floats. Never a stock shadow utility.",
           "Overlays dim the page with --scrim and trap focus. No second shadow.",
           "Glass for small, short-lived surfaces like tooltips. Never cards or panels.",

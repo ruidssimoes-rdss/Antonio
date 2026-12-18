@@ -66,7 +66,7 @@ function SpecList({ children, className }: { children: ReactNode; className?: st
     <ul
       data-spec-list=""
       className={cn(
-        "flex min-w-0 flex-col divide-y divide-border overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10",
+        "flex min-w-0 flex-col divide-y divide-border overflow-hidden rounded-xl bg-card ring-1 ring-border",
         className
       )}
     >
@@ -142,7 +142,7 @@ function Swatch({ name, token, look }: { name: ReactNode; token: string; look?: 
     <li className="flex min-w-0 flex-col gap-2">
       <span
         aria-hidden="true"
-        className="h-24 rounded-xl ring-1 ring-foreground/10 ring-inset"
+        className="h-24 rounded-xl ring-1 ring-border ring-inset"
         style={look ?? { background: `var(--${token})` }}
       />
       <span className="flex min-w-0 flex-col gap-0.5">

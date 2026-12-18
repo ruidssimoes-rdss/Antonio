@@ -102,10 +102,12 @@ function PageHeaderContent({ className, ...props }: React.ComponentProps<"div">)
 // level sets the heading's tag where the size's own (h1, or h2 for a
 // section) is wrong: a site's page has one h1, and each section under it an
 // h2 at the page size. size "heading" is the title under an eyebrow: the
-// heading step, 18 on 24, weight 500 (spelled out, since the class merger
-// reads a named text step as a colour). size "display" (added) is the one
-// title at the top of a site's page, a hero: the display step, 32 on 36,
-// weight 500, and it wraps (balanced) instead of ending in an ellipsis.
+// heading step, 20 on 28 (24 on 32 on a site), weight 500 (spelled out,
+// since the class merger reads a named text step as a colour). size
+// "display" (added) is the one title at the top of a site's page, a hero:
+// the display step, 32 on 36 in an app and 48 on 52 on a site, at the
+// display weight, and it wraps (balanced) instead of ending in an ellipsis.
+// Only a hero takes display; a section's head takes the section step.
 // size "hero" is the title under a full bleed picture: the hero step, 56
 // on 60, from 768px, and the display step below that.
 // wrap lets any other size run to more lines (a two-tone section heading on
@@ -124,16 +126,17 @@ function PageHeaderTitle({
       data-slot="page-header-title"
       data-size={size === "heading" || size === "display" || size === "hero" ? size : undefined}
       className={cn(
-        "font-medium text-foreground",
+        "text-foreground",
+        size === "display" || size === "hero" ? "weight-display" : "font-medium",
         size === "display" || size === "hero" ? "text-balance" : wrap ? "text-pretty" : "truncate",
         size === "hero" && "md:text-[length:var(--text-hero)] md:leading-(--text-hero--line-height) md:tracking-(--text-hero--letter-spacing)",
         size === "display" || size === "hero"
           ? "text-[length:var(--text-display)] leading-(--text-display--line-height) tracking-(--text-display--letter-spacing)"
           : size === "heading"
-          ? "text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-tight"
+          ? "text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-(--text-heading--letter-spacing)"
           : section
-            ? "text-sm"
-            : "text-[length:var(--text-page-title)] leading-(--text-page-title--line-height)",
+            ? "text-[length:var(--text-section)] leading-(--text-section--line-height) tracking-(--text-section--letter-spacing)"
+            : "text-[length:var(--text-page-title)] leading-(--text-page-title--line-height) tracking-(--text-page-title--letter-spacing)",
         className
       )}
       {...props}
