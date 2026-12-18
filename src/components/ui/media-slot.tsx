@@ -23,7 +23,8 @@ import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 // window from the top of the page, behind the header, 720 tall (480 on a
 // phone), with no line or corners, and fades slowly into the page from a
 // third of the way down so the words under it sit on the page's own colour. One per page,
-// for a hero. ratio does not apply.
+// for a hero. ratio does not apply. fade={false} keeps the picture whole,
+// with a clean foot, for words that sit on it.
 
 const ratios = {
   square: "aspect-square",
@@ -49,9 +50,12 @@ type MediaSlotProps = Omit<React.ComponentProps<"div">, "children"> & {
   caption?: { title: React.ReactNode; detail?: React.ReactNode }
   // The whole width of the window, from the top, fading into the page.
   bleed?: boolean
+  // With bleed: false keeps the picture whole to its foot, 720 tall (560 on
+  // a phone), for words set on the picture itself.
+  fade?: boolean
 }
 
-function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, loading = "lazy", caption, bleed = false, className, ...props }: MediaSlotProps) {
+function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, loading = "lazy", caption, bleed = false, fade = true, className, ...props }: MediaSlotProps) {
   const reduced = useReducedMotion()
   const empty = !src
   const cutout = kind === "cutout" && !empty
@@ -64,7 +68,7 @@ function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, loadi
       aria-label={empty && alt ? alt : undefined}
       className={cn(
         "overflow-hidden",
-        bleed ? "absolute inset-x-0 top-0 -z-10 h-120 mask-b-from-30% md:h-180" : ["relative w-full rounded-xl", ratios[ratio]],
+        bleed ? ["absolute inset-x-0 top-0 -z-10 md:h-180", fade ? "h-120 mask-b-from-30%" : "h-140"] : ["relative w-full rounded-xl", ratios[ratio]],
         !cutout && (bleed ? "bg-muted" : "border border-border bg-muted"),
         className
       )}

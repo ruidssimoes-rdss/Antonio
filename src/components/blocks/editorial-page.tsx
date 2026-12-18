@@ -88,8 +88,13 @@ type EditorialSite = {
   contact: { label: string; href: string }
   hero: {
     // bleed runs the picture the whole width of the window behind the
-    // header, fading into the page; the words stay in the column under it.
-    media?: { kind?: "image" | "video" | "cutout"; src?: string; alt: string; bleed?: boolean }
+    // header. It fades into the page with the words under it, or with
+    // fade false it stays whole and the words sit on it, in the tone that
+    // reads on the picture ("dark" words by default, or "light").
+    media?: { kind?: "image" | "video" | "cutout"; src?: string; alt: string; bleed?: boolean; fade?: boolean; words?: "dark" | "light" }
+    // With a full bleed picture: "center" centres the words at the hero
+    // size. Left out, they stay in the column as they are.
+    align?: "start" | "center"
     // The display heading: the claim, then the quiet rest, with one word in
     // italic inside it.
     claim: string
@@ -327,11 +332,21 @@ function Brand({ data }: { data: SiteChrome }) {
   )
 }
 
-function EditorialHeader({ data = site }: { data?: SiteChrome }) {
+// The tone a full bleed picture asks of the words set on it: the Day
+// tokens for dark words, the Night tokens for light ones, whatever the
+// theme. A whole picture takes dark words unless told; a fading one
+// follows the theme unless told.
+function pictureTone(hero: EditorialSite["hero"]) {
+  if (!hero.media?.bleed) return ""
+  if (hero.media.words) return hero.media.words === "light" ? "dark text-foreground" : "light text-foreground"
+  return hero.media.fade === false ? "light text-foreground" : ""
+}
+
+function EditorialHeader({ data = site, tone = "" }: { data?: SiteChrome; tone?: string }) {
   const pages = data.pages
   const action = data.account ?? data.contact
   return (
-    <header className="flex h-16 items-center justify-between gap-4">
+    <header className={`flex h-16 items-center justify-between gap-4 ${tone}`}>
       <a href={data.home ?? "#"} aria-label={data.wordmark ? data.name : undefined} className="flex min-w-0 items-center gap-2.5">
         <Brand data={data} />
       </a>
@@ -384,10 +399,11 @@ function EditorialHeader({ data = site }: { data?: SiteChrome }) {
 
 function EditorialHero({ data = site }: { data?: Pick<EditorialSite, "contact" | "hero"> }) {
   const { hero } = data
+  const plain = hero.media?.bleed === true && hero.media.fade === false
   const title = (
     <>
       {hero.claim}{" "}
-      <Text inline tone="muted">
+      <Text inline tone={plain ? undefined : "muted"}>
         {hero.rest[0]}
         <Text inline italic>{hero.rest[1]}</Text>
         {hero.rest[2]}
@@ -399,7 +415,7 @@ function EditorialHero({ data = site }: { data?: Pick<EditorialSite, "contact" |
       <Button asChild>
         <a href={data.contact.href}>{data.contact.label}</a>
       </Button>
-      <Button variant="secondary" asChild>
+      <Button variant={plain ? "outline" : "secondary"} asChild>
         <a href={hero.second.href}>
           {hero.second.label}
           <ArrowUpRightIcon data-icon="inline-end" />
@@ -413,21 +429,27 @@ function EditorialHero({ data = site }: { data?: Pick<EditorialSite, "contact" |
     </Text>
   ) : null
 
-  // Full bleed: the picture runs the window's width behind the header and
-  // the words answer it, centred at the hero size in the 680 measure.
-  if (hero.media?.bleed)
+  // Full bleed: the picture runs the window's width behind the header. The
+  // words stay in the column, or centre at the hero size in the 680
+  // measure; with no fade they sit on the picture in its own tone.
+  if (hero.media?.bleed) {
+    const centre = hero.align === "center"
+    const tone = plain ? pictureTone(hero) : ""
     return (
-      <section aria-labelledby="hero-title" className="flex flex-col items-center gap-10 text-center md:-mx-30">
-        <MediaSlot bleed kind={hero.media.kind} src={hero.media.src} alt={hero.media.alt} loading="eager" />
-        <div aria-hidden className="h-52 md:h-88" />
-        <div className="flex flex-col items-center gap-6">
-          <PageHeaderTitle level={1} size="hero" id="hero-title">{title}</PageHeaderTitle>
+      <section
+        aria-labelledby="hero-title"
+        className={`flex flex-col gap-10 ${centre ? "items-center text-center md:-mx-30" : ""} ${plain ? "min-h-108 md:min-h-140" : ""}`}
+      >
+        <MediaSlot bleed fade={!plain} kind={hero.media.kind} src={hero.media.src} alt={hero.media.alt} loading="eager" />
+        {plain ? <div aria-hidden className="md:h-6" /> : <div aria-hidden className="h-52 md:h-88" />}
+        <div className={`flex flex-col gap-6 ${centre ? "items-center" : ""} ${tone}`}>
+          <PageHeaderTitle level={1} size={centre ? "hero" : "display"} id="hero-title">{title}</PageHeaderTitle>
           <div className="max-w-110">
-            <Text>{hero.line}</Text>
+            <Text variant={plain ? "strong" : undefined}>{hero.line}</Text>
           </div>
-          <div className="flex flex-wrap justify-center gap-2">{actions}</div>
+          <div className={`flex flex-wrap gap-2 ${centre ? "justify-center" : ""}`}>{actions}</div>
           {hero.hours || call ? (
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${centre ? "justify-center" : ""}`}>
               {hero.hours ? <OpenLine hours={hero.hours} /> : null}
               {call}
             </div>
@@ -435,6 +457,7 @@ function EditorialHero({ data = site }: { data?: Pick<EditorialSite, "contact" |
         </div>
       </section>
     )
+  }
 
   return (
     <section aria-labelledby="hero-title" className="flex flex-col gap-10">
@@ -2249,7 +2272,7 @@ function EditorialComposed({ sections, data = site }: { sections: string[]; data
   )
 }
 
-type EditorialState = "one-page" | "home" | "how" | "services" | "can-do" | "sections" | "feed" | "entry" | "bleed"
+type EditorialState = "one-page" | "home" | "how" | "services" | "can-do" | "sections" | "feed" | "entry"
 
 // The one-page site, the product site's home or How it works, or the
 // services site's home or What we can do, as the stage's state picks.
@@ -2259,14 +2282,18 @@ function EditorialPageBlock({ data = site, state = "one-page" }: { data?: Editor
   if (current === "how") return <EditorialHowPage />
   if (current === "services") return <EditorialServicesHome />
   if (current === "can-do") return <EditorialExamplesPage />
-  if (current === "bleed") return <EditorialPageBlock data={{ ...data, hero: { ...data.hero, media: { alt: data.hero.media?.alt ?? "", ...data.hero.media, bleed: true } } }} />
+  if (state.startsWith("bleed")) {
+    const media = { alt: data.hero.media?.alt ?? "", ...data.hero.media, bleed: true, fade: !state.includes("plain") }
+    const align = state.includes("centre") ? ("center" as const) : undefined
+    return <EditorialPageBlock data={{ ...data, hero: { ...data.hero, align, media } }} />
+  }
   if (state.startsWith("compose:")) return <EditorialComposed sections={state.slice(8).split(",").filter(Boolean)} data={data} />
   if (current === "entry") return <EditorialEntryPage data={data} />
   if (current === "feed") return <EditorialFeedPage data={data} />
   if (current === "sections") return <EditorialSectionsPage data={data} />
   return (
     <SiteColumn>
-      <EditorialHeader data={data} />
+      <EditorialHeader data={data} tone={pictureTone(data.hero)} />
       <main className="flex flex-col gap-32 pt-16 pb-24 md:pt-24">
         <EditorialHero data={data} />
         <EditorialPhoto data={data} />

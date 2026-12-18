@@ -24,6 +24,12 @@
     "release": "3.27.0",
     "changes": [
       {
+        "date": "2026-12-18",
+        "version": "3.27.0",
+        "kind": "Updated",
+        "text": "a title takes `size=\"hero\"`, `56px` on `60px` from `768px`."
+      },
+      {
         "date": "2026-12-07",
         "version": "3.2.0",
         "kind": "Updated",

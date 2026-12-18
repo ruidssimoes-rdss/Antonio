@@ -5290,6 +5290,13 @@
      "required": false,
      "description": "The whole width of the window, from the top, fading into the page.",
      "default": "false"
+    },
+    {
+     "name": "fade",
+     "type": "boolean",
+     "required": false,
+     "description": "With bleed: false keeps the picture whole to its foot, 720px tall (560 on a phone), for words set on the picture itself.",
+     "default": "true"
     }
    ],
    "also": "ComponentProps<\"div\"> (without children)"
