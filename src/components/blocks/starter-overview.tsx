@@ -21,17 +21,19 @@ import { ChartBar, ChartContainer, type ChartConfig } from "@/components/ui/char
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
 import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
 import { Link } from "@/components/ui/link"
-import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
+import { PageHeader, PageHeaderActions, PageHeaderRow, PageHeaderTitle } from "@/components/ui/page-header"
 import { StatCard, StatCardTabs } from "@/components/ui/stat-card"
 
 // Overview starter: the first page of an app, a bare screen to start from,
 // with no domain in it. Swap the metrics and the rows for the app's own.
 // The top strip holds the trail ("Overview / Last 30 days", the period a
-// switcher). The panel's top row holds the page's one action. Then the
-// rhythm every overview keeps: a row of metric tabs (a chosen tab is a
-// state, not a card), the chosen metric over time in a section on a thin
-// rule, and the latest records in a framed table in a second section,
-// 32px apart. Nothing sits in a box inside the panel.
+// switcher). The panel opens calm: the page's title, visible at the page
+// title step (20 on 28), with its one action, then the figures at 28 in
+// ink, a row of metric tabs (a chosen tab is a state, not a card) whose
+// words hang on the panel's edge. Density grows down the page: the chosen
+// metric over time in a section on a thin rule, then the latest records in
+// a framed table (its section drops the rule: rules divide, boxes
+// contain, never both). Parts sit the section interval apart (40 in an app).
 
 type Metric = "projects" | "items" | "people" | "hours"
 
@@ -156,12 +158,15 @@ function StarterOverviewBlock() {
         </Breadcrumb>
       }
       header={
-        <PageHeader look="toprow">
-          <PageHeaderActions primary={{ label: "New project" }} />
+        <PageHeader>
+          <PageHeaderRow className="@sm/page-header:items-center">
+            <PageHeaderTitle>Overview</PageHeaderTitle>
+            <PageHeaderActions primary={{ label: "New project" }} />
+          </PageHeaderRow>
         </PageHeader>
       }
     >
-      <div className="flex min-w-0 flex-col gap-8">
+      <div className="flex min-w-0 flex-col gap-(--space-section)">
         <StatCardTabs
           aria-label={`Metrics, ${currentPeriod.label.toLowerCase()}`}
           value={metric}
