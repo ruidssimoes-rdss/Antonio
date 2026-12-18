@@ -1,8 +1,11 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 
 import { add } from "@/app/get-started/install"
 import { PageActions } from "@/app/site-shell"
+import { ArrowRightIcon } from "@/components/icons"
+import { Button } from "@/components/ui/button"
 
 import { blocks, getBlock } from "../blocks"
 import { blockCode, buildBlockPrompt } from "../prompt"
@@ -40,6 +43,16 @@ export default async function BlockPage({ params }: PageProps<"/blocks/[slug]">)
       prompt={prompt}
       prev={prev}
       next={next}
+      action={
+        block.slug === "editorial-page" ? (
+          <Button variant="secondary" asChild>
+            <Link href="/blocks/editorial-page/compose">
+              Compose your own page
+              <ArrowRightIcon data-icon="inline-end" />
+            </Link>
+          </Button>
+        ) : undefined
+      }
     />
     </>
   )

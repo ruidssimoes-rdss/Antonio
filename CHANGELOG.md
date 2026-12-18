@@ -12,10 +12,12 @@ The Editorial page makes more kinds of site, all in the same narrow column.
 
 - **Fuller page**: nine more sections for the Editorial page, to take as a site needs them. A statement at the display size, figures two up, names as words or logos, people with a small portrait, a journal with the newest post as a tile, a history by year, a price list in groups, Find us with opening hours on a card, and one field to sign up.
 - **Feed**: a page for anything that comes in a stream, such as listings, posts, openings or events. A filter by kind, the newest entry whole, the rest as compact rows with a small picture, and a way to follow by email.
-- **Entry**: the page a feed row opens. The lead picture with four small ones under it, the title, four key figures, the other facts as rows, the words, who to ask with what happens next, and more entries as tiles.
+- **Compose an Editorial page**: a page on the site to put an Editorial page together. Tick the sections a site needs and move them into order. A ticked section lands where it reads best, two lists or two picture grids back to back are named, and one button arranges the page. The page draws itself as you go, on a phone or a desktop, and under it sits its code, or the same page as a prompt to paste to a coding agent. The address holds the choice, so a page can be sent as a link.
+- **Entry**: the page a feed row opens. The lead picture with four small ones under it, the title, four key figures, the other facts as rows, the words, who to ask with what happens next, and more entries as tiles. The pictures open in the Lightbox.
 
 ### Updated
 
+- **Editorial page**: the section that opens a page without a hero can lead it. Wrapped in `EditorialLead`, its heading takes the display size. The sign-up forms now answer with a line once sent.
 - **Editorial page**: every section heading now sits `24px` above its content. Three sections sat `40px` away and one `32px`.
 
 ## 3.26.0

@@ -47,6 +47,12 @@
         "date": "2026-12-18",
         "version": "3.27.0",
         "kind": "Updated",
+        "text": "the section that opens a page without a hero can lead it. Wrapped in `EditorialLead`, its heading takes the display size. The sign-up forms now answer with a line once sent."
+      },
+      {
+        "date": "2026-12-18",
+        "version": "3.27.0",
+        "kind": "Updated",
         "text": "every section heading now sits `24px` above its content. Three sections sat `40px` away and one `32px`."
       },
       {

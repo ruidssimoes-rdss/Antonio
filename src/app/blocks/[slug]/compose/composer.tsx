@@ -66,6 +66,21 @@ function pageCode(ids: string[]) {
   ].join("\n")
 }
 
+// The same page as a brief for a coding agent: what to install, the page
+// itself, and what must stay as it is while the words become real.
+function pagePrompt(ids: string[]) {
+  const chosen = ids.map((id) => editorialSections.find((section) => section.id === id)).filter((section) => section !== undefined)
+  return [
+    `Build this site's home page with António's Editorial page block.`,
+    `1. Install it: npx antonio-ui add editorial-page`,
+    `2. Make app/page.tsx exactly this:\n\n${pageCode(ids)}`,
+    `3. The page has ${chosen.length} sections, top to bottom: ${chosen.map((section) => section.name).join(", ")}. Each takes a data prop. Give each one the real words and pictures of this business in place of its placeholders. Ask me for anything you do not have. Never invent a fact, a price, a name or a quote.`,
+    `4. Keep the sections and their order, the narrow column, the space between sections, and every piece with its look. Add no section, card, icon, gradient or colour of your own.`,
+    `5. Colour comes only from the brand: npx antonio-ui add brand --accent "<the brand colour>"`,
+    `6. Check the page in Day and in Night, on a phone and at 1920px.`,
+  ].join("\n\n")
+}
+
 function Composer() {
   const mounted = useSyncExternalStore(noop, () => true, () => false)
   const { resolvedTheme } = useTheme()
@@ -107,7 +122,8 @@ function Composer() {
   const [first, setFirst] = useState<string | undefined>(undefined)
   if (mounted && !first) setFirst(`/blocks/editorial-page/preview?theme=${theme}&state=${encodeURIComponent(state)}`)
 
-  const code = useMemo(() => pageCode(order), [order])
+  const [take, setTake] = useState("code")
+  const code = useMemo(() => (take === "prompt" ? pagePrompt(order) : pageCode(order)), [order, take])
   const start = starts.find((item) => item.sections.join() === order.join())?.name
 
   function toggle(id: string, on: boolean) {
@@ -238,9 +254,16 @@ function Composer() {
         </div>
       </div>
       <div className="flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-4">
+          <Text variant="eyebrow">Take it</Text>
+          <SegmentedControl value={take} onValueChange={setTake} aria-label="Take it as">
+            <SegmentedControlItem value="code">Code</SegmentedControlItem>
+            <SegmentedControlItem value="prompt">Prompt for your agent</SegmentedControlItem>
+          </SegmentedControl>
+        </div>
         <CodeBlock>
           <CodeBlockHeader>
-            <CodeBlockTitle>app/page.tsx</CodeBlockTitle>
+            <CodeBlockTitle>{take === "prompt" ? "Paste this to your coding agent" : "app/page.tsx"}</CodeBlockTitle>
             <CodeBlockActions>
               <CodeBlockCopyButton value={code} />
             </CodeBlockActions>
