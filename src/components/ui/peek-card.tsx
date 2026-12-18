@@ -6,17 +6,22 @@ import { cn } from "cn"
 // that peeks in from the edge, running off the card's end and foot like a
 // window into the product (a message thread, an order, a booking). The card
 // is a hairline box, radius 12, on the card surface; the panel sits on the
-// page colour with its own hairline and a 12 corner where it shows. Below
-// 768px the halves stack and the panel peeks in under the intro.
+// page colour with its own hairline and a 12 corner where it shows. The
+// halves sit side by side only when the card itself is 576 wide or more;
+// in a site's 440 column and on a phone they stack and the panel peeks in
+// under the intro. One signal: the raised edge (a hairline in Day, the
+// raised fill alone in Night).
 // PeekCardPanel takes a title for its top row; its children are the content.
 
-function PeekCard({ className, ...props }: React.ComponentProps<"div">) {
+function PeekCard({ className, children, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="peek-card"
-      className={cn("grid overflow-hidden rounded-xl border border-border bg-card text-card-foreground md:grid-cols-2", className)}
+      className={cn("@container/peek-card overflow-hidden rounded-xl border border-(--raised-edge) bg-card text-card-foreground", className)}
       {...props}
-    />
+    >
+      <div className="grid @xl/peek-card:grid-cols-2">{children}</div>
+    </div>
   )
 }
 
@@ -39,7 +44,7 @@ function PeekCardPanel({
   ...props
 }: Omit<React.ComponentProps<"div">, "title"> & { title?: React.ReactNode }) {
   return (
-    <div data-slot="peek-card-panel" className={cn("flex min-h-0 pl-6 md:pt-6", className)} {...props}>
+    <div data-slot="peek-card-panel" className={cn("flex min-h-0 pl-6 @xl/peek-card:pt-6", className)} {...props}>
       <div className="flex min-w-0 flex-1 flex-col rounded-tl-xl border-t border-l border-border bg-background">
         {title ? <div className="flex h-10 items-center border-b border-border px-4 text-sm text-muted-foreground">{title}</div> : null}
         <div className="flex flex-col gap-5 p-4 pb-6">{children}</div>

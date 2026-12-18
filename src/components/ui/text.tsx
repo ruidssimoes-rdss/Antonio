@@ -33,6 +33,9 @@ import { cn } from "cn"
 // unless a variant is given. tone muted is the quiet half of a two-tone
 // heading: the claim in the text colour, the rest muted at the same size.
 // italic sets one word in Inter's italic, never a whole line.
+// accent sets one word in a colour of the site's own (its brand colour, as
+// Brand Sphere takes it), the accented piece of a hero; in Night it is
+// lifted a third toward white so it holds its contrast on the dark page.
 
 const textVariants = {
   default: "text-[length:var(--text-body)] leading-(--text-body--line-height) text-foreground",
@@ -69,6 +72,8 @@ function Text({
   tone,
   inline = false,
   italic = false,
+  accent,
+  style,
   ...props
 }: React.ComponentProps<"p"> & {
   variant?: keyof typeof textVariants
@@ -78,6 +83,7 @@ function Text({
   tone?: keyof typeof textTones
   inline?: boolean
   italic?: boolean
+  accent?: string
 }) {
   const Tag = inline ? "span" : "p"
   const look = variant ?? (inline ? undefined : "default")
@@ -92,8 +98,10 @@ function Text({
         mono && "font-mono",
         italic && "italic",
         tone && textTones[tone],
+        accent && "text-(--text-accent) dark:text-[color-mix(in_oklab,var(--text-accent),white_35%)]",
         className
       )}
+      style={accent ? ({ "--text-accent": accent, ...style } as React.CSSProperties) : style}
       {...props}
     />
   )

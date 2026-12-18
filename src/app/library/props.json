@@ -9318,6 +9318,12 @@
      "required": false,
      "description": "",
      "default": "false"
+    },
+    {
+     "name": "accent",
+     "type": "string",
+     "required": false,
+     "description": ""
     }
    ],
    "also": "<p>"

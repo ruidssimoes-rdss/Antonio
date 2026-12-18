@@ -4780,6 +4780,7 @@
   },
   "text.tsx": {
     "Text": [
+      "accent",
       "inline",
       "italic",
       "mono",

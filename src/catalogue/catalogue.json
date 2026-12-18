@@ -4017,8 +4017,10 @@
     }
    ],
    "usedBy": [],
-   "requiresTokens": [],
-   "size": 864,
+   "requiresTokens": [
+    "--raised-edge"
+   ],
+   "size": 985,
    "synonyms": [],
    "added": {
     "date": "2026-12-07"
@@ -8511,7 +8513,7 @@
     "--text-reading",
     "--text-reading--line-height"
    ],
-   "size": 1839,
+   "size": 2040,
    "synonyms": [
     "paragraph",
     "help text"
