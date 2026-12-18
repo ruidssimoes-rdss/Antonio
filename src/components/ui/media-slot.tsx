@@ -13,7 +13,8 @@ import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 // picture (a product on no ground) set inside the shape with no fill or
 // line. ratio is the shape: square, 4:5 (a product), 4:3 (a photo), 16:9 (a
 // hero or a film). Pictures load lazily, when they come near the window;
-// give the first one on the page (a hero) loading "eager".
+// give the first one on the page (a hero) loading "eager". srcDark is the
+// picture's Night version: given, the two change places with the theme.
 // caption puts words inside the slot, over its foot: a name in the text
 // colour and a quiet detail under it, 16 from the edges (a tile on a
 // site's gallery). Over a picture the words turn white on a soft shade
@@ -38,6 +39,8 @@ type MediaSlotProps = Omit<React.ComponentProps<"div">, "children"> & {
   kind?: "image" | "video" | "cutout"
   // The file. Leave it out for the empty placeholder.
   src?: string
+  // The same picture for Night. Given, the picture changes with the theme.
+  srcDark?: string
   // What it shows, for people who cannot see it. For an empty slot, what
   // belongs there.
   alt?: string
@@ -55,7 +58,7 @@ type MediaSlotProps = Omit<React.ComponentProps<"div">, "children"> & {
   fade?: boolean
 }
 
-function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, loading = "lazy", caption, bleed = false, fade = true, className, ...props }: MediaSlotProps) {
+function MediaSlot({ ratio = "4:3", kind = "image", src, srcDark, alt = "", poster, loading = "lazy", caption, bleed = false, fade = true, className, ...props }: MediaSlotProps) {
   const reduced = useReducedMotion()
   const empty = !src
   const cutout = kind === "cutout" && !empty
@@ -87,8 +90,14 @@ function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, loadi
           className="absolute inset-0 size-full object-cover"
         />
       ) : !empty ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={alt} loading={loading} decoding="async" className={cn("absolute inset-0 size-full", cutout ? "object-contain" : "object-cover")} />
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt={alt} loading={loading} decoding="async" className={cn("absolute inset-0 size-full", cutout ? "object-contain" : "object-cover", srcDark && "dark:hidden")} />
+          {srcDark ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img src={srcDark} alt={alt} loading={loading} decoding="async" className={cn("absolute inset-0 hidden size-full dark:block", cutout ? "object-contain" : "object-cover")} />
+          ) : null}
+        </>
       ) : null}
       {caption ? (
         <div

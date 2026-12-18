@@ -5259,6 +5259,12 @@
      "description": "The file."
     },
     {
+     "name": "srcDark",
+     "type": "string",
+     "required": false,
+     "description": "The same picture for Night."
+    },
+    {
      "name": "alt",
      "type": "string",
      "required": false,

@@ -90,8 +90,9 @@ type EditorialSite = {
     // bleed runs the picture the whole width of the window behind the
     // header. It fades into the page with the words under it, or with
     // fade false it stays whole and the words sit on it, in the tone that
-    // reads on the picture ("dark" words by default, or "light").
-    media?: { kind?: "image" | "video" | "cutout"; src?: string; alt: string; bleed?: boolean; fade?: boolean; words?: "dark" | "light" }
+    // reads on the picture ("dark" words by default, or "light"). With a
+    // Night picture in srcDark the words follow the theme instead.
+    media?: { kind?: "image" | "video" | "cutout"; src?: string; srcDark?: string; alt: string; bleed?: boolean; fade?: boolean; words?: "dark" | "light" }
     // With a full bleed picture: "center" centres the words at the hero
     // size. Left out, they stay in the column as they are.
     align?: "start" | "center"
@@ -339,7 +340,7 @@ function Brand({ data }: { data: SiteChrome }) {
 function pictureTone(hero: EditorialSite["hero"]) {
   if (!hero.media?.bleed) return ""
   if (hero.media.words) return hero.media.words === "light" ? "dark text-foreground" : "light text-foreground"
-  return hero.media.fade === false ? "light text-foreground" : ""
+  return hero.media.fade === false && !hero.media.srcDark ? "light text-foreground" : ""
 }
 
 function EditorialHeader({ data = site, tone = "" }: { data?: SiteChrome; tone?: string }) {
@@ -440,7 +441,7 @@ function EditorialHero({ data = site }: { data?: Pick<EditorialSite, "contact" |
         aria-labelledby="hero-title"
         className={`flex flex-col gap-10 ${centre ? "items-center text-center md:-mx-30" : ""} ${plain ? "min-h-108 md:min-h-160" : ""}`}
       >
-        <MediaSlot bleed fade={!plain} kind={hero.media.kind} src={hero.media.src} alt={hero.media.alt} loading="eager" />
+        <MediaSlot bleed fade={!plain} kind={hero.media.kind} src={hero.media.src} srcDark={hero.media.srcDark} alt={hero.media.alt} loading="eager" />
         {plain ? <div aria-hidden className="md:h-6" /> : <div aria-hidden className="h-52 md:h-88" />}
         <div className={`flex flex-col gap-6 ${centre ? "items-center" : ""} ${tone}`}>
           <PageHeaderTitle level={1} size={centre ? "hero" : "display"} id="hero-title">{title}</PageHeaderTitle>
@@ -461,7 +462,7 @@ function EditorialHero({ data = site }: { data?: Pick<EditorialSite, "contact" |
 
   return (
     <section aria-labelledby="hero-title" className="flex flex-col gap-10">
-      <MediaSlot ratio="16:9" kind={hero.media?.kind} src={hero.media?.src} alt={hero.media?.alt} loading="eager" />
+      <MediaSlot ratio="16:9" kind={hero.media?.kind} src={hero.media?.src} srcDark={hero.media?.srcDark} alt={hero.media?.alt} loading="eager" />
       <div className="flex flex-col gap-6">
         <PageHeaderTitle level={1} size="display" id="hero-title">{title}</PageHeaderTitle>
         <Text>{hero.line}</Text>
