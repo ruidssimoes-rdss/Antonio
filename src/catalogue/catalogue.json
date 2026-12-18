@@ -4827,6 +4827,10 @@
     {
      "kind": "piece",
      "slug": "document-viewer"
+    },
+    {
+     "kind": "block",
+     "slug": "editorial-page"
     }
    ],
    "usedBy": [
@@ -11843,6 +11847,10 @@
     {
      "kind": "piece",
      "slug": "input"
+    },
+    {
+     "kind": "piece",
+     "slug": "lightbox"
     },
     {
      "kind": "piece",

@@ -12,6 +12,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { HalftoneField } from "@/components/ui/halftone-field"
 import { Input } from "@/components/ui/input"
+import { Lightbox, LightboxTrigger, type LightboxItem } from "@/components/ui/lightbox"
 import { Link } from "@/components/ui/link"
 import { MediaSlot } from "@/components/ui/media-slot"
 import { PageHeaderTitle } from "@/components/ui/page-header"
@@ -1300,7 +1301,7 @@ type EditorialMore = {
   history: { heading: Heading; items: { year: string; title: string; line: string }[] }
   prices: { heading: Heading; groups: { name: string; items: { name: string; detail: string; price: string }[] }[]; note: string }
   visit: { heading: Heading; title: string; line: string; panel: string; rows: { label: string; value: string; href?: string }[]; more: PageLink }
-  signup: { heading: Heading; field: string; placeholder: string; action: string; note: string }
+  signup: { heading: Heading; field: string; placeholder: string; action: string; note: string; sent: string }
 }
 
 const more: EditorialMore = {
@@ -1392,6 +1393,7 @@ const more: EditorialMore = {
     placeholder: "name@example.com",
     action: "Sign up",
     note: "A promise about what you will not do with it.",
+    sent: "A line that says it worked, and when the first one arrives.",
   },
 }
 
@@ -1620,24 +1622,36 @@ function EditorialVisit({ data = more, brand = site.brand }: { data?: Pick<Edito
 }
 
 // One field to sign up: the address and the button on one row, and a
-// promise under it.
+// promise under it. Once sent, a line with a green dot takes the form's
+// place. onSignup gets the address; the site sends it on.
 function EditorialSignup({ data = more, onSignup }: { data?: Pick<EditorialMore, "signup">; onSignup?: (email: string) => void }) {
   const { signup } = data
   const [email, setEmail] = useState("")
+  const [sent, setSent] = useState(false)
   return (
     <section id="signup" aria-labelledby="signup-title" className="flex flex-col gap-6">
       <TwoTone heading={signup.heading} id="signup-title" />
-      <form
-        className="flex gap-2"
-        onSubmit={(event) => {
-          event.preventDefault()
-          onSignup?.(email)
-        }}
-      >
-        <Input type="email" required aria-label={signup.field} placeholder={signup.placeholder} value={email} onChange={(event) => setEmail(event.target.value)} className="flex-1" />
-        <Button type="submit" variant="secondary">{signup.action}</Button>
-      </form>
-      <Text variant="quiet">{signup.note}</Text>
+      {sent ? (
+        <div role="status" className="flex items-center gap-2">
+          <StatusDot tone="success" />
+          <Text variant="strong">{signup.sent}</Text>
+        </div>
+      ) : (
+        <>
+          <form
+            className="flex gap-2"
+            onSubmit={(event) => {
+              event.preventDefault()
+              onSignup?.(email)
+              setSent(true)
+            }}
+          >
+            <Input type="email" required aria-label={signup.field} placeholder={signup.placeholder} value={email} onChange={(event) => setEmail(event.target.value)} className="flex-1" />
+            <Button type="submit" variant="secondary">{signup.action}</Button>
+          </form>
+          <Text variant="quiet">{signup.note}</Text>
+        </>
+      )}
     </section>
   )
 }
@@ -1668,7 +1682,7 @@ type EditorialFeedData = {
   line: string
   all: string
   entries: FeedEntry[]
-  follow: { heading: Heading; title: string; line: string; field: string; placeholder: string; action: string; panel: string; points: string[] }
+  follow: { heading: Heading; title: string; line: string; field: string; placeholder: string; action: string; panel: string; points: string[]; sent: string }
   older: PageLink
 }
 
@@ -1698,6 +1712,7 @@ const feed: EditorialFeedData = {
     action: "Sign up",
     panel: "What you get",
     points: ["The first thing people get.", "The second thing people get.", "A promise about what you will not send."],
+    sent: "A line that says it worked.",
   },
   older: { label: "Older entries", href: "#" },
 }
@@ -1726,6 +1741,7 @@ function FeedFacts({ item }: { item: FeedEntry }) {
 function EditorialFeed({ data = feed, brand = site.brand, onSignup }: { data?: EditorialFeedData; brand?: string; onSignup?: (email: string) => void }) {
   const [filter, setFilter] = useState("all")
   const [email, setEmail] = useState("")
+  const [sent, setSent] = useState(false)
   const kinds = [...new Set(data.entries.map((item) => item.kind))]
   const shown = filter === "all" ? data.entries : data.entries.filter((item) => item.kind === filter)
   const [lead, ...rest] = shown
@@ -1803,16 +1819,24 @@ function EditorialFeed({ data = feed, brand = site.brand, onSignup }: { data?: E
               <PeekCardTitle>{data.follow.title}</PeekCardTitle>
               <PeekCardDescription>{data.follow.line}</PeekCardDescription>
             </div>
+{sent ? (
+              <div role="status" className="flex items-center gap-2">
+                <StatusDot tone="success" />
+                <Text variant="strong">{data.follow.sent}</Text>
+              </div>
+            ) : (
             <form
               className="flex gap-2"
               onSubmit={(event) => {
                 event.preventDefault()
                 onSignup?.(email)
+                setSent(true)
               }}
             >
               <Input type="email" required aria-label={data.follow.field} placeholder={data.follow.placeholder} value={email} onChange={(event) => setEmail(event.target.value)} className="flex-1" />
               <Button type="submit">{data.follow.action}</Button>
             </form>
+            )}
           </PeekCardIntro>
           <PeekCardPanel className="md:pt-0" title={data.follow.panel}>
             {data.follow.points.map((point) => (
@@ -1845,7 +1869,8 @@ function EditorialFeedPage({ data = site }: { data?: EditorialSite }) {
 
 // One entry of the feed as its own page, in the order of the home page's
 // hero: the way back with its kind and date; the lead picture with the
-// rest four up under it, the last one saying how many more; the title at
+// rest four up under it, the last one saying how many more, each opening
+// the Lightbox on the whole set; the title at
 // the display size and one line; the four figures that decide it, four up;
 // the other facts as rows with the label in the first of four columns; the
 // words; who to ask, the page's one filled action, on a Peek Card at the
@@ -1917,6 +1942,18 @@ const entryPage: EditorialEntryData = {
 }
 
 function EditorialEntry({ data = entryPage, brand = site.brand }: { data?: EditorialEntryData; brand?: string }) {
+  // Every picture opens at full size, the lead first; the arrows step
+  // through them all, the ones the small row leaves out included.
+  const all = [data.lead, ...data.pictures]
+  const items: LightboxItem[] = all.map((picture, i) => ({
+    id: String(i),
+    title: picture.alt,
+    content: (
+      <div className="w-full max-w-3xl">
+        <MediaSlot ratio="4:3" src={picture.src} alt={picture.alt} loading="eager" />
+      </div>
+    ),
+  }))
   return (
     <>
       <section aria-labelledby="entry-title" className="flex flex-col gap-10">
@@ -1927,20 +1964,25 @@ function EditorialEntry({ data = entryPage, brand = site.brand }: { data?: Edito
             </Text>
             <Text variant="quiet" mono>{data.when}</Text>
           </div>
-          <div className="flex flex-col gap-2">
-            <MediaSlot ratio="4:3" src={data.lead.src} alt={data.lead.alt} loading="eager" />
-            <div className="grid grid-cols-4 gap-2">
-              {data.pictures.slice(0, 4).map((picture, i) => (
-                <MediaSlot
-                  key={i}
-                  ratio="square"
-                  src={picture.src}
-                  alt={picture.alt}
-                  caption={i === 3 && data.more ? { title: data.more } : undefined}
-                />
-              ))}
+          <Lightbox items={items}>
+            <div className="flex flex-col gap-2">
+              <LightboxTrigger index={0} aria-label={data.lead.alt} className="block w-full">
+                <MediaSlot ratio="4:3" src={data.lead.src} alt="" loading="eager" />
+              </LightboxTrigger>
+              <div className="grid grid-cols-4 gap-2">
+                {data.pictures.slice(0, 4).map((picture, i) => (
+                  <LightboxTrigger key={i} index={i + 1} aria-label={picture.alt} className="block w-full">
+                    <MediaSlot
+                      ratio="square"
+                      src={picture.src}
+                      alt=""
+                      caption={i === 3 && data.more ? { title: data.more } : undefined}
+                    />
+                  </LightboxTrigger>
+                ))}
+              </div>
             </div>
-          </div>
+          </Lightbox>
         </div>
         <div className="flex flex-col gap-6">
           <PageHeaderTitle level={1} size="display" wrap id="entry-title">
