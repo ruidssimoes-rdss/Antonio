@@ -135,14 +135,14 @@ function HeadingsPage() {
           <SpecItem chips={["text-page-title", { value: row("page-title"), copy: false }]}>
             <p className={heading}>Surf season</p>
           </SpecItem>
+          <SpecItem chips={['variant="title"', { value: row("title"), copy: false }]}>
+            <p className="truncate text-base font-medium">Surf season</p>
+          </SpecItem>
           <SpecItem chips={["text-section", { value: row("section"), copy: false }]}>
             <p className={section}>Surf season</p>
           </SpecItem>
           <SpecItem chips={["text-lead", { value: row("lead"), copy: false }]}>
             <p className={lead}>Lessons for every level, from your first wave.</p>
-          </SpecItem>
-          <SpecItem chips={['variant="title"', { value: row("title"), copy: false }]}>
-            <p className="truncate text-base font-medium">Surf season</p>
           </SpecItem>
         </SpecList>
       </SpecSection>

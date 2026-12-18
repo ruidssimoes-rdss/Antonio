@@ -18,7 +18,8 @@ import { useFluidHover } from "@/components/ui/use-fluid-hover"
 // own. The label quiet grey at the start of its top line and the change at
 // the end, green when it is good and red when it is bad (good or bad, not up
 // or down); the figure 16 at 500 under it, 4 apart, quiet grey until the tab
-// is chosen. The chosen tab sits on the card surface with a 1px border, a
+// is chosen. The chosen tab sits on the card surface with the raised edge
+// (a hairline in Day, none in Night, where the fill alone shows it), a
 // state, not a card. Give it a value.
 
 const sparkConfig = {
@@ -94,7 +95,7 @@ function StatCardTabs({
         <span
           aria-hidden="true"
           data-fluid-mark="selected"
-          className="pointer-events-none absolute top-0 left-0 rounded-md border border-border bg-card opacity-0"
+          className="pointer-events-none absolute top-0 left-0 rounded-md border border-(--raised-edge) bg-card opacity-0"
         />
         {children}
       </div>
@@ -144,7 +145,7 @@ function StatCardTab({
         "group/stat-tab relative flex min-w-36 shrink-0 snap-start flex-col gap-1 rounded-md px-4 py-3 text-left text-sm md:min-w-0",
         // Until the row's script places its surface, the chosen tab draws the same
         // surface itself, so the first paint already shows the choice.
-        "in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:bg-card in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-1 in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-border in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-inset",
+        "in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:bg-card in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-1 in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-(--raised-edge) in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-inset",
         className
       )}
     >

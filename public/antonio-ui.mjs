@@ -677,7 +677,7 @@ async function init() {
 
   // 4. The fonts, once: Inter on --font-sans and Geist Mono on
   // --font-geist-mono in the root layout.
-  addFont()
+  await addFont()
 
   // 5. The theme: its own file, imported once.
   await writeTheme(config, entry)
@@ -732,22 +732,49 @@ async function writeTheme(config, entry) {
 
 // The fonts: Inter on --font-sans for text and Geist Mono on
 // --font-geist-mono for code, each one import line, one const and its
-// variable on <html>, beside whatever the layout already has. A font the
-// layout already loads is left alone, so running again changes nothing.
+// variable on <html>, beside whatever the layout already has. Inter is
+// served from the app itself: its file (the variable Latin cut, about
+// 100 KB, SIL OFL 1.1) goes in fonts/ beside the root layout and loads
+// through next/font/local, since a shared font host strips the character
+// sets the theme switches on (open digits, tailed l). A font the layout
+// already loads is left alone, so running again changes nothing; Inter
+// still loaded from Google gets a note on how to move it.
 // Without them the theme falls back to the system's own sans and mono.
 const fonts = [
-  { name: "Inter", call: "Inter", local: "inter", variable: "--font-sans" },
+  { name: "Inter", call: "Inter", local: "inter", variable: "--font-sans", file: "InterVariable.woff2" },
   { name: "Geist Mono", call: "Geist_Mono", local: "geistMono", variable: "--font-geist-mono" },
 ]
 
-function addFont() {
+async function addFont() {
   const layout = layoutFile()
   if (!layout) return note("No root layout found: load Inter on --font-sans and Geist Mono on --font-geist-mono yourself.")
   let source = read(layout)
+  if (/\bInter\s*\(/.test(source) && /from\s+["']next\/font\/google["']/.test(source) && /\bInter\b[^\n]*next\/font\/google|import\s*\{[^}]*\bInter\b[^}]*\}\s*from\s*["']next\/font\/google/.test(source)) {
+    attention.push(
+      `${layout} loads Inter from Google, which strips the character sets António switches on (open digits, tailed l), so stock letters show. To serve it from the app: save ${site}/fonts/InterVariable.woff2 as fonts/InterVariable.woff2 beside the layout, then load it with localFont({ src: "./fonts/InterVariable.woff2", variable: "--font-sans", weight: "100 900" }) from next/font/local in place of Inter(...).`
+    )
+  }
   const wanted = fonts.filter(({ call, variable }) => !new RegExp(`\\b${call}\\b`).test(source) && !source.includes(`"${variable}"`))
   if (wanted.length === 0) return step("The fonts are already in the root layout")
   const html = source.match(/<html\b[^>]*>/)
   if (!html) return attention.push(`${layout} has no <html> element: load ${wanted.map(({ name, variable }) => `${name} on ${variable}`).join(" and ")} there yourself.`)
+  const local = wanted.filter(({ file }) => file)
+  for (const { file } of local) {
+    const target = join(dirname(layout), "fonts", file)
+    if (existsSync(at(target))) continue
+    const url = `${site}/fonts/${file}`
+    let response
+    try {
+      response = await fetch(url)
+    } catch (error) {
+      stop(`Could not fetch the font at ${url}: ${error.message}`)
+    }
+    if (!response.ok) stop(`António's site answered ${response.status} for ${url}.`)
+    mkdirSync(dirname(at(target)), { recursive: true })
+    writeFileSync(at(target), Buffer.from(await response.arrayBuffer()))
+    step(`Wrote ${target}`)
+  }
+  const google = wanted.filter(({ file }) => !file)
   const variables = wanted.map(({ local }) => `\${${local}.variable}`).join(" ")
   let tag = html[0]
   const literal = tag.match(/className="([^"]*)"/)
@@ -763,9 +790,11 @@ function addFont() {
   const end = last ? last.index + last[0].length : 0
   const semi = /;\s*$/m.test(last?.[0] ?? ";") ? ";" : ""
   const lines = [
-    `import { ${wanted.map(({ call }) => call).join(", ")} } from "next/font/google"${semi}`,
+    ...(google.length ? [`import { ${google.map(({ call }) => call).join(", ")} } from "next/font/google"${semi}`] : []),
+    ...(local.length && !/\blocalFont\b/.test(source) ? [`import localFont from "next/font/local"${semi}`] : []),
     "",
-    ...wanted.map(({ call, local, variable }) => `const ${local} = ${call}({ subsets: ["latin"], variable: "${variable}" })${semi}`),
+    ...local.map(({ local, variable, file }) => `const ${local} = localFont({ src: "./fonts/${file}", variable: "${variable}", weight: "100 900" })${semi}`),
+    ...google.map(({ call, local, variable }) => `const ${local} = ${call}({ subsets: ["latin"], variable: "${variable}" })${semi}`),
   ]
   source = `${source.slice(0, end)}\n${lines.join("\n")}\n${source.slice(end)}`
   write(layout, source)
@@ -983,7 +1012,7 @@ async function add(names, replace, look) {
     if (name === "antonio-theme") await writeTheme(config, entry)
     else if (name === "antonio-brand") await writeBrand(config, entry, look)
     else if (name === "antonio-check") await writeCheck()
-    else if (name === "antonio-font") addFont()
+    else if (name === "antonio-font") await addFont()
     else if (name === "antonio-all" || name.startsWith("antonio-pack-")) {
       const all = await fetchItem(name)
       for (const dep of all.registryDependencies ?? []) {

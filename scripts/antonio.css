@@ -523,7 +523,10 @@
 
 /* Registers, weights and intervals, the same in Day and Night.
    --weight-display is the weight of display type and figures (400).
-   --font-features is Inter's character set for the whole page.
+   --font-features is Inter's character set for the whole page: open digits
+   (ss01) and a tailed l (cv05). It needs Inter served from the app itself;
+   where Inter comes from a shared font host the sets are stripped and the
+   stock letters show, nothing breaks.
    Intervals name the spacing steps by job, so a register can change them in
    one place: tight (label to value, picture to caption), near (heading to
    its line), block (heading to content, a row of buttons), part (the parts
@@ -532,7 +535,7 @@
    40. Site: 8, 16, 24, 40, 96, 160. Classes read them as gap-(--space-part). */
 :root {
   --weight-display: 400;
-  --font-features: normal;
+  --font-features: "ss01", "cv05";
   --space-tight: 4px;
   --space-near: 8px;
   --space-block: 16px;

@@ -7916,11 +7916,12 @@
    "requiresTokens": [
     "--chart-3",
     "--duration-move",
+    "--raised-edge",
     "--text-figure",
     "--text-figure--letter-spacing",
     "--text-figure--line-height"
    ],
-   "size": 3552,
+   "size": 3600,
    "synonyms": [
     "kpi",
     "metric"

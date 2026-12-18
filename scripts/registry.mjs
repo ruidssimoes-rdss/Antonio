@@ -326,7 +326,7 @@ items.push(
     name: "antonio-font",
     type: "registry:font",
     title: "Inter",
-    description: "Inter as the sans font, on --font-sans.",
+    description: "Inter as the sans font, on --font-sans. antonio-ui init serves it from the app so the character sets reach the page; from Google the stock letters show.",
     font: { family: "'Inter', sans-serif", provider: "google", import: "Inter", variable: "--font-sans", subsets: ["latin"] },
   },
   {
