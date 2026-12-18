@@ -87,7 +87,9 @@ type EditorialSite = {
   // The one contact action, used in the header, the hero and the tile.
   contact: { label: string; href: string }
   hero: {
-    media?: { kind?: "image" | "video" | "cutout"; src?: string; alt: string }
+    // bleed runs the picture the whole width of the window behind the
+    // header, fading into the page; the words stay in the column under it.
+    media?: { kind?: "image" | "video" | "cutout"; src?: string; alt: string; bleed?: boolean }
     // The display heading: the claim, then the quiet rest, with one word in
     // italic inside it.
     claim: string
@@ -384,7 +386,14 @@ function EditorialHero({ data = site }: { data?: Pick<EditorialSite, "contact" |
   const { hero } = data
   return (
     <section aria-labelledby="hero-title" className="flex flex-col gap-10">
-      <MediaSlot ratio="16:9" kind={hero.media?.kind} src={hero.media?.src} alt={hero.media?.alt} loading="eager" />
+      {hero.media?.bleed ? (
+        <>
+          <MediaSlot bleed kind={hero.media.kind} src={hero.media.src} alt={hero.media.alt} loading="eager" />
+          <div aria-hidden className="h-36 md:h-56" />
+        </>
+      ) : (
+        <MediaSlot ratio="16:9" kind={hero.media?.kind} src={hero.media?.src} alt={hero.media?.alt} loading="eager" />
+      )}
       <div className="flex flex-col gap-6">
         <PageHeaderTitle level={1} size="display" id="hero-title">
           {hero.claim}{" "}
@@ -2216,7 +2225,7 @@ function EditorialComposed({ sections, data = site }: { sections: string[]; data
   )
 }
 
-type EditorialState = "one-page" | "home" | "how" | "services" | "can-do" | "sections" | "feed" | "entry"
+type EditorialState = "one-page" | "home" | "how" | "services" | "can-do" | "sections" | "feed" | "entry" | "bleed"
 
 // The one-page site, the product site's home or How it works, or the
 // services site's home or What we can do, as the stage's state picks.
@@ -2226,6 +2235,7 @@ function EditorialPageBlock({ data = site, state = "one-page" }: { data?: Editor
   if (current === "how") return <EditorialHowPage />
   if (current === "services") return <EditorialServicesHome />
   if (current === "can-do") return <EditorialExamplesPage />
+  if (current === "bleed") return <EditorialPageBlock data={{ ...data, hero: { ...data.hero, media: { alt: data.hero.media?.alt ?? "", ...data.hero.media, bleed: true } } }} />
   if (state.startsWith("compose:")) return <EditorialComposed sections={state.slice(8).split(",").filter(Boolean)} data={data} />
   if (current === "entry") return <EditorialEntryPage data={data} />
   if (current === "feed") return <EditorialFeedPage data={data} />

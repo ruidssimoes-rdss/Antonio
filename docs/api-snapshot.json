@@ -3112,6 +3112,7 @@
   "media-slot.tsx": {
     "MediaSlot": [
       "alt",
+      "bleed",
       "caption",
       "kind",
       "loading",

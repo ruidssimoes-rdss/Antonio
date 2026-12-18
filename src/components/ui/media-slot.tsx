@@ -19,6 +19,11 @@ import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 // site's gallery). Over a picture the words turn white on a soft shade
 // rising from the foot, so they read on any photo; over the empty slot
 // they keep the page's colours.
+// bleed takes the slot out of its column: it runs the whole width of the
+// window from the top of the page, behind the header, 560 tall (400 on a
+// phone), with no line or corners, and fades into the page over its lower
+// half so the words under it sit on the page's own colour. One per page,
+// for a hero. ratio does not apply.
 
 const ratios = {
   square: "aspect-square",
@@ -42,9 +47,11 @@ type MediaSlotProps = Omit<React.ComponentProps<"div">, "children"> & {
   loading?: "lazy" | "eager"
   // Words inside the slot, over its foot.
   caption?: { title: React.ReactNode; detail?: React.ReactNode }
+  // The whole width of the window, from the top, fading into the page.
+  bleed?: boolean
 }
 
-function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, loading = "lazy", caption, className, ...props }: MediaSlotProps) {
+function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, loading = "lazy", caption, bleed = false, className, ...props }: MediaSlotProps) {
   const reduced = useReducedMotion()
   const empty = !src
   const cutout = kind === "cutout" && !empty
@@ -52,12 +59,13 @@ function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, loadi
     <div
       data-slot="media-slot"
       data-kind={empty ? "empty" : kind}
+      data-bleed={bleed || undefined}
       role={empty && alt ? "img" : undefined}
       aria-label={empty && alt ? alt : undefined}
       className={cn(
-        "relative w-full overflow-hidden rounded-xl",
-        ratios[ratio],
-        !cutout && "border border-border bg-muted",
+        "overflow-hidden",
+        bleed ? "absolute inset-x-0 top-0 -z-10 h-100 mask-b-from-45% md:h-140" : ["relative w-full rounded-xl", ratios[ratio]],
+        !cutout && (bleed ? "bg-muted" : "border border-border bg-muted"),
         className
       )}
       {...props}

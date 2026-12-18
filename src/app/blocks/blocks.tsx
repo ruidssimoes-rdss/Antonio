@@ -431,6 +431,7 @@ const blocks: Block[] = [
     Block: EditorialPageBlock as ComponentType<BlockProps>,
     states: [
       { value: "one-page", label: "One page" },
+      { value: "bleed", label: "Full bleed hero" },
       { value: "home", label: "Product home" },
       { value: "how", label: "How it works" },
       { value: "services", label: "Services home" },

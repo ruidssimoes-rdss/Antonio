@@ -5283,6 +5283,13 @@
      "type": "{ title: React.ReactNode; detail?: React.ReactNode }",
      "required": false,
      "description": "Words inside the slot, over its foot."
+    },
+    {
+     "name": "bleed",
+     "type": "boolean",
+     "required": false,
+     "description": "The whole width of the window, from the top, fading into the page.",
+     "default": "false"
     }
    ],
    "also": "ComponentProps<\"div\"> (without children)"
