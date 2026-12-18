@@ -1,6 +1,6 @@
 "use client"
 
-import { useId, useState, useSyncExternalStore, type ReactNode } from "react"
+import { createContext, useContext, useId, useState, useSyncExternalStore, type ReactNode } from "react"
 
 import { ArrowRightIcon, ArrowUpRightIcon, MenuIcon } from "@/components/icons"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
@@ -296,9 +296,18 @@ const product: EditorialProduct = {
   },
 }
 
+// The section that opens a page leads it: its heading takes the display
+// size, as a hero's does. Wrap a page's first section in EditorialLead.
+const Lead = createContext(false)
+
+function EditorialLead({ children }: { children: ReactNode }) {
+  return <Lead.Provider value={true}>{children}</Lead.Provider>
+}
+
 function TwoTone({ heading, id }: { heading: Heading; id?: string }) {
+  const lead = useContext(Lead)
   return (
-    <PageHeaderTitle level={2} size="heading" wrap id={id}>
+    <PageHeaderTitle level={2} size={lead ? "display" : "heading"} wrap id={id}>
       {heading.claim} <Text inline tone="muted">{heading.rest}</Text>
     </PageHeaderTitle>
   )
@@ -2103,46 +2112,102 @@ function EditorialSectionsPage({ data = site }: { data?: EditorialSite }) {
 
 // Every section by name, so a page can be put together from any of them
 // in any order: the header and footer hold it, the list says what goes
-// between. group sorts them in a picker; Section draws one with its own
-// placeholder words. Each is exported under its own name too.
-type EditorialSection = { id: string; name: string; group: "Open" | "Show" | "Tell" | "Prove" | "Act"; export: string; Section: () => ReactNode }
+// between. group sorts them in a picker; shape is what a section is made
+// of, which is what must not repeat back to back; Section draws one with
+// its own placeholder words. Each is exported under its own name too.
+type EditorialShape = "lead" | "picture" | "tiles" | "list" | "words" | "figures" | "people" | "card" | "form"
+type EditorialSection = { id: string; shape: EditorialShape; name: string; group: "Open" | "Show" | "Tell" | "Prove" | "Act"; export: string; Section: () => ReactNode }
 
 const editorialSections: EditorialSection[] = [
-  { id: "hero", name: "Hero", group: "Open", export: "EditorialHero", Section: () => <EditorialHero /> },
-  { id: "statement", name: "Statement", group: "Open", export: "EditorialStatement", Section: () => <EditorialStatement /> },
-  { id: "photo", name: "Photo", group: "Show", export: "EditorialPhoto", Section: () => <EditorialPhoto /> },
-  { id: "gallery", name: "Gallery", group: "Show", export: "EditorialGallery", Section: () => <EditorialGallery /> },
-  { id: "examples", name: "Examples", group: "Show", export: "EditorialExamples", Section: () => <EditorialExamples /> },
-  { id: "screen", name: "Product screen", group: "Show", export: "EditorialScreen", Section: () => <EditorialScreen /> },
-  { id: "features", name: "Features", group: "Show", export: "EditorialFeatures", Section: () => <EditorialFeatures /> },
-  { id: "story", name: "Story", group: "Tell", export: "EditorialStory", Section: () => <EditorialStory /> },
-  { id: "services", name: "Services", group: "Tell", export: "EditorialServiceList", Section: () => <EditorialServiceList /> },
-  { id: "how", name: "How it works", group: "Tell", export: "EditorialHow", Section: () => <EditorialHow /> },
-  { id: "people", name: "People", group: "Tell", export: "EditorialPeople", Section: () => <EditorialPeople /> },
-  { id: "history", name: "History", group: "Tell", export: "EditorialHistory", Section: () => <EditorialHistory /> },
-  { id: "journal", name: "Journal", group: "Tell", export: "EditorialJournal", Section: () => <EditorialJournal /> },
-  { id: "figures", name: "Figures", group: "Prove", export: "EditorialFigures", Section: () => <EditorialFigures /> },
-  { id: "proof", name: "Customer words", group: "Prove", export: "EditorialProof", Section: () => <EditorialProof /> },
-  { id: "names", name: "Names", group: "Prove", export: "EditorialNames", Section: () => <EditorialNames /> },
-  { id: "prices", name: "Prices", group: "Act", export: "EditorialPrices", Section: () => <EditorialPrices /> },
-  { id: "plans", name: "Plans", group: "Act", export: "EditorialPlans", Section: () => <EditorialPlans /> },
-  { id: "enquiry", name: "Enquiry", group: "Act", export: "EditorialEnquiry", Section: () => <EditorialEnquiry /> },
-  { id: "visit", name: "Find us", group: "Act", export: "EditorialVisit", Section: () => <EditorialVisit /> },
-  { id: "invitation", name: "Invitation", group: "Act", export: "EditorialInvitation", Section: () => <EditorialInvitation /> },
-  { id: "signup", name: "Sign up", group: "Act", export: "EditorialSignup", Section: () => <EditorialSignup /> },
-  { id: "questions", name: "Questions", group: "Act", export: "EditorialQuestions", Section: () => <EditorialQuestions /> },
+  { id: "hero", shape: "lead", name: "Hero", group: "Open", export: "EditorialHero", Section: () => <EditorialHero /> },
+  { id: "statement", shape: "lead", name: "Statement", group: "Open", export: "EditorialStatement", Section: () => <EditorialStatement /> },
+  { id: "photo", shape: "picture", name: "Photo", group: "Show", export: "EditorialPhoto", Section: () => <EditorialPhoto /> },
+  { id: "gallery", shape: "tiles", name: "Gallery", group: "Show", export: "EditorialGallery", Section: () => <EditorialGallery /> },
+  { id: "examples", shape: "tiles", name: "Examples", group: "Show", export: "EditorialExamples", Section: () => <EditorialExamples /> },
+  { id: "screen", shape: "picture", name: "Product screen", group: "Show", export: "EditorialScreen", Section: () => <EditorialScreen /> },
+  { id: "features", shape: "tiles", name: "Features", group: "Show", export: "EditorialFeatures", Section: () => <EditorialFeatures /> },
+  { id: "story", shape: "words", name: "Story", group: "Tell", export: "EditorialStory", Section: () => <EditorialStory /> },
+  { id: "services", shape: "list", name: "Services", group: "Tell", export: "EditorialServiceList", Section: () => <EditorialServiceList /> },
+  { id: "how", shape: "card", name: "How it works", group: "Tell", export: "EditorialHow", Section: () => <EditorialHow /> },
+  { id: "people", shape: "people", name: "People", group: "Tell", export: "EditorialPeople", Section: () => <EditorialPeople /> },
+  { id: "history", shape: "list", name: "History", group: "Tell", export: "EditorialHistory", Section: () => <EditorialHistory /> },
+  { id: "journal", shape: "picture", name: "Journal", group: "Tell", export: "EditorialJournal", Section: () => <EditorialJournal /> },
+  { id: "figures", shape: "figures", name: "Figures", group: "Prove", export: "EditorialFigures", Section: () => <EditorialFigures /> },
+  { id: "proof", shape: "words", name: "Customer words", group: "Prove", export: "EditorialProof", Section: () => <EditorialProof /> },
+  { id: "names", shape: "words", name: "Names", group: "Prove", export: "EditorialNames", Section: () => <EditorialNames /> },
+  { id: "prices", shape: "list", name: "Prices", group: "Act", export: "EditorialPrices", Section: () => <EditorialPrices /> },
+  { id: "plans", shape: "card", name: "Plans", group: "Act", export: "EditorialPlans", Section: () => <EditorialPlans /> },
+  { id: "enquiry", shape: "card", name: "Enquiry", group: "Act", export: "EditorialEnquiry", Section: () => <EditorialEnquiry /> },
+  { id: "visit", shape: "card", name: "Find us", group: "Act", export: "EditorialVisit", Section: () => <EditorialVisit /> },
+  { id: "invitation", shape: "picture", name: "Invitation", group: "Act", export: "EditorialInvitation", Section: () => <EditorialInvitation /> },
+  { id: "signup", shape: "form", name: "Sign up", group: "Act", export: "EditorialSignup", Section: () => <EditorialSignup /> },
+  { id: "questions", shape: "list", name: "Questions", group: "Act", export: "EditorialQuestions", Section: () => <EditorialQuestions /> },
 ]
 
-// A page put together from a list of section ids, in that order.
+// How a page reads when its sections stand in this order: one note for
+// each section that is out of place or repeats the one above it.
+const repeats: Partial<Record<EditorialShape, string>> = {
+  picture: "Two pictures back to back",
+  tiles: "Two picture grids back to back",
+  list: "Two lists back to back",
+  words: "Two blocks of words back to back",
+}
+const closers = ["signup", "questions"]
+
+function editorialNotes(ids: string[]) {
+  const chosen = ids.map((id) => editorialSections.find((section) => section.id === id)).filter((section) => section !== undefined)
+  const notes: { id: string; note: string }[] = []
+  chosen.forEach((section, i) => {
+    const above = chosen[i - 1]
+    if (section.shape === "lead" && above && above.shape !== "lead") notes.push({ id: section.id, note: "Opens a page, so it reads oddly lower down" })
+    else if (above && above.shape === section.shape && repeats[section.shape]) notes.push({ id: section.id, note: repeats[section.shape] ?? "" })
+    else if (closers.includes(section.id) && chosen.slice(i + 1).some((later) => !closers.includes(later.id))) notes.push({ id: section.id, note: "Closes a page, so it reads oddly higher up" })
+  })
+  return notes
+}
+
+// The same sections in the order that reads best: openers first, closers
+// last, the rest in the order a visitor asks (show, tell, prove, act) with
+// no two of one shape back to back where another order avoids it.
+function arrangeEditorial(ids: string[]) {
+  const rank = (id: string) => editorialSections.findIndex((section) => section.id === id)
+  const chosen = [...new Set(ids)].filter((id) => rank(id) >= 0).sort((a, b) => rank(a) - rank(b))
+  const shape = (id: string) => editorialSections[rank(id)].shape
+  const open = chosen.filter((id) => shape(id) === "lead")
+  const close = chosen.filter((id) => closers.includes(id))
+  const rest = chosen.filter((id) => !open.includes(id) && !close.includes(id))
+  const middle: string[] = []
+  while (rest.length) {
+    const above = middle.at(-1) ?? open.at(-1)
+    const next = rest.findIndex((id) => !above || shape(id) !== shape(above))
+    middle.push(...rest.splice(Math.max(next, 0), 1))
+  }
+  return [...open, ...middle, ...close]
+}
+
+// A section added to a page, in the place where it reads best, leaving the
+// order already there as it is.
+function placeEditorial(ids: string[], id: string) {
+  const ideal = arrangeEditorial([...ids, id]).indexOf(id)
+  let best = [...ids, id]
+  let score = Infinity
+  for (let at = 0; at <= ids.length; at++) {
+    const tried = [...ids.slice(0, at), id, ...ids.slice(at)]
+    const cost = editorialNotes(tried).length * 100 + Math.abs(at - ideal)
+    if (cost < score) [best, score] = [tried, cost]
+  }
+  return best
+}
+
+// A page put together from a list of section ids, in that order. The
+// first section leads the page.
 function EditorialComposed({ sections, data = site }: { sections: string[]; data?: EditorialSite }) {
   const chosen = sections.map((id) => editorialSections.find((section) => section.id === id)).filter((section) => section !== undefined)
   return (
     <SiteColumn>
       <EditorialHeader data={data} />
       <main className="flex flex-col gap-32 pt-16 pb-24 md:pt-24">
-        {chosen.map(({ id, Section }) => (
-          <Section key={id} />
-        ))}
+        {chosen.map(({ id, Section }, i) => (i === 0 ? <EditorialLead key={id}><Section /></EditorialLead> : <Section key={id} />))}
       </main>
       <div className="pb-10">
         <EditorialFooter data={data} />
@@ -2219,6 +2284,10 @@ export {
   EditorialFeed,
   EditorialEntry,
   EditorialComposed,
+  EditorialLead,
   editorialSections,
+  editorialNotes,
+  arrangeEditorial,
+  placeEditorial,
 }
 export type { EditorialSection, EditorialSite, EditorialProduct, EditorialServices, EditorialMore, EnquiryRequest }

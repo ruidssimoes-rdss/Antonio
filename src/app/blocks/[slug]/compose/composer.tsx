@@ -5,7 +5,7 @@ import { useTheme } from "next-themes"
 import { cn } from "cn"
 
 import { ArrowDownIcon, ArrowUpIcon } from "@/components/icons"
-import { editorialSections } from "@/components/blocks/editorial-page"
+import { arrangeEditorial, editorialNotes, editorialSections, placeEditorial } from "@/components/blocks/editorial-page"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
@@ -17,13 +17,16 @@ import {
   CodeBlockTitle,
 } from "@/components/ui/code-block"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
+import { StatusDot } from "@/components/ui/status-dot"
 import { Text } from "@/components/ui/text"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { PageIntro } from "@/app/page-intro"
 
 // Compose: the Editorial page put together by hand. Tick the sections a
 // site needs and move them into order; the page draws itself in the frame
-// as it will stand, and the code under it is that page. The choice lives
+// as it will stand, and the code under it is that page. A ticked section
+// lands where it reads best, and an order that repeats itself is named
+// with one tap to put it right. The choice lives
 // in the address, so a page can be sent to someone as a link.
 
 const starts = [
@@ -39,7 +42,8 @@ const noop = () => () => {}
 
 function pageCode(ids: string[]) {
   const chosen = ids.map((id) => editorialSections.find((section) => section.id === id)).filter((section) => section !== undefined)
-  const names = ["EditorialHeader", ...chosen.map((section) => section.export), "EditorialFooter"]
+  const leads = chosen[0] && chosen[0].shape !== "lead"
+  const names = ["EditorialHeader", ...(leads ? ["EditorialLead"] : []), ...chosen.map((section) => section.export), "EditorialFooter"]
   return [
     `import { SiteColumn } from "@/components/ui/site-column"`,
     `import {`,
@@ -51,7 +55,7 @@ function pageCode(ids: string[]) {
     `    <SiteColumn>`,
     `      <EditorialHeader />`,
     `      <main className="flex flex-col gap-32 pt-16 pb-24 md:pt-24">`,
-    ...chosen.map((section) => `        <${section.export} />`),
+    ...chosen.map((section, i) => (i === 0 && leads ? `        <EditorialLead><${section.export} /></EditorialLead>` : `        <${section.export} />`)),
     `      </main>`,
     `      <div className="pb-10">`,
     `        <EditorialFooter />`,
@@ -107,7 +111,7 @@ function Composer() {
   const start = starts.find((item) => item.sections.join() === order.join())?.name
 
   function toggle(id: string, on: boolean) {
-    setOrder((current) => (on ? [...current, id] : current.filter((item) => item !== id)))
+    setOrder((current) => (on ? placeEditorial(current, id) : current.filter((item) => item !== id)))
   }
   function move(id: string, by: number) {
     setOrder((current) => {
@@ -121,6 +125,7 @@ function Composer() {
     })
   }
 
+  const notes = useMemo(() => editorialNotes(order), [order])
   const section = (id: string) => editorialSections.find((item) => item.id === id)
 
   return (
@@ -165,6 +170,26 @@ function Composer() {
               ))}
               <li className="flex h-9 items-center border-t border-border px-3 text-sm text-muted-foreground">Footer</li>
             </ol>
+            {notes.length ? (
+              <div className="flex flex-col gap-2">
+                <ul className="flex flex-col gap-1">
+                  {notes.map(({ id, note }) => (
+                    <li key={id} className="flex items-start gap-2">
+                      <StatusDot tone="warning" className="mt-1.5" />
+                      <Text variant="quiet"><Text inline variant="strong">{section(id)?.name}.</Text> {note}.</Text>
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex">
+                  <Button variant="secondary" size="sm" onClick={() => setOrder(arrangeEditorial(order))}>Arrange it for me</Button>
+                </div>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <StatusDot tone="success" />
+                <Text variant="quiet">Reads well: nothing repeats back to back.</Text>
+              </div>
+            )}
           </div>
 
           <div className="flex flex-col gap-4">
