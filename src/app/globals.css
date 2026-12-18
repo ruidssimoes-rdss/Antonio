@@ -296,8 +296,6 @@
   --size-row-lg: 32px;
   /* Data Table pinHead: the most a table's own frame takes before its rows scroll inside it (the window less the top row and controls). */
   --size-table-pinned: calc(100dvh - 9rem);
-  /* A site's hero: the first screen less the 64 header, never past 896. */
-  --size-site-hero: min(calc(100svh - 4rem), 56rem);
   /* A wide window (1680px), for container queries: App Shell's compact gutter is 24 below it and 40 from it (@wide/app-shell). */
   --container-wide: 105rem;
   /* Split Layout's cards share the row from a 1000px panel (@split/split-layout). */
@@ -528,9 +526,9 @@
    Intervals name the spacing steps by job, so a register can change them in
    one place: tight (label to value, picture to caption), near (heading to
    its line), block (heading to content, a row of buttons), part (the parts
-   of one section), section (section to section) and act (between a site
-   page's acts: its promise, its proof and its ask). App: 4, 8, 16, 24, 40,
-   40. Site: 8, 16, 24, 40, 96, 160. Classes read them as gap-(--space-part). */
+   of one section) and section (section to section, one steady beat on a
+   site). App: 4, 8, 16, 24, 40. Site: 8, 16, 24, 40, 128. Classes read
+   them as gap-(--space-part). */
 :root {
   --weight-display: 400;
   --font-features: "ss01", "cv05";
@@ -539,13 +537,12 @@
   --space-block: 16px;
   --space-part: 24px;
   --space-section: 40px;
-  --space-act: 40px;
 }
 
 /* The site register: a Site Column sets it, and every piece inside takes a
    site's proportions with no change of its own. Body 15 on 24 (about 60
    characters in the 440 column), lead 20 on 28, section head and heading
-   24 on 32, figure 32 on 40, display 48 on 52 (36 on 40 on a phone). One
+   24 on 32, figure 32 on 40, display 36 on 40 (30 on 36 on a phone). One
    jump at the top: display is twice the section head. */
 [data-register="site"] {
   --text-body: 15px;
@@ -560,22 +557,21 @@
   --text-heading--line-height: 32px;
   --text-figure: 32px;
   --text-figure--line-height: 40px;
-  --text-display: 36px;
-  --text-display--line-height: 40px;
-  --text-display--letter-spacing: -0.03em;
+  --text-display: 30px;
+  --text-display--line-height: 36px;
+  --text-display--letter-spacing: -0.02em;
   --space-tight: 8px;
   --space-near: 16px;
   --space-block: 24px;
   --space-part: 40px;
-  --space-section: 96px;
-  --space-act: 160px;
+  --space-section: 128px;
 }
 
 @media (width >= 48rem) {
   [data-register="site"] {
-    --text-display: 48px;
-    --text-display--line-height: 52px;
-    --text-display--letter-spacing: -0.035em;
+    --text-display: 36px;
+    --text-display--line-height: 40px;
+    --text-display--letter-spacing: -0.02em;
   }
 }
 

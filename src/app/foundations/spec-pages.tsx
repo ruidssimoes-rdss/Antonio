@@ -156,8 +156,7 @@ const intervals = [
   { name: "near", app: 8, site: 16, job: "Heading to its line" },
   { name: "block", app: 16, site: 24, job: "Heading to content, a row of buttons" },
   { name: "part", app: 24, site: 40, job: "Parts of one section" },
-  { name: "section", app: 40, site: 96, job: "Section to section" },
-  { name: "act", app: 40, site: 160, job: "Act to act on a site page" },
+  { name: "section", app: 40, site: 128, job: "Section to section" },
 ]
 
 function SpacingPage() {
@@ -199,7 +198,7 @@ function SpacingPage() {
         items={[
           "Use a scale step, never a value between. If nothing fits, pick a different step, not a new one.",
           "Name the gap by its job. An interval holds the step for an app and for a site, so one class reads right in both.",
-          "A site page moves in three acts, its promise, its proof and its ask: sections 96 apart, acts 160 apart.",
+          "A site page keeps one steady beat, sections 128 apart; its shape comes from widths and pictures, not from changing gaps.",
           "Space comes from the parent. gap on the container, no margins on children.",
           "Pad once. Content inside a card adds no padding.",
           "Related items sit closer. When in doubt, one step down inside, one step up outside.",

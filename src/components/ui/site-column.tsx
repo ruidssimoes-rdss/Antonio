@@ -10,7 +10,7 @@ import { cn } from "cn"
 // The column is its own layer, so a full bleed picture can sit behind it.
 // It sets the site register (data-register="site"): every piece inside
 // takes a site's type and spacing (body 15 on 24, section heads 24, display
-// 48) from the same tokens, with no change of its own.
+// 36) from the same tokens, with no change of its own.
 
 function SiteColumn({
   grow = true,
@@ -27,54 +27,4 @@ function SiteColumn({
   )
 }
 
-// A site page is three acts: its promise (the hero), its proof (work,
-// story, numbers) and its ask (how to order, questions, the way in).
-// SiteAct holds one act: its sections the section interval apart (96 on a
-// site). Acts after the first open on a hairline the column's width, half
-// the act interval (160) above it and half below, so the page has a pulse
-// instead of one even gap. Put the acts straight in the page's main.
-function SiteAct({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="site-act"
-      className={cn(
-        "flex flex-col gap-(--space-section) not-first:mt-[calc(var(--space-act)/2)] not-first:border-t not-first:border-border not-first:pt-[calc(var(--space-act)/2)]",
-        className
-      )}
-      {...props}
-    />
-  )
-}
-
-// SiteHero: the promise, which owns the first screen. It is at least the
-// window's height less the 64 header, its words centred in that, so the
-// page starts with a decision, not with content stacking from the top. It
-// is bounded: never taller than 896 on a tall screen, and on a short
-// desktop (about 720) or a phone it simply grows from the top, so the
-// line and the actions stay above the fold. 24 above it and below it.
-function SiteHero({ className, ...props }: React.ComponentProps<"section">) {
-  return (
-    <section
-      data-slot="site-hero"
-      className={cn("flex min-h-(--size-site-hero) flex-col justify-center py-6", className)}
-      {...props}
-    />
-  )
-}
-
-// SiteTile: the one dark tile on a site's page, for the ask at its end. It
-// takes Night's tokens whatever the theme, so in Day it is a dark tile on
-// the light page and in Night it sits on Night's raised step,
-// corners 12. Everything inside (words, buttons, an empty Media Slot's
-// halftone, drawn straight on the tile) follows. One per page.
-function SiteTile({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="site-tile"
-      className={cn("dark relative overflow-hidden rounded-xl bg-card text-foreground [&_[data-slot=media-slot][data-kind=empty]]:bg-transparent", className)}
-      {...props}
-    />
-  )
-}
-
-export { SiteColumn, SiteAct, SiteHero, SiteTile }
+export { SiteColumn }

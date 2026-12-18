@@ -149,7 +149,7 @@ function HeadingsPage() {
       <SpecSection title="On a site">
         <div data-register="site">
           <SpecList>
-            <SpecItem chips={["text-display", { value: "48px/52px", copy: false }]}>
+            <SpecItem chips={["text-display", { value: "36px/40px", copy: false }]}>
               <p className={display}>Surf season</p>
             </SpecItem>
             <SpecItem chips={["text-section", { value: "24px/32px", copy: false }]}>

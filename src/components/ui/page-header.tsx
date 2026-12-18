@@ -105,7 +105,7 @@ function PageHeaderContent({ className, ...props }: React.ComponentProps<"div">)
 // heading step, 20 on 28 (24 on 32 on a site), weight 500 (spelled out,
 // since the class merger reads a named text step as a colour). size
 // "display" (added) is the one title at the top of a site's page, a hero:
-// the display step, 32 on 36 in an app and 48 on 52 on a site, at the
+// the display step, 32 on 36 in an app and 36 on 40 on a site, at the
 // display weight, and it wraps (balanced) instead of ending in an ellipsis.
 // Only a hero takes display; a section's head takes the section step.
 // size "hero" is the title under a full bleed picture: the hero step, 56

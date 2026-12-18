@@ -4050,11 +4050,7 @@
     }
    ],
    "usedBy": [],
-   "requiresTokens": [
-    "--size-site-hero",
-    "--space-act",
-    "--space-section"
-   ],
+   "requiresTokens": [],
    "synonyms": []
   },
   {
@@ -5822,7 +5818,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 3276,
+   "size": 3277,
    "synonyms": [],
    "intents": [
     "top of a page with title and actions"
