@@ -1619,19 +1619,20 @@ function EditorialSignup({ data = more, onSignup }: { data?: Pick<EditorialMore,
   )
 }
 
-// Every extra section in the column, one after the other.
+// A fuller page: the hero, then every extra section in the column.
 function EditorialSectionsPage({ data = site }: { data?: EditorialSite }) {
   return (
     <SiteColumn>
       <EditorialHeader data={data} />
       <main className="flex flex-col gap-32 pt-16 pb-24 md:pt-24">
+        <EditorialHero data={data} />
         <EditorialStatement />
         <EditorialFigures />
-        <EditorialNames />
-        <EditorialPeople />
-        <EditorialJournal />
-        <EditorialHistory />
         <EditorialPrices />
+        <EditorialPeople />
+        <EditorialNames />
+        <EditorialHistory />
+        <EditorialJournal />
         <EditorialVisit />
         <EditorialSignup />
       </main>
