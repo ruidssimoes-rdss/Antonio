@@ -2101,6 +2101,56 @@ function EditorialSectionsPage({ data = site }: { data?: EditorialSite }) {
   )
 }
 
+// Every section by name, so a page can be put together from any of them
+// in any order: the header and footer hold it, the list says what goes
+// between. group sorts them in a picker; Section draws one with its own
+// placeholder words. Each is exported under its own name too.
+type EditorialSection = { id: string; name: string; group: "Open" | "Show" | "Tell" | "Prove" | "Act"; export: string; Section: () => ReactNode }
+
+const editorialSections: EditorialSection[] = [
+  { id: "hero", name: "Hero", group: "Open", export: "EditorialHero", Section: () => <EditorialHero /> },
+  { id: "statement", name: "Statement", group: "Open", export: "EditorialStatement", Section: () => <EditorialStatement /> },
+  { id: "photo", name: "Photo", group: "Show", export: "EditorialPhoto", Section: () => <EditorialPhoto /> },
+  { id: "gallery", name: "Gallery", group: "Show", export: "EditorialGallery", Section: () => <EditorialGallery /> },
+  { id: "examples", name: "Examples", group: "Show", export: "EditorialExamples", Section: () => <EditorialExamples /> },
+  { id: "screen", name: "Product screen", group: "Show", export: "EditorialScreen", Section: () => <EditorialScreen /> },
+  { id: "features", name: "Features", group: "Show", export: "EditorialFeatures", Section: () => <EditorialFeatures /> },
+  { id: "story", name: "Story", group: "Tell", export: "EditorialStory", Section: () => <EditorialStory /> },
+  { id: "services", name: "Services", group: "Tell", export: "EditorialServiceList", Section: () => <EditorialServiceList /> },
+  { id: "how", name: "How it works", group: "Tell", export: "EditorialHow", Section: () => <EditorialHow /> },
+  { id: "people", name: "People", group: "Tell", export: "EditorialPeople", Section: () => <EditorialPeople /> },
+  { id: "history", name: "History", group: "Tell", export: "EditorialHistory", Section: () => <EditorialHistory /> },
+  { id: "journal", name: "Journal", group: "Tell", export: "EditorialJournal", Section: () => <EditorialJournal /> },
+  { id: "figures", name: "Figures", group: "Prove", export: "EditorialFigures", Section: () => <EditorialFigures /> },
+  { id: "proof", name: "Customer words", group: "Prove", export: "EditorialProof", Section: () => <EditorialProof /> },
+  { id: "names", name: "Names", group: "Prove", export: "EditorialNames", Section: () => <EditorialNames /> },
+  { id: "prices", name: "Prices", group: "Act", export: "EditorialPrices", Section: () => <EditorialPrices /> },
+  { id: "plans", name: "Plans", group: "Act", export: "EditorialPlans", Section: () => <EditorialPlans /> },
+  { id: "enquiry", name: "Enquiry", group: "Act", export: "EditorialEnquiry", Section: () => <EditorialEnquiry /> },
+  { id: "visit", name: "Find us", group: "Act", export: "EditorialVisit", Section: () => <EditorialVisit /> },
+  { id: "invitation", name: "Invitation", group: "Act", export: "EditorialInvitation", Section: () => <EditorialInvitation /> },
+  { id: "signup", name: "Sign up", group: "Act", export: "EditorialSignup", Section: () => <EditorialSignup /> },
+  { id: "questions", name: "Questions", group: "Act", export: "EditorialQuestions", Section: () => <EditorialQuestions /> },
+]
+
+// A page put together from a list of section ids, in that order.
+function EditorialComposed({ sections, data = site }: { sections: string[]; data?: EditorialSite }) {
+  const chosen = sections.map((id) => editorialSections.find((section) => section.id === id)).filter((section) => section !== undefined)
+  return (
+    <SiteColumn>
+      <EditorialHeader data={data} />
+      <main className="flex flex-col gap-32 pt-16 pb-24 md:pt-24">
+        {chosen.map(({ id, Section }) => (
+          <Section key={id} />
+        ))}
+      </main>
+      <div className="pb-10">
+        <EditorialFooter data={data} />
+      </div>
+    </SiteColumn>
+  )
+}
+
 type EditorialState = "one-page" | "home" | "how" | "services" | "can-do" | "sections" | "feed" | "entry"
 
 // The one-page site, the product site's home or How it works, or the
@@ -2111,6 +2161,7 @@ function EditorialPageBlock({ data = site, state = "one-page" }: { data?: Editor
   if (current === "how") return <EditorialHowPage />
   if (current === "services") return <EditorialServicesHome />
   if (current === "can-do") return <EditorialExamplesPage />
+  if (state.startsWith("compose:")) return <EditorialComposed sections={state.slice(8).split(",").filter(Boolean)} data={data} />
   if (current === "entry") return <EditorialEntryPage data={data} />
   if (current === "feed") return <EditorialFeedPage data={data} />
   if (current === "sections") return <EditorialSectionsPage data={data} />
@@ -2167,5 +2218,7 @@ export {
   EditorialSignup,
   EditorialFeed,
   EditorialEntry,
+  EditorialComposed,
+  editorialSections,
 }
-export type { EditorialSite, EditorialProduct, EditorialServices, EditorialMore, EnquiryRequest }
+export type { EditorialSection, EditorialSite, EditorialProduct, EditorialServices, EditorialMore, EnquiryRequest }
