@@ -1283,23 +1283,24 @@ function EditorialExamplesPage({ data = services }: { data?: EditorialServices }
 }
 
 // More sections for any of the sites above, each on the column's own
-// measures: a heading, 24, then the content; rows on hairlines; tiles two
-// up, or four up for small marks, with 8 between. Take the ones a site
-// needs. A statement at the display size; figures two up; names as a grid
-// of marks; people as a small portrait beside a name and a line; a journal
-// with the newest post's picture and the rest as dated rows; a history by
-// year; a price list in groups; where to find the place and when; and one
-// field to sign up.
+// measures: a heading, 24, then the content; rows 16 above and below with
+// a hairline between them only, none closing the list; the column in four,
+// labels in the first and content from the second. A section's way on is a
+// link, not a button. Take the ones a site needs. A statement at the
+// display size; figures two up; names as words or logos; people as a small
+// portrait beside a name, a role and a line; a journal with the newest
+// post's picture and the rest as rows; a history by year; a price list in
+// groups; where to find the place and when; and one field to sign up.
 type EditorialMore = {
   statement: { label: string; claim: string; rest: string; more: PageLink }
   figures: { heading: Heading; items: { value: string; label: string }[] }
-  names: { heading: Heading; items: { src?: string; alt: string }[]; line: string }
+  names: { heading: Heading; items: { name: string; src?: string }[]; line: string }
   people: { heading: Heading; items: { name: string; role: string; line: string; src?: string; alt: string }[] }
   journal: { heading: Heading; lead: { src?: string; alt: string }; posts: { date: string; title: string; href: string }[]; more: PageLink }
   history: { heading: Heading; items: { year: string; title: string; line: string }[] }
   prices: { heading: Heading; groups: { name: string; items: { name: string; detail: string; price: string }[] }[]; note: string }
   visit: { heading: Heading; src?: string; alt: string; rows: { label: string; value: string; href?: string }[]; more: PageLink }
-  signup: { heading: Heading; line: string; field: string; placeholder: string; action: string; note: string }
+  signup: { heading: Heading; field: string; placeholder: string; action: string; note: string }
 }
 
 const more: EditorialMore = {
@@ -1320,7 +1321,7 @@ const more: EditorialMore = {
   },
   names: {
     heading: { claim: "Who you work with.", rest: "Eight names people will know." },
-    items: Array.from({ length: 8 }, () => ({ alt: "A logo." })),
+    items: Array.from({ length: 8 }, () => ({ name: "Customer name" })),
     line: "One line on the kind of customer these are.",
   },
   people: {
@@ -1385,12 +1386,21 @@ const more: EditorialMore = {
   },
   signup: {
     heading: { claim: "Hear from us.", rest: "How often, and what about." },
-    line: "One line on what people get for their address.",
     field: "Email",
     placeholder: "name@example.com",
     action: "Sign up",
     note: "A promise about what you will not do with it.",
   },
+}
+
+// A way on from a section: one standalone link, never a button, so each
+// page keeps its one filled action.
+function More({ link }: { link: PageLink }) {
+  return (
+    <Text variant="strong">
+      <Link variant="standalone" href={link.href}>{link.label}</Link>
+    </Text>
+  )
 }
 
 // One sentence at the display size under a small label, with a way on.
@@ -1402,31 +1412,23 @@ function EditorialStatement({ data = more }: { data?: Pick<EditorialMore, "state
       <PageHeaderTitle level={2} size="display" wrap>
         {statement.claim} <Text inline tone="muted">{statement.rest}</Text>
       </PageHeaderTitle>
-      <div className="flex">
-        <Button variant="secondary" asChild>
-          <a href={statement.more.href}>
-            {statement.more.label}
-            <ArrowRightIcon data-icon="inline-end" />
-          </a>
-        </Button>
-      </div>
+      <More link={statement.more} />
     </section>
   )
 }
 
-// Figures two up, each a number at the display size on a hairline with
-// what it counts under it.
+// Figures two up: a number at the display size with what it counts under
+// it, and nothing else.
 function EditorialFigures({ data = more }: { data?: Pick<EditorialMore, "figures"> }) {
   const { figures } = data
   return (
     <section aria-labelledby="figures" className="flex flex-col gap-6">
       <TwoTone heading={figures.heading} id="figures" />
-      <dl className="grid grid-cols-2 gap-x-2 gap-y-6">
+      <dl className="grid grid-cols-2 gap-x-2 gap-y-10">
         {figures.items.map((item, i) => (
-          <div key={i} className="flex flex-col gap-3">
-            <Separator />
+          <div key={i} className="flex flex-col-reverse gap-2">
+            <dt><Text variant="quiet">{item.label}</Text></dt>
             <dd><Text variant="figure" size="display">{item.value}</Text></dd>
-            <dt><Text>{item.label}</Text></dt>
           </div>
         ))}
       </dl>
@@ -1434,17 +1436,27 @@ function EditorialFigures({ data = more }: { data?: Pick<EditorialMore, "figures
   )
 }
 
-// Names as marks: four up, each logo a cutout in a square, and one line.
+// Names two up, as words; a name with a logo shows the logo, a cutout,
+// four up. One quiet line under them.
 function EditorialNames({ data = more }: { data?: Pick<EditorialMore, "names"> }) {
   const { names } = data
+  const logos = names.items.every((item) => item.src)
   return (
     <section aria-labelledby="names" className="flex flex-col gap-6">
       <TwoTone heading={names.heading} id="names" />
-      <div className="grid grid-cols-4 gap-2">
-        {names.items.map((item, i) => (
-          <MediaSlot key={i} ratio="square" kind="cutout" src={item.src} alt={item.alt} />
-        ))}
-      </div>
+      {logos ? (
+        <div className="grid grid-cols-4 gap-2">
+          {names.items.map((item, i) => (
+            <MediaSlot key={i} ratio="square" kind="cutout" src={item.src} alt={item.name} />
+          ))}
+        </div>
+      ) : (
+        <ul className="grid grid-cols-2 gap-x-2 gap-y-4">
+          {names.items.map((item, i) => (
+            <li key={i}><Text variant="strong">{item.name}</Text></li>
+          ))}
+        </ul>
+      )}
       <Text variant="quiet">{names.line}</Text>
     </section>
   )
@@ -1457,14 +1469,15 @@ function EditorialPeople({ data = more }: { data?: Pick<EditorialMore, "people">
   return (
     <section aria-labelledby="people" className="flex flex-col gap-6">
       <TwoTone heading={people.heading} id="people" />
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-6">
         {people.items.map((item, i) => (
-          <div key={i} className="grid grid-cols-4 items-end gap-2">
+          <div key={i} className="grid grid-cols-4 gap-2">
             <MediaSlot ratio="4:5" src={item.src} alt={item.alt} />
-            <div className="col-span-3 flex flex-col gap-2 pb-2 pl-4">
-              <Text>
-                <Text inline variant="strong">{item.name}</Text> {item.role}
-              </Text>
+            <div className="col-span-3 flex flex-col justify-between pl-4">
+              <div className="flex flex-col">
+                <Text variant="strong">{item.name}</Text>
+                <Text variant="quiet">{item.role}</Text>
+              </div>
               <Text>{item.line}</Text>
             </div>
           </div>
@@ -1474,8 +1487,8 @@ function EditorialPeople({ data = more }: { data?: Pick<EditorialMore, "people">
   )
 }
 
-// Journal: the newest post's picture, then every post as a dated row that
-// opens it, and a link to the rest.
+// Journal: the newest post's picture, then every post as a row that opens
+// it, its date at the end, and a link to the rest.
 function EditorialJournal({ data = more }: { data?: Pick<EditorialMore, "journal"> }) {
   const { journal } = data
   return (
@@ -1485,24 +1498,15 @@ function EditorialJournal({ data = more }: { data?: Pick<EditorialMore, "journal
       <div className="flex flex-col">
         {journal.posts.map((post, i) => (
           <div key={i} className="flex flex-col">
-            <Separator />
-            <a href={post.href} className="flex items-baseline gap-4 py-3">
-              <Text variant="quiet" mono className="w-14 shrink-0">{post.date}</Text>
-              <Text variant="strong" className="flex-1">{post.title}</Text>
-              <ArrowUpRightIcon className="self-center" />
+            {i > 0 ? <Separator /> : null}
+            <a href={post.href} className="flex items-baseline justify-between gap-4 py-4">
+              <Text variant="strong">{post.title}</Text>
+              <Text variant="quiet" mono className="shrink-0">{post.date}</Text>
             </a>
           </div>
         ))}
-        <Separator />
       </div>
-      <div className="flex">
-        <Button variant="secondary" asChild>
-          <a href={journal.more.href}>
-            {journal.more.label}
-            <ArrowRightIcon data-icon="inline-end" />
-          </a>
-        </Button>
-      </div>
+      <More link={journal.more} />
     </section>
   )
 }
@@ -1517,8 +1521,8 @@ function EditorialHistory({ data = more }: { data?: Pick<EditorialMore, "history
       <div className="flex flex-col">
         {history.items.map((item, i) => (
           <div key={i} className="flex flex-col">
-            <Separator />
-            <div className="grid grid-cols-4 items-baseline gap-2 py-3">
+            {i > 0 ? <Separator /> : null}
+            <div className="grid grid-cols-4 items-baseline gap-2 py-4">
               <Text variant="quiet" mono>{item.year}</Text>
               <div className="col-span-3 flex flex-col gap-1 pl-4">
                 <Text variant="strong">{item.title}</Text>
@@ -1527,38 +1531,40 @@ function EditorialHistory({ data = more }: { data?: Pick<EditorialMore, "history
             </div>
           </div>
         ))}
-        <Separator />
       </div>
     </section>
   )
 }
 
-// A price list in groups: a name and what it includes, the price at the
-// end of the row, and a note under the last group.
+// A price list in groups: the group's name in the first of four columns,
+// then each name with what it includes and the price at the end of the
+// row. A note under the last group.
 function EditorialPrices({ data = more }: { data?: Pick<EditorialMore, "prices"> }) {
   const { prices } = data
   return (
     <section id="prices" aria-labelledby="prices-title" className="flex flex-col gap-6">
       <TwoTone heading={prices.heading} id="prices-title" />
-      {prices.groups.map((group, g) => (
-        <div key={g} className="flex flex-col gap-3">
-          <Text variant="eyebrow">{group.name}</Text>
-          <div className="flex flex-col">
-            {group.items.map((item, i) => (
-              <div key={i} className="flex flex-col">
-                <Separator />
-                <div className="flex items-baseline justify-between gap-4 py-3">
-                  <Text>
-                    <Text inline variant="strong">{item.name}</Text> {item.detail}
-                  </Text>
-                  <Text variant="strong" mono>{item.price}</Text>
-                </div>
+      <div className="flex flex-col">
+        {prices.groups.map((group, g) => (
+          <div key={g} className="flex flex-col">
+            {g > 0 ? <Separator /> : null}
+            <div className="grid grid-cols-4 gap-2 py-4">
+              <Text variant="quiet">{group.name}</Text>
+              <div className="col-span-3 flex flex-col gap-4 pl-4">
+                {group.items.map((item, i) => (
+                  <div key={i} className="flex items-baseline justify-between gap-4">
+                    <div className="flex flex-col gap-1">
+                      <Text variant="strong">{item.name}</Text>
+                      <Text>{item.detail}</Text>
+                    </div>
+                    <Text variant="strong" mono>{item.price}</Text>
+                  </div>
+                ))}
               </div>
-            ))}
-            <Separator />
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
       <Text variant="quiet">{prices.note}</Text>
     </section>
   )
@@ -1573,27 +1579,19 @@ function EditorialVisit({ data = more }: { data?: Pick<EditorialMore, "visit"> }
       <TwoTone heading={visit.heading} id="visit-title" />
       <MediaSlot ratio="16:9" src={visit.src} alt={visit.alt} />
       <dl className="flex flex-col">
-        {visit.rows.map((row) => (
+        {visit.rows.map((row, i) => (
           <div key={row.label} className="flex flex-col">
-            <Separator />
-            <div className="grid grid-cols-4 items-baseline gap-2 py-3">
+            {i > 0 ? <Separator /> : null}
+            <div className="grid grid-cols-4 items-baseline gap-2 py-4">
               <dt><Text variant="quiet">{row.label}</Text></dt>
               <dd className="col-span-3 pl-4">
-                <Text variant="strong">{row.href ? <Link href={row.href}>{row.value}</Link> : row.value}</Text>
+                <Text variant="strong">{row.href ? <Link variant="quiet" href={row.href}>{row.value}</Link> : row.value}</Text>
               </dd>
             </div>
           </div>
         ))}
-        <Separator />
       </dl>
-      <div className="flex">
-        <Button variant="secondary" asChild>
-          <a href={visit.more.href}>
-            {visit.more.label}
-            <ArrowUpRightIcon data-icon="inline-end" />
-          </a>
-        </Button>
-      </div>
+      <More link={visit.more} />
     </section>
   )
 }
@@ -1606,7 +1604,6 @@ function EditorialSignup({ data = more, onSignup }: { data?: Pick<EditorialMore,
   return (
     <section id="signup" aria-labelledby="signup-title" className="flex flex-col gap-6">
       <TwoTone heading={signup.heading} id="signup-title" />
-      <Text>{signup.line}</Text>
       <form
         className="flex gap-2"
         onSubmit={(event) => {
@@ -1615,7 +1612,7 @@ function EditorialSignup({ data = more, onSignup }: { data?: Pick<EditorialMore,
         }}
       >
         <Input type="email" required aria-label={signup.field} placeholder={signup.placeholder} value={email} onChange={(event) => setEmail(event.target.value)} className="flex-1" />
-        <Button type="submit">{signup.action}</Button>
+        <Button type="submit" variant="secondary">{signup.action}</Button>
       </form>
       <Text variant="quiet">{signup.note}</Text>
     </section>
