@@ -1619,6 +1619,133 @@ function EditorialSignup({ data = more, onSignup }: { data?: Pick<EditorialMore,
   )
 }
 
+// A feed in the same column: a page of entries, newest first, for
+// anything that comes in a stream: listings, posts, openings, events. A
+// display heading and a line, a filter by kind, then each entry on the
+// column's measures: when and what kind, its title at the heading size, a
+// few facts on one quiet row, a picture if it has one, a line or two, who
+// posted it and one way on. A hairline between entries, none closing.
+type FeedEntry = {
+  kind: string
+  when: string
+  title: string
+  facts: string[]
+  src?: string
+  alt?: string
+  text: string
+  by: { name: string; detail: string }
+  more: PageLink
+}
+type EditorialFeedData = {
+  claim: string
+  rest: [string, string, string]
+  line: string
+  all: string
+  entries: FeedEntry[]
+  older: PageLink
+}
+
+const entry = (kind: string, picture: boolean): FeedEntry => ({
+  kind,
+  when: "00 Mon",
+  title: "The entry's title, or its headline figure",
+  facts: ["One fact", "One fact", "One fact", "Where"],
+  ...(picture ? { alt: "The entry's picture." } : {}),
+  text: "Two or three lines on the entry: what it is, what makes it worth a look and what to do about it. The rest is behind the link.",
+  by: { name: "Full name", detail: "Role or company" },
+  more: { label: "Open this entry", href: "#" },
+})
+
+const feed: EditorialFeedData = {
+  claim: "Latest.",
+  rest: ["Everything ", "new", ", newest first."],
+  line: "One line on what turns up here and how often.",
+  all: "All",
+  entries: [entry("First kind", true), entry("Second kind", false), entry("First kind", true), entry("Second kind", false)],
+  older: { label: "Older entries", href: "#" },
+}
+
+function EditorialFeed({ data = feed }: { data?: EditorialFeedData }) {
+  const [filter, setFilter] = useState("all")
+  const kinds = [...new Set(data.entries.map((item) => item.kind))]
+  const shown = filter === "all" ? data.entries : data.entries.filter((item) => item.kind === filter)
+  return (
+    <>
+      <section aria-labelledby="feed-title" className="flex flex-col gap-6">
+        <PageHeaderTitle level={1} size="display" wrap id="feed-title">
+          {data.claim}{" "}
+          <Text inline tone="muted">
+            {data.rest[0]}
+            <Text inline italic>{data.rest[1]}</Text>
+            {data.rest[2]}
+          </Text>
+        </PageHeaderTitle>
+        <Text>{data.line}</Text>
+        <ToggleGroup
+          variant="outline"
+          spacing={1}
+          value={[filter]}
+          onValueChange={(next: string[]) => next[0] && setFilter(next[0])}
+          aria-label="Kinds"
+          className="flex-wrap"
+        >
+          <ToggleGroupItem value="all">{data.all}</ToggleGroupItem>
+          {kinds.map((kind) => (
+            <ToggleGroupItem key={kind} value={kind}>{kind}</ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+      </section>
+      <div className="flex flex-col gap-16">
+        {shown.map((item, i) => (
+          <article key={i} className="flex flex-col gap-16">
+            {i > 0 ? <Separator /> : null}
+            <div className="flex flex-col gap-6">
+              <div className="flex items-baseline justify-between gap-4">
+                <Text variant="eyebrow">{item.kind}</Text>
+                <Text variant="quiet" mono>{item.when}</Text>
+              </div>
+              <div className="flex flex-col gap-2">
+                <PageHeaderTitle level={2} size="heading" wrap>{item.title}</PageHeaderTitle>
+                <div className="flex flex-wrap gap-x-4 gap-y-1">
+                  {item.facts.map((fact, f) => (
+                    <Text key={f} variant="quiet">{fact}</Text>
+                  ))}
+                </div>
+              </div>
+              {item.alt ? <MediaSlot ratio="4:3" src={item.src} alt={item.alt} /> : null}
+              <Text>{item.text}</Text>
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <BrandSphere tone="empty" size="sm" />
+                  <Text>
+                    <Text inline variant="strong">{item.by.name}</Text> {item.by.detail}
+                  </Text>
+                </div>
+                <More link={item.more} />
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <More link={data.older} />
+    </>
+  )
+}
+
+function EditorialFeedPage({ data = site }: { data?: EditorialSite }) {
+  return (
+    <SiteColumn>
+      <EditorialHeader data={data} />
+      <main className="flex flex-col gap-16 pt-16 pb-24 md:pt-24">
+        <EditorialFeed />
+      </main>
+      <div className="pb-10">
+        <EditorialFooter data={data} />
+      </div>
+    </SiteColumn>
+  )
+}
+
 // A fuller page: the hero, then every extra section in the column.
 function EditorialSectionsPage({ data = site }: { data?: EditorialSite }) {
   return (
@@ -1643,7 +1770,7 @@ function EditorialSectionsPage({ data = site }: { data?: EditorialSite }) {
   )
 }
 
-type EditorialState = "one-page" | "home" | "how" | "services" | "can-do" | "sections"
+type EditorialState = "one-page" | "home" | "how" | "services" | "can-do" | "sections" | "feed"
 
 // The one-page site, the product site's home or How it works, or the
 // services site's home or What we can do, as the stage's state picks.
@@ -1653,6 +1780,7 @@ function EditorialPageBlock({ data = site, state = "one-page" }: { data?: Editor
   if (current === "how") return <EditorialHowPage />
   if (current === "services") return <EditorialServicesHome />
   if (current === "can-do") return <EditorialExamplesPage />
+  if (current === "feed") return <EditorialFeedPage data={data} />
   if (current === "sections") return <EditorialSectionsPage data={data} />
   return (
     <SiteColumn>
@@ -1705,5 +1833,6 @@ export {
   EditorialPrices,
   EditorialVisit,
   EditorialSignup,
+  EditorialFeed,
 }
 export type { EditorialSite, EditorialProduct, EditorialServices, EditorialMore, EnquiryRequest }
