@@ -2,6 +2,17 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.27.0
+
+18 December 2026
+
+Packs now say what they are for, and how far along each one is.
+
+### New
+
+- **Packs page**: packs are listed by what you are making. Four apps (business, learning, reading, assistant) and three sites (services, product, portfolio), each shown as one of its real screens, with a count such as `8 of 14`: the screens built so far out of the screens that kind of app needs.
+- **Whole check**: the build now holds each kind to a list of the screens a whole app or site needs, from home to not found. A kind is only called whole when none is owed. None is whole yet; Business is first.
+
 ## 3.26.0
 
 17 December 2026

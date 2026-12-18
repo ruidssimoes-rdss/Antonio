@@ -10,13 +10,14 @@ const noop = () => () => {}
 // The block at 1280 by 800 in a frame of its own, scaled to fit the well
 // inside 16px, inert and hidden from assistive tech. It follows the site's
 // Day or Night.
+// A state shows the block in that state, not its first.
 // It loads once the tile comes within 600px of the panel's view, watched
 // here rather than left to the browser's own lazy loading, which some
 // browsers never wake inside a panel that scrolls on its own. It shows on
 // the frame's hello, or on its load event if the hello was missed (the
 // frame keeps itself hidden until it knows its theme, so neither way
 // flashes Day in Night).
-function BlockMiniature({ slug }: { slug: string }) {
+function BlockMiniature({ slug, state }: { slug: string; state?: string }) {
   const well = useRef<HTMLDivElement>(null)
   const frame = useRef<HTMLIFrameElement>(null)
   const [scale, setScale] = useState<number | null>(null)
@@ -27,9 +28,11 @@ function BlockMiniature({ slug }: { slug: string }) {
   const theme = resolvedTheme === "dark" ? "dark" : "light"
   // The theme now, for a hello that comes after the frame was shown.
   const themeNow = useRef(theme)
+  const stateNow = useRef(state)
   useEffect(() => {
     themeNow.current = theme
-  }, [theme])
+    stateNow.current = state
+  }, [theme, state])
 
   useEffect(() => {
     const box = well.current
@@ -69,7 +72,7 @@ function BlockMiniature({ slug }: { slug: string }) {
       if (typeof data === "object" && data !== null && "type" in data && data.type === "antonio-block-ready") {
         setReady(true)
         giveFocusBack()
-        frame.current?.contentWindow?.postMessage({ type: "antonio-block", theme: themeNow.current }, window.location.origin)
+        frame.current?.contentWindow?.postMessage({ type: "antonio-block", theme: themeNow.current, state: stateNow.current }, window.location.origin)
       }
     }
     window.addEventListener("message", onMessage)
@@ -77,11 +80,11 @@ function BlockMiniature({ slug }: { slug: string }) {
   }, [])
 
   useEffect(() => {
-    if (ready) frame.current?.contentWindow?.postMessage({ type: "antonio-block", theme }, window.location.origin)
-  }, [ready, theme])
+    if (ready) frame.current?.contentWindow?.postMessage({ type: "antonio-block", theme, state }, window.location.origin)
+  }, [ready, theme, state])
 
   const [src, setSrc] = useState<string | null>(null)
-  if (mounted && resolvedTheme && near && src === null) setSrc(`/blocks/${slug}/preview?theme=${theme}`)
+  if (mounted && resolvedTheme && near && src === null) setSrc(`/blocks/${slug}/preview?theme=${theme}${state ? `&state=${state}` : ""}`)
 
   return (
     <div ref={well} aria-hidden="true" className="pointer-events-none relative size-full select-none">
