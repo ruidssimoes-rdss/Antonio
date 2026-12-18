@@ -2277,14 +2277,15 @@ type EditorialState = "one-page" | "home" | "how" | "services" | "can-do" | "sec
 
 // The one-page site, the product site's home or How it works, or the
 // services site's home or What we can do, as the stage's state picks.
-function EditorialPageBlock({ data = site, state = "one-page" }: { data?: EditorialSite; state?: string }) {
+// picture fills the full bleed states' hero, with its Night version if given.
+function EditorialPageBlock({ data = site, state = "one-page", picture }: { data?: EditorialSite; state?: string; picture?: { src: string; srcDark?: string } }) {
   const current = state as EditorialState
   if (current === "home") return <EditorialProductHome />
   if (current === "how") return <EditorialHowPage />
   if (current === "services") return <EditorialServicesHome />
   if (current === "can-do") return <EditorialExamplesPage />
   if (state.startsWith("bleed")) {
-    const media = { alt: data.hero.media?.alt ?? "", ...data.hero.media, bleed: true, fade: !state.includes("plain") }
+    const media = { alt: data.hero.media?.alt ?? "", ...data.hero.media, ...picture, bleed: true, fade: !state.includes("plain") }
     const align = state.includes("centre") ? ("center" as const) : undefined
     return <EditorialPageBlock data={{ ...data, hero: { ...data.hero, align, media } }} />
   }
