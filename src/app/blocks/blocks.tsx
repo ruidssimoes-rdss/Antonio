@@ -437,6 +437,7 @@ const blocks: Block[] = [
       { value: "can-do", label: "What we can do" },
       { value: "sections", label: "More sections" },
       { value: "feed", label: "Feed" },
+      { value: "entry", label: "Entry" },
     ],
     use: [
       "Parts: In a 440px Site Column: logo and name, FAQ, one contact action and the theme switch; a hero (Media Slot, display heading, a line, two buttons, a reassurance line); a photo with a caption; the story; a two-up gallery; how ordering works as a Peek Card breaking out to 680px; an invitation tile; questions; a one-line footer over a still halftone band.",

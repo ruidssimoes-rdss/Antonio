@@ -1750,6 +1750,159 @@ function EditorialFeedPage({ data = site }: { data?: EditorialSite }) {
   )
 }
 
+// One entry of the feed as its own page: the way back, its kind and
+// date, the title at the display size, the lead picture with two more
+// under it, the facts as rows with the label in the first of four columns,
+// the words, who to ask with the page's one filled action, and the next
+// entries as rows.
+type EditorialEntryData = {
+  back: PageLink
+  kind: string
+  when: string
+  claim: string
+  rest: string
+  pictures: { src?: string; alt: string }[]
+  facts: { label: string; value: string }[]
+  about: { heading: Heading; paragraphs: string[] }
+  ask: { heading: Heading; name: string; detail: string; line: string; action: PageLink; note: string }
+  next: { heading: Heading; items: { title: string; when: string; href: string }[] }
+}
+
+const entryPage: EditorialEntryData = {
+  back: { label: "All entries", href: "#" },
+  kind: "First kind",
+  when: "00 Mon",
+  claim: "The entry's title, or its headline figure.",
+  rest: "One more line that places it.",
+  pictures: [{ alt: "The entry's main picture." }, { alt: "A second picture." }, { alt: "A third picture." }],
+  facts: [
+    { label: "Fact name", value: "Its value" },
+    { label: "Fact name", value: "Its value" },
+    { label: "Fact name", value: "Its value" },
+    { label: "Fact name", value: "Its value" },
+    { label: "Where", value: "Street, town or area" },
+  ],
+  about: {
+    heading: { claim: "About this.", rest: "The part the facts cannot say." },
+    paragraphs: [
+      "Two or three short paragraphs on the entry: what it is, what makes it worth a look and who it suits.",
+      "Write it the way you would say it to someone standing in front of it. Short sentences, plain words, one idea per paragraph.",
+    ],
+  },
+  ask: {
+    heading: { claim: "Ask about this.", rest: "One person, one reply." },
+    name: "Full name",
+    detail: "Role or company",
+    line: "One line on what happens after someone asks, and how soon.",
+    action: { label: "Ask about this", href: "#contact" },
+    note: "A short reassurance line: how fast you reply.",
+  },
+  next: {
+    heading: { claim: "More like this.", rest: "The next three, newest first." },
+    items: [
+      { title: "The title of another entry", when: "00 Mon", href: "#" },
+      { title: "The title of another entry", when: "00 Mon", href: "#" },
+      { title: "The title of another entry", when: "00 Mon", href: "#" },
+    ],
+  },
+}
+
+function EditorialEntry({ data = entryPage }: { data?: EditorialEntryData }) {
+  const [lead, ...rest] = data.pictures
+  return (
+    <>
+      <section aria-labelledby="entry-title" className="flex flex-col gap-10">
+        <div className="flex flex-col gap-6">
+          <div className="flex items-baseline justify-between gap-4">
+            <Text variant="quiet">
+              <Link variant="quiet" href={data.back.href}>{data.back.label}</Link> / {data.kind}
+            </Text>
+            <Text variant="quiet" mono>{data.when}</Text>
+          </div>
+          <PageHeaderTitle level={1} size="display" wrap id="entry-title">
+            {data.claim} <Text inline tone="muted">{data.rest}</Text>
+          </PageHeaderTitle>
+        </div>
+        <div className="flex flex-col gap-2">
+          {lead ? <MediaSlot ratio="4:3" src={lead.src} alt={lead.alt} loading="eager" /> : null}
+          {rest.length ? (
+            <div className="grid grid-cols-2 gap-2">
+              {rest.map((picture, i) => (
+                <MediaSlot key={i} ratio="4:5" src={picture.src} alt={picture.alt} />
+              ))}
+            </div>
+          ) : null}
+        </div>
+        <dl className="flex flex-col">
+          {data.facts.map((fact, i) => (
+            <div key={i} className="flex flex-col">
+              {i > 0 ? <Separator /> : null}
+              <div className="grid grid-cols-4 items-baseline gap-2 py-4">
+                <dt><Text variant="quiet">{fact.label}</Text></dt>
+                <dd className="col-span-3 pl-4"><Text variant="strong">{fact.value}</Text></dd>
+              </div>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section aria-labelledby="entry-about" className="flex flex-col gap-6">
+        <TwoTone heading={data.about.heading} id="entry-about" />
+        <div className="flex flex-col gap-4">
+          {data.about.paragraphs.map((paragraph) => (
+            <Text key={paragraph}>{paragraph}</Text>
+          ))}
+        </div>
+      </section>
+      <section id="contact" aria-labelledby="entry-ask" className="flex flex-col gap-6">
+        <TwoTone heading={data.ask.heading} id="entry-ask" />
+        <div className="flex items-center gap-3">
+          <BrandSphere tone="empty" />
+          <span className="flex flex-col">
+            <Text variant="strong">{data.ask.name}</Text>
+            <Text variant="quiet">{data.ask.detail}</Text>
+          </span>
+        </div>
+        <Text>{data.ask.line}</Text>
+        <div className="flex">
+          <Button asChild>
+            <a href={data.ask.action.href}>{data.ask.action.label}</a>
+          </Button>
+        </div>
+        <Text variant="quiet">{data.ask.note}</Text>
+      </section>
+      <section aria-labelledby="entry-next" className="flex flex-col gap-6">
+        <TwoTone heading={data.next.heading} id="entry-next" />
+        <div className="flex flex-col">
+          {data.next.items.map((item, i) => (
+            <div key={i} className="flex flex-col">
+              {i > 0 ? <Separator /> : null}
+              <a href={item.href} className="flex items-baseline justify-between gap-4 py-4">
+                <Text variant="strong">{item.title}</Text>
+                <Text variant="quiet" mono className="shrink-0">{item.when}</Text>
+              </a>
+            </div>
+          ))}
+        </div>
+        <More link={data.back} />
+      </section>
+    </>
+  )
+}
+
+function EditorialEntryPage({ data = site }: { data?: EditorialSite }) {
+  return (
+    <SiteColumn>
+      <EditorialHeader data={data} />
+      <main className="flex flex-col gap-32 pt-16 pb-24 md:pt-24">
+        <EditorialEntry />
+      </main>
+      <div className="pb-10">
+        <EditorialFooter data={data} />
+      </div>
+    </SiteColumn>
+  )
+}
+
 // A fuller page: the hero, then every extra section in the column.
 function EditorialSectionsPage({ data = site }: { data?: EditorialSite }) {
   return (
@@ -1774,7 +1927,7 @@ function EditorialSectionsPage({ data = site }: { data?: EditorialSite }) {
   )
 }
 
-type EditorialState = "one-page" | "home" | "how" | "services" | "can-do" | "sections" | "feed"
+type EditorialState = "one-page" | "home" | "how" | "services" | "can-do" | "sections" | "feed" | "entry"
 
 // The one-page site, the product site's home or How it works, or the
 // services site's home or What we can do, as the stage's state picks.
@@ -1784,6 +1937,7 @@ function EditorialPageBlock({ data = site, state = "one-page" }: { data?: Editor
   if (current === "how") return <EditorialHowPage />
   if (current === "services") return <EditorialServicesHome />
   if (current === "can-do") return <EditorialExamplesPage />
+  if (current === "entry") return <EditorialEntryPage data={data} />
   if (current === "feed") return <EditorialFeedPage data={data} />
   if (current === "sections") return <EditorialSectionsPage data={data} />
   return (
@@ -1838,5 +1992,6 @@ export {
   EditorialVisit,
   EditorialSignup,
   EditorialFeed,
+  EditorialEntry,
 }
 export type { EditorialSite, EditorialProduct, EditorialServices, EditorialMore, EnquiryRequest }
