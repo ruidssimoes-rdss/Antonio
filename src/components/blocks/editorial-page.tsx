@@ -323,7 +323,7 @@ function EditorialHeader({ data = site }: { data?: SiteChrome }) {
       <a href={data.home ?? "#"} aria-label={data.wordmark ? data.name : undefined} className="flex min-w-0 items-center gap-2.5">
         <Brand data={data} />
       </a>
-      <nav aria-label="Main" className="flex shrink-0 items-center gap-1.5">
+      <nav aria-label="Main" className="flex shrink-0 items-center gap-2">
         {pages ? (
           <>
             <ButtonGroup look="tray" className="max-md:hidden">
@@ -452,7 +452,7 @@ function EditorialGallery({ data = site }: { data?: EditorialSite }) {
 function EditorialHow({ data = site }: { data?: EditorialSite }) {
   const { how } = data
   return (
-    <section aria-labelledby="how" className="flex flex-col gap-10">
+    <section aria-labelledby="how" className="flex flex-col gap-6">
       <TwoTone heading={how.heading} id="how" />
       <PeekCard className="md:-mx-30">
         <PeekCardIntro>
@@ -600,7 +600,7 @@ function EditorialPlans({ data = product }: { data?: Pick<EditorialProduct, "bra
   const [chosen, setChosen] = useState("0")
   const plan = plans.items[Number(chosen)] ?? plans.items[0]
   return (
-    <section id="plans" aria-labelledby="plans-title" className="flex flex-col gap-10">
+    <section id="plans" aria-labelledby="plans-title" className="flex flex-col gap-6">
       <TwoTone heading={plans.heading} id="plans-title" />
       <PeekCard className="md:-mx-30">
         <PeekCardIntro className="gap-6">
@@ -946,7 +946,7 @@ function EditorialServiceList({ data = services, onAsk }: { data?: Pick<Editoria
                 <div className="flex flex-col gap-4 pb-2 sm:pl-10">
                   <MediaSlot ratio="16:9" src={item.src} alt={item.alt} />
                   <Text>{item.text}</Text>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-2">
                     {item.included.map((point) => (
                       <Badge key={point} variant="outline">{point}</Badge>
                     ))}
@@ -975,9 +975,9 @@ function EditorialServiceList({ data = services, onAsk }: { data?: Pick<Editoria
 function EditorialProof({ data = services }: { data?: Pick<EditorialServices, "proof"> }) {
   const { proof } = data
   return (
-    <section aria-label={proof.label} className="flex flex-col gap-8">
+    <section aria-label={proof.label} className="flex flex-col gap-6">
       <Text variant="eyebrow">{proof.label}</Text>
-      <figure className="flex flex-col gap-8">
+      <figure className="flex flex-col gap-6">
         <blockquote>
           <PageHeaderTitle level={2} size="display" wrap>
             {proof.quote.claim} <Text inline tone="muted">{proof.quote.rest}</Text>
@@ -1106,7 +1106,7 @@ function EditorialEnquiry({
   }
 
   return (
-    <section id={data.contact?.href.startsWith("#") ? data.contact.href.slice(1) : "quote"} aria-labelledby={`${id}-title`} className="flex flex-col gap-10">
+    <section id={data.contact?.href.startsWith("#") ? data.contact.href.slice(1) : "quote"} aria-labelledby={`${id}-title`} className="flex flex-col gap-6">
       <TwoTone heading={enquiry.heading} id={`${id}-title`} />
       <PeekCard className="md:-mx-30">
         <PeekCardIntro className="gap-6" aria-live="polite">
