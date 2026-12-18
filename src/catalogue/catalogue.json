@@ -11793,7 +11793,7 @@
    "kind": "block",
    "slug": "editorial-page",
    "name": "Editorial page",
-   "line": "A calm site in one column: one page for a small business, a product site, or a services site with a stepped enquiry.",
+   "line": "A calm site in one column: one page for a small business, a product site, a services site with a stepped enquiry, a fuller page of extra sections, or a feed with its entry page.",
    "short": "A one-page business site",
    "path": "/blocks/editorial-page",
    "status": "experimental",

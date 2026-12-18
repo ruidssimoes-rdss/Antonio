@@ -2,6 +2,22 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.27.0
+
+18 December 2026
+
+The Editorial page makes more kinds of site, all in the same narrow column.
+
+### New
+
+- **Fuller page**: nine more sections for the Editorial page, to take as a site needs them. A statement at the display size, figures two up, names as words or logos, people with a small portrait, a journal with the newest post as a tile, a history by year, a price list in groups, Find us with opening hours on a card at `680px`, and one field to sign up.
+- **Feed**: a page for anything that comes in a stream, such as listings, posts, openings or events. A filter by kind, the newest entry whole, the rest as compact rows with a small picture, and a way to follow by email.
+- **Entry**: the page a feed row opens. The lead picture with four small ones under it, the title, four key figures, the other facts as rows, the words, who to ask with what happens next, and more entries as tiles.
+
+### Updated
+
+- **Editorial page**: every section heading now sits `24px` above its content. Three sections sat `40px` away and one `32px`.
+
 ## 3.26.0
 
 17 December 2026

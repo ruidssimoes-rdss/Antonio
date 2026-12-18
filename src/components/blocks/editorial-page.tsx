@@ -1598,7 +1598,7 @@ function EditorialVisit({ data = more, brand = site.brand }: { data?: Pick<Edito
             <PeekCardDescription>{visit.line}</PeekCardDescription>
           </div>
           <div className="flex">
-            <Button asChild>
+            <Button variant="secondary" asChild>
               <a href={visit.more.href}>
                 {visit.more.label}
                 <ArrowUpRightIcon data-icon="inline-end" />

@@ -426,7 +426,7 @@ const blocks: Block[] = [
     group: "Site",
     name: "Editorial page",
     icon: LayoutBentoIcon,
-    description: "A calm site in one column: one page for a small business, a product site, or a services site with a stepped enquiry.",
+    description: "A calm site in one column: one page for a small business, a product site, a services site with a stepped enquiry, a fuller page of extra sections, or a feed with its entry page.",
     file: "src/components/blocks/editorial-page.tsx",
     Block: EditorialPageBlock as ComponentType<BlockProps>,
     states: [
@@ -435,7 +435,7 @@ const blocks: Block[] = [
       { value: "how", label: "How it works" },
       { value: "services", label: "Services home" },
       { value: "can-do", label: "What we can do" },
-      { value: "sections", label: "More sections" },
+      { value: "sections", label: "Fuller page" },
       { value: "feed", label: "Feed" },
       { value: "entry", label: "Entry" },
     ],
@@ -446,7 +446,9 @@ const blocks: Block[] = [
       "Headings are two-tone: the claim in the text colour, the rest muted at the same size. One italic word at most, in the hero.",
       "Services home and What we can do: two pages for a services business (a trade, a practice, an installer). Home: hero with an open-now line from hours, the services as a numbered index that opens in place, a customer's words with figures, examples as tiles with the words inside, plans, the enquiry, questions. What we can do: a filter by service and every example as a tile at 680px.",
       "The enquiry is the one action: short questions one at a time on a Peek Card, the request filling in on the right, then the details and Send. A question can change with an earlier answer (after). Ask about this on a service starts it with that service. Pass onSend to send it on, such as a route that emails it.",
-      "Sections are exported one by one (EditorialHero, EditorialPlans, EditorialSteps, EditorialServiceList, EditorialEnquiry and so on) to drop or reorder; EditorialProductHome, EditorialHowPage, EditorialServicesHome and EditorialExamplesPage are whole pages.",
+      "Fuller page: nine more sections on the same measures, to take as a site needs them. A statement at the display size, figures two up, names as words or logos, people with a small portrait, a journal with the newest post as a tile, a history by year, a price list in groups, Find us on a Peek Card at 680px with opening hours, and one field to sign up. Rows sit 16px above and below with a hairline between them only; the column splits in four, labels in the first part.",
+      "Feed and Entry: two pages for anything that comes in a stream, such as listings, posts, openings or events. Feed: a filter by kind, the newest entry whole, the rest as compact rows with a small picture, and a way to follow on a Peek Card at 680px. Entry: the lead picture with four small ones under it, the title, four key figures, the other facts as rows, the words, who to ask on a Peek Card with what happens next, and more entries as tiles.",
+      "Sections are exported one by one (EditorialHero, EditorialPlans, EditorialSteps, EditorialServiceList, EditorialEnquiry, EditorialFigures, EditorialPrices, EditorialFeed, EditorialEntry and so on) to drop or reorder; EditorialProductHome, EditorialHowPage, EditorialServicesHome and EditorialExamplesPage are whole pages.",
     ],
   },
   {
