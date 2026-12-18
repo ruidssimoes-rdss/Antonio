@@ -389,7 +389,7 @@ function EditorialHero({ data = site }: { data?: Pick<EditorialSite, "contact" |
       {hero.media?.bleed ? (
         <>
           <MediaSlot bleed kind={hero.media.kind} src={hero.media.src} alt={hero.media.alt} loading="eager" />
-          <div aria-hidden className="h-36 md:h-56" />
+          <div aria-hidden className="h-52 md:h-88" />
         </>
       ) : (
         <MediaSlot ratio="16:9" kind={hero.media?.kind} src={hero.media?.src} alt={hero.media?.alt} loading="eager" />

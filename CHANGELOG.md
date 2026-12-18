@@ -18,7 +18,7 @@ The Editorial page makes more kinds of site, all in the same narrow column.
 ### Updated
 
 - **Editorial page**: a second hero, full bleed. With `bleed` on the hero's media, the picture runs the whole width of the window behind the header and fades into the page; the words stay in the column as they are. The first hero stays the default. New state: Full bleed hero.
-- **Media Slot**: `bleed` takes the slot out of its column, `560px` tall (`400px` on a phone), fading into the page over its lower half.
+- **Media Slot**: `bleed` takes the slot out of its column, `720px` tall (`480px` on a phone), fading slowly into the page.
 - **Editorial page**: the section that opens a page without a hero can lead it. Wrapped in `EditorialLead`, its heading takes the display size. The sign-up forms now answer with a line once sent.
 - **Editorial page**: every section heading now sits `24px` above its content. Three sections sat `40px` away and one `32px`.
 

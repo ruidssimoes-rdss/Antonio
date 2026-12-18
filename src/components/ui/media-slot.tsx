@@ -20,9 +20,9 @@ import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 // rising from the foot, so they read on any photo; over the empty slot
 // they keep the page's colours.
 // bleed takes the slot out of its column: it runs the whole width of the
-// window from the top of the page, behind the header, 560 tall (400 on a
-// phone), with no line or corners, and fades into the page over its lower
-// half so the words under it sit on the page's own colour. One per page,
+// window from the top of the page, behind the header, 720 tall (480 on a
+// phone), with no line or corners, and fades slowly into the page from a
+// third of the way down so the words under it sit on the page's own colour. One per page,
 // for a hero. ratio does not apply.
 
 const ratios = {
@@ -64,7 +64,7 @@ function MediaSlot({ ratio = "4:3", kind = "image", src, alt = "", poster, loadi
       aria-label={empty && alt ? alt : undefined}
       className={cn(
         "overflow-hidden",
-        bleed ? "absolute inset-x-0 top-0 -z-10 h-100 mask-b-from-45% md:h-140" : ["relative w-full rounded-xl", ratios[ratio]],
+        bleed ? "absolute inset-x-0 top-0 -z-10 h-120 mask-b-from-30% md:h-180" : ["relative w-full rounded-xl", ratios[ratio]],
         !cutout && (bleed ? "bg-muted" : "border border-border bg-muted"),
         className
       )}
