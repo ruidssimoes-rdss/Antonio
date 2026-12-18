@@ -2,6 +2,24 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 3.27.0
+
+18 December 2026
+
+A pack is now the app it makes: running on its page, in your colours, with Business as the first whole one.
+
+### New
+
+- **Packs page**: packs are listed by what you are making. Four apps (business, learning, reading, assistant) and three sites (services, product, portfolio), each shown as one of its real screens, with a count such as `11 of 16`: the screens built so far out of the screens that kind of app needs.
+- **Live pack pages**: a pack's page runs its app or site. Pick a screen to open it; a screen not built yet shows dashed. "Its parts" lists the pieces and blocks as before.
+- **Make it yours**: a bar under the running app takes an accent (four samples, or any hex code), a base (neutral, warm, cool) and a contrast (soft, standard, high). The whole app changes as you pick, Day and Night. "Get it" gives the two commands for that exact look, and the address holds the look, so it can be shared.
+- **Bills block**: what a business owes, as four screens: the list with what is owed and overdue, one bill with its lines and history, a month of the bank account matched to bills, and a statement import that shows what it read before saving.
+- **Whole check**: the build now holds each kind to a list of the screens a whole app or site needs, from home to not found. A kind is only called whole when none is owed. Business is the first: `14 of 14`.
+
+### Updated
+
+- **Empty states block**: two more states, Loading (the table's shape in skeleton rows) and Not found.
+
 ## 3.26.0
 
 17 December 2026

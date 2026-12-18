@@ -372,6 +372,7 @@
     "site/get-started/install",
     "site/library",
     "site/motion",
+    "site/packs",
     "site/patterns",
     "site/shell"
    ],
@@ -529,6 +530,10 @@
     {
      "kind": "block",
      "slug": "reconciliation"
+    },
+    {
+     "kind": "block",
+     "slug": "bills"
     },
     {
      "kind": "block",
@@ -867,6 +872,10 @@
     },
     {
      "kind": "block",
+     "slug": "bills"
+    },
+    {
+     "kind": "block",
      "slug": "agent-approval"
     },
     {
@@ -1134,6 +1143,10 @@
     {
      "kind": "block",
      "slug": "reconciliation"
+    },
+    {
+     "kind": "block",
+     "slug": "bills"
     },
     {
      "kind": "block",
@@ -1506,6 +1519,10 @@
     },
     {
      "kind": "block",
+     "slug": "bills"
+    },
+    {
+     "kind": "block",
      "slug": "unsaved-changes"
     },
     {
@@ -1598,6 +1615,7 @@
     "site/get-started/install",
     "site/library",
     "site/motion",
+    "site/packs",
     "site/patterns",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -2547,6 +2565,7 @@
     "site/get-started",
     "site/get-started/install",
     "site/library",
+    "site/packs",
     "site/patterns",
     "site/shell"
    ],
@@ -2886,6 +2905,10 @@
     {
      "kind": "block",
      "slug": "team-permissions"
+    },
+    {
+     "kind": "block",
+     "slug": "bills"
     }
    ],
    "usedBy": [
@@ -3455,7 +3478,12 @@
      "slug": "truncate"
     }
    ],
-   "usedIn": [],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "bills"
+    }
+   ],
    "usedBy": [
     "finance-app/home",
     "finance-app/invoices",
@@ -4228,6 +4256,7 @@
     "reading-app/home",
     "site/catalogue",
     "site/foundations",
+    "site/packs",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -5746,6 +5775,10 @@
     {
      "kind": "block",
      "slug": "reconciliation"
+    },
+    {
+     "kind": "block",
+     "slug": "bills"
     }
    ],
    "usedBy": [
@@ -6248,6 +6281,7 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
+    "site/packs",
     "site/patterns/error",
     "site/patterns/first-run",
     "site/patterns/list",
@@ -6948,6 +6982,10 @@
     },
     {
      "kind": "block",
+     "slug": "bills"
+    },
+    {
+     "kind": "block",
      "slug": "words"
     }
    ],
@@ -7053,6 +7091,10 @@
     },
     {
      "kind": "block",
+     "slug": "bills"
+    },
+    {
+     "kind": "block",
      "slug": "words"
     }
    ],
@@ -7079,6 +7121,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/get-started",
+    "site/packs",
     "site/patterns"
    ],
    "requiresTokens": [],
@@ -7583,6 +7626,10 @@
     },
     {
      "kind": "block",
+     "slug": "empty-states"
+    },
+    {
+     "kind": "block",
      "slug": "right-panels"
     }
    ],
@@ -7595,7 +7642,10 @@
     "reading-app/biblioteca/conjugacoes/[verb]",
     "reading-app/exames/[id]",
     "reading-app/guia",
-    "reading-app/home"
+    "reading-app/home",
+    "site/patterns/error",
+    "site/patterns/first-run",
+    "site/patterns/no-results"
    ],
    "requiresTokens": [],
    "size": 366,
@@ -7942,6 +7992,10 @@
     {
      "kind": "block",
      "slug": "editorial-page"
+    },
+    {
+     "kind": "block",
+     "slug": "bills"
     }
    ],
    "usedBy": [
@@ -8173,6 +8227,10 @@
     {
      "kind": "block",
      "slug": "reconciliation"
+    },
+    {
+     "kind": "block",
+     "slug": "bills"
     }
    ],
    "usedBy": [
@@ -8403,6 +8461,10 @@
     },
     {
      "kind": "block",
+     "slug": "bills"
+    },
+    {
+     "kind": "block",
      "slug": "unsaved-changes"
     },
     {
@@ -8462,6 +8524,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/foundations",
+    "site/packs",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -8654,6 +8717,10 @@
     {
      "kind": "block",
      "slug": "right-panels"
+    },
+    {
+     "kind": "block",
+     "slug": "bills"
     }
    ],
    "usedBy": [
@@ -8804,6 +8871,7 @@
     "site/foundations",
     "site/get-started",
     "site/library",
+    "site/packs",
     "site/patterns"
    ],
    "requiresTokens": [
@@ -8881,6 +8949,7 @@
     "reading-app/home",
     "site/get-started",
     "site/library",
+    "site/packs",
     "site/patterns"
    ],
    "requiresTokens": [
@@ -8955,7 +9024,8 @@
     "reading-app/exames/[id]",
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
-    "reading-app/home"
+    "reading-app/home",
+    "site/packs"
    ],
    "requiresTokens": [
     "--duration-move",
@@ -9059,6 +9129,7 @@
     "reading-app/privacidade",
     "reading-app/termos",
     "site/library",
+    "site/packs",
     "site/patterns",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -9552,6 +9623,10 @@
     {
      "kind": "piece",
      "slug": "intro-card"
+    },
+    {
+     "kind": "block",
+     "slug": "bills"
     },
     {
      "kind": "block",
@@ -11060,8 +11135,8 @@
    "kind": "block",
    "slug": "empty-states",
    "name": "Empty states",
-   "line": "A list page with nothing to show: first run, no results, an error.",
-   "short": "First run, no results, error",
+   "line": "A list page with nothing to show: first run, no results, an error, loading, not found.",
+   "short": "Empty, error, loading, lost",
    "path": "/blocks/empty-states",
    "status": "stable",
    "job": "Feedback",
@@ -11122,6 +11197,10 @@
     {
      "kind": "piece",
      "slug": "search-input"
+    },
+    {
+     "kind": "piece",
+     "slug": "skeleton"
     },
     {
      "kind": "piece",
@@ -12359,6 +12438,93 @@
     "date": "2026-12-05",
     "release": "3.0.0"
    }
+  },
+  {
+   "kind": "block",
+   "slug": "bills",
+   "name": "Bills",
+   "line": "What a business owes: the list, one bill, the bank statement, an import.",
+   "short": "Bills, bank lines, import",
+   "path": "/blocks/bills",
+   "status": "experimental",
+   "job": "Data",
+   "tags": [],
+   "pack": "business",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@components/blocks/bills.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "app-shell"
+    },
+    {
+     "kind": "piece",
+     "slug": "badge"
+    },
+    {
+     "kind": "piece",
+     "slug": "breadcrumb"
+    },
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "description-list"
+    },
+    {
+     "kind": "piece",
+     "slug": "file-upload"
+    },
+    {
+     "kind": "piece",
+     "slug": "page-header"
+    },
+    {
+     "kind": "piece",
+     "slug": "search-input"
+    },
+    {
+     "kind": "piece",
+     "slug": "segmented-control"
+    },
+    {
+     "kind": "piece",
+     "slug": "stat-row"
+    },
+    {
+     "kind": "piece",
+     "slug": "status-dot"
+    },
+    {
+     "kind": "piece",
+     "slug": "table"
+    },
+    {
+     "kind": "piece",
+     "slug": "text"
+    },
+    {
+     "kind": "piece",
+     "slug": "timeline"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [],
+   "intents": [
+    "list bills to pay and open one",
+    "match a bank statement to bills",
+    "import a bank statement"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",

@@ -9,6 +9,7 @@ import {
   CalendarIcon,
   ChevronDownIcon,
   CircleUserIcon,
+  FileSearchIcon,
   FilterLinesIcon,
   HomeIcon,
   MessagesIcon,
@@ -49,6 +50,7 @@ import { FilterAdd, FilterBar, FilterChip, FilterClear, FilterOptions } from "@/
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
 import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { SearchInput } from "@/components/ui/search-input"
+import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
@@ -64,9 +66,12 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 // its own actions move it on and tell onStateChange ("list" is the page
 // with its rows, once filters are cleared, a retry works or a booking is
 // made). New booking and Open a lesson slot open the takeover, a focused
-// form over the shell, as on Table with filters.
+// form over the shell, as on Table with filters. Two more moments every app
+// owes: loading, the table's own shape in Skeleton rows while the bookings
+// are on their way, and not found, an address that leads nowhere, with the
+// one way back.
 
-type EmptyStatesState = "first-run" | "no-results" | "error" | "list"
+type EmptyStatesState = "first-run" | "no-results" | "error" | "loading" | "not-found" | "list"
 
 type Status = "Confirmed" | "Pending" | "Cancelled"
 
@@ -83,6 +88,16 @@ const tones: Record<Status, "success" | "warning" | "destructive"> = {
 }
 
 const headings = ["Student", "School", "Status", "When"]
+
+// The loading rows: each cell a bar about as long as what will fill it.
+const skeletonRows = [
+  ["h-4 w-28", "h-4 w-20", "h-4 w-16", "h-4 w-32"],
+  ["h-4 w-32", "h-4 w-36", "h-4 w-14", "h-4 w-28"],
+  ["h-4 w-24", "h-4 w-20", "h-4 w-16", "h-4 w-32"],
+  ["h-4 w-36", "h-4 w-24", "h-4 w-14", "h-4 w-28"],
+  ["h-4 w-28", "h-4 w-36", "h-4 w-16", "h-4 w-32"],
+  ["h-4 w-32", "h-4 w-20", "h-4 w-14", "h-4 w-28"],
+]
 
 // The views in the top row's switcher, as on Table with filters.
 type View = "overview" | "upcoming" | "past" | "cancelled"
@@ -343,6 +358,46 @@ function EmptyStatesBlock({
             </Button>
           </ErrorStateContent>
         </ErrorState>
+      )}
+
+      {current === "not-found" && (
+        <Empty kind="no-results" size="page">
+          <EmptyMedia variant="tile">
+            <FileSearchIcon />
+          </EmptyMedia>
+          <EmptyHeader>
+            <EmptyTitle>This page does not exist</EmptyTitle>
+            <EmptyDescription>The booking may have been removed, or the link is wrong.</EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button variant="secondary" onClick={() => go("list")}>
+              Back to bookings
+            </Button>
+          </EmptyContent>
+        </Empty>
+      )}
+
+      {current === "loading" && (
+        <Table bordered aria-busy="true" aria-label="Bookings, loading">
+          <TableHeader>
+            <TableRow>
+              {headings.map((heading) => (
+                <TableHead key={heading}>{heading}</TableHead>
+              ))}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {skeletonRows.map((widths, row) => (
+              <TableRow key={row}>
+                {widths.map((width, cell) => (
+                  <TableCell key={cell}>
+                    <Skeleton className={width} />
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       )}
 
       {current === "list" && (

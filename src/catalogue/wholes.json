@@ -1,0 +1,559 @@
+{
+  "roles": {
+    "app": [
+      "home",
+      "list",
+      "record",
+      "task",
+      "create",
+      "settings",
+      "sign-in",
+      "empty",
+      "error",
+      "loading",
+      "not-found"
+    ],
+    "site": [
+      "home",
+      "page",
+      "sent",
+      "legal",
+      "not-found"
+    ]
+  },
+  "accents": [
+    {
+      "name": "Blue",
+      "value": "#2f6af5"
+    },
+    {
+      "name": "Clay",
+      "value": "#b4532a"
+    },
+    {
+      "name": "Teal",
+      "value": "#0f766e"
+    },
+    {
+      "name": "Plum",
+      "value": "#7c3aed"
+    }
+  ],
+  "kinds": [
+    {
+      "slug": "business-app",
+      "name": "Business app",
+      "line": "Money and operations",
+      "group": "app",
+      "pack": "business",
+      "whole": true,
+      "cover": {
+        "block": "reconciliation"
+      },
+      "screens": [
+        {
+          "name": "Overview",
+          "roles": [
+            "home"
+          ],
+          "block": "starter-overview"
+        },
+        {
+          "name": "Bills",
+          "roles": [
+            "list"
+          ],
+          "block": "bills",
+          "state": "list"
+        },
+        {
+          "name": "Bill",
+          "roles": [
+            "record"
+          ],
+          "block": "bills",
+          "state": "bill"
+        },
+        {
+          "name": "Reconcile",
+          "roles": [
+            "task"
+          ],
+          "block": "reconciliation"
+        },
+        {
+          "name": "Statement",
+          "roles": [
+            "record"
+          ],
+          "block": "bills",
+          "state": "statement"
+        },
+        {
+          "name": "Import",
+          "roles": [
+            "create"
+          ],
+          "block": "bills",
+          "state": "import"
+        },
+        {
+          "name": "Billing",
+          "roles": [],
+          "block": "billing-usage"
+        },
+        {
+          "name": "Team",
+          "roles": [],
+          "block": "team-permissions"
+        },
+        {
+          "name": "Settings",
+          "roles": [
+            "settings"
+          ],
+          "block": "settings"
+        },
+        {
+          "name": "Sign in",
+          "roles": [
+            "sign-in"
+          ],
+          "block": "sign-in"
+        },
+        {
+          "name": "First run",
+          "roles": [
+            "empty"
+          ],
+          "block": "empty-states",
+          "state": "first-run"
+        },
+        {
+          "name": "Something went wrong",
+          "roles": [
+            "error"
+          ],
+          "block": "empty-states",
+          "state": "error"
+        },
+        {
+          "name": "Loading",
+          "roles": [
+            "loading"
+          ],
+          "block": "empty-states",
+          "state": "loading"
+        },
+        {
+          "name": "Not found",
+          "roles": [
+            "not-found"
+          ],
+          "block": "empty-states",
+          "state": "not-found"
+        }
+      ]
+    },
+    {
+      "slug": "learning-app",
+      "name": "Learning app",
+      "line": "Courses, lessons and practice",
+      "group": "app",
+      "pack": "learning",
+      "whole": false,
+      "cover": {
+        "block": "course-home"
+      },
+      "skip": {
+        "create": "A learner makes nothing new here."
+      },
+      "screens": [
+        {
+          "name": "Course",
+          "roles": [
+            "home"
+          ],
+          "block": "course-home"
+        },
+        {
+          "name": "Chapter",
+          "roles": [
+            "list"
+          ],
+          "block": "chapter"
+        },
+        {
+          "name": "Lesson",
+          "roles": [
+            "record"
+          ],
+          "block": "lesson"
+        },
+        {
+          "name": "Practice",
+          "roles": [
+            "task"
+          ],
+          "block": "practice"
+        },
+        {
+          "name": "Exam",
+          "roles": [],
+          "block": "exam"
+        },
+        {
+          "name": "Results",
+          "roles": [],
+          "block": "results"
+        },
+        {
+          "name": "Words",
+          "roles": [],
+          "block": "words"
+        },
+        {
+          "name": "Word",
+          "roles": [],
+          "block": "word"
+        },
+        {
+          "name": "Verb forms",
+          "roles": [],
+          "block": "verb-forms"
+        },
+        {
+          "name": "Flashcards",
+          "roles": [],
+          "block": "flashcards"
+        },
+        {
+          "name": "Settings",
+          "roles": [
+            "settings"
+          ]
+        },
+        {
+          "name": "Sign in",
+          "roles": [
+            "sign-in"
+          ],
+          "block": "sign-in"
+        },
+        {
+          "name": "First day",
+          "roles": [
+            "empty"
+          ]
+        },
+        {
+          "name": "Something went wrong",
+          "roles": [
+            "error"
+          ]
+        },
+        {
+          "name": "Loading",
+          "roles": [
+            "loading"
+          ]
+        },
+        {
+          "name": "Not found",
+          "roles": [
+            "not-found"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "reading-app",
+      "name": "Reading app",
+      "line": "Books and long reads",
+      "group": "app",
+      "pack": "reading",
+      "whole": false,
+      "cover": {
+        "block": "today"
+      },
+      "skip": {
+        "create": "A reader makes nothing new here."
+      },
+      "screens": [
+        {
+          "name": "Today",
+          "roles": [
+            "home"
+          ],
+          "block": "today"
+        },
+        {
+          "name": "Library",
+          "roles": [
+            "list"
+          ]
+        },
+        {
+          "name": "Long read",
+          "roles": [
+            "record"
+          ],
+          "block": "long-read"
+        },
+        {
+          "name": "Reader",
+          "roles": [
+            "task"
+          ],
+          "block": "long-read",
+          "state": "pages"
+        },
+        {
+          "name": "Settings",
+          "roles": [
+            "settings"
+          ]
+        },
+        {
+          "name": "Sign in",
+          "roles": [
+            "sign-in"
+          ],
+          "block": "sign-in"
+        },
+        {
+          "name": "First day",
+          "roles": [
+            "empty"
+          ],
+          "block": "today",
+          "state": "first-day"
+        },
+        {
+          "name": "Something went wrong",
+          "roles": [
+            "error"
+          ]
+        },
+        {
+          "name": "Loading",
+          "roles": [
+            "loading"
+          ]
+        },
+        {
+          "name": "Not found",
+          "roles": [
+            "not-found"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "assistant-app",
+      "name": "Assistant app",
+      "line": "Talk to an assistant",
+      "group": "app",
+      "pack": "assistant",
+      "whole": false,
+      "cover": {
+        "block": "agent-approval"
+      },
+      "screens": [
+        {
+          "name": "New conversation",
+          "roles": [
+            "home",
+            "create",
+            "empty"
+          ]
+        },
+        {
+          "name": "History",
+          "roles": [
+            "list"
+          ]
+        },
+        {
+          "name": "Conversation",
+          "roles": [
+            "record"
+          ]
+        },
+        {
+          "name": "Approval",
+          "roles": [
+            "task"
+          ],
+          "block": "agent-approval"
+        },
+        {
+          "name": "Settings",
+          "roles": [
+            "settings"
+          ]
+        },
+        {
+          "name": "Sign in",
+          "roles": [
+            "sign-in"
+          ],
+          "block": "sign-in"
+        },
+        {
+          "name": "Something went wrong",
+          "roles": [
+            "error"
+          ]
+        },
+        {
+          "name": "Loading",
+          "roles": [
+            "loading"
+          ]
+        },
+        {
+          "name": "Not found",
+          "roles": [
+            "not-found"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "services-site",
+      "name": "Services site",
+      "line": "A business that takes enquiries",
+      "group": "site",
+      "pack": "marketing",
+      "whole": false,
+      "cover": {
+        "block": "editorial-page",
+        "state": "services"
+      },
+      "screens": [
+        {
+          "name": "Home",
+          "roles": [
+            "home",
+            "sent"
+          ],
+          "block": "editorial-page",
+          "state": "services"
+        },
+        {
+          "name": "What we can do",
+          "roles": [
+            "page"
+          ],
+          "block": "editorial-page",
+          "state": "can-do"
+        },
+        {
+          "name": "Terms and privacy",
+          "roles": [
+            "legal"
+          ]
+        },
+        {
+          "name": "Not found",
+          "roles": [
+            "not-found"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "product-site",
+      "name": "Product site",
+      "line": "An app's front door",
+      "group": "site",
+      "pack": "marketing",
+      "whole": false,
+      "cover": {
+        "block": "editorial-page",
+        "state": "home"
+      },
+      "skip": {
+        "sent": "Its action is a link into the app."
+      },
+      "screens": [
+        {
+          "name": "Home",
+          "roles": [
+            "home"
+          ],
+          "block": "editorial-page",
+          "state": "home"
+        },
+        {
+          "name": "How it works",
+          "roles": [
+            "page"
+          ],
+          "block": "editorial-page",
+          "state": "how"
+        },
+        {
+          "name": "Pricing",
+          "roles": [],
+          "block": "pricing"
+        },
+        {
+          "name": "Terms and privacy",
+          "roles": [
+            "legal"
+          ]
+        },
+        {
+          "name": "Not found",
+          "roles": [
+            "not-found"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "portfolio",
+      "name": "Portfolio",
+      "line": "Your work, case by case",
+      "group": "site",
+      "pack": "marketing",
+      "whole": false,
+      "cover": {
+        "block": "portfolio-home"
+      },
+      "skip": {
+        "legal": "A portfolio takes no data from its visitors."
+      },
+      "screens": [
+        {
+          "name": "Home",
+          "roles": [
+            "home"
+          ],
+          "block": "portfolio-home"
+        },
+        {
+          "name": "Project",
+          "roles": [
+            "page"
+          ],
+          "block": "project-page"
+        },
+        {
+          "name": "Get in touch",
+          "roles": [
+            "sent"
+          ]
+        },
+        {
+          "name": "Not found",
+          "roles": [
+            "not-found"
+          ]
+        }
+      ]
+    }
+  ]
+}
