@@ -1750,33 +1750,49 @@ function EditorialFeedPage({ data = site }: { data?: EditorialSite }) {
   )
 }
 
-// One entry of the feed as its own page: the way back, its kind and
-// date, the title at the display size, the lead picture with two more
-// under it, the facts as rows with the label in the first of four columns,
-// the words, who to ask with the page's one filled action, and the next
-// entries as rows.
+// One entry of the feed as its own page, in the order of the home page's
+// hero: the way back with its kind and date; the lead picture with the
+// rest four up under it, the last one saying how many more; the title at
+// the display size and one line; the four figures that decide it, four up;
+// the other facts as rows with the label in the first of four columns; the
+// words; who to ask, the page's one filled action, on a Peek Card that
+// breaks out to 680 with what happens next on the right; and more entries
+// as tiles with their words inside.
 type EditorialEntryData = {
   back: PageLink
   kind: string
   when: string
   claim: string
   rest: string
+  line: string
+  lead: { src?: string; alt: string }
   pictures: { src?: string; alt: string }[]
+  // How many pictures the small row leaves out, shown on its last tile.
+  more?: string
+  figures: { value: string; label: string }[]
   facts: { label: string; value: string }[]
   about: { heading: Heading; paragraphs: string[] }
-  ask: { heading: Heading; name: string; detail: string; line: string; action: PageLink; note: string }
-  next: { heading: Heading; items: { title: string; when: string; href: string }[] }
+  ask: { heading: Heading; name: string; detail: string; line: string; action: PageLink; panel: string; steps: string[] }
+  next: { heading: Heading; items: { title: string; detail: string; src?: string; alt: string }[] }
 }
 
 const entryPage: EditorialEntryData = {
   back: { label: "All entries", href: "#" },
   kind: "First kind",
   when: "00 Mon",
-  claim: "The entry's title, or its headline figure.",
+  claim: "The entry's title.",
   rest: "One more line that places it.",
-  pictures: [{ alt: "The entry's main picture." }, { alt: "A second picture." }, { alt: "A third picture." }],
+  line: "One or two sentences that say why this one is worth a look. Short enough to read at a glance.",
+  lead: { alt: "The entry's main picture." },
+  pictures: [{ alt: "A second picture." }, { alt: "A third picture." }, { alt: "A fourth picture." }, { alt: "More pictures." }],
+  more: "00 more",
+  figures: [
+    { value: "00", label: "Key figure" },
+    { value: "00", label: "Key figure" },
+    { value: "00", label: "Key figure" },
+    { value: "00", label: "Key figure" },
+  ],
   facts: [
-    { label: "Fact name", value: "Its value" },
     { label: "Fact name", value: "Its value" },
     { label: "Fact name", value: "Its value" },
     { label: "Fact name", value: "Its value" },
@@ -1793,22 +1809,21 @@ const entryPage: EditorialEntryData = {
     heading: { claim: "Ask about this.", rest: "One person, one reply." },
     name: "Full name",
     detail: "Role or company",
-    line: "One line on what happens after someone asks, and how soon.",
+    line: "One line on who answers and how soon.",
     action: { label: "Ask about this", href: "#contact" },
-    note: "A short reassurance line: how fast you reply.",
+    panel: "What happens next",
+    steps: ["The first thing that happens after someone asks.", "The second thing, and when.", "How it ends: a visit, a call or a price."],
   },
   next: {
-    heading: { claim: "More like this.", rest: "The next three, newest first." },
+    heading: { claim: "More like this.", rest: "Two more, newest first." },
     items: [
-      { title: "The title of another entry", when: "00 Mon", href: "#" },
-      { title: "The title of another entry", when: "00 Mon", href: "#" },
-      { title: "The title of another entry", when: "00 Mon", href: "#" },
+      { title: "Another entry", detail: "Its headline fact", alt: "The entry's picture." },
+      { title: "Another entry", detail: "Its headline fact", alt: "The entry's picture." },
     ],
   },
 }
 
-function EditorialEntry({ data = entryPage }: { data?: EditorialEntryData }) {
-  const [lead, ...rest] = data.pictures
+function EditorialEntry({ data = entryPage, brand = site.brand }: { data?: EditorialEntryData; brand?: string }) {
   return (
     <>
       <section aria-labelledby="entry-title" className="flex flex-col gap-10">
@@ -1819,24 +1834,39 @@ function EditorialEntry({ data = entryPage }: { data?: EditorialEntryData }) {
             </Text>
             <Text variant="quiet" mono>{data.when}</Text>
           </div>
+          <div className="flex flex-col gap-2">
+            <MediaSlot ratio="4:3" src={data.lead.src} alt={data.lead.alt} loading="eager" />
+            <div className="grid grid-cols-4 gap-2">
+              {data.pictures.slice(0, 4).map((picture, i) => (
+                <MediaSlot
+                  key={i}
+                  ratio="square"
+                  src={picture.src}
+                  alt={picture.alt}
+                  caption={i === 3 && data.more ? { title: data.more } : undefined}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-col gap-6">
           <PageHeaderTitle level={1} size="display" wrap id="entry-title">
             {data.claim} <Text inline tone="muted">{data.rest}</Text>
           </PageHeaderTitle>
+          <Text>{data.line}</Text>
         </div>
-        <div className="flex flex-col gap-2">
-          {lead ? <MediaSlot ratio="4:3" src={lead.src} alt={lead.alt} loading="eager" /> : null}
-          {rest.length ? (
-            <div className="grid grid-cols-2 gap-2">
-              {rest.map((picture, i) => (
-                <MediaSlot key={i} ratio="4:5" src={picture.src} alt={picture.alt} />
-              ))}
+        <dl className="grid grid-cols-4 gap-2">
+          {data.figures.map((figure, i) => (
+            <div key={i} className="flex flex-col-reverse gap-1">
+              <dt><Text variant="quiet">{figure.label}</Text></dt>
+              <dd><Text variant="figure" size="display">{figure.value}</Text></dd>
             </div>
-          ) : null}
-        </div>
+          ))}
+        </dl>
         <dl className="flex flex-col">
           {data.facts.map((fact, i) => (
             <div key={i} className="flex flex-col">
-              {i > 0 ? <Separator /> : null}
+              <Separator />
               <div className="grid grid-cols-4 items-baseline gap-2 py-4">
                 <dt><Text variant="quiet">{fact.label}</Text></dt>
                 <dd className="col-span-3 pl-4"><Text variant="strong">{fact.value}</Text></dd>
@@ -1855,32 +1885,40 @@ function EditorialEntry({ data = entryPage }: { data?: EditorialEntryData }) {
       </section>
       <section id="contact" aria-labelledby="entry-ask" className="flex flex-col gap-6">
         <TwoTone heading={data.ask.heading} id="entry-ask" />
-        <div className="flex items-center gap-3">
-          <BrandSphere tone="empty" />
-          <span className="flex flex-col">
-            <Text variant="strong">{data.ask.name}</Text>
-            <Text variant="quiet">{data.ask.detail}</Text>
-          </span>
-        </div>
-        <Text>{data.ask.line}</Text>
-        <div className="flex">
-          <Button asChild>
-            <a href={data.ask.action.href}>{data.ask.action.label}</a>
-          </Button>
-        </div>
-        <Text variant="quiet">{data.ask.note}</Text>
+        <PeekCard className="md:-mx-30">
+          <PeekCardIntro className="gap-6">
+            <div className="flex items-center gap-3">
+              <BrandSphere color={brand} />
+              <span className="flex flex-col">
+                <Text variant="strong">{data.ask.name}</Text>
+                <Text variant="quiet">{data.ask.detail}</Text>
+              </span>
+            </div>
+            <PeekCardDescription>{data.ask.line}</PeekCardDescription>
+            <div className="flex">
+              <Button asChild>
+                <a href={data.ask.action.href}>
+                  {data.ask.action.label}
+                  <ArrowUpRightIcon data-icon="inline-end" />
+                </a>
+              </Button>
+            </div>
+          </PeekCardIntro>
+          <PeekCardPanel title={data.ask.panel}>
+            {data.ask.steps.map((step, i) => (
+              <div key={i} className="flex items-baseline gap-3">
+                <Text variant="quiet" mono>{number(i)}</Text>
+                <Text>{step}</Text>
+              </div>
+            ))}
+          </PeekCardPanel>
+        </PeekCard>
       </section>
       <section aria-labelledby="entry-next" className="flex flex-col gap-6">
         <TwoTone heading={data.next.heading} id="entry-next" />
-        <div className="flex flex-col">
+        <div className="grid grid-cols-2 gap-2">
           {data.next.items.map((item, i) => (
-            <div key={i} className="flex flex-col">
-              {i > 0 ? <Separator /> : null}
-              <a href={item.href} className="flex items-baseline justify-between gap-4 py-4">
-                <Text variant="strong">{item.title}</Text>
-                <Text variant="quiet" mono className="shrink-0">{item.when}</Text>
-              </a>
-            </div>
+            <MediaSlot key={i} ratio="4:5" src={item.src} alt={item.alt} caption={{ title: item.title, detail: item.detail }} />
           ))}
         </div>
         <More link={data.back} />
