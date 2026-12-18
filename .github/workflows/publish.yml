@@ -1,7 +1,8 @@
 # Publishes the installer (packages/cli) to npm when main carries a version
 # that npm does not have yet. npm trusts this workflow directly (trusted
 # publishing over OIDC), so there is no token to keep and no login to renew.
-# Raise the version in packages/cli/package.json, merge, and it ships.
+# Raise the version in packages/cli/package.json, merge, and it ships. The
+# installer's tests run in the Check job, which every change to main passes.
 name: Publish installer
 
 on:
@@ -9,6 +10,7 @@ on:
     branches: [main]
     paths:
       - packages/cli/**
+      - .github/workflows/publish.yml
   workflow_dispatch:
 
 permissions:
@@ -44,9 +46,6 @@ jobs:
           else
             echo "new=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Test
-        if: steps.version.outputs.new == 'true'
-        run: node --test test/check.test.mjs test/resolve.test.mjs test/suggest.test.mjs test/theme.test.mjs
       - name: Publish
         if: steps.version.outputs.new == 'true'
         run: npm publish --access public
