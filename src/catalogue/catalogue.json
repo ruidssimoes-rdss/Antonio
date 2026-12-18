@@ -1855,9 +1855,12 @@
    ],
    "requiresTokens": [
     "--raised-edge",
-    "--raised-shadow"
+    "--raised-shadow",
+    "--text-section",
+    "--text-section--letter-spacing",
+    "--text-section--line-height"
    ],
-   "size": 2833,
+   "size": 2986,
    "synonyms": [],
    "intents": [
     "group one thing on a surface with a title"
@@ -3942,8 +3945,11 @@
     }
    ],
    "usedBy": [],
-   "requiresTokens": [],
-   "size": 2143,
+   "requiresTokens": [
+    "--field-ink",
+    "--foreground"
+   ],
+   "size": 2711,
    "synonyms": [],
    "added": {
     "date": "2026-12-07"
@@ -4044,7 +4050,11 @@
     }
    ],
    "usedBy": [],
-   "requiresTokens": [],
+   "requiresTokens": [
+    "--size-site-hero",
+    "--space-act",
+    "--space-section"
+   ],
    "synonyms": []
   },
   {
@@ -5812,7 +5822,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 3130,
+   "size": 3276,
    "synonyms": [],
    "intents": [
     "top of a page with title and actions"
@@ -7921,7 +7931,7 @@
     "--text-figure--letter-spacing",
     "--text-figure--line-height"
    ],
-   "size": 3600,
+   "size": 3656,
    "synonyms": [
     "kpi",
     "metric"

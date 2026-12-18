@@ -166,7 +166,7 @@ function StarterOverviewBlock() {
         </PageHeader>
       }
     >
-      <div className="flex min-w-0 flex-col gap-(--space-section)">
+      <div className="flex min-w-0 flex-col gap-10">
         <StatCardTabs
           aria-label={`Metrics, ${currentPeriod.label.toLowerCase()}`}
           value={metric}

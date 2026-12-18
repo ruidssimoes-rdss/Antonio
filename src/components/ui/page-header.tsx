@@ -129,6 +129,10 @@ function PageHeaderTitle({
         "text-foreground",
         size === "display" || size === "hero" ? "weight-display" : "font-medium",
         size === "display" || size === "hero" ? "text-balance" : wrap ? "text-pretty" : "truncate",
+        // Display type is trimmed to its cap height and baseline, so the gap
+        // above and below it is the gap you see, and hangs its left side
+        // bearing (0.03em) so its first letter lines up with the body under it.
+        (size === "display" || size === "hero") && "-ms-[0.03em] [text-box:trim-both_cap_alphabetic]",
         size === "hero" && "md:text-[length:var(--text-hero)] md:leading-(--text-hero--line-height) md:tracking-(--text-hero--letter-spacing)",
         size === "display" || size === "hero"
           ? "text-[length:var(--text-display)] leading-(--text-display--line-height) tracking-(--text-display--letter-spacing)"

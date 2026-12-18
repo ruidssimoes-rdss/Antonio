@@ -7,7 +7,10 @@ import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 
 // Media Slot: the place for a site's picture, film or cutout, in a fixed
 // shape so the page holds its layout before anything is chosen. Empty, it is
-// a quiet muted block with a hairline, radius 12: the template's placeholder.
+// a still halftone (the Halftone Field's ink and paper, a 4px grid of dots
+// gathered in soft clouds, placed by alt so each slot differs), radius 12,
+// no line: a placeholder that looks designed, not a wireframe. Drawn in
+// CSS, so a page of empty slots costs nothing.
 // kind "image" fills the shape (cover); "video" plays muted and looping, and
 // with reduced motion it rests on its poster; "cutout" is a transparent
 // picture (a product on no ground) set inside the shape with no fill or
@@ -58,6 +61,24 @@ type MediaSlotProps = Omit<React.ComponentProps<"div">, "children"> & {
   fade?: boolean
 }
 
+// The empty slot's halftone: a grid of dots in the field's ink, masked by
+// three soft clouds whose places come from a word, so the same slot always
+// draws the same.
+function halftone(word: string): React.CSSProperties {
+  let h = 2166136261
+  for (const c of word) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0
+  const at = (shift: number) => 10 + ((h >>> shift) % 81)
+  const clouds = [0, 7, 14]
+    .map((shift, i) => `radial-gradient(${["70% 55%", "55% 70%", "60% 50%"][i]} at ${at(shift)}% ${at(shift + 3)}%, var(--foreground) 15%, transparent 65%)`)
+    .join(", ")
+  return {
+    backgroundImage: "radial-gradient(circle, color-mix(in oklab, var(--field-ink) 82%, var(--foreground)) 1.15px, transparent 1.45px)",
+    backgroundSize: "4px 4px",
+    maskImage: clouds,
+    WebkitMaskImage: clouds,
+  }
+}
+
 function MediaSlot({ ratio = "4:3", kind = "image", src, srcDark, alt = "", poster, loading = "lazy", caption, bleed = false, fade = true, className, ...props }: MediaSlotProps) {
   const reduced = useReducedMotion()
   const empty = !src
@@ -77,6 +98,7 @@ function MediaSlot({ ratio = "4:3", kind = "image", src, srcDark, alt = "", post
       )}
       {...props}
     >
+      {empty && !bleed ? <span aria-hidden="true" data-slot="media-slot-halftone" className="absolute inset-0" style={halftone(alt || ratio)} /> : null}
       {!empty && kind === "video" ? (
         <video
           src={src}

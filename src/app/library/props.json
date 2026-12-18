@@ -8612,6 +8612,21 @@
     }
    ],
    "also": "<div>"
+  },
+  {
+   "name": "SiteAct",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "SiteHero",
+   "props": [],
+   "also": "<section>"
+  },
+  {
+   "name": "SiteTile",
+   "props": [],
+   "also": "<div>"
   }
  ],
  "skeleton": [

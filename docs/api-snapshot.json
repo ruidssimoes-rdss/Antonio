@@ -4489,9 +4489,12 @@
     "useSidebarRailAnchor": null
   },
   "site-column.tsx": {
+    "SiteAct": [],
     "SiteColumn": [
       "grow"
-    ]
+    ],
+    "SiteHero": [],
+    "SiteTile": []
   },
   "skeleton.tsx": {
     "Skeleton": [

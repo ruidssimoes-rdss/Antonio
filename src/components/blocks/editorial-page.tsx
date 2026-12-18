@@ -22,7 +22,7 @@ import { Progress } from "@/components/ui/progress"
 import { ScreenStage } from "@/components/ui/screen-stage"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Separator } from "@/components/ui/separator"
-import { SiteColumn } from "@/components/ui/site-column"
+import { SiteAct, SiteColumn, SiteHero, SiteTile } from "@/components/ui/site-column"
 import { StatusDot } from "@/components/ui/status-dot"
 import { Text } from "@/components/ui/text"
 import { Textarea } from "@/components/ui/textarea"
@@ -312,12 +312,25 @@ function EditorialLead({ children }: { children: ReactNode }) {
   return <Lead.Provider value={true}>{children}</Lead.Provider>
 }
 
+// The two-tone heading (the claim in ink, the rest quiet) is used once on a
+// page: on the hero, or on the section that leads a page with no hero.
+// Every other section head is plain ink at the section step, its second
+// half a quiet line under it, 16 apart.
 function TwoTone({ heading, id }: { heading: Heading; id?: string }) {
   const lead = useContext(Lead)
+  if (lead)
+    return (
+      <PageHeaderTitle level={2} size="display" wrap id={id}>
+        {heading.claim} <Text inline tone="muted">{heading.rest}</Text>
+      </PageHeaderTitle>
+    )
   return (
-    <PageHeaderTitle level={2} size={lead ? "display" : "heading"} wrap id={id}>
-      {heading.claim} <Text inline tone="muted">{heading.rest}</Text>
-    </PageHeaderTitle>
+    <div className="flex flex-col gap-4">
+      <PageHeaderTitle level={2} size="heading" wrap id={id}>
+        {heading.claim}
+      </PageHeaderTitle>
+      <Text variant="muted">{heading.rest}</Text>
+    </div>
   )
 }
 
@@ -465,7 +478,7 @@ function EditorialHero({ data = site, media, align }: { data?: Pick<EditorialSit
   }
 
   return (
-    <section aria-labelledby="hero-title" className="flex flex-col gap-10">
+    <SiteHero aria-labelledby="hero-title" className="gap-10">
       <MediaSlot ratio="16:9" kind={hero.media?.kind} src={hero.media?.src} srcDark={hero.media?.srcDark} alt={hero.media?.alt} loading="eager" />
       <div className="flex flex-col gap-6">
         <PageHeaderTitle level={1} size="display" id="hero-title">{title}</PageHeaderTitle>
@@ -476,7 +489,7 @@ function EditorialHero({ data = site, media, align }: { data?: Pick<EditorialSit
           {call}
         </div>
       </div>
-    </section>
+    </SiteHero>
   )
 }
 
@@ -556,18 +569,20 @@ function EditorialHow({ data = site }: { data?: EditorialSite }) {
 function EditorialInvitation({ data = site }: { data?: Pick<EditorialSite, "contact" | "invitation"> }) {
   const { invitation } = data
   return (
-    <section id="contact" aria-labelledby="invitation" className="relative">
-      <MediaSlot ratio="square" src={invitation.src} alt="" />
-      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-8">
-        <Text variant="eyebrow">{invitation.label}</Text>
-        <TwoTone heading={invitation.heading} id="invitation" />
-        <Text>{invitation.line}</Text>
-        <div className="flex">
-          <Button asChild>
-          <a href={data.contact.href}>{data.contact.label}</a>
-        </Button>
+    <section id="contact" aria-labelledby="invitation">
+      <SiteTile>
+        <MediaSlot ratio="square" src={invitation.src} alt="" />
+        <div className="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-8">
+          <Text variant="eyebrow">{invitation.label}</Text>
+          <TwoTone heading={invitation.heading} id="invitation" />
+          <Text>{invitation.line}</Text>
+          <div className="flex">
+            <Button asChild>
+              <a href={data.contact.href}>{data.contact.label}</a>
+            </Button>
+          </div>
         </div>
-      </div>
+      </SiteTile>
     </section>
   )
 }
@@ -2309,14 +2324,20 @@ function EditorialPageBlock({ data = site, state = "one-page", picture }: { data
   return (
     <SiteColumn>
       <EditorialHeader data={data} tone={pictureTone(data.hero)} />
-      <main className="flex flex-col gap-32 pt-16 pb-24 md:pt-24">
-        <EditorialHero data={data} />
-        <EditorialPhoto data={data} />
-        <EditorialStory data={data} />
-        <EditorialGallery data={data} />
-        <EditorialHow data={data} />
-        <EditorialInvitation data={data} />
-        <EditorialQuestions data={data} />
+      <main className="flex flex-col pb-24">
+        <SiteAct>
+          <EditorialHero data={data} />
+        </SiteAct>
+        <SiteAct>
+          <EditorialPhoto data={data} />
+          <EditorialStory data={data} />
+          <EditorialGallery data={data} />
+        </SiteAct>
+        <SiteAct>
+          <EditorialHow data={data} />
+          <EditorialQuestions data={data} />
+          <EditorialInvitation data={data} />
+        </SiteAct>
       </main>
       <div className="pb-10">
         <EditorialFooter data={data} />
