@@ -416,7 +416,7 @@ function EditorialHero({ data = site }: { data?: Pick<EditorialSite, "contact" |
       <Button asChild>
         <a href={data.contact.href}>{data.contact.label}</a>
       </Button>
-      <Button variant={plain ? "outline" : "secondary"} asChild>
+      <Button variant="secondary" asChild>
         <a href={hero.second.href}>
           {hero.second.label}
           <ArrowUpRightIcon data-icon="inline-end" />
@@ -439,7 +439,7 @@ function EditorialHero({ data = site }: { data?: Pick<EditorialSite, "contact" |
     return (
       <section
         aria-labelledby="hero-title"
-        className={`flex flex-col gap-10 ${centre ? "items-center text-center md:-mx-30" : ""} ${plain ? "min-h-108 md:min-h-160" : ""}`}
+        className={`flex flex-col gap-10 ${centre ? "items-center text-center md:-mx-30" : ""} ${plain ? "min-h-148 md:min-h-160" : ""}`}
       >
         <MediaSlot bleed fade={!plain} kind={hero.media.kind} src={hero.media.src} srcDark={hero.media.srcDark} alt={hero.media.alt} loading="eager" />
         {plain ? <div aria-hidden className="md:h-6" /> : <div aria-hidden className="h-52 md:h-88" />}
