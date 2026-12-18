@@ -18,7 +18,8 @@ import { useFluidHover } from "@/components/ui/use-fluid-hover"
 // own. The label quiet grey at the start of its top line and the change at
 // the end, green when it is good and red when it is bad (good or bad, not up
 // or down); the figure 16 at 500 under it, 4 apart, quiet grey until the tab
-// is chosen. The chosen tab sits on the card surface with a 1px border, a
+// is chosen. The chosen tab sits on the card surface with the raised edge
+// (a hairline in Day, none in Night, where the fill alone shows it), a
 // state, not a card. Give it a value.
 
 const sparkConfig = {
@@ -31,7 +32,9 @@ type StatCardChange = { value: string; direction: "up" | "down"; good?: "up" | "
 // and End too), the chosen tab takes Tab focus; one surface glides to the
 // chosen tab, 300 on the even curve; reduced motion: it jumps. Six equal
 // columns 8 apart; below 768 the row scrolls sideways, snapping to tabs,
-// with 4 inside its edge (given back by the margin) so a focus ring is not cut.
+// 4 above and below (given back by the margin) so a focus ring is not cut.
+// The row hangs 16 out on both sides (the tab's own padding), so the words
+// of the first tab sit on the page's edge, not the tab's.
 const StatCardTabsContext = React.createContext<{ value: string; choose: (value: string) => void } | null>(null)
 
 function StatCardTabs({
@@ -86,7 +89,7 @@ function StatCardTabs({
           tabs[next]?.scrollIntoView({ inline: "nearest", block: "nearest" })
         }}
         className={cn(
-          "relative -m-1 flex snap-x snap-mandatory scroll-p-1 gap-2 overflow-x-auto p-1 [scrollbar-width:none] md:m-0 md:grid md:snap-none md:grid-flow-col md:auto-cols-fr md:overflow-visible md:p-0",
+          "relative -mx-4 -my-1 flex snap-x snap-mandatory gap-2 overflow-x-auto py-1 [scrollbar-width:none] md:my-0 md:py-0 md:grid md:snap-none md:grid-flow-col md:auto-cols-fr md:overflow-visible md:p-0",
           className
         )}
         {...props}
@@ -94,7 +97,7 @@ function StatCardTabs({
         <span
           aria-hidden="true"
           data-fluid-mark="selected"
-          className="pointer-events-none absolute top-0 left-0 rounded-md border border-border bg-card opacity-0"
+          className="pointer-events-none absolute top-0 left-0 rounded-md border border-(--raised-edge) bg-card opacity-0"
         />
         {children}
       </div>
@@ -144,7 +147,7 @@ function StatCardTab({
         "group/stat-tab relative flex min-w-36 shrink-0 snap-start flex-col gap-1 rounded-md px-4 py-3 text-left text-sm md:min-w-0",
         // Until the row's script places its surface, the chosen tab draws the same
         // surface itself, so the first paint already shows the choice.
-        "in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:bg-card in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-1 in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-border in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-inset",
+        "in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:bg-card in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-1 in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-(--raised-edge) in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-inset",
         className
       )}
     >
@@ -160,7 +163,7 @@ function StatCardTab({
           </span>
         )}
       </span>
-      <span className="text-base font-medium text-muted-foreground tabular-nums group-aria-checked/stat-tab:text-foreground">
+      <span className="text-[length:var(--text-figure)] leading-(--text-figure--line-height) tracking-(--text-figure--letter-spacing) weight-display text-foreground tabular-nums">
         {value}
       </span>
     </button>
@@ -218,7 +221,7 @@ function StatCardBox({
         <CardTitle>{label}</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-1">
-        <p className="text-[length:var(--text-figure)] leading-(--text-figure--line-height) font-medium tabular-nums">{value}</p>
+        <p className="text-[length:var(--text-figure)] leading-(--text-figure--line-height) tracking-(--text-figure--letter-spacing) weight-display tabular-nums">{value}</p>
         {(change || caption) && (
           <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
             {change && (

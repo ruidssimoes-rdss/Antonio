@@ -83,7 +83,7 @@ const iconsCode = `import { PaletteIcon } from "@/components/icons"
 ${code.icons}`
 
 const elevationCode = `/* Flat */
-className="bg-card ring-1 ring-foreground/10"
+className="bg-card ring-1 ring-border"
 
 /* Paper */
 className="border border-popover-border bg-popover shadow-paper"
@@ -91,7 +91,7 @@ Day:   --paper-shadow: ${day["paper-shadow"]};
 Night: --paper-shadow: ${night["paper-shadow"]};
 
 /* Overlay, the Dialog, over the scrim */
-className="bg-popover ring-1 ring-foreground/10"
+className="bg-popover ring-1 ring-border"
 className="bg-scrim"
 Day:   --scrim: ${day.scrim};
 Night: --scrim: ${night.scrim};

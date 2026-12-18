@@ -209,7 +209,7 @@ function ReaderSearch({
           data-slot="reader-search"
           aria-label={labels.title}
           className={cn(
-            "bottom-16 left-1/2 z-50 w-120 max-w-[calc(100%-(--spacing(6)))] origin-bottom -translate-x-1/2 overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/10 transition-[opacity,scale] duration-quick ease-drum outline-none data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0",
+            "bottom-16 left-1/2 z-50 w-120 max-w-[calc(100%-(--spacing(6)))] origin-bottom -translate-x-1/2 overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-lg ring-1 ring-border transition-[opacity,scale] duration-quick ease-drum outline-none data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0",
             container ? "absolute" : "fixed"
           )}
         >

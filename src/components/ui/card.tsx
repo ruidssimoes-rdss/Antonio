@@ -14,8 +14,10 @@ import { cn } from "cn"
 // and default never look the same. Two slots: CardIcon, a muted tile at the header's end; CardMedia,
 // a picture inset inside the padding, its corners at 6.
 // look "section" has no box: a part of an app panel, on a thin full width
-// rule, the head 16 below it (title 13 at 500, a line under it 4 apart, an
-// action on the title's line), the body 16 under the head.
+// rule, the head 16 below it (title at the section step, 15 on 20 in an
+// app, at 500, a line under it 4 apart, an action on the title's line), the
+// body 16 under the head. A section that holds a framed thing (a Data
+// Table) drops its rule: rules divide, boxes contain, never both.
 // look "paper": a sheet of paper in the flow, on the surface
 // Popover Content uses (the popover fill, its edge and the paper shadow),
 // corners 12, padding 20 (a file's page in a preview).
@@ -78,9 +80,11 @@ function Card({
           }
         : { onClick, onDoubleClick, onKeyDown })}
       className={cn(
-        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card p-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(4)] data-[size=compact]:py-3",
+        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card p-(--card-spacing) text-sm text-card-foreground ring-1 ring-(--raised-edge) [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(4)] data-[size=compact]:py-3",
+        look === "default" && "shadow-(--raised-shadow)",
         look === "plain" && "overflow-visible rounded-none bg-transparent p-0 ring-0",
         look === "section" && "overflow-visible rounded-none border-t border-border bg-transparent p-0 pt-4 ring-0 [--card-spacing:--spacing(4)] data-[size=sm]:[--card-spacing:--spacing(4)]",
+        look === "section" && "has-[[data-slot=data-table]]:border-t-0 has-[[data-slot=data-table]]:pt-0 [&_[data-slot=card-title]]:text-[length:var(--text-section)] [&_[data-slot=card-title]]:leading-(--text-section--line-height) [&_[data-slot=card-title]]:tracking-(--text-section--letter-spacing)",
         look === "paper" && "border border-popover-border bg-popover text-popover-foreground shadow-paper ring-0",
         interactive && SELECTABLE,
         className

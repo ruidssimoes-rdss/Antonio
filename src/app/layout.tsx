@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { Inter, Geist_Mono } from "next/font/google"
+import { Geist_Mono } from "next/font/google"
+import localFont from "next/font/local"
 import { ThemeProvider } from "next-themes"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { pieces } from "@/app/library/pieces"
@@ -12,9 +13,14 @@ import { PageNavMark, SiteTransition } from "@/app/page-transition"
 import { SiteFrame, type SiteSection } from "@/app/site-shell"
 import "./globals.css"
 
-const inter = Inter({
+// Inter served from the site itself: the variable Latin file keeps its
+// optical size axis and every character set, so --font-features (open
+// digits, tailed l) reaches the page. A shared font host strips the sets.
+const inter = localFont({
   variable: "--font-sans",
-  subsets: ["latin"],
+  src: "../../public/fonts/InterVariable.woff2",
+  weight: "100 900",
+  display: "swap",
 })
 
 const geistMono = Geist_Mono({

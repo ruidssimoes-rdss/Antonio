@@ -312,7 +312,7 @@
     "site/patterns/settings"
    ],
    "requiresTokens": [],
-   "size": 1447,
+   "size": 1445,
    "synonyms": [
     "confirm",
     "are you sure",
@@ -1853,8 +1853,14 @@
     "site/patterns/settings",
     "site/shell"
    ],
-   "requiresTokens": [],
-   "size": 2811,
+   "requiresTokens": [
+    "--raised-edge",
+    "--raised-shadow",
+    "--text-section",
+    "--text-section--letter-spacing",
+    "--text-section--line-height"
+   ],
+   "size": 2986,
    "synonyms": [],
    "intents": [
     "group one thing on a surface with a title"
@@ -2087,7 +2093,7 @@
     "site/library"
    ],
    "requiresTokens": [],
-   "size": 2227,
+   "size": 2225,
    "synonyms": [
     "snippet",
     "pre"
@@ -2993,7 +2999,7 @@
     "site/shell"
    ],
    "requiresTokens": [],
-   "size": 1361,
+   "size": 1360,
    "synonyms": [
     "modal",
     "window"
@@ -3939,8 +3945,11 @@
     }
    ],
    "usedBy": [],
-   "requiresTokens": [],
-   "size": 2148,
+   "requiresTokens": [
+    "--field-ink",
+    "--foreground"
+   ],
+   "size": 2711,
    "synonyms": [],
    "added": {
     "date": "2026-12-07"
@@ -4008,8 +4017,10 @@
     }
    ],
    "usedBy": [],
-   "requiresTokens": [],
-   "size": 864,
+   "requiresTokens": [
+    "--raised-edge"
+   ],
+   "size": 985,
    "synonyms": [],
    "added": {
     "date": "2026-12-07"
@@ -5797,14 +5808,19 @@
     "--text-display--letter-spacing",
     "--text-display--line-height",
     "--text-heading",
+    "--text-heading--letter-spacing",
     "--text-heading--line-height",
     "--text-hero",
     "--text-hero--letter-spacing",
     "--text-hero--line-height",
     "--text-page-title",
-    "--text-page-title--line-height"
+    "--text-page-title--letter-spacing",
+    "--text-page-title--line-height",
+    "--text-section",
+    "--text-section--letter-spacing",
+    "--text-section--line-height"
    ],
-   "size": 3044,
+   "size": 3277,
    "synonyms": [],
    "intents": [
     "top of a page with title and actions"
@@ -6032,7 +6048,7 @@
     "--text-book-section--letter-spacing",
     "--text-book-section--line-height"
    ],
-   "size": 3211,
+   "size": 3207,
    "synonyms": [],
    "added": {
     "date": "2026-12-10",
@@ -7908,10 +7924,12 @@
    "requiresTokens": [
     "--chart-3",
     "--duration-move",
+    "--raised-edge",
     "--text-figure",
+    "--text-figure--letter-spacing",
     "--text-figure--line-height"
    ],
-   "size": 3552,
+   "size": 3656,
    "synonyms": [
     "kpi",
     "metric"
@@ -8484,15 +8502,18 @@
    ],
    "requiresTokens": [
     "--quiet-foreground",
+    "--text-body",
+    "--text-body--line-height",
     "--text-display",
     "--text-display--letter-spacing",
     "--text-display--line-height",
     "--text-figure",
+    "--text-figure--letter-spacing",
     "--text-figure--line-height",
     "--text-reading",
     "--text-reading--line-height"
    ],
-   "size": 1705,
+   "size": 2040,
    "synonyms": [
     "paragraph",
     "help text"

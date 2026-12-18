@@ -121,26 +121,48 @@ function TextPage() {
 }
 
 function HeadingsPage() {
+  const display = "truncate text-display weight-display"
+  const heading = "truncate text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-(--text-heading--letter-spacing) font-medium"
+  const section = "truncate text-[length:var(--text-section)] leading-(--text-section--line-height) tracking-(--text-section--letter-spacing) font-medium"
+  const lead = "text-[length:var(--text-lead)] leading-(--text-lead--line-height) tracking-(--text-lead--letter-spacing)"
   return (
-    <SpecPage title="Headings" intro="Five steps, all weight 500.">
-      <SpecSection title="Sizes">
+    <SpecPage title="Headings" intro="One ladder, two registers. Display at 400, heads at 500, one big jump at the top.">
+      <SpecSection title="In an app">
         <SpecList>
-          <SpecItem chips={["text-display-lg", { value: row("display-lg"), copy: false }]}>
-            <p className="truncate text-display-lg font-medium">Surf season</p>
-          </SpecItem>
           <SpecItem chips={["text-display", { value: row("display"), copy: false }]}>
-            <p className="truncate text-display font-medium">Surf season</p>
+            <p className={display}>Surf season</p>
           </SpecItem>
-          <SpecItem chips={["text-heading", { value: row("heading"), copy: false }]}>
-            <p className="truncate text-heading font-medium">Surf season</p>
+          <SpecItem chips={["text-page-title", { value: row("page-title"), copy: false }]}>
+            <p className={heading}>Surf season</p>
           </SpecItem>
           <SpecItem chips={['variant="title"', { value: row("title"), copy: false }]}>
             <p className="truncate text-base font-medium">Surf season</p>
           </SpecItem>
-          <SpecItem chips={["text-page-title", { value: row("page-title"), copy: false }]}>
-            <p className="truncate text-page-title font-medium">Surf season</p>
+          <SpecItem chips={["text-section", { value: row("section"), copy: false }]}>
+            <p className={section}>Surf season</p>
+          </SpecItem>
+          <SpecItem chips={["text-lead", { value: row("lead"), copy: false }]}>
+            <p className={lead}>Lessons for every level, from your first wave.</p>
           </SpecItem>
         </SpecList>
+      </SpecSection>
+      <SpecSection title="On a site">
+        <div data-register="site">
+          <SpecList>
+            <SpecItem chips={["text-display", { value: "36px/40px", copy: false }]}>
+              <p className={display}>Surf season</p>
+            </SpecItem>
+            <SpecItem chips={["text-section", { value: "24px/32px", copy: false }]}>
+              <p className={section}>Surf season</p>
+            </SpecItem>
+            <SpecItem chips={["text-lead", { value: "20px/28px", copy: false }]}>
+              <p className={lead}>Lessons for every level, from your first wave.</p>
+            </SpecItem>
+            <SpecItem chips={['variant="reading"', { value: "15px/24px", copy: false }]}>
+              <Text variant="reading">Small groups, a coach in the water with you, and boards for every size. Book a morning, we bring the rest.</Text>
+            </SpecItem>
+          </SpecList>
+        </div>
       </SpecSection>
       <SpecSection title="Above a heading">
         <SpecList>
@@ -148,7 +170,7 @@ function HeadingsPage() {
             <Text variant="eyebrow">December</Text>
           </SpecItem>
           <SpecItem chips={['tone="muted"']}>
-            <p className="text-heading font-medium">
+            <p className={heading}>
               Bookings <Text inline tone="muted">for all schools</Text>
             </p>
           </SpecItem>

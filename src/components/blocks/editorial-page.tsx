@@ -32,11 +32,11 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
 // Editorial page: a whole one-page site for a small business that takes
 // orders by message: a studio, a maker, a small shop. One Site Column, 440
 // wide, on the grammar of the portfolio: the logo and name, then FAQ and the
-// one contact action on a tray (Button Group look "tray") and the theme switch; a hero (media, display heading, a line, two
-// buttons and a reassurance line); a photo with its caption; the story; a
-// two-up gallery; how ordering works, a Peek Card that breaks out to 680;
-// an invitation tile; questions; and a one-line footer over a still
-// halftone band. Headings are two-tone: the claim in the text colour, the
+// one contact action on a tray (Button Group look "tray") and the theme switch; a hero (media, display heading, a line and two
+// buttons); a photo with its caption; the story; a two-up gallery; how
+// ordering works, a Peek Card in the column; an invitation tile;
+// questions; and a footer (brand and line, Contact and Find us, a still
+// halftone band, the year and Back to top). Headings are two-tone: the claim in the text colour, the
 // rest muted. Every picture is a Media Slot, empty until the owner fills it,
 // and every line describes what goes there. One data object feeds it all;
 // brand is the owner's colour, carried by the spheres. Nothing moves on load.
@@ -97,13 +97,12 @@ type EditorialSite = {
     // size. Left out, they stay in the column as they are.
     align?: "start" | "center"
     // The display heading: the claim, then the quiet rest, with one word in
-    // italic inside it.
+    // it accented in the brand colour.
     claim: string
     rest: [string, string, string]
     line: string
     second: { label: string; href: string }
-    reassurance: string
-    // Opening hours: given, the reassurance line carries a dot, green while
+    // Opening hours: given, a line under the buttons carries a dot, green while
     // open. days are 0 (Sunday) to 6, times "08:00" in the site's own time
     // zone; open and closed are the line's words for each.
     hours?: { days: number[]; from: string; to: string; timeZone: string; open: string; closed: string }
@@ -138,7 +137,6 @@ const site: EditorialSite = {
     rest: ["Then ", "who", " it is for."],
     line: "One or two sentences on how you work, where you are and what makes it yours. Short enough to read at a glance.",
     second: { label: "See the work", href: "#work" },
-    reassurance: "A short reassurance line: where you are, or how fast you reply.",
   },
   photo: { alt: "A photo of the place, the people or the work in progress.", caption: "A caption for the photo: what it shows, where or when." },
   story: {
@@ -241,7 +239,6 @@ const product: EditorialProduct = {
     rest: ["Then ", "who", " it is for."],
     line: "One or two sentences on how it works and what makes it yours. Short enough to read at a glance.",
     second: { label: "See how it works", href: "#how-it-works" },
-    reassurance: "A short reassurance line: free to try, or no card needed.",
   },
   screen: {
     alt: "A screen of the product.",
@@ -402,7 +399,7 @@ type HeroMedia = NonNullable<EditorialSite["hero"]["media"]>
 
 // media and align lay over the data's own: a page can take the full bleed
 // hero by handing it a picture, with the words left as they are.
-function EditorialHero({ data = site, media, align }: { data?: Pick<EditorialSite, "contact" | "hero">; media?: Partial<HeroMedia>; align?: "start" | "center" }) {
+function EditorialHero({ data = site, media, align }: { data?: Pick<EditorialSite, "contact" | "hero"> & { brand?: string }; media?: Partial<HeroMedia>; align?: "start" | "center" }) {
   const hero = media || align ? { ...data.hero, align: align ?? data.hero.align, media: { alt: "", ...data.hero.media, ...media } } : data.hero
   const plain = hero.media?.bleed === true && hero.media.fade === false
   const title = (
@@ -410,7 +407,7 @@ function EditorialHero({ data = site, media, align }: { data?: Pick<EditorialSit
       {hero.claim}{" "}
       <Text inline tone={plain ? undefined : "muted"}>
         {hero.rest[0]}
-        <Text inline italic>{hero.rest[1]}</Text>
+        <Text inline accent={data.brand}>{hero.rest[1]}</Text>
         {hero.rest[2]}
       </Text>
     </>
@@ -471,10 +468,12 @@ function EditorialHero({ data = site, media, align }: { data?: Pick<EditorialSit
         <PageHeaderTitle level={1} size="display" id="hero-title">{title}</PageHeaderTitle>
         <Text>{hero.line}</Text>
         <div className="flex flex-wrap gap-2">{actions}</div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          {hero.hours ? <OpenLine hours={hero.hours} /> : <Text variant="quiet">{hero.reassurance}</Text>}
-          {call}
-        </div>
+        {hero.hours || call ? (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            {hero.hours ? <OpenLine hours={hero.hours} /> : null}
+            {call}
+          </div>
+        ) : null}
       </div>
     </section>
   )
@@ -525,7 +524,7 @@ function EditorialHow({ data = site }: { data?: EditorialSite }) {
   return (
     <section aria-labelledby="how" className="flex flex-col gap-6">
       <TwoTone heading={how.heading} id="how" />
-      <PeekCard className="md:-mx-30">
+      <PeekCard>
         <PeekCardIntro>
           <BrandSphere color={data.brand} />
           <div className="flex flex-col gap-2">
@@ -591,32 +590,47 @@ function EditorialQuestions({ data = site }: { data?: Pick<EditorialSite, "quest
   )
 }
 
+// The footer: the brand and its line, then two hung columns (how to reach
+// the business, and where it is), the halftone band as a sign-off and a
+// last quiet row with the year and a way back to the top.
 function EditorialFooter({ data = site }: { data?: SiteChrome & Pick<EditorialSite, "footer"> }) {
   const { footer } = data
   return (
-    <footer className="flex flex-col gap-4">
+    <footer className="flex flex-col gap-10">
       <Separator />
-      <div className="flex flex-col justify-between gap-2 md:flex-row">
-        {data.wordmark ? (
-          <div className="flex flex-col gap-2">
-            <span aria-label={data.name} className="flex">{data.wordmark}</span>
-            <Text>{footer.line}</Text>
-          </div>
-        ) : (
-          <Text>
-            <Text inline variant="strong">{data.name}.</Text> {footer.line}
-          </Text>
-        )}
-        <nav aria-label={data.pages ? "Pages" : "Contact"} className="flex shrink-0 flex-wrap gap-3">
-          {footer.links.map((l) => (
-            <Text key={l.label}>
-              <Link href={l.href}>{l.label}</Link>
-            </Text>
-          ))}
-        </nav>
+      <div className="flex flex-col gap-3">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <Brand data={data} />
+        </div>
+        <Text variant="muted">{footer.line}</Text>
       </div>
-      <Text variant="quiet">{footer.address}</Text>
-      <HalftoneField seed={data.name} speed={0} className="mt-4 h-16 w-full" />
+      <div className="grid grid-cols-2 gap-6">
+        <nav aria-label={data.pages ? "Pages" : "Contact"} className="flex flex-col gap-3">
+          <Text variant="eyebrow">{data.pages ? "Pages" : "Contact"}</Text>
+          <div className="flex flex-col gap-2">
+            {footer.links.map((l) => (
+              <Text key={l.label}>
+                <Link href={l.href}>{l.label}</Link>
+              </Text>
+            ))}
+          </div>
+        </nav>
+        <div className="flex flex-col gap-3">
+          <Text variant="eyebrow">Find us</Text>
+          <Text>{footer.address}</Text>
+        </div>
+      </div>
+      <div className="flex flex-col gap-4">
+        <HalftoneField seed={data.name} speed={0} className="h-16 w-full" />
+        <div className="flex items-center justify-between gap-4">
+          <Text variant="quiet">
+            © {new Date().getFullYear()} {data.name}
+          </Text>
+          <Text variant="quiet">
+            <Link href="#">Back to top</Link>
+          </Text>
+        </div>
+      </div>
     </footer>
   )
 }
@@ -673,7 +687,7 @@ function EditorialPlans({ data = product }: { data?: Pick<EditorialProduct, "bra
   return (
     <section id="plans" aria-labelledby="plans-title" className="flex flex-col gap-6">
       <TwoTone heading={plans.heading} id="plans-title" />
-      <PeekCard className="md:-mx-30">
+      <PeekCard>
         <PeekCardIntro className="gap-6">
           <div className="flex">
             <SegmentedControl value={chosen} onValueChange={setChosen} aria-label="Plans">
@@ -870,7 +884,6 @@ const services: EditorialServices = {
     rest: ["Then ", "where", " you do it."],
     line: "One or two sentences on the work you take on, who it is for and why people trust you with it. Short enough to read at a glance.",
     second: { label: "See what we can do", href: "#what-we-can-do" },
-    reassurance: "A short reassurance line: when you are open, or how fast you reply.",
     hours: {
       days: [1, 2, 3, 4, 5],
       from: "08:00",
@@ -1179,7 +1192,7 @@ function EditorialEnquiry({
   return (
     <section id={data.contact?.href.startsWith("#") ? data.contact.href.slice(1) : "quote"} aria-labelledby={`${id}-title`} className="flex flex-col gap-6">
       <TwoTone heading={enquiry.heading} id={`${id}-title`} />
-      <PeekCard className="md:-mx-30">
+      <PeekCard>
         <PeekCardIntro className="gap-6" aria-live="polite">
           {state === "sent" ? (
             <>
@@ -1310,7 +1323,7 @@ function EditorialExamplesPage({ data = services }: { data?: EditorialServices }
             {page.claim}{" "}
             <Text inline tone="muted">
               {page.rest[0]}
-              <Text inline italic>{page.rest[1]}</Text>
+              <Text inline accent={data.brand}>{page.rest[1]}</Text>
               {page.rest[2]}
             </Text>
           </PageHeaderTitle>
@@ -1822,7 +1835,7 @@ function EditorialFeed({ data = feed, brand = site.brand, onSignup }: { data?: E
           {data.claim}{" "}
           <Text inline tone="muted">
             {data.rest[0]}
-            <Text inline italic>{data.rest[1]}</Text>
+            <Text inline accent={brand}>{data.rest[1]}</Text>
             {data.rest[2]}
           </Text>
         </PageHeaderTitle>

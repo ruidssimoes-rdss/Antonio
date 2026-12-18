@@ -161,6 +161,12 @@
 
 /* Tailwind has no theme namespace for durations, so the motion durations
    get their own utilities: duration-overlay, -quick, -leave, -move and -theme. */
+/* Display type and figures take the display weight (--weight-display, 400):
+   weight-display. */
+@utility weight-display {
+  font-weight: var(--weight-display);
+}
+
 @utility duration-overlay {
   --tw-duration: var(--duration-overlay);
   transition-duration: var(--duration-overlay);
@@ -186,34 +192,63 @@
   transition-duration: var(--duration-theme);
 }
 
-/* Type: a 13px small size and a 12px extra small, both on a 16px line. */
+/* Type: one accelerating ladder, small steps at the bottom where density
+   lives and one big jump at the top where the focal point lives. Every
+   line is a multiple of 4. Tracking tightens as size grows: +0.01em at
+   12, 0 at 13, -0.01em at 15 and 20, -0.015em at section and page title,
+   -0.02em at figures, -0.025em at display (the optical size axis already
+   tightens large Inter). Weights stay 400 and 500, by job: 500 for small
+   things that must hold their own (labels, names, section heads), 400 for
+   display and figures (--weight-display), so they read as type, not as
+   big labels. Two registers share these names: the app register (here)
+   and the site register ([data-register="site"], below), which a Site
+   Column sets so every piece inside it takes site proportions.
+   App ladder: meta 12/16, body 13/20 (controls keep 13 on 16 inside their
+   28), lead and section head 15/20, page title and heading 20/28, figure
+   28/32, display 32/36. */
 @theme {
   --text-xs: 12px;
   --text-xs--line-height: 16px;
+  --text-xs--letter-spacing: 0.01em;
   --text-sm: 13px;
   --text-sm--line-height: 16px;
+  /* Body: Text's own size, the body step on one line, 13 on 16; on a site
+     the reading step, 15 on 24. Controls stay on text-sm. */
+  --text-body: 13px;
+  --text-body--line-height: 16px;
+  /* Lead: the line under a headline. Section: a section's head inside a
+     page. Both 15 on 20 in the app; 20 on 28 and 24 on 32 on a site. */
+  --text-lead: 15px;
+  --text-lead--line-height: 20px;
+  --text-lead--letter-spacing: -0.01em;
+  --text-section: 15px;
+  --text-section--line-height: 20px;
+  --text-section--letter-spacing: -0.015em;
   /* Display steps: large figures, as Pricing's prices (32), and the Foundations "Aa" (40). */
   --text-display: 32px;
   --text-display--line-height: 36px;
-  --text-display--letter-spacing: -0.02em;
+  --text-display--letter-spacing: -0.025em;
   --text-hero: 56px;
   --text-hero--line-height: 60px;
   --text-hero--letter-spacing: -0.03em;
   --text-display-lg: 40px;
   --text-display-lg--line-height: 1;
-  /* Heading step: a title under an eyebrow, 18 on 24 (Page Header's title, size "heading"). */
-  --text-heading: 18px;
-  --text-heading--line-height: 24px;
-  /* Page title step: Page Header's title, 13 on the body's 16, weight 500
-     from the piece. */
-  --text-page-title: 13px;
-  --text-page-title--line-height: 16px;
-  /* Figure step: one large number, Text figure and Stat Card's value, 16 on
-     20. */
-  --text-figure: 16px;
-  --text-figure--line-height: 20px;
+  /* Heading step: a title under an eyebrow, 20 on 28 (Page Header's title, size "heading"; 24 on 32 on a site). */
+  --text-heading: 20px;
+  --text-heading--line-height: 28px;
+  --text-heading--letter-spacing: -0.015em;
+  /* Page title step: Page Header's title, 20 on 28, weight 500 from the
+     piece: the visible start of an app page. */
+  --text-page-title: 20px;
+  --text-page-title--line-height: 28px;
+  --text-page-title--letter-spacing: -0.015em;
+  /* Figure step: one large number, Text figure and Stat Card's value, 28 on
+     32 at the display weight (32 on 40 on a site). */
+  --text-figure: 28px;
+  --text-figure--line-height: 32px;
+  --text-figure--letter-spacing: -0.02em;
   /* Reading step: the body size on a taller line, for text of two lines or
-     more (Text variant reading). */
+     more (Text variant reading): 13 on 20, 15 on 24 on a site. */
   --text-reading: 13px;
   --text-reading--line-height: 20px;
   /* Book steps: text read for minutes at a time (lessons, long reads,
@@ -333,11 +368,15 @@
 /* Translucent greys: fills, hovers and borders are black (Day) or
    white (Night) at a set opacity, so they sit cleanly on any surface. Fill,
    hover, pressed: 6, 9, 12 percent in Day, 7, 11, 13 in Night; a
-   transparent control hovers at 6 and 11, presses at 9 and 13. Borders 6
-   and 7, the strong edge 15 and 17. Surfaces step up from the frame:
-   Day frame, page and panel #ffffff (the panel shows by its border), card #fcfcfc, popover #ffffff;
-   Night frame #0b0b0b (never pure black), page and panel #111111, card
-   #1b1b1b, popover #222222. Sunken wells: black 5 Day, 40 Night, with
+   transparent control hovers at 5 and 9; selected is one clear step up,
+   10 and 15. One hairline: --border, 8 in Day and 9 in Night, which every
+   edge token reads; the strong edge 15 and 17. Surfaces step up from the
+   frame, each step at least 0.03 apart in OKLCH lightness so a layer is
+   seen, not inferred from a line, and each box carries one signal (a
+   fill, an edge or a shadow, never two): Day frame #f5f5f5, page, panel,
+   card and popover #ffffff (a card shows by its edge); Night frame
+   #0a0a0a (never pure black), page and panel #111111, card #191919,
+   popover #222222. Sunken wells: black 5 Day, 40 Night, with
    --on-sunken for what sits in them. Primary hover and press: 80 and 70. Text: Day #202020, #646464, #707070; Night
    #efefef, #b4b4b4, #8a8a8a, each at 4.5:1 or more on its surfaces.
    Greys come from the antonio scale, neutral (light to dark), which lives in
@@ -374,9 +413,9 @@
    white), and so is the text on a dark fill; the neutral greys start at the
    first step above it.
    --sheet is App Shell's panel, the one surface inside the app: Day
-   white, #ffffff, lifted off the frame by --panel-shadow; Night #131313,
-   two steps above the #111111 page, so the panel reads as the raised
-   layer.
+   white, #ffffff, lifted off the frame by --panel-shadow; Night #111111,
+   the page, set off the #0a0a0a frame by the hairline and a faint top
+   light.
    --bubble-tint and --bubble-tint-hover are the Primary-tinted bubble.
    --quiet-foreground is a mark colour, never text: separators, chevrons,
    pins and other marks that need 3:1, not 4.5:1. Day #8e8e8e, Night
@@ -482,11 +521,69 @@
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='.14'/%3E%3C/svg%3E");
 }
 
+/* Registers, weights and intervals, the same in Day and Night.
+   --weight-display is the weight of display type and figures (400).
+   --font-features is Inter's character set for the whole page: open digits
+   (ss01) and a tailed l (cv05). It needs Inter served from the app itself;
+   where Inter comes from a shared font host the sets are stripped and the
+   stock letters show, nothing breaks.
+   Intervals name the spacing steps by job, so a register can change them in
+   one place: tight (label to value, picture to caption), near (heading to
+   its line), block (heading to content, a row of buttons), part (the parts
+   of one section) and section (section to section, one steady beat on a
+   site). App: 4, 8, 16, 24, 40. Site: 8, 16, 24, 40, 128. Classes read
+   them as gap-(--space-part). */
+:root {
+  --weight-display: 400;
+  --font-features: "ss01", "cv05";
+  --space-tight: 4px;
+  --space-near: 8px;
+  --space-block: 16px;
+  --space-part: 24px;
+  --space-section: 40px;
+}
+
+/* The site register: a Site Column sets it, and every piece inside takes a
+   site's proportions with no change of its own. Body 15 on 24 (about 60
+   characters in the 440 column), lead 20 on 28, section head and heading
+   24 on 32, figure 32 on 40, display 36 on 40 (30 on 36 on a phone). One
+   jump at the top: display is twice the section head. */
+[data-register="site"] {
+  --text-body: 15px;
+  --text-body--line-height: 24px;
+  --text-reading: 15px;
+  --text-reading--line-height: 24px;
+  --text-lead: 20px;
+  --text-lead--line-height: 28px;
+  --text-section: 24px;
+  --text-section--line-height: 32px;
+  --text-heading: 24px;
+  --text-heading--line-height: 32px;
+  --text-figure: 32px;
+  --text-figure--line-height: 40px;
+  --text-display: 30px;
+  --text-display--line-height: 36px;
+  --text-display--letter-spacing: -0.02em;
+  --space-tight: 8px;
+  --space-near: 16px;
+  --space-block: 24px;
+  --space-part: 40px;
+  --space-section: 128px;
+}
+
+@media (width >= 48rem) {
+  [data-register="site"] {
+    --text-display: 36px;
+    --text-display--line-height: 40px;
+    --text-display--letter-spacing: -0.02em;
+  }
+}
+
 :root,
 .light {
   --background: #ffffff;
   --foreground: #202020;
-  --card: #fcfcfc;
+  --card: #ffffff;
   --card-foreground: #202020;
   --sheet: #ffffff; /* the Day app panel, white like the page */
   --popover: #ffffff;
@@ -499,7 +596,7 @@
   --muted-foreground: #646464;
   --quiet-foreground: #8e8e8e;
   --mark: #202020; /* data marks drawn in steps of one ink: heat cells, matrix columns */
-  --accent: rgb(0 0 0 / 6%);
+  --accent: rgb(0 0 0 / 5%);
   --accent-foreground: #202020;
   --destructive: #d13415;
   --destructive-ink: #bc2f13;
@@ -510,11 +607,15 @@
   --info: oklch(0.54 0.147 250);
   --warning: #cc4e00;
   --cobalt: oklch(0.56 0.219 263);
-  --border: rgb(0 0 0 / 6%);
+  --border: rgb(0 0 0 / 8%);
+  /* Raised surfaces (cards, tiles) carry one signal: in Day an edge, the
+     one hairline, and no shadow; in Night a lighter fill and neither. */
+  --raised-edge: var(--border);
+  --raised-shadow: 0 0 #0000;
   --panel-edge: transparent;
   --panel-shadow: 0 0 0 1px rgb(0 0 0 / 4%), 0 1px 2px rgb(0 0 0 / 4%), 0 4px 16px -4px rgb(0 0 0 / 5%);
   --selection: oklch(from var(--cobalt) l c h / 18%);
-  --input: rgb(0 0 0 / 6%);
+  --input: var(--border);
   --ring: #202020;
   --field-focus: #8e8e8e;
   --halo: rgb(32 32 32 / 9%);
@@ -541,22 +642,22 @@
   --swatch-5: var(--chart-7);
   --radius: 0.375rem;
   --sidebar: var(--antonio-150); /* the Day frame behind the white panel */
-  --sidebar-hover: rgb(0 0 0 / 6%);
+  --sidebar-hover: rgb(0 0 0 / 5%);
   --sidebar-foreground: #202020;
   --sidebar-primary: #0d0d0d;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: rgb(0 0 0 / 9%);
+  --sidebar-accent: rgb(0 0 0 / 10%);
   --sidebar-accent-foreground: #202020;
-  --sidebar-border: rgb(0 0 0 / 6%);
+  --sidebar-border: var(--border);
   --sidebar-ring: #202020;
-  --selected: rgb(0 0 0 / 9%);
+  --selected: rgb(0 0 0 / 10%);
   --tooltip: #ffffff;
   --tooltip-foreground: #202020;
-  --tooltip-border: rgb(0 0 0 / 6%);
+  --tooltip-border: var(--border);
   --track: rgb(0 0 0 / 6%);
-  --popover-border: rgb(0 0 0 / 6%);
-  --popover-accent: rgb(0 0 0 / 6%);
-  --popover-selected: rgb(0 0 0 / 9%);
+  --popover-border: var(--border);
+  --popover-accent: rgb(0 0 0 / 5%);
+  --popover-selected: rgb(0 0 0 / 10%);
   --paper-shadow: 0 1px 2px rgb(32 32 32 / 6%), 0 10px 28px -8px rgb(32 32 32 / 16%);
   --thumb-shadow: 0 0 0 0.5px rgb(25 25 25 / 10%), 0 1px 2px rgb(25 25 25 / 12%), 0 3px 8px rgb(25 25 25 / 10%);
   --range: #0d0d0d;
@@ -592,9 +693,9 @@
 .dark {
   --background: #111111;
   --foreground: #efefef;
-  --card: #1b1b1b;
+  --card: #191919;
   --card-foreground: #efefef;
-  --sheet: #131313;
+  --sheet: #111111;
   --popover: #222222;
   --popover-foreground: #efefef;
   --primary: #efefef;
@@ -605,7 +706,7 @@
   --muted-foreground: #b4b4b4;
   --quiet-foreground: #6f6f6f;
   --mark: #efefef;
-  --accent: rgb(255 255 255 / 11%);
+  --accent: rgb(255 255 255 / 9%);
   --accent-foreground: #efefef;
   --destructive: #e54d2e;
   --destructive-ink: #ec6143;
@@ -616,11 +717,13 @@
   --info: oklch(0.704 0.115 250);
   --warning: #f76b15;
   --cobalt: oklch(0.70 0.15 263);
-  --border: rgb(255 255 255 / 7%);
-  --panel-edge: rgb(255 255 255 / 7%);
+  --border: rgb(255 255 255 / 9%);
+  --raised-edge: transparent;
+  --raised-shadow: 0 0 #0000;
+  --panel-edge: var(--border);
   --panel-shadow: inset 0 1px 0 rgb(255 255 255 / 4%), 0 0 0 1px rgb(17 17 17 / 40%);
   --selection: rgb(17 89 250 / 45%);
-  --input: rgb(255 255 255 / 7%);
+  --input: var(--border);
   --ring: #efefef;
   --field-focus: #747575;
   --halo: rgb(239 239 239 / 9%);
@@ -645,23 +748,23 @@
   --swatch-3: var(--chart-4);
   --swatch-4: var(--chart-6);
   --swatch-5: var(--chart-7);
-  --sidebar: #0b0b0b;
-  --sidebar-hover: rgb(255 255 255 / 11%);
+  --sidebar: #0a0a0a;
+  --sidebar-hover: rgb(255 255 255 / 9%);
   --sidebar-foreground: #efefef;
   --sidebar-primary: #efefef;
   --sidebar-primary-foreground: #111111;
-  --sidebar-accent: rgb(255 255 255 / 13%);
+  --sidebar-accent: rgb(255 255 255 / 15%);
   --sidebar-accent-foreground: #efefef;
-  --sidebar-border: rgb(255 255 255 / 7%);
+  --sidebar-border: var(--border);
   --sidebar-ring: #efefef;
-  --selected: rgb(255 255 255 / 13%);
+  --selected: rgb(255 255 255 / 15%);
   --tooltip: #222222;
   --tooltip-foreground: #efefef;
-  --tooltip-border: rgb(255 255 255 / 7%);
+  --tooltip-border: var(--border);
   --track: rgb(255 255 255 / 7%);
-  --popover-border: rgb(255 255 255 / 7%);
-  --popover-accent: rgb(255 255 255 / 11%);
-  --popover-selected: rgb(255 255 255 / 13%);
+  --popover-border: var(--border);
+  --popover-accent: rgb(255 255 255 / 9%);
+  --popover-selected: rgb(255 255 255 / 15%);
   --paper-shadow: 0 1px 2px rgb(5 5 5 / 40%), 0 12px 32px -8px rgb(5 5 5 / 70%);
   --thumb-shadow: 0 0 0 0.5px rgb(5 5 5 / 50%), 0 1px 2px rgb(5 5 5 / 50%), 0 3px 8px rgb(5 5 5 / 45%);
   --range: #cccccc;
@@ -763,6 +866,14 @@
   }
   html {
     @apply font-sans;
+    font-feature-settings: var(--font-features);
+  }
+  /* Headings balance their lines; paragraphs avoid a lone last word. */
+  :where(h1, h2, h3, h4) {
+    text-wrap: balance;
+  }
+  :where(p) {
+    text-wrap: pretty;
   }
   ::selection {
     background-color: var(--selection);

@@ -8,6 +8,9 @@ import { cn } from "cn"
 // spacing and breakouts together, so a line holds the same words and the
 // page keeps its shape, only a little larger. grow={false} keeps it at 440.
 // The column is its own layer, so a full bleed picture can sit behind it.
+// It sets the site register (data-register="site"): every piece inside
+// takes a site's type and spacing (body 15 on 24, section heads 24, display
+// 36) from the same tokens, with no change of its own.
 
 function SiteColumn({
   grow = true,
@@ -17,6 +20,7 @@ function SiteColumn({
   return (
     <div
       data-slot="site-column"
+      data-register="site"
       className={cn("isolate mx-auto flex w-full max-w-122 flex-col px-6", grow && "min-[1680px]:[zoom:1.125]", className)}
       {...props}
     />

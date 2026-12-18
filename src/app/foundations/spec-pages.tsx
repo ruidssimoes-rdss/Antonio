@@ -79,7 +79,7 @@ function Pair({ text, on, tint, kind }: { text: string; on: string; tint?: numbe
   return (
     <span
       aria-hidden="true"
-      className="grid size-8 shrink-0 place-items-center rounded-md text-sm font-medium ring-1 ring-foreground/10 ring-inset"
+      className="grid size-8 shrink-0 place-items-center rounded-md text-sm font-medium ring-1 ring-border ring-inset"
       style={{ background: surface, color: `var(--${text})` }}
     >
       {kind === "edge" ? <span className="size-3.5 rounded-xs border-2" style={{ borderColor: `var(--${text})` }} /> : "Aa"}
@@ -150,6 +150,15 @@ const spacing: { step: string; job: string }[] = [
   { step: "16", job: "Around sections" },
 ]
 
+// Intervals: the steps by job, app then site (bars at a quarter scale).
+const intervals = [
+  { name: "tight", app: 4, site: 8, job: "Label to value, picture to caption" },
+  { name: "near", app: 8, site: 16, job: "Heading to its line" },
+  { name: "block", app: 16, site: 24, job: "Heading to content, a row of buttons" },
+  { name: "part", app: 24, site: 40, job: "Parts of one section" },
+  { name: "section", app: 40, site: 128, job: "Section to section" },
+]
+
 function SpacingPage() {
   return (
     <SpecPage title="Spacing" intro="4px steps. The class number times 4.">
@@ -170,9 +179,26 @@ function SpacingPage() {
           ))}
         </SpecList>
       </SpecSection>
+      <SpecSection title="Intervals">
+        <SpecList>
+          {intervals.map(({ name, app, site, job }) => (
+            <SpecItem key={name} chips={[`gap-(--space-${name})`, { value: `${app} / ${site}px`, copy: false }]}>
+              <div className="flex items-center gap-4">
+                <span aria-hidden="true" className="flex w-40 shrink-0 items-center gap-1">
+                  <span className="h-4 rounded-xs bg-cobalt-subtle ring-1 ring-cobalt-border ring-inset" style={{ width: `${app / 4}px` }} />
+                  <span className="h-4 rounded-xs bg-cobalt-subtle ring-1 ring-cobalt-border ring-inset" style={{ width: `${site / 4}px` }} />
+                </span>
+                <span className="truncate text-sm">{job}</span>
+              </div>
+            </SpecItem>
+          ))}
+        </SpecList>
+      </SpecSection>
       <SpecRules
         items={[
           "Use a scale step, never a value between. If nothing fits, pick a different step, not a new one.",
+          "Name the gap by its job. An interval holds the step for an app and for a site, so one class reads right in both.",
+          "A site page keeps one steady beat, sections 128 apart; its shape comes from widths and pictures, not from changing gaps.",
           "Space comes from the parent. gap on the container, no margins on children.",
           "Pad once. Content inside a card adds no padding.",
           "Related items sit closer. When in doubt, one step down inside, one step up outside.",
