@@ -384,44 +384,68 @@ function EditorialHeader({ data = site }: { data?: SiteChrome }) {
 
 function EditorialHero({ data = site }: { data?: Pick<EditorialSite, "contact" | "hero"> }) {
   const { hero } = data
+  const title = (
+    <>
+      {hero.claim}{" "}
+      <Text inline tone="muted">
+        {hero.rest[0]}
+        <Text inline italic>{hero.rest[1]}</Text>
+        {hero.rest[2]}
+      </Text>
+    </>
+  )
+  const actions = (
+    <>
+      <Button asChild>
+        <a href={data.contact.href}>{data.contact.label}</a>
+      </Button>
+      <Button variant="secondary" asChild>
+        <a href={hero.second.href}>
+          {hero.second.label}
+          <ArrowUpRightIcon data-icon="inline-end" />
+        </a>
+      </Button>
+    </>
+  )
+  const call = hero.call ? (
+    <Text variant="quiet">
+      <Link href={hero.call.href}>{hero.call.label}</Link>
+    </Text>
+  ) : null
+
+  // Full bleed: the picture runs the window's width behind the header and
+  // the words answer it, centred at the hero size in the 680 measure.
+  if (hero.media?.bleed)
+    return (
+      <section aria-labelledby="hero-title" className="flex flex-col items-center gap-10 text-center md:-mx-30">
+        <MediaSlot bleed kind={hero.media.kind} src={hero.media.src} alt={hero.media.alt} loading="eager" />
+        <div aria-hidden className="h-52 md:h-88" />
+        <div className="flex flex-col items-center gap-6">
+          <PageHeaderTitle level={1} size="hero" id="hero-title">{title}</PageHeaderTitle>
+          <div className="max-w-110">
+            <Text>{hero.line}</Text>
+          </div>
+          <div className="flex flex-wrap justify-center gap-2">{actions}</div>
+          {hero.hours || call ? (
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+              {hero.hours ? <OpenLine hours={hero.hours} /> : null}
+              {call}
+            </div>
+          ) : null}
+        </div>
+      </section>
+    )
+
   return (
     <section aria-labelledby="hero-title" className="flex flex-col gap-10">
-      {hero.media?.bleed ? (
-        <>
-          <MediaSlot bleed kind={hero.media.kind} src={hero.media.src} alt={hero.media.alt} loading="eager" />
-          <div aria-hidden className="h-52 md:h-88" />
-        </>
-      ) : (
-        <MediaSlot ratio="16:9" kind={hero.media?.kind} src={hero.media?.src} alt={hero.media?.alt} loading="eager" />
-      )}
+      <MediaSlot ratio="16:9" kind={hero.media?.kind} src={hero.media?.src} alt={hero.media?.alt} loading="eager" />
       <div className="flex flex-col gap-6">
-        <PageHeaderTitle level={1} size="display" id="hero-title">
-          {hero.claim}{" "}
-          <Text inline tone="muted">
-            {hero.rest[0]}
-            <Text inline italic>{hero.rest[1]}</Text>
-            {hero.rest[2]}
-          </Text>
-        </PageHeaderTitle>
+        <PageHeaderTitle level={1} size="display" id="hero-title">{title}</PageHeaderTitle>
         <Text>{hero.line}</Text>
-        <div className="flex flex-wrap gap-2">
-          <Button asChild>
-          <a href={data.contact.href}>{data.contact.label}</a>
-        </Button>
-          <Button variant="secondary" asChild>
-          <a href={hero.second.href}>
-            {hero.second.label}
-            <ArrowUpRightIcon data-icon="inline-end" />
-          </a>
-        </Button>
-        </div>
+        <div className="flex flex-wrap gap-2">{actions}</div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {hero.hours ? <OpenLine hours={hero.hours} /> : <Text variant="quiet">{hero.reassurance}</Text>}
-          {hero.call ? (
-            <Text variant="quiet">
-              <Link href={hero.call.href}>{hero.call.label}</Link>
-            </Text>
-          ) : null}
+          {call}
         </div>
       </div>
     </section>

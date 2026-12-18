@@ -6053,7 +6053,7 @@
     },
     {
      "name": "size",
-     "type": "\"default\" | \"heading\" | \"display\"",
+     "type": "\"default\" | \"heading\" | \"display\" | \"hero\"",
      "required": false,
      "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
