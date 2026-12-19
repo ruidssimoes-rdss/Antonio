@@ -4,7 +4,7 @@
   "title": "Alert Dialog",
   "description": "A modal that asks for a yes or no before something important happens.",
   "dependencies": [
-    "@base-ui/react@^1.9.0",
+    "@base-ui/react@^1.10.0",
     "cn@^0.5.2"
   ],
   "registryDependencies": [

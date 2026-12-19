@@ -110,7 +110,7 @@
       "title": "Accordion",
       "description": "A stack of headings that each open to show more text.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -151,7 +151,7 @@
       "title": "Activity Calendar",
       "description": "Days of activity as a heat map of squares: weeks left to right, four levels and today ringed.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -171,7 +171,7 @@
       "title": "Alert Dialog",
       "description": "A modal that asks for a yes or no before something important happens.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -317,7 +317,7 @@
       "title": "Attachment",
       "description": "A file tile with an icon, name, details and actions, in five upload states.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
         "cn@^0.5.2"
       ],
@@ -338,7 +338,7 @@
       "type": "registry:ui",
       "title": "autocomplete",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -362,7 +362,7 @@
       "title": "Avatar",
       "description": "A round picture or initials that stand for a person.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "files": [
@@ -379,7 +379,7 @@
       "title": "Badge",
       "description": "A short status or label next to something else.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
         "cn@^0.5.2"
       ],
@@ -452,7 +452,7 @@
       "title": "Breadcrumb",
       "description": "A trail of links that shows where a page sits and how to go back up.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -474,7 +474,7 @@
       "title": "Bubble",
       "description": "A chat message bubble in seven kinds, aligned to either side.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
         "cn@^0.5.2"
       ],
@@ -492,7 +492,7 @@
       "title": "Button Group",
       "description": "Buttons joined into one control, side by side or stacked.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
         "cn@^0.5.2"
       ],
@@ -513,7 +513,7 @@
       "title": "Button",
       "description": "Starts an action. Five kinds, four sizes (20px to 32px), a chip and an icon only form.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
         "cn@^0.5.2"
       ],
@@ -613,7 +613,7 @@
       "title": "Checkbox",
       "description": "Turns one option on or off in a list or form.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -655,7 +655,7 @@
       "title": "Collapsible",
       "description": "A section people can open and close to show or hide extra content.",
       "dependencies": [
-        "@base-ui/react@^1.9.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "@antonio/as-child"
@@ -674,7 +674,7 @@
       "title": "Combobox",
       "description": "A text field that filters a list as people type, for picking one or several options.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -726,7 +726,7 @@
       "title": "Confirm Popover",
       "description": "A small ask next to a delete button, with Cancel and a destructive button. Focus starts on Cancel.",
       "dependencies": [
-        "@base-ui/react@^1.9.0"
+        "@base-ui/react@^1.10.0"
       ],
       "registryDependencies": [
         "@antonio/button",
@@ -746,7 +746,7 @@
       "title": "Context Menu",
       "description": "A menu that opens on right click or long press over an area.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -770,7 +770,7 @@
       "title": "Context Meter",
       "description": "How full an AI model's context window is, split into what fills it, with a compact ring for toolbars.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -960,7 +960,7 @@
       "title": "Dialog",
       "description": "A window over the page, for a short task.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -999,7 +999,7 @@
       "type": "registry:ui",
       "title": "direction",
       "dependencies": [
-        "@base-ui/react@^1.9.0"
+        "@base-ui/react@^1.10.0"
       ],
       "files": [
         {
@@ -1038,7 +1038,7 @@
       "title": "Drawer",
       "description": "A sheet that rises from the bottom of the screen on touch and swipes down to close.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -1059,7 +1059,7 @@
       "title": "Menu",
       "description": "A list of actions that opens from a button.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -1231,7 +1231,7 @@
       "title": "Form",
       "description": "A form in fieldsets with legends, help text, errors shown on submit, and its actions.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "files": [
@@ -1326,7 +1326,7 @@
       "title": "Hover Card",
       "description": "A small card of extra detail that appears when the pointer rests on a link or button.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -1384,7 +1384,7 @@
       "type": "registry:ui",
       "title": "inline-select",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -1453,7 +1453,7 @@
       "title": "Input",
       "description": "A single line text field.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "files": [
@@ -1470,7 +1470,7 @@
       "title": "Inspector",
       "description": "A record's properties in two columns, each value edited where it sits: text, a choice or a date.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2",
         "date-fns@^4.4.0"
       ],
@@ -1520,7 +1520,7 @@
       "title": "Item",
       "description": "A row with optional media, a title, a description and actions.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
         "cn@^0.5.2"
       ],
@@ -1574,7 +1574,7 @@
       "title": "Lightbox",
       "description": "An image or a document page at full size, with a caption and Previous and Next.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -1596,7 +1596,7 @@
       "title": "Link",
       "description": "A styled anchor: inline in text, standalone with an arrow, or external with its own icon.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -1638,7 +1638,7 @@
       "title": "Marker",
       "description": "A system note in a conversation or feed, full width and quiet: who joined, what is loading, where a day starts.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
         "cn@^0.5.2"
       ],
@@ -1674,7 +1674,7 @@
       "type": "registry:ui",
       "title": "menubar",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -1734,7 +1734,7 @@
       "title": "Meter",
       "description": "How much of a known amount is used, like storage or a quota, with tones at high use.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "files": [
@@ -1769,7 +1769,7 @@
       "title": "Nav Item",
       "description": "A link in a side list, with an optional icon, count and nested links.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -1789,7 +1789,7 @@
       "title": "Navigation Menu",
       "description": "A row of top level links where some open a panel of further links.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
         "cn@^0.5.2"
       ],
@@ -1856,7 +1856,7 @@
       "title": "Number Field",
       "description": "A field for numbers with steppers, limits, steps and an optional currency or percent sign.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -2068,7 +2068,7 @@
       "title": "Popover",
       "description": "A small panel that opens next to a button and stays open until dismissed.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -2091,7 +2091,7 @@
       "title": "Progress",
       "description": "A bar that shows how far a task has got.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "files": [
@@ -2187,7 +2187,7 @@
       "title": "Radio Group",
       "description": "A set of options where only one can be picked.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "files": [
@@ -2204,7 +2204,7 @@
       "title": "Rating",
       "description": "Five marks to give a score, or to show one read only, halves included.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -2224,7 +2224,7 @@
       "title": "Reader",
       "description": "The parts around and inside a long read: an opener, sections, a quiet table, what comes next, and search with the contents.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -2320,7 +2320,7 @@
       "title": "Scroll Area",
       "description": "A box with its own scrollbar for content taller or wider than the space.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -2422,7 +2422,7 @@
       "title": "Select",
       "description": "Picks one value from a short list.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -2447,7 +2447,7 @@
       "title": "Separator",
       "description": "A thin line that divides content, across or upright, with an optional label on the line.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "files": [
@@ -2464,7 +2464,7 @@
       "title": "Sheet",
       "description": "A panel that slides in from an edge of the screen over the page.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -2508,7 +2508,7 @@
       "title": "Sidebar",
       "description": "The main side navigation for an app, with a header, menu groups and a footer. It can collapse.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
         "cn@^0.5.2"
       ],
@@ -2570,7 +2570,7 @@
       "title": "Slider",
       "description": "A track with one or more handles for picking a value or a range.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -2748,7 +2748,7 @@
       "title": "Switch",
       "description": "Turns a setting on or off, straight away.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -2788,7 +2788,7 @@
       "title": "Tabs",
       "description": "Switches between views of the same thing, in place.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
         "cn@^0.5.2"
       ],
@@ -2942,7 +2942,7 @@
       "title": "Toast",
       "description": "A short message that appears in a corner after an action, then goes away on its own.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -2967,7 +2967,7 @@
       "title": "Toggle Group",
       "description": "A row of on and off buttons where several can be on, like formatting or filters.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
         "cn@^0.5.2"
       ],
@@ -2990,7 +2990,7 @@
       "title": "Toggle",
       "description": "A button that stays pressed or unpressed, for turning one option on or off.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
         "cn@^0.5.2"
       ],
@@ -3008,7 +3008,7 @@
       "title": "Toolbar",
       "description": "A row of buttons, toggles and menus with one Tab stop and arrow keys between them, or a dock that grows under the pointer.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
@@ -3030,7 +3030,7 @@
       "title": "Tooltip",
       "description": "A small label that appears on hover or focus to explain a control.",
       "dependencies": [
-        "@base-ui/react@^1.9.0",
+        "@base-ui/react@^1.10.0",
         "cn@^0.5.2"
       ],
       "registryDependencies": [

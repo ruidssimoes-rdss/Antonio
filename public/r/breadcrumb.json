@@ -4,7 +4,7 @@
   "title": "Breadcrumb",
   "description": "A trail of links that shows where a page sits and how to go back up.",
   "dependencies": [
-    "@base-ui/react@^1.9.0",
+    "@base-ui/react@^1.10.0",
     "cn@^0.5.2"
   ],
   "registryDependencies": [

@@ -4,7 +4,7 @@
   "title": "Confirm Popover",
   "description": "A small ask next to a delete button, with Cancel and a destructive button. Focus starts on Cancel.",
   "dependencies": [
-    "@base-ui/react@^1.9.0"
+    "@base-ui/react@^1.10.0"
   ],
   "registryDependencies": [
     "@antonio/button",

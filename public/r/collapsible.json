@@ -4,7 +4,7 @@
   "title": "Collapsible",
   "description": "A section people can open and close to show or hide extra content.",
   "dependencies": [
-    "@base-ui/react@^1.9.0"
+    "@base-ui/react@^1.10.0"
   ],
   "registryDependencies": [
     "@antonio/as-child"
