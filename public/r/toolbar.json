@@ -4,7 +4,7 @@
   "title": "Toolbar",
   "description": "A row of buttons, toggles and menus with one Tab stop and arrow keys between them, or a dock that grows under the pointer.",
   "dependencies": [
-    "@base-ui/react@^1.9.0",
+    "@base-ui/react@^1.10.0",
     "cn@^0.5.2"
   ],
   "registryDependencies": [
@@ -22,6 +22,6 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "4.0.0"
+    "release": "4.0.1"
   }
 }

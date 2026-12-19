@@ -4,7 +4,7 @@
   "title": "Popover",
   "description": "A small panel that opens next to a button and stays open until dismissed.",
   "dependencies": [
-    "@base-ui/react@^1.9.0",
+    "@base-ui/react@^1.10.0",
     "cn@^0.5.2"
   ],
   "registryDependencies": [
@@ -23,8 +23,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "4.0.0",
+    "release": "4.0.1",
     "changes": [
+      {
+        "date": "2026-12-19",
+        "version": "4.0.1",
+        "kind": "Fixed",
+        "text": "now on Base UI `1.10.0`, with steadier focus in open popups, popups that flip to the roomier side, and fewer hydration warnings. Run `npx antonio-ui update` to pick it up."
+      },
       {
         "date": "2026-12-06",
         "version": "3.1.0",

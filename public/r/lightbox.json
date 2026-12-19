@@ -4,7 +4,7 @@
   "title": "Lightbox",
   "description": "An image or a document page at full size, with a caption and Previous and Next.",
   "dependencies": [
-    "@base-ui/react@^1.9.0",
+    "@base-ui/react@^1.10.0",
     "cn@^0.5.2"
   ],
   "registryDependencies": [
@@ -22,6 +22,6 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "4.0.0"
+    "release": "4.0.1"
   }
 }

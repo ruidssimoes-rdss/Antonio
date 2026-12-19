@@ -4,7 +4,7 @@
   "title": "Badge",
   "description": "A short status or label next to something else.",
   "dependencies": [
-    "@base-ui/react@^1.9.0",
+    "@base-ui/react@^1.10.0",
     "class-variance-authority@^0.7.1",
     "cn@^0.5.2"
   ],
@@ -21,7 +21,7 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "4.0.0",
+    "release": "4.0.1",
     "changes": [
       {
         "date": "2026-12-12",
