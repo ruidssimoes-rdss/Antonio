@@ -16,7 +16,7 @@ test("check finds every kind of drift and exits 1", () => {
   assert.equal(run.status, 1)
   const report = JSON.parse(run.stdout)
   const rules = new Set(report.findings.map((f) => f.rule))
-  for (const rule of ["colour", "value", "size", "spacing", "motion", "weight", "icons", "dashes", "theme", "edited", "app-colours", "boxes", "actions", "metrics", "columns", "edit-in-rows", "empty-cells", "top-row", "panel-title"]) {
+  for (const rule of ["colour", "value", "size", "spacing", "motion", "weight", "icons", "dashes", "theme", "edited", "app-colours", "boxes", "actions", "metrics", "columns", "edit-in-rows", "empty-cells", "top-row", "panel-title", "display", "ladder", "display-weight", "muted-name", "two-signals"]) {
     assert.ok(rules.has(rule), `no ${rule} finding`)
   }
   assert.ok(report.composition, "the composition rules did not run")
