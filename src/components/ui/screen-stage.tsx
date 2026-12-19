@@ -26,6 +26,13 @@ import { ArrowUpRightIcon } from "@/components/icons"
 // outside (in globals.css), since the bar already says which one it is.
 // Screen Stage Bar is that bar on its own, a resting link to a project (the
 // next project at the foot of a case study).
+// look "window" drops the stage: the screen itself fills the width, at its
+// own proportions, in a hairline frame with 12 corners at the top, cropped
+// flat at the foot by a hairline (16:9 of it shows), the way a site shows
+// its product right under the hero, often wider than the column. It keeps
+// src and srcDark; offset and scale do not apply.
+// Under 768px the window turns 4:3 and the screen keeps a readable size,
+// 170% of the width, so it runs off the end like a window you look into.
 
 const designWidth = { square: 440, wide: 920 } as const
 const defaultScale = { square: 0.5, wide: 0.75 } as const
@@ -43,6 +50,7 @@ type ScreenStageProps = Omit<React.ComponentProps<"div">, "title"> & {
   offset?: [number, number]
   href?: string
   title?: string
+  look?: "stage" | "window"
 }
 
 // One picture of the screen. A picture that does not load (not added to the
@@ -79,9 +87,24 @@ function ScreenStage({
   offset = [32, 32],
   href,
   title,
+  look = "stage",
   className,
   ...props
 }: ScreenStageProps) {
+  if (look === "window") {
+    return (
+      <div data-slot="screen-stage" data-look={look} className={cn("w-full", className)} {...props}>
+        <div
+          className="relative aspect-4/3 w-full overflow-hidden rounded-t-xl border border-border bg-background md:aspect-video"
+        >
+          <span className="absolute inset-y-0 left-0 w-[170%] md:w-full">
+            {src && <Screen src={src} alt={alt} className={cn("block", srcDark && "dark:hidden")} />}
+            {src && srcDark && <Screen src={srcDark} alt={alt} className="hidden dark:block" />}
+          </span>
+        </div>
+      </div>
+    )
+  }
   const width = designWidth[shape]
   const s = scale ?? defaultScale[shape]
   const screen = {

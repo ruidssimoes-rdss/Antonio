@@ -4091,6 +4091,7 @@
     "ScreenStage": [
       "alt",
       "href",
+      "look",
       "offset",
       "scale",
       "screenHeight",
@@ -4493,6 +4494,16 @@
   "site-column.tsx": {
     "SiteColumn": [
       "grow"
+    ]
+  },
+  "site-panels.tsx": {
+    "SitePanel": [
+      "chosen"
+    ],
+    "SitePanelFoot": [],
+    "SitePanels": [
+      "columns",
+      "look"
     ]
   },
   "skeleton.tsx": {

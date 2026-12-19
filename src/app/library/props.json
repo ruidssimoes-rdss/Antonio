@@ -7546,6 +7546,13 @@
      "type": "string",
      "required": false,
      "description": "The title."
+    },
+    {
+     "name": "look",
+     "type": "\"stage\" | \"window\"",
+     "required": false,
+     "description": "",
+     "default": "\"stage\""
     }
    ],
    "also": "ComponentProps<\"div\"> (without title)"
@@ -8611,6 +8618,46 @@
      "default": "true"
     }
    ],
+   "also": "<div>"
+  }
+ ],
+ "site-panels": [
+  {
+   "name": "SitePanels",
+   "props": [
+    {
+     "name": "look",
+     "type": "\"frame\" | \"rules\"",
+     "required": false,
+     "description": "",
+     "default": "\"frame\""
+    },
+    {
+     "name": "columns",
+     "type": "keyof typeof columns",
+     "required": false,
+     "description": "",
+     "default": "3"
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "SitePanel",
+   "props": [
+    {
+     "name": "chosen",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "SitePanelFoot",
+   "props": [],
    "also": "<div>"
   }
  ],

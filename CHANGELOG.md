@@ -2,6 +2,19 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 4.3.0
+
+19 December 2026
+
+### New
+
+- **Editorial page**: a fuller product home (state `fuller`). The hero opens on the brand's sphere, the product's screen runs `680px` wide right under it, what the product does sits two up with a mark on a small tile for each, the ways in are rows in one frame with an action at the end of each, and plans sit side by side at `680px` between two hairlines, the one to look at first on the muted fill. Each part is exported: `EditorialWideScreen`, `EditorialTools`, `EditorialWays`, `EditorialPricing`, and the whole page as `EditorialProductFuller`.
+
+### Updated
+
+- **Screen Stage**: `look="window"` shows the screen itself in a hairline frame, cut flat at its foot, `16:9` from `768px` and `4:3` on a phone, where the screen keeps a readable size and runs off the end.
+- **Editorial Hero**: `mark` puts the brand's sphere over the words in place of the picture.
+
 ## 4.2.0
 
 19 December 2026

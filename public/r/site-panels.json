@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "site-panels",
+  "title": "site-panels",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/site-panels.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Site Panels: a row of panels side by side on a site's page, for a few\n// ways in (connect, install, read the docs) or a few plans. Each panel is a\n// column of its own: a mark or a name, a line, a list, and an action that\n// sits at its foot, so the actions line up across the row. On a phone, and\n// under 768px, the panels stack.\n// Two looks:\n// - \"frame\": one hairline frame with 12 corners, the panels split by\n//   hairlines, on the card surface (the raised edge: a hairline in Day, the\n//   raised fill alone in Night).\n// - \"rules\": no frame and no fill, a hairline above and below the row and\n//   between the panels, so the row reads as part of the page.\n// columns sets how many sit side by side from 768px (2, 3 or 4; 3 by\n// default); 1 keeps them as rows at every width.\n// SitePanel takes chosen for the one to look at first (a plan most people\n// take): it sits on the muted fill, the one signal; Primary on its action\n// is the page's to give.\n\nconst columns = {\n  1: \"\",\n  2: \"md:grid-cols-2\",\n  3: \"md:grid-cols-3\",\n  4: \"md:grid-cols-4\",\n} as const\n\nfunction SitePanels({\n  look = \"frame\",\n  columns: count = 3,\n  className,\n  ...props\n}: React.ComponentProps<\"div\"> & { look?: \"frame\" | \"rules\"; columns?: keyof typeof columns }) {\n  return (\n    <div\n      data-slot=\"site-panels\"\n      data-look={look}\n      className={cn(\n        \"grid\",\n        columns[count],\n        look === \"frame\" && \"overflow-hidden rounded-xl border border-(--raised-edge) bg-card text-card-foreground\",\n        look === \"rules\" && \"border-y border-border\",\n        \"divide-y divide-border\",\n        count > 1 && \"md:divide-x md:divide-y-0\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction SitePanel({ chosen = false, className, ...props }: React.ComponentProps<\"div\"> & { chosen?: boolean }) {\n  return (\n    <div\n      data-slot=\"site-panel\"\n      data-chosen={chosen || undefined}\n      className={cn(\n        \"flex min-w-0 flex-col gap-4 p-6\",\n        chosen && \"bg-muted\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\n// The foot of a panel: its action, pushed to the bottom so the actions of\n// a row line up.\nfunction SitePanelFoot({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"site-panel-foot\" className={cn(\"mt-auto flex gap-2 pt-2\", className)} {...props} />\n}\n\nexport { SitePanels, SitePanel, SitePanelFoot }\n",
+      "type": "registry:ui",
+      "target": "@ui/site-panels.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "4.3.0"
+  }
+}

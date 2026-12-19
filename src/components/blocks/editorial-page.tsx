@@ -1,13 +1,30 @@
 "use client"
 
-import { createContext, useContext, useId, useState, useSyncExternalStore, type ReactNode } from "react"
+import { createContext, useContext, useId, useState, useSyncExternalStore, type ComponentType, type ReactNode } from "react"
 
-import { ArrowRightIcon, ArrowUpRightIcon, MenuIcon } from "@/components/icons"
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  CheckIcon,
+  ChevronRightIcon,
+  DownloadIcon,
+  FileCodeIcon,
+  FileTextIcon,
+  LinkIcon,
+  MailIcon,
+  MenuIcon,
+  RefreshCwIcon,
+  SearchIcon,
+  TagIcon,
+  TerminalIcon,
+  UploadIcon,
+} from "@/components/icons"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
 import { BrandSphere } from "@/components/ui/brand-sphere"
 import { Button } from "@/components/ui/button"
 import { ButtonGroup } from "@/components/ui/button-group"
+import { CardIcon } from "@/components/ui/card"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { HalftoneField } from "@/components/ui/halftone-field"
@@ -23,6 +40,7 @@ import { ScreenStage } from "@/components/ui/screen-stage"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Separator } from "@/components/ui/separator"
 import { SiteColumn } from "@/components/ui/site-column"
+import { SitePanel, SitePanelFoot, SitePanels } from "@/components/ui/site-panels"
 import { StatusDot } from "@/components/ui/status-dot"
 import { Text } from "@/components/ui/text"
 import { Textarea } from "@/components/ui/textarea"
@@ -215,6 +233,18 @@ type EditorialProduct = SiteChrome & {
     line: string
     steps: (Screen & { name: string; summary: string; heading: Heading; line: string })[]
   }
+  // The fuller product home's parts: the screen wide under the hero, what
+  // it does with a mark for each, the ways in as rows, and plans side by
+  // side. Each falls back to the placeholder words when left out.
+  wide?: Screen
+  tools?: { heading: Heading; items: { icon: ComponentType<{ className?: string }>; name: string; line: string; action?: PageLink }[] }
+  ways?: { heading: Heading; items: { icon: ComponentType<{ className?: string }>; name: string; line: string; action: PageLink }[] }
+  pricing?: {
+    heading: Heading
+    // The plan to look at first, by its place in the list.
+    chosen?: number
+    items: { name: string; price: string; per?: string; line: string; includes?: string; points: string[]; action: PageLink }[]
+  }
 }
 
 const product: EditorialProduct = {
@@ -262,6 +292,37 @@ const product: EditorialProduct = {
       { label: "Plan one", title: "Name of the first plan", line: "Who it is for and what it gives them, in a sentence.", points: ["What is in it", "Another thing", "A third thing", "A fourth thing"], action: { label: "Start here", href: "#" } },
       { label: "Plan two", title: "Name of the second plan", line: "Who it is for and what it gives them, in a sentence.", points: ["What is in it", "Another thing", "A third thing"], action: { label: "Choose this plan", href: "#" } },
       { label: "Plan three", title: "Name of the third plan", line: "Who it is for and what it gives them, in a sentence.", points: ["What is in it", "Another thing", "A third thing"], action: { label: "Choose this plan", href: "#" } },
+    ],
+  },
+  wide: { src: "/blocks/editorial/screen-day.webp", srcDark: "/blocks/editorial/screen-night.webp", alt: "The product's main screen." },
+  tools: {
+    heading: { claim: "Everything it does.", rest: "One line for each thing, and a way to try it where there is one." },
+    items: [
+      { icon: DownloadIcon, name: "Feature name", line: "One line on what it does and where it works.", action: { label: "Download", href: "#" } },
+      { icon: LinkIcon, name: "Feature name", line: "One line on what it does and where it works.", action: { label: "Add it", href: "#" } },
+      { icon: RefreshCwIcon, name: "Feature name", line: "One line on what it does, kept short." },
+      { icon: FileTextIcon, name: "Feature name", line: "One line on what it does, kept short." },
+      { icon: MailIcon, name: "Feature name", line: "One line on what it does, kept short." },
+      { icon: SearchIcon, name: "Feature name", line: "One line on what it does, kept short." },
+      { icon: UploadIcon, name: "Feature name", line: "One line on what it does, kept short." },
+      { icon: TagIcon, name: "Feature name", line: "One line on what it does, kept short." },
+    ],
+  },
+  ways: {
+    heading: { claim: "Use it your way.", rest: "Three ways in, from the one most people take to the one for builders." },
+    items: [
+      { icon: LinkIcon, name: "Way in", line: "One line on who this is for.", action: { label: "Connect", href: "#" } },
+      { icon: TerminalIcon, name: "Way in", line: "One line on who this is for.", action: { label: "Install", href: "#" } },
+      { icon: FileCodeIcon, name: "Way in", line: "One line on who this is for.", action: { label: "Read the docs", href: "#" } },
+    ],
+  },
+  pricing: {
+    heading: { claim: "Plans.", rest: "Start free, move up when you need more." },
+    chosen: 1,
+    items: [
+      { name: "Plan one", price: "Free", line: "Who it is for and what it gives them, in a sentence.", points: ["What is in it", "Another thing", "A third thing", "A fourth thing"], action: { label: "Start free", href: "#" } },
+      { name: "Plan two", price: "€4", per: "a month", line: "Who it is for and what it gives them, in a sentence.", includes: "Everything in Plan one, and", points: ["What is in it", "Another thing", "A third thing"], action: { label: "Choose Plan two", href: "#" } },
+      { name: "Plan three", price: "€12", per: "a month", line: "Who it is for and what it gives them, in a sentence.", includes: "Everything in Plan two, and", points: ["What is in it", "Another thing", "A third thing"], action: { label: "Choose Plan three", href: "#" } },
     ],
   },
   invitation: {
@@ -398,8 +459,10 @@ function EditorialHeader({ data = site, tone = "" }: { data?: SiteChrome; tone?:
 type HeroMedia = NonNullable<EditorialSite["hero"]["media"]>
 
 // media and align lay over the data's own: a page can take the full bleed
-// hero by handing it a picture, with the words left as they are.
-function EditorialHero({ data = site, media, align }: { data?: Pick<EditorialSite, "contact" | "hero"> & { brand?: string }; media?: Partial<HeroMedia>; align?: "start" | "center" }) {
+// hero by handing it a picture, with the words left as they are. mark puts
+// the brand's sphere over the words in place of the picture, for a page
+// that shows its product right under the hero.
+function EditorialHero({ data = site, media, align, mark = false }: { data?: Pick<EditorialSite, "contact" | "hero"> & { brand?: string }; media?: Partial<HeroMedia>; align?: "start" | "center"; mark?: boolean }) {
   const hero = media || align ? { ...data.hero, align: align ?? data.hero.align, media: { alt: "", ...data.hero.media, ...media } } : data.hero
   const plain = hero.media?.bleed === true && hero.media.fade === false
   const title = (
@@ -463,7 +526,13 @@ function EditorialHero({ data = site, media, align }: { data?: Pick<EditorialSit
 
   return (
     <section aria-labelledby="hero-title" className="flex flex-col gap-10">
+      {mark ? (
+        <div className="flex">
+          <BrandSphere color={data.brand} />
+        </div>
+      ) : (
       <MediaSlot ratio="16:9" kind={hero.media?.kind} src={hero.media?.src} srcDark={hero.media?.srcDark} alt={hero.media?.alt} loading="eager" />
+      )}
       <div className="flex flex-col gap-6">
         <PageHeaderTitle level={1} size="display" id="hero-title">{title}</PageHeaderTitle>
         <Text>{hero.line}</Text>
@@ -762,6 +831,154 @@ function EditorialSteps({ data = product }: { data?: Pick<EditorialProduct, "how
         </section>
       ))}
     </>
+  )
+}
+
+// The fuller product home's parts, on the measures of a narrow product
+// site: the screen right under the hero, wider than the column; what the
+// product does two up, each with its mark on a small tile; the ways in as
+// rows in one frame, each with its action at the end; plans side by side
+// between two hairlines. The screen and the plans break out to 680 from
+// 768px; the rest stays in the column.
+function EditorialWideScreen({ data = product }: { data?: Pick<EditorialProduct, "wide"> }) {
+  const wide = data.wide ?? product.wide ?? { alt: "" }
+  return (
+    <section aria-label="The product" className="md:-mx-30">
+      <ScreenStage look="window" src={wide.src} srcDark={wide.srcDark} alt={wide.alt} />
+    </section>
+  )
+}
+
+function EditorialTools({ data = product }: { data?: Pick<EditorialProduct, "tools"> }) {
+  const tools = data.tools ?? product.tools
+  if (!tools) return null
+  return (
+    <section aria-labelledby="tools" className="flex flex-col gap-10">
+      <TwoTone heading={tools.heading} id="tools" />
+      <div className="grid grid-cols-2 gap-x-6 gap-y-10">
+        {tools.items.map(({ icon: Icon, name, line, action }, i) => (
+          <div key={i} className="flex flex-col gap-3">
+            <div className="flex">
+              <CardIcon>
+                <Icon />
+              </CardIcon>
+            </div>
+            <div className="flex flex-col">
+              <Text variant="strong">{name}</Text>
+              <Text variant="muted">{line}</Text>
+            </div>
+            {action ? (
+              <div className="flex">
+                <Button variant="outline" size="sm" asChild>
+                  <a href={action.href}>
+                    {action.label}
+                    <ChevronRightIcon data-icon="inline-end" />
+                  </a>
+                </Button>
+              </div>
+            ) : null}
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function EditorialWays({ data = product }: { data?: Pick<EditorialProduct, "ways"> }) {
+  const ways = data.ways ?? product.ways
+  if (!ways) return null
+  return (
+    <section aria-labelledby="ways" className="flex flex-col gap-10">
+      <TwoTone heading={ways.heading} id="ways" />
+      <SitePanels columns={1}>
+        {ways.items.map(({ icon: Icon, name, line, action }, i) => (
+          <SitePanel key={i} className="flex-row items-center">
+            <Text className="flex h-6 items-center">
+              <Icon className="size-5" />
+            </Text>
+            <div className="flex min-w-0 flex-1 flex-col">
+              <Text variant="strong">{name}</Text>
+              <Text variant="muted">{line}</Text>
+            </div>
+            <Button variant="outline" asChild>
+              <a href={action.href}>{action.label}</a>
+            </Button>
+          </SitePanel>
+        ))}
+      </SitePanels>
+    </section>
+  )
+}
+
+function EditorialPricing({ data = product }: { data?: Pick<EditorialProduct, "brand" | "pricing"> }) {
+  const pricing = data.pricing ?? product.pricing
+  if (!pricing) return null
+  return (
+    <section id="plans" aria-labelledby="pricing" className="flex flex-col gap-10">
+      <TwoTone heading={pricing.heading} id="pricing" />
+      <div className="md:-mx-30">
+        <SitePanels look="rules">
+          {pricing.items.map((plan, i) => {
+            const chosen = i === pricing.chosen
+            return (
+              <SitePanel key={plan.name} chosen={chosen} className="gap-6">
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center gap-2">
+                    <BrandSphere size="sm" tone={chosen ? undefined : "empty"} color={data.brand} />
+                    <Text variant="strong">{plan.name}</Text>
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <Text variant="figure" size="display">{plan.price}</Text>
+                    {plan.per ? <Text variant="muted">{plan.per}</Text> : null}
+                  </div>
+                </div>
+                <Text>{plan.line}</Text>
+                <div className="flex flex-col gap-2">
+                  {plan.includes ? <Text variant="muted">{plan.includes}</Text> : null}
+                  {plan.points.map((point) => (
+                    <div key={point} className="flex gap-2">
+                      <Text variant="muted" className="flex h-6 items-center">
+                        <CheckIcon />
+                      </Text>
+                      <Text>{point}</Text>
+                    </div>
+                  ))}
+                </div>
+                <SitePanelFoot>
+                  <Button variant={chosen ? "default" : "outline"} asChild>
+                    <a href={plan.action.href}>{plan.action.label}</a>
+                  </Button>
+                </SitePanelFoot>
+              </SitePanel>
+            )
+          })}
+        </SitePanels>
+      </div>
+    </section>
+  )
+}
+
+// The fuller product home: the hero opening on the brand's sphere with the
+// screen wide under it, what it does, the ways in, plans side by side,
+// questions.
+function EditorialProductFuller({ data = product }: { data?: EditorialProduct }) {
+  return (
+    <SiteColumn>
+      <EditorialHeader data={data} />
+      <main className="flex flex-col gap-32 pt-16 pb-24 md:pt-24">
+        <div className="flex flex-col gap-16">
+          <EditorialHero data={data} mark />
+          <EditorialWideScreen data={data} />
+        </div>
+        <EditorialTools data={data} />
+        <EditorialWays data={data} />
+        <EditorialPricing data={data} />
+        <EditorialQuestions data={data} />
+      </main>
+      <div className="pb-10">
+        <EditorialFooter data={data} />
+      </div>
+    </SiteColumn>
   )
 }
 
@@ -2296,7 +2513,7 @@ function EditorialComposed({ sections, data = site, hero, picture }: { sections:
   )
 }
 
-type EditorialState = "one-page" | "home" | "how" | "services" | "can-do" | "sections" | "feed" | "entry"
+type EditorialState = "one-page" | "home" | "fuller" | "how" | "services" | "can-do" | "sections" | "feed" | "entry"
 
 // The one-page site, the product site's home or How it works, or the
 // services site's home or What we can do, as the stage's state picks.
@@ -2304,6 +2521,7 @@ type EditorialState = "one-page" | "home" | "how" | "services" | "can-do" | "sec
 function EditorialPageBlock({ data = site, state = "one-page", picture }: { data?: EditorialSite; state?: string; picture?: { src: string; srcDark?: string } }) {
   const current = state as EditorialState
   if (current === "home") return <EditorialProductHome />
+  if (current === "fuller") return <EditorialProductFuller />
   if (current === "how") return <EditorialHowPage />
   if (current === "services") return <EditorialServicesHome />
   if (current === "can-do") return <EditorialExamplesPage />
@@ -2355,6 +2573,11 @@ export {
   EditorialFeatures,
   EditorialPlans,
   EditorialSteps,
+  EditorialProductFuller,
+  EditorialWideScreen,
+  EditorialTools,
+  EditorialWays,
+  EditorialPricing,
   EditorialServicesHome,
   EditorialExamplesPage,
   EditorialServiceList,
