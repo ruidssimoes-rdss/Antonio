@@ -441,6 +441,7 @@ const blocks: Block[] = [
       { value: "bleed-plain", label: "Full bleed, no fade" },
       { value: "bleed-plain-centre", label: "No fade, centred" },
       { value: "home", label: "Product home" },
+      { value: "fuller", label: "Product, fuller" },
       { value: "how", label: "How it works" },
       { value: "services", label: "Services home" },
       { value: "can-do", label: "What we can do" },
@@ -451,6 +452,7 @@ const blocks: Block[] = [
     use: [
       "Parts: In a 440px Site Column: logo and name, FAQ, one contact action and the theme switch; a hero (Media Slot, display heading with one word in the brand colour, a line, two buttons); a photo with a caption; the story; a two-up gallery; how ordering works as a Peek Card in the column; an invitation tile; questions; a footer with the brand, Contact and Find us, a still halftone band, the year and Back to top.",
       "Product home and How it works: the same column for a product of more than one page. Give pages for the header's tray (a menu on a phone) and wordmark to stand in for the mark and name. Home: hero, a Screen Stage in Day and Night, features as a two-up gallery of close-ups, plans on one Peek Card that switches between them, the invitation, questions. How it works: a numbered list of the steps, then each step with its screen.",
+      "Product, fuller: the product home on the measures of a narrow product site. The hero opens on the brand's sphere (mark), the screen runs 680px wide right under it in a hairline window cut flat at its foot (Screen Stage look window), what the product does sits two up in the column with a mark on a small tile, a name, a line and a way to try it where there is one, the ways in are rows in one frame with the action at the end of each, and plans sit side by side at 680px between two hairlines, the plan to look at first on the muted fill. Every part is exported (EditorialWideScreen, EditorialTools, EditorialWays, EditorialPricing).",
       "Full bleed: give the hero's media bleed and the picture runs the whole width behind the header and the words, fading into the page. align centres the words at hero size. fade false keeps the picture whole, 800px tall, with the words on it: that only reads on a picture with a calm, even area where the words sit (open sky, a plain wall), so choose or make the picture for it. srcDark is the same picture for Night; given, picture and words follow the theme.",
       "Fill the one data object: name, brand colour, the contact action and each part's words. Every picture is a Media Slot and every screen a Screen Stage, empty until the owner adds one. Pictures load lazily, the hero's at once.",
       "Headings are two-tone: the claim in the text colour, the rest muted at the same size. One italic word at most, in the hero.",

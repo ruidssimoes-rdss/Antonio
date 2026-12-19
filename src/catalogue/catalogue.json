@@ -1805,6 +1805,10 @@
     },
     {
      "kind": "block",
+     "slug": "editorial-page"
+    },
+    {
+     "kind": "block",
      "slug": "site-hero"
     },
     {
@@ -3940,7 +3944,7 @@
     "portfolio/work/[slug]"
    ],
    "requiresTokens": [],
-   "size": 2541,
+   "size": 2895,
    "synonyms": [],
    "added": {
     "date": "2026-12-06"
@@ -4083,6 +4087,37 @@
    ],
    "usedBy": [],
    "requiresTokens": [],
+   "synonyms": []
+  },
+  {
+   "kind": "piece",
+   "slug": "site-panels",
+   "name": "Site panels",
+   "line": "",
+   "path": "/library/site-panels",
+   "status": "internal",
+   "job": "Frame",
+   "tags": [],
+   "pack": "base",
+   "layer": "composed",
+   "aliases": [],
+   "redirectTo": "/blocks/editorial-page",
+   "files": [
+    "@ui/site-panels.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "editorial-page"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [
+    "--raised-edge"
+   ],
    "synonyms": []
   },
   {
@@ -11919,6 +11954,10 @@
     },
     {
      "kind": "piece",
+     "slug": "card"
+    },
+    {
+     "kind": "piece",
      "slug": "menu"
     },
     {
@@ -11976,6 +12015,10 @@
     {
      "kind": "piece",
      "slug": "site-column"
+    },
+    {
+     "kind": "piece",
+     "slug": "site-panels"
     },
     {
      "kind": "piece",

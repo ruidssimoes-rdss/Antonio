@@ -2549,6 +2549,21 @@
       ]
     },
     {
+      "name": "site-panels",
+      "type": "registry:ui",
+      "title": "site-panels",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/site-panels.tsx",
+          "type": "registry:ui",
+          "target": "@ui/site-panels.tsx"
+        }
+      ]
+    },
+    {
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
@@ -3757,6 +3772,7 @@
         "@antonio/brand-sphere",
         "@antonio/button",
         "@antonio/button-group",
+        "@antonio/card",
         "@antonio/dropdown-menu",
         "@antonio/field",
         "@antonio/halftone-field",
@@ -3772,6 +3788,7 @@
         "@antonio/segmented-control",
         "@antonio/separator",
         "@antonio/site-column",
+        "@antonio/site-panels",
         "@antonio/status-dot",
         "@antonio/text",
         "@antonio/textarea",
