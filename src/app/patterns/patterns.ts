@@ -1,3 +1,5 @@
+import { tasteMarkdown } from "./taste"
+
 // Patterns: how António's pieces become a screen that holds up. A block is
 // a screen you install; a pattern is how to arrange one so it holds up: a
 // block, the rules behind it, and a prompt. Here: the rules (each with a
@@ -577,11 +579,12 @@ Rules: ${siteUrl}/patterns/rules.md. Page: ${siteUrl}/patterns/${pattern.slug}
 `
 }
 
-// /patterns/rules.md: the one place the rules are written out in full.
+// /patterns/rules.md: the one place the rules are written out in full, the
+// screen rules and then the taste rules (taste.ts).
 function rulesMarkdown(siteUrl: string) {
   return `# Rules
 
-How much a screen can carry and where each piece goes. Every piece works on its own; a screen breaks when it carries too many of them at the same weight. Each rule has a check that passes or fails. Page: ${siteUrl}/patterns/rules
+How much a screen can carry, where each piece goes, and how it is set. Every piece works on its own; a screen breaks when it carries too many of them at the same weight. Each rule has a check that passes or fails. Page: ${siteUrl}/patterns/rules
 
 ## Before you build a screen
 
@@ -595,6 +598,8 @@ ${rules
     return `### ${number}. ${title}\n\n${rule}\n\nCheck: ${check}${usedIn.length > 0 ? `\n\nIn: ${usedIn.join(", ")}.` : ""}`
   })
   .join("\n\n")}
+
+${tasteMarkdown(2)}
 `
 }
 

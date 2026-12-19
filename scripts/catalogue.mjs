@@ -28,6 +28,7 @@ const checkOnly = process.argv.includes("--check")
 const { cards, jobs, packs, packInfo, kinds, statuses } = await import(join(root, "src/catalogue/cards.ts"))
 const { intents } = await import(join(root, "src/catalogue/intents.ts"))
 const { resolve, words } = await import(join(root, "packages/cli/bin/resolve.mjs"))
+const { tasteMarkdown, tasteRules } = await import(join(root, "src/app/patterns/taste.ts"))
 
 // Cards before this release were filed in one go; the stricter checks
 // (preview, example, a11y, size) apply to every card after it.
@@ -461,10 +462,24 @@ const skillBlock = [
   "Experimental pieces exist too: they install and work, but no real screen uses them yet. Prefer a stable piece when one fits. The full list, with jobs, packs and status: https://www.antonio-ui.com/catalogue (and as data: https://www.antonio-ui.com/catalogue.json).",
   "<!-- catalogue:end -->",
 ].join("\n")
+// The taste rules (src/app/patterns/taste.ts), written in full between their
+// own marks, so the skill says the same as the Rules page and /llms.txt.
+const tasteBlock = [
+  "<!-- taste:start (written by scripts/catalogue.mjs from src/app/patterns/taste.ts) -->",
+  "## Taste",
+  "",
+  `The composition rules keep a screen from carrying too much. These ${tasteRules.length} keep it from looking assembled: how type, surfaces and space are set on every screen, and how a small site is composed. The pieces already hold the right sizes, colours and surfaces, so most of these rules are about not overriding them. Read them before you build, and check every one before you call a screen or a page done.`,
+  "",
+  tasteMarkdown(3),
+  "<!-- taste:end -->",
+].join("\n")
 const skill = read(skillPath)
-const skillNext = /<!-- catalogue:start[\s\S]*?<!-- catalogue:end -->/.test(skill)
+const withList = /<!-- catalogue:start[\s\S]*?<!-- catalogue:end -->/.test(skill)
   ? skill.replace(/<!-- catalogue:start[\s\S]*?<!-- catalogue:end -->/, skillBlock)
   : skill.replace(/\n## /, `\n${skillBlock}\n\n## `)
+const skillNext = /<!-- taste:start[\s\S]*?<!-- taste:end -->/.test(withList)
+  ? withList.replace(/<!-- taste:start[\s\S]*?<!-- taste:end -->/, tasteBlock)
+  : withList.replace(/\n## 1\. /, `\n${tasteBlock}\n\n## 1. `)
 
 if (checkOnly) {
   const stale = [

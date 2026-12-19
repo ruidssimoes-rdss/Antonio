@@ -1,0 +1,161 @@
+// Taste: the rules that set how a screen or a site page is composed, past
+// how much it can carry. The screen rules (patterns.ts, 1 to 13) keep a
+// screen from carrying too much; these keep it from looking assembled.
+// Two parts: Type and surface, for every screen (app and site), and Sites,
+// for a page inside Site Column. They carry on the screen rules' numbers,
+// so a prompt or a review can cite any rule by one number.
+//
+// One source for the Rules page (/patterns/rules), its Markdown
+// (/patterns/rules.md), /llms.txt and the agent skill (scripts/catalogue.mjs
+// writes them into skills/antonio/SKILL.md between its marks, and the lint
+// fails when the skill is out of date). Plain data and plain functions, so
+// the catalogue script can import this file as it is.
+
+type TastePart = "Type and surface" | "Sites"
+
+type TasteRule = {
+  number: number
+  part: TastePart
+  title: string
+  rule: string
+  check: string
+}
+
+const tasteParts: { part: TastePart; line: string }[] = [
+  {
+    part: "Type and surface",
+    line: "For every screen, in an app or on a site. The pieces hold the sizes, colours and surfaces; these rules keep a screen from overriding them.",
+  },
+  {
+    part: "Sites",
+    line: "For a page inside Site Column: a small site of one or a few pages. The Editorial page block is built on every one of them.",
+  },
+]
+
+const tasteRules: TasteRule[] = [
+  {
+    number: 14,
+    part: "Type and surface",
+    title: "Pass content, not styling",
+    rule: "A piece carries its own sizes, colours, spacing, surfaces and motion. The screen hands it words, data and props, and spends its effort on what is unique to it: the words, the order, what is left out. Classes on a piece only place it: its width, its place in a grid, its distance from a neighbour.",
+    check: "0 type, colour, border, shadow, radius or padding classes on an António piece; layout classes only.",
+  },
+  {
+    number: 15,
+    part: "Type and surface",
+    title: "Every size is a step on the ladder",
+    rule: "One type ladder with two registers. In an app: body 13px on 16px, section head 15px on 20px, page title 20px on 28px, figure 28px on 32px. Inside Site Column: body 15px on 24px, lead 20px on 28px, section head 24px on 32px, figure 32px on 40px, display 36px on 40px (30px on 36px on a phone). Reach a step through its piece (Text and its `reading` and `figure` variants, Page Header's sizes, Card's section title, Stat Card), never through a size class. Display type and figures are set at 400, labels and heads at 500. Nothing is bold.",
+    check: "0 font sizes off the ladder, 0 weights other than 400 and 500, 0 display lines or figures at 500.",
+  },
+  {
+    number: 16,
+    part: "Type and surface",
+    title: "Ink first, muted on purpose",
+    rule: "Text is in the text colour by default. Muted is asked for (`variant=\"muted\"`, or `tone=\"muted\"` inline) and kept for metadata: dates, counts, captions, help text, and the quiet half of a two-tone heading. A screen that reads grey has lost its order. Hierarchy comes from size, weight and position, not from greying lines out.",
+    check: "Every muted line is metadata or the quiet half of a heading; 0 paragraphs, labels or figures in muted.",
+  },
+  {
+    number: 17,
+    part: "Type and surface",
+    title: "One signal per box",
+    rule: "A surface shows it is a surface one way: a fill, an edge or a shadow, never two. By Day a card is white with one hairline; by Night it is one step lighter than the page, with no edge. Hover and selected are fills on what is already there. A chosen tile is a state, not a new box around it.",
+    check: "0 boxes with two of fill, edge and shadow; 0 borders or shadows added by hand to a piece.",
+  },
+  {
+    number: 18,
+    part: "Type and surface",
+    title: "One display per page",
+    rule: "The largest type on a page appears once. On a site, display belongs to the hero, or to the first section of a page with no hero (`EditorialLead`); every other section heads at the section size. In an app nothing is display: the page title is the largest words, and a figure is data, not a heading.",
+    check: "1 display heading per site page at most, 0 in an app; 0 section heads above the section step.",
+  },
+  {
+    number: 19,
+    part: "Type and surface",
+    title: "Space by relationship",
+    rule: "Gaps come from intervals named by job, never by eye: tight (a label to its value), near (items of one group), block (a heading to its content), part (the parts of a section), section (one section to the next). In an app they are 4px, 8px, 16px, 24px and 40px; on a site 8px, 16px, 24px, 40px and 128px. Write them as `gap-(--space-part)`, so a register changes them all at once.",
+    check: "Every gap is one of the five intervals, and things that belong together always sit closer than things that do not.",
+  },
+  {
+    number: 20,
+    part: "Sites",
+    title: "One narrow column",
+    rule: "A small site reads in one Site Column: 440px of content in the middle of the window, 24px each side on a phone, growing to 495px from 1680px. Words never run wider. A picture, a gallery or a tile may break out to 680px from 768px (`md:-mx-30`), and only the hero's picture runs full bleed. No grid of twelve columns, no sidebar.",
+    check: "0 lines of text wider than 440px; every breakout is 680px and holds pictures or tiles only.",
+  },
+  {
+    number: 21,
+    part: "Sites",
+    title: "A two-tone heading on every section",
+    rule: "Each section opens with one sentence at the section size: the claim in the text colour, the rest muted at the same size. The claim says what the section is, the rest says why it matters. It sits 24px above the section's content. When the claim will not fit on one line, the section is doing two jobs.",
+    check: "Every section starts with a two-tone heading at the section step, 24px above its content; every claim fits one line at 440px.",
+  },
+  {
+    number: 22,
+    part: "Sites",
+    title: "One steady beat",
+    rule: "Sections sit 128px apart, the same gap all the way down the page (`--space-section` on a site). Space does the separating: no rules between sections, no tinted bands, no backgrounds that alternate.",
+    check: "Every gap between sections is 128px; 0 dividers and 0 background bands between them.",
+  },
+  {
+    number: 23,
+    part: "Sites",
+    title: "A compact hero",
+    rule: "The hero is a picture, the display heading, one line and two buttons: the one action and a second way in. Nothing sits under the buttons but opening hours or a line to call. The hero does not fill the screen: at 1440px by 720px, and on a phone, its line and buttons are in view without scrolling.",
+    check: "The heading holds 3 lines at most at 440px; the buttons are in view at 1440px by 720px and at 390px; 0 reassurance lines.",
+  },
+  {
+    number: 24,
+    part: "Sites",
+    title: "One accent word, no italics",
+    rule: "The brand colour lands on one word of the hero heading (Text `accent`) and on no other words. Headings are never italic, never in capitals, never filled with a gradient.",
+    check: "1 accented word per page at most; 0 italic, capitalised or gradient headings.",
+  },
+  {
+    number: 25,
+    part: "Sites",
+    title: "Pictures give the page its shape",
+    rule: "A site is words and pictures in turn: a photo with its caption, a gallery two up, a tile with its words inside. Every picture is a Media Slot at a fixed ratio. One with nothing in it yet shows the still halftone, never a grey box, a stock photo or an icon in a circle.",
+    check: "2 sections of words alone in a row at most; 0 grey placeholders; every picture in a Media Slot.",
+  },
+  {
+    number: 26,
+    part: "Sites",
+    title: "One action, the same words everywhere",
+    rule: "A small site asks for one thing: to book, to order, to write. That action has one label, used word for word in the header, the hero and the closing tile. It is the filled button in the hero; the header carries it quieter.",
+    check: "1 action label per site, the same in every place; 1 filled button in view at a time.",
+  },
+  {
+    number: 27,
+    part: "Sites",
+    title: "Leave the template out",
+    rule: "What makes a page look generated is furniture that says nothing about the business: a row of three features with an icon in a circle each, a gradient behind or inside the heading, a badge above the hero heading, a carousel of quotes, figures in coloured cards, emoji in place of icons, shadows to lift cards off the page. Say the thing itself, in the business's own words, with its own pictures.",
+    check: "0 of the furniture named in this rule on the page.",
+  },
+]
+
+// The steps before a site page, as the agent skill and /llms.txt give them.
+const siteChecklist: string[] = [
+  "Start from the Editorial page block (`npx antonio-ui add editorial-page`), or put its sections together at https://www.antonio-ui.com/blocks/editorial-page/compose, inside one Site Column (rule 20).",
+  "Write every section's two-tone heading before anything else; a claim that will not fit one line is two sections (rule 21).",
+  "Order the page: the hero, then words and pictures in turn, ending on the one action and the questions (rules 23, 25 and 26).",
+  "Check it at 1440px by 720px and at 390px, in Day and Night, with the business's longest words (rule 12).",
+]
+
+// The taste rules as Markdown, one heading level under `depth`: the same
+// words on /patterns/rules.md, /llms.txt and in the agent skill.
+function tasteMarkdown(depth = 2) {
+  const h = "#".repeat(depth)
+  return tasteParts
+    .map(({ part, line }) => {
+      const list = tasteRules
+        .filter((rule) => rule.part === part)
+        .map(({ number, title, rule, check }) => `${h}# ${number}. ${title}\n\n${rule}\n\nCheck: ${check}`)
+        .join("\n\n")
+      const steps = part === "Sites" ? `\n\nBefore you build a site page:\n\n${siteChecklist.map((step, index) => `${index + 1}. ${step}`).join("\n")}` : ""
+      return `${h} ${part}\n\n${line}${steps}\n\n${list}`
+    })
+    .join("\n\n")
+}
+
+export { siteChecklist, tasteMarkdown, tasteParts, tasteRules }
+export type { TastePart, TasteRule }
