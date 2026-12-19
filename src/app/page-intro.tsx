@@ -15,12 +15,12 @@ function PageIntro({ title, children }: { title: string; children: ReactNode }) 
   )
 }
 
-// A section head on a site page: 13 medium on a 16 line, its quiet line 4
-// under it. Sections sit 40 apart.
+// A section head on a site page: the section step (15 on 20) at weight 500
+// in ink, its muted line 4 under it. Sections sit 40 apart.
 function SectionHead({ id, title, line }: { id?: string; title: ReactNode; line?: ReactNode }) {
   return (
     <div className="flex flex-col gap-1">
-      <h2 id={id} className="text-sm leading-4 font-medium">
+      <h2 id={id} className="text-[length:var(--text-section)] leading-(--text-section--line-height) font-medium tracking-(--text-section--letter-spacing) text-foreground">
         {title}
       </h2>
       {line && <p className="max-w-150 text-sm text-muted-foreground">{line}</p>}

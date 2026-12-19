@@ -13,6 +13,14 @@
   ],
   "type": "registry:file",
   "meta": {
-    "release": "4.0.1"
+    "release": "4.1.0",
+    "changes": [
+      {
+        "date": "2026-12-19",
+        "version": "4.1.0",
+        "kind": "New",
+        "text": "`npx antonio-ui check` reads five more rules and lists them as worth a look: more than one display line on a page, a type size off the ladder, display type or a figure at weight `500`, a name or value in the muted grey, and two signals on one box. Needs installer `0.8.0`."
+      }
+    ]
   }
 }

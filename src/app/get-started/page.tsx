@@ -21,7 +21,7 @@ function Hero() {
     <div className="mx-auto flex w-full max-w-100 flex-col gap-5">
       <Commands title="Prompt for your agent" lines={[agentPrompt]} prompt plain className="min-w-0" />
       <Commands title="Or run it yourself" lines={[...install.setup, install.example]} plain className="min-w-0" />
-      <div className="flex flex-col gap-5 rounded-md border border-border bg-muted p-2.5 text-xs leading-5">
+      <div className="flex flex-col gap-5 rounded-md bg-muted p-2.5 text-xs leading-5">
         <p>
           <Link href="/get-started/install#requirements" className="font-medium">Requirements</Link>: {requirementsLine.replace(/^Needs /, "")}
         </p>

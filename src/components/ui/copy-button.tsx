@@ -83,7 +83,7 @@ function Snippet({ command, prompt = "$", className }: { command: string; prompt
     <div
       data-slot="snippet"
       className={cn(
-        "flex h-8 w-full min-w-0 items-center gap-2 rounded-lg border bg-muted pr-0.5 pl-3 font-mono text-xs",
+        "flex h-8 w-full min-w-0 items-center gap-2 rounded-lg border border-transparent bg-muted pr-0.5 pl-3 font-mono text-xs",
         className
       )}
     >

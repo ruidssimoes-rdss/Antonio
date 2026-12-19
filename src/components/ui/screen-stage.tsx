@@ -98,13 +98,13 @@ function ScreenStage({
       <Stage
         {...(link ? { href, "data-slot": "screen-stage-link" } : {})}
         className={cn(
-          "group/stage relative block w-full overflow-hidden rounded-md border bg-muted",
+          "group/stage relative block w-full overflow-hidden rounded-md bg-muted",
           shape === "square" ? "aspect-square" : "aspect-[23/15]",
-          link && "transition-colors duration-quick ease-even hover:border-quiet-foreground"
+          link && "transition-colors duration-quick ease-even hover:bg-sunken"
         )}
       >
         <span
-          className="absolute overflow-hidden rounded-md border bg-background shadow-paper"
+          className="absolute overflow-hidden rounded-md bg-background shadow-paper"
           style={screen}
         >
           {src && <Screen src={src} alt={alt} className={cn("block", srcDark && "dark:hidden")} />}

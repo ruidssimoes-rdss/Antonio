@@ -72,7 +72,7 @@ function ReaderOpener({
   return (
     <header data-slot="reader-opener" className={cn("mb-8 break-inside-avoid", className)}>
       <Scene seed={title} className="h-36 rounded-2xl" />
-      <div className="relative z-10 ms-4 -mt-9 flex size-18 items-center justify-center rounded-2xl bg-background text-2xl font-medium text-primary shadow-paper dark:bg-card">
+      <div className="relative z-10 ms-4 -mt-9 flex size-18 items-center justify-center rounded-2xl bg-background text-[length:var(--text-book-section)] weight-display text-primary shadow-paper dark:bg-card">
         {mark}
       </div>
       <h1 className="mt-4 text-[length:var(--text-book-section)] leading-(--text-book-section--line-height) tracking-(--text-book-section--letter-spacing) font-medium text-foreground">{title}</h1>
@@ -155,7 +155,7 @@ function ReaderNext({
     <footer data-slot="reader-next" className={cn("mt-8 break-inside-avoid", className)}>
       {actions && <div className="flex flex-wrap gap-2 [&>[data-slot=button]]:h-11 [&>[data-slot=button]]:px-5 [&>[data-slot=button]]:text-touch">{actions}</div>}
       <Separator className={actions ? "my-8" : "mb-8"} />
-      <p className="text-base font-medium text-foreground">
+      <p className="text-[length:var(--text-section)] leading-(--text-section--line-height) tracking-(--text-section--letter-spacing) font-medium text-foreground">
         {title}
         <span className="ms-2 font-normal text-muted-foreground tabular-nums">{items.length}</span>
       </p>
@@ -209,7 +209,7 @@ function ReaderSearch({
           data-slot="reader-search"
           aria-label={labels.title}
           className={cn(
-            "bottom-16 left-1/2 z-50 w-120 max-w-[calc(100%-(--spacing(6)))] origin-bottom -translate-x-1/2 overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-lg ring-1 ring-border transition-[opacity,scale] duration-quick ease-drum outline-none data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0",
+            "bottom-16 left-1/2 z-50 w-120 max-w-[calc(100%-(--spacing(6)))] origin-bottom -translate-x-1/2 overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-paper transition-[opacity,scale] duration-quick ease-drum outline-none data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0",
             container ? "absolute" : "fixed"
           )}
         >

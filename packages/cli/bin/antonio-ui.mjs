@@ -1299,7 +1299,11 @@ function finish(done, { night = true } = {}) {
 //                 can only hint at: a box inside a box, too many actions in
 //                 the top row, too many metrics or columns, an edit control
 //                 in every row, a dash in an empty cell, a page without its
-//                 top row. Shown, never failing.
+//                 top row; and the type and surface rules: more than one
+//                 display line on a page, a size off the type ladder,
+//                 display type or a figure at 500, a name or value in the
+//                 muted grey, two signals on one box (an edge and a shadow,
+//                 or a fill and an edge). Shown, never failing.
 // The rest of the Patterns rules need eyes, not a check; the report names them.
 // António's own files (its record, components/ui, the icons, antonio.css)
 // and brand.css are left out of the theme rules: they are where the tokens
@@ -1334,6 +1338,11 @@ const checkRules = {
   "empty-cells": { kind: "look", rule: "Edit in one place", name: "A placeholder in an empty cell", fix: "Leave a cell with no value blank: no dash, N/A or None." },
   "top-row": { kind: "look", rule: "One page skeleton", name: "A page without its top row", fix: "Start every page with the Page Header top row (PageHeader look=\"toprow\"), even with no actions, so nothing moves between pages." },
   "panel-title": { kind: "look", rule: "One page skeleton", name: "A title in the panel", fix: "The breadcrumb in the top strip names the page: drop PageHeaderTitle from the page." },
+  display: { kind: "look", rule: "One lead per screen", name: "More than one display line on a page", fix: "One thing on a page sits at the display size: the hero's headline, or the page's one key figure. Display type comes from the hero (Page Header size=\"display\" or \"hero\", the Editorial hero); every other heading takes the section step (Page Header size=\"section\", text-section)." },
+  ladder: { kind: "look", name: "A size off the type ladder", fix: "Type comes from António's ladder: text-xs (12), text-sm (13), and the named steps text-lead, text-section, text-heading, text-figure and text-display, which take a site's sizes inside a Site Column. Tailwind's text-base to text-9xl are not on it (a field's text-base for phones is fine)." },
+  "display-weight": { kind: "look", name: "Display type or a figure at 500", fix: "Display type and figures are set at the display weight, 400: weight-display, not font-medium. 500 is for labels, names and section heads." },
+  "muted-name": { kind: "look", rule: "Ink first", name: "A name or value in the muted grey", fix: "Names, values, headings and body are in ink (the text colour, Text's default). Muted is for metadata only: dates, counts, captions and help text." },
+  "two-signals": { kind: "look", rule: "One signal per box", name: "Two signals on one box", fix: "A box carries one signal: a fill, an edge or a shadow. A menu or popover has its shadow and no edge; a card has its edge (border-(--raised-edge), which Night drops for the fill); a well has its fill and no edge." },
 }
 
 // The Patterns rules no check can read from code.
@@ -1670,6 +1679,85 @@ async function checkApp(paths, { json, all }) {
       }
       for (let i = findings.length - 1; i >= 0; i--) if (findings[i].rule === "panel-title" && outside.has(findings[i].file)) findings.splice(i, 1)
     }
+  }
+
+  // 4. The type and surface rules, read from each string of classes as a
+  // whole. Prefixed classes (hover:, md:) are states and sizes of their own.
+  const ladderSize = /^text-(?:base|lg|[2-9]?xl)(?:\/[\w.]+)?$/
+  const displaySize = /^text-(?:display|display-lg|hero|figure)$|^text-\[length:var\(--text-(?:display|hero|figure)\)\]$/
+  const edgeClass = /^(?:border|border-(?:border|input|foreground\/\d+)|ring|ring-1|ring-foreground\/\d+)$/
+  const fillClass = /^bg-(?:muted|secondary|accent|card|foreground\/[\d.]+)$/
+  const isField = (classes) => classes.some((name) => /^(?:border-input|placeholder:|file:)/.test(name)) || classes.some((name) => /^md:text-sm$/.test(name))
+  for (const file of own.filter((path) => /\.(tsx|jsx|ts|js)$/.test(path))) {
+    const text = withoutComments(read(file), false)
+    const lines = read(file).split("\n")
+    for (const match of text.matchAll(/"([^"\n]*)"|'([^'\n]*)'|`([^`]*)`/g)) {
+      const value = match[1] ?? match[2] ?? match[3]
+      if (!/\b(?:text|border|shadow|ring|bg)-/.test(value)) continue
+      const classes = value.split(/\s+/).filter(Boolean)
+      const bare = classes.filter((name) => !name.includes(":"))
+      const line = text.slice(0, match.index).split("\n").length - 1
+      const ladder = classes.find((name) => ladderSize.test(name.split(":").pop()))
+      if (ladder && !isField(classes)) add(file, lines, line, "ladder", ladder)
+      const display = bare.find((name) => displaySize.test(name))
+      if (display && bare.includes("font-medium")) add(file, lines, line, "display-weight", `${display} font-medium`)
+      if (bare.includes("text-muted-foreground") && bare.some((name) => /^text-(?:lead|section|heading|page-title|figure|display|hero|base|lg|[2-9]?xl)$|^text-\[length:var\(--text-(?:lead|section|heading|page-title|figure|display)\)\]$/.test(name))) add(file, lines, line, "muted-name", "text-muted-foreground on a heading size")
+      const edged = bare.some((name) => edgeClass.test(name)) && !bare.some((name) => /^(?:border-(?:transparent|0|none|popover-border|\(--panel-edge\)|\(--raised-edge\))|ring-0)$/.test(name))
+      const shadow = bare.find((name) => /^shadow-(?!none$)[\w-]+$/.test(name))
+      const fill = bare.find((name) => fillClass.test(name))
+      if (edged && shadow) add(file, lines, line, "two-signals", `an edge and ${shadow}`)
+      else if (edged && fill && !isField(classes)) add(file, lines, line, "two-signals", `an edge and ${fill}`)
+    }
+  }
+  if (ts) {
+    const uiModule = (from) => from.startsWith(`${a.ui}/`) || /\/components\/ui\/[\w-]+$/.test(from)
+    const headings = new Set(["h1", "h2", "h3", "h4"])
+    const namedPieces = new Set(["PageHeaderTitle", "CardTitle", "DialogTitle", "SheetTitle", "DrawerTitle", "AlertDialogTitle", "StatCardValue"])
+    // The display lines in a file: display classes, a hero-sized Page Header
+    // title, a figure at the display size. Counted per page with the app's
+    // own files it imports (one step).
+    const displayLines = new Map()
+    const displaysIn = (file) => {
+      if (displayLines.has(file)) return displayLines.get(file)
+      const source = ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+      const found = []
+      const lines = source.text.split("\n")
+      const visit = (node) => {
+        const tag = ts.isJsxElement(node) ? node.openingElement : ts.isJsxSelfClosingElement(node) ? node : null
+        if (tag) {
+          const name = tag.tagName.getText(source)
+          const attr = (key) => {
+            const found = tag.attributes.properties.find((p) => ts.isJsxAttribute(p) && p.name.getText(source) === key)
+            return found?.initializer && ts.isStringLiteral(found.initializer) ? found.initializer.text : undefined
+          }
+          const classes = (attr("className") ?? "").split(/\s+/)
+          const line = source.getLineAndCharacterOfPosition(tag.getStart(source)).line
+          const isDisplay =
+            (/Title$/.test(name) && ["display", "hero"].includes(attr("size"))) ||
+            (name === "Text" && attr("variant") === "figure" && attr("size") === "display") ||
+            classes.some((c) => /^text-(?:display|display-lg|hero)$|^text-\[length:var\(--text-(?:display|hero)\)\]$/.test(c))
+          if (isDisplay && !/antonio-check-ignore\s+(?:[\w-]+\s*,\s*)*display\b/.test(`${lines[line]}\n${lines[line - 1] ?? ""}`)) found.push({ file, line })
+          const muted = classes.includes("text-muted-foreground") || attr("variant") === "muted"
+          if (muted && (headings.has(name) || namedPieces.has(name)) && !/(?:eyebrow|label|caption)/i.test(attr("className") ?? "") && !findings.some((f) => f.file === file && f.line === line + 1 && f.rule === "muted-name")) add(file, lines, line, "muted-name", `<${name}> in muted`)
+        }
+        ts.forEachChild(node, visit)
+      }
+      visit(source)
+      displayLines.set(file, found)
+      return found
+    }
+    const resolveOwn = (from, specifier) => {
+      const stem = specifier.startsWith("@/") ? (base ?? "") + specifier.slice(2) : specifier.startsWith(".") ? join(dirname(from), specifier) : null
+      if (!stem) return null
+      const path = [".tsx", ".jsx", "/index.tsx"].map((ext) => stem + ext).find((path) => existsSync(at(path)))
+      return path && !antonios(path) && !uiModule(specifier) ? path : null
+    }
+    for (const page of own.filter((path) => /(^|\/)page\.(tsx|jsx)$/.test(path))) {
+      const files = [page, ...[...read(page).matchAll(/from\s+["']([^"']+)["']/g)].map(([, specifier]) => resolveOwn(page, specifier)).filter(Boolean)]
+      const all = [...new Set(files)].flatMap((file) => displaysIn(file))
+      if (all.length > 1) findings.push({ file: page, line: all[1].file === page ? all[1].line + 1 : 1, column: 1, rule: "display", found: `${all.length} display lines${all.some((d) => d.file !== page) ? ` (with ${[...new Set(all.filter((d) => d.file !== page).map((d) => d.file))].join(", ")})` : ""}` })
+    }
+    for (const file of own.filter((path) => /\.(tsx|jsx)$/.test(path) && !/(^|\/)page\.(tsx|jsx)$/.test(path))) displaysIn(file)
   }
 
   // The report.

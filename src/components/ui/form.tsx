@@ -31,7 +31,7 @@ function FieldsetLegend({ className, ...props }: FieldsetPrimitive.Legend.Props)
   return (
     <FieldsetPrimitive.Legend
       data-slot="fieldset-legend"
-      className={cn("text-base font-medium", className)}
+      className={cn("text-[length:var(--text-section)] leading-(--text-section--line-height) tracking-(--text-section--letter-spacing) font-medium", className)}
       {...props}
     />
   )

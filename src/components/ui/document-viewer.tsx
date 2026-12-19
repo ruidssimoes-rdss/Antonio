@@ -217,7 +217,7 @@ function DocumentViewer({
                     key={page.id}
                     aria-label={page.title}
                     data-slot="document-viewer-page"
-                    className="relative shrink-0 overflow-hidden rounded-md border bg-card"
+                    className="relative shrink-0 overflow-hidden rounded-md border border-(--raised-edge) bg-card"
                     style={{ width, height }}
                   >
                     <div

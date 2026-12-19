@@ -31,7 +31,7 @@ function StatRow({
       {items.map((item) => (
         <div key={item.label} className={cn("flex flex-col-reverse gap-0.5", look === "framed" && "bg-background p-4")}>
           <dt className="text-sm text-muted-foreground">{item.label}</dt>
-          <dd className={cn("font-medium text-foreground tabular-nums", look === "framed" ? "text-xl" : "text-base")}>{item.value}</dd>
+          <dd className={cn("text-foreground tabular-nums", look === "framed" ? "text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-(--text-heading--letter-spacing) weight-display" : "text-[length:var(--text-section)] leading-(--text-section--line-height) tracking-(--text-section--letter-spacing) font-medium")}>{item.value}</dd>
         </div>
       ))}
     </dl>

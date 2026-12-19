@@ -23,8 +23,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "4.0.1",
+    "release": "4.1.0",
     "changes": [
+      {
+        "date": "2026-12-19",
+        "version": "4.1.0",
+        "kind": "Updated",
+        "text": "one signal each. In Day a floating surface has its shadow and no edge; in Night its lighter fill. `--popover-border` is transparent in both."
+      },
       {
         "date": "2026-12-06",
         "version": "3.1.0",

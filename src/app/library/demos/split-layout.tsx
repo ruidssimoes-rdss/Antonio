@@ -141,7 +141,7 @@ function PageGridCoverDemo() {
   const [unit, setUnit] = React.useState("1.3")
   return (
     <Row label="B Covers, Level 1's twelve units">
-      <div className="brand-sample flex w-224 max-w-full flex-col rounded-lg border bg-card p-6">
+      <div className="brand-sample flex w-224 max-w-full flex-col rounded-lg border border-(--raised-edge) bg-card p-6">
         <PageGrid
           look="cover"
           pages={covers}

@@ -2,6 +2,28 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 4.1.0
+
+19 December 2026
+
+The 4.0.0 rules, carried into every piece, and a check that reads them in an app.
+
+### New
+
+- **Check**: `npx antonio-ui check` reads five more rules and lists them as worth a look: more than one display line on a page, a type size off the ladder, display type or a figure at weight `500`, a name or value in the muted grey, and two signals on one box. Needs installer `0.8.0`.
+
+### Updated
+
+- **Popover, Menu, Select, Hover Card, Toast, Dialog, Alert Dialog**: one signal each. In Day a floating surface has its shadow and no edge; in Night its lighter fill. `--popover-border` is transparent in both.
+- **Dialog, Alert Dialog, Sheet, Drawer, Form, Questionnaire, Peek Card**: titles at the section step, `15px` on `20px`, instead of `16px`.
+- **Text**: `variant="title"` takes the lead step, `15px` on `20px` in an app and `20px` on `28px` inside Site Column.
+- **Field**: a legend takes the section step. **Empty State** at page size, **Error State** at page size and **Inline Edit** titles take the section and page title steps.
+- **Stat Row**: framed values are `20px` at weight `400`; plain values take the section step.
+- **Banner, Copy Button, Screen Stage, Brand Sphere**: wells show their fill and no edge.
+- **Attachment, Document Viewer, Split Layout**: the edge is `--raised-edge`, so in Night the raised fill is the one signal.
+- **Chart**: the tooltip is a floating surface, on the popover fill with its shadow.
+- **Pricing**: prices take the figure step, `28px` on `32px`, so the page keeps one display line; "a month" is muted.
+
 ## 4.0.1
 
 19 December 2026
