@@ -4,7 +4,7 @@
   "title": "Tooltip",
   "description": "A small label that appears on hover or focus to explain a control.",
   "dependencies": [
-    "@base-ui/react@^1.9.0",
+    "@base-ui/react@^1.10.0",
     "cn@^0.5.2"
   ],
   "registryDependencies": [
@@ -23,7 +23,7 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "4.0.0",
+    "release": "4.0.1",
     "changes": [
       {
         "date": "2026-12-06",

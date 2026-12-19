@@ -2,6 +2,14 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 4.0.1
+
+19 December 2026
+
+### Fixed
+
+- **Dialog, Drawer, Popover, Menu, Select, Combobox, Number Field, Scroll Area**: now on Base UI `1.10.0`, with steadier focus in open popups, popups that flip to the roomier side, and fewer hydration warnings. Run `npx antonio-ui update` to pick it up.
+
 ## 4.0.0
 
 19 December 2026

@@ -4,7 +4,7 @@
   "title": "Inspector",
   "description": "A record's properties in two columns, each value edited where it sits: text, a choice or a date.",
   "dependencies": [
-    "@base-ui/react@^1.9.0",
+    "@base-ui/react@^1.10.0",
     "cn@^0.5.2",
     "date-fns@^4.4.0"
   ],
@@ -25,7 +25,7 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "4.0.0",
+    "release": "4.0.1",
     "changes": [
       {
         "date": "2026-12-05",

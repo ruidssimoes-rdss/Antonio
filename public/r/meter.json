@@ -4,7 +4,7 @@
   "title": "Meter",
   "description": "How much of a known amount is used, like storage or a quota, with tones at high use.",
   "dependencies": [
-    "@base-ui/react@^1.9.0",
+    "@base-ui/react@^1.10.0",
     "cn@^0.5.2"
   ],
   "files": [
@@ -17,6 +17,6 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "4.0.0"
+    "release": "4.0.1"
   }
 }

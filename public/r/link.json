@@ -4,7 +4,7 @@
   "title": "Link",
   "description": "A styled anchor: inline in text, standalone with an arrow, or external with its own icon.",
   "dependencies": [
-    "@base-ui/react@^1.9.0",
+    "@base-ui/react@^1.10.0",
     "cn@^0.5.2"
   ],
   "registryDependencies": [
@@ -20,6 +20,6 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "4.0.0"
+    "release": "4.0.1"
   }
 }

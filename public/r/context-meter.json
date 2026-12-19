@@ -4,7 +4,7 @@
   "title": "Context Meter",
   "description": "How full an AI model's context window is, split into what fills it, with a compact ring for toolbars.",
   "dependencies": [
-    "@base-ui/react@^1.9.0",
+    "@base-ui/react@^1.10.0",
     "cn@^0.5.2"
   ],
   "registryDependencies": [
@@ -21,6 +21,6 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "4.0.0"
+    "release": "4.0.1"
   }
 }
