@@ -224,7 +224,7 @@
   --text-section: 15px;
   --text-section--line-height: 20px;
   --text-section--letter-spacing: -0.015em;
-  /* Display steps: large figures, as Pricing's prices (32), and the Foundations "Aa" (40). */
+  /* Display steps: the one display line on a page (32), and the Foundations "Aa" (40). */
   --text-display: 32px;
   --text-display--line-height: 36px;
   --text-display--letter-spacing: -0.025em;
@@ -389,9 +389,10 @@
    stronger than the muted hover. --tooltip, --tooltip-foreground and
    --tooltip-border are the bordered tooltip. --track is the empty part of
    Progress and Slider, and Skeleton blocks; --range is the Slider's filled part.
-   Paper: menus and select lists sit on --popover with the --popover-border
-   edge and the paper shadow; rows inside use --popover-accent on hover and
-   --popover-selected when chosen.
+   Paper: menus and select lists sit on --popover with one signal, the
+   paper shadow in Day and the lighter fill in Night (--popover-border is
+   transparent in both, kept so a piece can still ask for an edge); rows
+   inside use --popover-accent on hover and --popover-selected when chosen.
    Status: --success, --info and --warning are 60 percent of --destructive's
    chroma, turned to hues 150, 250 and 70; in Night at its lightness, in Day
    a step darker (0.54) so they read at 4.5:1 as text. --destructive-ink is
@@ -655,10 +656,10 @@
   --tooltip-foreground: #202020;
   --tooltip-border: var(--border);
   --track: rgb(0 0 0 / 6%);
-  --popover-border: var(--border);
+  --popover-border: transparent;
   --popover-accent: rgb(0 0 0 / 5%);
   --popover-selected: rgb(0 0 0 / 10%);
-  --paper-shadow: 0 1px 2px rgb(32 32 32 / 6%), 0 10px 28px -8px rgb(32 32 32 / 16%);
+  --paper-shadow: 0 1px 3px rgb(32 32 32 / 8%), 0 12px 32px -8px rgb(32 32 32 / 18%);
   --thumb-shadow: 0 0 0 0.5px rgb(25 25 25 / 10%), 0 1px 2px rgb(25 25 25 / 12%), 0 3px 8px rgb(25 25 25 / 10%);
   --range: #0d0d0d;
   --scrim: rgb(0 0 0 / 40%);
@@ -762,7 +763,7 @@
   --tooltip-foreground: #efefef;
   --tooltip-border: var(--border);
   --track: rgb(255 255 255 / 7%);
-  --popover-border: var(--border);
+  --popover-border: transparent;
   --popover-accent: rgb(255 255 255 / 9%);
   --popover-selected: rgb(255 255 255 / 15%);
   --paper-shadow: 0 1px 2px rgb(5 5 5 / 40%), 0 12px 32px -8px rgb(5 5 5 / 70%);

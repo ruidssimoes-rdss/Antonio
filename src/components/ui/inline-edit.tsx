@@ -26,7 +26,7 @@ type InlineEditProps = {
 }
 
 const box = {
-  title: "h-9 px-2 text-xl",
+  title: "h-9 px-2 text-[length:var(--text-page-title)] leading-(--text-page-title--line-height) tracking-(--text-page-title--letter-spacing)",
   body: "h-7 px-2 text-sm",
 }
 

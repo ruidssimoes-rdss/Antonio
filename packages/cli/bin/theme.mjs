@@ -191,7 +191,7 @@ const tokens = {
   "tooltip-foreground": ["#202020", "#efefef"],
   "tooltip-border": ["var(--border)", "var(--border)"],
   track: ["rgb(0 0 0 / 6%)", "rgb(255 255 255 / 7%)"],
-  "popover-border": ["var(--border)", "var(--border)"],
+  "popover-border": ["transparent", "transparent"],
   "popover-accent": ["rgb(0 0 0 / 5%)", "rgb(255 255 255 / 9%)"],
   "popover-selected": ["rgb(0 0 0 / 10%)", "rgb(255 255 255 / 15%)"],
   range: ["#0d0d0d", "#cccccc"],

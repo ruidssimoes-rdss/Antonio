@@ -304,7 +304,7 @@ function SectionReaderHead({ seed, eyebrow, title }: { seed: string; eyebrow?: R
       <Scene seed={seed} aria-hidden="true" className="size-12 shrink-0 rounded-lg" />
       <div className="flex min-w-0 flex-col">
         {eyebrow && <p className="text-sm text-muted-foreground">{eyebrow}</p>}
-        <p className="truncate text-base font-medium text-foreground">{title}</p>
+        <p className="truncate text-[length:var(--text-section)] leading-(--text-section--line-height) tracking-(--text-section--letter-spacing) font-medium text-foreground">{title}</p>
       </div>
     </div>
   )

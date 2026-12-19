@@ -34,7 +34,7 @@ function BrandSphere({
         sizes[size],
         tone === "brand"
           ? "[background:linear-gradient(to_bottom,color-mix(in_oklab,var(--sphere)_50%,white),var(--sphere)_55%,color-mix(in_oklab,var(--sphere)_60%,black))]"
-          : "border border-border bg-muted",
+          : "bg-track",
         className
       )}
       style={{ "--sphere": color ?? "var(--brand, var(--primary))", ...style } as React.CSSProperties}

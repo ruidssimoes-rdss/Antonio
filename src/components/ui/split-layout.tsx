@@ -95,7 +95,7 @@ function SplitLayoutCard({
       data-align={align}
       aria-label={label}
       className={cn(
-        "@container/split-card relative flex min-h-0 min-w-0 flex-col overflow-y-auto rounded-lg border border-border bg-card",
+        "@container/split-card relative flex min-h-0 min-w-0 flex-col overflow-y-auto rounded-lg border border-(--raised-edge) bg-card",
         inset === "default" && "p-6 @lg/split-card:p-12"
       )}
     >
@@ -182,7 +182,7 @@ function SplitLayout({
             data-slot="split-layout-foot"
             role={footLabel ? "region" : undefined}
             aria-label={footLabel}
-            className="flex h-11 shrink-0 items-center gap-3 rounded-lg border border-border bg-card px-4"
+            className="flex h-11 shrink-0 items-center gap-3 rounded-lg border border-(--raised-edge) bg-card px-4"
           >
             {foot}
           </div>

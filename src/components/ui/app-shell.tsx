@@ -2239,7 +2239,7 @@ function AppShell({
               <aside
                 aria-label={panel.title}
                 style={{ width: `min(${panelWidth}px, 60%)` }}
-                className="absolute inset-y-0 right-0 z-10 flex flex-col border-l border-border bg-sheet shadow-paper"
+                className="absolute inset-y-0 right-0 z-10 flex flex-col border-l border-(--panel-edge) bg-sheet shadow-paper"
               >
                 {panelBody}
               </aside>

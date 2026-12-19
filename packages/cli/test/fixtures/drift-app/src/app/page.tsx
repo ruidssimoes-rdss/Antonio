@@ -19,6 +19,11 @@ export default function Today() {
         <StatCard label="Instructors" value="6" />
         <StatCard label="Waitlist" value="9" />
       </div>
+      <h2 className="text-section text-muted-foreground">This week</h2>
+      <p className="text-display font-medium">€1,280</p>
+      <p className="text-display">€940</p>
+      <p className="text-lg">Tides at Carcavelos</p>
+      <div className="rounded-xl border shadow-paper">Swell report</div>
       <Card>
         <Card>Next lesson: Carcavelos, 09:30 &mdash; 6 surfers</Card>
       </Card>

@@ -27,6 +27,14 @@
 //              code sample uses is imported in that sample
 //   locale     no US locale fallbacks ("en-US"): dates read the UK way
 //              (en-GB) and weeks start on Monday
+//   ladder     type sizes from the ladder (text-xs, text-sm and the named
+//              steps: body, lead, section, heading, page title, figure,
+//              display), not Tailwind's own text-base to text-9xl
+//   display    display type and figures at the display weight (400), never
+//              font-medium
+//   signal     one signal per box: an edge and a shadow on the same box, or
+//              a raised fill (bg-card) with the plain hairline, which in
+//              Night would sit on the fill (use border-(--raised-edge))
 // The allowlist below names the few places a rule is broken on purpose, each
 // with its reason. "Look" entries are open design questions; "Stock"
 // entries are shadcn's own code.
@@ -79,6 +87,28 @@ const allow = [
   { file: "src/components/ui/drawer.tsx", text: "[--bleed:3rem]", rule: "size", why: "Stock: the drawer's own sizing variables, read by its swipe code." },
   { file: "src/components/ui/drawer.tsx", text: "[--closed-transform:", rule: "size", why: "Stock: the drawer's closed position, 2px past the edge so its shadow hides too." },
   { file: "src/components/ui/animated-icon.tsx", text: "[transform-origin:8px_8px]", rule: "size", why: "The centre of the icon grid, in the icon's own 16 unit drawing, not a page size." },
+  // ladder
+  { file: "src/components/ui/input.tsx", text: "text-base", rule: "ladder", why: "Stock: a field's text is 16 on a phone, so the phone does not zoom in on focus; 13 from md." },
+  { file: "src/components/ui/textarea.tsx", text: "text-base", rule: "ladder", why: "Stock: a field's text is 16 on a phone, so the phone does not zoom in on focus; 13 from md." },
+  { file: "src/components/ui/questionnaire.tsx", text: "px-2.5 py-1 text-base", rule: "ladder", why: "Stock: a field's text is 16 on a phone, so the phone does not zoom in on focus; 13 from md." },
+  { file: "src/components/ui/answer-field.tsx", text: "h-12 rounded-xl px-4 text-base", rule: "ladder", why: "Stock: a field's text is 16 on a phone, so the phone does not zoom in on focus; 13 from md." },
+  { file: "src/components/ui/answer-field.tsx", text: "<q lang", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
+  { file: "src/components/ui/note.tsx", text: "text-base leading-6.5", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
+  { file: "src/components/ui/exam-part.tsx", text: "text-base leading-6.5", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
+  { file: "src/components/ui/forms-table.tsx", text: "text-base", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
+  { file: "src/components/ui/prose.tsx", text: "[&_h1]:text-base", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
+  { file: "src/components/ui/prose.tsx", text: "[&_h3]:text-xl", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
+  { file: "src/components/ui/prose.tsx", text: "[&_table]:text-base", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
+  { file: "src/components/ui/question.tsx", text: "text-xl leading-10", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
+  { file: "src/components/ui/question.tsx", text: "text-xl leading-7", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
+  { file: "src/components/ui/section-reader.tsx", text: "text-base text-primary", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
+  { file: "src/components/ui/intro-card.tsx", text: "text-base font-medium", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
+  { file: "src/components/ui/intro-card.tsx", text: "text-base text-muted-foreground", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
+  { file: "src/app/page.tsx", text: "text-xl font-medium", rule: "ladder", why: "The landing stays as it is." },
+  { file: "src/app/page.tsx", text: "className=\"text-base\"", rule: "ladder", why: "The landing stays as it is." },
+  { file: "src/components/landing/word-drum.tsx", text: "text-2xl", rule: "ladder", why: "The landing drum stays as it is." },
+  // signal
+  { file: "src/app/library/miniatures.tsx", text: "border-tooltip-border/80", rule: "signal", why: "The glass tooltip in its miniature: the bordered tooltip is its look, its shadow only in Day." },
   // sample
 ]
 
@@ -349,6 +379,40 @@ for (const file of sampleFiles) {
     ts.forEachChild(node, visit)
   }
   visit(source)
+}
+
+// Class strings: the ladder, the display weight and one signal per box,
+// read from each string of classes as a whole (prefixed classes such as
+// hover: or md: are states and sizes of their own and left out).
+const ladderSizes = /^text-(?:base|lg|[2-9]?xl)(?:\/[\w.]+)?$/
+const displaySizes = /^text-(?:display|display-lg|hero|figure|book-title|book-title-sm|book-task|book-task-sm|book-score)$|^text-\[length:var\(--text-(?:display|display-lg|hero|figure)\)\]$/
+const edge = /^(?:border|border-(?:border|input|foreground\/\d+)|ring|ring-1|ring-foreground\/\d+)$/
+for (const path of files.filter((path) => /\.(tsx|ts)$/.test(path))) {
+  const file = relative(root, path)
+  const text = readFileSync(path, "utf8")
+  const lines = text.split("\n")
+  for (const match of text.matchAll(/"([^"\n]*)"|`([^`]*)`/g)) {
+    const value = match[1] ?? match[2]
+    if (!/\b(?:text|border|shadow|ring|font)-/.test(value)) continue
+    const classes = value.split(/\s+/).filter(Boolean)
+    const bare = classes.filter((name) => !name.includes(":"))
+    const at = text.slice(0, match.index).split("\n").length - 1
+    const say = (rule, found, why) => {
+      // A string that spans lines is judged on the line its class is on.
+      const offset = value.slice(0, value.indexOf(found)).split("\n").length - 1
+      const line = at + offset
+      const hits = allow.flatMap((a, n) => (a.file === file && a.rule === rule && lines[line]?.includes(a.text) ? [n] : []))
+      hits.forEach((n) => used.add(n))
+      if (!hits.length) problems.push(`${file}:${line + 1}  ${rule}  ${found}  (${why})`)
+    }
+    for (const name of classes) if (ladderSizes.test(name.split(":").pop())) say("ladder", name, "a size off the ladder; use text-xs, text-sm or a named step (body, lead, section, heading, page-title, figure, display)")
+    const display = bare.find((name) => displaySizes.test(name))
+    if (display && bare.includes("font-medium")) say("display", "font-medium", `${display} is display type or a figure: weight-display (400), not font-medium`)
+    const edged = bare.find((name) => edge.test(name)) && !bare.some((name) => /^(?:border-(?:transparent|0|none|popover-border|\(--panel-edge\))|ring-0)$/.test(name))
+    const shadowed = bare.find((name) => /^shadow-(?!none$)[\w-]+$/.test(name))
+    if (edged && shadowed) say("signal", shadowed, "an edge and a shadow on one box; one signal: the shadow (overlays) or the edge")
+    if (bare.includes("bg-card") && bare.some((name) => /^border(?:-border)?$/.test(name)) && !bare.some((name) => /^border-\(--raised-edge\)$/.test(name))) say("signal", "bg-card", "a raised fill with the plain hairline: in Night that is two signals; use border-(--raised-edge)")
+  }
 }
 
 const stale = allow.filter((_, i) => !used.has(i))

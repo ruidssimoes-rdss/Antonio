@@ -4,15 +4,14 @@ import { cn } from "cn"
 
 import { ArrowUpRightIcon } from "@/components/icons"
 
-// Hover or keyboard focus: the well's fill and border step up one notch.
-const litWell =
-  "group-hover/tile:border-foreground/12 group-hover/tile:bg-foreground/5 group-has-[a:focus-visible]/tile:border-foreground/12 group-has-[a:focus-visible]/tile:bg-foreground/5"
+// Hover or keyboard focus: the well's fill steps up one notch.
+const litWell = "group-hover/tile:bg-foreground/7 group-has-[a:focus-visible]/tile:bg-foreground/7"
 const shown = "group-hover/tile:opacity-100 group-has-[a:focus-visible]/tile:opacity-100"
 
 // The one overview tile (rule 13), the same on every index: one surface, a
-// 150px well (190 from 1024) holding one slot (an icon or a still), with a
-// hairline border and a fill just off the panel (the text colour at 2.5%),
-// so the still inside carries the colour. The label row sits under the well
+// 150px well (190 from 1024) holding one slot (an icon or a still): a sunken
+// well with one signal, its fill (the text colour at 4%), and no edge, so
+// the still inside carries the colour. The label row sits under the well
 // on the panel itself: the name, an optional tag and the arrow, whose room
 // is always kept. No caption under the name: the tile names the page and the
 // page says the rest. The well is inert, since some stills hold real
@@ -41,7 +40,7 @@ function Tile({
       <div
         inert
         className={cn(
-          "flex h-(--size-tile) items-center justify-center overflow-hidden rounded-md border border-border bg-foreground/2.5 transition-colors duration-quick ease-even lg:h-(--size-tile-lg)",
+          "flex h-(--size-tile) items-center justify-center overflow-hidden rounded-md bg-foreground/4 transition-colors duration-quick ease-even lg:h-(--size-tile-lg)",
           litWell
         )}
       >

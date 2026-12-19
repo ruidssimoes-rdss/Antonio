@@ -27,7 +27,7 @@ function ColourArt() {
 function FacesArt() {
   return (
     <div className="flex items-baseline gap-4">
-      <span className="text-display-lg font-medium">Aa</span>
+      <span className="text-display-lg weight-display">Aa</span>
       <span className="font-mono text-display-lg">Aa</span>
     </div>
   )
@@ -56,7 +56,7 @@ function HeadingsArt() {
 // Figures: one amount at the display step, its unit quiet.
 function FiguresArt() {
   return (
-    <span className="text-display font-medium tabular-nums">
+    <span className="text-display weight-display tabular-nums">
       <span className="text-muted-foreground">€</span>1,280.50
     </span>
   )

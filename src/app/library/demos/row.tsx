@@ -41,7 +41,7 @@ function Row({
       {id && <RowAnchor id={id} at={anchorAt} />}
       {id && alsoAt.map((hash) => <RowAnchor key={hash} id={id} at={anchorAt} hash={hash} />)}
       {label !== undefined && (
-        <p className="text-base font-medium text-foreground in-data-[demo-stage]:truncate in-data-[demo-stage]:text-xs in-data-[demo-stage]:font-normal in-data-[demo-stage]:text-muted-foreground">
+        <p className="text-[length:var(--text-lead)] leading-(--text-lead--line-height) tracking-(--text-lead--letter-spacing) font-medium text-foreground in-data-[demo-stage]:truncate in-data-[demo-stage]:text-xs in-data-[demo-stage]:font-normal in-data-[demo-stage]:text-muted-foreground">
           {plain === label ? (
             label
           ) : (

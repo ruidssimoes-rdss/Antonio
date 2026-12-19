@@ -31,7 +31,7 @@ import { PageGridCoverDemo } from "./split-layout"
 function HandbookBody({ page }: { page: HandbookPage }) {
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="text-xl font-medium text-foreground">{page.title}</h2>
+      <h2 className="text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-(--text-heading--letter-spacing) font-medium text-foreground">{page.title}</h2>
       {page.body.map((line) => (
         <p key={line}>{line}</p>
       ))}

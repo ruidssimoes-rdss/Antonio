@@ -139,7 +139,7 @@ function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="empty-title"
       className={cn(
-        "font-heading text-sm leading-4 font-medium text-foreground group-data-[size=card]/empty:leading-5 group-data-[size=inline]/empty:leading-5 group-data-[size=page]/empty:text-base group-data-[size=page]/empty:leading-6",
+        "font-heading text-sm leading-4 font-medium text-foreground group-data-[size=card]/empty:leading-5 group-data-[size=inline]/empty:leading-5 group-data-[size=page]/empty:text-[length:var(--text-section)] group-data-[size=page]/empty:leading-(--text-section--line-height)",
         className
       )}
       {...props}

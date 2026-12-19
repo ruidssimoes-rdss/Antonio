@@ -51,7 +51,7 @@ const menuRadioRow =
 
 const menuLabel = "flex h-(--size-row-label) items-center px-2 text-xs text-muted-foreground data-inset:pl-8"
 
-const menuSeparator = "-mx-1.5 my-1 h-px bg-popover-border"
+const menuSeparator = "-mx-1.5 my-1 h-px bg-border"
 
 // Key caps sit on the selected fill, so they show on the paper and on a hovered row.
 const menuShortcut = "ml-auto flex gap-0.5 *:[kbd]:bg-popover-selected"

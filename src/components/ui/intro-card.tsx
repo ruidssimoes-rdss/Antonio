@@ -114,7 +114,7 @@ function IntroCard({
               <div className="flex flex-col gap-1">
                 {eyebrow && <p className="text-xs font-medium text-muted-foreground">{eyebrow}</p>}
                 <div className="flex items-start justify-between gap-3">
-                  <Title lang={titleLang} className="text-2xl font-medium text-foreground">{title}</Title>
+                  <Title lang={titleLang} className="text-[length:var(--text-book-section)] leading-(--text-book-section--line-height) font-medium text-foreground">{title}</Title>
                   {after}
                 </div>
               </div>
@@ -178,7 +178,7 @@ function IntroCardTerm({
     <IntroCardFloat className="max-w-72">
       <CardHeader>
         <div className="flex items-center justify-between gap-2">
-          <CardTitle lang={lang} className="text-2xl leading-8">{term}</CardTitle>
+          <CardTitle lang={lang} className="text-[length:var(--text-book-section)] leading-(--text-book-section--line-height)">{term}</CardTitle>
           {onListen && (
             <Button variant="ghost" size="icon" aria-label={listenLabel.replace("{term}", term)} onClick={onListen}>
               <VolumeIcon />

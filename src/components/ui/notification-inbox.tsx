@@ -192,7 +192,7 @@ function NotificationInbox({
         {unread > 0 && <span aria-hidden="true" className="absolute top-1 end-1 size-1.5 rounded-full bg-cobalt ring-2 ring-background" />}
       </PopoverTrigger>
       <PopoverContent align={align} className={cn("w-88 max-w-[calc(100vw-(--spacing(8)))] gap-0 p-0", className)}>
-        <div className="flex h-10 shrink-0 items-center gap-2 border-b border-popover-border ps-4 pe-2.5">
+        <div className="flex h-10 shrink-0 items-center gap-2 border-b border-border ps-4 pe-2.5">
           <p className="text-sm font-medium text-foreground">{labels.title}</p>
           {unread > 0 && <p className="text-sm text-muted-foreground tabular-nums">{count}</p>}
           <Button variant="ghost" size="sm" className="ms-auto" disabled={unread === 0} onClick={onMarkAllRead}>
@@ -202,7 +202,7 @@ function NotificationInbox({
         <ScrollArea className="flex min-h-0 flex-col [&_[data-slot=scroll-area-viewport]]:max-h-100">
           <NotificationList notifications={notifications} onSelect={onSelect} now={now} formatTime={formatTime} labels={given} className="p-1.5" />
         </ScrollArea>
-        {foot && <div className="flex h-10 shrink-0 items-center border-t border-popover-border px-2.5">{foot}</div>}
+        {foot && <div className="flex h-10 shrink-0 items-center border-t border-border px-2.5">{foot}</div>}
       </PopoverContent>
     </Popover>
   )

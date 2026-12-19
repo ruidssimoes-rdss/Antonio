@@ -56,7 +56,7 @@ function Learns() {
             ))}
           </SplitViewList>
           <SplitViewDetail>
-            <h3 className="text-base font-medium">{picked}</h3>
+            <h3 className="text-[length:var(--text-section)] leading-(--text-section--line-height) tracking-(--text-section--letter-spacing) font-medium">{picked}</h3>
             <p className="mt-1 text-sm text-muted-foreground">Replies go out on Monday.</p>
           </SplitViewDetail>
         </SplitView>
