@@ -235,7 +235,7 @@ function Composer() {
 
           <div className="flex flex-col gap-2">
             <Text variant="eyebrow">Your page, top to bottom</Text>
-            <ol className="flex flex-col rounded-xl border border-border bg-card">
+            <ol className="flex flex-col rounded-xl border border-(--raised-edge) bg-card">
               <li className="flex h-9 items-center px-3 text-sm text-muted-foreground">Header</li>
               {order.map((id, i) => (
                 <li key={id} className="flex h-9 items-center gap-2 border-t border-border pr-1 pl-3 text-sm">

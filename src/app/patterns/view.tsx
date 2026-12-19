@@ -348,7 +348,7 @@ function PatternView({
 
         <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1fr_var(--size-aside)]">
           <section aria-labelledby="pattern-notes">
-            <h2 id="pattern-notes" className="text-sm font-medium">
+            <h2 id="pattern-notes" className="text-[length:var(--text-section)] leading-(--text-section--line-height) font-medium tracking-(--text-section--letter-spacing)">
               What it does, and why
             </h2>
             {worked && <p className="mt-1 text-sm text-muted-foreground">Changes from Before, pinned on After.</p>}
@@ -379,7 +379,7 @@ function PatternView({
 
           <div className="flex flex-col gap-8">
             <section aria-labelledby="pattern-start">
-              <h2 id="pattern-start" className="text-sm font-medium">
+              <h2 id="pattern-start" className="text-[length:var(--text-section)] leading-(--text-section--line-height) font-medium tracking-(--text-section--letter-spacing)">
                 Start from
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -400,7 +400,7 @@ function PatternView({
             </section>
 
             <section aria-labelledby="pattern-test">
-              <h2 id="pattern-test" className="text-sm font-medium">
+              <h2 id="pattern-test" className="text-[length:var(--text-section)] leading-(--text-section--line-height) font-medium tracking-(--text-section--letter-spacing)">
                 Test it with
               </h2>
               <RuleLinks rules={[buildTwice]} />

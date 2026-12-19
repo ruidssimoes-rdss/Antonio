@@ -14,7 +14,7 @@ import { cn } from "cn"
 // small, the 12px size (the small print under a footer); figure, one large
 // number in tabular figures at the display weight, as a Stat Card shows it,
 // at 28 on 32 (the figure step, --text-figure; 32 on 40 on a site). The figure takes size "display" for the
-// display step, 32 (a plan's price on a pricing page); other variants
+// display step, 32 (the one key figure a page leads with); other variants
 // ignore size. trim starts the line at the
 // top of its capitals instead of the top of its line, so the words line up
 // with a box beside them (a footer's column names with the Brand Mark).
@@ -22,8 +22,8 @@ import { cn } from "cn"
 // quiet colour, sentence case as written (no uppercase, no letter spacing).
 // reading is the body size on a taller line, 13 on 20 (--text-reading; 15
 // on 24 on a site), in the text colour, for text of two lines or more.
-// title, 16 at weight 500 in the text colour (a person's or
-// a record's name at the top of a panel); quiet, 12 in the secondary
+// title, the lead step at weight 500 in the text colour, 15 on 20 (20 on
+// 28 on a site): a person's or a record's name at the top of a panel; quiet, 12 in the secondary
 // colour (a line under a name, a key hint, a count; text has two greys,
 // --quiet-foreground is for marks only). Any
 // variant takes mono, Geist Mono for codes, times, counts and log lines,
@@ -46,7 +46,7 @@ const textVariants = {
     "text-[length:var(--text-figure)] leading-(--text-figure--line-height) tracking-(--text-figure--letter-spacing) weight-display text-foreground tabular-nums",
   eyebrow: "text-xs font-medium text-muted-foreground",
   reading: "text-[length:var(--text-reading)] leading-(--text-reading--line-height) text-foreground",
-  title: "text-base font-medium text-foreground",
+  title: "text-[length:var(--text-lead)] leading-(--text-lead--line-height) tracking-(--text-lead--letter-spacing) font-medium text-foreground",
   quiet: "text-xs text-muted-foreground",
 } as const
 

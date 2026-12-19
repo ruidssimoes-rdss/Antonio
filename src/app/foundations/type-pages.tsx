@@ -136,7 +136,7 @@ function HeadingsPage() {
             <p className={heading}>Surf season</p>
           </SpecItem>
           <SpecItem chips={['variant="title"', { value: row("title"), copy: false }]}>
-            <p className="truncate text-base font-medium">Surf season</p>
+            <p className="truncate text-[length:var(--text-lead)] leading-(--text-lead--line-height) tracking-(--text-lead--letter-spacing) font-medium">Surf season</p>
           </SpecItem>
           <SpecItem chips={["text-section", { value: row("section"), copy: false }]}>
             <p className={section}>Surf season</p>

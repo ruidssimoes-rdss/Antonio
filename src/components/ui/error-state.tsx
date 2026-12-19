@@ -73,7 +73,7 @@ function ErrorStateTitle({ className, ...props }: React.ComponentProps<"div">) {
     <EmptyTitle
       role="heading"
       aria-level={2}
-      className={cn("group-data-[error-size=page]/error-state:text-xl/7", className)}
+      className={cn("group-data-[error-size=page]/error-state:text-[length:var(--text-page-title)] group-data-[error-size=page]/error-state:leading-(--text-page-title--line-height)", className)}
       {...props}
     />
   )

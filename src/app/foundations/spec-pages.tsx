@@ -22,7 +22,7 @@ const colourGroups: { group: string; tokens: string[] }[] = [
   },
   {
     group: "Edges and focus",
-    tokens: ["border", "input", "control-edge", "mark-edge", "quiet-foreground", "popover-border", "ring", "field-focus", "halo"],
+    tokens: ["border", "input", "control-edge", "mark-edge", "quiet-foreground", "ring", "field-focus", "halo"],
   },
   {
     group: "Status",
@@ -41,7 +41,6 @@ const names: Record<string, string> = {
   "primary-foreground": "On primary",
   "popover-accent": "Menu hover",
   "popover-selected": "Menu chosen",
-  "popover-border": "Paper edge",
 }
 
 type Kind = "text" | "edge"

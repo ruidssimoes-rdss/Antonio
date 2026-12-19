@@ -29,7 +29,7 @@ function Banner({
       data-slot="banner"
       data-tone={tone}
       className={cn(
-        "flex w-full min-w-0 items-center gap-2.5 rounded-lg border bg-muted py-1.5 pr-1.5 pl-3 text-sm text-foreground",
+        "flex w-full min-w-0 items-center gap-2.5 rounded-lg border border-transparent bg-muted py-1.5 pr-1.5 pl-3 text-sm text-foreground",
         className
       )}
       {...props}

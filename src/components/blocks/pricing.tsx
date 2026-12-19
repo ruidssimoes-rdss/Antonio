@@ -93,10 +93,10 @@ function PricingBlock({
             </CardHeader>
             <CardContent className="flex flex-col gap-6">
               <div className="flex flex-col gap-1">
-                <Text variant="figure" size="display">
+                <Text variant="figure">
                   <RollingCounter value={plan.price[billing]} format={euros} />
                 </Text>
-                <Text>{billing === "monthly" ? "a month" : "a month, billed yearly"}</Text>
+                <Text variant="muted">{billing === "monthly" ? "a month" : "a month, billed yearly"}</Text>
               </div>
               <ul className="flex flex-col gap-2">
                 {plan.points.map((point) => (

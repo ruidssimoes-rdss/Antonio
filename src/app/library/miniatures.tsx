@@ -393,7 +393,7 @@ function MenuMini({ awake }: MiniatureProps) {
 function DialogMini() {
   return (
     <Dialog>
-      <div className="grid w-80 gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10">
+      <div className="grid w-80 gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground shadow-paper">
         <DialogHeader>
           <DialogTitle>Cancel lesson</DialogTitle>
           <DialogDescription>Tomás Amaro, Private lesson, Fri 4 Dec at Ericeira.</DialogDescription>
@@ -520,7 +520,7 @@ function AlertDialogMini() {
     <AlertDialog>
       <div
         data-size="default"
-        className="group/alert-dialog-content grid w-80 gap-4 rounded-xl bg-popover p-4 text-popover-foreground ring-1 ring-foreground/10"
+        className="group/alert-dialog-content grid w-80 gap-4 rounded-xl bg-popover p-4 text-popover-foreground shadow-paper"
       >
         <AlertDialogHeader>
           <AlertDialogTitle>Release Maré 2.4?</AlertDialogTitle>
@@ -948,7 +948,7 @@ function ConfirmPopoverMini() {
     <ConfirmPopover>
       <div className="flex flex-col items-start gap-1">
         <ConfirmPopoverTrigger render={<Button variant="destructive" />}>Delete release</ConfirmPopoverTrigger>
-        <div className="flex w-64 flex-col gap-3 rounded-lg bg-popover p-3 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10">
+        <div className="flex w-64 flex-col gap-3 rounded-lg bg-popover p-3 text-sm text-popover-foreground shadow-paper">
           <PopoverHeader>
             <PopoverTitle>Delete Maré 2.4?</PopoverTitle>
             <PopoverDescription>Its notes and tag go too. This cannot be undone.</PopoverDescription>
@@ -1053,7 +1053,7 @@ const noopB = () => {}
 
 // Popover paper, from popover.tsx (PopoverContent's popup classes).
 const popoverPaperB =
-  "z-50 flex w-72 origin-(--transform-origin) flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden"
+  "z-50 flex w-72 origin-(--transform-origin) flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-paper outline-hidden"
 
 // Data table ------------------------------------------------------------------
 
@@ -1347,7 +1347,7 @@ function HoverCardMini() {
   return (
     <div className="flex flex-col items-center gap-1">
       <Button variant="link">Inês Carvalho</Button>
-      <div className="z-50 w-64 origin-(--transform-origin) rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden">
+      <div className="z-50 w-64 origin-(--transform-origin) rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-paper outline-hidden">
         <div className="flex gap-3">
           <Avatar>
             <AvatarFallback>IC</AvatarFallback>
@@ -1859,7 +1859,7 @@ function NavigationMenuMini({ awake }: MiniaturePropsC) {
         </div>
         <div className={navigationMenuTriggerStyle()}>Changelog</div>
       </div>
-      <div className="w-48 rounded-lg bg-popover p-1 text-popover-foreground shadow ring-1 ring-foreground/10">
+      <div className="w-48 rounded-lg bg-popover p-1 text-popover-foreground shadow-paper">
         <MenuGlideRowsC
           awake={awake}
           mark="h-8 bg-muted"
@@ -1977,7 +1977,7 @@ function PopoverMini() {
     <Popover>
       <div className="flex flex-col items-start gap-1">
         <PopoverTrigger render={<Button variant="outline" />}>Maré 2.4</PopoverTrigger>
-        <div className="flex w-72 flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10">
+        <div className="flex w-72 flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-paper">
           <PopoverHeader>
             <PopoverTitle>Maré 2.4</PopoverTitle>
             <PopoverDescription>Tag due Fri 4 Dec. In review, with tide alerts and group bookings.</PopoverDescription>
@@ -2488,7 +2488,7 @@ function TimelineMini() {
 // ToastClose), since its parts need a toast in a manager.
 function ToastMini() {
   return (
-    <div className="w-80 rounded-2xl border bg-popover text-popover-foreground shadow-lg">
+    <div className="w-80 rounded-2xl bg-popover text-popover-foreground shadow-paper">
       <div className="flex items-center gap-3 overflow-hidden p-4">
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="text-sm font-medium">Booking cancelled</div>
@@ -2657,7 +2657,7 @@ function RollingCounterMini({ awake }: MiniatureProps) {
   return (
     <div className="flex flex-col gap-1">
       <span className="text-sm text-muted-foreground">Bookings today</span>
-      <RollingCounter value={awake ? 129 : 128} className="text-display font-medium" />
+      <RollingCounter value={awake ? 129 : 128} className="text-display weight-display" />
     </div>
   )
 }
@@ -2885,7 +2885,7 @@ function NotificationInboxMini() {
   const now = new Date(2026, 11, 5, 9, 40)
   return (
     <div className="flex w-72 flex-col rounded-xl border border-popover-border bg-popover text-popover-foreground shadow-paper">
-      <div className="flex h-10 items-center gap-2 border-b border-popover-border px-4">
+      <div className="flex h-10 items-center gap-2 border-b border-border px-4">
         <span className="text-sm font-medium">Notifications</span>
         <span className="text-sm text-muted-foreground">1 unread</span>
       </div>
@@ -2909,7 +2909,7 @@ function ShortcutSheetMini() {
     ["Inbox", [["G"], ["I"]]],
   ]
   return (
-    <div className="flex w-64 flex-col gap-2 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10">
+    <div className="flex w-64 flex-col gap-2 rounded-xl bg-popover p-4 text-sm text-popover-foreground shadow-paper">
       <span className="font-medium">Keyboard shortcuts</span>
       <div className="flex flex-col">
         {rows.map(([label, keys]) => (

@@ -59,7 +59,7 @@ function GenieArt() {
       <svg viewBox="0 0 120 56" className="h-14 w-30" aria-hidden="true">
         <path
           d="M6 0 H58 C 60 14, 118 16, 118 28 V 50 Q 118 56 112 56 H 6 Q 0 56 0 50 V 6 Q 0 0 6 0 Z"
-          className="fill-popover stroke-popover-border"
+          className="fill-popover stroke-border"
           strokeWidth={1}
         />
       </svg>
@@ -97,7 +97,7 @@ function PageTransitionsArt() {
 
 function DrumArt() {
   return (
-    <div className="flex flex-col items-center text-base leading-6">
+    <div className="flex flex-col items-center text-[length:var(--text-lead)] leading-6">
       <span className="text-muted-foreground opacity-25 blur-(--blur-faint)">Buttons</span>
       <span className="text-foreground">Forms</span>
       <span className="text-muted-foreground opacity-45 blur-(--blur-faint)">Data display</span>
@@ -184,7 +184,7 @@ function OverlayEntrancesArt() {
       <span className="flex h-7 items-center rounded-md border border-border bg-background px-2.5 text-sm">Edit lesson</span>
       <div className="flex items-start gap-2">
         {["scale-90 opacity-40", "scale-95 opacity-70", ""].map((step) => (
-          <span key={step || "open"} className={`h-10 w-14 origin-top-left rounded-lg bg-popover shadow-paper ring-1 ring-foreground/10 ${step}`} />
+          <span key={step || "open"} className={`h-10 w-14 origin-top-left rounded-lg bg-popover shadow-paper ${step}`} />
         ))}
       </div>
     </div>

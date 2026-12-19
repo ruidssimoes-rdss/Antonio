@@ -11,7 +11,7 @@ function HalftoneFieldDemo() {
         <div className="relative w-full max-w-3xl overflow-hidden rounded-xl border">
           <HalftoneField seed="mare" className="absolute inset-0" />
           <div className="relative flex h-48 flex-col justify-end gap-1 p-6">
-            <span className="text-base font-medium">Maré</span>
+            <span className="text-[length:var(--text-lead)] leading-(--text-lead--line-height) tracking-(--text-lead--letter-spacing) font-medium">Maré</span>
             <span className="text-sm text-muted-foreground">Surf lessons on the Lisbon coast</span>
           </div>
         </div>

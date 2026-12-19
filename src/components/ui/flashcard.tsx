@@ -58,7 +58,7 @@ function Flashcard({
         <div aria-live="polite">
           {revealed && (
             <div className="mt-4 border-t pt-4">
-              <p className="text-xl font-medium text-foreground">{meaning}</p>
+              <p className="text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-(--text-heading--letter-spacing) font-medium text-foreground">{meaning}</p>
               {example && (
                 <p className="mt-1 text-[length:var(--text-touch)] leading-(--text-touch--line-height) text-muted-foreground">
                   <span lang={lang} className="text-foreground">{example.text}</span> {example.translation}

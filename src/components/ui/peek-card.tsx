@@ -30,7 +30,7 @@ function PeekCardIntro({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function PeekCardTitle({ className, ...props }: React.ComponentProps<"h3">) {
-  return <h3 data-slot="peek-card-title" className={cn("text-base font-medium text-foreground", className)} {...props} />
+  return <h3 data-slot="peek-card-title" className={cn("text-[length:var(--text-section)] leading-(--text-section--line-height) tracking-(--text-section--letter-spacing) font-medium text-foreground", className)} {...props} />
 }
 
 function PeekCardDescription({ className, ...props }: React.ComponentProps<"p">) {

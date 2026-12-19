@@ -311,8 +311,12 @@
     "reading-app/definicoes",
     "site/patterns/settings"
    ],
-   "requiresTokens": [],
-   "size": 1445,
+   "requiresTokens": [
+    "--text-section",
+    "--text-section--letter-spacing",
+    "--text-section--line-height"
+   ],
+   "size": 1490,
    "synonyms": [
     "confirm",
     "are you sure",
@@ -586,7 +590,7 @@
     "--sheet",
     "--size-aside"
    ],
-   "size": 26531,
+   "size": 26528,
    "synonyms": [
     "layout",
     "sidebar layout",
@@ -665,10 +669,11 @@
    ],
    "usedBy": [],
    "requiresTokens": [
+    "--raised-edge",
     "--size-row",
     "--size-row-lg"
    ],
-   "size": 1819,
+   "size": 1831,
    "synonyms": []
   },
   {
@@ -910,7 +915,7 @@
     "site/patterns/review-agent-work"
    ],
    "requiresTokens": [],
-   "size": 1446,
+   "size": 1419,
    "synonyms": [
     "chip",
     "tag",
@@ -963,7 +968,7 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 838,
+   "size": 848,
    "synonyms": [
     "announcement",
     "site notice"
@@ -1963,7 +1968,7 @@
     "--swatch-1",
     "--swatch-5"
    ],
-   "size": 10491,
+   "size": 10489,
    "synonyms": [
     "graph",
     "plot"
@@ -2557,7 +2562,7 @@
     "site/shell"
    ],
    "requiresTokens": [],
-   "size": 1403,
+   "size": 1413,
    "synonyms": [],
    "intents": [
     "copy a value to the clipboard",
@@ -2998,8 +3003,12 @@
     "site/patterns/unsaved-changes",
     "site/shell"
    ],
-   "requiresTokens": [],
-   "size": 1360,
+   "requiresTokens": [
+    "--text-section",
+    "--text-section--letter-spacing",
+    "--text-section--line-height"
+   ],
+   "size": 1396,
    "synonyms": [
     "modal",
     "window"
@@ -3130,8 +3139,10 @@
     "site/patterns/document-check",
     "site/patterns/record"
    ],
-   "requiresTokens": [],
-   "size": 3908,
+   "requiresTokens": [
+    "--raised-edge"
+   ],
+   "size": 3920,
    "synonyms": [],
    "intents": [
     "show a scanned document",
@@ -3163,9 +3174,12 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [
-    "--color-popover"
+    "--color-popover",
+    "--text-section",
+    "--text-section--letter-spacing",
+    "--text-section--line-height"
    ],
-   "size": 2808,
+   "size": 2845,
    "synonyms": [
     "bottom sheet"
    ],
@@ -3251,8 +3265,11 @@
     "site/patterns/no-results",
     "site/shell"
    ],
-   "requiresTokens": [],
-   "size": 2510,
+   "requiresTokens": [
+    "--text-section",
+    "--text-section--line-height"
+   ],
+   "size": 2533,
    "synonyms": [
     "empty state",
     "no data",
@@ -3320,8 +3337,11 @@
     "site/patterns/first-run",
     "site/patterns/no-results"
    ],
-   "requiresTokens": [],
-   "size": 1258,
+   "requiresTokens": [
+    "--text-page-title",
+    "--text-page-title--line-height"
+   ],
+   "size": 1292,
    "synonyms": [
     "404",
     "not found",
@@ -3419,8 +3439,11 @@
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes"
    ],
-   "requiresTokens": [],
-   "size": 2670,
+   "requiresTokens": [
+    "--text-section",
+    "--text-section--line-height"
+   ],
+   "size": 2700,
    "synonyms": [],
    "intents": [
     "label input and error text together",
@@ -3582,8 +3605,12 @@
    "composedOf": [],
    "usedIn": [],
    "usedBy": [],
-   "requiresTokens": [],
-   "size": 613,
+   "requiresTokens": [
+    "--text-section",
+    "--text-section--letter-spacing",
+    "--text-section--line-height"
+   ],
+   "size": 662,
    "synonyms": [],
    "intents": [
     "build a form with sections",
@@ -3913,7 +3940,7 @@
     "portfolio/work/[slug]"
    ],
    "requiresTokens": [],
-   "size": 2543,
+   "size": 2541,
    "synonyms": [],
    "added": {
     "date": "2026-12-06"
@@ -3985,7 +4012,7 @@
     "--brand",
     "--primary"
    ],
-   "size": 805,
+   "size": 797,
    "synonyms": [],
    "added": {
     "date": "2026-12-07"
@@ -4018,9 +4045,12 @@
    ],
    "usedBy": [],
    "requiresTokens": [
-    "--raised-edge"
+    "--raised-edge",
+    "--text-section",
+    "--text-section--letter-spacing",
+    "--text-section--line-height"
    ],
-   "size": 985,
+   "size": 1031,
    "synonyms": [],
    "added": {
     "date": "2026-12-07"
@@ -4121,8 +4151,12 @@
    "usedBy": [
     "site/patterns/record"
    ],
-   "requiresTokens": [],
-   "size": 1847,
+   "requiresTokens": [
+    "--text-page-title",
+    "--text-page-title--letter-spacing",
+    "--text-page-title--line-height"
+   ],
+   "size": 1895,
    "synonyms": [],
    "intents": [
     "edit text where it sits",
@@ -5117,7 +5151,7 @@
     "--size-row",
     "--size-row-label"
    ],
-   "size": 3082,
+   "size": 3081,
    "synonyms": [
     "dropdown",
     "actions menu",
@@ -5478,7 +5512,7 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 3211,
+   "size": 3208,
    "synonyms": [],
    "intents": [
     "show notifications in a bell menu"
@@ -6046,9 +6080,12 @@
     "--muted",
     "--text-book-section",
     "--text-book-section--letter-spacing",
-    "--text-book-section--line-height"
+    "--text-book-section--line-height",
+    "--text-section",
+    "--text-section--letter-spacing",
+    "--text-section--line-height"
    ],
-   "size": 3207,
+   "size": 3214,
    "synonyms": [],
    "added": {
     "date": "2026-12-10",
@@ -7449,8 +7486,13 @@
     "site/patterns/unsaved-changes",
     "site/shell"
    ],
-   "requiresTokens": [],
-   "size": 1637,
+   "requiresTokens": [
+    "--panel-edge",
+    "--text-section",
+    "--text-section--letter-spacing",
+    "--text-section--line-height"
+   ],
+   "size": 1694,
    "synonyms": [
     "side panel",
     "slide over",
@@ -7821,9 +7863,10 @@
    "requiresTokens": [
     "--grain",
     "--primary",
+    "--raised-edge",
     "--sheet"
    ],
-   "size": 2569,
+   "size": 2579,
    "synonyms": [],
    "intents": [
     "two cards side by side filling the panel"
@@ -8510,10 +8553,13 @@
     "--text-figure",
     "--text-figure--letter-spacing",
     "--text-figure--line-height",
+    "--text-lead",
+    "--text-lead--letter-spacing",
+    "--text-lead--line-height",
     "--text-reading",
     "--text-reading--line-height"
    ],
-   "size": 2040,
+   "size": 2065,
    "synonyms": [
     "paragraph",
     "help text"
@@ -8754,7 +8800,7 @@
     "--ease-drum",
     "--ease-even"
    ],
-   "size": 3414,
+   "size": 3420,
    "synonyms": [
     "snackbar",
     "notification",
@@ -9536,6 +9582,8 @@
     "--text-book-score",
     "--text-book-score--letter-spacing",
     "--text-book-score--line-height",
+    "--text-book-section",
+    "--text-book-section--line-height",
     "--text-book-title",
     "--text-book-title--letter-spacing",
     "--text-book-title--line-height",
@@ -9543,7 +9591,7 @@
     "--text-book-title-sm--letter-spacing",
     "--text-book-title-sm--line-height"
    ],
-   "size": 2736,
+   "size": 2745,
    "synonyms": [],
    "intents": [
     "open a lesson or chapter with a wide cover card",
@@ -9601,8 +9649,15 @@
    "usedBy": [
     "reading-app/aula/[id]"
    ],
-   "requiresTokens": [],
-   "size": 792,
+   "requiresTokens": [
+    "--text-heading",
+    "--text-heading--letter-spacing",
+    "--text-heading--line-height",
+    "--text-section",
+    "--text-section--letter-spacing",
+    "--text-section--line-height"
+   ],
+   "size": 863,
    "synonyms": [],
    "intents": [
     "a few figures with labels in a row"
@@ -9827,9 +9882,12 @@
     "--text-book--line-height",
     "--text-book-section",
     "--text-book-section--letter-spacing",
-    "--text-book-section--line-height"
+    "--text-book-section--line-height",
+    "--text-section",
+    "--text-section--letter-spacing",
+    "--text-section--line-height"
    ],
-   "size": 4693,
+   "size": 4699,
    "synonyms": [],
    "intents": [
     "read a lesson as scroll pages or grid"
@@ -10107,10 +10165,13 @@
     "--text-book-title-sm",
     "--text-book-title-sm--letter-spacing",
     "--text-book-title-sm--line-height",
+    "--text-heading",
+    "--text-heading--letter-spacing",
+    "--text-heading--line-height",
     "--text-touch",
     "--text-touch--line-height"
    ],
-   "size": 1168,
+   "size": 1182,
    "synonyms": [],
    "intents": [
     "flashcard to recall a word"
