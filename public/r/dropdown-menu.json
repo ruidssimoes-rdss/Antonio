@@ -4,7 +4,7 @@
   "title": "Menu",
   "description": "A list of actions that opens from a button.",
   "dependencies": [
-    "@base-ui/react@^1.9.0",
+    "@base-ui/react@^1.10.0",
     "cn@^0.5.2"
   ],
   "registryDependencies": [
@@ -32,6 +32,12 @@
         "version": "4.1.0",
         "kind": "Updated",
         "text": "one signal each. In Day a floating surface has its shadow and no edge; in Night its lighter fill. `--popover-border` is transparent in both."
+      },
+      {
+        "date": "2026-12-19",
+        "version": "4.0.1",
+        "kind": "Fixed",
+        "text": "now on Base UI `1.10.0`, with steadier focus in open popups, popups that flip to the roomier side, and fewer hydration warnings. Run `npx antonio-ui update` to pick it up."
       },
       {
         "date": "2026-12-12",

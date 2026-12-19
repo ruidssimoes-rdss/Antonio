@@ -4,7 +4,7 @@
   "title": "Avatar",
   "description": "A round picture or initials that stand for a person.",
   "dependencies": [
-    "@base-ui/react@^1.9.0",
+    "@base-ui/react@^1.10.0",
     "cn@^0.5.2"
   ],
   "files": [

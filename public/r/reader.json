@@ -4,7 +4,7 @@
   "title": "Reader",
   "description": "The parts around and inside a long read: an opener, sections, a quiet table, what comes next, and search with the contents.",
   "dependencies": [
-    "@base-ui/react@^1.9.0",
+    "@base-ui/react@^1.10.0",
     "cn@^0.5.2"
   ],
   "registryDependencies": [

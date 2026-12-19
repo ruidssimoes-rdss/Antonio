@@ -24,6 +24,14 @@ The 4.0.0 rules, carried into every piece, and a check that reads them in an app
 - **Chart**: the tooltip is a floating surface, on the popover fill with its shadow.
 - **Pricing**: prices take the figure step, `28px` on `32px`, so the page keeps one display line; "a month" is muted.
 
+## 4.0.1
+
+19 December 2026
+
+### Fixed
+
+- **Dialog, Drawer, Popover, Menu, Select, Combobox, Number Field, Scroll Area**: now on Base UI `1.10.0`, with steadier focus in open popups, popups that flip to the roomier side, and fewer hydration warnings. Run `npx antonio-ui update` to pick it up.
+
 ## 4.0.0
 
 19 December 2026

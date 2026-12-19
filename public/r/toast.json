@@ -4,7 +4,7 @@
   "title": "Toast",
   "description": "A short message that appears in a corner after an action, then goes away on its own.",
   "dependencies": [
-    "@base-ui/react@^1.9.0",
+    "@base-ui/react@^1.10.0",
     "cn@^0.5.2"
   ],
   "registryDependencies": [

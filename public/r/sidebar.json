@@ -4,7 +4,7 @@
   "title": "Sidebar",
   "description": "The main side navigation for an app, with a header, menu groups and a footer. It can collapse.",
   "dependencies": [
-    "@base-ui/react@^1.9.0",
+    "@base-ui/react@^1.10.0",
     "class-variance-authority@^0.7.1",
     "cn@^0.5.2"
   ],
