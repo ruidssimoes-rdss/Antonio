@@ -3,6 +3,7 @@ import { add, install, licence, newApp, npmUrl, repoUrl, requirements, siteUrl }
 import { cutRule, pickRule, textRule } from "@/app/library/pick-rule"
 import { markdown, mdUrl, pages } from "@/app/md/markdown"
 import { checklist, rules } from "@/app/patterns/patterns"
+import { tasteMarkdown, tasteRules } from "@/app/patterns/taste"
 import { built, jobs, packs } from "@/catalogue"
 
 // /llms.txt: what António is, how to install it, the rules an agent
@@ -138,6 +139,12 @@ Pieces hold on their own; screens break when they carry too many things at the s
 ${checklist.map((step, index) => `${index + 1}. ${step}`).join("\n")}
 
 The ${rules.length} composition rules, each with a check that passes or fails, live in one place: ${siteUrl}/patterns/rules.md. Read them before you build a screen, and check every one before you call it done. Every pattern: ${siteUrl}/patterns.md.
+
+## Taste
+
+The rules above keep a screen from carrying too much. These ${tasteRules.length} keep it from looking assembled: how type, surfaces and space are set on every screen, and how a small site is composed. The pieces already hold the right sizes, colours and surfaces; most of these rules are about not overriding them. Check every one before you call a screen or a page done.
+
+${tasteMarkdown(3)}
 
 ## Catalogue
 

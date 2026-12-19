@@ -2,6 +2,17 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 4.1.0
+
+19 December 2026
+
+Rules for taste, written for the agents that build with António.
+
+### New
+
+- **Taste rules**: 14 more rules, each with a check that passes or fails. For every screen: content, not styling, on a piece; every size a step on the ladder; ink first; one signal per box; one display per page; space by relationship. For a small site: one `440px` column, a two-tone heading on every section, sections `128px` apart, a compact hero, one accent word and no italics, pictures that give the page its shape, one action with the same words everywhere, and no template furniture. On the Rules page, in /patterns/rules.md and in /llms.txt.
+- **Agent skill**: carries the taste rules in full, with the steps before a site page. `npx antonio-ui add skill` brings the new version.
+
 ## 4.0.0
 
 19 December 2026

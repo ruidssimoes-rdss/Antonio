@@ -1,6 +1,6 @@
 ---
 name: antonio
-description: Build UI the António way in an app that uses António, a component library for calm product UI. Use before building or restyling any screen, component, form, table, list, menu, panel, empty state or colour, and whenever someone asks for António's look. Signs an app uses it, a components.json with an "@antonio" registry, or antonio.css beside the app's main CSS file.
+description: Build UI the António way in an app that uses António, a component library for calm product UI. Use before building or restyling any screen, site page, landing page, component, form, table, list, menu, panel, empty state or colour, and whenever someone asks for António's look or for a screen or site with taste. Signs an app uses it, a components.json with an "@antonio" registry, or antonio.css beside the app's main CSS file.
 ---
 
 # António
@@ -28,16 +28,121 @@ Experimental pieces exist too: they install and work, but no real screen uses th
 
 ## Before you build a screen
 
-Work through these six steps in order, every time:
+Work through these six steps in order, every time. For a page of a small site, follow the site steps under Taste instead:
 
 1. Name the screen's job in one line, such as "chase what is unpaid today" (rule 1).
 2. Start from the closest pattern (https://www.antonio-ui.com/patterns.md lists them) and the block it names: a starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`) or a filled screen. If none fits, start from App Shell with a Page Header top row. On a new app, `npx antonio-ui add app-starter` first.
 3. Inside the panel, separate sections with thin rules (Card's `section` look), never a box inside a box (rule 4).
 4. Lay every page out on one skeleton: the top row on every page, no title in the panel, only buttons in the top row, one gutter, sections 40px apart (rule 13).
 5. Stick to the limits in the rules: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows.
-6. Build it twice: test with worst-case data, phone width, and Day and Night (rule 12). Then check every rule before you call it done.
+6. Build it twice: test with worst-case data, phone width, and Day and Night (rule 12). Then check every rule, the taste rules below included, before you call it done.
 
 The composition rules, each with a check that passes or fails, live in one place: https://www.antonio-ui.com/patterns/rules.md. Read them before step 3, and check every one in step 6. Each pattern (https://www.antonio-ui.com/patterns.md) has a prompt with its data, states and checks pasted in.
+
+<!-- taste:start (written by scripts/catalogue.mjs from src/app/patterns/taste.ts) -->
+## Taste
+
+The composition rules keep a screen from carrying too much. These 14 keep it from looking assembled: how type, surfaces and space are set on every screen, and how a small site is composed. The pieces already hold the right sizes, colours and surfaces, so most of these rules are about not overriding them. Read them before you build, and check every one before you call a screen or a page done.
+
+### Type and surface
+
+For every screen, in an app or on a site. The pieces hold the sizes, colours and surfaces; these rules keep a screen from overriding them.
+
+#### 14. Pass content, not styling
+
+A piece carries its own sizes, colours, spacing, surfaces and motion. The screen hands it words, data and props, and spends its effort on what is unique to it: the words, the order, what is left out. Classes on a piece only place it: its width, its place in a grid, its distance from a neighbour.
+
+Check: 0 type, colour, border, shadow, radius or padding classes on an António piece; layout classes only.
+
+#### 15. Every size is a step on the ladder
+
+One type ladder with two registers. In an app: body 13px on 16px, section head 15px on 20px, page title 20px on 28px, figure 28px on 32px. Inside Site Column: body 15px on 24px, lead 20px on 28px, section head 24px on 32px, figure 32px on 40px, display 36px on 40px (30px on 36px on a phone). Reach a step through its piece (Text and its `reading` and `figure` variants, Page Header's sizes, Card's section title, Stat Card), never through a size class. Display type and figures are set at 400, labels and heads at 500. Nothing is bold.
+
+Check: 0 font sizes off the ladder, 0 weights other than 400 and 500, 0 display lines or figures at 500.
+
+#### 16. Ink first, muted on purpose
+
+Text is in the text colour by default. Muted is asked for (`variant="muted"`, or `tone="muted"` inline) and kept for metadata: dates, counts, captions, help text, and the quiet half of a two-tone heading. A screen that reads grey has lost its order. Hierarchy comes from size, weight and position, not from greying lines out.
+
+Check: Every muted line is metadata or the quiet half of a heading; 0 paragraphs, labels or figures in muted.
+
+#### 17. One signal per box
+
+A surface shows it is a surface one way: a fill, an edge or a shadow, never two. By Day a card is white with one hairline; by Night it is one step lighter than the page, with no edge. Hover and selected are fills on what is already there. A chosen tile is a state, not a new box around it.
+
+Check: 0 boxes with two of fill, edge and shadow; 0 borders or shadows added by hand to a piece.
+
+#### 18. One display per page
+
+The largest type on a page appears once. On a site, display belongs to the hero, or to the first section of a page with no hero (`EditorialLead`); every other section heads at the section size. In an app nothing is display: the page title is the largest words, and a figure is data, not a heading.
+
+Check: 1 display heading per site page at most, 0 in an app; 0 section heads above the section step.
+
+#### 19. Space by relationship
+
+Gaps come from intervals named by job, never by eye: tight (a label to its value), near (items of one group), block (a heading to its content), part (the parts of a section), section (one section to the next). In an app they are 4px, 8px, 16px, 24px and 40px; on a site 8px, 16px, 24px, 40px and 128px. Write them as `gap-(--space-part)`, so a register changes them all at once.
+
+Check: Every gap is one of the five intervals, and things that belong together always sit closer than things that do not.
+
+### Sites
+
+For a page inside Site Column: a small site of one or a few pages. The Editorial page block is built on every one of them.
+
+Before you build a site page:
+
+1. Start from the Editorial page block (`npx antonio-ui add editorial-page`), or put its sections together at https://www.antonio-ui.com/blocks/editorial-page/compose, inside one Site Column (rule 20).
+2. Write every section's two-tone heading before anything else; a claim that will not fit one line is two sections (rule 21).
+3. Order the page: the hero, then words and pictures in turn, ending on the one action and the questions (rules 23, 25 and 26).
+4. Check it at 1440px by 720px and at 390px, in Day and Night, with the business's longest words (rule 12).
+
+#### 20. One narrow column
+
+A small site reads in one Site Column: 440px of content in the middle of the window, 24px each side on a phone, growing to 495px from 1680px. Words never run wider. A picture, a gallery or a tile may break out to 680px from 768px (`md:-mx-30`), and only the hero's picture runs full bleed. No grid of twelve columns, no sidebar.
+
+Check: 0 lines of text wider than 440px; every breakout is 680px and holds pictures or tiles only.
+
+#### 21. A two-tone heading on every section
+
+Each section opens with one sentence at the section size: the claim in the text colour, the rest muted at the same size. The claim says what the section is, the rest says why it matters. It sits 24px above the section's content. When the claim will not fit on one line, the section is doing two jobs.
+
+Check: Every section starts with a two-tone heading at the section step, 24px above its content; every claim fits one line at 440px.
+
+#### 22. One steady beat
+
+Sections sit 128px apart, the same gap all the way down the page (`--space-section` on a site). Space does the separating: no rules between sections, no tinted bands, no backgrounds that alternate.
+
+Check: Every gap between sections is 128px; 0 dividers and 0 background bands between them.
+
+#### 23. A compact hero
+
+The hero is a picture, the display heading, one line and two buttons: the one action and a second way in. Nothing sits under the buttons but opening hours or a line to call. The hero does not fill the screen: at 1440px by 720px, and on a phone, its line and buttons are in view without scrolling.
+
+Check: The heading holds 3 lines at most at 440px; the buttons are in view at 1440px by 720px and at 390px; 0 reassurance lines.
+
+#### 24. One accent word, no italics
+
+The brand colour lands on one word of the hero heading (Text `accent`) and on no other words. Headings are never italic, never in capitals, never filled with a gradient.
+
+Check: 1 accented word per page at most; 0 italic, capitalised or gradient headings.
+
+#### 25. Pictures give the page its shape
+
+A site is words and pictures in turn: a photo with its caption, a gallery two up, a tile with its words inside. Every picture is a Media Slot at a fixed ratio. One with nothing in it yet shows the still halftone, never a grey box, a stock photo or an icon in a circle.
+
+Check: 2 sections of words alone in a row at most; 0 grey placeholders; every picture in a Media Slot.
+
+#### 26. One action, the same words everywhere
+
+A small site asks for one thing: to book, to order, to write. That action has one label, used word for word in the header, the hero and the closing tile. It is the filled button in the hero; the header carries it quieter.
+
+Check: 1 action label per site, the same in every place; 1 filled button in view at a time.
+
+#### 27. Leave the template out
+
+What makes a page look generated is furniture that says nothing about the business: a row of three features with an icon in a circle each, a gradient behind or inside the heading, a badge above the hero heading, a carousel of quotes, figures in coloured cards, emoji in place of icons, shadows to lift cards off the page. Say the thing itself, in the business's own words, with its own pictures.
+
+Check: 0 of the furniture named in this rule on the page.
+<!-- taste:end -->
 
 ## 1. António first
 
@@ -102,6 +207,7 @@ Say what was needed, where, and the closest piece. Do not build a custom version
 
 - [ ] Every bit of UI is an António piece or block, or composes them.
 - [ ] Every screen passes the 13 composition rules, checked with worst data.
+- [ ] Every screen and page passes the taste rules (14 to 27): no size off the ladder, ink first, one signal per box, one display per page, and on a site the narrow column, two-tone headings, one beat and one action.
 - [ ] No new colours, sizes, radii or shadows outside brand.css.
 - [ ] Checked in Day and in Night.
 - [ ] No em or en dashes in anything written.

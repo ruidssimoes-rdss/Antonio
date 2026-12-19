@@ -177,6 +177,10 @@ const solvedTints = (kind: MarkKind, pages: string[]): Mark[] =>
 const review310 = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-10", release: "3.10.0" }))
 
+// 4.1.0: the taste rules on the Rules page.
+const taste = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-19", release: "4.1.0" }))
+
 const marks: Mark[] = [
   // The 3.0.0 cleanup: Questionnaire becomes a block, Slide to Confirm a
   // Motion study, Popup is Inline Select; Slider takes the range gap,
@@ -338,6 +342,7 @@ const marks: Mark[] = [
   // 3.25.0: Editorial page grows a services site (Services home, What we
   // can do, a stepped enquiry); Media Slot takes a caption.
   ...servicesSite("updated", ["blocks/editorial-page", "library/media-slot", "library/segmented-control"]),
+  ...taste("updated", ["patterns/rules"]),
 ]
 
 
