@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactElement } from "react"
 import { cn } from "cn"
 
-import { AiSparkleFilledIcon, ArrowDownIcon, ArrowUpIcon, CopyIcon, HashIcon, LayersIcon, LinkIcon, MenuIcon, MoonIcon, MoreHorizontalIcon, PencilIcon, PlayIcon, PlusIcon, StopIcon, SunIcon, TrashIcon, ZoomInIcon, ZoomOutIcon } from "@/components/icons"
+import { AiSparkleFilledIcon, ArrowDownIcon, ArrowUpIcon, CopyIcon, HashIcon, LayersIcon, LinkIcon, MenuIcon, MonitorIcon, MoonIcon, MoreHorizontalIcon, PencilIcon, PlayIcon, PlusIcon, StopIcon, SunIcon, TrashIcon, ZoomInIcon, ZoomOutIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -167,6 +167,8 @@ function FrameView({
   onDrag,
   onDrop,
   onCancel,
+  onInsert,
+  onNote,
 }: {
   frame: BoardFrame
   page: BoardPage
@@ -186,6 +188,9 @@ function FrameView({
   onDrag: (sectionId: string, index: number | null) => void
   onDrop: () => void
   onCancel: () => void
+  // Add a block under this section.
+  onInsert: (sectionId: string) => void
+  onNote: (sectionId: string) => void
 }) {
   const key = frameKey(frame)
   const hold = useCallback((el: HTMLIFrameElement | null) => register(key, el), [register, key])
@@ -202,6 +207,7 @@ function FrameView({
   const box = (id?: string | null) => boxes.find((item) => item.id === id)
   const chosen = box(selected)
   const lit = hover !== selected ? box(hover) : undefined
+  const plus = lit ?? chosen
 
   return (
     <div className="absolute top-0 overflow-hidden bg-background shadow-paper outline outline-border" style={{ left: x, width: frame.width, height, borderRadius: 10 / zoom, outlineWidth: 1 / zoom }}>
@@ -261,12 +267,40 @@ function FrameView({
             const at = box(section.id)
             if (!section.note || !at) return null
             return (
-              <div key={section.id} className="absolute flex w-60 flex-col gap-1 rounded-lg border border-(--raised-edge) bg-card p-3" style={{ left: at.right + 32, top: at.top }}>
+              <button
+                key={section.id}
+                type="button"
+                tabIndex={-1}
+                aria-label="Change the note"
+                className="absolute flex w-60 flex-col gap-1 rounded-lg border border-(--raised-edge) bg-card p-3 text-start hover:border-cobalt-border"
+                style={{ left: at.right + 32, top: at.top }}
+                onPointerDown={(event) => event.stopPropagation()}
+                onPointerMove={(event) => event.stopPropagation()}
+                onDoubleClick={(event) => event.stopPropagation()}
+                onClick={() => onNote(section.id)}
+              >
                 <Text variant="muted">Note</Text>
                 <Text variant="reading" className="whitespace-pre-line">{section.note}</Text>
-              </div>
+              </button>
             )
           })}
+        {/* On the lower edge of the section under the pointer, or the chosen
+            one: a block added from here lands right below it. */}
+        {plus && drop === null && (
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-label="Add a block here"
+            className="absolute flex items-center justify-center rounded-full bg-cobalt text-background"
+            style={{ width: 24 / zoom, height: 24 / zoom, left: (plus.left + plus.right) / 2 - 12 / zoom, top: plus.bottom + 8 - 12 / zoom }}
+            onPointerDown={(event) => event.stopPropagation()}
+            onPointerMove={(event) => event.stopPropagation()}
+            onDoubleClick={(event) => event.stopPropagation()}
+            onClick={() => onInsert(plus.id)}
+          >
+            <PlusIcon style={{ width: 14 / zoom, height: 14 / zoom }} />
+          </button>
+        )}
         {drop !== null && boxes.length > 0 && <div className="absolute inset-x-0 bg-cobalt" style={{ top: lineAt(boxes, drop) - 1 / zoom, height: 2 / zoom }} />}
       </div>
     </div>
@@ -993,6 +1027,11 @@ function Board() {
                   }}
                   onDrag={(sectionId, at) => setDrag({ pageId: frame.pageId, sectionId, index: at })}
                   onCancel={() => setDrag(null)}
+                  onInsert={(sectionId) => {
+                    setSelection({ pageId: frame.pageId, sectionId, frame: key })
+                    setAdding(true)
+                  }}
+                  onNote={(sectionId) => setNoting({ pageId: frame.pageId, sectionId, text: shown.sections.find(({ id }) => id === sectionId)?.note ?? "" })}
                   onDrop={() => {
                     if (drag && drag.index !== null) {
                       const to = drag.index
@@ -1054,10 +1093,19 @@ function Board() {
           return (
             <div key={key} className="pointer-events-none absolute flex flex-col gap-2" style={{ left: view.x + x * view.zoom, top: view.y + tall * view.zoom + 12, width: Math.max(frame.width * view.zoom, 260) }}>
               {note && (
-                <div className="flex flex-col gap-1 rounded-xl border border-(--raised-edge) bg-card p-3">
+                <button
+                  type="button"
+                  aria-label="Change the page's note"
+                  className="pointer-events-auto flex flex-col gap-1 rounded-xl border border-(--raised-edge) bg-card p-3 text-start hover:border-cobalt-border"
+                  onPointerDown={(event) => event.stopPropagation()}
+                  onClick={(event) => {
+                    settle(event)
+                    setNoting({ pageId: frame.pageId, sectionId: "", text: note })
+                  }}
+                >
                   <Text variant="muted">Note</Text>
                   <Text variant="reading" className="whitespace-pre-line">{note}</Text>
-                </div>
+                </button>
               )}
               {tally && (
                 <div className="flex flex-col gap-1 rounded-xl border border-(--raised-edge) bg-card p-3">
@@ -1355,29 +1403,30 @@ function Board() {
             </SegmentedControlItem>
           </Tip>
         </SegmentedControl>
+        <DropdownMenu>
+          <Tip label="Widths on show">
+            <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label="Widths" />}>
+              <MonitorIcon />
+            </DropdownMenuTrigger>
+          </Tip>
+          <DropdownMenuContent finalFocus={toBoard} align="center" side="top" className="w-48">
+            {board && <WidthItems board={board} onToggle={toggleWidth} />}
+          </DropdownMenuContent>
+        </DropdownMenu>
         <Separator orientation="vertical" className="mx-1 h-4" />
         <DropdownMenu>
-          <Tip label="Board: widths, files, undo, keys">
+          <Tip label="Board: files, undo, keys">
             <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label="Board" />}>
               <MenuIcon />
             </DropdownMenuTrigger>
           </Tip>
           <DropdownMenuContent finalFocus={toBoard} align="end" side="top" className="w-64">
-            <DropdownMenuItem onClick={() => setMath((on) => !on)}>
-              {math ? "Hide the math" : "Show the math"} <Kbd className="ms-auto">M</Kbd>
-            </DropdownMenuItem>
-            {board && <WidthItems board={board} onToggle={toggleWidth} />}
-            <DropdownMenuSeparator />
-            <DropdownMenuItem closeOnClick={false} onClick={() => copy("handover")}>{copied === "handover" ? "Copied" : "Hand to an assistant"}</DropdownMenuItem>
             <DropdownMenuItem closeOnClick={false} onClick={() => copy("sheet")}>{copied === "sheet" ? "Copied" : "Copy the pick sheet"}</DropdownMenuItem>
-            <DropdownMenuItem closeOnClick={false} onClick={() => copy("link")}>{copied === "link" ? "Copied" : copied === "large" ? "Too large for a link: save a file" : "Copy a link to this board"}</DropdownMenuItem>
-            <DropdownMenuSeparator />
             <DropdownMenuItem closeOnClick={false} onClick={() => copy("board")}>{copied === "board" ? "Copied" : "Copy board JSON"}</DropdownMenuItem>
             <DropdownMenuItem onClick={() => setLoading(true)}>Load board JSON</DropdownMenuItem>
             <DropdownMenuItem onClick={save}>Save as a file</DropdownMenuItem>
             <DropdownMenuItem onClick={() => boardFile.current?.click()}>Open a file</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => board && setNaming({ pageId: "", text: board.name })}>Rename the board</DropdownMenuItem>
             <DropdownMenuItem onClick={() => setStarting(true)}>Start from a page</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem disabled={!past.length} onClick={() => step(true)}>

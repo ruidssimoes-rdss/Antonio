@@ -47,6 +47,10 @@ function MathLayer({ marks, scale }: { marks: MathMark[]; scale: number }) {
   return (
     <div data-canvas-math="" className="pointer-events-none absolute inset-0 z-50 overflow-hidden" style={{ "--chip": scale } as CSSProperties}>
       {marks.map((mark, i) => {
+        // A width that repeats down the page is named once, on the first
+        // section that has it, so its label never crowds the gap's.
+        const before = mark.kind === "width" ? marks.slice(0, i).findLast((item) => item.kind === "width") : undefined
+        const again = mark.kind === "width" && before?.kind === "width" && !mark.off && before.px === mark.px && before.name === mark.name
         if (mark.kind === "gap")
           return (
             <Fragment key={i}>
@@ -64,10 +68,12 @@ function MathLayer({ marks, scale }: { marks: MathMark[]; scale: number }) {
               <div className={cn("absolute h-px", mark.off ? "bg-destructive" : "bg-cobalt")} style={{ top: mark.top, left: mark.left, width: mark.right - mark.left }} />
               <div className={cn("absolute h-2 w-px", mark.off ? "bg-destructive" : "bg-cobalt")} style={{ top: mark.top - 4, left: mark.left }} />
               <div className={cn("absolute h-2 w-px", mark.off ? "bg-destructive" : "bg-cobalt")} style={{ top: mark.top - 4, left: mark.right - 1 }} />
-              <div className={cn(chip, "origin-bottom-right -translate-x-full -translate-y-full", mark.off ? bad : good)} style={{ top: mark.top - 4, left: mark.right }}>
-                {mark.px}
-                {mark.name ? ` ${mark.name}` : ": not a width of the page"}
-              </div>
+              {!again && (
+                <div className={cn(chip, "origin-bottom-right -translate-x-full -translate-y-full", mark.off ? bad : good)} style={{ top: mark.top - 4, left: mark.right }}>
+                  {mark.px}
+                  {mark.name ? ` ${mark.name}` : ": not a width of the page"}
+                </div>
+              )}
             </Fragment>
           )
         if (mark.kind === "type")
