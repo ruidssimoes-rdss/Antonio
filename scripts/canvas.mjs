@@ -23,7 +23,9 @@ for (const file of readdirSync(manifests).filter((name) => name.endsWith(".tsx")
   // Each entry written out in full: its part's name and its looks.
   for (const [, part, looks] of manifest.matchAll(/export: "(\w+)",[\s\S]*?looks: \[([\s\S]*?)\],\n/g)) {
     const listed = [...looks.matchAll(/key: "([\w-]+)"/g)].map(([, key]) => key)
-    const signature = block.match(new RegExp(`function ${part}\\(([^\\n]*)\\) \\{`))?.[1]
+    // The whole signature, on one line or over several: up to the brace
+    // that opens the body at the end of a line.
+    const signature = block.match(new RegExp(`function ${part}\\(([\\s\\S]*?)\\) \\{\\n`))?.[1]
     if (signature === undefined) {
       problems.push(`${file}: ${part} is not a part of the block`)
       continue

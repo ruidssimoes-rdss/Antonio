@@ -80,6 +80,7 @@ function FrameView({
   onEdit,
   onDrag,
   onDrop,
+  onCancel,
 }: {
   frame: BoardFrame
   page: BoardPage
@@ -94,6 +95,7 @@ function FrameView({
   onEdit: (x: number, y: number) => void
   onDrag: (sectionId: string, index: number | null) => void
   onDrop: () => void
+  onCancel: () => void
 }) {
   const key = frameKey(frame)
   const [hover, setHover] = useState<string | null>(null)
@@ -147,6 +149,11 @@ function FrameView({
           if (held.current?.moved) onDrop()
           if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId)
           held.current = null
+        }}
+        onPointerCancel={() => {
+          // A drag the browser takes away leaves nothing behind.
+          held.current = null
+          onCancel()
         }}
         onDoubleClick={(event) => {
           const point = at(event)
@@ -351,8 +358,11 @@ function Board() {
     (key: CanvasKey) => {
       const command = commandOf(key, comparing)
       if (!command) return false
-      if (command === "add") setAdding(true)
-      else if (busy) return false
+      if (command === "add") {
+        // Words being changed in a frame are kept before the list opens.
+        if (editing) post(frames.current[editing], { type: "canvas-edit-stop" })
+        setAdding(true)
+      } else if (busy) return false
       else if (command === "leave") {
         if (comparing) setComparing(false)
         else setSelection(null)
@@ -362,7 +372,7 @@ function Board() {
       else return false
       return true
     },
-    [busy, canCompare, comparing, keep, remove]
+    [busy, canCompare, comparing, editing, keep, remove]
   )
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -393,8 +403,8 @@ function Board() {
       else if (message.type === "canvas-layout") setLayouts((current) => ({ ...current, [key]: { height: message.height, sections: message.sections } }))
       else if (message.type === "canvas-editing") setEditing(message.on ? key : null)
       else if (message.type === "canvas-commit") {
-        const pageId = key.split(":")[0]
-        change(pageId, (sections) => sections.map((item) => (item.id === message.sectionId ? { ...item, contentOverrides: { ...item.contentOverrides, [message.path]: message.value } } : item)))
+        const pageId = placed.find((item) => item.key === key)?.frame.pageId
+        if (pageId) change(pageId, (sections) => sections.map((item) => (item.id === message.sectionId ? { ...item, contentOverrides: { ...item.contentOverrides, [message.path]: message.value } } : item)))
       } else if (message.type === "canvas-key") run(message.key)
       else if (message.type === "canvas-wheel") {
         const rect = frames.current[key]?.getBoundingClientRect()
@@ -404,7 +414,7 @@ function Board() {
     }
     window.addEventListener("message", onMessage)
     return () => window.removeEventListener("message", onMessage)
-  }, [change, pan, run, view.zoom])
+  }, [change, pan, placed, run, view.zoom])
 
   // The wheel moves the board; with Ctrl or Cmd it zooms about the pointer.
   useEffect(() => {
@@ -421,30 +431,41 @@ function Board() {
 
   const grab = useRef<{ x: number; y: number } | null>(null)
 
+  // Sets the board's frames. A frame that goes takes what it last said
+  // with it, so one that comes back starts clean and never shows boxes
+  // from before.
+  const show = (next: BoardData) => {
+    const keys = new Set(next.frames.map(frameKey))
+    const kept = <T,>(current: Record<string, T>) => Object.fromEntries(Object.entries(current).filter(([key]) => keys.has(key) && board?.frames.some((frame) => frameKey(frame) === key)))
+    setReady(kept)
+    setLayouts(kept)
+    setEditing(null)
+    setDrag(null)
+    setBoard(next)
+    fitted.current = false
+  }
+
   const setThemes = (next: string) => {
     if (!board) return
     const list: Theme[] = next === "both" ? ["day", "night"] : [next === "night" ? "night" : "day"]
-    setBoard({ ...board, frames: framesFor(board.pages.map(({ id }) => id), list) })
-    fitted.current = false
+    show({ ...board, frames: framesFor(board.pages.map(({ id }) => id), list) })
   }
   const start = (packId: string, starterId: string) => {
     const pack = packOf(packId)
     if (!pack) return
-    setBoard(boardFromStarter(pack, starterId, manifest, version))
+    show(boardFromStarter(pack, starterId, manifest, version))
     setSelection(null)
     setStarting(false)
-    fitted.current = false
   }
   const load = () => {
     const parsed = parseBoard(pasted, manifest, packs)
     if (!parsed.ok) return setProblems(parsed.errors)
-    setBoard(parsed.board)
+    show(parsed.board)
     setSelection(null)
     setLoading(false)
     setStarting(false)
     setPasted("")
     setProblems([])
-    fitted.current = false
   }
   const copy = async (what: "board" | "guide") => {
     if (!board) return
@@ -521,6 +542,7 @@ function Board() {
                     post(frames.current[key], { type: "canvas-edit-at", x: px, y: py })
                   }}
                   onDrag={(sectionId, at) => setDrag({ pageId: frame.pageId, sectionId, index: at })}
+                  onCancel={() => setDrag(null)}
                   onDrop={() => {
                     if (drag && drag.index !== null) {
                       const to = drag.index
