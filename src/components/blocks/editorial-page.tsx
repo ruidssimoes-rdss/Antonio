@@ -4,6 +4,7 @@ import { createContext, useContext, useId, useState, useSyncExternalStore, type 
 
 
 import {
+  ArrowDownRightIcon,
   ArrowRightIcon,
   ArrowUpRightIcon,
   CheckIcon,
@@ -41,6 +42,7 @@ import { ScreenStage } from "@/components/ui/screen-stage"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Separator } from "@/components/ui/separator"
 import { SiteColumn } from "@/components/ui/site-column"
+import { SiteGrid, SiteGridLink, SiteGridMain, SiteGridPicture, SiteGridRow, SiteGridRowItem, SiteGridRows, SiteGridSection } from "@/components/ui/site-grid"
 import { SitePanel, SitePanelFoot, SitePanels } from "@/components/ui/site-panels"
 import { StatusDot } from "@/components/ui/status-dot"
 import { Text } from "@/components/ui/text"
@@ -2542,7 +2544,412 @@ function EditorialComposed({ sections, data = site, hero, picture }: { sections:
   )
 }
 
-type EditorialState = "one-page" | "home" | "fuller" | "how" | "services" | "can-do" | "sections" | "feed" | "entry"
+// The wide product site (state "Product, wide"): the page runs the whole
+// window on Site Grid instead of the column. Each section opens with a
+// sentence in the rail, its first words in the text colour, and a one-tone
+// heading in the content; the hero keeps the one accented word. A ruled
+// line for what is new, the product's screen in glass on a picture band,
+// what it does as rows two up, the ways in, plans side by side, questions
+// and a footer on the same lines. The rail's sentence stays in view while
+// its section scrolls past.
+type EditorialWide = SiteChrome & {
+  pages: PageLink[]
+  hero: { claim: string; rest: [string, string, string]; line: string; second: PageLink; usedBy: { label: string; names: string[] } }
+  news?: { label: string; title: string; date: string; href: string }
+  picture: { src: string; srcDark?: string }
+  screen: { src?: string; srcDark?: string; alt: string }
+  tools: { lead: string; rail: string; heading: string; items: { name: string; line: string; href?: string }[]; more?: PageLink }
+  ways: { lead: string; rail: string; heading: string; items: { icon: ComponentType<{ className?: string }>; name: string; line: string; count: string; href: string }[] }
+  pricing: EditorialProduct["pricing"] & { lead: string; rail: string; title: string }
+  questions: { lead: string; rail: string; heading: string; items: { question: string; answer: string }[]; more?: PageLink }
+  footer: { line: string; groups: { label: string; links: PageLink[] }[]; address: string }
+}
+
+const wide: EditorialWide = {
+  name: "Maré",
+  brand: "#2f6f8f",
+  contact: { label: "Start free", href: "#start" },
+  account: { label: "Sign in", href: "#sign-in" },
+  pages: [
+    { label: "Features", href: "#features" },
+    { label: "Plans", href: "#plans" },
+    { label: "Questions", href: "#questions" },
+  ],
+  hero: {
+    claim: "Your lessons booked.",
+    rest: ["Your ", "mornings", " back."],
+    line: "Bookings, boards and payments for surf schools, in one calm place. Pupils book in a minute, you see the day at a glance.",
+    second: { label: "See a school's week", href: "#screen" },
+    usedBy: { label: "Used by schools in", names: ["Ericeira", "Peniche", "Costa da Caparica"] },
+  },
+  news: { label: "New in Maré", title: "Swap a lesson when the swell drops", date: "18 Dec 2026", href: "#new" },
+  picture: { src: "/blocks/editorial/clouds-day.webp", srcDark: "/blocks/editorial/clouds-night.webp" },
+  screen: { src: "/blocks/editorial/screen-day.webp", srcDark: "/blocks/editorial/screen-night.webp", alt: "A school's overview: today's lessons, bookings and payments." },
+  tools: {
+    lead: "Every plan does everything.",
+    rail: "Only the number of pupils changes, and there is no top tier to be talked into.",
+    heading: "Nobody likes finding what they need on the plan above",
+    items: [
+      { name: "Bookings", line: "Pupils pick a lesson and pay in a minute, on any phone.", href: "#bookings" },
+      { name: "Today", line: "Every lesson, coach and board for the day on one screen.", href: "#today" },
+      { name: "Swell swaps", line: "Move a whole morning when the sea says no, with one message.", href: "#swaps" },
+      { name: "Boards and suits", line: "Know what is out, what is wet and what needs a repair.", href: "#gear" },
+      { name: "Coaches", line: "Rotas, hours and who teaches which level.", href: "#coaches" },
+      { name: "Payments", line: "Cards, deposits and refunds, settled every morning.", href: "#payments" },
+      { name: "Packs and passes", line: "Five lessons, ten lessons, a summer pass.", href: "#packs" },
+      { name: "Reports", line: "The season so far, in figures you can hand to your accountant.", href: "#reports" },
+    ],
+    more: { label: "See every feature", href: "#features" },
+  },
+  ways: {
+    lead: "Set up in an afternoon.",
+    rail: "Bring your bookings over and keep teaching while you do.",
+    heading: "The hardest part of switching is deciding to",
+    items: [
+      { icon: UploadIcon, name: "Bring your bookings", line: "Your diary and your pupils come with you.", count: "12 tools", href: "#import" },
+      { icon: LinkIcon, name: "Add it to your site", line: "One line, and your site takes bookings.", count: "20 site builders", href: "#site" },
+      { icon: TagIcon, name: "Take payments", line: "Cards, wallets and transfers, paid out daily.", count: "6 providers", href: "#payments" },
+    ],
+  },
+  pricing: {
+    lead: "Plans.",
+    rail: "Move up in a busy summer, back down in the winter.",
+    title: "Pay more only in the months you teach more",
+    heading: { claim: "Plans.", rest: "" },
+    chosen: 0,
+    items: [
+      { name: "By the season", price: "€19", per: "a month", line: "For up to 300 lessons a month. Every feature, no card to start.", points: ["Bookings and payments", "Up to 8 coaches", "Swell swaps"], action: { label: "Start free for 15 days", href: "#start" } },
+      { name: "For clubs", price: "€0", per: "a month", line: "For a club that teaches for free, as long as it stays one.", points: ["Up to 100 lessons a month", "Every feature", "Reviewed by hand"], action: { label: "Apply for a club plan", href: "#clubs" } },
+    ],
+  },
+  questions: {
+    lead: "Questions,",
+    rail: "and the short answers, before you switch.",
+    heading: "What schools ask before they switch",
+    items: [
+      { question: "Will it work with my site?", answer: "If your site can take one line of code, yes. There are guides for the common site builders." },
+      { question: "Can I bring my bookings over?", answer: "Yes. Your diary, pupils and packs come with you, and nothing already booked moves." },
+      { question: "Do I need a card to start?", answer: "No. Try it free for 15 days and add a card when you are ready to stay." },
+      { question: "What happens in a quiet month?", answer: "Move down a plan, or pause until the season starts again. Your data stays." },
+    ],
+    more: { label: "Ask us anything else", href: "#contact" },
+  },
+  footer: {
+    line: "Bookings for surf schools, made in Lisbon.",
+    groups: [
+      { label: "Product", links: [{ label: "Features", href: "#features" }, { label: "Plans", href: "#plans" }, { label: "What is new", href: "#new" }] },
+      { label: "Help", links: [{ label: "Get started", href: "#start" }, { label: "Bring your bookings", href: "#import" }, { label: "Contact", href: "#contact" }] },
+      { label: "Legal", links: [{ label: "Privacy", href: "#privacy" }, { label: "Terms", href: "#terms" }] },
+    ],
+    address: "Rua da Praia 12, Lisboa",
+  },
+}
+
+function EditorialWideHeader({ data = wide }: { data?: EditorialWide }) {
+  const action = data.account ?? data.contact
+  return (
+    <SiteGridRow
+      bar
+      className="h-16"
+      start={
+        <a href={data.home ?? "#"} className="flex min-w-0 items-center gap-2.5">
+          <Brand data={data} />
+        </a>
+      }
+    >
+      <div className="flex items-center justify-end gap-2 md:justify-between">
+        <nav aria-label="Main" className="flex items-center gap-1 max-md:hidden">
+          {data.pages.map((page) => (
+            <Button key={page.label} variant="ghost" size="lg" asChild>
+              <a href={page.href}>{page.label}</a>
+            </Button>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2">
+          <Button variant="ghost" size="lg" className="max-md:hidden" asChild>
+            <a href={action.href}>{action.label}</a>
+          </Button>
+          <Button size="lg" asChild>
+            <a href={data.contact.href}>{data.contact.label}</a>
+          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="ghost" size="icon-lg" aria-label="Pages" className="md:hidden" />}>
+              <MenuIcon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-44">
+              {[...data.pages, action].map((page) => (
+                <DropdownMenuItem key={page.label} asChild>
+                  <a href={page.href}>{page.label}</a>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <ThemeToggle className="size-8" />
+        </div>
+      </div>
+    </SiteGridRow>
+  )
+}
+
+function EditorialWideHero({ data = wide }: { data?: EditorialWide }) {
+  const { hero } = data
+  const usedBy = (
+    <div className="flex flex-col gap-3">
+      <Text variant="strong">{hero.usedBy.label}</Text>
+      <div className="flex flex-wrap gap-x-4 gap-y-1 md:flex-col">
+        {hero.usedBy.names.map((name) => (
+          <Text key={name} variant="muted">{name}</Text>
+        ))}
+      </div>
+    </div>
+  )
+  return (
+    <section aria-labelledby="hero-title" className="flex flex-col gap-12">
+      <SiteGridRow start={<div className="max-md:hidden">{usedBy}</div>}>
+        <div className="flex flex-col gap-8">
+          <PageHeaderTitle level={1} size="display" id="hero-title">
+            {hero.claim}
+            <br className="max-md:hidden" />{" "}
+            {hero.rest[0]}
+            <Text inline accent={data.brand}>{hero.rest[1]}</Text>
+            {hero.rest[2]}
+          </PageHeaderTitle>
+          <div className="max-w-110">
+            <Text variant="muted">{hero.line}</Text>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button size="lg" asChild>
+              <a href={data.contact.href}>{data.contact.label}</a>
+            </Button>
+            <Button variant="ghost" size="lg" asChild>
+              <a href={hero.second.href}>
+                {hero.second.label}
+                <ArrowDownRightIcon data-icon="inline-end" />
+              </a>
+            </Button>
+          </div>
+          <div className="md:hidden">{usedBy}</div>
+        </div>
+      </SiteGridRow>
+      {data.news ? (
+        <SiteGridRow rule href={data.news.href} start={<Text variant="strong">{data.news.label}</Text>}>
+          <span className="flex flex-col gap-x-8 md:flex-row">
+            <Text inline>{data.news.title}</Text>
+            <Text inline tone="muted">{data.news.date}</Text>
+          </span>
+        </SiteGridRow>
+      ) : null}
+    </section>
+  )
+}
+
+function EditorialWideScreenBand({ data = wide }: { data?: EditorialWide }) {
+  return (
+    <SiteGridSection id="screen" aria-label="The product" full>
+      <SiteGridPicture cut src={data.picture.src} srcDark={data.picture.srcDark}>
+        <ScreenStage look="glass" screenHeight={800} src={data.screen.src} srcDark={data.screen.srcDark} alt={data.screen.alt} />
+      </SiteGridPicture>
+    </SiteGridSection>
+  )
+}
+
+function EditorialWideTools({ data = wide }: { data?: EditorialWide }) {
+  const { tools } = data
+  return (
+    <SiteGridSection id="features" aria-labelledby="tools-title" lead={tools.lead} rail={tools.rail}>
+      <PageHeaderTitle level={2} size="heading" wrap id="tools-title">{tools.heading}</PageHeaderTitle>
+      <div className="flex flex-col gap-8">
+        <SiteGridRows>
+          {tools.items.map((item) => (
+            <SiteGridRowItem key={item.name} name={item.name} line={item.line} href={item.href} />
+          ))}
+        </SiteGridRows>
+        {tools.more ? (
+          <div className="flex">
+            <Button variant="ghost" size="lg" className="-ms-3" asChild>
+              <a href={tools.more.href}>
+                {tools.more.label}
+                <ArrowDownRightIcon data-icon="inline-end" />
+              </a>
+            </Button>
+          </div>
+        ) : null}
+      </div>
+    </SiteGridSection>
+  )
+}
+
+function EditorialWideWays({ data = wide }: { data?: EditorialWide }) {
+  const { ways } = data
+  return (
+    <SiteGridSection aria-labelledby="ways-title" lead={ways.lead} rail={ways.rail}>
+      <PageHeaderTitle level={2} size="heading" wrap id="ways-title">{ways.heading}</PageHeaderTitle>
+      <SitePanels columns={3}>
+        {ways.items.map(({ icon: Icon, name, line, count, href }) => (
+          <SitePanel key={name} className="gap-6">
+            <CardIcon>
+              <Icon />
+            </CardIcon>
+            <div className="flex flex-col gap-1">
+              <Text variant="strong">{name}</Text>
+              <Text variant="muted">{line}</Text>
+            </div>
+            <SitePanelFoot className="pt-6">
+              <SiteGridLink href={href}>{count}</SiteGridLink>
+            </SitePanelFoot>
+          </SitePanel>
+        ))}
+      </SitePanels>
+    </SiteGridSection>
+  )
+}
+
+function EditorialWidePricing({ data = wide }: { data?: EditorialWide }) {
+  const { pricing } = data
+  return (
+    <SiteGridSection id="plans" aria-labelledby="pricing-title" lead={pricing.lead} rail={pricing.rail}>
+      <PageHeaderTitle level={2} size="heading" wrap id="pricing-title">{pricing.title}</PageHeaderTitle>
+      <SitePanels columns={2}>
+        {pricing.items.map((plan, i) => {
+          const chosen = i === pricing.chosen
+          return (
+            <SitePanel key={plan.name} className="gap-8 md:p-8">
+              <div className="flex flex-col gap-4">
+                <Text variant="strong">{plan.name}</Text>
+                <div className="flex items-baseline gap-2">
+                  <Text variant="figure" size="display">{plan.price}</Text>
+                  {plan.per ? <Text variant="muted">{plan.per}</Text> : null}
+                </div>
+                <Text variant="muted">{plan.line}</Text>
+              </div>
+              <div className="flex flex-col gap-2">
+                {plan.points.map((point) => (
+                  <div key={point} className="flex gap-2">
+                    <Text variant="muted" className="flex h-6 items-center">
+                      <CheckIcon />
+                    </Text>
+                    <Text>{point}</Text>
+                  </div>
+                ))}
+              </div>
+              <SitePanelFoot>
+                <Button variant={chosen ? "default" : "outline"} size="lg" asChild>
+                  <a href={plan.action.href}>
+                    {plan.action.label}
+                    <ArrowDownRightIcon data-icon="inline-end" />
+                  </a>
+                </Button>
+              </SitePanelFoot>
+            </SitePanel>
+          )
+        })}
+      </SitePanels>
+    </SiteGridSection>
+  )
+}
+
+function EditorialWideQuestions({ data = wide }: { data?: EditorialWide }) {
+  const { questions } = data
+  return (
+    <SiteGridSection id="questions" aria-labelledby="questions-title" lead={questions.lead} rail={questions.rail}>
+      <PageHeaderTitle level={2} size="heading" wrap id="questions-title">{questions.heading}</PageHeaderTitle>
+      <div className="flex flex-col gap-8">
+        <Accordion>
+          {questions.items.map(({ question, answer }) => (
+            <AccordionItem key={question} value={question}>
+              <AccordionTrigger>{question}</AccordionTrigger>
+              <AccordionContent>
+                <Text>{answer}</Text>
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+        {questions.more ? (
+          <div className="flex">
+            <Button variant="ghost" size="lg" className="-ms-3" asChild>
+              <a href={questions.more.href}>
+                {questions.more.label}
+                <ArrowDownRightIcon data-icon="inline-end" />
+              </a>
+            </Button>
+          </div>
+        ) : null}
+      </div>
+    </SiteGridSection>
+  )
+}
+
+function EditorialWideFooter({ data = wide }: { data?: EditorialWide }) {
+  const { footer } = data
+  return (
+    <footer className="flex flex-col gap-16">
+      <SiteGridRow
+        rule
+        start={
+          <div className="flex flex-col gap-3">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <Brand data={data} />
+            </div>
+            <Text variant="muted" className="max-w-60">{footer.line}</Text>
+          </div>
+        }
+      >
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
+          {footer.groups.map((group) => (
+            <nav key={group.label} aria-label={group.label} className="flex flex-col gap-3">
+              <Text variant="strong" trim>{group.label}</Text>
+              <div className="flex flex-col gap-2">
+                {group.links.map((l) => (
+                  <Text key={l.label}>
+                    <Link variant="quiet" href={l.href}>{l.label}</Link>
+                  </Text>
+                ))}
+              </div>
+            </nav>
+          ))}
+          <div className="flex flex-col gap-3">
+            <Text variant="strong" trim>Find us</Text>
+            <Text variant="muted">{footer.address}</Text>
+          </div>
+        </div>
+      </SiteGridRow>
+      <div className="flex flex-col gap-4">
+        <HalftoneField seed={data.name} speed={0} className="h-24 w-full" />
+        <div className="flex items-center justify-between gap-4">
+          <Text variant="quiet">
+            © {new Date().getFullYear()} {data.name}
+          </Text>
+          <Text variant="quiet">
+            <Link href="#">Back to top</Link>
+          </Text>
+        </div>
+      </div>
+    </footer>
+  )
+}
+
+function EditorialProductWide({ data = wide }: { data?: EditorialWide }) {
+  return (
+    <SiteGrid>
+      <EditorialWideHeader data={data} />
+      <SiteGridMain>
+        <div className="flex flex-col gap-16">
+          <EditorialWideHero data={data} />
+          <EditorialWideScreenBand data={data} />
+        </div>
+        <EditorialWideTools data={data} />
+        <EditorialWideWays data={data} />
+        <EditorialWidePricing data={data} />
+        <EditorialWideQuestions data={data} />
+      </SiteGridMain>
+      <div className="pb-10">
+        <EditorialWideFooter data={data} />
+      </div>
+    </SiteGrid>
+  )
+}
+
+type EditorialState = "one-page" | "home" | "fuller" | "wide" | "how" | "services" | "can-do" | "sections" | "feed" | "entry"
 
 // The one-page site, the product site's home or How it works, or the
 // services site's home or What we can do, as the stage's state picks.
@@ -2551,6 +2958,7 @@ function EditorialPageBlock({ data = site, state = "one-page", picture }: { data
   const current = state as EditorialState
   if (current === "home") return <EditorialProductHome />
   if (current === "fuller") return <EditorialProductFuller />
+  if (current === "wide") return <EditorialProductWide />
   if (current === "how") return <EditorialHowPage />
   if (current === "services") return <EditorialServicesHome />
   if (current === "can-do") return <EditorialExamplesPage />
@@ -2597,6 +3005,7 @@ export {
   EditorialQuestions,
   EditorialFooter,
   EditorialProductHome,
+  EditorialProductWide,
   EditorialHowPage,
   EditorialScreen,
   EditorialFeatures,
@@ -2632,4 +3041,4 @@ export {
   arrangeEditorial,
   placeEditorial,
 }
-export type { EditorialSection, EditorialSite, EditorialProduct, EditorialServices, EditorialMore, EnquiryRequest }
+export type { EditorialSection, EditorialSite, EditorialProduct, EditorialWide, EditorialServices, EditorialMore, EnquiryRequest }

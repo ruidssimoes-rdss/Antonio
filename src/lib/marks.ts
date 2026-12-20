@@ -190,6 +190,10 @@ const taste = (kind: MarkKind, pages: string[]): Mark[] =>
 const fuller = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-19", release: "4.3.0" }))
 
+// 4.5.0: the Editorial page's wide product site on Site Grid, 20 Dec 2026.
+const widePage = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-20", release: "4.5.0" }))
+
 // 4.4.0: looks on four parts of the Editorial page, 20 Dec 2026.
 const looks = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-20", release: "4.4.0" }))
@@ -362,6 +366,7 @@ const marks: Mark[] = [
   ...taste("updated", ["patterns/rules"]),
   ...fuller("updated", ["blocks/editorial-page", "library/screen-stage"]),
   ...looks("updated", ["blocks/editorial-page"]),
+  ...widePage("updated", ["blocks/editorial-page", "library/screen-stage"]),
 ]
 
 
