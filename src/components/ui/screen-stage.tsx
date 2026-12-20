@@ -31,6 +31,13 @@ import { ArrowUpRightIcon } from "@/components/icons"
 // flat at the foot by a hairline (16:9 of it shows), the way a site shows
 // its product right under the hero, often wider than the column. It keeps
 // src and srcDark; offset and scale do not apply.
+// look "glass" sets the screen in a frame of frosted glass, for a screen
+// that sits on a picture (Site Grid Picture): 12 of glass around it (8 on a
+// phone), 16 corners outside and 6 inside, the picture blurred through
+// it. The glass is the one signal, a faint light rim inside its edge; the
+// screen shows whole, at its own proportions. Under 768px it keeps a
+// readable size, 170% of the width, and runs off the end, as the window
+// does.
 // Under 768px the window turns 4:3 and the screen keeps a readable size,
 // 170% of the width, so it runs off the end like a window you look into.
 
@@ -50,7 +57,7 @@ type ScreenStageProps = Omit<React.ComponentProps<"div">, "title"> & {
   offset?: [number, number]
   href?: string
   title?: string
-  look?: "stage" | "window"
+  look?: "stage" | "window" | "glass"
 }
 
 // One picture of the screen. A picture that does not load (not added to the
@@ -91,6 +98,18 @@ function ScreenStage({
   className,
   ...props
 }: ScreenStageProps) {
+  if (look === "glass") {
+    return (
+      <div data-slot="screen-stage" data-look={look} className={cn("w-[170%] md:w-full", className)} {...props}>
+        <div className="rounded-2xl bg-background/40 p-2 shadow-glass-rim backdrop-blur-2xl backdrop-saturate-150 md:p-3">
+          <div className="relative overflow-hidden rounded-md bg-background" style={{ aspectRatio: `${screenWidth} / ${screenHeight}` }}>
+            {src && <Screen src={src} alt={alt} className={cn("block", srcDark && "dark:hidden")} />}
+            {src && srcDark && <Screen src={srcDark} alt={alt} className="hidden dark:block" />}
+          </div>
+        </div>
+      </div>
+    )
+  }
   if (look === "window") {
     return (
       <div data-slot="screen-stage" data-look={look} className={cn("w-full", className)} {...props}>

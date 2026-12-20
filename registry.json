@@ -2549,6 +2549,24 @@
       ]
     },
     {
+      "name": "site-grid",
+      "type": "registry:ui",
+      "title": "site-grid",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/site-grid.tsx",
+          "type": "registry:ui",
+          "target": "@ui/site-grid.tsx"
+        }
+      ]
+    },
+    {
       "name": "site-panels",
       "type": "registry:ui",
       "title": "site-panels",
@@ -3764,7 +3782,7 @@
       "name": "editorial-page",
       "type": "registry:block",
       "title": "Editorial page",
-      "description": "A calm site in one column: one page for a small business, a product site, a services site with a stepped enquiry, a fuller page of extra sections, or a feed with its entry page.",
+      "description": "A calm site in one column or across the window: one page for a small business, a product site, a services site with a stepped enquiry, a fuller page of extra sections, or a feed with its entry page.",
       "registryDependencies": [
         "@antonio/accordion",
         "@antonio/antonio-icons",
@@ -3788,6 +3806,7 @@
         "@antonio/segmented-control",
         "@antonio/separator",
         "@antonio/site-column",
+        "@antonio/site-grid",
         "@antonio/site-panels",
         "@antonio/status-dot",
         "@antonio/text",

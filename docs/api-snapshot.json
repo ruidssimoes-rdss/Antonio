@@ -4496,6 +4496,35 @@
       "grow"
     ]
   },
+  "site-grid.tsx": {
+    "SiteGrid": [],
+    "SiteGridLink": [],
+    "SiteGridMain": [],
+    "SiteGridPicture": [
+      "alt",
+      "cut",
+      "src",
+      "srcDark"
+    ],
+    "SiteGridRow": [
+      "bar",
+      "children",
+      "href",
+      "rule",
+      "start"
+    ],
+    "SiteGridRowItem": [
+      "href",
+      "line",
+      "name"
+    ],
+    "SiteGridRows": [],
+    "SiteGridSection": [
+      "full",
+      "lead",
+      "rail"
+    ]
+  },
   "site-panels.tsx": {
     "SitePanel": [
       "chosen"
