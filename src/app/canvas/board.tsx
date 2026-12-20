@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent } from "react"
 import { cn } from "cn"
 
-import { ArrowDownIcon, ArrowUpIcon, CopyIcon, MoreHorizontalIcon, PlusIcon, TrashIcon } from "@/components/icons"
+import { AiSparkleFilledIcon, ArrowDownIcon, ArrowUpIcon, ChevronUpIcon, CopyIcon, LayersIcon, LinkIcon, MoonIcon, MoreHorizontalIcon, PencilIcon, PlusIcon, SunIcon, TrashIcon, ZoomInIcon, ZoomOutIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -180,7 +180,7 @@ function FrameView({
   const lit = hover !== selected ? box(hover) : undefined
 
   return (
-    <div className="absolute top-0" style={{ left: x, width: frame.width, height }}>
+    <div className="absolute top-0 overflow-hidden bg-background shadow-paper outline outline-border" style={{ left: x, width: frame.width, height, borderRadius: 10 / zoom, outlineWidth: 1 / zoom }}>
       <iframe
         ref={hold}
         src="/canvas/frame"
@@ -228,9 +228,9 @@ function FrameView({
           onEdit(point.x, point.y)
         }}
       >
-        {lit && <div className="absolute rounded-sm outline outline-ring/40" style={{ left: lit.left - 8, top: lit.top - 8, width: lit.right - lit.left + 16, height: lit.bottom - lit.top + 16, outlineWidth: 1 / zoom }} />}
-        {chosen && <div className="absolute rounded-sm outline outline-ring" style={{ left: chosen.left - 8, top: chosen.top - 8, width: chosen.right - chosen.left + 16, height: chosen.bottom - chosen.top + 16, outlineWidth: 1.5 / zoom }} />}
-        {whole && <div className="absolute inset-0 outline outline-ring" style={{ outlineWidth: 1.5 / zoom }} />}
+        {lit && <div className="absolute rounded-sm outline outline-cobalt/50" style={{ left: lit.left - 8, top: lit.top - 8, width: lit.right - lit.left + 16, height: lit.bottom - lit.top + 16, outlineWidth: 1 / zoom }} />}
+        {chosen && <div className="absolute rounded-sm outline outline-cobalt" style={{ left: chosen.left - 8, top: chosen.top - 8, width: chosen.right - chosen.left + 16, height: chosen.bottom - chosen.top + 16, outlineWidth: 2 / zoom }} />}
+        {whole && <div className="absolute inset-0 outline outline-cobalt" style={{ outlineWidth: 2 / zoom }} />}
         {/* A section's note, in the margin beside it where there is one. */}
         {frame.width >= 1024 &&
           page.sections.map((section) => {
@@ -243,7 +243,7 @@ function FrameView({
               </div>
             )
           })}
-        {drop !== null && boxes.length > 0 && <div className="absolute inset-x-0 bg-ring" style={{ top: lineAt(boxes, drop) - 1 / zoom, height: 2 / zoom }} />}
+        {drop !== null && boxes.length > 0 && <div className="absolute inset-x-0 bg-cobalt" style={{ top: lineAt(boxes, drop) - 1 / zoom, height: 2 / zoom }} />}
       </div>
     </div>
   )
@@ -875,6 +875,23 @@ function Board() {
     else delete frames.current[name]
   }, [])
 
+  // The board's dots: a grid that moves and grows with the view, and
+  // doubles its step before the dots crowd.
+  let dots = 32 * view.zoom
+  while (dots < 18) dots *= 2
+  // Nearer or further about the middle of the window.
+  const zoomBy = (factor: number) => {
+    const el = area.current
+    if (!el) return
+    setView((current) => {
+      const next = Math.min(1.5, Math.max(0.05, current.zoom * factor))
+      const ratio = next / current.zoom
+      const x = el.clientWidth / 2
+      const y = el.clientHeight / 2
+      return { zoom: next, x: x - (x - current.x) * ratio, y: y - (y - current.y) * ratio }
+    })
+  }
+
   if (!started) return <div className="h-dvh bg-muted" />
 
   return (
@@ -882,7 +899,8 @@ function Board() {
       <div
         ref={area}
         inert={comparing}
-        className="absolute inset-0 touch-none"
+        className="absolute inset-0 touch-none bg-[radial-gradient(circle,var(--border)_1px,transparent_1px)]"
+        style={{ backgroundSize: `${dots}px ${dots}px`, backgroundPosition: `${view.x}px ${view.y}px` }}
         onPointerDown={(event) => {
           if (event.button !== 0 && event.button !== 1) return
           release()
@@ -957,24 +975,32 @@ function Board() {
         </div>
       </div>
 
-      {/* Each frame's name, at a size that reads whatever the zoom. */}
+      {/* Over each page's first frame, the page's name and its letter;
+          over every frame its width and theme, at a size that reads
+          whatever the zoom. The chosen frame's name is in ink. */}
       {board &&
         !comparing &&
-        placed.map(({ frame, key, x }) => {
+        placed.map(({ frame, key, x }, i) => {
           const shown = page(frame.pageId)
+          const first = placed.findIndex((item) => item.frame.pageId === frame.pageId) === i
+          const lit = selection?.frame === key
           return (
-            <button key={key} type="button" aria-label={`Zoom to ${shown?.name ?? "the frame"}, ${widthName(frame.width)}`} className="absolute flex cursor-pointer gap-1.5 overflow-hidden whitespace-nowrap" style={{ left: view.x + x * view.zoom, top: view.y - 24, width: frame.width * view.zoom }} onPointerDown={(event) => event.stopPropagation()}
-              onClick={(event) => {
-                focus(key)
-                // The pointer's click leaves no ring behind on the name.
-                event.currentTarget.blur()
-              }}
-            >
-              {shown?.letter && <Text variant="strong">{shown.letter}</Text>}
-              {board.pages.length > 1 && frame.width * view.zoom > 200 && <Text variant="strong" className="shrink-0">{shown?.name}</Text>}
-              <Text variant="strong" className="shrink-0">{widthName(frame.width)}</Text>
-              <Text variant="muted" className="truncate">{frame.theme === "night" ? "Night" : "Day"}</Text>
-            </button>
+            <div key={key} className="pointer-events-none absolute flex flex-col gap-1" style={{ left: view.x + x * view.zoom, top: view.y - 52, width: frame.width * view.zoom }}>
+              <div className="flex h-5 items-center gap-1.5 whitespace-nowrap">
+                {first && shown?.letter && <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-foreground text-xs font-medium text-background">{shown.letter}</span>}
+                {first && <Text variant="strong">{shown?.name}</Text>}
+              </div>
+              <button type="button" aria-label={`Zoom to ${shown?.name ?? "the frame"}, ${widthName(frame.width)}`} className="pointer-events-auto flex h-5 w-max max-w-full cursor-pointer items-center gap-1.5 overflow-hidden whitespace-nowrap" onPointerDown={(event) => event.stopPropagation()}
+                onClick={(event) => {
+                  focus(key)
+                  // The pointer's click leaves no ring behind on the name.
+                  event.currentTarget.blur()
+                }}
+              >
+                <Text variant={lit ? "strong" : "muted"} className="shrink-0">{widthName(frame.width)}</Text>
+                <Text variant="muted" className="flex items-center [&_svg]:size-3.5" aria-label={frame.theme === "night" ? "Night" : "Day"}>{frame.theme === "night" ? <MoonIcon /> : <SunIcon />}</Text>
+              </button>
+            </div>
           )
         })}
 
@@ -988,31 +1014,55 @@ function Board() {
           const tall = Math.max(layouts[key]?.height ?? 0, heights[frame.width])
           if (!tally && !note) return null
           return (
-            <div key={key} className="pointer-events-none absolute flex flex-col gap-1" style={{ left: view.x + x * view.zoom, top: view.y + tall * view.zoom + 8, width: Math.max(frame.width * view.zoom, 240) }}>
-              {note && <Text className="whitespace-pre-line">Note: {note}</Text>}
+            <div key={key} className="pointer-events-none absolute flex flex-col gap-2" style={{ left: view.x + x * view.zoom, top: view.y + tall * view.zoom + 12, width: Math.max(frame.width * view.zoom, 260) }}>
+              {note && (
+                <div className="flex flex-col gap-1 rounded-xl border border-(--raised-edge) bg-card p-3">
+                  <Text variant="muted">Note</Text>
+                  <Text variant="reading" className="whitespace-pre-line">{note}</Text>
+                </div>
+              )}
               {tally && (
-                <>
-                  <Text variant={tally.off ? "strong" : "muted"} tone={tally.off ? "destructive" : undefined}>
-                    {tally.off ? `${tally.off} off the rules` : "All on the rules"}
-                  </Text>
+                <div className="flex flex-col gap-1 rounded-xl border border-(--raised-edge) bg-card p-3">
+                  <div className="flex items-center gap-2">
+                    <span className={cn("size-2 rounded-full", tally.off ? "bg-destructive" : "bg-success")} />
+                    <Text variant="strong">{tally.off ? `${tally.off} off the rules` : "All on the rules"}</Text>
+                  </div>
                   <Text variant="muted">Type {tally.sizes.map((item) => `${item.size}${item.name ? ` ${item.name}` : ""}`).filter((item, n, all) => all.indexOf(item) === n).join(", ")}</Text>
                   <Text variant="muted">Weights {tally.weights.join(", ")}</Text>
                   {tally.gaps.length > 0 && <Text variant="muted">Between sections {tally.gaps.map((item) => `${item.px}${item.name ? ` ${item.name}` : ""}`).join(", ")}</Text>}
                   {tally.widths.length > 0 && <Text variant="muted">Widths {tally.widths.map((item) => `${item.px}${item.name ? ` ${item.name}` : ""}`).join(", ")}</Text>}
-                </>
+                </div>
               )}
             </div>
           )
         })}
 
-      <div className="absolute top-3 left-3 flex h-9 items-center gap-2 rounded-xl border border-(--raised-edge) bg-card px-3">
+      <div inert={comparing} className="absolute top-3 left-3 flex h-11 items-center gap-1 rounded-xl bg-popover ps-3 pe-1.5 shadow-paper" onPointerDown={(event) => event.stopPropagation()}>
         <Text variant="strong">Canvas</Text>
-        {board && <Text variant="muted">{board.name}</Text>}
+        {board && (
+          <>
+            <Text variant="muted" className="px-1">/</Text>
+            <Button variant="ghost" size="sm" aria-label="Rename the board" onClick={() => setNaming({ pageId: "", text: board.name })}>
+              {board.name} <PencilIcon data-icon="inline-end" />
+            </Button>
+          </>
+        )}
       </div>
+      {/* What a board is for: passing it on. */}
+      {board && (
+        <div inert={comparing} className="absolute top-3 right-3 flex h-11 items-center gap-1 rounded-xl bg-popover px-1.5 shadow-paper" onPointerDown={(event) => event.stopPropagation()}>
+          <Button variant="ghost" size="sm" onClick={() => copy("link")}>
+            <LinkIcon data-icon="inline-start" /> {copied === "link" ? "Copied" : "Copy a link"}
+          </Button>
+          <Button size="sm" onClick={() => copy("handover")}>
+            <AiSparkleFilledIcon data-icon="inline-start" /> {copied === "handover" ? "Copied" : "Hand to an assistant"}
+          </Button>
+        </div>
+      )}
       {/* What just happened, in words, read out as it shows. */}
-      <div role="status" aria-live="polite" className="pointer-events-none absolute top-14 left-3 z-50 max-w-100">
+      <div role="status" aria-live="polite" className="pointer-events-none absolute top-16 left-3 z-50 max-w-100">
         {notice && (
-          <div className="rounded-xl border border-(--raised-edge) bg-card px-3 py-2">
+          <div className="rounded-xl bg-popover px-3 py-2 shadow-paper">
             <Text>{notice}</Text>
           </div>
         )}
@@ -1023,7 +1073,7 @@ function Board() {
         <div
           ref={bar}
           className="absolute flex h-9 w-max items-center gap-1 rounded-xl bg-popover px-1.5 whitespace-nowrap shadow-paper"
-          style={{ left: `max(12px, min(${view.x + (anchor.x + anchorBox.left) * view.zoom}px, calc(100% - ${barWidth + 12}px)))`, top: `clamp(56px, ${view.y + anchorBox.top * view.zoom - 52}px, calc(100% - 116px))` }}
+          style={{ left: `max(12px, min(${view.x + (anchor.x + anchorBox.left) * view.zoom}px, calc(100% - ${barWidth + 12}px)))`, top: `clamp(64px, ${view.y + anchorBox.top * view.zoom - 52}px, calc(100% - 116px))` }}
           onPointerDown={(event) => event.stopPropagation()}
         >
           <Text variant="strong" className="px-1.5">{chosenEntry.name}</Text>
@@ -1092,7 +1142,7 @@ function Board() {
         <div
           ref={bar}
           className="absolute flex h-9 w-max items-center gap-1 rounded-xl bg-popover px-1.5 whitespace-nowrap shadow-paper"
-          style={{ left: `max(12px, min(${view.x + anchor.x * view.zoom}px, calc(100% - ${barWidth + 12}px)))`, top: Math.max(56, view.y - 76) }}
+          style={{ left: `max(12px, min(${view.x + anchor.x * view.zoom}px, calc(100% - ${barWidth + 12}px)))`, top: Math.max(64, view.y - 104) }}
           onPointerDown={(event) => event.stopPropagation()}
         >
           <Select
@@ -1223,15 +1273,21 @@ function Board() {
           <PlusIcon data-icon="inline-start" /> Add <Kbd>⌘K</Kbd>
         </Button>
         <Button variant="ghost" disabled={!canCompare} onClick={() => setComparing(true)}>
-          {chosenScreen ? "Compare states" : "Compare looks"} <Kbd>C</Kbd>
+          <LayersIcon data-icon="inline-start" /> {chosenScreen ? "Compare states" : "Compare looks"} <Kbd>C</Kbd>
         </Button>
+        <Button variant={math ? "secondary" : "ghost"} aria-pressed={math} onClick={() => setMath((on) => !on)}>
+          Math <Kbd>M</Kbd>
+        </Button>
+        <Separator orientation="vertical" className="mx-1 h-4" />
         <SegmentedControl value={themes} onValueChange={setThemes} aria-label="Day and Night">
           <SegmentedControlItem value="day">Day</SegmentedControlItem>
           <SegmentedControlItem value="night">Night</SegmentedControlItem>
           <SegmentedControlItem value="both">Both</SegmentedControlItem>
         </SegmentedControl>
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="ghost" />}>Board</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="ghost" />}>
+            Board <ChevronUpIcon data-icon="inline-end" />
+          </DropdownMenuTrigger>
           <DropdownMenuContent finalFocus={toBoard} align="end" side="top" className="w-64">
             <DropdownMenuItem onClick={() => setMath((on) => !on)}>
               {math ? "Hide the math" : "Show the math"} <Kbd className="ms-auto">M</Kbd>
@@ -1262,7 +1318,13 @@ function Board() {
           </DropdownMenuContent>
         </DropdownMenu>
         <Separator orientation="vertical" className="mx-1 h-4" />
-        <Button variant="ghost" onClick={fit} aria-label="Fit the board to the window">{Math.round(view.zoom * 100)}%</Button>
+        <Button variant="ghost" size="icon" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.25)}>
+          <ZoomOutIcon />
+        </Button>
+        <Button variant="ghost" className="w-14 tabular-nums" onClick={fit} aria-label="Fit the board to the window">{Math.round(view.zoom * 100)}%</Button>
+        <Button variant="ghost" size="icon" aria-label="Zoom in" onClick={() => zoomBy(1.25)}>
+          <ZoomInIcon />
+        </Button>
       </div>
 
       {/* Compare looks: the chosen section in each of its looks, the same

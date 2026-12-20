@@ -21,6 +21,8 @@ What changed in António, one entry per release, newest first. Small fixes and c
 - **Canvas, widths and keys**: the Board menu chooses which widths are on show. The arrows move the choice, up and down a page's sections and across the frames, and `↵` opens the chosen section's words. `Ctrl Y` redoes as `⇧⌘Z` does. With the math showing, the labels grow as the board zooms out, so they read at any zoom.
 - **Canvas, a stricter board**: a board with a key Canvas does not know, a page with no frame, the same frame twice, or a picture that is not a path or an `https` address is turned down with the place named. A link that is cut short says so. Words the same as a block's own are no longer kept as changes, and a step that changes nothing is no longer a step to undo.
 
+- **Canvas, the look of the board**: the board is a dotted surface that moves and grows with the view. Frames have rounded corners, a hairline and a soft shadow; a page's name and letter stand over its first frame, and each frame shows its width and a sun or a moon. What is chosen is outlined in cobalt. The board's name sits at the top left and renames on a click; Copy a link and Hand to an assistant sit at the top right. The dock gains a Math button and zoom in and out, and what Show the math counted shows on a card under each frame.
+
 ### Updated
 
 - **List starter**: `state` shows the page under strain. `long` doubles the rows and makes names and owners two and a half times as long, `empty` is a workspace with no project yet, `error` is the list that did not load, `open` has a row open in the right panel.
