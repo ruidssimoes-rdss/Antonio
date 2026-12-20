@@ -410,6 +410,8 @@ function SiteFrame({ sections, crumbs, search, children }: { sections: SiteSecti
   const pathname = usePathname()
   if (pathname === "/") return <LandingSearch search={search}>{children}</LandingSearch>
   if (/^\/(library|blocks|patterns)\/[^/]+\/(preview|phone)$/.test(pathname)) return children
+  // Canvas is a board that fills the window, and its frames are pages alone.
+  if (pathname === "/canvas" || pathname === "/canvas/frame") return children
   return (
     <SiteShell sections={sections} crumbs={crumbs} search={search}>
       {children}

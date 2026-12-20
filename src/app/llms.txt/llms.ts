@@ -182,6 +182,10 @@ App blocks fill their parent (App Shell, or a centred screen), so a page renders
 
 ${byJob("block")}
 
+## Canvas
+
+A board for laying out a site page with the blocks above, at ${siteUrl}/canvas: the page at 1920, 1440 and phone width, in Day and Night, each section's looks side by side to pick by letter. A board is plain JSON that Canvas copies out and loads back in, so you can read a person's board and write one for them. In Canvas, Board, then Copy the guide for an assistant, gives the shape of the file and every block, look and field it may name.
+
 ## Patterns
 
 A block is a screen you install. A pattern is how to arrange one so it holds up: a block, the rules behind it, and a prompt with the data, the states and the checks. Start a screen from the closest one.

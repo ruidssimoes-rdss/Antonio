@@ -1,0 +1,221 @@
+import { allowedWidths, lookOf, type BlockManifestEntry, type PackManifest, type Spacing, type Width } from "@/canvas/manifest"
+
+// A board: the one thing Canvas and an assistant both read and write. Flat
+// and plain, so a person can read it; written the same way every time (keys
+// in one order, a page's sections in theirs, no dates), so two boards that
+// say the same thing are the same text.
+
+type Theme = "day" | "night"
+type FrameWidth = 1920 | 1440 | 1024 | 390
+
+type BoardSection = {
+  // Stable inside the board ("s1").
+  id: string
+  blockId: string
+  look: string
+  // Only where the block has this look at more than one width.
+  width?: Width
+  spaceAbove: Spacing
+  // A field's path to its value, only where it differs from the block's own
+  // placeholder. A picture is a path or address, or "local:<key>" for one
+  // kept in this browser.
+  contentOverrides: Record<string, string>
+}
+
+type BoardPage = {
+  id: string
+  name: string
+  kind: "site"
+  pack: string
+  // Set when the board's pages are alternatives to pick from.
+  letter?: "A" | "B" | "C" | "D"
+  sections: BoardSection[]
+}
+
+type BoardFrame = { pageId: string; width: FrameWidth; theme: Theme }
+
+type Board = {
+  version: 1
+  // The António release the board was written against.
+  antonio: string
+  name: string
+  pages: BoardPage[]
+  frames: BoardFrame[]
+}
+
+type Parsed = { ok: true; board: Board } | { ok: false; errors: string[] }
+
+const frameWidths: FrameWidth[] = [1920, 1440, 1024, 390]
+const letters = ["A", "B", "C", "D"] as const
+const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value)
+const list = (values: readonly (string | number)[]) => values.join(", ")
+
+// Reads a board from text or from an object. Every problem is named with
+// its place and what would be right there, so whoever wrote the board can
+// put it right. A picture kept in another browser ("local:<key>") is
+// valid: the frame shows the block's own picture when the key is not here.
+function parseBoard(input: unknown, entries: BlockManifestEntry[], packs: PackManifest[]): Parsed {
+  let raw = input
+  if (typeof input === "string") {
+    try {
+      raw = JSON.parse(input)
+    } catch (error) {
+      return { ok: false, errors: [`Not JSON: ${error instanceof Error ? error.message : "it could not be read"}`] }
+    }
+  }
+  const errors: string[] = []
+  if (!isObject(raw)) return { ok: false, errors: ["A board is an object with version, antonio, name, pages and frames."] }
+  if (raw.version !== 1) errors.push(`version: ${JSON.stringify(raw.version)} is not a version this Canvas reads (1)`)
+  if (typeof raw.antonio !== "string") errors.push("antonio: the António release the board was written against, as text")
+  if (typeof raw.name !== "string" || !raw.name.trim()) errors.push("name: the board needs a name")
+  if (!Array.isArray(raw.pages) || raw.pages.length === 0) errors.push("pages: a board needs at least one page")
+  if (!Array.isArray(raw.frames)) errors.push("frames: a list of { pageId, width, theme }")
+
+  const pages: BoardPage[] = []
+  const pageIds = new Set<string>()
+  for (const [p, page] of (Array.isArray(raw.pages) ? raw.pages : []).entries()) {
+    const at = `pages[${p}]`
+    if (!isObject(page)) {
+      errors.push(`${at}: a page is an object with id, name, kind, pack and sections`)
+      continue
+    }
+    if (typeof page.id !== "string" || !page.id) errors.push(`${at}.id: the page needs an id`)
+    else if (pageIds.has(page.id)) errors.push(`${at}.id: "${page.id}" is used by another page`)
+    else pageIds.add(page.id)
+    if (typeof page.name !== "string" || !page.name.trim()) errors.push(`${at}.name: the page needs a name`)
+    if (page.kind !== "site") errors.push(`${at}.kind: ${JSON.stringify(page.kind)} is not a kind of page (site)`)
+    const pack = packs.find(({ id }) => id === page.pack)
+    if (!pack) errors.push(`${at}.pack: ${JSON.stringify(page.pack)} is not a pack (${list(packs.map(({ id }) => id))})`)
+    if (page.letter !== undefined && !letters.includes(page.letter as (typeof letters)[number])) errors.push(`${at}.letter: ${JSON.stringify(page.letter)} is not a letter (${list(letters)})`)
+    if (!Array.isArray(page.sections)) {
+      errors.push(`${at}.sections: a list of sections, top to bottom`)
+      continue
+    }
+    const sections: BoardSection[] = []
+    const sectionIds = new Set<string>()
+    for (const [i, section] of page.sections.entries()) {
+      const here = `${at}.sections[${i}]`
+      if (!isObject(section)) {
+        errors.push(`${here}: a section is an object with id, blockId, look, spaceAbove and contentOverrides`)
+        continue
+      }
+      if (typeof section.id !== "string" || !section.id) errors.push(`${here}.id: the section needs an id`)
+      else if (sectionIds.has(section.id)) errors.push(`${here}.id: "${section.id}" is used by another section of this page`)
+      else sectionIds.add(section.id)
+      const entry = entries.find(({ id, aliases }) => id === section.blockId || aliases?.includes(String(section.blockId)))
+      if (!entry) {
+        errors.push(`${here}.blockId: ${JSON.stringify(section.blockId)} is not a block (${list(entries.filter((e) => !pack || e.pack === pack.id).map(({ id }) => id))})`)
+        continue
+      }
+      if (pack && entry.pack !== pack.id) errors.push(`${here}.blockId: "${entry.id}" belongs to the ${entry.pack} pack, not ${pack.id}`)
+      const look = entry.looks.find(({ key }) => key === section.look)
+      if (!look) errors.push(`${here}.look: ${JSON.stringify(section.look)} is not a look of ${entry.id} (${list(entry.looks.map(({ key }) => key))})`)
+      if (section.width !== undefined) {
+        const widths = look ? entry.looks.filter(({ key }) => key === look.key).map(({ width }) => width) : allowedWidths(entry)
+        if (!widths.includes(section.width as Width)) errors.push(`${here}.width: ${JSON.stringify(section.width)} is not a width of ${entry.id}${look ? ` in the look ${look.key}` : ""} (${list(widths)}); leave width out to take the look's own`)
+      }
+      if (!entry.spacingSteps.includes(section.spaceAbove as Spacing)) errors.push(`${here}.spaceAbove: ${JSON.stringify(section.spaceAbove)} is not a space ${entry.id} takes (${list(entry.spacingSteps)})`)
+      const overrides: Record<string, string> = {}
+      if (section.contentOverrides !== undefined && !isObject(section.contentOverrides)) errors.push(`${here}.contentOverrides: an object of field path to text`)
+      for (const [path, value] of Object.entries(isObject(section.contentOverrides) ? section.contentOverrides : {})) {
+        const field = entry.editableFields.find((item) => item.path === path || (item.kind === "image" && item.nightPath === path))
+        if (!field) errors.push(`${here}.contentOverrides: "${path}" is not a field of ${entry.id} (${entry.editableFields.length ? list(entry.editableFields.map((item) => item.path)) : "it has none"})`)
+        else if (typeof value !== "string") errors.push(`${here}.contentOverrides["${path}"]: the value is text`)
+        else overrides[path] = value
+      }
+      if (look) {
+        sections.push({
+          id: String(section.id),
+          blockId: entry.id,
+          look: look.key,
+          ...(section.width !== undefined ? { width: section.width as Width } : {}),
+          spaceAbove: section.spaceAbove as Spacing,
+          contentOverrides: overrides,
+        })
+      }
+    }
+    pages.push({
+      id: String(page.id),
+      name: String(page.name),
+      kind: "site",
+      pack: String(page.pack),
+      ...(page.letter !== undefined ? { letter: page.letter as BoardPage["letter"] } : {}),
+      sections,
+    })
+  }
+
+  const frames: BoardFrame[] = []
+  for (const [f, frame] of (Array.isArray(raw.frames) ? raw.frames : []).entries()) {
+    const at = `frames[${f}]`
+    if (!isObject(frame)) {
+      errors.push(`${at}: a frame is { pageId, width, theme }`)
+      continue
+    }
+    if (!pageIds.has(String(frame.pageId))) errors.push(`${at}.pageId: ${JSON.stringify(frame.pageId)} is not a page of this board (${list([...pageIds])})`)
+    if (!frameWidths.includes(frame.width as FrameWidth)) errors.push(`${at}.width: ${JSON.stringify(frame.width)} is not a frame width (${list(frameWidths)})`)
+    if (frame.theme !== "day" && frame.theme !== "night") errors.push(`${at}.theme: ${JSON.stringify(frame.theme)} is not a theme (day, night)`)
+    frames.push({ pageId: String(frame.pageId), width: frame.width as FrameWidth, theme: frame.theme as Theme })
+  }
+
+  if (errors.length) return { ok: false, errors }
+  return { ok: true, board: { version: 1, antonio: String(raw.antonio), name: String(raw.name), pages, frames } }
+}
+
+// The board as text, the same text for the same board: keys in one order,
+// a section's changes sorted by path, two spaces in.
+function serializeBoard(board: Board): string {
+  const tidy: Board = {
+    version: 1,
+    antonio: board.antonio,
+    name: board.name,
+    pages: board.pages.map((page) => ({
+      id: page.id,
+      name: page.name,
+      kind: page.kind,
+      pack: page.pack,
+      ...(page.letter ? { letter: page.letter } : {}),
+      sections: page.sections.map((section) => ({
+        id: section.id,
+        blockId: section.blockId,
+        look: section.look,
+        ...(section.width !== undefined ? { width: section.width } : {}),
+        spaceAbove: section.spaceAbove,
+        contentOverrides: Object.fromEntries(Object.keys(section.contentOverrides).sort().map((path) => [path, section.contentOverrides[path]])),
+      })),
+    })),
+    frames: board.frames.map(({ pageId, width, theme }) => ({ pageId, width, theme })),
+  }
+  return JSON.stringify(tidy, null, 2)
+}
+
+// The next free section id on a page: s1, s2, and so on.
+function nextSectionId(page: BoardPage): string {
+  const used = new Set(page.sections.map(({ id }) => id))
+  let n = page.sections.length + 1
+  while (used.has(`s${n}`)) n++
+  return `s${n}`
+}
+
+// A new section of a block, in its default look and space.
+function newSection(page: BoardPage, entry: BlockManifestEntry, look?: string, spaceAbove?: Spacing): BoardSection {
+  return { id: nextSectionId(page), blockId: entry.id, look: lookOf(entry, look).key, spaceAbove: spaceAbove ?? entry.spacingSteps[0], contentOverrides: {} }
+}
+
+// The frames a page shows: the three widths, in Day, in Night or in both.
+function framesFor(pageIds: string[], themes: Theme[]): BoardFrame[] {
+  return pageIds.flatMap((pageId) => ([1920, 1440, 390] as const).flatMap((width) => themes.map((theme) => ({ pageId, width, theme }))))
+}
+
+// A board started from one of a pack's pages.
+function boardFromStarter(pack: PackManifest, starterId: string, entries: BlockManifestEntry[], antonio: string): Board {
+  const starter = pack.starters.find(({ id }) => id === starterId) ?? pack.starters[0]
+  const page: BoardPage = { id: "home", name: "Home", kind: "site", pack: pack.id, sections: [] }
+  for (const { blockId, look, spaceAbove } of starter.sections) {
+    const entry = entries.find(({ id }) => id === blockId)
+    if (entry) page.sections.push(newSection(page, entry, look, spaceAbove))
+  }
+  return { version: 1, antonio, name: starter.name, pages: [page], frames: framesFor([page.id], ["day"]) }
+}
+
+export { boardFromStarter, framesFor, newSection, nextSectionId, parseBoard, serializeBoard }
+export type { Board, BoardFrame, BoardPage, BoardSection, FrameWidth, Parsed, Theme }
