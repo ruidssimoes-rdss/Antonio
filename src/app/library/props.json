@@ -7549,7 +7549,7 @@
     },
     {
      "name": "look",
-     "type": "\"stage\" | \"window\"",
+     "type": "\"stage\" | \"window\" | \"glass\"",
      "required": false,
      "description": "",
      "default": "\"stage\""
@@ -8616,6 +8616,147 @@
      "required": false,
      "description": "",
      "default": "true"
+    }
+   ],
+   "also": "<div>"
+  }
+ ],
+ "site-grid": [
+  {
+   "name": "SiteGrid",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "SiteGridSection",
+   "props": [
+    {
+     "name": "lead",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "rail",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "full",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "also": "<section>"
+  },
+  {
+   "name": "SiteGridRow",
+   "props": [
+    {
+     "name": "start",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "rule",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "bar",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "href",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The content."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  },
+  {
+   "name": "SiteGridLink",
+   "props": [],
+   "also": "<a>"
+  },
+  {
+   "name": "SiteGridMain",
+   "props": [],
+   "also": "<main>"
+  },
+  {
+   "name": "SiteGridRows",
+   "props": [],
+   "also": "<ul>"
+  },
+  {
+   "name": "SiteGridRowItem",
+   "props": [
+    {
+     "name": "name",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The field's name in a submitted form."
+    },
+    {
+     "name": "line",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "href",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"li\"> (without children)"
+  },
+  {
+   "name": "SiteGridPicture",
+   "props": [
+    {
+     "name": "src",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "srcDark",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "alt",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"\""
+    },
+    {
+     "name": "cut",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
     }
    ],
    "also": "<div>"

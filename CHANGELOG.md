@@ -2,7 +2,7 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
-## 4.5.0
+## 4.6.0
 
 20 December 2026
 
@@ -34,6 +34,18 @@ What changed in António, one entry per release, newest first. Small fixes and c
 ### Fixed
 
 - **Data Table**: on a phone, a row that opens keeps a long title at the start of the line, not centred.
+
+## 4.5.0
+
+20 December 2026
+
+### New
+
+- **Editorial page**: a wide product site (state `wide`), across the whole window instead of the column. Twelve columns up to `1536px`, `32px` apart. Each section opens with one sentence in a rail on the start side, its first words in the text colour and the rest muted, and it stays in view while the section scrolls past; the content runs from the fifth column. Heads are one tone, `36px` at the display weight, the hero `48px` with its one accented word. A ruled line for what is new, the screen in frosted glass on a picture band, what the product does as rows two up with an arrow, the ways in with a count at their foot, plans side by side, questions and a footer on the same lines. On a phone the sentence sits above its heading and the screen keeps a readable size. Exported as `EditorialProductWide`, with its data type `EditorialWide`.
+
+### Updated
+
+- **Screen Stage**: `look="glass"` sets the screen in a frame of frosted glass, `12px` of it, for a screen on a picture.
 
 ## 4.4.0
 

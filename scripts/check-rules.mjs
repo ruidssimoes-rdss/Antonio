@@ -56,6 +56,7 @@ const allow = [
   { file: "src/app/library/demos/input.tsx", text: "#1F6F8", rule: "colour", why: "Example text: a token value typed into a field, not a colour in use." },
   { file: "src/app/library/demos/item.tsx", text: "#1F6F8B", rule: "colour", why: "Example text: a token value in a row's description." },
   { file: "src/components/blocks/editorial-page.tsx", text: "#3d6b45", rule: "colour", why: "Example brand colour: a site owner's colour handed to Brand Sphere, which makes its gradient from one colour." },
+  { file: "src/components/blocks/editorial-page.tsx", text: "#2f6f8f", rule: "colour", why: "Example brand colour: a site owner's colour handed to Brand Sphere, which makes its gradient from one colour." },
   { file: "src/app/library/demos/brand-sphere.tsx", text: "#3d6b45", rule: "colour", why: "Example brand colour: a site owner's colour handed to Brand Sphere, which makes its gradient from one colour." },
   { file: "src/app/library/demos/brand-sphere.tsx", text: "#ff8a0d", rule: "colour", why: "Example brand colour: a site owner's colour handed to Brand Sphere, which makes its gradient from one colour." },
   { file: "src/app/library/demos/brand-sphere.tsx", text: "#2f3fa8", rule: "colour", why: "Example brand colour: a site owner's colour handed to Brand Sphere, which makes its gradient from one colour." },

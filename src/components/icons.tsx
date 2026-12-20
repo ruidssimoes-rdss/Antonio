@@ -37,6 +37,15 @@ function AiSparkleFilledIcon(props: IconProps) {
   )
 }
 
+function ArrowDownRightIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <line x1="4" x2="12" y1="4" y2="12" />
+      <path d="M12 5.75V12H5.75" />
+    </Icon>
+  )
+}
+
 function ArrowDownIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1134,6 +1143,7 @@ export type { IconComponent, IconProps }
 export {
   AiSparkleFilledIcon,
   ArrowDownIcon,
+  ArrowDownRightIcon,
   ArrowLeftIcon,
   ArrowLeftToLineIcon,
   ArrowRightIcon,

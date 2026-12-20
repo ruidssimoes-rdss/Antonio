@@ -30,11 +30,11 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "4.5.0",
+    "release": "4.6.0",
     "changes": [
       {
         "date": "2026-12-20",
-        "version": "4.5.0",
+        "version": "4.6.0",
         "kind": "Fixed",
         "text": "on a phone, a row that opens keeps a long title at the start of the line, not centred."
       },

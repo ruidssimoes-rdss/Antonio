@@ -139,6 +139,7 @@
   --shadow-thumb: var(--thumb-shadow);
   /* Data Table pinFirst: the thin rule at the pinned column's edge once the rest has scrolled under it. */
   --shadow-pinned-edge: inset -1px 0 0 var(--border);
+  --shadow-glass-rim: inset 0 0 0 1px rgb(255 255 255 / 18%);
   /* Radius steps from --radius (6), as stock does, where a whole multiple
      keeps the step's value exactly. The rest are not whole multiples of 6
      (2, 4, 5, 16, 20), and a multiplier like 0.667 would land a fraction
@@ -578,6 +579,41 @@
     --text-display--line-height: 40px;
     --text-display--letter-spacing: -0.02em;
   }
+}
+
+/* The wide shape of the site register, set by Site Grid: the content runs
+   eight columns (about 900 at 1440), so heads grow to hold their line.
+   Section head and heading 28 on 36 (36 on 40 from 768px), display 36 on 40
+   (48 on 52 from 768px): the display stays a third above the head, so the
+   page reads as one voice. Sections 160 apart (96 on a phone). */
+[data-register="site"][data-shape="wide"] {
+  --text-section: 28px;
+  --text-section--line-height: 36px;
+  --text-heading: 28px;
+  --text-heading--line-height: 36px;
+  --text-heading--letter-spacing: -0.02em;
+  --text-display: 36px;
+  --text-display--line-height: 40px;
+  --space-section: 96px;
+}
+
+@media (width >= 48rem) {
+  [data-register="site"][data-shape="wide"] {
+    --text-section: 36px;
+    --text-section--line-height: 40px;
+    --text-heading: 36px;
+    --text-heading--line-height: 40px;
+    --text-display: 48px;
+    --text-display--line-height: 52px;
+    --text-display--letter-spacing: -0.025em;
+    --space-section: 160px;
+  }
+}
+
+/* A section head at 36 reads loud at 500: in the wide shape heads take the
+   display weight, as display type does. */
+[data-shape="wide"] [data-slot="page-header-title"][data-size="heading"] {
+  font-weight: var(--weight-display);
 }
 
 :root,
@@ -1158,4 +1194,15 @@ table td > [data-slot="table-group-toggle"][aria-expanded]:focus-visible {
 [data-reduced-motion] [data-rail] :where([data-slot="sidebar-menu"] > [data-fluid-mark])::before,
 [data-reduced-motion] [data-rail] :where([data-sidebar="menu-button"], [data-slot="sidebar-menu-item"] > :first-child:not([data-sidebar])) > :not(:first-child) {
   transition: none;
+}
+
+/* Questions in the wide shape read as rows of the page: the body size, 20
+   above and below, a hairline over the first and under the last. */
+[data-shape="wide"] [data-slot="accordion"] {
+  border-block: 1px solid var(--border);
+}
+[data-shape="wide"] [data-slot="accordion-trigger"] {
+  padding-block: 20px;
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
 }

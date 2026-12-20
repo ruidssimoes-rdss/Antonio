@@ -3988,7 +3988,7 @@
     "portfolio/work/[slug]"
    ],
    "requiresTokens": [],
-   "size": 2895,
+   "size": 3172,
    "synonyms": [],
    "added": {
     "date": "2026-12-06"
@@ -4161,6 +4161,39 @@
    "usedBy": [],
    "requiresTokens": [
     "--raised-edge"
+   ],
+   "synonyms": []
+  },
+  {
+   "kind": "piece",
+   "slug": "site-grid",
+   "name": "Site grid",
+   "line": "",
+   "path": "/library/site-grid",
+   "status": "internal",
+   "job": "Frame",
+   "tags": [],
+   "pack": "base",
+   "layer": "composed",
+   "aliases": [],
+   "redirectTo": "/blocks/editorial-page",
+   "files": [
+    "@ui/site-grid.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "editorial-page"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [
+    "--space-section",
+    "--text-body",
+    "--text-body--line-height"
    ],
    "synonyms": []
   },
@@ -12016,7 +12049,7 @@
    "kind": "block",
    "slug": "editorial-page",
    "name": "Editorial page",
-   "line": "A calm site in one column: one page for a small business, a product site, a services site with a stepped enquiry, a fuller page of extra sections, or a feed with its entry page.",
+   "line": "A calm site in one column or across the window: one page for a small business, a product site, a services site with a stepped enquiry, a fuller page of extra sections, or a feed with its entry page.",
    "short": "A one-page business site",
    "path": "/blocks/editorial-page",
    "status": "experimental",
@@ -12114,6 +12147,10 @@
     {
      "kind": "piece",
      "slug": "site-column"
+    },
+    {
+     "kind": "piece",
+     "slug": "site-grid"
     },
     {
      "kind": "piece",

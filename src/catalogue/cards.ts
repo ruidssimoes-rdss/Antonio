@@ -136,6 +136,7 @@ const cards: Card[] = [
   { kind: "piece", slug: "peek-card", short: "A card with a peeking panel", job: "Frame", pack: "marketing", layer: "composed", status: "experimental" },
   { kind: "piece", slug: "site-column", job: "Frame", pack: "base", layer: "composed", status: "internal", redirectTo: "blocks/editorial-page" },
   { kind: "piece", slug: "site-panels", job: "Frame", pack: "base", layer: "composed", status: "internal", redirectTo: "blocks/editorial-page" },
+  { kind: "piece", slug: "site-grid", job: "Frame", pack: "base", layer: "composed", status: "internal", redirectTo: "blocks/editorial-page" },
   { kind: "piece", slug: "image-compare", short: "Before and after", job: "Content", pack: "base", layer: "composed", status: "experimental" },
   { kind: "piece", slug: "inline-edit", short: "Text that edits in place", job: "Forms", pack: "base", layer: "composed", status: "stable" },
   { kind: "piece", slug: "inline-select", job: "Forms", pack: "base", layer: "composed", status: "archived", supersededBy: "select" },
