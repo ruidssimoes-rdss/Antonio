@@ -18,6 +18,7 @@ import { entryOf, manifest, packOf, packs } from "@/canvas"
 import { appPage, boardFromScreen, boardFromStarter, framesFor, newSection, nextPageId, parseBoard, serializeBoard, type Board as BoardData, type BoardFrame, type BoardPage, type BoardSection, type Theme } from "@/canvas/board"
 import { commandOf, keyOf, type CanvasKey } from "@/canvas/keymap"
 import { lookOf, type Spacing } from "@/canvas/manifest"
+import type { MathTally } from "@/canvas/math"
 import { isCanvasMessage, type Box, type FromFrame, type ToFrame } from "@/canvas/messages"
 import { isLocal, keepPicture, showPicture } from "@/canvas/pictures"
 import { screenOf, screens } from "@/canvas/screens"
@@ -219,6 +220,9 @@ function Board() {
   const [drag, setDrag] = useState<{ pageId: string; sectionId: string; index: number | null } | null>(null)
   const [adding, setAdding] = useState(false)
   const [comparing, setComparing] = useState(false)
+  // Show the math: each frame draws its measures and sends its tally.
+  const [math, setMath] = useState(false)
+  const [tallies, setTallies] = useState<Record<string, MathTally>>({})
   const [compare, setCompare] = useState<{ width: 1440 | 1024 | 390; theme: Theme }>({ width: 1440, theme: "day" })
   const [starting, setStarting] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -329,11 +333,11 @@ function Board() {
   useEffect(() => {
     for (const { frame, key } of placed) {
       const shown = page(frame.pageId)
-      if (ready[key] && shown) post(frames.current[key], { type: "canvas-render", page: drawn(shown, pictures), theme: frame.theme })
+      if (ready[key] && shown) post(frames.current[key], { type: "canvas-render", page: drawn(shown, pictures), theme: frame.theme, math })
     }
     // page reads the board, which is listed.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [board, placed, ready, pictures])
+  }, [board, placed, ready, pictures, math])
 
   const add = (
     (blockId: string) => {
@@ -416,6 +420,7 @@ function Board() {
         if (comparing) setComparing(false)
         else setSelection(null)
       } else if (command === "compare" && canCompare) setComparing(true)
+      else if (command === "math") setMath((on) => !on)
       else if (command === "remove") remove()
       else if (command.startsWith("pick-")) keep("abcdef".indexOf(command.slice(-1)))
       else return false
@@ -459,6 +464,7 @@ function Board() {
       if (!key) return
       if (message.type === "canvas-ready") setReady((current) => ({ ...current, [key]: true }))
       else if (message.type === "canvas-layout") setLayouts((current) => ({ ...current, [key]: { height: message.height, sections: message.sections } }))
+      else if (message.type === "canvas-math") setTallies((current) => ({ ...current, [key]: message.tally }))
       else if (message.type === "canvas-editing") setEditing(message.on ? key : null)
       else if (message.type === "canvas-commit") {
         const pageId = placed.find((item) => item.key === key)?.frame.pageId
@@ -646,6 +652,26 @@ function Board() {
           )
         })}
 
+      {/* Show the math: what each frame counted, under it. */}
+      {board &&
+        math &&
+        placed.map(({ frame, key, x }) => {
+          const tally = tallies[key]
+          const tall = Math.max(layouts[key]?.height ?? 0, heights[frame.width])
+          if (!tally) return null
+          return (
+            <div key={key} className="pointer-events-none absolute flex flex-col gap-1" style={{ left: view.x + x * view.zoom, top: view.y + tall * view.zoom + 8, width: Math.max(frame.width * view.zoom, 240) }}>
+              <Text variant={tally.off ? "strong" : "muted"} className={tally.off ? "text-destructive-ink" : undefined}>
+                {tally.off ? `${tally.off} off the rules` : "All on the rules"}
+              </Text>
+              <Text variant="muted">Type {tally.sizes.map((item) => `${item.size}${item.name ? ` ${item.name}` : ""}`).filter((item, i, all) => all.indexOf(item) === i).join(", ")}</Text>
+              <Text variant="muted">Weights {tally.weights.join(", ")}</Text>
+              {tally.gaps.length > 0 && <Text variant="muted">Between sections {tally.gaps.map((item) => `${item.px}${item.name ? ` ${item.name}` : ""}`).join(", ")}</Text>}
+              {tally.widths.length > 0 && <Text variant="muted">Widths {tally.widths.map((item) => `${item.px}${item.name ? ` ${item.name}` : ""}`).join(", ")}</Text>}
+            </div>
+          )
+        })}
+
       <div className="absolute top-3 left-3 flex h-9 items-center gap-2 rounded-xl border border-(--raised-edge) bg-card px-3">
         <Text variant="strong">Canvas</Text>
         {board && <Text variant="muted">{board.name}</Text>}
@@ -805,6 +831,10 @@ function Board() {
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button variant="ghost" />}>Board</DropdownMenuTrigger>
           <DropdownMenuContent align="end" side="top" className="w-64">
+            <DropdownMenuItem onClick={() => setMath((on) => !on)}>
+              {math ? "Hide the math" : "Show the math"} <Kbd className="ms-auto">M</Kbd>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
             <DropdownMenuItem closeOnClick={false} onClick={() => copy("handover")}>{copied === "handover" ? "Copied" : "Hand to an assistant"}</DropdownMenuItem>
             <DropdownMenuItem closeOnClick={false} onClick={() => copy("sheet")}>{copied === "sheet" ? "Copied" : "Copy the pick sheet"}</DropdownMenuItem>
             <DropdownMenuItem closeOnClick={false} onClick={() => copy("link")}>{copied === "link" ? "Copied" : copied === "large" ? "Too large for a link: save a file" : "Copy a link to this board"}</DropdownMenuItem>

@@ -8,6 +8,7 @@ import { entryOf, packOf } from "@/canvas"
 import type { BoardPage, BoardSection, Theme } from "@/canvas/board"
 import { keyOf } from "@/canvas/keymap"
 import { withOverrides } from "@/canvas/manifest"
+import { measure, sectionGaps, type MathMark } from "@/canvas/math"
 import { screenOf } from "@/canvas/screens"
 import { isCanvasMessage, type Box, type FromFrame, type ToFrame } from "@/canvas/messages"
 
@@ -32,10 +33,64 @@ function Section({ section, look }: { section: BoardSection; look?: string }) {
   )
 }
 
+// The page's measures, drawn over it: cobalt where a number is one of
+// António's, red where it is on no rule.
+const chip = "absolute rounded-sm px-1 text-xs whitespace-nowrap"
+const good = "bg-cobalt-subtle text-cobalt"
+const bad = "bg-destructive-subtle text-destructive-ink"
+
+function MathLayer({ marks }: { marks: MathMark[] }) {
+  return (
+    <div data-canvas-math="" className="pointer-events-none absolute inset-0 z-50 overflow-hidden">
+      {marks.map((mark, i) => {
+        if (mark.kind === "gap")
+          return (
+            <Fragment key={i}>
+              <div className={cn("absolute opacity-60", mark.off ? "bg-destructive-subtle" : "bg-cobalt-subtle")} style={{ top: mark.top, height: mark.bottom - mark.top, left: mark.left, width: mark.right - mark.left }} />
+              <div className={cn("absolute w-px", mark.off ? "bg-destructive" : "bg-cobalt")} style={{ top: mark.top, height: mark.bottom - mark.top, left: (mark.left + mark.right) / 2 }} />
+              <div className={cn(chip, "-translate-y-1/2", mark.off ? bad : good)} style={{ top: (mark.top + mark.bottom) / 2, left: (mark.left + mark.right) / 2 + 8 }}>
+                {mark.px}
+                {mark.name ? ` ${mark.name}` : `: not ${sectionGaps}`}
+              </div>
+            </Fragment>
+          )
+        if (mark.kind === "width")
+          return (
+            <Fragment key={i}>
+              <div className={cn("absolute h-px", mark.off ? "bg-destructive" : "bg-cobalt")} style={{ top: mark.top, left: mark.left, width: mark.right - mark.left }} />
+              <div className={cn("absolute h-2 w-px", mark.off ? "bg-destructive" : "bg-cobalt")} style={{ top: mark.top - 4, left: mark.left }} />
+              <div className={cn("absolute h-2 w-px", mark.off ? "bg-destructive" : "bg-cobalt")} style={{ top: mark.top - 4, left: mark.right - 1 }} />
+              <div className={cn(chip, "-translate-x-full -translate-y-full", mark.off ? bad : good)} style={{ top: mark.top - 4, left: mark.right }}>
+                {mark.px}
+                {mark.name ? ` ${mark.name}` : ": not a width of the page"}
+              </div>
+            </Fragment>
+          )
+        if (mark.kind === "type")
+          return (
+            <div key={i} className={cn(chip, "-translate-x-full", good)} style={{ top: mark.top, left: mark.right }}>
+              {mark.label}
+            </div>
+          )
+        return (
+          <Fragment key={i}>
+            <div className="absolute rounded-sm outline outline-destructive" style={{ top: mark.top, left: mark.left, width: mark.width, height: mark.height }} />
+            <div className={cn(chip, "-translate-y-full", bad)} style={{ top: mark.top - 2, left: mark.left }}>
+              {mark.label}
+            </div>
+          </Fragment>
+        )
+      })}
+    </div>
+  )
+}
+
 function CanvasFrame() {
   const [theme, setTheme] = useState<Theme | null>(null)
   const [page, setPage] = useState<BoardPage | null>(null)
   const [only, setOnly] = useState<{ sectionId: string; look: string } | undefined>(undefined)
+  const [math, setMath] = useState(false)
+  const [marks, setMarks] = useState<MathMark[]>([])
   // A section is drawn afresh after its words were changed in place, so
   // the page never holds on to text the browser rewrote.
   const [fresh, setFresh] = useState<Record<string, number>>({})
@@ -105,6 +160,7 @@ function CanvasFrame() {
         setTheme(message.theme)
         setPage(message.page)
         setOnly(message.only)
+        setMath(message.math === true)
       } else if (message.type === "canvas-edit-at") edit(message.x, message.y)
       else if (message.type === "canvas-edit-stop") editing.current?.stop(true)
     }
@@ -171,15 +227,42 @@ function CanvasFrame() {
     }
   }, [page, only, theme, fresh])
 
+  // Show the math: the page measured once it has settled, and again
+  // whenever it changes shape.
+  const kind = page?.kind
+  useEffect(() => {
+    const el = root.current
+    if (!el || !math || !kind) return
+    let asked = 0
+    const run = () => {
+      cancelAnimationFrame(asked)
+      asked = requestAnimationFrame(() => {
+        const found = measure(el, kind)
+        setMarks(found.marks)
+        say({ type: "canvas-math", tally: found.tally })
+      })
+    }
+    const watch = new ResizeObserver(run)
+    watch.observe(el)
+    document.fonts.ready.then(run)
+    run()
+    return () => {
+      watch.disconnect()
+      cancelAnimationFrame(asked)
+    }
+  }, [math, kind, page, only, theme, fresh])
+
   if (!page || !theme) return null
+  const layer = math ? <MathLayer marks={marks} /> : null
   const stage = theme === "night" ? "dark" : "light"
 
   // An app page is one screen filling the window, as it fills an app's.
   if (page.kind === "app") {
     const Screen = screenOf(page.screen)?.component
     return (
-      <div ref={root} className={cn("h-svh bg-background text-foreground", stage)}>
+      <div ref={root} className={cn("relative h-svh bg-background text-foreground", stage)}>
         <StageThemeProvider theme={stage}>{Screen ? <Screen key={page.screen} state={page.state} /> : null}</StageThemeProvider>
+        {layer}
       </div>
     )
   }
@@ -211,8 +294,9 @@ function CanvasFrame() {
   }
 
   return (
-    <div ref={root} className={cn("bg-background text-foreground", stage)}>
+    <div ref={root} className={cn("relative bg-background text-foreground", stage)}>
       <StageThemeProvider theme={stage}>{body}</StageThemeProvider>
+      {layer}
     </div>
   )
 }
