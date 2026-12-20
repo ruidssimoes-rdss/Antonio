@@ -1,9 +1,9 @@
 "use client"
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent } from "react"
+import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type ReactElement } from "react"
 import { cn } from "cn"
 
-import { AiSparkleFilledIcon, ArrowDownIcon, ArrowUpIcon, ChevronUpIcon, CopyIcon, LayersIcon, LinkIcon, MoonIcon, MoreHorizontalIcon, PencilIcon, PlusIcon, SunIcon, TrashIcon, ZoomInIcon, ZoomOutIcon } from "@/components/icons"
+import { AiSparkleFilledIcon, ArrowDownIcon, ArrowUpIcon, CopyIcon, HashIcon, LayersIcon, LinkIcon, MenuIcon, MoonIcon, MoreHorizontalIcon, PencilIcon, PlayIcon, PlusIcon, StopIcon, SunIcon, TrashIcon, ZoomInIcon, ZoomOutIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -15,6 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Separator } from "@/components/ui/separator"
 import { Text } from "@/components/ui/text"
 import { Textarea } from "@/components/ui/textarea"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { entryOf, manifest, packOf, packs } from "@/canvas"
 import { appPage, boardFromScreen, boardFromStarter, framesFor, newSection, nextPageId, parseBoard, serializeBoard, widthsOf, type Board as BoardData, type BoardFrame, type BoardPage, type BoardSection, type FrameWidth, type Theme } from "@/canvas/board"
 import { pageCode } from "@/canvas/code"
@@ -99,6 +100,20 @@ function lineAt(boxes: Box[], index: number) {
   if (index <= 0) return boxes[0].top - 16
   if (index >= boxes.length) return boxes[boxes.length - 1].bottom + 16
   return (boxes[index - 1].bottom + boxes[index].top) / 2
+}
+
+// A control shown as its icon alone says its name, and its key where it
+// has one, when the pointer rests on it.
+function Tip({ label, keys, side = "top", children }: { label: string; keys?: string; side?: "top" | "bottom"; children: ReactElement }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger render={children} />
+      <TooltipContent side={side}>
+        {label}
+        {keys && <Kbd>{keys}</Kbd>}
+      </TooltipContent>
+    </Tooltip>
+  )
 }
 
 // Undo and redo: the board with every board the work passed through,
@@ -1042,21 +1057,27 @@ function Board() {
         {board && (
           <>
             <Text variant="muted" className="px-1">/</Text>
-            <Button variant="ghost" size="sm" aria-label="Rename the board" onClick={() => setNaming({ pageId: "", text: board.name })}>
-              {board.name} <PencilIcon data-icon="inline-end" />
-            </Button>
+            <Tip label="Rename the board" side="bottom">
+              <Button variant="ghost" size="sm" onClick={() => setNaming({ pageId: "", text: board.name })}>
+                {board.name} <PencilIcon data-icon="inline-end" />
+              </Button>
+            </Tip>
           </>
         )}
       </div>
       {/* What a board is for: passing it on. */}
       {board && (
         <div inert={comparing} className="absolute top-3 right-3 flex h-11 items-center gap-1 rounded-xl bg-popover px-1.5 shadow-paper" onPointerDown={(event) => event.stopPropagation()}>
-          <Button variant="ghost" size="sm" onClick={() => copy("link")}>
-            <LinkIcon data-icon="inline-start" /> {copied === "link" ? "Copied" : "Copy a link"}
-          </Button>
-          <Button size="sm" onClick={() => copy("handover")}>
-            <AiSparkleFilledIcon data-icon="inline-start" /> {copied === "handover" ? "Copied" : "Hand to an assistant"}
-          </Button>
+          <Tip label="Copy a link to this board" side="bottom">
+            <Button variant="ghost" size="icon" aria-label="Copy a link to this board" onClick={() => copy("link")}>
+              <LinkIcon />
+            </Button>
+          </Tip>
+          <Tip label="Copy the board, its pick sheet and the guide for an assistant" side="bottom">
+            <Button size="sm" onClick={() => copy("handover")}>
+              <AiSparkleFilledIcon data-icon="inline-start" /> {copied === "handover" ? "Copied" : "Hand over"}
+            </Button>
+          </Tip>
         </div>
       )}
       {/* What just happened, in words, read out as it shows. */}
@@ -1097,17 +1118,23 @@ function Board() {
             </SegmentedControl>
           )}
           {canCompare && (
-            <Button variant="ghost" size="sm" onClick={() => setComparing(true)}>
-              Compare <Kbd>C</Kbd>
-            </Button>
+            <Tip label="Compare looks" keys="C">
+              <Button variant="ghost" size="icon-sm" aria-label="Compare looks" onClick={() => setComparing(true)}>
+                <LayersIcon />
+              </Button>
+            </Tip>
           )}
           <Separator orientation="vertical" className="mx-1 h-4" />
-          <Button variant="ghost" size="icon-sm" aria-label="Move up" disabled={index <= 0} onClick={() => move(-1)}>
-            <ArrowUpIcon />
-          </Button>
-          <Button variant="ghost" size="icon-sm" aria-label="Move down" disabled={!chosenPage || index >= chosenPage.sections.length - 1} onClick={() => move(1)}>
-            <ArrowDownIcon />
-          </Button>
+          <Tip label="Move up">
+            <Button variant="ghost" size="icon-sm" aria-label="Move up" disabled={index <= 0} onClick={() => move(-1)}>
+              <ArrowUpIcon />
+            </Button>
+          </Tip>
+          <Tip label="Move down">
+            <Button variant="ghost" size="icon-sm" aria-label="Move down" disabled={!chosenPage || index >= chosenPage.sections.length - 1} onClick={() => move(1)}>
+              <ArrowDownIcon />
+            </Button>
+          </Tip>
           <DropdownMenu>
             <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="More" />}>
               <MoreHorizontalIcon />
@@ -1201,30 +1228,30 @@ function Board() {
             </Select>
           )}
           {canCompare && (
-            <Button variant="ghost" size="sm" onClick={() => setComparing(true)}>
-              Compare <Kbd>C</Kbd>
-            </Button>
+            <Tip label="Compare states" keys="C">
+              <Button variant="ghost" size="icon-sm" aria-label="Compare states" onClick={() => setComparing(true)}>
+                <LayersIcon />
+              </Button>
+            </Tip>
           )}
           {/* The page handed to the pointer: its buttons, menus and fields
               answer as they do in an app, until Escape. */}
-          <Button
-            variant={trying === anchor.key ? "secondary" : "ghost"}
-            size="sm"
-            onClick={() => {
-              if (trying === anchor.key) return setTrying(null)
-              setTrying(anchor.key)
-              frames.current[anchor.key]?.contentWindow?.focus()
-              tell("The page is live in this frame. Escape hands it back.", 4000)
-            }}
-          >
-            {trying === anchor.key ? (
-              <>
-                Stop <Kbd>Esc</Kbd>
-              </>
-            ) : (
-              "Try it"
-            )}
-          </Button>
+          <Tip label={trying === anchor.key ? "Hand the page back" : "Try it: use the page as built"} keys={trying === anchor.key ? "Esc" : undefined}>
+            <Button
+              variant={trying === anchor.key ? "secondary" : "ghost"}
+              size="icon-sm"
+              aria-label={trying === anchor.key ? "Stop" : "Try it"}
+              aria-pressed={trying === anchor.key}
+              onClick={() => {
+                if (trying === anchor.key) return setTrying(null)
+                setTrying(anchor.key)
+                frames.current[anchor.key]?.contentWindow?.focus()
+                tell("The page is live in this frame. Escape hands it back.", 4000)
+              }}
+            >
+              {trying === anchor.key ? <StopIcon /> : <PlayIcon />}
+            </Button>
+          </Tip>
           <DropdownMenu>
             <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="More" />}>
               <MoreHorizontalIcon />
@@ -1269,25 +1296,47 @@ function Board() {
 
       {/* The dock: four actions and the zoom. */}
       <div inert={comparing} className="absolute bottom-4 left-1/2 flex h-11 -translate-x-1/2 items-center gap-1 rounded-xl bg-popover px-2 whitespace-nowrap shadow-paper" onPointerDown={(event) => event.stopPropagation()}>
-        <Button variant="ghost" onClick={() => setAdding(true)}>
-          <PlusIcon data-icon="inline-start" /> Add <Kbd>⌘K</Kbd>
-        </Button>
-        <Button variant="ghost" disabled={!canCompare} onClick={() => setComparing(true)}>
-          <LayersIcon data-icon="inline-start" /> {chosenScreen ? "Compare states" : "Compare looks"} <Kbd>C</Kbd>
-        </Button>
-        <Button variant={math ? "secondary" : "ghost"} aria-pressed={math} onClick={() => setMath((on) => !on)}>
-          Math <Kbd>M</Kbd>
-        </Button>
+        <Tip label="Add a block or a screen" keys="⌘K">
+          <Button size="icon" aria-label="Add" onClick={() => setAdding(true)}>
+            <PlusIcon />
+          </Button>
+        </Tip>
+        <Tip label={chosenScreen ? "Compare states" : "Compare looks"} keys="C">
+          <Button variant="ghost" size="icon" aria-label={chosenScreen ? "Compare states" : "Compare looks"} disabled={!canCompare} onClick={() => setComparing(true)}>
+            <LayersIcon />
+          </Button>
+        </Tip>
+        <Tip label={math ? "Hide the math" : "Show the math"} keys="M">
+          <Button variant={math ? "secondary" : "ghost"} size="icon" aria-label="Show the math" aria-pressed={math} onClick={() => setMath((on) => !on)}>
+            <HashIcon />
+          </Button>
+        </Tip>
         <Separator orientation="vertical" className="mx-1 h-4" />
         <SegmentedControl value={themes} onValueChange={setThemes} aria-label="Day and Night">
-          <SegmentedControlItem value="day">Day</SegmentedControlItem>
-          <SegmentedControlItem value="night">Night</SegmentedControlItem>
-          <SegmentedControlItem value="both">Both</SegmentedControlItem>
+          <Tip label="Day">
+            <SegmentedControlItem value="day" aria-label="Day">
+              <SunIcon />
+            </SegmentedControlItem>
+          </Tip>
+          <Tip label="Night">
+            <SegmentedControlItem value="night" aria-label="Night">
+              <MoonIcon />
+            </SegmentedControlItem>
+          </Tip>
+          <Tip label="Day and Night side by side">
+            <SegmentedControlItem value="both" aria-label="Both">
+              <SunIcon />
+              <MoonIcon />
+            </SegmentedControlItem>
+          </Tip>
         </SegmentedControl>
+        <Separator orientation="vertical" className="mx-1 h-4" />
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="ghost" />}>
-            Board <ChevronUpIcon data-icon="inline-end" />
-          </DropdownMenuTrigger>
+          <Tip label="Board: widths, files, undo, keys">
+            <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label="Board" />}>
+              <MenuIcon />
+            </DropdownMenuTrigger>
+          </Tip>
           <DropdownMenuContent finalFocus={toBoard} align="end" side="top" className="w-64">
             <DropdownMenuItem onClick={() => setMath((on) => !on)}>
               {math ? "Hide the math" : "Show the math"} <Kbd className="ms-auto">M</Kbd>
@@ -1318,13 +1367,19 @@ function Board() {
           </DropdownMenuContent>
         </DropdownMenu>
         <Separator orientation="vertical" className="mx-1 h-4" />
-        <Button variant="ghost" size="icon" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.25)}>
-          <ZoomOutIcon />
-        </Button>
-        <Button variant="ghost" className="w-14 tabular-nums" onClick={fit} aria-label="Fit the board to the window">{Math.round(view.zoom * 100)}%</Button>
-        <Button variant="ghost" size="icon" aria-label="Zoom in" onClick={() => zoomBy(1.25)}>
-          <ZoomInIcon />
-        </Button>
+        <Tip label="Zoom out">
+          <Button variant="ghost" size="icon" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.25)}>
+            <ZoomOutIcon />
+          </Button>
+        </Tip>
+        <Tip label="Fit the board to the window" keys="0">
+          <Button variant="ghost" className="w-14 tabular-nums" onClick={fit} aria-label="Fit the board to the window">{Math.round(view.zoom * 100)}%</Button>
+        </Tip>
+        <Tip label="Zoom in">
+          <Button variant="ghost" size="icon" aria-label="Zoom in" onClick={() => zoomBy(1.25)}>
+            <ZoomInIcon />
+          </Button>
+        </Tip>
       </div>
 
       {/* Compare looks: the chosen section in each of its looks, the same
