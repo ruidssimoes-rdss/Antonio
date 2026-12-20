@@ -35,11 +35,25 @@ function Section({ section, look }: { section: BoardSection; look?: string }) {
   )
 }
 
-// The page's measures, drawn over it: cobalt where a number is one of
-// António's, red where it is on no rule.
-const chip = "absolute scale-(--chip) rounded-sm px-1 text-xs whitespace-nowrap"
-const good = "bg-cobalt-subtle text-cobalt"
+// The page's measures, drawn over it as a draughtsman would: hairlines
+// with a tick at each end and a small figure beside them. The figure is
+// cobalt where it is one of António's and its name is quiet beside it;
+// what is on no rule is the one thing filled, in red.
+const chip = "absolute flex scale-(--chip) items-baseline gap-1 rounded-sm px-1 text-xs whitespace-nowrap"
+const good = "bg-background/85 text-cobalt"
 const bad = "bg-destructive-subtle text-destructive-ink"
+// A hairline holds one pixel on the screen however small the frame is drawn.
+const hair = "calc(var(--chip) * 1px)"
+const tick = "calc(var(--chip) * 6px)"
+
+function Figure({ value, name }: { value: string | number; name?: string }) {
+  return (
+    <>
+      <span className="font-mono tabular-nums">{value}</span>
+      {name && <span className="text-muted-foreground">{name}</span>}
+    </>
+  )
+}
 
 function MathLayer({ marks, scale }: { marks: MathMark[]; scale: number }) {
   // Labels grow as the board shows the frame smaller, each from the
@@ -51,40 +65,47 @@ function MathLayer({ marks, scale }: { marks: MathMark[]; scale: number }) {
         // section that has it, so its label never crowds the gap's.
         const before = mark.kind === "width" ? marks.slice(0, i).findLast((item) => item.kind === "width") : undefined
         const again = mark.kind === "width" && before?.kind === "width" && !mark.off && before.px === mark.px && before.name === mark.name
-        if (mark.kind === "gap")
+        if (mark.kind === "gap") {
+          const ink = mark.off ? "bg-destructive" : "bg-cobalt"
+          const mid = (mark.left + mark.right) / 2
           return (
             <Fragment key={i}>
-              <div className={cn("absolute opacity-60", mark.off ? "bg-destructive-subtle" : "bg-cobalt-subtle")} style={{ top: mark.top, height: mark.bottom - mark.top, left: mark.left, width: mark.right - mark.left }} />
-              <div className={cn("absolute w-px", mark.off ? "bg-destructive" : "bg-cobalt")} style={{ top: mark.top, height: mark.bottom - mark.top, left: (mark.left + mark.right) / 2 }} />
-              <div className={cn(chip, "origin-left -translate-y-1/2", mark.off ? bad : good)} style={{ top: (mark.top + mark.bottom) / 2, left: (mark.left + mark.right) / 2 + 8 }}>
-                {mark.px}
-                {mark.name ? ` ${mark.name}` : `: not ${sectionGaps}`}
+              <div className={cn("absolute -translate-x-1/2", ink)} style={{ top: mark.top, height: mark.bottom - mark.top, left: mid, width: hair }} />
+              <div className={cn("absolute -translate-x-1/2", ink)} style={{ top: mark.top, left: mid, width: tick, height: hair }} />
+              <div className={cn("absolute -translate-x-1/2 -translate-y-full", ink)} style={{ top: mark.bottom, left: mid, width: tick, height: hair }} />
+              <div className={cn(chip, "origin-right -translate-x-full -translate-y-1/2", mark.off ? bad : good)} style={{ top: (mark.top + mark.bottom) / 2, left: mid - 6 }}>
+                <Figure value={mark.px} name={mark.name ?? `not ${sectionGaps}`} />
               </div>
             </Fragment>
           )
-        if (mark.kind === "width")
+        }
+        if (mark.kind === "width") {
+          const ink = mark.off ? "bg-destructive" : "bg-cobalt"
           return (
             <Fragment key={i}>
-              <div className={cn("absolute h-px", mark.off ? "bg-destructive" : "bg-cobalt")} style={{ top: mark.top, left: mark.left, width: mark.right - mark.left }} />
-              <div className={cn("absolute h-2 w-px", mark.off ? "bg-destructive" : "bg-cobalt")} style={{ top: mark.top - 4, left: mark.left }} />
-              <div className={cn("absolute h-2 w-px", mark.off ? "bg-destructive" : "bg-cobalt")} style={{ top: mark.top - 4, left: mark.right - 1 }} />
+              <div className={cn("absolute -translate-y-1/2", ink)} style={{ top: mark.top, left: mark.left, width: mark.right - mark.left, height: hair }} />
+              <div className={cn("absolute -translate-y-1/2", ink)} style={{ top: mark.top, left: mark.left, width: hair, height: tick }} />
+              <div className={cn("absolute -translate-x-full -translate-y-1/2", ink)} style={{ top: mark.top, left: mark.right, width: hair, height: tick }} />
               {!again && (
-                <div className={cn(chip, "origin-bottom-right -translate-x-full -translate-y-full", mark.off ? bad : good)} style={{ top: mark.top - 4, left: mark.right }}>
-                  {mark.px}
-                  {mark.name ? ` ${mark.name}` : ": not a width of the page"}
+                // On a narrow page the label hangs from the start of its line, where there is room for it.
+                <div className={cn(chip, "-translate-y-full", mark.right - mark.left < 400 ? "origin-bottom-left" : "origin-bottom-right -translate-x-full", mark.off ? bad : good)} style={{ top: mark.top - 4, left: mark.right - mark.left < 400 ? mark.left : mark.right }}>
+                  <Figure value={mark.px} name={mark.name ?? "not a width of the page"} />
                 </div>
               )}
             </Fragment>
           )
-        if (mark.kind === "type")
+        }
+        if (mark.kind === "type") {
+          const [value, ...name] = mark.label.split(" ")
           return (
-            <div key={i} className={cn(chip, "origin-top-right -translate-x-full", good)} style={{ top: mark.top, left: mark.right }}>
-              {mark.label}
+            <div key={i} className={cn(chip, "origin-top-right -translate-x-full", good)} style={{ top: mark.top, left: mark.right - 4 }}>
+              <Figure value={value} name={name.join(" ")} />
             </div>
           )
+        }
         return (
           <Fragment key={i}>
-            <div className="absolute rounded-sm outline outline-destructive" style={{ top: mark.top, left: mark.left, width: mark.width, height: mark.height }} />
+            <div className="absolute rounded-sm outline outline-destructive" style={{ top: mark.top, left: mark.left, width: mark.width, height: mark.height, outlineWidth: hair }} />
             <div className={cn(chip, "origin-bottom-left -translate-y-full", bad)} style={{ top: mark.top - 2, left: mark.left }}>
               {mark.label}
             </div>
