@@ -65,6 +65,8 @@ function pageCode(page: BoardPage, entries: BlockManifestEntry[], packs: PackMan
   // reads the page's content, each later one its own.
   const apart = new Map<string, { name: string; changes: Record<string, string> }>()
   const met = new Set<string>()
+  // A later use with no words of its own reads the pack's, never the first use's.
+  const plain = new Set<string>()
   for (const section of page.sections) {
     // A gap's words are its brief, not the page's.
     if (entryOf(section)?.pack === "any") continue
@@ -76,6 +78,7 @@ function pageCode(page: BoardPage, entries: BlockManifestEntry[], packs: PackMan
       else (again ? own : changes)[path] = value
     }
     if (Object.keys(own).length) apart.set(section.id, { name: `content${apart.size + 2}`, changes: own })
+    else if (again) plain.add(section.id)
   }
   const part = (section: BoardSection, pad: string): string[] => {
     const entry = entryOf(section)
@@ -86,7 +89,7 @@ function pageCode(page: BoardPage, entries: BlockManifestEntry[], packs: PackMan
     }
     const look = entry.lookProp ? entry.lookProp(section.look) : entry.looks.length > 1 && section.look !== entry.looks[0].key ? ` look="${section.look}"` : ""
     const note = section.note ? [`${pad}{/* Note: ${section.note.replace(/\s+/g, " ").replace(/\*\//g, "")} */}`] : []
-    return [...note, `${pad}<${entry.export}${entry.editableFields.length ? ` data={${apart.get(section.id)?.name ?? "content"}}` : ""}${look} />`]
+    return [...note, `${pad}<${entry.export}${entry.editableFields.length ? ` data={${apart.get(section.id)?.name ?? (plain.has(section.id) && Object.keys(changes).length ? "own" : "content")}}` : ""}${look} />`]
   }
 
   // Sections joined to the one above stand in one group with it.

@@ -76,7 +76,7 @@ const release = () => {
 // with Tab keeps them, and so does one whose menu or list is open.
 const settle = (event: ReactMouseEvent) => {
   const el = document.activeElement
-  if (event.detail > 0 && el instanceof HTMLElement && el.closest('button, [role="radio"]') && el.getAttribute("aria-expanded") !== "true") release()
+  if (event.detail > 0 && el instanceof HTMLElement && el.closest('button, [role="radio"]') && !el.hasAttribute("aria-haspopup") && el.getAttribute("aria-expanded") !== "true") release()
 }
 // A menu closed with the pointer hands the keys back to the board; closed
 // from the keyboard, the focus returns to its button as usual.
@@ -220,13 +220,16 @@ function FrameView({
   const plus = hover !== null ? (lit ?? chosen) : active ? chosen : undefined
 
   return (
-    <div className="absolute top-0 overflow-hidden bg-background shadow-paper outline outline-border" style={{ left: x, width: frame.width, height, borderRadius: 10 / zoom, outlineWidth: 1 / zoom }}>
+    // The frame's lift is drawn against the zoom, so it stands off the mat
+    // the same at any size. Only the page is clipped to the corners: notes
+    // and the plus may reach past the frame's edge.
+    <div className="absolute top-0 bg-background outline outline-border" style={{ left: x, width: frame.width, height, borderRadius: 10 / zoom, outlineWidth: 1 / zoom, boxShadow: `0 ${1 / zoom}px ${2 / zoom}px rgb(0 0 0 / 6%), 0 ${8 / zoom}px ${24 / zoom}px rgb(0 0 0 / 8%)` }}>
       <iframe
         ref={hold}
         src="/canvas/frame"
         title={`${page.name}, ${frame.width}, ${frame.theme}`}
         className={cn("block size-full border-0 bg-background", !editing && !trying && "pointer-events-none")}
-        style={{ colorScheme: "normal" }}
+        style={{ colorScheme: "normal", borderRadius: 10 / zoom }}
       />
       {/* The board's own layer over the frame: it picks, moves and opens
           sections, so the page inside never takes the pointer unless its
@@ -239,7 +242,13 @@ function FrameView({
           if (grip && (grip.moved || Math.hypot(event.clientX - grip.x, event.clientY - grip.y) > 6)) {
             grip.moved = true
             onDrag(grip.id, landing(boxes, point.y))
-          } else setHover(under(point.y))
+          } else
+            setHover((was) => {
+              // The strip under a section belongs to it too, so the plus on
+              // its edge is never lost on the way there.
+              const held = box(was)
+              return under(point.y) ?? (held && point.y > held.bottom && point.y <= held.bottom + 8 + 10 / zoom ? was : null)
+            })
         }}
         onPointerLeave={() => setHover(null)}
         onPointerDown={(event) => {
@@ -1046,6 +1055,9 @@ function Board() {
                   onDrag={(sectionId, at) => setDrag({ pageId: frame.pageId, sectionId, index: at })}
                   onCancel={() => setDrag(null)}
                   onInsert={(sectionId) => {
+                    // Words being changed are kept first, as on a choice.
+                    post(editing ? frames.current[editing] : null, { type: "canvas-edit-stop" })
+                    if (trying !== key) setTrying(null)
                     setSelection({ pageId: frame.pageId, sectionId, frame: key })
                     setAdding(true)
                   }}
@@ -1114,7 +1126,7 @@ function Board() {
                 <button
                   type="button"
                   aria-label="Change the page's note"
-                  className="pointer-events-auto flex flex-col gap-1 rounded-xl border border-(--raised-edge) bg-card p-3 text-start hover:border-cobalt-border"
+                  className={cn("pointer-events-auto flex flex-col gap-1 rounded-xl p-3 text-start hover:border-cobalt-border", chrome)}
                   onPointerDown={(event) => event.stopPropagation()}
                   onClick={(event) => {
                     settle(event)
@@ -1126,22 +1138,22 @@ function Board() {
                 </button>
               )}
               {tally && (
-                <div className="flex flex-col gap-1 rounded-xl border border-(--raised-edge) bg-card p-3">
+                <div className={cn("flex flex-col gap-1 rounded-xl p-3", chrome)}>
                   <div className="flex items-center gap-2">
                     <span className={cn("size-2 rounded-full", tally.off ? "bg-destructive" : "bg-success")} />
                     <Text variant="strong">{tally.off ? `${tally.off} off the rules` : "All on the rules"}</Text>
                   </div>
-                  <Text variant="muted">Type {tally.sizes.map((item) => `${item.size}${item.name ? ` ${item.name}` : ""}`).filter((item, n, all) => all.indexOf(item) === n).join(", ")}</Text>
-                  <Text variant="muted">Weights {tally.weights.join(", ")}</Text>
-                  {tally.gaps.length > 0 && <Text variant="muted">Between sections {tally.gaps.map((item) => `${item.px}${item.name ? ` ${item.name}` : ""}`).join(", ")}</Text>}
-                  {tally.widths.length > 0 && <Text variant="muted">Widths {tally.widths.map((item) => `${item.px}${item.name ? ` ${item.name}` : ""}`).join(", ")}</Text>}
+                  <Text variant="small" mono className="tabular-nums">Type {tally.sizes.map((item) => `${item.size}${item.name ? ` ${item.name}` : ""}`).filter((item, n, all) => all.indexOf(item) === n).join(", ")}</Text>
+                  <Text variant="small" mono className="tabular-nums">Weights {tally.weights.join(", ")}</Text>
+                  {tally.gaps.length > 0 && <Text variant="small" mono className="tabular-nums">Between sections {tally.gaps.map((item) => `${item.px}${item.name ? ` ${item.name}` : ""}`).join(", ")}</Text>}
+                  {tally.widths.length > 0 && <Text variant="small" mono className="tabular-nums">Widths {tally.widths.map((item) => `${item.px}${item.name ? ` ${item.name}` : ""}`).join(", ")}</Text>}
                 </div>
               )}
             </div>
           )
         })}
 
-      <div inert={comparing} className={cn("absolute top-3 left-3 flex h-11 items-center gap-1 rounded-xl ps-3 pe-1.5", chrome)} onClick={settle} onPointerDown={(event) => event.stopPropagation()}>
+      <div inert={comparing} className={cn("absolute top-3 left-3 flex h-10 items-center gap-1 rounded-xl ps-3 pe-1.5", chrome)} onClick={settle} onPointerDown={(event) => event.stopPropagation()}>
         <Text variant="strong">Canvas</Text>
         {board && (
           <>
@@ -1156,7 +1168,7 @@ function Board() {
       </div>
       {/* What a board is for: passing it on. */}
       {board && (
-        <div inert={comparing} className={cn("absolute top-3 right-3 flex h-11 items-center gap-1 rounded-xl px-1.5", chrome)} onClick={settle} onPointerDown={(event) => event.stopPropagation()}>
+        <div inert={comparing} className={cn("absolute top-3 right-3 flex h-10 items-center gap-1 rounded-xl px-1.5", chrome)} onClick={settle} onPointerDown={(event) => event.stopPropagation()}>
           <Tip label="Copy a link to this board" side="bottom">
             <Button variant="ghost" size="icon" aria-label="Copy a link to this board" onClick={() => copy("link")}>
               <LinkIcon />
@@ -1202,7 +1214,7 @@ function Board() {
             </Select>
           )}
           <Text variant="small" mono className="px-1.5 tabular-nums" aria-label={`${look?.width} wide`}>{look?.width}px</Text>
-          <Separator orientation="vertical" className="mx-1 h-4" />
+          {((index > 0 && chosenEntry.spacingSteps.length > 1) || canCompare) && <Separator orientation="vertical" className="mx-1 h-4" />}
           {index > 0 && chosenEntry.spacingSteps.length > 1 && (
             <SegmentedControl size="sm" value={chosen.spaceAbove} onValueChange={(next) => patch(selection.pageId, selection.sectionId, { spaceAbove: next as Spacing })} aria-label="Space above">
               <SegmentedControlItem value="section">Apart</SegmentedControlItem>
@@ -1480,8 +1492,8 @@ function Board() {
       {/* Compare looks: the chosen section in each of its looks, the same
           words in each, lettered. A letter keeps that look. */}
       {comparing && chosenPage && (chosenScreen || (chosen && chosenEntry)) && (
-        <div ref={overlay} role="dialog" aria-modal="true" aria-label={chosenScreen ? "Compare states" : "Compare looks"} tabIndex={-1} className="absolute inset-0 z-40 flex flex-col gap-6 overflow-auto bg-background p-6 pt-4 outline-none" onPointerDown={(event) => event.stopPropagation()}>
-          <div className="flex flex-wrap items-center gap-3">
+        <div ref={overlay} role="dialog" aria-modal="true" aria-label={chosenScreen ? "Compare states" : "Compare looks"} tabIndex={-1} className={cn("absolute inset-0 z-40 flex flex-col gap-6 overflow-auto p-6 pt-3 outline-none", mat)} onPointerDown={(event) => event.stopPropagation()}>
+          <div className={cn("flex flex-wrap items-center gap-3 rounded-xl px-3 py-2", chrome)}>
             <Text variant="strong">{chosenScreen ? `${chosenScreen.name}, ${choices.length} states` : `${chosenEntry?.name}, ${choices.length} looks`}</Text>
             <Text variant="muted">Press a letter to keep one.</Text>
             <div className="ml-auto flex items-center gap-2">
@@ -1506,7 +1518,7 @@ function Board() {
               const size = width === 390 ? 300 : Math.max(360, Math.min(720, (windowWidth - 50 - 16 * (across - 1)) / across - 2))
               const current = item.key === (chosenScreen ? chosenPage.state : chosen?.look)
               return (
-                <div key={item.key} className={cn("flex flex-col overflow-hidden rounded-xl border bg-card", current ? "border-ring" : "border-(--raised-edge)")}>
+                <div key={item.key} className={cn("flex flex-col overflow-hidden rounded-xl border bg-card shadow-paper", current ? "border-ring" : "border-(--raised-edge)")}>
                   {chosenScreen ? (
                     <LookFrame page={{ ...chosenPage, state: item.key }} width={width} theme={compare.theme} size={size} />
                   ) : (
