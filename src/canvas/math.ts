@@ -41,21 +41,32 @@ const round = (value: number) => Math.round(value * 10) / 10
 // wide screens, and the rule numbers are counted before that.
 const zoomOf = (el: Element) => (el as Element & { currentCSSZoom?: number }).currentCSSZoom ?? 1
 
-function stepName(register: Register, size: number, line: number): { name?: string; off: boolean } {
-  const steps = Object.entries({ ...typeSteps[register], ...typeSpecial })
+// The step a size and line height stand on. A site's display has one
+// size for a phone and one for wider windows, and neither may show at the
+// other's width. wrong says what is the matter where something is: words
+// that run over several lines must hold their step's line height too.
+function stepName(register: Register, size: number, line: number, phone: boolean, lines: number): { name?: string; wrong?: string } {
+  const steps = Object.entries({ ...typeSteps[register], ...typeSpecial }).filter(([name]) => register !== "site" || (name === "display-phone" ? phone : name === "display" ? !phone : true))
   const whole = steps.find(([, step]) => near(step[0], size) && near(step[1], line))
   const bySize = whole ?? steps.find(([, step]) => near(step[0], size))
-  return { name: bySize?.[0].replace("-phone", ""), off: !bySize }
+  const name = bySize?.[0].replace("-phone", "")
+  if (!bySize) return { wrong: "off the ladder" }
+  if (!whole && line && lines > 1) return { name, wrong: `lines ${line} apart, not ${[...new Set(steps.filter(([, step]) => near(step[0], size)).map(([, step]) => step[1]))].join(" or ")}` }
+  return { name }
 }
 
 // Whether the element carries words of its own, not only other elements.
 const hasWords = (el: Element) => [...el.childNodes].some((node) => node.nodeType === 3 && (node.textContent ?? "").trim() !== "")
 
-function measure(root: HTMLElement, kind: "site" | "app"): { marks: MathMark[]; tally: MathTally } {
+// scale is how much larger the labels are drawn (the board shows the
+// frame small): the labels in the margin thin out to keep clear of each
+// other.
+function measure(root: HTMLElement, kind: "site" | "app", scale = 1): { marks: MathMark[]; tally: MathTally } {
   const marks: MathMark[] = []
   const top = (box: DOMRect) => box.top + window.scrollY
   const tally: MathTally = { sizes: [], weights: [], gaps: [], widths: [], off: 0 }
   const phone = window.innerWidth < 768
+  const across = document.documentElement.clientWidth
 
   // Sections: how far apart they stand and how wide each is.
   const holders = [...root.querySelectorAll<HTMLElement>("[data-canvas-section]")]
@@ -65,7 +76,7 @@ function measure(root: HTMLElement, kind: "site" | "app"): { marks: MathMark[]; 
   })
   boxes.forEach((box, i) => {
     const px = round((box.right - box.left) / box.zoom)
-    const name = near(px, sitePage.column) ? "column" : near(px, sitePage.breakout) ? "breakout" : phone && near(box.left, sitePage.gutter) ? `column, ${sitePage.gutter} each side` : undefined
+    const name = near(px, sitePage.column) ? "column" : near(px, sitePage.breakout) ? "breakout" : phone && near(box.left, sitePage.gutter) && near(across - box.right, sitePage.gutter) ? `column, ${sitePage.gutter} each side` : undefined
     const width = { px, name, off: !name }
     marks.push({ kind: "width", top: top(box.own), left: box.left, right: box.right, ...width })
     if (!tally.widths.some((item) => item.px === px)) tally.widths.push(width)
@@ -94,7 +105,8 @@ function measure(root: HTMLElement, kind: "site" | "app"): { marks: MathMark[]; 
     const register: Register = el.closest('[data-register="site"]') ? "site" : "app"
     // Text read for minutes at a time has steps of its own.
     const book = el.closest('[class*="text-book"]') !== null
-    const step = book ? { name: "book", off: false } : stepName(register, size, line)
+    const found = book ? { name: "book" } : stepName(register, size, line, phone, line ? Math.round(box.height / line) : 1)
+    const step = { name: found.name, off: found.wrong !== undefined }
     const badWeight = !weights.includes(weight)
     heavy.add(weight)
     const key = `${size}/${line}`
@@ -104,8 +116,8 @@ function measure(root: HTMLElement, kind: "site" | "app"): { marks: MathMark[]; 
     const label = `${size}${line ? `/${line}` : ""}${step.name ? ` ${step.name}` : ""}${badWeight ? `, weight ${weight}` : ""}`
     if (step.off || badWeight) {
       tally.off += 1
-      marks.push({ kind: "off", top: top(box), left: box.left, width: box.width, height: box.height, label: step.off ? `${label}: off the ladder` : label })
-    } else if (kind === "site" && !phone && edge > 160 && el.closest("[data-canvas-section]") && top(box) - last > 20) {
+      marks.push({ kind: "off", top: top(box), left: box.left, width: box.width, height: box.height, label: found.wrong ? `${label}: ${found.wrong}` : label })
+    } else if (kind === "site" && !phone && edge > 160 && el.closest("[data-canvas-section]") && top(box) - last > 20 * scale) {
       last = top(box)
       marks.push({ kind: "type", top: top(box), right: Math.min(edge, box.left) - 16, label, off: false })
     }
@@ -117,14 +129,16 @@ function measure(root: HTMLElement, kind: "site" | "app"): { marks: MathMark[]; 
   // page is put together with. A piece (anything with a data-slot) answers
   // for its own insides, and padding that makes room for a hairline (a
   // step less the edge beside it) is on the step. Larger distances are a
-  // page's rhythm, which has its own names.
+  // page's rhythm, which has its own names. What nobody sees (kept for
+  // screen readers, or hidden) is not measured.
   const named = [...spacingPx, ...Object.values(rhythm.app), ...Object.values(rhythm.site)]
   const onStep = (value: number) => named.some((step) => near(step, value))
   for (const el of root.querySelectorAll<HTMLElement>("*")) {
     if (el.dataset.slot || el.closest("[data-canvas-math]") || el.closest("svg")) continue
     const box = el.getBoundingClientRect()
-    if (box.width < 1 || box.height < 1) continue
+    if (box.width <= 1 || box.height <= 1) continue
     const style = getComputedStyle(el)
+    if (style.visibility === "hidden") continue
     const flexes = style.display.includes("flex") || style.display.includes("grid")
     const sides: [string, string][] = [
       [style.paddingTop, style.borderTopWidth],

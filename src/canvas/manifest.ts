@@ -46,6 +46,9 @@ type BlockManifestEntry = {
   editableFields: EditableField[]
   // The name it is imported under, for the page's code.
   export: string
+  // How a look is written on the part in code (' look="stage"'), where it
+  // is not the plain look prop; nothing for a look that needs no prop.
+  lookProp?: (look: string) => string
   file: string
   // Its placeholder words and pictures: what the fields read when a board
   // changes nothing.
@@ -66,6 +69,10 @@ type PackManifest = {
   Joined: ComponentType<{ children: ReactNode }>
   // Wraps the page's first section, where a pack sets its lead apart.
   Lead?: ComponentType<{ children: ReactNode }>
+  // How a page of this pack is written in code: where its parts come
+  // from, the placeholder words they share, and the lines round the
+  // sections. Left out, the pack's pages cannot be copied as code.
+  code?: { from: string; data: string; dataType: string; imports: string[]; before: string[]; after: string[]; lead: [string, string]; joined: [string, string] }
   // Pictures a board can swap in, from the pack's own set.
   pictures: { src: string; srcDark?: string; label: string }[]
   starters: { id: string; name: string; sections: { blockId: string; look?: string; spaceAbove?: Spacing }[] }[]
@@ -90,6 +97,8 @@ function readPath(data: unknown, path: string): unknown {
 // what the data holds beside plain values (icons, a wordmark) is kept as is.
 function writePath<T>(data: T, path: string, value: unknown): T {
   const [key, ...rest] = path.split(".")
+  // A path never reaches into what every object is built on.
+  if (key === "__proto__" || key === "constructor" || key === "prototype") return data
   const base: Record<string, unknown> | unknown[] = Array.isArray(data) ? [...data] : { ...(data as Record<string, unknown>) }
   const next = rest.length ? writePath((base as Record<string, unknown>)[key] ?? {}, rest.join("."), value) : value
   ;(base as Record<string, unknown>)[key] = next

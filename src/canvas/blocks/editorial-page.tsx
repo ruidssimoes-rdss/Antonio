@@ -57,6 +57,7 @@ const own: BlockManifestEntry[] = [
       { path: "hero.line", kind: "text", label: "Line", multiline: true },
     ],
     defaults: editorialProduct,
+    lookProp: (key) => (key === "mark" ? " mark" : ""),
     component: (props: Data) => <EditorialHero data={product(props).data} mark={look(props) === "mark"} />,
   },
   {
@@ -174,6 +175,16 @@ const editorialPack: PackManifest = {
   Column,
   Joined,
   Lead: EditorialLead,
+  code: {
+    from: "@/components/blocks/editorial-page",
+    data: "editorialProduct",
+    dataType: "EditorialProduct",
+    imports: ['import { SiteColumn } from "@/components/ui/site-column"'],
+    before: ["<SiteColumn>", "  <EditorialHeader data={content} />", '  <main className="flex flex-col gap-32 pt-16 pb-24 md:pt-24">'],
+    after: ["  </main>", '  <div className="pb-10">', "    <EditorialFooter data={content} />", "  </div>", "</SiteColumn>"],
+    lead: ["<EditorialLead>", "</EditorialLead>"],
+    joined: ['<div className="flex flex-col gap-16">', "</div>"],
+  },
   pictures: [
     { src: "/blocks/editorial/screen-day.webp", srcDark: "/blocks/editorial/screen-night.webp", label: "Overview screen" },
     { src: "/blocks/editorial/clouds-day.webp", srcDark: "/blocks/editorial/clouds-night.webp", label: "Clouds" },

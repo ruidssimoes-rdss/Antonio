@@ -13,9 +13,14 @@ type Box = { id: string; top: number; bottom: number; left: number; right: numbe
 type ToFrame =
   // only draws one section alone in the column, in the look given. math
   // draws the page's measures over it.
-  | { type: "canvas-render"; page: BoardPage; theme: Theme; only?: { sectionId: string; look: string }; math?: boolean }
-  // Start changing the words under this point of the frame.
+  // try hands the page to the pointer and the keys, to be used as built.
+  | { type: "canvas-render"; page: BoardPage; theme: Theme; only?: { sectionId: string; look: string }; math?: boolean; try?: boolean }
+  // How small the board shows the frame, so its measures stay readable.
+  | { type: "canvas-zoom"; zoom: number }
+  // Start changing the words under this point of the frame, or the first
+  // words of a section.
   | { type: "canvas-edit-at"; x: number; y: number }
+  | { type: "canvas-edit-in"; sectionId: string }
   | { type: "canvas-edit-stop" }
 
 type FromFrame =
@@ -28,8 +33,13 @@ type FromFrame =
   | { type: "canvas-key"; key: CanvasKey }
   | { type: "canvas-wheel"; dx: number; dy: number; zoom: boolean; x: number; y: number }
 
-const isCanvasMessage = (data: unknown): data is { type: string } =>
-  typeof data === "object" && data !== null && "type" in data && typeof data.type === "string" && data.type.startsWith("canvas-")
+// A message of Canvas's own, with every number it carries a real one, so
+// a page that misbehaves cannot put a broken measure into the board.
+const numbers: Record<string, string[]> = { "canvas-layout": ["height"], "canvas-wheel": ["dx", "dy", "x", "y"], "canvas-edit-at": ["x", "y"], "canvas-zoom": ["zoom"] }
+function isCanvasMessage(data: unknown): data is { type: string } {
+  if (typeof data !== "object" || data === null || !("type" in data) || typeof data.type !== "string" || !data.type.startsWith("canvas-")) return false
+  return (numbers[data.type] ?? []).every((key) => Number.isFinite((data as Record<string, unknown>)[key]))
+}
 
 export { isCanvasMessage }
 export type { Box, FromFrame, ToFrame }

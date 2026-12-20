@@ -16,6 +16,11 @@ What changed in António, one entry per release, newest first. Small fixes and c
 - **Canvas, asides**: on a starter, the bar docks an aside beside the page (Details, Activity, none or its own) at `280px`, `360px`, `480px`, `560px` or half the panel, and keeps it when the screen is swapped.
 - **Canvas, the board itself**: `⌘Z` and `⇧⌘Z` step back and forward through every change. A page duplicates as an alternative beside itself and the two take letters, renames and goes from the More menu; the board renames from the Board menu. A click on a frame's name brings that frame to the middle as large as fits, `0` fits the whole board again, and `?` lists the keys.
 
+- **Canvas, from board to code**: Copy the page's code, in a page's More menu, writes the page as it would be built: the parts it was laid out with, in order, each in the look that was kept, with the changed words laid over the pack's own. A gap becomes a remark where the missing piece goes. An app page names its screen, its state and the command that adds it.
+- **Canvas, try a screen**: Try it, on an app page's bar, hands that frame to the pointer and the keys, so its buttons, menus and fields answer as they do in an app. `Esc` hands it back.
+- **Canvas, widths and keys**: the Board menu chooses which widths are on show. The arrows move the choice, up and down a page's sections and across the frames, and `↵` opens the chosen section's words. `Ctrl Y` redoes as `⇧⌘Z` does. With the math showing, the labels grow as the board zooms out, so they read at any zoom.
+- **Canvas, a stricter board**: a board with a key Canvas does not know, a page with no frame, the same frame twice, or a picture that is not a path or an `https` address is turned down with the place named. A link that is cut short says so. Words the same as a block's own are no longer kept as changes, and a step that changes nothing is no longer a step to undo.
+
 ### Updated
 
 - **List starter**: `state` shows the page under strain. `long` doubles the rows and makes names and owners two and a half times as long, `empty` is a workspace with no project yet, `error` is the list that did not load, `open` has a row open in the right panel.
