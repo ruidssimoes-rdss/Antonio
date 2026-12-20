@@ -68,9 +68,10 @@ const noted = (note: unknown) => (typeof note === "string" && note.trim() ? { no
 const list = (values: readonly (string | number)[]) => values.join(", ")
 // Where a picture may come from: this site, a secure address, or this
 // browser's own store.
-const pictureFrom = /^(\/(?!\/)|https:\/\/|local:)/
+const pictureFrom = /^(\/(?!\/).*|https:\/\/.+|local:.+)$/
 const boardKeys = ["version", "antonio", "name", "pages", "frames"]
-const pageKeys = ["id", "name", "kind", "pack", "letter", "sections", "screen", "state", "aside", "asideWidth", "note"]
+const sitePageKeys = ["id", "name", "kind", "pack", "letter", "sections", "note"]
+const appPageKeys = [...sitePageKeys, "screen", "state", "aside", "asideWidth"]
 const sectionKeys = ["id", "blockId", "look", "width", "spaceAbove", "contentOverrides", "note"]
 const frameKeys = ["pageId", "width", "theme"]
 
@@ -118,7 +119,7 @@ function parseBoard(input: unknown, entries: BlockManifestEntry[], packs: PackMa
       errors.push(`${at}: a page is an object with id, name, kind, pack and sections`)
       continue
     }
-    known(page, pageKeys, `${at}.`)
+    known(page, page.kind === "app" ? appPageKeys : sitePageKeys, `${at}.`)
     if (typeof page.id !== "string" || !page.id) errors.push(`${at}.id: the page needs an id`)
     else if (pageIds.has(page.id)) errors.push(`${at}.id: "${page.id}" is used by another page`)
     else pageIds.add(page.id)

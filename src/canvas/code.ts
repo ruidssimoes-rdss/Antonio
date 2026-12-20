@@ -33,7 +33,7 @@ function over(node: Tree | string, from: string, depth: number, pad: string): st
   if (keys.every((key) => /^\d+$/.test(key))) {
     const row = `row${depth || ""}`
     const at = `i${depth || ""}`
-    return `${from}.map((${row}, ${at}) => (${keys.map((key) => `${at} === ${key} ? ${over(node[key], row, depth + 1, pad)}`).join(" : ")} : ${row}))`
+    return `${from}.map((${row}, ${at}) => (${keys.map((key) => `${at} === ${key} ? ${over(node[key], row, depth + 1, pad)}`).join(" : ")} : ${row})) as typeof ${from}`
   }
   return `{\n${pad}  ...${from},\n${keys.map((key) => `${pad}  ${key}: ${over(node[key], `${from}.${key}`, depth, `${pad}  `)},\n`).join("")}${pad}}`
 }
@@ -61,24 +61,32 @@ function pageCode(page: BoardPage, entries: BlockManifestEntry[], packs: PackMan
   const entryOf = (section: BoardSection) => entries.find(({ id }) => id === section.blockId)
   const changes: Record<string, string> = {}
   const moved: string[] = []
+  // A block used twice on a page keeps each use's words apart: the first
+  // reads the page's content, each later one its own.
+  const apart = new Map<string, { name: string; changes: Record<string, string> }>()
+  const met = new Set<string>()
   for (const section of page.sections) {
     // A gap's words are its brief, not the page's.
     if (entryOf(section)?.pack === "any") continue
+    const again = met.has(section.blockId)
+    met.add(section.blockId)
+    const own: Record<string, string> = {}
     for (const [path, value] of Object.entries(section.contentOverrides)) {
       if (isLocal(value)) moved.push(path)
-      else changes[path] = value
+      else (again ? own : changes)[path] = value
     }
+    if (Object.keys(own).length) apart.set(section.id, { name: `content${apart.size + 2}`, changes: own })
   }
   const part = (section: BoardSection, pad: string): string[] => {
     const entry = entryOf(section)
     if (!entry) return []
     if (entry.pack === "any") {
       const { title, brief } = { ...(entry.defaults as { title: string; brief: string }), ...section.contentOverrides }
-      return [`${pad}{/* Gap: ${title}. No block for this yet. ${brief.replace(/\s+/g, " ").replace(/\*\//g, "")} */}`]
+      return [`${pad}{/* Gap: ${title.replace(/\s+/g, " ").replace(/\*\//g, "")}. No block for this yet. ${brief.replace(/\s+/g, " ").replace(/\*\//g, "")} */}`]
     }
     const look = entry.lookProp ? entry.lookProp(section.look) : entry.looks.length > 1 && section.look !== entry.looks[0].key ? ` look="${section.look}"` : ""
     const note = section.note ? [`${pad}{/* Note: ${section.note.replace(/\s+/g, " ").replace(/\*\//g, "")} */}`] : []
-    return [...note, `${pad}<${entry.export}${entry.editableFields.length ? " data={content}" : ""}${look} />`]
+    return [...note, `${pad}<${entry.export}${entry.editableFields.length ? ` data={${apart.get(section.id)?.name ?? "content"}}` : ""}${look} />`]
   }
 
   // Sections joined to the one above stand in one group with it.
@@ -97,8 +105,8 @@ function pageCode(page: BoardPage, entries: BlockManifestEntry[], packs: PackMan
 
   const used = page.sections.map(entryOf).filter((entry): entry is BlockManifestEntry => !!entry && entry.pack !== "any")
   const names = [...new Set([...[...code.before, ...code.after, ...code.lead].flatMap((line) => [...line.matchAll(/<([A-Z]\w+)/g)].map(([, name]) => name)), ...used.map((entry) => entry.export)])]
-  const fromPack = names.filter((name) => !code.imports.some((line) => line.includes(`{ ${name} }`))).sort()
-  const changed = Object.keys(changes).length > 0
+  const fromPack = names.filter((name) => !code.imports.some((line) => new RegExp(`\\b${name}\\b`).test(line))).sort()
+  const changed = Object.keys(changes).length > 0 || apart.size > 0
   return [
     ...code.imports,
     `import { ${[...fromPack, code.data].join(", ")}${changed ? `, type ${code.dataType}` : ""} } from "${code.from}"`,
@@ -106,7 +114,7 @@ function pageCode(page: BoardPage, entries: BlockManifestEntry[], packs: PackMan
     `// ${page.name}, as laid out in Canvas.${page.note ? ` Note: ${page.note.replace(/\n/g, " ")}` : ""}`,
     ...moved.map((path) => `// ${path}: a picture kept in the browser. Put the file in public/ and set its path here.`),
     // The pack's own words hold every part, so each can be spread.
-    ...(changed ? [`const own = ${code.data} as Required<${code.dataType}>`, `const content: ${code.dataType} = ${over(tree(changes), "own", 0, "")}`] : [`const content = ${code.data}`]),
+    ...(changed ? [`const own = ${code.data} as Required<${code.dataType}>`, `const content: ${code.dataType} = ${Object.keys(changes).length ? over(tree(changes), "own", 0, "") : "own"}`, ...[...apart.values()].map((use) => `const ${use.name}: ${code.dataType} = ${over(tree(use.changes), "own", 0, "")}`)] : [`const content = ${code.data}`]),
     "",
     `export default function ${functionName(page.name)}() {`,
     "  return (",

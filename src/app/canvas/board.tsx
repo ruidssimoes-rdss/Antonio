@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type ReactElement } from "react"
+import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactElement } from "react"
 import { cn } from "cn"
 
 import { AiSparkleFilledIcon, ArrowDownIcon, ArrowUpIcon, CopyIcon, HashIcon, LayersIcon, LinkIcon, MenuIcon, MoonIcon, MoreHorizontalIcon, PencilIcon, PlayIcon, PlusIcon, StopIcon, SunIcon, TrashIcon, ZoomInIcon, ZoomOutIcon } from "@/components/icons"
@@ -20,7 +20,7 @@ import { entryOf, manifest, packOf, packs } from "@/canvas"
 import { appPage, boardFromScreen, boardFromStarter, framesFor, newSection, nextPageId, parseBoard, serializeBoard, widthsOf, type Board as BoardData, type BoardFrame, type BoardPage, type BoardSection, type FrameWidth, type Theme } from "@/canvas/board"
 import { pageCode } from "@/canvas/code"
 import { commandOf, keyOf, type CanvasKey } from "@/canvas/keymap"
-import { lookOf, type Spacing } from "@/canvas/manifest"
+import { lookOf, readPath, type Spacing } from "@/canvas/manifest"
 import type { MathTally } from "@/canvas/math"
 import { isCanvasMessage, type Box, type FromFrame, type ToFrame } from "@/canvas/messages"
 import { isLocal, keepPicture, showPicture } from "@/canvas/pictures"
@@ -59,8 +59,17 @@ const shortcuts = [
 const widthName = (width: number) => (width === 390 ? "Phone" : String(width))
 const frameKey = ({ pageId, width, theme }: BoardFrame) => `${pageId}:${width}:${theme}`
 // A click on the board takes the keys back from whatever button had them.
+// Never from a dialog or a field: what opened a moment ago keeps the keys.
 const release = () => {
-  if (document.activeElement instanceof HTMLElement && document.activeElement !== document.body) document.activeElement.blur()
+  const el = document.activeElement
+  if (el instanceof HTMLElement && el !== document.body && !el.closest('[role="dialog"], [role="alertdialog"], input, textarea')) el.blur()
+}
+// A bar's button pressed with the pointer lets go of the keys once it has
+// done its work, so the arrows and Enter go back to the board. One reached
+// with Tab keeps them, and so does one whose menu or list is open.
+const settle = (event: ReactMouseEvent) => {
+  const el = document.activeElement
+  if (event.detail > 0 && el instanceof HTMLElement && el.closest('button, [role="radio"]') && el.getAttribute("aria-expanded") !== "true") release()
 }
 // A menu closed with the pointer hands the keys back to the board; closed
 // from the keyboard, the focus returns to its button as usual.
@@ -431,18 +440,13 @@ function Board() {
   // Sets the board's frames. A frame that goes takes what it last said
   // with it, so one that comes back starts clean and never shows boxes
   // from before.
-  const prune = (next: BoardData) => {
-    const keys = new Set(next.frames.map(frameKey))
-    const kept = <T,>(current: Record<string, T>) => Object.fromEntries(Object.entries(current).filter(([key]) => keys.has(key) && board?.frames.some((frame) => frameKey(frame) === key)))
-    setReady(kept)
-    setLayouts(kept)
-    setTallies(kept)
+  const prune = () => {
     setEditing(null)
     setTrying(null)
     setDrag(null)
   }
   const show = (next: BoardData, refit = true) => {
-    prune(next)
+    prune()
     setBoard(next)
     if (refit) fitted.current = false
   }
@@ -451,7 +455,7 @@ function Board() {
   const step = (back: boolean) => {
     const next = back ? past[past.length - 1] : future[future.length - 1]
     if (!next) return tell(back ? "Nothing to undo" : "Nothing to redo")
-    prune(next)
+    prune()
     setSelection(null)
     dispatch({ type: back ? "undo" : "redo" })
     tell(back ? "Undone" : "Redone", 1200)
@@ -630,6 +634,7 @@ function Board() {
   // frame beside. What is chosen is brought into the window.
   const choose = (frame: string, pageId: string, sectionId: string) => {
     setSelection({ pageId, sectionId, frame })
+    if (trying !== frame) setTrying(null)
     const el = area.current
     const at = layouts[frame]?.sections.find(({ id }) => id === sectionId)
     const x = placed.find(({ key }) => key === frame)
@@ -748,7 +753,7 @@ function Board() {
       }
       const key = Object.keys(frames.current).find((name) => frames.current[name]?.contentWindow === event.source)
       if (!key) return
-      if (message.type === "canvas-ready") setReady((current) => ({ ...current, [key]: true }))
+      if (message.type === "canvas-ready") setReady((current) => (current[key] ? current : { ...current, [key]: true }))
       else if (message.type === "canvas-layout") setLayouts((current) => ({ ...current, [key]: { height: message.height, sections: message.sections } }))
       else if (message.type === "canvas-math") setTallies((current) => ({ ...current, [key]: message.tally }))
       else if (message.type === "canvas-editing") setEditing(message.on ? key : null)
@@ -756,7 +761,13 @@ function Board() {
         const pageId = placed.find((item) => item.key === key)?.frame.pageId
         // Only words the block marks as changeable are taken, and only as text.
         const takes = (blockId: string) => typeof message.value === "string" && entryOf(blockId)?.editableFields.some((field) => field.kind === "text" && field.path === message.path)
-        if (pageId) change(pageId, (sections) => sections.map((item) => (item.id === message.sectionId && takes(item.blockId) ? { ...item, contentOverrides: { ...item.contentOverrides, [message.path]: message.value } } : item)))
+        // Words put back as the block has them are no change at all.
+        const kept = (item: BoardSection) => {
+          const { [message.path]: was, ...rest } = item.contentOverrides
+          void was
+          return readPath(entryOf(item.blockId)?.defaults, message.path) === message.value ? rest : { ...rest, [message.path]: message.value }
+        }
+        if (pageId) change(pageId, (sections) => sections.map((item) => (item.id === message.sectionId && takes(item.blockId) ? { ...item, contentOverrides: kept(item) } : item)))
       } else if (message.type === "canvas-wheel") {
         const rect = frames.current[key]?.getBoundingClientRect()
         const base = area.current?.getBoundingClientRect()
@@ -886,8 +897,19 @@ function Board() {
     return () => before?.focus?.()
   }, [comparing])
   const register = useCallback((name: string, el: HTMLIFrameElement | null) => {
-    if (el) frames.current[name] = el
-    else delete frames.current[name]
+    if (el) return void (frames.current[name] = el)
+    delete frames.current[name]
+    // A frame that leaves the board takes what it last said with it,
+    // whichever change removed it.
+    const without = <T,>(current: Record<string, T>) => {
+      if (!(name in current)) return current
+      const rest = { ...current }
+      delete rest[name]
+      return rest
+    }
+    setReady(without)
+    setLayouts(without)
+    setTallies(without)
   }, [])
 
   // The board's dots: a grid that moves and grows with the view, and
@@ -961,6 +983,7 @@ function Board() {
                   register={register}
                   onSelect={(sectionId) => {
                     release()
+                    if (trying !== key) setTrying(null)
                     post(editing ? frames.current[editing] : null, { type: "canvas-edit-stop" })
                     setSelection(sectionId !== null ? { pageId: frame.pageId, sectionId, frame: key } : null)
                   }}
@@ -1052,7 +1075,7 @@ function Board() {
           )
         })}
 
-      <div inert={comparing} className="absolute top-3 left-3 flex h-11 items-center gap-1 rounded-xl bg-popover ps-3 pe-1.5 shadow-paper" onPointerDown={(event) => event.stopPropagation()}>
+      <div inert={comparing} className="absolute top-3 left-3 flex h-11 items-center gap-1 rounded-xl bg-popover ps-3 pe-1.5 shadow-paper" onClick={settle} onPointerDown={(event) => event.stopPropagation()}>
         <Text variant="strong">Canvas</Text>
         {board && (
           <>
@@ -1067,7 +1090,7 @@ function Board() {
       </div>
       {/* What a board is for: passing it on. */}
       {board && (
-        <div inert={comparing} className="absolute top-3 right-3 flex h-11 items-center gap-1 rounded-xl bg-popover px-1.5 shadow-paper" onPointerDown={(event) => event.stopPropagation()}>
+        <div inert={comparing} className="absolute top-3 right-3 flex h-11 items-center gap-1 rounded-xl bg-popover px-1.5 shadow-paper" onClick={settle} onPointerDown={(event) => event.stopPropagation()}>
           <Tip label="Copy a link to this board" side="bottom">
             <Button variant="ghost" size="icon" aria-label="Copy a link to this board" onClick={() => copy("link")}>
               <LinkIcon />
@@ -1093,6 +1116,7 @@ function Board() {
       {selection && chosen && chosenEntry && anchor && anchorBox && !comparing && (
         <div
           ref={bar}
+          onClick={settle}
           className="absolute flex h-9 w-max items-center gap-1 rounded-xl bg-popover px-1.5 whitespace-nowrap shadow-paper"
           style={{ left: `max(12px, min(${view.x + (anchor.x + anchorBox.left) * view.zoom}px, calc(100% - ${barWidth + 12}px)))`, top: `clamp(64px, ${view.y + anchorBox.top * view.zoom - 52}px, calc(100% - 116px))` }}
           onPointerDown={(event) => event.stopPropagation()}
@@ -1168,8 +1192,9 @@ function Board() {
       {selection && chosenPage && chosenScreen && anchor && !comparing && (
         <div
           ref={bar}
+          onClick={settle}
           className="absolute flex h-9 w-max items-center gap-1 rounded-xl bg-popover px-1.5 whitespace-nowrap shadow-paper"
-          style={{ left: `max(12px, min(${view.x + anchor.x * view.zoom}px, calc(100% - ${barWidth + 12}px)))`, top: Math.max(64, view.y - 104) }}
+          style={{ left: `max(12px, min(${view.x + anchor.x * view.zoom}px, calc(100% - ${barWidth + 12}px)))`, top: `clamp(64px, ${view.y - 104}px, calc(100% - 116px))` }}
           onPointerDown={(event) => event.stopPropagation()}
         >
           <Select
@@ -1295,7 +1320,7 @@ function Board() {
       />
 
       {/* The dock: four actions and the zoom. */}
-      <div inert={comparing} className="absolute bottom-4 left-1/2 flex h-11 -translate-x-1/2 items-center gap-1 rounded-xl bg-popover px-2 whitespace-nowrap shadow-paper" onPointerDown={(event) => event.stopPropagation()}>
+      <div inert={comparing} className="absolute bottom-4 left-1/2 flex h-11 -translate-x-1/2 items-center gap-1 rounded-xl bg-popover px-2 whitespace-nowrap shadow-paper" onClick={settle} onPointerDown={(event) => event.stopPropagation()}>
         <Tip label="Add a block or a screen" keys="⌘K">
           <Button size="icon" aria-label="Add" onClick={() => setAdding(true)}>
             <PlusIcon />

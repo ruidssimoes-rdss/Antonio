@@ -98,6 +98,7 @@ function CanvasFrame() {
   const [chipScale, setChipScale] = useState(1)
   // The page handed over to be used as built: the board takes only Escape.
   const trying = useRef(false)
+  const [rest, setRest] = useState(0)
   const drawnOnce = useRef(false)
   // A section is drawn afresh after its words were changed in place, so
   // the page never holds on to text the browser rewrote.
@@ -172,6 +173,8 @@ function CanvasFrame() {
         // they are never left behind on a page that has moved on.
         editing.current?.stop(true)
         drawnOnce.current = true
+        // A page handed back returns to rest: what was left open in it closes.
+        if (trying.current && message.try !== true) setRest((count) => count + 1)
         trying.current = message.try === true
         setTheme(message.theme)
         setPage(message.page)
@@ -196,6 +199,8 @@ function CanvasFrame() {
     const onKey = (event: KeyboardEvent) => {
       const key = keyOf(event)
       if (trying.current && key.key !== "Escape") return
+      // Escape closes what the page has open before it hands the page back.
+      if (trying.current && document.querySelector('[role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"]')) return
       if (key.meta && key.key.toLowerCase() === "k") event.preventDefault()
       say({ type: "canvas-key", key })
     }
@@ -303,7 +308,7 @@ function CanvasFrame() {
       page.aside === "none" ? null : part ? { title: part.label, closable: true, width: page.asideWidth as AppShellAside["width"], children: part.content() } : undefined
     return (
       <div ref={root} className={cn("relative h-svh bg-background text-foreground", stage)}>
-        <StageThemeProvider theme={stage}>{Screen ? <Screen key={`${page.screen}:${page.aside}:${page.asideWidth}`} state={page.state} aside={aside} /> : null}</StageThemeProvider>
+        <StageThemeProvider theme={stage}>{Screen ? <Screen key={`${page.screen}:${page.aside}:${page.asideWidth}:${rest}`} state={page.state} aside={aside} /> : null}</StageThemeProvider>
         {layer}
       </div>
     )

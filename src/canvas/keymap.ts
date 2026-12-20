@@ -56,8 +56,8 @@ function commandOf({ key, meta, shift, alt, typing, control, popup }: CanvasKey,
   if (k === "m") return "math"
   if (k === "0") return "fit"
   if (key === "?") return "keys"
-  if (key === "Backspace" || key === "Delete") return "remove"
   if (control || shift) return null
+  if (key === "Backspace" || key === "Delete") return "remove"
   if (key === "ArrowUp") return "up"
   if (key === "ArrowDown") return "down"
   if (key === "ArrowLeft") return "left"
