@@ -44,6 +44,8 @@ A board is one JSON object. Canvas reads it with Load board JSON and says, by pl
 - \`contentOverrides\` maps a field to its words, only for fields the block lists, and only where they differ from the block's own. In a field, n counts from 0. A picture is a path that starts with / or an https address, never the picture itself.
 - A frame's \`width\` is 1920, 1440, 1024 or 390 and its \`theme\` is "day" or "night". Give every page at least one frame.
 - An app page is one whole screen and has no sections: \`{ "id": "list", "name": "List", "kind": "app", "pack": "app", "screen": "starter-list", "state": "long", "sections": [] }\`. \`screen\` and \`state\` come from the list of screens below. Its frames are best at 1440, 1024 and 390.
+- \`note\` is optional on a page and on a section: a remark in plain words for whoever reads the board next. It changes nothing drawn.
+- Where a page needs a piece that is not in the list below, never fake it from other blocks: place the block \`gap\` there, in the look of the width the piece would take, with \`title\` naming what is missing and \`brief\` saying what it is for and what it holds. It works in every pack.
 - No other keys. No comments.
 
 ## Blocks
@@ -51,6 +53,10 @@ A board is one JSON object. Canvas reads it with Load board JSON and says, by pl
 ${packs
   .map((pack) => `### ${pack.name} (pack \`${pack.id}\`)\n\n${entries.filter((entry) => entry.pack === pack.id).map(block).join("\n")}`)
   .join("\n\n")}
+
+### Any pack
+
+${entries.filter((entry) => entry.pack === "any").map(block).join("\n")}
 
 ## App screens
 

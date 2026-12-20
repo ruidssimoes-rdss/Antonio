@@ -20,6 +20,8 @@ type BoardSection = {
   // placeholder. A picture is a path or address, or "local:<key>" for one
   // kept in this browser.
   contentOverrides: Record<string, string>
+  // A remark for whoever reads the board next. It changes nothing drawn.
+  note?: string
 }
 
 // A site page is a pack's sections, top to bottom. An app page is one
@@ -35,6 +37,8 @@ type BoardPage = {
   // An app page only.
   screen?: string
   state?: string
+  // A remark about the whole page.
+  note?: string
 }
 
 type BoardFrame = { pageId: string; width: FrameWidth; theme: Theme }
@@ -53,6 +57,8 @@ type Parsed = { ok: true; board: Board } | { ok: false; errors: string[] }
 const frameWidths: FrameWidth[] = [1920, 1440, 1024, 390]
 const letters = ["A", "B", "C", "D"] as const
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value)
+// A note as a board keeps it: only where there are words.
+const noted = (note: unknown) => (typeof note === "string" && note.trim() ? { note: note.trim() } : {})
 const list = (values: readonly (string | number)[]) => values.join(", ")
 
 // Reads a board from text or from an object. Every problem is named with
@@ -96,13 +102,15 @@ function parseBoard(input: unknown, entries: BlockManifestEntry[], packs: PackMa
       if (screen && !state) errors.push(`${at}.state: ${JSON.stringify(page.state)} is not a state of ${screen.id} (${list(screen.states.map(({ key }) => key))})`)
       if (page.letter !== undefined && !letters.includes(page.letter as (typeof letters)[number])) errors.push(`${at}.letter: ${JSON.stringify(page.letter)} is not a letter (${list(letters)})`)
       if (page.sections !== undefined && !(Array.isArray(page.sections) && page.sections.length === 0)) errors.push(`${at}.sections: an app page has no sections; its screen is the whole page`)
+      if (page.note !== undefined && typeof page.note !== "string") errors.push(`${at}.note: a note is text`)
       if (screen && state)
-        pages.push({ id: String(page.id), name: String(page.name), kind: "app", pack: "app", ...(page.letter !== undefined ? { letter: page.letter as BoardPage["letter"] } : {}), sections: [], screen: screen.id, state: state.key })
+        pages.push({ id: String(page.id), name: String(page.name), kind: "app", pack: "app", ...(page.letter !== undefined ? { letter: page.letter as BoardPage["letter"] } : {}), sections: [], screen: screen.id, state: state.key, ...noted(page.note) })
       continue
     }
     const pack = packs.find(({ id }) => id === page.pack)
     if (!pack) errors.push(`${at}.pack: ${JSON.stringify(page.pack)} is not a pack (${list(packs.map(({ id }) => id))})`)
     if (page.letter !== undefined && !letters.includes(page.letter as (typeof letters)[number])) errors.push(`${at}.letter: ${JSON.stringify(page.letter)} is not a letter (${list(letters)})`)
+    if (page.note !== undefined && typeof page.note !== "string") errors.push(`${at}.note: a note is text`)
     if (!Array.isArray(page.sections)) {
       errors.push(`${at}.sections: a list of sections, top to bottom`)
       continue
@@ -120,10 +128,10 @@ function parseBoard(input: unknown, entries: BlockManifestEntry[], packs: PackMa
       else sectionIds.add(section.id)
       const entry = entries.find(({ id, aliases }) => id === section.blockId || aliases?.includes(String(section.blockId)))
       if (!entry) {
-        errors.push(`${here}.blockId: ${JSON.stringify(section.blockId)} is not a block (${list(entries.filter((e) => !pack || e.pack === pack.id).map(({ id }) => id))})`)
+        errors.push(`${here}.blockId: ${JSON.stringify(section.blockId)} is not a block (${list(entries.filter((e) => !pack || e.pack === pack.id || e.pack === "any").map(({ id }) => id))})`)
         continue
       }
-      if (pack && entry.pack !== pack.id) errors.push(`${here}.blockId: "${entry.id}" belongs to the ${entry.pack} pack, not ${pack.id}`)
+      if (pack && entry.pack !== pack.id && entry.pack !== "any") errors.push(`${here}.blockId: "${entry.id}" belongs to the ${entry.pack} pack, not ${pack.id}`)
       const look = entry.looks.find(({ key }) => key === section.look)
       if (!look) errors.push(`${here}.look: ${JSON.stringify(section.look)} is not a look of ${entry.id} (${list(entry.looks.map(({ key }) => key))})`)
       if (section.width !== undefined) {
@@ -139,6 +147,7 @@ function parseBoard(input: unknown, entries: BlockManifestEntry[], packs: PackMa
         else if (typeof value !== "string") errors.push(`${here}.contentOverrides["${path}"]: the value is text`)
         else overrides[path] = value
       }
+      if (section.note !== undefined && typeof section.note !== "string") errors.push(`${here}.note: a note is text`)
       if (look) {
         sections.push({
           id: String(section.id),
@@ -147,6 +156,7 @@ function parseBoard(input: unknown, entries: BlockManifestEntry[], packs: PackMa
           ...(section.width !== undefined ? { width: section.width as Width } : {}),
           spaceAbove: section.spaceAbove as Spacing,
           contentOverrides: overrides,
+          ...noted(section.note),
         })
       }
     }
@@ -157,6 +167,7 @@ function parseBoard(input: unknown, entries: BlockManifestEntry[], packs: PackMa
       pack: String(page.pack),
       ...(page.letter !== undefined ? { letter: page.letter as BoardPage["letter"] } : {}),
       sections,
+      ...noted(page.note),
     })
   }
 
@@ -198,7 +209,9 @@ function serializeBoard(board: Board): string {
         ...(section.width !== undefined ? { width: section.width } : {}),
         spaceAbove: section.spaceAbove,
         contentOverrides: Object.fromEntries(Object.keys(section.contentOverrides).sort().map((path) => [path, section.contentOverrides[path]])),
+        ...noted(section.note),
       })),
+      ...noted(page.note),
     })),
     frames: board.frames.map(({ pageId, width, theme }) => ({ pageId, width, theme })),
   }

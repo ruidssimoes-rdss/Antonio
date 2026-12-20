@@ -172,6 +172,18 @@ function FrameView({
         {lit && <div className="absolute rounded-sm outline outline-ring/40" style={{ left: lit.left - 8, top: lit.top - 8, width: lit.right - lit.left + 16, height: lit.bottom - lit.top + 16, outlineWidth: 1 / zoom }} />}
         {chosen && <div className="absolute rounded-sm outline outline-ring" style={{ left: chosen.left - 8, top: chosen.top - 8, width: chosen.right - chosen.left + 16, height: chosen.bottom - chosen.top + 16, outlineWidth: 1.5 / zoom }} />}
         {whole && <div className="absolute inset-0 outline outline-ring" style={{ outlineWidth: 1.5 / zoom }} />}
+        {/* A section's note, in the margin beside it where there is one. */}
+        {frame.width >= 1024 &&
+          page.sections.map((section) => {
+            const at = box(section.id)
+            if (!section.note || !at) return null
+            return (
+              <div key={section.id} className="absolute flex w-60 flex-col gap-1 rounded-lg border border-(--raised-edge) bg-card p-3" style={{ left: at.right + 32, top: at.top }}>
+                <Text variant="muted">Note</Text>
+                <Text variant="reading" className="whitespace-pre-line">{section.note}</Text>
+              </div>
+            )
+          })}
         {drop !== null && boxes.length > 0 && <div className="absolute inset-x-0 bg-ring" style={{ top: lineAt(boxes, drop) - 1 / zoom, height: 2 / zoom }} />}
       </div>
     </div>
@@ -226,6 +238,8 @@ function Board() {
   const [compare, setCompare] = useState<{ width: 1440 | 1024 | 390; theme: Theme }>({ width: 1440, theme: "day" })
   const [starting, setStarting] = useState(false)
   const [loading, setLoading] = useState(false)
+  // The note being written: on a section, or on a whole page.
+  const [noting, setNoting] = useState<{ pageId: string; sectionId: string; text: string } | null>(null)
   const [pasted, setPasted] = useState("")
   const [problems, setProblems] = useState<string[]>([])
   const [copied, setCopied] = useState<"board" | "link" | "sheet" | "handover" | "large" | null>(null)
@@ -406,7 +420,7 @@ function Board() {
   )
 
   // One keymap for the board and its frames.
-  const busy = adding || starting || loading
+  const busy = adding || starting || loading || noting !== null
   const run = (
     (key: CanvasKey) => {
       const command = commandOf(key, comparing)
@@ -652,22 +666,29 @@ function Board() {
           )
         })}
 
-      {/* Show the math: what each frame counted, under it. */}
+      {/* Under each frame: the page's note, once, and what Show the math
+          counted there. */}
       {board &&
-        math &&
-        placed.map(({ frame, key, x }) => {
-          const tally = tallies[key]
+        placed.map(({ frame, key, x }, i) => {
+          const shown = page(frame.pageId)
+          const tally = math ? tallies[key] : undefined
+          const note = placed.findIndex((item) => item.frame.pageId === frame.pageId) === i ? shown?.note : undefined
           const tall = Math.max(layouts[key]?.height ?? 0, heights[frame.width])
-          if (!tally) return null
+          if (!tally && !note) return null
           return (
             <div key={key} className="pointer-events-none absolute flex flex-col gap-1" style={{ left: view.x + x * view.zoom, top: view.y + tall * view.zoom + 8, width: Math.max(frame.width * view.zoom, 240) }}>
-              <Text variant={tally.off ? "strong" : "muted"} className={tally.off ? "text-destructive-ink" : undefined}>
-                {tally.off ? `${tally.off} off the rules` : "All on the rules"}
-              </Text>
-              <Text variant="muted">Type {tally.sizes.map((item) => `${item.size}${item.name ? ` ${item.name}` : ""}`).filter((item, i, all) => all.indexOf(item) === i).join(", ")}</Text>
-              <Text variant="muted">Weights {tally.weights.join(", ")}</Text>
-              {tally.gaps.length > 0 && <Text variant="muted">Between sections {tally.gaps.map((item) => `${item.px}${item.name ? ` ${item.name}` : ""}`).join(", ")}</Text>}
-              {tally.widths.length > 0 && <Text variant="muted">Widths {tally.widths.map((item) => `${item.px}${item.name ? ` ${item.name}` : ""}`).join(", ")}</Text>}
+              {note && <Text className="whitespace-pre-line">Note: {note}</Text>}
+              {tally && (
+                <>
+                  <Text variant={tally.off ? "strong" : "muted"} tone={tally.off ? "destructive" : undefined}>
+                    {tally.off ? `${tally.off} off the rules` : "All on the rules"}
+                  </Text>
+                  <Text variant="muted">Type {tally.sizes.map((item) => `${item.size}${item.name ? ` ${item.name}` : ""}`).filter((item, n, all) => all.indexOf(item) === n).join(", ")}</Text>
+                  <Text variant="muted">Weights {tally.weights.join(", ")}</Text>
+                  {tally.gaps.length > 0 && <Text variant="muted">Between sections {tally.gaps.map((item) => `${item.px}${item.name ? ` ${item.name}` : ""}`).join(", ")}</Text>}
+                  {tally.widths.length > 0 && <Text variant="muted">Widths {tally.widths.map((item) => `${item.px}${item.name ? ` ${item.name}` : ""}`).join(", ")}</Text>}
+                </>
+              )}
             </div>
           )
         })}
@@ -731,6 +752,7 @@ function Board() {
               {picture && <DropdownMenuItem onClick={() => file.current?.click()}>Picture from this computer</DropdownMenuItem>}
               {picture && <DropdownMenuItem onClick={() => setPicture()}>The block&apos;s own picture</DropdownMenuItem>}
               {picture && <DropdownMenuSeparator />}
+              <DropdownMenuItem onClick={() => setNoting({ pageId: selection.pageId, sectionId: selection.sectionId, text: chosen.note ?? "" })}>{chosen.note ? "Change the note" : "Add a note"}</DropdownMenuItem>
               <DropdownMenuItem onClick={duplicate}>
                 <CopyIcon /> Duplicate
               </DropdownMenuItem>
@@ -784,6 +806,9 @@ function Board() {
               Compare <Kbd>C</Kbd>
             </Button>
           )}
+          <Button variant="ghost" size="sm" onClick={() => setNoting({ pageId: selection.pageId, sectionId: "", text: chosenPage.note ?? "" })}>
+            {chosenPage.note ? "Change the note" : "Add a note"}
+          </Button>
           {board && board.pages.length > 1 && (
             <Button variant="ghost" size="icon-sm" aria-label="Remove the page" onClick={remove}>
               <TrashIcon />
@@ -995,6 +1020,28 @@ function Board() {
           )}
           <DialogFooter>
             <Button onClick={load} disabled={!pasted.trim()}>Load</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      <Dialog open={noting !== null} onOpenChange={(open) => !open && setNoting(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Note</DialogTitle>
+            <DialogDescription>A remark for whoever reads the board next. It goes into the pick sheet and changes nothing drawn.</DialogDescription>
+          </DialogHeader>
+          <Textarea value={noting?.text ?? ""} onChange={(event) => setNoting((current) => current && { ...current, text: event.target.value })} rows={4} aria-label="Note" />
+          <DialogFooter>
+            <Button
+              onClick={() => {
+                if (!noting) return
+                const note = noting.text.trim() || undefined
+                if (noting.sectionId) patch(noting.pageId, noting.sectionId, { note })
+                else setPage(noting.pageId, { note })
+                setNoting(null)
+              }}
+            >
+              Keep
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
