@@ -3,11 +3,11 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactElement } from "react"
 import { cn } from "cn"
 
-import { AiSparkleFilledIcon, ArrowDownIcon, ArrowUpIcon, CopyIcon, HashIcon, LayersIcon, LinkIcon, MenuIcon, MonitorIcon, MoonIcon, MoreHorizontalIcon, PencilIcon, PlayIcon, PlusIcon, StopIcon, SunIcon, TrashIcon, ZoomInIcon, ZoomOutIcon } from "@/components/icons"
+import { AiSparkleFilledIcon, ArrowDownIcon, ArrowUpIcon, CheckIcon, CopyIcon, HashIcon, LayersIcon, LinkIcon, MenuIcon, MonitorIcon, MoonIcon, MoreHorizontalIcon, PencilIcon, PlayIcon, PlusIcon, StopIcon, SunIcon, TrashIcon, ZoomInIcon, ZoomOutIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { Kbd } from "@/components/ui/kbd"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
@@ -58,6 +58,13 @@ const shortcuts = [
 ] as const
 const widthName = (width: number) => (width === 390 ? "Phone" : String(width))
 const frameKey = ({ pageId, width, theme }: BoardFrame) => `${pageId}:${width}:${theme}`
+// The board's mat: a tone under the page's own, so a Day frame and a Night
+// one both stand off it. The tool's bars are another material again:
+// frosted, with a hairline edge, over whatever passes beneath.
+const mat = "bg-[color-mix(in_oklab,var(--background),var(--foreground)_7%)]"
+// A picker inside a bar: no box of its own at rest, a quiet fill under the pointer.
+const quiet = "border-transparent bg-transparent hover:bg-accent dark:bg-transparent dark:hover:bg-accent"
+const chrome = "border border-border bg-popover/85 shadow-paper backdrop-blur-md"
 // A click on the board takes the keys back from whatever button had them.
 // Never from a dialog or a field: what opened a moment ago keeps the keys.
 const release = () => {
@@ -157,6 +164,7 @@ function FrameView({
   zoom,
   layout,
   selected,
+  active,
   editing,
   trying,
   whole,
@@ -176,6 +184,7 @@ function FrameView({
   zoom: number
   layout?: Layout
   selected?: string
+  active: boolean
   editing: boolean
   // The page is handed to the pointer, to be used as built.
   trying: boolean
@@ -207,7 +216,8 @@ function FrameView({
   const box = (id?: string | null) => boxes.find((item) => item.id === id)
   const chosen = box(selected)
   const lit = hover !== selected ? box(hover) : undefined
-  const plus = lit ?? chosen
+  // Only in the frame the pointer is over, or the one the choice was made in.
+  const plus = hover !== null ? (lit ?? chosen) : active ? chosen : undefined
 
   return (
     <div className="absolute top-0 overflow-hidden bg-background shadow-paper outline outline-border" style={{ left: x, width: frame.width, height, borderRadius: 10 / zoom, outlineWidth: 1 / zoom }}>
@@ -259,8 +269,8 @@ function FrameView({
         }}
       >
         {lit && <div className="absolute rounded-sm outline outline-cobalt/50" style={{ left: lit.left - 8, top: lit.top - 8, width: lit.right - lit.left + 16, height: lit.bottom - lit.top + 16, outlineWidth: 1 / zoom }} />}
-        {chosen && <div className="absolute rounded-sm outline outline-cobalt" style={{ left: chosen.left - 8, top: chosen.top - 8, width: chosen.right - chosen.left + 16, height: chosen.bottom - chosen.top + 16, outlineWidth: 2 / zoom }} />}
-        {whole && <div className="absolute inset-0 outline outline-cobalt" style={{ outlineWidth: 2 / zoom }} />}
+        {chosen && <div className="absolute rounded-sm outline outline-cobalt" style={{ left: chosen.left - 8, top: chosen.top - 8, width: chosen.right - chosen.left + 16, height: chosen.bottom - chosen.top + 16, outlineWidth: 1 / zoom }} />}
+        {whole && <div className="absolute inset-0 outline outline-cobalt" style={{ outlineWidth: 1 / zoom }} />}
         {/* A section's note, in the margin beside it where there is one. */}
         {frame.width >= 1024 &&
           page.sections.map((section) => {
@@ -291,14 +301,14 @@ function FrameView({
             type="button"
             tabIndex={-1}
             aria-label="Add a block here"
-            className="absolute flex items-center justify-center rounded-full bg-cobalt text-background"
-            style={{ width: 24 / zoom, height: 24 / zoom, left: (plus.left + plus.right) / 2 - 12 / zoom, top: plus.bottom + 8 - 12 / zoom }}
+            className="absolute flex items-center justify-center rounded-full border-border bg-popover text-muted-foreground transition-colors duration-quick hover:border-cobalt hover:text-cobalt motion-reduce:transition-none"
+            style={{ width: 20 / zoom, height: 20 / zoom, borderWidth: 1 / zoom, borderStyle: "solid", left: (plus.left + plus.right) / 2 - 10 / zoom, top: plus.bottom + 8 - 10 / zoom }}
             onPointerDown={(event) => event.stopPropagation()}
             onPointerMove={(event) => event.stopPropagation()}
             onDoubleClick={(event) => event.stopPropagation()}
             onClick={() => onInsert(plus.id)}
           >
-            <PlusIcon style={{ width: 14 / zoom, height: 14 / zoom }} />
+            <PlusIcon style={{ width: 12 / zoom, height: 12 / zoom }} />
           </button>
         )}
         {drop !== null && boxes.length > 0 && <div className="absolute inset-x-0 bg-cobalt" style={{ top: lineAt(boxes, drop) - 1 / zoom, height: 2 / zoom }} />}
@@ -339,13 +349,20 @@ function LookFrame({ page, sectionId, look, width, theme, size }: { page: BoardP
 }
 
 // The widths a board can show, each one ticked while it is on show.
+function WidthItem({ width, on, onToggle }: { width: FrameWidth; on: boolean; onToggle: (width: FrameWidth) => void }) {
+  return (
+    <DropdownMenuItem role="menuitemcheckbox" aria-checked={on} aria-label={`Show ${width === 390 ? "the phone" : width}`} closeOnClick={false} onClick={() => onToggle(width)}>
+      <span className="font-mono tabular-nums">{widthName(width)}</span>
+      {on && <CheckIcon className="ms-auto" />}
+    </DropdownMenuItem>
+  )
+}
+
 function WidthItems({ board, onToggle }: { board: BoardData; onToggle: (width: FrameWidth) => void }) {
   return ([1920, 1440, 1024, 390] as FrameWidth[])
     .filter((width) => board.pages.some(({ kind }) => widthsOf[kind].includes(width)))
     .map((width) => (
-      <DropdownMenuCheckboxItem key={width} closeOnClick={false} checked={board.frames.some((frame) => frame.width === width)} onCheckedChange={() => onToggle(width)}>
-        Show {width === 390 ? "the phone" : width}
-      </DropdownMenuCheckboxItem>
+      <WidthItem key={width} width={width} on={board.frames.some((frame) => frame.width === width)} onToggle={onToggle} />
     ))
 }
 
@@ -963,14 +980,14 @@ function Board() {
     })
   }
 
-  if (!started) return <div className="h-dvh bg-muted" />
+  if (!started) return <div className={cn("h-dvh", mat)} />
 
   return (
-    <div className="relative h-dvh overflow-hidden bg-muted text-foreground">
+    <div className={cn("relative h-dvh overflow-hidden text-foreground", mat)}>
       <div
         ref={area}
         inert={comparing}
-        className="absolute inset-0 touch-none bg-[radial-gradient(circle,var(--border)_1px,transparent_1px)]"
+        className="absolute inset-0 touch-none bg-[radial-gradient(circle,color-mix(in_oklab,var(--foreground)_16%,transparent)_1px,transparent_1px)]"
         style={{ backgroundSize: `${dots}px ${dots}px`, backgroundPosition: `${view.x}px ${view.y}px` }}
         onPointerDown={(event) => {
           if (event.button !== 0 && event.button !== 1) return
@@ -1011,6 +1028,7 @@ function Board() {
                   layout={layouts[key]}
                   selected={selection?.pageId === frame.pageId ? selection.sectionId : undefined}
                   editing={editing === key}
+                  active={selection?.frame === key}
                   trying={trying === key}
                   whole={shown.kind === "app" && selection?.pageId === frame.pageId}
                   drop={drag && drag.pageId === frame.pageId ? drag.index : null}
@@ -1062,20 +1080,20 @@ function Board() {
           const first = placed.findIndex((item) => item.frame.pageId === frame.pageId) === i
           const lit = selection?.frame === key
           return (
-            <div key={key} className="pointer-events-none absolute flex flex-col gap-1" style={{ left: view.x + x * view.zoom, top: view.y - 52, width: frame.width * view.zoom }}>
-              <div className="flex h-5 items-center gap-1.5 whitespace-nowrap">
-                {first && shown?.letter && <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-foreground text-xs font-medium text-background">{shown.letter}</span>}
-                {first && <Text variant="strong">{shown?.name}</Text>}
+            <div key={key} className="pointer-events-none absolute flex flex-col" style={{ left: view.x + x * view.zoom, top: view.y - 40, width: frame.width * view.zoom }}>
+              <div className="flex h-4 items-center gap-1.5 whitespace-nowrap">
+                {first && shown?.letter && <span className="flex size-4 shrink-0 items-center justify-center rounded-sm bg-foreground text-xs font-medium text-background">{shown.letter}</span>}
+                {first && <Text variant="small" className="font-medium text-foreground">{shown?.name}</Text>}
               </div>
-              <button type="button" aria-label={`Zoom to ${shown?.name ?? "the frame"}, ${widthName(frame.width)}`} className="pointer-events-auto flex h-5 w-max max-w-full cursor-pointer items-center gap-1.5 overflow-hidden whitespace-nowrap" onPointerDown={(event) => event.stopPropagation()}
+              <button type="button" aria-label={`Zoom to ${shown?.name ?? "the frame"}, ${widthName(frame.width)}`} className="pointer-events-auto flex h-4 w-max max-w-full cursor-pointer items-center gap-1.5 overflow-hidden whitespace-nowrap" onPointerDown={(event) => event.stopPropagation()}
                 onClick={(event) => {
                   focus(key)
                   // The pointer's click leaves no ring behind on the name.
                   event.currentTarget.blur()
                 }}
               >
-                <Text variant={lit ? "strong" : "muted"} className="shrink-0">{widthName(frame.width)}</Text>
-                <Text variant="muted" className="flex items-center [&_svg]:size-3.5" aria-label={frame.theme === "night" ? "Night" : "Day"}>{frame.theme === "night" ? <MoonIcon /> : <SunIcon />}</Text>
+                <Text variant="small" mono className={cn("shrink-0 tabular-nums", lit && "text-foreground")}>{widthName(frame.width)}</Text>
+                <Text variant="small" className="flex items-center [&_svg]:size-3" aria-label={frame.theme === "night" ? "Night" : "Day"}>{frame.theme === "night" ? <MoonIcon /> : <SunIcon />}</Text>
               </button>
             </div>
           )
@@ -1123,7 +1141,7 @@ function Board() {
           )
         })}
 
-      <div inert={comparing} className="absolute top-3 left-3 flex h-11 items-center gap-1 rounded-xl bg-popover ps-3 pe-1.5 shadow-paper" onClick={settle} onPointerDown={(event) => event.stopPropagation()}>
+      <div inert={comparing} className={cn("absolute top-3 left-3 flex h-11 items-center gap-1 rounded-xl ps-3 pe-1.5", chrome)} onClick={settle} onPointerDown={(event) => event.stopPropagation()}>
         <Text variant="strong">Canvas</Text>
         {board && (
           <>
@@ -1138,7 +1156,7 @@ function Board() {
       </div>
       {/* What a board is for: passing it on. */}
       {board && (
-        <div inert={comparing} className="absolute top-3 right-3 flex h-11 items-center gap-1 rounded-xl bg-popover px-1.5 shadow-paper" onClick={settle} onPointerDown={(event) => event.stopPropagation()}>
+        <div inert={comparing} className={cn("absolute top-3 right-3 flex h-11 items-center gap-1 rounded-xl px-1.5", chrome)} onClick={settle} onPointerDown={(event) => event.stopPropagation()}>
           <Tip label="Copy a link to this board" side="bottom">
             <Button variant="ghost" size="icon" aria-label="Copy a link to this board" onClick={() => copy("link")}>
               <LinkIcon />
@@ -1154,7 +1172,7 @@ function Board() {
       {/* What just happened, in words, read out as it shows. */}
       <div role="status" aria-live="polite" className="pointer-events-none absolute top-16 left-3 z-50 max-w-100">
         {notice && (
-          <div className="rounded-xl bg-popover px-3 py-2 shadow-paper">
+          <div className={cn("rounded-xl px-3 py-2", chrome)}>
             <Text>{notice}</Text>
           </div>
         )}
@@ -1165,14 +1183,15 @@ function Board() {
         <div
           ref={bar}
           onClick={settle}
-          className="absolute flex h-9 w-max items-center gap-1 rounded-xl bg-popover px-1.5 whitespace-nowrap shadow-paper"
+          className={cn("absolute flex h-9 w-max items-center gap-1 rounded-xl px-1.5 whitespace-nowrap", chrome)}
           style={{ left: `max(12px, min(${view.x + (anchor.x + anchorBox.left) * view.zoom}px, calc(100% - ${barWidth + 12}px)))`, top: `clamp(64px, ${view.y + anchorBox.top * view.zoom - 52}px, calc(100% - 116px))` }}
           onPointerDown={(event) => event.stopPropagation()}
         >
           <Text variant="strong" className="px-1.5">{chosenEntry.name}</Text>
+          <Separator orientation="vertical" className="mx-1 h-4" />
           {chosenEntry.looks.length > 1 && (
             <Select value={chosen.look} onValueChange={(next) => next && patch(selection.pageId, selection.sectionId, { look: String(next) })}>
-              <SelectTrigger size="sm" aria-label="Look">
+              <SelectTrigger size="sm" className={quiet} aria-label="Look">
                 <SelectValue>{look?.label}</SelectValue>
               </SelectTrigger>
               <SelectContent finalFocus={toBoard}>
@@ -1182,7 +1201,8 @@ function Board() {
               </SelectContent>
             </Select>
           )}
-          <Text variant="muted" className="px-1.5">{look?.width} wide</Text>
+          <Text variant="small" mono className="px-1.5 tabular-nums" aria-label={`${look?.width} wide`}>{look?.width}px</Text>
+          <Separator orientation="vertical" className="mx-1 h-4" />
           {index > 0 && chosenEntry.spacingSteps.length > 1 && (
             <SegmentedControl size="sm" value={chosen.spaceAbove} onValueChange={(next) => patch(selection.pageId, selection.sectionId, { spaceAbove: next as Spacing })} aria-label="Space above">
               <SegmentedControlItem value="section">Apart</SegmentedControlItem>
@@ -1241,7 +1261,7 @@ function Board() {
         <div
           ref={bar}
           onClick={settle}
-          className="absolute flex h-9 w-max items-center gap-1 rounded-xl bg-popover px-1.5 whitespace-nowrap shadow-paper"
+          className={cn("absolute flex h-9 w-max items-center gap-1 rounded-xl px-1.5 whitespace-nowrap", chrome)}
           style={{ left: `max(12px, min(${view.x + anchor.x * view.zoom}px, calc(100% - ${barWidth + 12}px)))`, top: `clamp(64px, ${view.y - 104}px, calc(100% - 116px))` }}
           onPointerDown={(event) => event.stopPropagation()}
         >
@@ -1253,7 +1273,7 @@ function Board() {
               if (screen) setPage(selection.pageId, { screen: screen.id, state: screen.states[0].key, name: screen.name, ...(screen.asides.length ? {} : { aside: undefined, asideWidth: undefined }) })
             }}
           >
-            <SelectTrigger size="sm" aria-label="Screen">
+            <SelectTrigger size="sm" className={quiet} aria-label="Screen">
               <SelectValue>{chosenScreen.name}</SelectValue>
             </SelectTrigger>
             <SelectContent finalFocus={toBoard}>
@@ -1264,7 +1284,7 @@ function Board() {
           </Select>
           {chosenScreen.states.length > 1 && (
             <Select value={chosenPage.state} onValueChange={(next) => next && setPage(selection.pageId, { state: String(next) })}>
-              <SelectTrigger size="sm" aria-label="State">
+              <SelectTrigger size="sm" className={quiet} aria-label="State">
                 <SelectValue>{chosenScreen.states.find(({ key }) => key === chosenPage.state)?.label}</SelectValue>
               </SelectTrigger>
               <SelectContent finalFocus={toBoard}>
@@ -1276,7 +1296,7 @@ function Board() {
           )}
           {chosenScreen.asides.length > 0 && (
             <Select value={chosenPage.aside ?? "own"} onValueChange={(next) => next && setPage(selection.pageId, { aside: next === "own" ? undefined : String(next), ...(next === "own" || next === "none" ? { asideWidth: undefined } : {}) })}>
-              <SelectTrigger size="sm" aria-label="Aside">
+              <SelectTrigger size="sm" className={quiet} aria-label="Aside">
                 <SelectValue>Aside: {chosenPage.aside === "none" ? "none" : (chosenScreen.asides.find(({ key }) => key === chosenPage.aside)?.label ?? "its own")}</SelectValue>
               </SelectTrigger>
               <SelectContent finalFocus={toBoard}>
@@ -1290,7 +1310,7 @@ function Board() {
           )}
           {chosenPage.aside !== undefined && chosenPage.aside !== "none" && (
             <Select value={String(chosenPage.asideWidth ?? 360)} onValueChange={(next) => next && setPage(selection.pageId, { asideWidth: next === "half" ? "half" : next === "360" ? undefined : Number(next) })}>
-              <SelectTrigger size="sm" aria-label="Aside width">
+              <SelectTrigger size="sm" className={quiet} aria-label="Aside width">
                 <SelectValue>{chosenPage.asideWidth === "half" ? "Half" : (chosenPage.asideWidth ?? 360)}</SelectValue>
               </SelectTrigger>
               <SelectContent finalFocus={toBoard}>
@@ -1300,6 +1320,7 @@ function Board() {
               </SelectContent>
             </Select>
           )}
+          <Separator orientation="vertical" className="mx-1 h-4" />
           {canCompare && (
             <Tip label="Compare states" keys="C">
               <Button variant="ghost" size="icon-sm" aria-label="Compare states" onClick={() => setComparing(true)}>
@@ -1368,9 +1389,9 @@ function Board() {
       />
 
       {/* The dock: four actions and the zoom. */}
-      <div inert={comparing} className="absolute bottom-4 left-1/2 flex h-11 -translate-x-1/2 items-center gap-1 rounded-xl bg-popover px-2 whitespace-nowrap shadow-paper" onClick={settle} onPointerDown={(event) => event.stopPropagation()}>
+      <div inert={comparing} className={cn("absolute bottom-4 left-1/2 flex h-11 -translate-x-1/2 items-center gap-1 rounded-xl px-2 whitespace-nowrap", chrome)} onClick={settle} onPointerDown={(event) => event.stopPropagation()}>
         <Tip label="Add a block or a screen" keys="⌘K">
-          <Button size="icon" aria-label="Add" onClick={() => setAdding(true)}>
+          <Button variant="ghost" size="icon" aria-label="Add" onClick={() => setAdding(true)}>
             <PlusIcon />
           </Button>
         </Tip>
@@ -1409,7 +1430,7 @@ function Board() {
               <MonitorIcon />
             </DropdownMenuTrigger>
           </Tip>
-          <DropdownMenuContent finalFocus={toBoard} align="center" side="top" className="w-48">
+          <DropdownMenuContent finalFocus={toBoard} align="center" side="top" className="w-32">
             {board && <WidthItems board={board} onToggle={toggleWidth} />}
           </DropdownMenuContent>
         </DropdownMenu>
