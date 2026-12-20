@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useId, useState, useSyncExternalStore, type ComponentType, type ReactNode } from "react"
 
+
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
@@ -370,11 +371,14 @@ function EditorialLead({ children }: { children: ReactNode }) {
   return <Lead.Provider value={true}>{children}</Lead.Provider>
 }
 
-function TwoTone({ heading, id }: { heading: Heading; id?: string }) {
+// field names the heading's place in the section's data ("tools.heading"),
+// so a tool that edits a page in place knows which words these are.
+function TwoTone({ heading, id, field }: { heading: Heading; id?: string; field?: string }) {
   const lead = useContext(Lead)
   return (
     <PageHeaderTitle level={2} size={lead ? "display" : "heading"} wrap id={id}>
-      {heading.claim} <Text inline tone="muted">{heading.rest}</Text>
+      <span data-field={field && `${field}.claim`}>{heading.claim}</span>{" "}
+      <Text inline tone="muted" data-field={field && `${field}.rest`}>{heading.rest}</Text>
     </PageHeaderTitle>
   )
 }
@@ -467,7 +471,7 @@ function EditorialHero({ data = site, media, align, mark = false }: { data?: Pic
   const plain = hero.media?.bleed === true && hero.media.fade === false
   const title = (
     <>
-      {hero.claim}{" "}
+      <span data-field="hero.claim">{hero.claim}</span>{" "}
       <Text inline tone={plain ? undefined : "muted"}>
         {hero.rest[0]}
         <Text inline accent={data.brand}>{hero.rest[1]}</Text>
@@ -510,7 +514,7 @@ function EditorialHero({ data = site, media, align, mark = false }: { data?: Pic
         <div className={`flex flex-col gap-6 ${centre ? "items-center" : ""} ${tone}`}>
           <PageHeaderTitle level={1} size={centre ? "hero" : "display"} id="hero-title">{title}</PageHeaderTitle>
           <div className="max-w-110">
-            <Text variant={plain ? "strong" : undefined}>{hero.line}</Text>
+            <Text variant={plain ? "strong" : undefined} data-field="hero.line">{hero.line}</Text>
           </div>
           <div className={`flex flex-wrap gap-2 ${centre ? "justify-center" : ""}`}>{actions}</div>
           {hero.hours || call ? (
@@ -535,7 +539,7 @@ function EditorialHero({ data = site, media, align, mark = false }: { data?: Pic
       )}
       <div className="flex flex-col gap-6">
         <PageHeaderTitle level={1} size="display" id="hero-title">{title}</PageHeaderTitle>
-        <Text>{hero.line}</Text>
+        <Text data-field="hero.line">{hero.line}</Text>
         <div className="flex flex-wrap gap-2">{actions}</div>
         {hero.hours || call ? (
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -840,32 +844,46 @@ function EditorialSteps({ data = product }: { data?: Pick<EditorialProduct, "how
 // rows in one frame, each with its action at the end; plans side by side
 // between two hairlines. The screen and the plans break out to 680 from
 // 768px; the rest stays in the column.
-function EditorialWideScreen({ data = product }: { data?: Pick<EditorialProduct, "wide"> }) {
+// look "stage" sets the screen on a stage, as a case study shows work.
+function EditorialWideScreen({ data = product, look = "window" }: { data?: Pick<EditorialProduct, "wide">; look?: "window" | "stage" }) {
   const wide = data.wide ?? product.wide ?? { alt: "" }
   return (
-    <section aria-label="The product" className="md:-mx-30">
-      <ScreenStage look="window" src={wide.src} srcDark={wide.srcDark} alt={wide.alt} />
+    <section aria-label="The product" className="md:-mx-30" data-field="wide.src">
+      {look === "stage" ? (
+        <ScreenStage shape="wide" src={wide.src} srcDark={wide.srcDark} alt={wide.alt} />
+      ) : (
+        <ScreenStage look="window" src={wide.src} srcDark={wide.srcDark} alt={wide.alt} />
+      )}
     </section>
   )
 }
 
-function EditorialTools({ data = product }: { data?: Pick<EditorialProduct, "tools"> }) {
+// look "plain" sets each mark bare, with no tile; "three" runs three up and
+// breaks out to 680 from 768px (two up under it).
+function EditorialTools({ data = product, look = "tiles" }: { data?: Pick<EditorialProduct, "tools">; look?: "tiles" | "plain" | "three" }) {
   const tools = data.tools ?? product.tools
   if (!tools) return null
+  const wide = look === "three"
   return (
     <section aria-labelledby="tools" className="flex flex-col gap-10">
-      <TwoTone heading={tools.heading} id="tools" />
-      <div className="grid grid-cols-2 gap-x-6 gap-y-10">
+      <TwoTone heading={tools.heading} id="tools" field="tools.heading" />
+      <div className={wide ? "grid grid-cols-2 gap-x-6 gap-y-10 md:-mx-30 md:grid-cols-3" : "grid grid-cols-2 gap-x-6 gap-y-10"}>
         {tools.items.map(({ icon: Icon, name, line, action }, i) => (
           <div key={i} className="flex flex-col gap-3">
             <div className="flex">
-              <CardIcon>
-                <Icon />
-              </CardIcon>
+              {look === "tiles" ? (
+                <CardIcon>
+                  <Icon />
+                </CardIcon>
+              ) : (
+                <Text className="flex h-6 items-center">
+                  <Icon className="size-5" />
+                </Text>
+              )}
             </div>
             <div className="flex flex-col">
-              <Text variant="strong">{name}</Text>
-              <Text variant="muted">{line}</Text>
+              <Text variant="strong" data-field={`tools.items.${i}.name`}>{name}</Text>
+              <Text variant="muted" data-field={`tools.items.${i}.line`}>{line}</Text>
             </div>
             {action ? (
               <div className="flex">
@@ -884,40 +902,48 @@ function EditorialTools({ data = product }: { data?: Pick<EditorialProduct, "too
   )
 }
 
-function EditorialWays({ data = product }: { data?: Pick<EditorialProduct, "ways"> }) {
+// look "split" sets the ways side by side in one frame, out to 680 from
+// 768px, each with its action at its foot (rows under it).
+function EditorialWays({ data = product, look = "rows" }: { data?: Pick<EditorialProduct, "ways">; look?: "rows" | "split" }) {
   const ways = data.ways ?? product.ways
   if (!ways) return null
+  const split = look === "split"
   return (
     <section aria-labelledby="ways" className="flex flex-col gap-10">
-      <TwoTone heading={ways.heading} id="ways" />
-      <SitePanels columns={1}>
-        {ways.items.map(({ icon: Icon, name, line, action }, i) => (
-          <SitePanel key={i} className="flex-row items-center">
-            <Text className="flex h-6 items-center">
-              <Icon className="size-5" />
-            </Text>
-            <div className="flex min-w-0 flex-1 flex-col">
-              <Text variant="strong">{name}</Text>
-              <Text variant="muted">{line}</Text>
-            </div>
-            <Button variant="outline" asChild>
-              <a href={action.href}>{action.label}</a>
-            </Button>
-          </SitePanel>
-        ))}
-      </SitePanels>
+      <TwoTone heading={ways.heading} id="ways" field="ways.heading" />
+      <div className={split ? "md:-mx-30" : undefined}>
+        <SitePanels columns={split ? 3 : 1}>
+          {ways.items.map(({ icon: Icon, name, line, action }, i) => (
+            <SitePanel key={i} className={split ? "flex-row items-center md:flex-col md:items-stretch" : "flex-row items-center"}>
+              <Text className="flex h-6 items-center">
+                <Icon className="size-5" />
+              </Text>
+              <div className="flex min-w-0 flex-1 flex-col">
+                <Text variant="strong" data-field={`ways.items.${i}.name`}>{name}</Text>
+                <Text variant="muted" data-field={`ways.items.${i}.line`}>{line}</Text>
+              </div>
+              <div className={split ? "flex md:mt-auto md:pt-2" : "flex"}>
+                <Button variant="outline" asChild>
+                  <a href={action.href}>{action.label}</a>
+                </Button>
+              </div>
+            </SitePanel>
+          ))}
+        </SitePanels>
+      </div>
     </section>
   )
 }
 
-function EditorialPricing({ data = product }: { data?: Pick<EditorialProduct, "brand" | "pricing"> }) {
+// look "frame" sets the plans in one frame on the card surface.
+function EditorialPricing({ data = product, look = "open" }: { data?: Pick<EditorialProduct, "brand" | "pricing">; look?: "open" | "frame" }) {
   const pricing = data.pricing ?? product.pricing
   if (!pricing) return null
   return (
     <section id="plans" aria-labelledby="pricing" className="flex flex-col gap-10">
-      <TwoTone heading={pricing.heading} id="pricing" />
+      <TwoTone heading={pricing.heading} id="pricing" field="pricing.heading" />
       <div className="md:-mx-30">
-        <SitePanels look="rules">
+        <SitePanels look={look === "frame" ? "frame" : "rules"}>
           {pricing.items.map((plan, i) => {
             const chosen = i === pricing.chosen
             return (
@@ -925,14 +951,14 @@ function EditorialPricing({ data = product }: { data?: Pick<EditorialProduct, "b
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center gap-2">
                     <BrandSphere size="sm" tone={chosen ? undefined : "empty"} color={data.brand} />
-                    <Text variant="strong">{plan.name}</Text>
+                    <Text variant="strong" data-field={`pricing.items.${i}.name`}>{plan.name}</Text>
                   </div>
                   <div className="flex items-baseline gap-2">
-                    <Text variant="figure" size="display">{plan.price}</Text>
+                    <Text variant="figure" size="display" data-field={`pricing.items.${i}.price`}>{plan.price}</Text>
                     {plan.per ? <Text variant="muted">{plan.per}</Text> : null}
                   </div>
                 </div>
-                <Text>{plan.line}</Text>
+                <Text data-field={`pricing.items.${i}.line`}>{plan.line}</Text>
                 <div className="flex flex-col gap-2">
                   {plan.includes ? <Text variant="muted">{plan.includes}</Text> : null}
                   {plan.points.map((point) => (
@@ -2490,6 +2516,9 @@ function placeEditorial(ids: string[], id: string) {
   return best
 }
 
+// The product site's placeholder words, for a tool that fills a page in.
+const editorialProduct = product
+
 // A page put together from a list of section ids, in that order. The
 // first section leads the page.
 // hero names a full bleed look for a page that opens on the hero ("bleed",
@@ -2598,6 +2627,7 @@ export {
   EditorialComposed,
   EditorialLead,
   editorialSections,
+  editorialProduct,
   editorialNotes,
   arrangeEditorial,
   placeEditorial,

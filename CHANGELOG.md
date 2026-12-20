@@ -2,6 +2,18 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 4.4.0
+
+20 December 2026
+
+### New
+
+- **Canvas**: a board for laying out a page with António's own blocks, at /canvas. The page shows at `1920px`, `1440px` and phone width at once, in Day, in Night or in both, each one the real page at its true width. A board opens on a page to start from and never blank. `⌘K` adds a block under the chosen section; sections drag into a new order, duplicate and go; a double click changes the words in place and a section's picture can be swapped. Compare looks sets a section's looks side by side with the same words, at `1440px` or phone width, in Day or Night, and a letter keeps one. A board is plain JSON: copy it out, load one back in, and a board that is wrong says where and what would be right. Boards stay in the browser.
+
+### Updated
+
+- **Editorial page**: four parts take a `look`. `EditorialWideScreen`: `window` or `stage`. `EditorialTools`: `tiles`, `plain` (marks with no tile) or `three` (three up, out to `680px`). `EditorialWays`: `rows` or `split` (one frame split in three, out to `680px`). `EditorialPricing`: `open` or `frame`. The first of each is the default, so pages already built do not change.
+
 ## 4.3.0
 
 19 December 2026
