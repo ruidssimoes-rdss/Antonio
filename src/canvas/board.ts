@@ -1,4 +1,4 @@
-import { allowedWidths, lookOf, type BlockManifestEntry, type PackManifest, type Spacing, type Width } from "@/canvas/manifest"
+import { allowedWidths, lookOf, type BlockManifestEntry, type PackManifest, type ScreenManifestEntry, type Spacing, type Width } from "@/canvas/manifest"
 
 // A board: the one thing Canvas and an assistant both read and write. Flat
 // and plain, so a person can read it; written the same way every time (keys
@@ -22,14 +22,19 @@ type BoardSection = {
   contentOverrides: Record<string, string>
 }
 
+// A site page is a pack's sections, top to bottom. An app page is one
+// screen in one of its states; its pack is "app" and it has no sections.
 type BoardPage = {
   id: string
   name: string
-  kind: "site"
+  kind: "site" | "app"
   pack: string
   // Set when the board's pages are alternatives to pick from.
   letter?: "A" | "B" | "C" | "D"
   sections: BoardSection[]
+  // An app page only.
+  screen?: string
+  state?: string
 }
 
 type BoardFrame = { pageId: string; width: FrameWidth; theme: Theme }
@@ -54,7 +59,7 @@ const list = (values: readonly (string | number)[]) => values.join(", ")
 // its place and what would be right there, so whoever wrote the board can
 // put it right. A picture kept in another browser ("local:<key>") is
 // valid: the frame shows the block's own picture when the key is not here.
-function parseBoard(input: unknown, entries: BlockManifestEntry[], packs: PackManifest[]): Parsed {
+function parseBoard(input: unknown, entries: BlockManifestEntry[], packs: PackManifest[], screens: ScreenManifestEntry[] = []): Parsed {
   let raw = input
   if (typeof input === "string") {
     try {
@@ -83,7 +88,18 @@ function parseBoard(input: unknown, entries: BlockManifestEntry[], packs: PackMa
     else if (pageIds.has(page.id)) errors.push(`${at}.id: "${page.id}" is used by another page`)
     else pageIds.add(page.id)
     if (typeof page.name !== "string" || !page.name.trim()) errors.push(`${at}.name: the page needs a name`)
-    if (page.kind !== "site") errors.push(`${at}.kind: ${JSON.stringify(page.kind)} is not a kind of page (site)`)
+    if (page.kind !== "site" && page.kind !== "app") errors.push(`${at}.kind: ${JSON.stringify(page.kind)} is not a kind of page (site, app)`)
+    if (page.kind === "app") {
+      const screen = screens.find(({ id }) => id === page.screen)
+      if (!screen) errors.push(`${at}.screen: ${JSON.stringify(page.screen)} is not a screen (${list(screens.map(({ id }) => id))})`)
+      const state = screen?.states.find(({ key }) => key === (page.state ?? screen.states[0].key))
+      if (screen && !state) errors.push(`${at}.state: ${JSON.stringify(page.state)} is not a state of ${screen.id} (${list(screen.states.map(({ key }) => key))})`)
+      if (page.letter !== undefined && !letters.includes(page.letter as (typeof letters)[number])) errors.push(`${at}.letter: ${JSON.stringify(page.letter)} is not a letter (${list(letters)})`)
+      if (page.sections !== undefined && !(Array.isArray(page.sections) && page.sections.length === 0)) errors.push(`${at}.sections: an app page has no sections; its screen is the whole page`)
+      if (screen && state)
+        pages.push({ id: String(page.id), name: String(page.name), kind: "app", pack: "app", ...(page.letter !== undefined ? { letter: page.letter as BoardPage["letter"] } : {}), sections: [], screen: screen.id, state: state.key })
+      continue
+    }
     const pack = packs.find(({ id }) => id === page.pack)
     if (!pack) errors.push(`${at}.pack: ${JSON.stringify(page.pack)} is not a pack (${list(packs.map(({ id }) => id))})`)
     if (page.letter !== undefined && !letters.includes(page.letter as (typeof letters)[number])) errors.push(`${at}.letter: ${JSON.stringify(page.letter)} is not a letter (${list(letters)})`)
@@ -174,6 +190,7 @@ function serializeBoard(board: Board): string {
       kind: page.kind,
       pack: page.pack,
       ...(page.letter ? { letter: page.letter } : {}),
+      ...(page.kind === "app" ? { screen: page.screen, state: page.state } : {}),
       sections: page.sections.map((section) => ({
         id: section.id,
         blockId: section.blockId,
@@ -201,9 +218,30 @@ function newSection(page: BoardPage, entry: BlockManifestEntry, look?: string, s
   return { id: nextSectionId(page), blockId: entry.id, look: lookOf(entry, look).key, spaceAbove: spaceAbove ?? entry.spacingSteps[0], contentOverrides: {} }
 }
 
-// The frames a page shows: the three widths, in Day, in Night or in both.
-function framesFor(pageIds: string[], themes: Theme[]): BoardFrame[] {
-  return pageIds.flatMap((pageId) => ([1920, 1440, 390] as const).flatMap((width) => themes.map((theme) => ({ pageId, width, theme }))))
+// The frames a page shows, in Day, in Night or in both: a site page at
+// 1920, 1440 and a phone, an app page at 1440, 1024 and a phone.
+function framesFor(pages: Pick<BoardPage, "id" | "kind">[], themes: Theme[]): BoardFrame[] {
+  return pages.flatMap(({ id, kind }) => ((kind === "app" ? [1440, 1024, 390] : [1920, 1440, 390]) as FrameWidth[]).flatMap((width) => themes.map((theme) => ({ pageId: id, width, theme }))))
+}
+
+// The next free page id: the wanted one, or it with a number after.
+function nextPageId(board: Board, wanted: string): string {
+  const used = new Set(board.pages.map(({ id }) => id))
+  if (!used.has(wanted)) return wanted
+  let n = 2
+  while (used.has(`${wanted}-${n}`)) n++
+  return `${wanted}-${n}`
+}
+
+// A page of one app screen, in its first state.
+function appPage(id: string, screen: ScreenManifestEntry): BoardPage {
+  return { id, name: screen.name, kind: "app", pack: "app", sections: [], screen: screen.id, state: screen.states[0].key }
+}
+
+// A board started from an app screen.
+function boardFromScreen(screen: ScreenManifestEntry, antonio: string): Board {
+  const page = appPage(screen.id, screen)
+  return { version: 1, antonio, name: screen.name, pages: [page], frames: framesFor([page], ["day"]) }
 }
 
 // A board started from one of a pack's pages.
@@ -214,8 +252,8 @@ function boardFromStarter(pack: PackManifest, starterId: string, entries: BlockM
     const entry = entries.find(({ id }) => id === blockId)
     if (entry) page.sections.push(newSection(page, entry, look, spaceAbove))
   }
-  return { version: 1, antonio, name: starter.name, pages: [page], frames: framesFor([page.id], ["day"]) }
+  return { version: 1, antonio, name: starter.name, pages: [page], frames: framesFor([page], ["day"]) }
 }
 
-export { boardFromStarter, framesFor, newSection, nextSectionId, parseBoard, serializeBoard }
+export { appPage, boardFromScreen, boardFromStarter, framesFor, nextPageId, newSection, nextSectionId, parseBoard, serializeBoard }
 export type { Board, BoardFrame, BoardPage, BoardSection, FrameWidth, Parsed, Theme }

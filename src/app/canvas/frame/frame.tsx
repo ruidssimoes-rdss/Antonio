@@ -8,6 +8,7 @@ import { entryOf, packOf } from "@/canvas"
 import type { BoardPage, BoardSection, Theme } from "@/canvas/board"
 import { keyOf } from "@/canvas/keymap"
 import { withOverrides } from "@/canvas/manifest"
+import { screenOf } from "@/canvas/screens"
 import { isCanvasMessage, type Box, type FromFrame, type ToFrame } from "@/canvas/messages"
 
 // A board's page, alone in its window. It draws what the board sends,
@@ -170,9 +171,21 @@ function CanvasFrame() {
     }
   }, [page, only, theme, fresh])
 
-  const pack = page && packOf(page.pack)
-  if (!page || !pack || !theme) return null
+  if (!page || !theme) return null
   const stage = theme === "night" ? "dark" : "light"
+
+  // An app page is one screen filling the window, as it fills an app's.
+  if (page.kind === "app") {
+    const Screen = screenOf(page.screen)?.component
+    return (
+      <div ref={root} className={cn("h-svh bg-background text-foreground", stage)}>
+        <StageThemeProvider theme={stage}>{Screen ? <Screen key={page.screen} state={page.state} /> : null}</StageThemeProvider>
+      </div>
+    )
+  }
+
+  const pack = packOf(page.pack)
+  if (!pack) return null
 
   let body: ReactNode
   if (only) {

@@ -10,6 +10,7 @@ import {
   HomeIcon,
   InboxIcon,
   SettingsIcon,
+  TriangleAlertIcon,
   UsersIcon,
   type IconComponent,
 } from "@/components/icons"
@@ -19,6 +20,9 @@ import { Breadcrumb, BreadcrumbList, BreadcrumbSection, BreadcrumbSwitcher } fro
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ChartBar, ChartContainer, type ChartConfig } from "@/components/ui/chart"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
+import { Button } from "@/components/ui/button"
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { ErrorState, ErrorStateContent, ErrorStateDescription, ErrorStateHeader, ErrorStateMedia, ErrorStateTitle } from "@/components/ui/error-state"
 import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
 import { Link } from "@/components/ui/link"
 import { PageHeader, PageHeaderActions, PageHeaderRow, PageHeaderTitle } from "@/components/ui/page-header"
@@ -34,6 +38,13 @@ import { StatCard, StatCardTabs } from "@/components/ui/stat-card"
 // metric over time in a section on a thin rule, then the latest records in
 // a framed table (its section drops the rule: rules divide, boxes
 // contain, never both). Parts sit the section interval apart (40 in an app).
+
+// state shows the page under strain, to check before it ships: "long"
+// (labels and names two and a half times as long, figures in the millions),
+// "empty" (a new workspace with nothing in it) and "error" (the numbers did
+// not load).
+
+type StarterOverviewState = "demo" | "long" | "empty" | "error"
 
 type Metric = "projects" | "items" | "people" | "hours"
 
@@ -119,13 +130,16 @@ const sections: { label: string; icon: IconComponent }[] = [
   { label: "Reports", icon: BarChartIcon },
 ]
 
-function StarterOverviewBlock() {
+function Screen({ state }: { state: StarterOverviewState }) {
   const [metric, setMetric] = React.useState<Metric>("items")
   const [period, setPeriod] = React.useState<Period>("30")
   const current = metrics.find((each) => each.value === metric) ?? metrics[0]
   const currentPeriod = periods.find((each) => each.value === period) ?? periods[0]
   const days = Number(period)
   const data = React.useMemo(() => series(current.seed, current.base, days), [current, days])
+  const long = state === "long"
+  const empty = state === "empty"
+  const rows = empty ? [] : long ? recent.map((project) => ({ ...project, name: `${project.name} for the northern region, second half of the year, revised`, owner: `${project.owner} de Albuquerque e Vasconcelos` })) : recent
   const nav: AppShellNavItem[] = sections.map(({ label, icon }) => ({ label, icon, active: label === "Overview" }))
 
   return (
@@ -166,6 +180,20 @@ function StarterOverviewBlock() {
         </PageHeader>
       }
     >
+      {state === "error" ? (
+        <ErrorState>
+          <ErrorStateHeader>
+            <ErrorStateMedia>
+              <TriangleAlertIcon />
+            </ErrorStateMedia>
+            <ErrorStateTitle>The overview did not load</ErrorStateTitle>
+            <ErrorStateDescription>Nothing is lost. Check the connection and try again.</ErrorStateDescription>
+          </ErrorStateHeader>
+          <ErrorStateContent>
+            <Button variant="outline">Try again</Button>
+          </ErrorStateContent>
+        </ErrorState>
+      ) : (
       <div className="flex min-w-0 flex-col gap-10">
         <StatCardTabs
           aria-label={`Metrics, ${currentPeriod.label.toLowerCase()}`}
@@ -176,7 +204,14 @@ function StarterOverviewBlock() {
           }}
         >
           {metrics.map((each) => (
-            <StatCard key={each.value} look="tab" tabValue={each.value} label={each.label} value={each.figure[period]} change={each.change} />
+            <StatCard
+              key={each.value}
+              look="tab"
+              tabValue={each.value}
+              label={long ? `${each.label} across every team this period` : each.label}
+              value={empty ? "0" : long ? `${each.figure[period]},204,318` : each.figure[period]}
+              change={empty ? undefined : each.change}
+            />
           ))}
         </StatCardTabs>
 
@@ -186,6 +221,17 @@ function StarterOverviewBlock() {
             <CardDescription>Per day, {currentPeriod.label.toLowerCase()}</CardDescription>
           </CardHeader>
           <CardContent>
+            {empty ? (
+              <Empty className="py-10">
+                <EmptyHeader>
+                  <EmptyMedia>
+                    <BarChartIcon />
+                  </EmptyMedia>
+                  <EmptyTitle>Nothing to chart yet</EmptyTitle>
+                  <EmptyDescription>The first day with work in it shows here.</EmptyDescription>
+                </EmptyHeader>
+              </Empty>
+            ) : (
             <ChartContainer config={chartConfig} className="h-40 w-full" aria-label={`${current.title} per day, ${currentPeriod.label.toLowerCase()}`}>
               <BarChart accessibilityLayer data={data} margin={{ left: 12, right: 12 }}>
                 <XAxis
@@ -198,6 +244,7 @@ function StarterOverviewBlock() {
                 <ChartBar dataKey="value" highlight={days - 1} />
               </BarChart>
             </ChartContainer>
+            )}
           </CardContent>
         </Card>
 
@@ -212,7 +259,18 @@ function StarterOverviewBlock() {
             <DataTable
               id="starter-overview-table"
               columns={columns}
-              data={recent}
+              data={rows}
+              empty={
+                <Empty className="py-10">
+                  <EmptyHeader>
+                    <EmptyMedia>
+                      <FolderIcon />
+                    </EmptyMedia>
+                    <EmptyTitle>No projects yet</EmptyTitle>
+                    <EmptyDescription>New project starts the first one.</EmptyDescription>
+                  </EmptyHeader>
+                </Empty>
+              }
               getRowId={(project) => project.id}
               toolbar="none"
               pagination={false}
@@ -229,8 +287,14 @@ function StarterOverviewBlock() {
           </CardContent>
         </Card>
       </div>
+      )}
     </AppShell>
   )
+}
+
+// A change of state starts the screen again, so each state opens as itself.
+function StarterOverviewBlock({ state = "demo" }: { state?: StarterOverviewState }) {
+  return <Screen key={state} state={state} />
 }
 
 export { StarterOverviewBlock }

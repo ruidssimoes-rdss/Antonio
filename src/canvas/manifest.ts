@@ -101,5 +101,16 @@ function withOverrides<T extends object>(defaults: T, overrides: Record<string, 
     .reduce((data, path) => writePath(data, path, overrides[path]), defaults)
 }
 
+// An app screen: a whole page inside the App Shell, shown as it is. Its
+// states are the ones the screen itself takes (the demo first, then the
+// page under strain: long, empty, error).
+type ScreenManifestEntry = {
+  id: string
+  name: string
+  group: string
+  states: { key: string; label: string }[]
+  component: ComponentType<{ state?: string }>
+}
+
 export { allowedWidths, lookOf, readPath, withOverrides, writePath }
-export type { BlockManifestEntry, EditableField, Look, PackManifest, Spacing, Width }
+export type { BlockManifestEntry, EditableField, Look, PackManifest, ScreenManifestEntry, Spacing, Width }

@@ -15,12 +15,13 @@ import { Separator } from "@/components/ui/separator"
 import { Text } from "@/components/ui/text"
 import { Textarea } from "@/components/ui/textarea"
 import { entryOf, manifest, packOf, packs } from "@/canvas"
-import { boardFromStarter, framesFor, newSection, parseBoard, serializeBoard, type Board as BoardData, type BoardFrame, type BoardPage, type BoardSection, type Theme } from "@/canvas/board"
+import { appPage, boardFromScreen, boardFromStarter, framesFor, newSection, nextPageId, parseBoard, serializeBoard, type Board as BoardData, type BoardFrame, type BoardPage, type BoardSection, type Theme } from "@/canvas/board"
 import { boardGuide } from "@/canvas/guide"
 import { commandOf, keyOf, type CanvasKey } from "@/canvas/keymap"
 import { lookOf, type Spacing } from "@/canvas/manifest"
 import { isCanvasMessage, type Box, type FromFrame, type ToFrame } from "@/canvas/messages"
 import { isLocal, keepPicture, showPicture } from "@/canvas/pictures"
+import { screenOf, screens } from "@/canvas/screens"
 import { version } from "../../../package.json"
 
 // Canvas: a board for laying out pages with António's own blocks. Each
@@ -33,10 +34,12 @@ import { version } from "../../../package.json"
 const saved = "antonio-canvas-board"
 const gap = 160
 const heights: Record<number, number> = { 1920: 1080, 1440: 900, 1024: 768, 390: 844 }
+const widthName = (width: number) => (width === 390 ? "Phone" : String(width))
 const frameKey = ({ pageId, width, theme }: BoardFrame) => `${pageId}:${width}:${theme}`
 const post = (frame: HTMLIFrameElement | null | undefined, message: ToFrame) => frame?.contentWindow?.postMessage(message, window.location.origin)
 
 type Layout = { height: number; sections: Box[] }
+// sectionId is empty where a whole page is chosen, as an app page is.
 type Selection = { pageId: string; sectionId: string; frame: string }
 type View = { x: number; y: number; zoom: number }
 
@@ -74,6 +77,7 @@ function FrameView({
   layout,
   selected,
   editing,
+  whole,
   drop,
   register,
   onSelect,
@@ -89,6 +93,8 @@ function FrameView({
   layout?: Layout
   selected?: string
   editing: boolean
+  // The page is chosen whole (an app screen), not one of its sections.
+  whole: boolean
   drop: number | null
   register: (key: string, el: HTMLIFrameElement | null) => void
   onSelect: (sectionId: string | null) => void
@@ -137,9 +143,10 @@ function FrameView({
         onPointerLeave={() => setHover(null)}
         onPointerDown={(event) => {
           if (event.button !== 0) return
-          const id = under(at(event).y)
+          const id = page.kind === "app" ? "" : under(at(event).y)
           onSelect(id)
-          if (id) {
+          if (page.kind === "app") event.stopPropagation()
+          else if (id) {
             event.stopPropagation()
             event.currentTarget.setPointerCapture(event.pointerId)
             held.current = { id, x: event.clientX, y: event.clientY, moved: false }
@@ -162,6 +169,7 @@ function FrameView({
       >
         {lit && <div className="absolute rounded-sm outline outline-ring/40" style={{ left: lit.left - 8, top: lit.top - 8, width: lit.right - lit.left + 16, height: lit.bottom - lit.top + 16, outlineWidth: 1 / zoom }} />}
         {chosen && <div className="absolute rounded-sm outline outline-ring" style={{ left: chosen.left - 8, top: chosen.top - 8, width: chosen.right - chosen.left + 16, height: chosen.bottom - chosen.top + 16, outlineWidth: 1.5 / zoom }} />}
+        {whole && <div className="absolute inset-0 outline outline-ring" style={{ outlineWidth: 1.5 / zoom }} />}
         {drop !== null && boxes.length > 0 && <div className="absolute inset-x-0 bg-ring" style={{ top: lineAt(boxes, drop) - 1 / zoom, height: 2 / zoom }} />}
       </div>
     </div>
@@ -169,10 +177,12 @@ function FrameView({
 }
 
 // One look of a section, alone in the column, in a frame scaled to fit.
-function LookFrame({ page, sectionId, look, width, theme, size }: { page: BoardPage; sectionId: string; look: string; width: number; theme: Theme; size: number }) {
+function LookFrame({ page, sectionId, look, width, theme, size }: { page: BoardPage; sectionId?: string; look?: string; width: number; theme: Theme; size: number }) {
   const ref = useRef<HTMLIFrameElement>(null)
   const [ready, setReady] = useState(false)
-  const [height, setHeight] = useState(480)
+  const whole = page.kind === "app"
+  const [tall, setHeight] = useState(480)
+  const height = whole ? heights[width] : tall
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== ref.current?.contentWindow || !isCanvasMessage(event.data)) return
@@ -184,15 +194,15 @@ function LookFrame({ page, sectionId, look, width, theme, size }: { page: BoardP
     return () => window.removeEventListener("message", onMessage)
   }, [])
   useEffect(() => {
-    if (ready) post(ref.current, { type: "canvas-render", page, theme, only: { sectionId, look } })
+    if (ready) post(ref.current, { type: "canvas-render", page, theme, only: sectionId && look ? { sectionId, look } : undefined })
   }, [ready, page, theme, sectionId, look])
   // A wide frame is cut to the column and its breakout, so the section
   // shows large; the frame itself keeps its true width.
-  const cut = Math.min(width, 840)
+  const cut = whole ? width : Math.min(width, 840)
   const scale = size / cut
   return (
     <div className="overflow-hidden" style={{ width: size, height: height * scale }}>
-      <iframe ref={ref} src="/canvas/frame" title={look} className="pointer-events-none block origin-top-left border-0" style={{ width, height, transform: `translateX(${((cut - width) / 2) * scale}px) scale(${scale})` }} />
+      <iframe ref={ref} src="/canvas/frame" title={look ?? page.state ?? page.name} className="pointer-events-none block origin-top-left border-0" style={{ width, height, transform: `translateX(${((cut - width) / 2) * scale}px) scale(${scale})` }} />
     </div>
   )
 }
@@ -208,7 +218,7 @@ function Board() {
   const [drag, setDrag] = useState<{ pageId: string; sectionId: string; index: number | null } | null>(null)
   const [adding, setAdding] = useState(false)
   const [comparing, setComparing] = useState(false)
-  const [compare, setCompare] = useState<{ width: 1440 | 390; theme: Theme }>({ width: 1440, theme: "day" })
+  const [compare, setCompare] = useState<{ width: 1440 | 1024 | 390; theme: Theme }>({ width: 1440, theme: "day" })
   const [starting, setStarting] = useState(false)
   const [loading, setLoading] = useState(false)
   const [pasted, setPasted] = useState("")
@@ -225,7 +235,7 @@ function Board() {
   // start from: a board is never blank.
   useEffect(() => {
     const kept = window.localStorage.getItem(saved)
-    const parsed = kept ? parseBoard(kept, manifest, packs) : null
+    const parsed = kept ? parseBoard(kept, manifest, packs, screens) : null
     // Read once from this browser after the page wakes.
     /* eslint-disable react-hooks/set-state-in-effect */
     if (parsed?.ok) setBoard(parsed.board)
@@ -251,10 +261,25 @@ function Board() {
     }
   }, [board, pictures])
 
+  // Sets the board's frames. A frame that goes takes what it last said
+  // with it, so one that comes back starts clean and never shows boxes
+  // from before.
+  const show = (next: BoardData) => {
+    const keys = new Set(next.frames.map(frameKey))
+    const kept = <T,>(current: Record<string, T>) => Object.fromEntries(Object.entries(current).filter(([key]) => keys.has(key) && board?.frames.some((frame) => frameKey(frame) === key)))
+    setReady(kept)
+    setLayouts(kept)
+    setEditing(null)
+    setDrag(null)
+    setBoard(next)
+    fitted.current = false
+  }
+
   const page = (id: string) => board?.pages.find((item) => item.id === id)
   const chosenPage = selection ? page(selection.pageId) : undefined
   const chosen = chosenPage?.sections.find(({ id }) => id === selection?.sectionId)
   const chosenEntry = chosen && entryOf(chosen.blockId)
+  const chosenScreen = chosenPage?.kind === "app" ? screenOf(chosenPage.screen) : undefined
   const themes: "day" | "night" | "both" = !board ? "day" : board.frames.every(({ theme }) => theme === "day") ? "day" : board.frames.every(({ theme }) => theme === "night") ? "night" : "both"
 
   // Frames in a row per page, left to right.
@@ -273,7 +298,7 @@ function Board() {
     const el = area.current
     if (!el || !span) return
     const zoom = Math.min(1, (el.clientWidth - 96) / span)
-    setView({ x: (el.clientWidth - span * zoom) / 2, y: 104, zoom })
+    setView({ x: (el.clientWidth - span * zoom) / 2, y: 136, zoom })
   }, [span])
   useEffect(() => {
     if (!fitted.current && span) {
@@ -301,10 +326,10 @@ function Board() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [board, placed, ready, pictures])
 
-  const add = useCallback(
+  const add = (
     (blockId: string) => {
       const entry = entryOf(blockId)
-      const target = chosenPage ?? board?.pages[0]
+      const target = chosenPage?.kind === "site" ? chosenPage : board?.pages.find(({ kind }) => kind === "site")
       if (!entry || !target) return
       const section = newSection(target, entry)
       change(target.id, (sections) => {
@@ -314,9 +339,17 @@ function Board() {
       })
       setSelection({ pageId: target.id, sectionId: section.id, frame: selection?.frame ?? frameKey(board!.frames.find(({ pageId }) => pageId === target.id) ?? board!.frames[0]) })
       setAdding(false)
-    },
-    [board, change, chosenPage, selection]
+    }
   )
+  // A screen comes onto the board as a page of its own, beside the others.
+  const addScreen = (screenId: string) => {
+    const screen = screenOf(screenId)
+    if (!board || !screen) return
+    const page = appPage(nextPageId(board, screen.id), screen)
+    const themeList: Theme[] = themes === "both" ? ["day", "night"] : [themes]
+    show({ ...board, pages: [...board.pages, page], frames: [...board.frames, ...framesFor([page], themeList)] })
+    setAdding(false)
+  }
   const move = (by: number) => {
     if (!selection) return
     change(selection.pageId, (sections) => {
@@ -336,25 +369,32 @@ function Board() {
       return [...sections.slice(0, at), copy, ...sections.slice(at)]
     })
   }
-  const remove = useCallback(() => {
+  const remove = () => {
     if (!selection) return
-    change(selection.pageId, (sections) => sections.filter(({ id }) => id !== selection.sectionId))
+    if (selection.sectionId) change(selection.pageId, (sections) => sections.filter(({ id }) => id !== selection.sectionId))
+    else if (board && board.pages.length > 1) show({ ...board, pages: board.pages.filter(({ id }) => id !== selection.pageId), frames: board.frames.filter(({ pageId }) => pageId !== selection.pageId) })
+    else return
     setSelection(null)
-  }, [change, selection])
-  const canCompare = !!chosenEntry && chosenEntry.looks.length > 1
-  const keep = useCallback(
+  }
+  const setPage = useCallback((pageId: string, next: Partial<BoardPage>) => {
+    setBoard((current) => current && { ...current, pages: current.pages.map((item) => (item.id === pageId ? { ...item, ...next } : item)) })
+  }, [])
+  // What Compare sets side by side: a section's looks, or a screen's states.
+  const choices = chosenScreen ? chosenScreen.states : (chosenEntry?.looks ?? [])
+  const canCompare = choices.length > 1
+  const keep = (
     (index: number) => {
-      const look = chosenEntry?.looks[index]
-      if (!selection || !look) return
-      patch(selection.pageId, selection.sectionId, { look: look.key })
+      const choice = choices[index]
+      if (!selection || !choice) return
+      if (chosenScreen) setPage(selection.pageId, { state: choice.key })
+      else patch(selection.pageId, selection.sectionId, { look: choice.key })
       setComparing(false)
-    },
-    [chosenEntry, patch, selection]
+    }
   )
 
   // One keymap for the board and its frames.
   const busy = adding || starting || loading
-  const run = useCallback(
+  const run = (
     (key: CanvasKey) => {
       const command = commandOf(key, comparing)
       if (!command) return false
@@ -368,19 +408,23 @@ function Board() {
         else setSelection(null)
       } else if (command === "compare" && canCompare) setComparing(true)
       else if (command === "remove") remove()
-      else if (command.startsWith("pick-")) keep("abcd".indexOf(command.slice(-1)))
+      else if (command.startsWith("pick-")) keep("abcdef".indexOf(command.slice(-1)))
       else return false
       return true
-    },
-    [busy, canCompare, comparing, editing, keep, remove]
+    }
   )
+  // The listeners below stay put and always call the newest run.
+  const latest = useRef(run)
+  useEffect(() => {
+    latest.current = run
+  })
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (run(keyOf(event))) event.preventDefault()
+      if (latest.current(keyOf(event))) event.preventDefault()
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
-  }, [run])
+  }, [])
 
   const pan = useCallback((dx: number, dy: number, zoom: boolean, x: number, y: number) => {
     setView((current) => {
@@ -396,17 +440,21 @@ function Board() {
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || !isCanvasMessage(event.data)) return
+      const message = event.data as FromFrame
+      // A key pressed in any frame, a compared one too, is the board's.
+      if (message.type === "canvas-key") {
+        latest.current(message.key)
+        return
+      }
       const key = Object.keys(frames.current).find((name) => frames.current[name]?.contentWindow === event.source)
       if (!key) return
-      const message = event.data as FromFrame
       if (message.type === "canvas-ready") setReady((current) => ({ ...current, [key]: true }))
       else if (message.type === "canvas-layout") setLayouts((current) => ({ ...current, [key]: { height: message.height, sections: message.sections } }))
       else if (message.type === "canvas-editing") setEditing(message.on ? key : null)
       else if (message.type === "canvas-commit") {
         const pageId = placed.find((item) => item.key === key)?.frame.pageId
         if (pageId) change(pageId, (sections) => sections.map((item) => (item.id === message.sectionId ? { ...item, contentOverrides: { ...item.contentOverrides, [message.path]: message.value } } : item)))
-      } else if (message.type === "canvas-key") run(message.key)
-      else if (message.type === "canvas-wheel") {
+      } else if (message.type === "canvas-wheel") {
         const rect = frames.current[key]?.getBoundingClientRect()
         const base = area.current?.getBoundingClientRect()
         if (rect && base) pan(message.dx, message.dy, message.zoom, rect.left - base.left + message.x * view.zoom, rect.top - base.top + message.y * view.zoom)
@@ -414,7 +462,7 @@ function Board() {
     }
     window.addEventListener("message", onMessage)
     return () => window.removeEventListener("message", onMessage)
-  }, [change, pan, placed, run, view.zoom])
+  }, [change, pan, placed, view.zoom])
 
   // The wheel moves the board; with Ctrl or Cmd it zooms about the pointer.
   useEffect(() => {
@@ -431,24 +479,10 @@ function Board() {
 
   const grab = useRef<{ x: number; y: number } | null>(null)
 
-  // Sets the board's frames. A frame that goes takes what it last said
-  // with it, so one that comes back starts clean and never shows boxes
-  // from before.
-  const show = (next: BoardData) => {
-    const keys = new Set(next.frames.map(frameKey))
-    const kept = <T,>(current: Record<string, T>) => Object.fromEntries(Object.entries(current).filter(([key]) => keys.has(key) && board?.frames.some((frame) => frameKey(frame) === key)))
-    setReady(kept)
-    setLayouts(kept)
-    setEditing(null)
-    setDrag(null)
-    setBoard(next)
-    fitted.current = false
-  }
-
   const setThemes = (next: string) => {
     if (!board) return
     const list: Theme[] = next === "both" ? ["day", "night"] : [next === "night" ? "night" : "day"]
-    show({ ...board, frames: framesFor(board.pages.map(({ id }) => id), list) })
+    show({ ...board, frames: framesFor(board.pages, list) })
   }
   const start = (packId: string, starterId: string) => {
     const pack = packOf(packId)
@@ -458,7 +492,7 @@ function Board() {
     setStarting(false)
   }
   const load = () => {
-    const parsed = parseBoard(pasted, manifest, packs)
+    const parsed = parseBoard(pasted, manifest, packs, screens)
     if (!parsed.ok) return setProblems(parsed.errors)
     show(parsed.board)
     setSelection(null)
@@ -469,7 +503,7 @@ function Board() {
   }
   const copy = async (what: "board" | "guide") => {
     if (!board) return
-    await navigator.clipboard.writeText(what === "board" ? serializeBoard(board) : boardGuide(manifest, packs, version))
+    await navigator.clipboard.writeText(what === "board" ? serializeBoard(board) : boardGuide(manifest, packs, version, screens))
     setCopied(what)
     window.setTimeout(() => setCopied(null), 1500)
   }
@@ -489,6 +523,7 @@ function Board() {
   const index = chosenPage && chosen ? chosenPage.sections.indexOf(chosen) : -1
   const look = chosen && chosenEntry ? lookOf(chosenEntry, chosen.look) : undefined
   const groups = [...new Set(manifest.map(({ group }) => group ?? "More"))]
+  const screenGroups = [...new Set(screens.map(({ group }) => group))]
 
   if (!started) return <div className="h-dvh bg-muted" />
 
@@ -529,13 +564,14 @@ function Board() {
                   layout={layouts[key]}
                   selected={selection?.pageId === frame.pageId ? selection.sectionId : undefined}
                   editing={editing === key}
+                  whole={shown.kind === "app" && selection?.pageId === frame.pageId}
                   drop={drag && drag.pageId === frame.pageId ? drag.index : null}
                   register={(name, el) => {
                     frames.current[name] = el
                   }}
                   onSelect={(sectionId) => {
                     post(editing ? frames.current[editing] : null, { type: "canvas-edit-stop" })
-                    setSelection(sectionId ? { pageId: frame.pageId, sectionId, frame: key } : null)
+                    setSelection(sectionId !== null ? { pageId: frame.pageId, sectionId, frame: key } : null)
                   }}
                   onEdit={(px, py) => {
                     frames.current[key]?.contentWindow?.focus()
@@ -570,8 +606,8 @@ function Board() {
           return (
             <div key={key} className="pointer-events-none absolute flex gap-1.5 overflow-hidden whitespace-nowrap" style={{ left: view.x + x * view.zoom, top: view.y - 24, width: frame.width * view.zoom }}>
               {shown?.letter && <Text variant="strong">{shown.letter}</Text>}
-              {board.pages.length > 1 && <Text variant="strong">{shown?.name}</Text>}
-              <Text variant="strong">{frame.width === 390 ? "Phone" : frame.width}</Text>
+              {board.pages.length > 1 && frame.width * view.zoom > 200 && <Text variant="strong" className="shrink-0">{shown?.name}</Text>}
+              <Text variant="strong" className="shrink-0">{widthName(frame.width)}</Text>
               <Text variant="muted" className="truncate">{frame.theme === "night" ? "Night" : "Day"}</Text>
             </div>
           )
@@ -646,6 +682,56 @@ function Board() {
           </DropdownMenu>
         </div>
       )}
+      {/* The bar on a chosen app page: its screen and the state it is in. */}
+      {selection && chosenPage && chosenScreen && anchor && !comparing && (
+        <div
+          ref={(el) => {
+            if (el && el.offsetWidth !== barWidth) setBarWidth(el.offsetWidth)
+          }}
+          className="absolute flex h-9 w-max items-center gap-1 rounded-xl bg-popover px-1.5 whitespace-nowrap shadow-paper"
+          style={{ left: `max(12px, min(${view.x + anchor.x * view.zoom}px, calc(100% - ${barWidth + 12}px)))`, top: Math.max(56, view.y - 76) }}
+          onPointerDown={(event) => event.stopPropagation()}
+        >
+          <Select
+            value={chosenScreen.id}
+            onValueChange={(next) => {
+              const screen = screenOf(String(next))
+              if (screen) setPage(selection.pageId, { screen: screen.id, state: screen.states[0].key, name: screen.name })
+            }}
+          >
+            <SelectTrigger size="sm" aria-label="Screen">
+              <SelectValue>{chosenScreen.name}</SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              {screens.map((item) => (
+                <SelectItem key={item.id} value={item.id}>{item.name}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {chosenScreen.states.length > 1 && (
+            <Select value={chosenPage.state} onValueChange={(next) => next && setPage(selection.pageId, { state: String(next) })}>
+              <SelectTrigger size="sm" aria-label="State">
+                <SelectValue>{chosenScreen.states.find(({ key }) => key === chosenPage.state)?.label}</SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                {chosenScreen.states.map((item) => (
+                  <SelectItem key={item.key} value={item.key}>{item.label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
+          {canCompare && (
+            <Button variant="ghost" size="sm" onClick={() => setComparing(true)}>
+              Compare <Kbd>C</Kbd>
+            </Button>
+          )}
+          {board && board.pages.length > 1 && (
+            <Button variant="ghost" size="icon-sm" aria-label="Remove the page" onClick={remove}>
+              <TrashIcon />
+            </Button>
+          )}
+        </div>
+      )}
       <input
         ref={file}
         type="file"
@@ -664,7 +750,7 @@ function Board() {
           <PlusIcon data-icon="inline-start" /> Add <Kbd>⌘K</Kbd>
         </Button>
         <Button variant="ghost" disabled={!canCompare} onClick={() => setComparing(true)}>
-          Compare looks <Kbd>C</Kbd>
+          {chosenScreen ? "Compare states" : "Compare looks"} <Kbd>C</Kbd>
         </Button>
         <SegmentedControl value={themes} onValueChange={setThemes} aria-label="Day and Night">
           <SegmentedControlItem value="day">Day</SegmentedControlItem>
@@ -687,14 +773,15 @@ function Board() {
 
       {/* Compare looks: the chosen section in each of its looks, the same
           words in each, lettered. A letter keeps that look. */}
-      {comparing && chosen && chosenEntry && chosenPage && (
+      {comparing && chosenPage && (chosenScreen || (chosen && chosenEntry)) && (
         <div className="absolute inset-0 z-40 flex flex-col gap-6 overflow-auto bg-background p-6 pt-4" onPointerDown={(event) => event.stopPropagation()}>
           <div className="flex flex-wrap items-center gap-3">
-            <Text variant="strong">{chosenEntry.name}, {chosenEntry.looks.length} looks</Text>
+            <Text variant="strong">{chosenScreen ? `${chosenScreen.name}, ${choices.length} states` : `${chosenEntry?.name}, ${choices.length} looks`}</Text>
             <Text variant="muted">Press a letter to keep one.</Text>
             <div className="ml-auto flex items-center gap-2">
-              <SegmentedControl value={String(compare.width)} onValueChange={(next) => setCompare((current) => ({ ...current, width: next === "390" ? 390 : 1440 }))} aria-label="Width">
+              <SegmentedControl value={String(compare.width)} onValueChange={(next) => setCompare((current) => ({ ...current, width: next === "390" ? 390 : next === "1024" ? 1024 : 1440 }))} aria-label="Width">
                 <SegmentedControlItem value="1440">1440</SegmentedControlItem>
+                {chosenScreen && <SegmentedControlItem value="1024">1024</SegmentedControlItem>}
                 <SegmentedControlItem value="390">Phone</SegmentedControlItem>
               </SegmentedControl>
               <SegmentedControl value={compare.theme} onValueChange={(next) => setCompare((current) => ({ ...current, theme: next === "night" ? "night" : "day" }))} aria-label="Theme">
@@ -707,14 +794,20 @@ function Board() {
             </div>
           </div>
           <div className="flex flex-wrap items-start gap-4">
-            {chosenEntry.looks.map((item, i) => {
-              const size = compare.width === 390 ? 300 : Math.max(360, Math.min(720, (window.innerWidth - 50 - 16 * (chosenEntry.looks.length - 1)) / chosenEntry.looks.length - 2))
-              const current = item.key === chosen.look
+            {choices.map((item, i) => {
+              const width = !chosenScreen && compare.width === 1024 ? 1440 : compare.width
+              const across = chosenScreen ? Math.min(choices.length, 3) : choices.length
+              const size = width === 390 ? 300 : Math.max(360, Math.min(720, (window.innerWidth - 50 - 16 * (across - 1)) / across - 2))
+              const current = item.key === (chosenScreen ? chosenPage.state : chosen?.look)
               return (
                 <div key={item.key} className={cn("flex flex-col overflow-hidden rounded-xl border bg-card", current ? "border-ring" : "border-(--raised-edge)")}>
-                  <LookFrame page={drawn(chosenPage, pictures)} sectionId={chosen.id} look={item.key} width={compare.width} theme={compare.theme} size={size} />
+                  {chosenScreen ? (
+                    <LookFrame page={{ ...chosenPage, state: item.key }} width={width} theme={compare.theme} size={size} />
+                  ) : (
+                    <LookFrame page={drawn(chosenPage, pictures)} sectionId={chosen?.id} look={item.key} width={width} theme={compare.theme} size={size} />
+                  )}
                   <div className="flex items-center gap-2 border-t p-3">
-                    <Kbd>{"ABCD"[i]}</Kbd>
+                    {i < 6 && <Kbd>{"ABCDEF"[i]}</Kbd>}
                     <Text className="min-w-0 flex-1 truncate">{item.label}</Text>
                     <Button variant={current ? "default" : "outline"} onClick={() => keep(i)}>{current ? "Kept" : "Keep"}</Button>
                   </div>
@@ -725,12 +818,12 @@ function Board() {
         </div>
       )}
 
-      <CommandDialog size="lg" open={adding} onOpenChange={setAdding} title="Add a block" description="Search the blocks and add one under the chosen section.">
+      <CommandDialog size="lg" open={adding} onOpenChange={setAdding} title="Add a block" description="Search the blocks and screens. A block goes under the chosen section, a screen becomes a page of its own.">
         <Command>
-          <CommandInput placeholder="Add a block" />
+          <CommandInput placeholder="Add a block or a screen" />
           <CommandList>
-            <CommandEmpty>No block by that name.</CommandEmpty>
-            {groups.map((group) => (
+            <CommandEmpty>Nothing by that name.</CommandEmpty>
+            {board?.pages.some(({ kind }) => kind === "site") && groups.map((group) => (
               <CommandGroup key={group} heading={group}>
                 {manifest
                   .filter((entry) => (entry.group ?? "More") === group)
@@ -738,6 +831,18 @@ function Board() {
                     <CommandItem key={entry.id} value={`${entry.name} ${entry.id}`} onSelect={() => add(entry.id)}>
                       <span>{entry.name}</span>
                       {entry.looks.length > 1 && <span className="ml-auto text-xs text-muted-foreground">{entry.looks.length} looks</span>}
+                    </CommandItem>
+                  ))}
+              </CommandGroup>
+            ))}
+            {screenGroups.map((group) => (
+              <CommandGroup key={group} heading={`App screens: ${group}`}>
+                {screens
+                  .filter((screen) => screen.group === group)
+                  .map((screen) => (
+                    <CommandItem key={screen.id} value={`${screen.name} ${screen.id} app screen`} onSelect={() => addScreen(screen.id)}>
+                      <span>{screen.name}</span>
+                      <span className="ml-auto text-xs text-muted-foreground">{screen.states.length > 1 ? `${screen.states.length} states` : "A page of its own"}</span>
                     </CommandItem>
                   ))}
               </CommandGroup>
@@ -762,6 +867,26 @@ function Board() {
               </div>
             </div>
           ))}
+          <div className="flex flex-col gap-2">
+            <Text variant="eyebrow">App</Text>
+            <div className="flex flex-wrap gap-2">
+              {screens
+                .filter(({ group }) => group === "Starters")
+                .map((screen) => (
+                  <Button
+                    key={screen.id}
+                    variant="outline"
+                    onClick={() => {
+                      show(boardFromScreen(screen, version))
+                      setSelection(null)
+                      setStarting(false)
+                    }}
+                  >
+                    {screen.name}
+                  </Button>
+                ))}
+            </div>
+          </div>
           <DialogFooter>
             <Button variant="ghost" onClick={() => setLoading(true)}>Load board JSON</Button>
           </DialogFooter>

@@ -10,6 +10,7 @@ import {
   InboxIcon,
   SearchIcon,
   SettingsIcon,
+  TriangleAlertIcon,
   UsersIcon,
   type IconComponent,
 } from "@/components/icons"
@@ -20,6 +21,7 @@ import { Button } from "@/components/ui/button"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
 import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
+import { ErrorState, ErrorStateContent, ErrorStateDescription, ErrorStateHeader, ErrorStateMedia, ErrorStateTitle } from "@/components/ui/error-state"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { FilterAdd, FilterBar, FilterChip, FilterClear, FilterOptions } from "@/components/ui/filter-bar"
 import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
@@ -34,12 +36,19 @@ import { SearchInput } from "@/components/ui/search-input"
 // framed Data Table, which pages its rows. A row opens the record in the
 // right panel, so the list stays where it was. On a phone the rows become a
 // list and the filters fold into one button.
+//
+// state shows the page under strain, to check before it ships: "long" (twice
+// the rows, names and owners two and a half times as long, large numbers),
+// "empty" (no project yet), "error" (the list did not load) and "open" (a
+// row open in the right panel).
+
+type StarterListState = "demo" | "long" | "empty" | "error" | "open"
 
 type Status = "Active" | "Paused" | "Done"
 
 type Project = { id: string; name: string; owner: string; status: Status; updated: string; items: number }
 
-const projects: Project[] = [
+const demoProjects: Project[] = [
   { id: "P-101", name: "Website refresh", owner: "Ana Vieira", status: "Active", updated: "2026-12-04", items: 24 },
   { id: "P-102", name: "Spring campaign", owner: "Miguel Costa", status: "Active", updated: "2026-12-04", items: 18 },
   { id: "P-103", name: "Support handbook", owner: "Luísa Brito", status: "Paused", updated: "2026-12-03", items: 9 },
@@ -53,6 +62,13 @@ const projects: Project[] = [
   { id: "P-111", name: "Hiring round", owner: "João Freitas", status: "Active", updated: "2026-11-25", items: 11 },
   { id: "P-112", name: "Survey results", owner: "Vasco Reis", status: "Done", updated: "2026-11-24", items: 8 },
 ]
+
+const longProjects: Project[] = [...demoProjects, ...demoProjects.map((project) => ({ ...project, id: `${project.id}-2` }))].map((project) => ({
+  ...project,
+  name: `${project.name} for the northern region, second half of the year, revised`,
+  owner: `${project.owner} de Albuquerque e Vasconcelos`,
+  items: project.items * 1234,
+}))
 
 const tones: Record<Status, "success" | "warning" | "neutral"> = {
   Active: "success",
@@ -125,11 +141,12 @@ function matches(project: Project, filters: Filter[], search: string) {
   })
 }
 
-function StarterListBlock() {
-  const [filters, setFilters] = React.useState<Filter[]>([{ field: "Status", value: "Active" }])
+function Screen({ state }: { state: StarterListState }) {
+  const projects = state === "long" ? longProjects : state === "empty" ? [] : demoProjects
+  const [filters, setFilters] = React.useState<Filter[]>(state === "demo" || state === "open" ? [{ field: "Status", value: "Active" }] : [])
   const [search, setSearch] = React.useState("")
   const [view, setView] = React.useState<View>("all")
-  const [openId, setOpenId] = React.useState<string | null>(null)
+  const [openId, setOpenId] = React.useState<string | null>(state === "open" ? "P-101" : null)
   const addFilter = React.useRef<HTMLButtonElement>(null)
   const currentView = views.find((each) => each.value === view) ?? views[0]
   const inView = projects.filter((project) => currentView.shows(project))
@@ -228,6 +245,20 @@ function StarterListBlock() {
         }
       }
     >
+      {state === "error" ? (
+        <ErrorState>
+          <ErrorStateHeader>
+            <ErrorStateMedia>
+              <TriangleAlertIcon />
+            </ErrorStateMedia>
+            <ErrorStateTitle>Projects did not load</ErrorStateTitle>
+            <ErrorStateDescription>Nothing is lost. Check the connection and try again.</ErrorStateDescription>
+          </ErrorStateHeader>
+          <ErrorStateContent>
+            <Button variant="outline">Try again</Button>
+          </ErrorStateContent>
+        </ErrorState>
+      ) : (
       <DataTable
         id="starter-list-table"
         columns={columns}
@@ -286,17 +317,21 @@ function StarterListBlock() {
         empty={
           <Empty className="py-10">
             <EmptyHeader>
-              <EmptyMedia>
-                <SearchIcon />
-              </EmptyMedia>
-              <EmptyTitle>No project matches</EmptyTitle>
-              <EmptyDescription>Try another name, or clear the filters.</EmptyDescription>
+              <EmptyMedia>{projects.length ? <SearchIcon /> : <FolderIcon />}</EmptyMedia>
+              <EmptyTitle>{projects.length ? "No project matches" : "No projects yet"}</EmptyTitle>
+              <EmptyDescription>{projects.length ? "Try another name, or clear the filters." : "New project starts the first one."}</EmptyDescription>
             </EmptyHeader>
           </Empty>
         }
       />
+      )}
     </AppShell>
   )
+}
+
+// A change of state starts the screen again, so each state opens as itself.
+function StarterListBlock({ state = "demo" }: { state?: StarterListState }) {
+  return <Screen key={state} state={state} />
 }
 
 export { StarterListBlock }

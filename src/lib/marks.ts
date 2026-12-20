@@ -194,6 +194,11 @@ const fuller = (kind: MarkKind, pages: string[]): Mark[] =>
 const looks = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-20", release: "4.4.0" }))
 
+// 4.5.0: states that show the List and Overview starters under strain,
+// 20 Dec 2026.
+const strain = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-20", release: "4.5.0" }))
+
 const marks: Mark[] = [
   // The 3.0.0 cleanup: Questionnaire becomes a block, Slide to Confirm a
   // Motion study, Popup is Inline Select; Slider takes the range gap,
@@ -362,6 +367,7 @@ const marks: Mark[] = [
   ...taste("updated", ["patterns/rules"]),
   ...fuller("updated", ["blocks/editorial-page", "library/screen-stage"]),
   ...looks("updated", ["blocks/editorial-page"]),
+  ...strain("updated", ["blocks/starter-list", "blocks/starter-overview"]),
 ]
 
 

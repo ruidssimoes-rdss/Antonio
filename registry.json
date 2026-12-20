@@ -3262,6 +3262,7 @@
         "@antonio/description-list",
         "@antonio/dropdown-menu",
         "@antonio/empty",
+        "@antonio/error-state",
         "@antonio/filter-bar",
         "@antonio/page-header",
         "@antonio/search-input"
@@ -3337,10 +3338,13 @@
         "@antonio/app-shell",
         "@antonio/badge",
         "@antonio/breadcrumb",
+        "@antonio/button",
         "@antonio/card",
         "@antonio/chart",
         "@antonio/data-table",
         "@antonio/dropdown-menu",
+        "@antonio/empty",
+        "@antonio/error-state",
         "@antonio/link",
         "@antonio/page-header",
         "@antonio/stat-card"

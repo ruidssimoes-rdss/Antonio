@@ -2,6 +2,19 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 4.5.0
+
+20 December 2026
+
+### New
+
+- **Canvas, app screens**: a board now takes app screens as well as site pages. Start from a starter, or add any app block with `⌘K` as a page of its own, at `1440px`, `1024px` and phone width, in Day, Night or both. A chosen page swaps its screen and its state from the bar, and Compare sets every state of a screen side by side to keep one by its letter. A board's JSON takes pages of kind `app`, and the guide for an assistant lists every screen and its states.
+
+### Updated
+
+- **List starter**: `state` shows the page under strain. `long` doubles the rows and makes names and owners two and a half times as long, `empty` is a workspace with no project yet, `error` is the list that did not load, `open` has a row open in the right panel.
+- **Overview starter**: `state` takes `long`, `empty` and `error` the same way: long labels and figures in the millions, a new workspace with nothing to chart, and the overview that did not load.
+
 ## 4.4.0
 
 20 December 2026

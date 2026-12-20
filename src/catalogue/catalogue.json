@@ -1451,6 +1451,10 @@
     },
     {
      "kind": "block",
+     "slug": "starter-overview"
+    },
+    {
+     "kind": "block",
      "slug": "sign-in"
     },
     {
@@ -3228,6 +3232,10 @@
     },
     {
      "kind": "block",
+     "slug": "starter-overview"
+    },
+    {
+     "kind": "block",
      "slug": "table-with-filters"
     },
     {
@@ -3270,6 +3278,7 @@
     "site/patterns/first-run",
     "site/patterns/list",
     "site/patterns/no-results",
+    "site/patterns/overview",
     "site/shell"
    ],
    "requiresTokens": [
@@ -3330,6 +3339,14 @@
    "usedIn": [
     {
      "kind": "block",
+     "slug": "starter-list"
+    },
+    {
+     "kind": "block",
+     "slug": "starter-overview"
+    },
+    {
+     "kind": "block",
      "slug": "empty-states"
     },
     {
@@ -3342,7 +3359,9 @@
     "finance-app/invoices/[invoiceRef]/link",
     "site/patterns/error",
     "site/patterns/first-run",
-    "site/patterns/no-results"
+    "site/patterns/list",
+    "site/patterns/no-results",
+    "site/patterns/overview"
    ],
    "requiresTokens": [
     "--text-page-title",
@@ -10658,6 +10677,10 @@
     },
     {
      "kind": "piece",
+     "slug": "error-state"
+    },
+    {
+     "kind": "piece",
      "slug": "filter-bar"
     },
     {
@@ -10860,6 +10883,10 @@
     },
     {
      "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
      "slug": "card"
     },
     {
@@ -10873,6 +10900,14 @@
     {
      "kind": "piece",
      "slug": "menu"
+    },
+    {
+     "kind": "piece",
+     "slug": "empty"
+    },
+    {
+     "kind": "piece",
+     "slug": "error-state"
     },
     {
      "kind": "piece",

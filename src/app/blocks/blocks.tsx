@@ -122,6 +122,13 @@ const blocks: Block[] = [
     description: "A bare list page to start an app from.",
     file: "src/components/blocks/starter-list.tsx",
     Block: StarterListBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "demo", label: "Demo" },
+      { value: "long", label: "Long" },
+      { value: "empty", label: "Empty" },
+      { value: "error", label: "Error" },
+      { value: "open", label: "Row open" },
+    ],
     use: [
       "Parts: The trail in the top strip, one action in the top row, Search and filters on the list's toolbar, the framed Data Table, a row opening the right panel.",
       "The first list in a new app: rename the record and swap the columns, keep the arrangement.",
@@ -164,6 +171,12 @@ const blocks: Block[] = [
     description: "A bare first page to start an app from.",
     file: "src/components/blocks/starter-overview.tsx",
     Block: StarterOverviewBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "demo", label: "Demo" },
+      { value: "long", label: "Long" },
+      { value: "empty", label: "Empty" },
+      { value: "error", label: "Error" },
+    ],
     use: [
       "Parts: Metric tabs, the chosen metric per day in a section, the latest records in a framed table, the period in the trail's switcher.",
       "The page an app opens on: a few numbers, how one moved, what changed last.",
