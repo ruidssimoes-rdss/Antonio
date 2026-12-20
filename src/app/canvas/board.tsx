@@ -58,13 +58,14 @@ const shortcuts = [
 ] as const
 const widthName = (width: number) => (width === 390 ? "Phone" : String(width))
 const frameKey = ({ pageId, width, theme }: BoardFrame) => `${pageId}:${width}:${theme}`
-// The board's mat: a tone under the page's own, so a Day frame and a Night
-// one both stand off it. The tool's bars are another material again:
-// frosted, with a hairline edge, over whatever passes beneath.
-const mat = "bg-[color-mix(in_oklab,var(--background),var(--foreground)_7%)]"
+// The board's mat: a tone under the page's own, greyer in Day and deeper
+// in Night, so a Day frame and a Night one both stand off it. The tool's bars are another material again:
+// frosted, lifted by the paper shadow in Day and by its lighter fill in
+// Night, over whatever passes beneath.
+const mat = "bg-[color-mix(in_oklab,var(--background),var(--foreground)_7%)] dark:bg-[color-mix(in_oklab,var(--background),black_45%)]"
 // A picker inside a bar: no box of its own at rest, a quiet fill under the pointer.
 const quiet = "border-transparent bg-transparent hover:bg-accent dark:bg-transparent dark:hover:bg-accent"
-const chrome = "border border-border bg-popover/85 shadow-paper backdrop-blur-md"
+const chrome = "bg-popover/85 shadow-paper backdrop-blur-md"
 // A click on the board takes the keys back from whatever button had them.
 // Never from a dialog or a field: what opened a moment ago keeps the keys.
 const release = () => {
@@ -220,10 +221,11 @@ function FrameView({
   const plus = hover !== null ? (lit ?? chosen) : active ? chosen : undefined
 
   return (
-    // The frame's lift is drawn against the zoom, so it stands off the mat
-    // the same at any size. Only the page is clipped to the corners: notes
+    // The frame's lift is the paper shadow on a sheet drawn against the
+    // zoom, so it stands off the mat the same at any size. Only the page is clipped to the corners: notes
     // and the plus may reach past the frame's edge.
-    <div className="absolute top-0 bg-background outline outline-border" style={{ left: x, width: frame.width, height, borderRadius: 10 / zoom, outlineWidth: 1 / zoom, boxShadow: `0 ${1 / zoom}px ${2 / zoom}px rgb(0 0 0 / 6%), 0 ${8 / zoom}px ${24 / zoom}px rgb(0 0 0 / 8%)` }}>
+    <div className="absolute top-0 bg-background outline outline-border" style={{ left: x, width: frame.width, height, borderRadius: 10 / zoom, outlineWidth: 1 / zoom }}>
+      <div aria-hidden className="pointer-events-none absolute top-0 left-0 -z-10 origin-top-left rounded-lg shadow-paper" style={{ width: frame.width * zoom, height: height * zoom, transform: `scale(${1 / zoom})` }} />
       <iframe
         ref={hold}
         src="/canvas/frame"
@@ -1126,7 +1128,7 @@ function Board() {
                 <button
                   type="button"
                   aria-label="Change the page's note"
-                  className={cn("pointer-events-auto flex flex-col gap-1 rounded-xl p-3 text-start hover:border-cobalt-border", chrome)}
+                  className={cn("pointer-events-auto flex flex-col gap-1 rounded-xl p-3 text-start hover:bg-popover", chrome)}
                   onPointerDown={(event) => event.stopPropagation()}
                   onClick={(event) => {
                     settle(event)
@@ -1518,7 +1520,7 @@ function Board() {
               const size = width === 390 ? 300 : Math.max(360, Math.min(720, (windowWidth - 50 - 16 * (across - 1)) / across - 2))
               const current = item.key === (chosenScreen ? chosenPage.state : chosen?.look)
               return (
-                <div key={item.key} className={cn("flex flex-col overflow-hidden rounded-xl border bg-card shadow-paper", current ? "border-ring" : "border-(--raised-edge)")}>
+                <div key={item.key} className={cn("flex flex-col overflow-hidden rounded-xl border bg-card", current ? "border-ring" : "border-(--raised-edge)")}>
                   {chosenScreen ? (
                     <LookFrame page={{ ...chosenPage, state: item.key }} width={width} theme={compare.theme} size={size} />
                   ) : (
