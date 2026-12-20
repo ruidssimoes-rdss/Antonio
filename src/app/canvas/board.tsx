@@ -16,12 +16,13 @@ import { Text } from "@/components/ui/text"
 import { Textarea } from "@/components/ui/textarea"
 import { entryOf, manifest, packOf, packs } from "@/canvas"
 import { appPage, boardFromScreen, boardFromStarter, framesFor, newSection, nextPageId, parseBoard, serializeBoard, type Board as BoardData, type BoardFrame, type BoardPage, type BoardSection, type Theme } from "@/canvas/board"
-import { boardGuide } from "@/canvas/guide"
 import { commandOf, keyOf, type CanvasKey } from "@/canvas/keymap"
 import { lookOf, type Spacing } from "@/canvas/manifest"
 import { isCanvasMessage, type Box, type FromFrame, type ToFrame } from "@/canvas/messages"
 import { isLocal, keepPicture, showPicture } from "@/canvas/pictures"
 import { screenOf, screens } from "@/canvas/screens"
+import { sharedBoard, shareLink } from "@/canvas/share"
+import { handover, pickSheet } from "@/canvas/sheet"
 import { version } from "../../../package.json"
 
 // Canvas: a board for laying out pages with António's own blocks. Each
@@ -223,7 +224,8 @@ function Board() {
   const [loading, setLoading] = useState(false)
   const [pasted, setPasted] = useState("")
   const [problems, setProblems] = useState<string[]>([])
-  const [copied, setCopied] = useState<"board" | "guide" | null>(null)
+  const [copied, setCopied] = useState<"board" | "link" | "sheet" | "handover" | "large" | null>(null)
+  const boardFile = useRef<HTMLInputElement>(null)
   const [pictures, setPictures] = useState<Record<string, string | undefined>>({})
   const frames = useRef<Record<string, HTMLIFrameElement | null>>({})
   const area = useRef<HTMLDivElement>(null)
@@ -234,14 +236,21 @@ function Board() {
   // The board last worked on in this browser, or the picker of pages to
   // start from: a board is never blank.
   useEffect(() => {
-    const kept = window.localStorage.getItem(saved)
-    const parsed = kept ? parseBoard(kept, manifest, packs, screens) : null
-    // Read once from this browser after the page wakes.
-    /* eslint-disable react-hooks/set-state-in-effect */
-    if (parsed?.ok) setBoard(parsed.board)
-    else setStarting(true)
-    setStarted(true)
-    /* eslint-enable react-hooks/set-state-in-effect */
+    let live = true
+    // A board in the link wins; then the one kept in this browser.
+    sharedBoard(window.location.hash).then((shared) => {
+      if (!live) return
+      const linked = shared ? parseBoard(shared, manifest, packs, screens) : null
+      const kept = window.localStorage.getItem(saved)
+      const parsed = linked?.ok ? linked : kept ? parseBoard(kept, manifest, packs, screens) : null
+      if (parsed?.ok) setBoard(parsed.board)
+      else setStarting(true)
+      if (linked?.ok) window.history.replaceState(null, "", window.location.pathname)
+      setStarted(true)
+    })
+    return () => {
+      live = false
+    }
   }, [])
   useEffect(() => {
     if (board) window.localStorage.setItem(saved, serializeBoard(board))
@@ -501,11 +510,35 @@ function Board() {
     setPasted("")
     setProblems([])
   }
-  const copy = async (what: "board" | "guide") => {
+  const copy = async (what: "board" | "link" | "sheet" | "handover") => {
     if (!board) return
-    await navigator.clipboard.writeText(what === "board" ? serializeBoard(board) : boardGuide(manifest, packs, version, screens))
-    setCopied(what)
-    window.setTimeout(() => setCopied(null), 1500)
+    const text = serializeBoard(board)
+    const out = what === "board" ? text : what === "sheet" ? pickSheet(board, manifest, screens) : what === "handover" ? handover(board, text, manifest, packs, screens) : await shareLink(text, window.location.href)
+    if (out) await navigator.clipboard.writeText(out)
+    setCopied(out ? what : "large")
+    window.setTimeout(() => setCopied(null), out ? 1500 : 4000)
+  }
+  const save = () => {
+    if (!board) return
+    const link = document.createElement("a")
+    link.href = URL.createObjectURL(new Blob([serializeBoard(board)], { type: "application/json" }))
+    link.download = `${board.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "board"}.board.json`
+    link.click()
+    URL.revokeObjectURL(link.href)
+  }
+  const open = async (picked?: File) => {
+    if (!picked) return
+    const parsed = parseBoard(await picked.text(), manifest, packs, screens)
+    if (parsed.ok) {
+      show(parsed.board)
+      setSelection(null)
+      setStarting(false)
+    } else {
+      // What is wrong shows where a pasted board's problems do.
+      setPasted(await picked.text())
+      setProblems(parsed.errors)
+      setLoading(true)
+    }
   }
 
   const picture = chosenEntry?.editableFields.find((field) => field.kind === "image")
@@ -744,6 +777,18 @@ function Board() {
         }}
       />
 
+      <input
+        ref={boardFile}
+        type="file"
+        accept="application/json,.json"
+        className="hidden"
+        onChange={(event) => {
+          const picked = event.target.files?.[0]
+          event.target.value = ""
+          open(picked)
+        }}
+      />
+
       {/* The dock: four actions and the zoom. */}
       <div className="absolute bottom-4 left-1/2 flex h-11 -translate-x-1/2 items-center gap-1 rounded-xl bg-popover px-2 whitespace-nowrap shadow-paper" onPointerDown={(event) => event.stopPropagation()}>
         <Button variant="ghost" onClick={() => setAdding(true)}>
@@ -759,10 +804,15 @@ function Board() {
         </SegmentedControl>
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button variant="ghost" />}>Board</DropdownMenuTrigger>
-          <DropdownMenuContent align="end" side="top" className="w-56">
+          <DropdownMenuContent align="end" side="top" className="w-64">
+            <DropdownMenuItem closeOnClick={false} onClick={() => copy("handover")}>{copied === "handover" ? "Copied" : "Hand to an assistant"}</DropdownMenuItem>
+            <DropdownMenuItem closeOnClick={false} onClick={() => copy("sheet")}>{copied === "sheet" ? "Copied" : "Copy the pick sheet"}</DropdownMenuItem>
+            <DropdownMenuItem closeOnClick={false} onClick={() => copy("link")}>{copied === "link" ? "Copied" : copied === "large" ? "Too large for a link: save a file" : "Copy a link to this board"}</DropdownMenuItem>
+            <DropdownMenuSeparator />
             <DropdownMenuItem closeOnClick={false} onClick={() => copy("board")}>{copied === "board" ? "Copied" : "Copy board JSON"}</DropdownMenuItem>
             <DropdownMenuItem onClick={() => setLoading(true)}>Load board JSON</DropdownMenuItem>
-            <DropdownMenuItem closeOnClick={false} onClick={() => copy("guide")}>{copied === "guide" ? "Copied" : "Copy the guide for an assistant"}</DropdownMenuItem>
+            <DropdownMenuItem onClick={save}>Save as a file</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => boardFile.current?.click()}>Open a file</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => setStarting(true)}>Start from a page</DropdownMenuItem>
           </DropdownMenuContent>

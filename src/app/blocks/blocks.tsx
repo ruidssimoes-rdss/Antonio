@@ -143,6 +143,12 @@ const blocks: Block[] = [
     description: "A bare record page to start an app from.",
     file: "src/components/blocks/starter-detail.tsx",
     Block: StarterDetailBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "demo", label: "Demo" },
+      { value: "long", label: "Long" },
+      { value: "empty", label: "Empty" },
+      { value: "error", label: "Error" },
+    ],
     use: [
       "Parts: The record's work in sections on thin rules, its properties in an Inspector in a docked aside that closes and comes back.",
       "One record and everything about it: a project, a customer, an order.",
