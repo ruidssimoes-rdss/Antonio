@@ -350,10 +350,10 @@ function CatalogueView({
       <PageIntro title={title}>{line}</PageIntro>
       <TopRowActions>
         <SearchInput
-          className={index ? "w-80" : undefined}
+          className={index ? "min-w-0 flex-1 md:w-80 md:flex-none" : undefined}
           expandable={!index}
           aria-label="Search the catalogue"
-          placeholder={index ? `Search ${rows.length} pieces and blocks` : "Search"}
+          placeholder={index ? `Search all ${rows.length}` : "Search"}
           value={query}
           onValueChange={(value) => set("q", value)}
           matches={shown.length}

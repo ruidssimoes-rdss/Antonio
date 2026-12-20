@@ -342,7 +342,7 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
               // Capped at the page's width and centred, as the content under
               // it is, so the line and the content share one left edge at
               // every width (rule 13).
-              className="mx-auto max-w-(--size-page) [&>[data-slot=page-header-toprow]]:grid-cols-[minmax(0,1fr)_minmax(0,auto)]! [&_[data-slot=page-header-actions]]:col-start-2!"
+              className="mx-auto max-w-(--size-page) [&>[data-slot=page-header-toprow]]:grid-cols-[minmax(0,1fr)_minmax(0,auto)]! [&_[data-slot=page-header-actions]]:col-start-2! max-md:[&_[data-slot=page-header-actions]]:col-span-2 max-md:[&_[data-slot=page-header-actions]]:col-start-1! max-md:[&_[data-slot=page-header-actions]]:flex-nowrap max-md:[&_[data-slot=page-header-actions]]:w-full max-md:[&_[data-slot=page-header-actions]]:max-w-full"
             >
               <div ref={setStart} data-slot="page-header-start" className="flex min-w-0 flex-1 items-center" />
               <div
