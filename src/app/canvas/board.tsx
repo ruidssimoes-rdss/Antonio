@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { Input } from "@/components/ui/input"
 import { Kbd } from "@/components/ui/kbd"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -36,6 +37,20 @@ import { version } from "../../../package.json"
 const saved = "antonio-canvas-board"
 const gap = 160
 const heights: Record<number, number> = { 1920: 1080, 1440: 900, 1024: 768, 390: 844 }
+// The keys, as the Keys list shows them.
+const shortcuts = [
+  ["⌘K", "Add a block or a screen"],
+  ["C", "Compare looks or states"],
+  ["A to F", "Keep one, while comparing"],
+  ["M", "Show or hide the math"],
+  ["⌘Z", "Undo"],
+  ["⇧⌘Z", "Redo"],
+  ["0", "Fit the board to the window"],
+  ["⌫", "Remove what is chosen"],
+  ["Esc", "Leave, or choose nothing"],
+  ["Double click", "Change words in place"],
+  ["Scroll, ⌘ scroll", "Move, zoom"],
+] as const
 const widthName = (width: number) => (width === 390 ? "Phone" : String(width))
 const frameKey = ({ pageId, width, theme }: BoardFrame) => `${pageId}:${width}:${theme}`
 const post = (frame: HTMLIFrameElement | null | undefined, message: ToFrame) => frame?.contentWindow?.postMessage(message, window.location.origin)
@@ -238,6 +253,9 @@ function Board() {
   const [compare, setCompare] = useState<{ width: 1440 | 1024 | 390; theme: Theme }>({ width: 1440, theme: "day" })
   const [starting, setStarting] = useState(false)
   const [loading, setLoading] = useState(false)
+  // A name being changed: a page's, or the board's where pageId is empty.
+  const [naming, setNaming] = useState<{ pageId: string; text: string } | null>(null)
+  const [keys, setKeys] = useState(false)
   // The note being written: on a section, or on a whole page.
   const [noting, setNoting] = useState<{ pageId: string; sectionId: string; text: string } | null>(null)
   const [pasted, setPasted] = useState("")
@@ -291,7 +309,7 @@ function Board() {
   // Sets the board's frames. A frame that goes takes what it last said
   // with it, so one that comes back starts clean and never shows boxes
   // from before.
-  const show = (next: BoardData) => {
+  const show = (next: BoardData, refit = true) => {
     const keys = new Set(next.frames.map(frameKey))
     const kept = <T,>(current: Record<string, T>) => Object.fromEntries(Object.entries(current).filter(([key]) => keys.has(key) && board?.frames.some((frame) => frameKey(frame) === key)))
     setReady(kept)
@@ -299,7 +317,36 @@ function Board() {
     setEditing(null)
     setDrag(null)
     setBoard(next)
-    fitted.current = false
+    if (refit) fitted.current = false
+  }
+
+  // Undo and redo: every board the work passed through, oldest first. A
+  // step back keeps the board it left, so it can be stepped forward again.
+  const history = useRef<{ past: BoardData[]; future: BoardData[]; last: BoardData | null; stepping: boolean }>({ past: [], future: [], last: null, stepping: false })
+  useEffect(() => {
+    const log = history.current
+    if (log.stepping) log.stepping = false
+    else if (log.last && board && log.last !== board) {
+      log.past = [...log.past.slice(-99), log.last]
+      log.future = []
+    }
+    log.last = board
+  }, [board])
+  const step = (back: boolean) => {
+    const log = history.current
+    const from = back ? log.past : log.future
+    const next = from[from.length - 1]
+    if (!board || !next) return
+    if (back) {
+      log.past = log.past.slice(0, -1)
+      log.future = [...log.future, board]
+    } else {
+      log.future = log.future.slice(0, -1)
+      log.past = [...log.past, board]
+    }
+    log.stepping = true
+    setSelection(null)
+    show(next, false)
   }
 
   const page = (id: string) => board?.pages.find((item) => item.id === id)
@@ -403,6 +450,36 @@ function Board() {
     else return
     setSelection(null)
   }
+  // A page set beside itself as an alternative: the two take letters, so
+  // one can be picked by its letter.
+  const duplicatePage = () => {
+    if (!board || !chosenPage) return
+    const used = new Set(board.pages.map(({ letter }) => letter))
+    const letters = ["A", "B", "C", "D"] as const
+    const own = chosenPage.letter ?? letters.find((letter) => !used.has(letter))
+    if (own) used.add(own)
+    const copy: BoardPage = { ...chosenPage, id: nextPageId(board, chosenPage.id), letter: letters.find((letter) => !used.has(letter)), sections: chosenPage.sections.map((section) => ({ ...section, contentOverrides: { ...section.contentOverrides } })) }
+    if (!copy.letter) delete copy.letter
+    const at = board.pages.findIndex(({ id }) => id === chosenPage.id) + 1
+    const pages = [...board.pages.slice(0, at).map((item) => (item.id === chosenPage.id && own ? { ...item, letter: own } : item)), copy, ...board.pages.slice(at)]
+    const ownFrames = board.frames.filter(({ pageId }) => pageId === chosenPage.id)
+    const last = board.frames.lastIndexOf(ownFrames[ownFrames.length - 1]) + 1
+    show({ ...board, pages, frames: [...board.frames.slice(0, last), ...ownFrames.map((frame) => ({ ...frame, pageId: copy.id })), ...board.frames.slice(last)] })
+    setSelection(null)
+  }
+  const removePage = () => {
+    if (!board || !chosenPage || board.pages.length < 2) return
+    show({ ...board, pages: board.pages.filter(({ id }) => id !== chosenPage.id), frames: board.frames.filter(({ pageId }) => pageId !== chosenPage.id) })
+    setSelection(null)
+  }
+  // One frame brought to the middle of the window, as large as fits.
+  const focus = (key: string) => {
+    const el = area.current
+    const at = placed.find((item) => item.key === key)
+    if (!el || !at) return
+    const zoom = Math.min(1, (el.clientWidth - 96) / at.frame.width)
+    setView({ zoom, x: (el.clientWidth - at.frame.width * zoom) / 2 - at.x * zoom, y: 136 })
+  }
   const setPage = useCallback((pageId: string, next: Partial<BoardPage>) => {
     setBoard((current) => current && { ...current, pages: current.pages.map((item) => (item.id === pageId ? { ...item, ...next } : item)) })
   }, [])
@@ -420,7 +497,7 @@ function Board() {
   )
 
   // One keymap for the board and its frames.
-  const busy = adding || starting || loading || noting !== null
+  const busy = adding || starting || loading || noting !== null || naming !== null || keys
   const run = (
     (key: CanvasKey) => {
       const command = commandOf(key, comparing)
@@ -435,6 +512,10 @@ function Board() {
         else setSelection(null)
       } else if (command === "compare" && canCompare) setComparing(true)
       else if (command === "math") setMath((on) => !on)
+      else if (command === "undo") step(true)
+      else if (command === "redo") step(false)
+      else if (command === "fit") fit()
+      else if (command === "keys") setKeys(true)
       else if (command === "remove") remove()
       else if (command.startsWith("pick-")) keep("abcdef".indexOf(command.slice(-1)))
       else return false
@@ -657,12 +738,18 @@ function Board() {
         placed.map(({ frame, key, x }) => {
           const shown = page(frame.pageId)
           return (
-            <div key={key} className="pointer-events-none absolute flex gap-1.5 overflow-hidden whitespace-nowrap" style={{ left: view.x + x * view.zoom, top: view.y - 24, width: frame.width * view.zoom }}>
+            <button key={key} type="button" aria-label={`Zoom to ${shown?.name ?? "the frame"}, ${widthName(frame.width)}`} className="absolute flex cursor-pointer gap-1.5 overflow-hidden whitespace-nowrap" style={{ left: view.x + x * view.zoom, top: view.y - 24, width: frame.width * view.zoom }} onPointerDown={(event) => event.stopPropagation()}
+              onClick={(event) => {
+                focus(key)
+                // The pointer's click leaves no ring behind on the name.
+                event.currentTarget.blur()
+              }}
+            >
               {shown?.letter && <Text variant="strong">{shown.letter}</Text>}
               {board.pages.length > 1 && frame.width * view.zoom > 200 && <Text variant="strong" className="shrink-0">{shown?.name}</Text>}
               <Text variant="strong" className="shrink-0">{widthName(frame.width)}</Text>
               <Text variant="muted" className="truncate">{frame.theme === "night" ? "Night" : "Day"}</Text>
-            </div>
+            </button>
           )
         })}
 
@@ -759,6 +846,11 @@ function Board() {
               <DropdownMenuItem variant="destructive" onClick={remove}>
                 <TrashIcon /> Remove
               </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => chosenPage && setNoting({ pageId: chosenPage.id, sectionId: "", text: chosenPage.note ?? "" })}>{chosenPage?.note ? "Change the page's note" : "Add a note to the page"}</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => chosenPage && setNaming({ pageId: chosenPage.id, text: chosenPage.name })}>Rename the page</DropdownMenuItem>
+              <DropdownMenuItem onClick={duplicatePage}>Duplicate the page as an alternative</DropdownMenuItem>
+              {board && board.pages.length > 1 && <DropdownMenuItem variant="destructive" onClick={removePage}>Remove the page</DropdownMenuItem>}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -833,14 +925,21 @@ function Board() {
               Compare <Kbd>C</Kbd>
             </Button>
           )}
-          <Button variant="ghost" size="sm" onClick={() => setNoting({ pageId: selection.pageId, sectionId: "", text: chosenPage.note ?? "" })}>
-            {chosenPage.note ? "Change the note" : "Add a note"}
-          </Button>
-          {board && board.pages.length > 1 && (
-            <Button variant="ghost" size="icon-sm" aria-label="Remove the page" onClick={remove}>
-              <TrashIcon />
-            </Button>
-          )}
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="More" />}>
+              <MoreHorizontalIcon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-64">
+              <DropdownMenuItem onClick={() => setNoting({ pageId: selection.pageId, sectionId: "", text: chosenPage.note ?? "" })}>{chosenPage.note ? "Change the note" : "Add a note"}</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setNaming({ pageId: chosenPage.id, text: chosenPage.name })}>Rename the page</DropdownMenuItem>
+              <DropdownMenuItem onClick={duplicatePage}>Duplicate the page as an alternative</DropdownMenuItem>
+              {board && board.pages.length > 1 && (
+                <DropdownMenuItem variant="destructive" onClick={removePage}>
+                  <TrashIcon /> Remove the page
+                </DropdownMenuItem>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       )}
       <input
@@ -896,7 +995,18 @@ function Board() {
             <DropdownMenuItem onClick={save}>Save as a file</DropdownMenuItem>
             <DropdownMenuItem onClick={() => boardFile.current?.click()}>Open a file</DropdownMenuItem>
             <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={() => board && setNaming({ pageId: "", text: board.name })}>Rename the board</DropdownMenuItem>
             <DropdownMenuItem onClick={() => setStarting(true)}>Start from a page</DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={() => step(true)}>
+              Undo <Kbd className="ms-auto">⌘Z</Kbd>
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => step(false)}>
+              Redo <Kbd className="ms-auto">⇧⌘Z</Kbd>
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setKeys(true)}>
+              Keys <Kbd className="ms-auto">?</Kbd>
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
         <Separator orientation="vertical" className="mx-1 h-4" />
@@ -1070,6 +1180,47 @@ function Board() {
               Keep
             </Button>
           </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      <Dialog open={naming !== null} onOpenChange={(open) => !open && setNaming(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{naming?.pageId ? "Rename the page" : "Rename the board"}</DialogTitle>
+            <DialogDescription>{naming?.pageId ? "The name over the page's frames and in the pick sheet." : "The name of the board, and of the file it saves as."}</DialogDescription>
+          </DialogHeader>
+          <form
+            className="flex flex-col gap-4"
+            onSubmit={(event) => {
+              event.preventDefault()
+              const name = naming?.text.trim()
+              if (!naming || !name) return
+              if (naming.pageId) setPage(naming.pageId, { name })
+              else setBoard((current) => current && { ...current, name })
+              setNaming(null)
+            }}
+          >
+            <Input value={naming?.text ?? ""} onChange={(event) => setNaming((current) => current && { ...current, text: event.target.value })} aria-label="Name" autoFocus />
+            <DialogFooter>
+              <Button type="submit" disabled={!naming?.text.trim()}>Keep</Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={keys} onOpenChange={setKeys}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Keys</DialogTitle>
+            <DialogDescription>The same wherever the pointer is, on the board or in a frame.</DialogDescription>
+          </DialogHeader>
+          <div className="flex flex-col gap-2">
+            {shortcuts.map(([key, does]) => (
+              <div key={key} className="flex items-center justify-between gap-4">
+                <Text>{does}</Text>
+                <Kbd>{key}</Kbd>
+              </div>
+            ))}
+          </div>
         </DialogContent>
       </Dialog>
     </div>

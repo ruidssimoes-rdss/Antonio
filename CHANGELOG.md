@@ -14,6 +14,7 @@ What changed in António, one entry per release, newest first. Small fixes and c
 - **Canvas, notes and gaps**: a page or a section takes a note, shown beside it and written into the pick sheet. A gap stands where a piece António does not have would go, at `440px` or `680px`, with a brief in words; the pick sheet lists every gap as a piece to ask for.
 - **Canvas, sharing**: the Board menu saves a board as a file and opens one, copies a link that holds the whole board, copies the pick sheet (what was kept, page by page, in words), and hands the board to an assistant with the pick sheet, the board and the guide in one.
 - **Canvas, asides**: on a starter, the bar docks an aside beside the page (Details, Activity, none or its own) at `280px`, `360px`, `480px`, `560px` or half the panel, and keeps it when the screen is swapped.
+- **Canvas, the board itself**: `⌘Z` and `⇧⌘Z` step back and forward through every change. A page duplicates as an alternative beside itself and the two take letters, renames and goes from the More menu; the board renames from the Board menu. A click on a frame's name brings that frame to the middle as large as fits, `0` fits the whole board again, and `?` lists the keys.
 
 ### Updated
 
