@@ -43,7 +43,7 @@ A board is one JSON object. Canvas reads it with Load board JSON and says, by pl
 - \`spaceAbove\` is "section" (128px, a new section) or "joined" (64px, one thought with the section above), and only a value the block allows.
 - \`contentOverrides\` maps a field to its words, only for fields the block lists, and only where they differ from the block's own. In a field, n counts from 0. A picture is a path that starts with / or an https address, never the picture itself.
 - A frame's \`width\` is 1920, 1440, 1024 or 390 and its \`theme\` is "day" or "night". Give every page at least one frame.
-- An app page is one whole screen and has no sections: \`{ "id": "list", "name": "List", "kind": "app", "pack": "app", "screen": "starter-list", "state": "long", "sections": [] }\`. \`screen\` and \`state\` come from the list of screens below. Its frames are best at 1440, 1024 and 390.
+- An app page is one whole screen and has no sections: \`{ "id": "list", "name": "List", "kind": "app", "pack": "app", "screen": "starter-list", "state": "long", "sections": [] }\`. \`screen\` and \`state\` come from the list of screens below. Its frames are best at 1440, 1024 and 390. Where a screen lists asides, \`aside\` docks one beside the page ("none" for no aside; left out, the screen shows its own) and \`asideWidth\` sets its width (280, 360, 480, 560 or "half").
 - \`note\` is optional on a page and on a section: a remark in plain words for whoever reads the board next. It changes nothing drawn.
 - Where a page needs a piece that is not in the list below, never fake it from other blocks: place the block \`gap\` there, in the look of the width the piece would take, with \`title\` naming what is missing and \`brief\` saying what it is for and what it holds. It works in every pack.
 - No other keys. No comments.
@@ -60,7 +60,7 @@ ${entries.filter((entry) => entry.pack === "any").map(block).join("\n")}
 
 ## App screens
 
-${screens.map((screen) => `- \`${screen.id}\` ${screen.name}. States: ${screen.states.map(({ key }) => key).join(", ")}.`).join("\n")}
+${screens.map((screen) => `- \`${screen.id}\` ${screen.name}. States: ${screen.states.map(({ key }) => key).join(", ")}.${screen.asides.length ? ` Asides: none, ${screen.asides.map(({ key }) => key).join(", ")}.` : ""}`).join("\n")}
 `
 }
 

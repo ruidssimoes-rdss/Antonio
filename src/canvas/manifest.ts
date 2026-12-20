@@ -1,5 +1,7 @@
 import type { ComponentType, ReactNode } from "react"
 
+import type { AppShellAside } from "@/components/ui/app-shell"
+
 // The Block Manifest: what Canvas knows about a block, kept beside the
 // block and never written a second time in Canvas itself. A block's entry
 // names its looks, the width each look is drawn at, the spacing it may
@@ -109,7 +111,9 @@ type ScreenManifestEntry = {
   name: string
   group: string
   states: { key: string; label: string }[]
-  component: ComponentType<{ state?: string }>
+  // What can be docked in its aside; none where the screen takes no aside.
+  asides: { key: string; label: string }[]
+  component: ComponentType<{ state?: string; aside?: AppShellAside | null }>
 }
 
 export { allowedWidths, lookOf, readPath, withOverrides, writePath }

@@ -194,7 +194,7 @@ const fuller = (kind: MarkKind, pages: string[]): Mark[] =>
 const looks = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-20", release: "4.4.0" }))
 
-// 4.5.0: states that show the List and Overview starters under strain,
+// 4.5.0: states that show the starters under strain, and their aside prop,
 // 20 Dec 2026.
 const strain = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-20", release: "4.5.0" }))
@@ -367,7 +367,7 @@ const marks: Mark[] = [
   ...taste("updated", ["patterns/rules"]),
   ...fuller("updated", ["blocks/editorial-page", "library/screen-stage"]),
   ...looks("updated", ["blocks/editorial-page"]),
-  ...strain("updated", ["blocks/starter-list", "blocks/starter-overview"]),
+  ...strain("updated", ["blocks/starter-list", "blocks/starter-overview", "blocks/starter-detail", "blocks/starter-settings"]),
 ]
 
 

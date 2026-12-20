@@ -14,7 +14,7 @@ import {
   UsersIcon,
   type IconComponent,
 } from "@/components/icons"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { AppShell, type AppShellAside, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
 import { Breadcrumb, BreadcrumbList, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
@@ -141,7 +141,7 @@ function matches(project: Project, filters: Filter[], search: string) {
   })
 }
 
-function Screen({ state }: { state: StarterListState }) {
+function Screen({ state, aside }: { state: StarterListState; aside?: AppShellAside | null }) {
   const projects = state === "long" ? longProjects : state === "empty" ? [] : demoProjects
   const [filters, setFilters] = React.useState<Filter[]>(state === "demo" || state === "open" ? [{ field: "Status", value: "Active" }] : [])
   const [search, setSearch] = React.useState("")
@@ -175,6 +175,7 @@ function Screen({ state }: { state: StarterListState }) {
   return (
     <AppShell
       id="starter-list"
+      aside={aside ?? undefined}
       contentAlign="top"
       brand={{ name: "Workspace", logo: <AsteriskIcon /> }}
       nav={nav}
@@ -330,8 +331,10 @@ function Screen({ state }: { state: StarterListState }) {
 }
 
 // A change of state starts the screen again, so each state opens as itself.
-function StarterListBlock({ state = "demo" }: { state?: StarterListState }) {
-  return <Screen key={state} state={state} />
+// aside puts a docked aside beside the page (an App Shell aside); the
+// starter has none of its own.
+function StarterListBlock({ state = "demo", aside }: { state?: StarterListState; aside?: AppShellAside | null }) {
+  return <Screen key={state} state={state} aside={aside} />
 }
 
 export { StarterListBlock }

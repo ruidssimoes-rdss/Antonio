@@ -101,6 +101,8 @@ type Block = {
   Block: ComponentType<BlockProps>
   // States the stage's toolbar switches between, first is the default.
   states?: { value: string; label: string }[]
+  // The block takes an aside prop: what stands in its docked aside.
+  aside?: boolean
   use: string[]
   // Shown in the sample brand (the Maré teal), as an app on António would be.
   brand?: boolean
@@ -122,6 +124,7 @@ const blocks: Block[] = [
     description: "A bare list page to start an app from.",
     file: "src/components/blocks/starter-list.tsx",
     Block: StarterListBlock as ComponentType<BlockProps>,
+    aside: true,
     states: [
       { value: "demo", label: "Demo" },
       { value: "long", label: "Long" },
@@ -143,6 +146,7 @@ const blocks: Block[] = [
     description: "A bare record page to start an app from.",
     file: "src/components/blocks/starter-detail.tsx",
     Block: StarterDetailBlock as ComponentType<BlockProps>,
+    aside: true,
     states: [
       { value: "demo", label: "Demo" },
       { value: "long", label: "Long" },
@@ -163,6 +167,7 @@ const blocks: Block[] = [
     description: "A bare settings page to start an app from.",
     file: "src/components/blocks/starter-settings.tsx",
     Block: StarterSettingsBlock as ComponentType<BlockProps>,
+    aside: true,
     use: [
       "Parts: One 400px column centred in the panel, sections on thin rules (each a title, a line and its fields), Save in the top row, Delete last behind an Alert Dialog.",
       "Every setting on one page while there are a handful of sections; past that, split them with the trail's switcher, as Settings does.",
@@ -177,6 +182,7 @@ const blocks: Block[] = [
     description: "A bare first page to start an app from.",
     file: "src/components/blocks/starter-overview.tsx",
     Block: StarterOverviewBlock as ComponentType<BlockProps>,
+    aside: true,
     states: [
       { value: "demo", label: "Demo" },
       { value: "long", label: "Long" },

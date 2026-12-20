@@ -10,10 +10,21 @@ What changed in António, one entry per release, newest first. Small fixes and c
 
 - **Canvas, app screens**: a board now takes app screens as well as site pages. Start from a starter, or add any app block with `⌘K` as a page of its own, at `1440px`, `1024px` and phone width, in Day, Night or both. A chosen page swaps its screen and its state from the bar, and Compare sets every state of a screen side by side to keep one by its letter. A board's JSON takes pages of kind `app`, and the guide for an assistant lists every screen and its states.
 
+- **Canvas, Show the math**: `M` draws a page's measures over it in every frame: how far apart its sections stand (`128px`, or `64px` where joined), how wide each one is (`440px`, `680px`, or the column with `24px` each side on a phone), and the type step of each line. Anything on no rule gets a red line and what it measures; under each frame, the sizes, weights, distances and widths found, and how many are off. The numbers are the ones `antonio-ui check` reads, kept in one file.
+- **Canvas, notes and gaps**: a page or a section takes a note, shown beside it and written into the pick sheet. A gap stands where a piece António does not have would go, at `440px` or `680px`, with a brief in words; the pick sheet lists every gap as a piece to ask for.
+- **Canvas, sharing**: the Board menu saves a board as a file and opens one, copies a link that holds the whole board, copies the pick sheet (what was kept, page by page, in words), and hands the board to an assistant with the pick sheet, the board and the guide in one.
+- **Canvas, asides**: on a starter, the bar docks an aside beside the page (Details, Activity, none or its own) at `280px`, `360px`, `480px`, `560px` or half the panel, and keeps it when the screen is swapped.
+
 ### Updated
 
 - **List starter**: `state` shows the page under strain. `long` doubles the rows and makes names and owners two and a half times as long, `empty` is a workspace with no project yet, `error` is the list that did not load, `open` has a row open in the right panel.
 - **Overview starter**: `state` takes `long`, `empty` and `error` the same way: long labels and figures in the millions, a new workspace with nothing to chart, and the overview that did not load.
+- **Detail starter**: `state` takes `long`, `empty` and `error` too: three times the tasks with long names, a record with no tasks and no activity, and the record that did not load. Its parts are exported: `StarterDetailInspector` and `StarterDetailActivity`.
+- **Starters**: all four take `aside`, an App Shell aside docked beside the page; `null` leaves the page without one.
+
+### Fixed
+
+- **Data Table**: on a phone, a row that opens keeps a long title at the start of the line, not centred.
 
 ## 4.4.0
 

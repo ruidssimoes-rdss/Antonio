@@ -37,6 +37,11 @@ type BoardPage = {
   // An app page only.
   screen?: string
   state?: string
+  // What is docked in the screen's aside: one of the screen's asides, or
+  // "none" for a page without one. Left out, the screen shows its own.
+  aside?: string
+  // The aside's width: 280, 360, 480, 560 or "half". Left out, 360.
+  asideWidth?: number | "half"
   // A remark about the whole page.
   note?: string
 }
@@ -56,6 +61,7 @@ type Parsed = { ok: true; board: Board } | { ok: false; errors: string[] }
 
 const frameWidths: FrameWidth[] = [1920, 1440, 1024, 390]
 const letters = ["A", "B", "C", "D"] as const
+const asideWidths = [280, 360, 480, 560, "half"] as const
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value)
 // A note as a board keeps it: only where there are words.
 const noted = (note: unknown) => (typeof note === "string" && note.trim() ? { note: note.trim() } : {})
@@ -103,8 +109,13 @@ function parseBoard(input: unknown, entries: BlockManifestEntry[], packs: PackMa
       if (page.letter !== undefined && !letters.includes(page.letter as (typeof letters)[number])) errors.push(`${at}.letter: ${JSON.stringify(page.letter)} is not a letter (${list(letters)})`)
       if (page.sections !== undefined && !(Array.isArray(page.sections) && page.sections.length === 0)) errors.push(`${at}.sections: an app page has no sections; its screen is the whole page`)
       if (page.note !== undefined && typeof page.note !== "string") errors.push(`${at}.note: a note is text`)
+      const asides = ["none", ...(screen?.asides.map(({ key }) => key) ?? [])]
+      if (page.aside !== undefined && screen && !screen.asides.length) errors.push(`${at}.aside: ${screen.id} takes no aside; leave aside out`)
+      else if (page.aside !== undefined && screen && !asides.includes(String(page.aside))) errors.push(`${at}.aside: ${JSON.stringify(page.aside)} is not an aside of ${screen.id} (${list(asides)})`)
+      if (page.asideWidth !== undefined && !asideWidths.includes(page.asideWidth as (typeof asideWidths)[number])) errors.push(`${at}.asideWidth: ${JSON.stringify(page.asideWidth)} is not an aside width (${list(asideWidths)})`)
+      const docked = { ...(page.aside !== undefined ? { aside: String(page.aside) } : {}), ...(page.asideWidth !== undefined && page.aside !== undefined && page.aside !== "none" ? { asideWidth: page.asideWidth as number | "half" } : {}) }
       if (screen && state)
-        pages.push({ id: String(page.id), name: String(page.name), kind: "app", pack: "app", ...(page.letter !== undefined ? { letter: page.letter as BoardPage["letter"] } : {}), sections: [], screen: screen.id, state: state.key, ...noted(page.note) })
+        pages.push({ id: String(page.id), name: String(page.name), kind: "app", pack: "app", ...(page.letter !== undefined ? { letter: page.letter as BoardPage["letter"] } : {}), sections: [], screen: screen.id, state: state.key, ...docked, ...noted(page.note) })
       continue
     }
     const pack = packs.find(({ id }) => id === page.pack)
@@ -201,7 +212,7 @@ function serializeBoard(board: Board): string {
       kind: page.kind,
       pack: page.pack,
       ...(page.letter ? { letter: page.letter } : {}),
-      ...(page.kind === "app" ? { screen: page.screen, state: page.state } : {}),
+      ...(page.kind === "app" ? { screen: page.screen, state: page.state, ...(page.aside !== undefined ? { aside: page.aside } : {}), ...(page.asideWidth !== undefined ? { asideWidth: page.asideWidth } : {}) } : {}),
       sections: page.sections.map((section) => ({
         id: section.id,
         blockId: section.blockId,

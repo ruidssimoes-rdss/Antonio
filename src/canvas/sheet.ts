@@ -11,7 +11,7 @@ function pickSheet(board: Board, entries: BlockManifestEntry[], screens: ScreenM
     if (page.kind === "app") {
       const screen = screens.find(({ id }) => id === page.screen)
       const state = screen?.states.find(({ key }) => key === page.state)
-      return `${title}\n\nApp screen: ${screen?.name ?? page.screen} (\`${page.screen}\`), state ${state?.label ?? page.state} (\`${page.state}\`).${page.note ? `\n\nNote: ${page.note}` : ""}`
+      return `${title}\n\nApp screen: ${screen?.name ?? page.screen} (\`${page.screen}\`), state ${state?.label ?? page.state} (\`${page.state}\`).${page.aside === "none" ? " No aside." : page.aside ? ` Aside: ${screen?.asides.find(({ key }) => key === page.aside)?.label ?? page.aside}${page.asideWidth ? `, ${page.asideWidth === "half" ? "half the panel" : `${page.asideWidth}px`} wide` : ""}.` : ""}${page.note ? `\n\nNote: ${page.note}` : ""}`
     }
     const rows = page.sections.map((section, i) => {
       const entry = entries.find(({ id }) => id === section.blockId)

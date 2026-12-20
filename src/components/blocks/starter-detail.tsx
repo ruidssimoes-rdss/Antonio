@@ -13,7 +13,7 @@ import {
   UsersIcon,
   type IconComponent,
 } from "@/components/icons"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { AppShell, type AppShellAside, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Breadcrumb, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSection } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -80,7 +80,52 @@ const sections: { label: string; icon: IconComponent }[] = [
   { label: "Reports", icon: BarChartIcon },
 ]
 
-function Screen({ state }: { state: StarterDetailState }) {
+// The record's properties, each edited where it sits: the starter's aside,
+// and a part another page can dock beside its own content.
+function StarterDetailInspector() {
+  return (
+    <Inspector>
+      <InspectorItem label="Status">
+        <InspectorSelect options={statuses} defaultValue="active" />
+      </InspectorItem>
+      <InspectorItem label="Owner">
+        <InspectorSelect options={owners} defaultValue="ana" />
+      </InspectorItem>
+      <InspectorItem label="Due">
+        <InspectorDate defaultValue={new Date(2026, 11, 18)} />
+      </InspectorItem>
+      <InspectorItem label="Client">
+        <InspectorText defaultValue="In house" />
+      </InspectorItem>
+      <InspectorItem label="ID">
+        <InspectorValue>P-101</InspectorValue>
+      </InspectorItem>
+      <InspectorItem label="Created">
+        <InspectorValue>3 Nov 2026</InspectorValue>
+      </InspectorItem>
+    </Inspector>
+  )
+}
+
+// What happened to the record, newest first.
+function StarterDetailActivity({ items = demoActivity }: { items?: typeof demoActivity }) {
+  return (
+    <ItemGroup className="-mx-2.5 w-auto">
+      {items.map((each) => (
+        <Item key={each.what} size="sm">
+          <ItemContent>
+            <ItemTitle>{each.what}</ItemTitle>
+            <ItemDescription>
+              {each.who}, {each.when}
+            </ItemDescription>
+          </ItemContent>
+        </Item>
+      ))}
+    </ItemGroup>
+  )
+}
+
+function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellAside | null }) {
   const long = state === "long"
   const empty = state === "empty"
   const tasks = empty
@@ -124,32 +169,7 @@ function Screen({ state }: { state: StarterDetailState }) {
           <PageHeaderActions secondary={[{ label: "Share" }]} more={[{ label: "Archive", variant: "destructive" }]} primary={{ label: "Mark done" }} />
         </PageHeader>
       }
-      aside={{
-        title: "Details",
-        closable: true,
-        children: (
-          <Inspector>
-            <InspectorItem label="Status">
-              <InspectorSelect options={statuses} defaultValue="active" />
-            </InspectorItem>
-            <InspectorItem label="Owner">
-              <InspectorSelect options={owners} defaultValue="ana" />
-            </InspectorItem>
-            <InspectorItem label="Due">
-              <InspectorDate defaultValue={new Date(2026, 11, 18)} />
-            </InspectorItem>
-            <InspectorItem label="Client">
-              <InspectorText defaultValue="In house" />
-            </InspectorItem>
-            <InspectorItem label="ID">
-              <InspectorValue>P-101</InspectorValue>
-            </InspectorItem>
-            <InspectorItem label="Created">
-              <InspectorValue>3 Nov 2026</InspectorValue>
-            </InspectorItem>
-          </Inspector>
-        ),
-      }}
+      aside={aside === null ? undefined : (aside ?? { title: "Details", closable: true, children: <StarterDetailInspector /> })}
     >
       {state === "error" ? (
         <ErrorState>
@@ -219,18 +239,7 @@ function Screen({ state }: { state: StarterDetailState }) {
           </CardHeader>
           <CardContent>
             {empty && nothing("Nothing has happened yet", "Changes to this project show here.")}
-            <ItemGroup className="-mx-2.5 w-auto">
-              {activity.map((each) => (
-                <Item key={each.what} size="sm">
-                  <ItemContent>
-                    <ItemTitle>{each.what}</ItemTitle>
-                    <ItemDescription>
-                      {each.who}, {each.when}
-                    </ItemDescription>
-                  </ItemContent>
-                </Item>
-              ))}
-            </ItemGroup>
+            <StarterDetailActivity items={activity} />
           </CardContent>
         </Card>
       </div>
@@ -240,8 +249,10 @@ function Screen({ state }: { state: StarterDetailState }) {
 }
 
 // A change of state starts the screen again, so each state opens as itself.
-function StarterDetailBlock({ state = "demo" }: { state?: StarterDetailState }) {
-  return <Screen key={state} state={state} />
+// aside swaps what stands in the docked aside (an App Shell aside): left
+// out, the record's Details; null leaves the page without one.
+function StarterDetailBlock({ state = "demo", aside }: { state?: StarterDetailState; aside?: AppShellAside | null }) {
+  return <Screen key={state} state={state} aside={aside} />
 }
 
-export { StarterDetailBlock }
+export { StarterDetailActivity, StarterDetailBlock, StarterDetailInspector }

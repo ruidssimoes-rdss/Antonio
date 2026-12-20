@@ -777,7 +777,8 @@ function Board() {
             value={chosenScreen.id}
             onValueChange={(next) => {
               const screen = screenOf(String(next))
-              if (screen) setPage(selection.pageId, { screen: screen.id, state: screen.states[0].key, name: screen.name })
+              // The aside chosen stays beside the new screen where it takes one.
+              if (screen) setPage(selection.pageId, { screen: screen.id, state: screen.states[0].key, name: screen.name, ...(screen.asides.length ? {} : { aside: undefined, asideWidth: undefined }) })
             }}
           >
             <SelectTrigger size="sm" aria-label="Screen">
@@ -797,6 +798,32 @@ function Board() {
               <SelectContent>
                 {chosenScreen.states.map((item) => (
                   <SelectItem key={item.key} value={item.key}>{item.label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
+          {chosenScreen.asides.length > 0 && (
+            <Select value={chosenPage.aside ?? "own"} onValueChange={(next) => next && setPage(selection.pageId, { aside: next === "own" ? undefined : String(next), ...(next === "own" || next === "none" ? { asideWidth: undefined } : {}) })}>
+              <SelectTrigger size="sm" aria-label="Aside">
+                <SelectValue>Aside: {chosenPage.aside === "none" ? "none" : (chosenScreen.asides.find(({ key }) => key === chosenPage.aside)?.label ?? "its own")}</SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="own">Its own</SelectItem>
+                <SelectItem value="none">None</SelectItem>
+                {chosenScreen.asides.map((item) => (
+                  <SelectItem key={item.key} value={item.key}>{item.label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
+          {chosenPage.aside !== undefined && chosenPage.aside !== "none" && (
+            <Select value={String(chosenPage.asideWidth ?? 360)} onValueChange={(next) => next && setPage(selection.pageId, { asideWidth: next === "half" ? "half" : next === "360" ? undefined : Number(next) })}>
+              <SelectTrigger size="sm" aria-label="Aside width">
+                <SelectValue>{chosenPage.asideWidth === "half" ? "Half" : (chosenPage.asideWidth ?? 360)}</SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                {["280", "360", "480", "560", "half"].map((item) => (
+                  <SelectItem key={item} value={item}>{item === "half" ? "Half" : item}</SelectItem>
                 ))}
               </SelectContent>
             </Select>

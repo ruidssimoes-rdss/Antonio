@@ -14,7 +14,7 @@ import {
   UsersIcon,
   type IconComponent,
 } from "@/components/icons"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { AppShell, type AppShellAside, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
 import { Breadcrumb, BreadcrumbList, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -130,7 +130,7 @@ const sections: { label: string; icon: IconComponent }[] = [
   { label: "Reports", icon: BarChartIcon },
 ]
 
-function Screen({ state }: { state: StarterOverviewState }) {
+function Screen({ state, aside }: { state: StarterOverviewState; aside?: AppShellAside | null }) {
   const [metric, setMetric] = React.useState<Metric>("items")
   const [period, setPeriod] = React.useState<Period>("30")
   const current = metrics.find((each) => each.value === metric) ?? metrics[0]
@@ -145,6 +145,7 @@ function Screen({ state }: { state: StarterOverviewState }) {
   return (
     <AppShell
       id="starter-overview"
+      aside={aside ?? undefined}
       contentAlign="top"
       brand={{ name: "Workspace", logo: <AsteriskIcon /> }}
       nav={nav}
@@ -293,8 +294,10 @@ function Screen({ state }: { state: StarterOverviewState }) {
 }
 
 // A change of state starts the screen again, so each state opens as itself.
-function StarterOverviewBlock({ state = "demo" }: { state?: StarterOverviewState }) {
-  return <Screen key={state} state={state} />
+// aside puts a docked aside beside the page (an App Shell aside); the
+// starter has none of its own.
+function StarterOverviewBlock({ state = "demo", aside }: { state?: StarterOverviewState; aside?: AppShellAside | null }) {
+  return <Screen key={state} state={state} aside={aside} />
 }
 
 export { StarterOverviewBlock }

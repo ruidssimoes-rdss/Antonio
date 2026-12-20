@@ -23,7 +23,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { AppShell, type AppShellAside, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Breadcrumb, BreadcrumbList, BreadcrumbPage, BreadcrumbSection } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -66,12 +66,15 @@ const sections: { label: string; icon: IconComponent }[] = [
   { label: "Reports", icon: BarChartIcon },
 ]
 
-function StarterSettingsBlock() {
+// aside puts a docked aside beside the page (an App Shell aside); the
+// starter has none of its own.
+function StarterSettingsBlock({ aside }: { aside?: AppShellAside | null }) {
   const nav: AppShellNavItem[] = sections.map(({ label, icon }) => ({ label, icon }))
 
   return (
     <AppShell
       id="starter-settings"
+      aside={aside ?? undefined}
       contentAlign="top"
       brand={{ name: "Workspace", logo: <AsteriskIcon /> }}
       nav={nav}

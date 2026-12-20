@@ -4,7 +4,9 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode 
 import { cn } from "cn"
 
 import { StageThemeProvider } from "@/components/ui/stage-theme"
+import type { AppShellAside } from "@/components/ui/app-shell"
 import { entryOf, packOf } from "@/canvas"
+import { asideParts } from "@/canvas/asides"
 import type { BoardPage, BoardSection, Theme } from "@/canvas/board"
 import { keyOf } from "@/canvas/keymap"
 import { withOverrides } from "@/canvas/manifest"
@@ -259,9 +261,13 @@ function CanvasFrame() {
   // An app page is one screen filling the window, as it fills an app's.
   if (page.kind === "app") {
     const Screen = screenOf(page.screen)?.component
+    // The aside the board docks: its own where the page names none.
+    const part = asideParts.find(({ key }) => key === page.aside)
+    const aside: AppShellAside | null | undefined =
+      page.aside === "none" ? null : part ? { title: part.label, closable: true, width: page.asideWidth as AppShellAside["width"], children: part.content() } : undefined
     return (
       <div ref={root} className={cn("relative h-svh bg-background text-foreground", stage)}>
-        <StageThemeProvider theme={stage}>{Screen ? <Screen key={page.screen} state={page.state} /> : null}</StageThemeProvider>
+        <StageThemeProvider theme={stage}>{Screen ? <Screen key={`${page.screen}:${page.aside}:${page.asideWidth}`} state={page.state} aside={aside} /> : null}</StageThemeProvider>
         {layer}
       </div>
     )
