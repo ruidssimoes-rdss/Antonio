@@ -58,11 +58,22 @@ const shortcuts = [
 ] as const
 const widthName = (width: number) => (width === 390 ? "Phone" : String(width))
 const frameKey = ({ pageId, width, theme }: BoardFrame) => `${pageId}:${width}:${theme}`
-// The board's mat: a tone under the page's own, greyer in Day and deeper
-// in Night, so a Day frame and a Night one both stand off it. The tool's bars are another material again:
-// frosted, lifted by the paper shadow in Day and by its lighter fill in
-// Night, over whatever passes beneath.
-const mat = "bg-[color-mix(in_oklab,var(--background),var(--foreground)_7%)] dark:bg-[color-mix(in_oklab,var(--background),black_45%)]"
+// The board's mat is cloth: a tone under the page's own, lit from the top
+// edge, with a fine grain woven over it, so a Day frame and a Night one
+// both stand off it. The tool's bars are another material again: frosted,
+// lifted by the paper shadow in Day and by their lighter fill in Night.
+const mat =
+  "isolate bg-[radial-gradient(130%_100%_at_50%_0%,color-mix(in_oklab,var(--background),var(--foreground)_3%),color-mix(in_oklab,var(--background),var(--foreground)_10%))] dark:bg-[radial-gradient(130%_100%_at_50%_0%,color-mix(in_oklab,var(--background),var(--foreground)_9%),color-mix(in_oklab,var(--background),black_45%))]"
+const weave =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")"
+// The grain: it stays with the window, under everything on the mat.
+const Grain = ({ pinned = false }: { pinned?: boolean }) => (
+  <div
+    aria-hidden
+    className={cn("pointer-events-none inset-0 -z-10 opacity-[0.09] mix-blend-multiply dark:opacity-[0.11] dark:mix-blend-screen", pinned ? "fixed" : "absolute")}
+    style={{ backgroundImage: weave }}
+  />
+)
 // A picker inside a bar: no box of its own at rest, a quiet fill under the pointer.
 const quiet = "border-transparent bg-transparent hover:bg-accent dark:bg-transparent dark:hover:bg-accent"
 const chrome = "bg-popover/85 shadow-paper backdrop-blur-md"
@@ -974,10 +985,6 @@ function Board() {
     setTallies(without)
   }, [])
 
-  // The board's dots: a grid that moves and grows with the view, and
-  // doubles its step before the dots crowd.
-  let dots = 32 * view.zoom
-  while (dots < 18) dots *= 2
   // Nearer or further about the middle of the window.
   const zoomBy = (factor: number) => {
     const el = area.current
@@ -991,15 +998,20 @@ function Board() {
     })
   }
 
-  if (!started) return <div className={cn("h-dvh", mat)} />
+  if (!started)
+    return (
+      <div className={cn("relative h-dvh", mat)}>
+        <Grain />
+      </div>
+    )
 
   return (
     <div className={cn("relative h-dvh overflow-hidden text-foreground", mat)}>
+      <Grain />
       <div
         ref={area}
         inert={comparing}
-        className="absolute inset-0 touch-none bg-[radial-gradient(circle,color-mix(in_oklab,var(--foreground)_16%,transparent)_1px,transparent_1px)]"
-        style={{ backgroundSize: `${dots}px ${dots}px`, backgroundPosition: `${view.x}px ${view.y}px` }}
+        className="absolute inset-0 touch-none"
         onPointerDown={(event) => {
           if (event.button !== 0 && event.button !== 1) return
           release()
@@ -1495,6 +1507,7 @@ function Board() {
           words in each, lettered. A letter keeps that look. */}
       {comparing && chosenPage && (chosenScreen || (chosen && chosenEntry)) && (
         <div ref={overlay} role="dialog" aria-modal="true" aria-label={chosenScreen ? "Compare states" : "Compare looks"} tabIndex={-1} className={cn("absolute inset-0 z-40 flex flex-col gap-6 overflow-auto p-6 pt-3 outline-none", mat)} onPointerDown={(event) => event.stopPropagation()}>
+          <Grain pinned />
           <div className={cn("flex flex-wrap items-center gap-3 rounded-xl px-3 py-2", chrome)}>
             <Text variant="strong">{chosenScreen ? `${chosenScreen.name}, ${choices.length} states` : `${chosenEntry?.name}, ${choices.length} looks`}</Text>
             <Text variant="muted">Press a letter to keep one.</Text>
