@@ -10,6 +10,7 @@ import { CodeBlockContent, CodeBlockCopyButton, CodeBlock } from "@/components/u
 import { PageFoot } from "@/app/foundations/page-foot"
 
 import type { PropsComponent } from "./props"
+import { CodeBox, DocSection, Installation, type SourceFile } from "./doc-boxes"
 
 // The part of a piece page under the stage, as a docs page: Installation
 // (the command), Code (the example, open), Props (a table), then the
@@ -32,7 +33,7 @@ function PropsTable({ components }: { components: PropsComponent[] }) {
   const several = components.length > 1
   return (
     <DocSection title="Props">
-      <div className="overflow-x-auto rounded-2xl bg-card">
+      <div className="overflow-x-auto rounded-2xl bg-muted">
         <table className="w-full min-w-120 text-left text-sm">
           <thead className="text-xs text-muted-foreground">
             <tr>
@@ -83,32 +84,6 @@ function PropsTable({ components }: { components: PropsComponent[] }) {
         </table>
       </div>
     </DocSection>
-  )
-}
-
-// A section of the page under the stage: its name at 16, 16 above its body.
-function DocSection({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex min-w-0 flex-col gap-4">
-      <h2 className="text-sm font-medium text-foreground">{title}</h2>
-      {children}
-    </section>
-  )
-}
-
-// A titled code box on the card surface: the title quiet on the left, Copy
-// on the right, the code under it.
-function CodeBox({ title, value, numbered }: { title: string; value: string; numbered?: boolean }) {
-  return (
-    <CodeBlock className="rounded-2xl border-0 bg-card dark:bg-card">
-      <div className="flex h-10 items-center justify-between pr-2 pl-4 text-sm text-muted-foreground">
-        {title}
-        <CodeBlockCopyButton value={value} size="icon-sm" className={codeIcon} />
-      </div>
-      <CodeBlockContent lineNumbers={numbered} className="max-h-120 px-4 pt-0 pb-4 text-xs">
-        {value}
-      </CodeBlockContent>
-    </CodeBlock>
   )
 }
 
@@ -164,14 +139,19 @@ function ShowCode({ code, previewHref }: { code: string; previewHref?: string | 
 
 function PieceBottom({
   install,
+  packages,
+  files,
   code,
   components,
   prev,
   next,
   lab,
 }: {
-  // The command that adds the piece.
+  // The command that adds the piece, and for a manual install its
+  // packages and its files at their paths.
   install: string
+  packages: string[]
+  files: SourceFile[]
   // A page's lab, full width, before the cards (App Shell's phone lab).
   lab?: ReactNode
   code: string
@@ -183,10 +163,10 @@ function PieceBottom({
     <>
       <div className="mt-14 mb-14 flex flex-col gap-14">
         <DocSection title="Installation">
-          <CodeBox title="Terminal" value={install} />
+          <Installation command={install} packages={packages} files={files} />
         </DocSection>
         <DocSection title="Code">
-          <CodeBox title="Example" value={code} numbered />
+          <CodeBox title="example.tsx" value={code} />
         </DocSection>
         {components.length > 0 && <PropsTable components={components} />}
       </div>

@@ -126,4 +126,4 @@ function CommandChip({ line }: { line: string }) {
   return <SpecChip value={forManager(line, manager)} />
 }
 
-export { CommandChip, Commands, ManagerSwitch }
+export { CommandChip, Commands, ManagerSwitch, useManager }

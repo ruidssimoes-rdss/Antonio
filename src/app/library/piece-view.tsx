@@ -88,7 +88,7 @@ function PieceView({
       {/* One 880 column, centred in the panel: the page's controls (preview
           width, the demo, Copy prompt, Install) in a row of their own, then
           the stage, the code row and the lists, 12 apart. */}
-      <div data-page-content className="flex w-full max-w-220 flex-col">
+      <div data-page-content className="mx-auto flex w-full max-w-220 flex-col">
         <DetailHead title={name} />
         {/* Two slots, so the keys move through the row as it reads: the
             stage's own controls (the widths, the demo) first, on the left,

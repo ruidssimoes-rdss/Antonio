@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
@@ -19,6 +21,25 @@ export async function generateMetadata({
 }: PageProps<"/library/[slug]">): Promise<Metadata> {
   const piece = getPiece((await params).slug)
   return piece ? { title: piece.name, description: piece.description } : {}
+}
+
+// A registry item's packages and files, for a manual install: each file at
+// the path the installer would write it to.
+function manual(item: string) {
+  try {
+    const entry = JSON.parse(readFileSync(join(process.cwd(), "public/r", `${item}.json`), "utf8")) as {
+      dependencies?: string[]
+      files?: { path: string; target?: string; content?: string }[]
+    }
+    const path = (file: { path: string; target?: string }) =>
+      (file.target ?? file.path).replace(/^@ui\//, "components/ui/").replace(/^@components\//, "components/").replace(/^~\//, "")
+    return {
+      packages: entry.dependencies ?? [],
+      files: (entry.files ?? []).filter((file) => file.content).map((file) => ({ path: path(file), content: file.content as string })),
+    }
+  } catch {
+    return { packages: [], files: [] }
+  }
 }
 
 // Pieces whose layout follows their own panel's width open at wide (1440,
@@ -44,6 +65,7 @@ export default async function PiecePage({ params }: PageProps<"/library/[slug]">
       bottom={
         <PieceBottom
           install={command}
+          {...manual(pieceItem(piece))}
           code={code}
           components={importedComponents(code)
             .filter(({ file }) => file === pieceItem(piece))
