@@ -377,7 +377,8 @@
     "site/library",
     "site/motion",
     "site/patterns",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [
     "--duration-move",
@@ -581,7 +582,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [
     "--gutter-fluid",
@@ -775,7 +777,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 897,
@@ -1054,7 +1057,8 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [
     "--brand",
@@ -1185,8 +1189,7 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
    "size": 1561,
@@ -1629,7 +1632,8 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [
     "--radius-md",
@@ -1874,8 +1878,7 @@
     "site/patterns/overview",
     "site/patterns/record",
     "site/patterns/review-agent-work",
-    "site/patterns/settings",
-    "site/shell"
+    "site/patterns/settings"
    ],
    "requiresTokens": [
     "--raised-edge",
@@ -2046,7 +2049,8 @@
     "site/foundations",
     "site/patterns/list",
     "site/patterns/overview",
-    "site/patterns/record"
+    "site/patterns/record",
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 1052,
@@ -2114,7 +2118,8 @@
    "usedBy": [
     "site/get-started",
     "site/get-started/install",
-    "site/library"
+    "site/library",
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 2225,
@@ -2233,7 +2238,8 @@
     "finance-app/settings/bank-rules",
     "finance-app/settings/product-dictionary",
     "finance-app/transactions",
-    "finance-app/transactions/[month]"
+    "finance-app/transactions/[month]",
+    "site/system"
    ],
    "requiresTokens": [
     "--radius-xl",
@@ -2355,7 +2361,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [
     "--radius-xl"
@@ -2485,7 +2492,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 1592,
@@ -2581,7 +2589,8 @@
     "site/get-started/install",
     "site/library",
     "site/patterns",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 1413,
@@ -3025,7 +3034,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [
     "--text-section",
@@ -3486,7 +3496,8 @@
     "site/patterns/no-results",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/system"
    ],
    "requiresTokens": [
     "--text-section",
@@ -3812,7 +3823,7 @@
     "portfolio/home",
     "portfolio/work/[slug]",
     "reading-app/aula/[id]",
-    "site/shell"
+    "site/system"
    ],
    "requiresTokens": [
     "--duration-theme",
@@ -3939,7 +3950,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 1315,
@@ -4402,7 +4414,8 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 608,
@@ -4597,7 +4610,8 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 1743,
@@ -4867,7 +4881,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 396,
@@ -4958,7 +4973,8 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 315,
@@ -5271,7 +5287,8 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [
     "--size-row",
@@ -5560,7 +5577,8 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [
     "--size-row"
@@ -5961,8 +5979,7 @@
     "site/patterns/overview",
     "site/patterns/record",
     "site/patterns/settings",
-    "site/patterns/sign-in",
-    "site/shell"
+    "site/patterns/sign-in"
    ],
    "requiresTokens": [
     "--text-display",
@@ -6749,7 +6766,8 @@
    "usedBy": [
     "reading-app/aula/[id]/teste",
     "reading-app/exames/[id]/[part]",
-    "site/foundations"
+    "site/foundations",
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 1101,
@@ -6789,7 +6807,9 @@
      "slug": "site-hero"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/system"
+   ],
    "requiresTokens": [],
    "size": 1278,
    "synonyms": [
@@ -6866,7 +6886,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 4621,
@@ -6916,7 +6937,8 @@
     "site/patterns/error",
     "site/patterns/first-run",
     "site/patterns/list",
-    "site/patterns/no-results"
+    "site/patterns/no-results",
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 1371,
@@ -7068,7 +7090,8 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [
     "--foreground",
@@ -7272,7 +7295,8 @@
     "site/canvas",
     "site/get-started",
     "site/library",
-    "site/patterns"
+    "site/patterns",
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 1238,
@@ -7364,7 +7388,8 @@
     "site/library",
     "site/patterns/record",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/system"
    ],
    "requiresTokens": [
     "--radius-md",
@@ -7533,7 +7558,8 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 746,
@@ -7621,7 +7647,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [
     "--panel-edge",
@@ -7845,7 +7872,8 @@
     }
    ],
    "usedBy": [
-    "site/motion"
+    "site/motion",
+    "site/system"
    ],
    "requiresTokens": [
     "--size-focus",
@@ -8238,7 +8266,9 @@
    "pairsWith": [],
    "composedOf": [],
    "usedIn": [],
-   "usedBy": [],
+   "usedBy": [
+    "site/system"
+   ],
    "requiresTokens": [
     "--size-focus",
     "--swatch-1",
@@ -8306,7 +8336,8 @@
     "site/foundations",
     "site/motion",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/system"
    ],
    "requiresTokens": [
     "--duration-move",
@@ -8680,7 +8711,8 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [
     "--quiet-foreground",
@@ -8790,7 +8822,8 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [
     "--radius-lg"
@@ -9020,7 +9053,8 @@
     "site/foundations",
     "site/get-started",
     "site/library",
-    "site/patterns"
+    "site/patterns",
+    "site/system"
    ],
    "requiresTokens": [
     "--radius-md"
@@ -9098,7 +9132,8 @@
     "site/canvas",
     "site/get-started",
     "site/library",
-    "site/patterns"
+    "site/patterns",
+    "site/system"
    ],
    "requiresTokens": [
     "--duration-move",
@@ -9289,7 +9324,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [
     "--blur-glass",

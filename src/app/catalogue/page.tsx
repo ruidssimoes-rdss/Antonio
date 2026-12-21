@@ -1,33 +1,34 @@
 import type { Metadata } from "next"
-import { Suspense } from "react"
+import Link from "next/link"
 
-import { PageTransition } from "@/app/page-transition"
-import { built, jobs, packs, row } from "@/catalogue"
-
-import { catalogueIcons } from "./icons"
-import { CatalogueView } from "./view"
+import { places } from "@/app/system/places"
 
 export const metadata: Metadata = {
   title: "Catalogue",
-  description: "Every António piece and block, by job, pack and status.",
+  description: "Every piece, screen, foundation and pattern in António.",
 }
 
-// The page skeleton (rule 13): the filters in the top row, then the tiles. The filters live in the address, read on the client.
-export default function Catalogue() {
+// The Catalogue is the Finder: this address opens it (src/app/site-shell.tsx).
+// The page under it is the same index as plain links, for screen readers,
+// search engines and a page without scripts.
+export default function CataloguePage() {
   return (
-    <PageTransition>
-      <div data-page-content className="mx-auto w-full max-w-(--size-page)">
-        <Suspense>
-          <CatalogueView
-            rows={built.map(row)}
-            jobs={jobs}
-            packs={packs}
-            icons={catalogueIcons()}
-            title="Catalogue"
-            line="Every António piece and block, by job, pack and status."
-          />
-        </Suspense>
-      </div>
-    </PageTransition>
+    <div data-page-content className="sr-only">
+      <h1>Catalogue</h1>
+      {places.map(({ slug, name, things }) => (
+        <section key={slug}>
+          <h2>{name}</h2>
+          <ul>
+            {things.map((thing) => (
+              <li key={thing.href}>
+                <Link href={thing.href} tabIndex={-1}>
+                  {thing.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   )
 }

@@ -1,9 +1,10 @@
 import type { Metadata } from "next"
 import { Link } from "@/components/ui/link"
 import { PageTransition } from "@/app/page-transition"
+import { Command, DocumentSection, DocumentTitle, Prompt, Row, Rows } from "@/app/system/document"
 
-import { Commands } from "./commands"
-import { add, install, requirementsLine, siteUrl } from "./install"
+import { ManagerSwitch } from "./commands"
+import { add, install, requirements, siteUrl } from "./install"
 
 export const metadata: Metadata = {
   title: "Get started",
@@ -14,33 +15,40 @@ export const metadata: Metadata = {
 // learn António, and read it before building.
 const agentPrompt = `Set up António in this app. Run ${install.setup[0]}, then ${add(["skill"])}. Before you build a screen, read ${siteUrl.replace("https://", "")}/llms.txt and build it from António's pieces.`
 
-// The docs home's first screen: the install for agents and for you, then
-// what it needs, one 400 column centred in the panel.
-function Hero() {
-  return (
-    <div className="mx-auto flex w-full max-w-100 flex-col gap-5">
-      <Commands title="Prompt for your agent" lines={[agentPrompt]} prompt plain className="min-w-0" />
-      <Commands title="Or run it yourself" lines={[...install.setup, install.example]} plain className="min-w-0" />
-      <div className="flex flex-col gap-5 rounded-md bg-muted p-2.5 text-xs leading-5">
-        <p>
-          <Link href="/get-started/install#requirements" className="font-medium">Requirements</Link>: {requirementsLine.replace(/^Needs /, "")}
-        </p>
-        <p>
-          <Link href="/get-started/install" className="font-medium">Full install guide</Link>: brand, updates and options
-        </p>
-      </div>
-    </div>
-  )
-}
-
-// The docs home: the first screen and nothing under it, so it fits the
-// panel. The steps in full are on /get-started/install.
+// Get started, a document: hand it to your agent, or run it yourself.
 export default function GetStarted() {
   return (
     <PageTransition>
       <div data-page-content className="flex w-full flex-col">
-        <h1 className="sr-only">Get started</h1>
-        <Hero />
+        <DocumentTitle>Get started</DocumentTitle>
+        <DocumentSection title="With your agent">
+          <Prompt>{agentPrompt}</Prompt>
+        </DocumentSection>
+        <DocumentSection title="By hand" action={<ManagerSwitch />}>
+          <Rows>
+            <Row label="Set up your app">
+              <Command line={install.setup[0]} />
+            </Row>
+            <Row label="Add a piece">
+              <Command line={install.example} />
+            </Row>
+            <Row label="Add a first screen">
+              <Command line={install.starter} />
+            </Row>
+            <Row label="Update">
+              <Command line={install.update} />
+            </Row>
+          </Rows>
+        </DocumentSection>
+        <DocumentSection title="Your app needs" action={<Link href="/get-started/install" className="text-sm">Install guide</Link>}>
+          <Rows>
+            {requirements.map(({ name, need }) => (
+              <Row key={name} label={name}>
+                <span className="text-muted-foreground">{need.charAt(0).toUpperCase() + need.slice(1)}</span>
+              </Row>
+            ))}
+          </Rows>
+        </DocumentSection>
       </div>
     </PageTransition>
   )

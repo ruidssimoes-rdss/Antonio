@@ -249,7 +249,7 @@ function topLevel(css) {
   return nodes
 }
 
-const siteOnlyRule = /data-site|data-page-nav|view-transition|scrollbar|@keyframes page-|brand-sample|^html\s*\{|@import "tailwindcss"/
+const siteOnlyRule = /data-site|data-page-nav|view-transition|scrollbar|@keyframes page-|brand-sample|^html\s*\{|@import "tailwindcss"|@import "\.\/system\//
 const themeCss = `/* António theme. Written by the António installer: never edit this file.
    An app's own accent goes in brand.css, imported after this file; the app's
    own tokens live in its globals.css. Credits and licences:

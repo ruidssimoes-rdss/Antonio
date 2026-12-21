@@ -1,100 +1,35 @@
 "use client"
 
-import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react"
+import { usePathname } from "next/navigation"
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react"
 import { createPortal } from "react-dom"
 import { cn } from "cn"
 
-import { AntonioMark } from "@/components/antonio-mark"
-import { SiteMarkMenu } from "@/app/site-mark-menu"
-import { ChangeTag } from "@/components/change-tag"
-import {
-  LayersIcon,
-  LibraryIcon,
-  MoreHorizontalIcon,
-  type IconComponent,
-  GridViewIcon,
-} from "@/components/icons"
-import { BoxIcon, MotionRingIcon, RocketIcon, RulerIcon } from "@/components/site-icons"
-import { ThemeToggle } from "@/components/ui/theme-toggle"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { MoreHorizontalIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { useCopied } from "@/components/ui/copy-button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { PageHeader } from "@/components/ui/page-header"
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
-import { CatalogueSearch } from "@/app/catalogue/search"
+import { SiteTransition } from "@/app/page-transition"
+import { SystemBar } from "@/app/system/bar"
+import { SystemContext } from "@/app/system/context"
+import type { Drawings } from "@/app/system/finder"
+import type { Place } from "@/app/system/places"
 import type { CatalogueRow } from "@/catalogue"
 
-// A section of the site: its index, its count and its pages A to Z.
-type SitePage = { href: string; name: string; group?: string }
-type SiteSection = {
-  href: string
-  name: string
-  count?: number
-  hint?: string
-  // Other addresses that belong to the section (the Catalogue's piece and
-  // block pages, listed in its sidebar or not).
-  match?: string[]
-  pages: SitePage[]
-}
-
-// A piece or block page the sidebar may not list: its name and job for the
-// top strip's trail.
-type SiteCrumbs = Record<string, { name: string; job: string }>
-
-// Pages no section lists, by address: what the top row's trail calls them.
-const outsidePages: Record<string, { parent?: { href: string; name: string }; name: string }> = {
-  "/get-started/install": { parent: { href: "/get-started", name: "Get started" }, name: "Full install guide" },
-  "/credits": { name: "Credits" },
-}
-
-// The sections' icons, for the folded rail.
-const sectionIcons: Record<string, IconComponent> = {
-  "/get-started": RocketIcon,
-  "/foundations": LayersIcon,
-  "/motion": MotionRingIcon,
-  "/catalogue": LibraryIcon,
-  "/packs": BoxIcon,
-  "/patterns": RulerIcon,
-  "/canvas": GridViewIcon,
-}
-
-const within = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`)
-
-function sectionOf(sections: SiteSection[], pathname: string) {
-  return sections.find(({ href, match = [] }) => [href, ...match].some((base) => within(pathname, base)))
-}
+// António's frame. One ground, one bar, and what is on screen, which is one
+// of two kinds: an object (a piece or a screen: its stage fills the window,
+// its inspector sits on the right) or a document (one column, read from the
+// top). The bar never moves between them.
 
 // Where a page puts its own end of the top row. WIRE: a page renders
 // <TopRowActions> anywhere in its tree; the content is portalled into the
 // top row's end slot, so its state stays with the page (the Library's filter).
 const TopRowSlot = createContext<HTMLElement | null>(null)
 
-// The top row's start: the page's quiet line (PageIntro), so a page's line
-// and its buttons share one row and nothing stacks above the content.
-const TopRowStartSlot = createContext<HTMLElement | null>(null)
-
-// Opens the site's one Search, from anywhere in a page (the not found
-// page's button, the landing's).
-const SiteSearchOpen = createContext<(() => void) | null>(null)
-
+// Opens the Finder, from anywhere in a page (the not found page's button).
 function useSiteSearch() {
-  return useContext(SiteSearchOpen)
-}
-
-// A page the shell cannot name by its address (the not found page) gives
-// the top row's trail its name while it is on screen.
-const PageNameSlot = createContext<((name: string | null) => void) | null>(null)
-
-function PageName({ name }: { name: string }) {
-  const set = useContext(PageNameSlot)
-  useEffect(() => {
-    set?.(name)
-    return () => set?.(null)
-  }, [set, name])
-  return null
+  const system = useContext(SystemContext)
+  return system ? () => system.openFinder() : null
 }
 
 function TopRowActions({ children }: { children: ReactNode }) {
@@ -163,22 +98,6 @@ function ActionButtons({
   )
 }
 
-// What a page's own buttons will be, by its address: Copy prompt and
-// Install on a page of Foundations, Motion and the Library, Install alone on
-// a block and a pattern (the block it starts from), none on the rules. The page's buttons arrive with its scripts, seconds after the
-// first paint on a slow phone; until then the shell draws the same buttons,
-// inert and hidden from assistive tech, so nothing in the top row moves when
-// the page's own replace them (the slot hides these once they are in).
-function actionsFor(sections: SiteSection[], pathname: string): "prompt" | "install" | null {
-  // Piece and Motion pages hold their buttons in a row of their own, over the stage.
-  if (/^\/(library|motion)\/[^/]+$/.test(pathname)) return null
-  if (/^\/blocks\/[^/]+$/.test(pathname)) return "install"
-  const section = sectionOf(sections, pathname)
-  if (!section?.pages.some(({ href }) => href === pathname)) return null
-  if (section.href === "/patterns") return pathname === "/patterns/rules" ? null : "install"
-  return section.href === "/blocks" ? "install" : "prompt"
-}
-
 // Copy prompt (Secondary, filled) and Install (Primary), two plain Buttons
 // in the top row's end, each reading "Copied" for a moment. Below 448 of
 // the row's own width Copy prompt moves into a Dropdown Menu behind a More
@@ -202,233 +121,77 @@ function PageActions({ prompt, install }: { prompt?: string; install: string }) 
   )
 }
 
-// The site's frame is App Shell's sidebar look, as an app would use it: the
-// mark, Search and the six sections as a tree with their pages in the
-// sidebar (folded, a rail of their icons with each section's pages on
-// hover), the theme switch at its foot, and the panel's tab (the fold
-// button and the breadcrumb) at the start of its top row. The
-// page's own actions (Copy prompt, Install, the Library's filter) sit in the
-// panel's top row, portalled from the page into its end.
-function SiteShell({ sections, crumbs, search, children }: { sections: SiteSection[]; crumbs: SiteCrumbs; search: CatalogueRow[]; children: ReactNode }) {
-  const pathname = usePathname()
-  const router = useRouter()
+const isObject = (pathname: string) => /^\/(library|blocks)\/[^/]+$/.test(pathname)
+
+// A document: one column, its actions at the end of its first line.
+function DocumentFrame({ children }: { children: ReactNode }) {
   const [slot, setSlot] = useState<HTMLElement | null>(null)
-  const [start, setStart] = useState<HTMLElement | null>(null)
-  const viewport = useRef<HTMLDivElement>(null)
-
-  // A new page starts at the top of the panel; Back and Forward return to
-  // where the page was left. Each address keeps its last scroll position
-  // while the tab is open.
-  const scrolls = useRef(new Map<string, number>())
-  const here = useRef("")
-  const popped = useRef(false)
-  useEffect(() => {
-    const onPop = () => {
-      popped.current = true
-    }
-    window.addEventListener("popstate", onPop)
-    return () => window.removeEventListener("popstate", onPop)
-  }, [])
-  useEffect(() => {
-    const element = viewport.current
-    if (!element) return
-    const onScroll = () => {
-      if (here.current) scrolls.current.set(here.current, element.scrollTop)
-    }
-    element.addEventListener("scroll", onScroll, { passive: true })
-    return () => element.removeEventListener("scroll", onScroll)
-  }, [])
-  useLayoutEffect(() => {
-    const element = viewport.current
-    here.current = window.location.pathname + window.location.search
-    if (!element) return
-    const back = popped.current ? scrolls.current.get(here.current) : undefined
-    popped.current = false
-    element.scrollTop = back ?? 0
-    // A list that fills in after the first paint gets a second try.
-    if (back) requestAnimationFrame(() => (element.scrollTop = back))
-  }, [pathname])
-
-  const ghost = actionsFor(sections, pathname)
-  const [searching, setSearching] = useState(false)
-  const [openSearch] = useState(() => () => setSearching(true))
-  const crumb = crumbs[pathname]
-  const listed = sections.some(({ pages }) => pages.some(({ href }) => href === pathname))
-  // The page's own name when it has one to give (the not found page), else
-  // a page outside the sidebar's lists by its address, else a piece or block
-  // the sidebar does not list, named under the Catalogue.
-  const [named, setNamed] = useState<string | null>(null)
-  const parted: { parent?: { href: string; name: string }; name: string } | undefined = named
-    ? { name: named }
-    : (outsidePages[pathname] ?? (crumb && !listed ? { parent: { href: "/catalogue", name: "Catalogue" }, name: crumb.name } : undefined))
-  // On a phone only the page's name shows, as on every other page.
-  const narrowHidden = "@max-3xl/app-shell:hidden"
-  const trail = parted && (
-    <Breadcrumb>
-      <BreadcrumbList className="gap-1.5!">
-        {parted.parent && (
-          <>
-            <BreadcrumbItem className={narrowHidden}>
-              <BreadcrumbLink render={<Link href={parted.parent.href} />}>{parted.parent.name}</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator className={cn("text-quiet-foreground", narrowHidden)}>/</BreadcrumbSeparator>
-          </>
-        )}
-        <BreadcrumbItem className="gap-2">
-          <BreadcrumbPage>{parted.name}</BreadcrumbPage>
-        </BreadcrumbItem>
-      </BreadcrumbList>
-    </Breadcrumb>
-  )
-  const nav: AppShellNavItem[] = sections.map((section) => ({
-    label: section.name,
-    href: section.href,
-    icon: sectionIcons[section.href],
-    count: section.count === undefined ? undefined : String(section.count),
-    // A section without a list (Get started) stays current on the pages
-    // under it (its install page).
-    active:
-      pathname === section.href ||
-      (section.pages.length === 0 && pathname.startsWith(`${section.href}/`)) ||
-      (!listed && (section.match ?? []).some((base) => within(pathname, base))),
-    items:
-      section.pages.length > 0
-        ? section.pages.map((page) => ({
-            label: page.name,
-            href: page.href,
-            active: pathname === page.href,
-            group: page.group,
-            badge: <ChangeTag page={page.href} />,
-          }))
-        : undefined,
-  }))
-
-  // A piece or Motion page reads as a docs page: one 880 column centred in
-  // the panel, its top row on the same column.
-  const docsPage = /^\/(library|motion)\/[^/]+$/.test(pathname)
-
   return (
-    <div className="h-dvh">
-      <AppShell
-        id="site"
-        look="sidebar"
-        // The site's sidebar stays open: no fold button, no Cmd+B.
-        foldable={false}
-        // The six sections stay in place; the open one's pages scroll between them.
-        navScroll="section"
-        // The page column fills the panel's height, so a piece's one stage
-        // can too. The panel's padding: 5% of the window, at most 64.
-        className={cn(
-          "[--gutter-fluid:var(--gutter-site)] [&_[data-slot=app-shell-content]:has(>[data-slot=page-column])]:flex-1",
-          docsPage
-            ? "[&_[data-slot=app-shell-top]>div]:mx-auto [&_[data-slot=app-shell-top]>div]:max-w-220"
-            : "[&_[data-slot=app-shell-top]>div]:mr-auto [&_[data-slot=app-shell-top]>div]:max-w-(--size-page)"
-        )}
-        brand={{ name: "António", mark: (
-            <span className="flex size-7 items-center justify-center">
-              <AntonioMark />
-            </span>
-          ), href: "/", menu: <SiteMarkMenu /> }}
-        nav={nav}
-        navLabel="Sections"
-        breadcrumb={trail || undefined}
-        onSearch={openSearch}
-        stripEnd={<ThemeToggle className="border border-border bg-sheet" />}
-        linkComponent={Link}
-        onNavigate={router.push}
-        scrollRef={viewport}
-        // Get started lays itself out on the whole panel (Split Layout).
-        contentAlign={pathname === "/get-started" ? "center" : "top"}
-        // 5% of the window from 768 (96 at 1920, 72 at 1440): the page skeleton's one gutter.
-        gutter="fluid"
-        // One page skeleton (rule 13): every page has the top row, empty or
-        // not, so content starts at the same height everywhere. Get started
-        // fills the panel (Split Layout) and has none.
-        header={
-          pathname !== "/get-started" && (
-            // No search in the site's top row: two columns, the quiet line
-            // taking all the room the buttons leave.
-            <PageHeader
-              look="toprow"
-              // Capped at the page's width and centred, as the content under
-              // it is, so the line and the content share one left edge at
-              // every width (rule 13).
-              className={cn(docsPage ? "max-w-220" : "max-w-(--size-page)", "mx-auto [&>[data-slot=page-header-toprow]]:grid-cols-[minmax(0,1fr)_minmax(0,auto)]! [&_[data-slot=page-header-actions]]:col-start-2!")}
-            >
-              <div ref={setStart} data-slot="page-header-start" className="flex min-w-0 flex-1 items-center" />
-              <div
-                ref={setSlot}
-                data-slot="page-header-actions"
-                className="flex min-w-0 flex-wrap items-center justify-end gap-2 has-[>[data-page-actions]]:*:data-actions-ghost:hidden"
-              >
-                {ghost && (
-                  <div data-actions-ghost="" aria-hidden="true" inert className="contents">
-                    <ActionButtons prompt={ghost === "prompt"} />
-                  </div>
-                )}
-              </div>
-            </PageHeader>
-          )
-        }
-      >
-        <SiteSearchOpen.Provider value={openSearch}>
-        <PageNameSlot.Provider value={setNamed}>
-        <TopRowSlot.Provider value={slot}>
-          <TopRowStartSlot.Provider value={start}>
-            {/* One column for every page, the page's width centred, under the
-                top row's own: one left edge on wide screens too. */}
-            {pathname === "/get-started" ? (
-              children
-            ) : (
-              <div data-slot="page-column" className="mr-auto flex w-full max-w-(--size-page) flex-1 flex-col">
-                {children}
-              </div>
-            )}
-          </TopRowStartSlot.Provider>
-        </TopRowSlot.Provider>
-        </PageNameSlot.Provider>
-        </SiteSearchOpen.Provider>
-      </AppShell>
-      <CatalogueSearch rows={search} open={searching} onOpenChange={setSearching} />
-    </div>
+    <main className="mx-auto flex w-full max-w-204 flex-col px-6 pt-20 pb-40 max-md:px-4 max-md:pt-10">
+      <div ref={setSlot} data-slot="page-header-actions" className="@container/page-header mb-6 flex min-w-0 flex-wrap items-center justify-end gap-2 empty:hidden" />
+      <TopRowSlot.Provider value={slot}>{children}</TopRowSlot.Provider>
+    </main>
   )
 }
 
-// The landing has no shell, but the same Search: its own button and Cmd K
-// (Ctrl K) open it.
-function LandingSearch({ search, children }: { search: CatalogueRow[]; children: ReactNode }) {
-  const [searching, setSearching] = useState(false)
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey) || event.shiftKey || event.altKey) return
-      event.preventDefault()
-      setSearching((was) => !was)
-    }
-    window.addEventListener("keydown", onKeyDown)
-    return () => window.removeEventListener("keydown", onKeyDown)
-  }, [])
-  return (
-    <SiteSearchOpen.Provider value={() => setSearching(true)}>
-      {children}
-      <CatalogueSearch rows={search} open={searching} onOpenChange={setSearching} />
-    </SiteSearchOpen.Provider>
-  )
-}
-
-// Which frame a route gets: the landing and the bare previews and phone
-// frames pass through; everything else sits in the shell.
-function SiteFrame({ sections, crumbs, search, children }: { sections: SiteSection[]; crumbs: SiteCrumbs; search: CatalogueRow[]; children: ReactNode }) {
+// Which frame a route gets: bare previews, phone frames and Canvas pass
+// through; the landing and objects lay themselves out on the whole window;
+// everything else is a document.
+function SiteFrame({ places, drawings, search, children }: { places: Place[]; drawings: Drawings; search: CatalogueRow[]; children: ReactNode }) {
   const pathname = usePathname()
-  if (pathname === "/") return <LandingSearch search={search}>{children}</LandingSearch>
-  if (/^\/(library|blocks|patterns)\/[^/]+\/(preview|phone)$/.test(pathname)) return children
-  // Canvas is a board that fills the window, and its frames are pages alone.
-  if (pathname === "/canvas" || pathname === "/canvas/frame") return children
+  const [open, setOpen] = useState(pathname === "/catalogue")
+  const [asked, setAsked] = useState<string>()
+  const [inspector, setInspector] = useState(true)
+  const system = useMemo(
+    () => ({
+      openFinder: (place?: string) => {
+        setAsked(place)
+        setOpen(true)
+      },
+      inspector,
+      setInspector,
+    }),
+    [inspector]
+  )
+
+  // The Catalogue's address is the Finder, open.
+  const [at, setAt] = useState(pathname)
+  if (at !== pathname) {
+    setAt(pathname)
+    setOpen(pathname === "/catalogue")
+    setAsked(undefined)
+  }
+
+  // Nothing behind the Finder scrolls.
+  useEffect(() => {
+    document.documentElement.style.overflow = open ? "hidden" : ""
+    document.documentElement.toggleAttribute("data-finder", open)
+    return () => {
+      document.documentElement.style.overflow = ""
+    }
+  }, [open])
+
+  if (/^\/(library|blocks|patterns)\/[^/]+\/(preview|phone)$/.test(pathname) || pathname === "/canvas" || pathname === "/canvas/frame") return children
+
+  const object = isObject(pathname)
   return (
-    <SiteShell sections={sections} crumbs={crumbs} search={search}>
-      {children}
-    </SiteShell>
+    <SystemContext.Provider value={system}>
+      <SiteTransition>{pathname === "/" || object ? children : <DocumentFrame>{children}</DocumentFrame>}</SiteTransition>
+      <SystemBar
+        places={places}
+        drawings={drawings}
+        rows={search}
+        open={open}
+        onOpenChange={(next) => {
+          setAsked(undefined)
+          setOpen(next)
+        }}
+        asked={asked}
+        inspector={object ? inspector : undefined}
+        onInspector={object ? setInspector : undefined}
+      />
+    </SystemContext.Provider>
   )
 }
 
-export { SiteFrame, TopRowActions, TopRowSlot, TopRowStartSlot, PageActions, PageName, useSiteSearch }
-export type { SiteSection, SiteCrumbs }
+export { SiteFrame, TopRowActions, TopRowSlot, PageActions, useSiteSearch }

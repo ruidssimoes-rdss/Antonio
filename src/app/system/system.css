@@ -1,0 +1,83 @@
+/* António's own frame: the bar, the Finder, the inspector and the stage. It
+   belongs to this site, not to the theme the apps install, so its tokens and
+   utilities live here. Everything it draws with comes from globals.css. */
+
+@theme inline static {
+  /* The system's frame: 12 round every sheet, the bar 52 tall, and the band
+     it leaves at the window's foot (12, 52 and 12), which no sheet enters.
+     The inspector's two widths: settings, and code. */
+  --size-system-bar: 52px;
+  --size-system-band: 76px;
+  --size-inspector: 360px;
+  --size-inspector-code: 600px;
+  --size-finder: 1080px;
+  --size-finder-tall: min(756px, calc(100dvh - 96px));
+  --size-finder-phone: 62dvh;
+}
+
+@layer base {
+  :root,
+  .light {
+    --system-sheet: var(--card);
+    --system-shadow: 0 0 0 1px var(--border), 0 16px 40px -16px color-mix(in oklab, var(--foreground) 18%, transparent);
+  }
+
+  .dark {
+    --system-sheet: var(--card);
+    --system-shadow: inset 0 0 0 1px var(--border), 0 16px 40px -16px color-mix(in oklab, var(--background) 80%, transparent);
+  }
+}
+
+/* The sheet: the one raised surface of the system. The bar, the Finder, the
+   inspector and a running screen are all this: 20 corners, a hairline and one
+   soft shadow, 12 from the window's edges and from each other. */
+@utility system-sheet {
+  border-radius: var(--radius-3xl);
+  background: var(--system-sheet);
+  box-shadow: var(--system-shadow);
+}
+/* Where a live thing plays inside a sheet: the ground itself, showing
+   through, with a hairline round it. */
+@utility system-stage {
+  border-radius: var(--radius-xl);
+  background: var(--background);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+/* The bar and the Finder stand 12 from the window's foot, or on a phone's
+   keyboard while it is up (--keyboard, set by the bar). */
+@utility system-foot {
+  position: fixed;
+  inset-inline: 12px;
+  bottom: calc(12px + var(--keyboard, 0px));
+}
+@utility system-finder-tall {
+  height: min(var(--size-finder-phone), calc(100dvh - 96px - var(--keyboard, 0px)));
+  @media (width >= 48rem) {
+    height: var(--size-finder-tall);
+  }
+}
+/* The room an object gives its inspector: its width and the 12 beside it. */
+@utility inspector-room {
+  --inspector: calc(var(--size-inspector) + 12px);
+}
+@utility inspector-room-code {
+  --inspector: calc(var(--size-inspector-code) + 12px);
+}
+
+html[data-page-nav] [data-system-inspector] {
+  view-transition-name: system-inspector;
+}
+
+/* The inspector stays put from one object to the next: only what it says changes. */
+::view-transition-group(system-inspector) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-old(system-inspector) {
+  display: none;
+}
+
+::view-transition-new(system-inspector) {
+  animation: none;
+}
