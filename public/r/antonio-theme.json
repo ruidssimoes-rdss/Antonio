@@ -20,8 +20,20 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "4.7.1",
+    "release": "4.8.0",
     "changes": [
+      {
+        "date": "2026-12-21",
+        "version": "4.8.0",
+        "kind": "New",
+        "text": "`--info-border`, so an info message has an edge like success, warning and destructive."
+      },
+      {
+        "date": "2026-12-21",
+        "version": "4.8.0",
+        "kind": "Updated",
+        "text": "softer greys. The page is `#1f1f1f` (was `#111111`), panels and cards `#2b2b2b` (was `#191919`), menus and tooltips `#353535` (was `#222222`). Status colours, cobalt, selection and the quiet greys move with them, solved again for the lighter ground so they read as clearly as before. Every app's Night changes on its next update; Day stays as it was. The theme generator uses the same values from installer `0.8.1`."
+      },
       {
         "date": "2026-12-21",
         "version": "4.7.1",
@@ -81,18 +93,6 @@
         "version": "3.5.0",
         "kind": "Updated",
         "text": "Transparent controls hover at 6% in Day and 11% in Night, the Night panel is `#111111` and the dialog backdrop is deeper (40% Day, 60% Night)."
-      },
-      {
-        "date": "2026-12-08",
-        "version": "3.4.0",
-        "kind": "Updated",
-        "text": "A new colour profile. The greys are neutral, and fills, hovers and borders are see-through black in Day and white in Night, so they sit cleanly on any surface. Night text goes up to `#efefef`, and in Night App Shell's panel sits on a near-black frame (`#050505`). Red, green and amber are redrawn, each at 4.5:1 or more as text."
-      },
-      {
-        "date": "2026-12-07",
-        "version": "3.2.0",
-        "kind": "Updated",
-        "text": "`--font-sans` and `--font-mono` end in the system's own fonts, so text never falls back to a serif."
       }
     ]
   }
