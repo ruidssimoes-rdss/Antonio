@@ -105,7 +105,7 @@ const allow = [
   { file: "src/components/ui/section-reader.tsx", text: "text-base text-primary", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
   { file: "src/components/ui/intro-card.tsx", text: "text-base font-medium", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
   { file: "src/components/ui/intro-card.tsx", text: "text-base text-muted-foreground", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
-  { file: "src/app/system/bar.tsx", text: "text-base", rule: "ladder", why: "The Finder field, like Input: under 16px a phone zooms the page when it is tapped." },
+  { file: "src/app/system/search.tsx", text: "text-base", rule: "ladder", why: "The search field, like Input: under 16px a phone zooms the page when it is tapped." },
   { file: "src/components/landing/word-drum.tsx", text: "text-2xl", rule: "ladder", why: "The landing drum stays as it is." },
   // signal
   { file: "src/app/library/miniatures.tsx", text: "border-tooltip-border/80", rule: "signal", why: "The glass tooltip in its miniature: the bordered tooltip is its look, its shadow only in Day." },
@@ -137,7 +137,7 @@ const checks = [
   { rule: "dash", re: /[\u2013\u2014]|&[mn]dash;|\\u201[34]/g, say: "no em or en dashes; use a comma, colon, full stop or hyphen" },
   // The site's frame (the sidebar, the top row, Search) reads at 4.5:1: no
   // text faded with an alpha; text-quiet-foreground is the quietest step.
-  { rule: "chrome", only: ["src/components/ui/app-shell.tsx", "src/app/site-shell.tsx", "src/app/catalogue/search.tsx"], re: /(?<![\w-])text-(?:muted-|quiet-)?foreground\/\d+(?![\w-])/g, say: "faded text in the site's frame; use text-muted-foreground or text-quiet-foreground" },
+  { rule: "chrome", only: ["src/components/ui/app-shell.tsx", "src/app/site-shell.tsx"], re: /(?<![\w-])text-(?:muted-|quiet-)?foreground\/\d+(?![\w-])/g, say: "faded text in the site's frame; use text-muted-foreground or text-quiet-foreground" },
   // A utility or property in brackets (h-[30px], [--lh:28px]); not a variant (min-[390px]:).
   { rule: "size", re: /(?<![\w-])-?(?:[a-z][a-z0-9-]*-\[((?:[^[\]]|\[[^\]]*\])*)\]|\[(-{0,2}[a-z][\w-]*:(?:[^[\]]|\[[^\]]*\])*)\])(?!:)/g, test: size },
 ]

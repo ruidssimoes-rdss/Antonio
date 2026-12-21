@@ -1,83 +1,80 @@
-/* António's own frame: the bar, the Finder, the inspector and the stage. It
-   belongs to this site, not to the theme the apps install, so its tokens and
-   utilities live here. Everything it draws with comes from globals.css. */
+/* António's own site: four bars, a wall of tiles, and pages on the same
+   eight columns. It belongs to this site, not to the theme the apps install,
+   so its colours and utilities live here. Every value comes from globals.css. */
+
+/* The frame has room for two index columns, a canvas and a panel. */
+@custom-variant wide (@media (width >= 68.75rem));
 
 @theme inline static {
-  /* The system's frame: 12 round every sheet, the bar 52 tall, and the band
-     it leaves at the window's foot (12, 52 and 12), which no sheet enters.
-     The inspector's two widths: settings, and code. */
-  --size-system-bar: 52px;
-  --size-system-band: 76px;
-  --size-inspector: 360px;
-  --size-inspector-code: 600px;
-  --size-finder: 1080px;
-  --size-finder-tall: min(784px, calc(100dvh - 96px));
-  --size-finder-phone: 62dvh;
+  --color-ground: var(--site-ground);
+  --color-tile: var(--site-tile);
+  --color-tile-on: var(--site-tile-on);
+  --color-bar: var(--site-bar);
+  --color-lit: var(--site-lit);
+  --color-faint: var(--site-faint);
+
+  /* The bars, and where the page starts under them: 10, 28 and 10. */
+  --size-site-bar: 28px;
+  --size-site-top: 48px;
+  /* The wall's first row, one tile's room under the bars. */
+  --size-site-wall: calc((100vw - 90px) / 8 - 10px);
+  /* On a pack, the install bar's row comes out of that room. */
+  --size-site-pack: calc((100vw - 90px) / 8 - 48px);
+  /* A tile inside the frame: the page's foot is 10 from the window's. */
+  --size-site-page: calc(100dvh - 48px);
 }
 
 @layer base {
   :root,
   .light {
-    --system-sheet: var(--card);
-    --system-shadow: 0 0 0 1px var(--border), 0 16px 40px -16px color-mix(in oklab, var(--foreground) 18%, transparent);
+    --site-ground: var(--antonio-200);
+    --site-tile: var(--card);
+    --site-tile-on: var(--antonio-300);
+    --site-bar: var(--antonio-300);
+    --site-lit: color-mix(in srgb, var(--antonio-350), var(--antonio-400));
+    --site-faint: var(--antonio-825);
   }
 
   .dark {
-    --system-sheet: var(--card);
-    --system-shadow: inset 0 0 0 1px var(--border), 0 16px 40px -16px color-mix(in oklab, var(--background) 80%, transparent);
+    --site-ground: var(--background);
+    --site-tile: var(--card);
+    --site-tile-on: var(--antonio-875);
+    --site-bar: var(--popover);
+    --site-lit: color-mix(in srgb, var(--antonio-875), var(--antonio-850));
+    --site-faint: var(--muted-foreground);
   }
 }
 
-/* The sheet: the one raised surface of the system. The bar, the Finder, the
-   inspector and a running screen are all this: 20 corners, a hairline and one
-   soft shadow, 12 from the window's edges and from each other. */
-@utility system-sheet {
-  border-radius: var(--radius-3xl);
-  background: var(--system-sheet);
-  box-shadow: var(--system-shadow);
+/* The one menu of the site: the bars' own material, rows as tall as the
+   index's, words 20 from the edge as in the bars. */
+@utility site-menu {
+  max-width: none;
+  border-radius: var(--radius-md);
+  background: var(--site-bar);
+  color: var(--foreground);
+
+  & [role^="menuitem"] {
+    height: 32px;
+    border-radius: var(--radius-sm);
+    padding-inline: 13px;
+  }
+  & [data-slot="dropdown-menu-label"] {
+    padding-inline: 13px;
+    color: var(--site-faint);
+  }
 }
-/* Where a live thing plays inside a sheet: the ground itself, showing
-   through, with a hairline round it. */
-@utility system-stage {
-  border-radius: var(--radius-xl);
-  background: var(--background);
-  box-shadow: inset 0 0 0 1px var(--border);
+
+/* Lists and panels scroll without a bar: their rows run past the foot. */
+@utility site-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
 }
-/* The bar and the Finder stand 12 from the window's foot, or on a phone's
-   keyboard while it is up (--keyboard, set by the bar). */
-@utility system-foot {
-  position: fixed;
-  inset-inline: 12px;
-  bottom: calc(12px + var(--keyboard, 0px));
-}
-@utility system-finder-tall {
-  height: min(var(--size-finder-phone), calc(100dvh - 96px - var(--keyboard, 0px)));
+
+/* The paper a prompt opens in: its bar's width, and never under 340. */
+@utility site-paper {
+  width: calc(100vw - 20px) !important;
   @media (width >= 48rem) {
-    height: var(--size-finder-tall);
+    width: max(340px, calc((100vw - 50px) / 4)) !important;
   }
-}
-/* The room an object gives its inspector: its width and the 12 beside it. */
-@utility inspector-room {
-  --inspector: calc(var(--size-inspector) + 12px);
-}
-@utility inspector-room-code {
-  --inspector: calc(var(--size-inspector-code) + 12px);
-}
-
-html[data-page-nav] [data-system-inspector] {
-  view-transition-name: system-inspector;
-}
-
-/* The inspector stays put from one object to the next: only what it says changes. */
-::view-transition-group(system-inspector) {
-  animation: none;
-  z-index: 1;
-}
-
-::view-transition-old(system-inspector) {
-  display: none;
-}
-
-::view-transition-new(system-inspector) {
-  animation: none;
 }

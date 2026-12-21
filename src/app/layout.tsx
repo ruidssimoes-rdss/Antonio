@@ -6,8 +6,6 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import { isLive, items, row } from "@/catalogue"
 import { PageNavMark } from "@/app/page-transition"
 import { SiteFrame } from "@/app/site-shell"
-import { foundations } from "@/app/foundations/foundations"
-import { behaviours } from "@/app/motion/motion"
 import { places } from "@/app/system/places"
 import "./globals.css"
 
@@ -35,20 +33,6 @@ export const metadata: Metadata = {
 // Search: every live item (the rules too), slim.
 const searchRows = items.filter(isLive).map(row)
 
-// Every place's order, for the page transitions: a thing further down its
-// place comes in from the right, one further up from the left.
-const placeOrder = Object.fromEntries(["/library", "/blocks", "/foundations", "/motion", "/patterns", "/packs"].map((base) => [
-  base,
-  places.flatMap(({ things }) => things.map(({ href }) => href)).filter((href) => href.startsWith(`${base}/`)),
-]))
-
-// The Finder plays a foundation or a motion page as its drawing. Those read
-// the theme file, so they are drawn here, on the server.
-const drawings = Object.fromEntries([
-  ...foundations.map(({ slug, Art }) => [`/foundations/${slug}`, <Art key={slug} />]),
-  ...behaviours.map(({ slug, Art }) => [`/motion/${slug}`, <Art key={slug} />]),
-])
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -56,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-full flex-col bg-ground">
         <ThemeProvider
           attribute="class"
           value={{ light: "theme-light", dark: "dark" }}
@@ -65,8 +49,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           disableTransitionOnChange
         >
           <TooltipProvider>
-            <PageNavMark orders={placeOrder} />
-            <SiteFrame places={places} drawings={drawings} search={searchRows}>
+            <PageNavMark />
+            <SiteFrame places={places} search={searchRows}>
               {children}
             </SiteFrame>
           </TooltipProvider>

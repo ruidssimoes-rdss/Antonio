@@ -1,68 +1,72 @@
 import type { Metadata } from "next"
-import type { ReactNode } from "react"
+import Link from "next/link"
 
-import { PageTransition } from "@/app/page-transition"
-import { DetailHead, SectionHead } from "@/app/page-intro"
+import { Board, type BoardTile } from "@/app/system/board"
 
 import { Inline } from "../inline"
-import { checklist, patternsFor, rules } from "../patterns"
-import { RulesReader } from "../rules"
-import { tasteParts, tasteRules } from "../taste"
+import { checklist, legacyNumbers, patternsFor, ruleAnchor, rules } from "../patterns"
+import { tasteRules } from "../taste"
 
 export const metadata: Metadata = {
   title: "Rules",
   description: "How much a screen can carry, where each piece goes, and how it is set.",
 }
 
-// A section of the 600 column on the gutter: the site's section head, 12
-// above the content.
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex w-full max-w-150 flex-col gap-3">
-      <SectionHead title={title} />
-      {children}
-    </section>
-  )
-}
+const list = (
+  <ol className="flex flex-col gap-3 text-sm leading-5">
+    {checklist.map((step) => (
+      <li key={step}>
+        <Inline text={step} />
+      </li>
+    ))}
+  </ol>
+)
 
-// The rules: one 600 column on the gutter, as on Credits, the
-// breadcrumb in the strip naming the page: the intro, the checklist (the same six lines as
-// the agent skill), then the rules as a list and a reader, each with its
-// check and the patterns that follow it. Then the taste rules, by part, in
-// the same list and reader, numbered on from the screen rules.
+// The rules, a tile each, by the numbers the patterns and prompts cite: the
+// picked one reads in the panel. A link to a rule's anchor opens it, and so
+// does an old #rule-<n> link, on the rule it meant.
 export default function Rules() {
-  const usedIn = Object.fromEntries(
-    rules.map(({ number }) => [number, patternsFor(number).map(({ slug, name }) => ({ href: `/patterns/${slug}`, name }))])
-  )
-  return (
-    <PageTransition>
-      <div data-page-content className="flex w-full max-w-150 flex-col gap-10 pb-24">
-        <DetailHead title="Rules" className="mb-0">
-          A screen breaks when it carries too many pieces at the same weight. These rules set what it can carry, where
-          each piece goes, and how it is set.
-        </DetailHead>
-
-        <Section title="Before you build a screen">
-          <ol className="flex flex-col gap-0.5">
-            {checklist.map((step) => (
-              <li key={step} className="py-1.5 text-sm text-muted-foreground">
-                <Inline text={step} />
-              </li>
-            ))}
-          </ol>
-        </Section>
-
-        <Section title="Rules">
-          <RulesReader rules={rules} usedIn={usedIn} />
-        </Section>
-
-        {tasteParts.map(({ part, line }) => (
-          <Section key={part} title={part}>
-            <p className="text-sm text-muted-foreground">{line}</p>
-            <RulesReader rules={tasteRules.filter((rule) => rule.part === part)} usedIn={{}} />
-          </Section>
-        ))}
-      </div>
-    </PageTransition>
-  )
+  const all = [...rules, ...tasteRules]
+  const tiles = all.map((rule): BoardTile => {
+    const used = rule.number > rules.length ? [] : patternsFor(rule.number)
+    return {
+      key: ruleAnchor(rule),
+      name: rule.title,
+      body: <span className="mt-1 mr-auto mb-auto text-xs text-faint tabular-nums">{rule.number}</span>,
+      pages: [
+        {
+          value: "rule",
+          label: "Rule",
+          copy: `${rule.title}\n\n${rule.rule}\n\nCheck: ${rule.check}`,
+          body: (
+            <div className="flex flex-col gap-4 text-sm leading-5">
+              <h2 className="font-medium">{rule.title}</h2>
+              <p>
+                <Inline text={rule.rule} />
+              </p>
+              <p className="border-t border-border pt-4 text-muted-foreground">{rule.check}</p>
+              {used.length > 0 && (
+                <p className="flex flex-wrap gap-x-3 gap-y-1 border-t border-border pt-4">
+                  {used.map(({ slug, name }) => (
+                    <Link key={slug} href={`/patterns/${slug}`} className="rounded-xs underline-offset-4 outline-none hover:underline focus-visible:outline-(length:--size-focus) focus-visible:outline-ring focus-visible:outline-solid">
+                      {name}
+                    </Link>
+                  ))}
+                </p>
+              )}
+            </div>
+          ),
+        },
+        { value: "checklist", label: "Checklist", copy: checklist.join("\n"), body: list },
+      ],
+    }
+  })
+  const hashes = Object.fromEntries([
+    ...all.map((rule) => [ruleAnchor(rule), ruleAnchor(rule)]),
+    ...Object.entries(legacyNumbers).flatMap(([old, now]) => {
+      const rule = rules.find(({ number }) => number === now)
+      return rule ? [[`rule-${old}`, ruleAnchor(rule)]] : []
+    }),
+  ])
+  return <Board name="Rules" tiles={tiles} hashes={hashes} />
 }

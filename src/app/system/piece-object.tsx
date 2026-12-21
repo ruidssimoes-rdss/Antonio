@@ -6,21 +6,25 @@ import { cn } from "cn"
 import { tileStack } from "@/app/library/demos/row"
 import type { PropsComponent } from "@/app/library/props"
 import { StageActive, stageRows } from "@/app/library/stage"
-import { Switch } from "@/components/ui/switch"
+import { DropdownMenuCheckboxItem, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
 
-import { Choice, ObjectView, SettingRow, type Ref, type SourceFile } from "./object"
+import { Canvas } from "./canvas"
+import type { SourceFile } from "./files"
+import { Code, Panel, Props } from "./panel"
 import { scenes, startValues, type Value } from "./scenes"
 
-// A piece as an object. With a scene, its settings change the scene and the
-// code together. Without one yet, its settings are the demos it already has,
-// one on the stage at a time.
+// A piece's page: the piece on the canvas, its code and props beside it.
+// With a scene, the variants menu changes the scene and the code together.
+// Without one, it goes through the piece's demos, one at a time.
 function PieceObject({
   slug,
   name,
   code,
   files,
+  command,
+  prompt,
+  components,
   children,
-  ...rest
 }: {
   slug: string
   name: string
@@ -29,7 +33,6 @@ function PieceObject({
   command: string
   prompt: string
   components: PropsComponent[]
-  related?: { title: string; list: Ref[] }
   // The piece's demos.
   children: ReactNode
 }) {
@@ -39,47 +42,89 @@ function PieceObject({
   const [active, setActive] = useState(0)
   const set = (key: string, value: Value) => setValues((now) => ({ ...now, [key]: value }))
 
+  const shown = scene ? scene.code(values) : code
+  const source = files.map(({ path, content }) => (files.length > 1 ? `// ${path}\n\n${content}` : content)).join("\n\n")
+  const panel = (
+    <Panel
+      label={`${name}, code`}
+      prompt={prompt}
+      pages={[
+        { value: "code", label: "Code", copy: shown, body: <Code install={command}>{shown}</Code> },
+        ...(components.length ? [{ value: "props", label: "Props", body: <Props components={components} /> }] : []),
+        ...(source ? [{ value: "source", label: "Source", copy: source, body: <Code>{source}</Code> }] : []),
+      ]}
+    />
+  )
+
   if (scene) {
     const { Scene, controls } = scene
+    const choices = controls.filter((control) => "options" in control)
+    const switches = controls.filter((control) => !("options" in control))
     return (
-      <ObjectView
-        name={name}
-        files={[{ path: "example.tsx", content: scene.code(values) }, ...files]}
-        settings={controls.map((control) => (
-          <SettingRow key={control.key} label={control.label}>
-            {"options" in control ? (
-              <Choice label={control.label} value={String(values[control.key])} options={control.options} onChange={(next) => set(control.key, next)} />
-            ) : (
-              <Switch aria-label={control.label} checked={values[control.key] === true} onCheckedChange={(next) => set(control.key, next)} />
-            )}
-          </SettingRow>
-        ))}
-        {...rest}
-      >
-        <div className="flex flex-1 items-center-safe justify-center-safe px-4 py-10 lg:p-10">
-          <Scene values={values} set={set} />
-        </div>
-      </ObjectView>
+      <>
+        <Canvas
+          name={name}
+          menu={
+            controls.length > 0 && (
+              <>
+                {choices.map((control) => (
+                  <DropdownMenuGroup key={control.key}>
+                    <DropdownMenuLabel>{control.label}</DropdownMenuLabel>
+                    <DropdownMenuRadioGroup value={String(values[control.key])} onValueChange={(next) => set(control.key, String(next))}>
+                      {"options" in control &&
+                        control.options.map((option) => (
+                          <DropdownMenuRadioItem key={option.value} value={option.value}>
+                            {option.label}
+                          </DropdownMenuRadioItem>
+                        ))}
+                    </DropdownMenuRadioGroup>
+                  </DropdownMenuGroup>
+                ))}
+                {switches.map((control) => (
+                  <DropdownMenuCheckboxItem key={control.key} checked={values[control.key] === true} onCheckedChange={(next) => set(control.key, next)}>
+                    {control.label}
+                  </DropdownMenuCheckboxItem>
+                ))}
+              </>
+            )
+          }
+        >
+          <div className="flex flex-1 items-center-safe justify-center-safe p-4 wide:p-10">
+            <Scene values={values} set={set} />
+          </div>
+        </Canvas>
+        {panel}
+      </>
     )
   }
 
   return (
-    <ObjectView
-      name={name}
-      files={[{ path: "example.tsx", content: code }, ...files]}
-      settings={
-        demos.length > 1 && (
-          <SettingRow label="Showing">
-            <Choice label="Showing" value={String(active)} options={demos.map((label, index) => ({ value: String(index), label }))} onChange={(next) => setActive(Number(next))} />
-          </SettingRow>
-        )
-      }
-      {...rest}
-    >
-      <DemoStage active={active} count={demos.length} onDemos={setDemos} onActive={setActive}>
-        {children}
-      </DemoStage>
-    </ObjectView>
+    <>
+      <Canvas
+        name={name}
+        menu={
+          demos.length > 1 && <DemoMenu demos={demos} active={active} onActive={setActive} />
+        }
+      >
+        <DemoStage active={active} count={demos.length} onDemos={setDemos} onActive={setActive}>
+          {children}
+        </DemoStage>
+      </Canvas>
+      {panel}
+    </>
+  )
+}
+
+// The demos by name, one shown at a time.
+function DemoMenu({ demos, active, onActive }: { demos: string[]; active: number; onActive: (index: number) => void }) {
+  return (
+    <DropdownMenuRadioGroup value={String(active)} onValueChange={(next) => onActive(Number(next))}>
+      {demos.map((label, index) => (
+        <DropdownMenuRadioItem key={index} value={String(index)}>
+          <span className="truncate">{label}</span>
+        </DropdownMenuRadioItem>
+      ))}
+    </DropdownMenuRadioGroup>
   )
 }
 
@@ -138,17 +183,17 @@ function DemoStage({
         "flex flex-1 flex-col",
         "not-data-ready:[&_[data-slot=demo-row]~[data-slot=demo-row]]:hidden data-ready:[&_[data-stage-row]:not([data-stage-active])]:hidden",
         "[&_:has(>[data-slot=demo-row])]:flex [&_:has(>[data-slot=demo-row])]:flex-1 [&_:has(>[data-slot=demo-row])]:flex-col",
-        "[&_[data-slot=demo-row]:not([data-slot=demo-row]_*)]:flex-1 [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)]:overflow-visible [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)]:rounded-none [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)]:p-4 lg:[&_[data-slot=demo-row]:not([data-slot=demo-row]_*)]:p-10",
+        "[&_[data-slot=demo-row]:not([data-slot=demo-row]_*)]:flex-1 [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)]:overflow-visible [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)]:rounded-none [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)]:p-4 wide:[&_[data-slot=demo-row]:not([data-slot=demo-row]_*)]:p-10",
         "[&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>p]:sr-only",
         "[&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:flex-1 [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:content-center [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:items-center-safe [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:justify-center-safe [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:py-0",
         tileStack
       )}
     >
-      <div className="flex flex-1 flex-col not-has-[[data-slot=demo-row]]:items-center-safe not-has-[[data-slot=demo-row]]:justify-center-safe not-has-[[data-slot=demo-row]]:p-4 lg:not-has-[[data-slot=demo-row]]:p-10">
+      <div className="flex flex-1 flex-col not-has-[[data-slot=demo-row]]:items-center-safe not-has-[[data-slot=demo-row]]:justify-center-safe not-has-[[data-slot=demo-row]]:p-4 wide:not-has-[[data-slot=demo-row]]:p-10">
         <StageActive.Provider value={count > 1 ? active : null}>{children}</StageActive.Provider>
       </div>
     </div>
   )
 }
 
-export { PieceObject }
+export { DemoMenu, DemoStage, PieceObject }

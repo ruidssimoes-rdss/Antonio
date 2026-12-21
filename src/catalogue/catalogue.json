@@ -374,10 +374,7 @@
     "site/foundations",
     "site/get-started",
     "site/get-started/install",
-    "site/library",
     "site/motion",
-    "site/patterns",
-    "site/shell",
     "site/system"
    ],
    "requiresTokens": [
@@ -582,8 +579,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell",
-    "site/system"
+    "site/shell"
    ],
    "requiresTokens": [
     "--gutter-fluid",
@@ -777,8 +773,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell",
-    "site/system"
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 897,
@@ -908,7 +903,6 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
-    "site/catalogue",
     "site/get-started/install",
     "site/library",
     "site/patterns/document-check",
@@ -1057,8 +1051,7 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell",
-    "site/system"
+    "site/shell"
    ],
    "requiresTokens": [
     "--brand",
@@ -1614,13 +1607,11 @@
     "reading-app/termos",
     "site/canvas",
     "site/canvas/frame",
-    "site/catalogue",
     "site/foundations",
     "site/get-started",
     "site/get-started/install",
     "site/library",
     "site/motion",
-    "site/patterns",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -2045,7 +2036,6 @@
     "finance-app/settings",
     "finance-app/settings/product-dictionary",
     "reading-app/aula/[id]",
-    "site/catalogue",
     "site/foundations",
     "site/patterns/list",
     "site/patterns/overview",
@@ -2118,7 +2108,6 @@
    "usedBy": [
     "site/get-started",
     "site/get-started/install",
-    "site/library",
     "site/system"
    ],
    "requiresTokens": [],
@@ -2350,7 +2339,6 @@
     "reading-app/home",
     "site/canvas",
     "site/canvas/frame",
-    "site/catalogue",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -2361,8 +2349,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell",
-    "site/system"
+    "site/shell"
    ],
    "requiresTokens": [
     "--radius-xl"
@@ -2492,8 +2479,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell",
-    "site/system"
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 1592,
@@ -2587,9 +2573,6 @@
     "site/foundations",
     "site/get-started",
     "site/get-started/install",
-    "site/library",
-    "site/patterns",
-    "site/shell",
     "site/system"
    ],
    "requiresTokens": [],
@@ -2748,7 +2731,6 @@
    ],
    "usedBy": [
     "finance-app/home",
-    "site/catalogue",
     "site/patterns/list",
     "site/patterns/overview",
     "site/patterns/record"
@@ -3023,7 +3005,6 @@
     "reading-app/home",
     "site/canvas",
     "site/canvas/frame",
-    "site/catalogue",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -3034,8 +3015,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell",
-    "site/system"
+    "site/shell"
    ],
    "requiresTokens": [
     "--text-section",
@@ -3300,7 +3280,6 @@
     "finance-app/transactions",
     "finance-app/transactions/[month]",
     "reading-app/biblioteca/conjugacoes/[verb]",
-    "site/catalogue",
     "site/patterns/error",
     "site/patterns/first-run",
     "site/patterns/list",
@@ -3950,8 +3929,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell",
-    "site/system"
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 1315,
@@ -4400,7 +4378,6 @@
     "reading-app/home",
     "site/canvas",
     "site/canvas/frame",
-    "site/catalogue",
     "site/foundations",
     "site/library",
     "site/patterns/document-check",
@@ -4597,8 +4574,6 @@
     "reading-app/home",
     "site/canvas",
     "site/canvas/frame",
-    "site/catalogue",
-    "site/foundations",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -4786,7 +4761,6 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
-    "site/catalogue",
     "site/patterns/list",
     "site/patterns/overview",
     "site/patterns/record"
@@ -4869,7 +4843,6 @@
     "reading-app/home",
     "site/canvas",
     "site/canvas/frame",
-    "site/catalogue",
     "site/foundations",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -4881,8 +4854,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell",
-    "site/system"
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 396,
@@ -4959,9 +4931,6 @@
     "reading-app/home",
     "site/canvas",
     "site/canvas/frame",
-    "site/catalogue",
-    "site/foundations",
-    "site/motion",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -5100,7 +5069,6 @@
     "site/credits",
     "site/get-started",
     "site/get-started/install",
-    "site/motion",
     "site/patterns/overview",
     "site/patterns/sign-in"
    ],
@@ -5274,8 +5242,6 @@
     "reading-app/home",
     "site/canvas",
     "site/canvas/frame",
-    "site/catalogue",
-    "site/library",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -5565,7 +5531,6 @@
     "reading-app/privacidade",
     "reading-app/termos",
     "site/canvas/frame",
-    "site/patterns",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -5577,8 +5542,7 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell",
-    "site/system"
+    "site/shell"
    ],
    "requiresTokens": [
     "--size-row"
@@ -6457,7 +6421,8 @@
     "site/patterns/list",
     "site/patterns/no-results",
     "site/patterns/record",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/system"
    ],
    "requiresTokens": [],
    "size": 846,
@@ -6886,8 +6851,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell",
-    "site/system"
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 4621,
@@ -6937,8 +6901,7 @@
     "site/patterns/error",
     "site/patterns/first-run",
     "site/patterns/list",
-    "site/patterns/no-results",
-    "site/system"
+    "site/patterns/no-results"
    ],
    "requiresTokens": [],
    "size": 1371,
@@ -7075,9 +7038,6 @@
     "reading-app/home",
     "site/canvas",
     "site/canvas/frame",
-    "site/catalogue",
-    "site/foundations",
-    "site/library",
     "site/motion",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -7175,8 +7135,6 @@
     "finance-app/transactions",
     "reading-app/biblioteca",
     "reading-app/biblioteca/conjugacoes/[verb]",
-    "site/catalogue",
-    "site/foundations",
     "site/patterns/error",
     "site/patterns/first-run",
     "site/patterns/list",
@@ -7295,7 +7253,6 @@
     "site/canvas",
     "site/get-started",
     "site/library",
-    "site/patterns",
     "site/system"
    ],
    "requiresTokens": [],
@@ -7385,7 +7342,6 @@
     "reading-app/biblioteca",
     "reading-app/biblioteca/conjugacoes/[verb]",
     "site/canvas",
-    "site/library",
     "site/patterns/record",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
@@ -7544,9 +7500,6 @@
     "reading-app/home",
     "site/canvas",
     "site/canvas/frame",
-    "site/catalogue",
-    "site/library",
-    "site/patterns",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -7647,8 +7600,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
-    "site/shell",
-    "site/system"
+    "site/shell"
    ],
    "requiresTokens": [
     "--panel-edge",
@@ -7955,7 +7907,6 @@
     "finance-app/transactions/[month]",
     "reading-app/biblioteca",
     "reading-app/biblioteca/conjugacoes/[verb]",
-    "site/catalogue",
     "site/foundations",
     "site/motion",
     "site/patterns/error",
@@ -8334,7 +8285,6 @@
     "reading-app/guia",
     "reading-app/home",
     "site/foundations",
-    "site/motion",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
     "site/system"
@@ -8420,7 +8370,6 @@
     "reading-app/guia",
     "reading-app/home",
     "reading-app/privacidade",
-    "site/catalogue",
     "site/foundations",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -8699,7 +8648,6 @@
     "reading-app/home",
     "site/canvas",
     "site/canvas/frame",
-    "site/foundations",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -8711,8 +8659,7 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell",
-    "site/system"
+    "site/shell"
    ],
    "requiresTokens": [
     "--quiet-foreground",
@@ -8809,8 +8756,6 @@
     "reading-app/home",
     "site/canvas",
     "site/canvas/frame",
-    "site/catalogue",
-    "site/foundations",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -9053,7 +8998,7 @@
     "site/foundations",
     "site/get-started",
     "site/library",
-    "site/patterns",
+    "site/motion",
     "site/system"
    ],
    "requiresTokens": [
@@ -9132,7 +9077,6 @@
     "site/canvas",
     "site/get-started",
     "site/library",
-    "site/patterns",
     "site/system"
    ],
    "requiresTokens": [
@@ -9312,8 +9256,6 @@
     "reading-app/termos",
     "site/canvas",
     "site/canvas/frame",
-    "site/library",
-    "site/patterns",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",

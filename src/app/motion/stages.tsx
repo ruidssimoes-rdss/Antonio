@@ -7,7 +7,6 @@ import { CalendarIcon, CopyIcon, HomeIcon, PencilIcon, SchoolIcon, TagIcon, Tras
 import { BoxIcon } from "@/components/site-icons"
 import { WordDrum } from "@/components/landing/word-drum"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
@@ -99,51 +98,6 @@ function path(a: { x: number; y: number }, b: { x: number; y: number }, count: n
     x: a.x + ((b.x - a.x) * (i + 1)) / count,
     y: a.y + ((b.y - a.y) * (i + 1)) / count,
   }))
-}
-
-// Curves and timings ---------------------------------------------------------
-
-const lanes = [
-  { name: "Drum curve", variable: "--ease-drum", use: "Arriving: fast start, long settle" },
-  { name: "Even curve", variable: "--ease-even", use: "Resizing or leaving" },
-]
-
-function CurvesStage() {
-  const badges = useRef<(HTMLSpanElement | null)[]>([])
-
-  // Each Badge travels its track in 300 on its curve; reduced motion jumps.
-  useReplay(() => {
-    badges.current.forEach((badge, i) => {
-      const track = badge?.parentElement
-      if (!badge || !track) return
-      badge.getAnimations().forEach((animation) => animation.cancel())
-      badge.animate([{ translate: "0 0" }, { translate: `${track.clientWidth - badge.offsetWidth - 8}px 0` }], {
-        duration: prefersReducedMotion(badge) ? 0 : motionMs("--duration-move", 300),
-        easing: cssVariable(lanes[i].variable) || "ease",
-        fill: "forwards",
-      })
-    })
-  })
-
-  return lanes.map(({ name, variable, use }, i) => (
-    <Row key={name} label={name}>
-      <div className="flex w-full flex-col gap-2">
-        <p className="text-xs text-muted-foreground">
-          {variable}, {use}
-        </p>
-        <div className="relative flex h-9 items-center rounded-lg bg-muted px-1">
-          <span
-            ref={(el) => {
-              badges.current[i] = el
-            }}
-            className="inline-flex"
-          >
-            <Badge variant="secondary">300</Badge>
-          </span>
-        </div>
-      </div>
-    </Row>
-  ))
 }
 
 // Moving highlight -----------------------------------------------------------
@@ -900,7 +854,6 @@ function ReducedMotionStage() {
 export {
   path,
   playDrag,
-  CurvesStage,
   MovingHighlightStage,
   SpringsStage,
   GenieStage,

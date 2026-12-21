@@ -11,7 +11,8 @@ const nextConfig: NextConfig = {
   // Old addresses come from the catalogue (src/catalogue/catalogue.json):
   // each item's aliases send to it; an archived item's page sends to the
   // item that replaced it, an internal one's to where it lives now. The .md
-  // copies follow. The Library and Blocks indexes are the Catalogue now.
+  // copies follow. The Catalogue is the front page, and a section with no
+  // page of its own opens on its first.
   async redirects() {
     const catalogue = JSON.parse(readFileSync(join(import.meta.dirname, "src/catalogue/catalogue.json"), "utf8")) as {
       items: { kind: string; path: string; status: string; aliases: string[]; supersededBy?: string; redirectTo?: string }[];
@@ -30,8 +31,10 @@ const nextConfig: NextConfig = {
     return [
       { source: "/changelog", destination: changelog, permanent: false },
       { source: "/changelog.md", destination: changelog, permanent: false },
-      { source: "/library", destination: "/catalogue?kind=piece", permanent: false },
-      { source: "/blocks", destination: "/catalogue?kind=block", permanent: false },
+      ...["/library", "/blocks", "/catalogue", "/packs"].map((source) => ({ source, destination: "/", permanent: false })),
+      { source: "/foundations", destination: "/foundations/colour", permanent: false },
+      { source: "/motion", destination: "/motion/principles", permanent: false },
+      { source: "/patterns", destination: "/patterns/list", permanent: false },
       ...pairs.flatMap(([source, destination]) => [
         { source, destination, permanent: true },
         { source: `${source}.md`, destination: `${destination}.md`, permanent: true },

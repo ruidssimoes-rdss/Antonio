@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 
 import { add, pieceItem } from "@/app/get-started/install"
 import { buildPrompt } from "@/app/library/prompt"
-import { related, sourceFiles } from "@/app/system/files"
+import { sourceFiles } from "@/app/system/files"
 import { PieceObject } from "@/app/system/piece-object"
 
 import { getPiece, pieces } from "../pieces"
@@ -35,7 +35,6 @@ export default async function PiecePage({ params }: PageProps<"/library/[slug]">
       components={importedComponents(code)
         .filter(({ file }) => file === item)
         .map(({ component }) => component)}
-      related={related("piece", slug)}
     >
       <Demo />
     </PieceObject>
