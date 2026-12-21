@@ -951,7 +951,9 @@ function DataTable<TData extends object>({
         role="listitem"
         aria-current={current ? "true" : undefined}
         data-current={current ? "" : undefined}
-        className={cn("rounded-none border-0 border-t border-border px-4", current && "bg-selected")}
+        // text-start: a row that opens is a button, which would centre a
+        // title long enough to wrap.
+        className={cn("rounded-none border-0 border-t border-border px-4 text-start", current && "bg-selected")}
         render={onRowClick ? <button type="button" onClick={() => onRowClick(row.original)} /> : undefined}
       >
         <ItemContent className="min-w-0">

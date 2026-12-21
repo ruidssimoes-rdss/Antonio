@@ -2,6 +2,41 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 4.7.0
+
+21 December 2026
+
+### New
+
+- **Canvas, app screens**: a board now takes app screens as well as site pages. Start from a starter, or add any app block with `⌘K` as a page of its own, at `1440px`, `1024px` and phone width, in Day, Night or both. A chosen page swaps its screen and its state from the bar, and Compare sets every state of a screen side by side to keep one by its letter. A board's JSON takes pages of kind `app`, and the guide for an assistant lists every screen and its states.
+
+- **Canvas, Show the math**: `M` draws a page's measures over it in every frame: how far apart its sections stand (`128px`, or `64px` where joined), how wide each one is (`440px`, `680px`, or the column with `24px` each side on a phone), and the type step of each line. Anything on no rule gets a red line and what it measures; under each frame, the sizes, weights, distances and widths found, and how many are off. The numbers are the ones `antonio-ui check` reads, kept in one file.
+- **Canvas, notes and gaps**: a page or a section takes a note, shown beside it and written into the pick sheet. A gap stands where a piece António does not have would go, at `440px` or `680px`, with a brief in words; the pick sheet lists every gap as a piece to ask for.
+- **Canvas, sharing**: the Board menu saves a board as a file and opens one, copies a link that holds the whole board, copies the pick sheet (what was kept, page by page, in words), and hands the board to an assistant with the pick sheet, the board and the guide in one.
+- **Canvas, asides**: on a starter, the bar docks an aside beside the page (Details, Activity, none or its own) at `280px`, `360px`, `480px`, `560px` or half the panel, and keeps it when the screen is swapped.
+- **Canvas, the board itself**: `⌘Z` and `⇧⌘Z` step back and forward through every change. A page duplicates as an alternative beside itself and the two take letters, renames and goes from the More menu; the board renames from the Board menu. A click on a frame's name brings that frame to the middle as large as fits, `0` fits the whole board again, and `?` lists the keys.
+
+- **Canvas, from board to code**: Copy the page's code, in a page's More menu, writes the page as it would be built: the parts it was laid out with, in order, each in the look that was kept, with the changed words laid over the pack's own. A gap becomes a remark where the missing piece goes. An app page names its screen, its state and the command that adds it.
+- **Canvas, try a screen**: Try it, on an app page's bar, hands that frame to the pointer and the keys, so its buttons, menus and fields answer as they do in an app. `Esc` hands it back.
+- **Canvas, widths and keys**: the Board menu chooses which widths are on show. The arrows move the choice, up and down a page's sections and across the frames, and `↵` opens the chosen section's words. `Ctrl Y` redoes as `⇧⌘Z` does. With the math showing, the labels grow as the board zooms out, so they read at any zoom.
+- **Canvas, a stricter board**: a board with a key Canvas does not know, a page with no frame, the same frame twice, or a picture that is not a path or an `https` address is turned down with the place named. A link that is cut short says so. Words the same as a block's own are no longer kept as changes, and a step that changes nothing is no longer a step to undo.
+
+- **Canvas, a second round of fixes**: a dialog opened from a menu keeps the focus. A bar button pressed with the pointer hands the arrows and Enter back to the board, and Backspace on a button no longer removes a section. Choosing another frame ends Try it, Escape closes what the tried page has open before it hands the page back, and a page handed back returns to rest. Words put back as the block has them are no longer kept as a change. A block used twice on a page keeps each use's words apart in the copied code. A board refuses an empty picture address and a site page that carries a screen's keys.
+- **Canvas, adding in place**: the section under the pointer, and the chosen one, carry a plus on their lower edge; a block added from it lands right below. A note's card opens the note on a click. The widths on show have their own button on the dock, and the Board menu no longer repeats what the bars already hold. With the math showing, a width that repeats down the page is named once, so its label never sits on a gap's.
+- **Canvas, the board as an instrument**: the board is a mat a tone under the page, greyer in Day and deeper in Night, so a Day frame and a Night one both stand off it. The mat is cloth: lit from its top edge, with a fine grain over it that stays with the window. The bars are frosted and read as a different material from the frames beneath, lifted by the paper shadow in Day and by their lighter fill in Night. What is chosen has a `1px` cobalt line. The plus on a section's edge is a quiet pill, shown only in the frame the pointer is over or the choice was made in. The dock's icons share one weight; the widths on show are rows with a tick. In the bars, pickers have no box at rest and a section's width reads in mono (`440px`). Frame names are `12px` callouts, the widths in mono, close to the frame's top edge. Compare sits on the same mat, its controls on a frosted bar. A frame keeps the same lift off the mat at any zoom, a note beside a section is no longer cut at the frame's edge, and what Show the math counted reads as a mono readout. The math itself is drawn as hairlines with a tick at each end and a small figure beside them, the figure in cobalt and its name quiet; only what is on no rule is filled, in red.
+- **Canvas, the look of the board**: frames have rounded corners, a hairline and a soft shadow; a page's name and letter stand over its first frame, and each frame shows its width and a sun or a moon. What is chosen is outlined in cobalt. The board's name sits at the top left and renames on a click; copy a link and hand over sit at the top right. The bars are icons: each one says its name and its key in a tooltip when the pointer rests on it, and words stay only where an icon would be a guess. The dock gains a Math button and zoom in and out, and what Show the math counted shows on a card under each frame.
+
+### Updated
+
+- **List starter**: `state` shows the page under strain. `long` doubles the rows and makes names and owners two and a half times as long, `empty` is a workspace with no project yet, `error` is the list that did not load, `open` has a row open in the right panel.
+- **Overview starter**: `state` takes `long`, `empty` and `error` the same way: long labels and figures in the millions, a new workspace with nothing to chart, and the overview that did not load.
+- **Detail starter**: `state` takes `long`, `empty` and `error` too: three times the tasks with long names, a record with no tasks and no activity, and the record that did not load. Its parts are exported: `StarterDetailInspector` and `StarterDetailActivity`.
+- **Starters**: all four take `aside`, an App Shell aside docked beside the page; `null` leaves the page without one.
+
+### Fixed
+
+- **Data Table**: on a phone, a row that opens keeps a long title at the start of the line, not centred.
+
 ## 4.6.0
 
 21 December 2026

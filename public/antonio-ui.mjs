@@ -54,6 +54,7 @@ import { createInterface as lines } from "node:readline"
 import { fileURLToPath } from "node:url"
 
 import { resolve as resolveAsk } from "./resolve.mjs"
+import { spacingSteps as steps } from "./rules.mjs"
 import { bases, brandCss, checkTheme, contrasts, generateTheme, readTheme } from "./theme.mjs"
 
 const installer = "shadcn@4.23.1"
@@ -1358,7 +1359,8 @@ const byEye = [
 
 const palette = "black|white|(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\\d{2,3}"
 const colourUtility = "bg|text|border(?:-[xytrblse])?|ring|ring-offset|outline|fill|stroke|from|via|to|decoration|caret|accent|divide|placeholder|shadow"
-const spacingSteps = new Set(["0", "px", "0.5", "1", "1.5", "2", "2.5", "3", "4", "5", "6", "8", "10", "12", "16"])
+// The steps live in rules.mjs, which Canvas measures a drawn page by too.
+const spacingSteps = new Set(steps)
 
 // Sizes: a pixel or rem in brackets, but not 0px or 1px, and not radius,
 // shadow, font or motion, which have rules of their own.
