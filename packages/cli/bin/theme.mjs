@@ -216,7 +216,6 @@ const tokens = {
   "warning-border": ["rgb(255 129 0 / 49%)", "rgb(253 117 4 / 36%)"],
   "cobalt-subtle": ["oklch(from var(--cobalt) l c h / 10%)", "rgb(17 90 252 / 37%)"],
   "cobalt-border": ["oklch(from var(--cobalt) l c h / 33%)", "rgb(52 115 251 / 65%)"],
-  "cloth-frame": ["#ffffff", "#141414"],
   "cloth-ring": ["0 0 0 1px rgb(17 17 17 / 6%)", "0 0 0 1px rgb(255 255 255 / 7%)"],
   "cloth-well-top": ["#ffffff", "#262626"],
   "cloth-well-bottom": ["#ececec", "#121212"],

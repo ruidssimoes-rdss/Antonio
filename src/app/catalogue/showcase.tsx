@@ -14,9 +14,9 @@ import { Slider } from "@/components/ui/slider"
 // claim sits under it in ink with the rest muted.
 function Cloth({ lead, rest, className, children }: { lead: string; rest: string; className?: string; children: React.ReactNode }) {
   return (
-    <article className={cn("cloth-frame flex min-w-0 flex-col", className)}>
+    <article className={cn("flex min-w-0 flex-col", className)}>
       <div className="cloth-well flex min-h-70 flex-1 items-center justify-center">{children}</div>
-      <p className="px-4 pt-4 pb-5 text-lead text-muted-foreground">
+      <p className="pt-3 pb-2 text-lead text-muted-foreground">
         <span className="font-medium text-foreground">{lead}</span> {rest}
       </p>
     </article>
@@ -46,7 +46,7 @@ function Showcase() {
   const [open, setOpen] = React.useState(false)
   return (
     <section aria-label="Five live pieces" className="mb-16">
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-x-3 gap-y-8 lg:grid-cols-12">
         <Cloth className="lg:col-span-7" lead="Every line is yours." rest="Each piece is a file in your app, springs and all.">
           <div className="cloth-sheet">
             <div className="flex items-center gap-2 border-b py-2.5 pl-12 font-mono text-xs text-muted-foreground">

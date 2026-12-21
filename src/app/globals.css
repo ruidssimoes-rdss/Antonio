@@ -160,20 +160,16 @@
    get their own utilities: duration-overlay, -quick, -leave, -move and -theme. */
 /* Display type and figures take the display weight (--weight-display, 400):
    weight-display. */
-/* Cloth (the showcase card): frame 16 with 6 in, well 10 lit from the
-   top, fractal noise over it (160 tile), and a sheet that runs off the
-   well's bottom and left, its top right corner round. */
-@utility cloth-frame {
-  border-radius: 16px;
-  padding: 6px;
-  background: var(--cloth-frame);
-  box-shadow: var(--cloth-ring);
-}
+/* Cloth (the stage for real objects): one layer, 16 round with a
+   hairline, lit from the top, fractal noise over it (160 tile), and a
+   sheet that runs off its bottom and left, its top right corner round.
+   The caption sits on the paper below it, never in a frame around it. */
 @utility cloth-well {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 16px;
+  box-shadow: var(--cloth-ring);
   background: radial-gradient(130% 100% at 50% 0%, var(--cloth-well-top), var(--cloth-well-bottom));
   &::before {
     content: "";
@@ -759,7 +755,6 @@
   --cobalt-border: oklch(from var(--cobalt) l c h / 33%);
   /* Cloth: a showcase card. A frame with a hairline ring, a well lit from
      the top with fine grain over it, a sheet that runs off its edge. */
-  --cloth-frame: #ffffff;
   --cloth-ring: 0 0 0 1px rgb(17 17 17 / 6%);
   --cloth-well-top: #ffffff;
   --cloth-well-bottom: #ececec;
@@ -801,7 +796,6 @@
   --raised-shadow: 0 0 #0000;
   --panel-edge: var(--border);
   --panel-shadow: inset 0 1px 0 rgb(255 255 255 / 4%), 0 0 0 1px rgb(17 17 17 / 40%);
-  --cloth-frame: #141414;
   --cloth-ring: 0 0 0 1px rgb(255 255 255 / 7%);
   --cloth-well-top: #262626;
   --cloth-well-bottom: #121212;
