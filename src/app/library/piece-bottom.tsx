@@ -134,13 +134,14 @@ function UseList({ use }: { use: string[] }) {
 // The code row's two buttons: 24 targets, their glyphs at the chrome's 14.
 const codeIcon = "[&_svg:not([class*='size-'])]:size-3.5"
 
-// The code as a row under the stage, 8 under it, closed by default; open,
+// The code as a row under the stage, 12 under it, in the stage's cloth frame
+// (a hairline 4px round it, no fill), closed by default; open,
 // the whole sample with line numbers; at its end Open in a new tab (when
 // the page has a preview) and Copy either way.
 function ShowCode({ code, previewHref }: { code: string; previewHref?: string | null }) {
   const [open, setOpen] = useState(false)
   return (
-    <CodeBlock className="mb-3 rounded-xl border-transparent bg-muted dark:bg-muted">
+    <CodeBlock className="cloth-frame mt-3 mb-16 border-0 bg-transparent dark:bg-transparent">
       <div data-slot="show-code" className="flex h-10 items-center gap-2 pr-2 pl-3">
         <button
           type="button"
@@ -172,7 +173,7 @@ function ShowCode({ code, previewHref }: { code: string; previewHref?: string | 
         <CodeBlockCopyButton value={code} size="icon-sm" className={codeIcon} />
       </div>
       {open && (
-        <CodeBlockContent lineNumbers className="border-t border-border text-xs">
+        <CodeBlockContent lineNumbers className="rounded-xl bg-card text-xs ring-1 ring-border">
           {code}
         </CodeBlockContent>
       )}

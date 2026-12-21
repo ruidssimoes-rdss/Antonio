@@ -2,13 +2,21 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { ChangeTag } from "@/components/change-tag"
+import { BlockMiniature } from "@/app/blocks/overview"
 import { Tile, tileGrid } from "@/components/tile"
 import { SectionHead, PageIntro } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
 import { FoundationsList, FoundationsViewSwitch } from "@/app/foundations/overview-list"
 
 import { patternGroupLines, patternGroups, patterns, rules } from "./patterns"
-import { Sketch } from "./sketch"
+
+// The card shows the real screen the pattern's page plays, at rest. A
+// worked example has no block of its own, so its card shows the starter
+// it is built from.
+const worked: Record<string, string> = { "heavy-list": "starter-list", "heavy-record": "starter-detail" }
+function coverOf(stage: (typeof patterns)[number]["stage"]) {
+  return stage.kind === "block" ? { slug: stage.slug, state: stage.state } : { slug: worked[stage.slug] ?? "starter-list" }
+}
 
 export const metadata: Metadata = {
   title: "Patterns",
@@ -52,7 +60,7 @@ export default function Patterns() {
                       caption={pattern.caption}
                       tag={<ChangeTag page={`/patterns/${pattern.slug}`} />}
                     >
-                      <Sketch kind={pattern.sketch} className="max-w-64 scale-90" />
+                      <BlockMiniature {...coverOf(pattern.stage)} />
                     </Tile>
                   </li>
                 ))}

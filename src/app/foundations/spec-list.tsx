@@ -15,7 +15,7 @@ import { SpecChip } from "./spec-chip"
 
 // The column a specimen page and its foot sit in: 768 wide, on the 1280 page
 // column's left edge, so every page starts on one edge (rule 13).
-const specColumn = "mr-auto flex w-full max-w-192 min-w-0 flex-col gap-10"
+const specColumn = "mr-auto flex w-full max-w-192 min-w-0 flex-col gap-16"
 
 // A page: its name and one muted line (DetailHead), then the sections 40
 // apart.
@@ -46,7 +46,7 @@ function SpecSection({
   className?: string
 }) {
   return (
-    <section id={id} className={cn("flex min-w-0 scroll-mt-16 flex-col gap-3", className)}>
+    <section id={id} className={cn("flex min-w-0 scroll-mt-16 flex-col gap-4", className)}>
       {action ? (
         <div className="flex min-h-6 items-end justify-between gap-4">
           <SectionHead title={title} line={line} />
@@ -60,18 +60,21 @@ function SpecSection({
   )
 }
 
-// The list: the Flat surface, rows split by hairlines.
+// The list: the Flat surface, rows split by hairlines, held in the cloth
+// frame (a hairline 4px round it, 16px corners) like every stage and card.
 function SpecList({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <ul
-      data-spec-list=""
-      className={cn(
-        "flex min-w-0 flex-col divide-y divide-border overflow-hidden rounded-xl bg-card ring-1 ring-border",
-        className
-      )}
-    >
-      {children}
-    </ul>
+    <div className="cloth-frame min-w-0">
+      <ul
+        data-spec-list=""
+        className={cn(
+          "flex min-w-0 flex-col divide-y divide-border overflow-hidden rounded-xl bg-card ring-1 ring-border",
+          className
+        )}
+      >
+        {children}
+      </ul>
+    </div>
   )
 }
 

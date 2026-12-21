@@ -305,7 +305,7 @@ function Workbench({
               // A column that holds the demos stretches with them.
               "[&_:has(>[data-slot=demo-row])]:flex [&_:has(>[data-slot=demo-row])]:flex-1 [&_:has(>[data-slot=demo-row])]:flex-col",
               "[&_[data-slot=demo-row]:not([data-slot=demo-row]_*)]:flex-1 [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)]:p-10 [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>p]:sr-only",
-              "[&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:flex-1 [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:content-center [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:items-center [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:justify-center [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:py-0",
+              "[&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:flex-1 [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:content-center [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:items-center-safe [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:justify-center-safe [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:py-0",
               tileStack,
               width === "wide"
                 ? "w-[calc(var(--stage-max)+var(--stage-room))] shrink-0 max-md:w-full max-md:max-w-[calc(var(--stage-phone)+var(--stage-room))] max-md:shrink"
@@ -317,7 +317,7 @@ function Workbench({
             {/* The cloth's well: a demo with no named rows sits in it,
                 centred, 40 round it; a stage of rows makes each row its
                 own well (Row's tile), one showing at a time. */}
-            <div className="flex flex-1 flex-col not-has-[[data-slot=demo-row]]:cloth-well not-has-[[data-slot=demo-row]]:items-center not-has-[[data-slot=demo-row]]:justify-center not-has-[[data-slot=demo-row]]:p-10">
+            <div className="flex flex-1 flex-col not-has-[[data-slot=demo-row]]:cloth-well not-has-[[data-slot=demo-row]]:items-center-safe not-has-[[data-slot=demo-row]]:justify-center-safe not-has-[[data-slot=demo-row]]:p-10">
               <StageActive.Provider value={demos.length > 1 ? active : null}>{children}</StageActive.Provider>
             </div>
           </div>

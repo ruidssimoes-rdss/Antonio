@@ -26,11 +26,11 @@ const packIcons: Record<string, IconComponent> = {
 // Each pack's card shows one of its own pieces, live (or one of its
 // screens), so the well holds the real thing instead of a symbol.
 const packCover: Record<string, { piece: string } | { block: string }> = {
-  reading: { piece: "corner-fold" },
+  reading: { piece: "paged-reader" },
   learning: { block: "lesson" },
-  business: { piece: "period-picker" },
-  assistant: { piece: "prompt-box" },
-  marketing: { piece: "screen-stage" },
+  business: { block: "reconciliation" },
+  assistant: { block: "agent-approval" },
+  marketing: { block: "site-hero" },
   ambient: { piece: "orb" },
 }
 

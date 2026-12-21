@@ -212,6 +212,7 @@ function useModKey() {
 
 // The sidebar's rows for a section: its overview first, then its pages in
 // their groups, each group under a quiet label.
+// In the phone sheet (onPicked set) each row is 40 tall, a finger's size.
 function SidebarList({ section, pathname, onPicked }: { section: SiteSection; pathname: string; onPicked?: () => void }) {
   const groups: { label?: string; pages: SitePage[] }[] = []
   for (const page of section.pages) {
@@ -225,6 +226,7 @@ function SidebarList({ section, pathname, onPicked }: { section: SiteSection; pa
       look="plain"
       href={href}
       active={pathname === href}
+      className={cn(onPicked && "h-10")}
       render={<Link href={href} onClick={onPicked} />}
     >
       <span className="min-w-0 truncate">{name}</span>
@@ -249,7 +251,7 @@ function SidebarList({ section, pathname, onPicked }: { section: SiteSection; pa
 // The six sections, as the top bar names them: the current one in ink.
 function SectionLinks({ sections, current, onPicked, column = false }: { sections: SiteSection[]; current?: SiteSection; onPicked?: () => void; column?: boolean }) {
   return (
-    <nav aria-label="Sections" className={cn("flex", column ? "flex-col" : "items-center gap-1")}>
+    <nav aria-label="Sections" className={cn(column ? "grid grid-cols-2 gap-1" : "flex items-center gap-1")}>
       {sections.map((section) => {
         const here = section === current
         return (
@@ -261,7 +263,7 @@ function SectionLinks({ sections, current, onPicked, column = false }: { section
             className={cn(
               "flex h-7 items-center rounded-md px-2 text-sm transition-colors duration-quick ease-even",
               here ? "text-foreground" : "text-muted-foreground hover:text-foreground",
-              column && "h-9 px-2.5 text-[length:var(--text-lead)]",
+              column && "h-10 px-3",
               column && here && "bg-muted font-medium"
             )}
           >
@@ -487,13 +489,15 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
       )}
 
       <Sheet open={menu} onOpenChange={setMenu}>
-        <SheetContent side="left" className="w-80 gap-0 overflow-y-auto bg-background p-0">
+        <SheetContent side="left" className="w-80 gap-0 overflow-hidden bg-background p-0">
           <SheetHeader className="sr-only">
             <SheetTitle>Pages</SheetTitle>
             <SheetDescription>The site&apos;s sections and this section&apos;s pages.</SheetDescription>
           </SheetHeader>
           <div className="flex h-14 shrink-0 items-center border-b border-border px-4">{mark}</div>
-          <div className="border-b border-border px-2 py-3">
+          {/* The sections stay put; only the pages scroll, so a first visit
+              can always switch section without scrolling back up. */}
+          <div className="shrink-0 border-b border-border px-2 py-3">
             <SectionLinks sections={sections} current={section} column onPicked={() => setMenu(false)} />
           </div>
           {section && (
@@ -503,7 +507,8 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
                 // After the sheet has moved focus to its first control.
                 if (list) setTimeout(() => list.querySelector('[aria-current="page"]')?.scrollIntoView({ block: "center" }), 120)
               }}
-              className="px-2 pt-4 pb-10"
+              style={{ maskImage: "linear-gradient(to bottom, transparent, white 12px, white calc(100% - 32px), transparent)" }}
+              className="min-h-0 flex-1 overflow-y-auto px-2 pt-4 pb-10"
             >
               <SidebarList section={section} pathname={pathname} onPicked={() => setMenu(false)} />
             </div>

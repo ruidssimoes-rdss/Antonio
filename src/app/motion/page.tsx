@@ -35,7 +35,10 @@ export default function Motion() {
             {behaviours.map(({ slug, name, why, Art }) => (
               <li key={slug} className="min-w-0">
                 <Tile href={`/motion/${slug}`} name={name} caption={why} tag={<ChangeTag page={`/motion/${slug}`} />}>
-                  <Art />
+                  {/* The plates are drawn small; at 1.5 they fill the well. */}
+                  <div className="scale-150">
+                    <Art />
+                  </div>
                 </Tile>
               </li>
             ))}

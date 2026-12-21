@@ -296,7 +296,7 @@ function CornerFoldDemo() {
   const [left, setLeft] = React.useState(false)
   const [right, setRight] = React.useState(true)
   const sheet = (side: "left" | "right", folded: boolean, setFolded: (next: boolean) => void, n: number) => (
-    <div className="relative flex h-48 w-40 flex-col justify-end rounded-md bg-background p-4 text-xs text-muted-foreground dark:bg-card">
+    <div className="relative flex h-48 w-40 flex-col max-md:w-30 justify-end rounded-md bg-background p-4 text-xs text-muted-foreground dark:bg-card">
       <CornerFold
         side={side}
         folded={folded}
