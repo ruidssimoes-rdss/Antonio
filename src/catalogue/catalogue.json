@@ -578,8 +578,7 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [
     "--gutter-fluid",
@@ -772,8 +771,7 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
    "size": 897,
@@ -1050,8 +1048,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [
     "--brand",
@@ -2348,8 +2345,7 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [
     "--radius-xl"
@@ -2478,8 +2474,7 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
    "size": 1592,
@@ -3014,8 +3009,7 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [
     "--text-section",
@@ -3928,8 +3922,7 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
    "size": 1315,
@@ -4391,7 +4384,6 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell",
     "site/system"
    ],
    "requiresTokens": [],
@@ -4585,7 +4577,6 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell",
     "site/system"
    ],
    "requiresTokens": [],
@@ -4853,8 +4844,7 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
    "size": 396,
@@ -4942,7 +4932,6 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell",
     "site/system"
    ],
    "requiresTokens": [],
@@ -5253,7 +5242,6 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell",
     "site/system"
    ],
    "requiresTokens": [
@@ -5541,8 +5529,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [
     "--size-row"
@@ -6850,8 +6837,7 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
    "size": 4621,
@@ -7050,7 +7036,6 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell",
     "site/system"
    ],
    "requiresTokens": [
@@ -7511,7 +7496,6 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell",
     "site/system"
    ],
    "requiresTokens": [],
@@ -7599,8 +7583,7 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [
     "--panel-edge",
@@ -8658,8 +8641,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes",
-    "site/shell"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [
     "--quiet-foreground",
@@ -8767,7 +8749,6 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
-    "site/shell",
     "site/system"
    ],
    "requiresTokens": [

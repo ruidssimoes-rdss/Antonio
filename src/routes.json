@@ -235,5 +235,14 @@
     "document-check",
     "unsaved-changes",
     "review-agent-work"
+  ],
+  "parts": [
+    "colour/text",
+    "colour/lines",
+    "colour/actions",
+    "colour/status",
+    "colour/charts",
+    "colour/selection",
+    "icons/sizes"
   ]
 }

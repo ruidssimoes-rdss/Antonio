@@ -181,8 +181,8 @@ if (reduce) setTheme(next)
 
 /* Highlights jump, content only fades, the theme swaps at once,
    spinners slow to 3s, springs are off, page slides become fades,
-   Library tiles do not wake. */`,
-    usedBy: ["switch", "select", "toggle-group", "slider", "spinner", "tooltip", { href: "/library", name: "Library tiles" }],
+   and nothing wakes on hover. */`,
+    usedBy: ["switch", "select", "toggle-group", "slider", "spinner", "tooltip"],
   },
   {
     slug: "page-transitions",
@@ -191,7 +191,7 @@ if (reduce) setTheme(next)
     group: "Layout and navigation",
     Stage: PageTransitionsDemo,
     code: `/* globals.css. <html data-page-nav> is forward, back or fade
-   (page-transition.tsx), from the two pages' sidebar order. */
+   (page-transition.tsx), from the two pages' order in the index. */
 ${src.pageTransitions}
 
 /* A page's content, in a ViewTransition */
@@ -225,11 +225,7 @@ transition.ready.then(() => {
 
 /* From the button's centre to the farthest corner.
    No view transitions, or reduced motion: the theme swaps at once. */`,
-    usedBy: [
-      { href: "/", name: "The landing" },
-      { href: "/library", name: "The sidebar" },
-      { href: "/credits", name: "The Credits header" },
-    ],
+    usedBy: [],
   },
   {
     slug: "sidebar-reflow",
@@ -395,8 +391,6 @@ useFluidHover({ follow: "[data-highlighted]", fade: true })
       "command",
       "navigation-menu",
       "tree-view",
-      { href: "/library", name: "The Library list" },
-      { href: "/credits", name: "The Credits header" },
     ],
   },
   {

@@ -8,7 +8,6 @@ import { BlockMiniature } from "@/app/blocks/overview"
 import { PieceMini } from "@/app/library/miniatures"
 
 import { Fit } from "./fit"
-import { InstallBar } from "./foot"
 import { leaveWall, wallSpot } from "./wall-place"
 
 // The wall: every piece at its real size, eight tiles across. A tile says
@@ -26,14 +25,31 @@ const first =
 const wide = ["app-shell", "page-grid", "table", "split-layout", "density-strip", "screen-stage", "navigation-menu"]
 const columns = 8
 
-function arrange(items: WallItem[]) {
+type Tile = WallItem & { size: string }
+
+function arrange(items: WallItem[]): Tile[] {
   const spare = (columns - (items.length % columns)) % columns
   const twos = new Set([...wide.filter((slug) => items.some((item) => item.slug === slug)), ...items.map(({ slug }) => slug)].slice(0, spare))
   const rank = (slug: string) => {
     const at = first.indexOf(slug)
     return at < 0 ? first.length : at
   }
-  return [...items].sort((a, b) => rank(a.slug) - rank(b.slug)).map((item) => ({ ...item, two: twos.has(item.slug) }))
+  return [...items].sort((a, b) => rank(a.slug) - rank(b.slug)).map((item) => ({ ...item, size: twos.has(item.slug) ? "col-span-2" : "" }))
+}
+
+// A pack has fewer pieces, so each gets more room: two tiles by two, four to
+// a row. What is left over in the last row goes to its screens first: one
+// takes four by four, or a few take four by two. A small pack fills the
+// window with four by two alone, and a large one keeps the wall's own tiles.
+function arrangePack(items: WallItem[]): Tile[] {
+  if (items.length > 16) return arrange(items)
+  const order = [...items].sort((a, b) => Number(b.kind === "block") - Number(a.kind === "block"))
+  const over = items.length % 4
+  const doubles = items.length <= 4 ? items.length : over === 1 ? 0 : (4 - over) % 4
+  return order.map((item, index) => ({
+    ...item,
+    size: over === 1 && index === 0 ? "col-span-2 row-span-2 md:col-span-4 md:row-span-4" : index < doubles ? "col-span-2 row-span-2 md:col-span-4" : "col-span-2 row-span-2",
+  }))
 }
 
 // A tile's piece runs only near the window.
@@ -54,7 +70,7 @@ function Near({ children }: { children: ReactNode }) {
   )
 }
 
-function Wall({ name = "Catalogue", items, install }: { name?: string; items: WallItem[]; install?: string }) {
+function Wall({ name = "Catalogue", items, bars }: { name?: string; items: WallItem[]; bars?: ReactNode }) {
   useLayoutEffect(() => {
     const spot = wallSpot()
     if (spot !== null) window.scrollTo({ top: spot, behavior: "instant" })
@@ -71,24 +87,22 @@ function Wall({ name = "Catalogue", items, install }: { name?: string; items: Wa
   return (
     <main className="flex-1 px-2.5 pb-2.5">
       <h1 className="sr-only">{name}</h1>
-      {install && (
-        <div className="grid gap-2.5 pb-2.5 md:grid-cols-4">
-          <InstallBar line={install} />
-        </div>
-      )}
-      <ul className={cn("grid grid-flow-dense grid-cols-2 gap-2.5 md:grid-cols-4 wide:grid-cols-8", install ? "wide:pt-(--size-site-pack)" : "md:pt-(--size-site-wall)")}>
-        {arrange(items).map(({ href, name, kind, slug, two }) => (
-          <li key={href} className={cn("group relative overflow-hidden rounded-md bg-tile transition-colors duration-quick ease-even has-[a:focus-visible]:bg-tile-on", two ? "col-span-2" : "aspect-square")}>
-            <Near>{kind === "piece" ? <Fit><PieceMini slug={slug} /></Fit> : <BlockMiniature fit slug={slug} />}</Near>
-            <span className="pointer-events-none absolute inset-x-0 bottom-0 truncate bg-linear-to-t from-tile from-50% to-transparent px-4 pt-5 pb-3 text-xs opacity-0 transition-opacity duration-quick ease-even group-hover:opacity-100 group-has-[a:focus-visible]:opacity-100 pointer-coarse:opacity-100">{name}</span>
-            <Link
-              href={href}
-              aria-label={name}
-              className="absolute inset-0 rounded-md outline-none focus-visible:outline-(length:--size-focus) focus-visible:-outline-offset-(--size-focus) focus-visible:outline-ring focus-visible:outline-solid"
-            />
-          </li>
-        ))}
-      </ul>
+      {bars && <div className="grid gap-2.5 pb-2.5 md:grid-cols-4">{bars}</div>}
+      <div className={cn("@container", !bars && "md:pt-(--size-site-wall)")}>
+        <ul className="site-tiles">
+          {(bars ? arrangePack(items) : arrange(items)).map(({ href, name, kind, slug, size }) => (
+            <li key={href} className={cn("group relative overflow-hidden rounded-md bg-tile transition-colors duration-quick ease-even has-[a:focus-visible]:bg-tile-on", size)}>
+              <Near>{kind === "piece" ? <Fit><PieceMini slug={slug} /></Fit> : <BlockMiniature fit slug={slug} />}</Near>
+              <span className="pointer-events-none absolute inset-x-0 bottom-0 truncate bg-linear-to-t from-tile from-50% to-transparent px-4 pt-5 pb-3 text-xs opacity-0 transition-opacity duration-quick ease-even group-hover:opacity-100 group-has-[a:focus-visible]:opacity-100 pointer-coarse:opacity-100">{name}</span>
+              <Link
+                href={href}
+                aria-label={name}
+                className="absolute inset-0 rounded-md outline-none focus-visible:outline-(length:--size-focus) focus-visible:-outline-offset-(--size-focus) focus-visible:outline-ring focus-visible:outline-solid"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
     </main>
   )
 }

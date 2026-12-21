@@ -51,7 +51,7 @@ function BlockMiniature({ slug, state, fit: fits = false }: { slug: string; stat
   useEffect(() => {
     const box = well.current
     if (!box) return
-    const fit = () => setScale((box.clientWidth - 40) / (fits ? frameWidth : shownOf(slug)))
+    const fit = () => setScale(fits ? Math.min(1, (box.clientWidth - 40) / frameWidth, (box.clientHeight - 40) / 800) : (box.clientWidth - 40) / shownOf(slug))
     fit()
     const observer = new ResizeObserver(fit)
     observer.observe(box)

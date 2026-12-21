@@ -13,6 +13,9 @@ import type { SourceFile } from "./files"
 import { Code, Panel, Props } from "./panel"
 import { scenes, startValues, type Value } from "./scenes"
 
+// Pieces whose surface is the tile's own colour.
+const raised = ["card", "word-card"]
+
 // A piece's page: the piece on the canvas, its code and props beside it.
 // With a scene, the variants menu changes the scene and the code together.
 // Without one, it goes through the piece's demos, one at a time.
@@ -102,6 +105,7 @@ function PieceObject({
     <>
       <Canvas
         name={name}
+        page={raised.includes(slug)}
         menu={
           demos.length > 1 && <DemoMenu demos={demos} active={active} onActive={setActive} />
         }

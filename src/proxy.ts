@@ -14,6 +14,8 @@ const known: Record<string, Set<string>> = Object.fromEntries(
 export function proxy(request: NextRequest) {
   const [, section, slug, sub] = request.nextUrl.pathname.split("/")
   if (slug.endsWith(".md")) return NextResponse.next()
+  // A foundation's parts: Status, inside Colour.
+  if (section === "foundations" && sub) return routes.parts.includes(`${slug}/${sub}`) ? NextResponse.next() : NextResponse.rewrite(new URL("/not-found", request.url))
   const found = known[section]?.has(slug) && (sub !== "phone" || slug === "app-shell") && (sub !== "all" || slug === "right-panels")
   if (found) return NextResponse.next()
   return NextResponse.rewrite(new URL("/not-found", request.url))
@@ -28,6 +30,7 @@ export const config = {
     "/blocks/:slug/preview",
     "/blocks/:slug/all",
     "/foundations/:slug",
+    "/foundations/:slug/:part",
     "/motion/:slug",
     "/patterns/:slug",
   ],

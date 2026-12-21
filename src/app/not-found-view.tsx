@@ -24,7 +24,7 @@ function NotFoundView() {
         </EmptyHeader>
         <EmptyContent className="flex-row justify-center gap-2">
           {openSearch && <Button onClick={openSearch}>Open Search</Button>}
-          <Button variant="secondary" nativeButton={false} render={<Link href="/catalogue" />}>
+          <Button variant="secondary" nativeButton={false} render={<Link href="/" />}>
             Open the Catalogue
           </Button>
         </EmptyContent>

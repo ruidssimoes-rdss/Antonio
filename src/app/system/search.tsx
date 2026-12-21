@@ -16,17 +16,19 @@ import type { Place, Thing } from "./places"
 // bar in the menus' own material: the field, then what it found, each with
 // the group it lives in.
 
-type Found = Thing & { place: string }
+type Found = Thing & { place: string; leads: boolean }
 
 // Every typed word starts a word of the name, or of the words people use for
 // it. A name that starts with what was typed comes first.
-function score(thing: Thing, typed: string[]) {
+function score(thing: Found, typed: string[]) {
   const starts = (text: string) => {
     const words = text.toLowerCase().split(/[^a-z0-9à-ú]+/)
     return typed.every((word) => words.some((each) => each.startsWith(word)))
   }
   const name = thing.name.toLowerCase()
   if (name === typed.join(" ")) return 4
+  // A group's own name ("colour") opens its first page.
+  if (thing.place.toLowerCase() === typed.join(" ")) return thing.leads ? 3.5 : 1
   if (name.startsWith(typed.join(" "))) return 3
   if (starts(thing.name)) return 2
   if (thing.synonyms.some((word) => word.toLowerCase() === typed.join(" "))) return 2
@@ -89,7 +91,7 @@ function Drop({ places, rows, onClose }: { places: Place[]; rows: CatalogueRow[]
   const [query, setQuery] = useState("")
   const [at, setAt] = useState(0)
 
-  const everything = useMemo<Found[]>(() => places.flatMap(({ name, things }) => things.map((thing) => ({ ...thing, place: name }))), [places])
+  const everything = useMemo<Found[]>(() => places.flatMap(({ name, things }) => things.map((thing, index) => ({ ...thing, place: name, leads: index === 0 }))), [places])
   const found = useMemo<Found[]>(() => {
     const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
     if (!words.length) return []

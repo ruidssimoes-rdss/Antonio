@@ -5,45 +5,42 @@
 //
 //   npm run check:site -- 3290                 check (port, default 3000)
 //   npm run check:site -- 3290 --update        refresh every picture
-//   npm run check:site -- 3290 --update home   refresh only the landing's
+//   npm run check:site -- 3290 --update home   refresh only the wall's
 //   npm run check:site -- 3290 --rules         the rules only, no pictures
 //
-// The rules, on every page in the sitemap and every Catalogue job, at
-// 1440px in Day and on a phone (390px) in Night:
+// The rules, on every page in the sitemap, at 1440px in Day and on a phone
+// (390px) in Night:
 //   1. The page answers.
-//   2. No sideways scroll.
-//   3. The top row's buttons stay inside the page column (rule 13).
-//   4. The breadcrumb stays on one line; a visible title only in a detail page's head (a piece, a Motion page, a foundation), never on a browse page (rule 13).
-//   5. No text cut off without an ellipsis, outside a piece's own demo.
-//   6. Every button and link has a name.
-//   7. No broken pictures and no errors or warnings in the console.
-//   8. Previous and next span the content: the next link ends on the right
-//      edge of the widest block on the page, not part way across.
-//   9. One main landmark, at the top level, and landmarks named apart (axe's
+//   2. No sideways scroll, of the page or of its canvas.
+//   3. No text cut off without an ellipsis, outside a piece's own demo.
+//   4. Every button and link has a name.
+//   5. No broken pictures and no errors or warnings in the console.
+//   6. One main landmark, at the top level, and landmarks named apart (axe's
 //      landmark rules at 1440), outside a piece's own demo.
-//  10. Inside demos too: an icon given fill="currentColor" fills (its .if
+//   7. Inside demos too: an icon given fill="currentColor" fills (its .if
 //      parts are not transparent); no id is used twice on a page, hidden
 //      demos included; no wrapped text whose line height is under its font
 //      size (the lines overlap); a label in a disabled Field dims; at 1440 a
-//      Split Layout with two cards shows them side by side; under the
-//      system's reduced motion a Motion stage's switch reads on.
-//  11. Keys, Replay and the reader: Escape on an open menu hands focus to its
+//      Split Layout with room for two cards shows them side by side; under the
+//      system's reduced motion a Motion stage's toggle reads on.
+//   8. Keys, Replay and the reader: Escape on an open menu hands focus to its
 //      trigger at once, so a quick Enter runs nothing; Replay on each Motion
 //      page moves something on the stage within 1.5s; a Paged Reader page
 //      that scrolls fades its foot while more sits below (no half line).
-//  12. A piece page: its Use notes show code as code (no raw backticks), the
-//      Show code row's buttons are 24px or more, the top row's controls take
-//      focus left to right, and a demo's stand-in link (href "#") does not
-//      move the page.
+//   9. A demo's stand-in link (href "#") does not move the page.
 // And, at 1440, what the site's frame does:
-//   - the sidebar's text reads at 4.5:1 in Day and Night (axe color-contrast);
-//   - Search opens empty every time, shows Recent after a pick, finds pages,
-//     rules and foundations by name and by the other words for them (US
-//     spelling too), and gives the landing the same answers as the shell;
-//   - an unknown address shows Empty with a way back and a named trail;
-//   - the Catalogue's empty result is Empty with Clear filters;
-//   - the Rules list shows each rule's number;
-//   - the sidebar brings the current page into view after a link in the page.
+//   - the four bars start and end on the page's margins, 10px apart, and stay
+//     put from page to page;
+//   - the bars and the index read at 4.5:1 in Day and Night (axe
+//     color-contrast), on the page and on the open menu;
+//   - every row of tiles on the wall is full;
+//   - Search opens empty every time, finds pages and foundations by name and
+//     by the other words for them (US spelling too), and opens what it finds;
+//   - an unknown address, and an unknown part of a foundation, answers 404
+//     with Empty and a way back;
+//   - the Rules carry their numbers, in order;
+//   - the index brings the current page into view, and All goes back to the
+//     same place on the wall.
 //
 // The pictures: the first screen of one page of each kind, at 1440px and on
 // a phone, in Day and Night, compared with tests/site/<platform>. Rendering
@@ -68,31 +65,27 @@ const base = `http://localhost:${port}`
 const dir = join(root, "tests/site", process.platform)
 const diffDir = join(root, "tests/site/diff")
 
-// One page of each kind: the landing, Get started and its guide, the
-// Catalogue (grid, list, a job), a pack, an overview and a page of each
-// section, a piece with one demo and one with several, a block, a pattern,
-// the Rules and Credits.
+// One page of each kind: the wall, a pack, a piece (one look, several, one
+// that fills the canvas), a ready screen, the Foundations boards, a Motion
+// page, a pattern, the Rules, Get started and its guide, and Credits.
 const pictures = {
   home: "/",
-  "get-started": "/get-started",
-  install: "/get-started/install",
-  catalogue: "/catalogue",
-  "catalogue-list": "/catalogue#list",
-  "catalogue-forms": "/catalogue?job=forms",
-  packs: "/packs",
   "pack-reading": "/packs/reading",
-  foundations: "/foundations",
-  colour: "/foundations/colour",
-  spacing: "/foundations/spacing",
-  motion: "/motion",
-  genie: "/motion/genie",
   button: "/library/button",
+  "radio-group": "/library/radio-group",
   "data-table": "/library/data-table",
   "app-shell": "/library/app-shell",
   "sign-in": "/blocks/sign-in",
-  patterns: "/patterns",
+  colour: "/foundations/colour",
+  headings: "/foundations/headings",
+  spacing: "/foundations/spacing",
+  icons: "/foundations/icons",
+  curves: "/motion/curves-and-timings",
+  genie: "/motion/genie",
   "pattern-list": "/patterns/list",
   rules: "/patterns/rules",
+  "get-started": "/get-started",
+  install: "/get-started/install",
   credits: "/credits",
 }
 
@@ -113,8 +106,7 @@ try {
 async function routes() {
   const xml = await (await fetch(`${base}/sitemap.xml`)).text()
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
-  const { jobs } = JSON.parse(readFileSync(join(root, "src/catalogue/catalogue.json"), "utf8"))
-  return [...new Set(paths), ...jobs.map((job) => `/catalogue?job=${job.toLowerCase()}`)]
+  return [...new Set(paths)]
 }
 
 // Runs in the page: what the rules look at.
@@ -126,7 +118,7 @@ function probe() {
   }
   // A piece's own demo may do anything a screen does (a reader's title, a
   // cut line on purpose), so the rules look only at the site around it.
-  const site = (el) => !el.closest("[data-demo-stage],[data-slot=screen-stage],[data-preview]")
+  const site = (el) => !el.closest("[data-demo-stage],[data-motion-stage],[data-slot=screen-stage]")
   const name = (el) => {
     const parts = []
     for (let e = el; e && e.nodeType === 1 && parts.length < 3; e = e.parentElement) parts.unshift(e.getAttribute("data-slot") ?? e.tagName.toLowerCase())
@@ -136,35 +128,16 @@ function probe() {
   const sideways = document.scrollingElement.scrollWidth - innerWidth
   if (sideways > 0) problems.push(`scrolls sideways by ${sideways}px`)
 
-  const column = document.querySelector("[data-slot=page-column]")?.getBoundingClientRect()
-  const actions = document.querySelector("[data-slot=page-header-actions]")?.getBoundingClientRect()
-  if (column && actions && actions.width > 1 && (actions.right > column.right + 1 || actions.left < column.left - 1)) {
-    problems.push(`the top row's buttons run ${Math.round(Math.max(actions.right - column.right, column.left - actions.left))}px outside the page column`)
-  }
-
-  const next = document.querySelector("[data-page-content] a[rel=next]")
-  if (next && shown(next)) {
-    const content = next.closest("[data-page-content]")
-    const edge = Math.max(...[...content.children].filter(shown).map((child) => child.getBoundingClientRect().right))
-    const gap = Math.round(edge - next.getBoundingClientRect().right)
-    if (gap > 2) problems.push(`the next link stops ${gap}px short of the content's right edge`)
-  }
+  const canvas = document.querySelector("[data-page-content]")
+  if (canvas && canvas.scrollWidth > canvas.clientWidth + 1) problems.push(`the canvas scrolls sideways by ${canvas.scrollWidth - canvas.clientWidth}px`)
 
   // One main landmark (a piece's demo may hold an app's frame with its own).
   const mains = [...document.querySelectorAll("main,[role=main]")].filter(site)
   if (mains.length > 1) problems.push(`${mains.length} main landmarks: ${mains.slice(1).map(name).join(", ")}`)
 
-  const tab = document.querySelector("[data-slot=app-shell-tab]")
-  if (tab && shown(tab) && !tab.textContent.trim()) problems.push("the top row's tab is drawn with no trail in it")
-
-  for (const trail of document.querySelectorAll("[data-slot=breadcrumb-list]")) {
-    if (shown(trail) && site(trail) && trail.closest("[data-slot=app-shell-strip],[data-slot=app-shell-tab]") && trail.getBoundingClientRect().height > 24) problems.push(`the breadcrumb runs onto ${Math.round(trail.getBoundingClientRect().height / 16)} lines`)
-  }
-
   for (const el of document.querySelectorAll("body *")) {
     if (!shown(el) || !site(el)) continue
     const style = getComputedStyle(el)
-    if (el.tagName === "H1" && el.closest("[data-slot=app-shell-content]") && !el.closest("[data-slot=detail-head]")) problems.push(`a visible title outside a detail page's head: ${name(el)}`)
     const text = [...el.childNodes].some((node) => node.nodeType === 3 && node.textContent.trim())
     if (text && el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1 && /hidden|clip/.test(style.overflowX) && style.textOverflow !== "ellipsis") problems.push(`text cut off without an ellipsis: ${name(el)}`)
     const control = el.tagName === "BUTTON" || el.tagName === "A" || el.getAttribute("role") === "button"
@@ -176,7 +149,7 @@ function probe() {
     if (text && lineHeight && lineHeight < fontSize - 0.5 && el.getBoundingClientRect().height > lineHeight * 1.5 && style.display !== "inline") problems.push(`text on a ${lineHeight}px line at ${fontSize}px wraps onto lines that overlap: ${name(el)}`)
   }
 
-  // Rule 9, demos included.
+  // Demos included.
   // Drawn on screen, read aloud or not (a Rating's stars are aria-hidden).
   const drawn = (el) => {
     const box = el.getBoundingClientRect()
@@ -194,45 +167,24 @@ function probe() {
   if (innerWidth >= 1280) {
     for (const layout of document.querySelectorAll("[data-slot=split-layout]")) {
       const cards = [...layout.querySelectorAll("[data-slot=split-layout-card]")].filter(shown).map((card) => card.getBoundingClientRect())
-      if (cards.length === 2 && Math.abs(cards[0].top - cards[1].top) > 1) problems.push("a Split Layout stacks its two cards at 1440: open its page at a width it splits at")
+      if (layout.clientWidth >= 896 && cards.length === 2 && Math.abs(cards[0].top - cards[1].top) > 1) problems.push("a Split Layout stacks its two cards in room for both")
     }
   }
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    for (const label of document.querySelectorAll("label")) {
-      if (!label.textContent.startsWith("Reduced motion")) continue
-      // The label names the switch's hidden input, which sits beside it.
-      const input = document.getElementById(label.htmlFor)
-      const toggle = input?.parentElement?.querySelector("[role=switch]")
-      if (toggle && toggle.getAttribute("aria-checked") !== "true") problems.push("the stage's Reduced motion switch reads off while the system asks for reduced motion")
-    }
-  }
-  for (const note of document.querySelectorAll("[data-slot=piece-use]")) {
-    if (note.textContent.includes("`")) problems.push(`a Use note shows a raw backtick: "${note.textContent.trim().slice(0, 40)}"`)
-  }
-  for (const control of document.querySelectorAll("[data-slot=show-code] :is(button, a)")) {
-    const box = control.getBoundingClientRect()
-    if (shown(control) && (box.width < 24 || box.height < 24)) problems.push(`a Show code button under 24px (${Math.round(box.width)}x${Math.round(box.height)}): ${name(control)}`)
-  }
-  const row = [...document.querySelectorAll("[data-slot=piece-actions] :is(button, a[href], [tabindex]:not([tabindex='-1']))")].filter(shown)
-  for (let i = 1; i < row.length; i++) {
-    const before = row[i - 1].getBoundingClientRect()
-    const box = row[i].getBoundingClientRect()
-    if (Math.abs(box.top - before.top) < 4 && box.left < before.left) {
-      problems.push(`the top row's focus runs right to left: ${name(row[i - 1])} before ${name(row[i])}`)
-      break
-    }
+    const toggle = document.querySelector("button[aria-label^='Reduced motion']")
+    if (toggle && toggle.getAttribute("aria-pressed") !== "true") problems.push("the stage's Reduced motion toggle reads off while the system asks for reduced motion")
   }
   return [...new Set(problems)]
 }
 
-// Rule 10: a menu's Escape and the Motion pages' Replay, in a real browser.
+// Rule 8: a menu's Escape and the Motion pages' Replay, in a real browser.
 async function interactions(browser) {
   const found = []
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } })
   const page = await context.newPage()
   await page.goto(`${base}/motion/genie`, { waitUntil: "load" })
   await settle(page)
-  const trigger = page.locator("[data-slot=dropdown-menu-trigger]:visible").first()
+  const trigger = page.locator("[data-motion-stage] [data-slot=dropdown-menu-trigger]:visible").first()
   await trigger.focus()
   await page.keyboard.press("Enter")
   await page.waitForTimeout(700)
@@ -262,24 +214,31 @@ async function interactions(browser) {
   )
   if (cut) found.push("/library/paged-reader: a page that scrolls cuts its last line at the foot (no fade)")
 
-  const motion = (await routes()).filter((path) => path.startsWith("/motion/"))
-  for (const path of motion) {
-    await page.goto(base + path, { waitUntil: "load" })
-    await settle(page)
-    const replay = page.getByRole("button", { name: "Replay", exact: true })
-    if (!(await replay.isVisible().catch(() => false))) continue
-    await page.evaluate(() => {
-      window.__moves = 0
-      // The switch's hidden input changes on its own; anything else counts,
-      // the page's own theme included (Day and Night's Replay).
-      new MutationObserver((list) => (window.__moves += list.filter((change) => change.target.nodeName !== "INPUT").length)).observe(document.documentElement, { subtree: true, attributes: true, childList: true, characterData: true })
-    })
-    await replay.click()
-    await page.waitForTimeout(1500)
-    const moved = await page.evaluate(() => window.__moves > 0 || document.getAnimations().some((animation) => animation.playState === "running" || animation.playState === "finished"))
-    if (!moved) found.push(`${path}: Replay moves nothing on the stage`)
-    await page.keyboard.press("Escape").catch(() => {})
-  }
+  // Four at a time: each one waits for its motion to play.
+  const queue = (await routes()).filter((path) => path.startsWith("/motion/"))
+  await Promise.all(
+    Array.from({ length: 4 }, async () => {
+      const page = await context.newPage()
+      for (let path = queue.shift(); path; path = queue.shift()) {
+        await page.goto(base + path, { waitUntil: "load" })
+        await settle(page)
+        const replay = page.getByRole("button", { name: "Replay", exact: true })
+        if (!(await replay.isVisible().catch(() => false))) continue
+        await page.evaluate(() => {
+          window.__moves = 0
+          // Anything on the stage counts, and so does the page's own theme (Day
+          // and Night's Replay); the button's own tooltip does not.
+          new MutationObserver((list) => (window.__moves += list.filter(({ target }) => target === document.documentElement || (target.parentElement ?? target).closest("[data-motion-stage]")).length)).observe(document.documentElement, { subtree: true, attributes: true, childList: true, characterData: true })
+        })
+        await replay.click()
+        await page.waitForTimeout(1500)
+        const moved = await page.evaluate(() => window.__moves > 0 || document.getAnimations().some((animation) => animation.playState === "running" || animation.playState === "finished"))
+        if (!moved) found.push(`${path}: Replay moves nothing on the stage`)
+        await page.keyboard.press("Escape").catch(() => {})
+      }
+      await page.close()
+    }),
+  )
   await context.close()
   return found
 }
@@ -317,7 +276,7 @@ async function axe(page, { runOnly, include }) {
         violations.map(({ id, nodes }) => `axe ${id}: ${nodes.slice(0, 3).map((node) => node.target.join(" ")).join(", ")}`)
       ),
     // A piece's own demo may hold an app's whole frame (its main, its nav).
-    { runOnly, include, demos: ["[data-demo-stage]", "[data-slot=screen-stage]", "[data-preview]"] }
+    { runOnly, include, demos: ["[data-demo-stage]", "[data-motion-stage]", "[data-slot=screen-stage]"] }
   )
   return violations
 }
@@ -328,95 +287,134 @@ async function frameChecks() {
   for (const colorScheme of ["light", "dark"]) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme, reducedMotion: "reduce" })
     const page = await context.newPage()
-    for (const path of ["/catalogue", "/library/button", "/credits"]) {
+    const look = colorScheme === "light" ? "Day" : "Night"
+    for (const path of ["/", "/library/button", "/foundations/colour", "/credits"]) {
       await page.goto(base + path, { waitUntil: "load" })
       await settle(page)
-      for (const problem of await axe(page, { runOnly: ["color-contrast"], include: "[data-slot=app-shell-side]" })) problems.push(`${path} (${colorScheme === "light" ? "Day" : "Night"}): the sidebar: ${problem}`)
+      const parts = ["[data-site-header]", ...(await page.locator("nav[aria-label=Groups]:visible").count() ? ["nav[aria-label=Groups]"] : [])]
+      for (const include of parts) for (const problem of await axe(page, { runOnly: ["color-contrast"], include })) problems.push(`${path} (${look}): ${problem}`)
     }
+    await page.locator("[data-site-header] [data-slot=dropdown-menu-trigger]:visible").first().click()
+    await page.locator("[role=menu]").waitFor()
+    await page.waitForTimeout(300)
+    for (const problem of await axe(page, { runOnly: ["color-contrast"], include: "[role=menu]" })) problems.push(`the bar's menu (${look}): ${problem}`)
     await context.close()
   }
 
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: "light", reducedMotion: "reduce" })
   const page = await context.newPage()
   const modifier = process.platform === "darwin" ? "Meta" : "Control"
-  const input = page.locator("[role=dialog] [cmdk-input]")
+  const input = page.getByRole("combobox", { name: "Search António" })
+  async function open(path) {
+    const response = await page.goto(base + path, { waitUntil: "load" })
+    await settle(page)
+    return response?.status()
+  }
+
+  // The four bars: on the margins, 10 apart, in one place on every page.
+  const bars = () =>
+    page.evaluate(() =>
+      [...document.querySelector("[data-site-header] nav").children]
+        .map((el) => el.getBoundingClientRect())
+        .filter(({ width }) => width > 1)
+        .map(({ left, right, top, height }) => [left, right, top, height].map((n) => Math.round(n)).join(" "))
+    )
+  let first
+  for (const path of ["/", "/library/button", "/foundations/headings", "/patterns/rules", "/credits"]) {
+    await open(path)
+    const found = await bars()
+    first ??= found
+    if (found.join() !== first.join()) problems.push(`${path}: the bars sit at ${found.join(", ")}, not ${first.join(", ")}`)
+  }
+  const edges = first.map((bar) => bar.split(" ").map(Number))
+  if (edges.length !== 4) problems.push(`the page's top has ${edges.length} bars, not 4`)
+  const wide = await page.evaluate(() => document.documentElement.clientWidth)
+  if (edges[0][0] !== 10 || Math.abs(edges.at(-1)[1] - (wide - 10)) > 1) problems.push("the bars do not start and end 10px from the page's edges")
+  edges.slice(1).forEach(([left], index) => {
+    if (Math.abs(left - edges[index][1] - 10) > 1) problems.push(`the gap before bar ${index + 2} is ${left - edges[index][1]}px, not 10px`)
+  })
+
+  // The wall and every pack: no row with a hole in it.
+  const { packs } = JSON.parse(readFileSync(join(root, "src/catalogue/catalogue.json"), "utf8"))
+  for (const path of ["/", ...packs.filter(({ slug }) => slug !== "base").map(({ slug }) => `/packs/${slug}`)]) {
+    await open(path)
+    const holes = await page.evaluate(() => {
+      const wall = document.querySelector("main .site-tiles")
+      const boxes = [...wall.children].map((el) => el.getBoundingClientRect()).filter(({ width }) => width > 1)
+      const area = boxes.reduce((sum, { width, height }) => sum + (width + 10) * (height + 10), 0)
+      const box = wall.getBoundingClientRect()
+      return Math.round((((box.width + 10) * (box.height + 10) - area) / ((box.width + 10) * (box.height + 10))) * 1000) / 10
+    })
+    if (holes > 0.5) problems.push(`${path}: ${holes}% of the wall is empty, so a row has a hole in it`)
+  }
+
+  // Search opens empty, and opens what it finds.
   async function ask(text) {
     await page.keyboard.press(`${modifier}+k`)
     await input.waitFor()
     await input.fill(text)
-    await page.waitForTimeout(150)
-    const first = (await page.locator("[role=dialog] [cmdk-item]").first().innerText().catch(() => "")).split("\n")[0].trim()
+    await page.waitForTimeout(100)
+    const name = (await page.getByRole("option").first().locator("span").first().innerText({ timeout: 500 }).catch(() => "")).trim()
+    await page.keyboard.press("Escape")
     await page.keyboard.press("Escape")
     await input.waitFor({ state: "detached" })
-    return first
+    return name
   }
-
-  // Search opens empty, and shows Recent after a pick.
-  await page.goto(`${base}/catalogue`, { waitUntil: "load" })
-  await settle(page)
+  await open("/library/button")
   await ask("modal")
   await page.keyboard.press(`${modifier}+k`)
   await input.waitFor()
   if ((await input.inputValue()) !== "") problems.push("Search: reopened with the last words still typed")
   await input.fill("Toast")
-  await page.waitForTimeout(150)
+  await page.waitForTimeout(100)
   await page.keyboard.press("Enter")
-  await page.waitForURL(/\/library\/toast$/)
+  await page.waitForURL(/\/library\/toast$/, { timeout: 5000 }).catch(() => problems.push("Search: Enter on Toast does not open it"))
   await settle(page)
-  await page.keyboard.press(`${modifier}+k`)
-  await input.waitFor()
-  if (!(await page.locator("[role=dialog] [cmdk-group-heading]", { hasText: "Recent" }).count())) problems.push("Search: no Recent group after a pick")
-  await page.keyboard.press("Escape")
 
-  // Names, the other words for them and US spelling, in the shell and on the landing.
-  const answers = { color: "Colour", colour: "Colour", radius: "Corners", shadow: "Surfaces", credits: "Credits", licence: "Credits", "one job per screen": "1. One job per screen", theme: "Day and Night", "pick a date": "Date Picker" }
-  for (const path of ["/catalogue", "/"]) {
-    await page.goto(base + path, { waitUntil: "load" })
-    await settle(page)
-    for (const [words, name] of Object.entries(answers)) {
-      const first = await ask(words)
-      if (first !== name) problems.push(`Search on ${path}: "${words}" gives ${first || "nothing"} first, not ${name}`)
-    }
+  // Names, the other words for them and US spelling.
+  const answers = { colour: "Surfaces", color: "Surfaces", border: "Lines", radius: "Corners", credits: "Credits", licence: "Credits", rules: "Rules", day: "Day and Night", "pick a date": "Date Picker" }
+  for (const [words, name] of Object.entries(answers)) {
+    const found = await ask(words)
+    if (found !== name) problems.push(`Search: "${words}" gives ${found || "nothing"} first, not ${name}`)
   }
 
-  // An unknown address: Empty, a way back, a named trail, not the framework's page.
-  const missing = await page.goto(`${base}/this-page-does-not-exist`, { waitUntil: "load" })
-  await settle(page)
-  if (missing?.status() !== 404) problems.push(`an unknown address answers ${missing?.status()}, not 404`)
-  if (!(await page.locator("[data-slot=empty]").count())) problems.push("an unknown address shows no Empty")
-  if (!(await page.locator('[data-slot=app-shell-content] a[href="/catalogue"]').count())) problems.push("an unknown address has no link to the Catalogue")
-  if (await page.getByText("This page could not be found").count()) problems.push("an unknown address shows the framework's own page")
-  if (!(await page.locator("[data-slot=app-shell-tab]").innerText()).includes("Page not found")) problems.push("an unknown address's trail does not say Page not found")
+  // An unknown address: Empty and a way back, not the framework's page.
+  for (const path of ["/this-page-does-not-exist", "/library/nope", "/foundations/colour/nope"]) {
+    const status = await open(path)
+    if (status !== 404) problems.push(`${path} answers ${status}, not 404`)
+    if (!(await page.locator("[data-slot=empty]").count())) problems.push(`${path} shows no Empty`)
+    if (!(await page.locator('main a[href="/"]').count())) problems.push(`${path} has no link to the Catalogue`)
+    if (await page.getByText("This page could not be found").count()) problems.push(`${path} shows the framework's own page`)
+  }
 
-  // The Catalogue's empty result is the No results pattern.
-  await page.goto(`${base}/catalogue?job=nothing`, { waitUntil: "load" })
-  await settle(page)
-  if (!(await page.locator("[data-slot=empty] button", { hasText: "Clear filters" }).count())) problems.push("the Catalogue's empty result has no Empty with Clear filters")
+  // The Rules carry their numbers, in order.
+  await open("/patterns/rules")
+  const numbers = await page.evaluate(() => [...document.querySelectorAll("[data-page-content] .tabular-nums")].map((el) => el.textContent.trim()))
+  if (!numbers.length || numbers.some((text, index) => text !== String(index + 1))) problems.push(`the Rules are numbered ${numbers.join(" ") || "not at all"}`)
 
-  // The Rules list shows each rule's number.
-  await page.goto(`${base}/patterns/rules`, { waitUntil: "load" })
-  await settle(page)
-  const rows = await page.locator("[aria-label=Rules] button").allInnerTexts()
-  rows.forEach((text, index) => {
-    if (!text.trim().startsWith(String(index + 1))) problems.push(`the Rules list: row ${index + 1} does not start with its number ("${text.trim().slice(0, 30)}")`)
-  })
-
-  // After a link in the page, the sidebar shows the current page.
-  await page.goto(`${base}/catalogue`, { waitUntil: "load" })
-  await settle(page)
-  await page.locator('[data-slot=app-shell-content] a[href="/library/tooltip"]:visible').first().click()
+  // From a tile far down the wall: the index shows the piece, and All goes
+  // back to the same place.
+  await open("/")
+  const tile = page.locator('main a[href="/library/tooltip"]').first()
+  await tile.scrollIntoViewIfNeeded()
+  const before = await page.evaluate(() => scrollY)
+  await tile.click()
   await page.waitForURL(/\/library\/tooltip$/)
   await settle(page)
   const inView = await page.evaluate(() => {
-    const row = document.querySelector('[data-slot=app-shell-side] [aria-current="page"]')
-    let box = row?.parentElement
-    while (box && !/auto|scroll/.test(getComputedStyle(box).overflowY)) box = box.parentElement
-    if (!row || !box) return false
+    const row = [...document.querySelectorAll('[aria-current="page"]')].find((el) => el.checkVisibility() && el.getAttribute("href") === "/library/tooltip")
+    const box = row?.closest("nav")
+    if (!box) return false
     const r = row.getBoundingClientRect()
     const b = box.getBoundingClientRect()
-    return r.top >= b.top && r.bottom <= b.bottom
+    return r.top >= b.top - 1 && r.bottom <= b.bottom + 1
   })
-  if (!inView) problems.push("the sidebar leaves the current page out of view after a link in the page")
+  if (!inView) problems.push("the index leaves the current page out of view")
+  await page.getByRole("link", { name: "All", exact: true }).click()
+  await page.waitForURL(`${base}/`)
+  await settle(page)
+  const after = await page.evaluate(() => scrollY)
+  if (Math.abs(after - before) > 2) problems.push(`All goes back to ${after}px down the wall, not ${before}px`)
 
   await context.close()
   return problems
@@ -493,18 +491,13 @@ if (!rulesOnly && (updating || existsSync(dir))) {
       hasTouch: size.hasTouch,
     })
     const page = await context.newPage()
-    // One fixed moment, so the landing's clock reads the same every run.
+    // One fixed moment, so a date on a page reads the same every run.
     await page.clock.setFixedTime(new Date("2026-12-01T09:00:00Z"))
     for (const [name, address] of Object.entries(pictures)) {
       if (only.length && !only.includes(name)) continue
-      const [path, view] = address.split("#")
-      await page.goto(base + path, { waitUntil: "load" })
-      if (view === "list") {
-        await page.evaluate(() => localStorage.setItem("antonio:library-view", "list"))
-        await page.reload({ waitUntil: "load" })
-      }
+      await page.goto(base + address, { waitUntil: "load" })
       await settle(page, true)
-      // The release number shows on the landing and in the sidebar: it reads
+      // Where the release number shows, it reads
       // 0.0.0 in the pictures, so a release does not move every one.
       await page.evaluate((current) => {
         const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
@@ -513,7 +506,6 @@ if (!rulesOnly && (updating || existsSync(dir))) {
         }
       }, version)
       const shot = await page.screenshot({ animations: "disabled", caret: "hide" })
-      if (view === "list") await page.evaluate(() => localStorage.removeItem("antonio:library-view"))
       shots++
       const file = join(dir, `${[name, theme === "light" ? "day" : "night", size.suffix].filter(Boolean).join("-")}.png`)
       if (updating) {

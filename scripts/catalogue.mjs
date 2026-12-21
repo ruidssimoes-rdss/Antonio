@@ -459,7 +459,7 @@ const skillBlock = [
   "",
   "Not sure which piece? Say what the screen has to do: https://www.antonio-ui.com/resolve?intent=pick%20a%20date%20range or `npx antonio-ui resolve \"pick a date range\"` gives the piece, why, and the runner-up.",
   "",
-  "Experimental pieces exist too: they install and work, but no real screen uses them yet. Prefer a stable piece when one fits. The full list, with jobs, packs and status: https://www.antonio-ui.com/catalogue (and as data: https://www.antonio-ui.com/catalogue.json).",
+  "Experimental pieces exist too: they install and work, but no real screen uses them yet. Prefer a stable piece when one fits. The full list, with jobs, packs and status: https://www.antonio-ui.com (and as data: https://www.antonio-ui.com/catalogue.json).",
   "<!-- catalogue:end -->",
 ].join("\n")
 // The taste rules (src/app/patterns/taste.ts), written in full between their

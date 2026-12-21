@@ -18,8 +18,6 @@
   --size-site-top: 48px;
   /* The wall's first row, one tile's room under the bars. */
   --size-site-wall: calc((100vw - 90px) / 8 - 10px);
-  /* On a pack, the install bar's row comes out of that room. */
-  --size-site-pack: calc((100vw - 90px) / 8 - 48px);
   /* A tile inside the frame: the page's foot is 10 from the window's. */
   --size-site-page: calc(100dvh - 48px);
 }
@@ -42,6 +40,26 @@
     --site-bar: var(--popover);
     --site-lit: color-mix(in srgb, var(--antonio-875), var(--antonio-850));
     --site-faint: var(--muted-foreground);
+  }
+}
+
+/* The tiles: two across on a phone, then four, then eight, every row as tall
+   as one tile is wide. */
+@utility site-tiles {
+  display: grid;
+  grid-auto-flow: dense;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: calc((100cqw - 10px) / 2);
+
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: calc((100cqw - 30px) / 4);
+  }
+
+  @media (width >= 68.75rem) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-auto-rows: calc((100cqw - 70px) / 8);
   }
 }
 

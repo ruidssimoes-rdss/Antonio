@@ -11,11 +11,12 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/compon
 import { Tip } from "./bars"
 
 // The canvas: one thing at its real size on one tile, four columns wide. The
-// tile stays from page to page; only what is on it changes.
+// tile stays from page to page; only what is on it changes. A piece in the
+// tile's own colour sits on the page's colour instead, so it shows.
 
-function Canvas({ name, menu, tools, children }: { name: string; menu?: ReactNode; tools?: ReactNode; children: ReactNode }) {
+function Canvas({ name, page = false, menu, tools, children }: { name: string; page?: boolean; menu?: ReactNode; tools?: ReactNode; children: ReactNode }) {
   return (
-    <section aria-label={name} className="relative flex min-h-[64dvh] min-w-0 flex-col rounded-md bg-tile wide:col-span-4 wide:min-h-0">
+    <section aria-label={name} className={cn("relative flex min-h-[64dvh] min-w-0 flex-col rounded-md wide:col-span-4 wide:min-h-0", page ? "bg-background ring-1 ring-border ring-inset" : "bg-tile")}>
       <h1 className="sr-only">{name}</h1>
       {(menu || tools) && (
         <div className="absolute top-3 right-3 z-10 flex items-center gap-1">

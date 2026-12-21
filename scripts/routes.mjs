@@ -2,7 +2,8 @@
 // pieces, the Blocks, Foundations, Motion and Patterns), read from their lists. The
 // proxy (src/proxy.ts) reads it to answer an unknown slug with a 404: the
 // pages themselves stream their shell before they know a slug is unknown,
-// so on their own they can only answer 200. Runs before every build.
+// so on their own they can only answer 200. `parts` are the pages under a
+// foundation ("colour/text"), from the list of places. Runs before every build.
 import { readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import ts from "typescript"
@@ -34,6 +35,8 @@ const routes = {
   foundations: slugsOf("src/app/foundations/foundations.tsx", "foundations"),
   motion: slugsOf("src/app/motion/motion.tsx", "behaviours"),
   patterns: ["rules", ...slugsOf("src/app/patterns/patterns.ts", "patterns")],
+  parts: [...readFileSync(join(root, "src/app/system/places.ts"), "utf8").matchAll(/\bpart\("([a-z-]+\/[a-z-]+)"/g)].map(([, part]) => part),
 }
+if (!routes.parts.length) throw new Error("routes: no foundation parts found in src/app/system/places.ts")
 writeFileSync(join(root, "src/routes.json"), `${JSON.stringify(routes, null, 2)}\n`)
 console.log(`routes: ${Object.values(routes).flat().length} slugs in src/routes.json`)
