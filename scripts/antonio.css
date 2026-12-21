@@ -153,7 +153,7 @@
   --radius-2xl: 16px;
   --radius-3xl: 20px;
   /* The tile: an index card and a piece's stage. */
-  --radius-tile: 28px;
+  --radius-tile: 20px;
   --radius-4xl: calc(var(--radius) * 4);
   /* The site shell's panel: the value of --radius-lg. App Shell
      keeps its own corner. */
@@ -170,7 +170,7 @@
    top, fractal noise over it (160 tile), and a sheet that runs off the
    well's bottom and left, its top right corner round. */
 @utility cloth-frame {
-  /* The tile: one surface a step up from the page, a hairline edge, 28px
+  /* The tile: one surface a step up from the page, a hairline edge, 20px
      corners. Pointing at a linked tile firms the edge, nothing else moves. */
   border-radius: var(--radius-tile);
   background: var(--cloth-frame);

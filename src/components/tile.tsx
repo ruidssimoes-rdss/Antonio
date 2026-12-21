@@ -2,8 +2,8 @@ import Link from "next/link"
 import type { ReactNode } from "react"
 
 // The one overview card (rule 13), the same on every index: the tile. One
-// surface a step up from the page with a hairline edge and 28px corners,
-// 380px tall. The piece (a live miniature, a still or an icon) sits in the
+// surface a step up from the page with a hairline edge and 20px corners,
+// 280px tall. The piece (a live miniature, a still or an icon) sits in the
 // middle; the name sits centred at the foot, nothing else. Pointing at the
 // tile firms its edge and wakes the miniature. The stage is inert, since
 // some stills hold real controls; one link covers the whole tile, so right
@@ -24,11 +24,11 @@ function Tile({
   children: ReactNode
 }) {
   return (
-    <div data-change-row data-cloth-link="" className="group/tile cloth-frame relative flex h-95 flex-col">
+    <div data-change-row data-cloth-link="" className="group/tile cloth-frame relative flex h-70 flex-col">
       <div inert className="cloth-well flex min-h-0 flex-1 items-center justify-center">
         {children}
       </div>
-      <div className="flex min-w-0 items-center justify-center gap-1.5 px-7 pb-7 text-[length:var(--text-heading)] leading-(--text-heading--line-height) font-medium tracking-(--text-heading--letter-spacing)">
+      <div className="flex min-w-0 items-center justify-center gap-1.5 px-5 pb-5 text-sm font-medium">
         <span className="truncate">{name}</span>
         {tag}
       </div>
@@ -49,6 +49,6 @@ function TileIcon({ children }: { children: ReactNode }) {
 
 // The grid every index lays its cards in: one across on a phone, two from
 // 640, three from 1280, four from 1720; 12 apart.
-const tileGrid = "grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 min-[107.5rem]:grid-cols-4"
+const tileGrid = "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 min-[107.5rem]:grid-cols-5"
 
 export { Tile, TileIcon, tileGrid }
