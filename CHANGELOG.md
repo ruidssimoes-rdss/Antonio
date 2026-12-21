@@ -2,6 +2,14 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 4.7.1
+
+21 December 2026
+
+### Updated
+
+- **Theme**: `--radius-tile` is `20px` (was `28px`), for smaller tiles four across.
+
 ## 4.7.0
 
 21 December 2026

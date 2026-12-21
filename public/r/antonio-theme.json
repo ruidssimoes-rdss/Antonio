@@ -20,8 +20,14 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "4.7.0",
+    "release": "4.7.1",
     "changes": [
+      {
+        "date": "2026-12-21",
+        "version": "4.7.1",
+        "kind": "Updated",
+        "text": "`--radius-tile` is `20px` (was `28px`), for smaller tiles four across."
+      },
       {
         "date": "2026-12-21",
         "version": "4.6.0",
@@ -87,12 +93,6 @@
         "version": "3.2.0",
         "kind": "Updated",
         "text": "`--font-sans` and `--font-mono` end in the system's own fonts, so text never falls back to a serif."
-      },
-      {
-        "date": "2026-12-02",
-        "version": "0.1.0",
-        "kind": "New",
-        "text": "Day and Night, the type scale and `28px` controls, with `brand.css` for your own accent."
       }
     ]
   }
