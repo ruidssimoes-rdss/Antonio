@@ -198,10 +198,10 @@ const widePage = (kind: MarkKind, pages: string[]): Mark[] =>
 const looks = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-20", release: "4.4.0" }))
 
-// 4.6.0: states that show the starters under strain, and their aside prop,
-// 20 Dec 2026.
+// 4.7.0: states that show the starters under strain, and their aside prop,
+// 21 Dec 2026.
 const strain = (kind: MarkKind, pages: string[]): Mark[] =>
-  pages.map((page) => ({ page, kind, date: "2026-12-20", release: "4.6.0" }))
+  pages.map((page) => ({ page, kind, date: "2026-12-21", release: "4.7.0" }))
 
 const marks: Mark[] = [
   // The 3.0.0 cleanup: Questionnaire becomes a block, Slide to Confirm a

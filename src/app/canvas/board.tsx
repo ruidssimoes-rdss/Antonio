@@ -66,11 +66,12 @@ const mat =
   "isolate bg-[radial-gradient(130%_100%_at_50%_0%,color-mix(in_oklab,var(--background),var(--foreground)_3%),color-mix(in_oklab,var(--background),var(--foreground)_10%))] dark:bg-[radial-gradient(130%_100%_at_50%_0%,color-mix(in_oklab,var(--background),var(--foreground)_9%),color-mix(in_oklab,var(--background),black_45%))]"
 const weave =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")"
-// The grain: it stays with the window, under everything on the mat.
+// The grain: the theme's cloth grain. It stays with the window, under
+// everything on the mat.
 const Grain = ({ pinned = false }: { pinned?: boolean }) => (
   <div
     aria-hidden
-    className={cn("pointer-events-none inset-0 -z-10 opacity-[0.09] mix-blend-multiply dark:opacity-[0.11] dark:mix-blend-screen", pinned ? "fixed" : "absolute")}
+    className={cn("pointer-events-none inset-0 -z-10 opacity-(--cloth-grain-opacity) [mix-blend-mode:var(--cloth-grain-blend)]", pinned ? "fixed" : "absolute")}
     style={{ backgroundImage: weave }}
   />
 )

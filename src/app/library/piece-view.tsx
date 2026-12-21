@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation"
 import { useEffect, useState, type ReactNode } from "react"
 import { cn } from "cn"
 
-import { PageIntro } from "@/app/page-intro"
+import { DetailHead } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
 import { PageActions, TopRowSlot } from "@/app/site-shell"
 
@@ -33,7 +33,6 @@ function PieceView({
   tall,
   defaultWidth,
   foot,
-  intro,
   reference,
   bottom,
   children,
@@ -48,7 +47,7 @@ function PieceView({
   defaultWidth?: "phone" | "tablet" | "full" | "wide"
   // Under the stage, before Previous and Next: a page's lab.
   foot?: ReactNode
-  // The page's quiet line, 40 above the stage.
+  // Kept so callers that pass it still build: the page shows its name only.
   intro?: ReactNode
   name: string
   code: string
@@ -86,17 +85,11 @@ function PieceView({
   // The page's content leaves and arrives as one on a page change.
   return (
     <PageTransition key={name}>
-      {/* One 768 column, centred in the panel: the page's controls (preview
+      {/* One 880 column, centred in the panel: the page's controls (preview
           width, the demo, Copy prompt, Install) in a row of their own, then
           the stage, the code row and the lists, 12 apart. */}
-      <div data-page-content className="mx-auto flex w-full max-w-192 flex-col pt-14 max-md:pt-0">
-        {intro ? (
-          <PageIntro title={name}>
-            {intro}
-          </PageIntro>
-        ) : (
-          <h1 className="sr-only">{name}</h1>
-        )}
+      <div data-page-content className="flex w-full max-w-220 flex-col">
+        <DetailHead title={name} />
         {/* Two slots, so the keys move through the row as it reads: the
             stage's own controls (the widths, the demo) first, on the left,
             then Copy prompt and Install. */}

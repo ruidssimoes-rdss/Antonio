@@ -280,7 +280,7 @@ function Workbench({
       {/* The stage fills the room under the top row, its first line where
           every page's is (rule 13), and 40 above the foot. */}
       <div className="flex flex-1 flex-col pb-3">
-        <section aria-label="Preview" className="flex min-h-86 flex-1 flex-col text-foreground">
+        <section aria-label="Preview" className="flex min-h-115 flex-1 flex-col text-foreground">
           <div
             ref={frame}
             data-demo-stage=""
@@ -292,11 +292,11 @@ function Workbench({
             }}
             style={{ "--stage-max": maxWidth ? `${maxWidth}px` : undefined, "--stage-phone": `${maxWidths.phone}px`, zoom: width === "wide" ? zoom : undefined } as CSSProperties}
             className={cn(
-              // Every stage is tiles, so the room is a tile's padding and border
-              // each side (2 by tileRoom). A demo with no named rows at all
-              // is one tile: the stage itself, its demo centred, 64 above and
-              // below it, where a named tile's demo starts (16, the name, 32).
-              "mx-auto flex flex-1 flex-col justify-center gap-6 [--stage-room:--spacing(20.5)] not-has-[[data-slot=demo-row]]:items-center not-has-[[data-slot=demo-row]]:rounded-xl not-has-[[data-slot=demo-row]]:border not-has-[[data-slot=demo-row]]:border-border not-has-[[data-slot=demo-row]]:p-10",
+              // Every stage is cloth: a hairline frame 4 round a dashed well,
+              // so the room is the frame's 4 and a tile's padding and border
+              // each side. A demo with no named rows at all sits in one well,
+              // centred, 40 round it.
+              "cloth-frame mx-auto flex flex-1 flex-col justify-center gap-6 [--radius-tile:var(--radius-3xl)] [--stage-room:--spacing(22.5)]",
               // One demo at a time: before the page runs, a row's later
               // siblings hide; after, every demo but the picked one.
               "not-data-ready:[&_[data-slot=demo-row]~[data-slot=demo-row]]:hidden data-ready:[&_[data-stage-row]:not([data-stage-active])]:hidden",
@@ -305,7 +305,7 @@ function Workbench({
               // A column that holds the demos stretches with them.
               "[&_:has(>[data-slot=demo-row])]:flex [&_:has(>[data-slot=demo-row])]:flex-1 [&_:has(>[data-slot=demo-row])]:flex-col",
               "[&_[data-slot=demo-row]:not([data-slot=demo-row]_*)]:flex-1 [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)]:p-10 [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>p]:sr-only",
-              "[&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:flex-1 [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:content-center [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:items-center [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:justify-center [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:py-0",
+              "[&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:flex-1 [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:content-center [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:items-center-safe [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:justify-center-safe [&_[data-slot=demo-row]:not([data-slot=demo-row]_*)>div:last-child]:py-0",
               tileStack,
               width === "wide"
                 ? "w-[calc(var(--stage-max)+var(--stage-room))] shrink-0 max-md:w-full max-md:max-w-[calc(var(--stage-phone)+var(--stage-room))] max-md:shrink"
@@ -314,7 +314,12 @@ function Workbench({
                   : "w-full"
             )}
           >
-            <StageActive.Provider value={demos.length > 1 ? active : null}>{children}</StageActive.Provider>
+            {/* The cloth's well: a demo with no named rows sits in it,
+                centred, 40 round it; a stage of rows makes each row its
+                own well (Row's tile), one showing at a time. */}
+            <div className="flex flex-1 flex-col not-has-[[data-slot=demo-row]]:cloth-well not-has-[[data-slot=demo-row]]:items-center-safe not-has-[[data-slot=demo-row]]:justify-center-safe not-has-[[data-slot=demo-row]]:p-10">
+              <StageActive.Provider value={demos.length > 1 ? active : null}>{children}</StageActive.Provider>
+            </div>
           </div>
           {serverMarkup && width === "wide" && <script dangerouslySetInnerHTML={{ __html: wideZoomScript }} />}
         </section>

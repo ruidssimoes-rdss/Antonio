@@ -32,11 +32,11 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "4.6.0",
+    "release": "4.7.0",
     "changes": [
       {
-        "date": "2026-12-20",
-        "version": "4.6.0",
+        "date": "2026-12-21",
+        "version": "4.7.0",
         "kind": "Updated",
         "text": "`state` takes `long`, `empty` and `error` the same way: long labels and figures in the millions, a new workspace with nothing to chart, and the overview that did not load."
       },

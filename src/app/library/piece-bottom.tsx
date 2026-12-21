@@ -7,16 +7,13 @@ import { ArrowUpRightIcon, ChevronRightIcon } from "@/components/icons"
 import { buttonVariants } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { CodeBlockContent, CodeBlockCopyButton, CodeBlock } from "@/components/ui/code-block"
-import { SpecChip } from "@/app/foundations/spec-chip"
-import { SpecItem, SpecList, SpecSection, specColumn } from "@/app/foundations/spec-list"
 import { PageFoot } from "@/app/foundations/page-foot"
 
-import type { Prop, PropsComponent } from "./props"
+import type { PropsComponent } from "./props"
 
-// The part of a piece page under the stage, in the Foundations list grammar:
-// a Show code row under the stage, then one 768 column with the Use notes
-// and the piece's own props, and the pieces either side as two cards.
-// Install lives in the top row; the imports are in the code.
+// The part of a piece page under the stage, as a docs page: Installation
+// (the command), Code (the example, open), Props (a table), then the
+// pieces either side as two cards.
 
 type Neighbour = { href: string; name: string }
 
@@ -29,118 +26,103 @@ function Mono({ children, className }: { children: ReactNode; className?: string
   return <code className={cn("font-mono text-xs", className)}>{children}</code>
 }
 
-// A prop's chips: a union as one chip per member, the default one lit; any
-// other type as one chip, with its default after it.
-function propChips(prop: Prop) {
-  const members = prop.type.split(" | ")
-  const union = members.length > 1 && members.every((m) => /^".*"$/.test(m))
-  if (union) {
-    return members.map((member) => (
-      <span
-        key={member}
-        className={cn(
-          "inline-grid h-5 items-center rounded-sm px-1.5 font-mono text-xs whitespace-nowrap",
-          member === prop.default ? "bg-selected text-foreground" : "bg-muted text-muted-foreground"
-        )}
-      >
-        {member.slice(1, -1)}
-      </span>
-    ))
-  }
-  return [
-    <SpecChip key="type" value={prop.type.length > 40 ? `${prop.type.slice(0, 38)}…` : prop.type} copy={false} />,
-    ...(prop.default ? [<SpecChip key="default" value={`= ${prop.default}`} copy={false} />] : []),
-  ]
-}
-
-// Props as the specimen list: one list for the piece. Several parts get a
-// quiet header row each; a prop is its name and line on the left, its
-// values on the right; a part with nothing of its own is one row.
-function PropsList({ components }: { components: PropsComponent[] }) {
+// Props as a table: name, type, default. Several parts get a quiet row
+// each with the part's name. No descriptions: the names carry it.
+function PropsTable({ components }: { components: PropsComponent[] }) {
   const several = components.length > 1
   return (
-    <SpecSection title="Props">
-      <SpecList>
-        {components.map((component) => {
-          const plain = component.props.length === 0
-          return (
-            <li key={component.name} className="flex flex-col divide-y divide-border">
-              {(several || plain) && (
-                <div className={cn("flex min-h-10 items-center gap-4 px-4 py-2", !plain && "bg-muted")}>
-                  <Mono className="text-sm text-foreground">{component.name}</Mono>
-                  {component.also && (
-                    <span className="ml-auto truncate text-xs text-muted-foreground">
-                      {plain ? "Every prop of " : "And every prop of "}
-                      <Mono>{alsoName(component.also)}</Mono>
-                    </span>
-                  )}
-                </div>
+    <DocSection title="Props">
+      <div className="overflow-x-auto rounded-2xl bg-card">
+        <table className="w-full min-w-120 text-left text-sm">
+          <thead className="text-xs text-muted-foreground">
+            <tr>
+              <th className="px-4 py-3 font-normal">Prop</th>
+              <th className="px-4 py-3 font-normal">Type</th>
+              <th className="px-4 py-3 font-normal">Default</th>
+            </tr>
+          </thead>
+          {components.map((component) => (
+            <tbody key={component.name} className="border-t border-border">
+              {(several || component.props.length === 0) && (
+                <tr>
+                  <td colSpan={3} className="px-4 py-3">
+                    <Mono className="text-sm text-foreground">{component.name}</Mono>
+                    {component.also && (
+                      <span className="ml-3 text-xs text-muted-foreground">
+                        + <Mono>{alsoName(component.also)}</Mono>
+                      </span>
+                    )}
+                  </td>
+                </tr>
               )}
               {component.props.map((prop) => (
-                <div key={prop.name} className="flex min-h-12 items-start gap-x-6 gap-y-2 px-4 py-3 max-sm:flex-col">
-                  <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <Mono className="text-sm leading-5">
+                <tr key={prop.name} className="border-t border-border align-top">
+                  <td className="px-4 py-3">
+                    <Mono className="text-sm text-foreground">
                       {prop.name}
-                      {prop.required && <span className="text-muted-foreground"> required</span>}
+                      {prop.required && <span className="text-muted-foreground">*</span>}
                     </Mono>
-                    {prop.description && <p className="text-sm leading-5 text-muted-foreground">{prop.description}</p>}
-                  </div>
-                  <div className="flex max-w-1/2 shrink-0 flex-wrap items-center justify-end gap-1.5 pt-0.5 max-sm:max-w-full max-sm:justify-start">
-                    {propChips(prop)}
-                  </div>
-                </div>
+                  </td>
+                  <td className="px-4 py-3">
+                    <Mono className="text-muted-foreground">{prop.type.length > 60 ? `${prop.type.slice(0, 58)}…` : prop.type}</Mono>
+                  </td>
+                  <td className="px-4 py-3">
+                    <Mono className="text-muted-foreground">{prop.default ?? "-"}</Mono>
+                  </td>
+                </tr>
               ))}
-              {!several && !plain && component.also && (
-                <div className="flex min-h-10 items-center px-4 py-2 text-xs text-muted-foreground">
-                  And every prop of&nbsp;<Mono>{alsoName(component.also)}</Mono>
-                </div>
+              {!several && component.props.length > 0 && component.also && (
+                <tr className="border-t border-border">
+                  <td colSpan={3} className="px-4 py-3 text-xs text-muted-foreground">
+                    + <Mono>{alsoName(component.also)}</Mono>
+                  </td>
+                </tr>
               )}
-            </li>
-          )
-        })}
-      </SpecList>
-    </SpecSection>
+            </tbody>
+          ))}
+        </table>
+      </div>
+    </DocSection>
   )
 }
 
-// A Use note is written as markdown (the .md pages and /llms.txt print it
-// as is): each `name` in it shows as code, in the props' grey chip.
-function withCode(line: string) {
-  return line.split(/`([^`]+)`/).map((part, index) =>
-    index % 2 ? (
-      <Mono key={index} className="rounded-sm bg-muted px-1 text-foreground">
-        {part}
-      </Mono>
-    ) : (
-      part
-    )
-  )
-}
-
-function UseList({ use }: { use: string[] }) {
+// A section of the page under the stage: its name at 16, 16 above its body.
+function DocSection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <SpecSection title="Use">
-      <SpecList>
-        {use.map((line) => (
-          <SpecItem key={line}>
-            <p data-slot="piece-use" className="text-sm leading-5">{withCode(line)}</p>
-          </SpecItem>
-        ))}
-      </SpecList>
-    </SpecSection>
+    <section className="flex min-w-0 flex-col gap-4">
+      <h2 className="text-sm font-medium text-foreground">{title}</h2>
+      {children}
+    </section>
+  )
+}
+
+// A titled code box on the card surface: the title quiet on the left, Copy
+// on the right, the code under it.
+function CodeBox({ title, value, numbered }: { title: string; value: string; numbered?: boolean }) {
+  return (
+    <CodeBlock className="rounded-2xl border-0 bg-card dark:bg-card">
+      <div className="flex h-10 items-center justify-between pr-2 pl-4 text-sm text-muted-foreground">
+        {title}
+        <CodeBlockCopyButton value={value} size="icon-sm" className={codeIcon} />
+      </div>
+      <CodeBlockContent lineNumbers={numbered} className="max-h-120 px-4 pt-0 pb-4 text-xs">
+        {value}
+      </CodeBlockContent>
+    </CodeBlock>
   )
 }
 
 // The code row's two buttons: 24 targets, their glyphs at the chrome's 14.
 const codeIcon = "[&_svg:not([class*='size-'])]:size-3.5"
 
-// The code as a row under the stage, 8 under it, closed by default; open,
+// The code as a row under the stage, 12 under it, in the stage's cloth frame
+// (a hairline 4px round it, no fill), closed by default; open,
 // the whole sample with line numbers; at its end Open in a new tab (when
 // the page has a preview) and Copy either way.
 function ShowCode({ code, previewHref }: { code: string; previewHref?: string | null }) {
   const [open, setOpen] = useState(false)
   return (
-    <CodeBlock className="mb-3 rounded-xl border-transparent bg-muted dark:bg-muted">
+    <CodeBlock className="cloth-frame mt-3 mb-16 border-0 bg-transparent dark:bg-transparent">
       <div data-slot="show-code" className="flex h-10 items-center gap-2 pr-2 pl-3">
         <button
           type="button"
@@ -172,7 +154,7 @@ function ShowCode({ code, previewHref }: { code: string; previewHref?: string | 
         <CodeBlockCopyButton value={code} size="icon-sm" className={codeIcon} />
       </div>
       {open && (
-        <CodeBlockContent lineNumbers className="border-t border-border text-xs">
+        <CodeBlockContent lineNumbers className="rounded-xl bg-card text-xs ring-1 ring-border">
           {code}
         </CodeBlockContent>
       )}
@@ -181,18 +163,17 @@ function ShowCode({ code, previewHref }: { code: string; previewHref?: string | 
 }
 
 function PieceBottom({
-  use,
+  install,
   code,
   components,
   prev,
   next,
   lab,
-  previewHref,
 }: {
-  previewHref?: string | null
+  // The command that adds the piece.
+  install: string
   // A page's lab, full width, before the cards (App Shell's phone lab).
   lab?: ReactNode
-  use?: string[]
   code: string
   components: PropsComponent[]
   prev: Neighbour
@@ -200,10 +181,14 @@ function PieceBottom({
 }) {
   return (
     <>
-      <ShowCode code={code} previewHref={previewHref} />
-      <div className={cn(specColumn, "mb-10")}>
-        {use && use.length > 0 && <UseList use={use} />}
-        {components.length > 0 && <PropsList components={components} />}
+      <div className="mt-14 mb-14 flex flex-col gap-14">
+        <DocSection title="Installation">
+          <CodeBox title="Terminal" value={install} />
+        </DocSection>
+        <DocSection title="Code">
+          <CodeBox title="Example" value={code} numbered />
+        </DocSection>
+        {components.length > 0 && <PropsTable components={components} />}
       </div>
       {lab}
       {/* Previous and next span the page, as on every page with a stage. */}

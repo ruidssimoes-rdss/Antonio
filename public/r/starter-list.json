@@ -28,11 +28,11 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "4.6.0",
+    "release": "4.7.0",
     "changes": [
       {
-        "date": "2026-12-20",
-        "version": "4.6.0",
+        "date": "2026-12-21",
+        "version": "4.7.0",
         "kind": "Updated",
         "text": "`state` shows the page under strain. `long` doubles the rows and makes names and owners two and a half times as long, `empty` is a workspace with no project yet, `error` is the list that did not load, `open` has a row open in the right panel."
       }

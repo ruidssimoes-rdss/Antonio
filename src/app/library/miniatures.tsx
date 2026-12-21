@@ -7,6 +7,7 @@ import { AsteriskIcon, WavesIcon, ArrowLeftIcon, BoldIcon, BookOpenIcon, Calenda
 import { BookmarkIcon } from "@/components/icons"
 import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon, BoxIcon, FileWarningIcon, UnderlineIcon } from "@/components/site-icons"
 import { Tile, TileIcon } from "@/components/tile"
+import { miniaturesLearning } from "./miniatures-learning"
 import { Prose } from "@/components/ui/prose"
 import { Inspector, InspectorItem } from "@/components/ui/inspector"
 import { SwatchPicker, swatchSets } from "@/components/ui/swatch-picker"
@@ -358,8 +359,21 @@ function HalftoneFieldMini({ awake }: MiniatureProps) {
 }
 
 // Awake: spins (paused at rest like every CSS animation in a well).
+// The spinner where it turns: in a button that is saving and beside a list
+// that is loading. Static at rest.
 function SpinnerMini() {
-  return <Spinner className="size-7" />
+  return (
+    <div className="flex w-64 flex-col gap-3">
+      <div className="flex items-center gap-3 rounded-xl border border-border bg-background px-4 py-3">
+        <Spinner className="size-4 text-muted-foreground" />
+        <span className="text-sm text-muted-foreground">Loading Saturday&apos;s lessons</span>
+      </div>
+      <Button disabled className="self-end">
+        <Spinner />
+        Saving
+      </Button>
+    </div>
+  )
 }
 
 function MenuMini({ awake }: MiniatureProps) {
@@ -538,14 +552,30 @@ function AlertDialogMini() {
 }
 
 // Aspect Ratio: a 16:9 Ericeira cover. Static.
+// One picture held in three shapes: wide, portrait and square, each cropped
+// by the ratio and not squashed. Static.
 function AspectRatioMini() {
+  const shapes = [
+    { ratio: 16 / 9, label: "16:9", width: "w-56" },
+    { ratio: 4 / 5, label: "4:5", width: "w-28" },
+  ]
   return (
-    <div className="w-60">
-      <AspectRatio ratio={16 / 9} className="rounded-lg bg-muted">
-        <div className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
-          Ericeira cover
+    <div className="flex items-end gap-3">
+      {shapes.map(({ ratio, label, width }) => (
+        <div key={label} className={`flex flex-col gap-1.5 ${width}`}>
+          <AspectRatio ratio={ratio} className="overflow-hidden rounded-lg border border-border">
+            <div
+              className="absolute inset-0 bg-cover bg-center dark:hidden"
+              style={{ backgroundImage: "url(/blocks/editorial/clouds-day.webp)" }}
+            />
+            <div
+              className="absolute inset-0 hidden bg-cover bg-center dark:block"
+              style={{ backgroundImage: "url(/blocks/editorial/clouds-night.webp)" }}
+            />
+          </AspectRatio>
+          <span className="font-mono text-xs text-muted-foreground">{label}</span>
         </div>
-      </AspectRatio>
+      ))}
     </div>
   )
 }
@@ -3106,11 +3136,29 @@ function DocumentViewerMini() {
 }
 
 // The switch at the end of a top strip, as an app places it. Static.
+// The same small page in Day and in Night, side by side, each with its
+// toggle in the bar: the moon in Day, the sun in Night. Static.
 function ThemeToggleMini() {
   return (
-    <div className="flex h-10 w-64 items-center justify-between rounded-lg border px-3">
-      <span className="text-sm text-muted-foreground">Bookings</span>
-      <ThemeToggle />
+    <div className="flex gap-3">
+      {(["light", "dark"] as const).map((theme) => (
+        <div
+          key={theme}
+          className={`${theme} flex w-44 flex-col overflow-hidden rounded-xl border border-border bg-background text-foreground`}
+        >
+          <div className="flex h-10 items-center justify-between border-b border-border pr-1 pl-3">
+            <span className="text-xs text-muted-foreground">Bookings</span>
+            <ThemeToggle />
+          </div>
+          <div className="flex flex-col gap-2 p-3">
+            <span className="text-sm">Morning lesson</span>
+            <span className="text-xs text-muted-foreground">08:30, Ribeira beach</span>
+            <div className="mt-1 h-1.5 w-full rounded-full bg-muted">
+              <div className="h-1.5 w-2/3 rounded-full bg-primary" />
+            </div>
+          </div>
+        </div>
+      ))}
     </div>
   )
 }
@@ -3206,6 +3254,7 @@ const miniatures: Record<string, Miniature> = {
   ...miniaturesD,
   ...miniaturesE,
   ...miniaturesF,
+  ...miniaturesLearning,
   badge: BadgeMini,
   button: ButtonMini,
   checkbox: CheckboxMini,

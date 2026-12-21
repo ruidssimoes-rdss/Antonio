@@ -2,9 +2,9 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
-## 4.6.0
+## 4.7.0
 
-20 December 2026
+21 December 2026
 
 ### New
 
@@ -36,6 +36,14 @@ What changed in António, one entry per release, newest first. Small fixes and c
 ### Fixed
 
 - **Data Table**: on a phone, a row that opens keeps a long title at the start of the line, not centred.
+
+## 4.6.0
+
+21 December 2026
+
+### Updated
+
+- **Theme**: new `--radius-tile` token, `28px`. `cloth-frame` is now one surface: the card colour, `28px` corners and a hairline edge that firms on hover, with no padding and no inner frame. `cloth-well` no longer draws a frame of its own; it clips its content to the corners it sits in.
 
 ## 4.5.0
 

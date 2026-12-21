@@ -46,7 +46,12 @@ const pagesOf = (section: string, list: { slug: string; name: string; group?: st
 // The site nav: six fixed sections, built from the catalogue. Catalogue
 // lists every piece and block A to Z; Packs lists the installable sets.
 const sections: SiteSection[] = [
-  { href: "/get-started", name: "Get started", pages: [] },
+  {
+    href: "/get-started",
+    name: "Get started",
+    overviewName: "Introduction",
+    pages: [{ href: "/get-started/install", name: "Full install guide" }],
+  },
   { href: "/foundations", name: "Foundations", pages: pagesOf("/foundations", foundations) },
   { href: "/motion", name: "Motion", pages: pagesOf("/motion", behaviours) },
   {
@@ -57,10 +62,8 @@ const sections: SiteSection[] = [
     // Every piece and block page is in the Catalogue, listed in the sidebar or not.
     match: ["/library", "/blocks"],
     // Every piece and block, A to Z, one flat list, as the old Library read.
-    pages: built
-      .slice()
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .map(({ path, name }) => ({ href: path, name })),
+    // In the jobs' order, A to Z in each, under the job's name.
+    pages: built.map(({ path, name, job }) => ({ href: path, name, group: job })),
   },
   {
     href: "/packs",
