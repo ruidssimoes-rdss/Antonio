@@ -3648,9 +3648,7 @@
    "pairsWith": [],
    "composedOf": [],
    "usedIn": [],
-   "usedBy": [
-    "site/catalogue"
-   ],
+   "usedBy": [],
    "requiresTokens": [
     "--logo-1",
     "--logo-5"
@@ -6866,7 +6864,6 @@
     }
    ],
    "usedBy": [
-    "site/catalogue",
     "site/patterns/error",
     "site/patterns/first-run",
     "site/patterns/list",
@@ -7796,7 +7793,6 @@
     }
    ],
    "usedBy": [
-    "site/catalogue",
     "site/motion"
    ],
    "requiresTokens": [

@@ -1,44 +1,38 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
 
-// The one overview card (rule 13), the same on every index: the cloth card.
-// A hairline frame with no fill of its own, 16px corners, 4px round the
-// well. The well (cloth-well) holds one slot, a live miniature, a still or
-// an icon, at 20:13 with 12px corners, a dotted hairline, a lit top edge
-// and fine grain. Under it, inside the frame: the name in ink and one muted
-// line, cut to one line. Pointing at the card darkens the frame's hairline
-// and wakes the miniature; nothing else moves. The well is inert, since
-// some stills hold real controls; one link covers the whole card, so right
+// The one overview card (rule 13), the same on every index: the tile. One
+// surface a step up from the page with a hairline edge and 28px corners,
+// 380px tall. The piece (a live miniature, a still or an icon) sits in the
+// middle; the name sits centred at the foot, nothing else. Pointing at the
+// tile firms its edge and wakes the miniature. The stage is inert, since
+// some stills hold real controls; one link covers the whole tile, so right
 // click and Cmd click work anywhere on it.
 function Tile({
   href,
   name,
   tag,
-  caption,
   children,
 }: {
   href: string
   name: string
   tag?: ReactNode
-  // The one muted line under the name: what the thing does.
+  // Kept so callers that pass it still build: tiles show the name only.
   caption?: ReactNode
   // Kept so callers that pass it still build: every well is one size.
   large?: boolean
   children: ReactNode
 }) {
   return (
-    <div data-change-row data-cloth-link="" className="group/tile cloth-frame relative flex h-full flex-col">
-      <div inert className="cloth-well flex aspect-[20/13] items-center justify-center">
+    <div data-change-row data-cloth-link="" className="group/tile cloth-frame relative flex h-95 flex-col">
+      <div inert className="cloth-well flex min-h-0 flex-1 items-center justify-center">
         {children}
       </div>
-      <div className="flex min-w-0 flex-col gap-0.5 px-3 pt-2.5 pb-3">
-        <div className="flex h-5 min-w-0 items-center gap-1.5 text-sm font-medium">
-          <span className="truncate">{name}</span>
-          {tag}
-        </div>
-        {caption && <p className="truncate text-sm text-muted-foreground">{caption}</p>}
+      <div className="flex min-w-0 items-center justify-center gap-1.5 px-7 pb-7 text-[length:var(--text-heading)] leading-(--text-heading--line-height) font-medium tracking-(--text-heading--letter-spacing)">
+        <span className="truncate">{name}</span>
+        {tag}
       </div>
-      <Link href={href} aria-label={name} className="absolute inset-0 rounded-2xl" />
+      <Link href={href} aria-label={name} className="absolute inset-0 rounded-tile" />
     </div>
   )
 }

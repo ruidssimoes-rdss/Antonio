@@ -152,6 +152,8 @@
   --radius-xl: calc(var(--radius) * 2);
   --radius-2xl: 16px;
   --radius-3xl: 20px;
+  /* The tile: an index card and a piece's stage. */
+  --radius-tile: 28px;
   --radius-4xl: calc(var(--radius) * 4);
   /* The site shell's panel: the value of --radius-lg. App Shell
      keeps its own corner. */
@@ -168,11 +170,9 @@
    top, fractal noise over it (160 tile), and a sheet that runs off the
    well's bottom and left, its top right corner round. */
 @utility cloth-frame {
-  /* The card: a hairline frame on the page, no fill of its own, 4px round
-     the well, 16px corners. Pointing at it darkens the hairline, nothing
-     else moves. */
-  border-radius: 16px;
-  padding: 4px;
+  /* The tile: one surface a step up from the page, a hairline edge, 28px
+     corners. Pointing at a linked tile firms the edge, nothing else moves. */
+  border-radius: var(--radius-tile);
   background: var(--cloth-frame);
   box-shadow: var(--cloth-ring);
   transition: box-shadow var(--duration-quick) var(--ease-even);
@@ -181,25 +181,12 @@
   }
 }
 @utility cloth-well {
-  /* The well: the stage a live piece sits on. A dotted hairline, a lit top
-     edge and a shaded foot, the light from above and fine grain over it. */
+  /* The stage inside a tile: no frame of its own, the piece centred on the
+     tile's own surface. */
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 12px;
-  border: 1px dashed var(--cloth-dash);
-  box-shadow: var(--cloth-inset);
-  background: radial-gradient(130% 100% at 50% 0%, var(--cloth-well-top), var(--cloth-well-bottom));
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: var(--cloth-grain-opacity);
-    mix-blend-mode: var(--cloth-grain-blend);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+  border-radius: inherit;
 }
 @utility cloth-sheet {
   position: absolute;
@@ -775,9 +762,9 @@
      fill, a well inside it with a dotted hairline, a lit top edge and a
      shaded foot, lit from the top with fine grain over it, and a sheet that
      runs off its edge. */
-  --cloth-frame: transparent;
-  --cloth-ring: 0 0 0 1px rgb(0 0 0 / 8%);
-  --cloth-ring-hover: 0 0 0 1px rgb(0 0 0 / 14%);
+  --cloth-frame: #ffffff;
+  --cloth-ring: inset 0 0 0 1px #ededed;
+  --cloth-ring-hover: inset 0 0 0 1px #dcdcdc;
   --cloth-dash: rgb(0 0 0 / 9%);
   --cloth-inset: inset 0 1px 0 rgb(255 255 255 / 88%), inset 0 -1px 0 rgb(0 0 0 / 5%);
   --cloth-well-top: #ffffff;
@@ -820,9 +807,9 @@
   --raised-shadow: 0 0 #0000;
   --panel-edge: var(--border);
   --panel-shadow: inset 0 1px 0 rgb(255 255 255 / 4%), 0 0 0 1px rgb(17 17 17 / 40%);
-  --cloth-frame: transparent;
-  --cloth-ring: 0 0 0 1px rgb(255 255 255 / 9%);
-  --cloth-ring-hover: 0 0 0 1px rgb(255 255 255 / 15%);
+  --cloth-frame: #191919;
+  --cloth-ring: inset 0 0 1.5px rgb(255 255 255 / 8%);
+  --cloth-ring-hover: inset 0 0 0 1px rgb(255 255 255 / 12%);
   --cloth-dash: rgb(255 255 255 / 10%);
   --cloth-inset: inset 0 1px 0 rgb(255 255 255 / 6%), inset 0 -1px 0 rgb(0 0 0 / 44%);
   --cloth-well-top: #262626;

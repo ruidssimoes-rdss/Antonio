@@ -280,7 +280,7 @@ function Workbench({
       {/* The stage fills the room under the top row, its first line where
           every page's is (rule 13), and 40 above the foot. */}
       <div className="flex flex-1 flex-col pb-3">
-        <section aria-label="Preview" className="flex min-h-86 flex-1 flex-col text-foreground">
+        <section aria-label="Preview" className="flex min-h-115 flex-1 flex-col text-foreground">
           <div
             ref={frame}
             data-demo-stage=""
@@ -296,7 +296,7 @@ function Workbench({
               // so the room is the frame's 4 and a tile's padding and border
               // each side. A demo with no named rows at all sits in one well,
               // centred, 40 round it.
-              "cloth-frame mx-auto flex flex-1 flex-col justify-center gap-6 [--stage-room:--spacing(22.5)]",
+              "cloth-frame mx-auto flex flex-1 flex-col justify-center gap-6 [--radius-tile:var(--radius-3xl)] [--stage-room:--spacing(22.5)]",
               // One demo at a time: before the page runs, a row's later
               // siblings hide; after, every demo but the picked one.
               "not-data-ready:[&_[data-slot=demo-row]~[data-slot=demo-row]]:hidden data-ready:[&_[data-stage-row]:not([data-stage-active])]:hidden",

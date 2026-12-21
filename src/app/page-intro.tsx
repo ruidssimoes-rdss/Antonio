@@ -17,21 +17,22 @@ function PageIntro({ title, children }: { title: string; children: ReactNode }) 
 }
 
 // A detail page's head (a piece, a Motion page, a foundation): its name at
-// the section step in ink, weight 500, and its one muted line 8 under it,
-// 32 above the page's own row of controls. Browse pages (an overview, the
+// the section step in ink, weight 500, 32 above the page's own row of
+// controls. Names only: a line passed with it stays for screen readers. Browse pages (an overview, the
 // Catalogue) keep PageIntro: the breadcrumb names them and nothing written
 // sits above their cards.
 function DetailHead({ title, children, className }: { title: string; children?: ReactNode; className?: string }) {
   return (
     <div data-slot="detail-head" data-register="site" className={cn("mb-8 flex flex-col gap-2", className)}>
       <h1 className="text-[length:var(--text-section)] leading-(--text-section--line-height) font-medium tracking-(--text-section--letter-spacing) text-foreground">{title}</h1>
-      {children && <p className="max-w-150 text-[length:var(--text-body)] leading-(--text-body--line-height) text-muted-foreground">{children}</p>}
+      {children && <p className="sr-only">{children}</p>}
     </div>
   )
 }
 
 // A section head on a site page: the heading step (20 on 28) at weight 500 in ink,
-// how many it holds beside it in quiet brackets, its muted line 4 under it.
+// how many it holds beside it in quiet brackets. Names only: a line passed
+// with it stays for screen readers.
 // Sections sit 64 apart, their cards 24 under the head.
 function SectionHead({ id, title, count, line }: { id?: string; title: ReactNode; count?: number; line?: ReactNode }) {
   return (
@@ -46,7 +47,7 @@ function SectionHead({ id, title, count, line }: { id?: string; title: ReactNode
           </span>
         )}
       </h2>
-      {line && <p className="max-w-150 text-sm text-muted-foreground">{line}</p>}
+      {line && <p className="sr-only">{line}</p>}
     </div>
   )
 }
