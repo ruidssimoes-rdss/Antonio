@@ -13,7 +13,7 @@
 //   1. The page answers.
 //   2. No sideways scroll.
 //   3. The top row's buttons stay inside the page column (rule 13).
-//   4. The breadcrumb stays on one line, and no visible title in the panel: the breadcrumb names the page (rule 13).
+//   4. The breadcrumb stays on one line and names every page; a visible title only in a detail page's head (a piece, a Motion page, a foundation, a docs page), never on a browse page (rule 13).
 //   5. No text cut off without an ellipsis, outside a piece's own demo.
 //   6. Every button and link has a name.
 //   7. No broken pictures and no errors or warnings in the console.
@@ -154,17 +154,17 @@ function probe() {
   const mains = [...document.querySelectorAll("main,[role=main]")].filter(site)
   if (mains.length > 1) problems.push(`${mains.length} main landmarks: ${mains.slice(1).map(name).join(", ")}`)
 
-  const tab = document.querySelector("[data-slot=app-shell-tab]")
-  if (tab && shown(tab) && !tab.textContent.trim()) problems.push("the top row's tab is drawn with no trail in it")
+  const header = document.querySelector("[data-slot=page-header]")
+  if (header && shown(header) && !header.querySelector("[data-slot=breadcrumb-list]")?.textContent.trim()) problems.push("the page's first row is drawn with no trail in it")
 
   for (const trail of document.querySelectorAll("[data-slot=breadcrumb-list]")) {
-    if (shown(trail) && site(trail) && trail.closest("[data-slot=app-shell-strip],[data-slot=app-shell-tab]") && trail.getBoundingClientRect().height > 24) problems.push(`the breadcrumb runs onto ${Math.round(trail.getBoundingClientRect().height / 16)} lines`)
+    if (shown(trail) && site(trail) && trail.closest("[data-slot=page-header]") && trail.getBoundingClientRect().height > 24) problems.push(`the breadcrumb runs onto ${Math.round(trail.getBoundingClientRect().height / 16)} lines`)
   }
 
   for (const el of document.querySelectorAll("body *")) {
     if (!shown(el) || !site(el)) continue
     const style = getComputedStyle(el)
-    if (el.tagName === "H1" && el.closest("[data-slot=app-shell-content]")) problems.push(`a visible title in the panel: ${name(el)}`)
+    if (el.tagName === "H1" && el.closest("[data-slot=site-main]") && !el.closest("[data-slot=detail-head]")) problems.push(`a visible title outside a detail page's head: ${name(el)}`)
     const text = [...el.childNodes].some((node) => node.nodeType === 3 && node.textContent.trim())
     if (text && el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1 && /hidden|clip/.test(style.overflowX) && style.textOverflow !== "ellipsis") problems.push(`text cut off without an ellipsis: ${name(el)}`)
     const control = el.tagName === "BUTTON" || el.tagName === "A" || el.getAttribute("role") === "button"
@@ -331,7 +331,7 @@ async function frameChecks() {
     for (const path of ["/catalogue", "/library/button", "/credits"]) {
       await page.goto(base + path, { waitUntil: "load" })
       await settle(page)
-      for (const problem of await axe(page, { runOnly: ["color-contrast"], include: "[data-slot=app-shell-side]" })) problems.push(`${path} (${colorScheme === "light" ? "Day" : "Night"}): the sidebar: ${problem}`)
+      for (const problem of await axe(page, { runOnly: ["color-contrast"], include: "[data-slot=site-sidebar]" })) problems.push(`${path} (${colorScheme === "light" ? "Day" : "Night"}): the sidebar: ${problem}`)
     }
     await context.close()
   }
@@ -384,9 +384,9 @@ async function frameChecks() {
   await settle(page)
   if (missing?.status() !== 404) problems.push(`an unknown address answers ${missing?.status()}, not 404`)
   if (!(await page.locator("[data-slot=empty]").count())) problems.push("an unknown address shows no Empty")
-  if (!(await page.locator('[data-slot=app-shell-content] a[href="/catalogue"]').count())) problems.push("an unknown address has no link to the Catalogue")
+  if (!(await page.locator('[data-slot=site-main] a[href="/catalogue"]').count())) problems.push("an unknown address has no link to the Catalogue")
   if (await page.getByText("This page could not be found").count()) problems.push("an unknown address shows the framework's own page")
-  if (!(await page.locator("[data-slot=app-shell-tab]").innerText()).includes("Page not found")) problems.push("an unknown address's trail does not say Page not found")
+  if (!(await page.locator("[data-slot=page-header]").innerText()).includes("Page not found")) problems.push("an unknown address's trail does not say Page not found")
 
   // The Catalogue's empty result is the No results pattern.
   await page.goto(`${base}/catalogue?job=nothing`, { waitUntil: "load" })
@@ -404,11 +404,11 @@ async function frameChecks() {
   // After a link in the page, the sidebar shows the current page.
   await page.goto(`${base}/catalogue`, { waitUntil: "load" })
   await settle(page)
-  await page.locator('[data-slot=app-shell-content] a[href="/library/tooltip"]').first().click()
+  await page.locator('[data-slot=site-main] a[href="/library/tooltip"]').first().click()
   await page.waitForURL(/\/library\/tooltip$/)
   await settle(page)
   const inView = await page.evaluate(() => {
-    const row = document.querySelector('[data-slot=app-shell-side] [aria-current="page"]')
+    const row = document.querySelector('[data-slot=site-sidebar] [aria-current="page"]')
     let box = row?.parentElement
     while (box && !/auto|scroll/.test(getComputedStyle(box).overflowY)) box = box.parentElement
     if (!row || !box) return false

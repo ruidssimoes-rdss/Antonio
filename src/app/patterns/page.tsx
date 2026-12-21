@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { ChangeTag } from "@/components/change-tag"
-import { Tile } from "@/components/tile"
+import { Tile, tileGrid } from "@/components/tile"
 import { SectionHead, PageIntro } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
 import { FoundationsList, FoundationsViewSwitch } from "@/app/foundations/overview-list"
@@ -26,7 +26,7 @@ const listGroups = patternGroups.map((group) => ({
 export default function Patterns() {
   return (
     <PageTransition>
-      <div data-page-content className="mx-auto w-full max-w-(--size-page)">
+      <div data-page-content className="w-full max-w-(--size-page)">
         <PageIntro title="Patterns">
           How to arrange a block so it holds up: the block, the rules behind it and a prompt, pinned to{" "}
           <Link href="/patterns/rules" className="text-foreground underline-offset-4 hover:underline">
@@ -37,11 +37,11 @@ export default function Patterns() {
         <FoundationsViewSwitch />
         <div>
           <FoundationsList groups={listGroups} base="/patterns" />
-          <div className="flex flex-col gap-10 in-data-[library-view=list]:hidden">
+          <div className="flex flex-col gap-16 in-data-[library-view=list]:hidden">
         {patternGroups.map((group) => (
-          <section key={group} aria-labelledby={`patterns-${group}`} className="flex flex-col gap-3">
-            <SectionHead id={`patterns-${group}`} title={group} line={patternGroupLines[group]} />
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <section key={group} aria-labelledby={`patterns-${group}`} className="flex flex-col gap-6">
+            <SectionHead id={`patterns-${group}`} title={group} count={patterns.filter((pattern) => pattern.group === group).length} line={patternGroupLines[group]} />
+            <ul className={tileGrid}>
               {patterns
                 .filter((pattern) => pattern.group === group)
                 .map((pattern) => (

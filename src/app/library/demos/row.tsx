@@ -65,10 +65,10 @@ function Row({
   )
 }
 
-// The tile, on a stage only: border, corners 12, padding 16, no gap of its
+// The tile, on a stage only: the cloth's dashed well (corners 12), padding 16, no gap of its
 // own (the name and the demo's 32 do the spacing).
 const tile =
-  "in-data-[demo-stage]:min-w-0 in-data-[demo-stage]:gap-0 in-data-[demo-stage]:rounded-xl in-data-[demo-stage]:border in-data-[demo-stage]:border-border in-data-[demo-stage]:p-4"
+  "in-data-[demo-stage]:min-w-0 in-data-[demo-stage]:gap-0 in-data-[demo-stage]:cloth-well in-data-[demo-stage]:p-4"
 
 // What a tile adds on each side of its demo: the 16 padding and the 1px
 // border. A stage width (Phone, Tablet, Wide) is the demo's own; the stage

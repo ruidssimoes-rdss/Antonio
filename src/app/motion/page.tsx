@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
 
 import { ChangeTag } from "@/components/change-tag"
-import { Tile } from "@/components/tile"
+import { Tile, tileGrid } from "@/components/tile"
 import { PageIntro } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
 
 import { FoundationsList, FoundationsViewSwitch } from "@/app/foundations/overview-list"
 
 import { behaviours, motionGroups } from "./motion"
+import { cn } from "cn"
 
 export const metadata: Metadata = {
   title: "Motion",
@@ -30,7 +31,7 @@ export default function Motion() {
         <FoundationsViewSwitch />
         <div>
           <FoundationsList groups={groups} base="/motion" />
-          <ul className="grid grid-cols-2 gap-5 in-data-[library-view=list]:hidden sm:grid-cols-3 lg:grid-cols-4">
+          <ul className={cn(tileGrid, "in-data-[library-view=list]:hidden")}>
             {behaviours.map(({ slug, name, why, Art }) => (
               <li key={slug} className="min-w-0">
                 <Tile href={`/motion/${slug}`} name={name} caption={why} tag={<ChangeTag page={`/motion/${slug}`} />}>

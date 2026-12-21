@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { addCommand } from "@/app/get-started/install"
 import { buildPrompt } from "@/app/library/prompt"
 import { PageTransition } from "@/app/page-transition"
+import { DetailHead } from "@/app/page-intro"
 import { PageActions } from "@/app/site-shell"
 
 import { foundations, getFoundation } from "../foundations"
@@ -33,7 +34,8 @@ export default async function FoundationRoute({ params }: PageProps<"/foundation
 
   return (
     <PageTransition key={name}>
-      <div data-page-content className="mx-auto flex w-full max-w-(--size-page) flex-col gap-10">
+      <div data-page-content className="flex w-full max-w-(--size-page) flex-col gap-10">
+        <DetailHead title={name} className="mb-0">{why}</DetailHead>
         <PageActions prompt={buildPrompt({ name, use: [why], code })} install={addCommand(code)} />
         <NeighbourKeys prev={prev.href} next={next.href} />
         <div className={specColumn}>

@@ -28,7 +28,7 @@ import { TopRowActions } from "@/app/site-shell"
 import { ViewSwitch } from "@/app/library/overview"
 import { LiveTile } from "@/app/library/miniatures"
 import { BlockMiniature } from "@/app/blocks/overview"
-import { Tile } from "@/components/tile"
+import { Tile, tileGrid } from "@/components/tile"
 import type { CatalogueRow, PackInfo } from "@/catalogue"
 
 
@@ -253,24 +253,24 @@ function ListView({ groups, packs }: { groups: Groups; packs: PackInfo[] }) {
   )
 }
 
-// Grid: a section per job, one grid of tiles of one size: the pieces' live
-// miniatures, then the blocks' screens. Tiles carry no marks; New and
-// Updated show in the list and in Search.
+// Cards: a section per job, its count beside its name, one grid of cloth
+// cards: the pieces' live miniatures, then the blocks' screens, each with
+// its name and one line.
 function GridView({ groups, icons }: { groups: { job: string; rows: CatalogueRow[] }[]; icons: Record<string, ReactNode> }) {
   return (
-    <div className="flex flex-col gap-10 in-data-[library-view=list]:hidden">
+    <div className="flex flex-col gap-16 in-data-[library-view=list]:hidden">
       {groups.map(({ job, rows }) => {
         const ordered = [...rows.filter((item) => item.kind === "piece"), ...rows.filter((item) => item.kind === "block")]
         return (
-          <section key={job} aria-labelledby={`catalogue-${job}`} className="flex flex-col gap-3">
-            <SectionHead id={`catalogue-${job}`} title={job} />
-            <ul className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+          <section key={job} aria-labelledby={`catalogue-${job}`} className="flex flex-col gap-6">
+            <SectionHead id={`catalogue-${job}`} title={job} count={rows.length} />
+            <ul className={tileGrid}>
               {ordered.map((item) => (
                 <li key={`${item.kind}-${item.slug}`} className="min-w-0">
                   {item.kind === "piece" ? (
-                    <LiveTile slug={item.slug} href={item.path} name={item.name} icon={icons[`piece/${item.slug}`]} />
+                    <LiveTile slug={item.slug} href={item.path} name={item.name} caption={item.short ?? item.line} icon={icons[`piece/${item.slug}`]} />
                   ) : (
-                    <Tile href={item.path} name={item.name}>
+                    <Tile href={item.path} name={item.name} caption={item.short ?? item.line}>
                       <BlockMiniature slug={item.slug} />
                     </Tile>
                   )}
@@ -341,8 +341,8 @@ function CatalogueView({
     ...(pack ? [] : [{ label: "Pack", any: "Every pack", facet: "pack" as Facet, options: packs.map(({ slug, name }) => ({ value: slug, name })) }]),
     { label: "Job", any: "Every job", facet: "job", options: jobs.map((job) => ({ value: job.toLowerCase(), name: job })) },
   ]
-  // The Catalogue itself is the A to Z index, to find a thing by its name;
-  // a pack's page shows its set as tiles, to look through.
+  // Cards by job to look through, and a list to find a thing by its name:
+  // the Catalogue's list is the A to Z index, a pack's is the table.
   const index = !pack
 
   return (
@@ -360,7 +360,7 @@ function CatalogueView({
           total={rows.length}
         />
         <FilterMenu menus={menus} rows={rows} facets={facets} query={query} fixed={pack ? "pack" : undefined} onChange={set} />
-        {!index && <ViewSwitch />}
+        <ViewSwitch />
       </TopRowActions>
       {shown.length === 0 ? (
         // The No results pattern: the filters stay in the top row, one line
@@ -379,11 +379,15 @@ function CatalogueView({
             </Button>
           </EmptyContent>
         </Empty>
-      ) : index ? (
-        <IndexView rows={shown} />
       ) : (
         <div>
-          <ListView groups={groups} packs={packs} />
+          {index ? (
+            <div className="hidden in-data-[library-view=list]:block">
+              <IndexView rows={shown} />
+            </div>
+          ) : (
+            <ListView groups={groups} packs={packs} />
+          )}
           <GridView groups={groups} icons={icons} />
         </div>
       )}

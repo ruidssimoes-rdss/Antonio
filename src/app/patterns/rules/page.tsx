@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 
 import { PageTransition } from "@/app/page-transition"
-import { PageIntro, SectionHead } from "@/app/page-intro"
+import { DetailHead, SectionHead } from "@/app/page-intro"
 
 import { Inline } from "../inline"
 import { checklist, patternsFor, rules } from "../patterns"
@@ -36,11 +36,11 @@ export default function Rules() {
   )
   return (
     <PageTransition>
-      <div data-page-content className="mx-auto flex w-full max-w-150 flex-col gap-10 pb-24">
-        <PageIntro title="Rules">
+      <div data-page-content className="flex w-full max-w-150 flex-col gap-10 pb-24">
+        <DetailHead title="Rules" className="mb-0">
           A screen breaks when it carries too many pieces at the same weight. These rules set what it can carry, where
           each piece goes, and how it is set.
-        </PageIntro>
+        </DetailHead>
 
         <Section title="Before you build a screen">
           <ol className="flex flex-col gap-0.5">

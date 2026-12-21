@@ -164,16 +164,27 @@
    top, fractal noise over it (160 tile), and a sheet that runs off the
    well's bottom and left, its top right corner round. */
 @utility cloth-frame {
+  /* The card: a hairline frame on the page, no fill of its own, 4px round
+     the well, 16px corners. Pointing at it darkens the hairline, nothing
+     else moves. */
   border-radius: 16px;
-  padding: 6px;
+  padding: 4px;
   background: var(--cloth-frame);
   box-shadow: var(--cloth-ring);
+  transition: box-shadow var(--duration-quick) var(--ease-even);
+  &:is(:hover, :has(:focus-visible)):where([data-cloth-link]) {
+    box-shadow: var(--cloth-ring-hover);
+  }
 }
 @utility cloth-well {
+  /* The well: the stage a live piece sits on. A dotted hairline, a lit top
+     edge and a shaded foot, the light from above and fine grain over it. */
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 12px;
+  border: 1px dashed var(--cloth-dash);
+  box-shadow: var(--cloth-inset);
   background: radial-gradient(130% 100% at 50% 0%, var(--cloth-well-top), var(--cloth-well-bottom));
   &::before {
     content: "";
@@ -757,10 +768,15 @@
   --warning-border: rgb(255 129 0 / 49%);
   --cobalt-subtle: oklch(from var(--cobalt) l c h / 10%);
   --cobalt-border: oklch(from var(--cobalt) l c h / 33%);
-  /* Cloth: a showcase card. A frame with a hairline ring, a well lit from
-     the top with fine grain over it, a sheet that runs off its edge. */
-  --cloth-frame: #ffffff;
-  --cloth-ring: 0 0 0 1px rgb(17 17 17 / 6%);
+  /* Cloth: the card every index and stage uses. A hairline frame with no
+     fill, a well inside it with a dotted hairline, a lit top edge and a
+     shaded foot, lit from the top with fine grain over it, and a sheet that
+     runs off its edge. */
+  --cloth-frame: transparent;
+  --cloth-ring: 0 0 0 1px rgb(0 0 0 / 8%);
+  --cloth-ring-hover: 0 0 0 1px rgb(0 0 0 / 14%);
+  --cloth-dash: rgb(0 0 0 / 9%);
+  --cloth-inset: inset 0 1px 0 rgb(255 255 255 / 88%), inset 0 -1px 0 rgb(0 0 0 / 5%);
   --cloth-well-top: #ffffff;
   --cloth-well-bottom: #ececec;
   --cloth-grain-opacity: 0.09;
@@ -801,8 +817,11 @@
   --raised-shadow: 0 0 #0000;
   --panel-edge: var(--border);
   --panel-shadow: inset 0 1px 0 rgb(255 255 255 / 4%), 0 0 0 1px rgb(17 17 17 / 40%);
-  --cloth-frame: #141414;
-  --cloth-ring: 0 0 0 1px rgb(255 255 255 / 7%);
+  --cloth-frame: transparent;
+  --cloth-ring: 0 0 0 1px rgb(255 255 255 / 9%);
+  --cloth-ring-hover: 0 0 0 1px rgb(255 255 255 / 15%);
+  --cloth-dash: rgb(255 255 255 / 10%);
+  --cloth-inset: inset 0 1px 0 rgb(255 255 255 / 6%), inset 0 -1px 0 rgb(0 0 0 / 44%);
   --cloth-well-top: #262626;
   --cloth-well-bottom: #121212;
   --cloth-grain-opacity: 0.11;

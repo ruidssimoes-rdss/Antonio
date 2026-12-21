@@ -216,8 +216,11 @@ const tokens = {
   "warning-border": ["rgb(255 129 0 / 49%)", "rgb(253 117 4 / 36%)"],
   "cobalt-subtle": ["oklch(from var(--cobalt) l c h / 10%)", "rgb(17 90 252 / 37%)"],
   "cobalt-border": ["oklch(from var(--cobalt) l c h / 33%)", "rgb(52 115 251 / 65%)"],
-  "cloth-frame": ["#ffffff", "#141414"],
-  "cloth-ring": ["0 0 0 1px rgb(17 17 17 / 6%)", "0 0 0 1px rgb(255 255 255 / 7%)"],
+  "cloth-frame": ["transparent", "transparent"],
+  "cloth-ring": ["0 0 0 1px rgb(0 0 0 / 8%)", "0 0 0 1px rgb(255 255 255 / 9%)"],
+  "cloth-ring-hover": ["0 0 0 1px rgb(0 0 0 / 14%)", "0 0 0 1px rgb(255 255 255 / 15%)"],
+  "cloth-dash": ["rgb(0 0 0 / 9%)", "rgb(255 255 255 / 10%)"],
+  "cloth-inset": ["inset 0 1px 0 rgb(255 255 255 / 88%), inset 0 -1px 0 rgb(0 0 0 / 5%)", "inset 0 1px 0 rgb(255 255 255 / 6%), inset 0 -1px 0 rgb(0 0 0 / 44%)"],
   "cloth-well-top": ["#ffffff", "#262626"],
   "cloth-well-bottom": ["#ececec", "#121212"],
   "cloth-grain-opacity": ["0.09", "0.11"],
@@ -228,7 +231,7 @@ const tokens = {
 
 // Tokens the generator leaves as globals.css has them: shadows, the bubble
 // tints, which read Primary themselves, and the cloth's grain settings.
-export const leftAlone = ["panel-shadow", "paper-shadow", "thumb-shadow", "bubble-tint", "bubble-tint-hover", "cloth-ring", "cloth-sheet-ring", "cloth-grain-opacity", "cloth-grain-blend"]
+export const leftAlone = ["panel-shadow", "paper-shadow", "thumb-shadow", "bubble-tint", "bubble-tint-hover", "cloth-ring", "cloth-ring-hover", "cloth-inset", "cloth-sheet-ring", "cloth-grain-opacity", "cloth-grain-blend"]
 
 // What never takes the base's tint: white that has to stay white, and the
 // shades that sit over pictures.

@@ -5912,8 +5912,7 @@
     "site/patterns/overview",
     "site/patterns/record",
     "site/patterns/settings",
-    "site/patterns/sign-in",
-    "site/shell"
+    "site/patterns/sign-in"
    ],
    "requiresTokens": [
     "--text-display",
