@@ -184,7 +184,7 @@ ${byJob("block")}
 
 ## Canvas
 
-A board for laying out a site page with the blocks above, at ${siteUrl}/canvas: the page at 1920, 1440 and phone width, in Day and Night, each section's looks side by side to pick by letter. A board is plain JSON that Canvas copies out and loads back in, so you can read a person's board and write one for them. In Canvas, Board, then Copy the guide for an assistant, gives the shape of the file and every block, look and field it may name.
+A board for laying out a site page or an app screen with the blocks above, at ${siteUrl}/canvas: a site page at 1920, 1440 and phone width, an app screen at 1440, 1024 and phone width, in Day and Night, a section's looks or a screen's states (demo, long, empty, error) side by side to pick by letter. A board is plain JSON that Canvas copies out and loads back in, so you can read a person's board and write one for them. A board can carry notes, and a gap where a page needs a piece António does not have: read a gap as a brief for a new piece and never build it from other blocks. Show the math (M) measures a drawn page against the same numbers antonio-ui check reads. In Canvas, Board, then Hand to an assistant, copies the board with the shape of the file and every block, look, screen, state and field it may name.
 
 ## Patterns
 

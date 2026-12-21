@@ -1,5 +1,7 @@
 import type { ComponentType, ReactNode } from "react"
 
+import type { AppShellAside } from "@/components/ui/app-shell"
+
 // The Block Manifest: what Canvas knows about a block, kept beside the
 // block and never written a second time in Canvas itself. A block's entry
 // names its looks, the width each look is drawn at, the spacing it may
@@ -44,6 +46,9 @@ type BlockManifestEntry = {
   editableFields: EditableField[]
   // The name it is imported under, for the page's code.
   export: string
+  // How a look is written on the part in code (' look="stage"'), where it
+  // is not the plain look prop; nothing for a look that needs no prop.
+  lookProp?: (look: string) => string
   file: string
   // Its placeholder words and pictures: what the fields read when a board
   // changes nothing.
@@ -64,6 +69,10 @@ type PackManifest = {
   Joined: ComponentType<{ children: ReactNode }>
   // Wraps the page's first section, where a pack sets its lead apart.
   Lead?: ComponentType<{ children: ReactNode }>
+  // How a page of this pack is written in code: where its parts come
+  // from, the placeholder words they share, and the lines round the
+  // sections. Left out, the pack's pages cannot be copied as code.
+  code?: { from: string; data: string; dataType: string; imports: string[]; before: string[]; after: string[]; lead: [string, string]; joined: [string, string] }
   // Pictures a board can swap in, from the pack's own set.
   pictures: { src: string; srcDark?: string; label: string }[]
   starters: { id: string; name: string; sections: { blockId: string; look?: string; spaceAbove?: Spacing }[] }[]
@@ -88,6 +97,8 @@ function readPath(data: unknown, path: string): unknown {
 // what the data holds beside plain values (icons, a wordmark) is kept as is.
 function writePath<T>(data: T, path: string, value: unknown): T {
   const [key, ...rest] = path.split(".")
+  // A path never reaches into what every object is built on.
+  if (key === "__proto__" || key === "constructor" || key === "prototype") return data
   const base: Record<string, unknown> | unknown[] = Array.isArray(data) ? [...data] : { ...(data as Record<string, unknown>) }
   const next = rest.length ? writePath((base as Record<string, unknown>)[key] ?? {}, rest.join("."), value) : value
   ;(base as Record<string, unknown>)[key] = next
@@ -101,5 +112,18 @@ function withOverrides<T extends object>(defaults: T, overrides: Record<string, 
     .reduce((data, path) => writePath(data, path, overrides[path]), defaults)
 }
 
+// An app screen: a whole page inside the App Shell, shown as it is. Its
+// states are the ones the screen itself takes (the demo first, then the
+// page under strain: long, empty, error).
+type ScreenManifestEntry = {
+  id: string
+  name: string
+  group: string
+  states: { key: string; label: string }[]
+  // What can be docked in its aside; none where the screen takes no aside.
+  asides: { key: string; label: string }[]
+  component: ComponentType<{ state?: string; aside?: AppShellAside | null }>
+}
+
 export { allowedWidths, lookOf, readPath, withOverrides, writePath }
-export type { BlockManifestEntry, EditableField, Look, PackManifest, Spacing, Width }
+export type { BlockManifestEntry, EditableField, Look, PackManifest, ScreenManifestEntry, Spacing, Width }

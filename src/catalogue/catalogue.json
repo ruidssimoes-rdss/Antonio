@@ -570,6 +570,7 @@
     "reading-app/exames/[id]",
     "reading-app/guia",
     "reading-app/home",
+    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -763,6 +764,7 @@
     "reading-app/exames/[id]",
     "reading-app/guia",
     "reading-app/home",
+    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -1040,6 +1042,7 @@
     "reading-app/exames/[id]",
     "reading-app/guia",
     "reading-app/home",
+    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -1448,7 +1451,15 @@
     },
     {
      "kind": "block",
+     "slug": "starter-detail"
+    },
+    {
+     "kind": "block",
      "slug": "starter-settings"
+    },
+    {
+     "kind": "block",
+     "slug": "starter-overview"
     },
     {
      "kind": "block",
@@ -1599,6 +1610,7 @@
     "reading-app/privacidade",
     "reading-app/termos",
     "site/canvas",
+    "site/canvas/frame",
     "site/catalogue",
     "site/foundations",
     "site/get-started",
@@ -2331,6 +2343,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/canvas",
+    "site/canvas/frame",
     "site/catalogue",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -2461,6 +2474,7 @@
     "reading-app/exames/[id]",
     "reading-app/guia",
     "reading-app/home",
+    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -2735,7 +2749,7 @@
     "--sheet",
     "--size-table-pinned"
    ],
-   "size": 18983,
+   "size": 19035,
    "synonyms": [
     "grid",
     "datagrid",
@@ -2999,6 +3013,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/canvas",
+    "site/canvas/frame",
     "site/catalogue",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -3230,6 +3245,14 @@
     },
     {
      "kind": "block",
+     "slug": "starter-detail"
+    },
+    {
+     "kind": "block",
+     "slug": "starter-overview"
+    },
+    {
+     "kind": "block",
      "slug": "table-with-filters"
     },
     {
@@ -3272,6 +3295,8 @@
     "site/patterns/first-run",
     "site/patterns/list",
     "site/patterns/no-results",
+    "site/patterns/overview",
+    "site/patterns/record",
     "site/shell"
    ],
    "requiresTokens": [
@@ -3332,6 +3357,18 @@
    "usedIn": [
     {
      "kind": "block",
+     "slug": "starter-list"
+    },
+    {
+     "kind": "block",
+     "slug": "starter-detail"
+    },
+    {
+     "kind": "block",
+     "slug": "starter-overview"
+    },
+    {
+     "kind": "block",
      "slug": "empty-states"
     },
     {
@@ -3344,7 +3381,10 @@
     "finance-app/invoices/[invoiceRef]/link",
     "site/patterns/error",
     "site/patterns/first-run",
-    "site/patterns/no-results"
+    "site/patterns/list",
+    "site/patterns/no-results",
+    "site/patterns/overview",
+    "site/patterns/record"
    ],
    "requiresTokens": [
     "--text-page-title",
@@ -3888,6 +3928,7 @@
     "reading-app/exames/[id]",
     "reading-app/guia",
     "reading-app/home",
+    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -4346,6 +4387,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/canvas",
+    "site/canvas/frame",
     "site/catalogue",
     "site/foundations",
     "site/library",
@@ -4541,6 +4583,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/canvas",
+    "site/canvas/frame",
     "site/catalogue",
     "site/foundations",
     "site/patterns/document-check",
@@ -4811,6 +4854,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/canvas",
+    "site/canvas/frame",
     "site/catalogue",
     "site/foundations",
     "site/patterns/document-check",
@@ -4899,6 +4943,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/canvas",
+    "site/canvas/frame",
     "site/catalogue",
     "site/foundations",
     "site/motion",
@@ -5212,6 +5257,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/canvas",
+    "site/canvas/frame",
     "site/catalogue",
     "site/library",
     "site/patterns/document-check",
@@ -5501,6 +5547,7 @@
     "reading-app/home",
     "reading-app/privacidade",
     "reading-app/termos",
+    "site/canvas/frame",
     "site/patterns",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -6807,6 +6854,7 @@
     "reading-app/exames/[id]",
     "reading-app/guia",
     "reading-app/home",
+    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -7003,6 +7051,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/canvas",
+    "site/canvas/frame",
     "site/catalogue",
     "site/foundations",
     "site/library",
@@ -7468,6 +7517,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/canvas",
+    "site/canvas/frame",
     "site/catalogue",
     "site/library",
     "site/patterns",
@@ -7559,6 +7609,7 @@
     "reading-app/home",
     "reading-app/privacidade",
     "reading-app/termos",
+    "site/canvas/frame",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -8615,6 +8666,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/canvas",
+    "site/canvas/frame",
     "site/foundations",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -8723,6 +8775,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/canvas",
+    "site/canvas/frame",
     "site/catalogue",
     "site/foundations",
     "site/patterns/document-check",
@@ -9221,6 +9274,8 @@
     "reading-app/home",
     "reading-app/privacidade",
     "reading-app/termos",
+    "site/canvas",
+    "site/canvas/frame",
     "site/library",
     "site/patterns",
     "site/patterns/document-check",
@@ -10722,6 +10777,10 @@
     },
     {
      "kind": "piece",
+     "slug": "error-state"
+    },
+    {
+     "kind": "piece",
      "slug": "filter-bar"
     },
     {
@@ -10778,11 +10837,23 @@
     },
     {
      "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
      "slug": "card"
     },
     {
      "kind": "piece",
      "slug": "checkbox"
+    },
+    {
+     "kind": "piece",
+     "slug": "empty"
+    },
+    {
+     "kind": "piece",
+     "slug": "error-state"
     },
     {
      "kind": "piece",
@@ -10924,6 +10995,10 @@
     },
     {
      "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
      "slug": "card"
     },
     {
@@ -10937,6 +11012,14 @@
     {
      "kind": "piece",
      "slug": "menu"
+    },
+    {
+     "kind": "piece",
+     "slug": "empty"
+    },
+    {
+     "kind": "piece",
+     "slug": "error-state"
     },
     {
      "kind": "piece",
