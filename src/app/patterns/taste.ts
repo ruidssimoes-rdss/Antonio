@@ -131,6 +131,13 @@ const tasteRules: TasteRule[] = [
     rule: "What makes a page look generated is furniture that says nothing about the business: a row of three features with an icon in a circle each, a gradient behind or inside the heading, a badge above the hero heading, a carousel of quotes, figures in coloured cards, emoji in place of icons, shadows to lift cards off the page. Say the thing itself, in the business's own words, with its own pictures.",
     check: "0 of the furniture named in this rule on the page.",
   },
+  {
+    number: 28,
+    part: "Sites",
+    title: "Show the thing on one card",
+    rule: "An index of things (pieces, products, rooms, lessons) shows each one on one card: a hairline frame 4px round a well with a dashed edge and a soft top-lit fill, the thing itself inside at rest (a live piece, a photo, a screen), then its name in ink and one muted line under it. The cards sit 12px apart and share one pair of corners, 16px outside and 12px inside. Only the frame's line answers a hover; what is in the well wakes when touched.",
+    check: "Every card in an index has the frame, the dashed well, the name and 1 muted line; 0 icons in a grey box standing in for the thing.",
+  },
 ]
 
 // The steps before a site page, as the agent skill and /llms.txt give them.

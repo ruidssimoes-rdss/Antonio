@@ -42,7 +42,7 @@ The composition rules, each with a check that passes or fails, live in one place
 <!-- taste:start (written by scripts/catalogue.mjs from src/app/patterns/taste.ts) -->
 ## Taste
 
-The composition rules keep a screen from carrying too much. These 14 keep it from looking assembled: how type, surfaces and space are set on every screen, and how a small site is composed. The pieces already hold the right sizes, colours and surfaces, so most of these rules are about not overriding them. Read them before you build, and check every one before you call a screen or a page done.
+The composition rules keep a screen from carrying too much. These 15 keep it from looking assembled: how type, surfaces and space are set on every screen, and how a small site is composed. The pieces already hold the right sizes, colours and surfaces, so most of these rules are about not overriding them. Read them before you build, and check every one before you call a screen or a page done.
 
 ### Type and surface
 
@@ -142,6 +142,12 @@ Check: 1 action label per site, the same in every place; 1 filled button in view
 What makes a page look generated is furniture that says nothing about the business: a row of three features with an icon in a circle each, a gradient behind or inside the heading, a badge above the hero heading, a carousel of quotes, figures in coloured cards, emoji in place of icons, shadows to lift cards off the page. Say the thing itself, in the business's own words, with its own pictures.
 
 Check: 0 of the furniture named in this rule on the page.
+
+#### 28. Show the thing on one card
+
+An index of things (pieces, products, rooms, lessons) shows each one on one card: a hairline frame 4px round a well with a dashed edge and a soft top-lit fill, the thing itself inside at rest (a live piece, a photo, a screen), then its name in ink and one muted line under it. The cards sit 12px apart and share one pair of corners, 16px outside and 12px inside. Only the frame's line answers a hover; what is in the well wakes when touched.
+
+Check: Every card in an index has the frame, the dashed well, the name and 1 muted line; 0 icons in a grey box standing in for the thing.
 <!-- taste:end -->
 
 ## 1. António first
@@ -207,7 +213,7 @@ Say what was needed, where, and the closest piece. Do not build a custom version
 
 - [ ] Every bit of UI is an António piece or block, or composes them.
 - [ ] Every screen passes the 13 composition rules, checked with worst data.
-- [ ] Every screen and page passes the taste rules (14 to 27): no size off the ladder, ink first, one signal per box, one display per page, and on a site the narrow column, two-tone headings, one beat and one action.
+- [ ] Every screen and page passes the taste rules (14 to 28): no size off the ladder, ink first, one signal per box, one display per page, on a site the narrow column, two-tone headings, one beat and one action, and an index shows each thing on one cloth card.
 - [ ] No new colours, sizes, radii or shadows outside brand.css.
 - [ ] Checked in Day and in Night.
 - [ ] No em or en dashes in anything written.

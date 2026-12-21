@@ -238,7 +238,7 @@ function SidebarList({ section, pathname, onPicked }: { section: SiteSection; pa
       {section.overview !== false && row(section.href, section.overviewName ?? "Overview")}
       {groups.map(({ label, pages }, index) => (
         <div key={`${label ?? "pages"}-${index}`} role="group" aria-label={label} className="flex flex-col pt-5 first:pt-0">
-          {label && <div className="flex h-7 items-center px-2.5 text-xs font-medium text-quiet-foreground">{label}</div>}
+          {label && <div className="flex h-7 items-center px-2.5 text-xs font-medium text-muted-foreground">{label}</div>}
           {pages.map((page) => row(page.href, page.name))}
         </div>
       ))}
@@ -311,7 +311,7 @@ function OnThisPage({ pathname }: { pathname: string }) {
   if (heads.length < 2) return null
   return (
     <nav aria-label="On this page" className="sticky top-24 hidden max-h-(--size-panel-fill) w-48 shrink-0 flex-col gap-1 self-start overflow-y-auto xl:flex">
-      <p className="flex h-7 items-center text-xs font-medium text-quiet-foreground">On this page</p>
+      <p className="flex h-7 items-center text-xs font-medium text-muted-foreground">On this page</p>
       {heads.map(({ id, text }) => (
         <a
           key={id}
@@ -497,7 +497,14 @@ function SiteShell({ sections, crumbs, search, children }: { sections: SiteSecti
             <SectionLinks sections={sections} current={section} column onPicked={() => setMenu(false)} />
           </div>
           {section && (
-            <div className="px-2 pt-4 pb-10">
+            <div
+              // The sheet opens on the current page's row, not the list's top.
+              ref={(list) => {
+                // After the sheet has moved focus to its first control.
+                if (list) setTimeout(() => list.querySelector('[aria-current="page"]')?.scrollIntoView({ block: "center" }), 120)
+              }}
+              className="px-2 pt-4 pb-10"
+            >
               <SidebarList section={section} pathname={pathname} onPicked={() => setMenu(false)} />
             </div>
           )}

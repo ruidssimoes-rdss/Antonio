@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react"
 import { cn } from "cn"
 
-import { PageIntro, SectionHead } from "@/app/page-intro"
+import { DetailHead, SectionHead } from "@/app/page-intro"
 
 import { SpecChip } from "./spec-chip"
 
@@ -17,12 +17,12 @@ import { SpecChip } from "./spec-chip"
 // column's left edge, so every page starts on one edge (rule 13).
 const specColumn = "mr-auto flex w-full max-w-192 min-w-0 flex-col gap-10"
 
-// A page: the h1 and its line for screen readers (the breadcrumb names the
-// page, rule 13), then the sections 40 apart.
+// A page: its name and one muted line (DetailHead), then the sections 40
+// apart.
 function SpecPage({ title, intro, children }: { title: string; intro: ReactNode; children: ReactNode }) {
   return (
     <div className="flex w-full flex-col gap-10">
-      <PageIntro title={title}>{intro}</PageIntro>
+      <DetailHead title={title} className="mb-0">{intro}</DetailHead>
       {children}
     </div>
   )

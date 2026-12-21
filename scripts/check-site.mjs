@@ -328,7 +328,7 @@ async function frameChecks() {
   for (const colorScheme of ["light", "dark"]) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme, reducedMotion: "reduce" })
     const page = await context.newPage()
-    for (const path of ["/catalogue", "/library/button", "/credits"]) {
+    for (const path of ["/catalogue", "/library/button", "/foundations/colour"]) {
       await page.goto(base + path, { waitUntil: "load" })
       await settle(page)
       for (const problem of await axe(page, { runOnly: ["color-contrast"], include: "[data-slot=site-sidebar]" })) problems.push(`${path} (${colorScheme === "light" ? "Day" : "Night"}): the sidebar: ${problem}`)
@@ -404,7 +404,7 @@ async function frameChecks() {
   // After a link in the page, the sidebar shows the current page.
   await page.goto(`${base}/catalogue`, { waitUntil: "load" })
   await settle(page)
-  await page.locator('[data-slot=site-main] a[href="/library/tooltip"]').first().click()
+  await page.locator('[data-slot=site-main] a[href="/library/tooltip"]:visible').first().click()
   await page.waitForURL(/\/library\/tooltip$/)
   await settle(page)
   const inView = await page.evaluate(() => {

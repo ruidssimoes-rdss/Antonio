@@ -14,7 +14,7 @@ import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmente
 import { Separator } from "@/components/ui/separator"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { PageIntro } from "@/app/page-intro"
+import { DetailHead } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
 import { PageFoot } from "@/app/foundations/page-foot"
 
@@ -240,13 +240,13 @@ function PatternView({
   return (
     <PageTransition key={slug}>
       <div data-page-content className="flex flex-col">
-        <PageIntro title={name}>{caption}</PageIntro>
+        <DetailHead title={name}>{caption}</DetailHead>
 
         <section
           aria-label="Preview"
-          className="flex h-[max(var(--size-stage-block),calc(100dvh-var(--size-stage-offset)))] flex-col max-md:h-[70dvh] overflow-hidden rounded-xl border border-border bg-background"
+          className="cloth-frame flex h-[max(var(--size-stage-block),calc(100dvh-var(--size-stage-offset)))] flex-col max-md:h-[70dvh]"
         >
-          <div className="flex h-11 shrink-0 items-center gap-2 border-b border-border px-3">
+          <div className="flex h-10 shrink-0 items-center gap-2 px-2">
             <Tip label={themeLabel}>
               <Button variant="ghost" size="icon-sm" aria-label={themeLabel} onClick={() => setStageDark(!dark)}>
                 {dark ? <SunIcon {...icon} /> : <MoonIcon {...icon} />}
@@ -306,7 +306,7 @@ function PatternView({
               </a>
             </Tip>
           </div>
-          <div className={cn("flex min-h-0 flex-1 justify-center", mounted && theme, width !== "full" && "bg-muted")}>
+          <div className={cn("flex min-h-0 flex-1 justify-center overflow-hidden rounded-xl border border-dashed border-(--cloth-dash) bg-background", mounted && theme, width !== "full" && "bg-muted")}>
             <div className="relative h-full max-w-full" style={{ width: widths[width] }}>
               {/* The pins come before the preview in the tab order, so the
                   keyboard reaches them before the preview's own controls. */}

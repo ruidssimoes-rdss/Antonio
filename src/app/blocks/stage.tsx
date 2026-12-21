@@ -23,7 +23,7 @@ import { Separator } from "@/components/ui/separator"
 import { StageThemeProvider } from "@/components/ui/stage-theme"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { PageIntro } from "@/app/page-intro"
+import { DetailHead } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
 import { PageFoot } from "@/app/foundations/page-foot"
 
@@ -148,9 +148,9 @@ function BlockFrame({ slug }: { slug: string }) {
 }
 
 // The stage's bar: theme, width and, for a block with states, its states.
-// The bar answers its own width: the states sit in a Segmented Control
-// where their labels fit side by side, and in a Select where they would not
-// (a phone), so no two labels ever touch.
+// The bar answers its own width: up to four states sit in a Segmented
+// Control where their labels fit side by side, and in a Select where they
+// would not (a phone) or where there are more, so no label is ever cut.
 function StageBar({
   dark,
   onDark,
@@ -172,7 +172,7 @@ function StageBar({
 }) {
   const themeLabel = dark ? "Preview in Day" : "Preview in Night"
   return (
-    <div className="@container/stage-bar flex h-11 shrink-0 items-center gap-2 border-b border-border px-3">
+    <div className="@container/stage-bar flex h-10 shrink-0 items-center gap-2 px-2">
       <Tip label={themeLabel}>
         <Button variant="ghost" size="icon-sm" aria-label={themeLabel} onClick={() => onDark(!dark)}>
           {dark ? <SunIcon {...icon} /> : <MoonIcon {...icon} />}
@@ -210,15 +210,17 @@ function StageBar({
       {states && state && (
         <>
           <Separator orientation="vertical" className="my-auto h-4" />
-          <SegmentedControl size="sm" aria-label="State" value={state} onValueChange={onState} className="hidden @lg/stage-bar:grid">
-            {states.map((each) => (
-              <SegmentedControlItem key={each.value} value={each.value}>
-                {each.label}
-              </SegmentedControlItem>
-            ))}
-          </SegmentedControl>
+          {states.length <= 4 && (
+            <SegmentedControl size="sm" aria-label="State" value={state} onValueChange={onState} className="hidden @lg/stage-bar:grid">
+              {states.map((each) => (
+                <SegmentedControlItem key={each.value} value={each.value}>
+                  {each.label}
+                </SegmentedControlItem>
+              ))}
+            </SegmentedControl>
+          )}
           <Select items={states} value={state} onValueChange={(value) => value && onState(value)}>
-            <SelectTrigger size="sm" aria-label="State" className="@lg/stage-bar:hidden">
+            <SelectTrigger size="sm" aria-label="State" className={cn(states.length <= 4 && "@lg/stage-bar:hidden")}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -331,12 +333,12 @@ function BlockView({
   return (
     <PageTransition key={slug}>
       <div data-page-content className="flex flex-col">
-        <PageIntro title={name}>{description}</PageIntro>
+        <DetailHead title={name}>{description}</DetailHead>
         {action && <div className="flex pb-6">{action}</div>}
 
         <section
           aria-label="Preview"
-          className="flex h-[max(var(--size-stage-block),calc(100dvh-var(--size-stage-offset)))] flex-col overflow-hidden rounded-xl border border-border bg-background"
+          className="cloth-frame flex h-[max(var(--size-stage-block),calc(100dvh-var(--size-stage-offset)))] flex-col"
         >
           <StageBar
             dark={dark}
@@ -348,7 +350,7 @@ function BlockView({
             onState={setState}
             previewHref={previewHref}
           />
-          <div className={cn("flex min-h-0 flex-1 justify-center", mounted && theme, width !== "full" && "bg-muted")}>
+          <div className={cn("flex min-h-0 flex-1 justify-center overflow-hidden rounded-xl border border-dashed border-(--cloth-dash) bg-background", mounted && theme, width !== "full" && "bg-muted")}>
             {firstSrc && (
               <iframe
                 ref={frame}
