@@ -14,6 +14,7 @@ import {
   LibraryIcon,
   MoreHorizontalIcon,
   type IconComponent,
+  GridViewIcon,
 } from "@/components/icons"
 import { BoxIcon, MotionRingIcon, RocketIcon, RulerIcon } from "@/components/site-icons"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
@@ -57,6 +58,7 @@ const sectionIcons: Record<string, IconComponent> = {
   "/catalogue": LibraryIcon,
   "/packs": BoxIcon,
   "/patterns": RulerIcon,
+  "/canvas": GridViewIcon,
 }
 
 const within = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`)

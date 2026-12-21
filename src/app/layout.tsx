@@ -43,7 +43,7 @@ const pagesOf = (section: string, list: { slug: string; name: string; group?: st
     ({ slug, name, group }) => ({ href: `${section}/${slug}`, name, group })
   )
 
-// The site nav: six fixed sections, built from the catalogue. Catalogue
+// The site nav: seven fixed sections, built from the catalogue. Catalogue
 // lists every piece and block A to Z; Packs lists the installable sets.
 const sections: SiteSection[] = [
   { href: "/get-started", name: "Get started", pages: [] },
@@ -75,6 +75,8 @@ const sections: SiteSection[] = [
     hint: `${patterns.length} patterns`,
     pages: [{ href: "/patterns/rules", name: "Rules" }, ...pagesOf("/patterns", patterns)],
   },
+  // The board for laying out pages: a tool of its own, full window, outside the site's frame.
+  { href: "/canvas", name: "Canvas", pages: [] },
 ]
 
 // What the top strip names a piece or block page that the sidebar does not
