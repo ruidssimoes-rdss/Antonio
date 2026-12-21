@@ -1,12 +1,13 @@
 import type { Metadata } from "next"
 
 import { ChangeTag } from "@/components/change-tag"
-import { Tile } from "@/components/tile"
+import { Tile, tileGrid } from "@/components/tile"
 import { PageIntro } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
 
 import { foundationGroups, foundations } from "./foundations"
 import { FoundationsList, FoundationsViewSwitch } from "./overview-list"
+import { cn } from "cn"
 
 export const metadata: Metadata = {
   title: "Foundations",
@@ -29,7 +30,7 @@ export default function Foundations() {
         <FoundationsViewSwitch />
         <div>
           <FoundationsList groups={groups} />
-          <ul className="grid grid-cols-2 gap-5 in-data-[library-view=list]:hidden sm:grid-cols-3 lg:grid-cols-4">
+          <ul className={cn(tileGrid, "in-data-[library-view=list]:hidden")}>
             {foundations.map(({ slug, name, why, Art }) => (
               <li key={slug} className="min-w-0">
                 <Tile href={`/foundations/${slug}`} name={name} caption={why} tag={<ChangeTag page={`/foundations/${slug}`} />}>

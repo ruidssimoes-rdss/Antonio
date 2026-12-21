@@ -3,7 +3,7 @@ import { join } from "node:path"
 
 import type { Metadata } from "next"
 
-import { PageIntro, SectionHead } from "@/app/page-intro"
+import { DetailHead, SectionHead } from "@/app/page-intro"
 import { PageTransition } from "@/app/page-transition"
 import { licence, npmUrl, repoUrl } from "@/app/get-started/install"
 import { Link } from "@/components/ui/link"
@@ -70,8 +70,8 @@ export default function Credits() {
   const { intro, groups, licences } = readCredits()
   return (
     <PageTransition>
-      <div data-page-content className="mx-auto w-full max-w-150 pb-24">
-        <PageIntro title="Credits">{intro}</PageIntro>
+      <div data-page-content className="w-full max-w-150 pb-24">
+        <DetailHead title="Credits">{intro}</DetailHead>
         <div className="flex flex-col gap-10">
           <section aria-labelledby="credits-antonio" className="flex flex-col gap-3">
             <SectionHead id="credits-antonio" title="António" />

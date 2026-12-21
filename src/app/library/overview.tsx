@@ -25,6 +25,7 @@ import { TopRowActions } from "@/app/site-shell"
 
 import { LiveTile } from "./miniatures"
 import type { Group } from "./pieces"
+import { tileGrid } from "@/components/tile"
 
 type OverviewItem = { slug: string; name: string; group: Group; description: string; icon: ReactNode }
 
@@ -205,14 +206,14 @@ function ListView({ items }: { items: OverviewItem[] }) {
 // live miniature of its piece (miniatures.tsx), or its icon, and its line.
 function GridView({ items, groups }: { items: OverviewItem[]; groups: Group[] }) {
   return (
-    <div className="flex flex-col gap-10 in-data-[library-view=list]:hidden">
+    <div className="flex flex-col gap-16 in-data-[library-view=list]:hidden">
       {groups.map((group) => {
         const inGroup = items.filter((item) => item.group === group)
         if (inGroup.length === 0) return null
         return (
-          <section key={group} aria-labelledby={`library-${group}`} className="flex flex-col gap-3">
+          <section key={group} aria-labelledby={`library-${group}`} className="flex flex-col gap-6">
             <SectionHead id={`library-${group}`} title={group} />
-            <ul className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+            <ul className={tileGrid}>
               {inGroup.map(({ slug, name, description, icon }) => (
                 <li key={slug} className="min-w-0">
                   <LiveTile

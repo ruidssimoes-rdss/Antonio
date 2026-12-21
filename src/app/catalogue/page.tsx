@@ -12,8 +12,7 @@ export const metadata: Metadata = {
   description: "Every António piece and block, by job, pack and status.",
 }
 
-// The page skeleton (rule 13): the filters in the top row, then the tiles
-// or the list. The filters live in the address, read on the client.
+// The page skeleton (rule 13): the filters in the top row, then the tiles. The filters live in the address, read on the client.
 export default function Catalogue() {
   return (
     <PageTransition>

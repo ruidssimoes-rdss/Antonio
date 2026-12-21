@@ -905,6 +905,7 @@
     "reading-app/home",
     "site/catalogue",
     "site/get-started/install",
+    "site/library",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -1856,6 +1857,7 @@
     "reading-app/exames/[id]",
     "reading-app/exames/[id]/[part]",
     "reading-app/home",
+    "site/library",
     "site/patterns/list",
     "site/patterns/overview",
     "site/patterns/record",
@@ -3699,7 +3701,8 @@
     "reading-app/definicoes",
     "reading-app/exames/[id]",
     "reading-app/guia",
-    "reading-app/home"
+    "reading-app/home",
+    "site/library"
    ],
    "requiresTokens": [
     "--field-ink",
@@ -4345,6 +4348,7 @@
     "site/canvas",
     "site/catalogue",
     "site/foundations",
+    "site/library",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -5910,8 +5914,7 @@
     "site/patterns/overview",
     "site/patterns/record",
     "site/patterns/settings",
-    "site/patterns/sign-in",
-    "site/shell"
+    "site/patterns/sign-in"
    ],
    "requiresTokens": [
     "--text-display",
@@ -6491,7 +6494,8 @@
     "finance-app/transactions/[month]",
     "reading-app/aula",
     "reading-app/aula/[id]",
-    "reading-app/guia"
+    "reading-app/guia",
+    "site/library"
    ],
    "requiresTokens": [],
    "size": 711,
@@ -7217,6 +7221,7 @@
     "reading-app/home",
     "site/canvas",
     "site/get-started",
+    "site/library",
     "site/patterns"
    ],
    "requiresTokens": [],
@@ -9652,7 +9657,8 @@
     }
    ],
    "usedBy": [
-    "reading-app/aula/[id]"
+    "reading-app/aula/[id]",
+    "site/library"
    ],
    "requiresTokens": [
     "--background",
@@ -9731,7 +9737,8 @@
     }
    ],
    "usedBy": [
-    "reading-app/aula/[id]"
+    "reading-app/aula/[id]",
+    "site/library"
    ],
    "requiresTokens": [
     "--text-heading",
@@ -9812,7 +9819,9 @@
      "slug": "results"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/library"
+   ],
    "requiresTokens": [
     "--background",
     "--destructive",
@@ -9877,7 +9886,9 @@
      "slug": "results"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/library"
+   ],
    "requiresTokens": [
     "--text-book",
     "--text-book--line-height",
@@ -10022,7 +10033,9 @@
      "slug": "lesson"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/library"
+   ],
    "requiresTokens": [],
    "size": 643,
    "synonyms": [],
@@ -10079,7 +10092,9 @@
      "slug": "word"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/library"
+   ],
    "requiresTokens": [
     "--text-book",
     "--text-book--line-height",
@@ -10134,7 +10149,9 @@
      "slug": "verb-forms"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/library"
+   ],
    "requiresTokens": [
     "--text-book",
     "--text-book--line-height",
@@ -10192,7 +10209,9 @@
      "slug": "chapter"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/library"
+   ],
    "requiresTokens": [
     "--text-book",
     "--text-book--line-height"
@@ -10244,7 +10263,9 @@
      "slug": "flashcards"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/library"
+   ],
    "requiresTokens": [
     "--text-book-title-sm",
     "--text-book-title-sm--letter-spacing",
@@ -10310,7 +10331,9 @@
      "slug": "practice"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/library"
+   ],
    "requiresTokens": [
     "--text-book",
     "--text-book--line-height",
@@ -10369,7 +10392,9 @@
      "slug": "practice"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/library"
+   ],
    "requiresTokens": [],
    "size": 1555,
    "synonyms": [],
@@ -10422,7 +10447,9 @@
      "slug": "practice"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/library"
+   ],
    "requiresTokens": [
     "--text-touch",
     "--text-touch--line-height"
@@ -10465,7 +10492,9 @@
      "slug": "exam"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/library"
+   ],
    "requiresTokens": [],
    "size": 1491,
    "synonyms": [],
@@ -10528,7 +10557,8 @@
     }
    ],
    "usedBy": [
-    "reading-app/aula/[id]"
+    "reading-app/aula/[id]",
+    "site/library"
    ],
    "requiresTokens": [
     "--background",
@@ -10614,7 +10644,8 @@
     "reading-app/exames/[id]",
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
-    "reading-app/home"
+    "reading-app/home",
+    "site/library"
    ],
    "requiresTokens": [
     "--background",

@@ -43,20 +43,18 @@ export default async function PiecePage({ params }: PageProps<"/library/[slug]">
       install={command}
       bottom={
         <PieceBottom
-          use={use}
+          install={command}
           code={code}
           components={importedComponents(code)
             .filter(({ file }) => file === pieceItem(piece))
             .map(({ component }) => component)}
           prev={prev}
           next={next}
-          previewHref={`/library/${slug}/preview`}
           lab={slug === "app-shell" ? <PhoneLab /> : undefined}
         />
       }
       prev={prev}
       next={next}
-      intro={piece.description}
       defaultWidth={opensWide.has(slug) ? "wide" : undefined}
     >
       <Demo />

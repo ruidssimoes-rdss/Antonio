@@ -7,8 +7,22 @@ import { cn } from "cn"
 
 const noop = () => () => {}
 
-// The block at 1280 by 800 in a frame of its own, scaled to fit the well
-// inside 16px, inert and hidden from assistive tech. It follows the site's
+// How much of the screen's 1280 width the well shows. An app screen shows
+// its left 880 (the nav and the start of the page), so its words are big
+// enough to read; a screen with a centred column (sign in, a lesson's
+// results) shows its middle 880; a site section that runs the full width
+// (a nav, a footer, steps) is opened in a narrower window, 840 wide, so it
+// lays itself out at that width and shows all of it at a size that reads.
+// Each runs off the well's foot like a sheet.
+const centred = new Set(["editorial-page", "sign-in", "questionnaire", "flashcards", "results"])
+const whole = new Set(["faq", "feature-grid", "footer", "portfolio-home", "pricing", "project-page", "section-header", "site-hero", "site-nav", "steps"])
+// Pricing keeps its three plans side by side only from 1024 up.
+const frameOf = (slug: string) => (slug === "pricing" ? 1040 : whole.has(slug) ? 840 : 1280)
+const shownOf = (slug: string) => (whole.has(slug) ? frameOf(slug) : 880)
+
+// The block in a frame of its own (frameOf wide, 800 tall), shown across the well
+// (shownOf), 20 in from the well's top and sides and running off its
+// foot, inert and hidden from assistive tech. It follows the site's
 // Day or Night.
 // It loads once the tile comes within 600px of the panel's view, watched
 // here rather than left to the browser's own lazy loading, which some
@@ -16,7 +30,7 @@ const noop = () => () => {}
 // the frame's hello, or on its load event if the hello was missed (the
 // frame keeps itself hidden until it knows its theme, so neither way
 // flashes Day in Night).
-function BlockMiniature({ slug }: { slug: string }) {
+function BlockMiniature({ slug, state }: { slug: string; state?: string }) {
   const well = useRef<HTMLDivElement>(null)
   const frame = useRef<HTMLIFrameElement>(null)
   const [scale, setScale] = useState<number | null>(null)
@@ -34,12 +48,12 @@ function BlockMiniature({ slug }: { slug: string }) {
   useEffect(() => {
     const box = well.current
     if (!box) return
-    const fit = () => setScale(Math.min((box.clientWidth - 32) / 1280, (box.clientHeight - 32) / 800))
+    const fit = () => setScale((box.clientWidth - 40) / shownOf(slug))
     fit()
     const observer = new ResizeObserver(fit)
     observer.observe(box)
     return () => observer.disconnect()
-  }, [])
+  }, [slug])
 
   useEffect(() => {
     const box = well.current
@@ -69,26 +83,26 @@ function BlockMiniature({ slug }: { slug: string }) {
       if (typeof data === "object" && data !== null && "type" in data && data.type === "antonio-block-ready") {
         setReady(true)
         giveFocusBack()
-        frame.current?.contentWindow?.postMessage({ type: "antonio-block", theme: themeNow.current }, window.location.origin)
+        frame.current?.contentWindow?.postMessage({ type: "antonio-block", theme: themeNow.current, state }, window.location.origin)
       }
     }
     window.addEventListener("message", onMessage)
     return () => window.removeEventListener("message", onMessage)
-  }, [])
+  }, [state])
 
   useEffect(() => {
-    if (ready) frame.current?.contentWindow?.postMessage({ type: "antonio-block", theme }, window.location.origin)
-  }, [ready, theme])
+    if (ready) frame.current?.contentWindow?.postMessage({ type: "antonio-block", theme, state }, window.location.origin)
+  }, [ready, theme, state])
 
   const [src, setSrc] = useState<string | null>(null)
-  if (mounted && resolvedTheme && near && src === null) setSrc(`/blocks/${slug}/preview?theme=${theme}`)
+  if (mounted && resolvedTheme && near && src === null) setSrc(`/blocks/${slug}/preview?theme=${theme}${state ? `&state=${state}` : ""}`)
 
   return (
-    <div ref={well} aria-hidden="true" className="pointer-events-none relative size-full select-none">
+    <div ref={well} aria-hidden="true" className="pointer-events-none relative size-full overflow-hidden select-none">
       {src && scale !== null && (
         <div
-          style={{ scale }}
-          className="absolute top-1/2 left-1/2 h-200 w-320 origin-center -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl border border-border"
+          style={{ scale, width: frameOf(slug), left: centred.has(slug) ? 20 - ((1280 - shownOf(slug)) / 2) * scale : 20 }}
+          className="absolute top-5 h-200 origin-top-left overflow-hidden rounded-t-xl border border-border"
         >
           <iframe
             ref={frame}

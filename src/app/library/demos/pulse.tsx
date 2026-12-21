@@ -23,15 +23,18 @@ function PulseDemo() {
   return (
     <>
       <Row label="Every state, large">
-        <div className="flex flex-col items-center gap-6">
+        <div className="flex max-w-full min-w-0 flex-col items-center gap-6">
           <Pulse state={state} size={160} />
-          <SegmentedControl size="sm" aria-label="State" value={state} onValueChange={(value) => value && setState(value as PulseState)}>
-            {pulseStates.map((name) => (
-              <SegmentedControlItem key={name} value={name}>
-                {name === "error" ? "Error" : pulseLabels[name]}
-              </SegmentedControlItem>
-            ))}
-          </SegmentedControl>
+          {/* On a phone the five states scroll in their own row. */}
+          <div className="max-w-full overflow-x-auto">
+            <SegmentedControl size="sm" aria-label="State" value={state} onValueChange={(value) => value && setState(value as PulseState)}>
+              {pulseStates.map((name) => (
+                <SegmentedControlItem key={name} value={name}>
+                  {name === "error" ? "Error" : pulseLabels[name]}
+                </SegmentedControlItem>
+              ))}
+            </SegmentedControl>
+          </div>
         </div>
       </Row>
       <Row label="Pressable: press it">
