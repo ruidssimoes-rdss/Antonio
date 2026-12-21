@@ -11,7 +11,7 @@
   --size-inspector: 360px;
   --size-inspector-code: 600px;
   --size-finder: 1080px;
-  --size-finder-tall: min(756px, calc(100dvh - 96px));
+  --size-finder-tall: min(784px, calc(100dvh - 96px));
   --size-finder-phone: 62dvh;
 }
 

@@ -30,7 +30,10 @@ const shownOf = (slug: string) => (whole.has(slug) ? frameOf(slug) : 880)
 // the frame's hello, or on its load event if the hello was missed (the
 // frame keeps itself hidden until it knows its theme, so neither way
 // flashes Day in Night).
-function BlockMiniature({ slug, state }: { slug: string; state?: string }) {
+// With fit, the whole screen, centred in the well with nothing cut: a
+// window 1100 wide, or a site section's own narrower one.
+function BlockMiniature({ slug, state, fit: fits = false }: { slug: string; state?: string; fit?: boolean }) {
+  const frameWidth = fits && !whole.has(slug) ? 1100 : frameOf(slug)
   const well = useRef<HTMLDivElement>(null)
   const frame = useRef<HTMLIFrameElement>(null)
   const [scale, setScale] = useState<number | null>(null)
@@ -48,12 +51,12 @@ function BlockMiniature({ slug, state }: { slug: string; state?: string }) {
   useEffect(() => {
     const box = well.current
     if (!box) return
-    const fit = () => setScale((box.clientWidth - 40) / shownOf(slug))
+    const fit = () => setScale((box.clientWidth - 40) / (fits ? frameWidth : shownOf(slug)))
     fit()
     const observer = new ResizeObserver(fit)
     observer.observe(box)
     return () => observer.disconnect()
-  }, [slug])
+  }, [slug, fits, frameWidth])
 
   useEffect(() => {
     const box = well.current
@@ -101,8 +104,15 @@ function BlockMiniature({ slug, state }: { slug: string; state?: string }) {
     <div ref={well} aria-hidden="true" className="pointer-events-none relative size-full overflow-hidden select-none">
       {src && scale !== null && (
         <div
-          style={{ scale, width: frameOf(slug), left: centred.has(slug) ? 20 - ((1280 - shownOf(slug)) / 2) * scale : 20 }}
-          className="absolute top-5 h-200 origin-top-left overflow-hidden rounded-t-xl border border-border"
+          style={
+            fits
+              ? { scale, width: frameWidth, marginLeft: frameWidth / -2 }
+              : { scale, width: frameWidth, left: centred.has(slug) ? 20 - ((1280 - shownOf(slug)) / 2) * scale : 20 }
+          }
+          className={cn(
+            "absolute h-200 overflow-hidden border border-border",
+            fits ? "top-1/2 left-1/2 -translate-y-1/2 rounded-xl" : "top-5 origin-top-left rounded-t-xl"
+          )}
         >
           <iframe
             ref={frame}

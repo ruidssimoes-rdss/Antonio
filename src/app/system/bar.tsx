@@ -14,7 +14,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import type { CatalogueRow } from "@/catalogue"
 import { resolve } from "../../../packages/cli/bin/resolve.mjs"
 
-import { FinderBody, type Drawings, type Found } from "./finder"
+import { FinderBody, loadPreview, type Drawings, type Found } from "./finder"
 import type { Place, Thing } from "./places"
 
 // The bar: the one piece of chrome on every screen, at the foot of the
@@ -160,6 +160,11 @@ function SystemBar({
     return () => window.clearTimeout(timer)
   }, [open])
   const shown = open || closing
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => void loadPreview(), 1200)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   // Focus goes into the field with the Finder and comes back to it after.
   const opened = useRef(false)

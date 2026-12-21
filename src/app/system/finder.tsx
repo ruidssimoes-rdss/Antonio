@@ -10,8 +10,10 @@ import { ArrowRightIcon } from "@/components/icons"
 import type { Place, Thing } from "./places"
 
 // The miniatures and screens are the heaviest thing on the site, and nobody
-// needs them until the Finder opens.
-const Preview = dynamic(() => import("./preview").then((module) => module.Preview), { ssr: false })
+// needs them until the Finder opens. They load once the page is quiet, so the
+// first opening already has something to play.
+const load = () => import("./preview")
+const Preview = dynamic(() => load().then((module) => module.Preview), { ssr: false })
 
 type Found = Thing & { place: string }
 
@@ -181,5 +183,5 @@ function useKeepInView(list: RefObject<HTMLElement | null>, row: string, on: unk
   }, on)
 }
 
-export { FinderBody }
+export { FinderBody, load as loadPreview }
 export type { Drawings, Found }

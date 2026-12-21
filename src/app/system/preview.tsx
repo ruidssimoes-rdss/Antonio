@@ -2,10 +2,13 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react"
 
+import { AntonioMark } from "@/components/antonio-mark"
 import { BlockMiniature } from "@/app/blocks/overview"
+import { install } from "@/app/get-started/install"
 import { PieceMini } from "@/app/library/miniatures"
 import { patterns } from "@/app/patterns/patterns"
 
+import { Command } from "./document"
 import { ScenePreview, scenes } from "./scenes"
 import type { Thing } from "./places"
 
@@ -69,14 +72,28 @@ function Preview({ thing, art }: { thing: Thing; art?: ReactNode }) {
       </Fit>
     )
   }
-  if (thing.kind === "block") return <BlockMiniature slug={thing.slug} />
+  if (thing.kind === "block") return <BlockMiniature fit slug={thing.slug} />
   if (thing.kind === "pattern") {
     const pattern = patterns.find(({ slug }) => slug === thing.slug)
-    return pattern ? <BlockMiniature slug={pattern.start} state={pattern.stage.kind === "block" ? pattern.stage.state : undefined} /> : null
+    return pattern ? <BlockMiniature fit slug={pattern.start} state={pattern.stage.kind === "block" ? pattern.stage.state : undefined} /> : null
   }
   if (art) return <Fit max={2}>{art}</Fit>
-  if (pageStarts[thing.slug]) return <BlockMiniature slug={pageStarts[thing.slug]} />
-  return null
+  if (pageStarts[thing.slug]) return <BlockMiniature fit slug={pageStarts[thing.slug]} />
+  // The rest of Start: what you would take from it, or the mark.
+  if (thing.href.startsWith("/get-started")) {
+    return (
+      <Fit>
+        <div className="w-100">
+          <Command line={install.setup[0]} />
+        </div>
+      </Fit>
+    )
+  }
+  return (
+    <Fit>
+      <AntonioMark size={64} />
+    </Fit>
+  )
 }
 
 export { Preview }
