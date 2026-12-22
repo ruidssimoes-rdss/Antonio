@@ -498,11 +498,16 @@ async function landing() {
         for (const { target } of list) if (target.dataset.phase && target.dataset.phase !== window.__phases.at(-1)) window.__phases.push(target.dataset.phase)
       }).observe(document, { subtree: true, attributes: true, attributeFilter: ["data-phase"] })
     })
+    // The clock is stepped by hand, so a slow machine sees every phase too.
+    if (reducedMotion === "no-preference") {
+      await page.clock.install({ time: 0 })
+      await page.clock.pauseAt(1000)
+    }
     await page.goto(base, { waitUntil: "load" })
     const mark = page.locator("main button[data-phase]")
     const played = async (when) => {
-      // Software drawing in CI builds the film slowly, so this waits for it.
-      await page.waitForFunction(() => window.__phases.at(-1) === "IDLE" && window.__phases.length > 1, undefined, { timeout: 60000 }).catch(() => {})
+      const end = Date.now() + 120000
+      while (Date.now() < end && !(await page.evaluate(() => window.__phases.length > 1 && window.__phases.at(-1) === "IDLE"))) await page.clock.fastForward(150)
       const phases = (await page.evaluate(() => window.__phases.splice(0))).join(" ")
       if (phases !== order) problems.push(`/: ${when} the film goes ${phases || "nowhere"}, not ${order}`)
       if (await mark.evaluate((el) => "live" in el.dataset || getComputedStyle(el.querySelector("svg")).visibility !== "visible")) problems.push(`/: ${when} the drawing is not back`)

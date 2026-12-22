@@ -178,6 +178,7 @@ function createFilm(mark: HTMLElement) {
   let opensAt = 0
   let last = 0
   let slow = 0
+  let stalls = 0
   // Pixels to a CSS pixel while it moves. It drops by itself on a slow machine.
   let sharpness = 2
 
@@ -235,10 +236,14 @@ function createFilm(mark: HTMLElement) {
     paint(mixes[4] >= 1 ? to : from, to, mixes, time, stretch(t), standing)
   }
 
-  // More than five late frames in a row or so: draw fewer pixels.
+  // More than five late frames in a row or so: draw fewer pixels. Three frames
+  // in a row over 200 ms: no graphics card, so the mark stays still for good.
+  // One long gap is only the tab coming back.
   function watch(now: number) {
     const gap = now - last
     last = now
+    stalls = gap >= 200 ? stalls + 1 : 0
+    if (stalls >= 3) ready = false
     if (gap <= 24 || gap >= 200) slow = Math.max(0, slow - 0.5)
     else if (++slow > 5 && sharpness > 1) {
       sharpness = Math.max(1, sharpness - 0.5)
@@ -248,6 +253,7 @@ function createFilm(mark: HTMLElement) {
 
   function tick(now: number) {
     watch(now)
+    if (!ready) return rest()
     began ||= now
     const t = opensAt + now - began
     if (t >= LENGTH) return rest()
