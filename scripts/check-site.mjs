@@ -507,7 +507,7 @@ async function landing() {
     await page.goto(base, { waitUntil: "load" })
     const mark = page.locator("main button[data-phase]")
     const played = async (when) => {
-      const end = Date.now() + 120000
+      const end = Date.now() + 240000
       while (Date.now() < end && !(await page.evaluate(() => window.__phases.length > 1 && window.__phases.at(-1) === "IDLE"))) await page.clock.fastForward(150)
       const phases = (await page.evaluate(() => window.__phases.splice(0))).join(" ")
       if (phases !== order) problems.push(`/: ${when} the film goes ${phases || "nowhere"}, not ${order}`)

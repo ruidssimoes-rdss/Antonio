@@ -12,8 +12,10 @@ uniform float px;        // device px per CSS px
 uniform vec3 bg, tone[5];
 uniform float night, T;  // T: seconds, every material moves on it
 uniform float pop[5];    // each bar's stretch, a kick that runs through them
-uniform int from, to;    // 7 satin (the baseline), 0 ferrofluid, 1 mercury, 2 thermal, 3 amber, 4 velvet, 5 obsidian, 6 the flat logo
-uniform float mixes[5];  // how far each bar is through the change: they go one after the other
+uniform int uFromState, uToState;    // 7 satin (the baseline), 0 ferrofluid, 1 mercury, 2 thermal, 3 amber, 4 velvet, 5 obsidian, 6 the flat logo
+uniform float uMix[5];   // how far each bar is through the change, 0 to 1
+uniform float uMorphSeed; // where the change breaks out, another place every time
+uniform vec4 uBody[5];    // how much of each bar's shape is mercury's, amber's, velvet's and obsidian's; the rest is the plain bar
 // Only while the logo divides:
 uniform float at[5];     // where each bar stands
 uniform float tall[5];   // half the straight part of each, 6 for a bar
@@ -43,7 +45,11 @@ vec2 flow(vec2 p,float t){return vec2(noise(p+vec2(t,3.)),noise(p+vec2(11.,-t)))
 
 float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
 // ---------- Shapes: no material wears the plain pill. Each one has its own body, and the bar behind is cut to it.
-int mat=-1;
+// While one material turns into the next, both are drawn on one body, part way between their two shapes.
+int mat=-1;              // the one being drawn
+float gone(int i){return smoothstep(0.,1.,uMix[i]);} // how far a bar's body has gone over to the next
+bool here(int k){return uFromState==k||uToState==k;}
+float share(int k,int i){return (uFromState==k?1.-gone(i):0.)+(uToState==k?gone(i):0.);} // how much of a bar's shape is this material's
 float tuft(vec2 p){vec2 q=p-vec2(4.,12.);float a=q.x/4.+q.y/6.4,b=q.y/6.4-q.x/4.;return pow(abs(sin(PI*a)*sin(PI*b))+.0004,.42);}
 vec3 knap(int k,int i){ // the planes a shard is struck along: which way each faces, and how far out it sits
   float f=float(k),b=float(i),h=hash(vec2(f*1.7+3.,b*3.1+1.)),h2=hash(vec2(f+20.,b*5.3+2.));
@@ -53,26 +59,26 @@ vec3 chip(int k,int i){ // the flakes struck off its edges, shallow and wide: mi
   vec2 t=vec2(-w.y,w.x);float side=smoothstep(.75,.15,abs(w.y)),s=6.*sign(w.y)*w.x*(1.-side)+side*(k<8?-3.4:3.4)+(h-.5)*3.6;
   return vec3(w.xy*(w.z+r-.32-.42*h)+t*s,r);}
 float body(vec2 p,int i,bool bitten){
-  float d=pill(p,i),b=float(i);vec2 q=p-mid(i);
-  if(mat==1){ // mercury: it wobbles, and beads pull away from the ends
+  float bar_=pill(p,i),all_=bar_,b=float(i),d,w;vec2 q=p-mid(i);
+  if((w=uBody[i].x)>0.){d=bar_; // mercury: it wobbles, and beads pull away from the ends
     d+=.34*sin(q.y*.62-T*7.+b*1.4)*(.5+.5*abs(q.x)/4.)+.16*sin(q.y*1.35+T*9.+b);
     float s=fract((T-1.55)/.95+b*.13),out_=1.-pow(1.-s,2.2),e=(i&1)==0?-1.:1.;
     d=smin(d,length(q-vec2(1.1+.9*sin(b*2.3),e*(8.9+3.3*out_)))-mix(1.5,.82,out_),1.5);
-    if(i==0||i==4)d=smin(d,length(q-vec2(i==0?-3.2-2.4*out_:3.2+2.4*out_,-e*4.6+out_))-mix(1.3,.70,out_),1.3);}
-  else if(mat==3){ // amber: it sags, runs and hangs in drops
+    if(i==0||i==4)d=smin(d,length(q-vec2(i==0?-3.2-2.4*out_:3.2+2.4*out_,-e*4.6+out_))-mix(1.3,.70,out_),1.3);all_+=w*(d-bar_);}
+  if((w=uBody[i].y)>0.){d=bar_; // amber: it sags, runs and hangs in drops
     d+=.26*sin(q.y*.55-T*4.+b*1.7)-.42*smoothstep(-7.,7.,q.y);
     float g=smoothstep(-.05,.42,fract((T-2.5)/1.9));
     for(int k=0;k<2;k++){if(k==1&&i>0)break;float h=hash(vec2(b*3.+float(k),8.)),x=k==1?-1.9:1.5+.7*h,l=9.2+(1.8+3.1*h)*g;
-      vec2 c=q-vec2(x,clamp(q.y,6.,l));d=smin(d,length(c)-.52,1.9);d=smin(d,length((q-vec2(x,l))*vec2(1.,.86))-(.62+.42*g),.9);}}
-  else if(mat==4)d+=.62-.60*tuft(p); // velvet: stuffed, and pulled in at every seam
-  else if(mat==5){ // obsidian: a shard, all straight breaks and bites
+      vec2 c=q-vec2(x,clamp(q.y,6.,l));d=smin(d,length(c)-.52,1.9);d=smin(d,length((q-vec2(x,l))*vec2(1.,.86))-(.62+.42*g),.9);}all_+=w*(d-bar_);}
+  if((w=uBody[i].z)>0.)all_+=w*(.62-.60*tuft(p)); // velvet: stuffed, and pulled in at every seam
+  if((w=uBody[i].w)>0.){ // obsidian: a shard, all straight breaks and bites
     d=-1e3;for(int k=0;k<8;k++){vec3 f=knap(k,i);d=max(d,dot(q,f.xy)-f.z-pop[i]*abs(f.y));}
-    if(bitten)for(int k=0;k<12;k++){vec3 c=chip(k,i);d=max(d,c.z-length(q-c.xy));}}
-  return d;}
+    if(bitten)for(int k=0;k<12;k++){vec3 c=chip(k,i);d=max(d,c.z-length(q-c.xy));}all_+=w*(d-bar_);}
+  return all_;}
 float body(vec2 p,int i){return body(p,i,true);}
 float hull(vec2 p,int i){return body(p,i,false);} // what the bar behind is cut to
 float cut(vec2 p,int i){float d=body(p,i);return i==0?d:max(d,1.2-hull(p,i-1));}
-bool away(vec2 p,int i){return pill(p,i)>(mat==3?5.8:mat==1?3.8:3.)||(i>0&&pill(p,i-1)<-2.6);} // this bar cannot reach here
+bool away(vec2 p,int i){return pill(p,i)>(here(3)?5.8:here(1)?3.8:3.)||(i>0&&pill(p,i-1)<-2.6);} // this bar cannot reach here
 float unit(){return 40./size.x;}
 float ink(float d,float w){return clamp(.5-d/w,0.,1.);}
 int owner(vec2 p,out float d){d=1e3;int o=0;for(int i=0;i<5;i++){float c=cut(p,i);if(c<d){d=c;o=i;}}return o;}
@@ -105,8 +111,8 @@ vec3 key(){float a=-2.25+.75*sin(T*2.1);return normalize(vec3(cos(a)*.85,sin(a)*
 float fresnel(float nz){return .04+.96*pow(1.-nz,5.);}
 vec3 mirror(vec3 n){return vec3(2.*n.z*n.xy,2.*n.z*n.z-1.);}
 // What the logo throws on the page: a contact shadow close in, a soft one below.
-float whole(vec2 p){float d=1e3;for(int i=0;i<5;i++)d=min(d,mat==1||mat==3?body(p,i):pill(p,i));return d;} // the logo without its gaps
-float thrown(vec2 p){float a=1e3,b=1e3;for(int i=0;i<5;i++){a=min(a,mat==1||mat==3?body(p-vec2(0,.5),i):pill(p-vec2(0,.5),i));b=min(b,pill(p-vec2(.4,2.6),i));}
+float whole(vec2 p){float d=1e3;for(int i=0;i<5;i++)d=min(d,here(1)||here(3)?body(p,i):pill(p,i));return d;} // the logo without its gaps
+float thrown(vec2 p){float a=1e3,b=1e3;for(int i=0;i<5;i++){a=min(a,here(1)||here(3)?body(p-vec2(0,.5),i):pill(p-vec2(0,.5),i));b=min(b,pill(p-vec2(.4,2.6),i));}
   float s=1.-smoothstep(-2.6,4.6,b);return (.55*s*s+.45*pow(1.-smoothstep(-.8,1.5,a),2.))*mix(.28,1.,smoothstep(-1.,.4,whole(p)));} // the gaps stay light
 vec3 ground(vec2 p,float much){vec2 q=abs(p-12.);if(max(q.x,q.y)>19.4)return bg;return bg*(1.-much*(night>.5?1.7:1.)*thrown(p));}
 // Liquid flow with no seams: each turn folds the last.
@@ -115,7 +121,7 @@ vec2 swirl(vec2 q,float t){for(int j=1;j<6;j++){float f=float(j);q+=vec2(sin(f*q
 // ---------- 7 Satin, the baseline: one calm, lit body that divides like a cell. Two bars being born are one shape,
 // pinched from both ends along the line it will break on until a short neck is left. The neck snaps, and the cut is
 // the logo's own gap.
-float bar(vec2 p,int i){vec2 q=p-vec2(at[i],12.);q.y-=clamp(q.y,-tall[i],tall[i]);return length(q)-wide[i];}
+float bar(vec2 p,int i){vec2 q=p-vec2(at[i],12.);float k=pop[i];q.y-=clamp(q.y,-tall[i]-k,tall[i]+k);return length(q)-wide[i]+k*.1;}
 float cell(vec2 p,out int o){
   if(bars>1){float x=(p.x-at[bars-2]-4.4)/3.4;p.x+=buzz*sin(p.y*.62+T*150.)*(.12+.88*exp(-x*x));}
   float d=1e3;o=0;int k=bars-1;bool born=apart<1.&&k>0;
@@ -159,9 +165,9 @@ float spikes(vec2 p){ // rows of cones, packed like a honeycomb
 vec3 ferro(vec2 p){
   float u=unit();vec3 col=ground(p,.34);
   for(int i=4;i>=0;i--){if(away(p,i))continue;
-    float m=pull(p),own=pill(p,i),tooth=abs(fract(along(p,i)*28./49.133)-.5)*2.;tooth=pow(tooth,2.6);
+    float m=pull(p)*share(mat,i),own=body(p,i),tooth=abs(fract(along(p,i)*28./49.133)-.5)*2.;tooth=pow(tooth,2.6);
     float out_=own-(tooth*1.15-.12)*m*smoothstep(-1.2,-.1,own);
-    float d=i==0?out_:max(out_,1.25-pill(p,i-1)+.25*m*(noise(vec2(p.y*1.7,T*3.+float(i)))-.3));
+    float d=i==0?out_:max(out_,1.25-hull(p,i-1)+.25*m*(noise(vec2(p.y*1.7,T*3.+float(i)))-.3));
     float a=ink(d,u*1.3);if(a<=0.)continue;
     vec3 n=skin(p,i);vec2 q=p-mid(i);
     // Laid round the bar, so the rows crowd at its sides, and leaning out from the middle.
@@ -226,7 +232,7 @@ vec3 thermal(vec2 p){
   // Seen a little from above: the block in front hides the foot of the one behind.
   for(int j=2;j>-2;j--){
     float r=floor(p.y/CELL)+float(j);vec2 id=vec2(cx,r);int i=blockOf(id);if(i<0)continue;
-    float t=reading(id),up=.16+2.05*t*t,half_=CELL*.5-.055;
+    float t=reading(id),rise=2.05*share(mat,i),up=.16+rise*t*t,half_=CELL*.5-.055;
     vec2 q=vec2(fx,p.y-(r+.5)*CELL+up);vec2 b=vec2(half_,half_);
     vec2 k=abs(q)-b+.16;float top=length(max(k,0.))+min(max(k.x,k.y),0.)-.16;
     vec2 q2=vec2(fx,q.y-up*.5),k2=abs(q2)-b-vec2(0,up*.5)+.16;float all_=length(max(k2,0.))+min(max(k2.x,k2.y),0.)-.16;
@@ -236,12 +242,12 @@ vec3 thermal(vec2 p){
     lid+=(hue*.6+.16)*smoothstep(-.20,-.03,top)*smoothstep(.1,-half_,q.y);                        // light along the back edge
     vec3 c=mix(wall,lid,on);
     // A taller neighbour throws its shade across.
-    float left=blockOf(id-vec2(1,0))>=0?reading(id-vec2(1,0)):0.;float over=clamp((left*left-t*t)*2.05,0.,1.);
+    float left=blockOf(id-vec2(1,0))>=0?reading(id-vec2(1,0)):0.;float over=clamp((left*left-t*t)*rise,0.,1.);
     float lx=(p.x/CELL-cx)*CELL;c*=1.-.45*over*smoothstep(.9,.1,lx);
     c=film(lin(c));
     if(a>=.98)return c;
     // The edge of a block shows what stands behind it.
-    vec3 back=col;float t3;for(int m=1;m<3;m++){vec2 id3=id-vec2(0,float(m));if(blockOf(id3)<0)continue;t3=reading(id3);float up3=.16+2.05*t3*t3;if(p.y>(id3.y)*CELL-up3){back=film(lin(heat(t3*.86)*.22));break;}}
+    vec3 back=col;float t3;for(int m=1;m<3;m++){vec2 id3=id-vec2(0,float(m));if(blockOf(id3)<0)continue;t3=reading(id3);float up3=.16+rise*t3*t3;if(p.y>(id3.y)*CELL-up3){back=film(lin(heat(t3*.86)*.22));break;}}
     return mix(back,c,a);}
   return col;}
 
@@ -288,7 +294,7 @@ vec3 velvet(vec2 p){
     float fur=noise(p*9.+float(i)*9.)*.55+noise(p*19.)*.45,d=cut(p,i)-(fur-.5)*.20,a=smoothstep(.09,-.07,d);if(a<=0.)continue;
     const float e=.16;float puff=tuft(p);
     vec2 g=vec2(tuft(p+vec2(e,0))-tuft(p-vec2(e,0)),tuft(p+vec2(0,e))-tuft(p-vec2(0,e)))/(2.*e);
-    vec3 k=skin(p,i);vec3 n=normalize(vec3(k.xy*1.05-g*1.55,k.z*.85+.12));
+    vec3 k=skin(p,i);vec3 n=normalize(vec3(k.xy*1.05-g*1.55*share(mat,i),k.z*.85+.12));
     // The hairs lean downhill, and a slow stroke lays them over.
     float stroke=exp(-pow((p.y*.8+p.x*.5-mix(-8.,34.,fract((T-2.9)*.9)))*.16,2.));
     vec2 lean=(vec2(noise(p*.45+float(i)*3.),noise(p*.45+17.))-.5)*.9+vec2(.10,.30)*stroke;
@@ -298,11 +304,11 @@ vec3 velvet(vec2 p){
     float sheen=pow(away,1.7)*(.20+1.25*lit);
     vec3 c=vec3(.0035,.0075,.085)*(.10+.75*lit)*(.6+.8*grain);
     c+=vec3(.045,.115,.86)*sheen*(.35+1.25*grain)*1.30+vec3(.42,.56,1.)*pow(away,3.2)*lit*(.30+1.1*grain)*1.35;
-    c*=mix(.10,1.,smoothstep(.02,.52,puff));                                                       // the seams go deep
+    c*=mix(.10,1.,smoothstep(.02,.52,mix(.6,puff,share(mat,i))));                                                       // the seams go deep
     // The button: the same cloth over a small dome.
     vec2 q=p-vec2(4.,12.),m=vec2(q.x/4.+q.y/6.4,q.y/6.4-q.x/4.),f=m-floor(m+.5);vec2 o=vec2((f.x-f.y)*2.,(f.x+f.y)*3.2);float b=length(o)/.62;
     if(b<1.){vec3 bn=vec3(o/.62,sqrt(1.-b*b));float ba=1.-bn.z,bl=clamp(dot(bn,l)*.7+.35,0.,1.);
-      vec3 bc=vec3(.004,.010,.11)*(.5+bl)+(vec3(.05,.13,.9)*pow(ba,1.5)+vec3(.35,.48,1.)*pow(ba,4.))*(.15+1.2*bl)*(.6+.8*grain);c=mix(c,bc,smoothstep(1.,.86,b));}
+      vec3 bc=vec3(.004,.010,.11)*(.5+bl)+(vec3(.05,.13,.9)*pow(ba,1.5)+vec3(.35,.48,1.)*pow(ba,4.))*(.15+1.2*bl)*(.6+.8*grain);c=mix(c,bc,smoothstep(1.,.86,b)*share(mat,i));}
     c*=mix(.25,1.,smoothstep(1.1,2.6,i==0?9.:body(p,i-1)));
     c+=(night>.5?vec3(.10,.19,.80):vec3(.03,.07,.45))*smoothstep(-.55,.0,d)*(.4+.8*grain);        // light caught in the hairs at the outline
     col=mix(col,film(c),a);}
@@ -346,45 +352,50 @@ vec3 obsidian(vec2 p){
   return col;}
 
 vec3 pass(int k,vec2 p){
-  mat=k;vec3 c;
+  vec3 c;
   if(k==0)c=ferro(p);else if(k==1)c=mercury(p);else if(k==2)c=thermal(p);else if(k==3)c=amber(p);
   else if(k==4)c=velvet(p);else if(k==5)c=obsidian(p);else if(k==6)c=flatLogo(p,unit());else c=satin(p);
-  mat=-1;return c;}
+  return c;}
 
-// ---------- Transitions: one front per bar. Ahead of it the old material buckles, behind it the new one stands.
-float front(vec2 p,int o){
-  float x=(p.x-mid(o).x+4.)/8.;
-  if(to==0)return fbm(p*.5)*1.4-.22;                                                         // spikes break out in patches
-  if(from==0)return (p.y+1.)/27.*.66+noise(vec2(p.x*.75,2.))*.30+noise(p*.5)*.08;             // runs down over the oil
-  if(from==1)return abs(p.y-12.)/11.*.72+fbm(p*.35+3.)*.4-.08;                              // heat spreads from the middle
-  if(from==2)return (23.-p.y)/22.*.84+noise(vec2(p.x*.6+T*3.,3.))*.12+noise(p*.7)*.06;       // the resin fills it from the foot
-  if(from==3)return (p.y-1.)/22.*.55+clamp(x,0.,1.)*.3+noise(vec2(p.x*3.,p.y*.4))*.18;       // brushed on
-  if(from==4){vec2 q=p*.42,c=floor(q);float b=9.,h=0.;for(int a=0;a<9;a++){vec2 k=c+vec2(a%3-1,a/3-1),o2=k+hash2(k)-q;float l=dot(o2,o2);if(l<b){b=l;h=hash(k+3.);}}
-    return clamp(x,0.,1.)*.5+h*.5;}                                                         // sets in shards
-  return clamp(x,0.,1.)*.8+(p.y-1.)/22.*.2;                                                 // one clean wipe
-}
+// ---------- The morph. No edge travels across: the new material breaks out in patches, and the patches grow into each
+// other. Both materials stand on the same body under the same lights, and that body bends while it happens.
+float simplex(vec2 v){ // -1 to 1
+  vec2 i=floor(v+dot(v,vec2(.36602540))),a=v-i+dot(i,vec2(.21132487)),o=a.x>a.y?vec2(1,0):vec2(0,1),b=a-o+.21132487,c=a-.57735027;
+  vec3 h=max(.5-vec3(dot(a,a),dot(b,b),dot(c,c)),0.),an=6.2831853*vec3(hash(i),hash(i+o),hash(i+1.));h*=h;h*=h;
+  return 99.*dot(h,vec3(dot(a,vec2(cos(an.x),sin(an.x))),dot(b,vec2(cos(an.y),sin(an.y))),dot(c,vec2(cos(an.z),sin(an.z)))));}
+vec2 curl(vec2 p){const float e=.05;float n=simplex(p);return vec2(simplex(p+vec2(0,e))-n,n-simplex(p+vec2(e,0)))/e;}
+float turn(vec2 p,int o){ // when each point goes, 0 first and 1 last, with no direction to it
+  p+=vec2(uMorphSeed*17.3+float(o)*5.1,uMorphSeed*9.7-float(o)*3.3);
+  if(uToState==5){ // glass goes in splinters
+    vec2 q=p*.5+.25*vec2(simplex(p*.3),simplex(p*.3+9.)),c=floor(q);float b=9.,h=0.,l2=9.;
+    for(int a=0;a<9;a++){vec2 k=c+vec2(a%3-1,a/3-1),v=k+hash2(k)-q;float l=dot(v,v);if(l<b){l2=b;b=l;h=hash(k+3.);}else l2=min(l2,l);}
+    return h*.72+.28*smoothstep(.5,0.,sqrt(l2)-sqrt(b));}
+  float n=simplex(p*.21)+.42*simplex(p*.52+4.);return smoothstep(-.95,.95,n);}
 void main(){
   vec2 p=vec2(gl_FragCoord.x,size.y-gl_FragCoord.y)*unit()-8.;
-  // Up to three looks at this point, added up by weight. One loop, so every material is compiled once.
-  int k[3]=int[3](to,from,to);vec2 at_[3]=vec2[3](p,p,p);float much[3]=float[3](1.,0.,0.),lit=0.;vec3 burn=vec3(0);
-  if(from!=to){
-    float d;int o=owner(p,d);float mixing=mixes[o];
-    // Shadow and glow round the logo fade over as the change travels; only the bars are eaten.
-    float air=smoothstep(.05,to==6?.5:1.1,whole(p));much[0]=0.;
-    if(air<1.){
-      vec2 e=vec2(.25,0.);float f[5];for(int j=0;j<5;j++)f[j]=front(p+(j==1?e.xy:j==2?-e.xy:j==3?e.yx:j==4?-e.yx:vec2(0)),o);
-      float gap=mix(-.16,1.16,mixing)-clamp(f[0],0.,1.);        // above 0: the new one is here
-      float lip=mixing<=0.||mixing>=1.?0.:exp(-pow(gap*(to==6?30.:13.),2.));
-      vec2 g=vec2(f[1]-f[2],f[3]-f[4]);g=length(g)>1e-4?normalize(g):vec2(0);
-      k[0]=gap>0.?to:from;much[0]=1.-air;
-      at_[0]=p-g*lip*(from==4||to==6?0.:.8);              // both sides pulled into the front
-      burn=to==0?vec3(.03):to==1?vec3(.95,.97,1.):to==2?vec3(1.,.75,.25):to==3?vec3(1.,.72,.22):to==4?vec3(.35,.5,1.):to==6?tone[o]:vec3(.9);
-      lit=lip*ink(d,unit())*(from==4?.25:.55);}
-    if(air>0.){float x=clamp((p.x-4.)/4.,0.,4.);int i=int(min(floor(x),3.));
-      float m=smoothstep(.05,.95,mix(mixes[i],mixes[i+1],x-float(i)));much[1]=air*(1.-m);much[2]=air*m;}
-  }
+  vec2 q=p,g=vec2(0);float w=1.,rim=0.,d=0.;int o=0;
+  if(uFromState!=uToState){
+  float x=clamp((p.x-4.)/4.,0.,4.);int i0=int(min(floor(x),3.));float near=mix(uMix[i0],uMix[i0+1],x-float(i0));
+  // The body itself is stirred, most at half way: one bend for both materials, so their outlines agree.
+  q=p+curl(p*.17+uMorphSeed*7.)*sin(PI*near)*.13;
+  o=owner(q,d);float t=uMix[o];
+  w=smoothstep(.1,.9,near);
+  float air=smoothstep(.1,1.3,d);
+  if(air<1.&&t>0.&&t<1.){
+    vec2 k=q+curl(q*.3+uMorphSeed*3.+t*.5)*(uToState==5?0.:.10); // its edge is folded, but for glass
+    float f=turn(k,o),fx=turn(k+vec2(.2,0),o)-f,fy=turn(k+vec2(0,.2),o)-f,far=length(vec2(fx,fy))/.2;
+    float gap=mix(-.10,1.10,t)-f,off=gap/clamp(far,.06,.9); // off: how far this point is from the edge, in grid units
+    w=mix(uToState==6?smoothstep(0.,1.,t*1.5-f*.5):smoothstep(-.10,.10,off),w,air); // going flat, the light just drains out
+    rim=exp(-off*off*5.)*smoothstep(0.,.12,t)*smoothstep(1.,.88,t)*(1.-air)*(uToState==6?.25:1.);g=vec2(fx,fy)/max(far*.2,1e-4);
+  }else if(air<1.)w=mix(t,w,air);}
+  // The edge is a lip that bends what lies on both sides of it.
   vec3 c=vec3(0);
-  for(int j=0;j<3;j++){if(much[j]<=0.)continue;vec3 v=pass(k[j],at_[j]);if(j==0)v=mix(v,burn,lit);c+=v*much[j];}
+  for(int j=0;j<2;j++){
+    float much=j==0?1.-w:w;if(much<=.002)continue;
+    mat=j==0?uFromState:uToState;
+    c+=much*pass(mat,q+g*rim*(j==0?-.55:.55)*smoothstep(0.,-1.,d));}
+  vec3 hot=uToState==0?vec3(.02):uToState==1?vec3(.95,.97,1.):uToState==2?vec3(1.,.62,.16):uToState==3?vec3(1.,.70,.20):uToState==4?vec3(.22,.38,1.):uToState==5?vec3(.85,.88,.95):tone[o];
+  c=mix(c,hot,rim*rim*.42*ink(d,unit()));
   outColor=vec4(c,1);
 }`
 

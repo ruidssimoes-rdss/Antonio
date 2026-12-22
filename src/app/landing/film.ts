@@ -7,7 +7,7 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 // its place while they change.
 //   DIVIDING   0.95 s, the seed becomes one bar, one bar becomes five
 //   SHUFFLING  2.85 s, starts once the fifth bar stands still
-//   RESOLVING  0.45 s, the flat mark runs through the bars, front to back
+//   RESOLVING  0.45 s, the last material turns into the flat mark
 //   IDLE       the drawing is back in place and the canvas sleeps
 // Playing it again first folds the five back into the seed, in 0.2 s.
 // Every frame is a pure function of its time, so each play is the same.
@@ -15,14 +15,26 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 const material = { ferrofluid: 0, mercury: 1, thermal: 2, amber: 3, velvet: 4, obsidian: 5, flat: 6, satin: 7 }
 const states = [material.ferrofluid, material.mercury, material.thermal, material.amber, material.velvet, material.obsidian]
 
+const shaped = [material.mercury, material.amber, material.velvet, material.obsidian] // the ones that change the bar itself
+
 // All in ms.
 const HATCH = 150 // the seed swells, is pulled taut and is a bar
 const SPLITS = [230, 200, 170, 140] // each of the four, quicker every time
 const HOLD = [46, 42, 38, 35] // how long the neck holds in each before it snaps
 const STILL = 60 // the pause once the fifth bar is out
 const EACH = 475 // each material
-const WIPE = 190 // a change running down one bar
-const STEP = 38 // from one bar to the next
+const MORPH = 250 // one bar turning from one material into the next
+// A change breaks out in one bar and jumps to its neighbours, 25 to 36 ms at a
+// time, from another bar every time: when each of the five goes, per change.
+const CHAIN = [
+  [31, 0, 27, 58, 92],
+  [88, 61, 29, 0, 34],
+  [29, 0, 33, 62, 90],
+  [62, 28, 0, 36, 64],
+  [0, 35, 90, 61, 28],
+  [58, 27, 0, 33, 64],
+  [90, 62, 31, 0, 29],
+]
 const SETTLE = 450
 const GATHER = 200
 
@@ -151,13 +163,13 @@ function stretch(t: number) {
   const out = clamp((LENGTH - 40 - t) / 160)
   return none.map((_, bar) =>
     kicks.reduce((sum, kick, n) => {
-      const s = (t - DIVIDED - n * EACH - bar * STEP) / 1000
+      const s = (t - DIVIDED - n * EACH - CHAIN[n][bar]) / 1000
       return s > 0 && s < 0.45 ? sum + kick * Math.sin(s * 22) * Math.exp(-s * 9) * Math.min(1, (0.45 - s) * 6) * out : sum
     }, 0)
   )
 }
 
-const uniforms = ["size", "px", "bg", "tone", "night", "from", "to", "mixes", "T", "pop", "at", "tall", "wide", "bars", "neck", "crease", "apart", "buzz", "seed", "relief"] as const
+const uniforms = ["size", "px", "bg", "tone", "night", "uFromState", "uToState", "uMix", "uMorphSeed", "uBody", "T", "pop", "at", "tall", "wide", "bars", "neck", "crease", "apart", "buzz", "seed", "relief"] as const
 
 // Sets the film up on the mark's button and plays it once it is ready. The
 // button carries the phase (data-phase) and, while the canvas shows,
@@ -202,7 +214,7 @@ function createFilm(mark: HTMLElement) {
     gl.uniform1f(at.night!, document.documentElement.classList.contains("dark") ? 1 : 0)
   }
 
-  function paint(from: number, to: number, mixes: number[], time: number, pop: number[], stance: Stance) {
+  function paint(from: number, to: number, mixes: number[], time: number, pop: number[], stance: Stance, seed = 0) {
     if (!gl) return
     const side = Math.round(canvas.clientWidth * sharpness)
     if (canvas.width !== side) {
@@ -211,9 +223,13 @@ function createFilm(mark: HTMLElement) {
     }
     gl.uniform2f(at.size!, side, side)
     gl.uniform1f(at.px!, sharpness)
-    gl.uniform1i(at.from!, from)
-    gl.uniform1i(at.to!, to)
-    gl.uniform1fv(at.mixes!, mixes)
+    gl.uniform1i(at.uFromState!, from)
+    gl.uniform1i(at.uToState!, to)
+    gl.uniform1fv(at.uMix!, mixes)
+    gl.uniform1f(at.uMorphSeed!, seed)
+    // Each bar's shape goes over from one material's to the next one's.
+    const share = (kind: number, x: number) => (from === kind ? 1 - ease(x) : 0) + (to === kind ? ease(x) : 0)
+    gl.uniform4fv(at.uBody!, mixes.flatMap((x) => shaped.map((kind) => share(kind, x))))
     gl.uniform1f(at.T!, time)
     gl.uniform1fv(at.pop!, pop)
     gl.uniform1fv(at.at!, stance.at)
@@ -232,8 +248,8 @@ function createFilm(mark: HTMLElement) {
     const s = t - DIVIDED - n * EACH
     const to = n < states.length ? states[n] : material.flat
     const from = n ? states[n - 1] : material.satin
-    const mixes = none.map((_, bar) => clamp((s - bar * STEP) / WIPE))
-    paint(mixes[4] >= 1 ? to : from, to, mixes, time, stretch(t), standing)
+    const mixes = none.map((_, bar) => clamp((s - CHAIN[n][bar]) / MORPH))
+    paint(Math.min(...mixes) >= 1 ? to : from, to, mixes, time, stretch(t), standing, n + 1)
   }
 
   // More than five late frames in a row or so: draw fewer pixels. Three frames
