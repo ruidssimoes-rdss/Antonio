@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 
-import { useSiteSearch } from "@/app/site-shell"
+import { useOpenSearch } from "@/app/system/context"
 import { FileSearchIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
@@ -11,7 +11,7 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 // one way to find anything) and the Catalogue.
 // "Page not found".
 function NotFoundView() {
-  const openSearch = useSiteSearch()
+  const openSearch = useOpenSearch()
   return (
     <div data-page-content className="flex flex-1 items-center justify-center py-16">
       <Empty kind="no-results" size="page">

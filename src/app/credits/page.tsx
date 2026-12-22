@@ -3,9 +3,10 @@ import { join } from "node:path"
 
 import type { Metadata } from "next"
 
-import { DetailHead, SectionHead } from "@/app/page-intro"
-import { PageTransition } from "@/app/page-transition"
 import { licence, npmUrl, repoUrl } from "@/app/get-started/install"
+import { Detail, Part } from "@/app/system/detail"
+import { listBox, Row, Rows } from "@/app/system/document"
+import { neighbours } from "@/app/system/places"
 import { Link } from "@/components/ui/link"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 
@@ -13,6 +14,8 @@ export const metadata: Metadata = {
   title: "Credits",
   description: "The open source work António is built on, with each licence in full.",
 }
+
+const anchor = (name: string) => name.toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/g, "").replaceAll(" ", "-")
 
 type Credit = { name: string; parts: string[] }
 type Group = { title: string; credits: Credit[] }
@@ -68,52 +71,48 @@ function readCredits() {
 
 export default function Credits() {
   const { intro, groups, licences } = readCredits()
+  const parts = ["António", ...groups.map(({ title }) => title), "Licences"].map((name) => ({ id: anchor(name), name }))
   return (
-    <PageTransition>
-      <div data-page-content className="w-full max-w-150 pb-24">
-        <DetailHead title="Credits">{intro}</DetailHead>
-        <div className="flex flex-col gap-10">
-          <section aria-labelledby="credits-antonio" className="flex flex-col gap-3">
-            <SectionHead id="credits-antonio" title="António" />
-            <p className="text-sm text-muted-foreground">
-              António itself is open source under the <Link href={licence.url}>{licence.name} licence</Link>. Its code,
-              issues and changes are in the <Link href={repoUrl}>source repository</Link>; the installer is{" "}
-              <Link href={npmUrl}>antonio-ui on npm</Link>. To report a problem or suggest a change, open an issue there.
-            </p>
-          </section>
-          {groups.map((group) => (
-            <section key={group.title} className="flex min-w-0 flex-col gap-3">
-              <SectionHead title={group.title} />
-              <ul className="flex flex-col border-t border-border">
-                {group.credits.map((credit) => (
-                  <li key={credit.name} className="border-b border-border py-2.5 text-sm text-muted-foreground">
-                    <span className="font-medium text-foreground">{credit.name}</span>
-                    {credit.parts.map((part) => (
-                      <span key={part}>
-                        <span aria-hidden className="px-1.5">·</span>
-                        {part}
-                      </span>
-                    ))}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-          <section className="flex min-w-0 flex-col gap-3">
-            <SectionHead title="Licences" />
-            <Accordion>
-              {licences.map((licence) => (
-                <AccordionItem key={licence.title} value={licence.title}>
-                  <AccordionTrigger className="font-normal">{licence.title}</AccordionTrigger>
-                  <AccordionContent>
-                    <pre className="font-mono text-xs whitespace-pre-line text-muted-foreground">{licence.text}</pre>
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </section>
+    <Detail name="Credits" {...neighbours("/credits")} parts={parts}>
+      <p className="sr-only">{intro}</p>
+      <Part first name="António" id={parts[0].id}>
+        <Rows>
+          <Row label="Licence">
+            <Link href={licence.url}>{licence.name}</Link>
+          </Row>
+          <Row label="Code, issues and changes">
+            <Link href={repoUrl}>Source repository</Link>
+          </Row>
+          <Row label="Installer">
+            <Link href={npmUrl}>antonio-ui on npm</Link>
+          </Row>
+        </Rows>
+      </Part>
+      {groups.map(({ title, credits }) => (
+        <Part key={title} name={title} id={anchor(title)}>
+          <Rows>
+            {credits.map(({ name, parts: about }) => (
+              <Row key={name} label={name}>
+                <span className="text-muted-foreground md:text-right">{about.join(", ")}</span>
+              </Row>
+            ))}
+          </Rows>
+        </Part>
+      ))}
+      <Part name="Licences" id={anchor("Licences")}>
+        <div className={`${listBox} px-4`}>
+          <Accordion>
+            {licences.map(({ title, text }) => (
+              <AccordionItem key={title} value={title}>
+                <AccordionTrigger className="site-sm font-strong">{title}</AccordionTrigger>
+                <AccordionContent>
+                  <pre className="font-mono whitespace-pre-line text-muted-foreground site-xs">{text}</pre>
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
-      </div>
-    </PageTransition>
+      </Part>
+    </Detail>
   )
 }

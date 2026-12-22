@@ -30,9 +30,13 @@ type Behaviour = {
   // What plays on the canvas. Without one the page is a board
   // (src/app/foundations/boards.tsx).
   Stage?: ComponentType
+  // The names of its examples, in the order the stage draws them.
+  demos?: string[]
+  // What it does in words, for the table under them.
+  words?: { head: string[]; rows: { name: string; text: string }[] }
   code: string
-  // Library slugs, or a page of the site for behaviours no piece uses.
-  usedBy: (string | { href: string; name: string })[]
+  // Library slugs.
+  usedBy: string[]
   // The browser tab's title, when the name alone would match another page's.
   title?: string
   group: MotionGroup
@@ -137,6 +141,7 @@ duration-overlay  duration-quick  duration-move  duration-theme
     why: "Slider springs and sways. Switch squishes on press.",
     group: "System",
     Stage: SpringsStage,
+    demos: ["Switch", "Slider"],
     code: `/* The Slider's springs, in slider.tsx (mass 1) */
 ${src.springs}
 
@@ -162,6 +167,27 @@ thumb.animate([
     why: "Nothing travels, springs or slides. State changes still fade.",
     group: "System",
     Stage: ReducedMotionStage,
+    demos: ["Switch", "Select", "Moving highlight", "Page slide"],
+    words: {
+      head: ["What moves", "With reduced motion"],
+      rows: [
+        { name: "CSS", text: "Fades only. No travel or scale." },
+        { name: "View Transitions", text: "An instant swap. No circle." },
+        { name: "Canvas and WebGL", text: "One still frame, never a blank box." },
+        { name: "Moving highlights", text: "Tabs, Toggle Group and Segmented Control jump to the pick; list hover fades in place." },
+        { name: "Content entering and leaving", text: "Only fades: 150ms in, 100ms out." },
+        { name: "Genie", text: "No shape: menus fade in 150ms and out 100ms." },
+        { name: "Springs", text: "Off: no Slider thumb spring, swaying tag or rubber stretch, no Switch squish." },
+        { name: "Theme switch", text: "The theme swaps at once, no circle." },
+        { name: "Page transitions", text: "Slides become fades." },
+        { name: "Overlays scaling", text: "The fade stays, the scale from 0.96 goes." },
+        { name: "Spinners", text: "The same variant, slowed to a 3s cycle." },
+        { name: "Drum", text: "Only the active item shows. Nothing rolls or blurs." },
+        { name: "Scroll wave", text: "Shows while scrolling, with no ripple and no easing." },
+        { name: "Sidebar reflow, preview width, code panel", text: "Jump to the new size." },
+        { name: "Sidebar scroll to the current page", text: "Placed at once, no glide." },
+      ],
+    },
     code: `/* use-reduced-motion.ts: on when the system asks for it, or inside a
    scope marked data-reduced-motion (a Motion stage's switch). */
 import { prefersReducedMotion, useReducedMotion } from "@/components/ui/use-reduced-motion"
@@ -210,6 +236,7 @@ ${src.pageTransitions}
     why: "Circular reveal from the toggle, 400ms.",
     group: "Layout and navigation",
     Stage: DayAndNightStage,
+    demos: ["Theme toggle in the header"],
     code: `/* theme-toggle.tsx */
 const transition = document.startViewTransition(() => {
   flushSync(() => setTheme(next))
@@ -283,6 +310,17 @@ ${src.wave}
     why: "Popups scale from their trigger. Toasts enter from the corner.",
     group: "Overlays",
     Stage: OverlayEntrancesStage,
+    demos: ["Popups", "Dialogs", "Toasts"],
+    words: {
+      head: ["Overlay", "Entrance"],
+      rows: [
+        { name: "Menus", text: "Genie." },
+        { name: "Popups", text: "Scale from their trigger." },
+        { name: "Tooltips", text: "Scale and fade, on glass." },
+        { name: "Dialogs", text: "Fade over the scrim." },
+        { name: "Toasts", text: "Enter from the corner." },
+      ],
+    },
     code: `/* growFromTrigger in use-genie.ts, on every popup that opens from a
    trigger. In: 150ms from 0.96 on the even curve, origin at the trigger.
    Out: 100ms. Reduced motion keeps only the fade. */
@@ -311,6 +349,7 @@ ${src.wave}
     why: "Menus scale out from their trigger.",
     group: "Overlays",
     Stage: GenieStage,
+    demos: ["Opening below", "Opening above"],
     code: `/* Two springs, mass 1, in use-genie.ts. k is stiffness, c damping. */
 ${src.genie}
 
@@ -338,6 +377,7 @@ const popup = useMergedRefs(useGenie<HTMLDivElement>(), ref)
     why: "Scales and fades from its trigger, on glass.",
     group: "Overlays",
     Stage: TooltipStage,
+    demos: ["Tooltip, with a hint"],
     code: `/* tooltip.tsx, with growFromTrigger from use-genie.ts. In: 150ms
    from 0.96 on the even curve, origin at the trigger. Out: 100ms. */
 origin-(--transform-origin) data-open:animate-in data-open:fade-in-0
@@ -357,6 +397,7 @@ bg-tooltip/55 bg-(image:--grain) backdrop-blur-[6px] border-tooltip-border/80
     why: "A highlight glides to the active item or hovered row.",
     group: "Controls and feedback",
     Stage: MovingHighlightStage,
+    demos: ["Nav List", "Tabs", "Toggle Group", "Menu"],
     code: `/* Tabs: the indicator, in tabs.tsx */
 transition-[translate,width,height] duration-move ease-drum motion-reduce:transition-none
 
@@ -435,6 +476,19 @@ transition-[opacity,filter] duration-700 ease-drum
     why: "Icon parts animate once on hover or focus.",
     group: "Controls and feedback",
     Stage: AnimatedIconsStage,
+    demos: ["At 14px", "At 28px", "Copy Button"],
+    words: {
+      head: ["Where", "May it move"],
+      rows: [
+        { name: "Tab icons: each plays its gesture once when its tab is hovered or focused.", text: "Yes" },
+        { name: "Empty state illustrations, only when the empty state appears because of something the person did (a search that finds nothing), never on page load.", text: "Yes" },
+        { name: "Result swaps: copy to capture, upload to done, loading to done. The loading itself stays the Spinner; only the done moment plays.", text: "Yes" },
+        { name: "Sidebar and nav row icons.", text: "No" },
+        { name: "Icons inside buttons, inputs, menus and tables, except a result swap.", text: "No" },
+        { name: "Status and alert icons.", text: "No" },
+        { name: "Anything that loops on its own.", text: "No" },
+      ],
+    },
     code: `/* animated-icon.tsx. The static icon's own paths; one gesture,
    once, on hover or keyboard focus of its control; 300ms to 400ms on the drum
    and even curves; never loops; reduced motion: no motion. */
@@ -464,6 +518,7 @@ import { Button } from "@/components/ui/button"
     why: "Study: drag to confirm, built on the Slider spring.",
     group: "Studies",
     Stage: SlideToConfirmStage,
+    demos: ["Default", "Danger", "Disabled"],
     code: `/* A study, not a piece: the kit confirms a risky action with
    Hold to Confirm (or Alert Dialog). The code lives with the
    Motion pages, in src/app/motion/slide-to-confirm.tsx. */
@@ -478,7 +533,7 @@ const spring = new Spring(0, rubber.stiffness, rubber.damping, 0.001)
    the thumb never jumps under the finger. Keyboard: Enter or
    Space takes hold, Arrow Right moves a quarter at a time.
    Reduced motion: no spring, it goes straight back. */`,
-    usedBy: [{ href: "/library/hold-to-confirm", name: "Hold to Confirm, the piece to use" }],
+    usedBy: ["hold-to-confirm"],
   },
 ]
 
@@ -487,13 +542,13 @@ function getBehaviour(slug: string) {
 }
 
 // Used by, as links: Library pages by slug, or the page given.
-function usedByLinks({ usedBy }: Behaviour) {
-  return usedBy.flatMap((entry) => {
-    if (typeof entry !== "string") return [entry]
-    const piece = getPiece(entry)
-    return piece ? [{ href: `/library/${piece.slug}`, name: piece.name }] : []
+// The pieces that move this way, as cards.
+function usedByCards({ usedBy }: Behaviour) {
+  return usedBy.flatMap((slug) => {
+    const piece = getPiece(slug)
+    return piece ? [{ href: `/library/${piece.slug}`, name: piece.name, kind: "piece", slug: piece.slug }] : []
   })
 }
 
-export { behaviours, getBehaviour, motionGroups, usedByLinks }
+export { behaviours, getBehaviour, motionGroups, usedByCards }
 export type { Behaviour, MotionGroup }

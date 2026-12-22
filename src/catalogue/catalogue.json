@@ -81,6 +81,7 @@
    "usedBy": [
     "reading-app/como-funciona",
     "reading-app/home",
+    "site/blocks/compose",
     "site/credits"
    ],
    "requiresTokens": [],
@@ -371,9 +372,7 @@
     }
    ],
    "usedBy": [
-    "site/foundations",
-    "site/get-started",
-    "site/get-started/install",
+    "site/blocks/compose",
     "site/motion",
     "site/system"
    ],
@@ -901,6 +900,7 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
+    "site/blocks/compose",
     "site/get-started/install",
     "site/library",
     "site/patterns/document-check",
@@ -1602,10 +1602,10 @@
     "reading-app/home",
     "reading-app/privacidade",
     "reading-app/termos",
+    "site/blocks/compose",
     "site/canvas",
     "site/canvas/frame",
     "site/foundations",
-    "site/get-started",
     "site/get-started/install",
     "site/library",
     "site/motion",
@@ -1668,7 +1668,9 @@
      "slug": "editorial-page"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/blocks/compose"
+   ],
    "requiresTokens": [],
    "size": 1283,
    "synonyms": [],
@@ -1861,6 +1863,7 @@
     "reading-app/exames/[id]",
     "reading-app/exames/[id]/[part]",
     "reading-app/home",
+    "site/blocks/compose",
     "site/library",
     "site/patterns/list",
     "site/patterns/overview",
@@ -2033,11 +2036,11 @@
     "finance-app/settings",
     "finance-app/settings/product-dictionary",
     "reading-app/aula/[id]",
+    "site/blocks/compose",
     "site/foundations",
     "site/patterns/list",
     "site/patterns/overview",
-    "site/patterns/record",
-    "site/system"
+    "site/patterns/record"
    ],
    "requiresTokens": [],
    "size": 1052,
@@ -2103,9 +2106,7 @@
     }
    ],
    "usedBy": [
-    "site/get-started",
-    "site/get-started/install",
-    "site/system"
+    "site/blocks/compose"
    ],
    "requiresTokens": [],
    "size": 2225,
@@ -2224,8 +2225,7 @@
     "finance-app/settings/bank-rules",
     "finance-app/settings/product-dictionary",
     "finance-app/transactions",
-    "finance-app/transactions/[month]",
-    "site/system"
+    "finance-app/transactions/[month]"
    ],
    "requiresTokens": [
     "--radius-xl",
@@ -2565,9 +2565,7 @@
     }
    ],
    "usedBy": [
-    "site/foundations",
-    "site/get-started",
-    "site/get-started/install",
+    "site/blocks/compose",
     "site/system"
    ],
    "requiresTokens": [],
@@ -3180,9 +3178,7 @@
    "pairsWith": [],
    "composedOf": [],
    "usedIn": [],
-   "usedBy": [
-    "site/system"
-   ],
+   "usedBy": [],
    "requiresTokens": [
     "--color-popover",
     "--text-section",
@@ -3466,13 +3462,13 @@
     "reading-app/exames/[id]",
     "reading-app/exames/[id]/[part]",
     "reading-app/home",
+    "site/blocks/compose",
     "site/patterns/error",
     "site/patterns/first-run",
     "site/patterns/no-results",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes",
-    "site/system"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [
     "--text-section",
@@ -3728,6 +3724,7 @@
     "reading-app/exames/[id]",
     "reading-app/guia",
     "reading-app/home",
+    "site/blocks/compose",
     "site/library"
    ],
    "requiresTokens": [
@@ -3798,6 +3795,7 @@
     "portfolio/home",
     "portfolio/work/[slug]",
     "reading-app/aula/[id]",
+    "site/blocks/compose",
     "site/system"
    ],
    "requiresTokens": [
@@ -3973,7 +3971,8 @@
    ],
    "usedBy": [
     "portfolio/home",
-    "portfolio/work/[slug]"
+    "portfolio/work/[slug]",
+    "site/blocks/compose"
    ],
    "requiresTokens": [],
    "size": 3172,
@@ -4007,7 +4006,9 @@
      "slug": "editorial-page"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/blocks/compose"
+   ],
    "requiresTokens": [
     "--field-ink",
     "--foreground"
@@ -4043,7 +4044,9 @@
      "slug": "editorial-page"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/blocks/compose"
+   ],
    "requiresTokens": [
     "--brand",
     "--primary"
@@ -4079,7 +4082,9 @@
      "slug": "editorial-page"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/blocks/compose"
+   ],
    "requiresTokens": [
     "--raised-edge",
     "--text-section",
@@ -4117,7 +4122,9 @@
      "slug": "editorial-page"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/blocks/compose"
+   ],
    "requiresTokens": [],
    "synonyms": []
   },
@@ -4146,7 +4153,9 @@
      "slug": "editorial-page"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/blocks/compose"
+   ],
    "requiresTokens": [
     "--raised-edge"
    ],
@@ -4177,7 +4186,9 @@
      "slug": "editorial-page"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/blocks/compose"
+   ],
    "requiresTokens": [
     "--space-section",
     "--text-body",
@@ -4371,6 +4382,7 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
+    "site/blocks/compose",
     "site/canvas",
     "site/canvas/frame",
     "site/foundations",
@@ -4385,8 +4397,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes",
-    "site/system"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
    "size": 608,
@@ -4578,8 +4589,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes",
-    "site/system"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
    "size": 1743,
@@ -4921,6 +4931,7 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
+    "site/blocks/compose",
     "site/canvas",
     "site/canvas/frame",
     "site/patterns/document-check",
@@ -4933,8 +4944,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes",
-    "site/system"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
    "size": 315,
@@ -4981,6 +4991,7 @@
    "usedBy": [
     "finance-app/invoices/[invoiceRef]",
     "finance-app/transactions/[month]",
+    "site/blocks/compose",
     "site/patterns/document-check",
     "site/patterns/record"
    ],
@@ -5057,8 +5068,8 @@
     "reading-app/exames/[id]",
     "reading-app/guia",
     "reading-app/home",
+    "site/blocks/compose",
     "site/credits",
-    "site/get-started",
     "site/get-started/install",
     "site/patterns/overview",
     "site/patterns/sign-in"
@@ -5231,6 +5242,7 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
+    "site/blocks/compose",
     "site/canvas",
     "site/canvas/frame",
     "site/patterns/document-check",
@@ -5243,8 +5255,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes",
-    "site/system"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [
     "--size-row",
@@ -5924,6 +5935,7 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
+    "site/blocks/compose",
     "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
@@ -6410,8 +6422,7 @@
     "site/patterns/list",
     "site/patterns/no-results",
     "site/patterns/record",
-    "site/patterns/unsaved-changes",
-    "site/system"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
    "size": 846,
@@ -6514,6 +6525,7 @@
     "reading-app/aula",
     "reading-app/aula/[id]",
     "reading-app/guia",
+    "site/blocks/compose",
     "site/library"
    ],
    "requiresTokens": [],
@@ -6720,8 +6732,8 @@
    "usedBy": [
     "reading-app/aula/[id]/teste",
     "reading-app/exames/[id]/[part]",
-    "site/foundations",
-    "site/system"
+    "site/blocks/compose",
+    "site/foundations"
    ],
    "requiresTokens": [],
    "size": 1101,
@@ -6761,9 +6773,7 @@
      "slug": "site-hero"
     }
    ],
-   "usedBy": [
-    "site/system"
-   ],
+   "usedBy": [],
    "requiresTokens": [],
    "size": 1278,
    "synonyms": [
@@ -7024,6 +7034,7 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
+    "site/blocks/compose",
     "site/canvas",
     "site/canvas/frame",
     "site/motion",
@@ -7037,8 +7048,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes",
-    "site/system"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [
     "--foreground",
@@ -7237,10 +7247,9 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
+    "site/blocks/compose",
     "site/canvas",
-    "site/get-started",
-    "site/library",
-    "site/system"
+    "site/library"
    ],
    "requiresTokens": [],
    "size": 1238,
@@ -7331,8 +7340,7 @@
     "site/canvas",
     "site/patterns/record",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes",
-    "site/system"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [
     "--radius-md",
@@ -7485,6 +7493,7 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
+    "site/blocks/compose",
     "site/canvas",
     "site/canvas/frame",
     "site/patterns/document-check",
@@ -7497,8 +7506,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes",
-    "site/system"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
    "size": 746,
@@ -7810,8 +7818,7 @@
     }
    ],
    "usedBy": [
-    "site/motion",
-    "site/system"
+    "site/motion"
    ],
    "requiresTokens": [
     "--size-focus",
@@ -8116,7 +8123,8 @@
    ],
    "usedBy": [
     "finance-app/invoices/[invoiceRef]/link",
-    "reading-app/exames/[id]/[part]"
+    "reading-app/exames/[id]/[part]",
+    "site/blocks/compose"
    ],
    "requiresTokens": [
     "--destructive",
@@ -8203,9 +8211,7 @@
    "pairsWith": [],
    "composedOf": [],
    "usedIn": [],
-   "usedBy": [
-    "site/system"
-   ],
+   "usedBy": [],
    "requiresTokens": [
     "--size-focus",
     "--swatch-1",
@@ -8272,8 +8278,7 @@
     "reading-app/home",
     "site/foundations",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes",
-    "site/system"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [
     "--duration-move",
@@ -8632,6 +8637,7 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
+    "site/blocks/compose",
     "site/canvas",
     "site/canvas/frame",
     "site/patterns/document-check",
@@ -8739,6 +8745,7 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
+    "site/blocks/compose",
     "site/canvas",
     "site/canvas/frame",
     "site/patterns/document-check",
@@ -8751,8 +8758,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes",
-    "site/system"
+    "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [
     "--radius-lg"
@@ -8978,12 +8984,10 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
+    "site/blocks/compose",
     "site/canvas",
     "site/foundations",
-    "site/get-started",
-    "site/library",
-    "site/motion",
-    "site/system"
+    "site/library"
    ],
    "requiresTokens": [
     "--radius-md"
@@ -9058,10 +9062,9 @@
     "reading-app/exames/[id]/[part]",
     "reading-app/guia",
     "reading-app/home",
+    "site/blocks/compose",
     "site/canvas",
-    "site/get-started",
-    "site/library",
-    "site/system"
+    "site/library"
    ],
    "requiresTokens": [
     "--duration-move",
@@ -12172,7 +12175,9 @@
     }
    ],
    "usedIn": [],
-   "usedBy": [],
+   "usedBy": [
+    "site/blocks/compose"
+   ],
    "requiresTokens": [],
    "synonyms": [],
    "added": {

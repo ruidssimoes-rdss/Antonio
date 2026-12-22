@@ -85,5 +85,14 @@ const places: Place[] = [
 const lost = [...live.values()].filter((item) => item.kind !== "rule" && !placed.has(item.path))
 if (lost.length) throw new Error(`places: ${lost.map(({ slug }) => slug).join(", ")} has no place (src/app/system/places.ts)`)
 
-export { places }
+// The pages before and after one, in the order its section lists them.
+function neighbours(href: string) {
+  const section = places.find(({ things }) => things.some((thing) => thing.href === href))?.section
+  const order = places.filter((place) => place.section === section).flatMap(({ things }) => things).filter((thing) => thing.href !== "/canvas")
+  const at = order.findIndex((thing) => thing.href === href)
+  const near = (thing: Thing | undefined) => thing && { href: thing.href, name: thing.name }
+  return at < 0 ? {} : { previous: near(order[at - 1]), next: near(order[at + 1]) }
+}
+
+export { neighbours, places }
 export type { Place, Thing }

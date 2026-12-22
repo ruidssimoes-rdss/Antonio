@@ -30,16 +30,16 @@
 
 ## The site
 
-- One frame, in src/app/system: four bars (António with the theme and Search, Docs, Design, Catalogue) and eight columns, 10px margins and gaps, 36px bars. Its colours and utilities live in system.css, belong to the site only and never ship to apps.
-- Three materials, never mixed: the ground is flat, a card (site-card, site-stage) lies on it with its edge and shadow drawn as one, and a control is a tint of what is under it, with the one that is on a small card (site-on). The accent marks what is picked on a board.
-- Every page opens with its head (page-head.tsx): the name on the left, in the index's own words, and what you can do with it on the right. Three type sizes in the frame: heading, small and extra small.
-- Page types: a wall of cards (the Catalogue by group, packs), an index beside a stage and a panel on 2, 4 and 2 columns (pieces, Foundations, Motion), cards beside a running screen or a board (Patterns, Rules), and documents in one column beside their index.
-- wall-grid.ts places the wall: rich pieces lead at two by two, small ones take one column, the rest two, and every row is full at two, four and eight columns. A new piece takes two unless it is named there.
-- Under 1100px (the wide variant) the frame is one header with Search and a menu. The index becomes a way back (pieces) or strips of chips and tabs (strips.tsx), and a board's values open in a drawer on a tap. Nothing stays over the content but the header, and every control is 44px under a finger.
-- places.ts says where everything lives: the index, Search and the bars read it, and a live item with no place stops the build. A new piece goes under its job by itself; a new block is added to a group there.
-- A piece shows at its real size, alone, with code that matches what is on the canvas (scenes.tsx). Its variants and states sit in the one menu at the canvas's corner.
+- One frame for every page, in src/app/system: the list of everything down the left (248px), a bar along the top with where you are (56px), and the page beside them in one 1216px column. Only Canvas and the bare previews stand outside it. Its type sizes and utilities live in system.css, belong to the site only and never ship to apps.
+- Every page is made of the same parts, and nothing new is drawn for one page: Detail (the title, previous and next, On this page), an example (its box on the fabric, with its tools and the Preview and Code switcher), a board of equal cards (Foundations), the one Table, the one install block, and rows for lists. The Catalogue is the cards, by group.
+- One switcher everywhere (example.tsx). A title or an action already on screen is never repeated.
+- Every row of the list has its own icon, in the colour of its name on hover and on the current page: nav-icons.ts by hand, piece-icons.ts by its script.
+- Icons are António's own drawings, one tone. Their sources are the SVGs in icons/kit and icons/site, built by npm run icons:build. No outside icon set, ever. The Icons page in Foundations shows every one of them.
+- Under 1024px the list becomes a menu behind one button, and every control is 44px under a finger. A table of words stands its cells one under another.
+- places.ts says where everything lives: the list, Search, the bar and previous and next read it, and a live item with no place stops the build. A new piece goes under its job by itself; a new block is added to a group there.
+- A piece shows at its real size. A demo is a set of named examples; scripts/examples.mjs reads the code of each from the demo itself, so what is shown and what is copied are the same.
 - Names only: no taglines, no lead under a title, no captions. Controls are icons with tooltips.
-- npm run check:site holds the frame to this: the bars, full rows on every wall, titles, control sizes, Search, the index, unknown addresses and contrast.
+- npm run check:site holds the site to this: the frame in one place on every page, an icon on every row, every icon on the Icons page, titles, control sizes, Search, unknown addresses and contrast.
 
 ## Git
 

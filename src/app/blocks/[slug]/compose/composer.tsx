@@ -20,7 +20,6 @@ import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmente
 import { StatusDot } from "@/components/ui/status-dot"
 import { Text } from "@/components/ui/text"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { PageIntro } from "@/app/page-intro"
 
 // Compose: the Editorial page put together by hand. Tick the sections a
 // site needs and move them into order; the page draws itself in the frame
@@ -181,7 +180,7 @@ function Composer() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageIntro title="Compose an Editorial page">Pick the sections a site needs, put them in order, see the page and take its code.</PageIntro>
+      <h1 className="site-title font-strong">Compose an Editorial page</h1>
       <div className="grid gap-6 lg:grid-cols-[--spacing(72)_minmax(0,1fr)]">
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">

@@ -5,13 +5,13 @@
 //
 //   npm run check:site -- 3290                 check (port, default 3000)
 //   npm run check:site -- 3290 --update        refresh every picture
-//   npm run check:site -- 3290 --update home   refresh only the wall's
+//   npm run check:site -- 3290 --update home   refresh only the Catalogue's
 //   npm run check:site -- 3290 --rules         the rules only, no pictures
 //
 // The rules, on every page in the sitemap, at 1440px in Day and on a phone
 // (390px) in Night:
 //   1. The page answers.
-//   2. No sideways scroll, of the page or of its canvas.
+//   2. No sideways scroll, of the page or of what it holds.
 //   3. No text cut off without an ellipsis, outside a piece's own demo.
 //   4. Every button and link has a name.
 //   5. No broken pictures and no errors or warnings in the console.
@@ -28,31 +28,31 @@
 //      page moves something on the stage within 1.5s; a Paged Reader page
 //      that scrolls fades its foot while more sits below (no half line).
 //   9. A demo's stand-in link (href "#") does not move the page.
-//  10. The page says its name: a title in sight, or the lit tab that stands
-//      for it, and the title and the index use the same words. Every control
+//  10. The page says its name: a title in sight, or its place lit in the bar,
+//      and the title and the list use the same words. Every control
 //      of the frame is at least 44px tall under a finger and 24px under a
-//      mouse. Nothing but the header stays over the content, and nothing is
+//      mouse. Nothing but the bar stays over the content, and nothing is
 //      open until it is asked for.
 // And, at 1440, what the site's frame does:
-//   - the four bars start and end on the page's margins, 10px apart, and stay
-//     put from page to page;
-//   - the bars and the index read at 4.5:1 in Day and Night (axe
-//     color-contrast), on the page and on the open menu;
-//   - every row of tiles on the wall is full, on a phone and a tablet too;
+//   - the list, the bar and the page start in the same place on every kind of
+//     page, and every row of the list has its icon;
+//   - the list and the bar read at 4.5:1 in Day and Night (axe
+//     color-contrast);
+//   - the Icons page shows every icon in icons/;
 //   - Search opens empty every time, finds pages and foundations by name and
 //     by the other words for them (US spelling too), and opens what it finds;
 //   - an unknown address, and an unknown part of a foundation, answers 404
 //     with Empty and a way back;
 //   - the Rules carry their numbers, in order;
-//   - the index brings the current page into view, and All goes back to the
-//     same place on the wall.
+//   - the list brings the current page into view, and Back returns to the
+//     same place on the Catalogue.
 //
 // The pictures: the first screen of one page of each kind, at 1440px and on
 // a phone, in Day and Night, compared with tests/site/<platform>. Rendering
 // differs between systems, so each platform keeps its own set: CI's is
 // tests/site/linux, made in the same Playwright image CI runs in. With no
 // set for the platform it runs on, the pictures are skipped and said so.
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join, relative } from "node:path"
 import { createRequire } from "node:module"
 import { chromium } from "playwright"
@@ -70,8 +70,8 @@ const base = `http://localhost:${port}`
 const dir = join(root, "tests/site", process.platform)
 const diffDir = join(root, "tests/site/diff")
 
-// One page of each kind: the wall, a pack, a piece (one look, several, one
-// that fills the canvas), a ready screen, the Foundations boards, a Motion
+// One page of each kind: the Catalogue, a pack, a piece (one look, several, one
+// that fills its box), a ready screen, the Foundations boards, a Motion
 // page, a pattern, the Rules, Get started and its guide, and Credits.
 const pictures = {
   home: "/",
@@ -124,7 +124,7 @@ function probe() {
   }
   // A piece's own demo may do anything a screen does (a reader's title, a
   // cut line on purpose), so the rules look only at the site around it.
-  const site = (el) => !el.closest("[data-demo-stage],[data-motion-stage],[data-slot=screen-stage]")
+  const site = (el) => !el.closest("[data-example],[data-motion-stage]")
   const name = (el) => {
     const parts = []
     for (let e = el; e && e.nodeType === 1 && parts.length < 3; e = e.parentElement) parts.unshift(e.getAttribute("data-slot") ?? e.tagName.toLowerCase())
@@ -135,7 +135,7 @@ function probe() {
   if (sideways > 0) problems.push(`scrolls sideways by ${sideways}px`)
 
   const canvas = document.querySelector("[data-page-content]")
-  if (canvas && canvas.scrollWidth > canvas.clientWidth + 1) problems.push(`the canvas scrolls sideways by ${canvas.scrollWidth - canvas.clientWidth}px`)
+  if (canvas && canvas.scrollWidth > canvas.clientWidth + 1) problems.push(`the page's content scrolls sideways by ${canvas.scrollWidth - canvas.clientWidth}px`)
 
   // One main landmark (a piece's demo may hold an app's frame with its own).
   const mains = [...document.querySelectorAll("main,[role=main]")].filter(site)
@@ -157,12 +157,13 @@ function probe() {
 
   // The page's name, and the size of the frame's own controls.
   const frame = (el) => site(el) && !el.closest("[data-page-content]")
-  const heads = [...document.querySelectorAll("h1")].filter((el) => !el.closest("[data-demo-stage],[data-slot=screen-stage],[inert]"))
+  const heads = [...document.querySelectorAll("h1")].filter((el) => !el.closest("[data-example],[inert]"))
   if (heads.length !== 1) problems.push(`${heads.length} page titles`)
   const here = [...document.querySelectorAll("nav a[aria-current=page]")].filter((el) => shown(el) && frame(el)).pop()
   const title = heads[0] && shown(heads[0]) ? heads[0].textContent.trim() : null
-  if (!title && !here && document.querySelector("[data-site-header]")) problems.push("no name in sight")
-  if (title && here && !here.closest("[aria-label=Packs]") && here.textContent.trim() !== title) problems.push(`the title says "${title}" and the index "${here.textContent.trim()}"`)
+  // The Catalogue is the front page: on a phone the brand is its name.
+  if (!title && !here && location.pathname !== "/" && document.querySelector("[data-site-header]")) problems.push("no name in sight")
+  if (title && here && here.textContent.trim() !== title) problems.push(`the title says "${title}" and the list "${here.textContent.trim()}"`)
   const least = matchMedia("(pointer: coarse)").matches ? 44 : 24
   for (const el of document.querySelectorAll("a, button")) {
     if (!document.querySelector("[data-site-header]") || !shown(el) || !frame(el)) continue
@@ -172,7 +173,8 @@ function probe() {
     if (height < least) problems.push(`a control ${height}px tall, not ${least}: ${name(el)}`)
   }
   for (const el of document.querySelectorAll("body *")) {
-    if (!/fixed|sticky/.test(getComputedStyle(el).position) || !shown(el) || !frame(el) || !document.querySelector("[data-site-header]")) continue
+    // The list down the left stands beside the page, not over it.
+    if (!/fixed|sticky/.test(getComputedStyle(el).position) || !shown(el) || !frame(el) || el.tagName === "ASIDE" || !document.querySelector("[data-site-header]")) continue
     if (el.getBoundingClientRect().height > innerHeight / 5) problems.push(`something stays over the content: ${name(el)}`)
   }
   // The Canvas opens on its own question: which page to start from.
@@ -276,7 +278,7 @@ async function interactions(browser) {
 // and reports the ones that let the page jump.
 function standIns() {
   const moved = []
-  for (const link of document.querySelectorAll("[data-demo-stage] a[href='#']")) {
+  for (const link of document.querySelectorAll("[data-example] a[href='#']")) {
     const box = link.getBoundingClientRect()
     if (box.width < 1 || box.height < 1) continue
     if (link.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }))) moved.push(`a demo link to "#" moves the page: "${link.textContent.trim().slice(0, 30)}"`)
@@ -285,7 +287,7 @@ function standIns() {
   return [...new Set(moved)]
 }
 
-// Settled: fonts in, the tiles' previews loaded (they load as they come into
+// Settled: fonts in, the cards' previews loaded (they load as they come into
 // view), and a moment for their fade. Pages that play a film never go quiet,
 // so the wait for the network gives up after 5 seconds.
 async function settle(page, still = false) {
@@ -305,7 +307,7 @@ async function axe(page, { runOnly, include }) {
         violations.map(({ id, nodes }) => `axe ${id}: ${nodes.slice(0, 3).map((node) => node.target.join(" ")).join(", ")}`)
       ),
     // A piece's own demo may hold an app's whole frame (its main, its nav).
-    { runOnly, include, demos: ["[data-demo-stage]", "[data-motion-stage]", "[data-slot=screen-stage]"] }
+    { runOnly, include, demos: ["[data-example]", "[data-motion-stage]"] }
   )
   return violations
 }
@@ -320,13 +322,8 @@ async function frameChecks() {
     for (const path of ["/", "/library/button", "/foundations/colour", "/credits"]) {
       await page.goto(base + path, { waitUntil: "load" })
       await settle(page)
-      const parts = ["[data-site-header]", ...(await page.locator("nav[aria-label=Groups]:visible").count() ? ["nav[aria-label=Groups]"] : [])]
-      for (const include of parts) for (const problem of await axe(page, { runOnly: ["color-contrast"], include })) problems.push(`${path} (${look}): ${problem}`)
+      for (const include of ["[data-site-header]", "aside"]) for (const problem of await axe(page, { runOnly: ["color-contrast"], include })) problems.push(`${path} (${look}): ${problem}`)
     }
-    await page.locator("[data-site-header] [data-slot=dropdown-menu-trigger]:visible").first().click()
-    await page.locator("[role=menu]").waitFor()
-    await page.waitForTimeout(300)
-    for (const problem of await axe(page, { runOnly: ["color-contrast"], include: "[role=menu]" })) problems.push(`the bar's menu (${look}): ${problem}`)
     await context.close()
   }
 
@@ -340,46 +337,30 @@ async function frameChecks() {
     return response?.status()
   }
 
-  // The four bars: on the margins, 10 apart, in one place on every page.
-  const bars = () =>
+  // The list, the bar and the page start in one place on every page, and
+  // every row of the list has its icon.
+  const place = () =>
     page.evaluate(() =>
-      [...document.querySelector("[data-site-header] nav").children]
-        .map((el) => el.getBoundingClientRect())
-        .filter(({ width }) => width > 1)
-        .map(({ left, right, top, height }) => [left, right, top, height].map((n) => Math.round(n)).join(" "))
+      ["aside", "[data-site-header]", "[data-page-content]"]
+        .map((part) => document.querySelector(part).getBoundingClientRect())
+        .map(({ left, top, width }) => [left, top, width].map((n) => Math.round(n)).join(" "))
+        .join(", ")
     )
   let first
-  for (const path of ["/", "/library/button", "/foundations/headings", "/patterns/rules", "/credits"]) {
+  for (const path of ["/", "/library/button", "/foundations/headings", "/motion/genie", "/patterns/rules", "/blocks/sign-in", "/packs/reading", "/get-started", "/credits"]) {
     await open(path)
-    const found = await bars()
+    const found = await place()
     first ??= found
-    if (found.join() !== first.join()) problems.push(`${path}: the bars sit at ${found.join(", ")}, not ${first.join(", ")}`)
-  }
-  const edges = first.map((bar) => bar.split(" ").map(Number))
-  if (edges.length !== 4) problems.push(`the page's top has ${edges.length} bars, not 4`)
-  const wide = await page.evaluate(() => document.documentElement.clientWidth)
-  if (edges[0][0] !== 10 || Math.abs(edges.at(-1)[1] - (wide - 10)) > 1) problems.push("the bars do not start and end 10px from the page's edges")
-  edges.slice(1).forEach(([left], index) => {
-    if (Math.abs(left - edges[index][1] - 10) > 1) problems.push(`the gap before bar ${index + 2} is ${left - edges[index][1]}px, not 10px`)
-  })
-
-  // The wall and every pack: no row with a hole in it.
-  const { packs } = JSON.parse(readFileSync(join(root, "src/catalogue/catalogue.json"), "utf8"))
-  const walls = ["/", ...packs.filter(({ slug }) => slug !== "base").map(({ slug }) => `/packs/${slug}`)]
-  for (const [path, width] of walls.flatMap((path) => [1440, 820, 390].map((width) => [path, width]))) {
-    await page.setViewportSize({ width, height: 900 })
-    await open(path)
-    const holes = await page.evaluate(() => {
-      const wall = document.querySelector("main .site-tiles")
-      const boxes = [...wall.children].map((el) => el.getBoundingClientRect()).filter(({ width }) => width > 1)
-      const area = boxes.reduce((sum, { width, height }) => sum + (width + 10) * (height + 10), 0)
-      const box = wall.getBoundingClientRect()
-      return Math.round((((box.width + 10) * (box.height + 10) - area) / ((box.width + 10) * (box.height + 10))) * 1000) / 10
-    })
-    if (holes > 0.5) problems.push(`${path} at ${width}: ${holes}% of the wall is empty, so a row has a hole in it`)
+    if (found !== first) problems.push(`${path}: the frame sits at ${found}, not ${first}`)
+    const bare = await page.evaluate(() => [...document.querySelectorAll("aside nav li > :is(a, button)")].filter((el) => !el.firstElementChild?.matches("svg")).map((el) => el.textContent.trim()))
+    if (bare.length) problems.push(`${path}: rows of the list with no icon: ${bare.join(", ")}`)
   }
 
-  await page.setViewportSize({ width: 1440, height: 900 })
+  // The Icons page shows every icon António draws, and nothing else.
+  await open("/foundations/icons")
+  const drawn = ["kit", "site"].reduce((sum, folder) => sum + readdirSync(join(root, "icons", folder)).filter((file) => file.endsWith(".svg")).length, 0)
+  const listed = await page.locator("[data-page-content] ul > li").count()
+  if (listed !== drawn) problems.push(`/foundations/icons shows ${listed} icons of ${drawn}`)
 
   // Search opens empty, and opens what it finds.
   async function ask(text) {
@@ -425,29 +406,28 @@ async function frameChecks() {
   const numbers = await page.evaluate(() => [...document.querySelectorAll("[data-page-content] .tabular-nums")].map((el) => el.textContent.trim()))
   if (!numbers.length || numbers.some((text, index) => text !== String(index + 1))) problems.push(`the Rules are numbered ${numbers.join(" ") || "not at all"}`)
 
-  // From a tile far down the wall: the index shows the piece, and All goes
-  // back to the same place.
+  // From a card far down the Catalogue: the list shows the piece, and Back
+  // returns to the same place.
   await open("/")
-  const tile = page.locator('main a[href="/library/tooltip"]').first()
-  await tile.scrollIntoViewIfNeeded()
+  const card = page.locator('main a[href="/library/tooltip"]').first()
+  await card.scrollIntoViewIfNeeded()
   const before = await page.evaluate(() => scrollY)
-  await tile.click()
+  await card.click()
   await page.waitForURL(/\/library\/tooltip$/)
   await settle(page)
   const inView = await page.evaluate(() => {
-    const row = [...document.querySelectorAll('[aria-current="page"]')].find((el) => el.checkVisibility() && el.getAttribute("href") === "/library/tooltip")
-    const box = row?.closest("nav")
-    if (!box) return false
+    const row = document.querySelector('aside nav [aria-current="page"]')
+    if (!row) return false
     const r = row.getBoundingClientRect()
-    const b = box.getBoundingClientRect()
+    const b = row.closest("nav").getBoundingClientRect()
     return r.top >= b.top - 1 && r.bottom <= b.bottom + 1
   })
-  if (!inView) problems.push("the index leaves the current page out of view")
-  await page.getByRole("link", { name: "All", exact: true }).click()
+  if (!inView) problems.push("the list leaves the current page out of view")
+  await page.goBack()
   await page.waitForURL(`${base}/`)
   await settle(page)
   const after = await page.evaluate(() => scrollY)
-  if (Math.abs(after - before) > 2) problems.push(`All goes back to ${after}px down the wall, not ${before}px`)
+  if (Math.abs(after - before) > 2) problems.push(`Back returns to ${after}px down the Catalogue, not ${before}px`)
 
   // Canvas, on a phone: every button of its dock can be reached, and there is
   // a way back.

@@ -1,122 +1,20 @@
-/* António's own site: four bars, a wall of cards, and pages on the same
-   eight columns. It belongs to this site, not to the theme the apps install,
-   so its colours and utilities live here. Every value comes from globals.css. */
+/* António's own site: one frame on the left and along the top, and a page
+   beside it. It belongs to this site, not to the theme the apps install, so
+   its few values and utilities live here. Colours come from globals.css. */
 
-/* The frame has room for two index columns, a canvas and a panel. */
-@custom-variant wide (@media (width >= 68.75rem));
-
-@theme inline static {
-  --color-ground: var(--site-ground);
-  --color-tile: var(--site-tile);
-  --color-tile-on: var(--site-tile-on);
-  --color-bar: var(--site-bar);
-  --color-lit: var(--site-lit);
-  --color-faint: var(--site-faint);
-
-  /* The bars, and what is left under them: 10, 36 and 10. */
-  --size-site-bar: 36px;
-  --size-site-head: 56px;
-  --size-site-page: calc(100dvh - 56px);
-}
-
-/* Three materials. The ground is flat. A card lies on it: lighter, with its
-   edge and its shadow drawn as one. A control is a tint of whatever is under
-   it, and the one that is on is a small card. */
+/* The fabric every preview lies on, and how far its grain shows. */
 @layer base {
   :root,
-  .light {
-    --site-ground: var(--antonio-150);
-    --site-fabric: var(--background);
-    --site-grain: 0.16;
-    --site-tile: var(--card);
-    --site-tile-on: var(--antonio-250);
-    --site-bar: color-mix(in srgb, var(--antonio-990) 4%, transparent);
-    --site-lit: color-mix(in srgb, var(--antonio-990) 7%, transparent);
-    --site-on: var(--card);
-    --site-faint: var(--antonio-825);
-    --site-shadow: 0 0 0 1px color-mix(in srgb, var(--antonio-990) 5%, transparent), 0 1px 2px color-mix(in srgb, var(--antonio-990) 5%, transparent), 0 6px 20px -8px color-mix(in srgb, var(--antonio-990) 10%, transparent);
-    --site-shadow-up: 0 0 0 1px color-mix(in srgb, var(--antonio-990) 7%, transparent), 0 2px 4px color-mix(in srgb, var(--antonio-990) 5%, transparent), 0 16px 36px -12px color-mix(in srgb, var(--antonio-990) 18%, transparent);
-    --site-light: radial-gradient(120% 90% at 50% 0%, var(--antonio-50), var(--antonio-150));
-  }
-
+  .light,
   .dark {
-    --site-ground: var(--background);
     --site-fabric: var(--background);
+  }
+  :root,
+  .light {
+    --site-grain: 0.16;
+  }
+  .dark {
     --site-grain: 0.13;
-    --site-tile: var(--card);
-    --site-tile-on: var(--antonio-875);
-    --site-bar: color-mix(in srgb, var(--antonio-50) 4%, transparent);
-    --site-lit: color-mix(in srgb, var(--antonio-50) 9%, transparent);
-    --site-on: var(--antonio-900);
-    --site-faint: var(--muted-foreground);
-    --site-shadow: inset 0 1px 0 color-mix(in srgb, var(--antonio-50) 6%, transparent), 0 0 0 1px color-mix(in srgb, var(--antonio-50) 4%, transparent), 0 8px 24px -10px color-mix(in srgb, var(--antonio-990) 60%, transparent);
-    --site-shadow-up: inset 0 1px 0 color-mix(in srgb, var(--antonio-50) 9%, transparent), 0 0 0 1px color-mix(in srgb, var(--antonio-50) 8%, transparent), 0 18px 40px -12px color-mix(in srgb, var(--antonio-990) 80%, transparent);
-    --site-light: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--card), var(--antonio-50) 5%), color-mix(in srgb, var(--card), var(--background) 45%));
-  }
-}
-
-/* A card on the ground. */
-@utility site-card {
-  border-radius: var(--radius-xl);
-  background: var(--site-tile);
-  box-shadow: var(--site-shadow);
-}
-
-/* The stage a piece stands on: a card with light falling from its top. */
-@utility site-stage {
-  border-radius: var(--radius-xl);
-  background: var(--site-light);
-  box-shadow: var(--site-shadow);
-}
-
-/* The one control that is on, among its neighbours. */
-@utility site-on {
-  background: var(--site-on);
-  box-shadow: var(--site-shadow);
-  color: var(--foreground);
-}
-
-/* The wall: every tile is placed by wall-grid.ts, which knows how many
-   columns there are. Two on a phone, then four, then eight. */
-@utility site-tiles {
-  display: grid;
-  gap: 10px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 95px;
-
-  & > * {
-    grid-area: var(--at-2);
-  }
-
-  @media (width >= 48rem) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-rows: 200px;
-    & > * {
-      grid-area: var(--at-4);
-    }
-  }
-
-  @media (width >= 68.75rem) {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    grid-auto-rows: max(212px, calc((100cqw - 70px) / 8));
-    & > * {
-      grid-area: var(--at-8);
-    }
-  }
-}
-
-/* The one menu of the site, opened from a bar, a title or a stage. */
-@utility site-menu {
-  max-width: none;
-  border-radius: var(--radius-xl);
-
-  & [role^="menuitem"] {
-    min-height: 32px;
-    padding-inline: 10px;
-  }
-  & [data-slot="dropdown-menu-label"] {
-    padding-inline: 10px;
-    color: var(--site-faint);
   }
 }
 
@@ -133,11 +31,6 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
-}
-
-/* The paper a prompt opens in. */
-@utility site-paper {
-  width: min(380px, calc(100vw - 20px)) !important;
 }
 
 /* The frame's own type: size and line together, one step per job. */

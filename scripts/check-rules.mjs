@@ -105,7 +105,6 @@ const allow = [
   { file: "src/components/ui/section-reader.tsx", text: "text-base text-primary", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
   { file: "src/components/ui/intro-card.tsx", text: "text-base font-medium", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
   { file: "src/components/ui/intro-card.tsx", text: "text-base text-muted-foreground", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
-  { file: "src/app/system/search.tsx", text: "text-base", rule: "ladder", why: "The search field, like Input: under 16px a phone zooms the page when it is tapped." },
   { file: "src/components/landing/word-drum.tsx", text: "text-2xl", rule: "ladder", why: "The landing drum stays as it is." },
   // signal
   { file: "src/app/library/miniatures.tsx", text: "border-tooltip-border/80", rule: "signal", why: "The glass tooltip in its miniature: the bordered tooltip is its look, its shadow only in Day." },

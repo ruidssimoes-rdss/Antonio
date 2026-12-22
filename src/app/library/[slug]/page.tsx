@@ -5,7 +5,7 @@ import { add, pieceItem } from "@/app/get-started/install"
 import { sourceFiles } from "@/app/system/files"
 import { Example } from "@/app/system/example"
 import { PiecePage } from "@/app/system/piece-page"
-import { places } from "@/app/system/places"
+import { neighbours } from "@/app/system/places"
 
 import examplesData from "../examples.json"
 import { getPiece, pieces } from "../pieces"
@@ -13,9 +13,6 @@ import { importedComponents } from "../props"
 
 type Examples = Record<string, { known: boolean; examples: { name: string; code: string }[] }>
 const examples = examplesData as Examples
-
-// Every piece in the order the list has it.
-const order = places.filter(({ section }) => section === "catalogue").flatMap(({ things }) => things.filter(({ kind }) => kind === "piece"))
 
 export function generateStaticParams() {
   return pieces.map(({ slug }) => ({ slug }))
@@ -31,7 +28,6 @@ export default async function Page({ params }: PageProps<"/library/[slug]">) {
   if (!piece) notFound()
   const { slug, name, Demo, code } = piece
   const item = pieceItem(piece)
-  const at = order.findIndex((thing) => thing.slug === slug)
   return (
     <PiecePage
       key={slug}
@@ -43,8 +39,7 @@ export default async function Page({ params }: PageProps<"/library/[slug]">) {
       components={importedComponents(code)
         .filter(({ file }) => file === item)
         .map(({ component }) => component)}
-      previous={order[at - 1]}
-      next={order[at + 1]}
+      {...neighbours(`/library/${slug}`)}
     >
       {examples[slug] ? <Demo /> : <Example><Demo /></Example>}
     </PiecePage>

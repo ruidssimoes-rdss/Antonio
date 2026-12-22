@@ -25,24 +25,32 @@
    }
   ]
  },
- "alert-dialog": {
+ "activity-calendar": {
   "known": true,
   "examples": [
    {
-    "name": "Default",
-    "code": "import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from \"@/components/ui/alert-dialog\"\nimport { Button } from \"@/components/ui/button\"\n\n<AlertDialog>\n  <AlertDialogTrigger render={<Button variant=\"outline\" />}>\n    Release Maré 2.4\n  </AlertDialogTrigger>\n  <AlertDialogContent>\n    <AlertDialogHeader>\n      <AlertDialogTitle>Release Maré 2.4?</AlertDialogTitle>\n      <AlertDialogDescription>\n        This ships Maré 2.4 on web and iOS. Students booking a lesson\n        will see the new flow straight away.\n      </AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>Cancel</AlertDialogCancel>\n      <AlertDialogAction>Release</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>"
+    "name": "A year, left to right",
+    "code": "import { ActivityCalendar } from \"@/components/ui/activity-calendar\"\n\n<ActivityCalendar days={days} today=\"2026-12-06\" weeks={53} describe={describeDay} />"
    },
    {
-    "name": "Small",
-    "code": "import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from \"@/components/ui/alert-dialog\"\nimport { Button } from \"@/components/ui/button\"\n\n<AlertDialog>\n  <AlertDialogTrigger render={<Button variant=\"outline\" />}>\n    Weather hold\n  </AlertDialogTrigger>\n  <AlertDialogContent size=\"sm\">\n    <AlertDialogHeader>\n      <AlertDialogTitle>Hold Saturday in Ericeira?</AlertDialogTitle>\n      <AlertDialogDescription>\n        Every lesson on Sat 5 Dec moves to the next free slot.\n      </AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>Keep lessons</AlertDialogCancel>\n      <AlertDialogAction>Hold</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>"
+    "name": "A quarter, 16px cells",
+    "code": "import { ActivityCalendar } from \"@/components/ui/activity-calendar\"\n\n<ActivityCalendar days={days} today=\"2026-12-06\" from=\"2026-10-01\" until=\"2026-12-31\" cellSize={16} describe={describeDay} />"
    },
    {
-    "name": "With media",
-    "code": "import { RocketIcon } from \"@/components/site-icons\"\nimport { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogTitle, AlertDialogTrigger } from \"@/components/ui/alert-dialog\"\nimport { Button } from \"@/components/ui/button\"\n\n<AlertDialog>\n  <AlertDialogTrigger render={<Button variant=\"outline\" />}>\n    Tag release\n  </AlertDialogTrigger>\n  <AlertDialogContent>\n    <AlertDialogHeader>\n      <AlertDialogMedia>\n        <RocketIcon />\n      </AlertDialogMedia>\n      <AlertDialogTitle>Tag Maré 2.4 now?</AlertDialogTitle>\n      <AlertDialogDescription>\n        The tag is due Fri 4 Dec. Tagging early locks the booking flow\n        and payouts until the next release.\n      </AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>Not yet</AlertDialogCancel>\n      <AlertDialogAction>Tag release</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>"
+    "name": "First day, empty",
+    "code": "import { ActivityCalendar } from \"@/components/ui/activity-calendar\"\n\n<ActivityCalendar days={{}} today=\"2026-12-06\" weeks={26} empty=\"Your calendar starts today. Each day in the water fills a square.\" />"
    },
    {
-    "name": "Destructive",
-    "code": "import { Trash2Icon } from \"@/components/icons\"\nimport { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogTitle, AlertDialogTrigger } from \"@/components/ui/alert-dialog\"\nimport { Button } from \"@/components/ui/button\"\n\n<AlertDialog>\n  <AlertDialogTrigger render={<Button variant=\"destructive\" />}>\n    Delete booking\n  </AlertDialogTrigger>\n  <AlertDialogContent size=\"sm\">\n    <AlertDialogHeader>\n      <AlertDialogMedia className=\"bg-destructive/10 text-destructive dark:bg-destructive/20\">\n        <Trash2Icon />\n      </AlertDialogMedia>\n      <AlertDialogTitle>Delete booking?</AlertDialogTitle>\n      <AlertDialogDescription>\n        This deletes the Private lesson for Tomás Amaro in Sagres. This\n        cannot be undone.\n      </AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel variant=\"ghost\">Cancel</AlertDialogCancel>\n      <AlertDialogAction variant=\"destructive\">Delete</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>"
+    "name": "On its side, fifteen weeks",
+    "code": "import { ActivityCalendar } from \"@/components/ui/activity-calendar\"\n\n<ActivityCalendar days={days} today=\"2026-12-06\" orientation=\"vertical\" />"
+   },
+   {
+    "name": "On its side, days you can point at",
+    "code": "import { ActivityCalendar } from \"@/components/ui/activity-calendar\"\n\n<div className=\"flex w-full flex-col items-center gap-6\">\n  <p className=\"text-sm font-medium\">Sunday, 6 December</p>\n  <ActivityCalendar\n    days={days}\n    today=\"2026-12-06\"\n    weeks={10}\n    orientation=\"vertical\"\n    align=\"days\"\n    describe={describeDay}\n    onDaySelect={setPicked}\n  />\n  <p className=\"text-sm text-muted-foreground\">{picked ? `Opened ${describeDay(picked, days[picked] ?? 0).split(\" · \")[0]}` : \"Click a day, or Tab in and press Enter\"}</p>\n</div>"
+   },
+   {
+    "name": "Today in dither",
+    "code": "import { ActivityCalendar } from \"@/components/ui/activity-calendar\"\n\n<ActivityCalendar days={days} today=\"2026-12-06\" from=\"2026-10-01\" until=\"2026-12-31\" cellSize={16} todayLook=\"dither\" describe={describeDay} />"
    }
   ]
  },
@@ -67,6 +75,27 @@
    }
   ]
  },
+ "alert-dialog": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Default",
+    "code": "import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from \"@/components/ui/alert-dialog\"\nimport { Button } from \"@/components/ui/button\"\n\n<AlertDialog>\n  <AlertDialogTrigger render={<Button variant=\"outline\" />}>\n    Release Maré 2.4\n  </AlertDialogTrigger>\n  <AlertDialogContent>\n    <AlertDialogHeader>\n      <AlertDialogTitle>Release Maré 2.4?</AlertDialogTitle>\n      <AlertDialogDescription>\n        This ships Maré 2.4 on web and iOS. Students booking a lesson\n        will see the new flow straight away.\n      </AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>Cancel</AlertDialogCancel>\n      <AlertDialogAction>Release</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>"
+   },
+   {
+    "name": "Small",
+    "code": "import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from \"@/components/ui/alert-dialog\"\nimport { Button } from \"@/components/ui/button\"\n\n<AlertDialog>\n  <AlertDialogTrigger render={<Button variant=\"outline\" />}>\n    Weather hold\n  </AlertDialogTrigger>\n  <AlertDialogContent size=\"sm\">\n    <AlertDialogHeader>\n      <AlertDialogTitle>Hold Saturday in Ericeira?</AlertDialogTitle>\n      <AlertDialogDescription>\n        Every lesson on Sat 5 Dec moves to the next free slot.\n      </AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>Keep lessons</AlertDialogCancel>\n      <AlertDialogAction>Hold</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>"
+   },
+   {
+    "name": "With media",
+    "code": "import { RocketIcon } from \"@/components/site-icons\"\nimport { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogTitle, AlertDialogTrigger } from \"@/components/ui/alert-dialog\"\nimport { Button } from \"@/components/ui/button\"\n\n<AlertDialog>\n  <AlertDialogTrigger render={<Button variant=\"outline\" />}>\n    Tag release\n  </AlertDialogTrigger>\n  <AlertDialogContent>\n    <AlertDialogHeader>\n      <AlertDialogMedia>\n        <RocketIcon />\n      </AlertDialogMedia>\n      <AlertDialogTitle>Tag Maré 2.4 now?</AlertDialogTitle>\n      <AlertDialogDescription>\n        The tag is due Fri 4 Dec. Tagging early locks the booking flow\n        and payouts until the next release.\n      </AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>Not yet</AlertDialogCancel>\n      <AlertDialogAction>Tag release</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>"
+   },
+   {
+    "name": "Destructive",
+    "code": "import { Trash2Icon } from \"@/components/icons\"\nimport { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogTitle, AlertDialogTrigger } from \"@/components/ui/alert-dialog\"\nimport { Button } from \"@/components/ui/button\"\n\n<AlertDialog>\n  <AlertDialogTrigger render={<Button variant=\"destructive\" />}>\n    Delete booking\n  </AlertDialogTrigger>\n  <AlertDialogContent size=\"sm\">\n    <AlertDialogHeader>\n      <AlertDialogMedia className=\"bg-destructive/10 text-destructive dark:bg-destructive/20\">\n        <Trash2Icon />\n      </AlertDialogMedia>\n      <AlertDialogTitle>Delete booking?</AlertDialogTitle>\n      <AlertDialogDescription>\n        This deletes the Private lesson for Tomás Amaro in Sagres. This\n        cannot be undone.\n      </AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel variant=\"ghost\">Cancel</AlertDialogCancel>\n      <AlertDialogAction variant=\"destructive\">Delete</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>"
+   }
+  ]
+ },
  "animated-icon": {
   "known": true,
   "examples": [
@@ -81,6 +110,19 @@
    {
     "name": "Result swap",
     "code": "\n\n<CopyDone />"
+   }
+  ]
+ },
+ "answer-field": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Reply, then Check",
+    "code": "import { AnswerField, AnswerScene } from \"@/components/ui/answer-field\"\n\n<Brand className=\"flex flex-col gap-4\">\n  <AnswerScene scene=\"A friend on the sand asks what time it is. It is noon.\" line=\"Que horas são?\" lang=\"pt-PT\" onListen={() => {}} />\n  <AnswerField answer=\"É meio-dia.\" lang=\"pt-PT\" why=\"Meio-dia is noon; é, not são, because it is one hour.\" />\n</Brand>"
+   },
+   {
+    "name": "Almost: only the accent",
+    "code": "import { AnswerField } from \"@/components/ui/answer-field\"\n\n<Brand>\n  <AnswerField answer=\"É meio-dia.\" lang=\"pt-PT\" defaultValue=\"E meio-dia.\" defaultChecked why=\"Meio-dia is noon; é, not são, because it is one hour.\" />\n</Brand>"
    }
   ]
  },
@@ -100,6 +142,10 @@
     "code": "import { ArrowUpIcon, AsteriskIcon, ChevronDownIcon, PlayIcon } from \"@/components/icons\"\nimport { AppShell } from \"@/components/ui/app-shell\"\nimport { Button } from \"@/components/ui/button\"\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from \"@/components/ui/dropdown-menu\"\nimport { Input } from \"@/components/ui/input\"\nimport { PageHeaderTitle } from \"@/components/ui/page-header\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\nimport { Text } from \"@/components/ui/text\"\n\n<StripBox>\n  <AppShell\n    id=\"mare-lesson-demo\"\n    brand={{ name: \"Maré\", logo: <AsteriskIcon /> }}\n    nav={[\"Today\", \"Lessons\", \"Progress\", \"Messages\"].map((label) => ({ label, active: label === \"Lessons\" }))}\n    settings={{ label: \"Settings\" }}\n    breadcrumb={<SimpleTrail section=\"Lessons\" page=\"Reading the waves\" />}\n    contentAlign=\"top\"\n    aside={{\n      title: \"Coach notes\",\n      control: (\n        <div className=\"flex items-center gap-2\">\n          <SegmentedControl size=\"sm\" aria-label=\"Language\" value={language} onValueChange={(value) => value && setLanguage(String(value))}>\n            <SegmentedControlItem value=\"pt\">PT</SegmentedControlItem>\n            <SegmentedControlItem value=\"en\">EN</SegmentedControlItem>\n          </SegmentedControl>\n          <DropdownMenu>\n            <DropdownMenuTrigger render={<Button variant=\"ghost\" size=\"sm\" aria-label={`Playback speed: ${speed}`} />}>\n              {speed}\n              <ChevronDownIcon />\n            </DropdownMenuTrigger>\n            <DropdownMenuContent align=\"end\" className=\"w-32\">\n              <DropdownMenuRadioGroup value={speed} onValueChange={(value) => setSpeed(String(value))}>\n                {[\"0.75x\", \"1x\", \"1.25x\"].map((each) => (\n                  <DropdownMenuRadioItem key={each} value={each} closeOnClick>\n                    {each}\n                  </DropdownMenuRadioItem>\n                ))}\n              </DropdownMenuRadioGroup>\n            </DropdownMenuContent>\n          </DropdownMenu>\n        </div>\n      ),\n      children: (\n        <div className=\"flex flex-col gap-4\">\n          {notes.map((note) => (\n            <div key={note.at} className=\"flex flex-col gap-1\">\n              <Text variant=\"eyebrow\">{note.at}</Text>\n              <Text>{language === \"pt\" ? note.pt : note.en}</Text>\n            </div>\n          ))}\n        </div>\n      ),\n      foot: (\n        <div className=\"flex items-center gap-2\">\n          <Input aria-label=\"Ask the coach\" placeholder=\"Ask the coach\" />\n          <Button size=\"icon\" aria-label=\"Send\">\n            <ArrowUpIcon />\n          </Button>\n        </div>\n      ),\n    }}\n  >\n    <div className=\"flex max-w-xl flex-col gap-1\">\n      <Text variant=\"eyebrow\">Lesson 3 of 8</Text>\n      <PageHeaderTitle level={2} size=\"heading\">Reading the waves</PageHeaderTitle>\n    </div>\n    <Text>\n      Before standing up, a surfer learns to read the sea: where the peak forms, which way the wave breaks and when\n      the next set comes. Today we sit on the sand at Ericeira for ten minutes before going in.\n    </Text>\n    <Text>Watch three sets. Count the waves in each and where they break. The coach notes beside follow the video.</Text>\n    <div>\n      <Button variant=\"secondary\">\n        <PlayIcon />\n        Play the video\n      </Button>\n    </div>\n  </AppShell>\n</StripBox>"
    },
    {
+    "name": "Half: a scan beside its record",
+    "code": "import { ExternalLinkIcon, AsteriskIcon, TrashIcon, UploadIcon } from \"@/components/icons\"\nimport { AppShell } from \"@/components/ui/app-shell\"\nimport { Button } from \"@/components/ui/button\"\nimport { DataTable } from \"@/components/ui/data-table\"\nimport { DocumentViewer } from \"@/components/ui/document-viewer\"\nimport { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from \"@/components/ui/description-list\"\n\n<StripBox>\n  <AppShell\n    id=\"mare-invoice-demo\"\n    brand={{ name: \"Maré\", logo: <AsteriskIcon /> }}\n    nav={[\"Today\", \"Invoices\", \"Payouts\", \"Schools\"].map((label) => ({ label, active: label === \"Invoices\" }))}\n    settings={{ label: \"Settings\" }}\n    breadcrumb={<SimpleTrail section=\"Invoices\" page=\"AP-2026-118\" />}\n    contentAlign=\"top\"\n    aside={{\n      title: \"Scan\",\n      width: \"half\",\n      children: (\n        <DocumentViewer\n          pages={scanPages}\n          tools={\n            <>\n              <Button variant=\"ghost\" size=\"icon\" aria-label=\"Replace the scan\">\n                <UploadIcon />\n              </Button>\n              <Button variant=\"ghost\" size=\"icon\" aria-label=\"Open in a new tab\">\n                <ExternalLinkIcon />\n              </Button>\n              <Button variant=\"ghost\" size=\"icon\" aria-label=\"Remove the scan\">\n                <TrashIcon />\n              </Button>\n            </>\n          }\n        />\n      ),\n    }}\n  >\n    <div className=\"flex flex-col gap-6\">\n      <DescriptionList layout=\"columns\">\n        <DescriptionItem>\n          <DescriptionTerm>Supplier</DescriptionTerm>\n          <DescriptionDetails>Atlântico Pranchas</DescriptionDetails>\n        </DescriptionItem>\n        <DescriptionItem>\n          <DescriptionTerm>Date</DescriptionTerm>\n          <DescriptionDetails>3 Nov 2026</DescriptionDetails>\n        </DescriptionItem>\n      </DescriptionList>\n      <DataTable\n        columns={invoiceColumns}\n        data={invoiceLines}\n        getRowId={(line) => line.id}\n        toolbar=\"none\"\n        pagination={false}\n        totals={[\n          { kind: \"subtotal\", label: \"Lines\", values: { total: money.format(2432) } },\n          { kind: \"subtotal\", label: \"VAT 23%\", values: { total: money.format(559.36) } },\n          { kind: \"total\", label: \"Grand total\", values: { total: money.format(2991.36) } },\n        ]}\n      />\n    </div>\n  </AppShell>\n</StripBox>"
+   },
+   {
     "name": "Foot: account and theme",
     "code": "import { AsteriskIcon, CircleUserIcon, MoonIcon, SunIcon } from \"@/components/icons\"\nimport { AppShell } from \"@/components/ui/app-shell\"\nimport { Text } from \"@/components/ui/text\"\n\n<StripBox>\n  <AppShell\n    id=\"mare-foot-demo\"\n    brand={{ name: \"Maré\", logo: <AsteriskIcon /> }}\n    nav={plainNav(\"Bookings\")}\n    foot={[\n      {\n        label: account.name,\n        icon: CircleUserIcon,\n        menu: account.menu,\n        action: night\n          ? { label: \"Switch to Day\", icon: SunIcon, onClick: () => setNight(false) }\n          : { label: \"Switch to Night\", icon: MoonIcon, onClick: () => setNight(true) },\n      },\n    ]}\n    breadcrumb={<SimpleTrail section=\"Bookings\" page=\"Overview\" />}\n  >\n    <Text>The account row opens its menu. Its end icon switches Day and Night. On a phone the row shows its icon only.</Text>\n  </AppShell>\n</StripBox>"
    },
@@ -114,10 +160,6 @@
    {
     "name": "Labels: the shell in European Portuguese",
     "code": "import { AsteriskIcon, BarChartIcon, BookOpenIcon, HomeIcon, MessagesIcon, SettingsIcon } from \"@/components/icons\"\nimport { AppShell } from \"@/components/ui/app-shell\"\nimport { Text } from \"@/components/ui/text\"\n\n<StripBox>\n  <AppShell\n    id=\"mare-labels-demo\"\n    foldable\n    labels={portuguese}\n    navLabel=\"Principal\"\n    brand={{ name: \"Maré\", logo: <AsteriskIcon /> }}\n    nav={[\n      { label: \"Hoje\", icon: HomeIcon },\n      { label: \"Aulas\", icon: BookOpenIcon, active: true },\n      { label: \"Progresso\", icon: BarChartIcon },\n      { label: \"Mensagens\", icon: MessagesIcon },\n    ]}\n    settings={{ label: \"Definições\", icon: SettingsIcon }}\n    breadcrumb={<SimpleTrail section=\"Aulas\" page=\"Ler as ondas\" />}\n    phoneLayout={{ layout: \"dock\" }}\n  >\n    <Text className=\"max-w-xl\">\n      Every word the shell shows or reads out comes from labels: Pesquisar opens the search, the toggle reads\n      Recolher barra lateral, and on a phone Menu opens the sidebar.\n    </Text>\n  </AppShell>\n</StripBox>"
-   },
-   {
-    "name": "Half: a scan beside its record",
-    "code": "import { ExternalLinkIcon, AsteriskIcon, TrashIcon, UploadIcon } from \"@/components/icons\"\nimport { AppShell } from \"@/components/ui/app-shell\"\nimport { Button } from \"@/components/ui/button\"\nimport { DataTable } from \"@/components/ui/data-table\"\nimport { DocumentViewer } from \"@/components/ui/document-viewer\"\nimport { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from \"@/components/ui/description-list\"\n\n<StripBox>\n  <AppShell\n    id=\"mare-invoice-demo\"\n    brand={{ name: \"Maré\", logo: <AsteriskIcon /> }}\n    nav={[\"Today\", \"Invoices\", \"Payouts\", \"Schools\"].map((label) => ({ label, active: label === \"Invoices\" }))}\n    settings={{ label: \"Settings\" }}\n    breadcrumb={<SimpleTrail section=\"Invoices\" page=\"AP-2026-118\" />}\n    contentAlign=\"top\"\n    aside={{\n      title: \"Scan\",\n      width: \"half\",\n      children: (\n        <DocumentViewer\n          pages={scanPages}\n          tools={\n            <>\n              <Button variant=\"ghost\" size=\"icon\" aria-label=\"Replace the scan\">\n                <UploadIcon />\n              </Button>\n              <Button variant=\"ghost\" size=\"icon\" aria-label=\"Open in a new tab\">\n                <ExternalLinkIcon />\n              </Button>\n              <Button variant=\"ghost\" size=\"icon\" aria-label=\"Remove the scan\">\n                <TrashIcon />\n              </Button>\n            </>\n          }\n        />\n      ),\n    }}\n  >\n    <div className=\"flex flex-col gap-6\">\n      <DescriptionList layout=\"columns\">\n        <DescriptionItem>\n          <DescriptionTerm>Supplier</DescriptionTerm>\n          <DescriptionDetails>Atlântico Pranchas</DescriptionDetails>\n        </DescriptionItem>\n        <DescriptionItem>\n          <DescriptionTerm>Date</DescriptionTerm>\n          <DescriptionDetails>3 Nov 2026</DescriptionDetails>\n        </DescriptionItem>\n      </DescriptionList>\n      <DataTable\n        columns={invoiceColumns}\n        data={invoiceLines}\n        getRowId={(line) => line.id}\n        toolbar=\"none\"\n        pagination={false}\n        totals={[\n          { kind: \"subtotal\", label: \"Lines\", values: { total: money.format(2432) } },\n          { kind: \"subtotal\", label: \"VAT 23%\", values: { total: money.format(559.36) } },\n          { kind: \"total\", label: \"Grand total\", values: { total: money.format(2991.36) } },\n        ]}\n      />\n    </div>\n  </AppShell>\n</StripBox>"
    }
   ]
  },
@@ -282,47 +324,6 @@
    }
   ]
  },
- "button-group": {
-  "known": true,
-  "examples": [
-   {
-    "name": "Default",
-    "code": "import { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\n\n<ButtonGroup>\n  <Button variant=\"outline\">Beginner</Button>\n  <Button variant=\"outline\">Improver</Button>\n  <Button variant=\"outline\">Private</Button>\n</ButtonGroup>"
-   },
-   {
-    "name": "Tray, for a site header",
-    "code": "import { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\n\n<ButtonGroup look=\"tray\" aria-label=\"Main\">\n  <Button variant=\"ghost\" size=\"lg\">\n    FAQ\n  </Button>\n  <Button variant=\"outline\" size=\"lg\">\n    Get in touch\n  </Button>\n</ButtonGroup>"
-   },
-   {
-    "name": "Icons",
-    "code": "import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from \"@/components/site-icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\n\n<ButtonGroup aria-label=\"Text alignment\">\n  <Button variant=\"outline\" size=\"icon\" aria-label=\"Align left\">\n    <AlignLeftIcon />\n  </Button>\n  <Button variant=\"outline\" size=\"icon\" aria-label=\"Align centre\">\n    <AlignCenterIcon />\n  </Button>\n  <Button variant=\"outline\" size=\"icon\" aria-label=\"Align right\">\n    <AlignRightIcon />\n  </Button>\n</ButtonGroup>"
-   },
-   {
-    "name": "Small",
-    "code": "import { ArrowLeftIcon, ArrowRightIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\n\n<ButtonGroup aria-label=\"Pages\">\n  <Button variant=\"outline\" size=\"sm\">\n    <ArrowLeftIcon data-icon=\"inline-start\" />\n    Previous\n  </Button>\n  <Button variant=\"outline\" size=\"sm\">\n    1\n  </Button>\n  <Button variant=\"outline\" size=\"sm\">\n    2\n  </Button>\n  <Button variant=\"outline\" size=\"sm\">\n    3\n  </Button>\n  <Button variant=\"outline\" size=\"sm\">\n    Next\n    <ArrowRightIcon data-icon=\"inline-end\" />\n  </Button>\n</ButtonGroup>"
-   },
-   {
-    "name": "Split, with a menu",
-    "code": "import { ChevronDownIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from \"@/components/ui/dropdown-menu\"\n\n<ButtonGroup>\n  <Button variant=\"outline\">Publish</Button>\n  <DropdownMenu>\n    <DropdownMenuTrigger\n      render={\n        <Button variant=\"outline\" size=\"icon\" aria-label=\"More publish options\" />\n      }\n    >\n      <ChevronDownIcon />\n    </DropdownMenuTrigger>\n    <DropdownMenuContent align=\"end\">\n      <DropdownMenuItem>Publish as Maré 2.4</DropdownMenuItem>\n      <DropdownMenuItem>Save as draft</DropdownMenuItem>\n      <DropdownMenuItem variant=\"destructive\">Discard changes</DropdownMenuItem>\n    </DropdownMenuContent>\n  </DropdownMenu>\n</ButtonGroup>"
-   },
-   {
-    "name": "With a separator",
-    "code": "import { ChevronDownIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup, ButtonGroupSeparator } from \"@/components/ui/button-group\"\n\n<ButtonGroup>\n  <Button variant=\"secondary\">Export bookings</Button>\n  <ButtonGroupSeparator />\n  <Button variant=\"secondary\" size=\"icon\" aria-label=\"More export options\">\n    <ChevronDownIcon />\n  </Button>\n</ButtonGroup>"
-   },
-   {
-    "name": "With text and an input",
-    "code": "import { Button } from \"@/components/ui/button\"\nimport { ButtonGroup, ButtonGroupText } from \"@/components/ui/button-group\"\nimport { Input } from \"@/components/ui/input\"\n\n<ButtonGroup>\n  <ButtonGroupText>€</ButtonGroupText>\n  <Input aria-label=\"Refund amount\" defaultValue=\"45.00\" />\n  <Button variant=\"outline\">Refund</Button>\n</ButtonGroup>"
-   },
-   {
-    "name": "Vertical",
-    "code": "import { MinusIcon, PlusIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\n\n<ButtonGroup orientation=\"vertical\" aria-label=\"Zoom\" className=\"h-fit\">\n  <Button variant=\"outline\" size=\"icon\" aria-label=\"Zoom in\">\n    <PlusIcon />\n  </Button>\n  <Button variant=\"outline\" size=\"icon\" aria-label=\"Zoom out\">\n    <MinusIcon />\n  </Button>\n</ButtonGroup>"
-   },
-   {
-    "name": "Disabled",
-    "code": "import { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\n\n<ButtonGroup>\n  <Button variant=\"outline\" disabled>\n    Web\n  </Button>\n  <Button variant=\"outline\" disabled>\n    iOS\n  </Button>\n</ButtonGroup>"
-   }
-  ]
- },
  "button": {
   "known": true,
   "examples": [
@@ -361,6 +362,47 @@
    {
     "name": "Disabled",
     "code": "import { Button } from \"@/components/ui/button\"\n\n<Button disabled>Primary</Button>\n<Button variant=\"secondary\" disabled>Secondary</Button>\n<Button variant=\"outline\" disabled>Outline</Button>\n<Button variant=\"ghost\" disabled>Ghost</Button>\n<Button variant=\"destructive\" disabled>Destructive</Button>"
+   }
+  ]
+ },
+ "button-group": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Default",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\n\n<ButtonGroup>\n  <Button variant=\"outline\">Beginner</Button>\n  <Button variant=\"outline\">Improver</Button>\n  <Button variant=\"outline\">Private</Button>\n</ButtonGroup>"
+   },
+   {
+    "name": "Tray, for a site header",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\n\n<ButtonGroup look=\"tray\" aria-label=\"Main\">\n  <Button variant=\"ghost\" size=\"lg\">\n    FAQ\n  </Button>\n  <Button variant=\"outline\" size=\"lg\">\n    Get in touch\n  </Button>\n</ButtonGroup>"
+   },
+   {
+    "name": "Icons",
+    "code": "import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from \"@/components/site-icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\n\n<ButtonGroup aria-label=\"Text alignment\">\n  <Button variant=\"outline\" size=\"icon\" aria-label=\"Align left\">\n    <AlignLeftIcon />\n  </Button>\n  <Button variant=\"outline\" size=\"icon\" aria-label=\"Align centre\">\n    <AlignCenterIcon />\n  </Button>\n  <Button variant=\"outline\" size=\"icon\" aria-label=\"Align right\">\n    <AlignRightIcon />\n  </Button>\n</ButtonGroup>"
+   },
+   {
+    "name": "Small",
+    "code": "import { ArrowLeftIcon, ArrowRightIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\n\n<ButtonGroup aria-label=\"Pages\">\n  <Button variant=\"outline\" size=\"sm\">\n    <ArrowLeftIcon data-icon=\"inline-start\" />\n    Previous\n  </Button>\n  <Button variant=\"outline\" size=\"sm\">\n    1\n  </Button>\n  <Button variant=\"outline\" size=\"sm\">\n    2\n  </Button>\n  <Button variant=\"outline\" size=\"sm\">\n    3\n  </Button>\n  <Button variant=\"outline\" size=\"sm\">\n    Next\n    <ArrowRightIcon data-icon=\"inline-end\" />\n  </Button>\n</ButtonGroup>"
+   },
+   {
+    "name": "Split, with a menu",
+    "code": "import { ChevronDownIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from \"@/components/ui/dropdown-menu\"\n\n<ButtonGroup>\n  <Button variant=\"outline\">Publish</Button>\n  <DropdownMenu>\n    <DropdownMenuTrigger\n      render={\n        <Button variant=\"outline\" size=\"icon\" aria-label=\"More publish options\" />\n      }\n    >\n      <ChevronDownIcon />\n    </DropdownMenuTrigger>\n    <DropdownMenuContent align=\"end\">\n      <DropdownMenuItem>Publish as Maré 2.4</DropdownMenuItem>\n      <DropdownMenuItem>Save as draft</DropdownMenuItem>\n      <DropdownMenuItem variant=\"destructive\">Discard changes</DropdownMenuItem>\n    </DropdownMenuContent>\n  </DropdownMenu>\n</ButtonGroup>"
+   },
+   {
+    "name": "With a separator",
+    "code": "import { ChevronDownIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup, ButtonGroupSeparator } from \"@/components/ui/button-group\"\n\n<ButtonGroup>\n  <Button variant=\"secondary\">Export bookings</Button>\n  <ButtonGroupSeparator />\n  <Button variant=\"secondary\" size=\"icon\" aria-label=\"More export options\">\n    <ChevronDownIcon />\n  </Button>\n</ButtonGroup>"
+   },
+   {
+    "name": "With text and an input",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { ButtonGroup, ButtonGroupText } from \"@/components/ui/button-group\"\nimport { Input } from \"@/components/ui/input\"\n\n<ButtonGroup>\n  <ButtonGroupText>€</ButtonGroupText>\n  <Input aria-label=\"Refund amount\" defaultValue=\"45.00\" />\n  <Button variant=\"outline\">Refund</Button>\n</ButtonGroup>"
+   },
+   {
+    "name": "Vertical",
+    "code": "import { MinusIcon, PlusIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\n\n<ButtonGroup orientation=\"vertical\" aria-label=\"Zoom\" className=\"h-fit\">\n  <Button variant=\"outline\" size=\"icon\" aria-label=\"Zoom in\">\n    <PlusIcon />\n  </Button>\n  <Button variant=\"outline\" size=\"icon\" aria-label=\"Zoom out\">\n    <MinusIcon />\n  </Button>\n</ButtonGroup>"
+   },
+   {
+    "name": "Disabled",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\n\n<ButtonGroup>\n  <Button variant=\"outline\" disabled>\n    Web\n  </Button>\n  <Button variant=\"outline\" disabled>\n    iOS\n  </Button>\n</ButtonGroup>"
    }
   ]
  },
@@ -661,6 +703,41 @@
    }
   ]
  },
+ "corner-fold": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Left and right pages, D folds the right",
+    "code": "\n\n<div className=\"flex gap-3 rounded-lg bg-(--corner-fold-backdrop) p-3 [--corner-fold-backdrop:color-mix(in_oklab,var(--muted)_60%,var(--background))] dark:[--corner-fold-backdrop:var(--background)]\">\n  {sheet(\"left\", left, setLeft, 8)}\n  {sheet(\"right\", right, setRight, 9)}\n</div>"
+   },
+   {
+    "name": "The mark",
+    "code": "import { CornerFoldMark } from \"@/components/ui/corner-fold\"\n\n<div className=\"flex items-center gap-3 text-sm\">\n  <CornerFoldMark className=\"size-2.5\" />\n  <CornerFoldMark />\n  <CornerFoldMark className=\"size-3.5\" />\n</div>"
+   }
+  ]
+ },
+ "course-frame": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Without a sidebar",
+    "code": "import { ChapterBlock } from \"@/components/blocks/chapter\"\n\n<Box><ChapterBlock /></Box>"
+   },
+   {
+    "name": "With a sidebar",
+    "code": "import { ChapterBlock } from \"@/components/blocks/chapter\"\n\n<Box><ChapterBlock state=\"sidebar\" /></Box>"
+   }
+  ]
+ },
+ "course-outline": {
+  "known": true,
+  "examples": [
+   {
+    "name": "A chapter's lessons",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { CourseOutline } from \"@/components/ui/course-outline\"\n\n<Brand>\n  <CourseOutline\n    items={[\n      { id: \"3.1\", number: \"3.1\", title: \"What a wave is\", meta: \"10 min\", status: \"done\" },\n      { id: \"3.2\", number: \"3.2\", title: \"Where the peak breaks\", status: \"current\", progress: 40, end: <Button size=\"sm\">Continue</Button> },\n      { id: \"3.3\", number: \"3.3\", title: \"Rips and currents\", meta: \"10 min\", status: \"next\" },\n    ]}\n  />\n</Brand>"
+   }
+  ]
+ },
  "data-table": {
   "known": true,
   "examples": [
@@ -791,12 +868,12 @@
   "known": true,
   "examples": [
    {
-    "name": "Marks: two lines that differ",
-    "code": "import { DocumentViewer } from \"@/components/ui/document-viewer\"\n\n<div className=\"h-140 w-120 max-w-full overflow-y-auto rounded-xl border bg-sheet px-6 pb-6\">\n  <DocumentViewer\n    pages={pages}\n    marks={marks}\n    activeMark={active}\n    onMarkSelect={(id) => setActive((current) => (current === id ? null : id))}\n  />\n</div>"
-   },
-   {
     "name": "A scanned invoice, with its file tools",
     "code": "import { ExternalLinkIcon, UploadIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { DocumentViewer } from \"@/components/ui/document-viewer\"\n\n<div className=\"h-140 w-120 max-w-full overflow-y-auto rounded-xl border bg-sheet px-6 pb-6\">\n  <DocumentViewer\n    pages={pages}\n    name=\"atlantico-pranchas-invoice-AP-2026-118.pdf\"\n    tools={\n      <>\n        <Button variant=\"ghost\" size=\"icon\" aria-label=\"Replace the scan\">\n          <UploadIcon />\n        </Button>\n        <Button variant=\"ghost\" size=\"icon\" aria-label=\"Open in a new tab\">\n          <ExternalLinkIcon />\n        </Button>\n      </>\n    }\n  />\n</div>"
+   },
+   {
+    "name": "Marks: two lines that differ",
+    "code": "import { DocumentViewer } from \"@/components/ui/document-viewer\"\n\n<div className=\"h-140 w-120 max-w-full overflow-y-auto rounded-xl border bg-sheet px-6 pb-6\">\n  <DocumentViewer\n    pages={pages}\n    marks={marks}\n    activeMark={active}\n    onMarkSelect={(id) => setActive((current) => (current === id ? null : id))}\n  />\n</div>"
    }
   ]
  },
@@ -875,6 +952,15 @@
    }
   ]
  },
+ "exam-part": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Done, current, locked",
+    "code": "import { ExamPart } from \"@/components/ui/exam-part\"\n\n<Brand className=\"flex flex-col gap-10\">\n  <ExamPart n={1} of={3} title=\"Listening\" state=\"done\" line=\"Handed in · 10 of 10 answered\" />\n  <ExamPart\n    n={2}\n    of={3}\n    title=\"Reading\"\n    state=\"current\"\n    passage={{\n      title: \"The beach in winter\",\n      description: \"Read the text, then answer 1 to 6.\",\n      paragraphs: [\"At low tide a sand bar forms about eighty metres out, and the waves break there first before reforming closer in.\"],\n    }}\n  />\n  <ExamPart n={3} of={3} title=\"Writing\" state=\"locked\" line=\"2 tasks · opens when you hand in Reading\" />\n</Brand>"
+   }
+  ]
+ },
  "field": {
   "known": true,
   "examples": [
@@ -943,6 +1029,32 @@
    {
     "name": "No filters yet",
     "code": "import { FilterAdd, FilterBar, FilterOptions } from \"@/components/ui/filter-bar\"\n\n<FilterBar aria-label=\"Filters for schools\">\n  <FilterAdd>\n    <FilterOptions field=\"Place\" options={[\"Ericeira\", \"Peniche\"]} selected={[]} onToggle={() => {}} />\n  </FilterAdd>\n</FilterBar>"
+   }
+  ]
+ },
+ "flashcard": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Word, then meaning",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { Flashcard } from \"@/components/ui/flashcard\"\n\n<Brand className=\"flex max-w-80 flex-col gap-8\">\n  <Flashcard\n    term=\"a maré\"\n    detail=\"noun, feminine\"\n    meaning=\"the tide\"\n    example={{ text: \"A maré está a subir.\", translation: \"The tide is coming in.\" }}\n    revealed={revealed}\n    onListen={() => {}}\n  />\n  <Button variant=\"outline\" onClick={() => setRevealed((v) => !v)}>{revealed ? \"Hide meaning\" : \"Show meaning\"}</Button>\n</Brand>"
+   }
+  ]
+ },
+ "forms-table": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Wide: every tense",
+    "code": "import { FormsTable } from \"@/components/ui/forms-table\"\n\n<Brand><FormsTable label=\"remar\" persons={persons} sets={sets} stem=\"rem\" onListen={() => {}} /></Brand>"
+   },
+   {
+    "name": "Narrow: one tense at a time",
+    "code": "import { FormsTable } from \"@/components/ui/forms-table\"\n\n<Brand className=\"max-w-90\"><FormsTable label=\"remar\" persons={persons} sets={sets} stem=\"rem\" onListen={() => {}} /></Brand>"
+   },
+   {
+    "name": "Narrow, six tenses: the switch scrolls",
+    "code": "import { FormsTable } from \"@/components/ui/forms-table\"\n\n<Brand className=\"max-w-90\">\n  <FormsTable\n    label=\"remar\"\n    persons={persons}\n    sets={[...sets, { name: \"Imperfect\", forms: [\"remava\", \"remavas\", \"remava\", \"remávamos\", \"remáveis\", \"remavam\"] }, { name: \"Conditional\", forms: [\"remaria\", \"remarias\", \"remaria\", \"remaríamos\", \"remaríeis\", \"remariam\"] }, { name: \"Subjunctive\", forms: [\"reme\", \"remes\", \"reme\", \"rememos\", \"remeis\", \"remem\"] }]}\n    stem=\"rem\"\n    onListen={() => {}}\n  />\n</Brand>"
    }
   ]
  },
@@ -1027,6 +1139,35 @@
    }
   ]
  },
+ "input": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Default",
+    "code": "import { Input } from \"@/components/ui/input\"\n\n<Input aria-label=\"Token name\" placeholder=\"sea/button-hover\" className=\"w-80\" />\n<Input aria-label=\"Token value\" defaultValue=\"#1F6F8B\" className=\"w-80\" />"
+   },
+   {
+    "name": "With a label",
+    "code": "import { Field, FieldDescription, FieldLabel } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\n\n<Field className=\"w-80\">\n  <FieldLabel htmlFor=\"input-piece\">School</FieldLabel>\n  <Input id=\"input-piece\" placeholder=\"Maré Peniche\" />\n  <FieldDescription>The name shown in the app.</FieldDescription>\n</Field>"
+   },
+   {
+    "name": "Types",
+    "code": "import { Input } from \"@/components/ui/input\"\n\n{/* One column at the other rows' width, so the tile keeps its margins. */}\n<div className=\"flex w-80 max-w-full flex-col gap-3\">\n  <Input aria-label=\"Search lessons\" type=\"search\" placeholder=\"Search lessons\" />\n  <DateField />\n  <FilePicker />\n</div>"
+   },
+   {
+    "name": "With a button",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\n\n<div className=\"flex w-80 gap-2\">\n  <Input aria-label=\"Release tag\" placeholder=\"Maré 2.4\" />\n  <Button>Tag</Button>\n</div>"
+   },
+   {
+    "name": "Disabled",
+    "code": "import { Input } from \"@/components/ui/input\"\n\n<Input aria-label=\"Token name, disabled\" defaultValue=\"sea/button-hover\" className=\"w-80\" disabled />"
+   },
+   {
+    "name": "Invalid",
+    "code": "import { Input } from \"@/components/ui/input\"\n\n<Input aria-label=\"Token value, invalid\" defaultValue=\"#1F6F8\" aria-invalid=\"true\" className=\"w-80\" />"
+   }
+  ]
+ },
  "input-group": {
   "known": true,
   "examples": [
@@ -1081,35 +1222,6 @@
    }
   ]
  },
- "input": {
-  "known": true,
-  "examples": [
-   {
-    "name": "Default",
-    "code": "import { Input } from \"@/components/ui/input\"\n\n<Input aria-label=\"Token name\" placeholder=\"sea/button-hover\" className=\"w-80\" />\n<Input aria-label=\"Token value\" defaultValue=\"#1F6F8B\" className=\"w-80\" />"
-   },
-   {
-    "name": "With a label",
-    "code": "import { Field, FieldDescription, FieldLabel } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\n\n<Field className=\"w-80\">\n  <FieldLabel htmlFor=\"input-piece\">School</FieldLabel>\n  <Input id=\"input-piece\" placeholder=\"Maré Peniche\" />\n  <FieldDescription>The name shown in the app.</FieldDescription>\n</Field>"
-   },
-   {
-    "name": "Types",
-    "code": "import { Input } from \"@/components/ui/input\"\n\n{/* One column at the other rows' width, so the tile keeps its margins. */}\n<div className=\"flex w-80 max-w-full flex-col gap-3\">\n  <Input aria-label=\"Search lessons\" type=\"search\" placeholder=\"Search lessons\" />\n  <DateField />\n  <FilePicker />\n</div>"
-   },
-   {
-    "name": "With a button",
-    "code": "import { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\n\n<div className=\"flex w-80 gap-2\">\n  <Input aria-label=\"Release tag\" placeholder=\"Maré 2.4\" />\n  <Button>Tag</Button>\n</div>"
-   },
-   {
-    "name": "Disabled",
-    "code": "import { Input } from \"@/components/ui/input\"\n\n<Input aria-label=\"Token name, disabled\" defaultValue=\"sea/button-hover\" className=\"w-80\" disabled />"
-   },
-   {
-    "name": "Invalid",
-    "code": "import { Input } from \"@/components/ui/input\"\n\n<Input aria-label=\"Token value, invalid\" defaultValue=\"#1F6F8\" aria-invalid=\"true\" className=\"w-80\" />"
-   }
-  ]
- },
  "inspector": {
   "known": true,
   "examples": [
@@ -1124,6 +1236,27 @@
    {
     "name": "Stacked, for a narrow panel",
     "code": "\n\n<div className=\"w-64\">\n  <Slot layout=\"stacked\" />\n</div>"
+   }
+  ]
+ },
+ "intro-card": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Page: figures on the picture, key points",
+    "code": "import { CardContent } from \"@/components/ui/card\"\nimport { IntroCard, IntroCardFloat } from \"@/components/ui/intro-card\"\nimport { StatRow } from \"@/components/ui/stat-row\"\n\n<Brand className=\"max-w-170\">\n  <IntroCard\n    titleAs=\"h2\"\n    eyebrow=\"Lesson 3.3 · Chapter 3\"\n    title=\"Where the peak breaks\"\n    description=\"Find the spot where each wave breaks first, so you catch it instead of being caught by it.\"\n    aside={\n      <IntroCardFloat>\n        <CardContent><StatRow items={lessonFigures} /></CardContent>\n      </IntroCardFloat>\n    }\n    points={[\n      { title: \"Read the water\", text: \"Spot the peak from the beach before you paddle out.\" },\n      { title: \"Pick your place\", text: \"Line up two marks on land and sit just wide of them.\" },\n    ]}\n  />\n</Brand>"
+   },
+   {
+    "name": "Page: actions",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { IntroCard } from \"@/components/ui/intro-card\"\n\n<Brand className=\"max-w-170\">\n  <IntroCard\n    titleAs=\"h2\"\n    eyebrow=\"Chapter 3 of 6\"\n    title=\"Reading the waves\"\n    description=\"Where waves break, when they come, and which water to stay out of.\"\n    actions={<><Button>Continue lesson 3.3</Button><Button variant=\"outline\">Practise</Button></>}\n  />\n</Brand>"
+   },
+   {
+    "name": "Page without a picture: points and actions",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { IntroCard } from \"@/components/ui/intro-card\"\n\n<Brand className=\"max-w-170\">\n  <IntroCard\n    titleAs=\"h2\"\n    media={false}\n    eyebrow=\"Lesson 2.1 · Chapter 2\"\n    title=\"At the beach\"\n    description=\"Ask the time, say where you are going and read the tide.\"\n    points={[\n      { title: \"Que horas são?\", lang: \"pt-PT\", text: \"Ask the time and answer it.\" },\n      { title: \"Vou à praia\", lang: \"pt-PT\", text: \"Say where you are going.\" },\n    ]}\n    actions={<Button>Start the lesson</Button>}\n  />\n</Brand>"
+   },
+   {
+    "name": "Card: the earlier look",
+    "code": "import { WavesIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { IntroCard } from \"@/components/ui/intro-card\"\n\n<Brand className=\"max-w-200\">\n  <IntroCard\n    look=\"card\"\n    titleAs=\"h2\"\n    icon={<WavesIcon />}\n    eyebrow=\"Chapter 3 of 6\"\n    title=\"Reading the waves\"\n    description=\"Where waves break, when they come, and which water to stay out of.\"\n    actions={<Button>Continue lesson 3.3</Button>}\n  />\n</Brand>"
    }
   ]
  },
@@ -1206,139 +1339,6 @@
    }
   ]
  },
- "learning": {
-  "known": true,
-  "examples": [
-   {
-    "name": "Without a sidebar",
-    "code": "import { ChapterBlock } from \"@/components/blocks/chapter\"\n\n<Box><ChapterBlock /></Box>"
-   },
-   {
-    "name": "With a sidebar",
-    "code": "import { ChapterBlock } from \"@/components/blocks/chapter\"\n\n<Box><ChapterBlock state=\"sidebar\" /></Box>"
-   },
-   {
-    "name": "Page: figures on the picture, key points",
-    "code": "import { CardContent } from \"@/components/ui/card\"\nimport { IntroCard, IntroCardFloat } from \"@/components/ui/intro-card\"\nimport { StatRow } from \"@/components/ui/stat-row\"\n\n<Brand className=\"max-w-170\">\n  <IntroCard\n    titleAs=\"h2\"\n    eyebrow=\"Lesson 3.3 · Chapter 3\"\n    title=\"Where the peak breaks\"\n    description=\"Find the spot where each wave breaks first, so you catch it instead of being caught by it.\"\n    aside={\n      <IntroCardFloat>\n        <CardContent><StatRow items={lessonFigures} /></CardContent>\n      </IntroCardFloat>\n    }\n    points={[\n      { title: \"Read the water\", text: \"Spot the peak from the beach before you paddle out.\" },\n      { title: \"Pick your place\", text: \"Line up two marks on land and sit just wide of them.\" },\n    ]}\n  />\n</Brand>"
-   },
-   {
-    "name": "Page: actions",
-    "code": "import { Button } from \"@/components/ui/button\"\nimport { IntroCard } from \"@/components/ui/intro-card\"\n\n<Brand className=\"max-w-170\">\n  <IntroCard\n    titleAs=\"h2\"\n    eyebrow=\"Chapter 3 of 6\"\n    title=\"Reading the waves\"\n    description=\"Where waves break, when they come, and which water to stay out of.\"\n    actions={<><Button>Continue lesson 3.3</Button><Button variant=\"outline\">Practise</Button></>}\n  />\n</Brand>"
-   },
-   {
-    "name": "Page without a picture: points and actions",
-    "code": "import { Button } from \"@/components/ui/button\"\nimport { IntroCard } from \"@/components/ui/intro-card\"\n\n<Brand className=\"max-w-170\">\n  <IntroCard\n    titleAs=\"h2\"\n    media={false}\n    eyebrow=\"Lesson 2.1 · Chapter 2\"\n    title=\"At the beach\"\n    description=\"Ask the time, say where you are going and read the tide.\"\n    points={[\n      { title: \"Que horas são?\", lang: \"pt-PT\", text: \"Ask the time and answer it.\" },\n      { title: \"Vou à praia\", lang: \"pt-PT\", text: \"Say where you are going.\" },\n    ]}\n    actions={<Button>Start the lesson</Button>}\n  />\n</Brand>"
-   },
-   {
-    "name": "Card: the earlier look",
-    "code": "import { WavesIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { IntroCard } from \"@/components/ui/intro-card\"\n\n<Brand className=\"max-w-200\">\n  <IntroCard\n    look=\"card\"\n    titleAs=\"h2\"\n    icon={<WavesIcon />}\n    eyebrow=\"Chapter 3 of 6\"\n    title=\"Reading the waves\"\n    description=\"Where waves break, when they come, and which water to stay out of.\"\n    actions={<Button>Continue lesson 3.3</Button>}\n  />\n</Brand>"
-   },
-   {
-    "name": "Info, warning, success, destructive",
-    "code": "import { Note } from \"@/components/ui/note\"\n\n<Brand className=\"flex flex-col gap-4\">\n  <Note kind=\"info\" title=\"Good to know\">Peaks move with the tide. A spot that works at low tide can be empty two hours later.</Note>\n  <Note kind=\"warning\" title=\"Watch out\">Never sit right on the peak in your first weeks. That is where the lip lands.</Note>\n  <Note kind=\"success\" title=\"You have this\">Three clean pop ups in a row. Try the white water next.</Note>\n  <Note kind=\"destructive\" title=\"Stay out\">Red flag today: the rip by the rocks is running.</Note>\n</Brand>"
-   },
-   {
-    "name": "Wide, as a cover",
-    "code": "import { Scene } from \"@/components/ui/scene\"\n\n<Brand className=\"max-w-170\"><Scene seed=\"Where the peak breaks\" className=\"aspect-[2/1] rounded-2xl\" /></Brand>"
-   },
-   {
-    "name": "Each seed draws its own",
-    "code": "import { Scene } from \"@/components/ui/scene\"\n\n<Brand className=\"grid max-w-170 grid-cols-3 gap-3\">\n  {[\"Safety first\", \"Your board\", \"Reading the waves\"].map((seed) => <Scene key={seed} seed={seed} className=\"aspect-square rounded-xl\" />)}\n</Brand>"
-   },
-   {
-    "name": "Plain, inside a card",
-    "code": "import { StatRow } from \"@/components/ui/stat-row\"\n\n<Brand className=\"max-w-64\"><StatRow items={lessonFigures} /></Brand>"
-   },
-   {
-    "name": "Framed",
-    "code": "import { StatRow } from \"@/components/ui/stat-row\"\n\n<Brand><StatRow look=\"framed\" items={[{ value: \"75%\", label: \"right\" }, { value: \"4 min\", label: \"taken\" }, { value: \"3\", label: \"words learnt\" }, { value: \"4 days\", label: \"in a row\" }]} /></Brand>"
-   },
-   {
-    "name": "Practice: dashes, upcoming shown",
-    "code": "import { CircleHelpIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { Question, QuestionFeedback, QuestionGap, QuestionList } from \"@/components/ui/question\"\n\n<Brand>\n  <QuestionList marks={[\"right\", \"open\", \"todo\"]} count=\"1 of 3\" sticky={false}>\n    <Question n={1} kind=\"Choose\" state=\"answered\" result=\"right\" prompt=\"Where does a wave break first?\" answer=\"The peak\">\n      <QuestionFeedback result=\"right\" title=\"Right.\">The peak is where white water first shows.</QuestionFeedback>\n    </Question>\n    <Question n={2} kind=\"Fill the gap\" state=\"open\">\n      <QuestionGap before=\"Most beaches give three to seven waves in a\" after=\".\" choices={[\"peak\", \"lull\", \"set\"]} value={choice} onValueChange={(v) => !checked && setChoice(v)} checked={checked} answer=\"set\" />\n      {checked ? (\n        <QuestionFeedback result={choice === \"set\" ? \"right\" : \"wrong\"} title={choice === \"set\" ? \"Right.\" : \"Not quite.\"}>A set is a group of bigger waves arriving together.</QuestionFeedback>\n      ) : (\n        <div className=\"flex gap-2\">\n          <Button disabled={!choice} onClick={() => setChecked(true)}>Check</Button>\n          <Button variant=\"ghost\" className=\"text-muted-foreground\"><CircleHelpIcon />Hint</Button>\n        </div>\n      )}\n    </Question>\n    <Question n={3} kind=\"Choose\" state=\"waiting\" prompt=\"Which break peaks in the same spot every time?\" />\n  </QuestionList>\n</Brand>"
-   },
-   {
-    "name": "Choose one, checked",
-    "code": "import { ArrowRightIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { Question, QuestionChoice, QuestionFeedback, QuestionList, QuestionPrompt } from \"@/components/ui/question\"\n\n<Brand>\n  <QuestionList>\n    <Question n={1} kind=\"Choose one\" state=\"open\">\n      <QuestionPrompt>When do the waves break first at low tide?</QuestionPrompt>\n      <QuestionChoice choices={[\"Right at the water's edge\", \"On the sand bar, about 80 metres out\", \"Only when the tide is rising\"]} value={0} checked answer={1} />\n      <QuestionFeedback result=\"wrong\" title=\"Not quite.\">At low tide the sand bar is close to the surface, so waves trip on it first.</QuestionFeedback>\n      <Button className=\"h-11 self-start px-5 text-[length:var(--text-touch)] leading-(--text-touch--line-height)\">Next question<ArrowRightIcon data-icon=\"inline-end\" /></Button>\n    </Question>\n  </QuestionList>\n</Brand>"
-   },
-   {
-    "name": "Exam: upcoming folded",
-    "code": "import { Question, QuestionList } from \"@/components/ui/question\"\n\n<Brand>\n  <QuestionList title=\"Reading\" value={50} count=\"3 of 6\" upcoming=\"folded\" sticky={false}>\n    <Question n={1} kind=\"Choose\" state=\"answered\" result=\"right\" prompt=\"Which way does the beach face?\" answer=\"South west\" />\n    <Question n={2} kind=\"True or false\" state=\"answered\" result=\"wrong\" prompt=\"The bar forms at high tide.\" answer=\"True\" />\n    <Question n={3} kind=\"Write it\" state=\"answered\" result=\"almost\" prompt=\"The tide is rising.\" answer=\"A mare está a subir.\" />\n    <Question n={4} kind=\"Choose\" state=\"waiting\" />\n  </QuestionList>\n</Brand>"
-   },
-   {
-    "name": "Done, current, locked",
-    "code": "import { ExamPart } from \"@/components/ui/exam-part\"\n\n<Brand className=\"flex flex-col gap-10\">\n  <ExamPart n={1} of={3} title=\"Listening\" state=\"done\" line=\"Handed in · 10 of 10 answered\" />\n  <ExamPart\n    n={2}\n    of={3}\n    title=\"Reading\"\n    state=\"current\"\n    passage={{\n      title: \"The beach in winter\",\n      description: \"Read the text, then answer 1 to 6.\",\n      paragraphs: [\"At low tide a sand bar forms about eighty metres out, and the waves break there first before reforming closer in.\"],\n    }}\n  />\n  <ExamPart n={3} of={3} title=\"Writing\" state=\"locked\" line=\"2 tasks · opens when you hand in Reading\" />\n</Brand>"
-   },
-   {
-    "name": "Scroll, with bookmarks",
-    "code": "import { TypeIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { SectionReader } from \"@/components/ui/section-reader\"\nimport { Text } from \"@/components/ui/text\"\n\n<Box className=\"h-120\"><div className=\"mx-auto max-w-160 p-6\"><SectionReader sections={readerSections} marked={marked} onMarkedChange={setMarked} tools={<Button variant=\"ghost\" size=\"icon\" aria-label=\"Text size\"><TypeIcon /></Button>} /></div></Box>"
-   },
-   {
-    "name": "Pages",
-    "code": "import { SectionReader } from \"@/components/ui/section-reader\"\nimport { Text } from \"@/components/ui/text\"\n\n<Box className=\"h-120\"><div className=\"mx-auto max-w-160 p-6\"><SectionReader sections={readerSections} defaultView=\"pages\" defaultPage={1} head={<Text variant=\"strong\">Where the peak breaks</Text>} /></div></Box>"
-   },
-   {
-    "name": "Grid",
-    "code": "import { SectionReader } from \"@/components/ui/section-reader\"\nimport { Text } from \"@/components/ui/text\"\n\n<Box className=\"h-120\"><div className=\"mx-auto max-w-200 p-6\"><SectionReader sections={readerSections} defaultView=\"grid\" defaultPage={1} read={[\"what\"]} marked={marked} head={<Text variant=\"strong\">Where the peak breaks</Text>} /></div></Box>"
-   },
-   {
-    "name": "Two across",
-    "code": "import { WordCard } from \"@/components/ui/word-card\"\n\n<Brand className=\"grid gap-3 sm:grid-cols-2\">\n  <WordCard term=\"o pico\" meaning=\"the peak, where a wave breaks first\" onListen={() => {}} />\n  <WordCard term=\"a calmaria\" meaning=\"the lull, the calm between two sets\" onListen={() => {}} />\n</Brand>"
-   },
-   {
-    "name": "Words",
-    "code": "import { WordList } from \"@/components/ui/word-list\"\n\n<Brand>\n  <WordList\n    onListen={() => {}}\n    words={[\n      { term: \"a onda\", meaning: \"the wave\", kind: \"fem.\", status: \"known\", href: \"#a-onda\" },\n      { term: \"o pico\", meaning: \"the peak\", kind: \"masc.\", status: \"learning\", href: \"#o-pico\" },\n      { term: \"remar\", meaning: \"to paddle\", kind: \"verb\", status: \"new\", href: \"#remar\" },\n    ]}\n  />\n</Brand>"
-   },
-   {
-    "name": "Sentences",
-    "code": "import { SentenceList } from \"@/components/ui/word-list\"\n\n<Brand>\n  <SentenceList onListen={() => {}} sentences={[{ text: \"A maré está a subir.\", translation: \"The tide is coming in.\" }]} />\n</Brand>"
-   },
-   {
-    "name": "Wide: every tense",
-    "code": "import { FormsTable } from \"@/components/ui/forms-table\"\n\n<Brand><FormsTable label=\"remar\" persons={persons} sets={sets} stem=\"rem\" onListen={() => {}} /></Brand>"
-   },
-   {
-    "name": "Narrow: one tense at a time",
-    "code": "import { FormsTable } from \"@/components/ui/forms-table\"\n\n<Brand className=\"max-w-90\"><FormsTable label=\"remar\" persons={persons} sets={sets} stem=\"rem\" onListen={() => {}} /></Brand>"
-   },
-   {
-    "name": "Narrow, six tenses: the switch scrolls",
-    "code": "import { FormsTable } from \"@/components/ui/forms-table\"\n\n<Brand className=\"max-w-90\">\n  <FormsTable\n    label=\"remar\"\n    persons={persons}\n    sets={[...sets, { name: \"Imperfect\", forms: [\"remava\", \"remavas\", \"remava\", \"remávamos\", \"remáveis\", \"remavam\"] }, { name: \"Conditional\", forms: [\"remaria\", \"remarias\", \"remaria\", \"remaríamos\", \"remaríeis\", \"remariam\"] }, { name: \"Subjunctive\", forms: [\"reme\", \"remes\", \"reme\", \"rememos\", \"remeis\", \"remem\"] }]}\n    stem=\"rem\"\n    onListen={() => {}}\n  />\n</Brand>"
-   },
-   {
-    "name": "A chapter's lessons",
-    "code": "import { Button } from \"@/components/ui/button\"\nimport { CourseOutline } from \"@/components/ui/course-outline\"\n\n<Brand>\n  <CourseOutline\n    items={[\n      { id: \"3.1\", number: \"3.1\", title: \"What a wave is\", meta: \"10 min\", status: \"done\" },\n      { id: \"3.2\", number: \"3.2\", title: \"Where the peak breaks\", status: \"current\", progress: 40, end: <Button size=\"sm\">Continue</Button> },\n      { id: \"3.3\", number: \"3.3\", title: \"Rips and currents\", meta: \"10 min\", status: \"next\" },\n    ]}\n  />\n</Brand>"
-   },
-   {
-    "name": "Word, then meaning",
-    "code": "import { Button } from \"@/components/ui/button\"\nimport { Flashcard } from \"@/components/ui/flashcard\"\n\n<Brand className=\"flex max-w-80 flex-col gap-8\">\n  <Flashcard\n    term=\"a maré\"\n    detail=\"noun, feminine\"\n    meaning=\"the tide\"\n    example={{ text: \"A maré está a subir.\", translation: \"The tide is coming in.\" }}\n    revealed={revealed}\n    onListen={() => {}}\n  />\n  <Button variant=\"outline\" onClick={() => setRevealed((v) => !v)}>{revealed ? \"Hide meaning\" : \"Show meaning\"}</Button>\n</Brand>"
-   },
-   {
-    "name": "Reply, then Check",
-    "code": "import { AnswerField, AnswerScene } from \"@/components/ui/answer-field\"\n\n<Brand className=\"flex flex-col gap-4\">\n  <AnswerScene scene=\"A friend on the sand asks what time it is. It is noon.\" line=\"Que horas são?\" lang=\"pt-PT\" onListen={() => {}} />\n  <AnswerField answer=\"É meio-dia.\" lang=\"pt-PT\" why=\"Meio-dia is noon; é, not são, because it is one hour.\" />\n</Brand>"
-   },
-   {
-    "name": "Almost: only the accent",
-    "code": "import { AnswerField } from \"@/components/ui/answer-field\"\n\n<Brand>\n  <AnswerField answer=\"É meio-dia.\" lang=\"pt-PT\" defaultValue=\"E meio-dia.\" defaultChecked why=\"Meio-dia is noon; é, not são, because it is one hour.\" />\n</Brand>"
-   },
-   {
-    "name": "Listen, slower, again",
-    "code": "import { AnswerField } from \"@/components/ui/answer-field\"\nimport { ListenPlayer } from \"@/components/ui/listen-player\"\n\n<Brand className=\"flex flex-col gap-4\">\n  <ListenPlayer duration={3} value={playing ? 35 : 0} playing={playing} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />\n  <AnswerField answer=\"A maré está a subir.\" lang=\"pt-PT\" />\n</Brand>"
-   },
-   {
-    "name": "Build the sentence",
-    "code": "import { WordTiles } from \"@/components/ui/word-tiles\"\n\n<Brand>\n  <WordTiles tiles={[\"O\", \"Natal\", \"é\", \"em\", \"dezembro\"]} distractors={[\"no\", \"está\"]} lang=\"pt-PT\" why=\"Months take em: em dezembro.\" />\n</Brand>"
-   },
-   {
-    "name": "Counting down",
-    "code": "import { Timer } from \"@/components/ui/timer\"\n\n<Brand className=\"flex flex-wrap items-center gap-4\"><Timer duration={18 * 60 + 42} /></Brand>"
-   },
-   {
-    "name": "Paused, the last five minutes, time up",
-    "code": "import { Timer } from \"@/components/ui/timer\"\n\n<Brand className=\"flex flex-wrap items-center gap-4\">\n  <Timer remaining={12 * 60 + 5} running={false} />\n  <Timer remaining={4 * 60 + 30} />\n  <Timer remaining={0} />\n</Brand>"
-   }
-  ]
- },
  "lightbox": {
   "known": true,
   "examples": [
@@ -1366,6 +1366,15 @@
    {
     "name": "External: opens a new tab",
     "code": "import { Link } from \"@/components/ui/link\"\n\n<div className=\"flex flex-col gap-3 text-sm\">\n  <p className=\"leading-5 text-muted-foreground\">\n    Tide times come from{\" \"}\n    <Link href=\"https://tides.mare.pt\" external>\n      tides.mare.pt\n    </Link>\n    , updated every hour.\n  </p>\n  <Link variant=\"standalone\" href=\"https://status.mare.pt\" external>\n    Maré status page\n  </Link>\n</div>"
+   }
+  ]
+ },
+ "listen-player": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Listen, slower, again",
+    "code": "import { AnswerField } from \"@/components/ui/answer-field\"\nimport { ListenPlayer } from \"@/components/ui/listen-player\"\n\n<Brand className=\"flex flex-col gap-4\">\n  <ListenPlayer duration={3} value={playing ? 35 : 0} playing={playing} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />\n  <AnswerField answer=\"A maré está a subir.\" lang=\"pt-PT\" />\n</Brand>"
    }
   ]
  },
@@ -1412,15 +1421,6 @@
    }
   ]
  },
- "message-scroller": {
-  "known": true,
-  "examples": [
-   {
-    "name": "Chat",
-    "code": "import { Bubble, BubbleContent } from \"@/components/ui/bubble\"\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Message, MessageContent } from \"@/components/ui/message\"\nimport { MessageScroller, MessageScrollerButton, MessageScrollerContent, MessageScrollerItem, MessageScrollerProvider, MessageScrollerViewport } from \"@/components/ui/message-scroller\"\n\n<Card className=\"h-80 w-full max-w-md\">\n  <CardHeader>\n    <CardTitle>Tomás Amaro</CardTitle>\n    <CardDescription>Booking MR-2048, Peniche</CardDescription>\n  </CardHeader>\n  <CardContent className=\"-mx-(--card-spacing) min-h-0 flex-1\">\n    <MessageScrollerProvider>\n      <MessageScroller>\n        <MessageScrollerViewport>\n          <MessageScrollerContent className=\"px-(--card-spacing) pt-4\">\n            {messages.map((message) => (\n              <MessageScrollerItem\n                key={message.id}\n                messageId={message.id}\n                scrollAnchor={message.role === \"user\"}\n              >\n                <Message align={message.role === \"user\" ? \"end\" : \"start\"}>\n                  <MessageContent>\n                    <Bubble variant={message.role === \"user\" ? \"default\" : \"muted\"}>\n                      <BubbleContent>{message.text}</BubbleContent>\n                    </Bubble>\n                  </MessageContent>\n                </Message>\n              </MessageScrollerItem>\n            ))}\n          </MessageScrollerContent>\n        </MessageScrollerViewport>\n        <MessageScrollerButton />\n      </MessageScroller>\n    </MessageScrollerProvider>\n  </CardContent>\n</Card>"
-   }
-  ]
- },
  "message": {
   "known": true,
   "examples": [
@@ -1447,6 +1447,15 @@
    {
     "name": "Error",
     "code": "import { Bubble, BubbleContent } from \"@/components/ui/bubble\"\nimport { Message, MessageContent } from \"@/components/ui/message\"\n\n<div className=\"flex w-full max-w-md flex-col gap-6\">\n  <Message>\n    <MessageContent>\n      <Bubble variant=\"destructive\">\n        <BubbleContent>Could not load the booking list. Try again.</BubbleContent>\n      </Bubble>\n    </MessageContent>\n  </Message>\n</div>"
+   }
+  ]
+ },
+ "message-scroller": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Chat",
+    "code": "import { Bubble, BubbleContent } from \"@/components/ui/bubble\"\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { Message, MessageContent } from \"@/components/ui/message\"\nimport { MessageScroller, MessageScrollerButton, MessageScrollerContent, MessageScrollerItem, MessageScrollerProvider, MessageScrollerViewport } from \"@/components/ui/message-scroller\"\n\n<Card className=\"h-80 w-full max-w-md\">\n  <CardHeader>\n    <CardTitle>Tomás Amaro</CardTitle>\n    <CardDescription>Booking MR-2048, Peniche</CardDescription>\n  </CardHeader>\n  <CardContent className=\"-mx-(--card-spacing) min-h-0 flex-1\">\n    <MessageScrollerProvider>\n      <MessageScroller>\n        <MessageScrollerViewport>\n          <MessageScrollerContent className=\"px-(--card-spacing) pt-4\">\n            {messages.map((message) => (\n              <MessageScrollerItem\n                key={message.id}\n                messageId={message.id}\n                scrollAnchor={message.role === \"user\"}\n              >\n                <Message align={message.role === \"user\" ? \"end\" : \"start\"}>\n                  <MessageContent>\n                    <Bubble variant={message.role === \"user\" ? \"default\" : \"muted\"}>\n                      <BubbleContent>{message.text}</BubbleContent>\n                    </Bubble>\n                  </MessageContent>\n                </Message>\n              </MessageScrollerItem>\n            ))}\n          </MessageScrollerContent>\n        </MessageScrollerViewport>\n        <MessageScrollerButton />\n      </MessageScroller>\n    </MessageScrollerProvider>\n  </CardContent>\n</Card>"
    }
   ]
  },
@@ -1498,6 +1507,15 @@
    {
     "name": "Menus, icons and a plain link",
     "code": "import { CircleCheckIcon, CircleDashedIcon, CircleDotIcon } from \"@/components/icons\"\nimport { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle } from \"@/components/ui/navigation-menu\"\n\n<NavigationMenu>\n  <NavigationMenuList className=\"flex-wrap\">\n    <NavigationMenuItem>\n      <NavigationMenuTrigger>Lessons</NavigationMenuTrigger>\n      <NavigationMenuContent>\n        <ul className=\"w-96\">\n          <ListItem title=\"Beginner\">\n            First time on a board, in white water, with a soft top.\n          </ListItem>\n          <ListItem title=\"Improver\">\n            Green waves, turning and reading the line-up.\n          </ListItem>\n          <ListItem title=\"Private\">\n            One instructor, one student, any level.\n          </ListItem>\n        </ul>\n      </NavigationMenuContent>\n    </NavigationMenuItem>\n    <NavigationMenuItem>\n      <NavigationMenuTrigger>Schools</NavigationMenuTrigger>\n      <NavigationMenuContent>\n        <ul className=\"grid w-96 gap-2 md:w-125 md:grid-cols-2\">\n          {pieces.map((piece) => (\n            <ListItem key={piece.title} title={piece.title}>\n              {piece.description}\n            </ListItem>\n          ))}\n        </ul>\n      </NavigationMenuContent>\n    </NavigationMenuItem>\n    <NavigationMenuItem>\n      <NavigationMenuTrigger>Maré 2.4</NavigationMenuTrigger>\n      <NavigationMenuContent>\n        <ul className=\"grid w-48\">\n          <li>\n            <NavigationMenuLink href=\"#\">\n              <CircleDashedIcon />\n              To do\n            </NavigationMenuLink>\n            <NavigationMenuLink href=\"#\">\n              <CircleDotIcon />\n              In review\n            </NavigationMenuLink>\n            <NavigationMenuLink href=\"#\">\n              <CircleCheckIcon />\n              Done\n            </NavigationMenuLink>\n          </li>\n        </ul>\n      </NavigationMenuContent>\n    </NavigationMenuItem>\n    <NavigationMenuItem>\n      <NavigationMenuLink href=\"#\" className={navigationMenuTriggerStyle()}>\n        Changelog\n      </NavigationMenuLink>\n    </NavigationMenuItem>\n  </NavigationMenuList>\n</NavigationMenu>"
+   }
+  ]
+ },
+ "note": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Info, warning, success, destructive",
+    "code": "import { Note } from \"@/components/ui/note\"\n\n<Brand className=\"flex flex-col gap-4\">\n  <Note kind=\"info\" title=\"Good to know\">Peaks move with the tide. A spot that works at low tide can be empty two hours later.</Note>\n  <Note kind=\"warning\" title=\"Watch out\">Never sit right on the peak in your first weeks. That is where the lip lands.</Note>\n  <Note kind=\"success\" title=\"You have this\">Three clean pop ups in a row. Try the white water next.</Note>\n  <Note kind=\"destructive\" title=\"Stay out\">Red flag today: the rip by the rocks is running.</Note>\n</Brand>"
    }
   ]
  },
@@ -1572,6 +1590,19 @@
    }
   ]
  },
+ "page-grid": {
+  "known": true,
+  "examples": [
+   {
+    "name": "All pages, three folded",
+    "code": "import { PageGrid } from \"@/components/ui/page-grid\"\n\n<div className=\"flex h-140 w-224 max-w-full flex-col rounded-lg border bg-[color-mix(in_oklab,var(--muted)_60%,var(--background))] p-4 dark:bg-background\">\n  <PageGrid\n    pages={handbook}\n    page={page}\n    spread\n    onPageChange={setPage}\n    renderThumb={(pageId) => <HandbookThumb page={handbook.find((each) => each.id === pageId)!} />}\n  />\n</div>"
+   },
+   {
+    "name": "Covers, Level 1's twelve units",
+    "code": "import { PageGrid } from \"@/components/ui/page-grid\"\n\n<div className=\"brand-sample flex w-224 max-w-full flex-col rounded-lg border border-(--raised-edge) bg-card p-6\">\n  <PageGrid\n    look=\"cover\"\n    pages={covers}\n    page={unit}\n    onPageChange={setUnit}\n    renderThumb={(id) => <DotCover at={covers.findIndex((each) => each.id === id)} current={id === unit} />}\n    renderMeta={(id) => {\n      const each = covers.find((one) => one.id === id)!\n      return `${each.id} · ${each.pages} pages`\n    }}\n    renderStatus={(id) => {\n      const each = covers.find((one) => one.id === id)!\n      if (each.done) return \"Passed\"\n      if (id === unit) return `Now · page ${each.read ?? 1}`\n      return \"Not started\"\n    }}\n    labels={{ grid: \"Level 1 units\", thumb: \"Unit {title}\" }}\n  />\n</div>"
+   }
+  ]
+ },
  "page-header": {
   "known": true,
   "examples": [
@@ -1597,21 +1628,9 @@
    }
   ]
  },
- "paged-reader": {
+ "page-strip": {
   "known": true,
   "examples": [
-   {
-    "name": "Instructor handbook, 20 pages",
-    "code": "\n\n<ReadingBox>\n  <ReadingApp />\n</ReadingBox>"
-   },
-   {
-    "name": "Continuous",
-    "code": "\n\n<ReadingBox>\n  <ReadingApp id=\"mare-handbook-continuous\" startView=\"continuous\" />\n</ReadingBox>"
-   },
-   {
-    "name": "All pages, three folded",
-    "code": "import { PageGrid } from \"@/components/ui/page-grid\"\n\n<div className=\"flex h-140 w-224 max-w-full flex-col rounded-lg border bg-[color-mix(in_oklab,var(--muted)_60%,var(--background))] p-4 dark:bg-background\">\n  <PageGrid\n    pages={handbook}\n    page={page}\n    spread\n    onPageChange={setPage}\n    renderThumb={(pageId) => <HandbookThumb page={handbook.find((each) => each.id === pageId)!} />}\n  />\n</div>"
-   },
    {
     "name": "One page of 24, page 14 marked",
     "code": "import { PageStrip } from \"@/components/ui/page-strip\"\n\n<PageStrip pages={lesson} page={one} onPageChange={setOne} />"
@@ -1627,14 +1646,19 @@
    {
     "name": "A picture, no buttons",
     "code": "import { PageStrip } from \"@/components/ui/page-strip\"\n\n<PageStrip pages={lesson} page=\"l5\" />"
+   }
+  ]
+ },
+ "paged-reader": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Instructor handbook, 20 pages",
+    "code": "\n\n<ReadingBox>\n  <ReadingApp />\n</ReadingBox>"
    },
    {
-    "name": "Left and right pages, D folds the right",
-    "code": "\n\n<div className=\"flex gap-3 rounded-lg bg-(--corner-fold-backdrop) p-3 [--corner-fold-backdrop:color-mix(in_oklab,var(--muted)_60%,var(--background))] dark:[--corner-fold-backdrop:var(--background)]\">\n  {sheet(\"left\", left, setLeft, 8)}\n  {sheet(\"right\", right, setRight, 9)}\n</div>"
-   },
-   {
-    "name": "The mark",
-    "code": "import { CornerFoldMark } from \"@/components/ui/corner-fold\"\n\n<div className=\"flex items-center gap-3 text-sm\">\n  <CornerFoldMark className=\"size-2.5\" />\n  <CornerFoldMark />\n  <CornerFoldMark className=\"size-3.5\" />\n</div>"
+    "name": "Continuous",
+    "code": "\n\n<ReadingBox>\n  <ReadingApp id=\"mare-handbook-continuous\" startView=\"continuous\" />\n</ReadingBox>"
    }
   ]
  },
@@ -1778,6 +1802,23 @@
    }
   ]
  },
+ "question": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Practice: dashes, upcoming shown",
+    "code": "import { CircleHelpIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { Question, QuestionFeedback, QuestionGap, QuestionList } from \"@/components/ui/question\"\n\n<Brand>\n  <QuestionList marks={[\"right\", \"open\", \"todo\"]} count=\"1 of 3\" sticky={false}>\n    <Question n={1} kind=\"Choose\" state=\"answered\" result=\"right\" prompt=\"Where does a wave break first?\" answer=\"The peak\">\n      <QuestionFeedback result=\"right\" title=\"Right.\">The peak is where white water first shows.</QuestionFeedback>\n    </Question>\n    <Question n={2} kind=\"Fill the gap\" state=\"open\">\n      <QuestionGap before=\"Most beaches give three to seven waves in a\" after=\".\" choices={[\"peak\", \"lull\", \"set\"]} value={choice} onValueChange={(v) => !checked && setChoice(v)} checked={checked} answer=\"set\" />\n      {checked ? (\n        <QuestionFeedback result={choice === \"set\" ? \"right\" : \"wrong\"} title={choice === \"set\" ? \"Right.\" : \"Not quite.\"}>A set is a group of bigger waves arriving together.</QuestionFeedback>\n      ) : (\n        <div className=\"flex gap-2\">\n          <Button disabled={!choice} onClick={() => setChecked(true)}>Check</Button>\n          <Button variant=\"ghost\" className=\"text-muted-foreground\"><CircleHelpIcon />Hint</Button>\n        </div>\n      )}\n    </Question>\n    <Question n={3} kind=\"Choose\" state=\"waiting\" prompt=\"Which break peaks in the same spot every time?\" />\n  </QuestionList>\n</Brand>"
+   },
+   {
+    "name": "Choose one, checked",
+    "code": "import { ArrowRightIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { Question, QuestionChoice, QuestionFeedback, QuestionList, QuestionPrompt } from \"@/components/ui/question\"\n\n<Brand>\n  <QuestionList>\n    <Question n={1} kind=\"Choose one\" state=\"open\">\n      <QuestionPrompt>When do the waves break first at low tide?</QuestionPrompt>\n      <QuestionChoice choices={[\"Right at the water's edge\", \"On the sand bar, about 80 metres out\", \"Only when the tide is rising\"]} value={0} checked answer={1} />\n      <QuestionFeedback result=\"wrong\" title=\"Not quite.\">At low tide the sand bar is close to the surface, so waves trip on it first.</QuestionFeedback>\n      <Button className=\"h-11 self-start px-5 text-[length:var(--text-touch)] leading-(--text-touch--line-height)\">Next question<ArrowRightIcon data-icon=\"inline-end\" /></Button>\n    </Question>\n  </QuestionList>\n</Brand>"
+   },
+   {
+    "name": "Exam: upcoming folded",
+    "code": "import { Question, QuestionList } from \"@/components/ui/question\"\n\n<Brand>\n  <QuestionList title=\"Reading\" value={50} count=\"3 of 6\" upcoming=\"folded\" sticky={false}>\n    <Question n={1} kind=\"Choose\" state=\"answered\" result=\"right\" prompt=\"Which way does the beach face?\" answer=\"South west\" />\n    <Question n={2} kind=\"True or false\" state=\"answered\" result=\"wrong\" prompt=\"The bar forms at high tide.\" answer=\"True\" />\n    <Question n={3} kind=\"Write it\" state=\"answered\" result=\"almost\" prompt=\"The tide is rising.\" answer=\"A mare está a subir.\" />\n    <Question n={4} kind=\"Choose\" state=\"waiting\" />\n  </QuestionList>\n</Brand>"
+   }
+  ]
+ },
  "radio-group": {
   "known": true,
   "examples": [
@@ -1887,6 +1928,19 @@
    }
   ]
  },
+ "scene": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Wide, as a cover",
+    "code": "import { Scene } from \"@/components/ui/scene\"\n\n<Brand className=\"max-w-170\"><Scene seed=\"Where the peak breaks\" className=\"aspect-[2/1] rounded-2xl\" /></Brand>"
+   },
+   {
+    "name": "Each seed draws its own",
+    "code": "import { Scene } from \"@/components/ui/scene\"\n\n<Brand className=\"grid max-w-170 grid-cols-3 gap-3\">\n  {[\"Safety first\", \"Your board\", \"Reading the waves\"].map((seed) => <Scene key={seed} seed={seed} className=\"aspect-square rounded-xl\" />)}\n</Brand>"
+   }
+  ]
+ },
  "screen-stage": {
   "known": true,
   "examples": [
@@ -1947,6 +2001,23 @@
    {
     "name": "Disabled",
     "code": "import { SearchInput } from \"@/components/ui/search-input\"\n\n<SearchInput aria-label=\"Search, disabled\" placeholder=\"Search bookings\" disabled />"
+   }
+  ]
+ },
+ "section-reader": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Scroll, with bookmarks",
+    "code": "import { TypeIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { SectionReader } from \"@/components/ui/section-reader\"\nimport { Text } from \"@/components/ui/text\"\n\n<Box className=\"h-120\"><div className=\"mx-auto max-w-160 p-6\"><SectionReader sections={readerSections} marked={marked} onMarkedChange={setMarked} tools={<Button variant=\"ghost\" size=\"icon\" aria-label=\"Text size\"><TypeIcon /></Button>} /></div></Box>"
+   },
+   {
+    "name": "Pages",
+    "code": "import { SectionReader } from \"@/components/ui/section-reader\"\nimport { Text } from \"@/components/ui/text\"\n\n<Box className=\"h-120\"><div className=\"mx-auto max-w-160 p-6\"><SectionReader sections={readerSections} defaultView=\"pages\" defaultPage={1} head={<Text variant=\"strong\">Where the peak breaks</Text>} /></div></Box>"
+   },
+   {
+    "name": "Grid",
+    "code": "import { SectionReader } from \"@/components/ui/section-reader\"\nimport { Text } from \"@/components/ui/text\"\n\n<Box className=\"h-120\"><div className=\"mx-auto max-w-200 p-6\"><SectionReader sections={readerSections} defaultView=\"grid\" defaultPage={1} read={[\"what\"]} marked={marked} head={<Text variant=\"strong\">Where the peak breaks</Text>} /></div></Box>"
    }
   ]
  },
@@ -2161,34 +2232,6 @@
    {
     "name": "Plain ground, 3:2, centred",
     "code": "import { SplitLayout } from \"@/components/ui/split-layout\"\n\n<div className=\"flex h-96 w-224 max-w-full overflow-hidden rounded-lg border bg-sheet\">\n  <SplitLayout\n    ground=\"plain\"\n    ratio=\"3:2\"\n    align=\"center\"\n    start={<p className=\"text-sm text-muted-foreground\">Start, centred both ways</p>}\n    end={<p className=\"text-sm text-muted-foreground\">End, centred both ways</p>}\n    foot={<p className=\"text-sm text-muted-foreground\">A 44px foot</p>}\n  />\n</div>"
-   },
-   {
-    "name": "A year, left to right",
-    "code": "import { ActivityCalendar } from \"@/components/ui/activity-calendar\"\n\n<ActivityCalendar days={days} today=\"2026-12-06\" weeks={53} describe={describeDay} />"
-   },
-   {
-    "name": "A quarter, 16px cells",
-    "code": "import { ActivityCalendar } from \"@/components/ui/activity-calendar\"\n\n<ActivityCalendar days={days} today=\"2026-12-06\" from=\"2026-10-01\" until=\"2026-12-31\" cellSize={16} describe={describeDay} />"
-   },
-   {
-    "name": "First day, empty",
-    "code": "import { ActivityCalendar } from \"@/components/ui/activity-calendar\"\n\n<ActivityCalendar days={{}} today=\"2026-12-06\" weeks={26} empty=\"Your calendar starts today. Each day in the water fills a square.\" />"
-   },
-   {
-    "name": "On its side, fifteen weeks",
-    "code": "import { ActivityCalendar } from \"@/components/ui/activity-calendar\"\n\n<ActivityCalendar days={days} today=\"2026-12-06\" orientation=\"vertical\" />"
-   },
-   {
-    "name": "On its side, days you can point at",
-    "code": "import { ActivityCalendar } from \"@/components/ui/activity-calendar\"\n\n<div className=\"flex w-full flex-col items-center gap-6\">\n  <p className=\"text-sm font-medium\">Sunday, 6 December</p>\n  <ActivityCalendar\n    days={days}\n    today=\"2026-12-06\"\n    weeks={10}\n    orientation=\"vertical\"\n    align=\"days\"\n    describe={describeDay}\n    onDaySelect={setPicked}\n  />\n  <p className=\"text-sm text-muted-foreground\">{picked ? `Opened ${describeDay(picked, days[picked] ?? 0).split(\" · \")[0]}` : \"Click a day, or Tab in and press Enter\"}</p>\n</div>"
-   },
-   {
-    "name": "Today in dither",
-    "code": "import { ActivityCalendar } from \"@/components/ui/activity-calendar\"\n\n<ActivityCalendar days={days} today=\"2026-12-06\" from=\"2026-10-01\" until=\"2026-12-31\" cellSize={16} todayLook=\"dither\" describe={describeDay} />"
-   },
-   {
-    "name": "Covers, Level 1's twelve units",
-    "code": "import { PageGrid } from \"@/components/ui/page-grid\"\n\n<div className=\"brand-sample flex w-224 max-w-full flex-col rounded-lg border border-(--raised-edge) bg-card p-6\">\n  <PageGrid\n    look=\"cover\"\n    pages={covers}\n    page={unit}\n    onPageChange={setUnit}\n    renderThumb={(id) => <DotCover at={covers.findIndex((each) => each.id === id)} current={id === unit} />}\n    renderMeta={(id) => {\n      const each = covers.find((one) => one.id === id)!\n      return `${each.id} · ${each.pages} pages`\n    }}\n    renderStatus={(id) => {\n      const each = covers.find((one) => one.id === id)!\n      if (each.done) return \"Passed\"\n      if (id === unit) return `Now · page ${each.read ?? 1}`\n      return \"Not started\"\n    }}\n    labels={{ grid: \"Level 1 units\", thumb: \"Unit {title}\" }}\n  />\n</div>"
    }
   ]
  },
@@ -2206,6 +2249,19 @@
    {
     "name": "Without a sparkline: down, and value only",
     "code": "import { StatCard } from \"@/components/ui/stat-card\"\n\n<StatCard label=\"Lessons run\" value=\"96.4%\" change={{ value: \"1.2%\", direction: \"down\" }} caption=\"since last week\" />\n<StatCard label=\"Payouts due\" value=\"€1,240.00\" />"
+   }
+  ]
+ },
+ "stat-row": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Plain, inside a card",
+    "code": "import { StatRow } from \"@/components/ui/stat-row\"\n\n<Brand className=\"max-w-64\"><StatRow items={lessonFigures} /></Brand>"
+   },
+   {
+    "name": "Framed",
+    "code": "import { StatRow } from \"@/components/ui/stat-row\"\n\n<Brand><StatRow look=\"framed\" items={[{ value: \"75%\", label: \"right\" }, { value: \"4 min\", label: \"taken\" }, { value: \"3\", label: \"words learnt\" }, { value: \"4 days\", label: \"in a row\" }]} /></Brand>"
    }
   ]
  },
@@ -2435,12 +2491,25 @@
    }
   ]
  },
+ "timer": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Counting down",
+    "code": "import { Timer } from \"@/components/ui/timer\"\n\n<Brand className=\"flex flex-wrap items-center gap-4\"><Timer duration={18 * 60 + 42} /></Brand>"
+   },
+   {
+    "name": "Paused, the last five minutes, time up",
+    "code": "import { Timer } from \"@/components/ui/timer\"\n\n<Brand className=\"flex flex-wrap items-center gap-4\">\n  <Timer remaining={12 * 60 + 5} running={false} />\n  <Timer remaining={4 * 60 + 30} />\n  <Timer remaining={0} />\n</Brand>"
+   }
+  ]
+ },
  "toast": {
   "known": true,
   "examples": [
    {
     "name": "Default",
-    "code": "import { Button } from \"@/components/ui/button\"\nimport { toast } from \"@/components/ui/toast\"\n\n<Button\n  variant=\"outline\"\n  onClick={() =>\n    toast.add({\n      title: \"Timetable updated\",\n      description: \"12 lessons now start 30 minutes later.\",\n    })\n  }\n>\n  Show toast\n</Button>"
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { Toaster, toast } from \"@/components/ui/toast\"\n\n<Button\n  variant=\"outline\"\n  onClick={() =>\n    toast.add({\n      title: \"Timetable updated\",\n      description: \"12 lessons now start 30 minutes later.\",\n    })\n  }\n>\n  Show toast\n</Button>\n<Toaster />"
    },
    {
     "name": "Kinds",
@@ -2457,6 +2526,31 @@
    {
     "name": "Loading, then done",
     "code": "import { Button } from \"@/components/ui/button\"\n\n<Button variant=\"outline\" onClick={showPromise}>\n  Tag release\n</Button>"
+   }
+  ]
+ },
+ "toggle": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Default",
+    "code": "import { BoldIcon, ItalicIcon } from \"@/components/icons\"\nimport { UnderlineIcon } from \"@/components/site-icons\"\nimport { Toggle } from \"@/components/ui/toggle\"\n\n<Toggle aria-label=\"Bold\" defaultPressed>\n  <BoldIcon />\n</Toggle>\n<Toggle aria-label=\"Italic\">\n  <ItalicIcon />\n</Toggle>\n<Toggle aria-label=\"Underline\">\n  <UnderlineIcon />\n</Toggle>"
+   },
+   {
+    "name": "Outline",
+    "code": "import { BoldIcon, ItalicIcon } from \"@/components/icons\"\nimport { Toggle } from \"@/components/ui/toggle\"\n\n<Toggle variant=\"outline\">\n  <ItalicIcon />\n  Italic\n</Toggle>\n<Toggle variant=\"outline\" defaultPressed>\n  <BoldIcon />\n  Bold\n</Toggle>"
+   },
+   {
+    "name": "Sizes",
+    "code": "import { Toggle } from \"@/components/ui/toggle\"\n\n{toggleSizes.map(({ size, name }) => (\n  <Toggle key={size} variant=\"outline\" size={size}>\n    {name}\n  </Toggle>\n))}"
+   },
+   {
+    "name": "With icon and text",
+    "code": "import { BookmarkIcon } from \"@/components/icons\"\nimport { Toggle } from \"@/components/ui/toggle\"\n\n<Toggle defaultPressed>\n  <BookmarkIcon />\n  Save the spot\n</Toggle>\n<Toggle variant=\"outline\">\n  <BookmarkIcon />\n  Save the spot\n</Toggle>"
+   },
+   {
+    "name": "Disabled",
+    "code": "import { Toggle } from \"@/components/ui/toggle\"\n\n<Toggle disabled>Tide alerts</Toggle>\n<Toggle variant=\"outline\" disabled>\n  Tide alerts\n</Toggle>"
    }
   ]
  },
@@ -2490,31 +2584,6 @@
    {
     "name": "Disabled",
     "code": "import { ToggleGroup, ToggleGroupItem } from \"@/components/ui/toggle-group\"\n\n<ToggleGroup variant=\"outline\" spacing={0} defaultValue={[\"beginner\"]} disabled>\n  {modes.map(({ value, name }) => (\n    <ToggleGroupItem key={value} value={value}>\n      {name}\n    </ToggleGroupItem>\n  ))}\n</ToggleGroup>"
-   }
-  ]
- },
- "toggle": {
-  "known": true,
-  "examples": [
-   {
-    "name": "Default",
-    "code": "import { BoldIcon, ItalicIcon } from \"@/components/icons\"\nimport { UnderlineIcon } from \"@/components/site-icons\"\nimport { Toggle } from \"@/components/ui/toggle\"\n\n<Toggle aria-label=\"Bold\" defaultPressed>\n  <BoldIcon />\n</Toggle>\n<Toggle aria-label=\"Italic\">\n  <ItalicIcon />\n</Toggle>\n<Toggle aria-label=\"Underline\">\n  <UnderlineIcon />\n</Toggle>"
-   },
-   {
-    "name": "Outline",
-    "code": "import { BoldIcon, ItalicIcon } from \"@/components/icons\"\nimport { Toggle } from \"@/components/ui/toggle\"\n\n<Toggle variant=\"outline\">\n  <ItalicIcon />\n  Italic\n</Toggle>\n<Toggle variant=\"outline\" defaultPressed>\n  <BoldIcon />\n  Bold\n</Toggle>"
-   },
-   {
-    "name": "Sizes",
-    "code": "import { Toggle } from \"@/components/ui/toggle\"\n\n{toggleSizes.map(({ size, name }) => (\n  <Toggle key={size} variant=\"outline\" size={size}>\n    {name}\n  </Toggle>\n))}"
-   },
-   {
-    "name": "With icon and text",
-    "code": "import { BookmarkIcon } from \"@/components/icons\"\nimport { Toggle } from \"@/components/ui/toggle\"\n\n<Toggle defaultPressed>\n  <BookmarkIcon />\n  Save the spot\n</Toggle>\n<Toggle variant=\"outline\">\n  <BookmarkIcon />\n  Save the spot\n</Toggle>"
-   },
-   {
-    "name": "Disabled",
-    "code": "import { Toggle } from \"@/components/ui/toggle\"\n\n<Toggle disabled>Tide alerts</Toggle>\n<Toggle variant=\"outline\" disabled>\n  Tide alerts\n</Toggle>"
    }
   ]
  },
@@ -2612,6 +2681,37 @@
    {
     "name": "Cut the start, for paths",
     "code": "\n\n<Lines items={paths} cut=\"start\" />"
+   }
+  ]
+ },
+ "word-card": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Two across",
+    "code": "import { WordCard } from \"@/components/ui/word-card\"\n\n<Brand className=\"grid gap-3 sm:grid-cols-2\">\n  <WordCard term=\"o pico\" meaning=\"the peak, where a wave breaks first\" onListen={() => {}} />\n  <WordCard term=\"a calmaria\" meaning=\"the lull, the calm between two sets\" onListen={() => {}} />\n</Brand>"
+   }
+  ]
+ },
+ "word-list": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Words",
+    "code": "import { WordList } from \"@/components/ui/word-list\"\n\n<Brand>\n  <WordList\n    onListen={() => {}}\n    words={[\n      { term: \"a onda\", meaning: \"the wave\", kind: \"fem.\", status: \"known\", href: \"#a-onda\" },\n      { term: \"o pico\", meaning: \"the peak\", kind: \"masc.\", status: \"learning\", href: \"#o-pico\" },\n      { term: \"remar\", meaning: \"to paddle\", kind: \"verb\", status: \"new\", href: \"#remar\" },\n    ]}\n  />\n</Brand>"
+   },
+   {
+    "name": "Sentences",
+    "code": "import { SentenceList } from \"@/components/ui/word-list\"\n\n<Brand>\n  <SentenceList onListen={() => {}} sentences={[{ text: \"A maré está a subir.\", translation: \"The tide is coming in.\" }]} />\n</Brand>"
+   }
+  ]
+ },
+ "word-tiles": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Build the sentence",
+    "code": "import { WordTiles } from \"@/components/ui/word-tiles\"\n\n<Brand>\n  <WordTiles tiles={[\"O\", \"Natal\", \"é\", \"em\", \"dezembro\"]} distractors={[\"no\", \"está\"]} lang=\"pt-PT\" why=\"Months take em: em dezembro.\" />\n</Brand>"
    }
   ]
  }

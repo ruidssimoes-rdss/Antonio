@@ -178,8 +178,9 @@ for (const c of byKey.values()) {
 // --- Which screens use what -----------------------------------------------
 
 // The site's own screens: every file under src/app and src/components that
-// is not a demo, a miniature, a block or a piece, by its route.
-const skip = [/^src\/components\/(ui|blocks)\//, /^src\/app\/blocks\//, /^src\/app\/(library|patterns)\/\[slug\]\/(preview|phone)\//, /^src\/app\/library\/(demos\/|pieces\.tsx|miniatures\.tsx|phone-lab)/, /^src\/app\/motion\/(stages|art|.*-lab)\.tsx/, /^src\/app\/foundations\/art\.tsx/, /^src\/app\/lab\//]
+// is not a demo, a miniature, a block or a piece, by its route. The page
+// that composes a block is one of them.
+const skip = [/^src\/components\/(ui|blocks)\//, /^src\/app\/blocks\/(?!\[slug\]\/compose\/)/, /^src\/app\/(library|patterns)\/\[slug\]\/(preview|phone)\//, /^src\/app\/library\/(demos\/|pieces\.tsx|miniatures\.tsx|phone-lab)/, /^src\/app\/motion\/(stages|art|.*-lab)\.tsx/, /^src\/app\/foundations\/art\.tsx/, /^src\/app\/lab\//]
 function walk(dir) {
   return readdirSync(join(root, dir), { withFileTypes: true }).flatMap((entry) => {
     const path = `${dir}/${entry.name}`

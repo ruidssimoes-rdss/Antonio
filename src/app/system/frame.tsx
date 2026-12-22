@@ -5,12 +5,14 @@ import { usePathname } from "next/navigation"
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react"
 import { cn } from "cn"
 
+import { PageTransition } from "@/app/page-transition"
 import { AntonioMark } from "@/components/antonio-mark"
 import { ChevronDownIcon, ChevronRightIcon, ChevronUpIcon, CloseIcon, MenuIcon, SearchIcon } from "@/components/icons"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import type { CatalogueRow } from "@/catalogue"
 
+import { SearchContext } from "./context"
 import { focus, iconButton } from "./example"
 import { navIcons } from "./nav-icons"
 import type { Place, Thing } from "./places"
@@ -56,7 +58,14 @@ function Item({ href, name, pathname, onGo, inner = false }: { href: string; nam
 
 // A row that opens onto more rows.
 function Branch({ name, things, pathname, onGo }: { name: string; things: Thing[]; pathname: string; onGo?: () => void }) {
-  const [open, setOpen] = useState(() => things.some(({ href }) => href === pathname))
+  const here = things.some(({ href }) => href === pathname)
+  const [open, setOpen] = useState(here)
+  // It opens when the page moves into it, from Search or the next page.
+  const [was, setWas] = useState(here)
+  if (was !== here) {
+    setWas(here)
+    if (here) setOpen(true)
+  }
   const Icon = navIcons[name]
   const Chevron = open ? ChevronUpIcon : ChevronDownIcon
   return (
@@ -126,11 +135,30 @@ function Lists({ groups, pathname, onGo, className }: { groups: Group[]; pathnam
 
 function Brand({ onGo }: { onGo?: () => void }) {
   return (
-    <Link href="/" onClick={onGo} className={cn("flex h-6 items-center gap-2 rounded-md site-md font-strong", focus)}>
+    <Link href="/" onClick={onGo} className={cn("flex h-6 items-center gap-2 rounded-md site-md font-strong pointer-coarse:h-11", focus)}>
       <AntonioMark size={22} />
       António
     </Link>
   )
+}
+
+// Where the page is: its group, what it sits in there, and its own name. The
+// Catalogue's groups lead back to their place on it.
+function trailOf(groups: Group[], pathname: string): { href?: string; name: string }[] {
+  if (pathname === "/") return [{ href: "/", name: "Catalogue" }]
+  for (const group of groups)
+    for (const each of group.rows) {
+      const page = "href" in each ? (each.href === pathname ? each : undefined) : each.things.find(({ href }) => href === pathname)
+      if (!page) continue
+      const catalogue = /^\/(library|blocks)\//.test(pathname)
+      return [
+        ...(catalogue ? [{ href: "/", name: "Catalogue" }] : []),
+        { href: catalogue ? `/#${group.name.toLowerCase()}` : undefined, name: group.name },
+        ...("href" in each ? [] : [{ name: each.name }]),
+        { href: pathname, name: page.name },
+      ]
+    }
+  return [{ href: "/", name: "Catalogue" }]
 }
 
 function Frame({ places, rows, children }: { places: Place[]; rows: CatalogueRow[]; children: ReactNode }) {
@@ -139,9 +167,7 @@ function Frame({ places, rows, children }: { places: Place[]; rows: CatalogueRow
   const [menu, setMenu] = useState(false)
   useSearchKey(setSearching)
   const groups = groupsOf(places)
-  const group = groups.find(({ rows: all }) => all.some((each) => "href" in each && each.href === pathname))
-  const here = group?.rows.find((each) => "href" in each && each.href === pathname)
-  const trail = pathname === "/" ? [{ href: "/", name: "Catalogue" }] : [{ href: "/", name: "Catalogue" }, { href: `/#${group?.name.toLowerCase()}`, name: group?.name ?? "" }, { href: pathname, name: here?.name ?? "" }]
+  const trail = trailOf(groups, pathname)
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-(--size-site-side) flex-col border-r border-border bg-background pt-4 lg:flex">
@@ -155,7 +181,7 @@ function Frame({ places, rows, children }: { places: Place[]; rows: CatalogueRow
         </div>
         <Lists groups={groups} pathname={pathname} className="mt-2 px-5 pt-6 pb-12" />
       </aside>
-      <header className="fixed inset-x-0 top-0 z-30 flex h-16.25 items-center justify-between border-b border-border bg-background pr-3 pl-4 lg:left-(--size-site-side) lg:h-14.25 lg:px-5">
+      <header data-site-header="" className="fixed inset-x-0 top-0 z-30 flex h-16.25 items-center justify-between border-b border-border bg-background pr-3 pl-4 lg:left-(--size-site-side) lg:h-14.25 lg:px-5">
         <div className="lg:hidden">
           <Brand />
         </div>
@@ -164,13 +190,17 @@ function Frame({ places, rows, children }: { places: Place[]; rows: CatalogueRow
             {trail.map(({ href, name }, index) => (
               <li key={name} className="flex items-center gap-1">
                 {index > 0 && <ChevronRightIcon className="size-4 text-quiet-foreground" />}
-                <Link
-                  href={href}
-                  aria-current={index === trail.length - 1 ? "page" : undefined}
-                  className={cn("rounded-md p-1 site-sm font-strong text-muted-foreground transition-colors duration-quick ease-even hover:bg-muted aria-[current]:bg-muted aria-[current]:text-foreground", focus)}
-                >
-                  <span className="px-1">{name}</span>
-                </Link>
+                {href ? (
+                  <Link
+                    href={href}
+                    aria-current={href === pathname ? "page" : undefined}
+                    className={cn("rounded-md p-1 site-sm font-strong text-muted-foreground transition-colors duration-quick ease-even hover:bg-muted aria-[current]:bg-muted aria-[current]:text-foreground", focus)}
+                  >
+                    <span className="px-1">{name}</span>
+                  </Link>
+                ) : (
+                  <span className="px-2 py-1 site-sm font-strong text-muted-foreground">{name}</span>
+                )}
               </li>
             ))}
           </ol>
@@ -179,7 +209,7 @@ function Frame({ places, rows, children }: { places: Place[]; rows: CatalogueRow
           <ThemeToggle className="text-quiet-foreground" />
         </div>
         <Sheet open={menu} onOpenChange={setMenu}>
-          <SheetTrigger className={cn("inline-flex size-10 items-center justify-center rounded-md text-muted-foreground lg:hidden [&_svg]:size-6", focus)} aria-label="Menu">
+          <SheetTrigger className={cn("inline-flex size-11 items-center justify-center rounded-md text-muted-foreground lg:hidden [&_svg]:size-6", focus)} aria-label="Menu">
             <MenuIcon />
           </SheetTrigger>
           <SheetContent side="left" showCloseButton={false} className="w-full gap-0 bg-background p-0 lg:hidden">
@@ -187,8 +217,8 @@ function Frame({ places, rows, children }: { places: Place[]; rows: CatalogueRow
             <div className="flex h-16 shrink-0 items-center justify-between pr-3 pl-4">
               <Brand onGo={() => setMenu(false)} />
               <div className="flex items-center">
-                <ThemeToggle className="size-10 text-muted-foreground [&_svg]:size-5" />
-                <button type="button" aria-label="Close" className={cn("inline-flex size-10 items-center justify-center rounded-md text-muted-foreground [&_svg]:size-6", focus)} onClick={() => setMenu(false)}>
+                <ThemeToggle className="size-11 text-muted-foreground [&_svg]:size-5" />
+                <button type="button" aria-label="Close" className={cn("inline-flex size-11 items-center justify-center rounded-md text-muted-foreground [&_svg]:size-6", focus)} onClick={() => setMenu(false)}>
                   <CloseIcon />
                 </button>
               </div>
@@ -213,7 +243,13 @@ function Frame({ places, rows, children }: { places: Place[]; rows: CatalogueRow
       </header>
       {searching && <SearchPanel places={places} rows={rows} onClose={() => setSearching(false)} />}
       <main className="w-full min-w-0 pt-15 lg:pl-(--size-site-side)">
-        <div className="px-4 py-16 lg:px-8 2xl:py-20">{children}</div>
+        <SearchContext value={() => setSearching(true)}>
+          <PageTransition key={pathname}>
+            <div data-page-content="" className="px-4 py-16 lg:px-8 2xl:py-20">
+              {children}
+            </div>
+          </PageTransition>
+        </SearchContext>
       </main>
     </div>
   )

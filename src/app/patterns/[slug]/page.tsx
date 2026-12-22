@@ -2,7 +2,8 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { add, siteUrl } from "@/app/get-started/install"
-import { ScreenView } from "@/app/system/screen"
+import { neighbours } from "@/app/system/places"
+import { ScreenPage } from "@/app/system/screen"
 
 import { getPattern, patterns, promptLines } from "../patterns"
 
@@ -15,22 +16,21 @@ export async function generateMetadata({ params }: PageProps<"/patterns/[slug]">
   return pattern ? { title: pattern.name, description: pattern.caption } : {}
 }
 
-// One pattern: its screen, running, then what it starts from and its prompt.
+// One pattern: its screen, running, with the prompt that builds it in the
+// same box, then what it starts from.
 export default async function PatternPage({ params }: PageProps<"/patterns/[slug]">) {
   const pattern = getPattern((await params).slug)
   if (!pattern) notFound()
   const { slug, name, stage, start } = pattern
-  const lines = promptLines(pattern, siteUrl)
   return (
-    <ScreenView
-      named
+    <ScreenPage
       key={slug}
       name={name}
       src={`/${stage.kind === "worked" ? "patterns" : "blocks"}/${stage.slug}/preview`}
-      state={stage.kind === "block" ? stage.state : undefined}
+      screens={[{ name, state: stage.kind === "block" ? stage.state : undefined, text: promptLines(pattern, siteUrl).join("\n") }]}
+      other="Prompt"
       command={add([start])}
-      prompt={lines.join("\n")}
-      lines={lines}
+      {...neighbours(`/patterns/${slug}`)}
     />
   )
 }

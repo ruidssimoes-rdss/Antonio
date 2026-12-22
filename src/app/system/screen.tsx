@@ -1,125 +1,131 @@
 "use client"
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
-import { useTheme } from "next-themes"
+import { useEffect, useRef, useState } from "react"
 import { cn } from "cn"
 
-import { DropdownMenuGroup, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
+import { ArrowUpRightIcon } from "@/components/icons"
+import { SmartphoneIcon } from "@/components/site-icons"
 
-import { InstallLine, PromptMenu, ViewMenu } from "./head-tools"
-import { PageHead } from "./page-head"
+import { Detail, heading, Rule, type Neighbour } from "./detail"
+import { anchor, CodeBlock, CopyIt, ExampleFrame, focus, iconButton, NightButton, useNight } from "./example"
+import type { SourceFile } from "./files"
+import { Install } from "./install"
+import { Tip } from "./tip"
 
-// A whole screen, running, across the six columns beside the index, under the
-// page's head with what shows, copies and installs it. It lives in a frame of its own, so its layout answers its
-// own width. Page and frame talk by message (src/app/blocks/stage.tsx).
+// A ready screen's page: the piece's page with a whole screen in every box.
+// Each state of it is an example. A screen runs in a frame of its own, so its
+// layout answers its own width; page and frame talk by message
+// (stage.tsx, beside the blocks and the patterns).
 
-const noop = () => () => {}
-const widths = [
-  { value: "full", label: "Full", max: "100%" },
-  { value: "tablet", label: "Tablet", max: "768px" },
-  { value: "phone", label: "Phone", max: "390px" },
-]
-
-function ScreenView({
-  name,
-  src,
-  state: fixed,
-  states = [],
-  view = false,
-  named = false,
-  command,
-  prompt,
-  lines,
-}: {
+type ScreenState = {
   name: string
-  // The frame's address, without its theme or state.
-  src: string
-  // The one state it opens in.
   state?: string
-  states?: { value: string; label: string }[]
-  // Offers the screen's states and widths.
-  view?: boolean
-  // A strip of tabs already shows its name on a small screen.
-  named?: boolean
-  command: string
-  prompt: string
-  lines: string[]
-}) {
+  // What the box shows in place of the preview: its code, or its prompt.
+  text: string
+}
+
+function Screen({ title, src, screen, first, other }: { title: string; src: string; screen: ScreenState; first: boolean; other: string }) {
+  const { name, state, text } = screen
+  const box = useRef<HTMLDivElement>(null)
   const frame = useRef<HTMLIFrameElement>(null)
-  const mounted = useSyncExternalStore(noop, () => true, () => false)
-  const { resolvedTheme } = useTheme()
-  const theme = resolvedTheme === "dark" ? "dark" : "light"
-  const [width, setWidth] = useState("full")
-  const [state, setState] = useState(fixed ?? states[0]?.value)
+  const { mounted, night, flip } = useNight()
+  const [view, setView] = useState<"preview" | "text">("preview")
+  const [phone, setPhone] = useState(false)
+  const [near, setNear] = useState(false)
   const [ready, setReady] = useState(false)
+  const theme = night ? "dark" : "light"
+
+  // It runs only near the window.
+  useEffect(() => {
+    const el = box.current
+    if (!el || near) return
+    const observer = new IntersectionObserver((entries) => entries.some(({ isIntersecting }) => isIntersecting) && setNear(true), { rootMargin: "600px 0px" })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [near, view])
 
   useEffect(() => {
-    function onMessage(event: MessageEvent) {
-      if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow) return
-      const data = event.data as { type?: string; state?: string } | null
-      if (data?.type === "antonio-block-ready") setReady(true)
-      if (data?.type === "antonio-block-state" && data.state) setState(data.state)
-    }
-    window.addEventListener("message", onMessage)
-    return () => window.removeEventListener("message", onMessage)
-  }, [])
-
-  useEffect(() => {
-    if (ready) frame.current?.contentWindow?.postMessage({ type: "antonio-block", theme, state }, window.location.origin)
-  }, [ready, theme, state])
+    if (ready) frame.current?.contentWindow?.postMessage(src.startsWith("/patterns/") ? { type: "antonio-pattern", theme, version: "after" } : { type: "antonio-block", theme, state }, window.location.origin)
+  }, [ready, src, theme, state])
 
   // The first address carries the theme and the state, so it paints right.
-  const [first, setFirst] = useState<string>()
-  if (mounted && resolvedTheme && !first) setFirst(`${src}?theme=${theme}${state ? `&state=${state}` : ""}`)
+  const address = `${src}?theme=${theme}${state ? `&state=${state}` : ""}`
+  const [start, setStart] = useState<string>()
+  if (mounted && near && !start) setStart(address)
 
-  const shape = widths.find(({ value }) => value === width) ?? widths[0]
   return (
-    <>
-      <PageHead name={name} named={named} className={cn(!named && "flex-wrap wide:flex-nowrap")}>
-        <InstallLine line={command} className={named ? "flex-1 justify-between wide:mr-1 wide:flex-none" : "order-last w-full justify-between wide:order-none wide:mr-1 wide:w-auto"} />
-        {view && (
-          <ViewMenu>
-            {states.length > 1 && (
-              <DropdownMenuGroup>
-                <DropdownMenuLabel>State</DropdownMenuLabel>
-                <DropdownMenuRadioGroup value={state} onValueChange={(next) => setState(String(next))}>
-                  {states.map(({ value, label }) => (
-                    <DropdownMenuRadioItem key={value} value={value}>
-                      {label}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </DropdownMenuGroup>
+    <ExampleFrame
+      name={name}
+      first={first}
+      options={{ preview: "Preview", text: other }}
+      value={view}
+      onValue={(next) => {
+        setReady(false)
+        setStart(undefined)
+        setView(next)
+      }}
+      tools={
+        <>
+          <Tip label="Phone">
+            <button type="button" aria-label={`Show ${name} on a phone`} aria-pressed={phone} className={cn(iconButton, "aria-pressed:bg-muted aria-pressed:text-foreground max-md:hidden")} onClick={() => setPhone(!phone)}>
+              <SmartphoneIcon />
+            </button>
+          </Tip>
+          <Tip label="Open">
+            <a href={address} target="_blank" rel="noreferrer" aria-label={`Open ${name} in a new tab`} className={iconButton}>
+              <ArrowUpRightIcon />
+            </a>
+          </Tip>
+          <NightButton name={name} night={night} onFlip={flip} />
+          <CopyIt value={text} label={`Copy the ${other.toLowerCase()}`} />
+        </>
+      }
+    >
+      {view === "text" ? (
+        <CodeBlock className="mt-3 h-80">{text}</CodeBlock>
+      ) : (
+        <div ref={box} className={cn("mt-3 flex h-160 justify-center rounded-tile site-fabric md:h-200", theme)}>
+          <div className={cn("relative size-full overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-border", phone ? "max-w-97.5" : "rounded-tile")}>
+            {start && (
+              <iframe
+                ref={frame}
+                src={start}
+                title={`${title}, ${name}`}
+                onLoad={() => setReady(true)}
+                className={cn("size-full transition-opacity duration-quick ease-drum", focus, ready ? "opacity-100" : "opacity-0")}
+              />
             )}
-            <DropdownMenuGroup className="hidden wide:block">
-              <DropdownMenuLabel>Width</DropdownMenuLabel>
-              <DropdownMenuRadioGroup value={width} onValueChange={(next) => setWidth(String(next))}>
-                {widths.map(({ value, label }) => (
-                  <DropdownMenuRadioItem key={value} value={value}>
-                    {label}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </DropdownMenuGroup>
-          </ViewMenu>
-        )}
-        <PromptMenu prompt={prompt} lines={lines} />
-      </PageHead>
-      <div className="flex h-[calc(100dvh-(--spacing(48)))] min-h-120 min-w-0 justify-center wide:col-span-6 wide:h-auto wide:min-h-0">
-        <div style={{ maxWidth: shape.max }} className="relative size-full overflow-hidden site-card after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-border after:ring-inset transition-[max-width] duration-move ease-drum motion-reduce:transition-none">
-          {first && (
-            <iframe
-              ref={frame}
-              src={first}
-              title={`${name}, running`}
-              onLoad={() => setReady(true)}
-              className={cn("size-full transition-opacity duration-quick ease-drum", ready ? "opacity-100" : "opacity-0")}
-            />
-          )}
+          </div>
+          {phone && <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit] inset-ring inset-ring-border" />}
         </div>
-      </div>
-    </>
+      )}
+    </ExampleFrame>
   )
 }
 
-export { ScreenView }
+function ScreenPage({ name, src, screens, other = "Code", command, files, previous, next }: { name: string; src: string; screens: ScreenState[]; other?: string; command: string; files?: SourceFile[]; previous?: Neighbour; next?: Neighbour }) {
+  const [first, ...rest] = screens
+  const box = (screen: ScreenState) => <Screen key={screen.name} title={name} src={src} screen={screen} first={screen === first} other={other} />
+  return (
+    <Detail
+      name={name}
+      previous={previous}
+      next={next}
+      parts={[{ id: "installation", name: "Installation" }, ...(rest.length ? [{ id: "examples", name: "Examples" }] : []), ...rest.map((each) => ({ id: anchor(each.name), name: each.name }))]}
+    >
+      {box(first)}
+      <Install command={command} files={files} />
+      {rest.length > 0 && (
+        <>
+          <Rule />
+          <h2 id="examples" className={heading}>
+            Examples
+          </h2>
+          {rest.map(box)}
+        </>
+      )}
+    </Detail>
+  )
+}
+
+export { ScreenPage }

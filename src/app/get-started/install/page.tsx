@@ -1,20 +1,14 @@
 import type { Metadata } from "next"
 
+import { Detail, Part } from "@/app/system/detail"
+import { Command, Row, Rows } from "@/app/system/document"
+import { CodeBlock, CopyIt } from "@/app/system/example"
+import { neighbours } from "@/app/system/places"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import {
-  CodeBlock,
-  CodeBlockActions,
-  CodeBlockContent,
-  CodeBlockCopyButton,
-  CodeBlockHeader,
-  CodeBlockTitle,
-} from "@/components/ui/code-block"
 import { Link } from "@/components/ui/link"
-import { PageTransition } from "@/app/page-transition"
-import { SpecItem, SpecList, SpecPage, SpecSection, specColumn } from "@/app/foundations/spec-list"
 
-import { CommandChip, ManagerSwitch } from "../commands"
+import { ManagerSwitch } from "../commands"
 import { add, install, newApp, requirements } from "../install"
 
 export const metadata: Metadata = {
@@ -32,9 +26,7 @@ const brandTokens = `:root, .light {
   --brand-foreground: #111111;
 }`
 
-// The install guide on the specimen list (8 Dec): what an app needs, the
-// commands, the notes that matter, the brand and the agent files. Each row
-// is what it does on the left and the thing to copy on the right.
+// Every command, by what it does.
 const commands: { job: string; line: string }[] = [
   { job: "Add António to this app", line: install.setup[0] },
   { job: "Add one piece", line: install.example },
@@ -61,104 +53,73 @@ const agentFiles: { href: string; job: string }[] = [
   { href: "/library/button.md", job: "Any page as Markdown: add .md" },
 ]
 
+const parts = ["Requirements", "Commands", "Notes", "Brand", "For agents"].map((name) => ({ id: name.toLowerCase().replace(" ", "-"), name }))
+
 export default function Install() {
   return (
-    <PageTransition>
-      <div data-page-content className="w-full max-w-(--size-page) pb-16">
-        <div className={specColumn}>
-          <SpecPage title="Install guide" intro="Add António to an app, add pieces, set the brand and point your agent at it.">
-            <SpecSection id="requirements" title="Requirements">
-              <SpecList>
-                {requirements.map(({ name, need }) => (
-                  <SpecItem key={name}>
-                    <p className="flex items-baseline gap-4 text-sm">
-                      <code className="w-24 shrink-0 font-mono text-xs">{name}</code>
-                      <span className="text-muted-foreground">{need.charAt(0).toUpperCase() + need.slice(1)}</span>
-                    </p>
-                  </SpecItem>
-                ))}
-                <SpecItem>
-                  <div className="flex flex-col items-start gap-2">
-                    <p className="text-sm">A new app with all of them</p>
-                    <CommandChip line={newApp} />
-                  </div>
-                </SpecItem>
-              </SpecList>
-            </SpecSection>
-
-            <SpecSection title="Commands" action={<ManagerSwitch />}>
-              <SpecList>
-                {commands.map(({ job, line }) => (
-                  <SpecItem key={line} chips={[]}>
-                    <div className="flex items-center justify-between gap-6 max-sm:flex-col max-sm:items-start">
-                      <p className="text-sm">{job}</p>
-                      <CommandChip line={line} />
-                    </div>
-                  </SpecItem>
-                ))}
-              </SpecList>
-            </SpecSection>
-
-            <SpecSection title="Notes">
-              <SpecList>
-                {notes.map((note, index) => (
-                  <SpecItem key={note} lead={index + 1}>
-                    <p className="text-sm">{note}</p>
-                  </SpecItem>
-                ))}
-              </SpecList>
-            </SpecSection>
-
-            <SpecSection title="Brand" action={<CommandChip line={install.brand} />}>
-              <SpecList>
-                {(["light", "dark"] as const).map((theme) => (
-                  <SpecItem
-                    key={theme}
-                    chips={[{ value: theme === "light" ? "Day" : "Night", copy: false }]}
-                    className={`brand-sample ${theme} bg-background text-foreground`}
-                  >
-                    {/* A picture of the brand, not controls: inert. */}
-                    <div inert className="flex flex-wrap items-center gap-3">
-                      <Button>Book lesson</Button>
-                      <Badge>New</Badge>
-                      <Button
-                        variant="outline"
-                        className="outline-(length:--size-focus) outline-offset-1 outline-(--ring) outline-solid"
-                      >
-                        Focused
-                      </Button>
-                    </div>
-                  </SpecItem>
-                ))}
-              </SpecList>
-              <CodeBlock size="sm">
-                <CodeBlockHeader>
-                  <CodeBlockTitle>brand.css</CodeBlockTitle>
-                  <CodeBlockActions>
-                    <CodeBlockCopyButton value={brandTokens} />
-                  </CodeBlockActions>
-                </CodeBlockHeader>
-                <CodeBlockContent>{brandTokens}</CodeBlockContent>
-              </CodeBlock>
-            </SpecSection>
-
-            <SpecSection title="For agents" action={<CommandChip line={add(["skill"])} />}>
-              <SpecList>
-                {agentFiles.map(({ href, job }) => (
-                  <SpecItem key={href} chips={[{ value: href, copy: false }]}>
-                    <Link href={href} className="text-sm">
-                      {job}
-                    </Link>
-                  </SpecItem>
-                ))}
-              </SpecList>
-            </SpecSection>
-          </SpecPage>
-          <p className="text-xs text-muted-foreground">
-            António is built on open source work. <Link href="/credits">Credits</Link>
-          </p>
+    <Detail name="Install guide" {...neighbours("/get-started/install")} parts={parts}>
+      <Part first name="Requirements">
+        <Rows>
+          {requirements.map(({ name, need }) => (
+            <Row key={name} label={name}>
+              <span className="text-muted-foreground">{need.charAt(0).toUpperCase() + need.slice(1)}</span>
+            </Row>
+          ))}
+          <Row label="A new app with all of them">
+            <Command line={newApp} />
+          </Row>
+        </Rows>
+      </Part>
+      <Part name="Commands" action={<ManagerSwitch />}>
+        <Rows>
+          {commands.map(({ job, line }) => (
+            <Row key={line} label={job}>
+              <Command line={line} />
+            </Row>
+          ))}
+        </Rows>
+      </Part>
+      <Part name="Notes">
+        <Rows>
+          {notes.map((note) => (
+            <Row key={note} label={<span className="font-normal text-muted-foreground">{note}</span>} />
+          ))}
+        </Rows>
+      </Part>
+      <Part name="Brand" action={<CopyIt value={brandTokens} label="Copy brand.css" />}>
+        <Rows>
+          <Row label="Add a brand">
+            <Command line={install.brand} />
+          </Row>
+        </Rows>
+        {/* A picture of the brand, not controls: inert. */}
+        <div inert className="mt-4 grid gap-4 md:grid-cols-2">
+          {(["light", "dark"] as const).map((theme) => (
+            <div key={theme} className={`brand-sample ${theme} flex min-h-40 flex-wrap items-center justify-center gap-3 rounded-tile p-4 text-foreground inset-ring inset-ring-border site-fabric`}>
+              <Button>Book lesson</Button>
+              <Badge>New</Badge>
+              <Button variant="outline" className="outline-(length:--size-focus) outline-offset-1 outline-(--ring) outline-solid">
+                Focused
+              </Button>
+            </div>
+          ))}
         </div>
-      </div>
-    </PageTransition>
+        <CodeBlock className="mt-4">{brandTokens}</CodeBlock>
+      </Part>
+      <Part name="For agents">
+        <Rows>
+          <Row label="The rules as an agent skill, in your app">
+            <Command line={add(["skill"])} />
+          </Row>
+          {agentFiles.map(({ href, job }) => (
+            <Row key={href} label={job}>
+              <Link href={href} className="font-mono">
+                {href}
+              </Link>
+            </Row>
+          ))}
+        </Rows>
+      </Part>
+    </Detail>
   )
 }

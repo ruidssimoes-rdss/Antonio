@@ -1,21 +1,18 @@
 "use client"
 
-import Link from "next/link"
 import { createContext, use, useEffect, useRef, useState, type ReactNode } from "react"
 
 import { PauseCircleIcon, RefreshCcwIcon } from "@/components/site-icons"
-import { Button } from "@/components/ui/button"
-import { Toggle } from "@/components/ui/toggle"
 import { ReducedMotionScope, useReducedMotion } from "@/components/ui/use-reduced-motion"
-import { Tip } from "@/app/system/bars"
-import { Canvas } from "@/app/system/canvas"
-import { Code, Panel } from "@/app/system/panel"
-import { DemoMenu, DemoStage } from "@/app/system/piece-object"
-
-type UsedBy = { href: string; name: string }
+import { Detail, heading, Part, Rule, type Neighbour } from "@/app/system/detail"
+import { anchor, Examples, iconButton } from "@/app/system/example"
+import { Cards, type Card } from "@/app/system/overview"
+import { Table } from "@/app/system/table"
+import { Tip } from "@/app/system/tip"
 
 // Each Replay click counts up; a stage runs its behaviour on every new count.
-const StageContext = createContext({ run: 0, reduced: false })
+// `only` is the number of the example this stage is drawn for.
+const StageContext = createContext({ run: 0, reduced: false, only: 0 })
 
 function useStage() {
   return use(StageContext)
@@ -35,78 +32,118 @@ function useReplay(play: () => void | (() => void)) {
   }, [run])
 }
 
-// A behaviour's page: it runs on the canvas, Replay and Reduced motion at the
-// canvas's corner, its code and the pieces that use it in the panel. Reduced
-// motion holds on this canvas only (and the popups it opens), through
-// data-reduced-motion and ReducedMotionScope. When the system already asks
-// for it the toggle is on and stays put.
-function MotionStage({ name, code, prompt, usedBy, children }: { name: string; code: string; prompt: string; usedBy: UsedBy[]; children: ReactNode }) {
+// One example of a behaviour, with Replay and Reduced motion among its tools.
+// Reduced motion holds on this example only (and the popups it opens),
+// through data-reduced-motion and ReducedMotionScope. When the system already
+// asks for it the button is on and stays put.
+function MotionExample({ name, title, code, list, only, children }: { name: string; title: string; code: string; list: string[]; only: number; children: ReactNode }) {
   const [run, setRun] = useState(0)
   const [reduced, setReduced] = useState(false)
-  const [demos, setDemos] = useState<string[]>([])
-  const [active, setActive] = useState(0)
   const system = useReducedMotion()
   const label = system ? "Reduced motion, on in your system" : "Reduced motion"
-
+  const shown = name || title
   return (
-    <>
-      <ReducedMotionScope reduced={reduced}>
-        <StageContext value={{ run, reduced }}>
-          <div data-motion-stage="" data-reduced-motion={reduced ? "" : undefined} className="contents [--demo-width:--spacing(160)]">
-            <Canvas
-              name={name}
-              named
-              tools={
+    <ReducedMotionScope reduced={reduced}>
+      <StageContext value={{ run, reduced, only }}>
+        <div data-motion-stage="" data-reduced-motion={reduced ? "" : undefined} className="contents [&_:has(>[data-example])]:contents">
+          <Examples.Provider
+            value={{
+              list: list.map((each) => ({ name: each, code })),
+              only,
+              fallback: code,
+              title,
+              tools: (
                 <>
                   <Tip label="Replay">
-                    <Button variant="ghost" size="icon" aria-label="Replay" className="pointer-coarse:size-11" onClick={() => setRun((count) => count + 1)}>
+                    <button type="button" aria-label={`Replay ${shown}`} className={iconButton} onClick={() => setRun((count) => count + 1)}>
                       <RefreshCcwIcon />
-                    </Button>
+                    </button>
                   </Tip>
                   <Tip label={label}>
-                    <Toggle aria-label={label} className="size-7 px-0 pointer-coarse:size-11" pressed={reduced || system} disabled={system} onPressedChange={setReduced}>
+                    <button
+                      type="button"
+                      aria-label={`${label}, ${shown}`}
+                      aria-pressed={reduced || system}
+                      aria-disabled={system}
+                      className={`${iconButton} aria-pressed:bg-muted aria-pressed:text-foreground`}
+                      onClick={() => !system && setReduced(!reduced)}
+                    >
                       <PauseCircleIcon />
-                    </Toggle>
+                    </button>
                   </Tip>
                 </>
-              }
-              menu={demos.length > 1 && <DemoMenu demos={demos} active={active} onActive={setActive} />}
-            >
-              <DemoStage active={active} count={demos.length} onDemos={setDemos} onActive={setActive}>
-                {children}
-              </DemoStage>
-            </Canvas>
-          </div>
-        </StageContext>
-      </ReducedMotionScope>
-      <Panel
-        label={`${name}, code`}
-        prompt={prompt}
-        pages={[
-          { value: "code", label: "Code", copy: code, body: <Code>{code}</Code> },
-          ...(usedBy.length > 0
-            ? [
-                {
-                  value: "used",
-                  label: "Used by",
-                  body: (
-                    <ul className="-mx-2 text-sm">
-                      {usedBy.map((piece) => (
-                        <li key={piece.href}>
-                          <Link href={piece.href} className="flex h-8 items-center rounded-sm px-2 outline-none pointer-coarse:h-11 hover:bg-tile-on focus-visible:outline-(length:--size-focus) focus-visible:outline-ring focus-visible:outline-solid">
-                            {piece.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  ),
-                },
-              ]
-            : []),
-        ]}
-      />
-    </>
+              ),
+            }}
+          >
+            {children}
+          </Examples.Provider>
+        </div>
+      </StageContext>
+    </ReducedMotionScope>
   )
 }
 
-export { MotionStage, useReplay, useStage }
+// A behaviour's page: the piece's page, playing. Each example runs on its
+// own; under them, what it does in words, and the pieces that use it.
+function MotionPage({
+  name,
+  code,
+  demos = [""],
+  words,
+  usedBy,
+  previous,
+  next,
+  children,
+}: {
+  name: string
+  code: string
+  demos?: string[]
+  words?: { head: string[]; rows: { name: string; text: string }[] }
+  usedBy: Card[]
+  previous?: Neighbour
+  next?: Neighbour
+  children: ReactNode
+}) {
+  const others = demos.slice(1)
+  const example = (demo: string, index: number) => (
+    <MotionExample key={demo} name={demo} title={name} code={code} list={demos} only={index}>
+      {children}
+    </MotionExample>
+  )
+  return (
+    <Detail
+      name={name}
+      previous={previous}
+      next={next}
+      parts={[
+        ...(others.length ? [{ id: "examples", name: "Examples" }] : []),
+        ...others.map((demo) => ({ id: anchor(demo), name: demo })),
+        ...(words ? [{ id: "rules", name: "Rules" }] : []),
+        ...(usedBy.length ? [{ id: "used-by", name: "Used by" }] : []),
+      ]}
+    >
+      {example(demos[0], 0)}
+      {others.length > 0 && (
+        <>
+          <Rule />
+          <h2 id="examples" className={heading}>
+            Examples
+          </h2>
+          {others.map((demo, index) => example(demo, index + 1))}
+        </>
+      )}
+      {words && (
+        <Part name="Rules">
+          <Table stack head={words.head} widths={[30, 70]} rows={words.rows.map((row) => ({ key: row.name, cells: [row.name, row.text] }))} />
+        </Part>
+      )}
+      {usedBy.length > 0 && (
+        <Part name="Used by">
+          <Cards cards={usedBy} />
+        </Part>
+      )}
+    </Detail>
+  )
+}
+
+export { MotionPage, useReplay, useStage }

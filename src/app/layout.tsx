@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col bg-ground">
+      <body className="flex min-h-full flex-col bg-background">
         <ThemeProvider
           attribute="class"
           value={{ light: "theme-light", dark: "dark" }}

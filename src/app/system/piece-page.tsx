@@ -1,134 +1,40 @@
 "use client"
 
-import Link from "next/link"
-import { useEffect, useState, type ReactNode } from "react"
-import { cn } from "cn"
+import type { ReactNode } from "react"
 
 import type { PropsComponent } from "@/app/library/props"
-import { ArrowLeftIcon, ArrowRightIcon, ListViewIcon } from "@/components/icons"
 
-import { anchor, CodeBlock, CopyIt, Examples, focus, Switcher, type ExampleCode } from "./example"
-import { Tip } from "./tip"
+import { Detail, heading, Part, Rule, type Neighbour } from "./detail"
+import { anchor, Examples, type ExampleCode } from "./example"
+import type { SourceFile } from "./files"
+import { Install } from "./install"
+import { Table } from "./table"
 
 // A piece's page, top to bottom: its name, the first example, how to install
 // it, every other example, its props, and the pieces before and after it.
 
-type Neighbour = { href: string; name: string } | undefined
-type SourceFile = { path: string; content: string }
-
-const raised = "bg-background shadow-xs inset-ring inset-ring-control-edge transition-colors duration-quick ease-even hover:bg-muted"
-
-function Step({ to, label, children }: { to: Neighbour; label: string; children: ReactNode }) {
-  if (!to) return null
-  return (
-    <Tip label={to.name}>
-      <Link href={to.href} aria-label={`${label}, ${to.name}`} className={cn("inline-flex size-7 items-center justify-center rounded-md text-quiet-foreground hover:text-muted-foreground pointer-coarse:relative pointer-coarse:after:absolute pointer-coarse:after:-inset-y-2 pointer-coarse:after:-inset-x-1 [&_svg]:size-4", raised, focus)}>
-        {children}
-      </Link>
-    </Tip>
-  )
-}
-
-const heading = "site-xl scroll-mt-24 font-strong"
-const Rule = () => <div aria-hidden="true" className="my-10 site-dots md:my-12" />
-
-function Install({ command, files }: { command: string; files: SourceFile[] }) {
-  const [by, setBy] = useState<"cli" | "manual">("cli")
-  return (
-    <>
-      <div className="flex h-9 items-center justify-between gap-3 md:justify-end">
-        <CopyIt value={by === "cli" ? command : files.map(({ content }) => content).join("\n\n")} label={by === "cli" ? "Copy the command" : "Copy the code"} />
-        <Switcher label="Install with" options={{ cli: "CLI", manual: "Manual" }} value={by} onValue={setBy} />
-      </div>
-      {by === "cli" ? (
-        <CodeBlock className="mt-3">{command}</CodeBlock>
-      ) : (
-        files.map(({ path, content }) => (
-          <CodeBlock key={path} className="mt-3 h-120">
-            {files.length > 1 ? `// ${path}\n\n${content}` : content}
-          </CodeBlock>
-        ))
-      )}
-    </>
-  )
-}
-
-const cell = "border-t border-border px-4 py-3 align-top"
-const headCell = "site-xs px-4 py-2 font-strong text-muted-foreground"
-
 function PropsTable({ component }: { component: PropsComponent }) {
-  if (!component.props.length) return null
   return (
-    <section className="mt-8">
+    <section>
       <h3 className="site-lg font-strong">{component.name}</h3>
-      <div className="mt-5 site-strip rounded-xl bg-background shadow-xs inset-ring inset-ring-border">
-        <table className="w-full min-w-200 table-fixed border-collapse text-left site-sm">
-          <colgroup>
-            <col className="w-[22%]" />
-            <col className="w-[24%]" />
-            <col className="w-[12%]" />
-            <col className="w-[42%]" />
-          </colgroup>
-          <thead className="bg-muted">
-            <tr>
-              {["Prop", "Type", "Default", "Description"].map((name) => (
-                <th key={name} scope="col" className={headCell}>
-                  {name}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {component.props.map((prop) => (
-              <tr key={prop.name}>
-                <th scope="row" className={`${cell} font-mono font-strong wrap-anywhere`}>
-                  {prop.name}
-                  {prop.required && <span className="text-muted-foreground">*</span>}
-                </th>
-                <td className={cn(cell, "font-mono wrap-anywhere text-muted-foreground")}>{prop.type}</td>
-                <td className={cn(cell, "font-mono wrap-anywhere text-muted-foreground")}>{prop.default ?? "-"}</td>
-                <td className={cn(cell, "text-muted-foreground")}>{prop.description || "-"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <Table
+        className="mt-5"
+        head={["Prop", "Type", "Default", "Description"]}
+        widths={[22, 24, 12, 42]}
+        rows={component.props.map((prop) => ({
+          key: prop.name,
+          cells: [
+            <code key="name" className="font-mono">
+              {prop.name}
+              {prop.required && <span className="text-muted-foreground">*</span>}
+            </code>,
+            <code key="type" className="font-mono">{prop.type}</code>,
+            <code key="default" className="font-mono">{prop.default ?? "-"}</code>,
+            prop.description || "-",
+          ],
+        }))}
+      />
     </section>
-  )
-}
-
-// The parts of the page, beside it where there is room.
-function OnThisPage({ parts }: { parts: { id: string; name: string }[] }) {
-  const [at, setAt] = useState("")
-  useEffect(() => {
-    const read = () => {
-      const passed = parts.filter(({ id }) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < 140)
-      setAt(passed.at(-1)?.id ?? "")
-    }
-    read()
-    window.addEventListener("scroll", read, { passive: true })
-    return () => window.removeEventListener("scroll", read)
-  }, [parts])
-  return (
-    <nav aria-label="On this page" className="sticky top-24 mt-24 ml-8 hidden w-54 shrink-0 self-start 2xl:block">
-      <p className="site-xs flex items-center gap-2 font-strong">
-        <ListViewIcon className="size-4 text-quiet-foreground" />
-        On this page
-      </p>
-      <ul className="mt-4 flex flex-col gap-2 border-l-2 border-border">
-        {parts.map(({ id, name }) => (
-          <li key={id} className="flex">
-            <a
-              href={`#${id}`}
-              aria-current={at === id ? "location" : undefined}
-              className={cn("site-sm -ml-0.5 border-l-2 border-transparent pl-3 font-strong text-muted-foreground transition-colors duration-quick ease-even hover:text-foreground aria-[current]:border-foreground aria-[current]:text-foreground", focus)}
-            >
-              {name}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
   )
 }
 
@@ -149,8 +55,8 @@ function PiecePage({
   files: SourceFile[]
   examples: ExampleCode[]
   components: PropsComponent[]
-  previous: Neighbour
-  next: Neighbour
+  previous?: Neighbour
+  next?: Neighbour
   // The piece's demos: one tree, drawn once for the first example and once
   // for the others.
   children: ReactNode
@@ -166,70 +72,35 @@ function PiecePage({
   // Whatever a demo wraps its examples in gives way to the page's own column.
   const column = "contents [&_:has(>[data-example])]:contents"
   return (
-    <div className="flex">
-      <article className="mx-auto w-full max-w-304 min-w-0">
-        <header className="mb-10 flex items-start justify-between gap-2">
-          <h1 className="site-title font-strong">{name}</h1>
-          <div className="mt-0.75 flex shrink-0 items-center gap-2">
-            <Step to={previous} label="Previous">
-              <ArrowLeftIcon />
-            </Step>
-            <Step to={next} label="Next">
-              <ArrowRightIcon />
-            </Step>
+    <Detail name={name} previous={previous} next={next} parts={parts}>
+      <div className={column}>
+        <Examples.Provider value={{ ...value, part: "first" }}>{children}</Examples.Provider>
+      </div>
+      <Install command={command} files={files} />
+      {others.length > 0 && (
+        <>
+          <Rule />
+          <h2 id="examples" className={heading}>
+            Examples
+          </h2>
+          <div className={column}>
+            <Examples.Provider value={{ ...value, part: "rest" }}>{children}</Examples.Provider>
           </div>
-        </header>
-        <div className={column}>
-          <Examples.Provider value={{ ...value, part: "first" }}>{children}</Examples.Provider>
-        </div>
-        <Rule />
-        <h2 id="installation" className="sr-only">
-          Installation
-        </h2>
-        <Install command={command} files={files} />
-        {others.length > 0 && (
-          <>
-            <Rule />
-            <h2 id="examples" className={heading}>
-              Examples
-            </h2>
-            <div className={column}>
-              <Examples.Provider value={{ ...value, part: "rest" }}>{children}</Examples.Provider>
-            </div>
-          </>
-        )}
-        {components.length > 0 && (
-          <>
-            <Rule />
-            <h2 id="props" className={heading}>
-              Props
-            </h2>
-            {components.map((component) => (
-              <PropsTable key={component.name} component={component} />
-            ))}
-          </>
-        )}
-        <Rule />
-        <nav aria-label="Next pieces" className="flex justify-between gap-3">
-          {previous ? (
-            <Link href={previous.href} className={cn("site-sm inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-strong", raised, focus)}>
-              <ArrowLeftIcon className="size-4 text-quiet-foreground" />
-              {previous.name}
-            </Link>
-          ) : (
-            <span />
-          )}
-          {next && (
-            <Link href={next.href} className={cn("site-sm inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-strong", raised, focus)}>
-              {next.name}
-              <ArrowRightIcon className="size-4 text-quiet-foreground" />
-            </Link>
-          )}
-        </nav>
-      </article>
-      <OnThisPage parts={parts} />
-    </div>
+        </>
+      )}
+      {components.length > 0 && (
+        <Part name="Props">
+          <div className="flex flex-col gap-8">
+            {components
+              .filter(({ props }) => props.length)
+              .map((component) => (
+                <PropsTable key={component.name} component={component} />
+              ))}
+          </div>
+        </Part>
+      )}
+    </Detail>
   )
 }
 
-export { PiecePage, Rule }
+export { PiecePage }

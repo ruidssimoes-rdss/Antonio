@@ -2,7 +2,6 @@
 
 import * as React from "react"
 
-import { Button } from "@/components/ui/button"
 import { Row } from "@/app/library/demos/row"
 
 import { SlideToConfirm } from "./slide-to-confirm"
@@ -62,15 +61,6 @@ function SlideToConfirmStage() {
       <Row label="Disabled">
         <SlideToConfirm label="Slide to refund the booking" doneLabel="Refunded" disabled />
       </Row>
-      <Button
-        variant="ghost"
-        onClick={() => {
-          setRound((n) => n + 1)
-          setCancelled(false)
-        }}
-      >
-        Reset
-      </Button>
     </>
   )
 }

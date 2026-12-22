@@ -4,17 +4,14 @@ import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react"
 import { cn } from "cn"
 
-import { SearchIcon } from "@/components/icons"
-import { Button } from "@/components/ui/button"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import type { CatalogueRow } from "@/catalogue"
 import { resolve } from "../../../packages/cli/bin/resolve.mjs"
 
+import { navIcons } from "./nav-icons"
 import type { Place, Thing } from "./places"
 
-// Search: the icon at the end of the first bar, or Cmd K. It drops under its
-// bar in the menus' own paper: the field, then what it found, each with
-// the group it lives in.
+// Search: the icon beside the name, or Cmd K. The field, then what it found,
+// each with its icon and the group it lives in.
 
 type Found = Thing & { place: string; leads: boolean }
 
@@ -35,54 +32,8 @@ function score(thing: Found, typed: string[]) {
   return starts(thing.synonyms.join(" ")) ? 1 : 0
 }
 
-function Search({ places, rows, open, onOpenChange, triggerClass }: { places: Place[]; rows: CatalogueRow[]; open: boolean; onOpenChange: (open: boolean) => void; triggerClass?: string }) {
-  const trigger = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey) || event.shiftKey || event.altKey) return
-      event.preventDefault()
-      onOpenChange(!open)
-    }
-    window.addEventListener("keydown", onKeyDown)
-    return () => window.removeEventListener("keydown", onKeyDown)
-  }, [open, onOpenChange])
-  return (
-    <>
-      <Tooltip>
-        <TooltipTrigger
-          render={
-            <Button
-              ref={trigger}
-              variant="ghost"
-              size="icon"
-              aria-label="Search"
-              aria-haspopup="dialog"
-              aria-expanded={open}
-              data-search-trigger=""
-              className={cn(triggerClass, "aria-expanded:bg-transparent")}
-              onClick={() => onOpenChange(!open)}
-            />
-          }
-        >
-          <SearchIcon />
-        </TooltipTrigger>
-        <TooltipContent>Search</TooltipContent>
-      </Tooltip>
-      {open && (
-        <Drop
-          places={places}
-          rows={rows}
-          onClose={(refocus) => {
-            onOpenChange(false)
-            if (refocus) trigger.current?.focus({ preventScroll: true })
-          }}
-        />
-      )}
-    </>
-  )
-}
-
-function Drop({ places, rows, onClose, className = "absolute inset-x-2.5 top-full mt-2 wide:inset-x-0" }: { places: Place[]; rows: CatalogueRow[]; onClose: (refocus: boolean) => void; className?: string }) {
+// Search over the page, in the middle of the window.
+function SearchPanel({ places, rows, onClose }: { places: Place[]; rows: CatalogueRow[]; onClose: () => void }) {
   const id = useId()
   const router = useRouter()
   const pathname = usePathname()
@@ -114,7 +65,7 @@ function Drop({ places, rows, onClose, className = "absolute inset-x-2.5 top-ful
     input.current?.focus({ preventScroll: true })
     function onPointerDown(event: PointerEvent) {
       const target = event.target
-      if (target instanceof Element && !box.current?.contains(target) && !target.closest("[data-search-trigger]")) onClose(false)
+      if (target instanceof Element && !box.current?.contains(target) && !target.closest("[data-search-trigger]")) onClose()
     }
     window.addEventListener("pointerdown", onPointerDown)
     return () => window.removeEventListener("pointerdown", onPointerDown)
@@ -125,7 +76,7 @@ function Drop({ places, rows, onClose, className = "absolute inset-x-2.5 top-ful
   }, [id, at])
 
   function go(thing: Found) {
-    onClose(false)
+    onClose()
     if (thing.href !== pathname) router.push(thing.href)
   }
 
@@ -140,9 +91,9 @@ function Drop({ places, rows, onClose, className = "absolute inset-x-2.5 top-ful
     } else if (event.key === "Escape") {
       event.preventDefault()
       if (query) setQuery("")
-      else onClose(true)
+      else onClose()
     } else if (event.key === "Tab") {
-      onClose(true)
+      onClose()
     }
   }
 
@@ -152,7 +103,7 @@ function Drop({ places, rows, onClose, className = "absolute inset-x-2.5 top-ful
       role="dialog"
       aria-label="Search"
       onKeyDown={onKeys}
-      className={cn("z-50 flex max-h-[min(--spacing(140),70dvh)] flex-col overflow-hidden site-menu bg-popover text-sm text-popover-foreground shadow-paper duration-quick ease-drum animate-in fade-in-0 slide-in-from-top-1 motion-reduce:animate-none", className)}
+      className="fixed inset-x-4 top-4 z-50 mx-auto flex max-h-[min(--spacing(140),70dvh)] max-w-140 flex-col overflow-hidden rounded-xl bg-popover site-sm text-popover-foreground shadow-paper duration-quick ease-drum animate-in fade-in-0 slide-in-from-top-1 motion-reduce:animate-none md:top-24"
     >
       <input
         ref={input}
@@ -169,10 +120,12 @@ function Drop({ places, rows, onClose, className = "absolute inset-x-2.5 top-ful
           setQuery(event.target.value)
           setAt(0)
         }}
-        className="h-12 w-full shrink-0 bg-transparent px-4 text-base outline-none placeholder:text-faint md:text-sm"
+        className="h-12 w-full shrink-0 bg-transparent px-4 site-md outline-none placeholder:text-muted-foreground md:site-sm"
       />
       <ul id={id} role="listbox" aria-label="Results" className={cn("site-scroll", found.length > 0 && "border-t border-border p-1.5")}>
-        {found.map((thing, index) => (
+        {found.map((thing, index) => {
+          const Icon = navIcons[thing.href]
+          return (
           <li
             key={thing.href}
             id={`${id}-${index}`}
@@ -180,14 +133,16 @@ function Drop({ places, rows, onClose, className = "absolute inset-x-2.5 top-ful
             aria-selected={index === at}
             onPointerMove={() => setAt(index)}
             onClick={() => go(thing)}
-            className={cn("flex h-11 cursor-default items-center justify-between gap-4 rounded-sm px-2.5 wide:h-8", index === at && "bg-popover-accent")}
+            className={cn("flex h-11 cursor-default items-center gap-2 rounded-md px-2.5 md:h-9", index === at && "bg-popover-accent")}
           >
-            <span className="truncate">{thing.name}</span>
-            <span className="shrink-0 text-faint">{thing.place}</span>
+            {Icon && <Icon className={cn("size-4 shrink-0", index === at ? "text-foreground" : "text-quiet-foreground")} />}
+            <span className="flex-1 truncate font-strong">{thing.name}</span>
+            <span className="shrink-0 text-muted-foreground">{thing.place}</span>
           </li>
-        ))}
+          )
+        })}
       </ul>
-      {query.trim() && found.length === 0 && <p className="border-t border-border px-4 py-4 text-faint">No match</p>}
+      {query.trim() && found.length === 0 && <p className="border-t border-border px-4 py-4 text-muted-foreground">No match</p>}
     </div>
   )
 }
@@ -205,9 +160,4 @@ function useSearchKey(setOpen: (change: (open: boolean) => boolean) => void) {
   }, [setOpen])
 }
 
-// Search over the page, in the middle of the window.
-function SearchPanel(props: { places: Place[]; rows: CatalogueRow[]; onClose: () => void }) {
-  return <Drop {...props} className="fixed inset-x-4 top-4 mx-auto max-w-140 md:top-24" />
-}
-
-export { Search, SearchPanel, useSearchKey }
+export { SearchPanel, useSearchKey }

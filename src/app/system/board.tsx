@@ -1,173 +1,159 @@
 "use client"
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react"
+import type { ReactNode } from "react"
 import { cn } from "cn"
 
-import { PageTransition } from "@/app/page-transition"
-import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer"
+import { CheckIcon, CopyIcon } from "@/components/icons"
+import { useCopied } from "@/components/ui/copy-button"
 
-import { PageHead } from "./page-head"
-import { Code, Panel, PanelPages, Values, type Fact, type Page } from "./panel"
+import { Detail, Part, type Neighbour } from "./detail"
+import { CodeBlock, CopyIt, focus } from "./example"
+import { card } from "./overview"
+import { Table } from "./table"
 
-// A board: a foundation as cards that fill the canvas to its foot. The one
-// picked is ringed in the accent, and the panel shows its values and the code that uses it.
-// With no room for the panel beside it nothing is picked: a tap opens the
-// same values in a drawer, and a swipe puts them away.
+// A foundation's page: the Catalogue's cards, all of one size, each with a
+// value drawn at its real size, and a press copies the code that uses it.
+// Under them, every value in the site's table.
+
+// A name and its value; a colour brings its swatch, in Day or in Night.
+type Fact = { name: string; value: string; swatch?: string; night?: boolean }
 
 type BoardTile = {
   key: string
   name: string
   note?: string
-  // Tiles wide and rows tall.
-  w?: 1 | 2 | 4
-  h?: 1 | 2
   body?: ReactNode
-  // A swatch: its paint, and the words' colour on it in Day and in Night.
-  swatch?: { paint: string; day: string; night: string }
+  // A colour, which fills its card, and the words' colour on it.
+  paint?: { on: string; words?: string }
   facts?: Fact[]
-  code?: string
-  // What the panel shows instead of its values and code.
-  pages?: Page[]
+  code: string
 }
 
-function pagesOf({ name, facts = [], code, pages }: BoardTile): Page[] {
-  if (pages) return pages
-  return [
-    ...(code ? [{ value: "snippet", label: "Code", copy: code, body: <Code>{code}</Code> }] : []),
-    { value: "values", label: "Values", copy: facts.map((fact) => `${fact.name}: ${fact.value}`).join("\n"), body: <Values facts={[{ name: "Name", value: name }, ...facts]} /> },
-  ]
-}
-
-// Under 1100px the panel has no room beside the board (the wide variant).
-const narrow = () => !window.matchMedia("(width >= 68.75rem)").matches
-
-// A see-through colour in the room a swatch has: its hex, a slash and how
-// much of it there is.
-function short(value: string) {
-  const parts = /^\w+\((\d+) (\d+) (\d+) \/ ([\d.]+)%\)$/.exec(value)
-  if (!parts) return value
-  const hex = parts.slice(1, 4).map((part) => Number(part).toString(16).padStart(2, "0"))
-  return `#${hex.every(([a, b]) => a === b) ? hex.map(([a]) => a).join("") : hex.join("")}/${parts[4]}`
-}
-
-const spans = { 1: "", 2: "col-span-2", 4: "col-span-2 md:col-span-4" }
-
-function Board({
-  name,
-  tiles,
-  small = false,
-  hashes,
-}: {
-  name: string
+type BoardPart = {
+  // Named where the page has more than one.
+  name?: string
+  // Cards to a row at full width. "icons" is the icon set's own small cards.
+  across: 1 | 2 | 3 | 4 | "icons"
   tiles: BoardTile[]
-  small?: boolean
-  // The address names the tile picked: every hash that opens one, and which.
-  hashes?: Record<string, string>
-}) {
-  const [picked, setPicked] = useState(tiles[0].key)
-  const [open, setOpen] = useState(false)
-  useEffect(() => {
-    if (!hashes) return
-    const read = () => {
-      const key = hashes[window.location.hash.slice(1)]
-      if (!key) return
-      setPicked(key)
-      setOpen(narrow())
-    }
-    read()
-    window.addEventListener("hashchange", read)
-    return () => window.removeEventListener("hashchange", read)
-  }, [hashes])
-  const pick = (key: string) => {
-    setPicked(key)
-    setOpen(narrow())
-    if (hashes) window.history.replaceState(window.history.state, "", `#${key}`)
-  }
-  const tile = tiles.find(({ key }) => key === picked) ?? tiles[0]
+}
+
+type BoardPage = {
+  name: string
+  parts: BoardPart[]
+  // Words, not values: each named, in the table.
+  words?: { head: string[]; rows: { name: string; text: string }[] }
+  code?: string
+}
+
+const grids = {
+  1: "",
+  2: "md:grid-cols-2",
+  3: "sm:grid-cols-2 xl:grid-cols-3",
+  4: "grid-cols-2 md:grid-cols-3 xl:grid-cols-4",
+  icons: "grid-cols-3 sm:grid-cols-4 xl:grid-cols-6",
+}
+const wells = {
+  1: "min-h-40 px-4 py-8 md:px-10",
+  2: "min-h-56 px-4 py-10 md:px-8",
+  3: "min-h-56 px-4 py-8",
+  4: "aspect-48/25 px-3",
+  icons: "aspect-48/25",
+}
+
+function Tile({ tile: { name, note, body, paint, code }, across }: { tile: BoardTile; across: BoardPart["across"] }) {
+  const { copied, copy } = useCopied()
+  const Icon = copied ? CheckIcon : CopyIcon
   return (
+    <li className={cn(card, "group/tile min-w-0 transition-shadow duration-quick ease-even hover:inset-ring-control-edge")}>
+      <div inert style={paint && { background: paint.on, color: paint.words }} className={cn("flex min-w-0 items-center justify-center overflow-hidden rounded-lg inset-ring inset-ring-border", !paint && "site-fabric", wells[across])}>
+        {body}
+      </div>
+      <p className={cn("flex items-center justify-between gap-2 site-xs", across === "icons" ? "px-1.5 py-2" : "px-3 py-3")}>
+        <span className={cn("min-w-0 font-strong", across === "icons" ? "wrap-break-word" : "truncate")}>{name}</span>
+        <span className="relative flex shrink-0 items-center text-muted-foreground tabular-nums">
+          {note && <span className={cn("transition-opacity duration-quick ease-even group-focus-within/tile:opacity-0 group-hover/tile:opacity-0", copied && "opacity-0")}>{note}</span>}
+          <Icon aria-hidden="true" className={cn("absolute right-0 size-4 opacity-0 transition-opacity duration-quick ease-even group-focus-within/tile:opacity-100 group-hover/tile:opacity-100", across === "icons" && "rounded-xs bg-background", copied && "opacity-100")} />
+        </span>
+      </p>
+      <button type="button" aria-label={`Copy ${name}`} onClick={() => void copy(code)} className={cn("absolute inset-0 rounded-[inherit]", focus)} />
+      <span aria-live="polite" className="sr-only">
+        {copied ? `${name} copied` : ""}
+      </span>
+    </li>
+  )
+}
+
+function Value({ value, swatch, night }: Fact) {
+  return (
+    <span className="flex min-w-0 items-center gap-2">
+      {swatch && (
+        <span aria-hidden="true" className={cn("shrink-0", night ? "dark" : "light")}>
+          <span className="block rounded-sm bg-background">
+            <span className="block size-4 rounded-sm inset-ring inset-ring-border" style={{ background: swatch }} />
+          </span>
+        </span>
+      )}
+      <span className="min-w-0 wrap-anywhere">{value}</span>
+    </span>
+  )
+}
+
+// The values of a part, a row each and a column for every fact they have.
+function Facts({ tiles }: { tiles: BoardTile[] }) {
+  const head = [...new Set(tiles.flatMap(({ facts = [] }) => facts.map(({ name }) => name)))]
+  if (!head.length) return null
+  return (
+    <Table
+      className="mt-6"
+      head={["Name", ...head]}
+      rows={tiles.map(({ key, name, facts = [] }) => ({
+        key,
+        cells: [
+          name,
+          ...head.map((column) => {
+            const fact = facts.find((each) => each.name === column)
+            return fact ? <Value key={column} {...fact} /> : "-"
+          }),
+        ],
+      }))}
+    />
+  )
+}
+
+function Board({ name, parts, words, code, previous, next }: BoardPage & { previous?: Neighbour; next?: Neighbour }) {
+  const body = ({ across, tiles }: BoardPart) => (
     <>
-      <PageHead name={name} named />
-      <section aria-label={name} className="-m-1 min-w-0 wide:col-span-4 wide:min-h-0">
-        <PageTransition key={name}>
-          <div
-            data-page-content
-            className={cn(
-              "grid gap-2.5 p-1 wide:h-full",
-              small ? "site-scroll auto-rows-max grid-cols-4 content-start sm:grid-cols-6 md:grid-cols-8" : "auto-rows-[minmax(--spacing(30),auto)] grid-cols-2 md:grid-cols-4 wide:auto-rows-fr"
-            )}
-          >
-            {tiles.map(({ key, name: label, note, w = 1, h = 1, body, swatch, facts }) => {
-              const on = key === tile.key
-              // A colour alone shows both of its values, Day beside Night.
-              const split = swatch && !body
-              return (
-                <div
-                  key={key}
-                  style={swatch && !split ? ({ background: swatch.paint, "--ink-day": swatch.day, "--ink-night": swatch.night } as CSSProperties) : undefined}
-                  className={cn(
-                    "group relative min-h-0 min-w-0 overflow-hidden site-card transition-shadow duration-quick ease-even hover:shadow-(--site-shadow-up)",
-                    spans[w],
-                    h === 2 && "row-span-2",
-                    small && "h-0 pb-[100%]", !small && swatch && !body && "min-h-36",
-                    swatch && !split && "text-(--ink-day) dark:text-(--ink-night)"
-                  )}
-                >
-                  {split && (
-                    <span className="flex size-full flex-col">
-                      <span aria-hidden="true" className="flex min-h-0 flex-1 border-b border-border">
-                        {(["light", "dark"] as const).map((mode) => (
-                          <span key={mode} className={cn(mode, "flex-1")} style={{ background: swatch.paint }} />
-                        ))}
-                      </span>
-                      <span className="grid shrink-0 grid-cols-2 gap-x-2 px-4 pt-2.5 pb-3 text-xs">
-                        <span className="col-span-2 truncate">{label}</span>
-                        {facts?.slice(0, 2).map((fact) => (
-                          <span key={fact.name} className="truncate font-mono text-faint">
-                            {short(fact.value)}
-                          </span>
-                        ))}
-                      </span>
-                    </span>
-                  )}
-                  {body && <div className={cn("flex min-w-0 items-center justify-center", small ? "absolute inset-0" : "size-full px-4 pt-4 pb-9")}>{body}</div>}
-                  {!small && !split && (
-                    <span className={cn("pointer-events-none absolute inset-x-4 bottom-3 flex justify-between gap-3 text-xs", !swatch && !on && "text-faint", !swatch && on && "text-faint wide:text-foreground")}>
-                      <span className={note ? "truncate" : "text-pretty"}>{label}</span>
-                      {note && <span className={cn("shrink-0 tabular-nums", !swatch && "text-faint")}>{note}</span>}
-                    </span>
-                  )}
-                  <button
-                    type="button"
-                    aria-pressed={on}
-                    aria-label={label}
-                    title={small ? label : undefined}
-                    onClick={() => pick(key)}
-                    className={cn(
-                      "absolute inset-0 rounded-[inherit] outline-none focus-visible:outline-(length:--size-focus) focus-visible:-outline-offset-(--size-focus) focus-visible:outline-ring focus-visible:outline-solid",
-                      on && "wide:ring-2 wide:ring-cobalt wide:ring-inset"
-                    )}
-                  />
-                </div>
-              )
-            })}
-          </div>
-        </PageTransition>
-      </section>
-      <Panel
-        label={`${tile.name}, values`}
-        start="values"
-        className="hidden wide:flex"
-        pages={pagesOf(tile)}
-      />
-      <Drawer open={open} onOpenChange={setOpen}>
-        <DrawerContent>
-          <DrawerTitle className="px-5 pt-3">{tile.name}</DrawerTitle>
-          <PanelPages start="values" pages={pagesOf(tile)} />
-        </DrawerContent>
-      </Drawer>
+      <ul className={cn("grid gap-4", grids[across], across === "icons" && "gap-2")}>
+        {tiles.map((tile) => (
+          <Tile key={tile.key} tile={tile} across={across} />
+        ))}
+      </ul>
+      {across !== "icons" && <Facts tiles={tiles} />}
     </>
+  )
+  return (
+    <Detail name={name} previous={previous} next={next} parts={parts.flatMap((part) => (part.name ? [{ id: part.name.toLowerCase().replaceAll(" ", "-"), name: part.name }] : []))}>
+      {parts.map((part, index) =>
+        part.name ? (
+          <Part key={part.name} name={part.name} first={index === 0}>
+            {body(part)}
+          </Part>
+        ) : (
+          <div key={index}>{body(part)}</div>
+        )
+      )}
+      {words && <Table stack head={words.head} widths={[30, 70]} rows={words.rows.map((row) => ({ key: row.name, cells: [row.name, row.text] }))} />}
+      {code && (
+        <>
+          <div className="mt-8 flex h-9 items-center justify-end">
+            <CopyIt value={code} label="Copy the code" />
+          </div>
+          <CodeBlock className="mt-3">{code}</CodeBlock>
+        </>
+      )}
+    </Detail>
   )
 }
 
 export { Board }
-export type { BoardTile }
+export type { BoardPage, BoardPart, BoardTile }

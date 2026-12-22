@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { Board } from "@/app/system/board"
+import { neighbours } from "@/app/system/places"
 
 import { boardAt, parts } from "../../boards"
 import { getFoundation } from "../../foundations"
@@ -22,5 +23,5 @@ export default async function FoundationPartPage({ params }: PageProps<"/foundat
   const { slug, part } = await params
   const board = boardAt(`${slug}/${part}`)
   if (!board) notFound()
-  return <Board key={`${slug}/${part}`} {...board} />
+  return <Board key={`${slug}/${part}`} {...board} {...neighbours(`/foundations/${slug}/${part}`)} />
 }

@@ -17,8 +17,7 @@ import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table"
 import { Toggle } from "@/components/ui/toggle"
 import { getBehaviour } from "@/app/motion/motion"
 import { principles } from "@/app/motion/principles"
-import type { BoardTile } from "@/app/system/board"
-import { Code } from "@/app/system/panel"
+import type { BoardPage, BoardPart, BoardTile } from "@/app/system/board"
 
 import { contrast, shownValue, type Mode } from "./colour-values"
 import { focusValues } from "./focus-values"
@@ -28,11 +27,13 @@ import { statesValues } from "./states-values"
 import { theme } from "./theme"
 import { styleRows } from "./type-values"
 
-// The foundations as boards. Every value is read from globals.css and the
-// pieces at build time. A board fills its canvas: its tiles, four across,
-// close every row, or the build stops.
+// The foundations' pages. Every value is read from globals.css and the
+// pieces at build time.
 
-type Board = { name: string; small?: boolean; tiles: BoardTile[] }
+type Board = Omit<BoardPage, "previous" | "next">
+
+// A page of one part.
+const one = (name: string, across: BoardPart["across"], tiles: BoardTile[]): Board => ({ name, parts: [{ across, tiles }] })
 
 const words = (token: string) => {
   const text = token.replace(/-/g, " ")
@@ -48,14 +49,11 @@ const paintOf = (token: string) => `linear-gradient(var(--${token}), var(--${tok
 const dayAndNight = (token: string) =>
   modes.map((mode) => ({ name: mode === "day" ? "Day" : "Night", value: shownValue(token, mode), swatch: `var(--${token})`, night: mode === "night" }))
 
-// The words on a swatch, whichever of the two inks reads better on it.
-const inkOf = (token: string, mode: Mode) => (contrast("antonio-975", token, mode) >= contrast("antonio-50", token, mode) ? "var(--antonio-975)" : "var(--antonio-50)")
-
 function swatch(token: string, name = words(token), utility = "bg"): BoardTile {
   return {
     key: token,
     name,
-    swatch: { paint: paintOf(token), day: inkOf(token, "day"), night: inkOf(token, "night") },
+    paint: { on: paintOf(token) },
     facts: [...dayAndNight(token), { name: "Token", value: `--${token}` }],
     code: `className="${utility}-${token}"\n\nbackground: var(--${token});`,
   }
@@ -67,13 +65,11 @@ function textTile(token: string, name: string, on = "background"): BoardTile {
   return {
     key: token,
     name,
-    w: 2,
-    h: 2,
     ...(on === "background"
       ? { body: <span className="text-heading" style={{ color: `var(--${token})` }}>{line}</span> }
       : {
           body: <span className="text-heading">{line}</span>,
-          swatch: { paint: paintOf(on), day: `var(--${token})`, night: `var(--${token})` },
+          paint: { on: paintOf(on), words: `var(--${token})` },
         }),
     facts: [...dayAndNight(token), ...modes.map((mode) => ({ name: mode === "day" ? "Day contrast" : "Night contrast", value: ratio(contrast(token, on, mode)) })), { name: "Token", value: `--${token}` }],
     code: `className="text-${token}"\n\ncolor: var(--${token});`,
@@ -96,7 +92,7 @@ function split(token: string, name: string): BoardTile {
     key: token,
     name,
     body: (
-      <span aria-hidden="true" className="flex h-24 w-full max-w-40 overflow-hidden rounded-md">
+      <span aria-hidden="true" className="flex h-24 w-full max-w-40 overflow-hidden rounded-md inset-ring inset-ring-border">
         {(["light", "dark"] as const).map((mode) => (
           <span key={mode} className={cn(mode, "flex-1 bg-background")}>
             <span className="block size-full" style={{ background: `var(--${token})` }} />
@@ -117,9 +113,7 @@ const statuses = [
 ]
 
 const colour: Record<string, () => Board> = {
-  "": () => ({
-    name: "Surfaces",
-    tiles: [
+  "": () => one("Surfaces", 4, [
       swatch("sidebar", "Frame"),
       swatch("background", "Page"),
       swatch("sheet", "Panel"),
@@ -128,15 +122,9 @@ const colour: Record<string, () => Board> = {
       swatch("tooltip", "Tooltip"),
       swatch("sunken", "Sunken"),
       swatch("scrim", "Scrim"),
-    ],
-  }),
-  text: () => ({
-    name: "Text",
-    tiles: [textTile("foreground", "Text"), textTile("muted-foreground", "Secondary text"), textTile("primary-foreground", "On primary", "primary"), textTile("disabled-foreground", "Disabled")],
-  }),
-  lines: () => ({
-    name: "Lines",
-    tiles: [
+    ]),
+  text: () => one("Text", 2, [textTile("foreground", "Text"), textTile("muted-foreground", "Secondary text"), textTile("primary-foreground", "On primary", "primary"), textTile("disabled-foreground", "Disabled")]),
+  lines: () => one("Lines", 4, [
       edgeTile("border", "Border"),
       edgeTile("border-subtle", "Border subtle"),
       edgeTile("control-edge", "Control edge"),
@@ -145,23 +133,11 @@ const colour: Record<string, () => Board> = {
       edgeTile("field-focus", "Field focus"),
       edgeTile("ring", "Focus ring"),
       edgeTile("halo", "Halo", true),
-    ],
-  }),
-  actions: () => ({
-    name: "Actions",
-    tiles: ["primary", "primary-hover", "primary-active", "disabled", "secondary", "secondary-hover", "secondary-active", "accent"].map((token) => swatch(token)),
-  }),
-  status: () => ({
-    name: "Status",
-    tiles: ["", "-ink", "-subtle", "-border"].flatMap((step) => statuses.map(([token, name]) => swatch(`${token}${step}`, `${name}${step.replace("-", " ")}`, step === "-ink" ? "text" : step === "-border" ? "border" : "bg"))),
-  }),
-  charts: () => ({
-    name: "Charts",
-    tiles: [...[1, 2, 3, 4, 5, 6, 7].map((n) => swatch(`chart-${n}`, `Chart ${n}`)), swatch("track", "Track")],
-  }),
-  selection: () => ({
-    name: "Selection",
-    tiles: [
+    ]),
+  actions: () => one("Actions", 4, ["primary", "primary-hover", "primary-active", "disabled", "secondary", "secondary-hover", "secondary-active", "accent"].map((token) => swatch(token))),
+  status: () => one("Status", 4, ["", "-ink", "-subtle", "-border"].flatMap((step) => statuses.map(([token, name]) => swatch(`${token}${step}`, `${name}${step.replace("-", " ")}`, step === "-ink" ? "text" : step === "-border" ? "border" : "bg")))),
+  charts: () => one("Charts", 4, [...[1, 2, 3, 4, 5, 6, 7].map((n) => swatch(`chart-${n}`, `Chart ${n}`)), swatch("track", "Track")]),
+  selection: () => one("Selection", 4, [
       swatch("selected", "Selected"),
       swatch("popover-accent", "Menu hover"),
       swatch("popover-selected", "Menu chosen"),
@@ -170,13 +146,10 @@ const colour: Record<string, () => Board> = {
       swatch("cobalt-subtle", "Cobalt subtle"),
       swatch("cobalt-border", "Cobalt border"),
       swatch("range", "Range"),
-    ],
-  }),
+    ]),
 }
 
-const nights = (): Board => ({
-  name: "Day and Night",
-  tiles: [
+const nights = (): Board => one("Day and Night", 4, [
     split("background", "Page"),
     split("card", "Card"),
     split("popover", "Popover"),
@@ -185,14 +158,13 @@ const nights = (): Board => ({
     split("muted-foreground", "Secondary text"),
     split("control-edge", "Control edge"),
     split("cobalt", "Cobalt"),
-  ],
-})
+  ])
 
 // ---- Type -----------------------------------------------------------------
 
 const px = (value: number) => (Number.isNaN(value) ? "" : String(value))
 
-function typeTile(key: string, name: string, w: 2 | 4, options: { text?: string; site?: string; h?: 1 | 2; className?: string; code?: string } = {}): BoardTile {
+function typeTile(key: string, name: string, options: { text?: string; site?: string; className?: string; code?: string } = {}): BoardTile {
   const style = styleRows().find((each) => each.key === key)
   if (!style) throw new Error(`boards: no text style ${key}`)
   const { type } = theme()
@@ -202,9 +174,7 @@ function typeTile(key: string, name: string, w: 2 | 4, options: { text?: string;
     key: name,
     name,
     note: `${px(style.px)} / ${px(style.line)}`,
-    w,
-    h: options.h,
-    body: <span className={cn("mr-auto max-w-full truncate", className)}>{options.text ?? line}</span>,
+    body: <span className={cn("mr-auto max-w-full", className)}>{options.text ?? line}</span>,
     facts: [
       { name: "Size", value: `${px(style.px)}px` },
       { name: "Line", value: `${px(style.line)}px` },
@@ -216,8 +186,8 @@ function typeTile(key: string, name: string, w: 2 | 4, options: { text?: string;
   }
 }
 
-function face(name: string, className: string, w: 2 | 4, facts: BoardTile["facts"], text = line): BoardTile {
-  return { key: name, name, w, body: <span className={cn("mr-auto max-w-full truncate text-heading", className)}>{text}</span>, facts, code: `className="${className}"` }
+function face(name: string, className: string, facts: BoardTile["facts"], text = line): BoardTile {
+  return { key: name, name, body: <span className={cn("mr-auto max-w-full text-heading", className)}>{text}</span>, facts, code: `className="${className}"` }
 }
 
 function tone(token: string, name: string, text: string): BoardTile {
@@ -233,52 +203,49 @@ function tone(token: string, name: string, text: string): BoardTile {
 const typeBoards: Record<string, () => Board> = {
   faces: () => {
     const facts = (family: string, weight: string) => [{ name: "Face", value: family }, { name: "Weight", value: weight }]
-    return {
-      name: "Faces",
-      tiles: [
-        face("Inter", "font-normal", 4, facts("Inter", "400")),
-        face("Inter medium", "font-medium", 4, facts("Inter", "500")),
-        face("Geist Mono", "font-mono", 4, facts("Geist Mono", "400")),
-        face("Latin extended", "font-sans", 2, facts("Inter", "400"), "ã ç é õ ü ß ø € £ %"),
-        face("Italic", "italic", 2, facts("Inter", "400, one word in a line"), "Surf season"),
-      ],
-    }
+    return one("Faces", 1, [
+        face("Inter", "font-normal", facts("Inter", "400")),
+        face("Inter medium", "font-medium", facts("Inter", "500")),
+        face("Geist Mono", "font-mono", facts("Geist Mono", "400")),
+        face("Latin extended", "font-sans", facts("Inter", "400"), "ã ç é õ ü ß ø € £ %"),
+        face("Italic", "italic", facts("Inter", "400, one word in a line"), "Surf season"),
+      ])
   },
   text: () => ({
     name: "Text",
-    tiles: [
-      typeTile("body", "Body", 2),
-      typeTile("medium", "Medium", 2),
-      typeTile("reading", "Reading", 4, { text: "Meet at the blue tower at 8:45. Boards and wetsuits are included.", site: "15px on 24px" }),
-      typeTile("small", "Small", 2),
-      typeTile("lead", "Lead", 2, { site: "20px on 28px" }),
-      tone("success-ink", "Success", "Paid"),
-      tone("warning-ink", "Warning", "Due tomorrow"),
-      tone("destructive-ink", "Destructive", "Card declined"),
-      tone("cobalt", "Cobalt", "Today"),
+    parts: [
+      {
+        name: "Sizes",
+        across: 1,
+        tiles: [
+          typeTile("body", "Body"),
+          typeTile("medium", "Medium"),
+          typeTile("small", "Small"),
+          typeTile("lead", "Lead", { site: "20px on 28px" }),
+          typeTile("reading", "Reading", { text: "Boards and wetsuits are included.", site: "15px on 24px" }),
+        ],
+      },
+      {
+        name: "Tones",
+        across: 4,
+        tiles: [tone("success-ink", "Success", "Paid"), tone("warning-ink", "Warning", "Due tomorrow"), tone("destructive-ink", "Destructive", "Card declined"), tone("cobalt", "Cobalt", "Today")],
+      },
     ],
   }),
-  headings: () => ({
-    name: "Headings",
-    tiles: [
-      { ...heroTile(), w: 4 },
-      typeTile("display-lg", "Display large", 4),
-      typeTile("display", "Display", 2, { site: "36px on 40px" }),
-      typeTile("heading", "Heading", 2),
-      typeTile("section", "Section head", 2, { site: "24px on 32px" }),
-      typeTile("title", "Title", 2),
-    ],
-  }),
-  figures: () => ({
-    name: "Figures",
-    tiles: [
-      typeTile("display", "Display figure", 2, { h: 2, text: "€12,480", className: "text-display weight-display tabular-nums", code: `<Text variant="figure" size="display">€12,480</Text>` }),
-      typeTile("figure", "Figure", 2, { h: 2, text: "€12,480", code: `<Text variant="figure">€12,480</Text>` }),
+  headings: () => one("Headings", 1, [
+      heroTile(),
+      typeTile("display-lg", "Display large"),
+      typeTile("display", "Display", { site: "36px on 40px" }),
+      typeTile("heading", "Heading"),
+      typeTile("section", "Section head", { site: "24px on 32px" }),
+      typeTile("title", "Title"),
+    ]),
+  figures: () => one("Figures", 2, [
+      typeTile("display", "Display figure", { text: "€12,480", className: "text-display weight-display tabular-nums", code: `<Text variant="figure" size="display">€12,480</Text>` }),
+      typeTile("figure", "Figure", { text: "€12,480", code: `<Text variant="figure">€12,480</Text>` }),
       ...(["tabular-nums", "proportional-nums"] as const).map((name): BoardTile => ({
         key: name,
         name: name === "tabular-nums" ? "Tabular" : "Proportional",
-        w: 2,
-        h: 2,
         body: (
           <span className={cn("mr-auto flex flex-col items-start text-sm", name)}>
             <span>€1,111.11</span>
@@ -289,17 +256,14 @@ const typeBoards: Record<string, () => Board> = {
         facts: [{ name: "Figures", value: name === "tabular-nums" ? "One width, for columns and live values" : "Their own widths, for figures in a sentence" }],
         code: `className="${name}"`,
       })),
-    ],
-  }),
+    ]),
   code: () => {
-    const plain = (key: string, name: string, body: ReactNode, facts: BoardTile["facts"], code: string): BoardTile => ({ key, name, w: 2, h: 2, body, facts, code })
+    const plain = (key: string, name: string, body: ReactNode, facts: BoardTile["facts"], code: string): BoardTile => ({ key, name, body, facts, code })
     const mono = (size: string) => {
       const style = styleRows().find((each) => each.key === size)
       return [{ name: "Face", value: "Geist Mono" }, { name: "Size", value: `${px(style?.px ?? NaN)}px` }, { name: "Line", value: `${px(style?.line ?? NaN)}px` }]
     }
-    return {
-      name: "Code",
-      tiles: [
+    return one("Code", 2, [
         plain("body", "Code", <code className="font-mono text-sm">BookingProvider</code>, mono("body"), 'className="font-mono text-sm"'),
         plain("small", "Small code", <code className="font-mono text-xs">BookingProvider</code>, mono("small"), 'className="font-mono text-xs"'),
         plain(
@@ -312,8 +276,7 @@ const typeBoards: Record<string, () => Board> = {
           'className="rounded-sm bg-muted px-1 py-0.5 font-mono text-xs"'
         ),
         plain("keys", "Keys", <KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>, mono("small"), "<KbdGroup>\n  <Kbd>⌘</Kbd>\n  <Kbd>K</Kbd>\n</KbdGroup>"),
-      ],
-    }
+      ])
   },
 }
 
@@ -325,8 +288,8 @@ function heroTile(): BoardTile {
     key: "Hero",
     name: "Hero",
     note: `${parseFloat(size)} / ${parseFloat(height)}`,
-    body: <span className="mr-auto max-w-full truncate text-hero weight-display">
-        Lessons<span className="max-sm:hidden"> in Ericeira</span>
+    body: <span className="mr-auto max-w-full text-hero weight-display">
+        {line}
       </span>,
     facts: [{ name: "Size", value: size }, { name: "Line", value: height }, { name: "Weight", value: "400" }, { name: "Spacing", value: spacing }],
     code: 'className="text-hero weight-display"',
@@ -341,22 +304,19 @@ function lengths(key: string, name: string, rows: { name: string; px: number; no
   return {
     key,
     name,
-    w: 4,
-    h: 2,
     body: (
-      <span className="grid h-full w-full content-evenly">
+      <span className="grid w-full gap-3">
         {rows.map((row) => (
           <span key={row.name} className="grid grid-cols-[1fr_3fr_auto] items-center gap-4 text-sm">
             <span className="truncate">{row.name}</span>
             <span aria-hidden="true">
               <span className="block h-1.5 rounded-xs bg-muted-foreground" style={{ width: share ? `${(row.px / longest) * 100}%` : `${row.px}px` }} />
             </span>
-            <span className="w-24 text-right text-faint tabular-nums">{row.note ?? `${row.px}px`}</span>
+            <span className="w-24 text-right text-muted-foreground tabular-nums">{row.note ?? `${row.px}px`}</span>
           </span>
         ))}
       </span>
     ),
-    facts: rows.map((row) => ({ name: row.name, value: row.note ?? `${row.px}px` })),
     code,
   }
 }
@@ -377,7 +337,6 @@ const space: Record<string, () => Board> = {
       key: size,
       name: `Button ${size}`,
       note: `${heights[size]}px`,
-      h: 2,
       body: (
         <Button size={size} variant="secondary" tabIndex={-1}>
           Book lesson
@@ -387,48 +346,36 @@ const space: Record<string, () => Board> = {
       code: `<Button size="${size}">Book lesson</Button>`,
     }))
     const named = (namedSizes()[0]?.rows ?? []).filter(({ px: size }) => size > 4).slice(0, 4)
-    return {
-      name: "Size",
-      tiles: [
+    return one("Size", 4, [
         ...buttons,
         ...named.map(({ name, px: size }): BoardTile => ({
           key: name,
           name: words(name.replace("size-", "")),
           note: `${size}px`,
-          h: 2,
-          body: <span aria-hidden="true" className="w-24 rounded-sm bg-selected" style={{ height: `${size}px` }} />,
+              body: <span aria-hidden="true" className="w-24 rounded-sm bg-selected" style={{ height: `${size}px` }} />,
           facts: [{ name: "Height", value: `${size}px` }, { name: "Token", value: `--${name}` }],
           code: `className="h-(--${name})"`,
         })),
-      ],
-    }
+      ])
   },
-  spacing: () => ({
-    name: "Spacing",
-    tiles: [
+  spacing: () => one("Spacing", 1, [
       lengths("steps", "Steps", steps.map((step) => ({ name: step, px: Number(step) * 4 })), 'className="gap-4"\n\n/* A step is 4px: gap-4 is 16px. */'),
       lengths("intervals", "Intervals", intervals.map(({ name, app, site }) => ({ name: words(name), px: site, note: `${app} / ${site}px` })), `${intervals.map(({ name }) => `className="gap-(--space-${name})"`).join("\n")}\n\n/* The first length in an app, the second on a site. */`),
-    ],
-  }),
+    ]),
   corners: () => {
     const { radius } = theme()
-    return {
-      name: "Corners",
-      tiles: [...["xs", "sm", "md", "lg", "xl", "2xl", "3xl"].map((name) => ({ name, value: `${radius[`radius-${name}`]}px` })), { name: "full", value: "Half its height" }].map(({ name, value }): BoardTile => ({
+    return one("Corners", 4, [...["xs", "sm", "md", "lg", "xl", "2xl", "3xl"].map((name) => ({ name, value: `${radius[`radius-${name}`]}px` })), { name: "full", value: "Half its height" }].map(({ name, value }): BoardTile => ({
         key: name,
         name,
         note: name === "full" ? undefined : value,
         body: <span aria-hidden="true" className="size-24 bg-selected" style={{ borderRadius: name === "full" ? "calc(infinity * 1px)" : `var(--radius-${name})` }} />,
         facts: [{ name: "Radius", value }],
         code: `className="rounded-${name}"`,
-      })),
-    }
+      })))
   },
   layout: () => {
     const { breakpoints, size, code } = theme()
-    return {
-      name: "Layout",
-      tiles: [
+    return one("Layout", 1, [
         lengths("breakpoints", "Breakpoints", breakpoints.map(({ name, px: at }) => ({ name, px: at })), `className="md:grid-cols-2"\n\n${code.layout.slice(code.layout.indexOf("/* Breakpoints"))}`, true),
         lengths(
           "widths",
@@ -442,17 +389,14 @@ const space: Record<string, () => Board> = {
           'className="max-w-(--size-page)"\nclassName="max-w-192"\nclassName="w-(--size-aside)"\nclassName="w-56"',
           true
         ),
-      ],
-    }
+      ])
   },
   surfaces: () => {
     const { day, night } = theme()
     const both = (token: string) => [{ name: "Day", value: day[token] }, { name: "Night", value: night[token] }]
-    const depth = (key: string, name: string, body: ReactNode, facts: BoardTile["facts"], code: string): BoardTile => ({ key, name, w: 2, body, facts, code })
+    const depth = (key: string, name: string, body: ReactNode, facts: BoardTile["facts"], code: string): BoardTile => ({ key, name, body, facts, code })
     const box = "h-20 w-48 rounded-xl"
-    return {
-      name: "Depth",
-      tiles: [
+    return one("Depth", 3, [
         depth("raised", "Raised", <span className="rounded-xl bg-background p-4"><span className={cn(box, "block bg-card ring-1 ring-(--raised-edge)")} /></span>, dayAndNight("card"), 'className="rounded-xl bg-card ring-1 ring-(--raised-edge)"'),
         depth("panel", "Panel", <span className="rounded-xl bg-sidebar p-4"><span className={cn(box, "block border border-(--panel-edge) bg-sheet shadow-(--panel-shadow)")} /></span>, both("panel-shadow"), 'className="border border-(--panel-edge) bg-sheet shadow-(--panel-shadow)"'),
         depth("paper", "Paper", <span className={cn(box, "bg-popover shadow-paper")} />, both("paper-shadow"), 'className="border border-popover-border bg-popover shadow-paper"'),
@@ -486,8 +430,7 @@ const space: Record<string, () => Board> = {
           both("thumb-shadow"),
           'className="rounded-full shadow-thumb"'
         ),
-      ],
-    }
+      ])
   },
 }
 
@@ -499,7 +442,7 @@ const keyboardOutline = "outline-(length:--size-focus) outline-offset-1 outline-
 const rowOutline = "outline-(length:--size-focus) -outline-offset-(--size-focus) outline-ring outline-solid"
 const fieldFocus = "border-ring ring-3"
 
-const state = (key: string, name: string, body: ReactNode, value: string, code: string, size: Pick<BoardTile, "w" | "h"> = {}): BoardTile => ({ key, name, body, facts: [{ name: "Look", value }], code, ...size })
+const state = (key: string, name: string, body: ReactNode, value: string, code: string): BoardTile => ({ key, name, body, facts: [{ name: "Look", value }], code })
 
 const statesBoards: Record<string, () => Board> = {
   states: () => {
@@ -511,9 +454,7 @@ const statesBoards: Record<string, () => Board> = {
       </Button>
     )
     const input = (extra: Record<string, unknown> = {}, className?: string) => <Input aria-label="Student" defaultValue="Tomás Amaro" tabIndex={-1} className={cn("max-w-40", className)} {...extra} />
-    return {
-      name: "States",
-      tiles: [
+    return one("States", 4, [
         state("rest", "Rest", button(), "bg-primary", "<Button>Save</Button>"),
         state("hover", "Hover", button({ "data-hover": "" }), v.primaryHover, `className="hover:${v.primaryHover}"`),
         state("pressed", "Pressed", button({ "data-hover": "" }, "translate-y-px"), v.pressedClass, `className="${v.pressedClass}"`),
@@ -534,12 +475,9 @@ const statesBoards: Record<string, () => Board> = {
         state("field-invalid", "Field invalid", input({ "aria-invalid": true }), "border-destructive", "<Input aria-invalid />"),
         state("field-disabled", "Field disabled", input({ disabled: true }), `${v.disabledPercent}% opacity`, "<Input disabled />"),
         state("field-read", "Field read only", input({ readOnly: true }), "As at rest, not editable", "<Input readOnly />"),
-      ],
-    }
+      ])
   },
-  selection: () => ({
-    name: "Selection",
-    tiles: [
+  selection: () => one("Selection", 4, [
       state("checkbox", "Checkbox", <Checkbox aria-label="Off" tabIndex={-1} />, "border-mark-edge", "<Checkbox />"),
       state("checkbox-on", "Checkbox on", <Checkbox aria-label="On" defaultChecked tabIndex={-1} />, "bg-primary", "<Checkbox defaultChecked />"),
       state("checkbox-some", "Checkbox some", <Checkbox aria-label="Some" indeterminate tabIndex={-1} />, "bg-primary, a dash", "<Checkbox indeterminate />"),
@@ -548,18 +486,14 @@ const statesBoards: Record<string, () => Board> = {
       state("radio-on", "Radio on", <RadioGroup aria-label="On" defaultValue="on" className="w-auto"><RadioGroupItem value="on" aria-label="On" tabIndex={-1} /></RadioGroup>, "bg-primary", '<RadioGroup defaultValue="on">\n  <RadioGroupItem value="on" />\n</RadioGroup>'),
       state("switch", "Switch", <Switch aria-label="Off" tabIndex={-1} />, "bg-control-edge", "<Switch />"),
       state("switch-on", "Switch on", <Switch aria-label="On" defaultChecked tabIndex={-1} />, "bg-primary", "<Switch defaultChecked />"),
-    ],
-  }),
+  ]),
   focus: () => {
     const v = focusValues()
-    const big = { w: 2, h: 2 } as const
     const outline = `${v.width}px, ${v.offset}px away`
-    return {
-      name: "Focus",
-      tiles: [
-        state("button", "Button", <Button variant="secondary" tabIndex={-1} className={keyboardOutline}>Export</Button>, outline, 'className="focus-visible:outline-ring"', big),
-        state("mark", "Mark", <Checkbox aria-label="Selected" defaultChecked tabIndex={-1} className={keyboardOutline} />, outline, 'className="focus-visible:outline-ring"', big),
-        state("field", "Field", <Input aria-label="Student name" defaultValue="Tomás Amaro" tabIndex={-1} className={cn("max-w-48", fieldFocus)} />, `Edge and a ${v.haloWidth}px halo`, 'className="focus-visible:border-ring focus-visible:ring-3"', big),
+    return one("Focus", 2, [
+        state("button", "Button", <Button variant="secondary" tabIndex={-1} className={keyboardOutline}>Export</Button>, outline, 'className="focus-visible:outline-ring"'),
+        state("mark", "Mark", <Checkbox aria-label="Selected" defaultChecked tabIndex={-1} className={keyboardOutline} />, outline, 'className="focus-visible:outline-ring"'),
+        state("field", "Field", <Input aria-label="Student name" defaultValue="Tomás Amaro" tabIndex={-1} className={cn("max-w-48", fieldFocus)} />, `Edge and a ${v.haloWidth}px halo`, 'className="focus-visible:border-ring focus-visible:ring-3"'),
         state(
           "row",
           "Row",
@@ -575,11 +509,9 @@ const statesBoards: Record<string, () => Board> = {
           </Table>
           </div>,
           `${v.width}px, inside the row`,
-          'className="focus-visible:-outline-offset-(--size-focus)"',
-          big
+          'className="focus-visible:-outline-offset-(--size-focus)"'
         ),
-      ],
-    }
+      ])
   },
 }
 
@@ -589,35 +521,31 @@ const iconSet = { ...kitIcons, ...siteIcons } as unknown as Record<string, IconC
 
 const icons: Record<string, () => Board> = {
   "": () => {
-    const { names, grid, stroke } = iconsValues()
-    return {
-      name: "Icon set",
-      small: true,
-      tiles: names.map((name): BoardTile => {
+    const { names } = iconsValues()
+    return one("Icon set", "icons", names.map((name): BoardTile => {
         const Icon = iconSet[name]
         const from = name in kitIcons ? "icons" : "site-icons"
         return {
           key: name,
           name: name.replace(/Icon$/, "").replace(/(?<=[a-z0-9])(?=[A-Z])/g, " "),
           body: <Icon className="size-4" />,
-          facts: [{ name: "Grid", value: `${grid}px` }, { name: "Stroke", value: `${stroke}px at any size` }],
           code: `import { ${name} } from "@/components/${from}"\n\n<${name} className="size-4" />`,
         }
-      }),
-    }
+      }))
   },
   sizes: () => {
     const { sizes, inButton, inRow } = iconsValues()
     return {
       name: "Icon sizes",
-      tiles: [
-        ...sizes.map(({ className, px: size, job }): BoardTile => ({
+      parts: [
+        { name: "Sizes", across: 4, tiles: sizes.map(({ className, px: size, job }): BoardTile => ({
           key: className,
           name: `${size}px`,
           body: <CalendarIcon className={className} />,
           facts: [{ name: "Size", value: `${size}px` }, { name: "For", value: job }],
           code: `<CalendarIcon className="${className}" />`,
-        })),
+        })) },
+        { name: "In use", across: 3, tiles: [
         {
           key: "button",
           name: "In a button",
@@ -650,9 +578,10 @@ const icons: Record<string, () => Board> = {
               <PlusIcon />
             </Button>
           ),
-          facts: [{ name: "Icon", value: `${inButton.icon}px` }, { name: "Name", value: "aria-label, and a Tooltip" }],
+          facts: [{ name: "Icon", value: `${inButton.icon}px` }, { name: "Says its name", value: "aria-label, and a Tooltip" }],
           code: '<Button variant="ghost" size="icon" aria-label="Add lesson">\n  <PlusIcon />\n</Button>',
         },
+        ] },
       ],
     }
   },
@@ -685,19 +614,12 @@ function motionValue(name: string) {
 }
 
 const motionBoards: Record<string, () => Board> = {
-  principles: () => {
-    const code = getBehaviour("principles")?.code ?? ""
-    return {
+  principles: () => ({
     name: "Principles",
-    tiles: [...principles, { name: "Press feedback", text: "A button drops 1px. A switch squishes, a slider's thumb springs. Buttons and rows never grow." }].map(({ name, text }): BoardTile => ({
-      key: name,
-      name,
-      w: 2,
-      body: <span className="mb-auto w-full text-sm leading-5 text-pretty">{text}</span>,
-      pages: [{ value: "snippet", label: "Code", copy: code, body: <Code>{code}</Code> }],
-    })),
-    }
-  },
+    parts: [],
+    words: { head: ["Principle", "Rule"], rows: [...principles, { name: "Press feedback", text: "A button drops 1px. A switch squishes, a slider's thumb springs. Buttons and rows never grow." }] },
+    code: getBehaviour("principles")?.code,
+  }),
   "curves-and-timings": () => {
     const curve = (key: string, name: string, use: string): BoardTile => {
       const value = motionValue(key)
@@ -706,25 +628,28 @@ const motionBoards: Record<string, () => Board> = {
         key,
         name,
         note: points.join(", "),
-        w: 2,
-        h: 2,
-        body: <Curve points={points} />,
+          body: <Curve points={points} />,
         facts: [{ name: "Curve", value }, { name: "For", value: use }, { name: "Token", value: `--${key}` }],
         code: `className="${key}"\n\ntransition-timing-function: var(--${key});`,
       }
     }
     return {
       name: "Curves and timings",
-      tiles: [
-        curve("ease-drum", "Drum", "Arriving"),
-        curve("ease-even", "Even", "Resizing and leaving"),
-        lengths(
-          "timings",
-          "Timings",
-          durations.map(({ name, token }) => ({ name, px: parseFloat(motionValue(token)), note: motionValue(token) })),
-          durations.map(({ token }) => `className="${token}"`).join("\n"),
-          true
-        ),
+      parts: [
+        { name: "Curves", across: 2, tiles: [curve("ease-drum", "Drum", "Arriving"), curve("ease-even", "Even", "Resizing and leaving")] },
+        {
+          name: "Timings",
+          across: 1,
+          tiles: [
+            lengths(
+              "timings",
+              "Timings",
+              durations.map(({ name, token }) => ({ name, px: parseFloat(motionValue(token)), note: motionValue(token) })),
+              durations.map(({ token }) => `className="${token}"`).join("\n"),
+              true
+            ),
+          ],
+        },
       ],
     }
   },
@@ -750,11 +675,7 @@ const parts = Object.keys(boards)
   })
 
 function boardAt(address: string) {
-  const board = boards[address]?.()
-  if (!board) return undefined
-  const area = board.tiles.reduce((sum, { w = 1, h = 1 }) => sum + w * h, 0)
-  if (!board.small && area % 4) throw new Error(`boards: ${address} leaves a hole in its last row`)
-  return board
+  return boards[address]?.()
 }
 
 export { boardAt, parts }

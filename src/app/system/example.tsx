@@ -17,7 +17,9 @@ import { painted } from "./painted"
 type ExampleCode = { name: string; code: string }
 // The code of every example on the page, and which part of the page is being
 // drawn: the first example stands above Installation, the others below it.
-type ExamplesValue = { list: ExampleCode[]; part: "first" | "rest"; fallback: string; title: string }
+// `only` draws a single one, by its number; tools are icon buttons of the
+// page's own, beside Night and Copy.
+type ExamplesValue = { list: ExampleCode[]; part?: "first" | "rest"; only?: number; tools?: ReactNode; fallback: string; title: string }
 const Examples = createContext<ExamplesValue | null>(null)
 
 const still = () => () => {}
@@ -37,11 +39,12 @@ function CopyIt({ value, label = "Copy" }: { value: string; label?: string }) {
   )
 }
 
-function CodeBlock({ children, className }: { children: string; className?: string }) {
+// Code, or with wrap a text to hand over, which runs on to the next line.
+function CodeBlock({ children, wrap = false, className }: { children: string; wrap?: boolean; className?: string }) {
   return (
     <div className={cn("rounded-tile bg-muted p-2 inset-ring inset-ring-border", className)}>
-      <pre tabIndex={0} dir="ltr" className={cn("site-sm h-full overflow-auto rounded-xl bg-background p-5 font-mono leading-6 shadow-md inset-ring inset-ring-border", focus)}>
-        {painted(children)}
+      <pre tabIndex={0} dir="ltr" className={cn("site-sm h-full overflow-auto rounded-xl bg-background p-5 font-mono leading-6 shadow-md inset-ring inset-ring-border", wrap && "whitespace-pre-wrap", focus)}>
+        {wrap ? children : painted(children)}
       </pre>
     </div>
   )
@@ -63,37 +66,74 @@ function Switcher<Value extends string>({ label, options, value, onValue }: { la
   )
 }
 
-function Example({ name, id, children }: { name?: string; id?: string; children: ReactNode }) {
-  const examples = useContext(Examples)
+// The row above a box, and the box: the name on the left, unless it is the
+// first of its page, which stands right under the page's own name and is only
+// read out; the tools and the switcher on the right.
+function ExampleFrame<Value extends string>({ name, id, first, tools, options, value, onValue, children }: { name: string; id?: string; first: boolean; tools: ReactNode; options: Record<Value, string>; value: Value; onValue: (value: Value) => void; children: ReactNode }) {
+  return (
+    <section id={anchor(name)} data-example="" className={cn("relative my-8 min-w-0 scroll-mt-24", first && "mt-0")}>
+      {/* An address of its own that other pages link to. */}
+      {id && id !== anchor(name) && <span id={id} className="absolute top-0 scroll-mt-24" />}
+      <div className="flex flex-col gap-3 md:h-9 md:flex-row md:items-center md:justify-between">
+        <h3 className={first ? "sr-only" : "site-md truncate font-strong"}>{name}</h3>
+        <div className="flex items-center justify-between gap-3 md:ml-auto">
+          <div className="flex items-center">{tools}</div>
+          <Switcher label={`Show ${name} as`} options={options} value={value} onValue={onValue} />
+        </div>
+      </div>
+      {children}
+    </section>
+  )
+}
+
+// Which of Day and Night a box shows, and the button that turns it over. The
+// server does not know the theme: until the page runs, Day.
+function useNight() {
   const { resolvedTheme } = useTheme()
   const mounted = useSyncExternalStore(still, () => true, () => false)
   const [flipped, setFlipped] = useState(false)
-  const [view, setView] = useState<"preview" | "code">("preview")
+  const night = (mounted && resolvedTheme === "dark") !== flipped
+  return { mounted, night, flipped, flip: () => setFlipped(!flipped) }
+}
+
+function NightButton({ name, night, onFlip }: { name: string; night: boolean; onFlip: () => void }) {
+  return (
+    <Tip label={night ? "Day" : "Night"}>
+      <button type="button" aria-label={night ? `Show ${name} in Day` : `Show ${name} in Night`} className={iconButton} onClick={onFlip}>
+        {night ? <SunIcon /> : <MoonIcon />}
+      </button>
+    </Tip>
+  )
+}
+
+const views = { preview: "Preview", code: "Code" }
+
+function Example({ name, id, children }: { name?: string; id?: string; children: ReactNode }) {
+  const examples = useContext(Examples)
+  const { night, flipped, flip } = useNight()
+  const [view, setView] = useState<keyof typeof views>("preview")
   if (!examples) return null
-  const { list, part, fallback, title } = examples
+  const { list, part, only, tools, fallback, title } = examples
   const shown = name ?? title
   const at = Math.max(0, list.findIndex((each) => each.name === (name ?? "")))
-  if ((at === 0) !== (part === "first")) return null
+  if (only === undefined ? (at === 0) !== (part === "first") : at !== only) return null
   const code = list[at]?.code ?? fallback
-  // The server does not know the theme: until the page runs, Day.
-  const night = (mounted && resolvedTheme === "dark") !== flipped
   return (
-    <section id={id ?? anchor(shown)} data-example="" className={cn("my-8 min-w-0 scroll-mt-24", part === "first" && "mt-0")}>
-      <div className="flex flex-col gap-3 md:h-9 md:flex-row md:items-center md:justify-between">
-        {/* The first example stands right under the page's name: its own is only read out. */}
-        <h3 className={part === "first" ? "sr-only" : "site-md truncate font-strong"}>{shown}</h3>
-        <div className="flex items-center justify-between gap-3 md:ml-auto">
-          <div className="flex items-center">
-            <Tip label={night ? "Day" : "Night"}>
-              <button type="button" aria-label={night ? `Show ${shown} in Day` : `Show ${shown} in Night`} className={iconButton} onClick={() => setFlipped(!flipped)}>
-                {night ? <SunIcon /> : <MoonIcon />}
-              </button>
-            </Tip>
-            <CopyIt value={code} label="Copy the code" />
-          </div>
-          <Switcher label={`Show ${shown} as`} options={{ preview: "Preview", code: "Code" }} value={view} onValue={setView} />
-        </div>
-      </div>
+    <ExampleFrame
+      name={shown}
+      id={id}
+      first={at === 0}
+      options={views}
+      value={view}
+      onValue={setView}
+      tools={
+        <>
+          {tools}
+          <NightButton name={shown} night={night} onFlip={flip} />
+          <CopyIt value={code} label="Copy the code" />
+        </>
+      }
+    >
       {view === "code" ? (
         <CodeBlock className="mt-3 h-80">{code}</CodeBlock>
       ) : (
@@ -110,9 +150,9 @@ function Example({ name, id, children }: { name?: string; id?: string; children:
           </div>
         </div>
       )}
-    </section>
+    </ExampleFrame>
   )
 }
 
-export { anchor, CodeBlock, CopyIt, Example, Examples, focus, iconButton, Switcher }
+export { anchor, CodeBlock, CopyIt, Example, ExampleFrame, Examples, focus, iconButton, NightButton, Switcher, useNight }
 export type { ExampleCode }

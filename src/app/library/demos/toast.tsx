@@ -54,6 +54,7 @@ function ToastDemo() {
       >
         Show toast
       </Button>
+      <Toaster />
     </Row>
     <Row label="Kinds">
       <Button
@@ -120,7 +121,6 @@ function ToastDemo() {
         Tag release
       </Button>
     </Row>
-    <Toaster />
     </>
   )
 }

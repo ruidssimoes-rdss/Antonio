@@ -1,8 +1,10 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
-import { add, siteUrl } from "@/app/get-started/install"
-import { ScreenView } from "@/app/system/screen"
+import { add } from "@/app/get-started/install"
+import { sourceFiles } from "@/app/system/files"
+import { neighbours } from "@/app/system/places"
+import { ScreenPage } from "@/app/system/screen"
 
 import { blocks, getBlock } from "../blocks"
 
@@ -19,11 +21,20 @@ export default async function BlockPage({ params }: PageProps<"/blocks/[slug]">)
   const block = getBlock((await params).slug)
   if (!block) notFound()
   const { slug, name, states } = block
-  const lines = [
-    `Add António's ${name} screen to this app: ${add([slug])}`,
-    `Read ${siteUrl.replace("https://www.", "")}/blocks/${slug}.md first.`,
-    "Change the data and the words, not the pieces.",
-    "Check it on a phone, and in Day and Night.",
-  ]
-  return <ScreenView key={slug} name={name} src={`/blocks/${slug}/preview`} states={states} view command={add([slug])} prompt={lines.join("\n")} lines={lines} />
+  const files = sourceFiles(slug)
+  const component = /export (?:default )?function (\w+Block)\b|export \{[^}]*?\b(\w+Block)\b/.exec(files.map(({ content }) => content).join("\n"))
+  const tag = component?.[1] ?? component?.[2]
+  if (!tag) throw new Error(`blocks: no component in the files of ${slug}`)
+  const usage = (state?: string) => `import { ${tag} } from "@/components/blocks/${slug}"\n\n<${tag}${state ? ` state="${state}"` : ""} />`
+  return (
+    <ScreenPage
+      key={slug}
+      name={name}
+      src={`/blocks/${slug}/preview`}
+      screens={states ? states.map(({ value, label }, index) => ({ name: label, state: value, text: usage(index ? value : undefined) })) : [{ name, text: usage() }]}
+      command={add([slug])}
+      files={files}
+      {...neighbours(`/blocks/${slug}`)}
+    />
+  )
 }
