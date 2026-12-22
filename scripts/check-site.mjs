@@ -106,7 +106,8 @@ try {
 async function routes() {
   const xml = await (await fetch(`${base}/sitemap.xml`)).text()
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
-  return [...new Set(paths)]
+  // Canvas is a tool of its own, outside the sitemap.
+  return [...new Set([...paths, "/canvas"])]
 }
 
 // Runs in the page: what the rules look at.
@@ -415,6 +416,19 @@ async function frameChecks() {
   await settle(page)
   const after = await page.evaluate(() => scrollY)
   if (Math.abs(after - before) > 2) problems.push(`All goes back to ${after}px down the wall, not ${before}px`)
+
+  // Canvas, on a phone: every button of its dock can be reached, and there is
+  // a way back.
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" })
+  const canvas = await phone.newPage()
+  await canvas.goto(`${base}/canvas`, { waitUntil: "load" })
+  await canvas.getByRole("button", { name: "List starter" }).click()
+  await settle(canvas)
+  for (const name of ["Add", "Zoom in"]) {
+    await canvas.getByRole("button", { name, exact: true }).click({ trial: true, timeout: 3000 }).catch(() => problems.push(`/canvas (phone): ${name} is out of reach`))
+  }
+  if (!(await canvas.locator('a[href="/"]:visible').count())) problems.push("/canvas has no way back to the site")
+  await phone.close()
 
   await context.close()
   return problems
