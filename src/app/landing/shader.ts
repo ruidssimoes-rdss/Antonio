@@ -1,5 +1,6 @@
 // The drawing of the landing's film: five pills as solid bodies (a signed
-// distance field on the mark's 24 grid) and what each one is made of. One
+// distance field on the mark's 24 grid), and what each one is made of. A material has its
+// own shape, not only its own surface. One
 // fragment shader, no libraries. film.ts says what stands where and when.
 const vertex = `#version 300 es
 void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`
@@ -30,21 +31,7 @@ const float PI=3.14159265;
 // ---------- The distance field: the logo on its own 24 grid, five pills, each cut 1.2 clear of the one in front.
 vec2 mid(int i){return vec2(4.+4.*float(i),12.);}
 float pill(vec2 p,int i){vec2 q=p-mid(i);float k=pop[i];q.y-=clamp(q.y,-6.-k,6.+k);return length(q)-4.+k*.1;}
-float cut(vec2 p,int i){float d=pill(p,i);return i==0?d:max(d,1.2-pill(p,i-1));}
-float unit(){return 40./size.x;}
-float ink(float d,float w){return clamp(.5-d/w,0.,1.);}
-int owner(vec2 p,out float d){d=1e3;int o=0;for(int i=0;i<5;i++){float c=cut(p,i);if(c<d){d=c;o=i;}}return o;}
-// The same field with its creases rounded off, for the surface.
-float smax(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return max(a,b)+h*h*k*.25;}
-float field(vec2 p,int i){float d=pill(p,i);return i==0?d:smax(d,1.2-pill(p,i-1),1.7);}
-// Which way the bevelled surface faces, read from the slope of the field.
-vec3 skin(vec2 p,int i){
-  const float e=.12;float R=i==0?3.7:1.35;
-  vec2 g=vec2(field(p+vec2(e,0),i)-field(p-vec2(e,0),i),field(p+vec2(0,e),i)-field(p-vec2(0,e),i))/(2.*e);
-  vec2 n=g*clamp(1.+field(p,i)/R,0.,1.);float l=length(n);if(l>.995)n*=.995/l;
-  return vec3(n,sqrt(1.-dot(n,n)));}
-// The shade the bar in front throws on this one.
-float shade(vec2 p,int i){return i==0?1.:mix(.55,1.,smoothstep(1.1,3.2,pill(p,i-1)));}
+
 
 // ---------- Noise
 float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -54,6 +41,52 @@ float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
 float fbm(vec2 p){return noise(p)*.55+noise(p*2.1+7.)*.3+noise(p*4.3+3.)*.15;}
 vec2 flow(vec2 p,float t){return vec2(noise(p+vec2(t,3.)),noise(p+vec2(11.,-t)))-.5;}
 
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+// ---------- Shapes: no material wears the plain pill. Each one has its own body, and the bar behind is cut to it.
+int mat=-1;
+float tuft(vec2 p){vec2 q=p-vec2(4.,12.);float a=q.x/4.+q.y/6.4,b=q.y/6.4-q.x/4.;return pow(abs(sin(PI*a)*sin(PI*b))+.0004,.42);}
+vec3 knap(int k,int i){ // the planes a shard is struck along: which way each faces, and how far out it sits
+  float f=float(k),b=float(i),h=hash(vec2(f*1.7+3.,b*3.1+1.)),h2=hash(vec2(f+20.,b*5.3+2.));
+  float an=f*.7854+.22+(h-.5)*.30;vec2 v=vec2(cos(an),sin(an));return vec3(v,3.75+6.*abs(v.y)*(.93+.12*h2)+(h2-.5)*.35);}
+vec3 chip(int k,int i){ // the flakes struck off its edges, shallow and wide: middle and radius
+  int e=k<8?k:(k==8?0:k==9?4:k==10?7:3);vec3 w=knap(e,i);float f=float(k),b=float(i),h=hash(vec2(f*3.+7.,b+4.)),h2=hash(vec2(f+9.,b*2.+6.)),r=1.3+2.*h2;
+  vec2 t=vec2(-w.y,w.x);float side=smoothstep(.75,.15,abs(w.y)),s=6.*sign(w.y)*w.x*(1.-side)+side*(k<8?-3.4:3.4)+(h-.5)*3.6;
+  return vec3(w.xy*(w.z+r-.32-.42*h)+t*s,r);}
+float body(vec2 p,int i,bool bitten){
+  float d=pill(p,i),b=float(i);vec2 q=p-mid(i);
+  if(mat==1){ // mercury: it wobbles, and beads pull away from the ends
+    d+=.34*sin(q.y*.62-T*7.+b*1.4)*(.5+.5*abs(q.x)/4.)+.16*sin(q.y*1.35+T*9.+b);
+    float s=fract((T-1.55)/.95+b*.13),out_=1.-pow(1.-s,2.2),e=(i&1)==0?-1.:1.;
+    d=smin(d,length(q-vec2(1.1+.9*sin(b*2.3),e*(8.9+3.3*out_)))-mix(1.5,.82,out_),1.5);
+    if(i==0||i==4)d=smin(d,length(q-vec2(i==0?-3.2-2.4*out_:3.2+2.4*out_,-e*4.6+out_))-mix(1.3,.70,out_),1.3);}
+  else if(mat==3){ // amber: it sags, runs and hangs in drops
+    d+=.26*sin(q.y*.55-T*4.+b*1.7)-.42*smoothstep(-7.,7.,q.y);
+    float g=smoothstep(-.05,.42,fract((T-2.5)/1.9));
+    for(int k=0;k<2;k++){if(k==1&&i>0)break;float h=hash(vec2(b*3.+float(k),8.)),x=k==1?-1.9:1.5+.7*h,l=9.2+(1.8+3.1*h)*g;
+      vec2 c=q-vec2(x,clamp(q.y,6.,l));d=smin(d,length(c)-.52,1.9);d=smin(d,length((q-vec2(x,l))*vec2(1.,.86))-(.62+.42*g),.9);}}
+  else if(mat==4)d+=.62-.60*tuft(p); // velvet: stuffed, and pulled in at every seam
+  else if(mat==5){ // obsidian: a shard, all straight breaks and bites
+    d=-1e3;for(int k=0;k<8;k++){vec3 f=knap(k,i);d=max(d,dot(q,f.xy)-f.z-pop[i]*abs(f.y));}
+    if(bitten)for(int k=0;k<12;k++){vec3 c=chip(k,i);d=max(d,c.z-length(q-c.xy));}}
+  return d;}
+float body(vec2 p,int i){return body(p,i,true);}
+float hull(vec2 p,int i){return body(p,i,false);} // what the bar behind is cut to
+float cut(vec2 p,int i){float d=body(p,i);return i==0?d:max(d,1.2-hull(p,i-1));}
+bool away(vec2 p,int i){return pill(p,i)>(mat==3?5.8:mat==1?3.8:3.)||(i>0&&pill(p,i-1)<-2.6);} // this bar cannot reach here
+float unit(){return 40./size.x;}
+float ink(float d,float w){return clamp(.5-d/w,0.,1.);}
+int owner(vec2 p,out float d){d=1e3;int o=0;for(int i=0;i<5;i++){float c=cut(p,i);if(c<d){d=c;o=i;}}return o;}
+// The same field with its creases rounded off, for the surface.
+float smax(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return max(a,b)+h*h*k*.25;}
+float field(vec2 p,int i){float d=body(p,i);return i==0?d:smax(d,1.2-hull(p,i-1),1.7);}
+// Which way the bevelled surface faces, read from the slope of the field.
+vec3 skin(vec2 p,int i){
+  const float e=.12;float R=i==0?3.7:1.35;
+  vec2 g=vec2(field(p+vec2(e,0),i)-field(p-vec2(e,0),i),field(p+vec2(0,e),i)-field(p-vec2(0,e),i))/(2.*e);
+  vec2 n=g*clamp(1.+field(p,i)/R,0.,1.);float l=length(n);if(l>.995)n*=.995/l;
+  return vec3(n,sqrt(1.-dot(n,n)));}
+// The shade the bar in front throws on this one.
+float shade(vec2 p,int i){return i==0?1.:mix(.55,1.,smoothstep(1.1,3.2,body(p,i-1)));}
 
 vec3 flatLogo(vec2 p,float soft){vec3 c=bg;for(int i=4;i>=0;i--)c=mix(c,tone[i],ink(cut(p,i),soft));return c;}
 
@@ -72,17 +105,16 @@ vec3 key(){float a=-2.25+.75*sin(T*2.1);return normalize(vec3(cos(a)*.85,sin(a)*
 float fresnel(float nz){return .04+.96*pow(1.-nz,5.);}
 vec3 mirror(vec3 n){return vec3(2.*n.z*n.xy,2.*n.z*n.z-1.);}
 // What the logo throws on the page: a contact shadow close in, a soft one below.
-float whole(vec2 p){float d=1e3;for(int i=0;i<5;i++)d=min(d,pill(p,i));return d;} // the logo without its gaps
-float thrown(vec2 p){float a=1e3,b=1e3;for(int i=0;i<5;i++){a=min(a,pill(p-vec2(0,.5),i));b=min(b,pill(p-vec2(.4,2.6),i));}
+float whole(vec2 p){float d=1e3;for(int i=0;i<5;i++)d=min(d,mat==1||mat==3?body(p,i):pill(p,i));return d;} // the logo without its gaps
+float thrown(vec2 p){float a=1e3,b=1e3;for(int i=0;i<5;i++){a=min(a,mat==1||mat==3?body(p-vec2(0,.5),i):pill(p-vec2(0,.5),i));b=min(b,pill(p-vec2(.4,2.6),i));}
   float s=1.-smoothstep(-2.6,4.6,b);return (.55*s*s+.45*pow(1.-smoothstep(-.8,1.5,a),2.))*mix(.28,1.,smoothstep(-1.,.4,whole(p)));} // the gaps stay light
-vec3 ground(vec2 p,float much){return bg*(1.-much*(night>.5?1.7:1.)*thrown(p));}
+vec3 ground(vec2 p,float much){vec2 q=abs(p-12.);if(max(q.x,q.y)>19.4)return bg;return bg*(1.-much*(night>.5?1.7:1.)*thrown(p));}
 // Liquid flow with no seams: each turn folds the last.
 vec2 swirl(vec2 q,float t){for(int j=1;j<6;j++){float f=float(j);q+=vec2(sin(f*q.y*1.15+t*.9+f*1.7),cos(f*q.x*1.05-t*.75+f*2.3))*.62/f;}return q;}
 
 // ---------- 7 Satin, the baseline: one calm, lit body that divides like a cell. Two bars being born are one shape,
 // pinched from both ends along the line it will break on until a short neck is left. The neck snaps, and the cut is
 // the logo's own gap.
-float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
 float bar(vec2 p,int i){vec2 q=p-vec2(at[i],12.);q.y-=clamp(q.y,-tall[i],tall[i]);return length(q)-wide[i];}
 float cell(vec2 p,out int o){
   if(bars>1){float x=(p.x-at[bars-2]-4.4)/3.4;p.x+=buzz*sin(p.y*.62+T*150.)*(.12+.88*exp(-x*x));}
@@ -126,7 +158,7 @@ float spikes(vec2 p){ // rows of cones, packed like a honeycomb
   float c=max(1.-r,0.);return c*c*(.35+1.35*c);}
 vec3 ferro(vec2 p){
   float u=unit();vec3 col=ground(p,.34);
-  for(int i=4;i>=0;i--){
+  for(int i=4;i>=0;i--){if(away(p,i))continue;
     float m=pull(p),own=pill(p,i),tooth=abs(fract(along(p,i)*28./49.133)-.5)*2.;tooth=pow(tooth,2.6);
     float out_=own-(tooth*1.15-.12)*m*smoothstep(-1.2,-.1,own);
     float d=i==0?out_:max(out_,1.25-pill(p,i-1)+.25*m*(noise(vec2(p.y*1.7,T*3.+float(i)))-.3));
@@ -149,8 +181,8 @@ vec3 ferro(vec2 p){
     col=mix(col,film(c),a);}
   return col;}
 
-// ---------- 1 Liquid mercury: heavy, bright and never quite still. Surface tension keeps it round, ripples run
-// through it, and one crisp studio light rolls from bar to bar.
+// ---------- 1 Liquid mercury: heavy, bright and never quite still. It wobbles, beads break off its ends, and one crisp
+// studio light rolls from bar to bar.
 vec2 waves(vec2 p){vec2 g=vec2(0);for(int k=0;k<6;k++){float f=float(k),an=f*2.4+.6,w=.55+.17*f;vec2 dir=vec2(cos(an),sin(an));
   g+=dir*cos(dot(p,dir)*w+T*(3.+.5*f)+f*f*1.7)*.52/w;}return g;}
 float room(vec3 r,float soft,float roll){ // tall lights and dark walls beside it, a bright ceiling, a dark floor
@@ -161,145 +193,163 @@ float room(vec3 r,float soft,float roll){ // tall lights and dark walls beside i
   return e+2.*smoothstep(.022+soft,.022-soft,abs(x-roll+.25))*smoothstep(-.4,.2,r.z);}         // and its thin twin
 vec3 mercury(vec2 p){
   float u=unit();vec3 col=ground(p,.34);
-  for(int i=4;i>=0;i--){
-    vec2 w=waves(p+float(i)*2.3);float d=cut(p+w*.11,i),a=ink(d,u*1.3);if(a<=0.)continue;
-    vec3 n=skin(p+w*.10,i);n=normalize(vec3(n.xy*.97+w*vec2(.105,.075)*(.25+n.z),n.z+.02));
+  for(int i=4;i>=0;i--){if(away(p,i))continue;
+    vec2 w=waves(p+float(i)*2.3);float d=cut(p+w*.08,i),a=ink(d,u*1.3);if(a<=0.)continue;
+    vec3 n=skin(p+w*.08,i);n=normalize(vec3(n.xy*.97+w*vec2(.105,.075)*(.25+n.z),n.z+.02));
     float roll=mix(-1.5,1.5,fract(T*.72-float(i)*.085+.35));
     vec3 q=mirror(n);
     vec3 c=vec3(room(normalize(q+vec3(.004,0,0)),.012,roll),room(q,.012,roll),room(normalize(q-vec3(.004,0,0)),.012,roll));
-    // It sees its neighbours: a dark line where the next bar stands.
     float rim=1.-n.z;c*=mix(vec3(.80,.835,.88),vec3(1.),fresnel(n.z));
     c*=mix(1.,.38,smoothstep(.55,.95,rim)*(night>.5?.35:.9));
     c*=mix(1.,shade(p,i),.85);
     col=mix(col,film(c*.92),a);}
   return col;}
 
-// ---------- 2 Thermal: what a heat camera sees. Warmth wells up inside the bars, the bands crawl outward, thin
-// isotherms ride on them, and the edges bleed into the cold air.
+// ---------- 2 Thermal: a heatmap you could pick up. Every reading is a block, the hotter the taller, and warm fronts
+// run through the bars and lift them.
 vec3 heat(float t){t=clamp(t,0.,1.);
-  vec3 c=mix(vec3(.018,.010,.075),vec3(.20,.015,.42),smoothstep(0.,.20,t));
-  c=mix(c,vec3(.66,.03,.47),smoothstep(.17,.40,t));c=mix(c,vec3(.95,.22,.12),smoothstep(.36,.58,t));
-  c=mix(c,vec3(1.,.62,.05),smoothstep(.56,.76,t));c=mix(c,vec3(1.,.94,.45),smoothstep(.74,.91,t));return mix(c,vec3(1.,1.,.97),smoothstep(.90,1.,t));}
-float warm(vec2 p,int i,float d){
-  vec2 q=p*.115+vec2(float(i)*1.1,0);vec2 s=swirl(q,T*1.5);
-  float well=.5+.5*sin(s.x*2.2+s.y*1.7-T*1.2),core=smoothstep(.5,i==0?-3.6:-1.4,d);
-  float beat=exp(-pow((p.y-(12.+8.*sin(T*2.1-float(i)*.7)))*.20,2.));
-  return .10+core*(.24+.44*well+.36*beat);}
+  vec3 c=mix(vec3(.030,.014,.115),vec3(.20,.015,.42),smoothstep(0.,.20,t));
+  c=mix(c,vec3(.66,.03,.47),smoothstep(.17,.40,t));c=mix(c,vec3(.95,.20,.10),smoothstep(.36,.58,t));
+  c=mix(c,vec3(1.,.55,.04),smoothstep(.56,.76,t));c=mix(c,vec3(1.,.90,.35),smoothstep(.74,.91,t));return mix(c,vec3(1.,1.,.90),smoothstep(.90,1.,t));}
+const float CELL=4./3.;
+float reading(vec2 id){vec2 p=(id+.5)*CELL;float a=T*4.2,m=0.;
+  m+=exp(-dot(p-vec2(5.+4.*sin(a*.7),12.+7.*cos(a*.9)),p-vec2(5.+4.*sin(a*.7),12.+7.*cos(a*.9)))*.045);
+  m+=.85*exp(-dot(p-vec2(15.+6.*cos(a*.8),12.-7.*sin(a*.6)),p-vec2(15.+6.*cos(a*.8),12.-7.*sin(a*.6)))*.05);
+  m+=.34*(.5+.5*sin(p.y*.62-a*2.+p.x*.35));
+  return clamp(m*.80+(hash(id+floor(T*9.)*.37)-.5)*.10+(hash(id)-.5)*.14,.03,1.);}
+int blockOf(vec2 id){vec2 c=(id+.5)*CELL;if(abs(c.y-12.)>10.||c.x<0.||c.x>24.)return -1;int i=clamp(int(ceil((c.x-8.)/4.)),0,4);if(cut(c,i)<-.12)return i;return i<4&&cut(c,i+1)<-.12?i+1:-1;}
 vec3 thermal(vec2 p){
-  float u=unit(),d;int o=owner(p,d);if(d>6.)return bg;
-  // A soft tremble, the air over a hot road.
-  vec2 s=p+vec2(noise(vec2(p.y*1.3-T*9.,T))-.5,0)*.22;
-  d=field(s,o);float t=warm(s,o,d);
-  const float N=11.;float st=t*N,fw=max(length(vec2(warm(s+vec2(.05,0),o,field(s+vec2(.05,0),o))-t,warm(s+vec2(0,.05),o,field(s+vec2(0,.05),o))-t))/.05*N*u,.0005);
-  float band=(floor(st)+smoothstep(0.,1.,fract(st))*.55+.2)/N;
-  vec3 c=heat(band);
-  float line=clamp(1.15-abs(fract(st+.5)-.5)/fw/px*1.1,0.,1.);c=mix(c,c*1.55+.05,line*.50);
-  // The sensor: fine rows and a little grain.
-  c*=.94+.06*sin(p.y/u/px*PI*.5);c+=(hash(floor(p/(u*px*1.5))+floor(T*24.))-.5)*.035;
-  // Still a solid thing under the colours.
-  vec3 n=skin(p,o);c*=.80+.28*clamp(dot(n,key())+.45,0.,1.);c*=mix(1.,shade(p,o),.45);
-  float a=ink(cut(p,o)+.02,u*2.2),far=max(d,0.);
-  float halo=exp(-far*.95)*(.40+.6*t)*smoothstep(-.3,.5,whole(p))*smoothstep(5.8,3.,far);
-  vec3 air=night>.5?bg+vec3(.40,.05,.34)*halo*.62+vec3(.6,.16,.05)*halo*halo*.35:bg*mix(vec3(1),vec3(.93,.62,.86),halo*.72);
-  return mix(air,c,a);}
+  float u=unit(),glow=0.;vec3 col=ground(p-vec2(0,.6),.40);if(whole(p)>3.2)return col;
+  {vec2 id=floor(p/CELL);for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 k=id+vec2(x,y);if(blockOf(k)<0)continue;float t=reading(k),l=length(p-(k+.5)*CELL);glow+=t*t*exp(-l*l*.55);}}
+  col=night>.5?col+vec3(.85,.20,.10)*glow*.16:col*mix(vec3(1),vec3(1.,.66,.60),clamp(glow*.42,0.,1.));
+  float cx=floor(p.x/CELL),fx=abs(p.x/CELL-cx-.5)*CELL;
+  // Seen a little from above: the block in front hides the foot of the one behind.
+  for(int j=2;j>-2;j--){
+    float r=floor(p.y/CELL)+float(j);vec2 id=vec2(cx,r);int i=blockOf(id);if(i<0)continue;
+    float t=reading(id),up=.16+2.05*t*t,half_=CELL*.5-.055;
+    vec2 q=vec2(fx,p.y-(r+.5)*CELL+up);vec2 b=vec2(half_,half_);
+    vec2 k=abs(q)-b+.16;float top=length(max(k,0.))+min(max(k.x,k.y),0.)-.16;
+    vec2 q2=vec2(fx,q.y-up*.5),k2=abs(q2)-b-vec2(0,up*.5)+.16;float all_=length(max(k2,0.))+min(max(k2.x,k2.y),0.)-.16;
+    float a=ink(all_,u*1.2);if(a<=0.)continue;
+    float on=ink(top,u*1.2);vec3 hue=heat(t);
+    vec3 lid=hue*(.80+.34*t)+vec3(.10)*smoothstep(half_,-half_,q.y)*(.3+t),wall=heat(t*.86)*(.34+.24*t)*mix(1.,.55,clamp((q.y-half_)/max(up,.01),0.,1.));
+    lid+=(hue*.6+.16)*smoothstep(-.20,-.03,top)*smoothstep(.1,-half_,q.y);                        // light along the back edge
+    vec3 c=mix(wall,lid,on);
+    // A taller neighbour throws its shade across.
+    float left=blockOf(id-vec2(1,0))>=0?reading(id-vec2(1,0)):0.;float over=clamp((left*left-t*t)*2.05,0.,1.);
+    float lx=(p.x/CELL-cx)*CELL;c*=1.-.45*over*smoothstep(.9,.1,lx);
+    c=film(lin(c));
+    if(a>=.98)return c;
+    // The edge of a block shows what stands behind it.
+    vec3 back=col;float t3;for(int m=1;m<3;m++){vec2 id3=id-vec2(0,float(m));if(blockOf(id3)<0)continue;t3=reading(id3);float up3=.16+2.05*t3*t3;if(p.y>(id3.y)*CELL-up3){back=film(lin(heat(t3*.86)*.22));break;}}
+    return mix(back,c,a);}
+  return col;}
 
-// ---------- 3 Amber: old resin with light caught in it. Thin at the edge it glows honey, deep in the middle it goes
-// to brown; grain and a few specks hang inside at their own depth.
+// ---------- 3 Amber: tree resin. It sags and hangs in drops, light goes in at the top and comes out honey at the foot,
+// and there are bubbles in it, and something that did not get out in time.
+float seg(vec2 p,vec2 a,vec2 b){vec2 v=b-a,w=p-a;return length(w-v*clamp(dot(w,v)/dot(v,v),0.,1.));}
+float ant(vec2 p){ // the lodger, 5 units long
+  p=mat2(.88,.47,-.47,.88)*p;vec2 m=vec2(abs(p.x),p.y);
+  float d=length(p*vec2(1.,.72)-vec2(0,1.12))-.62;d=min(d,length(p*vec2(1.,.8)-vec2(0,-.28))-.36);d=min(d,length(p-vec2(0,-1.25))-.44);d=min(d,seg(p,vec2(0,-1.),vec2(0,1.))-.12);
+  for(int k=0;k<3;k++){float f=float(k)-1.;vec2 a=vec2(.2,-.3+f*.22),b=vec2(1.15,-.45+f*.75),c=vec2(1.65,-.2+f*1.35);d=min(d,min(seg(m,a,b),seg(m,b,c))-.075);}
+  return min(d,min(seg(m,vec2(.15,-1.55),vec2(.62,-2.05)),seg(m,vec2(.62,-2.05),vec2(.75,-2.6)))-.06);}
 vec3 amber(vec2 p){
-  float u=unit();vec3 col=ground(p,.24),l=key();
-  {float b=1e3;for(int i=0;i<5;i++)b=min(b,pill(p-vec2(.5,2.9),i));float g=smoothstep(2.2,-2.4,b)*smoothstep(-.1,.9,whole(p)); // it stains its own shadow
-   col=night>.5?col+vec3(.20,.075,.008)*g*.55:col*mix(vec3(1),vec3(1.10,.90,.62),g*.8);}
-  for(int i=4;i>=0;i--){
+  float u=unit();vec3 col=ground(p,.22),l=key();
+  {float b=1e3;for(int i=0;i<5;i++)b=min(b,body(p-vec2(.5,2.4),i));float g=smoothstep(1.8,-2.4,b);
+   col=night>.5?col+vec3(.26,.095,.008)*g*.6:col*mix(vec3(1),vec3(1.12,.86,.46),g*.85);}
+  for(int i=4;i>=0;i--){if(away(p,i))continue;
     float d=cut(p,i),a=ink(d,u*1.2);if(a<=0.)continue;
-    vec3 n=skin(p,i);float full=i==0?1.:.62,thick=full*(.10+n.z*n.z*1.05);
-    vec2 deep=p-n.xy*1.1,s=swirl(deep*.13+float(i)*2.1,T*.62);
-    float veil=.5+.5*sin(s.x*2.4+s.y*1.8),strand=pow(.5+.5*sin(s.y*7.+s.x*4.+noise(deep*.8)*3.),5.);
-    thick*=.80+.42*veil;
-    // Light goes in on the lit side, spreads, and leaves through the thin parts.
-    float in_=clamp(dot(n,l)*.5+.55,0.,1.),through=clamp(dot(n.xy,-l.xy)*.75+.45,0.,1.)*(1.-n.z*.72);
-    vec3 soak=exp(-vec3(.62,1.62,5.4)*thick*1.22);
-    vec3 c=soak*(.50+.70*in_)*vec3(1.06,.84,.42)+vec3(1.,.50,.045)*through*.50*exp(-thick*.8);
-    c+=vec3(.90,.36,.03)*strand*.12*(1.-thick*.4);
-    // Grain at two depths, sliding against each other.
-    float g1=noise(deep*9.+float(i)*7.),g2=noise((p-n.xy*.5)*19.+3.);
-    c*=.86+.18*g1+.10*g2;
-    vec2 cell=floor(deep*.62+float(i)*3.),h=hash2(cell+5.);vec2 v=fract(deep*.62+float(i)*3.)-.5-(h-.5)*.6;
-    float speck=step(.62,hash(cell+1.7))*smoothstep(.115,.03,length(v*vec2(1.,.6+.8*h.x)))*smoothstep(-.3,-1.2,d);c*=1.-.62*speck;
-    c+=vec3(1.,.62,.16)*speck*.10;
+    vec3 n=skin(p,i);vec2 q=p-mid(i);float full=i==0?1.:.70;
+    float thick=full*(.12+1.35*n.z*n.z);
+    vec2 deep=p-n.xy*1.3,s=swirl(deep*.11+float(i)*2.1,T*.5);
+    float veil=.5+.5*sin(s.x*2.2+s.y*1.6);thick*=.72+.60*veil;
+    // Lit from above and behind: dark honey at the head, and the light gathers low down, opposite the lamp.
+    float low=smoothstep(-9.,11.,q.y),lens=pow(clamp(dot(n.xy,vec2(.35,.94))*.62+.42,0.,1.),1.6);
+    vec3 soak=exp(-vec3(.42,1.75,6.2)*thick*(1.55-.85*low));
+    vec3 c=soak*vec3(1.10,.90,.50)*(.42+.95*lens+.35*low)+vec3(1.,.46,.03)*lens*.34;
+    c+=vec3(1.,.72,.20)*pow(lens,4.)*(1.-n.z*.5)*.75;                                            // the light it gathers
+    c+=vec3(1.,.55,.10)*smoothstep(.50,.0,-d)*.22;
+    // Bubbles, each a bright ring with a dark one round it.
+    for(int k=0;k<3;k++){float f=float(k),b=float(i);vec2 h=hash2(vec2(f*2.+b*7.,3.+b));float r=.18+.30*h.x;
+      vec2 o=vec2(i==0?mix(-2.4,2.6,h.y):mix(1.6,3.1,h.y),mix(8.,-8.,fract(h.x*3.7+f*.33+T*.10)));float e=length(deep-mid(i)-o);
+      c*=1.-.40*smoothstep(.09,.0,abs(e-r))*step(d,-.4);c+=vec3(1.,.85,.45)*(smoothstep(r,.0,length(deep-mid(i)-o-vec2(.06,.10)*r))*.35+smoothstep(.10,.0,length(deep-mid(i)-o+r*vec2(.4,.45)))*.9)*step(d,-.4);}
+    if(i==0){float b=ant(deep-vec2(3.9,11.3)+.10*vec2(sin(T*1.3),0.)),in_=smoothstep(.10,-.05,b);c=mix(c,vec3(.030,.010,.002)+c*.06,in_*.94);c*=1.-.28*smoothstep(1.1,0.,b);}
     vec3 r=mirror(n);
-    c+=studio(r,.05)*(fresnel(n.z)*.40+.0055)*vec3(1.,.86,.55)+pow(clamp(dot(r,l),0.,1.),60.)*.55*vec3(1.,.93,.74);
-    c+=vec3(1.,.50,.09)*smoothstep(.55,.02,-d)*.20;                                               // the glowing edge
-    c*=mix(1.,shade(p,i),.6);
+    c+=studio(r,.02)*(fresnel(n.z)*.55+.010)*vec3(1.,.93,.78)+pow(clamp(dot(r,l),0.,1.),90.)*1.1*vec3(1.,.96,.86);
+    c*=mix(1.,shade(p,i),.5);
     col=mix(col,film(c),a);}
   return col;}
 
-// ---------- 4 Velvet: crushed cobalt pile. The nap lies this way and that; it is dark where you look into it and
-// lights up where you look along it, and a hand keeps stroking it flat.
-vec2 nap(vec2 p,int i){vec2 q=p*.21+float(i)*2.3;vec2 s=swirl(q,T*.7);
-  float an=s.x*2.6+s.y*1.9+1.3*sin(s.x*3.1-s.y*2.3);float hand=exp(-pow((p.y+p.x*.35-mix(-6.,36.,fract(T*.62)))*.17,2.));
-  return mix(vec2(cos(an),sin(an)),vec2(.35,.94),hand*.85);}
+// ---------- 4 Velvet: buttoned upholstery. It is stuffed, every seam pulls it in, and the pile does what pile does:
+// black where you look into it, bright where it turns away.
 vec3 velvet(vec2 p){
-  float u=unit();vec3 col=ground(p,.30),l=key();
-  for(int i=4;i>=0;i--){
-    float pile=noise(p*7.5+float(i)*9.)*.6+noise(p*17.)*.4,d=cut(p,i)-(pile-.5)*.17,a=smoothstep(.07,-.07,d);if(a<=0.)continue;
-    vec3 n=skin(p,i);vec2 v=nap(p,i);const float e=.35;
-    vec2 vx=nap(p+vec2(e,0),i),vy=nap(p+vec2(0,e),i);float crease=clamp(length(vx-v)+length(vy-v),0.,1.6);
-    // Short hairs, drawn out along the nap.
-    vec2 s=vec2(dot(p,v),dot(p,vec2(-v.y,v.x)));float hair=noise(p*11.+v*3.)*.45+hash(floor(p*22.))*.30+noise(vec2(s.x*2.2,s.y*13.))*.25;
-    vec3 t=normalize(vec3(n.xy*.75+v*.78,n.z*.72+.10+hair*.16));
-    float into=clamp(t.z,0.,1.),sheen=pow(1.-into,2.1),wrap=clamp(dot(normalize(n+vec3(v*.55,0)),l)*.62+.42,0.,1.);
-    float edge=pow(1.-n.z,2.4),own=pill(p,i),side=smoothstep(-.62,-.06,own)*smoothstep(-.2,.5,n.x*.8-n.y*.35+.35); // a lit seam down each bar's own edge
-    vec3 dye=vec3(.012,.045,.52),lit=vec3(.17,.34,1.),pale=vec3(.60,.72,1.);
-    vec3 c=dye*(.10+.42*wrap)*(.55+.75*hair)+lit*sheen*wrap*(1.25)*(.45+.95*hair)+pale*edge*(.10+.34*wrap)*(.5+.8*hair);
-    float faces=dot(v,normalize(vec2(-.62,-.78)));   // toward the light or away from it
-    c*=mix(.30,1.45,smoothstep(-.75,.85,faces));c+=lit*pow(clamp(faces,0.,1.),3.)*wrap*(.10+.34*hair)*n.z;
-    c*=1.-.45*smoothstep(.25,1.2,crease);c*=i==0?1.:mix(.16,1.,smoothstep(1.2,2.9,pill(p,i-1)));   // and the bar in front throws a deep one on the next
-    c+=(night>.5?vec3(.24,.40,1.):vec3(.20,.34,.95))*side*(.30+.55*hair);
+  float u=unit();vec3 col=ground(p,.34),l=normalize(vec3(-.55+.5*sin(T*2.),-.75,.42));
+  for(int i=4;i>=0;i--){if(away(p,i))continue;
+    float fur=noise(p*9.+float(i)*9.)*.55+noise(p*19.)*.45,d=cut(p,i)-(fur-.5)*.20,a=smoothstep(.09,-.07,d);if(a<=0.)continue;
+    const float e=.16;float puff=tuft(p);
+    vec2 g=vec2(tuft(p+vec2(e,0))-tuft(p-vec2(e,0)),tuft(p+vec2(0,e))-tuft(p-vec2(0,e)))/(2.*e);
+    vec3 k=skin(p,i);vec3 n=normalize(vec3(k.xy*1.05-g*1.55,k.z*.85+.12));
+    // The hairs lean downhill, and a slow stroke lays them over.
+    float stroke=exp(-pow((p.y*.8+p.x*.5-mix(-8.,34.,fract((T-2.9)*.9)))*.16,2.));
+    vec2 lean=(vec2(noise(p*.45+float(i)*3.),noise(p*.45+17.))-.5)*.9+vec2(.10,.30)*stroke;
+    float grain=noise(p*vec2(13.,8.)+n.xy*4.)*.5+hash(floor(p*24.))*.5;
+    vec3 t=normalize(vec3(n.xy+lean*.42,n.z));
+    float away=1.-clamp(t.z,0.,1.),lit=clamp(dot(t,l)*.70+.34,0.,1.);
+    float sheen=pow(away,1.7)*(.20+1.25*lit);
+    vec3 c=vec3(.0035,.0075,.085)*(.10+.75*lit)*(.6+.8*grain);
+    c+=vec3(.045,.115,.86)*sheen*(.35+1.25*grain)*1.30+vec3(.42,.56,1.)*pow(away,3.2)*lit*(.30+1.1*grain)*1.35;
+    c*=mix(.10,1.,smoothstep(.02,.52,puff));                                                       // the seams go deep
+    // The button: the same cloth over a small dome.
+    vec2 q=p-vec2(4.,12.),m=vec2(q.x/4.+q.y/6.4,q.y/6.4-q.x/4.),f=m-floor(m+.5);vec2 o=vec2((f.x-f.y)*2.,(f.x+f.y)*3.2);float b=length(o)/.62;
+    if(b<1.){vec3 bn=vec3(o/.62,sqrt(1.-b*b));float ba=1.-bn.z,bl=clamp(dot(bn,l)*.7+.35,0.,1.);
+      vec3 bc=vec3(.004,.010,.11)*(.5+bl)+(vec3(.05,.13,.9)*pow(ba,1.5)+vec3(.35,.48,1.)*pow(ba,4.))*(.15+1.2*bl)*(.6+.8*grain);c=mix(c,bc,smoothstep(1.,.86,b));}
+    c*=mix(.25,1.,smoothstep(1.1,2.6,i==0?9.:body(p,i-1)));
+    c+=(night>.5?vec3(.10,.19,.80):vec3(.03,.07,.45))*smoothstep(-.55,.0,d)*(.4+.8*grain);        // light caught in the hairs at the outline
     col=mix(col,film(c),a);}
   return col;}
 
-// ---------- 5 Obsidian: each bar knapped from black glass. The planes are the real faces of one solid, so they meet in
-// true edges; a white light sweeps over and every face and edge it lines up with flashes.
-vec3 face(int k,int i,out float off){ // three tiers: nearly flat, sloped, steep
+// ---------- 5 Obsidian: volcanic glass, struck off a block. Straight breaks, bites with rings in them, edges like
+// blades; a white light sweeps over and whatever it lines up with flashes.
+vec3 face(int k,int i,out float off){ // inner planes, nearly flat and sloped
   float f=float(k),h=hash(vec2(f,float(i)*3.+1.)),h2=hash(vec2(f+40.,float(i)*5.+2.));float tilt,an;
-  if(k<4){tilt=.13+.13*h;an=f*1.571+.5+h2*.9;}else if(k<12){tilt=.44+.13*h;an=(f-4.)*.7854+(h2-.5)*.50;}else{tilt=.76+.10*h;an=(f-12.)*.6283+.3+(h2-.5)*.30;}
-  off=4.*(k<4?.86:k<12?.93:1.)+.16*(h2-.5);return vec3(cos(an)*tilt,sin(an)*tilt,sqrt(1.-tilt*tilt));}
+  if(k<4){tilt=.13+.13*h;an=f*1.571+.5+h2*.9;}else{tilt=.42+.16*h;an=(f-4.)*1.0472+(h2-.5)*.8;}
+  off=4.*(k<4?.80:.84)+.5*(h2-.5);return vec3(cos(an)*tilt,sin(an)*tilt,sqrt(1.-tilt*tilt));}
 vec3 obsidian(vec2 p){
   float u=unit();vec3 col=ground(p,.36);
   float sweep=mix(-7.,80.,fract((T-3.56)*.79));
-  for(int i=4;i>=0;i--){
-    float d=cut(p,i),a=ink(d,u*1.15);if(a<=0.)continue;
-    vec2 q=p-mid(i);float z1=1e3,z2=1e3,o1;vec3 n=vec3(0,0,1),m=n;
-    for(int k=0;k<22;k++){vec3 f=face(k,i,o1);float z=(o1-dot(f.xy,q)+6.*abs(f.y))/f.z;
+  for(int i=4;i>=0;i--){if(away(p,i))continue;
+    float d=cut(p,i),a=ink(d,u*1.1);if(a<=0.)continue;
+    vec2 q=p-mid(i);float z1=1e3,z2=1e3,o1,ring=0.;vec3 n=vec3(0,0,1),m=n;
+    for(int k=0;k<18;k++){vec3 f;float z;
+      if(k<10){f=face(k,i,o1);z=(o1-dot(f.xy,q)+6.*abs(f.y))/f.z;}
+      else{vec3 w=knap(k-10,i);float t=.80;f=vec3(w.xy*t,.60);z=(.42+t*(w.z-dot(w.xy,q)))/.60;}                 // the breaks the outline is made of
       if(z<z1){z2=z1;m=n;z1=z;n=f;}else if(z<z2){z2=z;m=f;}}
-    if(i>0){ // the hollow side is struck off in one long bevel, in lengths
-      float e=pill(p,i-1)-1.2,seg=floor((p.y+float(i)*1.7)/4.4);vec2 dir=normalize(vec2(p.x-mid(i-1).x,p.y-clamp(p.y,6.,18.))+vec2(.001,0));
-      vec3 f=normalize(vec3(-dir*.70+vec2(0.,(hash(vec2(seg,float(i)))-.5)*.36),.72));float z=2.05+e*1.35;
-      if(z<z1){z2=z1;m=n;z1=z;n=f;}else if(z<z2){z2=z;m=f;}}
-    vec2 slope=m.xy/m.z-n.xy/n.z;float edge=(z2-z1)/max(length(slope),.05);          // how far to the next face
-    vec3 eye=normalize(vec3((p-12.)*.040+(p-mid(i)).x*vec2(.05,0),-1.));
-    vec3 flat_=normalize(n+vec3((noise(p*.55+n.xy*9.)-.5)*.05,(noise(p*.55+n.xy*9.+30.)-.5)*.05,0));  // glass is never quite flat
+    for(int k=0;k<12;k++){vec3 c=chip(k,i);vec2 v=q-c.xy;float r=length(v)-c.z; // a flake leaves a hollow with rings in it
+      if(r<2.4){float z=.12+r*(.55+.34*r);if(z<z1){z2=z1;m=n;z1=z;ring=1.;n=normalize(vec3(-normalize(v)*(.62+.24*r-.10*sin(r*9.)),.66));}else if(z<z2){z2=z;m=normalize(vec3(-normalize(v)*(.62+.24*r),.66));}}}
+    if(i>0){ // the side toward the front bar, struck off in lengths
+      float e=hull(p,i-1)-1.2,sg=floor((p.y+float(i)*1.7)/3.6);vec2 dir=normalize(vec2(1.,(hash(vec2(sg,float(i)))-.5)*.5));
+      vec3 f=normalize(vec3(-dir*.74,.68));float z=.40+e*1.3;if(z<z1){z2=z1;m=n;z1=z;n=f;ring=0.;}else if(z<z2){z2=z;m=f;}}
+    vec2 slope=m.xy/m.z-n.xy/n.z;float edge=(z2-z1)/max(length(slope),.05);
+    vec3 eye=normalize(vec3((p-12.)*.040+(p-mid(i))*vec2(.10,.055),-1.));
+    vec3 flat_=normalize(n+vec3((noise(p*.55+n.xy*9.*(1.-ring))-.5)*.07,(noise(p*.55+n.xy*9.*(1.-ring)+30.)-.5)*.07,0));
     vec3 r=reflect(eye,flat_);r.z=abs(r.z);
-    float f=fresnel(n.z),at=dot(p,vec2(.86,.42))-sweep,pass_=exp(-at*at*.045);
-    float glow=studio(r,.05);
-    vec3 c=vec3(.0030,.0031,.0037)+glow*(f*.55+.007)*vec3(.94,.97,1.);
-    // Every plane sits at its own angle to the lamp, so no two next to each other are the same black.
-    float lamp=clamp(dot(n,normalize(vec3(key().xy*1.2,.55))),0.,1.);c+=vec3(.92,.96,1.)*(.085*pow(lamp,5.)+.012*lamp);
-    // The sweep: whole faces catch it when they lean the right way, then their edges burn white.
+    float f=fresnel(n.z),at=dot(p,vec2(.86,.42))-sweep,pass_=exp(-at*at*.045),glow=studio(r,.05);
+    vec3 c=vec3(.0030,.0031,.0037)+glow*(f*.95+.0055)*vec3(.94,.97,1.);
+    float lamp=clamp(dot(n,normalize(vec3(key().xy*1.2,.55))),0.,1.);c+=vec3(.92,.96,1.)*(.22*pow(lamp,9.)+.007*lamp);
     float lean=smoothstep(.55,.98,dot(normalize(n.xy+1e-4),normalize(vec2(sin(T*3.+float(i)),-.75)))*.5+.5);
     c+=vec3(1.)*pass_*lean*(.03+.44*pow(1.-n.z,1.2));
     vec3 b=normalize(n+m);float catch_=.10+.90*pow(clamp(dot(b,normalize(key()+vec3(0,0,1.))),0.,1.),3.);
-    c+=vec3(.95,.98,1.)*smoothstep(.030+u*.5,.0,edge)*(.018*catch_+1.7*pass_*pass_*pass_*(.25+catch_));
-    c+=vec3(.9,.95,1.)*smoothstep(.30,.0,edge)*pass_*.10;
-    // A thin chip of light round the outline, and smoke where the glass is thin.
-    c+=(night>.5?vec3(.16,.175,.20):vec3(.05,.055,.065))*smoothstep(.13,.02,abs(d+.07))*(.40+2.2*pass_);
-    c*=mix(1.,shade(p,i),.45);
+    c+=vec3(.95,.98,1.)*smoothstep(.030+u*.5,.0,edge)*(.022*catch_+1.7*pass_*pass_*pass_*(.25+catch_));
+    c+=(night>.5?vec3(.42,.45,.52):vec3(.05,.055,.065))*smoothstep(.13,.02,abs(d+.07))*(.45+2.2*pass_);
+    c*=mix(1.,mix(.4,1.,smoothstep(1.,2.6,i==0?9.:hull(p,i-1))),.7);
     col=mix(col,film(c),a);}
   return col;}
 
 vec3 pass(int k,vec2 p){
-  if(k==0)return ferro(p);if(k==1)return mercury(p);if(k==2)return thermal(p);if(k==3)return amber(p);
-  if(k==4)return velvet(p);if(k==5)return obsidian(p);if(k==6)return flatLogo(p,unit());return satin(p);}
+  mat=k;vec3 c;
+  if(k==0)c=ferro(p);else if(k==1)c=mercury(p);else if(k==2)c=thermal(p);else if(k==3)c=amber(p);
+  else if(k==4)c=velvet(p);else if(k==5)c=obsidian(p);else if(k==6)c=flatLogo(p,unit());else c=satin(p);
+  mat=-1;return c;}
 
 // ---------- Transitions: one front per bar. Ahead of it the old material buckles, behind it the new one stands.
 float front(vec2 p,int o){
