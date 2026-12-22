@@ -1120,59 +1120,16 @@ html[data-page-nav="back"]::view-transition-new(.page) {
 }
 
 /*
-  Icons draw in two layers. At rest the details (.i2) sit at 40% and the
-  parts marked .if are outlines. Hover lifts the details to full; an active
-  control (current page, pressed, selected, on) also fills those parts.
+  Icons are one tone lines. A star or a bookmark (.if) fills when its control
+  is on, or when the icon is given fill="currentColor".
 */
-.icon .i2 {
-  opacity: 0.4;
-}
 .icon .if {
   fill: transparent;
+  transition: fill var(--duration-quick);
 }
-/* An icon given fill="currentColor" (a state drawn filled) fills its .if parts. */
-.icon[fill="currentColor"] .if {
+.icon[fill="currentColor"] .if,
+:is([aria-pressed="true"], [data-state="on"], [data-state="checked"]) .icon .if {
   fill: currentColor;
-}
-.icon :is(.i2, .if) {
-  transition-property: opacity, fill;
-  transition-duration: var(--duration-quick);
-}
-:is(a, button, [role="menuitem"], [role="option"], [role="tab"]):is(:hover, [data-highlighted], [data-selected="true"]) .icon .i2,
-:is(
-    [aria-current="page"],
-    [aria-pressed="true"],
-    [aria-selected="true"],
-    [data-active="true"],
-    [data-state="active"],
-    [data-state="on"],
-    [data-state="checked"]
-  )
-  .icon
-  .i2 {
-  opacity: 1;
-}
-:is(
-    [aria-current="page"],
-    [aria-pressed="true"],
-    [aria-selected="true"],
-    [data-active="true"],
-    [data-state="active"],
-    [data-state="on"],
-    [data-state="checked"]
-  )
-  .icon
-  .if {
-  fill: currentColor;
-}
-
-/*
-  Full ink icons: inside .icons-ink every part of an icon sits at full ink
-  at rest, still as lines (no fills), for a calm frame where layered icons
-  read as faded (a reader's corner controls).
-*/
-.icons-ink .icon .i2 {
-  opacity: 1;
 }
 
 /* Separator look "dotted": 2px dots 6 apart in the control edge. */

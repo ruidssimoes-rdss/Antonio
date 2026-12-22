@@ -7,7 +7,7 @@ import { motionMs } from "@/components/ui/use-fluid-hover"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
 // Animated Icon: an António icon whose own parts move once. The same paths,
-// 1.4px stroke, two layers and 16 grid as the static icon in icons.tsx, so the first and
+// 1.4px stroke and 16 grid as the static icon in icons.tsx, so the first and
 // the last frame are the static icon exactly; parts of the same SVG move
 // (a rotation, a lift, a ripple, a stroke drawing), with no new artwork and
 // no animation library (Web Animations). One gesture per icon, played once
@@ -52,30 +52,30 @@ const drawings: Record<AnimatedIconName, React.ReactNode> = {
       <line x1="5.75" y1="3" x2="5.75" y2="13" />
       <path
         data-part="book"
-        className={cn(part, "origin-bottom-left", "if")}
+        className={cn(part, "origin-bottom-left")}
         d="M8.635 4.082q-.135-.482.349-.609l.932-.246q.484-.127.619.355l2.33 8.336q.135.482-.349.609l-.932.246q-.484.127-.619-.355Z"
       />
     </>
   ),
   layers: (
     <>
-      <path data-part="top" className="if" d="m8 2.25 5.75 3.25L8 8.75 2.25 5.5Z" />
-      <path className="i2" d="M2.25 8.25 8 11.5l5.75-3.25" />
-      <path className="i2" d="M2.25 11 8 14.25 13.75 11" />
+      <path data-part="top" d="m8 2.25 5.75 3.25L8 8.75 2.25 5.5Z" />
+      <path d="M2.25 8.25 8 11.5l5.75-3.25" />
+      <path d="M2.25 11 8 14.25 13.75 11" />
     </>
   ),
   // The dashes turn about the icon's centre (8, 8), in the view box.
   motion: (
     <>
       <g data-part="dashes" className="[transform-box:view-box] [transform-origin:8px_8px]">
-        <path className="i2" d="M8.835 2.058a6 6 0 0 1 2.776 1.15" />
-        <path className="i2" d="M12.792 4.389a6 6 0 0 1 1.15 2.776" />
-        <path className="i2" d="M13.942 8.835a6 6 0 0 1-1.15 2.776" />
-        <path className="i2" d="M11.611 12.792a6 6 0 0 1-2.776 1.15" />
-        <path className="i2" d="M7.165 13.942a6 6 0 0 1-2.776-1.15" />
-        <path className="i2" d="M3.208 11.611a6 6 0 0 1-1.15-2.776" />
-        <path className="i2" d="M2.058 7.165a6 6 0 0 1 1.15-2.776" />
-        <path className="i2" d="M4.389 3.208a6 6 0 0 1 2.776-1.15" />
+        <path d="M8.835 2.058a6 6 0 0 1 2.776 1.15" />
+        <path d="M12.792 4.389a6 6 0 0 1 1.15 2.776" />
+        <path d="M13.942 8.835a6 6 0 0 1-1.15 2.776" />
+        <path d="M11.611 12.792a6 6 0 0 1-2.776 1.15" />
+        <path d="M7.165 13.942a6 6 0 0 1-2.776-1.15" />
+        <path d="M3.208 11.611a6 6 0 0 1-1.15-2.776" />
+        <path d="M2.058 7.165a6 6 0 0 1 1.15-2.776" />
+        <path d="M4.389 3.208a6 6 0 0 1 2.776-1.15" />
       </g>
       <circle cx="8" cy="8" r="3.25" />
       <circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none" />
@@ -91,17 +91,17 @@ const drawings: Record<AnimatedIconName, React.ReactNode> = {
         [8.12, 6.087],
         [8.807, 4.299],
       ].map(([cx, cy]) => (
-        <circle key={cy} data-part="dot" className={cn(part, "origin-center")} cx={cx} cy={cy} r="0.75" fill="currentColor" stroke="none" opacity="0.4" />
+        <circle key={cy} data-part="dot" className={cn(part, "origin-center")} cx={cx} cy={cy} r="0.75" fill="currentColor" stroke="none" />
       ))}
-      <circle data-part="end" className={cn(part, "origin-center", "if")} cx="12.25" cy="3.75" r="1.75" />
+      <circle data-part="end" className={cn(part, "origin-center")} cx="12.25" cy="3.75" r="1.75" />
     </>
   ),
   "layout-bento": (
     <>
-      <rect data-part="tile" className={cn(part, "origin-center", "if")} x="2" y="2" width="5" height="7" rx="1.5" />
-      <rect data-part="tile" className={cn(part, "origin-center", "i2")} x="9" y="2" width="5" height="4" rx="1.5" />
-      <rect data-part="tile" className={cn(part, "origin-center", "i2")} x="9" y="8" width="5" height="6" rx="1.5" />
-      <rect data-part="tile" className={cn(part, "origin-center", "i2")} x="2" y="11" width="5" height="3" rx="1.25" />
+      <rect data-part="tile" className={cn(part, "origin-center")} x="2" y="2" width="5" height="7" rx="1.5" />
+      <rect data-part="tile" className={cn(part, "origin-center")} x="9" y="2" width="5" height="4" rx="1.5" />
+      <rect data-part="tile" className={cn(part, "origin-center")} x="9" y="8" width="5" height="6" rx="1.5" />
+      <rect data-part="tile" className={cn(part, "origin-center")} x="2" y="11" width="5" height="3" rx="1.25" />
     </>
   ),
 }
@@ -249,8 +249,8 @@ function AnimatedCopyCheck({
         <path ref={tick} pathLength={1} d="M3.25 8.5 6.5 11.5 12.75 4.75" />
       ) : (
         <>
-          <rect className="if" x="5.5" y="5.5" width="8" height="8" rx="2" />
-          <path className="i2" d="M10.5 5.5v-1a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1" />
+          <rect x="5.5" y="5.5" width="8" height="8" rx="2" />
+          <path d="M10.5 5.5v-1a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1" />
         </>
       )}
     </svg>
@@ -351,10 +351,10 @@ function AnimatedCopyCapture({
     >
       {showBack && (
         <g data-part="rest">
-          {showRest && <rect className="if" x="5.5" y="5.5" width="8" height="8" rx="2" />}
+          {showRest && <rect x="5.5" y="5.5" width="8" height="8" rx="2" />}
           <path
             data-part="back"
-            className="i2"
+           
             d="M10.5 5.5v-1a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1"
           />
         </g>

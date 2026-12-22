@@ -82,11 +82,9 @@ const emptyMediaVariants = cva(
       variant: {
         default: "mb-3 bg-transparent text-muted-foreground [&_svg:not([class*='size-'])]:size-5",
         icon: "flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground [&_svg:not([class*='size-'])]:size-4",
-        // The tile: the icon in its layered look (details at full, the solid
-        // part washed in its own colour) on a fill in the kind's colour, no
-        // edge. 40 with a 20 icon; 48 with 24 at size page, 24 with 14 at
+        // The tile: the icon on a fill in the kind's colour, no edge. 40 with a 20 icon; 48 with 24 at size page, 24 with 14 at
         // size inline.
-        tile: "mb-0 size-10 rounded-lg [&_svg:not([class*='size-'])]:size-5 [&_.i2]:opacity-100! [&_.if]:[fill:color-mix(in_oklch,currentColor_20%,transparent)]! group-data-[size=page]/empty:size-12 group-data-[size=page]/empty:rounded-xl group-data-[size=page]/empty:[&_svg:not([class*='size-'])]:size-6 group-data-[size=inline]/empty:size-6 group-data-[size=inline]/empty:rounded-md group-data-[size=inline]/empty:[&_svg:not([class*='size-'])]:size-3.5",
+        tile: "mb-0 size-10 rounded-lg [&_svg:not([class*='size-'])]:size-5 group-data-[size=page]/empty:size-12 group-data-[size=page]/empty:rounded-xl group-data-[size=page]/empty:[&_svg:not([class*='size-'])]:size-6 group-data-[size=inline]/empty:size-6 group-data-[size=inline]/empty:rounded-md group-data-[size=inline]/empty:[&_svg:not([class*='size-'])]:size-3.5",
       },
     },
     defaultVariants: {

@@ -385,7 +385,7 @@
     "--ease-drum",
     "--ease-even"
    ],
-   "size": 4747,
+   "size": 4702,
    "synonyms": []
   },
   {
@@ -3288,7 +3288,7 @@
     "--text-section",
     "--text-section--line-height"
    ],
-   "size": 2533,
+   "size": 2438,
    "synonyms": [
     "empty state",
     "no data",
@@ -6089,7 +6089,7 @@
     "--foreground",
     "--muted"
    ],
-   "size": 12940,
+   "size": 12926,
    "synonyms": [],
    "intents": [
     "show a long read as pages",

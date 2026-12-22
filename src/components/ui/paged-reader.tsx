@@ -552,7 +552,7 @@ function PagedReader({
         variant="ghost"
         size="icon-sm"
         data-slot={`paged-reader-${way}`}
-        className="icons-ink text-muted-foreground hover:text-foreground max-sm:size-11"
+        className="text-muted-foreground hover:text-foreground max-sm:size-11"
         aria-label={label}
         onClick={way === "previous" ? goPrevious : goNext}
       >
@@ -950,11 +950,11 @@ function PagedReaderOptions({
       <PopoverTrigger
         render={
           inToolbar ? (
-            <ToolbarButton size="icon" aria-label={labels.options} className="icons-ink">
+            <ToolbarButton size="icon" aria-label={labels.options}>
               <SlidersIcon />
             </ToolbarButton>
           ) : (
-            <Button variant="ghost" size="icon" aria-label={labels.options} className="icons-ink">
+            <Button variant="ghost" size="icon" aria-label={labels.options}>
               <SlidersIcon />
             </Button>
           )
@@ -989,7 +989,7 @@ function PagedReaderGridButton({
   // In a Toolbar (Paged Reader's toolbar folio): one of its buttons.
   inToolbar?: boolean
 }) {
-  const props = { "aria-label": label, "aria-pressed": pressed, onClick: () => onPressedChange(!pressed), className: "icons-ink aria-pressed:bg-muted" }
+  const props = { "aria-label": label, "aria-pressed": pressed, onClick: () => onPressedChange(!pressed), className: "aria-pressed:bg-muted" }
   return inToolbar ? (
     <ToolbarButton size="icon" {...props}>
       <GridViewIcon />
