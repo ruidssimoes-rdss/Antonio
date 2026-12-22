@@ -4,7 +4,7 @@
 const siteUrl = "https://www.antonio-ui.com"
 
 // Where the source and the installer live, and the licence, for the links
-// on the home page, the sidebar foot, Credits and the .md pages.
+// on the home page, the sidebar foot, Get started and the .md pages.
 const repoUrl = "https://github.com/ruidssimoes-rdss/antonio"
 const npmUrl = "https://www.npmjs.com/package/antonio-ui"
 const licence = { name: "MIT", url: `${repoUrl}/blob/main/LICENSE` }
@@ -54,7 +54,7 @@ const install = {
 }
 
 // What an app needs before init, in the order init checks them. Get
-// started, the install guide, /llms.txt and the skill read them from here;
+// started, /llms.txt and the skill read them from here;
 // the installer checks the same list (requirementProblems in
 // packages/cli/bin/antonio-ui.mjs) and writes nothing while one is missing.
 const requirements = [

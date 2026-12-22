@@ -277,7 +277,6 @@ const marks: Mark[] = [
   ...adopterFixes("updated", [
     "library/button",
     "get-started",
-    "get-started/install",
     "foundations/corners",
     "foundations/surfaces",
     "foundations/day-and-night",
@@ -302,7 +301,6 @@ const marks: Mark[] = [
     "foundations/surfaces",
     "foundations/states",
     "foundations/focus",
-    "get-started/install",
     "motion/curves-and-timings",
   ]),
   ...catalogue("new", [

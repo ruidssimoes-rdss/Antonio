@@ -1,61 +1,15 @@
-import Link from "next/link"
+import type { Metadata } from "next"
 
-import registry from "../../registry.json"
-import { AntonioMark } from "@/components/antonio-mark"
-import { Clock } from "@/components/landing/clock"
-import { MountainField } from "@/components/landing/mountain-field"
-import { SearchButton } from "@/components/landing/search-button"
-import { ThemeToggle } from "@/components/ui/theme-toggle"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Text } from "@/components/ui/text"
+import { Overview } from "@/app/system/overview"
+import { places } from "@/app/system/places"
 
-// Every piece the registry ships.
-const pieceCount = registry.items.filter(({ type }) => type === "registry:ui").length
+export const metadata: Metadata = { alternates: { canonical: "/" } }
 
-// The landing: one full screen picture, the mountain field, with the clock
-// and the theme toggle at the top, the card bottom left and the wordmark
-// (with who made it and a link to the code) bottom right, 40 in, on its own low Card, bottoms level. No site header
-// here. Below 768 the card spans the window 16 in, the wordmark's card sits
-// above it on the right, every control is 44.
-// From 768 to 1024 the card is 320 wide, then 340. Its two buttons share
-// the card's width in two equal columns; under them one quiet line of
-// links: Library, Blocks, the source, the installer on npm and the licence.
+const groups = places
+  .filter(({ section }) => section === "catalogue")
+  .map(({ name, things }) => ({ name, cards: things.map(({ href, name: title, kind, slug }) => ({ href, name: title, kind, slug })) }))
+
+// Home is the Catalogue.
 export default function Home() {
-  return (
-    <main className="h-dvh overflow-hidden bg-background">
-      <MountainField />
-
-      <div className="fixed inset-x-4 top-4 flex items-center justify-between md:inset-x-10 md:top-8 md:items-start">
-        <Clock className="font-mono text-xs text-muted-foreground md:mt-1" />
-        <ThemeToggle className="max-md:size-11" />
-      </div>
-
-      <div className="fixed inset-x-4 bottom-4 flex flex-col items-end gap-4 md:inset-x-10 md:bottom-10 md:flex-row-reverse md:justify-between">
-        <Card size="compact">
-          <h1 className="flex items-center gap-2 text-xl font-medium tracking-(--text-display--letter-spacing) text-foreground">
-            <AntonioMark size={24} />
-            António UI
-          </h1>
-        </Card>
-        <Card className="w-full md:w-80 lg:w-85">
-          <CardContent>
-            <Text variant="strong" className="text-base">
-              A calm UI kit for careful software.
-            </Text>
-            <Text className="mt-2">
-              {pieceCount} pieces, the foundations under them and the motion between them. This page is built with
-              them.
-            </Text>
-            <div className="mt-6 grid grid-cols-2 gap-2">
-              <Button nativeButton={false} render={<Link href="/get-started" />} className="w-full max-md:h-11">
-                Get started
-              </Button>
-              <SearchButton className="w-full max-md:h-11 max-md:pr-3" />
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    </main>
-  )
+  return <Overview groups={groups} />
 }

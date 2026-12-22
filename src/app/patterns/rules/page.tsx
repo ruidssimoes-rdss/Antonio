@@ -1,68 +1,51 @@
 import type { Metadata } from "next"
-import type { ReactNode } from "react"
 
-import { PageTransition } from "@/app/page-transition"
-import { DetailHead, SectionHead } from "@/app/page-intro"
+import { Detail, Part } from "@/app/system/detail"
+import { neighbours } from "@/app/system/places"
+import { Table } from "@/app/system/table"
 
 import { Inline } from "../inline"
-import { checklist, patternsFor, rules } from "../patterns"
-import { RulesReader } from "../rules"
-import { tasteParts, tasteRules } from "../taste"
+import { checklist, legacyNumbers, ruleAnchor, rules } from "../patterns"
+import { tasteRules } from "../taste"
 
 export const metadata: Metadata = {
   title: "Rules",
   description: "How much a screen can carry, where each piece goes, and how it is set.",
 }
 
-// A section of the 600 column on the gutter: the site's section head, 12
-// above the content.
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex w-full max-w-150 flex-col gap-3">
-      <SectionHead title={title} />
-      {children}
-    </section>
-  )
-}
+// The rules, by the numbers the patterns and prompts cite. A link to a rule's
+// anchor opens on it, and so does an old #rule-<n> link, on the rule it meant.
+const old = (number: number) => Object.entries(legacyNumbers).flatMap(([before, now]) => (now === number ? [`rule-${before}`] : []))
 
-// The rules: one 600 column on the gutter, as on Credits, the
-// breadcrumb in the strip naming the page: the intro, the checklist (the same six lines as
-// the agent skill), then the rules as a list and a reader, each with its
-// check and the patterns that follow it. Then the taste rules, by part, in
-// the same list and reader, numbered on from the screen rules.
 export default function Rules() {
-  const usedIn = Object.fromEntries(
-    rules.map(({ number }) => [number, patternsFor(number).map(({ slug, name }) => ({ href: `/patterns/${slug}`, name }))])
-  )
   return (
-    <PageTransition>
-      <div data-page-content className="flex w-full max-w-150 flex-col gap-10 pb-24">
-        <DetailHead title="Rules" className="mb-0">
-          A screen breaks when it carries too many pieces at the same weight. These rules set what it can carry, where
-          each piece goes, and how it is set.
-        </DetailHead>
-
-        <Section title="Before you build a screen">
-          <ol className="flex flex-col gap-0.5">
-            {checklist.map((step) => (
-              <li key={step} className="py-1.5 text-sm text-muted-foreground">
-                <Inline text={step} />
-              </li>
-            ))}
-          </ol>
-        </Section>
-
-        <Section title="Rules">
-          <RulesReader rules={rules} usedIn={usedIn} />
-        </Section>
-
-        {tasteParts.map(({ part, line }) => (
-          <Section key={part} title={part}>
-            <p className="text-sm text-muted-foreground">{line}</p>
-            <RulesReader rules={tasteRules.filter((rule) => rule.part === part)} usedIn={{}} />
-          </Section>
-        ))}
-      </div>
-    </PageTransition>
+    <Detail name="Rules" {...neighbours("/patterns/rules")} parts={[{ id: "rules", name: "Rules" }, { id: "checklist", name: "Checklist" }]}>
+      <h2 id="rules" className="sr-only">
+        Rules
+      </h2>
+      <Table
+        stack
+        head={["Number", "Rule", "What it asks", "Check"]}
+        widths={[8, 20, 42, 30]}
+        rows={[...rules, ...tasteRules].map((rule) => ({
+          key: ruleAnchor(rule),
+          id: ruleAnchor(rule),
+          cells: [
+            <span key="number" className="tabular-nums">
+              {rule.number <= rules.length && old(rule.number).map((id) => <span key={id} id={id} className="scroll-mt-24" />)}
+              {rule.number}
+            </span>,
+            <span key="title" className="font-strong text-foreground">
+              {rule.title}
+            </span>,
+            <Inline key="rule" text={rule.rule} />,
+            <Inline key="check" text={rule.check} />,
+          ],
+        }))}
+      />
+      <Part name="Checklist">
+        <Table stack head={["Step", "Do"]} widths={[8, 92]} rows={checklist.map((step, index) => ({ key: step, cells: [index + 1, <Inline key="step" text={step} />] }))} />
+      </Part>
+    </Detail>
   )
 }

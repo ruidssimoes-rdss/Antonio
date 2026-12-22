@@ -206,8 +206,7 @@ function TimerMini() {
 
 function WordCardMini() {
   return (
-    <div className="grid w-136 grid-cols-2 gap-3">
-      <WordCard term="o pico" meaning="the peak, where a wave breaks first" onListen={none} />
+    <div className="w-66">
       <WordCard term="a calmaria" meaning="the lull between two sets" onListen={none} />
     </div>
   )

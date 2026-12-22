@@ -58,7 +58,7 @@ function ArrowDownIcon(props: IconProps) {
 function ArrowLeftToLineIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <line x1="2.75" x2="2.75" y1="3.5" y2="12.5" className="i2" />
+      <line x1="2.75" x2="2.75" y1="3.5" y2="12.5" />
       <line x1="5.5" x2="13.25" y1="8" y2="8" />
       <path d="M9 4.5 5.5 8 9 11.5" />
     </Icon>
@@ -77,7 +77,7 @@ function ArrowLeftIcon(props: IconProps) {
 function ArrowRightToLineIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <line x1="13.25" x2="13.25" y1="3.5" y2="12.5" className="i2" />
+      <line x1="13.25" x2="13.25" y1="3.5" y2="12.5" />
       <line x1="10.5" x2="2.75" y1="8" y2="8" />
       <path d="M7 4.5 10.5 8 7 11.5" />
     </Icon>
@@ -124,8 +124,8 @@ function AsteriskIcon(props: IconProps) {
 function AwardIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <circle cx="8" cy="6.25" r="4" className="if" />
-      <path d="m5.6 9.45-.85 4.8L8 12.75l3.25 1.5-.85-4.8" className="i2" />
+      <circle cx="8" cy="6.25" r="4" />
+      <path d="m5.6 9.45-.85 4.8L8 12.75l3.25 1.5-.85-4.8" />
     </Icon>
   )
 }
@@ -133,9 +133,9 @@ function AwardIcon(props: IconProps) {
 function BarChartIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <line x1="3.5" x2="3.5" y1="13" y2="9" className="i2" />
+      <line x1="3.5" x2="3.5" y1="13" y2="9" />
       <line x1="8" x2="8" y1="13" y2="3" />
-      <line x1="12.5" x2="12.5" y1="13" y2="6.5" className="i2" />
+      <line x1="12.5" x2="12.5" y1="13" y2="6.5" />
     </Icon>
   )
 }
@@ -143,8 +143,8 @@ function BarChartIcon(props: IconProps) {
 function BellIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M2.75 11.75h10.5C12.35 10.9 12 9.9 12 8.5V6.75a4 4 0 0 0-8 0V8.5c0 1.4-.35 2.4-1.25 3.25" className="if" />
-      <path d="M6.5 13.75a1.75 1.75 0 0 0 3 0" className="i2" />
+      <path d="M2.75 11.75h10.5C12.35 10.9 12 9.9 12 8.5V6.75a4 4 0 0 0-8 0V8.5c0 1.4-.35 2.4-1.25 3.25" />
+      <path d="M6.5 13.75a1.75 1.75 0 0 0 3 0" />
     </Icon>
   )
 }
@@ -161,7 +161,7 @@ function BookOpenIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M8 4.25c-1.25-1-3-1.5-5.75-1.5v9.5c2.75 0 4.5.5 5.75 1.5 1.25-1 3-1.5 5.75-1.5v-9.5c-2.75 0-4.5.5-5.75 1.5" />
-      <line x1="8" x2="8" y1="4.25" y2="13.75" className="i2" />
+      <line x1="8" x2="8" y1="4.25" y2="13.75" />
     </Icon>
   )
 }
@@ -180,8 +180,7 @@ function CalendarCheckIcon(props: IconProps) {
       <rect width="11.5" height="10.75" x="2.25" y="3" rx="2.25" />
       <line x1="5.25" x2="5.25" y1="1.75" y2="4.25" />
       <line x1="10.75" x2="10.75" y1="1.75" y2="4.25" />
-      <line x1="2.25" x2="13.75" y1="6.5" y2="6.5" className="i2" />
-      <path stroke="none" d="M2.25 5.25A2.25 2.25 0 0 1 4.5 3h7a2.25 2.25 0 0 1 2.25 2.25V6.5H2.25Z" className="if" />
+      <line x1="2.25" x2="13.75" y1="6.5" y2="6.5" />
       <path d="m5.75 10.25 1.5 1.5 3-3" />
     </Icon>
   )
@@ -193,14 +192,9 @@ function CalendarIcon(props: IconProps) {
       <rect width="11.5" height="10.75" x="2.25" y="3" rx="2.25" />
       <line x1="5.25" x2="5.25" y1="1.75" y2="4.25" />
       <line x1="10.75" x2="10.75" y1="1.75" y2="4.25" />
-      <line x1="2.25" x2="13.75" y1="6.5" y2="6.5" className="i2" />
-      <path stroke="none" d="M2.25 5.25A2.25 2.25 0 0 1 4.5 3h7a2.25 2.25 0 0 1 2.25 2.25V6.5H2.25Z" className="if" />
-      <circle cx="5.25" cy="9" r=".75" fill="currentColor" stroke="none" className="i2" />
-      <circle cx="8" cy="9" r=".75" fill="currentColor" stroke="none" className="i2" />
-      <circle cx="10.75" cy="9" r=".75" fill="currentColor" stroke="none" className="i2" />
-      <circle cx="5.25" cy="11.25" r=".75" fill="currentColor" stroke="none" className="i2" />
-      <circle cx="8" cy="11.25" r=".75" fill="currentColor" stroke="none" className="i2" />
-      <circle cx="10.75" cy="11.25" r=".85" fill="currentColor" stroke="none" />
+      <line x1="2.25" x2="13.75" y1="6.75" y2="6.75" />
+      <circle cx="5.25" cy="10.25" r=".9" fill="currentColor" stroke="none" />
+      <circle cx="8" cy="10.25" r=".9" fill="currentColor" stroke="none" />
     </Icon>
   )
 }
@@ -257,7 +251,7 @@ function ChevronsUpDownIcon(props: IconProps) {
 function CircleAlertIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <circle cx="8" cy="8" r="6" className="i2" />
+      <circle cx="8" cy="8" r="6" />
       <line x1="8" x2="8" y1="4.75" y2="8.5" />
       <circle cx="8" cy="11" r=".8" fill="currentColor" stroke="none" />
     </Icon>
@@ -267,7 +261,7 @@ function CircleAlertIcon(props: IconProps) {
 function CircleCheckIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <circle cx="8" cy="8" r="6" className="i2" />
+      <circle cx="8" cy="8" r="6" />
       <path d="M5.5 8.25 7.25 10l3.25-3.5" />
     </Icon>
   )
@@ -291,7 +285,7 @@ function CircleDashedIcon(props: IconProps) {
 function CircleDotIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <circle cx="8" cy="8" r="6" className="i2" />
+      <circle cx="8" cy="8" r="6" />
       <circle cx="8" cy="8" r="2.25" fill="currentColor" stroke="none" />
     </Icon>
   )
@@ -300,7 +294,7 @@ function CircleDotIcon(props: IconProps) {
 function CircleHelpIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <circle cx="8" cy="8" r="6" className="i2" />
+      <circle cx="8" cy="8" r="6" />
       <path d="M6.15 6.4A1.85 1.85 0 1 1 8.7 8.11c-.45.19-.7.55-.7 1.04v.35" />
       <circle cx="8" cy="11.1" r=".8" fill="currentColor" stroke="none" />
     </Icon>
@@ -310,8 +304,8 @@ function CircleHelpIcon(props: IconProps) {
 function CircleUserIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <circle cx="8" cy="8" r="6" className="i2" />
-      <circle cx="8" cy="6.5" r="2.25" className="if" />
+      <circle cx="8" cy="8" r="6" />
+      <circle cx="8" cy="6.5" r="2.25" />
       <path d="M4.1 12.6c.8-1.6 2.2-2.35 3.9-2.35s3.1.75 3.9 2.35" />
     </Icon>
   )
@@ -320,7 +314,7 @@ function CircleUserIcon(props: IconProps) {
 function ClockIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <circle cx="8" cy="8" r="6" className="i2" />
+      <circle cx="8" cy="8" r="6" />
       <path d="M8 4.75V8l2.25 1.5" />
     </Icon>
   )
@@ -338,10 +332,10 @@ function CloseIcon(props: IconProps) {
 function CloudRainIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M4.5 10h7a2.5 2.5 0 0 0 .3-4.98 3.75 3.75 0 0 0-7.3-.27 2.63 2.63 0 0 0 0 5.25" className="if" />
-      <line x1="5.75" x2="5.25" y1="12" y2="13.75" className="i2" />
-      <line x1="8.25" x2="7.75" y1="12" y2="13.75" className="i2" />
-      <line x1="10.75" x2="10.25" y1="12" y2="13.75" className="i2" />
+      <path d="M4.5 10h7a2.5 2.5 0 0 0 .3-4.98 3.75 3.75 0 0 0-7.3-.27 2.63 2.63 0 0 0 0 5.25" />
+      <line x1="5.75" x2="5.25" y1="12" y2="13.75" />
+      <line x1="8.25" x2="7.75" y1="12" y2="13.75" />
+      <line x1="10.75" x2="10.25" y1="12" y2="13.75" />
     </Icon>
   )
 }
@@ -349,10 +343,10 @@ function CloudRainIcon(props: IconProps) {
 function CoffeeIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M3 6.5h8v4A2.5 2.5 0 0 1 8.5 13h-3A2.5 2.5 0 0 1 3 10.5Z" className="if" />
+      <path d="M3 6.5h8v4A2.5 2.5 0 0 1 8.5 13h-3A2.5 2.5 0 0 1 3 10.5Z" />
       <path d="M11 7.5h.75a1.75 1.75 0 0 1 0 3.5H11" />
-      <line x1="5.5" x2="5.5" y1="2.5" y2="4.25" className="i2" />
-      <line x1="8.5" x2="8.5" y1="2.5" y2="4.25" className="i2" />
+      <line x1="5.5" x2="5.5" y1="2.5" y2="4.25" />
+      <line x1="8.5" x2="8.5" y1="2.5" y2="4.25" />
     </Icon>
   )
 }
@@ -360,8 +354,8 @@ function CoffeeIcon(props: IconProps) {
 function CopyIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <rect width="8" height="8" x="5.5" y="5.5" className="if" rx="2" />
-      <path d="M10.5 5.5v-1a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1" className="i2" />
+      <rect width="8" height="8" x="5.5" y="5.5" rx="2" />
+      <path d="M10.5 5.5v-1a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1" />
     </Icon>
   )
 }
@@ -370,9 +364,8 @@ function CreditCardIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <rect width="12" height="9" x="2" y="3.5" rx="2" />
-      <line x1="2" x2="14" y1="6.5" y2="6.5" className="i2" />
-      <path stroke="none" d="M2 5.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1H2Z" className="if" />
-      <line x1="4.5" x2="7" y1="10" y2="10" className="i2" />
+      <line x1="2" x2="14" y1="6.5" y2="6.5" />
+      <line x1="4.5" x2="7" y1="10" y2="10" />
     </Icon>
   )
 }
@@ -383,9 +376,8 @@ function DatePickerIcon(props: IconProps) {
       <rect width="11.5" height="10.75" x="2.25" y="3" rx="2.25" />
       <line x1="5.25" x2="5.25" y1="1.75" y2="4.25" />
       <line x1="10.75" x2="10.75" y1="1.75" y2="4.25" />
-      <line x1="2.25" x2="13.75" y1="6.5" y2="6.5" className="i2" />
-      <path stroke="none" d="M2.25 5.25A2.25 2.25 0 0 1 4.5 3h7a2.25 2.25 0 0 1 2.25 2.25V6.5H2.25Z" className="if" />
-      <rect width="2.25" height="2.25" x="9" y="8.75" className="if" rx=".5" />
+      <line x1="2.25" x2="13.75" y1="6.5" y2="6.5" />
+      <rect width="2.25" height="2.25" x="9" y="8.75" rx=".5" />
     </Icon>
   )
 }
@@ -395,7 +387,7 @@ function DownloadIcon(props: IconProps) {
     <Icon {...props}>
       <line x1="8" x2="8" y1="2.5" y2="9.75" />
       <path d="M4.75 6.5 8 9.75l3.25-3.25" />
-      <path d="M2.75 10.5V12a1.5 1.5 0 0 0 1.5 1.5h7.5a1.5 1.5 0 0 0 1.5-1.5v-1.5" className="i2" />
+      <path d="M2.75 10.5V12a1.5 1.5 0 0 0 1.5 1.5h7.5a1.5 1.5 0 0 0 1.5-1.5v-1.5" />
     </Icon>
   )
 }
@@ -403,7 +395,7 @@ function DownloadIcon(props: IconProps) {
 function ExternalLinkIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M12.5 9v3a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 12V5A1.5 1.5 0 0 1 4 3.5h3" className="i2" />
+      <path d="M12.5 9v3a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 12V5A1.5 1.5 0 0 1 4 3.5h3" />
       <line x1="7.5" x2="13.5" y1="8.5" y2="2.5" />
       <path d="M9.5 2.5h4v4" />
     </Icon>
@@ -414,7 +406,7 @@ function EyeOffIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M6.4 4c.5-.15 1.05-.25 1.6-.25 2.6 0 4.75 1.35 6.25 4.25-.45.85-.95 1.6-1.5 2.2m-2.65 1.65c-.65.27-1.35.4-2.1.4-2.6 0-4.75-1.35-6.25-4.25.6-1.15 1.3-2.05 2.1-2.75" />
-      <path d="M6.6 6.6a2 2 0 0 0 2.8 2.8" className="i2" />
+      <path d="M6.6 6.6a2 2 0 0 0 2.8 2.8" />
       <line x1="2.5" x2="13.5" y1="2.5" y2="13.5" />
     </Icon>
   )
@@ -424,7 +416,7 @@ function EyeIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M1.75 8C3.25 5.1 5.4 3.75 8 3.75S12.75 5.1 14.25 8c-1.5 2.9-3.65 4.25-6.25 4.25S3.25 10.9 1.75 8" />
-      <circle cx="8" cy="8" r="2" className="if" />
+      <circle cx="8" cy="8" r="2" />
     </Icon>
   )
 }
@@ -433,7 +425,7 @@ function FileCodeIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M9 2H4.75A1.75 1.75 0 0 0 3 3.75v8.5A1.75 1.75 0 0 0 4.75 14h6.5A1.75 1.75 0 0 0 13 12.25V6Z" />
-      <path d="M9 2v3a1 1 0 0 0 1 1h3Z" className="i2 if" />
+      <path d="M9 2v3a1 1 0 0 0 1 1h3Z" />
       <path d="m6.75 8.25-1.5 1.5 1.5 1.5" />
       <path d="m9.25 8.25 1.5 1.5-1.5 1.5" />
     </Icon>
@@ -443,9 +435,9 @@ function FileCodeIcon(props: IconProps) {
 function FileSearchIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M13 8.25V6L9 2H4.75A1.75 1.75 0 0 0 3 3.75v8.5A1.75 1.75 0 0 0 4.75 14H7" className="i2" />
-      <path d="M9 2v3a1 1 0 0 0 1 1h3" className="i2" />
-      <circle cx="10.25" cy="10.5" r="2" className="if" />
+      <path d="M13 8.25V6L9 2H4.75A1.75 1.75 0 0 0 3 3.75v8.5A1.75 1.75 0 0 0 4.75 14H7" />
+      <path d="M9 2v3a1 1 0 0 0 1 1h3" />
+      <circle cx="10.25" cy="10.5" r="2" />
       <line x1="11.75" x2="13.5" y1="12" y2="13.75" />
     </Icon>
   )
@@ -455,9 +447,9 @@ function FileTextIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M9 2H4.75A1.75 1.75 0 0 0 3 3.75v8.5A1.75 1.75 0 0 0 4.75 14h6.5A1.75 1.75 0 0 0 13 12.25V6Z" />
-      <path d="M9 2v3a1 1 0 0 0 1 1h3Z" className="i2 if" />
+      <path d="M9 2v3a1 1 0 0 0 1 1h3Z" />
       <line x1="5.75" x2="10.25" y1="8.75" y2="8.75" />
-      <line x1="5.75" x2="8.75" y1="11.25" y2="11.25" className="i2" />
+      <line x1="5.75" x2="8.75" y1="11.25" y2="11.25" />
     </Icon>
   )
 }
@@ -466,7 +458,7 @@ function FileIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M9 2H4.75A1.75 1.75 0 0 0 3 3.75v8.5A1.75 1.75 0 0 0 4.75 14h6.5A1.75 1.75 0 0 0 13 12.25V6Z" />
-      <path d="M9 2v3a1 1 0 0 0 1 1h3Z" className="i2 if" />
+      <path d="M9 2v3a1 1 0 0 0 1 1h3Z" />
     </Icon>
   )
 }
@@ -484,8 +476,8 @@ function FilterLinesIcon(props: IconProps) {
 function FolderOpenIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M12.5 7v-.5a1.75 1.75 0 0 0-1.75-1.75h-3L6.25 3h-2.5A1.75 1.75 0 0 0 2 4.75v7" className="i2" />
-      <path d="M2 11.75 3.65 7.9A1.5 1.5 0 0 1 5.03 7h8.4a.75.75 0 0 1 .7 1.03l-1.6 4.5a1.5 1.5 0 0 1-1.41.97H3.75A1.75 1.75 0 0 1 2 11.75" className="if" />
+      <path d="M12.5 7v-.5a1.75 1.75 0 0 0-1.75-1.75h-3L6.25 3h-2.5A1.75 1.75 0 0 0 2 4.75v7" />
+      <path d="M2 11.75 3.65 7.9A1.5 1.5 0 0 1 5.03 7h8.4a.75.75 0 0 1 .7 1.03l-1.6 4.5a1.5 1.5 0 0 1-1.41.97H3.75A1.75 1.75 0 0 1 2 11.75" />
     </Icon>
   )
 }
@@ -494,8 +486,7 @@ function FolderIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M2 4.75A1.75 1.75 0 0 1 3.75 3h2.6l1.4 1.5h4.5A1.75 1.75 0 0 1 14 6.25v5.5a1.75 1.75 0 0 1-1.75 1.75h-8.5A1.75 1.75 0 0 1 2 11.75Z" />
-      <line x1="2" x2="14" y1="6.75" y2="6.75" className="i2" />
-      <path stroke="none" d="M2 4.75A1.75 1.75 0 0 1 3.75 3h2.6l1.4 1.5h4.5A1.75 1.75 0 0 1 14 6.25v.5H2Z" className="if" />
+      <line x1="2" x2="14" y1="6.75" y2="6.75" />
     </Icon>
   )
 }
@@ -503,7 +494,7 @@ function FolderIcon(props: IconProps) {
 function GaugeIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M3.02 11.875a5.75 5.75 0 1 1 9.96 0" className="i2" />
+      <path d="M3.02 11.875a5.75 5.75 0 1 1 9.96 0" />
       <line x1="8" x2="10.5" y1="9" y2="6.5" />
       <circle cx="8" cy="9" r="1.1" fill="currentColor" stroke="none" />
     </Icon>
@@ -513,10 +504,10 @@ function GaugeIcon(props: IconProps) {
 function GridViewIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <rect width="4.5" height="4.5" x="2.5" y="2.5" className="if" rx="1.25" />
-      <rect width="4.5" height="4.5" x="9" y="2.5" className="i2" rx="1.25" />
-      <rect width="4.5" height="4.5" x="2.5" y="9" className="i2" rx="1.25" />
-      <rect width="4.5" height="4.5" x="9" y="9" className="i2" rx="1.25" />
+      <rect width="4.5" height="4.5" x="2.5" y="2.5" rx="1.25" />
+      <rect width="4.5" height="4.5" x="9" y="2.5" rx="1.25" />
+      <rect width="4.5" height="4.5" x="2.5" y="9" rx="1.25" />
+      <rect width="4.5" height="4.5" x="9" y="9" rx="1.25" />
     </Icon>
   )
 }
@@ -537,7 +528,7 @@ function HistoryIcon(props: IconProps) {
     <Icon {...props}>
       <path d="M2.597 6.033a5.75 5.75 0 1 1 0 3.934" />
       <path d="M4.546 4.908 2.597 6.033l-.77-2.114" />
-      <path d="M8 5.25V8l2 1.25" className="i2" />
+      <path d="M8 5.25V8l2 1.25" />
     </Icon>
   )
 }
@@ -546,7 +537,7 @@ function HomeIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M2.75 7.1 8 2.6l5.25 4.5v5.4a1.5 1.5 0 0 1-1.5 1.5h-7.5a1.5 1.5 0 0 1-1.5-1.5Z" />
-      <path d="M6.5 13.9V11a1.5 1.5 0 0 1 3 0v2.9" className="i2" />
+      <path d="M6.5 13.9V11a1.5 1.5 0 0 1 3 0v2.9" />
     </Icon>
   )
 }
@@ -555,8 +546,7 @@ function InboxIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <rect width="12" height="10.5" x="2" y="2.75" rx="2" />
-      <path d="M2 9h3l1 1.5h4L11 9h3" className="i2" />
-      <path stroke="none" d="M2 9h3l1 1.5h4L11 9h3v2.25a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z" className="if" />
+      <path d="M2 9h3l1 1.5h4L11 9h3" />
     </Icon>
   )
 }
@@ -564,8 +554,8 @@ function InboxIcon(props: IconProps) {
 function InfoIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <circle cx="8" cy="8" r="6" className="i2" />
-      <line x1="8" x2="8" y1="7.25" y2="11" />
+      <circle cx="8" cy="8" r="6" />
+      <line x1="8" x2="8" y1="7.5" y2="11.25" />
       <circle cx="8" cy="5" r=".8" fill="currentColor" stroke="none" />
     </Icon>
   )
@@ -584,9 +574,9 @@ function ItalicIcon(props: IconProps) {
 function LayersIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="m8 2.25 5.75 3.25L8 8.75 2.25 5.5Z" className="if" />
-      <path d="M2.25 8.25 8 11.5l5.75-3.25" className="i2" />
-      <path d="M2.25 11 8 14.25 13.75 11" className="i2" />
+      <path d="m8 2.25 5.75 3.25L8 8.75 2.25 5.5Z" />
+      <path d="M2.25 8.25 8 11.5l5.75-3.25" />
+      <path d="M2.25 11 8 14.25 13.75 11" />
     </Icon>
   )
 }
@@ -596,7 +586,7 @@ function LibraryIcon(props: IconProps) {
     <Icon {...props}>
       <line x1="3" x2="3" y1="3" y2="13" />
       <line x1="5.75" x2="5.75" y1="3" y2="13" />
-      <path d="M8.635 4.082q-.135-.482.349-.609l.932-.246q.484-.127.619.355l2.33 8.336q.135.482-.349.609l-.932.246q-.484.127-.619-.355Z" className="if" />
+      <path d="M8.635 4.082q-.135-.482.349-.609l.932-.246q.484-.127.619.355l2.33 8.336q.135.482-.349.609l-.932.246q-.484.127-.619-.355Z" />
     </Icon>
   )
 }
@@ -604,7 +594,7 @@ function LibraryIcon(props: IconProps) {
 function LifeRingIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <circle cx="8" cy="8" r="6" className="i2" />
+      <circle cx="8" cy="8" r="6" />
       <circle cx="8" cy="8" r="2.5" />
       <line x1="9.768" x2="12.243" y1="9.768" y2="12.243" />
       <line x1="6.232" x2="3.757" y1="9.768" y2="12.243" />
@@ -618,7 +608,7 @@ function LinkIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <g transform="rotate(-45 8 8)">
-        <rect width="7.25" height="4.5" x="1.5" y="5.75" className="i2" rx="2.25" />
+        <rect width="7.25" height="4.5" x="1.5" y="5.75" rx="2.25" />
         <rect width="7.25" height="4.5" x="7.25" y="5.75" rx="2.25" />
       </g>
     </Icon>
@@ -631,9 +621,9 @@ function ListViewIcon(props: IconProps) {
       <circle cx="3.5" cy="4" r=".8" fill="currentColor" stroke="none" />
       <circle cx="3.5" cy="8" r=".8" fill="currentColor" stroke="none" />
       <circle cx="3.5" cy="12" r=".8" fill="currentColor" stroke="none" />
-      <line x1="6.25" x2="13.5" y1="4" y2="4" className="i2" />
-      <line x1="6.25" x2="13.5" y1="8" y2="8" className="i2" />
-      <line x1="6.25" x2="13.5" y1="12" y2="12" className="i2" />
+      <line x1="6.25" x2="13.5" y1="4" y2="4" />
+      <line x1="6.25" x2="13.5" y1="8" y2="8" />
+      <line x1="6.25" x2="13.5" y1="12" y2="12" />
     </Icon>
   )
 }
@@ -641,7 +631,7 @@ function ListViewIcon(props: IconProps) {
 function LockIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <rect width="10" height="7" x="3" y="7" className="if" rx="2" />
+      <rect width="10" height="7" x="3" y="7" rx="2" />
       <path d="M5.25 7V5a2.75 2.75 0 0 1 5.5 0v2" />
     </Icon>
   )
@@ -650,7 +640,7 @@ function LockIcon(props: IconProps) {
 function LogInIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M9.5 2.5h2.25a1.75 1.75 0 0 1 1.75 1.75v7.5a1.75 1.75 0 0 1-1.75 1.75H9.5" className="i2" />
+      <path d="M9.5 2.5h2.25a1.75 1.75 0 0 1 1.75 1.75v7.5a1.75 1.75 0 0 1-1.75 1.75H9.5" />
       <line x1="2.5" x2="9.5" y1="8" y2="8" />
       <path d="M6.75 5.25 9.5 8l-2.75 2.75" />
     </Icon>
@@ -660,7 +650,7 @@ function LogInIcon(props: IconProps) {
 function LogOutIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M6.5 2.5H4.25A1.75 1.75 0 0 0 2.5 4.25v7.5a1.75 1.75 0 0 0 1.75 1.75H6.5" className="i2" />
+      <path d="M6.5 2.5H4.25A1.75 1.75 0 0 0 2.5 4.25v7.5a1.75 1.75 0 0 0 1.75 1.75H6.5" />
       <line x1="6.5" x2="13.5" y1="8" y2="8" />
       <path d="M10.75 5.25 13.5 8l-2.75 2.75" />
     </Icon>
@@ -671,7 +661,7 @@ function MailIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <rect width="12" height="9" x="2" y="3.5" rx="2" />
-      <path d="m2.5 4.75 5.5 4 5.5-4" className="i2" />
+      <path d="m2.5 4.75 5.5 4 5.5-4" />
     </Icon>
   )
 }
@@ -680,8 +670,8 @@ function MapPinIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M8 13s4.25-3.6 4.25-7a4.25 4.25 0 0 0-8.5 0C3.75 9.4 8 13 8 13" />
-      <circle cx="8" cy="6" r="1.6" className="if" />
-      <path d="M5.25 14.4c.7.25 1.7.35 2.75.35s2.05-.1 2.75-.35" className="i2" />
+      <circle cx="8" cy="6" r="1.6" />
+      <path d="M5.25 14.4c.7.25 1.7.35 2.75.35s2.05-.1 2.75-.35" />
     </Icon>
   )
 }
@@ -700,7 +690,7 @@ function MaximizeIcon(props: IconProps) {
 function MenuSquareIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <rect width="12" height="12" x="2" y="2" className="i2" rx="2.5" />
+      <rect width="12" height="12" x="2" y="2" rx="2.5" />
       <line x1="5" x2="11" y1="5.75" y2="5.75" />
       <line x1="5" x2="11" y1="8" y2="8" />
       <line x1="5" x2="9" y1="10.25" y2="10.25" />
@@ -721,7 +711,7 @@ function MenuIcon(props: IconProps) {
 function MessageQuestionIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M4 2.75h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7.5L4.5 14v-2.25H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2" className="i2" />
+      <path d="M4 2.75h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7.5L4.5 14v-2.25H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2" />
       <path d="M6.5 5.9a1.5 1.5 0 1 1 2.1 1.4q-.6.3-.6.9" />
       <circle cx="8" cy="9.6" r=".7" fill="currentColor" stroke="none" />
     </Icon>
@@ -732,9 +722,9 @@ function MessageIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M4.25 2.75h7.5A2.25 2.25 0 0 1 14 5v4.5a2.25 2.25 0 0 1-2.25 2.25h-3.5l-3.5 2.5v-2.5h-.5A2.25 2.25 0 0 1 2 9.5V5a2.25 2.25 0 0 1 2.25-2.25" />
-      <circle cx="5.25" cy="7.25" r=".85" fill="currentColor" stroke="none" className="i2" />
-      <circle cx="8" cy="7.25" r=".85" fill="currentColor" stroke="none" className="i2" />
-      <circle cx="10.75" cy="7.25" r=".85" fill="currentColor" stroke="none" className="i2" />
+      <circle cx="5.25" cy="7.25" r=".85" fill="currentColor" stroke="none" />
+      <circle cx="8" cy="7.25" r=".85" fill="currentColor" stroke="none" />
+      <circle cx="10.75" cy="7.25" r=".85" fill="currentColor" stroke="none" />
     </Icon>
   )
 }
@@ -742,8 +732,8 @@ function MessageIcon(props: IconProps) {
 function MessagesIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M6.75 6.5h5.5A1.75 1.75 0 0 1 14 8.25V11a1.75 1.75 0 0 1-1.75 1.75H12v1.75l-2.5-1.75H6.75A1.75 1.75 0 0 1 5 11V8.25A1.75 1.75 0 0 1 6.75 6.5" className="if" />
-      <path d="M11 4.5v-.75A1.75 1.75 0 0 0 9.25 2h-5.5A1.75 1.75 0 0 0 2 3.75V6.5a1.75 1.75 0 0 0 1.75 1.75H4v1.5L5 9" className="i2" />
+      <path d="M6.75 6.5h5.5A1.75 1.75 0 0 1 14 8.25V11a1.75 1.75 0 0 1-1.75 1.75H12v1.75l-2.5-1.75H6.75A1.75 1.75 0 0 1 5 11V8.25A1.75 1.75 0 0 1 6.75 6.5" />
+      <path d="M11 4.5v-.75A1.75 1.75 0 0 0 9.25 2h-5.5A1.75 1.75 0 0 0 2 3.75V6.5a1.75 1.75 0 0 0 1.75 1.75H4v1.5L5 9" />
     </Icon>
   )
 }
@@ -759,9 +749,9 @@ function MinusIcon(props: IconProps) {
 function MonitorIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <rect width="12" height="8.5" x="2" y="2.75" className="if" rx="2" />
-      <line x1="8" x2="8" y1="11.25" y2="13.25" className="i2" />
-      <line x1="5.25" x2="10.75" y1="13.25" y2="13.25" className="i2" />
+      <rect width="12" height="8.5" x="2" y="2.75" rx="2" />
+      <line x1="8" x2="8" y1="11.25" y2="13.25" />
+      <line x1="5.25" x2="10.75" y1="13.25" y2="13.25" />
     </Icon>
   )
 }
@@ -769,7 +759,7 @@ function MonitorIcon(props: IconProps) {
 function MoonIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M13.25 9.75a5.75 5.75 0 1 1-7-7 4.5 4.5 0 0 0 7 7" className="if" />
+      <path d="M13.25 9.75a5.75 5.75 0 1 1-7-7 4.5 4.5 0 0 0 7 7" />
     </Icon>
   )
 }
@@ -797,7 +787,7 @@ function MoveHorizontalIcon(props: IconProps) {
 function OctagonXIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M13.774 9.642q0 .75-.53 1.28l-2.322 2.322q-.53.53-1.28.53H6.358q-.75 0-1.28-.53l-2.322-2.322q-.53-.53-.53-1.28V6.358q0-.75.53-1.28l2.322-2.322q.53-.53 1.28-.53h3.284q.75 0 1.28.53l2.322 2.322q.53.53.53 1.28Z" className="i2" />
+      <path d="M13.774 9.642q0 .75-.53 1.28l-2.322 2.322q-.53.53-1.28.53H6.358q-.75 0-1.28-.53l-2.322-2.322q-.53-.53-.53-1.28V6.358q0-.75.53-1.28l2.322-2.322q.53-.53 1.28-.53h3.284q.75 0 1.28.53l2.322 2.322q.53.53.53 1.28Z" />
       <line x1="6" x2="10" y1="6" y2="10" />
       <line x1="10" x2="6" y1="6" y2="10" />
     </Icon>
@@ -808,8 +798,8 @@ function PaletteIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M8 2a6 6 0 0 0 0 12c.85 0 1.4-.55 1.4-1.3 0-.85-.7-1.15-.7-1.95 0-.75.6-1.35 1.35-1.35h1.45A2.5 2.5 0 0 0 14 6.9C14 4.15 11.3 2 8 2" />
-      <circle cx="5" cy="7.5" r=".8" fill="currentColor" stroke="none" className="i2" />
-      <circle cx="6.5" cy="4.85" r=".8" fill="currentColor" stroke="none" className="i2" />
+      <circle cx="5" cy="7.5" r=".8" fill="currentColor" stroke="none" />
+      <circle cx="6.5" cy="4.85" r=".8" fill="currentColor" stroke="none" />
       <circle cx="9.6" cy="4.75" r=".8" fill="currentColor" stroke="none" />
     </Icon>
   )
@@ -819,8 +809,7 @@ function PanelLeftIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <rect width="12" height="11" x="2" y="2.5" rx="2" />
-      <line x1="6" x2="6" y1="2.5" y2="13.5" className="i2" />
-      <path stroke="none" d="M4 2.5h2v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2" className="if" />
+      <line x1="6" x2="6" y1="2.5" y2="13.5" />
     </Icon>
   )
 }
@@ -836,8 +825,8 @@ function PaperclipIcon(props: IconProps) {
 function PauseIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <rect width="2.5" height="9.5" x="4.25" y="3.25" className="if" rx=".75" />
-      <rect width="2.5" height="9.5" x="9.25" y="3.25" className="if" rx=".75" />
+      <rect width="2.5" height="9.5" x="4.25" y="3.25" rx=".75" />
+      <rect width="2.5" height="9.5" x="9.25" y="3.25" rx=".75" />
     </Icon>
   )
 }
@@ -846,8 +835,7 @@ function PencilIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M10.5 2.75a1.77 1.77 0 0 1 2.5 2.5l-7.5 7.5-3 .75.75-3Z" />
-      <line x1="9.25" x2="12" y1="4" y2="6.75" className="i2" />
-      <path stroke="none" d="m3.25 10.5-.75 3 3-.75Z" className="if" />
+      <line x1="9.25" x2="12" y1="4" y2="6.75" />
     </Icon>
   )
 }
@@ -855,7 +843,7 @@ function PencilIcon(props: IconProps) {
 function PlayIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M5 4.25Q5 3 6.06 3.662l5.88 3.676q1.06.662 0 1.324l-5.88 3.676Q5 13 5 11.75Z" className="if" />
+      <path d="M5 4.25Q5 3 6.06 3.662l5.88 3.676q1.06.662 0 1.324l-5.88 3.676Q5 13 5 11.75Z" />
     </Icon>
   )
 }
@@ -892,9 +880,9 @@ function SchoolIcon(props: IconProps) {
     <Icon {...props}>
       <line x1="2" x2="14" y1="13.5" y2="13.5" />
       <path d="M3.5 13.5v-5L8 6l4.5 2.5v5" />
-      <path d="M6.75 13.5v-2a1.25 1.25 0 0 1 2.5 0v2" className="i2" />
+      <path d="M6.75 13.5v-2a1.25 1.25 0 0 1 2.5 0v2" />
       <line x1="8" x2="8" y1="6" y2="2" />
-      <path d="M8 2h2.75L10 3l.75 1H8" className="if" />
+      <path d="M8 2h2.75L10 3l.75 1H8" />
     </Icon>
   )
 }
@@ -902,9 +890,8 @@ function SchoolIcon(props: IconProps) {
 function SearchIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <circle cx="7" cy="7" r="4.5" />
-      <path d="M4.489 6.327a2.6 2.6 0 0 1 1.838-1.838" className="i2" />
-      <line x1="10.4" x2="13.5" y1="10.4" y2="13.5" />
+      <circle cx="7.25" cy="7.25" r="4.75" />
+      <path d="m10.75 10.75 3 3" />
     </Icon>
   )
 }
@@ -913,7 +900,7 @@ function SettingsIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M6.51 3.848q.647-.268.66-.968l.005-.226q.013-.7.713-.7h.224q.7 0 .713.7l.005.226q.013.7.66.968l.392.162q.647.268 1.152-.217l.162-.157q.505-.485 1 .01l.158.158q.495.495.01 1l-.157.162q-.485.505-.217 1.152l.162.392q.268.647.968.66l.226.005q.7.013.7.713v.224q0 .7-.7.713l-.226.005q-.7.013-.968.66l-.162.392q-.268.647.217 1.152l.157.162q.485.505-.01 1l-.158.158q-.495.495-1 .01l-.162-.157q-.505-.485-1.152-.217l-.392.162q-.647.268-.66.968l-.005.226q-.013.7-.713.7h-.224q-.7 0-.713-.7l-.005-.226q-.013-.7-.66-.968l-.392-.162q-.647-.268-1.152.217l-.162.157q-.505.485-1-.01l-.158-.158q-.495-.495-.01-1l.157-.162q.485-.505.217-1.152l-.162-.392q-.268-.647-.968-.66l-.226-.005q-.7-.013-.7-.713v-.224q0-.7.7-.713l.226-.005q.7-.013.968-.66l.162-.392q.268-.647-.217-1.152l-.157-.162q-.485-.505.01-1l.158-.158q.495-.495 1-.01l.162.157q.505.485 1.152.217Z" />
-      <circle cx="8" cy="8" r="2" className="i2 if" />
+      <circle cx="8" cy="8" r="2" />
     </Icon>
   )
 }
@@ -922,8 +909,7 @@ function SideSheetIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <rect width="12" height="11" x="2" y="2.5" rx="2" />
-      <line x1="9.5" x2="9.5" y1="2.5" y2="13.5" className="i2" />
-      <path stroke="none" d="M9.5 2.5H12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9.5Z" className="if" />
+      <line x1="9.5" x2="9.5" y1="2.5" y2="13.5" />
     </Icon>
   )
 }
@@ -931,9 +917,9 @@ function SideSheetIcon(props: IconProps) {
 function SliderHorizontalIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <line x1="2.5" x2="6" y1="8" y2="8" className="i2" />
-      <circle cx="8" cy="8" r="2" className="if" />
-      <line x1="10" x2="13.5" y1="8" y2="8" className="i2" />
+      <line x1="2.5" x2="6" y1="8" y2="8" />
+      <circle cx="8" cy="8" r="2" />
+      <line x1="10" x2="13.5" y1="8" y2="8" />
     </Icon>
   )
 }
@@ -941,12 +927,12 @@ function SliderHorizontalIcon(props: IconProps) {
 function SlidersIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <line x1="2.5" x2="8.25" y1="5" y2="5" className="i2" />
-      <circle cx="10" cy="5" r="1.75" className="if" />
-      <line x1="11.75" x2="13.5" y1="5" y2="5" className="i2" />
-      <line x1="2.5" x2="4.25" y1="11" y2="11" className="i2" />
-      <circle cx="6" cy="11" r="1.75" className="if" />
-      <line x1="7.75" x2="13.5" y1="11" y2="11" className="i2" />
+      <line x1="2.5" x2="8.25" y1="5" y2="5" />
+      <circle cx="10" cy="5" r="1.75" />
+      <line x1="11.75" x2="13.5" y1="5" y2="5" />
+      <line x1="2.5" x2="4.25" y1="11" y2="11" />
+      <circle cx="6" cy="11" r="1.75" />
+      <line x1="7.75" x2="13.5" y1="11" y2="11" />
     </Icon>
   )
 }
@@ -962,7 +948,7 @@ function StarIcon(props: IconProps) {
 function StopIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <rect width="9" height="9" x="3.5" y="3.5" className="if" rx="2" />
+      <rect width="9" height="9" x="3.5" y="3.5" rx="2" />
     </Icon>
   )
 }
@@ -970,15 +956,15 @@ function StopIcon(props: IconProps) {
 function SunIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <circle cx="8" cy="8" r="2.75" className="if" />
-      <line x1="12.75" x2="14.25" y1="8" y2="8" className="i2" />
-      <line x1="11.359" x2="12.419" y1="11.359" y2="12.419" className="i2" />
-      <line x1="8" x2="8" y1="12.75" y2="14.25" className="i2" />
-      <line x1="4.641" x2="3.581" y1="11.359" y2="12.419" className="i2" />
-      <line x1="3.25" x2="1.75" y1="8" y2="8" className="i2" />
-      <line x1="4.641" x2="3.581" y1="4.641" y2="3.581" className="i2" />
-      <line x1="8" x2="8" y1="3.25" y2="1.75" className="i2" />
-      <line x1="11.359" x2="12.419" y1="4.641" y2="3.581" className="i2" />
+      <circle cx="8" cy="8" r="2.75" />
+      <line x1="12.75" x2="14.25" y1="8" y2="8" />
+      <line x1="11.359" x2="12.419" y1="11.359" y2="12.419" />
+      <line x1="8" x2="8" y1="12.75" y2="14.25" />
+      <line x1="4.641" x2="3.581" y1="11.359" y2="12.419" />
+      <line x1="3.25" x2="1.75" y1="8" y2="8" />
+      <line x1="4.641" x2="3.581" y1="4.641" y2="3.581" />
+      <line x1="8" x2="8" y1="3.25" y2="1.75" />
+      <line x1="11.359" x2="12.419" y1="4.641" y2="3.581" />
     </Icon>
   )
 }
@@ -987,7 +973,7 @@ function SurfboardIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M3 13C2.25 9 5.5 3.5 13 3c.75 4-2.5 9.5-10 10" />
-      <line x1="5" x2="11" y1="11" y2="5" className="i2" />
+      <line x1="5" x2="11" y1="11" y2="5" />
     </Icon>
   )
 }
@@ -996,7 +982,7 @@ function TagIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M2.5 3.75A1.25 1.25 0 0 1 3.75 2.5h3.7c.33 0 .65.13.88.37l5.3 5.3a1.25 1.25 0 0 1 0 1.76l-4.12 4.12a1.25 1.25 0 0 1-1.77 0l-5.3-5.3a1.25 1.25 0 0 1-.36-.88Z" />
-      <circle cx="5.5" cy="5.5" r="1" className="i2 if" />
+      <circle cx="5.5" cy="5.5" r="1" />
     </Icon>
   )
 }
@@ -1004,7 +990,7 @@ function TagIcon(props: IconProps) {
 function TerminalIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <rect width="12" height="10.5" x="2" y="2.75" className="i2" rx="2" />
+      <rect width="12" height="10.5" x="2" y="2.75" rx="2" />
       <path d="m4.75 6 2 2-2 2" />
       <line x1="8.25" x2="11.25" y1="10" y2="10" />
     </Icon>
@@ -1016,7 +1002,7 @@ function TrashIcon(props: IconProps) {
     <Icon {...props}>
       <path d="M2.5 5h11M6 5V3.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V5" />
       <path d="m3.9 5 .6 7.6A1.5 1.5 0 0 0 6 14h4a1.5 1.5 0 0 0 1.5-1.4l.6-7.6" />
-      <path d="M6.75 7.5v4m2.5-4v4" className="i2" />
+      <path d="M6.75 7.5v4m2.5-4v4" />
     </Icon>
   )
 }
@@ -1024,9 +1010,9 @@ function TrashIcon(props: IconProps) {
 function TreeViewIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <rect width="3.5" height="3.5" x="2.25" y="2.25" className="if" rx="1" />
-      <path d="M4 5.75v5.5a1.25 1.25 0 0 0 1.25 1.25H7.5" className="i2" />
-      <path d="M4 8.25h3.5" className="i2" />
+      <rect width="3.5" height="3.5" x="2.25" y="2.25" rx="1" />
+      <path d="M4 5.75v5.5a1.25 1.25 0 0 0 1.25 1.25H7.5" />
+      <path d="M4 8.25h3.5" />
       <line x1="9.5" x2="13.75" y1="4" y2="4" />
       <line x1="10" x2="13.75" y1="8.25" y2="8.25" />
       <line x1="10" x2="13.75" y1="12.5" y2="12.5" />
@@ -1037,7 +1023,7 @@ function TreeViewIcon(props: IconProps) {
 function TriangleAlertIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M7.259 3.554q.741-1.304 1.482 0l4.768 8.392q.741 1.304-.759 1.304h-9.5q-1.5 0-.759-1.304Z" className="i2" />
+      <path d="M7.259 3.554q.741-1.304 1.482 0l4.768 8.392q.741 1.304-.759 1.304h-9.5q-1.5 0-.759-1.304Z" />
       <line x1="8" x2="8" y1="6.5" y2="9.25" />
       <circle cx="8" cy="11.25" r=".75" fill="currentColor" stroke="none" />
     </Icon>
@@ -1059,7 +1045,7 @@ function UploadIcon(props: IconProps) {
     <Icon {...props}>
       <line x1="8" x2="8" y1="9.75" y2="2.5" />
       <path d="M4.75 5.75 8 2.5l3.25 3.25" />
-      <path d="M2.75 10.5V12a1.5 1.5 0 0 0 1.5 1.5h7.5a1.5 1.5 0 0 0 1.5-1.5v-1.5" className="i2" />
+      <path d="M2.75 10.5V12a1.5 1.5 0 0 0 1.5 1.5h7.5a1.5 1.5 0 0 0 1.5-1.5v-1.5" />
     </Icon>
   )
 }
@@ -1067,7 +1053,7 @@ function UploadIcon(props: IconProps) {
 function UserIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <circle cx="8" cy="5.25" r="2.75" className="if" />
+      <circle cx="8" cy="5.25" r="2.75" />
       <path d="M2.75 13.75c.55-2.4 2.55-3.9 5.25-3.9s4.7 1.5 5.25 3.9" />
     </Icon>
   )
@@ -1076,10 +1062,10 @@ function UserIcon(props: IconProps) {
 function UsersIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <circle cx="6" cy="5.5" r="2.5" className="if" />
+      <circle cx="6" cy="5.5" r="2.5" />
       <path d="M1.75 13.5c.5-2.4 2.1-3.75 4.25-3.75s3.75 1.35 4.25 3.75" />
-      <path d="M10.5 3.1a2.5 2.5 0 0 1 0 4.8" className="i2" />
-      <path d="M12.25 9.9c1.1.6 1.75 1.85 2 3.6" className="i2" />
+      <path d="M10.5 3.1a2.5 2.5 0 0 1 0 4.8" />
+      <path d="M12.25 9.9c1.1.6 1.75 1.85 2 3.6" />
     </Icon>
   )
 }
@@ -1087,9 +1073,9 @@ function UsersIcon(props: IconProps) {
 function VolumeIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M2.5 6.25v3.5c0 .41.34.75.75.75h2l3.25 2.75V2.75L5.25 5.5h-2a.75.75 0 0 0-.75.75" className="if" />
-      <path d="M10.75 6a2.85 2.85 0 0 1 0 4" className="i2" />
-      <path d="M12.5 4.25a5.3 5.3 0 0 1 0 7.5" className="i2" />
+      <path d="M2.5 6.25v3.5c0 .41.34.75.75.75h2l3.25 2.75V2.75L5.25 5.5h-2a.75.75 0 0 0-.75.75" />
+      <path d="M10.75 6a2.85 2.85 0 0 1 0 4" />
+      <path d="M12.5 4.25a5.3 5.3 0 0 1 0 7.5" />
     </Icon>
   )
 }
@@ -1098,7 +1084,7 @@ function WalletIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <rect width="12" height="9.25" x="2" y="4.25" rx="2" />
-      <path d="m3 4.4 7.4-1.9a1 1 0 0 1 1.35.95v.8" className="i2" />
+      <path d="m3 4.4 7.4-1.9a1 1 0 0 1 1.35.95v.8" />
       <path d="M14 7.25h-2.75a1.5 1.5 0 0 0 0 3H14" />
     </Icon>
   )
@@ -1107,9 +1093,9 @@ function WalletIcon(props: IconProps) {
 function WavesIcon(props: IconProps) {
   return (
     <Icon {...props}>
-      <path d="M2 4.5q1.5-1.35 3 0c1.5 1.35 2 .9 3 0s2-.9 3 0 2 .9 3 0" className="i2" />
+      <path d="M2 4.5q1.5-1.35 3 0c1.5 1.35 2 .9 3 0s2-.9 3 0 2 .9 3 0" />
       <path d="M2 8q1.5-1.35 3 0c1.5 1.35 2 .9 3 0s2-.9 3 0 2 .9 3 0" />
-      <path d="M2 11.5q1.5-1.35 3 0c1.5 1.35 2 .9 3 0s2-.9 3 0 2 .9 3 0" className="i2" />
+      <path d="M2 11.5q1.5-1.35 3 0c1.5 1.35 2 .9 3 0s2-.9 3 0 2 .9 3 0" />
     </Icon>
   )
 }

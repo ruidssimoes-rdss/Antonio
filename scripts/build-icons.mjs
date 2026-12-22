@@ -11,9 +11,8 @@
 // hand. A drawing with fill="currentColor" on its root (a filled state icon)
 // keeps that fill; every other root attribute comes from the base.
 //
-// Two layers. class="i2" marks the secondary layer (40% at rest), class="if"
-// a part that fills when the icon is active (an outline at rest, or invisible
-// when it has stroke="none"). António's CSS (globals.css) does the switch.
+// One tone. class="if" marks a part that fills when its control is on (the
+// star, the bookmark); António's CSS (globals.css) does the switch.
 //
 // The kit file holds every icon a piece or block imports, every icon a code
 // sample on the site shows, and every icon an app on António already
@@ -74,7 +73,7 @@ const pascal = (file) =>
 
 const camel = (name) => name.replace(/-([a-z])/g, (_, c) => c.toUpperCase())
 
-const layers = new Set(["i2", "if"])
+const layers = new Set(["if"])
 
 function attributes(text) {
   return [...text.matchAll(/([\w:-]+)="([^"]*)"/g)].map(([, name, value]) => [name, value])
@@ -96,7 +95,7 @@ function toJsx(inner, file) {
     const attrs = attributes(attrText)
       .map(([key, value]) => {
         if (key !== "class") return `${camel(key)}="${value}"`
-        if (!value.split(" ").every((layer) => layers.has(layer))) throw new Error(`${file}: class is only i2 or if`)
+        if (!value.split(" ").every((layer) => layers.has(layer))) throw new Error(`${file}: class is only if`)
         return `className="${value}"`
       })
       .join(" ")

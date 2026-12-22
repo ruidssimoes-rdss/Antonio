@@ -178,8 +178,9 @@ for (const c of byKey.values()) {
 // --- Which screens use what -----------------------------------------------
 
 // The site's own screens: every file under src/app and src/components that
-// is not a demo, a miniature, a block or a piece, by its route.
-const skip = [/^src\/components\/(ui|blocks)\//, /^src\/app\/blocks\//, /^src\/app\/(library|patterns)\/\[slug\]\/(preview|phone)\//, /^src\/app\/library\/(demos\/|pieces\.tsx|miniatures\.tsx|phone-lab)/, /^src\/app\/motion\/(stages|art|.*-lab)\.tsx/, /^src\/app\/foundations\/art\.tsx/, /^src\/app\/lab\//]
+// is not a demo, a miniature, a block or a piece, by its route. The page
+// that composes a block is one of them.
+const skip = [/^src\/components\/(ui|blocks)\//, /^src\/app\/blocks\/(?!\[slug\]\/compose\/)/, /^src\/app\/(library|patterns)\/\[slug\]\/(preview|phone)\//, /^src\/app\/library\/(demos\/|pieces\.tsx|miniatures\.tsx|phone-lab)/, /^src\/app\/motion\/(stages|art|.*-lab)\.tsx/, /^src\/app\/foundations\/art\.tsx/, /^src\/app\/lab\//]
 function walk(dir) {
   return readdirSync(join(root, dir), { withFileTypes: true }).flatMap((entry) => {
     const path = `${dir}/${entry.name}`
@@ -459,7 +460,7 @@ const skillBlock = [
   "",
   "Not sure which piece? Say what the screen has to do: https://www.antonio-ui.com/resolve?intent=pick%20a%20date%20range or `npx antonio-ui resolve \"pick a date range\"` gives the piece, why, and the runner-up.",
   "",
-  "Experimental pieces exist too: they install and work, but no real screen uses them yet. Prefer a stable piece when one fits. The full list, with jobs, packs and status: https://www.antonio-ui.com/catalogue (and as data: https://www.antonio-ui.com/catalogue.json).",
+  "Experimental pieces exist too: they install and work, but no real screen uses them yet. Prefer a stable piece when one fits. The full list, with jobs, packs and status: https://www.antonio-ui.com (and as data: https://www.antonio-ui.com/catalogue.json).",
   "<!-- catalogue:end -->",
 ].join("\n")
 // The taste rules (src/app/patterns/taste.ts), written in full between their

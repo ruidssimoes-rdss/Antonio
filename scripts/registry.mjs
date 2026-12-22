@@ -249,7 +249,7 @@ function topLevel(css) {
   return nodes
 }
 
-const siteOnlyRule = /data-site|data-page-nav|view-transition|scrollbar|@keyframes page-|brand-sample|^html\s*\{|@import "tailwindcss"/
+const siteOnlyRule = /data-site|data-page-nav|view-transition|scrollbar|@keyframes page-|brand-sample|^html\s*\{|@import "tailwindcss"|@import "\.\/system\//
 const themeCss = `/* António theme. Written by the António installer: never edit this file.
    An app's own accent goes in brand.css, imported after this file; the app's
    own tokens live in its globals.css. Credits and licences:
@@ -349,7 +349,7 @@ items.push(
     name: "antonio-icons",
     type: "registry:component",
     title: "António icons",
-    description: "Every icon the pieces, blocks and code samples use: 16 grid, currentColor, 1.4px strokes in two layers: details lift on hover, one part fills when active.",
+    description: "Every icon the pieces, blocks and code samples use: 16 grid, currentColor, 1.4px lines in one tone.",
     ...needsOf("src/components/icons.tsx", "antonio-icons"),
     files: [{ path: "src/components/icons.tsx", type: "registry:component", target: "@components/icons.tsx" }],
   },

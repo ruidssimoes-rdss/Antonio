@@ -62,7 +62,7 @@ Other frameworks and bundlers are not supported. init checks every requirement f
 ${newApp}
 \`\`\`
 
-Full list: ${siteUrl}/get-started/install#requirements
+Full list: ${siteUrl}/get-started#requirements
 
 ## Install
 
@@ -148,7 +148,7 @@ ${tasteMarkdown(3)}
 
 ## Catalogue
 
-Every piece and block below is in the Catalogue, by job (${jobs.join(", ")}), pack and status: ${siteUrl}/catalogue. As data, with what each is made of, what uses it and what to use instead: ${siteUrl}/catalogue.json. Core pieces are the ones every screen is built from; stable ones are used by a real screen; experimental ones work but are not proven yet.
+Every piece and block below is in the Catalogue, by job (${jobs.join(", ")}), pack and status: ${siteUrl}. As data, with what each is made of, what uses it and what to use instead: ${siteUrl}/catalogue.json. Core pieces are the ones every screen is built from; stable ones are used by a real screen; experimental ones work but are not proven yet.
 
 Packs, each added with one command (\`${add(["pack", "<name>"])}\`): ${packs.filter(({ slug }) => slug !== "base").map(({ slug, line }) => `${slug} (${line.replace(/\.$/, "")})`).join("; ")}.
 

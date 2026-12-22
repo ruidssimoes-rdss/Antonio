@@ -1,9 +1,10 @@
 "use client"
 
+import Link from "next/link"
 import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactElement } from "react"
 import { cn } from "cn"
 
-import { AiSparkleFilledIcon, ArrowDownIcon, ArrowUpIcon, CheckIcon, CopyIcon, HashIcon, LayersIcon, LinkIcon, MenuIcon, MonitorIcon, MoonIcon, MoreHorizontalIcon, PencilIcon, PlayIcon, PlusIcon, StopIcon, SunIcon, TrashIcon, ZoomInIcon, ZoomOutIcon } from "@/components/icons"
+import { AiSparkleFilledIcon, ArrowDownIcon, ArrowLeftIcon, ArrowUpIcon, CheckIcon, CopyIcon, HashIcon, LayersIcon, LinkIcon, MenuIcon, MonitorIcon, MoonIcon, MoreHorizontalIcon, PencilIcon, PlayIcon, PlusIcon, StopIcon, SunIcon, TrashIcon, ZoomInIcon, ZoomOutIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -63,7 +64,7 @@ const frameKey = ({ pageId, width, theme }: BoardFrame) => `${pageId}:${width}:$
 // both stand off it. The tool's bars are another material again: frosted,
 // lifted by the paper shadow in Day and by their lighter fill in Night.
 const mat =
-  "isolate bg-[radial-gradient(130%_100%_at_50%_0%,color-mix(in_oklab,var(--background),var(--foreground)_3%),color-mix(in_oklab,var(--background),var(--foreground)_10%))] dark:bg-[radial-gradient(130%_100%_at_50%_0%,color-mix(in_oklab,var(--background),var(--foreground)_9%),color-mix(in_oklab,var(--background),black_45%))]"
+  "isolate bg-[radial-gradient(130%_100%_at_50%_0%,color-mix(in_oklab,var(--background),var(--foreground)_3%),color-mix(in_oklab,var(--background),var(--foreground)_10%))] dark:bg-[radial-gradient(130%_100%_at_50%_0%,color-mix(in_oklab,var(--background),var(--foreground)_6%),color-mix(in_oklab,var(--background),black_20%))]"
 const weave =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")"
 // The grain: the theme's cloth grain. It stays with the window, under
@@ -1168,8 +1169,13 @@ function Board() {
           )
         })}
 
-      <div inert={comparing} className={cn("absolute top-3 left-3 flex h-10 items-center gap-1 rounded-xl ps-3 pe-1.5", chrome)} onClick={settle} onPointerDown={(event) => event.stopPropagation()}>
-        <Text variant="strong">Canvas</Text>
+      <div inert={comparing} className={cn("absolute top-3 left-3 flex h-10 items-center gap-1 rounded-xl ps-1.5 pe-1.5", !board && "pe-3", chrome)} onClick={settle} onPointerDown={(event) => event.stopPropagation()}>
+        <Tip label="Back to António" side="bottom">
+          <Button variant="ghost" size="icon" nativeButton={false} aria-label="Back to António" render={<Link href="/" />}>
+            <ArrowLeftIcon />
+          </Button>
+        </Tip>
+        <h1 className="text-sm font-medium">Canvas</h1>
         {board && (
           <>
             <Text variant="muted" className="px-1">/</Text>
@@ -1415,8 +1421,8 @@ function Board() {
         }}
       />
 
-      {/* The dock: four actions and the zoom. */}
-      <div inert={comparing} className={cn("absolute bottom-4 left-1/2 flex h-11 -translate-x-1/2 items-center gap-1 rounded-xl px-2 whitespace-nowrap", chrome)} onClick={settle} onPointerDown={(event) => event.stopPropagation()}>
+      {/* The dock: four actions and the zoom. On a phone it scrolls sideways. */}
+      <div inert={comparing} className={cn("absolute bottom-4 left-1/2 flex h-11 -translate-x-1/2 items-center gap-1 rounded-xl px-2 whitespace-nowrap max-sm:right-3 max-sm:left-3 max-sm:site-scroll max-sm:translate-x-0 max-sm:flex-nowrap max-sm:*:shrink-0", chrome)} onClick={settle} onPointerDown={(event) => event.stopPropagation()}>
         <Tip label="Add a block or a screen" keys="⌘K">
           <Button variant="ghost" size="icon" aria-label="Add" onClick={() => setAdding(true)}>
             <PlusIcon />
@@ -1564,7 +1570,7 @@ function Board() {
                   .map((entry) => (
                     <CommandItem key={entry.id} value={`${entry.name} ${entry.id}`} onSelect={() => add(entry.id)}>
                       <span>{entry.name}</span>
-                      {entry.looks.length > 1 && <span className="ml-auto text-xs text-muted-foreground">{entry.looks.length} looks</span>}
+                      {entry.looks.length > 1 && <span data-slot="command-detail" className="ml-auto text-xs text-muted-foreground">{entry.looks.length} looks</span>}
                     </CommandItem>
                   ))}
               </CommandGroup>
@@ -1576,7 +1582,7 @@ function Board() {
                   .map((screen) => (
                     <CommandItem key={screen.id} value={`${screen.name} ${screen.id} app screen`} onSelect={() => addScreen(screen.id)}>
                       <span>{screen.name}</span>
-                      <span className="ml-auto text-xs text-muted-foreground">{screen.states.length > 1 ? `${screen.states.length} states` : "A page of its own"}</span>
+                      <span data-slot="command-detail" className="ml-auto text-xs text-muted-foreground">{screen.states.length > 1 ? `${screen.states.length} states` : "A page of its own"}</span>
                     </CommandItem>
                   ))}
               </CommandGroup>

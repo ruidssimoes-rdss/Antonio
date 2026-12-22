@@ -62,10 +62,10 @@ const allow = [
   { file: "src/app/library/demos/brand-sphere.tsx", text: "#2f3fa8", rule: "colour", why: "Example brand colour: a site owner's colour handed to Brand Sphere, which makes its gradient from one colour." },
   { file: "src/app/library/demos/peek-card.tsx", text: "#3d6b45", rule: "colour", why: "Example brand colour: a site owner's colour handed to Brand Sphere, which makes its gradient from one colour." },
   { file: "src/app/library/pieces.tsx", text: "#3d6b45", rule: "colour", why: "Example brand colour: a site owner's colour handed to Brand Sphere, which makes its gradient from one colour." },
-  { file: "src/app/get-started/install/page.tsx", text: "#0f766e", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
-  { file: "src/app/get-started/install/page.tsx", text: "#ffffff", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
-  { file: "src/app/get-started/install/page.tsx", text: "#5fb8ac", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
-  { file: "src/app/get-started/install/page.tsx", text: "#111111", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
+  { file: "src/app/get-started/page.tsx", text: "#0f766e", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
+  { file: "src/app/get-started/page.tsx", text: "#ffffff", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
+  { file: "src/app/get-started/page.tsx", text: "#5fb8ac", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
+  { file: "src/app/get-started/page.tsx", text: "#111111", rule: "colour", why: "Example text: the starter brand.css shown as a code sample, not a colour in use." },
   { file: "src/app/llms.txt/llms.ts", text: "#efefef", rule: "colour", why: "Example text: the Night ceiling stated in the agent rules, not a colour in use." },
   // motion
   { file: "src/components/ui/switch.tsx", text: "duration-[320ms", rule: "arbitrary", why: "The Switch's squish, a physical control; 320 is part of its feel." },
@@ -105,8 +105,6 @@ const allow = [
   { file: "src/components/ui/section-reader.tsx", text: "text-base text-primary", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
   { file: "src/components/ui/intro-card.tsx", text: "text-base font-medium", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
   { file: "src/components/ui/intro-card.tsx", text: "text-base text-muted-foreground", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
-  { file: "src/app/page.tsx", text: "text-xl font-medium", rule: "ladder", why: "The landing stays as it is." },
-  { file: "src/app/page.tsx", text: "className=\"text-base\"", rule: "ladder", why: "The landing stays as it is." },
   { file: "src/components/landing/word-drum.tsx", text: "text-2xl", rule: "ladder", why: "The landing drum stays as it is." },
   // signal
   { file: "src/app/library/miniatures.tsx", text: "border-tooltip-border/80", rule: "signal", why: "The glass tooltip in its miniature: the bordered tooltip is its look, its shadow only in Day." },
@@ -138,7 +136,7 @@ const checks = [
   { rule: "dash", re: /[\u2013\u2014]|&[mn]dash;|\\u201[34]/g, say: "no em or en dashes; use a comma, colon, full stop or hyphen" },
   // The site's frame (the sidebar, the top row, Search) reads at 4.5:1: no
   // text faded with an alpha; text-quiet-foreground is the quietest step.
-  { rule: "chrome", only: ["src/components/ui/app-shell.tsx", "src/app/site-shell.tsx", "src/app/catalogue/search.tsx"], re: /(?<![\w-])text-(?:muted-|quiet-)?foreground\/\d+(?![\w-])/g, say: "faded text in the site's frame; use text-muted-foreground or text-quiet-foreground" },
+  { rule: "chrome", only: ["src/components/ui/app-shell.tsx", "src/app/site-shell.tsx"], re: /(?<![\w-])text-(?:muted-|quiet-)?foreground\/\d+(?![\w-])/g, say: "faded text in the site's frame; use text-muted-foreground or text-quiet-foreground" },
   // A utility or property in brackets (h-[30px], [--lh:28px]); not a variant (min-[390px]:).
   { rule: "size", re: /(?<![\w-])-?(?:[a-z][a-z0-9-]*-\[((?:[^[\]]|\[[^\]]*\])*)\]|\[(-{0,2}[a-z][\w-]*:(?:[^[\]]|\[[^\]]*\])*)\])(?!:)/g, test: size },
 ]

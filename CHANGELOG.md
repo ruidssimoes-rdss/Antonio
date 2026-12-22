@@ -2,6 +2,24 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 4.8.0
+
+21 December 2026
+
+### New
+
+- **Theme**: `--info-border`, so an info message has an edge like success, warning and destructive.
+
+### Updated
+
+- **Theme, Night**: softer greys. The page is `#1f1f1f` (was `#111111`), panels and cards `#2b2b2b` (was `#191919`), menus and tooltips `#353535` (was `#222222`). Status colours, cobalt, selection and the quiet greys move with them, solved again for the lighter ground so they read as clearly as before. Every app's Night changes on its next update; Day stays as it was. The theme generator uses the same values from installer `0.8.1`.
+
+- **Icons**: one tone. The lighter second tone inside an icon is gone, and about 80 icons are redrawn as simpler shapes. Every icon is António's own drawing, and the [Icons page](https://www.antonio-ui.com/foundations/icons/set) shows all of them.
+
+### Fixed
+
+- **Page Grid**: inside an `inert` preview it no longer scrolls the page to its current tile or takes focus.
+
 ## 4.7.1
 
 21 December 2026

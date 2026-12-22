@@ -148,7 +148,7 @@ function ReadingApp({ id = "mare-handbook", startView, startNight, startContents
     <div ref={setFrame} className={cn("brand-sample relative flex h-full transform-gpu flex-col overflow-hidden bg-[color-mix(in_oklab,var(--muted)_60%,var(--background))] text-foreground dark:bg-background", shown.view === "continuous" && "bg-background", themeClass)}>
       <div className="flex h-12 shrink-0 items-center justify-between px-2">
         <div className="flex min-w-0 items-center gap-2">
-          <Button variant="ghost" size="icon" className="icons-ink" aria-label="Contents" aria-expanded={contents} onClick={() => setContents(true)}>
+          <Button variant="ghost" size="icon" aria-label="Contents" aria-expanded={contents} onClick={() => setContents(true)}>
             <MenuIcon />
           </Button>
           <span className="truncate text-xs text-muted-foreground">Instructor handbook</span>
@@ -161,7 +161,7 @@ function ReadingApp({ id = "mare-handbook", startView, startNight, startContents
               <Switch id={`${id}-tips`} checked={tips} onCheckedChange={setTips} />
             </div>
           </PagedReaderOptions>
-          <Button variant="ghost" size="icon" className="icons-ink" aria-label={night ? "Switch to Day" : "Switch to Night"} onClick={() => setNight(!night)}>
+          <Button variant="ghost" size="icon" aria-label={night ? "Switch to Day" : "Switch to Night"} onClick={() => setNight(!night)}>
             {night ? <SunIcon /> : <MoonIcon />}
           </Button>
         </div>

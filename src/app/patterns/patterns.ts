@@ -537,6 +537,34 @@ function patternPrompt(pattern: Pattern, siteUrl: string, startName: string) {
   ].join("\n")
 }
 
+// What the prompt on a pattern's page asks for, after where to start: the
+// three limits that screen breaks first.
+const limits: Record<string, { ask: string; lines: string[] }> = {
+  list: { ask: "a list screen", lines: ["One main action, two others at most.", "One warning, then the rows.", "One column of colour. Seven columns at most."] },
+  record: { ask: "a record screen", lines: ["Open with what is being decided, then the facts, then the history.", "One main action, two others at most.", "Each problem shows once."] },
+  overview: { ask: "an overview screen", lines: ["One headline number, four at most.", "One chart, about the same period.", "Colour only on what needs action now."] },
+  settings: { ask: "a settings screen", lines: ["Sections sit on thin rules, not in boxes.", "Save stays in reach, in the top row.", "Each choice says what it does in one line."] },
+  "sign-in": { ask: "a sign in screen", lines: ["One way in first, the others under it.", "An error says what to do, beside its field.", "Nothing else on the page."] },
+  "first-run": { ask: "a first run screen", lines: ["Say what will be here.", "One action that makes the first one.", "Keep the page's frame, so nothing jumps later."] },
+  "no-results": { ask: "a no results state", lines: ["Say what was looked for.", "One way out: clear the filters.", "Keep the filters on screen."] },
+  error: { ask: "an error state", lines: ["Say what happened, and whether anything was lost.", "One way out: try again.", "Show it once, where the content would be."] },
+  "document-check": { ask: "a document check screen", lines: ["The document opens beside its lines.", "Only the lines that differ take colour.", "Approve waits until every difference is settled."] },
+  "unsaved-changes": { ask: "an unsaved changes flow", lines: ["One bar counts the changes, old beside new.", "Save shows only once something changed.", "A save that fails keeps every change."] },
+  "review-agent-work": { ask: "a screen to review an agent's work", lines: ["Show what would change, old beside new.", "One status on each card, one main action.", "What cannot be undone asks for a hold."] },
+}
+
+// The short prompt: six lines a person can read before they paste it. The
+// whole brief is the pattern's .md page, which the last line names.
+function promptLines(pattern: Pattern, siteUrl: string) {
+  const { ask, lines } = limits[pattern.slug] ?? { ask: `the ${pattern.name} screen`, lines: [] }
+  return [
+    `Build ${ask} with António.`,
+    `Start from ${pattern.start}. Change the data and the words, not the pieces.`,
+    ...lines,
+    `When it is done, check it against ${siteUrl.replace("https://www.", "")}/patterns/${pattern.slug}.md`,
+  ]
+}
+
 // /patterns/<slug>.md. nameOf gives a block's name from its slug.
 function patternMarkdown(slug: string, siteUrl: string, nameOf: (block: string) => string) {
   if (slug === "rules") return rulesMarkdown(siteUrl)
@@ -634,6 +662,7 @@ export {
   patternGroups,
   patternMarkdown,
   patternPrompt,
+  promptLines,
   patternRules,
   patterns,
   patternsFor,

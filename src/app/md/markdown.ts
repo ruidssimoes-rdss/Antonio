@@ -7,7 +7,7 @@ import { add, addCommand, install, pieceItem, siteUrl } from "@/app/get-started/
 import { splitImports } from "@/app/library/prompt"
 import { pieces } from "@/app/library/pieces"
 import { importedComponents } from "@/app/library/props"
-import { behaviours, usedByLinks } from "@/app/motion/motion"
+import { behaviours, usedByCards } from "@/app/motion/motion"
 import { patternMarkdown, patterns } from "@/app/patterns/patterns"
 
 const sections = ["library", "foundations", "motion", "blocks", "patterns"] as const
@@ -72,13 +72,14 @@ function foundationMarkdown(slug: string) {
 function motionMarkdown(slug: string) {
   const page = behaviours.find((entry) => entry.slug === slug)
   if (!page) return undefined
-  const usedBy = usedByLinks(page)
+  const usedBy = usedByCards(page)
   return [
     `# ${page.name}`,
     page.why,
     "Motion in António: the variables come with the theme, the behaviour with the pieces that use it. Registry item: @antonio/antonio-theme.",
     `## Install\n\n${fence("sh", install.setup.join("\n"))}`,
     `## Code\n\n${fence(languageOf(page.code), page.code)}`,
+    page.words ? `## Rules\n\n${page.words.rows.map(({ name, text }) => `- ${name}: ${text}`).join("\n")}` : "",
     usedBy.length > 0 ? `## Used by\n\n${usedBy.map(({ href, name }) => `- [${name}](${siteUrl}${href})`).join("\n")}` : "",
     `Page: ${siteUrl}/motion/${page.slug}`,
   ]

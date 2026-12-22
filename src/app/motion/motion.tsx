@@ -1,49 +1,9 @@
 import type { ComponentType } from "react"
 
-import { type IconComponent } from "@/components/icons"
-import {
-  CollapseLeftPanelIcon,
-  EaseOutIcon,
-  GenieLampIcon,
-  KeyframeIcon,
-  LoaderIcon,
-  MagnetIcon,
-  PauseCircleIcon,
-  SlideToStopIcon,
-  PopoverIcon,
-  PushTransitionIcon,
-  RulerIcon,
-  SpringIcon,
-  SwapSquareIcon,
-  ThemeToggleIcon,
-  TimePickerIcon,
-  TooltipInfoIcon,
-  LayoutListIcon,
-} from "@/components/site-icons"
 import { getPiece } from "@/app/library/pieces"
 
-import {
-  AnimatedIconsArt,
-  CurvesArt,
-  DayAndNightArt,
-  DrumArt,
-  GenieArt,
-  MovingHighlightArt,
-  OverlayEntrancesArt,
-  PageTransitionsArt,
-  PrinciplesArt,
-  ReducedMotionArt,
-  ResizableArt,
-  SidebarArt,
-  SlideToConfirmArt,
-  SpinnersArt,
-  SpringsArt,
-  TicksArt,
-  TooltipArt,
-} from "./art"
 import { source } from "./source"
 import {
-  CurvesStage,
   DayAndNightStage,
   DrumStage,
   GenieStage,
@@ -59,32 +19,30 @@ import {
 } from "./stages"
 import { AnimatedIconsStage } from "./icon-lab"
 import { OverlayEntrancesStage } from "./overlay-lab"
-import { PrinciplesStage } from "./principles"
 import { SlideToConfirmStage } from "./slide-lab"
-import { TimingTable } from "./timings"
 
 // The Motion section: one page per behaviour, grouped and ordered as in the
-// sidebar (order, below). Every fact comes from globals.css and the code.
+// index. Every fact comes from globals.css and the code.
 type Behaviour = {
   slug: string
   name: string
-  icon: IconComponent
   why: string
-  Art: ComponentType
-  Stage: ComponentType
+  // What plays on the canvas. Without one the page is a board
+  // (src/app/foundations/boards.tsx).
+  Stage?: ComponentType
+  // The names of its examples, in the order the stage draws them.
+  demos?: string[]
+  // What it does in words, for the table under them.
+  words?: { head: string[]; rows: { name: string; text: string }[] }
   code: string
-  // Library slugs, or a page of the site for behaviours no piece uses.
-  usedBy: (string | { href: string; name: string })[]
-  // The stage grows to its content instead of fitting the window.
-  tall?: boolean
-  // Words only: no Replay or Reduced motion switch.
-  still?: boolean
+  // Library slugs.
+  usedBy: string[]
   // The browser tab's title, when the name alone would match another page's.
   title?: string
   group: MotionGroup
 }
 
-// The section's groups, in the sidebar's order.
+// The section's groups, in the index's order.
 type MotionGroup = "System" | "Layout and navigation" | "Overlays" | "Controls and feedback" | "Studies"
 const motionGroups: MotionGroup[] = ["System", "Layout and navigation", "Overlays", "Controls and feedback", "Studies"]
 
@@ -132,27 +90,13 @@ function TicksDemo() {
   return <TicksStage names={lessons} />
 }
 
-function CurvesDemo() {
-  return (
-    <>
-      <CurvesStage />
-      <TimingTable />
-    </>
-  )
-}
-
-// In the sidebar's order: by group, then as listed.
+// In the index's order: by group, then as listed.
 const behaviours: Behaviour[] = [
   {
     slug: "principles",
     name: "Principles",
-    icon: LayoutListIcon,
     why: "Seven rules for motion across António.",
     group: "System",
-    Art: PrinciplesArt,
-    Stage: PrinciplesStage,
-    tall: true,
-    still: true,
     title: "Motion principles",
     code: `/* Durations and curves, in globals.css */
 --duration-overlay: 100ms  /* leaving */
@@ -171,11 +115,8 @@ transition-[top,left,margin]`,
   {
     slug: "curves-and-timings",
     name: "Curves and timings",
-    icon: EaseOutIcon,
     why: "Two curves, four durations. Same in Day and Night.",
     group: "System",
-    Art: CurvesArt,
-    Stage: CurvesDemo,
     code: `/* Motion variables, in globals.css (Day and Night alike) */
 ${src.variables}
 
@@ -197,11 +138,10 @@ duration-overlay  duration-quick  duration-move  duration-theme
   {
     slug: "springs",
     name: "Springs",
-    icon: SpringIcon,
     why: "Slider springs and sways. Switch squishes on press.",
     group: "System",
-    Art: SpringsArt,
     Stage: SpringsStage,
+    demos: ["Switch", "Slider"],
     code: `/* The Slider's springs, in slider.tsx (mass 1) */
 ${src.springs}
 
@@ -224,12 +164,30 @@ thumb.animate([
   {
     slug: "reduced-motion",
     name: "Reduced motion",
-    icon: PauseCircleIcon,
     why: "Nothing travels, springs or slides. State changes still fade.",
     group: "System",
-    Art: ReducedMotionArt,
     Stage: ReducedMotionStage,
-    tall: true,
+    demos: ["Switch", "Select", "Moving highlight", "Page slide"],
+    words: {
+      head: ["What moves", "With reduced motion"],
+      rows: [
+        { name: "CSS", text: "Fades only. No travel or scale." },
+        { name: "View Transitions", text: "An instant swap. No circle." },
+        { name: "Canvas and WebGL", text: "One still frame, never a blank box." },
+        { name: "Moving highlights", text: "Tabs, Toggle Group and Segmented Control jump to the pick; list hover fades in place." },
+        { name: "Content entering and leaving", text: "Only fades: 150ms in, 100ms out." },
+        { name: "Genie", text: "No shape: menus fade in 150ms and out 100ms." },
+        { name: "Springs", text: "Off: no Slider thumb spring, swaying tag or rubber stretch, no Switch squish." },
+        { name: "Theme switch", text: "The theme swaps at once, no circle." },
+        { name: "Page transitions", text: "Slides become fades." },
+        { name: "Overlays scaling", text: "The fade stays, the scale from 0.96 goes." },
+        { name: "Spinners", text: "The same variant, slowed to a 3s cycle." },
+        { name: "Drum", text: "Only the active item shows. Nothing rolls or blurs." },
+        { name: "Scroll wave", text: "Shows while scrolling, with no ripple and no easing." },
+        { name: "Sidebar reflow, preview width, code panel", text: "Jump to the new size." },
+        { name: "Sidebar scroll to the current page", text: "Placed at once, no glide." },
+      ],
+    },
     code: `/* use-reduced-motion.ts: on when the system asks for it, or inside a
    scope marked data-reduced-motion (a Motion stage's switch). */
 import { prefersReducedMotion, useReducedMotion } from "@/components/ui/use-reduced-motion"
@@ -249,19 +207,17 @@ if (reduce) setTheme(next)
 
 /* Highlights jump, content only fades, the theme swaps at once,
    spinners slow to 3s, springs are off, page slides become fades,
-   Library tiles do not wake. */`,
-    usedBy: ["switch", "select", "toggle-group", "slider", "spinner", "tooltip", { href: "/library", name: "Library tiles" }],
+   and nothing wakes on hover. */`,
+    usedBy: ["switch", "select", "toggle-group", "slider", "spinner", "tooltip"],
   },
   {
     slug: "page-transitions",
     name: "Page transitions",
-    icon: PushTransitionIcon,
     why: "Pages slide in by their order in the section.",
     group: "Layout and navigation",
-    Art: PageTransitionsArt,
     Stage: PageTransitionsDemo,
     code: `/* globals.css. <html data-page-nav> is forward, back or fade
-   (page-transition.tsx), from the two pages' sidebar order. */
+   (page-transition.tsx), from the two pages' order in the index. */
 ${src.pageTransitions}
 
 /* A page's content, in a ViewTransition */
@@ -271,21 +227,16 @@ ${src.pageTransitions}
 
 /* Between sections, to or from the landing, and with reduced
    motion: fades only. Without view transitions: no animation. */`,
-    usedBy: [
-      { href: "/library", name: "Library" },
-      { href: "/foundations", name: "Foundations" },
-      { href: "/motion", name: "Motion" },
-    ],
+    usedBy: [],
   },
   {
     slug: "theme-switch",
     name: "Theme switch",
     title: "Theme switch reveal",
-    icon: ThemeToggleIcon,
     why: "Circular reveal from the toggle, 400ms.",
     group: "Layout and navigation",
-    Art: DayAndNightArt,
     Stage: DayAndNightStage,
+    demos: ["Theme toggle in the header"],
     code: `/* theme-toggle.tsx */
 const transition = document.startViewTransition(() => {
   flushSync(() => setTheme(next))
@@ -301,19 +252,13 @@ transition.ready.then(() => {
 
 /* From the button's centre to the farthest corner.
    No view transitions, or reduced motion: the theme swaps at once. */`,
-    usedBy: [
-      { href: "/", name: "The landing" },
-      { href: "/library", name: "The sidebar" },
-      { href: "/credits", name: "The Credits header" },
-    ],
+    usedBy: [],
   },
   {
     slug: "sidebar-reflow",
     name: "Sidebar reflow",
-    icon: CollapseLeftPanelIcon,
     why: "The page expands smoothly as the sidebar closes.",
     group: "Layout and navigation",
-    Art: SidebarArt,
     Stage: SidebarStage,
     code: `/* sidebar.tsx, offcanvas. The panel stays at left 0; the gap
    closes and the inset slides over it (z 11 over 10). */
@@ -330,10 +275,8 @@ group-data-[collapsible=offcanvas]:invisible group-data-[collapsible=offcanvas]:
   {
     slug: "resizable-snap",
     name: "Resizable snap",
-    icon: MagnetIcon,
     why: "Remembers released widths and snaps back to them.",
     group: "Layout and navigation",
-    Art: ResizableArt,
     Stage: ResizableStage,
     code: `/* resizable.tsx */
 ${src.resizable}
@@ -350,10 +293,8 @@ ${src.favourite}
   {
     slug: "scroll-wave",
     name: "Scroll wave",
-    icon: RulerIcon,
     why: "Edge ticks swell with scroll speed, then settle flat.",
     group: "Layout and navigation",
-    Art: TicksArt,
     Stage: TicksDemo,
     code: `/* scroll-progress.tsx */
 ${src.wave}
@@ -366,11 +307,20 @@ ${src.wave}
   {
     slug: "overlay-entrances",
     name: "Overlay entrances",
-    icon: PopoverIcon,
     why: "Popups scale from their trigger. Toasts enter from the corner.",
     group: "Overlays",
-    Art: OverlayEntrancesArt,
     Stage: OverlayEntrancesStage,
+    demos: ["Popups", "Dialogs", "Toasts"],
+    words: {
+      head: ["Overlay", "Entrance"],
+      rows: [
+        { name: "Menus", text: "Genie." },
+        { name: "Popups", text: "Scale from their trigger." },
+        { name: "Tooltips", text: "Scale and fade, on glass." },
+        { name: "Dialogs", text: "Fade over the scrim." },
+        { name: "Toasts", text: "Enter from the corner." },
+      ],
+    },
     code: `/* growFromTrigger in use-genie.ts, on every popup that opens from a
    trigger. In: 150ms from 0.96 on the even curve, origin at the trigger.
    Out: 100ms. Reduced motion keeps only the fade. */
@@ -396,11 +346,10 @@ ${src.wave}
   {
     slug: "genie",
     name: "Genie",
-    icon: GenieLampIcon,
     why: "Menus scale out from their trigger.",
     group: "Overlays",
-    Art: GenieArt,
     Stage: GenieStage,
+    demos: ["Opening below", "Opening above"],
     code: `/* Two springs, mass 1, in use-genie.ts. k is stiffness, c damping. */
 ${src.genie}
 
@@ -425,11 +374,10 @@ const popup = useMergedRefs(useGenie<HTMLDivElement>(), ref)
     slug: "tooltip",
     name: "Tooltip",
     title: "Tooltip motion",
-    icon: TooltipInfoIcon,
     why: "Scales and fades from its trigger, on glass.",
     group: "Overlays",
-    Art: TooltipArt,
     Stage: TooltipStage,
+    demos: ["Tooltip, with a hint"],
     code: `/* tooltip.tsx, with growFromTrigger from use-genie.ts. In: 150ms
    from 0.96 on the even curve, origin at the trigger. Out: 100ms. */
 origin-(--transform-origin) data-open:animate-in data-open:fade-in-0
@@ -446,11 +394,10 @@ bg-tooltip/55 bg-(image:--grain) backdrop-blur-[6px] border-tooltip-border/80
   {
     slug: "moving-highlight",
     name: "Moving highlight",
-    icon: SwapSquareIcon,
     why: "A highlight glides to the active item or hovered row.",
     group: "Controls and feedback",
-    Art: MovingHighlightArt,
     Stage: MovingHighlightStage,
+    demos: ["Nav List", "Tabs", "Toggle Group", "Menu"],
     code: `/* Tabs: the indicator, in tabs.tsx */
 transition-[translate,width,height] duration-move ease-drum motion-reduce:transition-none
 
@@ -485,17 +432,13 @@ useFluidHover({ follow: "[data-highlighted]", fade: true })
       "command",
       "navigation-menu",
       "tree-view",
-      { href: "/library", name: "The Library list" },
-      { href: "/credits", name: "The Credits header" },
     ],
   },
   {
     slug: "drum",
     name: "Drum",
-    icon: TimePickerIcon,
     why: "Items roll, fade and soften away from the active one.",
     group: "Controls and feedback",
-    Art: DrumArt,
     Stage: DrumStage,
     code: `/* word-drum.tsx: opacity and blur by distance, one word every 2.2s */
 ${src.drum}
@@ -511,10 +454,8 @@ transition-[opacity,filter] duration-700 ease-drum
   {
     slug: "spinners",
     name: "Spinners",
-    icon: LoaderIcon,
     why: "Six variants, Dots by default, in the text colour.",
     group: "Controls and feedback",
-    Art: SpinnersArt,
     Stage: SpinnersStage,
     code: `import { Spinner } from "@/components/ui/spinner"
 
@@ -532,11 +473,22 @@ transition-[opacity,filter] duration-700 ease-drum
   {
     slug: "animated-icons",
     name: "Animated icons",
-    icon: KeyframeIcon,
     why: "Icon parts animate once on hover or focus.",
     group: "Controls and feedback",
-    Art: AnimatedIconsArt,
     Stage: AnimatedIconsStage,
+    demos: ["At 14px", "At 28px", "Copy Button"],
+    words: {
+      head: ["Where", "May it move"],
+      rows: [
+        { name: "Tab icons: each plays its gesture once when its tab is hovered or focused.", text: "Yes" },
+        { name: "Empty state illustrations, only when the empty state appears because of something the person did (a search that finds nothing), never on page load.", text: "Yes" },
+        { name: "Result swaps: copy to capture, upload to done, loading to done. The loading itself stays the Spinner; only the done moment plays.", text: "Yes" },
+        { name: "Sidebar and nav row icons.", text: "No" },
+        { name: "Icons inside buttons, inputs, menus and tables, except a result swap.", text: "No" },
+        { name: "Status and alert icons.", text: "No" },
+        { name: "Anything that loops on its own.", text: "No" },
+      ],
+    },
     code: `/* animated-icon.tsx. The static icon's own paths; one gesture,
    once, on hover or keyboard focus of its control; 300ms to 400ms on the drum
    and even curves; never loops; reduced motion: no motion. */
@@ -563,11 +515,10 @@ import { Button } from "@/components/ui/button"
     slug: "slide-to-confirm",
     name: "Slide to confirm",
     title: "Slide to confirm study",
-    icon: SlideToStopIcon,
     why: "Study: drag to confirm, built on the Slider spring.",
     group: "Studies",
-    Art: SlideToConfirmArt,
     Stage: SlideToConfirmStage,
+    demos: ["Default", "Danger", "Disabled"],
     code: `/* A study, not a piece: the kit confirms a risky action with
    Hold to Confirm (or Alert Dialog). The code lives with the
    Motion pages, in src/app/motion/slide-to-confirm.tsx. */
@@ -582,7 +533,7 @@ const spring = new Spring(0, rubber.stiffness, rubber.damping, 0.001)
    the thumb never jumps under the finger. Keyboard: Enter or
    Space takes hold, Arrow Right moves a quarter at a time.
    Reduced motion: no spring, it goes straight back. */`,
-    usedBy: [{ href: "/library/hold-to-confirm", name: "Hold to Confirm, the piece to use" }],
+    usedBy: ["hold-to-confirm"],
   },
 ]
 
@@ -591,13 +542,13 @@ function getBehaviour(slug: string) {
 }
 
 // Used by, as links: Library pages by slug, or the page given.
-function usedByLinks({ usedBy }: Behaviour) {
-  return usedBy.flatMap((entry) => {
-    if (typeof entry !== "string") return [entry]
-    const piece = getPiece(entry)
-    return piece ? [{ href: `/library/${piece.slug}`, name: piece.name }] : []
+// The pieces that move this way, as cards.
+function usedByCards({ usedBy }: Behaviour) {
+  return usedBy.flatMap((slug) => {
+    const piece = getPiece(slug)
+    return piece ? [{ href: `/library/${piece.slug}`, name: piece.name, kind: "piece", slug: piece.slug }] : []
   })
 }
 
-export { behaviours, getBehaviour, motionGroups, usedByLinks }
+export { behaviours, getBehaviour, motionGroups, usedByCards }
 export type { Behaviour, MotionGroup }

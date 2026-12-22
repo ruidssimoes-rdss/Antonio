@@ -40,7 +40,7 @@ function Box({ children, className }: { children: React.ReactNode; className?: s
 
 function Brand({ children, className }: { children: React.ReactNode; className?: string }) {
   const { themeClass } = useDemoTheme()
-  return <div className={cn("brand-sample w-full max-w-160 bg-background text-foreground", themeClass, className)}>{children}</div>
+  return <div className={cn("brand-sample w-full max-w-160 text-foreground", themeClass, className)}>{children}</div>
 }
 
 function CourseFrameDemo() {

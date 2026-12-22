@@ -149,22 +149,12 @@ function OverlayToasts() {
   )
 }
 
-// The decision rule: which entrance each kind of overlay takes.
-const entrances = [
-  ["Menus", "Genie."],
-  ["Popups", "Scale from their trigger."],
-  ["Tooltips", "Scale and fade, on glass."],
-  ["Dialogs", "Fade over the scrim."],
-  ["Toasts", "Enter from the corner."],
-] as const
-
-// One rule as a demo row: its name at the left, what it does above the pieces.
-function Rule({ name, detail, children, ref }: { name: string; detail: string; children: ReactNode; ref?: Ref<HTMLDivElement> }) {
+// One kind of overlay, and the pieces that open it.
+function Rule({ name, children, ref }: { name: string; children: ReactNode; ref?: Ref<HTMLDivElement> }) {
   return (
     <Row label={name}>
-      <div ref={ref} className="flex w-full flex-col gap-3">
-        <p className="text-sm text-muted-foreground">{detail}</p>
-        <div className="flex flex-wrap items-center gap-4">{children}</div>
+      <div ref={ref} className="flex flex-wrap items-center justify-center gap-4">
+        {children}
       </div>
     </Row>
   )
@@ -202,38 +192,23 @@ function OverlayEntrancesStage() {
 
   return (
     <>
-      <Row label="Which entrance">
-        <dl className="grid w-full grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-6 text-sm">
-          {entrances.map(([kind, how]) => (
-            <div key={kind} className="col-span-2 grid grid-cols-subgrid border-t border-border py-2 first:border-t-0">
-              <dt className="font-medium">{kind}</dt>
-              <dd className="text-muted-foreground">{how}</dd>
-            </div>
-          ))}
-        </dl>
-      </Row>
       <Rule
         ref={popupsRow}
-        name="Popups scale from their trigger"
-        detail="Scale from 0.96 and fade, 150ms on the even curve, out in 100ms. Origin at the trigger. Every popup that opens from a trigger: Popover, Hover Card, Tooltip, Select, Combobox, the pickers, Context Menu, Inline Select and Navigation Menu. Menus keep the Genie."
+        name="Popups"
       >
         <OverlayPopover {...held("popover")} />
         <OverlayHoverCard {...held("hover-card")} />
         <OverlayTooltip {...held("tooltip")} />
         <OverlaySelect {...held("select")} />
       </Rule>
-      <Rule ref={dialogRow} name="Dialogs fade over the scrim" detail="Dialog and Alert Dialog fade only, no scale: in 150ms, out 100ms.">
+      <Rule ref={dialogRow} name="Dialogs">
         <OverlayDialog {...held("dialog")} />
       </Rule>
       <Rule
-        name="Toasts enter from the corner"
-        detail="A small Genie from the bottom right corner on two springs, settled in about 250ms, no overshoot. The stack peels on the same spring. Timed out or closed, a toast slides out to the right, 300ms on the even curve, fading over the last 150ms. A swiped toast keeps going the way it was swiped."
+        name="Toasts"
       >
         <OverlayToasts />
       </Rule>
-      <Row>
-        <p className="text-sm text-muted-foreground">Reduced motion: all of them only fade.</p>
-      </Row>
     </>
   )
 }

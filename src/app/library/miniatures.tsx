@@ -3273,4 +3273,10 @@ const miniatures: Record<string, Miniature> = {
   "prompt-box": PromptBoxMini,
 }
 
-export { LiveTile }
+// A piece's miniature on its own, awake: what the Finder's stage plays.
+function PieceMini({ slug }: { slug: string }) {
+  const Mini = miniatures[slug]
+  return Mini ? <Mini awake /> : null
+}
+
+export { LiveTile, PieceMini }

@@ -1,6 +1,6 @@
 // The .md copies of the pages that are not one entry of a section: the four
 // section overviews (/library.md, /foundations.md, /motion.md,
-// /blocks.md), Get started, the install guide and the Credits. Each is made from the same source as its page, at build time.
+// /blocks.md), Get started and the Credits. Each is made from the same source as its page, at build time.
 // /patterns.md has its own route beside the Patterns pages.
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
@@ -38,28 +38,11 @@ const requirementsMarkdown = () =>
 function getStartedMarkdown() {
   return `# Get started
 
-António is a component library for calm product UI: owned code, shared tokens and motion, in Day and Night. ${licence.name} licence (${licence.url}). Source: ${repoUrl}. Installer: ${npmUrl}.
-
-${requirementsMarkdown()}
-
-## Run it yourself
-
-${fence("sh", [...install.setup, install.example].join("\n"))}
+António is a component library for calm product UI: owned code, shared tokens and motion, in Day and Night. ${licence.name} licence (${licence.url}). Source: ${repoUrl}. Installer: ${npmUrl}. The work it is built on: ${siteUrl}/credits.md.
 
 ## Prompt for your agent
 
 Set up António in this app. Run ${install.setup[0]}, then ${add(["skill"])}. Before you build a screen, read ${siteUrl}/llms.txt and build it from António's pieces.
-
-Full install guide: ${siteUrl}/get-started/install.md
-
-Page: ${siteUrl}/get-started
-`
-}
-
-function installMarkdown() {
-  return `# Full install guide
-
-Add António and its pieces, set a brand, and point agents at it.
 
 ${requirementsMarkdown()}
 
@@ -98,15 +81,15 @@ ${fence("sh", install.brand)}
 - Any docs page as Markdown: add .md to its address.
 - ${siteUrl}/skill.md: the rules as an agent skill. Into an app: \`${add(["skill"])}\`.
 
-Page: ${siteUrl}/get-started/install
+Page: ${siteUrl}/get-started
 `
 }
 
 // A fixed path, so the build traces only this file.
 function creditsMarkdown() {
-  return `${readFileSync(join(process.cwd(), "CREDITS.md"), "utf8").trimEnd()}\n\nPage: ${siteUrl}/credits\n`
+  return `${readFileSync(join(process.cwd(), "CREDITS.md"), "utf8").trimEnd()}\n\nPage: ${siteUrl}/get-started#licences\n`
 }
 
 const markdownResponse = (body: string) => new Response(body, { headers: { "Content-Type": "text/markdown; charset=utf-8" } })
 
-export { sectionMarkdown, getStartedMarkdown, installMarkdown, creditsMarkdown, markdownResponse }
+export { sectionMarkdown, getStartedMarkdown, creditsMarkdown, markdownResponse }

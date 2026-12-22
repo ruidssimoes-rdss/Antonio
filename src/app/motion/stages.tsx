@@ -7,7 +7,6 @@ import { CalendarIcon, CopyIcon, HomeIcon, PencilIcon, SchoolIcon, TagIcon, Tras
 import { BoxIcon } from "@/components/site-icons"
 import { WordDrum } from "@/components/landing/word-drum"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
@@ -101,51 +100,6 @@ function path(a: { x: number; y: number }, b: { x: number; y: number }, count: n
   }))
 }
 
-// Curves and timings ---------------------------------------------------------
-
-const lanes = [
-  { name: "Drum curve", variable: "--ease-drum", use: "Arriving: fast start, long settle" },
-  { name: "Even curve", variable: "--ease-even", use: "Resizing or leaving" },
-]
-
-function CurvesStage() {
-  const badges = useRef<(HTMLSpanElement | null)[]>([])
-
-  // Each Badge travels its track in 300 on its curve; reduced motion jumps.
-  useReplay(() => {
-    badges.current.forEach((badge, i) => {
-      const track = badge?.parentElement
-      if (!badge || !track) return
-      badge.getAnimations().forEach((animation) => animation.cancel())
-      badge.animate([{ translate: "0 0" }, { translate: `${track.clientWidth - badge.offsetWidth - 8}px 0` }], {
-        duration: prefersReducedMotion(badge) ? 0 : motionMs("--duration-move", 300),
-        easing: cssVariable(lanes[i].variable) || "ease",
-        fill: "forwards",
-      })
-    })
-  })
-
-  return lanes.map(({ name, variable, use }, i) => (
-    <Row key={name} label={name}>
-      <div className="flex w-full flex-col gap-2">
-        <p className="text-xs text-muted-foreground">
-          {variable}, {use}
-        </p>
-        <div className="relative flex h-9 items-center rounded-lg bg-muted px-1">
-          <span
-            ref={(el) => {
-              badges.current[i] = el
-            }}
-            className="inline-flex"
-          >
-            <Badge variant="secondary">300</Badge>
-          </span>
-        </div>
-      </div>
-    </Row>
-  ))
-}
-
 // Moving highlight -----------------------------------------------------------
 
 const tabs = ["Upcoming", "Past", "Cancelled"]
@@ -180,40 +134,41 @@ function MovingHighlightStage() {
   const [range, setRange] = useState(ranges[1])
   const nav = useRef<HTMLDivElement>(null)
   const strip = useRef<HTMLDivElement>(null)
+  const { only } = useStage()
   const [menu, setMenu] = useState(false)
-  const menuTrigger = useRef<HTMLButtonElement>(null)
 
-  // The chosen tab and range move first; then a pointer runs down the nav
-  // list and across the tab strip, and the fluid hover follows it; last the
-  // menu opens and Arrow Down moves its highlight two rows, then it closes
-  // and focus goes back to where it was.
+  // Each example plays its own part: a pointer runs down the nav list; the
+  // chosen tab moves, then a pointer crosses the strip; the range moves; the
+  // menu opens, Arrow Down moves its highlight two rows, it closes, and focus
+  // goes back to where it was.
   useReplay(() => {
     const rows = (box: HTMLElement | null, selector: string) => [...(box?.querySelectorAll(selector) ?? [])]
     const before = document.activeElement
     const arrowDown = () =>
       document.activeElement?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", code: "ArrowDown", bubbles: true, cancelable: true }))
+    if (only === 3)
+      return schedule([
+        [0, () => setMenu(true)],
+        [700, arrowDown],
+        [1100, arrowDown],
+        [1800, () => setMenu(false)],
+        [2300, () => before instanceof HTMLElement && before.focus({ preventScroll: true })],
+      ])
     const stops = [
-      schedule([
-        [4400, () => menuTrigger.current?.checkVisibility() && setMenu(true)],
-        [5100, arrowDown],
-        [5500, arrowDown],
-        [6200, () => setMenu(false)],
-        [6700, () => before instanceof HTMLElement && before.focus({ preventScroll: true })],
-      ]),
       schedule([
         [0, () => (setTab(tabs[1]), setRange(ranges[2]))],
         [500, () => (setTab(tabs[2]), setRange(ranges[0]))],
         [1000, () => (setTab(tabs[0]), setRange(ranges[1]))],
       ]),
-      playHover(rows(nav.current, "[data-slot=nav-item]"), 260, 1400),
-      playHover(rows(strip.current, "[data-slot=tabs-trigger]"), 260, 3200),
+      playHover(rows(nav.current, "[data-slot=nav-item]"), 260, 0),
+      playHover(rows(strip.current, "[data-slot=tabs-trigger]"), 260, 1500),
     ]
     return () => stops.forEach((stop) => stop())
   })
 
   return (
     <>
-      <Part label="Nav list: hover glides down the rows">
+      <Part label="Nav List">
         <div ref={nav} className="w-60">
           <NavList>
             {hoverRows.map((name) => (
@@ -224,7 +179,7 @@ function MovingHighlightStage() {
           </NavList>
         </div>
       </Part>
-      <Part label="Tabs, indicator and hover">
+      <Part label="Tabs">
         <Tabs ref={strip} value={tab} onValueChange={(value) => setTab(String(value))}>
           <TabsList>
             {tabs.map((name) => (
@@ -235,7 +190,7 @@ function MovingHighlightStage() {
           </TabsList>
         </Tabs>
       </Part>
-      <Part label="Toggle Group, pick one">
+      <Part label="Toggle Group">
         <ToggleGroup
           aria-label="Range"
           variant="outline"
@@ -251,9 +206,9 @@ function MovingHighlightStage() {
           ))}
         </ToggleGroup>
       </Part>
-      <Part label="Menu: move along the rows">
+      <Part label="Menu">
         <DropdownMenu open={menu} onOpenChange={setMenu}>
-          <DropdownMenuTrigger ref={menuTrigger} render={<Button variant="secondary" />}>Booking options</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="secondary" />}>Booking options</DropdownMenuTrigger>
           <MenuRows />
         </DropdownMenu>
       </Part>
@@ -313,7 +268,7 @@ function SpringsStage() {
       <Part label="Switch">
         <Switch aria-label="Weather hold" checked={on} onCheckedChange={setOn} />
       </Part>
-      <Part label="Slider: hold the thumb, drag past the end">
+      <Part label="Slider">
         <div ref={slider} className="w-80">
           <Slider label="Tide" defaultValue={40} />
         </div>
@@ -327,29 +282,28 @@ function SpringsStage() {
 function GenieStage() {
   const [menu, setMenu] = useState(false)
   const [above, setAbove] = useState(false)
+  const { only } = useStage()
 
   // Opening moves focus into the popup and closing hands it to the trigger,
   // as always; once both have run, focus goes back to where it was (Replay).
   useReplay(() => {
     const before = document.activeElement
     return schedule([
-      [0, () => setMenu(true)],
-      [1100, () => setMenu(false)],
-      [1600, () => setAbove(true)],
-      [2700, () => setAbove(false)],
-      [3100, () => before instanceof HTMLElement && before.focus({ preventScroll: true })],
+      [0, () => (only === 1 ? setAbove(true) : setMenu(true))],
+      [1100, () => (setMenu(false), setAbove(false))],
+      [1500, () => before instanceof HTMLElement && before.focus({ preventScroll: true })],
     ])
   })
 
   return (
     <>
-      <Part label="Dropdown Menu, opening below">
+      <Part label="Opening below">
         <DropdownMenu open={menu} onOpenChange={setMenu}>
           <DropdownMenuTrigger render={<Button variant="secondary" />}>Booking options</DropdownMenuTrigger>
           <MenuRows />
         </DropdownMenu>
       </Part>
-      <Part label="Dropdown Menu, opening above">
+      <Part label="Opening above">
         <DropdownMenu open={above} onOpenChange={setAbove}>
           <DropdownMenuTrigger render={<Button variant="outline" />}>Maré 2.4</DropdownMenuTrigger>
           <MenuRows side="top" />
@@ -725,29 +679,6 @@ const slides = [
   { name: "Payouts", description: "Paid to instructors on Fridays." },
 ]
 
-// The three layers, then what each moving thing does with reduced motion on.
-const reducedLayers = [
-  ["CSS", "Fades only. No travel or scale."],
-  ["View Transitions", "An instant swap. No circle."],
-  ["Canvas and WebGL", "One still frame, never a blank box."],
-] as const
-
-const reducedRules = [
-  ["Moving highlights", "Tabs, Toggle Group and Segmented Control jump to the pick; list hover fades in place."],
-  ["Content entering and leaving", "Only fades: 150ms in, 100ms out."],
-  ["Genie", "No shape: menus fade in 150ms and out 100ms."],
-  ["Springs", "Off: no Slider thumb spring, swaying tag or rubber stretch, no Switch squish."],
-  ["Theme switch", "The theme swaps at once, no circle."],
-  ["Page transitions", "Slides become fades."],
-  ["Overlays scaling", "The fade stays, the scale from 0.96 goes."],
-  ["Spinners", "The same variant, slowed to a 3s cycle."],
-  ["Drum", "Only the active item shows. Nothing rolls or blurs."],
-  ["Scroll wave", "Shows while scrolling, with no ripple and no easing."],
-  ["Sidebar reflow, preview width, code panel", "Jump to the new size."],
-  ["Sidebar scroll to the current page", "Placed at once, no glide."],
-  ["Library tiles", "Do not wake: the miniature stays still on hover and focus."],
-] as const
-
 // A small page frame: Previous and Next slide the page in from the side it
 // sits on, as the site's pages do; reduced motion fades it.
 function PageSlide() {
@@ -819,36 +750,31 @@ function ReducedMotionStage() {
   const [open, setOpen] = useState(false)
   const [range, setRange] = useState(ranges[1])
 
+  const { only } = useStage()
+
   // Replay: the Switch flips, the Select opens and closes, the highlight
   // moves twice and the page slides (PageSlide).
   useReplay(() => {
     const before = document.activeElement
+    if (only !== 1)
+      return schedule([
+        [0, () => (setOn((value) => !value), setRange(ranges[2]))],
+        [500, () => setRange(ranges[0])],
+        [1000, () => setRange(ranges[1])],
+      ])
     return schedule([
-      [0, () => (setOn((value) => !value), setRange(ranges[2]))],
-      [500, () => setRange(ranges[0])],
-      [1000, () => setRange(ranges[1])],
-      [300, () => setOpen(true)],
-      [1500, () => setOpen(false)],
-      [1900, () => before instanceof HTMLElement && before.focus({ preventScroll: true })],
+      [0, () => setOpen(true)],
+      [1200, () => setOpen(false)],
+      [1600, () => before instanceof HTMLElement && before.focus({ preventScroll: true })],
     ])
   })
 
   return (
     <>
-      <Row label="Three layers">
-        <dl className="grid w-full grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-6 text-sm">
-          {reducedLayers.map(([layer, what]) => (
-            <div key={layer} className="col-span-2 grid grid-cols-subgrid border-t border-border py-2 first:border-t-0">
-              <dt className="font-medium">{layer}</dt>
-              <dd className="text-muted-foreground">{what}</dd>
-            </div>
-          ))}
-        </dl>
-      </Row>
-      <Part label="Switch: squish, or a plain move">
+      <Part label="Switch">
         <Switch aria-label="Weather hold" checked={on} onCheckedChange={setOn} />
       </Part>
-      <Part label="Select: scales, or a fade">
+      <Part label="Select">
         <Select value={school} onValueChange={setSchool} open={open} onOpenChange={setOpen}>
           <SelectTrigger aria-label="School" className="w-48">
             <SelectValue />
@@ -862,7 +788,7 @@ function ReducedMotionStage() {
           </SelectContent>
         </Select>
       </Part>
-      <Part label="Moving highlight: glides, or jumps">
+      <Part label="Moving highlight">
         <ToggleGroup
           aria-label="Range"
           variant="outline"
@@ -878,21 +804,11 @@ function ReducedMotionStage() {
           ))}
         </ToggleGroup>
       </Part>
-      <Part label="Page slide: slides, or fades">
+      <Part label="Page slide">
         <div className="w-full">
           <PageSlide />
         </div>
       </Part>
-      <Row label="With Reduced motion on">
-        <dl className="grid w-full grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-6 text-sm">
-          {reducedRules.map(([thing, what]) => (
-            <div key={thing} className="col-span-2 grid grid-cols-subgrid border-t border-border py-2">
-              <dt className="font-medium">{thing}</dt>
-              <dd className="text-muted-foreground">{what}</dd>
-            </div>
-          ))}
-        </dl>
-      </Row>
     </>
   )
 }
@@ -900,7 +816,6 @@ function ReducedMotionStage() {
 export {
   path,
   playDrag,
-  CurvesStage,
   MovingHighlightStage,
   SpringsStage,
   GenieStage,

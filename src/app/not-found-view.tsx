@@ -2,19 +2,18 @@
 
 import Link from "next/link"
 
-import { PageName, useSiteSearch } from "@/app/site-shell"
+import { useOpenSearch } from "@/app/system/context"
 import { FileSearchIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 
 // Empty, centred on the panel: what happened in one line, then Search (the
-// one way to find anything) and the Catalogue. The top row's trail reads
+// one way to find anything) and the Catalogue.
 // "Page not found".
 function NotFoundView() {
-  const openSearch = useSiteSearch()
+  const openSearch = useOpenSearch()
   return (
     <div data-page-content className="flex flex-1 items-center justify-center py-16">
-      <PageName name="Page not found" />
       <Empty kind="no-results" size="page">
         <EmptyMedia variant="tile">
           <FileSearchIcon />
@@ -25,7 +24,7 @@ function NotFoundView() {
         </EmptyHeader>
         <EmptyContent className="flex-row justify-center gap-2">
           {openSearch && <Button onClick={openSearch}>Open Search</Button>}
-          <Button variant="secondary" nativeButton={false} render={<Link href="/catalogue" />}>
+          <Button variant="secondary" nativeButton={false} render={<Link href="/" />}>
             Open the Catalogue
           </Button>
         </EmptyContent>
