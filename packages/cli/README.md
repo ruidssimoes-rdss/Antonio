@@ -151,4 +151,4 @@ Each step says what it is doing. If one does not finish, the installer stops and
 
 Every piece, its code and the rules: https://www.antonio-ui.com
 
-Credits for the work António is built on: https://www.antonio-ui.com/credits
+Credits for the work António is built on: https://www.antonio-ui.com/get-started#licences

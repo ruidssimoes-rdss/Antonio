@@ -62,7 +62,7 @@ Other frameworks and bundlers are not supported. init checks every requirement f
 ${newApp}
 \`\`\`
 
-Full list: ${siteUrl}/get-started/install#requirements
+Full list: ${siteUrl}/get-started#requirements
 
 ## Install
 

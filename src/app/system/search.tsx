@@ -34,7 +34,7 @@ function score(thing: Found, typed: string[]) {
 }
 
 // Search over the page, in the middle of the window.
-function SearchPanel({ places, overviews, rows, onClose }: { places: Place[]; overviews: Thing[]; rows: CatalogueRow[]; onClose: () => void }) {
+function SearchPanel({ heads, places, overviews, rows, onClose }: { heads: Thing[]; places: Place[]; overviews: Thing[]; rows: CatalogueRow[]; onClose: () => void }) {
   const id = useId()
   const router = useRouter()
   const pathname = usePathname()
@@ -46,8 +46,8 @@ function SearchPanel({ places, overviews, rows, onClose }: { places: Place[]; ov
   // A group comes before what is in it, under the group it sits in itself.
   const everything = useMemo<Found[]>(() => {
     const parent = (href: string) => (/^\/(foundations\/|motion$)/.test(href) ? "Foundations" : href.startsWith("/catalogue/") ? "Catalogue" : "")
-    return [...overviews.map((thing) => ({ ...thing, place: parent(thing.href) })), ...places.flatMap(({ name, things }) => things.map((thing) => ({ ...thing, place: name })))]
-  }, [places, overviews])
+    return [...[...heads, ...overviews].map((thing) => ({ ...thing, place: parent(thing.href) })), ...places.flatMap(({ name, things }) => things.map((thing) => ({ ...thing, place: name })))]
+  }, [heads, places, overviews])
   const found = useMemo<Found[]>(() => {
     const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
     if (!words.length) return []

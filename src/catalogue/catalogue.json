@@ -82,7 +82,7 @@
     "reading-app/como-funciona",
     "reading-app/home",
     "site/blocks/compose",
-    "site/credits"
+    "site/get-started"
    ],
    "requiresTokens": [],
    "size": 847,
@@ -901,7 +901,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/blocks/compose",
-    "site/get-started/install",
+    "site/get-started",
     "site/library",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -1606,7 +1606,7 @@
     "site/canvas",
     "site/canvas/frame",
     "site/foundations",
-    "site/get-started/install",
+    "site/get-started",
     "site/library",
     "site/motion",
     "site/patterns/document-check",
@@ -5069,8 +5069,7 @@
     "reading-app/guia",
     "reading-app/home",
     "site/blocks/compose",
-    "site/credits",
-    "site/get-started/install",
+    "site/get-started",
     "site/patterns/overview",
     "site/patterns/sign-in"
    ],

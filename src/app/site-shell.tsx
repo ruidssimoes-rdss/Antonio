@@ -11,11 +11,11 @@ import type { CatalogueRow } from "@/catalogue"
 // which fill the window.
 const bare = (pathname: string) => /^\/(library|blocks|patterns)\/[^/]+\/(preview|phone)$/.test(pathname) || pathname === "/canvas" || pathname === "/canvas/frame"
 
-function SiteFrame({ places, overviews, search, children }: { places: Place[]; overviews: Thing[]; search: CatalogueRow[]; children: ReactNode }) {
+function SiteFrame({ heads, places, overviews, search, children }: { heads: Thing[]; places: Place[]; overviews: Thing[]; search: CatalogueRow[]; children: ReactNode }) {
   const pathname = usePathname()
   if (bare(pathname)) return children
   return (
-    <Frame places={places} overviews={overviews} rows={search}>
+    <Frame heads={heads} places={places} overviews={overviews} rows={search}>
       {children}
     </Frame>
   )

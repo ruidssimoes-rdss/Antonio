@@ -29,6 +29,11 @@ const nextConfig: NextConfig = {
     // The Changelog left the site: its old addresses open CHANGELOG.md in the repo.
     const changelog = "https://github.com/ruidssimoes-rdss/antonio/blob/main/CHANGELOG.md";
     return [
+      // The install guide and the credits are parts of Get started. What
+      // follows a # in the old address goes along.
+      { source: "/get-started/install", destination: "/get-started", permanent: true },
+      { source: "/get-started/install.md", destination: "/get-started.md", permanent: true },
+      { source: "/credits", destination: "/get-started#licences", permanent: true },
       { source: "/changelog", destination: changelog, permanent: false },
       { source: "/changelog.md", destination: changelog, permanent: false },
       ...["/library", "/blocks", "/catalogue"].map((source) => ({ source, destination: "/", permanent: false })),

@@ -7,7 +7,7 @@ import { items, isLive, jobs, packs } from "@/catalogue"
 // of its own at its address: a card for everything in it.
 
 type Thing = { href: string; name: string; kind: string; slug: string; synonyms: string[] }
-type Place = { href: string; name: string; section: "catalogue" | "foundations" | "patterns" | "docs"; things: Thing[] }
+type Place = { href: string; name: string; section: "catalogue" | "foundations" | "patterns" | "packs"; things: Thing[] }
 
 // The ready screens, after the pieces.
 const screens: [string, string][] = [
@@ -71,27 +71,21 @@ const places: Place[] = [
   { href: "/motion", name: "Motion", section: "foundations", things: pick("motion", all("motion")) },
   { href: "/patterns", name: "Patterns", section: "patterns", things: [...pick("pattern", all("pattern")), page("/patterns/rules", "Rules", "guidelines", "composition")] },
   {
-    href: "/docs",
-    name: "Docs",
-    section: "docs",
-    things: [
-      page("/", "Catalogue", "components", "home"),
-      page("/get-started", "Get started", "install", "setup"),
-      page("/get-started/install", "Install guide", "setup", "requirements", "commands"),
-      page("/credits", "Credits", "licence", "license", "open source"),
-      page("/canvas", "Canvas", "board", "layout"),
-    ],
-  },
-  {
     href: "/packs",
     name: "Packs",
-    section: "docs",
+    section: "packs",
     things: packs.filter(({ slug }) => slug !== "base").map(({ slug, name }) => ({ href: `/packs/${slug}`, name, kind: "pack", slug, synonyms: ["pack", "set"] })),
   },
 ]
 
 const lost = [...live.values()].filter((item) => item.kind !== "rule" && !placed.has(item.path))
 if (lost.length) throw new Error(`places: ${lost.map(({ slug }) => slug).join(", ")} has no place (src/app/system/places.ts)`)
+
+// The two pages in no group, at the head of the list.
+const heads: Thing[] = [
+  page("/", "Catalogue", "components", "home"),
+  page("/get-started", "Get started", "install", "setup", "requirements", "commands", "credits", "licence", "license", "open source"),
+]
 
 // The groups' own pages. Each finds the words of the item it is named after.
 const overviews: Thing[] = [
@@ -106,11 +100,11 @@ function neighbours(href: string) {
   const order = [
     ...(section === "foundations" ? [overviews[0]] : []),
     ...places.filter((place) => place.section === section).flatMap((place) => [{ href: place.href, name: place.name }, ...place.things]),
-  ].filter((thing) => thing.href !== "/canvas" && thing.href !== "/")
+  ]
   const at = order.findIndex((thing) => thing.href === href)
   const near = (thing: { href: string; name: string } | undefined) => thing && { href: thing.href, name: thing.name }
   return at < 0 ? {} : { previous: near(order[at - 1]), next: near(order[at + 1]) }
 }
 
-export { neighbours, overviews, places }
+export { heads, neighbours, overviews, places }
 export type { Place, Thing }

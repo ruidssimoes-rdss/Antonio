@@ -26,9 +26,7 @@ type Row = { href: string; name: string; things?: Thing[] }
 type Group = { href: string; name: string; rows: Row[] }
 
 function groupsOf(places: Place[]): Group[] {
-  const docs = places.find(({ name }) => name === "Docs")
   return [
-    { href: "/docs", name: "Docs", rows: docs?.things ?? [] },
     { href: "/foundations", name: "Foundations", rows: places.filter(({ section }) => section === "foundations") },
     ...places.filter(({ section }) => section === "catalogue").map(({ href, name, things }) => ({ href, name, rows: things })),
     ...places.filter(({ name }) => name === "Patterns" || name === "Packs").map(({ href, name, things }) => ({ href, name, rows: things })),
@@ -148,7 +146,7 @@ function GroupList({ href, name, rows, pathname, onGo }: Group & { pathname: str
   )
 }
 
-function Lists({ groups, pathname, onGo, className }: { groups: Group[]; pathname: string; onGo?: () => void; className?: string }) {
+function Lists({ heads, groups, pathname, onGo, className }: { heads: Thing[]; groups: Group[]; pathname: string; onGo?: () => void; className?: string }) {
   const box = useRef<HTMLElement>(null)
   // The page on screen is in view in the list.
   useEffect(() => {
@@ -160,9 +158,14 @@ function Lists({ groups, pathname, onGo, className }: { groups: Group[]; pathnam
   }, [pathname])
   return (
     <nav ref={box} aria-label="António" className={cn("relative flex min-h-0 flex-1 flex-col gap-3 site-side", className)}>
-      {groups.map((group, index) => (
+      <ul className="flex flex-col gap-0.5">
+        {heads.map((thing) => (
+          <Item key={thing.href} href={thing.href} name={thing.name} pathname={pathname} onGo={onGo} />
+        ))}
+      </ul>
+      {groups.map((group) => (
         <Fragment key={group.name}>
-          {index > 0 && <div aria-hidden="true" className="shrink-0 site-dots" />}
+          <div aria-hidden="true" className="shrink-0 site-dots" />
           <GroupList {...group} pathname={pathname} onGo={onGo} />
         </Fragment>
       ))}
@@ -181,9 +184,10 @@ function Brand({ onGo }: { onGo?: () => void }) {
 
 // Where the page is: its group, what it sits in there, and its own name, each
 // of them a way to its page.
-function trailOf(groups: Group[], pathname: string): { href: string; name: string }[] {
-  const catalogue = { href: "/", name: "Catalogue" }
-  if (pathname === "/") return [catalogue]
+function trailOf(heads: Thing[], groups: Group[], pathname: string): { href: string; name: string }[] {
+  const [catalogue] = heads
+  const head = heads.find(({ href }) => href === pathname)
+  if (head) return [head]
   for (const group of groups) {
     const start = [...(group.href.startsWith("/catalogue/") ? [catalogue] : []), { href: group.href, name: group.name }]
     if (group.href === pathname) return start
@@ -196,13 +200,13 @@ function trailOf(groups: Group[], pathname: string): { href: string; name: strin
   return [catalogue]
 }
 
-function Frame({ places, overviews, rows, children }: { places: Place[]; overviews: Thing[]; rows: CatalogueRow[]; children: ReactNode }) {
+function Frame({ heads, places, overviews, rows, children }: { heads: Thing[]; places: Place[]; overviews: Thing[]; rows: CatalogueRow[]; children: ReactNode }) {
   const pathname = usePathname()
   const [searching, setSearching] = useState(false)
   const [menu, setMenu] = useState(false)
   useSearchKey(setSearching)
   const groups = groupsOf(places)
-  const trail = trailOf(groups, pathname)
+  const trail = trailOf(heads, groups, pathname)
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-(--size-site-side) flex-col border-r border-border bg-background pt-4 lg:flex">
@@ -214,7 +218,7 @@ function Frame({ places, overviews, rows, children }: { places: Place[]; overvie
             </button>
           </Tip>
         </div>
-        <Lists groups={groups} pathname={pathname} className="mt-2 px-5 pt-6 pb-12" />
+        <Lists heads={heads} groups={groups} pathname={pathname} className="mt-2 px-5 pt-6 pb-12" />
       </aside>
       <header data-site-header="" className="fixed inset-x-0 top-0 z-30 flex h-16.25 items-center justify-between border-b border-border bg-background pr-3 pl-4 lg:left-(--size-site-side) lg:h-14.25 lg:px-5">
         <div className="lg:hidden">
@@ -268,11 +272,11 @@ function Frame({ places, overviews, rows, children }: { places: Place[]; overvie
                 Search
               </button>
             </div>
-            <Lists groups={groups} pathname={pathname} onGo={() => setMenu(false)} className="px-4 pb-12" />
+            <Lists heads={heads} groups={groups} pathname={pathname} onGo={() => setMenu(false)} className="px-4 pb-12" />
           </SheetContent>
         </Sheet>
       </header>
-      {searching && <SearchPanel places={places} overviews={overviews} rows={rows} onClose={() => setSearching(false)} />}
+      {searching && <SearchPanel places={places} heads={heads} overviews={overviews} rows={rows} onClose={() => setSearching(false)} />}
       <main className="w-full min-w-0 pt-15 lg:pl-(--size-site-side)">
         <SearchContext value={() => setSearching(true)}>
           <PageTransition key={pathname}>

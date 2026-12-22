@@ -1,6 +1,7 @@
 "use client"
 
 import type { ReactNode } from "react"
+import { cn } from "cn"
 
 import { useManager } from "@/app/get-started/commands"
 import { forManager } from "@/app/get-started/install"
@@ -14,6 +15,11 @@ const listBox = "divide-y divide-border rounded-xl bg-background shadow-xs inset
 
 function Rows({ children }: { children: ReactNode }) {
   return <ul className={listBox}>{children}</ul>
+}
+
+// The same box round something that is not rows.
+function Box({ className, children }: { className?: string; children: ReactNode }) {
+  return <div className={cn(listBox, className)}>{children}</div>
 }
 
 // What it is on the left, what it takes on the right.
@@ -38,4 +44,4 @@ function Command({ line }: { line: string }) {
   )
 }
 
-export { Command, listBox, Row, Rows }
+export { Box, Command, Row, Rows }

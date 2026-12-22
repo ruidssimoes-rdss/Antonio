@@ -40,4 +40,4 @@ Then open http://localhost:3000. Before a merge, `npm run check:merge` runs the 
 
 ## Credits and licence
 
-António is built on open source work, each piece under its own licence: see [CREDITS.md](CREDITS.md) or [/credits](https://www.antonio-ui.com/credits). António itself is under the [MIT licence](LICENSE).
+António is built on open source work, each piece under its own licence: see [CREDITS.md](CREDITS.md) or [Get started](https://www.antonio-ui.com/get-started#licences). António itself is under the [MIT licence](LICENSE).

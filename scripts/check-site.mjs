@@ -92,8 +92,6 @@ const pictures = {
   "pattern-list": "/patterns/list",
   rules: "/patterns/rules",
   "get-started": "/get-started",
-  install: "/get-started/install",
-  credits: "/credits",
 }
 
 // Pixels allowed to differ before a picture counts as changed, and how far a
@@ -328,7 +326,7 @@ async function frameChecks() {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme, reducedMotion: "reduce" })
     const page = await context.newPage()
     const look = colorScheme === "light" ? "Day" : "Night"
-    for (const path of ["/", "/library/button", "/foundations/colour", "/credits"]) {
+    for (const path of ["/", "/library/button", "/foundations/colour", "/get-started"]) {
       await page.goto(base + path, { waitUntil: "load" })
       await settle(page)
       for (const include of ["[data-site-header]", "aside"]) for (const problem of await axe(page, { runOnly: ["color-contrast"], include })) problems.push(`${path} (${look}): ${problem}`)
@@ -356,7 +354,7 @@ async function frameChecks() {
         .join(", ")
     )
   let first
-  for (const path of ["/", "/library/button", "/foundations/headings", "/motion/genie", "/patterns/rules", "/blocks/sign-in", "/packs/reading", "/get-started", "/credits"]) {
+  for (const path of ["/", "/library/button", "/foundations/headings", "/motion/genie", "/patterns/rules", "/blocks/sign-in", "/packs/reading", "/get-started"]) {
     await open(path)
     const found = await place()
     first ??= found
@@ -410,7 +408,7 @@ async function frameChecks() {
   await settle(page)
 
   // Names, the other words for them and US spelling.
-  const answers = { colour: "Colour", color: "Colour", foundations: "Foundations", border: "Lines", radius: "Corners", credits: "Credits", licence: "Credits", rules: "Rules", day: "Day and Night", "pick a date": "Date Picker" }
+  const answers = { colour: "Colour", color: "Colour", foundations: "Foundations", border: "Lines", radius: "Corners", credits: "Get started", licence: "Get started", rules: "Rules", day: "Day and Night", "pick a date": "Date Picker" }
   for (const [words, name] of Object.entries(answers)) {
     const found = await ask(words)
     if (found !== name) problems.push(`Search: "${words}" gives ${found || "nothing"} first, not ${name}`)

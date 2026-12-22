@@ -6,7 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import { isLive, items, row } from "@/catalogue"
 import { PageNavMark } from "@/app/page-transition"
 import { SiteFrame } from "@/app/site-shell"
-import { overviews, places } from "@/app/system/places"
+import { heads, overviews, places } from "@/app/system/places"
 import "./globals.css"
 
 // Inter served from the site itself: the variable Latin file keeps its
@@ -50,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           <TooltipProvider>
             <PageNavMark />
-            <SiteFrame places={places} overviews={overviews} search={searchRows}>
+            <SiteFrame heads={heads} places={places} overviews={overviews} search={searchRows}>
               {children}
             </SiteFrame>
           </TooltipProvider>

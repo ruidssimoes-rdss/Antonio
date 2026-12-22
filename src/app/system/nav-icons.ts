@@ -2,7 +2,6 @@ import type { ComponentType, SVGProps } from "react"
 
 import {
   AiSparkleFilledIcon,
-  AwardIcon,
   BarChartIcon,
   BookOpenIcon,
   CircleCheckIcon,
@@ -23,7 +22,6 @@ import {
   SchoolIcon,
   SettingsIcon,
   StarIcon,
-  TerminalIcon,
   TypeIcon,
   WalletIcon,
   WavesIcon,
@@ -73,9 +71,6 @@ const navIcons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   ...pieceIcons,
   "/": GridViewIcon,
   "/get-started": PlayIcon,
-  "/get-started/install": TerminalIcon,
-  "/credits": AwardIcon,
-  "/canvas": LayersIcon,
   "/foundations/colour": PaletteIcon,
   "/foundations/type": TypeIcon,
   "/foundations/space": MaximizeIcon,

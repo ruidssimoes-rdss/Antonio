@@ -590,8 +590,8 @@ async function typeErrors() {
 
 // What António needs, checked all at once before anything is written, so
 // an app that misses two things hears about both in one run. The same list
-// as the Requirements on the site (get-started/install#requirements).
-const requirementsUrl = `${site}/get-started/install#requirements`
+// as the Requirements on the site (get-started#requirements).
+const requirementsUrl = `${site}/get-started#requirements`
 
 function versionAtLeast(version, [major, minor = 0]) {
   const [a, b] = String(version).split(".").map(Number)
