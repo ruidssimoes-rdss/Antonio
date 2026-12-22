@@ -82,7 +82,7 @@ function Search({ places, rows, open, onOpenChange, triggerClass }: { places: Pl
   )
 }
 
-function Drop({ places, rows, onClose }: { places: Place[]; rows: CatalogueRow[]; onClose: (refocus: boolean) => void }) {
+function Drop({ places, rows, onClose, className = "absolute inset-x-2.5 top-full mt-2 wide:inset-x-0" }: { places: Place[]; rows: CatalogueRow[]; onClose: (refocus: boolean) => void; className?: string }) {
   const id = useId()
   const router = useRouter()
   const pathname = usePathname()
@@ -152,7 +152,7 @@ function Drop({ places, rows, onClose }: { places: Place[]; rows: CatalogueRow[]
       role="dialog"
       aria-label="Search"
       onKeyDown={onKeys}
-      className="absolute inset-x-2.5 top-full z-50 mt-2 flex max-h-[min(--spacing(140),70dvh)] flex-col overflow-hidden site-menu bg-popover text-sm text-popover-foreground shadow-paper wide:inset-x-0 duration-quick ease-drum animate-in fade-in-0 slide-in-from-top-1 motion-reduce:animate-none"
+      className={cn("z-50 flex max-h-[min(--spacing(140),70dvh)] flex-col overflow-hidden site-menu bg-popover text-sm text-popover-foreground shadow-paper duration-quick ease-drum animate-in fade-in-0 slide-in-from-top-1 motion-reduce:animate-none", className)}
     >
       <input
         ref={input}
@@ -192,4 +192,22 @@ function Drop({ places, rows, onClose }: { places: Place[]; rows: CatalogueRow[]
   )
 }
 
-export { Search }
+// Cmd K opens it from anywhere, and closes it again.
+function useSearchKey(setOpen: (change: (open: boolean) => boolean) => void) {
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey) || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      setOpen((open) => !open)
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [setOpen])
+}
+
+// Search over the page, in the middle of the window.
+function SearchPanel(props: { places: Place[]; rows: CatalogueRow[]; onClose: () => void }) {
+  return <Drop {...props} className="fixed inset-x-4 top-4 mx-auto max-w-140 md:top-24" />
+}
+
+export { Search, SearchPanel, useSearchKey }

@@ -7,6 +7,7 @@ import { Bars, sectionOf } from "@/app/system/bars"
 import { SystemContext } from "@/app/system/context"
 import { DocsIndex, IndexColumns } from "@/app/system/index-columns"
 import { PatternTiles } from "@/app/system/pattern-tiles"
+import { Frame } from "@/app/system/frame"
 import type { Place } from "@/app/system/places"
 import type { CatalogueRow } from "@/catalogue"
 
@@ -36,6 +37,14 @@ function SiteFrame({ places, search, children }: { places: Place[]; search: Cata
   const wall = pathname === "/" || pathname.startsWith("/packs/")
   const docs = known && section === "docs"
   const framed = known && !wall && !docs
+  if (pathname === "/" || (known && pathname.startsWith("/library/")))
+    return (
+      <SystemContext.Provider value={system}>
+        <Frame places={places} rows={search}>
+          {children}
+        </Frame>
+      </SystemContext.Provider>
+    )
   return (
     <SystemContext.Provider value={system}>
       <Bars places={places} rows={search} searching={searching} onSearch={setSearching} />

@@ -1,8 +1,6 @@
 import type { ReactNode } from "react"
-import { cn } from "cn"
 
-import { RowBody } from "../stage"
-import { RowAnchor } from "./row-anchor"
+import { RowFrame } from "./row-frame"
 
 // A demo row. On a page's stage (inside data-demo-stage), a tile: a 1px
 // border, corners 12, padding 16; the demo's name at its top left in the
@@ -35,33 +33,10 @@ function Row({
   alsoAt?: string[]
   children: ReactNode
 }) {
-  const plain = label?.replace(/^[A-Z] (?=[A-Z])/, "")
   return (
-    <div id={id} data-slot="demo-row" className={cn("flex flex-col gap-3", tile)}>
-      {id && <RowAnchor id={id} at={anchorAt} />}
-      {id && alsoAt.map((hash) => <RowAnchor key={hash} id={id} at={anchorAt} hash={hash} />)}
-      {label !== undefined && (
-        <p className="text-[length:var(--text-lead)] leading-(--text-lead--line-height) tracking-(--text-lead--letter-spacing) font-medium text-foreground in-data-[demo-stage]:truncate in-data-[demo-stage]:text-xs in-data-[demo-stage]:font-normal in-data-[demo-stage]:text-muted-foreground">
-          {plain === label ? (
-            label
-          ) : (
-            <>
-              <span className="in-data-[demo-stage]:hidden">{label}</span>
-              <span className="hidden in-data-[demo-stage]:inline">{plain}</span>
-            </>
-          )}
-        </p>
-      )}
-      <RowBody
-        className={cn(
-          label === undefined
-            ? "flex flex-col in-data-[demo-stage]:mx-auto in-data-[demo-stage]:w-full in-data-[demo-stage]:max-w-(--demo-width)"
-            : "flex flex-wrap items-start gap-3 in-data-[demo-stage]:mx-auto in-data-[demo-stage]:w-full in-data-[demo-stage]:max-w-(--demo-width) in-data-[demo-stage]:min-w-0 in-data-[demo-stage]:justify-center-safe in-data-[demo-stage]:pt-8 in-data-[demo-stage]:pb-10"
-        )}
-      >
-        {children}
-      </RowBody>
-    </div>
+    <RowFrame label={label} id={id} anchorAt={anchorAt} alsoAt={alsoAt} className={tile}>
+      {children}
+    </RowFrame>
   )
 }
 

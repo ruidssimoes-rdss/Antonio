@@ -26,6 +26,8 @@
   :root,
   .light {
     --site-ground: var(--antonio-150);
+    --site-fabric: var(--antonio-100, var(--antonio-150));
+    --site-grain: 0.16;
     --site-tile: var(--card);
     --site-tile-on: var(--antonio-250);
     --site-bar: color-mix(in srgb, var(--antonio-990) 4%, transparent);
@@ -39,6 +41,8 @@
 
   .dark {
     --site-ground: var(--background);
+    --site-fabric: var(--background);
+    --site-grain: 0.13;
     --site-tile: var(--card);
     --site-tile-on: var(--antonio-875);
     --site-bar: color-mix(in srgb, var(--antonio-50) 4%, transparent);
@@ -134,4 +138,71 @@
 /* The paper a prompt opens in. */
 @utility site-paper {
   width: min(380px, calc(100vw - 20px)) !important;
+}
+
+/* The frame's own type: size and line together, one step per job. */
+@theme inline static {
+  --font-weight-strong: 600;
+  --size-site-side: 248px;
+}
+@utility site-xs {
+  font-size: 12px;
+  line-height: 18px;
+}
+@utility site-sm {
+  font-size: 14px;
+  line-height: 20px;
+}
+@utility site-md {
+  font-size: 16px;
+  line-height: 24px;
+}
+@utility site-lg {
+  font-size: 18px;
+  line-height: 28px;
+}
+@utility site-xl {
+  font-size: 20px;
+  line-height: 30px;
+}
+@utility site-title {
+  font-size: 20px;
+  line-height: 30px;
+  @media (width >= 48rem) {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+
+/* The dotted rule between two parts: a 2px dot every 6. */
+@utility site-dots {
+  height: 2px;
+  background: radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 1px) 0 0 / 6px 2px repeat-x;
+}
+
+/* Fabric: one tone with the grain woven over it, flat from edge
+   to edge. Every preview lies on it. */
+@utility site-fabric {
+  position: relative;
+  isolation: isolate;
+  background: var(--site-fabric);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--site-grain);
+    mix-blend-mode: var(--cloth-grain-blend);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* The side list fades out at its foot and scrolls without a bar. */
+@utility site-side {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to top, transparent, black 32px);
 }
