@@ -26,7 +26,7 @@
   :root,
   .light {
     --site-ground: var(--antonio-150);
-    --site-fabric: var(--antonio-100, var(--antonio-150));
+    --site-fabric: var(--background);
     --site-grain: 0.16;
     --site-tile: var(--card);
     --site-tile-on: var(--antonio-250);

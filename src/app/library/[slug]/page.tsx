@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { add, pieceItem } from "@/app/get-started/install"
-import { buildPrompt } from "@/app/library/prompt"
 import { sourceFiles } from "@/app/system/files"
 import { Example } from "@/app/system/example"
 import { PiecePage } from "@/app/system/piece-page"
@@ -30,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/library/[slug]">)
 export default async function Page({ params }: PageProps<"/library/[slug]">) {
   const piece = getPiece((await params).slug)
   if (!piece) notFound()
-  const { slug, name, Demo, code, use } = piece
+  const { slug, name, Demo, code } = piece
   const item = pieceItem(piece)
   const at = order.findIndex((thing) => thing.slug === slug)
   return (
@@ -40,7 +39,6 @@ export default async function Page({ params }: PageProps<"/library/[slug]">) {
       code={code}
       files={sourceFiles(item)}
       command={add([item])}
-      prompt={buildPrompt({ name, use, code })}
       examples={examples[slug]?.examples ?? [{ name: "", code }]}
       components={importedComponents(code)
         .filter(({ file }) => file === item)

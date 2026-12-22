@@ -35,10 +35,10 @@ function Near({ children }: { children: ReactNode }) {
 function Overview({ groups }: { groups: { name: string; cards: Card[] }[] }) {
   return (
     <div className="mx-auto max-w-376">
-      <h1 className="site-title font-strong">Catalogue</h1>
-      {groups.map(({ name, cards }) => (
+      <h1 className="sr-only">Catalogue</h1>
+      {groups.map(({ name, cards }, index) => (
         <Fragment key={name}>
-          <Rule />
+          {index > 0 && <Rule />}
           <section aria-labelledby={name.toLowerCase()}>
             <h2 id={name.toLowerCase()} className="scroll-mt-24 site-md font-strong">
               {name}

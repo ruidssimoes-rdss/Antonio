@@ -5,9 +5,7 @@ import { useEffect, useState, type ReactNode } from "react"
 import { cn } from "cn"
 
 import type { PropsComponent } from "@/app/library/props"
-import { ArrowLeftIcon, ArrowRightIcon, ChevronDownIcon, ListViewIcon } from "@/components/icons"
-import { useCopied } from "@/components/ui/copy-button"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { ArrowLeftIcon, ArrowRightIcon, ListViewIcon } from "@/components/icons"
 
 import { anchor, CodeBlock, CopyIt, Examples, focus, type ExampleCode } from "./example"
 import { Tip } from "./tip"
@@ -19,25 +17,6 @@ type Neighbour = { href: string; name: string } | undefined
 type SourceFile = { path: string; content: string }
 
 const raised = "bg-background shadow-xs inset-ring inset-ring-control-edge transition-colors duration-quick ease-even hover:bg-muted"
-
-function CopyMenu({ copies }: { copies: { label: string; value: string }[] }) {
-  const { copied, copy } = useCopied()
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger className={cn("site-sm flex items-center gap-1 rounded-md py-1 pr-1.5 pl-2 font-strong text-muted-foreground transition-colors duration-quick ease-even hover:bg-muted data-popup-open:bg-muted", focus)}>
-        {copied ? "Copied" : "Copy"}
-        <ChevronDownIcon className="size-4 text-quiet-foreground" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-44">
-        {copies.map(({ label, value }) => (
-          <DropdownMenuItem key={label} onClick={() => void copy(value)}>
-            {label}
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
-}
 
 function Step({ to, label, children }: { to: Neighbour; label: string; children: ReactNode }) {
   if (!to) return null
@@ -57,7 +36,7 @@ function Install({ command, files }: { command: string; files: SourceFile[] }) {
   const [by, setBy] = useState<"cli" | "manual">("cli")
   return (
     <>
-      <div role="group" aria-label="Install with" className="mt-8 flex gap-3 border-b border-border">
+      <div role="group" aria-label="Install with" className="flex gap-3 border-b border-border">
         {(["cli", "manual"] as const).map((each) => (
           <button
             key={each}
@@ -177,7 +156,6 @@ function OnThisPage({ parts }: { parts: { id: string; name: string }[] }) {
 function PiecePage({
   name,
   code,
-  prompt,
   command,
   files,
   examples,
@@ -188,7 +166,6 @@ function PiecePage({
 }: {
   name: string
   code: string
-  prompt: string
   command: string
   files: SourceFile[]
   examples: ExampleCode[]
@@ -215,13 +192,6 @@ function PiecePage({
         <header className="mb-10 flex items-start justify-between gap-2">
           <h1 className="site-title font-strong">{name}</h1>
           <div className="mt-0.75 flex shrink-0 items-center gap-2">
-            <CopyMenu
-              copies={[
-                { label: "Code", value: code },
-                { label: "Prompt", value: prompt },
-                { label: "Command", value: command },
-              ]}
-            />
             <Step to={previous} label="Previous">
               <ArrowLeftIcon />
             </Step>
@@ -234,7 +204,7 @@ function PiecePage({
           <Examples.Provider value={{ ...value, part: "first" }}>{children}</Examples.Provider>
         </div>
         <Rule />
-        <h2 id="installation" className={heading}>
+        <h2 id="installation" className="sr-only">
           Installation
         </h2>
         <Install command={command} files={files} />

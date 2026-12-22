@@ -67,8 +67,9 @@ function Example({ name, id, children }: { name?: string; id?: string; children:
   return (
     <section id={id ?? anchor(shown)} data-example="" className={cn("my-8 min-w-0 scroll-mt-24", part === "first" && "mt-0")}>
       <div className="flex flex-col gap-3 md:h-9 md:flex-row md:items-center md:justify-between">
-        <h3 className="site-md truncate font-strong">{shown}</h3>
-        <div className="flex items-center justify-between gap-3">
+        {/* The first example stands right under the page's name: its own is only read out. */}
+        <h3 className={part === "first" ? "sr-only" : "site-md truncate font-strong"}>{shown}</h3>
+        <div className="flex items-center justify-between gap-3 md:ml-auto">
           <div className="flex items-center">
             <Tip label={night ? "Day" : "Night"}>
               <button type="button" aria-label={night ? `Show ${shown} in Day` : `Show ${shown} in Night`} className={iconButton} onClick={() => setFlipped(!flipped)}>
