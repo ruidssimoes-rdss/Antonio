@@ -7,7 +7,7 @@ import { cn } from "cn"
 import type { PropsComponent } from "@/app/library/props"
 import { ArrowLeftIcon, ArrowRightIcon, ListViewIcon } from "@/components/icons"
 
-import { anchor, CodeBlock, CopyIt, Examples, focus, type ExampleCode } from "./example"
+import { anchor, CodeBlock, CopyIt, Examples, focus, Switcher, type ExampleCode } from "./example"
 import { Tip } from "./tip"
 
 // A piece's page, top to bottom: its name, the first example, how to install
@@ -36,41 +36,20 @@ function Install({ command, files }: { command: string; files: SourceFile[] }) {
   const [by, setBy] = useState<"cli" | "manual">("cli")
   return (
     <>
-      <div role="group" aria-label="Install with" className="flex gap-3 border-b border-border">
-        {(["cli", "manual"] as const).map((each) => (
-          <button
-            key={each}
-            type="button"
-            aria-pressed={by === each}
-            onClick={() => setBy(each)}
-            className={cn("site-sm -mb-px border-b-2 border-transparent px-1 pb-2.5 font-strong text-muted-foreground transition-colors duration-quick ease-even hover:text-foreground aria-pressed:border-foreground aria-pressed:text-foreground", focus)}
-          >
-            {each === "cli" ? "CLI" : "Manual"}
-          </button>
-        ))}
+      <div className="flex h-9 items-center justify-between gap-3 md:justify-end">
+        <CopyIt value={by === "cli" ? command : files.map(({ content }) => content).join("\n\n")} label={by === "cli" ? "Copy the command" : "Copy the code"} />
+        <Switcher label="Install with" options={{ cli: "CLI", manual: "Manual" }} value={by} onValue={setBy} />
       </div>
       {by === "cli" ? (
-        <Copyable value={command} />
+        <CodeBlock className="mt-3">{command}</CodeBlock>
       ) : (
         files.map(({ path, content }) => (
-          <div key={path} className="mt-8">
-            <h3 className="site-sm font-mono text-muted-foreground">{path}</h3>
-            <Copyable value={content} className="mt-3 *:first:h-120" />
-          </div>
+          <CodeBlock key={path} className="mt-3 h-120">
+            {files.length > 1 ? `// ${path}\n\n${content}` : content}
+          </CodeBlock>
         ))
       )}
     </>
-  )
-}
-
-function Copyable({ value, className = "mt-8" }: { value: string; className?: string }) {
-  return (
-    <div className={cn("relative", className)}>
-      <CodeBlock>{value}</CodeBlock>
-      <div className="absolute top-6 right-6 rounded-md bg-background">
-        <CopyIt value={value} />
-      </div>
-    </div>
   )
 }
 

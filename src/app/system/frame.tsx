@@ -2,54 +2,23 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Fragment, useEffect, useRef, useState, type ComponentType, type ReactNode, type SVGProps } from "react"
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react"
 import { cn } from "cn"
 
 import { AntonioMark } from "@/components/antonio-mark"
-import {
-  AwardIcon,
-  ChevronDownIcon,
-  ChevronRightIcon,
-  ChevronUpIcon,
-  CircleDotIcon,
-  CloseIcon,
-  GridViewIcon,
-  LayersIcon,
-  MaximizeIcon,
-  MenuIcon,
-  PaletteIcon,
-  PlayIcon,
-  SearchIcon,
-  StarIcon,
-  TerminalIcon,
-  TypeIcon,
-  WavesIcon,
-} from "@/components/icons"
+import { ChevronDownIcon, ChevronRightIcon, ChevronUpIcon, CloseIcon, MenuIcon, SearchIcon } from "@/components/icons"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import type { CatalogueRow } from "@/catalogue"
 
 import { focus, iconButton } from "./example"
+import { navIcons } from "./nav-icons"
 import type { Place, Thing } from "./places"
 import { SearchPanel, useSearchKey } from "./search"
 import { Tip } from "./tip"
 
 // The frame of every page: the list of everything down the left, a bar along
 // the top with where you are, and the page beside them.
-
-const icons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
-  Catalogue: GridViewIcon,
-  "Get started": PlayIcon,
-  "Install guide": TerminalIcon,
-  Credits: AwardIcon,
-  Canvas: LayersIcon,
-  Colour: PaletteIcon,
-  Type: TypeIcon,
-  Space: MaximizeIcon,
-  States: CircleDotIcon,
-  Icons: StarIcon,
-  Motion: WavesIcon,
-}
 
 type Row = { href: string; name: string } | { name: string; things: Thing[] }
 type Group = { name: string; rows: Row[] }
@@ -70,7 +39,7 @@ const row = cn(
 )
 
 function Item({ href, name, pathname, onGo, inner = false }: { href: string; name: string; pathname: string; onGo?: () => void; inner?: boolean }) {
-  const Icon = inner ? undefined : icons[name]
+  const Icon = navIcons[href]
   return (
     <li>
       <Link href={href} onClick={onGo} aria-current={pathname === href ? "page" : undefined} className={cn(row, inner && "pl-8 lg:pl-7.5")}>
@@ -84,7 +53,7 @@ function Item({ href, name, pathname, onGo, inner = false }: { href: string; nam
 // A row that opens onto more rows.
 function Branch({ name, things, pathname, onGo }: { name: string; things: Thing[]; pathname: string; onGo?: () => void }) {
   const [open, setOpen] = useState(() => things.some(({ href }) => href === pathname))
-  const Icon = icons[name]
+  const Icon = navIcons[name]
   const Chevron = open ? ChevronUpIcon : ChevronDownIcon
   return (
     <li>

@@ -50,6 +50,19 @@ function CodeBlock({ children, className }: { children: string; className?: stri
 const tab =
   "site-sm relative rounded-lg px-3 py-2 font-strong text-muted-foreground transition-colors duration-quick ease-even hover:text-foreground aria-pressed:z-10 aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-xs aria-pressed:inset-ring aria-pressed:inset-ring-control-edge"
 
+// The one switcher of a piece's page: what the box under it shows.
+function Switcher<Value extends string>({ label, options, value, onValue }: { label: string; options: Record<Value, string>; value: Value; onValue: (value: Value) => void }) {
+  return (
+    <div role="group" aria-label={label} className="flex rounded-lg bg-muted inset-ring inset-ring-border max-md:order-first">
+      {(Object.keys(options) as Value[]).map((each) => (
+        <button key={each} type="button" aria-pressed={value === each} onClick={() => onValue(each)} className={cn(tab, focus)}>
+          {options[each]}
+        </button>
+      ))}
+    </div>
+  )
+}
+
 function Example({ name, id, children }: { name?: string; id?: string; children: ReactNode }) {
   const examples = useContext(Examples)
   const { resolvedTheme } = useTheme()
@@ -78,13 +91,7 @@ function Example({ name, id, children }: { name?: string; id?: string; children:
             </Tip>
             <CopyIt value={code} label="Copy the code" />
           </div>
-          <div role="group" aria-label={`Show ${shown} as`} className="flex rounded-lg bg-muted inset-ring inset-ring-border max-md:order-first">
-            {(["preview", "code"] as const).map((each) => (
-              <button key={each} type="button" aria-pressed={view === each} onClick={() => setView(each)} className={cn(tab, focus)}>
-                {each === "preview" ? "Preview" : "Code"}
-              </button>
-            ))}
-          </div>
+          <Switcher label={`Show ${shown} as`} options={{ preview: "Preview", code: "Code" }} value={view} onValue={setView} />
         </div>
       </div>
       {view === "code" ? (
@@ -107,5 +114,5 @@ function Example({ name, id, children }: { name?: string; id?: string; children:
   )
 }
 
-export { anchor, CodeBlock, CopyIt, Example, Examples, focus, iconButton }
+export { anchor, CodeBlock, CopyIt, Example, Examples, focus, iconButton, Switcher }
 export type { ExampleCode }
