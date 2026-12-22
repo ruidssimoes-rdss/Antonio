@@ -10,11 +10,15 @@ import { PieceMini } from "@/app/library/miniatures"
 import { Rule } from "./detail"
 import { focus } from "./example"
 import { Fit } from "./fit"
+import { navIcons } from "./nav-icons"
 
 // A card: a thin edge around its picture and its name.
 const card = "relative rounded-xl p-1 pb-0 inset-ring inset-ring-border"
 
-type Card = { href: string; name: string; kind: string; slug: string }
+// Its picture is the piece or the screen it is about, what it is given, or
+// its own icon. An empty state sits in the middle of its screen, so it shows
+// the whole of it.
+type Card = { href: string; name: string; kind: string; slug: string; state?: string; picture?: ReactNode }
 
 // A card's piece runs only near the window.
 function Near({ children }: { children: ReactNode }) {
@@ -34,27 +38,31 @@ function Near({ children }: { children: ReactNode }) {
   )
 }
 
+function Picture({ href, kind, slug, state, picture }: Card) {
+  const Icon = navIcons[href]
+  if (kind === "block") return <BlockMiniature cover={slug !== "empty-states"} fit={slug === "empty-states"} slug={slug} state={state} />
+  if (kind === "piece" || picture) return <Fit>{picture ?? <PieceMini slug={slug} />}</Fit>
+  return <div className="flex size-full items-center justify-center">{Icon && <Icon className="size-6" />}</div>
+}
+
 // Equal cards, the piece on fabric and its name under it.
 function Cards({ cards, className }: { cards: Card[]; className?: string }) {
   return (
     <ul className={cn("grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4", className)}>
-      {cards.map(({ href, name, kind, slug }) => (
+      {cards.map((each) => {
+        const { href, name } = each
+        return (
         <li key={href} className={cn(card, "transition-shadow duration-quick ease-even hover:inset-ring-control-edge")}>
           <div className="aspect-48/25 rounded-lg inset-ring inset-ring-border site-fabric">
             <Near>
-              {kind === "piece" ? (
-                <Fit>
-                  <PieceMini slug={slug} />
-                </Fit>
-              ) : (
-                <BlockMiniature cover slug={slug} />
-              )}
+              <Picture {...each} />
             </Near>
           </div>
           <p className="truncate px-3 py-3 site-xs font-strong">{name}</p>
           <Link href={href} aria-label={name} className={cn("absolute inset-0 rounded-[inherit]", focus)} />
         </li>
-      ))}
+        )
+      })}
     </ul>
   )
 }
@@ -69,7 +77,9 @@ function Overview({ groups }: { groups: { name: string; cards: Card[] }[] }) {
           {index > 0 && <Rule />}
           <section aria-labelledby={name.toLowerCase()}>
             <h2 id={name.toLowerCase()} className="scroll-mt-24 site-md font-strong">
-              {name}
+              <Link href={`/catalogue/${name.toLowerCase()}`} className={cn("rounded-sm", focus)}>
+                {name}
+              </Link>
             </h2>
             <Cards cards={cards} className="mt-6 2xl:grid-cols-5" />
           </section>

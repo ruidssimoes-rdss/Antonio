@@ -4,18 +4,18 @@ import { usePathname } from "next/navigation"
 import type { ReactNode } from "react"
 
 import { Frame } from "@/app/system/frame"
-import type { Place } from "@/app/system/places"
+import type { Place, Thing } from "@/app/system/places"
 import type { CatalogueRow } from "@/catalogue"
 
 // Every page stands in the one frame, but the bare previews and the Canvas,
 // which fill the window.
 const bare = (pathname: string) => /^\/(library|blocks|patterns)\/[^/]+\/(preview|phone)$/.test(pathname) || pathname === "/canvas" || pathname === "/canvas/frame"
 
-function SiteFrame({ places, search, children }: { places: Place[]; search: CatalogueRow[]; children: ReactNode }) {
+function SiteFrame({ places, overviews, search, children }: { places: Place[]; overviews: Thing[]; search: CatalogueRow[]; children: ReactNode }) {
   const pathname = usePathname()
   if (bare(pathname)) return children
   return (
-    <Frame places={places} rows={search}>
+    <Frame places={places} overviews={overviews} rows={search}>
       {children}
     </Frame>
   )

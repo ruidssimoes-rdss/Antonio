@@ -36,6 +36,7 @@
 - Every row of the list has its own icon, in the colour of its name on hover and on the current page: nav-icons.ts by hand, piece-icons.ts by its script.
 - Icons are António's own drawings, one tone. Their sources are the SVGs in icons/kit and icons/site, built by npm run icons:build. No outside icon set, ever. The Icons page in Foundations shows every one of them.
 - Under 1024px the list becomes a menu behind one button, and every control is 44px under a finger. A table of words stands its cells one under another.
+- Every heading of the list has its own page (overview-page.tsx): a card for each thing in it, showing the thing itself. The name opens the page and the list under it, the arrow only folds the list, and every step of the trail along the top is a link.
 - places.ts says where everything lives: the list, Search, the bar and previous and next read it, and a live item with no place stops the build. A new piece goes under its job by itself; a new block is added to a group there.
 - A piece shows at its real size. A demo is a set of named examples; scripts/examples.mjs reads the code of each from the demo itself, so what is shown and what is copied are the same.
 - Names only: no taglines, no lead under a title, no captions. Controls are icons with tooltips.

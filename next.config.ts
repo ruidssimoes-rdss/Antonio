@@ -31,10 +31,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/changelog", destination: changelog, permanent: false },
       { source: "/changelog.md", destination: changelog, permanent: false },
-      ...["/library", "/blocks", "/catalogue", "/packs"].map((source) => ({ source, destination: "/", permanent: false })),
-      { source: "/foundations", destination: "/foundations/colour", permanent: false },
-      { source: "/motion", destination: "/motion/principles", permanent: false },
-      { source: "/patterns", destination: "/patterns/list", permanent: false },
+      ...["/library", "/blocks", "/catalogue"].map((source) => ({ source, destination: "/", permanent: false })),
       ...pairs.flatMap(([source, destination]) => [
         { source, destination, permanent: true },
         { source: `${source}.md`, destination: `${destination}.md`, permanent: true },

@@ -3,10 +3,11 @@ import { items, isLive, jobs, packs } from "@/catalogue"
 // Where everything in António lives. Each section is an index in two steps:
 // a group, then what is in it. The index, Search and the bars read this one
 // list. Every live item has exactly one place: a new one with no place stops
-// the build, by name.
+// the build, by name. Every group, and Foundations over its groups, has a page
+// of its own at its address: a card for everything in it.
 
 type Thing = { href: string; name: string; kind: string; slug: string; synonyms: string[] }
-type Place = { name: string; section: "catalogue" | "foundations" | "patterns" | "docs"; things: Thing[] }
+type Place = { href: string; name: string; section: "catalogue" | "foundations" | "patterns" | "docs"; things: Thing[] }
 
 // The ready screens, after the pieces.
 const screens: [string, string][] = [
@@ -33,6 +34,9 @@ const page = (href: string, name: string, ...synonyms: string[]): Thing => ({ hr
 // A part of a foundation, at an address under it.
 const part = (href: string, name: string, ...synonyms: string[]) => page(`/foundations/${href}`, name, ...synonyms)
 
+// The first page of a foundation whose own address is its group's page.
+const first = (slug: string, address: string, name: string, ...synonyms: string[]): Thing => ({ ...pick("foundation", slug)[0], href: `/foundations/${address}`, name, synonyms })
+
 const piecesOf = (job: string) =>
   [...live.values()]
     .filter((item) => item.kind === "piece" && item.job === job)
@@ -43,13 +47,14 @@ const piecesOf = (job: string) =>
 const all = (kind: string) => [...live.values()].filter((item) => item.kind === kind).map(({ slug }) => slug).join(" ")
 
 const places: Place[] = [
-  ...jobs.map((job): Place => ({ name: job, section: "catalogue", things: pick("piece", piecesOf(job)) })),
-  ...screens.map(([name, slugs]): Place => ({ name, section: "catalogue", things: pick("block", slugs) })),
+  ...jobs.map((job): Place => ({ href: `/catalogue/${job.toLowerCase()}`, name: job, section: "catalogue", things: pick("piece", piecesOf(job)) })),
+  ...screens.map(([name, slugs]): Place => ({ href: `/catalogue/${name.toLowerCase()}`, name, section: "catalogue", things: pick("block", slugs) })),
   {
+    href: "/foundations/colour",
     name: "Colour",
     section: "foundations",
     things: [
-      { ...pick("foundation", "colour")[0], name: "Surfaces" },
+      first("colour", "colour/surfaces", "Surfaces", "background"),
       part("colour/text", "Text"),
       part("colour/lines", "Lines", "border", "edge"),
       part("colour/actions", "Actions", "primary", "secondary"),
@@ -59,16 +64,18 @@ const places: Place[] = [
       ...pick("foundation", "day-and-night"),
     ],
   },
-  { name: "Type", section: "foundations", things: pick("foundation", "faces text headings figures code") },
-  { name: "Space", section: "foundations", things: [...pick("foundation", "size spacing corners layout"), { ...pick("foundation", "surfaces")[0], name: "Depth" }] },
-  { name: "States", section: "foundations", things: pick("foundation", "states selection focus") },
-  { name: "Icons", section: "foundations", things: [{ ...pick("foundation", "icons")[0], name: "Icon set" }, part("icons/sizes", "Icon sizes")] },
-  { name: "Motion", section: "foundations", things: pick("motion", all("motion")) },
-  { name: "Patterns", section: "patterns", things: [...pick("pattern", all("pattern")), page("/patterns/rules", "Rules", "guidelines", "composition")] },
+  { href: "/foundations/type", name: "Type", section: "foundations", things: pick("foundation", "faces text headings figures code") },
+  { href: "/foundations/space", name: "Space", section: "foundations", things: [...pick("foundation", "size spacing corners layout"), { ...pick("foundation", "surfaces")[0], name: "Depth" }] },
+  { href: "/foundations/states", name: "States", section: "foundations", things: [first("states", "states/states", "States", "hover", "pressed", "disabled"), ...pick("foundation", "selection focus")] },
+  { href: "/foundations/icons", name: "Icons", section: "foundations", things: [first("icons", "icons/set", "Icon set"), part("icons/sizes", "Icon sizes")] },
+  { href: "/motion", name: "Motion", section: "foundations", things: pick("motion", all("motion")) },
+  { href: "/patterns", name: "Patterns", section: "patterns", things: [...pick("pattern", all("pattern")), page("/patterns/rules", "Rules", "guidelines", "composition")] },
   {
+    href: "/docs",
     name: "Docs",
     section: "docs",
     things: [
+      page("/", "Catalogue", "components", "home"),
       page("/get-started", "Get started", "install", "setup"),
       page("/get-started/install", "Install guide", "setup", "requirements", "commands"),
       page("/credits", "Credits", "licence", "license", "open source"),
@@ -76,6 +83,7 @@ const places: Place[] = [
     ],
   },
   {
+    href: "/packs",
     name: "Packs",
     section: "docs",
     things: packs.filter(({ slug }) => slug !== "base").map(({ slug, name }) => ({ href: `/packs/${slug}`, name, kind: "pack", slug, synonyms: ["pack", "set"] })),
@@ -85,14 +93,24 @@ const places: Place[] = [
 const lost = [...live.values()].filter((item) => item.kind !== "rule" && !placed.has(item.path))
 if (lost.length) throw new Error(`places: ${lost.map(({ slug }) => slug).join(", ")} has no place (src/app/system/places.ts)`)
 
-// The pages before and after one, in the order its section lists them.
+// The groups' own pages. Each finds the words of the item it is named after.
+const overviews: Thing[] = [
+  page("/foundations", "Foundations", "tokens", "theme"),
+  ...places.map(({ href, name }) => page(href, name, ...(items.find((item) => isLive(item) && item.path === href)?.synonyms ?? []))),
+]
+
+// The pages before and after one, in the order the list has them: a group's
+// own page, then what is in it.
 function neighbours(href: string) {
-  const section = places.find(({ things }) => things.some((thing) => thing.href === href))?.section
-  const order = places.filter((place) => place.section === section).flatMap(({ things }) => things).filter((thing) => thing.href !== "/canvas")
+  const section = href === "/foundations" ? "foundations" : places.find((place) => place.href === href || place.things.some((thing) => thing.href === href))?.section
+  const order = [
+    ...(section === "foundations" ? [overviews[0]] : []),
+    ...places.filter((place) => place.section === section).flatMap((place) => [{ href: place.href, name: place.name }, ...place.things]),
+  ].filter((thing) => thing.href !== "/canvas" && thing.href !== "/")
   const at = order.findIndex((thing) => thing.href === href)
-  const near = (thing: Thing | undefined) => thing && { href: thing.href, name: thing.name }
+  const near = (thing: { href: string; name: string } | undefined) => thing && { href: thing.href, name: thing.name }
   return at < 0 ? {} : { previous: near(order[at - 1]), next: near(order[at + 1]) }
 }
 
-export { neighbours, places }
+export { neighbours, overviews, places }
 export type { Place, Thing }

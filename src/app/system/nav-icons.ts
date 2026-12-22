@@ -68,8 +68,7 @@ import {
 
 import { pieceIcons } from "./piece-icons"
 
-// The icon of every row in the list, by address; a row that opens onto more
-// rows has its name instead. Pieces and ready screens bring their own.
+// The icon of every row in the list, by address. Pieces and ready screens bring their own.
 const navIcons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   ...pieceIcons,
   "/": GridViewIcon,
@@ -77,13 +76,13 @@ const navIcons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   "/get-started/install": TerminalIcon,
   "/credits": AwardIcon,
   "/canvas": LayersIcon,
-  Colour: PaletteIcon,
-  Type: TypeIcon,
-  Space: MaximizeIcon,
-  States: CircleDotIcon,
-  Icons: StarIcon,
-  Motion: WavesIcon,
-  "/foundations/colour": LayersIcon,
+  "/foundations/colour": PaletteIcon,
+  "/foundations/type": TypeIcon,
+  "/foundations/space": MaximizeIcon,
+  "/foundations/states": CircleDotIcon,
+  "/foundations/icons": StarIcon,
+  "/motion": WavesIcon,
+  "/foundations/colour/surfaces": LayersIcon,
   "/foundations/colour/text": TypeIcon,
   "/foundations/colour/lines": MinusIcon,
   "/foundations/colour/actions": ButtonIcon,
@@ -101,10 +100,10 @@ const navIcons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   "/foundations/corners": CropRatioIcon,
   "/foundations/layout": LayoutSplitIcon,
   "/foundations/surfaces": LayersIcon,
-  "/foundations/states": ToggleOnIcon,
+  "/foundations/states/states": ToggleOnIcon,
   "/foundations/selection": SelectAllIcon,
   "/foundations/focus": KeyboardIcon,
-  "/foundations/icons": StarIcon,
+  "/foundations/icons/set": StarIcon,
   "/foundations/icons/sizes": ZoomInIcon,
   "/motion/principles": BookOpenIcon,
   "/motion/curves-and-timings": EaseOutIcon,

@@ -18,8 +18,9 @@ type ExampleCode = { name: string; code: string }
 // The code of every example on the page, and which part of the page is being
 // drawn: the first example stands above Installation, the others below it.
 // `only` draws a single one, by its number; tools are icon buttons of the
-// page's own, beside Night and Copy.
-type ExamplesValue = { list: ExampleCode[]; part?: "first" | "rest"; only?: number; tools?: ReactNode; fallback: string; title: string }
+// page's own, beside Night and Copy. bare draws what the example holds and
+// nothing around it, for a card.
+type ExamplesValue = { list: ExampleCode[]; part?: "first" | "rest"; only?: number; bare?: boolean; tools?: ReactNode; fallback: string; title: string }
 const Examples = createContext<ExamplesValue | null>(null)
 
 const still = () => () => {}
@@ -113,10 +114,11 @@ function Example({ name, id, children }: { name?: string; id?: string; children:
   const { night, flipped, flip } = useNight()
   const [view, setView] = useState<keyof typeof views>("preview")
   if (!examples) return null
-  const { list, part, only, tools, fallback, title } = examples
+  const { list, part, only, bare, tools, fallback, title } = examples
   const shown = name ?? title
   const at = Math.max(0, list.findIndex((each) => each.name === (name ?? "")))
   if (only === undefined ? (at === 0) !== (part === "first") : at !== only) return null
+  if (bare) return <Examples.Provider value={null}>{children}</Examples.Provider>
   const code = list[at]?.code ?? fallback
   return (
     <ExampleFrame

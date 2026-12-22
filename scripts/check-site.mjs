@@ -81,10 +81,12 @@ const pictures = {
   "data-table": "/library/data-table",
   "app-shell": "/library/app-shell",
   "sign-in": "/blocks/sign-in",
+  foundations: "/foundations",
   colour: "/foundations/colour",
+  surfaces: "/foundations/colour/surfaces",
   headings: "/foundations/headings",
   spacing: "/foundations/spacing",
-  icons: "/foundations/icons",
+  icons: "/foundations/icons/set",
   curves: "/motion/curves-and-timings",
   genie: "/motion/genie",
   "pattern-list": "/patterns/list",
@@ -292,6 +294,9 @@ function standIns() {
 // so the wait for the network gives up after 5 seconds.
 async function settle(page, still = false) {
   await page.evaluate(() => document.fonts.ready)
+  // The server cannot know the system asks for less motion: a Motion page's
+  // button says so once the page has woken up, later on a slow machine.
+  await page.waitForFunction(() => !matchMedia("(prefers-reduced-motion: reduce)").matches || document.querySelector("button[aria-label^='Reduced motion']")?.getAttribute("aria-pressed") !== "false", undefined, { timeout: 5000 }).catch(() => {})
   if (still) {
     await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {})
     await page.waitForTimeout(1000)
@@ -352,15 +357,30 @@ async function frameChecks() {
     const found = await place()
     first ??= found
     if (found !== first) problems.push(`${path}: the frame sits at ${found}, not ${first}`)
-    const bare = await page.evaluate(() => [...document.querySelectorAll("aside nav li > :is(a, button)")].filter((el) => !el.firstElementChild?.matches("svg")).map((el) => el.textContent.trim()))
+    const bare = await page.evaluate(() => [...document.querySelectorAll("aside nav li a")].filter((el) => !el.firstElementChild?.matches("svg")).map((el) => el.textContent.trim()))
     if (bare.length) problems.push(`${path}: rows of the list with no icon: ${bare.join(", ")}`)
   }
 
+  // Every heading of the list has its own page, a card for each thing in it.
+  await open("/")
+  const headings = await page.evaluate(() => [...new Set([...document.querySelectorAll("aside nav a")].filter((el) => el.parentElement.querySelector("button")).map((el) => el.getAttribute("href")))])
+  if (headings.length < 20) problems.push(`the list has ${headings.length} headings with a page of their own`)
+  for (const path of headings) {
+    await open(path)
+    const cards = await page.locator("[data-page-content] ul > li a").count()
+    if (!cards) problems.push(`${path} is a heading of the list with no cards on its page`)
+  }
+  // The name opens it, and on its own page folds the list.
+  await open("/")
+  await page.locator('aside nav a[href="/foundations/colour"]').click()
+  await page.waitForURL(/\/foundations\/colour$/)
+  await page.locator('aside nav a[href="/foundations/colour/surfaces"]').waitFor({ timeout: 3000 }).catch(() => problems.push("Colour opens its page but not its list"))
+
   // The Icons page shows every icon António draws, and nothing else.
-  await open("/foundations/icons")
+  await open("/foundations/icons/set")
   const drawn = ["kit", "site"].reduce((sum, folder) => sum + readdirSync(join(root, "icons", folder)).filter((file) => file.endsWith(".svg")).length, 0)
   const listed = await page.locator("[data-page-content] ul > li").count()
-  if (listed !== drawn) problems.push(`/foundations/icons shows ${listed} icons of ${drawn}`)
+  if (listed !== drawn) problems.push(`/foundations/icons/set shows ${listed} icons of ${drawn}`)
 
   // Search opens empty, and opens what it finds.
   async function ask(text) {
@@ -386,14 +406,14 @@ async function frameChecks() {
   await settle(page)
 
   // Names, the other words for them and US spelling.
-  const answers = { colour: "Surfaces", color: "Surfaces", border: "Lines", radius: "Corners", credits: "Credits", licence: "Credits", rules: "Rules", day: "Day and Night", "pick a date": "Date Picker" }
+  const answers = { colour: "Colour", color: "Colour", foundations: "Foundations", border: "Lines", radius: "Corners", credits: "Credits", licence: "Credits", rules: "Rules", day: "Day and Night", "pick a date": "Date Picker" }
   for (const [words, name] of Object.entries(answers)) {
     const found = await ask(words)
     if (found !== name) problems.push(`Search: "${words}" gives ${found || "nothing"} first, not ${name}`)
   }
 
   // An unknown address: Empty and a way back, not the framework's page.
-  for (const path of ["/this-page-does-not-exist", "/library/nope", "/foundations/colour/nope"]) {
+  for (const path of ["/this-page-does-not-exist", "/library/nope", "/foundations/colour/nope", "/catalogue/nope"]) {
     const status = await open(path)
     if (status !== 404) problems.push(`${path} answers ${status}, not 404`)
     if (!(await page.locator("[data-slot=empty]").count())) problems.push(`${path} shows no Empty`)

@@ -187,8 +187,11 @@
   ],
   "foundations": [
     "colour",
-    "day-and-night",
+    "type",
+    "space",
+    "states",
     "icons",
+    "day-and-night",
     "selection",
     "faces",
     "text",
@@ -200,7 +203,6 @@
     "corners",
     "layout",
     "surfaces",
-    "states",
     "focus"
   ],
   "motion": [
@@ -237,12 +239,29 @@
     "review-agent-work"
   ],
   "parts": [
+    "colour/surfaces",
     "colour/text",
     "colour/lines",
     "colour/actions",
     "colour/status",
     "colour/charts",
     "colour/selection",
+    "states/states",
+    "icons/set",
     "icons/sizes"
+  ],
+  "catalogue": [
+    "frame",
+    "forms",
+    "data",
+    "content",
+    "overlays",
+    "feedback",
+    "conversation",
+    "site",
+    "app",
+    "account",
+    "course",
+    "marketing"
   ]
 }

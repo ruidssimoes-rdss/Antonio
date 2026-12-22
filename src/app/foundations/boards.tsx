@@ -113,7 +113,7 @@ const statuses = [
 ]
 
 const colour: Record<string, () => Board> = {
-  "": () => one("Surfaces", 4, [
+  surfaces: () => one("Surfaces", 4, [
       swatch("sidebar", "Frame"),
       swatch("background", "Page"),
       swatch("sheet", "Panel"),
@@ -445,7 +445,7 @@ const fieldFocus = "border-ring ring-3"
 const state = (key: string, name: string, body: ReactNode, value: string, code: string): BoardTile => ({ key, name, body, facts: [{ name: "Look", value }], code })
 
 const statesBoards: Record<string, () => Board> = {
-  states: () => {
+  "states/states": () => {
     const v = statesValues()
     const button = (extra: Record<string, unknown> = {}, className?: string, busy = false) => (
       <Button tabIndex={-1} className={className} {...extra}>
@@ -520,7 +520,7 @@ const statesBoards: Record<string, () => Board> = {
 const iconSet = { ...kitIcons, ...siteIcons } as unknown as Record<string, IconComponent>
 
 const icons: Record<string, () => Board> = {
-  "": () => {
+  set: () => {
     const { names } = iconsValues()
     return one("Icon set", "icons", names.map((name): BoardTile => {
         const Icon = iconSet[name]
@@ -658,13 +658,13 @@ const motionBoards: Record<string, () => Board> = {
 // ---- By address -----------------------------------------------------------
 
 const boards: Record<string, () => Board> = {
-  ...Object.fromEntries(Object.entries(colour).map(([part, make]) => [part ? `colour/${part}` : "colour", make])),
+  ...Object.fromEntries(Object.entries(colour).map(([part, make]) => [`colour/${part}`, make])),
   "day-and-night": nights,
   ...typeBoards,
   ...space,
   ...motionBoards,
   ...statesBoards,
-  ...Object.fromEntries(Object.entries(icons).map(([part, make]) => [part ? `icons/${part}` : "icons", make])),
+  ...Object.fromEntries(Object.entries(icons).map(([part, make]) => [`icons/${part}`, make])),
 }
 
 const parts = Object.keys(boards)

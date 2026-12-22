@@ -83,6 +83,15 @@ function MotionExample({ name, title, code, list, only, children }: { name: stri
   )
 }
 
+// A behaviour's first example at rest, for its card.
+function MotionStill({ demos = [""], children }: { demos?: string[]; children: ReactNode }) {
+  return (
+    <StageContext value={{ run: 0, reduced: false, only: 0 }}>
+      <Examples.Provider value={{ list: demos.map((name) => ({ name, code: "" })), only: 0, bare: true, fallback: "", title: demos[0] }}>{children}</Examples.Provider>
+    </StageContext>
+  )
+}
+
 // A behaviour's page: the piece's page, playing. Each example runs on its
 // own; under them, what it does in words, and the pieces that use it.
 function MotionPage({
@@ -146,4 +155,4 @@ function MotionPage({
   )
 }
 
-export { MotionPage, useReplay, useStage }
+export { MotionPage, MotionStill, useReplay, useStage }

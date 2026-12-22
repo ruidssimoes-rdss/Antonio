@@ -7,13 +7,15 @@ import { cn } from "cn"
 import type { CatalogueRow } from "@/catalogue"
 import { resolve } from "../../../packages/cli/bin/resolve.mjs"
 
+import { GridViewIcon } from "@/components/icons"
+
 import { navIcons } from "./nav-icons"
 import type { Place, Thing } from "./places"
 
 // Search: the icon beside the name, or Cmd K. The field, then what it found,
 // each with its icon and the group it lives in.
 
-type Found = Thing & { place: string; leads: boolean }
+type Found = Thing & { place: string }
 
 // Every typed word starts a word of the name, or of the words people use for
 // it. A name that starts with what was typed comes first.
@@ -24,8 +26,7 @@ function score(thing: Found, typed: string[]) {
   }
   const name = thing.name.toLowerCase()
   if (name === typed.join(" ")) return 4
-  // A group's own name ("colour") opens its first page.
-  if (thing.place.toLowerCase() === typed.join(" ")) return thing.leads ? 3.5 : 1
+  if (thing.place.toLowerCase() === typed.join(" ")) return 1
   if (name.startsWith(typed.join(" "))) return 3
   if (starts(thing.name)) return 2
   if (thing.synonyms.some((word) => word.toLowerCase() === typed.join(" "))) return 2
@@ -33,7 +34,7 @@ function score(thing: Found, typed: string[]) {
 }
 
 // Search over the page, in the middle of the window.
-function SearchPanel({ places, rows, onClose }: { places: Place[]; rows: CatalogueRow[]; onClose: () => void }) {
+function SearchPanel({ places, overviews, rows, onClose }: { places: Place[]; overviews: Thing[]; rows: CatalogueRow[]; onClose: () => void }) {
   const id = useId()
   const router = useRouter()
   const pathname = usePathname()
@@ -42,7 +43,11 @@ function SearchPanel({ places, rows, onClose }: { places: Place[]; rows: Catalog
   const [query, setQuery] = useState("")
   const [at, setAt] = useState(0)
 
-  const everything = useMemo<Found[]>(() => places.flatMap(({ name, things }) => things.map((thing, index) => ({ ...thing, place: name, leads: index === 0 }))), [places])
+  // A group comes before what is in it, under the group it sits in itself.
+  const everything = useMemo<Found[]>(() => {
+    const parent = (href: string) => (/^\/(foundations\/|motion$)/.test(href) ? "Foundations" : href.startsWith("/catalogue/") ? "Catalogue" : "")
+    return [...overviews.map((thing) => ({ ...thing, place: parent(thing.href) })), ...places.flatMap(({ name, things }) => things.map((thing) => ({ ...thing, place: name })))]
+  }, [places, overviews])
   const found = useMemo<Found[]>(() => {
     const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
     if (!words.length) return []
@@ -124,7 +129,7 @@ function SearchPanel({ places, rows, onClose }: { places: Place[]; rows: Catalog
       />
       <ul id={id} role="listbox" aria-label="Results" className={cn("site-scroll", found.length > 0 && "border-t border-border p-1.5")}>
         {found.map((thing, index) => {
-          const Icon = navIcons[thing.href]
+          const Icon = navIcons[thing.href] ?? GridViewIcon
           return (
           <li
             key={thing.href}
@@ -135,7 +140,7 @@ function SearchPanel({ places, rows, onClose }: { places: Place[]; rows: Catalog
             onClick={() => go(thing)}
             className={cn("flex h-11 cursor-default items-center gap-2 rounded-md px-2.5 md:h-9", index === at && "bg-popover-accent")}
           >
-            {Icon && <Icon className={cn("size-4 shrink-0", index === at ? "text-foreground" : "text-quiet-foreground")} />}
+            <Icon className={cn("size-4 shrink-0", index === at ? "text-foreground" : "text-quiet-foreground")} />
             <span className="flex-1 truncate font-strong">{thing.name}</span>
             <span className="shrink-0 text-muted-foreground">{thing.place}</span>
           </li>

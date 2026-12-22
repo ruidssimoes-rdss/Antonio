@@ -22,16 +22,16 @@ import { Tip } from "./tip"
 // The frame of every page: the list of everything down the left, a bar along
 // the top with where you are, and the page beside them.
 
-type Row = { href: string; name: string } | { name: string; things: Thing[] }
-type Group = { name: string; rows: Row[] }
+type Row = { href: string; name: string; things?: Thing[] }
+type Group = { href: string; name: string; rows: Row[] }
 
 function groupsOf(places: Place[]): Group[] {
   const docs = places.find(({ name }) => name === "Docs")
   return [
-    { name: "Docs", rows: [{ href: "/", name: "Catalogue" }, ...(docs?.things ?? [])] },
-    { name: "Foundations", rows: places.filter(({ section }) => section === "foundations").map(({ name, things }) => ({ name, things })) },
-    ...places.filter(({ section }) => section === "catalogue").map(({ name, things }) => ({ name, rows: things })),
-    ...places.filter(({ name }) => name === "Patterns" || name === "Packs").map(({ name, things }) => ({ name, rows: things })),
+    { href: "/docs", name: "Docs", rows: docs?.things ?? [] },
+    { href: "/foundations", name: "Foundations", rows: places.filter(({ section }) => section === "foundations") },
+    ...places.filter(({ section }) => section === "catalogue").map(({ href, name, things }) => ({ href, name, rows: things })),
+    ...places.filter(({ name }) => name === "Patterns" || name === "Packs").map(({ href, name, things }) => ({ href, name, rows: things })),
   ]
 }
 
@@ -56,25 +56,57 @@ function Item({ href, name, pathname, onGo, inner = false }: { href: string; nam
   )
 }
 
-// A row that opens onto more rows.
-function Branch({ name, things, pathname, onGo }: { name: string; things: Thing[]; pathname: string; onGo?: () => void }) {
-  const here = things.some(({ href }) => href === pathname)
-  const [open, setOpen] = useState(here)
-  // It opens when the page moves into it, from Search or the next page.
+// Open or folded. A heading's name opens its page and what is in it, and on
+// that page folds it again; the arrow beside it only folds. It opens by itself
+// when the page moves into it, from Search or the next page.
+function useFold(here: boolean, start: boolean) {
+  const [open, setOpen] = useState(start)
   const [was, setWas] = useState(here)
   if (was !== here) {
     setWas(here)
     if (here) setOpen(true)
   }
-  const Icon = navIcons[name]
+  return [open, setOpen] as const
+}
+
+function Fold({ name, open, onFold, className }: { name: string; open: boolean; onFold: () => void; className?: string }) {
   const Chevron = open ? ChevronUpIcon : ChevronDownIcon
   return (
+    <button
+      type="button"
+      aria-expanded={open}
+      aria-label={name}
+      onClick={onFold}
+      className={cn("absolute top-1/2 right-0 flex h-full min-h-6 w-11 -translate-y-1/2 items-center justify-center rounded-md text-quiet-foreground transition-colors duration-quick ease-even hover:text-foreground lg:w-7", focus, className)}
+    >
+      <Chevron className="size-3" />
+    </button>
+  )
+}
+
+// A row that opens onto more rows.
+function Branch({ href, name, things, pathname, onGo }: { href: string; name: string; things: Thing[]; pathname: string; onGo?: () => void }) {
+  const at = pathname === href
+  const here = at || things.some((thing) => thing.href === pathname)
+  const [open, setOpen] = useFold(here, here)
+  const Icon = navIcons[href]
+  return (
     <li>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={row}>
-        {Icon && <Icon className={cn("size-4 shrink-0", rowIcon)} />}
-        <span className="flex-1 truncate">{name}</span>
-        <Chevron className={cn("size-3", rowIcon)} />
-      </button>
+      <div className="relative">
+        <Link
+          href={href}
+          onClick={() => {
+            setOpen(at ? !open : true)
+            onGo?.()
+          }}
+          aria-current={at ? "page" : undefined}
+          className={cn(row, "pr-11 lg:pr-8")}
+        >
+          {Icon && <Icon className={cn("size-4 shrink-0", rowIcon)} />}
+          <span className="truncate">{name}</span>
+        </Link>
+        <Fold name={`${name}, contents`} open={open} onFold={() => setOpen(!open)} />
+      </div>
       {open && (
         <ul className="mt-0.5 flex flex-col gap-0.5">
           {things.map((thing) => (
@@ -86,24 +118,29 @@ function Branch({ name, things, pathname, onGo }: { name: string; things: Thing[
   )
 }
 
-function GroupList({ name, rows, pathname, onGo }: Group & { pathname: string; onGo?: () => void }) {
-  const [open, setOpen] = useState(true)
-  const Chevron = open ? ChevronUpIcon : ChevronDownIcon
+function GroupList({ href, name, rows, pathname, onGo }: Group & { pathname: string; onGo?: () => void }) {
+  const at = pathname === href
+  const [open, setOpen] = useFold(at || rows.some((each) => each.href === pathname || each.things?.some((thing) => thing.href === pathname)), true)
   return (
     <div>
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-        className={cn("flex w-full items-center justify-between gap-1 rounded-md pt-2 pr-2.5 pb-3 pl-2 text-left site-sm font-strong tracking-wide transition-colors duration-quick ease-even hover:bg-muted lg:px-2 lg:py-1.5 lg:site-xs", focus)}
-      >
-        {name}
-        <Chevron className="size-3 text-quiet-foreground" />
-      </button>
+      <div className="relative">
+        <Link
+          href={href}
+          onClick={() => {
+            setOpen(at ? !open : true)
+            onGo?.()
+          }}
+          aria-current={at ? "page" : undefined}
+          className={cn("flex w-full items-center rounded-md px-2.5 py-3 text-left site-sm font-strong tracking-wide transition-colors duration-quick ease-even hover:bg-muted aria-[current]:bg-muted lg:px-2 lg:py-1.5 lg:site-xs", focus)}
+        >
+          {name}
+        </Link>
+        <Fold name={`${name}, contents`} open={open} onFold={() => setOpen(!open)} />
+      </div>
       {open && (
         <ul className="mt-0.5 flex flex-col gap-0.5">
           {rows.map((each) =>
-            "href" in each ? <Item key={each.href} href={each.href} name={each.name} pathname={pathname} onGo={onGo} /> : <Branch key={each.name} {...each} pathname={pathname} onGo={onGo} />
+            each.things ? <Branch key={each.href} {...each} things={each.things} pathname={pathname} onGo={onGo} /> : <Item key={each.href} href={each.href} name={each.name} pathname={pathname} onGo={onGo} />
           )}
         </ul>
       )}
@@ -142,26 +179,24 @@ function Brand({ onGo }: { onGo?: () => void }) {
   )
 }
 
-// Where the page is: its group, what it sits in there, and its own name. The
-// Catalogue's groups lead back to their place on it.
-function trailOf(groups: Group[], pathname: string): { href?: string; name: string }[] {
-  if (pathname === "/") return [{ href: "/", name: "Catalogue" }]
-  for (const group of groups)
+// Where the page is: its group, what it sits in there, and its own name, each
+// of them a way to its page.
+function trailOf(groups: Group[], pathname: string): { href: string; name: string }[] {
+  const catalogue = { href: "/", name: "Catalogue" }
+  if (pathname === "/") return [catalogue]
+  for (const group of groups) {
+    const start = [...(group.href.startsWith("/catalogue/") ? [catalogue] : []), { href: group.href, name: group.name }]
+    if (group.href === pathname) return start
     for (const each of group.rows) {
-      const page = "href" in each ? (each.href === pathname ? each : undefined) : each.things.find(({ href }) => href === pathname)
-      if (!page) continue
-      const catalogue = /^\/(library|blocks)\//.test(pathname)
-      return [
-        ...(catalogue ? [{ href: "/", name: "Catalogue" }] : []),
-        { href: catalogue ? `/#${group.name.toLowerCase()}` : undefined, name: group.name },
-        ...("href" in each ? [] : [{ name: each.name }]),
-        { href: pathname, name: page.name },
-      ]
+      if (each.href === pathname) return [...start, each]
+      const page = each.things?.find(({ href }) => href === pathname)
+      if (page) return [...start, each, page]
     }
-  return [{ href: "/", name: "Catalogue" }]
+  }
+  return [catalogue]
 }
 
-function Frame({ places, rows, children }: { places: Place[]; rows: CatalogueRow[]; children: ReactNode }) {
+function Frame({ places, overviews, rows, children }: { places: Place[]; overviews: Thing[]; rows: CatalogueRow[]; children: ReactNode }) {
   const pathname = usePathname()
   const [searching, setSearching] = useState(false)
   const [menu, setMenu] = useState(false)
@@ -188,9 +223,8 @@ function Frame({ places, rows, children }: { places: Place[]; rows: CatalogueRow
         <nav aria-label="Where you are" className="min-w-0 max-lg:hidden">
           <ol className="flex items-center gap-1">
             {trail.map(({ href, name }, index) => (
-              <li key={name} className="flex items-center gap-1">
+              <li key={href} className="flex items-center gap-1">
                 {index > 0 && <ChevronRightIcon className="size-4 text-quiet-foreground" />}
-                {href ? (
                   <Link
                     href={href}
                     aria-current={href === pathname ? "page" : undefined}
@@ -198,9 +232,6 @@ function Frame({ places, rows, children }: { places: Place[]; rows: CatalogueRow
                   >
                     <span className="px-1">{name}</span>
                   </Link>
-                ) : (
-                  <span className="px-2 py-1 site-sm font-strong text-muted-foreground">{name}</span>
-                )}
               </li>
             ))}
           </ol>
@@ -241,7 +272,7 @@ function Frame({ places, rows, children }: { places: Place[]; rows: CatalogueRow
           </SheetContent>
         </Sheet>
       </header>
-      {searching && <SearchPanel places={places} rows={rows} onClose={() => setSearching(false)} />}
+      {searching && <SearchPanel places={places} overviews={overviews} rows={rows} onClose={() => setSearching(false)} />}
       <main className="w-full min-w-0 pt-15 lg:pl-(--size-site-side)">
         <SearchContext value={() => setSearching(true)}>
           <PageTransition key={pathname}>
