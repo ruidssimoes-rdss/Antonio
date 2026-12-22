@@ -482,8 +482,9 @@ async function frameChecks() {
 async function landing() {
   const problems = []
   const order = "DIVIDING SHUFFLING RESOLVING IDLE"
+  // A small window: software drawing takes its time over every pixel.
   for (const reducedMotion of ["no-preference", "reduce"]) {
-    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion })
+    const context = await browser.newContext({ viewport: { width: 400, height: 300 }, reducedMotion })
     const page = await context.newPage()
     await page.addInitScript(() => {
       window.__phases = []

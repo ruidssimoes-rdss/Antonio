@@ -1,7 +1,7 @@
 // The drawing of the landing's film: five pills as solid bodies (a signed
-// distance field on the mark's 24 grid), and what each one is made of. A material has its
-// own shape, not only its own surface. One
-// fragment shader, no libraries. film.ts says what stands where and when.
+// distance field on the mark's 24 grid), and what each one is made of. A
+// material has its own shape, not only its own surface. One fragment shader, no
+// libraries. film.ts says what stands where and when.
 const vertex = `#version 300 es
 void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`
 
