@@ -1607,6 +1607,7 @@
     "site/canvas/frame",
     "site/foundations",
     "site/get-started",
+    "site/landing",
     "site/library",
     "site/motion",
     "site/patterns/document-check",
@@ -3796,6 +3797,7 @@
     "portfolio/work/[slug]",
     "reading-app/aula/[id]",
     "site/blocks/compose",
+    "site/landing",
     "site/system"
    ],
    "requiresTokens": [

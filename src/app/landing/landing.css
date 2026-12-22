@@ -1,0 +1,68 @@
+/* The mark on the landing and the canvas its film plays on. */
+.landing-mark {
+  --side: min(288px, 58vw, 38dvh);
+  position: relative;
+  width: var(--side);
+  height: var(--side);
+}
+
+.landing-mark > svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* The mark's 24 grid with 8 more on every side: room for spikes and shadow. */
+.landing-mark > canvas {
+  position: absolute;
+  top: calc(var(--side) / -3);
+  left: calc(var(--side) / -3);
+  width: calc(var(--side) * 5 / 3);
+  height: calc(var(--side) * 5 / 3);
+  max-width: none;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.landing-mark[data-live] > canvas {
+  visibility: visible;
+}
+
+.landing-mark[data-live] > svg {
+  visibility: hidden;
+}
+
+/* Until the film is ready the page shows the seed it hatches from. After 1.5s
+   the whole mark is there whatever happens: no script, no WebGL, a slow line. */
+@media (prefers-reduced-motion: no-preference) {
+  .landing-mark[data-opening]::before {
+    content: "";
+    position: absolute;
+    inset: calc(100% * 4.6 / 24) calc(100% * 6.1 / 24);
+    border-radius: 9999px;
+    background: var(--logo-1);
+    opacity: 0;
+    animation: landing-seed 1500ms steps(1);
+  }
+
+  .dark .landing-mark[data-opening]::before {
+    background: var(--logo-3);
+  }
+
+  .landing-mark[data-opening] > svg {
+    animation: landing-waits 1500ms steps(1);
+  }
+}
+
+@keyframes landing-seed {
+  from,
+  99% {
+    opacity: 1;
+  }
+}
+
+@keyframes landing-waits {
+  from,
+  99% {
+    opacity: 0;
+  }
+}

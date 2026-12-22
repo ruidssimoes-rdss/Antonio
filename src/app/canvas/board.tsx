@@ -1171,7 +1171,7 @@ function Board() {
 
       <div inert={comparing} className={cn("absolute top-3 left-3 flex h-10 items-center gap-1 rounded-xl ps-1.5 pe-1.5", !board && "pe-3", chrome)} onClick={settle} onPointerDown={(event) => event.stopPropagation()}>
         <Tip label="Back to António" side="bottom">
-          <Button variant="ghost" size="icon" nativeButton={false} aria-label="Back to António" render={<Link href="/" />}>
+          <Button variant="ghost" size="icon" nativeButton={false} aria-label="Back to António" render={<Link href="/catalogue" />}>
             <ArrowLeftIcon />
           </Button>
         </Tip>

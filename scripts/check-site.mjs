@@ -5,7 +5,7 @@
 //
 //   npm run check:site -- 3290                 check (port, default 3000)
 //   npm run check:site -- 3290 --update        refresh every picture
-//   npm run check:site -- 3290 --update home   refresh only the Catalogue's
+//   npm run check:site -- 3290 --update catalogue   refresh only the Catalogue's
 //   npm run check:site -- 3290 --rules         the rules only, no pictures
 //
 // The rules, on every page in the sitemap, at 1440px in Day and on a phone
@@ -45,7 +45,9 @@
 //     with Empty and a way back;
 //   - the Rules carry their numbers, in order;
 //   - the list brings the current page into view, and Back returns to the
-//     same place on the Catalogue.
+//     same place on the Catalogue;
+//   - the landing plays its film in order, on one canvas, plays it again on a
+//     click, and stays still under reduced motion.
 //
 // The pictures: the first screen of one page of each kind, at 1440px and on
 // a phone, in Day and Night, compared with tests/site/<platform>. Rendering
@@ -70,11 +72,12 @@ const base = `http://localhost:${port}`
 const dir = join(root, "tests/site", process.platform)
 const diffDir = join(root, "tests/site/diff")
 
-// One page of each kind: the Catalogue, a pack, a piece (one look, several, one
+// One page of each kind: the landing, the Catalogue, a pack, a piece (one look, several, one
 // that fills its box), a ready screen, the Foundations boards, a Motion
 // page, a pattern, the Rules, Get started and its guide, and Credits.
 const pictures = {
-  home: "/",
+  landing: "/",
+  catalogue: "/catalogue",
   "pack-reading": "/packs/reading",
   button: "/library/button",
   "radio-group": "/library/radio-group",
@@ -161,8 +164,8 @@ function probe() {
   if (heads.length !== 1) problems.push(`${heads.length} page titles`)
   const here = [...document.querySelectorAll("nav a[aria-current=page]")].filter((el) => shown(el) && frame(el)).pop()
   const title = heads[0] && shown(heads[0]) ? heads[0].textContent.trim() : null
-  // The Catalogue is the front page: on a phone the brand is its name.
-  if (!title && !here && location.pathname !== "/" && document.querySelector("[data-site-header]")) problems.push("no name in sight")
+  // On the Catalogue on a phone the brand is its name.
+  if (!title && !here && location.pathname !== "/catalogue" && document.querySelector("[data-site-header]")) problems.push("no name in sight")
   if (title && here && here.textContent.trim() !== title) problems.push(`the title says "${title}" and the list "${here.textContent.trim()}"`)
   // The bar says the page's name, so nothing under it says it again.
   const plain = (el) => el?.textContent.replaceAll(" ", "").trim()
@@ -296,8 +299,13 @@ function standIns() {
 // so the wait for the network gives up after 5 seconds.
 async function settle(page, still = false) {
   await page.evaluate(() => document.fonts.ready)
-  // The server cannot know the system asks for less motion: a Motion page's
-  // button says so once the page has woken up, later on a slow machine.
+  // What the server sends is not the page yet: a button that follows the
+  // system's settings and a field that shares its button's id both come right
+  // once React has woken it, later on a slow machine. React marks each element
+  // it has woken a moment before the ids settle, so both are waited for; an id
+  // that stays doubled still fails below.
+  const awake = () => [...document.querySelectorAll("header button, main :is(button, input)")].every((el) => Object.keys(el).some((key) => key.startsWith("__reactProps"))) && new Set([...document.querySelectorAll("[id]")].map(({ id }) => id)).size === document.querySelectorAll("[id]").length
+  await page.waitForFunction(awake, undefined, { timeout: 10000 }).catch(() => console.warn(`check:site: ${page.url()} was not awake after 10s`))
   await page.waitForFunction(() => !matchMedia("(prefers-reduced-motion: reduce)").matches || document.querySelector("button[aria-label^='Reduced motion']")?.getAttribute("aria-pressed") !== "false", undefined, { timeout: 5000 }).catch(() => {})
   if (still) {
     await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {})
@@ -326,7 +334,7 @@ async function frameChecks() {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme, reducedMotion: "reduce" })
     const page = await context.newPage()
     const look = colorScheme === "light" ? "Day" : "Night"
-    for (const path of ["/", "/library/button", "/foundations/colour", "/get-started"]) {
+    for (const path of ["/catalogue", "/library/button", "/foundations/colour", "/get-started"]) {
       await page.goto(base + path, { waitUntil: "load" })
       await settle(page)
       for (const include of ["[data-site-header]", "aside"]) for (const problem of await axe(page, { runOnly: ["color-contrast"], include })) problems.push(`${path} (${look}): ${problem}`)
@@ -354,7 +362,7 @@ async function frameChecks() {
         .join(", ")
     )
   let first
-  for (const path of ["/", "/library/button", "/foundations/headings", "/motion/genie", "/patterns/rules", "/blocks/sign-in", "/packs/reading", "/get-started"]) {
+  for (const path of ["/catalogue", "/library/button", "/foundations/headings", "/motion/genie", "/patterns/rules", "/blocks/sign-in", "/packs/reading", "/get-started"]) {
     await open(path)
     const found = await place()
     first ??= found
@@ -364,7 +372,7 @@ async function frameChecks() {
   }
 
   // Every heading of the list has its own page, a card for each thing in it.
-  await open("/")
+  await open("/catalogue")
   const headings = await page.evaluate(() => [...new Set([...document.querySelectorAll("aside nav a")].filter((el) => el.parentElement.querySelector("button")).map((el) => el.getAttribute("href")))])
   if (headings.length < 20) problems.push(`the list has ${headings.length} headings with a page of their own`)
   for (const path of headings) {
@@ -373,7 +381,7 @@ async function frameChecks() {
     if (!cards) problems.push(`${path} is a heading of the list with no cards on its page`)
   }
   // The name opens it, and on its own page folds the list.
-  await open("/")
+  await open("/catalogue")
   await page.locator('aside nav a[href="/foundations/colour"]').click()
   await page.waitForURL(/\/foundations\/colour$/)
   await page.locator('aside nav a[href="/foundations/colour/surfaces"]').waitFor({ timeout: 3000 }).catch(() => problems.push("Colour opens its page but not its list"))
@@ -419,7 +427,7 @@ async function frameChecks() {
     const status = await open(path)
     if (status !== 404) problems.push(`${path} answers ${status}, not 404`)
     if (!(await page.locator("[data-slot=empty]").count())) problems.push(`${path} shows no Empty`)
-    if (!(await page.locator('main a[href="/"]').count())) problems.push(`${path} has no link to the Catalogue`)
+    if (!(await page.locator('main a[href="/catalogue"]').count())) problems.push(`${path} has no link to the Catalogue`)
     if (await page.getByText("This page could not be found").count()) problems.push(`${path} shows the framework's own page`)
   }
 
@@ -430,7 +438,7 @@ async function frameChecks() {
 
   // From a card far down the Catalogue: the list shows the piece, and Back
   // returns to the same place.
-  await open("/")
+  await open("/catalogue")
   const card = page.locator('main a[href="/library/tooltip"]').first()
   await card.scrollIntoViewIfNeeded()
   const before = await page.evaluate(() => scrollY)
@@ -446,7 +454,7 @@ async function frameChecks() {
   })
   if (!inView) problems.push("the list leaves the current page out of view")
   await page.goBack()
-  await page.waitForURL(`${base}/`)
+  await page.waitForURL(/\/catalogue$/)
   await settle(page)
   const after = await page.evaluate(() => scrollY)
   if (Math.abs(after - before) > 2) problems.push(`Back returns to ${after}px down the Catalogue, not ${before}px`)
@@ -461,10 +469,60 @@ async function frameChecks() {
   for (const name of ["Add", "Zoom in"]) {
     await canvas.getByRole("button", { name, exact: true }).click({ trial: true, timeout: 3000 }).catch(() => problems.push(`/canvas (phone): ${name} is out of reach`))
   }
-  if (!(await canvas.locator('a[href="/"]:visible').count())) problems.push("/canvas has no way back to the site")
+  if (!(await canvas.locator('a[href="/catalogue"]:visible').count())) problems.push("/canvas has no way back to the site")
   await phone.close()
 
   await context.close()
+  return problems
+}
+
+// The landing: the film's phases in order, once on arrival and once more on a
+// click, on one WebGL context, back to the drawing each time. With reduced
+// motion nothing plays and no canvas is made.
+async function landing() {
+  const problems = []
+  const order = "DIVIDING SHUFFLING RESOLVING IDLE"
+  for (const reducedMotion of ["no-preference", "reduce"]) {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion })
+    const page = await context.newPage()
+    await page.addInitScript(() => {
+      window.__phases = []
+      window.__contexts = new Set()
+      const get = HTMLCanvasElement.prototype.getContext
+      HTMLCanvasElement.prototype.getContext = function (...args) {
+        const made = get.apply(this, args)
+        if (made && args[0] === "webgl2") window.__contexts.add(made)
+        return made
+      }
+      new MutationObserver((list) => {
+        for (const { target } of list) if (target.dataset.phase && target.dataset.phase !== window.__phases.at(-1)) window.__phases.push(target.dataset.phase)
+      }).observe(document, { subtree: true, attributes: true, attributeFilter: ["data-phase"] })
+    })
+    await page.goto(base, { waitUntil: "load" })
+    const mark = page.locator("main button[data-phase]")
+    const played = async (when) => {
+      // Software drawing in CI builds the film slowly, so this waits for it.
+      await page.waitForFunction(() => window.__phases.at(-1) === "IDLE" && window.__phases.length > 1, undefined, { timeout: 60000 }).catch(() => {})
+      const phases = (await page.evaluate(() => window.__phases.splice(0))).join(" ")
+      if (phases !== order) problems.push(`/: ${when} the film goes ${phases || "nowhere"}, not ${order}`)
+      if (await mark.evaluate((el) => "live" in el.dataset || getComputedStyle(el.querySelector("svg")).visibility !== "visible")) problems.push(`/: ${when} the drawing is not back`)
+    }
+    if (reducedMotion === "no-preference") {
+      await played("on arrival")
+      await mark.dispatchEvent("click")
+      await played("on a click")
+      const [side, room] = await page.evaluate(() => [document.querySelector("main button[data-phase]"), document.querySelector("main canvas")].map((el) => el?.getBoundingClientRect().width ?? 0))
+      if (Math.abs(room - (side * 5) / 3) > 1) problems.push(`/: the film is ${room}px wide on a mark of ${side}px`)
+      const contexts = await page.evaluate(() => window.__contexts.size)
+      if (contexts !== 1) problems.push(`/: the film uses ${contexts} WebGL contexts, not 1`)
+    } else {
+      await settle(page)
+      await mark.click()
+      await page.waitForTimeout(300)
+      if (await page.evaluate(() => window.__phases.length || window.__contexts.size || document.querySelector("main canvas"))) problems.push("/: the film plays under reduced motion")
+    }
+    await context.close()
+  }
   return problems
 }
 
@@ -507,6 +565,7 @@ if (!updating) {
     await context.close()
   }
   for (const problem of await frameChecks()) failures.push(problem)
+  for (const problem of await landing()) failures.push(problem)
   console.log(`check:site: rules checked on ${all.length} pages at 1440px in Day and on a phone in Night, and the frame's behaviour at 1440px`)
   failures.push(...(await interactions(browser)))
 }
