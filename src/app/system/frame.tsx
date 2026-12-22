@@ -34,16 +34,20 @@ function groupsOf(places: Place[]): Group[] {
 }
 
 const row = cn(
-  "flex w-full items-center gap-1.5 rounded-md px-2.5 py-2 text-left site-md font-strong text-muted-foreground transition-colors duration-quick ease-even hover:bg-muted hover:text-foreground aria-[current]:bg-muted aria-[current]:text-foreground lg:px-2 lg:py-1.5 lg:site-sm",
+  "group/row flex w-full items-center gap-1.5 rounded-md px-2.5 py-2 text-left site-md font-strong text-muted-foreground transition-colors duration-quick ease-even hover:bg-muted hover:text-foreground aria-[current]:bg-muted aria-[current]:text-foreground lg:px-2 lg:py-1.5 lg:site-sm",
   focus
 )
+
+// A row's icon takes the name's colour on hover and on the current page.
+const rowIcon =
+  "text-quiet-foreground transition-colors duration-quick ease-even group-hover/row:text-foreground group-aria-[current]/row:text-foreground"
 
 function Item({ href, name, pathname, onGo, inner = false }: { href: string; name: string; pathname: string; onGo?: () => void; inner?: boolean }) {
   const Icon = navIcons[href]
   return (
     <li>
       <Link href={href} onClick={onGo} aria-current={pathname === href ? "page" : undefined} className={cn(row, inner && "pl-8 lg:pl-7.5")}>
-        {Icon && <Icon className="size-4 shrink-0 text-quiet-foreground" />}
+        {Icon && <Icon className={cn("size-4 shrink-0", rowIcon)} />}
         <span className="truncate">{name}</span>
       </Link>
     </li>
@@ -58,9 +62,9 @@ function Branch({ name, things, pathname, onGo }: { name: string; things: Thing[
   return (
     <li>
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={row}>
-        {Icon && <Icon className="size-4 shrink-0 text-quiet-foreground" />}
+        {Icon && <Icon className={cn("size-4 shrink-0", rowIcon)} />}
         <span className="flex-1 truncate">{name}</span>
-        <Chevron className="size-3 text-quiet-foreground" />
+        <Chevron className={cn("size-3", rowIcon)} />
       </button>
       {open && (
         <ul className="mt-0.5 flex flex-col gap-0.5">
