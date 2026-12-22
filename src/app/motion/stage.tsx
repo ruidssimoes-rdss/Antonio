@@ -55,15 +55,16 @@ function MotionStage({ name, code, prompt, usedBy, children }: { name: string; c
           <div data-motion-stage="" data-reduced-motion={reduced ? "" : undefined} className="contents [--demo-width:--spacing(160)]">
             <Canvas
               name={name}
+              named
               tools={
                 <>
                   <Tip label="Replay">
-                    <Button variant="ghost" size="icon" aria-label="Replay" onClick={() => setRun((count) => count + 1)}>
+                    <Button variant="ghost" size="icon" aria-label="Replay" className="pointer-coarse:size-11" onClick={() => setRun((count) => count + 1)}>
                       <RefreshCcwIcon />
                     </Button>
                   </Tip>
                   <Tip label={label}>
-                    <Toggle aria-label={label} className="size-7 px-0" pressed={reduced || system} disabled={system} onPressedChange={setReduced}>
+                    <Toggle aria-label={label} className="size-7 px-0 pointer-coarse:size-11" pressed={reduced || system} disabled={system} onPressedChange={setReduced}>
                       <PauseCircleIcon />
                     </Toggle>
                   </Tip>
@@ -92,7 +93,7 @@ function MotionStage({ name, code, prompt, usedBy, children }: { name: string; c
                     <ul className="-mx-2 text-sm">
                       {usedBy.map((piece) => (
                         <li key={piece.href}>
-                          <Link href={piece.href} className="flex h-8 items-center rounded-sm px-2 outline-none hover:bg-tile-on focus-visible:outline-(length:--size-focus) focus-visible:outline-ring focus-visible:outline-solid">
+                          <Link href={piece.href} className="flex h-8 items-center rounded-sm px-2 outline-none pointer-coarse:h-11 hover:bg-tile-on focus-visible:outline-(length:--size-focus) focus-visible:outline-ring focus-visible:outline-solid">
                             {piece.name}
                           </Link>
                         </li>

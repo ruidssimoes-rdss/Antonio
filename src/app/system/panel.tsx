@@ -10,44 +10,48 @@ import { PromptIcon } from "@/components/site-icons"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 
 import { useSystem } from "./context"
-import { CopyIconButton } from "./foot"
+import { CopyIconButton } from "./head-tools"
 
 // The right panel: one thing at a time, switched at its top. The copy button
 // beside the switch always copies what is showing.
 
 type Page = { value: string; label: string; copy?: string; body: ReactNode }
 
-function Panel({
-  label,
-  pages,
-  prompt,
-  start = pages[0].value,
-  className,
-}: {
-  label: string
+type PanelProps = {
   pages: Page[]
   prompt?: string
   // The page it opens on, until another is picked.
   start?: string
-  className?: string
-}) {
+}
+
+function PanelPages({ pages, prompt, start = pages[0].value }: PanelProps) {
   const { panel, setPanel } = useSystem()
   const page = pages.find(({ value }) => value === panel) ?? pages.find(({ value }) => value === start) ?? pages[0]
   return (
-    <aside aria-label={label} className={cn("flex min-h-0 min-w-0 flex-col rounded-md bg-tile wide:col-span-2", className)}>
+    <>
       <div className="flex shrink-0 items-center gap-1 p-3 pb-0">
         {pages.length === 1 && <h2 className="mr-auto px-2 text-xs leading-7 font-medium">{page.label}</h2>}
-        {pages.length > 1 && <SegmentedControl size="sm" aria-label="Show" value={page.value} onValueChange={(next) => setPanel(String(next))} className="mr-auto">
-          {pages.map(({ value, label: name }) => (
-            <SegmentedControlItem key={value} value={value}>
-              {name}
-            </SegmentedControlItem>
-          ))}
-        </SegmentedControl>}
+        {pages.length > 1 && (
+          <SegmentedControl size="sm" aria-label="Show" value={page.value} onValueChange={(next) => setPanel(String(next))} className="mr-auto">
+            {pages.map(({ value, label: name }) => (
+              <SegmentedControlItem key={value} value={value} className="after:absolute after:inset-x-0 after:-inset-y-1 pointer-coarse:after:-inset-y-3">
+                {name}
+              </SegmentedControlItem>
+            ))}
+          </SegmentedControl>
+        )}
         {prompt && <CopyIconButton value={prompt} label="Copy the prompt" icon={<PromptIcon />} />}
         {page.copy !== undefined && <CopyIconButton key={page.value} value={page.copy} label="Copy" />}
       </div>
       <div className="min-h-0 flex-1 site-scroll px-5 pt-5 pb-8">{page.body}</div>
+    </>
+  )
+}
+
+function Panel({ label, className, ...pages }: PanelProps & { label: string; className?: string }) {
+  return (
+    <aside aria-label={label} className={cn("flex min-h-0 min-w-0 flex-col site-card wide:col-span-2", className)}>
+      <PanelPages {...pages} />
     </aside>
   )
 }
@@ -56,11 +60,25 @@ function Panel({
 // is copied keeps its own lines.
 const unwrapped = (code: string) => code.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/\n +(?=\S)/g, " "))
 
+// Strings in the accent, comments and imports a step back, the rest in ink.
+const marks = /(\/\*[\s\S]*?\*\/|(?<![:"'`\w])\/\/[^\n]*)|("[^"\n]*"|`[^`]*`)|\b(import|from|export|const|let|function|return|type|satisfies)\b/g
+function painted(code: string) {
+  const out: ReactNode[] = []
+  let at = 0
+  for (const match of code.matchAll(marks)) {
+    const [text, comment, string] = match
+    out.push(code.slice(at, match.index), <span key={match.index} className={string && !comment ? "text-cobalt" : "text-faint"}>{text}</span>)
+    at = match.index + text.length
+  }
+  out.push(code.slice(at))
+  return out
+}
+
 function Code({ install, children }: { install?: string; children: string }) {
   return (
     <>
       {install && <InstallLine line={install} />}
-      <pre tabIndex={0} dir="ltr" className="font-mono text-xs leading-relaxed wrap-break-word whitespace-pre-wrap outline-none">{unwrapped(children)}</pre>
+      <pre tabIndex={0} dir="ltr" className="font-mono text-xs leading-relaxed wrap-break-word whitespace-pre-wrap outline-none">{painted(unwrapped(children))}</pre>
     </>
   )
 }
@@ -131,5 +149,5 @@ function Values({ facts }: { facts: Fact[] }) {
   )
 }
 
-export { Code, Panel, Props, Values }
+export { Code, Panel, PanelPages, Props, Values }
 export type { Fact, Page }

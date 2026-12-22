@@ -18,7 +18,7 @@ import { CommandChip, ManagerSwitch } from "../commands"
 import { add, install, newApp, requirements } from "../install"
 
 export const metadata: Metadata = {
-  title: "Full install guide",
+  title: "Install guide",
   description: "Add António and its pieces, set a brand, and point agents at it.",
 }
 
@@ -64,9 +64,9 @@ const agentFiles: { href: string; job: string }[] = [
 export default function Install() {
   return (
     <PageTransition>
-      <div data-page-content className="mx-auto w-full max-w-(--size-page) pb-16">
+      <div data-page-content className="w-full max-w-(--size-page) pb-16">
         <div className={specColumn}>
-          <SpecPage title="Full install guide" intro="Add António to an app, add pieces, set the brand and point your agent at it.">
+          <SpecPage title="Install guide" intro="Add António to an app, add pieces, set the brand and point your agent at it.">
             <SpecSection id="requirements" title="Requirements">
               <SpecList>
                 {requirements.map(({ name, need }) => (

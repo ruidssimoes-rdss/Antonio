@@ -17,27 +17,27 @@ function PageIntro({ title, children }: { title: string; children: ReactNode }) 
 }
 
 // A detail page's head (a piece, a Motion page, a foundation): its name at
-// the section step in ink, weight 500, 32 above the page's own row of
+// the heading step in ink, weight 500, 32 above the page's own row of
 // controls. Names only: a line passed with it stays for screen readers. Browse pages (an overview, the
 // Catalogue) keep PageIntro: the breadcrumb names them and nothing written
 // sits above their cards.
 function DetailHead({ title, children, className }: { title: string; children?: ReactNode; className?: string }) {
   return (
-    <div data-slot="detail-head" data-register="site" className={cn("mb-8 flex flex-col gap-2", className)}>
-      <h1 className="text-[length:var(--text-section)] leading-(--text-section--line-height) font-medium tracking-(--text-section--letter-spacing) text-foreground">{title}</h1>
+    <div data-slot="detail-head" className={cn("mb-8 flex flex-col gap-2 not-wide:sr-only", className)}>
+      <h1 className="text-heading font-medium tracking-(--text-heading--letter-spacing) text-foreground">{title}</h1>
       {children && <p className="sr-only">{children}</p>}
     </div>
   )
 }
 
-// A section head on a site page: the heading step (20 on 28) at weight 500 in ink,
+// A section head on a site page: the section step (15 on 20) at weight 500 in ink,
 // how many it holds beside it in quiet brackets. Names only: a line passed
 // with it stays for screen readers.
 // Sections sit 64 apart, their cards 24 under the head.
 function SectionHead({ id, title, count, line }: { id?: string; title: ReactNode; count?: number; line?: ReactNode }) {
   return (
     <div className="flex flex-col gap-1">
-      <h2 id={id} className="text-[length:var(--text-heading)] leading-(--text-heading--line-height) font-medium tracking-(--text-heading--letter-spacing) text-foreground">
+      <h2 id={id} className="text-section font-medium text-foreground">
         {title}
         {count !== undefined && (
           <span className="ml-1.5 font-normal text-muted-foreground tabular-nums">

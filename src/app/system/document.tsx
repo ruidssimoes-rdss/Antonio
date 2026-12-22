@@ -12,13 +12,14 @@ import { useCopied } from "@/components/ui/copy-button"
 // column. Only what you take away with you, a command or a prompt, sits in a
 // well.
 
+// Under the wide step the lit tab above already says the name.
 function DocumentTitle({ children }: { children: ReactNode }) {
-  return <h1 className="text-heading font-medium tracking-(--text-heading--letter-spacing)">{children}</h1>
+  return <h1 className="not-wide:sr-only text-heading font-medium tracking-(--text-heading--letter-spacing)">{children}</h1>
 }
 
 function DocumentSection({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
   return (
-    <section className="mt-12 flex flex-col gap-4">
+    <section className="mt-12 flex flex-col gap-4 not-wide:first-of-type:mt-0">
       <div className="flex min-h-7 items-center justify-between gap-4">
         <h2 className="text-section font-medium">{title}</h2>
         {action}

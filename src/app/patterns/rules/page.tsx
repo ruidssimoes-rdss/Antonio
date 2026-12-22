@@ -40,7 +40,7 @@ export default function Rules() {
           copy: `${rule.title}\n\n${rule.rule}\n\nCheck: ${rule.check}`,
           body: (
             <div className="flex flex-col gap-4 text-sm leading-5">
-              <h2 className="font-medium">{rule.title}</h2>
+              <h2 className="hidden font-medium wide:block">{rule.title}</h2>
               <p>
                 <Inline text={rule.rule} />
               </p>
@@ -48,7 +48,7 @@ export default function Rules() {
               {used.length > 0 && (
                 <p className="flex flex-wrap gap-x-3 gap-y-1 border-t border-border pt-4">
                   {used.map(({ slug, name }) => (
-                    <Link key={slug} href={`/patterns/${slug}`} className="rounded-xs underline-offset-4 outline-none hover:underline focus-visible:outline-(length:--size-focus) focus-visible:outline-ring focus-visible:outline-solid">
+                    <Link key={slug} href={`/patterns/${slug}`} className="flex min-h-6 items-center rounded-xs underline-offset-4 pointer-coarse:min-h-11 outline-none hover:underline focus-visible:outline-(length:--size-focus) focus-visible:outline-ring focus-visible:outline-solid">
                       {name}
                     </Link>
                   ))}

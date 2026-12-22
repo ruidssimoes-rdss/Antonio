@@ -130,9 +130,10 @@ function PageGrid({
 
   // Opening the grid brings the current page into view and focus to it, so
   // the arrows, Enter and Escape work at once.
-  // Covers sit in a page of their own, so they leave focus where it is.
+  // Covers sit in a page of their own, so they leave focus where it is, and
+  // so does a grid that is only a picture (inert).
   React.useEffect(() => {
-    if (cover) return
+    if (cover || list.current?.closest("[inert]")) return
     const current = list.current?.querySelector<HTMLElement>("[aria-current=page]") ?? list.current?.querySelector<HTMLElement>("[data-slot=page-grid-thumb]")
     current?.scrollIntoView({ block: "nearest" })
     current?.focus({ preventScroll: true })

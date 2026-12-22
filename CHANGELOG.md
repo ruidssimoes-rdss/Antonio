@@ -14,6 +14,10 @@ What changed in António, one entry per release, newest first. Small fixes and c
 
 - **Theme, Night**: softer greys. The page is `#1f1f1f` (was `#111111`), panels and cards `#2b2b2b` (was `#191919`), menus and tooltips `#353535` (was `#222222`). Status colours, cobalt, selection and the quiet greys move with them, solved again for the lighter ground so they read as clearly as before. Every app's Night changes on its next update; Day stays as it was. The theme generator uses the same values from installer `0.8.1`.
 
+### Fixed
+
+- **Page Grid**: inside an `inert` preview it no longer scrolls the page to its current tile or takes focus.
+
 ## 4.7.1
 
 21 December 2026

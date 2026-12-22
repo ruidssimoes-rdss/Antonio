@@ -60,9 +60,9 @@ const places: Place[] = [
     ],
   },
   { name: "Type", section: "foundations", things: pick("foundation", "faces text headings figures code") },
-  { name: "Space", section: "foundations", things: pick("foundation", "size spacing corners layout surfaces") },
+  { name: "Space", section: "foundations", things: [...pick("foundation", "size spacing corners layout"), { ...pick("foundation", "surfaces")[0], name: "Depth" }] },
   { name: "States", section: "foundations", things: pick("foundation", "states selection focus") },
-  { name: "Icons", section: "foundations", things: [{ ...pick("foundation", "icons")[0], name: "Set" }, part("icons/sizes", "Sizes")] },
+  { name: "Icons", section: "foundations", things: [{ ...pick("foundation", "icons")[0], name: "Icon set" }, part("icons/sizes", "Icon sizes")] },
   { name: "Motion", section: "foundations", things: pick("motion", all("motion")) },
   { name: "Patterns", section: "patterns", things: [...pick("pattern", all("pattern")), page("/patterns/rules", "Rules", "guidelines", "composition")] },
   {

@@ -6,10 +6,11 @@ import { cn } from "cn"
 
 import { DropdownMenuGroup, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
 
-import { FootMenu, InstallBar, PromptBar } from "./foot"
+import { InstallLine, PromptMenu, ViewMenu } from "./head-tools"
+import { PageHead } from "./page-head"
 
-// A whole screen, running, across the six columns beside the index, with the
-// bars at its foot. It lives in a frame of its own, so its layout answers its
+// A whole screen, running, across the six columns beside the index, under the
+// page's head with what shows, copies and installs it. It lives in a frame of its own, so its layout answers its
 // own width. Page and frame talk by message (src/app/blocks/stage.tsx).
 
 const noop = () => () => {}
@@ -25,6 +26,7 @@ function ScreenView({
   state: fixed,
   states = [],
   view = false,
+  named = false,
   command,
   prompt,
   lines,
@@ -35,8 +37,10 @@ function ScreenView({
   // The one state it opens in.
   state?: string
   states?: { value: string; label: string }[]
-  // Offers the screen's states and widths at its foot.
+  // Offers the screen's states and widths.
   view?: boolean
+  // A strip of tabs already shows its name on a small screen.
+  named?: boolean
   command: string
   prompt: string
   lines: string[]
@@ -69,27 +73,12 @@ function ScreenView({
   if (mounted && resolvedTheme && !first) setFirst(`${src}?theme=${theme}${state ? `&state=${state}` : ""}`)
 
   const shape = widths.find(({ value }) => value === width) ?? widths[0]
-  const now = states.length > 1 ? states.find(({ value }) => value === state)?.label : undefined
   return (
-    <div className="flex min-w-0 flex-col gap-2.5 wide:col-span-6 wide:min-h-0">
-      <h1 className="sr-only">{name}</h1>
-      <div className="flex h-[78dvh] min-h-0 justify-center wide:h-auto wide:flex-1">
-        <div style={{ maxWidth: shape.max }} className="relative size-full overflow-hidden rounded-md bg-background after:pointer-events-none after:absolute after:inset-0 after:rounded-md after:ring-1 after:ring-border after:ring-inset transition-[max-width] duration-move ease-drum motion-reduce:transition-none">
-          {first && (
-            <iframe
-              ref={frame}
-              src={first}
-              title={`${name}, running`}
-              onLoad={() => setReady(true)}
-              className={cn("size-full transition-opacity duration-quick ease-drum", ready ? "opacity-100" : "opacity-0")}
-            />
-          )}
-        </div>
-      </div>
-      <div className="grid shrink-0 gap-2.5 md:grid-cols-3">
-        <InstallBar line={command} className={view ? undefined : "md:col-span-2"} />
+    <>
+      <PageHead name={name} named={named} className={cn(!named && "flex-wrap wide:flex-nowrap")}>
+        <InstallLine line={command} className={named ? "flex-1 justify-between wide:mr-1 wide:flex-none" : "order-last w-full justify-between wide:order-none wide:mr-1 wide:w-auto"} />
         {view && (
-          <FootMenu label="View" value={[now, now && width === "full" ? "" : shape.label].filter(Boolean).join(", ")}>
+          <ViewMenu>
             {states.length > 1 && (
               <DropdownMenuGroup>
                 <DropdownMenuLabel>State</DropdownMenuLabel>
@@ -102,7 +91,7 @@ function ScreenView({
                 </DropdownMenuRadioGroup>
               </DropdownMenuGroup>
             )}
-            <DropdownMenuGroup>
+            <DropdownMenuGroup className="hidden wide:block">
               <DropdownMenuLabel>Width</DropdownMenuLabel>
               <DropdownMenuRadioGroup value={width} onValueChange={(next) => setWidth(String(next))}>
                 {widths.map(({ value, label }) => (
@@ -112,11 +101,24 @@ function ScreenView({
                 ))}
               </DropdownMenuRadioGroup>
             </DropdownMenuGroup>
-          </FootMenu>
+          </ViewMenu>
         )}
-        <PromptBar prompt={prompt} lines={lines} />
+        <PromptMenu prompt={prompt} lines={lines} />
+      </PageHead>
+      <div className="flex h-[calc(100dvh-(--spacing(48)))] min-h-120 min-w-0 justify-center wide:col-span-6 wide:h-auto wide:min-h-0">
+        <div style={{ maxWidth: shape.max }} className="relative size-full overflow-hidden site-card after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-border after:ring-inset transition-[max-width] duration-move ease-drum motion-reduce:transition-none">
+          {first && (
+            <iframe
+              ref={frame}
+              src={first}
+              title={`${name}, running`}
+              onLoad={() => setReady(true)}
+              className={cn("size-full transition-opacity duration-quick ease-drum", ready ? "opacity-100" : "opacity-0")}
+            />
+          )}
+        </div>
       </div>
-    </div>
+    </>
   )
 }
 

@@ -2,11 +2,14 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import type { ReactElement, ReactNode } from "react"
+import { useState, type ReactElement } from "react"
 import { cn } from "cn"
 
-import { ChevronDownIcon } from "@/components/icons"
+import { AntonioMark } from "@/components/antonio-mark"
+import { ChevronDownIcon, MenuIcon } from "@/components/icons"
+import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import type { CatalogueRow } from "@/catalogue"
@@ -14,17 +17,14 @@ import type { CatalogueRow } from "@/catalogue"
 import type { Place } from "./places"
 import { Search } from "./search"
 
-// The four bars at the top of every page, each two tiles wide. The bar of
-// the section on screen stays lit.
+// The four bars at the top of every page, each two tiles wide: a tint of the
+// ground, and the section on screen a card among them. With no room for four
+// they are one bar, with Search and a menu of every section at its end.
 
-// One bar's look: 28 tall with a mouse, 40 on a phone. Its words sit 20 in.
 const bar =
-  "flex h-10 min-w-0 items-center rounded-md bg-bar px-3 text-left text-sm outline-none transition-colors duration-quick ease-even hover:bg-lit focus-visible:outline-(length:--size-focus) focus-visible:outline-ring focus-visible:outline-solid data-popup-open:bg-lit aria-[current]:bg-lit data-lit:bg-lit sm:px-5 md:h-(--size-site-bar)"
+  "flex h-(--size-site-bar) min-w-0 items-center rounded-md bg-bar px-3.5 text-left text-sm outline-none transition-colors duration-quick ease-even hover:bg-lit focus-visible:outline-(length:--size-focus) focus-visible:outline-ring focus-visible:outline-solid data-popup-open:bg-lit aria-[current]:site-on data-lit:site-on"
 
-// An icon at a bar's end: the bar's height, no box of its own.
-const barIcon = "size-10 shrink-0 rounded-md md:size-(--size-site-bar) [&_svg:not([class*='size-'])]:size-4"
-
-const chevron = "size-4 shrink-0 transition-transform duration-quick ease-drum in-data-popup-open:rotate-180 motion-reduce:transition-none"
+const barIcon = "size-11 shrink-0 rounded-md wide:size-8 [&_svg:not([class*='size-'])]:size-5 wide:[&_svg:not([class*='size-'])]:size-4"
 
 function Tip({ label, children }: { label: string; children: ReactElement }) {
   return (
@@ -32,25 +32,6 @@ function Tip({ label, children }: { label: string; children: ReactElement }) {
       <TooltipTrigger render={children} />
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>
-  )
-}
-
-// A bar that opens a menu of pages as wide as itself.
-function BarMenu({ children, lit, className, label, list, at }: { children: ReactNode; lit?: boolean; className?: string; label?: string; list: { href: string; name: string }[]; at?: string }) {
-  return (
-    <DropdownMenu modal={false}>
-      <DropdownMenuTrigger aria-label={label} data-lit={lit || undefined} className={cn(bar, "w-full gap-3", className)}>
-        {children}
-        <ChevronDownIcon className={chevron} />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent sideOffset={10} className="w-(--anchor-width) site-menu">
-        {list.map(({ href, name }) => (
-          <DropdownMenuItem key={href} aria-current={href === at ? "page" : undefined} render={<Link href={href} />} className="aria-[current]:bg-popover-selected">
-            {name}
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
   )
 }
 
@@ -67,35 +48,95 @@ const design = [
   { href: "/patterns/list", name: "Patterns", section: "patterns" },
 ]
 
+const menu = [
+  [
+    { href: "/", name: "Catalogue", section: "catalogue" },
+    ...design,
+  ],
+  [
+    { href: "/get-started", name: "Get started", section: "docs" },
+    { href: "/get-started/install", name: "Install guide", section: "" },
+    { href: "/credits", name: "Credits", section: "" },
+  ],
+]
+
+// Every section, and Day or Night, on a small screen.
+function Menu({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false)
+  const section = sectionOf(pathname)
+  return (
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger render={<Button variant="ghost" size="icon" aria-label="Menu" className={cn(barIcon, "-mr-3 wide:hidden")} />}>
+        <MenuIcon />
+      </SheetTrigger>
+      <SheetContent className="gap-0 p-2 wide:hidden">
+        <SheetTitle className="px-3 py-2.5">Menu</SheetTitle>
+        {menu.map((list, index) => (
+          <nav key={index} aria-label={index ? "Docs" : "Sections"} className="border-b border-border py-2">
+            {list.map(({ href, name, section: own }) => (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => setOpen(false)}
+                aria-current={pathname === href || (own && own !== "docs" && own === section) ? "page" : undefined}
+                className="flex h-12 items-center rounded-md px-3 text-section outline-none focus-visible:outline-(length:--size-focus) focus-visible:-outline-offset-(--size-focus) focus-visible:outline-ring focus-visible:outline-solid aria-[current]:bg-popover-selected"
+              >
+                {name}
+              </Link>
+            ))}
+          </nav>
+        ))}
+        <div className="flex h-16 items-center justify-between pl-3 text-section">
+          Day or Night
+          <ThemeToggle className={barIcon} />
+        </div>
+      </SheetContent>
+    </Sheet>
+  )
+}
+
 function Bars({ places, rows, searching, onSearch }: { places: Place[]; rows: CatalogueRow[]; searching: boolean; onSearch: (open: boolean) => void }) {
-  const section = sectionOf(usePathname())
+  const pathname = usePathname()
+  const section = sectionOf(pathname)
   const inDesign = design.find((each) => each.section === section)
   const current = (name: string) => (section === name ? "true" : undefined)
   return (
-    <header data-site-header="" className="sticky top-0 z-40 bg-ground">
-      <nav aria-label="António" className="grid grid-cols-3 gap-2.5 p-2.5 md:grid-cols-4">
-        <div className={cn("relative col-span-3 flex rounded-md bg-bar transition-colors duration-quick ease-even has-[>a:hover]:bg-lit md:col-span-1", searching && "bg-lit")}>
-          <Link href="/" className={cn(bar, "flex-1 bg-transparent hover:bg-transparent")}>
+    <header data-site-header="" className="sticky top-0 z-40 border-b border-border bg-ground wide:border-transparent">
+      <nav aria-label="António" className="relative flex h-14 items-center px-4 wide:grid wide:h-auto wide:grid-cols-4 wide:gap-2.5 wide:p-2.5">
+        <div className="flex min-w-0 flex-1 items-center wide:relative wide:h-(--size-site-bar) wide:rounded-md wide:bg-bar wide:pr-0.5">
+          <Link href="/" className="mr-auto flex h-11 items-center gap-2.5 rounded-md text-section font-medium outline-none focus-visible:outline-(length:--size-focus) focus-visible:outline-ring focus-visible:outline-solid wide:h-full wide:flex-1 wide:px-3.5 wide:text-sm">
+            <AntonioMark size={18} />
             António
           </Link>
           <Tip label="Day or Night">
-            <ThemeToggle className={barIcon} />
+            <ThemeToggle className={cn(barIcon, "hidden wide:inline-flex")} />
           </Tip>
-          <Search places={places} rows={rows} open={searching} onOpenChange={onSearch} triggerClass={cn(barIcon, "sm:mr-2")} />
+          <Search places={places} rows={rows} open={searching} onOpenChange={onSearch} triggerClass={barIcon} />
         </div>
-        <Link href="/get-started" aria-current={current("docs")} className={cn(bar, "md:justify-end")}>
+        <Link href="/get-started" aria-current={current("docs")} className={cn(bar, "hidden wide:flex")}>
           Docs
         </Link>
-        <BarMenu lit={Boolean(inDesign)} list={design} at={inDesign?.href}>
-          Design
-          <span className="ml-auto truncate text-faint max-sm:invisible">{inDesign?.name}</span>
-        </BarMenu>
-        <Link href="/" aria-current={current("catalogue")} className={bar}>
+        <DropdownMenu modal={false}>
+          <DropdownMenuTrigger data-lit={inDesign ? "" : undefined} className={cn(bar, "hidden gap-3 wide:flex")}>
+            Design
+            <span className="mr-auto truncate text-faint">{inDesign?.name}</span>
+            <ChevronDownIcon className="size-4 shrink-0 transition-transform duration-quick ease-drum in-data-popup-open:rotate-180 motion-reduce:transition-none" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-(--anchor-width) site-menu">
+            {design.map(({ href, name }) => (
+              <DropdownMenuItem key={href} aria-current={href === inDesign?.href ? "page" : undefined} render={<Link href={href} />} className="aria-[current]:bg-popover-selected">
+                {name}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <Link href="/" aria-current={current("catalogue")} className={cn(bar, "hidden wide:flex")}>
           Catalogue
         </Link>
+        <Menu pathname={pathname} />
       </nav>
     </header>
   )
 }
 
-export { bar, barIcon, BarMenu, Bars, chevron, sectionOf, Tip }
+export { Bars, sectionOf, Tip }

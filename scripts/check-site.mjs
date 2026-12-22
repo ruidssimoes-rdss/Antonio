@@ -28,12 +28,17 @@
 //      page moves something on the stage within 1.5s; a Paged Reader page
 //      that scrolls fades its foot while more sits below (no half line).
 //   9. A demo's stand-in link (href "#") does not move the page.
+//  10. The page says its name: a title in sight, or the lit tab that stands
+//      for it, and the title and the index use the same words. Every control
+//      of the frame is at least 44px tall under a finger and 24px under a
+//      mouse. Nothing but the header stays over the content, and nothing is
+//      open until it is asked for.
 // And, at 1440, what the site's frame does:
 //   - the four bars start and end on the page's margins, 10px apart, and stay
 //     put from page to page;
 //   - the bars and the index read at 4.5:1 in Day and Night (axe
 //     color-contrast), on the page and on the open menu;
-//   - every row of tiles on the wall is full;
+//   - every row of tiles on the wall is full, on a phone and a tablet too;
 //   - Search opens empty every time, finds pages and foundations by name and
 //     by the other words for them (US spelling too), and opens what it finds;
 //   - an unknown address, and an unknown part of a foundation, answers 404
@@ -149,6 +154,29 @@ function probe() {
     const fontSize = parseFloat(style.fontSize)
     if (text && lineHeight && lineHeight < fontSize - 0.5 && el.getBoundingClientRect().height > lineHeight * 1.5 && style.display !== "inline") problems.push(`text on a ${lineHeight}px line at ${fontSize}px wraps onto lines that overlap: ${name(el)}`)
   }
+
+  // The page's name, and the size of the frame's own controls.
+  const frame = (el) => site(el) && !el.closest("[data-page-content]")
+  const heads = [...document.querySelectorAll("h1")].filter((el) => !el.closest("[data-demo-stage],[data-slot=screen-stage],[inert]"))
+  if (heads.length !== 1) problems.push(`${heads.length} page titles`)
+  const here = [...document.querySelectorAll("nav a[aria-current=page]")].filter((el) => shown(el) && frame(el)).pop()
+  const title = heads[0] && shown(heads[0]) ? heads[0].textContent.trim() : null
+  if (!title && !here && document.querySelector("[data-site-header]")) problems.push("no name in sight")
+  if (title && here && !here.closest("[aria-label=Packs]") && here.textContent.trim() !== title) problems.push(`the title says "${title}" and the index "${here.textContent.trim()}"`)
+  const least = matchMedia("(pointer: coarse)").matches ? 44 : 24
+  for (const el of document.querySelectorAll("a, button")) {
+    if (!document.querySelector("[data-site-header]") || !shown(el) || !frame(el)) continue
+    const after = getComputedStyle(el, "::after")
+    const reach = after.content !== "none" && after.position === "absolute" ? Math.max(0, -parseFloat(after.top) || 0) * 2 : 0
+    const height = Math.round(el.getBoundingClientRect().height + reach)
+    if (height < least) problems.push(`a control ${height}px tall, not ${least}: ${name(el)}`)
+  }
+  for (const el of document.querySelectorAll("body *")) {
+    if (!/fixed|sticky/.test(getComputedStyle(el).position) || !shown(el) || !frame(el) || !document.querySelector("[data-site-header]")) continue
+    if (el.getBoundingClientRect().height > innerHeight / 5) problems.push(`something stays over the content: ${name(el)}`)
+  }
+  // The Canvas opens on its own question: which page to start from.
+  if (location.pathname !== "/canvas" && [...document.querySelectorAll("[role=dialog]")].some((el) => shown(el) && frame(el))) problems.push("something is open before it is asked for")
 
   // Demos included.
   // Drawn on screen, read aloud or not (a Rating's stars are aria-hidden).
@@ -337,7 +365,9 @@ async function frameChecks() {
 
   // The wall and every pack: no row with a hole in it.
   const { packs } = JSON.parse(readFileSync(join(root, "src/catalogue/catalogue.json"), "utf8"))
-  for (const path of ["/", ...packs.filter(({ slug }) => slug !== "base").map(({ slug }) => `/packs/${slug}`)]) {
+  const walls = ["/", ...packs.filter(({ slug }) => slug !== "base").map(({ slug }) => `/packs/${slug}`)]
+  for (const [path, width] of walls.flatMap((path) => [1440, 820, 390].map((width) => [path, width]))) {
+    await page.setViewportSize({ width, height: 900 })
     await open(path)
     const holes = await page.evaluate(() => {
       const wall = document.querySelector("main .site-tiles")
@@ -346,8 +376,10 @@ async function frameChecks() {
       const box = wall.getBoundingClientRect()
       return Math.round((((box.width + 10) * (box.height + 10) - area) / ((box.width + 10) * (box.height + 10))) * 1000) / 10
     })
-    if (holes > 0.5) problems.push(`${path}: ${holes}% of the wall is empty, so a row has a hole in it`)
+    if (holes > 0.5) problems.push(`${path} at ${width}: ${holes}% of the wall is empty, so a row has a hole in it`)
   }
+
+  await page.setViewportSize({ width: 1440, height: 900 })
 
   // Search opens empty, and opens what it finds.
   async function ask(text) {

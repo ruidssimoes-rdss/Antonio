@@ -4,16 +4,19 @@ import Link from "next/link"
 import { useEffect, useRef, type ReactNode } from "react"
 import { cn } from "cn"
 
-import { BarMenu } from "./bars"
+import { ChevronLeftIcon } from "@/components/icons"
+
 import type { Place } from "./places"
+import { chip, Strip, Tabs } from "./strips"
 import { returnToWall } from "./wall-place"
 
 // The index of a long section, in two steps: its groups, then what is in the
 // open one. It stays where it is from page to page. With no room for two
-// columns it is two bars, each with a menu.
+// columns the Catalogue's is the wall itself, one step back, and the other
+// sections' is a strip of groups over a strip of pages.
 
 const row =
-  "flex h-8 shrink-0 items-center rounded-md px-5 text-sm text-faint outline-none hover:text-foreground focus-visible:outline-(length:--size-focus) focus-visible:-outline-offset-(--size-focus) focus-visible:outline-ring focus-visible:outline-solid aria-[current]:bg-bar aria-[current]:text-foreground"
+  "flex h-8 shrink-0 items-center rounded-md px-3 text-sm text-faint outline-none transition-colors duration-quick ease-even hover:text-foreground focus-visible:outline-(length:--size-focus) focus-visible:-outline-offset-(--size-focus) focus-visible:outline-ring focus-visible:outline-solid aria-[current]:site-on"
 
 function Column({ label, children }: { label: string; children: ReactNode }) {
   const list = useRef<HTMLElement>(null)
@@ -22,7 +25,7 @@ function Column({ label, children }: { label: string; children: ReactNode }) {
     list.current?.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" })
   })
   return (
-    <nav ref={list} aria-label={label} className="flex min-w-0 flex-col site-scroll">
+    <nav ref={list} aria-label={label} className="-m-1 flex min-w-0 flex-col site-scroll p-1 pt-2.5 pb-6">
       {children}
     </nav>
   )
@@ -30,19 +33,32 @@ function Column({ label, children }: { label: string; children: ReactNode }) {
 
 function IndexColumns({ places, pathname, wall }: { places: Place[]; pathname: string; wall: boolean }) {
   const group = places.find(({ things }) => things.some(({ href }) => href === pathname)) ?? places[0]
-  const thing = group.things.find(({ href }) => href === pathname)
   const groups = places.map(({ name, things }) => ({ name, href: things[0].href }))
   const screens = places.findIndex(({ things }) => things[0].kind === "block")
   return (
     <>
-      <div className="grid grid-cols-2 gap-2.5 wide:hidden">
-        <BarMenu label={`Group: ${group.name}`} list={[...(wall ? [{ name: "All", href: "/" }] : []), ...groups]} at={group.things[0].href}>
-          <span className="mr-auto truncate">{group.name}</span>
-        </BarMenu>
-        <BarMenu label={`Page: ${thing?.name ?? ""}`} list={group.things} at={pathname}>
-          <span className="mr-auto truncate">{thing?.name}</span>
-        </BarMenu>
-      </div>
+      {wall ? (
+        <Link
+          href="/"
+          scroll={false}
+          onClick={returnToWall}
+          className="-mb-2 -ml-1.5 flex h-11 items-center gap-1 self-start rounded-md pr-3 text-sm text-faint outline-none focus-visible:outline-(length:--size-focus) focus-visible:outline-ring focus-visible:outline-solid wide:hidden"
+        >
+          <ChevronLeftIcon className="size-4" />
+          Catalogue
+        </Link>
+      ) : (
+        <div className="flex flex-col gap-1 pt-2 wide:hidden">
+          <Strip label="Groups" at={group.name}>
+            {groups.map(({ name, href }) => (
+              <Link key={name} href={href} aria-current={name === group.name ? "true" : undefined} className={chip}>
+                {name}
+              </Link>
+            ))}
+          </Strip>
+          <Tabs label={group.name} list={group.things} at={pathname} />
+        </div>
+      )}
       <div className="col-span-2 hidden min-h-0 grid-cols-2 gap-2.5 wide:grid">
         <Column label="Groups">
           {wall && (
@@ -51,7 +67,7 @@ function IndexColumns({ places, pathname, wall }: { places: Place[]; pathname: s
             </Link>
           )}
           {groups.map(({ name, href }, index) => (
-            <Link key={name} href={href} aria-current={name === group.name ? "true" : undefined} className={cn(row, index === screens && "mt-8")}>
+            <Link key={name} href={href} aria-current={name === group.name ? "true" : undefined} className={cn(row, index === screens && "mt-6")}>
               {name}
             </Link>
           ))}
@@ -68,4 +84,23 @@ function IndexColumns({ places, pathname, wall }: { places: Place[]; pathname: s
   )
 }
 
-export { IndexColumns }
+// The documents' index: one short column that stays put while the page scrolls.
+function DocsIndex({ places, pathname }: { places: Place[]; pathname: string }) {
+  const list = (places.find(({ name }) => name === "Docs")?.things ?? []).filter(({ href }) => href !== "/canvas")
+  return (
+    <>
+      <div className="pt-2 wide:hidden">
+        <Tabs label="Docs" list={list} at={pathname} />
+      </div>
+      <nav aria-label="Docs" className="sticky top-(--size-site-head) col-span-2 hidden flex-col self-start pt-1.5 wide:flex">
+        {list.map(({ href, name }) => (
+          <Link key={href} href={href} aria-current={href === pathname ? "page" : undefined} className={cn(row, "w-1/2")}>
+            {name}
+          </Link>
+        ))}
+      </nav>
+    </>
+  )
+}
+
+export { DocsIndex, IndexColumns }

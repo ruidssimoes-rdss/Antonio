@@ -9,38 +9,39 @@ import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 
 import { Tip } from "./bars"
+import { PageHead } from "./page-head"
 
-// The canvas: one thing at its real size on one tile, four columns wide. The
-// tile stays from page to page; only what is on it changes. A piece in the
-// tile's own colour sits on the page's colour instead, so it shows.
+// The canvas: one thing at its real size on a stage, four columns wide, under
+// the page's head with its tools. The stage stays from page to page; only
+// what is on it changes. A piece in the card's own colour stands on the
+// page's colour instead, so it shows.
 
-function Canvas({ name, page = false, menu, tools, children }: { name: string; page?: boolean; menu?: ReactNode; tools?: ReactNode; children: ReactNode }) {
+function Canvas({ name, page = false, named, menu, tools, children }: { name: string; page?: boolean; named?: boolean; menu?: ReactNode; tools?: ReactNode; children: ReactNode }) {
   return (
-    <section aria-label={name} className={cn("relative flex min-h-[64dvh] min-w-0 flex-col rounded-md wide:col-span-4 wide:min-h-0", page ? "bg-background ring-1 ring-border ring-inset" : "bg-tile")}>
-      <h1 className="sr-only">{name}</h1>
-      {(menu || tools) && (
-        <div className="absolute top-3 right-3 z-10 flex items-center gap-1">
-          {tools}
-          {menu && (
-            <DropdownMenu>
-              <Tip label="Variants">
-                <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label="Variants" />}>
-                  <LayersIcon />
-                </DropdownMenuTrigger>
-              </Tip>
-              <DropdownMenuContent sideOffset={10} align="end" className="w-60 site-menu">
-                {menu}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )}
-        </div>
-      )}
+    <>
+      <PageHead name={name} named={named}>
+        {tools}
+        {menu && (
+          <DropdownMenu>
+            <Tip label="Variants">
+              <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label="Variants" className="pointer-coarse:size-11" />}>
+                <LayersIcon />
+              </DropdownMenuTrigger>
+            </Tip>
+            <DropdownMenuContent align="end" className="w-60 site-menu">
+              {menu}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
+      </PageHead>
+      <section aria-label={name} className={cn("relative flex min-h-[46dvh] min-w-0 flex-col overflow-hidden wide:col-span-4 wide:min-h-0", page ? "site-stage bg-none bg-background" : "site-stage")}>
       <PageTransition key={name}>
-        <div data-page-content className={cn("flex min-h-0 flex-1 flex-col overflow-auto overscroll-contain", (menu || tools) && "py-10")}>
+        <div data-page-content className={cn("flex min-h-0 flex-1 flex-col overflow-auto overscroll-x-contain wide:overscroll-contain")}>
           {children}
         </div>
       </PageTransition>
-    </section>
+      </section>
+    </>
   )
 }
 

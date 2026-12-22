@@ -3180,7 +3180,9 @@
    "pairsWith": [],
    "composedOf": [],
    "usedIn": [],
-   "usedBy": [],
+   "usedBy": [
+    "site/system"
+   ],
    "requiresTokens": [
     "--color-popover",
     "--text-section",
@@ -5765,7 +5767,7 @@
     "--grain",
     "--primary"
    ],
-   "size": 4061,
+   "size": 4104,
    "synonyms": [],
    "added": {
     "date": "2026-12-06"
@@ -7583,7 +7585,8 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/system"
    ],
    "requiresTokens": [
     "--panel-edge",

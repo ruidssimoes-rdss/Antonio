@@ -1,55 +1,37 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react"
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { cn } from "cn"
 
 import { BlockMiniature } from "@/app/blocks/overview"
 import { PieceMini } from "@/app/library/miniatures"
 
+import { useSystem } from "./context"
 import { Fit } from "./fit"
+import { PageHead } from "./page-head"
+import { chip, Strip } from "./strips"
+import { placeAll } from "./wall-grid"
 import { leaveWall, wallSpot } from "./wall-place"
 
-// The wall: every piece at its real size, eight tiles across. A tile says
-// its name under the pointer or on focus, and always on a touch screen.
+// The wall: every piece at its real size, on a card with its name at the
+// foot. The rich pieces lead at two by two and the small ones sit between.
 
-type WallItem = { href: string; name: string; kind: string; slug: string }
+type WallItem = { href: string; name: string; kind: string; slug: string; group?: string }
 
 // The pieces the wall opens with, picked to sit well side by side; the rest
 // follow in turn from every group.
 const first =
-  "calendar stat-card switch chart message slider sidebar date-picker select course-outline badge data-table rating alert-dialog command avatar tabs activity-calendar button menu paged-reader stepper checkbox meter timeline input-otp flashcard radio-group toolbar swatch-picker notification-inbox prompt-box word-card tree-view progress kbd file-upload breadcrumb card carousel".split(
+  "calendar chart stat-card data-table switch button course-outline message slider sidebar radio-group kbd command alert-dialog activity-calendar paged-reader avatar badge select tabs timeline flashcard checkbox rating menu notification-inbox meter stepper word-tiles input-otp time-picker prompt-box tree-view date-picker toolbar card split-layout toggle status-dot file-upload word-card question rolling-counter pulse app-shell carousel swatch-picker progress intro-card number-field breadcrumb reader accordion inspector screen-stage".split(
     " "
   )
-// The last row is always full: this many of these take two tiles.
-const wide = ["app-shell", "page-grid", "table", "split-layout", "density-strip", "screen-stage", "navigation-menu"]
-const columns = 8
 
-type Tile = WallItem & { size: string }
-
-function arrange(items: WallItem[]): Tile[] {
-  const spare = (columns - (items.length % columns)) % columns
-  const twos = new Set([...wide.filter((slug) => items.some((item) => item.slug === slug)), ...items.map(({ slug }) => slug)].slice(0, spare))
+function sorted(items: WallItem[]) {
   const rank = (slug: string) => {
     const at = first.indexOf(slug)
     return at < 0 ? first.length : at
   }
-  return [...items].sort((a, b) => rank(a.slug) - rank(b.slug)).map((item) => ({ ...item, size: twos.has(item.slug) ? "col-span-2" : "" }))
-}
-
-// A pack has fewer pieces, so each gets more room: two tiles by two, four to
-// a row. What is left over in the last row goes to its screens first: one
-// takes four by four, or a few take four by two. A small pack fills the
-// window with four by two alone, and a large one keeps the wall's own tiles.
-function arrangePack(items: WallItem[]): Tile[] {
-  if (items.length > 16) return arrange(items)
-  const order = [...items].sort((a, b) => Number(b.kind === "block") - Number(a.kind === "block"))
-  const over = items.length % 4
-  const doubles = items.length <= 4 ? items.length : over === 1 ? 0 : (4 - over) % 4
-  return order.map((item, index) => ({
-    ...item,
-    size: over === 1 && index === 0 ? "col-span-2 row-span-2 md:col-span-4 md:row-span-4" : index < doubles ? "col-span-2 row-span-2 md:col-span-4" : "col-span-2 row-span-2",
-  }))
+  return [...items].sort((a, b) => rank(a.slug) - rank(b.slug))
 }
 
 // A tile's piece runs only near the window.
@@ -64,13 +46,14 @@ function Near({ children }: { children: ReactNode }) {
     return () => observer.disconnect()
   }, [near])
   return (
-    <div ref={box} inert className="absolute inset-0 pointer-coarse:bottom-5">
+    <div ref={box} inert className="absolute inset-x-0 top-0 bottom-9">
       {near && children}
     </div>
   )
 }
 
-function Wall({ name = "Catalogue", items, bars }: { name?: string; items: WallItem[]; bars?: ReactNode }) {
+// Goes back to the spot the wall was left at, and remembers it on leaving.
+function useSpot() {
   useLayoutEffect(() => {
     const spot = wallSpot()
     if (spot !== null) window.scrollTo({ top: spot, behavior: "instant" })
@@ -84,28 +67,90 @@ function Wall({ name = "Catalogue", items, bars }: { name?: string; items: WallI
       leaveWall(at)
     }
   }, [])
+}
+
+function Tiles({ items }: { items: WallItem[] }) {
+  const placed = useMemo(() => placeAll(items), [items])
   return (
-    <main className="flex-1 px-2.5 pb-2.5">
-      <h1 className="sr-only">{name}</h1>
-      {bars && <div className="grid gap-2.5 pb-2.5 md:grid-cols-4">{bars}</div>}
-      <div className={cn("@container", !bars && "md:pt-(--size-site-wall)")}>
-        <ul className="site-tiles">
-          {(bars ? arrangePack(items) : arrange(items)).map(({ href, name, kind, slug, size }) => (
-            <li key={href} className={cn("group relative overflow-hidden rounded-md bg-tile transition-colors duration-quick ease-even has-[a:focus-visible]:bg-tile-on", size)}>
-              <Near>{kind === "piece" ? <Fit><PieceMini slug={slug} /></Fit> : <BlockMiniature fit slug={slug} />}</Near>
-              <span className="pointer-events-none absolute inset-x-0 bottom-0 truncate bg-linear-to-t from-tile from-50% to-transparent px-4 pt-5 pb-3 text-xs opacity-0 transition-opacity duration-quick ease-even group-hover:opacity-100 group-has-[a:focus-visible]:opacity-100 pointer-coarse:opacity-100">{name}</span>
-              <Link
-                href={href}
-                aria-label={name}
-                className="absolute inset-0 rounded-md outline-none focus-visible:outline-(length:--size-focus) focus-visible:-outline-offset-(--size-focus) focus-visible:outline-ring focus-visible:outline-solid"
-              />
-            </li>
+    <div className="@container">
+      <ul className="site-tiles">
+        {items.map(({ href, name, kind, slug }, index) => (
+          <li
+            key={href}
+            style={placed[index] as CSSProperties}
+            className="group relative overflow-hidden site-card transition-shadow duration-quick ease-even hover:shadow-(--site-shadow-up) has-[a:focus-visible]:shadow-(--site-shadow-up)"
+          >
+            <Near>{kind === "piece" ? <Fit><PieceMini slug={slug} /></Fit> : <BlockMiniature cover slug={slug} />}</Near>
+            <span className="pointer-events-none absolute inset-x-4 bottom-3 truncate text-xs text-faint transition-colors duration-quick ease-even group-hover:text-foreground">{name}</span>
+            <Link
+              href={href}
+              aria-label={name}
+              className="absolute inset-0 rounded-[inherit] outline-none focus-visible:outline-(length:--size-focus) focus-visible:-outline-offset-(--size-focus) focus-visible:outline-ring focus-visible:outline-solid"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+const page = "flex flex-1 flex-col px-4 pb-10 wide:px-2.5 wide:pb-2.5"
+
+// The Catalogue: all of it, or one group at a time.
+function Wall({ items, packs }: { items: WallItem[]; packs: string }) {
+  const { group, setGroup } = useSystem()
+  useSpot()
+  const groups = [...new Set(items.map((item) => item.group ?? ""))]
+  const shown = useMemo(() => (group ? items.filter((item) => item.group === group) : sorted(items.filter(({ kind }) => kind === "piece"))), [items, group])
+  const show = (next: string) => {
+    setGroup(next)
+    window.scrollTo({ top: 0, behavior: "instant" })
+  }
+  return (
+    <main className={page}>
+      <PageHead name="Catalogue" className="pt-4 wide:pt-10" />
+      <div className="sticky top-14 z-30 -mx-4 bg-ground px-4 pt-1 pb-3 wide:mx-0 wide:px-0 wide:pb-4">
+        <Strip label="Show" at={group}>
+          {["", ...groups].map((name) => (
+            <button key={name} type="button" aria-pressed={name === group} onClick={() => show(name)} className={chip}>
+              {name || "All"}
+            </button>
           ))}
-        </ul>
+          <Link href={packs} className={chip}>
+            Packs
+          </Link>
+        </Strip>
       </div>
+      <Tiles key={group} items={shown} />
     </main>
   )
 }
 
-export { Wall }
+// A pack: the wall with only its own on it, and the command that adds it all.
+function PackWall({ name, items, list, at, install }: { name: string; items: WallItem[]; list: { href: string; name: string }[]; at: string; install: ReactNode }) {
+  useSpot()
+  const { setGroup } = useSystem()
+  return (
+    <main className={page}>
+      <PageHead name={name} className="flex-wrap gap-y-3 pt-4 wide:pt-10">
+        {install}
+      </PageHead>
+      <div className="sticky top-14 z-30 -mx-4 bg-ground px-4 pt-1 pb-3 wide:mx-0 wide:px-0 wide:pb-4">
+        <Strip label="Packs" at={at}>
+          <Link href="/" onClick={() => setGroup("")} className={chip}>
+            All
+          </Link>
+          {list.map((pack) => (
+            <Link key={pack.href} href={pack.href} aria-current={pack.href === at ? "page" : undefined} className={cn(chip)}>
+              {pack.name}
+            </Link>
+          ))}
+        </Strip>
+      </div>
+      <Tiles items={items} />
+    </main>
+  )
+}
+
+export { PackWall, Wall }
 export type { WallItem }

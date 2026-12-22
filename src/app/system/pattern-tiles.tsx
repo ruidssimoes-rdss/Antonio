@@ -7,9 +7,10 @@ import { AiSparkleFilledIcon, FileSearchIcon, FileTextIcon, ListViewIcon, LogInI
 import { ErrorStateIcon, LayoutDashboardIcon, ListSearchIcon, RocketIcon, RulerIcon, SaveIcon } from "@/components/site-icons"
 import { patterns } from "@/app/patterns/patterns"
 
-import { BarMenu } from "./bars"
+import { Tabs } from "./strips"
 
-// The patterns, and the rules they keep: twelve tiles that fill two columns.
+// The patterns, and the rules they keep: twelve cards that fill two columns, or a
+// strip of tabs with no room for them.
 
 const icons: Record<string, typeof ListViewIcon> = {
   list: ListViewIcon,
@@ -29,13 +30,10 @@ const icons: Record<string, typeof ListViewIcon> = {
 const tiles = [...patterns.map(({ slug, name }) => ({ slug, name })), { slug: "rules", name: "Rules" }].map((tile) => ({ ...tile, href: `/patterns/${tile.slug}`, Icon: icons[tile.slug] ?? ListViewIcon }))
 
 function PatternTiles({ pathname }: { pathname: string }) {
-  const here = tiles.find(({ href }) => href === pathname)
   return (
     <>
-      <div className="wide:hidden">
-        <BarMenu label={`Pattern: ${here?.name ?? ""}`} list={tiles} at={pathname}>
-          <span className="mr-auto truncate">{here?.name}</span>
-        </BarMenu>
+      <div className="pt-2 wide:hidden">
+        <Tabs label="Patterns" list={tiles} at={pathname} />
       </div>
       <nav aria-label="Patterns" className="col-span-2 hidden min-h-0 auto-rows-fr grid-cols-2 gap-2.5 wide:grid">
         {tiles.map(({ href, name, Icon }) => {
@@ -46,11 +44,11 @@ function PatternTiles({ pathname }: { pathname: string }) {
               href={href}
               aria-current={on ? "page" : undefined}
               className={cn(
-                "relative flex min-h-0 items-center justify-center rounded-md bg-tile text-faint outline-none transition-colors duration-quick ease-even hover:text-foreground focus-visible:outline-(length:--size-focus) focus-visible:outline-ring focus-visible:outline-solid",
-                on && "bg-tile-on text-foreground"
+                "relative min-h-0 site-card text-faint outline-none transition-[color,box-shadow] duration-quick ease-even hover:text-foreground hover:shadow-(--site-shadow-up) focus-visible:outline-(length:--size-focus) focus-visible:outline-ring focus-visible:outline-solid",
+                on && "text-foreground ring-2 ring-cobalt ring-inset"
               )}
             >
-              <Icon className="size-5" />
+              <Icon className="absolute top-4 left-4 size-5" />
               <span className="absolute bottom-3 left-4 text-xs">{name}</span>
             </Link>
           )

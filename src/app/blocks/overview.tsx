@@ -32,7 +32,8 @@ const shownOf = (slug: string) => (whole.has(slug) ? frameOf(slug) : 880)
 // flashes Day in Night).
 // With fit, the whole screen, centred in the well with nothing cut: a
 // window 1100 wide, or a site section's own narrower one.
-function BlockMiniature({ slug, state, fit: fits = false }: { slug: string; state?: string; fit?: boolean }) {
+// With cover, an app screen grows until it reaches the foot of a tall well.
+function BlockMiniature({ slug, state, fit: fits = false, cover = false }: { slug: string; state?: string; fit?: boolean; cover?: boolean }) {
   const frameWidth = fits && !whole.has(slug) ? 1100 : frameOf(slug)
   const well = useRef<HTMLDivElement>(null)
   const frame = useRef<HTMLIFrameElement>(null)
@@ -51,12 +52,12 @@ function BlockMiniature({ slug, state, fit: fits = false }: { slug: string; stat
   useEffect(() => {
     const box = well.current
     if (!box) return
-    const fit = () => setScale(fits ? Math.min(1, (box.clientWidth - 40) / frameWidth, (box.clientHeight - 40) / 800) : (box.clientWidth - 40) / shownOf(slug))
+    const fit = () => setScale(fits ? Math.min(1, (box.clientWidth - 40) / frameWidth, (box.clientHeight - 40) / 800) : Math.max((box.clientWidth - 40) / shownOf(slug), cover && !whole.has(slug) ? (box.clientHeight - 20) / 800 : 0))
     fit()
     const observer = new ResizeObserver(fit)
     observer.observe(box)
     return () => observer.disconnect()
-  }, [slug, fits, frameWidth])
+  }, [slug, fits, cover, frameWidth])
 
   useEffect(() => {
     const box = well.current
@@ -107,7 +108,7 @@ function BlockMiniature({ slug, state, fit: fits = false }: { slug: string; stat
           style={
             fits
               ? { scale, width: frameWidth, marginLeft: frameWidth / -2 }
-              : { scale, width: frameWidth, left: centred.has(slug) ? 20 - ((1280 - shownOf(slug)) / 2) * scale : 20 }
+              : { scale, width: frameWidth, left: cover && centred.has(slug) ? `calc(50% - ${640 * scale}px)` : centred.has(slug) ? 20 - ((1280 - shownOf(slug)) / 2) * scale : 20 }
           }
           className={cn(
             "absolute h-200 overflow-hidden border border-border",

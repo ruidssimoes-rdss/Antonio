@@ -6,7 +6,7 @@ A component library for calm product UI. Every piece comes with its code, the th
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/catalogue-night.jpg">
-  <img alt="The António Catalogue: four bars over a wall of tiles, each with a live piece at its real size." src="docs/readme/catalogue-day.jpg">
+  <img alt="The António Catalogue: four bars over a wall of cards, each with a live piece at its real size." src="docs/readme/catalogue-day.jpg">
 </picture>
 
 ## What is in it

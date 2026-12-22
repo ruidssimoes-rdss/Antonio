@@ -30,12 +30,16 @@
 
 ## The site
 
-- One frame, in src/app/system: four bars (António with the theme and Search, Docs, Design, Catalogue) and eight columns, 10px margins and gaps, 28px bars. Its colours and utilities (ground, tile, bar, lit) live in system.css, belong to the site only and never ship to apps.
-- Three page types, no fourth: a wall of tiles (the Catalogue, packs), an index with a canvas and a panel on 2, 4 and 2 columns (pieces, Foundations, Motion), and tiles beside a running screen or a board (Patterns, Rules). Documents (Get started, the guide, Credits) read in one column.
+- One frame, in src/app/system: four bars (António with the theme and Search, Docs, Design, Catalogue) and eight columns, 10px margins and gaps, 36px bars. Its colours and utilities live in system.css, belong to the site only and never ship to apps.
+- Three materials, never mixed: the ground is flat, a card (site-card, site-stage) lies on it with its edge and shadow drawn as one, and a control is a tint of what is under it, with the one that is on a small card (site-on). The accent marks what is picked on a board.
+- Every page opens with its head (page-head.tsx): the name on the left, in the index's own words, and what you can do with it on the right. Three type sizes in the frame: heading, small and extra small.
+- Page types: a wall of cards (the Catalogue by group, packs), an index beside a stage and a panel on 2, 4 and 2 columns (pieces, Foundations, Motion), cards beside a running screen or a board (Patterns, Rules), and documents in one column beside their index.
+- wall-grid.ts places the wall: rich pieces lead at two by two, small ones take one column, the rest two, and every row is full at two, four and eight columns. A new piece takes two unless it is named there.
+- Under 1100px (the wide variant) the frame is one header with Search and a menu. The index becomes a way back (pieces) or strips of chips and tabs (strips.tsx), and a board's values open in a drawer on a tap. Nothing stays over the content but the header, and every control is 44px under a finger.
 - places.ts says where everything lives: the index, Search and the bars read it, and a live item with no place stops the build. A new piece goes under its job by itself; a new block is added to a group there.
 - A piece shows at its real size, alone, with code that matches what is on the canvas (scenes.tsx). Its variants and states sit in the one menu at the canvas's corner.
 - Names only: no taglines, no lead under a title, no captions. Controls are icons with tooltips.
-- npm run check:site holds the frame to this: the bars, full rows on every wall, Search, the index, unknown addresses and contrast.
+- npm run check:site holds the frame to this: the bars, full rows on every wall, titles, control sizes, Search, the index, unknown addresses and contrast.
 
 ## Git
 

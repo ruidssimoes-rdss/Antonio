@@ -2,12 +2,15 @@
 
 import { createContext, useContext } from "react"
 
-// What every page can reach: Search, and which page of the right panel was
-// last open, which holds from one piece to the next.
+// What every page can reach: Search, which page of the right panel was last
+// open, and which group the wall shows. All three hold from page to page.
 type System = {
   openSearch: () => void
   panel: string
   setPanel: (panel: string) => void
+  // The wall's group, or nothing for all of it.
+  group: string
+  setGroup: (group: string) => void
 }
 
 const SystemContext = createContext<System | null>(null)

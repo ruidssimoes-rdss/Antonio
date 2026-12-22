@@ -57,7 +57,7 @@ function AnimatedIconsStage() {
   return (
     <>
       <Row label="Header tab icons, 14px, in a dock like the header's">
-        <div ref={small} className="flex items-center gap-6">
+        <div ref={small} className="flex flex-wrap items-center gap-6">
           <div className="flex h-7 items-center gap-0.5 rounded-lg border border-border p-0.5">
             {tabs.map(({ name, label }) => (
               <a

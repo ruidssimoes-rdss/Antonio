@@ -50,14 +50,14 @@ ${fence("sh", [...install.setup, install.example].join("\n"))}
 
 Set up António in this app. Run ${install.setup[0]}, then ${add(["skill"])}. Before you build a screen, read ${siteUrl}/llms.txt and build it from António's pieces.
 
-Full install guide: ${siteUrl}/get-started/install.md
+Install guide: ${siteUrl}/get-started/install.md
 
 Page: ${siteUrl}/get-started
 `
 }
 
 function installMarkdown() {
-  return `# Full install guide
+  return `# Install guide
 
 Add António and its pieces, set a brand, and point agents at it.
 

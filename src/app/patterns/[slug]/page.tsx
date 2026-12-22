@@ -23,6 +23,7 @@ export default async function PatternPage({ params }: PageProps<"/patterns/[slug
   const lines = promptLines(pattern, siteUrl)
   return (
     <ScreenView
+      named
       key={slug}
       name={name}
       src={`/${stage.kind === "worked" ? "patterns" : "blocks"}/${stage.slug}/preview`}

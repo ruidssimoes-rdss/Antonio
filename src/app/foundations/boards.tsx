@@ -591,7 +591,7 @@ const icons: Record<string, () => Board> = {
   "": () => {
     const { names, grid, stroke } = iconsValues()
     return {
-      name: "Icons",
+      name: "Icon set",
       small: true,
       tiles: names.map((name): BoardTile => {
         const Icon = iconSet[name]

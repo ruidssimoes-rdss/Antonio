@@ -13,7 +13,7 @@ import { resolve } from "../../../packages/cli/bin/resolve.mjs"
 import type { Place, Thing } from "./places"
 
 // Search: the icon at the end of the first bar, or Cmd K. It drops under its
-// bar in the menus' own material: the field, then what it found, each with
+// bar in the menus' own paper: the field, then what it found, each with
 // the group it lives in.
 
 type Found = Thing & { place: string; leads: boolean }
@@ -152,7 +152,7 @@ function Drop({ places, rows, onClose }: { places: Place[]; rows: CatalogueRow[]
       role="dialog"
       aria-label="Search"
       onKeyDown={onKeys}
-      className="absolute inset-x-0 top-full z-50 mt-2.5 flex max-h-[min(--spacing(140),70dvh)] flex-col overflow-hidden site-menu text-sm shadow-paper duration-quick ease-drum animate-in fade-in-0 slide-in-from-top-1 motion-reduce:animate-none"
+      className="absolute inset-x-2.5 top-full z-50 mt-2 flex max-h-[min(--spacing(140),70dvh)] flex-col overflow-hidden site-menu bg-popover text-sm text-popover-foreground shadow-paper wide:inset-x-0 duration-quick ease-drum animate-in fade-in-0 slide-in-from-top-1 motion-reduce:animate-none"
     >
       <input
         ref={input}
@@ -169,7 +169,7 @@ function Drop({ places, rows, onClose }: { places: Place[]; rows: CatalogueRow[]
           setQuery(event.target.value)
           setAt(0)
         }}
-        className="h-12 w-full shrink-0 bg-transparent px-5 text-base outline-none placeholder:text-faint md:text-sm"
+        className="h-12 w-full shrink-0 bg-transparent px-4 text-base outline-none placeholder:text-faint md:text-sm"
       />
       <ul id={id} role="listbox" aria-label="Results" className={cn("site-scroll", found.length > 0 && "border-t border-border p-1.5")}>
         {found.map((thing, index) => (
@@ -180,14 +180,14 @@ function Drop({ places, rows, onClose }: { places: Place[]; rows: CatalogueRow[]
             aria-selected={index === at}
             onPointerMove={() => setAt(index)}
             onClick={() => go(thing)}
-            className={cn("flex h-10 cursor-default items-center justify-between gap-4 rounded-sm px-3.5 md:h-8", index === at && "bg-popover-accent")}
+            className={cn("flex h-11 cursor-default items-center justify-between gap-4 rounded-sm px-2.5 wide:h-8", index === at && "bg-popover-accent")}
           >
             <span className="truncate">{thing.name}</span>
             <span className="shrink-0 text-faint">{thing.place}</span>
           </li>
         ))}
       </ul>
-      {query.trim() && found.length === 0 && <p className="border-t border-border px-5 py-4 text-faint">No match</p>}
+      {query.trim() && found.length === 0 && <p className="border-t border-border px-4 py-4 text-faint">No match</p>}
     </div>
   )
 }
