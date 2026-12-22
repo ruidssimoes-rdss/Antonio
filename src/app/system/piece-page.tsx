@@ -13,12 +13,13 @@ import { Table } from "./table"
 // A piece's page, top to bottom: its name, the first example, how to install
 // it, every other example, its props, and the pieces before and after it.
 
-function PropsTable({ component }: { component: PropsComponent }) {
+// The piece itself needs no name over its props: the page has it.
+function PropsTable({ component, own }: { component: PropsComponent; own: boolean }) {
   return (
     <section>
-      <h3 className="site-lg font-strong">{component.name}</h3>
+      <h3 className={own ? "sr-only" : "site-lg font-strong"}>{component.name}</h3>
       <Table
-        className="mt-5"
+        className={own ? undefined : "mt-5"}
         head={["Prop", "Type", "Default", "Description"]}
         widths={[22, 24, 12, 42]}
         rows={component.props.map((prop) => ({
@@ -94,7 +95,7 @@ function PiecePage({
             {components
               .filter(({ props }) => props.length)
               .map((component) => (
-                <PropsTable key={component.name} component={component} />
+                <PropsTable key={component.name} component={component} own={component.name === name.replaceAll(" ", "")} />
               ))}
           </div>
         </Part>

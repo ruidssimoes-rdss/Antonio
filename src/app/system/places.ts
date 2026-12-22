@@ -66,7 +66,7 @@ const places: Place[] = [
   },
   { href: "/foundations/type", name: "Type", section: "foundations", things: pick("foundation", "faces text headings figures code") },
   { href: "/foundations/space", name: "Space", section: "foundations", things: [...pick("foundation", "size spacing corners layout"), { ...pick("foundation", "surfaces")[0], name: "Depth" }] },
-  { href: "/foundations/states", name: "States", section: "foundations", things: [first("states", "states/states", "States", "hover", "pressed", "disabled"), ...pick("foundation", "selection focus")] },
+  { href: "/foundations/states", name: "States", section: "foundations", things: [first("states", "states/controls", "Controls", "hover", "pressed", "disabled"), ...pick("foundation", "selection focus")] },
   { href: "/foundations/icons", name: "Icons", section: "foundations", things: [first("icons", "icons/set", "Icon set"), part("icons/sizes", "Icon sizes")] },
   { href: "/motion", name: "Motion", section: "foundations", things: pick("motion", all("motion")) },
   { href: "/patterns", name: "Patterns", section: "patterns", things: [...pick("pattern", all("pattern")), page("/patterns/rules", "Rules", "guidelines", "composition")] },

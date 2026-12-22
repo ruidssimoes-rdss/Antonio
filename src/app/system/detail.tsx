@@ -7,30 +7,17 @@ import { cn } from "cn"
 import { ArrowLeftIcon, ArrowRightIcon, ListViewIcon } from "@/components/icons"
 
 import { anchor, focus } from "./example"
-import { Tip } from "./tip"
 
-// The frame every page but the Catalogue shares: its name with the pages
-// before and after it, one column of parts with a dotted rule between them,
-// and the list of those parts beside it where there is room.
+// The frame every page but the Catalogue shares: its name, one column
+// of parts with a dotted rule between them, the pages before and after it at
+// its foot, and the list of its parts beside it where there is room.
 
 type Neighbour = { href: string; name: string } | undefined
 
 const raised = "bg-background shadow-xs inset-ring inset-ring-control-edge transition-colors duration-quick ease-even hover:bg-muted"
 
-function Step({ to, label, children }: { to: Neighbour; label: string; children: ReactNode }) {
-  if (!to) return null
-  return (
-    <Tip label={to.name}>
-      <Link href={to.href} aria-label={`${label}, ${to.name}`} className={cn("inline-flex size-7 items-center justify-center rounded-md text-quiet-foreground hover:text-muted-foreground pointer-coarse:relative pointer-coarse:after:absolute pointer-coarse:after:-inset-y-2 pointer-coarse:after:-inset-x-1 [&_svg]:size-4", raised, focus)}>
-        {children}
-      </Link>
-    </Tip>
-  )
-}
-
 const heading = "site-xl scroll-mt-24 font-strong"
 const Rule = () => <div aria-hidden="true" className="my-10 site-dots md:my-12" />
-
 
 // A part of the page, under its own rule: a heading the list beside the page links to.
 function Part({ name, id = anchor(name), action, first = false, children }: { name: string; id?: string; action?: ReactNode; first?: boolean; children: ReactNode }) {
@@ -91,17 +78,8 @@ function Detail({ name, previous, next, parts = [], children }: { name: string; 
   return (
     <div className="flex">
       <article className="mx-auto w-full max-w-304 min-w-0">
-        <header className="mb-10 flex items-start justify-between gap-2">
-          <h1 className="site-title font-strong">{name}</h1>
-          <div className="mt-0.75 flex shrink-0 items-center gap-2">
-            <Step to={previous} label="Previous">
-              <ArrowLeftIcon />
-            </Step>
-            <Step to={next} label="Next">
-              <ArrowRightIcon />
-            </Step>
-          </div>
-        </header>
+        {/* The bar says where you are; a phone's bar has no room to. */}
+        <h1 className="mb-10 site-title font-strong lg:sr-only">{name}</h1>
         {children}
         {(previous || next) && (
           <>

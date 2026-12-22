@@ -445,7 +445,7 @@ const fieldFocus = "border-ring ring-3"
 const state = (key: string, name: string, body: ReactNode, value: string, code: string): BoardTile => ({ key, name, body, facts: [{ name: "Look", value }], code })
 
 const statesBoards: Record<string, () => Board> = {
-  "states/states": () => {
+  "states/controls": () => {
     const v = statesValues()
     const button = (extra: Record<string, unknown> = {}, className?: string, busy = false) => (
       <Button tabIndex={-1} className={className} {...extra}>
@@ -454,7 +454,7 @@ const statesBoards: Record<string, () => Board> = {
       </Button>
     )
     const input = (extra: Record<string, unknown> = {}, className?: string) => <Input aria-label="Student" defaultValue="Tomás Amaro" tabIndex={-1} className={cn("max-w-40", className)} {...extra} />
-    return one("States", 4, [
+    return one("Controls", 4, [
         state("rest", "Rest", button(), "bg-primary", "<Button>Save</Button>"),
         state("hover", "Hover", button({ "data-hover": "" }), v.primaryHover, `className="hover:${v.primaryHover}"`),
         state("pressed", "Pressed", button({ "data-hover": "" }, "translate-y-px"), v.pressedClass, `className="${v.pressedClass}"`),

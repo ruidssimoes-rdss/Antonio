@@ -29,7 +29,7 @@
 //      that scrolls fades its foot while more sits below (no half line).
 //   9. A demo's stand-in link (href "#") does not move the page.
 //  10. The page says its name: a title in sight, or its place lit in the bar,
-//      and the title and the list use the same words. Every control
+//      never both, and the title and the list use the same words. Every control
 //      of the frame is at least 44px tall under a finger and 24px under a
 //      mouse. Nothing but the bar stays over the content, and nothing is
 //      open until it is asked for.
@@ -139,8 +139,8 @@ function probe() {
   const canvas = document.querySelector("[data-page-content]")
   if (canvas && canvas.scrollWidth > canvas.clientWidth + 1) problems.push(`the page's content scrolls sideways by ${canvas.scrollWidth - canvas.clientWidth}px`)
 
-  // One main landmark (a piece's demo may hold an app's frame with its own).
-  const mains = [...document.querySelectorAll("main,[role=main]")].filter(site)
+  // One main landmark (a piece's demo, or its picture on a card, may hold an app's frame with its own).
+  const mains = [...document.querySelectorAll("main,[role=main]")].filter((el) => site(el) && !el.closest("[inert]"))
   if (mains.length > 1) problems.push(`${mains.length} main landmarks: ${mains.slice(1).map(name).join(", ")}`)
 
   for (const el of document.querySelectorAll("body *")) {
@@ -166,6 +166,10 @@ function probe() {
   // The Catalogue is the front page: on a phone the brand is its name.
   if (!title && !here && location.pathname !== "/" && document.querySelector("[data-site-header]")) problems.push("no name in sight")
   if (title && here && here.textContent.trim() !== title) problems.push(`the title says "${title}" and the list "${here.textContent.trim()}"`)
+  // The bar says the page's name, so nothing under it says it again.
+  const plain = (el) => el?.textContent.replaceAll(" ", "").trim()
+  const crumb = plain([...document.querySelectorAll("[data-site-header] [aria-current=page]")].find(shown))
+  if (crumb && [...document.querySelectorAll("[data-page-content] :is(h1, h2, h3)")].some((el) => shown(el) && site(el) && plain(el) === crumb)) problems.push(`"${crumb}" is in the bar and again as a title`)
   const least = matchMedia("(pointer: coarse)").matches ? 44 : 24
   for (const el of document.querySelectorAll("a, button")) {
     if (!document.querySelector("[data-site-header]") || !shown(el) || !frame(el)) continue

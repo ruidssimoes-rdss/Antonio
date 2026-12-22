@@ -31,8 +31,8 @@
 ## The site
 
 - One frame for every page, in src/app/system: the list of everything down the left (248px), a bar along the top with where you are (56px), and the page beside them in one 1216px column. Only Canvas and the bare previews stand outside it. Its type sizes and utilities live in system.css, belong to the site only and never ship to apps.
-- Every page is made of the same parts, and nothing new is drawn for one page: Detail (the title, previous and next, On this page), an example (its box on the fabric, with its tools and the Preview and Code switcher), a board of equal cards (Foundations), the one Table, the one install block, and rows for lists. The Catalogue is the cards, by group.
-- One switcher everywhere (example.tsx). A title or an action already on screen is never repeated.
+- Every page is made of the same parts, and nothing new is drawn for one page: Detail (previous and next at its foot, On this page), an example (its box on the fabric, with its tools and the Preview and Code switcher), a board of equal cards (Foundations), the one Table, the one install block, and rows for lists. The Catalogue is the cards, by group.
+- One switcher everywhere (example.tsx). A title or an action already on screen is never repeated. The bar says the page's name, so a page shows its own title only on a phone, where the bar has no room for it; previous and next stand at its foot alone.
 - Every row of the list has its own icon, in the colour of its name on hover and on the current page: nav-icons.ts by hand, piece-icons.ts by its script.
 - Icons are António's own drawings, one tone. Their sources are the SVGs in icons/kit and icons/site, built by npm run icons:build. No outside icon set, ever. The Icons page in Foundations shows every one of them.
 - Under 1024px the list becomes a menu behind one button, and every control is 44px under a finger. A table of words stands its cells one under another.

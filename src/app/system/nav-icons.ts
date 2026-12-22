@@ -100,7 +100,7 @@ const navIcons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   "/foundations/corners": CropRatioIcon,
   "/foundations/layout": LayoutSplitIcon,
   "/foundations/surfaces": LayersIcon,
-  "/foundations/states/states": ToggleOnIcon,
+  "/foundations/states/controls": ToggleOnIcon,
   "/foundations/selection": SelectAllIcon,
   "/foundations/focus": KeyboardIcon,
   "/foundations/icons/set": StarIcon,
