@@ -290,7 +290,7 @@ const cards: Card[] = [
   { kind: "foundation", slug: "icons", status: "stable", synonyms: ["icon", "iconography"] },
   { kind: "foundation", slug: "selection", status: "stable", aliases: ["foundations/marks"] },
   { kind: "foundation", slug: "faces", status: "stable", synonyms: ["font", "fonts", "typeface", "weight", "bold", "heavy"] },
-  { kind: "foundation", slug: "text", status: "stable", aliases: ["foundations/type"], synonyms: ["type", "typography", "font size"] },
+  { kind: "foundation", slug: "text", status: "stable", aliases: [], synonyms: ["type", "typography", "font size"] },
   { kind: "foundation", slug: "headings", status: "stable" },
   { kind: "foundation", slug: "figures", status: "stable" },
   { kind: "foundation", slug: "code", status: "stable" },
