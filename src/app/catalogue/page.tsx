@@ -7,8 +7,8 @@ export const metadata: Metadata = { title: "Catalogue", alternates: { canonical:
 
 const groups = places
   .filter(({ section }) => section === "catalogue")
-  .map(({ name, things }) => ({ name, cards: things.map(({ href, name: title, kind, slug }) => ({ href, name: title, kind, slug })) }))
+  .map(({ name, href: to, things }) => ({ name, href: to, cards: things.map(({ href, name: title, kind, slug }) => ({ href, name: title, kind, slug })) }))
 
 export default function CataloguePage() {
-  return <Overview groups={groups} />
+  return <Overview title="Catalogue" groups={groups} />
 }

@@ -6,7 +6,7 @@ import { PauseCircleIcon, RefreshCcwIcon } from "@/components/site-icons"
 import { ReducedMotionScope, useReducedMotion } from "@/components/ui/use-reduced-motion"
 import { Detail, heading, Part, Rule, type Neighbour } from "@/app/system/detail"
 import { anchor, Examples, iconButton } from "@/app/system/example"
-import { Cards, type Card } from "@/app/system/overview"
+import { Things, type Card } from "@/app/system/overview"
 import { Table } from "@/app/system/table"
 import { Tip } from "@/app/system/tip"
 
@@ -148,7 +148,7 @@ function MotionPage({
       )}
       {usedBy.length > 0 && (
         <Part name="Used by">
-          <Cards cards={usedBy} />
+          <Things cards={usedBy} />
         </Part>
       )}
     </Detail>

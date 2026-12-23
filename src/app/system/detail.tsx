@@ -8,7 +8,7 @@ import { ArrowLeftIcon, ArrowRightIcon, ListViewIcon } from "@/components/icons"
 
 import { anchor, focus } from "./example"
 
-// The frame every page but the Catalogue shares: its name, one column
+// The frame every page but the overviews (overview.tsx) shares: its name, one column
 // of parts with a dotted rule between them, the pages before and after it at
 // its foot, and the list of its parts beside it where there is room.
 
@@ -74,6 +74,29 @@ function OnThisPage({ parts }: { parts: { id: string; name: string }[] }) {
 
 const step = cn("site-sm inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-strong", raised, focus)
 
+// The pages before and after this one, at its foot.
+function Steps({ previous, next, className }: { previous?: Neighbour; next?: Neighbour; className?: string }) {
+  if (!previous && !next) return null
+  return (
+    <nav aria-label="Next pages" className={cn("flex justify-between gap-3", className)}>
+      {previous ? (
+        <Link href={previous.href} className={step}>
+          <ArrowLeftIcon className="size-4 text-quiet-foreground" />
+          {previous.name}
+        </Link>
+      ) : (
+        <span />
+      )}
+      {next && (
+        <Link href={next.href} className={step}>
+          {next.name}
+          <ArrowRightIcon className="size-4 text-quiet-foreground" />
+        </Link>
+      )}
+    </nav>
+  )
+}
+
 function Detail({ name, previous, next, parts = [], children }: { name: string; previous?: Neighbour; next?: Neighbour; parts?: { id: string; name: string }[]; children: ReactNode }) {
   return (
     <div className="flex">
@@ -81,32 +104,13 @@ function Detail({ name, previous, next, parts = [], children }: { name: string; 
         {/* The bar says where you are; a phone's bar has no room to. */}
         <h1 className="mb-10 site-title font-strong lg:sr-only">{name}</h1>
         {children}
-        {(previous || next) && (
-          <>
-            <Rule />
-            <nav aria-label="Next pages" className="flex justify-between gap-3">
-              {previous ? (
-                <Link href={previous.href} className={step}>
-                  <ArrowLeftIcon className="size-4 text-quiet-foreground" />
-                  {previous.name}
-                </Link>
-              ) : (
-                <span />
-              )}
-              {next && (
-                <Link href={next.href} className={step}>
-                  {next.name}
-                  <ArrowRightIcon className="size-4 text-quiet-foreground" />
-                </Link>
-              )}
-            </nav>
-          </>
-        )}
+        {(previous || next) && <Rule />}
+        <Steps previous={previous} next={next} />
       </article>
       {parts.length > 1 && <OnThisPage parts={parts} />}
     </div>
   )
 }
 
-export { Detail, heading, Part, Rule }
+export { Detail, heading, Part, Rule, Steps }
 export type { Neighbour }

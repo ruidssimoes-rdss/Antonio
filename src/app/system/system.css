@@ -35,7 +35,7 @@
 
 /* The frame's own type: size and line together, one step per job. */
 @theme inline static {
-  --font-weight-strong: 600;
+  --font-weight-strong: 500;
   --size-site-side: 248px;
 }
 @utility site-xs {

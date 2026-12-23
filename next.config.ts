@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Every build compiles from nothing. The cache kept between builds can
+  // bring back the stylesheet of an older theme (scripts/check-built.mjs).
+  experimental: { turbopackFileSystemCacheForBuild: false },
   // Old addresses come from the catalogue (src/catalogue/catalogue.json):
   // each item's aliases send to it; an archived item's page sends to the
   // item that replaced it, an internal one's to where it lives now. The .md

@@ -13,6 +13,7 @@
     "dev": "next dev",
     "prebuild": "npm run registry:build && npm run catalogue && node scripts/routes.mjs && node scripts/props.mjs && node scripts/examples.mjs && node scripts/piece-icons.mjs",
     "build": "next build",
+    "postbuild": "node scripts/check-built.mjs",
     "start": "next start",
     "lint": "eslint && node scripts/check-rules.mjs && node scripts/theme-parity.mjs && node scripts/canvas.mjs && npm run catalogue -- --check",
     "registry:build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/registry.mjs",

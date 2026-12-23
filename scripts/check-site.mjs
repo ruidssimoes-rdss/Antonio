@@ -378,7 +378,18 @@ async function frameChecks() {
 
   // Every heading of the list has its own page, a card for each thing in it.
   await open("/catalogue")
-  const headings = await page.evaluate(() => [...new Set([...document.querySelectorAll("aside nav a")].filter((el) => el.parentElement.querySelector("button")).map((el) => el.getAttribute("href")))])
+  // The groups are closed until asked for, and one is open at a time.
+  const headed = () => page.evaluate(() => [...document.querySelectorAll("aside nav a")].filter((el) => el.parentElement.querySelector("button")).map((el) => el.getAttribute("href")))
+  const openFolds = () => page.locator("aside nav button[aria-expanded=true]").count()
+  if (await openFolds()) problems.push("/catalogue: a group of the list is open before it is asked for")
+  const headings = await headed()
+  for (const href of [...headings]) {
+    await page.locator(`aside nav div:has(> a[href="${href}"]) > button`).click()
+    if ((await openFolds()) !== 1) problems.push(`${href}: opening it in the list leaves another open`)
+    for (const inner of await headed()) if (!headings.includes(inner)) headings.push(inner)
+    const { pathname } = new URL((await fetch(`${base}${href}`)).url)
+    if (pathname !== href) problems.push(`${href}: its heading opens ${pathname} instead`)
+  }
   if (headings.length < 20) problems.push(`the list has ${headings.length} headings with a page of their own`)
   for (const path of headings) {
     await open(path)
@@ -387,6 +398,7 @@ async function frameChecks() {
   }
   // The name opens it, and on its own page folds the list.
   await open("/catalogue")
+  await page.locator('aside nav button[aria-label="Foundations, contents"]').click()
   await page.locator('aside nav a[href="/foundations/colour"]').click()
   await page.waitForURL(/\/foundations\/colour$/)
   await page.locator('aside nav a[href="/foundations/colour/surfaces"]').waitFor({ timeout: 3000 }).catch(() => problems.push("Colour opens its page but not its list"))

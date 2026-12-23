@@ -7,12 +7,11 @@ import { getPattern } from "@/app/patterns/patterns"
 import { built } from "@/catalogue"
 
 import type { BoardPage } from "./board"
-import { Detail, Part } from "./detail"
-import { Cards, type Card } from "./overview"
+import { GroupPage, Overview, type Card } from "./overview"
 import { neighbours, places, type Thing } from "./places"
 
-// A group's own page: a card for everything in it, the Catalogue's cards.
-// What a card shows is the thing itself: the first values of a foundation,
+// A group's own page: a tile for everything in it, the Catalogue's tiles.
+// What a tile shows is the thing itself: the first values of a foundation,
 // a behaviour's first example, a pattern's screen, the first piece of a pack.
 
 // The intervals, not the 13 steps, which would be too small to read.
@@ -90,23 +89,11 @@ function cardOf({ href, name, kind, slug }: Thing): Card {
 function OverviewPage({ href }: { href: string }) {
   if (href === "/foundations") {
     const groups = places.filter(({ section }) => section === "foundations")
-    return (
-      <Detail name="Foundations" parts={groups.map(({ name }) => ({ id: name.toLowerCase(), name }))} {...neighbours(href)}>
-        {groups.map(({ name, things }, index) => (
-          <Part key={name} name={name} first={index === 0}>
-            <Cards cards={things.map(cardOf)} />
-          </Part>
-        ))}
-      </Detail>
-    )
+    return <Overview title="Foundations" groups={groups.map(({ name, href: to, things }) => ({ name, href: to, cards: things.map(cardOf) }))} {...neighbours(href)} />
   }
   const place = places.find((each) => each.href === href)
   if (!place) return null
-  return (
-    <Detail name={place.name} {...neighbours(href)}>
-      <Cards cards={place.things.map(cardOf)} />
-    </Detail>
-  )
+  return <GroupPage title={place.name} cards={place.things.map(cardOf)} {...neighbours(href)} />
 }
 
 export { OverviewPage }

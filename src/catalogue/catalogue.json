@@ -14094,9 +14094,7 @@
    "line": "Body 13px. Secondary text changes colour, never size.",
    "path": "/foundations/text",
    "status": "stable",
-   "aliases": [
-    "foundations/type"
-   ],
+   "aliases": [],
    "alternativeTo": [],
    "pairsWith": [],
    "composedOf": [],

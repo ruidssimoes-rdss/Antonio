@@ -3,9 +3,8 @@ import { notFound } from "next/navigation"
 import { Suspense } from "react"
 
 import { add } from "@/app/get-started/install"
-import { Detail } from "@/app/system/detail"
 import { Install } from "@/app/system/install"
-import { Cards } from "@/app/system/overview"
+import { GroupPage } from "@/app/system/overview"
 import { neighbours } from "@/app/system/places"
 import { built, packOf, packs } from "@/catalogue"
 
@@ -33,9 +32,8 @@ async function PackPage({ params }: Pick<PageProps<"/packs/[pack]">, "params">) 
   if (!pack || pack.slug === "base") notFound()
   const cards = built.filter((item) => item.pack === pack.slug && (item.kind === "piece" || item.kind === "block")).map(({ path, name, kind, slug }) => ({ href: path, name, kind, slug }))
   return (
-    <Detail name={pack.name} {...neighbours(`/packs/${pack.slug}`)}>
-      <Cards cards={cards} />
+    <GroupPage title={pack.name} cards={cards} {...neighbours(`/packs/${pack.slug}`)}>
       <Install command={add(["pack", pack.slug])} />
-    </Detail>
+    </GroupPage>
   )
 }
