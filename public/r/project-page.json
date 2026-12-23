@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "project-page",
   "title": "Project page",
-  "description": "A short case study built around a wide screen.",
+  "description": "Archived: use editorial-page.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/button",
@@ -21,7 +21,7 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "5.0.0",
+    "release": "6.0.0",
     "changes": [
       {
         "date": "2026-12-11",

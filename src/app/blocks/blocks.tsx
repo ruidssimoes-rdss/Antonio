@@ -7,11 +7,9 @@ import {
   CheckIcon,
   CreditCardIcon,
   FileSearchIcon,
-  HomeIcon,
   type IconComponent,
   LibraryIcon,
   ListViewIcon,
-  MessageQuestionIcon,
   PencilIcon,
   SettingsIcon,
   SideSheetIcon,
@@ -25,37 +23,23 @@ import {
   ExamPartIcon,
   FlashcardIcon,
   FormFieldsIcon,
-  HeadingIcon,
   KpiCardIcon,
   LayoutBentoIcon,
-  LayoutCardsIcon,
-  LayoutFooterIcon,
   LayoutHeaderIcon,
-  PanelTopIcon,
   PasswordFieldIcon,
   PricingColumnsIcon,
   RocketIcon,
-  SolutionStepsIcon,
   TableIcon,
   WordCardIcon,
 } from "@/components/site-icons"
 import { AgentApprovalBlock } from "@/components/blocks/agent-approval"
-import { DashboardHeaderBlock } from "@/components/blocks/dashboard-header"
 import { EmptyStatesBlock } from "@/components/blocks/empty-states"
-import { FaqBlock } from "@/components/blocks/faq"
-import { FeatureGridBlock } from "@/components/blocks/feature-grid"
-import { FooterBlock } from "@/components/blocks/footer"
 import { PricingBlock } from "@/components/blocks/pricing"
 import { QuestionnaireBlock } from "@/components/blocks/questionnaire"
 import { ReconciliationBlock } from "@/components/blocks/reconciliation"
 import { RightPanelsBlock } from "@/components/blocks/right-panels"
-import { SectionHeaderBlock } from "@/components/blocks/section-header"
-import { SettingsBlock } from "@/components/blocks/settings"
 import { SignInBlock } from "@/components/blocks/sign-in"
 import { SiteNavBlock } from "@/components/blocks/site-nav"
-import { StepsBlock } from "@/components/blocks/steps"
-import { TableWithFiltersBlock } from "@/components/blocks/table-with-filters"
-import { SiteHeroBlock } from "@/components/blocks/site-hero"
 import { BillingUsageBlock } from "@/components/blocks/billing-usage"
 import { TeamPermissionsBlock } from "@/components/blocks/team-permissions"
 import { OnboardingChecklistBlock } from "@/components/blocks/onboarding-checklist"
@@ -67,9 +51,7 @@ import { StarterSettingsBlock } from "@/components/blocks/starter-settings"
 import { StarterOverviewBlock } from "@/components/blocks/starter-overview"
 import { LongReadBlock } from "@/components/blocks/long-read"
 import { TodayBlock } from "@/components/blocks/today"
-import { CourseHomeBlock } from "@/components/blocks/course-home"
 import { ChapterBlock } from "@/components/blocks/chapter"
-import { LessonBlock } from "@/components/blocks/lesson"
 import { PracticeBlock } from "@/components/blocks/practice"
 import { ExamBlock } from "@/components/blocks/exam"
 import { ResultsBlock } from "@/components/blocks/results"
@@ -77,8 +59,6 @@ import { VerbFormsBlock } from "@/components/blocks/verb-forms"
 import { WordsBlock } from "@/components/blocks/words"
 import { WordBlock } from "@/components/blocks/word"
 import { FlashcardsBlock } from "@/components/blocks/flashcards"
-import { PortfolioHomeBlock } from "@/components/blocks/portfolio-home"
-import { ProjectPageBlock } from "@/components/blocks/project-page"
 import { EditorialPageBlock } from "@/components/blocks/editorial-page"
 
 // A block's props when it has states the stage switches between.
@@ -131,9 +111,10 @@ const blocks: Block[] = [
       { value: "empty", label: "Empty" },
       { value: "error", label: "Error" },
       { value: "open", label: "Row open" },
+      { value: "new", label: "New project" },
     ],
     use: [
-      "Parts: The trail in the top strip, one action in the top row, Search and filters on the list's toolbar, the framed Data Table, a row opening the right panel.",
+      "Parts: The trail in the top strip, one action in the top row, Search and filters on the list's toolbar, the framed Data Table, a row opening the right panel, New project opening the takeover.",
       "The first list in a new app: rename the record and swap the columns, keep the arrangement.",
       "Search is the icon on the list's toolbar; the app's one Search stays in the top strip.",
     ],
@@ -168,9 +149,13 @@ const blocks: Block[] = [
     file: "src/components/blocks/starter-settings.tsx",
     Block: StarterSettingsBlock as ComponentType<BlockProps>,
     aside: true,
+    states: [
+      { value: "page", label: "One page" },
+      { value: "sections", label: "Sections" },
+    ],
     use: [
-      "Parts: One 400px column centred in the panel, sections on thin rules (each a title, a line and its fields), Save in the top row, Delete last behind an Alert Dialog.",
-      "Every setting on one page while there are a handful of sections; past that, split them with the trail's switcher, as Settings does.",
+      "Parts: A Focused Column in the panel, its sections one under the other (each a title, a line and its fields), Payouts as a Description List, Save in the top row, Delete last behind an Alert Dialog.",
+      "Every setting on one page while there are a handful of sections; past that, show one at a time from the trail's switcher, as the Sections state does.",
       "Save sits in the top row, so it stays in reach however far the page scrolls.",
     ],
   },
@@ -185,12 +170,13 @@ const blocks: Block[] = [
     aside: true,
     states: [
       { value: "demo", label: "Demo" },
+      { value: "year", label: "Heatmap" },
       { value: "long", label: "Long" },
       { value: "empty", label: "Empty" },
       { value: "error", label: "Error" },
     ],
     use: [
-      "Parts: Metric tabs, the chosen metric per day in a section, the latest records in a framed table, the period in the trail's switcher.",
+      "Parts: Metric tabs, the chosen metric in a section (a bar a day, or a heatmap by week or by hour), the latest records in a framed table, the period in the trail's switcher.",
       "The page an app opens on: a few numbers, how one moved, what changed last.",
       "A chosen metric tab is a state, not a card; nothing inside the panel sits in a box.",
     ],
@@ -212,49 +198,6 @@ const blocks: Block[] = [
       "Parts: The mark and a list of links beside a 400px form; an error on a wrong password.",
       "The one screen before an app, on its own page with nothing around it: no divider, no footer line, no provider buttons.",
       "Keep the error under the field it is about, and say what to do next.",
-    ],
-  },
-  {
-    slug: "settings",
-    group: "App",
-    name: "Settings",
-    icon: SettingsIcon,
-    description: "Account settings in sections, with Save and a danger zone.",
-    file: "src/components/blocks/settings.tsx",
-    Block: SettingsBlock as ComponentType<BlockProps>,
-    use: [
-      "Parts: The sections in the top row's switcher, a 400px form centred under it, Save at its foot, Delete behind an Alert Dialog.",
-      "An account's or a school's settings, a few sections deep.",
-      "Labels inside the fields, in sentence case; anything that cannot be undone sits last, in Danger zone, behind an Alert Dialog.",
-    ],
-  },
-  {
-    slug: "table-with-filters",
-    group: "App",
-    name: "Table with filters",
-    icon: TableIcon,
-    description: "A list page with filters, status tags and a right panel.",
-    file: "src/components/blocks/table-with-filters.tsx",
-    Block: TableWithFiltersBlock as ComponentType<BlockProps>,
-    use: [
-      "Parts: The top row, the controls row, the framed table with status tags; a row opens the right panel, New booking the takeover.",
-      "Any long list people search and narrow: bookings, students, payouts.",
-      "A row opens its details in the right panel, so the list stays in place behind it.",
-      "The top row's switcher picks the view: Overview, Upcoming, Past or Cancelled.",
-    ],
-  },
-  {
-    slug: "dashboard-header",
-    group: "App",
-    name: "Dashboard header",
-    icon: KpiCardIcon,
-    description: "An overview: six metric tabs, a heatmap and recent bookings.",
-    file: "src/components/blocks/dashboard-header.tsx",
-    Block: DashboardHeaderBlock as ComponentType<BlockProps>,
-    use: [
-      "Parts: The chosen metric over time as a heatmap, then the recent bookings.",
-      "The first page after signing in, with the numbers people check daily.",
-      "The tabs are one radio group: the chosen metric drives the heatmap under them, by week across a year or by hour across a week.",
     ],
   },
   {
@@ -288,88 +231,6 @@ const blocks: Block[] = [
       "Parts: The current link marked; on a phone the links fold into a Sheet.",
       "The first thing on every page of a product's site, the same on each.",
       "Four links at most and one action; anything more belongs in the Footer.",
-    ],
-  },
-  {
-    slug: "footer",
-    group: "Site",
-    name: "Footer",
-    icon: LayoutFooterIcon,
-    description: "The end of a site: brand, link columns and small print.",
-    file: "src/components/blocks/footer.tsx",
-    Block: FooterBlock as ComponentType<BlockProps>,
-    use: [
-      "Parts: The brand and one line, three columns of quiet links, the small print under a rule.",
-      "The last thing on every page of a product's site, the same on each.",
-      "Columns of three to five links each, named by what they lead to.",
-    ],
-  },
-  {
-    slug: "section-header",
-    group: "Site",
-    name: "Section header",
-    icon: HeadingIcon,
-    description: "The head of a page section: a title, one line, an optional action.",
-    file: "src/components/blocks/section-header.tsx",
-    Block: SectionHeaderBlock as ComponentType<BlockProps>,
-    states: [
-      { value: "start", label: "Start" },
-      { value: "center", label: "Centre" },
-    ],
-    use: [
-      "Parts: On the start side or centred.",
-      "Above every part of a site's page: features, steps, prices, questions.",
-      "One line under the title, not a paragraph. Centre it only where what follows is centred too.",
-    ],
-  },
-  {
-    slug: "faq",
-    group: "Site",
-    name: "FAQ",
-    icon: MessageQuestionIcon,
-    description: "Six questions in an Accordion under a Section header.",
-    file: "src/components/blocks/faq.tsx",
-    Block: FaqBlock as ComponentType<BlockProps>,
-    states: [
-      { value: "one-column", label: "One column" },
-      { value: "two-columns", label: "Two columns" },
-    ],
-    use: [
-      "Parts: One column, or beside the header on wide screens.",
-      "The questions people ask before they book or buy, near the end of a page.",
-      "Short questions, worded as people ask them; each answer a few lines that settle the matter.",
-    ],
-  },
-  {
-    slug: "feature-grid",
-    group: "Site",
-    name: "Feature grid",
-    icon: LayoutCardsIcon,
-    description: "Six plain Cards, three across, under a Section header.",
-    file: "src/components/blocks/feature-grid.tsx",
-    Block: FeatureGridBlock as ComponentType<BlockProps>,
-    states: [
-      { value: "icons", label: "Icons" },
-      { value: "pictures", label: "Pictures" },
-    ],
-    use: [
-      "Parts: Each with an icon or a picture on top.",
-      "What a product does, in six short claims, each a title and one line.",
-      "Icons when the claims are abstract; pictures when there is a real photo for each.",
-    ],
-  },
-  {
-    slug: "steps",
-    group: "Site",
-    name: "Steps",
-    icon: SolutionStepsIcon,
-    description: "How something works, in four numbered steps.",
-    file: "src/components/blocks/steps.tsx",
-    Block: StepsBlock as ComponentType<BlockProps>,
-    use: [
-      "Parts: Under a Section header; across on wide screens, down on a phone.",
-      "How to start, in three or four steps: booking, setting up, joining.",
-      "Each step a short verb-first title and one line; no step depends on reading the others.",
     ],
   },
   {
@@ -424,34 +285,6 @@ const blocks: Block[] = [
     ],
   },
   {
-    slug: "portfolio-home",
-    group: "Site",
-    name: "Portfolio home",
-    icon: LayoutCardsIcon,
-    description: "One person's front page: bio, links and project screens.",
-    file: "src/components/blocks/portfolio-home.tsx",
-    Block: PortfolioHomeBlock as ComponentType<BlockProps>,
-    use: [
-      "Parts: A 440px column with the Orb, name and role, a short bio and links, then each project as a square Screen Stage, its name and open button on hover.",
-      "Show real screens of the work, the same way for every project. No captions under the tiles: the name comes on hover.",
-      "No chips or filters until there are more than about eight projects.",
-    ],
-  },
-  {
-    slug: "project-page",
-    group: "Site",
-    name: "Project page",
-    icon: LayoutHeaderIcon,
-    description: "A short case study built around a wide screen.",
-    file: "src/components/blocks/project-page.tsx",
-    Block: ProjectPageBlock as ComponentType<BlockProps>,
-    use: [
-      "Parts: Name, one line, role, client and year, a wide Screen Stage, the story in two parts, two close-ups, results in numbers and the next project.",
-      "Lead with the screen, then the story. Keep each part to a paragraph or two.",
-      "Close-ups come from the same screen, panned to the detail the story is about.",
-    ],
-  },
-  {
     slug: "editorial-page",
     group: "Site",
     name: "Editorial page",
@@ -488,24 +321,6 @@ const blocks: Block[] = [
       "Fuller page: nine more sections on the same measures, to take as a site needs them. A statement at the display size, figures two up, names as words or logos, people with a small portrait, a journal with the newest post as a tile, a history by year, a price list in groups, Find us on a Peek Card with opening hours, and one field to sign up. Rows sit 16px above and below with a hairline between them only; the column splits in four, labels in the first part.",
       "Feed and Entry: two pages for anything that comes in a stream, such as listings, posts, openings or events. Feed: a filter by kind, the newest entry whole, the rest as compact rows with a small picture, and a way to follow on a Peek Card. Entry: the lead picture with four small ones under it, the title, four key figures, the other facts as rows, the words, who to ask on a Peek Card with what happens next, all at the column's width, and more entries as tiles.",
       "Sections are exported one by one (EditorialHero, EditorialPlans, EditorialSteps, EditorialServiceList, EditorialEnquiry, EditorialFigures, EditorialPrices, EditorialFeed, EditorialEntry and so on) to drop or reorder; EditorialProductHome, EditorialHowPage, EditorialServicesHome and EditorialExamplesPage are whole pages.",
-    ],
-  },
-  {
-    slug: "site-hero",
-    group: "Site",
-    name: "Site hero",
-    icon: PanelTopIcon,
-    description: "The top of a front page: headline, actions and a rating.",
-    file: "src/components/blocks/site-hero.tsx",
-    Block: SiteHeroBlock as ComponentType<BlockProps>,
-    states: [
-      { value: "split", label: "Split" },
-      { value: "center", label: "Centre" },
-    ],
-    use: [
-      "Parts: A line on what is new, the one h1 at the display size, two lines, one action and a quiet one, the rating as proof, a Halftone Field beside or under it.",
-      "The first thing under the Site nav on a front page, once per site.",
-      "One h1 that says what people get, two lines at most under it, one primary action. Swap the field for a real picture when there is one.",
     ],
   },
   {
@@ -649,7 +464,7 @@ const blocks: Block[] = [
     group: "App",
     name: "Long read",
     icon: BookOpenIcon,
-    description: "A long read on the lesson's page: scroll, pages or grid.",
+    description: "A lesson, a chapter or an article: scroll, pages or grid.",
     file: "src/components/blocks/long-read.tsx",
     Block: LongReadBlock as ComponentType<BlockProps>,
     states: [
@@ -657,30 +472,12 @@ const blocks: Block[] = [
       { value: "pages", label: "Pages" },
       { value: "grid", label: "Grid" },
       { value: "search", label: "Search" },
+      { value: "sidebar", label: "With sidebar" },
     ],
     use: [
-      "Parts: Course Frame with the contents in a rail from 1024, an Intro Card in its page look, Section Reader (Scroll, Pages, Grid) with ReaderSection, ReaderTable and the two Notes, ReaderNext at the end. Search, or Cmd+K, opens a Command dialog: this chapter's sections, then the other chapters.",
-      "The same page as a lesson: body at 17 on 28 in ink, sections numbered at 24, no toolbar at the foot and no book spread.",
-      "A chapter, a handbook or an article read at length.",
-    ],
-  },
-  {
-    slug: "course-home",
-    brand: true,
-    group: "App",
-    name: "Course home",
-    icon: HomeIcon,
-    description: "Where a learner lands: the level, the chapters and words due.",
-    file: "src/components/blocks/course-home.tsx",
-    Block: CourseHomeBlock as ComponentType<BlockProps>,
-    states: [
-      { value: "home", label: "Home" },
-      { value: "sidebar", label: "With sidebar" }
-    ],
-    use: [
-      "Parts: Course Frame with the brand in its top row and the course's places in a rail from 1024, an Intro Card in its page look with the level's progress on its picture and Continue, the chapters as a Course Outline, Word Cards due for review.",
-      "The first page of a course, a programme or a level.",
-      "Without a sidebar the page has only a quiet top row; with one, the same content sits in App Shell's sidebar look."
+      "Parts: Course Frame with the contents in a rail from 1024, an Intro Card in its page look, Section Reader (Scroll, Pages, Grid) with ReaderSection, Prose, ReaderTable, the two Notes and Word Cards, ReaderNext at the end. Search, or Cmd+K, opens a Command dialog: this chapter's sections, then the other chapters.",
+      "On the reading register: words 560 wide, the picture and tables 680, sections numbered. No toolbar at the foot and no book spread.",
+      "A lesson, a chapter, a handbook or an article read at length.",
     ],
   },
   {
@@ -689,37 +486,18 @@ const blocks: Block[] = [
     group: "App",
     name: "Chapter",
     icon: ListViewIcon,
-    description: "A chapter's page: what it covers and its lessons.",
+    description: "A chapter's page, or a course's first: what it covers and what is next.",
     file: "src/components/blocks/chapter.tsx",
     Block: ChapterBlock as ComponentType<BlockProps>,
     states: [
       { value: "chapter", label: "Chapter" },
+      { value: "home", label: "Home" },
       { value: "sidebar", label: "With sidebar" }
     ],
     use: [
       "Parts: Course Frame with the level's chapters in a rail from 1024, an Intro Card in its page look with the chapter's progress and two actions, the lessons as a Course Outline, a Note on what opens the check, what comes next from Reader.",
-      "Any part of a course with steps in it: a chapter, a module, a unit."
-    ],
-  },
-  {
-    slug: "lesson",
-    brand: true,
-    group: "App",
-    name: "Lesson",
-    icon: BookOpenIcon,
-    description: "One lesson, read as a scroll, as pages or as a grid.",
-    file: "src/components/blocks/lesson.tsx",
-    Block: LessonBlock as ComponentType<BlockProps>,
-    states: [
-      { value: "scroll", label: "Scroll" },
-      { value: "pages", label: "Pages" },
-      { value: "grid", label: "Grid" },
-      { value: "sidebar", label: "With sidebar" }
-    ],
-    use: [
-      "Parts: Course Frame with the lesson's contents in a rail from 1024, an Intro Card in its page look, Section Reader (Scroll, Pages, Grid) with Prose in its book size, the two Notes (Good to know, Watch out), a table and Word Cards, and Reader's next list at the end.",
-      "No toolbar and no book spread: the view switch sits under the opening and sticks to the top. Pages show one section each, so a heading never strands at a page's foot.",
-      "A lesson, a guide or any read in sections."
+      "The Home state is where a learner lands: the brand in the top row, the level's progress, its chapters, Word Cards due for review.",
+      "Any part of a course with steps in it: a level, a chapter, a module, a unit."
     ],
   },
   {
@@ -866,12 +644,9 @@ const order = [
   "Settings starter",
   "Overview starter",
   "Sign in",
-  "Settings",
   "Billing and usage",
   "Team and permissions",
   "Onboarding checklist",
-  "Table with filters",
-  "Dashboard header",
   "Today",
   "Long read",
   "Right panels",
@@ -881,16 +656,8 @@ const order = [
   "Reconciliation",
   "Unsaved changes",
   "Agent approval",
-  "Site hero",
   "Site nav",
-  "Section header",
-  "Feature grid",
-  "Steps",
   "Pricing",
-  "FAQ",
-  "Footer",
-  "Portfolio home",
-  "Project page",
   "Editorial page",
 ]
 

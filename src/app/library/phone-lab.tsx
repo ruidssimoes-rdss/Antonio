@@ -3,7 +3,7 @@
 import { useLayoutEffect, useState } from "react"
 import { cn } from "cn"
 
-import { TableWithFiltersBlock } from "@/components/blocks/table-with-filters"
+import { StarterListBlock } from "@/components/blocks/starter-list"
 import { StageThemeProvider } from "@/components/ui/stage-theme"
 
 type Layout = "menu" | "dock"
@@ -26,7 +26,7 @@ function PhoneFrame() {
     <div className={cn("h-dvh overflow-hidden bg-background text-foreground", frame?.theme ?? "invisible")}>
       {frame && (
         <StageThemeProvider theme={frame.theme}>
-          <TableWithFiltersBlock phoneLayout={frame.layout} />
+          <StarterListBlock phoneLayout={frame.layout} />
         </StageThemeProvider>
       )}
     </div>

@@ -215,6 +215,11 @@ const newMark = (kind: MarkKind, pages: string[]): Mark[] =>
 const states = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-23", release: "4.10.0" }))
 
+// 6.0.0: reading and learning pieces and the ready screens follow the page's
+// register, 23 Dec 2026.
+const moods = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-23", release: "6.0.0" }))
+
 const marks: Mark[] = [
   // The 3.0.0 cleanup: Questionnaire becomes a block, Slide to Confirm a
   // Motion study, Popup is Inline Select; Slider takes the range gap,
@@ -257,8 +262,8 @@ const marks: Mark[] = [
   ...portfolio("new", ["library/split-layout", "library/activity-calendar", "blocks/today"]),
   // Paged reading: Paged Reader, Page Grid, Page Strip and Corner Fold.
   ...portfolio("new", ["library/paged-reader", "library/page-grid", "library/page-strip", "library/corner-fold"]),
-  ...portfolio("new", ["library/screen-stage", "blocks/portfolio-home", "blocks/project-page"]),
-  ...newBlocks("new", ["blocks/site-hero", "blocks/billing-usage", "blocks/team-permissions", "blocks/onboarding-checklist", "blocks/command-palette"]),
+  ...portfolio("new", ["library/screen-stage"]),
+  ...newBlocks("new", ["blocks/billing-usage", "blocks/team-permissions", "blocks/onboarding-checklist", "blocks/command-palette"]),
   ...newBlocks("updated", ["library/app-shell", "library/page-header", "library/stepper", "library/command"]),
   // Ops blocks: Reconciliation, Unsaved changes and Agent approval, with
   // marks on Document Viewer, Action Bar's summary, App Shell's floating slot,
@@ -269,10 +274,10 @@ const marks: Mark[] = [
   // Number Field, and the Density Strip, a new piece.
   ...signatureInputs("updated", ["library/filter-bar", "library/number-field"]),
   ...signatureInputs("new", ["library/density-strip"]),
-  ...topStrip("updated", ["library/search-input", "library/breadcrumb", "blocks/settings", "blocks/table-with-filters", "blocks/dashboard-header", "blocks/right-panels"]),
+  ...topStrip("updated", ["library/search-input", "library/breadcrumb", "blocks/right-panels"]),
   ...post3("updated", ["library/badge", "library/text", "library/code-block", "foundations/colour"]),
   ...starters("new", ["blocks/starter-list", "blocks/starter-detail", "blocks/starter-settings", "blocks/starter-overview"]),
-  ...starters("updated", ["library/card", "library/app-shell", "blocks/pricing", "blocks/feature-grid"]),
+  ...starters("updated", ["library/card", "library/app-shell", "blocks/pricing"]),
   ...appAsks("new", ["library/theme-toggle"]),
   ...appAsks("updated", ["library/item", "library/chart"]),
   ...starters("updated", ["library/alert"]),
@@ -343,7 +348,7 @@ const marks: Mark[] = [
   ...evenColumns("updated", ["library/data-table"]),
   // 3.14.2: Document Viewer on a narrow aside, Code Block's focus ring,
   // Project page's first view, Glass Mark at rest.
-  ...pageFixes("updated", ["library/document-viewer", "library/code-block", "library/glass-mark", "blocks/project-page"]),
+  ...pageFixes("updated", ["library/document-viewer", "library/code-block", "library/glass-mark"]),
   // 3.15.0: App Shell's sidebar look.
   ...sidebarLook("updated", ["library/app-shell"]),
   // 3.16.0: the large Command dialog; App Shell tooltips above the tab.
@@ -355,7 +360,7 @@ const marks: Mark[] = [
   // 3.20.0: solved tints.
   ...solvedTints("updated", ["foundations/colour", "library/badge"]),
   // 3.19.0: the Learning pack.
-  ...learning("new", ["library/course-frame", "library/intro-card", "library/stat-row", "library/question", "library/exam-part", "library/section-reader", "library/word-card", "library/word-list", "library/forms-table", "library/course-outline", "library/flashcard", "blocks/course-home", "blocks/chapter", "blocks/lesson", "blocks/practice", "blocks/exam", "blocks/results", "blocks/verb-forms", "blocks/words", "blocks/word", "blocks/flashcards"]),
+  ...learning("new", ["library/course-frame", "library/intro-card", "library/stat-row", "library/question", "library/exam-part", "library/section-reader", "library/word-card", "library/word-list", "library/forms-table", "library/course-outline", "library/flashcard", "blocks/chapter", "blocks/practice", "blocks/exam", "blocks/results", "blocks/verb-forms", "blocks/words", "blocks/word", "blocks/flashcards"]),
   // 3.21.0: Answer Field, Listen Player, Word Tiles; Practice's Language state.
   ...answers("new", ["library/answer-field", "library/listen-player", "library/word-tiles"]),
   ...answers("updated", ["blocks/practice"]),
@@ -366,11 +371,11 @@ const marks: Mark[] = [
   // 3.23.0: Reading and Learning on one book page: Note, Scene, the book
   // type scale, every Learning piece and block, Long read on the lesson look.
   ...bookPage("new", ["library/note", "library/scene"]),
-  ...bookPage("updated", ["library/intro-card", "library/section-reader", "library/reader", "library/prose", "library/question", "library/exam-part", "library/course-frame", "library/course-outline", "library/stat-row", "library/answer-field", "library/listen-player", "library/word-tiles", "library/word-list", "library/forms-table", "library/flashcard", "library/timer", "foundations/text", "blocks/course-home", "blocks/chapter", "blocks/lesson", "blocks/practice", "blocks/exam", "blocks/results", "blocks/verb-forms", "blocks/words", "blocks/word", "blocks/flashcards", "blocks/long-read"]),
+  ...bookPage("updated", ["library/intro-card", "library/section-reader", "library/reader", "library/prose", "library/question", "library/exam-part", "library/course-frame", "library/course-outline", "library/stat-row", "library/answer-field", "library/listen-player", "library/word-tiles", "library/word-list", "library/forms-table", "library/flashcard", "library/timer", "foundations/text", "blocks/chapter", "blocks/practice", "blocks/exam", "blocks/results", "blocks/verb-forms", "blocks/words", "blocks/word", "blocks/flashcards", "blocks/long-read"]),
   // 3.24.0: Editorial page grows a product home and How it works; Media
   // Slot and Screen Stage load lazily, Screen Stage has an empty window.
   ...productSite("updated", ["blocks/editorial-page", "library/media-slot", "library/screen-stage"]),
-  ...sitePass("updated", ["library/rating", "blocks/site-hero", "library/calendar", "library/date-picker", "library/error-state", "library/chart", "library/paged-reader", "library/label", "library/menu", "library/app-shell"]),
+  ...sitePass("updated", ["library/rating", "library/calendar", "library/date-picker", "library/error-state", "library/chart", "library/paged-reader", "library/label", "library/menu", "library/app-shell"]),
   // 3.25.0: Editorial page grows a services site (Services home, What we
   // can do, a stepped enquiry); Media Slot takes a caption.
   ...servicesSite("updated", ["blocks/editorial-page", "library/media-slot", "library/segmented-control"]),
@@ -391,6 +396,8 @@ const marks: Mark[] = [
   ...surfaces("new", ["library/page-column"]),
   ...surfaces("updated", ["library/card", "library/stat-card", "library/table", "library/data-table", "library/chart", "library/prose", "library/accordion", "library/page-header", "blocks/today", "blocks/agent-approval", "blocks/editorial-page"]),
   ...strain("updated", ["blocks/starter-list", "blocks/starter-overview", "blocks/starter-detail", "blocks/starter-settings"]),
+  ...moods("updated", ["library/course-frame", "library/intro-card", "library/reader", "library/section-reader", "library/question", "library/exam-part", "library/word-list", "library/course-outline", "library/forms-table", "library/flashcard", "library/answer-field", "library/word-tiles", "library/note", "library/prose", "library/stat-row"]),
+  ...moods("updated", ["blocks/long-read", "blocks/chapter", "blocks/practice", "blocks/exam", "blocks/results", "blocks/word", "blocks/words", "blocks/verb-forms", "blocks/flashcards", "blocks/starter-overview", "blocks/starter-list", "blocks/starter-settings", "blocks/pricing", "blocks/site-nav", "blocks/sign-in", "blocks/questionnaire", "blocks/onboarding-checklist", "blocks/unsaved-changes"]),
 ]
 
 

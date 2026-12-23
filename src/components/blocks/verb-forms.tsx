@@ -6,6 +6,7 @@ import { BookOpenIcon, FileTextIcon, HomeIcon, LibraryIcon, PencilIcon, SearchIc
 import { Button } from "@/components/ui/button"
 import { CourseFrame, CourseHeading, CourseSection, type CourseFrameSidebar } from "@/components/ui/course-frame"
 import { Note } from "@/components/ui/note"
+import { PageSections } from "@/components/ui/page-column"
 import { FormsTable } from "@/components/ui/forms-table"
 import { SentenceList } from "@/components/ui/word-list"
 
@@ -46,18 +47,20 @@ function VerbFormsBlock({ state = "forms" }: { state?: string }) {
       width="wide"
       tools={<Button variant="ghost" size="icon" aria-label="Search"><SearchIcon /></Button>}
     >
-      <div className="flex flex-col gap-8">
-        <CourseHeading
-          eyebrow="Library · Verbs · Regular -ar"
-          title="remar"
-          lang="pt-PT"
-          after={<Button variant="outline" size="icon-xl" aria-label="Listen to remar"><VolumeIcon /></Button>}
-          line="to paddle · regular, like falar and nadar"
-        />
-        <FormsTable label="remar in four tenses" persons={persons} sets={sets} stem="rem" onListen={() => {}} />
-        <Note kind="info" title="Good to know">
-          In Portugal, nós remámos (past) takes an accent so it does not read as nós remamos (present).
-        </Note>
+      <PageSections>
+        <div className="flex flex-col gap-8">
+          <CourseHeading
+            eyebrow="Library · Verbs · Regular -ar"
+            title="remar"
+            lang="pt-PT"
+            after={<Button variant="outline" size="icon-xl" aria-label="Listen to remar"><VolumeIcon /></Button>}
+            line="to paddle · regular, like falar and nadar"
+          />
+          <FormsTable label="remar in four tenses" persons={persons} sets={sets} stem="rem" onListen={() => {}} />
+          <Note kind="info" title="Good to know">
+            In Portugal, nós remámos (past) takes an accent so it does not read as nós remamos (present).
+          </Note>
+        </div>
         <CourseSection title="In a sentence">
           <SentenceList
             onListen={() => {}}
@@ -67,7 +70,7 @@ function VerbFormsBlock({ state = "forms" }: { state?: string }) {
             ]}
           />
         </CourseSection>
-      </div>
+      </PageSections>
     </CourseFrame>
   )
 }

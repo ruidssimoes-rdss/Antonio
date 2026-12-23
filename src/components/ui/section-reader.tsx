@@ -15,7 +15,7 @@ import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmente
 // top as the page scrolls.
 // Scroll: the intro (an Intro Card) and then every section, one after the
 // other, each under a SectionHeading (its number in the brand, 01, then
-// its title at 24 on the same line).
+// its title at the page's section step on the same line).
 // Pages: one section a page, so a heading never strands at a page's foot.
 // The intro gives way to head (a compact row: a small picture and the
 // title) with the count beside the switch; at the foot, the previous
@@ -50,9 +50,9 @@ const sectionReaderLabels = {
   marked: "Bookmarked",
 }
 
-// A section's text: the book size (17 on 28) in full ink.
+// A section's text: the page's own body size, in full ink.
 const body =
-  "text-[length:var(--text-book)] leading-(--text-book--line-height) text-foreground [&_[data-slot=prose]]:text-foreground [&_[data-slot=reader-section]_p]:my-5 [&_strong]:font-medium [&_strong]:text-foreground"
+  "text-[length:var(--text-body)] leading-(--text-body--line-height) text-foreground [&_[data-slot=prose]]:text-foreground [&_strong]:font-medium [&_strong]:text-foreground"
 
 function SectionHeading({
   n,
@@ -64,8 +64,8 @@ function SectionHeading({
 }: Omit<React.ComponentProps<"h2">, "title"> & { n: React.ReactNode; title: React.ReactNode; lang?: string; mark?: React.ReactNode }) {
   const heading = (
     <h2 data-slot="section-heading" className={cn("flex items-baseline gap-3 break-after-avoid", !mark && "mb-4", className)} {...props}>
-      <span className="text-base text-primary tabular-nums">{typeof n === "number" ? String(n).padStart(2, "0") : n}</span>
-      <span lang={lang} className="text-[length:var(--text-book-section)] leading-(--text-book-section--line-height) tracking-(--text-book-section--letter-spacing) font-medium text-foreground">{title}</span>
+      <span className="text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-primary tabular-nums">{typeof n === "number" ? String(n).padStart(2, "0") : n}</span>
+      <span lang={lang} className="text-[length:var(--text-section)] leading-(--text-section--line-height) tracking-(--text-section--letter-spacing) font-medium text-foreground">{title}</span>
     </h2>
   )
   if (!mark) return heading
@@ -161,7 +161,7 @@ function SectionReader({
   }
 
   const switcher = (
-    <div data-slot="section-reader-bar" className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b bg-background py-3 [&>div>[data-slot=button]]:size-9">
+    <div data-slot="section-reader-bar" className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b bg-(--surface,var(--background)) py-3 [&>div>[data-slot=button]]:size-9">
       <SegmentedControl value={view} onValueChange={(v) => setView(v as SectionReaderView)} aria-label={labels.view} className="h-9">
         <SegmentedControlItem value="scroll" className="px-3 text-sm">{labels.scroll}</SegmentedControlItem>
         <SegmentedControlItem value="pages" className="px-3 text-sm">{labels.pages}</SegmentedControlItem>
@@ -181,17 +181,17 @@ function SectionReader({
   if (view === "scroll")
     return (
       <div data-slot="section-reader" data-view="scroll" className={cn("flex flex-col", className)}>
-        {intro && <div className="mb-8">{intro}</div>}
+        {intro && <div className="mb-10">{intro}</div>}
         {switcher}
         <div className="pt-10">
           {sections.map((s, at) => (
-            <div key={s.id} id={s.id} className="mt-14 scroll-mt-20 first:mt-0">
+            <div key={s.id} id={s.id} className="mt-(--space-section) scroll-mt-20 first:mt-0">
               <SectionHeading n={at + 1} title={s.title} lang={s.lang} mark={markFor(s)} />
               <div className={body}>{s.content}</div>
             </div>
           ))}
         </div>
-        {end && <div className="mt-14">{end}</div>}
+        {end && <div className="mt-(--space-section)">{end}</div>}
       </div>
     )
 
@@ -214,7 +214,7 @@ function SectionReader({
         <div ref={headingRef} className="flex-1 pt-10 [&_[data-slot=section-heading]]:outline-none" aria-live="polite">
           <SectionHeading n={page + 1} title={section.title} lang={section.lang} mark={markFor(section)} tabIndex={-1} />
           <div className={body}>{section.content}</div>
-          {page === sections.length - 1 && end && <div className="mt-12">{end}</div>}
+          {page === sections.length - 1 && end && <div className="mt-(--space-section)">{end}</div>}
         </div>
         <nav aria-label={labels.pages} className="mt-10 flex items-center justify-between gap-3 border-t py-5 [&_[data-slot=button]]:h-10 [&_[data-slot=button]]:px-4">
           <div className="flex-1">
@@ -244,27 +244,27 @@ function SectionReader({
 
   return (
     <div data-slot="section-reader" data-view="grid" className={cn("flex flex-col", className)}>
-      <div className="flex flex-col gap-2 border-b pb-2">
+      <div className="flex flex-col gap-2">
         {head}
         {switcher}
       </div>
-      <ol className="grid grid-cols-2 gap-4 pt-6 md:grid-cols-3 lg:grid-cols-4">
+      <ol className="mx-(--prose-out,0px) grid w-(--prose-wide,100%) grid-cols-2 gap-4 pt-6 md:grid-cols-3">
         {sections.map((s, at) => {
           const done = read.includes(s.id)
           const current = at === page
           return (
             <li key={s.id} className="relative">
-              <Card size="sm" className={cn("has-focus-visible:ring-3 has-focus-visible:ring-ring/50", current && "ring-2 ring-foreground")}>
+              <Card size="sm" look="box" className={cn("has-focus-visible:ring-3 has-focus-visible:ring-ring/50", current && "ring-2 ring-foreground")}>
                 <CardContent>
                   <div className="relative aspect-[3/4] overflow-hidden rounded-md bg-background" aria-hidden="true">
-                    <div inert className="pointer-events-none absolute top-0 left-0 w-160 origin-top-left scale-[0.28] p-6">
+                    <div inert className="pointer-events-none absolute top-0 left-0 w-160 origin-top-left scale-[0.28] p-6 [--prose-out:0px] [--prose-wide:100%]">
                       <SectionHeading n={at + 1} title={s.title} lang={s.lang} />
                       <div className={body}>{s.content}</div>
                     </div>
                   </div>
                 </CardContent>
                 <CardHeader>
-                  <CardTitle className="line-clamp-2 whitespace-normal leading-5">
+                  <CardTitle className="line-clamp-2 text-sm leading-5 whitespace-normal">
                     <button
                       type="button"
                       onClick={() => {
@@ -278,7 +278,7 @@ function SectionReader({
                     </button>
                   </CardTitle>
                   <div className="flex items-center justify-between gap-2">
-                    <CardDescription>{current ? labels.here : done ? labels.read : labels.notRead}</CardDescription>
+                    <CardDescription className="text-sm">{current ? labels.here : done ? labels.read : labels.notRead}</CardDescription>
                     <span className="flex shrink-0 items-center gap-1">
                       {marked.includes(s.id) && <BookmarkIcon fill="currentColor" className="size-4 text-foreground" role="img" aria-hidden={false} aria-label={labels.marked} />}
                       {done && <CheckIcon className="size-4 text-success-ink" role="img" aria-hidden={false} aria-label={labels.read} />}
@@ -304,7 +304,7 @@ function SectionReaderHead({ seed, eyebrow, title }: { seed: string; eyebrow?: R
       <Scene seed={seed} aria-hidden="true" className="size-12 shrink-0 rounded-lg" />
       <div className="flex min-w-0 flex-col">
         {eyebrow && <p className="text-sm text-muted-foreground">{eyebrow}</p>}
-        <p className="truncate text-[length:var(--text-section)] leading-(--text-section--line-height) tracking-(--text-section--letter-spacing) font-medium text-foreground">{title}</p>
+        <p className="truncate text-[length:var(--text-body)] leading-(--text-body--line-height) font-medium text-foreground">{title}</p>
       </div>
     </div>
   )

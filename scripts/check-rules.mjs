@@ -35,6 +35,12 @@
 //   signal     one signal per box: an edge and a shadow on the same box, or
 //              a raised fill (bg-card) with the plain hairline, which in
 //              Night would sit on the fill (use border-(--raised-edge))
+//   mood       the page's mood sets the look: a piece never takes a fixed
+//              book size (text-book-*), and a ready screen stands in a frame
+//              that names its mood (App Shell, Course Frame, Reading or
+//              Focused Column, Site Column or Grid, or data-register) and
+//              takes its page width from it, never mx-auto with a max-w.
+//              Archived screens are left as they were
 // The allowlist below names the few places a rule is broken on purpose, each
 // with its reason. "Look" entries are open design questions; "Stock"
 // entries are shadcn's own code.
@@ -95,20 +101,14 @@ const allow = [
   { file: "src/components/ui/number-field.tsx", text: "max-md:pointer-coarse:", rule: "ladder", why: "A field under a finger: 16 as Input beside it." },
   { file: "src/components/ui/textarea.tsx", text: "text-base", rule: "ladder", why: "Stock: a field's text is 16 on a phone, so the phone does not zoom in on focus; 13 from md." },
   { file: "src/components/ui/questionnaire.tsx", text: "px-2.5 py-1 text-base", rule: "ladder", why: "Stock: a field's text is 16 on a phone, so the phone does not zoom in on focus; 13 from md." },
-  { file: "src/components/ui/answer-field.tsx", text: "h-12 rounded-xl px-4 text-base", rule: "ladder", why: "Stock: a field's text is 16 on a phone, so the phone does not zoom in on focus; 13 from md." },
-  { file: "src/components/ui/answer-field.tsx", text: "<q lang", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
-  { file: "src/components/ui/note.tsx", text: "text-base leading-6.5", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
-  { file: "src/components/ui/exam-part.tsx", text: "text-base leading-6.5", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
-  { file: "src/components/ui/forms-table.tsx", text: "text-base", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
-  { file: "src/components/ui/prose.tsx", text: "[&_h1]:text-base", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
-  { file: "src/components/ui/prose.tsx", text: "[&_h3]:text-xl", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
-  { file: "src/components/ui/prose.tsx", text: "[&_table]:text-base", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
-  { file: "src/components/ui/question.tsx", text: "text-xl leading-10", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
-  { file: "src/components/ui/question.tsx", text: "text-xl leading-7", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
-  { file: "src/components/ui/section-reader.tsx", text: "text-base text-primary", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
-  { file: "src/components/ui/intro-card.tsx", text: "text-base font-medium", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
-  { file: "src/components/ui/intro-card.tsx", text: "text-base text-muted-foreground", rule: "ladder", why: "Look: Reading and Learning text at 16, from the reading look; it moves onto the book steps in its own round." },
+  { file: "src/components/ui/prose.tsx", text: "[&_h1]:text-base", rule: "ladder", why: "Prose size=\"book\": a size asked for by name; without it Prose takes the page's mood." },
+  { file: "src/components/ui/prose.tsx", text: "[&_h3]:text-xl", rule: "ladder", why: "Prose size=\"book\": a size asked for by name; without it Prose takes the page's mood." },
+  { file: "src/components/ui/prose.tsx", text: "[&_table]:text-base", rule: "ladder", why: "Prose size=\"book\": a size asked for by name; without it Prose takes the page's mood." },
+  { file: "src/components/ui/answer-field.tsx", text: "h-12 rounded-xl px-4 text-base", rule: "ladder", why: "Stock: a field's text is 16 on a phone, so the phone does not zoom in on focus; the page's body step from md." },
   { file: "src/components/landing/word-drum.tsx", text: "text-2xl", rule: "ladder", why: "The landing drum stays as it is." },
+  // mood
+  { file: "src/components/ui/prose.tsx", text: "text-book", rule: "mood", why: "Prose size=\"book\": a size asked for by name; without it Prose takes the page's mood." },
+  { file: "src/components/blocks/agent-approval.tsx", text: "max-w-140", rule: "mood", why: "A conversation in an app keeps a line of its own, 560, the width its composer has too." },
   // signal
   { file: "src/app/library/miniatures.tsx", text: "border-tooltip-border/80", rule: "signal", why: "The glass tooltip in its miniature: the bordered tooltip is its look, its shadow only in Day." },
   // sample
@@ -415,6 +415,31 @@ for (const path of files.filter((path) => /\.(tsx|ts)$/.test(path))) {
     if (edged && shadowed) say("signal", shadowed, "an edge and a shadow on one box; one signal: the shadow (overlays) or the edge")
     if (bare.includes("bg-card") && bare.some((name) => /^border(?:-border)?$/.test(name)) && !bare.some((name) => /^border-\((?:--raised-edge|--keep-edge,var\(--raised-edge\))\)$/.test(name))) say("signal", "bg-card", "a raised fill with the plain hairline: in Night that is two signals; use border-(--raised-edge)")
   }
+}
+
+// Moods: a page says how it reads once, and every part follows. A piece with
+// sizes of its own, or a ready screen with a width of its own, stops doing so.
+const { cards } = await import(new URL("../src/catalogue/cards.ts", import.meta.url))
+const archived = new Set(cards.filter((card) => card.kind === "block" && card.status === "archived").map((card) => `${blocksDir}${card.slug}.tsx`))
+const frames = /<(?:AppShell|CourseFrame|ReadingColumn|FocusedColumn|SiteColumn|SiteGrid)\b|data-register=/
+for (const path of files) {
+  const file = relative(root, path)
+  const inBlocks = file.startsWith(blocksDir)
+  if (!inBlocks && !file.startsWith("src/components/ui/")) continue
+  if (archived.has(file)) continue
+  const text = readFileSync(path, "utf8")
+  const breaks = (line, i, re, say) => {
+    const found = line.match(re)
+    if (!found || /^\s*\/\//.test(line)) return
+    const hits = allow.flatMap((a, n) => (a.file === file && a.rule === "mood" && line.includes(a.text) ? [n] : []))
+    hits.forEach((n) => used.add(n))
+    if (!hits.length) problems.push(`${file}:${i + 1}  mood  ${found[0].slice(0, 80)}  (${say})`)
+  }
+  text.split("\n").forEach((line, i) => {
+    breaks(line, i, /(?<![\w-])(?:--)?text-book[\w-]*/, "a fixed book size; read the page's step: text-[length:var(--text-body)], --text-lead, --text-section")
+    if (inBlocks) breaks(line, i, /"[^"]*(?<![\w-])mx-auto(?![\w-])[^"]*(?<![\w:-])max-w-(?!full|none)[\w./-]+[^"]*"|"[^"]*(?<![\w:-])max-w-(?!full|none)[\w./-]+[^"]*(?<![\w-])mx-auto(?![\w-])[^"]*"/, "a page width by hand; the frame gives it (Reading Column, Focused Column, Site Column, Course Frame)")
+  })
+  if (inBlocks && !frames.test(text)) problems.push(`${file}:1  mood  no frame  (a ready screen names its mood: App Shell, Course Frame, Reading or Focused Column, Site Column or Grid, or data-register)`)
 }
 
 const stale = allow.filter((_, i) => !used.has(i))

@@ -51,7 +51,7 @@ function SignInBlock({
   }
 
   return (
-    <div className="flex min-h-full w-full items-center justify-center p-6">
+    <div data-register="focused" className="flex min-h-full w-full items-center justify-center p-6">
       {/* The form comes first in the markup, so Tab reaches it first on a
           phone, where it sits on top; from md the links column shows on its
           left. */}

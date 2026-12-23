@@ -27,7 +27,7 @@ function blockPieces(code: string) {
 
 // What Copy prompt puts on the clipboard for a block: the install command,
 // what it is, the pieces it is made of, when to use it, and the rule: the
-// token rule and the four habits, worded as on /llms.txt.
+// token rule and the habits, worded as on /llms.txt.
 function buildBlockPrompt(block: Block, code: string) {
   return [
     `Install: ${add([block.slug])}`,

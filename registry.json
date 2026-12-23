@@ -3300,7 +3300,10 @@
         "@antonio/dropdown-menu",
         "@antonio/empty",
         "@antonio/error-state",
+        "@antonio/field",
         "@antonio/filter-bar",
+        "@antonio/input-group",
+        "@antonio/page-column",
         "@antonio/page-header",
         "@antonio/search-input"
       ],
@@ -3351,8 +3354,11 @@
         "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/card",
+        "@antonio/description-list",
+        "@antonio/dropdown-menu",
         "@antonio/field",
         "@antonio/input-group",
+        "@antonio/page-column",
         "@antonio/page-header",
         "@antonio/select",
         "@antonio/switch"
@@ -3387,6 +3393,7 @@
         "@antonio/error-state",
         "@antonio/link",
         "@antonio/page-header",
+        "@antonio/segmented-control",
         "@antonio/stat-card"
       ],
       "files": [
@@ -3420,88 +3427,6 @@
           "path": "src/components/blocks/sign-in.tsx",
           "type": "registry:component",
           "target": "@components/blocks/sign-in.tsx"
-        }
-      ]
-    },
-    {
-      "name": "settings",
-      "type": "registry:block",
-      "title": "Settings",
-      "description": "Account settings in sections, with Save and a danger zone.",
-      "registryDependencies": [
-        "@antonio/alert-dialog",
-        "@antonio/antonio-icons",
-        "@antonio/app-shell",
-        "@antonio/breadcrumb",
-        "@antonio/button",
-        "@antonio/description-list",
-        "@antonio/dropdown-menu",
-        "@antonio/field",
-        "@antonio/input-group",
-        "@antonio/select",
-        "@antonio/switch"
-      ],
-      "files": [
-        {
-          "path": "src/components/blocks/settings.tsx",
-          "type": "registry:component",
-          "target": "@components/blocks/settings.tsx"
-        }
-      ]
-    },
-    {
-      "name": "table-with-filters",
-      "type": "registry:block",
-      "title": "Table with filters",
-      "description": "A list page with filters, status tags and a right panel.",
-      "registryDependencies": [
-        "@antonio/antonio-icons",
-        "@antonio/app-shell",
-        "@antonio/badge",
-        "@antonio/breadcrumb",
-        "@antonio/button",
-        "@antonio/data-table",
-        "@antonio/description-list",
-        "@antonio/dropdown-menu",
-        "@antonio/empty",
-        "@antonio/field",
-        "@antonio/filter-bar",
-        "@antonio/input-group",
-        "@antonio/page-header",
-        "@antonio/search-input"
-      ],
-      "files": [
-        {
-          "path": "src/components/blocks/table-with-filters.tsx",
-          "type": "registry:component",
-          "target": "@components/blocks/table-with-filters.tsx"
-        }
-      ]
-    },
-    {
-      "name": "dashboard-header",
-      "type": "registry:block",
-      "title": "Dashboard header",
-      "description": "An overview: six metric tabs, a heatmap and recent bookings.",
-      "registryDependencies": [
-        "@antonio/antonio-icons",
-        "@antonio/app-shell",
-        "@antonio/badge",
-        "@antonio/breadcrumb",
-        "@antonio/card",
-        "@antonio/chart",
-        "@antonio/data-table",
-        "@antonio/dropdown-menu",
-        "@antonio/link",
-        "@antonio/page-header",
-        "@antonio/segmented-control",
-        "@antonio/stat-card"
-      ],
-      "files": [
-        {
-          "path": "src/components/blocks/dashboard-header.tsx",
-          "type": "registry:component",
-          "target": "@components/blocks/dashboard-header.tsx"
         }
       ]
     },
@@ -3547,6 +3472,7 @@
         "@antonio/nav-item",
         "@antonio/navigation-menu",
         "@antonio/sheet",
+        "@antonio/site-grid",
         "@antonio/text"
       ],
       "files": [
@@ -3554,98 +3480,6 @@
           "path": "src/components/blocks/site-nav.tsx",
           "type": "registry:component",
           "target": "@components/blocks/site-nav.tsx"
-        }
-      ]
-    },
-    {
-      "name": "footer",
-      "type": "registry:block",
-      "title": "Footer",
-      "description": "The end of a site: brand, link columns and small print.",
-      "registryDependencies": [
-        "@antonio/antonio-icons",
-        "@antonio/brand-mark",
-        "@antonio/link",
-        "@antonio/separator",
-        "@antonio/text"
-      ],
-      "files": [
-        {
-          "path": "src/components/blocks/footer.tsx",
-          "type": "registry:component",
-          "target": "@components/blocks/footer.tsx"
-        }
-      ]
-    },
-    {
-      "name": "section-header",
-      "type": "registry:block",
-      "title": "Section header",
-      "description": "The head of a page section: a title, one line, an optional action.",
-      "registryDependencies": [
-        "@antonio/antonio-icons",
-        "@antonio/button",
-        "@antonio/page-header"
-      ],
-      "files": [
-        {
-          "path": "src/components/blocks/section-header.tsx",
-          "type": "registry:component",
-          "target": "@components/blocks/section-header.tsx"
-        }
-      ]
-    },
-    {
-      "name": "faq",
-      "type": "registry:block",
-      "title": "FAQ",
-      "description": "Six questions in an Accordion under a Section header.",
-      "registryDependencies": [
-        "@antonio/accordion",
-        "@antonio/page-header",
-        "@antonio/text"
-      ],
-      "files": [
-        {
-          "path": "src/components/blocks/faq.tsx",
-          "type": "registry:component",
-          "target": "@components/blocks/faq.tsx"
-        }
-      ]
-    },
-    {
-      "name": "feature-grid",
-      "type": "registry:block",
-      "title": "Feature grid",
-      "description": "Six plain Cards, three across, under a Section header.",
-      "registryDependencies": [
-        "@antonio/antonio-icons",
-        "@antonio/aspect-ratio",
-        "@antonio/card",
-        "@antonio/page-header"
-      ],
-      "files": [
-        {
-          "path": "src/components/blocks/feature-grid.tsx",
-          "type": "registry:component",
-          "target": "@components/blocks/feature-grid.tsx"
-        }
-      ]
-    },
-    {
-      "name": "steps",
-      "type": "registry:block",
-      "title": "Steps",
-      "description": "How something works, in four numbered steps.",
-      "registryDependencies": [
-        "@antonio/page-header",
-        "@antonio/stepper"
-      ],
-      "files": [
-        {
-          "path": "src/components/blocks/steps.tsx",
-          "type": "registry:component",
-          "target": "@components/blocks/steps.tsx"
         }
       ]
     },
@@ -3659,9 +3493,11 @@
         "@antonio/badge",
         "@antonio/button",
         "@antonio/card",
+        "@antonio/page-column",
         "@antonio/page-header",
         "@antonio/rolling-counter",
         "@antonio/segmented-control",
+        "@antonio/site-column",
         "@antonio/text"
       ],
       "files": [
@@ -3747,6 +3583,7 @@
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/button",
+        "@antonio/page-column",
         "@antonio/page-header",
         "@antonio/text"
       ],
@@ -3760,47 +3597,6 @@
           "path": "src/components/blocks/questionnaire.tsx",
           "type": "registry:component",
           "target": "@components/blocks/questionnaire.tsx"
-        }
-      ]
-    },
-    {
-      "name": "portfolio-home",
-      "type": "registry:block",
-      "title": "Portfolio home",
-      "description": "One person's front page: bio, links and project screens.",
-      "registryDependencies": [
-        "@antonio/link",
-        "@antonio/orb",
-        "@antonio/screen-stage",
-        "@antonio/text",
-        "@antonio/theme-toggle"
-      ],
-      "files": [
-        {
-          "path": "src/components/blocks/portfolio-home.tsx",
-          "type": "registry:component",
-          "target": "@components/blocks/portfolio-home.tsx"
-        }
-      ]
-    },
-    {
-      "name": "project-page",
-      "type": "registry:block",
-      "title": "Project page",
-      "description": "A short case study built around a wide screen.",
-      "registryDependencies": [
-        "@antonio/antonio-icons",
-        "@antonio/button",
-        "@antonio/description-list",
-        "@antonio/screen-stage",
-        "@antonio/text",
-        "@antonio/theme-toggle"
-      ],
-      "files": [
-        {
-          "path": "src/components/blocks/project-page.tsx",
-          "type": "registry:component",
-          "target": "@components/blocks/project-page.tsx"
         }
       ]
     },
@@ -3845,28 +3641,6 @@
           "path": "src/components/blocks/editorial-page.tsx",
           "type": "registry:component",
           "target": "@components/blocks/editorial-page.tsx"
-        }
-      ]
-    },
-    {
-      "name": "site-hero",
-      "type": "registry:block",
-      "title": "Site hero",
-      "description": "The top of a front page: headline, actions and a rating.",
-      "registryDependencies": [
-        "@antonio/antonio-icons",
-        "@antonio/button",
-        "@antonio/card",
-        "@antonio/halftone-field",
-        "@antonio/page-header",
-        "@antonio/rating",
-        "@antonio/text"
-      ],
-      "files": [
-        {
-          "path": "src/components/blocks/site-hero.tsx",
-          "type": "registry:component",
-          "target": "@components/blocks/site-hero.tsx"
         }
       ]
     },
@@ -3945,6 +3719,7 @@
         "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/empty",
+        "@antonio/page-column",
         "@antonio/page-header",
         "@antonio/progress",
         "@antonio/stepper",
@@ -4021,6 +3796,7 @@
         "@antonio/diff",
         "@antonio/field",
         "@antonio/input-group",
+        "@antonio/page-column",
         "@antonio/popover",
         "@antonio/select",
         "@antonio/separator",
@@ -4093,90 +3869,12 @@
       "name": "long-read",
       "type": "registry:block",
       "title": "Long read",
-      "description": "A long read on the lesson's page: scroll, pages or grid.",
+      "description": "A lesson, a chapter or an article: scroll, pages or grid.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/button",
         "@antonio/card",
         "@antonio/command",
-        "@antonio/course-frame",
-        "@antonio/intro-card",
-        "@antonio/note",
-        "@antonio/reader",
-        "@antonio/section-reader",
-        "@antonio/stat-row"
-      ],
-      "files": [
-        {
-          "path": "src/components/blocks/long-read.tsx",
-          "type": "registry:component",
-          "target": "@components/blocks/long-read.tsx"
-        }
-      ]
-    },
-    {
-      "name": "course-home",
-      "type": "registry:block",
-      "title": "Course home",
-      "description": "Where a learner lands: the level, the chapters and words due.",
-      "registryDependencies": [
-        "@antonio/antonio-icons",
-        "@antonio/badge",
-        "@antonio/button",
-        "@antonio/card",
-        "@antonio/course-frame",
-        "@antonio/course-outline",
-        "@antonio/intro-card",
-        "@antonio/progress",
-        "@antonio/section-reader",
-        "@antonio/stat-row",
-        "@antonio/text",
-        "@antonio/word-card"
-      ],
-      "files": [
-        {
-          "path": "src/components/blocks/course-home.tsx",
-          "type": "registry:component",
-          "target": "@components/blocks/course-home.tsx"
-        }
-      ]
-    },
-    {
-      "name": "chapter",
-      "type": "registry:block",
-      "title": "Chapter",
-      "description": "A chapter's page: what it covers and its lessons.",
-      "registryDependencies": [
-        "@antonio/antonio-icons",
-        "@antonio/button",
-        "@antonio/card",
-        "@antonio/course-frame",
-        "@antonio/course-outline",
-        "@antonio/intro-card",
-        "@antonio/note",
-        "@antonio/progress",
-        "@antonio/reader",
-        "@antonio/section-reader",
-        "@antonio/stat-row",
-        "@antonio/text"
-      ],
-      "files": [
-        {
-          "path": "src/components/blocks/chapter.tsx",
-          "type": "registry:component",
-          "target": "@components/blocks/chapter.tsx"
-        }
-      ]
-    },
-    {
-      "name": "lesson",
-      "type": "registry:block",
-      "title": "Lesson",
-      "description": "One lesson, read as a scroll, as pages or as a grid.",
-      "registryDependencies": [
-        "@antonio/antonio-icons",
-        "@antonio/button",
-        "@antonio/card",
         "@antonio/course-frame",
         "@antonio/intro-card",
         "@antonio/note",
@@ -4188,9 +3886,39 @@
       ],
       "files": [
         {
-          "path": "src/components/blocks/lesson.tsx",
+          "path": "src/components/blocks/long-read.tsx",
           "type": "registry:component",
-          "target": "@components/blocks/lesson.tsx"
+          "target": "@components/blocks/long-read.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chapter",
+      "type": "registry:block",
+      "title": "Chapter",
+      "description": "A chapter's page, or a course's first: what it covers and what is next.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/badge",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/course-frame",
+        "@antonio/course-outline",
+        "@antonio/intro-card",
+        "@antonio/note",
+        "@antonio/page-column",
+        "@antonio/progress",
+        "@antonio/reader",
+        "@antonio/section-reader",
+        "@antonio/stat-row",
+        "@antonio/text",
+        "@antonio/word-card"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/chapter.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/chapter.tsx"
         }
       ]
     },
@@ -4249,6 +3977,7 @@
         "@antonio/exam-part",
         "@antonio/intro-card",
         "@antonio/note",
+        "@antonio/page-column",
         "@antonio/question"
       ],
       "files": [
@@ -4270,6 +3999,7 @@
         "@antonio/course-frame",
         "@antonio/forms-table",
         "@antonio/note",
+        "@antonio/page-column",
         "@antonio/word-list"
       ],
       "files": [
@@ -4312,6 +4042,7 @@
         "@antonio/course-frame",
         "@antonio/intro-card",
         "@antonio/note",
+        "@antonio/page-column",
         "@antonio/section-reader",
         "@antonio/word-list"
       ],
@@ -4341,6 +4072,296 @@
           "path": "src/components/blocks/flashcards.tsx",
           "type": "registry:component",
           "target": "@components/blocks/flashcards.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings",
+      "type": "registry:block",
+      "title": "Settings",
+      "description": "Archived: use starter-settings.",
+      "registryDependencies": [
+        "@antonio/alert-dialog",
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/breadcrumb",
+        "@antonio/button",
+        "@antonio/description-list",
+        "@antonio/dropdown-menu",
+        "@antonio/field",
+        "@antonio/input-group",
+        "@antonio/select",
+        "@antonio/switch"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/settings.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/settings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-with-filters",
+      "type": "registry:block",
+      "title": "Table with filters",
+      "description": "Archived: use starter-list.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/badge",
+        "@antonio/breadcrumb",
+        "@antonio/button",
+        "@antonio/data-table",
+        "@antonio/description-list",
+        "@antonio/dropdown-menu",
+        "@antonio/empty",
+        "@antonio/field",
+        "@antonio/filter-bar",
+        "@antonio/input-group",
+        "@antonio/page-header",
+        "@antonio/search-input"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/table-with-filters.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/table-with-filters.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-header",
+      "type": "registry:block",
+      "title": "Dashboard header",
+      "description": "Archived: use starter-overview.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/badge",
+        "@antonio/breadcrumb",
+        "@antonio/card",
+        "@antonio/chart",
+        "@antonio/data-table",
+        "@antonio/dropdown-menu",
+        "@antonio/link",
+        "@antonio/page-header",
+        "@antonio/segmented-control",
+        "@antonio/stat-card"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/dashboard-header.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer",
+      "type": "registry:block",
+      "title": "Footer",
+      "description": "Archived: use editorial-page.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/brand-mark",
+        "@antonio/link",
+        "@antonio/separator",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/footer.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-header",
+      "type": "registry:block",
+      "title": "Section header",
+      "description": "Archived: use editorial-page.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/page-header"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/section-header.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/section-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq",
+      "type": "registry:block",
+      "title": "Faq",
+      "description": "Archived: use editorial-page.",
+      "registryDependencies": [
+        "@antonio/accordion",
+        "@antonio/page-header",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/faq.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/faq.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-grid",
+      "type": "registry:block",
+      "title": "Feature grid",
+      "description": "Archived: use editorial-page.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/aspect-ratio",
+        "@antonio/card",
+        "@antonio/page-header"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/feature-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/feature-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "steps",
+      "type": "registry:block",
+      "title": "Steps",
+      "description": "Archived: use editorial-page.",
+      "registryDependencies": [
+        "@antonio/page-header",
+        "@antonio/stepper"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/steps.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "portfolio-home",
+      "type": "registry:block",
+      "title": "Portfolio home",
+      "description": "Archived: use editorial-page.",
+      "registryDependencies": [
+        "@antonio/link",
+        "@antonio/orb",
+        "@antonio/screen-stage",
+        "@antonio/text",
+        "@antonio/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/portfolio-home.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/portfolio-home.tsx"
+        }
+      ]
+    },
+    {
+      "name": "project-page",
+      "type": "registry:block",
+      "title": "Project page",
+      "description": "Archived: use editorial-page.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/description-list",
+        "@antonio/screen-stage",
+        "@antonio/text",
+        "@antonio/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/project-page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "site-hero",
+      "type": "registry:block",
+      "title": "Site hero",
+      "description": "Archived: use editorial-page.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/halftone-field",
+        "@antonio/page-header",
+        "@antonio/rating",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/site-hero.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/site-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "course-home",
+      "type": "registry:block",
+      "title": "Course home",
+      "description": "Archived: use chapter.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/badge",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/course-frame",
+        "@antonio/course-outline",
+        "@antonio/intro-card",
+        "@antonio/progress",
+        "@antonio/section-reader",
+        "@antonio/stat-row",
+        "@antonio/text",
+        "@antonio/word-card"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/course-home.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/course-home.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lesson",
+      "type": "registry:block",
+      "title": "Lesson",
+      "description": "Archived: use long-read.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/course-frame",
+        "@antonio/intro-card",
+        "@antonio/note",
+        "@antonio/prose",
+        "@antonio/reader",
+        "@antonio/section-reader",
+        "@antonio/stat-row",
+        "@antonio/word-card"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/lesson.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/lesson.tsx"
         }
       ]
     },
@@ -4523,7 +4544,6 @@
         "@antonio/answer-field",
         "@antonio/chapter",
         "@antonio/course-frame",
-        "@antonio/course-home",
         "@antonio/course-outline",
         "@antonio/exam",
         "@antonio/exam-part",
@@ -4531,7 +4551,6 @@
         "@antonio/flashcards",
         "@antonio/forms-table",
         "@antonio/intro-card",
-        "@antonio/lesson",
         "@antonio/listen-player",
         "@antonio/note",
         "@antonio/practice",
@@ -4589,24 +4608,16 @@
       "name": "antonio-pack-marketing",
       "type": "registry:item",
       "title": "Marketing pack",
-      "description": "Sites and portfolios: heroes, sections, pricing, case studies and screens shown off. Every piece and block in António's Marketing pack, with the theme.",
+      "description": "Sites: a whole page in sections, pricing, the top bar and screens shown off. Every piece and block in António's Marketing pack, with the theme.",
       "registryDependencies": [
         "@antonio/antonio-theme",
         "@antonio/brand-sphere",
         "@antonio/editorial-page",
-        "@antonio/faq",
-        "@antonio/feature-grid",
-        "@antonio/footer",
         "@antonio/media-slot",
         "@antonio/peek-card",
-        "@antonio/portfolio-home",
         "@antonio/pricing",
-        "@antonio/project-page",
         "@antonio/screen-stage",
-        "@antonio/section-header",
-        "@antonio/site-hero",
-        "@antonio/site-nav",
-        "@antonio/steps"
+        "@antonio/site-nav"
       ]
     },
     {

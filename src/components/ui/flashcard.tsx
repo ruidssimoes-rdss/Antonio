@@ -46,7 +46,7 @@ function Flashcard({
       <div className="relative rounded-2xl border border-popover-border bg-popover p-5 shadow-paper">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p lang={lang} className="text-[length:var(--text-book-title-sm)] leading-(--text-book-title-sm--line-height) tracking-(--text-book-title-sm--letter-spacing) font-medium text-foreground">{term}</p>
+            <p lang={lang} className="text-[length:var(--text-figure)] leading-(--text-figure--line-height) tracking-(--text-figure--letter-spacing) font-medium text-foreground">{term}</p>
             {detail && <p className="text-sm text-muted-foreground">{detail}</p>}
           </div>
           {onListen && (
@@ -60,7 +60,7 @@ function Flashcard({
             <div className="mt-4 border-t pt-4">
               <p className="text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-(--text-heading--letter-spacing) font-medium text-foreground">{meaning}</p>
               {example && (
-                <p className="mt-1 text-[length:var(--text-touch)] leading-(--text-touch--line-height) text-muted-foreground">
+                <p className="mt-1 text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-muted-foreground">
                   <span lang={lang} className="text-foreground">{example.text}</span> {example.translation}
                 </p>
               )}

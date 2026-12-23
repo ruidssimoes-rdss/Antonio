@@ -34,8 +34,8 @@ function Note({
 }: Omit<React.ComponentProps<"div">, "title"> & { kind?: NoteKind; title?: React.ReactNode; icon?: React.ReactNode }) {
   const k = kinds[kind]
   return (
-    <div data-slot="note" data-kind={kind} className={cn("flex gap-3 rounded-2xl p-4 text-base leading-6.5 text-foreground", k.fill, className)} {...props}>
-      <span className={cn("mt-1 shrink-0 [&_svg]:size-5", k.ink)} aria-hidden="true">{icon ?? <k.Icon />}</span>
+    <div data-slot="note" data-kind={kind} className={cn("flex gap-3 rounded-2xl p-4 text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-foreground", k.fill, className)} {...props}>
+      <span className={cn("flex h-(--text-copy--line-height) shrink-0 items-center [&_svg]:size-5", k.ink)} aria-hidden="true">{icon ?? <k.Icon />}</span>
       <div className="flex min-w-0 flex-col gap-0.5">
         {title && <p className={cn("font-medium", k.title)}>{title}</p>}
         {children && <div className="[&_p]:m-0">{children}</div>}

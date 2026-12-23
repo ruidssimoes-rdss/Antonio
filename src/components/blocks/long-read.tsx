@@ -2,27 +2,44 @@
 
 import * as React from "react"
 
-import { BookOpenIcon, CheckIcon, FileTextIcon, SearchIcon, TypeIcon, VolumeIcon } from "@/components/icons"
+import { ArrowRightIcon, BookOpenIcon, CheckIcon, FileTextIcon, HomeIcon, LibraryIcon, PencilIcon, SearchIcon, TypeIcon, VolumeIcon, WavesIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { CardContent } from "@/components/ui/card"
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@/components/ui/command"
-import { CourseFrame } from "@/components/ui/course-frame"
+import { CourseFrame, type CourseFrameSidebar } from "@/components/ui/course-frame"
 import { IntroCard, IntroCardFloat } from "@/components/ui/intro-card"
 import { Note } from "@/components/ui/note"
+import { Prose } from "@/components/ui/prose"
 import { ReaderNext, ReaderSection, ReaderTable } from "@/components/ui/reader"
 import { SectionReader, SectionReaderContents, SectionReaderHead, type SectionReaderSection, type SectionReaderView } from "@/components/ui/section-reader"
 import { StatRow } from "@/components/ui/stat-row"
+import { WordCard } from "@/components/ui/word-card"
 
-// Long read: a chapter, a handbook or an article, on the same page as a
-// lesson. Course Frame's quiet top row (back to the book; search and the
+// Long read: a lesson, a chapter, a handbook or an article, on a reading
+// page. Course Frame's quiet top row (back to the book; search and the
 // theme), the contents in a rail beside the text from 1024, the Intro
-// Card's page look to open it (the title at 44, a lead, the picture with
-// the read's figures on a floating paper card), then Section Reader: the
-// body at 17 on 28 in ink, sections numbered 01, 02 at 24, read three ways
-// (Scroll, Pages, Grid) from the sticky switch, with listen and text size
-// beside it. ReaderTable and the Notes (Good to know, Watch out) sit in the
-// text; ReaderNext closes it. Search opens as a dialog over the read: this
-// chapter's sections first, then the other chapters.
+// Card's page look to open it (the title, a lead, the picture with the
+// read's figures on a floating paper card, two key points), then Section
+// Reader: sections numbered 01, 02, read three ways (Scroll, Pages, Grid)
+// from the sticky switch, with listen and text size beside it. Steps and
+// tables in Prose, ReaderTable, the Notes (Good to know, Watch out) and
+// Word Cards sit in the text; ReaderNext closes it with practice and the
+// next read. Search opens as a dialog over the read: this chapter's
+// sections first, then the other chapters. The sidebar state shows the same
+// read in Course Frame's sidebar.
+
+const sidebar: CourseFrameSidebar = {
+  brand: { name: "Maré", logo: <WavesIcon /> },
+  navLabel: "Handbook",
+  nav: [
+    { label: "Home", icon: HomeIcon, href: "#" },
+    { label: "Chapters", icon: BookOpenIcon, href: "#", active: true, group: "Handbook" },
+    { label: "Practice", icon: PencilIcon, href: "#", group: "Handbook", count: "3" },
+    { label: "Words", icon: LibraryIcon, href: "#", group: "Library", count: "48" },
+  ],
+  settings: { label: "Settings", href: "#" },
+  trail: "Handbook / Chapter 2",
+}
 
 type Section = { title: string; body: string[]; table?: [string, string][] | null }
 
@@ -96,7 +113,15 @@ const sections: Section[] = [
       "Practise on the sand first: stand on the drawn board and turn the head, then the shoulders."
     ],
     "table": null
-  }
+  },
+  { title: "Words to use", body: ["Say these the same way every time, so the group knows them before the first wave."] },
+]
+
+const words = [
+  { term: "o pico", meaning: "the peak, where a wave breaks first" },
+  { term: "o ombro", meaning: "the shoulder, the open face beside the peak" },
+  { term: "a série", meaning: "a set of bigger waves arriving together" },
+  { term: "a calmaria", meaning: "the lull, the calm between two sets" },
 ]
 
 const later = [
@@ -116,6 +141,34 @@ const read: SectionReaderSection[] = sections.map((section) => ({
   content: (
     <>
       <ReaderSection body={section.body}>{section.table && <ReaderTable rows={section.table} />}</ReaderSection>
+      {section.title === "Paddling out" && (
+        <Prose className="mt-5">
+          <ol>
+            <li>Wait on the inside until a set has passed.</li>
+            <li>Pick a point on the horizon and paddle straight at it.</li>
+            <li>Sit just wide of the group once you are past the break.</li>
+          </ol>
+        </Prose>
+      )}
+      {section.title === "Your first green wave" && (
+        <Prose className="mt-5">
+          <table>
+            <thead>
+              <tr><th>Break</th><th>Where it peaks</th><th>Good for</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Beach</td><td>Moves with the sand</td><td>First lessons</td></tr>
+              <tr><td>Reef</td><td>Same spot every time</td><td>Level 3 and up</td></tr>
+              <tr><td>Point</td><td>Peels along the land</td><td>Long rides</td></tr>
+            </tbody>
+          </table>
+        </Prose>
+      )}
+      {section.title === "Words to use" && (
+        <div className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          {words.map((word) => <WordCard key={word.term} term={word.term} meaning={word.meaning} onListen={() => {}} />)}
+        </div>
+      )}
       {section.title === "The pop up" && (
         <Note kind="warning" title="Watch out" className="mt-6">
           Never let a student pop up on their knees first. It becomes a habit that takes weeks to undo.
@@ -139,10 +192,14 @@ function Intro() {
       aside={
         <IntroCardFloat>
           <CardContent>
-            <StatRow items={[{ value: "14 min", label: "to read" }, { value: "6", label: "sections" }, { value: "With", label: "audio" }, { value: "2 of 4", label: "chapters" }]} />
+            <StatRow items={[{ value: "14 min", label: "to read" }, { value: "7", label: "sections" }, { value: "With", label: "audio" }, { value: "2 of 4", label: "chapters" }]} />
           </CardContent>
         </IntroCardFloat>
       }
+      points={[
+        { title: "On land first", text: "Ten clean pop ups on the sand before anyone gets wet." },
+        { title: "One thing at a time", text: "Give one fix after each wave, never three." },
+      ]}
     />
   )
 }
@@ -170,6 +227,7 @@ function LongReadBlock({ state = "scroll", onStateChange }: { state?: string; on
 
   return (
     <CourseFrame
+      sidebar={state === "sidebar" ? sidebar : undefined}
       back={{ label: "Instructor handbook", href: "#" }}
       rail={
         <SectionReaderContents
@@ -204,8 +262,8 @@ function LongReadBlock({ state = "scroll", onStateChange }: { state?: string; on
             title="Next in this handbook"
             actions={
               <>
-                <Button>Next: Safety in the water</Button>
-                <Button variant="outline"><VolumeIcon />Listen to this chapter</Button>
+                <Button><PencilIcon />Practise this chapter</Button>
+                <Button variant="outline">Next: Safety in the water<ArrowRightIcon data-icon="inline-end" /></Button>
               </>
             }
             items={later}

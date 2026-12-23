@@ -314,7 +314,9 @@ for (const [, kind, slug] of read("src/lib/marks.ts").matchAll(/"(library|blocks
 }
 
 // Intents: on live pieces and blocks, each ask claimed by one item only,
-// pick rules pointing at another live item. Every core piece has some.
+// pick rules pointing at another live item. Every core piece and every ready
+// screen has some, and so does each piece added from 6.0.0: a new one says
+// what it is for, and an ask another item already answers stops the build.
 const intentSchema = z.strictObject({
   intents: z.array(z.string().min(6)).min(1),
   notFor: z.array(z.strictObject({ when: z.string().min(10), signals: z.array(z.string().min(2)).min(1), use: z.string() })).optional(),
@@ -341,6 +343,11 @@ for (const [k, entry] of Object.entries(intents)) {
   }
 }
 for (const c of byKey.values()) if (c.layer === "core" && (c.status === "stable" || c.status === "experimental") && !intents[key(c.kind, c.slug)]) fail(`${key(c.kind, c.slug)}: core, but no intents in src/catalogue/intents.ts`)
+for (const c of byKey.values()) {
+  const live = c.status === "stable" || c.status === "experimental"
+  const owes = c.kind === "block" || (c.kind === "piece" && Number(c.since?.split(".")[0] ?? 0) >= 6)
+  if (live && owes && !intents[key(c.kind, c.slug)]) fail(`${key(c.kind, c.slug)}: say what it answers in src/catalogue/intents.ts; if another item answers it already, extend that one`)
+}
 
 // When each piece and block arrived: the day and release of its New mark
 // in src/lib/marks.ts. The installer's suggest command reads it to say what

@@ -7,11 +7,12 @@ import { Button } from "@/components/ui/button"
 import { CourseFrame, CourseSection, type CourseFrameSidebar } from "@/components/ui/course-frame"
 import { IntroCard } from "@/components/ui/intro-card"
 import { Note } from "@/components/ui/note"
+import { PageSections } from "@/components/ui/page-column"
 import { SectionReaderContents } from "@/components/ui/section-reader"
 import { WordList, SentenceList } from "@/components/ui/word-list"
 
 // Word: one word's page, led by the word itself. The Intro Card's page look
-// without a picture: the word as its title at 44 with listen beside it, the
+// without a picture: the word as its title with listen beside it, the
 // meaning as the lead, how to say it and its plural on a ruled row, two
 // actions. A Note keeps what is good to know; then the word in sentences
 // and the words that go with it. From 1024 the set's words sit in a rail
@@ -47,33 +48,33 @@ function WordBlock({ state = "word" }: { state?: string }) {
         />
       }
     >
-      <div className="flex flex-col gap-14">
+      <PageSections>
         <div className="flex flex-col gap-8">
-        <IntroCard
-          media={false}
-          eyebrow="Noun, feminine · Lesson 3.3"
-          title="a maré"
-          titleLang="pt-PT"
-          after={
-            <Button variant="outline" size="icon-xl" className="mt-1 shrink-0" aria-label="Listen to a maré">
-              <VolumeIcon />
-            </Button>
-          }
-          description="The tide. The sea rising and falling twice a day; surfers check it before every session."
-          points={[
-            { title: "Say it", text: "ma-RÉ, the stress on the last syllable." },
-            { title: "Plural", text: <span lang="pt-PT">as marés</span> },
-          ]}
-          actions={
-            <>
-              <Button><RotateCwIcon />Review with cards</Button>
-              <Button variant="outline">Mark as known</Button>
-            </>
-          }
-        />
-        <Note kind="info" title="Good to know">
-          Maré is feminine, so it takes a: a maré alta, never o maré.
-        </Note>
+          <IntroCard
+            media={false}
+            eyebrow="Noun, feminine · Lesson 3.3"
+            title="a maré"
+            titleLang="pt-PT"
+            after={
+              <Button variant="outline" size="icon-xl" className="mt-1 shrink-0" aria-label="Listen to a maré">
+                <VolumeIcon />
+              </Button>
+            }
+            description="The tide. The sea rising and falling twice a day; surfers check it before every session."
+            points={[
+              { title: "Say it", text: "ma-RÉ, the stress on the last syllable." },
+              { title: "Plural", text: <span lang="pt-PT">as marés</span> },
+            ]}
+            actions={
+              <>
+                <Button><RotateCwIcon />Review with cards</Button>
+                <Button variant="outline">Mark as known</Button>
+              </>
+            }
+          />
+          <Note kind="info" title="Good to know">
+            Maré is feminine, so it takes a: a maré alta, never o maré.
+          </Note>
         </div>
         <CourseSection title="In a sentence">
           <SentenceList
@@ -94,7 +95,7 @@ function WordBlock({ state = "word" }: { state?: string }) {
             ]}
           />
         </CourseSection>
-      </div>
+      </PageSections>
     </CourseFrame>
   )
 }

@@ -259,7 +259,7 @@ function useBookings() {
     />
   ))
 
-  // On a phone, one Filters button with the count, as in Table with filters.
+  // On a phone, one Filters button with the count, as in List starter.
   const phoneFilters = (
     <FilterBar size="default" aria-label="Filters for bookings" className="md:hidden">
       <FilterAdd label={filters.length ? `Filters, ${filters.length}` : "Filters"}>{filterChoices}</FilterAdd>

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "steps",
   "title": "Steps",
-  "description": "How something works, in four numbered steps.",
+  "description": "Archived: use editorial-page.",
   "registryDependencies": [
     "@antonio/page-header",
     "@antonio/stepper"
@@ -17,6 +17,6 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "5.0.0"
+    "release": "6.0.0"
   }
 }

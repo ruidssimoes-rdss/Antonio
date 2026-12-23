@@ -39,7 +39,7 @@
   {
    "slug": "marketing",
    "name": "Marketing",
-   "line": "Sites and portfolios: heroes, sections, pricing, case studies and screens shown off."
+   "line": "Sites: a whole page in sections, pricing, the top bar and screens shown off."
   },
   {
    "slug": "ambient",
@@ -878,6 +878,10 @@
     {
      "kind": "block",
      "slug": "course-home"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter"
     }
    ],
    "usedBy": [
@@ -2937,6 +2941,10 @@
     },
     {
      "kind": "block",
+     "slug": "starter-settings"
+    },
+    {
+     "kind": "block",
      "slug": "settings"
     },
     {
@@ -2962,7 +2970,8 @@
     "reading-app/biblioteca/conjugacoes/[verb]",
     "reading-app/exames/[id]",
     "site/patterns/list",
-    "site/patterns/record"
+    "site/patterns/record",
+    "site/patterns/settings"
    ],
    "requiresTokens": [],
    "size": 823,
@@ -3476,6 +3485,10 @@
    "usedIn": [
     {
      "kind": "block",
+     "slug": "starter-list"
+    },
+    {
+     "kind": "block",
      "slug": "starter-settings"
     },
     {
@@ -3523,6 +3536,7 @@
     "site/blocks/compose",
     "site/patterns/error",
     "site/patterns/first-run",
+    "site/patterns/list",
     "site/patterns/no-results",
     "site/patterns/settings",
     "site/patterns/sign-in",
@@ -4179,6 +4193,10 @@
    "usedIn": [
     {
      "kind": "block",
+     "slug": "pricing"
+    },
+    {
+     "kind": "block",
      "slug": "editorial-page"
     }
    ],
@@ -4241,6 +4259,10 @@
    "pairsWith": [],
    "composedOf": [],
    "usedIn": [
+    {
+     "kind": "block",
+     "slug": "site-nav"
+    },
     {
      "kind": "block",
      "slug": "editorial-page"
@@ -4581,6 +4603,10 @@
     {
      "kind": "piece",
      "slug": "time-picker"
+    },
+    {
+     "kind": "block",
+     "slug": "starter-list"
     },
     {
      "kind": "block",
@@ -5247,6 +5273,10 @@
     },
     {
      "kind": "block",
+     "slug": "starter-settings"
+    },
+    {
+     "kind": "block",
      "slug": "starter-overview"
     },
     {
@@ -5873,8 +5903,53 @@
     "app-shell"
    ],
    "composedOf": [],
-   "usedIn": [],
-   "usedBy": [],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "starter-list"
+    },
+    {
+     "kind": "block",
+     "slug": "starter-settings"
+    },
+    {
+     "kind": "block",
+     "slug": "pricing"
+    },
+    {
+     "kind": "block",
+     "slug": "questionnaire"
+    },
+    {
+     "kind": "block",
+     "slug": "onboarding-checklist"
+    },
+    {
+     "kind": "block",
+     "slug": "unsaved-changes"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter"
+    },
+    {
+     "kind": "block",
+     "slug": "results"
+    },
+    {
+     "kind": "block",
+     "slug": "verb-forms"
+    },
+    {
+     "kind": "block",
+     "slug": "word"
+    }
+   ],
+   "usedBy": [
+    "site/patterns/list",
+    "site/patterns/settings",
+    "site/patterns/unsaved-changes"
+   ],
    "requiresTokens": [
     "--space-block",
     "--space-part",
@@ -6308,15 +6383,24 @@
    ],
    "requiresTokens": [
     "--background",
+    "--border",
+    "--frame-edge",
+    "--frame-radius",
     "--muted",
-    "--text-book-section",
-    "--text-book-section--letter-spacing",
-    "--text-book-section--line-height",
+    "--prose-gap",
+    "--prose-out",
+    "--prose-wide",
+    "--radius-xl",
+    "--text-copy",
+    "--text-copy--line-height",
+    "--text-heading",
+    "--text-heading--letter-spacing",
+    "--text-heading--line-height",
     "--text-section",
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 3214,
+   "size": 3343,
    "synonyms": [],
    "added": {
     "date": "2026-12-10",
@@ -6795,12 +6879,21 @@
    "usedIn": [
     {
      "kind": "block",
+     "slug": "long-read"
+    },
+    {
+     "kind": "block",
      "slug": "lesson"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "reading-app/aula/[id]"
+   ],
    "requiresTokens": [
     "--muted-foreground",
+    "--prose-cell",
+    "--prose-frame",
+    "--prose-frame-radius",
     "--prose-gap",
     "--prose-h2",
     "--prose-h2-line",
@@ -6808,6 +6901,7 @@
     "--prose-h3-ink",
     "--prose-h3-line",
     "--prose-head",
+    "--prose-head-row",
     "--prose-out",
     "--prose-part",
     "--prose-row",
@@ -6819,7 +6913,7 @@
     "--text-reading--line-height",
     "--text-sm"
    ],
-   "size": 2132,
+   "size": 2185,
    "synonyms": [
     "markdown",
     "rich text",
@@ -7342,6 +7436,10 @@
     },
     {
      "kind": "block",
+     "slug": "starter-overview"
+    },
+    {
+     "kind": "block",
      "slug": "dashboard-header"
     },
     {
@@ -7389,7 +7487,8 @@
     "reading-app/home",
     "site/blocks/compose",
     "site/canvas",
-    "site/library"
+    "site/library",
+    "site/patterns/overview"
    ],
    "requiresTokens": [],
    "size": 1238,
@@ -9179,7 +9278,8 @@
     "site/blocks/compose",
     "site/canvas",
     "site/foundations",
-    "site/library"
+    "site/library",
+    "site/patterns/overview"
    ],
    "requiresTokens": [
     "--radius-md"
@@ -9256,7 +9356,8 @@
     "reading-app/home",
     "site/blocks/compose",
     "site/canvas",
-    "site/library"
+    "site/library",
+    "site/patterns/overview"
    ],
    "requiresTokens": [
     "--duration-move",
@@ -9766,29 +9867,19 @@
     "reading-app/aula/[id]"
    ],
    "requiresTokens": [
-    "--text-book-lead",
-    "--text-book-lead--line-height",
-    "--text-book-lead-sm",
-    "--text-book-lead-sm--line-height",
-    "--text-book-section",
-    "--text-book-section--letter-spacing",
-    "--text-book-section--line-height",
-    "--text-book-task",
-    "--text-book-task--letter-spacing",
-    "--text-book-task--line-height",
-    "--text-book-task-sm",
-    "--text-book-task-sm--letter-spacing",
-    "--text-book-task-sm--line-height",
-    "--text-book-title",
-    "--text-book-title--letter-spacing",
-    "--text-book-title--line-height",
-    "--text-book-title-sm",
-    "--text-book-title-sm--letter-spacing",
-    "--text-book-title-sm--line-height",
-    "--text-touch",
-    "--text-touch--line-height"
+    "--text-copy",
+    "--text-copy--line-height",
+    "--text-lead",
+    "--text-lead--line-height",
+    "--text-page-title",
+    "--text-page-title--letter-spacing",
+    "--text-page-title--line-height",
+    "--text-section",
+    "--text-section--letter-spacing",
+    "--text-section--line-height",
+    "--title-weight"
    ],
-   "size": 2868,
+   "size": 2927,
    "synonyms": [],
    "intents": [
     "frame for course screens with or without a sidebar"
@@ -9880,23 +9971,24 @@
     "--field-ink",
     "--field-paper",
     "--primary",
-    "--text-book-lead",
-    "--text-book-lead--line-height",
-    "--text-book-lead-sm",
-    "--text-book-lead-sm--line-height",
-    "--text-book-score",
-    "--text-book-score--letter-spacing",
-    "--text-book-score--line-height",
-    "--text-book-section",
-    "--text-book-section--line-height",
-    "--text-book-title",
-    "--text-book-title--letter-spacing",
-    "--text-book-title--line-height",
-    "--text-book-title-sm",
-    "--text-book-title-sm--letter-spacing",
-    "--text-book-title-sm--line-height"
+    "--prose-out",
+    "--prose-wide",
+    "--text-copy",
+    "--text-copy--line-height",
+    "--text-figure",
+    "--text-figure--letter-spacing",
+    "--text-figure--line-height",
+    "--text-lead",
+    "--text-lead--line-height",
+    "--text-page-title",
+    "--text-page-title--letter-spacing",
+    "--text-page-title--line-height",
+    "--text-section",
+    "--text-section--letter-spacing",
+    "--text-section--line-height",
+    "--title-weight"
    ],
-   "size": 2745,
+   "size": 2748,
    "synonyms": [],
    "intents": [
     "open a lesson or chapter with a wide cover card",
@@ -9965,11 +10057,11 @@
     "--text-heading",
     "--text-heading--letter-spacing",
     "--text-heading--line-height",
-    "--text-section",
-    "--text-section--letter-spacing",
-    "--text-section--line-height"
+    "--text-lead",
+    "--text-lead--letter-spacing",
+    "--text-lead--line-height"
    ],
-   "size": 897,
+   "size": 902,
    "synonyms": [],
    "intents": [
     "a few figures with labels in a row"
@@ -10047,10 +10139,12 @@
     "--background",
     "--destructive",
     "--foreground",
-    "--text-touch",
-    "--text-touch--line-height"
+    "--text-copy",
+    "--text-copy--line-height",
+    "--text-lead",
+    "--text-lead--line-height"
    ],
-   "size": 4467,
+   "size": 4478,
    "synonyms": [],
    "intents": [
     "quiz questions on one scrolling page",
@@ -10111,15 +10205,15 @@
     "site/library"
    ],
    "requiresTokens": [
-    "--text-book",
-    "--text-book--line-height",
-    "--text-book-section",
-    "--text-book-section--letter-spacing",
-    "--text-book-section--line-height",
-    "--text-touch",
-    "--text-touch--line-height"
+    "--text-body",
+    "--text-body--line-height",
+    "--text-copy",
+    "--text-copy--line-height",
+    "--text-section",
+    "--text-section--letter-spacing",
+    "--text-section--line-height"
    ],
-   "size": 2184,
+   "size": 2174,
    "synonyms": [],
    "intents": [
     "exam split into parts with a reading passage"
@@ -10194,16 +10288,20 @@
     "reading-app/aula/[id]"
    ],
    "requiresTokens": [
-    "--text-book",
-    "--text-book--line-height",
-    "--text-book-section",
-    "--text-book-section--letter-spacing",
-    "--text-book-section--line-height",
+    "--background",
+    "--prose-out",
+    "--prose-wide",
+    "--space-section",
+    "--surface",
+    "--text-body",
+    "--text-body--line-height",
+    "--text-copy",
+    "--text-copy--line-height",
     "--text-section",
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 4699,
+   "size": 4737,
    "synonyms": [],
    "intents": [
     "read a lesson as scroll pages or grid"
@@ -10247,7 +10345,15 @@
    "usedIn": [
     {
      "kind": "block",
+     "slug": "long-read"
+    },
+    {
+     "kind": "block",
      "slug": "course-home"
+    },
+    {
+     "kind": "block",
+     "slug": "chapter"
     },
     {
      "kind": "block",
@@ -10255,6 +10361,7 @@
     }
    ],
    "usedBy": [
+    "reading-app/aula/[id]",
     "site/library"
    ],
    "requiresTokens": [],
@@ -10317,12 +10424,12 @@
     "site/library"
    ],
    "requiresTokens": [
-    "--text-book",
-    "--text-book--line-height",
-    "--text-touch",
-    "--text-touch--line-height"
+    "--text-body",
+    "--text-body--line-height",
+    "--text-copy",
+    "--text-copy--line-height"
    ],
-   "size": 1707,
+   "size": 1706,
    "synonyms": [],
    "intents": [
     "vocabulary list with learning status",
@@ -10374,10 +10481,10 @@
     "site/library"
    ],
    "requiresTokens": [
-    "--text-book",
-    "--text-book--line-height",
-    "--text-touch",
-    "--text-touch--line-height"
+    "--text-body",
+    "--text-body--line-height",
+    "--text-copy",
+    "--text-copy--line-height"
    ],
    "size": 1629,
    "synonyms": [],
@@ -10434,10 +10541,10 @@
     "site/library"
    ],
    "requiresTokens": [
-    "--text-book",
-    "--text-book--line-height"
+    "--text-body",
+    "--text-body--line-height"
    ],
-   "size": 1273,
+   "size": 1270,
    "synonyms": [],
    "intents": [
     "course outline of lessons with progress"
@@ -10488,16 +10595,16 @@
     "site/library"
    ],
    "requiresTokens": [
-    "--text-book-title-sm",
-    "--text-book-title-sm--letter-spacing",
-    "--text-book-title-sm--line-height",
+    "--text-copy",
+    "--text-copy--line-height",
+    "--text-figure",
+    "--text-figure--letter-spacing",
+    "--text-figure--line-height",
     "--text-heading",
     "--text-heading--letter-spacing",
-    "--text-heading--line-height",
-    "--text-touch",
-    "--text-touch--line-height"
+    "--text-heading--line-height"
    ],
-   "size": 1182,
+   "size": 1175,
    "synonyms": [],
    "intents": [
     "flashcard to recall a word"
@@ -10556,12 +10663,12 @@
     "site/library"
    ],
    "requiresTokens": [
-    "--text-book",
-    "--text-book--line-height",
-    "--text-touch",
-    "--text-touch--line-height"
+    "--text-body",
+    "--text-body--line-height",
+    "--text-copy",
+    "--text-copy--line-height"
    ],
-   "size": 2441,
+   "size": 2444,
    "synonyms": [],
    "intents": [
     "type an answer and check it",
@@ -10672,10 +10779,10 @@
     "site/library"
    ],
    "requiresTokens": [
-    "--text-touch",
-    "--text-touch--line-height"
+    "--text-copy",
+    "--text-copy--line-height"
    ],
-   "size": 1861,
+   "size": 1860,
    "synonyms": [],
    "intents": [
     "build a sentence from word tiles"
@@ -10783,9 +10890,11 @@
    ],
    "requiresTokens": [
     "--background",
-    "--destructive"
+    "--destructive",
+    "--text-copy",
+    "--text-copy--line-height"
    ],
-   "size": 953,
+   "size": 982,
    "synonyms": [
     "callout",
     "good to know",
@@ -10947,7 +11056,19 @@
     },
     {
      "kind": "piece",
+     "slug": "field"
+    },
+    {
+     "kind": "piece",
      "slug": "filter-bar"
+    },
+    {
+     "kind": "piece",
+     "slug": "input-group"
+    },
+    {
+     "kind": "piece",
+     "slug": "page-column"
     },
     {
      "kind": "piece",
@@ -10965,6 +11086,7 @@
    "requiresTokens": [],
    "synonyms": [],
    "intents": [
+    "list page with filters and a right panel",
     "start a list page",
     "new app list screen"
    ],
@@ -11094,11 +11216,23 @@
     },
     {
      "kind": "piece",
+     "slug": "description-list"
+    },
+    {
+     "kind": "piece",
+     "slug": "menu"
+    },
+    {
+     "kind": "piece",
      "slug": "field"
     },
     {
      "kind": "piece",
      "slug": "input-group"
+    },
+    {
+     "kind": "piece",
+     "slug": "page-column"
     },
     {
      "kind": "piece",
@@ -11120,6 +11254,7 @@
    "requiresTokens": [],
    "synonyms": [],
    "intents": [
+    "account settings with a danger zone",
     "start a settings page"
    ],
    "notFor": [],
@@ -11197,6 +11332,10 @@
     },
     {
      "kind": "piece",
+     "slug": "segmented-control"
+    },
+    {
+     "kind": "piece",
      "slug": "stat-card"
     }
    ],
@@ -11209,6 +11348,7 @@
    ],
    "synonyms": [],
    "intents": [
+    "metrics and a heatmap of a year",
     "start an overview or home page for an app"
    ],
    "notFor": [],
@@ -11294,15 +11434,16 @@
    "kind": "block",
    "slug": "settings",
    "name": "Settings",
-   "line": "Account settings in sections, with Save and a danger zone.",
+   "line": "",
    "short": "Account settings in sections",
    "path": "/blocks/settings",
-   "status": "experimental",
+   "status": "archived",
    "job": "Forms",
    "tags": [],
    "pack": "base",
    "layer": "composed",
    "aliases": [],
+   "supersededBy": "starter-settings",
    "files": [
     "@components/blocks/settings.tsx"
    ],
@@ -11353,25 +11494,22 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": [],
-   "intents": [
-    "account settings with a danger zone"
-   ],
-   "notFor": []
+   "synonyms": []
   },
   {
    "kind": "block",
    "slug": "table-with-filters",
    "name": "Table with filters",
-   "line": "A list page with filters, status tags and a right panel.",
+   "line": "",
    "short": "A list page with filters",
    "path": "/blocks/table-with-filters",
-   "status": "experimental",
+   "status": "archived",
    "job": "Data",
    "tags": [],
    "pack": "base",
    "layer": "composed",
    "aliases": [],
+   "supersededBy": "starter-list",
    "files": [
     "@components/blocks/table-with-filters.tsx"
    ],
@@ -11434,25 +11572,22 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": [],
-   "intents": [
-    "list page with filters and a right panel"
-   ],
-   "notFor": []
+   "synonyms": []
   },
   {
    "kind": "block",
    "slug": "dashboard-header",
    "name": "Dashboard header",
-   "line": "An overview: six metric tabs, a heatmap and recent bookings.",
+   "line": "",
    "short": "Metrics and a heatmap",
    "path": "/blocks/dashboard-header",
-   "status": "experimental",
+   "status": "archived",
    "job": "Data",
    "tags": [],
    "pack": "base",
    "layer": "composed",
    "aliases": [],
+   "supersededBy": "starter-overview",
    "files": [
     "@components/blocks/dashboard-header.tsx"
    ],
@@ -11639,6 +11774,10 @@
     },
     {
      "kind": "piece",
+     "slug": "site-grid"
+    },
+    {
+     "kind": "piece",
      "slug": "text"
     }
    ],
@@ -11655,15 +11794,16 @@
    "kind": "block",
    "slug": "footer",
    "name": "Footer",
-   "line": "The end of a site: brand, link columns and small print.",
+   "line": "",
    "short": "The end of a site",
    "path": "/blocks/footer",
-   "status": "experimental",
+   "status": "archived",
    "job": "Site",
    "tags": [],
    "pack": "marketing",
    "layer": "composed",
    "aliases": [],
+   "supersededBy": "editorial-page",
    "files": [
     "@components/blocks/footer.tsx"
    ],
@@ -11690,25 +11830,22 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": [],
-   "intents": [
-    "footer of a website"
-   ],
-   "notFor": []
+   "synonyms": []
   },
   {
    "kind": "block",
    "slug": "section-header",
    "name": "Section header",
-   "line": "The head of a page section: a title, one line, an optional action.",
+   "line": "",
    "short": "The head of a page section",
    "path": "/blocks/section-header",
-   "status": "experimental",
+   "status": "archived",
    "job": "Site",
    "tags": [],
    "pack": "marketing",
    "layer": "composed",
    "aliases": [],
+   "supersededBy": "editorial-page",
    "files": [
     "@components/blocks/section-header.tsx"
    ],
@@ -11732,16 +11869,17 @@
   {
    "kind": "block",
    "slug": "faq",
-   "name": "FAQ",
-   "line": "Six questions in an Accordion under a Section header.",
+   "name": "Faq",
+   "line": "",
    "short": "Questions in an Accordion",
    "path": "/blocks/faq",
-   "status": "experimental",
+   "status": "archived",
    "job": "Site",
    "tags": [],
    "pack": "marketing",
    "layer": "composed",
    "aliases": [],
+   "supersededBy": "editorial-page",
    "files": [
     "@components/blocks/faq.tsx"
    ],
@@ -11764,25 +11902,22 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": [],
-   "intents": [
-    "frequently asked questions section"
-   ],
-   "notFor": []
+   "synonyms": []
   },
   {
    "kind": "block",
    "slug": "feature-grid",
    "name": "Feature grid",
-   "line": "Six plain Cards, three across, under a Section header.",
+   "line": "",
    "short": "Six features, three across",
    "path": "/blocks/feature-grid",
-   "status": "experimental",
+   "status": "archived",
    "job": "Site",
    "tags": [],
    "pack": "marketing",
    "layer": "composed",
    "aliases": [],
+   "supersededBy": "editorial-page",
    "files": [
     "@components/blocks/feature-grid.tsx"
    ],
@@ -11811,15 +11946,16 @@
    "kind": "block",
    "slug": "steps",
    "name": "Steps",
-   "line": "How something works, in four numbered steps.",
+   "line": "",
    "short": "How it works, in four steps",
    "path": "/blocks/steps",
-   "status": "experimental",
+   "status": "archived",
    "job": "Site",
    "tags": [],
    "pack": "marketing",
    "layer": "composed",
    "aliases": [],
+   "supersededBy": "editorial-page",
    "files": [
     "@components/blocks/steps.tsx"
    ],
@@ -11873,6 +12009,10 @@
     },
     {
      "kind": "piece",
+     "slug": "page-column"
+    },
+    {
+     "kind": "piece",
      "slug": "page-header"
     },
     {
@@ -11882,6 +12022,10 @@
     {
      "kind": "piece",
      "slug": "segmented-control"
+    },
+    {
+     "kind": "piece",
+     "slug": "site-column"
     },
     {
      "kind": "piece",
@@ -12096,7 +12240,11 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": []
+   "synonyms": [],
+   "intents": [
+    "panels docked on the right of an app"
+   ],
+   "notFor": []
   },
   {
    "kind": "block",
@@ -12126,6 +12274,10 @@
     },
     {
      "kind": "piece",
+     "slug": "page-column"
+    },
+    {
+     "kind": "piece",
      "slug": "page-header"
     },
     {
@@ -12137,6 +12289,10 @@
    "usedBy": [],
    "requiresTokens": [],
    "synonyms": [],
+   "intents": [
+    "ask questions one at a time"
+   ],
+   "notFor": [],
    "added": {
     "date": "2026-12-05",
     "release": "3.0.0"
@@ -12146,15 +12302,16 @@
    "kind": "block",
    "slug": "portfolio-home",
    "name": "Portfolio home",
-   "line": "One person's front page: bio, links and project screens.",
+   "line": "",
    "short": "One person's front page",
    "path": "/blocks/portfolio-home",
-   "status": "stable",
+   "status": "archived",
    "job": "Site",
    "tags": [],
    "pack": "marketing",
    "layer": "composed",
    "aliases": [],
+   "supersededBy": "editorial-page",
    "files": [
     "@components/blocks/portfolio-home.tsx"
    ],
@@ -12187,24 +12344,22 @@
     "portfolio/home"
    ],
    "requiresTokens": [],
-   "synonyms": [],
-   "added": {
-    "date": "2026-12-06"
-   }
+   "synonyms": []
   },
   {
    "kind": "block",
    "slug": "project-page",
    "name": "Project page",
-   "line": "A short case study built around a wide screen.",
+   "line": "",
    "short": "A short case study",
    "path": "/blocks/project-page",
-   "status": "stable",
+   "status": "archived",
    "job": "Site",
    "tags": [],
    "pack": "marketing",
    "layer": "composed",
    "aliases": [],
+   "supersededBy": "editorial-page",
    "files": [
     "@components/blocks/project-page.tsx"
    ],
@@ -12237,10 +12392,7 @@
     "portfolio/work/[slug]"
    ],
    "requiresTokens": [],
-   "synonyms": [],
-   "added": {
-    "date": "2026-12-06"
-   }
+   "synonyms": []
   },
   {
    "kind": "block",
@@ -12380,6 +12532,13 @@
    ],
    "requiresTokens": [],
    "synonyms": [],
+   "intents": [
+    "hero at the top of a landing page",
+    "frequently asked questions section",
+    "footer of a website",
+    "portfolio home page"
+   ],
+   "notFor": [],
    "added": {
     "date": "2026-12-07"
    }
@@ -12388,15 +12547,16 @@
    "kind": "block",
    "slug": "site-hero",
    "name": "Site hero",
-   "line": "The top of a front page: headline, actions and a rating.",
+   "line": "",
    "short": "The top of a front page",
    "path": "/blocks/site-hero",
-   "status": "experimental",
+   "status": "archived",
    "job": "Site",
    "tags": [],
    "pack": "marketing",
    "layer": "composed",
    "aliases": [],
+   "supersededBy": "editorial-page",
    "files": [
     "@components/blocks/site-hero.tsx"
    ],
@@ -12431,15 +12591,7 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [],
-   "synonyms": [],
-   "intents": [
-    "hero at the top of a landing page"
-   ],
-   "notFor": [],
-   "added": {
-    "date": "2026-12-05",
-    "release": "3.0.0"
-   }
+   "synonyms": []
   },
   {
    "kind": "block",
@@ -12662,6 +12814,10 @@
     },
     {
      "kind": "piece",
+     "slug": "page-column"
+    },
+    {
+     "kind": "piece",
      "slug": "page-header"
     },
     {
@@ -12880,6 +13036,10 @@
     },
     {
      "kind": "piece",
+     "slug": "page-column"
+    },
+    {
+     "kind": "piece",
      "slug": "popover"
     },
     {
@@ -13062,6 +13222,10 @@
    "usedBy": [],
    "requiresTokens": [],
    "synonyms": [],
+   "intents": [
+    "first page for a learner with today's lesson"
+   ],
+   "notFor": [],
    "added": {
     "date": "2026-12-06"
    }
@@ -13070,8 +13234,8 @@
    "kind": "block",
    "slug": "long-read",
    "name": "Long read",
-   "line": "A long read on the lesson's page: scroll, pages or grid.",
-   "short": "A long read, lesson style",
+   "line": "A lesson, a chapter or an article: scroll, pages or grid.",
+   "short": "A lesson or a long read",
    "path": "/blocks/long-read",
    "status": "stable",
    "job": "Content",
@@ -13111,6 +13275,10 @@
     },
     {
      "kind": "piece",
+     "slug": "prose"
+    },
+    {
+     "kind": "piece",
      "slug": "reader"
     },
     {
@@ -13120,6 +13288,10 @@
     {
      "kind": "piece",
      "slug": "stat-row"
+    },
+    {
+     "kind": "piece",
+     "slug": "word-card"
     }
    ],
    "usedIn": [],
@@ -13129,6 +13301,7 @@
    "requiresTokens": [],
    "synonyms": [],
    "intents": [
+    "lesson page to read in sections",
     "a long read cut into pages"
    ],
    "notFor": [],
@@ -13141,15 +13314,16 @@
    "kind": "block",
    "slug": "course-home",
    "name": "Course home",
-   "line": "Where a learner lands: the level, the chapters and words due.",
+   "line": "",
    "short": "Where a learner lands",
    "path": "/blocks/course-home",
-   "status": "experimental",
+   "status": "archived",
    "job": "Content",
    "tags": [],
    "pack": "learning",
    "layer": "composed",
    "aliases": [],
+   "supersededBy": "chapter",
    "files": [
     "@components/blocks/course-home.tsx"
    ],
@@ -13205,23 +13379,15 @@
    "usedBy": [],
    "requiresTokens": [],
    "synonyms": [],
-   "intents": [
-    "course home page for a learner"
-   ],
-   "notFor": [],
    "a11y": "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search.",
-   "since": "3.19.0",
-   "added": {
-    "date": "2026-12-12",
-    "release": "3.19.0"
-   }
+   "since": "3.19.0"
   },
   {
    "kind": "block",
    "slug": "chapter",
    "name": "Chapter",
-   "line": "A chapter's page: what it covers and its lessons.",
-   "short": "A chapter and its lessons",
+   "line": "A chapter's page, or a course's first: what it covers and what is next.",
+   "short": "A chapter or a course home",
    "path": "/blocks/chapter",
    "status": "experimental",
    "job": "Content",
@@ -13235,6 +13401,10 @@
    "alternativeTo": [],
    "pairsWith": [],
    "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "badge"
+    },
     {
      "kind": "piece",
      "slug": "button"
@@ -13261,6 +13431,10 @@
     },
     {
      "kind": "piece",
+     "slug": "page-column"
+    },
+    {
+     "kind": "piece",
      "slug": "progress"
     },
     {
@@ -13278,6 +13452,10 @@
     {
      "kind": "piece",
      "slug": "text"
+    },
+    {
+     "kind": "piece",
+     "slug": "word-card"
     }
    ],
    "usedIn": [],
@@ -13285,6 +13463,7 @@
    "requiresTokens": [],
    "synonyms": [],
    "intents": [
+    "course home page for a learner",
     "chapter page with its lessons"
    ],
    "notFor": [],
@@ -13299,15 +13478,16 @@
    "kind": "block",
    "slug": "lesson",
    "name": "Lesson",
-   "line": "One lesson, read as a scroll, as pages or as a grid.",
+   "line": "",
    "short": "A lesson in three views",
    "path": "/blocks/lesson",
-   "status": "experimental",
+   "status": "archived",
    "job": "Content",
    "tags": [],
    "pack": "learning",
    "layer": "composed",
    "aliases": [],
+   "supersededBy": "long-read",
    "files": [
     "@components/blocks/lesson.tsx"
    ],
@@ -13359,16 +13539,8 @@
    "usedBy": [],
    "requiresTokens": [],
    "synonyms": [],
-   "intents": [
-    "lesson page to read in sections"
-   ],
-   "notFor": [],
    "a11y": "Every state has one main heading; the sidebar state uses App Shell's own landmarks and Search.",
-   "since": "3.19.0",
-   "added": {
-    "date": "2026-12-12",
-    "release": "3.19.0"
-   }
+   "since": "3.19.0"
   },
   {
    "kind": "block",
@@ -13525,6 +13697,10 @@
     },
     {
      "kind": "piece",
+     "slug": "page-column"
+    },
+    {
+     "kind": "piece",
      "slug": "question"
     }
    ],
@@ -13577,6 +13753,10 @@
     {
      "kind": "piece",
      "slug": "note"
+    },
+    {
+     "kind": "piece",
+     "slug": "page-column"
     },
     {
      "kind": "piece",
@@ -13687,6 +13867,10 @@
     {
      "kind": "piece",
      "slug": "note"
+    },
+    {
+     "kind": "piece",
+     "slug": "page-column"
     },
     {
      "kind": "piece",

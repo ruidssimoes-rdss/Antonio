@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button"
 import { Diff, DiffValue } from "@/components/ui/diff"
 import { Field, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field"
 import { InputGroup, InputGroupInput, InputGroupTextarea } from "@/components/ui/input-group"
+import { FocusedColumn } from "@/components/ui/page-column"
 import { Popover, PopoverContent, PopoverHeader, PopoverTitle, PopoverTrigger } from "@/components/ui/popover"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
@@ -209,96 +210,97 @@ function UnsavedChangesBlock({ state = "edited", onStateChange }: { state?: stri
     >
       <form
         id="unsaved-booking"
-        className="mx-auto flex w-full max-w-100 flex-col gap-8 pb-12"
+        className="pb-12"
         onSubmit={(event) => {
           event.preventDefault()
           save()
         }}
       >
-        <FieldSet>
-          <FieldLegend>Student</FieldLegend>
-          <FieldGroup className="gap-3">
-            <Field>
-              <InputGroup>
-                <InputGroupInput label="Name" value={form.student} onChange={(event) => set("student", event.target.value)} />
-              </InputGroup>
-            </Field>
-            <Field>
-              <InputGroup>
-                <InputGroupInput label="Email" type="email" value={form.email} onChange={(event) => set("email", event.target.value)} />
-              </InputGroup>
-            </Field>
-          </FieldGroup>
-        </FieldSet>
-
-        <FieldSet>
-          <FieldLegend>Lesson</FieldLegend>
-          <FieldGroup className="gap-3">
-            <Field>
-              <FieldLabel htmlFor="unsaved-lesson">Lesson</FieldLabel>
-              <Select items={lessons} value={form.lesson} onValueChange={(value) => value && set("lesson", value)}>
-                <SelectTrigger id="unsaved-lesson" className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {lessons.map((each) => (
-                    <SelectItem key={each.value} value={each.value}>
-                      {each.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
-            <div className="grid grid-cols-2 gap-3">
+        <FocusedColumn>
+          <FieldSet>
+            <FieldLegend>Student</FieldLegend>
+            <FieldGroup className="gap-3">
               <Field>
                 <InputGroup>
-                  <InputGroupInput label="Date" value={form.date} onChange={(event) => set("date", event.target.value)} />
+                  <InputGroupInput label="Name" value={form.student} onChange={(event) => set("student", event.target.value)} />
                 </InputGroup>
               </Field>
               <Field>
                 <InputGroup>
-                  <InputGroupInput label="Time" inputMode="numeric" value={form.time} onChange={(event) => set("time", event.target.value)} />
+                  <InputGroupInput label="Email" type="email" value={form.email} onChange={(event) => set("email", event.target.value)} />
                 </InputGroup>
               </Field>
-            </div>
-            <Field>
-              <FieldLabel htmlFor="unsaved-instructor">Instructor</FieldLabel>
-              <Select items={instructors} value={form.instructor} onValueChange={(value) => value && set("instructor", value)}>
-                <SelectTrigger id="unsaved-instructor" className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {instructors.map((each) => (
-                    <SelectItem key={each.value} value={each.value}>
-                      {each.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
-          </FieldGroup>
-        </FieldSet>
+            </FieldGroup>
+          </FieldSet>
 
-        <FieldSet>
-          <FieldLegend>Payment</FieldLegend>
-          <FieldGroup className="gap-3">
-            <Field>
-              <InputGroup>
-                <InputGroupInput label="Price, €" inputMode="decimal" value={form.price} onChange={(event) => set("price", event.target.value)} />
-              </InputGroup>
-            </Field>
-            <Field orientation="horizontal">
-              <FieldLabel htmlFor="unsaved-board">Board and wetsuit included</FieldLabel>
-              <Switch id="unsaved-board" checked={form.board} onCheckedChange={(checked) => set("board", checked)} />
-            </Field>
-            <Field>
-              <InputGroup>
-                <InputGroupTextarea label="Notes" className="min-h-28" value={form.notes} onChange={(event) => set("notes", event.target.value)} />
-              </InputGroup>
-            </Field>
-          </FieldGroup>
-        </FieldSet>
+          <FieldSet>
+            <FieldLegend>Lesson</FieldLegend>
+            <FieldGroup className="gap-3">
+              <Field>
+                <FieldLabel htmlFor="unsaved-lesson">Lesson</FieldLabel>
+                <Select items={lessons} value={form.lesson} onValueChange={(value) => value && set("lesson", value)}>
+                  <SelectTrigger id="unsaved-lesson" className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {lessons.map((each) => (
+                      <SelectItem key={each.value} value={each.value}>
+                        {each.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+              <div className="grid grid-cols-2 gap-3">
+                <Field>
+                  <InputGroup>
+                    <InputGroupInput label="Date" value={form.date} onChange={(event) => set("date", event.target.value)} />
+                  </InputGroup>
+                </Field>
+                <Field>
+                  <InputGroup>
+                    <InputGroupInput label="Time" inputMode="numeric" value={form.time} onChange={(event) => set("time", event.target.value)} />
+                  </InputGroup>
+                </Field>
+              </div>
+              <Field>
+                <FieldLabel htmlFor="unsaved-instructor">Instructor</FieldLabel>
+                <Select items={instructors} value={form.instructor} onValueChange={(value) => value && set("instructor", value)}>
+                  <SelectTrigger id="unsaved-instructor" className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {instructors.map((each) => (
+                      <SelectItem key={each.value} value={each.value}>
+                        {each.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+            </FieldGroup>
+          </FieldSet>
 
+          <FieldSet>
+            <FieldLegend>Payment</FieldLegend>
+            <FieldGroup className="gap-3">
+              <Field>
+                <InputGroup>
+                  <InputGroupInput label="Price, €" inputMode="decimal" value={form.price} onChange={(event) => set("price", event.target.value)} />
+                </InputGroup>
+              </Field>
+              <Field orientation="horizontal">
+                <FieldLabel htmlFor="unsaved-board">Board and wetsuit included</FieldLabel>
+                <Switch id="unsaved-board" checked={form.board} onCheckedChange={(checked) => set("board", checked)} />
+              </Field>
+              <Field>
+                <InputGroup>
+                  <InputGroupTextarea label="Notes" className="min-h-28" value={form.notes} onChange={(event) => set("notes", event.target.value)} />
+                </InputGroup>
+              </Field>
+            </FieldGroup>
+          </FieldSet>
+        </FocusedColumn>
       </form>
     </AppShell>
   )

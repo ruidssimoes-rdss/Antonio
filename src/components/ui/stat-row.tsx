@@ -5,8 +5,8 @@ import { cn } from "cn"
 // look "plain" (the default) sets them in a grid of two with no frame, for
 // inside a card (Intro Card's floating card); look "framed" draws them as
 // one strip of cells on thin rules, two across on a phone and every one in a
-// row from 640. Values in the text colour at 16 (20 framed), labels muted at
-// 13. It is a description list, so a screen reader reads each label with
+// row from 640. Values in the text colour at the lead step (the heading step
+// framed), labels muted at 13. It is a description list, so a screen reader reads each label with
 // its value.
 
 type StatRowItem = { value: React.ReactNode; label: string }
@@ -31,7 +31,7 @@ function StatRow({
       {items.map((item) => (
         <div key={item.label} className={cn("flex flex-col-reverse gap-0.5", look === "framed" && "bg-(--surface,var(--background)) p-4")}>
           <dt className="text-sm text-muted-foreground">{item.label}</dt>
-          <dd className={cn("text-foreground tabular-nums", look === "framed" ? "text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-(--text-heading--letter-spacing) weight-display" : "text-[length:var(--text-section)] leading-(--text-section--line-height) tracking-(--text-section--letter-spacing) font-medium")}>{item.value}</dd>
+          <dd className={cn("text-foreground tabular-nums", look === "framed" ? "text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-(--text-heading--letter-spacing) weight-display" : "text-[length:var(--text-lead)] leading-(--text-lead--line-height) tracking-(--text-lead--letter-spacing) font-medium")}>{item.value}</dd>
         </div>
       ))}
     </dl>

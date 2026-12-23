@@ -101,9 +101,7 @@ const rhythm = [
     step: "10",
     job: "Section to section",
     places: [
-      ["Pricing", "src/components/blocks/pricing.tsx"],
-      ["Steps", "src/components/blocks/steps.tsx"],
-      ["Footer", "src/components/blocks/footer.tsx"],
+      ["Overview starter", "src/components/blocks/starter-overview.tsx"],
     ],
   },
   {
@@ -116,7 +114,7 @@ const rhythm = [
   {
     step: "3",
     job: "Field to field",
-    places: [["the Settings block", "src/components/blocks/settings.tsx"]],
+    places: [["Settings starter", "src/components/blocks/starter-settings.tsx"]],
   },
   {
     step: "2",

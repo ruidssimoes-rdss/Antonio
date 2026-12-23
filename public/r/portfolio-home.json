@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "portfolio-home",
   "title": "Portfolio home",
-  "description": "One person's front page: bio, links and project screens.",
+  "description": "Archived: use editorial-page.",
   "registryDependencies": [
     "@antonio/link",
     "@antonio/orb",
@@ -20,7 +20,7 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "5.0.0",
+    "release": "6.0.0",
     "changes": [
       {
         "date": "2026-12-06",

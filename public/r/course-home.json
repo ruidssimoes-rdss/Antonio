@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "course-home",
   "title": "Course home",
-  "description": "Where a learner lands: the level, the chapters and words due.",
+  "description": "Archived: use chapter.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/badge",
@@ -27,7 +27,7 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "5.0.0",
+    "release": "6.0.0",
     "changes": [
       {
         "date": "2026-12-13",

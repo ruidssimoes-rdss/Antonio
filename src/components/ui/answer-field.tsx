@@ -138,13 +138,13 @@ function AnswerField({
           autoCapitalize="off"
           spellCheck={false}
           className={cn(
-            "h-12 rounded-xl px-4 text-base md:text-base",
+            "h-12 rounded-xl px-4 text-base md:text-[length:var(--text-body)]",
             "data-[slot=input]:read-only:not-disabled:bg-transparent data-[slot=input]:read-only:not-disabled:not-focus-visible:border-input",
             mark === "right" && "data-[slot=input]:read-only:not-disabled:not-focus-visible:border-success-ink",
             mark === "almost" && "data-[slot=input]:read-only:not-disabled:not-focus-visible:border-warning-ink"
           )}
         />
-        <Button type="submit" variant="secondary" className="h-12 rounded-xl px-5 text-[length:var(--text-touch)] leading-(--text-touch--line-height)" disabled={!value.trim() || checked}>
+        <Button type="submit" variant="secondary" className="h-12 rounded-xl px-5 text-[length:var(--text-copy)] leading-(--text-copy--line-height)" disabled={!value.trim() || checked}>
           {labels.check}
         </Button>
       </form>
@@ -156,7 +156,7 @@ function AnswerField({
             ) : (
               <div className="flex flex-col gap-1">
                 <p>{mark === "almost" ? labels.accent : labels.answerIs}</p>
-                <p lang={lang} className="text-[length:var(--text-book)] leading-(--text-book--line-height) font-medium">
+                <p lang={lang} className="text-[length:var(--text-body)] leading-(--text-body--line-height) font-medium">
                   {mark === "almost" ? <AnswerDiff answer={answer} value={value} /> : answer}
                 </p>
                 {why && <p className="text-muted-foreground">{why}</p>}
@@ -190,7 +190,7 @@ function AnswerScene({
     <div data-slot="answer-scene" className={cn("flex flex-col gap-3", className)}>
       {scene && <p className="text-sm text-muted-foreground">{scene}</p>}
       <div className="flex w-fit items-center gap-1 rounded-xl rounded-ss-sm bg-muted py-1.5 ps-4 pe-1.5">
-        <q lang={lang} className="text-base font-medium text-foreground before:content-none after:content-none">
+        <q lang={lang} className="text-[length:var(--text-copy)] leading-(--text-copy--line-height) font-medium text-foreground before:content-none after:content-none">
           {line}
         </q>
         {onListen && (

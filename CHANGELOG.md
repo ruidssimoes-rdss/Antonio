@@ -2,6 +2,36 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.0.0
+
+23 December 2026
+
+### Breaking
+
+- **Course Frame, Intro Card, Reader, Section Reader, Question, Exam Part, Word List, Course Outline, Forms Table, Flashcard, Answer Field, Word Tiles, Note**: type and gaps follow the page's register, where they had book sizes of their own. In Course Frame or `ReadingColumn` they read as the rest of the page does: body `17px`, sections `24px`, title `44px`. In a frame of your own they take an app's sizes until it carries `data-register="reading"`.
+- **Course Frame**: words are `560px` wide, and pictures and tables run to `680px`.
+- **Blocks**: Section header, Feature grid, Steps, FAQ, Site hero, Footer, Portfolio home and Project page are archived in favour of Editorial page. Dashboard header is now part of Overview starter, Table with filters of List starter, Settings of Settings starter, Lesson of Long read and Course home of Chapter. Old names and links lead to the new ones, and copies already in an app keep working.
+
+### New
+
+- **Long read**: a `sidebar` state, key points, steps, a table and words to use.
+- **Chapter**: a `home` state, the first page of a course.
+- **Overview starter**: Days, Year and By hour on one chart. `state="year"` opens on the year.
+- **List starter**: `state="new"` opens the form for a new record, and `phoneLayout` picks how it sits on a phone.
+- **Settings starter**: one page or one section at a time, with payouts.
+
+### Updated
+
+- **Prose**: on a reading page a table has a frame and room around its cells, as Table does.
+- **Section Reader**: Grid shows three pages side by side from `768px`.
+- **Pricing, Site nav, Sign in, Questionnaire, Onboarding checklist, Unsaved changes**: widths and gaps come from Site Column, Site Grid and `FocusedColumn`.
+- **Stat Row**: a plain value is `20px` on a reading page.
+
+### Fixed
+
+- **Intro Card**: on a phone a tall card no longer runs past the top of its picture.
+- **Reader**: `ReaderNext` shows a count only when there is more than one.
+
 ## 5.0.0
 
 23 December 2026

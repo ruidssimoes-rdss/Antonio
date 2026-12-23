@@ -889,6 +889,10 @@
   --prose-h3-ink: var(--foreground);
   --prose-table: var(--text-copy);
   --prose-row: 48px;
+  --prose-head-row: 40px;
+  --prose-cell: 16px;
+  --prose-frame: var(--border);
+  --prose-frame-radius: 12px;
 }
 
 @media (width >= 48rem) {
@@ -902,6 +906,19 @@
     width: calc(100% + 120px);
     margin-inline: -60px;
   }
+}
+
+/* A Course Frame's column can be narrower than the window lets on (a sidebar
+   beside it), so its pictures and tables run as far as the frame's zone
+   does, 60 each side at most, and stay in the column inside a Card. */
+[data-slot="course-frame-zone"] > [data-register="reading"] {
+  --prose-out: min(0px, max(-60px, (100% - 100cqw) / 2));
+  --prose-wide: min(100% + 120px, 100cqw);
+}
+
+[data-slot="course-frame-zone"] [data-slot="card"] {
+  --prose-out: 0px;
+  --prose-wide: 100%;
 }
 
 /* A section head at 36 reads loud at 500: in the wide shape heads take the

@@ -1,13 +1,14 @@
 # Blocks
 
-Blocks use pieces only through their props and the tokens, so an improved Button or Table flows into every block and shell on its own. Four habits keep it that way, each with a check that fails when it breaks.
+Blocks use pieces only through their props and the tokens, so an improved Button or Table flows into every block and shell on its own. Five habits keep it that way, each with a check that fails when it breaks.
 
-## The four habits
+## The five habits
 
 1. **Blocks import pieces and never paste their code in.**
 2. **No one-off styling inside blocks.** If a block needs something new, it becomes a piece change: a prop, a size, a new piece.
 3. **Piece APIs stay stable.** Add props, never rename or remove one. A removal needs the maintainer's sign-off.
 4. **Every block has a quick visual check**, so a piece change that shifts a block shows up at once.
+5. **The page's mood sets the look, and each job has one owner.** A block is for what it does. Its sizes, gaps and width come from the mood it names; a plain arrangement of cards, text or a table needs no block.
 
 ## How each is guarded
 
@@ -39,9 +40,15 @@ Before a merge, one command runs everything: `npm run check:merge` (or `npm run 
 
 When it fails it lists the blocks that changed and prints the refresh command to copy. A change on purpose (a better Button) is one refresh; the new PNGs go in the same commit as the piece change, so the history shows what moved and why.
 
+**Habit 5: the moods check** (`scripts/check-moods.mjs`, in CI and `npm run check:merge`) and two rules that need no running site:
+
+- The rules check (rule `mood`) stops a fixed book size in a piece, a page width set by hand in a block, and a block with no frame that names its mood.
+- The catalogue stops a block with no intents, and an intent two items claim (`src/catalogue/intents.ts`).
+- Against a running site, `npm run check:moods -- 3290` puts every piece in every mood and on every surface, and opens every state of every block at 1440, 1024 and 390, in Day and Night. Nothing runs off the side, no box sits in a box, text is on its mood's steps and changes with it, and words read at 4.5:1. An exception goes in the script with its reason. It takes about a minute; name a piece or block to check that one alone.
+
 ## The app shell
 
-App blocks sit in App Shell's Strip look, the default: the sidebar on the page colour with no border or fill, and one panel on `--sheet`, 12 from the window and 24 from the sidebar, the only surface. Each page starts with Page Header's top row (Breadcrumb, a centred Search Input, the action), pinned to the panel's top: the content scrolls under it, and a thin rule shows under it once it has scrolled. The Breadcrumb is "Section / switcher": Breadcrumb Section holds the section's name and its "/", 12 apart, and Breadcrumb Switcher, which opens the section's views in a Dropdown Menu, sits 12 after the "/" (it follows the name; the section no longer holds a fixed width). The content sits in the space under the top row, centred both ways while it is shorter, 40 under the row once taller; on a phone 24 under it, never centred top to bottom. A table or a list sets `contentAlign="top"` on App Shell (Table with filters, Dashboard header): it starts right under the top row at every height; forms and messages keep the centred default. A page with a docked panel (a lesson and its coach notes) passes `aside`: one thin rule between it and the content, no second surface. Empty and Error State take look box there. Inside the panel there are no stacked surfaces: sections sit on thin rules (Card's section surface), tables keep their frame, a selected metric tile is a state, not a card.
+App blocks sit in App Shell's Strip look, the default: the sidebar on the page colour with no border or fill, and one panel on `--sheet`, 12 from the window and 24 from the sidebar, the only surface. Each page starts with Page Header's top row (Breadcrumb, a centred Search Input, the action), pinned to the panel's top: the content scrolls under it, and a thin rule shows under it once it has scrolled. The Breadcrumb is "Section / switcher": Breadcrumb Section holds the section's name and its "/", 12 apart, and Breadcrumb Switcher, which opens the section's views in a Dropdown Menu, sits 12 after the "/" (it follows the name; the section no longer holds a fixed width). The content sits in the space under the top row, centred both ways while it is shorter, 40 under the row once taller; on a phone 24 under it, never centred top to bottom. A table or a list sets `contentAlign="top"` on App Shell (List starter, Overview starter): it starts right under the top row at every height; forms and messages keep the centred default. A page with a docked panel (a lesson and its coach notes) passes `aside`: one thin rule between it and the content, no second surface. Empty and Error State take look box there. Inside the panel there are no stacked surfaces: sections sit on thin rules (Card's section surface), tables keep their frame, a selected metric tile is a state, not a card.
 
 ## Adding a block
 
@@ -54,7 +61,7 @@ App blocks sit in App Shell's Strip look, the default: the sidebar on the page c
 
 - `/blocks` is the overview, `/blocks/<slug>` the block page (stage, code, Copy prompt), `/blocks/<slug>/preview` the block alone, which the stage shows in a frame so its breakpoints answer the frame's width. The preview takes `?theme=dark` and `?state=<state>`.
 - Every block is a `registry:block` item built by `scripts/registry.mjs`, with the pieces it imports as registryDependencies: `npx shadcn@latest add @antonio/<slug>` puts the file in `components/blocks/`.
-- `/blocks/<slug>.md` and `/llms.txt` list them for agents; /llms.txt carries the four habits in its rules.
+- `/blocks/<slug>.md` and `/llms.txt` list them for agents; /llms.txt carries the habits in its rules.
 
 ## States
 

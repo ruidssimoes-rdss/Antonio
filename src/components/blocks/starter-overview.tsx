@@ -18,7 +18,7 @@ import { AppShell, type AppShellAside, type AppShellNavItem } from "@/components
 import { Badge } from "@/components/ui/badge"
 import { Breadcrumb, BreadcrumbList, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { ChartBar, ChartContainer, type ChartConfig } from "@/components/ui/chart"
+import { ChartBar, ChartContainer, ChartHeatmap, type ChartConfig } from "@/components/ui/chart"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
@@ -26,6 +26,7 @@ import { ErrorState, ErrorStateContent, ErrorStateDescription, ErrorStateHeader,
 import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
 import { Link } from "@/components/ui/link"
 import { PageHeader, PageHeaderActions, PageHeaderRow, PageHeaderTitle } from "@/components/ui/page-header"
+import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { StatCard, StatCardTabs } from "@/components/ui/stat-card"
 
 // Overview starter: the first page of an app, a bare screen to start from,
@@ -37,18 +38,23 @@ import { StatCard, StatCardTabs } from "@/components/ui/stat-card"
 // words hang on the panel's edge. Density grows down the page: the chosen
 // metric over time in a section on a thin rule, then the latest records in
 // a framed table (its section drops the rule: rules divide, boxes
-// contain, never both). Parts sit the section interval apart (40 in an app).
+// contain, never both). The chart has three views on a Segmented Control:
+// a bar a day, or a heatmap of the last 12 months, by week (Year) or by
+// weekday and hour (By hour). Parts sit the section interval apart (40 in an app).
 
-// state shows the page under strain, to check before it ships: "long"
+// state "year" opens on the heatmap; the rest show the page under strain,
+// to check before it ships: "long"
 // (labels and names two and a half times as long, figures in the millions),
 // "empty" (a new workspace with nothing in it) and "error" (the numbers did
 // not load).
 
-type StarterOverviewState = "demo" | "long" | "empty" | "error"
+type StarterOverviewState = "demo" | "year" | "long" | "empty" | "error"
 
 type Metric = "projects" | "items" | "people" | "hours"
 
 type Period = "30" | "90"
+
+type View = "days" | "year" | "hour"
 
 const periods: { value: Period; label: string }[] = [
   { value: "30", label: "Last 30 days" },
@@ -84,6 +90,36 @@ const metrics: {
   { value: "people", label: "People", figure: { "30": "26", "90": "26" }, change: { value: "4%", direction: "up" }, title: "People active", seed: 2, base: 14 },
   { value: "hours", label: "Hours logged", figure: { "30": "1,204", "90": "3,560" }, change: { value: "3%", direction: "down" }, title: "Hours logged", seed: 7, base: 30 },
 ]
+
+// The heatmap's year: 52 full weeks, Monday to Sunday, up to 29 Nov 2026.
+const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+const weekdayNames = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"]
+const hours = Array.from({ length: 12 }, (_, index) => `${String(8 + index).padStart(2, "0")}:00`)
+const dateOf = (row: number, column: number) => new Date(Date.UTC(2025, 11, 1 + column * 7 + row))
+const dateName = (date: Date) => `${weekdays[(date.getUTCDay() + 6) % 7]} ${date.getUTCDate()} ${shortMonths[date.getUTCMonth()]}`
+
+// A month's name over the first week that starts in it.
+const weekLabels = Array.from({ length: 52 }, (_, column) => {
+  const month = dateOf(0, column).getUTCMonth()
+  return column === 0 || dateOf(0, column - 1).getUTCMonth() !== month ? shortMonths[month] : undefined
+})
+
+// Made up: busy in the middle of the week, quiet in August and at weekends.
+const yearOf = (seed: number, base: number) =>
+  weekdays.map((_, row) =>
+    weekLabels.map((_, column) => {
+      const month = dateOf(row, column).getUTCMonth()
+      const season = month === 7 || month === 11 ? 0.4 : 1
+      const weekday = [0.9, 1.2, 1.3, 1.1, 0.8, 0.15, 0.05][row]
+      return Math.round((base + ((row * 13 + column * 7 * seed) % 11)) * season * weekday)
+    })
+  )
+
+const hoursOf = (year: number[][]) =>
+  year.map((row) => {
+    const total = row.reduce((sum, value) => sum + value, 0)
+    return [0.03, 0.09, 0.14, 0.13, 0.08, 0.05, 0.09, 0.13, 0.12, 0.08, 0.04, 0.02].map((share) => Math.round(total * share))
+  })
 
 const chartConfig = { value: { label: "Per day", color: "var(--primary)" } } satisfies ChartConfig
 
@@ -133,10 +169,20 @@ const sections: { label: string; icon: IconComponent }[] = [
 function Screen({ state, aside }: { state: StarterOverviewState; aside?: AppShellAside | null }) {
   const [metric, setMetric] = React.useState<Metric>("items")
   const [period, setPeriod] = React.useState<Period>("30")
+  const [view, setView] = React.useState<View>(state === "year" ? "year" : "days")
   const current = metrics.find((each) => each.value === metric) ?? metrics[0]
   const currentPeriod = periods.find((each) => each.value === period) ?? periods[0]
   const days = Number(period)
   const data = React.useMemo(() => series(current.seed, current.base, days), [current, days])
+  const heat = React.useMemo(() => {
+    const year = yearOf(current.seed, current.base)
+    return view === "hour" ? hoursOf(year) : year
+  }, [current, view])
+  const spans: Record<View, string> = {
+    days: `Per day, ${currentPeriod.label.toLowerCase()}`,
+    year: "By week, last 12 months",
+    hour: "By weekday and hour, last 12 months",
+  }
   const long = state === "long"
   const empty = state === "empty"
   const rows = empty ? [] : long ? recent.map((project) => ({ ...project, name: `${project.name} for the northern region, second half of the year, revised`, owner: `${project.owner} de Albuquerque e Vasconcelos` })) : recent
@@ -219,7 +265,22 @@ function Screen({ state, aside }: { state: StarterOverviewState; aside?: AppShel
         <Card>
           <CardHeader>
             <CardTitle>{current.title}</CardTitle>
-            <CardDescription>Per day, {currentPeriod.label.toLowerCase()}</CardDescription>
+            <CardDescription>{spans[view]}</CardDescription>
+            {!empty && (
+              <CardAction>
+                <SegmentedControl
+                  aria-label="View"
+                  value={view}
+                  onValueChange={(value) => {
+                    if (value === "days" || value === "year" || value === "hour") setView(value)
+                  }}
+                >
+                  <SegmentedControlItem value="days">Days</SegmentedControlItem>
+                  <SegmentedControlItem value="year">Year</SegmentedControlItem>
+                  <SegmentedControlItem value="hour">By hour</SegmentedControlItem>
+                </SegmentedControl>
+              </CardAction>
+            )}
           </CardHeader>
           <CardContent>
             {empty ? (
@@ -232,6 +293,16 @@ function Screen({ state, aside }: { state: StarterOverviewState; aside?: AppShel
                   <EmptyDescription>The first day with work in it shows here.</EmptyDescription>
                 </EmptyHeader>
               </Empty>
+            ) : view !== "days" ? (
+              <ChartHeatmap
+                values={heat}
+                columnLabels={view === "year" ? weekLabels : hours}
+                rowLabels={["Mon", undefined, "Wed", undefined, "Fri", undefined, undefined]}
+                squareColumns={52}
+                phoneColumns={view === "year" ? 13 : undefined}
+                describe={(row, column, value) => `${value} ${view === "year" ? `on ${dateName(dateOf(row, column))}` : `on ${weekdayNames[row]} at ${hours[column]}`}`}
+                summary={`${current.title}, ${spans[view].toLowerCase()}. Busiest on Tuesdays and Wednesdays, quiet at weekends.`}
+              />
             ) : (
             <ChartContainer config={chartConfig} className="h-40 w-full" aria-label={`${current.title} per day, ${currentPeriod.label.toLowerCase()}`}>
               <BarChart accessibilityLayer data={data} margin={{ left: 12, right: 12 }}>
