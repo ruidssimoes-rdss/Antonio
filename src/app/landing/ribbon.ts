@@ -5,7 +5,7 @@ import { recipes, sheetMain } from "@/app/landing/sheets"
 import { edges, tiles } from "@/app/landing/tiles"
 import type { Four, Tile } from "@/app/landing/tiles"
 
-// The landing's ribbon: thirty-one tiles on an endless band that twists past.
+// The landing's ribbon: forty tiles on an endless band that twists past.
 // A drag, a wheel or the arrow keys move it, a mouse over a tile holds it out,
 // and a click brings a tile to the front, where it comes apart into its
 // layers. band.ts places the tiles, sheets.ts says what each comes apart into,
@@ -416,7 +416,7 @@ function createRibbon(canvas: HTMLCanvasElement, reduced: boolean, lost: () => v
     const prepareSheets = async () => {
       const kind = recipe.sheets.find(({ lift }) => lift)?.lift?.[3] ?? 1
       const constants = `const int uM=0;const float KIND=${kind}.;uniform int uL;uniform float uO;uniform vec4 uQ;`
-      const [program, under, solid] = await Promise.all([built(compile(programFor(motion, constants, sheetMain(recipe.sheets)))), recipe.under ? picture(recipe.under) : null, recipe.volume ? volume(recipe.volume) : undefined])
+      const [program, under, solid] = await Promise.all([built(compile(programFor(motion, constants, sheetMain(recipe)))), recipe.under ? picture(recipe.under) : null, recipe.volume ? volume(recipe.volume) : undefined])
       volumes[name] = solid
       if (under) extra[name] = fill(0, under)
       layered[name] = program

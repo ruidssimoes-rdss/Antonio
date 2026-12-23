@@ -23,8 +23,54 @@ type Recipe = {
   gaps: number[] // between one sheet and the next
   sheets: Sheet[]
   volume?: string // the shape of what floats free: public/landing/<volume>
+  own?: string // GLSL functions only this tile needs
   under?: string // one more picture, for what the letter covers: public/landing/<under>.webp
 }
+
+const petals = `// One layer of blossoms: cover, height and a soft shadow, four layers to a picture.
+vec3 petal(vec2 u,float j,float l){vec2 q=clamp((u-.2)/.6,.012,.988);return textureLod(tV,(vec2(mod(j,2.),floor(j*.5))+q)*.5,l).rgb;}
+float petals(vec2 u,float j,out vec3 q,out vec3 nt){
+ vec2 k=vec2(VT.x,-VT.y)/max(VT.z,.2);float g=.062*uO+.0005,z=g*1.02,dz=g*1.04/18.,l=max(0.,log2((length(dFdx(u))+length(dFdy(u)))*.5*853.)),was=1.,back=0.;q=vec3(u,0.);
+ for(int i=0;i<19;i++){vec3 f=petal(u+k*z,j,l);float s=z-f.g*g;if(s*was<=0.){float zh=z+dz*abs(s)/max(abs(s)+abs(was),1e-6);vec2 p=u+k*zh;float m=petal(p,j,l).r;if(m>q.z){q=vec3(p,m);back=was<0.?1.:0.;}if(m>.6)break;}was=s;z-=dz;}
+ float e=.004;nt=normalize(vec3((petal(q.xy-vec2(e,0),j,1.).g-petal(q.xy+vec2(e,0),j,1.).g)*g,(petal(q.xy+vec2(0,e),j,1.).g-petal(q.xy-vec2(0,e),j,1.).g)*g,2.*e));return back;}`
+
+const cloud = `float mist(vec3 p,float g){vec2 f=field(p.xy);float w=p.z/g-f.y,m=(f.x-w*w)/.0009;if(m<-1.3)return 0.;vec3 q=p*vec3(1.,1.,1./g)+vec3(T*.004,-T*.003,T*.006);return S(-.1,1.5,m*.9+(n3(q*38.)*.58+n3(q*84.+5.)*.28+n3(q*190.+9.)*.14-.5)*3.);}
+vec4 cloud(vec2 u,vec3 l){
+ vec2 k=vec2(VT.x,-VT.y)/max(VT.z,.2);float g=max(uO,.05),dz=.20/36.,z=.10-dz*h1(gl_FragCoord.xy),long_=dz*length(vec3(k,1.));vec4 o=vec4(0.);
+ for(int i=0;i<36;i++){vec3 p=vec3(u+k*z,z);float m=mist(p,g);if(m>.01){float s=mist(p+l*vec3(1,-1,1)*.013,g)*.6+mist(p+l*vec3(1,-1,1)*.034,g)*.4,lit=exp(-s*1.5);vec3 c=mix(vec3(.60,.50,.57),vec3(1.05,.99,.93),lit);c=mix(c,c*vec3(1.,.86,.78),S(.40,.80,p.y));
+   float a=1.-exp(-m*long_*95.);o+=vec4(c*a,a)*(1.-o.a);if(o.a>.98)break;}z-=dz;}
+ return o;}`
+
+const lights = `// Points of light at four depths, a quarter of the picture each, added up.
+vec3 lights(vec2 u,float deep,float sway){vec3 s=vec3(0.);vec2 k=vec2(VT.x,-VT.y)/max(VT.z,.2);
+ for(int i=0;i<4;i++){float j=float(i),z=(1.5-j)*deep*uO;vec2 p=u+k*z+sway*uO*(vec2(n2(u*4.+vec2(T*.11,j*5.)),n2(u*4.+vec2(j*7.,-T*.13)))-.5),q=clamp((p-.1)/.8,.004,.996);float t=.86+.34*sin(T*(1.1+.5*j)+h1(floor(p*60.)+j)*6.28);s+=texture(tV,(vec2(mod(j,2.),floor(j*.5))+q)*.5).rgb*t;}return s;}`
+
+const goo = `// Goo pulled off its slab: the body, and strands that stretch, thin out and break.
+float lump(vec3 p,float gap){vec2 f=stirred(p.xy,.004);float w=p.z-f.y*uO,a=f.x-w*w,t=clamp(-p.z/gap,0.,1.),b=-1.;
+ const vec2 at[9]=vec2[](vec2(.262,.715),vec2(.318,.560),vec2(.395,.372),vec2(.512,.292),vec2(.628,.420),vec2(.690,.575),vec2(.735,.715),vec2(.600,.655),vec2(.430,.628));
+ for(int i=0;i<9;i++){float s=float(i),e=abs(2.*t-1.05),thin=mod(s,3.)<1.5?.0085:-.006;float r=thin+(.020+.010*h1(vec2(s,4.)))*e*e*e;vec2 q=p.xy-at[i]-.012*sin(t*2.6+s*2.)*vec2(1.,.5);if(r>0.)b=max(b,p.z>0.?-1.:(r*r-dot(q,q))*step(-p.z,gap));}
+ float k=.00016;return k*log(exp(min(a/k,40.))+exp(min(b/k,40.)));}
+float tar(vec2 u,float gap,out vec3 q,out vec3 nt){vec2 k=vec2(VT.x,-VT.y)/max(VT.z,.2);float z=.06,dz=(.06+gap)/64.,best=-1.,zb=0.;bool hit=false;
+ for(int i=0;i<64;i++){float m=lump(vec3(u+k*z,z),gap);if(m>best){best=m;zb=z;}if(m>0.){hit=true;break;}z-=dz;}
+ if(hit){float a=zb,b=zb+dz;for(int i=0;i<4;i++){float h=(a+b)*.5;if(lump(vec3(u+k*h,h),gap)>0.)a=h;else b=h;}zb=a;}
+ vec3 p=vec3(u+k*zb,zb);vec2 e=vec2(.0032,0.);nt=normalize(vec3(lump(p-e.xyy,gap)-lump(p+e.xyy,gap),lump(p+e.yxy,gap)-lump(p-e.yxy,gap),lump(p-e.yyx,gap)-lump(p+e.yyx,gap))+vec3(0.,0.,1e-7));q=p;
+ float px=(length(dFdx(u))+length(dFdy(u)))*.5;return hit?1.:S(-px*.014,0.,best);}`
+
+const pile = `// Hair by hair: the ray goes down through the pile until it meets one. side 1 is the letter, -1 the coat round it.
+float hair(vec2 u,float tall,float side,out vec2 root,out float up,out float tone){vec2 k=vec2(VT.x,-VT.y)/max(VT.z,.3);float H=tall*(.12+.88*uO),F=205.;root=u;up=0.;tone=.5;
+ vec2 g=vec2(n2(u*4.+vec2(-T*.35,0.)),n2(u*4.+vec2(3.,T*.2)))-.5,lock=vec2(n2(u*26.),n2(u*26.+9.))-.5,lay=(vec2(.34,.40)+g*.9+lock*.30)*H*1.25;
+ for(int i=0;i<44;i++){float t=1.-(float(i)+h1(gl_FragCoord.xy)*.9)/44.;vec2 p=u+k*t*H-lay*t*t,c=p*F,m=floor(c);float h=h1(m),len=.35+.65*h1(m+31.),d=D((m+.5)/F)*side;
+  vec2 b=abs(p-.5)-.384;float in_=length(max(b,0.))+min(max(b.x,b.y),0.)-.116;if(d>0.&&in_<0.&&t<len&&(length(fract(c)-.5-(vec2(h,h1(m+7.))-.5)*.5)<.66*(1.-.62*t/len)||t<.03)){root=(m+.5)/F;up=t;tone=h;return 1.;}}
+ return 0.;}`
+
+const haze = `// Light leaving the letter's outline for the wall, seen in the haze it crosses.
+vec4 beams(vec2 u,float gap){vec2 k=vec2(VT.x,-VT.y)/max(VT.z,.2);float dz=gap/40.,z=gap*.5-dz*h1(gl_FragCoord.xy);float a=0.,core=0.;
+ for(int i=0;i<40;i++){vec3 p=vec3(u+k*z,z);float d=D(p.xy),l=exp(-abs(d)*330.),w=exp(-abs(d)*40.)*.10+S(0.,.01,d)*.05,h=.25+1.5*S(.25,.85,n3(vec3(p.xy*7.+vec2(T*.10,-T*.07),p.z*9.+T*.16))*.7+n3(p*vec3(19.,19.,14.)+T*.12)*.3);a+=(l+w)*h;core+=l*h;z-=dz;}
+ return vec4(vec3(1.,.09,.06),1.)*min(a*dz*34.*length(vec3(k,1.))*.62,1.)+vec4(0.,.30,.22,0.)*min(core*dz*16.,1.);}`
+
+const spray = `// The last of the spray, still in the air.
+float spray(vec2 u){vec2 k=vec2(VT.x,-VT.y)/max(VT.z,.2);float a=0.;for(int i=0;i<7;i++){float j=float(i),z=(j-1.)*.026*uO;vec2 p=u+k*z,n=vec2(30.+7.*j),q=p*n+j*3.7+vec2(0.,T*.05*(1.+j*.3)),m=floor(q),c=(m+.5-j*3.7-vec2(0.,T*.05*(1.+j*.3)))/n;float h=h1(m+j*17.),r=.07+.20*h1(m+5.)*h1(m+8.);vec2 o=(vec2(h1(m+1.),h1(m+2.))-.5)*.55;float aa=fwidth(q.x)+.02;a=max(a,step(h,.62*S(-.085,.004,D(c)))*S(r+aa,r-aa,length(fract(q)-.5-o)));}return a;}
+float paint(vec2 u){vec3 c=P(u);return S(.03,.24,c.b-c.r);}`
 
 const recipes: Record<string, Recipe> = {
   // steam, glass, silver and its backing
@@ -202,6 +248,7 @@ const recipes: Record<string, Recipe> = {
   flowers: {
     under: "flowers-c",
     volume: "flowers-v.webp",
+    own: petals,
     gaps: [0.15, 0.05, 0.05, 0.05, 0.1],
     sheets: [
       {
@@ -315,6 +362,7 @@ const recipes: Record<string, Recipe> = {
   // a cloud as deep as it is wide, and the sky behind it
   clouds: {
     volume: "clouds-v.bin",
+    own: cloud,
     gaps: [0.25],
     sheets: [
       {
@@ -324,6 +372,192 @@ const recipes: Record<string, Recipe> = {
       {
         thick: 0.03,
         glsl: `c=texture(tB,fold(u)).rgb;c*=1.-.16*S(-.05,.03,D(us))*uO;gl=.55;vec3 e=texture(tB,fold(u)).rgb;rim=vec4(e*(.8+.4*S(.1,.5,abs(z)))+.08,1.);`,
+      },
+    ],
+  },
+  // glass, the wax afloat, and the liquid lit from below
+  lava: {
+    under: "lava-c",
+    volume: "lava-v.bin",
+    gaps: [0.17, 0.2],
+    sheets: [
+      {
+        thick: 0.012,
+        glsl: `c=vec3(.95,.82,.88);a=.08;gl=1.;rim=vec4(vec3(.72,.55,.62)*(.8+.35*S(.5,.1,abs(z))),.85);`,
+      },
+      {
+        thick: 0.002, film: true,
+        glsl: `vec3 q,nt;a=solid(u,.13,.009,q,nt);vec3 N=X*nt.x+Y*nt.y+Z*nt.z;float nv=max(dot(N,v),0.),f=pow(1.-nv,3.);vec2 in_=q.xy-vec2(VT.x,-VT.y)/max(VT.z,.3)*.022*nv;vec3 w=P(in_),o=mix(vec3(.93,.27,.03),vec3(1.,.55,.06),S(.35,.8,q.y));
+          c=mix(o,w,S(.20,.36,w.g))*(.80+.32*nv);c+=vec3(.42,.20,.03)*(pow(1.-nv,2.)*.55+S(.45,.8,q.y)*.18);
+          hi=a*(room(reflect(-v,N))*(.07+.5*f)+vec3(1.,.93,.82)*pow(max(dot(N,normalize(L0+v)),0.),90.)*.75)+vec3(.62,.16,.06)*(1.-a)*exp(-max(-q.z,0.)/.020)*.34*uO;`,
+      },
+      {
+        thick: 0.04,
+        glsl: `c=texture(tB,u).rgb;float n=S(-.0030,.0012,field(us).x);c*=1.-.20*n*uO;c+=vec3(.42,.13,.03)*n*.35*uO;c*=1.+.35*S(.55,1.,u.y)*uO;gl=.8;vec3 e=Pl(.5+vQ*.97,4.);rim=vec4(e*(.75+.5*S(.1,.5,abs(z)))+.05,1.);`,
+      },
+    ],
+  },
+  // stars, near and far, and the dark behind them
+  stars: {
+    under: "stars-c",
+    volume: "stars-v.webp",
+    own: lights,
+    gaps: [0.24],
+    sheets: [
+      {
+        thick: 0.002, film: true,
+        glsl: `hi=lights(u,.07,0.)*1.25;a=0.;c=vec3(0.);`,
+      },
+      {
+        thick: 0.03,
+        glsl: `c=texture(tB,u).rgb*.8+texture(tB,fold(.5+(deep_(u,.10)-.5)*.8+.13)).rgb*.45*uO;c+=vec3(.05,.065,.11)*S(-.09,.05,D(us))*uO;gl=.7;rim=vec4(vec3(.045,.055,.095)*(.8+.6*S(.1,.5,abs(z))),1.);`,
+      },
+    ],
+  },
+  // dust in the air, and the velvet it lights
+  dust: {
+    under: "dust-c",
+    volume: "dust-v.webp",
+    own: lights,
+    gaps: [0.22],
+    sheets: [
+      {
+        thick: 0.002, film: true,
+        glsl: `vec3 g=lights(u,.062,.030);float s=S(.55,.95,n2(u*120.+floor(T*2.)))*L(g);hi=g*1.5+vec3(1.,.85,.6)*s*.6;a=0.;c=vec3(0.);`,
+      },
+      {
+        thick: 0.026,
+        glsl: `float n=fbm(u*170.),e=exp(min(D(us),0.)*17.);c=texture(tB,u).rgb*(.85+.35*n);c+=mix(vec3(.30,.13,.40),vec3(.52,.32,.12),n2(us*6.+T*.05))*e*.42*(.7+.5*n)*uO;rim=vec4(vec3(.085,.07,.13)*(.8+.4*n2(vec2(al*160.,z*7.))),1.);`,
+      },
+    ],
+  },
+  // spray in the air, the light line, the blue coat, and bare concrete
+  graffiti: {
+    under: "graffiti-c",
+    own: spray,
+    gaps: [0.07, 0.09, 0.15],
+    sheets: [
+      {
+        thick: 0.002, film: true,
+        glsl: `a=spray(u)*uO;c=vec3(.04,.33,.72);hi=vec3(.25,.35,.4)*a*.25;`,
+      },
+      {
+        thick: 0.002, film: true,
+        glsl: `vec3 w=P(u);a=paint(u)*S(.40,.66,w.g)*S(-.002,.004,d);c=mix(vec3(.45,.86,.90),w,.7);hi=vec3(.10)*a*uO;`,
+      },
+      {
+        thick: 0.002, film: true,
+        glsl: `vec3 w=P(u);a=paint(u);vec3 b=vec3(.015,.315,.70)*(.92+.20*fbm(u*9.));float t=S(.36,.56,w.g)*S(-.002,.004,d);c=mix(w,mix(w,b,max(t,S(.50,.25,w.b-w.r))),uO);c*=1.-.14*S(.40,.66,P(us).g)*paint(us)*S(0.,.004,D(us))*uO;gl=.30;`,
+      },
+      {
+        thick: 0.04,
+        glsl: `c=texture(tB,u).rgb;float sh=0.;for(int i=0;i<5;i++){float r=float(i)*1.2566;sh+=paint(us+vec2(cos(r),sin(r))*.006)*.2;}c*=1.-.36*sh*uO;float n=fbm(vec2(al*46.,z*2.4)),q=n2(vec2(al*170.,z*9.));rim=vec4(vec3(.60,.585,.55)*(.55+.62*n+.25*(q-.5)),1.);`,
+      },
+    ],
+  },
+  // the lit digits, each at its own depth, the dim ones, and the glass they burn on
+  binary: {
+    own: `const vec2 GRID=vec2(84.07,56.01);
+float cell(vec2 u,float j){vec2 i=floor(u*GRID);float at=h1(floor(i/vec2(2.,1.)));return step(-.0012,D(u))*step(j,at*4.)*step(at*4.,j+1.);}`,
+    gaps: [0.04, 0.04, 0.04, 0.09, 0.09],
+    sheets: [
+      {
+        thick: 0.002, film: true,
+        glsl: `c=P(u);a=cell(u,0.);float g=S(.38,.70,c.r);a*=mix(1.,mix(.48,1.,g),uO);c=mix(c,mix(vec3(.10,.62,.36),vec3(.62,1.,.80),g),uO);hi=c*c*.22*g*a*uO;`,
+      },
+      {
+        thick: 0.002, film: true,
+        glsl: `c=P(u);a=cell(u,1.);float g=S(.38,.70,c.r);a*=mix(1.,mix(.48,1.,g),uO);c=mix(c,mix(vec3(.10,.62,.36),vec3(.62,1.,.80),g),uO);hi=c*c*.22*g*a*uO;`,
+      },
+      {
+        thick: 0.002, film: true,
+        glsl: `c=P(u);a=cell(u,2.);float g=S(.38,.70,c.r);a*=mix(1.,mix(.48,1.,g),uO);c=mix(c,mix(vec3(.10,.62,.36),vec3(.62,1.,.80),g),uO);hi=c*c*.22*g*a*uO;`,
+      },
+      {
+        thick: 0.002, film: true,
+        glsl: `c=P(u);a=cell(u,3.);float g=S(.38,.70,c.r);a*=mix(1.,mix(.48,1.,g),uO);c=mix(c,mix(vec3(.10,.62,.36),vec3(.62,1.,.80),g),uO);hi=c*c*.22*g*a*uO;`,
+      },
+      {
+        thick: 0.002, film: true,
+        glsl: `vec2 q=u;if(D(u)>-.055)q.y+=(u.y<.5?1.:-1.)*28./56.01;c=textureGrad(tA,q,dFdx(u),dFdy(u)).rgb;float s=h1(vec2(floor(u.x*84.07),3.)),y=fract(T*(.07+.10*s)+s*7.)*1.5-u.y;c*=1.05+1.9*step(0.,y)*exp(-y*7.);a=S(.10,.34,c.g)*step(R0,-.045);hi=c*.25*a*uO;`,
+      },
+      {
+        thick: 0.018,
+        glsl: `float e=exp(min(D(us),0.)*20.);c=vec3(.012,.026,.020)+vec3(.02,.20,.10)*e*.7*uO;c*=.9+.1*sin(u.y*1400.)*S(.004,.001,px);gl=1.;rim=vec4(vec3(.05,.10,.075)*(.7+.6*S(.5,.1,abs(z))),1.);`,
+      },
+    ],
+  },
+  // goo pulled off the slab in strings, and what it leaves behind
+  goo: {
+    under: "goo-c",
+    volume: "goo-v.bin",
+    own: goo,
+    gaps: [0.2],
+    sheets: [
+      {
+        thick: 0.002, film: true,
+        glsl: `vec3 q,nt;a=tar(u,max(.2*uO,.012),q,nt);vec3 N=X*nt.x+Y*nt.y+Z*nt.z;float nv=max(dot(N,v),0.),f=pow(1.-nv,4.);c=vec3(.017,.017,.020)+vec3(.018)*max(dot(nt,lt),0.);
+          hi=a*(room(reflect(-v,N))*(.24+.7*f)+vec3(1.)*pow(max(dot(N,normalize(L0+v)),0.),90.)*.85+vec3(.10,.105,.12)*pow(1.-nv,2.5));`,
+      },
+      {
+        thick: 0.034,
+        glsl: `float w=fbm(u*22.),st=S(-.0002,.0003,field(u).x+(w-.5)*.0006),sh=S(-.0016,.0012,field(us).x);c=texture(tB,u).rgb;c*=1.-.30*S(-.0030,.0002,field(u).x+(w-.5)*.001);c=mix(c,vec3(.035,.035,.04)+.05*w,st*(.72+.22*S(.35,.6,w)));c*=1.-.34*sh*uO*(1.-st);hi=vec3(.75,.78,.82)*st*S(.56,.72,n2(u*vec2(24.,15.)+4.))*.16*uO;
+          float n=fbm(vec2(al*46.,z*2.4)),q=n2(vec2(al*170.,z*9.));rim=vec4(vec3(.62,.62,.605)*(.58+.6*n+.25*(q-.5)),1.);`,
+      },
+    ],
+  },
+  // the pale fur, the dark coat it was set into, and the hide
+  fur: {
+    under: "fur-c",
+    own: pile,
+    gaps: [0.16, 0.15],
+    sheets: [
+      {
+        thick: 0.002, film: true,
+        glsl: `vec2 r;float t,h;a=hair(u,.075,1.,r,t,h);vec3 w=P(r);w=mix(vec3(.93,.88,.78),w*1.12,S(.35,.6,L(w)));c=w*(.46+.60*S(0.,.7,t)+.16*(h-.5));`,
+      },
+      {
+        thick: 0.004,
+        glsl: `vec2 r;float t,h;a=hair(u,.060,-1.,r,t,h);c=texture(tB,fold(r)).rgb*(.45+1.5*t+.7*h*h)+vec3(.010,.008,.009);rim=vec4(vec3(.10,.085,.08)*(.7+.6*n2(vec2(al*230.,z*6.))),1.);`,
+      },
+      {
+        thick: 0.012,
+        glsl: `float n=fbm(u*26.),g=n2(u*210.),cr=S(.05,.0,abs(fbm(u*13.+5.)-.5));c=vec3(.66,.55,.44)*(.86+.20*n+.10*(g-.5)-.07*cr);float sh=S(.03,-.03,D(us));c*=1.-(.18+.22*sh)*uO;rim=vec4(vec3(.58,.47,.37)*(.8+.3*n2(vec2(al*120.,z*5.))),1.);`,
+      },
+    ],
+  },
+  // light on its way through the haze, and the wall it lands on
+  laser: {
+    own: haze,
+    gaps: [0.12],
+    sheets: [
+      {
+        thick: 0.002, film: true,
+        glsl: `vec4 b=beams(u,.24*uO+.004);vec2 f=u+vec2(VT.x,-VT.y)/max(VT.z,.2)*.12*uO;float o=D(f),e=exp(-pow(o/.0022,2.)),in_=S(0.,.004,o),t=h1(floor(f*300.)+floor(T*9.));vec3 w=P(f);float k=mix(1.,S(0.,-.06,R0),uO);b*=k;e*=k;in_*=k;a=clamp(b.a+e*.9+in_*mix(1.,.30,uO),0.,1.);c=mix(b.rgb/max(b.a,.001),w,in_*mix(1.,.35,uO));c=max(c,vec3(.85,.07,.05)*step(.01,b.a));hi=vec3(1.,.62,.55)*e*.75+vec3(1.,.35,.3)*in_*S(.82,1.,t)*.5+vec3(.0,.25,.2)*b.g*.4;`,
+      },
+      {
+        thick: 0.026,
+        glsl: `float n=fbm(u*9.),g=n2(u*240.);c=vec3(.070,.062,.060)*(.75+.5*n+.18*(g-.5));float e=exp(-pow(d/.0035,2.)),in_=S(0.,.004,d);c+=vec3(.95,.07,.05)*(exp(-abs(d)*24.)*.42+in_*.30*(.6+.8*n2(u*330.)))*(.85+.2*n)*mix(.8,1.,uO)+vec3(1.,.50,.42)*e*.85;rim=vec4(vec3(.10,.085,.08)*(.8+.4*n2(vec2(al*90.,z*5.))),1.);`,
+      },
+    ],
+  },
+  // the film with its creases, the block, and the tray
+  vacuum: {
+    under: "vacuum-c",
+    volume: "vacuum-v.bin",
+    gaps: [0.16, 0.15],
+    sheets: [
+      {
+        thick: 0.002, lift: [0.034, 0.03, 0.022, 1],
+        glsl: `vec3 w=P(u),b=texture(tB,u).rgb;float in_=S(-.003,.003,d),up=max(L(w)-L(b),0.)*(1.-in_),dn=max(L(b)-L(w),0.)*(1.-in_),g=max(L(w)-L(Pl(u,3.6)),0.)*in_;a=mix(1.,.07+clamp(up*1.5,0.,.62)+clamp(dn*.5,0.,.22),uO);c=mix(w,mix(vec3(.86,.91,.92),vec3(.42,.48,.50),S(.02,.12,dn)),uO);hi=vec3(.95,.98,1.)*(up*.75+g*2.8+S(.010,.0,abs(d+.014))*.16+S(.006,.0,abs(d-.004))*.12)*uO;gl=2.2;rim=vec4(.88,.92,.93,.5);`,
+      },
+      {
+        thick: 0.002, film: true,
+        glsl: `vec3 q,nt;a=solid(u,.05,0.,q,nt);vec3 N=X*nt.x+Y*nt.y+Z*nt.z;c=vec3(.895,.875,.815)*(.60+.46*max(dot(nt,lt),0.)+.06*nt.y)*(.97+.05*n2(q.xy*260.));hi=a*vec3(.06)*pow(max(dot(N,normalize(L0+v)),0.),18.);`,
+      },
+      {
+        thick: 0.014,
+        glsl: `c=texture(tB,u).rgb;c*=1.-.32*S(-.00024,.00012,field(us).x)*uO;gl=.25;rim=vec4(vec3(.70,.755,.765)*(.85+.2*S(.1,.5,abs(z))),1.);`,
       },
     ],
   },
@@ -508,13 +742,13 @@ const recipes: Record<string, Recipe> = {
 // The program for one opened tile: its sheets' own code, chosen by uL, and the
 // shade, gloss and relief they share. It takes the place of main in
 // tileFragment, so a sheet can use every function there.
-const sheetMain = (sheets: Sheet[]) => `vec2 deep_(vec2 u,float z){return u-VT.xy/max(VT.z,.38)*z*uZ*vec2(1,-1);}
+const sheetMain = ({ sheets, own = "" }: Recipe) => `vec2 deep_(vec2 u,float z){return u-VT.xy/max(VT.z,.38)*z*uZ*vec2(1,-1);}
 float hill(vec2 u){float d=D(u),t=S(-.108,.010,d),n=fbm(u*2.7+4.);return 5.75*t*(.93+.07*n)+(1.-t)*min(1.7*max(n-.34,0.)*S(.03,.16,-d),.86);}
 // What floats free of its sheet. A solid is a field over the picture: half its
 // thickness squared, below 0 outside it, and the height of its middle. A ray
 // is followed through it; q is where it lands, nt the way the surface faces.
 uniform highp sampler2D tV;
-vec2 field(vec2 u){return texture(tV,(u-.2)/.6).rg;}
+vec2 field(vec2 u){vec2 f=texture(tV,(u-.2)/.6).rg;f.x-=.05*length(max(abs(u-.5)-.296,0.));return f;}
 vec2 stirred(vec2 u,float by){vec2 f=field(u+by*sin(u.yx*vec2(19.,23.)+T*vec2(.8,.65)));f.y+=by*1.6*sin(T*.9+u.x*13.+u.y*9.);return f;}
 float solid(vec2 u,float reach,float by,out vec3 q,out vec3 nt){
  vec2 k=vec2(VT.x,-VT.y)/max(VT.z,.2);float g=max(uO,.03),z=reach,dz=reach/22.,best=-1.,zb=0.;bool hit=false;
@@ -523,19 +757,8 @@ float solid(vec2 u,float reach,float by,out vec3 q,out vec3 nt){
  vec2 p=u+k*zb;float e=.0032;vec2 f=stirred(p,by),fx=stirred(p+vec2(e,0),by)-stirred(p-vec2(e,0),by),fy=stirred(p+vec2(0,e),by)-stirred(p-vec2(0,e),by);float w=zb/g-f.y;
  nt=normalize(vec3(-(fx.x+2.*w*fx.y),fy.x+2.*w*fy.y,4.*e*w/g)+vec3(0.,0.,1e-7));q=vec3(p,hit?0.:-sqrt(max(-best,0.)));
  float px=(length(dFdx(u))+length(dFdy(u)))*.5;return hit?1.:S(-px*.018,0.,best);}
-// One layer of blossoms: cover, height and a soft shadow, four layers to a picture.
-vec3 petal(vec2 u,float j,float l){vec2 q=clamp((u-.2)/.6,.012,.988);return textureLod(tV,(vec2(mod(j,2.),floor(j*.5))+q)*.5,l).rgb;}
-float petals(vec2 u,float j,out vec3 q,out vec3 nt){
- vec2 k=vec2(VT.x,-VT.y)/max(VT.z,.2);float g=.062*uO+.0005,z=g*1.02,dz=g*1.04/18.,l=max(0.,log2((length(dFdx(u))+length(dFdy(u)))*.5*853.)),was=1.,back=0.;q=vec3(u,0.);
- for(int i=0;i<19;i++){vec3 f=petal(u+k*z,j,l);float s=z-f.g*g;if(s*was<=0.){float zh=z+dz*abs(s)/max(abs(s)+abs(was),1e-6);vec2 p=u+k*zh;float m=petal(p,j,l).r;if(m>q.z){q=vec3(p,m);back=was<0.?1.:0.;}if(m>.6)break;}was=s;z-=dz;}
- float e=.004;nt=normalize(vec3((petal(q.xy-vec2(e,0),j,1.).g-petal(q.xy+vec2(e,0),j,1.).g)*g,(petal(q.xy+vec2(0,e),j,1.).g-petal(q.xy-vec2(0,e),j,1.).g)*g,2.*e));return back;}
 float n3(vec3 p){float i=floor(p.z),f=p.z-i;f=f*f*(3.-2.*f);return mix(n2(p.xy+i*17.3),n2(p.xy+i*17.3+17.3),f);}
-float mist(vec3 p,float g){vec2 f=field(p.xy);float w=p.z/g-f.y,m=(f.x-w*w)/.0009;if(m<-1.3)return 0.;vec3 q=p*vec3(1.,1.,1./g)+vec3(T*.004,-T*.003,T*.006);return S(-.1,1.5,m*.9+(n3(q*38.)*.58+n3(q*84.+5.)*.28+n3(q*190.+9.)*.14-.5)*3.);}
-vec4 cloud(vec2 u,vec3 l){
- vec2 k=vec2(VT.x,-VT.y)/max(VT.z,.2);float g=max(uO,.05),dz=.20/36.,z=.10-dz*h1(gl_FragCoord.xy),long_=dz*length(vec3(k,1.));vec4 o=vec4(0.);
- for(int i=0;i<36;i++){vec3 p=vec3(u+k*z,z);float m=mist(p,g);if(m>.01){float s=mist(p+l*vec3(1,-1,1)*.013,g)*.6+mist(p+l*vec3(1,-1,1)*.034,g)*.4,lit=exp(-s*1.5);vec3 c=mix(vec3(.60,.50,.57),vec3(1.05,.99,.93),lit);c=mix(c,c*vec3(1.,.86,.78),S(.40,.80,p.y));
-   float a=1.-exp(-m*long_*95.);o+=vec4(c*a,a)*(1.-o.a);if(o.a>.98)break;}z-=dz;}
- return o;}
+${own}
 void main(){vec3 n=normalize(vN),v=normalize(-vP);vec2 u=.5+vQ*uZ;float d=D(u),px=(length(dFdx(vQ))+length(dFdy(vQ)))*.5*uZ;vec3 X=uR[0],Y=uR[1],Z=uR[2],L0=normalize(vec3(-.52,.62,.62)),lt=vec3(dot(L0,X),dot(L0,Y),dot(L0,Z));VT=vec3(dot(v,X),dot(v,Y),dot(v,Z));
  vec3 c=vec3(0),hi=vec3(0);float a=1.,gl=0.,z=vL.z/.046,al=abs(vL.x)>abs(vL.y)?vL.y:vL.x;vec4 rim=vec4(1);
  vec2 ab=abs(vQ)-(.5-uK);float R0=length(max(ab,0.))+min(max(ab.x,ab.y),0.)-uK;vec2 ql=vQ+lt.xy/max(lt.z,.55)*vec2(1,-1)*uQ.x,us=.5+ql*uZ;

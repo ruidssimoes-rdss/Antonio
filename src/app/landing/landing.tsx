@@ -10,7 +10,7 @@ import { ArrowRightIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 
-// The front door: the mark in thirty-one materials on a ribbon that twists
+// The front door: the mark in forty materials on a ribbon that twists
 // past, the name, and the way in. The ribbon loads on its own after the page.
 // Where it cannot be drawn, a still picture of it stands in.
 function Landing() {
@@ -49,7 +49,7 @@ function Landing() {
             onPointerDown={(event) => event.currentTarget.toggleAttribute("data-touched", true)}
             onBlur={(event) => event.currentTarget.toggleAttribute("data-touched", false)}
             role="img"
-            aria-label="António's logo in thirty-one materials, on a ribbon of tiles. The arrow keys move it, Enter opens the tile in the middle into its layers, Escape closes it."
+            aria-label="António's logo in forty materials, on a ribbon of tiles. The arrow keys move it, Enter opens the tile in the middle into its layers, Escape closes it."
             className="absolute inset-0 size-full outline-none select-none focus-visible:not-data-touched:ring-2 focus-visible:not-data-touched:ring-ring focus-visible:not-data-touched:ring-inset"
           />
         )}

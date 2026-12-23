@@ -216,6 +216,32 @@ vec3 butterfly(vec2 u){vec3 c=P(u);float m=S(.04,.2,c.b-c.r),a=T*.6+u.x*4.+u.y*3
 vec3 lichen(vec2 u){vec3 c=P(u);vec2 l=vec2(cos(T*.4),sin(T*.4));float s=leaves(u*.95+vec2(3.,1.),T);c*=1.+clamp(1.0*relief(u,l,.0018),-.16,.18);
  return c*mix(vec3(1.10,1.06,.98),vec3(.70,.73,.78),s);}
 
+// how far a point stands out from its surroundings: a star, a grain, a glint
+float spark(vec2 u,float l){return max(L(P(u))-L(Pl(u,l)),0.);}
+// warm wax turns over slowly in its liquid while small bubbles climb past it
+vec3 lava(vec2 u){vec2 w=vec2(n2(u*4.5+vec2(0.,T*.32)),n2(u*3.8+vec2(7.,T*.26)))-.5;vec3 c=P(u+w*vec2(.016,.024));float wax=S(.16,.34,c.g);c*=1.+wax*(.13*sin(T*.7+u.y*7.+w.x*5.)+.05);
+ for(int i=0;i<4;i++){float f=float(i),k=fract(T*(.030+.008*f)+f*.31),r=.006+.004*fract(f*.62);vec2 z=u-vec2(.13+.24*f+.012*sin(T*.8+f*2.),1.06-1.12*k);float m=length(z)/r;if(m<1.){float e=S(.55,1.,m)*S(1.,.9,m);c=mix(c,c*1.12+vec3(.20,.09,.05)*e+vec3(.7,.5,.4)*S(.35,.05,length(z/r-vec2(-.35,-.45))),S(1.,.85,m)*(1.-wax));}}
+ return c;}
+vec3 dust(vec2 u){vec3 c=drift(u,curl(u*5.+T*.02)*.011,.17);float f=spark(u,2.4),t=.5+.5*sin(T*(2.+3.*h1(floor(u*170.)))+h1(floor(u*170.)+7.)*6.28);c+=c*f*3.2*t;return c*(1.+.10*sin(T*.8+u.x*6.+u.y*4.));}
+// a street lamp swings past; wet paint shines, and a bead runs down each drip
+vec3 graffiti(vec2 u){vec3 c=P(u);float a=T*.45,wet=S(.10,.30,c.b-c.r);vec2 l=vec2(cos(a),sin(a)*.7);c*=1.+clamp(.9*relief(u,l,.0015),-.14,.16);
+ float v=u.x*.8+u.y*.5-.65,b=exp(-pow((v-.6*sin(a))/.13,2.));c*=.93+.17*b;c+=wet*b*vec3(.08,.13,.16);float k=fract(T*.16+floor(u.x*22.)*.37);return c+wet*S(.725,.75,u.y)*exp(-pow((u.y-.72-.24*k)/.008,2.))*vec3(.35,.5,.6);}
+// digits turn over where they stand, and light falls down the columns
+vec3 binary(vec2 u){vec2 N=vec2(84.07,56.01),i=floor(u*N),m=(i+.5)/N;float d=D(m),k=floor(T*1.7+h1(i+5.)*11.),r=h1(i+k*1.37);vec2 q=u;
+ if(r>.90&&abs(d)>.016){vec2 o=vec2(r>.95?1.:-1.,0.);if(D(m+o/N)*d>0.)q+=o/N;}vec3 c=textureGrad(tA,fold(q),gx,gy).rgb;
+ float s=h1(vec2(i.x,3.)),y=fract(T*(.07+.10*s)+s*7.)*1.5-m.y;float tail=step(0.,y)*exp(-y*7.);return c*(.88+(d>0.?.22:1.7)*tail);}
+// thick and slow: it swells, and the shine slides over it
+vec3 goo(vec2 u){float m=S(.50,.30,L(Pl(u,3.4)));vec2 w=vec2(n2(u*8.+vec2(T*.22,0.)),n2(u*8.+vec2(4.,-T*.2)))-.5;vec3 c=P(u+w*.017*m);float v=(u.x+u.y*.7-.85)+.10*w.x,b=exp(-pow((v-.6*sin(T*.38))/.12,2.));return c+m*(c*b*.8+vec3(.055,.06,.07)*b*S(.45,.8,n2(u*vec2(26.,17.)+w*4.)));}
+vec3 stars(vec2 u){vec3 c=P(u);vec2 i=floor(u*46.);float t=sin(T*(1.2+2.4*h1(i))+h1(i+9.)*6.28);c+=c*spark(u,3.)*2.2*t;
+ float k=fract(T/9.+.4),n=floor(T/9.+.4);vec2 a=vec2(.15+.5*h1(vec2(n,1.)),.06+.18*h1(vec2(n,2.))),e=normalize(vec2(.86,.40)),z=u-a-e*k*3.2;float x=dot(z,e),y=dot(z,vec2(-e.y,e.x));
+ return c+vec3(.8,.9,1.)*S(.0,-.004,x)*exp(x*14.)*S(.0016+PX,.0004,abs(y))*S(.30,.22,k)*S(0.,.03,k);}
+// a hand of wind goes over the pile
+vec3 fur(vec2 u){vec2 q=u*2.4+vec2(-T*.42,T*.13);float g=n2(q)*.7+n2(q*2.3+3.)*.3-.5;vec2 f=vec2(n2(u*34.+T*.7),n2(u*34.-T*.6+8.))-.5;return P(u+vec2(.8,.55)*.020*g+f*.0024)*(1.+.62*g);}
+vec3 laser(vec2 u){float d=D(u),an=atan(u.x-.49,.52-u.y)/6.2832,e=exp(-pow(d/.006,2.));vec3 c=mix(P(u),drift(u,curl(u*3.4+2.)*.020,.14),S(-.02,-.07,d));
+ float p=pow(.5+.5*cos(6.2832*(an*2.-T*.32)),10.),t=h1(floor(u*260.)+floor(T*9.));c*=1.+e*p*.7+S(-.015,-.09,d)*(.38*S(.20,.36,length(u-vec2(.49,.52)))*sin(an*44.+T*1.1)*sin(an*19.-T*.7)+.10*sin(T*9.)*sin(T*5.3));return c+c*spark(u,2.4)*3.*S(.0,.006,d)*(t-.3);}
+// the film is drawn in and lets go again, and light runs along its creases
+vec3 vacuum(vec2 u){float d=D(u),a=T*.5;vec2 o=(u-.5)/max(length(u-.5),.05);vec3 c=P(u-o*.0035*sin(T*1.1)*S(.0,-.05,d));float f=max(L(c)-L(Pl(u,5.)),0.),an=atan(o.y,o.x);return c+c*f*(1.1*sin(an*3.+T*.9)-.15)+vec3(.05)*exp(-pow((u.x*.8+u.y*.5-.65-.7*sin(a))/.12,2.));}
+
 // The shape of a tile's face. uH: height, width of the slope, where it starts outside the outline, kind (0 filled like a cushion, 1 a cut edge, 2 a hill).
 float shape(vec2 u,float d){if(KIND<.5)return sqrt(max(texture(tD,clamp((u-.4998)*U/256.+.5,.004,.996)).g,0.));
  float t=clamp((d+uH.z)/uH.y,0.,1.);if(KIND<1.5)return sqrt(max(1.-(1.-t)*(1.-t),0.));return t*t*(3.-2.*t);}
