@@ -2,6 +2,24 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.1.0
+
+24 December 2026
+
+### New
+
+- **Page Column**: `bare` on `ReadingColumn` puts a reading page inside a frame of your own: words `560px`, pictures and tables `680px` or the frame's width if that is less, with no padding and no gaps. `width` takes `wide` (`680px`) or `narrow` (`480px`).
+- **Installer**: `antonio-ui check` lists a reading piece (Word List, Forms Table, Question and the rest) on a page that is not a reading page, where its text comes out at an app's `13px`. Version `0.10.0`.
+
+### Updated
+
+- **Command**: on a phone `CommandDialog` comes up from the bottom edge as every dialog does, at full height, with the results kept above the keyboard.
+
+### Fixed
+
+- **Theme**: `--surface` is now `--ground-fill`, so an app can have a `--surface` colour of its own.
+- **Page Column, Course Frame**: a picture or a table placed straight in the column stops at the frame's edge beside a sidebar.
+
 ## 6.0.0
 
 23 December 2026

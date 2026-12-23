@@ -3563,7 +3563,10 @@
       "wide"
     ],
     "PageSections": [],
-    "ReadingColumn": []
+    "ReadingColumn": [
+      "bare",
+      "width"
+    ]
   },
   "page-grid.tsx": {
     "PageGrid": [

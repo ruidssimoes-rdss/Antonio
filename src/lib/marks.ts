@@ -61,6 +61,10 @@ const audit = (kind: MarkKind, pages: string[]): Mark[] =>
 const rollout = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-19", release: "4.1.0" }))
 
+// Reading pages in an app's own frame and Search on a phone, 24 Dec 2026.
+const frames = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-24", release: "6.1.0" }))
+
 const pulse = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-06", release }))
 
@@ -396,6 +400,7 @@ const marks: Mark[] = [
   ...surfaces("new", ["library/page-column"]),
   ...surfaces("updated", ["library/card", "library/stat-card", "library/table", "library/data-table", "library/chart", "library/prose", "library/accordion", "library/page-header", "blocks/today", "blocks/agent-approval", "blocks/editorial-page"]),
   ...strain("updated", ["blocks/starter-list", "blocks/starter-overview", "blocks/starter-detail", "blocks/starter-settings"]),
+  ...frames("updated", ["library/page-column", "library/command", "blocks/command-palette"]),
   ...moods("updated", ["library/course-frame", "library/intro-card", "library/reader", "library/section-reader", "library/question", "library/exam-part", "library/word-list", "library/course-outline", "library/forms-table", "library/flashcard", "library/answer-field", "library/word-tiles", "library/note", "library/prose", "library/stat-row"]),
   ...moods("updated", ["blocks/long-read", "blocks/chapter", "blocks/practice", "blocks/exam", "blocks/results", "blocks/word", "blocks/words", "blocks/verb-forms", "blocks/flashcards", "blocks/starter-overview", "blocks/starter-list", "blocks/starter-settings", "blocks/pricing", "blocks/site-nav", "blocks/sign-in", "blocks/questionnaire", "blocks/onboarding-checklist", "blocks/unsaved-changes"]),
 ]

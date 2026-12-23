@@ -6,6 +6,7 @@ import { cn } from "cn"
 import { ChevronLeftIcon } from "@/components/icons"
 import { AppShell, type AppShellBrand, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
+import { ReadingColumn } from "@/components/ui/page-column"
 import { PageHeader } from "@/components/ui/page-header"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { Toolbar } from "@/components/ui/toolbar"
@@ -64,14 +65,7 @@ function CourseFrame({
   className?: string
   children: React.ReactNode
 }) {
-  // The zone is as wide as a picture may run; the words sit in the middle of it.
-  const zone = (
-    <div data-slot="course-frame-zone" data-width={width} className={cn("@container mx-auto w-full min-w-0", width === "narrow" ? "max-w-120" : "max-w-170")}>
-      <div data-register="reading" className={cn("mx-auto w-full", width === "text" && "max-w-140")}>
-        {children}
-      </div>
-    </div>
-  )
+  const zone = <ReadingColumn bare width={width}>{children}</ReadingColumn>
   const body = rail ? (
     <div className="mx-auto flex w-full max-w-280 justify-center gap-12">
       <aside data-slot="course-frame-rail" className="w-50 shrink-0 max-lg:hidden">
