@@ -46,9 +46,9 @@
 //   - the Rules carry their numbers, in order;
 //   - the list brings the current page into view, and Back returns to the
 //     same place on the Catalogue;
-//   - the landing draws its ring on one canvas, brings the front tile round
-//     under the mouse, turns by the arrow keys, stands still under reduced
-//     motion, and shows the bare mark without WebGL.
+//   - the landing draws its ribbon on one canvas, moves by the arrow keys,
+//     opens the tile that is clicked and closes it again, stands still under
+//     reduced motion, and shows a picture of the ribbon without WebGL.
 //
 // The pictures: the first screen of one page of each kind, at 1440px and on
 // a phone, in Day and Night, compared with tests/site/<platform>. Rendering
@@ -311,7 +311,7 @@ async function settle(page, still = false) {
   await page.waitForFunction(() => !document.querySelector('div[hidden][id^="S:"]'), undefined, { timeout: 10000 }).catch(() => {})
   await page.waitForFunction(() => !matchMedia("(prefers-reduced-motion: reduce)").matches || document.querySelector("button[aria-label^='Reduced motion']")?.getAttribute("aria-pressed") !== "false", undefined, { timeout: 5000 }).catch(() => {})
   if (still) {
-    // The landing's ring is drawn once its pictures are in.
+    // The landing's ribbon is whole once its pictures are in.
     await page.waitForFunction(() => !document.querySelector(".landing canvas") || document.querySelector(".landing canvas[data-ready]"), undefined, { timeout: 20000 }).catch(() => {})
     await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {})
     await page.waitForTimeout(1000)
@@ -481,10 +481,10 @@ async function frameChecks() {
   return problems
 }
 
-// The landing: the ring is drawn on one WebGL context, a mouse over it brings
-// the front tile to face the viewer, and the arrow keys turn it a tile at a
-// time. With reduced motion it stands still until then, and without WebGL the
-// bare mark stands in its place. The name and the way in are there each time.
+// The landing: the ribbon is drawn on one WebGL context, the arrow keys move it
+// a tile at a time, a click opens a tile into its layers and Escape closes it.
+// With reduced motion it stands still until then, and without WebGL a picture
+// of it stands in its place. The name and the way in are there each time.
 async function landing() {
   const problems = []
   // A small window: software drawing takes its time over every pixel.
@@ -505,29 +505,31 @@ async function landing() {
     const say = (problem) => problems.push(`/ (${kind}): ${problem}`)
     if ((await page.locator("h1").innerText()).trim() !== "António") say("the name is not there")
     if (!(await page.locator('main a[href="/catalogue"]:visible').count())) say("no way in to the Catalogue")
-    const ring = page.locator("main canvas")
-    const mark = page.locator(".landing-mark")
+    const ribbon = page.locator("main canvas")
+    const picture = page.locator(".landing-still")
     if (kind === "plain") {
-      await page.locator("main[data-plain]").waitFor({ timeout: 10000 }).catch(() => say("nothing stands in for the ring"))
-      if (!(await mark.isVisible())) say("the mark is not shown")
+      await page.locator("main[data-plain]").waitFor({ timeout: 10000 }).catch(() => say("nothing stands in for the ribbon"))
+      if (!(await picture.isVisible())) say("the picture of the ribbon is not shown")
       await context.close()
       continue
     }
     const has = (test, value, problem) => page.waitForFunction(test, value, { timeout: 30000 }).catch(() => say(problem))
-    await has(() => "ready" in (document.querySelector("main canvas")?.dataset ?? {}), undefined, "the ring's pictures do not come")
-    if (await mark.isVisible()) say("the mark shows behind the ring")
-    if (kind === "moving") await page.mouse.move(200, 150)
-    await has(() => "held" in document.querySelector("main canvas").dataset, undefined, "the front tile does not turn to the viewer")
-    const front = () => ring.getAttribute("data-front")
+    await has(() => "ready" in (document.querySelector("main canvas")?.dataset ?? {}), undefined, "the ribbon's pictures do not come")
+    if (await picture.isVisible()) say("the picture shows behind the ribbon")
+    const front = () => ribbon.getAttribute("data-front")
     const first = await front()
     if (kind === "reduced") {
       await page.waitForTimeout(500)
-      if ((await front()) !== first) say("the ring turns by itself")
+      if ((await front()) !== first) say("the ribbon moves by itself")
     }
-    await ring.press("ArrowRight")
-    await has((was) => document.querySelector("main canvas").dataset.front !== was, first, "the arrow key does not turn the ring")
+    await ribbon.press("ArrowRight")
+    await has((was) => document.querySelector("main canvas").dataset.front !== was, first, "the arrow key does not move the ribbon")
+    await page.mouse.click(200, 150)
+    await has(() => "open" in document.querySelector("main canvas").dataset, undefined, "a click does not open the tile")
+    await ribbon.press("Escape")
+    await has(() => !("open" in document.querySelector("main canvas").dataset), undefined, "Escape does not close the tile")
     const contexts = await page.evaluate(() => window.__contexts.size)
-    if (contexts !== 1) say(`the ring uses ${contexts} WebGL contexts, not 1`)
+    if (contexts !== 1) say(`the ribbon uses ${contexts} WebGL contexts, not 1`)
     await context.close()
   }
   return problems

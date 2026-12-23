@@ -1,4 +1,4 @@
-/* The room the ring stands in: a soft light from above on an even ground,
+/* The room the ribbon hangs in: a soft light from above on an even ground,
    with a grain so fine it only takes the flatness off. */
 .landing {
   --landing-lit: color-mix(in srgb, white 75%, transparent);
@@ -17,21 +17,23 @@
 }
 
 .landing canvas {
-  touch-action: pan-y;
+  touch-action: pinch-zoom;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Where the ring cannot be drawn, the mark stands in its place. */
-.landing-mark {
-  visibility: hidden;
+/* Where the ribbon cannot be drawn, a picture of it stands in, at the size the
+   ribbon would have. */
+.landing-still {
+  display: none;
+  background: url("/landing/still.webp") center / auto min(100%, 144vw) no-repeat;
 }
 
-.landing[data-plain] .landing-mark {
-  visibility: visible;
+.landing[data-plain] .landing-still {
+  display: block;
 }
 
 @media (scripting: none) {
-  .landing-mark {
-    visibility: visible;
+  .landing-still {
+    display: block;
   }
 }

@@ -1,31 +1,38 @@
-// The drawing of the landing's ring, in GLSL. No library: two small programs,
-// one for the tiles and one for the shadows on the ground.
+// The drawing of the landing's ribbon, in GLSL, without a library.
 //
-// A tile is a thin slab with a rounded corner. Its front and back carry a
-// picture of the mark in one material, set in motion by a function of its
-// own; its edge is drawn as the thing the tile is made of (paper, glass,
-// cloth, mineral, wool). The pictures share one layout, so one distance
-// field of the letter (public/landing/letter.bin) tells every material where
-// the letter ends and the ground begins.
+// A tile is a thin slab with rounded corners. Its face carries a picture of
+// the mark in one material, set in motion by a function of its own; its letter
+// stands up from the face or sinks into it, with real walls, light and shadow;
+// its rim is drawn as the edge of the thing it is made of. The pictures share
+// one layout, so one map of the letter (public/landing/letter.bin: distance to
+// the outline, height of a cushion, and the way out) serves every material.
+//
+// tileFragment holds every material, which is more than a graphics card should
+// have to build for one tile. `programFor` cuts it down to what one tile uses.
 
 const tileVertex = `#version 300 es
 layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in float rim;
-uniform vec4 uPose;uniform vec2 uCam;uniform vec4 uLens;uniform vec4 uB;out vec2 vQ;out vec3 vN,vP,vL;out float vRim;
+uniform mat3 uR;uniform vec4 uPos;uniform vec3 uLens;uniform vec4 uB;centroid out vec2 vQ;centroid out vec3 vN,vP,vL;out float vRim;
 float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
 float ns(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-void main(){vec3 p=p;float far=step(.2,length(p.xy));vL=p;
- p.xy-=normalize(p.xy+1e-6)*far*uB.y*(ns(p.xy*uB.z+uB.w)*1.3+ns(p.xy*uB.z*2.7+p.z*60.+uB.w)*.7);p.z*=uB.x;float a=uPose.x,s=sin(a),c=cos(a),k=uPose.y;vec3 q=p*k;
- vec3 w=vec3(q.x*c+q.z*s+uPose.z,q.y,-q.x*s+q.z*c+uPose.w);vN=vec3(n.x*c+n.z*s,n.y,-n.x*s+n.z*c);
- float d=w.z; w.y-=d*uCam.x;w.z-=uCam.y;vP=w;vRim=rim;
- vQ=vec2(p.z<0.?-p.x:p.x,-p.y);
- float z=-w.z;gl_Position=vec4(w.x*uLens.x,w.y*uLens.y+uLens.z*z,(z*30.5-30.)/29.5,z);}`
+const float U=349.57;uniform sampler2D tD;uniform vec4 uH;uniform float uZ,uFace;
+float D(vec2 u){vec2 q=(u-.4998)*U;float e=max(max(abs(q.x),abs(q.y))-126.,0.);return (texture(tD,clamp(q/256.+.5,.004,.996)).r-e)/U;}
+// The shape of a tile's face. uH: height, width of the slope, where it starts outside the outline, kind (0 filled like a cushion, 1 a cut edge, 2 a hill).
+float shape(vec2 u,float d){if(uH.w<.5)return sqrt(max(texture(tD,clamp((u-.4998)*U/256.+.5,.004,.996)).g,0.));
+ float t=clamp((d+uH.z)/uH.y,0.,1.);if(uH.w<1.5)return sqrt(max(1.-(1.-t)*(1.-t),0.));return t*t*(3.-2.*t);}
+void main(){vec3 p=p,n=n;float b=1.;vL=p;
+ if(uFace!=0.){vec2 q=abs(p.xy)-.375;float s=length(max(q,0.))+min(max(q.x,q.y),0.)-.116;b=step(-.004,s);vQ=vec2(p.x,-p.y);vec2 u=.5+vQ*uZ;p.z=.5*.046*uB.x;
+  if(b<.5&&uH.x!=0.)p.z+=uH.x*shape(u,D(u));n=vec3(0.,0.,1.);
+  if(b>.5)p.xy-=normalize(p.xy)*uB.y*(ns(p.xy*uB.z+uB.w)*1.3+ns(p.xy*uB.z*2.7+uB.w)*.7);}
+ else{p.xy-=normalize(p.xy)*uB.y*(ns(p.xy*uB.z+uB.w)*1.3+ns(p.xy*uB.z*2.7+uB.w)*.7);p.z*=uB.x;vQ=vec2(p.x,-p.y);}
+ vec3 w=uR*(p*uPos.w)+uPos.xyz;vN=uR*n;w.z-=uLens.z;vP=w;vRim=uFace==0.?1.:0.;float z=-w.z;gl_Position=vec4(w.x*uLens.x,w.y*uLens.y,(z*30.5-30.)/29.5,z);}`
 
 const tileFragment = `#version 300 es
 precision highp float;
-// One tile of the ring. Its front and back carry the living picture, its rim takes the picture's own edge colour.
-out vec4 o;in vec2 vQ;in vec3 vN,vP,vL;in float vRim;uniform vec2 uE;
-uniform float T,uS,uK,uZ,uOn;
-uniform int uM;uniform sampler2D tA,tD,tG,tW;
+// One tile of the ribbon. Its face carries the living picture, its rim is the edge of the thing it is made of.
+out vec4 o;centroid in vec2 vQ;centroid in vec3 vN,vP,vL;in float vRim;uniform vec2 uE;uniform mat3 uR;uniform vec4 uH,uN;uniform sampler2D tB;vec3 VT;
+uniform float uF,T,uS,uK,uZ;
+/*CONSTANTS*/uniform sampler2D tA,tD,tG,tW;
 const float U=349.57;
 float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}
@@ -37,7 +44,7 @@ vec2 fold(vec2 u){u=mod(u-.02,1.92);return .02+min(u,1.92-u);}
 vec3 P(vec2 u){u=fold(u);return texture(tA,u).rgb;}
 vec3 Pl(vec2 u,float l){u=fold(u);return textureLod(tA,u,max(l-1.4,0.)).rgb;}
 float D(vec2 u){vec2 q=(u-.4998)*U;float e=max(max(abs(q.x),abs(q.y))-126.,0.);return (texture(tD,clamp(q/256.+.5,.004,.996)).r-e)/U;} // inside is positive
-vec2 G(vec2 u){float e=.0025;return vec2(D(u+vec2(e,0))-D(u-vec2(e,0)),D(u+vec2(0,e))-D(u-vec2(0,e)))/(2.*e);}
+vec2 G(vec2 u){return texture(tD,clamp((u-.4998)*U/256.+.5,.004,.996)).ba;}
 // sun through leaves: 0 lit, 1 shaded
 float leaves(vec2 u,float t){vec2 w=vec2(sin(t*.7)+.5*sin(t*1.3+u.y*3.),cos(t*.55+u.x*2.))*.012;u+=w;u=mat2(.86,.5,-.5,.86)*u;
  float a=fbm(u*vec2(5.,2.6)+vec2(t*.03,0.)),b=fbm(u*vec2(9.,5.)+vec2(4.,t*.04)+w*20.);return S(.42,.66,a*.65+b*.35);}
@@ -159,31 +166,105 @@ vec3 ink(vec2 u){
  float k=floor(T*5.);vec2 j=(vec2(n2(u*16.+k*3.7),n2(u*16.+k*7.1+20.))-.5)*.0052;vec3 c=P(u+j);float in_=S(0.,.01,D(u));
  return c+in_*vec3(.10,.10,.11)*S(.55,.85,fbm(u*4.+vec2(T*.16,-T*.1)));}
 
-vec3 mat(int k,vec2 u){
- if(k==0)return sketch(u);
- if(k==1)return leaf(u);
- if(k==2)return riso(u);
- if(k==3)return tv(u);
- if(k==4)return emboss(u);
- if(k==5)return stitch(u);
- if(k==6)return ceramic(u);
- if(k==7)return clouds(u);
- if(k==8)return wool(u);
- if(k==9)return beam(u);
- if(k==10)return ink(u);
- if(k==11)return street(u);
- if(k==12)return frosted(u);
- return mirror(u);}
+vec2 gx,gy;float PX,TI;
+vec3 Pg(vec2 u){return textureGrad(tA,fold(u),gx,gy).rgb;} // for pictures cut in cells, where the plain read would blur at the joints
+vec3 hue(vec3 c,float a){float k=cos(a);vec3 g=vec3(.57735);return c*k+cross(g,c)*sin(a)+g*dot(g,c)*(1.-k);}
+vec2 curl(vec2 q){float e=.02,h=n2(q)+.5*n2(q*2.3+4.);return vec2(n2(q+vec2(0,e))+.5*n2((q+vec2(0,e))*2.3+4.)-h,-(n2(q+vec2(e,0))+.5*n2((q+vec2(e,0))*2.3+4.)-h))/e;}
+vec3 drift(vec2 u,vec2 v,float s){float a=fract(T*s),b=fract(a+.5);return mix(P(u-v*(a-.5)),P(u-v*(b-.5)),abs(2.*a-1.));}
+// a pulse runs out from the heart of the shell
+vec3 xray(vec2 u){vec3 c=P(u);float d=D(u),r=length(u-vec2(.405,.562)),k=fract(T*.13),b=exp(-pow((r-k*.62)/.055,2.))*S(1.,.7,k)*S(0.,.12,k);
+ c+=max(c-vec3(.03,.06,.10),0.)*S(.004,-.01,d)*b*1.25;return c*(1.+.03*sin(T*1.1)+.012*sin(T*7.3));}
+vec3 holo(vec2 u){vec3 c=P(u);float d=D(u),in_=S(0.,.004,d),a=T*.55+(u.x*.8+u.y)*2.6+TI*5.;
+ vec3 h=max(hue(c,1.5*sin(a)),0.);float b=exp(-pow((u.x*.7+u.y*.6-.65-.45*sin(T*.5+TI*2.))/.11,2.));h=mix(h,h*1.2+.14,b);
+ float v=(u.x+u.y*.6-.8)+.02*n2(u*7.),s=exp(-pow((v-.6*sin(T*.32+TI))/.22,2.));return mix(c*(.95+.13*s),h,in_);}
+vec3 prism(vec2 u){vec3 c=P(u);vec2 s=vec2(.8,.6)*(.020*sin(T*.5)+.006*sin(T*1.3));vec3 q=P(u+s),h=q-L(q),h0=c-L(c);h0*=S(.02,.05,length(h0));h*=S(.02,.05,length(h));
+ c+=h*(1.25+.45*sin(T*.8))-h0;return c*mix(1.,.86,S(.45,.70,fbm(u*1.3+vec2(T*.07,3.))));}
+// two sheets of lines, one sliding over the other; the bands are worked out, so they hold at any size
+vec3 moire(vec2 u){vec3 c=P(u);float in_=S(-PX*.6,PX*.6,D(u)),q=(u.y*2048.-52.)/13.67,w=30.*u.x+3.2*sin(u.x*8.+u.y*5.+T*.22)+T*.42;
+ float px=PX*150.,o=abs(fract(w+.5)-.5),mean=.32+.5-clamp(.41-o,0.,.32),e=max(px,.04);
+ float a=S(.16+e*.5,.16-e*.5,abs(fract(q+.5)-.5)),b=S(.25+e*.5,.25-e*.5,abs(fract(q+w+.5)-.5));
+ float k=mix(max(a,b),mean,S(.35,.8,px));return mix(c,mix(vec3(.90),vec3(.085,.085,.08),k),in_);}
+vec3 lenticular(vec2 u){float n=floor(u.x*50.875-.67),a=T*.75-n*.21+TI*6.;vec2 v=vec2(0.,.013*sin(a));vec3 c=Pg(u+v);
+ float glow=exp(-pow((u.y-.5-.42*sin(T*.24))/.17,2.));return c*(.93+.20*glow+.07*sin(a+1.));}
+vec3 instant(vec2 u){float d=D(u);vec3 c=drift(u,curl(u*3.2+T*.02)*mix(.017,.006,S(-.02,.01,d)),.10);float k=S(.35,.75,fbm(u*2.2+vec2(T*.06,-T*.04)));
+ return mix(c,Pl(u,6.)*1.03+.02,.42*k*S(-.02,.02,d))*(1.+.10*(k-.5)*S(.02,-.02,d));}
+vec3 heat(vec2 u){float n=n2(u*4.+vec2(T*.14,-T*.1)),z=n2(u*2.4+vec2(-T*.2,T*.13));vec3 c=P(u-G(u)*.010*(n-.55)*S(.05,.0,abs(D(u))));float d=D(u),in_=S(-.004,.012,d);
+ c=mix(c,c*mix(vec3(1.03),vec3(.98,.60,.68),S(.38,.78,z)),in_);return c+vec3(.50,.17,.24)*exp(-max(-d,0.)/.028)*(1.-in_)*(.18+.30*(.5-z)+.10*sin(T*.7));}
+vec3 scratch(vec2 u){vec3 c=P(u);float red=S(.12,.3,c.r-c.b),v=(u.x*.8+u.y*.55-.68)+.03*(n2(u*8.)-.5),b=exp(-pow((v-.55*sin(T*.42+TI))/.15,2.));
+ vec2 l=vec2(cos(T*.6),sin(T*.6)*.7);c*=1.+(1.-red)*(b*.26-.05)+clamp(.9*relief(u,l,.0014),-.12,.2);return c;}
+vec3 glow(vec2 u){float d=D(u);vec3 c=drift(u,curl(u*6.+vec2(T*.03,0.))*mix(.006,.013,S(-.02,.02,d)),.22);float p=n2(u*3.5+vec2(T*.25,-T*.18));
+ c*=.90+.42*p*S(-.06,.0,d)+.05*sin(T*1.1);float s=n2(u*150.+floor(T*1.5)*3.);return c+vec3(.35,.6,.15)*S(.965,1.,s)*S(-.09,.0,d)*.5;}
+vec3 blown(vec2 u){float d=D(u);vec2 g=G(u);float r=length(u-.5),a=T*.5;vec2 w=vec2(sin(u.y*14.+a*2.),cos(u.x*12.-a*1.7))*.0024*S(-.03,.02,d)+(u-.5)/max(r,.05)*sin(r*46.-T*1.5)*.0011;
+ vec3 c=P(u+w);vec2 l=normalize(vec2(cos(a),sin(a)*.8-.3));float e=exp(-pow((d-.012)/.007,2.));c+=e*S(.35,1.,-dot(g,l))*.38;return c*(1.+.05*sin(r*20.-T*1.1)*S(0.,-.05,d));}
+vec3 reliefmap(vec2 u){vec3 c=P(u);float s=S(.44,.66,fbm(u*1.7+vec2(T*.075,T*.03)));vec2 l=vec2(cos(T*.35),sin(T*.35))*.8;
+ c*=1.+clamp(1.1*relief(u,l,.0016),-.13,.13);return c*mix(vec3(1.03,1.02,1.),vec3(.76,.785,.82),s);}
+// the page blinks black, then white, and leaves the last letter behind
+vec3 epaper(vec2 u){vec3 c=P(u);float t=mod(T+3.,11.),in_=S(-PX,PX,D(u)),gr=L(c)-L(Pl(u,4.5));float a=S(0.,.16,t)*S(.62,.46,t),b=S(.46,.62,t)*S(1.5,1.1,t);
+ c=mix(c,vec3(.19,.19,.185)+gr+in_*.42,a);c=mix(c,vec3(.80,.81,.785)+gr-in_*.56,b);return c-in_*.30*S(.9,1.3,t)*exp(-max(t-1.3,0.)*.55);}
+// a disc turns on its two pins, now and then
+vec3 flipdots(vec2 u){vec3 c=Pg(u);vec2 k=u*28.,i=floor(k),l=fract(k)-.5;vec2 m=(i+.5)/28.;float d=D(m),yes=step(.012,d),no=step(d,-.045);if(yes+no<.5)return c;
+ vec3 yc=textureLod(tA,m,3.).rgb;if(yes>.5&&yc.g<.55)return c;float per=mix(23.,6.5,yes),x=fract(T/per+h1(i+3.)+.06*n2(i*.4)),a=S(0.,.55/per*2.,x)*6.2832;if(a<=0.||a>=6.283)return c;
+ float co=cos(a),y=l.y/max(abs(co),.02),r=length(vec2(l.x,y)),aa=PX*28.,in_=S(.392+aa,.392-aa,r),well=S(.415+aa,.40-aa,length(l));
+ vec2 cell=(co>0.)==(yes>.5)?vec2(-1.):vec2(2.);vec3 f=(co>0.)==(yes>.5)?vec3(.86,.80,.25):vec3(.155,.158,.17);f*=.62+.42*abs(co)+.16*sin(a);
+ float pin=S(.05,.03,abs(abs(l.x)-.40)+max(abs(l.y)-.05,0.));return mix(c,mix(mix(vec3(.018),c,pin),f,in_*(1.-pin)),well);}
+vec3 flowers(vec2 u){vec3 c=P(u);float s=leaves(u*.8+vec2(.6,2.),T*.9),d=D(u);vec2 w=vec2(n2(u*13.+T*.25),n2(u*13.-T*.22+7.))-.5;c=mix(c,P(u+w*.0045),S(-.01,.01,d));
+ float v=u.x*.9+u.y*.35-.6,b=exp(-pow((v-.85*sin(T*.23))/.10,2.))+.6*exp(-pow((v-.2-.85*sin(T*.23))/.035,2.));return c*mix(vec3(1.02,1.01,.99),vec3(.86,.865,.875),s*.75)+b*.07;}
+vec3 petri(vec2 u){float d=D(u);vec2 g=G(u);float near_=S(.10,.0,abs(d+.02)),b=sin(T*.7+n2(u*4.)*5.);vec2 w=(vec2(n2(u*22.+T*.35),n2(u*22.-T*.3+5.))-.5)*.0042;
+ vec3 c=P(u+g*near_*.0042*b+w*S(-.14,-.02,d));float p=S(.03,.14,c.r-c.g);return c*(1.+.10*p*sin(T*.5+n2(u*5.)*6.)*vec3(1.,.8,.75));}
+vec3 butterfly(vec2 u){vec3 c=P(u);float m=S(.04,.2,c.b-c.r),a=T*.6+u.x*4.+u.y*3.+TI*9.+1.2*n2(u*26.);
+ vec3 h=max(hue(c,.36*sin(a)+.05),0.)*(1.+.28*sin(a*.7+1.));return mix(c,h,m)*(1.+.10*sin(T*.4+u.y*5.));}
+vec3 lichen(vec2 u){vec3 c=P(u);vec2 l=vec2(cos(T*.4),sin(T*.4));float s=leaves(u*.95+vec2(3.,1.),T);c*=1.+clamp(1.0*relief(u,l,.0018),-.16,.18);
+ return c*mix(vec3(1.10,1.06,.98),vec3(.70,.73,.78),s);}
 
+// The shape of a tile's face. uH: height, width of the slope, where it starts outside the outline, kind (0 filled like a cushion, 1 a cut edge, 2 a hill).
+float shape(vec2 u,float d){if(KIND<.5)return sqrt(max(texture(tD,clamp((u-.4998)*U/256.+.5,.004,.996)).g,0.));
+ float t=clamp((d+uH.z)/uH.y,0.,1.);if(KIND<1.5)return sqrt(max(1.-(1.-t)*(1.-t),0.));return t*t*(3.-2.*t);}
+// what lies z below the surface is seen shifted by the angle you look from
+vec2 deep(vec2 u,float z){return u-VT.xy/max(VT.z,.38)*z*uZ*vec2(1,-1);}
+vec3 B(vec2 u){return texture(tB,fold(u)).rgb;}
+float A(vec2 u,float s){return S(-s,s,D(u));}
+// letter printed on the front of the glass, the garden far behind it
+vec3 frosted3(vec2 u){vec2 w=(vec2(fbm(u*1.6+vec2(T*.09,3.)),fbm(u*1.6+vec2(8.,-T*.08)))-.5)*.5;
+ vec3 b=texture(tG,fold(.5+(deep(u,.16)-.5)*.8+w)).rgb;b=mix(vec3(L(b)),b,1.25);vec3 a=texture(tG,fold(u)).rgb;float in_=A(u,.0012),sh=A(deep(u,.022)+vec2(-.004,-.008),.012);
+ return mix(b*(1.-.16*sh),b*.34+(P(u)-a)+a*.66,in_)+(h1(gl_FragCoord.xy)-.5)*.012;}
+vec3 leaf3(vec2 u){float d=D(u),in_=S(-.0075,-.0055,d);vec2 q=deep(u,.13)+vec2(.012*sin(T*.4),.003*sin(T*.7));vec3 st=B(.5+(q-.5)*.86);
+ float car=exp(-pow((q.x-fract(T*.11)*2.6+.8)/.16,2.))*S(.5,.95,q.y);st+=car*vec3(.16,.15,.11);st*=1.-.45*A(deep(u,.03)+vec2(-.006,-.010),.014);
+ vec3 c=leaf(u);return mix(st,c,in_);}
+vec3 clouds3(vec2 u){vec3 c=vec3(0);float a=0.;vec2 q=deep(u,.05);vec3 s=B(deep(u,.12)),x=clouds(q);float k=S(.015,.11,length(x-B(q)));return mix(s,x+(s-B(q))*(1.-k),k);}
+// clear block on a white table: the table is seen bent through it, its cut edges catch the light
+vec3 prism3(vec2 u){float d=D(u);vec2 g=G(u);float in_=S(-.0012,.0012,d),ed=S(.017,.004,d)*in_,z=.038;
+ vec2 sh=vec2(-.030,-.040);float s0=A(u+sh,.012),s1=A(u+sh*.5,.007),co=exp(-pow((D(u+sh)-.012)/.006,2.));
+ vec3 t=B(u);vec2 w=vec2(.8,.6)*(.012*sin(T*.5));vec3 r=vec3(exp(-pow((D(u+sh+w)+.004)/.006,2.)),exp(-pow((D(u+sh+w)+.010)/.006,2.)),exp(-pow((D(u+sh+w)+.017)/.007,2.)));
+ vec3 table=t*(1.-.30*max(s0,s1)*(1.-in_))+co*.22*(1.-in_)+(r-.33*(r.r+r.g+r.b))*.20*S(.1,.9,dot(G(u+sh),normalize(vec2(-.6,-.8))))*(1.-in_);
+ vec2 b=deep(u,z*.62)-g*ed*.035;float gh=A(b+sh,.010),wall=exp(-pow(D(b)/.0045,2.));
+ vec3 gl=B(b)*(.93-.10*gh)*vec3(.985,1.,.995);gl*=1.-.42*wall;gl+=ed*(.30*dot(g,normalize(vec2(.7,.8)))-.08);gl=mix(gl,gl*.62,exp(-pow((d-.0015)/.0022,2.)));
+ vec3 sp=.5+.5*cos(6.2832*(dot(g,VT.xy)*1.2+d*26.+vec3(0.,.33,.67)+T*.06));gl+=(sp-.5)*ed*.13;return mix(table,gl,in_);}
+// fog sits on the glass with the letter wiped out of it; the room is far behind and slides as you move
+vec3 mirror3(vec2 u){float d=D(u),in_=S(.004,.013,d);vec3 c=mirror(u);vec2 q=deep(u,.17)+vec2(.006*sin(T*.45),.002*sin(T*.31+1.));vec3 r=B(q);
+ r*=.86+.10*sin(T*1.7)*S(.5,.9,r.r);float rim=exp(-pow((d-.007)/.004,2.));vec3 w=P(u);float bead=S(.05,.16,abs(L(w)-L(Pl(u,2.6))));
+ return mix(c,mix(r*(1.-.25*rim),c,max(bead*.8,rim*.5)),in_);}
+// under each rib lie two pictures; the angle picks one
+vec3 lenticular3(vec2 u){float x=fract(u.x*50.875-.67)-.5,a=VT.x/max(VT.z,.3)+.10*sin(T*.7)+.05*(u.x-.5);float k=S(.10,.34,abs(fract(a*.72+.87)-.5)*1.+x*.05);
+ vec3 c=lenticular(u),b=B(u);float glow_=exp(-pow((u.y-.5-.42*sin(T*.24))/.17,2.));b*=.93+.20*glow_;return mix(c,b,k);}
+vec3 moire3(vec2 u){vec3 c=P(u);float in_=S(-PX*.6,PX*.6,D(u)),q=(u.y*2048.-52.)/13.67,w=30.*u.x+3.2*sin(u.x*8.+u.y*5.+T*.22)+T*.42+(deep(u,.03).y-u.y)*150.+(deep(u,.03).x-u.x)*30.;
+ float px=PX*150.,o=abs(fract(w+.5)-.5),mean=.32+.5-clamp(.41-o,0.,.32),e=max(px,.04);float a=S(.16+e*.5,.16-e*.5,abs(fract(q+.5)-.5)),b=S(.25+e*.5,.25-e*.5,abs(fract(q+w+.5)-.5));
+ float k=mix(max(a,b),mean,S(.35,.8,px));return mix(c*(1.-.22*A(u+vec2(-.007,-.012),.010)),mix(vec3(.90),vec3(.085,.085,.08),k),in_);}
+// discs lie in wells: the wall of the well shows on the far side
+vec3 flipdots3(vec2 u){vec2 k=u*28.,l=fract(k)-.5,m=(floor(k)+.5)/28.;vec2 s=deep(u,.011)-u;float r=length(l),d=D(m);
+ vec2 q=u+s;q=clamp(q,(floor(k)+.02)/28.,(floor(k)+.98)/28.);vec3 c=flipdots(q);vec2 lq=fract(q*28.)-.5;float aa=PX*28.,in_=S(.45+aa,.45-aa,r),disc=S(.40+aa,.38-aa,length(lq));
+ float yes=step(.012,d);vec3 f=mix(vec3(.012),c,disc);f*=.80+.34*dot(lq,vec2(-.5,-.8))+.0;f+=yes*disc*.16*S(.10,.0,abs(length(lq)-.33))*dot(normalize(lq+1e-4),vec2(-.6,-.8));return mix(Pg(u),f,in_);}
+vec3 tv3(vec2 u){vec2 q=(u-.5)*2.;float edge=S(.97,.60,max(abs(q.x),abs(q.y)));return tv(mix(u,deep(u,.055*(1.-.5*dot(q,q))),edge));}
+vec3 face(vec2 u){/*FACE*/}
 // The room the gloss reflects: a big softbox up left, a strip light on the right, a pale floor.
 float room(vec3 r){float a=atan(r.x,r.z),y=r.y;
  float box=smoothstep(-.16,.20,y-.16-a*.30)*smoothstep(.16,-.16,y-.62-a*.30)*smoothstep(1.5,.9,abs(a+.35));
  float strip=smoothstep(.07,.04,abs(a-1.05+y*.35))*smoothstep(-.5,-.3,y)*smoothstep(.9,.7,y);
  return box*.8+strip*1.1+.10*smoothstep(-.2,-.9,y)+.12*smoothstep(.5,1.,y);}
 void main(){
+ gx=dFdx(vQ)*uZ;gy=dFdy(vQ)*uZ;PX=min(length(gx),length(gy))*.5+max(length(gx),length(gy))*.5;TI=normalize(vN).x*.5;
  vec3 n=normalize(vN),v=normalize(-vP);float side=step(.5,vRim);
  if(side<.5){vec2 q=vQ*2.;vec3 t=normalize(vec3(n.z,0.,-n.x));float bx=q.x;n=normalize(n+t*bx*.05+vec3(0,-1,0)*q.y*.05);} // a barely domed face, so the light slides
- float fr=pow(1.-max(dot(n,v),0.),4.),g=room(reflect(-v,n)),lam=.5+.55*max(dot(n,normalize(vec3(-.25,.8,.6))),0.);vec3 c;int k=int(uE.x+.5);
+ float fr=pow(1.-max(dot(n,v),0.),4.),g=room(reflect(-v,n)),lam=.5+.55*max(dot(n,normalize(vec3(-.25,.8,.6))),0.);vec3 c;const int k=EDGE;
  if(side>.5){g=mix(g,.22,clamp(length(fwidth(n))*1.6,0.,1.));
   vec3 pic=Pl(.5+vQ*uZ*.97,5.4),avg=Pl(.5+vQ*uZ*.9,8.2);float along=abs(vN.y)>.7?vL.x:vL.y,z=vL.z/.046;
   float fine=clamp(1.-fwidth(along)*110.,0.,1.);
@@ -195,22 +276,57 @@ void main(){
   else if(k==5){float t=n2(vec2(along*210.+z*3.,z*7.+n2(vec2(along*30.,2.))*2.)),q=n2(vec2(along*70.,z*5.));c=avg*lam*(.72+.30*t+.24*q);} // pile, end on
   else if(k==6){c=mix(avg,vec3(L(avg)),.15)*lam*1.05+g*(.38+.3*fr);} // glaze runs over the edge
   else if(k==7){float d=abs(z)*2.;c=pic*(.62+.55*d)*(.7+.4*lam)+vec3(.10)+g*(.42+.4*fr);} // clear acrylic carries the sky through
+  else if(k==9){float s=n2(vec2(along*4.,z*26.));c=mix(vec3(L(avg)),avg,.5)*lam*(.75+.35*s)+g*.55;} // sheet metal, brushed
   else{float back=smoothstep(-.12,-.2,z);c=mix(vec3(.62,.68,.67)*(.65+.5*smoothstep(.5,0.,abs(z-.15)))+g*.8,vec3(.12,.11,.10)*lam,back);} // mirror: glass, then its dark backing
  }
- else{vec2 u=.5+vQ*uZ;c=mat(uM,u);float lit=.84+.16*clamp(abs(n.z)*1.3,0.,1.);
-  if(k==3||k==5){c=c*lit*(1.-.10*fr)+L(c)*pow(1.-max(dot(n,v),0.),2.)*.22;} // cloth and wool catch light in their fuzz
-  else c=c*lit*(1.-.25*fr*uE.y)+uE.y*g*(.055+.42*fr);
-  if(k==1||k==8||k==7){vec2 q=abs(vQ)-(.5-uK);float d=length(max(q,0.))+min(max(q.x,q.y),0.)-uK;c+=uE.y*.16*smoothstep(-.012,-.005,d)*vec3(.90,1.,.97);}}  // polished arris on the glass
- o=vec4(mix(vec3(.86),c,uOn),1);}`
+ else{vec2 u=.5+vQ*uZ;vec3 X=uR[0],Y=uR[1],Z=uR[2],L0=normalize(vec3(-.52,.62,.62)),lt=vec3(dot(L0,X),dot(L0,Y),dot(L0,Z));VT=vec3(dot(v,X),dot(v,Y),dot(v,Z));
+  c=face(u);float d=D(u);vec2 gd=G(u);float in_=0.,ao=0.,sh=0.;vec3 nt=vec3(0,0,1);
+  if(HIGH&&d>-.16){float e=.0016,s=shape(u,d);vec2 q;if(KIND>.5){float t=clamp((d+uH.z)/uH.y,0.,1.),k=KIND<1.5?(1.-t)/max(s,.05):6.*t*(1.-t);q=gd*k/uH.y*step(.0001,t)*step(t,.9999)*uH.x*uZ;}else q=vec2(shape(u+vec2(e,0),D(u+vec2(e,0)))-shape(u-vec2(e,0),D(u-vec2(e,0))),shape(u+vec2(0,e),D(u+vec2(0,e)))-shape(u-vec2(0,e),D(u-vec2(0,e))))/(2.*e)*uH.x*uZ;
+   float l=length(q);q*=min(1.,2.6/max(l,1e-4));nt.xy-=q*vec2(1,-1);
+   in_=S(-.0015,.0025,d+(KIND<.5?0.:uH.z));if(uH.x>0.)ao=exp(min(d+uH.z*.5,0.)/(uH.x*.45+.002))*(1.-in_)*min(uH.x*9.,.34)*(uM==23||uM==16?.35:1.);
+   if(lt.z>.08&&uN.w>0.){float z0=uH.x*s;vec2 st=lt.xy/lt.z*uZ*vec2(1,-1);for(int i=1;i<=5;i++){float z=abs(uH.x)*float(i)/5.;vec2 q=u+st*z;sh=max(sh,S(.0,.35*abs(uH.x)+.002,uH.x*shape(q,D(q))-z0-z+.0004));}sh*=S(.08,.3,lt.z)*uN.w;}}
+  if(ROUGH){float e=.0018;vec2 q=vec2(relief(u,vec2(1,0),e),relief(u,vec2(0,1),e));nt.xy-=clamp(q*uN.x,-.8,.8)*vec2(1,-1);}
+  if(uM==18){float x=fract(u.x*50.875-.67)-.5;nt.x+=x*1.5*clamp(1.4-PX*50.875*2.2,0.,1.);}
+  if(uM==3){nt.xy+=vQ*.55;}
+  nt=normalize(nt);vec3 N=X*nt.x+Y*nt.y+Z*nt.z;float df=max(dot(nt,lt),0.)-max(lt.z,0.);
+  c*=(1.+uN.z*df)*(1.-ao)*(1.-sh);
+  if(uE.y>0.||uN.y>0.){float gl=mix(uE.y,max(uE.y,uN.y),in_),f2=pow(1.-max(dot(N,v),0.),4.),g2=mix(room(reflect(-v,N)),.22,clamp(length(fwidth(nt.xy))*.8,0.,1.));
+   vec3 hv=normalize(L0+v);float hot=pow(max(dot(N,hv),0.),220.)*uN.y*in_;c=c*(1.-.25*f2*gl)+gl*g2*(.055+.42*f2+.10*in_*uN.y)+hot*.9;}
+  float lit=.84+.16*clamp(mix(n.z,N.z,.75)*1.3,0.,1.);c*=lit;if(k==3||k==5)c+=L(c)*pow(1.-max(dot(n,v),0.),2.)*.22;
+  if(k==1||k==8||k==7){vec2 q=abs(vQ)-(.5-uK);float d=length(max(q,0.))+min(max(q.x,q.y),0.)-uK;c+=uE.y*.16*smoothstep(-.012,-.005,d)*vec3(.90,1.,.97);}}
+ o=vec4(c,1)*uF;}`
 
-// Two quads for each tile: a tight line where it touches the ground, and a
-// soft shadow that falls straight towards the viewer.
-const shadowVertex = `#version 300 es
-layout(location=0)in vec2 p;uniform vec4 uPose;uniform vec2 uCam;uniform vec4 uLens;uniform float uK;out vec2 q;
-void main(){q=p;float a=uPose.x,s=sin(a),c=cos(a),t=p.y*.5+.5;vec2 e=vec2(c,-s),w2=uPose.zw+e*p.x*uPose.y*(uK<.5?.52:.50)+(uK<.5?vec2(0.,.62)*t:vec2(s,c)*p.y*.075);
- vec3 w=vec3(w2.x,-.5*uPose.y,w2.y);w.y-=w.z*uCam.x;w.z-=uCam.y;float z=-w.z;gl_Position=vec4(w.x*uLens.x,w.y*uLens.y+uLens.z*z,(z*30.5-30.)/29.5,z);}`
+// A tile before its own program is ready: its picture, flat.
+const plainFragment = `#version 300 es
+precision highp float;centroid in vec2 vQ;centroid in vec3 vN,vP,vL;in float vRim;out vec4 o;uniform sampler2D tA;uniform float uZ;
+void main(){vec3 n=normalize(vN);vec2 u=.5+vQ*uZ;float l=vRim>.5?.55+.5*max(dot(n,normalize(vec3(-.25,.8,.6))),0.):.84+.16*clamp(n.z*1.3,0.,1.);o=vec4((vRim>.5?textureLod(tA,.5+vQ*uZ*.95,5.).rgb:texture(tA,u).rgb)*l,1);}`
 
-const shadowFragment = `#version 300 es
-precision highp float;in vec2 q;out vec4 o;uniform float uA,uK;void main(){float t=q.y*.5+.5,b=mix(.16,.55,t),x=abs(q.x);float fall=smoothstep(1.,1.-b,x)*pow(1.-t,1.7)*smoothstep(0.,.03,t);vec2 k=vec2(max(x-.72,0.)/.28,q.y);float touch=pow(max(1.-length(k),0.),1.8);o=vec4(0,0,0,uA*(uK<.5?fall:touch*1.7));}`
+// tileFragment in pieces: its functions by name, and what stands between them.
+const pieces: { name?: string; text: string }[] = []
+{
+  const source = tileFragment.replace(/\/\/[^\n]*/g, "")
+  const opening = /^ *(?:vec[234]|float|void) (\w+)\([^)]*\)\{/gm
+  let from = 0
+  for (let found = opening.exec(source); found; found = opening.exec(source)) {
+    let depth = 1
+    let end = opening.lastIndex
+    for (; depth; end++) depth += source[end] === "{" ? 1 : source[end] === "}" ? -1 : 0
+    pieces.push({ text: source.slice(from, found.index) }, { name: found[1], text: source.slice(found.index, end) })
+    from = opening.lastIndex = end
+  }
+  pieces.push({ text: source.slice(from) })
+}
 
-export { shadowFragment, shadowVertex, tileFragment, tileVertex }
+// The fragment program for one face, with only the functions it calls.
+function programFor(face: string, constants: string, main?: string) {
+  const own = new Map(pieces.flatMap(({ name, text }) => (name ? [[name, name === "face" ? text.replace("/*FACE*/", face) : name === "main" ? (main ?? text) : text] as const] : [])))
+  const used = new Set<string>()
+  const take = (name: string) => {
+    used.add(name)
+    for (const [word] of own.get(name)?.matchAll(/\w+/g) ?? []) if (own.has(word) && !used.has(word)) take(word)
+  }
+  take("main")
+  return pieces.map(({ name, text }) => (!name ? text : used.has(name) ? own.get(name) : "")).join("").replace("/*CONSTANTS*/", constants)
+}
+
+export { plainFragment, programFor, tileVertex }
