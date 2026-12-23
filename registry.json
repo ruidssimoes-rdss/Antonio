@@ -511,14 +511,15 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Starts an action. Five kinds, four sizes (20px to 32px), a chip and an icon only form.",
+      "description": "Starts an action. Five kinds, four sizes (20px to 32px), a chip, an icon only form and a working state.",
       "dependencies": [
         "@base-ui/react@^1.10.0",
         "class-variance-authority@^0.7.1",
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "@antonio/as-child"
+        "@antonio/as-child",
+        "@antonio/spinner"
       ],
       "files": [
         {
@@ -882,10 +883,12 @@
         "@antonio/button",
         "@antonio/checkbox",
         "@antonio/dropdown-menu",
+        "@antonio/error-state",
         "@antonio/input-group",
         "@antonio/item",
         "@antonio/scroll-progress",
         "@antonio/search-input",
+        "@antonio/skeleton",
         "@antonio/table",
         "@antonio/use-mobile",
         "@antonio/use-reduced-motion"

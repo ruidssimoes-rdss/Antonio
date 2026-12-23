@@ -105,7 +105,7 @@ function NumberField({
             aria-invalid={invalid || undefined}
             placeholder={placeholder}
             className={cn(
-              "h-full w-full min-w-0 flex-1 bg-transparent px-2.5 text-sm tabular-nums outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed group-has-[>[data-align=inline-end]]/input-group:pr-1.5 group-has-[>[data-align=inline-start]]/input-group:pl-1.5",
+              "h-full w-full min-w-0 flex-1 bg-transparent px-2.5 text-sm max-md:pointer-coarse:text-base tabular-nums outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed group-has-[>[data-align=inline-end]]/input-group:pr-1.5 group-has-[>[data-align=inline-start]]/input-group:pl-1.5",
               scrubbing && value !== null && "group-data-scrubbing/number-field:text-transparent"
             )}
           />
@@ -120,7 +120,7 @@ function NumberField({
           )}
         </span>
         {(suffix || steppers) && (
-          <InputGroupAddon align="inline-end" className="gap-0.5">
+          <InputGroupAddon align="inline-end" className="gap-0.5 pointer-coarse:gap-3">
             {suffix && <InputGroupText className="mr-1">{suffix}</InputGroupText>}
             {steppers && (
               <>

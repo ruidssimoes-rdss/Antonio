@@ -84,6 +84,7 @@
     "AlertDialogAction": [
       "asChild",
       "attention",
+      "busy",
       "className",
       "empty",
       "focusableWhenDisabled",
@@ -106,6 +107,7 @@
       "className",
       "finalFocus",
       "initialFocus",
+      "phone",
       "render",
       "size",
       "style"
@@ -269,6 +271,7 @@
     "AttachmentAction": [
       "asChild",
       "attention",
+      "busy",
       "className",
       "empty",
       "focusableWhenDisabled",
@@ -414,6 +417,7 @@
     "BannerAction": [
       "asChild",
       "attention",
+      "busy",
       "className",
       "empty",
       "focusableWhenDisabled",
@@ -503,6 +507,7 @@
     "Button": [
       "asChild",
       "attention",
+      "busy",
       "className",
       "empty",
       "focusableWhenDisabled",
@@ -622,6 +627,7 @@
     "CarouselNext": [
       "asChild",
       "attention",
+      "busy",
       "className",
       "empty",
       "focusableWhenDisabled",
@@ -634,6 +640,7 @@
     "CarouselPrevious": [
       "asChild",
       "attention",
+      "busy",
       "className",
       "empty",
       "focusableWhenDisabled",
@@ -1535,6 +1542,7 @@
     "CodeBlockCopyButton": [
       "asChild",
       "attention",
+      "busy",
       "className",
       "empty",
       "focusableWhenDisabled",
@@ -2000,6 +2008,7 @@
     "CopyButton": [
       "asChild",
       "attention",
+      "busy",
       "className",
       "empty",
       "focusableWhenDisabled",
@@ -2079,6 +2088,7 @@
       "data",
       "defaultHidden",
       "empty",
+      "error",
       "evenColumns",
       "filterColumn",
       "filterPlaceholder",
@@ -2091,7 +2101,10 @@
       "hideHeaderWhenFolded",
       "id",
       "labels",
+      "loading",
+      "loadingRows",
       "onOpenGroupsChange",
+      "onRetry",
       "onRowClick",
       "onSelectedRowIdsChange",
       "openGroups",
@@ -2200,6 +2213,7 @@
       "className",
       "finalFocus",
       "initialFocus",
+      "phone",
       "render",
       "showCloseButton",
       "style"
@@ -2655,6 +2669,7 @@
     "FilterClear": [
       "asChild",
       "attention",
+      "busy",
       "className",
       "empty",
       "focusableWhenDisabled",
@@ -2759,6 +2774,7 @@
       "aria-label",
       "asChild",
       "attention",
+      "busy",
       "className",
       "doneLabel",
       "duration",
@@ -2908,6 +2924,7 @@
     "InputGroupButton": [
       "asChild",
       "attention",
+      "busy",
       "className",
       "empty",
       "focusableWhenDisabled",
@@ -4478,6 +4495,7 @@
     "SidebarTrigger": [
       "asChild",
       "attention",
+      "busy",
       "className",
       "empty",
       "focusableWhenDisabled",

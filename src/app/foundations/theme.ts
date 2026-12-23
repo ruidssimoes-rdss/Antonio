@@ -112,7 +112,7 @@ function readTheme() {
   // Button heights, from the size classes: h-5 is 20px, and so on.
   const sizeBlock = between(button, "      size: {", "\n      },")
   const heights = Object.fromEntries(
-    [...sizeBlock.matchAll(/^\s+"?([\w-]+)"?:\s*\n?\s*"h-(\d+)/gm)].map((match) => [match[1], Number(match[2]) * 4])
+    [...sizeBlock.matchAll(/^\s+"?([\w-]+)"?:\s*\n?\s*"(?:relative )?h-(?:(\d+)|\(--([\w-]+)\))/gm)].map((match) => [match[1], match[2] ? Number(match[2]) * 4 : size[match[3]]])
   )
 
   return {

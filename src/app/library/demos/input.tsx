@@ -2,12 +2,13 @@
 
 import { useId, useRef, useState } from "react"
 
-import { DatePickerIcon, PaperclipIcon } from "@/components/icons"
+import { DatePickerIcon, PaperclipIcon, SearchIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 
+import { Board, BoardGroup } from "./board"
 import { Row } from "./row"
 
 // A file field: an Outline button drives a visually hidden file input, and
@@ -57,9 +58,24 @@ function DateField() {
 function InputDemo() {
   return (
     <>
-      <Row label="Default">
-        <Input aria-label="Token name" placeholder="sea/button-hover" className="w-80" />
-        <Input aria-label="Token value" defaultValue="#1F6F8B" className="w-80" />
+      <Row label="All">
+        <Board>
+          <BoardGroup name="Kinds">
+            <Input aria-label="Student" placeholder="Student name" className="w-50" />
+            <Input aria-label="Student, filled" defaultValue="Marta Silva" className="w-50" />
+            <InputGroup className="w-50">
+              <InputGroupAddon>
+                <SearchIcon />
+              </InputGroupAddon>
+              <InputGroupInput aria-label="Search students" placeholder="Search students" />
+            </InputGroup>
+          </BoardGroup>
+          <BoardGroup name="States">
+            <Input aria-label="Phone, invalid" defaultValue="912 34" aria-invalid="true" className="w-50" />
+            <Input aria-label="Booking ref, read only" defaultValue="MR-2041" readOnly className="w-50" />
+            <Input aria-label="Student, disabled" defaultValue="Marta Silva" disabled className="w-50" />
+          </BoardGroup>
+        </Board>
       </Row>
       <Row label="With a label">
         <Field className="w-80">
@@ -81,12 +97,6 @@ function InputDemo() {
           <Input aria-label="Release tag" placeholder="Maré 2.4" />
           <Button>Tag</Button>
         </div>
-      </Row>
-      <Row label="Disabled">
-        <Input aria-label="Token name, disabled" defaultValue="sea/button-hover" className="w-80" disabled />
-      </Row>
-      <Row label="Invalid">
-        <Input aria-label="Token value, invalid" defaultValue="#1F6F8" aria-invalid="true" className="w-80" />
       </Row>
     </>
   )

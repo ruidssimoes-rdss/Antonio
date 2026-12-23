@@ -53,7 +53,6 @@ const allow = [
   // colour
   { file: "src/components/ui/chart.tsx", text: "#", rule: "colour", why: "Stock: selectors for the colours the chart library draws with by default, so they can be replaced by tokens." },
   { file: "src/app/library/pieces.tsx", text: "#1F6F8", rule: "colour", why: "Example text: a token value typed into a field, not a colour in use." },
-  { file: "src/app/library/demos/input.tsx", text: "#1F6F8", rule: "colour", why: "Example text: a token value typed into a field, not a colour in use." },
   { file: "src/app/library/demos/item.tsx", text: "#1F6F8B", rule: "colour", why: "Example text: a token value in a row's description." },
   { file: "src/components/blocks/editorial-page.tsx", text: "#3d6b45", rule: "colour", why: "Example brand colour: a site owner's colour handed to Brand Sphere, which makes its gradient from one colour." },
   { file: "src/components/blocks/editorial-page.tsx", text: "#2f6f8f", rule: "colour", why: "Example brand colour: a site owner's colour handed to Brand Sphere, which makes its gradient from one colour." },
@@ -90,6 +89,10 @@ const allow = [
   { file: "src/components/ui/animated-icon.tsx", text: "[transform-origin:8px_8px]", rule: "size", why: "The centre of the icon grid, in the icon's own 16 unit drawing, not a page size." },
   // ladder
   { file: "src/components/ui/input.tsx", text: "text-base", rule: "ladder", why: "Stock: a field's text is 16 on a phone, so the phone does not zoom in on focus; 13 from md." },
+  { file: "src/components/ui/select.tsx", text: "max-md:pointer-coarse:", rule: "ladder", why: "A field under a finger: 16 as Input beside it." },
+  { file: "src/components/ui/native-select.tsx", text: "max-md:pointer-coarse:", rule: "ladder", why: "A field under a finger: 16 as Input beside it." },
+  { file: "src/components/ui/date-picker.tsx", text: "max-md:pointer-coarse:", rule: "ladder", why: "A field under a finger: 16 as Input beside it." },
+  { file: "src/components/ui/number-field.tsx", text: "max-md:pointer-coarse:", rule: "ladder", why: "A field under a finger: 16 as Input beside it." },
   { file: "src/components/ui/textarea.tsx", text: "text-base", rule: "ladder", why: "Stock: a field's text is 16 on a phone, so the phone does not zoom in on focus; 13 from md." },
   { file: "src/components/ui/questionnaire.tsx", text: "px-2.5 py-1 text-base", rule: "ladder", why: "Stock: a field's text is 16 on a phone, so the phone does not zoom in on focus; 13 from md." },
   { file: "src/components/ui/answer-field.tsx", text: "h-12 rounded-xl px-4 text-base", rule: "ladder", why: "Stock: a field's text is 16 on a phone, so the phone does not zoom in on focus; 13 from md." },

@@ -23,7 +23,9 @@ function PaginationContent({
   return (
     <ul
       data-slot="pagination-content"
-      className={cn("flex items-center gap-0.5", className)}
+      // Under a finger the pages keep their size, so a long row still fits a
+      // phone; each one answers in the area around it.
+      className={cn("flex items-center gap-0.5 [--size-control:--spacing(7)]", className)}
       {...props}
     />
   )

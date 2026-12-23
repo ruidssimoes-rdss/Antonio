@@ -49,11 +49,22 @@ function AlertDialogOverlay({
   )
 }
 
+// On a phone it comes up from the bottom edge, as wide as the screen, where a
+// thumb reaches it: it travels 40 and fades (only fades with reduced motion),
+// and scrolls inside itself when it is taller than the window. The foot keeps
+// clear of the phone's own bar (--dialog-foot).
+const bottom =
+  "max-sm:inset-x-0 max-sm:top-auto max-sm:bottom-0 max-sm:max-h-[calc(100dvh-(--spacing(10)))] max-sm:max-w-none! max-sm:translate-x-0 max-sm:translate-y-0 max-sm:overflow-y-auto max-sm:overscroll-contain max-sm:rounded-b-none max-sm:pb-(--dialog-foot) max-sm:[--dialog-foot:max(--spacing(4),env(safe-area-inset-bottom))] max-sm:transition max-sm:duration-move max-sm:ease-even max-sm:data-starting-style:translate-y-10 max-sm:data-ending-style:translate-y-10 max-sm:data-ending-style:duration-leave max-sm:motion-reduce:translate-y-0! max-sm:motion-reduce:transition-opacity"
+
 function AlertDialogContent({
   className,
   size = "default",
+  phone = "sheet",
   ...props
 }: AlertDialogPrimitive.Popup.Props & {
+  // Under 640 (added): "sheet" comes up from the bottom edge, "center" keeps
+  // the box in the window.
+  phone?: "sheet" | "center"
   size?: "default" | "sm"
 }) {
   return (
@@ -64,6 +75,7 @@ function AlertDialogContent({
         data-size={size}
         className={cn(
           "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-popover-foreground shadow-paper transition-opacity duration-quick ease-drum data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-overlay data-ending-style:ease-even outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm",
+          phone === "sheet" && bottom,
           className
         )}
         {...props}
@@ -96,7 +108,7 @@ function AlertDialogFooter({
     <div
       data-slot="alert-dialog-footer"
       className={cn(
-        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end",
+        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 max-sm:-mb-[var(--dialog-foot,--spacing(4))] max-sm:pb-[var(--dialog-foot,--spacing(4))] group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end",
         className
       )}
       {...props}

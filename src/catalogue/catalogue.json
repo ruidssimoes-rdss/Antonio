@@ -317,7 +317,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 1490,
+   "size": 1918,
    "synonyms": [
     "confirm",
     "are you sure",
@@ -1234,7 +1234,7 @@
    "kind": "piece",
    "slug": "button",
    "name": "Button",
-   "line": "Starts an action. Five kinds, four sizes (20px to 32px), a chip and an icon only form.",
+   "line": "Starts an action. Five kinds, four sizes (20px to 32px), a chip, an icon only form and a working state.",
    "short": "Starts an action",
    "path": "/library/button",
    "status": "stable",
@@ -1248,7 +1248,12 @@
    ],
    "alternativeTo": [],
    "pairsWith": [],
-   "composedOf": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "spinner"
+    }
+   ],
    "usedIn": [
     {
      "kind": "piece",
@@ -1626,10 +1631,13 @@
    ],
    "requiresTokens": [
     "--radius-md",
+    "--size-control",
+    "--size-control-lg",
+    "--size-control-text",
     "--text-touch",
     "--text-touch--line-height"
    ],
-   "size": 1978,
+   "size": 3117,
    "synonyms": [],
    "intents": [
     "start an action",
@@ -1879,7 +1887,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 2986,
+   "size": 3002,
    "synonyms": [],
    "intents": [
     "group one thing on a surface with a title"
@@ -2044,7 +2052,7 @@
     "site/patterns/record"
    ],
    "requiresTokens": [],
-   "size": 1052,
+   "size": 1065,
    "synonyms": [
     "tick",
     "check"
@@ -2230,9 +2238,10 @@
    ],
    "requiresTokens": [
     "--radius-xl",
+    "--size-control",
     "--size-row"
    ],
-   "size": 3101,
+   "size": 3107,
    "synonyms": [
     "autocomplete",
     "typeahead",
@@ -2349,9 +2358,11 @@
     "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [
-    "--radius-xl"
+    "--radius-xl",
+    "--size-control",
+    "--size-row"
    ],
-   "size": 3082,
+   "size": 3111,
    "synonyms": [
     "command palette",
     "cmd k",
@@ -2674,6 +2685,10 @@
     },
     {
      "kind": "piece",
+     "slug": "error-state"
+    },
+    {
+     "kind": "piece",
      "slug": "input-group"
     },
     {
@@ -2687,6 +2702,10 @@
     {
      "kind": "piece",
      "slug": "search-input"
+    },
+    {
+     "kind": "piece",
+     "slug": "skeleton"
     },
     {
      "kind": "piece",
@@ -2734,7 +2753,7 @@
     "--sheet",
     "--size-table-pinned"
    ],
-   "size": 19035,
+   "size": 20305,
    "synonyms": [
     "grid",
     "datagrid",
@@ -2794,8 +2813,10 @@
     }
    ],
    "usedBy": [],
-   "requiresTokens": [],
-   "size": 2356,
+   "requiresTokens": [
+    "--size-control"
+   ],
+   "size": 2384,
    "synonyms": [
     "date range",
     "calendar field"
@@ -3015,7 +3036,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 1396,
+   "size": 1842,
    "synonyms": [
     "modal",
     "window"
@@ -3338,6 +3359,10 @@
    ],
    "usedIn": [
     {
+     "kind": "piece",
+     "slug": "data-table"
+    },
+    {
      "kind": "block",
      "slug": "starter-list"
     },
@@ -3359,6 +3384,7 @@
     }
    ],
    "usedBy": [
+    "finance-app/home",
     "finance-app/invoices/[invoiceRef]",
     "finance-app/invoices/[invoiceRef]/link",
     "site/patterns/error",
@@ -4263,11 +4289,12 @@
     "site/patterns/record"
    ],
    "requiresTokens": [
+    "--size-control",
     "--text-page-title",
     "--text-page-title--letter-spacing",
     "--text-page-title--line-height"
    ],
-   "size": 1895,
+   "size": 1904,
    "synonyms": [],
    "intents": [
     "edit text where it sits",
@@ -4399,8 +4426,10 @@
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes"
    ],
-   "requiresTokens": [],
-   "size": 608,
+   "requiresTokens": [
+    "--size-control"
+   ],
+   "size": 617,
    "synonyms": [],
    "intents": [
     "type a single line of text",
@@ -4591,8 +4620,10 @@
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes"
    ],
-   "requiresTokens": [],
-   "size": 1743,
+   "requiresTokens": [
+    "--size-control"
+   ],
+   "size": 1759,
    "synonyms": [],
    "intents": [
     "put an icon or button inside a text field",
@@ -4622,8 +4653,10 @@
    "composedOf": [],
    "usedIn": [],
    "usedBy": [],
-   "requiresTokens": [],
-   "size": 1306,
+   "requiresTokens": [
+    "--size-control"
+   ],
+   "size": 1313,
    "synonyms": [
     "one time code",
     "2fa",
@@ -5464,7 +5497,8 @@
     "reading-app/exames/[id]/[part]"
    ],
    "requiresTokens": [
-    "--radius-md"
+    "--radius-md",
+    "--size-control"
    ],
    "synonyms": []
   },
@@ -5664,7 +5698,7 @@
    "requiresTokens": [
     "--quiet-foreground"
    ],
-   "size": 2368,
+   "size": 2393,
    "synonyms": [
     "stepper input",
     "quantity"
@@ -6226,8 +6260,10 @@
    ],
    "usedIn": [],
    "usedBy": [],
-   "requiresTokens": [],
-   "size": 863,
+   "requiresTokens": [
+    "--size-control"
+   ],
+   "size": 960,
    "synonyms": [
     "pager",
     "pages"
@@ -6735,7 +6771,7 @@
     "site/foundations"
    ],
    "requiresTokens": [],
-   "size": 1101,
+   "size": 1112,
    "synonyms": [],
    "intents": [
     "pick one option with all options visible",
@@ -7138,8 +7174,10 @@
     "site/patterns/overview",
     "site/patterns/record"
    ],
-   "requiresTokens": [],
-   "size": 2050,
+   "requiresTokens": [
+    "--size-control"
+   ],
+   "size": 2080,
    "synonyms": [
     "search field",
     "search bar"
@@ -7344,9 +7382,10 @@
    "requiresTokens": [
     "--radius-md",
     "--radius-xl",
+    "--size-control",
     "--size-row"
    ],
-   "size": 2215,
+   "size": 2242,
    "synonyms": [
     "dropdown",
     "picker",
@@ -7753,6 +7792,10 @@
    "usedIn": [
     {
      "kind": "piece",
+     "slug": "data-table"
+    },
+    {
+     "kind": "piece",
      "slug": "sidebar"
     },
     {
@@ -7769,7 +7812,10 @@
     "reading-app/biblioteca/conjugacoes/[verb]",
     "reading-app/exames/[id]",
     "reading-app/guia",
-    "reading-app/home"
+    "reading-app/home",
+    "site/patterns/list",
+    "site/patterns/overview",
+    "site/patterns/record"
    ],
    "requiresTokens": [],
    "size": 366,
@@ -7861,6 +7907,10 @@
    "usedIn": [
     {
      "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
      "slug": "inline-edit"
     },
     {
@@ -7887,6 +7937,7 @@
     "finance-app/invoices",
     "finance-app/invoices/[invoiceRef]",
     "finance-app/invoices/[invoiceRef]/link",
+    "finance-app/login",
     "finance-app/pricing",
     "finance-app/pricing/[date]",
     "finance-app/pricing/flowers",
@@ -7897,16 +7948,44 @@
     "finance-app/settings/product-dictionary",
     "finance-app/transactions",
     "finance-app/transactions/[month]",
+    "portfolio/home",
+    "portfolio/work/[slug]",
+    "reading-app/aula",
+    "reading-app/aula/[id]",
+    "reading-app/aula/[id]/teste",
     "reading-app/biblioteca",
     "reading-app/biblioteca/conjugacoes/[verb]",
+    "reading-app/como-funciona",
+    "reading-app/criar-conta",
+    "reading-app/definicoes",
+    "reading-app/entrar",
+    "reading-app/exames/[id]",
+    "reading-app/exames/[id]/[part]",
+    "reading-app/guia",
+    "reading-app/home",
+    "reading-app/privacidade",
+    "reading-app/termos",
+    "site/blocks/compose",
+    "site/canvas",
+    "site/canvas/frame",
     "site/foundations",
+    "site/get-started",
+    "site/landing",
+    "site/library",
     "site/motion",
+    "site/patterns/document-check",
     "site/patterns/error",
     "site/patterns/first-run",
     "site/patterns/list",
     "site/patterns/no-results",
     "site/patterns/overview",
-    "site/patterns/record"
+    "site/patterns/record",
+    "site/patterns/review-agent-work",
+    "site/patterns/settings",
+    "site/patterns/sign-in",
+    "site/patterns/unsaved-changes",
+    "site/shell",
+    "site/system"
    ],
    "requiresTokens": [
     "--ease-even"
@@ -8284,7 +8363,7 @@
     "--duration-quick",
     "--ease-drum"
    ],
-   "size": 2477,
+   "size": 2488,
    "synonyms": [
     "toggle",
     "on off"
@@ -8432,7 +8511,7 @@
     "reading-app/guia"
    ],
    "requiresTokens": [],
-   "size": 2161,
+   "size": 2170,
    "synonyms": [
     "tab bar"
    ],
@@ -8991,7 +9070,7 @@
    "requiresTokens": [
     "--radius-md"
    ],
-   "size": 832,
+   "size": 844,
    "synonyms": [],
    "intents": [
     "a button that stays pressed",
@@ -9142,9 +9221,11 @@
    "requiresTokens": [
     "--duration-move",
     "--duration-quick",
-    "--ease-drum"
+    "--ease-drum",
+    "--size-control",
+    "--size-control-text"
    ],
-   "size": 2771,
+   "size": 2882,
    "synonyms": [],
    "intents": [
     "row of tool buttons",
@@ -10178,7 +10259,7 @@
     "--text-touch",
     "--text-touch--line-height"
    ],
-   "size": 1623,
+   "size": 1629,
    "synonyms": [],
    "intents": [
     "verb conjugation table by tense"
