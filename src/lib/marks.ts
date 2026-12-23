@@ -207,6 +207,10 @@ const strain = (kind: MarkKind, pages: string[]): Mark[] =>
 const newMark = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-23", release: "4.9.0" }))
 
+// 4.10.0: every state in the pieces, and controls for a finger, 23 Dec 2026.
+const states = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-23", release: "4.10.0" }))
+
 const marks: Mark[] = [
   // The 3.0.0 cleanup: Questionnaire becomes a block, Slide to Confirm a
   // Motion study, Popup is Inline Select; Slider takes the range gap,
@@ -369,13 +373,16 @@ const marks: Mark[] = [
   // 4.1.0: one signal per box (menus and popovers on their shadow, wells on
   // their fill, raised boxes on their edge), titles on the type ladder,
   // figures at the display weight.
-  ...rollout("updated", ["library/dialog", "library/alert-dialog", "library/sheet", "library/drawer", "library/popover", "library/menu", "library/select", "library/hover-card", "library/toast", "library/peek-card", "library/text", "library/stat-row", "library/empty", "library/error-state", "library/inline-edit", "library/banner", "library/screen-stage", "library/attachment", "library/split-layout", "library/brand-sphere", "library/chart", "blocks/pricing"]),
+  ...rollout("updated", ["library/sheet", "library/drawer", "library/popover", "library/menu", "library/hover-card", "library/toast", "library/peek-card", "library/text", "library/stat-row", "library/empty", "library/error-state", "library/inline-edit", "library/banner", "library/screen-stage", "library/attachment", "library/split-layout", "library/brand-sphere", "library/chart", "blocks/pricing"]),
   ...taste("updated", ["patterns/rules"]),
   ...fuller("updated", ["blocks/editorial-page", "library/screen-stage"]),
   ...looks("updated", ["blocks/editorial-page"]),
   ...widePage("updated", ["blocks/editorial-page", "library/screen-stage"]),
   // 4.9.0: the Glass Mark draws the new mark.
   ...newMark("updated", ["library/glass-mark"]),
+  // 4.10.0: Button works, Data Table loads and fails, dialogs come from the
+  // bottom on a phone, controls are 44 under a finger.
+  ...states("updated", ["library/button", "library/data-table", "library/dialog", "library/alert-dialog", "library/select", "library/input"]),
   ...strain("updated", ["blocks/starter-list", "blocks/starter-overview", "blocks/starter-detail", "blocks/starter-settings"]),
 ]
 

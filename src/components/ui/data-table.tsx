@@ -49,6 +49,8 @@ import {
   EyeOffIcon,
   FilterLinesIcon,
   HashIcon,
+  RefreshCwIcon,
+  TriangleAlertIcon,
   TypeIcon,
   UserIcon,
   XIcon,
@@ -67,9 +69,18 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import {
+  ErrorState,
+  ErrorStateContent,
+  ErrorStateDescription,
+  ErrorStateHeader,
+  ErrorStateMedia,
+  ErrorStateTitle,
+} from "@/components/ui/error-state"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
 import { SearchInput } from "@/components/ui/search-input"
+import { Skeleton } from "@/components/ui/skeleton"
 import {
   Table,
   TableBody,
@@ -163,6 +174,10 @@ const dataTableLabels = {
   moveToEnd: "Move to right end",
   moveToStart: "Move to left end",
   hideColumn: "Hide column",
+  loading: "Loading",
+  failed: "This did not load",
+  failedLine: "Nothing was lost. Try again in a moment.",
+  retry: "Try again",
 }
 
 type DataTableLabels = Record<keyof typeof dataTableLabels, string>
@@ -190,6 +205,10 @@ type DataTableTotal = {
   values?: Record<string, React.ReactNode>
   kind?: "subtotal" | "total" | "attention"
 }
+
+// The bars that stand in for rows on their way, uneven as words are, and in
+// parts of the column, so they never make a column wider.
+const barWidths = ["w-4/5", "w-3/5", "w-9/10", "w-7/10", "w-1/2"]
 
 // Columns are never narrower than this, by drag, keys or fit.
 const minWidth = 64
@@ -321,7 +340,7 @@ function DataTableColumnMenu<TData extends object>({
   )
 }
 
-function DataTablePagination<TData extends object>({ table }: { table: ReactTable<DataTableFeatures, TData> }) {
+function DataTablePagination<TData extends object>({ table, className }: { table: ReactTable<DataTableFeatures, TData>; className?: string }) {
   const labels = React.useContext(LabelsContext)
   const selected = table.getFilteredSelectedRowModel().rows.length
   const rows = table.getFilteredRowModel().rows.length
@@ -330,7 +349,7 @@ function DataTablePagination<TData extends object>({ table }: { table: ReactTabl
   // the selection column (dataTableSelectColumn).
   const selectable = table.getAllLeafColumns().some((column) => column.id === "select")
   return (
-    <div className="flex items-center justify-between gap-4 text-sm text-muted-foreground">
+    <div className={cn("flex items-center justify-between gap-4 text-sm text-muted-foreground", className)}>
       {selectable && (
         <p aria-live="polite" className="tabular-nums">
           {fill(rows === 1 ? labels.selectedOne : labels.selectedMany, { selected, rows })}
@@ -402,6 +421,10 @@ function DataTable<TData extends object>({
   onSelectedRowIdsChange,
   scrollWave = "outside",
   evenColumns = false,
+  loading = false,
+  loadingRows = 5,
+  error,
+  onRetry,
   labels: labelsSet,
   className,
   bodyClassName,
@@ -481,6 +504,17 @@ function DataTable<TData extends object>({
   // Every data column the same width, sharing the frame evenly (added), for
   // an index where no column leads. Columns people drag keep their width.
   evenColumns?: boolean
+  // The rows are on their way (added). With none yet, grey bars stand in for
+  // them under the real column titles, loadingRows of them; with rows already
+  // there, they stay, dimmed, until the new ones land.
+  loading?: boolean
+  loadingRows?: number
+  // The rows did not come (added): the message takes their place, true for
+  // the table's own words (labels.failed, labels.failedLine), or an Error
+  // State of the app's. onRetry adds Try again to the table's own, which
+  // works while loading is set.
+  error?: React.ReactNode
+  onRetry?: () => void
   // Every word the table shows or reads out (added).
   labels?: Partial<DataTableLabels>
   className?: string
@@ -644,6 +678,11 @@ function DataTable<TData extends object>({
   const leaves = table.getVisibleLeafColumns()
   const movable = leaves.filter((column) => !isFixed(column))
   const width = (columnId: string) => widths[columnId] ?? measured[columnId]
+  // What stands in the rows' place: the failure, else the bars while the
+  // first rows load, else empty when there are none.
+  const failed = error != null && error !== false && error !== ""
+  const waiting = loading && !failed && data.length === 0
+  const bare = failed || !rows.length
   // Fixed layout once every shown column has a width; until then the
   // browser lays the table out and the missing widths are measured.
   const fixed = loaded && leaves.every((column) => width(column.id) !== undefined)
@@ -668,7 +707,8 @@ function DataTable<TData extends object>({
   const missingKey = missing.join(" ")
   const firstDataId = leaves.find((column) => !isFixed(column))?.id
   React.useLayoutEffect(() => {
-    if (!missingKey || phone) return
+    // Bars say nothing about the columns, so widths wait for the rows.
+    if (!missingKey || phone || waiting) return
     const next: Record<string, number> = {}
     // A table that fits its frame keeps the widths it was laid out at, to
     // the fraction, so its columns add up to the frame and it never scrolls
@@ -699,7 +739,7 @@ function DataTable<TData extends object>({
     // Measured from the layout, before paint: the documented use of a layout effect.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMeasured((old) => ({ ...old, ...next }))
-  }, [missingKey, table, phone, pinFirst, firstDataId, evenColumns, leaves])
+  }, [missingKey, table, phone, waiting, pinFirst, firstDataId, evenColumns, leaves])
 
   // When the frame's width changes (a docked aside dragged, the window
   // resized), measured widths are laid out again, so the columns share the
@@ -1131,6 +1171,53 @@ function DataTable<TData extends object>({
     )
   }
 
+  // A row on its way: a bar in each cell, at the end where the figures end;
+  // a column of controls stays empty but for the selection's box.
+  function renderBars(index: number) {
+    return (
+      <TableRow key={index} aria-hidden="true" data-slot="data-table-loading-row" className="hover:bg-transparent">
+        {leaves.map((column, at) => (
+          <TableCell key={column.id} className={cn("h-10 px-3 first:pl-4", at === leaves.length - 1 && "pr-4")}>
+            {isFixed(column) ? (
+              column.id === "select" && <Skeleton className="size-4" />
+            ) : (
+              <Skeleton
+                className={cn(
+                  "h-3",
+                  barWidths[(index * 2 + at) % barWidths.length],
+                  (column.columnDef.meta?.align === "end" || column.columnDef.meta?.numeric) && "ml-auto w-1/2"
+                )}
+              />
+            )}
+          </TableCell>
+        ))}
+        {fixed && <TableCell className="p-0" />}
+      </TableRow>
+    )
+  }
+
+  const failure = !failed ? null : error !== true ? (
+    <div role="alert">{error}</div>
+  ) : (
+    <ErrorState role="alert" className="py-8">
+      <ErrorStateHeader>
+        <ErrorStateMedia>
+          <TriangleAlertIcon />
+        </ErrorStateMedia>
+        <ErrorStateTitle>{labels.failed}</ErrorStateTitle>
+        <ErrorStateDescription>{labels.failedLine}</ErrorStateDescription>
+      </ErrorStateHeader>
+      {onRetry && (
+        <ErrorStateContent>
+          <Button variant="outline" busy={loading} onClick={onRetry}>
+            <RefreshCwIcon data-icon="inline-start" />
+            {labels.retry}
+          </Button>
+        </ErrorStateContent>
+      )}
+    </ErrorState>
+  )
+
   const menuColumnId = menu ?? menuLeaving
   const menuColumn = menuColumnId ? table.getColumn(menuColumnId) : undefined
   const shownFilters = filtering.filter((columnId) => leaves.some((column) => column.id === columnId))
@@ -1165,7 +1252,7 @@ function DataTable<TData extends object>({
         )}
         {(phone || unmeasured) && phoneRow && (
           <ItemGroup role="list" data-slot="data-table-list" className={cn("gap-0 overflow-hidden rounded-xl ring-1 ring-border [&>:first-child]:border-t-0", unmeasured && "md:hidden")}>
-            {sections && sections.length > 0
+            {!bare && sections && sections.length > 0
               ? sections.map(({ group, rows: groupRows }, index) => {
                   const isOpen = open.includes(group.id)
                   const listId = `${tableId}-list-${index}`
@@ -1201,9 +1288,20 @@ function DataTable<TData extends object>({
                     </React.Fragment>
                   )
                 })
-              : rows.length
+              : !bare
                 ? rows.map(phoneItem)
-                : empty}
+                : waiting
+                  ? Array.from({ length: loadingRows }, (_, index) => (
+                      <Item key={index} aria-hidden="true" className="rounded-none border-0 border-t border-border px-4">
+                        <ItemContent className="min-w-0 gap-2 py-0.75">
+                          <Skeleton className={cn("h-3", barWidths[index % barWidths.length])} />
+                          <Skeleton className="h-3 w-2/5" />
+                        </ItemContent>
+                      </Item>
+                    ))
+                  : failed
+                    ? failure
+                    : empty}
           </ItemGroup>
         )}
         <div
@@ -1213,7 +1311,9 @@ function DataTable<TData extends object>({
           className={cn(
             "relative rounded-xl ring-1 ring-border [&>[data-slot=table-container]]:rounded-[inherit] [&>[data-slot=table-container]]:[scrollbar-width:none] [&>[data-slot=table-container]::-webkit-scrollbar]:hidden",
             pinHead && "[&>[data-slot=table-container]]:max-h-(--size-table-pinned) [&>[data-slot=table-container]]:overflow-y-auto",
-            !rows.length && "@container",
+            bare && "@container",
+            "[&_tbody]:transition-opacity [&_tbody]:duration-quick [&_tbody]:ease-even",
+            loading && !bare && "[&_tbody]:opacity-60",
             unmeasured && "max-md:hidden",
             bodyClassName
           )}
@@ -1241,6 +1341,7 @@ function DataTable<TData extends object>({
           )}
           <Table
             ref={tableRef}
+            aria-busy={loading || undefined}
             style={fixed ? { tableLayout: "fixed", width: `max(100%, ${total}px)` } : undefined}
           >
             {fixed && (
@@ -1375,7 +1476,7 @@ function DataTable<TData extends object>({
                 </TableRow>
               )}
             </TableHeader>
-            {sections && sections.length > 0 ? (
+            {!bare && sections && sections.length > 0 ? (
               sections.map(({ group, rows: groupRows }, index) => {
                 const isOpen = open.includes(group.id)
                 const bodyId = `${tableId}-group-${index}`
@@ -1399,19 +1500,21 @@ function DataTable<TData extends object>({
               })
             ) : (
               <TableBody>
-                {rows.length ? (
+                {!bare ? (
                   rows.map((row) => renderRow(row))
+                ) : waiting ? (
+                  Array.from({ length: loadingRows }, (_, index) => renderBars(index))
                 ) : (
                   <TableRow className="hover:bg-transparent">
                     <TableCell colSpan={shownColumns} className="p-0 whitespace-normal">
                       {/* As wide as the frame and pinned to its start, so a table wider than a phone keeps its empty state in view. */}
-                      <div className="sticky left-0 w-[100cqw]">{empty}</div>
+                      <div className="sticky left-0 w-[100cqw]">{failed ? failure : empty}</div>
                     </TableCell>
                   </TableRow>
                 )}
               </TableBody>
             )}
-            {totals && totals.length > 0 && rows.length > 0 && renderTotals(totals)}
+            {totals && totals.length > 0 && !bare && renderTotals(totals)}
           </Table>
           {layout?.marker != null && (
             <span
@@ -1422,7 +1525,11 @@ function DataTable<TData extends object>({
             />
           )}
         </div>
-        {paged && <DataTablePagination table={table} />}
+        {/* With no rows to page through its place is kept, so nothing moves when they land. */}
+        {paged && <DataTablePagination table={table} className={waiting || failed ? "invisible" : undefined} />}
+        <span role="status" className="sr-only">
+          {loading ? labels.loading : ""}
+        </span>
       </div>
       {menuColumn && (
         <DropdownMenu

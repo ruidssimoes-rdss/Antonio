@@ -222,12 +222,8 @@
   "known": true,
   "examples": [
    {
-    "name": "Variants",
-    "code": "import { Badge } from \"@/components/ui/badge\"\n\n<Badge>Default</Badge>\n<Badge variant=\"secondary\">Secondary</Badge>\n<Badge variant=\"destructive\">Destructive</Badge>\n<Badge variant=\"outline\">Outline</Badge>"
-   },
-   {
-    "name": "Status: confirmed, pending, linked, cancelled, refunded",
-    "code": "import { Badge } from \"@/components/ui/badge\"\n\n<Badge look=\"status\" tone=\"success\">\n  Confirmed\n</Badge>\n<Badge look=\"status\" tone=\"warning\">\n  Pending\n</Badge>\n<Badge look=\"status\" tone=\"info\">\n  Linked\n</Badge>\n<Badge look=\"status\" tone=\"destructive\">\n  Cancelled\n</Badge>\n<Badge look=\"status\" tone=\"neutral\">\n  Refunded\n</Badge>"
+    "name": "All",
+    "code": "import { Badge } from \"@/components/ui/badge\"\n\n{/* Kinds */}\n<Badge>Default</Badge>\n<Badge variant=\"secondary\">Secondary</Badge>\n<Badge variant=\"destructive\">Destructive</Badge>\n<Badge variant=\"outline\">Outline</Badge>\n\n{/* Status */}\n<Badge look=\"status\" tone=\"success\">\n  Confirmed\n</Badge>\n<Badge look=\"status\" tone=\"warning\">\n  Pending\n</Badge>\n<Badge look=\"status\" tone=\"info\">\n  Linked\n</Badge>\n<Badge look=\"status\" tone=\"destructive\">\n  Cancelled\n</Badge>\n<Badge look=\"status\" tone=\"neutral\">\n  Refunded\n</Badge>"
    }
   ]
  },
@@ -328,8 +324,8 @@
   "known": true,
   "examples": [
    {
-    "name": "Example",
-    "code": "import { CheckIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\n\n<Button variant=\"destructive\">Cancel booking</Button>\n<Button variant=\"outline\">Save draft</Button>\n<Button>\n  <CheckIcon data-icon=\"inline-start\" />\n  Confirm\n</Button>"
+    "name": "All",
+    "code": "import { ArrowRightIcon, CheckIcon, EyeIcon, PlusIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\n\n{/* Kinds */}\n<Button>Primary</Button>\n<Button variant=\"secondary\">Secondary</Button>\n<Button variant=\"outline\">Outline</Button>\n<Button variant=\"ghost\">Ghost</Button>\n<Button variant=\"destructive\">Destructive</Button>\n<Button variant=\"link\">Link</Button>\n\n{/* Sizes */}\n<Button variant=\"outline\" size=\"xs\">Extra small</Button>\n<Button variant=\"outline\" size=\"sm\">Small</Button>\n<Button variant=\"outline\">Default</Button>\n<Button variant=\"outline\" size=\"lg\">Large</Button>\n<Button variant=\"outline\" size=\"xl\">Touch</Button>\n\n{/* Icons */}\n<Button>\n  <CheckIcon data-icon=\"inline-start\" />\n  Confirm\n</Button>\n<Button variant=\"outline\">\n  Next lesson\n  <ArrowRightIcon data-icon=\"inline-end\" />\n</Button>\n<Button size=\"icon\" aria-label=\"New booking\">\n  <PlusIcon />\n</Button>\n<Button variant=\"secondary\" size=\"icon\" aria-label=\"View, Secondary\">\n  <EyeIcon />\n</Button>\n<Button variant=\"outline\" size=\"icon\" aria-label=\"View, Outline\">\n  <EyeIcon />\n</Button>\n<Button variant=\"ghost\" size=\"icon\" aria-label=\"View, Ghost\">\n  <EyeIcon />\n</Button>\n\n{/* Working */}\n<Button busy>Save booking</Button>\n<Button variant=\"secondary\" busy>Send again</Button>\n<Button variant=\"outline\" busy>Try again</Button>\n<Button variant=\"destructive\" busy>Cancel booking</Button>\n<Button variant=\"outline\" size=\"icon\" busy aria-label=\"View, working\">\n  <EyeIcon />\n</Button>\n\n{/* Disabled */}\n<Button disabled>Primary</Button>\n<Button variant=\"secondary\" disabled>Secondary</Button>\n<Button variant=\"outline\" disabled>Outline</Button>\n<Button variant=\"ghost\" disabled>Ghost</Button>\n<Button variant=\"destructive\" disabled>Destructive</Button>"
    },
    {
     "name": "Primary",
@@ -352,16 +348,12 @@
     "code": "import { Button } from \"@/components/ui/button\"\n\n<Button variant=\"destructive\" size=\"xs\">Extra small</Button>\n<Button variant=\"destructive\" size=\"sm\">Small</Button>\n<Button variant=\"destructive\">Default</Button>\n<Button variant=\"destructive\" size=\"lg\">Large</Button>"
    },
    {
+    "name": "Working",
+    "code": "\n\n<SaveBooking />"
+   },
+   {
     "name": "Chip",
     "code": "import { ChevronDownIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\n\n<Button variant=\"chip\" aria-haspopup=\"listbox\">\n  Board hire\n  <ChevronDownIcon data-icon=\"inline-end\" />\n</Button>\n<Button variant=\"chip\" empty aria-haspopup=\"listbox\">\n  Add an extra\n  <ChevronDownIcon data-icon=\"inline-end\" />\n</Button>\n<Button variant=\"chip\" attention aria-haspopup=\"listbox\">\n  Choose a school\n  <ChevronDownIcon data-icon=\"inline-end\" />\n</Button>"
-   },
-   {
-    "name": "Icon only",
-    "code": "import { EyeIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\n\n<Button size=\"icon\" aria-label=\"View, Primary\">\n  <EyeIcon />\n</Button>\n<Button variant=\"secondary\" size=\"icon\" aria-label=\"View, Secondary\">\n  <EyeIcon />\n</Button>\n<Button variant=\"outline\" size=\"icon\" aria-label=\"View, Outline\">\n  <EyeIcon />\n</Button>\n<Button variant=\"ghost\" size=\"icon\" aria-label=\"View, Ghost\">\n  <EyeIcon />\n</Button>\n<Button variant=\"destructive\" size=\"icon\" aria-label=\"View, Destructive\">\n  <EyeIcon />\n</Button>"
-   },
-   {
-    "name": "Disabled",
-    "code": "import { Button } from \"@/components/ui/button\"\n\n<Button disabled>Primary</Button>\n<Button variant=\"secondary\" disabled>Secondary</Button>\n<Button variant=\"outline\" disabled>Outline</Button>\n<Button variant=\"ghost\" disabled>Ghost</Button>\n<Button variant=\"destructive\" disabled>Destructive</Button>"
    }
   ]
  },
@@ -542,8 +534,8 @@
   "known": true,
   "examples": [
    {
-    "name": "Off, on, disabled",
-    "code": "import { Checkbox } from \"@/components/ui/checkbox\"\n\n<Checkbox aria-label=\"Off\" />\n<Checkbox aria-label=\"On\" defaultChecked />\n<Checkbox aria-label=\"Disabled, off\" disabled />\n<Checkbox aria-label=\"Disabled, on\" defaultChecked disabled />"
+    "name": "All",
+    "code": "import { Checkbox } from \"@/components/ui/checkbox\"\n\n{/* States */}\n<Checkbox aria-label=\"Off\" />\n<Checkbox aria-label=\"On\" defaultChecked />\n<Checkbox aria-label=\"Some\" indeterminate />\n\n{/* Invalid */}\n<Checkbox aria-label=\"Needed\" aria-invalid=\"true\" />\n\n{/* Disabled */}\n<Checkbox aria-label=\"Disabled, off\" disabled />\n<Checkbox aria-label=\"Disabled, on\" defaultChecked disabled />"
    },
    {
     "name": "With a label",
@@ -764,6 +756,14 @@
    {
     "name": "Totals under the rows",
     "code": "import { DataTable } from \"@/components/ui/data-table\"\n\n<DataTable\n  columns={columns}\n  data={weekBookings}\n  getRowId={(booking) => booking.id}\n  toolbar=\"none\"\n  pagination={false}\n  totals={weekTotals}\n  className=\"w-240 max-w-full\"\n/>"
+   },
+   {
+    "name": "Loading",
+    "code": "import { DataTable } from \"@/components/ui/data-table\"\n\n<DataTable columns={columns} data={[]} toolbar=\"none\" pagination={false} loading className=\"w-240 max-w-full\" />"
+   },
+   {
+    "name": "Did not load",
+    "code": "\n\n<BookingsRetry columns={columns} />"
    },
    {
     "name": "Empty",
@@ -1143,8 +1143,8 @@
   "known": true,
   "examples": [
    {
-    "name": "Default",
-    "code": "import { Input } from \"@/components/ui/input\"\n\n<Input aria-label=\"Token name\" placeholder=\"sea/button-hover\" className=\"w-80\" />\n<Input aria-label=\"Token value\" defaultValue=\"#1F6F8B\" className=\"w-80\" />"
+    "name": "All",
+    "code": "import { SearchIcon } from \"@/components/icons\"\nimport { Input } from \"@/components/ui/input\"\nimport { InputGroup, InputGroupAddon, InputGroupInput } from \"@/components/ui/input-group\"\n\n{/* Kinds */}\n<Input aria-label=\"Student\" placeholder=\"Student name\" className=\"w-50\" />\n<Input aria-label=\"Student, filled\" defaultValue=\"Marta Silva\" className=\"w-50\" />\n<InputGroup className=\"w-50\">\n  <InputGroupAddon>\n    <SearchIcon />\n  </InputGroupAddon>\n  <InputGroupInput aria-label=\"Search students\" placeholder=\"Search students\" />\n</InputGroup>\n\n{/* States */}\n<Input aria-label=\"Phone, invalid\" defaultValue=\"912 34\" aria-invalid=\"true\" className=\"w-50\" />\n<Input aria-label=\"Booking ref, read only\" defaultValue=\"MR-2041\" readOnly className=\"w-50\" />\n<Input aria-label=\"Student, disabled\" defaultValue=\"Marta Silva\" disabled className=\"w-50\" />"
    },
    {
     "name": "With a label",
@@ -1157,14 +1157,6 @@
    {
     "name": "With a button",
     "code": "import { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\n\n<div className=\"flex w-80 gap-2\">\n  <Input aria-label=\"Release tag\" placeholder=\"Maré 2.4\" />\n  <Button>Tag</Button>\n</div>"
-   },
-   {
-    "name": "Disabled",
-    "code": "import { Input } from \"@/components/ui/input\"\n\n<Input aria-label=\"Token name, disabled\" defaultValue=\"sea/button-hover\" className=\"w-80\" disabled />"
-   },
-   {
-    "name": "Invalid",
-    "code": "import { Input } from \"@/components/ui/input\"\n\n<Input aria-label=\"Token value, invalid\" defaultValue=\"#1F6F8\" aria-invalid=\"true\" className=\"w-80\" />"
    }
   ]
  },
@@ -1786,7 +1778,7 @@
   "examples": [
    {
     "name": "Every state, large",
-    "code": "import { Pulse, pulseLabels, pulseStates, type PulseState } from \"@/components/ui/pulse\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\n\n<div className=\"flex max-w-full min-w-0 flex-col items-center gap-6\">\n  <Pulse state={state} size={160} />\n  {/* On a phone the five states scroll in their own row. */}\n  <div className=\"max-w-full overflow-x-auto\">\n    <SegmentedControl size=\"sm\" aria-label=\"State\" value={state} onValueChange={(value) => value && setState(value as PulseState)}>\n      {pulseStates.map((name) => (\n        <SegmentedControlItem key={name} value={name}>\n          {name === \"error\" ? \"Error\" : pulseLabels[name]}\n        </SegmentedControlItem>\n      ))}\n    </SegmentedControl>\n  </div>\n</div>"
+    "code": "import { Pulse, pulseLabels, pulseStates, type PulseState } from \"@/components/ui/pulse\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\n\n<div className=\"flex max-w-full min-w-0 flex-col items-center gap-6\">\n  <Pulse state={state} size={160} />\n  {/* On a phone the five states scroll in their own row. */}\n  <div className=\"max-w-full overflow-x-auto overflow-y-hidden\">\n    <SegmentedControl size=\"sm\" aria-label=\"State\" value={state} onValueChange={(value) => value && setState(value as PulseState)}>\n      {pulseStates.map((name) => (\n        <SegmentedControlItem key={name} value={name}>\n          {name === \"error\" ? \"Error\" : pulseLabels[name]}\n        </SegmentedControlItem>\n      ))}\n    </SegmentedControl>\n  </div>\n</div>"
    },
    {
     "name": "Pressable: press it",
@@ -2054,12 +2046,12 @@
   "known": true,
   "examples": [
    {
-    "name": "With a label",
-    "code": "import { Field, FieldLabel } from \"@/components/ui/field\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\n\n<Field className=\"w-80\">\n  <FieldLabel htmlFor=\"select-mode\">School</FieldLabel>\n  <Select defaultValue=\"Ericeira\">\n    <SelectTrigger id=\"select-mode\" className=\"w-full\">\n      <SelectValue />\n    </SelectTrigger>\n    <SelectContent>\n      {modes.map((mode) => (\n        <SelectItem key={mode} value={mode}>\n          {mode}\n        </SelectItem>\n      ))}\n    </SelectContent>\n  </Select>\n</Field>"
+    "name": "All",
+    "code": "import { MapPinIcon } from \"@/components/icons\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\n\n{/* Kinds */}\n<Select defaultValue=\"Ericeira\">\n  <SelectTrigger aria-label=\"School\" className=\"w-50\">\n    <SelectValue />\n  </SelectTrigger>\n  <SelectContent>\n    {modes.map((mode) => (\n      <SelectItem key={mode} value={mode}>\n        {mode}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>\n<Select>\n  <SelectTrigger aria-label=\"School, none chosen\" className=\"w-50\">\n    <SelectValue placeholder=\"Choose a school\" />\n  </SelectTrigger>\n  <SelectContent>\n    {modes.map((mode) => (\n      <SelectItem key={mode} value={mode}>\n        {mode}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>\n<Select defaultValue=\"Nazaré\">\n  <SelectTrigger aria-label=\"School, with an icon\" className=\"w-50\">\n    <MapPinIcon />\n    <SelectValue />\n  </SelectTrigger>\n  <SelectContent>\n    {modes.map((mode) => (\n      <SelectItem key={mode} value={mode}>\n        {mode}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>\n\n{/* Sizes */}\n<Select defaultValue=\"Ericeira\">\n  <SelectTrigger aria-label=\"School, small\" size=\"sm\" className=\"w-50\">\n    <SelectValue />\n  </SelectTrigger>\n  <SelectContent>\n    {modes.map((mode) => (\n      <SelectItem key={mode} value={mode}>\n        {mode}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>\n<Select defaultValue=\"Ericeira\">\n  <SelectTrigger aria-label=\"School, default size\" className=\"w-50\">\n    <SelectValue />\n  </SelectTrigger>\n  <SelectContent>\n    {modes.map((mode) => (\n      <SelectItem key={mode} value={mode}>\n        {mode}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>\n\n{/* States */}\n<Select>\n  <SelectTrigger aria-label=\"School, needed\" aria-invalid=\"true\" className=\"w-50\">\n    <SelectValue placeholder=\"Choose a school\" />\n  </SelectTrigger>\n  <SelectContent>\n    {modes.map((mode) => (\n      <SelectItem key={mode} value={mode}>\n        {mode}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>\n<Select defaultValue=\"Sagres\" readOnly>\n  <SelectTrigger aria-label=\"School, read only\" className=\"w-50\">\n    <SelectValue />\n  </SelectTrigger>\n  <SelectContent>\n    {modes.map((mode) => (\n      <SelectItem key={mode} value={mode}>\n        {mode}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>\n<Select defaultValue=\"Ericeira\" disabled>\n  <SelectTrigger aria-label=\"School, disabled\" className=\"w-50\">\n    <SelectValue />\n  </SelectTrigger>\n  <SelectContent>\n    {modes.map((mode) => (\n      <SelectItem key={mode} value={mode}>\n        {mode}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>"
    },
    {
-    "name": "Plain and disabled",
-    "code": "import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\n\n<Select defaultValue=\"Ericeira\">\n  <SelectTrigger aria-label=\"School\" className=\"w-80\">\n    <SelectValue />\n  </SelectTrigger>\n  <SelectContent>\n    {modes.map((mode) => (\n      <SelectItem key={mode} value={mode}>\n        {mode}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>\n<Select defaultValue=\"Ericeira\" disabled>\n  <SelectTrigger aria-label=\"School, disabled\" className=\"w-80\">\n    <SelectValue />\n  </SelectTrigger>\n  <SelectContent>\n    {modes.map((mode) => (\n      <SelectItem key={mode} value={mode}>\n        {mode}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>"
+    "name": "With a label",
+    "code": "import { Field, FieldLabel } from \"@/components/ui/field\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\n\n<Field className=\"w-80\">\n  <FieldLabel htmlFor=\"select-mode\">School</FieldLabel>\n  <Select defaultValue=\"Ericeira\">\n    <SelectTrigger id=\"select-mode\" className=\"w-full\">\n      <SelectValue />\n    </SelectTrigger>\n    <SelectContent>\n      {modes.map((mode) => (\n        <SelectItem key={mode} value={mode}>\n          {mode}\n        </SelectItem>\n      ))}\n    </SelectContent>\n  </Select>\n</Field>"
    }
   ]
  },
@@ -2332,8 +2324,8 @@
   "known": true,
   "examples": [
    {
-    "name": "Off, on, disabled",
-    "code": "import { Switch } from \"@/components/ui/switch\"\n\n<Switch aria-label=\"Off\" />\n<Switch aria-label=\"On\" defaultChecked />\n<Switch aria-label=\"Disabled, off\" disabled />\n<Switch aria-label=\"Disabled, on\" defaultChecked disabled />"
+    "name": "All",
+    "code": "import { Switch } from \"@/components/ui/switch\"\n\n{/* States */}\n<Switch aria-label=\"Off\" />\n<Switch aria-label=\"On\" defaultChecked />\n\n{/* Sizes */}\n<Switch aria-label=\"Small\" size=\"sm\" defaultChecked />\n<Switch aria-label=\"Default size\" defaultChecked />\n\n{/* Disabled */}\n<Switch aria-label=\"Disabled, off\" disabled />\n<Switch aria-label=\"Disabled, on\" defaultChecked disabled />"
    },
    {
     "name": "With a label",
@@ -2533,24 +2525,12 @@
   "known": true,
   "examples": [
    {
-    "name": "Default",
-    "code": "import { BoldIcon, ItalicIcon } from \"@/components/icons\"\nimport { UnderlineIcon } from \"@/components/site-icons\"\nimport { Toggle } from \"@/components/ui/toggle\"\n\n<Toggle aria-label=\"Bold\" defaultPressed>\n  <BoldIcon />\n</Toggle>\n<Toggle aria-label=\"Italic\">\n  <ItalicIcon />\n</Toggle>\n<Toggle aria-label=\"Underline\">\n  <UnderlineIcon />\n</Toggle>"
-   },
-   {
-    "name": "Outline",
-    "code": "import { BoldIcon, ItalicIcon } from \"@/components/icons\"\nimport { Toggle } from \"@/components/ui/toggle\"\n\n<Toggle variant=\"outline\">\n  <ItalicIcon />\n  Italic\n</Toggle>\n<Toggle variant=\"outline\" defaultPressed>\n  <BoldIcon />\n  Bold\n</Toggle>"
-   },
-   {
-    "name": "Sizes",
-    "code": "import { Toggle } from \"@/components/ui/toggle\"\n\n{toggleSizes.map(({ size, name }) => (\n  <Toggle key={size} variant=\"outline\" size={size}>\n    {name}\n  </Toggle>\n))}"
+    "name": "All",
+    "code": "import { BoldIcon, ItalicIcon } from \"@/components/icons\"\nimport { UnderlineIcon } from \"@/components/site-icons\"\nimport { Toggle } from \"@/components/ui/toggle\"\n\n{/* Kinds */}\n<Toggle aria-label=\"Bold\" defaultPressed>\n  <BoldIcon />\n</Toggle>\n<Toggle aria-label=\"Italic\">\n  <ItalicIcon />\n</Toggle>\n<Toggle aria-label=\"Underline\">\n  <UnderlineIcon />\n</Toggle>\n<Toggle variant=\"outline\" defaultPressed>\n  <BoldIcon />\n  Bold\n</Toggle>\n<Toggle variant=\"outline\">\n  <ItalicIcon />\n  Italic\n</Toggle>\n\n{/* Sizes */}\n<Toggle variant=\"outline\" size=\"sm\">Small</Toggle>\n<Toggle variant=\"outline\">Default</Toggle>\n<Toggle variant=\"outline\" size=\"lg\">Large</Toggle>\n\n{/* Disabled */}\n<Toggle disabled>Tide alerts</Toggle>\n<Toggle defaultPressed disabled>Tide alerts</Toggle>\n<Toggle variant=\"outline\" disabled>Tide alerts</Toggle>"
    },
    {
     "name": "With icon and text",
     "code": "import { BookmarkIcon } from \"@/components/icons\"\nimport { Toggle } from \"@/components/ui/toggle\"\n\n<Toggle defaultPressed>\n  <BookmarkIcon />\n  Save the spot\n</Toggle>\n<Toggle variant=\"outline\">\n  <BookmarkIcon />\n  Save the spot\n</Toggle>"
-   },
-   {
-    "name": "Disabled",
-    "code": "import { Toggle } from \"@/components/ui/toggle\"\n\n<Toggle disabled>Tide alerts</Toggle>\n<Toggle variant=\"outline\" disabled>\n  Tide alerts\n</Toggle>"
    }
   ]
  },
@@ -2592,7 +2572,7 @@
   "examples": [
    {
     "name": "Formatting, one Tab stop",
-    "code": "import { BoldIcon, ChevronDownIcon, ItalicIcon, LinkIcon } from \"@/components/icons\"\nimport { AlignCenterIcon, AlignLeftIcon, AlignRightIcon, CodeIcon, UnderlineIcon } from \"@/components/site-icons\"\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from \"@/components/ui/dropdown-menu\"\nimport { ToggleGroup, ToggleGroupItem } from \"@/components/ui/toggle-group\"\nimport { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from \"@/components/ui/toolbar\"\n\n<Toolbar aria-label=\"Text formatting\" className=\"max-w-full overflow-x-auto *:shrink-0\">\n  <DropdownMenu>\n    <DropdownMenuTrigger render={<ToolbarButton aria-label={`Text style, ${textStyle}`} />}>\n      {textStyle}\n      <ChevronDownIcon data-icon=\"inline-end\" />\n    </DropdownMenuTrigger>\n    <DropdownMenuContent className=\"w-40\">\n      <DropdownMenuRadioGroup value={textStyle} onValueChange={(value) => typeof value === \"string\" && setTextStyle(value)}>\n        {textStyles.map((name) => (\n          <DropdownMenuRadioItem key={name} value={name} closeOnClick>\n            {name}\n          </DropdownMenuRadioItem>\n        ))}\n      </DropdownMenuRadioGroup>\n    </DropdownMenuContent>\n  </DropdownMenu>\n  <ToolbarSeparator />\n  <ToggleGroup multiple aria-label=\"Style\" defaultValue={[\"bold\"]}>\n    <ToolbarButton render={<ToggleGroupItem value=\"bold\" aria-label=\"Bold\" />}>\n      <BoldIcon />\n    </ToolbarButton>\n    <ToolbarButton render={<ToggleGroupItem value=\"italic\" aria-label=\"Italic\" />}>\n      <ItalicIcon />\n    </ToolbarButton>\n    <ToolbarButton render={<ToggleGroupItem value=\"underline\" aria-label=\"Underline\" />}>\n      <UnderlineIcon />\n    </ToolbarButton>\n  </ToggleGroup>\n  <ToolbarSeparator />\n  <ToggleGroup aria-label=\"Alignment\" defaultValue={[\"left\"]}>\n    <ToolbarButton render={<ToggleGroupItem value=\"left\" aria-label=\"Align left\" />}>\n      <AlignLeftIcon />\n    </ToolbarButton>\n    <ToolbarButton render={<ToggleGroupItem value=\"center\" aria-label=\"Align centre\" />}>\n      <AlignCenterIcon />\n    </ToolbarButton>\n    <ToolbarButton render={<ToggleGroupItem value=\"right\" aria-label=\"Align right\" />}>\n      <AlignRightIcon />\n    </ToolbarButton>\n  </ToggleGroup>\n  <ToolbarSeparator />\n  <ToolbarGroup aria-label=\"Insert\">\n    <ToolbarButton size=\"icon\" aria-label=\"Add link\">\n      <LinkIcon />\n    </ToolbarButton>\n    <ToolbarButton size=\"icon\" aria-label=\"Code\">\n      <CodeIcon />\n    </ToolbarButton>\n  </ToolbarGroup>\n</Toolbar>"
+    "code": "import { BoldIcon, ChevronDownIcon, ItalicIcon, LinkIcon } from \"@/components/icons\"\nimport { AlignCenterIcon, AlignLeftIcon, AlignRightIcon, CodeIcon, UnderlineIcon } from \"@/components/site-icons\"\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from \"@/components/ui/dropdown-menu\"\nimport { ToggleGroup, ToggleGroupItem } from \"@/components/ui/toggle-group\"\nimport { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from \"@/components/ui/toolbar\"\n\n<Toolbar aria-label=\"Text formatting\" className=\"max-w-full overflow-x-auto overflow-y-hidden *:shrink-0\">\n  <DropdownMenu>\n    <DropdownMenuTrigger render={<ToolbarButton aria-label={`Text style, ${textStyle}`} />}>\n      {textStyle}\n      <ChevronDownIcon data-icon=\"inline-end\" />\n    </DropdownMenuTrigger>\n    <DropdownMenuContent className=\"w-40\">\n      <DropdownMenuRadioGroup value={textStyle} onValueChange={(value) => typeof value === \"string\" && setTextStyle(value)}>\n        {textStyles.map((name) => (\n          <DropdownMenuRadioItem key={name} value={name} closeOnClick>\n            {name}\n          </DropdownMenuRadioItem>\n        ))}\n      </DropdownMenuRadioGroup>\n    </DropdownMenuContent>\n  </DropdownMenu>\n  <ToolbarSeparator />\n  <ToggleGroup multiple aria-label=\"Style\" defaultValue={[\"bold\"]}>\n    <ToolbarButton render={<ToggleGroupItem value=\"bold\" aria-label=\"Bold\" />}>\n      <BoldIcon />\n    </ToolbarButton>\n    <ToolbarButton render={<ToggleGroupItem value=\"italic\" aria-label=\"Italic\" />}>\n      <ItalicIcon />\n    </ToolbarButton>\n    <ToolbarButton render={<ToggleGroupItem value=\"underline\" aria-label=\"Underline\" />}>\n      <UnderlineIcon />\n    </ToolbarButton>\n  </ToggleGroup>\n  <ToolbarSeparator />\n  <ToggleGroup aria-label=\"Alignment\" defaultValue={[\"left\"]}>\n    <ToolbarButton render={<ToggleGroupItem value=\"left\" aria-label=\"Align left\" />}>\n      <AlignLeftIcon />\n    </ToolbarButton>\n    <ToolbarButton render={<ToggleGroupItem value=\"center\" aria-label=\"Align centre\" />}>\n      <AlignCenterIcon />\n    </ToolbarButton>\n    <ToolbarButton render={<ToggleGroupItem value=\"right\" aria-label=\"Align right\" />}>\n      <AlignRightIcon />\n    </ToolbarButton>\n  </ToggleGroup>\n  <ToolbarSeparator />\n  <ToolbarGroup aria-label=\"Insert\">\n    <ToolbarButton size=\"icon\" aria-label=\"Add link\">\n      <LinkIcon />\n    </ToolbarButton>\n    <ToolbarButton size=\"icon\" aria-label=\"Code\">\n      <CodeIcon />\n    </ToolbarButton>\n  </ToolbarGroup>\n</Toolbar>"
    },
    {
     "name": "Dock, grows under the pointer",

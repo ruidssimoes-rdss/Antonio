@@ -81,8 +81,8 @@ function DatePickerTrigger({
       aria-invalid={invalid || undefined}
       data-slot="date-picker-trigger"
       className={cn(
-        "flex w-full min-w-0 items-center gap-2 rounded-lg border border-input bg-transparent text-left text-sm transition-colors outline-none disabled:pointer-events-none disabled:opacity-50 data-popup-open:border-field-focus data-popup-open:ring-3 data-popup-open:ring-halo aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:aria-invalid:ring-destructive/40 [&_svg]:shrink-0 [&_svg]:text-muted-foreground",
-        label ? "h-auto flex-col items-stretch gap-2.5 p-2.5" : "h-7 px-2.5",
+        "flex w-full min-w-0 items-center gap-2 rounded-lg border border-input bg-transparent text-left text-sm max-md:pointer-coarse:text-base transition-colors outline-none disabled:pointer-events-none disabled:opacity-50 data-popup-open:border-field-focus data-popup-open:ring-3 data-popup-open:ring-halo aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:aria-invalid:ring-destructive/40 [&_svg]:shrink-0 [&_svg]:text-muted-foreground",
+        label ? "h-auto flex-col items-stretch gap-2.5 p-2.5" : "h-(--size-control) px-2.5",
         className
       )}
     >

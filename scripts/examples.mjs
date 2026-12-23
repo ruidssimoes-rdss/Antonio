@@ -18,6 +18,18 @@ function dedent(text) {
   return lines.map((line) => line.slice(edge)).join("\n")
 }
 
+// A board (demos/board.tsx) is the page's own frame: what is handed over is
+// what stands in it, each group's name a comment above it.
+function unframed(text) {
+  if (!text.includes("<Board>")) return text
+  return text
+    .replace(/^ *<\/?Board>\n?/gm, "")
+    .split(/^ *<BoardGroup name="([^"]*)">\n/m)
+    .slice(1)
+    .reduce((parts, each, index, all) => (index % 2 ? parts : [...parts, `{/* ${each} */}\n${dedent(all[index + 1].replace(/^ *<\/BoardGroup>\n?/m, ""))}`]), [])
+    .join("\n\n")
+}
+
 // Every demo file: its imports, and its own functions by name.
 const files = new Map()
 for (const name of readdirSync(dir).filter((file) => file.endsWith(".tsx"))) {
@@ -64,7 +76,7 @@ function examplesOf(name, demo) {
         const label = node.openingElement.attributes.properties.find((each) => ts.isJsxAttribute(each) && each.name.getText() === "label")
         const value = label?.initializer && ts.isStringLiteral(label.initializer) ? label.initializer.text : null
         if (value === null) known = false
-        const body = dedent(text.slice(node.openingElement.end, node.closingElement.pos))
+        const body = dedent(unframed(text.slice(node.openingElement.end, node.closingElement.pos)))
         examples.push({ name: value?.replace(/^[A-Z] (?=[A-Z])/, "") ?? "", code: `${importsFor(body)}\n\n${body}` })
         return
       }

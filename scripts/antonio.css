@@ -333,6 +333,13 @@
      Attachment share these two heights. */
   --size-row: 28px;
   --size-row-lg: 32px;
+  /* Controls: a button, a select or a field, and the roomier button (lg).
+     Under a finger they and the rows above are 44 (the touch block, further
+     down). A control with a height of its own (h-6) keeps it. */
+  --size-control: 28px;
+  --size-control-lg: 32px;
+  /* A button's words under a finger: 15 there, 13 with a mouse. */
+  --size-control-text: 13px;
   /* Data Table pinHead: the most a table's own frame takes before its rows scroll inside it (the window less the top row and controls). */
   --size-table-pinned: calc(100dvh - 9rem);
   /* A wide window (1680px), for container queries: App Shell's compact gutter is 24 below it and 40 from it (@wide/app-shell). */
@@ -648,6 +655,42 @@
    display weight, as display type does. */
 [data-shape="wide"] [data-slot="page-header-title"][data-size="heading"] {
   font-weight: var(--weight-display);
+}
+
+/* Touch: where the main pointer is a finger, controls and the rows of a
+   menu or a list are 44 tall. A picture of a screen (inert) is not there to
+   be touched, so it keeps the sizes it was drawn at. */
+@media (pointer: coarse) {
+  :root {
+    --size-row: 44px;
+    --size-row-lg: 44px;
+    --size-control: 44px;
+    --size-control-lg: 44px;
+    --size-control-text: 15px;
+  }
+
+  [inert] {
+    --size-row: 28px;
+    --size-row-lg: 32px;
+    --size-control: 28px;
+    --size-control-lg: 32px;
+    --size-control-text: 13px;
+  }
+}
+
+/* A small control that stays small under a finger (an icon button in a bar,
+   a tab) answers in an unseen area around it: 44 tall, at least 32 wide, so
+   neighbours never answer for each other.
+   The control itself is positioned (relative). */
+@utility touch-target {
+  @media (pointer: coarse) {
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block: min(0px, (100% - 44px) / 2);
+      inset-inline: min(0px, (100% - 32px) / 2);
+    }
+  }
 }
 
 :root,

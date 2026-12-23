@@ -886,7 +886,7 @@ import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/d
     name: "Button",
     group: "Actions",
     icon: ButtonIcon,
-    description: "Starts an action. Five kinds, four sizes (20px to 32px), a chip and an icon only form.",
+    description: "Starts an action. Five kinds, four sizes (20px to 32px), a chip, an icon only form and a working state.",
     Demo: ButtonDemo,
     code: `import { EyeIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
@@ -901,6 +901,8 @@ import { Button } from "@/components/ui/button"
       "Secondary or Outline for everything else, like Cancel.",
       "Ghost inside rows, title pills and toolbars, where a fill would be loud.",
       "Destructive only for actions that delete or cannot be undone.",
+      "`busy` while what it started is running: dots at the same width, focus kept, more presses and submits ignored. Keep the label as it was, never a second one like Saving.",
+      "Under a finger it is 44px tall. The small sizes and icon buttons keep their size and answer in a 44px area.",
     ],
   },
   {
@@ -1530,6 +1532,10 @@ const columns = helper.columns([
   empty={<Empty>{/* No booking matches */}</Empty>}
 />
 
+// While the first rows load, and when they fail to: Try again works while
+// loading is set.
+<DataTable columns={columns} data={rows} loading={loading} error={failed} onRetry={load} />
+
 // A small icon for each column's kind in the header row.
 <DataTable columns={columns} data={bookings} headerIcons />
 
@@ -1727,6 +1733,7 @@ import {
       "A task of a few fields that should not leave the page.",
       "Confirming something that cannot be undone: use Alert Dialog.",
       "Not for long forms or reading. Those get their own page.",
+      "Under 640px it comes up from the bottom edge, where a thumb reaches. `phone=\"center\"` keeps it in the middle.",
     ],
   },
   {

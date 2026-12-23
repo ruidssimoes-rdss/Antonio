@@ -209,6 +209,13 @@
    "name": "AlertDialogContent",
    "props": [
     {
+     "name": "phone",
+     "type": "\"sheet\" | \"center\"",
+     "required": false,
+     "description": "Under 640px: \"sheet\" comes up from the bottom edge, \"center\" keeps the box in the window.",
+     "default": "\"sheet\""
+    },
+    {
      "name": "size",
      "type": "\"default\" | \"sm\"",
      "required": false,
@@ -1207,6 +1214,13 @@
      "type": "boolean",
      "required": false,
      "description": ""
+    },
+    {
+     "name": "busy",
+     "type": "boolean",
+     "required": false,
+     "description": "Working on what it was pressed for: dots take the label's place at the same width, more presses and submits do nothing, and focus stays where it is.",
+     "default": "false"
     }
    ],
    "also": "ButtonPrimitive.Props"
@@ -2769,6 +2783,32 @@
      "default": "false"
     },
     {
+     "name": "loading",
+     "type": "boolean",
+     "required": false,
+     "description": "The rows are on their way.",
+     "default": "false"
+    },
+    {
+     "name": "loadingRows",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "5"
+    },
+    {
+     "name": "error",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The rows did not come: the message takes their place, true for the table's own words (labels.failed, labels.failedLine), or an Error State of the app's."
+    },
+    {
+     "name": "onRetry",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
      "name": "labels",
      "type": "Partial<DataTableLabels>",
      "required": false,
@@ -3108,6 +3148,13 @@
   {
    "name": "DialogContent",
    "props": [
+    {
+     "name": "phone",
+     "type": "\"sheet\" | \"center\"",
+     "required": false,
+     "description": "Under 640px: \"sheet\" comes up from the bottom edge, \"center\" keeps the box in the window, for one that is placed by hand (Command).",
+     "default": "\"sheet\""
+    },
     {
      "name": "showCloseButton",
      "type": "boolean",

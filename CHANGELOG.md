@@ -2,6 +2,21 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 4.10.0
+
+23 December 2026
+
+### New
+
+- **Theme**: `--size-control` (`28px`) and `--size-control-lg` (`32px`), the height of buttons, selects and fields, `--size-control-text` (`13px`), the words in a button, and `touch-target`, which gives a small control a `44px` area under a finger.
+
+### Updated
+
+- **Button**: `busy` shows it is working. Dots take the label's place at the same width, focus stays, and more presses and submits do nothing.
+- **Data Table**: `loading` stands grey bars in for the first rows and dims the rows already there. `error` shows what went wrong in the rows' place, and `onRetry` adds Try again, which works while `loading` is set. The words are in `labels`.
+- **Dialog and Alert Dialog**: under `640px` they come up from the bottom edge at full width. `phone="center"` keeps them in the middle.
+- **Touch**: under a finger, buttons, selects, fields and the rows of menus and lists are `44px` tall. Small buttons, plain icon buttons, tabs and toggles look the same and answer in a `44px` area. A control with a height of its own keeps it, and nothing changes for a mouse.
+
 ## 4.9.0
 
 23 December 2026

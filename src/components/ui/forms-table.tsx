@@ -79,7 +79,7 @@ function FormsTable({
       </div>
       <div className="flex flex-col gap-4 @min-[35rem]:hidden">
         {/* Up to four sets share the width; more scroll sideways at their own width. */}
-        <div className="overflow-x-auto [scrollbar-width:none]">
+        <div className="overflow-x-auto overflow-y-hidden [scrollbar-width:none]">
           <SegmentedControl
             value={shown}
             onValueChange={setShown}

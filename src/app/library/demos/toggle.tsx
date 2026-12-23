@@ -4,45 +4,45 @@ import { UnderlineIcon } from "@/components/site-icons"
 
 import { Toggle } from "@/components/ui/toggle"
 
+import { Board, BoardGroup } from "./board"
 import { Row } from "./row"
-
-const toggleSizes = [
-  { size: "sm", name: "Small" },
-  { size: "default", name: "Default" },
-  { size: "lg", name: "Large" },
-] as const
 
 function ToggleDemo() {
   return (
     <>
-    <Row label="Default">
-      <Toggle aria-label="Bold" defaultPressed>
-        <BoldIcon />
-      </Toggle>
-      <Toggle aria-label="Italic">
-        <ItalicIcon />
-      </Toggle>
-      <Toggle aria-label="Underline">
-        <UnderlineIcon />
-      </Toggle>
-    </Row>
-    <Row label="Outline">
-      <Toggle variant="outline">
-        <ItalicIcon />
-        Italic
-      </Toggle>
-      <Toggle variant="outline" defaultPressed>
-        <BoldIcon />
-        Bold
-      </Toggle>
-    </Row>
-    <Row label="Sizes">
-      {toggleSizes.map(({ size, name }) => (
-        <Toggle key={size} variant="outline" size={size}>
-          {name}
-        </Toggle>
-      ))}
-    </Row>
+      <Row label="All">
+        <Board>
+          <BoardGroup name="Kinds">
+            <Toggle aria-label="Bold" defaultPressed>
+              <BoldIcon />
+            </Toggle>
+            <Toggle aria-label="Italic">
+              <ItalicIcon />
+            </Toggle>
+            <Toggle aria-label="Underline">
+              <UnderlineIcon />
+            </Toggle>
+            <Toggle variant="outline" defaultPressed>
+              <BoldIcon />
+              Bold
+            </Toggle>
+            <Toggle variant="outline">
+              <ItalicIcon />
+              Italic
+            </Toggle>
+          </BoardGroup>
+          <BoardGroup name="Sizes">
+            <Toggle variant="outline" size="sm">Small</Toggle>
+            <Toggle variant="outline">Default</Toggle>
+            <Toggle variant="outline" size="lg">Large</Toggle>
+          </BoardGroup>
+          <BoardGroup name="Disabled">
+            <Toggle disabled>Tide alerts</Toggle>
+            <Toggle defaultPressed disabled>Tide alerts</Toggle>
+            <Toggle variant="outline" disabled>Tide alerts</Toggle>
+          </BoardGroup>
+        </Board>
+      </Row>
     <Row label="With icon and text">
       <Toggle defaultPressed>
         <BookmarkIcon />
@@ -51,12 +51,6 @@ function ToggleDemo() {
       <Toggle variant="outline">
         <BookmarkIcon />
         Save the spot
-      </Toggle>
-    </Row>
-    <Row label="Disabled">
-      <Toggle disabled>Tide alerts</Toggle>
-      <Toggle variant="outline" disabled>
-        Tide alerts
       </Toggle>
     </Row>
     </>

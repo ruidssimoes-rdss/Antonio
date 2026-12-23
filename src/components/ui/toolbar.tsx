@@ -133,6 +133,9 @@ function Toolbar({
       data-variant={variant}
       className={cn(
         "flex w-fit items-center gap-1 rounded-lg p-1 data-[orientation=vertical]:flex-col",
+        // Under a finger the bar stays as slim as it is, and each button
+        // answers in the area around it.
+        "[--size-control-text:--spacing(3.25)] [--size-control:--spacing(7)] **:data-[slot=toolbar-button]:relative **:data-[slot=toolbar-button]:touch-target",
         // The dock draws its bar on a layer behind the buttons, so the bar
         // can widen while they grow.
         dock ? "relative isolate items-end" : "border bg-background",

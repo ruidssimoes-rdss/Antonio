@@ -84,11 +84,11 @@ function SearchInput({
         className,
         expandable && "overflow-hidden transition-[width,background-color] duration-quick ease-even motion-reduce:transition-none",
         expandable && (grow === "end" ? "me-auto" : "ms-auto"),
-        closed && "w-7 hover:bg-accent"
+        closed && "w-(--size-control) hover:bg-accent"
       )}
     >
       <InputGroupAddon
-        className={cn(expandable && "transition-[padding] duration-quick ease-even motion-reduce:transition-none", closed && "pl-1.25")}
+        className={cn(expandable && "transition-[padding] duration-quick ease-even motion-reduce:transition-none", closed && "pl-[calc((var(--size-control)-(--spacing(4.5)))/2)]")}
       >
         <SearchIcon />
       </InputGroupAddon>

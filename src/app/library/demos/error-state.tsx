@@ -14,11 +14,10 @@ import {
   ErrorStateMedia,
   ErrorStateTitle,
 } from "@/components/ui/error-state"
-import { Spinner } from "@/components/ui/spinner"
 
 import { demoColumns, Row } from "./row"
 
-// Retry shows a spinner for a moment, then the panel fails again, so the
+// Retry works for a moment, then the panel fails again, so the
 // demo can be tried more than once.
 function RetryButton() {
   const [busy, setBusy] = React.useState(false)
@@ -27,14 +26,14 @@ function RetryButton() {
   return (
     <Button
       variant="outline"
-      disabled={busy}
+      busy={busy}
       onClick={() => {
         setBusy(true)
         timer.current = window.setTimeout(() => setBusy(false), 1200)
       }}
     >
-      {busy ? <Spinner data-icon="inline-start" /> : <RefreshCwIcon data-icon="inline-start" />}
-      {busy ? "Trying again" : "Try again"}
+      <RefreshCwIcon data-icon="inline-start" />
+      Try again
     </Button>
   )
 }

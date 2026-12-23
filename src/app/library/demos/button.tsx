@@ -1,18 +1,69 @@
-import { CheckIcon, ChevronDownIcon, EyeIcon } from "@/components/icons"
+import { ArrowRightIcon, CheckIcon, ChevronDownIcon, EyeIcon, PlusIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 
+import { Board, BoardGroup } from "./board"
+import { SaveBooking } from "./button-busy"
 import { Row } from "./row"
 
 function ButtonDemo() {
   return (
     <>
-      <Row label="Example">
-        <Button variant="destructive">Cancel booking</Button>
-        <Button variant="outline">Save draft</Button>
-        <Button>
-          <CheckIcon data-icon="inline-start" />
-          Confirm
-        </Button>
+      <Row label="All">
+        <Board>
+          <BoardGroup name="Kinds">
+            <Button>Primary</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="outline">Outline</Button>
+            <Button variant="ghost">Ghost</Button>
+            <Button variant="destructive">Destructive</Button>
+            <Button variant="link">Link</Button>
+          </BoardGroup>
+          <BoardGroup name="Sizes">
+            <Button variant="outline" size="xs">Extra small</Button>
+            <Button variant="outline" size="sm">Small</Button>
+            <Button variant="outline">Default</Button>
+            <Button variant="outline" size="lg">Large</Button>
+            <Button variant="outline" size="xl">Touch</Button>
+          </BoardGroup>
+          <BoardGroup name="Icons">
+            <Button>
+              <CheckIcon data-icon="inline-start" />
+              Confirm
+            </Button>
+            <Button variant="outline">
+              Next lesson
+              <ArrowRightIcon data-icon="inline-end" />
+            </Button>
+            <Button size="icon" aria-label="New booking">
+              <PlusIcon />
+            </Button>
+            <Button variant="secondary" size="icon" aria-label="View, Secondary">
+              <EyeIcon />
+            </Button>
+            <Button variant="outline" size="icon" aria-label="View, Outline">
+              <EyeIcon />
+            </Button>
+            <Button variant="ghost" size="icon" aria-label="View, Ghost">
+              <EyeIcon />
+            </Button>
+          </BoardGroup>
+          <BoardGroup name="Working">
+            <Button busy>Save booking</Button>
+            <Button variant="secondary" busy>Send again</Button>
+            <Button variant="outline" busy>Try again</Button>
+            <Button variant="destructive" busy>Cancel booking</Button>
+            <Button variant="outline" size="icon" busy aria-label="View, working">
+              <EyeIcon />
+            </Button>
+          </BoardGroup>
+          <BoardGroup name="Disabled">
+            <Button disabled>Primary</Button>
+            <Button variant="secondary" disabled>Secondary</Button>
+            <Button variant="outline" disabled>Outline</Button>
+            <Button variant="ghost" disabled>Ghost</Button>
+            <Button variant="destructive" disabled>Destructive</Button>
+          </BoardGroup>
+        </Board>
       </Row>
       <Row label="Primary">
         <Button size="xs">Extra small</Button>
@@ -44,6 +95,9 @@ function ButtonDemo() {
         <Button variant="destructive">Default</Button>
         <Button variant="destructive" size="lg">Large</Button>
       </Row>
+      <Row label="Working">
+        <SaveBooking />
+      </Row>
       <Row label="Chip" id="chip">
         <Button variant="chip" aria-haspopup="listbox">
           Board hire
@@ -57,30 +111,6 @@ function ButtonDemo() {
           Choose a school
           <ChevronDownIcon data-icon="inline-end" />
         </Button>
-      </Row>
-      <Row label="Icon only">
-        <Button size="icon" aria-label="View, Primary">
-          <EyeIcon />
-        </Button>
-        <Button variant="secondary" size="icon" aria-label="View, Secondary">
-          <EyeIcon />
-        </Button>
-        <Button variant="outline" size="icon" aria-label="View, Outline">
-          <EyeIcon />
-        </Button>
-        <Button variant="ghost" size="icon" aria-label="View, Ghost">
-          <EyeIcon />
-        </Button>
-        <Button variant="destructive" size="icon" aria-label="View, Destructive">
-          <EyeIcon />
-        </Button>
-      </Row>
-      <Row label="Disabled">
-        <Button disabled>Primary</Button>
-        <Button variant="secondary" disabled>Secondary</Button>
-        <Button variant="outline" disabled>Outline</Button>
-        <Button variant="ghost" disabled>Ghost</Button>
-        <Button variant="destructive" disabled>Destructive</Button>
       </Row>
     </>
   )

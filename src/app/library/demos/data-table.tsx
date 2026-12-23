@@ -15,6 +15,7 @@ import {
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { TruncateLine } from "@/components/ui/truncate"
 
+import { BookingsRetry } from "./data-table-retry"
 import { Row } from "./row"
 
 type Booking = {
@@ -90,10 +91,7 @@ const columns = helper.columns([
     cell: ({ getValue }) => {
       const status = getValue()
       return (
-        <Badge
-          variant={status === "Confirmed" ? "secondary" : "outline"}
-          className={status === "Cancelled" ? "text-muted-foreground" : undefined}
-        >
+        <Badge look="status" tone={status === "Confirmed" ? "success" : status === "Cancelled" ? "neutral" : "warning"}>
           {status}
         </Badge>
       )
@@ -349,6 +347,12 @@ function DataTableDemo() {
           totals={weekTotals}
           className="w-240 max-w-full"
         />
+      </Row>
+      <Row label="Loading">
+        <DataTable columns={columns} data={[]} toolbar="none" pagination={false} loading className="w-240 max-w-full" />
+      </Row>
+      <Row label="Did not load">
+        <BookingsRetry columns={columns} />
       </Row>
       <Row label="Empty">
         <DataTable

@@ -49,7 +49,7 @@ function ToolbarDemo() {
   return (
     <>
       <Row label="Formatting, one Tab stop">
-        <Toolbar aria-label="Text formatting" className="max-w-full overflow-x-auto *:shrink-0">
+        <Toolbar aria-label="Text formatting" className="max-w-full overflow-x-auto overflow-y-hidden *:shrink-0">
           <DropdownMenu>
             <DropdownMenuTrigger render={<ToolbarButton aria-label={`Text style, ${textStyle}`} />}>
               {textStyle}

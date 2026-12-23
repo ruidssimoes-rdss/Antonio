@@ -26,7 +26,7 @@ function PulseDemo() {
         <div className="flex max-w-full min-w-0 flex-col items-center gap-6">
           <Pulse state={state} size={160} />
           {/* On a phone the five states scroll in their own row. */}
-          <div className="max-w-full overflow-x-auto">
+          <div className="max-w-full overflow-x-auto overflow-y-hidden">
             <SegmentedControl size="sm" aria-label="State" value={state} onValueChange={(value) => value && setState(value as PulseState)}>
               {pulseStates.map((name) => (
                 <SegmentedControlItem key={name} value={name}>

@@ -20,10 +20,13 @@ const stepJobs: Record<string, string> = {
 // The h class's uses: h-7 and md:h-7, never h-7.5 or size-7.
 const hUses = (step: number) => countUses(new RegExp(`(?<![\\w-])h-${step}(?![\\w.\\-/])`, "g"))
 
+// Two of them have a name of their own, so a finger can have them taller.
+const named: Record<string, RegExp> = { default: /--size-control(?!-)/g, lg: /--size-control-lg/g }
+
 function controlHeights() {
   const { heights } = theme()
   return Object.entries(heights)
-    .map(([step, px]) => ({ step, px, className: `h-${px / 4}`, job: stepJobs[step] ?? "", uses: hUses(px / 4) }))
+    .map(([step, px]) => ({ step, px, className: `h-${px / 4}`, job: stepJobs[step] ?? "", uses: hUses(px / 4) + (step in named ? countUses(named[step]) : 0) }))
     .sort((a, b) => a.px - b.px)
 }
 
@@ -37,6 +40,9 @@ const sizeGroups: { label: string; tokens: [string, string][] }[] = [
   {
     label: "Pieces",
     tokens: [
+      ["size-control", "A button, a select or a field"],
+      ["size-control-lg", "The large button"],
+      ["size-control-text", "The words in a button"],
       ["size-row", "A row in a menu, select, combobox or list"],
       ["size-row-label", "A menu's group label"],
       ["size-pill", "Header tabs, view switch, Slider value tag"],
