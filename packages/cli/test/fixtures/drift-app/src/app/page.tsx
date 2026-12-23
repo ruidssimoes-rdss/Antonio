@@ -1,5 +1,6 @@
 import { PageHeader, PageHeaderActions, PageHeaderTitle } from "@/components/ui/page-header"
 import { StatCard } from "@/components/ui/stat-card"
+import { PageSections } from "@/components/ui/page-column"
 import { Card } from "@/components/ui/card"
 
 export default function Today() {
@@ -24,6 +25,7 @@ export default function Today() {
       <p className="text-display">€940</p>
       <p className="text-lg">Tides at Carcavelos</p>
       <div className="rounded-xl border shadow-paper">Swell report</div>
+      <PageSections className="gap-6" />
       <Card>
         <Card>Next lesson: Carcavelos, 09:30 &mdash; 6 surfers</Card>
       </Card>

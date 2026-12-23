@@ -3555,6 +3555,16 @@
     "OrbProps": null,
     "OrbTone": null
   },
+  "page-column.tsx": {
+    "FocusedColumn": [],
+    "PageActions": [],
+    "PageRow": [],
+    "PageSection": [
+      "wide"
+    ],
+    "PageSections": [],
+    "ReadingColumn": []
+  },
   "page-grid.tsx": {
     "PageGrid": [
       "className",

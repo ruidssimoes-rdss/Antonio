@@ -203,6 +203,10 @@ const looks = (kind: MarkKind, pages: string[]): Mark[] =>
 const strain = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-21", release: "4.7.0" }))
 
+// Surfaces and kinds of page, 23 Dec 2026.
+const surfaces = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-23", release: "5.0.0" }))
+
 // 4.9.0: António's new mark, 23 Dec 2026.
 const newMark = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-23", release: "4.9.0" }))
@@ -383,6 +387,9 @@ const marks: Mark[] = [
   // 4.10.0: Button works, Data Table loads and fails, dialogs come from the
   // bottom on a phone, controls are 44 under a finger.
   ...states("updated", ["library/button", "library/data-table", "library/dialog", "library/alert-dialog", "library/select", "library/input"]),
+  // 5.0.0: the surface and the kind of page decide how the pieces look.
+  ...surfaces("new", ["library/page-column"]),
+  ...surfaces("updated", ["library/card", "library/stat-card", "library/table", "library/data-table", "library/chart", "library/prose", "library/accordion", "library/page-header", "blocks/today", "blocks/agent-approval", "blocks/editorial-page"]),
   ...strain("updated", ["blocks/starter-list", "blocks/starter-overview", "blocks/starter-detail", "blocks/starter-settings"]),
 ]
 

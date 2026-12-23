@@ -91,6 +91,7 @@ function SplitLayoutCard({
   return (
     <section
       data-slot="split-layout-card"
+      data-surface="panel"
       data-side={side}
       data-align={align}
       aria-label={label}

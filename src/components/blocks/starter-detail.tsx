@@ -29,7 +29,7 @@ import { Text } from "@/components/ui/text"
 // screen to start an app from, with no domain in it. Rename Project to the
 // app's own record. The top strip holds the trail ("Projects / Website
 // refresh"). The panel's top row holds the page's actions. The content is
-// the record's own work, in sections on thin rules (Card's section look):
+// the record's own work, in sections on thin rules (Cards, which the panel makes sections):
 // a short summary, the tasks to tick, the latest activity, the rows'
 // text on the section's left edge. The aside, one
 // thin rule beside the content and no second surface, holds the record's
@@ -186,7 +186,7 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
         </ErrorState>
       ) : (
       <div className="flex min-w-0 flex-col gap-8">
-        <Card look="section">
+        <Card>
           <CardHeader>
             <CardTitle>Summary</CardTitle>
           </CardHeader>
@@ -204,7 +204,7 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
           </CardContent>
         </Card>
 
-        <Card look="section">
+        <Card>
           <CardHeader>
             <CardTitle>Tasks</CardTitle>
             <CardDescription>
@@ -233,7 +233,7 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
           </CardContent>
         </Card>
 
-        <Card look="section">
+        <Card>
           <CardHeader>
             <CardTitle>Activity</CardTitle>
           </CardHeader>

@@ -103,6 +103,7 @@ function HoverCardContent({
         <PreviewCardPrimitive.Popup
           {...reducedScope}
           data-slot="hover-card-content"
+          data-surface="overlay"
           className={cn(
             "z-50 w-64 rounded-xl border border-popover-border bg-popover p-2.5 text-sm text-popover-foreground shadow-paper outline-hidden",
             growFromTrigger,

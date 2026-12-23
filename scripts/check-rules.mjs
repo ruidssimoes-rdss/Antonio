@@ -413,7 +413,7 @@ for (const path of files.filter((path) => /\.(tsx|ts)$/.test(path))) {
     const edged = bare.find((name) => edge.test(name)) && !bare.some((name) => /^(?:border-(?:transparent|0|none|popover-border|\(--panel-edge\))|ring-0)$/.test(name))
     const shadowed = bare.find((name) => /^shadow-(?!none$)[\w-]+$/.test(name))
     if (edged && shadowed) say("signal", shadowed, "an edge and a shadow on one box; one signal: the shadow (overlays) or the edge")
-    if (bare.includes("bg-card") && bare.some((name) => /^border(?:-border)?$/.test(name)) && !bare.some((name) => /^border-\(--raised-edge\)$/.test(name))) say("signal", "bg-card", "a raised fill with the plain hairline: in Night that is two signals; use border-(--raised-edge)")
+    if (bare.includes("bg-card") && bare.some((name) => /^border(?:-border)?$/.test(name)) && !bare.some((name) => /^border-\((?:--raised-edge|--keep-edge,var\(--raised-edge\))\)$/.test(name))) say("signal", "bg-card", "a raised fill with the plain hairline: in Night that is two signals; use border-(--raised-edge)")
   }
 }
 

@@ -383,7 +383,7 @@ function TeamPermissionsBlock() {
             })}
           />
 
-          <Card look="section">
+          <Card>
             <CardHeader>
               <CardTitle>Pending invites</CardTitle>
               <CardDescription>Invites last 7 days; resend one to start again.</CardDescription>

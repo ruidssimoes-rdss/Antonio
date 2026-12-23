@@ -85,6 +85,7 @@
     "@antonio/notification-inbox",
     "@antonio/number-field",
     "@antonio/orb",
+    "@antonio/page-column",
     "@antonio/page-grid",
     "@antonio/page-header",
     "@antonio/page-strip",
@@ -149,6 +150,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "4.10.0"
+    "release": "5.0.0"
   }
 }

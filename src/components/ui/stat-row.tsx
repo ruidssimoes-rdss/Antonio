@@ -23,13 +23,13 @@ function StatRow({
       data-look={look}
       className={cn(
         look === "plain" && "grid grid-cols-2 gap-x-4 gap-y-3",
-        look === "framed" && "grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border sm:grid-flow-col sm:auto-cols-fr sm:grid-cols-none",
+        look === "framed" && "grid grid-cols-2 gap-px overflow-hidden rounded-(--frame-radius,var(--radius-lg)) border border-(--frame-edge,var(--border)) bg-border sm:grid-flow-col sm:auto-cols-fr sm:grid-cols-none",
         className
       )}
       {...props}
     >
       {items.map((item) => (
-        <div key={item.label} className={cn("flex flex-col-reverse gap-0.5", look === "framed" && "bg-background p-4")}>
+        <div key={item.label} className={cn("flex flex-col-reverse gap-0.5", look === "framed" && "bg-(--surface,var(--background)) p-4")}>
           <dt className="text-sm text-muted-foreground">{item.label}</dt>
           <dd className={cn("text-foreground tabular-nums", look === "framed" ? "text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-(--text-heading--letter-spacing) weight-display" : "text-[length:var(--text-section)] leading-(--text-section--line-height) tracking-(--text-section--letter-spacing) font-medium")}>{item.value}</dd>
         </div>

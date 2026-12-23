@@ -19,14 +19,14 @@ function Table({
       data-bordered={bordered || undefined}
       className={cn(
         "relative w-full overflow-x-auto",
-        bordered && "rounded-xl ring-1 ring-border"
+        bordered && "mx-(--frame-bleed,0px) w-auto rounded-(--frame-radius,var(--radius-xl)) ring-1 ring-(--frame-edge,var(--border))"
       )}
     >
       <table
         data-slot="table"
         className={cn(
-          "w-full caption-bottom text-sm",
-          bordered && "[&_td:first-child]:pl-4 [&_td:last-child]:pr-4 [&_th:first-child]:pl-4 [&_th:last-child]:pr-4",
+          "w-full caption-bottom text-[length:var(--text-copy)] leading-(--text-copy--line-height)",
+          bordered && "[&_td:first-child]:pl-(--frame-inset,--spacing(4)) [&_td:last-child]:pr-(--frame-inset,--spacing(4)) [&_th:first-child]:pl-(--frame-inset,--spacing(4)) [&_th:last-child]:pr-(--frame-inset,--spacing(4))",
           className
         )}
         {...props}

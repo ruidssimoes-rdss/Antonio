@@ -2,6 +2,34 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 5.0.0
+
+23 December 2026
+
+### Breaking
+
+- **Card**: the default look answers where it sits. In App Shell's panel, a dialog, a sheet, a popover or another card it is a section: no box, no padding, a thin rule above. `look="box"` keeps the box. On a page or a site nothing changes, and a card with `onSelect` or `onOpen` keeps its box.
+- **Stat Card**: in a panel it is the figure and its label alone, with no box.
+- **Table, Data Table**: `bordered` tables inside a boxed card drop their frame and run edge to edge.
+
+### New
+
+- **Page Column**: `ReadingColumn` for essays, lessons and docs (words `560px` wide, pictures and tables `680px`, body `17px`, title `44px`) and `FocusedColumn` for forms and settings (`400px`, controls `32px`). `PageSections`, `PageSection`, `PageRow` and `PageActions` space a page with no gaps set by hand.
+- **Theme**: `data-surface` (`panel`, `overlay` or `page`) on a container of your own makes the pieces inside it answer it. Two more registers: `reading` and `focused`.
+- **Installer**: `antonio-ui check` finds gaps, widths and type set by hand on a Page Column part, and no longer reports a plain card inside a card.
+
+### Updated
+
+- **Card**: a chosen card wears the lighter hover fill (`5%`, was `10%`) with its darker edge, and a card to choose shows a hairline at Night in a panel.
+- **Chart**: bars take their series' colour from the chart's config when they have no `fill`, so they no longer show black at Night. In a panel or a card a chart is `160px` tall unless given a height.
+- **Page Header**: a page title in a Site Column or a Reading Column takes the display size and wraps.
+- **Accordion**: `15px` on `24px` on a site and in reading.
+- **Field**: groups of fields in a panel stop at `400px` wide.
+
+### Fixed
+
+- **Stat Card**: the chosen metric tab shows at Night in a panel.
+
 ## 4.10.0
 
 23 December 2026

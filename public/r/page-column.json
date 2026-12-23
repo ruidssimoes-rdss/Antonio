@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-column",
+  "title": "Page Column",
+  "description": "Says what kind of page this is, once, and every piece inside takes its type, gaps, widths and control height.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/page-column.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Page Column: the columns that set a page's register, beside Site Column,\n// and the few parts that space what is in one. A page says what kind it is\n// once, on its column, and every piece inside takes that kind's type, gaps,\n// widths and control height from the theme.\n// ReadingColumn is for essays, lessons and docs: words 560 wide (about 70\n// characters), pictures and tables 680 from 768px, 24 each side on a phone.\n// FocusedColumn is for forms, settings and steps: one column, 400 wide. In\n// an app's panel, which has its own padding, it adds none.\n// PageSections stacks a page's sections at the register's section gap, in\n// any register, an app included. PageSection is one of them, its heading\n// and its content at the block gap; wide lets the content (not the heading)\n// break out to 680 from 768px, for a gallery or a table on a site.\n// PageRow sets things of one kind side by side in equal columns, as many as\n// fit; PageActions sets buttons in a row.\n\nfunction ReadingColumn({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"reading-column\"\n      data-register=\"reading\"\n      className={cn(\"mx-auto flex w-full max-w-152 flex-col gap-(--space-section) px-6 pt-16 pb-24 md:pt-24 in-data-[surface=panel]:max-w-140 in-data-[surface=panel]:p-0 md:in-data-[surface=panel]:pt-0\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction FocusedColumn({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"focused-column\"\n      data-register=\"focused\"\n      className={cn(\"mx-auto flex w-full max-w-112 flex-col gap-(--space-section) px-6 pt-16 pb-24 *:data-[slot=button]:self-start md:pt-24 in-data-[surface=panel]:max-w-100 in-data-[surface=panel]:p-0 md:in-data-[surface=panel]:pt-0\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction PageSections({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"page-sections\" className={cn(\"flex w-full min-w-0 flex-col gap-(--space-section) in-data-[slot=site-column]:pt-16 in-data-[slot=site-column]:pb-24 md:in-data-[slot=site-column]:pt-24\", className)} {...props} />\n}\n\nfunction PageSection({ wide = false, className, ...props }: React.ComponentProps<\"section\"> & { wide?: boolean }) {\n  return (\n    <section\n      data-slot=\"page-section\"\n      data-wide={wide || undefined}\n      className={cn(\n        \"flex w-full min-w-0 flex-col gap-(--space-block) *:data-[slot=button]:self-start\",\n        wide && \"md:[&>:not([data-slot=page-header],[data-slot=text],[data-slot=page-actions])]:-mx-30 md:[&>:not([data-slot=page-header],[data-slot=text],[data-slot=page-actions])]:w-[calc(100%+--spacing(60))]\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction PageRow({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"page-row\"\n      className={cn(\"grid grid-cols-[repeat(auto-fit,minmax(--spacing(35),1fr))] gap-(--space-block) *:w-full max-sm:has-[>:nth-child(3):last-child]:grid-cols-1 has-[>[data-slot=stat-card]]:gap-y-(--space-part)\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction PageActions({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"page-actions\" className={cn(\"flex flex-wrap items-center gap-2\", className)} {...props} />\n}\n\nexport { FocusedColumn, PageActions, PageRow, PageSection, PageSections, ReadingColumn }\n",
+      "type": "registry:ui",
+      "target": "@ui/page-column.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "5.0.0",
+    "changes": [
+      {
+        "date": "2026-12-23",
+        "version": "5.0.0",
+        "kind": "New",
+        "text": "`ReadingColumn` for essays, lessons and docs (words `560px` wide, pictures and tables `680px`, body `17px`, title `44px`) and `FocusedColumn` for forms and settings (`400px`, controls `32px`). `PageSections`, `PageSection`, `PageRow` and `PageActions` space a page with no gaps set by hand."
+      }
+    ]
+  }
+}

@@ -327,7 +327,7 @@ function BillingUsageBlock() {
             </StatCardTabs>
           </div>
 
-          <Card look="section">
+          <Card>
             <CardHeader>
               <CardTitle>{metric.title}</CardTitle>
               <CardDescription>
@@ -368,7 +368,7 @@ function BillingUsageBlock() {
             </CardContent>
           </Card>
 
-          <Card look="section">
+          <Card>
             <CardHeader>
               <CardTitle>Charges</CardTitle>
               <CardDescription>{month === 10 ? `${monthName}, so far` : monthName}</CardDescription>

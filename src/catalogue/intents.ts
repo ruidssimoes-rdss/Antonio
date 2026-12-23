@@ -192,6 +192,7 @@ const intents: Record<string, Intents> = {
 
   // Frame
   "piece/app-shell": { intents: ["lay out an app with a sidebar and panel", "app frame with navigation"] },
+  "piece/page-column": { intents: ["lay out a reading page", "centre a form or settings in one column", "stack a page's sections"] },
   "piece/page-header": { intents: ["top of a page with title and actions"] },
   "piece/breadcrumb": { intents: ["show where a page sits", "trail of parent pages"] },
   "piece/card": { intents: ["group one thing on a surface with a title"] },

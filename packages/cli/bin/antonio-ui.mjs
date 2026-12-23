@@ -1331,7 +1331,8 @@ const checkRules = {
   "brand-contrast": { kind: "break", name: "The brand file passes contrast", fix: "A pair in brand.css is under its minimum, so words or marks in the brand colour are hard to read. Deepen the Day colour or lighten the Night one, or let António work it out: npx antonio-ui add brand --accent \"#yourcolour\" --yes." },
   "brand-unread": { kind: "look", name: "A brand colour the check could not read", fix: "The check reads hex, rgb(), oklch() and var(). Write the colour one of those ways so its contrast can be checked." },
   "app-colours": { kind: "look", name: "Colours of the app's own", fix: "Tokens the app names in its own CSS. Fine for what António has no token for, such as categories; an accent belongs in brand.css, and every one needs a Night value too." },
-  boxes: { kind: "look", rule: "Sections, not boxes", name: "A box inside a box", fix: 'Inside the panel, sections sit on thin rules: give the inner Card look="section", or the outer one.' },
+  boxes: { kind: "look", rule: "Sections, not boxes", name: "A box inside a box", fix: 'A plain Card inside a Card is a section on its own: drop look="box" or look="paper" from the inner one. On António before 5.0, give it look="section".' },
+  "by-hand": { kind: "look", rule: "Space by relationship", name: "A page spaced by hand", fix: "Page Column's parts and Site Column set the gaps, widths and type for their kind of page. Drop the gap, padding, width and text classes; for another rhythm, use another column." },
   actions: { kind: "look", rule: "One primary action, at most two others", name: "Too much in the top row", fix: "One primary and at most two secondary actions; the rest go in more. A destructive action always goes in more." },
   metrics: { kind: "look", rule: "Metrics earn their place", name: "More than four metrics", fix: "Keep the metrics whose number changes a decision on this screen, four at most, and none that repeat a total." },
   columns: { kind: "look", rule: "Columns fit the panel", name: "More than seven columns shown", fix: "Order by priority and keep the rest under Columns with defaultHidden; pinFirst keeps the first column in view." },
@@ -1552,6 +1553,8 @@ async function checkApp(paths, { json, all }) {
       if (!sources.has(file)) sources.set(file, ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX))
       return sources.get(file)
     }
+    const cardFile = `${uiDir}card.tsx`
+    const answers = existsSync(at(cardFile)) && read(cardFile).includes("--box-fill")
     for (const file of own.filter((path) => /\.(tsx|jsx)$/.test(path))) {
       const source = parse(file)
       const lines = source.text.split("\n")
@@ -1601,13 +1604,21 @@ async function checkApp(paths, { json, all }) {
       const propertyOf = (object, name) => (ts.isObjectLiteralExpression(object) ? object.properties.find((p) => ts.isPropertyAssignment(p) && p.name.getText(source) === name) : undefined)
       const boxed = (node) => {
         const look = stringAttribute(node, "look")
-        return pieceOf(node) === "Card" && (look === undefined || look === "default" || look === "paper")
+        return pieceOf(node) === "Card" && (look === undefined || look === "default" || look === "box" || look === "paper")
       }
+      // From 5.0 a plain Card inside a Card is a section, so only a kept box
+      // is a box inside a box.
+      const keptBox = (node) => boxed(node) && (!answers || ["box", "paper"].includes(stringAttribute(node, "look")))
+      const columns = new Set(["ReadingColumn", "FocusedColumn", "PageSections", "PageSection", "PageRow", "PageActions"])
       const editControls = new Set(["Input", "Textarea", "Select", "NativeSelect", "Switch", "NumberField", "Combobox", "Autocomplete", "DatePicker"])
       let metrics = []
       const visit = (node, inBox, inCell) => {
         const piece = pieceOf(node)
-        if (piece && boxed(node) && inBox) report(node, "boxes", "<Card> inside a <Card>")
+        if (piece && keptBox(node) && inBox) report(node, "boxes", "<Card> inside a <Card>")
+        if (columns.has(piece)) {
+          const byHand = (stringAttribute(node, "className") ?? "").split(/\s+/).find((name) => /^(?:gap|space|p[xytrblse]?|max-w|text|leading)-/.test(name.split(":").pop()))
+          if (byHand) report(node, "by-hand", `<${piece}> with ${byHand}`)
+        }
         if (piece === "StatCard") metrics.push(node)
         if (piece && editControls.has(piece) && inCell) report(node, "edit-in-rows", `<${tagOf(node).tagName.getText(source)}> in a table cell`)
         if (inCell && (ts.isStringLiteral(node) || ts.isJsxText(node)) && /^\s*(-|\u2013|\u2014|N\/A|n\/a|None)\s*$/.test(node.text) && node.text.trim()) report(node, "empty-cells", `"${node.text.trim()}"`)

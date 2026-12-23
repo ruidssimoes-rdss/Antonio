@@ -42,7 +42,7 @@ const rules: Rule[] = [
   {
     number: 4,
     title: "Sections, not boxes",
-    rule: "Inside the app panel, sections sit on thin rules (Card's `section` look), not inside bordered boxes. Keep one framed surface per column of the panel, usually the table, and never put a box inside a box.",
+    rule: "Inside the app panel, sections sit on thin rules, not inside bordered boxes. A plain Card there is already a section, so leave its look out. Keep one framed surface per column of the panel, usually the table, and never put a box inside a box.",
     check: "1 framed surface at most per column of the panel, and 0 boxes inside a box.",
   },
   {
@@ -117,7 +117,7 @@ const buildTwice = 12
 const checklist: string[] = [
   "Name the screen's job in one line (rule 1).",
   "Start from the closest pattern and the block it names: a starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`) or a filled screen. If none fits, start from App Shell with a Page Header top row.",
-  "Inside the panel, separate sections with thin rules (Card's `section` look), never a box inside a box (rule 4).",
+  "Say what kind of page it is once, with its container (App Shell, Reading Column, Site Column or Focused Column), then write plain pieces: no looks, sizes or gaps of your own. A Card in the panel is a section on a thin rule (rule 4).",
   "Lay every page out on one skeleton: the top row on every page, no title in the panel, only buttons in the top row, one gutter, sections 40px apart (rule 13).",
   "Stick to the limits: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows (rules 2 to 9).",
   "Build it twice: test with worst-case data, phone width, and Day and Night (rule 12), then check every rule on this page.",

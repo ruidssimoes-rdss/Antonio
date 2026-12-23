@@ -97,7 +97,7 @@ function StatCardTabs({
         <span
           aria-hidden="true"
           data-fluid-mark="selected"
-          className="pointer-events-none absolute top-0 left-0 rounded-md border border-(--raised-edge) bg-card opacity-0"
+          className="pointer-events-none absolute top-0 left-0 rounded-md border border-(--keep-edge,var(--raised-edge)) bg-card opacity-0"
         />
         {children}
       </div>
@@ -147,7 +147,7 @@ function StatCardTab({
         "group/stat-tab relative flex min-w-36 shrink-0 snap-start flex-col gap-1 rounded-md px-4 py-3 text-left text-sm md:min-w-0",
         // Until the row's script places its surface, the chosen tab draws the same
         // surface itself, so the first paint already shows the choice.
-        "in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:bg-card in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-1 in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-(--raised-edge) in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-inset",
+        "in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:bg-card in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-1 in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-(--keep-edge,var(--raised-edge)) in-[[data-slot=stat-card-tabs]:not([data-fluid])]:aria-checked:ring-inset",
         className
       )}
     >
@@ -216,14 +216,14 @@ function StatCardBox({
   const points = React.useMemo(() => sparkline?.map((point, index) => ({ index, value: point })), [sparkline])
 
   return (
-    <Card data-slot="stat-card" className={cn("w-64", className)} {...props}>
+    <Card data-slot="stat-card" className={cn("w-64 border-t-0 pt-(--stat-top,var(--card-spacing))", className)} {...props}>
       <CardHeader>
         <CardTitle>{label}</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-1">
         <p className="text-[length:var(--text-figure)] leading-(--text-figure--line-height) tracking-(--text-figure--letter-spacing) weight-display tabular-nums">{value}</p>
         {(change || caption) && (
-          <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+          <p className="flex items-center gap-1.5 text-muted-foreground">
             {change && (
               <span className={cn("inline-flex items-center gap-0.5 tabular-nums", good ? "text-success" : "text-destructive")}>
                 <Arrow className="size-3.5" />

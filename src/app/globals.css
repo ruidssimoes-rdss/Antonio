@@ -248,6 +248,10 @@
      the reading step, 15 on 24. Controls stay on text-sm. */
   --text-body: 13px;
   --text-body--line-height: 16px;
+  /* Copy: the words inside a piece (a card's line, a table's rows). 13 on 16
+     in an app; a register with room gives it 15 on 24. */
+  --text-copy: 13px;
+  --text-copy--line-height: 16px;
   /* Lead: the line under a headline. Section: a section's head inside a
      page. Both 15 on 20 in the app; 20 on 28 and 24 on 32 on a site. */
   --text-lead: 15px;
@@ -604,6 +608,17 @@
   --text-display: 30px;
   --text-display--line-height: 36px;
   --text-display--letter-spacing: -0.02em;
+  --text-page-title: var(--text-display);
+  --text-page-title--line-height: var(--text-display--line-height);
+  --text-page-title--letter-spacing: var(--text-display--letter-spacing);
+  --text-copy: 15px;
+  --text-copy--line-height: 24px;
+  --icon-drop: 4px;
+  --title-weight: var(--weight-display);
+  --title-wrap: normal;
+  --title-gap: 16px;
+  --text-subtitle: 15px;
+  --text-subtitle--line-height: 24px;
   --space-tight: 8px;
   --space-near: 16px;
   --space-block: 24px;
@@ -645,6 +660,247 @@
     --text-display--line-height: 52px;
     --text-display--letter-spacing: -0.025em;
     --space-section: 160px;
+  }
+}
+
+/* The reading register: a Reading Column sets it, for essays, lessons and
+   docs. The book steps as the page's own: body 17 on 28, lead 20 on 32,
+   section 24 on 32, title 44 on 52 (32 on 40 on a phone). No boxes: a Card
+   is a part of the text, held by its title and the space around it. */
+[data-register="reading"] {
+  --text-body: 17px;
+  --text-body--line-height: 28px;
+  --text-reading: 17px;
+  --text-reading--line-height: 28px;
+  --text-copy: 15px;
+  --text-copy--line-height: 24px;
+  --icon-drop: 4px;
+  --text-lead: 20px;
+  --text-lead--line-height: 32px;
+  --text-section: 24px;
+  --text-section--line-height: 32px;
+  --text-heading: 24px;
+  --text-heading--line-height: 32px;
+  --text-figure: 32px;
+  --text-figure--line-height: 40px;
+  --text-display: 32px;
+  --text-display--line-height: 40px;
+  --text-display--letter-spacing: -0.02em;
+  --text-page-title: var(--text-display);
+  --text-page-title--line-height: var(--text-display--line-height);
+  --text-page-title--letter-spacing: var(--text-display--letter-spacing);
+  --title-weight: var(--weight-display);
+  --title-wrap: normal;
+  --title-gap: 16px;
+  --text-subtitle: 20px;
+  --text-subtitle--line-height: 32px;
+  --space-tight: 8px;
+  --space-near: 12px;
+  --space-block: 20px;
+  --space-part: 40px;
+  --space-section: 64px;
+}
+
+/* The focused register: a Focused Column sets it, for forms, settings, sign
+   in and steps. An app's type, more air between groups, controls 32 tall
+   (44 under a finger, from the touch rules below). No boxes, no rules. */
+[data-register="focused"] {
+  --text-copy: 13px;
+  --text-copy--line-height: 20px;
+  --title-gap: 4px;
+  --space-tight: 4px;
+  --space-near: 12px;
+  --space-block: 20px;
+  --space-part: 32px;
+  --space-section: 48px;
+}
+
+@media (width >= 48rem) {
+  [data-register="reading"] {
+    --text-display: 44px;
+    --text-display--line-height: 52px;
+  }
+}
+
+@media not (pointer: coarse) {
+  [data-register="focused"] {
+    --size-control: 32px;
+    --size-row: 32px;
+  }
+}
+
+/* Surfaces: a container says what the pieces inside it stand on, and each
+   piece reads it. The settings are inherited variables, so the nearest
+   surface wins, a server component needs nothing, and an overlay (drawn at
+   the end of the page) takes nothing from the page behind it. Every piece
+   falls back to its own look when a setting is missing, so the bare page
+   sets none, and data-surface="page" clears them for a page inside a panel.
+     --surface     the fill a piece may paint over its ground (a sticky head)
+     --box-*       what a Card does with its box: here, a section on a rule
+     --keep-edge   the edge of a box that stays one (a card to choose)
+     --frame-*     a table's or a list's own frame
+     --rule-meet   a Separator that would touch a section's own rule
+     --box-flush   the top of a section with nothing to be ruled off from
+     --field-*     how wide a form's fields may run
+     --in-box-*    what the inside of a Card asks of a framed piece */
+[data-surface="panel"],
+[data-surface="overlay"] {
+  --box-fill: transparent;
+  --box-edge: transparent;
+  --box-pad: 0px;
+  --box-top: 16px;
+  --box-flush: 0px;
+  --box-radius: 0px;
+  --box-rule: 1px;
+  --box-gap: var(--space-block);
+  --box-clip: visible;
+  --box-title: var(--text-section);
+  --box-title-line: var(--text-section--line-height);
+  --box-title-tracking: var(--text-section--letter-spacing);
+  --stat-top: 0px;
+  --keep-edge: var(--border);
+  --field-measure: 400px;
+  --frame-edge: initial;
+  --frame-bleed: initial;
+  --frame-inset: initial;
+  --frame-radius: initial;
+  --rule-meet: none;
+  --chart-shape: auto;
+  --chart-height: 160px;
+  --in-box-edge: var(--border);
+  --in-box-bleed: 0px;
+  --in-box-inset: 16px;
+  --in-box-radius: 12px;
+}
+
+[data-surface="panel"] {
+  --surface: var(--sheet);
+}
+
+[data-surface="overlay"] {
+  --surface: var(--popover);
+}
+
+[data-surface="page"] {
+  --surface: var(--background);
+  --box-fill: initial;
+  --box-edge: initial;
+  --box-pad: initial;
+  --box-top: initial;
+  --box-flush: initial;
+  --box-radius: initial;
+  --box-rule: initial;
+  --box-gap: initial;
+  --box-clip: initial;
+  --box-title: initial;
+  --box-title-line: initial;
+  --box-title-tracking: initial;
+  --stat-top: initial;
+  --keep-edge: initial;
+  --field-measure: initial;
+  --frame-edge: initial;
+  --frame-bleed: initial;
+  --frame-inset: initial;
+  --frame-radius: initial;
+  --rule-meet: initial;
+  --chart-shape: initial;
+  --chart-height: initial;
+  --in-box-edge: initial;
+  --in-box-bleed: initial;
+  --in-box-inset: initial;
+  --in-box-radius: initial;
+}
+
+/* Inside a Card: a second box is a section, a framed piece runs edge to
+   edge, and a page title steps down. A Card that is itself a section (no
+   box) hands the panel's own answer on; one that keeps its box never does. */
+[data-slot="card"] > * {
+  --box-fill: transparent;
+  --box-edge: transparent;
+  --box-pad: 0px;
+  --box-top: 16px;
+  --box-flush: 0px;
+  --box-radius: 0px;
+  --box-rule: 1px;
+  --box-gap: var(--space-block);
+  --box-clip: visible;
+  --stat-top: 0px;
+  --frame-edge: var(--in-box-edge, transparent);
+  --frame-bleed: var(--in-box-bleed, calc(var(--card-spacing) * -1));
+  --frame-inset: var(--in-box-inset, var(--card-spacing));
+  --frame-radius: var(--in-box-radius, 0px);
+  --rule-meet: none;
+  --chart-shape: auto;
+  --chart-height: 160px;
+  --text-page-title: var(--text-section);
+  --text-page-title--line-height: var(--text-section--line-height);
+}
+
+[data-slot="card"]:is([data-selectable], [data-look="paper"], [data-look="box"]) > * {
+  --frame-edge: transparent;
+  --frame-bleed: calc(var(--card-spacing) * -1);
+  --frame-inset: var(--card-spacing);
+  --frame-radius: 0px;
+}
+
+/* A line right before or after a section would double its rule. */
+[data-slot="separator"][data-orientation="horizontal"]:has(+ [data-slot="card"]:not([data-selectable])),
+[data-slot="card"]:not([data-selectable]) + [data-slot="separator"][data-orientation="horizontal"] {
+  display: var(--rule-meet, block);
+}
+
+/* Reading and focused pages draw no boxes and no rules round their parts. */
+[data-register="reading"],
+[data-register="focused"] {
+  --box-fill: transparent;
+  --box-edge: transparent;
+  --box-pad: 0px;
+  --box-top: 0px;
+  --box-flush: 0px;
+  --box-radius: 0px;
+  --box-rule: 0px;
+  --box-gap: var(--space-block);
+  --box-clip: visible;
+  --box-title: var(--text-section);
+  --box-title-line: var(--text-section--line-height);
+  --box-title-tracking: var(--text-section--letter-spacing);
+  --stat-top: 0px;
+  --keep-edge: var(--border);
+  --field-measure: 400px;
+  --rule-meet: none;
+  --chart-shape: auto;
+  --chart-height: 160px;
+  --in-box-edge: var(--border);
+  --in-box-bleed: 0px;
+  --in-box-inset: 16px;
+  --in-box-radius: 12px;
+}
+
+/* Prose on a reading page is the page's own text: the book gaps and heads,
+   its pictures and tables 680 wide from 768px, as the page's own are. */
+[data-register="reading"] {
+  --prose-gap: 20px;
+  --prose-part: 48px;
+  --prose-head: 16px;
+  --prose-h2: var(--text-section);
+  --prose-h2-line: var(--text-section--line-height);
+  --prose-h3: var(--text-lead);
+  --prose-h3-line: 28px;
+  --prose-h3-ink: var(--foreground);
+  --prose-table: var(--text-copy);
+  --prose-row: 48px;
+}
+
+@media (width >= 48rem) {
+  [data-register="reading"] {
+    --prose-out: -60px;
+    --prose-wide: calc(100% + 120px);
+  }
+
+  [data-register="reading"] :is([data-slot="reading-column"], [data-slot="page-sections"], [data-slot="page-section"]) > :is([data-slot="media-slot"], [data-slot="data-table"], [data-slot="table-container"]),
+  [data-slot="reading-column"] > :is([data-slot="media-slot"], [data-slot="data-table"], [data-slot="table-container"]) {
+    width: calc(100% + 120px);
+    margin-inline: -60px;
   }
 }
 

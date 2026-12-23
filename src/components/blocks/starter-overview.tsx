@@ -216,7 +216,7 @@ function Screen({ state, aside }: { state: StarterOverviewState; aside?: AppShel
           ))}
         </StatCardTabs>
 
-        <Card look="section">
+        <Card>
           <CardHeader>
             <CardTitle>{current.title}</CardTitle>
             <CardDescription>Per day, {currentPeriod.label.toLowerCase()}</CardDescription>
@@ -249,7 +249,7 @@ function Screen({ state, aside }: { state: StarterOverviewState; aside?: AppShel
           </CardContent>
         </Card>
 
-        <Card look="section">
+        <Card>
           <CardHeader>
             <CardTitle>Recent projects</CardTitle>
             <CardAction>

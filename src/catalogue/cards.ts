@@ -162,6 +162,7 @@ const cards: Card[] = [
   { kind: "piece", slug: "number-field", short: "A field for numbers", job: "Forms", pack: "business", layer: "composed", status: "experimental", synonyms: ["stepper input", "quantity"] },
   { kind: "piece", slug: "orb", short: "A slowly turning orb", job: "Site", pack: "ambient", layer: "composed", status: "stable" },
   { kind: "piece", slug: "page-grid", short: "Pages as thumbnails", job: "Content", pack: "reading", layer: "composed", status: "stable" },
+  { kind: "piece", slug: "page-column", short: "What kind of page this is", job: "Frame", pack: "base", layer: "composed", status: "experimental", since: "5.0.0", pairsWith: ["page-header", "app-shell"], synonyms: ["reading column", "form layout", "page layout", "container"], a11y: "Plain containers: a section is a section element, and headings keep the level the page gives them." },
   { kind: "piece", slug: "page-header", short: "A page's title and actions", job: "Frame", pack: "base", layer: "composed", status: "stable" },
   { kind: "piece", slug: "page-strip", short: "Where a paged read is", job: "Content", pack: "reading", layer: "composed", status: "stable" },
   { kind: "piece", slug: "paged-reader", short: "A long read as pages", job: "Content", pack: "reading", layer: "composed", status: "stable", alternativeTo: ["reader"], pairsWith: ["page-strip", "page-grid", "corner-fold"] },

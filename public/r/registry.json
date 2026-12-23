@@ -1895,6 +1895,22 @@
       ]
     },
     {
+      "name": "page-column",
+      "type": "registry:ui",
+      "title": "Page Column",
+      "description": "Says what kind of page this is, once, and every piece inside takes its type, gaps, widths and control height.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/page-column.tsx",
+          "type": "registry:ui",
+          "target": "@ui/page-column.tsx"
+        }
+      ]
+    },
+    {
       "name": "page-grid",
       "type": "registry:ui",
       "title": "Page Grid",
@@ -4415,6 +4431,7 @@
         "@antonio/notification-inbox",
         "@antonio/number-field",
         "@antonio/orb",
+        "@antonio/page-column",
         "@antonio/page-grid",
         "@antonio/page-header",
         "@antonio/page-strip",

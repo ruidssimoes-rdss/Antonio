@@ -109,6 +109,7 @@ import {
   OverlayLayoutIcon,
   PageDotsIcon,
   PageGridIcon,
+  PageColumnIcon,
   PageStripIcon,
   PasswordFieldIcon,
   PeekCardIcon,
@@ -225,6 +226,7 @@ import { MeterDemo } from "./demos/meter"
 import { NavItemDemo } from "./demos/nav-item"
 import { NavigationMenuDemo } from "./demos/navigation-menu"
 import { NumberFieldDemo } from "./demos/number-field"
+import { PageColumnDemo } from "./demos/page-column"
 import { PageHeaderDemo } from "./demos/page-header"
 import { PaginationDemo } from "./demos/pagination"
 import { PasswordInputDemo } from "./demos/password-input"
@@ -1011,8 +1013,9 @@ import {
   </CardHeader>
 </Card>
 
-// Section: a part of an app panel, no box.
-<Card look="section">{/* header and content */}</Card>
+// In an app's panel or a dialog the same Card is a section, no box.
+// Box: keeps its box there.
+<Card look="box">{/* header and content */}</Card>
 
 // Paper: a page in a preview.
 <Card look="paper">{/* the page */}</Card>
@@ -1020,8 +1023,9 @@ import {
 // Selectable: a record in a grid of cards.
 <Card selected={picked} onSelect={pick} onOpen={open}>{/* header */}</Card>`,
     use: [
-      "Four surfaces, by job. default: a card that does something, with a header action or footer buttons. plain: a card that only tells, like a feature or a plan in a grid, with no box at all: no border, no fill, no padding. section: a part of an app panel, no box, a thin rule above the head, so sections never stack surfaces. paper: a page in a preview, on the popover surface with the paper shadow.",
-      "Inside App Shell's panel, use section. The panel is already the one surface: a default card inside it is a box inside a box. Never put a card inside a card.",
+      "Where it sits decides. On a page or a site a card is a box. In App Shell's panel, a dialog, a sheet, another card, Reading Column or Focused Column it is a section: no box, its title a step larger, on a thin rule where the surface uses them.",
+      "Looks, by job. default: answers its surface, as above. box: keeps the box anywhere. plain: a card that only tells, like a feature or a plan in a grid, with no box at all: no border, no fill, no padding. section: a part of an app panel, no box, a thin rule above the head, so sections never stack surfaces. paper: a page in a preview, on the popover surface with the paper shadow.",
+      "Leave look out inside App Shell's panel: the panel is already the one surface. A card people choose or open keeps its box there, with a hairline at Night.",
       "Slots do the rest: CardIcon, in the header, is a muted tile at its end that marks what kind of thing the card is. CardMedia, first in the card, puts a picture inside its padding. CardAction is for the card itself, like a more menu. CardFooter holds its buttons.",
       "Footer actions sit at the end, Secondary before Primary. Text buttons share the row, an icon button keeps its square.",
       "onSelect and onOpen make it selectable, a record in a grid of cards: a click selects, a double click or Enter opens. selected marks the chosen one.",
@@ -3212,6 +3216,52 @@ const notifications: Notification[] = [
       "Draw each thumbnail with `renderThumb`, a sketch of the page's blocks; without it plain lines stand in.",
       "`look=\"cover\"` lists parts (chapters, units) as wide `16:9` covers the app draws with `renderThumb`, a `renderMeta` line, the title on one line and a `renderStatus` line, in the brand on the current one, which has a `2px` brand ring. Columns follow the grid's width: 2, 3 from `512px`, 4 from `672px`, 6 from `896px`; `12px` apart, rows `16px`. No filter unless `filters`.",
       "Arrow keys move between thumbnails, Enter opens, Escape calls `onClose`. The filter shows all pages or the folded ones; its words are `labels`.",
+    ],
+  },
+  {
+    slug: "page-column",
+    name: "Page Column",
+    group: "Layout",
+    icon: PageColumnIcon,
+    description: "Says what kind of page this is, once, and every piece inside takes its type, gaps, widths and control height.",
+    Demo: PageColumnDemo,
+    code: `import { Button } from "@/components/ui/button"
+import { StatCard } from "@/components/ui/stat-card"
+import {
+  FocusedColumn,
+  PageActions,
+  PageRow,
+  PageSection,
+  PageSections,
+  ReadingColumn,
+} from "@/components/ui/page-column"
+
+// An essay, a lesson, docs: words 560 wide, pictures and tables 680.
+<ReadingColumn>{/* Page Header, Media Slot, Prose, Note, Table */}</ReadingColumn>
+
+// A form, settings, one step: one column, 400 wide, controls 32 tall.
+<FocusedColumn>{/* Page Header, Cards of fields, the one button */}</FocusedColumn>
+
+// In an app or on a site: sections a page apart, things of one kind in a row.
+<PageSections>
+  <PageRow>
+    <StatCard label="Lessons today" value="9" />
+    <StatCard label="To confirm" value="2" />
+  </PageRow>
+  <PageSection>
+    {/* a Page Header with size="section", then its content */}
+    <PageActions>
+      <Button>Book a lesson</Button>
+    </PageActions>
+  </PageSection>
+</PageSections>`,
+    use: [
+      "Four kinds of page, and the container says which: App Shell for an app, Reading Column for reading, Site Column for a site, Focused Column for a form. Write plain pieces inside, with no looks, sizes or gaps of their own.",
+      "Reading: body `17px` on `28px`, title `44px` on `52px` (`32px` on `40px` on a phone), sections `64px` apart. Cards draw no box.",
+      "Focused: controls `32px` tall (`44px` under a finger), groups `48px` apart held by their titles, no boxes and no rules. End with one filled button.",
+      "PageSections stacks a page's sections at its section gap: `40px` in an app, `128px` on a site. PageSection holds a heading and its content; wide lets the content run to `680px` on a site.",
+      "PageRow puts things of one kind in equal columns, as many as fit; three become one column on a phone. PageActions puts buttons in a row.",
+      "In App Shell's panel both columns drop their own padding.",
     ],
   },
   {

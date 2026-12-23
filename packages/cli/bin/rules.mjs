@@ -18,6 +18,9 @@ export const weights = [400, 500]
 export const typeSteps = {
   app: { xs: [12, 16], sm: [13, 16], body: [13, 16], reading: [13, 20], lead: [15, 20], section: [15, 20], heading: [20, 28], figure: [28, 32], display: [32, 36] },
   site: { xs: [12, 16], sm: [13, 16], body: [15, 24], reading: [15, 24], lead: [20, 28], section: [24, 32], heading: [24, 32], figure: [32, 40], display: [36, 40], "display-phone": [30, 36] },
+  // In a Reading Column, and in a Focused Column (an app's own sizes).
+  reading: { xs: [12, 16], sm: [13, 16], body: [17, 28], reading: [17, 28], lead: [20, 32], section: [24, 32], heading: [24, 32], figure: [32, 40], display: [44, 52], "display-phone": [32, 40] },
+  focused: { xs: [12, 16], sm: [13, 16], body: [13, 16], reading: [13, 20], lead: [15, 20], section: [15, 20], heading: [20, 28], figure: [28, 32], display: [32, 36] },
 }
 // Steps with one job each, the same in both: a tag's label, text under a
 // finger, an app page's title, the large specimen and a landing headline.
@@ -27,6 +30,8 @@ export const typeSpecial = { tag: [10, 14], touch: [15, 24], "page-title": [20, 
 export const rhythm = {
   app: { tight: 4, near: 8, block: 16, part: 24, section: 40 },
   site: { tight: 8, near: 16, block: 24, part: 40, section: 128 },
+  reading: { tight: 8, near: 12, block: 20, part: 40, section: 64 },
+  focused: { tight: 4, near: 12, block: 20, part: 32, section: 48 },
 }
 
 // A site's page: sections stand 128 apart, or 64 where one is joined to

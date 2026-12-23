@@ -84,8 +84,12 @@
     "site/blocks/compose",
     "site/get-started"
    ],
-   "requiresTokens": [],
-   "size": 847,
+   "requiresTokens": [
+    "--icon-drop",
+    "--text-copy",
+    "--text-copy--line-height"
+   ],
+   "size": 885,
    "synonyms": [
     "disclosure",
     "collapse",
@@ -317,7 +321,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 1918,
+   "size": 1928,
    "synonyms": [
     "confirm",
     "are you sure",
@@ -587,7 +591,7 @@
     "--sheet",
     "--size-aside"
    ],
-   "size": 26528,
+   "size": 26538,
    "synonyms": [
     "layout",
     "sidebar layout",
@@ -1881,13 +1885,30 @@
     "site/patterns/settings"
    ],
    "requiresTokens": [
+    "--box-clip",
+    "--box-edge",
+    "--box-fill",
+    "--box-flush",
+    "--box-gap",
+    "--box-pad",
+    "--box-radius",
+    "--box-rule",
+    "--box-title",
+    "--box-title-line",
+    "--box-title-tracking",
+    "--box-top",
+    "--card",
+    "--keep-edge",
+    "--radius-xl",
     "--raised-edge",
     "--raised-shadow",
+    "--text-copy",
+    "--text-copy--line-height",
     "--text-section",
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 3002,
+   "size": 3465,
    "synonyms": [],
    "intents": [
     "group one thing on a surface with a title"
@@ -1983,6 +2004,8 @@
    ],
    "requiresTokens": [
     "--background",
+    "--chart-height",
+    "--chart-shape",
     "--color-border",
     "--primary",
     "--quiet-foreground",
@@ -1990,7 +2013,7 @@
     "--swatch-1",
     "--swatch-5"
    ],
-   "size": 10489,
+   "size": 10570,
    "synonyms": [
     "graph",
     "plot"
@@ -2749,11 +2772,17 @@
     "site/patterns/record"
    ],
    "requiresTokens": [
+    "--background",
+    "--border",
+    "--frame-bleed",
+    "--frame-edge",
+    "--frame-radius",
     "--radius-xl",
     "--sheet",
-    "--size-table-pinned"
+    "--size-table-pinned",
+    "--surface"
    ],
-   "size": 20305,
+   "size": 20354,
    "synonyms": [
     "grid",
     "datagrid",
@@ -3036,7 +3065,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 1842,
+   "size": 1850,
    "synonyms": [
     "modal",
     "window"
@@ -3207,7 +3236,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 2845,
+   "size": 2856,
    "synonyms": [
     "bottom sheet"
    ],
@@ -3303,10 +3332,12 @@
     "site/shell"
    ],
    "requiresTokens": [
+    "--border",
+    "--frame-edge",
     "--text-section",
     "--text-section--line-height"
    ],
-   "size": 2438,
+   "size": 2455,
    "synonyms": [
     "empty state",
     "no data",
@@ -3498,10 +3529,13 @@
     "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [
+    "--background",
+    "--field-measure",
+    "--surface",
     "--text-section",
     "--text-section--line-height"
    ],
-   "size": 2700,
+   "size": 2728,
    "synonyms": [],
    "intents": [
     "label input and error text together",
@@ -3951,7 +3985,7 @@
     "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
-   "size": 1315,
+   "size": 1328,
    "synonyms": [
     "preview card",
     "profile card"
@@ -5819,6 +5853,55 @@
   },
   {
    "kind": "piece",
+   "slug": "page-column",
+   "name": "Page Column",
+   "line": "Says what kind of page this is, once, and every piece inside takes its type, gaps, widths and control height.",
+   "short": "What kind of page this is",
+   "path": "/library/page-column",
+   "status": "experimental",
+   "job": "Frame",
+   "tags": [],
+   "pack": "base",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/page-column.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [
+    "page-header",
+    "app-shell"
+   ],
+   "composedOf": [],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [
+    "--space-block",
+    "--space-part",
+    "--space-section"
+   ],
+   "size": 1167,
+   "synonyms": [
+    "reading column",
+    "form layout",
+    "page layout",
+    "container"
+   ],
+   "intents": [
+    "lay out a reading page",
+    "centre a form or settings in one column",
+    "stack a page's sections"
+   ],
+   "notFor": [],
+   "a11y": "Plain containers: a section is a section element, and headings keep the level the page gives them.",
+   "since": "5.0.0",
+   "added": {
+    "date": "2026-12-23",
+    "release": "5.0.0"
+   }
+  },
+  {
+   "kind": "piece",
    "slug": "page-header",
    "name": "Page Header",
    "line": "The top of a page: an optional Breadcrumb, the title, a subtitle and the page's actions.",
@@ -5994,9 +6077,15 @@
     "--text-page-title--line-height",
     "--text-section",
     "--text-section--letter-spacing",
-    "--text-section--line-height"
+    "--text-section--line-height",
+    "--text-sm",
+    "--text-subtitle",
+    "--text-subtitle--line-height",
+    "--title-gap",
+    "--title-weight",
+    "--title-wrap"
    ],
-   "size": 3277,
+   "size": 3386,
    "synonyms": [],
    "intents": [
     "top of a page with title and actions"
@@ -6460,7 +6549,7 @@
     "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
-   "size": 846,
+   "size": 858,
    "synonyms": [
     "flyout",
     "bubble"
@@ -6711,12 +6800,26 @@
    ],
    "usedBy": [],
    "requiresTokens": [
+    "--muted-foreground",
+    "--prose-gap",
+    "--prose-h2",
+    "--prose-h2-line",
+    "--prose-h3",
+    "--prose-h3-ink",
+    "--prose-h3-line",
+    "--prose-head",
+    "--prose-out",
+    "--prose-part",
+    "--prose-row",
+    "--prose-table",
+    "--prose-wide",
     "--text-book",
     "--text-book--line-height",
     "--text-reading",
-    "--text-reading--line-height"
+    "--text-reading--line-height",
+    "--text-sm"
    ],
-   "size": 1992,
+   "size": 2132,
    "synonyms": [
     "markdown",
     "rich text",
@@ -7640,7 +7743,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 1694,
+   "size": 1702,
    "synonyms": [
     "side panel",
     "slide over",
@@ -8053,7 +8156,7 @@
     "--raised-edge",
     "--sheet"
    ],
-   "size": 2579,
+   "size": 2590,
    "synonyms": [],
    "intents": [
     "two cards side by side filling the panel"
@@ -8154,12 +8257,14 @@
    "requiresTokens": [
     "--chart-3",
     "--duration-move",
+    "--keep-edge",
     "--raised-edge",
+    "--stat-top",
     "--text-figure",
     "--text-figure--letter-spacing",
     "--text-figure--line-height"
    ],
-   "size": 3656,
+   "size": 3681,
    "synonyms": [
     "kpi",
     "metric"
@@ -8448,8 +8553,17 @@
     "site/patterns/overview",
     "site/patterns/record"
    ],
-   "requiresTokens": [],
-   "size": 2222,
+   "requiresTokens": [
+    "--border",
+    "--frame-bleed",
+    "--frame-edge",
+    "--frame-inset",
+    "--frame-radius",
+    "--radius-xl",
+    "--text-copy",
+    "--text-copy--line-height"
+   ],
+   "size": 2307,
    "synonyms": [
     "rows",
     "list"
@@ -9842,6 +9956,12 @@
     "site/library"
    ],
    "requiresTokens": [
+    "--background",
+    "--border",
+    "--frame-edge",
+    "--frame-radius",
+    "--radius-lg",
+    "--surface",
     "--text-heading",
     "--text-heading--letter-spacing",
     "--text-heading--line-height",
@@ -9849,7 +9969,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 863,
+   "size": 897,
    "synonyms": [],
    "intents": [
     "a few figures with labels in a row"
@@ -14525,7 +14645,7 @@
    "kind": "rule",
    "slug": "sections-not-boxes",
    "name": "4. Sections, not boxes",
-   "line": "Inside the app panel, sections sit on thin rules (Card's `section` look), not inside bordered boxes.",
+   "line": "Inside the app panel, sections sit on thin rules, not inside bordered boxes.",
    "path": "/patterns/rules#sections-not-boxes",
    "status": "stable",
    "number": 4,

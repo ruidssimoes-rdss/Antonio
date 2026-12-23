@@ -973,7 +973,7 @@ function DataTable<TData extends object>({
     return {
       style: { left },
       className: cn(
-        "sticky z-1 bg-sheet",
+        "sticky z-1 bg-(--surface,var(--background))",
         !head && "[tr:hover>&]:bg-muted [tr[data-state=selected]>&]:bg-selected [tr[data-current]>&]:bg-selected",
         index === pinnedCount - 1 && edges.start && "shadow-pinned-edge"
       ),
@@ -1016,7 +1016,7 @@ function DataTable<TData extends object>({
       return pin.className ? { style: pin.style, className: cn(pin.className, "bg-linear-to-r from-muted/50 to-muted/50") } : {}
     }
     return (
-      <TableFooter className={cn(pinHead && "sticky bottom-0 z-2 bg-sheet [&>tr]:bg-muted/50")}>
+      <TableFooter className={cn(pinHead && "sticky bottom-0 z-2 bg-(--surface,var(--background)) [&>tr]:bg-muted/50")}>
         {lines.map((line, lineIndex) => {
           const values = line.values ?? {}
           const firstValue = leaves.findIndex((column, index) => index > start && column.id in values)
@@ -1251,7 +1251,7 @@ function DataTable<TData extends object>({
         </div>
         )}
         {(phone || unmeasured) && phoneRow && (
-          <ItemGroup role="list" data-slot="data-table-list" className={cn("gap-0 overflow-hidden rounded-xl ring-1 ring-border [&>:first-child]:border-t-0", unmeasured && "md:hidden")}>
+          <ItemGroup role="list" data-slot="data-table-list" className={cn("gap-0 overflow-hidden mx-(--frame-bleed,0px) rounded-(--frame-radius,var(--radius-xl)) ring-1 ring-(--frame-edge,var(--border)) [&>:first-child]:border-t-0", unmeasured && "md:hidden")}>
             {!bare && sections && sections.length > 0
               ? sections.map(({ group, rows: groupRows }, index) => {
                   const isOpen = open.includes(group.id)
@@ -1309,7 +1309,7 @@ function DataTable<TData extends object>({
           hidden={phone}
           // The table's own box takes the frame's corners, so a row's fill stays inside them.
           className={cn(
-            "relative rounded-xl ring-1 ring-border [&>[data-slot=table-container]]:rounded-[inherit] [&>[data-slot=table-container]]:[scrollbar-width:none] [&>[data-slot=table-container]::-webkit-scrollbar]:hidden",
+            "relative mx-(--frame-bleed,0px) rounded-(--frame-radius,var(--radius-xl)) ring-1 ring-(--frame-edge,var(--border)) [&>[data-slot=table-container]]:rounded-[inherit] [&>[data-slot=table-container]]:[scrollbar-width:none] [&>[data-slot=table-container]::-webkit-scrollbar]:hidden",
             pinHead && "[&>[data-slot=table-container]]:max-h-(--size-table-pinned) [&>[data-slot=table-container]]:overflow-y-auto",
             bare && "@container",
             "[&_tbody]:transition-opacity [&_tbody]:duration-quick [&_tbody]:ease-even",
@@ -1363,7 +1363,7 @@ function DataTable<TData extends object>({
             <TableHeader
               aria-hidden={headerHidden || undefined}
               data-folded={headerHidden ? "" : undefined}
-              className={cn(headerHidden && "collapse [&_tr]:border-0", pinHead && "sticky top-0 z-2 bg-sheet")}
+              className={cn(headerHidden && "collapse [&_tr]:border-0", pinHead && "sticky top-0 z-2 bg-(--surface,var(--background))")}
             >
               {table.getHeaderGroups().map((group) => (
                 <TableRow key={group.id}>
