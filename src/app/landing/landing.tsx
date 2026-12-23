@@ -7,9 +7,8 @@ import "@/app/landing/landing.css"
 import { PageTransition } from "@/app/page-transition"
 import { AntonioMark } from "@/components/antonio-mark"
 import { ArrowRightIcon } from "@/components/icons"
+import { Button } from "@/components/ui/button"
 import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
-
-const focus = "rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
 
 // The front door: the mark in fourteen materials on a ring that turns, the
 // name, and the way in. The ring loads on its own after the page.
@@ -49,10 +48,10 @@ function Landing() {
           <AntonioMark tile size={32} />
           António
         </h1>
-        <Link href="/catalogue" className={`group absolute right-5 bottom-5 flex items-center gap-1.5 site-md font-strong pointer-coarse:h-11 md:right-6 md:bottom-6 ${focus}`}>
+        <Button size="xl" nativeButton={false} render={<Link href="/catalogue" />} className="absolute right-5 bottom-5 md:right-6 md:bottom-6">
           Catalogue
-          <ArrowRightIcon className="size-4 transition-transform duration-(--duration-fast) ease-(--ease-drum) group-hover:translate-x-0.5 motion-reduce:transition-none" />
-        </Link>
+          <ArrowRightIcon data-icon="inline-end" />
+        </Button>
       </main>
     </PageTransition>
   )
