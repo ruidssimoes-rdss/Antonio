@@ -2156,7 +2156,7 @@ import { Input } from "@/components/ui/input"
 <GlassMark speed={0} interactive={false} className="size-48" />`,
     use: [
       "One per screen, as the picture in a hero or the docs home. It moves from load, like the Orb.",
-      "Its colours are the mark's: --logo-1 to --logo-5, one grey per pill, Day and Night.",
+      "Its colour is the mark's, --logo-1, Day and Night.",
       "Never as a loading state: use Spinner.",
     ],
   },
