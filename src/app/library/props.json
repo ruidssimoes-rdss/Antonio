@@ -1266,7 +1266,7 @@
     },
     {
      "name": "look",
-     "type": "\"default\" | \"plain\" | \"section\" | \"paper\"",
+     "type": "\"default\" | \"box\" | \"plain\" | \"section\" | \"paper\"",
      "required": false,
      "description": "",
      "default": "\"default\""
@@ -5960,6 +5960,46 @@
      "default": "false"
     }
    ],
+   "also": "<div>"
+  }
+ ],
+ "page-column": [
+  {
+   "name": "ReadingColumn",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "FocusedColumn",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "PageSections",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "PageSection",
+   "props": [
+    {
+     "name": "wide",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "also": "<section>"
+  },
+  {
+   "name": "PageRow",
+   "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "PageActions",
+   "props": [],
    "also": "<div>"
   }
  ],

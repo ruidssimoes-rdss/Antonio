@@ -82,10 +82,15 @@
     "reading-app/como-funciona",
     "reading-app/home",
     "site/blocks/compose",
-    "site/get-started"
+    "site/get-started",
+    "site/shell"
    ],
-   "requiresTokens": [],
-   "size": 847,
+   "requiresTokens": [
+    "--icon-drop",
+    "--text-copy",
+    "--text-copy--line-height"
+   ],
+   "size": 885,
    "synonyms": [
     "disclosure",
     "collapse",
@@ -310,14 +315,15 @@
     "finance-app/settings/bank-rules",
     "finance-app/settings/product-dictionary",
     "reading-app/definicoes",
-    "site/patterns/settings"
+    "site/patterns/settings",
+    "site/shell"
    ],
    "requiresTokens": [
     "--text-section",
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 1918,
+   "size": 1928,
    "synonyms": [
     "confirm",
     "are you sure",
@@ -577,7 +583,8 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [
     "--gutter-fluid",
@@ -587,7 +594,7 @@
     "--sheet",
     "--size-aside"
    ],
-   "size": 26528,
+   "size": 26538,
    "synonyms": [
     "layout",
     "sidebar layout",
@@ -770,7 +777,8 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 897,
@@ -910,7 +918,8 @@
     "site/patterns/no-results",
     "site/patterns/overview",
     "site/patterns/record",
-    "site/patterns/review-agent-work"
+    "site/patterns/review-agent-work",
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 1419,
@@ -1048,7 +1057,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [
     "--brand",
@@ -1179,7 +1189,8 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 1561,
@@ -1878,16 +1889,34 @@
     "site/patterns/overview",
     "site/patterns/record",
     "site/patterns/review-agent-work",
-    "site/patterns/settings"
+    "site/patterns/settings",
+    "site/shell"
    ],
    "requiresTokens": [
+    "--box-clip",
+    "--box-edge",
+    "--box-fill",
+    "--box-flush",
+    "--box-gap",
+    "--box-pad",
+    "--box-radius",
+    "--box-rule",
+    "--box-title",
+    "--box-title-line",
+    "--box-title-tracking",
+    "--box-top",
+    "--card",
+    "--keep-edge",
+    "--radius-xl",
     "--raised-edge",
     "--raised-shadow",
+    "--text-copy",
+    "--text-copy--line-height",
     "--text-section",
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 3002,
+   "size": 3398,
    "synonyms": [],
    "intents": [
     "group one thing on a surface with a title"
@@ -1979,10 +2008,13 @@
     "finance-app/invoices",
     "site/patterns/list",
     "site/patterns/overview",
-    "site/patterns/record"
+    "site/patterns/record",
+    "site/shell"
    ],
    "requiresTokens": [
     "--background",
+    "--chart-height",
+    "--chart-shape",
     "--color-border",
     "--primary",
     "--quiet-foreground",
@@ -1990,7 +2022,7 @@
     "--swatch-1",
     "--swatch-5"
    ],
-   "size": 10489,
+   "size": 10570,
    "synonyms": [
     "graph",
     "plot"
@@ -2049,7 +2081,8 @@
     "site/foundations",
     "site/patterns/list",
     "site/patterns/overview",
-    "site/patterns/record"
+    "site/patterns/record",
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 1065,
@@ -2355,7 +2388,8 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [
     "--radius-xl",
@@ -2486,7 +2520,8 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 1592,
@@ -2746,14 +2781,21 @@
     "finance-app/home",
     "site/patterns/list",
     "site/patterns/overview",
-    "site/patterns/record"
+    "site/patterns/record",
+    "site/shell"
    ],
    "requiresTokens": [
+    "--background",
+    "--border",
+    "--frame-bleed",
+    "--frame-edge",
+    "--frame-radius",
     "--radius-xl",
     "--sheet",
-    "--size-table-pinned"
+    "--size-table-pinned",
+    "--surface"
    ],
-   "size": 20305,
+   "size": 20354,
    "synonyms": [
     "grid",
     "datagrid",
@@ -2933,7 +2975,8 @@
     "reading-app/biblioteca/conjugacoes/[verb]",
     "reading-app/exames/[id]",
     "site/patterns/list",
-    "site/patterns/record"
+    "site/patterns/record",
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 823,
@@ -3029,14 +3072,15 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [
     "--text-section",
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 1842,
+   "size": 1850,
    "synonyms": [
     "modal",
     "window"
@@ -3207,7 +3251,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 2845,
+   "size": 2856,
    "synonyms": [
     "bottom sheet"
    ],
@@ -3303,10 +3347,12 @@
     "site/shell"
    ],
    "requiresTokens": [
+    "--border",
+    "--frame-edge",
     "--text-section",
     "--text-section--line-height"
    ],
-   "size": 2438,
+   "size": 2455,
    "synonyms": [
     "empty state",
     "no data",
@@ -3392,7 +3438,8 @@
     "site/patterns/list",
     "site/patterns/no-results",
     "site/patterns/overview",
-    "site/patterns/record"
+    "site/patterns/record",
+    "site/shell"
    ],
    "requiresTokens": [
     "--text-page-title",
@@ -3495,13 +3542,17 @@
     "site/patterns/no-results",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [
+    "--background",
+    "--field-measure",
+    "--surface",
     "--text-section",
     "--text-section--line-height"
    ],
-   "size": 2700,
+   "size": 2728,
    "synonyms": [],
    "intents": [
     "label input and error text together",
@@ -3948,10 +3999,11 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [],
-   "size": 1315,
+   "size": 1328,
    "synonyms": [
     "preview card",
     "profile card"
@@ -4033,7 +4085,8 @@
     }
    ],
    "usedBy": [
-    "site/blocks/compose"
+    "site/blocks/compose",
+    "site/shell"
    ],
    "requiresTokens": [
     "--field-ink",
@@ -4149,7 +4202,8 @@
     }
    ],
    "usedBy": [
-    "site/blocks/compose"
+    "site/blocks/compose",
+    "site/shell"
    ],
    "requiresTokens": [],
    "synonyms": []
@@ -4424,7 +4478,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [
     "--size-control"
@@ -4618,7 +4673,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [
     "--size-control"
@@ -4799,7 +4855,8 @@
     "reading-app/home",
     "site/patterns/list",
     "site/patterns/overview",
-    "site/patterns/record"
+    "site/patterns/record",
+    "site/shell"
    ],
    "requiresTokens": [
     "--size-row",
@@ -4889,7 +4946,8 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 396,
@@ -4977,7 +5035,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 315,
@@ -5287,7 +5346,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [
     "--size-row",
@@ -5575,7 +5635,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [
     "--size-row"
@@ -5977,7 +6038,8 @@
     "site/patterns/overview",
     "site/patterns/record",
     "site/patterns/settings",
-    "site/patterns/sign-in"
+    "site/patterns/sign-in",
+    "site/shell"
    ],
    "requiresTokens": [
     "--text-display",
@@ -5994,9 +6056,15 @@
     "--text-page-title--line-height",
     "--text-section",
     "--text-section--letter-spacing",
-    "--text-section--line-height"
+    "--text-section--line-height",
+    "--text-sm",
+    "--text-subtitle",
+    "--text-subtitle--line-height",
+    "--title-gap",
+    "--title-weight",
+    "--title-wrap"
    ],
-   "size": 3277,
+   "size": 3386,
    "synonyms": [],
    "intents": [
     "top of a page with title and actions"
@@ -6460,7 +6528,7 @@
     "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
-   "size": 846,
+   "size": 858,
    "synonyms": [
     "flyout",
     "bubble"
@@ -6709,14 +6777,30 @@
      "slug": "lesson"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/shell"
+   ],
    "requiresTokens": [
+    "--muted-foreground",
+    "--prose-gap",
+    "--prose-h2",
+    "--prose-h2-line",
+    "--prose-h3",
+    "--prose-h3-ink",
+    "--prose-h3-line",
+    "--prose-head",
+    "--prose-out",
+    "--prose-part",
+    "--prose-row",
+    "--prose-table",
+    "--prose-wide",
     "--text-book",
     "--text-book--line-height",
     "--text-reading",
-    "--text-reading--line-height"
+    "--text-reading--line-height",
+    "--text-sm"
    ],
-   "size": 1992,
+   "size": 2132,
    "synonyms": [
     "markdown",
     "rich text",
@@ -6884,7 +6968,8 @@
     "site/patterns/record",
     "site/patterns/review-agent-work",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 4621,
@@ -7083,7 +7168,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [
     "--foreground",
@@ -7172,7 +7258,8 @@
     "site/patterns/list",
     "site/patterns/no-results",
     "site/patterns/overview",
-    "site/patterns/record"
+    "site/patterns/record",
+    "site/shell"
    ],
    "requiresTokens": [
     "--size-control"
@@ -7377,7 +7464,8 @@
     "site/canvas",
     "site/patterns/record",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [
     "--radius-md",
@@ -7544,7 +7632,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 746,
@@ -7632,6 +7721,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system"
    ],
    "requiresTokens": [
@@ -7640,7 +7730,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 1694,
+   "size": 1702,
    "synonyms": [
     "side panel",
     "slide over",
@@ -7815,7 +7905,8 @@
     "reading-app/home",
     "site/patterns/list",
     "site/patterns/overview",
-    "site/patterns/record"
+    "site/patterns/record",
+    "site/shell"
    ],
    "requiresTokens": [],
    "size": 366,
@@ -8053,7 +8144,7 @@
     "--raised-edge",
     "--sheet"
    ],
-   "size": 2579,
+   "size": 2590,
    "synonyms": [],
    "intents": [
     "two cards side by side filling the panel"
@@ -8149,17 +8240,20 @@
     "finance-app/invoices",
     "site/patterns/list",
     "site/patterns/overview",
-    "site/patterns/record"
+    "site/patterns/record",
+    "site/shell"
    ],
    "requiresTokens": [
     "--chart-3",
     "--duration-move",
+    "--keep-edge",
     "--raised-edge",
+    "--stat-top",
     "--text-figure",
     "--text-figure--letter-spacing",
     "--text-figure--line-height"
    ],
-   "size": 3656,
+   "size": 3681,
    "synonyms": [
     "kpi",
     "metric"
@@ -8356,7 +8450,8 @@
     "reading-app/home",
     "site/foundations",
     "site/patterns/settings",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [
     "--duration-move",
@@ -8446,10 +8541,20 @@
     "site/patterns/list",
     "site/patterns/no-results",
     "site/patterns/overview",
-    "site/patterns/record"
+    "site/patterns/record",
+    "site/shell"
    ],
-   "requiresTokens": [],
-   "size": 2222,
+   "requiresTokens": [
+    "--border",
+    "--frame-bleed",
+    "--frame-edge",
+    "--frame-inset",
+    "--frame-radius",
+    "--radius-xl",
+    "--text-copy",
+    "--text-copy--line-height"
+   ],
+   "size": 2307,
    "synonyms": [
     "rows",
     "list"
@@ -8728,7 +8833,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [
     "--quiet-foreground",
@@ -8836,7 +8942,8 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/sign-in",
-    "site/patterns/unsaved-changes"
+    "site/patterns/unsaved-changes",
+    "site/shell"
    ],
    "requiresTokens": [
     "--radius-lg"
@@ -9842,6 +9949,12 @@
     "site/library"
    ],
    "requiresTokens": [
+    "--background",
+    "--border",
+    "--frame-edge",
+    "--frame-radius",
+    "--radius-lg",
+    "--surface",
     "--text-heading",
     "--text-heading--letter-spacing",
     "--text-heading--line-height",
@@ -9849,7 +9962,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 863,
+   "size": 897,
    "synonyms": [],
    "intents": [
     "a few figures with labels in a row"
@@ -10659,7 +10772,8 @@
    ],
    "usedBy": [
     "reading-app/aula/[id]",
-    "site/library"
+    "site/library",
+    "site/shell"
    ],
    "requiresTokens": [
     "--background",

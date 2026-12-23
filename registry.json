@@ -1895,6 +1895,21 @@
       ]
     },
     {
+      "name": "page-column",
+      "type": "registry:ui",
+      "title": "page-column",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/page-column.tsx",
+          "type": "registry:ui",
+          "target": "@ui/page-column.tsx"
+        }
+      ]
+    },
+    {
       "name": "page-grid",
       "type": "registry:ui",
       "title": "Page Grid",

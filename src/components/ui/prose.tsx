@@ -28,13 +28,13 @@ const prose = [
   "min-w-0 text-foreground wrap-break-word",
   "*:first:mt-0 *:last:mb-0",
   // Blocks
-  "[&_p]:my-3",
+  "[&_p]:my-(--prose-gap,--spacing(3))",
   "[&_h1]:mt-5 [&_h1]:mb-2 [&_h1]:text-base [&_h1]:leading-6 [&_h1]:font-medium",
-  "[&_h2]:mt-5 [&_h2]:mb-2 [&_h2]:font-medium",
-  "[&_h3]:mt-5 [&_h3]:mb-2 [&_h3]:font-medium [&_h3]:text-muted-foreground",
+  "[&_h2]:mt-(--prose-part,--spacing(5)) [&_h2]:mb-(--prose-head,--spacing(2)) [&_h2]:text-[length:var(--prose-h2,1em)] [&_h2]:leading-(--prose-h2-line,1lh) [&_h2]:font-medium",
+  "[&_h3]:mt-(--prose-part,--spacing(5)) [&_h3]:mb-(--prose-head,--spacing(2)) [&_h3]:text-[length:var(--prose-h3,1em)] [&_h3]:leading-(--prose-h3-line,1lh) [&_h3]:font-medium [&_h3]:text-(--prose-h3-ink,var(--muted-foreground))",
   "[&_h4]:mt-4 [&_h4]:mb-1 [&_h4]:font-medium [&_h4]:text-muted-foreground",
   // Lists
-  "[&_ul]:my-3 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:my-3 [&_ol]:list-decimal [&_ol]:ps-5",
+  "[&_ul]:my-(--prose-gap,--spacing(3)) [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:my-(--prose-gap,--spacing(3)) [&_ol]:list-decimal [&_ol]:ps-5",
   "[&_li]:my-1 [&_li]:ps-1 [&_li::marker]:text-muted-foreground [&_ol>li::marker]:tabular-nums",
   "[&_li>ul]:my-1 [&_li>ol]:my-1 [&_li>p]:my-1",
   // Inline
@@ -44,15 +44,15 @@ const prose = [
   "[&_kbd]:rounded-sm [&_kbd]:bg-muted [&_kbd]:px-1 [&_kbd]:font-sans [&_kbd]:text-xs [&_kbd]:text-muted-foreground",
   "[&_mark]:rounded-xs [&_mark]:bg-selected [&_mark]:px-0.5 [&_mark]:text-foreground",
   // Code blocks
-  "[&_pre]:my-3 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-muted [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-5",
+  "[&_pre]:my-(--prose-gap,--spacing(3)) [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-muted [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-xs [&_pre]:leading-5",
   // Quotes and rules
-  "[&_blockquote]:my-3 [&_blockquote]:border-s-2 [&_blockquote]:border-control-edge [&_blockquote]:ps-3 [&_blockquote]:text-muted-foreground",
+  "[&_blockquote]:my-(--prose-gap,--spacing(3)) [&_blockquote]:border-s-2 [&_blockquote]:border-control-edge [&_blockquote]:ps-3 [&_blockquote]:text-muted-foreground",
   "[&_hr]:my-5 [&_hr]:border-border",
   // Tables: in their own scrolling box when wrapped in a div, else they shrink to fit.
-  "[&_table]:my-3 [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_table]:tabular-nums",
+  "[&_table]:my-(--prose-gap,--spacing(3)) [&_table]:mx-(--prose-out,0px) [&_table]:w-(--prose-wide,100%) [&_table]:border-collapse [&_table]:text-[length:var(--prose-table,var(--text-sm))] [&_table]:tabular-nums",
   "[&_th]:h-7 [&_th]:border-b [&_th]:border-border [&_th]:px-2 [&_th]:text-start [&_th]:text-xs [&_th]:font-normal [&_th]:text-muted-foreground [&_th:first-child]:ps-0",
-  "[&_td]:h-8 [&_td]:border-b [&_td]:border-border [&_td]:px-2 [&_td:first-child]:ps-0 [&_tr:last-child>td]:border-b-0",
-  "[&_img]:my-3 [&_img]:w-full [&_img]:rounded-md",
+  "[&_td]:h-(--prose-row,--spacing(8)) [&_td]:border-b [&_td]:border-border [&_td]:px-2 [&_td:first-child]:ps-0 [&_tr:last-child>td]:border-b-0",
+  "[&_img]:my-(--prose-gap,--spacing(3)) [&_img]:mx-(--prose-out,0px) [&_img]:w-(--prose-wide,100%) [&_img]:max-w-none [&_img]:rounded-md",
 ].join(" ")
 
 const reading = "text-[length:var(--text-reading)] leading-(--text-reading--line-height)"

@@ -44,6 +44,7 @@ function PopoverContent({
         <PopoverPrimitive.Popup
           {...reducedScope}
           data-slot="popover-content"
+          data-surface="overlay"
           className={cn(
             "z-50 flex w-72 flex-col gap-2.5 rounded-xl border border-popover-border bg-popover p-2.5 text-sm text-popover-foreground shadow-paper outline-hidden",
             growFromTrigger,

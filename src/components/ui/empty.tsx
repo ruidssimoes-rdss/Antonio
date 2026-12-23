@@ -51,7 +51,7 @@ function Empty({
           size === "page" && "gap-5",
           size === "card" && "gap-3 p-4",
           size === "inline" && "flex-none flex-row flex-wrap gap-2 p-0 text-left",
-          bordered && "border border-dashed",
+          bordered && "border border-dashed border-(--frame-edge,var(--border))",
           className
         )}
         {...props}

@@ -96,7 +96,8 @@ function PageHeaderRow({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function PageHeaderContent({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="page-header-content" className={cn("flex min-w-0 flex-col gap-1", className)} {...props} />
+  const section = React.useContext(PageHeaderSizeContext) === "section"
+  return <div data-slot="page-header-content" className={cn("flex min-w-0 flex-col", section ? "gap-1" : "gap-(--title-gap,--spacing(1))", className)} {...props} />
 }
 
 // level sets the heading's tag where the size's own (h1, or h2 for a
@@ -127,8 +128,8 @@ function PageHeaderTitle({
       data-size={size === "heading" || size === "display" || size === "hero" ? size : undefined}
       className={cn(
         "text-foreground",
-        size === "display" || size === "hero" ? "weight-display" : "font-medium",
-        size === "display" || size === "hero" ? "text-balance" : wrap ? "text-pretty" : "truncate",
+        size === "display" || size === "hero" ? "weight-display" : size === "heading" || section ? "font-medium" : "font-(--title-weight,500)",
+        size === "display" || size === "hero" ? "text-balance" : wrap ? "text-pretty" : size === "heading" || section ? "truncate" : "overflow-hidden text-balance text-ellipsis whitespace-(--title-wrap,nowrap)",
         // Display type is trimmed to its cap height and baseline, so the gap
         // above and below it is the gap you see, and hangs its left side
         // bearing (0.03em) so its first letter lines up with the body under it.
@@ -149,7 +150,14 @@ function PageHeaderTitle({
 }
 
 function PageHeaderDescription({ className, ...props }: React.ComponentProps<"p">) {
-  return <p data-slot="page-header-description" className={cn("text-sm text-muted-foreground", className)} {...props} />
+  const section = React.useContext(PageHeaderSizeContext) === "section"
+  return (
+    <p
+      data-slot="page-header-description"
+      className={cn("text-muted-foreground", section ? "text-sm" : "text-[length:var(--text-subtitle,var(--text-sm))] leading-(--text-subtitle--line-height,16px)", className)}
+      {...props}
+    />
+  )
 }
 
 type PageHeaderAction = {

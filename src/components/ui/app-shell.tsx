@@ -2201,6 +2201,7 @@ function AppShell({
           )}
           <div
             data-slot="app-shell-panel"
+            data-surface="panel"
             className={cn(
               "relative flex min-w-0 flex-1 overflow-hidden rounded-lg border border-(--panel-edge) bg-sheet shadow-(--panel-shadow)",
               side && "@3xl/app-shell:rounded-2xl",

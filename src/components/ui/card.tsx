@@ -1,7 +1,7 @@
 import * as React from "react"
 import { cn } from "cn"
 
-// Card: four surfaces by job (default, plain, section, paper), slots for the
+// Card: five surfaces by job (default, box, plain, section, paper), slots for the
 // rest. One padding on the card itself (20, or 16 for size="sm"), the same
 // on all four sides, and the same step between its blocks (media, header,
 // content, footer), so everything inside starts on one left edge.
@@ -38,7 +38,7 @@ function Card({
   ...props
 }: Omit<React.ComponentProps<"div">, "onSelect"> & {
   size?: "default" | "sm" | "compact"
-  look?: "default" | "plain" | "section" | "paper"
+  look?: "default" | "box" | "plain" | "section" | "paper"
   selected?: boolean
   onSelect?: () => void
   onOpen?: () => void
@@ -80,8 +80,10 @@ function Card({
           }
         : { onClick, onDoubleClick, onKeyDown })}
       className={cn(
-        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card p-(--card-spacing) text-sm text-card-foreground ring-1 ring-(--raised-edge) [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(4)] data-[size=compact]:py-3",
-        look === "default" && "shadow-(--raised-shadow)",
+        "group/card flex flex-col gap-(--card-spacing) rounded-xl bg-card p-(--card-spacing) text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-card-foreground ring-1 ring-(--keep-edge,var(--raised-edge)) [--card-spacing:--spacing(5)] data-[size=sm]:[--card-spacing:--spacing(4)] data-[size=compact]:py-3",
+        look === "default" && !interactive ? "[overflow:var(--box-clip,hidden)]" : "overflow-hidden",
+        (look === "default" || look === "box") && "shadow-(--raised-shadow)",
+        look === "default" && !interactive && SURFACED,
         look === "plain" && "overflow-visible rounded-none bg-transparent p-0 ring-0",
         look === "section" && "overflow-visible rounded-none border-t border-border bg-transparent p-0 pt-4 ring-0 [--card-spacing:--spacing(4)] data-[size=sm]:[--card-spacing:--spacing(4)]",
         look === "section" && "has-[[data-slot=data-table]]:border-t-0 has-[[data-slot=data-table]]:pt-0 [&_[data-slot=card-title]]:text-[length:var(--text-section)] [&_[data-slot=card-title]]:leading-(--text-section--line-height) [&_[data-slot=card-title]]:tracking-(--text-section--letter-spacing)",
@@ -93,6 +95,13 @@ function Card({
     />
   )
 }
+
+// The default look answers the surface it sits on (globals.css, Surfaces). On
+// a page it is the box. In a panel, an overlay, another card, or a reading or
+// focused page, the surface takes the box away and it is a section. A card
+// that is chosen or opened, and look "box", keep the box everywhere.
+const SURFACED =
+  "gap-(--box-gap,var(--card-spacing)) rounded-(--box-radius,var(--radius-xl)) border-t-(length:--box-rule,0px) bg-(--box-fill,var(--card)) px-(--box-pad,var(--card-spacing)) pt-(--box-top,var(--card-spacing)) pb-(--box-pad,var(--card-spacing)) ring-(--box-edge,var(--raised-edge)) has-[>[data-slot=card-content]>:is([data-slot=data-table],[data-bordered])]:border-t-0 has-[>[data-slot=card-content]>:is([data-slot=data-table],[data-bordered])]:pt-(--box-flush,var(--card-spacing)) [[data-slot=page-sections]>&:first-child]:border-t-0 [[data-slot=page-sections]>&:first-child]:pt-(--box-flush,var(--card-spacing)) [&_[data-slot=card-title]]:text-[length:var(--box-title,var(--text-copy))] [&_[data-slot=card-title]]:leading-(--box-title-line,var(--text-copy--line-height)) [&_[data-slot=card-title]]:tracking-(--box-title-tracking,0)"
 
 // The selected look: the selected fill and the edge one grey up, as a
 // selected table row's fill with the card keeping its frame. Hover is the
@@ -125,7 +134,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
-      className={cn("col-start-1 row-start-1 truncate text-sm leading-4 font-medium *:data-[slot=badge]:-my-0.5", className)}
+      className={cn("col-start-1 row-start-1 truncate text-[length:var(--text-copy)] leading-(--text-copy--line-height) font-medium *:data-[slot=badge]:-my-0.5", className)}
       {...props}
     />
   )
@@ -135,7 +144,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-description"
-      className={cn("col-[1/-1] row-start-2 text-sm text-muted-foreground group-has-data-[slot=card-icon]/card-header:col-[1/2]", className)}
+      className={cn("col-[1/-1] row-start-2 text-muted-foreground group-has-data-[slot=card-icon]/card-header:col-[1/2]", className)}
       {...props}
     />
   )

@@ -66,6 +66,7 @@ function SheetContent({
       <SheetOverlay />
       <SheetPrimitive.Popup
         data-slot="sheet-content"
+        data-surface="overlay"
         data-side={side}
         data-floating={floating || undefined}
         className={cn(
