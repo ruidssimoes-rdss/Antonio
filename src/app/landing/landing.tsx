@@ -45,9 +45,12 @@ function Landing() {
             key={round}
             ref={canvas}
             tabIndex={0}
+            // the ring is for someone who came by keyboard, not for a click followed by any key
+            onPointerDown={(event) => event.currentTarget.toggleAttribute("data-touched", true)}
+            onBlur={(event) => event.currentTarget.toggleAttribute("data-touched", false)}
             role="img"
             aria-label="António's logo in thirty-one materials, on a ribbon of tiles. The arrow keys move it, Enter opens the tile in the middle into its layers, Escape closes it."
-            className="absolute inset-0 size-full outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+            className="absolute inset-0 size-full outline-none select-none focus-visible:not-data-touched:ring-2 focus-visible:not-data-touched:ring-ring focus-visible:not-data-touched:ring-inset"
           />
         )}
         <h1 className="pointer-events-none absolute top-5 left-5 flex items-center gap-2 site-md font-strong md:top-6 md:left-6">

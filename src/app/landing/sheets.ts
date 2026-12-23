@@ -22,6 +22,7 @@ type Sheet = {
 type Recipe = {
   gaps: number[] // between one sheet and the next
   sheets: Sheet[]
+  volume?: string // the shape of what floats free: public/landing/<volume>
   under?: string // one more picture, for what the letter covers: public/landing/<under>.webp
 }
 
@@ -197,22 +198,25 @@ const recipes: Record<string, Recipe> = {
       },
     ],
   },
-  // glass, pressed flowers, paper
+  // glass, the blossoms and petals one by one, paper
   flowers: {
     under: "flowers-c",
-    gaps: [0.15, 0.075],
+    volume: "flowers-v.webp",
+    gaps: [0.15, 0.05, 0.05, 0.05, 0.1],
     sheets: [
       {
         thick: 0.01,
         glsl: `c=vec3(.86,.93,.91);a=.10;gl=1.;rim=vec4(vec3(.55,.72,.67)*(.8+.35*S(.5,.1,abs(z))),.85);`,
       },
+      ...[0, 1, 2, 3].map((layer) => ({
+        thick: 0.002, film: true,
+        glsl: `vec3 nt,q;float back=petals(u,${layer}.,q,nt);a=S(.25,.6,q.z);c=P(q.xy);c*=1.+clamp(1.1*(dot(nt,lt)-lt.z),-.38,.32)-.16*back;c+=c*pow(1.-abs(nt.z),2.)*.35;
+          ${layer ? `float sh=petal(us,${layer - 1}.,2.).b;c*=1.-.30*sh*uO;` : ""}`,
+      })),
       {
-        thick: 0.002, film: true, lift: [0.006, 0.008, 0.002, 1],
-        glsl: `vec3 w=P(u);float s=max(w.r,max(w.g,w.b))-min(w.r,min(w.g,w.b));a=max(S(.0,.006,d),S(.16,.28,s)*S(-.03,-.012,d));c=w;`,
-      },
-      {
-        thick: 0.008, shade: [1, 0.3, -1],
-        glsl: `c=texture(tB,u).rgb;float f=S(.88,.98,n2(u*mat2(.8,.6,-.6,.8)*vec2(40.,220.)));c-=f*.05;rim=vec4(vec3(.86,.83,.76)*(.86+.24*n2(vec2(al*90.,z*5.))),1.);`,
+        thick: 0.008,
+        glsl: `c=texture(tB,u).rgb;float f=S(.88,.98,n2(u*mat2(.8,.6,-.6,.8)*vec2(40.,220.)));c-=f*.05;float sh=0.;for(int i=0;i<4;i++){float k=float(i);vec2 s=.5+(vQ+lt.xy/max(lt.z,.55)*vec2(1,-1)*(uQ.x+.05*(3.-k)))*uZ;sh=max(sh,petal(s,k,2.).b*(.75+.08*k));}c*=1.-.36*sh*uO;
+          rim=vec4(vec3(.86,.83,.76)*(.86+.24*n2(vec2(al*90.,z*5.))),1.);`,
       },
     ],
   },
@@ -269,6 +273,57 @@ const recipes: Record<string, Recipe> = {
       {
         thick: 0.003, shade: [1, 0.18, 1],
         glsl: `vec2 q=u-vec2(-.05,1.02);float r=length(q),t=atan(-q.y,q.x)+.05*sin(r*7.),k=t*5.2+.10*n2(u*5.),id=floor(k),v=abs(fract(k)-.5)*r/5.2,x=abs(fract(r*2.3+h1(vec2(id,3.))+.10*sin(k*6.28))-.5)/2.3,ve=max(S(.0042+px,.0014,v),S(.0030+px,.0008,x)*.75);float g=fbm(u*46.),m=n2(u*190.);c=mix(vec3(.66,.545,.39)*(.88+.22*g+.06*m),vec3(.25,.16,.10),ve);a=mix(.62,.96,ve);hi=(.5+.5*cos(6.2832*(dot(VT.xy,vec2(1.6,1.2))+g*.7+vec3(0.,.33,.67))))*.07*uO;gl=.8;rim=vec4(.40,.28,.18,.95);`,
+      },
+    ],
+  },
+  // ink in beads and drops, and the paper it soaked into
+  ink: {
+    under: "ink-c",
+    volume: "ink-v.bin",
+    gaps: [0.21],
+    sheets: [
+      {
+        thick: 0.002, film: true,
+        glsl: `vec3 q,nt;a=solid(u,.12,.0035,q,nt);vec3 N=X*nt.x+Y*nt.y+Z*nt.z;float f=pow(1.-max(dot(N,v),0.),4.),l=max(dot(nt,lt),0.);c=vec3(.016,.017,.022)+vec3(.020,.022,.030)*l;
+          hi=a*(room(reflect(-v,N))*(.17+.75*f)+vec3(1.)*pow(max(dot(N,normalize(L0+v)),0.),130.)*.9+vec3(.10,.11,.14)*pow(1.-max(dot(N,v),0.),2.5));`,
+      },
+      {
+        thick: 0.012,
+        glsl: `float w=fbm(u*34.),st=S(-.006,.007,d+(w-.5)*.022),bl=S(-.030,.0,d+(w-.5)*.03);c=texture(tB,u).rgb;c*=1.-.10*bl;c=mix(c,vec3(.47,.475,.50)*(.72+.5*fbm(u*13.+3.)),st*(.62+.3*S(.45,.7,w)));
+          float sh=S(-.0009,.0007,field(us).x);c*=1.-.30*sh*uO;rim=vec4(vec3(.90,.89,.86)*(.86+.2*n2(vec2(al*140.,z*8.))),1.);`,
+      },
+    ],
+  },
+  // the fluid, still glowing, and the dark plate it lights
+  glow: {
+    under: "glow-c",
+    volume: "glow-v.bin",
+    gaps: [0.22],
+    sheets: [
+      {
+        thick: 0.002, film: true,
+        glsl: `vec3 q,nt;a=solid(u,.10,.005,q,nt);vec3 N=X*nt.x+Y*nt.y+Z*nt.z;float nv=max(dot(N,v),0.),f=pow(1.-nv,3.);vec2 in_=q.xy-vec2(VT.x,-VT.y)/max(VT.z,.3)*.018*nv;vec3 w=P(in_),w2=P(in_-nt.xy*vec2(.012,-.012));
+          c=max(w,w2*.8)*1.15;c=max(c,mix(vec3(.10,.62,.16),vec3(.55,.98,.20),nv)*(.45+.55*nv));c+=vec3(.20,.30,.03)*pow(nv,3.);
+          hi=a*(room(reflect(-v,N))*(.05+.45*f)+vec3(.8,1.,.75)*pow(max(dot(N,normalize(L0+v)),0.),120.)*.8)+vec3(.10,.55,.14)*(1.-a)*exp(-max(-q.z,0.)/.016)*.42*uO;`,
+      },
+      {
+        thick: 0.02,
+        glsl: `float ds=D(us),g=S(-.0015,.0015,d),p=exp(min(ds,0.)*15.);c=texture(tB,u).rgb*1.1;c*=1.-.55*g;c+=vec3(.05,.50,.11)*p*(.34+.30*g)*uO+vec3(.12,.85,.22)*exp(-abs(d)*260.)*(.25+.5*p)*uO;gl=.9;rim=vec4(vec3(.05,.10,.09)+vec3(.02,.20,.05)*S(.5,.1,abs(z)),1.);`,
+      },
+    ],
+  },
+  // a cloud as deep as it is wide, and the sky behind it
+  clouds: {
+    volume: "clouds-v.bin",
+    gaps: [0.25],
+    sheets: [
+      {
+        thick: 0.002, film: true,
+        glsl: `vec4 k=cloud(u,lt);a=k.a;c=k.rgb/max(k.a,.001);`,
+      },
+      {
+        thick: 0.03,
+        glsl: `c=texture(tB,fold(u)).rgb;c*=1.-.16*S(-.05,.03,D(us))*uO;gl=.55;vec3 e=texture(tB,fold(u)).rgb;rim=vec4(e*(.8+.4*S(.1,.5,abs(z)))+.08,1.);`,
       },
     ],
   },
@@ -455,6 +510,32 @@ const recipes: Record<string, Recipe> = {
 // tileFragment, so a sheet can use every function there.
 const sheetMain = (sheets: Sheet[]) => `vec2 deep_(vec2 u,float z){return u-VT.xy/max(VT.z,.38)*z*uZ*vec2(1,-1);}
 float hill(vec2 u){float d=D(u),t=S(-.108,.010,d),n=fbm(u*2.7+4.);return 5.75*t*(.93+.07*n)+(1.-t)*min(1.7*max(n-.34,0.)*S(.03,.16,-d),.86);}
+// What floats free of its sheet. A solid is a field over the picture: half its
+// thickness squared, below 0 outside it, and the height of its middle. A ray
+// is followed through it; q is where it lands, nt the way the surface faces.
+uniform highp sampler2D tV;
+vec2 field(vec2 u){return texture(tV,(u-.2)/.6).rg;}
+vec2 stirred(vec2 u,float by){vec2 f=field(u+by*sin(u.yx*vec2(19.,23.)+T*vec2(.8,.65)));f.y+=by*1.6*sin(T*.9+u.x*13.+u.y*9.);return f;}
+float solid(vec2 u,float reach,float by,out vec3 q,out vec3 nt){
+ vec2 k=vec2(VT.x,-VT.y)/max(VT.z,.2);float g=max(uO,.03),z=reach,dz=reach/22.,best=-1.,zb=0.;bool hit=false;
+ for(int i=0;i<44;i++){vec2 f=stirred(u+k*z,by);float w=z/g-f.y,m=f.x-w*w;if(m>best){best=m;zb=z;}if(m>0.){hit=true;break;}z-=dz;}
+ if(hit){float a=zb,b=zb+dz;for(int i=0;i<5;i++){float h=(a+b)*.5;vec2 f=stirred(u+k*h,by);float w=h/g-f.y;if(f.x-w*w>0.)a=h;else b=h;}zb=a;}
+ vec2 p=u+k*zb;float e=.0032;vec2 f=stirred(p,by),fx=stirred(p+vec2(e,0),by)-stirred(p-vec2(e,0),by),fy=stirred(p+vec2(0,e),by)-stirred(p-vec2(0,e),by);float w=zb/g-f.y;
+ nt=normalize(vec3(-(fx.x+2.*w*fx.y),fy.x+2.*w*fy.y,4.*e*w/g)+vec3(0.,0.,1e-7));q=vec3(p,hit?0.:-sqrt(max(-best,0.)));
+ float px=(length(dFdx(u))+length(dFdy(u)))*.5;return hit?1.:S(-px*.018,0.,best);}
+// One layer of blossoms: cover, height and a soft shadow, four layers to a picture.
+vec3 petal(vec2 u,float j,float l){vec2 q=clamp((u-.2)/.6,.012,.988);return textureLod(tV,(vec2(mod(j,2.),floor(j*.5))+q)*.5,l).rgb;}
+float petals(vec2 u,float j,out vec3 q,out vec3 nt){
+ vec2 k=vec2(VT.x,-VT.y)/max(VT.z,.2);float g=.062*uO+.0005,z=g*1.02,dz=g*1.04/18.,l=max(0.,log2((length(dFdx(u))+length(dFdy(u)))*.5*853.)),was=1.,back=0.;q=vec3(u,0.);
+ for(int i=0;i<19;i++){vec3 f=petal(u+k*z,j,l);float s=z-f.g*g;if(s*was<=0.){float zh=z+dz*abs(s)/max(abs(s)+abs(was),1e-6);vec2 p=u+k*zh;float m=petal(p,j,l).r;if(m>q.z){q=vec3(p,m);back=was<0.?1.:0.;}if(m>.6)break;}was=s;z-=dz;}
+ float e=.004;nt=normalize(vec3((petal(q.xy-vec2(e,0),j,1.).g-petal(q.xy+vec2(e,0),j,1.).g)*g,(petal(q.xy+vec2(0,e),j,1.).g-petal(q.xy-vec2(0,e),j,1.).g)*g,2.*e));return back;}
+float n3(vec3 p){float i=floor(p.z),f=p.z-i;f=f*f*(3.-2.*f);return mix(n2(p.xy+i*17.3),n2(p.xy+i*17.3+17.3),f);}
+float mist(vec3 p,float g){vec2 f=field(p.xy);float w=p.z/g-f.y,m=(f.x-w*w)/.0009;if(m<-1.3)return 0.;vec3 q=p*vec3(1.,1.,1./g)+vec3(T*.004,-T*.003,T*.006);return S(-.1,1.5,m*.9+(n3(q*38.)*.58+n3(q*84.+5.)*.28+n3(q*190.+9.)*.14-.5)*3.);}
+vec4 cloud(vec2 u,vec3 l){
+ vec2 k=vec2(VT.x,-VT.y)/max(VT.z,.2);float g=max(uO,.05),dz=.20/36.,z=.10-dz*h1(gl_FragCoord.xy),long_=dz*length(vec3(k,1.));vec4 o=vec4(0.);
+ for(int i=0;i<36;i++){vec3 p=vec3(u+k*z,z);float m=mist(p,g);if(m>.01){float s=mist(p+l*vec3(1,-1,1)*.013,g)*.6+mist(p+l*vec3(1,-1,1)*.034,g)*.4,lit=exp(-s*1.5);vec3 c=mix(vec3(.60,.50,.57),vec3(1.05,.99,.93),lit);c=mix(c,c*vec3(1.,.86,.78),S(.40,.80,p.y));
+   float a=1.-exp(-m*long_*95.);o+=vec4(c*a,a)*(1.-o.a);if(o.a>.98)break;}z-=dz;}
+ return o;}
 void main(){vec3 n=normalize(vN),v=normalize(-vP);vec2 u=.5+vQ*uZ;float d=D(u),px=(length(dFdx(vQ))+length(dFdy(vQ)))*.5*uZ;vec3 X=uR[0],Y=uR[1],Z=uR[2],L0=normalize(vec3(-.52,.62,.62)),lt=vec3(dot(L0,X),dot(L0,Y),dot(L0,Z));VT=vec3(dot(v,X),dot(v,Y),dot(v,Z));
  vec3 c=vec3(0),hi=vec3(0);float a=1.,gl=0.,z=vL.z/.046,al=abs(vL.x)>abs(vL.y)?vL.y:vL.x;vec4 rim=vec4(1);
  vec2 ab=abs(vQ)-(.5-uK);float R0=length(max(ab,0.))+min(max(ab.x,ab.y),0.)-uK;vec2 ql=vQ+lt.xy/max(lt.z,.55)*vec2(1,-1)*uQ.x,us=.5+ql*uZ;

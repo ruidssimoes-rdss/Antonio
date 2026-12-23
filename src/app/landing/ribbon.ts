@@ -95,26 +95,39 @@ function fan(around: Four[]) {
   return new Float32Array([0, 0, ...points.flat(), ...points[0]])
 }
 
-// letter.bin: the letter's distance and cushion, each value as its step from
-// the one before; then the net's points and its triangles. All 16-bit, low
-// bytes first, deflated. The map gains the way out of the letter, x and y.
-async function unpack(packed: Blob) {
+// A file of 16-bit values, low bytes first, deflated.
+async function values16(packed: Blob) {
   const bytes = new Uint8Array(await new Response(packed.stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer())
   const length = bytes.length / 2
-  const values = new Int16Array(length)
-  for (let i = 0; i < length; i++) values[i] = bytes[i] | (bytes[i + length] << 8)
+  return Int16Array.from({ length }, (_, i) => bytes[i] | (bytes[i + length] << 8))
+}
 
+// Rows of values, each kept as its step from the one before.
+const added = (steps: Int16Array, width: number) => {
+  let value = 0
+  return steps.map((by, i) => (value = i % width ? value + by : by))
+}
+
+// The shape of what floats free of an opened tile, SOLID a side: half its
+// thickness squared, and the height of its middle.
+const SOLID = 192
+async function unpackSolid(packed: Blob) {
+  const values = added(await values16(packed), SOLID)
+  const area = SOLID * SOLID
+  return Float32Array.from({ length: area * 2 }, (_, i) => (i % 2 ? values[area + (i >> 1)] / 1.5e5 : values[i >> 1] / 4e6))
+}
+
+// letter.bin: the letter's distance and cushion, each value as its step from
+// the one before; then the net's points and its triangles. All 16-bit.
+// The map gains the way out of the letter, x and y.
+async function unpack(packed: Blob) {
+  const values = await values16(packed)
   const area = DETAIL * DETAIL
   const map = new Float32Array(area * 4)
   for (const [part, scale] of [200, 32000].entries()) {
-    for (let y = 0; y < DETAIL; y++) {
-      let value = 0
-      for (let x = 0; x < DETAIL; x++) {
-        const i = y * DETAIL + x
-        value = ((value + values[part * area + i]) << 16) >> 16
-        map[i * 4 + part] = value / scale
-      }
-    }
+    added(values.subarray(part * area, (part + 1) * area), DETAIL).forEach((value, i) => {
+      map[i * 4 + part] = value / scale
+    })
   }
   for (let y = 0; y < DETAIL; y++) {
     for (let x = 0; x < DETAIL; x++) {
@@ -168,9 +181,11 @@ function createRibbon(canvas: HTMLCanvasElement, reduced: boolean, lost: () => v
   const sharp = tiles.map(() => false)
   let closest: number[] = []
 
-  // Each opened tile's program for its sheets, and its extra picture.
+  // Each opened tile's program for its sheets, and its extra picture and
+  // the shape of what floats free of it.
   const layered: Record<string, Program | undefined> = {}
   const extra: Record<string, WebGLTexture | undefined> = {}
+  const volumes: Record<string, WebGLTexture | undefined> = {}
   const coming: Record<string, Promise<void> | undefined> = {}
   const failed = new Set<string>()
   let recent: string[] = []
@@ -230,7 +245,7 @@ function createRibbon(canvas: HTMLCanvasElement, reduced: boolean, lost: () => v
     while (patient && !gone && !gl.isContextLost() && !gl.getProgramParameter(program.made, patient.COMPLETION_STATUS_KHR)) await new Promise((resolve) => setTimeout(resolve, 30))
     if (gone || !gl.getProgramParameter(program.made, gl.LINK_STATUS)) throw new Error("landing: a tile's program did not build")
     gl.useProgram(program.made)
-    for (const [unit, name] of ["tA", "tD", "tG", "tW", "tB"].entries()) gl.uniform1i(program.at(name), unit)
+    for (const [unit, name] of ["tA", "tD", "tG", "tW", "tB", "tV"].entries()) gl.uniform1i(program.at(name), unit)
     return program
   }
 
@@ -262,6 +277,15 @@ function createRibbon(canvas: HTMLCanvasElement, reduced: boolean, lost: () => v
       if (sides) gl.texParameteri(gl.TEXTURE_2D, sides.TEXTURE_MAX_ANISOTROPY_EXT, 4)
     }
     gl.activeTexture(gl.TEXTURE0)
+    return made
+  }
+
+  const volume = async (file: string) => {
+    if (file.endsWith(".webp")) return fill(0, await picture(file.slice(0, -5)))
+    const values = await get(file).then(unpackSolid)
+    if (gone) throw new Error("landing: left")
+    const made = texture(0)
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, SOLID, SOLID, 0, gl.RG, gl.FLOAT, values)
     return made
   }
 
@@ -384,15 +408,16 @@ function createRibbon(canvas: HTMLCanvasElement, reduced: boolean, lost: () => v
     if (!recipe) return undefined
     recent = [name, ...recent.filter((other) => other !== name)]
     for (const other of recent.splice(OPEN.kept)) {
-      const [program, under] = [layered[other], extra[other]]
+      const program = layered[other]
       if (program) gl.deleteProgram(program.made)
-      if (under) gl.deleteTexture(under)
-      layered[other] = extra[other] = coming[other] = undefined
+      for (const picture of [extra[other], volumes[other]]) if (picture) gl.deleteTexture(picture)
+      layered[other] = extra[other] = volumes[other] = coming[other] = undefined
     }
     const prepareSheets = async () => {
       const kind = recipe.sheets.find(({ lift }) => lift)?.lift?.[3] ?? 1
       const constants = `const int uM=0;const float KIND=${kind}.;uniform int uL;uniform float uO;uniform vec4 uQ;`
-      const [program, under] = await Promise.all([built(compile(programFor(motion, constants, sheetMain(recipe.sheets)))), recipe.under ? picture(recipe.under) : null])
+      const [program, under, solid] = await Promise.all([built(compile(programFor(motion, constants, sheetMain(recipe.sheets)))), recipe.under ? picture(recipe.under) : null, recipe.volume ? volume(recipe.volume) : undefined])
+      volumes[name] = solid
       if (under) extra[name] = fill(0, under)
       layered[name] = program
     }
@@ -559,12 +584,12 @@ function createRibbon(canvas: HTMLCanvasElement, reduced: boolean, lost: () => v
     const whole = 1 - ease(opened.by / 0.22)
     gl.enable(gl.BLEND)
     bind(program, place.i, view)
-    const covered = extra[name]
-    if (covered) {
-      gl.activeTexture(gl.TEXTURE4)
-      gl.bindTexture(gl.TEXTURE_2D, covered)
-      gl.activeTexture(gl.TEXTURE0)
+    for (const [unit, picture] of [[gl.TEXTURE4, extra[name]], [gl.TEXTURE5, volumes[name]]] as const) {
+      if (!picture) continue
+      gl.activeTexture(unit)
+      gl.bindTexture(gl.TEXTURE_2D, picture)
     }
+    gl.activeTexture(gl.TEXTURE0)
     gl.uniformMatrix3fv(program.at("uR"), false, place.turn)
     gl.uniform1f(program.at("uO"), ease(opened.by))
     gl.uniform1f(program.at("uF"), 1)
