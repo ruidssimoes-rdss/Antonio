@@ -2,6 +2,15 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 4.9.0
+
+23 December 2026
+
+### Updated
+
+- **António's mark**: a new one, a single line folded into an A. Beside the name it sits on a tile, and on its own it stands bare. The files in `public/brand` keep their names, and the tile is new as `antonio-tile-day` and `antonio-tile-night`.
+- **Glass Mark**: draws the new mark, in one colour (`--logo-1`). Its props are unchanged.
+
 ## 4.8.0
 
 21 December 2026

@@ -1,0 +1,39 @@
+/* The room the ribbon hangs in: a soft light from above on an even ground,
+   with a grain so fine it only takes the flatness off. */
+.landing {
+  --landing-lit: color-mix(in srgb, white 75%, transparent);
+  --landing-near: color-mix(in srgb, var(--foreground) 4%, var(--background));
+  --landing-far: color-mix(in srgb, var(--foreground) 9%, var(--background));
+  background:
+    radial-gradient(90% 80% at 50% 0%, var(--landing-lit), transparent 72%),
+    url("/landing/grain.png") 0 0 / 128px,
+    radial-gradient(120% 110% at 50% 35%, var(--landing-near), var(--landing-far));
+}
+
+.dark .landing {
+  --landing-lit: color-mix(in srgb, white 4.5%, transparent);
+  --landing-near: color-mix(in srgb, var(--foreground) 3%, var(--background));
+  --landing-far: color-mix(in srgb, var(--background) 90%, black);
+}
+
+.landing canvas {
+  touch-action: pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Where the ribbon cannot be drawn, a picture of it stands in, at the size the
+   ribbon would have. */
+.landing-still {
+  display: none;
+  background: url("/landing/still.webp") center / auto min(100%, 144vw) no-repeat;
+}
+
+.landing[data-plain] .landing-still {
+  display: block;
+}
+
+@media (scripting: none) {
+  .landing-still {
+    display: block;
+  }
+}

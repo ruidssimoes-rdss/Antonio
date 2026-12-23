@@ -4,13 +4,14 @@ import { siteUrl } from "@/app/get-started/install"
 import routes from "@/routes.json"
 import { packs } from "@/catalogue"
 
-// /sitemap.xml: the Catalogue, the overviews, Get started, the
+// /sitemap.xml: the landing, the Catalogue, the overviews, Get started, the
 // packs and every page of every section, from src/routes.json (written
 // before every build by scripts/routes.mjs from the sections' own lists).
 export default function sitemap(): MetadataRoute.Sitemap {
   const { parts, ...sections } = routes
   const paths = [
     "",
+    "/catalogue",
     ...["foundations", "motion", "patterns", "packs"].map((overview) => `/${overview}`),
     "/get-started",
     ...packs.filter(({ slug }) => slug !== "base").map(({ slug }) => `/packs/${slug}`),

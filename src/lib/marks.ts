@@ -203,6 +203,10 @@ const looks = (kind: MarkKind, pages: string[]): Mark[] =>
 const strain = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-21", release: "4.7.0" }))
 
+// 4.9.0: António's new mark, 23 Dec 2026.
+const newMark = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-23", release: "4.9.0" }))
+
 const marks: Mark[] = [
   // The 3.0.0 cleanup: Questionnaire becomes a block, Slide to Confirm a
   // Motion study, Popup is Inline Select; Slider takes the range gap,
@@ -370,6 +374,8 @@ const marks: Mark[] = [
   ...fuller("updated", ["blocks/editorial-page", "library/screen-stage"]),
   ...looks("updated", ["blocks/editorial-page"]),
   ...widePage("updated", ["blocks/editorial-page", "library/screen-stage"]),
+  // 4.9.0: the Glass Mark draws the new mark.
+  ...newMark("updated", ["library/glass-mark"]),
   ...strain("updated", ["blocks/starter-list", "blocks/starter-overview", "blocks/starter-detail", "blocks/starter-settings"]),
 ]
 

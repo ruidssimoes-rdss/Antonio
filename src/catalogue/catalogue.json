@@ -1607,6 +1607,7 @@
     "site/canvas/frame",
     "site/foundations",
     "site/get-started",
+    "site/landing",
     "site/library",
     "site/motion",
     "site/patterns/document-check",
@@ -3672,10 +3673,9 @@
    "usedIn": [],
    "usedBy": [],
    "requiresTokens": [
-    "--logo-1",
-    "--logo-5"
+    "--logo-1"
    ],
-   "size": 4560,
+   "size": 4316,
    "synonyms": []
   },
   {

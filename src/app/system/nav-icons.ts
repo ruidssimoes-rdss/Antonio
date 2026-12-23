@@ -69,7 +69,7 @@ import { pieceIcons } from "./piece-icons"
 // The icon of every row in the list, by address. Pieces and ready screens bring their own.
 const navIcons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   ...pieceIcons,
-  "/": GridViewIcon,
+  "/catalogue": GridViewIcon,
   "/get-started": PlayIcon,
   "/foundations/colour": PaletteIcon,
   "/foundations/type": TypeIcon,

@@ -175,8 +175,8 @@ function Lists({ heads, groups, pathname, onGo, className }: { heads: Thing[]; g
 
 function Brand({ onGo }: { onGo?: () => void }) {
   return (
-    <Link href="/" onClick={onGo} className={cn("flex h-6 items-center gap-2 rounded-md site-md font-strong pointer-coarse:h-11", focus)}>
-      <AntonioMark size={22} />
+    <Link href="/catalogue" onClick={onGo} className={cn("flex h-6 items-center gap-2 rounded-md site-md font-strong pointer-coarse:h-11", focus)}>
+      <AntonioMark tile size={22} />
       António
     </Link>
   )

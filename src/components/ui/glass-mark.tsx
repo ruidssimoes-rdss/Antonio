@@ -5,18 +5,16 @@ import * as React from "react"
 import { cn } from "cn"
 import { useReducedMotion } from "@/components/ui/use-reduced-motion"
 
-// Glass Mark: António's mark drawn in dots. Every pill is a few hundred dots
-// on an even hex grid, in that pill's own grey. Move over it and the dots are
-// pushed away from the pointer and spring home behind it; press and a
-// shockwave throws them out, and they gather back into the mark. A moving
-// dot is drawn a little long along its path, so a burst reads as a splash,
-// not a scatter. With no pointer over it the mark rests; drift sends a slow
-// stand-in across it to stir it gently. The geometry is the mark's own (five 8 by 20
-// pills on a 24 box, each cut 1.2 clear of the one in front), so at rest it
-// is the mark.
-// Colours come from the theme's --logo-1 to --logo-5, read again on a theme
-// change. Drawn on a 2D canvas. It fills its box and centres the mark in it;
-// size sets the mark in px, or it takes about a third of the box.
+// Glass Mark: António's mark, the A, drawn in dots on an even hex grid. Move
+// over it and the dots are pushed away from the pointer and spring home
+// behind it; press and a shockwave throws them out, and they gather back into
+// the mark. A moving dot is drawn a little long along its path, so a burst
+// reads as a splash, not a scatter. With no pointer over it the mark rests;
+// drift sends a slow stand-in across it to stir it gently. The outline is the
+// mark's own, so at rest it is the mark.
+// Its colour is the theme's --logo-1, read again on a theme change. Drawn on
+// a 2D canvas. It fills its box and centres the mark in it; size sets the
+// mark in px, or it takes about a third of the box.
 // Motion: it moves only under the pointer, unless drift is on (then it moves
 // from load, a named exception like the Orb). It pauses off screen and in a
 // hidden tab. Reduced motion, or speed 0, draws the mark
@@ -38,70 +36,25 @@ type GlassMarkProps = Omit<React.ComponentProps<"div">, "children"> & {
   label?: string
 }
 
-const GAP = 1.2
-const PILLS = [0, 4, 8, 12, 16]
-// Dot spacing on the hex grid, in mark units (the mark is 24 across): about
-// 3,200 dots in all.
+// The mark, on a box of 192 with its middle at 0 (brand/source/mark.svg).
+const MARK =
+  "M4.16 -82.10C-16.38 -82.10 -33.45 -60.83 -44.67 -43.08C-58.51 -21.20 -87.94 35.89 -87.94 63.60C-87.94 75.10 -82.32 82.00 -72.00 82.00C-46.97 82.00 -25.03 40.59 0.23 40.59C25.08 40.59 44.65 81.98 70.99 81.98C82.44 81.98 87.87 75.49 87.87 63.18C87.87 38.32 60.24 -23.79 49.39 -43.10C38.64 -62.22 22.69 -82.10 4.16 -82.10ZM-4.29 -68.74C-16.20 -68.74 -27.30 -54.42 -35.31 -39.55C-46.82 -18.19 -62.98 25.45 -62.98 43.77C-62.98 53.40 -60.32 56.29 -55.04 56.29C-36.82 56.29 -16.49 24.83 11.30 24.83C21.19 24.83 30.62 29.77 36.17 29.77C39.95 29.77 40.70 27.42 40.70 23.23C40.70 12.57 29.84 -22.92 22.63 -39.68C16.54 -53.85 7.51 -68.74 -4.29 -68.74Z"
+// Dot spacing on the hex grid, in mark units (the mark is 24 across).
 const SPACING = 0.36
 const RADIUS = SPACING * 0.34
 
-// The plain mark, for the first paint.
-function PlainMark({ id, className, style }: { id: string; className?: string; style?: React.CSSProperties }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden className={className} style={style}>
-      <defs>
-        {PILLS.slice(1).map((x, i) => (
-          <mask key={x} id={`${id}-cut${i + 1}`} maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28">
-            <rect x="-2" y="-2" width="28" height="28" fill="white" />
-            <rect x={PILLS[i] - GAP} y={2 - GAP} width={8 + 2 * GAP} height={20 + 2 * GAP} rx={4 + GAP} fill="black" />
-          </mask>
-        ))}
-      </defs>
-      {PILLS.map((x, i) => ({ x, i }))
-        .reverse()
-        .map(({ x, i }) => (
-          <rect
-            key={x}
-            x={x}
-            y={2}
-            width={8}
-            height={20}
-            rx={4}
-            mask={i ? `url(#${id}-cut${i})` : undefined}
-            style={{ fill: `var(--logo-${i + 1})` }}
-          />
-        ))}
-    </svg>
-  )
-}
+// One dot: its home and where it is, in mark units.
+type Dot = { hx: number; hy: number; x: number; y: number; vx: number; vy: number }
 
-// Distance to a pill, in mark units, negative inside.
-const pillDistance = (i: number, x: number, y: number) =>
-  Math.hypot(x - PILLS[i] - 4, y - Math.min(18, Math.max(6, y))) - 4
-
-// Which pill a point belongs to, with each pill cut clear of the ones in
-// front of it, or -1.
-function owner(x: number, y: number) {
-  for (let i = 0; i < 5; i++) {
-    if (pillDistance(i, x, y) < 0) {
-      for (let j = 0; j < i; j++) if (pillDistance(j, x, y) < GAP) return -1
-      return i
-    }
-  }
-  return -1
-}
-
-// One dot: its home and where it is, in mark units, and its pill.
-type Dot = { pill: number; hx: number; hy: number; x: number; y: number; vx: number; vy: number }
-
-// The dots on an even hex grid.
-function homes(): Dot[] {
+// The dots on an even hex grid, where the mark covers it.
+function homes(g: CanvasRenderingContext2D): Dot[] {
+  const mark = new Path2D(MARK)
   const dots: Dot[] = []
   const row = (SPACING * Math.sqrt(3)) / 2
-  for (let y = 2 + row / 2, r = 0; y < 22; y += row, r++) {
+  g.setTransform(1, 0, 0, 1, 0, 0)
+  for (let y = row / 2, r = 0; y < 24; y += row, r++) {
     for (let x = SPACING / 2 + (r % 2) * (SPACING / 2); x < 24; x += SPACING) {
-      const pill = owner(x, y)
-      if (pill >= 0) dots.push({ pill, hx: x, hy: y, x, y, vx: 0, vy: 0 })
+      if (g.isPointInPath(mark, (x - 12) * 8, (y - 12) * 8, "evenodd")) dots.push({ hx: x, hy: y, x, y, vx: 0, vy: 0 })
     }
   }
   return dots
@@ -111,7 +64,6 @@ const finite = (value: number | undefined, fallback: number) =>
   value !== undefined && Number.isFinite(value) ? value : fallback
 
 function GlassMark({ size, speed = 1, interactive = true, drift = false, label = "António", className, style, ...props }: GlassMarkProps) {
-  const id = `gm${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`
   const rootRef = React.useRef<HTMLDivElement>(null)
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const reduced = useReducedMotion()
@@ -132,13 +84,13 @@ function GlassMark({ size, speed = 1, interactive = true, drift = false, label =
     const g = canvas?.getContext("2d")
     if (!root || !canvas || !g) return
 
-    const dots = homes()
-    let colours: string[] = []
-    const readColours = () => {
+    const dots = homes(g)
+    let colour = "currentColor"
+    const readColour = () => {
       const css = getComputedStyle(root)
-      colours = [1, 2, 3, 4, 5].map((i) => css.getPropertyValue(`--logo-${i}`).trim() || "currentColor")
+      colour = css.getPropertyValue("--logo-1").trim() || css.color
     }
-    readColours()
+    readColour()
 
     let ratio = 1
     let width = 1
@@ -175,28 +127,24 @@ function GlassMark({ size, speed = 1, interactive = true, drift = false, label =
       g.setTransform(ratio, 0, 0, ratio, 0, 0)
       g.clearRect(0, 0, width, height)
       const r = RADIUS * scale
-      // Back pill first, so the front one sits on top while dots fly.
-      for (let pill = 4; pill >= 0; pill--) {
-        g.fillStyle = colours[pill]
-        g.beginPath()
-        for (const d of dots) {
-          if (d.pill !== pill) continue
-          const x = originX + d.x * scale
-          const y = originY + d.y * scale
-          const sp = Math.hypot(d.vx, d.vy)
-          if (sp < 0.03) {
-            g.moveTo(x + r, y)
-            g.arc(x, y, r, 0, Math.PI * 2)
-          } else {
-            // Long along its path, a little thin across it.
-            const stretch = Math.min(2.6, 1 + sp)
-            const turn = Math.atan2(d.vy, d.vx)
-            g.moveTo(x + Math.cos(turn) * r * stretch, y + Math.sin(turn) * r * stretch)
-            g.ellipse(x, y, r * stretch, r / Math.sqrt(stretch), turn, 0, Math.PI * 2)
-          }
+      g.fillStyle = colour
+      g.beginPath()
+      for (const d of dots) {
+        const x = originX + d.x * scale
+        const y = originY + d.y * scale
+        const sp = Math.hypot(d.vx, d.vy)
+        if (sp < 0.03) {
+          g.moveTo(x + r, y)
+          g.arc(x, y, r, 0, Math.PI * 2)
+        } else {
+          // Long along its path, a little thin across it.
+          const stretch = Math.min(2.6, 1 + sp)
+          const turn = Math.atan2(d.vy, d.vx)
+          g.moveTo(x + Math.cos(turn) * r * stretch, y + Math.sin(turn) * r * stretch)
+          g.ellipse(x, y, r * stretch, r / Math.sqrt(stretch), turn, 0, Math.PI * 2)
         }
-        g.fill()
       }
+      g.fill()
       setDrawn(true)
     }
 
@@ -275,7 +223,7 @@ function GlassMark({ size, speed = 1, interactive = true, drift = false, label =
     viewWatch.observe(root)
 
     const refresh = () => {
-      readColours()
+      readColour()
       draw()
     }
     const themeWatch = new MutationObserver(refresh)
@@ -337,7 +285,10 @@ function GlassMark({ size, speed = 1, interactive = true, drift = false, label =
       style={style}
       {...props}
     >
-      <PlainMark id={id} className={cn("shrink-0", (drawn || !side) && "invisible")} style={{ width: side, height: side }} />
+      {/* The plain mark, for the first paint. */}
+      <svg viewBox="-96 -96 192 192" aria-hidden className={cn("shrink-0", (drawn || !side) && "invisible")} style={{ width: side, height: side }}>
+        <path d={MARK} fillRule="evenodd" style={{ fill: "var(--logo-1)" }} />
+      </svg>
       <canvas ref={canvasRef} aria-hidden className={cn("absolute inset-0 size-full", !drawn && "invisible")} />
     </div>
   )
