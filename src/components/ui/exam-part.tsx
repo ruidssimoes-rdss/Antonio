@@ -60,7 +60,7 @@ function ExamPart({
           className="flex min-h-14 flex-wrap items-center gap-x-3 gap-y-1 py-3 text-start"
         >
           <QuestionDisc result="right" />
-          <span className="flex-1 text-[length:var(--text-touch)] leading-(--text-touch--line-height) text-foreground">{fill(labels.name)}</span>
+          <span className="flex-1 text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-foreground">{fill(labels.name)}</span>
           {line && <span className="text-sm text-muted-foreground max-sm:order-last max-sm:basis-full max-sm:ps-8">{line}</span>}
           <ChevronDownIcon className={cn("size-4 text-muted-foreground transition-transform duration-quick motion-reduce:transition-none", open && "rotate-180")} />
         </button>
@@ -72,7 +72,7 @@ function ExamPart({
     return (
       <section data-slot="exam-part" data-state="locked" className={cn("flex min-h-14 flex-wrap items-center gap-x-3 gap-y-1 border-y py-3 opacity-60", className)} {...props}>
         <LockIcon className="size-5 text-muted-foreground" />
-        <h2 className="flex-1 text-[length:var(--text-touch)] leading-(--text-touch--line-height) text-foreground">{fill(labels.name)}</h2>
+        <h2 className="flex-1 text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-foreground">{fill(labels.name)}</h2>
         {line && <p className="text-sm text-muted-foreground max-sm:basis-full max-sm:ps-8">{line}</p>}
       </section>
     )
@@ -81,19 +81,19 @@ function ExamPart({
     <section data-slot="exam-part" data-state="current" aria-current="step" className={cn("flex flex-col gap-5 pt-8", className)} {...props}>
       <div className="flex flex-col gap-1">
         <p className="text-sm text-muted-foreground">{fill(labels.eyebrow)}</p>
-        <h2 className="text-[length:var(--text-book-section)] leading-(--text-book-section--line-height) tracking-(--text-book-section--letter-spacing) font-medium text-foreground">{title}</h2>
+        <h2 className="text-[length:var(--text-section)] leading-(--text-section--line-height) tracking-(--text-section--letter-spacing) font-medium text-foreground">{title}</h2>
       </div>
       {passage && (
         <div data-slot="exam-part-passage" className="rounded-xl border border-popover-border bg-popover p-5 shadow-paper">
-          <p className="text-[length:var(--text-book)] leading-(--text-book--line-height) leading-6 font-medium text-foreground">{passage.title}</p>
+          <p className="text-[length:var(--text-body)] leading-(--text-body--line-height) font-medium text-foreground">{passage.title}</p>
           {passage.description && <p className="mt-1 text-sm text-muted-foreground">{passage.description}</p>}
-          <div lang={passage.lang} className="mt-4 flex flex-col gap-3 text-base leading-6.5 text-foreground">
+          <div lang={passage.lang} className="mt-4 flex flex-col gap-3 text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-foreground">
             {passage.paragraphs.map((p) => <p key={p}>{p}</p>)}
           </div>
         </div>
       )}
       {children}
-      {foot && <div data-slot="exam-part-foot" className="flex flex-wrap gap-2 [&>[data-slot=button]]:h-11 [&>[data-slot=button]]:px-5 [&>[data-slot=button]]:text-touch">{foot}</div>}
+      {foot && <div data-slot="exam-part-foot" className="flex flex-wrap gap-2 [&>[data-slot=button]]:h-11 [&>[data-slot=button]]:px-5 [&>[data-slot=button]]:text-copy">{foot}</div>}
     </section>
   )
 }
@@ -111,7 +111,7 @@ function ExamScoreList({ parts, waitingLabel = "Waiting", className }: { parts: 
         <li key={p.name} className="flex min-h-16 items-center gap-4 border-t py-3">
           <span className="w-8 text-sm text-muted-foreground tabular-nums">{at + 1}</span>
           <div className="flex min-w-0 flex-1 flex-col">
-            <span className="text-[length:var(--text-book)] leading-(--text-book--line-height) leading-6 text-foreground">{p.name}</span>
+            <span className="text-[length:var(--text-body)] leading-(--text-body--line-height) text-foreground">{p.name}</span>
             {p.line && <span className="mt-0.5 truncate text-sm text-muted-foreground">{p.line}</span>}
           </div>
           {p.value !== undefined ? <Progress value={p.value} aria-label={p.name} className="w-20 sm:w-32" /> : <Badge look="status" tone="neutral">{waitingLabel}</Badge>}

@@ -15,7 +15,7 @@ const noop = () => () => {}
 // lays itself out at that width and shows all of it at a size that reads.
 // Each runs off the well's foot like a sheet.
 const centred = new Set(["editorial-page", "sign-in", "questionnaire", "flashcards", "results"])
-const whole = new Set(["faq", "feature-grid", "footer", "portfolio-home", "pricing", "project-page", "section-header", "site-hero", "site-nav", "steps"])
+const whole = new Set(["pricing", "site-nav"])
 // Pricing keeps its three plans side by side only from 1024 up.
 const frameOf = (slug: string) => (slug === "pricing" ? 1040 : whole.has(slug) ? 840 : 1280)
 const shownOf = (slug: string) => (whole.has(slug) ? frameOf(slug) : 880)

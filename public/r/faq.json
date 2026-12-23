@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "faq",
-  "title": "FAQ",
-  "description": "Six questions in an Accordion under a Section header.",
+  "title": "Faq",
+  "description": "Archived: use editorial-page.",
   "registryDependencies": [
     "@antonio/accordion",
     "@antonio/page-header",
@@ -18,6 +18,6 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "5.0.0"
+    "release": "6.0.0"
   }
 }

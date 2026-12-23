@@ -105,21 +105,21 @@ function WordTiles({
           <Button
             key={`${at}-${place}`}
             variant="outline"
-            className="h-10 bg-background px-4 text-[length:var(--text-touch)] leading-(--text-touch--line-height)"
+            className="h-10 bg-background px-4 text-[length:var(--text-copy)] leading-(--text-copy--line-height)"
             disabled={checked}
             onClick={() => setBuilt(built.filter((_, other) => other !== place))}
           >
             {words[at]}
           </Button>
         ))}
-        {!built.length && <span className="px-2 text-[length:var(--text-touch)] leading-(--text-touch--line-height) text-muted-foreground">{labels.empty}</span>}
+        {!built.length && <span className="px-2 text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-muted-foreground">{labels.empty}</span>}
       </div>
       <div role="group" aria-label={labels.words} lang={lang} className="flex flex-wrap gap-2 rounded-xl bg-muted p-3">
         {words.map((word, at) => (
           <Button
             key={`${word}-${at}`}
             variant="outline"
-            className={cn("h-10 bg-background px-4 text-[length:var(--text-touch)] leading-(--text-touch--line-height)", built.includes(at) && "invisible")}
+            className={cn("h-10 bg-background px-4 text-[length:var(--text-copy)] leading-(--text-copy--line-height)", built.includes(at) && "invisible")}
             disabled={checked || built.includes(at)}
             onClick={() => setBuilt([...built, at])}
           >
@@ -129,8 +129,8 @@ function WordTiles({
       </div>
       {!checked && (
         <div className="flex items-center gap-2">
-          <Button className="h-11 px-5 text-[length:var(--text-touch)] leading-(--text-touch--line-height)" disabled={!built.length} onClick={check}>{labels.check}</Button>
-          <Button variant="ghost" className="h-11 px-5 text-[length:var(--text-touch)] leading-(--text-touch--line-height)" disabled={!built.length} onClick={() => setBuilt([])}>{labels.clear}</Button>
+          <Button className="h-11 px-5 text-[length:var(--text-copy)] leading-(--text-copy--line-height)" disabled={!built.length} onClick={check}>{labels.check}</Button>
+          <Button variant="ghost" className="h-11 px-5 text-[length:var(--text-copy)] leading-(--text-copy--line-height)" disabled={!built.length} onClick={() => setBuilt([])}>{labels.clear}</Button>
         </div>
       )}
       {mark && (

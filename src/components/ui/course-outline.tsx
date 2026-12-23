@@ -43,7 +43,7 @@ function CourseOutline({
           <li key={item.id} data-status={item.status} aria-current={current ? "step" : undefined} className={cn("relative flex min-h-16 items-center gap-4 border-t py-3", locked && "opacity-50")}>
             <span className={cn("w-8 shrink-0 text-sm tabular-nums", current ? "font-medium text-primary" : "text-muted-foreground")}>{item.number}</span>
             <div className="flex min-w-0 flex-1 flex-col gap-1">
-              <Title href={Title === "a" ? item.href : undefined} className={cn("truncate text-[length:var(--text-book)] leading-(--text-book--line-height) leading-6 text-foreground", current && "font-medium", Title === "a" && "after:absolute after:inset-0 hover:underline hover:underline-offset-4")}>{item.title}</Title>
+              <Title href={Title === "a" ? item.href : undefined} className={cn("truncate text-[length:var(--text-body)] leading-(--text-body--line-height) text-foreground", current && "font-medium", Title === "a" && "after:absolute after:inset-0 hover:underline hover:underline-offset-4")}>{item.title}</Title>
               {current && item.progress !== undefined ? (
                 <Progress value={item.progress} aria-label={item.title} className="mt-1 max-w-48" />
               ) : item.meta ? (

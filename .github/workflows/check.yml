@@ -2,7 +2,9 @@
 # AI attribution or process notes; conventional commits and branch names),
 # install, lint (with the rules check), the installer's tests and build (which writes the registry and type checks), then the site's
 # own check on the built site: every page against the layout rules, and a
-# page of each kind against its pictures in tests/site/linux. It runs in the
+# page of each kind against its pictures in tests/site/linux, and the moods'
+# check: every piece in every mood and every state of every ready screen, in
+# Day and Night and at each size. It runs in the
 # Playwright image, so the pictures render the same as when they were made.
 # The blocks' visual check runs before a merge with npm run check:merge.
 name: Check
@@ -34,6 +36,7 @@ jobs:
           npx next start -p 3290 &
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3290/ && break; sleep 1; done
           node scripts/check-site.mjs 3290
+          node scripts/check-moods.mjs 3290
       - if: failure()
         uses: actions/upload-artifact@v4
         with:

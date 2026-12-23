@@ -23,6 +23,7 @@ import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSection } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
+import { FocusedColumn } from "@/components/ui/page-column"
 import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress"
 import { Stepper, StepperItem } from "@/components/ui/stepper"
@@ -177,63 +178,65 @@ function OnboardingChecklistBlock({
         </PageHeader>
       }
     >
-      <section aria-label="Get started" className="mx-auto flex w-full max-w-120 flex-col gap-8">
-        {!next || hidden ? (
-          <Empty look="box">
-            <EmptyHeader>
-              <EmptyTitle>{next ? "Checklist hidden" : "Maré Peniche is ready for bookings"}</EmptyTitle>
-              <EmptyDescription>
-                {next
-                  ? `${steps.length - count} steps are left. The checklist comes back from Settings at any time.`
-                  : "Every step is done and the booking page is live. Bookings show on the Overview as they come in."}
-              </EmptyDescription>
-            </EmptyHeader>
-            <EmptyContent>
-              <Button variant="outline" onClick={() => (next ? setHidden(false) : undefined)}>
-                {next ? "Show checklist" : "Go to Bookings"}
-                {!next && <ArrowRightIcon data-icon="inline-end" />}
-              </Button>
-            </EmptyContent>
-          </Empty>
-        ) : (
-          <>
-            <div className="flex flex-col gap-4">
-              <div className="flex flex-col gap-1">
-                <Text variant="title">Get Maré Peniche ready</Text>
-                <Text>Six steps before the first student can book. Each can be changed later in Settings.</Text>
+      <section aria-label="Get started">
+        <FocusedColumn>
+          {!next || hidden ? (
+            <Empty look="box">
+              <EmptyHeader>
+                <EmptyTitle>{next ? "Checklist hidden" : "Maré Peniche is ready for bookings"}</EmptyTitle>
+                <EmptyDescription>
+                  {next
+                    ? `${steps.length - count} steps are left. The checklist comes back from Settings at any time.`
+                    : "Every step is done and the booking page is live. Bookings show on the Overview as they come in."}
+                </EmptyDescription>
+              </EmptyHeader>
+              <EmptyContent>
+                <Button variant="outline" onClick={() => (next ? setHidden(false) : undefined)}>
+                  {next ? "Show checklist" : "Go to Bookings"}
+                  {!next && <ArrowRightIcon data-icon="inline-end" />}
+                </Button>
+              </EmptyContent>
+            </Empty>
+          ) : (
+            <>
+              <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-1">
+                  <Text variant="title">Get Maré Peniche ready</Text>
+                  <Text>Six steps before the first student can book. Each can be changed later in Settings.</Text>
+                </div>
+                <Progress value={Math.round((count / steps.length) * 100)} getAriaValueText={() => `${count} of ${steps.length} steps done`}>
+                  <ProgressLabel>Setup</ProgressLabel>
+                  <ProgressValue>{() => `${count} of ${steps.length} done`}</ProgressValue>
+                </Progress>
               </div>
-              <Progress value={Math.round((count / steps.length) * 100)} getAriaValueText={() => `${count} of ${steps.length} steps done`}>
-                <ProgressLabel>Setup</ProgressLabel>
-                <ProgressValue>{() => `${count} of ${steps.length} done`}</ProgressValue>
-              </Progress>
-            </div>
-            <Stepper orientation="vertical" aria-label="Setup steps">
-              {ordered.map((step) => {
-                const isDone = done.has(step.id)
-                const isNext = step.id === next.id
-                return (
-                  <StepperItem
-                    key={step.id}
-                    title={step.title}
-                    description={isDone ? step.doneLine : step.line}
-                    status={isDone ? "done" : isNext ? "current" : "upcoming"}
-                  >
-                    {isNext && (
-                      <>
-                        <Button onClick={() => complete(step.id)}>{step.action}</Button>
-                        {step.id !== "publish" && (
-                          <Button variant="ghost" onClick={() => skip(step.id)}>
-                            Skip for now
-                          </Button>
-                        )}
-                      </>
-                    )}
-                  </StepperItem>
-                )
-              })}
-            </Stepper>
-          </>
-        )}
+              <Stepper orientation="vertical" aria-label="Setup steps">
+                {ordered.map((step) => {
+                  const isDone = done.has(step.id)
+                  const isNext = step.id === next.id
+                  return (
+                    <StepperItem
+                      key={step.id}
+                      title={step.title}
+                      description={isDone ? step.doneLine : step.line}
+                      status={isDone ? "done" : isNext ? "current" : "upcoming"}
+                    >
+                      {isNext && (
+                        <>
+                          <Button onClick={() => complete(step.id)}>{step.action}</Button>
+                          {step.id !== "publish" && (
+                            <Button variant="ghost" onClick={() => skip(step.id)}>
+                              Skip for now
+                            </Button>
+                          )}
+                        </>
+                      )}
+                    </StepperItem>
+                  )
+                })}
+              </Stepper>
+            </>
+          )}
+        </FocusedColumn>
       </section>
     </AppShell>
   )

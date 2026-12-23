@@ -8,11 +8,12 @@ import { CourseFrame, CourseSection, type CourseFrameSidebar } from "@/component
 import { ExamScoreList, type ExamScore } from "@/components/ui/exam-part"
 import { IntroCard, IntroCardScore } from "@/components/ui/intro-card"
 import { Note } from "@/components/ui/note"
+import { PageSections } from "@/components/ui/page-column"
 import { Question, QuestionFeedback, QuestionList } from "@/components/ui/question"
 
 // Results: the end of a practice or an exam, in the lesson's own opening
-// look. The Intro Card's page look carries the verdict as its title at 44
-// and the score on its picture (a paper card with the figure at 40, a
+// look. The Intro Card's page look carries the verdict as its title
+// and the score on its picture (a paper card with the figure, a
 // Progress line and two more figures), then two actions. Two Notes side by
 // side say what went well (info) and what to look at again (warning). Then
 // the detail: every answer folded to a line with its disc (open one to see
@@ -56,7 +57,7 @@ function ResultsBlock({ state = "practice" }: { state?: string }) {
   const exam = state === "exam"
   return (
     <CourseFrame sidebar={state === "sidebar" ? sidebar : undefined} back={{ label: exam ? "Level 1" : "Lesson 3.3", href: "#" }}>
-      <div className="flex flex-col gap-14">
+      <PageSections>
         <div className="flex flex-col gap-10">
           <IntroCard
             eyebrow={exam ? "Level 1 water check" : "Practice · Lesson 3.3"}
@@ -98,7 +99,7 @@ function ResultsBlock({ state = "practice" }: { state?: string }) {
             </QuestionList>
           </CourseSection>
         )}
-      </div>
+      </PageSections>
     </CourseFrame>
   )
 }

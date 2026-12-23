@@ -13,7 +13,7 @@ import { brandCss, generateTheme } from "../packages/cli/bin/theme.mjs"
 
 const out = resolve(process.argv[2] ?? "theme-proof")
 const site = (process.argv[3] ?? "http://localhost:3311").replace(/\/$/, "")
-const blocks = ["starter-overview", "billing-usage", "table-with-filters", "today", "course-home", "agent-approval"]
+const blocks = ["starter-overview", "billing-usage", "starter-list", "today", "chapter", "agent-approval"]
 const looks = [
   ["1 António", {}],
   ["2 Blue", { accent: "#2f6af5" }],
@@ -61,7 +61,7 @@ for (const [look] of looks) {
   await sheet(`Sheet, ${look}`, look, sides.flatMap(([side]) => blocks.map((block) => [file(look, block, side), `${block}, ${side}`])), 3)
 }
 for (const [side] of sides) {
-  await sheet(`Sheet, every look, ${side}`, `Every look, ${side}`, ["starter-overview", "table-with-filters"].flatMap((block) => looks.map(([look]) => [file(look, block, side), look])), 5)
+  await sheet(`Sheet, every look, ${side}`, `Every look, ${side}`, ["starter-overview", "starter-list"].flatMap((block) => looks.map(([look]) => [file(look, block, side), look])), 5)
 }
 await browser.close()
 console.log(`${looks.length * blocks.length * sides.length} pictures and ${looks.length + sides.length} sheets in ${out}`)

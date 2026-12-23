@@ -55,7 +55,7 @@ function FormsTable({
   return (
     <div data-slot="forms-table" className={cn("@container", className)}>
       <div className="overflow-x-auto @max-[35rem]:hidden">
-        <table className="w-full text-base">
+        <table className="w-full text-[length:var(--text-copy)] leading-(--text-copy--line-height)">
           <caption className="sr-only">{label}</caption>
           <thead>
             <tr className="border-b">
@@ -70,7 +70,7 @@ function FormsTable({
               <tr key={person} className="border-b last:border-b-0">
                 <th scope="row" lang={lang} className="py-3.5 pe-4 text-start font-normal whitespace-nowrap text-muted-foreground">{person}</th>
                 {sets.map((s) => (
-                  <td key={s.name} lang={lang} className="py-3.5 pe-4 text-[length:var(--text-book)] leading-(--text-book--line-height) text-foreground"><Form form={s.forms[at]} stem={stem} /></td>
+                  <td key={s.name} lang={lang} className="py-3.5 pe-4 text-[length:var(--text-body)] leading-(--text-body--line-height) text-foreground"><Form form={s.forms[at]} stem={stem} /></td>
                 ))}
               </tr>
             ))}
@@ -93,8 +93,8 @@ function FormsTable({
         <ul className="flex flex-col border-b">
           {persons.map((person, at) => (
             <li key={person} className="flex min-h-14 items-center gap-4 border-t py-3">
-              <span lang={lang} className="w-32 shrink-0 text-[length:var(--text-touch)] leading-(--text-touch--line-height) text-muted-foreground">{person}</span>
-              <span lang={lang} className="flex-1 text-[length:var(--text-book)] leading-(--text-book--line-height) text-foreground"><Form form={set.forms[at]} stem={stem} /></span>
+              <span lang={lang} className="w-32 shrink-0 text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-muted-foreground">{person}</span>
+              <span lang={lang} className="flex-1 text-[length:var(--text-body)] leading-(--text-body--line-height) text-foreground"><Form form={set.forms[at]} stem={stem} /></span>
               {onListen && (
                 <Button variant="ghost" size="icon" aria-label={listenLabel.replace("{form}", set.forms[at])} onClick={() => onListen(set.forms[at])}>
                   <VolumeIcon />

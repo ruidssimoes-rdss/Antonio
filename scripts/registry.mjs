@@ -387,7 +387,10 @@ for (const file of uiFiles) {
 
 // Blocks: every entry in src/app/blocks/blocks.tsx is a registry:block, its
 // one file in src/components/blocks, with the pieces it imports as
-// registryDependencies.
+// registryDependencies. An archived block has left that list but keeps its
+// item, as an archived piece does, so an app that has a copy can still
+// compare and update it.
+const { cards, packs, packInfo } = await import(join(root, "src/catalogue/cards.ts"))
 function blockEntries() {
   const path = "src/app/blocks/blocks.tsx"
   const source = ts.createSourceFile(path, read(path), ts.ScriptTarget.Latest, true)
@@ -409,7 +412,13 @@ function blockEntries() {
 }
 
 const blockFiles = new Set(readdirSync(join(root, "src/components/blocks")).filter((file) => file.endsWith(".tsx")))
-for (const block of blockEntries()) {
+const archivedBlocks = cards
+  .filter((card) => card.kind === "block" && card.status === "archived")
+  .map(({ slug, supersededBy }) => {
+    const name = slug.replace(/-/g, " ").replace(/^./, (letter) => letter.toUpperCase())
+    return { slug, name, description: `Archived: use ${supersededBy}.`, file: `src/components/blocks/${slug}.tsx` }
+  })
+for (const block of [...blockEntries(), ...archivedBlocks]) {
   if (!blockFiles.has(`${block.slug}.tsx`) || block.file !== `src/components/blocks/${block.slug}.tsx`) {
     problems.push(`block ${block.slug} must live in src/components/blocks/${block.slug}.tsx`)
     continue
@@ -445,7 +454,6 @@ items.push({
 // `npx antonio-ui add pack reading` is one add. Which pack an item ships in
 // is on its card (src/catalogue/cards.ts); archived and internal items join
 // no pack. Base is the default install and has no item of its own.
-const { cards, packs, packInfo } = await import(join(root, "src/catalogue/cards.ts"))
 const itemNames = new Set(items.map((item) => item.name))
 for (const pack of packs.filter((name) => name !== "base")) {
   const members = cards

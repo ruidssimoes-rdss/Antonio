@@ -89,7 +89,7 @@ function SiteGridRow({
   ...props
 }: Omit<React.ComponentProps<"div">, "children"> & { start?: React.ReactNode; rule?: boolean; bar?: boolean; href?: string; children?: React.ReactNode }) {
   const grid = cn(
-    "grid gap-6 md:grid-cols-12 md:gap-x-8",
+    "grid gap-6 text-[length:var(--text-body)] leading-(--text-body--line-height) md:grid-cols-12 md:gap-x-8",
     bar ? "grid-cols-[minmax(0,1fr)_auto] items-center" : "grid-cols-1",
     rule && "border-t border-border pt-6",
     className

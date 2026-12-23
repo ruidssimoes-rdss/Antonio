@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "feature-grid",
   "title": "Feature grid",
-  "description": "Six plain Cards, three across, under a Section header.",
+  "description": "Archived: use editorial-page.",
   "registryDependencies": [
     "@antonio/antonio-icons",
     "@antonio/aspect-ratio",
@@ -19,6 +19,6 @@
   ],
   "type": "registry:block",
   "meta": {
-    "release": "5.0.0"
+    "release": "6.0.0"
   }
 }

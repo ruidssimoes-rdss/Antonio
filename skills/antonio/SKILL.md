@@ -19,7 +19,7 @@ Core pieces, the ones every screen is built from: alert, alert-dialog, avatar, b
 - Overlays: context-menu, hover-card, tour.
 - Feedback: error-state, empty-states.
 - Conversation: bubble, message, pulse, trace, agent-approval.
-- Site: animated-icon, brand-mark, halftone-field, orb, portfolio-home, project-page.
+- Site: animated-icon, brand-mark, halftone-field, orb.
 
 Not sure which piece? Say what the screen has to do: https://www.antonio-ui.com/resolve?intent=pick%20a%20date%20range or `npx antonio-ui resolve "pick a date range"` gives the piece, why, and the runner-up.
 
@@ -156,7 +156,7 @@ Before you build any UI by hand:
 
 1. **Look.** https://www.antonio-ui.com/r/registry.json lists every piece and block. /llms.txt lists them with one line each. Every page is also Markdown at its address plus .md, like https://www.antonio-ui.com/library/button.md, with its install line, imports, when to use it and an example.
 2. **Add what fits.** `npx antonio-ui add <name>`, several names at once if needed. The installer type checks after each add. Then use the piece through its props, in the app's own files.
-3. **Start a screen from a block** when one fits (settings, table-with-filters, dashboard-header, sign-in and the rest): `npx antonio-ui add <block>`, or read its .md and compose the same pieces.
+3. **Start a screen from a block** when one fits (starter-settings, starter-list, starter-overview, sign-in and the rest): `npx antonio-ui add <block>`, or read its .md and compose the same pieces.
 4. **If nothing fits, do not build a one-off.** A missing piece is an António gap, fixed in António, not in the app. Stop and log it (see "Gaps" below), then carry on with the rest of the work, or ask the person how to proceed if the screen cannot wait.
 
 Picking a text field with suggestions. Which one: Autocomplete keeps free text, Combobox picks from a closed or creatable set, Search Input queries a view or a global index.

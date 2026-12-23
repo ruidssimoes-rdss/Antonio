@@ -8,6 +8,7 @@ import {
   FolderIcon,
   HomeIcon,
   InboxIcon,
+  PlusIcon,
   SearchIcon,
   SettingsIcon,
   TriangleAlertIcon,
@@ -23,7 +24,10 @@ import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm }
 import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
 import { ErrorState, ErrorStateContent, ErrorStateDescription, ErrorStateHeader, ErrorStateMedia, ErrorStateTitle } from "@/components/ui/error-state"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Field, FieldDescription, FieldGroup } from "@/components/ui/field"
 import { FilterAdd, FilterBar, FilterChip, FilterClear, FilterOptions } from "@/components/ui/filter-bar"
+import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
+import { FocusedColumn } from "@/components/ui/page-column"
 import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { SearchInput } from "@/components/ui/search-input"
 
@@ -34,15 +38,16 @@ import { SearchInput } from "@/components/ui/search-input"
 // page's one action. The list's own controls sit on its toolbar: Columns,
 // Search as an icon that opens to a field, the filters as chips. Then the
 // framed Data Table, which pages its rows. A row opens the record in the
-// right panel, so the list stays where it was. On a phone the rows become a
+// right panel, so the list stays where it was. New project opens the
+// takeover, a short form over the whole shell. On a phone the rows become a
 // list and the filters fold into one button.
 //
 // state shows the page under strain, to check before it ships: "long" (twice
 // the rows, names and owners two and a half times as long, large numbers),
-// "empty" (no project yet), "error" (the list did not load) and "open" (a
-// row open in the right panel).
+// "empty" (no project yet), "error" (the list did not load), "open" (a row
+// open in the right panel) and "new" (the New project form).
 
-type StarterListState = "demo" | "long" | "empty" | "error" | "open"
+type StarterListState = "demo" | "long" | "empty" | "error" | "open" | "new"
 
 type Status = "Active" | "Paused" | "Done"
 
@@ -141,12 +146,13 @@ function matches(project: Project, filters: Filter[], search: string) {
   })
 }
 
-function Screen({ state, aside }: { state: StarterListState; aside?: AppShellAside | null }) {
+function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?: AppShellAside | null; phoneLayout?: "menu" | "dock" }) {
   const projects = state === "long" ? longProjects : state === "empty" ? [] : demoProjects
-  const [filters, setFilters] = React.useState<Filter[]>(state === "demo" || state === "open" ? [{ field: "Status", value: "Active" }] : [])
+  const [filters, setFilters] = React.useState<Filter[]>(state === "demo" || state === "open" || state === "new" ? [{ field: "Status", value: "Active" }] : [])
   const [search, setSearch] = React.useState("")
   const [view, setView] = React.useState<View>("all")
   const [openId, setOpenId] = React.useState<string | null>(state === "open" ? "P-101" : null)
+  const [creating, setCreating] = React.useState(state === "new")
   const addFilter = React.useRef<HTMLButtonElement>(null)
   const currentView = views.find((each) => each.value === view) ?? views[0]
   const inView = projects.filter((project) => currentView.shows(project))
@@ -204,9 +210,39 @@ function Screen({ state, aside }: { state: StarterListState; aside?: AppShellAsi
       }
       header={
         <PageHeader look="toprow">
-          <PageHeaderActions primary={{ label: "New project" }} />
+          <PageHeaderActions primary={{ label: "New project", onClick: () => setCreating(true) }} />
         </PageHeader>
       }
+      phoneLayout={
+        phoneLayout && {
+          layout: phoneLayout === "dock" ? "dock" : undefined,
+          action: { label: "New project", icon: PlusIcon, onClick: () => setCreating(true) },
+        }
+      }
+      takeover={{
+        open: creating,
+        onOpenChange: setCreating,
+        title: "New project",
+        actions: <Button onClick={() => setCreating(false)}>Create project</Button>,
+        children: (
+          <FocusedColumn>
+            <FieldGroup>
+              {[
+                { id: "new-name", label: "Name", value: "Autumn catalogue" },
+                { id: "new-owner", label: "Owner", value: "Ana Vieira" },
+                { id: "new-start", label: "Starts", value: "7 Dec 2026" },
+              ].map(({ id, label, value }) => (
+                <Field key={id}>
+                  <InputGroup>
+                    <InputGroupInput id={id} label={label} defaultValue={value} />
+                  </InputGroup>
+                </Field>
+              ))}
+              <FieldDescription>The owner gets an email once the project is created.</FieldDescription>
+            </FieldGroup>
+          </FocusedColumn>
+        ),
+      }}
       panel={
         open && {
           open: true,
@@ -332,9 +368,11 @@ function Screen({ state, aside }: { state: StarterListState; aside?: AppShellAsi
 
 // A change of state starts the screen again, so each state opens as itself.
 // aside puts a docked aside beside the page (an App Shell aside); the
-// starter has none of its own.
-function StarterListBlock({ state = "demo", aside }: { state?: StarterListState; aside?: AppShellAside | null }) {
-  return <Screen key={state} state={state} aside={aside} />
+// starter has none of its own. phoneLayout is App Shell's own choice for a
+// phone ("menu", or "dock", with New project in the bar); unset, the phone
+// gets the shell's default.
+function StarterListBlock({ state = "demo", aside, phoneLayout }: { state?: StarterListState; aside?: AppShellAside | null; phoneLayout?: "menu" | "dock" }) {
+  return <Screen key={state} state={state} aside={aside} phoneLayout={phoneLayout} />
 }
 
 export { StarterListBlock }

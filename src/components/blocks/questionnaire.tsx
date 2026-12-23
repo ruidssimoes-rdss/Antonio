@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react"
 
+import { FocusedColumn } from "@/components/ui/page-column"
 import { PageHeader, PageHeaderContent, PageHeaderDescription, PageHeaderTitle } from "@/components/ui/page-header"
 import {
   Questionnaire,
@@ -152,8 +153,8 @@ function QuestionnaireBlock({ state }: { state?: QuestionnaireState }) {
   }
 
   return (
-    <div className="flex min-h-dvh w-full items-center justify-center px-6 py-16">
-      <div className="flex w-full max-w-lg flex-col gap-8">
+    <div className="flex min-h-dvh w-full items-center justify-center">
+      <FocusedColumn>
         <PageHeader>
           <PageHeaderContent>
             <PageHeaderTitle size="heading">Book a lesson</PageHeaderTitle>
@@ -166,7 +167,7 @@ function QuestionnaireBlock({ state }: { state?: QuestionnaireState }) {
           <FirstSchool key="first-school" onSubmit={handleSubmit} />
         )}
         {saved && <Text variant="quiet">Answers saved.</Text>}
-      </div>
+      </FocusedColumn>
     </div>
   )
 }

@@ -13,6 +13,7 @@ import {
   NavigationMenuList,
 } from "@/components/ui/navigation-menu"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { SiteGrid } from "@/components/ui/site-grid"
 import { Text } from "@/components/ui/text"
 
 // Site nav: the top of a site built on António. The Maré mark and name, four
@@ -28,71 +29,73 @@ function SiteNavBlock() {
   const [open, setOpen] = React.useState(false)
 
   return (
-    <header className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-6">
-      <div className="flex min-w-0 flex-1">
-        <a href="#" className="flex min-w-0 items-center gap-2.5">
-          <BrandMark>
-            <WavesIcon />
-          </BrandMark>
-          <Text variant="strong" className="truncate">
-            Maré
-          </Text>
-        </a>
-      </div>
+    <SiteGrid>
+      <header className="flex h-16 w-full items-center gap-6">
+        <div className="flex min-w-0 flex-1">
+          <a href="#" className="flex min-w-0 items-center gap-2.5">
+            <BrandMark>
+              <WavesIcon />
+            </BrandMark>
+            <Text variant="strong" className="truncate">
+              Maré
+            </Text>
+          </a>
+        </div>
 
-      <NavigationMenu aria-label="Main" className="hidden max-w-none md:flex">
-        <NavigationMenuList>
-          {links.map((link) => (
-            <NavigationMenuItem key={link}>
-              <NavigationMenuLink
-                href="#"
-                active={current === link}
-                aria-current={current === link ? "page" : undefined}
-                onClick={(event) => {
-                  event.preventDefault()
-                  setCurrent(link)
-                }}
-              >
-                {link}
-              </NavigationMenuLink>
-            </NavigationMenuItem>
-          ))}
-        </NavigationMenuList>
-      </NavigationMenu>
+        <NavigationMenu aria-label="Main" className="hidden max-w-none md:flex">
+          <NavigationMenuList>
+            {links.map((link) => (
+              <NavigationMenuItem key={link}>
+                <NavigationMenuLink
+                  href="#"
+                  active={current === link}
+                  aria-current={current === link ? "page" : undefined}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    setCurrent(link)
+                  }}
+                >
+                  {link}
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+            ))}
+          </NavigationMenuList>
+        </NavigationMenu>
 
-      <div className="flex flex-1 items-center justify-end gap-2">
-        <Button>Book a lesson</Button>
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger render={<Button variant="ghost" size="icon" aria-label="Menu" className="md:hidden" />}>
-            <MenuIcon />
-          </SheetTrigger>
-          <SheetContent side="right">
-            <SheetHeader>
-              <SheetTitle>Menu</SheetTitle>
-            </SheetHeader>
-            <nav aria-label="Main" className="px-2">
-              <NavList>
-                {links.map((link) => (
-                  <NavItem
-                    key={link}
-                    href="#"
-                    active={current === link}
-                    className="h-11"
-                    onClick={(event) => {
-                      event.preventDefault()
-                      setCurrent(link)
-                      setOpen(false)
-                    }}
-                  >
-                    {link}
-                  </NavItem>
-                ))}
-              </NavList>
-            </nav>
-          </SheetContent>
-        </Sheet>
-      </div>
-    </header>
+        <div className="flex flex-1 items-center justify-end gap-2">
+          <Button>Book a lesson</Button>
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger render={<Button variant="ghost" size="icon" aria-label="Menu" className="md:hidden" />}>
+              <MenuIcon />
+            </SheetTrigger>
+            <SheetContent side="right">
+              <SheetHeader>
+                <SheetTitle>Menu</SheetTitle>
+              </SheetHeader>
+              <nav aria-label="Main" className="px-2">
+                <NavList>
+                  {links.map((link) => (
+                    <NavItem
+                      key={link}
+                      href="#"
+                      active={current === link}
+                      className="h-11"
+                      onClick={(event) => {
+                        event.preventDefault()
+                        setCurrent(link)
+                        setOpen(false)
+                      }}
+                    >
+                      {link}
+                    </NavItem>
+                  ))}
+                </NavList>
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </header>
+    </SiteGrid>
   )
 }
 

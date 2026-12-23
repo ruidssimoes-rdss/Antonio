@@ -11,13 +11,13 @@ import { StatRow, type StatRowItem } from "@/components/ui/stat-row"
 
 // Intro Card: the opening of a lesson, a chapter, a word or a result. Two
 // looks. page (the default): no box, the page's own head: an eyebrow, the
-// title at 44 (32 on phones), a lead at 20 (18), then a wide picture (Scene
-// in the brand by default, or media; media false leaves it out, for a page
-// led by its words) with a small paper card floating on
+// title at the page's title step, a lead, then a picture as wide as the
+// page lets one run (Scene in the brand by default, or media; media false
+// leaves it out, for a page led by its words) with a small paper card floating on
 // its foot corner (aside: the figures, a score, a word), then key points in
 // two columns on a thin rule, then actions at 44 tall. card: the earlier
 // look, one wide card with the picture on one side and the text on the
-// other (the title at 24); breakout lets it run 160 past the text column on
+// other (the title at the section step); breakout lets it run 160 past the text column on
 // each side from 1024. icon shows in card only. A point's title can carry
 // its language (lang). The title is the page's heading (h1 unless titleAs
 // says otherwise).
@@ -73,28 +73,28 @@ function IntroCard({
       <div data-slot="intro-card" data-look="page" className={cn("flex flex-col", className)} {...rest}>
         {eyebrow && <p className="text-sm text-muted-foreground">{eyebrow}</p>}
         <div className={cn("flex items-start justify-between gap-4", eyebrow && "mt-3")}>
-          <Title lang={titleLang} className="text-[length:var(--text-book-title-sm)] leading-(--text-book-title-sm--line-height) tracking-(--text-book-title-sm--letter-spacing) font-medium text-foreground md:text-[length:var(--text-book-title)] md:leading-(--text-book-title--line-height) md:tracking-(--text-book-title--letter-spacing)">{title}</Title>
+          <Title lang={titleLang} className="text-[length:var(--text-page-title)] leading-(--text-page-title--line-height) tracking-(--text-page-title--letter-spacing) font-(--title-weight,500) text-foreground">{title}</Title>
           {after}
         </div>
-        {description && <p className="mt-4 text-[length:var(--text-book-lead-sm)] leading-(--text-book-lead-sm--line-height) text-muted-foreground md:text-[length:var(--text-book-lead)] md:leading-(--text-book-lead--line-height)">{description}</p>}
+        {description && <p className="mt-4 text-[length:var(--text-lead)] leading-(--text-lead--line-height) text-muted-foreground">{description}</p>}
         {media !== false && (
-          <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-2xl md:aspect-[2/1]">
+          <div className="relative mx-(--prose-out,0px) mt-10 flex aspect-[16/9] w-(--prose-wide,100%) items-end overflow-clip rounded-xl p-4 pt-12">
             {media ?? <Scene seed={drawn} className="absolute inset-0" />}
-            {aside && <div className="absolute inset-x-4 bottom-4 sm:end-auto sm:w-68 [&_[data-slot=intro-card-float]]:max-w-none">{aside}</div>}
+            {aside && <div className="relative w-full sm:w-68 [&_[data-slot=intro-card-float]]:max-w-none">{aside}</div>}
           </div>
         )}
         {points && points.length > 0 && (
           <div className={cn("grid gap-x-8 gap-y-4 border-t pt-5 sm:grid-cols-2", media === false ? "mt-8 border-b pb-5" : "mt-6")}>
             {points.map((point, at) => (
               <div key={at} className="flex flex-col gap-1">
-                <p lang={point.lang} className="text-base font-medium text-foreground">{point.title}</p>
-                <p className="text-base text-muted-foreground">{point.text}</p>
+                <p lang={point.lang} className="text-[length:var(--text-copy)] leading-(--text-copy--line-height) font-medium text-foreground">{point.title}</p>
+                <p className="text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-muted-foreground">{point.text}</p>
               </div>
             ))}
           </div>
         )}
         {actions && (
-          <div className="mt-6 flex flex-wrap gap-2 [&>[data-slot=button]]:h-11 [&>[data-slot=button]]:px-5 [&>[data-slot=button]]:text-touch">{actions}</div>
+          <div className="mt-6 flex flex-wrap gap-2 [&>[data-slot=button]]:h-11 [&>[data-slot=button]]:px-5 [&>[data-slot=button]]:text-copy">{actions}</div>
         )}
       </div>
     )
@@ -114,7 +114,7 @@ function IntroCard({
               <div className="flex flex-col gap-1">
                 {eyebrow && <p className="text-xs font-medium text-muted-foreground">{eyebrow}</p>}
                 <div className="flex items-start justify-between gap-3">
-                  <Title lang={titleLang} className="text-[length:var(--text-book-section)] leading-(--text-book-section--line-height) font-medium text-foreground">{title}</Title>
+                  <Title lang={titleLang} className="text-[length:var(--text-section)] leading-(--text-section--line-height) tracking-(--text-section--letter-spacing) font-medium text-foreground">{title}</Title>
                   {after}
                 </div>
               </div>
@@ -142,9 +142,9 @@ function IntroCard({
   )
 }
 
-// IntroCardScore: the floating card as a result: a label, the score at 40,
+// IntroCardScore: the floating card as a result: a label, the score at the figure step,
 // a Progress line and a Stat Row. IntroCardTerm: the floating card as a
-// word: the word at 24 in its language with a listen button, and a line.
+// word: the word at the section step in its language with a listen button, and a line.
 
 function IntroCardScore({ label, score, value, items }: { label: string; score: React.ReactNode; value: number; items?: StatRowItem[] }) {
   return (
@@ -153,7 +153,7 @@ function IntroCardScore({ label, score, value, items }: { label: string; score: 
         <p className="text-sm text-muted-foreground">{label}</p>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        <span className="text-[length:var(--text-book-score)] leading-(--text-book-score--line-height) tracking-(--text-book-score--letter-spacing) font-medium text-foreground tabular-nums">{score}</span>
+        <span className="text-[length:var(--text-figure)] leading-(--text-figure--line-height) tracking-(--text-figure--letter-spacing) font-medium text-foreground tabular-nums">{score}</span>
         <Progress value={value} aria-label={label} />
         {items && <StatRow items={items} className="pt-1" />}
       </CardContent>
@@ -178,7 +178,7 @@ function IntroCardTerm({
     <IntroCardFloat className="max-w-72">
       <CardHeader>
         <div className="flex items-center justify-between gap-2">
-          <CardTitle lang={lang} className="text-[length:var(--text-book-section)] leading-(--text-book-section--line-height)">{term}</CardTitle>
+          <CardTitle lang={lang} className="text-[length:var(--text-section)] leading-(--text-section--line-height) tracking-(--text-section--letter-spacing)">{term}</CardTitle>
           {onListen && (
             <Button variant="ghost" size="icon" aria-label={listenLabel.replace("{term}", term)} onClick={onListen}>
               <VolumeIcon />

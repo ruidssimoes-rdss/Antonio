@@ -119,9 +119,9 @@ function Question({
           className="flex min-h-12 w-full items-center gap-3 py-3 text-start"
         >
           <span className="w-5 text-sm text-muted-foreground tabular-nums">{n}</span>
-          <span className="min-w-0 flex-1 truncate text-[length:var(--text-touch)] leading-(--text-touch--line-height) text-muted-foreground">{prompt}</span>
+          <span className="min-w-0 flex-1 truncate text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-muted-foreground">{prompt}</span>
           {answer && (
-            <span className={cn("text-[length:var(--text-touch)] leading-(--text-touch--line-height) whitespace-nowrap max-sm:hidden", !result ? "text-muted-foreground" : result === "almost" ? "text-warning-ink" : right ? "text-success-ink" : "text-destructive-ink")}>{answer}</span>
+            <span className={cn("text-[length:var(--text-copy)] leading-(--text-copy--line-height) whitespace-nowrap max-sm:hidden", !result ? "text-muted-foreground" : result === "almost" ? "text-warning-ink" : right ? "text-success-ink" : "text-destructive-ink")}>{answer}</span>
           )}
           {result && <QuestionDisc result={result} label={result === "almost" ? (labels.almost ?? "Almost") : right ? labels.right : labels.wrong} />}
           <ChevronDownIcon className={cn("size-4 text-muted-foreground transition-transform duration-quick motion-reduce:transition-none", again && "rotate-180")} />
@@ -184,7 +184,7 @@ function QuestionGap({
   const right = checked && value === answer
   return (
     <div data-slot="question-gap" className={cn("flex flex-col gap-4", className)}>
-      <p className="text-xl leading-10 text-foreground">
+      <p className="text-[length:var(--text-lead)] leading-10 text-foreground">
         {before}{" "}
         <span
           className={cn(
@@ -204,7 +204,7 @@ function QuestionGap({
             aria-pressed={value === choice}
             disabled={checked && choice !== answer}
             onClick={() => onValueChange?.(choice)}
-            className={cn("h-10 px-4 text-[length:var(--text-touch)] leading-(--text-touch--line-height)", checked && choice === answer && "border-success-ink text-success-ink")}
+            className={cn("h-10 px-4 text-[length:var(--text-copy)] leading-(--text-copy--line-height)", checked && choice === answer && "border-success-ink text-success-ink")}
           >
             {choice}
           </Button>
@@ -229,7 +229,7 @@ function QuestionFeedback({ result, title, children }: { result: "right" | "almo
       )}
     >
       <Icon className={cn("mt-0.5 size-5 shrink-0", tone[result])} />
-      <div className="min-w-0 text-[length:var(--text-touch)] leading-(--text-touch--line-height) leading-6">
+      <div className="min-w-0 text-[length:var(--text-copy)] leading-(--text-copy--line-height)">
         <p className={cn("font-medium", tone[result])}>{title}</p>
         {children && <div className="mt-1 text-foreground">{children}</div>}
       </div>
@@ -239,9 +239,9 @@ function QuestionFeedback({ result, title, children }: { result: "right" | "almo
 
 const tone = { right: "text-success-ink", almost: "text-warning-ink", wrong: "text-destructive-ink" }
 
-// The question itself, at 20, for the open question.
+// The question itself, at the lead step, for the open question.
 function QuestionPrompt({ className, lang, ...props }: React.ComponentProps<"p">) {
-  return <p data-slot="question-prompt" lang={lang} className={cn("text-xl leading-7 font-medium text-foreground", className)} {...props} />
+  return <p data-slot="question-prompt" lang={lang} className={cn("text-[length:var(--text-lead)] leading-(--text-lead--line-height) font-medium text-foreground", className)} {...props} />
 }
 
 type QuestionMark = "right" | "almost" | "wrong" | "open" | "todo"
@@ -331,7 +331,7 @@ function QuestionChoice({
             key={i}
             data-state={right ? "right" : wrong ? "wrong" : picked ? "picked" : undefined}
             className={cn(
-              "flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 text-[length:var(--text-touch)] leading-(--text-touch--line-height) text-foreground transition-colors duration-quick has-focus-visible:ring-3 has-focus-visible:ring-ring/50 motion-reduce:transition-none",
+              "flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-foreground transition-colors duration-quick has-focus-visible:ring-3 has-focus-visible:ring-ring/50 motion-reduce:transition-none",
               !checked && "hover:bg-accent",
               picked && "border-foreground",
               right && "border-success bg-success-subtle",

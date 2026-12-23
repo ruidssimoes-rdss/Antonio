@@ -49,9 +49,9 @@ const prose = [
   "[&_blockquote]:my-(--prose-gap,--spacing(3)) [&_blockquote]:border-s-2 [&_blockquote]:border-control-edge [&_blockquote]:ps-3 [&_blockquote]:text-muted-foreground",
   "[&_hr]:my-5 [&_hr]:border-border",
   // Tables: in their own scrolling box when wrapped in a div, else they shrink to fit.
-  "[&_table]:my-(--prose-gap,--spacing(3)) [&_table]:mx-(--prose-out,0px) [&_table]:w-(--prose-wide,100%) [&_table]:border-collapse [&_table]:text-[length:var(--prose-table,var(--text-sm))] [&_table]:tabular-nums",
-  "[&_th]:h-7 [&_th]:border-b [&_th]:border-border [&_th]:px-2 [&_th]:text-start [&_th]:text-xs [&_th]:font-normal [&_th]:text-muted-foreground [&_th:first-child]:ps-0",
-  "[&_td]:h-(--prose-row,--spacing(8)) [&_td]:border-b [&_td]:border-border [&_td]:px-2 [&_td:first-child]:ps-0 [&_tr:last-child>td]:border-b-0",
+  "[&_table]:my-(--prose-gap,--spacing(3)) [&_table]:mx-(--prose-out,0px) [&_table]:w-(--prose-wide,100%) [&_table]:border-collapse [&_table]:rounded-(--prose-frame-radius,0px) [&_table]:ring-1 [&_table]:ring-(--prose-frame,transparent) [&_table]:text-[length:var(--prose-table,var(--text-sm))] [&_table]:tabular-nums",
+  "[&_th]:h-(--prose-head-row,--spacing(7)) [&_th]:border-b [&_th]:border-border [&_th]:px-(--prose-cell,--spacing(2)) [&_th]:text-start [&_th]:text-xs [&_th]:font-normal [&_th]:text-muted-foreground [&_th:first-child]:ps-(--prose-cell,0px)",
+  "[&_td]:h-(--prose-row,--spacing(8)) [&_td]:border-b [&_td]:border-border [&_td]:px-(--prose-cell,--spacing(2)) [&_td:first-child]:ps-(--prose-cell,0px) [&_tr:last-child>td]:border-b-0",
   "[&_img]:my-(--prose-gap,--spacing(3)) [&_img]:mx-(--prose-out,0px) [&_img]:w-(--prose-wide,100%) [&_img]:max-w-none [&_img]:rounded-md",
 ].join(" ")
 

@@ -51,16 +51,16 @@ function WordList({
                 <Link
                   href={word.href}
                   lang={lang}
-                  className="text-[length:var(--text-book)] leading-(--text-book--line-height) font-medium text-foreground outline-none after:absolute after:inset-0 focus-visible:after:ring-3 focus-visible:after:ring-ring/50"
+                  className="text-[length:var(--text-body)] leading-(--text-body--line-height) font-medium text-foreground outline-none after:absolute after:inset-0 focus-visible:after:ring-3 focus-visible:after:ring-ring/50"
                 >
                   {word.term}
                 </Link>
               ) : (
-                <span lang={lang} className="text-[length:var(--text-book)] leading-(--text-book--line-height) font-medium text-foreground">{word.term}</span>
+                <span lang={lang} className="text-[length:var(--text-body)] leading-(--text-body--line-height) font-medium text-foreground">{word.term}</span>
               )}
               {word.kind && <span className="text-sm text-muted-foreground">{word.kind}</span>}
             </div>
-            <span className="text-[length:var(--text-touch)] leading-(--text-touch--line-height) text-muted-foreground sm:flex-1">{word.meaning}</span>
+            <span className="text-[length:var(--text-copy)] leading-(--text-copy--line-height) text-muted-foreground sm:flex-1">{word.meaning}</span>
           </div>
           <div className="w-24 shrink-0 max-sm:hidden">
             {word.status && <Badge look="status" tone={statusTone[word.status]}>{labels[word.status]}</Badge>}
@@ -94,7 +94,7 @@ function SentenceList({
       {sentences.map((s) => (
         <li key={s.text} className="flex items-center gap-4 border-t py-3">
           <div className="flex flex-1 flex-col gap-0.5">
-            <span lang={lang} className="text-[length:var(--text-book)] leading-(--text-book--line-height) text-foreground">{s.text}</span>
+            <span lang={lang} className="text-[length:var(--text-body)] leading-(--text-body--line-height) text-foreground">{s.text}</span>
             <span className="text-sm text-muted-foreground">{s.translation}</span>
           </div>
           {onListen && (
