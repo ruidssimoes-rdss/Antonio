@@ -1,7 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-column",
-  "title": "page-column",
+  "title": "Page Column",
+  "description": "Says what kind of page this is, once, and every piece inside takes its type, gaps, widths and control height.",
   "dependencies": [
     "cn@^0.5.2"
   ],
@@ -15,6 +16,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "4.10.0"
+    "release": "5.0.0",
+    "changes": [
+      {
+        "date": "2026-12-23",
+        "version": "5.0.0",
+        "kind": "New",
+        "text": "`ReadingColumn` for essays, lessons and docs (words `560px` wide, pictures and tables `680px`, body `17px`, title `44px`) and `FocusedColumn` for forms and settings (`400px`, controls `32px`). `PageSections`, `PageSection`, `PageRow` and `PageActions` space a page with no gaps set by hand."
+      }
+    ]
   }
 }

@@ -21,8 +21,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "4.10.0",
+    "release": "5.0.0",
     "changes": [
+      {
+        "date": "2026-12-23",
+        "version": "5.0.0",
+        "kind": "Updated",
+        "text": "a page title in a Site Column or a Reading Column takes the display size and wraps."
+      },
       {
         "date": "2026-12-19",
         "version": "4.0.0",

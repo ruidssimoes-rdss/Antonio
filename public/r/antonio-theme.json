@@ -20,8 +20,14 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "4.10.0",
+    "release": "5.0.0",
     "changes": [
+      {
+        "date": "2026-12-23",
+        "version": "5.0.0",
+        "kind": "New",
+        "text": "`data-surface` (`panel`, `overlay` or `page`) on a container of your own makes the pieces inside it answer it. Two more registers: `reading` and `focused`."
+      },
       {
         "date": "2026-12-23",
         "version": "4.10.0",
@@ -87,12 +93,6 @@
         "version": "3.14.1",
         "kind": "Fixed",
         "text": "In Night, the frame App Shell's panel sits on is `#0b0b0b`, up from `#050505`, so it never reads as black beside the `#111111` panel."
-      },
-      {
-        "date": "2026-12-08",
-        "version": "3.5.0",
-        "kind": "New",
-        "text": "New roles for the colour profile: `--sunken` wells with `--on-sunken`, hover and press steps for Primary and filled controls, `--disabled` and `--disabled-foreground`, `--border-subtle`, and a tint and edge for each status colour and for cobalt (`--success-subtle`, `--destructive-border` and so on). Button, Badge and Tabs use them."
       }
     ]
   }

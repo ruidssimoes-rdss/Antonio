@@ -21,6 +21,9 @@ import { cn } from "cn"
 // look "paper": a sheet of paper in the flow, on the surface
 // Popover Content uses (the popover fill, its edge and the paper shadow),
 // corners 12, padding 20 (a file's page in a preview).
+// Where it sits decides the default look: a box on a page, a section in an
+// app's panel, a dialog, another card, or a reading or focused page (the
+// Surfaces note in globals.css). look "box" keeps the box anywhere.
 // onSelect and onOpen make the card a record in a grid of cards, as a table
 // row is: a click (or Space) selects it, a double click or Enter opens it.
 // selected marks the chosen one. It takes focus, hovers in muted and shows
@@ -103,11 +106,11 @@ function Card({
 const SURFACED =
   "gap-(--box-gap,var(--card-spacing)) rounded-(--box-radius,var(--radius-xl)) border-t-(length:--box-rule,0px) bg-(--box-fill,var(--card)) px-(--box-pad,var(--card-spacing)) pt-(--box-top,var(--card-spacing)) pb-(--box-pad,var(--card-spacing)) ring-(--box-edge,var(--raised-edge)) has-[>[data-slot=card-content]>:is([data-slot=data-table],[data-bordered])]:border-t-0 has-[>[data-slot=card-content]>:is([data-slot=data-table],[data-bordered])]:pt-(--box-flush,var(--card-spacing)) [[data-slot=page-sections]>&:first-child]:border-t-0 [[data-slot=page-sections]>&:first-child]:pt-(--box-flush,var(--card-spacing)) [&_[data-slot=card-title]]:text-[length:var(--box-title,var(--text-copy))] [&_[data-slot=card-title]]:leading-(--box-title-line,var(--text-copy--line-height)) [&_[data-slot=card-title]]:tracking-(--box-title-tracking,0)"
 
-// The selected look: the selected fill and the edge one grey up, as a
-// selected table row's fill with the card keeping its frame. Hover is the
+// The selected look: the hover fill kept, and the edge one grey up. The full
+// selected fill is for a row; over a whole card it is too heavy. Hover is the
 // page's muted; focus is the ring, as every control.
 const SELECTABLE =
-  "cursor-default transition-colors duration-quick outline-none select-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 data-[selected]:bg-selected data-[selected]:ring-foreground/25 data-[selected]:hover:bg-selected motion-reduce:transition-none"
+  "cursor-default transition-colors duration-quick outline-none select-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 data-[selected]:bg-accent data-[selected]:ring-foreground/25 motion-reduce:transition-none"
 
 // The header: title, then its description a tight step under it, in the
 // first column. CardIcon and CardAction take columns at the end, top aligned.

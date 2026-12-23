@@ -78,7 +78,22 @@ for (const [name, want] of Object.entries(typeSteps.site)) {
   const kept = got[0] === undefined ? step(base, name) : got
   if (!same(kept, want)) problems.push(`rules.mjs: a site's ${name} step is ${want.join(" on ")}, the theme sets ${kept.join(" on ")}`)
 }
-for (const [register, text] of [["app", base], ["site", site]])
+// Reading and focused: the first block of each is its own values, and
+// reading's display at a desktop is in the media rule after it.
+const blockOf = (register, from = 0) => {
+  const start = css.indexOf(`\n[data-register="${register}"] {`, from)
+  return css.slice(start, css.indexOf("}", start))
+}
+const reading = blockOf("reading")
+const readingWide = css.slice(css.indexOf('\n  [data-register="reading"] {'))
+const focused = blockOf("focused")
+for (const [register, text] of [["reading", reading], ["focused", focused]])
+  for (const [name, want] of Object.entries(typeSteps[register])) {
+    const got = register === "reading" && name === "display" ? step(readingWide, name) : step(text, name === "display-phone" ? "display" : name)
+    const kept = got[0] === undefined ? step(base, name) : got
+    if (!same(kept, want)) problems.push(`rules.mjs: ${register}'s ${name} step is ${want.join(" on ")}, the theme sets ${kept.join(" on ")}`)
+  }
+for (const [register, text] of [["app", base], ["site", site], ["reading", reading], ["focused", focused]])
   for (const [name, want] of Object.entries(rhythm[register])) {
     const got = px(text, `space-${name}`)
     if (got !== want) problems.push(`rules.mjs: ${register} rhythm ${name} is ${want}, the theme sets ${got}`)

@@ -978,6 +978,17 @@ function OverlayLayoutIcon(props: IconProps) {
   )
 }
 
+function PageColumnIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect width="7" height="12.5" x="4.5" y="1.75" rx="2" />
+      <line x1="1.75" x2="1.75" y1="4.5" y2="11.5" />
+      <line x1="14.25" x2="14.25" y1="4.5" y2="11.5" />
+      <line x1="7" x2="9" y1="5.25" y2="5.25" />
+    </Icon>
+  )
+}
+
 function PageDotsIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1787,6 +1798,7 @@ export {
   OrbIcon,
   OtpIcon,
   OverlayLayoutIcon,
+  PageColumnIcon,
   PageDotsIcon,
   PageGridIcon,
   PageStripIcon,

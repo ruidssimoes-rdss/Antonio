@@ -78,6 +78,7 @@ import { Meter } from "@/components/ui/meter"
 import { NavItem, NavItemTrailing } from "@/components/ui/nav-item"
 import { navigationMenuTriggerStyle } from "@/components/ui/navigation-menu"
 import { NumberField } from "@/components/ui/number-field"
+import { ReadingColumn } from "@/components/ui/page-column"
 import { PageHeader, PageHeaderActions, PageHeaderContent, PageHeaderDescription, PageHeaderRow, PageHeaderTitle } from "@/components/ui/page-header"
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination"
 import { PasswordInput } from "@/components/ui/password-input"
@@ -1926,6 +1927,19 @@ function NumberFieldMini({ awake }: MiniaturePropsC) {
 
 // The Maré 2.4 release header: breadcrumb, title, subtitle, and its actions
 // folded to a More button and the primary one, as at narrow widths. Static.
+function PageColumnMini() {
+  return (
+    <ReadingColumn className="w-90 gap-3 p-0 md:pt-0">
+      <PageHeader>
+        <PageHeaderContent>
+          <PageHeaderTitle level={2}>First lesson</PageHeaderTitle>
+          <PageHeaderDescription>Two hours, a group of six.</PageHeaderDescription>
+        </PageHeaderContent>
+      </PageHeader>
+    </ReadingColumn>
+  )
+}
+
 function PageHeaderMini() {
   return (
     <div className="w-90">
@@ -2187,6 +2201,7 @@ const miniaturesC: Record<string, ComponentType<{ awake: boolean }>> = {
   "nav-item": NavItemMini,
   "navigation-menu": NavigationMenuMini,
   "number-field": NumberFieldMini,
+  "page-column": PageColumnMini,
   "page-header": PageHeaderMini,
   pagination: PaginationMini,
   "password-input": PasswordInputMini,

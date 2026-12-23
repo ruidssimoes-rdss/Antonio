@@ -313,7 +313,7 @@ function DashboardHeaderBlock() {
           ))}
         </StatCardTabs>
 
-        <Card look="section">
+        <Card>
           <CardHeader>
             <CardTitle>{current.title}</CardTitle>
             <CardDescription>{currentPage.line}</CardDescription>
@@ -344,7 +344,7 @@ function DashboardHeaderBlock() {
           </CardContent>
         </Card>
 
-        <Card look="section">
+        <Card>
           <CardHeader>
             <CardTitle>Recent bookings</CardTitle>
             <CardAction>

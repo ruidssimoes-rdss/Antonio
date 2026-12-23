@@ -24,8 +24,20 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "4.10.0",
+    "release": "5.0.0",
     "changes": [
+      {
+        "date": "2026-12-23",
+        "version": "5.0.0",
+        "kind": "Breaking",
+        "text": "in a panel it is the figure and its label alone, with no box."
+      },
+      {
+        "date": "2026-12-23",
+        "version": "5.0.0",
+        "kind": "Fixed",
+        "text": "the chosen metric tab shows at Night in a panel."
+      },
       {
         "date": "2026-12-19",
         "version": "4.0.0",

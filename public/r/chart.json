@@ -21,8 +21,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "4.10.0",
+    "release": "5.0.0",
     "changes": [
+      {
+        "date": "2026-12-23",
+        "version": "5.0.0",
+        "kind": "Updated",
+        "text": "bars take their series' colour from the chart's config when they have no `fill`, so they no longer show black at Night. In a panel or a card a chart is `160px` tall unless given a height."
+      },
       {
         "date": "2026-12-19",
         "version": "4.1.0",

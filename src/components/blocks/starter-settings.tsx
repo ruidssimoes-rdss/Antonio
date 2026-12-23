@@ -37,7 +37,7 @@ import { Switch } from "@/components/ui/switch"
 // to start an app from, with no domain in it. The top strip holds the trail
 // ("Settings / General"). The panel's top row holds Save, the page's one
 // action, so it is in the same place however far down the page is read.
-// The sections sit on thin rules (Card's section look), never in boxes:
+// The sections sit on thin rules (Cards, which the panel makes sections), never in boxes:
 // each a title and a line saying what it covers, then its fields, 400px
 // wide at most, labels inside the fields. Anything that cannot be undone
 // sits last, behind an Alert Dialog.
@@ -94,7 +94,7 @@ function StarterSettingsBlock({ aside }: { aside?: AppShellAside | null }) {
       }
     >
       <form className="mx-auto flex w-full max-w-100 min-w-0 flex-col gap-8" onSubmit={(event) => event.preventDefault()}>
-        <Card look="section">
+        <Card>
           <CardHeader>
             <CardTitle>Profile</CardTitle>
             <CardDescription>How the workspace shows to the people in it.</CardDescription>
@@ -115,7 +115,7 @@ function StarterSettingsBlock({ aside }: { aside?: AppShellAside | null }) {
           </CardContent>
         </Card>
 
-        <Card look="section">
+        <Card>
           <CardHeader>
             <CardTitle>Region</CardTitle>
             <CardDescription>The language, and the time zone dates are shown in.</CardDescription>
@@ -156,7 +156,7 @@ function StarterSettingsBlock({ aside }: { aside?: AppShellAside | null }) {
           </CardContent>
         </Card>
 
-        <Card look="section">
+        <Card>
           <CardHeader>
             <CardTitle>Notifications</CardTitle>
             <CardDescription>Which emails the workspace sends you.</CardDescription>
@@ -179,7 +179,7 @@ function StarterSettingsBlock({ aside }: { aside?: AppShellAside | null }) {
           </CardContent>
         </Card>
 
-        <Card look="section">
+        <Card>
           <CardHeader>
             <CardTitle>Delete workspace</CardTitle>
             <CardDescription>Removes the workspace and everything in it. This cannot be undone.</CardDescription>

@@ -56,7 +56,7 @@ Check: 0 type, colour, border, shadow, radius or padding classes on an António 
 
 #### 15. Every size is a step on the ladder
 
-One type ladder with two registers. In an app: body 13px on 16px, section head 15px on 20px, page title 20px on 28px, figure 28px on 32px. Inside Site Column: body 15px on 24px, lead 20px on 28px, section head 24px on 32px, figure 32px on 40px, display 36px on 40px (30px on 36px on a phone). Reach a step through its piece (Text and its `reading` and `figure` variants, Page Header's sizes, Card's section title, Stat Card), never through a size class. Display type and figures are set at 400, labels and heads at 500. Nothing is bold.
+One type ladder with four registers, set by the page's container. In an app: body 13px on 16px, section head 15px on 20px, page title 20px on 28px, figure 28px on 32px. Inside Site Column: body 15px on 24px, lead 20px on 28px, section head 24px on 32px, figure 32px on 40px, display 36px on 40px (30px on 36px on a phone). Inside Reading Column: body 17px on 28px, lead 20px on 32px, section head 24px on 32px, title 44px on 52px (32px on 40px on a phone). Inside Focused Column: an app's sizes, with help text on a 20px line. Reach a step through its piece (Text and its `reading` and `figure` variants, Page Header's sizes, Card's section title, Stat Card), never through a size class. Display type and figures are set at 400, labels and heads at 500. Nothing is bold.
 
 Check: 0 font sizes off the ladder, 0 weights other than 400 and 500, 0 display lines or figures at 500.
 
@@ -80,7 +80,7 @@ Check: 1 display heading per site page at most, 0 in an app; 0 section heads abo
 
 #### 19. Space by relationship
 
-Gaps come from intervals named by job, never by eye: tight (a label to its value), near (items of one group), block (a heading to its content), part (the parts of a section), section (one section to the next). In an app they are 4px, 8px, 16px, 24px and 40px; on a site 8px, 16px, 24px, 40px and 128px. Write them as `gap-(--space-part)`, so a register changes them all at once.
+Gaps come from intervals named by job, never by eye: tight (a label to its value), near (items of one group), block (a heading to its content), part (the parts of a section), section (one section to the next). In an app they are 4px, 8px, 16px, 24px and 40px; on a site 8px, 16px, 24px, 40px and 128px; in reading 8px, 12px, 20px, 40px and 64px; in a form 4px, 12px, 20px, 32px and 48px. Write them as `gap-(--space-part)`, so a register changes them all at once.
 
 Check: Every gap is one of the five intervals, and things that belong together always sit closer than things that do not.
 

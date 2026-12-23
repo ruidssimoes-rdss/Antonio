@@ -48,7 +48,7 @@ const settings = { label: "Settings", icon: SettingsIcon }
 
 function Section({ title, end, children }: { title: string; end?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <Card look="section">
+    <Card>
       <CardHeader>
         <CardTitle>{title}</CardTitle>
         {end && <CardAction>{end}</CardAction>}

@@ -20,6 +20,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "4.10.0"
+    "release": "5.0.0",
+    "changes": [
+      {
+        "date": "2026-12-23",
+        "version": "5.0.0",
+        "kind": "Updated",
+        "text": "`15px` on `24px` on a site and in reading."
+      }
+    ]
   }
 }
