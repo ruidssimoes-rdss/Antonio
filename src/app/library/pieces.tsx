@@ -1296,7 +1296,7 @@ import {
 </Command>`,
     use: [
       "A keyboard first menu that jumps to pages or runs actions.",
-      "Wrap it in CommandDialog for a palette opened from a button or a shortcut.",
+      "Wrap it in CommandDialog for a palette opened from a button or a shortcut. On a phone it comes up from the bottom edge, with the results above the keyboard.",
       "Use Combobox when people are picking a value for a form field.",
       "CommandDetail puts a quiet line at an item's end (a booking's time, \"Page\"); CommandShortcut is for keys only. CommandFooter, last in Command, lists the keys that work in a palette as Kbd hints.",
     ],
@@ -3239,6 +3239,9 @@ import {
 // An essay, a lesson, docs: words 560 wide, pictures and tables 680.
 <ReadingColumn>{/* Page Header, Media Slot, Prose, Note, Table */}</ReadingColumn>
 
+// The same page inside a frame of your own: the type and widths, nothing else.
+<ReadingColumn bare>{/* the lesson, with your own gaps */}</ReadingColumn>
+
 // A form, settings, one step: one column, 400 wide, controls 32 tall.
 <FocusedColumn>{/* Page Header, Cards of fields, the one button */}</FocusedColumn>
 
@@ -3257,6 +3260,7 @@ import {
 </PageSections>`,
     use: [
       "Four kinds of page, and the container says which: App Shell for an app, Reading Column for reading, Site Column for a site, Focused Column for a form. Write plain pieces inside, with no looks, sizes or gaps of their own.",
+      "In a frame of your own (a top bar, a tab bar, a back link), put the content in `<ReadingColumn bare>`: words `560px`, pictures and tables `680px` or the frame's width if that is less, with no padding and no gaps. Without it, Word List, Forms Table, Question and the other reading pieces take an app's sizes.",
       "Reading: body `17px` on `28px`, title `44px` on `52px` (`32px` on `40px` on a phone), sections `64px` apart. Cards draw no box.",
       "Focused: controls `32px` tall (`44px` under a finger), groups `48px` apart held by their titles, no boxes and no rules. End with one filled button.",
       "PageSections stacks a page's sections at its section gap: `40px` in an app, `128px` on a site. PageSection holds a heading and its content; wide lets the content run to `680px` on a site.",

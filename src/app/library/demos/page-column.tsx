@@ -9,6 +9,7 @@ import { FocusedColumn, PageRow, PageSection, PageSections, ReadingColumn } from
 import { PageHeader, PageHeaderContent, PageHeaderDescription, PageHeaderTitle } from "@/components/ui/page-header"
 import { Prose } from "@/components/ui/prose"
 import { StatCard } from "@/components/ui/stat-card"
+import { WordList } from "@/components/ui/word-list"
 
 import { demoColumns, Row } from "./row"
 
@@ -30,6 +31,13 @@ function PageColumnDemo() {
             <p>Hands flat beside the chest, push up, then the front foot between the hands. Look up, not down.</p>
           </Prose>
         </ReadingColumn>
+      </Row>
+      <Row label="Bare: in a frame of your own" id="bare">
+        <div className="mx-auto w-full max-w-160">
+          <ReadingColumn bare>
+            <WordList words={[{ term: "a prancha", meaning: "the board", kind: "fem.", status: "learning" }, { term: "a onda", meaning: "the wave", kind: "fem.", status: "new" }]} />
+          </ReadingColumn>
+        </div>
       </Row>
       <Row label="Focused: a form, settings, a step" id="focused">
         <FocusedColumn>

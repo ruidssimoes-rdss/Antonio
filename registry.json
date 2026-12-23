@@ -837,6 +837,7 @@
         "@antonio/antonio-icons",
         "@antonio/app-shell",
         "@antonio/button",
+        "@antonio/page-column",
         "@antonio/page-header",
         "@antonio/theme-toggle",
         "@antonio/toolbar"

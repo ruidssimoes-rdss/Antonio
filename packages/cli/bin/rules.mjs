@@ -34,6 +34,25 @@ export const rhythm = {
   focused: { tight: 4, near: 12, block: 20, part: 32, section: 48 },
 }
 
+// The pieces made for a reading page: they take its type and gaps from the
+// page, so in a frame that does not say it is one they come out at an app's
+// sizes. By file, with the components that do when a file has others too.
+export const readingPieces = {
+  "answer-field": null,
+  "course-frame": ["CourseHeading", "CourseSection"],
+  "course-outline": null,
+  "exam-part": null,
+  flashcard: null,
+  "forms-table": null,
+  "intro-card": ["IntroCard", "IntroCardScore", "IntroCardTerm"],
+  note: null,
+  question: ["Question", "QuestionChoice", "QuestionFeedback", "QuestionGap", "QuestionPrompt"],
+  reader: ["ReaderNext", "ReaderOpener", "ReaderTable"],
+  "section-reader": ["SectionHeading", "SectionReader", "SectionReaderHead"],
+  "word-list": null,
+  "word-tiles": null,
+}
+
 // A site's page: sections stand 128 apart, or 64 where one is joined to
 // the one above. The column is 440, a part that breaks out is 680, with 24
 // each side on a phone; from 1680px the whole column grows by an eighth.

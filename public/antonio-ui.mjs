@@ -54,7 +54,7 @@ import { createInterface as lines } from "node:readline"
 import { fileURLToPath } from "node:url"
 
 import { resolve as resolveAsk } from "./resolve.mjs"
-import { spacingSteps as steps } from "./rules.mjs"
+import { readingPieces, spacingSteps as steps } from "./rules.mjs"
 import { bases, brandCss, checkTheme, contrasts, generateTheme, readTheme } from "./theme.mjs"
 
 const installer = "shadcn@4.23.1"
@@ -1300,7 +1300,8 @@ function finish(done, { night = true } = {}) {
 //                 can only hint at: a box inside a box, too many actions in
 //                 the top row, too many metrics or columns, an edit control
 //                 in every row, a dash in an empty cell, a page without its
-//                 top row; and the type and surface rules: more than one
+//                 top row, a reading piece on a page that is not a reading
+//                 page; and the type and surface rules: more than one
 //                 display line on a page, a size off the type ladder,
 //                 display type or a figure at 500, a name or value in the
 //                 muted grey, two signals on one box (an edge and a shadow,
@@ -1333,6 +1334,7 @@ const checkRules = {
   "app-colours": { kind: "look", name: "Colours of the app's own", fix: "Tokens the app names in its own CSS. Fine for what António has no token for, such as categories; an accent belongs in brand.css, and every one needs a Night value too." },
   boxes: { kind: "look", rule: "Sections, not boxes", name: "A box inside a box", fix: 'A plain Card inside a Card is a section on its own: drop look="box" or look="paper" from the inner one. On António before 5.0, give it look="section".' },
   "by-hand": { kind: "look", rule: "Space by relationship", name: "A page spaced by hand", fix: "Page Column's parts and Site Column set the gaps, widths and type for their kind of page. Drop the gap, padding, width and text classes; for another rhythm, use another column." },
+  "no-mood": { kind: "look", name: "A reading piece on a page that is not a reading page", fix: "It takes its type and gaps from the page, so here it reads at an app's sizes (body 13px, not 17px). Put the page's content in <ReadingColumn bare>, which adds the register and the widths to a frame of your own and nothing else, or set data-register=\"reading\" on the frame. If an app's sizes are what you want, say so with an ignore comment." },
   actions: { kind: "look", rule: "One primary action, at most two others", name: "Too much in the top row", fix: "One primary and at most two secondary actions; the rest go in more. A destructive action always goes in more." },
   metrics: { kind: "look", rule: "Metrics earn their place", name: "More than four metrics", fix: "Keep the metrics whose number changes a decision on this screen, four at most, and none that repeat a total." },
   columns: { kind: "look", rule: "Columns fit the panel", name: "More than seven columns shown", fix: "Order by priority and keep the rest under Columns with defaultHidden; pinFirst keeps the first column in view." },
@@ -1648,6 +1650,94 @@ async function checkApp(paths, { json, all }) {
       }
       visit(source, false, false)
       if (metrics.length > 4) report(metrics[4], "metrics", `${metrics.length} StatCards in one file`)
+    }
+
+    // A piece made for a reading page needs a page that says it is one: a
+    // Reading Column, Course Frame or data-register round it, in its own file,
+    // in a component of the app's own that it sits in, in a file that uses
+    // that one, or in a layout above. A file nothing uses is left alone.
+    const readsMood = (path) => existsSync(at(path)) && /var\(--text-(?:body|copy|lead|section|page-title)\)/.test(read(path)) && !/--text-book\b/.test(read(path))
+    const waiting = new Set(Object.keys(readingPieces).filter((name) => readsMood(`${uiDir}${name}.tsx`)))
+    if (waiting.size) {
+      const screens = everything.filter((path) => /\.(tsx|jsx)$/.test(path) && !antonios(path))
+      const ownFile = (from, specifier) => {
+        const stem = specifier.startsWith("@/") ? base + specifier.slice(2) : specifier.startsWith(".") ? join(dirname(from), specifier) : null
+        const path = stem && [".tsx", ".jsx", "/index.tsx", "/index.jsx"].map((ext) => stem + ext).find((path) => existsSync(at(path)))
+        return path && !antonios(path) ? path : null
+      }
+      // Each file: the tags in it that are the app's own components or
+      // reading pieces, each with the app's own components it sits in.
+      const maps = new Map()
+      const mapOf = (file) => {
+        if (maps.has(file)) return maps.get(file)
+        const source = parse(file)
+        const own = new Map()
+        const reading = new Map()
+        for (const statement of source.statements) {
+          if (!ts.isImportDeclaration(statement) || !statement.importClause) continue
+          const from = statement.moduleSpecifier.text
+          const { name, namedBindings } = statement.importClause
+          const locals = [...(name ? [[name.text, "default"]] : []), ...(namedBindings && ts.isNamedImports(namedBindings) ? namedBindings.elements.map((e) => [e.name.text, (e.propertyName ?? e.name).text]) : [])]
+          const piece = uiModule(from) ? from.split("/").pop() : null
+          if (piece && waiting.has(piece)) for (const [local, exported] of locals) if (!readingPieces[piece] || readingPieces[piece].includes(exported)) reading.set(local, exported)
+          const path = piece ? null : ownFile(file, from)
+          if (path) for (const [local] of locals) own.set(local, path)
+        }
+        const tags = []
+        const visit = (node, around) => {
+          const tag = ts.isJsxElement(node) ? node.openingElement : ts.isJsxSelfClosingElement(node) ? node : null
+          let inside = around
+          if (tag) {
+            const name = tag.tagName.getText(source)
+            if (own.has(name) || reading.has(name)) tags.push({ node, path: own.get(name), piece: reading.get(name), around })
+            if (own.has(name)) inside = [...around, own.get(name)]
+          }
+          // const Panel = dynamic(() => import("./panel")), or lazy().
+          if (ts.isVariableDeclaration(node) && node.initializer && ts.isCallExpression(node.initializer)) {
+            const path = ownFile(file, node.initializer.getText(source).match(/\bimport\(\s*["']([^"']+)["']/)?.[1] ?? "")
+            if (path) own.set(node.name.getText(source), path)
+          }
+          ts.forEachChild(node, (child) => visit(child, inside))
+        }
+        visit(source, [])
+        const map = { tags, named: /<(?:CourseFrame|ReadingColumn|FocusedColumn|SiteColumn|SiteGrid)\b|\bdata-register\b/.test(withoutComments(source.text, false)) }
+        maps.set(file, map)
+        return map
+      }
+      // A component that sets the mood for what is put inside it, itself or
+      // through another of the app's own that it is built on.
+      const frames = (file, seen = new Set()) => {
+        if (seen.has(file)) return false
+        seen.add(file)
+        const { named, tags } = mapOf(file)
+        return named || tags.some((tag) => tag.path && ts.isJsxElement(tag.node) && frames(tag.path, seen))
+      }
+      const layoutsOver = (page) => {
+        const out = []
+        for (let dir = dirname(page); ; dir = dirname(dir)) {
+          const layout = ["layout.tsx", "layout.jsx"].map((name) => `${dir}/${name}`).find((path) => path !== page && existsSync(at(path)))
+          if (layout) out.push(layout)
+          if (/(^|\/)app$/.test(dir) || dir === "." || dir === dirname(dir)) return out
+        }
+      }
+      const isScreen = (file) => /(^|\/)app\/(?:.*\/)?(?:page|layout|template|error|not-found|loading)\.(tsx|jsx)$/.test(file) || /(^|\/)(?:pages\/.*|main|index|App)\.(tsx|jsx)$/.test(file)
+      // Whether some screen shows this file with no mood round it.
+      const bare = (file, seen = new Set()) => {
+        if (seen.has(file)) return false
+        seen.add(file)
+        if (mapOf(file).named) return false
+        if (isScreen(file)) return !layoutsOver(file).some((layout) => frames(layout))
+        return screens.some((user) => mapOf(user).tags.some((tag) => tag.path === file && !tag.around.some((path) => frames(path))) && bare(user, seen))
+      }
+      for (const file of own.filter((path) => /\.(tsx|jsx)$/.test(path))) {
+        const said = new Set()
+        const lines = read(file).split("\n")
+        for (const tag of mapOf(file).tags) {
+          if (!tag.piece || said.has(tag.piece) || tag.around.some((path) => frames(path)) || !bare(file)) continue
+          said.add(tag.piece)
+          add(file, lines, parse(file).getLineAndCharacterOfPosition(tag.node.getStart()).line, "no-mood", `<${tag.piece}> with no reading page round it`)
+        }
+      }
     }
 
     // Every page in an App Shell app starts with its top row: in the page,

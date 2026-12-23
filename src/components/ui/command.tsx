@@ -49,6 +49,36 @@ function Command({
   )
 }
 
+// On a phone the keyboard covers the foot of the window without making it any
+// shorter, so the dialog is told how much it covers and keeps the list above.
+function KeyboardRoom() {
+  const ref = React.useRef<HTMLSpanElement>(null)
+  React.useEffect(() => {
+    const view = window.visualViewport
+    const dialog = ref.current?.closest<HTMLElement>("[data-slot=dialog-content]")
+    if (!view || !dialog) return
+    const measure = () => {
+      // Zoomed in by pinching, the view is smaller for another reason.
+      const covered = view.scale > 1.01 ? 0 : Math.max(0, window.innerHeight - view.height - view.offsetTop)
+      dialog.style.setProperty("--keyboard", `${Math.round(covered)}px`)
+    }
+    measure()
+    view.addEventListener("resize", measure)
+    view.addEventListener("scroll", measure)
+    return () => {
+      view.removeEventListener("resize", measure)
+      view.removeEventListener("scroll", measure)
+    }
+  }, [])
+  return <span ref={ref} hidden />
+}
+
+// Under 640 it comes up from the bottom edge as every dialog does, but always
+// at its full height: the field stays at the top, clear of the keyboard, and
+// nothing moves as the results get fewer.
+const phoneSearch =
+  "max-sm:h-[calc(100dvh-(--spacing(10)))] max-sm:overflow-hidden max-sm:[--dialog-foot:max(--spacing(4),env(safe-area-inset-bottom),var(--keyboard,0px))] max-sm:[&_[data-slot=command-list-box]]:flex-1 max-sm:[&_[data-slot=command-list]]:max-h-none"
+
 function CommandDialog({
   title = "Command Palette",
   description = "Search for a command to run...",
@@ -70,14 +100,15 @@ function CommandDialog({
     <Dialog {...props}>
       <DialogContent
         data-size={size}
-        phone="center"
         className={cn(
-          "top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0",
-          size === "lg" && "top-1/5 sm:max-w-160 [&_[data-slot=command-input-wrapper]]:p-2 [&_[data-slot=command-input-wrapper]]:pb-1 [&_[data-slot=command-list]]:max-h-96 [&_[data-slot=input-group]]:h-10!",
+          "overflow-hidden p-0 sm:top-1/3 sm:translate-y-0 sm:rounded-xl!",
+          phoneSearch,
+          size === "lg" && "sm:top-1/5 sm:max-w-160 [&_[data-slot=command-input-wrapper]]:p-2 [&_[data-slot=command-input-wrapper]]:pb-1 sm:[&_[data-slot=command-list]]:max-h-96 [&_[data-slot=input-group]]:h-10!",
           className
         )}
         showCloseButton={showCloseButton}
       >
+        <KeyboardRoom />
         {/* Inside the popup, so the closed dialog leaves nothing outside a landmark. */}
         <DialogHeader className="sr-only">
           <DialogTitle>{title}</DialogTitle>

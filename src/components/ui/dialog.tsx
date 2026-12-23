@@ -68,7 +68,7 @@ function DialogContent({
   ...props
 }: DialogPrimitive.Popup.Props & {
   // Under 640 (added): "sheet" comes up from the bottom edge, "center" keeps
-  // the box in the window, for one that is placed by hand (Command).
+  // the box in the window, for one that is placed by hand.
   phone?: "sheet" | "center"
   showCloseButton?: boolean
 }) {

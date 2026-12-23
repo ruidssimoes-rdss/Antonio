@@ -64,7 +64,7 @@ Reads the app's own files and says where they break António's rules, each with 
 
 Breaks are the theme's rules, read exactly: a colour, size, radius, shadow, weight or curve that does not come from a token, spacing between the 4px steps, an icon from outside António, an em or en dash in copy, a token the app's CSS sets over António's, and an António file edited in the app. When there is one, the check exits with 1, so it can run before a merge.
 
-Worth a look are the composition rules that code can only hint at: a box inside a box, more than one primary and two other actions in the top row, more than four metrics, more than seven columns shown, an edit control in every row, a dash in an empty cell, a page without its Page Header top row, a title in the panel, and colours the app names as its own tokens. They never fail the check. The rest of the composition rules need eyes; the check names them.
+Worth a look are the composition rules that code can only hint at: a box inside a box, more than one primary and two other actions in the top row, more than four metrics, more than seven columns shown, an edit control in every row, a dash in an empty cell, a page without its Page Header top row, a title in the panel, a reading piece (Word List, Forms Table, Question and the like) on a page that is not a reading page, and colours the app names as its own tokens. They never fail the check. The rest of the composition rules need eyes; the check names them.
 
 António's own files and brand.css are left out of the theme rules, and so are tests. To keep a line on purpose, name its rule and say why, on the line or the one above:
 

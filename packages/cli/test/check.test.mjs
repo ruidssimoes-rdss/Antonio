@@ -4,9 +4,9 @@
 // theme rules, and a run with breaks exits 1. Run: node --test packages/cli/test
 import assert from "node:assert/strict"
 import { spawnSync } from "node:child_process"
-import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
-import { join } from "node:path"
+import { dirname, join } from "node:path"
 import { test } from "node:test"
 
 const cli = join(import.meta.dirname, "..", "bin", "antonio-ui.mjs")
@@ -54,4 +54,51 @@ test("António's own files are left out of the theme rules", () => {
 test("a path narrows the check", () => {
   const { findings } = JSON.parse(check("src/app/lessons", "--json").stdout)
   assert.deepEqual([...new Set(findings.map((f) => f.rule))], ["top-row"])
+})
+
+// A small lesson app in a frame of its own, as files.
+const lessonApp = (files) => {
+  const copy = mkdtempSync(join(tmpdir(), "antonio-check-"))
+  cpSync(app, copy, { recursive: true })
+  symlinkSync(join(import.meta.dirname, "../../../node_modules"), join(copy, "node_modules"))
+  const all = {
+    "src/components/ui/word-list.tsx": 'export function WordList() { return <p className="text-[length:var(--text-body)]" /> }',
+    "src/components/ui/page-column.tsx": 'export function ReadingColumn(props) { return <div data-register="reading" {...props} /> }',
+    "src/components/word-screen.tsx": 'import { WordList } from "@/components/ui/word-list"\nimport { Screen } from "./screen"\nexport function WordScreen() { return <Screen><WordList /></Screen> }',
+    "src/components/screen.tsx": 'import { Frame } from "./frame"\nexport function Screen({ children }) { return <Frame>{children}</Frame> }',
+    "src/components/frame.tsx": "export function Frame({ children }) { return <main>{children}</main> }",
+    "src/app/word/page.tsx": 'import { WordScreen } from "@/components/word-screen"\nexport default function Page() { return <WordScreen /> }',
+    ...files,
+  }
+  for (const [path, text] of Object.entries(all)) {
+    mkdirSync(dirname(join(copy, path)), { recursive: true })
+    writeFileSync(join(copy, path), text)
+  }
+  const run = spawnSync(process.execPath, [cli, "check", "--json"], { cwd: copy, encoding: "utf8" })
+  rmSync(copy, { recursive: true })
+  return JSON.parse(run.stdout).findings.filter((f) => f.rule === "no-mood").map((f) => `${f.file}:${f.line}`)
+}
+
+test("a reading piece in a frame that names no mood is worth a look", () => {
+  assert.deepEqual(lessonApp({}), ["src/components/word-screen.tsx:3"])
+})
+
+test("a reading piece passes wherever the page says it is a reading page", () => {
+  const column = 'import { ReadingColumn } from "@/components/ui/page-column"\n'
+  // Two components up, in the app's own frame.
+  assert.deepEqual(lessonApp({ "src/components/frame.tsx": `${column}export function Frame({ children }) { return <main><ReadingColumn bare>{children}</ReadingColumn></main> }` }), [])
+  // In the page that shows the component.
+  assert.deepEqual(lessonApp({ "src/app/word/page.tsx": `${column}import { WordScreen } from "@/components/word-screen"\nexport default function Page() { return <ReadingColumn bare><WordScreen /></ReadingColumn> }` }), [])
+  // In a layout above it.
+  assert.deepEqual(lessonApp({ "src/app/word/layout.tsx": 'export default function Layout({ children }) { return <main data-register="reading">{children}</main> }' }), [])
+  // The piece as it was before it read the page's register.
+  assert.deepEqual(lessonApp({ "src/components/ui/word-list.tsx": 'export function WordList() { return <p className="text-[length:var(--text-book)]" /> }' }), [])
+})
+
+test("one page without the register is enough, a note about it is not one", () => {
+  const files = {
+    "src/app/other/page.tsx": '// data-register="reading" goes here\nimport { WordScreen } from "@/components/word-screen"\nexport default function Page() { return <WordScreen /> }',
+    "src/app/word/layout.tsx": 'export default function Layout({ children }) { return <main data-register="reading">{children}</main> }',
+  }
+  assert.deepEqual(lessonApp(files), ["src/components/word-screen.tsx:3"])
 })

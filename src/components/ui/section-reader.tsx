@@ -161,7 +161,7 @@ function SectionReader({
   }
 
   const switcher = (
-    <div data-slot="section-reader-bar" className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b bg-(--surface,var(--background)) py-3 [&>div>[data-slot=button]]:size-9">
+    <div data-slot="section-reader-bar" className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b bg-(--ground-fill,var(--background)) py-3 [&>div>[data-slot=button]]:size-9">
       <SegmentedControl value={view} onValueChange={(v) => setView(v as SectionReaderView)} aria-label={labels.view} className="h-9">
         <SegmentedControlItem value="scroll" className="px-3 text-sm">{labels.scroll}</SegmentedControlItem>
         <SegmentedControlItem value="pages" className="px-3 text-sm">{labels.pages}</SegmentedControlItem>

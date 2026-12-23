@@ -973,7 +973,7 @@ function DataTable<TData extends object>({
     return {
       style: { left },
       className: cn(
-        "sticky z-1 bg-(--surface,var(--background))",
+        "sticky z-1 bg-(--ground-fill,var(--background))",
         !head && "[tr:hover>&]:bg-muted [tr[data-state=selected]>&]:bg-selected [tr[data-current]>&]:bg-selected",
         index === pinnedCount - 1 && edges.start && "shadow-pinned-edge"
       ),
@@ -1016,7 +1016,7 @@ function DataTable<TData extends object>({
       return pin.className ? { style: pin.style, className: cn(pin.className, "bg-linear-to-r from-muted/50 to-muted/50") } : {}
     }
     return (
-      <TableFooter className={cn(pinHead && "sticky bottom-0 z-2 bg-(--surface,var(--background)) [&>tr]:bg-muted/50")}>
+      <TableFooter className={cn(pinHead && "sticky bottom-0 z-2 bg-(--ground-fill,var(--background)) [&>tr]:bg-muted/50")}>
         {lines.map((line, lineIndex) => {
           const values = line.values ?? {}
           const firstValue = leaves.findIndex((column, index) => index > start && column.id in values)
@@ -1363,7 +1363,7 @@ function DataTable<TData extends object>({
             <TableHeader
               aria-hidden={headerHidden || undefined}
               data-folded={headerHidden ? "" : undefined}
-              className={cn(headerHidden && "collapse [&_tr]:border-0", pinHead && "sticky top-0 z-2 bg-(--surface,var(--background))")}
+              className={cn(headerHidden && "collapse [&_tr]:border-0", pinHead && "sticky top-0 z-2 bg-(--ground-fill,var(--background))")}
             >
               {table.getHeaderGroups().map((group) => (
                 <TableRow key={group.id}>

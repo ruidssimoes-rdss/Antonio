@@ -3152,7 +3152,7 @@
      "name": "phone",
      "type": "\"sheet\" | \"center\"",
      "required": false,
-     "description": "Under 640px: \"sheet\" comes up from the bottom edge, \"center\" keeps the box in the window, for one that is placed by hand (Command).",
+     "description": "Under 640px: \"sheet\" comes up from the bottom edge, \"center\" keeps the box in the window, for one that is placed by hand.",
      "default": "\"sheet\""
     },
     {
@@ -5966,7 +5966,22 @@
  "page-column": [
   {
    "name": "ReadingColumn",
-   "props": [],
+   "props": [
+    {
+     "name": "bare",
+     "type": "boolean",
+     "required": false,
+     "description": "For a frame of the app's own: the register and the widths alone, with no padding and no gaps.",
+     "default": "false"
+    },
+    {
+     "name": "width",
+     "type": "\"text\" | \"wide\" | \"narrow\"",
+     "required": false,
+     "description": "With bare: words 560 and pictures 680 (text), 680 throughout (wide) or 480px (narrow).",
+     "default": "\"text\""
+    }
+   ],
    "also": "<div>"
   },
   {

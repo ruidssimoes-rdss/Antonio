@@ -735,7 +735,7 @@
    the end of the page) takes nothing from the page behind it. Every piece
    falls back to its own look when a setting is missing, so the bare page
    sets none, and data-surface="page" clears them for a page inside a panel.
-     --surface     the fill a piece may paint over its ground (a sticky head)
+     --ground-fill     the fill a piece may paint over its ground (a sticky head)
      --box-*       what a Card does with its box: here, a section on a rule
      --keep-edge   the edge of a box that stays one (a card to choose)
      --frame-*     a table's or a list's own frame
@@ -774,15 +774,15 @@
 }
 
 [data-surface="panel"] {
-  --surface: var(--sheet);
+  --ground-fill: var(--sheet);
 }
 
 [data-surface="overlay"] {
-  --surface: var(--popover);
+  --ground-fill: var(--popover);
 }
 
 [data-surface="page"] {
-  --surface: var(--background);
+  --ground-fill: var(--background);
   --box-fill: initial;
   --box-edge: initial;
   --box-pad: initial;
@@ -903,20 +903,22 @@
 
   [data-register="reading"] :is([data-slot="reading-column"], [data-slot="page-sections"], [data-slot="page-section"]) > :is([data-slot="media-slot"], [data-slot="data-table"], [data-slot="table-container"]),
   [data-slot="reading-column"] > :is([data-slot="media-slot"], [data-slot="data-table"], [data-slot="table-container"]) {
-    width: calc(100% + 120px);
-    margin-inline: -60px;
+    width: var(--prose-wide);
+    margin-inline: var(--prose-out);
   }
 }
 
-/* A Course Frame's column can be narrower than the window lets on (a sidebar
-   beside it), so its pictures and tables run as far as the frame's zone
-   does, 60 each side at most, and stay in the column inside a Card. */
-[data-slot="course-frame-zone"] > [data-register="reading"] {
+/* A frame's column can be narrower than the window lets on (a sidebar beside
+   it), so in a bare Reading Column, Course Frame's included, pictures and
+   tables run as far as its zone does, 60 each side at most, and stay in the
+   column inside a Card. course-frame-zone is its name in Course Frames taken
+   before 6.1. */
+:is([data-slot="reading-zone"], [data-slot="course-frame-zone"]) > [data-register="reading"] {
   --prose-out: min(0px, max(-60px, (100% - 100cqw) / 2));
   --prose-wide: min(100% + 120px, 100cqw);
 }
 
-[data-slot="course-frame-zone"] [data-slot="card"] {
+:is([data-slot="reading-zone"], [data-slot="course-frame-zone"]) [data-slot="card"] {
   --prose-out: 0px;
   --prose-wide: 100%;
 }
