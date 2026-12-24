@@ -50,6 +50,7 @@ import { prefersReducedMotion } from "@/components/ui/use-reduced-motion"
 import { Text } from "@/components/ui/text"
 
 import { useDemoTheme } from "./demo-theme"
+import { ListDemo } from "./app-shell-list"
 import { Row } from "./row"
 import { ScanPage } from "./scan-page"
 
@@ -690,6 +691,7 @@ function HalfAsideDemo() {
 function AppShellDemo() {
   return (
     <div className="flex flex-col gap-8">
+      <ListDemo />
       <StripDemo />
       <FullMarkDemo />
       <DockedPanelDemo />

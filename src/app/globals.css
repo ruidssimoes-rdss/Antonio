@@ -317,6 +317,12 @@
   --text-book-score--letter-spacing: -0.02em;
   --text-touch: 15px;
   --text-touch--line-height: 24px;
+  /* App Shell look="list": its rows and the bar's trail; the brand's name,
+     and a row under a finger. */
+  --text-nav: 14px;
+  --text-nav--line-height: 20px;
+  --text-nav-lead: 16px;
+  --text-nav-lead--line-height: 24px;
   /* Tag step: the measured numbers and notes on the Foundations pages'
      redlines (the Tag in page-marks.tsx), and nothing else. */
   --text-tag: 10px;
@@ -394,6 +400,14 @@
      uses it: it hugs its name so the switcher sits right after the "/".
      Kept, since tokens are never removed. */
   --size-breadcrumb-section: 83px;
+  /* App Shell look="list": the list's width and the room before and after its
+     names, and the same for a wide list. */
+  --size-list: 280px;
+  --size-list-start: 24px;
+  --size-list-end: 20px;
+  --size-list-wide: 380px;
+  --size-list-start-wide: 48px;
+  --size-list-end-wide: 40px;
   /* App Shell's Strip aside: the docked panel beside the content. */
   --size-aside: 360px;
   /* Blurs: the tooltip's glass and labels over images; faded words in a
@@ -1320,7 +1334,7 @@ html::-webkit-scrollbar {
    page leaves in 100 on the even curve, 8px toward the far side; the new one
    arrives after it from 12px, 300 on the drum curve. A fade moves nothing
    and the new page arrives in 150. */
-html[data-page-nav] [data-site-header] {
+html[data-page-nav] [data-slot="app-shell-bar"]:has(#site-tools) {
   view-transition-name: site-header;
 }
 

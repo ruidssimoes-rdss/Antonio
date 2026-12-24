@@ -35,6 +35,7 @@ const locked = "Not open yet: faded as a control that is off is, and it says so 
 const allow = [
   { item: "prose", rule: "follow", slot: "prose", why: "The demo's size=\"book\": a size asked for by name." },
   { item: "section-reader", rule: "follow", slot: "prose", why: "The reader's own text size, which the person sets from the bar." },
+  { item: "app-shell", rule: "follow", slot: "app-shell-brand", why: "The app's name in its frame: one size on every page, whatever the page is." },
   { item: "textarea", rule: "follow", slot: "textarea", why: "A field's text is 16 on a phone, so the phone does not zoom in on focus." },
   { item: "*", rule: "ink", slot: "kbd", why: "The key hint in Search: a quiet mark beside words that say the same." },
   { item: "today", rule: "ink", slot: "page-strip", why: "The pages around the current one, faded towards the ends of the strip." },

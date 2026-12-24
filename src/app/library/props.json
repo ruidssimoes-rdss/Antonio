@@ -516,10 +516,30 @@
     },
     {
      "name": "look",
-     "type": "\"strip\" | \"sidebar\"",
+     "type": "\"strip\" | \"sidebar\" | \"list\"",
      "required": false,
      "description": "strip, the default: the top strip over the sidebar and the panel.",
      "default": "\"strip\""
+    },
+    {
+     "name": "list",
+     "type": "AppShellList",
+     "required": false,
+     "description": "Added.",
+     "default": "{}"
+    },
+    {
+     "name": "scroll",
+     "type": "\"inside\" | \"page\"",
+     "required": false,
+     "description": "Added.",
+     "default": "\"inside\""
+    },
+    {
+     "name": "trail",
+     "type": "AppShellNavItem[]",
+     "required": false,
+     "description": "Added."
     },
     {
      "name": "brand",
@@ -562,8 +582,7 @@
      "name": "contentAlign",
      "type": "\"center\" | \"top\" | \"fill\"",
      "required": false,
-     "description": "Strip: \"center\" (the default) centres short content under the top row (forms, messages); \"top\" starts it right under the row (a table, a list).",
-     "default": "\"center\""
+     "description": "Strip: \"center\" (the default) centres short content under the top row (forms, messages); \"top\" starts it right under the row (a table, a list)."
     },
     {
      "name": "aside",

@@ -535,11 +535,39 @@ import { Button } from "@/components/ui/button"
     name: "App Shell",
     group: "Layout",
     icon: AppShellIcon,
-    description: "An app's frame: a sidebar on the page and one panel, with a docked aside, a right panel and a takeover.",
+    description: "An app's frame: a list of its pages, a bar with where you are and the page beside them, or a sidebar and one panel.",
     Demo: AppShellDemo,
-    code: `import { AsteriskIcon, CircleUserIcon, MoonIcon } from "@/components/icons"
+    code: `import { AsteriskIcon, CircleUserIcon, DownloadIcon, MoonIcon, PlusIcon } from "@/components/icons"
 
 import { AppShell } from "@/components/ui/app-shell"
+import { Button } from "@/components/ui/button"
+
+// List: names down the left, a bar with where you are and the page's tools.
+// A new group starts 20 under the last. Settings opens its pages under it,
+// and an open record is a column beside the page.
+<div className="h-svh">
+  <AppShell
+    look="list"
+    brand={{ name: "Maré", logo: <AsteriskIcon />, href: "/" }}
+    nav={[
+      { label: "Overview", href: "/", group: "Today" },
+      { label: "Bookings", href: "/bookings", group: "Today", active: true, count: "104" },
+      { label: "Students", href: "/students", group: "People" },
+    ]}
+    settings={{ label: "Settings", href: "/settings", items: [{ label: "Team", href: "/settings/team" }] }}
+    foot={[{ label: "António Ferreira", detail: "Head of Product", menu: <AccountMenu /> }]}
+    stripActions={
+      <>
+        <Button variant="ghost" size="icon" aria-label="Export"><DownloadIcon /></Button>
+        <Button>New booking</Button>
+      </>
+    }
+    phoneLayout={{ action: { label: "New booking", icon: PlusIcon, onClick: newBooking } }}
+    panel={{ open, onOpenChange: setOpen, title: "Marta Silva", children: <BookingDetails /> }}
+  >
+    <BookingsTable />
+  </AppShell>
+</div>
 
 // No icons, Settings pinned at the foot, Search opens
 // Command over the nav. The panel scrolls, not the window.
@@ -620,7 +648,14 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
   <Lesson />
 </AppShell>`,
     use: [
-      "One look, strip: the sidebar sits on the page colour with no border; the panel on `--sheet` is the only surface. Nothing stacks inside it: sections sit on thin rules, tables keep their frame.",
+      "`look=\"list\"`: names alone down the left (280px), a 57px bar along the top and the page beside them on one background. No icons, fills or cards in the frame. The current page is in ink at 500, counts are in mono, and a new `group` starts 20px under the last. It is the look of this site. Apps on another look change only when they set it.",
+      "List, the bar: where the page is (each step a link; `trail` sets it by hand), then `stripActions`: icon buttons with an `aria-label` and a tooltip, and one filled button last. `stripEnd` ends it.",
+      "List, its rows: a row's own `items` open under it while the page is in it, 16px in, two levels at most. `settings` and any plain `foot` row are the last group. A `foot` row with a `menu` or a `detail` is the account, on two lines at the foot, its menu above it.",
+      "List, folding: the button beside Search or Cmd+B takes the list away whole, and the button moves to the start of the bar. It stays open until someone folds it.",
+      "List, a record: `panel` is a 360px column with a bar of its own, and the page gives it the room; under 1024px it fills the screen, with Back. `aside` stands the same way and stays.",
+      "List under 896px (1024px with `scroll=\"page\"`): the bar is the brand and Menu, which opens the list over the whole screen with Search first and the account at the foot. The page starts with its name, its icon buttons and `phoneLayout.action`.",
+      "List, more: `list={{ width: \"wide\" }}` is 380px from a 1280px window; `list.top`, `list.foot` and `list.content` put your own words over, under or in place of the rows. `scroll=\"page\"` scrolls the window instead of the page area, for a site.",
+      "`look=\"strip\"`, the default: the sidebar sits on the page colour with no border; the panel on `--sheet` is the only surface. Nothing stacks inside it: sections sit on thin rules, tables keep their frame.",
       "Start a new screen from a starter block (List, Detail, Settings or Overview), not an empty shell. `npx antonio-ui add app-starter` brings the shell, Page Header and the agent skill.",
       "The panel pads 24px up to a 1680px window, 40px from there, 16px on a phone. `gutter=\"default\"` keeps 40px from 768px. Never add your own padding around the content.",
       "No boxes inside the panel: Card `look=\"section\"` for each part, a thin rule above its head, 32px between sections. A default Card in the panel is a box in a box.",
