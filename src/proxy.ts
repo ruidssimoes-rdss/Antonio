@@ -30,6 +30,7 @@ export const config = {
     "/blocks/:slug/preview",
     "/blocks/:slug/all",
     "/catalogue/:slug",
+    "/combinations/:slug",
     "/foundations/:slug",
     "/foundations/:slug/:part",
     "/motion/:slug",

@@ -83,6 +83,8 @@ npx antonio-ui resolve "let people choose a country" --json
 
 Say what the screen has to do. It gives the piece that answers, why, the runner-up and how to add it, the same answer as https://www.antonio-ui.com/resolve and the same every time. When a nearby ask belongs to another piece, the reason says so: a long or searchable list gets Combobox over Select.
 
+Don't know the name? Say what it looks like: `resolve "bar across the top with links and tools"`. Things that look alike come back together, each with when to use it, and an answer can be a combination of pieces with one command that adds them all.
+
 ## See what António has for this app
 
 ```sh

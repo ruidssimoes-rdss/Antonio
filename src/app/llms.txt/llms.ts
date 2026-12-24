@@ -182,6 +182,12 @@ App blocks fill their parent (App Shell, or a centred screen), so a page renders
 
 ${byJob("block")}
 
+## Combinations
+
+Pieces that are often wanted together and have no single name. Look here before bending one piece into the shape of two.
+
+${list("combinations")}
+
 ## Canvas
 
 A board for laying out a site page or an app screen with the blocks above, at ${siteUrl}/canvas: a site page at 1920, 1440 and phone width, an app screen at 1440, 1024 and phone width, in Day and Night, a section's looks or a screen's states (demo, long, empty, error) side by side to pick by letter. A board is plain JSON that Canvas copies out and loads back in, so you can read a person's board and write one for them. A board can carry notes, and a gap where a page needs a piece António does not have: read a gap as a brief for a new piece and never build it from other blocks. Show the math (M) measures a drawn page against the same numbers antonio-ui check reads. In Canvas, Board, then Hand to an assistant, copies the board with the shape of the file and every block, look, screen, state and field it may name.

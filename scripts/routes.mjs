@@ -34,7 +34,7 @@ function slugsOf(path, list) {
 const places = readFileSync(join(root, "src/app/system/places.ts"), "utf8")
 const found = (pattern) => [...places.matchAll(pattern)].map(([, name]) => name)
 const foundations = slugsOf("src/app/foundations/foundations.tsx", "foundations")
-const { jobs } = JSON.parse(readFileSync(join(root, "src/catalogue/catalogue.json"), "utf8"))
+const { jobs, combinations } = JSON.parse(readFileSync(join(root, "src/catalogue/catalogue.json"), "utf8"))
 
 const routes = {
   library: slugsOf("src/app/library/pieces.tsx", "pieces"),
@@ -42,9 +42,10 @@ const routes = {
   foundations: [...new Set([...found(/href: "\/foundations\/([a-z-]+)"/g), ...foundations])],
   motion: slugsOf("src/app/motion/motion.tsx", "behaviours"),
   patterns: ["rules", ...slugsOf("src/app/patterns/patterns.ts", "patterns")],
+  combinations: combinations.map(({ slug }) => slug),
   parts: found(/\b(?:part\(|first\("[a-z-]+", )"([a-z-]+\/[a-z-]+)"/g),
-  catalogue: [...jobs, ...found(/^ {2}\["([A-Z][a-z]+)", "/gm)].map((name) => name.toLowerCase()),
+  catalogue: [...jobs, "Combinations", ...found(/^ {2}\["([A-Z][a-z]+)", "/gm)].map((name) => name.toLowerCase()),
 }
-if (!routes.parts.length || routes.catalogue.length <= jobs.length) throw new Error("routes: no foundation parts or no groups of screens found in src/app/system/places.ts")
+if (!routes.parts.length || routes.catalogue.length <= jobs.length + 1) throw new Error("routes: no foundation parts or no groups of screens found in src/app/system/places.ts")
 writeFileSync(join(root, "src/routes.json"), `${JSON.stringify(routes, null, 2)}\n`)
 console.log(`routes: ${Object.values(routes).flat().length} slugs in src/routes.json`)

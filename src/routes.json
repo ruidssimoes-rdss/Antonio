@@ -226,6 +226,16 @@
     "unsaved-changes",
     "review-agent-work"
   ],
+  "combinations": [
+    "top-bar",
+    "list-controls",
+    "page-tabs",
+    "account-menu",
+    "setting-row",
+    "form-window",
+    "row-actions",
+    "chart-card"
+  ],
   "parts": [
     "colour/surfaces",
     "colour/text",
@@ -247,6 +257,7 @@
     "feedback",
     "conversation",
     "site",
+    "combinations",
     "app",
     "account",
     "course",

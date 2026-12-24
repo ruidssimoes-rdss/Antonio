@@ -1400,6 +1400,14 @@ function SortColumnIcon(props: IconProps) {
   )
 }
 
+function SpannerIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M11.2 2.2a3.7 3.7 0 0 0-4.7 4.7l-3.9 3.9a1.84 1.84 0 0 0 2.6 2.6l3.9-3.9a3.7 3.7 0 0 0 4.7-4.7L11.5 7l-1.9-.6L9 4.5z" vectorEffect="non-scaling-stroke" />
+    </Icon>
+  )
+}
+
 function SphereIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1840,6 +1848,7 @@ export {
   SmilePlusIcon,
   SolutionStepsIcon,
   SortColumnIcon,
+  SpannerIcon,
   SphereIcon,
   SplitLayoutIcon,
   SpringIcon,
