@@ -415,7 +415,8 @@ async function frameChecks() {
     await input.waitFor()
     await input.fill(text)
     await page.waitForTimeout(100)
-    const name = (await page.getByRole("option").first().locator("span").first().innerText({ timeout: 500 }).catch(() => "")).trim()
+    // The name, not what is written in the picture above it.
+    const name = (await page.getByRole("option").first().locator("> span:not([aria-hidden])").first().innerText({ timeout: 500 }).catch(() => "")).trim().split("\n")[0]
     await page.keyboard.press("Escape")
     await page.keyboard.press("Escape")
     await input.waitFor({ state: "detached" })

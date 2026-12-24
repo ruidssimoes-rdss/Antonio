@@ -30,6 +30,7 @@ export default async function Page({ params }: PageProps<"/combinations/[slug]">
   return (
     <CombinationPage
       key={slug}
+      slug={slug}
       name={name}
       command={add(made.map(addName))}
       examples={examples[slug].examples}

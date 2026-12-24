@@ -206,7 +206,8 @@ function Frame({ heads, places, overviews, rows, children }: { heads: Thing[]; p
             </button>
           </Tip>
         </div>
-        <Lists heads={heads} groups={groups} pathname={pathname} className="mt-2 px-5 pt-6 pb-12" />
+        {/* Tinker puts its own list here: what can be clicked onto its page. */}
+        {pathname === "/tinker" ? <div id="site-list" className="mt-2 flex min-h-0 flex-1 flex-col" /> : <Lists heads={heads} groups={groups} pathname={pathname} className="mt-2 px-5 pt-6 pb-12" />}
       </aside>
       <header data-site-header="" className="fixed inset-x-0 top-0 z-30 flex h-16.25 items-center justify-between border-b border-border bg-background pr-3 pl-4 lg:left-(--size-site-side) lg:h-14.25 lg:px-5">
         <div className="lg:hidden">
@@ -270,7 +271,7 @@ function Frame({ heads, places, overviews, rows, children }: { heads: Thing[]; p
       <main className="w-full min-w-0 pt-15 lg:pl-(--size-site-side)">
         <SearchContext value={() => setSearching(true)}>
           <PageTransition key={pathname}>
-            <div data-page-content="" className="px-4 py-16 lg:px-8 2xl:py-20">
+            <div data-page-content="" className={pathname === "/tinker" ? undefined : "px-4 py-16 lg:px-8 2xl:py-20"}>
               {children}
             </div>
           </PageTransition>
@@ -280,4 +281,4 @@ function Frame({ heads, places, overviews, rows, children }: { heads: Thing[]; p
   )
 }
 
-export { Frame }
+export { Fold, Frame, row, rowIcon }

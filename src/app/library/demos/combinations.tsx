@@ -107,7 +107,7 @@ function TopBarDemo() {
 function ListControlsDemo() {
   return (
     <Row label="List controls">
-      <div className="flex w-140 max-w-full flex-wrap items-center gap-3">
+      <div className="flex w-150 max-w-full flex-wrap items-center gap-3">
         <SearchInput aria-label="Search bookings" placeholder="Search bookings" className="w-56" />
         <SegmentedControl aria-label="Show" defaultValue="all">
           <SegmentedControlItem value="all">All</SegmentedControlItem>

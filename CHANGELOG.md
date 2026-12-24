@@ -10,6 +10,7 @@ What changed in António, one entry per release, newest first. Small fixes and c
 
 - **Search**: describe what you see or need ("nav top bar", "circle with initials") and up to three pictures come back, each with when to use it. The other matches follow below.
 - **Combinations**: eight arrangements made of pieces already here: Top bar, List controls, Page tabs, Account menu, Setting row, Form in a window, Row actions and Chart card. Each has a page with its example, its install line and what it is made of.
+- **Tinker** (`/tinker`): pick a mood, then click pieces from the Catalogue to see how they look and behave together. 22 pieces come with settings, only the ones António allows; the others land as their own example. A combination that breaks a rule is marked where it stands, with its fix. Copy it as code, or save it in the browser.
 - **Installer**: `resolve` and the MCP tool of the same name answer with up to three options and when to use each. `add` takes a combination and adds every piece in it. Version `0.11.0`.
 
 ### Fixed

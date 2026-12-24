@@ -31,6 +31,7 @@ export default async function Page({ params }: PageProps<"/library/[slug]">) {
   return (
     <PiecePage
       key={slug}
+      slug={slug}
       name={name}
       code={code}
       files={sourceFiles(item)}

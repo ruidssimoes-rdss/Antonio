@@ -84,10 +84,11 @@ const places: Place[] = [
 const lost = [...live.values()].filter((item) => item.kind !== "rule" && !placed.has(item.path))
 if (lost.length) throw new Error(`places: ${lost.map(({ slug }) => slug).join(", ")} has no place (src/app/system/places.ts)`)
 
-// The two pages in no group, at the head of the list.
+// The pages in no group, at the head of the list.
 const heads: Thing[] = [
   page("/catalogue", "Catalogue", "components", "home"),
   page("/get-started", "Get started", "install", "setup", "requirements", "commands", "credits", "licence", "license", "open source"),
+  page("/tinker", "Tinker", "try", "play", "lab", "sandbox", "playground", "combine"),
 ]
 
 // The groups' own pages. Each finds the words of the item it is named after.

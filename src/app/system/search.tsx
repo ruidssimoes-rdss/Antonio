@@ -64,16 +64,18 @@ function SearchPanel({ heads, places, overviews, rows, onClose }: { heads: Thing
       .filter(({ rank }) => rank > 0)
       .sort((a, b) => b.rank - a.rank)
     // The same resolver the installer uses. A name typed in full stays a
-    // name, unless other things are easily taken for it.
+    // name, unless other things are easily taken for it. Another word for a
+    // page that is no piece ("color") means that page.
     const answer = query.trim().length >= 3 ? resolve(catalogue, query) : null
-    const named = (matches[0]?.rank ?? 0) >= 3
+    const page = matches[0]?.thing
+    const named = (matches[0]?.rank ?? 0) >= 3 || (page && !rows.some(({ slug }) => slug === page.slug) && page.synonyms.some((word) => word.toLowerCase() === words.join(" ")))
     const options = (answer && (!named || (answer.options.length > 1 && matches[0].rank === 4)) ? answer.options : []).flatMap(({ page, when }) => {
       const thing = everything.find(({ href }) => href === new URL(page).pathname)
       return thing ? [{ ...thing, when }] : []
     })
     const rest = matches.map(({ thing }) => thing).filter(({ href }) => !options.some((each) => each.href === href))
     return { options, found: [...options, ...rest].slice(0, 40) }
-  }, [query, everything, catalogue])
+  }, [query, everything, catalogue, rows])
   // The pictures follow a moment behind the typing.
   const drawn = useDeferredValue(options)
 
