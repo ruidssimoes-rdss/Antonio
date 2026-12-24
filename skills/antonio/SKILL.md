@@ -28,7 +28,7 @@ Experimental pieces exist too: they install and work, but no real screen uses th
 
 ## Before you build a screen
 
-Work through these six steps in order, every time. For a page of a small site, follow the site steps under Taste instead:
+Work through these seven steps in order, every time. For a page of a small site, follow the site steps under Taste instead:
 
 1. Name the screen's job in one line, such as "chase what is unpaid today" (rule 1).
 2. Start from the closest pattern (https://www.antonio-ui.com/patterns.md lists them) and the block it names: a starter (`starter-list`, `starter-detail`, `starter-settings`, `starter-overview`) or a filled screen. If none fits, start from App Shell with a Page Header top row. On a new app, `npx antonio-ui add app-starter` first.
@@ -36,13 +36,14 @@ Work through these six steps in order, every time. For a page of a small site, f
 4. Lay every page out on one skeleton: the top row on every page, no title in the panel, only buttons in the top row, one gutter, sections 40px apart (rule 13).
 5. Stick to the limits in the rules: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows.
 6. Build it twice: test with worst-case data, phone width, and Day and Night (rule 12). Then check every rule, the taste rules below included, before you call it done.
+7. Cut once more: take out every line, box and number nobody would miss (rules 5 and 29).
 
 The composition rules, each with a check that passes or fails, live in one place: https://www.antonio-ui.com/patterns/rules.md. Read them before step 3, and check every one in step 6. Each pattern (https://www.antonio-ui.com/patterns.md) has a prompt with its data, states and checks pasted in.
 
 <!-- taste:start (written by scripts/catalogue.mjs from src/app/patterns/taste.ts) -->
 ## Taste
 
-The composition rules keep a screen from carrying too much. These 15 keep it from looking assembled: how type, surfaces and space are set on every screen, and how a small site is composed. The pieces already hold the right sizes, colours and surfaces, so most of these rules are about not overriding them. Read them before you build, and check every one before you call a screen or a page done.
+The composition rules keep a screen from carrying too much. These 20 keep it from looking assembled: how type, surfaces and space are set on every screen, how a small site is composed, and what a screen says and does when it is used. The pieces already hold the right sizes, colours and surfaces, so most of these rules are about not overriding them. Read them before you build, and check every one before you call a screen or a page done.
 
 ### Type and surface
 
@@ -68,7 +69,7 @@ Check: Every muted line is metadata or the quiet half of a heading; 0 paragraphs
 
 #### 17. One signal per box
 
-A surface shows it is a surface one way: a fill, an edge or a shadow, never two. By Day a card is white with one hairline; by Night it is one step lighter than the page, with no edge. Hover and selected are fills on what is already there. A chosen tile is a state, not a new box around it.
+A surface shows it is a surface one way: a fill, an edge or a shadow, never two. By Day a card is white with one hairline; by Night it is one step lighter than the page, with no edge. Hover and selected are fills on what is already there. A chosen tile is a state, not a new box around it. A coloured stripe down one side of a box is a second signal: say it with words, or an Alert.
 
 Check: 0 boxes with two of fill, edge and shadow; 0 borders or shadows added by hand to a piece.
 
@@ -148,6 +149,40 @@ Check: 0 of the furniture named in this rule on the page.
 An index of things (pieces, products, rooms, lessons) shows each one on one card: a hairline frame 4px round a well with a dashed edge and a soft top-lit fill, the thing itself inside at rest (a live piece, a photo, a screen), then its name in ink and one muted line under it. The cards sit 12px apart and share one pair of corners, 16px outside and 12px inside. Only the frame's line answers a hover; what is in the well wakes when touched.
 
 Check: Every card in an index has the frame, the dashed well, the name and 1 muted line; 0 icons in a grey box standing in for the thing.
+
+### Words and behaviour
+
+For every screen, in an app or on a site: what it says, and what it does when someone uses it.
+
+#### 29. Say it once, in plain words
+
+Each fact shows once on a screen, in the words the people using it would use, with one name per thing on every screen. Cut any line they can act without: a sentence under a title that says the title again, a caption on something that speaks for itself. A line under a field stays when it prevents a mistake, such as password rules or a date format. Nothing people need sits only in a tooltip, since a finger never sees it.
+
+Check: 0 facts shown twice in one view; 1 name per thing; 0 lines that could go without anyone acting differently.
+
+#### 30. A button says what it does
+
+A button names its action and the thing it acts on: "Save booking", not "Submit". A window that asks a question answers it with the action: "Delete lesson", not "Yes". Cancel, Close and Back are clear as they are.
+
+Check: 0 buttons that say only Submit, OK, Yes, No, Confirm, Proceed, Click here or Learn more.
+
+#### 31. Nothing jumps
+
+What is loading holds the shape of what is coming: one Skeleton at the real sizes, never a second one after it and never the empty state in between. Hover, focus and selection change a colour or a fill, never a size, and never move what is beside them.
+
+Check: 0 sizes, weights, paddings or borders that change on hover or focus; the page keeps its place when the content arrives.
+
+#### 32. One window at a time
+
+A Dialog, Sheet or Drawer never opens another. Use a step inside it, or a page. The one exception is an Alert Dialog, the short question that stops someone losing work.
+
+Check: 0 windows opened from a window, other than an Alert Dialog.
+
+#### 33. A view can be shared
+
+Tabs, filters, sorting and search that change what a page shows are kept in its address, so a refresh, the back button or a sent link opens the same view. A personal setting, such as playback speed, is not part of the address.
+
+Check: Pick a tab and a filter, then refresh: the same view comes back.
 <!-- taste:end -->
 
 ## 1. António first
@@ -197,7 +232,8 @@ Pieces carry their own motion: do not add more. When something of the app's own 
 ## 6. Copy
 
 - No em or en dashes, in copy, comments or docs. Use a comma, colon, full stop or hyphen.
-- Sentence case, plain words.
+- Sentence case, plain words. Each fact once, one name per thing (rule 29).
+- A button names its action: "Save booking", not "Submit" (rule 30).
 
 ## Gaps
 
@@ -213,7 +249,7 @@ Say what was needed, where, and the closest piece. Do not build a custom version
 
 - [ ] Every bit of UI is an António piece or block, or composes them.
 - [ ] Every screen passes the 13 composition rules, checked with worst data.
-- [ ] Every screen and page passes the taste rules (14 to 28): no size off the ladder, ink first, one signal per box, one display per page, on a site the narrow column, two-tone headings, one beat and one action, and an index shows each thing on one cloth card.
+- [ ] Every screen and page passes the taste rules (14 to 33): no size off the ladder, ink first, one signal per box, one display per page, on a site the narrow column, two-tone headings, one beat and one action, and an index shows each thing on one cloth card, each fact shows once, buttons name their action, nothing jumps, one window at a time, and a view survives a refresh.
 - [ ] No new colours, sizes, radii or shadows outside brand.css.
 - [ ] Checked in Day and in Night.
 - [ ] No em or en dashes in anything written.

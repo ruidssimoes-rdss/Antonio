@@ -48,7 +48,7 @@ const sidebar: CourseFrameSidebar = {
 const lessons: CourseOutlineItem[] = [
   { id: "3.1", number: "3.1", title: "What a wave is", meta: "10 min", status: "done", href: "#" },
   { id: "3.2", number: "3.2", title: "Sets and lulls", meta: "12 min", status: "done", href: "#" },
-  { id: "3.3", number: "3.3", title: "Where the peak breaks", meta: "12 min · page 2 of 4", status: "current", href: "#", end: <Button size="xl">Continue</Button> },
+  { id: "3.3", number: "3.3", title: "Where the peak breaks", meta: "12 min · page 2 of 4", status: "current", href: "#", end: <Button variant="outline" size="xl">Continue</Button> },
   { id: "3.4", number: "3.4", title: "Rips and currents", meta: "10 min", status: "next", href: "#" },
   { id: "3.5", number: "3.5", title: "Chapter check", meta: "10 questions", status: "locked" },
 ]
@@ -87,7 +87,6 @@ function Home() {
           title="Course"
           items={sidebar.nav.map((n) => ({ id: n.label, title: n.label, href: "#" }))}
           current="Home"
-          foot="Level 1 · Beginner"
         />
       }
       tools={search}
@@ -96,7 +95,7 @@ function Home() {
         <IntroCard
           eyebrow="Surf school · Level 1"
           title="Good morning, Inês"
-          description="Day 4 in a row. Twelve minutes left in Where the peak breaks."
+          description="Twelve minutes left in Where the peak breaks."
           seed="Surf school, Level 1"
           aside={
             <IntroCardFloat>
@@ -133,7 +132,6 @@ function ChapterBlock({ state = "chapter" }: { state?: string }) {
           title="Level 1"
           items={["Safety first", "Your board", "Reading the waves", "Paddling out", "The pop up", "Your first green wave"].map((title) => ({ id: title, title, href: "#" }))}
           current="Reading the waves"
-          foot="Chapter 3 of 6"
         />
       }
       tools={search}
@@ -154,7 +152,7 @@ function ChapterBlock({ state = "chapter" }: { state?: string }) {
           }
           actions={actions}
         />
-        <CourseSection title="Lessons" note="5 lessons · 2 done">
+        <CourseSection title="Lessons">
           <CourseOutline items={lessons} />
           <Note kind="info" title="After this chapter" className="mt-5">
             The chapter check opens once 3.4 is read. Seven of ten right moves you on.

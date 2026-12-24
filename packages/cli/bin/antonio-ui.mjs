@@ -1310,7 +1310,10 @@ function finish(done, { night = true } = {}) {
 //                 display line on a page, a size off the type ladder,
 //                 display type or a figure at 500, a name or value in the
 //                 muted grey, two signals on one box (an edge and a shadow,
-//                 or a fill and an edge). Shown, never failing.
+//                 or a fill and an edge); and words and behaviour: a button
+//                 that does not name its action, two filled buttons in one
+//                 view, a window inside a window, a size that changes on
+//                 hover, a coloured stripe down a box. Shown, never failing.
 // The rest of the Patterns rules need eyes, not a check; the report names them.
 // António's own files (its record, components/ui, the icons, antonio.css)
 // and brand.css are left out of the theme rules: they are where the tokens
@@ -1352,6 +1355,11 @@ const checkRules = {
   "display-weight": { kind: "look", name: "Display type or a figure at 500", fix: "Display type and figures are set at the display weight, 400: weight-display, not font-medium. 500 is for labels, names and section heads." },
   "muted-name": { kind: "look", rule: "Ink first", name: "A name or value in the muted grey", fix: "Names, values, headings and body are in ink (the text colour, Text's default). Muted is for metadata only: dates, counts, captions and help text." },
   "two-signals": { kind: "look", rule: "One signal per box", name: "Two signals on one box", fix: "A box carries one signal: a fill, an edge or a shadow. A menu or popover has its shadow and no edge; a card has its edge (border-(--raised-edge), which Night drops for the fill); a well has its fill and no edge." },
+  "side-stripe": { kind: "look", rule: "One signal per box", name: "A coloured stripe down a box", fix: "Take the stripe off and say it in words, or use an Alert, which has its own tone. A line that marks the current place in a list is fine." },
+  "button-words": { kind: "look", rule: "A button says what it does", name: "A button that does not name its action", fix: "Name the action and what it acts on: \"Save booking\", not \"Submit\"; \"Delete lesson\", not \"Yes\". Cancel, Close and Back are clear as they are." },
+  "two-filled": { kind: "look", rule: "One primary action, at most two others", name: "Two filled buttons in one view", fix: "One filled button leads. Make the others variant=\"outline\", \"secondary\" or \"ghost\"." },
+  "window-in-window": { kind: "look", rule: "One window at a time", name: "A window inside a window", fix: "Use a step inside the first one, or a page. Only an Alert Dialog may open over another, for the question that stops someone losing work." },
+  jumps: { kind: "look", rule: "Nothing jumps", name: "A size that changes on hover or focus", fix: "Hover and focus change a colour or a fill. For an edge that appears, keep a border-transparent at rest." },
 }
 
 // The Patterns rules no check can read from code.
@@ -1363,6 +1371,8 @@ const byEye = [
   [9, "Long lists fold"],
   [11, "Records read top to bottom by use"],
   [12, "Build it twice"],
+  [29, "Say it once, in plain words"],
+  [33, "A view can be shared"],
 ]
 
 const palette = "black|white|(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\\d{2,3}"
@@ -1619,8 +1629,37 @@ async function checkApp(paths, { json, all }) {
       const columns = new Set(["ReadingColumn", "FocusedColumn", "PageSections", "PageSection", "PageRow", "PageActions"])
       const editControls = new Set(["Input", "Textarea", "Select", "NativeSelect", "Switch", "NumberField", "Combobox", "Autocomplete", "DatePicker"])
       let metrics = []
-      const visit = (node, inBox, inCell) => {
+      // Words that leave the action out. English only.
+      const vague = /^(?:submit|ok|okay|yes|no|confirm|proceed|click here|learn more)$/i
+      const windows = /^(?:Dialog|Sheet|Drawer|AlertDialog)Content$/
+      // An element's own words, or null when it holds a value.
+      const wordsOf = (node) => {
+        if (!ts.isJsxElement(node)) return null
+        let words = ""
+        const read = (child) => {
+          if (ts.isJsxText(child)) words += child.text
+          else if (ts.isJsxElement(child) || ts.isJsxFragment(child)) child.children.forEach(read)
+          else if (ts.isJsxExpression(child) && child.expression) words += ts.isStringLiteral(child.expression) ? child.expression.text : "\u0000"
+        }
+        node.children.forEach(read)
+        return words.replace(/\s+/g, " ").trim()
+      }
+      const visit = (node, inBox, inCell, inWindow = false) => {
         const piece = pieceOf(node)
+        if (piece && (piece === "Button" || /(?:MenuItem|DialogAction|DialogClose|DialogTrigger)$/.test(piece))) {
+          const words = wordsOf(node)
+          if (words && vague.test(words)) report(node, "button-words", `"${words}"`)
+        }
+        if (piece === "PageHeaderActions") {
+          for (const name of ["primary", "secondary"]) {
+            const value = expressionOf(attribute(node, name))
+            for (const object of value ? (ts.isObjectLiteralExpression(value) ? [value] : arrayOf(value)?.elements ?? []) : []) {
+              const label = propertyOf(object, "label")?.initializer
+              if (label && ts.isStringLiteral(label) && vague.test(label.text.trim())) report(object, "button-words", `"${label.text}"`)
+            }
+          }
+        }
+        if (inWindow && ["Dialog", "Sheet", "Drawer"].includes(piece)) report(node, "window-in-window", `<${piece}> inside a window`)
         if (piece && keptBox(node) && inBox) report(node, "boxes", "<Card> inside a <Card>")
         if (columns.has(piece)) {
           const byHand = (stringAttribute(node, "className") ?? "").split(/\s+/).find((name) => /^(?:gap|space|p[xytrblse]?|max-w|text|leading)-/.test(name.split(":").pop()))
@@ -1651,9 +1690,52 @@ async function checkApp(paths, { json, all }) {
         }
         if (piece === "PageHeaderTitle" && usesShell && /(^|\/)app\//.test(file)) report(node, "panel-title", "<PageHeaderTitle>")
         const cell = inCell || piece === "TableCell" || (ts.isPropertyAssignment(node) && node.name.getText(source) === "cell")
-        ts.forEachChild(node, (child) => visit(child, inBox || (piece !== undefined && boxed(node)), cell))
+        ts.forEachChild(node, (child) => visit(child, inBox || (piece !== undefined && boxed(node)), cell, inWindow || windows.test(piece ?? "")))
       }
       visit(source, false, false)
+
+      // Filled buttons, a view at a time: what one return draws, with the
+      // parts it takes from this file's own constants. Left out: what shows
+      // only sometimes (a condition, a size of window), what repeats in a
+      // list, and what is in a window or a menu, a view of its own.
+      const constants = new Map()
+      for (const statement of source.statements) if (ts.isVariableStatement(statement)) for (const { name, initializer } of statement.declarationList.declarations) if (initializer && ts.isIdentifier(name) && !ts.isArrowFunction(initializer) && !ts.isFunctionExpression(initializer)) constants.set(name.text, initializer)
+      const apart = /(?:Dialog|Sheet|Drawer|Popover|HoverCard|Menu|Tabs)Content$/
+      const filledIn = (root) => {
+        const found = []
+        const taken = new Set()
+        const look = (node) => {
+          if (ts.isConditionalExpression(node) || ts.isFunctionLike(node)) return
+          if (ts.isBinaryExpression(node) && [ts.SyntaxKind.AmpersandAmpersandToken, ts.SyntaxKind.BarBarToken, ts.SyntaxKind.QuestionQuestionToken].includes(node.operatorToken.kind)) return
+          const piece = pieceOf(node)
+          if (piece && apart.test(piece)) return
+          // App Shell's takeover covers the page it opens over.
+          if (ts.isJsxAttribute(node) && node.name.getText(source) === "takeover") return
+          if (tagOf(node) && /(?:^|[\s:])hidden(?:\s|$)/.test(stringAttribute(node, "className") ?? "")) return
+          if (piece === "Button" && (!attribute(node, "variant") || stringAttribute(node, "variant") === "default")) found.push(node)
+          if (piece === "PageHeaderActions" && attribute(node, "primary")) found.push(node)
+          if (ts.isIdentifier(node) && constants.has(node.text) && !taken.has(node.text) && !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node) && !(ts.isJsxAttribute(node.parent) && node.parent.name === node) && !(ts.isPropertyAssignment(node.parent) && node.parent.name === node)) {
+            taken.add(node.text)
+            look(constants.get(node.text))
+          }
+          ts.forEachChild(node, look)
+        }
+        look(root)
+        return found
+      }
+      const said = new Set()
+      const views = (node) => {
+        const drawn = ts.isReturnStatement(node) ? node.expression : ts.isArrowFunction(node) && !ts.isBlock(node.body) ? node.body : null
+        if (drawn) {
+          const [, second] = filledIn(drawn).sort((x, y) => x.getStart(source) - y.getStart(source))
+          if (second && !said.has(second)) {
+            said.add(second)
+            report(second, "two-filled", `${wordsOf(second) && !wordsOf(second).includes("\u0000") ? `"${wordsOf(second)}"` : `<${tagOf(second).tagName.getText(source)}>`} beside another`)
+          }
+        }
+        ts.forEachChild(node, views)
+      }
+      views(source)
       if (metrics.length > 4) report(metrics[4], "metrics", `${metrics.length} StatCards in one file`)
     }
 
@@ -1801,10 +1883,14 @@ async function checkApp(paths, { json, all }) {
     const lines = read(file).split("\n")
     for (const match of text.matchAll(/"([^"\n]*)"|'([^'\n]*)'|`([^`]*)`/g)) {
       const value = match[1] ?? match[2] ?? match[3]
-      if (!/\b(?:text|border|shadow|ring|bg)-/.test(value)) continue
+      if (!/\b(?:text|border|shadow|ring|bg|font|p[xytrblse]?)-|:border\b/.test(value)) continue
       const classes = value.split(/\s+/).filter(Boolean)
       const bare = classes.filter((name) => !name.includes(":"))
       const line = text.slice(0, match.index).split("\n").length - 1
+      const jump = classes.find((name) => /^(?:[\w-]+:)*(?:group-|peer-)?(?:hover|focus|focus-visible|active):(?:font-(?:normal|medium)|text-(?:xs|sm|body|lead|section|heading)|p[xytrblse]?-[\d.]+|border(?:-[xytrblse])?(?:-\d)?)$/.test(name))
+      if (jump && !(/:border/.test(jump) && bare.some((name) => /^border(?:-[xytrblse])?(?:-\d)?$/.test(name)))) add(file, lines, line, "jumps", jump)
+      const stripe = bare.find((name) => /^border-[lrse]-(?:2|4|8)$/.test(name))
+      if (stripe && bare.some((name) => /^(?:bg|rounded)(?:-|$)/.test(name)) && bare.some((name) => /^border(?:-[lrse])?-(?:primary|destructive|warning|success|info|brand|mark|chart|\(--|\[|[a-z]+-\d{2,3})/.test(name))) add(file, lines, line, "side-stripe", stripe)
       const ladder = classes.find((name) => ladderSize.test(name.split(":").pop()))
       if (ladder && !isField(classes)) add(file, lines, line, "ladder", ladder)
       const display = bare.find((name) => displaySize.test(name))

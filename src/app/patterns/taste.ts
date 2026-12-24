@@ -1,8 +1,9 @@
 // Taste: the rules that set how a screen or a site page is composed, past
 // how much it can carry. The screen rules (patterns.ts, 1 to 13) keep a
 // screen from carrying too much; these keep it from looking assembled.
-// Two parts: Type and surface, for every screen (app and site), and Sites,
-// for a page inside Site Column. They carry on the screen rules' numbers,
+// Three parts: Type and surface, for every screen (app and site); Sites,
+// for a page inside Site Column; and Words and behaviour, for every screen:
+// what it says and what it does when it is used. They carry on the screen rules' numbers,
 // so a prompt or a review can cite any rule by one number.
 //
 // One source for the Rules page (/patterns/rules), its Markdown
@@ -11,7 +12,7 @@
 // fails when the skill is out of date). Plain data and plain functions, so
 // the catalogue script can import this file as it is.
 
-type TastePart = "Type and surface" | "Sites"
+type TastePart = "Type and surface" | "Sites" | "Words and behaviour"
 
 type TasteRule = {
   number: number
@@ -29,6 +30,10 @@ const tasteParts: { part: TastePart; line: string }[] = [
   {
     part: "Sites",
     line: "For a page inside Site Column: a small site of one or a few pages. The Editorial page block is built on every one of them.",
+  },
+  {
+    part: "Words and behaviour",
+    line: "For every screen, in an app or on a site: what it says, and what it does when someone uses it.",
   },
 ]
 
@@ -58,7 +63,7 @@ const tasteRules: TasteRule[] = [
     number: 17,
     part: "Type and surface",
     title: "One signal per box",
-    rule: "A surface shows it is a surface one way: a fill, an edge or a shadow, never two. By Day a card is white with one hairline; by Night it is one step lighter than the page, with no edge. Hover and selected are fills on what is already there. A chosen tile is a state, not a new box around it.",
+    rule: "A surface shows it is a surface one way: a fill, an edge or a shadow, never two. By Day a card is white with one hairline; by Night it is one step lighter than the page, with no edge. Hover and selected are fills on what is already there. A chosen tile is a state, not a new box around it. A coloured stripe down one side of a box is a second signal: say it with words, or an Alert.",
     check: "0 boxes with two of fill, edge and shadow; 0 borders or shadows added by hand to a piece.",
   },
   {
@@ -137,6 +142,41 @@ const tasteRules: TasteRule[] = [
     title: "Show the thing on one card",
     rule: "An index of things (pieces, products, rooms, lessons) shows each one on one card: a hairline frame 4px round a well with a dashed edge and a soft top-lit fill, the thing itself inside at rest (a live piece, a photo, a screen), then its name in ink and one muted line under it. The cards sit 12px apart and share one pair of corners, 16px outside and 12px inside. Only the frame's line answers a hover; what is in the well wakes when touched.",
     check: "Every card in an index has the frame, the dashed well, the name and 1 muted line; 0 icons in a grey box standing in for the thing.",
+  },
+  {
+    number: 29,
+    part: "Words and behaviour",
+    title: "Say it once, in plain words",
+    rule: "Each fact shows once on a screen, in the words the people using it would use, with one name per thing on every screen. Cut any line they can act without: a sentence under a title that says the title again, a caption on something that speaks for itself. A line under a field stays when it prevents a mistake, such as password rules or a date format. Nothing people need sits only in a tooltip, since a finger never sees it.",
+    check: "0 facts shown twice in one view; 1 name per thing; 0 lines that could go without anyone acting differently.",
+  },
+  {
+    number: 30,
+    part: "Words and behaviour",
+    title: "A button says what it does",
+    rule: "A button names its action and the thing it acts on: \"Save booking\", not \"Submit\". A window that asks a question answers it with the action: \"Delete lesson\", not \"Yes\". Cancel, Close and Back are clear as they are.",
+    check: "0 buttons that say only Submit, OK, Yes, No, Confirm, Proceed, Click here or Learn more.",
+  },
+  {
+    number: 31,
+    part: "Words and behaviour",
+    title: "Nothing jumps",
+    rule: "What is loading holds the shape of what is coming: one Skeleton at the real sizes, never a second one after it and never the empty state in between. Hover, focus and selection change a colour or a fill, never a size, and never move what is beside them.",
+    check: "0 sizes, weights, paddings or borders that change on hover or focus; the page keeps its place when the content arrives.",
+  },
+  {
+    number: 32,
+    part: "Words and behaviour",
+    title: "One window at a time",
+    rule: "A Dialog, Sheet or Drawer never opens another. Use a step inside it, or a page. The one exception is an Alert Dialog, the short question that stops someone losing work.",
+    check: "0 windows opened from a window, other than an Alert Dialog.",
+  },
+  {
+    number: 33,
+    part: "Words and behaviour",
+    title: "A view can be shared",
+    rule: "Tabs, filters, sorting and search that change what a page shows are kept in its address, so a refresh, the back button or a sent link opens the same view. A personal setting, such as playback speed, is not part of the address.",
+    check: "Pick a tab and a filter, then refresh: the same view comes back.",
   },
 ]
 

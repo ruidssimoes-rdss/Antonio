@@ -2,6 +2,24 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.3.0
+
+24 December 2026
+
+### New
+
+- **Rules**: five on words and behaviour, `29` to `33`: say it once in plain words, a button says what it does, nothing jumps, one window at a time, a view can be shared. They are on the Rules page, in `/llms.txt` and in the agent skill.
+- **Installer**: `antonio-ui check` lists five more things worth a look: a button that does not name its action (English words only), two filled buttons in one view, a window inside a window, a size or weight that changes on hover, and a coloured stripe down the side of a box. Version `0.12.0`.
+
+### Updated
+
+- **Rules**: one filled button in the whole view (`2`), badges outside tables (`6`), rows that open from anywhere on them (`8`), no coloured side stripes (`17`).
+- **Chapter**: each fact shows once, and only the main action is filled.
+
+### Fixed
+
+- **Chart**: `ChartArea` shows a point with a gap on both sides as a dot, where it was invisible.
+
 ## 6.2.0
 
 24 December 2026

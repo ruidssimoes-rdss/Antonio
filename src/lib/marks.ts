@@ -224,6 +224,10 @@ const states = (kind: MarkKind, pages: string[]): Mark[] =>
 const moods = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-23", release: "6.0.0" }))
 
+// Rules on words and behaviour, 24 Dec 2026, in the 6.3.0 release.
+const words = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-24", release: "6.3.0" }))
+
 const marks: Mark[] = [
   // The 3.0.0 cleanup: Questionnaire becomes a block, Slide to Confirm a
   // Motion study, Popup is Inline Select; Slider takes the range gap,
@@ -403,6 +407,8 @@ const marks: Mark[] = [
   ...frames("updated", ["library/page-column", "library/command", "blocks/command-palette"]),
   ...moods("updated", ["library/course-frame", "library/intro-card", "library/reader", "library/section-reader", "library/question", "library/exam-part", "library/word-list", "library/course-outline", "library/forms-table", "library/flashcard", "library/answer-field", "library/word-tiles", "library/note", "library/prose", "library/stat-row"]),
   ...moods("updated", ["blocks/long-read", "blocks/chapter", "blocks/practice", "blocks/exam", "blocks/results", "blocks/word", "blocks/words", "blocks/verb-forms", "blocks/flashcards", "blocks/starter-overview", "blocks/starter-list", "blocks/starter-settings", "blocks/pricing", "blocks/site-nav", "blocks/sign-in", "blocks/questionnaire", "blocks/onboarding-checklist", "blocks/unsaved-changes"]),
+  // 6.3.0: a lone point on an area shows, and Chapter says each thing once.
+  ...words("updated", ["library/chart", "blocks/chapter"]),
 ]
 
 

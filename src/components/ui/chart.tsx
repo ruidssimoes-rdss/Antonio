@@ -818,10 +818,20 @@ function ChartBar({
 // Chart area: an area series for a total over time,
 // a line on top in its series colour (1.5) over a flat fill of the same
 // colour at 12 percent, so stacked areas (stackId) stay readable where they
-// meet and gridlines show through. Monotone curve, no dots; the active dot
+// meet and gridlines show through. Monotone curve, no dots, but for a point
+// with a gap on both sides, which has no line to show it; the active dot
 // on hover is 6 in the series colour with a page coloured edge. Put it in an
 // AreaChart inside ChartContainer, as the library's own Area. Nothing moves
 // on load: pass useChartAnimation's answer to animate a data change.
+type AreaDot = { cx?: number; cy?: number; index?: number; points?: readonly { y?: number | null }[] }
+
+// A point with nothing on either side is a dot, or nobody would see it.
+function lonePoint({ cx, cy, index = 0, points = [] }: AreaDot, color: string) {
+  const drawn = (at: number) => points[at]?.y != null
+  if (cx == null || cy == null || drawn(index - 1) || drawn(index + 1)) return <g key={index} />
+  return <circle key={index} data-slot="chart-lone-point" cx={cx} cy={cy} r={3} fill={color} />
+}
+
 function ChartArea({
   dataKey,
   ...props
@@ -835,7 +845,7 @@ function ChartArea({
       strokeWidth={1.5}
       fill={color}
       fillOpacity={0.12}
-      dot={false}
+      dot={props.connectNulls ? false : (dot: AreaDot) => lonePoint(dot, color)}
       activeDot={{ r: 3, fill: color, stroke: "var(--background)", strokeWidth: 1.5 }}
       {...props}
       dataKey={dataKey}

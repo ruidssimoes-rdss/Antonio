@@ -4,7 +4,7 @@
 // theme rules, and a run with breaks exits 1. Run: node --test packages/cli/test
 import assert from "node:assert/strict"
 import { spawnSync } from "node:child_process"
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { test } from "node:test"
@@ -18,7 +18,7 @@ test("check finds every kind of drift and exits 1", () => {
   assert.equal(run.status, 1)
   const report = JSON.parse(run.stdout)
   const rules = new Set(report.findings.map((f) => f.rule))
-  for (const rule of ["colour", "value", "size", "spacing", "motion", "weight", "icons", "dashes", "theme", "edited", "app-colours", "boxes", "by-hand", "actions", "metrics", "columns", "edit-in-rows", "empty-cells", "top-row", "panel-title", "display", "ladder", "display-weight", "muted-name", "two-signals"]) {
+  for (const rule of ["colour", "value", "size", "spacing", "motion", "weight", "icons", "dashes", "theme", "edited", "app-colours", "boxes", "by-hand", "actions", "metrics", "columns", "edit-in-rows", "empty-cells", "top-row", "panel-title", "display", "ladder", "display-weight", "muted-name", "two-signals", "side-stripe", "button-words", "two-filled", "window-in-window", "jumps"]) {
     assert.ok(rules.has(rule), `no ${rule} finding`)
   }
   assert.ok(report.composition, "the composition rules did not run")
@@ -54,6 +54,52 @@ test("António's own files are left out of the theme rules", () => {
 test("a path narrows the check", () => {
   const { findings } = JSON.parse(check("src/app/lessons", "--json").stdout)
   assert.deepEqual([...new Set(findings.map((f) => f.rule))], ["top-row"])
+})
+
+// One page of the small app, and what the words and behaviour rules say of it.
+const spoken = new Set(["side-stripe", "button-words", "two-filled", "window-in-window", "jumps"])
+const pageSays = (files) => {
+  const copy = mkdtempSync(join(tmpdir(), "antonio-check-"))
+  cpSync(app, copy, { recursive: true })
+  symlinkSync(join(import.meta.dirname, "../../../node_modules"), join(copy, "node_modules"))
+  mkdirSync(join(copy, "src/screens"), { recursive: true })
+  for (const [name, text] of Object.entries(files)) writeFileSync(join(copy, "src/screens", name), text)
+  const run = spawnSync(process.execPath, [cli, "check", "src/screens", "--json"], { cwd: copy, encoding: "utf8", maxBuffer: 1 << 26 })
+  rmSync(copy, { recursive: true })
+  const report = JSON.parse(run.stdout)
+  assert.ok(report.composition)
+  return report.findings.filter((f) => spoken.has(f.rule)).map((f) => `${f.file.split("/").pop()}:${f.line} ${f.rule} ${f.found}`)
+}
+const screen = (body) => ({
+  "a.tsx": `import { Button } from "@/components/ui/button"\nimport { Dialog, DialogContent } from "@/components/ui/dialog"\nimport { AlertDialog } from "@/components/ui/alert-dialog"\n${body}`,
+})
+
+test("filled buttons are counted a view at a time", () => {
+  // Through a constant of the file's own.
+  assert.equal(pageSays(screen("const lead = <Button>Book a lesson</Button>\nexport const A = () => <div>{lead}<Button>Add surfer</Button></div>")).length, 1)
+  // Only one of them shows at once.
+  const passes = [
+    '<div><Button className="max-sm:hidden">Hand in part</Button><Button className="sm:hidden">Hand in Reading</Button></div>',
+    "<div>{done ? <Button>Next lesson</Button> : <Button>Save answers</Button>}</div>",
+    '<div><Button>Book a lesson</Button><Button variant="outline">Export</Button></div>',
+    "<div><Button>Book a lesson</Button><Dialog><DialogContent><Button>Save booking</Button></DialogContent></Dialog></div>",
+  ]
+  for (const body of passes) assert.deepEqual(pageSays(screen(`export const A = ({ done }) => ${body}`)), [], body)
+})
+
+test("what the words and behaviour rules allow passes", () => {
+  const passes = [
+    "<Button>Cancel</Button>",
+    "<Dialog><DialogContent><AlertDialog /></DialogContent></Dialog>",
+    '<p className="border border-transparent hover:border-primary text-sm">Tides</p>',
+    '<p className="border-l-2 border-primary pl-3 text-sm">Reading the waves</p>',
+  ]
+  for (const body of passes) assert.deepEqual(pageSays(screen(`export const A = () => ${body}`)), [], body)
+})
+
+test("António's own ready screens pass the words and behaviour rules", () => {
+  const blocks = join(import.meta.dirname, "../../../src/components/blocks")
+  assert.deepEqual(pageSays(Object.fromEntries(readdirSync(blocks).map((name) => [name, readFileSync(join(blocks, name), "utf8")]))), [])
 })
 
 // A small lesson app in a frame of its own, as files.
