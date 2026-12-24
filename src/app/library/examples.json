@@ -2715,5 +2715,77 @@
     "code": "import { WordTiles } from \"@/components/ui/word-tiles\"\n\n<Brand>\n  <WordTiles tiles={[\"O\", \"Natal\", \"é\", \"em\", \"dezembro\"]} distractors={[\"no\", \"está\"]} lang=\"pt-PT\" why=\"Months take em: em dezembro.\" />\n</Brand>"
    }
   ]
+ },
+ "top-bar": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Top bar",
+    "code": "import { BellIcon, CircleHelpIcon, SearchIcon } from \"@/components/icons\"\nimport { Avatar, AvatarFallback } from \"@/components/ui/avatar\"\nimport { Button } from \"@/components/ui/button\"\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from \"@/components/ui/dropdown-menu\"\nimport { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, navigationMenuTriggerStyle } from \"@/components/ui/navigation-menu\"\nimport { Toolbar, ToolbarButton } from \"@/components/ui/toolbar\"\n\n<div className=\"flex w-120 max-w-full items-center justify-between gap-4\">\n  <NavigationMenu aria-label=\"Maré\">\n    <NavigationMenuList>\n      {links.map((link, index) => (\n        <NavigationMenuItem key={link}>\n          <NavigationMenuLink href=\"#\" active={index === 0} className={navigationMenuTriggerStyle()}>\n            {link}\n          </NavigationMenuLink>\n        </NavigationMenuItem>\n      ))}\n    </NavigationMenuList>\n  </NavigationMenu>\n  <div className=\"flex items-center gap-3\">\n    <Toolbar aria-label=\"Tools\">\n      <ToolbarButton size=\"icon\" aria-label=\"Search\">\n        <SearchIcon />\n      </ToolbarButton>\n      <ToolbarButton size=\"icon\" aria-label=\"Notifications\">\n        <BellIcon />\n      </ToolbarButton>\n      <ToolbarButton size=\"icon\" aria-label=\"Help\">\n        <CircleHelpIcon />\n      </ToolbarButton>\n    </Toolbar>\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant=\"ghost\" size=\"icon\" aria-label=\"Account\" />}>\n        <Avatar size=\"sm\">\n          <AvatarFallback>AF</AvatarFallback>\n        </Avatar>\n      </DropdownMenuTrigger>\n      <DropdownMenuContent align=\"end\">\n        <DropdownMenuItem>Settings</DropdownMenuItem>\n        <DropdownMenuItem>Sign out</DropdownMenuItem>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  </div>\n</div>"
+   }
+  ]
+ },
+ "list-controls": {
+  "known": true,
+  "examples": [
+   {
+    "name": "List controls",
+    "code": "import { PlusIcon } from \"@/components/icons\"\nimport { Button } from \"@/components/ui/button\"\nimport { SearchInput } from \"@/components/ui/search-input\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\n\n<div className=\"flex w-140 max-w-full flex-wrap items-center gap-3\">\n  <SearchInput aria-label=\"Search bookings\" placeholder=\"Search bookings\" className=\"w-56\" />\n  <SegmentedControl aria-label=\"Show\" defaultValue=\"all\">\n    <SegmentedControlItem value=\"all\">All</SegmentedControlItem>\n    <SegmentedControlItem value=\"today\">Today</SegmentedControlItem>\n    <SegmentedControlItem value=\"pending\">Pending</SegmentedControlItem>\n  </SegmentedControl>\n  <Button className=\"ml-auto\">\n    <PlusIcon data-icon=\"inline-start\" />\n    New booking\n  </Button>\n</div>"
+   }
+  ]
+ },
+ "page-tabs": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Page tabs",
+    "code": "import { Badge } from \"@/components/ui/badge\"\nimport { PageHeader, PageHeaderActions, PageHeaderContent, PageHeaderRow, PageHeaderTitle } from \"@/components/ui/page-header\"\nimport { Tabs, TabsList, TabsTrigger } from \"@/components/ui/tabs\"\n\n<div className=\"flex w-140 max-w-full flex-col gap-4\">\n  <PageHeader>\n    <PageHeaderRow>\n      <PageHeaderContent>\n        <PageHeaderTitle level={2}>Ericeira</PageHeaderTitle>\n      </PageHeaderContent>\n      <PageHeaderActions primary={{ label: \"New lesson\" }} />\n    </PageHeaderRow>\n  </PageHeader>\n  <Tabs defaultValue=\"lessons\">\n    <TabsList>\n      <TabsTrigger value=\"lessons\">\n        Lessons\n        <Badge variant=\"secondary\">6</Badge>\n      </TabsTrigger>\n      <TabsTrigger value=\"instructors\">Instructors</TabsTrigger>\n      <TabsTrigger value=\"payouts\">Payouts</TabsTrigger>\n    </TabsList>\n  </Tabs>\n</div>"
+   }
+  ]
+ },
+ "account-menu": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Account menu",
+    "code": "import { LogOutIcon, SettingsIcon, UserIcon } from \"@/components/icons\"\nimport { Avatar, AvatarFallback } from \"@/components/ui/avatar\"\nimport { Button } from \"@/components/ui/button\"\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from \"@/components/ui/dropdown-menu\"\n\n<DropdownMenu>\n  <DropdownMenuTrigger render={<Button variant=\"ghost\" />}>\n    <Avatar size=\"sm\">\n      <AvatarFallback>AF</AvatarFallback>\n    </Avatar>\n    António Ferreira\n  </DropdownMenuTrigger>\n  <DropdownMenuContent className=\"w-48\">\n    <DropdownMenuItem>\n      <UserIcon />\n      Profile\n    </DropdownMenuItem>\n    <DropdownMenuItem>\n      <SettingsIcon />\n      Settings\n    </DropdownMenuItem>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem>\n      <LogOutIcon />\n      Sign out\n    </DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>"
+   }
+  ]
+ },
+ "setting-row": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Setting row",
+    "code": "import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from \"@/components/ui/item\"\nimport { Switch } from \"@/components/ui/switch\"\n\n<ItemGroup variant=\"outline\" className=\"w-100 max-w-full\">\n  {settings.map(({ name, line, on }) => (\n    <Item key={name} size=\"sm\">\n      <ItemContent>\n        <ItemTitle>{name}</ItemTitle>\n        <ItemDescription>{line}</ItemDescription>\n      </ItemContent>\n      <ItemActions>\n        <Switch aria-label={name} defaultChecked={on} />\n      </ItemActions>\n    </Item>\n  ))}\n</ItemGroup>"
+   }
+  ]
+ },
+ "form-window": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Form in a window",
+    "code": "import { Button } from \"@/components/ui/button\"\nimport { Dialog, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from \"@/components/ui/dialog\"\nimport { Field, FieldGroup, FieldLabel } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\n\n<Dialog>\n  <DialogTrigger render={<Button />}>New instructor</DialogTrigger>\n  <DialogContent>\n    <DialogHeader>\n      <DialogTitle>New instructor</DialogTitle>\n    </DialogHeader>\n    <FieldGroup>\n      <Field>\n        <FieldLabel htmlFor=\"combination-name\">Name</FieldLabel>\n        <Input id=\"combination-name\" />\n      </Field>\n      <Field>\n        <FieldLabel htmlFor=\"combination-school\">School</FieldLabel>\n        <Select defaultValue=\"Ericeira\">\n          <SelectTrigger id=\"combination-school\" className=\"w-full\">\n            <SelectValue />\n          </SelectTrigger>\n          <SelectContent>\n            {schools.map(({ name }) => (\n              <SelectItem key={name} value={name}>\n                {name}\n              </SelectItem>\n            ))}\n          </SelectContent>\n        </Select>\n      </Field>\n    </FieldGroup>\n    <DialogFooter>\n      <DialogClose render={<Button variant=\"secondary\" />}>Cancel</DialogClose>\n      <DialogClose render={<Button />}>Add instructor</DialogClose>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>"
+   }
+  ]
+ },
+ "row-actions": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Row actions",
+    "code": "import { MoreHorizontalIcon, PencilIcon, TrashIcon } from \"@/components/icons\"\nimport { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from \"@/components/ui/alert-dialog\"\nimport { Button } from \"@/components/ui/button\"\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from \"@/components/ui/dropdown-menu\"\nimport { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from \"@/components/ui/table\"\n\n<div className=\"w-100 max-w-full\">\n  <Table bordered>\n    <TableHeader>\n      <TableRow>\n        <TableHead>School</TableHead>\n        <TableHead className=\"text-right\">Lessons</TableHead>\n        <TableHead className=\"w-10\" aria-label=\"Actions\" />\n      </TableRow>\n    </TableHeader>\n    <TableBody>\n      {schools.map(({ name, lessons }) => (\n        <TableRow key={name}>\n          <TableCell>{name}</TableCell>\n          <TableCell className=\"text-right tabular-nums\">{lessons}</TableCell>\n          <TableCell>\n            <AlertDialog>\n              <DropdownMenu>\n                <DropdownMenuTrigger render={<Button variant=\"ghost\" size=\"icon\" aria-label={`Actions for ${name}`} />}>\n                  <MoreHorizontalIcon />\n                </DropdownMenuTrigger>\n                <DropdownMenuContent align=\"end\">\n                  <DropdownMenuItem>\n                    <PencilIcon />\n                    Edit\n                  </DropdownMenuItem>\n                  <AlertDialogTrigger nativeButton={false} render={<DropdownMenuItem variant=\"destructive\" />}>\n                    <TrashIcon />\n                    Delete\n                  </AlertDialogTrigger>\n                </DropdownMenuContent>\n              </DropdownMenu>\n              <AlertDialogContent size=\"sm\">\n                <AlertDialogHeader>\n                  <AlertDialogTitle>Delete {name}?</AlertDialogTitle>\n                  <AlertDialogDescription>Its lessons go with it. This cannot be undone.</AlertDialogDescription>\n                </AlertDialogHeader>\n                <AlertDialogFooter>\n                  <AlertDialogCancel>Cancel</AlertDialogCancel>\n                  <AlertDialogAction variant=\"destructive\">Delete</AlertDialogAction>\n                </AlertDialogFooter>\n              </AlertDialogContent>\n            </AlertDialog>\n          </TableCell>\n        </TableRow>\n      ))}\n    </TableBody>\n  </Table>\n</div>"
+   }
+  ]
+ },
+ "chart-card": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Chart card",
+    "code": "import { BarChart, CartesianGrid, XAxis } from \"recharts\"\nimport { Card, CardAction, CardContent, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { ChartBar, ChartContainer, ChartTooltip, ChartTooltipContent } from \"@/components/ui/chart\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/components/ui/segmented-control\"\n\n<Card className=\"w-100 max-w-full\">\n  <CardHeader>\n    <CardTitle>Lessons</CardTitle>\n    <CardAction>\n      <SegmentedControl aria-label=\"Period\" defaultValue=\"months\">\n        <SegmentedControlItem value=\"weeks\">Weeks</SegmentedControlItem>\n        <SegmentedControlItem value=\"months\">Months</SegmentedControlItem>\n      </SegmentedControl>\n    </CardAction>\n  </CardHeader>\n  <CardContent>\n    <ChartContainer config={{ lessons: { label: \"Lessons\", color: \"var(--chart-1)\" } }} className=\"h-40 w-full\">\n      <BarChart data={months}>\n        <CartesianGrid vertical={false} />\n        <XAxis dataKey=\"month\" tickLine={false} axisLine={false} />\n        <ChartTooltip content={<ChartTooltipContent />} />\n        <ChartBar dataKey=\"lessons\" />\n      </BarChart>\n    </ChartContainer>\n  </CardContent>\n</Card>"
+   }
+  ]
  }
 }

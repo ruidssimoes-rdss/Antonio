@@ -2,6 +2,20 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.2.0
+
+24 December 2026
+
+### New
+
+- **Search**: describe what you see or need ("nav top bar", "circle with initials") and up to three pictures come back, each with when to use it. The other matches follow below.
+- **Combinations**: eight arrangements made of pieces already here: Top bar, List controls, Page tabs, Account menu, Setting row, Form in a window, Row actions and Chart card. Each has a page with its example, its install line and what it is made of.
+- **Installer**: `resolve` and the MCP tool of the same name answer with up to three options and when to use each. `add` takes a combination and adds every piece in it. Version `0.11.0`.
+
+### Fixed
+
+- **Installer**: `add menu` adds Menu, where it looked for a file that is not there.
+
 ## 6.1.0
 
 24 December 2026

@@ -53,7 +53,7 @@ import { createInterface } from "node:readline/promises"
 import { createInterface as lines } from "node:readline"
 import { fileURLToPath } from "node:url"
 
-import { resolve as resolveAsk } from "./resolve.mjs"
+import { addName, resolve as resolveAsk } from "./resolve.mjs"
 import { readingPieces, spacingSteps as steps } from "./rules.mjs"
 import { bases, brandCss, checkTheme, contrasts, generateTheme, readTheme } from "./theme.mjs"
 
@@ -197,19 +197,24 @@ async function currentNames(names) {
   const catalogue = await fetchCatalogue()
   if (!catalogue) return names
   const built = catalogue.items.filter((item) => item.kind === "piece" || item.kind === "block")
-  return names.map((raw) => {
+  return names.flatMap((raw) => {
     const name = raw.replace(/^@antonio\//, "")
     if (special.has(name) || name.startsWith("antonio-")) return raw
+    const combination = catalogue.combinations?.find((each) => each.slug === name)
+    if (combination) {
+      step(`${combination.name} is made of ${combination.parts.join(", ")}. Its code: ${site}/combinations/${combination.slug}.md`)
+      return combination.parts.map((part) => addName(built.find((i) => i.kind === "piece" && i.slug === part) ?? { slug: part }))
+    }
     const item = built.find((i) => i.slug === name) ?? built.find((i) => i.aliases.some((alias) => alias.split("/").pop() === name))
     if (!item) return raw
     if (item.status === "archived" && item.supersededBy) {
       const next = built.find((i) => i.kind === item.kind && i.slug === item.supersededBy)
       step(`${item.name} was archived. Adding ${next?.name ?? item.supersededBy} instead, which does its job.`)
-      return item.supersededBy
+      return next ? addName(next) : item.supersededBy
     }
     if (item.status === "internal") step(`${item.name} is a part of other pieces now, not one to build with. Adding it anyway.`)
     if (item.slug !== name) step(`${name} is called ${item.slug} now.`)
-    return item.slug
+    return addName(item)
   })
 }
 
@@ -225,7 +230,7 @@ async function listCatalogue(filters, { json }) {
       (!wanted.length || wanted.includes(item.job.toLowerCase()) || wanted.includes(item.pack) || wanted.includes(item.kind) || wanted.includes(`${item.kind}s`))
   )
   if (json) {
-    console.log(JSON.stringify(live.map(({ kind, slug, name, line, job, pack, status, layer }) => ({ kind, slug, name, line, job, pack, status, core: layer === "core", add: `npx antonio-ui add ${slug}` })), null, 2))
+    console.log(JSON.stringify(live.map((item) => ({ item, ...item })).map(({ item, kind, slug, name, line, job, pack, status, layer }) => ({ kind, slug, name, line, job, pack, status, core: layer === "core", add: `npx antonio-ui add ${addName(item)}` })), null, 2))
     return
   }
   if (!live.length) stop(`Nothing matches ${filters.join(", ")}. Jobs: ${catalogue.jobs.map((j) => j.toLowerCase()).join(", ")}. Packs: ${catalogue.packs.map((p) => p.slug).join(", ")}.`)
@@ -2081,7 +2086,10 @@ async function resolveCommand(ask, { json }) {
   }
   say(`${answer.piece.name}${answer.piece.status === "experimental" ? " (experimental)" : ""}\n`)
   for (const line of wrapped("", answer.reason, 2)) say(line)
-  if (answer.runnerUp) step(`Runner-up: ${answer.runnerUp.name}.`)
+  if (answer.options.length > 1) {
+    say("\nEasily taken for each other:")
+    for (const { name, when } of answer.options) step(`${name}: ${when}`)
+  } else if (answer.runnerUp) step(`Runner-up: ${answer.runnerUp.name}.`)
   say("")
   step(answer.piece.install)
   step(`Example: ${answer.piece.example}`)
@@ -2098,7 +2106,7 @@ async function mcp() {
   const tools = [
     {
       name: "resolve",
-      description: "Find the António piece or block for what a screen has to do, like 'pick a date range' or 'confirm a destructive action'. Returns the piece, why it fits, the runner-up, its install command and where its example is. Same ask, same answer, every time.",
+      description: "Find the António piece or block for what a screen has to do, like 'pick a date range' or 'confirm a destructive action'. Describe what it looks like if you don't know its name, like 'a bar across the top with links and tools'. Returns the piece, or a combination of pieces, why it fits, up to three options with when to use each, the runner-up, its install command and where its example is. Same ask, same answer, every time.",
       inputSchema: { type: "object", properties: { ask: { type: "string", description: "What the UI has to do, in plain words." } }, required: ["ask"] },
     },
     {
@@ -2127,7 +2135,8 @@ async function mcp() {
     }
     if (name === "example") {
       const catalogue = await fetchCatalogue()
-      const item = catalogue?.items.find((i) => (i.kind === "piece" || i.kind === "block") && (i.slug === args.name || i.aliases.some((alias) => alias.split("/").pop() === args.name)))
+      const combination = catalogue?.combinations?.find((each) => each.slug === args.name)
+      const item = combination ? { ...combination, status: "stable", path: `/combinations/${combination.slug}` } : catalogue?.items.find((i) => (i.kind === "piece" || i.kind === "block") && (i.slug === args.name || i.aliases.some((alias) => alias.split("/").pop() === args.name)))
       if (!item) return text(`There is no António piece or block called "${args.name}". Use resolve to find one.`, true)
       try {
         const response = await fetch(`${site}${item.status === "archived" && item.supersededBy ? item.path.replace(item.slug, item.supersededBy) : item.path}.md`)

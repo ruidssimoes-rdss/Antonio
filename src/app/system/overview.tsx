@@ -5,6 +5,7 @@ import { useState, useSyncExternalStore, type ReactNode } from "react"
 import { cn } from "cn"
 
 import { BlockMiniature } from "@/app/blocks/overview"
+import { combinationPictures } from "@/app/library/demos/combinations"
 import { PieceMini } from "@/app/library/miniatures"
 import { ChevronDownIcon, ChevronsUpDownIcon, ChevronUpIcon, GridViewIcon, ListViewIcon } from "@/components/icons"
 
@@ -25,6 +26,8 @@ type Card = { href: string; name: string; kind: string; slug: string; state?: st
 function Picture({ href, kind, slug, state, picture }: Card) {
   const Icon = navIcons[href]
   if (kind === "block") return <BlockMiniature cover={slug !== "empty-states"} fit={slug === "empty-states"} slug={slug} state={state} />
+  const Combination = kind === "combination" ? combinationPictures[slug] : undefined
+  if (Combination) return <Fit><Combination /></Fit>
   if (kind === "piece" || picture) return <Fit>{picture ?? <PieceMini slug={slug} />}</Fit>
   return <div className="flex size-full items-center justify-center">{Icon && <Icon className="size-6" />}</div>
 }
@@ -179,5 +182,5 @@ function GroupPage({ title, cards, previous, next, children }: { title: string; 
   )
 }
 
-export { card, GroupPage, Overview, Things }
+export { card, GroupPage, Overview, Picture, Things }
 export type { Card }

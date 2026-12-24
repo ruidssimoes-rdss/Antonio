@@ -101,4 +101,8 @@ for (const [, slug, demo] of [...pieces.matchAll(/\n {4}slug: "([\w-]+)"[\s\S]*?
   if (found.examples.length) out[slug] = found
 }
 
+// Each combination has one example, in one file.
+const combinations = readFileSync(join(dir, "combinations.tsx"), "utf8")
+for (const [, slug, demo] of combinations.matchAll(/\n {2}"([\w-]+)": (\w+Demo),/g)) out[slug] = examplesOf("combinations.tsx", demo)
+
 writeFileSync(join(root, "src/app/library/examples.json"), `${JSON.stringify(out, null, 1)}\n`)

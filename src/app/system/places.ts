@@ -1,4 +1,5 @@
 import { items, isLive, jobs, packs } from "@/catalogue"
+import { combinations } from "@/catalogue/combinations"
 
 // Where everything in António lives. Each section is an index in two steps:
 // a group, then what is in it. The index, Search and the bars read this one
@@ -48,6 +49,8 @@ const all = (kind: string) => [...live.values()].filter((item) => item.kind === 
 
 const places: Place[] = [
   ...jobs.map((job): Place => ({ href: `/catalogue/${job.toLowerCase()}`, name: job, section: "catalogue", things: pick("piece", piecesOf(job)) })),
+  // Pieces that are wanted together, between the pieces and the screens.
+  { href: "/catalogue/combinations", name: "Combinations", section: "catalogue", things: combinations.map(({ slug, name }) => ({ href: `/combinations/${slug}`, name, kind: "combination", slug, synonyms: [] })) },
   ...screens.map(([name, slugs]): Place => ({ href: `/catalogue/${name.toLowerCase()}`, name, section: "catalogue", things: pick("block", slugs) })),
   {
     href: "/foundations/colour",

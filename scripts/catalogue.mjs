@@ -27,6 +27,8 @@ const checkOnly = process.argv.includes("--check")
 
 const { cards, jobs, packs, packInfo, kinds, statuses } = await import(join(root, "src/catalogue/cards.ts"))
 const { intents } = await import(join(root, "src/catalogue/intents.ts"))
+const { alike } = await import(join(root, "src/catalogue/alike.ts"))
+const { combinations } = await import(join(root, "src/catalogue/combinations.ts"))
 const { resolve, words } = await import(join(root, "packages/cli/bin/resolve.mjs"))
 const { tasteMarkdown, tasteRules } = await import(join(root, "src/app/patterns/taste.ts"))
 
@@ -349,6 +351,32 @@ for (const c of byKey.values()) {
   if (live && owes && !intents[key(c.kind, c.slug)]) fail(`${key(c.kind, c.slug)}: say what it answers in src/catalogue/intents.ts; if another item answers it already, extend that one`)
 }
 
+// Combinations are made of live pieces and claim asks as an item does. Each
+// has its example in the demos. Things that look alike name live items only.
+const isLive = (c) => c?.status === "stable" || c?.status === "experimental"
+const combinationDemos = read("src/app/library/demos/combinations.tsx")
+for (const each of combinations) {
+  const k = `combination/${each.slug}`
+  if (byKey.has(key("piece", each.slug)) || byKey.has(key("block", each.slug))) fail(`combinations: ${each.slug} is already a piece or block`)
+  if (each.parts.length < 2) fail(`combinations: ${each.slug} is one piece, not a combination`)
+  for (const part of each.parts) if (!isLive(byKey.get(key("piece", part)))) fail(`combinations: ${each.slug} is made of ${part}, which is not a live piece`)
+  if (!combinationDemos.includes(`"${each.slug}": `)) fail(`combinations: ${each.slug} has no example in src/app/library/demos/combinations.tsx`)
+  for (const intent of each.intents) {
+    const said = words(intent).join(" ")
+    if (claimed.has(said)) fail(`combinations: "${intent}" is claimed by ${claimed.get(said)} and ${k}`)
+    claimed.set(said, k)
+  }
+}
+for (const group of alike) {
+  const seen = new Set()
+  for (const { use } of group.members) {
+    const known = use.startsWith("combination/") ? combinations.some(({ slug }) => `combination/${slug}` === use) : isLive(byKey.get(use))
+    if (!known) fail(`alike: ${group.name} names ${use}, which is not live`)
+    if (seen.has(use)) fail(`alike: ${group.name} names ${use} twice`)
+    seen.add(use)
+  }
+}
+
 // When each piece and block arrived: the day and release of its New mark
 // in src/lib/marks.ts. The installer's suggest command reads it to say what
 // is new since an app last took António's pieces.
@@ -427,6 +455,8 @@ const catalogue = {
   packs: packs.map((pack) => ({ slug: pack, ...packInfo[pack] })),
   unverifiedScreens: [...unverified].sort(),
   items,
+  combinations,
+  alike,
 }
 const json = `${JSON.stringify(catalogue, null, 1)}\n`
 
@@ -445,6 +475,11 @@ for (const [k, entry] of Object.entries(intents)) {
     if (answer?.piece.slug !== rule.use) misses.push(`"${ask}" resolves to ${answer?.piece.slug ?? "nothing"}, not ${rule.use} (${k}'s pick rule)`)
   }
 }
+for (const { slug, intents: asks } of combinations)
+  for (const intent of asks) {
+    const answer = resolve(catalogue, intent)
+    if (answer?.piece.slug !== slug) misses.push(`"${intent}" resolves to ${answer?.piece.slug ?? "nothing"}, not ${slug}`)
+  }
 if (misses.length) {
   console.error(`catalogue: ${misses.length} ask${misses.length === 1 ? "" : "s"} resolve to the wrong piece\n${misses.map((m) => `  - ${m}`).join("\n")}`)
   process.exit(1)

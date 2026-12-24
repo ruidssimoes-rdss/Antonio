@@ -33,6 +33,8 @@ type CatalogueItem = {
   // The asks it answers, and the asks it sends elsewhere (src/catalogue/intents.ts).
   intents?: string[]
   notFor?: { when: string; signals: string[]; use: string }[]
+  // Where the installer writes it.
+  files?: string[]
   size?: number
   a11y?: string
   since?: string

@@ -27,6 +27,17 @@ const asks = {
   "bottom sheet on mobile": "drawer",
   "storage quota": "meter",
   "enter a password": "password-input",
+  // What it looks like, by someone who does not know its name.
+  "nav top bar": "top-bar",
+  "toolbar style navbar": "top-bar",
+  "website header": "site-nav",
+  "menu on the left": "app-shell",
+  "box that slides in from the right": "sheet",
+  "three dots menu": "menu",
+  "grey boxes while it loads": "skeleton",
+  "table with edit and delete": "row-actions",
+  "pill switch between list and grid": "segmented-control",
+  "save bar at the bottom": "unsaved-changes",
 }
 
 for (const [ask, slug] of Object.entries(asks)) {
@@ -48,4 +59,20 @@ test("a pick rule names the piece it was picked over", () => {
 
 test("nothing fits: no answer, not a guess", () => {
   assert.equal(resolve(catalogue, "xyzzy frobnicate"), null)
+})
+
+test("things that look alike come back together, each with when to use it", () => {
+  const { options } = resolve(catalogue, "toolbar style navbar")
+  assert.deepEqual(options.map(({ slug }) => slug), ["top-bar", "toolbar", "app-shell"])
+  for (const { when } of options) assert.ok(when.length > 10)
+})
+
+test("a combination is added with one command", () => {
+  const { piece } = resolve(catalogue, "nav top bar")
+  assert.equal(piece.kind, "combination")
+  assert.equal(piece.install, "npx antonio-ui add navigation-menu toolbar avatar dropdown-menu")
+})
+
+test("nothing in the catalogue does it: no answer", () => {
+  for (const ask of ["video player", "kanban board"]) assert.equal(resolve(catalogue, ask), null)
 })

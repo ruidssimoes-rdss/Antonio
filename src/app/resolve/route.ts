@@ -2,7 +2,7 @@ import { resolve } from "../../../packages/cli/bin/resolve.mjs"
 import data from "@/catalogue/catalogue.json"
 
 // /resolve?intent=pick a date range: the piece that answers the ask, why,
-// the runner-up, its install command and where its example is. The same
+// the runner-up, up to three options with when to use each, its install command and where its example is. The same
 // resolver as Search and the installer's MCP tool, so the same ask gets the
 // same piece everywhere. Nothing fits: 404 with the ask, a gap to log.
 export async function GET(request: Request) {

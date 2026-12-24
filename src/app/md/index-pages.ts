@@ -10,21 +10,21 @@ import { mdUrl, pages, type Section } from "@/app/md/markdown"
 
 const fence = (language: string, code: string) => `\`\`\`${language}\n${code}\n\`\`\``
 
-const intros: Record<Exclude<Section, "patterns">, string> = {
+const intros: Record<Exclude<Section, "patterns" | "combinations">, string> = {
   library: "Every piece, each with its code, the theme's tokens and its motion, in Day and Night. Add one with the installer; it brings what the piece imports.",
   foundations: "The theme every piece reads, one page per part. init adds it as one file, antonio.css.",
   motion: "How António moves: the curves and timings, and each behaviour with the pieces that use it. The variables come with the theme.",
   blocks: "Ready-made screens, each one file made only of António pieces and tokens. App blocks fill their parent; site blocks are sections that size to their content.",
 }
 
-const names: Record<Exclude<Section, "patterns">, string> = {
+const names: Record<Exclude<Section, "patterns" | "combinations">, string> = {
   library: "Library",
   foundations: "Foundations",
   motion: "Motion",
   blocks: "Blocks",
 }
 
-function sectionMarkdown(section: Exclude<Section, "patterns">) {
+function sectionMarkdown(section: Exclude<Section, "patterns" | "combinations">) {
   const list = pages
     .filter((page) => page.section === section)
     .map((page) => `- [${page.name}](${mdUrl(page)}): ${page.description}`)

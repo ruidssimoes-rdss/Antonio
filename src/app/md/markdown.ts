@@ -4,13 +4,17 @@ import { blocks } from "@/app/blocks/blocks"
 import { blockCode, blockFrame, blockPieces } from "@/app/blocks/prompt"
 import { foundations } from "@/app/foundations/foundations"
 import { add, addCommand, install, pieceItem, siteUrl } from "@/app/get-started/install"
+import examplesData from "@/app/library/examples.json"
 import { splitImports } from "@/app/library/prompt"
 import { pieces } from "@/app/library/pieces"
 import { importedComponents } from "@/app/library/props"
 import { behaviours, usedByCards } from "@/app/motion/motion"
 import { patternMarkdown, patterns } from "@/app/patterns/patterns"
+import { items } from "@/catalogue"
+import { combinations } from "@/catalogue/combinations"
+import { addName } from "../../../packages/cli/bin/resolve.mjs"
 
-const sections = ["library", "foundations", "motion", "blocks", "patterns"] as const
+const sections = ["library", "foundations", "motion", "blocks", "patterns", "combinations"] as const
 type Section = (typeof sections)[number]
 
 const fence = (language: string, code: string) => `\`\`\`${language}\n${code}\n\`\`\``
@@ -102,6 +106,21 @@ function blockMarkdown(slug: string) {
   ]
 }
 
+function combinationMarkdown(slug: string) {
+  const combination = combinations.find((entry) => entry.slug === slug)
+  if (!combination) return undefined
+  const { imports, sample } = splitImports((examplesData as Record<string, { examples: { code: string }[] }>)[slug].examples[0].code)
+  return [
+    `# ${combination.name}`,
+    combination.line,
+    `Made of: ${combination.parts.map((part) => `[${part}](${siteUrl}/library/${part}.md)`).join(", ")}.`,
+    `## Install\n\n${fence("sh", add(combination.parts.map((part) => addName(items.find((item) => item.kind === "piece" && item.slug === part) ?? { slug: part }))))}`,
+    `## Import\n\n${fence("tsx", imports)}`,
+    `## Example\n\n${fence("tsx", sample)}`,
+    `Page: ${siteUrl}/combinations/${slug}`,
+  ]
+}
+
 function markdown(section: Section, slug: string) {
   if (section === "patterns") return patternMarkdown(slug, siteUrl, (block) => blocks.find((entry) => entry.slug === block)?.name ?? block)
   const parts =
@@ -111,7 +130,9 @@ function markdown(section: Section, slug: string) {
         ? foundationMarkdown(slug)
         : section === "motion"
           ? motionMarkdown(slug)
-          : blockMarkdown(slug)
+          : section === "combinations"
+            ? combinationMarkdown(slug)
+            : blockMarkdown(slug)
   return parts && `${parts.filter(Boolean).join("\n\n")}\n`
 }
 
@@ -122,6 +143,7 @@ const pages = [
   ...behaviours.map(({ slug, name, why }) => ({ section: "motion" as const, slug, name, description: why })),
   ...blocks.map(({ slug, name, description }) => ({ section: "blocks" as const, slug, name, description })),
   { section: "patterns" as const, slug: "rules", name: "Rules", description: "How much a screen can carry and where each piece goes, each rule with a check that passes or fails." },
+  ...combinations.map(({ slug, name, line }) => ({ section: "combinations" as const, slug, name, description: line })),
   ...patterns.map(({ slug, name, caption }) => ({ section: "patterns" as const, slug, name, description: caption })),
 ]
 
