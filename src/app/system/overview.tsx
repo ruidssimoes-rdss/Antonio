@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useState, useSyncExternalStore, type ReactNode } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react"
 import { cn } from "cn"
 
 import { BlockMiniature } from "@/app/blocks/overview"
@@ -19,34 +19,56 @@ import { Tool, Tools } from "./tools"
 const card = "relative rounded-xl p-1 pb-0 inset-ring inset-ring-border"
 
 // Its picture is the piece or the screen it is about, what it is given, or
-// its own icon. An empty state sits in the middle of its screen, so it shows
-// the whole of it.
+// its own icon.
 type Card = { href: string; name: string; kind: string; slug: string; state?: string; picture?: ReactNode }
+
+// The pieces that frame a whole screen.
+const frames = new Set(["app-shell", "course-frame", "sidebar", "split-layout"])
+
+// The pieces that never stop once they play. A tile holds them still.
+const still = new Set(["attachment", "code-block", "glass-mark", "halftone-field", "input-otp", "marker", "orb", "prompt-box", "pulse", "skeleton", "spinner"])
 
 function Picture({ href, kind, slug, state, picture }: Card) {
   const Icon = navIcons[href]
-  if (kind === "block") return <BlockMiniature cover={slug !== "empty-states"} fit={slug === "empty-states"} slug={slug} state={state} />
+  if (kind === "block") return <BlockMiniature slug={slug} state={state} />
   const Combination = kind === "combination" ? combinationPictures[slug] : undefined
   if (Combination) return <Fit><Combination /></Fit>
-  if (kind === "piece" || picture) return <Fit>{picture ?? <PieceMini slug={slug} />}</Fit>
+  if (kind === "piece" || picture) return <Fit wide={frames.has(slug)}>{picture ?? <PieceMini awake={!still.has(slug)} slug={slug} />}</Fit>
   return <div className="flex size-full items-center justify-center">{Icon && <Icon className="size-6" />}</div>
 }
 
-// A tile: an icon over a name, on one plain surface. The thing itself takes the whole tile while it is pointed at, and only then.
+// True from when it first comes near the window, so a long page draws its
+// pictures as they are reached.
+function useNear() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const observer = new IntersectionObserver((entries) => entries.some(({ isIntersecting }) => isIntersecting) && (setNear(true), observer.disconnect()), { rootMargin: "800px 0px" })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+  return [ref, near] as const
+}
+
+// A tile: the thing on a page of its own, and its name under it.
+// Pointed at, the page steps back and View comes forward.
 function Tile({ each }: { each: Card }) {
   const { href, name } = each
-  const [awake, setAwake] = useState(false)
-  const Icon = navIcons[href]
+  const [ref, near] = useNear()
   return (
-    <li data-awake={awake || undefined} className="group/tile relative h-44 overflow-hidden rounded-xl bg-muted" onPointerEnter={(event) => event.pointerType === "mouse" && setAwake(true)} onPointerLeave={() => setAwake(false)}>
-      {Icon && <Icon className="absolute top-4 left-4 size-5 text-muted-foreground transition-opacity duration-quick ease-even group-data-awake/tile:opacity-0" />}
-      {awake && (
-        <div inert className="absolute inset-0 animate-in duration-quick fade-in-0">
-          <Picture {...each} />
-        </div>
-      )}
-      <p className="absolute inset-x-4 bottom-4 truncate site-sm font-strong transition-opacity duration-quick ease-even group-data-awake/tile:opacity-0">{name}</p>
-      <Link href={href} aria-label={name} className={cn("absolute inset-0 rounded-[inherit] -outline-offset-2", focus)} />
+    <li className="group/tile relative">
+      <div ref={ref} aria-hidden="true" inert className="relative aspect-264/317 rounded-md bg-foreground/6 transition-opacity duration-quick ease-even group-hover/tile:opacity-60">
+        <div className={cn("absolute inset-x-[14%] inset-y-[11.7%] overflow-hidden rounded-md border border-foreground/6 bg-background", still.has(each.slug) && "[&_*]:[animation-play-state:paused]")}>{near && <Picture {...each} />}</div>
+      </div>
+      <p className="mt-2.5 flex justify-between gap-2 site-sm">
+        <span className="truncate font-strong">{name}</span>
+        <span aria-hidden="true" className="shrink-0 text-foreground/33 transition-colors duration-quick ease-even group-hover/tile:text-foreground group-has-focus-visible/tile:text-foreground max-sm:hidden">
+          View ↗
+        </span>
+      </p>
+      <Link href={href} aria-label={name} className={cn("absolute inset-0 rounded-md", focus)} />
     </li>
   )
 }
@@ -64,7 +86,8 @@ function Line({ href, name }: Card) {
   )
 }
 
-const columns = "grid gap-x-3 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5"
+// By the room the page has, not the window: the list beside it takes some.
+const columns = "grid gap-x-4 @min-[640px]:gap-x-8 @min-[560px]:grid-cols-3 @min-[900px]:grid-cols-4 @min-[1360px]:grid-cols-5 @min-[1700px]:grid-cols-6 @min-[2040px]:grid-cols-7"
 
 // A group's things, as tiles or as rows, in the same columns.
 function Things({ cards, view = "grid", className }: { cards: Card[]; view?: View; className?: string }) {
@@ -77,7 +100,7 @@ function Things({ cards, view = "grid", className }: { cards: Card[]; view?: Vie
       </ul>
     )
   return (
-    <ul className={cn(columns, "grid-cols-2 gap-y-3", className)}>
+    <ul className={cn(columns, "grid-cols-2 gap-y-6", className)}>
       {cards.map((each) => (
         <Tile key={each.href} each={each} />
       ))}
@@ -124,15 +147,18 @@ function ViewTools({ view, onView }: { view: View; onView: (view: View) => void 
   )
 }
 
-// A page of groups, each of them open or folded. The first heading stands
-// level with the list's first row. A phone's bar has no room for the page's
-// name, so there it stands at the head, unless the page is the Catalogue.
+// Every overview stands in the same place: 46 in from the list, 36 under the bar.
+const page = "@container relative mx-auto -mt-11 max-w-529 lg:-mt-7.75 lg:px-3.5 2xl:-mt-11.75"
+
+// A page of groups, each of them open or folded. A phone's bar has no room for
+// the page's name, so there it stands at the head, unless the page is the
+// Catalogue.
 function Overview({ title, groups, previous, next }: { title: string; groups: { name: string; href: string; cards: Card[] }[]; previous?: Neighbour; next?: Neighbour }) {
   const [view, setView] = useView()
   const [shut, setShut] = useState<string[]>([])
   const none = shut.length === groups.length
   return (
-    <div className="relative mx-auto -mt-11 max-w-376 2xl:-mt-15">
+    <div className={page}>
       <h1 className={title === "Catalogue" ? "sr-only" : "mb-6 site-md font-strong lg:sr-only"}>{title}</h1>
       <Tools>
         <Tool label={none ? "Open all" : "Close all"} onClick={() => setShut(none ? [] : groups.map(({ name }) => name))}>
@@ -165,12 +191,11 @@ function Overview({ title, groups, previous, next }: { title: string; groups: { 
   )
 }
 
-// A page of one group: its tiles, level with the list's first row, and what
-// comes under them.
+// A page of one group: its tiles, and what comes under them.
 function GroupPage({ title, cards, previous, next, children }: { title: string; cards: Card[]; previous?: Neighbour; next?: Neighbour; children?: ReactNode }) {
   const [view, setView] = useView()
   return (
-    <div className="relative mx-auto -mt-11 max-w-376 lg:-mt-12 2xl:-mt-16">
+    <div className={page}>
       <h1 className="mb-4 site-md font-strong lg:sr-only">{title}</h1>
       <Tools>
         <ViewTools view={view} onView={setView} />

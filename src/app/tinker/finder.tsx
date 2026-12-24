@@ -4,13 +4,12 @@ import { lazy, Suspense, useMemo, useState } from "react"
 import { cn } from "cn"
 
 import { focus } from "@/app/system/example"
-import { Fold, row, rowIcon } from "@/app/system/frame"
-import { navIcons } from "@/app/system/nav-icons"
+import { row } from "@/app/system/frame"
 import type { Place, Thing } from "@/app/system/places"
 import type { CatalogueRow } from "@/catalogue"
 import { alike } from "@/catalogue/alike"
 import { combinations } from "@/catalogue/combinations"
-import { SearchIcon, TrashIcon } from "@/components/icons"
+import { ChevronDownIcon, ChevronUpIcon, SearchIcon, TrashIcon } from "@/components/icons"
 import { resolve } from "../../../packages/cli/bin/resolve.mjs"
 
 import type { Saved } from "./model"
@@ -85,7 +84,6 @@ function Choice({ thing, when, onPick }: Option & { onPick: (use: string) => voi
 }
 
 function Line({ thing, onPick, onPeek }: { thing: Thing; onPick: (use: string) => void; onPeek: (peek: Peek | null) => void }) {
-  const Icon = navIcons[thing.href]
   return (
     <li>
       <button
@@ -95,7 +93,6 @@ function Line({ thing, onPick, onPeek }: { thing: Thing; onPick: (use: string) =
         onPointerLeave={() => onPeek(null)}
         className={row}
       >
-        {Icon && <Icon className={cn("size-4 shrink-0", rowIcon)} />}
         <span className="truncate">{thing.name}</span>
       </button>
     </li>
@@ -103,6 +100,21 @@ function Line({ thing, onPick, onPeek }: { thing: Thing; onPick: (use: string) =
 }
 
 type Peek = { thing: Thing; top: number }
+
+function Fold({ name, open, onFold }: { name: string; open: boolean; onFold: () => void }) {
+  const Chevron = open ? ChevronUpIcon : ChevronDownIcon
+  return (
+    <button
+      type="button"
+      aria-expanded={open}
+      aria-label={name}
+      onClick={onFold}
+      className={cn("absolute top-0 right-0 flex h-full w-11 items-center justify-end rounded-md text-quiet-foreground transition-colors duration-quick ease-even hover:text-foreground lg:w-7", focus)}
+    >
+      <Chevron className="size-3" />
+    </button>
+  )
+}
 
 function Group({ name, open, onOpen, children }: { name: string; open: boolean; onOpen: () => void; children: React.ReactNode }) {
   return (
@@ -113,7 +125,7 @@ function Group({ name, open, onOpen, children }: { name: string; open: boolean; 
         </button>
         <Fold name={`${name}, contents`} open={open} onFold={onOpen} />
       </div>
-      {open && <ul className="mt-0.5 mb-2 flex flex-col gap-0.5">{children}</ul>}
+      {open && <ul className="mb-2 pl-4">{children}</ul>}
     </li>
   )
 }
@@ -134,16 +146,16 @@ function Shelf({ groups, rows, saved, onPick, onSaved, onForget }: { groups: Pla
   }
   return (
     <>
-      <div className="px-5 pt-4 pb-3 max-lg:px-4">
+      <div className="px-4 pt-4 pb-3 lg:pr-(--size-site-side-end) lg:pl-(--size-site-side-start)">
         <Ask label="Describe it" value={query} onValue={setQuery} onEnter={() => (options[0] ?? rest[0]) && pick(keyOf(options[0]?.thing ?? rest[0]))} />
       </div>
-      <div className="site-side min-h-0 flex-1 px-5 pb-12 max-lg:px-4">
+      <div className="site-side min-h-0 flex-1 px-4 pb-12 lg:pr-(--size-site-side-end) lg:pl-(--size-site-side-start)">
         {query.trim() ? (
           <div className="flex flex-col gap-1">
             {options.map((option) => (
               <Choice key={option.thing.href} {...option} onPick={pick} />
             ))}
-            <ul className="flex flex-col gap-0.5">
+            <ul>
               {rest.map((thing) => (
                 <Line key={thing.href} thing={thing} onPick={pick} onPeek={setPeek} />
               ))}
@@ -151,7 +163,7 @@ function Shelf({ groups, rows, saved, onPick, onSaved, onForget }: { groups: Pla
             {!options.length && !rest.length && <p className="px-2 py-1.5 site-sm text-muted-foreground">Nothing like that in António.</p>}
           </div>
         ) : (
-          <ul className="flex flex-col gap-0.5">
+          <ul>
             {saved.length > 0 && (
               <Group name="Saved" open={open === "Saved"} onOpen={() => fold("Saved")}>
                 {saved.map((each) => (

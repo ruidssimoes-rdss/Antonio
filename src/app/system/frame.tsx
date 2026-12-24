@@ -7,14 +7,13 @@ import { cn } from "cn"
 
 import { PageTransition } from "@/app/page-transition"
 import { AntonioMark } from "@/components/antonio-mark"
-import { ChevronDownIcon, ChevronRightIcon, ChevronUpIcon, CloseIcon, MenuIcon, SearchIcon } from "@/components/icons"
+import { ChevronRightIcon, CloseIcon, MenuIcon, SearchIcon } from "@/components/icons"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import type { CatalogueRow } from "@/catalogue"
 
 import { SearchContext } from "./context"
 import { focus, iconButton } from "./example"
-import { navIcons } from "./nav-icons"
 import type { Place, Thing } from "./places"
 import { SearchPanel, useSearchKey } from "./search"
 import { Tip } from "./tip"
@@ -23,120 +22,100 @@ import { Tip } from "./tip"
 // the top with where you are, and the page beside them.
 
 type Row = { href: string; name: string; things?: Thing[] }
-type Group = { href: string; name: string; rows: Row[] }
+// count: how many pieces or screens a group of the Catalogue holds.
+type Group = { href: string; name: string; rows: Row[]; count?: number }
+type Totals = { pieces: number; packs: number; version: string }
 
 function groupsOf(places: Place[]): Group[] {
   return [
     { href: "/foundations", name: "Foundations", rows: places.filter(({ section }) => section === "foundations") },
-    ...places.filter(({ section }) => section === "catalogue").map(({ href, name, things }) => ({ href, name, rows: things })),
+    ...places.filter(({ section }) => section === "catalogue").map(({ href, name, things }) => ({ href, name, rows: things, count: things.length })),
     ...places.filter(({ name }) => name === "Patterns" || name === "Packs").map(({ href, name, things }) => ({ href, name, rows: things })),
   ]
 }
 
+// A row of the list: its name alone, level with the brand over it. It lights
+// under the pointer and on the page it opens.
 const row = cn(
-  "group/row flex w-full items-center gap-1.5 rounded-md px-2.5 py-2 text-left site-md font-strong text-muted-foreground transition-colors duration-quick ease-even hover:bg-muted hover:text-foreground aria-[current]:bg-muted aria-[current]:text-foreground lg:px-2 lg:py-1.5 lg:site-sm",
+  "flex min-h-11 w-full items-center justify-between gap-3 rounded-md text-left site-md text-muted-foreground transition-colors duration-quick ease-even hover:text-foreground aria-[current]:font-strong aria-[current]:text-foreground lg:min-h-7 lg:site-sm",
   focus
 )
 
 // Where a row starts: under the name of the row it belongs to.
-const inset = ["", "pl-8.5 lg:pl-7.5", "pl-14.5 lg:pl-13"]
+const inset = ["", "pl-4", "pl-8"]
 
-// A row's icon takes the name's colour on hover and on the current page.
-const rowIcon =
-  "text-quiet-foreground transition-colors duration-quick ease-even group-hover/row:text-foreground group-aria-[current]/row:text-foreground"
+type Go = { pathname: string; onGo?: () => void }
 
-function Item({ href, name, pathname, onGo, level = 0 }: { href: string; name: string; pathname: string; onGo?: () => void; level?: 0 | 1 | 2 }) {
-  const Icon = navIcons[href]
+function Item({ href, name, count, pathname, onGo, level = 0 }: { href: string; name: string; count?: number; level?: 0 | 1 | 2 } & Go) {
   return (
-    <li>
-      <Link href={href} onClick={onGo} aria-current={pathname === href ? "page" : undefined} className={cn(row, inset[level])}>
-        {Icon && <Icon className={cn("size-4 shrink-0", rowIcon)} />}
-        <span className="truncate">{name}</span>
-      </Link>
-    </li>
-  )
-}
-
-// Open or folded. It opens by itself when the page moves into it, from Search
-// or the next page.
-function useFold(here: boolean, start: boolean) {
-  const [open, setOpen] = useState(start)
-  const [was, setWas] = useState(here)
-  if (was !== here) {
-    setWas(here)
-    if (here) setOpen(true)
-  }
-  return [open, setOpen] as const
-}
-
-function Fold({ name, open, onFold, className }: { name: string; open: boolean; onFold: () => void; className?: string }) {
-  const Chevron = open ? ChevronUpIcon : ChevronDownIcon
-  return (
-    <button
-      type="button"
-      aria-expanded={open}
-      aria-label={name}
-      onClick={onFold}
-      className={cn("absolute top-1/2 right-0 flex h-full min-h-6 w-11 -translate-y-1/2 items-center justify-center rounded-md text-quiet-foreground transition-colors duration-quick ease-even hover:text-foreground lg:w-7", focus, className)}
-    >
-      <Chevron className="size-3" />
-    </button>
-  )
-}
-
-// A row that opens onto more rows, and those rows. Its name opens its page and
-// what is in it; on that page it folds it again. The arrow only folds.
-function Branch({ href, name, pathname, onGo, level = 0, open, onOpen, children }: { href: string; name: string; pathname: string; onGo?: () => void; level?: 0 | 1; open: boolean; onOpen: (open: boolean) => void; children: ReactNode }) {
-  const at = pathname === href
-  const Icon = navIcons[href]
-  return (
-    <li>
-      <div className="relative">
-        <Link
-          href={href}
-          onClick={() => {
-            onOpen(at ? !open : true)
-            onGo?.()
-          }}
-          aria-current={at ? "page" : undefined}
-          className={cn(row, inset[level], "pr-11 lg:pr-8")}
-        >
-          {Icon && <Icon className={cn("size-4 shrink-0", rowIcon)} />}
-          <span className="truncate">{name}</span>
-        </Link>
-        <Fold name={`${name}, contents`} open={open} onFold={() => onOpen(!open)} />
-      </div>
-      {open && <ul className="mt-0.5 flex flex-col gap-0.5">{children}</ul>}
-    </li>
+    <Link href={href} onClick={onGo} aria-current={pathname === href ? "page" : undefined} className={cn(row, inset[level])}>
+      <span className="truncate">{name}</span>
+      {count !== undefined && <span className="font-mono text-xs/5 font-normal text-muted-foreground">{count}</span>}
+    </Link>
   )
 }
 
 const holds = (row: Row, pathname: string) => row.href === pathname || !!row.things?.some(({ href }) => href === pathname)
+const inside = (group: Group, pathname: string) => group.href === pathname || group.rows.some((each) => holds(each, pathname))
 
-// A part of Foundations, with its own pages in it.
-function Part({ pathname, onGo, ...part }: Row & { things: Thing[]; pathname: string; onGo?: () => void }) {
-  const here = holds(part, pathname)
-  const [open, setOpen] = useFold(here, here)
+// A row, and under it what it holds while the page is somewhere in it.
+function Branch({ href, name, count, open, level = 0, children, ...go }: { href: string; name: string; count?: number; open: boolean; level?: 0 | 1; children: ReactNode } & Go) {
   return (
-    <Branch href={part.href} name={part.name} pathname={pathname} onGo={onGo} level={1} open={open} onOpen={setOpen}>
-      {part.things.map((thing) => (
-        <Item key={thing.href} href={thing.href} name={thing.name} pathname={pathname} onGo={onGo} level={2} />
-      ))}
+    <li>
+      <Item href={href} name={name} count={count} level={level} {...go} />
+      {open && <ul>{children}</ul>}
+    </li>
+  )
+}
+
+function Rows({ group: { href, name, rows, count }, pathname, onGo }: { group: Group } & Go) {
+  const go = { pathname, onGo }
+  return (
+    <Branch href={href} name={name} count={count} open={inside({ href, name, rows }, pathname)} {...go}>
+      {rows.map((each) =>
+        each.things ? (
+          <Branch key={each.href} href={each.href} name={each.name} level={1} open={holds(each, pathname)} {...go}>
+            {each.things.map((thing) => (
+              <li key={thing.href}>
+                <Item href={thing.href} name={thing.name} level={2} {...go} />
+              </li>
+            ))}
+          </Branch>
+        ) : (
+          <li key={each.href}>
+            <Item href={each.href} name={each.name} level={1} {...go} />
+          </li>
+        )
+      )}
     </Branch>
   )
 }
 
-function Lists({ heads, groups, pathname, onGo, className }: { heads: Thing[]; groups: Group[]; pathname: string; onGo?: () => void; className?: string }) {
+const numbers = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+
+// What António is, over the list.
+function Intro({ packs }: { packs: number }) {
+  return (
+    <div className="flex flex-col gap-3.5 pt-14 pb-9 site-sm leading-5.25 max-lg:hidden">
+      <p>A component library with every piece, its code, the foundations and the motion.</p>
+      <p className="text-muted-foreground">
+        Day and Night.
+        <br />
+        Base plus {numbers[packs - 1] ?? packs - 1} packs.
+        <br />
+        Works with agents.
+      </p>
+      <p className="font-strong">
+        <Link href="/get-started" className={cn("-my-0.5 inline-block rounded-sm py-0.5", focus)}>
+          Get started with one command.
+        </Link>
+      </p>
+    </div>
+  )
+}
+
+function Lists({ heads, groups, pathname, onGo, className, children }: { heads: Thing[]; groups: Group[]; className?: string; children?: ReactNode } & Go) {
   const box = useRef<HTMLElement>(null)
-  // One group is open at a time: the one the page is in, or the one last
-  // opened. On a page in no group they are all closed.
-  const home = groups.find((group) => group.href === pathname || group.rows.some((each) => holds(each, pathname)))?.href ?? null
-  const [open, setOpen] = useState(home)
-  const [was, setWas] = useState(home)
-  if (was !== home) {
-    setWas(home)
-    setOpen(home)
-  }
   // The page on screen is in view in the list.
   useEffect(() => {
     const list = box.current
@@ -145,16 +124,25 @@ function Lists({ heads, groups, pathname, onGo, className }: { heads: Thing[]; g
     const top = current.offsetTop
     if (top < list.scrollTop || top > list.scrollTop + list.clientHeight - 80) list.scrollTop = top - list.clientHeight / 2
   }, [pathname])
+  const go = { pathname, onGo }
+  // Patterns and Packs stand apart, after the pieces and the screens.
+  const first = groups.findIndex(({ count, href }) => count === undefined && href !== "/foundations")
   return (
     <nav ref={box} aria-label="António" className={cn("relative min-h-0 flex-1 site-side", className)}>
-      <ul className="flex flex-col gap-0.5">
+      {children}
+      <ul>
         {heads.map((thing) => (
-          <Item key={thing.href} href={thing.href} name={thing.name} pathname={pathname} onGo={onGo} />
+          <li key={thing.href}>
+            <Item href={thing.href} name={thing.name} {...go} />
+          </li>
         ))}
-        {groups.map(({ href, name, rows }) => (
-          <Branch key={href} href={href} name={name} pathname={pathname} onGo={onGo} open={open === href} onOpen={(next) => setOpen(next ? href : null)}>
-            {rows.map((each) => (each.things ? <Part key={each.href} {...each} things={each.things} pathname={pathname} onGo={onGo} /> : <Item key={each.href} href={each.href} name={each.name} pathname={pathname} onGo={onGo} level={1} />))}
-          </Branch>
+        {groups.slice(0, first).map((group) => (
+          <Rows key={group.href} group={group} {...go} />
+        ))}
+      </ul>
+      <ul className="mt-5">
+        {groups.slice(first).map((group) => (
+          <Rows key={group.href} group={group} {...go} />
         ))}
       </ul>
     </nav>
@@ -188,17 +176,19 @@ function trailOf(heads: Thing[], groups: Group[], pathname: string): { href: str
   return [catalogue]
 }
 
-function Frame({ heads, places, overviews, rows, children }: { heads: Thing[]; places: Place[]; overviews: Thing[]; rows: CatalogueRow[]; children: ReactNode }) {
+function Frame({ heads, places, overviews, rows, totals, children }: { heads: Thing[]; places: Place[]; overviews: Thing[]; rows: CatalogueRow[]; totals: Totals; children: ReactNode }) {
   const pathname = usePathname()
   const [searching, setSearching] = useState(false)
   const [menu, setMenu] = useState(false)
   useSearchKey(setSearching)
   const groups = groupsOf(places)
   const trail = trailOf(heads, groups, pathname)
+  // Reached from the Catalogue and Search, and not in the list.
+  const listed = { heads: heads.filter(({ href }) => href !== "/tinker"), groups: groups.filter(({ href }) => href !== "/catalogue/combinations") }
   return (
     <div className="flex min-h-dvh flex-col bg-background">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-(--size-site-side) flex-col border-r border-border bg-background pt-4 lg:flex">
-        <div className="flex h-7 shrink-0 items-center justify-between px-5">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-(--size-site-side) flex-col border-r border-border bg-background pt-4.5 lg:flex">
+        <div className="flex h-7 shrink-0 items-center justify-between pr-(--size-site-side-end) pl-(--size-site-side-start)">
           <Brand />
           <Tip label="Search">
             <button type="button" aria-label="Search" data-search-trigger="" className={iconButton} onClick={() => setSearching(true)}>
@@ -207,7 +197,20 @@ function Frame({ heads, places, overviews, rows, children }: { heads: Thing[]; p
           </Tip>
         </div>
         {/* Tinker puts its own list here: what can be clicked onto its page. */}
-        {pathname === "/tinker" ? <div id="site-list" className="mt-2 flex min-h-0 flex-1 flex-col" /> : <Lists heads={heads} groups={groups} pathname={pathname} className="mt-2 px-5 pt-6 pb-12" />}
+        {pathname === "/tinker" ? <div id="site-list" className="mt-2 flex min-h-0 flex-1 flex-col" /> : (
+          <>
+            <Lists {...listed} pathname={pathname} className="pr-(--size-site-side-end) pb-6 pl-(--size-site-side-start)">
+              <Intro packs={totals.packs} />
+            </Lists>
+            <p className="shrink-0 pr-(--size-site-side-end) pb-8 pl-(--size-site-side-start) site-xs text-muted-foreground">
+              {totals.pieces} pieces, {totals.packs} packs
+              <br />
+              Version {totals.version}
+              <br />
+              MIT licence
+            </p>
+          </>
+        )}
       </aside>
       <header data-site-header="" className="fixed inset-x-0 top-0 z-30 flex h-16.25 items-center justify-between border-b border-border bg-background pr-3 pl-4 lg:left-(--size-site-side) lg:h-14.25 lg:px-5">
         <div className="lg:hidden">
@@ -221,7 +224,7 @@ function Frame({ heads, places, overviews, rows, children }: { heads: Thing[]; p
                   <Link
                     href={href}
                     aria-current={href === pathname ? "page" : undefined}
-                    className={cn("rounded-md p-1 site-sm font-strong text-muted-foreground transition-colors duration-quick ease-even hover:bg-muted aria-[current]:bg-muted aria-[current]:text-foreground", focus)}
+                    className={cn("rounded-md p-1 site-sm font-strong text-muted-foreground transition-colors duration-quick ease-even hover:text-foreground aria-[current]:text-foreground", focus)}
                   >
                     <span className="px-1">{name}</span>
                   </Link>
@@ -232,7 +235,7 @@ function Frame({ heads, places, overviews, rows, children }: { heads: Thing[]; p
         <div className="flex items-center gap-0.5 max-lg:hidden">
           {/* A page puts its own tools here (tools.tsx). */}
           <div id="site-tools" className="flex items-center gap-0.5" />
-          <ThemeToggle className="text-quiet-foreground" />
+          <ThemeToggle className="text-muted-foreground [&_svg]:size-4" />
         </div>
         <Sheet open={menu} onOpenChange={setMenu}>
           <SheetTrigger className={cn("inline-flex size-11 items-center justify-center rounded-md text-muted-foreground lg:hidden [&_svg]:size-6", focus)} aria-label="Menu">
@@ -263,7 +266,7 @@ function Frame({ heads, places, overviews, rows, children }: { heads: Thing[]; p
                 Search
               </button>
             </div>
-            <Lists heads={heads} groups={groups} pathname={pathname} onGo={() => setMenu(false)} className="px-4 pb-12" />
+            <Lists {...listed} pathname={pathname} onGo={() => setMenu(false)} className="px-4 pb-12" />
           </SheetContent>
         </Sheet>
       </header>
@@ -281,4 +284,5 @@ function Frame({ heads, places, overviews, rows, children }: { heads: Thing[]; p
   )
 }
 
-export { Fold, Frame, row, rowIcon }
+export { Frame, row }
+export type { Totals }
