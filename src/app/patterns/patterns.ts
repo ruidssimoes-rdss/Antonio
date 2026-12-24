@@ -30,8 +30,8 @@ const rules: Rule[] = [
   {
     number: 2,
     title: "One primary action, at most two others",
-    rule: "The top row holds one primary action and at most two secondary ones; the rest go in More. Destructive actions always go in More.",
-    check: "1 primary, 2 secondary at most, 0 destructive actions outside More.",
+    rule: "The top row holds one primary action and at most two secondary ones; the rest go in More. Destructive actions always go in More. That primary action is the one filled button in the whole view: a button in a row, a card or a section is quieter.",
+    check: "1 primary, 2 secondary at most, 0 destructive actions outside More; 1 filled button in view.",
   },
   {
     number: 3,
@@ -54,7 +54,7 @@ const rules: Rule[] = [
   {
     number: 6,
     title: "One colour column per table",
-    rule: "A table has one column of status colour at most: the one people act on. Other states read as plain text in the quiet grey, or in Badge's neutral tone. Amber and red are kept for what needs action now, and nothing else on the screen uses them.",
+    rule: "A table has one column of status colour at most: the one people act on. Other states read as plain text in the quiet grey, or in Badge's neutral tone. Amber and red are kept for what needs action now, and nothing else on the screen uses them. Outside a table it is the same: a Badge marks what someone has to notice, never the usual case.",
     check: "1 status colour column at most; amber and red only on what needs action now.",
   },
   {
@@ -66,7 +66,7 @@ const rules: Rule[] = [
   {
     number: 8,
     title: "Columns fit the panel",
-    rule: "Order the columns by priority: who or what the row is, the figure the job is about, the one status, then the rest. Money and the job's figure are never hidden. Show seven columns at most and keep the rest under Columns (`defaultHidden`). When people bring them back, the first column stays pinned while the rest scroll (`pinFirst`), with an edge that shows there is more. When a document opens in the aside, the table narrows to who the row is and the job's figure (`focusColumns`). The aside is App Shell's panel docked to the right of the content, 360px wide by default.",
+    rule: "Order the columns by priority: who or what the row is, the figure the job is about, the one status, then the rest. Money and the job's figure are never hidden. Show seven columns at most and keep the rest under Columns (`defaultHidden`). When people bring them back, the first column stays pinned while the rest scroll (`pinFirst`), with an edge that shows there is more. When a document opens in the aside, the table narrows to who the row is and the job's figure (`focusColumns`). The aside is App Shell's panel docked to the right of the content, 360px wide by default. A row that opens something opens from anywhere on it (`onRowClick`), not from a View button at its end.",
     check: "At 1440px with the aside closed: 7 columns at most and no sideways scroll. With every column shown: the first column stays in view. When the screen opens a document in the aside: 2 columns remain.",
   },
   {
@@ -121,6 +121,7 @@ const checklist: string[] = [
   "Lay every page out on one skeleton: the top row on every page, no title in the panel, only buttons in the top row, one gutter, sections 40px apart (rule 13).",
   "Stick to the limits: 1 primary action and 2 others, 2 bands before the content, 4 metrics, 1 colour column, 7 columns, and 1 group open past 50 rows (rules 2 to 9).",
   "Build it twice: test with worst-case data, phone width, and Day and Night (rule 12), then check every rule on this page.",
+  "Cut once more before showing it: take out every line, box and number nobody would miss (rules 5 and 29).",
 ]
 
 type WorkedScreen = {

@@ -142,7 +142,7 @@ The ${rules.length} composition rules, each with a check that passes or fails, l
 
 ## Taste
 
-The rules above keep a screen from carrying too much. These ${tasteRules.length} keep it from looking assembled: how type, surfaces and space are set on every screen, and how a small site is composed. The pieces already hold the right sizes, colours and surfaces; most of these rules are about not overriding them. Check every one before you call a screen or a page done.
+The rules above keep a screen from carrying too much. These ${tasteRules.length} keep it from looking assembled: how type, surfaces and space are set on every screen, how a small site is composed, and what a screen says and does when it is used. The pieces already hold the right sizes, colours and surfaces; most of these rules are about not overriding them. Check every one before you call a screen or a page done.
 
 ${tasteMarkdown(3)}
 

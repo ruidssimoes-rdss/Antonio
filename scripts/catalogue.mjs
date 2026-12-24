@@ -511,7 +511,7 @@ const tasteBlock = [
   "<!-- taste:start (written by scripts/catalogue.mjs from src/app/patterns/taste.ts) -->",
   "## Taste",
   "",
-  `The composition rules keep a screen from carrying too much. These ${tasteRules.length} keep it from looking assembled: how type, surfaces and space are set on every screen, and how a small site is composed. The pieces already hold the right sizes, colours and surfaces, so most of these rules are about not overriding them. Read them before you build, and check every one before you call a screen or a page done.`,
+  `The composition rules keep a screen from carrying too much. These ${tasteRules.length} keep it from looking assembled: how type, surfaces and space are set on every screen, how a small site is composed, and what a screen says and does when it is used. The pieces already hold the right sizes, colours and surfaces, so most of these rules are about not overriding them. Read them before you build, and check every one before you call a screen or a page done.`,
   "",
   tasteMarkdown(3),
   "<!-- taste:end -->",
