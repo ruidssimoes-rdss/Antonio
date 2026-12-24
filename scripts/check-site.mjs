@@ -35,7 +35,7 @@
 //      open until it is asked for.
 // And, at 1440, what the site's frame does:
 //   - the list, the bar and the page start in the same place on every kind of
-//     page, and every row of the list has its icon;
+//     page, and the list opens only what the page is in;
 //   - the list and the bar read at 4.5:1 in Day and Night (axe
 //     color-contrast);
 //   - the Icons page shows every icon in icons/;
@@ -357,8 +357,7 @@ async function frameChecks() {
     return response?.status()
   }
 
-  // The list, the bar and the page start in one place on every page, and
-  // every row of the list has its icon.
+  // The list, the bar and the page start in one place on every page.
   const place = () =>
     page.evaluate(() =>
       ["aside", "[data-site-header]", "[data-page-content]"]
@@ -372,36 +371,31 @@ async function frameChecks() {
     const found = await place()
     first ??= found
     if (found !== first) problems.push(`${path}: the frame sits at ${found}, not ${first}`)
-    const bare = await page.evaluate(() => [...document.querySelectorAll("aside nav li a")].filter((el) => !el.firstElementChild?.matches("svg")).map((el) => el.textContent.trim()))
-    if (bare.length) problems.push(`${path}: rows of the list with no icon: ${bare.join(", ")}`)
   }
 
   // Every heading of the list has its own page, a card for each thing in it.
   await open("/catalogue")
-  // The groups are closed until asked for, and one is open at a time.
-  const headed = () => page.evaluate(() => [...document.querySelectorAll("aside nav a")].filter((el) => el.parentElement.querySelector("button")).map((el) => el.getAttribute("href")))
-  const openFolds = () => page.locator("aside nav button[aria-expanded=true]").count()
-  if (await openFolds()) problems.push("/catalogue: a group of the list is open before it is asked for")
+  // The list opens only what the page is in, one branch at a time.
+  const branches = () => page.locator("aside nav > ul > li > ul").count()
+  if (await branches()) problems.push("/catalogue: a group of the list is open on a page in no group")
+  const headed = () => page.evaluate(() => [...document.querySelectorAll("aside nav > ul > li > a, aside nav > ul > li > ul > li > a")].map((el) => el.getAttribute("href")).filter((href) => /^\/(catalogue\/|foundations|motion$|patterns$|packs$)/.test(href)))
   const headings = await headed()
-  for (const href of [...headings]) {
-    await page.locator(`aside nav div:has(> a[href="${href}"]) > button`).click()
-    if ((await openFolds()) !== 1) problems.push(`${href}: opening it in the list leaves another open`)
-    for (const inner of await headed()) if (!headings.includes(inner)) headings.push(inner)
-    const { pathname } = new URL((await fetch(`${base}${href}`)).url)
-    if (pathname !== href) problems.push(`${href}: its heading opens ${pathname} instead`)
-  }
-  if (headings.length < 20) problems.push(`the list has ${headings.length} headings with a page of their own`)
   for (const path of headings) {
     await open(path)
-    const cards = await page.locator("[data-page-content] ul > li a").count()
-    if (!cards) problems.push(`${path} is a heading of the list with no cards on its page`)
+    const { pathname } = new URL(page.url())
+    if (pathname !== path) problems.push(`${path}: its heading opens ${pathname} instead`)
+    if ((await branches()) !== 1) problems.push(`${path}: the list has ${await branches()} groups open on its page, not 1`)
+    if (!(await page.locator("[data-page-content] ul > li a").count())) problems.push(`${path} is a heading of the list with no cards on its page`)
+    if (path === "/foundations") for (const inner of await headed()) if (!headings.includes(inner)) headings.push(inner)
   }
-  // The name opens it, and on its own page folds the list.
-  await open("/catalogue")
-  await page.locator('aside nav button[aria-label="Foundations, contents"]').click()
+  if (headings.length < 20) problems.push(`the list has ${headings.length} headings with a page of their own`)
+  // A name opens its page, and what is in it under its row.
+  await open("/foundations")
   await page.locator('aside nav a[href="/foundations/colour"]').click()
   await page.waitForURL(/\/foundations\/colour$/)
   await page.locator('aside nav a[href="/foundations/colour/surfaces"]').waitFor({ timeout: 3000 }).catch(() => problems.push("Colour opens its page but not its list"))
+  // Out of the list, and still a page.
+  for (const path of ["/tinker", "/catalogue/combinations"]) if ((await open(path)) !== 200) problems.push(`${path} does not answer`)
 
   // The Icons page shows every icon António draws, and nothing else.
   await open("/foundations/icons/set")

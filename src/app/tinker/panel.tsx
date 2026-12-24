@@ -5,7 +5,7 @@ import { useMemo, useState, type ReactNode } from "react"
 import { cn } from "cn"
 
 import { focus } from "@/app/system/example"
-import { row as listRow, rowIcon } from "@/app/system/frame"
+import { row as listRow } from "@/app/system/frame"
 import { navIcons } from "@/app/system/nav-icons"
 import type { Thing } from "@/app/system/places"
 import { Tool } from "@/app/system/tools"
@@ -242,7 +242,7 @@ function Outline({ rows, things, broken, onChoose, level = 0 }: { rows: Node[][]
               return (
           <li key={node.id}>
             <button type="button" onClick={() => onChoose(node.id)} style={{ paddingInlineStart: 8 + level * 20 }} className={listRow}>
-              {thing && <ThingIcon href={thing.href} className={cn("size-4 shrink-0", rowIcon)} />}
+              {thing && <ThingIcon href={thing.href} className="size-4 shrink-0 text-quiet-foreground" />}
               <span className="flex-1 truncate">{thing?.name}</span>
               {broken.some(({ id }) => id === node.id) && <TriangleAlertIcon aria-label="Breaks a rule" className="size-4 shrink-0 text-warning-ink" />}
               {node.off && (

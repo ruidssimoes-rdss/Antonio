@@ -36,7 +36,19 @@
 /* The frame's own type: size and line together, one step per job. */
 @theme inline static {
   --font-weight-strong: 500;
-  --size-site-side: 248px;
+  --size-site-side: 380px;
+  --size-site-side-start: 48px;
+  --size-site-side-end: 40px;
+}
+/* A narrower window takes the room from the list first. */
+@layer base {
+  @media (width < 80rem) {
+    :root {
+      --size-site-side: 280px;
+      --size-site-side-start: 24px;
+      --size-site-side-end: 20px;
+    }
+  }
 }
 @utility site-xs {
   font-size: 12px;

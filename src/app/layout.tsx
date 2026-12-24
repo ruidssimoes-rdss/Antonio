@@ -3,10 +3,11 @@ import { Geist_Mono } from "next/font/google"
 import localFont from "next/font/local"
 import { ThemeProvider } from "next-themes"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import { isLive, items, row } from "@/catalogue"
+import { built, isLive, items, packs, row } from "@/catalogue"
 import { PageNavMark } from "@/app/page-transition"
 import { SiteFrame } from "@/app/site-shell"
 import { heads, overviews, places } from "@/app/system/places"
+import { version } from "../../package.json"
 import "./globals.css"
 
 // Inter served from the site itself: the variable Latin file keeps its
@@ -32,6 +33,8 @@ export const metadata: Metadata = {
 
 // Search: every live item (the rules too), slim.
 const searchRows = items.filter(isLive).map(row)
+// What the foot of the list says.
+const totals = { pieces: built.length, packs: packs.length, version }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -50,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           <TooltipProvider>
             <PageNavMark />
-            <SiteFrame heads={heads} places={places} overviews={overviews} search={searchRows}>
+            <SiteFrame heads={heads} places={places} overviews={overviews} search={searchRows} totals={totals}>
               {children}
             </SiteFrame>
           </TooltipProvider>

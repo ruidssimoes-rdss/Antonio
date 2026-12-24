@@ -25,7 +25,7 @@ function Tools({ children }: { children: ReactNode }) {
 function Tool({ label, pressed, onClick, children }: { label: string; pressed?: boolean; onClick: () => void; children: ReactNode }) {
   return (
     <Tip label={label}>
-      <button type="button" aria-label={label} aria-pressed={pressed} onClick={onClick} className={cn(iconButton, "aria-pressed:bg-muted aria-pressed:text-foreground max-lg:size-11 max-lg:[&_svg]:size-5")}>
+      <button type="button" aria-label={label} aria-pressed={pressed} onClick={onClick} className={cn(iconButton, "text-muted-foreground hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground max-lg:size-11 max-lg:[&_svg]:size-5")}>
         {children}
       </button>
     </Tip>
