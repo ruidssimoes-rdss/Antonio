@@ -146,10 +146,10 @@ function Shelf({ groups, rows, saved, onPick, onSaved, onForget }: { groups: Pla
   }
   return (
     <>
-      <div className="px-4 pt-4 pb-3 lg:pr-(--size-site-side-end) lg:pl-(--size-site-side-start)">
+      <div className="px-4 pt-4 pb-3 lg:pr-(--list-end) lg:pl-(--list-start)">
         <Ask label="Describe it" value={query} onValue={setQuery} onEnter={() => (options[0] ?? rest[0]) && pick(keyOf(options[0]?.thing ?? rest[0]))} />
       </div>
-      <div className="site-side min-h-0 flex-1 px-4 pb-12 lg:pr-(--size-site-side-end) lg:pl-(--size-site-side-start)">
+      <div className="site-side min-h-0 flex-1 px-4 pb-12 lg:pr-(--list-end) lg:pl-(--list-start)">
         {query.trim() ? (
           <div className="flex flex-col gap-1">
             {options.map((option) => (
@@ -189,7 +189,7 @@ function Shelf({ groups, rows, saved, onPick, onSaved, onForget }: { groups: Pla
         )}
       </div>
       {peek && (
-        <div aria-hidden="true" inert style={{ top: `clamp(72px, ${peek.top - 56}px, calc(100dvh - 176px))` }} className="fixed left-(--size-site-side) z-50 ml-2 h-40 w-64 overflow-hidden rounded-xl bg-popover shadow-paper duration-quick animate-in fade-in-0 max-lg:hidden">
+        <div aria-hidden="true" inert style={{ top: `clamp(72px, ${peek.top - 56}px, calc(100dvh - 176px))` }} className="fixed left-(--list-side) z-50 ml-2 h-40 w-64 overflow-hidden rounded-xl bg-popover shadow-paper duration-quick animate-in fade-in-0 max-lg:hidden">
           <Suspense>
             <Picture key={peek.thing.href} {...peek.thing} />
           </Suspense>

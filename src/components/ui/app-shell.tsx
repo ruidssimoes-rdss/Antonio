@@ -8,6 +8,7 @@ import {
   ChevronDownIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  ChevronsUpDownIcon,
   ChevronUpIcon,
   CloseIcon,
   MenuIcon,
@@ -93,6 +94,20 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // aside.stepper puts "3 of 14" (quiet, mono) and Previous and Next (ghost
 // icon buttons, chevrons up and down) before Close. Below 1024 the aside is
 // a Sheet, as before.
+// look "list" (added): a quiet list of names down the left, one thin rule, a
+// 57 bar along the top with where you are, and the page beside them on the
+// one background. No icons, fills or cards in the frame: a row is its name
+// and, if it has one, its count; the current page is in ink at 500. The list
+// is 280 wide (list.width "wide": 380 from a 1280 window); groups of rows
+// stand 20 apart; a row's own pages open under it, 16 in, while the page is
+// in it. The account is the last thing in the list, on two lines, its menu
+// above it. The bar holds the trail, then the page's tools (stripActions)
+// and the strip's end. Folded (Cmd+B), the list leaves whole and its button
+// moves to the start of the bar. The right panel, and the aside, are a column
+// with a bar of its own, and the page gives them the room; under 1024 the
+// panel fills the screen. Under 896 (1024 with scroll="page") the bar is the
+// brand and Menu, which opens the list over the whole screen, and the
+// page starts with its name and its tools.
 // Keyboard: a skip link to the main panel comes first; Cmd+B (Ctrl+B) folds
 // the sidebar; Esc closes the takeover, else the right panel, and focus goes
 // back to what opened it. The shell fills its parent: give it a height (the
@@ -102,6 +117,9 @@ type AppShellBrand = {
   name: string
   // An icon, drawn on a Brand Mark.
   logo?: React.ReactNode
+  // List: the logo is a square of its own (a tile, a picture), drawn as given
+  // with no Brand Mark under it.
+  square?: boolean
   // A full mark, drawn as given in place of the logo and the name.
   mark?: React.ReactNode
   detail?: string
@@ -126,14 +144,25 @@ type AppShellNavItem = {
   group?: string
   /** A mark after the row's name (New, Updated). */
   badge?: React.ReactNode
-  /** A section's pages (Strip): the section opens in place to show them, and folded its icon shows them on hover. */
+  /** A section's pages (Strip): the section opens in place to show them, and folded its icon shows them on hover. List: they open under the row while the page is in it, and may hold pages of their own. */
   items?: AppShellNavItem[]
 }
 
 // A row at Strip's sidebar foot: a nav row, or with menu a row opening it above.
 // action puts one icon button at the row's end (a theme switch beside the
 // account), its own Tab stop after the row.
-type AppShellFootRow = AppShellNavItem & { menu?: React.ReactNode; action?: AppShellAction; initials?: string }
+// detail (List) is the second line of the account: a role, a plan, an address.
+type AppShellFootRow = AppShellNavItem & { menu?: React.ReactNode; action?: AppShellAction; initials?: string; detail?: string }
+
+// List: the list's own options. top scrolls with the rows, over them; foot is
+// pinned under them; content stands in for the rows and the foot, on a page
+// whose list is its own. A phone shows none of the three.
+type AppShellList = {
+  width?: "default" | "wide"
+  top?: React.ReactNode
+  foot?: React.ReactNode
+  content?: React.ReactNode
+}
 
 // The docked aside's widths, from the narrowest; 360 is the default.
 const asideWidths = [280, 360, 480, 560] as const
@@ -228,6 +257,9 @@ type AppShellPhoneLayout = {
   // The page's one action, in the phone's top bar. The Page Header's own
   // actions then stay off the phone page, so it is not there twice.
   action?: AppShellAction
+  // List: false leaves out the page's name and tools at the top of a phone
+  // page, for pages that draw their own.
+  title?: boolean
 }
 
 type AppShellPanel = {
@@ -1127,6 +1159,324 @@ function StripHomeLink({ href, label, children }: { href: string; label: string;
   )
 }
 
+// List: a row's look, for the list's own rows and for rows an app puts in
+// its place. Its size is set beside it: 28 with a mouse, 44 under a finger.
+const listFocus = "outline-none focus-visible:outline-(length:--size-focus) focus-visible:outline-offset-(--size-focus) focus-visible:outline-ring focus-visible:outline-solid"
+const appShellListRow = cn(
+  "flex w-full items-center justify-between gap-3 rounded-md text-left text-muted-foreground transition-colors duration-quick ease-even hover:text-foreground aria-[current]:font-medium aria-[current]:text-foreground motion-reduce:transition-none",
+  listFocus
+)
+const listText = "text-[length:var(--text-nav)] leading-(--text-nav--line-height)"
+const listLead = "text-[length:var(--text-nav-lead)] leading-(--text-nav-lead--line-height)"
+const listTool = cn(
+  "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-quiet-foreground transition-colors duration-quick ease-even hover:bg-muted hover:text-muted-foreground motion-reduce:transition-none pointer-coarse:relative pointer-coarse:after:absolute pointer-coarse:after:-inset-2 [&_svg]:size-4",
+  listFocus
+)
+const listTouchTool = cn("inline-flex size-11 shrink-0 items-center justify-center rounded-md text-muted-foreground [&_svg]:size-6", listFocus)
+
+// Where the list shows: from 896 of the shell's own width; from 1024 of the
+// window when the page scrolls the window (scroll="page"), which leaves no box
+// for a container query and keeps fixed things on the page fixed to the window.
+const listAt = {
+  inside: {
+    wide: "@max-4xl/app-shell:hidden",
+    phone: "@4xl/app-shell:hidden",
+    bar: "@4xl/app-shell:h-14.25 @4xl/app-shell:px-5",
+    page: "@4xl/app-shell:pt-11.25 @4xl/app-shell:pr-5 @4xl/app-shell:pl-7",
+    foot: "@4xl/app-shell:pr-5 @4xl/app-shell:pb-5 @4xl/app-shell:pl-7",
+  },
+  page: {
+    wide: "max-lg:hidden",
+    phone: "lg:hidden",
+    bar: "lg:h-14.25 lg:px-5",
+    page: "lg:pt-11.25 lg:pr-5 lg:pl-7",
+    foot: "lg:pr-5 lg:pb-5 lg:pl-7",
+  },
+}
+
+const listInset = ["", "pl-4", "pl-8"]
+
+// List: an icon button of the frame's own, named in a tooltip.
+function ListTool({ label, children, ...props }: { label: string } & React.ComponentProps<"button">) {
+  return (
+    <Tooltip>
+      <TooltipTrigger render={<button type="button" aria-label={label} className={listTool} {...props} />}>{children}</TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
+  )
+}
+
+// List: a link by the app's own link, a plain one, or a button when the row
+// has nowhere to go but its own handler.
+function ListLink({ item, onPicked, ...props }: { item: Pick<AppShellNavItem, "href" | "onSelect">; onPicked?: () => void; className?: string; children: React.ReactNode; "aria-current"?: "page" }) {
+  const { link: Link } = React.useContext(RoutingContext)
+  const { href, onSelect } = item
+  const onClick = (event: React.MouseEvent) => {
+    if (onSelect) {
+      event.preventDefault()
+      onSelect()
+    }
+    onPicked?.()
+  }
+  if (!href) return <button type="button" onClick={onClick} {...props} />
+  return Link && href !== "#" ? <Link href={href} onClick={onClick} {...props} /> : <a href={href} onClick={onClick} {...props} />
+}
+
+// The way down to the current page: its section, what it sits in, itself.
+function pathToCurrent(items: AppShellNavItem[]): AppShellNavItem[] {
+  for (const item of items) {
+    const under = item.items ? pathToCurrent(item.items) : []
+    if (under.length) return [item, ...under]
+    if (item.active) return [item]
+  }
+  return []
+}
+
+function ListRows({ items, level = 0, touch, onPicked }: { items: AppShellNavItem[]; level?: number; touch?: boolean; onPicked?: () => void }) {
+  return items.map((item) => (
+    <li key={item.href ?? item.label}>
+      <ListLink
+        item={item}
+        onPicked={onPicked}
+        aria-current={item.active ? "page" : undefined}
+        className={cn(appShellListRow, touch ? cn("min-h-11", listLead) : cn("min-h-7", listText), listInset[Math.min(level, 2)])}
+      >
+        <span className="truncate">{item.label}</span>
+        {item.badge}
+        {item.count !== undefined && <span className="font-mono text-xs/5 font-normal text-muted-foreground">{item.count}</span>}
+      </ListLink>
+      {item.items && pathToCurrent([item]).length > 0 && (
+        <ul>
+          <ListRows items={item.items} level={level + 1} touch={touch} onPicked={onPicked} />
+        </ul>
+      )}
+    </li>
+  ))
+}
+
+// The rows in runs: a new group starts a new run, 20 under the last.
+function listRuns(nav: AppShellNavItem[], last: AppShellNavItem[]) {
+  const runs: AppShellNavItem[][] = []
+  nav.forEach((item, index) => {
+    if (index === 0 || item.group !== nav[index - 1].group) runs.push([])
+    runs[runs.length - 1].push(item)
+  })
+  return last.length ? [...runs, last] : runs
+}
+
+function ListNav({
+  nav,
+  last,
+  label,
+  touch,
+  onPicked,
+  className,
+  children,
+}: {
+  nav: AppShellNavItem[]
+  last: AppShellNavItem[]
+  label: string
+  touch?: boolean
+  onPicked?: () => void
+  className?: string
+  children?: React.ReactNode
+}) {
+  const box = React.useRef<HTMLElement>(null)
+  const current = pathToCurrent([...nav, ...last]).at(-1)
+  const at = current?.href ?? current?.label
+  // The page on screen is in view in the list.
+  React.useEffect(() => {
+    const list = box.current
+    const row = list?.querySelector<HTMLElement>("[aria-current=page]")
+    if (!list || !row) return
+    const top = row.offsetTop
+    if (top < list.scrollTop || top > list.scrollTop + list.clientHeight - 80) list.scrollTop = top - list.clientHeight / 2
+  }, [at])
+  return (
+    <nav
+      ref={box}
+      aria-label={label}
+      data-slot="app-shell-list-nav"
+      className={cn(
+        "relative min-h-0 flex-1 overflow-y-auto overscroll-contain [mask-image:linear-gradient(to_top,transparent,black_--spacing(8))] [scrollbar-width:none]",
+        className
+      )}
+    >
+      {children}
+      {listRuns(nav, last).map((run, index) => (
+        <ul key={index} aria-label={run[0].group} className={index ? "mt-5" : undefined}>
+          <ListRows items={run} touch={touch} onPicked={onPicked} />
+        </ul>
+      ))}
+    </nav>
+  )
+}
+
+// List: the account at the list's foot, its name in ink over its detail.
+function ListAccount({ row, touch, onPicked }: { row: AppShellFootRow; touch?: boolean; onPicked?: () => void }) {
+  const { label, detail, menu, action } = row
+  const className = cn(
+    "flex w-full min-w-0 items-center justify-between gap-3 rounded-md text-left text-xs/4.5 text-muted-foreground transition-colors duration-quick ease-even hover:text-foreground motion-reduce:transition-none",
+    touch && "min-h-11",
+    listFocus
+  )
+  const face = (
+    <span className="min-w-0">
+      <span className="block truncate text-foreground">{label}</span>
+      {detail && <span className="block truncate">{detail}</span>}
+    </span>
+  )
+  return (
+    <div data-slot="app-shell-account" className="flex items-center gap-1">
+      {menu ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<button type="button" />} className={className}>
+            {face}
+            <ChevronsUpDownIcon className="mr-1.5 size-4 shrink-0 text-quiet-foreground" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent side="top" align="start" sideOffset={12} className="w-56">
+            {menu}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : (
+        <ListLink item={row} onPicked={onPicked} className={className}>
+          {face}
+        </ListLink>
+      )}
+      {action && (
+        <ListTool label={action.label} onClick={action.onClick}>
+          <action.icon />
+        </ListTool>
+      )}
+    </div>
+  )
+}
+
+// List: the brand, its logo and its name, or its full mark.
+function ListBrand({ brand, onPicked }: { brand: AppShellBrand; onPicked?: () => void }) {
+  const { link: Link } = React.useContext(RoutingContext)
+  const face = brand.mark ? (
+    <AppShellFullMark brand={brand} />
+  ) : (
+    <>
+      <BrandMark size="sm" look={brand.square ? "plain" : "tile"} aria-hidden="true" className="size-5.5">
+        {brand.logo}
+      </BrandMark>
+      {brand.name}
+    </>
+  )
+  const className = cn("flex h-6 items-center gap-2 rounded-md font-medium pointer-coarse:h-11", listLead, listFocus)
+  const home = !brand.href ? (
+    <span data-slot="app-shell-brand" className={className}>{face}</span>
+  ) : Link ? (
+    <Link href={brand.href} onClick={onPicked} data-slot="app-shell-brand" className={className}>
+      {face}
+    </Link>
+  ) : (
+    <a href={brand.href} onClick={onPicked} data-slot="app-shell-brand" className={className}>
+      {face}
+    </a>
+  )
+  return brand.menu ? <StripMarkMenu menu={brand.menu}>{home}</StripMarkMenu> : home
+}
+
+// List: where the page is, each step a way to its own page.
+function ListTrail({ steps }: { steps: AppShellNavItem[] }) {
+  return (
+    <ol className="flex min-w-0 items-center gap-1">
+      {steps.map((step, index) => (
+        <li key={step.href ?? step.label} className={cn("flex items-center gap-1", index === steps.length - 1 ? "min-w-0" : "shrink-0")}>
+          {index > 0 && <ChevronRightIcon className="size-4 shrink-0 text-quiet-foreground" />}
+          <ListLink
+            item={step}
+            aria-current={index === steps.length - 1 ? "page" : undefined}
+            className={cn("min-w-0 rounded-md p-1 font-medium text-muted-foreground transition-colors duration-quick ease-even hover:text-foreground aria-[current]:text-foreground motion-reduce:transition-none", listText, listFocus)}
+          >
+            <span className="block truncate px-1">{step.label}</span>
+          </ListLink>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+// List: what the page sits in: its own scroll, or nothing when it scrolls
+// the window or lays itself out.
+function ListPage({ pageScroll, fill: whole, viewportRef, children }: { pageScroll: boolean; fill: boolean; viewportRef: React.Ref<HTMLDivElement>; children: React.ReactNode }) {
+  if (pageScroll) return children
+  if (whole)
+    return (
+      <div ref={viewportRef} data-slot="app-shell-content" data-align="fill" className="flex min-h-0 flex-1 flex-col">
+        {children}
+      </div>
+    )
+  return (
+    <ScrollProgress className="min-h-0 flex-1" viewportRef={viewportRef}>
+      <div className="flex min-h-full flex-col">{children}</div>
+    </ScrollProgress>
+  )
+}
+
+// List: a column beside the page (the right panel, the docked aside), with a
+// bar of its own level with the page's.
+function ListColumn({
+  aside: { title, control, stepper, foot, children, width },
+  titleId,
+  headingRef,
+  onClose,
+  pageScroll,
+}: {
+  aside: AppShellAside
+  titleId?: string
+  headingRef?: React.Ref<HTMLHeadingElement>
+  onClose?: () => void
+  pageScroll?: boolean
+}) {
+  const labels = React.useContext(LabelsContext)
+  return (
+    <div
+      data-surface="panel"
+      style={{ width: width === "half" ? "50cqw" : (width ?? 360) }}
+      className={cn("flex shrink-0 flex-col border-l border-border bg-background", pageScroll ? "sticky top-0 h-dvh" : "h-full")}
+    >
+      <div className="flex h-14.25 shrink-0 items-center gap-3 border-b border-border pr-5 pl-6">
+        <h2 id={titleId} ref={headingRef} tabIndex={-1} className={cn("min-w-0 flex-1 truncate font-medium outline-none", listText)}>
+          {title}
+        </h2>
+        {control}
+        {stepper && (
+          <Text variant="quiet" mono className="whitespace-nowrap">
+            {stepper.label}
+          </Text>
+        )}
+        {(stepper || onClose) && (
+          <div className="flex items-center gap-0.5">
+            {stepper && (
+              <>
+                <Button variant="ghost" size="icon" aria-label={stepper.previousLabel} onClick={stepper.onPrevious} disabled={!stepper.onPrevious}>
+                  <ChevronUpIcon />
+                </Button>
+                <Button variant="ghost" size="icon" aria-label={stepper.nextLabel} onClick={stepper.onNext} disabled={!stepper.onNext}>
+                  <ChevronDownIcon />
+                </Button>
+              </>
+            )}
+            {onClose && (
+              <ListTool label={fill(labels.closeTitled, { title })} onClick={onClose}>
+                <CloseIcon />
+              </ListTool>
+            )}
+          </div>
+        )}
+      </div>
+      <ScrollProgress className="min-h-0 flex-1">
+        <div className="px-6 pt-11.25 pb-6">{children}</div>
+      </ScrollProgress>
+      {foot && <div className="shrink-0 border-t border-border px-6 py-4">{foot}</div>}
+    </div>
+  )
+}
+
 // The mark's menu (brand.menu): a right click or a long press on the mark
 // opens it where the pointer is; the mark itself is unchanged.
 function StripMarkMenu({ menu, children }: { menu: React.ReactNode; children: React.ReactNode }) {
@@ -1381,18 +1731,19 @@ function trapTab(event: React.KeyboardEvent<HTMLElement>) {
 // The shell's own width, measured before paint and kept in step; null on
 // the server and until the first measure, so the server and the first
 // client render agree.
-function useOwnWidth(ref: React.RefObject<HTMLElement | null>) {
+// ofWindow: the window's, for a shell the page scrolls with.
+function useOwnWidth(ref: React.RefObject<HTMLElement | null>, ofWindow: boolean) {
   const [width, setWidth] = React.useState<number | null>(null)
   React.useLayoutEffect(() => {
     const element = ref.current
     if (!element) return
     // Layout width (offsetWidth, the border box): a frame scaled with CSS
     // zoom keeps the width it lays out at.
-    setWidth(element.offsetWidth)
-    const observer = new ResizeObserver(([entry]) => setWidth(entry.borderBoxSize[0]?.inlineSize ?? element.offsetWidth))
+    setWidth(ofWindow ? window.innerWidth : element.offsetWidth)
+    const observer = new ResizeObserver(([entry]) => setWidth(ofWindow ? window.innerWidth : (entry.borderBoxSize[0]?.inlineSize ?? element.offsetWidth)))
     observer.observe(element)
     return () => observer.disconnect()
-  }, [ref])
+  }, [ref, ofWindow])
   return width
 }
 
@@ -1405,7 +1756,10 @@ function AppShell({
   settings,
   foot,
   header,
-  contentAlign = "center",
+  contentAlign: contentAlignSet,
+  list: listOptions = {},
+  scroll = "inside",
+  trail,
   aside,
   panel,
   takeover,
@@ -1419,7 +1773,7 @@ function AppShell({
   scrollRef,
   foldable = true,
   navScroll = "list",
-  foldBelow: foldedBelow,
+  foldBelow,
   gutter = "compact",
   stripEnd,
   stripActions,
@@ -1440,7 +1794,15 @@ function AppShell({
   // theme switch) at its foot; the panel stands 4 from the window's edges
   // with a 16 corner, and its top row starts with a tab: the fold button
   // and the breadcrumb. A phone is the same in both looks.
-  look?: "strip" | "sidebar"
+  // Added: list, names down the left behind one thin rule, a bar along the
+  // top with where you are and the page's tools, and the page beside them.
+  look?: "strip" | "sidebar" | "list"
+  /** Added. List: its width, and what stands over, under or in place of its rows. */
+  list?: AppShellList
+  /** Added. List: "inside" (default) scrolls the page in the shell, which fills its parent; "page" scrolls the window, the list and the bar staying in view. */
+  scroll?: "inside" | "page"
+  /** Added. List: the steps to the page in the bar, in place of the ones read from the nav; the last is the page. */
+  trail?: AppShellNavItem[]
   brand: AppShellBrand
   nav: AppShellNavItem[]
   navLabel?: string
@@ -1455,6 +1817,7 @@ function AppShell({
   // Added: "fill" gives the page the whole panel, edge to edge, with no
   // padding and no scroll of the shell's own, for a page that lays itself
   // out and scrolls itself (a Paged Reader).
+  // List starts it at the top unless set.
   contentAlign?: "center" | "top" | "fill"
   // Strip: a panel docked beside the content.
   aside?: AppShellAside
@@ -1518,6 +1881,13 @@ function AppShell({
   const [mainViewport, setMainViewport] = React.useState<HTMLDivElement | null>(null)
   const setMainRefs = useMergedRefs(setMainViewport, scrollRef)
   const footerRule = useRunsOn(footer ? mainViewport : null)
+  const list = look === "list"
+  const pageScroll = list && scroll === "page"
+  const contentAlign = contentAlignSet ?? (list ? "top" : "center")
+  // List folds only when asked: its names are all there is to it.
+  const foldedBelow = foldBelow ?? (list ? 0 : undefined)
+  // Under this the shell is a phone's: a list and a page need the room.
+  const phoneBelow = pageScroll ? 1024 : list ? 896 : 768
   const mainId = React.useId()
   const root = React.useRef<HTMLDivElement>(null)
   const panelHeading = React.useRef<HTMLHeadingElement>(null)
@@ -1528,8 +1898,8 @@ function AppShell({
   // The phone layout follows the shell's own width, not the window's: in a
   // real app the shell fills the window, so the two agree; in a narrower
   // frame (a preview at phone width) the shell still lays out as a phone.
-  const width = useOwnWidth(root)
-  const narrow = width !== null && width < 768
+  const width = useOwnWidth(root, pageScroll)
+  const narrow = width !== null && width < phoneBelow
   // Below 1024 Strip's aside leaves the row and opens as a Sheet.
   const asideNarrow = width !== null && width < 1024
   // Until the first measure (the server's page and the first paint) the
@@ -1607,9 +1977,9 @@ function AppShell({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.key.toLowerCase() !== "b" || !(event.metaKey || event.ctrlKey)) return
       const element = root.current
-      if (event.shiftKey || event.altKey || !element || element.offsetWidth < 768) return
+      if (event.shiftKey || event.altKey || !element || element.offsetWidth < phoneBelow) return
       const active = document.activeElement
-      const mine = Boolean(element && active && element.contains(active))
+      const mine = active?.closest('[data-slot="app-shell"]') === element
       const alone = (!active || active === document.body) && document.querySelectorAll("[data-app-shell-foldable]").length === 1
       if (!mine && !alone) return
       event.preventDefault()
@@ -1617,7 +1987,7 @@ function AppShell({
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
-  }, [canFold, toggleFold])
+  }, [canFold, toggleFold, phoneBelow])
   // Cmd+K (Ctrl+K) opens Strip's Search: when focus is in this shell, or
   // when nothing has focus and it is the only Strip shell on the page.
   React.useEffect(() => {
@@ -1625,7 +1995,7 @@ function AppShell({
       if (event.defaultPrevented || event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey) || event.shiftKey || event.altKey) return
       const element = root.current
       const active = document.activeElement
-      const mine = Boolean(element && active && element.contains(active))
+      const mine = element !== null && active?.closest('[data-slot="app-shell"]') === element
       const alone = (!active || active === document.body) && document.querySelectorAll('[data-slot="app-shell"][data-look]').length === 1
       if (!mine && !alone) return
       event.preventDefault()
@@ -1635,8 +2005,9 @@ function AppShell({
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [onSearchProp])
-  // The right panel fills the screen with Back: on a phone.
-  const panelFull = narrow
+  // The right panel fills the screen with Back: on a phone, and in List until
+  // there is room for it beside the page.
+  const panelFull = narrow || (list && asideNarrow)
   const [menuOpen, setMenuOpen] = React.useState(false)
   const [sidebarViewport, setSidebarViewport] = React.useState<HTMLDivElement | null>(null)
   // Strip: the content under the pinned top row has scrolled, so a rule shows under the row.
@@ -1657,8 +2028,8 @@ function AppShell({
   React.useLayoutEffect(() => {
     if (panelOpen) {
       panelOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
-      if (!narrow) panelHeading.current?.focus({ preventScroll: true })
-      else if (panelFull) phoneBack.current?.focus({ preventScroll: true })
+      if (panelFull) phoneBack.current?.focus({ preventScroll: true })
+      else panelHeading.current?.focus({ preventScroll: true })
     } else if (panelOpener.current) {
       if (panelOpener.current.isConnected) panelOpener.current.focus({ preventScroll: true })
       panelOpener.current = null
@@ -1690,7 +2061,7 @@ function AppShell({
       if (takeoverOpen) {
         event.preventDefault()
         closeTakeover?.(false)
-      } else if (panelOpen && (!narrow || panelFull)) {
+      } else if (panelOpen) {
         event.preventDefault()
         closePanel?.(false)
       } else if (asideClosable && asideShown && event.target instanceof Node && asideElement.current?.contains(event.target)) {
@@ -1839,7 +2210,7 @@ function AppShell({
           aria-modal="true"
           aria-label={panel.title}
           data-slot="app-shell-phone-panel"
-          className="absolute inset-0 z-20 flex flex-col bg-background animate-in fade-in-0 duration-quick ease-drum"
+          className={cn("inset-0 flex flex-col bg-background animate-in fade-in-0 duration-quick ease-drum", pageScroll ? "fixed z-50" : "absolute z-20")}
         >
           <PhoneScreenBar onBack={() => panel.onOpenChange(false)} backLabel={fill(labels.backFrom, { title: panel.title })} backRef={phoneBack}>
             <div className="flex min-w-0 flex-1 flex-col pl-1">
@@ -1867,7 +2238,7 @@ function AppShell({
           onAnimationEnd={(event) => {
             if (event.target === event.currentTarget && !takeoverOpen) setTakeoverLeaving(false)
           }}
-          className="absolute inset-0 z-30 flex flex-col bg-background outline-none animate-in fade-in-0 duration-quick ease-drum data-leaving:animate-out data-leaving:fade-out-0 data-leaving:duration-overlay data-leaving:ease-even"
+          className={cn(pageScroll ? "fixed z-50" : "absolute z-30", "inset-0 flex flex-col bg-background outline-none animate-in fade-in-0 duration-quick ease-drum data-leaving:animate-out data-leaving:fade-out-0 data-leaving:duration-overlay data-leaving:ease-even")}
         >
           {narrow ? (
             <PhoneScreenBar onBack={() => takeover.onOpenChange(false)} backLabel={fill(labels.backFrom, { title: takeover.title })}>
@@ -2078,8 +2449,283 @@ function AppShell({
   // Search's command: every section, then each section's pages under its name.
   const searchGroups = [
     { heading: labels.searchGroup, items: [...nav, ...(settings ? [settings] : [])] },
-    ...nav.filter((item) => item.items?.length).map((item) => ({ heading: item.label, items: item.items! })),
+    ...[...nav, ...(settings ? [settings] : [])].filter((item) => item.items?.length).map((item) => ({ heading: item.label, items: item.items! })),
   ]
+  const searchDialog = (
+    <CommandDialog
+      open={searching}
+      onOpenChange={setSearching}
+      title={labels.search}
+      description={fill(labels.searchDescription, { name: brand.name })}
+    >
+      <Command>
+        <CommandInput placeholder={labels.searchPlaceholder} />
+        <CommandList>
+          <CommandEmpty>{labels.searchEmpty}</CommandEmpty>
+          {searchGroups.map((group) => (
+            <CommandGroup key={group.heading} heading={group.heading}>
+              {group.items.map((item) => (
+                <CommandItem key={item.label} value={`${group.heading} ${item.label}`} onSelect={() => go(item)}>
+                  {item.label}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          ))}
+        </CommandList>
+      </Command>
+    </CommandDialog>
+  )
+
+  const asideSheet = aside && mayBeAsideNarrow && (
+      <Sheet open={asideSheetOpen} onOpenChange={setAsideSheetOpen}>
+        <SheetContent
+          side="right"
+          closeLabel={labels.close}
+          className="gap-0 p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] data-[side=right]:w-(--size-aside) data-[side=right]:max-w-full"
+        >
+          <div className="flex h-14 shrink-0 items-center gap-3 border-b border-border pr-12 pl-4">
+            <SheetTitle className="min-w-0 flex-1 truncate text-sm font-medium">{aside.title}</SheetTitle>
+            {aside.control}
+          </div>
+          <SheetDescription className="sr-only">{aside.title}</SheetDescription>
+          <AsideSheetBody aside={aside} />
+        </SheetContent>
+      </Sheet>
+    )
+  if (list) {
+    const at = listAt[pageScroll ? "page" : "inside"]
+    // The account, then the rows that are only rows: those join Settings.
+    const accounts = (foot ?? []).filter((row) => row.menu || row.initials || row.detail)
+    const last = [...(settings ? [settings] : []), ...(foot ?? []).filter((row) => !accounts.includes(row))]
+    const steps = trail ?? pathToCurrent([...nav, ...last, ...accounts])
+    const phoneHead = phoneLayout?.title !== false
+    const wide = listOptions.width === "wide"
+    const inertNow = takeoverOpen || (panelFull && panelOpen)
+    // Its button leaves with the list, so focus goes on to the other one.
+    const fold = () => {
+      toggleFold()
+      window.requestAnimationFrame(() => {
+        for (const button of root.current?.querySelectorAll<HTMLElement>("[data-list-fold]") ?? []) if (button.checkVisibility()) button.focus({ preventScroll: true })
+      })
+    }
+    const closeMenu = () => setMenuOpen(false)
+    // The page's tools: icon buttons (they carry a label) in the frame's own
+    // tone, 2 apart, and one filled button 12 after them.
+    const tools = stripActions && (
+      <div
+        data-slot="app-shell-tools"
+        className="flex shrink-0 items-center gap-0.5 [&>[data-variant=ghost][aria-label]]:text-quiet-foreground [&>[data-variant=ghost][aria-label]]:hover:text-muted-foreground [&>[data-variant]:not([aria-label]):not(:first-child)]:ml-2.5"
+      >
+        {stripActions}
+      </div>
+    )
+    const asideFull = aside && !docked
+    return (
+      <LabelsContext.Provider value={labels}>
+        <RoutingContext.Provider value={routing}>
+          <div
+            ref={root}
+            data-slot="app-shell"
+            data-look="list"
+            data-scroll={scroll}
+            data-app-shell-foldable={canFold ? "" : undefined}
+            suppressHydrationWarning
+            className={cn(
+              "group/app-shell flex w-full bg-background",
+              "[--list-end:var(--size-list-end)] [--list-side:var(--size-list)] [--list-start:var(--size-list-start)]",
+              wide && "xl:[--list-end:var(--size-list-end-wide)] xl:[--list-side:var(--size-list-wide)] xl:[--list-start:var(--size-list-start-wide)]",
+              pageScroll ? "min-h-dvh" : "@container/app-shell relative isolate h-full overflow-hidden",
+              className
+            )}
+          >
+            {canFold && <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: foldScript(id, foldedBelow, 0) }} />}
+            {skipLink}
+            <aside
+              data-slot="app-shell-sidebar"
+              inert={inertNow}
+              className={cn(
+                "flex w-(--list-side) shrink-0 flex-col border-r border-border bg-background pt-4.5",
+                pageScroll ? "sticky top-0 z-40 h-dvh" : "h-full",
+                at.wide,
+                canFold && "group-data-folded/app-shell:hidden"
+              )}
+            >
+              <div className="flex h-7 shrink-0 items-center justify-between pr-(--list-end) pl-(--list-start)">
+                <ListBrand brand={brand} />
+                <div className="flex items-center gap-0.5">
+                  <ListTool label={labels.search} aria-haspopup="dialog" data-search-trigger="" onClick={onSearch}>
+                    <SearchIcon />
+                  </ListTool>
+                  {canFold && (
+                    <ListTool label={labels.foldSidebar} data-list-fold="" onClick={fold}>
+                      <PanelLeftIcon />
+                    </ListTool>
+                  )}
+                </div>
+              </div>
+              {listOptions.content ?? (
+                <>
+                  <ListNav nav={nav} last={last} label={navLabel} className={cn("pr-(--list-end) pb-6 pl-(--list-start)", !listOptions.top && "pt-14")}>
+                    {listOptions.top}
+                  </ListNav>
+                  {(listOptions.foot || accounts.length > 0) && (
+                    <div className="flex shrink-0 flex-col gap-4 pr-(--list-end) pb-8 pl-(--list-start)">
+                      {listOptions.foot}
+                      {accounts.map((row) => (
+                        <ListAccount key={row.label} row={row} />
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+            </aside>
+            <div data-slot="app-shell-column" inert={inertNow} className={cn("flex min-w-0 flex-1 flex-col", !pageScroll && "h-full")}>
+              <header
+                data-slot="app-shell-bar"
+                className={cn(
+                  "flex h-[calc(--spacing(16.25)+env(safe-area-inset-top))] shrink-0 items-center justify-between gap-3 border-b border-border bg-background pt-[env(safe-area-inset-top)] pr-3 pl-4",
+                  pageScroll && "sticky top-0 z-30",
+                  at.bar
+                )}
+              >
+                <div className={at.phone}>
+                  <ListBrand brand={brand} />
+                </div>
+                <div className={cn("flex min-w-0 items-center gap-1", at.wide)}>
+                  {canFold && (
+                    <div className="hidden group-data-folded/app-shell:flex">
+                      <ListTool label={labels.unfoldSidebar} data-list-fold="" onClick={fold}>
+                        <PanelLeftIcon />
+                      </ListTool>
+                    </div>
+                  )}
+                  {breadcrumb ?? (
+                    <nav aria-label={labels.breadcrumb} className="min-w-0">
+                      <ListTrail steps={steps} />
+                    </nav>
+                  )}
+                </div>
+                {header && !narrow && <div className={cn("min-w-0 flex-1", at.wide)}>{header}</div>}
+                {!(narrow && phoneHead) && (
+                  <div className={cn("flex shrink-0 items-center gap-0.5", at.wide)}>
+                    {tools}
+                    {docked && aside?.closable && (
+                      <Button ref={asideToggleRef} variant="ghost" size="icon" aria-label={asideShown ? labels.hidePanel : labels.showPanel} aria-expanded={asideShown} onClick={() => setAsideShown(!asideShown)}>
+                        <SideSheetIcon />
+                      </Button>
+                    )}
+                    {stripEnd}
+                  </div>
+                )}
+                <button type="button" aria-label={labels.menu} aria-haspopup="dialog" aria-expanded={menuOpen} className={cn(listTouchTool, at.phone)} onClick={() => setMenuOpen(true)}>
+                  <MenuIcon />
+                </button>
+              </header>
+              <Main id={mainId} tabIndex={-1} className={cn("flex w-full min-w-0 flex-1 flex-col outline-none", !pageScroll && "min-h-0")}>
+                <ListPage pageScroll={pageScroll} fill={contentAlign === "fill"} viewportRef={setMainRefs}>
+                  {contentAlign === "fill" ? (
+                    children
+                  ) : (
+                    <div data-surface="panel" className={cn("flex w-full flex-1 flex-col px-4 pt-6 pb-16", at.page)}>
+                      {phoneHead && mayBeNarrow && (
+                        <div data-slot="app-shell-phone-head" className={cn("mb-6 flex items-center justify-between gap-3", at.phone)}>
+                          <h1 className="min-w-0 truncate text-[length:var(--text-heading)] leading-(--text-heading--line-height) font-medium">{steps.at(-1)?.label}</h1>
+                          <div
+                            className={cn(
+                              "flex min-w-0 items-center gap-2 [&_[data-variant]]:min-h-11 [&_[data-variant][aria-label]]:size-11 [&_[data-variant][aria-label]_svg]:size-5",
+                              phoneLayout?.action && "[&_[data-slot=app-shell-tools]>[data-variant]:not([aria-label])]:hidden [&_[data-slot=page-header-actions]]:hidden"
+                            )}
+                          >
+                            {header}
+                            {tools}
+                            {asideFull && asideButton}
+                            {phoneLayout?.action && (
+                              <Button size="icon" aria-label={phoneLayout.action.label} onClick={phoneLayout.action.onClick}>
+                                <phoneLayout.action.icon />
+                              </Button>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                      <div data-slot="app-shell-content" data-align={contentAlign} className={cn("flex w-full min-w-0 flex-col gap-2.5", contentAlign === "center" && "my-auto")}>
+                        {children}
+                      </div>
+                    </div>
+                  )}
+                </ListPage>
+                {floating && (
+                  <div data-slot="app-shell-floating" className={cn("z-10 h-0 shrink-0", pageScroll ? "sticky bottom-0" : "relative")}>
+                    {floating}
+                  </div>
+                )}
+                {footer && (
+                  <div
+                    data-slot="app-shell-footer"
+                    className={cn("shrink-0 bg-background px-4 pt-3 pb-[calc(--spacing(4)+env(safe-area-inset-bottom))]", pageScroll ? "sticky bottom-0 border-t border-border" : "relative", at.foot)}
+                  >
+                    {!pageScroll && <FootRule {...footerRule} />}
+                    {footer}
+                  </div>
+                )}
+              </Main>
+            </div>
+            {panel && panelOpen && !panelFull ? (
+              <aside aria-label={panel.title} className="contents">
+                <ListColumn aside={panel} headingRef={panelHeading} onClose={() => panel.onOpenChange(false)} pageScroll={pageScroll} />
+              </aside>
+            ) : (
+              docked && aside && asideShown && (
+                <aside ref={asideElement} aria-labelledby={asideTitleId} data-slot="app-shell-aside" className={cn("contents", at.wide)}>
+                  <ListColumn aside={aside} titleId={asideTitleId} onClose={aside.closable ? () => setAsideShown(false) : undefined} pageScroll={pageScroll} />
+                </aside>
+              )
+            )}
+            <Sheet open={menuOpen && mayBeNarrow} onOpenChange={setMenuOpen}>
+              <SheetContent side="left" showCloseButton={false} className="w-full gap-0 bg-background p-0 pt-[env(safe-area-inset-top)] data-[side=left]:w-full data-[side=left]:max-w-none data-[side=left]:border-r-0">
+                <SheetTitle className="sr-only">{labels.menu}</SheetTitle>
+                <SheetDescription className="sr-only">{navLabel}</SheetDescription>
+                <div className="flex h-16 shrink-0 items-center justify-between pr-3 pl-4">
+                  <ListBrand brand={brand} onPicked={closeMenu} />
+                  <div className="flex items-center [&_[data-variant]]:size-11 [&_[data-variant]_svg]:size-5">
+                    {stripEnd}
+                    <button type="button" aria-label={labels.close} className={listTouchTool} onClick={closeMenu}>
+                      <CloseIcon />
+                    </button>
+                  </div>
+                </div>
+                <div className="px-4 pt-5 pb-6">
+                  <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    data-search-trigger=""
+                    className={cn("flex h-11 w-full items-center gap-2 rounded-lg bg-background px-3 text-left text-muted-foreground shadow-xs inset-ring inset-ring-control-edge", listLead, listFocus)}
+                    onClick={() => {
+                      closeMenu()
+                      onSearch()
+                    }}
+                  >
+                    <SearchIcon className="size-5 text-quiet-foreground" />
+                    {labels.search}
+                  </button>
+                </div>
+                <ListNav nav={nav} last={last} label={navLabel} touch onPicked={closeMenu} className={cn("px-4", accounts.length ? "pb-6" : "pb-12")} />
+                {accounts.length > 0 && (
+                  <div className="shrink-0 border-t border-border px-4 pt-3 pb-[calc(--spacing(3)+env(safe-area-inset-bottom))]">
+                    {accounts.map((row) => (
+                      <ListAccount key={row.label} row={row} touch onPicked={closeMenu} />
+                    ))}
+                  </div>
+                )}
+              </SheetContent>
+            </Sheet>
+            {asideFull && asideSheet}
+            {searchDialog}
+            {overlays}
+          </div>
+        </RoutingContext.Provider>
+      </LabelsContext.Provider>
+    )
+  }
   return (
     <LabelsContext.Provider value={labels}>
     <RoutingContext.Provider value={routing}>
@@ -2270,45 +2916,9 @@ function AppShell({
         </Sheet>
       )}
 
-      {aside && mayBeAsideNarrow && (
-        <Sheet open={asideSheetOpen} onOpenChange={setAsideSheetOpen}>
-          <SheetContent
-            side="right"
-            closeLabel={labels.close}
-            className="gap-0 p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] data-[side=right]:w-(--size-aside) data-[side=right]:max-w-full"
-          >
-            <div className="flex h-14 shrink-0 items-center gap-3 border-b border-border pr-12 pl-4">
-              <SheetTitle className="min-w-0 flex-1 truncate text-sm font-medium">{aside.title}</SheetTitle>
-              {aside.control}
-            </div>
-            <SheetDescription className="sr-only">{aside.title}</SheetDescription>
-            <AsideSheetBody aside={aside} />
-          </SheetContent>
-        </Sheet>
-      )}
+      {asideSheet}
 
-      <CommandDialog
-        open={searching}
-        onOpenChange={setSearching}
-        title={labels.search}
-        description={fill(labels.searchDescription, { name: brand.name })}
-      >
-        <Command>
-          <CommandInput placeholder={labels.searchPlaceholder} />
-          <CommandList>
-            <CommandEmpty>{labels.searchEmpty}</CommandEmpty>
-            {searchGroups.map((group) => (
-              <CommandGroup key={group.heading} heading={group.heading}>
-                {group.items.map((item) => (
-                  <CommandItem key={item.label} value={`${group.heading} ${item.label}`} onSelect={() => go(item)}>
-                    {item.label}
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-            ))}
-          </CommandList>
-        </Command>
-      </CommandDialog>
+      {searchDialog}
 
       {overlays}
     </div>
@@ -2317,7 +2927,7 @@ function AppShell({
   )
 }
 
-export { AppShell, AppShellAsidePanel, useSearchShortcut }
+export { AppShell, AppShellAsidePanel, appShellListRow, useSearchShortcut }
 export type {
   AppShellAction,
   AppShellAsideStepper,
@@ -2326,6 +2936,7 @@ export type {
   AppShellNavItem,
   AppShellAside,
   AppShellFootRow,
+  AppShellList,
   AppShellPanel,
   AppShellLabels,
   AppShellPhoneLayout,

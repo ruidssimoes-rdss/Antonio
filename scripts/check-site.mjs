@@ -166,15 +166,15 @@ function probe() {
   const here = [...document.querySelectorAll("nav a[aria-current=page]")].filter((el) => shown(el) && frame(el)).pop()
   const title = heads[0] && shown(heads[0]) ? heads[0].textContent.trim() : null
   // On the Catalogue on a phone the brand is its name.
-  if (!title && !here && location.pathname !== "/catalogue" && document.querySelector("[data-site-header]")) problems.push("no name in sight")
+  if (!title && !here && location.pathname !== "/catalogue" && document.querySelector("[data-slot=app-shell-bar]:has(#site-tools)")) problems.push("no name in sight")
   if (title && here && here.textContent.trim() !== title) problems.push(`the title says "${title}" and the list "${here.textContent.trim()}"`)
   // The bar says the page's name, so nothing under it says it again.
   const plain = (el) => el?.textContent.replaceAll(" ", "").trim()
-  const crumb = plain([...document.querySelectorAll("[data-site-header] [aria-current=page]")].find(shown))
+  const crumb = plain([...document.querySelectorAll("[data-slot=app-shell-bar]:has(#site-tools) [aria-current=page]")].find(shown))
   if (crumb && [...document.querySelectorAll("[data-page-content] :is(h1, h2, h3)")].some((el) => shown(el) && site(el) && plain(el) === crumb)) problems.push(`"${crumb}" is in the bar and again as a title`)
   const least = matchMedia("(pointer: coarse)").matches ? 44 : 24
   for (const el of document.querySelectorAll("a, button")) {
-    if (!document.querySelector("[data-site-header]") || !shown(el) || !frame(el)) continue
+    if (!document.querySelector("[data-slot=app-shell-bar]:has(#site-tools)") || !shown(el) || !frame(el)) continue
     const after = getComputedStyle(el, "::after")
     const reach = after.content !== "none" && after.position === "absolute" ? Math.max(0, -parseFloat(after.top) || 0) * 2 : 0
     const height = Math.round(el.getBoundingClientRect().height + reach)
@@ -182,7 +182,7 @@ function probe() {
   }
   for (const el of document.querySelectorAll("body *")) {
     // The list down the left stands beside the page, not over it.
-    if (!/fixed|sticky/.test(getComputedStyle(el).position) || !shown(el) || !frame(el) || el.tagName === "ASIDE" || !document.querySelector("[data-site-header]")) continue
+    if (!/fixed|sticky/.test(getComputedStyle(el).position) || !shown(el) || !frame(el) || el.tagName === "ASIDE" || !document.querySelector("[data-slot=app-shell-bar]:has(#site-tools)")) continue
     if (el.getBoundingClientRect().height > innerHeight / 5) problems.push(`something stays over the content: ${name(el)}`)
   }
   // The Canvas opens on its own question: which page to start from.
@@ -342,7 +342,7 @@ async function frameChecks() {
     for (const path of ["/catalogue", "/library/button", "/foundations/colour", "/get-started"]) {
       await page.goto(base + path, { waitUntil: "load" })
       await settle(page)
-      for (const include of ["[data-site-header]", "aside"]) for (const problem of await axe(page, { runOnly: ["color-contrast"], include })) problems.push(`${path} (${look}): ${problem}`)
+      for (const include of ["[data-slot=app-shell-bar]:has(#site-tools)", "aside"]) for (const problem of await axe(page, { runOnly: ["color-contrast"], include })) problems.push(`${path} (${look}): ${problem}`)
     }
     await context.close()
   }
@@ -360,7 +360,7 @@ async function frameChecks() {
   // The list, the bar and the page start in one place on every page.
   const place = () =>
     page.evaluate(() =>
-      ["aside", "[data-site-header]", "[data-page-content]"]
+      ["aside", "[data-slot=app-shell-bar]:has(#site-tools)", "[data-page-content]"]
         .map((part) => document.querySelector(part).getBoundingClientRect())
         .map(({ left, top, width }) => [left, top, width].map((n) => Math.round(n)).join(" "))
         .join(", ")

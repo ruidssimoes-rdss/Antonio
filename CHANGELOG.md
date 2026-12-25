@@ -2,6 +2,19 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.4.0
+
+24 December 2026
+
+### New
+
+- **App Shell**: `look="list"`, a quieter frame: names down the left (`280px`), a `57px` bar with where you are and the page's tools, and the page beside them on one background. Groups stand `20px` apart, Settings opens its pages under it, the account sits at the foot, and an open record is a `360px` column beside the page. Under `896px` the list becomes a menu over the whole screen. Apps on `strip` or `sidebar` stay as they are.
+- **App Shell**: `trail`, `list`, `scroll="page"`, `detail` on a foot row, `brand.square` and `phoneLayout.title`, all for the list look.
+
+### Updated
+
+- **App Shell**: Search lists the pages under Settings when it has any.
+
 ## 6.3.0
 
 24 December 2026

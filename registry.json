@@ -251,7 +251,7 @@
       "name": "app-shell",
       "type": "registry:ui",
       "title": "App Shell",
-      "description": "An app's frame: a sidebar on the page and one panel, with a docked aside, a right panel and a takeover.",
+      "description": "An app's frame: a list of its pages, a bar with where you are and the page beside them, or a sidebar and one panel.",
       "dependencies": [
         "cn@^0.5.2",
         "react-resizable-panels@^4.24.3"

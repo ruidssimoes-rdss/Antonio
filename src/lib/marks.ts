@@ -228,6 +228,10 @@ const moods = (kind: MarkKind, pages: string[]): Mark[] =>
 const words = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-24", release: "6.3.0" }))
 
+// App Shell's list look, 24 Dec 2026.
+const shellList = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-24", release: "6.4.0" }))
+
 const marks: Mark[] = [
   // The 3.0.0 cleanup: Questionnaire becomes a block, Slide to Confirm a
   // Motion study, Popup is Inline Select; Slider takes the range gap,
@@ -383,7 +387,7 @@ const marks: Mark[] = [
   // 3.24.0: Editorial page grows a product home and How it works; Media
   // Slot and Screen Stage load lazily, Screen Stage has an empty window.
   ...productSite("updated", ["blocks/editorial-page", "library/media-slot", "library/screen-stage"]),
-  ...sitePass("updated", ["library/rating", "library/calendar", "library/date-picker", "library/error-state", "library/chart", "library/paged-reader", "library/label", "library/menu", "library/app-shell"]),
+  ...sitePass("updated", ["library/rating", "library/calendar", "library/date-picker", "library/error-state", "library/chart", "library/paged-reader", "library/label", "library/menu"]),
   // 3.25.0: Editorial page grows a services site (Services home, What we
   // can do, a stepped enquiry); Media Slot takes a caption.
   ...servicesSite("updated", ["blocks/editorial-page", "library/media-slot", "library/segmented-control"]),
@@ -409,6 +413,8 @@ const marks: Mark[] = [
   ...moods("updated", ["blocks/long-read", "blocks/chapter", "blocks/practice", "blocks/exam", "blocks/results", "blocks/word", "blocks/words", "blocks/verb-forms", "blocks/flashcards", "blocks/starter-overview", "blocks/starter-list", "blocks/starter-settings", "blocks/pricing", "blocks/site-nav", "blocks/sign-in", "blocks/questionnaire", "blocks/onboarding-checklist", "blocks/unsaved-changes"]),
   // 6.3.0: a lone point on an area shows, and Chapter says each thing once.
   ...words("updated", ["library/chart", "blocks/chapter"]),
+  // 6.4.0: App Shell gains the list look.
+  ...shellList("updated", ["library/app-shell"]),
 ]
 
 

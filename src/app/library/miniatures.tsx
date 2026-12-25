@@ -2816,42 +2816,32 @@ function PromptBoxMini({ awake }: MiniatureProps) {
   )
 }
 
-// App Shell, Strip. The sidebar on the page colour (the mark,
-// plain nav rows, Bookings chosen) beside the one panel on --sheet with its
-// top row and a framed table. Awake: a row lights.
+// App Shell, List. The mark and the names down the left, the bar with where
+// you are and one button, and the page's rows. Awake: a row lights.
 function AppShellMini({ awake }: MiniatureProps) {
-  const rows = ["Marta Silva", "Leonor Santos", "Tomás Amaro"]
+  const rows = ["Marta Silva", "Leonor Santos", "Tomás Amaro", "Sofia Nunes"]
   return (
-    <div className="flex h-52 w-96 gap-3 overflow-hidden rounded-lg border bg-background p-1.5 text-left">
-      <div className="flex w-28 shrink-0 flex-col gap-3 pt-1">
-        <span className="flex h-7 items-center px-2.5 [&_svg]:size-5">
+    <div className="flex h-52 w-96 overflow-hidden rounded-lg border bg-background text-left text-sm">
+      <div className="flex w-28 shrink-0 flex-col gap-5 border-r px-4 pt-3">
+        <span className="flex size-5 items-center justify-center rounded-sm bg-primary text-primary-foreground [&_svg]:size-3.5">
           <AsteriskIcon />
         </span>
-        <div className="flex flex-col gap-0.5">
+        <div className="flex flex-col gap-2.5 text-muted-foreground">
           {["Overview", "Bookings", "Calendar", "Schools"].map((title) => (
-            <NavItem key={title} look="plain" render={<div />} active={title === "Bookings"}>
+            <span key={title} className={cn(title === "Bookings" && "font-medium text-foreground")}>
               {title}
-            </NavItem>
+            </span>
           ))}
         </div>
       </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-2.5 rounded-lg border bg-sheet p-3">
-        <div className="flex h-7 items-center justify-between text-sm">
-          <span>
-            Bookings <span className="px-1 text-muted-foreground">/</span>
-            <span className="text-muted-foreground">Overview</span>
-          </span>
-          <span className="flex h-6 items-center rounded-md bg-primary px-2 text-xs font-medium text-primary-foreground">New</span>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex h-11 shrink-0 items-center justify-between border-b px-4 font-medium">
+          Bookings
+          <span className="flex h-6 items-center rounded-md bg-primary px-2 text-xs text-primary-foreground">New</span>
         </div>
-        <div className="flex flex-col rounded-lg border text-sm">
+        <div className="flex flex-col px-4 pt-2">
           {rows.map((name, index) => (
-            <div
-              key={name}
-              className={cn(
-                "flex h-8 items-center border-b px-3 transition-colors duration-quick last:border-b-0",
-                awake && index === 0 && "bg-muted"
-              )}
-            >
+            <div key={name} className={cn("-mx-2 flex h-8 items-center rounded-md px-2 transition-colors duration-quick", awake && index === 0 && "bg-muted")}>
               {name}
             </div>
           ))}
