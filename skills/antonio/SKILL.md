@@ -213,7 +213,7 @@ The pieces (components/ui), the icons (components/icons), the hooks and antonio.
 ## 3. Theme first
 
 - Colours, sizes, radii, shadows and motion come from the theme's tokens. No new values: no hex codes, no colour functions, no bracketed arbitrary values.
-- The app's own accent lives in brand.css (`npx antonio-ui add brand`), the only file that sets anything over António: `--brand` and `--brand-foreground`, for Day and Night.
+- The app's own accent lives in brand.css (`npx antonio-ui add brand`), the only file that sets anything over António: `--brand` and `--brand-foreground`, for Day and Night. A page of another colour comes from `npx antonio-ui add brand --page "#f7f1e6"`, never from `--background` alone: the cards, the frame and the words have to follow it.
 - Change the theme before a component. A look that the tokens and a piece's props cannot give is a gap.
 - Spacing steps on the 4px scale only: 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64. Nothing between steps.
 - Two weights: 400 and 500.

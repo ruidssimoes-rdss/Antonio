@@ -163,7 +163,7 @@ function Switch({
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
-        className="pointer-events-none block rounded-sm bg-background ring-0 group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3 group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-(--spacing(0.5)))] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-(--spacing(0.5)))] data-checked:bg-primary-foreground dark:data-unchecked:bg-muted-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0"
+        className="pointer-events-none block rounded-sm bg-on-sunken ring-0 group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3 group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-(--spacing(0.5)))] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-(--spacing(0.5)))] data-checked:bg-primary-foreground dark:data-unchecked:bg-muted-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0"
       />
     </SwitchPrimitive.Root>
   )

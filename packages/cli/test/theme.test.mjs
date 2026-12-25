@@ -9,7 +9,7 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { test } from "node:test"
 
-import { brandCss, changed, checkTheme, contrastRatio, defaults, generateTheme, parseColour, readTheme } from "../bin/theme.mjs"
+import { strayPage, brandCss, changed, checkTheme, contrastRatio, defaults, generateTheme, parseColour, readTheme } from "../bin/theme.mjs"
 
 const cli = join(import.meta.dirname, "..", "bin", "antonio-ui.mjs")
 const fixture = join(import.meta.dirname, "fixtures", "drift-app")
@@ -59,6 +59,45 @@ test("a light accent is deepened for Day and its words stay readable", () => {
     assert.ok(contrastRatio(parseColour(theme[side].primary), parseColour(theme[side].background)) >= 4.5)
   }
   assert.equal(theme.night["primary-foreground"], "#111111")
+})
+
+test("a page colour carries to every surface and every word still reads", () => {
+  for (const page of ["#f7f1e6", "#e6d8bd", "#f0c4a4", "#ffd84d", "#eeeeee", "#13294b", "#3b1f45"]) {
+    for (const accent of [undefined, ...accents]) {
+      for (const contrast of ["soft", "standard", "high"]) {
+        const theme = generateTheme({ page, accent, contrast })
+        assert.deepEqual(theme.checks.filter((check) => !check.ok), [], `${page} ${accent} ${contrast}`)
+        assert.ok([theme.day.background, theme.night.background].includes(page), `${page} is not a page`)
+        const side = theme.day.background === page ? "day" : "night"
+        for (const name of ["sheet", "sidebar", "card"]) assert.notEqual(theme[side][name], defaults()[side][name], `${page} ${side} ${name} did not move`)
+        assert.deepEqual(strayPage(theme), [])
+        const back = readTheme(brandCss(theme))
+        assert.equal(back.night.sheet, theme.night.sheet)
+      }
+    }
+  }
+})
+
+test("António's own page changes no word, and a page nothing reads on is refused", () => {
+  const theme = generateTheme({ page: "#ffffff" })
+  for (const name of ["muted-foreground", "destructive", "success-ink", "quiet-foreground", "chart-1"]) assert.equal(theme.day[name], defaults().day[name])
+  assert.deepEqual(changed(theme).night, {})
+  for (const page of ["#7a5a3a", "#000000", "cream"]) assert.throws(() => generateTheme({ page }))
+})
+
+test("a brand set by hand keeps its hue on hover", () => {
+  const brand = readTheme(":root { --primary: #0f766e; --primary-foreground: #ffffff; }")
+  const lookup = (name) => brand.day[name.slice(2)]
+  const hover = parseColour(brand.day["primary-hover"], lookup)
+  assert.ok(hover.g > hover.r + 60, "the hover lost the brand's hue")
+  assert.ok(contrastRatio(parseColour("#ffffff"), hover) >= 4.5)
+})
+
+test("the check sees a page the frame does not follow, and cards that vanish at Night", () => {
+  assert.deepEqual(strayPage(readTheme(":root { --background: #e6d8bd; }\n.dark { --background: #13294b; }")), ["Day", "Night"])
+  assert.deepEqual(strayPage(defaults()), [])
+  const flat = checkTheme(readTheme(".dark { --background: #1d2b26; --card: #1d2b26; }"))
+  assert.equal(flat.find((check) => check.name === "Cards off the page").ok, false)
 })
 
 test("a grey accent is António's ink", () => {
@@ -131,7 +170,18 @@ test("check fails a brand file with pale words on a pale brand, and names the pa
   assert.ok(found.some((f) => f.found.startsWith("Night")))
 })
 
-test("the three options only go with add brand", () => {
+test("add brand --page writes a file that check passes, and check sees a page set by hand", () => {
+  const dir = app()
+  const added = run(dir, "add", "brand", "--accent", "#0f766e", "--page", "#e6d8bd")
+  assert.equal(added.status, 0, added.stdout + added.stderr)
+  assert.match(readFileSync(join(dir, "src/app/brand.css"), "utf8"), /--accent "#0f766e" --page "#e6d8bd"/)
+  assert.deepEqual(brandFindings(dir), [])
+  writeFileSync(join(dir, "src/app/brand.css"), ":root { --background: #f7f1e6; }\n")
+  assert.ok(brandFindings(dir).some((f) => f.rule === "brand-page" && f.kind === "look"))
+  assert.equal(run(dir, "add", "brand", "--page", "cream", "--yes").status, 1)
+})
+
+test("the brand options only go with add brand", () => {
   const dir = app()
   assert.equal(run(dir, "add", "button", "--accent", "#2f6af5").status, 1)
   assert.equal(run(dir, "add", "brand", "--accent", "teal").status, 1)

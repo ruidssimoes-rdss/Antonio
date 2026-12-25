@@ -211,7 +211,7 @@ function NumberStrip({
         className={cn(
           "flex size-7 shrink-0 items-center justify-center rounded-full outline-none transition-colors duration-quick ease-even focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 motion-reduce:transition-none [&_svg]:size-3.5",
           way > 0
-            ? "bg-primary text-primary-foreground hover:bg-primary/80"
+            ? "bg-primary text-primary-foreground hover:bg-primary-hover"
             : "bg-background text-foreground shadow-thumb hover:bg-tint-background dark:bg-accent dark:hover:bg-tint-accent"
         )}
       >

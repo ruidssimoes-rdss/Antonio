@@ -21,8 +21,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "6.4.0",
+    "release": "6.5.0",
     "changes": [
+      {
+        "date": "2026-12-25",
+        "version": "6.5.0",
+        "kind": "Fixed",
+        "text": "a brand colour keeps its hue on hover and press, where a brand set by hand turned black and a chat bubble's words washed out."
+      },
       {
         "date": "2026-12-12",
         "version": "3.20.0",
