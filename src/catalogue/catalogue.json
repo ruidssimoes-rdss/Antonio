@@ -1276,7 +1276,7 @@
     "site/patterns/review-agent-work"
    ],
    "requiresTokens": [],
-   "size": 1199,
+   "size": 1197,
    "synonyms": []
   },
   {
@@ -4383,7 +4383,7 @@
     "--size-focus",
     "--size-thumb"
    ],
-   "size": 1875,
+   "size": 1881,
    "synonyms": [],
    "intents": [
     "compare before and after images",
@@ -5458,7 +5458,7 @@
     "--size-row",
     "--size-row-label"
    ],
-   "size": 3081,
+   "size": 3080,
    "synonyms": [
     "dropdown",
     "actions menu",
@@ -8118,7 +8118,7 @@
     "--sidebar-border",
     "--sidebar-hover"
    ],
-   "size": 7293,
+   "size": 7295,
    "synonyms": [
     "side nav",
     "navigation"
@@ -8233,7 +8233,7 @@
     "--size-thumb",
     "--size-tick"
    ],
-   "size": 6607,
+   "size": 6608,
    "synonyms": [
     "range"
    ],
@@ -8739,7 +8739,7 @@
     "--duration-quick",
     "--ease-drum"
    ],
-   "size": 2488,
+   "size": 2493,
    "synonyms": [
     "toggle",
     "on off"

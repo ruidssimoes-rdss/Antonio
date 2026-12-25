@@ -100,7 +100,7 @@ function ImageCompare({
         aria-hidden="true"
         style={vertical ? { top: `${position}%` } : { left: `${position}%` }}
         className={cn(
-          "pointer-events-none absolute bg-background shadow-thumb dark:bg-foreground",
+          "pointer-events-none absolute bg-on-sunken shadow-thumb dark:bg-foreground",
           vertical ? "inset-x-0 h-px -translate-y-1/2" : "inset-y-0 w-px -translate-x-1/2"
         )}
       />
@@ -123,7 +123,7 @@ function ImageCompare({
       >
         <span
           className={cn(
-            "flex items-center justify-center rounded-thumb bg-background shadow-thumb group-focus-visible/handle:outline-(length:--size-focus) group-focus-visible/handle:outline-offset-1 group-focus-visible/handle:outline-ring group-focus-visible/handle:outline-solid dark:bg-foreground",
+            "flex items-center justify-center rounded-thumb bg-on-sunken shadow-thumb group-focus-visible/handle:outline-(length:--size-focus) group-focus-visible/handle:outline-offset-1 group-focus-visible/handle:outline-ring group-focus-visible/handle:outline-solid dark:bg-foreground",
             vertical ? "h-3.5 w-(--size-thumb)" : "h-(--size-thumb) w-3.5"
           )}
         >

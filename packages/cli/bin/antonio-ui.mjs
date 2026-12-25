@@ -5,8 +5,8 @@
 //   antonio-ui add <name...>       adds pieces, blocks, the brand file or the check;
 //                                  `add all` adds every piece. --replace lets it replace
 //                                  files that are not António's.
-//   antonio-ui add brand --accent "#0f766e" [--base warm|cool] [--contrast soft|high]
-//                                  works the brand file out from three inputs,
+//   antonio-ui add brand --accent "#0f766e" [--base warm|cool] [--contrast soft|high] [--page "#f7f1e6"]
+//                                  works the brand file out from these inputs,
 //                                  Day and Night, every pair passing its
 //                                  contrast check.
 //   antonio-ui add skill           writes António's agent skill to .claude/skills/antonio.
@@ -55,7 +55,7 @@ import { fileURLToPath } from "node:url"
 
 import { addName, resolve as resolveAsk } from "./resolve.mjs"
 import { readingPieces, spacingSteps as steps } from "./rules.mjs"
-import { bases, brandCss, checkTheme, contrasts, generateTheme, readTheme } from "./theme.mjs"
+import { bases, brandCss, checkTheme, contrasts, generateTheme, readTheme, strayPage } from "./theme.mjs"
 
 const installer = "shadcn@4.23.1"
 // ANTONIO_REGISTRY_URL points the installer at another copy of the site,
@@ -835,10 +835,11 @@ async function writeBrand(config, entry, look) {
     }
     if (before === null || normal(before) !== normal(content)) write(path, content)
     step(before === null ? `Wrote ${path}` : normal(before) === normal(content) ? `${path} is already this theme` : `Replaced ${path}`)
-    const { accent, base, contrast } = theme.inputs
+    const { accent, base, contrast, page } = theme.inputs
     note(`Accent ${accent ?? "António's ink"}, ${base} greys, ${contrast} contrast`)
     if (accent) note(`Day Primary ${theme.day.primary} with ${theme.day["primary-foreground"]} words, Night ${theme.night.primary} with ${theme.night["primary-foreground"]}`)
     if (accent && look.accent && theme.day.primary.toLowerCase() !== accent.toLowerCase()) note(`Day uses ${theme.day.primary}, the nearest to ${accent} that reads at 4.5:1 on the page`)
+    if (page) note(`Page ${theme.day.background} by Day, ${theme.night.background} by Night: cards, menus, the app frame and every word follow it`)
     note(`${theme.checks.length} contrast checks pass, Day and Night`)
   } else if (existsSync(at(path))) step(`${path} is yours and stays as it is`)
   else {
@@ -1337,8 +1338,9 @@ const checkRules = {
   dashes: { kind: "break", name: "No em or en dashes", fix: "Use a comma, colon, full stop or hyphen." },
   theme: { kind: "break", name: "António's tokens stay António's", fix: "The app's CSS sets a name antonio.css sets, and the app's value wins. Rename yours; the accent belongs in brand.css (npx antonio-ui add brand)." },
   edited: { kind: "break", name: "António files stay as António wrote them", fix: "Move the change into a file of the app's own that wraps or composes the piece, then npx antonio-ui update <name> --replace. A missing prop is a gap: log it in ANTONIO-GAPS.md." },
-  "brand-contrast": { kind: "break", name: "The brand file passes contrast", fix: "A pair in brand.css is under its minimum, so words or marks in the brand colour are hard to read. Deepen the Day colour or lighten the Night one, or let António work it out: npx antonio-ui add brand --accent \"#yourcolour\" --yes." },
+  "brand-contrast": { kind: "break", name: "The brand file passes contrast", fix: "A pair in brand.css is under its minimum, so words or marks in the brand colour are hard to read. Deepen the Day colour or lighten the Night one, or let António work it out: npx antonio-ui add brand --accent \"#yourcolour\" --yes, with --page \"#yourpage\" if the page has a colour." },
   "brand-unread": { kind: "look", name: "A brand colour the check could not read", fix: "The check reads hex, rgb(), oklch() and var(). Write the colour one of those ways so its contrast can be checked." },
+  "brand-page": { kind: "look", name: "The app frame does not follow the page colour", fix: "App Shell stands on --sheet and --sidebar, so --background alone changes nothing inside it. Let António work every surface out from the page: npx antonio-ui add brand --page \"#yourpage\" --yes (with --accent as well, if the app has one)." },
   "app-colours": { kind: "look", name: "Colours of the app's own", fix: "Tokens the app names in its own CSS. Fine for what António has no token for, such as categories; an accent belongs in brand.css, and every one needs a Night value too." },
   boxes: { kind: "look", rule: "Sections, not boxes", name: "A box inside a box", fix: 'A plain Card inside a Card is a section on its own: drop look="box" or look="paper" from the inner one. On António before 5.0, give it look="section".' },
   "by-hand": { kind: "look", rule: "Space by relationship", name: "A page spaced by hand", fix: "Page Column's parts and Site Column set the gaps, widths and type for their kind of page. Drop the gap, padding, width and text classes; for another rhythm, use another column." },
@@ -1545,7 +1547,9 @@ async function checkApp(paths, { json, all }) {
   if (brandFile && existsSync(at(brandFile)) && inScope(brandFile)) {
     // Over the app's own antonio.css, and António's values for what an older one lacks.
     const under = existsSync(at(themeFile)) ? readTheme(read(themeFile)) : undefined
-    for (const result of checkTheme(readTheme(read(brandFile), under))) {
+    const brand = readTheme(read(brandFile), under)
+    for (const side of strayPage(brand, under)) findings.push({ file: brandFile, line: 0, column: 0, rule: "brand-page", found: `${side}: --background is set, --sheet and --sidebar are not` })
+    for (const result of checkTheme(brand)) {
       if (result.ok) continue
       if (result.ratio === null) findings.push({ file: brandFile, line: 0, column: 0, rule: "brand-unread", found: `${result.side}: ${result.pair}` })
       else findings.push({ file: brandFile, line: 0, column: 0, rule: "brand-contrast", found: `${result.side}: ${result.pair} is ${result.ratio}, needs ${result.min}` })
@@ -2287,6 +2291,7 @@ const help = `António
   antonio-ui add brand --accent "#0f766e"
                                   Work brand.css out from an accent, Day and Night, contrast checked.
                                   --base warm or cool tints the greys; --contrast soft or high.
+                                  --page "#f7f1e6" colours the page; cards, the frame and words follow.
   antonio-ui add theme            Update the theme file.
   antonio-ui add skill            Add António's agent skill, so agents build the António way.
   antonio-ui update               See what António changed since, and update the pieces this app did not edit.
@@ -2314,7 +2319,7 @@ const [command, ...given] = process.argv.slice(2)
 const valued = {}
 const rest = []
 for (let i = 0; i < given.length; i++) {
-  const match = given[i].match(/^--(accent|base|contrast)(?:=(.*))?$/)
+  const match = given[i].match(/^--(accent|base|contrast|page)(?:=(.*))?$/)
   if (!match) rest.push(given[i])
   else valued[match[1]] = match[2] ?? given[++i] ?? ""
 }
@@ -2322,14 +2327,15 @@ const replace = rest.includes("--replace")
 const yes = rest.includes("--yes") || rest.includes("-y")
 const check = rest.includes("--check")
 const names = rest.filter((arg) => !arg.startsWith("-"))
-// The three inputs of a worked out brand file.
+// The inputs of a worked out brand file.
 let look = null
 if (Object.keys(valued).length) {
-  if (command !== "add" || !names.map(itemName).includes("antonio-brand")) stop("--accent, --base and --contrast go with: antonio-ui add brand")
+  if (command !== "add" || !names.map(itemName).includes("antonio-brand")) stop("--accent, --base, --contrast and --page go with: antonio-ui add brand")
   if (valued.accent !== undefined && !/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(valued.accent)) stop(`--accent takes a hex colour in quotes, like --accent "#0f766e"`)
+  if (valued.page !== undefined && !/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(valued.page)) stop(`--page takes a hex colour in quotes, like --page "#f7f1e6"`)
   if (valued.base !== undefined && !(valued.base in bases)) stop(`--base is one of: ${Object.keys(bases).join(", ")}`)
   if (valued.contrast !== undefined && !contrasts.includes(valued.contrast)) stop(`--contrast is one of: ${contrasts.join(", ")}`)
-  look = { accent: valued.accent, base: valued.base ?? "neutral", contrast: valued.contrast ?? "standard", yes }
+  look = { accent: valued.accent, base: valued.base ?? "neutral", contrast: valued.contrast ?? "standard", page: valued.page, yes }
 }
 
 if (command === "init") await init()

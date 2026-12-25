@@ -1,14 +1,19 @@
-// António's theme generator. Three inputs, one theme, Day and Night:
+// António's theme generator. Four inputs, one theme, Day and Night:
 //   accent    any hex colour; left out, the accent is António's ink
 //   base      "neutral" (the default), "warm" or "cool": the greys' tint
 //   contrast  "soft", "standard" (the default) or "high": how strong edges,
 //             marks and muted text are
+//   page      any light or dark hex colour for the page. A light one is Day's
+//              page and Night takes its hue; a dark one is Night's page and
+//              Day takes its hue. Cards, menus, the app frame, edges and every
+//              word follow it
 // With no inputs it returns António's own theme, value for value: the
 // tokens below are globals.css's, and scripts/theme-parity.mjs fails the
 // build when the two differ. There is no setting for how far an accent
 // reaches. It always carries to Primary, the focus ring, the range, the
 // selection, the current row and the marks (chart series, quiet marks), and
-// never to text, surfaces, edges or the status colours.
+// never to text, surfaces, edges or the status colours. The page never
+// changes the accent, only how light or deep it has to be to read.
 // Every theme it returns passes the checks in checkTheme; one it cannot
 // solve throws. No dependencies: the colour maths is here.
 
@@ -94,6 +99,16 @@ export function parseColour(value, lookup = () => undefined, depth = 0) {
   if (match) {
     const from = parseColour(match[1], lookup, depth + 1)
     return from && { ...from, a: match[2] === undefined ? from.a : number(match[2]) }
+  }
+  // One colour a step lighter or darker by its own lightness: Primary's hover
+  // and press in globals.css.
+  match = text.match(/^oklch\(\s*from\s+(var\([^)]*\)|#[0-9a-f]+)\s+calc\(l \+ clamp\((-?[\d.]+), \(([\d.]+) - l\) \* 1000, (-?[\d.]+)\)\)\s+c\s+h\s*\)$/)
+  if (match) {
+    const from = parseColour(match[1], lookup, depth + 1)
+    if (!from) return null
+    const lch = rgbToOklch(from)
+    const [low, turn, high] = match.slice(2).map(Number)
+    return { ...oklchToRgb({ ...lch, l: lch.l + Math.min(high, Math.max(low, (turn - lch.l) * 1000)) }), a: from.a }
   }
   match = text.match(/^oklch\(\s*([\d.]+%?)\s+([\d.]+%?)\s+([\d.]+)(?:deg)?\s*(?:\/\s*([\d.]+%?))?\s*\)$/)
   if (match) return oklchToRgb({ l: number(match[1]), c: number(match[2], 0.4), h: parseFloat(match[3]), a: match[4] === undefined ? 1 : number(match[4]) })
@@ -201,8 +216,8 @@ const tokens = {
   "on-sunken": ["#ffffff", "#3a3a3a"],
   "secondary-hover": ["rgb(0 0 0 / 9%)", "rgb(255 255 255 / 11%)"],
   "secondary-active": ["rgb(0 0 0 / 12%)", "rgb(255 255 255 / 13%)"],
-  "primary-hover": ["#333333", "#cfcfcf"],
-  "primary-active": ["#4d4d4d", "#b8b8b8"],
+  "primary-hover": ["oklch(from var(--primary) calc(l + clamp(-0.045, (0.3 - l) * 1000, 0.161)) c h)", "oklch(from var(--primary) calc(l + clamp(-0.097, (0.9 - l) * 1000, 0.045)) c h)"],
+  "primary-active": ["oklch(from var(--primary) calc(l + clamp(-0.09, (0.3 - l) * 1000, 0.26)) c h)", "oklch(from var(--primary) calc(l + clamp(-0.168, (0.9 - l) * 1000, 0.09)) c h)"],
   disabled: ["rgb(0 0 0 / 6%)", "rgb(255 255 255 / 4%)"],
   "disabled-foreground": ["#bababa", "#6b6b6b"],
   "border-subtle": ["rgb(0 0 0 / 2%)", "rgb(255 255 255 / 4%)"],
@@ -338,7 +353,7 @@ function applyContrast(side, level, night) {
   }
 }
 
-function applyAccent(day, night, accent) {
+function applyAccent(day, night, accent, paged) {
   const given = rgbToOklch(accent)
   const inks = [white, parseColour(tokens["primary-foreground"][1])]
   const sides = [
@@ -351,7 +366,7 @@ function applyAccent(day, night, accent) {
   for (const { side, start, chroma, max, night: isNight } of sides) {
     const read = reader({ ...side })
     const ground = read("background")
-    const answer = solveAccent({ hue: given.h, chroma, start, max, grounds: [ground, read("card"), read("sheet")], inks })
+    const answer = solveAccent({ hue: given.h, chroma, start, max, grounds: [ground, read("card"), read("sheet"), ...(paged ? [read("sidebar"), read("popover")] : [])], inks })
     if (!answer) throw new Error(`No ${isNight ? "Night" : "Day"} Primary passes for this accent`)
     solved.push({ ...answer, side, read, ground, isNight })
   }
@@ -391,6 +406,67 @@ function applyAccent(day, night, accent) {
   }
 }
 
+// ---- The page ---------------------------------------------------------------
+
+// Every surface follows the page by the steps António's own have. By Day they
+// are all the page, and the app frame a step deeper; by Night each is lifted
+// off the page by its own step, which is what shows a card there.
+const daySurfaces = { background: 0, card: 0, sheet: 0, popover: 0, tooltip: 0, "cloth-frame": 0, "cloth-sheet": 0, "cloth-well-top": 0, sidebar: -0.029, "cloth-well-bottom": -0.055 }
+const nightSurfaces = ["background", "card", "sheet", "popover", "tooltip", "sidebar", "cloth-frame", "cloth-sheet", "cloth-well-top", "cloth-well-bottom", "on-sunken"]
+
+function applyPage(day, night, page) {
+  const given = rgbToOklch(page)
+  const light = contrastRatio(parseColour(tokens.foreground[0]), page) >= 8
+  if (!light && given.l > 0.4) throw new Error("the page colour is neither light enough for Day nor dark enough for Night: use a lighter or a darker one, and keep this one as the accent")
+  if (given.l < 0.14) throw new Error("the page colour is too close to black to lift a card off it: use a lighter one")
+  const dayPage = light ? given : { l: 0.965, c: Math.min(given.c, 0.02), h: given.h }
+  const nightPage = light ? { l: rgbToOklch(parseColour(tokens.background[1])).l, c: Math.min(given.c * 0.5, 0.03), h: given.h } : given
+  for (const [name, step] of Object.entries(daySurfaces)) day[name] = step === 0 && light ? toHex(page) : toCss(oklchToRgb({ ...dayPage, l: dayPage.l + step }))
+  const own = rgbToOklch(parseColour(tokens.background[1])).l
+  for (const name of nightSurfaces) {
+    const step = rgbToOklch(parseColour(tokens[name][1])).l - own
+    night[name] = step === 0 && !light ? toHex(page) : toCss(oklchToRgb({ ...nightPage, l: nightPage.l + step }))
+  }
+}
+
+// Words and marks, moved the least it takes to read on everything the page
+// gives them to stand on: each surface, bare and under each fill.
+const surfaces = ["background", "card", "sheet", "popover", "sidebar"]
+const washes = ["muted", "secondary", "secondary-hover", "selected", "sidebar-accent", "popover-selected"]
+const hues = ["destructive", "success", "warning", "info"]
+
+function solveWords(side, isNight) {
+  // António's own theme sets the bar: 4.5:1, or what the same pair has there
+  // where a word on a strong tint has less, so its own page changes nothing.
+  const read = reader(side)
+  const own = reader(defaults()[isNight ? "night" : "day"])
+  const bare = (from) => surfaces.map(from)
+  const solve = (name, min, grounds) => {
+    const start = read(name)
+    const lch = rgbToOklch(start)
+    const bars = grounds(own, own(name)).map((ground) => Math.min(min, contrastRatio(own(name), ground)))
+    for (let d = 0; d <= 0.7; d += 0.004) {
+      const colour = d === 0 ? start : oklchToRgb({ ...lch, l: Math.max(0, Math.min(isNight ? 0.95 : 1, lch.l + d * (isNight ? 1 : -1))) })
+      if (!grounds(read, colour).every((ground, i) => contrastRatio(colour, ground) >= bars[i])) continue
+      if (d > 0) side[name] = toCss(colour)
+      return
+    }
+    throw new Error(`no ${isNight ? "Night" : "Day"} ${name} reads on this page colour`)
+  }
+  const on = (from, tints) => bare(from).flatMap((ground) => [ground, ...tints.map((tint) => over(tint, ground))])
+  solve("muted-foreground", 4.5, (from) => on(from, washes.map(from)))
+  for (const hue of hues) {
+    solve(hue, 4.5, (from, colour) => on(from, [alpha(colour, 0.1)]))
+    const [soft, strong] = isNight ? [0.2, 0.3] : [0.1, 0.2]
+    solve(`${hue}-ink`, 4.5, (from) => on(from, [from(`${hue}-subtle`), ...(hue === "destructive" ? [from("destructive-subtle-hover")] : []), alpha(from(hue), soft), alpha(from(hue), strong)]))
+  }
+  solve("cobalt", 4.5, (from, colour) => on(from, [isNight ? from("cobalt-subtle") : alpha(colour, 0.1)]))
+  solve("quiet-foreground", 3, (from) => on(from, ["muted", "secondary"].map(from)))
+  for (const name of ["mark-edge", "field-focus"]) solve(name, 3, bare)
+  // Quiet on purpose: as far from the page as on António's own.
+  for (const name of ["disabled-foreground", ...[1, 2, 3, 4, 5, 6, 7].map((i) => `chart-${i}`)]) solve(name, 3, (from) => [from("background")])
+}
+
 // ---- The checks -------------------------------------------------------------
 
 // Every pair a theme has to pass, Day and Night. `day` and `night` map token
@@ -418,7 +494,16 @@ export function checkTheme({ day, night }) {
     pair("Muted text on a card", "muted-foreground", "card", 4.5)
     pair("Text on the current row", "foreground", "selected", 4.5, "background")
     pair("Marks", "quiet-foreground", "background", 3)
+    pair("Primary's words on hover", "primary-foreground", "primary-hover", 4.5)
+    pair("Muted text on the app frame", "muted-foreground", "sidebar", 4.5)
+    pair("Muted text in a menu", "muted-foreground", "popover", 4.5)
+    pair("Red text", "destructive", "background", 4.5)
+    for (const hue of hues) pair(`${hue[0].toUpperCase()}${hue.slice(1)} words on their tint`, `${hue}-ink`, `${hue}-subtle`, 4.5, "card")
     if (label === "Night") {
+      // By Night a card has no edge: the step up from the page is all that shows it.
+      const [page, card, edge] = [read("background"), read("card"), read("raised-edge")]
+      const step = page && card ? Math.round(Math.abs(rgbToOklch(card).l - rgbToOklch(page).l) * 1000) / 1000 : null
+      out.push({ side: label, name: "Cards off the page", pair: "the step from --background to --card", ratio: step, min: 0.03, ok: Boolean(edge && edge.a > 0) || (step !== null && step >= 0.03) })
       const primary = read("primary")
       const l = primary ? Math.round(rgbToOklch(primary).l * 1000) / 1000 : null
       out.push({ side: label, name: "Night ceiling", pair: "--primary no lighter than António's Night Primary", ratio: l, min: Math.round(ceiling * 1000) / 1000, ok: l !== null && l <= ceiling + 0.001 })
@@ -427,33 +512,52 @@ export function checkTheme({ day, night }) {
   return out
 }
 
+// A page colour set by hand that the app frame does not follow: App Shell
+// stands on --sheet and --sidebar, so the page alone changes nothing there.
+export function strayPage({ day, night }, own = defaults()) {
+  return [["Day", day, own.day], ["Night", night, own.night]].flatMap(([label, side, from]) => {
+    const [now, was] = [reader(side), reader(from)]
+    const moved = (name) => Boolean(now(name)) && toCss(now(name)) !== toCss(was(name))
+    return moved("background") && !moved("sheet") && !moved("sidebar") ? [label] : []
+  })
+}
+
 // ---- The generator ----------------------------------------------------------
 
-export function generateTheme({ accent, base = "neutral", contrast = "standard" } = {}) {
+export function generateTheme({ accent, base = "neutral", contrast = "standard", page } = {}) {
   if (!(base in bases)) throw new Error(`base is one of ${Object.keys(bases).join(", ")}`)
   if (!contrasts.includes(contrast)) throw new Error(`contrast is one of ${contrasts.join(", ")}`)
   const colour = accent === undefined || accent === null ? null : parseColour(accent)
   if (accent && (!colour || colour.a < 1 || !/^#/.test(accent.trim()))) throw new Error("accent is a hex colour, like #2f6af5")
+  const ground = page === undefined || page === null ? null : parseColour(page)
+  if (page && (!ground || ground.a < 1 || !/^#/.test(page.trim()))) throw new Error("page is a hex colour, like #f7f1e6")
   const { day, night } = defaults()
   const greys = { ...scale }
-  if (bases[base] !== null) {
-    for (const name of Object.keys(greys)) greys[name] = toCss(tint(parseColour(greys[name]), bases[base]))
+  // The greys take the page's own hue, unless a base is asked for.
+  const hue = bases[base] ?? (ground && rgbToOklch(ground).c >= 0.004 ? rgbToOklch(ground).h : null)
+  if (hue !== null) {
+    for (const name of Object.keys(greys)) greys[name] = toCss(tint(parseColour(greys[name]), hue))
     // The Day frame reads the scale; carry its tinted step.
     day.sidebar = greys["antonio-150"]
-    applyBase(day, bases[base])
-    applyBase(night, bases[base])
+    applyBase(day, hue)
+    applyBase(night, hue)
   }
+  if (ground) applyPage(day, night, ground)
   if (contrast !== "standard") {
     applyContrast(day, contrast, false)
     applyContrast(night, contrast, true)
   }
   // An accent with no colour in it is António's ink: nothing to carry.
   const coloured = colour && rgbToOklch(colour).c >= 0.02
-  if (coloured) applyAccent(day, night, colour)
+  if (coloured) applyAccent(day, night, colour, Boolean(ground))
+  if (ground) {
+    solveWords(day, false)
+    solveWords(night, true)
+  }
   const checks = checkTheme({ day, night })
   const failed = checks.find((check) => !check.ok)
   if (failed) throw new Error(`${failed.side}: ${failed.name} (${failed.pair}) is ${failed.ratio}, under ${failed.min}`)
-  return { day, night, scale: greys, checks, inputs: { accent: coloured ? toHex(colour) : null, base, contrast } }
+  return { day, night, scale: greys, checks, inputs: { accent: coloured ? toHex(colour) : null, base, contrast, page: ground ? toHex(ground) : null } }
 }
 
 // Only what differs from António's own theme, per side.
@@ -466,10 +570,13 @@ export function changed(theme) {
 // The theme as a brand.css: imported after antonio.css, it holds only the
 // tokens that differ. Its first line holds the inputs, so it can be made again.
 export function brandCss(theme) {
-  const { day, night, scale: greys } = changed(theme)
-  const { accent, base, contrast } = theme.inputs
+  const { day, scale: greys } = changed(theme)
+  // :root is as strong as .dark and this file comes last, so whatever Day
+  // changes is written for Night too, even where Night keeps António's value.
+  const night = Object.fromEntries(Object.entries(theme.night).filter(([name, value]) => name in day || value !== defaults().night[name]))
+  const { accent, base, contrast, page } = theme.inputs
   const lines = (object) => Object.entries(object).map(([name, value]) => `  --${name}: ${value};`).join("\n")
-  const again = ["antonio-ui add brand", accent && `--accent "${accent}"`, base !== "neutral" && `--base ${base}`, contrast !== "standard" && `--contrast ${contrast}`].filter(Boolean).join(" ")
+  const again = ["antonio-ui add brand", accent && `--accent "${accent}"`, base !== "neutral" && `--base ${base}`, contrast !== "standard" && `--contrast ${contrast}`, page && `--page "${page}"`].filter(Boolean).join(" ")
   return `/* Made by: ${again}
    António worked these values out from the inputs above, Day and Night, and
    every pair passes its contrast check. Run the line again to change them;

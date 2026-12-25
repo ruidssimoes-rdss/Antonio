@@ -2,6 +2,21 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.5.0
+
+25 December 2026
+
+### New
+
+- **Brand**: `antonio-ui add brand --page "#f7f1e6"` colours the page. A light colour is the Day page and a dark one the Night page; the other side takes its hue. Cards, menus, the app frame, greys and status colours are worked out from it, with every word checked for contrast. It goes with `--accent`, `--base` and `--contrast`. Version `0.13.0`.
+- **Installer**: `antonio-ui check` finds more in `brand.css`: words on the app frame, in menus and on status tints, words on the main button when pointed at, cards that vanish at Night, and a page colour the app frame does not follow.
+
+### Fixed
+
+- **Button, Badge, Bubble, Page Strip**: a brand colour keeps its hue on hover and press, where a brand set by hand turned black and a chat bubble's words washed out.
+- **Chart**: the words along the axes read at Night.
+- **Switch, Slider, Image Compare, Menu**: the thumb stays white on a coloured page.
+
 ## 6.4.0
 
 24 December 2026

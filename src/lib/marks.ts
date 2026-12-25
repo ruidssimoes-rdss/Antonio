@@ -232,6 +232,10 @@ const words = (kind: MarkKind, pages: string[]): Mark[] =>
 const shellList = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-24", release: "6.4.0" }))
 
+// 6.5.0, 25 Dec 2026: a page colour for a brand.
+const pageColour = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-25", release: "6.5.0" }))
+
 const marks: Mark[] = [
   // The 3.0.0 cleanup: Questionnaire becomes a block, Slide to Confirm a
   // Motion study, Popup is Inline Select; Slider takes the range gap,
@@ -415,6 +419,8 @@ const marks: Mark[] = [
   ...words("updated", ["library/chart", "blocks/chapter"]),
   // 6.4.0: App Shell gains the list look.
   ...shellList("updated", ["library/app-shell"]),
+  // 6.5.0: a page colour, and thumbs and hovers that hold under a brand.
+  ...pageColour("updated", ["get-started", "library/button", "library/bubble", "library/chart", "library/switch", "library/slider"]),
 ]
 
 

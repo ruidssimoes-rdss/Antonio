@@ -508,7 +508,7 @@ function Slider({
                   visuals.current[index] = node
                 }}
                 className={cn(
-                  "relative flex items-center justify-center rounded-thumb bg-background shadow-thumb group-has-[:focus-visible]/thumb:outline-(length:--size-focus) group-has-[:focus-visible]/thumb:outline-offset-1 group-has-[:focus-visible]/thumb:outline-ring group-has-[:focus-visible]/thumb:outline-solid dark:bg-foreground",
+                  "relative flex items-center justify-center rounded-thumb bg-on-sunken shadow-thumb group-has-[:focus-visible]/thumb:outline-(length:--size-focus) group-has-[:focus-visible]/thumb:outline-offset-1 group-has-[:focus-visible]/thumb:outline-ring group-has-[:focus-visible]/thumb:outline-solid dark:bg-foreground",
                   vertical ? "h-3.5 w-(--size-thumb)" : "h-(--size-thumb) w-3.5"
                 )}
               >

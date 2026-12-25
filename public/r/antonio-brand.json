@@ -13,6 +13,14 @@
   ],
   "type": "registry:file",
   "meta": {
-    "release": "6.4.0"
+    "release": "6.5.0",
+    "changes": [
+      {
+        "date": "2026-12-25",
+        "version": "6.5.0",
+        "kind": "New",
+        "text": "`antonio-ui add brand --page \"#f7f1e6\"` colours the page. A light colour is the Day page and a dark one the Night page; the other side takes its hue. Cards, menus, the app frame, greys and status colours are worked out from it, with every word checked for contrast. It goes with `--accent`, `--base` and `--contrast`. Version `0.13.0`."
+      }
+    ]
   }
 }
