@@ -1659,9 +1659,53 @@
      "type": "string",
      "required": true,
      "description": ""
+    },
+    {
+     "name": "look",
+     "type": "AreaLook",
+     "required": false,
+     "description": "",
+     "default": "\"fill\""
     }
    ],
    "also": "ComponentProps<typeof RechartsPrimitive.Area> (without ref)"
+  },
+  {
+   "name": "ChartMarker",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "The visible label."
+    },
+    {
+     "name": "detail",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "side",
+     "type": "\"start\" | \"end\"",
+     "required": false,
+     "description": "Which side of its trigger it opens on.",
+     "default": "\"end\""
+    }
+   ],
+   "also": "ComponentProps<typeof RechartsPrimitive.ReferenceLine> (without ref, label)"
+  },
+  {
+   "name": "ChartPoint",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label."
+    }
+   ],
+   "also": "ComponentProps<typeof RechartsPrimitive.ReferenceDot> (without ref, label)"
   },
   {
    "name": "ChartStrip",
@@ -3262,6 +3306,62 @@
     }
    ],
    "also": ""
+  },
+  {
+   "name": "DiffReview",
+   "props": [
+    {
+     "name": "before",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "after",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "title",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "What the text is: \"Your draft, made shorter\"."
+    },
+    {
+     "name": "action",
+     "type": "string",
+     "required": false,
+     "description": "The last button once every change is answered, and while some are open.",
+     "default": "\"Done\""
+    },
+    {
+     "name": "actionAll",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"Keep all\""
+    },
+    {
+     "name": "onAction",
+     "type": "(text: string) => void",
+     "required": false,
+     "description": "The text as answered; a change still open is kept."
+    },
+    {
+     "name": "onAnswer",
+     "type": "(text: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof diffReviewLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"section\"> (without title, children, onChange)"
   }
  ],
  "document-viewer": [
@@ -4512,6 +4612,125 @@
    "also": "ComponentProps<\"div\"> (without children)"
   }
  ],
+ "inbox": [
+  {
+   "name": "Inbox",
+   "props": [
+    {
+     "name": "list",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": "The groups of rows."
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": false,
+     "description": "On a phone: the message is on screen, in place of the list.",
+     "default": "false"
+    },
+    {
+     "name": "onBack",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof inboxLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "<div>"
+  },
+  {
+   "name": "InboxGroup",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "The visible label."
+    }
+   ],
+   "also": "ComponentProps<\"section\"> (without aria-label)"
+  },
+  {
+   "name": "InboxItem",
+   "props": [
+    {
+     "name": "from",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "time",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "subject",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "preview",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "unread",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "current",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "also": "ComponentProps<\"button\"> (without children)"
+  },
+  {
+   "name": "InboxMessage",
+   "props": [
+    {
+     "name": "subject",
+     "type": "React.ReactNode",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "detail",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "also": "<article>"
+  },
+  {
+   "name": "InboxText",
+   "props": [
+    {
+     "name": "children",
+     "type": "string",
+     "required": true,
+     "description": "The content."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
  "inline-edit": [
   {
    "name": "InlineEdit",
@@ -4541,6 +4760,13 @@
      "required": false,
      "description": "Which of the piece's sizes it takes.",
      "default": "\"body\""
+    },
+    {
+     "name": "align",
+     "type": "\"start\" | \"end\"",
+     "required": false,
+     "description": "\"end\": the text ends at the row's edge, for a value across from its name.",
+     "default": "\"start\""
     },
     {
      "name": "placeholder",
@@ -5775,6 +6001,12 @@
      "description": "Called when an item is chosen."
     },
     {
+     "name": "onAction",
+     "type": "(notification: Notification, action: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
      "name": "now",
      "type": "Date",
      "required": false,
@@ -5815,6 +6047,12 @@
      "type": "(notification: Notification) => void",
      "required": false,
      "description": "Called when an item is chosen."
+    },
+    {
+     "name": "onAction",
+     "type": "(notification: Notification, action: string) => void",
+     "required": false,
+     "description": ""
     },
     {
      "name": "now",
@@ -7600,6 +7838,97 @@
    "also": "<div>"
   }
  ],
+ "schedule": [
+  {
+   "name": "Schedule",
+   "props": [
+    {
+     "name": "days",
+     "type": "string[]",
+     "required": true,
+     "description": "The dates shown, in order."
+    },
+    {
+     "name": "events",
+     "type": "ScheduleEvent[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "bands",
+     "type": "ScheduleBand[]",
+     "required": false,
+     "description": "",
+     "default": "[]"
+    },
+    {
+     "name": "from",
+     "type": "number",
+     "required": false,
+     "description": "The first and last hour drawn.",
+     "default": "8"
+    },
+    {
+     "name": "to",
+     "type": "number",
+     "required": false,
+     "description": "",
+     "default": "19"
+    },
+    {
+     "name": "today",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "now",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "view",
+     "type": "\"week\" | \"day\"",
+     "required": false,
+     "description": "",
+     "default": "\"week\""
+    },
+    {
+     "name": "day",
+     "type": "string",
+     "required": false,
+     "description": "The day on screen when one shows at a time; today, or the first, unless set."
+    },
+    {
+     "name": "onDayChange",
+     "type": "(day: string) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onEventSelect",
+     "type": "(event: ScheduleEvent) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"en-GB\""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof scheduleLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    }
+   ],
+   "also": "ComponentProps<\"div\"> (without children)"
+  }
+ ],
  "screen-stage": [
   {
    "name": "ScreenStage",
@@ -8224,6 +8553,13 @@
      "required": false,
      "description": "Which of the piece's sizes it takes.",
      "default": "\"default\""
+    },
+    {
+     "name": "look",
+     "type": "\"field\" | \"quiet\"",
+     "required": false,
+     "description": "",
+     "default": "\"field\""
     }
    ],
    "also": "SelectPrimitive.Trigger.Props"

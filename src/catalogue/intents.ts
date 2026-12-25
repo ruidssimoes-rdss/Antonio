@@ -238,7 +238,9 @@ const intents: Record<string, Intents> = {
   "piece/prompt-box": { intents: ["chat composer for an assistant", "type a prompt", "box to ask an assistant", "ask the ai"] },
   "piece/trace": { intents: ["show the steps an agent took"] },
   "piece/pulse": { intents: ["show what an assistant is doing right now"] },
-  "piece/notification-inbox": { intents: ["show notifications in a bell menu", "bell with a list of what happened"] },
+  "piece/notification-inbox": { intents: ["show notifications in a bell menu", "bell with a list of what happened", "answer a notification without opening it"] },
+  "piece/inbox": { intents: ["list messages beside the open one", "read and answer messages", "email app layout", "sort messages by what they need"] },
+  "piece/schedule": { intents: ["show a week by the hour", "show one day by the hour", "timetable with bookings in it", "see what moved this week"] },
 
   // Blocks
   "block/starter-list": { intents: ["list page with filters and a right panel", "start a list page", "new app list screen", "page with a table and a panel on the right"] },
@@ -248,6 +250,8 @@ const intents: Record<string, Intents> = {
   "block/sign-in": { intents: ["sign in screen", "login page", "sign up and reset password", "log in screen with email and password", "sign up form"] },
   "block/empty-states": { intents: ["list page with nothing to show"] },
   "block/unsaved-changes": { intents: ["show save only after a change", "warn about unsaved changes", "bar with save and discard"] },
+  "block/messages": { intents: ["start an inbox page", "check a reply an assistant wrote and send it"] },
+  "block/week": { intents: ["start a calendar page for bookings", "plan a week of shifts or lessons"] },
   "block/agent-approval": { intents: ["review and approve what an assistant proposes"] },
   "block/pricing": { intents: ["pricing plans with monthly and yearly", "price table", "three plans side by side"] },
   "block/editorial-page": { intents: ["hero at the top of a landing page", "hero with a picture", "frequently asked questions section", "footer of a website", "portfolio home page"] },

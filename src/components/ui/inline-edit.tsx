@@ -17,6 +17,8 @@ type InlineEditProps = {
   defaultValue?: string
   onSave?: (value: string) => string | void | Promise<string | void>
   size?: "title" | "body"
+  // "end": the text ends at the row's edge, for a value across from its name.
+  align?: "start" | "end"
   placeholder?: string
   saving?: boolean
   error?: string
@@ -35,6 +37,7 @@ function InlineEdit({
   defaultValue = "",
   onSave,
   size = "body",
+  align = "start",
   placeholder = "Empty",
   saving: forceSaving,
   error: forceError,
@@ -102,6 +105,7 @@ function InlineEdit({
           "group/inline-edit -mx-2 flex w-full min-w-0 items-center gap-2 rounded-lg text-left transition-colors duration-quick hover:bg-accent motion-reduce:transition-none",
           box[size],
           size === "title" && "font-medium",
+          align === "end" && "flex-row-reverse text-end",
           className
         )}
       >
@@ -144,6 +148,7 @@ function InlineEdit({
             "w-full min-w-0 rounded-lg border border-field-focus bg-transparent ring-3 ring-halo outline-none placeholder:text-muted-foreground aria-invalid:border-destructive aria-invalid:ring-destructive/20 read-only:text-muted-foreground dark:bg-input/30 dark:aria-invalid:ring-destructive/40",
             box[size],
             size === "title" && "font-medium",
+            align === "end" && "text-end",
             saving && "pr-8"
           )}
         />

@@ -42,6 +42,21 @@ function Inbox({ defaultOpen }: { defaultOpen?: boolean }) {
   )
 }
 
+const asks: Notification[] = [
+  { id: "a1", title: "Ana Vieira wants Friday off", description: "She has two lessons. Vasco is free for both.", time: at(5, 9, 32), media: person("AV"), actions: [{ id: "give", label: "Give to Vasco" }, { id: "refuse", label: "Say no" }] },
+  { id: "a2", title: "Duarte Pereira's card was refused", description: "€90 for Tuesday, second try.", time: at(5, 9, 5), media: <CreditCardIcon />, actions: [{ id: "link", label: "Send a new link" }] },
+]
+const outcomes: Record<string, string> = { give: "Vasco has both lessons, Ana knows", refuse: "Ana keeps both lessons", link: "New link sent to Duarte" }
+
+function Asks() {
+  const [items, setItems] = React.useState(asks)
+  return (
+    <div className="w-88 max-w-full rounded-xl border border-border p-1.5">
+      <NotificationList notifications={items} now={now} onAction={(item, action) => setItems((list) => list.map((each) => (each.id === item.id ? { ...each, done: outcomes[action] } : each)))} />
+    </div>
+  )
+}
+
 function NotificationInboxDemo() {
   return (
     <>
@@ -60,6 +75,9 @@ function NotificationInboxDemo() {
         <div className="w-88 max-w-full rounded-xl border border-border p-1.5">
           <NotificationList notifications={start.slice(0, 4)} now={now} />
         </div>
+      </Row>
+      <Row label="Answered in the row">
+        <Asks />
       </Row>
       <Row label="Nothing new">
         <div className="w-88 max-w-full rounded-xl border border-border">

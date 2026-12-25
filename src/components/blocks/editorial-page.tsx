@@ -2584,7 +2584,7 @@ const wide: EditorialWide = {
   },
   news: { label: "New in Maré", title: "Swap a lesson when the swell drops", date: "18 Dec 2026", href: "#new" },
   picture: { src: "/blocks/editorial/clouds-day.webp", srcDark: "/blocks/editorial/clouds-night.webp" },
-  screen: { src: "/blocks/editorial/screen-day.webp", srcDark: "/blocks/editorial/screen-night.webp", alt: "A school's overview: today's lessons, bookings and payments." },
+  screen: { src: "/blocks/editorial/screen-day.webp", srcDark: "/blocks/editorial/screen-night.webp", alt: "A school's messages, sorted by what each needs, with a reply ready to send." },
   tools: {
     lead: "Every plan does everything.",
     rail: "Only the number of pupils changes, and there is no top tier to be talked into.",

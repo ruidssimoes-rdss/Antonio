@@ -990,6 +990,10 @@
       "dependencies": [
         "cn@^0.5.2"
       ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button"
+      ],
       "files": [
         {
           "path": "src/components/ui/diff.tsx",
@@ -1360,6 +1364,26 @@
           "path": "src/components/ui/image-compare.tsx",
           "type": "registry:ui",
           "target": "@ui/image-compare.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inbox",
+      "type": "registry:ui",
+      "title": "Inbox",
+      "description": "Messages in groups down the left, the open one beside them, one at a time on a phone.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/inbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/inbox.tsx"
         }
       ]
     },
@@ -2312,6 +2336,22 @@
           "path": "src/components/ui/scene.tsx",
           "type": "registry:ui",
           "target": "@ui/scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "schedule",
+      "type": "registry:ui",
+      "title": "Schedule",
+      "description": "A week by the hour where only what changed stands out, and one day at a time on a phone.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/schedule.tsx",
+          "type": "registry:ui",
+          "target": "@ui/schedule.tsx"
         }
       ]
     },
@@ -3347,20 +3387,16 @@
       "name": "starter-settings",
       "type": "registry:block",
       "title": "Settings starter",
-      "description": "A bare settings page to start an app from.",
+      "description": "Settings as quiet rows, each value changed where it stands.",
       "registryDependencies": [
         "@antonio/alert-dialog",
         "@antonio/antonio-icons",
         "@antonio/app-shell",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/card",
-        "@antonio/description-list",
-        "@antonio/dropdown-menu",
         "@antonio/field",
-        "@antonio/input-group",
+        "@antonio/inline-edit",
         "@antonio/page-column",
-        "@antonio/page-header",
         "@antonio/select",
         "@antonio/switch"
       ],
@@ -3813,22 +3849,69 @@
       ]
     },
     {
-      "name": "agent-approval",
+      "name": "messages",
       "type": "registry:block",
-      "title": "Agent approval",
-      "description": "Assistant proposals ready for review and approval.",
+      "title": "Messages",
+      "description": "An inbox sorted by what each message asks, with replies ready to check and send.",
       "registryDependencies": [
         "@antonio/antonio-icons",
         "@antonio/app-shell",
-        "@antonio/badge",
-        "@antonio/breadcrumb",
+        "@antonio/avatar",
+        "@antonio/button",
+        "@antonio/diff",
+        "@antonio/inbox",
+        "@antonio/link",
+        "@antonio/notification-inbox",
+        "@antonio/prompt-box",
+        "@antonio/separator",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/messages.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/messages.tsx"
+        }
+      ]
+    },
+    {
+      "name": "week",
+      "type": "registry:block",
+      "title": "Week",
+      "description": "A week of lessons where only what changed stands out, one day at a time on a phone.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/button",
+        "@antonio/description-list",
+        "@antonio/diff",
+        "@antonio/schedule",
+        "@antonio/segmented-control",
+        "@antonio/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/week.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/week.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-approval",
+      "type": "registry:block",
+      "title": "Agent approval",
+      "description": "What an assistant found and did, with the one decision it leaves to a person.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
         "@antonio/bubble",
         "@antonio/button",
-        "@antonio/card",
         "@antonio/diff",
         "@antonio/hold-to-confirm",
+        "@antonio/item",
         "@antonio/message",
-        "@antonio/separator",
+        "@antonio/prompt-box",
         "@antonio/text",
         "@antonio/trace"
       ],
@@ -4430,6 +4513,7 @@
         "@antonio/halftone-field",
         "@antonio/hover-card",
         "@antonio/image-compare",
+        "@antonio/inbox",
         "@antonio/inline-edit",
         "@antonio/input",
         "@antonio/input-group",
@@ -4474,6 +4558,7 @@
         "@antonio/resizable",
         "@antonio/rolling-counter",
         "@antonio/scene",
+        "@antonio/schedule",
         "@antonio/screen-stage",
         "@antonio/scroll-area",
         "@antonio/search-input",
@@ -4583,8 +4668,10 @@
         "@antonio/number-field",
         "@antonio/period-picker",
         "@antonio/reconciliation",
+        "@antonio/schedule",
         "@antonio/swatch-picker",
-        "@antonio/team-permissions"
+        "@antonio/team-permissions",
+        "@antonio/week"
       ]
     },
     {

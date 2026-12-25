@@ -70,7 +70,7 @@ const combinations: Combination[] = [
   {
     slug: "chart-card",
     name: "Chart card",
-    line: "A title, the period it covers and a chart, in one card.",
+    line: "A title that says the point, and the chart that shows it, in one card.",
     parts: ["card", "chart", "segmented-control"],
     intents: ["card with a chart and a period switch", "chart in a box with a title", "card with a graph"],
   },

@@ -1,5 +1,6 @@
 "use client"
 
+import { Field, FieldTitle } from "@/components/ui/field"
 import { InlineEdit } from "@/components/ui/inline-edit"
 
 import { Row } from "./row"
@@ -23,6 +24,12 @@ function InlineEditDemo() {
         <div className="w-96 px-2">
           <InlineEdit aria-label="Instructor" defaultValue="Miguel Costa" onSave={save} />
         </div>
+      </Row>
+      <Row label="At the end of a row">
+        <Field orientation="horizontal" className="w-80 items-center">
+          <FieldTitle>Contact email</FieldTitle>
+          <InlineEdit align="end" aria-label="Contact email" defaultValue="ola@mare.example" className="-me-2 w-1/2" />
+        </Field>
       </Row>
       <Row label="Empty">
         <div className="w-96 px-2">

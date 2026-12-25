@@ -18,6 +18,7 @@ import {
   HistoryIcon,
   type IconComponent,
   InboxIcon,
+  MailIcon,
   InfoIcon,
   LibraryIcon,
   LinkIcon,
@@ -290,6 +291,8 @@ import { TreeViewDemo } from "./demos/tree-view"
 import { TruncateDemo } from "./demos/truncate"
 import { InspectorDemo } from "./demos/inspector"
 import { NotificationInboxDemo } from "./demos/notification-inbox"
+import { InboxDemo } from "./demos/inbox"
+import { ScheduleDemo } from "./demos/schedule"
 import { ProseDemo } from "./demos/prose"
 import { ShortcutSheetDemo } from "./demos/shortcut-sheet"
 import { SwatchPickerDemo } from "./demos/swatch-picker"
@@ -1782,7 +1785,7 @@ import {
     icon: DiffIcon,
     description: "What changed between two texts, inline or side by side, and a single value's change.",
     Demo: DiffDemo,
-    code: `import { Diff, DiffValue } from "@/components/ui/diff"
+    code: `import { Diff, DiffReview, DiffValue } from "@/components/ui/diff"
 
 <Diff
   before="Controls are 32px high with 8px corners."
@@ -1791,10 +1794,21 @@ import {
 
 <Diff before={before} after={after} layout="split" />
 
+// Each change kept or undone where it sits.
+<DiffReview
+  title="Your draft, made shorter"
+  before={draft}
+  after={shorter}
+  action="Send"
+  actionAll="Keep all and send"
+  onAction={(text) => send(text)}
+/>
+
 <DiffValue from="32px" to="28px" />`,
     use: [
       "Reviewing an edit: a changed description, a setting, a note.",
       "Inline for short text, side by side when the before and after both need reading.",
+      "DiffReview when someone decides on each change, such as a text an assistant rewrote.",
       "DiffValue for one field in a history or an audit list.",
     ],
   },
@@ -2550,6 +2564,7 @@ async function save(value: string) {
     use: [
       "Renaming in place, like a page title or a row's name, where a whole form is too much.",
       "Leaving the field saves too. Escape puts the old text back.",
+      "At the end of a settings row, align end, the setting's name at the start.",
       "For several fields at once, use a Form or a Dialog.",
     ],
   },
@@ -3125,6 +3140,69 @@ import { NavItem, NavItemChildren, NavItemTrailing, NavList } from "@/components
     ],
   },
   {
+    slug: "inbox",
+    name: "Inbox",
+    group: "Conversation",
+    icon: MailIcon,
+    description: "Messages in groups down the left, the open one beside them, one at a time on a phone.",
+    Demo: InboxDemo,
+    code: `import { Inbox, InboxGroup, InboxItem, InboxMessage, InboxText } from "@/components/ui/inbox"
+
+<Inbox
+  open={reading}
+  onBack={() => setReading(false)}
+  list={
+    <InboxGroup label="Needs you">
+      <InboxItem
+        from="Leonor Santos"
+        time="09:42"
+        subject="Friday doesn't work for me"
+        preview="Is there anything on Saturday?"
+        unread
+        current={openId === "leonor"}
+        onClick={() => open("leonor")}
+      />
+    </InboxGroup>
+  }
+>
+  <InboxMessage subject="Friday doesn't work for me" detail="Leonor Santos, private lesson">
+    <InboxText>{message.body}</InboxText>
+  </InboxMessage>
+</Inbox>`,
+    use: [
+      "Anywhere people write in and someone answers. In App Shell, with contentAlign fill.",
+      "Name the groups for what a message asks (Needs you, Reply ready), not for its date.",
+      "A reply prepared by an assistant goes under the message as a Diff Review; without one, a Prompt Box.",
+    ],
+  },
+  {
+    slug: "schedule",
+    name: "Schedule",
+    group: "Data and Display",
+    icon: CalendarCheckIcon,
+    description: "A week by the hour where only what changed stands out, and one day at a time on a phone.",
+    Demo: ScheduleDemo,
+    code: `import { Schedule } from "@/components/ui/schedule"
+
+<Schedule
+  days={["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"]}
+  events={[
+    { id: "a", date: "2026-12-01", start: "09:00", end: "10:30", title: "Marta Silva", detail: "Beginner, Miguel" },
+    { id: "b", date: "2026-12-03", start: "10:00", end: "11:30", title: "Beginner group", detail: "To Friday 10:00", state: "moved" },
+    { id: "c", date: "2026-12-04", start: "10:00", end: "11:30", title: "Beginner group", detail: "5, Miguel", state: "new" },
+  ]}
+  bands={[{ date: "2026-12-03", start: "10:00", end: "16:00", label: "Wind, 38 km/h" }]}
+  today="2026-12-02"
+  now="09:48"
+  onEventSelect={(event) => open(event.id)}
+/>`,
+    use: [
+      "Bookings, shifts and rooms: things with a day and an hour. To pick a date, use Calendar or Date Picker.",
+      "Give a state (new, waiting, moved) only to what changed; the rest stays plain.",
+      "It fills its parent's height and scrolls inside. Under 576px of its own width it is one day at a time.",
+    ],
+  },
+  {
     slug: "notification-inbox",
     name: "Notification Inbox",
     group: "Feedback",
@@ -3151,11 +3229,14 @@ const notifications: Notification[] = [
   now={now}
   onSelect={(item) => markRead(item.id)}
   onMarkAllRead={markAllRead}
+  // For items with actions: settle it, then set done on the item.
+  onAction={(item, action) => settle(item.id, action)}
   foot={<Link href="/settings/notifications">Notification settings</Link>}
 />`,
     use: [
       "Things that happened while someone was away and still need a look: a moved lesson, a reply, a payout.",
       "For a moment's feedback on what someone just did, use Toast. For a notice about the whole page, Banner.",
+      "Give an item actions when it asks for something small, so it is answered in the row; set done and it folds to one line.",
       "Choosing a row marks it read and should take people to the thing it is about.",
       "NotificationList is the same list without the bell, for an Inbox page or a panel.",
     ],
@@ -3876,6 +3957,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
     use: [
       "One choice from about 3 to 10 options.",
       "In a form, put it in a Field with a FieldLabel.",
+      "In a row of settings, look quiet on the trigger: the value opens where it stands, with no box.",
       "For 2 options that switch something on or off, use a Switch.",
     ],
   },

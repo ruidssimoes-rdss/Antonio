@@ -62,6 +62,7 @@
     "@antonio/halftone-field",
     "@antonio/hover-card",
     "@antonio/image-compare",
+    "@antonio/inbox",
     "@antonio/inline-edit",
     "@antonio/input",
     "@antonio/input-group",
@@ -106,6 +107,7 @@
     "@antonio/resizable",
     "@antonio/rolling-counter",
     "@antonio/scene",
+    "@antonio/schedule",
     "@antonio/screen-stage",
     "@antonio/scroll-area",
     "@antonio/search-input",
@@ -150,6 +152,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.5.0"
+    "release": "6.6.0"
   }
 }

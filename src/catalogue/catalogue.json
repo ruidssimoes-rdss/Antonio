@@ -552,6 +552,14 @@
     },
     {
      "kind": "block",
+     "slug": "messages"
+    },
+    {
+     "kind": "block",
+     "slug": "week"
+    },
+    {
+     "kind": "block",
      "slug": "agent-approval"
     },
     {
@@ -616,7 +624,7 @@
     "--text-nav-lead",
     "--text-nav-lead--line-height"
    ],
-   "size": 33096,
+   "size": 33195,
    "synonyms": [
     "layout",
     "sidebar layout",
@@ -769,6 +777,10 @@
     {
      "kind": "block",
      "slug": "right-panels"
+    },
+    {
+     "kind": "block",
+     "slug": "messages"
     }
    ],
    "usedBy": [
@@ -908,10 +920,6 @@
     },
     {
      "kind": "block",
-     "slug": "agent-approval"
-    },
-    {
-     "kind": "block",
      "slug": "course-home"
     },
     {
@@ -953,7 +961,6 @@
     "site/patterns/no-results",
     "site/patterns/overview",
     "site/patterns/record",
-    "site/patterns/review-agent-work",
     "site/tinker"
    ],
    "requiresTokens": [],
@@ -1140,10 +1147,6 @@
     },
     {
      "kind": "block",
-     "slug": "starter-settings"
-    },
-    {
-     "kind": "block",
      "slug": "starter-overview"
     },
     {
@@ -1189,10 +1192,6 @@
     {
      "kind": "block",
      "slug": "unsaved-changes"
-    },
-    {
-     "kind": "block",
-     "slug": "agent-approval"
     }
    ],
    "usedBy": [
@@ -1225,8 +1224,6 @@
     "site/patterns/no-results",
     "site/patterns/overview",
     "site/patterns/record",
-    "site/patterns/review-agent-work",
-    "site/patterns/settings",
     "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
@@ -1366,6 +1363,10 @@
     },
     {
      "kind": "piece",
+     "slug": "diff"
+    },
+    {
+     "kind": "piece",
      "slug": "document-viewer"
     },
     {
@@ -1383,6 +1384,10 @@
     {
      "kind": "piece",
      "slug": "hold-to-confirm"
+    },
+    {
+     "kind": "piece",
+     "slug": "inbox"
     },
     {
      "kind": "piece",
@@ -1571,6 +1576,14 @@
     {
      "kind": "block",
      "slug": "unsaved-changes"
+    },
+    {
+     "kind": "block",
+     "slug": "messages"
+    },
+    {
+     "kind": "block",
+     "slug": "week"
     },
     {
      "kind": "block",
@@ -1890,10 +1903,6 @@
     },
     {
      "kind": "block",
-     "slug": "agent-approval"
-    },
-    {
-     "kind": "block",
      "slug": "today"
     },
     {
@@ -1929,7 +1938,6 @@
     "site/patterns/list",
     "site/patterns/overview",
     "site/patterns/record",
-    "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/tinker"
    ],
@@ -2056,16 +2064,19 @@
    ],
    "requiresTokens": [
     "--background",
+    "--border",
     "--chart-height",
     "--chart-shape",
     "--color-border",
+    "--foreground",
+    "--muted-foreground",
     "--primary",
     "--quiet-foreground",
     "--radius-xs",
     "--swatch-1",
     "--swatch-5"
    ],
-   "size": 10838,
+   "size": 11638,
    "synonyms": [
     "graph",
     "plot"
@@ -3004,10 +3015,6 @@
     },
     {
      "kind": "block",
-     "slug": "starter-settings"
-    },
-    {
-     "kind": "block",
      "slug": "settings"
     },
     {
@@ -3025,6 +3032,10 @@
     {
      "kind": "block",
      "slug": "team-permissions"
+    },
+    {
+     "kind": "block",
+     "slug": "week"
     }
    ],
    "usedBy": [
@@ -3033,8 +3044,7 @@
     "reading-app/biblioteca/conjugacoes/[verb]",
     "reading-app/exames/[id]",
     "site/patterns/list",
-    "site/patterns/record",
-    "site/patterns/settings"
+    "site/patterns/record"
    ],
    "requiresTokens": [],
    "size": 823,
@@ -3196,7 +3206,12 @@
    ],
    "alternativeTo": [],
    "pairsWith": [],
-   "composedOf": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    }
+   ],
    "usedIn": [
     {
      "kind": "block",
@@ -3205,6 +3220,14 @@
     {
      "kind": "block",
      "slug": "unsaved-changes"
+    },
+    {
+     "kind": "block",
+     "slug": "messages"
+    },
+    {
+     "kind": "block",
+     "slug": "week"
     },
     {
      "kind": "block",
@@ -3221,7 +3244,7 @@
     "--foreground",
     "--success"
    ],
-   "size": 1768,
+   "size": 4517,
    "synonyms": [],
    "intents": [
     "show what changed between two texts",
@@ -4090,6 +4113,61 @@
   },
   {
    "kind": "piece",
+   "slug": "schedule",
+   "name": "Schedule",
+   "line": "A week by the hour where only what changed stands out, and one day at a time on a phone.",
+   "short": "A week or a day by the hour",
+   "path": "/library/schedule",
+   "status": "experimental",
+   "job": "Data",
+   "tags": [],
+   "pack": "business",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/schedule.tsx"
+   ],
+   "alternativeTo": [
+    "calendar"
+   ],
+   "pairsWith": [
+    "app-shell"
+   ],
+   "composedOf": [],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "week"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [
+    "--border"
+   ],
+   "size": 3728,
+   "synonyms": [
+    "week view",
+    "day view",
+    "timetable",
+    "agenda",
+    "shifts"
+   ],
+   "intents": [
+    "show a week by the hour",
+    "show one day by the hour",
+    "timetable with bookings in it",
+    "see what moved this week"
+   ],
+   "notFor": [],
+   "a11y": "Each day is a named section. An event says its hours and whether it is new, waiting or moved; the days are toggle buttons on a phone.",
+   "since": "6.6.0",
+   "added": {
+    "date": "2026-12-25",
+    "release": "6.6.0"
+   }
+  },
+  {
+   "kind": "piece",
    "slug": "screen-stage",
    "name": "Screen Stage",
    "line": "A real screen at its true size, scaled and cropped like a window. As a link, a name bar rises on hover.",
@@ -4393,6 +4471,63 @@
   },
   {
    "kind": "piece",
+   "slug": "inbox",
+   "name": "Inbox",
+   "line": "Messages in groups down the left, the open one beside them, one at a time on a phone.",
+   "short": "Messages beside the open one",
+   "path": "/library/inbox",
+   "status": "experimental",
+   "job": "Conversation",
+   "tags": [],
+   "pack": "base",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/inbox.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [
+    "app-shell",
+    "diff",
+    "prompt-box"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "messages"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [],
+   "size": 1996,
+   "synonyms": [
+    "mail",
+    "messages",
+    "email list",
+    "conversations"
+   ],
+   "intents": [
+    "list messages beside the open one",
+    "read and answer messages",
+    "email app layout",
+    "sort messages by what they need"
+   ],
+   "notFor": [],
+   "a11y": "The list is a navigation landmark, each group a named section. The open row carries aria-current, and an unread one says so. On a phone Back returns to the list.",
+   "since": "6.6.0",
+   "added": {
+    "date": "2026-12-25",
+    "release": "6.6.0"
+   }
+  },
+  {
+   "kind": "piece",
    "slug": "inline-edit",
    "name": "Inline Edit",
    "line": "Text that turns into a field on click or Enter, saves with Enter and cancels with Escape.",
@@ -4419,10 +4554,15 @@
     {
      "kind": "piece",
      "slug": "inspector"
+    },
+    {
+     "kind": "block",
+     "slug": "starter-settings"
     }
    ],
    "usedBy": [
-    "site/patterns/record"
+    "site/patterns/record",
+    "site/patterns/settings"
    ],
    "requiresTokens": [
     "--size-control",
@@ -4430,7 +4570,7 @@
     "--text-page-title--letter-spacing",
     "--text-page-title--line-height"
    ],
-   "size": 1904,
+   "size": 2001,
    "synonyms": [],
    "intents": [
     "edit text where it sits",
@@ -4694,10 +4834,6 @@
     },
     {
      "kind": "block",
-     "slug": "starter-settings"
-    },
-    {
-     "kind": "block",
      "slug": "sign-in"
     },
     {
@@ -4923,6 +5059,10 @@
     {
      "kind": "block",
      "slug": "team-permissions"
+    },
+    {
+     "kind": "block",
+     "slug": "agent-approval"
     }
    ],
    "usedBy": [
@@ -4948,6 +5088,7 @@
     "site/patterns/list",
     "site/patterns/overview",
     "site/patterns/record",
+    "site/patterns/review-agent-work",
     "site/tinker"
    ],
    "requiresTokens": [
@@ -5243,6 +5384,10 @@
     {
      "kind": "block",
      "slug": "editorial-page"
+    },
+    {
+     "kind": "block",
+     "slug": "messages"
     }
    ],
    "usedBy": [
@@ -5369,10 +5514,6 @@
     {
      "kind": "block",
      "slug": "starter-list"
-    },
-    {
-     "kind": "block",
-     "slug": "starter-settings"
     },
     {
      "kind": "block",
@@ -5831,14 +5972,20 @@
      "slug": "scroll-area"
     }
    ],
-   "usedIn": [],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "messages"
+    }
+   ],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 3208,
+   "size": 4036,
    "synonyms": [],
    "intents": [
     "show notifications in a bell menu",
-    "bell with a list of what happened"
+    "bell with a list of what happened",
+    "answer a notification without opening it"
    ],
    "notFor": [],
    "added": {
@@ -6143,10 +6290,6 @@
     },
     {
      "kind": "block",
-     "slug": "starter-settings"
-    },
-    {
-     "kind": "block",
      "slug": "starter-overview"
     },
     {
@@ -6259,7 +6402,6 @@
     "site/patterns/no-results",
     "site/patterns/overview",
     "site/patterns/record",
-    "site/patterns/settings",
     "site/patterns/sign-in",
     "site/tinker"
    ],
@@ -6931,9 +7073,19 @@
     {
      "kind": "block",
      "slug": "right-panels"
+    },
+    {
+     "kind": "block",
+     "slug": "messages"
+    },
+    {
+     "kind": "block",
+     "slug": "agent-approval"
     }
    ],
-   "usedBy": [],
+   "usedBy": [
+    "site/patterns/review-agent-work"
+   ],
    "requiresTokens": [],
    "size": 2101,
    "synonyms": [
@@ -7603,6 +7755,10 @@
     },
     {
      "kind": "block",
+     "slug": "week"
+    },
+    {
+     "kind": "block",
      "slug": "words"
     }
    ],
@@ -7734,7 +7890,7 @@
     "--size-control",
     "--size-row"
    ],
-   "size": 2242,
+   "size": 2410,
    "synonyms": [
     "dropdown",
     "picker",
@@ -7849,7 +8005,7 @@
     },
     {
      "kind": "block",
-     "slug": "agent-approval"
+     "slug": "messages"
     }
    ],
    "usedBy": [
@@ -9049,6 +9205,14 @@
     {
      "kind": "block",
      "slug": "unsaved-changes"
+    },
+    {
+     "kind": "block",
+     "slug": "messages"
+    },
+    {
+     "kind": "block",
+     "slug": "week"
     },
     {
      "kind": "block",
@@ -11385,8 +11549,8 @@
    "kind": "block",
    "slug": "starter-settings",
    "name": "Settings starter",
-   "line": "A bare settings page to start an app from.",
-   "short": "A bare settings page",
+   "line": "Settings as quiet rows, each value changed where it stands.",
+   "short": "Settings as quiet rows",
    "path": "/blocks/starter-settings",
    "status": "stable",
    "job": "Frame",
@@ -11410,10 +11574,6 @@
     },
     {
      "kind": "piece",
-     "slug": "breadcrumb"
-    },
-    {
-     "kind": "piece",
      "slug": "button"
     },
     {
@@ -11422,27 +11582,15 @@
     },
     {
      "kind": "piece",
-     "slug": "description-list"
-    },
-    {
-     "kind": "piece",
-     "slug": "menu"
-    },
-    {
-     "kind": "piece",
      "slug": "field"
     },
     {
      "kind": "piece",
-     "slug": "input-group"
+     "slug": "inline-edit"
     },
     {
      "kind": "piece",
      "slug": "page-column"
-    },
-    {
-     "kind": "piece",
-     "slug": "page-header"
     },
     {
      "kind": "piece",
@@ -13298,10 +13446,150 @@
   },
   {
    "kind": "block",
+   "slug": "messages",
+   "name": "Messages",
+   "line": "An inbox sorted by what each message asks, with replies ready to check and send.",
+   "short": "An inbox with replies ready",
+   "path": "/blocks/messages",
+   "status": "experimental",
+   "job": "Conversation",
+   "tags": [],
+   "pack": "base",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@components/blocks/messages.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "app-shell"
+    },
+    {
+     "kind": "piece",
+     "slug": "avatar"
+    },
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "diff"
+    },
+    {
+     "kind": "piece",
+     "slug": "inbox"
+    },
+    {
+     "kind": "piece",
+     "slug": "link"
+    },
+    {
+     "kind": "piece",
+     "slug": "notification-inbox"
+    },
+    {
+     "kind": "piece",
+     "slug": "prompt-box"
+    },
+    {
+     "kind": "piece",
+     "slug": "separator"
+    },
+    {
+     "kind": "piece",
+     "slug": "text"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [],
+   "intents": [
+    "start an inbox page",
+    "check a reply an assistant wrote and send it"
+   ],
+   "notFor": [],
+   "a11y": "App Shell's landmarks, one main heading per message. Each change is a button; what changes is read out as the review moves on.",
+   "since": "6.6.0",
+   "added": {
+    "date": "2026-12-25",
+    "release": "6.6.0"
+   }
+  },
+  {
+   "kind": "block",
+   "slug": "week",
+   "name": "Week",
+   "line": "A week of lessons where only what changed stands out, one day at a time on a phone.",
+   "short": "A week, what changed lit",
+   "path": "/blocks/week",
+   "status": "experimental",
+   "job": "Data",
+   "tags": [],
+   "pack": "business",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@components/blocks/week.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "app-shell"
+    },
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "description-list"
+    },
+    {
+     "kind": "piece",
+     "slug": "diff"
+    },
+    {
+     "kind": "piece",
+     "slug": "schedule"
+    },
+    {
+     "kind": "piece",
+     "slug": "segmented-control"
+    },
+    {
+     "kind": "piece",
+     "slug": "text"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [],
+   "intents": [
+    "start a calendar page for bookings",
+    "plan a week of shifts or lessons"
+   ],
+   "notFor": [],
+   "a11y": "App Shell's landmarks. Each day is a named section and each lesson a button that says its hours and whether it moved.",
+   "since": "6.6.0",
+   "added": {
+    "date": "2026-12-25",
+    "release": "6.6.0"
+   }
+  },
+  {
+   "kind": "block",
    "slug": "agent-approval",
    "name": "Agent approval",
-   "line": "Assistant proposals ready for review and approval.",
-   "short": "Proposals to approve",
+   "line": "What an assistant found and did, with the one decision it leaves to a person.",
+   "short": "The one thing left to decide",
    "path": "/blocks/agent-approval",
    "status": "stable",
    "job": "Conversation",
@@ -13321,23 +13609,11 @@
     },
     {
      "kind": "piece",
-     "slug": "badge"
-    },
-    {
-     "kind": "piece",
-     "slug": "breadcrumb"
-    },
-    {
-     "kind": "piece",
      "slug": "bubble"
     },
     {
      "kind": "piece",
      "slug": "button"
-    },
-    {
-     "kind": "piece",
-     "slug": "card"
     },
     {
      "kind": "piece",
@@ -13349,11 +13625,15 @@
     },
     {
      "kind": "piece",
+     "slug": "item"
+    },
+    {
+     "kind": "piece",
      "slug": "message"
     },
     {
      "kind": "piece",
-     "slug": "separator"
+     "slug": "prompt-box"
     },
     {
      "kind": "piece",
@@ -14236,7 +14516,7 @@
    "kind": "pattern",
    "slug": "settings",
    "name": "Settings",
-   "line": "Grouped choices in one 400px column, saved from the top row.",
+   "line": "One row per choice in a 400px column, each changed where it stands.",
    "path": "/patterns/settings",
    "status": "stable",
    "aliases": [],
@@ -14376,7 +14656,7 @@
    "kind": "pattern",
    "slug": "review-agent-work",
    "name": "Review agent work",
-   "line": "What the assistant wants to do, how it got there, and a clear yes or no.",
+   "line": "What the assistant did, how it knows, and the one thing left to decide.",
    "path": "/patterns/review-agent-work",
    "status": "stable",
    "aliases": [],
@@ -15325,7 +15605,7 @@
   {
    "slug": "chart-card",
    "name": "Chart card",
-   "line": "A title, the period it covers and a chart, in one card.",
+   "line": "A title that says the point, and the chart that shows it, in one card.",
    "parts": [
     "card",
     "chart",
@@ -15810,6 +16090,17 @@
      ]
     },
     {
+     "use": "piece/inbox",
+     "when": "What people wrote, with the open message beside the list.",
+     "signals": [
+      "people wrote",
+      "email",
+      "mail",
+      "reply",
+      "read messages"
+     ]
+    },
+    {
      "use": "piece/note",
      "when": "An aside inside a text.",
      "signals": [
@@ -16105,6 +16396,18 @@
       "always",
       "month view",
       "calendar"
+     ]
+    },
+    {
+     "use": "piece/schedule",
+     "when": "A week or a day, by the hour.",
+     "signals": [
+      "week view",
+      "day view",
+      "hours",
+      "bookings",
+      "schedule",
+      "timetable"
      ]
     },
     {

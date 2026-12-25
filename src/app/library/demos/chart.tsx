@@ -6,6 +6,8 @@ import * as React from "react"
 
 import {
   ChartArea,
+  ChartMarker,
+  ChartPoint,
   ChartBar,
   ChartContainer,
   ChartStrip,
@@ -161,12 +163,51 @@ const seats: ChartStripPart[] = [
   { key: "free", label: "Free", value: 17, token: "track" },
 ]
 
+// Bookings a week from July, what came before the new school quiet, what is
+// expected dashed inside its range.
+const story = [18, 19, 21, 24, 26, 27, 25, 24, 22, 21, 17, 16, 17, 18, 22, 27, 30, 33, 34, 36, 35, 36, 38]
+const storyMonths: Record<number, string> = { 0: "Jul", 4: "Aug", 9: "Sep", 13: "Oct", 17: "Nov", 22: "Dec", 26: "Jan" }
+const storyData = Array.from({ length: 27 }, (_, week) => ({
+  week,
+  before: week <= 13 ? story[week] : undefined,
+  bookings: week >= 13 && week <= 22 ? story[week] : undefined,
+  expected: week >= 22 ? 38 + (week - 22) * 1.2 : undefined,
+  range: week >= 22 ? [38 - (week - 22) * 0.8, 38 + (week - 22) * 3] : undefined,
+}))
+const storyConfig = {
+  before: { label: "Before", color: "var(--quiet-foreground)" },
+  bookings: { label: "Bookings", color: "var(--foreground)" },
+  expected: { label: "Expected", color: "var(--foreground)" },
+  range: { label: "Range", color: "var(--foreground)" },
+} satisfies ChartConfig
+
 function ChartDemo() {
   const lessonsMove = useChartAnimation(lessonsData)
   const bookingsMove = useChartAnimation(bookingsData)
   const yearTotal = year.flat().reduce((a, b) => a + b, 0)
   return (
     <>
+    <Row label="Area, what happened and what is next">
+      <div className="flex w-3xl max-w-full flex-col gap-6">
+        <div className="flex flex-col gap-1">
+          <p className="text-page-title">38 bookings this week</p>
+          <p className="text-sm text-muted-foreground">Twice as many as before the school in Ericeira opened.</p>
+        </div>
+        <ChartContainer config={storyConfig} className="aspect-auto h-72 w-full" aria-label="Bookings a week: 18 when the school in Ericeira opened in October, 38 now, about 43 expected in January.">
+          <AreaChart accessibilityLayer data={storyData} margin={{ top: 8, right: 0, left: 0 }}>
+            <CartesianGrid vertical={false} />
+            <XAxis dataKey="week" type="number" domain={[0, 26]} ticks={Object.keys(storyMonths).map(Number)} tickFormatter={(week: number) => storyMonths[week]} tickLine={false} axisLine={false} tickMargin={12} />
+            <YAxis orientation="right" width={32} tickLine={false} axisLine={false} ticks={[0, 20, 40, 60]} domain={[0, 60]} />
+            <ChartArea dataKey="range" look="range" />
+            <ChartArea dataKey="before" look="quiet" />
+            <ChartArea dataKey="bookings" look="line" />
+            <ChartArea dataKey="expected" look="forecast" />
+            <ChartMarker x={13} label="Ericeira opens" detail="1 October" />
+            <ChartPoint x={22} y={38} label="38" />
+          </AreaChart>
+        </ChartContainer>
+      </div>
+    </Row>
     <Row label="Heatmap, a year by week">
       <ChartHeatmap
         className="w-3xl max-w-full"

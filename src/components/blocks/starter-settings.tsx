@@ -2,16 +2,7 @@
 
 import * as React from "react"
 
-import {
-  AsteriskIcon,
-  BarChartIcon,
-  FolderIcon,
-  HomeIcon,
-  InboxIcon,
-  SettingsIcon,
-  UsersIcon,
-  type IconComponent,
-} from "@/components/icons"
+import { AsteriskIcon } from "@/components/icons"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -24,153 +15,117 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { AppShell, type AppShellAside, type AppShellNavItem } from "@/components/ui/app-shell"
-import { Breadcrumb, BreadcrumbList, BreadcrumbPage, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
-import { DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu"
-import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from "@/components/ui/field"
-import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldSeparator, FieldTitle } from "@/components/ui/field"
+import { InlineEdit } from "@/components/ui/inline-edit"
 import { FocusedColumn } from "@/components/ui/page-column"
-import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
 
-// Settings starter: an app's settings, a bare screen to start from, with no
-// domain in it. The panel's top row holds Save, the page's one action, so it
-// is in the same place however far down the page is read. The sections sit
-// in a Focused Column, one under the other, never in boxes: each a title and
-// a line saying what it covers, then its fields, labels inside them. Payouts
-// is a Description List with its one action. Anything that cannot be undone
-// sits last, behind an Alert Dialog.
+// Settings starter: an app's settings, a screen to start from. Every setting
+// is one quiet row: its name at the start, its value at the end, a line
+// under the name only where the name is not enough. The value is the
+// control: text opens to a field, a choice to its list, both where they
+// stand, and each saves by itself, so there is no form and no Save. Rows sit
+// between hairlines in a Focused Column, in sections with a title and more
+// room around them than between their rows. What cannot be undone sits last,
+// behind an Alert Dialog. Swap the school's settings for the app's own.
 // state "page" (the default) shows every section on one page, for a handful
-// of them; "sections" shows one at a time, picked from the trail's switcher
-// ("Settings / Profile", Danger zone in red under a separator), for more.
+// of them; "sections" shows one at a time, picked from the pages under
+// Settings in the list, for more.
 
 type StarterSettingsState = "page" | "sections"
 
-type SectionId = "profile" | "region" | "notifications" | "payouts" | "danger"
+type SectionId = "basics" | "weather" | "money" | "close"
 
-const parts: { id: SectionId; label: string }[] = [
-  { id: "profile", label: "Profile" },
-  { id: "region", label: "Region" },
-  { id: "notifications", label: "Notifications" },
-  { id: "payouts", label: "Payouts" },
-  { id: "danger", label: "Danger zone" },
+type Setting = { id: string; label: string; line?: string } & (
+  | { kind: "text"; value: string }
+  | { kind: "choice"; value: string; options: string[] }
+  | { kind: "switch"; on: boolean }
+)
+
+const parts: { id: SectionId; label: string; settings: Setting[] }[] = [
+  {
+    id: "basics",
+    label: "Basics",
+    settings: [
+      { id: "name", label: "Name", kind: "text", value: "Maré" },
+      { id: "email", label: "Contact email", kind: "text", value: "ola@mare.example" },
+      { id: "language", label: "Language", kind: "choice", value: "English", options: ["English", "Português"] },
+      { id: "zone", label: "Time zone", kind: "choice", value: "Lisbon", options: ["Lisbon", "Azores", "Amsterdam"] },
+    ],
+  },
+  {
+    id: "weather",
+    label: "Bad weather",
+    settings: [
+      { id: "wind", label: "Hold lessons above", line: "Beginners only, everyone else decides on the day.", kind: "choice", value: "30 km/h", options: ["20 km/h", "25 km/h", "30 km/h", "35 km/h"] },
+      { id: "offer", label: "Offer a new time by itself", line: "Students say yes before anything moves.", kind: "switch", on: true },
+      { id: "tell", label: "Tell the instructors", kind: "switch", on: true },
+    ],
+  },
+  {
+    id: "money",
+    label: "Money",
+    settings: [
+      { id: "payouts", label: "Payouts", line: "The next one is €1,240 on Friday.", kind: "choice", value: "Every Friday", options: ["Every day", "Every Friday", "Every month"] },
+      { id: "account", label: "Bank account", kind: "text", value: "PT50 ending 4821" },
+    ],
+  },
+  { id: "close", label: "Close the school", settings: [] },
 ]
 
-const languages = [
-  { value: "en-GB", label: "English (UK)" },
-  { value: "pt-PT", label: "Português (Portugal)" },
+const sections: { label: string; group: string; count?: string }[] = [
+  { label: "Overview", group: "Day" },
+  { label: "Bookings", group: "Day", count: "10" },
+  { label: "Calendar", group: "Day" },
+  { label: "Messages", group: "Day", count: "3" },
+  { label: "Assistant", group: "Day" },
+  { label: "Students", group: "People" },
+  { label: "Instructors", group: "People" },
+  { label: "Schools", group: "People" },
+  { label: "Payouts", group: "Money" },
+  { label: "Reports", group: "Money" },
 ]
 
-const zones = [
-  { value: "Europe/Lisbon", label: "Lisbon (GMT+0)" },
-  { value: "Europe/Amsterdam", label: "Amsterdam (GMT+1)" },
-]
-
-const notifications = [
-  { key: "mentions", label: "Mentions", line: "An email when someone mentions you.", on: true },
-  { key: "assigned", label: "Assigned to you", line: "An email when a record is given to you.", on: true },
-  { key: "weekly", label: "Weekly summary", line: "What changed, every Monday at 08:00.", on: false },
-]
-
-const sections: { label: string; icon: IconComponent }[] = [
-  { label: "Overview", icon: HomeIcon },
-  { label: "Projects", icon: FolderIcon },
-  { label: "Inbox", icon: InboxIcon },
-  { label: "People", icon: UsersIcon },
-  { label: "Reports", icon: BarChartIcon },
-]
-
-function Profile() {
+function SettingValue({ setting }: { setting: Setting }) {
+  const id = `starter-settings-${setting.id}`
+  if (setting.kind === "switch") return <Switch id={id} defaultChecked={setting.on} />
+  if (setting.kind === "text") return <InlineEdit align="end" aria-label={setting.label} defaultValue={setting.value} className="mx-0 -me-2 w-1/2" />
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Profile</CardTitle>
-        <CardDescription>How the workspace shows to the people in it.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <FieldGroup className="gap-3">
-          <Field>
-            <InputGroup>
-              <InputGroupInput id="starter-settings-name" label="Workspace name" defaultValue="Workspace" />
-            </InputGroup>
-          </Field>
-          <Field>
-            <InputGroup>
-              <InputGroupInput id="starter-settings-email" label="Contact email" type="email" defaultValue="hello@example.com" />
-            </InputGroup>
-          </Field>
-        </FieldGroup>
-      </CardContent>
-    </Card>
+    <Select defaultValue={setting.value}>
+      <SelectTrigger look="quiet" aria-label={setting.label} className="-me-2.5">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent align="end">
+        {setting.options.map((option) => (
+          <SelectItem key={option} value={option}>
+            {option}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   )
 }
 
-function Region() {
+function Section({ label, settings }: { label: string; settings: Setting[] }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Region</CardTitle>
-        <CardDescription>The language, and the time zone dates are shown in.</CardDescription>
+        <CardTitle>{label}</CardTitle>
       </CardHeader>
       <CardContent>
-        <FieldGroup className="gap-3">
-          <Field>
-            <FieldLabel htmlFor="starter-settings-language">Language</FieldLabel>
-            <Select items={languages} defaultValue="en-GB">
-              <SelectTrigger id="starter-settings-language" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {languages.map((each) => (
-                  <SelectItem key={each.value} value={each.value}>
-                    {each.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Field>
-          <Field>
-            <FieldLabel htmlFor="starter-settings-zone">Time zone</FieldLabel>
-            <Select items={zones} defaultValue="Europe/Lisbon">
-              <SelectTrigger id="starter-settings-zone" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {zones.map((each) => (
-                  <SelectItem key={each.value} value={each.value}>
-                    {each.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Field>
-        </FieldGroup>
-      </CardContent>
-    </Card>
-  )
-}
-
-function Notifications() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Notifications</CardTitle>
-        <CardDescription>Which emails the workspace sends you.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <FieldGroup className="gap-3">
-          {notifications.map(({ key, label, line, on }, index) => (
-            <React.Fragment key={key}>
+        <FieldGroup className="gap-1.5">
+          {settings.map((setting, index) => (
+            <React.Fragment key={setting.id}>
               {index > 0 && <FieldSeparator />}
-              <Field orientation="horizontal">
+              <Field orientation="horizontal" className="min-h-10 has-[>[data-slot=field-content]]:items-center">
                 <FieldContent>
-                  <FieldLabel htmlFor={`starter-settings-${key}`}>{label}</FieldLabel>
-                  <FieldDescription>{line}</FieldDescription>
+                  {setting.kind === "switch" ? <FieldLabel htmlFor={`starter-settings-${setting.id}`}>{setting.label}</FieldLabel> : <FieldTitle>{setting.label}</FieldTitle>}
+                  {setting.line && <FieldDescription>{setting.line}</FieldDescription>}
                 </FieldContent>
-                <Switch id={`starter-settings-${key}`} defaultChecked={on} />
+                <SettingValue setting={setting} />
               </Field>
             </React.Fragment>
           ))}
@@ -180,130 +135,62 @@ function Notifications() {
   )
 }
 
-function Payouts() {
+function Close() {
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Payouts</CardTitle>
-        <CardDescription>Where the money goes, and when.</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col items-start gap-4">
-        <DescriptionList layout="columns" className="w-full">
-          <DescriptionItem>
-            <DescriptionTerm>Paid to</DescriptionTerm>
-            <DescriptionDetails numeric>Account ending 4821</DescriptionDetails>
-          </DescriptionItem>
-          <DescriptionItem>
-            <DescriptionTerm>Schedule</DescriptionTerm>
-            <DescriptionDetails>Every Friday</DescriptionDetails>
-          </DescriptionItem>
-          <DescriptionItem>
-            <DescriptionTerm>Next payout</DescriptionTerm>
-            <DescriptionDetails numeric>€1,840.00 on Fri 11 Dec</DescriptionDetails>
-          </DescriptionItem>
-        </DescriptionList>
-        <Button variant="secondary">Change account</Button>
-      </CardContent>
-    </Card>
-  )
-}
-
-function Danger() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Delete workspace</CardTitle>
-        <CardDescription>Removes the workspace and everything in it. This cannot be undone.</CardDescription>
-      </CardHeader>
       <CardContent>
-        <AlertDialog>
-          <AlertDialogTrigger render={<Button variant="destructive" />}>Delete workspace</AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Delete Workspace?</AlertDialogTitle>
-              <AlertDialogDescription>
-                Every project, file and person in it is removed for good. This cannot be undone.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Keep workspace</AlertDialogCancel>
-              <AlertDialogAction variant="destructive">Delete workspace</AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+        <Field orientation="horizontal" className="has-[>[data-slot=field-content]]:items-center">
+          <FieldContent>
+            <FieldTitle>Close the school</FieldTitle>
+            <FieldDescription>Students keep their receipts. This cannot be undone.</FieldDescription>
+          </FieldContent>
+          <AlertDialog>
+            <AlertDialogTrigger render={<Button variant="destructive" />}>Close Maré</AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Close Maré?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  10 bookings are cancelled and refunded, and nobody can book again. This cannot be undone.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Keep it open</AlertDialogCancel>
+                <AlertDialogAction variant="destructive">Close Maré</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </Field>
       </CardContent>
     </Card>
   )
-}
-
-const contents: Record<SectionId, React.ComponentType> = {
-  profile: Profile,
-  region: Region,
-  notifications: Notifications,
-  payouts: Payouts,
-  danger: Danger,
 }
 
 // aside puts a docked aside beside the page (an App Shell aside); the
 // starter has none of its own.
 function StarterSettingsBlock({ state = "page", aside }: { state?: StarterSettingsState; aside?: AppShellAside | null }) {
-  const [section, setSection] = React.useState<SectionId>("profile")
-  const nav: AppShellNavItem[] = sections.map(({ label, icon }) => ({ label, icon }))
+  const [section, setSection] = React.useState<SectionId>("basics")
+  const nav: AppShellNavItem[] = sections
   const split = state === "sections"
-  const current = parts.find((each) => each.id === section) ?? parts[0]
-  const shown = split ? [current] : parts
+  const shown = split ? parts.filter(({ id }) => id === section) : parts
 
   return (
     <AppShell
       id="starter-settings"
+      look="list"
       aside={aside ?? undefined}
       contentAlign="top"
-      brand={{ name: "Workspace", logo: <AsteriskIcon /> }}
+      brand={{ name: "Maré", logo: <AsteriskIcon /> }}
       nav={nav}
-      settings={{ label: "Settings", icon: SettingsIcon, active: true }}
-      breadcrumb={
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbSection>Settings</BreadcrumbSection>
-            {split ? (
-              <BreadcrumbSwitcher label={current.label} aria-label={`Settings section: ${current.label}`}>
-                <DropdownMenuRadioGroup
-                  value={section}
-                  onValueChange={(value) => {
-                    const next = parts.find((each) => each.id === value)
-                    if (next) setSection(next.id)
-                  }}
-                >
-                  {parts.map(({ id, label }) => (
-                    <React.Fragment key={id}>
-                      {id === "danger" && <DropdownMenuSeparator />}
-                      <DropdownMenuRadioItem value={id} variant={id === "danger" ? "destructive" : undefined} closeOnClick>
-                        {label}
-                      </DropdownMenuRadioItem>
-                    </React.Fragment>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </BreadcrumbSwitcher>
-            ) : (
-              <BreadcrumbPage>General</BreadcrumbPage>
-            )}
-          </BreadcrumbList>
-        </Breadcrumb>
-      }
-      header={
-        <PageHeader look="toprow">
-          <PageHeaderActions primary={{ label: "Save changes" }} />
-        </PageHeader>
-      }
+      settings={{
+        label: "Settings",
+        active: !split,
+        items: split ? parts.map(({ id, label }) => ({ label, active: id === section, onSelect: () => setSection(id) })) : undefined,
+      }}
+      foot={[{ label: "António Ferreira", detail: "Head of Product" }]}
     >
-      <form onSubmit={(event) => event.preventDefault()}>
-        <FocusedColumn>
-          {shown.map(({ id }) => {
-            const Content = contents[id]
-            return <Content key={id} />
-          })}
-        </FocusedColumn>
-      </form>
+      <FocusedColumn>
+        {shown.map(({ id, label, settings }) => (id === "close" ? <Close key={id} /> : <Section key={id} label={label} settings={settings} />))}
+      </FocusedColumn>
     </AppShell>
   )
 }

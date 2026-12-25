@@ -233,6 +233,9 @@ const shellList = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-24", release: "6.4.0" }))
 
 // 6.5.0, 25 Dec 2026: a page colour for a brand.
+const schoolDay = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-25", release: "6.6.0" }))
+
 const pageColour = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-25", release: "6.5.0" }))
 
@@ -420,6 +423,10 @@ const marks: Mark[] = [
   // 6.4.0: App Shell gains the list look.
   ...shellList("updated", ["library/app-shell"]),
   // 6.5.0: a page colour, and thumbs and hovers that hold under a brand.
+  // 6.6.0: Inbox, Schedule and the screens on them; reviews, answers in the
+  // row and charts that say their point.
+  ...schoolDay("new", ["library/inbox", "library/schedule", "blocks/messages", "blocks/week"]),
+  ...schoolDay("updated", ["library/diff", "library/notification-inbox", "library/chart", "library/inline-edit", "library/select", "combinations/chart-card", "blocks/agent-approval", "blocks/starter-settings", "blocks/editorial-page"]),
   ...pageColour("updated", ["get-started", "library/button", "library/bubble", "library/chart", "library/switch", "library/slider"]),
 ]
 

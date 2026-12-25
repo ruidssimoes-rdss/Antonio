@@ -1,7 +1,7 @@
 "use client"
 
 import type { ComponentType } from "react"
-import { BarChart, CartesianGrid, XAxis } from "recharts"
+import { AreaChart, CartesianGrid, XAxis } from "recharts"
 
 import { Examples } from "@/app/system/example"
 import { BellIcon, CircleHelpIcon, LogOutIcon, MoreHorizontalIcon, PencilIcon, PlusIcon, SearchIcon, SettingsIcon, TrashIcon, UserIcon } from "@/components/icons"
@@ -19,8 +19,8 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { ChartBar, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { ChartArea, ChartContainer, ChartMarker, ChartPoint } from "@/components/ui/chart"
 import { Dialog, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
@@ -53,11 +53,13 @@ const schools = [
   { name: "Sagres", lessons: 1 },
 ]
 const months = [
-  { month: "Jul", lessons: 246 },
-  { month: "Aug", lessons: 336 },
-  { month: "Sep", lessons: 320 },
-  { month: "Oct", lessons: 217 },
-  { month: "Nov", lessons: 130 },
+  { month: "Jul", before: 82 },
+  { month: "Aug", before: 104 },
+  { month: "Sep", before: 71 },
+  { month: "Oct", before: 74, lessons: 74 },
+  { month: "Nov", lessons: 131 },
+  { month: "Dec", lessons: 152, expected: 152 },
+  { month: "Jan", expected: 170 },
 ]
 
 function TopBarDemo() {
@@ -300,7 +302,8 @@ function ChartCardDemo() {
     <Row label="Chart card">
       <Card className="w-100 max-w-full">
         <CardHeader>
-          <CardTitle>Lessons</CardTitle>
+          <CardTitle>152 lessons in December</CardTitle>
+          <CardDescription>Twice October, when Ericeira opened.</CardDescription>
           <CardAction>
             <SegmentedControl aria-label="Period" defaultValue="months">
               <SegmentedControlItem value="weeks">Weeks</SegmentedControlItem>
@@ -309,13 +312,20 @@ function ChartCardDemo() {
           </CardAction>
         </CardHeader>
         <CardContent>
-          <ChartContainer config={{ lessons: { label: "Lessons", color: "var(--chart-1)" } }} className="h-40 w-full">
-            <BarChart data={months}>
+          <ChartContainer
+            config={{ before: { label: "Before" }, lessons: { label: "Lessons", color: "var(--foreground)" }, expected: { label: "Expected", color: "var(--foreground)" } }}
+            className="h-40 w-full"
+            aria-label="Lessons a month: 74 in October when Ericeira opened, 152 in December, 170 expected in January."
+          >
+            <AreaChart data={months} margin={{ top: 8, left: 16, right: 16 }}>
               <CartesianGrid vertical={false} />
               <XAxis dataKey="month" tickLine={false} axisLine={false} />
-              <ChartTooltip content={<ChartTooltipContent />} />
-              <ChartBar dataKey="lessons" />
-            </BarChart>
+              <ChartArea dataKey="before" look="quiet" />
+              <ChartArea dataKey="lessons" look="line" />
+              <ChartArea dataKey="expected" look="forecast" />
+              <ChartMarker x="Oct" side="start" label="Ericeira opens" />
+              <ChartPoint x="Dec" y={152} label="152" />
+            </AreaChart>
           </ChartContainer>
         </CardContent>
       </Card>

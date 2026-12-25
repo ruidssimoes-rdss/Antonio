@@ -255,7 +255,8 @@ type AppShellPhoneLayout = {
   // opens the sidebar as a Sheet. Unset: the menu button at the top.
   layout?: "dock"
   // The page's one action, in the phone's top bar. The Page Header's own
-  // actions then stay off the phone page, so it is not there twice.
+  // actions then stay off the phone page, so it is not there twice. With
+  // contentAlign fill it also brings the page's name and tools there.
   action?: AppShellAction
   // List: false leaves out the page's name and tools at the top of a phone
   // page, for pages that draw their own.
@@ -2520,6 +2521,28 @@ function AppShell({
       </div>
     )
     const asideFull = aside && !docked
+    // A phone's page starts with its name and tools. A page that fills its
+    // room draws its own top, so there they come only with a phone action.
+    const phoneTop = phoneHead && mayBeNarrow && (
+      <div data-slot="app-shell-phone-head" className={cn("flex shrink-0 items-center justify-between gap-3", contentAlign === "fill" ? "px-4 pt-4 pb-2" : "mb-6", at.phone)}>
+        <h1 className="min-w-0 truncate text-[length:var(--text-heading)] leading-(--text-heading--line-height) font-medium">{steps.at(-1)?.label}</h1>
+        <div
+          className={cn(
+            "flex min-w-0 items-center gap-2 [&_[data-variant]]:min-h-11 [&_[data-variant][aria-label]]:size-11 [&_[data-variant][aria-label]_svg]:size-5",
+            phoneLayout?.action && "[&_[data-slot=app-shell-tools]>[data-variant]:not([aria-label])]:hidden [&_[data-slot=page-header-actions]]:hidden"
+          )}
+        >
+          {header}
+          {tools}
+          {asideFull && asideButton}
+          {phoneLayout?.action && (
+            <Button size="icon" aria-label={phoneLayout.action.label} onClick={phoneLayout.action.onClick}>
+              <phoneLayout.action.icon />
+            </Button>
+          )}
+        </div>
+      </div>
+    )
     return (
       <LabelsContext.Provider value={labels}>
         <RoutingContext.Provider value={routing}>
@@ -2624,29 +2647,17 @@ function AppShell({
               <Main id={mainId} tabIndex={-1} className={cn("flex w-full min-w-0 flex-1 flex-col outline-none", !pageScroll && "min-h-0")}>
                 <ListPage pageScroll={pageScroll} fill={contentAlign === "fill"} viewportRef={setMainRefs}>
                   {contentAlign === "fill" ? (
-                    children
+                    phoneLayout?.action ? (
+                      <div className="flex min-h-0 w-full flex-1 flex-col">
+                        {phoneTop}
+                        <div className="flex min-h-0 w-full flex-1 flex-col">{children}</div>
+                      </div>
+                    ) : (
+                      children
+                    )
                   ) : (
                     <div data-surface="panel" className={cn("flex w-full flex-1 flex-col px-4 pt-6 pb-16", at.page)}>
-                      {phoneHead && mayBeNarrow && (
-                        <div data-slot="app-shell-phone-head" className={cn("mb-6 flex items-center justify-between gap-3", at.phone)}>
-                          <h1 className="min-w-0 truncate text-[length:var(--text-heading)] leading-(--text-heading--line-height) font-medium">{steps.at(-1)?.label}</h1>
-                          <div
-                            className={cn(
-                              "flex min-w-0 items-center gap-2 [&_[data-variant]]:min-h-11 [&_[data-variant][aria-label]]:size-11 [&_[data-variant][aria-label]_svg]:size-5",
-                              phoneLayout?.action && "[&_[data-slot=app-shell-tools]>[data-variant]:not([aria-label])]:hidden [&_[data-slot=page-header-actions]]:hidden"
-                            )}
-                          >
-                            {header}
-                            {tools}
-                            {asideFull && asideButton}
-                            {phoneLayout?.action && (
-                              <Button size="icon" aria-label={phoneLayout.action.label} onClick={phoneLayout.action.onClick}>
-                                <phoneLayout.action.icon />
-                              </Button>
-                            )}
-                          </div>
-                        </div>
-                      )}
+                      {phoneTop}
                       <div data-slot="app-shell-content" data-align={contentAlign} className={cn("flex w-full min-w-0 flex-col gap-2.5", contentAlign === "center" && "my-auto")}>
                         {children}
                       </div>

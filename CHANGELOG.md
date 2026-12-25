@@ -2,6 +2,28 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.6.0
+
+25 December 2026
+
+### New
+
+- **Inbox**: messages in groups named for what they ask, beside the open one. Under `576px` of its own width it is one side at a time, with Back.
+- **Schedule**: a week by the hour where only what changed stands out: new, waiting or moved. Hours that are off are hatched, with the reason under them. On a phone it is one day at a time, with a dot under each day that holds a change.
+- **Diff Review** (in Diff): a rewritten text with each change kept or undone where it sits. The last button sends the text as answered.
+- **Messages** and **Week**: two screens built from them, in App Shell's list look.
+- **Checks**: `npm run check:use` clicks through the screens the way a person does (undo a change and the old words come back) at desktop and phone size. It runs on every pull request.
+
+### Updated
+
+- **Notification Inbox**: an item can carry `actions`, answered in the row, and folds to one line when it is `done`.
+- **Chart**: `ChartArea` has `look` (`line`, `quiet`, `forecast`, `range`), and `ChartMarker` and `ChartPoint` name a moment and a value on the drawing. The Chart card says its point in its title.
+- **Agent approval**: what each step found, the answer in words, every change old beside new, and buttons only on what is left to decide.
+- **Settings screen**: one quiet row per setting, changed where it stands and saved by itself.
+- **Select**: `look="quiet"`, a value with no box until it is pointed at. **Inline Edit**: `align="end"`.
+- **App Shell**: in the list look, a page that fills its room shows its name and tools on a phone when `phoneLayout.action` is set.
+- **Editorial page**: the product's picture is the Messages screen, Day and Night.
+
 ## 6.5.0
 
 25 December 2026

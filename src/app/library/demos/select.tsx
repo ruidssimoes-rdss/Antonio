@@ -1,5 +1,5 @@
 import { MapPinIcon } from "@/components/icons"
-import { Field, FieldLabel } from "@/components/ui/field"
+import { Field, FieldLabel, FieldTitle } from "@/components/ui/field"
 import {
   Select,
   SelectContent,
@@ -122,6 +122,23 @@ function SelectDemo() {
             </Select>
           </BoardGroup>
         </Board>
+      </Row>
+      <Row label="Quiet, in a row">
+        <Field orientation="horizontal" className="w-80 items-center">
+          <FieldTitle>School</FieldTitle>
+          <Select defaultValue="Ericeira">
+            <SelectTrigger look="quiet" aria-label="School">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent align="end">
+              {modes.map((mode) => (
+                <SelectItem key={mode} value={mode}>
+                  {mode}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
       </Row>
       <Row label="With a label">
         <Field className="w-80">

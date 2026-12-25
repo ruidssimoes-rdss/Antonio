@@ -45,6 +45,7 @@ When it fails it lists the blocks that changed and prints the refresh command to
 - The rules check (rule `mood`) stops a fixed book size in a piece, a page width set by hand in a block, and a block with no frame that names its mood.
 - The catalogue stops a block with no intents, and an intent two items claim (`src/catalogue/intents.ts`).
 - Against a running site, `npm run check:moods -- 3290` puts every piece in every mood and on every surface, and opens every state of every block at 1440, 1024 and 390, in Day and Night. Nothing runs off the side, no box sits in a box, text is on its mood's steps and changes with it, and words read at 4.5:1. An exception goes in the script with its reason. It takes about a minute; name a piece or block to check that one alone.
+- `npm run check:use -- 3290` uses the screens the way a person does and looks at what happens: undo a change and the old words are back, a hold that is let go refunds nothing. A screen with something to click gets its journeys in the script, one per thing a person comes to do. Name a screen to run its journeys alone.
 
 ## The app shell
 
