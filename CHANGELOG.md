@@ -4,18 +4,26 @@ What changed in António, one entry per release, newest first. Small fixes and c
 
 ## 6.6.0
 
-25 December 2026
+26 December 2026
 
 ### New
 
-- **Inbox**: messages in groups named for what they ask, beside the open one. Under `576px` of its own width it is one side at a time, with Back.
+- **Inbox**: messages in groups named for what they ask, beside the open one, with a bar of `tools` over it. What was archived or sent says so in its row, with Undo. Under `576px` of its own width it is one side at a time, with Back.
 - **Schedule**: a week by the hour where only what changed stands out: new, waiting or moved. Hours that are off are hatched, with the reason under them. On a phone it is one day at a time, with a dot under each day that holds a change.
-- **Diff Review** (in Diff): a rewritten text with each change kept or undone where it sits. The last button sends the text as answered.
+- **Diff Review** (in Diff): a rewritten text, read as finished, with a thin underline on what changed. A click shows the old words, why (`reasons`), Undo and Keep. `by` says who wrote it, and the last button sends the text as answered.
 - **Messages** and **Week**: two screens built from them, in App Shell's list look.
-- **Checks**: `npm run check:use` clicks through the screens the way a person does (undo a change and the old words come back) at desktop and phone size. It runs on every pull request.
+- **Faces**: a drawn face for each person in the example screens (`npx antonio-ui add antonio-faces`).
+- **Rules**: 34 to 36. Colour never says it alone, names and titles are read whole, and large text still fits.
+- **Checks**: `npm run check:use` clicks through the screens the way a person does (undo a change and the old words come back) at desktop and phone size, under a finger, and finds anything that runs off a phone, also with large text. It runs on every pull request.
 
 ### Updated
 
+- **Theme**: text and control sizes are in rem, so everything grows with the text size set in the browser. At the usual size nothing moves. The selected row is a lighter grey.
+- **App Shell**: in the list look, `list.icons` puts icons in the menu, `views` is a menu after the page's name, and the page's name is its `h1`.
+- **Overview, List and Detail starters**: one surf school across all three. Overview opens with its figures, a chart titled with what it found, and who is waiting.
+- **Data Table**: `phoneRow` takes `media`, a face before each row on a phone.
+- **Chart**: `highlight` takes several bars, and the others step further back.
+- **Card, Item, Trace**: a long title wraps instead of ending in three dots.
 - **Notification Inbox**: an item can carry `actions`, answered in the row, and folds to one line when it is `done`.
 - **Chart**: `ChartArea` has `look` (`line`, `quiet`, `forecast`, `range`), and `ChartMarker` and `ChartPoint` name a moment and a value on the drawing. The Chart card says its point in its title.
 - **Agent approval**: what each step found, the answer in words, every change old beside new, and buttons only on what is left to decide.

@@ -44,7 +44,9 @@ const focused = (place, what) => until(`focus should be on ${what}`, () => place
 const button = (place, name) => place.getByRole("button", { name, exact: true }).filter({ visible: true })
 const main = (page) => page.getByRole("main")
 const review = (page) => page.locator("[data-slot=diff-review]")
-const message = (page) => page.locator("[data-slot=inbox-open]")
+const change = (page, at) => review(page).locator("[data-slot=diff-review-change]").nth(at)
+const message = (page) => page.locator("[data-slot=inbox-message]")
+const list = (page) => page.locator("[data-slot=inbox-list]")
 const row = (page, name) => page.locator("[data-slot=inbox-list]").getByRole("button", { name })
 const event = (page, name) => page.locator("[data-slot=schedule-event]").filter({ hasText: name, visible: true })
 const day = (page, name) => page.getByRole("group", { name: "Days" }).filter({ visible: true }).getByRole("button", { name })
@@ -71,8 +73,22 @@ const journeys = [
     run: async (page) => {
       await row(page, /Duarte Pereira/).click()
       await gone(row(page, /Leonor Santos/), "The list")
-      await button(page, "Messages").click()
+      await button(message(page), "Messages").click()
       await shown(row(page, /Leonor Santos/), "The list")
+    },
+  },
+  {
+    screen: "messages",
+    does: "a prepared reply reads clean, and a change shows its old words once opened",
+    run: async (page) => {
+      await row(page, /Francisco Almeida/).click()
+      await says(review(page), newWords)
+      await lacks(review(page), "possible in principle")
+      await change(page, 0).click()
+      await says(review(page), "possible in principle, provided that we")
+      await says(review(page), "Says yes straight away")
+      await change(page, 0).click()
+      await lacks(review(page), "possible in principle")
     },
   },
   {
@@ -80,6 +96,7 @@ const journeys = [
     does: "undoing a change brings the old words back",
     run: async (page) => {
       await row(page, /Francisco Almeida/).click()
+      await change(page, 0).click()
       await button(review(page), "Undo").click()
       await says(review(page), oldWords)
       await lacks(review(page), "fine. We")
@@ -91,6 +108,7 @@ const journeys = [
     does: "keeping a change leaves only the new words",
     run: async (page) => {
       await row(page, /Francisco Almeida/).click()
+      await change(page, 0).click()
       await button(review(page), "Keep").click()
       await says(review(page), newWords)
       await lacks(review(page), "possible in principle")
@@ -101,11 +119,11 @@ const journeys = [
     does: "clicking a change picks that one to answer",
     run: async (page) => {
       await row(page, /Francisco Almeida/).click()
-      await review(page).locator("[data-slot=diff-review-change]").nth(1).click()
+      await change(page, 1).click()
       await says(review(page), "2 of 3")
       await button(review(page), "Undo").click()
       await says(review(page), "so the relevant parties will be Miguel and Ana")
-      await shown(review(page).locator("del", { hasText: "possible in principle" }), "The first change, still open,")
+      await says(review(page), newWords)
     },
   },
   {
@@ -124,6 +142,7 @@ const journeys = [
     does: "Show changes starts the review again",
     run: async (page) => {
       await row(page, /Francisco Almeida/).click()
+      await change(page, 0).click()
       for (let left = 3; left > 0; left--) await button(review(page), "Undo").click()
       await button(review(page), "Show changes").click()
       await says(review(page), "1 of 3")
@@ -135,6 +154,7 @@ const journeys = [
     does: "Send sends the text as it was answered",
     run: async (page) => {
       await row(page, /Francisco Almeida/).click()
+      await change(page, 0).click()
       await button(review(page), "Undo").click()
       await button(review(page), "Keep").click()
       await button(review(page), "Keep").click()
@@ -148,12 +168,62 @@ const journeys = [
   },
   {
     screen: "messages",
-    does: "Keep all and send sends every new word",
+    does: "Send without answering sends the new words, and Undo takes it back",
     run: async (page) => {
       await row(page, /Francisco Almeida/).click()
-      await button(review(page), "Keep all and send").click()
+      await button(review(page), "Send").click()
       await says(message(page), newWords)
       await lacks(message(page), "Kindly remit")
+      await focused(button(message(page), "Undo"), "Undo")
+      await button(message(page), "Undo").click()
+      await shown(review(page), "The review")
+    },
+  },
+  {
+    screen: "messages",
+    does: "Archive says so in the row and opens the next one",
+    on: ["desk"],
+    run: async (page) => {
+      await button(message(page), "Archive").click()
+      await says(list(page), "Francisco Almeida. Archived")
+      await says(message(page), "Wetsuit for a tall person")
+      await button(list(page), "Undo").click()
+      await shown(row(page, /Francisco Almeida/), "The message")
+      await says(message(page), "We are ten now, not eight")
+    },
+  },
+  {
+    screen: "messages",
+    does: "Snooze asks until when, and the row says it",
+    run: async (page) => {
+      await row(page, /Duarte Pereira/).click()
+      await button(message(page), "Snooze").click()
+      await page.getByRole("menuitem", { name: "Tomorrow, 09:00" }).click()
+      await says(list(page), "Duarte Pereira. Back tomorrow at 09:00")
+      await button(list(page), "Undo").click()
+      await shown(row(page, /Duarte Pereira/), "The message")
+    },
+  },
+  {
+    screen: "messages",
+    does: "Archive on a phone comes back to the list, with focus on Undo",
+    on: ["phone"],
+    run: async (page) => {
+      await row(page, /Duarte Pereira/).click()
+      await button(message(page), "Archive").click()
+      await says(list(page), "Duarte Pereira. Archived")
+      await focused(button(list(page), "Undo"), "Undo")
+    },
+  },
+  {
+    screen: "messages",
+    does: "the arrows over the message walk the inbox",
+    run: async (page) => {
+      await row(page, /Leonor Santos/).click()
+      await says(message(page), "1 of 7")
+      await button(message(page), "Next message").click()
+      await says(message(page), "Paying for Tuesday")
+      await says(message(page), "2 of 7")
     },
   },
   {
@@ -366,6 +436,12 @@ const journeys = [
   },
 ]
 
+// The screens measured for fit on a phone, at 390, 360 and 320 wide.
+const phoneScreens = ["messages", "agent-approval&state=waiting", "week", "starter-overview", "starter-list", "starter-detail", "starter-settings", "today", "reconciliation", "billing-usage", "team-permissions", "unsaved-changes", "empty-states", "onboarding-checklist"].map((each) => {
+  const [screen, state] = each.split("&")
+  return `/blocks/${screen}/preview?theme=light${state ? `&${state}` : ""}`
+})
+
 for (const name of only) {
   if (!journeys.some(({ screen }) => screen === name)) {
     console.error(`check:use: no journey on "${name}"`)
@@ -388,7 +464,7 @@ let next = 0
 async function worker() {
   while (next < jobs.length) {
     const { screen, state, path, does, size, run } = jobs[next++]
-    const context = await browser.newContext({ viewport: sizes[size], hasTouch: size === "phone" })
+    const context = await browser.newContext({ viewport: sizes[size], hasTouch: size === "phone", isMobile: size === "phone" })
     const page = await context.newPage()
     page.setDefaultTimeout(5000)
     const thrown = []
@@ -404,11 +480,50 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: 6 }, worker))
+
+// Nothing on a phone may run off its side: the page never scrolls sideways,
+// and no button, field or link that shows is cut by the edge of the window,
+// unless it stands in something that scrolls that way. Then once more with the
+// browser's text at 24px.
+const fits = only.length ? [...new Set(jobs.map(({ screen, path, state }) => path ?? `/blocks/${screen}/preview?theme=light${state ? `&state=${state}` : ""}`))] : phoneScreens
+const wide = [[390], [360], [320], [390, 24]]
+let fitted = 0
+const looks = fits.flatMap((path) => wide.map(([width, text]) => ({ path, width, text })))
+async function measure() {
+  while (fitted < looks.length) {
+    const { path, width, text } = looks[fitted++]
+    const said = `${path}, ${width} wide${text ? `, ${text}px text` : ""}`
+    const context = await browser.newContext({ viewport: { width, height: 844 }, hasTouch: true, isMobile: true })
+    const page = await context.newPage()
+    try {
+      await page.goto(base + path, { waitUntil: "networkidle", timeout: 60000 })
+      if (text) await page.addStyleTag({ content: `html { font-size: ${text}px !important; }` })
+      const off = await page.evaluate((width) => {
+        const scrolls = (el) => {
+          for (let up = el.parentElement; up; up = up.parentElement) if (up.scrollWidth > up.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(up).overflowX)) return true
+          return false
+        }
+        if (document.documentElement.scrollWidth > width + 1) return "the page scrolls sideways"
+        for (const el of document.querySelectorAll("button, a[href], input, textarea, [role=button], [role=combobox]")) {
+          const box = el.getBoundingClientRect()
+          if (!box.width || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || el.closest("[inert]") || box.width < 2 || scrolls(el)) continue
+          if (box.right > width + 1 || box.left < -1) return `"${(el.getAttribute("aria-label") ?? el.textContent ?? "").trim().slice(0, 40)}" ends at ${Math.round(box.right)}`
+        }
+        return ""
+      }, width)
+      if (off) failed.push(`${said}: ${off}`)
+    } catch (error) {
+      failed.push(`${said}: ${error.message.split("\n")[0]}`)
+    }
+    await context.close()
+  }
+}
+await Promise.all(Array.from({ length: 6 }, measure))
 await browser.close()
 
 const time = `${((Date.now() - started) / 1000).toFixed(1)}s`
 if (failed.length) {
-  console.error(`check:use: ${failed.length} of ${jobs.length} journeys fail (${time})\n  ${failed.join("\n  ")}`)
+  console.error(`check:use: ${failed.length} of ${jobs.length + looks.length} fail (${time})\n  ${failed.join("\n  ")}`)
   process.exit(1)
 }
-console.log(`check:use: ${jobs.length} journeys, all as expected (${time})`)
+console.log(`check:use: ${jobs.length} journeys and ${looks.length} phone widths, all as expected (${time})`)

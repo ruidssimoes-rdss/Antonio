@@ -287,7 +287,7 @@ function heroTile(): BoardTile {
   return {
     key: "Hero",
     name: "Hero",
-    note: `${parseFloat(size)} / ${parseFloat(height)}`,
+    note: `${parseFloat(size) * 16} / ${parseFloat(height) * 16}`,
     body: <span className="mr-auto max-w-full text-hero weight-display">
         {line}
       </span>,

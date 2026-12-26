@@ -18,7 +18,7 @@ function DiffDemo() {
         <Diff before={before} after={after} layout="split" className="w-144 max-w-full" />
       </Row>
       <Row label="Review, each change kept or undone">
-        <DiffReview title="Your draft, made shorter" before={draft} after={shorter} action="Send" actionAll="Keep all and send" className="w-144 max-w-full" />
+        <DiffReview title="Reply to Francisco" by="Written by Assistant" before={draft} after={shorter} reasons={["Says yes in the first line.", "Asks for the money the way you would."]} action="Send" className="w-144 max-w-full" />
       </Row>
       <Row label="Value change">
         <div className="flex flex-col gap-2 text-sm">

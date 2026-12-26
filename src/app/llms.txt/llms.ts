@@ -83,7 +83,7 @@ ${install.example}
 ${install.all}
 \`\`\`
 
-For a new app's first screen, \`app-starter\` brings App Shell, Page Header, the update check and the agent skill (.claude/skills/antonio/SKILL.md), and a starter block brings a bare screen with no domain in it: \`starter-list\`, \`starter-detail\`, \`starter-settings\` or \`starter-overview\`. Build the next screens from a starter, not from a blank App Shell:
+For a new app's first screen, \`app-starter\` brings App Shell, Page Header, the update check and the agent skill (.claude/skills/antonio/SKILL.md), and a starter block brings a first screen to rename and fill: \`starter-list\`, \`starter-detail\`, \`starter-settings\` or \`starter-overview\`. Build the next screens from a starter, not from a blank App Shell:
 
 \`\`\`sh
 ${install.starter}

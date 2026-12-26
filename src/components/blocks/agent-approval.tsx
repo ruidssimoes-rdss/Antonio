@@ -2,8 +2,9 @@
 
 import * as React from "react"
 
-import { AsteriskIcon, CheckIcon, PlusIcon } from "@/components/icons"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { CheckIcon, PlusIcon } from "@/components/icons"
+import { school } from "@/components/school"
+import { AppShell } from "@/components/ui/app-shell"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
 import { Button } from "@/components/ui/button"
 import { DiffValue } from "@/components/ui/diff"
@@ -33,8 +34,6 @@ import {
 // stage's states: waiting, and decided.
 
 type Decision = "waiting" | "offered" | "refunded"
-
-const item = (label: string, group: string, count?: string): AppShellNavItem => ({ label, group, count, active: label === "Assistant" })
 
 const findings = [
   { what: "Read the forecast for Ericeira", fact: "wind 38 km/h from 10:00" },
@@ -76,23 +75,8 @@ function AgentApprovalBlock({ state = "waiting", onStateChange }: { state?: stri
   return (
     <AppShell
       id="mare-agent-approval"
-      look="list"
+      {...school("Assistant")}
       contentAlign="fill"
-      brand={{ name: "Maré", logo: <AsteriskIcon /> }}
-      nav={[
-        item("Overview", "Day"),
-        item("Bookings", "Day", "10"),
-        item("Calendar", "Day"),
-        item("Messages", "Day", "3"),
-        item("Assistant", "Day"),
-        item("Students", "People"),
-        item("Instructors", "People"),
-        item("Schools", "People"),
-        item("Payouts", "Money"),
-        item("Reports", "Money"),
-      ]}
-      settings={{ label: "Settings" }}
-      foot={[{ label: "António Ferreira", detail: "Head of Product" }]}
       stripActions={
         <Button variant="outline" className="@max-4xl/app-shell:hidden">
           New task

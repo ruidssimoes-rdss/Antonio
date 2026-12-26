@@ -2,33 +2,15 @@
 
 import * as React from "react"
 
-import {
-  AsteriskIcon,
-  BarChartIcon,
-  CalendarCheckIcon,
-  CalendarIcon,
-  CheckIcon,
-  CircleUserIcon,
-  HomeIcon,
-  MessagesIcon,
-  MinusIcon,
-  SchoolIcon,
-  SettingsIcon,
-  StarIcon,
-  SurfboardIcon,
-  UsersIcon,
-  WalletIcon,
-  type IconComponent,
-} from "@/components/icons"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { CheckIcon, MinusIcon } from "@/components/icons"
+import { Person, PersonName, school } from "@/components/school"
+import { AppShell } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
-import { Breadcrumb, BreadcrumbList, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ConfirmPopover, ConfirmPopoverContent, ConfirmPopoverTrigger } from "@/components/ui/confirm-popover"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
-import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
@@ -107,7 +89,7 @@ function formatDate(value: string) {
 const helper = createDataTableColumns<Member>()
 
 const columns = helper.columns([
-  helper.accessor("name", { header: "Member", meta: { kind: "person", emphasis: "strong" } }),
+  helper.accessor("name", { header: "Member", meta: { kind: "person", emphasis: "strong" }, cell: ({ getValue }) => <PersonName name={getValue()} /> }),
   helper.accessor("role", { header: "Role", meta: { kind: "text" } }),
   helper.accessor("twoStep", {
     header: "Two step sign in",
@@ -144,23 +126,6 @@ const views: { value: View; label: string }[] = [
   { value: "roles", label: "Roles" },
 ]
 
-const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
-
-// Each row's icon, for the folded sidebar.
-const stripIcons: Record<string, IconComponent> = {
-  Overview: HomeIcon,
-  Bookings: CalendarCheckIcon,
-  Calendar: CalendarIcon,
-  Schools: SchoolIcon,
-  Instructors: UsersIcon,
-  Students: CircleUserIcon,
-  Lessons: SurfboardIcon,
-  Payouts: WalletIcon,
-  Reviews: StarIcon,
-  Messages: MessagesIcon,
-  Reports: BarChartIcon,
-}
-
 function RoleSelect({ id, value, onValueChange }: { id: string; value: Role; onValueChange: (role: Role) => void }) {
   return (
     <Select
@@ -195,11 +160,9 @@ function TeamPermissionsBlock() {
   const [openId, setOpenId] = React.useState<string | null>(null)
   const [panelRole, setPanelRole] = React.useState<Role>("Instructor")
   const emailField = React.useRef<HTMLInputElement>(null)
-  const currentView = views.find((each) => each.value === view) ?? views[0]
   const open = team.find((member) => member.id === openId)
   const text = search.trim().toLowerCase()
   const shown = text ? team.filter((member) => `${member.name} ${member.email}`.toLowerCase().includes(text)) : team
-  const nav: AppShellNavItem[] = stripNav.map((label) => ({ label, icon: stripIcons[label], count: label === "Bookings" ? "104" : undefined }))
 
   const invite = () => {
     const address = email.trim()
@@ -214,33 +177,18 @@ function TeamPermissionsBlock() {
   return (
     <AppShell
       id="mare-team"
+      {...school("Settings")}
       contentAlign="top"
-      brand={{ name: "Maré", logo: <AsteriskIcon /> }}
-      nav={nav}
-      settings={{ label: "Settings", icon: SettingsIcon, active: true }}
-      breadcrumb={
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbSection>Settings</BreadcrumbSection>
-            <BreadcrumbSection>Team</BreadcrumbSection>
-            <BreadcrumbSwitcher label={currentView.label} aria-label={`Team view: ${currentView.label}`}>
-              <DropdownMenuRadioGroup
-                value={view}
-                onValueChange={(value) => {
-                  const next = views.find((each) => each.value === value)
-                  if (next) setView(next.value)
-                }}
-              >
-                {views.map((each) => (
-                  <DropdownMenuRadioItem key={each.value} value={each.value} closeOnClick>
-                    {each.label}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </BreadcrumbSwitcher>
-          </BreadcrumbList>
-        </Breadcrumb>
-      }
+      trail={[{ label: "Settings", href: "#" }, { label: "Team" }]}
+      views={{
+        label: "Team view",
+        value: view,
+        options: views,
+        onValueChange: (value) => {
+          const next = views.find((each) => each.value === value)
+          if (next) setView(next.value)
+        },
+      }}
       header={
         <PageHeader look="toprow">
           <PageHeaderActions
@@ -338,7 +286,7 @@ function TeamPermissionsBlock() {
               </FieldLabel>
               <RoleSelect id="team-invite-role" value={inviteRole} onValueChange={setInviteRole} />
             </Field>
-            <Button type="submit">Invite</Button>
+            <Button type="submit" variant="outline">Invite</Button>
           </form>
 
           <DataTable
@@ -373,7 +321,8 @@ function TeamPermissionsBlock() {
               </Empty>
             }
             phoneRow={(member) => ({
-              title: member.name,
+              media: <Person name={member.name} />,
+          title: member.name,
               description: `${member.role}, ${member.schools}`,
               end: member.twoStep ? undefined : (
                 <Badge look="status" tone="warning">

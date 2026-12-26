@@ -114,6 +114,7 @@ function Frame({ heads, places, overviews, rows, totals, children }: { heads: Th
         navLabel="António"
         list={{
           width: "wide",
+          heading: false,
           top: <Intro packs={totals.packs} />,
           foot: (
             <p className="site-xs text-muted-foreground">

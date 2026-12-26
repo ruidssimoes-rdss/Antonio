@@ -137,7 +137,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
-      className={cn("col-start-1 row-start-1 truncate text-[length:var(--text-copy)] leading-(--text-copy--line-height) font-medium *:data-[slot=badge]:-my-0.5", className)}
+      className={cn("col-start-1 row-start-1 min-w-0 text-pretty text-[length:var(--text-copy)] leading-(--text-copy--line-height) font-medium *:data-[slot=badge]:-my-0.5", className)}
       {...props}
     />
   )

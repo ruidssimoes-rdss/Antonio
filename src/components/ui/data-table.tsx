@@ -78,7 +78,7 @@ import {
   ErrorStateTitle,
 } from "@/components/ui/error-state"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { SearchInput } from "@/components/ui/search-input"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
@@ -455,7 +455,7 @@ function DataTable<TData extends object>({
   pagination?: boolean
   // Below 768 the rows become a list, one Item each: its title, a line
   // under it and what sits at its end (a status).
-  phoneRow?: (row: TData) => { title: React.ReactNode; description?: React.ReactNode; end?: React.ReactNode }
+  phoneRow?: (row: TData) => { media?: React.ReactNode; title: React.ReactNode; description?: React.ReactNode; end?: React.ReactNode }
   // Row groups (added): groupBy names each row's group, groups gives their
   // order, labels and which start open (a group not listed follows, named
   // by its id). Each group heads its rows with a row that folds them; rows
@@ -983,7 +983,7 @@ function DataTable<TData extends object>({
   // A row below 768, when phoneRow is set: one Item.
   function phoneItem(row: Row<DataTableFeatures, TData>) {
     if (!phoneRow) return null
-    const { title, description, end } = phoneRow(row.original)
+    const { media, title, description, end } = phoneRow(row.original)
     const current = currentRowId !== undefined && row.id === currentRowId
     return (
       <Item
@@ -996,6 +996,7 @@ function DataTable<TData extends object>({
         className={cn("rounded-none border-0 border-t border-border px-4 text-start", current && "bg-selected")}
         render={onRowClick ? <button type="button" onClick={() => onRowClick(row.original)} /> : undefined}
       >
+        {media && <ItemMedia>{media}</ItemMedia>}
         <ItemContent className="min-w-0">
           <ItemTitle>{title}</ItemTitle>
           {description && <ItemDescription className="tabular-nums">{description}</ItemDescription>}

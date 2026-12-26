@@ -529,6 +529,12 @@
      "default": "{}"
     },
     {
+     "name": "views",
+     "type": "AppShellViews",
+     "required": false,
+     "description": "List: the views of the page, in a menu after its name."
+    },
+    {
      "name": "scroll",
      "type": "\"inside\" | \"page\"",
      "required": false,
@@ -1630,7 +1636,7 @@
    "props": [
     {
      "name": "highlight",
-     "type": "number",
+     "type": "number | number[]",
      "required": false,
      "description": ""
     },
@@ -2740,7 +2746,7 @@
     },
     {
      "name": "phoneRow",
-     "type": "(row: TData) => { title: React.ReactNode; description?: React.ReactNode; end?: React.ReactNode }",
+     "type": "(row: TData) => { media?: React.ReactNode; title: React.ReactNode; description?: React.ReactNode; end?: React.ReactNode }",
      "required": false,
      "description": "Below 768px the rows become a list, one Item each: its title, a line under it and what sits at its end (a status)."
     },
@@ -3329,6 +3335,18 @@
      "description": "What the text is: \"Your draft, made shorter\"."
     },
     {
+     "name": "by",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Who rewrote it, said beside the title: \"Assistant\"."
+    },
+    {
+     "name": "reasons",
+     "type": "string[]",
+     "required": false,
+     "description": "Why each change was made, in the order they come."
+    },
+    {
      "name": "action",
      "type": "string",
      "required": false,
@@ -3340,7 +3358,7 @@
      "type": "string",
      "required": false,
      "description": "",
-     "default": "\"Keep all\""
+     "default": "action"
     },
     {
      "name": "onAction",
@@ -4623,6 +4641,12 @@
      "description": "The groups of rows."
     },
     {
+     "name": "tools",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "The bar over the open message."
+    },
+    {
      "name": "open",
      "type": "boolean",
      "required": false,
@@ -4696,6 +4720,31 @@
      "required": false,
      "description": "",
      "default": "false"
+    },
+    {
+     "name": "media",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "A face before the words (an Avatar)."
+    },
+    {
+     "name": "done",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "What became of the message (\"Archived\"): the row says it, with Undo."
+    },
+    {
+     "name": "onUndo",
+     "type": "() => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "undoLabel",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "inboxLabels.undo"
     }
    ],
    "also": "ComponentProps<\"button\"> (without children)"
@@ -4714,6 +4763,30 @@
      "type": "React.ReactNode",
      "required": false,
      "description": ""
+    },
+    {
+     "name": "from",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "Who wrote it, with their face (an Avatar, lg) and when."
+    },
+    {
+     "name": "media",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "time",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "facts",
+     "type": "{ icon: IconComponent; label: React.ReactNode }[]",
+     "required": false,
+     "description": "What it is about, in a few words each: a place, an hour, a sum."
     }
    ],
    "also": "<article>"

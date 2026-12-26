@@ -178,6 +178,27 @@ const tasteRules: TasteRule[] = [
     rule: "Tabs, filters, sorting and search that change what a page shows are kept in its address, so a refresh, the back button or a sent link opens the same view. A personal setting, such as playback speed, is not part of the address.",
     check: "Pick a tab and a filter, then refresh: the same view comes back.",
   },
+  {
+    number: 34,
+    part: "Words and behaviour",
+    title: "Colour never says it alone",
+    rule: "Whatever a colour says, something else says too: a word, an icon, an underline or a shape. A red figure carries its sign, a changed word its underline, a chosen bar its value or its name. Printed in grey, the screen still makes sense.",
+    check: "0 facts that go missing when the screen is seen in grey.",
+  },
+  {
+    number: 35,
+    part: "Words and behaviour",
+    title: "Names, titles and errors are read whole",
+    rule: "A page title, a section's title, an error and the name of the thing on screen wrap onto a second line; they never end in three dots. Only a preview may be cut: the row of a list that opens to the whole thing.",
+    check: "0 page titles, section titles or errors cut short, with names two and a half times longer.",
+  },
+  {
+    number: 36,
+    part: "Words and behaviour",
+    title: "Large text still fits",
+    rule: "Text is sized in rem and grows with the size someone set in their browser. What stands side by side wraps when it no longer fits, and nothing runs off the screen. Every screen is tried with the browser's text at 24px, on a phone under a finger.",
+    check: "At 390px wide with 24px text, the page never scrolls sideways and every button can be reached.",
+  },
 ]
 
 // The steps before a site page, as the agent skill and /llms.txt give them.

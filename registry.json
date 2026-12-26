@@ -79,6 +79,41 @@
       ]
     },
     {
+      "name": "antonio-faces",
+      "type": "registry:component",
+      "title": "António faces",
+      "description": "The people of the example screens, one drawn face each. An app brings its own pictures.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/faces.tsx",
+          "type": "registry:component",
+          "target": "@components/faces.tsx"
+        }
+      ]
+    },
+    {
+      "name": "antonio-school",
+      "type": "registry:component",
+      "title": "Example school",
+      "description": "The one frame, menu and signed-in person of the example screens. An app replaces it with its own menu.",
+      "registryDependencies": [
+        "@antonio/antonio-faces",
+        "@antonio/antonio-icons",
+        "@antonio/app-shell",
+        "@antonio/avatar"
+      ],
+      "files": [
+        {
+          "path": "src/components/school.tsx",
+          "type": "registry:component",
+          "target": "@components/school.tsx"
+        }
+      ]
+    },
+    {
       "name": "antonio-brand",
       "type": "registry:file",
       "title": "Brand",
@@ -3329,23 +3364,21 @@
       "name": "starter-list",
       "type": "registry:block",
       "title": "List starter",
-      "description": "A bare list page to start an app from.",
+      "description": "A list of people to start an app from: search, filters and a row that opens.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/data-table",
         "@antonio/description-list",
-        "@antonio/dropdown-menu",
         "@antonio/empty",
         "@antonio/error-state",
         "@antonio/field",
         "@antonio/filter-bar",
         "@antonio/input-group",
         "@antonio/page-column",
-        "@antonio/page-header",
         "@antonio/search-input"
       ],
       "files": [
@@ -3360,11 +3393,11 @@
       "name": "starter-detail",
       "type": "registry:block",
       "title": "Detail starter",
-      "description": "A bare record page to start an app from.",
+      "description": "One booking in full, to start a record page from.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/card",
         "@antonio/checkbox",
@@ -3390,7 +3423,7 @@
       "description": "Settings as quiet rows, each value changed where it stands.",
       "registryDependencies": [
         "@antonio/alert-dialog",
-        "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/button",
         "@antonio/card",
@@ -3412,26 +3445,25 @@
       "name": "starter-overview",
       "type": "registry:block",
       "title": "Overview starter",
-      "description": "A bare first page to start an app from.",
+      "description": "The page an app opens on: a few figures, who is waiting, and today.",
       "dependencies": [
         "recharts@^3.8.0"
       ],
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/card",
         "@antonio/chart",
         "@antonio/data-table",
-        "@antonio/dropdown-menu",
         "@antonio/empty",
         "@antonio/error-state",
+        "@antonio/item",
         "@antonio/link",
-        "@antonio/page-header",
-        "@antonio/segmented-control",
-        "@antonio/stat-card"
+        "@antonio/stat-card",
+        "@antonio/text"
       ],
       "files": [
         {
@@ -3474,9 +3506,9 @@
       "description": "A list page with nothing to show: first run, no results, an error.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/dropdown-menu",
         "@antonio/empty",
@@ -3556,9 +3588,9 @@
       "registryDependencies": [
         "@antonio/alert",
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/attachment",
-        "@antonio/avatar",
         "@antonio/badge",
         "@antonio/breadcrumb",
         "@antonio/bubble",
@@ -3690,14 +3722,12 @@
         "recharts@^3.8.0"
       ],
       "registryDependencies": [
-        "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/card",
         "@antonio/chart",
         "@antonio/data-table",
-        "@antonio/dropdown-menu",
         "@antonio/meter",
         "@antonio/page-header",
         "@antonio/period-picker",
@@ -3719,15 +3749,14 @@
       "description": "Members, their roles and pending invites.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/card",
         "@antonio/confirm-popover",
         "@antonio/data-table",
         "@antonio/description-list",
-        "@antonio/dropdown-menu",
         "@antonio/empty",
         "@antonio/field",
         "@antonio/input-group",
@@ -3752,8 +3781,8 @@
       "description": "First-run setup as a checklist with progress.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/empty",
         "@antonio/page-column",
@@ -3777,9 +3806,9 @@
       "description": "Search and Cmd+K wired to a full command palette.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/command",
         "@antonio/data-table",
         "@antonio/kbd",
@@ -3800,10 +3829,9 @@
       "title": "Reconciliation",
       "description": "A bill checked line by line against its invoice.",
       "registryDependencies": [
-        "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/diff",
         "@antonio/document-viewer",
@@ -3827,8 +3855,8 @@
       "registryDependencies": [
         "@antonio/action-bar",
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/diff",
         "@antonio/field",
@@ -3855,16 +3883,18 @@
       "description": "An inbox sorted by what each message asks, with replies ready to check and send.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
-        "@antonio/avatar",
         "@antonio/button",
         "@antonio/diff",
+        "@antonio/dropdown-menu",
         "@antonio/inbox",
         "@antonio/link",
         "@antonio/notification-inbox",
         "@antonio/prompt-box",
         "@antonio/separator",
-        "@antonio/text"
+        "@antonio/text",
+        "@antonio/tooltip"
       ],
       "files": [
         {
@@ -3881,6 +3911,7 @@
       "description": "A week of lessons where only what changed stands out, one day at a time on a phone.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/button",
         "@antonio/description-list",
@@ -3904,6 +3935,7 @@
       "description": "What an assistant found and did, with the one decision it leaves to a person.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/bubble",
         "@antonio/button",
@@ -4166,12 +4198,10 @@
       "description": "Archived: use starter-settings.",
       "registryDependencies": [
         "@antonio/alert-dialog",
-        "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/description-list",
-        "@antonio/dropdown-menu",
         "@antonio/field",
         "@antonio/input-group",
         "@antonio/select",
@@ -4192,13 +4222,12 @@
       "description": "Archived: use starter-list.",
       "registryDependencies": [
         "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/button",
         "@antonio/data-table",
         "@antonio/description-list",
-        "@antonio/dropdown-menu",
         "@antonio/empty",
         "@antonio/field",
         "@antonio/filter-bar",
@@ -4220,14 +4249,12 @@
       "title": "Dashboard header",
       "description": "Archived: use starter-overview.",
       "registryDependencies": [
-        "@antonio/antonio-icons",
+        "@antonio/antonio-school",
         "@antonio/app-shell",
         "@antonio/badge",
-        "@antonio/breadcrumb",
         "@antonio/card",
         "@antonio/chart",
         "@antonio/data-table",
-        "@antonio/dropdown-menu",
         "@antonio/link",
         "@antonio/page-header",
         "@antonio/segmented-control",

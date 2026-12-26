@@ -246,7 +246,7 @@ const intents: Record<string, Intents> = {
   "block/starter-list": { intents: ["list page with filters and a right panel", "start a list page", "new app list screen", "page with a table and a panel on the right"] },
   "block/starter-detail": { intents: ["start a record detail page"] },
   "block/starter-settings": { intents: ["account settings with a danger zone", "start a settings page", "settings page with sections"] },
-  "block/starter-overview": { intents: ["metrics and a heatmap of a year", "start an overview or home page for an app", "dashboard with numbers and charts"] },
+  "block/starter-overview": { intents: ["start an overview or home page for an app", "dashboard with numbers and charts"] },
   "block/sign-in": { intents: ["sign in screen", "login page", "sign up and reset password", "log in screen with email and password", "sign up form"] },
   "block/empty-states": { intents: ["list page with nothing to show"] },
   "block/unsaved-changes": { intents: ["show save only after a change", "warn about unsaved changes", "bar with save and discard"] },

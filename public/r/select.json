@@ -28,7 +28,7 @@
     "release": "6.6.0",
     "changes": [
       {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "version": "6.6.0",
         "kind": "Updated",
         "text": "`look=\"quiet\"`, a value with no box until it is pointed at. **Inline Edit**: `align=\"end\"`."

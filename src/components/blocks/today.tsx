@@ -194,6 +194,8 @@ function TodayBlock({ state, onStateChange }: { state?: string; onStateChange?: 
   return (
     <AppShell
       id="today"
+      look="list"
+      list={{ icons: true }}
       brand={{ name: "Maré", logo: <AsteriskIcon /> }}
       nav={nav}
       settings={{ label: "Settings", icon: SettingsIcon }}
@@ -208,9 +210,9 @@ function TodayBlock({ state, onStateChange }: { state?: string; onStateChange?: 
         start={all ? grid : calendar}
         end={all ? undefined : lesson}
         foot={
-          <div className="flex w-full items-center gap-3">
-            <div className="flex min-w-0 flex-1">
-              <Text variant="strong" className="truncate">
+          <div className="flex w-full flex-wrap items-center gap-3">
+            <div className="flex min-w-min flex-1">
+              <Text variant="strong">
                 Level 1<span className="max-sm:hidden"> · Beginner</span>
               </Text>
             </div>

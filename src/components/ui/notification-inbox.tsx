@@ -22,7 +22,7 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 // left edge and their title at weight 500; cobalt, because nothing is wrong,
 // it only asks to be looked at. The menu hover inside. Choosing a row marks
 // it read and calls onSelect.
-// The bell: a ghost icon button with a 6 cobalt dot on its corner while
+// The bell: a ghost icon button with a 6 cobalt dot on the bell itself while
 // anything is unread, never a pulsing count; its name says how many.
 // A row that asks for something carries its answers under its line (actions,
 // two at most: the first as an outline Button, the second as a ghost), so it
@@ -241,12 +241,14 @@ function NotificationInbox({
         aria-label={unread ? `${labels.bell}, ${count}` : labels.bell}
         className="relative"
       >
-        <BellIcon />
-        {unread > 0 && <span aria-hidden="true" className="absolute top-1 end-1 size-1.5 rounded-full bg-cobalt ring-2 ring-background" />}
+        <span className="relative">
+          <BellIcon />
+          {unread > 0 && <span aria-hidden="true" className="absolute -top-0.5 -end-0.5 size-1.5 rounded-full bg-cobalt ring-2 ring-background" />}
+        </span>
       </PopoverTrigger>
       <PopoverContent align={align} className={cn("w-88 max-w-[calc(100vw-(--spacing(8)))] gap-0 p-0", className)}>
         <div className="flex h-10 shrink-0 items-center gap-2 border-b border-border ps-4 pe-2.5">
-          <p className="text-sm font-medium text-foreground">{labels.title}</p>
+          <h2 className="text-sm font-medium text-foreground">{labels.title}</h2>
           {unread > 0 && <p className="text-sm text-muted-foreground tabular-nums">{count}</p>}
           <Button variant="ghost" size="sm" className="ms-auto" disabled={unread === 0} onClick={onMarkAllRead}>
             {labels.markAllRead}

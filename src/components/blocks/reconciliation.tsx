@@ -2,20 +2,9 @@
 
 import * as React from "react"
 
-import {
-  AsteriskIcon,
-  BarChartIcon,
-  CalendarCheckIcon,
-  FileTextIcon,
-  HomeIcon,
-  SettingsIcon,
-  UsersIcon,
-  WalletIcon,
-  type IconComponent,
-} from "@/components/icons"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { school } from "@/components/school"
+import { AppShell } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
-import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbSection } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { DiffValue } from "@/components/ui/diff"
 import { DocumentViewer, type DocumentMark, type DocumentPage } from "@/components/ui/document-viewer"
@@ -162,22 +151,6 @@ const pages: DocumentPage[] = [
   { id: "p2", width: 595, height: 842, content: <InvoicePage page="p2" />, title: "Page 2" },
 ]
 
-const stripIcons: Record<string, IconComponent> = {
-  Overview: HomeIcon,
-  Bookings: CalendarCheckIcon,
-  Bills: FileTextIcon,
-  Payouts: WalletIcon,
-  Instructors: UsersIcon,
-  Reports: BarChartIcon,
-}
-
-const nav: AppShellNavItem[] = Object.keys(stripIcons).map((label) => ({
-  label,
-  icon: stripIcons[label],
-  count: label === "Bills" ? "6" : undefined,
-  active: label === "Bills",
-}))
-
 const tags: Record<Resolution, { label: string; tone: "success" | "warning" | "info" | "destructive" }> = {
   open: { label: "", tone: "warning" },
   accepted: { label: "Accepted", tone: "info" },
@@ -282,20 +255,9 @@ function ReconciliationBlock() {
     <div ref={root} className="h-full" onKeyDown={onKeyDown}>
       <AppShell
         id="mare-reconciliation"
+        {...school("Bills")}
         contentAlign="top"
-        brand={{ name: "Maré", logo: <AsteriskIcon /> }}
-        nav={nav}
-        settings={{ label: "Settings", icon: SettingsIcon }}
-        breadcrumb={
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbSection>Bills</BreadcrumbSection>
-              <BreadcrumbItem className="min-w-0" aria-current="page">
-                <span className="truncate">AP-2026-118</span>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-        }
+        trail={[{ label: "Bills", href: "#" }, { label: "AP-2026-118" }]}
         header={
           <PageHeader look="toprow">
             <PageHeaderActions

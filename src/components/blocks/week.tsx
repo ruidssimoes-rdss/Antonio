@@ -2,8 +2,9 @@
 
 import * as React from "react"
 
-import { AsteriskIcon, ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@/components/icons"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { ChevronLeftIcon, ChevronRightIcon, PlusIcon } from "@/components/icons"
+import { PersonName, school } from "@/components/school"
+import { AppShell } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from "@/components/ui/description-list"
 import { DiffValue } from "@/components/ui/diff"
@@ -58,8 +59,6 @@ const bands: ScheduleBand[] = [{ date: "2026-12-03", start: "10:00", end: "16:00
 const longDay = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })
 const dayName = (date: string) => longDay.format(new Date(`${date}T00:00:00Z`))
 
-const item = (label: string, group: string, count?: string): AppShellNavItem => ({ label, group, count, active: label === "Calendar" })
-
 function Screen({ state }: { state: WeekState }) {
   const [week, setWeek] = React.useState(0)
   const [view, setView] = React.useState<"week" | "day">(state === "day" ? "day" : "week")
@@ -77,23 +76,8 @@ function Screen({ state }: { state: WeekState }) {
   return (
     <AppShell
       id="mare-week"
-      look="list"
+      {...school("Calendar")}
       contentAlign="fill"
-      brand={{ name: "Maré", logo: <AsteriskIcon /> }}
-      nav={[
-        item("Overview", "Day"),
-        item("Bookings", "Day", "10"),
-        item("Calendar", "Day"),
-        item("Messages", "Day", "3"),
-        item("Assistant", "Day"),
-        item("Students", "People"),
-        item("Instructors", "People"),
-        item("Schools", "People"),
-        item("Payouts", "Money"),
-        item("Reports", "Money"),
-      ]}
-      settings={{ label: "Settings" }}
-      foot={[{ label: "António Ferreira", detail: "Head of Product" }]}
       stripActions={
         <>
           <Text variant="muted" className={open ? "@max-6xl/app-shell:hidden" : "@max-4xl/app-shell:hidden"}>
@@ -139,7 +123,9 @@ function Screen({ state }: { state: WeekState }) {
                 )}
                 <DescriptionItem>
                   <DescriptionTerm>Instructor</DescriptionTerm>
-                  <DescriptionDetails>{open.teacher}</DescriptionDetails>
+                  <DescriptionDetails>
+                    <PersonName name={open.teacher} />
+                  </DescriptionDetails>
                 </DescriptionItem>
                 <DescriptionItem>
                   <DescriptionTerm>School</DescriptionTerm>

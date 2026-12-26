@@ -142,7 +142,7 @@
     "site/patterns/unsaved-changes"
    ],
    "requiresTokens": [],
-   "size": 1347,
+   "size": 1355,
    "synonyms": [],
    "intents": [
     "act on selected rows",
@@ -601,6 +601,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system"
    ],
    "requiresTokens": [
@@ -624,7 +625,7 @@
     "--text-nav-lead",
     "--text-nav-lead--line-height"
    ],
-   "size": 33195,
+   "size": 34218,
    "synonyms": [
     "layout",
     "sidebar layout",
@@ -708,7 +709,7 @@
     "--size-row",
     "--size-row-lg"
    ],
-   "size": 1831,
+   "size": 1827,
    "synonyms": [],
    "intents": [
     "show a file that is attached"
@@ -773,14 +774,6 @@
     {
      "kind": "piece",
      "slug": "app-shell"
-    },
-    {
-     "kind": "block",
-     "slug": "right-panels"
-    },
-    {
-     "kind": "block",
-     "slug": "messages"
     }
    ],
    "usedBy": [
@@ -817,6 +810,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system",
     "site/tinker"
    ],
@@ -1103,6 +1097,7 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system"
    ],
    "requiresTokens": [
@@ -1139,59 +1134,7 @@
    "usedIn": [
     {
      "kind": "block",
-     "slug": "starter-list"
-    },
-    {
-     "kind": "block",
-     "slug": "starter-detail"
-    },
-    {
-     "kind": "block",
-     "slug": "starter-overview"
-    },
-    {
-     "kind": "block",
-     "slug": "settings"
-    },
-    {
-     "kind": "block",
-     "slug": "table-with-filters"
-    },
-    {
-     "kind": "block",
-     "slug": "dashboard-header"
-    },
-    {
-     "kind": "block",
-     "slug": "empty-states"
-    },
-    {
-     "kind": "block",
      "slug": "right-panels"
-    },
-    {
-     "kind": "block",
-     "slug": "billing-usage"
-    },
-    {
-     "kind": "block",
-     "slug": "team-permissions"
-    },
-    {
-     "kind": "block",
-     "slug": "onboarding-checklist"
-    },
-    {
-     "kind": "block",
-     "slug": "command-palette"
-    },
-    {
-     "kind": "block",
-     "slug": "reconciliation"
-    },
-    {
-     "kind": "block",
-     "slug": "unsaved-changes"
     }
    ],
    "usedBy": [
@@ -1217,14 +1160,8 @@
     "reading-app/exames/[id]",
     "reading-app/guia",
     "reading-app/home",
-    "site/patterns/document-check",
-    "site/patterns/error",
-    "site/patterns/first-run",
     "site/patterns/list",
-    "site/patterns/no-results",
-    "site/patterns/overview",
-    "site/patterns/record",
-    "site/patterns/unsaved-changes"
+    "site/patterns/record"
    ],
    "requiresTokens": [],
    "size": 1561,
@@ -1273,7 +1210,7 @@
     "site/patterns/review-agent-work"
    ],
    "requiresTokens": [],
-   "size": 1197,
+   "size": 1194,
    "synonyms": []
   },
   {
@@ -1965,7 +1902,7 @@
     "--text-section--letter-spacing",
     "--text-section--line-height"
    ],
-   "size": 3465,
+   "size": 3472,
    "synonyms": [],
    "intents": [
     "group one thing on a surface with a title",
@@ -2076,7 +2013,7 @@
     "--swatch-1",
     "--swatch-5"
    ],
-   "size": 11638,
+   "size": 11739,
    "synonyms": [
     "graph",
     "plot"
@@ -2208,7 +2145,7 @@
     "site/blocks/compose"
    ],
    "requiresTokens": [],
-   "size": 2225,
+   "size": 2221,
    "synonyms": [
     "snippet",
     "pre"
@@ -2449,6 +2386,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system"
    ],
    "requiresTokens": [
@@ -2582,6 +2520,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system"
    ],
    "requiresTokens": [],
@@ -2858,7 +2797,7 @@
     "--sheet",
     "--size-table-pinned"
    ],
-   "size": 20354,
+   "size": 20376,
    "synonyms": [
     "grid",
     "datagrid",
@@ -3142,6 +3081,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system",
     "site/tinker"
    ],
@@ -3244,7 +3184,7 @@
     "--foreground",
     "--success"
    ],
-   "size": 4517,
+   "size": 4868,
    "synonyms": [],
    "intents": [
     "show what changed between two texts",
@@ -3644,7 +3584,7 @@
     "--text-section",
     "--text-section--line-height"
    ],
-   "size": 2728,
+   "size": 2724,
    "synonyms": [],
    "intents": [
     "label input and error text together",
@@ -4096,6 +4036,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system"
    ],
    "requiresTokens": [],
@@ -4144,7 +4085,7 @@
    "requiresTokens": [
     "--border"
    ],
-   "size": 3728,
+   "size": 3795,
    "synonyms": [
     "week view",
     "day view",
@@ -4505,7 +4446,7 @@
    ],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 1996,
+   "size": 3158,
    "synonyms": [
     "mail",
     "messages",
@@ -4519,7 +4460,7 @@
     "sort messages by what they need"
    ],
    "notFor": [],
-   "a11y": "The list is a navigation landmark, each group a named section. The open row carries aria-current, and an unread one says so. On a phone Back returns to the list.",
+   "a11y": "The list is a navigation landmark, each group a named section. The open row carries aria-current, and an unread one says so. On a phone Back returns to the list. What was put away is announced, and focus goes to its Undo when the button pressed has left the screen.",
    "since": "6.6.0",
    "added": {
     "date": "2026-12-25",
@@ -4702,6 +4643,7 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system",
     "site/tinker"
    ],
@@ -4899,6 +4841,7 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system",
     "site/tinker"
    ],
@@ -5054,6 +4997,10 @@
     },
     {
      "kind": "block",
+     "slug": "starter-overview"
+    },
+    {
+     "kind": "block",
      "slug": "right-panels"
     },
     {
@@ -5095,7 +5042,7 @@
     "--size-row",
     "--size-row-lg"
    ],
-   "size": 1703,
+   "size": 1694,
    "synonyms": [],
    "intents": [
     "show a row with icon title and actions",
@@ -5182,6 +5129,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system",
     "site/tinker"
    ],
@@ -5273,6 +5221,7 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system",
     "site/tinker"
    ],
@@ -5513,26 +5462,6 @@
     },
     {
      "kind": "block",
-     "slug": "starter-list"
-    },
-    {
-     "kind": "block",
-     "slug": "starter-overview"
-    },
-    {
-     "kind": "block",
-     "slug": "settings"
-    },
-    {
-     "kind": "block",
-     "slug": "table-with-filters"
-    },
-    {
-     "kind": "block",
-     "slug": "dashboard-header"
-    },
-    {
-     "kind": "block",
      "slug": "empty-states"
     },
     {
@@ -5541,11 +5470,7 @@
     },
     {
      "kind": "block",
-     "slug": "billing-usage"
-    },
-    {
-     "kind": "block",
-     "slug": "team-permissions"
+     "slug": "messages"
     }
    ],
    "usedBy": [
@@ -5592,6 +5517,7 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system",
     "site/tinker"
    ],
@@ -5885,6 +5811,7 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system"
    ],
    "requiresTokens": [
@@ -5980,7 +5907,7 @@
    ],
    "usedBy": [],
    "requiresTokens": [],
-   "size": 4036,
+   "size": 4054,
    "synonyms": [],
    "intents": [
     "show notifications in a bell menu",
@@ -6282,15 +6209,7 @@
     },
     {
      "kind": "block",
-     "slug": "starter-list"
-    },
-    {
-     "kind": "block",
      "slug": "starter-detail"
-    },
-    {
-     "kind": "block",
-     "slug": "starter-overview"
     },
     {
      "kind": "block",
@@ -6400,7 +6319,6 @@
     "site/patterns/first-run",
     "site/patterns/list",
     "site/patterns/no-results",
-    "site/patterns/overview",
     "site/patterns/record",
     "site/patterns/sign-in",
     "site/tinker"
@@ -7370,6 +7288,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system"
    ],
    "requiresTokens": [],
@@ -7572,6 +7491,7 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system",
     "site/tinker"
    ],
@@ -7731,10 +7651,6 @@
     },
     {
      "kind": "block",
-     "slug": "starter-overview"
-    },
-    {
-     "kind": "block",
      "slug": "dashboard-header"
     },
     {
@@ -7787,7 +7703,6 @@
     "site/blocks/compose",
     "site/canvas",
     "site/library",
-    "site/patterns/overview",
     "site/tinker"
    ],
    "requiresTokens": [],
@@ -8051,6 +7966,7 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system",
     "site/tinker"
    ],
@@ -8141,6 +8057,7 @@
     "site/patterns/review-agent-work",
     "site/patterns/settings",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system",
     "site/tinker"
    ],
@@ -9148,6 +9065,10 @@
     },
     {
      "kind": "block",
+     "slug": "starter-overview"
+    },
+    {
+     "kind": "block",
      "slug": "sign-in"
     },
     {
@@ -9284,6 +9205,7 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system",
     "site/tinker"
    ],
@@ -9394,6 +9316,7 @@
     "site/patterns/settings",
     "site/patterns/sign-in",
     "site/patterns/unsaved-changes",
+    "site/shell",
     "site/system",
     "site/tinker"
    ],
@@ -9630,7 +9553,6 @@
     "site/canvas",
     "site/foundations",
     "site/library",
-    "site/patterns/overview",
     "site/tinker"
    ],
    "requiresTokens": [
@@ -9709,7 +9631,6 @@
     "site/blocks/compose",
     "site/canvas",
     "site/library",
-    "site/patterns/overview",
     "site/tinker"
    ],
    "requiresTokens": [
@@ -9859,6 +9780,10 @@
     {
      "kind": "piece",
      "slug": "truncate"
+    },
+    {
+     "kind": "block",
+     "slug": "messages"
     }
    ],
    "usedBy": [
@@ -10030,7 +9955,7 @@
     "site/patterns/review-agent-work"
    ],
    "requiresTokens": [],
-   "size": 1365,
+   "size": 1356,
    "synonyms": [],
    "intents": [
     "show the steps an agent took"
@@ -11372,8 +11297,8 @@
    "kind": "block",
    "slug": "starter-list",
    "name": "List starter",
-   "line": "A bare list page to start an app from.",
-   "short": "A bare list page",
+   "line": "A list of people to start an app from: search, filters and a row that opens.",
+   "short": "A list of people",
    "path": "/blocks/starter-list",
    "status": "stable",
    "job": "Frame",
@@ -11397,10 +11322,6 @@
     },
     {
      "kind": "piece",
-     "slug": "breadcrumb"
-    },
-    {
-     "kind": "piece",
      "slug": "button"
     },
     {
@@ -11410,10 +11331,6 @@
     {
      "kind": "piece",
      "slug": "description-list"
-    },
-    {
-     "kind": "piece",
-     "slug": "menu"
     },
     {
      "kind": "piece",
@@ -11438,10 +11355,6 @@
     {
      "kind": "piece",
      "slug": "page-column"
-    },
-    {
-     "kind": "piece",
-     "slug": "page-header"
     },
     {
      "kind": "piece",
@@ -11470,8 +11383,8 @@
    "kind": "block",
    "slug": "starter-detail",
    "name": "Detail starter",
-   "line": "A bare record page to start an app from.",
-   "short": "A bare record page",
+   "line": "One booking in full, to start a record page from.",
+   "short": "One booking in full",
    "path": "/blocks/starter-detail",
    "status": "stable",
    "job": "Frame",
@@ -11488,10 +11401,6 @@
     {
      "kind": "piece",
      "slug": "app-shell"
-    },
-    {
-     "kind": "piece",
-     "slug": "breadcrumb"
     },
     {
      "kind": "piece",
@@ -11622,8 +11531,8 @@
    "kind": "block",
    "slug": "starter-overview",
    "name": "Overview starter",
-   "line": "A bare first page to start an app from.",
-   "short": "A bare first page",
+   "line": "The page an app opens on: a few figures, who is waiting, and today.",
+   "short": "Figures, who waits, today",
    "path": "/blocks/starter-overview",
    "status": "stable",
    "job": "Frame",
@@ -11647,10 +11556,6 @@
     },
     {
      "kind": "piece",
-     "slug": "breadcrumb"
-    },
-    {
-     "kind": "piece",
      "slug": "button"
     },
     {
@@ -11667,10 +11572,6 @@
     },
     {
      "kind": "piece",
-     "slug": "menu"
-    },
-    {
-     "kind": "piece",
      "slug": "empty"
     },
     {
@@ -11679,19 +11580,19 @@
     },
     {
      "kind": "piece",
+     "slug": "item"
+    },
+    {
+     "kind": "piece",
      "slug": "link"
     },
     {
      "kind": "piece",
-     "slug": "page-header"
-    },
-    {
-     "kind": "piece",
-     "slug": "segmented-control"
-    },
-    {
-     "kind": "piece",
      "slug": "stat-card"
+    },
+    {
+     "kind": "piece",
+     "slug": "text"
     }
    ],
    "usedIn": [],
@@ -11703,7 +11604,6 @@
    ],
    "synonyms": [],
    "intents": [
-    "metrics and a heatmap of a year",
     "start an overview or home page for an app",
     "dashboard with numbers and charts"
    ],
@@ -11818,19 +11718,11 @@
     },
     {
      "kind": "piece",
-     "slug": "breadcrumb"
-    },
-    {
-     "kind": "piece",
      "slug": "button"
     },
     {
      "kind": "piece",
      "slug": "description-list"
-    },
-    {
-     "kind": "piece",
-     "slug": "menu"
     },
     {
      "kind": "piece",
@@ -11884,10 +11776,6 @@
     },
     {
      "kind": "piece",
-     "slug": "breadcrumb"
-    },
-    {
-     "kind": "piece",
      "slug": "button"
     },
     {
@@ -11897,10 +11785,6 @@
     {
      "kind": "piece",
      "slug": "description-list"
-    },
-    {
-     "kind": "piece",
-     "slug": "menu"
     },
     {
      "kind": "piece",
@@ -11962,10 +11846,6 @@
     },
     {
      "kind": "piece",
-     "slug": "breadcrumb"
-    },
-    {
-     "kind": "piece",
      "slug": "card"
     },
     {
@@ -11975,10 +11855,6 @@
     {
      "kind": "piece",
      "slug": "data-table"
-    },
-    {
-     "kind": "piece",
-     "slug": "menu"
     },
     {
      "kind": "piece",
@@ -12028,10 +11904,6 @@
     {
      "kind": "piece",
      "slug": "badge"
-    },
-    {
-     "kind": "piece",
-     "slug": "breadcrumb"
     },
     {
      "kind": "piece",
@@ -12433,10 +12305,6 @@
     {
      "kind": "piece",
      "slug": "attachment"
-    },
-    {
-     "kind": "piece",
-     "slug": "avatar"
     },
     {
      "kind": "piece",
@@ -12986,10 +12854,6 @@
     },
     {
      "kind": "piece",
-     "slug": "breadcrumb"
-    },
-    {
-     "kind": "piece",
      "slug": "card"
     },
     {
@@ -12999,10 +12863,6 @@
     {
      "kind": "piece",
      "slug": "data-table"
-    },
-    {
-     "kind": "piece",
-     "slug": "menu"
     },
     {
      "kind": "piece",
@@ -13070,10 +12930,6 @@
     },
     {
      "kind": "piece",
-     "slug": "breadcrumb"
-    },
-    {
-     "kind": "piece",
      "slug": "button"
     },
     {
@@ -13091,10 +12947,6 @@
     {
      "kind": "piece",
      "slug": "description-list"
-    },
-    {
-     "kind": "piece",
-     "slug": "menu"
     },
     {
      "kind": "piece",
@@ -13168,10 +13020,6 @@
     },
     {
      "kind": "piece",
-     "slug": "breadcrumb"
-    },
-    {
-     "kind": "piece",
      "slug": "button"
     },
     {
@@ -13242,10 +13090,6 @@
     },
     {
      "kind": "piece",
-     "slug": "breadcrumb"
-    },
-    {
-     "kind": "piece",
      "slug": "command"
     },
     {
@@ -13305,10 +13149,6 @@
     {
      "kind": "piece",
      "slug": "badge"
-    },
-    {
-     "kind": "piece",
-     "slug": "breadcrumb"
     },
     {
      "kind": "piece",
@@ -13381,10 +13221,6 @@
     {
      "kind": "piece",
      "slug": "app-shell"
-    },
-    {
-     "kind": "piece",
-     "slug": "breadcrumb"
     },
     {
      "kind": "piece",
@@ -13469,15 +13305,15 @@
     },
     {
      "kind": "piece",
-     "slug": "avatar"
-    },
-    {
-     "kind": "piece",
      "slug": "button"
     },
     {
      "kind": "piece",
      "slug": "diff"
+    },
+    {
+     "kind": "piece",
+     "slug": "menu"
     },
     {
      "kind": "piece",
@@ -13502,6 +13338,10 @@
     {
      "kind": "piece",
      "slug": "text"
+    },
+    {
+     "kind": "piece",
+     "slug": "tooltip"
     }
    ],
    "usedIn": [],
@@ -14496,7 +14336,7 @@
    "kind": "pattern",
    "slug": "overview",
    "name": "Overview",
-   "line": "A few key numbers, a chart of the one picked, and the latest changes.",
+   "line": "A few key numbers, a chart of the one picked, who is waiting, and today.",
    "path": "/patterns/overview",
    "status": "stable",
    "aliases": [],

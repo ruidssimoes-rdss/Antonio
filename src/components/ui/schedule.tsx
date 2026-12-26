@@ -45,8 +45,10 @@ const minutesOf = (time: string) => {
 const dateOf = (date: string) => new Date(`${date}T00:00:00Z`)
 
 // The height of an hour, and the room over the first line for its label.
+// Both grow with the reader's text size, as the words inside do.
 const hourHeight = 64
 const top = 12
+const rem = (px: number) => `${px / 16}rem`
 
 // Events that overlap stand side by side: each takes the first lane free at
 // its start, and all that touch share the width evenly.
@@ -157,7 +159,7 @@ function Schedule({
   const gutter = (
     <div aria-hidden="true" className="relative w-14 shrink-0">
       {hours.map((hour) => (
-        <span key={hour} className="absolute end-3 -translate-y-1/2 text-xs text-muted-foreground tabular-nums" style={{ top: (hour - from) * hourHeight + top }}>
+        <span key={hour} className="absolute end-3 -translate-y-1/2 text-xs text-muted-foreground tabular-nums" style={{ top: rem((hour - from) * hourHeight + top) }}>
           {`${String(hour).padStart(2, "0")}:00`}
         </span>
       ))}
@@ -169,7 +171,7 @@ function Schedule({
       {bands
         .filter((band) => band.date === date)
         .map((band) => (
-          <div key={band.start} className="absolute inset-x-0" style={{ top: at(band.start), height: at(band.end) - at(band.start) }}>
+          <div key={band.start} className="absolute inset-x-0" style={{ top: rem(at(band.start)), height: rem(at(band.end) - at(band.start)) }}>
             <span aria-hidden="true" className="absolute inset-0" style={{ backgroundImage: "repeating-linear-gradient(135deg, var(--border) 0 1px, transparent 1px 7px)" }} />
             <p className="absolute top-full inset-x-0 truncate px-3 pt-1.5 text-xs text-muted-foreground">{band.label}</p>
           </div>
@@ -182,15 +184,15 @@ function Schedule({
           labels={labels}
           onSelect={onEventSelect}
           style={{
-            top: at(event.start) + 1,
-            height: at(event.end) - at(event.start) - 2,
+            top: rem(at(event.start) + 1),
+            height: rem(at(event.end) - at(event.start) - 2),
             insetInlineStart: `calc(${(lane / lanes) * 100}% + 4px)`,
             width: `calc(${100 / lanes}% - 8px)`,
           }}
         />
       ))}
       {now && date === today && minutesOf(now) >= from * 60 && minutesOf(now) <= to * 60 && (
-        <div aria-hidden="true" data-slot="schedule-now" className="pointer-events-none absolute inset-x-0 z-10 h-px bg-foreground" style={{ top: at(now) }}>
+        <div aria-hidden="true" data-slot="schedule-now" className="pointer-events-none absolute inset-x-0 z-10 h-px bg-foreground" style={{ top: rem(at(now)) }}>
           <span className="absolute start-0 top-1/2 size-1.5 -translate-1/2 rounded-full bg-foreground" />
         </div>
       )}
@@ -207,7 +209,7 @@ function Schedule({
             </span>
           ))}
         </div>
-        <div className="flex shrink-0 pe-4" style={{ height }}>
+        <div className="flex shrink-0 pe-4" style={{ height: rem(height) }}>
           {gutter}
           {days.map(column)}
         </div>
@@ -236,7 +238,7 @@ function Schedule({
             )
           })}
         </div>
-        <div className="flex shrink-0 pe-4" style={{ height }}>
+        <div className="flex shrink-0 pe-4" style={{ height: rem(height) }}>
           {gutter}
           {day && column(day)}
         </div>

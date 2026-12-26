@@ -2,22 +2,10 @@
 
 import * as React from "react"
 
-import {
-  AsteriskIcon,
-  BarChartIcon,
-  CalendarCheckIcon,
-  CalendarIcon,
-  ChevronUpIcon,
-  CircleUserIcon,
-  HomeIcon,
-  SettingsIcon,
-  UsersIcon,
-  WalletIcon,
-  type IconComponent,
-} from "@/components/icons"
+import { ChevronUpIcon } from "@/components/icons"
 import { ActionBar } from "@/components/ui/action-bar"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
-import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbSection } from "@/components/ui/breadcrumb"
+import { school } from "@/components/school"
+import { AppShell } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
 import { Diff, DiffValue } from "@/components/ui/diff"
 import { Field, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field"
@@ -97,23 +85,6 @@ const fields: { key: keyof Booking; label: string; show: (booking: Booking) => s
   { key: "notes", label: "Notes", show: (b) => b.notes },
 ]
 
-const stripIcons: Record<string, IconComponent> = {
-  Overview: HomeIcon,
-  Bookings: CalendarCheckIcon,
-  Calendar: CalendarIcon,
-  Students: CircleUserIcon,
-  Instructors: UsersIcon,
-  Payouts: WalletIcon,
-  Reports: BarChartIcon,
-}
-
-const nav: AppShellNavItem[] = Object.keys(stripIcons).map((label) => ({
-  label,
-  icon: stripIcons[label],
-  count: label === "Bookings" ? "104" : undefined,
-  active: label === "Bookings",
-}))
-
 function UnsavedChangesBlock({ state = "edited", onStateChange }: { state?: string; onStateChange?: (state: string) => void }) {
   const [base, setBase] = React.useState<Booking>(saved)
   const [form, setForm] = React.useState<Booking>(state === "edited" ? edited : saved)
@@ -145,20 +116,9 @@ function UnsavedChangesBlock({ state = "edited", onStateChange }: { state?: stri
   return (
     <AppShell
       id="mare-unsaved-changes"
+      {...school("Bookings")}
       contentAlign="top"
-      brand={{ name: "Maré", logo: <AsteriskIcon /> }}
-      nav={nav}
-      settings={{ label: "Settings", icon: SettingsIcon }}
-      breadcrumb={
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbSection>Bookings</BreadcrumbSection>
-            <BreadcrumbItem className="min-w-0" aria-current="page">
-              <span className="truncate">{form.student}</span>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-      }
+      trail={[{ label: "Bookings", href: "#" }, { label: form.student }]}
       floating={
         <ActionBar
           count={changes.length}

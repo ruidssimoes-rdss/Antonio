@@ -234,7 +234,8 @@
       "stripActions",
       "stripEnd",
       "takeover",
-      "trail"
+      "trail",
+      "views"
     ],
     "AppShellAction": null,
     "AppShellAside": null,
@@ -256,6 +257,7 @@
     "AppShellPanel": null,
     "AppShellPhoneLayout": null,
     "AppShellTakeover": null,
+    "AppShellViews": null,
     "useSearchShortcut": null
   },
   "as-child.ts": {
@@ -2462,9 +2464,11 @@
       "actionAll",
       "after",
       "before",
+      "by",
       "labels",
       "onAction",
       "onAnswer",
+      "reasons",
       "title"
     ],
     "diffReviewLabels": null,
@@ -3041,23 +3045,32 @@
       "labels",
       "list",
       "onBack",
-      "open"
+      "open",
+      "tools"
     ],
     "InboxGroup": [
       "label"
     ],
     "InboxItem": [
       "current",
+      "done",
       "from",
+      "media",
+      "onUndo",
       "preview",
       "subject",
       "time",
+      "undoLabel",
       "unread"
     ],
     "inboxLabels": null,
     "InboxMessage": [
       "detail",
-      "subject"
+      "facts",
+      "from",
+      "media",
+      "subject",
+      "time"
     ],
     "InboxText": [
       "children"

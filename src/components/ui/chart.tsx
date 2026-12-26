@@ -760,8 +760,9 @@ function ChartMatrix({
 
 // Chart bar: a bar series whose corners read a radius token
 // (--radius-xs, 2, on the top corners) instead of a number. highlight picks
-// one bar by its place in the data: it is drawn in Primary and every other
-// bar in the quiet grey (--quiet-foreground), so one day stands out. Put it
+// a bar by its place in the data, or several (an array): they are drawn in
+// Primary and every other bar in a pale quiet grey, so what
+// the chart's title is about stands out. Put it
 // in a BarChart inside ChartContainer, as the library's own Bar. Nothing
 // moves on load.
 const noStore = () => () => {}
@@ -789,12 +790,13 @@ function ChartBar({
   corners = "top",
   ...props
 }: Omit<React.ComponentProps<typeof RechartsPrimitive.Bar>, "radius" | "ref" | "shape"> & {
-  highlight?: number
+  highlight?: number | number[]
   radius?: `--radius-${string}`
   corners?: "top" | "none"
 }) {
   const token = useRadiusToken(radius)
   const corner = corners === "none" ? 0 : token
+  const lit = (index?: number) => (Array.isArray(highlight) ? index !== undefined && highlight.includes(index) : index === highlight)
   return (
     <RechartsPrimitive.Bar
       isAnimationActive={false}
@@ -807,7 +809,7 @@ function ChartBar({
           : (shape: React.ComponentProps<typeof RechartsPrimitive.Rectangle> & { index?: number }) => (
               <RechartsPrimitive.Rectangle
                 {...shape}
-                fill={shape.index === highlight ? "var(--primary)" : "var(--quiet-foreground)"}
+                fill={lit(shape.index) ? "var(--primary)" : "color-mix(in oklab, var(--quiet-foreground) 45%, var(--background))"}
               />
             )
       }

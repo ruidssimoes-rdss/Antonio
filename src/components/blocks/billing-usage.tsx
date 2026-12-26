@@ -3,29 +3,12 @@
 import * as React from "react"
 import { BarChart, XAxis } from "recharts"
 
-import {
-  AsteriskIcon,
-  BarChartIcon,
-  CalendarCheckIcon,
-  CalendarIcon,
-  CircleUserIcon,
-  HomeIcon,
-  MessagesIcon,
-  SchoolIcon,
-  SettingsIcon,
-  StarIcon,
-  SurfboardIcon,
-  UsersIcon,
-  WalletIcon,
-  type IconComponent,
-} from "@/components/icons"
-import { AppShell, type AppShellNavItem } from "@/components/ui/app-shell"
+import { school } from "@/components/school"
+import { AppShell } from "@/components/ui/app-shell"
 import { Badge } from "@/components/ui/badge"
-import { Breadcrumb, BreadcrumbList, BreadcrumbSection, BreadcrumbSwitcher } from "@/components/ui/breadcrumb"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ChartBar, ChartContainer, type ChartConfig } from "@/components/ui/chart"
 import { DataTable, createDataTableColumns } from "@/components/ui/data-table"
-import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
 import { Meter } from "@/components/ui/meter"
 import { PageHeader, PageHeaderActions } from "@/components/ui/page-header"
 import { PeriodPicker, type Period } from "@/components/ui/period-picker"
@@ -230,28 +213,10 @@ const invoiceColumns = invoiceHelper.columns([
 
 const chartConfig = { value: { label: "Per day", color: "var(--primary)" } } satisfies ChartConfig
 
-const stripNav = ["Overview", "Bookings", "Calendar", "Schools", "Instructors", "Students", "Lessons", "Payouts", "Reviews", "Messages", "Reports"]
-
-// Each row's icon, for the folded sidebar.
-const stripIcons: Record<string, IconComponent> = {
-  Overview: HomeIcon,
-  Bookings: CalendarCheckIcon,
-  Calendar: CalendarIcon,
-  Schools: SchoolIcon,
-  Instructors: UsersIcon,
-  Students: CircleUserIcon,
-  Lessons: SurfboardIcon,
-  Payouts: WalletIcon,
-  Reviews: StarIcon,
-  Messages: MessagesIcon,
-  Reports: BarChartIcon,
-}
-
 function BillingUsageBlock() {
   const [view, setView] = React.useState<View>("usage")
   const [period, setPeriod] = React.useState<Period>({ kind: "month", key: "2026-11" })
   const [metricId, setMetricId] = React.useState<MetricId>("bookings")
-  const currentView = views.find((each) => each.value === view) ?? views[0]
   const month = period.kind === "month" ? Number(period.key.slice(5, 7)) - 1 : 10
   const use = usageOf(month)
   const metric = metrics.find((each) => each.value === metricId) ?? metrics[0]
@@ -260,39 +225,23 @@ function BillingUsageBlock() {
   const busiest = daily.reduce((best, each, index) => (each.value > daily[best].value ? index : best), 0)
   const bill = billOf(month)
   const monthName = `${monthNames[month]} 2026`
-  const nav: AppShellNavItem[] = stripNav.map((label) => ({ label, icon: stripIcons[label], count: label === "Bookings" ? "104" : undefined }))
 
   const actions = <PageHeaderActions primary={{ label: "Change plan" }} more={[{ label: "Download invoices" }]} />
   return (
     <AppShell
       id="mare-billing"
+      {...school("Settings")}
       contentAlign="top"
-      brand={{ name: "Maré", logo: <AsteriskIcon /> }}
-      nav={nav}
-      settings={{ label: "Settings", icon: SettingsIcon, active: true }}
-      breadcrumb={
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbSection>Settings</BreadcrumbSection>
-            <BreadcrumbSection>Billing</BreadcrumbSection>
-            <BreadcrumbSwitcher label={currentView.label} aria-label={`Billing view: ${currentView.label}`}>
-                <DropdownMenuRadioGroup
-                  value={view}
-                  onValueChange={(value) => {
-                    const next = views.find((each) => each.value === value)
-                    if (next) setView(next.value)
-                  }}
-                >
-                  {views.map((each) => (
-                    <DropdownMenuRadioItem key={each.value} value={each.value} closeOnClick>
-                      {each.label}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </BreadcrumbSwitcher>
-          </BreadcrumbList>
-        </Breadcrumb>
-      }
+      trail={[{ label: "Settings", href: "#" }, { label: "Billing" }]}
+      views={{
+        label: "Billing view",
+        value: view,
+        options: views,
+        onValueChange: (value) => {
+          const next = views.find((each) => each.value === value)
+          if (next) setView(next.value)
+        },
+      }}
       header={<PageHeader look="toprow">{actions}</PageHeader>}
     >
       {view === "usage" ? (
@@ -329,7 +278,11 @@ function BillingUsageBlock() {
 
           <Card>
             <CardHeader>
-              <CardTitle>{metric.title}</CardTitle>
+              <CardTitle>
+                {metric.daily
+                  ? `${daily[busiest].day} ${shortMonths[month]} was the busiest day, with ${metric.unit(daily[busiest].value)}`
+                  : `${Math.round((used / metric.limit) * 100)}% of the plan is used`}
+              </CardTitle>
               <CardDescription>
                 {monthName}, against the {plan.name} plan
               </CardDescription>

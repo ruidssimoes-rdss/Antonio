@@ -58,8 +58,8 @@ const base = css.slice(0, siteStart)
 const site = css.slice(siteStart, css.indexOf("}", siteStart))
 const wide = css.slice(css.indexOf('[data-register="site"] {', siteStart + 1))
 const px = (text, name) => {
-  const value = text.match(new RegExp(`--${name}: ([\\d.]+)(px)?;`))
-  return value ? Number(value[1]) : undefined
+  const value = text.match(new RegExp(`--${name}: ([\\d.]+)(px|rem)?;`))
+  return value ? Number(value[1]) * (value[2] === "rem" ? 16 : 1) : undefined
 }
 const step = (text, name) => {
   const size = px(text, `text-${name}`)

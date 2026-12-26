@@ -2,7 +2,6 @@
 
 import * as React from "react"
 
-import { AsteriskIcon } from "@/components/icons"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,7 +13,8 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
-import { AppShell, type AppShellAside, type AppShellNavItem } from "@/components/ui/app-shell"
+import { school } from "@/components/school"
+import { AppShell, type AppShellAside } from "@/components/ui/app-shell"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldSeparator, FieldTitle } from "@/components/ui/field"
@@ -74,19 +74,6 @@ const parts: { id: SectionId; label: string; settings: Setting[] }[] = [
     ],
   },
   { id: "close", label: "Close the school", settings: [] },
-]
-
-const sections: { label: string; group: string; count?: string }[] = [
-  { label: "Overview", group: "Day" },
-  { label: "Bookings", group: "Day", count: "10" },
-  { label: "Calendar", group: "Day" },
-  { label: "Messages", group: "Day", count: "3" },
-  { label: "Assistant", group: "Day" },
-  { label: "Students", group: "People" },
-  { label: "Instructors", group: "People" },
-  { label: "Schools", group: "People" },
-  { label: "Payouts", group: "Money" },
-  { label: "Reports", group: "Money" },
 ]
 
 function SettingValue({ setting }: { setting: Setting }) {
@@ -169,24 +156,17 @@ function Close() {
 // starter has none of its own.
 function StarterSettingsBlock({ state = "page", aside }: { state?: StarterSettingsState; aside?: AppShellAside | null }) {
   const [section, setSection] = React.useState<SectionId>("basics")
-  const nav: AppShellNavItem[] = sections
   const split = state === "sections"
   const shown = split ? parts.filter(({ id }) => id === section) : parts
 
   return (
     <AppShell
       id="starter-settings"
-      look="list"
+      {...school("Settings", {
+        items: split ? parts.map(({ id, label }) => ({ label, active: id === section, onSelect: () => setSection(id) })) : undefined,
+      })}
       aside={aside ?? undefined}
       contentAlign="top"
-      brand={{ name: "Maré", logo: <AsteriskIcon /> }}
-      nav={nav}
-      settings={{
-        label: "Settings",
-        active: !split,
-        items: split ? parts.map(({ id, label }) => ({ label, active: id === section, onSelect: () => setSection(id) })) : undefined,
-      }}
-      foot={[{ label: "António Ferreira", detail: "Head of Product" }]}
     >
       <FocusedColumn>
         {shown.map(({ id, label, settings }) => (id === "close" ? <Close key={id} /> : <Section key={id} label={label} settings={settings} />))}

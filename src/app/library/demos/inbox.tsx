@@ -2,6 +2,10 @@
 
 import * as React from "react"
 
+import { ArchiveIcon } from "@/components/icons"
+import { Face } from "@/components/faces"
+import { Avatar } from "@/components/ui/avatar"
+import { Button } from "@/components/ui/button"
 import { Inbox, InboxGroup, InboxItem, InboxMessage, InboxText } from "@/components/ui/inbox"
 import { PromptBox } from "@/components/ui/prompt-box"
 
@@ -16,6 +20,7 @@ const mails = [
 function InboxDemo() {
   const [openId, setOpenId] = React.useState("leonor")
   const [reading, setReading] = React.useState(false)
+  const [archived, setArchived] = React.useState<string[]>([])
   const open = mails.find(({ id }) => id === openId) ?? mails[0]
   return (
     <Row label="Sorted by what each asks">
@@ -30,6 +35,13 @@ function InboxDemo() {
                 .map((mail) => (
                   <InboxItem
                     key={mail.id}
+                    media={
+                      <Avatar>
+                        <Face name={mail.from} />
+                      </Avatar>
+                    }
+                    done={archived.includes(mail.id) && "Archived"}
+                    onUndo={() => setArchived(archived.filter((id) => id !== mail.id))}
                     from={mail.from}
                     time={mail.time}
                     subject={mail.subject}
@@ -44,8 +56,22 @@ function InboxDemo() {
                 ))}
             </InboxGroup>
           ))}
+          tools={
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Archive"
+              onClick={() => {
+                setArchived([...archived, open.id])
+                setOpenId(mails.find(({ id }) => id !== open.id && !archived.includes(id))?.id ?? open.id)
+                setReading(false)
+              }}
+            >
+              <ArchiveIcon />
+            </Button>
+          }
         >
-          <InboxMessage subject={open.subject} detail={open.from}>
+          <InboxMessage subject={open.subject} from={open.from} time={open.time}>
             <InboxText>{open.body}</InboxText>
             <PromptBox placeholder="Reply" aria-label={`Reply to ${open.from}`} onSend={() => {}} />
           </InboxMessage>
