@@ -2,6 +2,14 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.8.0
+
+26 December 2026
+
+### New
+
+- **Sounds**: 18 short sounds drawn in code, with no audio files. Toy, for games and learning: `success`, `miss`, `complete`, `end` and `shuffle`. Soft, for work apps, each under `0.5s`: `tap`, `on`, `off`, `copy`, `send`, `receive`, `notify`, `saved`, `done`, `undo`, `remove`, `warning` and `error`. `playSound` plays one, `useSounds` draws them ahead, and Sound Toggle turns them off and keeps the choice on the device.
+
 ## 6.7.0
 
 26 December 2026

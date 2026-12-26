@@ -192,6 +192,7 @@ const cards: Card[] = [
   { kind: "piece", slug: "sidebar", short: "An app's side navigation", job: "Frame", pack: "base", layer: "composed", status: "experimental", synonyms: ["side nav", "navigation"] },
   { kind: "piece", slug: "skeleton", short: "A placeholder while loading", job: "Feedback", pack: "base", layer: "core", status: "stable", alternativeTo: ["spinner"], synonyms: ["placeholder", "shimmer", "loading"] },
   { kind: "piece", slug: "slider", short: "Picks a value on a track", job: "Forms", pack: "base", layer: "core", status: "stable", aliases: ["library/range-slider"], synonyms: ["range"] },
+  { kind: "piece", slug: "sounds", short: "Short sounds and a switch", job: "Feedback", pack: "base", layer: "composed", status: "experimental", since: "6.8.0", synonyms: ["sound effects", "audio feedback", "sfx", "chime", "mute"], a11y: "Sounds only repeat what the screen already says. The switch is a labelled button with aria-pressed; off is a struck-out note, never colour alone, and the choice is kept on the device." },
   { kind: "piece", slug: "spinner", short: "Something is in progress", job: "Feedback", pack: "base", layer: "core", status: "stable", alternativeTo: ["skeleton", "progress"], synonyms: ["loader", "loading"] },
   { kind: "piece", slug: "split-layout", short: "Two cards filling the panel", job: "Frame", pack: "base", layer: "composed", status: "stable", alternativeTo: ["resizable"] },
   { kind: "piece", slug: "split-view", job: "Frame", pack: "base", layer: "composed", status: "internal", redirectTo: "library/split-layout" },

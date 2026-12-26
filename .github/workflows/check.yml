@@ -30,6 +30,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: node --test packages/cli/test/check.test.mjs packages/cli/test/resolve.test.mjs packages/cli/test/suggest.test.mjs packages/cli/test/theme.test.mjs
+      - run: node --test tests/sounds.test.mjs
       - run: npm run build
       - name: Site check
         run: |

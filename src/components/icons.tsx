@@ -826,6 +826,28 @@ function MoveHorizontalIcon(props: IconProps) {
   )
 }
 
+function MusicOffIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="5.25" cy="11.5" r="2.25" />
+      <path d="M7.5 11.5v-1.1" />
+      <path d="M7.5 4.5v-2" />
+      <path d="M7.5 2.5C7.5 4.4 12 4 12 6.75" />
+      <line x1="2.5" x2="13.5" y1="2.5" y2="13.5" />
+    </Icon>
+  )
+}
+
+function MusicIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="5.25" cy="11.5" r="2.25" />
+      <path d="M7.5 11.5v-9" />
+      <path d="M7.5 2.5C7.5 4.4 12 4 12 6.75" />
+    </Icon>
+  )
+}
+
 function OctagonXIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1271,6 +1293,8 @@ export {
   MoonIcon,
   MoreHorizontalIcon,
   MoveHorizontalIcon,
+  MusicIcon,
+  MusicOffIcon,
   OctagonXIcon,
   PaletteIcon,
   PanelLeftIcon,
