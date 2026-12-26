@@ -22,6 +22,15 @@ const alike: Alike[] = [
     ],
   },
   {
+    name: "Round moving things",
+    words: ["orb", "sphere", "blob", "bubble that moves", "voice visualiser", "voice orb"],
+    members: [
+      { use: "piece/orb", when: "Decoration for a hero or an empty space. It says nothing.", signals: ["hero", "background", "decoration"] },
+      { use: "piece/pulse", when: "What an assistant is doing right now.", signals: ["assistant", "agent", "thinking", "listening", "ai"] },
+      { use: "piece/narrator", when: "A voice that reads a long text aloud.", signals: ["voice", "audiobook", "reading", "lesson", "read aloud", "narration"] },
+    ],
+  },
+  {
     name: "Bars across the top",
     words: ["nav bar", "top bar", "top nav", "header bar", "app header", "header", "nav at the top", "bar at the top", "bar across the top", "links across the top", "links at the top", "nav"],
     members: [

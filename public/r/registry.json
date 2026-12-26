@@ -1809,6 +1809,25 @@
       ]
     },
     {
+      "name": "narrator",
+      "type": "registry:ui",
+      "title": "Narrator",
+      "description": "A voice that reads for a long time: a round bubble of soft colour, with the words passing through it.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/narrator.tsx",
+          "type": "registry:ui",
+          "target": "@ui/narrator.tsx"
+        }
+      ]
+    },
+    {
       "name": "native-select",
       "type": "registry:ui",
       "title": "native-select",
@@ -2310,11 +2329,10 @@
         "@antonio/antonio-icons",
         "@antonio/avatar",
         "@antonio/button",
+        "@antonio/narrator",
         "@antonio/popover",
-        "@antonio/pulse",
         "@antonio/segmented-control",
         "@antonio/sheet",
-        "@antonio/slider",
         "@antonio/spinner",
         "@antonio/stage-theme",
         "@antonio/toggle",
@@ -4140,6 +4158,7 @@
       "registryDependencies": [
         "@antonio/antonio-faces",
         "@antonio/course-frame",
+        "@antonio/narrator",
         "@antonio/note",
         "@antonio/page-column",
         "@antonio/prose",
@@ -4678,6 +4697,7 @@
         "@antonio/message",
         "@antonio/message-scroller",
         "@antonio/meter",
+        "@antonio/narrator",
         "@antonio/nav-item",
         "@antonio/navigation-menu",
         "@antonio/note",
@@ -4789,6 +4809,7 @@
         "@antonio/forms-table",
         "@antonio/intro-card",
         "@antonio/listen-player",
+        "@antonio/narrator",
         "@antonio/note",
         "@antonio/practice",
         "@antonio/question",

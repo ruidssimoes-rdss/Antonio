@@ -229,6 +229,7 @@ const intents: Record<string, Intents> = {
   "piece/word-tiles": { intents: ["build a sentence from word tiles"] },
   "piece/read-along-player": { intents: ["control a lesson that is read aloud", "play, skip and change the speed of a long recording", "pick who reads the lesson", "a screen for just listening"] },
   "piece/read-along": { intents: ["highlight the words being said", "tap a sentence to hear it", "show the transcript of a recording"] },
+  "piece/narrator": { intents: ["show a voice reading a long text aloud", "round bubble of soft blue that moves with the voice", "something calm to look at while an audiobook plays"], notFor: [{ when: "an assistant is doing the talking", signals: ["assistant", "agent", "thinking"], use: "pulse" }] },
   "piece/your-turn": { intents: ["pause for the learner to answer out loud"] },
   "piece/timer": { intents: ["show the time left on a timed test"] },
   "piece/note": {

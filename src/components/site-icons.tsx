@@ -917,6 +917,15 @@ function MouseScrollIcon(props: IconProps) {
   )
 }
 
+function NarratorIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="8" cy="8" r="5.75" />
+      <path d="M2.7 10.2c2.5.7 3.5-.8 5.3-2.2s3.1-2.8 5.3-2.2" />
+    </Icon>
+  )
+}
+
 function NavigationMenuIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1800,6 +1809,7 @@ export {
   MonitorWideIcon,
   MotionRingIcon,
   MouseScrollIcon,
+  NarratorIcon,
   NavigationMenuIcon,
   NumberFieldIcon,
   NumberFormatIcon,
