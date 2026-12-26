@@ -541,10 +541,9 @@ const blocks: Block[] = [
     states: [
       { value: "today", label: "Today" },
       { value: "first-day", label: "First day" },
-      { value: "all", label: "All units" },
     ],
     use: [
-      "Parts: Split Layout on the brand ground, an Activity Calendar centred in the start card, a picture with the greeting, the lesson to pick up and folded pages in the end card, the level in the foot with a Page Strip. The grid button swaps the cards for Page Grid covers.",
+      "Parts: Split Layout on the brand ground, an Activity Calendar centred in the start card, a picture with the greeting under it, the lesson to pick up and folded pages in the end card, the level in the foot with a Page Strip.",
       "The page a course, a habit or a plan opens on: how often, where it stopped, what comes next.",
       "On a phone the cards stack with the next step first. A first day keeps the empty calendar and says what fills it.",
     ],
@@ -566,7 +565,7 @@ const blocks: Block[] = [
       { value: "sidebar", label: "With sidebar" },
     ],
     use: [
-      "Parts: Course Frame with the contents in a rail from 1024, an Intro Card in its page look, Section Reader (Scroll, Pages, Grid) with ReaderSection, Prose, ReaderTable, the two Notes and Word Cards, ReaderNext at the end. Search, or Cmd+K, opens a Command dialog: this chapter's sections, then the other chapters.",
+      "Parts: Course Frame with the contents in a rail from 1024, an Intro Card on its picture, Section Reader (Scroll, Pages, Grid) with ReaderSection, Prose, ReaderTable, the two Notes and Word Cards, ReaderNext at the end. Search, or Cmd+K, opens a Command dialog: this chapter's sections, then the other chapters.",
       "On the reading register: words 560 wide, the picture and tables 680, sections numbered. No toolbar at the foot and no book spread.",
       "A lesson, a chapter, a handbook or an article read at length.",
     ],
@@ -577,18 +576,20 @@ const blocks: Block[] = [
     group: "App",
     name: "Chapter",
     icon: ListViewIcon,
-    description: "A chapter's page, or a course's first: what it covers and what is next.",
+    description: "A chapter to read and hear, as a reader or an open page, and a course's home.",
     file: "src/components/blocks/chapter.tsx",
     Block: ChapterBlock as ComponentType<BlockProps>,
     states: [
-      { value: "chapter", label: "Chapter" },
+      { value: "chapter", label: "Reader" },
+      { value: "open", label: "Open" },
       { value: "home", label: "Home" },
       { value: "sidebar", label: "With sidebar" }
     ],
     use: [
-      "Parts: Course Frame with the level's chapters in a rail from 1024, an Intro Card in its page look with the chapter's progress and two actions, the lessons as a Course Outline, a Note on what opens the check, what comes next from Reader.",
-      "The Home state is where a learner lands: the brand in the top row, the level's progress, its chapters, Word Cards due for review.",
-      "Any part of a course with steps in it: a level, a chapter, a module, a unit."
+      "Parts: Course Frame, an Intro Card with the way back, the title in two languages and one way on, a Listen Player waveform, the parts as a Course Outline route, the story with Read Along on the sentence being said, the next chapters as two pictures from Reader.",
+      "Reader is for lessons: one column in the middle, the parts in a rail from 1024 and folded under the audio below that. Open is for pages led by their picture, such as culture: 1200 wide, with the audio and the parts beside the story from 768. On a phone they are the same page.",
+      "The main action comes back at the foot once the opener has scrolled away.",
+      "The Home state is where a learner lands: the same opening, the level's chapters, Word Cards due for review.",
     ],
   },
   {
@@ -666,7 +667,7 @@ const blocks: Block[] = [
       { value: "sidebar", label: "With sidebar" }
     ],
     use: [
-      "Parts: Course Frame, an Intro Card in its page look with the score on its picture (figure, Progress, Stat Row) and two actions, two Notes (what went well, what to look at again), then every answer folded (open one to see why) or each part with its score.",
+      "Parts: Course Frame, an Intro Card with no picture: the verdict in two tones, the score beside it (figure, Progress, Stat Row), two actions and two points (what went well, what to look at again), then every answer folded (open one to see why) or each part with its score.",
       "The page after any test, quiz or check."
     ],
   },

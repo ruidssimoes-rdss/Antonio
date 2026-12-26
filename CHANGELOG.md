@@ -2,6 +2,31 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.11.0
+
+27 December 2026
+
+### New
+
+- **Chapter, two layouts**: Reader for lessons, one column in the middle with the parts beside it, and Open for pages led by their picture, `1200px` wide with the audio and the parts beside the story. On a phone they are the same page.
+- **Listen Player**: `look="wave"`, an audio bar with a waveform that fills as it plays. Press it, drag it or use the arrow keys to move.
+- **Course Outline**: `look="route"`, a chapter's parts as stops on a line. `fold` closes them behind one row that says where you are.
+- **Course Frame**: `width="open"` with Course Columns, `opener` for a page that starts on its picture, and `dock`, the page's actions at the foot once the opener has scrolled away.
+- **Reader Story**: a text in two languages, each paragraph with its translation under it. Reader Next has `look="pictures"`.
+- **Scene**: `look="pale"` for a wide picture that stays quiet.
+
+### Updated
+
+- **Intro Card**: the picture is the opening. The title stands on it in two tones (`subtitle`), with one button, a round `back` button and a tag. `facts` are grey tags under it. With a score and no picture, the words lead.
+- **Scene**: a swell in fine lines on a plate of the brand colour, a different one for each `seed`.
+- **Flashcard**: the word alone on a plain card. `media` fills the top of the card when a picture helps.
+- **Chapter, Long read, Results**: open on the new Intro Card.
+- **Course Frame**: a reading page with a rail stands in the middle of a wide window, and in the sidebar look the tools sit at the end of the top row.
+- **Course Outline**: a long title wraps instead of being cut.
+- **Exam Part**: the text to read sits in a plain frame, with no shadow.
+- **Today**: the greeting stands under its picture. The All units state is gone; the Chapter screen lists a level's parts.
+- **Paged Reader, Page Grid**: archived. Section Reader shows a read as a scroll, as pages or as a grid. Both still install for apps that use them.
+
 ## 6.10.0
 
 26 December 2026

@@ -379,6 +379,40 @@ const journeys = [
     },
   },
   {
+    screen: "chapter",
+    does: "play marks the sentence being said, and the arrow keys move the recording",
+    run: async (page) => {
+      const place = page.getByRole("slider", { name: "Place in the recording" })
+      const from = Number(await place.inputValue())
+      await place.press("ArrowRight")
+      await until("The recording should move on", async () => Number(await place.inputValue()) === from + 1)
+      await button(page, "Play").click()
+      await shown(button(page, "Pause"), "Pause")
+      await until("A sentence should be marked", () => page.locator("[data-slot=read-along-marks] > *").first().isVisible())
+    },
+  },
+  {
+    screen: "chapter",
+    does: "the parts open from the row that says where you are",
+    on: ["phone"],
+    run: async (page) => {
+      await gone(page.getByText("Rips and currents").filter({ visible: true }), "The next part")
+      await page.getByRole("button", { name: /Where the peak breaks/ }).click()
+      await shown(page.getByText("Rips and currents").filter({ visible: true }), "The next part")
+    },
+  },
+  {
+    screen: "chapter",
+    does: "the main action comes back at the foot once the opener has scrolled away",
+    on: ["phone"],
+    run: async (page) => {
+      const dock = page.locator("[data-slot=course-dock]")
+      await gone(dock, "The foot")
+      await page.getByText("Paddling out,").filter({ visible: true }).evaluate((el) => el.scrollIntoView())
+      await shown(dock, "The foot")
+    },
+  },
+  {
     screen: "read-along-lesson",
     does: "a lesson that is only read has no bar and nothing extra to press",
     run: async (page) => {

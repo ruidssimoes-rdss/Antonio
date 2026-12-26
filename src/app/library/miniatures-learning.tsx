@@ -3,7 +3,6 @@
 import type { ComponentType } from "react"
 
 import { Face } from "@/components/faces"
-import { WavesIcon } from "@/components/icons"
 import { AnswerField } from "@/components/ui/answer-field"
 import { Button } from "@/components/ui/button"
 import { CourseOutline } from "@/components/ui/course-outline"
@@ -17,6 +16,7 @@ import { Question, QuestionChoice, QuestionList, QuestionPrompt } from "@/compon
 import { Prose } from "@/components/ui/prose"
 import { ReadAlong } from "@/components/ui/read-along"
 import { ReadAlongStart } from "@/components/ui/read-along-player"
+import { ReadingColumn } from "@/components/ui/page-column"
 import { Scene } from "@/components/ui/scene"
 import { StatRow } from "@/components/ui/stat-row"
 import { Timer } from "@/components/ui/timer"
@@ -107,17 +107,16 @@ function FormsTableMini() {
 
 function IntroCardMini() {
   return (
-    <div className="w-120">
+    <ReadingColumn bare className="w-140">
       <IntroCard
-        look="card"
         titleAs="h3"
-        icon={<WavesIcon />}
-        eyebrow="Chapter 3 of 6"
-        title="Reading the waves"
-        description="Where waves break, when they come, and which water to stay out of."
-        actions={<Button>Continue lesson 3.3</Button>}
+        eyebrow="Chapter 3"
+        title="Reading the waves,"
+        subtitle="ler o mar."
+        media={<img src="/media/surf.jpg" alt="" />}
+        actions={<Button>Continue part 3</Button>}
       />
-    </div>
+    </ReadingColumn>
   )
 }
 
@@ -153,9 +152,9 @@ function QuestionMini() {
 function SceneMini() {
   return (
     <div className="grid w-104 grid-cols-3 gap-3">
-      <Scene seed="Where the peak breaks" className="col-span-3 aspect-[2.4/1] rounded-xl" />
+      <Scene look="pale" seed="Where the peak breaks" className="col-span-3 aspect-[2.4/1] rounded-xl" />
       {["Safety first", "Your board", "Reading the waves"].map((seed) => (
-        <Scene key={seed} seed={seed} className="aspect-square rounded-lg" />
+        <Scene key={seed} seed={seed} className="aspect-[3/4] rounded-lg" />
       ))}
     </div>
   )

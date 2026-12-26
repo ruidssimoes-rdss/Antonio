@@ -1,8 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "page-grid",
-  "title": "Page Grid",
-  "description": "The whole read as portrait thumbnails with their numbers and titles, to see it at once and jump to a page.",
+  "title": "page-grid",
   "dependencies": [
     "cn@^0.5.2"
   ],
@@ -22,8 +21,14 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "6.10.0",
+    "release": "6.11.0",
     "changes": [
+      {
+        "date": "2026-12-27",
+        "version": "6.11.0",
+        "kind": "Updated",
+        "text": "archived. Section Reader shows a read as a scroll, as pages or as a grid. Both still install for apps that use them."
+      },
       {
         "date": "2026-12-21",
         "version": "4.8.0",

@@ -13,13 +13,21 @@ import { Toggle } from "@/components/ui/toggle"
 // for a slower take and Play again. Give it src and it plays the file in
 // its own audio element; without src (text to speech, a demo) it shows the
 // controls and calls onPlay, and the app drives playing and value.
+// look "wave" is for a longer listen at the top of a page: a grey bar with
+// no line, a round play button in the brand, the recording as a waveform
+// that fills as it plays, and the time. Drag or press the waveform to move,
+// or use the arrow keys on it (with src, or with onSeek). peaks are the
+// recording's own levels, 0 to 1; without them it draws an even voice.
 
 const time = (seconds: number) => {
   const s = Math.max(0, Math.round(seconds))
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`
 }
 
-const defaultLabels = { play: "Play", pause: "Pause", again: "Play again", slower: "Slower", played: "Played" }
+const defaultLabels = { play: "Play", pause: "Pause", again: "Play again", slower: "Slower", played: "Played", seek: "Place in the recording" }
+
+// An even voice: phrases that swell and fall.
+const voice = Array.from({ length: 46 }, (_, at) => 0.22 + 0.68 * Math.abs(Math.sin(at * 1.7) * Math.cos(at * 0.43 + 0.6)))
 
 function ListenPlayer({
   src,
@@ -31,6 +39,9 @@ function ListenPlayer({
   slower: slowerProp,
   onSlowerChange,
   slowRate = 0.75,
+  look = "row",
+  peaks,
+  onSeek,
   labels: labelsProp,
   className,
 }: {
@@ -44,6 +55,11 @@ function ListenPlayer({
   slower?: boolean
   onSlowerChange?: (slower: boolean) => void
   slowRate?: number
+  look?: "row" | "wave"
+  // The recording's levels for the waveform, 0 to 1, about 46 of them.
+  peaks?: number[]
+  // The waveform was moved, 0 to 100.
+  onSeek?: (value: number) => void
   labels?: Partial<typeof defaultLabels>
   className?: string
 }) {
@@ -74,20 +90,68 @@ function ListenPlayer({
     onPause?.()
   }
 
+  const seek = (next: number) => {
+    if (audio.current && total) {
+      audio.current.currentTime = (next / 100) * total
+      setAt(audio.current.currentTime)
+    }
+    onSeek?.(next)
+  }
+
+  const sound = src && (
+    <audio
+      ref={audio}
+      src={src}
+      preload="metadata"
+      onPlay={() => setPlaying(true)}
+      onPause={() => setPlaying(false)}
+      onEnded={() => setPlaying(false)}
+      onTimeUpdate={(event) => setAt(event.currentTarget.currentTime)}
+      onLoadedMetadata={(event) => setLength(event.currentTarget.duration)}
+    />
+  )
+
+  if (look === "wave") {
+    const bars = peaks ?? voice
+    const now = time((value / 100) * total)
+    return (
+      <div data-slot="listen-player" data-look="wave" className={cn("flex items-center gap-3.5 rounded-4xl bg-(--listen-ground,var(--secondary)) p-2.5 pe-4.5 md:p-3 md:pe-5.5", className)}>
+        {sound}
+        <Button className="size-11.5 shrink-0 rounded-full p-0 [&_svg]:size-5" aria-label={playing ? labels.pause : labels.play} onClick={() => (playing ? pause() : play())}>
+          {playing ? <PauseIcon /> : <PlayIcon />}
+        </Button>
+        <div className="relative flex h-11 min-w-0 flex-1 items-center rounded-lg has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
+          <div aria-hidden="true" className="flex h-8 w-full items-center justify-between gap-px overflow-hidden">
+            {bars.map((level, at) => (
+              <span
+                key={at}
+                className={cn("w-0.75 min-w-px shrink rounded-full", (at + 0.5) / bars.length <= value / 100 ? "bg-primary" : "bg-foreground/20")}
+                style={{ height: `${Math.round(Math.min(1, Math.max(0.08, level)) * 100)}%` }}
+              />
+            ))}
+          </div>
+          {src || onSeek ? (
+            <input
+              type="range"
+              min={0}
+              max={100}
+              step={1}
+              value={Math.round(value)}
+              onChange={(event) => seek(Number(event.currentTarget.value))}
+              aria-label={labels.seek}
+              aria-valuetext={`${now} / ${time(total)}`}
+              className="absolute inset-0 size-full cursor-pointer opacity-0"
+            />
+          ) : null}
+        </div>
+        {total > 0 && <span className="text-sm whitespace-nowrap text-foreground tabular-nums">{value > 0 ? now : time(total)}</span>}
+      </div>
+    )
+  }
+
   return (
     <div data-slot="listen-player" className={cn("flex items-center gap-3 rounded-xl border p-2 pe-3", className)}>
-      {src && (
-        <audio
-          ref={audio}
-          src={src}
-          preload="metadata"
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onEnded={() => setPlaying(false)}
-          onTimeUpdate={(event) => setAt(event.currentTarget.currentTime)}
-          onLoadedMetadata={(event) => setLength(event.currentTarget.duration)}
-        />
-      )}
+      {sound}
       <Button size="icon" className="size-11 rounded-full [&_svg]:size-5" aria-label={playing ? labels.pause : labels.play} onClick={() => (playing ? pause() : play())}>
         {playing ? <PauseIcon /> : <PlayIcon />}
       </Button>

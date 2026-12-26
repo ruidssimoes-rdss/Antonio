@@ -2,22 +2,34 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "scene",
   "title": "Scene",
-  "description": "A calm drawn picture in the brand colour, a sun over bands, for a cover with no photo.",
+  "description": "A drawn cover in the brand colour, a swell in fine lines, for where there is no picture yet.",
   "dependencies": [
     "cn@^0.5.2"
   ],
   "files": [
     {
       "path": "src/components/ui/scene.tsx",
-      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Scene: a drawn picture in the brand colour, for where a page wants a\n// picture and has none yet (a lesson, a chapter, a word, a long read). A\n// sun and four soft bands, each a step deeper toward --primary on the\n// page's own ground, so it sits calm in Day and in Night and recolours\n// with the brand. seed picks the drawing: the same seed draws the same\n// scene (sun place, band rhythm). Fills its box and keeps its middle when\n// cropped; decorative, so hidden from screen readers. Children sit on top\n// (a floating paper card, a badge). A real picture goes in its place, not\n// over it.\n\nfunction hash(seed: string) {\n  let h = 2166136261\n  for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)\n  return (h >>> 0) / 4294967295\n}\n\nfunction Scene({ seed = \"scene\", className, children, ...props }: React.ComponentProps<\"div\"> & { seed?: string }) {\n  const r = hash(seed)\n  const r2 = hash(seed + \"·\")\n  const sun = { x: 480 + Math.round(r * 220), y: 110 + Math.round(r2 * 50) }\n  const phase = Math.round(r2 * 120)\n  return (\n    <div\n      data-slot=\"scene\"\n      className={cn(\"relative overflow-hidden bg-[color-mix(in_oklab,var(--primary)_14%,var(--background))]\", className)}\n      {...props}\n    >\n      <svg viewBox=\"0 0 800 450\" preserveAspectRatio=\"xMidYMid slice\" className=\"absolute inset-0 size-full\" aria-hidden=\"true\" focusable=\"false\">\n        <circle cx={sun.x} cy={sun.y} r=\"64\" style={{ fill: \"color-mix(in oklab, var(--primary) 30%, var(--background))\" }} />\n        {[0, 1, 2, 3].map((i) => {\n          const y = 250 + i * 48\n          const a = 40 + ((phase + i * 37) % 50)\n          return (\n            <path\n              key={i}\n              d={`M0 ${y} C 120 ${y - a}, 220 ${y + a}, 360 ${y} S 620 ${y - a}, 800 ${y + 5} L800 450 L0 450 Z`}\n              style={{ fill: `color-mix(in oklab, var(--primary) ${28 + i * 22}%, var(--background))` }}\n            />\n          )\n        })}\n      </svg>\n      {children}\n    </div>\n  )\n}\n\nexport { Scene }\n",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Scene: a drawn cover in the brand colour, for where a page wants a picture\n// and has none of its own yet (a lesson, a chapter, a long read). A swell\n// drawn in fine lines, close together at the horizon and wider toward you,\n// lifting once where the wave peaks. seed picks the drawing: the same seed\n// draws the same water, and another seed moves the horizon, the peak, its\n// width and its lean, so a course's covers belong together and still differ. look \"solid\"\n// (the default) is a deep plate of the brand with light lines, by Day\n// and by Night, as a book's cover is; \"pale\" is lines of the brand on a\n// breath of it, for a wide picture that should stay quiet. It fills its box;\n// under 120 wide only every third line is drawn, so a small cover stays\n// clear. Still, drawn once, and decorative, so hidden from screen readers. A\n// real picture goes in its place, not over it.\n\nconst count = 30\nconst width = 800\nconst height = 600\n\nfunction hash(seed: string) {\n  let h = 2166136261\n  for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)\n  h = Math.imul(h ^ (h >>> 13), 1540483477)\n  return ((h ^ (h >>> 15)) >>> 0) / 4294967295\n}\n\n// One path a line, closed at the foot, so a nearer line hides the ones behind it.\nfunction swell(seed: string) {\n  const [place, spread, lean, phase, sky, crest] = [0, 1, 2, 3, 4, 5].map((at) => hash(`${seed}${at}`))\n  const peak = 210 + place * 380\n  const horizon = 130 + sky * 150\n  const highest = 0.25 + crest * 0.4\n  return Array.from({ length: count }, (_, at) => {\n    const near = at / (count - 1)\n    const rest = horizon + (640 - horizon) * Math.pow(near, 1.25)\n    const lift = (120 + crest * 90) * Math.exp(-Math.pow((near - highest) / 0.26, 2))\n    const middle = peak + (lean - 0.5) * 560 * (near - 0.4)\n    const points: string[] = []\n    for (let x = -10; x <= width + 20; x += 15) {\n      const rise = lift * Math.exp(-Math.pow((x - middle) / (70 + spread * 130 + 120 * near), 2))\n      const roll = (6 + 14 * near) * Math.sin(x / (85 + 60 * near) + phase * 6 + at * 0.32)\n      points.push(`${x} ${(rest - rise + roll).toFixed(1)}`)\n    }\n    return `M${points.join(\"L\")}V${height + 20}H-10Z`\n  })\n}\n\nconst looks = {\n  solid:\n    \"[--scene-ground:color-mix(in_oklab,var(--primary)_84%,black)] [--scene-line:color-mix(in_oklab,var(--primary)_30%,white)] dark:[--scene-ground:color-mix(in_oklab,var(--primary)_56%,black)] dark:[--scene-line:color-mix(in_oklab,var(--primary)_50%,white)]\",\n  pale: \"[--scene-ground:color-mix(in_oklab,var(--primary)_9%,var(--background))] [--scene-line:color-mix(in_oklab,var(--primary)_78%,var(--foreground))]\",\n}\n\nfunction Scene({\n  seed = \"scene\",\n  look = \"solid\",\n  className,\n  children,\n  ...props\n}: React.ComponentProps<\"div\"> & { seed?: string; look?: \"solid\" | \"pale\" }) {\n  return (\n    <div data-slot=\"scene\" data-look={look} className={cn(\"@container relative overflow-hidden bg-(--scene-ground)\", looks[look], className)} {...props}>\n      <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio=\"xMidYMid slice\" className=\"absolute inset-0 size-full\" aria-hidden=\"true\" focusable=\"false\">\n        {swell(seed).map((d, at) => (\n          <path\n            key={at}\n            d={d}\n            vectorEffect=\"non-scaling-stroke\"\n            strokeWidth={(0.75 + (at / count) * 0.5).toFixed(2)}\n            strokeOpacity={(0.35 + (at / count) * 0.55).toFixed(2)}\n            className={cn(\"fill-(--scene-ground) stroke-(--scene-line)\", at % 3 !== 0 && \"hidden @min-[120px]:inline\")}\n          />\n        ))}\n      </svg>\n      {children}\n    </div>\n  )\n}\n\nexport { Scene }\n",
       "type": "registry:ui",
       "target": "@ui/scene.tsx"
     }
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "6.10.0",
+    "release": "6.11.0",
     "changes": [
+      {
+        "date": "2026-12-27",
+        "version": "6.11.0",
+        "kind": "New",
+        "text": "`look=\"pale\"` for a wide picture that stays quiet."
+      },
+      {
+        "date": "2026-12-27",
+        "version": "6.11.0",
+        "kind": "Updated",
+        "text": "a swell in fine lines on a plate of the brand colour, a different one for each `seed`."
+      },
       {
         "date": "2026-12-13",
         "version": "3.23.0",
