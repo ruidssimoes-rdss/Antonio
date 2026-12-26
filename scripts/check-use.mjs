@@ -1,5 +1,6 @@
 // The click-through check: uses the screens the way a person does and looks
-// at what happens, at 1440 and on a 390 phone. The other checks hold how a
+// at what happens, at 1440, on a 390 phone and, where it says so, on a tablet
+// held upright (820) and on its side (1180). The other checks hold how a
 // screen looks; this one holds what it does. CI runs it on every push and
 // pull request. Run it against a server that is up:
 //
@@ -17,7 +18,7 @@ const port = args.find((arg) => /^\d+$/.test(arg)) ?? "3000"
 const only = args.filter((arg) => !/^\d+$/.test(arg))
 const base = `http://localhost:${port}`
 
-const sizes = { desk: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } }
+const sizes = { desk: { width: 1440, height: 900 }, phone: { width: 390, height: 844 }, upright: { width: 820, height: 1180 }, side: { width: 1180, height: 820 } }
 
 // What a journey can ask of the page. Each waits, then says what it saw.
 async function until(what, test) {
@@ -80,7 +81,85 @@ const newWords = "Ten is fine. We bring a second instructor"
 
 // { screen, state, does, on, run }: on is where it runs, desk and phone
 // unless it says.
+const bottomBar = (page) => page.locator("[data-slot=app-shell-dock]")
+const rail = (page) => page.locator("[data-slot=app-shell-rail]").filter({ visible: true })
+const sideList = (page) => page.locator("[data-slot=app-shell-sidebar]").filter({ visible: true })
+const inView = (page, place, what) => until(`${what} should be in view`, () => place.first().evaluate((el) => {
+  const box = el.getBoundingClientRect()
+  return box.width > 0 && box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight && (el.disabled || el.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)))
+}))
+
 const journeys = [
+  {
+    screen: "starter-list",
+    does: "a phone's bar is there with each page named, and Menu opens the rest",
+    on: ["phone"],
+    run: async (page) => {
+      for (const name of [/^Overview/, /^Bookings/, /^Calendar/, /^Messages/]) await inView(page, button(bottomBar(page), name), `${name} in the bar`)
+      await until("the bar's rows should be wide enough for a finger", () => bottomBar(page).getByRole("button").evaluateAll((all) => all.every((el) => el.offsetWidth >= 44 && el.offsetHeight >= 44)))
+      await button(bottomBar(page), "Menu").click()
+      await shown(page.getByRole("dialog").getByRole("button", { name: "Payouts" }), "Payouts in the menu")
+    },
+  },
+  {
+    screen: "starter-detail",
+    does: "a record keeps the bar, with Back at the top and its main button at the foot",
+    on: ["phone"],
+    run: async (page) => {
+      await inView(page, page.getByRole("link", { name: "Back, Bookings" }), "Back")
+      await inView(page, button(page, "Confirm booking"), "Confirm booking")
+      await until("there should be one Confirm booking", async () => (await button(page, "Confirm booking").count()) === 1)
+      await until("Bookings should be lit in the bar", async () => (await bottomBar(page).locator("[aria-current=page]").getAttribute("aria-label")) === "Bookings, 10")
+    },
+  },
+  {
+    screen: "starter-overview",
+    does: "the end of a phone page scrolls clear of the bar",
+    on: ["phone"],
+    run: async (page) => {
+      const last = page.locator("[data-slot=app-shell-content] > *").last()
+      await until("the last thing on the page should end over the bar", () => page.evaluate(() => {
+        const all = [...document.querySelectorAll("main *")].filter((el) => el.scrollHeight > el.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(el).overflowY))
+        all.forEach((el) => (el.scrollTop = el.scrollHeight))
+        const content = document.querySelector("[data-slot=app-shell-content]").getBoundingClientRect()
+        const bar = document.querySelector("nav[data-slot=app-shell-dock]").getBoundingClientRect()
+        return content.bottom <= bar.top || `${Math.round(content.bottom)} under ${Math.round(bar.top)}`
+      }))
+      await shown(last, "The end of the page")
+    },
+  },
+  {
+    screen: "reconciliation",
+    does: "the amount of every line is on screen",
+    on: ["phone", "upright", "side"],
+    run: async (page) => {
+      await inView(page, page.getByText("€1,260.00", { exact: true }).filter({ visible: true }), "The first amount")
+      await inView(page, main(page).getByText("€3,319.77", { exact: true }).filter({ visible: true }), "The invoice total")
+      await inView(page, button(page, "Approve bill"), "Approve bill")
+    },
+  },
+  {
+    screen: "starter-list",
+    does: "an upright tablet has the main pages down its side, and Menu opens the rest",
+    on: ["upright"],
+    run: async (page) => {
+      await inView(page, button(rail(page), "Students"), "Students in the rail")
+      await until("the whole list should wait", async () => (await sideList(page).count()) === 0)
+      await button(rail(page), "Menu").click()
+      await shown(page.getByRole("dialog").getByRole("button", { name: "Payouts" }), "Payouts in the menu")
+    },
+  },
+  {
+    screen: "starter-detail",
+    does: "on its side a tablet gives the list's room to the panel, and back",
+    on: ["side"],
+    run: async (page) => {
+      await shown(rail(page), "The rail")
+      await button(page, "Hide panel").click()
+      await shown(sideList(page), "The whole list")
+      await until("the rail should be gone", async () => (await rail(page).count()) === 0)
+    },
+  },
   {
     screen: "messages",
     does: "opening a message shows it",
@@ -649,7 +728,8 @@ const journeys = [
   },
 ]
 
-// The screens measured for fit on a phone, at 390, 360 and 320 wide.
+// The screens measured for fit, on a phone at 390, 360 and 320 wide and on a
+// tablet at 820 and 1180.
 const phoneScreens = ["messages", "agent-approval&state=waiting", "week", "starter-overview", "starter-list", "starter-detail", "starter-settings", "today", "reconciliation", "billing-usage", "team-permissions", "unsaved-changes", "empty-states", "onboarding-checklist", "invoices", "invoices&state=write", "invoices&state=send", "invoices&state=one", "invoices&state=payment", "invoice-page"].map((each) => {
   const [screen, state] = each.split("&")
   return `/blocks/${screen}/preview?theme=light${state ? `&${state}` : ""}`
@@ -677,7 +757,7 @@ let next = 0
 async function worker() {
   while (next < jobs.length) {
     const { screen, state, path, does, size, run } = jobs[next++]
-    const context = await browser.newContext({ viewport: sizes[size], hasTouch: size === "phone", isMobile: size === "phone" })
+    const context = await browser.newContext({ viewport: sizes[size], hasTouch: size !== "desk", isMobile: size !== "desk" })
     const page = await context.newPage()
     page.setDefaultTimeout(5000)
     const thrown = []
@@ -694,12 +774,12 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: 6 }, worker))
 
-// Nothing on a phone may run off its side: the page never scrolls sideways,
+// Nothing on a phone or a tablet may run off its side: the page never scrolls sideways,
 // and no button, field or link that shows is cut by the edge of the window,
 // unless it stands in something that scrolls that way. Then once more with the
 // browser's text at 24px.
 const fits = only.length ? [...new Set(jobs.map(({ screen, path, state }) => path ?? `/blocks/${screen}/preview?theme=light${state ? `&state=${state}` : ""}`))] : phoneScreens
-const wide = [[390], [360], [320], [390, 24]]
+const wide = [[390], [360], [320], [390, 24], [820], [1180]]
 let fitted = 0
 const looks = fits.flatMap((path) => wide.map(([width, text]) => ({ path, width, text })))
 async function measure() {
@@ -739,4 +819,4 @@ if (failed.length) {
   console.error(`check:use: ${failed.length} of ${jobs.length + looks.length} fail (${time})\n  ${failed.join("\n  ")}`)
   process.exit(1)
 }
-console.log(`check:use: ${jobs.length} journeys and ${looks.length} phone widths, all as expected (${time})`)
+console.log(`check:use: ${jobs.length} journeys and ${looks.length} widths, all as expected (${time})`)

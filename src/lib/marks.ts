@@ -252,6 +252,10 @@ const interfaceSounds = (kind: MarkKind, pages: string[]): Mark[] =>
 const invoicing = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-26", release: "6.10.0" }))
 
+// 6.11.0, 26 Dec 2026: an app on a phone and on a tablet.
+const touchApps = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-26", release: "6.11.0" }))
+
 const pageColour = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-25", release: "6.5.0" }))
 
@@ -426,7 +430,7 @@ const marks: Mark[] = [
   ...newMark("updated", ["library/glass-mark"]),
   // 4.10.0: Button works, Data Table loads and fails, dialogs come from the
   // bottom on a phone, controls are 44 under a finger.
-  ...states("updated", ["library/button", "library/data-table", "library/dialog", "library/alert-dialog", "library/select", "library/input"]),
+  ...states("updated", ["library/button", "library/data-table", "library/table", "library/toast", "library/dialog", "library/alert-dialog", "library/select", "library/input"]),
   // 5.0.0: the surface and the kind of page decide how the pieces look.
   ...surfaces("new", ["library/page-column"]),
   ...surfaces("updated", ["library/card", "library/stat-card", "library/table", "library/data-table", "library/chart", "library/prose", "library/accordion", "library/page-header", "blocks/today", "blocks/agent-approval", "blocks/editorial-page"]),
@@ -453,7 +457,8 @@ const marks: Mark[] = [
   ...narrated("updated", ["library/read-along-player", "blocks/read-along-lesson"]),
   // 6.10.0: the invoicing pieces and screens, and a phone's foot and Back.
   ...invoicing("new", ["library/invoice", "library/invoice-lines", "library/paper", "library/totals", "blocks/invoices", "blocks/invoice-page"]),
-  ...invoicing("updated", ["library/app-shell"]),
+  // 6.11.0: a phone's bar of icons, a tablet's rail, and lines that fold.
+  ...touchApps("updated", ["library/app-shell", "library/data-table", "library/stat-card", "blocks/reconciliation", "blocks/starter-detail"]),
   ...pageColour("updated", ["get-started", "library/button", "library/bubble", "library/chart", "library/switch", "library/slider"]),
 ]
 

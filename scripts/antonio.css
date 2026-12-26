@@ -956,6 +956,24 @@
    be touched, so it keeps the sizes it was drawn at. */
 @media (pointer: coarse) {
   :root {
+    /* Words step up with them: read at arm's length, often standing. 15 for
+       13 on a phone; a tablet, which shows more at once, takes 14 (below). */
+    --text-xs: 0.8125rem;
+    --text-xs--line-height: 1.125rem;
+    --text-sm: 0.9375rem;
+    --text-sm--line-height: 1.25rem;
+    --text-body: 0.9375rem;
+    --text-body--line-height: 1.375rem;
+    --text-copy: 0.9375rem;
+    --text-copy--line-height: 1.25rem;
+    --text-reading: 0.9375rem;
+    --text-reading--line-height: 1.5rem;
+    --text-lead: 1.0625rem;
+    --text-lead--line-height: 1.5rem;
+    --text-section: 1.0625rem;
+    --text-section--line-height: 1.5rem;
+    --text-heading: 1.375rem;
+    --text-nav: 0.9375rem;
     --size-row: 2.75rem;
     --size-row-lg: 2.75rem;
     --size-control: 2.75rem;
@@ -969,7 +987,51 @@
     --size-control: 1.75rem;
     --size-control-lg: 2rem;
     --size-control-text: 0.8125rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: 1rem;
+    --text-sm: 0.8125rem;
+    --text-sm--line-height: 1rem;
+    --text-body: 0.8125rem;
+    --text-body--line-height: 1rem;
+    --text-copy: 0.8125rem;
+    --text-copy--line-height: 1rem;
+    --text-reading: 0.8125rem;
+    --text-reading--line-height: 1.25rem;
+    --text-lead: 0.9375rem;
+    --text-lead--line-height: 1.25rem;
+    --text-section: 0.9375rem;
+    --text-section--line-height: 1.25rem;
+    --text-heading: 1.25rem;
+    --text-nav: 0.875rem;
   }
+}
+
+@media (pointer: coarse) and (width >= 40rem) {
+  :root {
+    --text-sm: 0.875rem;
+    --text-body: 0.875rem;
+    --text-copy: 0.875rem;
+    --size-control-text: 0.875rem;
+  }
+
+  /* A table keeps its 13: its columns are what a tablet is for. */
+  [data-slot="table"] {
+    --text-sm: 0.8125rem;
+    --text-body: 0.8125rem;
+    --text-copy: 0.8125rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: 1rem;
+
+    & :is(th, td) {
+      padding-inline: 0.5rem;
+    }
+  }
+}
+
+/* The rail's names stay small: a long one still fits under its icon. */
+[data-slot="app-shell-rail"] {
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
 }
 
 /* A small control that stays small under a finger (an icon button in a bar,

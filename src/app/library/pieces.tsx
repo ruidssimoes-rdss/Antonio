@@ -676,6 +676,10 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
       "List, the page's title: the last name in the bar is the page's h1. A page that draws its own sets `list={{ heading: false }}`.",
       "List, a record: `panel` is a 360px column with a bar of its own, and the page gives it the room; under 1024px it fills the screen, with Back. `aside` stands the same way and stays.",
       "List under 896px (1024px with `scroll=\"page\"`): the bar is the brand and Menu, which opens the list over the whole screen with Search first and the account at the foot. The page starts with its name, its icon buttons and `phoneLayout.action`.",
+      "List, on a phone, with `list.icons` and an icon on every row: a floating bar of icons at the foot holds the first four pages and Menu, on every page, so put the four used most first and give each an icon that is clear without its name. The page starts at the top with its name, and Back when the step before leads somewhere. `phoneLayout={{ layout: \"menu\" }}` keeps the button at the top.",
+      "List, on a tablet, with the same icons: from 672px a rail (80px) holds Menu and the first six pages, each icon over its name; Menu opens the whole list over the page. The whole list is back at 896px with a mouse, at 1024px under a finger, and at 1280px while an `aside` stands beside the page.",
+      "`phoneLayout.footer` pins a record's main button at the foot of a phone, over the bar.",
+      "Added to a phone's home screen: set `viewportFit: \"cover\"` in the app's viewport, and the bar and the page keep clear of the edges.",
       "List, more: `list={{ width: \"wide\" }}` is 380px from a 1280px window; `list.top`, `list.foot` and `list.content` put your own words over, under or in place of the rows. `scroll=\"page\"` scrolls the window instead of the page area, for a site.",
       "`look=\"strip\"`, the default: the sidebar sits on the page colour with no border; the panel on `--sheet` is the only surface. Nothing stacks inside it: sections sit on thin rules, tables keep their frame.",
       "Start a new screen from a starter block (List, Detail, Settings or Overview), not an empty shell. `npx antonio-ui add app-starter` brings the shell, Page Header and the agent skill.",
@@ -4812,6 +4816,7 @@ import { Label } from "@/components/ui/label"
       "A footer row holds totals. Mark a chosen row with data-state=\"selected\".",
       "For several totals, Table Total Row: subtotals first, the total last, an attention line only for a figure that does not add up.",
       "Table Group Row heads a group of rows and folds them. For groups that sort and filter too, use Data Table's groups.",
+      "More columns than a phone has room for: `folds` on the Table, `fold` on the heads and cells that leave under 576px, and Table Fold inside another cell for what they held.",
     ],
   },
   {
@@ -5070,7 +5075,7 @@ import { Toggle } from "@/components/ui/toggle"
     icon: FloatingToolbarIcon,
     description: "A row of buttons, toggles and menus with one Tab stop and arrow keys between them, or a dock that grows under the pointer.",
     Demo: ToolbarDemo,
-    code: `import { BoldIcon, CalendarCheckIcon, ItalicIcon, LinkIcon, SchoolIcon } from "@/components/icons"
+    code: `import { BoldIcon, ItalicIcon, LinkIcon, SchoolIcon, TicketIcon } from "@/components/icons"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Toolbar, ToolbarButton, ToolbarSeparator } from "@/components/ui/toolbar"
@@ -5098,7 +5103,7 @@ import { Toolbar, ToolbarButton, ToolbarSeparator } from "@/components/ui/toolba
 // Dock: the button under the pointer grows, its neighbours a little less.
 <Toolbar variant="dock" aria-label="Maré">
   <ToolbarButton size="icon" aria-label="Bookings" tooltip="Bookings">
-    <CalendarCheckIcon />
+    <TicketIcon />
   </ToolbarButton>
   <ToolbarButton size="icon" aria-label="Schools" tooltip="Schools">
     <SchoolIcon />

@@ -37,7 +37,7 @@ function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
       data-slot="toast-viewport"
       // On a phone page with its button at the foot, over that button.
       className={cn(
-        "pointer-events-none fixed inset-x-4 bottom-4 z-50 [body:has([data-slot=app-shell-phone-footer])_&]:max-[56rem]:bottom-22 print:hidden mx-auto w-auto max-w-sm outline-none sm:right-4 sm:left-auto sm:mx-0 sm:w-full",
+        "pointer-events-none fixed inset-x-4 bottom-4 z-50 [body:has([data-slot=app-shell-phone-footer])_&]:max-[56rem]:bottom-22 [body:has(nav[data-slot=app-shell-dock])_&]:max-[42rem]:bottom-22 [body:has(nav[data-slot=app-shell-dock]):has([data-slot=app-shell-phone-footer])_&]:max-[42rem]:bottom-38 print:hidden mx-auto w-auto max-w-sm outline-none sm:right-4 sm:left-auto sm:mx-0 sm:w-full",
         className
       )}
       {...props}

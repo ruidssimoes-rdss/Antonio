@@ -302,11 +302,13 @@ function DataTableColumnMenu<TData extends object>({
   table,
   triggerRef,
   secondary = false,
+  className,
   onHide,
 }: {
   table: ReactTable<DataTableFeatures, TData>
   triggerRef: React.Ref<HTMLButtonElement>
   secondary?: boolean
+  className?: string
   onHide: (columnId: string) => void
 }) {
   const labels = React.useContext(LabelsContext)
@@ -314,7 +316,7 @@ function DataTableColumnMenu<TData extends object>({
   const shown = columns.filter((column) => column.getIsVisible()).length
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button ref={triggerRef} variant={secondary ? "secondary" : "outline"} />}>
+      <DropdownMenuTrigger render={<Button ref={triggerRef} variant={secondary ? "secondary" : "outline"} className={className} />}>
         {secondary && <ChevronDownIcon data-icon="inline-start" />}
         {labels.columns}
         {!secondary && <ChevronDownIcon data-icon="inline-end" />}
@@ -1228,7 +1230,7 @@ function DataTable<TData extends object>({
       <div data-slot="data-table" className={cn("flex flex-col gap-3", toolbar === "columns" && "gap-2.5", className)}>
         {toolbar === "columns" && (
           <div data-slot="data-table-controls" className="flex min-h-7 items-center justify-between gap-3">
-            <DataTableColumnMenu table={table} triggerRef={columnsButton} secondary onHide={hideColumn} />
+            <DataTableColumnMenu table={table} triggerRef={columnsButton} secondary className={phoneRow && "max-md:hidden"} onHide={hideColumn} />
             {controls && <div className="flex min-w-0 items-center gap-2">{controls}</div>}
           </div>
         )}
@@ -1248,7 +1250,7 @@ function DataTable<TData extends object>({
           ) : (
             <span />
           )}
-          <DataTableColumnMenu table={table} triggerRef={columnsButton} onHide={hideColumn} />
+          <DataTableColumnMenu table={table} triggerRef={columnsButton} className={phoneRow && "max-md:hidden"} onHide={hideColumn} />
         </div>
         )}
         {(phone || unmeasured) && phoneRow && (

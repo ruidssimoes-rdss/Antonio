@@ -2,7 +2,6 @@ import { Face } from "@/components/faces"
 import {
   AsteriskIcon,
   BarChartIcon,
-  CalendarCheckIcon,
   CalendarIcon,
   FileTextIcon,
   HomeIcon,
@@ -12,6 +11,7 @@ import {
   SchoolIcon,
   ServiceBellIcon,
   SettingsIcon,
+  TicketIcon,
   UsersIcon,
   WalletIcon,
   type IconComponent,
@@ -26,7 +26,7 @@ import { Avatar } from "@/components/ui/avatar"
 
 const pages: { label: string; icon: IconComponent; group: string; count?: string }[] = [
   { label: "Overview", icon: HomeIcon, group: "Day" },
-  { label: "Bookings", icon: CalendarCheckIcon, group: "Day", count: "10" },
+  { label: "Bookings", icon: TicketIcon, group: "Day", count: "10" },
   { label: "Calendar", icon: CalendarIcon, group: "Day" },
   { label: "Messages", icon: MessagesIcon, group: "Day", count: "3" },
   { label: "Assistant", icon: ServiceBellIcon, group: "Day" },

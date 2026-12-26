@@ -190,7 +190,7 @@ function TableWithFiltersBlock({ phoneLayout }: { phoneLayout?: "menu" | "dock" 
       contentAlign="top"
       phoneLayout={
         phoneLayout && {
-          layout: phoneLayout === "dock" ? "dock" : undefined,
+          layout: phoneLayout,
           action: { label: "New booking", icon: PlusIcon, onClick: () => setBooking(true) },
         }
       }

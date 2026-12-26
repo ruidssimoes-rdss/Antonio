@@ -4,7 +4,7 @@ import * as React from "react"
 
 import {
   BoldIcon,
-  CalendarCheckIcon,
+  TicketIcon,
   ChevronDownIcon,
   ItalicIcon,
   LinkIcon,
@@ -34,7 +34,7 @@ import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from "@/compon
 import { Row } from "./row"
 
 const dock = [
-  { label: "Bookings", Icon: CalendarCheckIcon },
+  { label: "Bookings", Icon: TicketIcon },
   { label: "Schools", Icon: SchoolIcon },
   { label: "Instructors", Icon: UsersIcon },
   { label: "Payouts", Icon: WalletIcon },

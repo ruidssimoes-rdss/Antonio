@@ -2,6 +2,29 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.11.0
+
+26 December 2026
+
+### Updated
+
+- **App Shell**: made for phones and tablets, in the list look with `list={{ icons: true }}` and an icon on every row. On a phone a floating bar of icons at the foot holds the first four pages and Menu, on every page, and the page's name takes the top. From `672px` the list is a rail `80px` wide: Menu, then the first six pages, each icon over its name. The whole list comes back at `896px` with a mouse and at `1024px` under a finger. `phoneLayout={{ layout: "menu" }}` keeps the button at the top.
+- **App Shell**: Back comes on its own on a phone wherever the step before leads somewhere. `phoneLayout={{ back: false }}` leaves it out.
+- **App Shell**: rows in the list are `44px` tall under a finger, `28px` with a mouse as before.
+- **Theme**: text steps up under a finger, `15px` for `13px` on a phone and `14px` on a tablet. Tables on a tablet stay at `13px`, with `8px` at the sides of a cell.
+- **Table**: `folds` for more columns than a phone has room for. Under `576px` of its own width, heads and cells with `fold` leave and `TableFold` shows what they held inside another cell.
+- **Reconciliation**: each line folds in two where there is no room for five columns, so the amount always shows. Approve is at the foot of a phone.
+- **Detail starter**: Confirm is at the foot of a phone, and the other actions stay in the menu at the top.
+- **Data Table**: Columns leaves on a phone when `phoneRow` is set, where there are none.
+- **Stat Card**: a long label in a row of tabs wraps.
+- **Toast**: stands over a phone's bar, and over the main button above it.
+- **Icons**: Ticket.
+- **Installer**: `antonio-ui check` no longer counts App Shell's phone footer as a second filled button. Version `0.13.2`.
+
+### Fixed
+
+- **Command, Combobox, Tags Input, Filter Bar, Inline Edit**: their fields are `16px` on a phone, so it does not zoom in when one is tapped.
+
 ## 6.10.0
 
 26 December 2026

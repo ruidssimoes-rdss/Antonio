@@ -80,7 +80,7 @@ function Screen({ state }: { state: WeekState }) {
       contentAlign="fill"
       stripActions={
         <>
-          <Text variant="muted" className={open ? "@max-6xl/app-shell:hidden" : "@max-4xl/app-shell:hidden"}>
+          <Text variant="muted" className={open ? "@max-6xl/app-shell:hidden" : "@max-2xl/app-shell:hidden"}>
             {label}
           </Text>
           <Button size="icon" variant="ghost" aria-label="Previous week" disabled={week === 0} onClick={() => setWeek(0)}>
@@ -95,12 +95,12 @@ function Screen({ state }: { state: WeekState }) {
             onValueChange={(value) => {
               if (value === "week" || value === "day") setView(value)
             }}
-            className={open ? "@max-6xl/app-shell:hidden" : "@max-4xl/app-shell:hidden"}
+            className={open ? "@max-6xl/app-shell:hidden" : "@max-2xl/app-shell:hidden"}
           >
             <SegmentedControlItem value="week">Week</SegmentedControlItem>
             <SegmentedControlItem value="day">Day</SegmentedControlItem>
           </SegmentedControl>
-          <Button className="@max-4xl/app-shell:hidden">New booking</Button>
+          <Button className="@max-2xl/app-shell:hidden">New booking</Button>
         </>
       }
       phoneLayout={{ action: { label: "New booking", icon: PlusIcon, onClick: () => {} } }}

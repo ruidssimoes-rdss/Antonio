@@ -312,7 +312,7 @@ function ComboboxChipsInput({
   return (
     <ComboboxPrimitive.Input
       data-slot="combobox-chip-input"
-      className={cn("min-w-16 flex-1 outline-none placeholder:text-muted-foreground", className)}
+      className={cn("min-w-16 flex-1 max-md:pointer-coarse:text-base outline-none placeholder:text-muted-foreground", className)}
       {...props}
     />
   )

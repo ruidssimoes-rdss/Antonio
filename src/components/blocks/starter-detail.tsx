@@ -138,6 +138,7 @@ function Screen({ state, aside }: { state: StarterDetailState; aside?: AppShellA
           <PageHeaderActions secondary={[{ label: "Message" }]} more={[{ label: "Cancel booking", variant: "destructive" }]} primary={{ label: "Confirm booking" }} />
         </PageHeader>
       }
+      phoneLayout={{ footer: <Button className="w-full">Confirm booking</Button> }}
       aside={aside === null ? undefined : (aside ?? { title: "Details", closable: true, children: <StarterDetailInspector /> })}
     >
       {state === "error" ? (

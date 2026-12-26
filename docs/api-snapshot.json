@@ -5249,14 +5249,17 @@
   },
   "table.tsx": {
     "Table": [
-      "bordered"
+      "bordered",
+      "folds"
     ],
     "TableBody": [],
     "TableCaption": [],
     "TableCell": [
       "emphasis",
+      "fold",
       "numeric"
     ],
+    "TableFold": [],
     "TableFooter": [],
     "TableGroupRow": [
       "children",
@@ -5267,7 +5270,9 @@
       "open",
       "span"
     ],
-    "TableHead": [],
+    "TableHead": [
+      "fold"
+    ],
     "TableHeader": [],
     "TableRow": [],
     "TableTotalRow": [

@@ -629,7 +629,7 @@
     "--text-nav-lead",
     "--text-nav-lead--line-height"
    ],
-   "size": 34489,
+   "size": 36419,
    "synonyms": [
     "layout",
     "sidebar layout",
@@ -2319,7 +2319,7 @@
     "--size-control",
     "--size-row"
    ],
-   "size": 3107,
+   "size": 3123,
    "synonyms": [
     "autocomplete",
     "typeahead",
@@ -2443,7 +2443,7 @@
     "--size-control",
     "--size-row"
    ],
-   "size": 3699,
+   "size": 3713,
    "synonyms": [
     "command palette",
     "cmd k",
@@ -2858,7 +2858,7 @@
     "--sheet",
     "--size-table-pinned"
    ],
-   "size": 20376,
+   "size": 20393,
    "synonyms": [
     "grid",
     "datagrid",
@@ -3797,7 +3797,7 @@
    "requiresTokens": [
     "--size-row"
    ],
-   "size": 8460,
+   "size": 8476,
    "synonyms": [],
    "intents": [
     "filter a list with chips",
@@ -4592,7 +4592,7 @@
     "--text-page-title--letter-spacing",
     "--text-page-title--line-height"
    ],
-   "size": 2001,
+   "size": 2027,
    "synonyms": [],
    "intents": [
     "edit text where it sits",
@@ -9086,7 +9086,7 @@
     "--text-figure--letter-spacing",
     "--text-figure--line-height"
    ],
-   "size": 3681,
+   "size": 3689,
    "synonyms": [
     "kpi",
     "metric"
@@ -9393,7 +9393,7 @@
     "--text-copy",
     "--text-copy--line-height"
    ],
-   "size": 2307,
+   "size": 2566,
    "synonyms": [
     "rows",
     "list"
@@ -9974,7 +9974,7 @@
     "--ease-drum",
     "--ease-even"
    ],
-   "size": 3508,
+   "size": 3530,
    "synonyms": [
     "snackbar",
     "notification",

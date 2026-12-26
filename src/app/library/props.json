@@ -10438,6 +10438,13 @@
      "required": false,
      "description": "",
      "default": "false"
+    },
+    {
+     "name": "folds",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
     }
    ],
    "also": "<table>"
@@ -10512,8 +10519,21 @@
    "also": "ComponentProps<\"tr\"> (without children)"
   },
   {
-   "name": "TableHead",
+   "name": "TableFold",
    "props": [],
+   "also": "<div>"
+  },
+  {
+   "name": "TableHead",
+   "props": [
+    {
+     "name": "fold",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
    "also": "<th>"
   },
   {
@@ -10540,6 +10560,13 @@
     },
     {
      "name": "numeric",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "fold",
      "type": "boolean",
      "required": false,
      "description": "",

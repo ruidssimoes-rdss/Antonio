@@ -275,7 +275,7 @@ function Screen({ state }: { state: MessagesState }) {
       stripActions={
         <>
           <Bell open={state === "notifications"} />
-          <Button variant="outline" className="@max-4xl/app-shell:hidden">
+          <Button variant="outline" className="@max-2xl/app-shell:hidden">
             New message
           </Button>
         </>

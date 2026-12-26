@@ -180,7 +180,7 @@ function Screen({ state, aside, phoneLayout }: { state: StarterListState; aside?
       }}
       stripActions={<Button onClick={() => setCreating(true)}>New student</Button>}
       phoneLayout={{
-        layout: phoneLayout === "dock" ? "dock" : undefined,
+        layout: phoneLayout,
         action: { label: "New student", icon: PlusIcon, onClick: () => setCreating(true) },
       }}
       takeover={{

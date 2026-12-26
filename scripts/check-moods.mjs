@@ -12,7 +12,7 @@
 //   box     no box inside a box
 //   follow  text of 16px and up changes size with the mood; one that keeps
 //           its size on an app, a reading and a site page has a look of its own
-// Ready screens, every state, at 1440, 1024 and 390:
+// Ready screens, every state, at 1440, 1024, 820 and 390:
 //   scroll, box, and
 //   mood    the screen says which mood it is in (App Shell: an app)
 //   step    text of 16px and up is one of its mood's steps
@@ -131,7 +131,7 @@ function look({ moods, screen }) {
 const moods = [[null, null], ["register", "reading"], ["register", "focused"], ["register", "site"], ["surface", "panel"], ["surface", "overlay"]]
 const jobs = []
 // Each page is loaded once per width and turned to Night in place.
-for (const { slug, state } of screens) for (const width of [1440, 1024, 390]) jobs.push({ slug, state, width, path: `/blocks/${slug}/preview?theme=light${state ? `&state=${state}` : ""}`, moods: [[null, null]], screen: true })
+for (const { slug, state } of screens) for (const width of [1440, 1024, 820, 390]) jobs.push({ slug, state, width, path: `/blocks/${slug}/preview?theme=light${state ? `&state=${state}` : ""}`, moods: [[null, null]], screen: true })
 for (const slug of pieces) for (const width of [1440, 390]) jobs.push({ slug, width, path: `/library/${slug}/preview?theme=light`, moods, screen: false })
 const queue = only.length ? jobs.filter((job) => only.includes(job.slug)) : jobs
 const total = queue.length
