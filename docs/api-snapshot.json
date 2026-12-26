@@ -3629,6 +3629,19 @@
       "warning"
     ]
   },
+  "narrator.tsx": {
+    "Narrator": [
+      "level",
+      "paused",
+      "size",
+      "state",
+      "tone"
+    ],
+    "NarratorProps": null,
+    "NarratorState": null,
+    "NarratorTone": null,
+    "voiceLevels": null
+  },
   "native-select.tsx": {
     "NativeSelect": [
       "size"

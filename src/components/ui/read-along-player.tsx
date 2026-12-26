@@ -7,8 +7,8 @@ import { cn } from "cn"
 import { ArrowDownIcon, ArrowRightIcon, ArrowUpIcon, BackTenIcon, CheckIcon, ChevronUpIcon, ForwardTenIcon, HeadphonesIcon, PauseIcon, PlayIcon, RefreshCwIcon, RotateCwIcon, TranscriptIcon, XIcon } from "@/components/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
+import { Narrator } from "@/components/ui/narrator"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Pulse } from "@/components/ui/pulse"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Slider } from "@/components/ui/slider"
@@ -30,8 +30,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // tools drop under play. Space plays and pauses and
 // the left and right arrows skip, unless a field or a control has the focus.
 // Playing, paused and a new part are said to a screen reader.
-// Read Along Listen is for listening without reading: Pulse speaks in the
-// middle of an empty screen, with the same bar at the foot (its children).
+// Read Along Listen is for listening without reading: the Narrator speaks in
+// the middle of an empty screen, with the same bar at the foot (its children).
 
 type ReadAlongStatus = "loading" | "ready" | "playing" | "paused" | "finished" | "failed" | "none"
 type ReadAlongPart = {
@@ -452,10 +452,11 @@ function ReadAlongListen({
   teacher: ReadAlongTeacher
   // The part being read.
   title: React.ReactNode
-  // Your Turn, while it counts: the orb listens.
+  // Your Turn, while it counts: the Narrator waits.
   turn?: React.ReactNode
-  // How loud the voice is, 0 to 1. Left out, the orb keeps its own cadence.
-  level?: number
+  // How loud the voice is, 0 to 1, or a function that says so. Left out, the
+  // Narrator keeps a cadence of its own.
+  level?: number | (() => number)
   // Where it mounts: a box with a transform keeps it inside.
   container?: DialogPrimitive.Portal.Props["container"]
   labels?: ReadAlongLabels
@@ -466,7 +467,7 @@ function ReadAlongListen({
   const labels = { ...readAlongLabels, ...labelsProp }
   const stage = useStageTheme()
   const popup = React.useRef<HTMLDivElement>(null)
-  const state = status === "failed" ? "error" : status === "loading" ? "thinking" : status !== "playing" ? "idle" : turn ? "listening" : "speaking"
+  const state = status !== "playing" ? "quiet" : turn ? "waiting" : "speaking"
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal container={container} className={withStageTheme(stage, undefined)}>
@@ -480,12 +481,12 @@ function ReadAlongListen({
             <DialogPrimitive.Close render={<Button variant="ghost" size="icon" className="size-11 rounded-full before:hidden [&_svg]:size-5!" aria-label={labels.close} />}><XIcon /></DialogPrimitive.Close>
           </div>
           <div className="flex min-h-0 flex-1 flex-col items-center gap-8 overflow-y-auto px-5 *:shrink-0 before:flex-1 after:flex-1">
-            <div aria-hidden="true"><Pulse size={256} state={state} level={level} /></div>
+            <Narrator state={state} level={level} />
             <div className="flex flex-col items-center gap-2 text-center">
               <DialogPrimitive.Title className="text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-(--text-heading--letter-spacing) font-medium">{title}</DialogPrimitive.Title>
               <span className="flex items-center gap-2 text-[length:var(--text-copy)] leading-6 text-muted-foreground"><TeacherFace teacher={teacher} className="size-6 text-xs" />{teacher.name}</span>
             </div>
-            {/* Its height is kept, so the orb does not move when it comes. */}
+            {/* Its height is kept, so the Narrator does not move when it comes. */}
             <div className="flex min-h-19 w-full max-w-120 flex-col">{turn}</div>
           </div>
           {children}

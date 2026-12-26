@@ -240,6 +240,10 @@ const schoolDay = (kind: MarkKind, pages: string[]): Mark[] =>
 const readAloud = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-26", release: "6.7.0" }))
 
+// 6.9.0, 26 Dec 2026: a voice for long listening.
+const narrated = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-26", release: "6.9.0" }))
+
 // 6.8.0, 26 Dec 2026: short interface sounds.
 const interfaceSounds = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-26", release: "6.8.0" }))
@@ -440,6 +444,8 @@ const marks: Mark[] = [
   ...readAloud("updated", ["library/word-list"]),
   // 6.8.0: short interface sounds.
   ...interfaceSounds("new", ["library/sounds"]),
+  // 6.9.0: the Narrator, in the view for just listening.
+  ...narrated("new", ["library/narrator"]),
   ...pageColour("updated", ["get-started", "library/button", "library/bubble", "library/chart", "library/switch", "library/slider"]),
 ]
 

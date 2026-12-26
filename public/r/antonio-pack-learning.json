@@ -16,6 +16,7 @@
     "@antonio/forms-table",
     "@antonio/intro-card",
     "@antonio/listen-player",
+    "@antonio/narrator",
     "@antonio/note",
     "@antonio/practice",
     "@antonio/question",
@@ -37,7 +38,7 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.8.0",
+    "release": "6.9.0",
     "changes": [
       {
         "date": "2026-12-12",

@@ -2,6 +2,18 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.9.0
+
+26 December 2026
+
+### New
+
+- **Narrator**: a voice that reads for a long time, as a round bubble of soft colour. Each word enters on the left and passes through, and a phrase lifts the deep colour. States `speaking`, `waiting` and `quiet`; tones `cobalt`, `ink`, `sea` and `dusk`. `level` takes a number or a function, and `voiceLevels` reads one from a recording.
+
+### Updated
+
+- **Read-along Player**: the view for just listening shows the Narrator in place of Pulse, and its `level` can be a function.
+
 ## 6.8.0
 
 26 December 2026

@@ -26,7 +26,7 @@ type Card = { href: string; name: string; kind: string; slug: string; state?: st
 const frames = new Set(["app-shell", "course-frame", "sidebar", "split-layout"])
 
 // The pieces that never stop once they play. A tile holds them still.
-const still = new Set(["attachment", "code-block", "glass-mark", "halftone-field", "input-otp", "marker", "orb", "prompt-box", "pulse", "skeleton", "spinner"])
+const still = new Set(["attachment", "code-block", "glass-mark", "halftone-field", "input-otp", "marker", "narrator", "orb", "prompt-box", "pulse", "skeleton", "spinner"])
 
 function Picture({ href, kind, slug, state, picture }: Card) {
   const Icon = navIcons[href]
