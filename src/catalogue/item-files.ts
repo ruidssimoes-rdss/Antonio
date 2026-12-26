@@ -4,6 +4,8 @@
 // item's own.
 const itemFiles: Record<string, string[]> = {
   sounds: ["sounds", "use-sounds", "sound-toggle"],
+  invoice: ["invoice", "invoice-rules"],
+  "invoice-lines": ["invoice-lines", "amount-input"],
 }
 
 const owners = new Map(Object.entries(itemFiles).flatMap(([item, files]) => files.map((file) => [file, item] as const)))

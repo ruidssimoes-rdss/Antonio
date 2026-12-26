@@ -298,6 +298,47 @@
    "also": "<div>"
   }
  ],
+ "amount-input": [
+  {
+   "name": "AmountInput",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "required": true,
+     "description": "The current value, to control it. Pair it with its change handler."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: number) => void",
+     "required": true,
+     "description": "Called with the new value on every change."
+    },
+    {
+     "name": "kind",
+     "type": "\"money\" | \"number\"",
+     "required": false,
+     "description": "",
+     "default": "\"money\""
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "description": "",
+     "default": "\"en-GB\""
+    },
+    {
+     "name": "emptyZero",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    }
+   ],
+   "also": "ComponentProps<typeof Input> (without value, defaultValue, onValueChange, type)"
+  }
+ ],
  "animated-icon": [
   {
    "name": "AnimatedIcon",
@@ -5337,6 +5378,150 @@
    "also": ""
   }
  ],
+ "invoice-lines": [
+  {
+   "name": "InvoiceLines",
+   "props": [
+    {
+     "name": "lines",
+     "type": "InvoiceLine[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "onLinesChange",
+     "type": "(lines: InvoiceLine[]) => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "suggestions",
+     "type": "InvoiceSuggestion[]",
+     "required": false,
+     "description": "",
+     "default": "[]"
+    },
+    {
+     "name": "problem",
+     "type": "InvoiceProblem",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "onRemove",
+     "type": "(line: InvoiceLine, restore: () => void) => void",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "vatRates",
+     "type": "number[]",
+     "required": false,
+     "description": "Rates to pick from, per line."
+    },
+    {
+     "name": "vat",
+     "type": "number",
+     "required": false,
+     "description": "The rate a line has until it is given its own."
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<typeof invoiceLinesLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
+  }
+ ],
+ "invoice": [
+  {
+   "name": "Invoice",
+   "props": [
+    {
+     "name": "invoice",
+     "type": "InvoiceData",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "look",
+     "type": "\"paper\" | \"page\" | \"auto\"",
+     "required": false,
+     "description": "",
+     "default": "\"paper\""
+    },
+    {
+     "name": "picture",
+     "type": "string",
+     "required": false,
+     "description": "Across the top, 698 by 128 on paper."
+    },
+    {
+     "name": "logo",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": "A mark or an img, in a round 56."
+    },
+    {
+     "name": "labels",
+     "type": "Partial<InvoiceLabels>",
+     "required": false,
+     "description": "Its built-in words, to translate or reword them."
+    },
+    {
+     "name": "printable",
+     "type": "boolean",
+     "required": false,
+     "description": "The paper prints, or saves as a PDF, on its own."
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": "MoneyOptions"
+  },
+  {
+   "name": "InvoiceStatus",
+   "props": [
+    {
+     "name": "status",
+     "type": "InvoiceStatusName",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "description": "The visible label."
+    }
+   ],
+   "also": ""
+  }
+ ],
  "item": [
   {
    "name": "ItemGroup",
@@ -6943,6 +7128,64 @@
    "name": "PaginationEllipsis",
    "props": [],
    "also": "<span>"
+  }
+ ],
+ "paper": [
+  {
+   "name": "Paper",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "The visible label."
+    },
+    {
+     "name": "lead",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "columns",
+     "type": "PaperColumn[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "rows",
+     "type": "PaperRow[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "end",
+     "type": "React.ReactNode",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "foot",
+     "type": "string",
+     "required": false,
+     "description": "The line at the foot of each page.",
+     "default": "\"Page {page} of {pages}\""
+    },
+    {
+     "name": "printable",
+     "type": "boolean",
+     "required": false,
+     "description": "",
+     "default": "false"
+    },
+    {
+     "name": "className",
+     "type": "string",
+     "required": false,
+     "description": "Classes added to the piece's outer element."
+    }
+   ],
+   "also": ""
   }
  ],
  "password-input": [
@@ -10915,6 +11158,20 @@
     }
    ],
    "also": "TooltipPrimitive.Popup.Props, Pick< TooltipPrimitive.Positioner.Props, \"align\" | \"alignOffset\" | \"side\" | \"sideOffset\" | \"collisionAvoidance\" | \"collisionPadding\" | \"anchor\" >"
+  }
+ ],
+ "totals": [
+  {
+   "name": "Totals",
+   "props": [
+    {
+     "name": "rows",
+     "type": "TotalsRow[]",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "also": "ComponentProps<\"dl\"> (without children)"
   }
  ],
  "tour": [

@@ -1277,6 +1277,44 @@
    }
   ]
  },
+ "invoice": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Paper",
+    "code": "import { AsteriskIcon } from \"@/components/icons\"\nimport { Invoice } from \"@/components/ui/invoice\"\n\n<Invoice invoice={invoice} picture={picture} logo={<AsteriskIcon />} />"
+   },
+   {
+    "name": "Page, for a phone",
+    "code": "import { AsteriskIcon } from \"@/components/icons\"\nimport { Invoice } from \"@/components/ui/invoice\"\n\n<Invoice look=\"page\" invoice={invoice} picture={picture} logo={<AsteriskIcon />} className=\"max-w-90\" />"
+   },
+   {
+    "name": "With a discount and a payment, in Portuguese",
+    "code": "import { AsteriskIcon } from \"@/components/icons\"\nimport { Invoice } from \"@/components/ui/invoice\"\n\n<Invoice\n  invoice={{ ...invoice, discount: 10, payments: [{ id: \"a\", amount: 40000, date: \"2026-12-12\" }] }}\n  locale=\"pt-PT\"\n  labels={{\n    title: \"Fatura\",\n    from: \"De\",\n    to: \"Para\",\n    sent: \"Emitida\",\n    description: \"Descrição\",\n    quantity: \"Quantidade\",\n    price: \"Preço\",\n    amount: \"Valor\",\n    discount: \"Desconto {rate}%\",\n    vat: \"IVA {rate}%\",\n    paid: \"Pago a {date}\",\n    left: \"Por pagar\",\n    payBy: \"Pagar até\",\n    page: \"Página {page} de {pages}\",\n  }}\n  logo={<AsteriskIcon />}\n/>"
+   },
+   {
+    "name": "Status",
+    "code": "import { InvoiceStatus } from \"@/components/ui/invoice\"\n\n<InvoiceStatus status=\"draft\" />\n<InvoiceStatus status=\"sent\" />\n<InvoiceStatus status=\"part-paid\" />\n<InvoiceStatus status=\"paid\" />\n<InvoiceStatus status=\"overdue\" />\n<InvoiceStatus status=\"cancelled\" />"
+   }
+  ]
+ },
+ "invoice-lines": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Lines, with suggestions",
+    "code": "\n\n<Example />"
+   },
+   {
+    "name": "VAT rate on each line",
+    "code": "\n\n<Example vatRates={[23, 13, 6, 0]} start={[invoice.lines[0], { id: \"9\", description: \"Surf handbook\", quantity: 2, price: 1450, vat: 6 }]} />"
+   },
+   {
+    "name": "Narrow",
+    "code": "\n\n<div className=\"w-full max-w-90\">\n  <Example start={invoice.lines.slice(0, 2)} />\n</div>"
+   }
+  ]
+ },
  "item": {
   "known": true,
   "examples": [
@@ -1735,6 +1773,15 @@
    {
     "name": "With bookings per page",
     "code": "import { Field, FieldLabel } from \"@/components/ui/field\"\nimport { Pagination, PaginationContent, PaginationItem, PaginationNext, PaginationPrevious } from \"@/components/ui/pagination\"\nimport { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\n\n<div className=\"flex w-full max-w-md items-center justify-between gap-4\">\n  <Field orientation=\"horizontal\" className=\"w-fit\">\n    <FieldLabel htmlFor=\"pagination-per-page\">Bookings per page</FieldLabel>\n    <Select defaultValue=\"25\">\n      <SelectTrigger className=\"w-20\" id=\"pagination-per-page\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent align=\"start\">\n        <SelectGroup>\n          {[\"10\", \"25\", \"50\", \"100\"].map((count) => (\n            <SelectItem key={count} value={count}>\n              {count}\n            </SelectItem>\n          ))}\n        </SelectGroup>\n      </SelectContent>\n    </Select>\n  </Field>\n  <Pagination className=\"mx-0 w-auto\">\n    <PaginationContent>\n      <PaginationItem>\n        <PaginationPrevious href=\"#\" />\n      </PaginationItem>\n      <PaginationItem>\n        <PaginationNext href=\"#\" />\n      </PaginationItem>\n    </PaginationContent>\n  </Pagination>\n</div>"
+   }
+  ]
+ },
+ "paper": {
+  "known": true,
+  "examples": [
+   {
+    "name": "A table over two pages",
+    "code": "import { Paper } from \"@/components/ui/paper\"\nimport { Text } from \"@/components/ui/text\"\n\n<Paper\n  label=\"Board count\"\n  lead={\n    <div className=\"flex flex-col gap-1 pb-8\">\n      <Text variant=\"figure\" size=\"display\">\n        Board count\n      </Text>\n      <Text variant=\"muted\">Maré, 26 December 2026</Text>\n    </div>\n  }\n  columns={[{ label: \"Board\" }, { label: \"Beach\" }, { label: \"Dings\", align: \"end\" }]}\n  rows={rows}\n  end={\n    <div className=\"border-t border-border pt-4\">\n      <Text>Counted by Miguel Costa</Text>\n    </div>\n  }\n/>"
    }
   ]
  },
@@ -2745,6 +2792,19 @@
    {
     "name": "On a disabled button",
     "code": "import { Button } from \"@/components/ui/button\"\nimport { Tooltip, TooltipContent, TooltipTrigger } from \"@/components/ui/tooltip\"\n\n<Tooltip>\n  <TooltipTrigger render={<span className=\"inline-block w-fit\" />}>\n    {/* Focusable while off (aria-disabled), so Tab reaches it and the\n        tooltip says why; the span takes the hover. */}\n    <Button variant=\"outline\" disabled focusableWhenDisabled className=\"data-disabled:pointer-events-none data-disabled:text-disabled-foreground\">\n      Tag release\n    </Button>\n  </TooltipTrigger>\n  <TooltipContent>Maré 2.4 tag is due Fri 4 Dec</TooltipContent>\n</Tooltip>"
+   }
+  ]
+ },
+ "totals": {
+  "known": true,
+  "examples": [
+   {
+    "name": "Total",
+    "code": "import { Totals } from \"@/components/ui/totals\"\n\n<Totals\n  className=\"max-w-80\"\n  rows={[\n    { label: \"Subtotal\", value: \"€1,430.00\" },\n    { label: \"VAT 23%\", value: \"€328.90\" },\n    { label: \"Total\", value: \"€1,758.90\", total: true },\n  ]}\n/>"
+   },
+   {
+    "name": "With a discount and a payment",
+    "code": "import { Totals } from \"@/components/ui/totals\"\n\n<Totals\n  className=\"max-w-80\"\n  rows={[\n    { label: \"Subtotal\", value: \"€1,430.00\" },\n    { label: \"Discount 10%\", value: \"-€143.00\" },\n    { label: \"VAT 23%\", value: \"€296.01\" },\n    { label: \"Total\", value: \"€1,583.01\" },\n    { label: \"Paid 12 December\", value: \"-€400.00\" },\n    { label: \"Left to pay\", value: \"€1,183.01\", total: true },\n  ]}\n/>"
    }
   ]
  },

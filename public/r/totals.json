@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "totals",
+  "title": "Totals",
+  "description": "The sums at the end of an invoice, a quote or an order.",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/totals.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n// Totals: the sum at the end of an invoice, a quote or an order. Each row is\n// a label and an amount, the amounts in tabular figures on one right edge;\n// the row marked total is larger and last. A label or a value can hold a\n// control (a VAT rate, a discount), and the row grows to its height. It takes\n// the width it is given: put it at the end of the lines it adds up. A long\n// label wraps; an amount never does.\n\ntype TotalsRow = {\n  id?: string\n  label: React.ReactNode\n  value: React.ReactNode\n  total?: boolean\n}\n\nfunction Totals({ rows, className, ...props }: Omit<React.ComponentProps<\"dl\">, \"children\"> & { rows: TotalsRow[] }) {\n  return (\n    <dl\n      data-slot=\"totals\"\n      className={cn(\"flex w-full flex-col gap-1 text-[length:var(--text-body)] leading-(--text-body--line-height)\", className)}\n      {...props}\n    >\n      {rows.map((row, index) => (\n        <div\n          key={row.id ?? (typeof row.label === \"string\" ? row.label : index)}\n          data-total={row.total || undefined}\n          className={cn(\n            \"flex items-center justify-between gap-4\",\n            row.total && \"pt-2 text-[length:var(--text-heading)] leading-(--text-heading--line-height) font-medium tracking-(--text-heading--letter-spacing)\"\n          )}\n        >\n          <dt className={cn(\"min-w-0 wrap-break-word\", row.total ? \"text-foreground\" : \"text-muted-foreground\")}>{row.label}</dt>\n          <dd className=\"shrink-0 whitespace-nowrap text-foreground tabular-nums\">{row.value}</dd>\n        </div>\n      ))}\n    </dl>\n  )\n}\n\nexport { Totals, type TotalsRow }\n",
+      "type": "registry:ui",
+      "target": "@ui/totals.tsx"
+    }
+  ],
+  "type": "registry:ui",
+  "meta": {
+    "release": "6.10.0",
+    "changes": [
+      {
+        "date": "2026-12-26",
+        "version": "6.10.0",
+        "kind": "New",
+        "text": "subtotal, discount, VAT and the total, on one right edge."
+      }
+    ]
+  }
+}

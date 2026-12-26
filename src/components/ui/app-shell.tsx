@@ -5,6 +5,7 @@ import { cn } from "cn"
 import type { PanelImperativeHandle } from "react-resizable-panels"
 
 import {
+  ArrowLeftIcon,
   ChevronDownIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -279,6 +280,14 @@ type AppShellPhoneLayout = {
   // List: false leaves out the page's name and tools at the top of a phone
   // page, for pages that draw their own.
   title?: boolean
+  // List: a bar pinned at the foot of a phone page (added), for the one
+  // figure and the one button a long form needs in reach (a total, Send). A
+  // wider window leaves it out: there the button is in the bar, and that one
+  // stays off the phone page.
+  footer?: React.ReactNode
+  // List: Back before the page's name (added), to the step before it in the
+  // trail, for a page opened from a list: a phone shows no trail.
+  back?: boolean
 }
 
 type AppShellPanel = {
@@ -2593,6 +2602,11 @@ function AppShell({
     const phoneTop = phoneHead && mayBeNarrow && (
       <div data-slot="app-shell-phone-head" className={cn("flex shrink-0 flex-wrap items-center justify-between gap-3", contentAlign === "fill" ? "px-4 pt-4 pb-2" : "mb-6", at.phone)}>
         <div className="flex min-w-min flex-1 basis-0 items-center gap-2">
+          {phoneLayout?.back && steps.length > 1 && (
+            <ListLink item={steps[steps.length - 2]} aria-label={`${labels.back}, ${steps[steps.length - 2].label}`} className={cn(listTouchTool, "-ml-3")}>
+              <ArrowLeftIcon />
+            </ListLink>
+          )}
           <h1 className="min-w-min text-balance wrap-break-word text-[length:var(--text-heading)] leading-(--text-heading--line-height) font-medium">{steps.at(-1)?.label}</h1>
           {views && <ListViews views={views} />}
         </div>
@@ -2600,7 +2614,7 @@ function AppShell({
           className={cn(
             "flex shrink-0 items-center gap-2 [&_[data-variant]]:min-h-11 [&_[data-variant][aria-label]]:size-11 [&_[data-variant][aria-label]_svg]:size-5",
             "[&_[data-slot=page-header]]:w-auto [&_[data-slot=page-header]]:[container-type:normal] [&_[data-slot=page-header-toprow]]:gap-x-0",
-            phoneLayout?.action && "[&_[data-slot=app-shell-tools]>[data-variant]:not([aria-label])]:hidden [&_[data-slot=page-header-actions]]:hidden"
+            (phoneLayout?.action || phoneLayout?.footer) && "[&_[data-slot=app-shell-tools]>[data-variant]:not([aria-label])]:hidden [&_[data-slot=page-header-actions]]:hidden"
           )}
         >
           {header}
@@ -2759,6 +2773,14 @@ function AppShell({
                   >
                     {!pageScroll && <FootRule {...footerRule} />}
                     {footer}
+                  </div>
+                )}
+                {phoneLayout?.footer && mayBeNarrow && (
+                  <div
+                    data-slot="app-shell-phone-footer"
+                    className={cn("shrink-0 border-t border-border bg-background px-4 pt-3 pb-[calc(--spacing(3)+env(safe-area-inset-bottom))]", pageScroll && "sticky bottom-0 z-20", at.phone)}
+                  >
+                    {phoneLayout.footer}
                   </div>
                 )}
               </Main>

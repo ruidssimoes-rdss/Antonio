@@ -2,6 +2,23 @@
 
 What changed in António, one entry per release, newest first. Small fixes and changes to the site itself are left out.
 
+## 6.10.0
+
+26 December 2026
+
+### New
+
+- **Invoice**: the invoice a customer gets. On paper it is A4, white in Night too, and it prints or saves as a PDF with nothing else from the screen. On a phone it is a page of its own: each line folds in two, and the IBAN and the reference have a copy button of `44px`. Every word on it can be in the customer's language. Invoice Status has the six labels, from draft to paid.
+- **Invoice Lines**: the lines as they are written. A description that starts like something sold before offers it with its price, Enter goes to the next box, and an amount is read the way it is typed: `1250,50`, `1.250,50` and `1,250.50` are the same. One VAT rate for the invoice, or one per line.
+- **Paper**: A4 pages with a table that runs over them. Column titles come again on each page, a row is never cut, and the total keeps a row with it.
+- **Totals**: subtotal, discount, VAT and the total, on one right edge.
+- **Invoices**: the screen to write an invoice, send it and get it paid, with what is to come in and what is late at the top. A payment, a reminder and a send can each be undone.
+- **Invoice page**: what a customer opens from the email. Paper on a computer, the phone's page on a phone.
+
+### Updated
+
+- **App Shell**: `phoneLayout.footer` pins a figure and its button at the foot of a phone page, and `phoneLayout.back` puts Back before the page's name.
+
 ## 6.9.0
 
 26 December 2026

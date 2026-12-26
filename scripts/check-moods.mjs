@@ -38,6 +38,8 @@ const allow = [
   { item: "app-shell", rule: "follow", slot: "app-shell-brand", why: "The app's name in its frame: one size on every page, whatever the page is." },
   { item: "split-layout", rule: "follow", slot: "app-shell-brand", why: "Its demo stands in App Shell: the app's name, one size on every page." },
   { item: "textarea", rule: "follow", slot: "textarea", why: "A field's text is 16 on a phone, so the phone does not zoom in on focus." },
+  { item: "invoice-lines", rule: "follow", slot: "invoice-lines", why: "A line's description is a field: 16 on a phone, as Textarea." },
+  { item: "invoices", rule: "step", slot: "textarea", why: "A field's text is 16 on a phone, as Textarea." },
   { item: "today", rule: "ink", slot: "page-strip", why: "The pages around the current one, faded towards the ends of the strip." },
   { item: "chapter", rule: "ink", slot: "course-outline", why: locked },
   { item: "chapter", rule: "ink", slot: "badge", why: locked },
@@ -76,6 +78,8 @@ function look({ moods, screen }) {
   const shown = (el) => el.checkVisibility({ visibilityProperty: true }) && el.getBoundingClientRect().width > 1
   // A miniature is scaled down as a picture, so its sizes are not the page's.
   const texts = [...body.querySelectorAll("*")].filter((el) => own(el) && !["SCRIPT", "STYLE", "OPTION"].includes(el.tagName) && shown(el) && !el.closest("[inert], svg, [aria-hidden=true]"))
+  // A document (Paper, and an invoice drawn for a phone) keeps its own sizes in every mood.
+  const isDocument = (el) => el.closest("[data-slot=paper], [data-slot=invoice-phone]")
   const clear = (colour) => colour === "transparent" || /[,/] ?0\)$/.test(colour)
   const boxed = (el) => {
     const style = getComputedStyle(el)
@@ -102,7 +106,7 @@ function look({ moods, screen }) {
   if (!screen) {
     texts.forEach((el, i) => {
       const at = sizes.get("app")[i]
-      if (at >= 16 && !el.closest("[data-register]") && at === sizes.get("reading")[i] && at === sizes.get("site")[i]) out.push({ rule: "follow", mood: "every", slot: slotOf(el), say: `${at}px "${el.textContent.trim().slice(0, 30)}"` })
+      if (at >= 16 && !isDocument(el) && !el.closest("[data-register]") && at === sizes.get("reading")[i] && at === sizes.get("site")[i]) out.push({ rule: "follow", mood: "every", slot: slotOf(el), say: `${at}px "${el.textContent.trim().slice(0, 30)}"` })
     })
     return out
   }
@@ -112,7 +116,7 @@ function look({ moods, screen }) {
   const stepsOf = new Map()
   texts.forEach((el) => {
     const size = parseFloat(getComputedStyle(el).fontSize)
-    if (size < 16) return
+    if (size < 16 || isDocument(el)) return
     const holder = el.closest("[data-register], [data-surface], [data-shape]") ?? body
     if (!stepsOf.has(holder)) {
       holder.append(probe)

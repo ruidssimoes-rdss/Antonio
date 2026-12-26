@@ -13,6 +13,7 @@ import {
   LibraryIcon,
   ListViewIcon,
   PencilIcon,
+  ReceiptIcon,
   SettingsIcon,
   SideSheetIcon,
   TypeIcon,
@@ -28,12 +29,15 @@ import {
   KpiCardIcon,
   LayoutBentoIcon,
   LayoutHeaderIcon,
+  PaperIcon,
   PasswordFieldIcon,
   PricingColumnsIcon,
   RocketIcon,
   TableIcon,
   WordCardIcon,
 } from "@/components/site-icons"
+import { InvoicePageBlock } from "@/components/blocks/invoice-page"
+import { InvoicesBlock } from "@/components/blocks/invoices"
 import { MessagesBlock } from "@/components/blocks/messages"
 import { WeekBlock } from "@/components/blocks/week"
 import { AgentApprovalBlock } from "@/components/blocks/agent-approval"
@@ -325,6 +329,50 @@ const blocks: Block[] = [
       "Fuller page: nine more sections on the same measures, to take as a site needs them. A statement at the display size, figures two up, names as words or logos, people with a small portrait, a journal with the newest post as a tile, a history by year, a price list in groups, Find us on a Peek Card with opening hours, and one field to sign up. Rows sit 16px above and below with a hairline between them only; the column splits in four, labels in the first part.",
       "Feed and Entry: two pages for anything that comes in a stream, such as listings, posts, openings or events. Feed: a filter by kind, the newest entry whole, the rest as compact rows with a small picture, and a way to follow on a Peek Card. Entry: the lead picture with four small ones under it, the title, four key figures, the other facts as rows, the words, who to ask on a Peek Card with what happens next, all at the column's width, and more entries as tiles.",
       "Sections are exported one by one (EditorialHero, EditorialPlans, EditorialSteps, EditorialServiceList, EditorialEnquiry, EditorialFigures, EditorialPrices, EditorialFeed, EditorialEntry and so on) to drop or reorder; EditorialProductHome, EditorialHowPage, EditorialServicesHome and EditorialExamplesPage are whole pages.",
+    ],
+  },
+  {
+    slug: "invoices",
+    group: "App",
+    name: "Invoices",
+    icon: ReceiptIcon,
+    description: "Writing an invoice, sending it and getting it paid.",
+    file: "src/components/blocks/invoices.tsx",
+    Block: InvoicesBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "list", label: "List" },
+      { value: "write", label: "Write" },
+      { value: "send", label: "Send" },
+      { value: "one", label: "One invoice" },
+      { value: "payment", label: "Payment" },
+      { value: "long", label: "40 lines" },
+      { value: "empty", label: "Empty" },
+    ],
+    use: [
+      "Parts: A list with what is to come in and what is late, a page to write on with Invoice Lines and Totals, one invoice with its payments, a Dialog each for sending and for a payment, and the Invoice as paper beside the page.",
+      "Any business that sends invoices and waits to be paid.",
+      "A draft opens where it is written. A sent invoice opens as what is left to pay.",
+      "The numbers, the locking of a sent invoice, the email and the PDF file are the app's. Sums and statuses are in invoice-rules.ts, to read or to replace.",
+      "Nothing is asked twice: sending, a reminder and a payment go through once, and the toast takes them back.",
+    ],
+  },
+  {
+    slug: "invoice-page",
+    group: "App",
+    name: "Invoice page",
+    icon: PaperIcon,
+    description: "The invoice a customer opens from their email.",
+    file: "src/components/blocks/invoice-page.tsx",
+    Block: InvoicePageBlock as ComponentType<BlockProps>,
+    states: [
+      { value: "open", label: "To pay" },
+      { value: "part", label: "Part paid" },
+      { value: "paid", label: "Paid" },
+    ],
+    use: [
+      "Parts: The Invoice, as a phone's page or as paper by the room it has, and one button that prints it or saves it as a PDF.",
+      "The page behind View invoice in an email. The email still carries the PDF.",
+      "No sign-in: the address is long and random, one per invoice, and kept out of search engines.",
     ],
   },
   {
