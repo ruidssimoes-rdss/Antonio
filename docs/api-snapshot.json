@@ -4946,6 +4946,37 @@
     "SliderProps": null,
     "Spring": null
   },
+  "sound-toggle.tsx": {
+    "SoundToggle": [
+      "asChild",
+      "attention",
+      "busy",
+      "className",
+      "empty",
+      "focusableWhenDisabled",
+      "label",
+      "nativeButton",
+      "render",
+      "size",
+      "style"
+    ]
+  },
+  "sounds.ts": {
+    "brush": null,
+    "bubble": null,
+    "drawSound": null,
+    "felt": null,
+    "makeShuffle": null,
+    "mallet": null,
+    "noise": null,
+    "NOTES": null,
+    "RATE": null,
+    "Samples": null,
+    "Sound": null,
+    "SoundName": null,
+    "sounds": null,
+    "whistle": null
+  },
   "spinner.tsx": {
     "Spinner": [
       "variant"
@@ -5551,6 +5582,14 @@
     ],
     "useReducedMotion": null,
     "useReducedMotionAttribute": null
+  },
+  "use-sounds.ts": {
+    "configureSounds": null,
+    "hushSounds": null,
+    "playSound": null,
+    "useSounds": null,
+    "useSoundsOn": null,
+    "wakeSounds": null
   },
   "word-card.tsx": {
     "WordCard": [

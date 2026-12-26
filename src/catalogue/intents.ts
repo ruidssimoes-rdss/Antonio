@@ -209,6 +209,7 @@ const intents: Record<string, Intents> = {
   "piece/split-layout": { intents: ["two cards side by side filling the panel"] },
   "piece/toolbar": { intents: ["row of tool buttons", "floating dock of actions", "icons in a row", "row of icon buttons"] },
   "piece/scroll-area": { intents: ["scroll a box with its own scrollbar"] },
+  "piece/sounds": { intents: ["play a sound when an answer is right", "a button that turns the sounds off", "sound effects without audio files", "a soft click when a button is pressed", "a sound when a message arrives"] },
   "piece/theme-toggle": { intents: ["switch between light and dark mode", "sun and moon button", "turn dark mode on"] },
 
   // Learning

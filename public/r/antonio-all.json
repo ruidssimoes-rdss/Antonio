@@ -122,6 +122,7 @@
     "@antonio/sidebar",
     "@antonio/skeleton",
     "@antonio/slider",
+    "@antonio/sounds",
     "@antonio/spinner",
     "@antonio/split-layout",
     "@antonio/stat-card",
@@ -155,6 +156,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.7.0"
+    "release": "6.8.0"
   }
 }

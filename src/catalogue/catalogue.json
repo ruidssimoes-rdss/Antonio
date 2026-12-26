@@ -1381,6 +1381,10 @@
     },
     {
      "kind": "piece",
+     "slug": "sounds"
+    },
+    {
+     "kind": "piece",
      "slug": "toast"
     },
     {
@@ -8371,6 +8375,57 @@
     "volume control"
    ],
    "notFor": []
+  },
+  {
+   "kind": "piece",
+   "slug": "sounds",
+   "name": "Sounds",
+   "line": "Eighteen short sounds drawn in code, a small player for them, and the switch that turns them off.",
+   "short": "Short sounds and a switch",
+   "path": "/library/sounds",
+   "status": "experimental",
+   "job": "Feedback",
+   "tags": [],
+   "pack": "base",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/sounds.ts",
+    "@ui/use-sounds.ts",
+    "@ui/sound-toggle.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [
+    "sound effects",
+    "audio feedback",
+    "sfx",
+    "chime",
+    "mute"
+   ],
+   "intents": [
+    "play a sound when an answer is right",
+    "a button that turns the sounds off",
+    "sound effects without audio files",
+    "a soft click when a button is pressed",
+    "a sound when a message arrives"
+   ],
+   "notFor": [],
+   "a11y": "Sounds only repeat what the screen already says. The switch is a labelled button with aria-pressed; off is a struck-out note, never colour alone, and the choice is kept on the device.",
+   "since": "6.8.0",
+   "added": {
+    "date": "2026-12-26",
+    "release": "6.8.0"
+   }
   },
   {
    "kind": "piece",

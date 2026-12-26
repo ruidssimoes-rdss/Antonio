@@ -6,6 +6,7 @@ import { sourceFiles } from "@/app/system/files"
 import { Example } from "@/app/system/example"
 import { PiecePage } from "@/app/system/piece-page"
 import { neighbours } from "@/app/system/places"
+import { itemOf } from "@/catalogue/item-files"
 
 import examplesData from "../examples.json"
 import { getPiece, pieces } from "../pieces"
@@ -38,7 +39,7 @@ export default async function Page({ params }: PageProps<"/library/[slug]">) {
       command={add([item])}
       examples={examples[slug]?.examples ?? [{ name: "", code }]}
       components={importedComponents(code)
-        .filter(({ file }) => file === item)
+        .filter(({ file }) => itemOf(file) === item)
         .map(({ component }) => component)}
       {...neighbours(`/library/${slug}`)}
     >

@@ -25,6 +25,7 @@ import {
   MenuSquareIcon,
   MessageIcon,
   MessageQuestionIcon,
+  MusicIcon,
   MessagesIcon,
   MonitorIcon,
   MoonIcon,
@@ -189,6 +190,7 @@ import { DataTableDemo } from "./demos/data-table"
 import { DatePickerDemo } from "./demos/date-picker"
 import { DensityStripDemo } from "./demos/density-strip"
 import { PeriodPickerDemo } from "./demos/period-picker"
+import { SoundsDemo } from "./demos/sounds"
 import { ThemeToggleDemo } from "./demos/theme-toggle"
 import { GlassMarkDemo } from "./demos/glass-mark"
 import { HalftoneFieldDemo } from "./demos/halftone-field"
@@ -4359,6 +4361,43 @@ const sizes = [
       "When a rough value is fine and seeing the position helps, like opacity or volume.",
       "Give defaultValue two numbers for a range, like a price or a time window. Set minGap when the two ends must stay apart.",
       "When the exact number matters, use a Number Field, or two for a range.",
+    ],
+  },
+  {
+    slug: "sounds",
+    name: "Sounds",
+    group: "Feedback",
+    icon: MusicIcon,
+    description: "Eighteen short sounds drawn in code, a small player for them, and the switch that turns them off.",
+    Demo: SoundsDemo,
+    code: `import { Button } from "@/components/ui/button"
+import { SoundToggle } from "@/components/ui/sound-toggle"
+import { playSound, useSounds } from "@/components/ui/use-sounds"
+
+const READY = ["success", "miss", "complete"] as const
+
+function Quiz() {
+  useSounds(READY) // draws them ahead; fades them when the screen goes
+  return (
+    <>
+      <SoundToggle />
+      <Button onClick={() => playSound("success")}>Check</Button>
+    </>
+  )
+}`,
+    use: [
+      "A sound answers something the person did. Never on load, hover, scroll or typing.",
+      "It never says anything alone: the screen shows the same thing.",
+      "Any screen with sounds has Sound Toggle in reach.",
+      "A sound that belongs to a movement is not played when reduced motion skips the movement.",
+      "Work tools start with `defaultOn: false`. Games and learning may start on.",
+      "Two families. Toy is for games and learning; Soft is shorter, lower and quieter, for work apps. Keep to one on a screen.",
+      "Toy. `success`: something went right. `miss`: not this time. `complete`: a whole thing finished. `end`: stopped early. `shuffle`: cards shuffled twice over.",
+      "Soft. `tap`: a button pressed. `on` and `off`: a switch turned. `copy`: something copied. `send` and `receive`: a message. `notify`: something needs a look. `saved`: saved, or went right. `done`: a long job finished. `undo`: a step taken back. `remove`: something deleted. `warning`: check before going on. `error`: it did not work.",
+      "`configureSounds({ storageKey, defaultOn })` goes once at the top level of a client file the app always loads. The key holds `true` or `false`, so a choice an app already stores that way is kept.",
+      "`hushSounds()` fades out what is sounding. Call it when speech or a recording starts: speech always wins.",
+      "`wakeSounds({ ready: \"shuffle\", busy: 3500 })` goes in the tap when the sound itself comes later.",
+      "`playSound(mySound)` plays a `Sound` the app draws with `mallet`, `felt`, `bubble`, `whistle` and `brush`, or one from `makeShuffle`. Define it outside components: it is kept by identity.",
     ],
   },
   {

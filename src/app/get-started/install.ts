@@ -1,3 +1,5 @@
+import { itemOf } from "@/catalogue/item-files"
+
 // Where the site, and so the registry, is served, and the commands an app
 // runs to add António. Get started, /llms.txt, the .md pages and Copy
 // prompt all read them from here. scripts/registry.mjs reads siteUrl too.
@@ -74,7 +76,7 @@ const newApp = 'npx create-next-app@latest my-app --ts --tailwind --app --src-di
 
 // The registry items a code sample imports, in order.
 function itemsIn(code: string) {
-  return [...new Set([...code.matchAll(/from "@\/components\/ui\/([a-z0-9-]+)"/g)].map((match) => match[1]))]
+  return [...new Set([...code.matchAll(/from "@\/components\/ui\/([a-z0-9-]+)"/g)].map((match) => itemOf(match[1])))]
 }
 
 // A piece's own item: the file named after it, or else the file whose name

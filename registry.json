@@ -2761,6 +2761,33 @@
       ]
     },
     {
+      "name": "sounds",
+      "type": "registry:ui",
+      "title": "Sounds",
+      "description": "Eighteen short sounds drawn in code, a small player for them, and the switch that turns them off.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sounds.ts",
+          "type": "registry:lib",
+          "target": "@ui/sounds.ts"
+        },
+        {
+          "path": "src/components/ui/use-sounds.ts",
+          "type": "registry:hook",
+          "target": "@ui/use-sounds.ts"
+        },
+        {
+          "path": "src/components/ui/sound-toggle.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sound-toggle.tsx"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -4693,6 +4720,7 @@
         "@antonio/sidebar",
         "@antonio/skeleton",
         "@antonio/slider",
+        "@antonio/sounds",
         "@antonio/spinner",
         "@antonio/split-layout",
         "@antonio/stat-card",

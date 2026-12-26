@@ -2,7 +2,8 @@
 // source files and their imports, then writes the built items into
 // public/r, as `shadcn build` does, which the site serves at /r/<name>.json.
 //
-// Every file in src/components/ui is an item, named after its file. Its
+// Every file in src/components/ui is an item, named after its file, but for
+// the pieces of several files in src/catalogue/item-files.ts. Its
 // npm dependencies and registryDependencies come from its imports, so a new
 // piece joins on the next build with nothing to list by hand. The script
 // stops with an error when a file imports something the registry cannot
@@ -29,6 +30,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from "node:path"
 import ts from "typescript"
 
+import { itemFiles, itemOf } from "../src/catalogue/item-files.ts"
+
 const root = join(import.meta.dirname, "..")
 const read = (path) => readFileSync(join(root, path), "utf8")
 const pkg = JSON.parse(read("package.json"))
@@ -48,7 +51,7 @@ const localItems = new Map([
   ["@/hooks/use-mobile", "use-mobile"],
   ["@/lib/utils", "utils"],
 ])
-for (const file of uiFiles) localItems.set(`@/components/ui/${file.replace(/\.tsx?$/, "")}`, file.replace(/\.tsx?$/, ""))
+for (const file of uiFiles) localItems.set(`@/components/ui/${file.replace(/\.tsx?$/, "")}`, itemOf(file.replace(/\.tsx?$/, "")))
 
 const problems = []
 
@@ -120,7 +123,7 @@ function pieceEntries() {
   }
   visit(source)
   return entries.map((entry) => {
-    const imports = [...entry.code.matchAll(/from "@\/components\/ui\/([a-z0-9-]+)"/g)].map((match) => match[1])
+    const imports = [...entry.code.matchAll(/from "@\/components\/ui\/([a-z0-9-]+)"/g)].map((match) => itemOf(match[1]))
     const named = imports.find((item) => item.endsWith(`-${entry.slug}`) || entry.slug.startsWith(`${item}-`))
     return { ...entry, item: imports.includes(entry.slug) ? entry.slug : (named ?? imports[0]) }
   })
@@ -390,16 +393,21 @@ items.push(
 
 for (const file of uiFiles) {
   const name = file.replace(/\.tsx?$/, "")
-  const type = fileType(file)
+  if (itemOf(name) !== name) continue
+  // The item's files: its own, or all of a piece made of several.
+  const own = (itemFiles[name] ?? [name]).map((each) => uiFiles.find((entry) => entry.replace(/\.tsx?$/, "") === each))
+  const type = own.some((each) => each.endsWith(".tsx")) ? "registry:ui" : fileType(file)
+  const needs = own.map((each) => needsOf(`${uiDir}/${each}`, name))
   const piece = pieceFor.get(name)
   items.push({
     name,
     type,
     title: piece?.name ?? name,
     ...(piece ? { description: piece.description } : {}),
-    ...needsOf(`${uiDir}/${file}`, name),
+    dependencies: [...new Set(needs.flatMap((each) => each.dependencies))].sort(),
+    registryDependencies: [...new Set(needs.flatMap((each) => each.registryDependencies))].sort(),
     // Helpers live beside the pieces, where the pieces import them from.
-    files: [{ path: `${uiDir}/${file}`, type, target: `@ui/${file}` }],
+    files: own.map((each) => ({ path: `${uiDir}/${each}`, type: fileType(each), target: `@ui/${each}` })),
   })
 }
 

@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useRef, useState, type ComponentType, type FocusEvent, type ReactNode } from "react"
 import { cn } from "cn"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
-import { AsteriskIcon, WavesIcon, ArrowLeftIcon, BoldIcon, BookOpenIcon, CalendarIcon, ClockIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon, CircleCheckIcon, CircleDashedIcon, CircleDotIcon, CircleUserIcon, CopyIcon, DownloadIcon, FileCodeIcon, FileTextIcon, HomeIcon, InfoIcon, ItalicIcon, LayersIcon, LibraryIcon, MoreHorizontalIcon, PaletteIcon, PencilIcon, PlusIcon, RefreshCwIcon, SchoolIcon, SearchIcon, TagIcon, TrashIcon, TriangleAlertIcon, UserIcon, WalletIcon, XIcon } from "@/components/icons"
+import { AsteriskIcon, WavesIcon, ArrowLeftIcon, BoldIcon, BookOpenIcon, CalendarIcon, ClockIcon, CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon, CircleCheckIcon, CircleDashedIcon, CircleDotIcon, CircleUserIcon, CopyIcon, DownloadIcon, FileCodeIcon, FileTextIcon, HomeIcon, InfoIcon, ItalicIcon, LayersIcon, LibraryIcon, MoreHorizontalIcon, PaletteIcon, PencilIcon, PlayIcon, PlusIcon, RefreshCwIcon, SchoolIcon, SearchIcon, TagIcon, TrashIcon, TriangleAlertIcon, UserIcon, WalletIcon, XIcon } from "@/components/icons"
 import { BookmarkIcon } from "@/components/icons"
 import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon, BoxIcon, FileWarningIcon, UnderlineIcon } from "@/components/site-icons"
 import { Tile, TileIcon } from "@/components/tile"
@@ -52,6 +52,7 @@ import { Combobox, ComboboxInput } from "@/components/ui/combobox"
 import { ConfirmPopover, ConfirmPopoverTrigger } from "@/components/ui/confirm-popover"
 import { CopyButton, Snippet } from "@/components/ui/copy-button"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
+import { SoundToggle } from "@/components/ui/sound-toggle"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { Popover, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from "@/components/ui/popover"
@@ -3204,6 +3205,26 @@ function ThemeToggleMini() {
   )
 }
 
+// Two sounds to play, under the switch that turns them off. Static.
+function SoundsMini() {
+  return (
+    <div className="flex w-72 flex-col rounded-xl border border-border bg-background">
+      <div className="flex h-11 items-center justify-between border-b border-border pr-2 pl-4">
+        <span className="text-sm font-medium">Sounds</span>
+        <SoundToggle />
+      </div>
+      {["success", "miss", "complete"].map((name) => (
+        <div key={name} className="flex h-11 items-center justify-between pr-2 pl-4">
+          <span className="text-sm">{name}</span>
+          <Button variant="ghost" size="icon" aria-label={`Play ${name}`}>
+            <PlayIcon />
+          </Button>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 const portfolioShots = "/blocks/portfolio"
 
 // A project tile: the screen inside its window. Static.
@@ -3280,6 +3301,7 @@ const miniaturesF: Record<string, ComponentType<{ awake: boolean }>> = {
   "split-layout": SplitLayoutMini,
   "document-viewer": DocumentViewerMini,
   "theme-toggle": ThemeToggleMini,
+  sounds: SoundsMini,
   "screen-stage": ScreenStageMini,
   "media-slot": MediaSlotMini,
   "brand-sphere": BrandSphereMini,

@@ -21,7 +21,7 @@
   ],
   "type": "registry:ui",
   "meta": {
-    "release": "6.7.0",
+    "release": "6.8.0",
     "changes": [
       {
         "date": "2026-12-11",
