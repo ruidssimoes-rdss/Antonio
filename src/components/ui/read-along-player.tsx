@@ -2,16 +2,16 @@
 
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
+import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 import { cn } from "cn"
 
-import { ArrowDownIcon, ArrowRightIcon, ArrowUpIcon, BackTenIcon, CheckIcon, ChevronUpIcon, ForwardTenIcon, HeadphonesIcon, PauseIcon, PlayIcon, RefreshCwIcon, RotateCwIcon, TranscriptIcon, XIcon } from "@/components/icons"
+import { ArrowDownIcon, ArrowRightIcon, ArrowUpIcon, BackTenIcon, CheckIcon, ForwardTenIcon, HeadphonesIcon, PauseIcon, PlayIcon, RefreshCwIcon, RotateCwIcon, TranscriptIcon, XIcon } from "@/components/icons"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
+import { Narrator } from "@/components/ui/narrator"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Pulse } from "@/components/ui/pulse"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { Slider } from "@/components/ui/slider"
 import { Spinner } from "@/components/ui/spinner"
 import { useStageTheme, withStageTheme } from "@/components/ui/stage-theme"
 import { Toggle } from "@/components/ui/toggle"
@@ -21,17 +21,21 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 // parts that share one set of values. The app owns the audio: they take
 // values and call handlers.
 // Read Along Start is the teacher's face at the top of the lesson: press it
-// and the voice starts. The face goes in teacher.face (an image, a drawing);
+// and the voice starts. Once the bar is there it leaves, so the teacher is on
+// screen once. The face goes in teacher.face (an image, a drawing);
 // without one it is the first letter of the name.
-// Read Along Player is the bar at the foot, shown once the voice has been
-// started. It follows its own width: on a phone the place in the recording
-// runs along the top, then the part and who reads it, then play in the
-// middle under a thumb; from 672 it is one row. With very large text the
-// tools drop under play. Space plays and pauses and
-// the left and right arrows skip, unless a field or a control has the focus.
+// Read Along Player is one floating object at the foot, shown once the voice
+// has been started. Pass sentences, and its track is a line for each one; pass
+// turns, and each pause to answer in is a dot on it.
+// The teacher's face opens the parts, who reads and, where another button has
+// its place, the speed. In the listening view it has no box of its own.
+// It follows its own width: two rows on a phone, one from 672. The listening
+// view keeps the two rows at every size, so play stands under the Narrator.
+// Space plays and pauses and the left and right arrows skip, unless a field or
+// a control has the focus.
 // Playing, paused and a new part are said to a screen reader.
-// Read Along Listen is for listening without reading: Pulse speaks in the
-// middle of an empty screen, with the same bar at the foot (its children).
+// Read Along Listen is for listening without reading: the Narrator speaks in
+// the middle of an empty screen, with the same bar at the foot (its children).
 
 type ReadAlongStatus = "loading" | "ready" | "playing" | "paused" | "finished" | "failed" | "none"
 type ReadAlongPart = {
@@ -42,6 +46,8 @@ type ReadAlongPart = {
   // False while the part has no recording.
   audio?: boolean
 }
+// A stretch of the recording, in seconds from its start.
+type ReadAlongStretch = { at: number; to: number }
 type ReadAlongTeacher = { id: string; name: string; face?: React.ReactNode }
 
 const time = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`
@@ -119,10 +125,40 @@ function Parts({ parts, part, noVoice, onPartChange }: { parts: ReadAlongPart[];
   )
 }
 
+// The recording as a line: one stretch for each sentence, filled up to the
+// place in it, and a dot for each pause to answer in.
+function Track({ label, position, duration, sentences, turns, disabled, onSeek }: { label: string; position: number; duration: number; sentences?: ReadAlongStretch[]; turns?: ReadAlongStretch[]; disabled: boolean; onSeek?: (seconds: number) => void }) {
+  // Each line runs on to whatever comes next, so only a hair parts them.
+  const starts = [...(sentences ?? []), ...(turns ?? [])].map(({ at }) => at)
+  const lines = sentences?.length ? sentences.map(({ at }, i) => ({ at: i ? at : 0, to: Math.min(duration, ...starts.filter((start) => start > at)) })) : [{ at: 0, to: duration }]
+  const share = (seconds: number) => `${duration ? (Math.min(seconds, duration) / duration) * 100 : 0}%`
+  return (
+    <SliderPrimitive.Root className="group/track min-w-0 flex-1 data-disabled:opacity-50" value={Math.min(position, duration)} max={duration || 1} step={0.1} largeStep={10} disabled={disabled} onValueChange={(value) => onSeek?.(value as number)} thumbAlignment="center">
+      <SliderPrimitive.Control className="relative flex h-11 w-full cursor-pointer touch-none items-center select-none data-disabled:cursor-default">
+        <SliderPrimitive.Track className="relative h-1 w-full">
+          {lines.map(({ at, to }) => (
+            <span key={at} aria-hidden="true" className="absolute inset-y-0 overflow-hidden rounded-full bg-foreground/15" style={{ insetInlineStart: share(at), width: `calc(${share(to - at)} - 2px)` }}>
+              <span className="absolute inset-y-0 start-0 bg-foreground" style={{ width: `${Math.min(1, Math.max(0, (position - at) / (to - at || 1))) * 100}%` }} />
+            </span>
+          ))}
+          {turns?.map(({ at, to }) => (
+            <span key={at} aria-hidden="true" className="absolute top-1/2 size-1.5 -translate-1/2 rounded-full bg-cobalt" style={{ insetInlineStart: share((at + to) / 2) }} />
+          ))}
+          <SliderPrimitive.Thumb
+            getAriaLabel={() => label}
+            getAriaValueText={(_, value) => time(value)}
+            className="size-3 rounded-full bg-foreground outline-none transition-[scale] duration-quick group-hover/track:scale-125 group-data-dragging/track:scale-125 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 motion-reduce:transition-none"
+          />
+        </SliderPrimitive.Track>
+      </SliderPrimitive.Control>
+    </SliderPrimitive.Root>
+  )
+}
+
 // The pill over the bar: back to the voice, or on to the next part.
 function Pill({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) {
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-full mb-3 flex justify-center px-5">
+    <div className="pointer-events-none absolute inset-x-0 bottom-full mb-1 flex justify-center px-5">
       <Button
         variant="outline"
         className="pointer-events-auto h-11 max-w-full animate-in rounded-full border-transparent bg-popover px-4 text-[length:var(--text-touch)] shadow-paper duration-quick fade-in hover:bg-popover motion-reduce:animate-none dark:border-transparent dark:bg-popover dark:hover:bg-popover"
@@ -145,6 +181,8 @@ function ReadAlongPlayer({
   teachers,
   teacher,
   speed = 1,
+  sentences,
+  turns,
   transcript = false,
   away,
   next,
@@ -174,6 +212,10 @@ function ReadAlongPlayer({
   teachers: ReadAlongTeacher[]
   teacher: string
   speed?: number
+  // Where each sentence is said: the track is a line for each.
+  sentences?: ReadAlongStretch[]
+  // The pauses to answer in, marked on the track.
+  turns?: ReadAlongStretch[]
   transcript?: boolean
   // The reader has scrolled off: where the voice is from there (Read Along's onAwayChange).
   away?: "up" | "down"
@@ -207,6 +249,7 @@ function ReadAlongPlayer({
   const message = status === "failed" ? labels.failed : status === "none" ? labels.none : null
   const partName = labels.part.replace("{n}", String(n))
   const round = "size-11 [@media(pointer:fine)]:size-9 [&_svg]:size-6! [@media(pointer:fine)]:[&_svg]:size-5!"
+  const faceLabel = `${partName}, ${reader?.name}`
 
   const Play = { loading: Spinner, ready: PlayIcon, playing: PauseIcon, paused: PlayIcon, finished: RotateCwIcon, failed: RefreshCwIcon, none: PlayIcon }[status]
   const playLabel = { loading: labels.loading, ready: labels.play, playing: labels.pause, paused: labels.play, finished: labels.playAgain, failed: labels.tryAgain, none: labels.play }[status]
@@ -263,6 +306,20 @@ function ReadAlongPlayer({
     </div>
   )
 
+  const speedControl = (
+    <SegmentedControl aria-label={labels.speed} value={String(speed)} onValueChange={(value) => onSpeedChange?.(Number(value))} fullWidth className="h-11">
+      {speeds.map((s) => (
+        <SegmentedControlItem key={s} value={String(s)} className="h-10 px-2 text-[length:var(--text-touch)] tabular-nums">{s}×</SegmentedControlItem>
+      ))}
+    </SegmentedControl>
+  )
+  const partsControl = (
+    <div className="flex min-h-0 flex-col gap-1">
+      <span className="text-sm text-muted-foreground">{labels.parts}</span>
+      <div className="-mx-2 overflow-y-auto">{list}</div>
+    </div>
+  )
+
   return (
     <div
       ref={root}
@@ -271,7 +328,7 @@ function ReadAlongPlayer({
       role="group"
       aria-label={labels.player}
       className={cn(
-        "@container/player fixed inset-x-0 bottom-0 z-20 border-t bg-background pb-(--safe,env(safe-area-inset-bottom)) in-data-[slot=read-along-listen]:static in-data-[slot=read-along-listen]:border-transparent",
+        "@container/player pointer-events-none fixed inset-x-0 bottom-0 z-20 bg-linear-to-t from-background from-40% to-transparent px-2 pt-6 pb-[calc(var(--safe,env(safe-area-inset-bottom))+--spacing(2))] sm:px-6 sm:pb-[calc(var(--safe,env(safe-area-inset-bottom))+--spacing(6))] in-data-[slot=read-along-listen]:static in-data-[slot=read-along-listen]:mx-auto in-data-[slot=read-along-listen]:w-full in-data-[slot=read-along-listen]:max-w-120",
         className
       )}
       {...props}
@@ -289,94 +346,68 @@ function ReadAlongPlayer({
       ) : null}
       <span role="status" className="sr-only">{touched ? [`${partName}, ${title}`, spoken].filter(Boolean).join(". ") : ""}</span>
 
-      <div className="mx-auto grid max-w-280 grid-cols-[1fr_auto_1fr] items-center gap-x-1 px-4 @sm/player:gap-x-2 pt-3 pb-1 @sm/player:px-5 @2xl/player:flex @2xl/player:h-18 @2xl/player:gap-4 @2xl/player:px-6 @2xl/player:py-0">
-        {/* On a phone, under the line: which part, and who reads it. */}
-        <div className="col-span-3 col-start-1 row-start-2 -my-1 justify-self-center @2xl/player:hidden">
-          <Sheet open={open === "sheet"} onOpenChange={(on) => setOpen(on ? "sheet" : undefined)}>
-            <SheetTrigger render={<Button variant="ghost" className="h-11 gap-2 px-2 text-[length:var(--text-touch)] before:hidden" />}>
-              <TeacherFace teacher={reader} className="size-6 text-xs" />
-              <span>{partName} <span className="font-normal text-muted-foreground">{reader?.name}</span></span>
-              <ChevronUpIcon />
-            </SheetTrigger>
-            <SheetContent side="bottom" showCloseButton={false} className="max-h-4/5 gap-5 rounded-t-2xl px-4 pt-5 pb-[calc(var(--safe,env(safe-area-inset-bottom))+--spacing(2))]">
-              <SheetTitle className="sr-only">{labels.partsAndTeacher}</SheetTitle>
-              {teacherControl}
-              <div className="flex min-h-0 flex-col gap-1">
-                <span className="text-sm text-muted-foreground">{labels.parts}</span>
-                <div className="-mx-2 overflow-y-auto">{list}</div>
-              </div>
-            </SheetContent>
-          </Sheet>
-        </div>
-        <div className="hidden @2xl/player:block">
-          <Popover open={open === "parts"} onOpenChange={(on) => setOpen(on ? "parts" : undefined)}>
-            <PopoverTrigger render={<Button variant="ghost" className="-ms-2 h-11 w-24 justify-start gap-1.5 px-2 @5xl/player:w-50 pointer-coarse:text-[length:var(--text-touch)] [@media(pointer:fine)]:h-9" />}>
-              {partName}
-              <span className="hidden min-w-0 truncate font-normal text-muted-foreground @5xl/player:inline">{title}</span>
-              <ChevronUpIcon />
-            </PopoverTrigger>
-            <PopoverContent side="top" align="start" sideOffset={16} className="w-80 p-1">{list}</PopoverContent>
-          </Popover>
-        </div>
-
-        <div className="col-span-3 row-start-3 flex items-center gap-2 justify-self-center @xs/player:col-span-1 @xs/player:col-start-2">
-          <Tip label={labels.backTen}><Button variant="ghost" size="icon" className={cn("rounded-full before:hidden", round)} aria-label={labels.backTen} disabled={dead} onClick={() => onSkip?.(-10)}><BackTenIcon /></Button></Tip>
-          <Button data-slot="read-along-play" size="icon" className="size-14 rounded-full @2xl/player:size-12 [&_svg]:size-6!" aria-label={playLabel} disabled={status === "none"} aria-disabled={status === "loading" || undefined} onClick={status === "loading" ? undefined : playing ? onPause : onPlay}><Play {...(solid ? { fill: "currentColor" } : {})} /></Button>
-          <Tip label={labels.forwardTen}><Button variant="ghost" size="icon" className={cn("rounded-full before:hidden", round)} aria-label={labels.forwardTen} disabled={dead} onClick={() => onSkip?.(10)}><ForwardTenIcon /></Button></Tip>
-        </div>
-
-        {/* On a phone the times drop to the ends of the row below. */}
-        <div className="relative col-span-3 row-start-1 flex h-6 min-w-0 flex-1 items-center gap-2 text-sm text-muted-foreground tabular-nums">
+      <div className="pointer-events-auto mx-auto flex max-w-200 flex-wrap items-center rounded-3xl bg-popover px-4 pt-1 pb-3 text-popover-foreground shadow-paper @2xl/player:h-16 @2xl/player:flex-nowrap @2xl/player:gap-4 @2xl/player:rounded-full @2xl/player:px-3 @2xl/player:py-0 in-data-[slot=read-along-listen]:bg-transparent in-data-[slot=read-along-listen]:shadow-none">
+        <div className="flex min-h-11 w-full min-w-0 items-center gap-3 text-sm text-muted-foreground tabular-nums @2xl/player:order-2 @2xl/player:w-auto @2xl/player:flex-1">
           {message ? (
             <span className="w-full text-center text-foreground @2xl/player:text-start pointer-coarse:text-[length:var(--text-touch)]">{message}</span>
           ) : (
             <>
-              <span className="absolute start-0 top-8 min-w-8 @2xl/player:static">{status === "loading" ? time(0) : time(position)}</span>
-              <Slider
-                aria-label={labels.place}
-                value={status === "loading" ? 0 : Math.min(position, duration)}
-                max={duration || 1}
-                format={time}
-                showValue={false}
-                disabled={dead}
-                onValueChange={(value) => onSeek?.(value as number)}
-                className="min-w-0 flex-1 pt-0! [&_[data-slot=slider-ruler]]:hidden [&>div>div]:mb-0!"
-              />
-              <span className="absolute end-0 top-8 min-w-8 text-end @2xl/player:static">{status === "loading" ? "" : time(duration)}</span>
+              <span className="min-w-8">{status === "loading" ? time(0) : time(position)}</span>
+              <Track label={labels.place} position={status === "loading" ? 0 : position} duration={duration} sentences={sentences} turns={turns} disabled={dead} onSeek={onSeek} />
+              <span className="min-w-8 text-end">{status === "loading" ? "" : time(duration)}</span>
             </>
           )}
         </div>
 
-        {teachers.length > 1 && (
-          <div className="hidden @2xl/player:block">
-            <Popover>
-              <PopoverTrigger render={<Button variant="ghost" className="h-11 gap-2 px-2 pointer-coarse:text-[length:var(--text-touch)] [@media(pointer:fine)]:h-9" aria-label={`${labels.teacher}, ${reader?.name}`} />}>
-                <TeacherFace teacher={reader} className="size-6 text-xs" />
-                {reader?.name}
-                <ChevronUpIcon />
-              </PopoverTrigger>
-              <PopoverContent side="top" align="end" sideOffset={16} className="p-4">{teacherControl}</PopoverContent>
-            </Popover>
-          </div>
-        )}
-        <div className="col-start-3 row-start-4 -me-2 @xs/player:row-start-3 justify-self-end @2xl/player:me-0">
-          <Popover>
-            <PopoverTrigger render={<Button variant="ghost" className="h-11 min-w-11 px-2 text-[length:var(--text-touch)] tabular-nums before:hidden [@media(pointer:fine)]:h-9 [@media(pointer:fine)]:text-sm" aria-label={`${labels.speed}, ${speed}×`} />}>{speed}×</PopoverTrigger>
-            <PopoverContent side="top" align="end" sideOffset={16} className="p-2">
-              <SegmentedControl aria-label={labels.speed} value={String(speed)} onValueChange={(value) => onSpeedChange?.(Number(value))} fullWidth className="h-11">
-                {speeds.map((s) => (
-                  <SegmentedControlItem key={s} value={String(s)} className="h-10 px-2 text-[length:var(--text-touch)] tabular-nums">{s}×</SegmentedControlItem>
-                ))}
-              </SegmentedControl>
+        {/* The teacher's face: which part, and who reads it. */}
+        <div className="flex flex-1 justify-start @2xl/player:order-3 @2xl/player:flex-none">
+          <Sheet open={open === "sheet"} onOpenChange={(on) => setOpen(on ? "sheet" : undefined)}>
+            <SheetTrigger render={<Button variant="ghost" size="icon" className="-ms-2 size-11 rounded-full before:hidden hover:bg-popover-accent md:hidden" aria-label={faceLabel} />}><TeacherFace teacher={reader} className="size-7 text-xs" /></SheetTrigger>
+            <SheetContent side="bottom" showCloseButton={false} className="max-h-4/5 gap-5 rounded-t-2xl px-4 pt-5 pb-[calc(var(--safe,env(safe-area-inset-bottom))+--spacing(2))]">
+              <SheetTitle className="sr-only">{labels.partsAndTeacher}</SheetTitle>
+              {teacherControl}
+              {onListen && (
+                <div className="flex flex-col gap-2">
+                  <span className="text-sm text-muted-foreground">{labels.speed}</span>
+                  {speedControl}
+                </div>
+              )}
+              {partsControl}
+            </SheetContent>
+          </Sheet>
+          <Popover open={open === "parts"} onOpenChange={(on) => setOpen(on ? "parts" : undefined)}>
+            <Tip label={faceLabel}><PopoverTrigger render={<Button variant="ghost" size="icon" className="hidden size-11 rounded-full hover:bg-popover-accent @max-2xl/player:-ms-2 md:inline-flex @2xl/player:[@media(pointer:fine)]:size-9" aria-label={faceLabel} />}><TeacherFace teacher={reader} className="size-7 text-xs" /></PopoverTrigger></Tip>
+            <PopoverContent side="top" align="end" sideOffset={20} className="flex w-80 flex-col gap-4 p-4">
+              {teacherControl}
+              {onListen && (
+                <div className="flex flex-col gap-2">
+                  <span className="text-sm text-muted-foreground">{labels.speed}</span>
+                  {speedControl}
+                </div>
+              )}
+              {partsControl}
             </PopoverContent>
           </Popover>
         </div>
-        <div className="col-start-1 row-start-4 -ms-2 @xs/player:row-start-3 flex justify-self-start @2xl/player:ms-0 @2xl/player:gap-1">
+
+        <div className="flex items-center @sm/player:gap-2 @2xl/player:order-1 @2xl/player:gap-1">
+          <Tip label={labels.backTen}><Button variant="ghost" size="icon" className={cn("rounded-full before:hidden hover:bg-popover-accent", round)} aria-label={labels.backTen} disabled={dead} onClick={() => onSkip?.(-10)}><BackTenIcon /></Button></Tip>
+          <Button data-slot="read-along-play" size="icon" className="size-14 rounded-full @2xl/player:size-11 [&_svg]:size-6! @2xl/player:[&_svg]:size-5!" aria-label={playLabel} disabled={status === "none"} aria-disabled={status === "loading" || undefined} onClick={status === "loading" ? undefined : playing ? onPause : onPlay}><Play {...(solid ? { fill: "currentColor" } : {})} /></Button>
+          <Tip label={labels.forwardTen}><Button variant="ghost" size="icon" className={cn("rounded-full before:hidden hover:bg-popover-accent", round)} aria-label={labels.forwardTen} disabled={dead} onClick={() => onSkip?.(10)}><ForwardTenIcon /></Button></Tip>
+        </div>
+
+        {/* One more: the transcript and the listening view, or the speed. */}
+        <div className="flex flex-1 justify-end @max-2xl/player:*:last:-me-2 @2xl/player:order-4 @2xl/player:-ms-3 @2xl/player:flex-none">
           {onTranscriptChange && (
-            <Tip label={labels.transcript}><Toggle className={cn("p-0 text-foreground before:hidden", round)} aria-label={labels.transcript} pressed={transcript} disabled={status === "none" || status === "failed"} onPressedChange={onTranscriptChange}><TranscriptIcon /></Toggle></Tip>
+            <Tip label={labels.transcript}><Toggle className={cn("rounded-full p-0 text-foreground before:hidden", round)} aria-label={labels.transcript} pressed={transcript} disabled={status === "none" || status === "failed"} onPressedChange={onTranscriptChange}><TranscriptIcon /></Toggle></Tip>
           )}
-          {onListen && (
-            <Tip label={labels.listen}><Button variant="ghost" size="icon" className={cn("before:hidden", round)} aria-label={labels.listen} disabled={status === "none" || status === "failed"} onClick={onListen}><HeadphonesIcon /></Button></Tip>
+          {onListen ? (
+            <Tip label={labels.listen}><Button variant="ghost" size="icon" className={cn("rounded-full before:hidden hover:bg-popover-accent", round)} aria-label={labels.listen} disabled={status === "none" || status === "failed"} onClick={onListen}><HeadphonesIcon /></Button></Tip>
+          ) : (
+            <Popover>
+              <PopoverTrigger render={<Button variant="ghost" className="h-11 min-w-11 rounded-full px-2 @max-2xl/player:justify-end text-[length:var(--text-touch)] tabular-nums before:hidden hover:bg-popover-accent [@media(pointer:fine)]:h-9 [@media(pointer:fine)]:text-sm" aria-label={`${labels.speed}, ${speed}×`} />}>{speed}×</PopoverTrigger>
+              <PopoverContent side="top" align="end" sideOffset={20} className="p-2">{speedControl}</PopoverContent>
+            </Popover>
           )}
         </div>
       </div>
@@ -399,7 +430,7 @@ function ReadAlongStart({
   // How long it is: "6 min".
   note?: React.ReactNode
   status?: ReadAlongStatus
-  // The bar is on screen, and has the filled play button.
+  // The bar is on screen: this leaves, and the bar has the face and the focus.
   started?: boolean
   onPlay?: () => void
   onPause?: () => void
@@ -409,19 +440,30 @@ function ReadAlongStart({
   const playing = status === "playing"
   const loading = status === "loading"
   const name = labels.start.replace("{name}", teacher.name)
+  const pressed = React.useRef(false)
+  React.useEffect(() => {
+    if (started && pressed.current) document.querySelector<HTMLElement>("[data-slot=read-along-play]")?.focus({ preventScroll: true })
+    pressed.current = false
+  }, [started])
+  if (started) return null
   return (
     <button
       type="button"
       data-slot="read-along-start"
       data-status={status}
       aria-disabled={loading || undefined}
-      onClick={loading ? undefined : playing ? onPause : onPlay}
+      onClick={() => {
+        if (loading) return
+        pressed.current = true
+        if (playing) onPause?.()
+        else onPlay?.()
+      }}
       className={cn("group/start -m-2 flex w-fit max-w-full items-center gap-4 rounded-full p-2 pe-6 text-start outline-none focus-visible:ring-3 focus-visible:ring-ring/50", className)}
       {...props}
     >
       <span className="relative shrink-0">
         <TeacherFace teacher={teacher} className="size-16 text-[length:var(--text-section)]" />
-        <span className={cn("absolute -right-1 -bottom-1 flex size-7 items-center justify-center rounded-full ring-2 ring-background transition-colors duration-quick motion-reduce:transition-none", started ? "bg-secondary text-secondary-foreground group-hover/start:bg-secondary-hover" : "bg-primary text-primary-foreground group-hover/start:bg-primary-hover")}>
+        <span className="absolute -right-1 -bottom-1 flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground ring-2 ring-background transition-colors duration-quick group-hover/start:bg-primary-hover motion-reduce:transition-none">
           {loading ? <Spinner className="size-4" /> : playing ? <PauseIcon fill="currentColor" className="size-4" /> : <PlayIcon fill="currentColor" className="size-4" />}
         </span>
       </span>
@@ -452,10 +494,11 @@ function ReadAlongListen({
   teacher: ReadAlongTeacher
   // The part being read.
   title: React.ReactNode
-  // Your Turn, while it counts: the orb listens.
+  // Your Turn, while it counts: the Narrator waits.
   turn?: React.ReactNode
-  // How loud the voice is, 0 to 1. Left out, the orb keeps its own cadence.
-  level?: number
+  // How loud the voice is, 0 to 1, or a function that says so. Left out, the
+  // Narrator keeps a cadence of its own.
+  level?: number | (() => number)
   // Where it mounts: a box with a transform keeps it inside.
   container?: DialogPrimitive.Portal.Props["container"]
   labels?: ReadAlongLabels
@@ -466,7 +509,7 @@ function ReadAlongListen({
   const labels = { ...readAlongLabels, ...labelsProp }
   const stage = useStageTheme()
   const popup = React.useRef<HTMLDivElement>(null)
-  const state = status === "failed" ? "error" : status === "loading" ? "thinking" : status !== "playing" ? "idle" : turn ? "listening" : "speaking"
+  const state = status !== "playing" ? "quiet" : turn ? "waiting" : "speaking"
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal container={container} className={withStageTheme(stage, undefined)}>
@@ -479,13 +522,13 @@ function ReadAlongListen({
           <div className="flex justify-end p-3 md:p-4">
             <DialogPrimitive.Close render={<Button variant="ghost" size="icon" className="size-11 rounded-full before:hidden [&_svg]:size-5!" aria-label={labels.close} />}><XIcon /></DialogPrimitive.Close>
           </div>
-          <div className="flex min-h-0 flex-1 flex-col items-center gap-8 overflow-y-auto px-5 *:shrink-0 before:flex-1 after:flex-1">
-            <div aria-hidden="true"><Pulse size={256} state={state} level={level} /></div>
-            <div className="flex flex-col items-center gap-2 text-center">
+          <div className="flex min-h-0 flex-1 flex-col items-center gap-8 overflow-y-auto px-5 *:shrink-0 before:flex-1 before:basis-10 after:flex-1">
+            <Narrator state={state} level={level} />
+            <div className="text-center">
               <DialogPrimitive.Title className="text-[length:var(--text-heading)] leading-(--text-heading--line-height) tracking-(--text-heading--letter-spacing) font-medium">{title}</DialogPrimitive.Title>
-              <span className="flex items-center gap-2 text-[length:var(--text-copy)] leading-6 text-muted-foreground"><TeacherFace teacher={teacher} className="size-6 text-xs" />{teacher.name}</span>
+              <span className="sr-only">{teacher.name}</span>
             </div>
-            {/* Its height is kept, so the orb does not move when it comes. */}
+            {/* Its height is kept, so the Narrator does not move when it comes. */}
             <div className="flex min-h-19 w-full max-w-120 flex-col">{turn}</div>
           </div>
           {children}
@@ -495,4 +538,4 @@ function ReadAlongListen({
   )
 }
 
-export { ReadAlongPlayer, ReadAlongStart, ReadAlongListen, readAlongLabels, type ReadAlongStatus, type ReadAlongPart, type ReadAlongTeacher }
+export { ReadAlongPlayer, ReadAlongStart, ReadAlongListen, readAlongLabels, type ReadAlongStatus, type ReadAlongPart, type ReadAlongTeacher, type ReadAlongStretch }

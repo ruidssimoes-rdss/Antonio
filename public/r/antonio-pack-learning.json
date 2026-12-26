@@ -16,6 +16,7 @@
     "@antonio/forms-table",
     "@antonio/intro-card",
     "@antonio/listen-player",
+    "@antonio/narrator",
     "@antonio/note",
     "@antonio/practice",
     "@antonio/question",

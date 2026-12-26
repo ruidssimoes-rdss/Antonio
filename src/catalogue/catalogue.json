@@ -6383,8 +6383,7 @@
     }
    ],
    "usedBy": [
-    "portfolio/home",
-    "site/library"
+    "portfolio/home"
    ],
    "requiresTokens": [
     "--orb-1",
@@ -7442,15 +7441,9 @@
      "slug": "orb"
     }
    ],
-   "usedIn": [
-    {
-     "kind": "piece",
-     "slug": "read-along-player"
-    }
-   ],
+   "usedIn": [],
    "usedBy": [
-    "portfolio/home",
-    "site/library"
+    "portfolio/home"
    ],
    "requiresTokens": [
     "--destructive"
@@ -7890,7 +7883,6 @@
     "site/blocks/compose",
     "site/canvas",
     "site/canvas/frame",
-    "site/library",
     "site/motion",
     "site/patterns/document-check",
     "site/patterns/error",
@@ -8730,16 +8722,11 @@
    ],
    "usedIn": [
     {
-     "kind": "piece",
-     "slug": "read-along-player"
-    },
-    {
      "kind": "block",
      "slug": "right-panels"
     }
    ],
    "usedBy": [
-    "site/library",
     "site/motion"
    ],
    "requiresTokens": [
@@ -11588,7 +11575,7 @@
    "pairsWith": [
     "read-along",
     "your-turn",
-    "pulse"
+    "narrator"
    ],
    "composedOf": [
     {
@@ -11601,11 +11588,11 @@
     },
     {
      "kind": "piece",
-     "slug": "popover"
+     "slug": "narrator"
     },
     {
      "kind": "piece",
-     "slug": "pulse"
+     "slug": "popover"
     },
     {
      "kind": "piece",
@@ -11614,10 +11601,6 @@
     {
      "kind": "piece",
      "slug": "sheet"
-    },
-    {
-     "kind": "piece",
-     "slug": "slider"
     },
     {
      "kind": "piece",
@@ -11650,7 +11633,7 @@
     "--text-section",
     "--text-touch"
    ],
-   "size": 7123,
+   "size": 7977,
    "synonyms": [
     "audio player",
     "audiobook",
@@ -11666,10 +11649,81 @@
    ],
    "notFor": [],
    "a11y": "A named group; every control is labelled and at least 44 under a finger. Space plays and pauses and left and right skip, unless a field or a control has the focus. Playing, paused and a new part are announced. Listen is a dialog: focus starts on play and Escape goes back.",
-   "since": "6.7.0",
+   "since": "6.7.0"
+  },
+  {
+   "kind": "piece",
+   "slug": "narrator",
+   "name": "Narrator",
+   "line": "A voice that reads for a long time: a round bubble of soft colour, with the words passing through it.",
+   "short": "A voice that reads aloud",
+   "path": "/library/narrator",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "learning",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/narrator.tsx"
+   ],
+   "alternativeTo": [
+    "pulse",
+    "orb"
+   ],
+   "pairsWith": [
+    "read-along-player",
+    "your-turn"
+   ],
+   "composedOf": [],
+   "usedIn": [
+    {
+     "kind": "piece",
+     "slug": "read-along-player"
+    },
+    {
+     "kind": "block",
+     "slug": "read-along-lesson"
+    }
+   ],
+   "usedBy": [
+    "site/library"
+   ],
+   "requiresTokens": [
+    "--background",
+    "--orb-1",
+    "--orb-2",
+    "--orb-mode"
+   ],
+   "size": 8242,
+   "synonyms": [
+    "voice bubble",
+    "voice orb",
+    "audiobook",
+    "visualiser",
+    "sound wave"
+   ],
+   "intents": [
+    "show a voice reading a long text aloud",
+    "round bubble of soft blue that moves with the voice",
+    "something calm to look at while an audiobook plays"
+   ],
+   "notFor": [
+    {
+     "when": "an assistant is doing the talking",
+     "signals": [
+      "assistant",
+      "agent",
+      "thinking"
+     ],
+     "use": "pulse"
+    }
+   ],
+   "a11y": "Hidden from a screen reader: the player beside it says what plays, waits or stops. Reduced motion draws one still frame for each state.",
+   "since": "6.9.0",
    "added": {
     "date": "2026-12-26",
-    "release": "6.7.0"
+    "release": "6.9.0"
    }
   },
   {
@@ -14791,6 +14845,10 @@
     },
     {
      "kind": "piece",
+     "slug": "narrator"
+    },
+    {
+     "kind": "piece",
      "slug": "note"
     },
     {
@@ -14836,11 +14894,7 @@
    ],
    "notFor": [],
    "a11y": "One main heading. The lesson reads the same with the voice off; the bar joins the page only once the voice is started.",
-   "since": "6.7.0",
-   "added": {
-    "date": "2026-12-26",
-    "release": "6.7.0"
-   }
+   "since": "6.7.0"
   },
   {
    "kind": "block",
@@ -16516,6 +16570,51 @@
       "long",
       "skip",
       "transcript"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Round moving things",
+   "words": [
+    "orb",
+    "sphere",
+    "blob",
+    "bubble that moves",
+    "voice visualiser",
+    "voice orb"
+   ],
+   "members": [
+    {
+     "use": "piece/orb",
+     "when": "Decoration for a hero or an empty space. It says nothing.",
+     "signals": [
+      "hero",
+      "background",
+      "decoration"
+     ]
+    },
+    {
+     "use": "piece/pulse",
+     "when": "What an assistant is doing right now.",
+     "signals": [
+      "assistant",
+      "agent",
+      "thinking",
+      "listening",
+      "ai"
+     ]
+    },
+    {
+     "use": "piece/narrator",
+     "when": "A voice that reads a long text aloud.",
+     "signals": [
+      "voice",
+      "audiobook",
+      "reading",
+      "lesson",
+      "read aloud",
+      "narration"
      ]
     }
    ]

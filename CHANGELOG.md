@@ -15,9 +15,22 @@ What changed in António, one entry per release, newest first. Small fixes and c
 - **Invoices**: the screen to write an invoice, send it and get it paid, with what is to come in and what is late at the top. A payment, a reminder and a send can each be undone.
 - **Invoice page**: what a customer opens from the email. Paper on a computer, the phone's page on a phone.
 
-### Changed
+### Updated
 
 - **App Shell**: `phoneLayout.footer` pins a figure and its button at the foot of a phone page, and `phoneLayout.back` puts Back before the page's name.
+
+## 6.9.0
+
+26 December 2026
+
+### New
+
+- **Narrator**: a voice that reads for a long time, as a round bubble of soft colour. Each word enters on the left and passes through, and a phrase lifts the deep colour. States `speaking`, `waiting` and `quiet`; tones `cobalt`, `ink`, `sea` and `dusk`. `level` takes a number or a function, and `voiceLevels` reads one from a recording.
+
+### Updated
+
+- **Read-along Player**: a new, calmer bar. It floats over the lesson, the track is a line for each sentence with a dot for each pause to answer in (new props `sentences` and `turns`), and the teacher's face opens the parts, who reads and the speed. The view for just listening shows the Narrator in place of Pulse, with play under it at every size, and its `level` can be a function.
+- **Read Along Start**: leaves once the bar is on screen (`started`), so the teacher shows once.
 
 ## 6.8.0
 

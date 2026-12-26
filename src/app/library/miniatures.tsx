@@ -27,6 +27,7 @@ import { Label } from "@/components/ui/label"
 import { Slider } from "@/components/ui/slider"
 import { Spinner } from "@/components/ui/spinner"
 import { Orb } from "@/components/ui/orb"
+import { Narrator } from "@/components/ui/narrator"
 import { Pulse } from "@/components/ui/pulse"
 import { Switch } from "@/components/ui/switch"
 import { useReducedMotion } from "@/components/ui/use-reduced-motion"
@@ -355,6 +356,11 @@ function OrbMini({ awake }: MiniatureProps) {
 // At rest it holds still, ready; awake, it thinks.
 function PulseMini({ awake }: MiniatureProps) {
   return <Pulse state={awake ? "thinking" : "idle"} size={112} paused={!awake} />
+}
+
+// At rest it holds still; awake, it reads.
+function NarratorMini({ awake }: MiniatureProps) {
+  return <Narrator size={128} paused={!awake} />
 }
 
 // Still at rest; awake, it drifts.
@@ -3380,6 +3386,7 @@ const miniatures: Record<string, Miniature> = {
   dialog: DialogMini,
   menu: MenuMini,
   slider: SliderMini,
+  narrator: NarratorMini,
   orb: OrbMini,
   pulse: PulseMini,
   "glass-mark": GlassMarkMini,

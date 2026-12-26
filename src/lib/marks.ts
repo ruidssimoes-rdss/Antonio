@@ -240,6 +240,10 @@ const schoolDay = (kind: MarkKind, pages: string[]): Mark[] =>
 const readAloud = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-26", release: "6.7.0" }))
 
+// 6.9.0, 26 Dec 2026: a voice for long listening.
+const narrated = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-26", release: "6.9.0" }))
+
 // 6.8.0, 26 Dec 2026: short interface sounds.
 const interfaceSounds = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-26", release: "6.8.0" }))
@@ -440,10 +444,13 @@ const marks: Mark[] = [
   ...schoolDay("new", ["library/inbox", "library/schedule", "blocks/messages", "blocks/week"]),
   ...schoolDay("updated", ["library/diff", "library/notification-inbox", "library/chart", "library/inline-edit", "library/select", "library/app-shell", "library/data-table", "library/item", "library/card", "combinations/chart-card", "blocks/starter-overview", "blocks/starter-list", "blocks/starter-detail", "blocks/agent-approval", "blocks/starter-settings", "blocks/editorial-page"]),
   // 6.7.0: a lesson that is read aloud, and rows that can be marked.
-  ...readAloud("new", ["library/read-along-player", "library/read-along", "library/your-turn", "blocks/read-along-lesson"]),
+  ...readAloud("new", ["library/read-along", "library/your-turn"]),
   ...readAloud("updated", ["library/word-list"]),
   // 6.8.0: short interface sounds.
   ...interfaceSounds("new", ["library/sounds"]),
+  // 6.9.0: the Narrator, in the view for just listening, and a calmer bar.
+  ...narrated("new", ["library/narrator"]),
+  ...narrated("updated", ["library/read-along-player", "blocks/read-along-lesson"]),
   // 6.10.0: the invoicing pieces and screens, and a phone's foot and Back.
   ...invoicing("new", ["library/invoice", "library/invoice-lines", "library/paper", "library/totals", "blocks/invoices", "blocks/invoice-page"]),
   ...invoicing("updated", ["library/app-shell"]),

@@ -41,7 +41,7 @@
       {
         "date": "2026-12-26",
         "version": "6.10.0",
-        "kind": "Changed",
+        "kind": "Updated",
         "text": "`phoneLayout.footer` pins a figure and its button at the foot of a phone page, and `phoneLayout.back` puts Back before the page's name."
       },
       {

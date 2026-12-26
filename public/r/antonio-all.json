@@ -82,6 +82,7 @@
     "@antonio/message",
     "@antonio/message-scroller",
     "@antonio/meter",
+    "@antonio/narrator",
     "@antonio/nav-item",
     "@antonio/navigation-menu",
     "@antonio/note",

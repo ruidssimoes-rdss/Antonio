@@ -3697,6 +3697,19 @@
       "warning"
     ]
   },
+  "narrator.tsx": {
+    "Narrator": [
+      "level",
+      "paused",
+      "size",
+      "state",
+      "tone"
+    ],
+    "NarratorProps": null,
+    "NarratorState": null,
+    "NarratorTone": null,
+    "voiceLevels": null
+  },
   "native-select.tsx": {
     "NativeSelect": [
       "size"
@@ -4392,11 +4405,13 @@
       "part",
       "parts",
       "position",
+      "sentences",
       "speed",
       "status",
       "teacher",
       "teachers",
-      "transcript"
+      "transcript",
+      "turns"
     ],
     "ReadAlongStart": [
       "labels",
@@ -4408,6 +4423,7 @@
       "teacher"
     ],
     "ReadAlongStatus": null,
+    "ReadAlongStretch": null,
     "ReadAlongTeacher": null
   },
   "read-along.tsx": {

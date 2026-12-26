@@ -1265,6 +1265,13 @@
   --orb-3: #b8603a;
 }
 
+/* The Narrator's own tone, and its default: the kit's two blues. */
+[data-orb-tone="cobalt"] {
+  --orb-1: var(--cobalt);
+  --orb-2: var(--info);
+  --orb-3: var(--cobalt);
+}
+
 .dark [data-orb-tone="sea"] {
   --orb-1: #5fb8ac;
   --orb-2: #7a9fd6;

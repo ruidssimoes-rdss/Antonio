@@ -107,6 +107,7 @@ import {
   MediaSlotIcon,
   MegaphoneIcon,
   ModalIcon,
+  NarratorIcon,
   NavigationMenuIcon,
   NumberFieldIcon,
   NumberFormatIcon,
@@ -260,6 +261,7 @@ import { SidebarDemo } from "./demos/sidebar"
 import { SkeletonDemo } from "./demos/skeleton"
 import { SliderDemo } from "./demos/slider"
 import { OrbDemo } from "./demos/orb"
+import { NarratorDemo } from "./demos/narrator"
 import { PulseDemo } from "./demos/pulse"
 import { SpinnerDemo } from "./demos/spinner"
 import { StatCardDemo } from "./demos/stat-card"
@@ -2870,6 +2872,8 @@ import { ReadAlongPlayer, ReadAlongStart } from "@/components/ui/read-along-play
   status={status}
   position={position}
   duration={92}
+  sentences={sentences}
+  turns={turns}
   parts={parts}
   part="waves"
   teachers={teachers}
@@ -2881,10 +2885,36 @@ import { ReadAlongPlayer, ReadAlongStart } from "@/components/ui/read-along-play
 />`,
     use: [
       "The app owns the audio. Pass status, position and duration, and answer onPlay, onPause, onSeek and onSkip.",
+      "Pass sentences and turns, each { at, to } in seconds, and the track is a line for each sentence and a dot for each pause to answer in.",
       "Show the bar once the voice has been started, and leave 240 free under the page for it.",
-      "ReadAlongListen takes the same bar as its children. Pass Your Turn as turn while it counts, and the orb listens.",
+      "ReadAlongListen takes the same bar as its children. Pass Your Turn as turn while it counts, and the Narrator waits. Pass level from voiceLevels, and it moves with the real voice.",
       "A part without a recording has audio false; pass status none while it is open.",
       "For one short clip, use Listen Player.",
+    ],
+  },
+  {
+    slug: "narrator",
+    name: "Narrator",
+    group: "Data and Display",
+    icon: NarratorIcon,
+    description: "A voice that reads for a long time: a round bubble of soft colour, with the words passing through it.",
+    Demo: NarratorDemo,
+    code: `import { Narrator, voiceLevels } from "@/components/ui/narrator"
+
+// Once for each recording.
+const levels = await voiceLevels("/audio/the-tide.mp3")
+
+<Narrator
+  state={playing ? "speaking" : "quiet"}
+  level={() => levels(audio.currentTime)}
+/>`,
+    use: [
+      "For a lesson, a book or an article read aloud. For what an assistant is doing, use Pulse.",
+      "State is speaking, waiting while the listener answers, or quiet when nothing plays.",
+      "Pass level as a function and nothing renders while the voice runs. Without level it keeps a made up cadence.",
+      "voiceLevels fetches the file, so a recording on another domain has to allow it.",
+      "Tones: cobalt, ink, sea and dusk. For a brand, set --orb-1 and --orb-2 on it or above it.",
+      "One to a screen. It goes with a player that says in words what plays.",
     ],
   },
   {

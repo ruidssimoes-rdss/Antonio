@@ -8,6 +8,7 @@ import { Note } from "@/components/ui/note"
 import { PageSections } from "@/components/ui/page-column"
 import { Prose } from "@/components/ui/prose"
 import { ReadAlong, ReadAlongTranscript, type ReadAlongAway } from "@/components/ui/read-along"
+import { voiceLevels } from "@/components/ui/narrator"
 import { ReadAlongListen, ReadAlongPlayer, ReadAlongStart, type ReadAlongPart, type ReadAlongStatus } from "@/components/ui/read-along-player"
 import { ReaderSection } from "@/components/ui/reader"
 import { Text } from "@/components/ui/text"
@@ -148,13 +149,25 @@ const partOf = (clip: string) => Object.keys(recordings).find((part) => recordin
 
 type Place = { part: string; teacher: string; position: number }
 
-function useVoice(from: Place, started: boolean) {
+function useVoice(from: Place, started: boolean, listening: boolean) {
   const audio = React.useRef<HTMLAudioElement>(null)
   const [place, setPlace] = React.useState(from)
   const [status, setStatus] = React.useState<ReadAlongStatus>(started ? "paused" : "ready")
   const [speed, setSpeed] = React.useState(1)
 
   React.useEffect(() => () => audio.current?.pause(), [])
+
+  // How loud this recording is, for the view for just listening. While it is
+  // not there the Narrator keeps a cadence of its own.
+  const { part, teacher } = place
+  const [loudness, setLoudness] = React.useState<{ of: string; at: (seconds: number) => number }>()
+  const of = `/blocks/read-along/${part}-${teacher}.mp3`
+  React.useEffect(() => {
+    if (!listening || !recordings[part]) return
+    const stop = new AbortController()
+    voiceLevels(of, stop.signal).then((at) => { if (!stop.signal.aborted) setLoudness({ of, at }) }, () => {})
+    return () => stop.abort()
+  }, [listening, part, of])
 
   // The place in the recording, ten times a second while it plays.
   React.useEffect(() => {
@@ -201,6 +214,7 @@ function useVoice(from: Place, started: boolean) {
     ...place,
     status,
     speed,
+    level: loudness?.of === of ? () => loudness.at(audio.current?.currentTime ?? 0) : undefined,
     go,
     pause: () => audio.current?.pause(),
     setSpeed: (rate: number) => {
@@ -213,9 +227,9 @@ function useVoice(from: Place, started: boolean) {
 function Lesson({ state }: { state: string }) {
   // Every state but the first is a lesson that was left halfway through.
   const [started, setStarted] = React.useState(state !== "start")
-  const voice = useVoice({ part: "tide", teacher: "marta", position: state === "start" ? 0 : state === "turn" ? recordings.tide.marta.cues[7].at + 1.4 : recordings.tide.marta.cues[3].words![1] + 0.1 }, started)
-  const [transcript, setTranscript] = React.useState(state === "transcript")
   const [listening, setListening] = React.useState(state === "listening")
+  const voice = useVoice({ part: "tide", teacher: "marta", position: state === "start" ? 0 : state === "turn" ? recordings.tide.marta.cues[7].at + 1.4 : recordings.tide.marta.cues[3].words![1] + 0.1 }, started, listening)
+  const [transcript, setTranscript] = React.useState(state === "transcript")
   const [following, setFollowing] = React.useState(false)
   const [away, setAway] = React.useState<ReadAlongAway>()
   // Answers a reader asked to see without the voice.
@@ -294,6 +308,8 @@ function Lesson({ state }: { state: string }) {
     teachers,
     teacher,
     speed: voice.speed,
+    sentences: recording?.cues.filter(({ turn }) => !turn),
+    turns: recording?.cues.filter(({ turn }) => turn),
     next: next && next.id in recordings ? next.title : undefined,
     onPlay: resume,
     onPause: voice.pause,
@@ -396,7 +412,7 @@ function Lesson({ state }: { state: string }) {
       {started && (
         <ReadAlongPlayer {...bar} away={away} onBack={() => setFollowing(true)} transcript={transcript} onTranscriptChange={setTranscript} onListen={() => setListening(true)} />
       )}
-      <ReadAlongListen open={listening} onOpenChange={setListening} status={status} teacher={who} title={titles[at].title} turn={current?.turn ? turnOf(current.id) : undefined}>
+      <ReadAlongListen open={listening} onOpenChange={setListening} status={status} teacher={who} title={titles[at].title} level={voice.level} turn={current?.turn ? turnOf(current.id) : undefined}>
         <ReadAlongPlayer {...bar} />
       </ReadAlongListen>
     </CourseFrame>
