@@ -16,6 +16,7 @@ What changed in António, one entry per release, newest first. Small fixes and c
 ### Updated
 
 - **Word List, Sentence List**: a row takes an `id`.
+- **Brand**: `antonio-ui add brand` writes the lighter selected row of 6.6.0. Version `0.13.1`.
 
 ## 6.6.0
 

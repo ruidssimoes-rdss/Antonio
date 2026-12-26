@@ -54,6 +54,16 @@ const day = (page, name) => page.getByRole("group", { name: "Days" }).filter({ v
 const bar = (page) => page.locator("[data-slot=read-along-player]").filter({ visible: true })
 const face = (page) => page.locator("[data-slot=read-along-start]")
 const plays = (page, how = "playing") => until(`the voice should be ${how}`, async () => (await bar(page).last().getAttribute("data-status")) === how || (await bar(page).last().getAttribute("data-status")))
+// The voice runs in real time and a sentence lasts a second or two, so where a
+// journey asks which one is marked it plays at a tenth of the speed. The clips
+// can be played from once the page is awake, so this waits for that as well.
+const slowly = async (page) => {
+  await page.locator("[data-clip]").first().waitFor()
+  await page.evaluate(() => {
+    const rate = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "playbackRate")
+    Object.defineProperty(HTMLMediaElement.prototype, "playbackRate", { ...rate, set(value) { rate.set.call(this, value / 10) } })
+  })
+}
 // The words under the mark, by where the mark is.
 const marked = (page, id) => until(`${id} should be marked`, () => page.evaluate((id) => {
   const mark = document.querySelector("[data-slot=read-along-marks] > *")?.getBoundingClientRect()
@@ -395,6 +405,7 @@ const journeys = [
     state: "reading",
     does: "a press on a sentence plays from there, in its part",
     run: async (page) => {
+      await slowly(page)
       await page.locator("#tide-down").click({ position: { x: 20, y: 24 } })
       await plays(page)
       await marked(page, "tide-down")
@@ -409,6 +420,7 @@ const journeys = [
     does: "the keyboard plays, pauses, skips and plays from a sentence",
     on: ["desk"],
     run: async (page) => {
+      await slowly(page)
       await page.keyboard.press("Space")
       await plays(page)
       await page.keyboard.press("Space")
@@ -430,6 +442,7 @@ const journeys = [
     does: "another teacher starts the same sentence again",
     on: ["desk"],
     run: async (page) => {
+      await slowly(page)
       await button(bar(page), "Play").click()
       await plays(page)
       await button(bar(page), "Teacher, Marta").click()
@@ -490,6 +503,7 @@ const journeys = [
     state: "reading",
     does: "Just listen clears the screen, plays, and closes where it was",
     run: async (page) => {
+      await slowly(page)
       await button(bar(page), "Just listen").click()
       const view = page.getByRole("dialog")
       await shown(view.locator("[data-slot=pulse]"), "The orb")

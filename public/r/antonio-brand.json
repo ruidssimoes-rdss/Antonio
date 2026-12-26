@@ -16,6 +16,12 @@
     "release": "6.7.0",
     "changes": [
       {
+        "date": "2026-12-26",
+        "version": "6.7.0",
+        "kind": "Updated",
+        "text": "`antonio-ui add brand` writes the lighter selected row of 6.6.0. Version `0.13.1`."
+      },
+      {
         "date": "2026-12-25",
         "version": "6.5.0",
         "kind": "New",
