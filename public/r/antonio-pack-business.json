@@ -9,16 +9,22 @@
     "@antonio/density-strip",
     "@antonio/document-viewer",
     "@antonio/inspector",
+    "@antonio/invoice",
+    "@antonio/invoice-lines",
+    "@antonio/invoice-page",
+    "@antonio/invoices",
     "@antonio/number-field",
+    "@antonio/paper",
     "@antonio/period-picker",
     "@antonio/reconciliation",
     "@antonio/schedule",
     "@antonio/swatch-picker",
     "@antonio/team-permissions",
+    "@antonio/totals",
     "@antonio/week"
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.8.0"
+    "release": "6.10.0"
   }
 }

@@ -58,6 +58,7 @@ import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { Popover, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from "@/components/ui/popover"
 import { DataTable, createDataTableColumns, dataTableSelectColumn } from "@/components/ui/data-table"
 import { DatePicker } from "@/components/ui/date-picker"
+import { Totals } from "@/components/ui/totals"
 import { PeriodPicker } from "@/components/ui/period-picker"
 import { DensityStrip } from "@/components/ui/density-strip"
 import { GlassMark } from "@/components/ui/glass-mark"
@@ -73,6 +74,8 @@ import { FilterAdd, FilterBar, FilterChip, FilterOptions } from "@/components/ui
 import { Fieldset, FieldsetLegend, Form, FormActions } from "@/components/ui/form"
 import { InlineEdit } from "@/components/ui/inline-edit"
 import { Input } from "@/components/ui/input"
+import { Invoice } from "@/components/ui/invoice"
+import { InvoiceLines } from "@/components/ui/invoice-lines"
 import { InputOTPGroup, InputOTPSeparator } from "@/components/ui/input-otp"
 import { Link } from "@/components/ui/link"
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
@@ -136,6 +139,7 @@ import { ScanPage } from "./demos/scan-page"
 // once (it mounts fresh). Touch and reduced motion never wake it. A
 // miniature mounts only once its tile comes near the viewport. A piece with
 // no miniature keeps its icon.
+import { invoice as invoiceSample } from "./demos/invoice-data"
 
 type MiniatureProps = { awake: boolean }
 type Miniature = ComponentType<MiniatureProps>
@@ -3205,6 +3209,54 @@ function ThemeToggleMini() {
   )
 }
 
+// The invoicing pieces, each with a line or two of its own. Static.
+function InvoiceMini() {
+  return (
+    <div className="h-64 w-72 overflow-hidden">
+      <Invoice invoice={invoiceSample} />
+    </div>
+  )
+}
+
+function InvoiceLinesMini() {
+  return (
+    <div className="w-72 rounded-xl border border-border bg-background px-4 pb-4">
+      <InvoiceLines lines={invoiceSample.lines.slice(0, 1)} onLinesChange={() => {}} />
+    </div>
+  )
+}
+
+function PaperMini() {
+  return (
+    <div className="relative h-52 w-48">
+      {["top-6 left-6", "top-0 left-0"].map((at) => (
+        <div key={at} className={`light absolute ${at} flex h-44 w-36 flex-col gap-2 bg-background p-4 ring-1 ring-border`}>
+          <div className="h-2 w-14 rounded-full bg-muted-foreground" />
+          {[1, 2, 3, 4].map((line) => (
+            <div key={line} className="flex justify-between border-t border-border pt-2">
+              <div className="h-1.5 w-12 rounded-full bg-secondary" />
+              <div className="h-1.5 w-6 rounded-full bg-secondary" />
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function TotalsMini() {
+  return (
+    <Totals
+      className="w-60"
+      rows={[
+        { label: "Subtotal", value: "€1,430.00" },
+        { label: "VAT 23%", value: "€328.90" },
+        { label: "Total", value: "€1,758.90", total: true },
+      ]}
+    />
+  )
+}
+
 // Two sounds to play, under the switch that turns them off. Static.
 function SoundsMini() {
   return (
@@ -3301,6 +3353,10 @@ const miniaturesF: Record<string, ComponentType<{ awake: boolean }>> = {
   "split-layout": SplitLayoutMini,
   "document-viewer": DocumentViewerMini,
   "theme-toggle": ThemeToggleMini,
+  invoice: InvoiceMini,
+  "invoice-lines": InvoiceLinesMini,
+  paper: PaperMini,
+  totals: TotalsMini,
   sounds: SoundsMini,
   "screen-stage": ScreenStageMini,
   "media-slot": MediaSlotMini,

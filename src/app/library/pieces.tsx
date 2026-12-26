@@ -18,6 +18,7 @@ import {
   HeadphonesIcon,
   HistoryIcon,
   InboxIcon,
+  ReceiptIcon,
   InfoIcon,
   LibraryIcon,
   LinkIcon,
@@ -95,6 +96,7 @@ import {
   KeyValueIcon,
   KeyboardIcon,
   KeyframeIcon,
+  InvoiceLinesIcon,
   KpiCardIcon,
   LabelPillIcon,
   LayoutCardsIcon,
@@ -116,12 +118,14 @@ import {
   PageColumnIcon,
   PageStripIcon,
   PasswordFieldIcon,
+  PaperIcon,
   PeekCardIcon,
   PilcrowIcon,
   PopoverIcon,
   PrismLightIcon,
   PromptComposerIcon,
   PulseIcon,
+  TotalsIcon,
   QuotaBarIcon,
   RadioGroupIcon,
   ReaderIcon,
@@ -190,6 +194,10 @@ import { DataTableDemo } from "./demos/data-table"
 import { DatePickerDemo } from "./demos/date-picker"
 import { DensityStripDemo } from "./demos/density-strip"
 import { PeriodPickerDemo } from "./demos/period-picker"
+import { InvoiceDemo } from "./demos/invoice"
+import { InvoiceLinesDemo } from "./demos/invoice-lines"
+import { PaperDemo } from "./demos/paper"
+import { TotalsDemo } from "./demos/totals"
 import { SoundsDemo } from "./demos/sounds"
 import { ThemeToggleDemo } from "./demos/theme-toggle"
 import { GlassMarkDemo } from "./demos/glass-mark"
@@ -3356,6 +3364,114 @@ const notifications: Notification[] = [
       "Give an item actions when it asks for something small, so it is answered in the row; set done and it folds to one line.",
       "Choosing a row marks it read and should take people to the thing it is about.",
       "NotificationList is the same list without the bell, for an Inbox page or a panel.",
+    ],
+  },
+  {
+    slug: "invoice",
+    name: "Invoice",
+    group: "Data and Display",
+    icon: ReceiptIcon,
+    description: "The invoice a customer gets: an A4 page that prints, and a page of its own for a phone.",
+    Demo: InvoiceDemo,
+    code: `import { Invoice, InvoiceStatus } from "@/components/ui/invoice"
+import { invoiceStatus, type InvoiceData } from "@/components/ui/invoice-rules"
+
+const invoice: InvoiceData = {
+  number: "MR-2026-118",
+  from: { name: "Maré Surf Lessons", lines: ["Av. da Praia 4, 2520 Peniche"] },
+  to: { name: "Vento Norte Hotel", lines: ["Rua do Farol 12, 2655 Ericeira"] },
+  sent: "2026-12-10",
+  due: "2027-01-09",
+  vat: 23,
+  lines: [{ id: "1", description: "Group lesson, beginner", quantity: 4, price: 18000 }],
+  pay: [{ label: "IBAN", value: "PT50 0000 0000 0000 0000 0000 0", copy: true }],
+}
+
+<Invoice invoice={invoice} look="auto" picture="/waves.webp" printable />
+<InvoiceStatus status={invoiceStatus(invoice, "2026-12-26")} />`,
+    use: [
+      "Money is whole cents and days are written 2026-12-26, so sums do not drift and a day is the same day everywhere.",
+      "look auto for a screen a customer opens: paper where there is room, the phone's page where there is not. A4 on a phone reads at half its size.",
+      "printable makes the browser's own Print, or Save as PDF, give the pages and nothing else. A server that makes the PDF file prints the same page.",
+      "labels and locale put it in the customer's language while the app stays in its own.",
+      "Colour on a status is for what needs someone: overdue and part paid. Paid is green, the rest grey.",
+      "sumInvoice, invoiceStatus and invoiceProblem are plain functions in invoice-rules.ts. An app with other rules replaces them there.",
+    ],
+  },
+  {
+    slug: "invoice-lines",
+    name: "Invoice Lines",
+    group: "Inputs",
+    icon: InvoiceLinesIcon,
+    description: "The lines of an invoice as they are written: what, how many, the price, and what that makes.",
+    Demo: InvoiceLinesDemo,
+    code: `import * as React from "react"
+import { InvoiceLines, newLine } from "@/components/ui/invoice-lines"
+
+function Lines() {
+  const [lines, setLines] = React.useState(() => [newLine()])
+  return (
+    <InvoiceLines
+      lines={lines}
+      onLinesChange={setLines}
+      suggestions={[{ description: "Group lesson, beginner", price: 18000 }]}
+    />
+  )
+}`,
+    use: [
+      "suggestions are what was sold before. Picking one fills the price and goes on to the quantity.",
+      "Enter goes to the next box and, after the last, starts a line. Backspace in an empty line takes it away.",
+      "A price is read the way it is typed or pasted: 1250,50 and 1.250,50 and 1,250.50 are the same amount.",
+      "onRemove hands back the line and a function that restores it. Give it to a toast with Undo, and never ask first.",
+      "On send, pass what invoiceProblem finds as problem: the box is marked, the reason is under it and focus goes there.",
+      "vatRates puts a rate on each line. Leave it out while an invoice has one.",
+    ],
+  },
+  {
+    slug: "paper",
+    name: "Paper",
+    group: "Data and Display",
+    icon: PaperIcon,
+    description: "A4 pages with a table that runs over them, drawn as they print.",
+    Demo: PaperDemo,
+    code: `import { Paper } from "@/components/ui/paper"
+
+<Paper
+  label="Board count"
+  lead={<h2>Board count</h2>}
+  columns={[{ label: "Board" }, { label: "Dings", align: "end" }]}
+  rows={[{ id: "1", cells: ["Board 1", "2"] }]}
+  end={<p>Counted by Miguel Costa</p>}
+  printable
+/>`,
+    use: [
+      "For a document that leaves the app: an invoice, a quote, a packing list.",
+      "It breaks pages by itself: the column titles come again, a row is never cut, and the end keeps a row with it.",
+      "It is white with ink on it in Night too, and its text keeps the paper's sizes.",
+      "One printable Paper on a screen. For files people upload, use Document Viewer.",
+    ],
+  },
+  {
+    slug: "totals",
+    name: "Totals",
+    group: "Data and Display",
+    icon: TotalsIcon,
+    description: "The sums at the end of an invoice, a quote or an order.",
+    Demo: TotalsDemo,
+    code: `import { Totals } from "@/components/ui/totals"
+
+<Totals
+  className="max-w-80"
+  rows={[
+    { label: "Subtotal", value: "€1,430.00" },
+    { label: "VAT 23%", value: "€328.90" },
+    { label: "Total", value: "€1,758.90", total: true },
+  ]}
+/>`,
+    use: [
+      "One row is the total, and it comes last. With a payment on it, what is left takes that place.",
+      "A label can hold a control, such as the VAT rate or a discount.",
+      "For the foot of a table, use Data Table's totals, which follow its columns.",
     ],
   },
   {

@@ -199,6 +199,20 @@ const tasteRules: TasteRule[] = [
     rule: "Text is sized in rem and grows with the size someone set in their browser. What stands side by side wraps when it no longer fits, and nothing runs off the screen. Every screen is tried with the browser's text at 24px, on a phone under a finger.",
     check: "At 390px wide with 24px text, the page never scrolls sideways and every button can be reached.",
   },
+  {
+    number: 37,
+    part: "Words and behaviour",
+    title: "Money adds up in front of you",
+    rule: "Amounts are counted in cents and line up on the right, in figures of one width. A total stands under what it adds up, with the tax and the discount as rows of their own, and changes as someone types. The amount on the last button is the amount on the page.",
+    check: "Add up the lines by hand: every total on the screen, the button and the printed page agree to the cent.",
+  },
+  {
+    number: 38,
+    part: "Words and behaviour",
+    title: "A document is one thing, on paper and on a phone",
+    rule: "An invoice, a receipt or a letter keeps one fixed page for printing and for its PDF, always on white, with the column names repeated and the pages counted when it runs on. A phone is given the same words laid out for a phone, never the page made small.",
+    check: "Print it from a phone at Night: an A4 page on white, no row cut in two. Read it at 390px: no zooming.",
+  },
 ]
 
 // The steps before a site page, as the agent skill and /llms.txt give them.

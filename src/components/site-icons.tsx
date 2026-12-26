@@ -637,6 +637,17 @@ function IntroCardIcon(props: IconProps) {
   )
 }
 
+function InvoiceLinesIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <line x1="2.5" x2="13.5" y1="4" y2="4" />
+      <line x1="2.5" x2="13.5" y1="8" y2="8" />
+      <line x1="2.5" x2="7" y1="12" y2="12" />
+      <path d="M12 10.25v3.5M10.25 12h3.5" />
+    </Icon>
+  )
+}
+
 function KeyValueIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1026,6 +1037,17 @@ function PanelTopIcon(props: IconProps) {
       <circle cx="4.25" cy="4.4" r=".55" fill="currentColor" stroke="none" />
       <circle cx="5.9" cy="4.4" r=".55" fill="currentColor" stroke="none" />
       <circle cx="7.55" cy="4.4" r=".55" fill="currentColor" stroke="none" />
+    </Icon>
+  )
+}
+
+function PaperIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M5.5 2h6.25a1.75 1.75 0 0 1 1.75 1.75v7" />
+      <rect width="8.5" height="9.5" x="2.5" y="4.5" rx="1.75" />
+      <line x1="5" x2="8.5" y1="7.75" y2="7.75" />
+      <line x1="5" x2="7" y1="10.5" y2="10.5" />
     </Icon>
   )
 }
@@ -1652,6 +1674,14 @@ function TopBannerIcon(props: IconProps) {
   )
 }
 
+function TotalsIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 4.75V3H4l4.25 5L4 13h8v-1.75" />
+    </Icon>
+  )
+}
+
 function TourHotspotIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1774,6 +1804,7 @@ export {
   ImageZoomIcon,
   InputGroupIcon,
   IntroCardIcon,
+  InvoiceLinesIcon,
   KeyValueIcon,
   KeyboardIcon,
   KeyframeIcon,
@@ -1811,6 +1842,7 @@ export {
   PageGridIcon,
   PageStripIcon,
   PanelTopIcon,
+  PaperIcon,
   PasswordFieldIcon,
   PauseCircleIcon,
   PeekCardIcon,
@@ -1873,6 +1905,7 @@ export {
   TooltipIcon,
   TooltipInfoIcon,
   TopBannerIcon,
+  TotalsIcon,
   TourHotspotIcon,
   TourIcon,
   UnderlineIcon,

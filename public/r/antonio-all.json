@@ -69,6 +69,8 @@
     "@antonio/input-otp",
     "@antonio/inspector",
     "@antonio/intro-card",
+    "@antonio/invoice",
+    "@antonio/invoice-lines",
     "@antonio/item",
     "@antonio/kbd",
     "@antonio/label",
@@ -92,6 +94,7 @@
     "@antonio/page-strip",
     "@antonio/paged-reader",
     "@antonio/pagination",
+    "@antonio/paper",
     "@antonio/password-input",
     "@antonio/peek-card",
     "@antonio/period-picker",
@@ -145,6 +148,7 @@
     "@antonio/toggle-group",
     "@antonio/toolbar",
     "@antonio/tooltip",
+    "@antonio/totals",
     "@antonio/tour",
     "@antonio/trace",
     "@antonio/tree-view",
@@ -156,6 +160,6 @@
   ],
   "type": "registry:item",
   "meta": {
-    "release": "6.8.0"
+    "release": "6.10.0"
   }
 }

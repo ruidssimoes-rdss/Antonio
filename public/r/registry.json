@@ -1578,6 +1578,64 @@
       ]
     },
     {
+      "name": "invoice-lines",
+      "type": "registry:ui",
+      "title": "Invoice Lines",
+      "description": "The lines of an invoice as they are written: what, how many, the price, and what that makes.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/combobox",
+        "@antonio/field",
+        "@antonio/input",
+        "@antonio/invoice",
+        "@antonio/select"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/invoice-lines.tsx",
+          "type": "registry:ui",
+          "target": "@ui/invoice-lines.tsx"
+        },
+        {
+          "path": "src/components/ui/amount-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/amount-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "invoice",
+      "type": "registry:ui",
+      "title": "Invoice",
+      "description": "The invoice a customer gets: an A4 page that prints, and a page of its own for a phone.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@antonio/badge",
+        "@antonio/copy-button",
+        "@antonio/paper",
+        "@antonio/totals"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/invoice.tsx",
+          "type": "registry:ui",
+          "target": "@ui/invoice.tsx"
+        },
+        {
+          "path": "src/components/ui/invoice-rules.ts",
+          "type": "registry:lib",
+          "target": "@ui/invoice-rules.ts"
+        }
+      ]
+    },
+    {
       "name": "item",
       "type": "registry:ui",
       "title": "Item",
@@ -2076,6 +2134,22 @@
           "path": "src/components/ui/pagination.tsx",
           "type": "registry:ui",
           "target": "@ui/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "paper",
+      "type": "registry:ui",
+      "title": "Paper",
+      "description": "A4 pages with a table that runs over them, drawn as they print.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/paper.tsx",
+          "type": "registry:ui",
+          "target": "@ui/paper.tsx"
         }
       ]
     },
@@ -3250,6 +3324,22 @@
       ]
     },
     {
+      "name": "totals",
+      "type": "registry:ui",
+      "title": "Totals",
+      "description": "The sums at the end of an invoice, a quote or an order.",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/totals.tsx",
+          "type": "registry:ui",
+          "target": "@ui/totals.tsx"
+        }
+      ]
+    },
+    {
       "name": "tour",
       "type": "registry:ui",
       "title": "Tour",
@@ -3804,6 +3894,63 @@
           "path": "src/components/blocks/editorial-page.tsx",
           "type": "registry:component",
           "target": "@components/blocks/editorial-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "invoices",
+      "type": "registry:block",
+      "title": "Invoices",
+      "description": "Writing an invoice, sending it and getting it paid.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/antonio-school",
+        "@antonio/app-shell",
+        "@antonio/button",
+        "@antonio/card",
+        "@antonio/combobox",
+        "@antonio/copy-button",
+        "@antonio/data-table",
+        "@antonio/date-picker",
+        "@antonio/dialog",
+        "@antonio/empty",
+        "@antonio/field",
+        "@antonio/input",
+        "@antonio/invoice",
+        "@antonio/invoice-lines",
+        "@antonio/item",
+        "@antonio/search-input",
+        "@antonio/segmented-control",
+        "@antonio/select",
+        "@antonio/stat-row",
+        "@antonio/text",
+        "@antonio/textarea",
+        "@antonio/toast",
+        "@antonio/totals"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/invoices.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/invoices.tsx"
+        }
+      ]
+    },
+    {
+      "name": "invoice-page",
+      "type": "registry:block",
+      "title": "Invoice page",
+      "description": "The invoice a customer opens from their email.",
+      "registryDependencies": [
+        "@antonio/antonio-icons",
+        "@antonio/button",
+        "@antonio/invoice"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/invoice-page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/invoice-page.tsx"
         }
       ]
     },
@@ -4667,6 +4814,8 @@
         "@antonio/input-otp",
         "@antonio/inspector",
         "@antonio/intro-card",
+        "@antonio/invoice",
+        "@antonio/invoice-lines",
         "@antonio/item",
         "@antonio/kbd",
         "@antonio/label",
@@ -4690,6 +4839,7 @@
         "@antonio/page-strip",
         "@antonio/paged-reader",
         "@antonio/pagination",
+        "@antonio/paper",
         "@antonio/password-input",
         "@antonio/peek-card",
         "@antonio/period-picker",
@@ -4743,6 +4893,7 @@
         "@antonio/toggle-group",
         "@antonio/toolbar",
         "@antonio/tooltip",
+        "@antonio/totals",
         "@antonio/tour",
         "@antonio/trace",
         "@antonio/tree-view",
@@ -4820,12 +4971,18 @@
         "@antonio/density-strip",
         "@antonio/document-viewer",
         "@antonio/inspector",
+        "@antonio/invoice",
+        "@antonio/invoice-lines",
+        "@antonio/invoice-page",
+        "@antonio/invoices",
         "@antonio/number-field",
+        "@antonio/paper",
         "@antonio/period-picker",
         "@antonio/reconciliation",
         "@antonio/schedule",
         "@antonio/swatch-picker",
         "@antonio/team-permissions",
+        "@antonio/totals",
         "@antonio/week"
       ]
     },

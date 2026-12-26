@@ -591,6 +591,45 @@ const journeys = [
     },
   },
   {
+    screen: "invoices",
+    does: "an invoice is written with the keyboard, sent and part paid",
+    run: async (page) => {
+      await button(page, "New invoice").first().click()
+      await page.locator("#invoice-to").fill("duna")
+      await page.getByRole("option", { name: "Casa da Duna" }).click()
+      const line = page.getByRole("group", { name: "Line 1", exact: true })
+      await line.locator("[data-field=description]").fill("begin")
+      await page.getByRole("option", { name: /Group lesson, beginner/ }).click()
+      await focused(line.locator("[data-field=quantity]"), "the quantity")
+      await line.locator("[data-field=quantity]").fill("3")
+      await says(main(page), "€664.20")
+      await button(page, "Send").first().click()
+      await button(page, "Send €664.20").click()
+      await says(main(page), "Left to pay, due 25 January 2027")
+      await button(page, "Record payment").first().click()
+      await page.locator("#payment-amount").fill("164,20")
+      await page.keyboard.press("Enter")
+      await says(main(page), "Part paid")
+      await says(main(page), "€500.00")
+    },
+  },
+  {
+    screen: "invoices",
+    state: "write",
+    does: "a removed line comes back with Undo, and an unfinished one says what it needs",
+    run: async (page) => {
+      const line = (at) => page.getByRole("group", { name: `Line ${at}`, exact: true })
+      await button(page, "Remove line 3").click()
+      await gone(line(3), "Line 3")
+      await button(page, "Undo").first().click()
+      await shown(line(3), "Line 3")
+      await line(2).locator("[data-field=description]").fill("")
+      await page.keyboard.press("Escape")
+      await button(page, "Send").first().click()
+      await shown(page.getByText("Line 2 needs a description").filter({ visible: true }), "What is missing")
+    },
+  },
+  {
     screen: "editorial-page",
     state: "wide",
     does: "the product's picture follows Day and Night",
@@ -610,7 +649,7 @@ const journeys = [
 ]
 
 // The screens measured for fit on a phone, at 390, 360 and 320 wide.
-const phoneScreens = ["messages", "agent-approval&state=waiting", "week", "starter-overview", "starter-list", "starter-detail", "starter-settings", "today", "reconciliation", "billing-usage", "team-permissions", "unsaved-changes", "empty-states", "onboarding-checklist"].map((each) => {
+const phoneScreens = ["messages", "agent-approval&state=waiting", "week", "starter-overview", "starter-list", "starter-detail", "starter-settings", "today", "reconciliation", "billing-usage", "team-permissions", "unsaved-changes", "empty-states", "onboarding-checklist", "invoices", "invoices&state=write", "invoices&state=send", "invoices&state=one", "invoices&state=payment", "invoice-page"].map((each) => {
   const [screen, state] = each.split("&")
   return `/blocks/${screen}/preview?theme=light${state ? `&${state}` : ""}`
 })

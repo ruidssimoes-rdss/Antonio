@@ -157,6 +157,15 @@
     "AlertDescription": [],
     "AlertTitle": []
   },
+  "amount-input.tsx": {
+    "AmountInput": [
+      "emptyZero",
+      "kind",
+      "locale",
+      "onValueChange",
+      "value"
+    ]
+  },
   "animated-icon.tsx": {
     "AnimatedCopyCapture": [
       "done"
@@ -3298,6 +3307,65 @@
       "term"
     ]
   },
+  "invoice-lines.tsx": {
+    "InvoiceLines": [
+      "className",
+      "currency",
+      "labels",
+      "lines",
+      "locale",
+      "onLinesChange",
+      "onRemove",
+      "problem",
+      "suggestions",
+      "vat",
+      "vatRates"
+    ],
+    "InvoiceSuggestion": null,
+    "newLine": null
+  },
+  "invoice-rules.ts": {
+    "addDays": null,
+    "daysBetween": null,
+    "formatAmount": null,
+    "formatDay": null,
+    "formatMoney": null,
+    "InvoiceData": null,
+    "InvoiceLine": null,
+    "InvoiceParty": null,
+    "InvoicePay": null,
+    "InvoicePayment": null,
+    "invoiceProblem": null,
+    "InvoiceProblem": null,
+    "invoiceStatus": null,
+    "InvoiceStatusName": null,
+    "InvoiceSums": null,
+    "lineAmount": null,
+    "MoneyOptions": null,
+    "readMoney": null,
+    "readNumber": null,
+    "sumInvoice": null,
+    "toDate": null,
+    "toDay": null
+  },
+  "invoice.tsx": {
+    "Invoice": [
+      "className",
+      "currency",
+      "invoice",
+      "labels",
+      "locale",
+      "logo",
+      "look",
+      "picture",
+      "printable"
+    ],
+    "InvoiceLabels": null,
+    "InvoiceStatus": [
+      "label",
+      "status"
+    ]
+  },
   "item.tsx": {
     "Item": [
       "asChild",
@@ -3943,6 +4011,20 @@
       "size",
       "text"
     ]
+  },
+  "paper.tsx": {
+    "Paper": [
+      "className",
+      "columns",
+      "end",
+      "foot",
+      "label",
+      "lead",
+      "printable",
+      "rows"
+    ],
+    "PaperColumn": null,
+    "PaperRow": null
   },
   "password-input.tsx": {
     "PasswordInput": [
@@ -5484,6 +5566,12 @@
       "render",
       "style"
     ]
+  },
+  "totals.tsx": {
+    "Totals": [
+      "rows"
+    ],
+    "TotalsRow": null
   },
   "tour.tsx": {
     "Tour": [

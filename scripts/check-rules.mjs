@@ -107,6 +107,7 @@ const allow = [
   { file: "src/components/ui/date-picker.tsx", text: "max-md:pointer-coarse:", rule: "ladder", why: "A field under a finger: 16 as Input beside it." },
   { file: "src/components/ui/number-field.tsx", text: "max-md:pointer-coarse:", rule: "ladder", why: "A field under a finger: 16 as Input beside it." },
   { file: "src/components/ui/textarea.tsx", text: "text-base", rule: "ladder", why: "Stock: a field's text is 16 on a phone, so the phone does not zoom in on focus; 13 from md." },
+  { file: "src/components/ui/invoice-lines.tsx", text: "text-base md:text-sm", rule: "ladder", why: "A line's description is a field: 16 on a phone as Input beside it, so the phone does not zoom in on focus; 13 from md." },
   { file: "src/components/ui/questionnaire.tsx", text: "px-2.5 py-1 text-base", rule: "ladder", why: "Stock: a field's text is 16 on a phone, so the phone does not zoom in on focus; 13 from md." },
   { file: "src/components/ui/prose.tsx", text: "[&_h1]:text-base", rule: "ladder", why: "Prose size=\"book\": a size asked for by name; without it Prose takes the page's mood." },
   { file: "src/components/ui/prose.tsx", text: "[&_h3]:text-xl", rule: "ladder", why: "Prose size=\"book\": a size asked for by name; without it Prose takes the page's mood." },

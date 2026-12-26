@@ -921,6 +921,26 @@ function PlusIcon(props: IconProps) {
   )
 }
 
+function PrinterIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4.75 5.5v-3h6.5v3" />
+      <path d="M4.75 11.5h-1A1.75 1.75 0 0 1 2 9.75v-2.5A1.75 1.75 0 0 1 3.75 5.5h8.5A1.75 1.75 0 0 1 14 7.25v2.5a1.75 1.75 0 0 1-1.75 1.75h-1" />
+      <rect width="6.5" height="4.25" x="4.75" y="9.5" rx="1" />
+    </Icon>
+  )
+}
+
+function ReceiptIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3.5 13.75v-10A1.75 1.75 0 0 1 5.25 2h5.5a1.75 1.75 0 0 1 1.75 1.75v10l-2.25-1.5L8 13.75l-2.25-1.5Z" />
+      <line x1="6" x2="10" y1="5.5" y2="5.5" />
+      <line x1="6" x2="8.5" y1="8.5" y2="8.5" />
+    </Icon>
+  )
+}
+
 function RefreshCwIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -1303,6 +1323,8 @@ export {
   PencilIcon,
   PlayIcon,
   PlusIcon,
+  PrinterIcon,
+  ReceiptIcon,
   RefreshCwIcon,
   RotateCwIcon,
   SchoolIcon,

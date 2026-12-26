@@ -528,6 +528,10 @@
     },
     {
      "kind": "block",
+     "slug": "invoices"
+    },
+    {
+     "kind": "block",
      "slug": "billing-usage"
     },
     {
@@ -625,7 +629,7 @@
     "--text-nav-lead",
     "--text-nav-lead--line-height"
    ],
-   "size": 34218,
+   "size": 34489,
    "synonyms": [
     "layout",
     "sidebar layout",
@@ -856,6 +860,10 @@
     {
      "kind": "piece",
      "slug": "filter-bar"
+    },
+    {
+     "kind": "piece",
+     "slug": "invoice"
     },
     {
      "kind": "piece",
@@ -1353,6 +1361,10 @@
     },
     {
      "kind": "piece",
+     "slug": "invoice-lines"
+    },
+    {
+     "kind": "piece",
      "slug": "page-header"
     },
     {
@@ -1514,6 +1526,14 @@
     {
      "kind": "block",
      "slug": "site-hero"
+    },
+    {
+     "kind": "block",
+     "slug": "invoices"
+    },
+    {
+     "kind": "block",
+     "slug": "invoice-page"
     },
     {
      "kind": "block",
@@ -1846,6 +1866,10 @@
     {
      "kind": "block",
      "slug": "site-hero"
+    },
+    {
+     "kind": "block",
+     "slug": "invoices"
     },
     {
      "kind": "block",
@@ -2264,7 +2288,15 @@
    "usedIn": [
     {
      "kind": "piece",
+     "slug": "invoice-lines"
+    },
+    {
+     "kind": "piece",
      "slug": "tags-input"
+    },
+    {
+     "kind": "block",
+     "slug": "invoices"
     }
    ],
    "usedBy": [
@@ -2625,8 +2657,16 @@
      "slug": "code-block"
     },
     {
+     "kind": "piece",
+     "slug": "invoice"
+    },
+    {
      "kind": "block",
      "slug": "right-panels"
+    },
+    {
+     "kind": "block",
+     "slug": "invoices"
     }
    ],
    "usedBy": [
@@ -2786,6 +2826,10 @@
     },
     {
      "kind": "block",
+     "slug": "invoices"
+    },
+    {
+     "kind": "block",
      "slug": "billing-usage"
     },
     {
@@ -2873,6 +2917,10 @@
     {
      "kind": "block",
      "slug": "right-panels"
+    },
+    {
+     "kind": "block",
+     "slug": "invoices"
     }
    ],
    "usedBy": [],
@@ -3057,6 +3105,10 @@
     {
      "kind": "piece",
      "slug": "shortcut-sheet"
+    },
+    {
+     "kind": "block",
+     "slug": "invoices"
     }
    ],
    "usedBy": [
@@ -3356,6 +3408,10 @@
     },
     {
      "kind": "block",
+     "slug": "invoices"
+    },
+    {
+     "kind": "block",
      "slug": "team-permissions"
     },
     {
@@ -3535,6 +3591,10 @@
    ],
    "usedIn": [
     {
+     "kind": "piece",
+     "slug": "invoice-lines"
+    },
+    {
      "kind": "block",
      "slug": "starter-list"
     },
@@ -3565,6 +3625,10 @@
     {
      "kind": "block",
      "slug": "editorial-page"
+    },
+    {
+     "kind": "block",
+     "slug": "invoices"
     },
     {
      "kind": "block",
@@ -4600,6 +4664,10 @@
     },
     {
      "kind": "piece",
+     "slug": "invoice-lines"
+    },
+    {
+     "kind": "piece",
      "slug": "sidebar"
     },
     {
@@ -4613,6 +4681,10 @@
     {
      "kind": "block",
      "slug": "editorial-page"
+    },
+    {
+     "kind": "block",
+     "slug": "invoices"
     }
    ],
    "usedBy": [
@@ -5019,6 +5091,10 @@
     {
      "kind": "block",
      "slug": "right-panels"
+    },
+    {
+     "kind": "block",
+     "slug": "invoices"
     },
     {
      "kind": "block",
@@ -5935,6 +6011,299 @@
    "added": {
     "date": "2026-12-05",
     "release": "3.0.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "invoice",
+   "name": "Invoice",
+   "line": "The invoice a customer gets: an A4 page that prints, and a page of its own for a phone.",
+   "short": "An invoice, paper or phone",
+   "path": "/library/invoice",
+   "status": "experimental",
+   "job": "Data",
+   "tags": [],
+   "pack": "business",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/invoice.tsx",
+    "@ui/invoice-rules.ts"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [
+    "invoice-lines",
+    "paper",
+    "totals"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "badge"
+    },
+    {
+     "kind": "piece",
+     "slug": "copy-button"
+    },
+    {
+     "kind": "piece",
+     "slug": "paper"
+    },
+    {
+     "kind": "piece",
+     "slug": "totals"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "piece",
+     "slug": "invoice-lines"
+    },
+    {
+     "kind": "block",
+     "slug": "invoices"
+    },
+    {
+     "kind": "block",
+     "slug": "invoice-page"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [
+    "--text-body",
+    "--text-body--line-height",
+    "--text-display",
+    "--text-display--letter-spacing",
+    "--text-display--line-height",
+    "--text-figure",
+    "--text-figure--letter-spacing",
+    "--text-figure--line-height",
+    "--text-heading",
+    "--text-heading--line-height",
+    "--text-lead",
+    "--text-lead--line-height",
+    "--text-touch",
+    "--text-touch--line-height"
+   ],
+   "size": 3646,
+   "synonyms": [
+    "bill",
+    "receipt",
+    "quote",
+    "credit note",
+    "invoice pdf"
+   ],
+   "intents": [
+    "show an invoice as a document",
+    "invoice as a PDF",
+    "show an invoice on a phone",
+    "draft, sent, paid and overdue labels"
+   ],
+   "notFor": [],
+   "a11y": "The lines are a table with column headers on paper and a list on a phone; the sums and how to pay are description lists. A status is always a word.",
+   "since": "6.10.0",
+   "added": {
+    "date": "2026-12-26",
+    "release": "6.10.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "invoice-lines",
+   "name": "Invoice Lines",
+   "line": "The lines of an invoice as they are written: what, how many, the price, and what that makes.",
+   "short": "Lines to write and add up",
+   "path": "/library/invoice-lines",
+   "status": "experimental",
+   "job": "Forms",
+   "tags": [],
+   "pack": "business",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/invoice-lines.tsx",
+    "@ui/amount-input.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [
+    "totals",
+    "invoice"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "combobox"
+    },
+    {
+     "kind": "piece",
+     "slug": "field"
+    },
+    {
+     "kind": "piece",
+     "slug": "input"
+    },
+    {
+     "kind": "piece",
+     "slug": "invoice"
+    },
+    {
+     "kind": "piece",
+     "slug": "select"
+    }
+   ],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "invoices"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [
+    "--size-control",
+    "--size-row"
+   ],
+   "size": 3955,
+   "synonyms": [
+    "line items",
+    "invoice editor",
+    "order lines",
+    "invoice rows"
+   ],
+   "intents": [
+    "write the lines of an invoice",
+    "add and remove line items",
+    "rows with quantity and price that add up"
+   ],
+   "notFor": [],
+   "a11y": "Each line is a named group and each box has its own label. Enter moves on, Backspace in an empty line removes it, suggestions are a listbox, and an error is tied to its box.",
+   "since": "6.10.0",
+   "added": {
+    "date": "2026-12-26",
+    "release": "6.10.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "paper",
+   "name": "Paper",
+   "line": "A4 pages with a table that runs over them, drawn as they print.",
+   "short": "A4 pages that print",
+   "path": "/library/paper",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "business",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/paper.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [
+    "totals",
+    "invoice"
+   ],
+   "composedOf": [],
+   "usedIn": [
+    {
+     "kind": "piece",
+     "slug": "invoice"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [
+    "--text-body",
+    "--text-body--line-height",
+    "--text-display",
+    "--text-display--line-height",
+    "--text-heading",
+    "--text-heading--line-height",
+    "--text-xs",
+    "--text-xs--line-height"
+   ],
+   "size": 3257,
+   "synonyms": [
+    "a4",
+    "print",
+    "pdf page",
+    "document page",
+    "printable"
+   ],
+   "intents": [
+    "print a document on A4",
+    "a page that looks like paper",
+    "table that runs over several printed pages"
+   ],
+   "notFor": [],
+   "a11y": "Real text in a named section, each page's table with its own column headers. The copy for the printer is hidden from screen readers.",
+   "since": "6.10.0",
+   "added": {
+    "date": "2026-12-26",
+    "release": "6.10.0"
+   }
+  },
+  {
+   "kind": "piece",
+   "slug": "totals",
+   "name": "Totals",
+   "line": "The sums at the end of an invoice, a quote or an order.",
+   "short": "Sums at the end of a list",
+   "path": "/library/totals",
+   "status": "experimental",
+   "job": "Data",
+   "tags": [],
+   "pack": "business",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@ui/totals.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [
+    "invoice-lines",
+    "paper"
+   ],
+   "composedOf": [],
+   "usedIn": [
+    {
+     "kind": "piece",
+     "slug": "invoice"
+    },
+    {
+     "kind": "block",
+     "slug": "invoices"
+    }
+   ],
+   "usedBy": [],
+   "requiresTokens": [
+    "--text-body",
+    "--text-body--line-height",
+    "--text-heading",
+    "--text-heading--letter-spacing",
+    "--text-heading--line-height"
+   ],
+   "size": 810,
+   "synonyms": [
+    "subtotal",
+    "vat",
+    "sum",
+    "order summary"
+   ],
+   "intents": [
+    "subtotal, VAT and total",
+    "sums under a list of items",
+    "order summary with a discount"
+   ],
+   "notFor": [],
+   "a11y": "A description list, so each amount is read with its label.",
+   "since": "6.10.0",
+   "added": {
+    "date": "2026-12-26",
+    "release": "6.10.0"
    }
   },
   {
@@ -7603,6 +7972,10 @@
     },
     {
      "kind": "block",
+     "slug": "invoices"
+    },
+    {
+     "kind": "block",
      "slug": "team-permissions"
     },
     {
@@ -7714,6 +8087,10 @@
     },
     {
      "kind": "block",
+     "slug": "invoices"
+    },
+    {
+     "kind": "block",
      "slug": "command-palette"
     },
     {
@@ -7811,6 +8188,10 @@
      "slug": "inspector"
     },
     {
+     "kind": "piece",
+     "slug": "invoice-lines"
+    },
+    {
      "kind": "block",
      "slug": "starter-settings"
     },
@@ -7821,6 +8202,10 @@
     {
      "kind": "block",
      "slug": "right-panels"
+    },
+    {
+     "kind": "block",
+     "slug": "invoices"
     },
     {
      "kind": "block",
@@ -9225,6 +9610,10 @@
     },
     {
      "kind": "block",
+     "slug": "invoices"
+    },
+    {
+     "kind": "block",
      "slug": "billing-usage"
     },
     {
@@ -9387,6 +9776,10 @@
     {
      "kind": "block",
      "slug": "editorial-page"
+    },
+    {
+     "kind": "block",
+     "slug": "invoices"
     }
    ],
    "usedBy": [
@@ -9562,7 +9955,12 @@
      "slug": "spinner"
     }
    ],
-   "usedIn": [],
+   "usedIn": [
+    {
+     "kind": "block",
+     "slug": "invoices"
+    }
+   ],
    "usedBy": [
     "finance-app/home",
     "finance-app/income-statement",
@@ -9589,7 +9987,7 @@
     "--ease-drum",
     "--ease-even"
    ],
-   "size": 3420,
+   "size": 3508,
    "synonyms": [
     "snackbar",
     "notification",
@@ -10446,6 +10844,10 @@
     {
      "kind": "piece",
      "slug": "intro-card"
+    },
+    {
+     "kind": "block",
+     "slug": "invoices"
     },
     {
      "kind": "block",
@@ -13186,6 +13588,190 @@
    "usedBy": [],
    "requiresTokens": [],
    "synonyms": []
+  },
+  {
+   "kind": "block",
+   "slug": "invoices",
+   "name": "Invoices",
+   "line": "Writing an invoice, sending it and getting it paid.",
+   "short": "Write, send, get paid",
+   "path": "/blocks/invoices",
+   "status": "experimental",
+   "job": "Data",
+   "tags": [],
+   "pack": "business",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@components/blocks/invoices.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [
+    "invoice-lines",
+    "invoice",
+    "totals"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "app-shell"
+    },
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "card"
+    },
+    {
+     "kind": "piece",
+     "slug": "combobox"
+    },
+    {
+     "kind": "piece",
+     "slug": "copy-button"
+    },
+    {
+     "kind": "piece",
+     "slug": "data-table"
+    },
+    {
+     "kind": "piece",
+     "slug": "date-picker"
+    },
+    {
+     "kind": "piece",
+     "slug": "dialog"
+    },
+    {
+     "kind": "piece",
+     "slug": "empty"
+    },
+    {
+     "kind": "piece",
+     "slug": "field"
+    },
+    {
+     "kind": "piece",
+     "slug": "input"
+    },
+    {
+     "kind": "piece",
+     "slug": "invoice"
+    },
+    {
+     "kind": "piece",
+     "slug": "invoice-lines"
+    },
+    {
+     "kind": "piece",
+     "slug": "item"
+    },
+    {
+     "kind": "piece",
+     "slug": "search-input"
+    },
+    {
+     "kind": "piece",
+     "slug": "segmented-control"
+    },
+    {
+     "kind": "piece",
+     "slug": "select"
+    },
+    {
+     "kind": "piece",
+     "slug": "stat-row"
+    },
+    {
+     "kind": "piece",
+     "slug": "text"
+    },
+    {
+     "kind": "piece",
+     "slug": "textarea"
+    },
+    {
+     "kind": "piece",
+     "slug": "toast"
+    },
+    {
+     "kind": "piece",
+     "slug": "totals"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [
+    "invoicing",
+    "accounts receivable",
+    "bookkeeping"
+   ],
+   "intents": [
+    "write and send an invoice",
+    "list of invoices with what is unpaid",
+    "record a payment on an invoice",
+    "send a payment reminder"
+   ],
+   "notFor": [],
+   "a11y": "App Shell's landmarks. What stops a send is said under its box and focus goes there; every step that can be undone says so in a toast.",
+   "since": "6.10.0",
+   "added": {
+    "date": "2026-12-26",
+    "release": "6.10.0"
+   }
+  },
+  {
+   "kind": "block",
+   "slug": "invoice-page",
+   "name": "Invoice page",
+   "line": "The invoice a customer opens from their email.",
+   "short": "What a customer opens",
+   "path": "/blocks/invoice-page",
+   "status": "experimental",
+   "job": "Content",
+   "tags": [],
+   "pack": "business",
+   "layer": "composed",
+   "aliases": [],
+   "files": [
+    "@components/blocks/invoice-page.tsx"
+   ],
+   "alternativeTo": [],
+   "pairsWith": [
+    "invoice"
+   ],
+   "composedOf": [
+    {
+     "kind": "piece",
+     "slug": "button"
+    },
+    {
+     "kind": "piece",
+     "slug": "invoice"
+    }
+   ],
+   "usedIn": [],
+   "usedBy": [],
+   "requiresTokens": [],
+   "synonyms": [
+    "hosted invoice",
+    "pay page",
+    "invoice link"
+   ],
+   "intents": [
+    "page a customer opens to see their invoice",
+    "invoice from a link in an email"
+   ],
+   "notFor": [],
+   "a11y": "One main landmark. Copying says so to a screen reader.",
+   "since": "6.10.0",
+   "added": {
+    "date": "2026-12-26",
+    "release": "6.10.0"
+   }
   },
   {
    "kind": "block",

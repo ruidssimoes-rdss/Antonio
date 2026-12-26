@@ -244,6 +244,10 @@ const readAloud = (kind: MarkKind, pages: string[]): Mark[] =>
 const interfaceSounds = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-26", release: "6.8.0" }))
 
+// 6.10.0, 26 Dec 2026: invoices, from the first line to the last payment.
+const invoicing = (kind: MarkKind, pages: string[]): Mark[] =>
+  pages.map((page) => ({ page, kind, date: "2026-12-26", release: "6.10.0" }))
+
 const pageColour = (kind: MarkKind, pages: string[]): Mark[] =>
   pages.map((page) => ({ page, kind, date: "2026-12-25", release: "6.5.0" }))
 
@@ -440,6 +444,9 @@ const marks: Mark[] = [
   ...readAloud("updated", ["library/word-list"]),
   // 6.8.0: short interface sounds.
   ...interfaceSounds("new", ["library/sounds"]),
+  // 6.10.0: the invoicing pieces and screens, and a phone's foot and Back.
+  ...invoicing("new", ["library/invoice", "library/invoice-lines", "library/paper", "library/totals", "blocks/invoices", "blocks/invoice-page"]),
+  ...invoicing("updated", ["library/app-shell"]),
   ...pageColour("updated", ["get-started", "library/button", "library/bubble", "library/chart", "library/switch", "library/slider"]),
 ]
 

@@ -43,7 +43,7 @@ The composition rules, each with a check that passes or fails, live in one place
 <!-- taste:start (written by scripts/catalogue.mjs from src/app/patterns/taste.ts) -->
 ## Taste
 
-The composition rules keep a screen from carrying too much. These 23 keep it from looking assembled: how type, surfaces and space are set on every screen, how a small site is composed, and what a screen says and does when it is used. The pieces already hold the right sizes, colours and surfaces, so most of these rules are about not overriding them. Read them before you build, and check every one before you call a screen or a page done.
+The composition rules keep a screen from carrying too much. These 25 keep it from looking assembled: how type, surfaces and space are set on every screen, how a small site is composed, and what a screen says and does when it is used. The pieces already hold the right sizes, colours and surfaces, so most of these rules are about not overriding them. Read them before you build, and check every one before you call a screen or a page done.
 
 ### Type and surface
 
@@ -201,6 +201,18 @@ Check: 0 page titles, section titles or errors cut short, with names two and a h
 Text is sized in rem and grows with the size someone set in their browser. What stands side by side wraps when it no longer fits, and nothing runs off the screen. Every screen is tried with the browser's text at 24px, on a phone under a finger.
 
 Check: At 390px wide with 24px text, the page never scrolls sideways and every button can be reached.
+
+#### 37. Money adds up in front of you
+
+Amounts are counted in cents and line up on the right, in figures of one width. A total stands under what it adds up, with the tax and the discount as rows of their own, and changes as someone types. The amount on the last button is the amount on the page.
+
+Check: Add up the lines by hand: every total on the screen, the button and the printed page agree to the cent.
+
+#### 38. A document is one thing, on paper and on a phone
+
+An invoice, a receipt or a letter keeps one fixed page for printing and for its PDF, always on white, with the column names repeated and the pages counted when it runs on. A phone is given the same words laid out for a phone, never the page made small.
+
+Check: Print it from a phone at Night: an A4 page on white, no row cut in two. Read it at 390px: no zooming.
 <!-- taste:end -->
 
 ## 1. António first
